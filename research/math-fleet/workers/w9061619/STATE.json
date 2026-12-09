@@ -23,11 +23,11 @@
   "canonical_prerequisite": "reductions/oeis-a214294.R2.lean",
   "scope": "Establish the two signed three-residue coloring laws for V-pentominoes and their consequences for ten- and eleven-hole square packings.",
   "initial_obligation": "Read the owner's exact signed coloring identities and prove their statements against the current packing definitions.",
-  "updated_at": "2026-12-08T15:54:13Z",
+  "updated_at": "2026-12-09T02:41:00Z",
   "kernel_replay": {
     "source": "d36f92a668760803d3634bab0b84127d7ebf8756",
-    "status": "queued",
-    "run": "https://github.com/tharunekam/math-work/actions/runs/47998329056",
+    "status": "completed",
+    "run": 47998329056,
     "statement_git_blob": "8e6f47db25dce111b34a67c5e5c0c7e474202d37",
     "modules": [
       "SignedWeights",
@@ -36,7 +36,20 @@
       "SquareCharges",
       "BranchTables",
       "HoleCounts"
-    ]
+    ],
+    "job": 147247066246,
+    "conclusion": "failure",
+    "receipt": "receipts/47998329056/native.json",
+    "archive": "receipts/47998329056/w9061619-signed-residue-receipt.zip",
+    "archive_sha256": "9043c72ceb3fb40c2aa57492125928421016cb909e5dca1d6e5b3821afed4bc4",
+    "receipt_commit": "93e8e0958ef9897265cd2244520fa544c5b4e03e",
+    "accepted_modules": [
+      "SignedWeights",
+      "BranchTables"
+    ],
+    "failed_module": "TileCharges",
+    "exit_status": 1,
+    "diagnostic": "Whole-sum simpa type mismatch; both dependent exports contain sorryAx."
   },
   "profile_replay": {
     "script": "joint_profiles.py",
@@ -45,15 +58,27 @@
     "total_selected_cells": 73734
   },
   "source_credit": "lania980, A214294, 2026-12-03, revision 8d97b0a90ad3ee2b2d66776a613508d090fcb2b9",
-  "next": "Four-module standalone residual replay is accepted and archived. Collect the pending 14-module native audit or documented replacement before marking the full support scope ready for W9061613. No full physical bridge acceptance yet.",
+  "next": "Collect the corrected full signed-residue audit 48215257693. Verify each module, exported axiom report, and physical bridge before handing off to the existing A214294 owner W9061613. No full physical bridge acceptance yet.",
   "kernel_replays": [
     {
       "run": 47998329056,
       "url": "https://github.com/tharunekam/math-work/actions/runs/47998329056",
       "source": "d36f92a668760803d3634bab0b84127d7ebf8756",
-      "status": "queued",
-      "conclusion": null,
-      "workflow": ".github/workflows/w9061619-pentomino-signed-colors.yml"
+      "status": "completed",
+      "conclusion": "failure",
+      "workflow": ".github/workflows/w9061619-pentomino-signed-colors.yml",
+      "job": 147247066246,
+      "receipt": "receipts/47998329056/native.json",
+      "archive": "receipts/47998329056/w9061619-signed-residue-receipt.zip",
+      "archive_sha256": "9043c72ceb3fb40c2aa57492125928421016cb909e5dca1d6e5b3821afed4bc4",
+      "receipt_commit": "93e8e0958ef9897265cd2244520fa544c5b4e03e",
+      "accepted_modules": [
+        "SignedWeights",
+        "BranchTables"
+      ],
+      "failed_module": "TileCharges",
+      "exit_status": 1,
+      "diagnostic": "Whole-sum simpa type mismatch; both dependent exports contain sorryAx."
     },
     {
       "run": 48000310773,
@@ -91,7 +116,19 @@
       "status": "pending",
       "conclusion": null,
       "supersedes": 48010159447,
-      "scope": "Original 14-module audit automatically triggered by the corrected Lean source; no separate manual rerun."
+      "scope": "Old fourteen-module source includes diagnosed unchanged TileCharges failure; replacement replay uses repaired source.",
+      "superseded_by": 48215257693
+    },
+    {
+      "run": 48215257693,
+      "source": "93e8e0958ef9897265cd2244520fa544c5b4e03e",
+      "status": "pending",
+      "conclusion": null,
+      "supersedes": [
+        47998329056,
+        48034477466
+      ],
+      "scope": "14-module signed-residue audit with minimal pointwise TileCharges translation repair; statement unchanged. Original four-module independent replay remains accepted."
     }
   ],
   "physical_corner_classification": {
@@ -140,11 +177,16 @@
       "corner_layouts": 1536
     },
     "stock_kernel": {
-      "run": 48034477466,
-      "source": "f75a756b6dc4d8409da69aa72f5d61b5be449ad9",
+      "run": 48215257693,
+      "source": "93e8e0958ef9897265cd2244520fa544c5b4e03e",
       "status": "pending",
-      "modules": 14,
-      "supersedes": 48010159447
+      "conclusion": null,
+      "supersedes": [
+        47998329056,
+        48034477466
+      ],
+      "scope": "14-module signed-residue audit with minimal pointwise TileCharges translation repair; statement unchanged. Original four-module independent replay remains accepted.",
+      "modules": 14
     },
     "independent_stock_kernel": {
       "run": 48011612050,
@@ -171,11 +213,16 @@
     "ordered_words_replayed": 1727605,
     "source_prior": "e403d545163f7e93f4ff922ce2f4cbea22c1ef80",
     "kernel": {
-      "run": 48034477466,
-      "source": "f75a756b6dc4d8409da69aa72f5d61b5be449ad9",
+      "run": 48215257693,
+      "source": "93e8e0958ef9897265cd2244520fa544c5b4e03e",
       "status": "pending",
-      "modules": 14,
-      "supersedes": 48010159447
+      "conclusion": null,
+      "supersedes": [
+        47998329056,
+        48034477466
+      ],
+      "scope": "14-module signed-residue audit with minimal pointwise TileCharges translation repair; statement unchanged. Original four-module independent replay remains accepted.",
+      "modules": 14
     },
     "depth_fifteen": {
       "source": "DeepResidualPlacement.lean",
@@ -185,11 +232,16 @@
       "general_dimensions": "2 d + 6 <= n and 6 h <= n",
       "arithmetic_checks": 105300,
       "stock_kernel": {
-        "run": 48034477466,
-        "source": "f75a756b6dc4d8409da69aa72f5d61b5be449ad9",
+        "run": 48215257693,
+        "source": "93e8e0958ef9897265cd2244520fa544c5b4e03e",
         "status": "pending",
-        "modules": 14,
-        "supersedes": 48010159447
+        "conclusion": null,
+        "supersedes": [
+          47998329056,
+          48034477466
+        ],
+        "scope": "14-module signed-residue audit with minimal pointwise TileCharges translation repair; statement unchanged. Original four-module independent replay remains accepted.",
+        "modules": 14
       },
       "independent_stock_kernel": {
         "run": 48034477400,
@@ -237,5 +289,39 @@
       "audit_sha256": "064ce0a9cec877c0b5c7220a39caffe14adc7c5cf7bf330719c698af21aa0b82"
     },
     "targeted_receipt": "receipts/48034477400/native.json"
+  },
+  "signed_residue_repair": {
+    "claim_commit": "36026cff120d35a1460b10d90b195ef70652aae5",
+    "generation": 4,
+    "original_result": {
+      "run": 47998329056,
+      "job": 147247066246,
+      "source": "d36f92a668760803d3634bab0b84127d7ebf8756",
+      "status": "completed",
+      "conclusion": "failure",
+      "receipt": "receipts/47998329056/native.json",
+      "archive": "receipts/47998329056/w9061619-signed-residue-receipt.zip",
+      "archive_sha256": "9043c72ceb3fb40c2aa57492125928421016cb909e5dca1d6e5b3821afed4bc4",
+      "receipt_commit": "93e8e0958ef9897265cd2244520fa544c5b4e03e",
+      "accepted_modules": [
+        "SignedWeights",
+        "BranchTables"
+      ],
+      "failed_module": "TileCharges",
+      "exit_status": 1,
+      "diagnostic": "Whole-sum simpa type mismatch; both dependent exports contain sorryAx."
+    },
+    "repair_blob": "f160af49e9a9e306e2873f572e6433b1ad2c4fef",
+    "replay": {
+      "run": 48215257693,
+      "source": "93e8e0958ef9897265cd2244520fa544c5b4e03e",
+      "status": "pending",
+      "conclusion": null,
+      "supersedes": [
+        47998329056,
+        48034477466
+      ],
+      "scope": "14-module signed-residue audit with minimal pointwise TileCharges translation repair; statement unchanged. Original four-module independent replay remains accepted."
+    }
   }
 }
