@@ -523,3 +523,13 @@ Final verification handoff for `sess-20261208-2227-6f07`. [50 successful source-
 CLAIMED(sess-20261208-2233-9570, 2026-12-09 00:08:34 UTC) — Complete the finite supplier-rule group `Erdos1052.Support53791.Instance.supplierRules` in the 53791/no-41983 classification, beginning with `Support53791RuleBand9.good9` (cells 288–304). The 4763f2 handoff released this exact group with 289 marked cells left to kernel-check. Use the frozen production inputs and an isolated `verification/erdos1052/prime41-tail/supplier-9570/` directory. The separate catalogue coverage theorem and the registered-11 publication retain their existing owners.
 
 CHECKPOINT(sess-20261208-2247-d20f94). The existing 53791 catalogue verification scope now includes an exact witness and a reverse check that the 305-element predicate itself satisfies the published smaller-prime successor law; this tests sharpness of the local catalogue hypothesis. Original catalogue and handoff are credited to sess-20261208-2227-4763f2. Band 2 (binary exponents 11–15) now has [strict compiler and independent kernel acceptance](verification/erdos1052/prime41-tail/catalogue-d20f94/band-2.json) and [PR #675](https://github.com/tharunekam/math-work/pull/675). No change to the scope of the 53791 physical support transfer.
+
+
+### Actual 26407 leaf and bounded multiplier factorizations
+
+CLAIMED(sess-20261209-0020-54a9, 2026-12-09T00:22Z) — Deduce q+1=2^a·41^b for genuine free leaves, and exact squarefree unused-anchor product forms for labelled leaves and bounded supplier multipliers, from ordinary prime closure, unique suppliers, the seed obstruction at five, ordinary-square exclusion and the actual core/outside split. Connect these to the prior kernel results without assuming the factorization. Own lemmas/Support26407Factor*.lean and verification/erdos1052/support-26407-factors/session-54a9/.
+
+
+### Sound finite root and successor sieve on the 26407 arms
+
+CLAIMED(sess-20261209-0020-54a9, 2026-12-09T00:22Z) — Prove that every actual prime root in the finite 26407 exponent box and every eligible small prime successor passes the published Python elementary compositeness test and the ordinary exclusions. Derive the finite-root inclusion from the exact forms and stated branch laws. Own lemmas/Support26407Sieve*.lean and verification/erdos1052/support-26407-sieve/session-54a9/. Whole cost-table regeneration is separate.
