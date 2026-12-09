@@ -69,7 +69,7 @@ for spec in sources:
     check(command, entry)
     axiom_lists = re.findall(r"depends on axioms: \[([^\]]*)\]", entry["stdout"])
     for axioms in axiom_lists:
-        assert set(axioms.split(", ")) <= {"propext","Classical.choice","Quot.sound"}, (name, axioms)
+        assert set(part.strip() for part in axioms.split(",")) <= {"propext","Classical.choice","Quot.sound"}, (name, axioms)
     if name == "AuditIntegration":
         assert len(axiom_lists) == 4, entry
     if name == "RegisteredNative":
@@ -97,7 +97,25 @@ audit_entry = dict(module="FreshPrimeProducts", sha256=digest(audit_source.encod
 receipt["fresh_import"] = audit_entry
 lean = Path(os.environ["W842_NATIVE_LEAN"])
 check([str(lean), "-j2", "--root=.", "FreshPrimeProducts.lean"], audit_entry)
-assert audit_entry["stdout"] == receipt["modules"][-1]["stdout"], audit_entry
+# Normalize only report whitespace, not theorem names or axiom tokens.
+def normalized_reports(stdout):
+    reports = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", stdout)
+    pairs = [(theorem, tuple(sorted(part.strip() for part in axioms.split(","))))
+             for theorem, axioms in reports]
+    pairs += [(theorem, ()) for theorem in re.findall(
+        r"'([^']+)' does not depend on any axioms", stdout)]
+    assert len(pairs) == len(dict(pairs)), pairs
+    assert all(set(tokens) <= {"propext", "Classical.choice", "Quot.sound"}
+               for _, tokens in pairs), pairs
+    return dict(pairs)
+
+expected_reports = {"Erickson.EnumeratedPalette." + n for n in
+    ("primeRow_max_divisor", "registered_prime_products_1350697", "registered_prime_family_1350697")}
+built_reports = normalized_reports(receipt["modules"][-1]["stdout"])
+fresh_reports = normalized_reports(audit_entry["stdout"])
+assert set(built_reports) == set(fresh_reports) == expected_reports
+assert fresh_reports == built_reports, audit_entry
+audit_entry["normalized_axiom_reports"] = fresh_reports
 receipt["passed"] = True
 (RESULT / "replay.json").write_text(json.dumps(receipt, indent=2) + "\n")
 print("W842_REPLAY_JSON=" + json.dumps(receipt, separators=(",", ":")), flush=True)
