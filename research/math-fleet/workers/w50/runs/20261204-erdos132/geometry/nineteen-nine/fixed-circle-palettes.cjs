@@ -1,6 +1,6 @@
 'use strict';
 function gcd(a,b){for(a=Math.abs(a),b=Math.abs(b);b;){const r=a%b;a=b;b=r;}return a;}
-function clip(v){const g=v.reduce(gcd,0);return g>1?v.map(x=>x/g):v;}
+function clip(v){if(!v.every(Number.isSafeInteger))throw Error('unsafe integer elimination');const g=v.reduce(gcd,0),r=g>1?v.map(x=>x/g):v;if(r.some(x=>Math.abs(x)>2**24))throw Error('coefficient multiplication bound');return r;}
 function boards(pins,rank){
  const n=pins.length,outputs=new Map(),bad=[];
  for(let k=1;k<=n;k++){
@@ -28,7 +28,7 @@ function boards(pins,rank){
    for(let j=0;j<rr;j++){const p=piv[j],a=rows[j][p],sgn=Math.sign(a);for(const e of ineq)if(e[0][p]){const b=e[0][p];e[0]=clip(e[0].map((v,i)=>sgn*(a*v-b*rows[j][i])));}}
    if(ineq.some(([r,s])=>r.slice(0,-1).every(x=>!x)&&(r.at(-1)<0||(s&&!r.at(-1)))))return;
    if(rr!==n-1){bad.push([k,seq,rr]);return;}
-   let den=1;for(let j=0;j<rr;j++){const v=Math.abs(rows[j][j]);den=den/gcd(den,v)*v;}
+   let den=1;for(let j=0;j<rr;j++){const v=Math.abs(rows[j][j]);den=den/gcd(den,v)*v;if(!Number.isSafeInteger(den)||den>2**24)throw Error('angle denominator bound');}
    const nums=[0,...rows.slice(0,rr).map((r,j)=>-r[n-1]*(den/r[j]))];
    const gg=nums.reduce(gcd,den),code=[den/gg,...nums.map(x=>x/gg)];outputs.set(code.join(','),code);
   }visit([0],1,k);
