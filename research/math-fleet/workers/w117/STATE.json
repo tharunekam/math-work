@@ -2757,5 +2757,64 @@
     "kernel_verdict": null,
     "root_proved": false,
     "note": "Fresh committed-byte strict ordered-RUP replay of V34-V42 succeeded against exact original CNF and cached V33 premises. V33 underlying proof tapes were not freshly replayed."
+  },
+  "latest_automation_audit": {
+    "observed_at": "2026-12-09T17:25:00Z",
+    "branch_head": "8cc5986acb71291fc670e05094fbc56f5fc5dbfc",
+    "multipath_170": {
+      "workflow": 47503304015,
+      "job": 145621928726,
+      "job_conclusion": "failure",
+      "steps_observed": [
+        {
+          "name": "Verify raw inputs and produce ordinary Lean modules",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check and checkpoint each independent group and the combined reduction",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "upload-artifact",
+          "status": "pending"
+        }
+      ],
+      "logs": "GitHub job-log endpoint returned 404 BlobNotFound on two reads; workflow artifact list empty.",
+      "durable_receipts_found": 3,
+      "durable_receipts": [
+        "HistoricalMulti00.receipt",
+        "HistoricalMulti01.receipt",
+        "HistoricalMulti02.receipt"
+      ],
+      "receipt_runs": [
+        47502695297,
+        47502695297,
+        47502695297
+      ],
+      "interpretation": "No source-level Lean error or theorem counterexample is established by the available evidence. The job/run metadata is internally inconsistent (run completed failure while final checking step remains in_progress); exact failure cause remains unavailable. Do not count all 170 as kernel accepted."
+    },
+    "ownership": {
+      "renewal_workflow": 48243745719,
+      "event": "push",
+      "observed_status": "queued",
+      "conclusion": null,
+      "renewed": false,
+      "note": "Original planner renewal was not duplicated or treated as successful."
+    },
+    "confirmed_successes": {
+      "historical_partition": {
+        "workflow": 47503778393,
+        "job": 145623392932,
+        "conclusion": "success"
+      },
+      "original_432_groups": {
+        "workflow": 47501434515,
+        "job": 145616130741,
+        "conclusion": "success"
+      }
+    },
+    "root_proved": false,
+    "next_action": "Recover runner logs or a signed partial artifact for multipath run; otherwise redesign only the kernel-check execution into independently bounded jobs after confirming no extant run owns those exact module checks. Keep numerical solver assignments untouched."
   }
 }
