@@ -1,0 +1,117 @@
+{
+  "module": "ResidualFinsetSearch6070",
+  "session": "sess-20261209-0315-6070",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "inputs": {
+    "ResidualFinsetSearch6070.lean": "7711c4ac4e430e2ca7f5b93ddee74338ca5edce5d8a93562fa576427bf1a70c0",
+    "AuditResidualFinsetSearch6070.lean": "1cc1773003a80d980d3f47c9c521180520dab55004bf3973af5e587cd14ce887",
+    "ResidualDyadicSearch6070.lean": "b574b7232e89149bf08c8a110af82d003a85270b036df60e5b4f884cb51fb98b",
+    "ResidualFactorSearch6070.lean": "0a5b89237ab3f6c0263b5eff2705697c48eb9b19a267e6cc83448726788e4589",
+    "Sort.lean": "fcd03de4b5224d42fb39593bb8c90027a11d0d0c59fe12de2e9f506c546bfe9d",
+    "Basic.lean": "1305c143ee5528281992dc083faa3c881c2e7c0f3d09b127de4f58987182d1f2"
+  },
+  "commands": [
+    {
+      "name": "version",
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "cwd": "/tmp/6070-finset/stage",
+      "exit": 0,
+      "elapsed_seconds": 0.124,
+      "stdout": {
+        "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+        "text": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    {
+      "name": "search-path",
+      "command": [
+        "printenv",
+        "LEAN_PATH"
+      ],
+      "cwd": "/tmp/6070-finset/stage",
+      "exit": 0,
+      "elapsed_seconds": 0.012,
+      "stdout": {
+        "sha256": "94022290d0e1459d53be4ed29588968108eadad414c14f441ac7fd1a05d8e966",
+        "text": "/tmp/6070-finset/stage:/tmp/6070-enum:/tmp/6070-dyadic:/tmp/6070-finset/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/6070-finset/packages/Qq/.lake/build/lib/lean:/tmp/6070-finset/packages/aesop/.lake/build/lib/lean:/tmp/6070-finset/packages/batteries/.lake/build/lib/lean:/tmp/6070-finset/packages/importGraph/.lake/build/lib/lean:/tmp/6070-finset/packages/mathlib/.lake/build/lib/lean:/tmp/6070-finset/packages/plausible/.lake/build/lib/lean:/tmp/6070-finset/packages/proofwidgets/.lake/build/lib/lean\n"
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    {
+      "name": "compile",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-o",
+        "ResidualFinsetSearch6070.olean",
+        "ResidualFinsetSearch6070.lean"
+      ],
+      "cwd": "/tmp/6070-finset/stage",
+      "exit": 0,
+      "elapsed_seconds": 14.972,
+      "stdout": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    {
+      "name": "kernel",
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "ResidualFinsetSearch6070"
+      ],
+      "cwd": "/tmp/6070-finset/stage",
+      "exit": 0,
+      "elapsed_seconds": 16.151,
+      "stdout": {
+        "sha256": "1fb2f5f22bd3bc442785c3237c367af001fab3715092bd4354c4ce53987f09c0",
+        "text": "replaying ResidualFinsetSearch6070\n"
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    {
+      "name": "axioms",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "AuditResidualFinsetSearch6070.lean"
+      ],
+      "cwd": "/tmp/6070-finset/stage",
+      "exit": 0,
+      "elapsed_seconds": 7.609,
+      "stdout": {
+        "sha256": "bd4fdc364c28ab1966655ec519dd763bd9fa7124cd6beceb15539fa1a79ac9f4",
+        "text": "'ResidualEffectiveBound.sort_mem_dyadicFactorSearch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ResidualEffectiveBound.mem_dyadicFinsetSearch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    }
+  ],
+  "LEAN_PATH": "/tmp/6070-finset/stage:/tmp/6070-enum:/tmp/6070-dyadic:/tmp/6070-finset/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/6070-finset/packages/Qq/.lake/build/lib/lean:/tmp/6070-finset/packages/aesop/.lake/build/lib/lean:/tmp/6070-finset/packages/batteries/.lake/build/lib/lean:/tmp/6070-finset/packages/importGraph/.lake/build/lib/lean:/tmp/6070-finset/packages/mathlib/.lake/build/lib/lean:/tmp/6070-finset/packages/plausible/.lake/build/lib/lean:/tmp/6070-finset/packages/proofwidgets/.lake/build/lib/lean",
+  "object_sha256": "a73cb21ba16da6fe099b258a6a53fabacaee6d841fbe7a1501496e491c155e7c",
+  "status": "passed"
+}
