@@ -1,0 +1,113 @@
+name: Archive the verified W854 proof and read seven official first-filing priorities on Windows
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-registered-first-filing-windows.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  lookup:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - name: Preserve the official HTTPS payloads for every exact candidate path
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea
+        with:
+          script: |
+            const fs = require('node:fs');
+            const crypto = require('node:crypto');
+            fs.mkdirSync('results', {recursive:true});
+            const groups = {"w843":["proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean","proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean","proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean","proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean"],"w854":["reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.lean","proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H1.lean","proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H2.lean"]};
+            const endpoints = [
+              ['signed-queue', '/api/queue', {}],
+              ['pending-excluding-owner', '/api/pending', {by:'tharunekam'}],
+              ['pending-excluding-upstream', '/api/pending', {by:'lefttosolve2'}],
+            ];
+            const observations = await Promise.all(Object.entries(groups).flatMap(([group,paths]) => endpoints.map(async ([key, pathname, extra]) => {
+              const url = new URL(pathname, 'https://www.lefttosolve.com');
+              url.search = new URLSearchParams({view:'earliest', ...extra, paths:paths.join(',')});
+              const started_at = new Date().toISOString();
+              const response = await fetch(url, {signal:AbortSignal.timeout(20000),headers:{'Accept':'application/json','Cache-Control':'no-cache'}});
+              const raw = Buffer.from(await response.arrayBuffer());
+              const asof = new Date().toISOString();
+              fs.writeFileSync('results/'+group+'-'+key+'.json',raw);
+              const record = {group,key,requested:url.href,final_url:response.url,started_at,completed_at:asof,status:response.status,date:response.headers.get('date'),sha256:crypto.createHash('sha256').update(raw).digest('hex'),body:raw.toString('utf8')};
+              console.log('OFFICIAL_PRIORITY '+JSON.stringify(record));
+              if (!response.ok) throw Error(key+' HTTPS '+response.status);
+              const v = JSON.parse(record.body);
+              if (!v.earliest || typeof v.earliest!=='object' || Array.isArray(v.earliest) || (key==='signed-queue' && v.live!==true)) throw Error(key+' invalid official schema');
+              return record;
+            })));
+            fs.writeFileSync('results/observations.json',JSON.stringify({groups,observations},null,2)+'\n');
+      - name: Read the original three clean verdicts and preserve the exact unmodified stock ZIP
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -X utf8 -I - <<'PY'
+          import hashlib, io, json, pathlib, subprocess, zipfile
+          results=pathlib.Path("results")
+          results.mkdir(exist_ok=True)
+          output=results/"stock"
+          output.mkdir(exist_ok=True)
+          raw=subprocess.check_output(["gh","api","repos/tharunekam/math-work/actions/artifacts/16246613658/zip"])
+          assert len(raw)==134804 and hashlib.sha256(raw).hexdigest()=="dcc9bea7f41277d15f0986eb7810ee3a99a7ec340fac7422c9f3a13d2d209a12"
+          (output/"W854-pristine-stock.zip").write_bytes(raw)
+          paths=["reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.lean","proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H1.lean","proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H2.lean"]
+          with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+              names={pathlib.PurePosixPath(k).name:k for k in archive.namelist() if not k.endswith("/")}
+              for p in paths:
+                  stem=pathlib.PurePosixPath(p).stem
+                  for suffix in [".verdict.json",".log",".exit"]:
+                      f=stem+suffix
+                      data=archive.read(names[f])
+                      (output/f).write_bytes(data)
+                      if suffix==".exit": assert data.strip()==b"0"
+                      if suffix==".verdict.json":
+                          v=json.loads(data)
+                          assert v["file"]==p and v["verdict"]=="accepted" and v["ok"] and v["errors"]==[]
+                          assert v["reason"]=="kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+                          print("FRESH_STOCK_ORIGINAL "+json.dumps({"file":p,"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data),"verdict":v["verdict"]}),flush=True)
+              for f in ("files.txt","lean-version.txt","registered-targets.json"):
+                  if f in names:(output/f).write_bytes(archive.read(names[f]))
+          PY
+      - name: Commit the unchanged stock archive and raw public priority responses to W47
+        if: always()
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea
+        with:
+          script: |
+            const fs=require('node:fs'), path=require('node:path'), crypto=require('node:crypto');
+            const owner='tharunekam', repo='math-work', ref='heads/research/math-fleet/w47';
+            const root='results', prefix='research/math-fleet/workers/w47/reconciliation/registered-source-and-filing/'+context.runId+'/';
+            const name=/^(w843|w854)-(signed-queue|pending-excluding-owner|pending-excluding-upstream)\.json$/;
+            const entries=[];
+            if(fs.existsSync(root)) for(const f of fs.readdirSync(root)){
+              if(f==='observations.json'||name.test(f)) entries.push([f,fs.readFileSync(path.join(root,f))]);
+            }
+            if(fs.existsSync('results/stock')) for(const f of fs.readdirSync('results/stock')){
+              entries.push(['stock/'+f,fs.readFileSync('results/stock/'+f)]);
+            }
+            if(!entries.length)throw Error('no official responses or stock archive recovered');
+            const tree=[];
+            for(const [f,bytes] of entries){
+              const blob=await github.rest.git.createBlob({owner,repo,encoding:'base64',content:bytes.toString('base64')});
+              tree.push({path:prefix+f,mode:'100644',type:'blob',sha:blob.data.sha});
+            }
+            for(let retry=0;retry<5;retry++){
+              const old=(await github.rest.git.getRef({owner,repo,ref})).data.object.sha;
+              const base=(await github.rest.git.getCommit({owner,repo,commit_sha:old})).data.tree.sha;
+              const nt=(await github.rest.git.createTree({owner,repo,base_tree:base,tree})).data.sha;
+              if(nt===base){console.log('W47_RECEIPT '+old);return;}
+              const next=(await github.rest.git.createCommit({owner,repo,message:'W854 and W843: archive immutable accepted stock bytes and the live exact-path filing observations (0 sorry)',tree:nt,parents:[old]})).data.sha;
+              try {await github.rest.git.updateRef({owner,repo,ref,sha:next,force:false});console.log('W47_RECEIPT '+next);return;}
+              catch(error){if(![409,422].includes(error.status)||retry===4)throw error;}
+            }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W843-W854-pristine-stock-and-first-party-priority
+          path: results/
+          retention-days: 14
