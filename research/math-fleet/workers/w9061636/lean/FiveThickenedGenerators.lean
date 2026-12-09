@@ -33,7 +33,7 @@ successive mixed-characteristic thickening. -/
 theorem power_first_order {B:Type*} [CommRing B] (x z v:B) (m:ℕ) :
     ∃w:B,(x+z*v)^(m+1)=x^(m+1)+z*((m+1:B)*x^m*v)+z^2*w := by
   induction m with
-  | zero=>exact ⟨0,by simp; ring⟩
+  | zero=>exact ⟨0,by simp⟩
   | succ m ih=>
     obtain ⟨w,e⟩:=ih
     refine ⟨x*w+z*v*w+(m+1:B)*x^m*v^2,?_⟩

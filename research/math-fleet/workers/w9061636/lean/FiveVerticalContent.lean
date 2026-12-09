@@ -39,10 +39,10 @@ theorem common_vertical_content {R:Type*} [CommRing R] [IsDomain R]
   have smaller : I≤Ideal.span ({d*π}:Set R) := by
     apply Ideal.span_le.mpr
     rintro t (⟨n,rfl⟩|⟨n,rfl⟩)
-    · rw [hu,coeff_C_mul,Ideal.mem_span_singleton]
-      exact mul_dvd_mul_left d (div U bad.1 n)
-    · rw [hv,coeff_C_mul,Ideal.mem_span_singleton]
-      exact mul_dvd_mul_left d (div V bad.2 n)
+    · rw [hu,coeff_C_mul]
+      exact Ideal.mem_span_singleton.mpr (mul_dvd_mul_left d (div U bad.1 n))
+    · rw [hv,coeff_C_mul]
+      exact Ideal.mem_span_singleton.mpr (mul_dvd_mul_left d (div V bad.2 n))
   obtain ⟨z,hz⟩ := Ideal.mem_span_singleton.mp (smaller (Submodule.IsPrincipal.generator_mem I))
   have ez : 1=π*z := mul_left_cancel₀ hd (by
     change d*1=d*(π*z)
