@@ -6,7 +6,7 @@
   "run_id": "w47-a154258-20261204",
   "status": "IN_PROGRESS",
   "timestamp_utc": "2026-12-04T22:14:03Z",
-  "updated_utc": "2026-12-09T19:50:00Z",
+  "updated_utc": "2026-12-09T20:40:00Z",
   "upstream_base": "11978ba2c65c65b87f0594127d407432ffb7174a",
   "latest_canonical_main_with_matching_statement": "fb4c478733fb3056ff8e98e8a745ff72942a51ff",
   "statement_sha256": "5bf5fa4dd69bea6719ca818c4df2dd943658cf1492dbd9e2b0d664fbb81a9f7d",
@@ -11801,7 +11801,7 @@
   },
   "sun_ten_factor_chunked_native": {
     "run": 48326694531,
-    "status": "QUEUED",
+    "status": "FAILED_KERNEL_MEMORY_ON_FINAL_MASK_BLOCKS",
     "source_commit": "97fe34b8600a9402c0be1486a228ca1cff2b9a5d",
     "workflow_commit": "8e123345ee8a752ade5c00fe83c5c243387913b8",
     "workflow_path": ".github/workflows/w47-sun-ten-factor-optimality-windows.yml",
@@ -11823,7 +11823,36 @@
     ],
     "native_result": "PENDING",
     "accepted_memory_pilot": 48315983534,
-    "universal_sun_root": "OPEN"
+    "universal_sun_root": "OPEN",
+    "completed_run": 48326694531,
+    "job": 148383646683,
+    "artifact": 16308680494,
+    "artifact_sha256": "f25e05695f6052fa57a333a7f9d82335ddf1e975ad6f866ed5d559b2aa17b703",
+    "modules": 438,
+    "accepted_modules": 91,
+    "diagnostics_passed": false,
+    "failed_modules": [
+      {
+        "name": "TenFactorMaskBlock077",
+        "start": 4928,
+        "count": 64,
+        "diagnostic": "kernel excessive memory consumption at decide +kernel"
+      },
+      {
+        "name": "TenFactorMaskBlock078",
+        "start": 4992,
+        "count": 64,
+        "diagnostic": "kernel excessive memory consumption at decide +kernel"
+      },
+      {
+        "name": "TenFactorMaskBlock079",
+        "start": 5056,
+        "count": 64,
+        "diagnostic": "kernel excessive memory consumption at decide +kernel"
+      }
+    ],
+    "observed_from_job_log": true,
+    "next_repair": "Split each 64-mask checked block into eight 8-mask blocks, retain the same maskBlockChecked theorem and exact interval coverage, then rerun the full native dependency chain. Do not claim endpoint acceptance."
   },
   "certified_prime_competitor_128_08": {
     "source_commit": "4bbd85bfa5941f208dbd3c4f37e7d6998f87367f",
