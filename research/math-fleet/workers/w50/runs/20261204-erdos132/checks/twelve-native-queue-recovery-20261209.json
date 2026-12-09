@@ -1,0 +1,180 @@
+{
+  "observed_at": "2026-12-09T13:54:29Z",
+  "workflow": ".github/workflows/w50-twelve-site-native.yml",
+  "repair_commit": "1ec7fe3c34841c328b4659b622c7a449cd90712c",
+  "scope": "Restore replacement of unstarted obsolete jobs in the owned legacy twelve-site concurrency group.",
+  "preflight": [
+    {
+      "id": 48229312821,
+      "jobs": [
+        {
+          "id": 148048810272,
+          "status": "completed",
+          "conclusion": "success",
+          "runner": "GitHub Actions 1000038101",
+          "steps": []
+        },
+        {
+          "id": 148048810662,
+          "status": "queued",
+          "conclusion": null,
+          "runner": "",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "id": 48113625847,
+      "jobs": [
+        {
+          "id": 147645017225,
+          "status": "completed",
+          "conclusion": "failure",
+          "runner": "GitHub Actions 1000036910",
+          "steps": []
+        },
+        {
+          "id": 147645017691,
+          "status": "completed",
+          "conclusion": "success",
+          "runner": "GitHub Actions 1000036068",
+          "steps": []
+        },
+        {
+          "id": 148035849252,
+          "status": "queued",
+          "conclusion": null,
+          "runner": "",
+          "steps": []
+        },
+        {
+          "id": 148035849269,
+          "status": "queued",
+          "conclusion": null,
+          "runner": "",
+          "steps": []
+        },
+        {
+          "id": 148035849336,
+          "status": "queued",
+          "conclusion": null,
+          "runner": "",
+          "steps": []
+        },
+        {
+          "id": 148035849347,
+          "status": "queued",
+          "conclusion": null,
+          "runner": "",
+          "steps": []
+        },
+        {
+          "id": 148035849386,
+          "status": "queued",
+          "conclusion": null,
+          "runner": "",
+          "steps": []
+        },
+        {
+          "id": 148035849392,
+          "status": "queued",
+          "conclusion": null,
+          "runner": "",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "id": 48303949876,
+      "jobs": []
+    }
+  ],
+  "preserved_results": [
+    {
+      "run": 48229312821,
+      "job": 148048810272,
+      "status": "SOURCE_RENDER_REPRODUCTION_ACCEPTED",
+      "log_commit": "4c360acd089abc63740d25d44a55174793fb31fb",
+      "log": "research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/20261209-twelve-legacy-render-48229312821.log",
+      "artifacts": [
+        {
+          "id": 16283663946,
+          "name": "w50-twelve-site-render",
+          "digest": "sha256:ec35c9865ef7cf6d813ba20d60010ada0054cf6fe1fc277c19243f82bb5622b4",
+          "bytes": 472186
+        }
+      ]
+    },
+    {
+      "run": 48113625847,
+      "job": 147645017225,
+      "status": "BASIS_COMPILATION_FAILED",
+      "log_commit": "521004a36208bcfe6337aad6a19b0c39a618d94a",
+      "log": "research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/20261209-twelve-legacy-basis-48113625847.log",
+      "summary": {
+        "accepted": 35,
+        "failed": 8,
+        "needed": 90
+      },
+      "failure_lines": [
+        "FAILED DiameterFrame DiameterFrame.lean:13:4: error: Ambiguous term\r",
+        "FAILED EndpointDeletions EndpointDeletions.lean:65:28: error: unexpected token 'omit'; expected rcasesPat\r",
+        "FAILED EvenDiameterTwelve EvenDiameterTwelve.lean:42:47: error(lean.unknownIdentifier): Unknown identifier `j!`\r",
+        "FAILED PuncturedWalkSteps PuncturedWalkSteps.lean:6:33: error: Ambiguous term\r",
+        "FAILED RegularDeletion RegularDeletion.lean:33:6: error(lean.unknownIdentifier): Unknown constant `Complex.finrank_real_complex`\r",
+        "FAILED SixPinMeasurements SixPinMeasurements.lean:62:53: error: maximum recursion depth has been reached\r",
+        "FAILED SixPinPairCensus SixPinPairCensus.lean:28:15: error: unexpected token 'omit'; expected '[', '{', '|', '⦃' or term\r",
+        "FAILED SixPinRuleCore SixPinRuleCore.lean:33:45: error: unexpected token 'matches'; expected '_' or identifier\r"
+      ],
+      "artifacts": [
+        {
+          "id": 16247247475,
+          "name": "w50-twelve-site-basis-0",
+          "digest": "sha256:701931e86df60007497d6c48538c13b13e67e85f19d55d5a4191e628c331c6f1",
+          "bytes": 5058241
+        },
+        {
+          "id": 16231390395,
+          "name": "w50-twelve-site-render",
+          "digest": "sha256:40df8faba662ae8718ba92f0333407736ec524e919c31aa7723c0da641687836",
+          "bytes": 472185
+        }
+      ]
+    }
+  ],
+  "registered_recovery": {
+    "run": 48317454197,
+    "status": "queued",
+    "source_commit": "1ec7fe3c34841c328b4659b622c7a449cd90712c"
+  },
+  "observed_predecessors": [
+    {
+      "run": 48229312821,
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "run": 48113625847,
+      "status": "queued",
+      "conclusion": null
+    }
+  ],
+  "separately_protected_active_compiler": {
+    "run": 48256830109,
+    "job": 148272164282,
+    "scope": "uncapped eleven full"
+  },
+  "historical_coordinate_twelve_reconciliation": {
+    "run": 48057689145,
+    "job": 147447358780,
+    "failed_module": "CappedStarElimination",
+    "failed_blob": "c773e78017c56d4a99cb8e3bd8e1e32c89c2a6d4",
+    "existing_repair_commit": "58a71f6e2b702863fba8edd154b9cb9578b947c1",
+    "current_blob": "a6a12b3308162c1143b2735035df6c313f61c06a",
+    "exact_repair": "unfold extend at hp → dsimp only [extend] at hp",
+    "recovered_workflow": ".github/workflows/w50-coordinate-twelve-recovered.yml",
+    "recovered_run": 48245714183,
+    "status": "queued"
+  },
+  "native_final_theorem_status": "PENDING"
+}
