@@ -17,7 +17,9 @@ def ycoord {k:Type*} [CommRing k] (P:k[X]) : doubleCover P:=QuadraticAlgebra.ome
 def evalPoint {k:Type*} [CommRing k] (P:k[X]) (u v:k) (rel:v^2=P.eval u) : doubleCover P→+*k where
   toFun z:=z.re.eval u+z.im.eval u*v
   map_zero':=by simp
-  map_one':=by simp
+  map_one':=by
+    change (1 : k[X]).eval u + (0 : k[X]).eval u * v = 1
+    simp
   map_add' a b:=by simp;ring
   map_mul' a b:=by
     simp [QuadraticAlgebra.re_mul,QuadraticAlgebra.im_mul]
