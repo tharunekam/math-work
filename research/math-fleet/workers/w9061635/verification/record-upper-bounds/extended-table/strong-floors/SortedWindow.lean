@@ -106,8 +106,8 @@ theorem no_count_sorted {k t u M m : ℕ} (xs : List ℕ)
       go (p::ps) (r+1) a = if M*(M+1) < a*((p::ps).take (r+1)).prod then true
       else go ps r (a*p) && go ps (r+1) a := rfl
   change go xs k 1=true at checked
-  by_contra! over
-  obtain ⟨S,sub,size⟩ := Finset.exists_subset_card_eq over
+  by_contra! overshoot
+  obtain ⟨S,sub,size⟩ := Finset.exists_subset_card_eq overshoot
   let D := ∏ p ∈ S,p
   have prime : ∀ p ∈ S,p.Prime := fun p hp => (Nat.mem_primeFactors.mp (sub hp)).1
   have div : D ∣ m*(m+1) := (Finset.prod_dvd_prod_of_subset S _ id sub).trans (m*(m+1)).prod_primeFactors_dvd

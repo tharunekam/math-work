@@ -14,7 +14,7 @@ private theorem even_extension_card {x : ℕ} (odd : x%2=1) :
   rw [Nat.primeFactors_mul (by decide : (2:ℕ) ≠ 0) pos,Nat.prime_two.primeFactors]
   simpa only [Finset.singleton_union] using Finset.card_insert_of_notMem no
 
-theorem odd22_in_nine {x : ℕ} (odd : x%2=1) (cap : x ≤ 167794296636709341357863056769895) (over : 22 ≤ x.primeFactors.card) :
+theorem odd22_in_nine {x : ℕ} (odd : x%2=1) (cap : x ≤ 167794296636709341357863056769895) (overshoot : 22 ≤ x.primeFactors.card) :
     x ∈ ({133532257844637925677812008996395,143185192146659944401509262658785,156055771216022636033105600875305,162491060750703981848903769983565,165708705518044654756802854537695,150435075293326270700319858236445,163957329252276946718326137628485,162799602029764046374318750694235,167385506312292611060919278882805}:Finset ℕ) := by
   let X : Finset ℕ := {133532257844637925677812008996395,143185192146659944401509262658785,156055771216022636033105600875305,162491060750703981848903769983565,165708705518044654756802854537695,150435075293326270700319858236445,163957329252276946718326137628485,162799602029764046374318750694235,167385506312292611060919278882805}
   let doubled : Finset ℕ := {267064515689275851355624017992790,286370384293319888803018525317570,312111542432045272066211201750610,324982121501407963697807539967130,331417411036089309513605709075390,300870150586652541400639716472890,327914658504553893436652275256970,325599204059528092748637501388470,334771012624585222121838557765610}
@@ -102,9 +102,9 @@ private theorem below_167385506312292611060919278882806 : (167385506312292611060
     (by decide +kernel) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 
 theorem every_odd_extreme_has_sparse_neighbours {x : ℕ} (odd : x%2=1) (cap : x ≤ 167794296636709341357863056769895)
-    (over : 22 ≤ x.primeFactors.card) :
+    (overshoot : 22 ≤ x.primeFactors.card) :
     (x-1).primeFactors.card < 12 ∧ (x+1).primeFactors.card < 12 := by
-  have member := odd22_in_nine odd cap over
+  have member := odd22_in_nine odd cap overshoot
   simp only [mem_insert,mem_singleton] at member
   rcases member with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact ⟨below_133532257844637925677812008996394,below_133532257844637925677812008996396⟩
@@ -141,14 +141,14 @@ theorem level34_odd_side_at_most_21 {m : ℕ} (pos : 1 ≤ m) (within : m ≤ 16
   rw [←Nat.primeFactors_mul (by omega : m ≠ 0) (by omega : m+1 ≠ 0)] at union
   constructor
   · intro odd
-    by_contra! over
+    by_contra! overshoot
     have maxCard := odd_card_at_most_22 odd (by omega)
-    have fewer := (every_odd_extreme_has_sparse_neighbours odd (by omega) over).2
+    have fewer := (every_odd_extreme_has_sparse_neighbours odd (by omega) overshoot).2
     omega
   · intro odd
-    by_contra! over
+    by_contra! overshoot
     have maxCard := odd_card_at_most_22 odd (by omega)
-    have fewer := (every_odd_extreme_has_sparse_neighbours odd (by omega) over).1
+    have fewer := (every_odd_extreme_has_sparse_neighbours odd (by omega) overshoot).1
     rw [Nat.add_sub_cancel] at fewer
     omega
 

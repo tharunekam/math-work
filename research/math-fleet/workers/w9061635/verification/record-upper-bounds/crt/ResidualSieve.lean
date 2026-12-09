@@ -82,8 +82,8 @@ theorem no_count_of_small_support_sieve {k M lo mid hi f u j : ℕ}
         d ≤ M*(M+1) ∧ (4*d+1).sqrt^2 = 4*d+1)) = ∅)
     {m : ℕ} (pos : 1 ≤ m) (small : m ≤ M) : (m*(m+1)).primeFactors.card < k := by
   classical
-  by_contra! over
-  obtain ⟨S,sub,size⟩ := Finset.exists_subset_card_eq over
+  by_contra! overshoot
+  obtain ⟨S,sub,size⟩ := Finset.exists_subset_card_eq overshoot
   have pr : ∀ p ∈ S,p.Prime := fun p hp => (Nat.mem_primeFactors.mp (sub hp)).1
   have hdiv := (Finset.prod_dvd_prod_of_subset S _ id sub).trans (m*(m+1)).prod_primeFactors_dvd
   obtain ⟨value,inc,within⟩ := support_in_small_primorial_window pos small S size pr hdiv

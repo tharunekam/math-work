@@ -33,7 +33,7 @@ theorem known_upper_family (i : Fin 11) :
   · exact upper_exact_34.2
 
 theorem finite_window_necessary (i : Fin 11) (m : ℕ) (pos : 1 ≤ m)
-    (over : i.val+25 ≤ (m*(m+1)).primeFactors.card)
+    (overshoot : i.val+25 ≤ (m*(m+1)).primeFactors.card)
     (first : ¬∃ r : ℕ, 1 ≤ r ∧ r < m ∧ ∃ S : Finset ℕ, S.card=i.val+24 ∧
       (∀ p ∈ S,p.Prime) ∧ (∏ p ∈ S,p) ∣ r*(r+1)) :
     let lower : Fin 11 → ℕ := ![1800000000000000000,18000000000000000000,180000000000000000000,1601991297602767695658,16725280171580233835800,177792166982737481308293,2003615966030675297856330,22932432907404912775664091,268417245403886075431841150,3164592651606078362870770337,38628776202971785578467849921]

@@ -76,9 +76,9 @@ theorem member_of_sparse_prime_window {k z H lo mid hi f u j : ℕ} (X : Finset 
       ∀ R ∈ (A\F).powersetCard j,
         let d := (∏ p ∈ R,p)*(∏ p ∈ F,p)
         d ≤ H → d ∈ X)
-    (pos : 0 < z) (small : z ≤ H) (over : k ≤ z.primeFactors.card) : z ∈ X := by
+    (pos : 0 < z) (small : z ≤ H) (overshoot : k ≤ z.primeFactors.card) : z ∈ X := by
   classical
-  obtain ⟨S,sub,size⟩ := Finset.exists_subset_card_eq over
+  obtain ⟨S,sub,size⟩ := Finset.exists_subset_card_eq overshoot
   have pr : ∀ p ∈ S,p.Prime := fun p hp => (Nat.mem_primeFactors.mp (sub hp)).1
   have div := (Finset.prod_dvd_prod_of_subset S _ id sub).trans z.prod_primeFactors_dvd
   obtain ⟨value,inc,within⟩ := support_in_bounded_number pos small S size pr div

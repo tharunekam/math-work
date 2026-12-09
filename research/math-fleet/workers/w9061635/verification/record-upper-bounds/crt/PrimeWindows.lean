@@ -36,8 +36,8 @@ theorem no_count_before_prime_prefix {k t M m : ℕ}
     (size : ((range (t+1)).filter Nat.Prime).card=k)
     (bound : M*(M+1) < ∏ p ∈ (range (t+1)).filter Nat.Prime,p)
     (positive : 1 ≤ m) (small : m ≤ M) : (m*(m+1)).primeFactors.card < k := by
-  by_contra! over
-  obtain ⟨S,sub,card⟩ := Finset.exists_subset_card_eq over
+  by_contra! overshoot
+  obtain ⟨S,sub,card⟩ := Finset.exists_subset_card_eq overshoot
   have prime : ∀ p ∈ S,p.Prime := fun p hp => (Nat.mem_primeFactors.mp (sub hp)).1
   have low := prime_prefix_le t S (size.trans card.symm) prime
   have div := (Finset.prod_dvd_prod_of_subset S _ id sub).trans (m*(m+1)).prod_primeFactors_dvd
