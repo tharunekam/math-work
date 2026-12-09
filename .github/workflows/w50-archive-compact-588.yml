@@ -1,0 +1,65 @@
+name: Archive W50's 588 checked compact modules
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-archive-compact-588.yml
+permissions:
+  actions: read
+  contents: write
+jobs:
+  preserve:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w50
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/receipts
+      - name: Verify the exact source, object, and complete checker output for all 588 modules
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUT: research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/20261209-compact-h5-stock-588.zip
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/16242664316/zip > "$OUT"
+          echo "d8e41d526b49c0f005d23af35825ead058a1d5c88f6b45efefe23a414355816e  $OUT" | sha256sum -c
+          python3 - <<'PY'
+          import hashlib, json, os, zipfile
+          from pathlib import Path
+          def sha(data): return hashlib.sha256(data).hexdigest()
+          def git_blob(data): return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\x00'+data).hexdigest()
+          with zipfile.ZipFile(os.environ['OUT']) as z:
+              names=z.namelist()
+              assert len(names)==len(set(names))
+              manifest,=[n for n in names if Path(n).name=='receipt.json']
+              root=manifest[:-len('receipt.json')]
+              data=json.loads(z.read(manifest))
+              assert data['revision']=='a8e873e7b75305a08583e98bd1ca880fa6b6ec94'
+              assert '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in data['lean']
+              modules=data['modules']
+              assert len(modules)==588
+              for name,rec in modules.items():
+                  assert rec['accepted'] and rec['exit']==0
+                  assert rec['command'][-1]==name+'.lean'
+                  source=z.read(root+'objects/'+name+'.lean')
+                  assert git_blob(source)==rec['source_blob'] and sha(source)==rec['source_sha256']
+                  assert sha(z.read(root+'objects/'+name+'.olean'))==rec['olean_sha256']
+                  log=z.read(root+'logs/'+name+'.log')
+                  assert sha(log)==rec['stdout_sha256'] and b'sorryAx' not in log and b'warning:' not in log
+                  assert not (set().union(*map(set,rec['axioms'].values()))-{'propext','Classical.choice','Quot.sound'})
+                  assert all(modules[d]['olean_sha256']==obj for d,obj in rec['imports'].items())
+              print('Verified 588 source, kernel-object, and complete stdout hashes; all dependency hashes and axiom audits agree.')
+          PY
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -- "$OUT"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Erdos 132: archive all 588 checked compact Lean sources, objects and complete diagnostics, 0 sorry'
+          for attempt in 1 2 3 4 5; do
+            if git push origin "HEAD:research/math-fleet/w50"; then exit 0; fi
+            git fetch --no-tags origin research/math-fleet/w50
+            git rebase FETCH_HEAD
+          done
+          exit 1
