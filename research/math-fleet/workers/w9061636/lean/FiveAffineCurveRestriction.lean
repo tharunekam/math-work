@@ -10,7 +10,7 @@ open BealCM.FiveFibre.IntegralTower BealCM.FiveFibre.GeometricOdd
 noncomputable section
 
 theorem curve_coordinate_image_mem
-    {K F : Type*} [Field K] [CommRing F]
+    {K F : Type*} [CommRing K] [CommRing F]
     (P : K[X]) (j : doubleCover P →+* F) (S : Subring F)
     (coefficients : ∀ a : K, j (scalar P a) ∈ S)
     (abscissa : j (xcoord P) ∈ S) (ordinate : j (ycoord P) ∈ S) :
@@ -105,8 +105,75 @@ theorem affine_curve_action
   · apply injective
     rw [square, ordinate, map_mul]
 
-/-- Nonzero affine and ordinate coefficients give inverse stability
-explicitly, so the actual coefficient-field action can have arbitrary order. -/
+/-- Unit affine and ordinate coefficients give both directions of
+stability on the actual integral coordinate ring. -/
+theorem affine_curve_action_with_units
+    {K F : Type*} [CommRing K] [CommRing F]
+    (P : K[X]) (j : doubleCover P →+* F) (injective : Function.Injective j)
+    (sigma : K ≃+* K) (Phi : F ≃+* F)
+    (coefficients : ∀ c, Phi (j (scalar P c)) = j (scalar P (sigma c)))
+    (a : K) (b d : Kˣ)
+    (abscissa : Phi (j (xcoord P)) =
+      j (scalar P a) + j (scalar P (b : K)) * j (xcoord P))
+    (ordinate : Phi (j (ycoord P)) = j (scalar P (d : K)) * j (ycoord P)) :
+    ∃ alpha : doubleCover P ≃+* doubleCover P,
+      (∀ z, j (alpha z) = Phi (j z)) ∧
+      (∀ c, alpha (scalar P c) = scalar P (sigma c)) ∧
+      alpha (xcoord P) = scalar P a + scalar P (b : K) * xcoord P ∧
+      alpha (ycoord P) = scalar P (d : K) * ycoord P := by
+  let S := j.range
+  have forward : ∀ z ∈ S, Phi z ∈ S := by
+    rintro z ⟨w, rfl⟩
+    apply curve_coordinate_image_mem P (Phi.toRingHom.comp j) S
+    · intro c
+      exact ⟨scalar P (sigma c), (coefficients c).symm⟩
+    · refine ⟨scalar P a + scalar P (b : K) * xcoord P, ?_⟩
+      simpa only [map_add, map_mul] using abscissa.symm
+    · refine ⟨scalar P (d : K) * ycoord P, ?_⟩
+      simpa only [map_mul] using ordinate.symm
+  have inverseCoefficients (c : K) :
+      Phi.symm (j (scalar P c)) = j (scalar P (sigma.symm c)) := by
+    apply Phi.injective
+    rw [Phi.apply_symm_apply, coefficients, sigma.apply_symm_apply]
+  have inverseX :
+      Phi.symm (j (xcoord P)) =
+        j (scalar P (sigma.symm (↑b⁻¹ : K)) * (xcoord P - scalar P (sigma.symm a))) := by
+    apply Phi.injective
+    have cancel : j (scalar P (↑b⁻¹ : K)) * j (scalar P (b : K)) = 1 := by
+      rw [← map_mul, ← map_mul, Units.inv_mul, map_one, map_one]
+    simp only [Phi.apply_symm_apply, map_mul, map_sub, coefficients, abscissa,
+      sigma.apply_symm_apply]
+    rw [add_sub_cancel_left, ← mul_assoc, cancel, one_mul]
+  have inverseY :
+      Phi.symm (j (ycoord P)) =
+        j (scalar P (sigma.symm (↑d⁻¹ : K)) * ycoord P) := by
+    apply Phi.injective
+    have cancel : j (scalar P (↑d⁻¹ : K)) * j (scalar P (d : K)) = 1 := by
+      rw [← map_mul, ← map_mul, Units.inv_mul, map_one, map_one]
+    simp only [Phi.apply_symm_apply, map_mul, coefficients, ordinate,
+      sigma.apply_symm_apply]
+    rw [← mul_assoc, cancel, one_mul]
+  have backward : ∀ z ∈ S, Phi.symm z ∈ S := by
+    rintro z ⟨w, rfl⟩
+    apply curve_coordinate_image_mem P (Phi.symm.toRingHom.comp j) S
+    · intro c
+      exact ⟨scalar P (sigma.symm c), (inverseCoefficients c).symm⟩
+    · exact ⟨scalar P (sigma.symm (↑b⁻¹ : K)) *
+        (xcoord P - scalar P (sigma.symm a)), inverseX.symm⟩
+    · exact ⟨scalar P (sigma.symm (↑d⁻¹ : K)) * ycoord P, inverseY.symm⟩
+  obtain ⟨alpha, square⟩ :=
+    ring_action_of_range_stability j injective Phi forward backward
+  refine ⟨alpha, square, ?_, ?_, ?_⟩
+  · intro c
+    apply injective
+    rw [square, coefficients]
+  · apply injective
+    rw [square, abscissa, map_add, map_mul]
+  · apply injective
+    rw [square, ordinate, map_mul]
+
+/-- Nonzero coefficients over a field supply the units needed by the
+integral restriction theorem, with arbitrary order for the field action. -/
 theorem affine_curve_action_of_units
     {K F : Type*} [Field K] [Field F]
     (P : K[X]) (j : doubleCover P →+* F) (injective : Function.Injective j)
@@ -120,60 +187,13 @@ theorem affine_curve_action_of_units
       (∀ z, j (alpha z) = Phi (j z)) ∧
       (∀ c, alpha (scalar P c) = scalar P (sigma c)) ∧
       alpha (xcoord P) = scalar P a + scalar P b * xcoord P ∧
-      alpha (ycoord P) = scalar P d * ycoord P := by
-  let S := j.range
-  have forward : ∀ z ∈ S, Phi z ∈ S := by
-    rintro z ⟨w, rfl⟩
-    apply curve_coordinate_image_mem P (Phi.toRingHom.comp j) S
-    · intro c
-      exact ⟨scalar P (sigma c), (coefficients c).symm⟩
-    · refine ⟨scalar P a + scalar P b * xcoord P, ?_⟩
-      simpa only [map_add, map_mul] using abscissa.symm
-    · refine ⟨scalar P d * ycoord P, ?_⟩
-      simpa only [map_mul] using ordinate.symm
-  have inverseCoefficients (c : K) :
-      Phi.symm (j (scalar P c)) = j (scalar P (sigma.symm c)) := by
-    apply Phi.injective
-    rw [Phi.apply_symm_apply, coefficients, sigma.apply_symm_apply]
-  have inverseX :
-      Phi.symm (j (xcoord P)) =
-        j (scalar P (sigma.symm (b⁻¹)) * (xcoord P - scalar P (sigma.symm a))) := by
-    apply Phi.injective
-    have cancel : j (scalar P (b⁻¹)) * j (scalar P b) = 1 := by
-      rw [← map_mul, ← map_mul, inv_mul_cancel₀ nonzeroB, map_one, map_one]
-    simp only [Phi.apply_symm_apply, map_mul, map_sub, coefficients, abscissa,
-      sigma.apply_symm_apply]
-    rw [add_sub_cancel_left, ← mul_assoc, cancel, one_mul]
-  have inverseY :
-      Phi.symm (j (ycoord P)) =
-        j (scalar P (sigma.symm (d⁻¹)) * ycoord P) := by
-    apply Phi.injective
-    have cancel : j (scalar P (d⁻¹)) * j (scalar P d) = 1 := by
-      rw [← map_mul, ← map_mul, inv_mul_cancel₀ nonzeroD, map_one, map_one]
-    simp only [Phi.apply_symm_apply, map_mul, coefficients, ordinate,
-      sigma.apply_symm_apply]
-    rw [← mul_assoc, cancel, one_mul]
-  have backward : ∀ z ∈ S, Phi.symm z ∈ S := by
-    rintro z ⟨w, rfl⟩
-    apply curve_coordinate_image_mem P (Phi.symm.toRingHom.comp j) S
-    · intro c
-      exact ⟨scalar P (sigma.symm c), (inverseCoefficients c).symm⟩
-    · exact ⟨scalar P (sigma.symm (b⁻¹)) *
-        (xcoord P - scalar P (sigma.symm a)), inverseX.symm⟩
-    · exact ⟨scalar P (sigma.symm (d⁻¹)) * ycoord P, inverseY.symm⟩
-  obtain ⟨alpha, square⟩ :=
-    ring_action_of_range_stability j injective Phi forward backward
-  refine ⟨alpha, square, ?_, ?_, ?_⟩
-  · intro c
-    apply injective
-    rw [square, coefficients]
-  · apply injective
-    rw [square, abscissa, map_add, map_mul]
-  · apply injective
-    rw [square, ordinate, map_mul]
+      alpha (ycoord P) = scalar P d * ycoord P :=
+  affine_curve_action_with_units P j injective sigma Phi coefficients
+    a (Units.mk0 b nonzeroB) (Units.mk0 d nonzeroD) abscissa ordinate
 
 #print axioms curve_coordinate_image_mem
 #print axioms ring_action_of_range_stability
+#print axioms affine_curve_action_with_units
 #print axioms affine_curve_action_of_units
 #print axioms affine_curve_action
 
