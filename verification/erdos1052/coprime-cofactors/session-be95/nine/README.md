@@ -1,0 +1,9 @@
+# Erdős 1052 cofactor results
+
+Session `sess-20261209-0023-be95` verified all nine named statements from the cofactor and binary-cofactor investigations together in Lean 4.33.1. The declaration types use the original unitary-perfect predicate, the original natural-number factorization, the original Mathlib definition of oddness, and the original binary valuation. The checked proof terms include Mathlib's Dirichlet and quadratic reciprocity results and the original unitary-divisor product formula.
+
+[NineCanonicalClaims.lean](NineCanonicalClaims.lean) checks all nine types explicitly. The [strict compiler transcript](NineCanonicalClaims.strict.json) records warnings-as-errors and the named dependencies for each result. All nine report exactly `propext`, `Classical.choice`, and `Quot.sound`. The [independent stock kernel transcript](NineCanonicalClaims.kernel.json) records the successful replay. The component packets provide the source and individual kernel checks for the proofs used in the combined file.
+
+For a unitary-perfect number whose sole repeated odd prime is 53, each dyadic level has arbitrarily large odd cofactor obstructions coprime to any fixed positive modulus. Each obstruction excludes every odd multiple at that level. Every odd-start positive even-step progression of cofactors contains arbitrarily late excluded blocks of every finite length. The binary-valuation counterpart gives arbitrary blocks as well as six explicit excluded divisors.
+
+These results complete the indicated research lemmas. The full Erdős 1052 classification and the uniform upper bound for the proper 2657 cofactor remain open. The native verification uses proof-bearing objects from the pinned releases. The separate [ordinary project build](https://github.com/tharunekam/math-work/actions/runs/48203598619) checks a clean source reconstruction using the entire normal import mechanism. The registered 2657 submission has its own upstream checker gate.
