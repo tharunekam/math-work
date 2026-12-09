@@ -1,0 +1,172 @@
+name: W50 canonical physical catalogue transport and observer certificates
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-physical-catalogue-transport.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/rotation-divisibility/prime-power-grade/inputs/OMAStatements.S_erdos_132.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/MixedGram.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternSoundness.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternRestriction.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternMultiplicity.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PaletteEncoding.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/PhysicalCatalogueTransport.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedSparseCore.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedSparseSoundness.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedGramCore.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedGramSoundness.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/ObserverGramCertificates.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-physical-catalogue-transport.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/field_axiom_reports.py
+permissions:
+  contents: read
+concurrency:
+  group: w50-physical-catalogue-transport
+  cancel-in-progress: true
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            architecture: x86_64
+            release: lean-4.33.1-linux
+            sha256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+          - runner: ubuntu-24.04-arm
+            architecture: aarch64
+            release: lean-4.33.1-linux_aarch64
+            sha256: f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      PACKET: research/math-fleet/workers/w50/runs/20261204-erdos132
+    steps:
+      - name: Read the canonical transport and complete local source closure
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/rotation-divisibility/prime-power-grade/inputs/OMAStatements.S_erdos_132.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/MixedGram.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternSoundness.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternRestriction.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternMultiplicity.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PaletteEncoding.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/PhysicalCatalogueTransport.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedSparseCore.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedSparseSoundness.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedGramCore.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedGramSoundness.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/ObserverGramCertificates.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-physical-catalogue-transport.py
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/field_axiom_reports.py
+      - name: Read the exact formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the checksum-verified stock compiler
+        id: compiler
+        shell: bash
+        env:
+          LEAN_RELEASE: ${{ matrix.release }}
+          LEAN_ARCHIVE_SHA256: ${{ matrix.sha256 }}
+        run: |
+          set -euo pipefail
+          if ! command -v zstd >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y zstd
+          fi
+          compiler_archive="$RUNNER_TEMP/catalogue-toolchain"
+          mkdir -p "$compiler_archive"
+          curl --fail --location --retry 3 --silent --show-error \
+            "https://github.com/leanprover/lean4/releases/download/v4.33.1/$LEAN_RELEASE.tar.zst" \
+            -o "$compiler_archive/$LEAN_RELEASE.tar.zst"
+          printf '%s  %s\n' "$LEAN_ARCHIVE_SHA256" "$LEAN_RELEASE.tar.zst" > "$compiler_archive/SHA256SUMS"
+          (cd "$compiler_archive" && sha256sum -c SHA256SUMS)
+          tar --zstd -xf "$compiler_archive/$LEAN_RELEASE.tar.zst" -C "$RUNNER_TEMP"
+          compiler_bin="$RUNNER_TEMP/$LEAN_RELEASE/bin"
+          echo "$compiler_bin" >> "$GITHUB_PATH"
+          "$compiler_bin/lean" --version | tee "$compiler_archive/compiler.txt"
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$compiler_archive/compiler.txt"
+      - name: Preserve the official x86 compiler archive for independent verification
+        if: matrix.architecture == 'x86_64' && steps.compiler.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-catalogue-stock-lean-4.33.1-linux-x86_64-${{ github.run_id }}
+          path: ${{ runner.temp }}/catalogue-toolchain
+          compression-level: 0
+          retention-days: 30
+      - name: Load the pinned Mathlib cache
+        id: cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check the eight-module physical catalogue transport closure
+        id: transport
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -u "evidence/$PACKET/checks/grade-physical-catalogue-transport.py" \
+            "evidence/$PACKET" formal catalogue-build receipts/transport
+      - name: Preserve the primary native transport result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-physical-catalogue-transport-${{ matrix.architecture }}-${{ github.run_id }}
+          path: receipts/transport
+          retention-days: 30
+      - name: Package the prepared x86 project and exact module sources
+        id: portable
+        if: ${{ !cancelled() && matrix.architecture == 'x86_64' && steps.cache.outcome == 'success' }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          portable="$RUNNER_TEMP/catalogue-portable"
+          mkdir -p "$portable"
+          tar --zstd -cf "$portable/formal-project-and-transport.tar.zst" formal catalogue-build receipts/transport
+          (cd "$portable" && sha256sum formal-project-and-transport.tar.zst > SHA256SUMS)
+          cat > "$portable/README.txt" <<'EOF'
+          Prepared on stock Lean 4.33.1 for Linux x86_64.
+          Formal-conjectures is pinned to 9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+          Mathlib is pinned to 0df444a360eaa60ab8c11dca51a86af692955474.
+          The archive retains package Git metadata, source files, cached libraries, and the exact transport module sources and native receipts.
+          Pair this project with the checksum-verified stock x86 compiler artifact from the same run.
+          Per-module acceptance and the complete diagnostic output are recorded in receipts/transport/receipt.json.
+          EOF
+      - name: Preserve the portable x86 Mathlib environment
+        if: steps.portable.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-catalogue-project-linux-x86_64-${{ github.run_id }}
+          path: ${{ runner.temp }}/catalogue-portable
+          compression-level: 0
+          retention-days: 30
+      - name: Check all sixteen reflected observer obstructions
+        if: ${{ !cancelled() && steps.cache.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -u "evidence/$PACKET/checks/grade-physical-catalogue-transport.py" \
+            "evidence/$PACKET" formal catalogue-build receipts/observers --include-observers
+      - name: Preserve observer sources, objects and all fifty-eight axiom reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-observer-gram-certificates-${{ matrix.architecture }}-${{ github.run_id }}
+          path: receipts/observers
+          retention-days: 30
