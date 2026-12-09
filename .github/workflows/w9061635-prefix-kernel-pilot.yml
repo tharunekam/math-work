@@ -1,0 +1,54 @@
+name: Measure the exact Wilson prefix-search kernel on four fixed prime classes
+'on':
+  push:
+    branches: ['research/math-fleet/w9061635']
+    paths: ['.github/workflows/w9061635-prefix-kernel-pilot.yml']
+permissions:
+  contents: write
+env:
+  MATH_SOURCE_PIN: 44af312c4126766c2ff049f505f9ab9a318c6f10
+jobs:
+  pilot:
+    runs-on: macos-15
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 44af312c4126766c2ff049f505f9ab9a318c6f10
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w9061635
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/native/
+      - name: Configure durable compiler receipts
+        run: |
+          git -C evidence config user.name 'github-actions[bot]'
+          git -C evidence config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Measure the exact native kernel on progressively larger prime classes
+        run: python3 -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/measure_native.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: wilson-26-prefix-kernel-pilot-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
