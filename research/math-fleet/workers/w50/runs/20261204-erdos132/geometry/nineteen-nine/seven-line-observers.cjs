@@ -1,0 +1,38 @@
+'use strict';
+const {chooseField}=require('../../certificates/ten-core-nine/fields/modular-observers.js');
+const {linePatterns}=require('./seven-line-patterns.cjs');
+function gradeLine(A,cap=8){
+ const abs=x=>Math.abs(x),gcd=(a,b)=>{a=abs(a);b=abs(b);while(b)[a,b]=[b,a%b];return a;};
+ function rational(a,b){if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||!b)throw Error('rational range');
+  const g=(b<0?-1:1)*gcd(a,b);return [a/g,b/g];}
+ const label=new Set();for(const a of A)for(const b of A)if(a<b)label.add((b-a)**2);
+ const old=[...label].sort((a,b)=>a-b),n=A.length,budget=cap-old.length,bank=new Map();
+ if(n-2*budget<2)throw Error('two old spokes are not forced');
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(const f of old)for(const g of old){
+  const [x,d]=rational(A[j]**2-A[i]**2+f-g,2*(A[j]-A[i])),height=f*d*d-(x-d*A[i])**2;
+  if(height<0||!height&&A.some(a=>x===d*a))continue;
+  const h=rational(height,d*d),key=[x,d,...h].join(',');if(bank.has(key))continue;
+  const fresh=new Set();let observed=0;for(const a of A){const [u,v]=rational((x-d*a)**2+height,d*d);
+   if(v===1&&label.has(u))observed++;else fresh.add(u+'/'+v);
+  }if(observed>=n-2*budget&&fresh.size<=budget)bank.set(key,{x:[x,d],h,fresh:[...fresh]});
+ }
+ const {F}=chooseField({f:[0,1],lengths:old.map(x=>[x])},1009),asResidue=([x,d])=>F.div(F.m(x),F.m(d)),pin=new Set(A.map(x=>F.m(x)+',0')),items=[],xyz=new Set(),oldP=new Set(old.map(F.m));
+ const dist=(a,b)=>{const x=F.sub(a[0],b[0]),y=F.sub(a[1],b[1]);return F.add(F.mul(x,x),F.mul(y,y));};
+ for(const item of bank.values()){const x=asResidue(item.x),h=asResidue(item.h),root=F.sqrt(h),other=F.sub(0,root);
+  if(item.h[0]&&!root)throw Error('height vanishes in prime');
+  for(const y of new Set([root,other])){const tag=x+','+y;if(pin.has(tag)||xyz.has(tag))throw Error('observer collision in residue');xyz.add(tag);
+   const fresh=item.fresh.map(s=>asResidue(s.split('/').map(Number)));items.push({pt:[x,y],fresh});
+  }
+ }
+ const kept=[],hist={};
+ function visit(k,newTags){const m=n+kept.length;hist[m]=(hist[m]||0)+1;
+  for(let j=k;j<items.length;j++){const item=items[j],tags=new Set([...newTags,...item.fresh].filter(z=>!oldP.has(z)));
+   for(const p of kept){const z=dist(p,item.pt);if(!oldP.has(z))tags.add(z);}
+   if(tags.size<=budget){kept.push(item.pt);visit(j+1,tags);kept.pop();}
+  }
+ }visit(0,new Set());
+ return {A,old,budget,prime:F.p,baseSlots:bank.size,observerSlots:items.length,hist,maximum:Math.max(...Object.keys(hist).map(Number))};
+}
+function replay(n=7){return [n-1,n,n+1].filter(q=>q<=8).map(q=>{const r=linePatterns(n,q);if(r.free.length)throw Error('undischarged moving line pattern');return {q,statistics:r.statistics,grades:r.patterns.map(a=>gradeLine(a))};});}
+module.exports={gradeLine,replay};
+if(require.main===module)console.log(JSON.stringify(replay(Number(process.argv[2]||7))));
