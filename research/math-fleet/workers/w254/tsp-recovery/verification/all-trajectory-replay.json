@@ -1,0 +1,100 @@
+{
+  "actual_program_git_blob": "086ab010a134d716127b642f02e65a2a6d0e18b6",
+  "actual_program_sha256": "b4436c382c0e24d3766666051c2fd96e6e687fc32c95eddeb177e010c9c4e6e3",
+  "replay_sha256": "9ab703bf02a992143d60c31b2696d8c27777a02b15a5f3bba904490e3780b3b6",
+  "machine": "All 217 real-arithmetic-register opcodes are decoded from the worker's literal Program.lean. For these inputs every evaluated real value is an integer within JavaScript's exact range. The interpreter follows every executed opcode, beginning at PC 0 and halting at 217. The initial register file is the canonical one with register 0 equal to n and zero elsewhere, including real registers and query memory.",
+  "inputs": "All symmetric complete graphs on 2–4 vertices with independent upper-triangular off-diagonal weights from {-1,0,1}, and all graphs on 5 vertices with off-diagonal weights from {-1,1}. The diagonal entry i is (i mod 3)-1. The path solver is checked for n≥2 and the cycle solver for n≥3.",
+  "oracle": "At every ask, enumerate all permutations and all ordered endpoint pairs of the minimum paths of the actual query as interpreted by canonical undirected. Fork the actual machine state on every legal pair. The tree includes all deterministic valid oracles on this finite family. Along every history the oracle size is strictly decreasing; adaptive choices are also covered.",
+  "output": "For each full trajectory, check that the halt-address registers encode a permutation and that its original path or closed-cycle cost equals direct enumeration on the input. Check consumed ticks at every instruction against (n+1)^7. Total physicalInstructions counts each common prefix once before forking.",
+  "independent_crosscheck": "All result fields also agree with a separate execution reading each unsymmetrized query matrix directly, verifying both methods on these generated symmetric queries. This finite interpreter check is separate from the general real-weight Lean theorem.",
+  "total": {
+    "boards": 1783,
+    "modeCases": 3563,
+    "completeTrajectories": 156900,
+    "pathTrajectories": 129966,
+    "cycleTrajectories": 26934,
+    "distinctOptimalOutputs": 25800,
+    "oracleReplyBranches": 275760,
+    "physicalInstructions": 41230676,
+    "maxPathTicks": 1332,
+    "maxCycleTicks": 1093,
+    "allTiedQueries": 78540
+  },
+  "rows": [
+    {
+      "n": 2,
+      "off_diagonal_weights": [
+        -1,
+        0,
+        1
+      ],
+      "boards": 3,
+      "modeCases": 3,
+      "completeTrajectories": 6,
+      "pathTrajectories": 6,
+      "cycleTrajectories": 0,
+      "distinctOptimalOutputs": 6,
+      "oracleReplyBranches": 6,
+      "physicalInstructions": 1122,
+      "maxPathTicks": 250,
+      "maxCycleTicks": 0,
+      "allTiedQueries": 3
+    },
+    {
+      "n": 3,
+      "off_diagonal_weights": [
+        -1,
+        0,
+        1
+      ],
+      "boards": 27,
+      "modeCases": 54,
+      "completeTrajectories": 222,
+      "pathTrajectories": 168,
+      "cycleTrajectories": 54,
+      "distinctOptimalOutputs": 138,
+      "oracleReplyBranches": 306,
+      "physicalInstructions": 48144,
+      "maxPathTicks": 464,
+      "maxCycleTicks": 303,
+      "allTiedQueries": 114
+    },
+    {
+      "n": 4,
+      "off_diagonal_weights": [
+        -1,
+        0,
+        1
+      ],
+      "boards": 729,
+      "modeCases": 1458,
+      "completeTrajectories": 17664,
+      "pathTrajectories": 13632,
+      "cycleTrajectories": 4032,
+      "distinctOptimalOutputs": 5424,
+      "oracleReplyBranches": 29496,
+      "physicalInstructions": 4447686,
+      "maxPathTicks": 812,
+      "maxCycleTicks": 597,
+      "allTiedQueries": 8880
+    },
+    {
+      "n": 5,
+      "off_diagonal_weights": [
+        -1,
+        1
+      ],
+      "boards": 1024,
+      "modeCases": 2048,
+      "completeTrajectories": 139008,
+      "pathTrajectories": 116160,
+      "cycleTrajectories": 22848,
+      "distinctOptimalOutputs": 20232,
+      "oracleReplyBranches": 245952,
+      "physicalInstructions": 36733724,
+      "maxPathTicks": 1332,
+      "maxCycleTicks": 1093,
+      "allTiedQueries": 69543
+    }
+  ]
+}

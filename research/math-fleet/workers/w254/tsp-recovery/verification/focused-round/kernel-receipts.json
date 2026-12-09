@@ -1,0 +1,31 @@
+{
+  "toolchain": "Lean 4.33.1",
+  "scope": "Header and initialization execute the exact registered machine on integer weights. CompactBackward uses the same path-cost definition and round induction with integer weights. StageCost is the original natural-number inequality. The full real instance is separately checked by the stock submission checker.",
+  "strict_command": "lean -j1 -DwarningAsError=true FILE.lean",
+  "rows": [
+    {
+      "module": "Header",
+      "worker_or_focused_sha256": "bc940bedd8f0326809b582970544c6fdfadd887e1e6e8d2dfd70fb2f33cccde9",
+      "exit": 0,
+      "diagnostic": "'OMA.TspRecovery.header_exec' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Initialize",
+      "worker_or_focused_sha256": "576d2fa01892e46081955ea27600050d4e5e1dd39afb8e6a733ab4127ee33644",
+      "exit": 0,
+      "diagnostic": "'OMA.TspRecovery.initialize_array' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "CompactBackward",
+      "worker_or_focused_sha256": "88254c6fa409605f955f6aca882263435331f2448429c8b7c1671d9853a8c82e",
+      "exit": 0,
+      "diagnostic": "'OMA.TspRecovery.pinned_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OMA.TspRecovery.first_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "StageCost",
+      "worker_or_focused_sha256": "467dce4868565c898e7b0dbf470f0b5d7906f4e6d633fe93b9fc8316c22d6f73",
+      "exit": 0,
+      "diagnostic": "'W254.setup_cost' depends on axioms: [propext, Quot.sound]\n'W254.assembled_cost' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ]
+}

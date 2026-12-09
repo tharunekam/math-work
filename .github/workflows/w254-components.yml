@@ -1,0 +1,118 @@
+name: Check endpoint recovery against the registered real-machine semantics
+on:
+  push:
+    branches: [research/math-fleet/w254]
+    paths:
+      - research/math-fleet/workers/w254/tsp-recovery/verification/component-inputs.gitsha
+      - .github/workflows/w254-components.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - name: Check out the worker commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w254/tsp-recovery
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Check out Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check out the exact upstream recovery statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: cb25c278f8ceed14e7db07860111e339a0204381
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/mo-515627.lean
+            /reductions/mo-515627.R1.lean
+      - name: Install and verify the pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          exec > >(tee results/setup.log) 2>&1
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
+          for repo in evidence formal; do echo "$repo $(git -C "$repo" rev-parse HEAD)"; done
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+          mathlib=$(git -C .lake/packages/mathlib rev-parse HEAD)
+          echo "Mathlib $mathlib"
+          test "$mathlib" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Bind the sources to the immutable component manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=evidence/research/math-fleet/workers/w254/tsp-recovery
+          manifest=$src/verification/component-inputs.gitsha
+          while read -r expected name; do
+            input="$src/$name.lean"
+            if test "$name" = MatrixCellBlocks; then input="$src/verification/MatrixCellBlocks.lean"; fi
+            test "$(git hash-object "$input")" = "$expected"
+            cp "$input" formal/
+            sha256sum "$input" >> results/sources.sha256
+          done < "$manifest"
+          cp "$manifest" results/
+          mkdir -p formal/OMAStatements formal/OMAReductions
+          parent=canonical/reductions/mo-515627.R1.lean
+          test "$(git hash-object "$parent")" = 7b037fb0c473030dc17f435cf52d1664f7fc0a1f
+          cp "$parent" formal/OMAReductions/R_mo_515627_R1.lean
+          original=canonical/statements/mo-515627.lean
+          test "$(git hash-object "$original")" = 5cb0008beead09dd728b2e92d59ea7464e4e0940
+          cp "$original" formal/OMAStatements/S_mo_515627.lean
+      - name: Compile the original OMA definitions
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean -o OMAStatements/S_mo_515627.olean OMAStatements/S_mo_515627.lean 2>&1 | tee ../results/canonical.log
+          lake env bash -c 'export LEAN_PATH=".:$LEAN_PATH"; lean -o OMAReductions/R_mo_515627_R1.olean OMAReductions/R_mo_515627_R1.lean' 2>&1 | tee ../results/direct-parent.log
+      - name: Check every component against the registered definitions
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake env bash -c '
+            set -uo pipefail
+            export LEAN_PATH=".:$LEAN_PATH"
+            failed=0
+            while read -r expected name; do
+              echo "lean -DwarningAsError=true -o $name.olean $name.lean"
+              lean -DwarningAsError=true -o "$name.olean" "$name.lean" > "../results/$name.log" 2>&1
+              result=$?
+              cat "../results/$name.log"
+              if grep -q sorryAx "../results/$name.log"; then result=1; fi
+              echo "$result" > "../results/$name.exit"
+              if test "$result" != 0; then failed=1; fi
+            done < ../results/component-inputs.gitsha
+            exit "$failed"
+          '
+      - name: Archive source digests and independent kernel verdicts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w254-components-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error

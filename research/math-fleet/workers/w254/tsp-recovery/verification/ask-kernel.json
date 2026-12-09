@@ -1,0 +1,43 @@
+{
+  "canonical_oma": "22ffe7378dfbae3a056e09f92414dbed71e0299c",
+  "canonical_statement_blob": "5cb0008beead09dd728b2e92d59ea7464e4e0940",
+  "source_path": "Ask.lean",
+  "source_sha256": "e07e6a10c7764d2ecb8ea172d622027b5793b310fa2c297518e6562d47c64021",
+  "canonical_int_adapter": "The actual 217-opcode machine, register state, functional updates and oracle transition were retained. The real-weight registers and query matrix use Int for this check. The Ask block performs no real arithmetic and preserves all real registers and every matrix cell.",
+  "shared_relabelings": "Prepended prelude, moved the common definitions into AskShared, changed the four private branch declarations and common askBounds lemma to public to link modules. Each original branch theorem statement, proof term and public ask_select theorem were retained.",
+  "compiler": "Lean 4.33.1 -j1 -M440 -DwarningAsError=true",
+  "all_six_modules_exit": 0,
+  "integrated_declaration": "OMA.TspRecovery.ask_select",
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "scope": "The query selection block starts at PC 83 and reaches PC 99 in at most 13 actual instructions for both program modes, any input weight, any oracle including out-of-range replies, and any permitted initial register state. The proof identifies the actual index and label read, previous-label update, flag reset, real/query invariance, and all unmodified integer registers.",
+  "modules_sha256": {
+    "AskShared": {
+      "lean": "dee9e5df889ff7bc60067f8eab13d84d6ab26caf50b5f8cbb2121075469835cd",
+      "olean": "08749cc901dc3731c50abd0d5cf862d209f554d102393bf36c857928ca192997"
+    },
+    "AskPieceFirst": {
+      "lean": "c2f8d818f5a897a8eeb6b10a7ffda3ac81c9e6603fabf0d33f361e75e051ffe9",
+      "olean": "e790369e6f50580a497c7432a05b274c0fa828cfee3e61d943eaaf7d4fbb9924"
+    },
+    "AskPieceLess": {
+      "lean": "b739fe03edb79db5c991296a43f83697a4f92a9e6f436a8b821c01b1e9f66e8a",
+      "olean": "3a6cffd3e3578f17c96b809876bc3e098dc75545865ffe3a92694305381e95d7"
+    },
+    "AskPieceEqual": {
+      "lean": "a494c8bb45e9d5d7bd42740db01deea0cbe71814cfb42a618b2eafb63f69269e",
+      "olean": "4d5b9d14263fc1807a5dc8e9bd125df0060731ee4b1dddba326454b64359a5ac"
+    },
+    "AskPieceGreater": {
+      "lean": "9065337c5112f9d2dfb16e9fa70a807bcfcc94adfd29ccd1d3160db817b0ef32",
+      "olean": "e923907db5b620089b679fdaad7c35588bcca58509efe6aeb80b7c93eac31115"
+    },
+    "AskIntegrated": {
+      "lean": "4728bf9a9daa05846876138e1b456de5a499538423686603031fea767f1173f8",
+      "olean": "4a9fd8d6ad606d0138d504368bd7750e09311497ba500b7a0fb15a0b7253739e"
+    }
+  },
+  "real_mathlib_gate": "Recorded separately by the canonical component checker."
+}
