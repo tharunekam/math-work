@@ -66,7 +66,7 @@ def preserve(module):
     run("git","commit","-m",f"A059958: preserve {module} native {records[module]['status']} verdict and raw compiler output")
     for _ in range(4):
         if run("git","pull","--rebase","--no-tags","origin","research/math-fleet/w9061635",check=False).returncode==0:
-            if run("git","push","origin","HEAD:refs/heads/research/math-fleet/w9061635",check=False).return
+            if run("git","push","origin","HEAD:refs/heads/research/math-fleet/w9061635",check=False).returncode==0: return
         time.sleep(1)
     print("Checkpoint push failed; all local result bytes are still retained for the final artifact.",flush=True)
 for name,folder,deps in modules:
