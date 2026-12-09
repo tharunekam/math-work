@@ -45,3 +45,9 @@ Independent residue enumeration compares 64,308 ordered tuples against this reco
 Join two large labels by an edge whenever they occupy opposite sides of an original nontrivial word collision. These edges are symmetric, loop-free, and join only labels of the same height. Any independent choice of labels across the separate heights gives Sidon words. One concrete choice removes a label only if it is the larger of the two endpoints of at least one edge. This contains every original survivor and requires checking only the negative completion, since the positive completion has c greater than a.
 
 Across the fifteen explicit mixed-radix schedules, the one-sided rule removes 225 distinct owners versus 298 with the two-sided rule. It retains 156 distinct words across the schedules, compared with 83 previously. All 981 unordered sums of the one-sided survivors were distinct within their respective schedules. [Native run](https://github.com/tharunekam/math-work/actions/runs/48220570768).
+
+## Selecting a heaviest independent color class at each height
+
+A proper coloring of the graph on the two high prime labels in every actual collision gives a single Sidon family by choosing the largest color class separately at each height. The finite pigeonhole bound measures the number of retained labels before taking their words. The proof uses equality of the two high heights and does not require a common color across heights.
+
+On fifteen finite mixed-radix schedules, the 45 cohorts contain 345 candidate words and 521 distinct collision edges. The largest classes of the greedy colorings retain 176 words and 1,193 distinct unordered sums. Exact independent-set search retains 192 words and 1,397 sums. Counts are summed across schedules. These examples establish finite improvements. Quantitative growth at exponent one-half remains open.
