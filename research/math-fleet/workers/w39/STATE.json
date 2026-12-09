@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261209t0813z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-09T08:18:00Z",
+  "updated_at": "2026-12-09T08:27:19Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Pursue stronger local-admissibility bounds using period peeling and conditioned weights, and full-target proof or counterexample paths. Do not duplicate completed ECPP/census or failed envelopes.",
+  "next_action": "Investigate terminal nonzero cores with effective-period factors and residue-conditioned weighted bounds; pursue original universal proof/counterexample, not finite examples as root. Do not duplicate completed ECPP or previous census.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Recovered generation 27 even-thirteen packet with matching exact bytes and two fresh arithmetic replays. Infinite locally admissible Catalan rows for odd R <=10 or even R <=13 nonzero-residue odd prime factors; arbitrary zero-residue factors. No full root proof.",
+  "research_checkpoint": "Recovered even-thirteen certificate plus new one-hit unit-fiber peeling with arbitrary zero-residue immunity, charged fixed-multiplier peeling, and explicit 29-prime example beyond prior raw cutoffs. Full conjecture remains open.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "Generation 27 written deduction and two exact arithmetic implementations for each refined cutoff, shared certified prime inventory; no independent analytical review or Lean verification.",
+  "theory_checkpoint": "Generation 29 symbolic deduction and finite exact regression, not Lean or independent analytic review.",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -1442,5 +1442,39 @@
     "original_archive_sha256": "e20c9312c191b9218ae226ce0c5f7067b60dd29ec7cf9c9a86212860f8cab2e3",
     "verification": "Original generation-27 bytes preserved, both arithmetic replays identical; not independently analytically reviewed or Lean.",
     "root_proved": false
+  },
+  "generation29_unit_fiber_peeling": {
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/catalan-support/generation29-unit-fiber-peeling",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/catalan-support/generation29-unit-fiber-peeling/RECEIPT.json",
+    "scope": "Higher odd-power support groups of size < ell peel with one-hit local bound; arbitrary zero-residue primes ignored via unit-lift; 10/13 nonzero core sufficient; charged fixed-multiplier peeling.",
+    "generation": 29,
+    "run_id": "w39-recovery-20261209t0813z",
+    "parent": "0027ba0efdfdac3086b18b492ac8b237a57653e0",
+    "claim_commit": "975801436b3adef13786f344b0787d247f07fec8",
+    "status": "written symbolic deduction; finite regression passed; not Lean or independent analytical review",
+    "root_proved": false,
+    "script": "check.py",
+    "command": "python check.py > result.json",
+    "exit_code": 0,
+    "sha256": {
+      "README": "8a22879af567241cf53fddeb0480f2b3b8e270b50ae95e9534334de4a1a1f583",
+      "check": "1328638befc65d648de8d32076e95c2e9cd57a37849c37677b3c679c062ae871",
+      "result": "40e299c7150cd200ad00938a566bd52968e7973cc07420d151f36ffaa2738591"
+    },
+    "local_cases": 322,
+    "one_hit_cases": 196,
+    "unit_fibers": 3374,
+    "unit_samples": 43534,
+    "two_prime_target_fibers": 2304,
+    "example": {
+      "total_odd_primes": 29,
+      "nonzero_primes": 14,
+      "old_peel_costs": [
+        2,
+        9,
+        8
+      ],
+      "new_core": 12
+    }
   }
 }
