@@ -1,5 +1,7 @@
 # Penultimate pairs in a diameter double star
 
+Earlier W50 results in `../diameter-gap-star/diameter-cover-pendant-bounds.md` already give the pendant-excess-three consequence. The sharper general theorem `../diameter-gap-star/all-joined-double-stars-six-diameters.md` proves e_L+d≤n+6 for every joined double star with d diameter edges. The argument below records a direct check that retains the two penultimate spoke counts.
+
 Let the diameter graph on its active vertices be a tree with a central diameter op and at least one pendant neighbor at each of o,p. Put B=A minus {o,p}. Write b_o,b_p for their numbers of pendant diameter neighbors, and k_o,k_p for their numbers of penultimate neighbors. For a real t put t₊=max(t,0). Then
 
     e_L ≤ n−2 + min(k_o,2)+min(k_p,2) − (b_o−2)₊−(b_p−2)₊ + 1[k_o≥3 and k_p≥3].
