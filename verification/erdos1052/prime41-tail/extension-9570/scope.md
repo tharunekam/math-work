@@ -1,0 +1,5 @@
+# Repeated-41 half-exponent verification
+
+Session sess-20261208-2233-9570 owns the finite extension released by 581bd290. Sources are under verification on Lean 4.33.1. There are 27 paths ending at a forbidden small prime, four root suppliers colliding with the already used supplier of 3 or 7, and 55 distinct ordinary vertices. The prime certificate uses 139 Lucas nodes. The interval sieve considers every integer from 1523 through 1912, including composite divisors. The intended structural result is `Repeated41Tail1913.structural_bounds`: for the stated ordinary supplier laws and inherited constraints on a, every nontrivial divisor of a/2 is at least 1913 and a is at least 3826. These necessary conditions do not settle the registered uniform upper bound.
+
+Use `python3 replay.py path/to/lemmas empty-output-directory` with the official Lean release. The driver writes a separate compile and standalone kernel result for every original and new module, with an additional axiom audit. Original arithmetic data and prior authors are recorded in the 581bd290 and a6cb handoffs.
