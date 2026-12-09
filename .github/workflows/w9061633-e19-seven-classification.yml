@@ -1,0 +1,89 @@
+name: Prove the rank-seven Erdős 19 full-support classification
+on:
+  push:
+    branches: [research/math-fleet/w9061633]
+    paths: [.github/workflows/w9061633-e19-seven-classification.yml]
+permissions:
+  contents: read
+env:
+  GEOMETRY: research/math-fleet/workers/w9061633/research/rank-seven
+defaults:
+  run:
+    shell: bash
+jobs:
+  common:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [geometry, common]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061633/research/rank-seven
+      - name: Verify and install Lean 4.33.1
+        run: bash "$GEOMETRY/install-kernel.sh"
+      - name: Prove the geometric reductions and recheck the exact transition graph
+        run: python3 "$GEOMETRY/verify-rank.py" ${{ matrix.stage }} "$GITHUB_WORKSPACE/compile"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: common-${{ matrix.stage }}
+          path: |
+            compile/*.olean
+            compile/receipts/*.json
+  bounds:
+    needs: common
+    if: always() && !cancelled()
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 270
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w9061633/research/rank-seven
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: common-common
+          path: compile
+      - run: test -s compile/SevenLiteralCores.olean
+      - run: bash "$GEOMETRY/install-kernel.sh"
+      - run: python3 "$GEOMETRY/verify-rank.py" shard "$GITHUB_WORKSPACE/compile" --shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: checked-shard-${{ matrix.shard }}
+          path: |
+            compile/SevenPart*.olean
+            compile/receipts/SevenPart*.json
+  conclude:
+    needs: bounds
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w9061633/research/rank-seven
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: common-common
+          path: compile
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: checked-shard-*
+          path: compile
+          merge-multiple: true
+      - run: bash "$GEOMETRY/install-kernel.sh"
+      - run: python3 "$GEOMETRY/verify-rank.py" join "$GITHUB_WORKSPACE/compile"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: classification
+          path: compile/receipts/SevenRankClassified.json
