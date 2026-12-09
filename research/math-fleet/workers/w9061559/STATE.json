@@ -19,7 +19,7 @@
     "erdos711/short-obstructions/",
     "erdos711/PeriodTail.lean"
   ],
-  "next_mathematical_goal": "Unrestricted prime/low-cofactor residuals and arbitrary phases: seek overlap bounds without fixed polynomial labels, or stronger short-relation constraints. Sparse cofactor amplification is conditional restricted result only. Monitor #220990, H1 gate, repaired mod75; signed spacing pinned native success now archived.",
+  "next_mathematical_goal": "Unrestricted prime and low-cofactor arbitrary-phase residuals: seed compression gives strong probability tail but not absence of deficient phases. Seek deterministic overlap/entropy constraints or a strictly smaller worst-case exponent. Monitor #220990, H1 prerequisite, modulus-75 repair.",
   "w116": {
     "registry_commit": "ecf048554f8e44e1424d43b730910cddf0481578",
     "status": "BLOCKED_BY_EARLIER_EXACT_PARENT_PR",
@@ -3918,6 +3918,79 @@
     },
     "priority": "not refreshed; H1 gate closed",
     "lease": "not freshly established; no mutation",
+    "root": "IN_PROGRESS"
+  },
+  "seed_compression_prime_tail": {
+    "status": "WRITTEN_ELEMENTARY_PROOF_EXACT_FINITE_V8_AUDIT_NOT_LEAN",
+    "proof": "erdos711/prime-widths/phase-entropy/SeedCompressionPrimeTail.md",
+    "proof_commit": "b3d3b4b6af8d101a8ef8407d7c3a7d827ac0f127",
+    "checker": "erdos711/prime-widths/phase-entropy/check_seed_compression.js",
+    "checker_commit": "c3aed1b8ecf59f768a6eef1a41dce0f3d6f03a91",
+    "checker_blob": "467a3d335e85cc384409c4ffe06857d0e9d54a98",
+    "receipt": "erdos711/prime-widths/phase-entropy/seed-compression-receipt.json",
+    "receipt_commit": "5c57b9c1c57961b6ff857577676dc076c782fa34",
+    "receipt_blob": "72362c78610d62a3d68ce4978b8e961efd040cfd",
+    "theorem": "A deficient m-row k-uniform family has seed and exceptional rows of total size <=floor(m delta), delta=1/q+2(q-1)/k, with every other row sharing >=ceil(k/2) sites with the seed union. Exact independent-phase tail Pr(H_m)<=binom(N,m) sum_{j<=floor(m delta)} binom(m,j)2^j[min(1,floor((m-1)/ceil(k/2))/P)]^(m-j). For prime dyadic bands at k>=1024(log X/log log X)^2, sufficiently large X, failure <=2 k^(-(k^2-k+2)/2). Dyadic allocation gives all-prime width O(n(log n/log log n)^2) outside fraction exp(-Omega(log^4 n/(log log n)^3)) of CRT offsets. At k=X^eta conditional on written SparsePeriodSets bound, failure <=exp(-k^(3-o(1))). Not worst-case, not all-divisor tail.",
+    "audit": {
+      "families": 108,
+      "strictDeficient": 108,
+      "nontrivialCertificates": 30,
+      "conditionalSteps": 2486,
+      "degreeInequalities": 2077,
+      "exhaustiveSamples": 25984,
+      "expectationIdentities": 188,
+      "certificateRows": 2486,
+      "phaseAssignments": 33390,
+      "phaseHallSubsets": 1942290,
+      "phaseDeficiencies": 400,
+      "capacityChecks": 500,
+      "probabilityBounds": 70,
+      "primePairChecks": 460530,
+      "failures": 0
+    },
+    "replay": "Two exact V8 BigInt executions returned identical receipts; exact immutable source and receipt text readbacks match the executed source and generated receipt. Local Lean unavailable; no stock verdict.",
+    "root_proved": false
+  },
+  "latest_seed_compression_publication": {
+    "date_utc": "2026-12-09",
+    "parent": {
+      "pr": 220990,
+      "state": "open",
+      "merged": false,
+      "head": "19cfc5db33a51cf5a30783866e7623a7506b7481",
+      "mergeable": false,
+      "limitation": "normalized mergeability is not proof of an actual conflict"
+    },
+    "canonical": {
+      "parent": 404,
+      "H1": 404,
+      "prerequisite_blob": "431f808d58515a343c98908540f2550285f11727"
+    },
+    "other_prs": {
+      "193210": "open unmerged",
+      "206831": "open unmerged"
+    },
+    "jobs": {
+      "48045662691": "completed failure, prior partial 29/40 only",
+      "47731977092": "completed failure",
+      "47804704735": "completed success, historical",
+      "47803094931": "completed success, historical",
+      "48029225853": "completed success, previously archived source-only",
+      "47812037002": "completed failure, historical superseded"
+    },
+    "registries": {
+      "operations_blob": "b2197c5531bc4b94cde944a0fb387e696d50e1a0",
+      "legacy_blob": "e25c4a4e52e82a31bdee050509e23ccf631862fd",
+      "status": "No live 711 lease found; W116 reconciliation untouched"
+    },
+    "endpoint_readback": {
+      "primary_proof": "98bdb49eeaad08899e09254db4a767a10cfc3630",
+      "primary_checker": "26e8daaacf6f71c28e93717bfaffff1ef9a70c3e",
+      "independent_blocks": "b302669f4be1d73dc018a264c76fd910ce123298",
+      "decreasing_receipt": "7b20886d8a7f4136e0457eb80bdbc566845836a0",
+      "fresh_execution": false
+    },
+    "priority": "Not freshly established; no H1 filing.",
     "root": "IN_PROGRESS"
   }
 }
