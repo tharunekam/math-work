@@ -92,6 +92,13 @@ crt_check = [
     ("PronicRangeTree", "level27-arithmetic", ["PronicHalfSums"]),
     ("PronicBalancedCheck", "level27-arithmetic", ["PronicRangeTree"]),
     ("ResidualCountCertificate", "level27-arithmetic", ["PrimePrefixCompletion"]),
+    ("FirstCrossing", "crt", ["OddSupport"]),
+    ("LocalCyclicRank", "crt", []),
+    ("LocalCyclicBuckets", "crt", ["LocalCyclicRank"]),
+    ("LocalTotientSupport", "crt", ["FixedPrimeSupport", "LocalCyclicBuckets"]),
+    ("PrimeExcess", "crt", ["LocalTotientSupport", "PrimeWindows"]),
+    ("RefinedHigherWitnesses", table, []),
+    ("ExpandedHigherWitnesses", table, ["RefinedHigherWitnesses"]),
 ]
 lane = os.environ["MATH_LANE"]
 modules = {"finite": finite, "algebra": algebra, "prefix": prefix, "crt": crt_check}[lane]
