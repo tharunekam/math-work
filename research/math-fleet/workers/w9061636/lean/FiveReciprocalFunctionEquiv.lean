@@ -7,6 +7,17 @@ namespace BealCM.RealCorrespondence
 open BealCM.FiveFibre.IntegralTower BealCM.FiveFibre.GeometricOdd
 noncomputable section
 
+theorem fraction_abscissa_sub_scalar_ne_zero
+    {K : Type*} [Field K] (P : K[X]) [IsDomain (doubleCover P)] (r : K) :
+    algebraMap (doubleCover P) (FractionRing (doubleCover P)) (xcoord P) -
+      algebraMap (doubleCover P) (FractionRing (doubleCover P)) (scalar P r) ≠ 0 := by
+  intro zero
+  have relation : xcoord P - scalar P r = 0 := by
+    apply IsFractionRing.injective (doubleCover P) (FractionRing (doubleCover P))
+    simpa only [map_sub, map_zero] using zero
+  have polynomial := congrArg QuadraticAlgebra.re relation
+  exact X_sub_C_ne_zero r (by simpa [xcoord, scalar] using polynomial)
+
 /-- A reciprocal change of the two actual coordinates is birational.
 Its field isomorphism is constructed from the given curve equation
 and proved surjective by recovering both original generators. -/
@@ -48,13 +59,7 @@ theorem reciprocal_curve_function_equiv
     simp only [φ, h, curveFunctionMap_coordinate, curveEvaluation_xcoord]
   have imageY : φ (h (ycoord Q)) = Y := by
     simp only [φ, h, curveFunctionMap_coordinate, curveEvaluation_ycoord]
-  have denominator : U - c r ≠ 0 := by
-    intro zero
-    have relation : xcoord P - scalar P r = 0 := by
-      apply IsFractionRing.injective (doubleCover P) F
-      simpa only [map_sub, map_zero] using zero
-    have polynomial := congrArg QuadraticAlgebra.re relation
-    exact X_sub_C_ne_zero r (by simpa [xcoord, scalar] using polynomial)
+  have denominator : U - c r ≠ 0 := fraction_abscissa_sub_scalar_ne_zero P r
   have scaleA : c A ≠ 0 := by simpa only [map_zero] using c.injective.ne nonzeroA
   have scaleB : c B ≠ 0 := by simpa only [map_zero] using c.injective.ne nonzeroB
   have originalX : U = c r + c A / X := by
@@ -87,6 +92,7 @@ theorem reciprocal_curve_function_equiv
   let e : M ≃+* F := RingEquiv.ofBijective φ ⟨φ.injective, surjective⟩
   exact ⟨e, constants, imageX, imageY⟩
 
+#print axioms fraction_abscissa_sub_scalar_ne_zero
 #print axioms reciprocal_curve_function_equiv
 
 end
