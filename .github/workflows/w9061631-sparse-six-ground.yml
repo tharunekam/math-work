@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 94e2ee18e3acf98eeb52fe9786d4023945967cf2
+          ref: 21468a54c7844453b8e13d3eca73a60c8f75a2a3
           sparse-checkout-cone-mode: false
           sparse-checkout: /research/math-fleet/workers/w9061631/research/finite-1e20/sparse-six/
           persist-credentials: false
@@ -20,14 +20,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 94e2ee18e3acf98eeb52fe9786d4023945967cf2
+          test "$(git rev-parse HEAD)" = 21468a54c7844453b8e13d3eca73a60c8f75a2a3
           test "$(uname -m)" = x86_64
           mkdir receipt
           base='research/math-fleet/workers/w9061631/research/finite-1e20/sparse-six'
-          test "$(git hash-object "$base/weighted-1e17.lean")" = d21440361819ccbfca7f11763352eb2315b3fedc
-          test "$(git hash-object "$base/extract-ground.py")" = 941a90c30355ce048326b02a524bf8b7755c1719
+          test "$(git hash-object "$base/weighted-1e17.lean")" = 955d9a3558ebb6e67d1de96599e2b656c9bc3b8a
+          test "$(git hash-object "$base/extract-ground.py")" = 6f0ec933bfb89afeb23aba3bf2594f0520487a24
           test "$(git hash-object "$base/check-ground.py")" = b94f6ea06badd45787bac06c1cf41ae393980597
-          printf '%s\n' "94e2ee18e3acf98eeb52fe9786d4023945967cf2" "d21440361819ccbfca7f11763352eb2315b3fedc" "941a90c30355ce048326b02a524bf8b7755c1719" "b94f6ea06badd45787bac06c1cf41ae393980597" >receipt/pins.txt
+          printf '%s\n' "21468a54c7844453b8e13d3eca73a60c8f75a2a3" "955d9a3558ebb6e67d1de96599e2b656c9bc3b8a" "6f0ec933bfb89afeb23aba3bf2594f0520487a24" "b94f6ea06badd45787bac06c1cf41ae393980597" >receipt/pins.txt
           archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
           curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
           printf '%s  %s\n' '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235' "$archive" | sha256sum -c - | tee receipt/release-digest.txt
