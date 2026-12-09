@@ -28,7 +28,7 @@ theorem quartic_root_simple [Nontrivial R] (t : R) (ht : t ^ 4 - t - 1 = 0) :
     t ≠ 0 ∧ IsUnit (4 * t ^ 3 - 1) := by
   have cert := quartic_bezout t
   rw [ht, mul_zero, zero_add] at cert
-  refine ⟨?_, isUnit_of_mul_eq_one_left cert⟩
+  refine ⟨?_, isUnit_iff_exists_inv'.mpr ⟨_, cert⟩⟩
   intro h
   simp [h] at ht
 
