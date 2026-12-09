@@ -1,5 +1,7 @@
 import Unitary53OddPaths
 
+/-! Uniform cofactor obstructions at every dyadic level for the repeated prime 53. -/
+
 namespace Uniform53
 
 private theorem coprime_of_congruent {x a m : ℕ} (h : x ≡ a [MOD m])
@@ -124,7 +126,8 @@ theorem reciprocity_seed {k d q : ℕ} (hq : q.Prime)
       _ = legendreSym 53 ((q : ℤ) % 53) := legendreSym.mod 53 q
       _ = legendreSym 53 2 := by rw [hresZ]
       _ = -1 := by
-        rw [legendreSym.at_two (by decide), ZMod.χ₈_nat_eq_if_mod_eight] <;> decide
+        rw [legendreSym.at_two (by decide), ZMod.χ₈_nat_eq_if_mod_eight]
+        decide
   have hpower : (53 : ZMod q) ^ (2 ^ k * d) = -1 := by
     simpa only [hsym, hhalf, Int.cast_neg, Int.cast_one, Int.cast_ofNat] using
       (legendreSym.eq_pow q (53 : ℤ)).symm
@@ -236,8 +239,7 @@ private theorem block_progression (k a s : ℕ) (hs : 0 < s)
     have hodd : Odd (x+shift) := Nat.odd_iff.mpr
       ((show (x+shift)%2 = a%2 from hxodd).trans (Nat.odd_iff.mp ha))
     have huodd : Odd u := (Nat.odd_mul.mp (hu ▸ hodd)).2
-    intro n hn unique
-    intro equal
+    intro n hn unique equal
     apply hbad n hn unique u huodd
     rw [Nat.mul_assoc, ← hu]
     exact equal
