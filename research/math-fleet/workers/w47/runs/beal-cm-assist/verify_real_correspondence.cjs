@@ -9,7 +9,7 @@ const sourcePath = process.argv[2] || path.resolve(
 const bytes = fs.readFileSync(sourcePath);
 const source = bytes.toString("utf8");
 const sourceSha = crypto.createHash("sha256").update(bytes).digest("hex");
-const expectedSha = "6d2d0ad050ac48f340595dd717d2f382dd793d393af61851130ac66e4955e457";
+const expectedSha = "16bf6196d9d935942d472258d1641e772f607ac5dbb8189b81dbbbcf0096b568";
 if (sourceSha !== expectedSha) throw new Error("Lean source SHA-256 mismatch");
 
 function createPolynomialAlgebra() {
@@ -181,7 +181,7 @@ const residual = sub(left, right);
 if (residual.size !== 0) throw new Error("Integral polynomial certificate failed");
 
 const report = {
-  source_commit: "4cc2f72ce0893cae3ce82acc471fed1611c6b01c",
+  source_commit: "ae3514785eba897e80c4cbbfb4bed6e8cbb53416",
   source_sha256: sourceSha,
   source_definitions_parsed: true,
   coefficient_ring: "Z[A,B,s,z,v,r]",
