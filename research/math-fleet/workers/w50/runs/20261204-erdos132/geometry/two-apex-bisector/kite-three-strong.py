@@ -50,16 +50,26 @@ def full_grade(P,H,K):
 def model(name):
     return dict(radius=(w,t,I,w*w+3,[3,0,1]),step=(t,t+2*w,I,w*w+1,[1,0,1]),
         opposite=(t,-t,I,w-1,[-1,1]),side=(t*t+1,2*t*t,2*t,w-1,[-1,1]))[name]
-def grade(name,p,phase,xi):
-    aa,bb,D,phi,poly=model(name);w0=min(int(r) for r,e in nmod_poly(poly,p).roots())
-    red=lambda f:f%phi;ev=lambda f:int(f(phase,xi,w0))%p
+def grade(name,p,phase,xi,frame=None):
+    if frame is None:
+        aa,bb,D,phi,poly=model(name)
+        w0=min(int(r) for r,e in nmod_poly(poly,p).roots())
+        red=lambda f:f%phi
+        S=[(Z,Z),(2*D,2*D),(red(D+aa),red(D-aa)),(red(D+bb),red(D-bb))]
+        return grade_frame(name,p,phase,xi,w0,S,phi,x,lambda f:int(f(phase,xi,w0))%p)
+    S,phi,X,w0=frame
+    return grade_frame(name,p,phase,xi,w0,S,phi,X,lambda f:int(f(w0,phase,xi))%p)
+
+def grade_frame(name,p,phase,xi,w0,S,phi,x,ev):
+    Z=x-x
+    I=Z+1
+    red=lambda f:f%phi
     C=lambda a:(a,Z,Z);Y=(Z,I,Z)
     def add(a,b):return tuple(red(u+v) for u,v in zip(a,b))
     def sub(a,b):return tuple(red(u-v) for u,v in zip(a,b))
     def scale(a,f):return tuple(red(a*v) for v in f)
     def mul(a,b):return tuple(red(sum((a[j]*b[i-j] for j in range(i+1)),Z)) for i in range(3))
     def ds(a,b):return mul(sub(a[0],b[0]),sub(a[1],b[1]))
-    S=[(Z,Z),(2*D,2*D),(red(D+aa),red(D-aa)),(red(D+bb),red(D-bb))]
     P=[(C(u),C(v)) for u,v in S]+[(C(x),Y)]
     pairs=list(combinations(range(4),2))
     H=[]
