@@ -1,0 +1,21 @@
+# Cofactor obstructions at every dyadic level
+
+Session `sess-20261208-2231-4844` verified the six-case application and two general components of these sources. The original `CoprimeCofactorObstructions` and `BinaryCofactorObstructions` modules still require end-to-end receipts.
+
+| Completed result | Evidence |
+| --- | --- |
+| For unitary-perfect n with 53 as its unique repeated odd prime, if the exponent of 2 equals 2m for odd m, none of 67, 139, 193, 373, 409 and 499 divides m. Strict Lean accepted the exact named theorem and its signature. The audit reported propext, Classical.choice and Quot.sound. | [Proof and audit](explicit-binary/README.md) |
+| For each of these six d, both d and q = 4d+1 are prime, q differs from 53, 9 divides q+1 and d is odd. Every q divides the shifted power of two. | [Stock kernel for the twelve primes](binary-certificate-kernel.json) and [the shifted powers](explicit-binary/BinaryPairRoots.receipt.json) |
+| For any prime q = 4d+1 with d odd, q divides 2^(2d)+1. Choose an element w of order four in the field with q elements and use (1+w)^2 = 2w. Strict Lean accepted this uniform result against pinned Mathlib. | [Elementary proof](ElementaryBinarySeed.lean) and [compilation](ElementaryBinarySeed.json) |
+| Dirichlet's theorem on primes in progressions implies the required cofactor-and-seed progression for all choices of level k, positive modulus M and cutoff B. The kernel expression for its sole input agrees up to binder names and annotations with the actual compiled public and private Mathlib declaration. | [CRT proof](CofactorProgressionArithmetic.lean), [strict compiler](CofactorProgressionArithmetic.receipt.json), and [comparison of actual types](dirichlet-type-match.json) |
+| A checked abstract transport theorem turns gaps for a Boolean membership indicator into gaps for realized odd half-exponents. Its stock kernel audit reports only propext. | [Source](DensityGapTransport.lean) and [kernel](DensityGapTransport.json) |
+
+## Remaining original verification
+
+The [original hosted workflow](https://github.com/tharunekam/math-work/actions/runs/47995882137/job/147238981942) is queued. It runs the complete canonical dependency chain and the two original modules. The [previous handoff](../../session-a091-cofactors/handoff.md) identifies the pinned Lean, Mathlib, Formal Conjectures and canonical upstream commits. The accepted 263-case theorem at fixed level 18 has its own [complete verification packet](../../level18-cross-seed/extended/w154-modular/canonical-packet/README.md).
+
+The local build resolved 3,678 transitive package dependencies to pinned public Lean artifacts. Attempts to compile the full analytic Dirichlet adapter, the reciprocity layer and the complete unitary applications encountered an external process kill. The cofactor-progression type comparison reads Mathlib's original theorem object and the CRT proof object. It does not compile their application. An independent whole-module kernel check for the six-case application also encountered an external kill after the strict compile and the three-axiom signature audit had succeeded.
+
+For the original modules, collect compilation of both source files, independent kernel replay and each named axiom audit from the hosted job. If a Lean diagnostic is reported, preserve its text, claim the specific repair in the ledger and rerun it against the pinned inputs. An existing hourly verification task follows this job. Capture its full verdict on the shared branch. The uniform upper bound on the binary exponent remains a separate registered target. The closest registered finite target excludes 277 odd divisors. The six explicit divisors occur in that list. A separate contributor already filed a complete proof of the target in [upstream PR 102126](https://github.com/lefttosolve2/open-math-agents/pull/102126).
+
+Candidate source for combining the unrestricted binary seed with W154 and two routes from existing density results are in [the integration directory](integration/). Its [original process receipts](integration/incomplete-checks.json) show where local checking stopped. The [Dirichlet adapter attempt](integration/CofactorDirichlet.receipt.json) and [reciprocity adapter attempt](integration/CofactorReciprocity.receipt.json) also record the exact resource outcomes.
