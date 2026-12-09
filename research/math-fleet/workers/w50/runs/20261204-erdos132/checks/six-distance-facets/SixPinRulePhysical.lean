@@ -38,7 +38,7 @@ theorem Rule.forces_subchart (r : Rule) [NeZero r.palette] {base raw : Nat}
   have spoke_agrees (i : Fin r.order) (old : (s i).val≠6) : spoke raw (s i)=spoke r.pad (s i) := by
     have bound: (s i).val<6 := by have hh:=(s i).isLt;omega
     have h:=singles_spec pinned i
-    change decide ((s i).val=6) || r.mask.testBit (s i).val = true at h
+    change (decide ((s i).val=6) || r.mask.testBit (s i).val) = true at h
     have chosen : r.mask.testBit (s i).val=true := by simpa [old] using h
     exact matched_at r matching bound chosen
   refine ⟨p ∘ s,x ∘ c,inj.comp c.injective,(fun a=>pos (c a)),?_⟩
