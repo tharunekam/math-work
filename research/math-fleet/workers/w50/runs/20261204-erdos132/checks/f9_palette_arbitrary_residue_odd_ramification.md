@@ -1,0 +1,24 @@
+# Subfield palette obstruction independent of the ambient residue degree
+
+Parent a3e00f825fa5a14800c764fd79458413405acdf9. Ordinary mathematics plus the checked finite searches in the parent; not yet Lean-kernel verified.
+
+**Conditional theorem.** A real planar finite configuration of at least 17 distinct points with exactly eight distinct nonzero squared distances cannot satisfy all of the following:
+* its squared-distance field has a discrete characteristic-three valuation v with v(3) odd;
+* after division by a reference squared distance d, all normalized nonzero squared distances are units, and their eight distinct residues are exactly F9* in the residue field k;
+* a reference three-site squared-distance Gram determinant is a unit in the normalized metric table.
+
+The same conclusion holds for an eight-label configuration with any number of sites >=17, not merely order 17. No existence of these valuation hypotheses is claimed.
+
+**Integral chart.** Scale the distance table by d (so D_ab=1); for reference anchors a,b put m_i=1+D_ai-D_bi and G_ij=2(D_ai+D_aj-D_ij)-m_i*m_j. Real planar geometry gives the rank-one Gram identities G_ij G_tt=G_it G_jt, and the exact identity
+(m_i-m_j)^2+G_ii+G_jj-2G_ij=4 D_ij.
+Choose t with G_tt unit (equivalently nonvanishing reference triangle Gram determinant). Then Y_i=G_it/G_tt is integral and c=G_tt a unit; (m_i-m_j)^2+c(Y_i-Y_j)^2=4D_ij. In the completion, adjoin s with s²=-c if necessary; this is at worst an unramified quadratic extension since 2 and c are units, so v(3) remains odd. The split coordinates x_i=(m_i+sY_i)/2, y_i=(m_i-sY_i)/2 are integral and their difference products are exactly D_ij. Anchors are (0,0),(1,1).
+
+**Arbitrary residue field.** For any point the reduced x*y and (x-1)*(y-1) lie in F9, including zero at anchors. Consequently x+y lies in F9 and both coordinates solve a monic quadratic over F9. In an algebraic closure every coordinate belongs to F81. If all pairs are rational over F9, the nonzero product condition implies at most nine points. Otherwise choose a nonrational pair (z,z^9). Every other pair is either rational (a,b) or of conjugate type. A rational pair must satisfy (a-z)(b-z^9) in F9; subtract its ninth power, obtaining (a-b)(z-z^9)=0, hence a=b. Thus every pair is of conjugate type, and all coordinates lie in the embedded F81, even when the actual residue field is much larger.
+
+**Cap condition.** In a split chart an equilateral triangle of unit norm, normalized by its first edge to anchors (0,0),(1,1), has third coordinates satisfying xy=1 and x+y=1. Then (x-y)^2=-3, impossible since the valuation of -3 is odd. Because the eight residue labels are bijective with the eight physical labels, a monochromatic residue triangle would be physically equilateral. In the conjugate plane any affine F3-line is such a triangle. The configuration is a cap.
+
+**Transfer of the computation.** Choose any 17 sites including the anchors. Their residue coordinates belong to F81 and their realized norms are a subset of F9*. The search allowed absent colors; its rank test counts only active columns, so it applies even if this subset realizes fewer than eight labels. The residue field may be an extension of F81; the full-column-rank condition and inconsistency of the augmented system over F81 are preserved under any field extension. Lift the residue generator by Hensel in the completed DVR; the representative equations and Taylor argument from the parent apply verbatim. The exhaustive search excludes this cap. This proves the conditional theorem without assuming the ambient residue degree is four or the original quadratic chart is split.
+
+Four symbolic identities (split product, metric reconstruction, rational/conjugate difference, equilateral discriminant) independently expanded with SymPy; all differences identically zero. The computational coverage is the two complete odd-ramification replays in the parent, not a kernel certificate.
+
+Reconciliation during this invocation: operations registry initially has live W50 generation 3, expiry 2026-12-09T01:40:09Z, checkpoint 3f51b359d67ebf618ee25e29f8a23c7f8b2f56f2; no lease mutation. Latest canonical 5e14df597bbd1fc63c2d0341d413b58f73b5c796 and fork 2a7c3f5dbb8927fbdf2d60c5fe380dec123c8126 both returned exact root proof 404; comparisons from foreground 00:10 pins returned 190/134 and 130/133 commits/paths respectively, no erdos-132 changes. All-author title search returned 24 open PR matches; no submission attempted. W116 five-file manifest and live intake/hold read, fork head 37d2b9048521ac00ac77a6b6ef202e8cb89cb3e8 matches; competing PR #206831 open, exact covering filename confirmed. Signed receipt and queue endpoints inaccessible. Individual archive bytes not rehashed. Foreground pinned 48031861010, 48032105606, 48032649103 queued; original eleven-site pin runs 47767833805 and 47768693171 cancelled, so no new acceptance claimed.
