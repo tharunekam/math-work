@@ -1,0 +1,13 @@
+# Clean sites of four antipodal diameter pairs lie on two perpendicular lines
+
+Suppose a nineteen-site one-rare nine-distance configuration contains four diameters with a common midpoint O. Their endpoints form two rectangles with parallel sides. Every site outside those pins whose eight spokes are shorter than the diameter lies on the two common perpendicular reflection axes through O. Thus when there are exactly twelve diameter endpoints, all seven sites outside the endpoint set lie on these two lines.
+
+The rectangles and their full nine-chord spectrum are established in primary-four-midpoints-nine-rectangles.md. By primary-four-midpoints-axial.md a clean circle observer is impossible, and by primary-four-midpoints-six-levels.md every off-circle noncentral observer has at most five distinct projections on the eight pins.
+
+Take pin angles ±θ,±φ modulo π, where the four axes are distinct and none are perpendicular. If a noncentral observer has no zero projection, its four axis projections have at most two nonzero absolute magnitudes. Each magnitude occurs on at most two axes, and if maximal it occurs on only one. Consequently both magnitudes occur twice and reflection across the observer's direction preserves the four axes. The full eight pins are invariant under this reflection.
+
+The full pin set is already invariant under the horizontal and vertical reflections. Any other reflection would give a further nontrivial rotational symmetry. The rotational symmetry group of eight distinct circle points has order dividing eight and contains the half-turn. Its only possible larger orders are four or eight, in either case including a quarter-turn. Then the pins are two complete squares, which have at most six chord lengths. Therefore the observer lies on a common reflection axis of the two rectangles.
+
+If there is a zero projection, its direction is perpendicular to one pin axis, say θ. The remaining three absolute projections are proportional to |sin(2θ)|, |sin(θ−φ)| and |sin(θ+φ)|. At most five distinct signed levels forces two of these three positive numbers to agree. The last two can agree only when sin(2θ)sin(2φ)=0, which would make two pin axes identical or perpendicular. An equality involving the first implies φ=±θ or φ=±3θ modulo π. The first repeats a pin axis. The second gives four axes ±θ,±3θ, equivalent after translation to four consecutive terms in the quotient circle. Their antipodal lifts have at most seven chord lengths, already excluded. Thus the zero-projection case never occurs.
+
+The center belongs to both reflection lines, completing the assertion. This real-geometric consequence uses the ordinary certificates cited above.
