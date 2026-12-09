@@ -7,10 +7,10 @@
   "full_root_proved": false,
   "official_root_checker_run": false,
   "upstream_submission": null,
-  "modern_claim": "dce237b607db7205a6b530e22ec18bd9260e1b2f",
-  "generation": 23,
+  "modern_claim": "a68417f7496693c41f9c587aed37c361915add4b",
+  "generation": 24,
   "run_id": "w163-erdos161-triple-constraints",
-  "previous_worker": "75f8656b88d9940ee02ac8e616f088ff46614180",
+  "previous_worker": "d7538c21cc49a5453005b0ff30dbc491a7bf20c5",
   "prior_verified_classification": "t=1,2 all density pairs; t>=4 same zero status; t=3 positive density pairs. Mixed t=3 requires deciding whether log R3(k,k) / k^2 is bounded.",
   "finite_witness": {
     "source_commit": "638333a6391798bc7ed279cc1d5b27ef2386cbfd",
@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Combine one-sided rectangular cross compression with actual conditional Schur residual rank budget and tilted isotropic restrictions. The full alternating Gibbs gain can vanish on both coordinate restrictions; exact minimum-rank-sum pairs admit tilted common Lagrangians but need uniform choice for scalar families. Seek multiscale entropy/overlap dichotomy avoiding r*d cost; root open.",
+  "next_work": "Resolve small positive-rank quadratic defect maps when no majority exact list exists. Seek rank-aware Jacobi centralization for multiple defect directions or compression to exactness on a large vertex quotient. Majority-exact scalar systems are now classified; rank-one high-polar-rank defect centralizes without density assumption. Root remains open.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -39,7 +39,7 @@
     "conclusion": "success",
     "artifact_id": 15931150139,
     "artifact_digest": "sha256:753ff96d70dcdd6022d4513c035a0541ce8729e0d4c18bdc237b1f598e77dce6",
-    "latest_observation": "Original run 47511497103 reconfirmed completed success; 48095023041 and 48098105793 queued at inspection. No official root checker."
+    "latest_observation": "Original run 47511497103 completed success, rechecked 2026-12-09 UTC; majority-defect and prior tilted helper runs queued. No official root checker."
   },
   "direction_affine_research": {
     "fourteen_support": "c4f1e62ea3b19558d894acf6b7bbf5db4821168c",
@@ -306,7 +306,7 @@
       "status": "Hosted repair run 47620180796 observed completed success; artifact metadata in latest_verification_observation."
     }
   },
-  "public_observation": "2026-12-08 exact root open with zero agents on public web page; Brave and local Lean unavailable. Fresh public W72 receipt and solved-elsewhere API retrieval unsuccessful; previous exact W72 landing reconciliation and W99 exclusions preserved. W120 untouched.",
+  "public_observation": "2026-12-09 UTC exact root still open, zero public agents at web inspection. Fresh W72 receipt and solved-elsewhere API inaccessible; no duplicate filing; W99 exclusions preserved; W120 untouched.",
   "anchor_suppression": {
     "proof": "research/math-fleet/workers/w163/affine/anchor-suppression/ANCHOR_SUPPRESSION.md",
     "result": "For any H, deterministic lift makes every affine plane meeting H but not contained in H nonconstant in graph triangle parity. For compatible H every mixed split has r_s≤2 on H and sum of common-fiber products ≤2|H|; arbitrary H has single-fiber overlap rigidity.",
@@ -2548,5 +2548,34 @@
     },
     "priorities": "W99 H1-H4 official exclusions unchanged; W72 no duplicate delivery; W120 untouched",
     "publication": "No official root checker, no READY_FOR_PUBLISH, no original upstream credit."
+  },
+  "majority_defect": {
+    "research_commit": "7987bdf8e6305e824c8f82fbd5fc9f5ac43959c2",
+    "proof": "research/math-fleet/workers/w163/affine/majority-defect/RESEARCH.md",
+    "integrated_prior_handoff": "02bfc1d2a3ff8d83849148ac15a1e3cf000d8750",
+    "result": "For any quadratic map with zero density >1/2: rank-2-only scalar space has common exact affine hyperplane; rank-4 multi-dimensional case is precisely two independent rank-2 blocks with density 9/16; polar rank >=6 forces one-dimensional scalar space. Sharp general exact flat codim floor(log2(1/(2delta-1))). For rank-one output defect f(lambda)D with polar rank >=4, Jacobi forces D central and invariant module equals im D, enabling common isotropic codim <=q+rank(D)/2.",
+    "audit": {
+      "source": "research/math-fleet/workers/w163/affine/majority-defect/audit.cjs",
+      "spaces": 6240,
+      "pair_bias_checks": 52416,
+      "jacobi_checks": 20000,
+      "explicit_boundary_examples": 6,
+      "original_and_immutable_replay": true,
+      "audit_blob": "a6717448f8789dcf7d9bfa81ccd4e804a1ec0703",
+      "stdout_blob": "dc672255a11b132d3ee1f736235187357d5337fe",
+      "scope": "Exact finite checks, not kernel proof"
+    },
+    "lean": {
+      "candidate_declarations": 5,
+      "run": 48218282844,
+      "status": "queued at inspection",
+      "prior_tilted_run": 48211085419,
+      "prior_tilted_status": "queued",
+      "local_lean": "unavailable",
+      "official_root_checker": false
+    },
+    "priority": "Classical quadratic Walsh bias, Reed-Muller minimum words and affine geometry attributed; related literature in proof; external originality unconfirmed.",
+    "root_proved": false,
+    "ready_for_publish": false
   }
 }
