@@ -44,18 +44,46 @@ theorem upper_exact_28 :
 #print axioms upper_exact_28
 
 theorem upper_exact_30 :
-    let m : ℕ := 426233651527534935541730195
+    let m : ℕ := 220070560154507695624193565
     (m*(m+1)).primeFactors.card = 30 ∧ a 30 ≤ m ∧ base 30 ≤ m+1 := by
-  let m : ℕ := 426233651527534935541730195
-  let L : Finset ℕ := {5,13,17,19,23,53,61,71,139,149,151,197,1201,5197}
-  let R : Finset ℕ := {2,3,7,11,29,31,37,41,43,47,59,67,79,107,353,2027}
+  let m : ℕ := 220070560154507695624193565
+  let L : Finset ℕ := {3,5,11,17,19,23,43,59,67,73,79,131,181,233,33151}
+  let R : Finset ℕ := {2,7,13,29,31,37,41,47,53,71,103,167,223,743,1759}
   have left : m.primeFactors = L :=
     factors_with_excess (e:=1) L (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
   have right : (m+1).primeFactors = R :=
-    factors_with_excess (e:=14) R (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
+    factors_with_excess (e:=1) R (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
   exact upper_of_exact_factors (by decide) L R left right (by decide +kernel) (by decide +kernel)
 
 #print axioms upper_exact_30
+
+theorem upper_exact_31 :
+    let m : ℕ := 4041633927531596859200743719
+    (m*(m+1)).primeFactors.card = 31 ∧ a 31 ≤ m ∧ base 31 ≤ m+1 := by
+  let m : ℕ := 4041633927531596859200743719
+  let L : Finset ℕ := {3,7,17,23,29,53,71,73,83,103,743,761,997,12821}
+  let R : Finset ℕ := {2,5,11,13,19,31,37,41,43,47,59,61,79,109,137,157,587}
+  have left : m.primeFactors = L :=
+    factors_with_excess (e:=1) L (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
+  have right : (m+1).primeFactors = R :=
+    factors_with_excess (e:=4) R (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
+  exact upper_of_exact_factors (by decide) L R left right (by decide +kernel) (by decide +kernel)
+
+#print axioms upper_exact_31
+
+theorem upper_exact_33 :
+    let m : ℕ := 2493181384728366876899127815679
+    (m*(m+1)).primeFactors.card = 33 ∧ a 33 ≤ m ∧ base 33 ≤ m+1 := by
+  let m : ℕ := 2493181384728366876899127815679
+  let L : Finset ℕ := {3,7,13,23,29,31,37,59,61,113,131,167,193,443,857,18311}
+  let R : Finset ℕ := {2,5,11,17,19,41,43,47,53,67,71,73,79,97,101,263,883}
+  have left : m.primeFactors = L :=
+    factors_with_excess (e:=1) L (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
+  have right : (m+1).primeFactors = R :=
+    factors_with_excess (e:=256) R (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
+  exact upper_of_exact_factors (by decide) L R left right (by decide +kernel) (by decide +kernel)
+
+#print axioms upper_exact_33
 
 end WilsonRefinedWitnesses
 
