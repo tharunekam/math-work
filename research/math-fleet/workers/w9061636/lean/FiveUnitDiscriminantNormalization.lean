@@ -29,7 +29,7 @@ theorem integral_closure_eq_adjoin_of_unit_discriminant
         ← IsScalarTower.algebraMap_apply R K L] using multiple
     have cancelled := (Algebra.adjoin R ({B.gen} : Set L)).mul_mem
       ((Algebra.adjoin R ({B.gen} : Set L)).algebraMap_mem (↑(d⁻¹) : R)) multiple'
-    simpa only [← mul_assoc, ← map_mul, Units.inv_mul, map_one, one_mul] using cancelled
+    simpa only [← mul_assoc, ← _root_.map_mul, Units.inv_mul, _root_.map_one, one_mul] using cancelled
   · refine Algebra.adjoin_le ?_
     intro z hz
     obtain rfl := Set.mem_singleton_iff.mp hz
@@ -129,13 +129,13 @@ theorem normalization_fibre_kernels_ne
     change normalizationFibreEvaluation B integral d discriminant residue a root_a
       ((⟨B.gen, integral⟩ : integralClosure R L) -
         algebraMap R (integralClosure R L) r) = 0
-    rw [map_sub, normalization_fibre_evaluation_generator,
+    rw [_root_.map_sub, normalization_fibre_evaluation_generator,
       normalization_fibre_evaluation_algebraMap, value, sub_self]
   rw [equal] at vanishes
   change normalizationFibreEvaluation B integral d discriminant residue b root_b
     ((⟨B.gen, integral⟩ : integralClosure R L) -
       algebraMap R (integralClosure R L) r) = 0 at vanishes
-  rw [map_sub, normalization_fibre_evaluation_generator,
+  rw [_root_.map_sub, normalization_fibre_evaluation_generator,
     normalization_fibre_evaluation_algebraMap, value] at vanishes
   exact distinct (sub_eq_zero.mp vanishes).symm
 
