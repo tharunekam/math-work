@@ -24,10 +24,10 @@ function archive(patterns,read){
   for(let i=0;i<patterns.length;i+=250){const s=read('seven-core-sevenfold-'+i+'.json');summary.sevenfold.rows+=s.templates;for(const k of ['fields','triples','passed'])summary.sevenfold[k]+=s[k];for(const w of s.words)sources.sevenfold.add(w);}
   function absorb(r,sector,id){const a=summary[sector],words=sources[sector];a.records++;a.spectra+=r.finite.length;a.genericProfiles+=r.generic.length;
    if(r.unprocessed?.length)a.unresolved.push([id,'unprocessed-spoke-prefix',r.unprocessed]);
-   for(const f of r.finite)for(const g of f.grades){a.fieldFactors++;if(g.open)a.unresolved.push([id,g.open]);for(const w of g.words||[]){a.rawTenWords++;words.add(w);}}
+   for(const f of r.finite)for(const g of f.grades){a.fieldFactors++;if(g.open)a.unresolved.push([id,g.open]);else if(!g.empty&&!Array.isArray(g.words))throw Error('ungraded finite factor');for(const w of g.words||[]){a.rawTenWords++;words.add(w);}}
    const join=r.joint||(sector==='unique'?joinThree(r,small):null);if(!join)throw Error('missing generic join');for(const w of join.words){a.rawTenWords++;words.add(w);}
   }
-  for(let i=0;i<words.length;i+=2){const block=read('moving-singleton-octads-'+i+'.json');for(let j=0;j<block.length;j++){if(block[j].index!==i+j||block[j].word!==words[i+j]||block[j].first!==0||block[j].last!==7)throw Error('incomplete or misindexed singleton record');absorb(block[j],'singleton',i+j);}}
+  for(let i=0;i<words.length;i+=2){const block=read('moving-singleton-octads-'+i+'.json');if(block.length!==Math.min(2,words.length-i))throw Error('incomplete singleton block');for(let j=0;j<block.length;j++){if(block[j].index!==i+j||block[j].word!==words[i+j]||block[j].first!==0||block[j].last!==7)throw Error('incomplete or misindexed singleton record');absorb(block[j],'singleton',i+j);}}
   for(const id of census.open){const r=read('seven-unique-diameter-'+id+'.json');if(r.word!==patterns[id].join('')||r.lo!==0||r.hi!==21)throw Error('incomplete or misindexed unique record');absorb(r,'unique',id);}
   const accept=octadFilter(words),physical=[];for(const w of [...new Set([...sources.sevenfold,...sources.singleton,...sources.unique])].sort()){
    const from=Object.keys(sources).filter(k=>sources[k].has(w));let grade;
