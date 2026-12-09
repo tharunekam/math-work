@@ -25,6 +25,6 @@ theorem shared_fold_unit_spacing (P D s u a b : ℤ)
     (hab : a*D+b*P=1) (h : P ∣ D*(s-u)) : P ∣ s-u := by
   obtain ⟨k, hk⟩ := h
   refine ⟨a*k+b*(s-u), ?_⟩
-  linear_combination (s-u)*hab - a*hk
+  linear_combination a*hk - (s-u)*hab
 
 end Fleet661
