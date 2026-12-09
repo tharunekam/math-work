@@ -90,8 +90,9 @@ theorem registered_odd_function_equiv
   obtain ⟨e, constants, abscissa, ordinate⟩ :=
     pointed_reciprocal_curve_equiv P Q (f (r 0)) (f (lambda * b))
       (f (eta a ^ 5 * b ^ 3)) (f (oddScale A V : R)) scaleX scaleY scaleL
-      (by simpa only [Q, Polynomial.map_map, Polynomial.aeval_def, Polynomial.eval₂_at_apply]
-        using equation)
+      (by
+        rw [Polynomial.aeval_def, ← Polynomial.eval_map]
+        simpa only [Q, Polynomial.map_map] using equation)
       transcendental
   exact ⟨r 0, A, V, dedekind, degree, closed, smooth, e, constants, abscissa, ordinate⟩
 
