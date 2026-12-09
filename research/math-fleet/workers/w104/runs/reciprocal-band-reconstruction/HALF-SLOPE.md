@@ -18,7 +18,7 @@ Take D=A-4a, N=(A-3a)^2+3a^2=A^2-6Aa+12a^2. The earlier exact rationalization gi
     Nt=aD-a(D+2a)q+J S
 for an integer J, with the original congruence (2aq+D)t+a(q-1)=0 mod S. Rearranging without approximation,
     J+aD=Nt/S+aD+(2a^2 q-aD)/S.
-Here 0<t<S, -3A^2<aD, and 2a^2 q-aD can be negative but exceeds -A^2 (indeed it is positive since 2a q>D for q>=A). For an explicit bound, D<=A and a>=1, q>=A, so the numerator is positive. Thus J+aD>-3A^2. On the other side,
+Here 0<t<S and -3A^2<aD. Since D<=A, a>=1 and q>=A, the numerator 2a^2 q-aD=a(2aq-D) is positive. Thus J+aD>-3A^2. On the other side,
     J+aD < N+aD + (2q+3)A^2/S
           <= (4A^2-11A+8)+4A^2/q
           <= 4A^2-7A+8 < 4A^2.
