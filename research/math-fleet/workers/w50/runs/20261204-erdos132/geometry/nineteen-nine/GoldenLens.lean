@@ -142,6 +142,27 @@ theorem close_diameter_mate {r s h k : ℝ} (hr : 1<r) (hs : 0≤s) (hs1 : s≤1
   dsimp only at scale
   nlinarith only [sqr,scale]
 
+/-- The polygon-corner contraction is incompatible with a distinguishing
+diameter neighbor of the two resulting circle centers. -/
+theorem corner_gap_contradiction {D L a b x : ℝ}
+    (positive_length : 0 < L) (strict_gap : L < D)
+    (span : 3 * (a + b) ≤ 4 * L)
+    (comparison : Real.sqrt 3 * L * x ≤ (D - L) * (a + b))
+    (separation : D - L ≤ x) : False := by
+  have root_nonnegative : 0 ≤ Real.sqrt 3 := Real.sqrt_nonneg _
+  have root_squared : (Real.sqrt 3)^2 = 3 := Real.sq_sqrt (by norm_num)
+  have root_bound : 4 < 3 * Real.sqrt 3 := by
+    nlinarith
+  have gap_positive : 0 < D - L := sub_pos.mpr strict_gap
+  have lower := mul_le_mul_of_nonneg_left separation
+    (mul_nonneg root_nonnegative positive_length.le)
+  have upper := mul_le_mul_of_nonneg_left span gap_positive.le
+  have strict := mul_pos (sub_pos.mpr root_bound)
+    (mul_pos gap_positive positive_length)
+  nlinarith only [lower, upper, comparison, strict]
+
+#print axioms corner_gap_contradiction
+
 #print axioms close_diameter_mate
 
 end Erdos132.GoldenLens

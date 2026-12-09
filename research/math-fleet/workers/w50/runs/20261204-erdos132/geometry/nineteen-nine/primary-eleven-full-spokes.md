@@ -1,0 +1,9 @@
+# Full eleven-cycle penultimate profiles
+
+The bare eleven-cycle case has eight outsiders, each using at most two penultimate spokes. At least nine of the eleven old vertices receive a spoke. A two-contact outsider sees consecutive active old vertices with original cyclic separation at most two. Two outsiders cannot share the same contact pair. Indeed, in the two-circle normalization that would give four equal cross lengths L, so the two diagonals have squared lengths summing to 4L². Both diagonals are at most D, whereas D/L≤2/√3<√2.
+
+The primary-eleven-spoke-profiles script lists all inactive old sets of size at most two. A two-element inactive set must itself be a diameter or penultimate pair, by the ten-site lower bound. For each such set it chooses every permissible collection of two-contact outsiders, then adds all repeated single-contact outsiders and zero-contact outsiders to make eight. Every active old vertex must be hit. The total penultimate count is exactly twenty, determining the number of single- and zero-contact sites. The old-old penultimate chords are the cyclic step-four chords.
+
+It enforces the mixed chord separation conditions, every independent-set condition for the union of the two highest-distance graphs, and the six-site penultimate cover bound. For an old independent set T, at least |T|−1 outsiders must receive a spoke from T, otherwise ten sites would omit both highest distances. The calculation covers every dihedral representative of the old penultimate pattern with at least four chords.
+
+All 109 representatives have surviving relaxed graphs. Across representatives, there are 6,280,298 initial multisets and 5,761,407 failures of the two-highest-distance cover condition, leaving 518,891. The six-site penultimate-cover condition removes zero additional graphs. These are complete graph counts before imposing coordinates. The JSON includes both samples and disjoint counts for each representative.
