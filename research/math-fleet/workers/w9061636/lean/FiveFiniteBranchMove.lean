@@ -66,7 +66,7 @@ theorem finite_complete_branch_move (R K : Type*) [CommRing R] [IsDomain R]
     simp [ordinate]
   have relation_c : (inc v) ^ 2 = Pc.eval (inc u) := by
     simpa only [map_pow, ← eval₂_at_apply, ← eval_map] using congrArg inc relation
-  have factor_c : Pc - (X + C (inc v - inc u)) ^ 2 = (X - C (inc u)) * Qc := by
+  have factor_c : Pc - (X + Polynomial.C (inc v - inc u)) ^ 2 = (X - Polynomial.C (inc u)) * Qc := by
     simpa only [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_add,
       Polynomial.map_mul, map_X, map_C, map_sub] using congrArg (Polynomial.map inc) factor
   refine ⟨dvr, complete, finite, ?_⟩
