@@ -19,7 +19,7 @@ def frame(t,sign):
     delta=rad.sqrt() if rad>0 else arb(0).union(abs(rad).sqrt())
     return [u,acb(Q.real+sign*delta),u.conjugate(),v,Q,Q.conjugate(),v.conjugate()],L
 def clusters(values):
-    order=sorted(range(len(values)),key=lambda i:float(values[i].mid()))
+    order=sorted(range(len(values)),key=lambda i:values[i].lower())
     # The caller uses these enclosures only for a conservative label count.
     out=[];idx={}
     for i in order:
