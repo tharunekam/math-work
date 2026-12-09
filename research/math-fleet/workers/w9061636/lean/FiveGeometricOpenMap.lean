@@ -2,6 +2,7 @@ import FiveGeometricHorizontalMap
 import FiveClosedModelClassMap
 
 open Polynomial
+open scoped BigOperators
 namespace BealCM.FiveFibre.GeometricOdd
 noncomputable section
 open IntegralTower CommonOpen
