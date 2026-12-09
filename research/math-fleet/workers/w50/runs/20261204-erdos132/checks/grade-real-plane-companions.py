@@ -22,7 +22,7 @@ modules = {
     "geometry/nineteen-nine/MinimumRankSeparation.lean": ["normalized_three_diameters", "center_gap", "equal_chords", "ptolemy_gap", "ptolemy_separation", "general_ptolemy_gap", "general_ptolemy_separation"],
     "geometry/nineteen-nine/CommonMateGap.lean": ["height_bound", "ordinary_gap", "squared_gap"],
     "geometry/nineteen-nine/CircleCapOrder.lean": ["cap_farthest_endpoint", "long_pair_short_third_impossible"],
-    "geometry/nineteen-nine/FivePointGap.lean": ["ordered_centers", "third_contact_short_impossible", "third_contact_diameter", "no_third_contact", "third_contact_with_short_side", "no_third_contact_with_short_side", "three_contact_half_plane", "cone_contact_short"],
+    "geometry/nineteen-nine/FivePointGap.lean": ["ordered_centers", "third_contact_short_impossible", "third_contact_diameter", "no_third_contact", "third_contact_with_short_side", "no_third_contact_with_short_side", "three_contact_half_plane", "cone_contact_short", "cone_weights_gt_one", "cone_contact_strict"],
     "geometry/nineteen-nine/GoldenLens.lean": ["lens_of_disks","active_caps","same_cap","opposite_caps","close_diameter_mate", "corner_gap_contradiction"],
     "geometry/nineteen-nine/LargeDiameterGap.lean": ["golden_path","short_lens","equality_midpoint","unique_leaf","three_disk_box","antipodal_sum","lens_spoke_identity","small_pair","fiber_card","extremal_four_spokes","tight_lens_rare"],
     "geometry/nineteen-nine/InducedPartners.lean": ["four_cross_sum", "three_common", "rigid_cross", "two_partner_gap", "acute_spokes", "square_location", "pocket_short", "incompatible_tips", "triangle_leaf_height", "triangle_leaf_pair"],

@@ -177,6 +177,44 @@ theorem cone_contact_short {a b c d x y α β : ℝ}
   have extra_weight := mul_nonneg (sub_nonneg.mpr total_weight) norm_nonnegative
   nlinarith only [middle_unit, first_weighted, second_weighted, extra_weight]
 
+/-- A unit contact strictly between distinct unit rays has total cone
+coefficient greater than one. -/
+theorem cone_weights_gt_one {a b c d α β : ℝ}
+    (first_weight : 0 < α) (second_weight : 0 < β)
+    (first_unit : a^2+b^2 = 1)
+    (second_unit : c^2+d^2 = 1)
+    (middle_unit : (α*a+β*c)^2+(α*b+β*d)^2 = 1)
+    (distinct_pins : 0 < (a-c)^2+(b-d)^2) :
+    1 < α+β := by
+  have identity : (α+β)^2 = 1+α*β*((a-c)^2+(b-d)^2) := by
+    linear_combination middle_unit - α*(α+β)*first_unit - β*(α+β)*second_unit
+  have gap := mul_pos (mul_pos first_weight second_weight) distinct_pins
+  by_contra! contrary
+  have bound := mul_nonneg (sub_nonneg.mpr contrary)
+    (show 0 ≤ 1+(α+β) by linarith)
+  nlinarith only [identity, gap, bound]
+
+/-- The middle unit contact is strictly closer than one to every noncentral
+point within unit distance of the two outer contacts. -/
+theorem cone_contact_strict {a b c d x y α β : ℝ}
+    (first_weight : 0 ≤ α) (second_weight : 0 ≤ β)
+    (total_weight : 1 < α+β)
+    (first_unit : a^2+b^2 = 1)
+    (second_unit : c^2+d^2 = 1)
+    (middle_unit : (α*a+β*c)^2+(α*b+β*d)^2 = 1)
+    (noncentral : 0 < x^2+y^2)
+    (first_short : (x-a)^2+(y-b)^2 ≤ 1)
+    (second_short : (x-c)^2+(y-d)^2 ≤ 1) :
+    (x-(α*a+β*c))^2+(y-(α*b+β*d))^2 < 1 := by
+  have first_projection : x^2+y^2 ≤ 2*(a*x+b*y) := by
+    nlinarith only [first_unit, first_short]
+  have second_projection : x^2+y^2 ≤ 2*(c*x+d*y) := by
+    nlinarith only [second_unit, second_short]
+  have first_weighted := mul_le_mul_of_nonneg_left first_projection first_weight
+  have second_weighted := mul_le_mul_of_nonneg_left second_projection second_weight
+  have extra_weight := mul_pos (sub_pos.mpr total_weight) noncentral
+  nlinarith only [middle_unit, first_weighted, second_weighted, extra_weight]
+
 end Erdos132.FivePointGap
 
 #print axioms Erdos132.FivePointGap.ordered_centers
@@ -190,3 +228,6 @@ end Erdos132.FivePointGap
 
 #print axioms Erdos132.FivePointGap.three_contact_half_plane
 #print axioms Erdos132.FivePointGap.cone_contact_short
+
+#print axioms Erdos132.FivePointGap.cone_weights_gt_one
+#print axioms Erdos132.FivePointGap.cone_contact_strict
