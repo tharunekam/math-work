@@ -1,0 +1,134 @@
+name: Recover the Wilson proof suffix and check the complete registered record on macOS
+'on':
+  push:
+    branches: ['research/math-fleet/w9061635']
+    paths: ['.github/workflows/w9061635-wilson-macos-recovery.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 170
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      RECOVERY: worker/research/math-fleet/workers/w9061635/verification/registered-consequences/recover_native.py
+      ENDPOINT_PIN: 18a65088e110d213afa33f1e92b552a227e3f141
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 18a65088e110d213afa33f1e92b552a227e3f141
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/registered-consequences/recover_native.py
+            /research/math-fleet/workers/w9061635/verification/registered-consequences/WilsonRecordFromPartition.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 776ccd78b533431e1e879a6c1bfdf9de47457346
+          path: inputs
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/partitioned/proofs/oeis-a059958.R1.H2.R1.H2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 141b391ac492d29039c302c131f794e01654fd4b
+          path: portable
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a059958-verification/check_partition_modules.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 0341b2cf8d56bbbe6eab1da804e31bf1d4c57686
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a059958-verification/prepare.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: eb99577385e5d6f0241cf6aff6282c1fbd5f5f6c
+          path: statements
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a059958-verification/RecordConsequences.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: d6a95d9db605f422997542f66ec56621c49622c6
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/oeis-a059958.lean
+            /reductions/oeis-a059958.R1.lean
+            /reductions/oeis-a059958.R1.H2.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Check all 199621 candidates beyond the last durable Linux object receipt
+        run: python3 -X utf8 -I "$RECOVERY" suffix
+      - name: Preserve the recovered numerical suffix immediately
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W9061635-original-199621-recovered
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Recompile all preceding original leaves and join the 3407-node proof
+        run: python3 -X utf8 -I "$RECOVERY" prefix
+      - name: Preserve the standalone numerical kernel and all per-module receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W9061635-original-3407-kernel
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Restore the pinned catalog Mathlib
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | shasum -a 256 --check
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile the actual three registered ancestors
+        run: python3 -X utf8 -I driver/research/math-fleet/workers/w47/runs/a059958-verification/prepare.py
+      - name: Check unconditional H2, the extremum, all higher thresholds and the Wilson identity
+        run: python3 -X utf8 -I "$RECOVERY" terminal
+      - name: Preserve the original Lean and exact registered checker output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W9061635-wilson-combined-macos-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
