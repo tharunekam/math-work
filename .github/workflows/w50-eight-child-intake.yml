@@ -1,0 +1,60 @@
+name: W50 registered eight-site proof preflight
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-eight-child-intake.yml
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/checks/upstream-cardinality-and-child-proofs.json'
+permissions:
+  contents: read
+concurrency:
+  group: w50-eight-child-intake
+  cancel-in-progress: false
+jobs:
+  public-records:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/upstream-cardinality-and-child-proofs.json
+          sparse-checkout-cone-mode: false
+      - name: Check published and pending files for the registered children
+        env:
+          INVENTORY: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/upstream-cardinality-and-child-proofs.json
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import time
+          import urllib.parse
+          import urllib.request
+          from pathlib import Path
+          inventory = json.loads(Path(os.environ['INVENTORY']).read_text())
+          paths = ['proofs/'+s+'.lean' for s,sha in inventory['proofs'].items() if sha is None]
+          wanted = inventory['eight']['canonical_file']
+          def get(url):
+              request = urllib.request.Request(url, headers={'User-Agent':'W50 public proof queue reader'})
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(request, timeout=25) as reply:
+                          return json.load(reply)
+                  except (OSError, ValueError) as error:
+                      if attempt == 2:
+                          raise
+                      print('retry', url.split('?')[0], type(error).__name__, flush=True)
+                      time.sleep(2**attempt)
+          snapshots = {}
+          for view, extra in [('queue',{}),('pending',{'by':'tharunekam'})]:
+              url = 'https://lefttosolve.com/api/'+view+'?'+urllib.parse.urlencode(dict(view='earliest',paths=','.join(paths),**extra))
+              reply = get(url)
+              assert isinstance(reply.get('earliest'),dict), reply
+              snapshots[view] = reply
+              print(view, json.dumps(reply,sort_keys=True), flush=True)
+              print('EIGHT_SITE', view, json.dumps(reply['earliest'].get(wanted)), flush=True)
+          Path('eight-site-public-intake.json').write_text(json.dumps(snapshots,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w50-erdos132-registered-child-intake
+          path: eight-site-public-intake.json
