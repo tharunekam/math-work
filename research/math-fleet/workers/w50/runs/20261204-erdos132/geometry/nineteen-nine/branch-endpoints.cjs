@@ -28,15 +28,16 @@ function rangeProp({m:n,w:edges,seed},cap=11,K=9){
  const bits=x=>{let k=0;for(;x;x&=x-1)k++;return k};
  const circle=Math.max(0,...circ.map(bits));if(circle>=cap)return {ok:false,rule:"circular"};return {ok:true,circle,domains:dom,circles:circ};
 }
-function decide(n,edges,grade,limit) {
+function decide(n,edges,grade,limit,priority) {
  const root=grade({m:n,w:edges});
  if(!root.ok)return {nodes:1,leaves:{[root.rule]:1},frontier:0};
+ const order=priority||root.domains.map((_,i)=>i);
  const leaves={},record=x=>{leaves[x]=(leaves[x]||0)+1;};
  let nodes=1,frontier=0;
  function search(d){
   if(nodes>=limit){frontier++;return;}
   let best=-1,width=1e9;
-  for(let j=0;j<d.length;j++)if(d[j]&(d[j]-1)){
+  for(const j of order)if(d[j]&(d[j]-1)){
    let c=0;for(let v=d[j];v;v&=v-1)c++;if(c<width){best=j;width=c;}
   }
   if(best===-1){frontier++;record('complete');return;}
