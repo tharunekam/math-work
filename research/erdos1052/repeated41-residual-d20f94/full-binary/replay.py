@@ -14,7 +14,7 @@ SRC = HERE.parent
 PIN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
 MODULES = ["Repeated41FullBinaryOrderD20", "Repeated41FullBinaryCofactorD20",
-           "Repeated41FullBinaryPhysicalD20"]
+           "Repeated41FullBinaryPhysicalD20", "Repeated41BinaryPartitionD20"]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
