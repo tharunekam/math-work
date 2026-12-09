@@ -45,7 +45,7 @@ theorem finite_join_product {ι R : Type*} [CommRing R] (I : Ideal R) (f : ι→
     rw [Finset.prod_insert has, Finset.prod_insert has, ih]
     exact join_pair I _ _ (IsCoprime.prod_right fun j hj => hf (fun he => has (by simpa [he] using hj)))
 
-private theorem orbit_factor {R : Type*} [CommRing R] [CharP R 5]
+theorem orbit_factor {R : Type*} [CommRing R] [CharP R 5]
     (m : ZMod 5 →+* R) (t : R) :
     (∏ j : ZMod 5, (t-m j)) = t^5-t := by
   have h₅ : (5:R)=0 := CharP.cast_eq_zero R 5
