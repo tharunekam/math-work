@@ -1,0 +1,59 @@
+{
+  "created_at": "2026-12-09T09:45:00Z",
+  "worker": "w9061635",
+  "purpose": "Bounded native feasibility retry of the exact queued pure Lean compact-prefix pilot",
+  "original_run": 48243765779,
+  "input_source": "44af312c4126766c2ff049f505f9ab9a318c6f10",
+  "cases": [
+    [
+      "PrefixPilotCore",
+      0
+    ],
+    [
+      "PrefixPilot30000",
+      0
+    ],
+    [
+      "PrefixPilot1000",
+      107
+    ],
+    [
+      "PrefixPilot666",
+      478
+    ],
+    [
+      "PrefixPilot0",
+      35979
+    ]
+  ],
+  "runner": "ubuntu-slim",
+  "limits": {
+    "job_minutes": 15,
+    "lean_memory_mib": 3500,
+    "harness_seconds": 600,
+    "absolute_case_deadline_after_first_step_seconds": 780
+  },
+  "bootstrap": {
+    "version": "4.33.1",
+    "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+    "sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+  },
+  "largest_gate": "Run the 35979-root case only when the measured accepted 478-root case extrapolates within min(450 seconds, remaining harness budget minus 30 seconds).",
+  "timeout_receipt": {
+    "exit": null,
+    "timed_out": true
+  },
+  "current_native_verdict": null,
+  "full_matrix_permitted": false,
+  "historical_reader_source": "4fe3f0d6663972bacedd49dbaad8bcad0bdb452f",
+  "historical_reader_run": 48220129176,
+  "H3_claim_status": "UNCLAIMED_REQUIRES_FRESH_ALL_AUTHOR_PATH_AUDIT",
+  "guarded_cancellation_manifest": "42e1f6dad07e8191ef93ecaaf7b0381a880f2ff0",
+  "protected": [
+    "original compact kernel pilot",
+    "original n25 object assembly",
+    "all running or completed jobs",
+    "all foreign worker jobs"
+  ]
+}
