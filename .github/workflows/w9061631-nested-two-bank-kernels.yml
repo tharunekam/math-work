@@ -1,0 +1,89 @@
+name: Verify finite two-bank roots and subproduct stabilizer growth
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths: [.github/workflows/w9061631-nested-two-bank-kernels.yml]
+permissions:
+  contents: read
+jobs:
+  roots:
+    runs-on: macos-26
+    timeout-minutes: 100
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_ARCHIVE: 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d
+      LEAN_REVISION: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6e877d21f16e30429d7fbdfdb9c296a1118e8fe5
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/research/nested-sieve/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+      - name: Install exact Apple ARM Lean 4.33.1 and the registered Mathlib version
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(uname -sm)" = "Darwin arm64"
+          command -v zstd >/dev/null || brew install zstd
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | shasum -a 256 -c - | tee evidence/release-digest.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          "$native/lean" --version | tee evidence/lean-version.txt
+          grep -F "$LEAN_REVISION" evidence/lean-version.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Compile finite stabilizer and disjoint-root proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          f=worker/research/math-fleet/workers/w9061631/research/nested-sieve
+          test "$(git -C worker rev-parse HEAD)" = 6e877d21f16e30429d7fbdfdb9c296a1118e8fe5
+          test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
+          python3 -I "$f/check-two-banks.py" > evidence/two-bank-replay.json
+          cmp evidence/two-bank-replay.json "$f/two-bank-replay.json"
+          python3 -I "$f/verify-stabilizer-dag.py" > evidence/stabilizer-dag.json
+          cmp evidence/stabilizer-dag.json "$f/stabilizer-dag.json"
+          cp "$f/NestedSubproductStabilizer.lean" "$f/NestedTwoBankRoots.lean" mathlib/
+          cd mathlib
+          lake exe cache get Mathlib/Data/Finset/Card.lean Mathlib/Data/Finset/Image.lean Mathlib/Algebra/Group/Basic.lean Mathlib/Data/Nat/ModEq.lean Mathlib/Data/Nat/Prime/Basic.lean
+          python3 -I - <<'PY'
+          import json,os,pathlib,subprocess,time
+          root=pathlib.Path.cwd()
+          evidence=root.parent/"evidence"
+          modules=[["NestedSubproductStabilizer.lean","8d3cdc5a8b6d20fb857f2bc93156b4c988063d1a"],["NestedTwoBankRoots.lean","0f87da6483c7d67966a7bce33d9081afd691cdcf"]]
+          env=dict(os.environ)
+          env["LEAN_PATH"]=str(root)+os.pathsep+subprocess.check_output(["lake","env","printenv","LEAN_PATH"],text=True).strip()
+          def check(label,args):
+              start=time.monotonic()
+              p=subprocess.run(args,env=env,capture_output=True,timeout=1600)
+              record={"command":args,"exit":p.returncode,"seconds":time.monotonic()-start,"sourceCommit":"6e877d21f16e30429d7fbdfdb9c296a1118e8fe5"}
+              for suf,data in [("json",(json.dumps(record,indent=2)+"\n").encode()),("stdout",p.stdout),("stderr",p.stderr)]:
+                  (evidence/(label+"."+suf)).write_bytes(data)
+              print(record,(p.stdout+p.stderr).decode(),flush=True)
+              if p.returncode: raise SystemExit(p.returncode)
+              return p.stdout.decode()
+          for n,b in modules:
+              assert subprocess.check_output(["git","hash-object",n],text=True).strip()==b
+              check(n[:-5],["lean","-DwarningAsError=true","-o",n[:-5]+".olean",n])
+          names=["SierpinskiSubproducts.outsideCount_le_growth","SierpinskiSubproducts.outsideCount_subproducts","SierpinskiNestedTwoBanks.first_roots_disjoint","SierpinskiNestedTwoBanks.crossed_roots_disjoint"]
+          pathlib.Path("Audit.lean").write_text("import NestedSubproductStabilizer\nimport NestedTwoBankRoots\n"+"".join("#print axioms "+name+"\n" for name in names))
+          txt=check("axioms",["lean","-DwarningAsError=true","Audit.lean"])
+          assert all(n in txt for n in names) and not any(w in txt for w in ["sorryAx","Lean.trustCompiler","Lean.ofReduceBool"])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nested-two-bank-kernels-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30
