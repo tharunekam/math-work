@@ -14,6 +14,8 @@ The unchanged stock checker passed lint and returned `fault` with exit 2 at its 
 
 The independent native build replayed four source-bound reduction modules and compiled the fifth from original Git blob `7bbbc376bf63a37d6ef84887b7ad1c4b46c8933f`. Lake completed all 8,992 jobs with exit 0 in 4,260.888 seconds. The 37,007,920-byte registered OLean has SHA-256 `b125f0371b0c213b6f5e7afdeefe3cf153cd661ade871a001e0235b9fb0000e1`. The build of parents six through eight started on December 9 at 05:15:16 UTC. [Fifth-parent compiler receipt](fifth-parent-verdict.json) · [Reusable build and original Lake trace](fifth-cache/README.md)
 
+The sixth parent completed on the same invocation in 1,668 seconds. Its original source has Git blob `3ba320e86180977dc4a528b44e3550c0046ac297`. The independently recomputed Lake hashes agree for the source, OLean, ILean and generated C. The seventh and eighth parent modules remain ahead of the full stock check. [Sixth-parent receipt](parent6-receipt.json)
+
 The upstream runs accepting that parent and the later parent archived their verdicts. The [independent hosted stock replay](https://github.com/tharunekam/math-work/actions/runs/48226715250) uses the unmodified sources and prebuilds all eight parents before invoking the original checker. Its job was queued at the December 9 checkpoint. [Original fifth-parent run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46079428628) · [Later upstream run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46255832423)
 
 With the original reductions staged in the pinned Formal Conjectures package, these two commands prebuild the fifth and eighth modules. Lake follows the intervening dependencies.
