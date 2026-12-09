@@ -1,0 +1,65 @@
+{
+  "session": "sess-20261208-2233-9570",
+  "claim": "d766e123e841b4337bb8f1f2454b3141646726dc",
+  "proved": "Erdos1052.Support53791.Instance.supplierRules",
+  "hypotheses": "For each support mask actual, the original SupplierLaws supplierData actual imply every original RuleSound actual initial blocked need ban down constraint.",
+  "stages": {
+    "individual_true_cells": [
+      0,
+      304
+    ],
+    "separately_replayed_cells": 305,
+    "separately_replayed_bands": 10,
+    "root_and_terminal": 2,
+    "successful_compiler_and_kernel_stages": 634
+  },
+  "exact_archived_dependency_replay": {
+    "original_declarations": 113,
+    "source_objects": 6,
+    "verification_object_sha256": "59d7d9726f816bae9000cf9443a4d50472c9b8d53b4ae46ac92022c3e93f6770",
+    "canonical_expression_serialization_sha256": "5ac9f426277de7152caac5da66172ab9f3b6a2518a8057c528304078ef735bea",
+    "final_printed_axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "terminal_verdict": {
+    "module": "Support53791RuleProof",
+    "lean_version": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "source_sha256": "d70428ff567630f895d369b8be99f0a42fe8f64cf2ba9ee657d72ea9e25487d6",
+    "stages": [
+      {
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "--setup",
+          "/workspace/scratch/b183712b4030/supplier9570/slice/setup-myweveuw/Support53791RuleProof.json",
+          "-o",
+          "Support53791RuleProof.olean",
+          "Support53791RuleProof.lean"
+        ],
+        "exit": 0,
+        "seconds": 1.469,
+        "end_utc": "2026-12-09T00:27:57.945231+00:00",
+        "output": "'Erdos1052.Support53791.Instance.supplierRules' depends on axioms: [propext, Quot.sound]\n"
+      },
+      {
+        "command": [
+          "leanchecker",
+          "-v",
+          "Support53791RuleProof"
+        ],
+        "exit": 0,
+        "seconds": 2.637,
+        "end_utc": "2026-12-09T00:28:00.583433+00:00",
+        "output": "replaying Support53791RuleProof\n"
+      }
+    ],
+    "object_sha256": "0c704fd07de1c9d5a0e56f9707d3d33782363e304338824f57f0fd3d11b07da4"
+  },
+  "terminal_source": "module\nprelude\npublic import SupplierRoot9570\npublic import Support53791RuleBand0\npublic import Support53791RuleBand1\npublic import Support53791RuleBand2\npublic import Support53791RuleBand3\npublic import Support53791RuleBand4\npublic import Support53791RuleBand5\npublic import Support53791RuleBand6\npublic import Support53791RuleBand7\npublic import Support53791RuleBand8\npublic import Support53791RuleBand9\n\npublic section\nset_option exponentiation.threshold 65536\n\nnamespace Erdos1052.Support53791.Instance\nnamespace FastSupplier\n\nprivate theorem allRows : Good 0 305 :=\n  glue (glue (glue good0 good1) (glue good2 good3))\n    (glue (glue good4 good5) (glue (glue good6 good7) (glue good8 good9)))\n\nset_option maxHeartbeats 0 in\nset_option maxRecDepth 30000 in\nprivate theorem rootCheck : globalOK fast = true := rootChecked9570\n\nend FastSupplier\n\n/-- A physical catalogue support satisfies every closure and exclusion rule of the 53791 search. -/\ntheorem supplierRules {actual : Nat} (physical : SupplierLaws supplierData actual) :\n    RuleSound actual initial blocked need ban down := FastSupplier.validRules FastSupplier.allRows FastSupplier.rootCheck physical\n\nend Erdos1052.Support53791.Instance\n\n#print axioms Erdos1052.Support53791.Instance.supplierRules\n",
+  "next_independent_claim": "c349b72a224c852e3b0b43a8a064e492a246b8bb"
+}
