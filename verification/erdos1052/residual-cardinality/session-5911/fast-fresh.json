@@ -1,0 +1,62 @@
+{
+  "session": "sess-20261209-0345-5911",
+  "source_commit": "dea1064a4d81a67e93a474cd3e258d0a3661fb0d",
+  "steps": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "start_utc": "2026-12-09T03:54:26.132216+00:00",
+      "seconds": 0.22,
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "ResidualFiveFast5911.olean",
+        "ResidualFiveFast5911.lean"
+      ],
+      "start_utc": "2026-12-09T03:54:26.350279+00:00",
+      "seconds": 3.8,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--fresh",
+        "ResidualFiveFast5911"
+      ],
+      "start_utc": "2026-12-09T03:54:30.154201+00:00",
+      "seconds": 501.63,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "ResidualFiveFastAudit5911.lean"
+      ],
+      "start_utc": "2026-12-09T04:02:51.786795+00:00",
+      "seconds": 14.04,
+      "exit": 0,
+      "stdout": "'ResidualEffectiveBound.mem_fastFactorSearch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "input_sha256": {
+    "ResidualFiveFast5911.lean": "b819b88348bf73ef6bafb1dbc7220f6be689c8ee98f9f1b02bab47eaa52cb235",
+    "ResidualFiveFastAudit5911.lean": "4e0d58937255d92eb67c4c2d25750afe32cfba20aee80306a8dde9e71da7a76c"
+  },
+  "olean_sha256": "149906913fabe67b91582a3e4082ad2da6aded2933f110f4d9ab0adad4263f7e"
+}
