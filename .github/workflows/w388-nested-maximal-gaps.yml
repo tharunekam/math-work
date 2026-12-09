@@ -1,0 +1,40 @@
+name: Verify exact nested-gap edits and absolute endpoint distances
+on:
+  push:
+    branches: [research/w388-compulsory-primes-44-54]
+    paths:
+      - '.github/workflows/w388-nested-maximal-gaps.yml'
+      - 'research/lefttosolve/Erdos687.erdos_687.parts.i/rank44-small-prime-support/nested-gap-edits.mjs'
+      - 'research/lefttosolve/Erdos687.erdos_687.parts.i/rank44-small-prime-support/nested-gap-edits.json'
+      - 'research/lefttosolve/Erdos687.erdos_687.parts.i/rank44-small-prime-support/physical-gap-separation.mjs'
+      - 'research/lefttosolve/Erdos687.erdos_687.parts.i/rank44-small-prime-support/physical-gap-separation.json'
+      - 'research/lefttosolve/Erdos687.erdos_687.parts.i/rank44-small-prime-support/four-large-prime-family.json'
+      - 'research/lefttosolve/Erdos687.erdos_687.parts.i/rank44-small-prime-support/rank43-five-small.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite:
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/lefttosolve/Erdos687.erdos_687.parts.i/rank44-small-prime-support
+          persist-credentials: false
+      - name: Verify all original residue windows and CRT witnesses
+        working-directory: research/lefttosolve/Erdos687.erdos_687.parts.i/rank44-small-prime-support
+        shell: bash
+        run: |
+          set -euo pipefail
+          catalogue="$RUNNER_TEMP/old-physical-starts.json"
+          curl --fail --silent --show-error --retry 3 'https://raw.githubusercontent.com/tharunekam/math-work/9adbf4bfece3990cd1b3464dcc2078ed9df430db/research/lefttosolve/Erdos687.erdos_687.parts.i/rank-maximizer-census/physical-starts.json' --output "$catalogue"
+          {
+            node nested-gap-edits.mjs "$catalogue"
+            node physical-gap-separation.mjs "$catalogue"
+            node rank43-five-small.mjs
+          } | tee "$RUNNER_TEMP/finite-gap-checks.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: finite-gap-checks
+          path: ${{ runner.temp }}/finite-gap-checks.txt

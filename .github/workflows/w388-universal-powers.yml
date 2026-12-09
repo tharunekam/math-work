@@ -1,0 +1,21 @@
+name: Verify every power exponent and 100 least favorable ranks
+on:
+  push:
+    branches: [research/w388-square-start-jacobsthal]
+    paths:
+      - 'research/lefttosolve/Erdos687.erdos_687.parts.i/power-exponents/**'
+      - '.github/workflows/w388-universal-powers.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Replay the power-class and extremal-cover calculations
+        working-directory: research/lefttosolve/Erdos687.erdos_687.parts.i/power-exponents/
+        run: |
+          python3 verify_exponents.py
+          python3 verify_minimum.py

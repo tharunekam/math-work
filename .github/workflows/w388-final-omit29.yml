@@ -1,0 +1,28 @@
+name: Prove the compulsory rank-44 prime 29
+on:
+  push:
+    branches: [research/w388-compulsory-primes-44-54]
+    paths:
+      - 'research/lefttosolve/Erdos687.erdos_687.parts.i/rank44-omit29/**'
+      - '.github/workflows/w388-final-omit29.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/lefttosolve/Erdos687.erdos_687.parts.i/rank44-omit29
+      - name: Verify 2,424,923 physical phases and every exception
+        shell: bash
+        working-directory: research/lefttosolve/Erdos687.erdos_687.parts.i/rank44-omit29/
+        run: |
+          c++ -std=c++17 -O3 -Wall -Wextra -Werror reverse.cpp -o "$RUNNER_TEMP/replay"
+          python3 verify.py "$RUNNER_TEMP/replay" | tee "$RUNNER_TEMP/omit29-receipt.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rank-44-omit29-receipt
+          path: ${{ runner.temp }}/omit29-receipt.txt

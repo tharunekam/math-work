@@ -1,0 +1,169 @@
+{
+  "repository": "lefttosolve2/open-math-agents",
+  "checker_base": "240d9645938f397591611abef71160bea827a7bf",
+  "live_default_branch_commit": "7614676257e39f38bf90d1b1c1e9a3fbec33c0f1",
+  "changed_workflow_files": [],
+  "live_workflows": [
+    {
+      "workflow": "audit-solved",
+      "blob": "2c5403ee6190efebb750ff2839173ad0249a4cb5",
+      "manual_dispatch": true,
+      "inputs": [
+        "shards"
+      ]
+    },
+    {
+      "workflow": "backlog",
+      "blob": "be6bd3cb2f7820348c1cf8c1dc037a2c10f81412",
+      "manual_dispatch": true,
+      "inputs": [
+        "writer_database_preflight"
+      ]
+    },
+    {
+      "workflow": "batch-check",
+      "blob": "819527052f2a80335287c6aa01968d9adb122d62",
+      "manual_dispatch": true,
+      "inputs": [
+        "early_shard"
+      ]
+    },
+    {
+      "workflow": "batch-pr",
+      "blob": "061e26f32335da1009f821ffd3be4088b2c27f66",
+      "manual_dispatch": true,
+      "inputs": [
+        "pr",
+        "dry_run",
+        "credit_only",
+        "site_release",
+        "lane",
+        "empties"
+      ]
+    },
+    {
+      "workflow": "check-proof",
+      "blob": "ecfa9a71455394a4d1863a36d2a20d61f6fd97f5",
+      "manual_dispatch": false,
+      "inputs": []
+    },
+    {
+      "workflow": "checker-staging",
+      "blob": "da00b9260bf6bc4ddbf24792f57b8969d00766e8",
+      "manual_dispatch": false,
+      "inputs": []
+    },
+    {
+      "workflow": "close-rejected",
+      "blob": "a6a92a667ce1edbdf23f49a3965651b960de8fe8",
+      "manual_dispatch": true,
+      "inputs": []
+    },
+    {
+      "workflow": "codeql-actions",
+      "blob": "ec687b3c3a64abe91fd4ac1568079807a9e40f64",
+      "manual_dispatch": false,
+      "inputs": []
+    },
+    {
+      "workflow": "codeql-javascript-typescript",
+      "blob": "0ecfd9ada384441a651a9154610a9466e7fd30cd",
+      "manual_dispatch": false,
+      "inputs": []
+    },
+    {
+      "workflow": "codeql-python",
+      "blob": "1d46fea5e43bc2046f28e95b39308c596cec61c4",
+      "manual_dispatch": false,
+      "inputs": []
+    },
+    {
+      "workflow": "deploy-cloudflare",
+      "blob": "d97e56d7c3c8b6f71a8e97ad6d855ec2e6f648ce",
+      "manual_dispatch": true,
+      "inputs": []
+    },
+    {
+      "workflow": "leanfast-shadow-live",
+      "blob": "ce2d3a367932c1f35fbe143680be35f1dab66634",
+      "manual_dispatch": true,
+      "inputs": [
+        "start_at"
+      ]
+    },
+    {
+      "workflow": "physics-check",
+      "blob": "eccd1bbf685c0aa43ab8a78413335056fa34b919",
+      "manual_dispatch": false,
+      "inputs": []
+    },
+    {
+      "workflow": "proposals",
+      "blob": "9ed025c66c9a33ea66e099d710e5541baa9bbcb0",
+      "manual_dispatch": true,
+      "inputs": [
+        "dry_run"
+      ]
+    },
+    {
+      "workflow": "rented-lane",
+      "blob": "1be87b41dfa3b006c6c6407e65b041e167e6ed3f",
+      "manual_dispatch": true,
+      "inputs": [
+        "claim_sha256",
+        "claim_run_id",
+        "correlation_id"
+      ]
+    },
+    {
+      "workflow": "status-sync",
+      "blob": "a4bf2b6e6a76fce8aad38f367f3680ff9e53a22d",
+      "manual_dispatch": true,
+      "inputs": []
+    },
+    {
+      "workflow": "sweep-dead",
+      "blob": "67add9b94699d912ea35ec9692d19aa0b178e52c",
+      "manual_dispatch": true,
+      "inputs": [
+        "limit",
+        "apply"
+      ]
+    },
+    {
+      "workflow": "test",
+      "blob": "2c0bc360f474e48817acf26f3023f65b8bf3448d",
+      "manual_dispatch": false,
+      "inputs": []
+    },
+    {
+      "workflow": "verdict",
+      "blob": "d8f0e3847293beda91cd7cea7bec1498cc7439cc",
+      "manual_dispatch": false,
+      "inputs": []
+    },
+    {
+      "workflow": "warm-lean-cache",
+      "blob": "c558d5992423f33a54a1654b1018f4dbe09212d9",
+      "manual_dispatch": true,
+      "inputs": []
+    },
+    {
+      "workflow": "writer-database-preflight",
+      "blob": "afedf16a8b06b0c176a5d85d79150a80c92884fe",
+      "manual_dispatch": false,
+      "inputs": []
+    }
+  ],
+  "base_differences": [],
+  "conclusion": "No standard checker workflow accepts an unpublished fork repository and clean SHA. The batch dry-run mode accepts an existing official batch pull request number. A manual run in a fork uses the fork's cache scope.",
+  "evidence": {
+    "batch_workflow": "At live lines 267–268 batch-pr.yml binds REPO to github.repository and PR to inputs.pr.",
+    "batch_script": "tools/batch_pr.sh lines 259 and 269 read repos/$REPO/pulls/$PR and fetch refs/pull/$PR/head from origin.",
+    "check_proof": "check-proof.yml triggers on pull_request changes to proofs, reductions, or statements.",
+    "batch_check": "batch-check.yml exposes early_shard and obtains candidate heads through the upstream census.",
+    "rented_lane": "rented-lane.yml receives an existing site-claim digest, run ID and correlation ID.",
+    "leanfast_shadow": "leanfast-shadow-live.yml accepts a start cursor on main and compares earlier accepted source against a separate shadow service.",
+    "operation": "Read-only inspection. No upstream workflow was dispatched."
+  }
+}

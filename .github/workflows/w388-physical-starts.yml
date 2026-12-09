@@ -1,0 +1,32 @@
+name: Verify 102 physical Jacobsthal start cylinders
+on:
+  push:
+    branches: [research/w388-physical-maximal-gap-starts]
+    paths: ['.github/workflows/w388-physical-starts.yml', 'research/lefttosolve/Erdos687.erdos_687.parts.i/rank-maximizer-census/**']
+permissions:
+  contents: read
+jobs:
+  independent:
+    runs-on: macos-26-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/lefttosolve/Erdos687.erdos_687.parts.i/rank-maximizer-census/
+          persist-credentials: false
+      - name: Recompute all projected states and exact rational densities
+        working-directory: research/lefttosolve/Erdos687.erdos_687.parts.i/rank-maximizer-census/
+        run: |
+          set -euo pipefail
+          python3 physical_starts.py | tee "$RUNNER_TEMP/physical-starts.log"
+          node rank_discriminators.mjs | tee -a "$RUNNER_TEMP/physical-starts.log"
+          node robust_discriminators.mjs | tee -a "$RUNNER_TEMP/physical-starts.log"
+          node compressed_multiplicity.mjs | tee -a "$RUNNER_TEMP/physical-starts.log"
+          node first_multiplicities.mjs | tee -a "$RUNNER_TEMP/physical-starts.log"
+          node mean_coefficients.mjs | tee -a "$RUNNER_TEMP/physical-starts.log"
+          node physical_spacing.mjs | tee -a "$RUNNER_TEMP/physical-starts.log"
+          shasum -a 256 physical-starts.json first-witnesses.json multiplicity-spectrum.json physical_starts.py replay.py balanced-input.json rank_discriminators.mjs rank-discriminators.json robust_discriminators.mjs robust-discriminators.json compressed_multiplicity.mjs census.json first_multiplicities.mjs first-multiplicities.json mean_coefficients.mjs mean-coefficients.json physical_spacing.mjs physical-spacing.json > "$RUNNER_TEMP/physical-starts.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: physical-start-census
+          path: ${{ runner.temp }}/physical-starts.*

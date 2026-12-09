@@ -1,0 +1,43 @@
+name: Replay all 305 catalogue entries on Windows
+on:
+  push:
+    branches: [verification/catalogue-53791-pratt-d20f94]
+    paths:
+      - .github/workflows/catalogue-53791-factorial-windows-d20f94.yml
+      - research/erdos1052/prime41-53791-catalogue-d20f94/primality/factorial/*.py
+      - research/erdos1052/prime41-53791-catalogue-d20f94/primality/factorial/*.lean
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2025
+    timeout-minutes: 150
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve exact LF source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - name: Check out the proof branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/erdos1052/prime41-53791-catalogue-d20f94/primality/factorial
+      - name: Fetch the four immutable source revisions
+        shell: pwsh
+        run: |
+          git fetch --no-tags --filter=blob:none --depth=1 origin 2a0ec0b82df94306d41d0324bbcd9e2c5cde9a95 4e60186097bb43fc61ea8c2b0c0188821a9df1be 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf a23f8980433a08c79cf98b843b4a5b002b4f5fb9
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Authenticate the release and replay the factorial theorem
+        shell: pwsh
+        run: python -X utf8 research/erdos1052/prime41-53791-catalogue-d20f94/primality/factorial/windows_factorial.py
+      - name: Retain independent compiler and kernel records
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: catalogue-53791-factorial-windows-${{ github.sha }}-${{ github.run_attempt }}
+          path: windows-factorial-result
+          if-no-files-found: warn
+          retention-days: 30
