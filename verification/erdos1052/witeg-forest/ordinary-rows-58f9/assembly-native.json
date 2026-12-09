@@ -1,0 +1,181 @@
+{
+  "status": "compiled and independently kernel-replayed",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "pure_module_olean_sha256": "17d6165e17493bfb30a5eff642ed152c886213d6f3b9c8b9f805c6779833f9b9",
+  "identical_source_region": {
+    "pure_lines_1_based_inclusive": [
+      33,
+      4432
+    ],
+    "original_lines_1_based_inclusive": [
+      2,
+      4401
+    ],
+    "repaired_lines_1_based_inclusive": [
+      3,
+      4402
+    ],
+    "bytes": 350132,
+    "sha256": "f43fd2028cbadce3513d72c18f13936da4fd7b9324dfc9810ab6777a7e3cea7a"
+  },
+  "root_imports": {
+    "Complete10949": {
+      "source_sha256": "03e851ae73d858531105e3155270426243953646eb5432fc7ff40e4d54f7642e",
+      "olean_sha256": "b28f7fbb2caca0410324f831dda9f1c444ca96df9a43d0f4cefd94afcd55b779",
+      "native_receipt_sha256": "c3520d865f68277f889f05297657588c2e4e0b01815f16182791fb323ecce598"
+    },
+    "Complete15373": {
+      "source_sha256": "5b0ace21b87f87ec8b6518856ac9adba37fc6d786b65d45b3d2a4c9de501b444",
+      "olean_sha256": "967b315bf13d643929a159530e786f42c6ee397e86e84c64c543f8559d0ccca9",
+      "native_receipt_sha256": "f22aa310fa7a0f459afbfe02b50576c4d19491f70f01fa2e504fbc01de86836f"
+    },
+    "Complete15629": {
+      "source_sha256": "cae0035551e274287a9c901e7c37a1c171dd98d84941fa8cbe753bee26d20d84",
+      "olean_sha256": "aa25f983d211209eaaf74ef982e2645916a8417860e236cfaab6b6b24c99f099",
+      "native_receipt_sha256": "07256d6bd06742d0a050fc8a79bb9739fff34747c49f6f56b3a4a64cc4bfe240"
+    }
+  },
+  "evidence_sha256": "2b793f16eb5485c30d4e245e37851b1e6544f856889fd9502e58a924508cb407",
+  "modules": {
+    "AssemblePieces": {
+      "source_sha256": "5c23f0bd860a08d7c967e3293d67392fce1dea317be27f2c917fe2b7f14dc7e6",
+      "olean_sha256": "ffa2b962fc1f09882bcb3ce199258c6798752f08d935ba5ad55cbccc962f7a00",
+      "imports": [
+        "PureNumericDefault"
+      ],
+      "axioms": {
+        "WitegNumericAssembly.insertChecked": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "WitegNumericAssembly.ordinaryWithThree": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "WitegNumericAssembly.verifyAppend": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "WitegNumericAssembly.verifyInsert": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "import PureNumericDefault\n\n/-! Combine checked cells with already proved contiguous pieces of the ordinary table. -/\n\nnamespace WitegNumericAssembly\nopen WitegForest WitegNumericInstructions WitegRejectedCover\n\ntheorem insertChecked {m : Mode} {left right : List Nat} {w cell : Nat}\n    (before : RowProofs m left) (checked : test m w cell = true) (after : RowProofs m right) :\n    RowProofs m (left ++ (w :: right)) :=\n  splice (left := left) (right := w :: right) before \u27e8single m w cell checked, after\u27e9\n\ntheorem ordinaryWithThree {a b c d : List Nat} {x y z : Nat}\n    (ha : RowProofs .ordinary a) (hb : RowProofs .ordinary b)\n    (hc : RowProofs .ordinary c) (hd : RowProofs .ordinary d)\n    (hx : test .ordinary 10949 x = true) (hy : test .ordinary 15373 y = true)\n    (hz : test .ordinary 15629 z = true) :\n    RowProofs .ordinary (a ++ (10949 :: (b ++ (15373 :: (c ++ (15629 :: d)))))) :=\n  insertChecked ha hx (insertChecked hb hy (insertChecked hc hz hd))\n\ntheorem verifyAppend {m : Mode} {left leftCells right rightCells : List Nat}\n    (hl : verify m left leftCells = true) (hr : verify m right rightCells = true) :\n    verify m (left ++ right) (leftCells ++ rightCells) = true := by\n  induction left generalizing leftCells with\n  | nil =>\n    cases leftCells with\n    | nil => exact hr\n    | cons c cs => simp [verify] at hl\n  | cons w ws ih =>\n    cases leftCells with\n    | nil => simp [verify] at hl\n    | cons c cs =>\n      simp only [verify, Bool.and_eq_true] at hl\n      change (test m w c && verify m (ws ++ right) (cs ++ rightCells)) = true\n      simp only [Bool.and_eq_true]\n      refine \u27e8hl.1, ?_\u27e9\n      apply ih\n      exact hl.2\n\ntheorem verifyInsert {m : Mode} {left leftCells right rightCells : List Nat} {w cell : Nat}\n    (hl : verify m left leftCells = true) (hc : test m w cell = true)\n    (hr : verify m right rightCells = true) :\n    verify m (left ++ (w :: right)) (leftCells ++ (cell :: rightCells)) = true := by\n  apply verifyAppend (right := w :: right) (rightCells := cell :: rightCells) hl\n  change (test m w cell && verify m right rightCells) = true\n  simp only [Bool.and_eq_true]\n  exact \u27e8hc, hr\u27e9\n\n#print axioms insertChecked\n#print axioms ordinaryWithThree\n#print axioms verifyAppend\n#print axioms verifyInsert\n\nend WitegNumericAssembly\n",
+      "runs": [
+        {
+          "module": "AssemblePieces",
+          "argv": [
+            "lean",
+            "-j1",
+            "-s",
+            "65536",
+            "-M",
+            "1200",
+            "-DElab.async=false",
+            "-o",
+            "AssemblePieces.olean",
+            "AssemblePieces.lean"
+          ],
+          "timeout_seconds": 180,
+          "seconds": 0.756,
+          "exit_code": 0,
+          "stdout": "'WitegNumericAssembly.insertChecked' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegNumericAssembly.ordinaryWithThree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegNumericAssembly.verifyAppend' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegNumericAssembly.verifyInsert' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": "",
+          "source_sha256": "5c23f0bd860a08d7c967e3293d67392fce1dea317be27f2c917fe2b7f14dc7e6",
+          "olean_sha256": "ffa2b962fc1f09882bcb3ce199258c6798752f08d935ba5ad55cbccc962f7a00"
+        },
+        {
+          "module": "AssemblePieces",
+          "argv": [
+            "leanchecker",
+            "-v",
+            "AssemblePieces"
+          ],
+          "timeout_seconds": 90,
+          "seconds": 0.605,
+          "exit_code": 0,
+          "stdout": "replaying AssemblePieces\n",
+          "stderr": "",
+          "source_sha256": "5c23f0bd860a08d7c967e3293d67392fce1dea317be27f2c917fe2b7f14dc7e6",
+          "olean_sha256": "ffa2b962fc1f09882bcb3ce199258c6798752f08d935ba5ad55cbccc962f7a00"
+        }
+      ]
+    },
+    "WitegPackedOrdinary58f9": {
+      "source_sha256": "3d1dca81f64053902d580138348814181aa4473b6ef55bd00543a64a47622a9c",
+      "olean_sha256": "feb48d486df078406beeacf4a7cd8421ef2859baa448beae338985ec36940e28",
+      "imports": [
+        "Complete10949",
+        "Complete15373",
+        "Complete15629"
+      ],
+      "axioms": {
+        "WitegPackedOrdinary58f9.row10949": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "WitegPackedOrdinary58f9.row15373": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "WitegPackedOrdinary58f9.row15629": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "WitegPackedOrdinary58f9.ordinary_of_remaining_segments": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "import Complete10949\nimport Complete15373\nimport Complete15629\n\n/-! Three packed cells for the ordinary Erd\u0151s 1052 dispatcher at exponent 53.\nThe cells occur at zero-based indices 287, 466, and 477 of the original table. -/\n\nnamespace WitegPackedOrdinary58f9\nopen WitegForest WitegNumericInstructions WitegRejectedCover\n\ntheorem row10949 :\n    test .ordinary 10949 0x1e03aebafbbeaed7d5beddb5f7fdd5b6ed1d6d1b7b7bd777bef7d5a37db6b5b2b = true \u2227\n    (searchMode 10949 53 .ordinary).unresolved = 0 :=\n  \u27e8Exact10949.exact_test, Exact10949.exact_closed\u27e9\n\ntheorem row15373 :\n    test .ordinary 15373 0x780fed75b7fd58dd75afffb56df6bb68ebada36bdbdebbbddef7d5a37db6b5b2d = true \u2227\n    (searchMode 15373 53 .ordinary).unresolved = 0 :=\n  \u27e8Exact15373.exact_test, Exact15373.exact_closed\u27e9\n\ntheorem row15629 :\n    test .ordinary 15629 0x780eff7fd5f7b5b433d6ebfffed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b31 = true \u2227\n    (searchMode 15629 53 .ordinary).unresolved = 0 :=\n  \u27e8Exact15629.exact_test, Exact15629.exact_closed\u27e9\n\n#print axioms row10949\n#print axioms row15373\n#print axioms row15629\n\nset_option maxRecDepth 100000 in\nprivate theorem partition_ordinary :\n    ordinaryRows = ordinaryRows.take 287 ++ (10949 :: ((ordinaryRows.drop 288).take 178 ++\n      (15373 :: ((ordinaryRows.drop 467).take 10 ++ (15629 :: ordinaryRows.drop 478))))) := by\n  decide +kernel\n\n/-- The four premises cover the other 846 ordinary rows, in their original order. -/\ntheorem ordinary_of_remaining_segments\n    (before : RowProofs .ordinary (ordinaryRows.take 287))\n    (middle\u2081 : RowProofs .ordinary ((ordinaryRows.drop 288).take 178))\n    (middle\u2082 : RowProofs .ordinary ((ordinaryRows.drop 467).take 10))\n    (afterRows : RowProofs .ordinary (ordinaryRows.drop 478)) :\n    RowProofs .ordinary ordinaryRows := by\n  have insertRow {xs ys : List Nat} {w : Nat} (front : RowProofs .ordinary xs)\n      (row : (searchMode w 53 .ordinary).unresolved = 0) (back : RowProofs .ordinary ys) :\n      RowProofs .ordinary (xs ++ (w :: ys)) :=\n    splice (left := xs) (right := w :: ys) front \u27e8row, back\u27e9\n  apply Eq.mpr (congrArg (RowProofs .ordinary) partition_ordinary)\n  exact insertRow before row10949.2\n    (insertRow middle\u2081 row15373.2 (insertRow middle\u2082 row15629.2 afterRows))\n\n#print axioms ordinary_of_remaining_segments\n\nend WitegPackedOrdinary58f9\n",
+      "runs": [
+        {
+          "module": "WitegPackedOrdinary58f9",
+          "argv": [
+            "lean",
+            "-j1",
+            "-s",
+            "65536",
+            "-M",
+            "1200",
+            "-DElab.async=false",
+            "-o",
+            "WitegPackedOrdinary58f9.olean",
+            "WitegPackedOrdinary58f9.lean"
+          ],
+          "timeout_seconds": 180,
+          "seconds": 3.303,
+          "exit_code": 0,
+          "stdout": "'WitegPackedOrdinary58f9.row10949' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegPackedOrdinary58f9.row15373' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegPackedOrdinary58f9.row15629' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegPackedOrdinary58f9.ordinary_of_remaining_segments' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": "",
+          "source_sha256": "3d1dca81f64053902d580138348814181aa4473b6ef55bd00543a64a47622a9c",
+          "olean_sha256": "feb48d486df078406beeacf4a7cd8421ef2859baa448beae338985ec36940e28"
+        },
+        {
+          "module": "WitegPackedOrdinary58f9",
+          "argv": [
+            "leanchecker",
+            "-v",
+            "WitegPackedOrdinary58f9"
+          ],
+          "timeout_seconds": 90,
+          "seconds": 1.526,
+          "exit_code": 0,
+          "stdout": "replaying WitegPackedOrdinary58f9\n",
+          "stderr": "",
+          "source_sha256": "3d1dca81f64053902d580138348814181aa4473b6ef55bd00543a64a47622a9c",
+          "olean_sha256": "feb48d486df078406beeacf4a7cd8421ef2859baa448beae338985ec36940e28"
+        }
+      ]
+    }
+  }
+}
