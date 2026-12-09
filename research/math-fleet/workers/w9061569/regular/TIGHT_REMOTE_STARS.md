@@ -1,0 +1,31 @@
+# Shifted tight remote stars and kernel-energy obstruction
+
+Independent research continuation; preserve W103's regular-factor reduction and the previous path-deficit and exceptional-saturation work. This is not a solution of H2 or the root.
+
+Let G be simple and C4-free, with minimum degree k>s>=2, order N<=k^2+(s-1)k+1-C, C=binom(s,2), adjacency A, and zero-codegree leave L. Let E consist of pairs at distance >=4, including disconnected pairs. Let u count vertices with E-degree less than s.
+
+## Rigidity
+For x, r_x=|L(x)|=N-1-sum_{z in N(x)}(g_z-1)<=sk-C. For Y subset E(x), every N(y) is in L(x), and pairwise intersections have size at most one. Thus |union N(y)|>=sum g_y-binom(|Y|,2). Taking |Y|=s+1 contradicts k>s. If |Y|=s, equality throughout forces N=k^2+(s-1)k+1-C, r_x=sk-C, g_x=k and g_z=k for every original or remote neighbor z of x. The union is L(x), exactly C points have multiplicity two, all other points multiplicity one, and all pairs of Y have a distinct unique common neighbor. A nontriangle original edge at x would leave its other endpoint in L(x) but outside all these neighborhoods, impossible. Every member of Y belongs to L(x), hence is covered by one or two other Y vertices. Thus G[Y] consists of nontrivial paths and cycles other than C4. If the order inequality is strict, no tight vertex exists.
+
+## Degree distribution
+For H={v:g_v>=k+1}, m=|H|, H and its original neighborhood lie entirely in the unsaturated set U. If m>0 then u>=k+1. Let e=sum_{v in H}g_v>=m(k+1). Pair codegree counting on U and Cauchy give e^2<=u(e+m(m-1)). For a=m(k+1), b=m(m-1), e^2(a+b)-a^2(e+b)=(e-a)(ae+b(e+a))>=0. Cancel e+b>0 to obtain m(k+1)^2<=u(k+m). Thus if u<(k+1)^2, m<=uk/((k+1)^2-u). At fixed s, a positive fraction of tight vertices forces only O(k) vertices above minimum degree. If m/k tends to infinity then u/N tends to one.
+
+## Modular obstruction in each canonical H2 band
+In a k-regular graph with even k, the edges not belonging to a triangle form an even-degree triangle-free C4-free graph F entirely supported on U. Its number of edges is Nk/2-3T, with T the triangle count (C4-freeness ensures every edge is in at most one triangle).
+For any fixed c in N take s=2c+4, k=6j+4, N=k(k+s-1)+1-C. When k>s and k>=C+(c+1)^2-1, the H2 band follows from the exact differences N-(k+c+1)^2=k+1-C-(c+1)^2 and (k+c+3)^2-N=3k+(c+3)^2-1+C.
+Modulo 3, k=1 and k/2=2. N=1 if s=0 mod 3 and N=2 otherwise. Thus F has 2 mod 3 edges if s=0 mod 3, and 1 otherwise. It is nonempty and decomposes into cycles of length at least five. Hence u>=5. If u<=6, two cycles would require at least ten edges on <=6 vertices; Cauchy gives sum binom(degree,2)>=24>15, contradicting the codegree bound. The one cycle can have length 5 or 6 only, hence edge count 2 or 0 modulo 3. Therefore u>=7 if s is not 0 mod 3. This excludes full saturation, not all regular graphs.
+
+## Exact global residual-energy refinement
+For any symmetric nonedge graph E, set M=EA and R=L-M. For each x let D_x=sum_{y in E(x)}g_y, p_x=sum_{y in E(x)}(A^3)_{xy}, q_x=sum_{unordered pairs y,z in E(x)}(A^2)_{yz}. Then sum M=D_x, sum L*M=D_x-p_x, and sum M^2=D_x+2q_x rowwise. Consequently ||R_x||^2=r_x-D_x+2p_x+2q_x. For P=I-J/N the centered projection, ||(RP)_x||^2=r_x-D_x+2p_x+2q_x-(r_x-D_x)^2/N.
+On K0=ker A intersect 1-perp, RPv=diag(g-1)v by the Gram identity. Bessel applied to a basis of K0 yields (k-1)^2 dim K0<=||RP||_F^2, and pointwise kernel projector diagonal <=||(RP)_x||^2/(g_x-1)^2. In regular hosts K0=ker A, otherwise nullity(A)<=dim K0+1.
+At shifted orders with remote E, p_x=0, q_x<=binom(e_x,2), e_x<=s. Thus ||RP||_F^2<=k*delta+N*C<=ks*u+N*C, delta=sN-2|E|. At tight x the exact local centered energy is C-C^2/N. This gives dim K0=O_s(1) when u=O(k), and supplies the lower bound ks*u>=(k-1)^2 dim K0-N*C. It improves the previous near-saturation nullity bound in the linear-u regime. No independent spectral multiplicity lower bound sufficient for H2 is known here.
+
+## Exact audit and formal status
+Local Python replay passed byte-for-byte: 194 atlas graphs, 10,299 remote subsets, 87 tight subset controls, 11,442 exact row energies, 69 exact kernel checks, 61,200 H2 modular checks. Two large genuine irregular controls at shifted equality: (N,k,s)=(3743,58,8), high-degree mass 1798, all unsaturated; (3793,58,9), 3709 high-degree vertices, two remote edges, all unsaturated. The latter is made by a one-fiber puncture of a GF(64) affine graph and removal of 55 three-path middle edges. Both use algebraic codegree uniqueness and compute all remote rows, not exhaustive ambient pairs. The small exact-equality controls include disconnected graphs below k>s; no actual tight vertex at the large threshold was found. Full proof and audit files are downloadable from the associated run. Hashes:
+- proof (full local): 3099cb792f1c78f6f769787426c7fa7cb1ffa6b20e05b62f48a4d230aaa4acc9
+- audit source: 5ff95e9535b40eccf00275837c487b2bcb7fb8d48eb98aa0eb0952e38968025b
+- audit JSON: c317dd84d9ac7ecf775affd62eb269864b2b8a3f95ed69081cec5fee4c5a45
+- TightRemote.lean SHA-256: 4d5154d30d04521e97c3dff3252a44e6385ce0e394c3037059d30b36ee6291e4; Git blob f5eb33363fad7b3eb2f67352b0701494114874a8. This is an unverified finite-sum/scalar auxiliary module, not full graph formalization.
+
+## Coordination
+Latest worker head eb7c17247e827db4dca0b4aaaea7fff385f6f6ea (G16 state); operations revision 5642 at fea449b9be022cea36c161e95430e02ed3bb4f51 records G17 expired 2026-12-08T10:15:37.048Z; fleet revision 1792 at 1d608f91f784e14a1c7eed4090067c745a44a67c. Stock tools/agent_claims.py inspected; local GitHub DNS failure and no exact snapshot transfer prevented running it locally. No registry mutation or new generation. Independent branch based on ec63f57b1413f7845b23997d78f713b97a7e9655. Current canonical H2 definition inspected (reduction blob 85dabc01ee22d333069987f3206526bf4604fbbd); exact H2 and root proof paths absent. No duplicate publication. The three original workflows remain successful; the prior independent research runs inspected remain queued. W121 owner failed, independent successful; read-only. Continue with structural conditions on partially saturated remote graphs or template-independent constraints on their spectral multiplicities.
