@@ -22,5 +22,5 @@ function sunSharpInterval(first,last,cap){
  const max=histogram.at(-1);return {first,last,cap,eligibleShifts:sorted.length,checked:last-first+1,missing,firstMissing,leastUniformBudget:missing?null:max.u,extreme:max,attainingPrime:max.first-max.u,histogram};
 }
 
-const result = sunSharpInterval(30_000_001, 40_000_000, 196_443);
+const result = sunSharpInterval(30_000_001, 40_000_000, 1_000_000);
 console.log(JSON.stringify(result, null, 2));
