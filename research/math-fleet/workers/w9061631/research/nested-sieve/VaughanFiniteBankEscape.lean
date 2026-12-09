@@ -46,8 +46,7 @@ theorem specialize_divisor {X U : ℕ → ℕ} (sx : PreservesZero X) (su : Pres
     (((sx k).of_dvd period).symm.trans (Nat.modEq_zero_iff_dvd.mpr xk))
   by_cases e : U 0=0
   · have bad := Nat.le_of_dvd hx x0
-    have absurdity : X 0 + 1 ≤ X 0 := by simpa [m,tag,e] using bad
-    omega
+    simp [m,tag,e] at bad
   · exact ⟨by omega,by simpa only [m,tag,if_neg e] using x0⟩
 
 def ruleModulus (R : Rule) : ℕ :=

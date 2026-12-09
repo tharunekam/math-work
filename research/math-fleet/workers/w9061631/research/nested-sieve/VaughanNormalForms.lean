@@ -164,10 +164,10 @@ theorem vaughan_to_first {p : ℕ} (H : vaughan p) : branch p 1 := by
     rw [z,Nat.mul_zero] at ev
     omega
   have pos : 0<5*r*s*t := by positivity
-  have rec : 5*r*s*t=(5*r*s*t-1)+1 := by omega
+  have restore : 5*r*s*t=(5*r*s*t-1)+1 := by omega
   have idn : 5*r*s*t*k=r*p+s+k := by
     calc
-      5*r*s*t*k = ((5*r*s*t-1)+1)*k := congrArg (fun z : ℕ => z*k) rec
+      5*r*s*t*k = ((5*r*s*t-1)+1)*k := congrArg (fun z : ℕ => z*k) restore
       _ = (5*r*s*t-1)*k+k := by ring
       _ = _ := by rw [←ev]
   obtain ⟨lo,hi,sa,kb,hit⟩ := SierpinskiVaughan.explicit_weight hr hs ht hk idn
