@@ -62,3 +62,7 @@ All four programs executed successfully, with source blobs confirmed by connecto
 * ovoid-exterior-weight-two-independent.py: 1e4cef6cb477548d84ef94c0b056889e38e29563 (bf4ee048ce0951c581ff20fb0a27f032bc4a680c), standard library python, exit 0; SHA-256 829ce6c8049d43801cf9869ac714156c74da0ca55d3718acb74a9c1f00d230f7.
 
 The two independent censuses are exact necessary conditions and do not assert that any of the surviving local packings can be extended. No Lean-kernel verdict, root solution, or upstream submission is claimed. No existing constructive interval is changed.
+
+## Hyperplane consequence: at most fifteen contained hosts
+
+Let D be a six-dimensional subspace containing the weight-38 four-space U. The four five-spaces E between U and D partition the projective points outside U in D. Summing the proved exterior inequality W(E)-38<=e(E)+2 over these four slices gives W(D)-38<=n(D)-10+8, hence W(D)<=n(D)+36. Write A for the number of hosts contained in D. The prior hyperplane identities give W(D)=24+3A and n(D)+7A<=146 (WEIGHTED-CAP-SECTIONS.md). Therefore 24+3A<=182-7A, so 10A<=158 and A<=15. In particular W(D)<=69. Thus no hyperplane of weight 72 or 75 can contain a weight-38 four-space. This bound is conditional on the saturated four-space; the unrestricted hyperplane bound remains unchanged.
