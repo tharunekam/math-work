@@ -48,8 +48,38 @@
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "source_sha256": "d7fe7f856110440e5aba921257e5fe5d5067b1d7aa9589e4985e79aaedadd43c",
       "object_sha256": "070d9055defa3d08fdff679825231b6b0257066245e8669a418ebea311f0f15c"
+    },
+    "PrefixPilotOriginalDiagnostic": {
+      "command": [
+        "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+        "-j1",
+        "-DElab.async=false",
+        "-M3500",
+        "-DwarningAsError=true",
+        "-o",
+        "PrefixPilotOriginalDiagnostic.olean",
+        "PrefixPilotOriginalDiagnostic.lean"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "termination_returncode": null,
+      "status": "passed",
+      "seconds": 0.453,
+      "timeout_seconds": 30,
+      "user_seconds": null,
+      "system_seconds": null,
+      "child_maxrss_kib_cumulative": null,
+      "resource_measurements_available": false,
+      "representatives": 0,
+      "kind": "definition_diagnostic",
+      "axiom_reports": 0,
+      "axioms": [],
+      "stdout": "def WilsonPrefixKernel.check : Nat \u2192 Nat \u2192 Nat \u2192 Nat \u2192 List Nat \u2192 List Nat \u2192 List Nat \u2192 Bool :=\nfun k lower upper modulus left right primes =>\n  have ys := (WilsonPrefixKernel.sums modulus right).mergeSort fun a b => decide (a \u2264 b);\n  have tree := WilsonPrefixKernel.build 16 ys;\n  have f := fun m => WilsonPrefixKernel.rejectRemaining primes k (m * (m + 1));\n  (WilsonPrefixKernel.sums modulus left).all fun x =>\n    WilsonPrefixKernel.probe x lower upper 0 f tree &&\n      WilsonPrefixKernel.probe x (modulus + lower) (modulus + upper) modulus f tree\n@[irreducible] def List.mergeSort.{u_1} : {\u03b1 : Type u_1} \u2192\n  List \u03b1 \u2192 autoParam (\u03b1 \u2192 \u03b1 \u2192 Bool) List.mergeSort._auto_1 \u2192 List \u03b1 :=\nfun {\u03b1} xs le => List.mergeSort._unary \u27e8xs, le\u27e9\n3\n[0, 2, 1, 3]\nAcc.rec\n  (fun x\u2081 h ih =>\n    List.rec (fun x => x\u2081.2)\n      (fun head tail tail_ih =>\n        List.rec (fun x => head :: tail)\n          (fun head_1 tail_1 tail_ih x =>\n            Decidable.rec (fun h => head_1 :: x \u27e8head :: tail, tail_1\u27e9 \u22ef)\n              (fun h => head :: x \u27e8tail, head_1 :: tail_1\u27e9 \u22ef)\n              (Bool.rec (isFalse \u22ef) (isTrue \u22ef)\n                (Decidable.rec (fun h => false) (fun h => true)\n                  (Decidable.rec (fun h => isFalse \u22ef) (fun h => isTrue \u22ef)\n                    (Bool.rec (isFalse \u22ef) (isTrue \u22ef)\n                      ((Nat.rec \u27e8fun x => true, PUnit.unit\u27e9\n                            (fun n n_ih => \u27e8fun x => Nat.rec (fun x => false) (fun n_1 n_ih x => x.1 n_1) x n_ih, n_ih\u27e9)\n                            head).1\n                        head_1))))))\n          x\u2081.2)\n      x\u2081.1 ih)\n  \u22ef\ntrue\n",
+      "stdout_sha256": "ac583b5f07e486106ac65a018217ccac097d11d404d75e7ed6b10694ac9be674",
+      "source_sha256": "d5e04c2d0c9bb0677069c17dd76a75edc26641d8462eba102f5b424ceacebe48",
+      "object_sha256": "b987b5106d0d052ca862db4849867143c25c97f95e4e865970b14fbbec72c1e8"
     }
   },
   "full_pilot_passed": false,
-  "elapsed_seconds": 0.563
+  "elapsed_seconds": 2.688
 }
