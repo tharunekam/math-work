@@ -54,7 +54,7 @@ theorem reverse_correspondence_root [IsDomain R] (A B r s v z : R)
       add_zero, sub_zero] using reverse_polynomial_certificate A B r s v z
   exact (mul_eq_zero.mp zero).resolve_left abscissa_nonzero
 
-def reversePolynomial (A B r z : R) : R[X] :=
+noncomputable def reversePolynomial (A B r z : R) : R[X] :=
   C ((24 - 8 * r) * z) * X ^ 6 +
     C ((-40 + 24 * r) * A + (-24 + 8 * r) * z ^ 3) * X ^ 4 +
     C (80 * A * z + 16 * z ^ 4) * X ^ 3 +
@@ -64,7 +64,8 @@ def reversePolynomial (A B r z : R) : R[X] :=
 
 theorem reverse_polynomial_coeff_six (A B r z : R) :
     (reversePolynomial A B r z).coeff 6 = (24 - 8 * r) * z := by
-  norm_num [reversePolynomial]
+  simp only [reversePolynomial, coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C]
+  norm_num
 
 theorem reverse_polynomial_aeval
     {S : Type*} [CommRing S] [Algebra R S] (A B r z : R) (s : S) :
