@@ -3,6 +3,21 @@ import Mathlib
 namespace BealCM.FiveFibre.InertiaSupport
 noncomputable section
 
+/-- A concrete finite normal closure of the entire point-coordinate
+field is Galois in characteristic zero. -/
+theorem finite_galois_support {K L : Type*}
+    [Field K] [CharZero K] [Field L] [Algebra K L] [FiniteDimensional K L] :
+    let Ω := AlgebraicClosure L
+    letI : Algebra K Ω := ((algebraMap L Ω).comp (algebraMap K L)).toAlgebra
+    letI : IsScalarTower K L Ω := IsScalarTower.of_algebraMap_eq' rfl
+    let E := IntermediateField.normalClosure K L Ω
+    FiniteDimensional K E ∧ IsGalois K E := by
+  let Ω := AlgebraicClosure L
+  letI : Algebra K Ω := ((algebraMap L Ω).comp (algebraMap K L)).toAlgebra
+  letI : IsScalarTower K L Ω := IsScalarTower.of_algebraMap_eq' rfl
+  letI : IsAlgClosure K Ω := IsAlgClosure.ofAlgebraic K L Ω
+  exact ⟨inferInstance, inferInstance⟩
+
 /-- The normal closure of a finite point-coordinate field is a concrete
 finite Galois support field. Every coefficient-field automorphism lifts
 to an automorphism of this same finite field. Its finite order is
@@ -23,10 +38,10 @@ theorem finite_galois_support_with_lift {K F L : Type*}
   let Ω := AlgebraicClosure L
   letI : Algebra K Ω := ((algebraMap L Ω).comp (algebraMap K L)).toAlgebra
   letI : IsScalarTower K L Ω := IsScalarTower.of_algebraMap_eq' rfl
-  letI : IsAlgClosure K Ω := IsAlgClosure.ofAlgebraic K L Ω
   let E := IntermediateField.normalClosure K L Ω
-  letI : FiniteDimensional K E := inferInstance
-  letI : IsGalois K E := inferInstance
+  obtain ⟨finite, galois⟩ := finite_galois_support (K := K) (L := L)
+  letI : FiniteDimensional K E := finite
+  letI : IsGalois K E := galois
   let embedding : F →ₐ[K] E :=
     (IsScalarTower.toAlgHom K L E).comp (IsScalarTower.toAlgHom K F L)
   letI : Algebra F E := embedding.toRingHom.toAlgebra
@@ -40,6 +55,7 @@ theorem finite_galois_support_with_lift {K F L : Type*}
   change ρ (algebraMap F E x) = algebraMap F E (σ x)
   exact AlgEquiv.liftNormal_commutes σ E x
 
+#print axioms finite_galois_support
 #print axioms finite_galois_support_with_lift
 end
 end BealCM.FiveFibre.InertiaSupport
