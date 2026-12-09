@@ -13,7 +13,7 @@ import time
 import traceback
 from pathlib import Path
 
-SOURCE = "83b5dbb7cfe280017a7b13c3ea00ae9b59f69d15"
+SOURCE = "58135c86eae8b4b5a3debd0f67393533720f7f23"
 FORMAL = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
 LEAN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
@@ -39,7 +39,7 @@ MODULES = {
         "ResidualCardinality", "list_realization effective_finset_bound sharp_finset_bound"),
     "ResidualClosedBound": ("3f98f18d8c554bcc18ca7a3f16ae8ca41d051cc9671f0ea912b9c8c11190ddcb",
         "ResidualEffectiveBound", "scaled_envelope closed_parameter_bound"),
-    "ResidualOddCore": ("158c01c289218208e5782e428eea3f3909c368edbc234b8443b9e9b239e1e9d3",
+    "ResidualOddCore": ("f4d8d26a4cf1de0e6d09b412c21ba1fcf6de45998e0b284084b8e8dd7d5d2565",
         "ResidualOddCore", "odd_core_cutoff odd_core_closed"),
 }
 

@@ -28,7 +28,7 @@ jobs:
           git config --global core.longpaths true
           mkdir -p results
           echo "$GITHUB_SHA" > results/driver-commit.txt
-          echo "83b5dbb7cfe280017a7b13c3ea00ae9b59f69d15" > results/proof-commit.txt
+          echo "58135c86eae8b4b5a3debd0f67393533720f7f23" > results/proof-commit.txt
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
@@ -40,7 +40,7 @@ jobs:
             /verification/erdos1052/residual-cardinality/pinned-host.py
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 83b5dbb7cfe280017a7b13c3ea00ae9b59f69d15
+          ref: 58135c86eae8b4b5a3debd0f67393533720f7f23
           path: frozen
           persist-credentials: false
           sparse-checkout-cone-mode: false
