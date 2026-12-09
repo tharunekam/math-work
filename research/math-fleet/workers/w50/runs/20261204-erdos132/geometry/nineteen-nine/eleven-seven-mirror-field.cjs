@@ -72,4 +72,4 @@ function projection(w){const k=kindFor(w);if(!k||k===4)return null;if(cache.has(
  }
  const v={index:k===2?0:1,polynomial};cache.set(w,v);return v;
 }
-module.exports={kindFor,projection,eliminates};
+module.exports={kindFor,projection,eliminates,model};
