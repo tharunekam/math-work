@@ -563,6 +563,63 @@ theorem color_count_lower_bound (n count : Nat)
       first_below second_below distinct_tips same
   simpa only [Fintype.card_fin] using Fintype.card_le_of_injective colors injective
 
+
+/-- The two-spoke case has no rainbow matching in the three-color factorization. -/
+theorem two_spokes_no_rainbow :
+    ¬ ∃ lower upper : Fin 2 → Tip 1, RainbowMatching 1 lower upper := by
+  decide +kernel
+
+def twoMarked (a b : Tip 1) : Prop :=
+  (a = 0 ∧ b = 1) ∨ (a = 2 ∧ b = 3)
+
+def twoColor (a b : Tip 1) : Fin 4 :=
+  if a = 0 ∧ b = 1 then 0
+  else if a = 2 ∧ b = 3 then 1
+  else if (a = 0 ∧ b = 2) ∨ (a = 1 ∧ b = 3) then 2 else 3
+
+theorem two_pencil_proper :
+    ∀ a b c d : Tip 1, a < b → c < d → (a ≠ c ∨ b ≠ d) →
+      ((a = c ∨ a = d ∨ b = c ∨ b = d) ∨ (twoMarked a b ∧ twoMarked c d)) →
+      twoColor a b ≠ twoColor c d := by
+  decide +kernel
+
+private def twoCliqueLower : Fin 4 → Tip 1 := ![0, 2, 0, 0]
+private def twoCliqueUpper : Fin 4 → Tip 1 := ![1, 3, 2, 3]
+
+private theorem two_clique_checked :
+    ∀ first second : Fin 4, first ≠ second →
+      twoCliqueLower first < twoCliqueUpper first ∧
+      twoCliqueLower second < twoCliqueUpper second ∧
+      (twoCliqueLower first ≠ twoCliqueLower second ∨
+        twoCliqueUpper first ≠ twoCliqueUpper second) ∧
+      ((twoCliqueLower first = twoCliqueLower second ∨
+        twoCliqueLower first = twoCliqueUpper second ∨
+        twoCliqueUpper first = twoCliqueLower second ∨
+        twoCliqueUpper first = twoCliqueUpper second) ∨
+        (twoMarked (twoCliqueLower first) (twoCliqueUpper first) ∧
+          twoMarked (twoCliqueLower second) (twoCliqueUpper second))) := by
+  decide +kernel
+
+/-- Four mutually intersecting completed lines force four colors for two spokes. -/
+theorem two_pencil_lower_bound (count : Nat)
+    (assignment : Tip 1 → Tip 1 → Fin count)
+    (proper : ∀ a b c d : Tip 1,
+      a < b → c < d → (a ≠ c ∨ b ≠ d) →
+      ((a = c ∨ a = d ∨ b = c ∨ b = d) ∨ (twoMarked a b ∧ twoMarked c d)) →
+      assignment a b ≠ assignment c d) :
+    4 ≤ count := by
+  let colors : Fin 4 → Fin count :=
+    fun index => assignment (twoCliqueLower index) (twoCliqueUpper index)
+  have injective : Function.Injective colors := by
+    intro first second same
+    by_contra different
+    obtain ⟨first_ordered, second_ordered, distinct, meet⟩ :=
+      two_clique_checked first second different
+    exact proper (twoCliqueLower first) (twoCliqueUpper first)
+      (twoCliqueLower second) (twoCliqueUpper second)
+      first_ordered second_ordered distinct meet same
+  simpa only [Fintype.card_fin] using Fintype.card_le_of_injective colors injective
+
 #print axioms color_symm
 #print axioms neighbor_injective
 #print axioms meeting_edges_equal
@@ -584,4 +641,7 @@ theorem color_count_lower_bound (n count : Nat)
 #print axioms rainbow_matching_exists
 #print axioms completed_pencil_coloring
 #print axioms color_count_lower_bound
+#print axioms two_spokes_no_rainbow
+#print axioms two_pencil_proper
+#print axioms two_pencil_lower_bound
 end E19RoundRobin
