@@ -70,9 +70,19 @@ theorem fixed_infinity_semilinear_coordinates
   constructor
   · simp only [map_add, map_div₀, map_sub, constants, fixedU, fixedS,
       add_sub_cancel_left]
-    field_simp [b_ne]
+    have cancel : (c (sigma b) / c b) * c b = c (sigma b) :=
+      div_mul_cancel₀ _ b_ne
+    calc
+      c (sigma a) + c (sigma b) / (U - c s) =
+          c (sigma a) + ((c (sigma b) / c b) * c b) / (U - c s) := by rw [cancel]
+      _ = c (sigma a) + (c (sigma b) / c b) * (c b / (U - c s)) := by ring
   · simp only [map_mul, map_div₀, map_pow, map_sub, constants, fixedU, fixedV, fixedS]
-    field_simp [d_ne]
+    have cancel : (c (sigma d) / c d) * c d = c (sigma d) :=
+      div_mul_cancel₀ _ d_ne
+    calc
+      c (sigma d) * V / (U - c s) ^ 3 =
+          ((c (sigma d) / c d) * c d) * V / (U - c s) ^ 3 := by rw [cancel]
+      _ = (c (sigma d) / c d) * (c d * V / (U - c s) ^ 3) := by ring
 
 #print axioms fixed_infinity_original_coordinates
 #print axioms affine_reciprocal_transcendental
