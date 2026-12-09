@@ -162,6 +162,29 @@
         "exit_code": 0
       },
       "scope": "Actual compiler receipts and current/immutable Git blob comparisons. Original SHA256 values from compiler receipts; LocalLattice SHA256 independently matched local file."
+    },
+    "g18_signed_all_offsets": {
+      "proof": "research/math-fleet/workers/w9061569/signed_all_offsets.md",
+      "audit_source": "research/math-fleet/workers/w9061569/signed_all_offsets_audit.py",
+      "lean_source": "research/math-fleet/workers/w9061569/regular/SignedAllOffsets.lean",
+      "workflow": ".github/workflows/check-signed-all-offsets.yml",
+      "source_sha256": "426ba5a896b35b9f21808fa8397f6487e7c74f7ba8ea0f31419b060b33171ced",
+      "audit_sha256": "03ddf0fb85e6db601e3b60e37682f626635e360b95b318ae237a7ec44a26d16d",
+      "audit_result_sha256": "4d5e3ae0c5bb84c41b14c79c67cddd25d000ab24cf4c5ee5a1943bdf5753e1ac",
+      "audit": {
+        "finite_profiles": 207,
+        "h2_order_checks": 2020,
+        "offsets": 101,
+        "repeat_byte_identical": true
+      },
+      "scope": "All nonnegative integer offsets, t>=328000 divisible by 5, N=10 ceil((t²+28t/5)/10), masses 1/10,1/2,2/5 on degrees t,t+2,t+4. Passes all nonnegative degree-only tests, fails signed corrected test. Not universal nonexistence.",
+      "lean": "three scalar declarations pending strict checker"
+    },
+    "g18_heartbeat": {
+      "run": 48425639336,
+      "commit": "64acfe88641f37daa059c7bd052c41e7abc62aef",
+      "requested_checkpoint": "1d032f8ddf14f2640292b6a52ab32c45fe5c8e7d",
+      "status": "queued when last inspected; do not infer lease extension without actual receipt"
     }
   },
   "results": [
@@ -178,7 +201,8 @@
     "Every leave component of maximum degree <=2 consisting of odd original degrees is K2, P4 (endpoint degrees D+2, interiors D), or C4 (all degrees D). The P4 case is excluded by degree spread <=1. Between such C4 components the original cross block is zero or a permutation transporting the internal matching to the other alternating matching. Odd K2 components and C4 components cannot have original cross edges; all their endpoint degrees agree. The 2p opposite pairs of p such C4 components need exterior witnesses, and 2p <= sum floor(g_w/2) outside those cycles and odd private pairs. The finite audit passed on 8,598 labelled C4-free graphs through order six and positive controls, including a ten-vertex host with two C4 leave components. All 65,536 abstract 4x4 cross blocks were independently tested; five survived, one zero and four permutations. No exact root solution.",
     "A nonempty family of odd C4 leave components with precisely one exterior G-neighbor per vertex is possible only at orders 10 and 11, necessarily p=2 and common cycle degree D=3. Both sharp actual graph controls are archived. The key even-order factor identities combined with h(h−1)≤2(k−1) force D=3,h=0,H=4; the odd-order case forces (H−D)(D−2)=2 and D=3,H=5. In particular at N>11 the permutation quotient is (D−3)-degenerate. This is an actual structural obstruction, not a proof of the root.",
     "Global degree/leave joint distribution at N=d²+(alpha-1)d+O(1): for limiting degree excess masses pi_j with mean beta, the normalized leave degree concentrates at alpha-j-beta, with only O_epsilon(d) exceptional vertices. beta<=alpha/2. For alpha=2k+1, at least 1/(k+1) fraction asymptotically have leave degree >eta*d (any eta in (0,1)); eliminates domination by bounded-degree leave components even in irregular hosts.",
-    "G18: signed degree-class capacity: bounds R_H by h(N-1-D(mu-1))-hV/N+sqrt(h(1-h/N)KV). An exact corrected signed cut excludes a three-degree histogram at every t>=450000, while the prior nonnegative waterfill tests strictly pass. The general regular and irregular root remains open."
+    "G18: signed degree-class capacity: bounds R_H by h(N-1-D(mu-1))-hV/N+sqrt(h(1-h/N)KV). An exact corrected signed cut excludes a three-degree histogram at every t>=450000, while the prior nonnegative waterfill tests strictly pass. The general regular and irregular root remains open.",
+    "G18 all-offset strengthening: exact 1/10,1/2,2/5 histogram with degree gaps 2 and 4 violates signed capacity at N=t²+28t/5+r (multiple of 10). Covers every H2 offset including c=0,1,2 with even k=t-c and all t>=328000 divisible by 5. The old waterfill dual slack is strictly positive. Actual graph exclusions are only for this histogram family."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -233,6 +257,7 @@
     }
   },
   "next_action": [
+    "Inspect G18 all-offset checker and guarded heartbeat; use actual registry readback before assuming lease extension.",
     "Inspect checker for SignedClassCapacity and the two pending local-lattice/rational-norm checkers; preserve actual receipts.",
     "Continue arbitrary degree-class signed or matrix-valued capacity and universal regular forbidden-order work. Do not resubmit existing canonical proofs or claim another live target."
   ],
