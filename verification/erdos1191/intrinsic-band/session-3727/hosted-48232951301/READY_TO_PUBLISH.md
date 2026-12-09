@@ -28,7 +28,7 @@ The two source blobs at PR #234766 were fetched from `refs/pull/234766/head` and
 
 ## Exact receipt
 
-[Full per-file receipt and verdict metadata](https://github.com/tharunekam/math-work/blob/6143cd2773605d920f98960fd7bada20eb247e29/verification/erdos1191/intrinsic-band/session-3727/hosted-48232951301/receipt.json)
+[Full per-file receipt and verdict metadata](https://github.com/tharunekam/math-work/blob/95fb482d8412760c07c248bb1f95ce610c68af0c/verification/erdos1191/intrinsic-band/session-3727/hosted-48232951301/receipt.json)
 
 Artifact ID `16313323799`; artifact SHA-256 `67052d8500ec309d90205ab5ff95ce367f76b2995eaa898d7921363c56a7f7f`.
 
