@@ -67,8 +67,7 @@ function observerPool(core,total) {
   const candidates=[...all.values()].filter(p=>new Set(pins.map(v=>distance(p,v)).filter(x=>!old.has(x))).size<=budget);
   return {pins,candidates,old,pool:all.size};
 }
-function classify(core,total,maxSize=32) {
-  const {pins,candidates,old,pool}=observerPool(core,total);
+function gradeExtensions(pins,candidates,old,total,maxSize,distance) {
   const sites=[...pins,...candidates], ids=new Map();
   function id(d){if(!ids.has(d))ids.set(d,ids.size);return ids.get(d);}
   const rows=sites.map((p,i)=>sites.slice(0,i).map(q=>id(distance(p,q))));
@@ -89,9 +88,14 @@ function classify(core,total,maxSize=32) {
     }
   }
   count(pins.length,old.size);
-  return {old:old.size,pool,candidates:candidates.length,irrational:candidates.filter(p=>p.r!==1).length,hist,violations};
+  return {hist,violations};
 }
-module.exports={classify,observerPool,distance,point};
+function classify(core,total,maxSize=32) {
+  const {pins,candidates,old,pool}=observerPool(core,total);
+  return {old:old.size,pool,candidates:candidates.length,irrational:candidates.filter(p=>p.r!==1).length,
+          ...gradeExtensions(pins,candidates,old,total,maxSize,distance)};
+}
+module.exports={classify,observerPool,distance,point,gradeExtensions};
 if(require.main===module){
  const fs=require('fs'),path=require('path'),total=Number(process.argv[2]||9);
  const cores=JSON.parse(fs.readFileSync(path.join(__dirname,'triangular-cores.json'),'utf8'));
