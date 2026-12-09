@@ -1,0 +1,9 @@
+# Prime escape also for zero constant first denominators
+
+Fix a positive period $P$ and input $n=1+Pk$. Given any finite bank of triples of natural polynomials $(x(k),a(k),b(k))$, arbitrarily large prime inputs escape every triple simultaneously under the registered first-denominator window. This includes zero, positive, affine and nonlinear first denominators.
+
+The positive-constant case uses divisibility at zero as in the companion theorem. When $x(0)=0$, nonnegative coefficients give a dichotomy: either $x(k)=Ck$ identically or $x(k)\ge k^2$ for every $k\ge1$. The second alternative eventually violates $5x\le3n$. In the linear case $5C\le P$ violates $n<5x$. For $s=5C-P>0$, the offset is $sk-1$. Given any numerator $H(k)$ with nonnegative coefficients and a positive value, clearing denominators in $H(1/s)$ gives a fixed positive integer $M$ and an integer $e$ such that $s^eH(k)\equiv M\pmod{sk-1}$. This is proved inductively on monomials and sums. Thus $sk-1\mid H(k)$ forces $sk-1\le M$. Apply the same result to $a+b$ and to $a+(1+Pk)b$ and take the larger threshold. Intersect the positive-constant progressions, exceed all the thresholds, and apply the elementary theorem on primes congruent to one.
+
+The finite audit uses $P=20$, ninety first-denominator polynomials $B+Ck+Dk^2$ with $0\le B\le4$, $0\le C\le8$, and $D\in\{0,1\}$. For each of the two divisor polynomials it uses every quadratic with coefficients between zero and three inclusive. The 368,640 templates include 345 which actually succeed for at least one of the 269 covered primes at indices through 1000. Their common progression has index modulus 23,940 and threshold 75,781. Its first eligible prime input is $1,915,201$ at index 95,760; exact arithmetic exhausts all 368,640 trials there with zero successes.
+
+The conclusion concerns finite parameter formulas. The unrestricted divisor search can and does find other witnesses at the escape primes.
