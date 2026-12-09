@@ -2,6 +2,8 @@ import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Tactic
 
+open scoped Matrix
+
 namespace BealCM
 
 private theorem pow_one_add_square_zero {R : Type*} [Ring R] (B : R) (hz : B*B=0) :

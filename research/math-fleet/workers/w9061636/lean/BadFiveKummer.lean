@@ -9,7 +9,7 @@ private theorem registered_class_zmod (y : ℤ)
     (hc : y ^ 4 % 25 = 11 ∨ y ^ 4 % 25 = 21) :
     (y : ZMod 25) ^ 4 = 11 ∨ (y : ZMod 25) ^ 4 = 21 := by
   have cast : ((y ^ 4 % 25 : ℤ) : ZMod 25) = (y : ZMod 25) ^ 4 := by
-    rw [ZMod.intCast_mod, Int.cast_pow]
+    exact (ZMod.intCast_mod (y^4) 25).trans (Int.cast_pow y 4)
   rcases hc with h | h
   · left; rw [← cast,h]; norm_num
   · right; rw [← cast,h]; norm_num
@@ -31,7 +31,7 @@ theorem no_fifth_root_in_five_adics (y : ℤ) (hc : y ^ 4 % 25 = 11 ∨ y ^ 4 % 
   rintro ⟨w,hw⟩
   let red : ℤ_[5] →+* ZMod 25 := PadicInt.toZModPow 2
   apply fifth_root_mod25_excluded y hc (red w)
-  simpa [map_mul,map_neg,map_pow] using congrArg red hw
+  simpa only [map_pow,map_mul,map_neg,map_ofNat,map_intCast] using congrArg red hw
 
 /-- The constant term after translating the Kummer quintic has valuation exactly one. -/
 theorem shifted_constant_exact (y : ℤ) (hc : y ^ 4 % 25 = 11 ∨ y ^ 4 % 25 = 21) :

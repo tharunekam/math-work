@@ -59,8 +59,10 @@ theorem faithful_residual_subgroup {n : Type*} [Fintype n] [DecidableEq n]
     apply Units.ext
     apply prime_to_p_matrix_torsion (Nat.card H) hcop
     · have he : z^(Nat.card H)=1 := pow_card_eq_one'
-      have h := congrArg (fun v : H => ((v.val : (Matrix n n ℤ_[p])ˣ) : Matrix n n ℤ_[p])) he
-      simpa using h
+      let g : H →* Matrix n n ℤ_[p] := (Units.coeHom _).comp H.subtype
+      have h := congrArg g he
+      rw [map_pow,map_one] at h
+      exact h
     · exact congrArg Units.val hz
   intro x y hxy
   change ρ x = ρ y at hxy

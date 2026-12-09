@@ -59,7 +59,7 @@ theorem fixed_prime_models {p m : ℕ} (hp : p.Prime) (hmin : 113 ≤ p) (hm : 0
     simpa [y,v] using (((by decide : 16 ≡ 1 [MOD 3]).pow (p ^ 3)).pow p)
   have y2m : y ≡ 0 [MOD 2] := by
     have p3pos : p ^ 3 ≠ 0 := pow_ne_zero _ hp.ne_zero
-    simpa [y,v,p3pos,hp.ne_zero] using (((by decide : 16 ≡ 0 [MOD 2]).pow (p ^ 3)).pow p)
+    simpa only [y,v,zero_pow p3pos,zero_pow hp.ne_zero] using (((by decide : 16 ≡ 0 [MOD 2]).pow (p ^ 3)).pow p)
   have cm2 : c ≡ 1 [MOD 2] := by
     simpa [c] using (((xm.of_dvd (by decide : 2 ∣ 6)).pow 5).add (y2m.pow 3))
   have cm3 : c ≡ 2 [MOD 3] := by

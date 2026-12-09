@@ -51,9 +51,9 @@ theorem frey_cluster_center_nine_iff {R : Type*} [CommRing R] [IsDomain R]
 private theorem three_test_nine (x : ℤ) :
     (3:ℤ) ∣ x ↔ (3:ZMod 9)*(x : ZMod 9)=0 := by
   have hd : (3:ℤ) ∣ x ↔ (9:ℤ) ∣ 3*x := by omega
-  rw [hd,← ZMod.intCast_zmod_eq_zero_iff_dvd (3*x) 9]
-  push_cast
-  rfl
+  calc (3:ℤ)∣x ↔ (9:ℤ)∣3*x := hd
+       _ ↔ ((3*x:ℤ):ZMod 9)=0 := (ZMod.intCast_zmod_eq_zero_iff_dvd (3*x) 9).symm
+       _ ↔ (3:ZMod 9)*(x:ZMod 9)=0 := by norm_num
 
 private theorem three_cluster_table : ∀ (ε k y : ZMod 9), ε=1 ∨ ε= -1 →
     3*y≠0 → 3*((ε*(1+3*k))^5+y^3)≠0 →

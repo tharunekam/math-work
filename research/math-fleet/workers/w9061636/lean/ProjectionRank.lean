@@ -33,7 +33,7 @@ theorem projection_dimensions_under_reduction {p : ℕ} [Fact (Nat.Prime p)] {n 
     calc
       (Module.finrank ℚ_[p] U : ZMod p) = red A.trace := by rw [hi,map_natCast]
       _ = _ := by rw [AddMonoidHom.map_trace]; exact projector_trace _ W hW
-  have bound {k : Type*} [Field k] (V : Submodule k (n → k)) :
+  have bound {k : Type} [Field k] (V : Submodule k (n → k)) :
       Module.finrank k V<p := by
     have h : Module.finrank k V ≤ Fintype.card n := by
       simpa using Submodule.finrank_le V

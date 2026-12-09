@@ -39,7 +39,7 @@ theorem principal_adic_fixed_point (d : R)
       have h₁ := (mod_iff (n+1) _ _).1 (hs (n+1))
       have h₂ := contract n (seq n) s ((mod_iff n _ _).1 (hs n))
       change d^(n+1) ∣ seq (n+1)-F s at h₂
-      convert dvd_sub h₁ h₂ using 1 <;> ring
+      convert dvd_sub h₁ h₂ using 1; ring
   refine ⟨s,hfix,?_⟩
   intro x hx
   apply (IsHausdorff.eq_iff_smodEq (I := I)).2

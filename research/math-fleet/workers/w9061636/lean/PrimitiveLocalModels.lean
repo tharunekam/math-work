@@ -3,6 +3,8 @@ import Mathlib.Data.Nat.GCD.BigOperators
 import Mathlib.Data.Nat.PrimeFin
 import Mathlib.Tactic
 
+set_option maxHeartbeats 1800000
+
 namespace BealCM
 open Finset
 
