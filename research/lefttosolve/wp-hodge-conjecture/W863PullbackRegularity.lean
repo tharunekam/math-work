@@ -1,11 +1,13 @@
 import W863CoordinateExterior
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 
 /-! Regularity of pulling back a C¹ ambient form by a C² parametrization.
 Varying multilinear evaluation is proved for every finite arity, including
-arity zero, by currying one slot at a time. -/
+arity zero, via bundled polynomial substitution on scalar slot maps. -/
 
 namespace W863PullbackRegularity
 
@@ -19,33 +21,28 @@ theorem contDiff_multilinear_apply {D F G : Type*}
     ∀ (A : D → ContinuousMultilinearMap ℝ (fun _ : Fin j => F) G) (v : Fin j → D → F),
       ContDiff ℝ r A → (∀ i, ContDiff ℝ r (v i)) →
       ContDiff ℝ r (fun x => A x (fun i => v i x)) := by
-  induction j with
-  | zero =>
-    intro A v hA _
-    let C := continuousMultilinearCurryFin0 ℝ F G
-    have eq : (fun x => A x (fun i => v i x)) = fun x => C (A x) := by
-      funext x
-      change A x (fun i => v i x) = A x 0
-      exact congrArg (fun w : Fin 0 → F => A x w) (Subsingleton.elim _ _)
-    rw [eq]
-    exact C.contDiff.comp hA
-  | succ j ih =>
-    intro A v hA hv
-    let C := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (j+1) => F) G
-    let L : ContinuousMultilinearMap ℝ (fun _ : Fin (j+1) => F) G →L[ℝ]
-        (F →L[ℝ] ContinuousMultilinearMap ℝ (fun _ : Fin j => F) G) :=
-      C.toContinuousLinearEquiv.toContinuousLinearMap
-    let B := fun x => L (A x) (v 0 x)
-    have hcurry : ContDiff ℝ r (fun x => L (A x)) :=
-      L.contDiff.comp hA
-    have hB : ContDiff ℝ r B :=
-      ContDiff.clm_apply (f := fun x => L (A x)) (g := v 0) hcurry (hv 0)
-    have eq : (fun x => B x (fun i => v i.succ x)) = fun x => A x (fun i => v i x) := by
-      funext x
-      change A x (Fin.cons (v 0 x) (fun i : Fin j => v i.succ x)) = A x (fun i => v i x)
-      exact congrArg (fun w : Fin (j+1) → F => A x w) (Fin.cons_self_tail (fun i => v i x))
-    rw [← eq]
-    exact ih B (fun i => v i.succ) hB (fun i => hv i.succ)
+  intro A v hA hv
+  let T (x : D) (i : Fin j) : ℝ →L[ℝ] F :=
+    (ContinuousLinearMap.id ℝ ℝ).smulRight (v i x)
+  have hT : ContDiff ℝ r T := by
+    apply contDiff_pi.2
+    intro i
+    exact contDiff_const.smulRight (hv i)
+  let P := ContinuousMultilinearMap.compContinuousLinearMapContinuousMultilinear
+    ℝ (fun _ : Fin j => ℝ) (fun _ : Fin j => F) G
+  have hP : ContDiff ℝ r (fun x => P (T x)) := P.contDiff.comp hT
+  have hC : ContDiff ℝ r (fun x => (P (T x)) (A x)) := hP.clm_apply hA
+  let ev := ContinuousMultilinearMap.apply ℝ (fun _ : Fin j => ℝ) G (fun _ => 1)
+  have hE : ContDiff ℝ r (fun x => ev (P (T x) (A x))) :=
+    ev.contDiff.comp hC
+  have eq : (fun x => ev (P (T x) (A x))) = fun x => A x (fun i => v i x) := by
+    funext x
+    change (A x) (fun i => (T x i) 1) = (A x) (fun i => v i x)
+    apply congrArg (A x)
+    funext i
+    simp [T]
+  rw [← eq]
+  exact hE
 
 /-- The same evaluation rule for forms, after the continuous linear forgetful map. -/
 theorem contDiff_alternating_apply {D F G : Type*}

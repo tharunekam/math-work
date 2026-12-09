@@ -1,0 +1,11 @@
+# Repairs after exact-source helper native receipt 48192545989
+
+Raw receipt a8b29ccd8430c514c4ac1217071978d828f29a20, checked event 9de4c027a36de8d6bebed28f4db146f9ac62acb8, pinned at 23525a7756f5f0fba0c81edb58e75b2c1a893ce6. Current root source files are unchanged since the checked event. Five source repairs follow actual compiler errors, not guessed historical errors:
+
+- W863BernsteinMoments (314038456326c9cedc4a114abbde424b24b6ef8c): Native count_square goal is distributivity of real multiplication; close with ring. Remove unnecessary tactic sequencing warning.
+- W863FacetEvaluation (69db1f66aa730eb2ab0915314c3a326f2228e255): Use explicit evaluation of scalar multiplication on alternating maps; removeNth definition gives exact coordinate tuple before coefficient simplification.
+- W863ProjectiveAtlas (011b203e3e016cb07e393c8187a5f19d3f1f7216): Import the pinned module actually defining Complex.finrank_real_complex.
+- W863PullbackRegularity (0020678757de1133c4bdb948a1323b80c375da2c): Actual currying coercion still fails. Replace arity induction with continuous multilinear polynomial substitution on rank-one maps t ↦ t • v_i, followed by evaluation at the all-ones tuple.
+- W863PrismTransport (2f1a355fba06688f8e3c493595aeeeda3d0cf856): Latest native root prism_single reproduces historical failed dist rewrite. Promote already staged typed equality composition alternative.
+
+The generic scalar-slot polynomial evaluation proof uses P(T(x))(A(x)) evaluated at all ones, giving exactly A(x)(v(x)). This avoids the incompatible dependent-family normed/topological instance at the curry equivalence. Pinned Mathlib CPolynomial.lean, Comp.lean, Operations.lean, Multilinear/Basic.lean and Multilinear/Topology.lean checked. No changes to public theorem types, no proof placeholders, no checker modifications. The root repair now triggers the existing helper workflow and may be picked up in an active repair round. The stock checker source is unchanged, but H2 candidate assembly may change due to repaired roots: only an exact-source full stock verdict can certify it. The previously staged NaturalCylinder alternative remains staged because the latest helper receipt blocked that module behind PrismTransport. Other errors remain, and no repair is yet natively accepted.

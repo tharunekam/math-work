@@ -30,7 +30,7 @@ private theorem upper_vector {j : ℕ} (a : Fin j) :
   funext b
   refine Fin.cases ?_ (fun i => ?_) b
   · change (1 - ∑ i, axis a i) - (1 - ∑ i, (0 : Param j) i) = axis a.succ 0 - axis 0 0
-    simp [sum_axis, axis_entry, Ne.symm (Fin.succ_ne_zero a)]
+    simp [axis_entry, Ne.symm (Fin.succ_ne_zero a)]
   · change axis a i - 0 = axis a.succ i.succ - axis 0 i.succ
     simp [axis_entry]
 
@@ -100,8 +100,8 @@ theorem upper {j : ℕ} (ω : AmbientForm (Param (j+1)) j) (x : Param (j+1)) (u 
     rw [ContinuousAlternatingMap.alternatizeUncurryFin_apply, Fin.sum_univ_succ]
     have tail (a : Fin j) : (-1 : ℤ)^a.succ.val • F (M a.succ) (a.succ.removeNth M) = 0 := by
       change (-1 : ℤ)^a.succ.val • (ℓ (M a.succ) • ω x) (a.succ.removeNth M) = 0
-      rw [rest, zero_smul]
-      simp
+      rw [rest]
+      simp only [ContinuousAlternatingMap.smul_apply, zero_smul, smul_zero]
     rw [Finset.sum_eq_zero (fun a _ => tail a), add_zero]
     change (-1 : ℤ)^0 • (ℓ (M 0) • ω x) ((0 : Fin (j+1)).removeNth M) = _
     rw [pow_zero, one_smul, first, one_smul, Fin.removeNth_zero]
@@ -115,7 +115,9 @@ theorem upper {j : ℕ} (ω : AmbientForm (Param (j+1)) j) (x : Param (j+1)) (u 
     intro i _
     change (-1 : ℤ)^i.val • (ℓ (axis i) • ω x) (i.removeNth axis) = _
     rw [axis_one, one_smul]
-    simp [zsmul_eq_mul, coefficient, Fin.removeNth]
+    have remove_eq : i.removeNth axis = fun a => axis (i.succAbove a) := rfl
+    rw [remove_eq]
+    simp [zsmul_eq_mul, coefficient]
   have hM : (Matrix.of M).det = 1 := by
     change (edgeFrame (0 : Fin (j+2))).det = 1
     exact determinant (0 : Fin (j+2))

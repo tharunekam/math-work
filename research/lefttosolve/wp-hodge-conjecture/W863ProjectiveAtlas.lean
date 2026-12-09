@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import W863HolomorphicCharts
 import Mathlib.Geometry.Manifold.IsManifold.Basic
 import Mathlib.LinearAlgebra.Dimension.Constructions

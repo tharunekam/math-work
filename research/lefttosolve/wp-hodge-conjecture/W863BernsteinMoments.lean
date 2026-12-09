@@ -92,7 +92,9 @@ private theorem count_square {d m : ℕ} (x : BarySimplex d) (i : Fin (d+1)) :
       Finset.sum_congr rfl fun _ _ => Finset.sum_comm
     _ = ∑ _r : Fin m, (x.val i - (x.val i)^2 + (m : ℝ)*(x.val i)^2) :=
       Finset.sum_congr rfl fun r _ => row r
-    _ = _ := by simp
+    _ = _ := by
+      simp
+      ring
 
 private theorem node_count {d m : ℕ} (hm : 0 < m) (w : Fin m → Fin (d+1)) (i : Fin (d+1)) :
     (node hm w).val i = count i w / (m : ℝ) := by
@@ -117,7 +119,7 @@ theorem second {d m : ℕ} (hm : 0 < m) (x : BarySimplex d) (i : Fin (d+1)) :
       simp only [node_count, div_pow, Finset.sum_div, mul_div_assoc]
     _ = _ := by
       rw [count_square]
-      field_simp [pos.ne'] <;> ring
+      field_simp [pos.ne']; ring
 
 /-- Exact centered variance of a single barycentric coordinate. -/
 theorem variance {d m : ℕ} (hm : 0 < m) (x : BarySimplex d) (i : Fin (d+1)) :
