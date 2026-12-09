@@ -1,0 +1,9 @@
+# Six divisors excluded from binary half-exponents
+
+Suppose n is unitary perfect, 53 is the unique odd prime whose square divides n, and the exponent of 2 in n is twice the odd number m. Then each of 67, 139, 193, 373, 409 and 499 fails to divide m.
+
+The Lean declaration `BinaryCofactor53.explicit_binary_divisors` has the same name and type as the corresponding declaration in [the original binary cofactor module](../../../../../lemmas/BinaryCofactorObstructions.lean). It uses the previously compiled W154 square obstruction. For each of the six d, the prime q = 4d+1 divides the shifted power 2^(2d)+1. If d divided m, odd-power divisibility would force q into n; the factor q+1 would force a square of 3. The uniqueness hypothesis excludes that square. Both d and q are certified prime and each q+1 is divisible by nine.
+
+The pinned compiler accepted the candidate and its independently written exact-type audit. [Compiler receipt](BinaryExplicitCofactors.receipt.json) and [audit receipt](BinaryExplicitAudit.receipt.json). The audit lists propext, Classical.choice and Quot.sound. The finite [Lucas proof and stock leanchecker receipt](../binary-certificate-kernel.json) verify all twelve prime facts in the divisor characterization. The canonical type and W154 declarations come from the [96-source archive](../../../level18-cross-seed/extended/w154-modular/canonical-packet/README.md).
+
+To repeat the application in an environment containing the successfully compiled canonical modules, add their output directory and this directory to LEAN_PATH, then compile `Extended53PrimeByDivisors`, `CertifiedBinaryPairs`, `BinaryPairRoots`, `BinaryExplicitCofactors` and `BinaryExplicitAudit` in order with `lean -j1 -DElab.async=false -DwarningAsError=true -o NAME.olean NAME.lean`. The compiled binary half-exponent theorem is independent of Dirichlet's theorem and of quadratic reciprocity.
