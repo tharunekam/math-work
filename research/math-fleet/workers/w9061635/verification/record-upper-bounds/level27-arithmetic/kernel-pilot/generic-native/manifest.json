@@ -1,0 +1,152 @@
+{
+  "source_commit": "18448e14454d6fed67ebd8815b4deb532066ffe4",
+  "scope": "Twelve generic arithmetic and certificate-soundness modules. Finite class matrix evaluation remains gated on the measured pilot.",
+  "modules": [
+    {
+      "name": "PrefixPilotCore",
+      "path": "research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/PrefixPilotCore.lean",
+      "git_blob": "0acad9346466669e584deb87bda27bf3f978b370",
+      "bytes": 3272,
+      "audits": [],
+      "dependencies": []
+    },
+    {
+      "name": "PronicSubsetSum",
+      "path": "research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/PronicSubsetSum.lean",
+      "git_blob": "65bec9ac8e53b02130440f2e6806c591c9bbc854",
+      "bytes": 2959,
+      "audits": [
+        "WilsonCRT.modEq_prime_product",
+        "WilsonCRT.pronic_root_subset_sum"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "PronicHalfSums",
+      "path": "research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/PronicHalfSums.lean",
+      "git_blob": "6af74d3b5167c1babe61be4f08c0170f1bfc47a9",
+      "bytes": 3219,
+      "audits": [
+        "WilsonCRT.subset_residue_mem_halfSums",
+        "WilsonCRT.pronic_root_half_pair"
+      ],
+      "dependencies": [
+        "PronicSubsetSum"
+      ]
+    },
+    {
+      "name": "PronicRangeTree",
+      "path": "research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/PronicRangeTree.lean",
+      "git_blob": "78e7cc9088cd2712d767f61a2b384e539463c96c",
+      "bytes": 3715,
+      "audits": [
+        "WilsonCRT.OrderedResidues.Tree.intervalAll_sound",
+        "WilsonCRT.OrderedResidues.implies_cyclic_check"
+      ],
+      "dependencies": [
+        "PronicHalfSums"
+      ]
+    },
+    {
+      "name": "PronicBalancedCheck",
+      "path": "research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/PronicBalancedCheck.lean",
+      "git_blob": "2f62efc0ef7b0a3e7b00d91183bed12a502bf5a3",
+      "bytes": 3678,
+      "audits": [
+        "WilsonCRT.OrderedResidues.balanced_contains",
+        "WilsonCRT.OrderedResidues.candidate_checked"
+      ],
+      "dependencies": [
+        "PronicRangeTree"
+      ]
+    },
+    {
+      "name": "TrialCountSound",
+      "path": "research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/TrialCountSound.lean",
+      "git_blob": "516ba03b5cd88e6fac14ede2615b652700ccf2fe",
+      "bytes": 5239,
+      "audits": [
+        "WilsonPrefixKernel.clearPower_factor",
+        "WilsonPrefixKernel.rejectRemaining_sound"
+      ],
+      "dependencies": [
+        "PrefixPilotCore"
+      ]
+    },
+    {
+      "name": "StructuralSortSound",
+      "path": "research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/StructuralSortSound.lean",
+      "git_blob": "5be1a9d6838c46464f82ac71eedf2a11657bc20a",
+      "bytes": 1164,
+      "audits": [
+        "WilsonPrefixKernel.mem_mergeFuel",
+        "WilsonPrefixKernel.mem_sortFuel"
+      ],
+      "dependencies": [
+        "PrefixPilotCore"
+      ]
+    },
+    {
+      "name": "ExecutableClassSound",
+      "path": "research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/ExecutableClassSound.lean",
+      "git_blob": "39eb40f09513b4969b7e9d8f192f80cbbec33dda",
+      "bytes": 5427,
+      "audits": [
+        "WilsonPrefixKernel.checkWith_true",
+        "WilsonPrefixKernel.reject_class"
+      ],
+      "dependencies": [
+        "PronicBalancedCheck",
+        "TrialCountSound",
+        "StructuralSortSound"
+      ]
+    },
+    {
+      "name": "PrunedPrefixLists",
+      "path": "research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/PrunedPrefixLists.lean",
+      "git_blob": "eb9c94a9929c34aebb21cff3117446dc415af2c5",
+      "bytes": 2969,
+      "audits": [
+        "WilsonCRT.smallSubsets_complete"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "ExactPrefixClassSound",
+      "path": "research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/ExactPrefixClassSound.lean",
+      "git_blob": "0e5aa6aa67eb7f115af686c9fb96cf71c559878b",
+      "bytes": 2121,
+      "audits": [
+        "WilsonPrefixKernel.omitted_prime_does_not_divide",
+        "WilsonPrefixKernel.reject_exact_prefix_class"
+      ],
+      "dependencies": [
+        "ExecutableClassSound",
+        "PrunedPrefixLists"
+      ]
+    },
+    {
+      "name": "PrefixCertificateCore",
+      "path": "research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/PrefixCertificateCore.lean",
+      "git_blob": "2aa0fe6d5257990848a035cd87e192772f0e406f",
+      "bytes": 780,
+      "audits": [],
+      "dependencies": [
+        "PrefixPilotCore"
+      ]
+    },
+    {
+      "name": "PrefixCertificateSound",
+      "path": "research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/PrefixCertificateSound.lean",
+      "git_blob": "180d8d292e3e52ce6a7e5dcc28f9ae37a396813f",
+      "bytes": 2507,
+      "audits": [
+        "WilsonPrefixCertificate.entry_sound"
+      ],
+      "dependencies": [
+        "PrefixCertificateCore",
+        "ExecutableClassSound"
+      ]
+    }
+  ]
+}
