@@ -61,7 +61,7 @@ def curveProjection {k K : Type*} [Field k] [Field K] [Algebra k K]
     letI : Algebra (doubleCover P) (doubleCover (P.map (algebraMap k K))) :=
       (doubleCoverMap (algebraMap k K) P (P.map (algebraMap k K)) rfl).toAlgebra
     doubleCover (P.map (algebraMap k K)) →ₗ[doubleCover P] doubleCover P := by
-  letI : Algebra (doubleCover P) (doubleCover (P.map (algebraMap k K))) :=
+  let : Algebra (doubleCover P) (doubleCover (P.map (algebraMap k K))) :=
     (doubleCoverMap (algebraMap k K) P (P.map (algebraMap k K)) rfl).toAlgebra
   refine {
     toFun := fun z => ⟨polynomialProjection functional z.re, polynomialProjection functional z.im⟩
@@ -104,7 +104,7 @@ theorem curve_normal_descent {k K : Type*} [Field k] [Field K] [Algebra k K]
     [IsIntegrallyClosed (doubleCover (P.map (algebraMap k K)))] :
     IsIntegrallyClosed (doubleCover P) := by
   obtain ⟨functional, one⟩ := Module.Projective.exists_dual_eq_one k (one_ne_zero : (1 : K) ≠ 0)
-  letI : Algebra (doubleCover P) (doubleCover (P.map (algebraMap k K))) :=
+  let : Algebra (doubleCover P) (doubleCover (P.map (algebraMap k K))) :=
     (doubleCoverMap (algebraMap k K) P (P.map (algebraMap k K)) rfl).toAlgebra
   apply normal_of_linear_retraction (curveProjection P functional)
   apply QuadraticAlgebra.ext
@@ -133,13 +133,13 @@ theorem split_odd_dedekind_over_field {k : Type*} [Field k] (two : (2 : k) ≠ 0
     intro zero
     apply two
     exact f.injective (by simpa using zero)
-  haveI : IsDomain (doubleCover P) := odd_chart_domain P degree
-  haveI : IsDedekindDomain (doubleCover (P.map f)) := by
+  have : IsDomain (doubleCover P) := odd_chart_domain P degree
+  have : IsDedekindDomain (doubleCover (P.map f)) := by
     rw [factor]
     exact split_odd_dedekind twoK (fun j => f (E j)) distinct
-  haveI : IsIntegrallyClosed (doubleCover P) := curve_normal_descent (K := K) P
-  haveI : IsNoetherianRing (doubleCover P) := IsNoetherianRing.of_finite k[X] (doubleCover P)
-  haveI : Ring.DimensionLEOne (doubleCover P) := Ring.DimensionLEOne.of_isIntegral k[X] (doubleCover P)
+  have : IsIntegrallyClosed (doubleCover P) := curve_normal_descent (K := K) P
+  have : IsNoetherianRing (doubleCover P) := IsNoetherianRing.of_finite k[X] (doubleCover P)
+  have : Ring.DimensionLEOne (doubleCover P) := Ring.DimensionLEOne.of_isIntegral k[X] (doubleCover P)
   exact { }
 
 #print axioms polynomialProjection_mul

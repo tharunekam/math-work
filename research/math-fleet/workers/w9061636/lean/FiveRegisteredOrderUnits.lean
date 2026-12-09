@@ -12,12 +12,12 @@ theorem registered_unit_of_residue (y:ℤ) (hc:y^4%25=11 ∨ y^4%25=21)
     (x:BinaryRing (-12*(y:ℤ_[5]))) (hx:residue _ x≠0) : IsUnit x := by
   let a := -12*(y:ℤ_[5])
   let R := BinaryRing a
-  haveI : IsDomain R := registered_integral_domain y hc
-  haveI := binary_complete a
+  have : IsDomain R := registered_integral_domain y hc
+  have := binary_complete a
   by_contra h
   obtain ⟨M,hM,le⟩ := Ideal.exists_le_maximal (Ideal.span ({x}:Set R)) (Ideal.span_singleton_ne_top h)
-  haveI : M.IsMaximal := hM
-  letI := Ideal.Quotient.field M
+  have : M.IsMaximal := hM
+  let := Ideal.Quotient.field M
   let q := Ideal.Quotient.mk M
   have hj : (5:R)∈(⊥:Ideal R).jacobson :=
     IsAdicComplete.le_jacobson_bot (Ideal.span ({5}:Set R)) (Ideal.subset_span (by simp))

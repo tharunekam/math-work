@@ -52,7 +52,7 @@ theorem registered_split_odd_model (y k:ℤ) (hc:y^4%25=11 ∨ y^4%25=21) :
       (∀t,P.eval (L*t)=L^4*(infinityBranch (A:R) lambda E).eval t) := by
   let a := -12*(y:ℤ_[5])
   let R := BinaryRing a
-  haveI : IsDomain R := registered_integral_domain y hc
+  have : IsDomain R := registered_integral_domain y hc
   let lambda := zetaB a-1
   let b := betaB a
   have ha : IsUnit a := by simpa [a] using BealCM.registered_parameter_unit y hc

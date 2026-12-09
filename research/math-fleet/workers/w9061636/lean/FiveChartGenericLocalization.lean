@@ -57,7 +57,7 @@ theorem double_cover_generic_localization {R K:Type*} [CommRing R] [CommRing K]
   let B:=doubleCover P
   let D:=doubleCover (P.map f)
   let g:=doubleCoverMap f P (P.map f) rfl
-  letI : Algebra B D:=g.toAlgebra
+  let : Algebra B D:=g.toAlgebra
   let p:B:=algebraMap R[X] B (C π)
   let pK:K[X]:=C (f π)
   have gp : g p=algebraMap K[X] D pK := QuadraticAlgebra.ext (by simp [g,p,pK,doubleCoverMap]) (by simp [g,p,pK,doubleCoverMap])

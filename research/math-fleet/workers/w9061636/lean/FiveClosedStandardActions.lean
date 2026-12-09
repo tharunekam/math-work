@@ -138,7 +138,7 @@ theorem standard_tame_coordinates (i : k) (square : i ^ 2 = -1) :
     rfl
 
 theorem standard_wild_order : standardWild k ^ 5 = 1 := by
-  haveI : CharP (ClosedFunctionField k) 5 :=
+  have : CharP (ClosedFunctionField k) 5 :=
     charP_of_injective_ringHom (closedConstants k).injective 5
   have characteristic : (5 : ClosedFunctionField k) = 0 :=
     CharP.cast_eq_zero (ClosedFunctionField k) 5

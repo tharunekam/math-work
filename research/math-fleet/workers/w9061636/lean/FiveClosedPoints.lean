@@ -18,11 +18,11 @@ residue is k by finite generation and Zariski's lemma. -/
 theorem every_maximal_is_point {k : Type*} [Field k] [IsAlgClosed k]
     (c : k) (M : Ideal (CurveRing c)) [hM : M.IsMaximal] :
     ∃ u v : k, v^2=u^5-u+c ∧ M=pointIdeal c u v := by
-  letI : Algebra k (CurveRing c) := (constantMap c).toAlgebra
-  haveI : IsScalarTower k k[X] (CurveRing c) := IsScalarTower.of_algebraMap_eq' rfl
-  haveI : Algebra.FiniteType k (CurveRing c) := Algebra.FiniteType.trans k k[X] (CurveRing c)
-  letI : Field (CurveRing c ⧸ M) := Ideal.Quotient.field M
-  haveI : Module.Finite k (CurveRing c ⧸ M) :=
+  let : Algebra k (CurveRing c) := (constantMap c).toAlgebra
+  have : IsScalarTower k k[X] (CurveRing c) := IsScalarTower.of_algebraMap_eq' rfl
+  have : Algebra.FiniteType k (CurveRing c) := Algebra.FiniteType.trans k k[X] (CurveRing c)
+  let : Field (CurveRing c ⧸ M) := Ideal.Quotient.field M
+  have : Module.Finite k (CurveRing c ⧸ M) :=
     finite_of_finite_type_of_isJacobsonRing k (CurveRing c ⧸ M)
   let q := Ideal.Quotient.mk M
   let f := q.comp (constantMap c)

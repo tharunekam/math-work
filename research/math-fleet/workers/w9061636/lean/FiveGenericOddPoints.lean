@@ -68,11 +68,11 @@ cover over an algebraically closed field is its evaluation ideal. -/
 theorem maximal_is_point {k:Type*} [Field k] [IsAlgClosed k] (P:k[X]) (M:Ideal (doubleCover P))
     [hM:M.IsMaximal] : ∃u v:k,v^2=P.eval u ∧ M=pointIdeal P u v := by
   let a:=algebraMap k[X] (doubleCover P)
-  letI : Algebra k (doubleCover P):=(scalar P).toAlgebra
-  haveI : IsScalarTower k k[X] (doubleCover P):=IsScalarTower.of_algebraMap_eq' rfl
-  haveI : Algebra.FiniteType k (doubleCover P):=Algebra.FiniteType.trans k k[X] (doubleCover P)
-  letI : Field (doubleCover P ⧸ M):=Ideal.Quotient.field M
-  haveI : Module.Finite k (doubleCover P ⧸ M):=finite_of_finite_type_of_isJacobsonRing k (doubleCover P ⧸ M)
+  let : Algebra k (doubleCover P):=(scalar P).toAlgebra
+  have : IsScalarTower k k[X] (doubleCover P):=IsScalarTower.of_algebraMap_eq' rfl
+  have : Algebra.FiniteType k (doubleCover P):=Algebra.FiniteType.trans k k[X] (doubleCover P)
+  let : Field (doubleCover P ⧸ M):=Ideal.Quotient.field M
+  have : Module.Finite k (doubleCover P ⧸ M):=finite_of_finite_type_of_isJacobsonRing k (doubleCover P ⧸ M)
   let q:=Ideal.Quotient.mk M
   let f:=q.comp (scalar P)
   have bij:Function.Bijective f:=IsAlgClosed.algebraMap_bijective_of_isIntegral (k:=k) (K:=doubleCover P ⧸ M)

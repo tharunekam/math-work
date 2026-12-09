@@ -19,7 +19,7 @@ theorem wild_three_incompatible_with_CM {K V : Type*} [Field K] [IsAlgClosed K]
     · exact hST v
     · exact hSQ v
   obtain ⟨W,hb,ht,hW⟩ := BealFiveThree.proper_inertia_subspace h₂ S R family anti hs
-  haveI : Nontrivial W := Submodule.nontrivial_iff_ne_bot.mpr hb
+  have : Nontrivial W := Submodule.nontrivial_iff_ne_bot.mpr hb
   have hp : 0<Module.finrank K W := Module.finrank_pos
   have hlt := Submodule.finrank_lt ht
   rw [hd] at hlt

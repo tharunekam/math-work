@@ -94,12 +94,12 @@ theorem registered_common_open_actions (y k : ℤ)
   let b := betaB a
   let P := sextic (k : E) (-12 * (y : E))
   have injective : Function.Injective (jB.comp jA) := injectiveB.comp injectiveA
-  haveI : IsDomain (doubleCover P) :=
+  have : IsDomain (doubleCover P) :=
     registered_original_curve_domain y k hc (jB.comp jA) injective
   let F := FractionRing (doubleCover P)
   let g := algebraMap (doubleCover P) F
   let c := curveConstants (F := F) P
-  letI : Algebra E F := c.toAlgebra
+  let : Algebra E F := c.toAlgebra
   let f := c.comp jB
   let h := f.comp jA
   let U := g (xcoord P)

@@ -25,8 +25,8 @@ theorem principal_transition_coboundary {A B C : Type*} [CommRing A] [CommRing B
       IsUnit a ∧ IsUnit b ∧ a^n=x ∧ b^n=y ∧ f a=u*g b := by
   obtain ⟨a,⟨ha,hap⟩,_⟩ := principal_root I n hn hi x hx
   obtain ⟨b,⟨hb,hbp⟩,_⟩ := principal_root J n hn hj y hy
-  haveI : IsLocalHom (Ideal.Quotient.mk I) := isLocalHom_of_le_jacobson (HenselianRing.jac (R:=A) (I:=I))
-  haveI : IsLocalHom (Ideal.Quotient.mk J) := isLocalHom_of_le_jacobson (HenselianRing.jac (R:=B) (I:=J))
+  have : IsLocalHom (Ideal.Quotient.mk I) := isLocalHom_of_le_jacobson (HenselianRing.jac (R:=A) (I:=I))
+  have : IsLocalHom (Ideal.Quotient.mk J) := isLocalHom_of_le_jacobson (HenselianRing.jac (R:=B) (I:=J))
   refine ⟨a,b,ha,hb,(isUnit_map_iff _ _).mp (by rw [ha]; exact isUnit_one),
     (isUnit_map_iff _ _).mp (by rw [hb]; exact isUnit_one),hap,hbp,?_⟩
   apply principal_power_injective K n hn hk

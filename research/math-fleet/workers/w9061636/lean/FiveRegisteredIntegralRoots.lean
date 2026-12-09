@@ -41,7 +41,7 @@ theorem registered_five_ne_zero (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
   let a := -12*(y:ℤ_[5])
   let f := algebraMap ℤ_[5] ℚ_[5]
   let L := BinaryRing (f a)
-  haveI : IsDomain L := by simpa [L,f,a] using (registered_generic_fibre y hc).1
+  have : IsDomain L := by simpa [L,f,a] using (registered_generic_fibre y hc).1
   have hf : (5:L)≠0 := by
     have h := (algebraMap ℚ_[5] L).injective.ne (by norm_num : (5:ℚ_[5])≠0)
     simpa only [map_ofNat,map_zero] using h
@@ -91,8 +91,8 @@ theorem registered_matched_roots (y k : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
       (∀j,(5:BinaryRing a)∣r j-b*z^j.val) ∧
       (∀j,(z-1)*D j=r j-r 0) ∧ (∀j,residue a (D j)=residue a b*(j.val:ZMod 5)) := by
   let a := -12*(y:ℤ_[5])
-  haveI : IsDomain (BinaryRing a) := registered_integral_domain y hc
-  haveI := binary_complete a
+  have : IsDomain (BinaryRing a) := registered_integral_domain y hc
+  have := binary_complete a
   have hunit : IsUnit a := by simpa [a] using BealCM.registered_parameter_unit y hc
   have hz := congrArg ((kummerMap a).comp (cycloMap a)) (zeta_sum ℤ_[5])
   simp only [map_add,map_pow,map_one,map_zero,RingHom.comp_apply] at hz

@@ -31,7 +31,7 @@ theorem irreducible_of_injective_specialization {k K V G : Type*}
       (_:∀x:G,(π (Q x)).toAdd=q (π x).toAdd)
       (W : Submodule K V) (_:Module.finrank K W=1)
       (_:∀v∈W,t v∈W) (_:∀v∈W,q v∈W), False := by
-  haveI := geometric_curve_dedekind c
+  have := geometric_curve_dedekind c
   intro s inj T Q eT eQ t q π surj equivT equivQ W hdim ht hq
   have relations := inertia_on_subgroup s inj T Q _ _ eT eQ (torsion_inertia c r i hr hi (p^n))
   have hn (v : V) : t (t (t (t v)))+t (t (t v))+t (t v)+t v+v=0 := by
@@ -52,7 +52,7 @@ theorem irreducible_of_injective_specialization {k K V G : Type*}
     have d := (CharP.cast_eq_zero_iff K p 5).mp h
     have := Nat.le_of_dvd (by decide : 0<5) d
     omega
-  haveI : Nontrivial W := Module.nontrivial_of_finrank_pos (by rw [hdim]; decide)
+  have : Nontrivial W := Module.nontrivial_of_finrank_pos (by rw [hdim]; decide)
   obtain ⟨w,hw⟩ := exists_ne (0:W)
   have hw' : (w:V)≠0 := fun h => hw (Subtype.ext h)
   obtain ⟨l,hl⟩ := exists_smul_eq_of_finrank_eq_one hdim hw (⟨t w.val,ht _ w.property⟩:W)

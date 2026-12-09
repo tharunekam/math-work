@@ -13,8 +13,8 @@ theorem complete_finite_module {R M:Type*} [CommRing R] [IsNoetherianRing R]
     [AddCommGroup M] [Module R M] [Module.Finite R M] (I:Ideal R)
     [IsAdicComplete I R] : IsAdicComplete I M := by
   obtain ⟨n,g,hg⟩ := Module.Finite.exists_fin' R M
-  haveI := BealCM.complete_of_coordinate_basis I (Pi.basisFun R (Fin n))
-  haveI : IsHausdorff I M := IsHausdorff.of_le_jacobson I M (IsAdicComplete.le_jacobson_bot I)
+  have := BealCM.complete_of_coordinate_basis I (Pi.basisFun R (Fin n))
+  have : IsHausdorff I M := IsHausdorff.of_le_jacobson I M (IsAdicComplete.le_jacobson_bot I)
   apply AdicCompletion.of_bijective_iff.mp
   refine ⟨AdicCompletion.of_injective_iff.mpr inferInstance,?_⟩
   intro x

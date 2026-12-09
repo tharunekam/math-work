@@ -38,21 +38,21 @@ theorem finite_complete_branch_move (R K : Type*) [CommRing R] [IsDomain R]
           (∏ j : Fin 4, pointIdeal (Pc.map f) (f (r j)) (f (vc + r j - uc))) =
             Ideal.span {z} := by
   let L := (Q.map (algebraMap R K)).SplittingField
-  letI : Algebra R L := ((algebraMap K L).comp (algebraMap R K)).toAlgebra
-  haveI : IsScalarTower R K L := IsScalarTower.of_algebraMap_eq' rfl
+  let : Algebra R L := ((algebraMap K L).comp (algebraMap R K)).toAlgebra
+  have : IsScalarTower R K L := IsScalarTower.of_algebraMap_eq' rfl
   let C := integralClosure R L
   let inc := algebraMap R C
   let Pc := P.map inc
   let Qc := Q.map inc
   obtain ⟨dvr, fraction, complete, finite, split⟩ := finite_complete_splitting_order R K Q monic
-  haveI : IsDiscreteValuationRing C := dvr
-  haveI : IsFractionRing C L := fraction
-  haveI : Module.Finite R C := finite
-  haveI : Module.IsTorsionFree R C := IsIntegralClosure.isTorsionFree R L
-  haveI : IsLocalHom inc := inferInstance
+  have : IsDiscreteValuationRing C := dvr
+  have : IsFractionRing C L := fraction
+  have : Module.Finite R C := finite
+  have : Module.IsTorsionFree R C := IsIntegralClosure.isTorsionFree R L
+  have : IsLocalHom inc := inferInstance
   let q := IsLocalRing.residue C
   let residue_map := IsLocalRing.ResidueField.map inc
-  haveI : CharP (IsLocalRing.ResidueField C) 5 :=
+  have : CharP (IsLocalRing.ResidueField C) 5 :=
     CharP.of_ringHom_of_ne_zero residue_map 5 (by decide)
   have commute : q.comp inc = residue_map.comp (IsLocalRing.residue R) :=
     (IsLocalRing.ResidueField.map_comp_residue inc).symm

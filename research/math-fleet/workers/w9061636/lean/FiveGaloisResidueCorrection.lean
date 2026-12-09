@@ -19,9 +19,9 @@ theorem exists_correcting_automorphism
       ∀ b, Ideal.Quotient.mk (IsLocalRing.maximalIdeal B)
           (galRestrict A F E B g (σ b)) =
         Ideal.Quotient.mk (IsLocalRing.maximalIdeal B) b := by
-  haveI : Finite (B ≃ₐ[A] B) :=
+  have : Finite (B ≃ₐ[A] B) :=
     Finite.of_surjective (galRestrict A F E B) (galRestrict A F E B).surjective
-  haveI : Algebra.IsInvariant A B (B ≃ₐ[A] B) :=
+  have : Algebra.IsInvariant A B (B ≃ₐ[A] B) :=
     Algebra.isInvariant_of_isGalois' A F E B
   obtain ⟨g, _, reduction⟩ :=
     FiveLocalResidueCorrection.corrector (B ≃ₐ[A] B) P e σ τ restriction

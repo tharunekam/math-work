@@ -65,7 +65,7 @@ theorem registered_full_sextic (y k : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
       (∀j,(sextic u (constant a a)).eval (r j)=0) := by
   let a := -12*(y:ℤ_[5])
   let u := constant a (k:ℤ_[5])
-  haveI : IsDomain (BinaryRing a) := registered_integral_domain y hc
+  have : IsDomain (BinaryRing a) := registered_integral_domain y hc
   have hu : IsUnit a := by simpa [a] using BealCM.registered_parameter_unit y hc
   obtain ⟨s,hs,hsdiv⟩ := BealCM.exceptional_branch_root (k:ℤ_[5]) a hu
   obtain ⟨r,D,inj,hF,hmod,hD,hD₀⟩ := registered_matched_roots y k hc

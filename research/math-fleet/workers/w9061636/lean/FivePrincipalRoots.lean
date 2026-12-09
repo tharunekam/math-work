@@ -46,7 +46,7 @@ theorem principal_root {R : Type*} [CommRing R] (I : Ideal R) [HenselianRing R I
   intro y hy
   let d := dividedPower y x n
   have er : red d=(n:R⧸I) := divided_residue red y x hy.1 xr n
-  haveI : IsLocalHom red := isLocalHom_of_le_jacobson (HenselianRing.jac (R:=R) (I:=I))
+  have : IsLocalHom red := isLocalHom_of_le_jacobson (HenselianRing.jac (R:=R) (I:=I))
   have unit : IsUnit d := (isUnit_map_iff red d).mp (er.symm ▸ hN)
   obtain ⟨u,hu⟩ := unit
   have e : (y-x)*d=0 := by rw [show (y-x)*d=y^n-x^n from divided_difference _ _ _,hy.2,xp,sub_self]

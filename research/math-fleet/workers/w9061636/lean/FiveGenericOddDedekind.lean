@@ -30,7 +30,7 @@ theorem local_point_principal {k:Type*} [Field k] (P:k[X]) (u v:k) (rel:v^2=P.ev
     let L:=Localization.AtPrime M
     ∃G:L,IsLocalRing.maximalIdeal L=Ideal.span {G} := by
   let M:=pointIdeal P u v
-  haveI:M.IsPrime:=(point_maximal P u v rel).isPrime
+  have:M.IsPrime:=(point_maximal P u v rel).isPrime
   let L:=Localization.AtPrime M
   let q:=algebraMap (doubleCover P) L
   let a:=algebraMap k[X] (doubleCover P)
@@ -70,13 +70,13 @@ vanish simultaneously. -/
 theorem smooth_odd_dedekind {k:Type*} [Field k] [IsAlgClosed k] (P:k[X]) (hp:P.natDegree=5)
     (smooth:∀u v:k,v^2=P.eval u→P.derivative.eval u≠0 ∨ 2*v≠0) :
     IsDedekindDomain (doubleCover P) := by
-  haveI : IsDomain (doubleCover P):=odd_chart_domain P hp
-  haveI : IsNoetherianRing (doubleCover P):=IsNoetherianRing.of_finite k[X] (doubleCover P)
-  haveI : Ring.DimensionLEOne (doubleCover P):=Ring.DimensionLEOne.of_isIntegral k[X] (doubleCover P)
-  haveI : IsDedekindDomainDvr (doubleCover P):={
+  have : IsDomain (doubleCover P):=odd_chart_domain P hp
+  have : IsNoetherianRing (doubleCover P):=IsNoetherianRing.of_finite k[X] (doubleCover P)
+  have : Ring.DimensionLEOne (doubleCover P):=Ring.DimensionLEOne.of_isIntegral k[X] (doubleCover P)
+  have : IsDedekindDomainDvr (doubleCover P):={
     is_dvr_at_nonzero_prime:=by
       intro M nz prime
-      haveI:M.IsMaximal:=prime.isMaximal nz
+      have:M.IsMaximal:=prime.isMaximal nz
       obtain ⟨u,v,rel,eq⟩:=maximal_is_point P M
       have nf:=IsLocalization.AtPrime.not_isField (doubleCover P) nz (Localization.AtPrime M)
       apply ((IsDiscreteValuationRing.TFAE (Localization.AtPrime M) nf).out 4 0).mp

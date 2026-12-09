@@ -41,7 +41,7 @@ theorem artinian_local_of_trivial_idempotents {A:Type*} [CommRing A] [Nontrivial
   refine ⟨M,hM,?_⟩
   intro N hN
   by_contra ne
-  haveI:M.IsPrime:=hM.isPrime
+  have:M.IsPrime:=hM.isPrime
   obtain ⟨e,em,idem,all⟩:=IsArtinianRing.exists_not_mem_forall_mem_of_ne M
   rcases trivial e idem with z|one
   · exact em (z ▸ M.zero_mem)
@@ -55,10 +55,10 @@ theorem complete_domain_local {R:Type*} [CommRing R] [IsDomain R] (I:Ideal R)
   have hn:I≠⊤:=by
     intro top
     exact bot_ne_top (Ideal.jacobson_eq_top_iff.mp (top_le_iff.mp (top ▸ hj)))
-  haveI:Nontrivial (R⧸I):=Ideal.Quotient.nontrivial_iff.mpr hn
-  haveI:IsLocalRing (R⧸I):=artinian_local_of_trivial_idempotents (closed_idempotents_trivial I)
+  have:Nontrivial (R⧸I):=Ideal.Quotient.nontrivial_iff.mpr hn
+  have:IsLocalRing (R⧸I):=artinian_local_of_trivial_idempotents (closed_idempotents_trivial I)
   let q:=Ideal.Quotient.mk I
-  haveI:IsLocalHom q:=isLocalHom_of_le_jacobson_bot I hj
+  have:IsLocalHom q:=isLocalHom_of_le_jacobson_bot I hj
   apply IsLocalRing.of_isUnit_or_isUnit_one_sub_self
   intro x
   rcases IsLocalRing.isUnit_or_isUnit_one_sub_self (q x) with a|b

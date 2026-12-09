@@ -10,7 +10,7 @@ abbrev threeAffine {k : Type*} [Field k] (a : k) := (threeComponentCurve a).toAf
 private theorem three_shift_nonsingular {k : Type*} [Field k] [CharP k 3]
     (a b : k) (ha : a≠0) (hb : b^3+a*b=0) {x y : k}
     (h : (threeAffine a).Nonsingular x y) : (threeAffine a).Nonsingular (x+b) y := by
-  letI : (threeComponentCurve a).IsElliptic := three_component_isElliptic a ha
+  let : (threeComponentCurve a).IsElliptic := three_component_isElliptic a ha
   apply equation_iff_nonsingular.mp
   have hm := ((threeAffine a).equation_iff x y).mp h.1
   apply ((threeAffine a).equation_iff _ _).mpr

@@ -31,18 +31,18 @@ theorem registered_complete_coefficient_data (y : ℤ)
           (∀ x : A, Q (algebraMap A S x) = algebraMap A S (binaryTame a i hi x)) := by
   let a := -12 * (y : ℤ_[5])
   let A := BinaryRing a
-  haveI : IsDomain A := registered_integral_domain y hc
+  have : IsDomain A := registered_integral_domain y hc
   let F := FractionRing A
-  letI : Algebra ℤ_[5] F :=
+  let : Algebra ℤ_[5] F :=
     ((algebraMap A F).comp (algebraMap ℤ_[5] A)).toAlgebra
   let f := algebraMap A F
   let π := (f (betaB a - constant a a)) ^ 2 / (f (eta a)) ^ 3
   let S := Algebra.adjoin A ({π} : Set F)
   obtain ⟨groundAlgebra, tower, finite⟩ := registered_fraction_field_data y hc
-  letI : Algebra ℚ_[5] F := groundAlgebra
+  let : Algebra ℚ_[5] F := groundAlgebra
   obtain ⟨dvr, fraction, finiteModule, complete, residue⟩ :=
     registered_complete_maximal_order y hc
-  haveI : IsDiscreteValuationRing S := dvr
+  have : IsDiscreteValuationRing S := dvr
   obtain ⟨_, T, Q, reversal, wild, tame⟩ := registered_normalization_action y hc i hi
   exact ⟨groundAlgebra, tower, finite, dvr, fraction, finiteModule, complete, residue,
     T, Q, reversal, wild, tame⟩

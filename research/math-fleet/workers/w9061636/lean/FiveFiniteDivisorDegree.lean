@@ -18,7 +18,7 @@ private theorem factor_product_degree {k : Type*} [Field k] [CharP k 5] [IsAlgCl
   induction l using Multiset.induction_on with
   | empty => exact ⟨1,Polynomial.monic_one,by simp,by simp⟩
   | cons P l ih =>
-    haveI : P.IsMaximal := hm P (by simp)
+    have : P.IsMaximal := hm P (by simp)
     obtain ⟨u,v,hv,rfl⟩ := every_maximal_is_point c P
     obtain ⟨q,hq,hd,hn⟩ := ih fun Q hQ => hm Q (by simp [hQ])
     refine ⟨(X-C u)*q,(monic_X_sub_C u).mul hq,?_,?_⟩
@@ -42,7 +42,7 @@ theorem finite_zeros_eq_norm_degree {k : Type*} [Field k] [CharP k 5] [IsAlgClos
     letI := geometric_curve_dedekind c
     (UniqueFactorizationMonoid.normalizedFactors (Ideal.span {a})).card =
       (QuadraticAlgebra.norm a).natDegree := by
-  haveI := geometric_curve_dedekind c
+  have := geometric_curve_dedekind c
   let I : Ideal (CurveRing c) := Ideal.span {a}
   have hI : I≠⊥ := by simpa [I] using ha
   let l := UniqueFactorizationMonoid.normalizedFactors I

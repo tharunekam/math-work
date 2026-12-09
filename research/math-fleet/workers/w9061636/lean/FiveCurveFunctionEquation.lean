@@ -45,7 +45,7 @@ theorem fraction_curve_coordinates {K F : Type*} [Field K] [Field F]
       IsFractionRing.injective (doubleCover P) F (by simpa only [map_zero] using h)
     have im := congrArg QuadraticAlgebra.im zero
     simpa [ycoord] using im
-  letI : Algebra K F := c.toAlgebra
+  let : Algebra K F := c.toAlgebra
   have transcendental : Transcendental K U := fraction_abscissa_transcendental P
   refine ⟨equation, ordinate, ?_⟩
   intro r equality

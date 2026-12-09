@@ -88,28 +88,28 @@ theorem registered_geometric_support_reduction (y k : ℤ)
   refine ⟨i, hi, ?_⟩
   let a := -12 * (y : ℤ_[5])
   let A := BinaryRing a
-  haveI : IsDomain A := registered_integral_domain y hc
+  have : IsDomain A := registered_integral_domain y hc
   let F := FractionRing A
-  letI : Algebra ℤ_[5] F :=
+  let : Algebra ℤ_[5] F :=
     ((algebraMap A F).comp (algebraMap ℤ_[5] A)).toAlgebra
   let f₀ := algebraMap A F
   let π := (f₀ (betaB a - constant a a)) ^ 2 / (f₀ (eta a)) ^ 3
   let S := Algebra.adjoin A ({π} : Set F)
   obtain ⟨groundAlgebra, tower, finite, support⟩ :=
     registered_complete_support_reduction_data y hc i hi
-  letI : Algebra ℚ_[5] F := groundAlgebra
+  let : Algebra ℚ_[5] F := groundAlgebra
   refine ⟨groundAlgebra, tower, finite, ?_⟩
   intro E field algebraFE algebraKE scalarTower finiteE galoisE
-  letI : Algebra S E := ((algebraMap F E).comp (algebraMap S F)).toAlgebra
+  let : Algebra S E := ((algebraMap F E).comp (algebraMap S F)).toAlgebra
   let B := integralClosure S E
   obtain ⟨dvrB, fractionB, completeB, characteristic, injectiveA, injectiveB,
     T, Q, σT, σQ, integralT, integralQ, originalT, originalQ, inertiaT, inertiaQ,
     m, n, positiveT, positiveQ, orderT, orderQ⟩ := support E
-  haveI : IsDiscreteValuationRing B := dvrB
+  have : IsDiscreteValuationRing B := dvrB
   let κ := IsLocalRing.ResidueField B
-  haveI : CharP κ 5 := characteristic
+  have : CharP κ 5 := characteristic
   let Ω := AlgebraicClosure κ
-  haveI : CharP Ω 5 := charP_of_injective_ringHom (algebraMap κ Ω).injective 5
+  have : CharP Ω 5 := charP_of_injective_ringHom (algebraMap κ Ω).injective 5
   let red := (algebraMap κ Ω).comp (Ideal.Quotient.mk (IsLocalRing.maximalIdeal B))
   let jA := (algebraMap S B).comp (algebraMap A S)
   let jB := algebraMap B E

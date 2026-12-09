@@ -26,7 +26,7 @@ theorem registered_function_field_action (y k : ℤ)
       Φ (g (xcoord P)) = g (xcoord P) ∧
       Φ (g (ycoord P)) = g (ycoord P) ∧ Φ ^ n = 1 := by
   let P := sextic (k : E) (-12 * (y : E))
-  haveI : IsDomain (doubleCover P) := registered_original_curve_domain y k hc f injective
+  have : IsDomain (doubleCover P) := registered_original_curve_domain y k hc f injective
   let F := FractionRing (doubleCover P)
   let g := algebraMap (doubleCover P) F
   let c := curveConstants (F := F) P

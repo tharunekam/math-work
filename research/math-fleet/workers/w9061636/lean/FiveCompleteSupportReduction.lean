@@ -51,33 +51,33 @@ theorem registered_complete_support_reduction_data (y : ℤ)
               T.toRingEquiv ^ m = 1 ∧ Q.toRingEquiv ^ n = 1 := by
   let a := -12 * (y : ℤ_[5])
   let A := BinaryRing a
-  haveI : IsDomain A := registered_integral_domain y hc
+  have : IsDomain A := registered_integral_domain y hc
   let F := FractionRing A
-  letI : Algebra ℤ_[5] F :=
+  let : Algebra ℤ_[5] F :=
     ((algebraMap A F).comp (algebraMap ℤ_[5] A)).toAlgebra
   let f := algebraMap A F
   let π := (f (betaB a - constant a a)) ^ 2 / (f (eta a)) ^ 3
   let S := Algebra.adjoin A ({π} : Set F)
   obtain ⟨dvrS, fractionS, _, _, ⟨residueS⟩⟩ :=
     registered_complete_maximal_order y hc
-  haveI : IsDiscreteValuationRing S := dvrS
-  haveI : IsFractionRing S F := fractionS
+  have : IsDiscreteValuationRing S := dvrS
+  have : IsFractionRing S F := fractionS
   have injectiveAS : Function.Injective (algebraMap A S) := by
     intro x z equality
     apply IsFractionRing.injective A F
     exact congrArg (fun s : S => (s : F)) equality
   obtain ⟨groundAlgebra, tower, finite, lifts⟩ := registered_support_pair y hc i hi
-  letI : Algebra ℚ_[5] F := groundAlgebra
+  let : Algebra ℚ_[5] F := groundAlgebra
   refine ⟨groundAlgebra, tower, finite, ?_⟩
   intro E field algebraFE algebraKE scalarTower finiteE galoisE
-  letI : Algebra S E := ((algebraMap F E).comp (algebraMap S F)).toAlgebra
-  haveI : IsScalarTower S F E := IsScalarTower.of_algebraMap_eq' rfl
+  let : Algebra S E := ((algebraMap F E).comp (algebraMap S F)).toAlgebra
+  have : IsScalarTower S F E := IsScalarTower.of_algebraMap_eq' rfl
   let B := integralClosure S E
   obtain ⟨dvrB, fractionB, completeB, T, Q, σT, σQ, integralT, integralQ,
     originalT, originalQ, inertiaT, inertiaQ, m, n, positiveT, positiveQ, orderT, orderQ⟩ :=
     lifts E
-  haveI : IsDiscreteValuationRing B := dvrB
-  haveI : IsFractionRing B E := fractionB
+  have : IsDiscreteValuationRing B := dvrB
+  have : IsFractionRing B E := fractionB
   have injectiveSB : Function.Injective (algebraMap S B) := by
     intro x z equality
     apply IsFractionRing.injective S F
@@ -85,9 +85,9 @@ theorem registered_complete_support_reduction_data (y : ℤ)
     simpa only [← IsScalarTower.algebraMap_apply S F E,
       IsScalarTower.algebraMap_apply S B E] using
       congrArg (algebraMap B E) equality
-  haveI : FaithfulSMul S B :=
+  have : FaithfulSMul S B :=
     (faithfulSMul_iff_algebraMap_injective S B).mpr injectiveSB
-  haveI : IsLocalHom (algebraMap S B) := inferInstance
+  have : IsLocalHom (algebraMap S B) := inferInstance
   have characteristic : CharP (IsLocalRing.ResidueField B) 5 :=
     extension_residue_characteristic (algebraMap S B) residueS
   exact ⟨dvrB, fractionB, completeB, characteristic,

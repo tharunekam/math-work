@@ -54,7 +54,7 @@ theorem conjugate_point {k : Type*} [Field k] (c u v : k) :
 theorem vertical_fibre {k : Type*} [Field k] [CharP k 5] (c u v : k) (he : v^2=u^5-u+c) :
     pointIdeal c u v * Ideal.map (verticalConjugate c) (pointIdeal c u v)=
       Ideal.span {fibreX c-constantMap c u} := by
-  haveI : CharP (CurveRing c) 5 := charP_of_injective_ringHom (constantMap c).injective 5
+  have : CharP (CurveRing c) 5 := charP_of_injective_ringHom (constantMap c).injective 5
   rw [conjugate_point]
   simp only [pointIdeal,map_neg,sub_neg_eq_add]
   apply vertical_pair

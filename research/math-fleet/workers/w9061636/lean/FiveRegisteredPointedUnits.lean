@@ -25,7 +25,7 @@ theorem registered_pointed_units (y : ℤ) (hc : y ^ 4 % 25 = 11 ∨ y ^ 4 % 25 
       (D 1 * bi) * oddRoots lambda A V 1 = (oddScale A V : R) := by
   let a := -12 * (y : ℤ_[5])
   let R := BinaryRing a
-  haveI : IsDomain R := registered_integral_domain y hc
+  have : IsDomain R := registered_integral_domain y hc
   have unit : IsUnit a := by
     simpa [a] using BealCM.registered_parameter_unit y hc
   obtain ⟨bi, inverse⟩ := inverse_beta a unit

@@ -24,7 +24,7 @@ theorem infinity_on_regular_principal {k : Type*} [Field k] [CharP k 5] [IsAlgCl
     (hy : ν(algebraMap _ _ (fibreY c))=((-5:ℤ):WithTop ℤ)) (a : CurveRing c) (ha : a≠0) :
     letI := geometric_curve_dedekind c
     ν(algebraMap _ _ a)=((-(finiteDivisorDegree (toPrincipalIdeal _ _ (regularUnit a ha))).toAdd:ℤ):WithTop ℤ) := by
-  haveI := geometric_curve_dedekind c
+  have := geometric_curve_dedekind c
   rw [principal_regular_eq a ha]
   change _=((-((integralDivisorDegree ⟨Ideal.span {a},_⟩).toAdd):ℤ):WithTop ℤ)
   rw [integral_degree_is_factor_count]
@@ -42,7 +42,7 @@ theorem infinity_on_every_principal {k : Type*} [Field k] [CharP k 5] [IsAlgClos
     letI := geometric_curve_dedekind c
     ν(z:FractionRing (CurveRing c)) =
       ((-(finiteDivisorDegree (toPrincipalIdeal _ _ z)).toAdd:ℤ):WithTop ℤ) := by
-  haveI := geometric_curve_dedekind c
+  have := geometric_curve_dedekind c
   let R := CurveRing c
   let K := FractionRing R
   obtain ⟨a,b,hb,hab⟩ := IsFractionRing.div_surjective R (z:K)

@@ -71,10 +71,10 @@ def hyperellipticNorm {k : Type*} [Field k] (c : k) :
 theorem hyperelliptic_norm_principal {k : Type*} [Field k] [CharP k 5]
     [IsAlgClosed k] (c : k) (I : Ideal (CurveRing c)) (nonzero : I ≠ ⊥) :
     ∃ z : CurveRing c, hyperellipticNorm c I = Ideal.span {z} := by
-  haveI := geometric_curve_dedekind c
+  have := geometric_curve_dedekind c
   have prime_pair (P : Ideal (CurveRing c)) (maximal : P.IsMaximal) :
       ∃ z : CurveRing c, hyperellipticNorm c P = Ideal.span {z} := by
-    haveI := maximal
+    have := maximal
     obtain ⟨u, v, equation, rfl⟩ := every_maximal_is_point c P
     refine ⟨fibreX c - constantMap c u, ?_⟩
     change pointIdeal c u v *
@@ -102,7 +102,7 @@ theorem hyperelliptic_norm_principal {k : Type*} [Field k] [CharP k 5]
 theorem hyperelliptic_class_inverse {k : Type*} [Field k] [CharP k 5]
     [IsAlgClosed k] (c : k) (D : ClassGroup (CurveRing c)) :
     classEnd (hyperellipticCurve c).toRingHom (hyperellipticCurve c).injective D = D⁻¹ := by
-  haveI := geometric_curve_dedekind c
+  have := geometric_curve_dedekind c
   obtain ⟨I, rfl⟩ := ClassGroup.mk0_surjective D
   apply eq_inv_iff_mul_eq_one.mpr
   rw [classEnd_integral, ← map_mul]
@@ -124,7 +124,7 @@ theorem tame_square_class_inverse {k : Type*} [Field k] [CharP k 5] [IsAlgClosed
       (tameReflect_injective c r i reflection square)
       (classEnd (tameReflect c r i reflection square)
         (tameReflect_injective c r i reflection square) D) = D⁻¹ := by
-  haveI := geometric_curve_dedekind c
+  have := geometric_curve_dedekind c
   let action := tameReflect c r i reflection square
   have relation : action.comp action = (hyperellipticCurve c).toRingHom := by
     apply RingHom.ext

@@ -21,7 +21,7 @@ theorem horizontal_fractional_units {R:Type*} [CommRing R] [IsDomain R]
     let Bf:=FractionalIdeal (nonZeroDivisors B) (FractionRing B)
     IsUnit (I:Bf) ∧ IsUnit (J:Bf) := by
   let B:=QuadraticAlgebra R[X] P 0
-  haveI : IsDomain B:=odd_chart_domain P deg
+  have : IsDomain B:=odd_chart_domain P deg
   let f:=algebraMap R[X] B
   let t:=f (X-C u)
   let y:B:=QuadraticAlgebra.omega

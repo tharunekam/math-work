@@ -74,7 +74,7 @@ theorem projective_principal_degree_zero {k K : Type*} [Field k] [Field K] [Char
     (a : CurveRing c) (ha : a≠0) :
     letI := geometric_curve_dedekind c
     ν(f a) = ((-((UniqueFactorizationMonoid.normalizedFactors (Ideal.span {a})).card : ℤ)):WithTop ℤ) := by
-  haveI := geometric_curve_dedekind c
+  have := geometric_curve_dedekind c
   let g := f.comp (algebraMap k[X] (CurveRing c))
   have hn : QuadraticAlgebra.norm a≠0 := fun h => ha (norm_zero_point c a h)
   have z := polynomial_pole ν g hc hx (QuadraticAlgebra.norm a) hn

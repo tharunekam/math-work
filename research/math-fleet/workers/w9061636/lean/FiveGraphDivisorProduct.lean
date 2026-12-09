@@ -39,8 +39,8 @@ theorem graph_principal_product {k ι:Type*} [Field k] [Fintype ι]
   have prod:(∏j:ι,I j)=⨅j:ι,I j:=by
     simpa using Ideal.prod_eq_iInf_of_pairwise_isCoprime
       (s:=Finset.univ) (J:=I) (fun i _ j _ neq=>by
-        haveI: (I i).IsMaximal:=prime i
-        haveI: (I j).IsMaximal:=prime j
+        have: (I i).IsMaximal:=prime i
+        have: (I j).IsMaximal:=prime j
         exact Ideal.isCoprime_of_isMaximal (distinct neq))
   change (∏j:ι,I j)=Ideal.span {z}
   rw [prod]

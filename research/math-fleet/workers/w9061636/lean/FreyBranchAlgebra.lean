@@ -39,7 +39,7 @@ theorem clustered_root_in_quintic_algebra {R : Type*} [CommRing R] [Nontrivial R
   have hm : P.Monic := monic_X_pow_sub_C a (by decide : 5≠0)
   let PB := AdjoinRoot.powerBasis' hm
   have hs : IsAdicComplete I A := complete_of_coordinate_basis I PB.basis
-  haveI : IsAdicComplete (Ideal.span ({5} : Set A)) A := by
+  have : IsAdicComplete (Ideal.span ({5} : Set A)) A := by
     have ht := (IsAdicComplete.map_algebraMap_iff (I := I) (S := A) (M := A)).2 hs
     simpa [I,Ideal.map_span,Set.image_singleton] using ht
   have hb : (AdjoinRoot.root P)^5=algebraMap R A a := by
@@ -74,7 +74,7 @@ theorem registered_frey_root_in_quintic_algebra (k y : ℤ)
         (algebraMap ℤ_[5] A (-12*(y : ℤ_[5])))*r+125*(algebraMap ℤ_[5] A (k : ℤ_[5]))^2=0 ∧
       (25:A) ∣ r^5-algebraMap ℤ_[5] A (-12*(y : ℤ_[5])) ∧
       ∀ t : ℤ_[5], algebraMap ℤ_[5] A t ≠ r := by
-  haveI : IsAdicComplete (Ideal.span ({5} : Set ℤ_[5])) ℤ_[5] := by
+  have : IsAdicComplete (Ideal.span ({5} : Set ℤ_[5])) ℤ_[5] := by
     rw [← PadicInt.maximalIdeal_eq_span_p (p := 5)]
     infer_instance
   apply clustered_root_in_quintic_algebra (k : ℤ_[5]) (-12*(y : ℤ_[5]))

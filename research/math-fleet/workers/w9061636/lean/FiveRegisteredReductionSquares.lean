@@ -74,15 +74,15 @@ theorem registered_common_open_reduction_squares (y k : ℤ)
             (conjugatedTameOpen κ (-red (jA (constant a i))) square).toRingHom.comp q := by
   let a := -12 * (y : ℤ_[5])
   let R := BinaryRing a
-  haveI : IsDomain R := registered_integral_domain y hc
+  have : IsDomain R := registered_integral_domain y hc
   let lambda := zetaB a - 1
   let P := sextic (k : E) (-12 * (y : E))
-  haveI : IsDomain (doubleCover P) :=
+  have : IsDomain (doubleCover P) :=
     registered_original_curve_domain y k hc (jB.comp jA) (injectiveB.comp injectiveA)
   let F := FractionRing (doubleCover P)
   let g := algebraMap (doubleCover P) F
   let c := curveConstants (F := F) P
-  letI : Algebra E F := c.toAlgebra
+  let : Algebra E F := c.toAlgebra
   let f := c.comp jB
   let h := f.comp jA
   let U := g (xcoord P)

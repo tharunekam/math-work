@@ -41,7 +41,7 @@ theorem registered_galois_roots (y k : ℤ) (hc : y^4%25=11 ∨ y^4%25=21)
   let u := constant a (k:ℤ_[5])
   let T := wildAutomorphism a
   let Q := tameAutomorphism a i hi
-  haveI : IsDomain (BinaryRing a) := registered_integral_domain y hc
+  have : IsDomain (BinaryRing a) := registered_integral_domain y hc
   obtain ⟨s,r,D,hfac,_,_,hb,hD,hD₀,hmod,hF⟩ := registered_full_sextic y k hc
   have eq0 : (5:BinaryRing a)∣r 0-b := by simpa [b] using hmod 0
   have tc (t:ℤ_[5]) : T (constant a t)=constant a t := binaryWild_constant _ _

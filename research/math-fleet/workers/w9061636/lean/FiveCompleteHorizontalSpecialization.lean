@@ -30,12 +30,12 @@ theorem generic_torsion_root_of_closed_principality {R K : Type*}
     ∃ G : doubleCover P, I ^ (m + 1) = Ideal.span {G ^ (m + 1)} := by
   let J := Ideal.span ({π} : Set R)
   let q := Ideal.Quotient.mk J
-  haveI : J.IsMaximal := by
+  have : J.IsMaximal := by
     dsimp [J]
     rw [← (IsDiscreteValuationRing.irreducible_iff_uniformizer π).mp irreducible]
     infer_instance
-  letI : Field (R ⧸ J) := Ideal.Quotient.field J
-  haveI : IsLocalHom q := IsLocalHom.of_surjective q Ideal.Quotient.mk_surjective
+  let : Field (R ⧸ J) := Ideal.Quotient.field J
+  have : IsLocalHom q := IsLocalHom.of_surjective q Ideal.Quotient.mk_surjective
   obtain ⟨g, _, relation⟩ := horizontal_integral_power_generator π irreducible P H
     monic degree horizontal I (I.map (starRingEnd (doubleCover P)))
     pair (m + 1) z nonzero generic

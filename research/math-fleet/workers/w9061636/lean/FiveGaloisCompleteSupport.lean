@@ -24,14 +24,14 @@ theorem finite_galois_complete_support_order (R K L : Type*)
         IsFractionRing C E ∧ IsAdicComplete (IsLocalRing.maximalIdeal C) C ∧
           Module.Finite R C := by
   let Ω := AlgebraicClosure L
-  letI : Algebra K Ω := ((algebraMap L Ω).comp (algebraMap K L)).toAlgebra
-  haveI : IsScalarTower K L Ω := IsScalarTower.of_algebraMap_eq' rfl
+  let : Algebra K Ω := ((algebraMap L Ω).comp (algebraMap K L)).toAlgebra
+  have : IsScalarTower K L Ω := IsScalarTower.of_algebraMap_eq' rfl
   let E := IntermediateField.normalClosure K L Ω
   obtain ⟨finite, galois⟩ := finite_galois_support (K := K) (L := L)
-  haveI : FiniteDimensional K E := finite
-  haveI : IsGalois K E := galois
-  letI : Algebra R E := ((algebraMap K E).comp (algebraMap R K)).toAlgebra
-  haveI : IsScalarTower R K E := IsScalarTower.of_algebraMap_eq' rfl
+  have : FiniteDimensional K E := finite
+  have : IsGalois K E := galois
+  let : Algebra R E := ((algebraMap K E).comp (algebraMap R K)).toAlgebra
+  have : IsScalarTower R K E := IsScalarTower.of_algebraMap_eq' rfl
   exact ⟨finite, galois, finite_extension_complete_order R K E⟩
 
 #print axioms finite_galois_complete_support_order

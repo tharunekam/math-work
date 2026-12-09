@@ -34,20 +34,20 @@ theorem normalized_support_inertia_lift (R A K F E : Type*)
         (∀ b : B, Ideal.Quotient.mk (IsLocalRing.maximalIdeal B) (ρB b) =
           Ideal.Quotient.mk (IsLocalRing.maximalIdeal B) b) ∧
         ∃ d : ℕ, 0 < d ∧ ρ ^ d = 1 := by
-  letI : Algebra R S := ((algebraMap A S).comp (algebraMap R A)).toAlgebra
-  haveI : IsScalarTower R A S := IsScalarTower.of_algebraMap_eq' rfl
-  haveI : IsScalarTower R S F := IsScalarTower.of_algebraMap_eq fun r => by
+  let : Algebra R S := ((algebraMap A S).comp (algebraMap R A)).toAlgebra
+  have : IsScalarTower R A S := IsScalarTower.of_algebraMap_eq' rfl
+  have : IsScalarTower R S F := IsScalarTower.of_algebraMap_eq fun r => by
     change algebraMap R F r =
       algebraMap S F (algebraMap A S (algebraMap R A r))
     rw [← IsScalarTower.algebraMap_apply A S F, ← IsScalarTower.algebraMap_apply R A F]
-  haveI : Module.Finite R S := Module.Finite.trans A S
-  letI : Algebra R E := ((algebraMap F E).comp (algebraMap R F)).toAlgebra
-  haveI : IsScalarTower R K E := IsScalarTower.of_algebraMap_eq fun r => by
+  have : Module.Finite R S := Module.Finite.trans A S
+  let : Algebra R E := ((algebraMap F E).comp (algebraMap R F)).toAlgebra
+  have : IsScalarTower R K E := IsScalarTower.of_algebraMap_eq fun r => by
     change algebraMap F E (algebraMap R F r) = algebraMap K E (algebraMap R K r)
     rw [IsScalarTower.algebraMap_apply R K F, ← IsScalarTower.algebraMap_apply K F E]
-  letI : Algebra S E := ((algebraMap F E).comp (algebraMap S F)).toAlgebra
-  haveI : IsScalarTower S F E := IsScalarTower.of_algebraMap_eq' rfl
-  haveI : IsScalarTower R S E := IsScalarTower.of_algebraMap_eq fun r => by
+  let : Algebra S E := ((algebraMap F E).comp (algebraMap S F)).toAlgebra
+  have : IsScalarTower S F E := IsScalarTower.of_algebraMap_eq' rfl
+  have : IsScalarTower R S E := IsScalarTower.of_algebraMap_eq fun r => by
     change algebraMap F E (algebraMap R F r) =
       algebraMap F E (algebraMap S F (algebraMap R S r))
     exact congrArg (algebraMap F E) (IsScalarTower.algebraMap_apply R S F r)

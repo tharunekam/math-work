@@ -58,7 +58,7 @@ theorem fraction_abscissa_transcendental {R F : Type*}
     letI : Algebra R F := (curveConstants (F := F) P).toAlgebra
     Transcendental R (algebraMap (doubleCover P) F (xcoord P)) := by
   let g := algebraMap (doubleCover P) F
-  letI : Algebra R F := (curveConstants (F := F) P).toAlgebra
+  let : Algebra R F := (curveConstants (F := F) P).toAlgebra
   have equality :
       (aeval (g (xcoord P)) : R[X] →ₐ[R] F).toRingHom =
         g.comp (algebraMap R[X] (doubleCover P)) := by

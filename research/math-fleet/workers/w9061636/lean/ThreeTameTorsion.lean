@@ -10,7 +10,7 @@ namespace BealCM
 private theorem three_affine_changes_nonsingular {k : Type*} [Field k] [CharP k 3]
     (u a b : k) (hu : u^4=1) (ha : a≠0) (hb : b^3+a*b=0) {x y : k}
     (h : (threeAffine a).Nonsingular x y) : (threeAffine a).Nonsingular (u^2*x+b) (u^3*y) := by
-  letI : (threeComponentCurve a).IsElliptic := three_component_isElliptic a ha
+  let : (threeComponentCurve a).IsElliptic := three_component_isElliptic a ha
   apply equation_iff_nonsingular.mp
   apply ((threeAffine a).equation_iff _ _).mpr
   have hp := ((threeAffine a).equation_iff x y).mp h.1

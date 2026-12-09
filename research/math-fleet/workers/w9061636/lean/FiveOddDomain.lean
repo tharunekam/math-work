@@ -18,7 +18,7 @@ theorem odd_chart_domain {R:Type*} [CommRing R] [IsDomain R] (P:R[X]) (deg:P.nat
     · have d:=congrArg Polynomial.natDegree H
       rw [natDegree_mul hP (pow_ne_zero _ hi),natDegree_pow,natDegree_pow,deg] at d
       omega
-  haveI : NoZeroDivisors B := {
+  have : NoZeroDivisors B := {
     eq_zero_or_eq_zero_of_mul_eq_zero := by
       intro a b h
       have e:=congrArg QuadraticAlgebra.norm h

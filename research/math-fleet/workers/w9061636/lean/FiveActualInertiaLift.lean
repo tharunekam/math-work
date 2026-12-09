@@ -34,11 +34,11 @@ theorem corrected_integral_inertia_lift (R K S F E B : Type*)
       (∀ b : B, Ideal.Quotient.mk (IsLocalRing.maximalIdeal B) (ρB b) =
         Ideal.Quotient.mk (IsLocalRing.maximalIdeal B) b) ∧
       ∃ d : ℕ, 0 < d ∧ ρ ^ d = 1 := by
-  haveI : Algebra.IsIntegral S B := IsIntegralClosure.isIntegral_algebra S E
-  haveI : Algebra.IsIntegral R B := Algebra.IsIntegral.trans S
-  haveI : IsIntegralClosure B R E := IsIntegralClosure.of_isIntegrallyClosed B R E
-  haveI : FiniteDimensional F E := Module.Finite.of_restrictScalars_finite K F E
-  haveI : IsGalois F E := IsGalois.tower_top_of_isGalois K F E
+  have : Algebra.IsIntegral S B := IsIntegralClosure.isIntegral_algebra S E
+  have : Algebra.IsIntegral R B := Algebra.IsIntegral.trans S
+  have : IsIntegralClosure B R E := IsIntegralClosure.of_isIntegrallyClosed B R E
+  have : FiniteDimensional F E := Module.Finite.of_restrictScalars_finite K F E
+  have : IsGalois F E := IsGalois.tower_top_of_isGalois K F E
   obtain ⟨σF, on_coefficients⟩ :=
     coefficient_fraction_automorphism (R := R) (K := K) (F := F) τ fixed
   let σE : E ≃ₐ[K] E := σF.liftNormal E
@@ -65,7 +65,7 @@ theorem corrected_integral_inertia_lift (R K S F E B : Type*)
   obtain ⟨ρ, ρB, on_integral, on_order, on_residue⟩ :=
     FiveGaloisResidueCorrection.exists_corrected_galois_lift S F E B P K
       residue σB τ restriction σE integral_lift
-  letI : Fintype (E ≃ₐ[K] E) := Fintype.ofFinite _
+  let : Fintype (E ≃ₐ[K] E) := Fintype.ofFinite _
   exact ⟨ρ, ρB, on_integral, on_order, on_residue, Fintype.card (E ≃ₐ[K] E),
     Fintype.card_pos, pow_card_eq_one ρ⟩
 

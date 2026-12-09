@@ -23,7 +23,7 @@ theorem standard_open_tame_square (i : k) (square : i ^ 2 = -1)
     (D : ClassGroup (closedOpen k)) :
     classEquiv (standardTameOpen k i square)
       (classEquiv (standardTameOpen k i square) D) = D⁻¹ := by
-  haveI := geometric_curve_dedekind (0 : k)
+  have := geometric_curve_dedekind (0 : k)
   obtain ⟨C, rfl⟩ := closed_class_extension_surjective k D
   let affineAction := tameReflect (0 : k) 0 i (by ring) square
   have affineInjective : Function.Injective affineAction :=

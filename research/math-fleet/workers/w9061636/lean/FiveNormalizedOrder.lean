@@ -49,7 +49,7 @@ theorem integral_jacobson_power {R S : Type*} [CommRing R] [CommRing S] [Algebra
   apply Ideal.mul_mem_right
   apply Ideal.mem_sInf.mpr
   rintro M ⟨_,hm⟩
-  haveI : M.IsMaximal := hm
+  have : M.IsMaximal := hm
   have hmR := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R:=R) M
   exact (Ideal.mem_sInf.mp hp) ⟨bot_le,hmR⟩
 
@@ -65,7 +65,7 @@ theorem dvr_of_scalar_residue {S k : Type*} [CommRing S] [IsDomain S]
     intro H
     have E := top_le_iff.mp (H ▸ leJ)
     exact bot_ne_top (Ideal.jacobson_eq_top_iff.mp E)
-  haveI : Nontrivial (S ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr hproper
+  have : Nontrivial (S ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr hproper
   have hI : I.IsMaximal := by
     apply Ideal.Quotient.maximal_of_isField
     refine ⟨⟨0,1,zero_ne_one⟩,mul_comm,?_⟩
@@ -74,7 +74,7 @@ theorem dvr_of_scalar_residue {S k : Type*} [CommRing S] [IsDomain S]
     have ha : a≠0 := fun e=>hx (e ▸ map_zero f)
     refine ⟨f a⁻¹,?_⟩
     rw [←map_mul,mul_inv_cancel₀ ha,map_one]
-  haveI : IsLocalRing S := IsLocalRing.of_unique_max_ideal ⟨I,hI,by
+  have : IsLocalRing S := IsLocalRing.of_unique_max_ideal ⟨I,hI,by
     intro M hm
     have hπ := (Ideal.mem_sInf.mp hj) ⟨bot_le,hm⟩
     exact (hI.eq_of_le hm.ne_top ((Ideal.span_singleton_le_iff_mem _).mpr hπ)).symm⟩

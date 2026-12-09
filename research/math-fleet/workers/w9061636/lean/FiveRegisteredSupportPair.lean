@@ -42,24 +42,24 @@ theorem registered_support_pair (y : ℤ)
             ∃ m n : ℕ, 0 < m ∧ 0 < n ∧ T ^ m = 1 ∧ Q ^ n = 1 := by
   let a := -12 * (y : ℤ_[5])
   let A := BinaryRing a
-  haveI : IsDomain A := registered_integral_domain y hc
+  have : IsDomain A := registered_integral_domain y hc
   let F := FractionRing A
-  letI : Algebra ℤ_[5] F :=
+  let : Algebra ℤ_[5] F :=
     ((algebraMap A F).comp (algebraMap ℤ_[5] A)).toAlgebra
-  haveI : IsScalarTower ℤ_[5] A F := IsScalarTower.of_algebraMap_eq' rfl
-  haveI : Module.Finite ℤ_[5] A := binary_finite a
+  have : IsScalarTower ℤ_[5] A F := IsScalarTower.of_algebraMap_eq' rfl
+  have : Module.Finite ℤ_[5] A := binary_finite a
   let f := algebraMap A F
   let π := (f (betaB a - constant a a)) ^ 2 / (f (eta a)) ^ 3
   let S := Algebra.adjoin A ({π} : Set F)
   obtain ⟨groundAlgebra, tower, finite, dvr, fraction, finiteModule, complete,
     ⟨residue⟩, T₀, Q₀, _, wild, tame⟩ := registered_complete_coefficient_data y hc i hi
-  letI : Algebra ℚ_[5] F := groundAlgebra
-  haveI : IsScalarTower ℤ_[5] ℚ_[5] F := tower
-  haveI : FiniteDimensional ℚ_[5] F := finite
-  haveI : IsDiscreteValuationRing S := dvr
-  haveI : IsFractionRing S F := fraction
-  haveI : Module.Finite A S := finiteModule
-  haveI : IsAdicComplete (IsLocalRing.maximalIdeal S) S := complete
+  let : Algebra ℚ_[5] F := groundAlgebra
+  have : IsScalarTower ℤ_[5] ℚ_[5] F := tower
+  have : FiniteDimensional ℚ_[5] F := finite
+  have : IsDiscreteValuationRing S := dvr
+  have : IsFractionRing S F := fraction
+  have : Module.Finite A S := finiteModule
+  have : IsAdicComplete (IsLocalRing.maximalIdeal S) S := complete
   have wild_base (r : ℤ_[5]) :
       wildAutomorphism a (algebraMap ℤ_[5] A r) = algebraMap ℤ_[5] A r := by
     simpa only [binary_algebraMap] using binaryWild_constant a r
@@ -68,13 +68,13 @@ theorem registered_support_pair (y : ℤ)
     simpa only [binary_algebraMap] using binaryTame_constant a i hi r
   refine ⟨groundAlgebra, tower, finite, ?_⟩
   intro E field algebraFE algebraKE scalarTower finiteE galoisE
-  letI : Algebra S E := ((algebraMap F E).comp (algebraMap S F)).toAlgebra
+  let : Algebra S E := ((algebraMap F E).comp (algebraMap S F)).toAlgebra
   let B := integralClosure S E
   obtain ⟨dvrB, fractionB, completeB, T, TB, integralT, originalT, residueT,
     m, positiveT, orderT⟩ :=
       InertiaSupport.normalized_support_inertia_lift ℤ_[5] A ℚ_[5] F E S
         residue (wildAutomorphism a) T₀ wild_base wild
-  haveI : IsDiscreteValuationRing B := dvrB
+  have : IsDiscreteValuationRing B := dvrB
   obtain ⟨_, _, _, Q, QB, integralQ, originalQ, residueQ,
     n, positiveQ, orderQ⟩ :=
       InertiaSupport.normalized_support_inertia_lift ℤ_[5] A ℚ_[5] F E S

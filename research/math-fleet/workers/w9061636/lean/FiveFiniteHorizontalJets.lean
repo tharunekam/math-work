@@ -46,7 +46,7 @@ theorem horizontal_quotient_finite {R : Type*} [CommRing R] (F P : R[X]) (hm : P
     rw [←map_mul,←map_add]
     apply congrArg (Ideal.Quotient.mk J)
     ext <;> simp [y,QuadraticAlgebra.algebraMap_eq,QuadraticAlgebra.re_mul,QuadraticAlgebra.im_mul]
-  haveI : Module.Finite R U := hm.finite_adjoinRoot
+  have : Module.Finite R U := hm.finite_adjoinRoot
   exact Module.Finite.of_surjective L sur
 
 /-- The n-th power of a point ideal contains the n-th power of its
@@ -79,7 +79,7 @@ theorem horizontal_membership_from_all_thickenings {R : Type*} [CommRing R] [IsN
     (v:IntegralTower.doubleCover F)
     (zero_at_each_level : ∀n,Ideal.Quotient.mk J v∈I^n • (⊤:Submodule R (IntegralTower.doubleCover F⧸J))) :
     v∈J := by
-  haveI := horizontal_quotient_finite F P hm J hor
+  have := horizontal_quotient_finite F P hm J hor
   exact Ideal.Quotient.eq_zero_iff_mem.mp (finite_conditions_closed I hj _ zero_at_each_level)
 
 #print axioms multisection_jet_finite

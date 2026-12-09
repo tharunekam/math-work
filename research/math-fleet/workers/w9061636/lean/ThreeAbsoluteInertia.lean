@@ -54,7 +54,7 @@ theorem dicyclic_no_invariant_line {K V : Type*} [Field K] [AddCommGroup V] [Mod
     (hN : ∀ x, T (T x)+T x+x=0) (hS : ∀ x, Q (Q x)= -x)
     (hC : ∀ x, Q (T x)=T (T (Q x))) (W : Submodule K V) (hd : Module.finrank K W=1)
     (ht : ∀ x∈W, T x∈W) (hq : ∀ x∈W, Q x∈W) : False := by
-  haveI : Nontrivial W := Module.nontrivial_of_finrank_pos (by rw [hd]; decide)
+  have : Nontrivial W := Module.nontrivial_of_finrank_pos (by rw [hd]; decide)
   obtain ⟨w,hw⟩ := exists_ne (0:W)
   have hn : (w:V)≠0 := fun h => hw (Subtype.ext h)
   obtain ⟨l,hl⟩ := exists_smul_eq_of_finrank_eq_one hd hw (⟨T w.val,ht _ w.property⟩ : W)
@@ -105,7 +105,7 @@ theorem dicyclic_absolute_inertia {K L : Type*} [Field K] [Field L]
   by_cases hb : W=⊥
   · exact Or.inl hb
   · right; by_contra htop
-    haveI : Nontrivial W := Submodule.nontrivial_iff_ne_bot.mpr hb
+    have : Nontrivial W := Submodule.nontrivial_iff_ne_bot.mpr hb
     have hpos : 0<Module.finrank L W := Module.finrank_pos
     have hlt := Submodule.finrank_lt htop
     have hdim : Module.finrank L (Fin 2 → L)=2 := by simp

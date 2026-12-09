@@ -9,7 +9,7 @@ field of the local coefficient order. -/
 theorem ideal_eq_maximal_of_prime_residue {R : Type*} [CommRing R] [IsLocalRing R]
     (I : Ideal R) (e : ZMod 5 ≃+* (R ⧸ I)) :
     I = IsLocalRing.maximalIdeal R := by
-  haveI : Fact (Nat.Prime 5) := ⟨by decide⟩
+  have : Fact (Nat.Prime 5) := ⟨by decide⟩
   have field : IsField (R ⧸ I) := by
     refine ⟨⟨e 0, e 1, e.injective.ne zero_ne_one⟩, mul_comm, ?_⟩
     intro y hy
@@ -78,7 +78,7 @@ theorem registered_complete_inertial_order (y:ℤ) (hc:y^4%25=11 ∨ y^4%25=21) 
       (∀σ:S≃+*S,∀x:S,Ideal.Quotient.mk I (σ x)=Ideal.Quotient.mk I x) := by
   let a := -12*(y:ℤ_[5])
   let A := BinaryRing a
-  haveI : IsDomain A := registered_integral_domain y hc
+  have : IsDomain A := registered_integral_domain y hc
   let F := FractionRing A
   let f := algebraMap A F
   let π := (f (betaB a-constant a a))^2/(f (eta a))^3
@@ -86,17 +86,17 @@ theorem registered_complete_inertial_order (y:ℤ) (hc:y^4%25=11 ∨ y^4%25=21) 
   let s:S := ⟨π,Algebra.subset_adjoin rfl⟩
   let I := Ideal.span ({s}:Set S)
   obtain ⟨hD,_,hfin,ha,⟨equiv⟩⟩ := registered_normalization_data y hc
-  haveI : IsDiscreteValuationRing S := hD
-  haveI : Module.Finite A S := hfin
-  haveI : IsNoetherianRing A := binary_noetherian a
-  haveI := binary_complete a
+  have : IsDiscreteValuationRing S := hD
+  have : Module.Finite A S := hfin
+  have : IsNoetherianRing A := binary_noetherian a
+  have := binary_complete a
   let P := Ideal.span ({5}:Set A)
   have c : IsAdicComplete P S := Normalization.complete_finite_module P
   have c' := (IsAdicComplete.map_algebraMap_iff (I:=P) (S:=S) (M:=S)).2 c
   have eq : I^40=Ideal.span ({5}:Set S) := by
     rw [Ideal.span_singleton_pow]
     exact Ideal.span_singleton_eq_span_singleton.mpr ha.symm
-  haveI : IsAdicComplete (I^40) S := by
+  have : IsAdicComplete (I^40) S := by
     rw [eq]
     simpa [P,Ideal.map_span,Set.image_singleton] using c'
   exact ⟨Normalization.complete_of_power I 40 (by decide),⟨equiv⟩,

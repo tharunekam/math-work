@@ -37,8 +37,8 @@ theorem finite_complete_splitting_order (R K : Type*) [CommRing R] [IsDomain R]
       IsFractionRing C L ∧ IsAdicComplete (IsLocalRing.maximalIdeal C) C ∧
       Module.Finite R C ∧ (P.map (algebraMap R C)).Splits := by
   let L := (P.map (algebraMap R K)).SplittingField
-  letI : Algebra R L := ((algebraMap K L).comp (algebraMap R K)).toAlgebra
-  haveI : IsScalarTower R K L := IsScalarTower.of_algebraMap_eq' rfl
+  let : Algebra R L := ((algebraMap K L).comp (algebraMap R K)).toAlgebra
+  have : IsScalarTower R K L := IsScalarTower.of_algebraMap_eq' rfl
   let C := integralClosure R L
   obtain ⟨dvr, fraction, complete, finite⟩ := finite_extension_complete_order R K L
   refine ⟨dvr, fraction, complete, finite, ?_⟩

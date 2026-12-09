@@ -28,8 +28,8 @@ theorem registered_matching_branch_field (k y : ℤ) (hc : y^4 % 25 = 11 ∨ y^4
     simpa [PK,P,i,a,R,K] using registered_quintic_five_adic y hc
   have hP : Irreducible P := (hPm.isPrimitive.irreducible_iff_irreducible_map_fraction_map
       (K := K)).mpr hPir
-  haveI : IsDomain A := AdjoinRoot.isDomain_of_prime hP.prime
-  haveI : Fact (Irreducible PK) := ⟨hPir⟩
+  have : IsDomain A := AdjoinRoot.isDomain_of_prime hP.prime
+  have : Fact (Irreducible PK) := ⟨hPir⟩
   let φ : A →ₐ[R] L := AdjoinRoot.mapAlgHom (Algebra.ofId R K) P PK (dvd_refl _)
   obtain ⟨r,_,hF,_,hbase⟩ := registered_frey_root_in_quintic_algebra k y hc
   obtain ⟨r₀,Q,_,hQm,hQdeg,hfac,_,hQir⟩ := registered_frey_five_adic_factor k y hc
@@ -51,7 +51,7 @@ theorem registered_matching_branch_field (k y : ℤ) (hc : y^4 % 25 = 11 ∨ y^4
     change (P.map i).natDegree = 5
     rw [hPm.natDegree_map]; exact natDegree_X_pow_sub_C
   let BP := AdjoinRoot.powerBasis' (hPm.map i)
-  haveI : Module.Finite K L := (hPm.map i).finite_adjoinRoot
+  have : Module.Finite K L := (hPm.map i).finite_adjoinRoot
   have htoprank : Module.finrank K (⊤ : Subalgebra K L) = 5 := by
     rw [(Subalgebra.topEquiv (R := K) (A := L)).toLinearEquiv.finrank_eq,BP.finrank]
     exact hPkdeg

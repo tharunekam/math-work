@@ -10,7 +10,7 @@ open IntegralTower GeometricOdd
 theorem closed_polynomials_injective (k : Type*) [Field k] :
     Function.Injective (fun P : k[X] =>
       (P.map (closedConstants k)).eval (closedX k)) := by
-  letI : Algebra k (ClosedFunctionField k) := (closedConstants k).toAlgebra
+  let : Algebra k (ClosedFunctionField k) := (closedConstants k).toAlgebra
   have transcendental : Transcendental k (closedX k) :=
     fraction_abscissa_transcendental (F := ClosedFunctionField k)
       (branchPolynomial (0 : k))
@@ -34,7 +34,7 @@ theorem actual_closed_coefficient_map {R k F : Type*}
         abscissa (closedConstants k) (closedX k) (closedY k) ∧
       q ⟨Y, ordinate_mem f X Y⟩ = ⟨closedY k,
         ordinate_mem (closedConstants k) (closedX k) (closedY k)⟩ := by
-  haveI : IsDomain (doubleCover P) := FormalPicard.odd_chart_domain P degree
+  have : IsDomain (doubleCover P) := FormalPicard.odd_chart_domain P degree
   have closed_polynomial : P.map red = branchPolynomial (0 : k) := by
     simpa [branchPolynomial] using reduced
   have closed_curve : closedY k ^ 2 =

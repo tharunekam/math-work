@@ -53,7 +53,7 @@ theorem fibre_orbit_classes {k : Type*} [Field k] [CharP k 5] (c u v : k)
       Ideal.span {fibreY c-ι v} ⊔ Ideal.span {fibreX c-(ι u+m j)}
     ∃ units : ZMod 5 → (FI A)ˣ, (∀ j, (units j : FI A)=(I j : FI A)) ∧
       (∏ j, ClassGroup.mk (FractionRing A) (units j))=1 := by
-  haveI : CharP (CurveRing c) 5 := charP_of_injective_ringHom (constantMap c).injective 5
+  have : CharP (CurveRing c) 5 := charP_of_injective_ringHom (constantMap c).injective 5
   apply principal_product_classes _ (fibreY c-constantMap c v) (fibreY_ne_constant c v)
   apply translation_orbit_principal _ _ _ _ _ (constantMap c c) (genuine_curve_equation c)
   simpa only [map_pow,map_add,map_sub] using congrArg (constantMap c) hp

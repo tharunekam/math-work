@@ -13,9 +13,9 @@ theorem finite_galois_support {K L : Type*}
     let E := IntermediateField.normalClosure K L Ω
     FiniteDimensional K E ∧ IsGalois K E := by
   let Ω := AlgebraicClosure L
-  letI : Algebra K Ω := ((algebraMap L Ω).comp (algebraMap K L)).toAlgebra
-  haveI : IsScalarTower K L Ω := IsScalarTower.of_algebraMap_eq' rfl
-  haveI : IsAlgClosure K Ω := IsAlgClosure.ofAlgebraic K L Ω
+  let : Algebra K Ω := ((algebraMap L Ω).comp (algebraMap K L)).toAlgebra
+  have : IsScalarTower K L Ω := IsScalarTower.of_algebraMap_eq' rfl
+  have : IsAlgClosure K Ω := IsAlgClosure.ofAlgebraic K L Ω
   exact ⟨inferInstance, inferInstance⟩
 
 /-- The normal closure of a finite point-coordinate field is a concrete
@@ -36,19 +36,19 @@ theorem finite_galois_support_with_lift {K F L : Type*}
           algebraMap L E (algebraMap F L (σ x))) ∧
         ∃ n : ℕ, 0 < n ∧ ρ ^ n = 1 := by
   let Ω := AlgebraicClosure L
-  letI : Algebra K Ω := ((algebraMap L Ω).comp (algebraMap K L)).toAlgebra
-  haveI : IsScalarTower K L Ω := IsScalarTower.of_algebraMap_eq' rfl
+  let : Algebra K Ω := ((algebraMap L Ω).comp (algebraMap K L)).toAlgebra
+  have : IsScalarTower K L Ω := IsScalarTower.of_algebraMap_eq' rfl
   let E := IntermediateField.normalClosure K L Ω
   obtain ⟨finite, galois⟩ := finite_galois_support (K := K) (L := L)
-  haveI : FiniteDimensional K E := finite
-  haveI : IsGalois K E := galois
+  have : FiniteDimensional K E := finite
+  have : IsGalois K E := galois
   let embedding : F →ₐ[K] E :=
     (IsScalarTower.toAlgHom K L E).comp (IsScalarTower.toAlgHom K F L)
-  letI : Algebra F E := embedding.toRingHom.toAlgebra
-  haveI : IsScalarTower K F E :=
+  let : Algebra F E := embedding.toRingHom.toAlgebra
+  have : IsScalarTower K F E :=
     IsScalarTower.of_algebraMap_eq (fun x => (embedding.commutes x).symm)
   let ρ : E ≃ₐ[K] E := σ.liftNormal E
-  letI : Fintype (E ≃ₐ[K] E) := Fintype.ofFinite _
+  let : Fintype (E ≃ₐ[K] E) := Fintype.ofFinite _
   refine ⟨inferInstance, inferInstance, ρ, ?_, Fintype.card (E ≃ₐ[K] E),
     Fintype.card_pos, pow_card_eq_one ρ⟩
   intro x

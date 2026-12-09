@@ -14,7 +14,7 @@ theorem equivariant_fixed_vector_lift (ρ : Representation R G V) (σ : Represen
     (onto : Function.Surjective π) (hcard : IsUnit (Fintype.card G : R)) :
     ∀ w ∈ σ.invariants, ∃ v ∈ ρ.invariants, π v=w := by
   classical
-  letI : Invertible (Fintype.card G:R) := hcard.invertible
+  let : Invertible (Fintype.card G:R) := hcard.invertible
   intro w hw
   obtain ⟨v,hv⟩ := onto w
   refine ⟨ρ.averageMap v,ρ.averageMap_invariant v,?_⟩

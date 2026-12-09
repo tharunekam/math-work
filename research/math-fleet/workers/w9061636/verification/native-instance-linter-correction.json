@@ -1,0 +1,377 @@
+{
+  "checked_source": "Mathlib/Tactic/Linter/HaveILetI.lean",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "rule": "Both haveI and letI tactics are flagged when the main goal is a proposition. Ordinary have and let register local instances in Lean 4.",
+  "earlier_attempt": "Replacing proof-valued letI with haveI did not remove the reported linter issue.",
+  "correction": "Use ordinary have for proof-valued instances and ordinary let for data-valued instances inside tactic bodies. Preserve all term-mode instance bindings.",
+  "changed": [
+    {
+      "module": "BadPrimeValuations",
+      "count": 1
+    },
+    {
+      "module": "FiveActualClosedReduction",
+      "count": 2
+    },
+    {
+      "module": "FiveActualInertiaLift",
+      "count": 6
+    },
+    {
+      "module": "FiveBinaryField",
+      "count": 10
+    },
+    {
+      "module": "FiveChartGenericLocalization",
+      "count": 1
+    },
+    {
+      "module": "FiveChosenRootInertia",
+      "count": 1
+    },
+    {
+      "module": "FiveClassMapFunctor",
+      "count": 2
+    },
+    {
+      "module": "FiveClosedInversion",
+      "count": 1
+    },
+    {
+      "module": "FiveClosedOpenClasses",
+      "count": 4
+    },
+    {
+      "module": "FiveClosedOpenNorm",
+      "count": 1
+    },
+    {
+      "module": "FiveClosedOpenTameSquare",
+      "count": 1
+    },
+    {
+      "module": "FiveClosedPoints",
+      "count": 5
+    },
+    {
+      "module": "FiveClosedStandardActions",
+      "count": 1
+    },
+    {
+      "module": "FiveCompleteDomainLocal",
+      "count": 4
+    },
+    {
+      "module": "FiveCompleteFiniteOrder",
+      "count": 2
+    },
+    {
+      "module": "FiveCompleteHorizontalSpecialization",
+      "count": 3
+    },
+    {
+      "module": "FiveCompleteInertiaLift",
+      "count": 10
+    },
+    {
+      "module": "FiveCompleteRegisteredBase",
+      "count": 7
+    },
+    {
+      "module": "FiveCoordinateActions",
+      "count": 2
+    },
+    {
+      "module": "FiveCurveFunctionEquation",
+      "count": 1
+    },
+    {
+      "module": "FiveCurveNormalDescent",
+      "count": 7
+    },
+    {
+      "module": "FiveCyclicClasses",
+      "count": 3
+    },
+    {
+      "module": "FiveDoubleCoverEmbedding",
+      "count": 1
+    },
+    {
+      "module": "FiveFiniteBranchMove",
+      "count": 8
+    },
+    {
+      "module": "FiveFiniteDivisorDegree",
+      "count": 2
+    },
+    {
+      "module": "FiveFiniteExtensionComplete",
+      "count": 14
+    },
+    {
+      "module": "FiveFiniteGaloisSupport",
+      "count": 10
+    },
+    {
+      "module": "FiveFiniteHorizontalJets",
+      "count": 2
+    },
+    {
+      "module": "FiveGaloisCompleteSupport",
+      "count": 6
+    },
+    {
+      "module": "FiveGaloisResidueCorrection",
+      "count": 2
+    },
+    {
+      "module": "FiveGenericOddDedekind",
+      "count": 6
+    },
+    {
+      "module": "FiveGenericOddPoints",
+      "count": 5
+    },
+    {
+      "module": "FiveGenericPowerDescent",
+      "count": 7
+    },
+    {
+      "module": "FiveGenericTorsionImage",
+      "count": 2
+    },
+    {
+      "module": "FiveGeometricDedekind",
+      "count": 6
+    },
+    {
+      "module": "FiveGlobalOrbitNorm",
+      "count": 3
+    },
+    {
+      "module": "FiveGraphDivisorProduct",
+      "count": 2
+    },
+    {
+      "module": "FiveHorizontalFractional",
+      "count": 1
+    },
+    {
+      "module": "FiveHorizontalTorsionRoot",
+      "count": 2
+    },
+    {
+      "module": "FiveHyperellipticClasses",
+      "count": 4
+    },
+    {
+      "module": "FiveIntegralBaseChange",
+      "count": 2
+    },
+    {
+      "module": "FiveIntegralSplitting",
+      "count": 2
+    },
+    {
+      "module": "FiveLineTrivialization",
+      "count": 1
+    },
+    {
+      "module": "FiveMoveInfinityHensel",
+      "count": 2
+    },
+    {
+      "module": "FiveNormalRetraction",
+      "count": 2
+    },
+    {
+      "module": "FiveNormalizedInertiaAction",
+      "count": 4
+    },
+    {
+      "module": "FiveNormalizedOrder",
+      "count": 3
+    },
+    {
+      "module": "FiveNormalizedSupportInertia",
+      "count": 9
+    },
+    {
+      "module": "FiveOddCurveLocalization",
+      "count": 1
+    },
+    {
+      "module": "FiveOddDomain",
+      "count": 1
+    },
+    {
+      "module": "FiveOpenHorizontalSpecialization",
+      "count": 3
+    },
+    {
+      "module": "FiveOrbitClasses",
+      "count": 1
+    },
+    {
+      "module": "FivePicardNorm",
+      "count": 3
+    },
+    {
+      "module": "FivePrincipalRoots",
+      "count": 1
+    },
+    {
+      "module": "FivePrincipalTransitions",
+      "count": 2
+    },
+    {
+      "module": "FiveProjectiveDivisorDegree",
+      "count": 1
+    },
+    {
+      "module": "FiveProjectiveInertia",
+      "count": 4
+    },
+    {
+      "module": "FiveProjectivePicZero",
+      "count": 2
+    },
+    {
+      "module": "FiveRationalPrincipalDivisor",
+      "count": 2
+    },
+    {
+      "module": "FiveRegisteredCoefficientData",
+      "count": 4
+    },
+    {
+      "module": "FiveRegisteredCommonOpenActions",
+      "count": 2
+    },
+    {
+      "module": "FiveRegisteredCompleteMaximal",
+      "count": 3
+    },
+    {
+      "module": "FiveRegisteredFractionField",
+      "count": 11
+    },
+    {
+      "module": "FiveRegisteredFunctionAction",
+      "count": 1
+    },
+    {
+      "module": "FiveRegisteredInertia",
+      "count": 1
+    },
+    {
+      "module": "FiveRegisteredIntegralRoots",
+      "count": 3
+    },
+    {
+      "module": "FiveRegisteredNormalizedOrder",
+      "count": 8
+    },
+    {
+      "module": "FiveRegisteredOddChart",
+      "count": 1
+    },
+    {
+      "module": "FiveRegisteredOrderUnits",
+      "count": 4
+    },
+    {
+      "module": "FiveRegisteredPointedUnits",
+      "count": 1
+    },
+    {
+      "module": "FiveRegisteredReciprocalFunctions",
+      "count": 2
+    },
+    {
+      "module": "FiveRegisteredSextic",
+      "count": 1
+    },
+    {
+      "module": "FiveRegisteredSupportAction",
+      "count": 11
+    },
+    {
+      "module": "FiveRegisteredSupportPair",
+      "count": 13
+    },
+    {
+      "module": "FiveRegisteredUniformizer",
+      "count": 2
+    },
+    {
+      "module": "FiveSimpleBranchDomain",
+      "count": 1
+    },
+    {
+      "module": "FiveTorsionIrreducibility",
+      "count": 3
+    },
+    {
+      "module": "FiveVerticalFibres",
+      "count": 1
+    },
+    {
+      "module": "FreyBranchAlgebra",
+      "count": 2
+    },
+    {
+      "module": "FreyBranchField",
+      "count": 3
+    },
+    {
+      "module": "FreyBranchQuintic",
+      "count": 1
+    },
+    {
+      "module": "IntegralValuations",
+      "count": 1
+    },
+    {
+      "module": "KummerSplittingGroup",
+      "count": 6
+    },
+    {
+      "module": "ResidualFixedLattice",
+      "count": 1
+    },
+    {
+      "module": "ThreeAbsoluteInertia",
+      "count": 2
+    },
+    {
+      "module": "ThreeTameTorsion",
+      "count": 1
+    },
+    {
+      "module": "ThreeWildCMExclusion",
+      "count": 1
+    },
+    {
+      "module": "ThreeWildTorsion",
+      "count": 1
+    },
+    {
+      "module": "WildKummerTower",
+      "count": 5
+    },
+    {
+      "module": "FiveRegisteredReductionSquares",
+      "count": 3
+    },
+    {
+      "module": "FiveCompleteSupportReduction",
+      "count": 11
+    },
+    {
+      "module": "FiveGeometricSupportReduction",
+      "count": 7
+    }
+  ]
+}

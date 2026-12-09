@@ -66,11 +66,11 @@ theorem registered_reciprocal_model (y k : ℤ)
   let lambda := zetaB a - 1
   let b := betaB a
   let P := sextic (k : E) (-12 * (y : E))
-  haveI : IsDomain (doubleCover P) := registered_original_curve_domain y k hc f injective
+  have : IsDomain (doubleCover P) := registered_original_curve_domain y k hc f injective
   let F := FractionRing (doubleCover P)
   let g := algebraMap (doubleCover P) F
   let c := curveConstants (F := F) P
-  letI : Algebra E F := c.toAlgebra
+  let : Algebra E F := c.toAlgebra
   let h := c.comp f
   let U := g (xcoord P)
   let W := g (ycoord P)
