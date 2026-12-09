@@ -80,13 +80,15 @@ def oddTorsionTransport : powerTorsion G p →* powerTorsion G p := by
   · apply injective
     apply Subtype.ext
     change f (image 1).val = f 1
-    rw [projection, map_one, map_one]
+    simp only [projection, map_one]
   · intro x y
     apply injective
     apply Subtype.ext
     change f (image (x * y)).val = f ((image x).val * (image y).val)
-    rw [projection, map_mul, projection, projection]
-    exact generic_action.map_mul (f x.val) (f y.val)
+    rw [projection]
+    change generic_action (f (x.val * y.val)) =
+      f ((image x).val * (image y).val)
+    simp only [map_mul, projection]
 
 theorem odd_torsion_transport_generic (x : powerTorsion G p) :
     f ((oddTorsionTransport f s kernel_square p odd
