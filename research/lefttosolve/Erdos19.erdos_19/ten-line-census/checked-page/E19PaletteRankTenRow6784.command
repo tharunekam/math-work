@@ -1,1 +1,1 @@
-LEAN_PATH=.:/workspace/scratch/82b69a118bf2/root-live/lean-current:/dev/shm/w50-4331-init /workspace/scratch/82b69a118bf2/stock-recovered/lean-4.33.1-linux/bin/lean -j1 -DElab.async=false -DwarningAsError=true --json -o E19PaletteRankTenRow6784.olean E19PaletteRankTenRow6784.lean
+LEAN_PATH=.:/workspace/scratch/82b69a118bf2/root-live/lean-current /tmp/w18-durable-checkout-cache/lean-original-memory-bounded -j1 -DElab.async=false -DwarningAsError=true --json -o E19PaletteRankTenRow6784.olean E19PaletteRankTenRow6784.lean

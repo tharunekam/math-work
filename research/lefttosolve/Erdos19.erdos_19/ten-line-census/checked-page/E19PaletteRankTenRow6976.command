@@ -1,0 +1,1 @@
+LEAN_PATH=.:/workspace/scratch/82b69a118bf2/root-live/lean-current /tmp/w18-durable-checkout-cache/lean-original-memory-bounded -j1 -DElab.async=false -DwarningAsError=true --json -o E19PaletteRankTenRow6976.olean E19PaletteRankTenRow6976.lean
