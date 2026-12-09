@@ -5,7 +5,7 @@
  * Every recursive branch records all preceding larger primes as absent.
  */
 function makeLeastPrimeSearch(level, upper, targetRoots = 1000,
-    patternStart = 0, patternStop = Infinity) {
+    patternStart = 0, patternStop = Infinity, enumerationLimit = Infinity) {
   const top = BigInt(upper);
   if (top < 0n || !Number.isSafeInteger(level) || level < 1 ||
       !Number.isSafeInteger(targetRoots) || targetRoots < 1) {
@@ -36,7 +36,12 @@ function makeLeastPrimeSearch(level, upper, targetRoots = 1000,
   let totalPatterns = 0;
   let enumerationNodes = 0;
   let closedPrimeTails = 0;
+  let enumerationComplete = true;
   function enumerate(selected, product, cutoff) {
+    if (totalPatterns >= enumerationLimit) {
+      enumerationComplete = false;
+      return;
+    }
     enumerationNodes++;
     const missing = Math.max(0, level - selected.length);
     const floor = minima[cutoff]?.[missing];
@@ -60,6 +65,7 @@ function makeLeastPrimeSearch(level, upper, targetRoots = 1000,
         return;
       }
       enumerate(selected.concat(primes[index]), product * primes[index], index + 1);
+      if (!enumerationComplete) return;
     }
     throw new Error("unclosed prime tail");
   }
@@ -106,7 +112,7 @@ function makeLeastPrimeSearch(level, upper, targetRoots = 1000,
     const result = {
       level, upper: String(top), targetRoots, crt_mode: "odd-prime modulus",
       selection: "consecutive least-prime prefixes", enumeration_nodes: enumerationNodes,
-      closed_prime_tails: closedPrimeTails,
+      closed_prime_tails: closedPrimeTails, enumeration_complete: enumerationComplete,
       total_patterns: totalPatterns, start, stop: boundedStop,
       refined_nodes: 0, product_pruned_nodes: 0, leaves: 0, halfEntries: 0, unfiltered: 0, exactPatterns: 0,
       earlyDivisions: 0, residualTests: 0, potential: [], unresolved: []
@@ -238,9 +244,10 @@ function makeLeastPrimeSearch(level, upper, targetRoots = 1000,
 }
 
 if (require.main === module) {
-  const [level, upper, threshold = "1000", start = "0", stop] = process.argv.slice(2);
+  const [level, upper, threshold = "1000", start = "0", stop, limit] = process.argv.slice(2);
   const search = makeLeastPrimeSearch(Number(level), upper, Number(threshold),
-    Number(start), stop === undefined ? Infinity : Number(stop));
+    Number(start), stop === undefined ? Infinity : Number(stop),
+    limit === undefined ? Infinity : Number(limit));
   console.log(JSON.stringify(search.run(Number(start),
     stop === undefined ? search.totalPatterns : Number(stop)), null, 2));
 }
