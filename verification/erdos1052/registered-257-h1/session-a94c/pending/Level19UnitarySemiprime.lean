@@ -96,7 +96,7 @@ theorem two_new_primes_of_unitary_semiprime {n p q : Nat} (hn : Erdos1052.IsUnit
     (level : n.factorization 257 % (2 * 2 ^ 19) = 2 ^ 19)
     (hp : p.Prime) (hq : q.Prime) (hlt : p < q) (hf : Level19Cofactor.oddPart = p * q) :
     ∃ s t : Nat, s.Prime ∧ t.Prime ∧ s ∣ n ∧ t ∣ n ∧
-      s ∣ (p + 1) / 2 ∧ t ∣ (q + 1) / 2 ∧ s ≠ t ∧
+      n.factorization s = 1 ∧ n.factorization t = 1 ∧ s ∣ (p + 1) / 2 ∧ t ∣ (q + 1) / 2 ∧ s ≠ t ∧
       SemiprimeOutsidePrimes.Outside s p q ∧ SemiprimeOutsidePrimes.Outside t p q := by
   have hQ := (Level19Cofactor.oddPart_constraints hn hu level).1
   obtain ⟨hpQ, hqQ⟩ := divisors_of_product Level19Cofactor.oddPart p q hf
@@ -129,6 +129,8 @@ theorem two_new_primes_of_unitary_semiprime {n p q : Nat} (hn : Erdos1052.IsUnit
       (balance_of_level19 hf) hp3 hq3 simple shared
   have hsn := prime_back_to_n hsP hso.1 (hsd.trans ((half_dvd_full hpC).trans hpc))
   have htn := prime_back_to_n htP hto.1 (htd.trans ((half_dvd_full hqC).trans hqc))
-  exact ⟨s, t, hsP, htP, hsn, htn, hsd, htd, hst, hso, hto⟩
+  have es := hs s (Nat.mem_primeFactors.mpr ⟨hsP, hsn, hn.2.ne'⟩) hso.1 hso.2.2.2.1
+  have et := hs t (Nat.mem_primeFactors.mpr ⟨htP, htn, hn.2.ne'⟩) hto.1 hto.2.2.2.1
+  exact ⟨s, t, hsP, htP, hsn, htn, es, et, hsd, htd, hst, hso, hto⟩
 
 end Repeated257.Level19UnitarySemiprime

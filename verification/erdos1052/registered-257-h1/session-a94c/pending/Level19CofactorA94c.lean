@@ -49,7 +49,8 @@ theorem oddPart_constraints {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
     exact he
   have hdiv : oddPart ∣ n := by
     apply hodd.dvd_of_dvd_mul_left
-    have hd : oddPart ∣ 257 ^ (2 ^ 19 : ℕ) + 1 := ⟨2, by simpa [mul_comm] using hdouble.symm⟩
+    have hd : oddPart ∣ 257 ^ (2 ^ 19 : ℕ) + 1 :=
+      ⟨2, hdouble.symm.trans (Nat.mul_comm 2 oddPart)⟩
     exact hd.trans ((component_dvd level).trans (by simpa only [add_comm] using factor hp257))
   refine ⟨hdiv, ?_, ?_⟩
   · rw [Nat.squarefree_iff_prime_squarefree]
@@ -60,7 +61,10 @@ theorem oddPart_constraints {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
       exact (Nat.not_coprime_of_dvd_of_dvd (by decide : 1 < 2) hpq dvd_rfl) hodd
     exact h257 (((hu p).mp ⟨hp, hne, by simpa only [pow_two] using hd.trans hdiv⟩) ▸ hpq)
   · intro hprime
-    have hneq : oddPart ≠ 257 := fun h => h257 (h ▸ dvd_rfl)
+    have hneq : oddPart ≠ 257 := by
+      intro h
+      apply h257
+      rw [h]
     have hne2 : oddPart ≠ 2 := by
       intro h
       rw [h] at hodd
