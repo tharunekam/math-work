@@ -1,0 +1,48 @@
+{
+  "source_sha256": "65029b1b6047420edd0e16e5d214026bfa51dd08de7c0c4100692e56bc826053",
+  "started": "2026-12-09T05:50:36.611816+00:00",
+  "commands": [
+    {
+      "label": "version",
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "elapsed": 0.11,
+      "stdout_stderr": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+    },
+    {
+      "label": "compile",
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "QuarticCover.olean",
+        "QuarticCover.lean"
+      ],
+      "exit": 0,
+      "elapsed": 0.47,
+      "stdout_stderr": "{\"caption\":\"\",\"data\":\"'EndpointGapPopulation.quartic_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":44},\"fileName\":\"QuarticCover.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":44},\"severity\":\"information\"}\n"
+    },
+    {
+      "label": "kernel",
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "QuarticCover"
+      ],
+      "exit": 0,
+      "elapsed": 1.45,
+      "stdout_stderr": "replaying QuarticCover\n"
+    }
+  ],
+  "environment": {
+    "LEAN_PATH": "/tmp/3727-runtime/stage/population-quartic:/tmp/6070-lean/fork-recheck/hot-runtime/lib/lean",
+    "LD_LIBRARY_PATH": "/tmp/6070-lean/fork-recheck/hot-runtime/lib/lean:/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/lib/lean"
+  },
+  "hot_runtime_manifest": "/tmp/6070-lean/fork-recheck/results/hot-runtime.json",
+  "olean_sha256": "a67a9c8f556a6567bddbe31428aa3d09da6f0b364f16bd17d85820231e847576"
+}
