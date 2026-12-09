@@ -63,7 +63,7 @@ done
 # Resolve all six freshly compiled modules in one downstream import.
 {
   for module in "${modules[@]}"; do printf 'import %s\n' "$module"; done
-  printf '\nset_option pp.width 1200\n'
+  printf '\nset_option format.width 1200\n'
   for module in "${modules[@]}"; do
     prefix=Erdos1052.Prime41LogEnclosures
     case "$module" in
