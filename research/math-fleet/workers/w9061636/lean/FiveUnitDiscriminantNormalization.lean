@@ -55,10 +55,9 @@ theorem unit_discriminant_normalization_root
         (⟨B.gen, integral⟩ : integralClosure R L) := by
   have : Module.IsTorsionFree R L := Module.IsTorsionFree.trans_faithfulSMul R K L
   apply Subtype.ext
-  change ((minpoly.equivAdjoin integral)
-    (AdjoinRoot.root (minpoly R B.gen)) : L) = B.gen
-  rw [minpoly.equivAdjoin, AlgEquiv.ofBijective_apply,
-    AdjoinRoot.Minpoly.toAdjoin, AdjoinRoot.liftAlgHom_root]
+  change ((AdjoinRoot.Minpoly.toAdjoin R B.gen)
+    (AdjoinRoot.mk (minpoly R B.gen) X) : L) = B.gen
+  exact AdjoinRoot.Minpoly.coe_toAdjoin_mk_X
 
 variable {k : Type*} [CommRing k]
 

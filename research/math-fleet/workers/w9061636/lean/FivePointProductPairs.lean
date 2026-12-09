@@ -24,7 +24,7 @@ theorem point_product_opposite_pair {R k ι : Type*}
     (u v : ι → R) (points : ∀ j, (v j) ^ 2 = P.eval (u j)) :
     (∏ j, pointIdeal P (u j) (v j)) *
       (∏ j, pointIdeal P (u j) (-v j)) =
-        Ideal.span {algebraMap R[X] (doubleCover P) (∏ j, X - C (u j))} := by
+        Ideal.span {algebraMap R[X] (doubleCover P) (∏ j : ι, X - C (u j))} := by
   have conjugate :
       (∏ j, pointIdeal P (u j) (v j)).map (starRingEnd (doubleCover P)) =
         ∏ j, pointIdeal P (u j) (-v j) := by
@@ -44,7 +44,7 @@ theorem point_product_opposite_pair_basechange {R S k ι : Type*}
     (∏ j, pointIdeal (P.map f) (f (u j)) (f (v j))) *
       (∏ j, pointIdeal (P.map f) (f (u j)) (f (-v j))) =
         Ideal.span {algebraMap S[X] (doubleCover (P.map f))
-          (∏ j, X - C (f (u j)))} := by
+          (∏ j : ι, X - C (f (u j)))} := by
   let changeCoefficients := doubleCoverMap f P (P.map f) rfl
   have map_points (a b : ι → R) :
       (∏ j, pointIdeal P (a j) (b j)).map changeCoefficients =

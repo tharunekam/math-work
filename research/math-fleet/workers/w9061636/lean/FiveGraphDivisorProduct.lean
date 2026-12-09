@@ -78,7 +78,7 @@ theorem graph_principal_product {k ι:Type*} [Field k] [Fintype ι]
       dsimp only [N,z]
       rw [_root_.map_add,_root_.map_mul]
       apply QuadraticAlgebra.ext <;>
-        simp [a,ycoord,QuadraticAlgebra.re_mul,QuadraticAlgebra.im_mul] <;> ring
+        simp [a,ycoord,QuadraticAlgebra.re_mul,QuadraticAlgebra.im_mul]
     apply Ideal.mem_span_singleton.mpr
     refine ⟨w*a (C c⁻¹*V)+a s.im,?_⟩
     calc
