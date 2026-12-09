@@ -1,0 +1,164 @@
+name: Replay the two Erdős 1052 level-19 research applications
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths: [verification/erdos1052/registered-257-h1/hosted/request.json]
+  workflow_dispatch:
+    inputs:
+      research_sha:
+        description: Exact 40-character research commit containing both pending applications
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos1052.erdos_1052'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      INFRA_REV: 71919b0c6934104a73608561533e7a5a6c8cdc3c
+      UPSTREAM_REV: f9072f63e8a39af740a81c0608f50aabc63a0d47
+      LEAN_NUM_THREADS: '1'
+      MALLOC_ARENA_MAX: '1'
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: driver
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/erdos1052/registered-257-h1/hosted/
+          persist-credentials: false
+      - name: Read the exact source revision
+        id: request
+        env:
+          REQUESTED: ${{ inputs.research_sha }}
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$(git -C driver rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          rev = os.environ.get("REQUESTED") or json.loads(Path("driver/verification/erdos1052/registered-257-h1/hosted/request.json").read_text())["research_sha"]
+          if not re.fullmatch("[0-9a-f]{40}", rev):
+              raise ValueError("Expected a full lowercase Git SHA")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("rev=" + rev, file=out)
+          Path("results/request.json").write_text(json.dumps(dict(research_sha=rev, workflow_sha=os.environ["GITHUB_SHA"], infrastructure_sha=os.environ["INFRA_REV"], upstream_sha=os.environ["UPSTREAM_REV"]),indent=2) + "\n")
+          PY
+
+      - name: Check out only the nine research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.request.outputs.rev }}
+          path: sources
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/CofactorArithmetic.lean
+            /lemmas/SemiprimeGap.lean
+            /lemmas/NoPureSuccessor.lean
+            /lemmas/SemiprimeResidues.lean
+            /lemmas/SmallerRootPrime.lean
+            /lemmas/LargerRootPrime.lean
+            /lemmas/SemiprimeOutsidePrimes.lean
+            /verification/erdos1052/registered-257-h1/session-a94c/pending/Level19CofactorA94c.lean
+            /verification/erdos1052/registered-257-h1/session-a94c/pending/Level19UnitarySemiprime.lean
+
+      - name: Check out the original Linux bootstrap and its four registered archives
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.INFRA_REV }}
+          path: infrastructure
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/native-4.33.1-bootstrap/bootstrap.py
+            /verification/erdos1052/native-4.33.1-bootstrap/pins.json
+            /verification/erdos1052/native-4.33.1-bootstrap/modules.txt
+            /verification/erdos1052/native-4.33.1-bootstrap/registered-cache/
+
+      - name: Check out the canonical upstream registered sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM_REV }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/catalog.json
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean
+
+      - name: Build the canonical root and validate all four original Lake traces
+        env:
+          RESEARCH_REV: ${{ steps.request.outputs.rev }}
+        run: |
+          set -euo pipefail
+          test "$(git -C sources rev-parse HEAD)" = "$RESEARCH_REV"
+          test "$(git -C infrastructure rev-parse HEAD)" = "$INFRA_REV"
+          test "$(git -C checker rev-parse HEAD)" = "$UPSTREAM_REV"
+          bootstrap="$GITHUB_WORKSPACE/infrastructure/verification/erdos1052/native-4.33.1-bootstrap"
+          cp "$bootstrap/pins.json" "$bootstrap/registered-cache/cache-manifest.json" results/
+          runtime="$RUNNER_TEMP/h1-runtime"
+          mkdir "$runtime"
+          df -h "$runtime" | tee results/space-before.log
+          python3 - "$bootstrap" "$runtime" <<'PYTHON' 2>&1 | tee results/bootstrap.log
+          import json, runpy, sys
+          from pathlib import Path
+          bootstrap, runtime = map(Path, sys.argv[1:])
+          pinned = runpy.run_path(str(bootstrap / "bootstrap.py"))
+          pins = pinned["PINS"]
+          catalog = json.loads(Path("checker/data/catalog.json").read_bytes())
+          if catalog["meta"]["upstreamCommit"] != pins["formal_conjectures"]["rev"]:
+              raise ValueError("Upstream catalogue references a different Formal Conjectures revision")
+          print("Verified upstream catalogue Formal Conjectures revision", catalog["meta"]["upstreamCommit"], flush=True)
+          pinned["restore_lean"](runtime, False)
+          print("Verified Lean release", pins["release_sha256"], pins["lean_version"], flush=True)
+          (runtime / "lean-release.tar.zst").unlink()
+          formal = runtime / "formal"
+          pinned["checkout"](formal, pins["formal_conjectures"], False)
+          manifest = formal / "lake-manifest.json"
+          if pinned["sha256"](manifest) != pins["lake_manifest_sha256"]:
+              raise ValueError("Pinned Lake manifest digest differs")
+          packages = {p["name"]: {k: p[k] for k in ("url", "rev")}
+                      for p in json.loads(manifest.read_bytes())["packages"]}
+          if packages != pins["lake_packages"]:
+              raise ValueError("Package list or revision differs from the pinned manifest")
+          for name, dep in packages.items():
+              pinned["checkout"](formal / ".lake" / "packages" / name, dep, False)
+          print("Verified formal project", pins["formal_conjectures"]["rev"],
+                "and", len(packages), "package revisions", flush=True)
+          PYTHON
+          export PATH="$runtime/lean-4.33.1-linux/bin:$PATH"
+          export MATHLIB_CACHE_DIR="$runtime/math-cache"
+          (cd "$runtime/formal" && lake exe cache get Mathlib) >results/mathlib-cache.log 2>&1 || { tail -60 results/mathlib-cache.log; exit 1; }
+          test -s "$runtime/formal/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean"
+          if [ "$(df --output=avail -B1 "$runtime" | tail -1)" -lt 8589934592 ]; then
+            rm -rf -- "$runtime/math-cache"
+          fi
+          (cd "$runtime/formal" && lake build '+FormalConjectures.ErdosProblems.«1052»:olean') >results/canonical-root.log 2>&1 || { tail -60 results/canonical-root.log; exit 1; }
+          root_object="$runtime/formal/.lake/build/lib/lean/FormalConjectures/ErdosProblems/1052.olean"
+          printf '%s  %s\n' 260e47e0d099d07fc3b11be02829604c6701c4d0e1d78d1737531ce66f35db64 "$root_object" | sha256sum --check | tee results/root-digest.log
+          df -h "$runtime" | tee results/space-after.log
+          python3 "$bootstrap/registered-cache/restore.py" "$RUNNER_TEMP/h1-runtime/formal" "$GITHUB_WORKSPACE/checker" >results/registered-restore.log 2>&1 || { tail -60 results/registered-restore.log; exit 1; }
+          echo "$RUNNER_TEMP/h1-runtime/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+
+      - name: Compile, audit and replay the research modules individually
+        run: python3 driver/verification/erdos1052/registered-257-h1/hosted/replay.py sources "$RUNNER_TEMP/h1-runtime/formal" results
+
+      - name: Preserve available diagnostics and research receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: level19-h1-applications-${{ steps.request.outputs.rev }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: warn
