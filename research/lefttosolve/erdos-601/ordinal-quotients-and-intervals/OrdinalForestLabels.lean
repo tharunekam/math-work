@@ -21,7 +21,7 @@ theorem FiniteAncestorOrder.exact_size_ordinal_labels {V : Type} (t : FiniteAnce
     rintro ⟨f,desc⟩
     have down : StrictAnti f := strictAnti_nat_of_succ_lt desc
     exact no ⟨f,down.injective,fun i j h => Or.inr (down h).le⟩
-  letI : IsWellFounded V t.lt := ⟨wf⟩
+  let : IsWellFounded V t.lt := ⟨wf⟩
   obtain ⟨s,inc,well⟩ := IsWellFounded.exists_well_order_ge t.lt
   let θ := Ordinal.type s
   obtain ⟨e⟩ : Nonempty (s ↪r (fun x y : θ.ToType => x < y)) :=
