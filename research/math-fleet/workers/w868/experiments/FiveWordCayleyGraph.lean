@@ -1,6 +1,12 @@
 import W868Draft.FiveWordCayleyRamsey
 import W868Draft.OddSupportCover
 
+/-!
+# FiveWordCayleyGraph
+
+The five-word Cayley graph has odd support on each edge, a countable triangle-free cover, and monochromatic triangles in every finite edge colouring.
+-/
+
 namespace W868.FiveWordRamsey
 
 /-- Undirected Cayley adjacency for the two signed orientations of (++−++). -/

@@ -2,6 +2,12 @@ import W868Draft.FiveWordProductCover
 import W868Draft.FiveWordSharpGap
 import W868Draft.ReducedCliqueFree
 
+/-!
+# FiveWordProductGap
+
+Four-clique-freeness and the finite-versus-countable palette gap in reduced products of the five-word boxes.
+-/
+
 namespace W868.FiveWordRamsey
 
 open Filter W868.ReducedGraphs

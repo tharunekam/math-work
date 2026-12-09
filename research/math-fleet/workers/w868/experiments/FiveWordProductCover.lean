@@ -1,6 +1,12 @@
 import W868Draft.FiveWordProductRetraction
 import W868Draft.ReducedOddSupport
 
+/-!
+# FiveWordProductCover
+
+The countable triangle-free cover of reduced products of five-word finite boxes.
+-/
+
 namespace W868.FiveWordRamsey
 
 open W868.ReducedGraphs

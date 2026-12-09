@@ -2,6 +2,12 @@ import W868Draft.ReducedFiniteRetract
 import W868Draft.FiniteUltrafilterSupport
 import W868Draft.FiniteChangeOddCover
 
+/-!
+# ReducedOddSupport
+
+A countable cover of reduced graph products whose factor edges have uniformly bounded odd support.
+-/
+
 namespace W868.ReducedGraphs
 
 open Filter W868.UltrafilterSupport

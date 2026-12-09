@@ -1,6 +1,12 @@
 import Mathlib.Topology.Compactness.Compact
 import W868Draft.FiveWordCayleyGraph
 
+/-!
+# FiveWordFiniteBox
+
+Finite coordinate boxes in the five-word graph and compactness for finite-palette Ramsey witnesses.
+-/
+
 namespace W868.FiveWordRamsey
 
 open Set

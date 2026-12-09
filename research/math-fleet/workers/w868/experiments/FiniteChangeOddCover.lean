@@ -1,5 +1,11 @@
 import W868Draft.OddSupportCover
 
+/-!
+# FiniteChangeOddCover
+
+Countable triangle-free covers for graphs with finite odd coordinate disagreement, using representatives of the finite-change equivalence classes.
+-/
+
 namespace W868.OddSupport
 
 /-- Infinitely supported records may be used as vertices. Finite odd

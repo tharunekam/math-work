@@ -1,6 +1,12 @@
 import W868Draft.FiveWordFiniteBox
 import W868Draft.ReducedFiniteRetract
 
+/-!
+# FiveWordProductRetraction
+
+Finite coordinate box embeddings into reduced products of increasing five-word boxes.
+-/
+
 namespace W868.FiveWordRamsey
 
 open Filter W868.ReducedGraphs

@@ -2,6 +2,12 @@ import W868Draft.FiveWordCayleyGraph
 import W868Draft.FiveWordCoordinateBridge
 import W868Draft.FiveWordCertificate
 
+/-!
+# FiveWordSharpGap
+
+The five-word graph is four-clique-free and exhibits the sharp gap between finite edge palettes and countable triangle-free covers.
+-/
+
 namespace W868.FiveWordRamsey
 
 theorem graph_cliqueFree : graph.CliqueFree 4 := by
