@@ -4,6 +4,7 @@ on:
   push:
     branches: [swarm/problem-Erdos1052.erdos_1052]
     paths:
+      - .github/workflows/erdos1052-common-successors.yml
       - lemmas/UnitaryCommonSuccessors.lean
       - verification/erdos1052/level24/common-successor/canonical-request.json
 
@@ -112,6 +113,9 @@ jobs:
           done
           cat > Audit.lean <<'LEAN'
           import UnitaryRecurringCommonFactor
+
+          /-! Audit the named common-factor theorems and their allowed axioms. -/
+
           #print axioms UnitaryCommonSuccessors.common_dvd
           #print axioms UnitaryCommonSuccessors.level24_common_not_prime
           #print axioms UnitaryCommonSuccessors.even_level_common_not_prime
