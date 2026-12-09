@@ -1,4 +1,4 @@
-name: Kernel-check the five exact Sun outliers through 100 million
+name: Kernel-check repaired separated Sun summands with bounded marks
 'on':
   push:
     branches: ['verification/w47-windows-40-digit-shell-pilot']
@@ -16,12 +16,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: tharunekam/math-work
-          ref: 84c86736d15ded66a6b8766226e202922e837945
+          ref: 033eef988acad1c8d28627c8578d9ca3bb3b0578
           path: proofs
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/math-fleet/workers/w47/runs/a154258/bit-prefix/hundred-million/*
             /research/math-fleet/workers/w47/runs/a154258/full-summatory/MarkedSeparation.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -29,13 +28,6 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
-      - name: Verify all 1,420 least-offset histogram bins by packed prime masks
-        run: |
-          set -euo pipefail
-          mkdir -p results
-          folder="proofs/research/math-fleet/workers/w47/runs/a154258/bit-prefix/hundred-million"
-          node "$folder/replay-bits.cjs" "$folder/histograms.json" > results/replay.json
-          diff -u "$folder/independent-replay.json" results/replay.json
       - name: Install the pinned native ARM64 Lean compiler
         run: |
           set -euo pipefail
@@ -56,20 +48,20 @@ jobs:
           set -euo pipefail
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | shasum -a 256 --check
-          lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Data.Nat.Prime.Basic Mathlib.Algebra.Group.Even Mathlib.Tactic > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          lake exe cache get Mathlib.Tactic > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-      - name: Kernel-check five exact thresholds, five minimizers and prime certificates
+      - name: Kernel-check the geometric separation lemma
         run: |
           set -euo pipefail
           python3 -X utf8 -I - <<'PY'
           import hashlib, json, pathlib, re, subprocess, time
           root = pathlib.Path.cwd()
           formal, results = root/"formal", root/"results"
-          directories = {"ExactOffset":"research/math-fleet/workers/w47/runs/a154258/bit-prefix/hundred-million/","Point51286929":"research/math-fleet/workers/w47/runs/a154258/bit-prefix/hundred-million/","Point64809317":"research/math-fleet/workers/w47/runs/a154258/bit-prefix/hundred-million/","Point74299169":"research/math-fleet/workers/w47/runs/a154258/bit-prefix/hundred-million/","Point86324222":"research/math-fleet/workers/w47/runs/a154258/bit-prefix/hundred-million/","Point94478604":"research/math-fleet/workers/w47/runs/a154258/bit-prefix/hundred-million/","MarkedSeparation":"research/math-fleet/workers/w47/runs/a154258/full-summatory/"}
-          pins = {"ExactOffset":"a88ae041c8d0699970bf2dfaa7113c4550340c18","Point51286929":"c6a1d64a4918c5b615603571962cec7b19585a2f","Point64809317":"f6c86f9370c584c57e26b9f5e37640d22f7c03ce","Point74299169":"0389bc7243c696544520cc0616306c97c40534b5","Point86324222":"3c7164d52fb9d215f81d84804d835051f828ee8c","Point94478604":"7ecd1e917a413911d08905e32ffb77e6d72dae9a","MarkedSeparation":"777dc8bb4d08eb2a7832c0804ce68667fbad14c4"}
+          directories = {"MarkedSeparation":"research/math-fleet/workers/w47/runs/a154258/full-summatory/"}
+          pins = {"MarkedSeparation":"c5037674faa6ab87249ddc1fdb7c2b4b9169e810"}
           version = (results/"lean-version.txt").read_text().strip()
           assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
-          expected = {"ExactOffset":3,"Point51286929":3,"Point64809317":3,"Point74299169":3,"Point86324222":3,"Point94478604":3,"MarkedSeparation":1}
+          expected = {"MarkedSeparation":1}
           reports = []
           for name, blob in pins.items():
               data = (root/"proofs"/directories[name]/(name+".lean")).read_bytes()
@@ -88,18 +80,18 @@ jobs:
               audits += [(theorem, "") for theorem in re.findall(r"'([^']+)' does not depend on any axioms",log)]
               valid = run.returncode==0 and len(audits)==expected[name] and not re.search(r"sorryAx|warning:|error:",log)
               valid = valid and all(not items or set(items.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for _,items in audits)
-              report = {"name":name,"source_pin":"84c86736d15ded66a6b8766226e202922e837945","git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),"lean":version,"command":cmd,"exit":run.returncode,"valid":valid,"seconds":round(time.monotonic()-start,3),"stdout":log}
+              report = {"name":name,"source_pin":"033eef988acad1c8d28627c8578d9ca3bb3b0578","git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),"lean":version,"command":cmd,"exit":run.returncode,"valid":valid,"seconds":round(time.monotonic()-start,3),"stdout":log}
               reports.append(report)
               (results/"receipts.json").write_text(json.dumps(reports,indent=2)+"\n")
               print(name,run.returncode,valid,log,flush=True)
           if not all(report["valid"] for report in reports):
               raise SystemExit(1)
           PY
-      - name: Preserve every Lean transcript and independent numerical certificate
+      - name: Preserve the source and complete native checker transcript
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: W47-A154258-five-exact-pointwise-budgets
+          name: W47-A154258-marked-separation-repair
           path: results/
           if-no-files-found: error
           retention-days: 30
