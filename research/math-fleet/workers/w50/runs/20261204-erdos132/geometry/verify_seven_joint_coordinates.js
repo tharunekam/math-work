@@ -1,6 +1,6 @@
 "use strict";
 const {circleField,rationalCircleField,offaxisCircleFamily,axialCircleFamily,rootAtoms,extendRootAtoms}=require("./verify_eight_seven_chords.js");
-function jointSeven(chart){
+function jointSeven(chart,options={}){
   const h=chart.h,sites=chart.sites,k=1+Math.max(...sites.map(v=>v[0])),degree=2*(k-1);
   const miss=Array.from({length:k*h},(_,i)=>i).filter(i=>!sites.some(([l,j])=>l*h+j===i));
   const ring=circleField(2*h),{one,zero,root,scale,plus,minus,times,shift,gcd,quo,pack}=ring;
@@ -41,9 +41,13 @@ function jointSeven(chart){
     allAtoms.push({polynomial:pack(P),sites:points.map(({x,y,d})=>({x,y,d}))});
   }
   for(const atom of rootAtoms(ring,rows.map(r=>r.p)))visit(atom);
-  const end=extendRootAtoms({h,k,miss,pinnedCount:7,a:allAtoms},ring);
+  const end=extendRootAtoms({h,k,miss,pinnedCount:7,a:allAtoms,...options},ring);
   return {h,k,miss,offPolynomials:off.polynomials.length,offRecords,axialRecords,atoms:allAtoms.length,terminal:end.length,
     classes:end.reduce((a,v)=>(a[v.maximum]=(a[v.maximum]||0)+1,a),{}),maximum:Math.max(8,...end.map(r=>r.maximum))};
 }
+module.exports={jointSeven};
+if(require.main===module){
 const charts=require("./seven-angular-charts.json").charts.continuous;
 for(const i of process.argv.slice(2).map(Number))console.log(JSON.stringify({index:i,...jointSeven(charts[i])}));
+
+}
