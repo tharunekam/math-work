@@ -1,4 +1,4 @@
-name: Verify Sun through one hundred million and characterize the five old-budget exceptions
+name: Verify repaired Sun hundred-million aggregate with durable native checkpoints
 on:
   push:
     branches: [verification/w47-windows-40-digit-shell-pilot]
@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ba33ced913eb4dd2f04e211d7921351533c6c850
+          ref: 81cd3ff73602d9af323e45ac23ae27be7cc24da2
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -40,6 +40,12 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+      - name: Validate the repaired aggregate and checkpoint program
+        run: |
+          set -euo pipefail
+          test "$(git -C proof rev-parse HEAD)" = 81cd3ff73602d9af323e45ac23ae27be7cc24da2
+          python3 -m py_compile "proof/research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/archive_native_checkpoint.py"
+          echo "c5c4ad316caf956c93ab078ce62cc655d62f717f51789683742d2f7a44e6fded  proof/research/math-fleet/workers/w47/runs/a154258/bit-prefix/hundred-million/HundredMillionBudget.lean" | shasum -a 256 --check
       - name: Verify the exact sixty-million-input extension and all histogram bins
         run: |
           set -euo pipefail
@@ -73,6 +79,11 @@ jobs:
           export W47_PINNED_LEAN_EXE="$(command -v lean)"
           python3 -X utf8 "proof/research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/stock_replay.py" --proof proof --baseline baseline --formal formal --results results --through 100000000
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Preserve every native build output with source and compiler identities
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -X utf8 "proof/research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/archive_native_checkpoint.py" --results results --proof proof --formal formal --baseline baseline
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -82,4 +93,9 @@ jobs:
             results/runner/public-receipts/
             results/lean-version.txt
             results/packed-replay.json
+            results/native-checkpoint.tar.zst
+            results/native-checkpoint-manifest.json
+            results/native-checkpoint-sha256.txt
+          compression-level: 0
+          if-no-files-found: error
           retention-days: 30
