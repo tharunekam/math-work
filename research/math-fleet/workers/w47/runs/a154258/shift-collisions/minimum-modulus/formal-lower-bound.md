@@ -27,3 +27,5 @@ The actual generator produced 4,297 nodes for all 255 sample shifts and all 5,14
 The search uses the original profile generator and an explicit global tie order. The resulting search count can differ from the older verifier's stable inherited tie order. The certificate is in `ten-factor-certificate.json`, its exact finite profiles are in `ten-factor-profiles.json`, and the runnable generator is `generate-cover-certificate.cjs`. The original profile verifier now exports its existing functions while retaining its standalone verification entry point.
 
 The concrete certificate and its general soundness proofs still require native Lean compilation and kernel evaluation. Their numerical proof-rule replay is recorded in `ten-factor-certificate-receipt.json`.
+
+The capacity framework now also proves the bound from a finite support for nonzero label weights. The concrete certificate uses at most eight such weights at any leaf. This avoids repeatedly enumerating every live label during kernel checking. Nine covering-framework audits and eleven gcd/stripping audits await native compilation. The covering module uses focused Mathlib imports.

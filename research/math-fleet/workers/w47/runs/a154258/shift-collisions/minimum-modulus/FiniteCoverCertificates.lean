@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Union
+import Mathlib.Tactic
 
 namespace A154258.FiniteCoverCertificates
 
@@ -115,6 +118,36 @@ theorem noCover_of_capacity (mask : κ → Finset ι) (label : κ → λ)
   exact (not_lt_of_ge (capacity_upper_bound mask label universe budget allowed
     threshold weight pairs capacities cover)) short
 
+/-- A small declared support bounds the total weight without enumerating every live label. -/
+theorem capacity_upper_bound_of_support (mask : κ → Finset ι) (label : κ → λ)
+    (universe : Finset ι) (budget : Nat) (allowed : Finset κ)
+    (threshold : Nat) (weight : λ → Nat) (support : Finset λ)
+    (pairs : 2 ≤ threshold)
+    (capacities : ∀ choice ∈ allowed,
+      (universe ∩ mask choice).card ≤ threshold + weight (label choice))
+    (supported : ∀ color, weight color ≠ 0 → color ∈ support)
+    (cover : Coverable mask label universe budget allowed) :
+    universe.card ≤ threshold * budget + ∑ color ∈ support, weight color := by
+  have weight_bound :
+      (∑ color ∈ allowed.image label, weight color) ≤
+        ∑ color ∈ support, weight color :=
+    Finset.sum_le_sum_of_ne_zero (fun color _ nonzero => supported color nonzero)
+  exact (capacity_upper_bound mask label universe budget allowed threshold weight
+    pairs capacities cover).trans (Nat.add_le_add_left weight_bound _)
+
+theorem noCover_of_supported_capacity (mask : κ → Finset ι) (label : κ → λ)
+    (universe : Finset ι) (budget : Nat) (allowed : Finset κ)
+    (threshold : Nat) (weight : λ → Nat) (support : Finset λ)
+    (pairs : 2 ≤ threshold)
+    (capacities : ∀ choice ∈ allowed,
+      (universe ∩ mask choice).card ≤ threshold + weight (label choice))
+    (supported : ∀ color, weight color ≠ 0 → color ∈ support)
+    (short : threshold * budget + ∑ color ∈ support, weight color < universe.card) :
+    ¬ Coverable mask label universe budget allowed := by
+  intro cover
+  exact (not_lt_of_ge (capacity_upper_bound_of_support mask label universe budget
+    allowed threshold weight support pairs capacities supported cover)) short
+
 /-- Branch on one profile while enforcing its unique label in the inclusion branch. -/
 theorem coverable_branch (mask : κ → Finset ι) (label : κ → λ)
     (universe : Finset ι) (budget : Nat) (allowed : Finset κ) (choice : κ)
@@ -208,5 +241,7 @@ theorem Certificate.sound (mask : κ → Finset ι) (label : κ → λ)
 #print axioms coverable_branch
 #print axioms noCover_of_branch
 #print axioms Certificate.sound
+#print axioms capacity_upper_bound_of_support
+#print axioms noCover_of_supported_capacity
 
 end A154258.FiniteCoverCertificates
