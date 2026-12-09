@@ -23,3 +23,13 @@ The checker records the source hash, compiler output, exit status, axiom audit a
 Every coordinate prime is odd, and each eligible label is an odd prime. Extend each of the two coprime modulus lists with 2. This halves both absolute quotient bounds. Simultaneously reversing their signs preserves all prime divisors of the nonzero witness, which allows the upper quotient to be positive. The integer witness bound becomes one eighth of the former estimate. In a replay of 112,740 ordered collisions, 56,370 used each sign. The 945 test rows contained 2,910,316 oriented candidates versus 24,835,352 original signed candidates.
 
 The doubled low modulus gives $V_s+1\le L_k+L_s$. Taking $L_k=\lfloor cV_k-1\rfloor$ and $D_k=\lfloor cV_k-8\rfloor$ now suffices, since the exact rate identity gives $(3+c)(2+c)=7+3c>8$. Every discarded prime is counted, and the weight of all discarded labels through height $K$ is bounded by $8\cdot2^{D_K}$. The seven-bit reserve pays the sixteenfold prime-supply margin exactly. The distinct one-bit construction gives the same rational exponents and improves the stated all-cutoff factor of two. Independent integer-square-root replay covers 393,384 height pairs. The combined native run is [48217719923](https://github.com/tharunekam/math-work/actions/runs/48217719923).
+
+## Exact deficit at the first remaining registered index
+
+Index 12 asks for exponent 5/12. For unlifted volume caps, write L(X)=floor(5X/12)−1, D(X)=L(X)−7, R(X)=5X mod 12 and Q=L(X)+L(Y)−Y−1. If the doubled low modulus fits, the additional row saving S=max(0,2(L(X)+L(Y))−X−D(X)) is exactly characterized by
+
+    84 S = max(0, X − 120 Q − 17 R(X) − 24 R(Y) − 24).
+
+An odd low modulus above one lies strictly above its lower binary endpoint, so Q is at least one. At Q=1 the absolute lower quotient can only be one. At the arithmetic volume pairs X=144+84n, Y=96+60n the required saving is exactly n bits. This identifies the worst case of the counting estimate. It does not assert that the corresponding word collisions occur.
+
+To attain the endpoint exponent itself, a height-dependent label bonus must cover the next-stage capacity and the prime-count denominator. For the stated bounds the least bonus is floor((10k+67+29w+R(X))/12), where w is the stage coding width. The exact two-height identity for upper and lower bonuses P,T adds 204P+288T to the deficit numerator. With the required surviving-prime supply, the Lean theorem gives N^10 ≤ A(N)^24 for every cutoff in the stage. Establishing that supply in the residual rows remains open. Checked 8,345,577 volume pairs, 68,500 endpoint thresholds and 44,850 identities for registered rational rates. [Native run](https://github.com/tharunekam/math-work/actions/runs/48218853764).
