@@ -106,9 +106,9 @@ theorem rational_action (f : R →+* F) (X Y : F) (nonzero : Y ≠ 0)
     · obtain ⟨r, rfl⟩ := h
       rw [coefficients]
       exact constant_mem f X Y (σ r)
-    · have cases : z = X ∨ z = Y ∨ z = Y⁻¹ := by
+    · have coordinate_cases : z = X ∨ z = Y ∨ z = Y⁻¹ := by
         simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using h
-      rcases cases with rfl | rfl | rfl
+      rcases coordinate_cases with rfl | rfl | rfl
       · rw [← hx]
         exact movedX.property
       · rw [← hy]

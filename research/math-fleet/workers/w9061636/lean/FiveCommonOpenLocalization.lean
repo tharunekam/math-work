@@ -90,9 +90,9 @@ theorem common_open_localization {R F A : Type*}
     rcases hz with constants | coordinates
     · obtain ⟨r, rfl⟩ := constants
       exact ⟨algebraMap B A (scalar P r), (on_base _).trans (gc r)⟩
-    · have cases : z = X ∨ z = Y ∨ z = Y⁻¹ := by
+    · have coordinate_cases : z = X ∨ z = Y ∨ z = Y⁻¹ := by
         simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using coordinates
-      rcases cases with rfl | rfl | rfl
+      rcases coordinate_cases with rfl | rfl | rfl
       · exact ⟨algebraMap B A (xcoord P), (on_base _).trans gx⟩
       · exact ⟨algebraMap B A (ycoord P), (on_base _).trans gy⟩
       · exact ⟨q, inverse⟩
