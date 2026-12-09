@@ -52,6 +52,7 @@ theorem registered_reciprocal_model (y k : ℤ)
       (∀ j, (V j : R) = D j.succ * bi) ∧
       wildAutomorphism a (r 0) = r 1 ∧ tameAutomorphism a i hi (r 0) = r 0 ∧
       (oddBranch λ A V).map (residue a) = X ^ 5 - X ∧
+      residue a (oddScale A V : R) = -1 ∧ residue a (V 0 : R) = 1 ∧
       (D 1 * bi) * oddRoots λ A V 1 = (oddScale A V : R) ∧
       let x := (U - h (r 0)) / h (λ * b)
       let v := W / h (eta a ^ 5 * b ^ 3)
@@ -78,6 +79,18 @@ theorem registered_reciprocal_model (y k : ℤ)
   obtain ⟨bi, A, V, inverse, zeroD, valueA, valueV, closed, pole⟩ :=
     registered_pointed_units y hc s r D small clustered differences reduced
   obtain ⟨wild_root, tame_root⟩ := chosen_galois_roots y k hc i hi r near roots
+  have residue_inverse : residue a b * residue a bi = 1 := by
+    simpa only [map_mul, map_one] using congrArg (residue a) inverse
+  have residueA : residue a (A : R) = 1 := by
+    rw [valueA, map_mul, map_sub, clustered, small, sub_zero, residue_inverse]
+  have residueV (j : Fin 4) : residue a (V j : R) = (j.succ.val : ZMod 5) := by
+    rw [valueV, map_mul, reduced]
+    calc
+      _ = (residue a b * residue a bi) * (j.succ.val : ZMod 5) := by ring
+      _ = _ := by rw [residue_inverse, one_mul]
+  have residueD : residue a (V 0 : R) = 1 := residueV 0
+  obtain ⟨residueL, _, _⟩ := odd_branch_reduction (residue a) λ A V
+    (by simp [λ]) residueA residueV
   have hinj : Function.Injective h := c.injective.comp injective
   have lambda_nonzero : h λ ≠ 0 := by
     simpa only [map_zero] using
@@ -140,7 +153,7 @@ theorem registered_reciprocal_model (y k : ℤ)
     exact reciprocal_abscissa_transcendental U (f (r 0))
       (f ((oddScale A V : R) * (λ * b))) U_transcendental scale_nonzero
   exact ⟨s, r, D, bi, A, V, inverse, differences, zeroD, valueA, valueV,
-    wild_root, tame_root, closed, pole, equation, x_nonzero, v_nonzero,
+    wild_root, tame_root, closed, residueL, residueD, pole, equation, x_nonzero, v_nonzero,
     Y_nonzero, X_transcendental⟩
 
 #print axioms embedded_polynomial_injective

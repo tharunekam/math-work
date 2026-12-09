@@ -59,6 +59,7 @@ theorem registered_common_open_actions (y k : ℤ)
     let W := g (ycoord P)
     ∃ (r₀ : R) (A : Rˣ) (V : Fin 4 → Rˣ),
       (oddBranch λ A V).map (residue a) = X ^ 5 - X ∧
+      residue a (oddScale A V : R) = -1 ∧ residue a (V 0 : R) = 1 ∧
       let x := (U - h r₀) / h (λ * b)
       let v := W / h (eta a ^ 5 * b ^ 3)
       let L : Bˣ := Units.map jA (oddScale A V)
@@ -104,7 +105,7 @@ theorem registered_common_open_actions (y k : ℤ)
   let U := g (xcoord P)
   let W := g (ycoord P)
   obtain ⟨s, r, D, bi, A, V, inverse, differences, zeroD, valueA, valueV,
-    wild_root, tame_root, closed, pole, equation, x_nonzero, v_nonzero,
+    wild_root, tame_root, closed, residueL, residueD, pole, equation, x_nonzero, v_nonzero,
     Y_nonzero, transcendental⟩ :=
       registered_reciprocal_model y k hc i hi (jB.comp jA) injective
   let x := (U - h (r 0)) / h (λ * b)
@@ -181,7 +182,7 @@ theorem registered_common_open_actions (y k : ℤ)
   obtain ⟨DQ, χQ, denominatorQ, restrictionQ, actionQX, actionQY⟩ :=
     reciprocal_tame_action f σQ ΦQ coefficientQ z t L fifth x v
       x_nonzero v_nonzero tame_x tame_y n positiveQ finiteQ
-  refine ⟨r 0, A, V, closed, ?_, Y_nonzero, transcendental, ΦT, ΦQ,
+  refine ⟨r 0, A, V, closed, residueL, residueD, ?_, Y_nonzero, transcendental, ΦT, ΦQ,
     fieldT, fieldQ, fixTU, fixTW, fixQU, fixQW, finiteT, finiteQ, DT, DQ, χT, χQ,
     denominatorT, denominatorQ, restrictionT, restrictionQ,
     actionTX, actionTY, actionQX, actionQY⟩
