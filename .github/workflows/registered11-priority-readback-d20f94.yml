@@ -1,0 +1,107 @@
+name: Read live priority for three registered eleven proofs
+on:
+  push:
+    branches: [verification/e1052-registered11-windows-d20f94]
+    paths: ['.github/workflows/registered11-priority-readback-d20f94.yml']
+permissions:
+  contents: read
+jobs:
+  public-receipts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Check live signed and pending views and verify every receipt hash
+        shell: bash
+        run: |
+          python3 -I - <<'PYTHON'
+          from datetime import datetime, timezone
+          from hashlib import sha256
+          from pathlib import Path
+          import gzip
+          import json
+          import time
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+          
+          paths = ["proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.H1.R1.H2.R1.H1.lean","proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.H2.R1.H1.R1.H1.lean","proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.H2.R1.H2.R1.H1.lean"]
+          anchor = { "seq": 69421, "hash": "dbbd0fadb720a4725761e6349705bc54629d40b4b026292a957ddc9e2f2b4330" }
+          base = "https://lefttosolve.com/api/"
+          out = Path("receipt-audit")
+          out.mkdir()
+          
+          def get(endpoint, **args):
+              url = base + endpoint + ("?" + urlencode(args) if args else "")
+              for attempt in range(3):
+                  try:
+                      with urlopen(Request(url, headers={"Accept": "application/json", "User-Agent": "Registered11-Priority-Readback/1.0"}), timeout=45) as response:
+                          return json.load(response)
+                  except Exception:
+                      if attempt == 2:
+                          raise
+                      time.sleep(4 * (attempt + 1))
+          
+          def save(name, data):
+              (out / name).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+          
+          def views():
+              both = get("queue", view="earliest", paths=",".join(paths))
+              pending = get("pending", view="earliest", paths=",".join(paths), by="fleet-audit-readonly")
+              assert both.get("live") is True and both.get("enabled") is True
+              assert isinstance(both.get("earliest"), dict)
+              assert isinstance(pending.get("earliest"), dict) and pending.get("asOf")
+              return {"signed": both, "pending": pending}
+          
+          initial = views()
+          save("initial-views.json", initial)
+          print("INITIAL_VIEWS", json.dumps(initial, separators=(",", ":")), flush=True)
+          head = get("receipts", after=anchor["seq"] - 1, limit=1)
+          row = head["receipts"][0]
+          assert row["seq"] == anchor["seq"] and row["entryHash"] == anchor["hash"]
+          assert sha256(row["line"].encode()).hexdigest() == anchor["hash"]
+          print("AUTHENTICATED_CHECKPOINT", json.dumps(anchor), "ADVERTISED_HEAD", json.dumps(head["head"]), flush=True)
+          seq, digest = 0, "0" * 64
+          matches = []
+          seen_anchor = False
+          stamp = None
+          with gzip.open(out / "verified-receipts.ndjson.gz", "wt", encoding="utf-8", compresslevel=3) as chain:
+              stop = head["head"]
+              for sweep in range(3):
+                  while seq < stop["seq"]:
+                      page = get("receipts", after=seq, limit=min(1000, stop["seq"] - seq))
+                      rows = page["receipts"]
+                      assert rows and all(r["seq"] <= stop["seq"] for r in rows), (seq, stop)
+                      for item in rows:
+                          fields = item["line"].split(" ")
+                          assert len(fields) == 10 and fields[0] == "r1"
+                          assert int(fields[1]) == item["seq"] == seq + 1
+                          assert fields[9] == digest and sha256(item["line"].encode()).hexdigest() == item["entryHash"]
+                          seq, digest, stamp = item["seq"], item["entryHash"], fields[2]
+                          if seq == anchor["seq"]:
+                              assert digest == anchor["hash"]
+                              seen_anchor = True
+                          if fields[4] in paths:
+                              matches.append({"seq": seq, "receivedAt": stamp, "handle": fields[3], "path": fields[4], "gitBlob": fields[5], "submission": fields[7], "hash": digest})
+                          chain.write(json.dumps(item, separators=(",", ":")) + "\n")
+                  assert digest == stop["hash"], (seq, digest, stop)
+                  if sweep == 2:
+                      break
+                  newstop = get("receipts", after=seq, limit=1)["head"]
+                  if newstop == stop:
+                      break
+                  assert newstop["seq"] >= seq
+                  stop = newstop
+          assert seen_anchor
+          last = views()
+          result = {"observed_at": datetime.now(timezone.utc).isoformat(), "paths": paths, "anchor": anchor, "from_genesis": True,
+                    "through": {"seq": seq, "hash": digest, "receivedAt": stamp}, "matches": matches, **last}
+          save("result.json", result)
+          print("VERIFIED_LIVE_PRIORITY", json.dumps(result, separators=(",", ":")), flush=True)
+          PYTHON
+      - name: Preserve public chain and exact path observations
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: registered11-live-priority-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipt-audit/
+          if-no-files-found: error
+          retention-days: 30
