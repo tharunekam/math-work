@@ -1,6 +1,6 @@
 'use strict';
 const {pp,old}=require('./moving-124-polynomials.js');
-const {primitive,gcd,quotient,mul,add,scale}=pp;
+const {primitive,gcd,quotient,mul,add,sub,scale}=pp;
 function smallFactors(p){
  p=primitive(p);if(p.length<3)return [p];
  function divisors(x){x=x<0n?-x:x;let r=[];for(let i=1n;i*i<=x;i++)if(x%i===0n){r.push(i);if(i*i!==x)r.push(x/i);}return r;}
