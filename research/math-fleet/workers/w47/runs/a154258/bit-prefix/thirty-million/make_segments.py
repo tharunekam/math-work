@@ -51,16 +51,20 @@ end A154258.SegmentedPrimeCover
 """
     (out/'BudgetShiftRows.lean').write_text(text)
 
-def write_divisor_table(out):
+def write_divisor_table(out, ceiling=CEILING):
+    # Reproduce keepDivisor exactly. Above 79², its wheel includes composites.
+    wheel = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31,
+             37, 41, 43, 47, 53, 59, 61, 67, 71, 73)
+    page_count = (isqrt(ceiling) + 1 + 127) // 128
     groups = []
-    for start in range(0,43,3):
+    for start in range(0, page_count, 3):
         name = f"TrialGroup{start:02d}"
         groups.append(name)
         lines = ["import DivisorPages", "namespace A154258.SegmentedPrimeCover",
                  "set_option maxRecDepth 32768"]
-        for page in range(start,min(start+3,43)):
+        for page in range(start,min(start+3, page_count)):
             vals = [q for q in range(max(2,128*page),128*(page+1))
-                    if all(q%i for i in range(2,isqrt(q)+1))]
+                    if all(q == d or q % d for d in wheel)]
             lines.append(f"def trial{page} : List Nat := {vals}")
             lines.append(f"theorem trial_eq{page} : divisorPage {page} = trial{page} := by decide +kernel")
         lines.append("end A154258.SegmentedPrimeCover")
@@ -108,8 +112,11 @@ end A154258.SegmentedPrimeCover.{tag}
     (out/f'Segment{start}.lean').write_text(source)
     return dict(start=start,end=end,origin=origin,lower=lower,width=width,qs=qs,max_shift=u,prime_bits=flags.bit_count())
 
-def segments():
-    for a,b in [(CAP+1,4_004_000),(4_004_001,CEILING)]:
+def segments(ceiling=CEILING):
+    blocks = [(CAP+1, 4_004_000), (4_004_001, CEILING)]
+    if ceiling > CEILING:
+        blocks.append((CEILING + 1, ceiling))
+    for a,b in blocks:
         for start in range(a,b+1,100_000):
             yield (start,min(start+99_999,b))
 
@@ -117,14 +124,15 @@ if __name__ == '__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--pilot', action='store_true')
     parser.add_argument('--output',type=Path,default=HERE/'generated')
+    parser.add_argument('--through', type=int, choices=[CEILING, 40_000_000], default=CEILING)
     args=parser.parse_args()
     args.output.mkdir(exist_ok=True,parents=True)
     rows=shift_rows()
     assert len(rows)==277
     write_rows(args.output,rows)
-    write_divisor_table(args.output)
-    packed=prime_bytes(CEILING)
-    intervals=list(segments())
+    write_divisor_table(args.output, args.through)
+    packed=prime_bytes(args.through)
+    intervals=list(segments(args.through))
     if args.pilot:
         intervals=[(a,b) for a,b in intervals if a in (196444,4004001,17504001,29904001)]
     manifest=[write_segment(args.output,packed,rows,a,b) for a,b in intervals]

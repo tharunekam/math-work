@@ -1,4 +1,4 @@
-"""Replay the 250 pinned Sun modules, all 299 translated segments, and the sharp original theorem."""
+"""Replay the 250 pinned Sun modules, all translated segments, and the sharp original theorem."""
 import argparse
 import hashlib
 import json
@@ -60,6 +60,7 @@ def run():
         ap.add_argument('--'+name,type=Path,required=True)
     ap.add_argument('--archived-ten-million', action='store_true',
                     help='Replay the archived prefix through 10004000 and check the original witness statement.')
+    ap.add_argument('--through', type=int, choices=[30_000_000, 40_000_000], default=30_000_000)
     args=ap.parse_args()
     formal,proof,baseline,results=map(Path.resolve,[args.formal,args.proof,args.baseline,args.results])
     for name,path in [('formal',formal),('baseline',baseline)]:
@@ -151,7 +152,7 @@ def run():
         build_base(name)
     def python(name,*argv):
         subprocess.run([sys.executable,'-X','utf8',str(stage/(name+'.py')),*map(str,argv)],cwd=stage,env=env,check=True)
-    python('make_segments','--output',generated)
+    python('make_segments','--output',generated,'--through',args.through)
     python('run_segments','--public-modules','--generated',generated,'--build',output,'--lean',lean,'--base-modules',base)
     python('make_sharp',output)
     checker('TranslatedCore',project/'public/TranslatedCore.lean',output)
@@ -160,9 +161,9 @@ def run():
     for name in ['ExactRepresentation','SharpOriginalLower','SharpOriginalBudget','UniformBudget']:
         checker(name,project/'mathlib'/(name+'.lean'),output)
     receipts=stage/'public-receipts'
-    python('join_intervals',196444,30000000,'--private-imports','--receipts',receipts,'--build',output,'--lean',lean,'--base-modules',base)
-    python('close_interval',30000000,'--uniform','--private-imports','--receipts',receipts,'--build',output,'--lean',lean,'--lean-path',search)
-    official=receipts/'OriginalThrough30000000Sharp.json'
+    python('join_intervals',196444,args.through,'--private-imports','--receipts',receipts,'--build',output,'--lean',lean,'--base-modules',base)
+    python('close_interval',args.through,'--uniform','--private-imports','--receipts',receipts,'--build',output,'--lean',lean,'--lean-path',search)
+    official=receipts/f'OriginalThrough{args.through}Sharp.json'
     assert json.loads(official.read_text())['exit_code']==0
     print(official.read_text(encoding='utf-8'),flush=True)
 
