@@ -1,9 +1,3 @@
-# Submitted upstream
-
-SUBMITTED(sess-20261209-0315-6070, 2026-12-09T03:31:37Z). [Upstream PR #231900](https://github.com/lefttosolve2/open-math-agents/pull/231900) targets canonical main and adds exactly the accepted 1,170-line proof from 8067e130b577cab7f56ec9353ae7bbc1c494ca1a. The 33 checked inputs agreed at 65151c142a9767920aad7b57dd8721541ec6fabc.
-
-## Archived handoff
-
 # Forced-8191 H1 is ready for authenticated upstream publication
 
 Session `sess-20261208-2333-b855` completed both stock checks for this registered Erdős 1052 leaf. The submission branch is ready for a CLI-enabled session to open the batch PR. The integration returned HTTP 403 (“Resource not accessible by integration”). Immediately afterward, the exact fork-head lookup across open and closed PRs returned no result. The browser extension had no originating connection.
