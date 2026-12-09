@@ -1,7 +1,6 @@
 module
 prelude
 public import SchurCellPacking
-public import Mathlib.Order.Interval.Finset.Int
 public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 public import Mathlib.Data.Finset.Prod
 
@@ -29,7 +28,7 @@ theorem joint (A : Set Nat) (B : UnfoldedMixedShellCharge.Condition A) (T : Nat)
   let D := F.sigma (fun p => records A T p.1 p.2)
   let val (d : (p : Nat × Nat) × ((z : Nat) × (Nat × Nat))) : Int :=
     ((d.2.2.1+d.2.2.2 : Nat):Int)-d.2.1
-  let V := Finset.Icc (1-(T:Int)) (2*(T:Int)-2)
+  let V := (Finset.range (3*T-2)).image (fun k : Nat => (k:Int)+1-(T:Int))
   let H := (occupied A T).image (fun x : Nat => (x:Int))
   let Q := D.image val
   have data {i j z x y : Nat} (h : Sigma.mk (i,j) (Sigma.mk z (x,y)) ∈ D) :
@@ -70,6 +69,12 @@ theorem joint (A : Set Nat) (B : UnfoldedMixedShellCharge.Condition A) (T : Nat)
       (member.mp xm).1 (member.mp ym).1 (Finset.mem_filter.mp uh).2 (member.mp xm).1
       (member.mp zm).1 (member.mp xm).1 zx zy same
     exact zx wreck.1
+  have vmem {v : Int} (lo : 1-(T:Int)≤v) (hi : v≤2*(T:Int)-2) : v∈V := by
+    let k := (v+(T:Int)-1).toNat
+    have hk : (k:Int)=v+(T:Int)-1 := Int.toNat_of_nonneg (by omega)
+    refine Finset.mem_image.mpr ⟨k,Finset.mem_range.mpr ?_,?_⟩
+    · omega
+    · omega
   have included : Q∪H⊆V := by
     intro v hv
     rcases Finset.mem_union.mp hv with rq|rh
@@ -79,11 +84,11 @@ theorem joint (A : Set Nat) (B : UnfoldedMixedShellCharge.Condition A) (T : Nat)
       obtain ⟨_,yl,yu⟩ := member.mp ym
       obtain ⟨_,zl,zu⟩ := member.mp zm
       rw [Nat.add_mul] at zl zu
-      change ((x+y : Nat):Int)-z∈Finset.Icc (1-(T:Int)) (2*(T:Int)-2)
-      exact Finset.mem_Icc.mpr ⟨by omega,by omega⟩
+      change ((x+y : Nat):Int)-z∈V
+      exact vmem (by omega) (by omega)
     · obtain ⟨x,xh,rfl⟩ := Finset.mem_image.mp rh
       have hi := (Finset.mem_Icc.mp (Finset.mem_filter.mp xh).1).2
-      exact Finset.mem_Icc.mpr ⟨by omega,by omega⟩
+      exact vmem (by omega) (by omega)
   have hsize : H.card=(occupied A T).card := by
     apply Finset.card_image_of_injOn
     intro x _ y _ eq
@@ -91,8 +96,11 @@ theorem joint (A : Set Nat) (B : UnfoldedMixedShellCharge.Condition A) (T : Nat)
   have qsize : Q.card=∑ p ∈ F,(records A T p.1 p.2).card := by
     exact (Finset.card_image_of_injOn inj).trans (Finset.card_sigma _ _)
   have vsize : V.card=3*T-2 := by
-    rw [show V=Finset.Icc (1-(T:Int)) (2*(T:Int)-2) from rfl,Int.card_Icc]
-    omega
+    have shiftInj : Set.InjOn (fun k : Nat => (k:Int)+1-(T:Int))
+        (Finset.range (3*T-2) : Set Nat) := by
+      intro k _ l _ eq
+      omega
+    exact (Finset.card_image_of_injOn shiftInj).trans Finset.card_range
   have total := Finset.card_le_card included
   rwa [Finset.card_union_of_disjoint off,hsize,qsize,vsize] at total
 
