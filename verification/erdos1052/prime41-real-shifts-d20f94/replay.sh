@@ -63,7 +63,7 @@ done
 # Read all five newly built modules in the audit.
 {
   for module in "${modules[@]}"; do printf 'import %s\n' "$module"; done
-  printf '\nset_option pp.width 1200\n'
+  printf '\nset_option format.width 1200\n'
   prefix=Erdos1052.Prime41LogEnclosures
   for name in real_euler_one_of_integer real_euler_five_of_integer first_real_hit_one first_real_hit_five least_real_euler_one least_real_euler_five; do
     printf '#print axioms %s.%s\n' "$prefix" "$name"
