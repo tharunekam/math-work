@@ -53,7 +53,9 @@ theorem roots_zero [Fintype K] : rootCount (0:K)=2 := by
   simp
 
 theorem roots_indicator [Fintype K] (a : K) :
-    rootCount a = (by classical exact if a ∈ (asHom (K:=K)).range then 2 else 0) := by
+    rootCount a = (by
+      classical
+      exact if a ∈ (asHom (K:=K)).range then 2 else 0) := by
   classical
   split_ifs with ha
   · have zero_mem : (0:K) ∈ Set.range (asHom (K:=K)) :=

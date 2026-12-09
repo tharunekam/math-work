@@ -63,8 +63,9 @@ For F4 each elliptic cubic has six points, and its Frobenius polynomial is
 
 `FreyEllipticQuotients.lean` contains polynomial identities, the two
 quotient maps, their involutions, the Weierstrass equations and coordinate
-reconstruction. Native verification is tracked separately. The all-extension
-count argument above is a mathematical proof in prose. The independent
+reconstruction. Native verification is tracked separately. `ArtinSchreierFibreCounts.lean` derives the index-two image and three-cover
+fibre count in every finite binary field. The assembly over the projective
+q-line and the identification of the exceptional fibres are proved in prose above. The independent
 finite-field program counts both original cubics and the original Frey curve,
 checks every fibre identity and the predicted recurrence up to F_(65536), and
 also enumerates every ordered pair of field elements directly up to F_(256).
