@@ -11,8 +11,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   inspect:
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
+    runs-on: macos-15
+    timeout-minutes: 55
     steps:
       - name: Look for an existing exact-path receipt
         id: intake
@@ -71,8 +71,10 @@ jobs:
                   if ' blob ' not in meta or not rel.lower().endswith(('.json','.md','.yaml','.yml','.txt','.jsonl')) or not (marker.search(rel.rsplit('/',1)[-1]) or re.search(r'/(?:claims?|reservations|handoffs?)/',rel,re.I) or rel.startswith('research/lefttosolve/'+target+'/')):
                       continue
                   ids.setdefault(meta.split()[2],[]).append([branch,rel])
-          if ids:
-              subprocess.run(['git','-C',str(fleet),'fetch','--quiet','--no-tags','--no-write-fetch-head','--filter=blob:none','origin','--stdin'],input=('\n'.join(ids)+'\n').encode(),check=True)
+          object_ids=list(ids)
+          for first in range(0,len(object_ids),256):
+              batch=object_ids[first:first+256]
+              subprocess.run(['git','-C',str(fleet),'fetch','--quiet','--no-tags','--no-write-fetch-head','--filter=blob:none','origin','--stdin'],input=('\n'.join(batch)+'\n').encode(),check=True)
           claims=[]
           for sha,records in ids.items():
               value=git(fleet,'cat-file','blob',sha)
