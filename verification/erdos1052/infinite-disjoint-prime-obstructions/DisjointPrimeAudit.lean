@@ -1,0 +1,6 @@
+module
+prelude
+import DisjointPrimeObstructions
+#print axioms UniformBinary.ObstructionAt.excludes_all_multipliers
+#print axioms UniformBinary.infinite_disjoint_prime_obstructions
+#print axioms UniformBinary.coprime_own_witness

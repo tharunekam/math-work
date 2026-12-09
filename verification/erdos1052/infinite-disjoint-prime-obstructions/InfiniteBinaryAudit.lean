@@ -1,0 +1,5 @@
+module
+prelude
+import InfiniteBinaryObstructions
+#print axioms InfiniteCoprimeSelection.select
+#print axioms UniformBinary.infinite_pairwise_obstructions

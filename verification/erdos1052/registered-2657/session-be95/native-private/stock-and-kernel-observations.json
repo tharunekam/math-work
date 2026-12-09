@@ -1,0 +1,136 @@
+{
+  "session_id": "sess-20261209-0023-be95",
+  "project": "Erdos1052.erdos_1052",
+  "case": "registered 2657 reduction and its arithmetic H1",
+  "report_kind": "Reconstruction from observed checker output, runtime samples and direct kernel receipts",
+  "upstream_base": "a4e10c75eff962e92a870b2acc40b2b39c11505f",
+  "checker_blob": "811104a5e4640936c6756b6af84cebb84c13f9bc",
+  "lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "stock_checker": {
+    "invocations": 2,
+    "argv": "bash tools/check.sh <registered 2657 reduction path> <verdict.json>",
+    "exit_codes": [
+      2,
+      2
+    ],
+    "verdicts": [
+      "fault",
+      "fault"
+    ],
+    "lint_errors": [
+      0,
+      0
+    ],
+    "timeout_seconds": 1200,
+    "phase": "lake build of the imported canonical parent before candidate elaboration",
+    "compiler_for_candidate_started": false,
+    "first_run": "Original source hashes and native caches for the first four ancestor modules checked before invocation.",
+    "second_run": {
+      "additional_verified_fc_root_olean_sha256": "260e47e0d099d07fc3b11be02829604c6701c4d0e1d78d1737531ce66f35db64",
+      "phase_wall_seconds": {
+        "lint": 2.37,
+        "prepare": 0.63,
+        "stage": 60.48,
+        "build": 1200.17,
+        "total": 1263.65
+      }
+    },
+    "reduction_candidate_sha256": "41d06bce5e217c881fe437907bc92e719c56f1758c8dbe0be23bfd791782fe1b",
+    "arithmetic_candidate_sha256": "4908f4dc05c7269e6558729d6f1f7455fe012ae87383f9b1c79f200c8b206b60"
+  },
+  "lake_diagnostic": {
+    "action": "lake -v build of the same imported module in an isolated writable overlay",
+    "cold": {
+      "timeout_seconds": 50,
+      "exit": 124,
+      "sample_seconds": 43.5,
+      "physical_bytes_read": 3878342656,
+      "rss_kib": 10740,
+      "observed_init_mappings": 1336,
+      "worker_wait": "filesystem page reads and ext4 lookups, interspersed with running",
+      "main_wait": "futex while worker traversed mappings"
+    },
+    "hot": {
+      "hash_verified_pinned_runtime_artifacts": 3790,
+      "verified_bytes": 640423020,
+      "sample_seconds": 1.5,
+      "physical_bytes_read": 116015104,
+      "rss_kib": 204884,
+      "hot_mapping_group": 3210,
+      "additional_liblake_shared_sha256": "b1d164bf248f35b9e9664e696f4cd05a79a7066065510fb9b459139c78beb354",
+      "exit_signal": "SIGKILL before a Lean child compiled the parent"
+    },
+    "interpretation": "The observed cold worker made filesystem progress while holding an acquired configuration-trace handle. The hot run reached package runtime imports faster. Memory pressure was observed on the host. The kernel did not report a cause for the kill.",
+    "native_ancestor_objects": {
+      "found": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "absent": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "scan_roots": [
+        "/workspace/scratch",
+        "/tmp",
+        "/dev/shm"
+      ]
+    }
+  },
+  "supplemental_kernel": {
+    "packet_sha256": "e471c4b5cfe8b5f549c85d4fb4b9cb4c086a3500b805965c940a3787beee7a5a",
+    "packet_bytes": 3812360,
+    "original_scope": {
+      "unchanged_mathlib_and_batteries_records": 3712,
+      "original_module_families": 237,
+      "original_package_files_with_hashes": 711,
+      "missing_dependency_names": 0,
+      "axiom_records_in_recovered_noncore_scope": 0
+    },
+    "first_full_rebuild": {
+      "workspace": "fresh empty temporary build directory",
+      "manifest_checked": true,
+      "compiled_and_individually_replayed_modules": 19,
+      "release_frontend": "lean -j1 -DElab.async=false -DwarningAsError=true with explicit pinned public core artifact paths",
+      "release_replay": "leanchecker --verbose <module>",
+      "exit": 0,
+      "final_audited_name": "OMA.solution",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "direct_receipts": {
+      "registered_reduction": {
+        "strict_exit": 0,
+        "strict_seconds": 0.532,
+        "replay_exit": 0,
+        "replay_seconds": 8.676,
+        "source_sha256": "bd02bdfe3cead8e6351b50f70788e63edffee30ea9f9b8f0f3a17642569cf7d4",
+        "olean_sha256": "fdc58dfe6e64ae13827fbbce3e0a34c5cc9418b33dbf7cbe70c162ccfd5ee3bb"
+      },
+      "registered_H1": {
+        "strict_exit": 0,
+        "strict_seconds": 2.686,
+        "replay_exit": 0,
+        "replay_seconds": 1.023,
+        "source_sha256": "d69aac82d8d21e62144e449133965d8d97a46ef1e6176a055faae7a56158dfdb",
+        "olean_sha256": "ed068f1f54e5c559480fc688d6333293dc7415903c03289af5ccc53794eead19"
+      }
+    },
+    "second_instrumented_rebuild": "A second run unpacked the sealed archive, verified its manifest and started collecting individual output hashes. The fourth module's leanchecker received SIGKILL after three complete module replays. The subsequent execution host disconnected before a full second hash ledger was captured.",
+    "qualification": "The registered statement and hypotheses were matched by independent proofs. These direct and portable receipts establish the mathematical declarations. Neither local invocation produced an upstream tools/check.sh acceptance."
+  },
+  "provenance_note": "The earlier full collector JSON had SHA-256 108eaa0bda5a0bb83d2416ddef8a34bd1aa3058ebf4ee1ab5f87a29e4b7a5223. This compact reconstruction has its own serialization and digest."
+}
