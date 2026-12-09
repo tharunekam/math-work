@@ -1,0 +1,37 @@
+{
+  "scope": "Registered catalog definitions, the actual Mathlib Nat.Prime, and the verbatim H2 declaration. Dependency umbrella reduced.",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": "067c0b3aa5a4cab77024094614436285af0341d5e0240e02c269b365ab6c1dac",
+  "stages": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--setup",
+        "/workspace/scratch/b183712b4030/progression/endpoint/PartitionTailProgressionCore.setup.json",
+        "-o",
+        "PartitionTailProgressionCore.olean",
+        "PartitionTailProgressionCore.lean"
+      ],
+      "utc": "2026-12-09T00:06:58.550679+00:00",
+      "seconds": 1.147,
+      "exit": 0,
+      "output": "'PartitionTailProgression.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PartitionTailProgression.first_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "PartitionTailProgressionCore"
+      ],
+      "utc": "2026-12-09T00:07:01.453254+00:00",
+      "seconds": 2.902,
+      "exit": 0,
+      "output": "replaying PartitionTailProgressionCore\n"
+    }
+  ],
+  "object_sha256": "f6cf27fee111a8700cdfb9ca9c7b9bac4bb27110169d54d6e89fdc6c09b5029c"
+}

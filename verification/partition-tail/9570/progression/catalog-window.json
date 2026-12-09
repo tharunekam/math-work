@@ -1,0 +1,37 @@
+{
+  "scope": "Registered catalog definitions, the actual Mathlib Nat.Prime, and the verbatim H2 declaration. Dependency umbrella reduced.",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": "b6db6b6d8783a58dc611ddb5b157fd21b296287dad050eaedcd239a11a10afa5",
+  "stages": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--setup",
+        "/workspace/scratch/b183712b4030/progression/endpoint/PartitionTailCatalogWindow.setup.json",
+        "-o",
+        "PartitionTailCatalogWindow.olean",
+        "PartitionTailCatalogWindow.lean"
+      ],
+      "utc": "2026-12-09T00:07:34.135820+00:00",
+      "seconds": 0.926,
+      "exit": 0,
+      "output": "'PartitionTailProgression.catalog_window_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PartitionTailProgression.registered_H2_iff_short_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "PartitionTailCatalogWindow"
+      ],
+      "utc": "2026-12-09T00:07:37.620607+00:00",
+      "seconds": 3.484,
+      "exit": 0,
+      "output": "replaying PartitionTailCatalogWindow\n"
+    }
+  ],
+  "object_sha256": "c885fba1c87e465b9b4a478d62792e5f435da270b0ad05f766f3c781aed4f0d0"
+}
