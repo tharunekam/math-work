@@ -17,6 +17,7 @@ theorem span_unit_mul (b : Rˣ) (x : L) :
   rw [← mul_assoc, ← map_mul]
   simp
 
+omit [IsDedekindDomain R] in
 private theorem affine_span_le (a b : R) (x : L) :
     (1 : FractionalIdeal R⁰ L) +
         FractionalIdeal.spanSingleton R⁰

@@ -23,6 +23,7 @@ theorem curve_regular_function_values
       change (QuadraticAlgebra.omega : doubleCover P) ^ 2 = _
       rw [pow_two, QuadraticAlgebra.omega_mul_omega_eq_mk]
       rfl
+    change j (ycoord P) ^ 2 = j (algebraMap k[X] (doubleCover P) P)
     simpa only [map_pow] using congrArg j square
   have ordinate := odd_curve_integral_coordinates ν g coefficients P
     (j (ycoord P)) point abscissa
@@ -80,7 +81,7 @@ theorem regular_principal_point_product_count
         (j (scalar P (u i))) (j (scalar P (v i)))) =
       FractionalIdeal.count L q (FractionalIdeal.spanSingleton R⁰ (j a)) := by
   classical
-  let ν := fractionalPlace q
+  let ν : AddValuation L (WithTop ℤ) := fractionalPlace q
   have units (c : k) (nonzero : c ≠ 0) : ν (j (scalar P c)) = 0 := by
     rw [coefficients c]
     exact fractionalPlace_unit q (coefficientMap c)
@@ -89,28 +90,28 @@ theorem regular_principal_point_product_count
   let z (i : ι) := ycoord P - scalar P (v i)
   let t (i : ι) := xcoord P - scalar P (u i)
   let az (i : ι) := FractionalIdeal.count L q (FractionalIdeal.spanSingleton R⁰ (j (z i)))
-  let at (i : ι) := FractionalIdeal.count L q (FractionalIdeal.spanSingleton R⁰ (j (t i)))
+  let ax (i : ι) := FractionalIdeal.count L q (FractionalIdeal.spanSingleton R⁰ (j (t i)))
   have differences (i : ι) := embedded_coordinate_differences_nonzero P j injective (u i) (v i)
   have valueZ (i : ι) : ν (j (z i)) = (az i : WithTop ℤ) := by
     apply fractionalPlace_nonzero
     simpa only [z, map_sub] using (differences i).2
-  have valueT (i : ι) : ν (j (t i)) = (at i : WithTop ℤ) := by
+  have valueT (i : ι) : ν (j (t i)) = (ax i : WithTop ℤ) := by
     apply fractionalPlace_nonzero
     simpa only [t, map_sub] using (differences i).1
-  have value := principal_pair_product_value ν j regular z t az at valueZ valueT a principal
+  have value := principal_pair_product_value ν j regular z t az ax valueZ valueT a principal
   have nonzeroA : j a ≠ 0 := by
     intro zero
     exact nonzero (injective (by simpa only [map_zero] using zero))
   have principal_count :
       FractionalIdeal.count L q (FractionalIdeal.spanSingleton R⁰ (j a)) =
-        ∑ i, min (az i) (at i) :=
+        ∑ i, min (az i) (ax i) :=
     WithTop.coe_injective ((fractionalPlace_nonzero q (j a) nonzeroA).symm.trans value)
   rw [FractionalIdeal.count_prod L q Finset.univ _ (fun i _ =>
     normalizedPointPullback_nonzero _ _ _ _ (differences i).1), principal_count]
   apply Finset.sum_congr rfl
   intro i _
   rw [normalized_point_regular_count q _ _ _ _ (differences i).1 (differences i).2 boundary]
-  simp only [az, at, z, t, map_sub, min_comm]
+  simp only [az, ax, z, t, map_sub, min_comm]
 
 #print axioms curve_regular_function_values
 #print axioms normalized_point_regular_count

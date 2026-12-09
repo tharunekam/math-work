@@ -37,8 +37,9 @@ theorem conjugate_pair_of_unit_difference
     have recover : t = (t * (w - z)) * (↑u⁻¹ : R) := by
       rw [← value]
       simp [mul_assoc]
-    rw [recover]
-    exact (I * J).mul_mem_right _ product
+    change t ∈ I * J
+    simpa only [← recover] using
+      (I * J).mul_mem_right (↑u⁻¹ : R) product
 
 /-- Every smooth finite point has the genuine conjugate ideal pair
 relation, covering both ramified and unramified fibres. -/
