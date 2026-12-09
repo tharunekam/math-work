@@ -1,0 +1,63 @@
+{
+  "claim_commit": "0717e54ed38b41347e1abb171b1bfe8dc22bfc32",
+  "prerequisite_commit": "72d73c72365d65865517a9ddf78fb987c5ab8d92",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": "d79141c7f0b50636de9710007126e84895815021029850aa1f27760c25e56ca8",
+  "prerequisite_sha256": "0f48e553e4c1a00df87992baa2d13d3cf232cd2769f83ab2105f0e2429e87c7c",
+  "commands": {
+    "version": {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "start_utc": "2026-12-09T05:36:22.854452+00:00",
+      "elapsed_seconds": 0.06
+    },
+    "compile": {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "EndpointGapPopulation3727.olean",
+        "EndpointGapPopulation3727.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "capture": "completed strict source compile, session 47902, empty combined.log"
+    },
+    "axioms": {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditPopulation.lean"
+      ],
+      "exit": 0,
+      "stdout": "'EndpointGapPopulation.near_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EndpointGapPopulation.mem_marksTo' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EndpointGapPopulation.cutoff_mono' depends on axioms: [propext, Quot.sound]\n'EndpointGapPopulation.fixed_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EndpointGapPopulation.mark_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EndpointGapPopulation.nonfixed_population' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EndpointGapPopulation.marksTo_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EndpointGapPopulation.exists_nonfixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "start_utc": "2026-12-09T05:36:22.914733+00:00",
+      "elapsed_seconds": 118.09
+    },
+    "kernel": {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "EndpointGapPopulation3727"
+      ],
+      "exit": -9,
+      "stdout": "",
+      "stderr": "",
+      "start_utc": "2026-12-09T05:36:22.914501+00:00",
+      "elapsed_seconds": 475.01
+    }
+  },
+  "passed": false,
+  "sha256.olean": "4da9ae51d134a40241831df80935d4fa2a9deee254e1d9f05351d3d42e09ab10",
+  "sha256.olean.private": "d305af1bc5211b0ffd02cd961a6a8f20fc928b3225a833c4b2cd20d04cf8c80c"
+}
