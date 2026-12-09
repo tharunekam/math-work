@@ -74,7 +74,7 @@ theorem root_of_linear_reduction (d c : R) (u : Rˣ) (H : R[X])
   rw [inv] at hu
   linear_combination -hu
 
-private noncomputable def clusteredError (k b : R) : R[X] :=
+noncomputable def clusteredError (k b : R) : R[X] :=
     C (k^2) + C (6*k*b^2)*X + C (3*b^4+30*k*b)*X^2 +
     C (20*b^3+50*k)*X^3 + C (75*b^2)*X^4 + C (150*b)*X^5 + C 125*X^6
 
