@@ -1,0 +1,227 @@
+name: Verify exact prime multiplicities across Dedekind overrings
+on:
+  push:
+    branches: [verification/w47-beal-overring-prime-orders]
+    paths: ['.github/workflows/w47-beal-overring-prime-orders.yml']
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+    steps:
+      - name: Preserve original source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          mkdir -p results
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Read the complete source closure
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 02056d8a0ec03742b13e1677c5bb486659e55165
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061636/lean/FiveDiscreteValuationUniqueness.lean
+            /research/math-fleet/workers/w9061636/lean/FiveDedekindOverringPlaces.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the previously verified native Windows compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          $compilerDirectory = Split-Path $compiler
+          $compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          $version = (& $compiler --version | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+          if (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }
+          $version | Set-Content results/lean-version.txt -Encoding utf8
+          $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
+          Remove-Item lean.zip
+      - name: Install the catalog Mathlib cache
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get Mathlib.RingTheory.DedekindDomain.AdicValuation Mathlib.RingTheory.DedekindDomain.Factorization Mathlib.Tactic > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -X utf8 -I - <<'PY'
+          import json, pathlib, subprocess
+          pins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))
+          for entry in pins["packages"]:
+              directory = pathlib.Path(".lake/packages") / entry["name"]
+              head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
+              assert head == entry["rev"], (entry["name"], head, entry["rev"])
+          PY
+      - name: Check 2 modules and all 7 kernel audits
+        run: |
+          set -euo pipefail
+          python -X utf8 -I - <<'PY'
+          import hashlib, json, os, pathlib, re, shutil, subprocess, time
+          
+          base = pathlib.Path.cwd()
+          results = base / "results"
+          formal = base / "formal"
+          source_commit = "02056d8a0ec03742b13e1677c5bb486659e55165"
+          modules = [
+            {
+              "module": "FiveDiscreteValuationUniqueness",
+              "bytes": 2839,
+              "git_blob": "ef00069e357c42ce693ee2a7de9f23d4a7ba13f1",
+              "sha256": "6012c51667d6c5e6798350569ceeb66c7f4e602a9f3ceb3fccd93ab6c4942317",
+              "expected_audits": 1,
+              "audit_names": [
+                "surjective_discrete_valuations_eq"
+              ]
+            },
+            {
+              "module": "FiveDedekindOverringPlaces",
+              "bytes": 6268,
+              "git_blob": "b319eaae597117cc4039bb7db2a4a7118026391d",
+              "sha256": "b26a32e709cd36de6b3344d062d18c275305d92998b9c3563ca2196ad9675ae1",
+              "expected_audits": 6,
+              "audit_names": [
+                "adic_valuation_algebraMap_principal_count",
+                "adic_valuation_principal_count",
+                "overring_valuation_subring_eq",
+                "overring_valuation_eq",
+                "overring_principal_count",
+                "overring_height_one_eq"
+              ]
+            }
+          ]
+          actual_commit = subprocess.check_output(
+              ["git", "-C", str(base / "proof"), "rev-parse", "HEAD"], text=True).strip()
+          assert actual_commit == source_commit, (actual_commit, source_commit)
+          lean = pathlib.Path(shutil.which("lean")).resolve()
+          lake = lean.parent / "lake.exe"
+          assert lean.name.lower() == "lean.exe" and lake.is_file()
+          version = subprocess.check_output([str(lean), "--version"], text=True)
+          assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
+          assert "windows" in version.lower()
+          compiler = {"lean": str(lean), "lake": str(lake), "version": version,
+                      "lean_sha256": hashlib.sha256(lean.read_bytes()).hexdigest(),
+                      "lake_sha256": hashlib.sha256(lake.read_bytes()).hexdigest()}
+          (results / "native-compiler.json").write_text(
+              json.dumps(compiler, indent=2), encoding="utf-8")
+          
+          failures = []
+          for row in modules:
+              module = row["module"]
+              expected_blob = row["git_blob"]
+              expected_sha = row["sha256"]
+              expected_audits = row["expected_audits"]
+              source_path = base / "proof" / os.environ["SOURCE_DIR"] / (module + ".lean")
+              data = source_path.read_bytes()
+              blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+              assert blob == expected_blob
+              assert hashlib.sha256(data).hexdigest() == expected_sha
+              assert not re.search(rb"\b(?:sorry|admit|axiom|unsafe)\b", data)
+              assert data.count(b"#print axioms ") == expected_audits
+              assert not re.search(rb"(?m)^\s*(?:module|public import|public section)\b", data)
+              (formal / (module + ".lean")).write_bytes(data)
+              (results / (module + ".lean")).write_bytes(data)
+          
+              output = pathlib.Path(".lake/build/lib/lean") / (module + ".olean")
+              (formal / output).parent.mkdir(parents=True, exist_ok=True)
+              command = [str(lake), "env", str(lean), "-j2", "-M7500",
+                         "-DwarningAsError=true", "-o", str(output), module + ".lean"]
+              started = time.monotonic()
+              process = subprocess.Popen(command, cwd=formal, stdout=subprocess.PIPE,
+                                         stderr=subprocess.STDOUT)
+              harness_exit = None
+              try:
+                  stdout, _ = process.communicate(timeout=240)
+              except subprocess.TimeoutExpired:
+                  subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                  stdout, _ = process.communicate(timeout=30)
+                  harness_exit = 124
+              log = stdout.decode("utf-8", errors="replace")
+              (results / (module + ".log")).write_bytes(stdout)
+              reports = re.findall(
+                  r"(?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms|required no axioms)",
+                  log, re.DOTALL)
+              used = {entry.strip() for group in reports
+                      for entry in group.split(",") if entry.strip()}
+              approved = {"propext", "Classical.choice", "Quot.sound"}
+              identities = re.findall(
+                  r"'([^']+)'\s+(?:depends on axioms:|does not depend on any axioms|required no axioms)",
+                  log)
+              identity_matches = {name: [actual for actual in identities
+                                        if actual == name or actual.endswith("." + name)]
+                                  for name in row["audit_names"]}
+              exact_identities = (len(identities) == expected_audits and
+                                  all(len(matches) == 1 for matches in identity_matches.values()))
+              accepted = (process.returncode == 0 and harness_exit is None and
+                          len(reports) == expected_audits and used <= approved and exact_identities)
+              receipt = {"module": module, "source_commit": source_commit,
+                         "git_blob": blob, "sha256": expected_sha, "command": command,
+                         "lean_version": version,
+                         "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+                         "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+                         "native_exit": process.returncode, "harness_exit": harness_exit,
+                         "seconds": round(time.monotonic() - started, 3),
+                         "stdout": log, "expected_audits": expected_audits, "observed_audits": len(reports),
+                         "used_axioms": sorted(used), "audit_identity_matches": identity_matches,
+                         "accepted": accepted}
+              if accepted:
+                  compiled = results / "compiled"
+                  compiled.mkdir(exist_ok=True)
+                  files = []
+                  for file in sorted((formal / output.parent).glob(module + ".*")):
+                      if file.is_file():
+                          copied = compiled / file.name
+                          copied.write_bytes(file.read_bytes())
+                          files.append({"name": copied.name, "bytes": copied.stat().st_size,
+                                        "sha256": hashlib.sha256(copied.read_bytes()).hexdigest()})
+                  assert any(entry["name"] == module + ".olean" for entry in files)
+                  receipt["compiled_files"] = files
+              (results / (module + ".receipt.json")).write_text(
+                  json.dumps(receipt, indent=2), encoding="utf-8")
+              print(json.dumps(receipt, indent=2), flush=True)
+              if not accepted:
+                  failures.append(module)
+          
+          summary = {"source_commit": source_commit, "modules": len(modules),
+                     "expected_audits": sum(row["expected_audits"] for row in modules),
+                     "failed_modules": failures, "accepted": not failures}
+          (results / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+          print(json.dumps(summary, indent=2), flush=True)
+          if failures:
+              raise SystemExit(1)
+          PY
+      - name: Preserve source, complete native verdict, and accepted compiled outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w47-beal-overring-prime-orders-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
