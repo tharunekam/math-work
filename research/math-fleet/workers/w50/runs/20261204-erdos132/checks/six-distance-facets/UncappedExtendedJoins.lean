@@ -21,7 +21,7 @@ theorem extended_colour {i s t h : Nat} {b : Bank}
     (physical : h∈colors b s t ∨ Erdos132.UncappedPairBound.special i s t h=true) :
     h∈colors (extended i b) s t := by
   rcases physical with old|extra
-  · by_cases hi : i=4
+  · rcases Decidable.em (i=4) with hi|hi
     · rw [extended,if_pos hi]
       obtain ⟨p,hp,eq⟩:=List.mem_map.mp old
       obtain ⟨orig,fit⟩:=List.mem_filter.mp hp
