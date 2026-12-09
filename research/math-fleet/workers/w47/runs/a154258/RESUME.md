@@ -1,5 +1,14 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## 2026-12-09T13:12:51Z original E19 Windows UTF-8 retry
+
+E19 run48306829750 completed with an isolated-Python encoding error while streaming Lake's checkmark during import prebuild. All source identities, the exact seven staged module bytes and stage exit0 were verified before that output error. The original stock invocation awaits its native run.
+
+The full201971-character log, all22 public filing reads, original prebuild receipt, partial compiled manifest and artifact16287516600 metadata are archived under publication/erdos19-six-line-child/native-windows-stock/48306829750. Original W843 receipts69731–69734 and E19 reducer69517 remain registered to their exact signed source bytes. The partial prebuild has no complete acceptance receipt.
+
+Retry48309685143 is queued at workflow4308433f3b01e02623a55a1ca232470c7ac17a62 with the sole execution change to explicit Python -X utf8. Both Lean source files and the original stock checker remain byte-pinned. The original macOS prebuild route is preserved.
+
+
 ## 2026-12-09T13:06:02Z fractional class action and original native dispatches
 
 FiveFractionalClassAction.lean supplies the semilinear integral-ideal image, arbitrary fraction-field class compatibility, equality with Mathlib's class action and the nonzero ideal representative formula. Five audits await the owner's next native pass.
