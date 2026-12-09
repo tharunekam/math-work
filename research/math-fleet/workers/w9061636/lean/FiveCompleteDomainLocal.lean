@@ -13,12 +13,12 @@ theorem closed_idempotents_trivial {R:Type*} [CommRing R] [IsDomain R] (I:Ideal 
   let q:=Ideal.Quotient.mk I
   obtain ⟨a,ha⟩:=Ideal.Quotient.mk_surjective e
   let P:R[X]:=X^2-X
-  have sq:e^2=e:=by simpa [pow_two] using he
+  have sq:e^2=e:=by simpa only [pow_two] using he.eq
   have zero:P.eval a∈I:=by
     apply Ideal.Quotient.eq_zero_iff_mem.mp
     simp [P,ha,sq]
   have unit:IsUnit (q (P.derivative.eval a)):=by
-    have eq:q (P.derivative.eval a)=2*e-1:=by simp [P,q,ha]
+    have eq:q (P.derivative.eval a)=2*e-1:=by norm_num [P,q,ha]
     rw [eq]
     exact isUnit_iff_dvd_one.mpr ⟨2*e-1,by linear_combination -(4:R⧸I)*sq⟩
   obtain ⟨b,hb,hba⟩:=HenselianRing.is_henselian (I:=I) P (by unfold P;monicity!) a zero unit

@@ -15,7 +15,7 @@ theorem inversion_preserves_curve (x y : K) (hx : x ≠ 0)
 /-- The square of this inversion is the hyperelliptic involution. -/
 theorem inversion_square (x y : K) (hx : x ≠ 0) :
     -1 / (-1 / x) = x ∧ (y / x ^ 3) / (-1 / x) ^ 3 = -y := by
-  constructor <;> field_simp <;> ring
+  constructor <;> field_simp
 
 /-- The forward wild map in reciprocal coordinates preserves the same
 quintic over the residue field of characteristic five. -/
@@ -35,14 +35,14 @@ theorem wild_conjugation (x y : K) (hx : x ≠ 0) (hd : x - 1 ≠ 0) :
     field_simp
     ring
   rw [hc]
-  constructor <;> field_simp <;> ring
+  constructor <;> field_simp
 
 /-- The reflected ordinate multiplier changes sign between the pointed
 charts because the coordinate inversion has odd denominator degree. -/
 theorem tame_conjugation (i x y : K) (hx : x ≠ 0) :
     -(-1 / x) = -1 / (-x) ∧
     i * (y / x ^ 3) = ((-i) * y) / (-x) ^ 3 := by
-  constructor <;> field_simp <;> ring
+  constructor <;> field_simp
 
 #print axioms inversion_preserves_curve
 #print axioms inversion_square

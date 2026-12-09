@@ -40,7 +40,6 @@ private theorem five_shift_branch {k : Type*} [Field k] [CharP k 5]
     (branchPolynomial c).comp (X+C t)=(1:k[X])^2*branchPolynomial c := by
   have : CharP k[X] 5 := charP_of_injective_ringHom Polynomial.C_injective 5
   simp [branchPolynomial,add_pow_char,←map_pow,ht]
-  <;> ring
 
 private theorem five_reflect_branch {k : Type*} [Field k] [CharP k 5]
     (c r i : k) (hr : r^5-r= -2*c) (hi : i^2= -1) :
@@ -50,7 +49,7 @@ private theorem five_reflect_branch {k : Type*} [Field k] [CharP k 5]
   simp only [map_sub,map_mul,map_pow,map_neg,map_ofNat] at hr'
   rw [←map_pow,hi,map_neg,map_one]
   simp [branchPolynomial,sub_pow_char]
-  <;> linear_combination hr'
+  linear_combination hr'
 
 def wildShift {k : Type*} [Field k] [CharP k 5] (c t : k) (ht : t^5=t) :=
   curveSubst c (X+C t) 1 (five_shift_branch c t ht)
@@ -116,7 +115,7 @@ theorem five_curve_reverse {k : Type*} [Field k] [CharP k 5]
     rw [Polynomial.comp_assoc,Polynomial.comp_assoc]
     congr 1
     simp
-    <;> ring
+    ring
   apply QuadraticAlgebra.ext <;> simp [wildShift,tameReflect,curveSubst,substPoly,Polynomial.mul_comp,hcomp]
 
 /-- The same tame lift squares to the hyperelliptic involution, so is

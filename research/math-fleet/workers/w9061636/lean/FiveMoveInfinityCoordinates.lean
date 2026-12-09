@@ -40,7 +40,8 @@ theorem integral_inverse_coordinates {R K k:Type*} [CommRing R] [IsDomain R] [Va
   have zt:q t=0:=by
     have h:=congrArg q eq
     rw [map_pow,map_mul,zero,zero_mul] at h
-    exact pow_eq_zero h
+    by_contra nonzero
+    exact (pow_ne_zero 2 nonzero) h
   exact ⟨u,t,hu,by rw [ht,hu],zero,zt,eq⟩
 
 #print axioms integral_inverse_coordinates

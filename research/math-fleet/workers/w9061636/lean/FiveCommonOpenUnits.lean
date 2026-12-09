@@ -10,7 +10,7 @@ variable {R : Type*} [CommRing R] {ι : Type*} [Fintype ι]
 
 /-- Inverting the ordinate makes every finite branch factor invertible. -/
 theorem branch_factors_unit (X Y : R) (r : ι → R)
-    (hcurve : Y ^ 2 = ∏ j, X - r j) (hY : IsUnit Y) :
+    (hcurve : Y ^ 2 = ∏ j : ι, (X - r j)) (hY : IsUnit Y) :
     ∀ j, IsUnit (X - r j) := by
   apply IsUnit.prod_univ_iff.mp
   rw [← hcurve]
@@ -19,7 +19,7 @@ theorem branch_factors_unit (X Y : R) (r : ι → R)
 /-- The wild coordinate denominator is invertible on the common open
 because its pole is one of the removed branch points. -/
 theorem wild_pole_unit (X Y L d : R) (r : ι → R) (j : ι)
-    (hcurve : Y ^ 2 = ∏ k, X - r k) (hY : IsUnit Y)
+    (hcurve : Y ^ 2 = ∏ k : ι, (X - r k)) (hY : IsUnit Y)
     (hd : IsUnit d) (hpole : d * r j = L) :
     IsUnit (L - d * X) := by
   have root := branch_factors_unit X Y r hcurve hY j
@@ -62,8 +62,8 @@ def restrictAction (S : Subring F) (σ : F ≃+* F)
   invFun x := ⟨σ.symm x, inverse_mem S σ hf n hn hp x.property⟩
   left_inv x := Subtype.ext (σ.symm_apply_apply x)
   right_inv x := Subtype.ext (σ.apply_symm_apply x)
-  map_mul' x y := Subtype.ext (map_mul σ x y)
-  map_add' x y := Subtype.ext (map_add σ x y)
+  map_mul' x y := Subtype.ext (map_mul σ (x : F) (y : F))
+  map_add' x y := Subtype.ext (map_add σ (x : F) (y : F))
 
 theorem restrictAction_apply (S : Subring F) (σ : F ≃+* F)
     (hf : ∀ x ∈ S, σ x ∈ S) (n : ℕ) (hn : 0 < n)

@@ -45,7 +45,8 @@ theorem evaluate_double_cover_injective {R F : Type*}
     · exact h
     · simpa using congrArg star h
   intro z w h
-  exact sub_eq_zero.mp (kernel (z - w) (by simp only [map_sub, h, sub_self]))
+  change g z = g w at h
+  exact sub_eq_zero.mp (kernel (z - w) (by rw [_root_.map_sub, h, sub_self]))
 
 /-- Constants in the actual fraction field of the curve. -/
 def curveConstants {R F : Type*} [CommRing R] [CommRing F]
@@ -64,7 +65,9 @@ theorem fraction_abscissa_transcendental {R F : Type*}
         g.comp (algebraMap R[X] (doubleCover P)) := by
     apply Polynomial.ringHom_ext
     · intro r
-      simp [curveConstants, scalar]
+      calc
+        aeval (g (xcoord P)) (C r) = algebraMap R F r := Polynomial.aeval_C _ _
+        _ = g ((algebraMap R[X] (doubleCover P)) (C r)) := rfl
     · simp [xcoord]
   apply transcendental_iff_injective.mpr
   change Function.Injective (aeval (g (xcoord P)) : R[X] →ₐ[R] F).toRingHom
@@ -81,7 +84,7 @@ theorem reciprocal_abscissa_transcendental {K F : Type*} [Field K] [Field F]
     Transcendental K (algebraMap K F d / (U - algebraMap K F r)) := by
   intro algebraic
   let f := algebraMap K F
-  have hd : f d ≠ 0 := map_ne_zero f nonzero
+  have hd : f d ≠ 0 := (_root_.map_ne_zero f).mpr nonzero
   have recover : f r + f d * (f d / (U - f r))⁻¹ = U := by
     field_simp [hd]
     ring
