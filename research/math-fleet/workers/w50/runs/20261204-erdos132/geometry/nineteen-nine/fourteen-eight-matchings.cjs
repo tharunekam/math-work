@@ -3,6 +3,7 @@ const {setup: matchingSearch} = require('./sixteen-eight-matchings.cjs');
 const {prepare} = require('./fifteen-eight-side-grade.cjs');
 const {paletteWitnesses} = require('./palette-witnesses.cjs');
 const {convexLengthCones} = require('./convex-length-cones.cjs');
+const localTemplates = require('./small-rank-catalogues.cjs');
 const grams = require('../../certificates/seventeen-diameter-graphs/verify_twelve_strong.js');
 
 // A cyclic labelling of the endpoints may be changed by any dihedral symmetry
@@ -43,7 +44,8 @@ function canonicalDomains(n, edges) {
   };
 }
 
-function setup() {
+function setup(templates = require('./small-rank-catalogues.json')) {
+  const small = localTemplates.prepare(10,templates,48,24);
   const cones = convexLengthCones(10,8,true);
   const principal = grams.testPrincipal(() => false);
   const gramCache = new Map();
@@ -60,7 +62,9 @@ function setup() {
         if (!palette.ok) return palette;
         const symmetry = canonical(result.domains);
         if (!symmetry.ok) return symmetry;
-        if (palette.changed || symmetry.changed) {
+        const local = small.test(result.domains);
+        if (!local.ok) return local;
+        if (palette.changed || symmetry.changed || local.changed) {
           seed = result.domains;
           continue;
         }
@@ -78,9 +82,9 @@ function setup() {
   function graph(i) {
     const original = search.graph(i);
     function advance(previous,budget) {
-      if (previous && !['fourteen-eight-cones-v1','fourteen-eight-cones-v2'].includes(previous.grade)) throw Error('unexpected endpoint grade');
+      if (previous && !['fourteen-eight-cones-v1','fourteen-eight-cones-v2','fourteen-eight-cones-v3'].includes(previous.grade)) throw Error('unexpected endpoint grade');
       const next = original.advance(previous,budget);
-      next.grade = 'fourteen-eight-cones-v2';
+      next.grade = 'fourteen-eight-cones-v3';
       return next;
     }
     return {advance};
