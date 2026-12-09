@@ -76,8 +76,25 @@ prefix = [
     ("RefinedHigherWitnesses", table, []),
     ("ExactLevelsInWindows", table, ["PrimeWindows", "ExactHigherWitnesses", "RefinedHigherWitnesses", "ShortJumpWindows"]),
 ]
+crt_check = [
+    ("ShortGap", "w47", []),
+    ("PrimeCuts", "crt", []),
+    ("ShortPrimeProduct", "crt", ["ShortGap", "PrimeCuts"]),
+    ("OddSupport", "crt", ["ShortPrimeProduct"]),
+    ("OrderedSteps", "crt", ["PrimeCuts"]),
+    ("FixedPrimeSupport", "crt", ["OrderedSteps"]),
+    ("ThreeSpacing", "crt", []),
+    ("TwoThreeSupport", "crt", ["OrderedSteps", "ThreeSpacing"]),
+    ("PrimeWindows", "crt", []),
+    ("PrimePrefixCompletion", "level27-arithmetic", ["PrimeWindows"]),
+    ("PronicSubsetSum", "level27-arithmetic", []),
+    ("PronicHalfSums", "level27-arithmetic", ["PronicSubsetSum"]),
+    ("PronicRangeTree", "level27-arithmetic", ["PronicHalfSums"]),
+    ("PronicBalancedCheck", "level27-arithmetic", ["PronicRangeTree"]),
+    ("ResidualCountCertificate", "level27-arithmetic", ["PrimePrefixCompletion"]),
+]
 lane = os.environ["MATH_LANE"]
-modules = {"finite": finite, "algebra": algebra, "prefix": prefix}[lane]
+modules = {"finite": finite, "algebra": algebra, "prefix": prefix, "crt": crt_check}[lane]
 expected_axioms = {"propext", "Classical.choice", "Quot.sound"}
 records = {}
 def sha(path):
@@ -109,6 +126,8 @@ for name,folder,deps in modules:
         save()
         continue
     src = source/folder/(name+".lean")
+    if folder=="w47":
+        src = root/"gap/research/math-fleet/workers/w47/runs/wilson-crt-spacing"/(name+".lean")
     shutil.copyfile(src,formal/src.name)
     obj = objects/(name+".olean")
     cmd=["lake","env","lean","-j1","-DElab.async=false","-M6500","-DwarningAsError=true",
