@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
 
 /-! A zero-derivative criterion localized to an open set of values. -/
+
+public section
 
 open Set
 
@@ -29,7 +33,8 @@ theorem constant_of_regular_value {Ω : Set E} {U : Set F} {f : E → F} {p : E}
   have covers : Ω ⊆ (V ∩ f ⁻¹' {f p}) ∪ (Ω ∩ f ⁻¹' ({f p} : Set F)ᶜ) := by
     intro x hx
     by_cases same : f x = f p
-    · exact Or.inl ⟨⟨hx, same ▸ hits⟩, same⟩
+    · have hxU : f x ∈ U := by simpa only [same] using hits
+      exact Or.inl ⟨⟨hx, hxU⟩, same⟩
     · exact Or.inr ⟨hx, same⟩
   have occupied : (Ω ∩ (V ∩ f ⁻¹' {f p})).Nonempty :=
     ⟨p, atPoint, ⟨atPoint, hits⟩, rfl⟩
