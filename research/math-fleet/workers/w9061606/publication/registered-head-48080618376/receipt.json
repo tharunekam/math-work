@@ -1,0 +1,70 @@
+{
+  "status": "STOCK_ACCEPTED_REGISTERED_FORK_HEAD_NOT_MERGED",
+  "run": 48080618376,
+  "job": 147527353228,
+  "finished": "2026-12-09T01:16:46Z",
+  "head": "a67c39dfbb1c1c106afd0db17b4436b79155c866",
+  "harness": "899b55bf13e4a9d27281d2e8a3a595b5f0072b09",
+  "source_blobs": {
+    "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean": "29828f3ec6d5b1f61ec23e292d7789cc0b8d5a7f",
+    "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean": "cdee8a947b5807285b0800bb85ff051c98c31737"
+  },
+  "source_binding": "The successful harness check.py asserts HEAD, both ancestor commits, clean status, exact two-addition manifest and Git blob identity before stock check.sh. Artifact bytes not independently downloaded in this session.",
+  "verdicts": [
+    {
+      "file": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+      "type": "reduction",
+      "problem": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1",
+      "hypotheses": [
+        "∀ (A : Set ℕ), (∀ a ∈ A, 1 ≤ a) → IsSidon A → ∀ d C J : ℕ,\n    (∀ j ≥ J, 2 ^ j < d * (A ∩ Set.Icc 1 (2 ^ j)).ncard ^ 2 * j) →\n    (∀ j ≥ J, (A ∩ Set.Icc 1 (2 ^ j)).ncard ^ 2 * j ≤ C * 2 ^ j) →\n    ∃ (b : ℕ → ℕ) (m M U : ℕ),\n      (∀ i, 0 < i → ∀ x, b i = x + 1 ↔ x ∈ A ∧ x + i ∈ A) ∧\n      ∀ N ≥ U,\n        let S := ∑ i ∈ Finset.Icc 1 N, Nat.sqrt (N / b i)\n        N ≤ m * S ∧ S ≤ M * N",
+        "∀ b : ℕ → ℕ,\n    (∀ i j x y : ℕ, 0 < i → 0 < j → 0 < b i → 0 < b j →\n      (x = b i ∨ x = b i + i) → (y = b j ∨ y = b j + j) →\n      x < y → b (y - x) = x) →\n    ∀ m M U : ℕ, ∃ N ≥ U,\n      let S := ∑ i ∈ Finset.Icc 1 N, Nat.sqrt (N / b i)\n      m * S < N ∨ M * N < S"
+      ],
+      "module": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1.main",
+      "imports": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3",
+      "errors": [],
+      "target": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3.H1",
+      "prerequisite": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.lean",
+      "needsReduction": "Erdos1191.erdos_1191.parts.i.R2.H1.R3",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "OMA_AUDIT_720216667da8f4a6a3c38f8191e5ce19\n'OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "file": "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean",
+      "type": "step",
+      "problem": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1",
+      "errors": [],
+      "target": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1.H1",
+      "prerequisite": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+      "needsReduction": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "OMA_AUDIT_d7c5d42ce84ca722a59092200e15b2c7\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ],
+  "artifact": {
+    "id": 16236178564,
+    "size": 24142,
+    "digest": "sha256:bc518b894fec20e7a0e7e13697b4520378e583991023f8de9551a99e43738d53",
+    "url": "https://github.com/tharunekam/math-work/actions/runs/48080618376/artifacts/16236178564"
+  },
+  "pr": {
+    "number": 226118,
+    "state": "open",
+    "reported_head": "8afef55b0ace2769886d542934cc06bd4feaa49a",
+    "actual_fork_head": "a67c39dfbb1c1c106afd0db17b4436b79155c866",
+    "canonical": "6771f77d766a1b24e51ed46d6e38e2b7906c02e1",
+    "parent_lookup": "404",
+    "child_lookup": "429, unresolved"
+  },
+  "disposition": "Keep existing PR and original sender; no new filing or force update. Signed priority unavailable. Neither acceptance nor current fork head implies upstream landing."
+}
