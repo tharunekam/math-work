@@ -8,7 +8,8 @@ function support(model,M,name,shallow){
   const v=mul(sub(P[i][0],P[j][0]),sub(P[i][1],P[j][1]));if(!old.some(h=>zero(sub(h,v))))old.push(v);
  }
  assert.equal(old.length,4);
- const [u,v]=P[1],[s,t]=P[2],iv=div(O,sub(mul(v,s),mul(u,t)));
+ const first=1,second=[2,3,4].find(i=>!zero(sub(mul(P[first][1],P[i][0]),mul(P[first][0],P[i][1]))));
+ assert(second!==undefined);const [u,v]=P[first],[s,t]=P[second],iv=div(O,sub(mul(v,s),mul(u,t)));
  const idx=new Map(),generics=[],gh=[],uv=[],finite=[],possibleHigh=[],walls=new Map(),carrier=new Map();
  function common(a,b){let A=key(a),B=key(b);if(A>B)[A,B]=[B,A];const label=A+'|'+B;if(!idx.has(label))idx.set(label,gcd(a,b));return idx.get(label);}
  let checked=0;
@@ -22,7 +23,7 @@ function support(model,M,name,shallow){
   const high=new Set(free.map(key)).size>=4;
   const norm=minus(sp[0],C.H[a]);let polys=[mon(norm)];
   if(polys[0].length===1)continue;
-  for(const j of [3,4,5]){
+  for(const j of [1,2,3,4,5].filter(i=>i!==first&&i!==second)){
    const forms=C.H.map(h=>minus(sp[j],h));if(forms.some(f=>!f.length))continue;
    const next=new Map();for(const f of polys)for(const h of forms){const p=common(f,h);if(p.length>1)next.set(key(p),p);}
    polys=[...next.values()];if(!polys.length)break;
