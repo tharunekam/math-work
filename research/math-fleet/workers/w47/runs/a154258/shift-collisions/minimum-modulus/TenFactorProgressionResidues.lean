@@ -67,12 +67,12 @@ theorem exists_unit_sample (modulus inputResidue : Nat)
       simpa only [Nat.add_mod, Nat.mul_mod,
         Nat.mod_eq_zero_of_dvd divides_modulus,
         Nat.mod_eq_zero_of_dvd divides_residual,
-        Nat.zero_mul, Nat.zero_add, Nat.mod_mod] using reduced
+        Nat.zero_mul, Nat.zero_mod, Nat.zero_add, Nat.mod_mod] using reduced
     exact avoids prime
       (is_prime.mem_primeFactors divides_modulus (Nat.ne_of_gt positive)) same
   refine ⟨index, member, residual, coprime, ?_⟩
   rw [equation]
-  simp only [Nat.add_mod, Nat.mul_mod, Nat.mod_self, Nat.zero_mul,
+  simp only [Nat.add_mod, Nat.mul_mod, Nat.mod_self, Nat.zero_mul, Nat.zero_mod,
     Nat.zero_add, Nat.mod_mod]
 
 #print axioms exists_unit_sample

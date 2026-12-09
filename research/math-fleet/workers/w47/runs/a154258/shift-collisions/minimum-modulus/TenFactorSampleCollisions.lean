@@ -7,7 +7,7 @@ open TenFactorSampleValues
 set_option maxRecDepth 65000
 set_option maxHeartbeats 0
 
-def Admissible (s t : Nat) : Prop :=
+abbrev Admissible (s t : Nat) : Prop :=
   1 < s ∧ 1 < t ∧ (Odd (Nat.fib s) ∨ Odd (Nat.fib t))
 
 structure PairWitness where
