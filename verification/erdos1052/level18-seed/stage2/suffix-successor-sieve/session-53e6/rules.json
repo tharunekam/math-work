@@ -1,0 +1,49 @@
+{
+  "session": "sess-20261209-0342-53e6",
+  "source": "SeedSuccessorSieveRules53e6.lean",
+  "source_sha256": "acc79ea86d7e156ab01b3ef80281cc53ff779920646a33b97b7c4be18653a789",
+  "object_sha256": "b246011e7563b67c3001961c48c24ef6ec154dc2fe2b8bd00b10ca4f8c2e487c",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "started_utc": "2026-12-09T03:56:43.141861+00:00",
+  "audit_source": "import SeedSuccessorSieveRules53e6\n\n/-! Check the dependencies of the named results. -/\n\n#print axioms SeedSuccessorSieve53e6.trialPrime_iff\n#print axioms SeedSuccessorSieve53e6.isPrime_of_trialPrime\n#print axioms SeedSuccessorSieve53e6.validStep_sound\n#print axioms SeedSuccessorSieve53e6.certify_sound\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "131072",
+        "-DwarningAsError=true",
+        "-o",
+        "SeedSuccessorSieveRules53e6.olean",
+        "SeedSuccessorSieveRules53e6.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 25.894
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SeedSuccessorSieveRules53e6"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 3.165
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SeedSuccessorSieveRules53e6NamedAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SeedSuccessorSieve53e6.trialPrime_iff' depends on axioms: [propext, Quot.sound]\n'SeedSuccessorSieve53e6.isPrime_of_trialPrime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedSuccessorSieve53e6.validStep_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedSuccessorSieve53e6.certify_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "wall_seconds": 1.332
+    }
+  ]
+}
