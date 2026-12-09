@@ -41,7 +41,7 @@ def decode(seed):
             for values in seed["profiles"]]
 
 
-def enumerate_rank(k, seed):
+def enumerate_rank(k, seed, collect=None):
     width, threshold = seed["width"], seed["threshold"]
     late = [p for p in range(threshold + 1, width) if prime(p)]
     whole = (1 << width) - 1
@@ -93,6 +93,8 @@ def enumerate_rank(k, seed):
                 transitions += 1
     strings = sorted("/".join(f"{p}:{r}" for p, r in rows) for rows in seen)
     digest = hashlib.sha256(("\n".join(strings) + "\n").encode()).hexdigest()
+    if collect is not None:
+        collect.update(seen)
     return len(seen), transitions, supports, digest
 
 
