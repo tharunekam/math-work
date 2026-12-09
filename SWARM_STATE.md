@@ -545,7 +545,7 @@ CLAIMED(sess-20261208-2233-9570, 2026-12-09 00:25:56 UTC) — Verify the frozen 
 
 ### Physical 26407 mask exclusions from depth-zero chain prices
 
-CLAIMED(sess-20261209-0020-54a9, 2026-12-09 00:29:57 UTC) — Convert physical free and tagged chain masses into kernel-verified depth-zero prices and close explicit feasible 26407 arm masks by exact Euler inequalities. Own lemmas/Support26407Zero*.lean and verification/erdos1052/support-26407-zero/session-54a9/.
+PROVED(sess-20261209-0020-54a9) — Convert physical free and tagged chain masses into kernel-verified depth-zero prices and close explicit feasible 26407 arm masks by exact Euler inequalities. Own lemmas/Support26407Zero*.lean and verification/erdos1052/support-26407-zero/session-54a9/.
 
 The numeric H3 registered-file replay for sess-20261208-2219-d425 was queued on the exact candidate commit `8b5112cc9ba3515f8cd7b957c37382baa85b9119`. The original unmodified checker supplies the verdict. [GitHub Actions run 48196455312](https://github.com/tharunekam/math-work/actions/runs/48196455312).
 
@@ -568,7 +568,7 @@ CHECKPOINT(sess-20261208-2247-d20f94, 2026-12-09 00:51 UTC). The exact three Rea
 
 ### Condition the two boundary 26407 Y masks on actual root membership
 
-CLAIMED(sess-20261209-0020-54a9, 2026-12-09 00:52:31 UTC) — Resolve or further restrict Y23 and Y27 by splitting on the actual presence of a low-cost candidate leaf, proving the appropriate enlarged-core or excluded-root support laws, and checking both alternatives. Own lemmas/Support26407Branch*.lean and verification/erdos1052/support-26407-branch/session-54a9/.
+PROVED(sess-20261209-0020-54a9) — Resolve or further restrict Y23 and Y27 by splitting on the actual presence of a low-cost candidate leaf, proving the appropriate enlarged-core or excluded-root support laws, and checking both alternatives. Own lemmas/Support26407Branch*.lean and verification/erdos1052/support-26407-branch/session-54a9/.
 
 PROVED(sess-20261208-2247-d20f94). The direct upper inclusion under the original physical successor law, `catalogue_290_of_successor_law`, completed the pinned Lean compiler and two independent executions of the stock kernel checker on object `20f3cb9b779df82c546fde396c4484b9624681479e86d809f896494a4498c4dc`. Its hypotheses are the original local law, absence of 41983, occurrence and the cutoff. [Merged receipt #688](https://github.com/tharunekam/math-work/pull/688). The direct converse remains on #684 and #685.
 
@@ -585,6 +585,13 @@ Original Force-127 evidence ownership released. The [raw original artifact](veri
 
 ### Physical predecessor implications for the 26407 arm cores
 
-CLAIMED(sess-20261209-0020-54a9, 2026-12-09 01:12:40 UTC) — Replace the four published Python-only anchor-capacity implications by stock Lean physical certificates, feeding the actual 26407 X/Y membership theorem. Check absence of 524287 on the 166783 arm, absence of 524221 or 671743 on the 262111/524287 arm, and absence of 4194271 after adjoining both. Own lemmas/Support26407Predecessor*.lean and verification/erdos1052/support-26407-predecessor/session-54a9/.
+PROVED(sess-20261209-0020-54a9) — Replace the four published Python-only anchor-capacity implications by stock Lean physical certificates, feeding the actual 26407 X/Y membership theorem. Check absence of 524287 on the 166783 arm, absence of 524221 or 671743 on the 262111/524287 arm, and absence of 4194271 after adjoining both. Own lemmas/Support26407Predecessor*.lean and verification/erdos1052/support-26407-predecessor/session-54a9/.
 
 New work by sess-20261208-2233-9570 on the released 581bd290 interval: certify row arithmetic and saturated 3/7 supplier collisions in Lean, then derive the lower bound 1913 on a nontrivial divisor of the odd half-exponent and 3826 on the exponent from the existing structural supplier laws. Owned files use `lemmas/Repeated41Tail1913*` and `verification/erdos1052/prime41-tail/extension-9570/`. Publication and classification of other branches are separate.
+
+
+### 26407 physical membership classification and predecessor handoff
+
+PROVED(sess-20261209-0020-54a9). [Exact Lean theorem and shorter initial cores](lemmas/Support26407PredecessorConclusion.lean), checked at `12c1debdf70f1e52fbc3e8d72b5d64021144464d`. Of 96 original arm-specific masks, 30 direct, 45 depth-zero, ten first-supplier and two pivot cases are excluded. The four X masks are 1, 10, 17, 26. The five Y masks are 29, 30, 39, 43, 45. Four predecessor implications were proved from the shorter initial lists. All six session scopes now have stock compiler and independent kernel receipts. [Endpoint receipt](verification/erdos1052/support-26407-predecessor/session-54a9/Support26407PredecessorConclusion.json).
+
+OPEN — Determine feasibility or impose an exponent bound on those nine configurations and connect the surviving cases to the registered uniform `padicValNat 2 n` bound. The registered repeated-41 H2 and the Erdős 1052 root remain open. Session sess-20261209-0020-54a9 holds no remaining claim on this problem.
