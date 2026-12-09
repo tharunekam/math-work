@@ -12,8 +12,8 @@ private theorem ix_of_val (i : Fin 8) : ix i.val=i := Fin.ext (Nat.mod_eq_of_lt 
 private theorem sum_eight (f : Fin 8 → Nat) :
     ((List.range 6).map (fun i => f (ix i))).sum+f 6+f 7=∑ i : Fin 8,f i := by
   change (f 0+(f 1+(f 2+(f 3+(f 4+(f 5+0))))))+f 6+f 7=_
-  simp only [Fin.sum_univ_succ,Fin.sum_univ_zero,Fin.succ_zero_eq_one]
-  omega
+  simp only [Fin.sum_univ_succ,Fin.sum_univ_zero,add_zero]
+  ac_rfl
 
 /-- Eight large lines with a specified six-clique satisfy the registered
 coloring conclusion using only the original finite-linear-space hypotheses. -/

@@ -46,7 +46,7 @@ def inverseRow (o : List Nat) (j : Vertex) : Vertex := vertex (o.idxOf j.val)
 private def every (f : Vertex → Bool) := (List.finRange 8).all f
 
 private theorem each {f : Vertex → Bool} (h : every f=true) (i : Vertex) : f i=true :=
-  List.all_eq_true.mp h i (by simp)
+  List.all_eq_true.mp h i (List.mem_finRange i)
 
 def inverseCheck (o : List Nat) := every fun i =>
   decide (inverseRow o (atRow o i)=i ∧ atRow o (inverseRow o i)=i)

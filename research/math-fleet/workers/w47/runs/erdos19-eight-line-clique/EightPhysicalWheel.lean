@@ -1,5 +1,8 @@
 import EightGraphGeometry
 import WheelSupport
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Tauto
 
 namespace Erdos19.EightGraph
 open scoped BigOperators
