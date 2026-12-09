@@ -1,0 +1,53 @@
+{
+  "session": "sess-20261209-0339-418854",
+  "upstream_formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "base_mathematical_certificate": "26c53290590ca46fa536bb716d937811c37c84db",
+  "source_sha256": {
+    "TernaryKernelBasis.lean": "6e2c67bad1dddfc0a1e3776f08a6ea312dc26f673401944b4f29eaeaffc8293a",
+    "AuditTernaryKernel.lean": "69693e21883cb97430abd04fb4477c6a9fa978cdfe4a0abdb31fa3bfab7a11c1"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_stderr": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "TernaryKernelBasis.olean",
+        "TernaryKernelBasis.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "AuditTernaryKernel.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "'TernaryScalarObstructions.harmonic_quotient_left_inverse' depends on axioms: [propext]\n"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "TernaryKernelBasis"
+      ],
+      "exit": 0,
+      "stdout_stderr": "replaying TernaryKernelBasis\n"
+    }
+  ],
+  "result": "accepted"
+}

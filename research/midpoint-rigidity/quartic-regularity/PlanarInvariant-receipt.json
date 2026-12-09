@@ -1,0 +1,53 @@
+{
+  "session": "sess-20261209-0339-418854",
+  "upstream_formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "base_mathematical_certificate": "26c53290590ca46fa536bb716d937811c37c84db",
+  "source_sha256": {
+    "PlanarInvariant.lean": "4508f76aefa06fd6079f576e3487522a840de7ccbb7f7814b3c8ac39c62ba0fc",
+    "AuditPlanarInvariant.lean": "0021a0e67c62603b00ebb7abbe86694e3c4302ef05008371854ac5cda1881cca"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_stderr": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PlanarInvariant.olean",
+        "PlanarInvariant.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "AuditPlanarInvariant.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "'PlanarInvariant.at_Q' does not depend on any axioms\n'PlanarInvariant.at_R' does not depend on any axioms\n"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "PlanarInvariant"
+      ],
+      "exit": 0,
+      "stdout_stderr": "replaying PlanarInvariant\n"
+    }
+  ],
+  "result": "accepted"
+}

@@ -1,0 +1,53 @@
+{
+  "session": "sess-20261209-0339-418854",
+  "upstream_formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "base_mathematical_certificate": "26c53290590ca46fa536bb716d937811c37c84db",
+  "source_sha256": {
+    "TernaryScalarObstructions.lean": "e15e3875c505e177269f3b16a9818d09e44279b8a8247c8589f87e9c9a51d89c",
+    "AuditTernaryScalar.lean": "9ef42d9c10e86dfa3b04e00b6e6961ec34744e6a141e135d2f35a0dd96a9e2ed"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_stderr": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "TernaryScalarObstructions.olean",
+        "TernaryScalarObstructions.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "AuditTernaryScalar.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "'TernaryScalarObstructions.kernel_vectors' depends on axioms: [propext]\n'TernaryScalarObstructions.preimage_equations' depends on axioms: [propext]\n'TernaryScalarObstructions.row_extractors' depends on axioms: [propext]\n'TernaryScalarObstructions.null_obstruction' depends on axioms: [propext]\n'TernaryScalarObstructions.mixed_obstruction' depends on axioms: [propext]\n"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "TernaryScalarObstructions"
+      ],
+      "exit": 0,
+      "stdout_stderr": "replaying TernaryScalarObstructions\n"
+    }
+  ],
+  "result": "accepted"
+}
