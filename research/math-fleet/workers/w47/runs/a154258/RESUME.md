@@ -1371,3 +1371,12 @@ Run 48240653215 completed with a final import-header failure. All 1,004 interval
 Header repair f55e48b78827c91c34f4766f0500c94d45586ddb removes the module/public header markers. Every theorem signature and proof body is byte-identical. The raw native log and artifact identity are saved in that commit. Artifact 16272917429 contains the accepted receipts and has ZIP SHA256 ca6f012e153b265aba2d5fc5db4b82df2688a2afc4b794578aeece8873bbc621.
 
 Repaired source 81cd3ff73602d9af323e45ac23ae27be7cc24da2 is queued in run 48284908744, job 148236861190, workflow 767b06cfc3bf3fbf2f4fdddc871ef935920a225a. Full dispatch archive is 853a6cd73187ac06b980b03cacc45c962b91c986. The workflow now always archives native build outputs with compiler/source identities and file hashes. The accepted whole-prefix theorem remains at 30000000 until the repaired aggregate passes all four axiom audits.
+
+
+## Simultaneous geometric torsion support, 2026-12-09 11:02:45 UTC
+
+The source package at c488be3751b68674db83d46129e07b78fedc692e constructs good representatives for every divisor in a finite dependent family inside one actual finite complete coefficient order. It captures each principal-power generator separately, so every original exponent relation survives. The geometric wrapper chooses one embedding into the original algebraic closure and proves equality with each original geometric point-product class. The normal-closure wrapper extends that embedding and the entire selected local residue map once for all families.
+
+The seven exact source files and their Git blob and SHA-256 hashes are recorded in `research/math-fleet/workers/w47/runs/beal-cm-assist/simultaneous-good-family-sources.json` at f5830c158213e5682af3c4b6cc8a82dc93e885c2. All seven named axiom audits await native Lean compilation. Source scans found zero proof placeholders or custom axioms. The previous finite-good-support theorem statement matches its prior version byte for byte after the pointwise helper extraction.
+
+The Beal owner has the source commits and is integrating actual geometric specialization and registered inertia actions. Intrinsic geometric torsion rank, global Jacobian real multiplication, and the remaining registered Beal arithmetic and modularity obligations remain open.
