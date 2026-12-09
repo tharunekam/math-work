@@ -11,8 +11,8 @@ theorem normalized_selection (allowed marked : List Nat)
     (normalizeSelection allowed marked).Perm marked := by
   apply (List.perm_ext_iff_of_nodup (allowedDistinct.filter _) markedDistinct).mpr
   intro a
-  simp [normalizeSelection]
-  exact ⟨fun h=>h.2,fun h=>⟨subset a h,h⟩⟩
+  exact ⟨fun h=>of_decide_eq_true (List.mem_filter.mp h).2,
+    fun h=>List.mem_filter.mpr ⟨subset a h,decide_eq_true h⟩⟩
 
 /-- A sorted witness for the seventh line is obtained by filtering the previous
 six-line point types. Its existence follows from membership and pointwise

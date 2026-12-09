@@ -59,7 +59,7 @@ for fuel in range(14):
         doc.append('  change '+expr+' = '+tag)
         terms=['reachescached'+str(child)+'_'+str(tail) for _,tail in choices]
         if terms:
-            doc.append('  rw ['+', '.join(terms)+']')
+            doc.append('  rw ['+', '.join(terms)+'] <;> rfl')
         else:
             doc.append('  rfl')
     doc.append('end E19Seven\n')

@@ -27,8 +27,8 @@ private theorem histogram_count (keys xs : List Nat) (v : Nat) :
   | cons k ks ih =>
     by_cases same : k=v
     · subst k
-      simp [ih,List.count_cons,Nat.add_mul,Nat.add_comm]
-    · simp [ih,List.count_cons,List.count_replicate,same]
+      simp [ih,Nat.add_mul,Nat.add_comm]
+    · simp [ih,List.count_replicate,same]
 
 theorem histogram_complete (keys xs : List Nat) (nodup : keys.Nodup)
     (recorded : ∀ k∈xs,k∈keys) :

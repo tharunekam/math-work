@@ -31,7 +31,10 @@ theorem signature_pair (inc : Nat → Nat → Bool) (p q : Nat) (bound : q<15) :
     inc (linePairs[q]!).1 p=true ∧ inc (linePairs[q]!).2 p=true := by
   obtain ⟨lt,hi⟩ := pair_bounds ⟨q,bound⟩
   rw [table_cells_geometric ⟨_,signature_range inc p⟩]
-  simp [geometricPairCells,bound,signature_bit _ p _ (Nat.lt_trans lt hi),signature_bit _ p _ hi]
+  change q∈(List.range 15).filter (fun j =>
+    (signature inc p).testBit (linePairs[j]!).1 && (signature inc p).testBit (linePairs[j]!).2) ↔ _
+  simp only [List.mem_filter,List.mem_range,bound,true_and,Bool.and_eq_true]
+  rw [signature_bit inc p _ (Nat.lt_trans lt hi),signature_bit inc p _ hi]
 
 /-- For incidence given directly by geometric line membership, the
 six-clique hypotheses imply that the column exact-cover algorithm visits

@@ -14,7 +14,7 @@ private theorem fold_successors (options : List Nat) (q : Nat) (qs : List Nat)
   | nil => rfl
   | cons a as ih =>
     by_cases h : eligible pairCells q a qs=true <;>
-      simp [List.flatMap_cons,successors,h,ih,Function.comp_def]
+      simp [List.flatMap_cons,successors,h,ih]
 
 theorem expose_step (n q : Nat) (qs : List Nat) :
     partitions highSites pairCells (n+1) (q::qs) =
