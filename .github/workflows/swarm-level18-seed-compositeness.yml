@@ -104,6 +104,7 @@ jobs:
             done
             leanchecker EightOrdinaryPrimes
             echo "import EightOrdinaryPrimes" > SeedAudit.lean
+            echo "/-! Axiom audit for the level-18 prime obstructions. -/" >> SeedAudit.lean
             for thm in not_dvd_67 not_dvd_1747 pure_not_prime triple_not_prime; do
               echo "#print axioms SeedComposite.$thm" >> SeedAudit.lean
             done

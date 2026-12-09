@@ -3,6 +3,8 @@ import SeedParities
 import FourFactors
 import Mathlib.Data.Nat.Squarefree
 
+/-! Four distinct ordinary prime factors of the level-18 cofactor. -/
+
 namespace FourOrdinarySeeds
 
 open SeedResidues (triple)

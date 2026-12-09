@@ -55,6 +55,8 @@ private theorem cofactor_not_prime {q r m : ℕ}
   rw [exp, pow_one, Nat.add_comm 1] at form
   exact excluded (odd_dvd ((Nat.coprime_primes rp Nat.prime_two).mpr r2) (successor.trans form))
 
+set_option exponentiation.threshold 800000
+
 /-- At level 2^18, the whole odd cofactor cannot itself be the prime seed. -/
 theorem pure_not_prime (level : n.factorization 53 % (2*262144) = 262144) :
     ¬ Nat.Prime pure := by

@@ -1,6 +1,8 @@
 import FourOrdinarySeeds
 import UnitarySeedExpansion
 
+/-! Eight distinct ordinary primes from the four level-18 seeds and their children. -/
+
 namespace EightOrdinaryPrimes
 
 /-- At an odd multiple of 3·2¹⁸ in the exponent of the unique repeated odd prime 53,
