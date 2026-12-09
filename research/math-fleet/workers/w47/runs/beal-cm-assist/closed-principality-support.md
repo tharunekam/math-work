@@ -1,6 +1,6 @@
 # Actual closed point-product principality
 
-The source at 469ec0b9508b57e9b178abd7bc63140fba94464d contains five new Lean modules and eighteen named axiom audits. Each module has zero proof placeholders. Native Lean verification is pending.
+The source at 884f37e42010e603924dd4eb99daebe4cbcf850a contains six new Lean modules and nineteen named axiom audits. Each module has zero proof placeholders. Native Lean verification is pending.
 
 ## Finite generator support
 
@@ -20,11 +20,11 @@ The residue reduction factors through the actual residue field and agrees with t
 
 The localization universal property constructs the map between the actual ordinate opens under a coefficient-field extension. Extension of ideals through this map preserves principality. The same result applies to the residue-field map induced by any further compatible local-order extension.
 
-The finite Galois closure can therefore be taken after the finite coefficients have been realized. The owner still needs to assemble this with its simultaneous generic-point replacements and native-check the combined construction.
+The finite Galois closure can therefore be taken after the finite coefficients have been realized. The new normal-closure theorem constructs the actual finite Galois field, its complete integral order, the injective local inclusion of the preceding order and the principal residue point product. The owner still needs to assemble this with simultaneous generic-point replacements and native-check the combined construction.
 
 ## Exact files
 
-The accompanying JSON records every source path, UTF-8 byte count, SHA-256, Git blob identity and named audit count. The earlier five residue-support modules contribute thirteen additional named audits. The complete ten-module support package has thirty-one named audits.
+The accompanying JSON records every source path, UTF-8 byte count, SHA-256, Git blob identity and named audit count. The earlier five residue-support modules contribute thirteen additional named audits. The complete eleven-module support package has thirty-two named audits.
 
 ## Verification state
 
