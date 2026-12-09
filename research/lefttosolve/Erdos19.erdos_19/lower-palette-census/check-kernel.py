@@ -35,6 +35,8 @@ def prepare(inputs):
         shutil.copyfile(worker/name,inputs/name)
     subprocess.run(["node", "--max-old-space-size=4480", str(HARNESS/"collect-original.mjs"),
                     str(worker/"w632-original-enumerate.mjs"), str(inputs)], check=True)
+    restored = Path("restored-corpus")
+    subprocess.run([sys.executable,str(HARNESS/"restore-original.py"),str(restored),"--compare",str(inputs)],check=True)
     ten = Path("packet") / ROOT / "ten-line-census"
     subprocess.run([sys.executable,str(HARNESS/"verify-original.py"),str(inputs),str(ten)],check=True)
     (inputs/"rank-ten-parents.gz").unlink()
