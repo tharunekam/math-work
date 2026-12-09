@@ -48,6 +48,7 @@ theorem finite_complete_branch_move (R K : Type*) [CommRing R] [IsDomain R]
   have : IsDiscreteValuationRing C := dvr
   have : IsFractionRing C L := fraction
   have : Module.Finite R C := finite
+  have : Module.IsTorsionFree R L := Module.IsTorsionFree.trans_faithfulSMul R K L
   have : Module.IsTorsionFree R C := IsIntegralClosure.isTorsionFree R L
   have : IsLocalHom inc := inferInstance
   let q := IsLocalRing.residue C

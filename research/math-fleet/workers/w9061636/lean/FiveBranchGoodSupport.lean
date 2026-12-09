@@ -51,6 +51,7 @@ theorem integral_branch_point_good_support {R K : Type*}
   have : IsFractionRing C L :=
     IsIntegralClosure.isFractionRing_of_finite_extension R K L C
   have : Module.Finite R C := finite
+  have : Module.IsTorsionFree R L := Module.IsTorsionFree.trans_faithfulSMul R K L
   have : Module.IsTorsionFree R C := IsIntegralClosure.isTorsionFree R L
   have : IsLocalHom inc := inferInstance
   let q := IsLocalRing.residue C
