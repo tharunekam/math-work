@@ -13,7 +13,7 @@ function quadratic(h){
  const div=(a,b)=>{const t=mul(b,conj(b));return mul(mul(a,conj(b)),F(t[2],0,t[0]));};
  return {F,add,sub,mul,div,zero,specialize:(a,w,p,mod,inv)=>mod(mod(a[0]+w*a[1])*inv(a[2]))};
 }
-function grade(model,slots,raw,extra){
+function grade(model,slots,raw,extra,pinOnly=false,trackConstants=false){
  const p=raw.prime,w=raw.phase,h=extra?extra.h:(model===0?4:6),A=extra||quadratic(h);
  const {F,add,sub,mul,div,zero}=A;
  const Z=F(0),O=F(1),pow=[O];for(let i=1;i<h;i++)pow.push(mul(pow[i-1],F(0,1)));
@@ -58,11 +58,25 @@ function grade(model,slots,raw,extra){
   gr([O,sub(Z,l),sub(Z,m),sub(add(mul(l,x),mul(m,y)),N[i])],4);
  }
  const weak=axes.filter(a=>a.pairs.length>=2).map(a=>gr([Z,O,a.l[0],sub(Z,a.l[1])],3));
+ const paletteConstants=new Map();
+ const addConstant=a=>{if(trackConstants)paletteConstants.set(keys(a),a);};
+ const neg=a=>sub(Z,a);
+ if(trackConstants)for(const t of fixed)for(const q of P){
+  const n=mul(sub(t[0],q[0]),sub(t[1],q[1]));addConstant([neg(n),O]);
+ }
  const pool=new Map(),skey=t=>t.join(',');
  const smush=t=>{pool.set(skey(t),t);return skey(t);};
  for(const T of fixed){const k=smush(T.map(ev));for(const {g,seats} of geom)if(zero(loc(g,T)))seats.add(k);}
  for(const [i,r,b,c] of circles){
   const [u,v]=P[i],B=ev(b),C=ev(c),A=add(sub(c,mul(b,v)),u),f=sub(mul(u,sub(mul(b,v),c)),mul(b,r));
+  if(trackConstants)for(const [s,t] of P){
+   const z=div(sub(u,s),b),U=add(add(r,mul(z,c)),sub(mul(s,t),mul(u,v))),V=sub(sub(v,t),z);
+   if(zero(V))addConstant([neg(U),O]);
+   else{
+    const av=mul(A,V),c0=sub(add(mul(U,U),mul(av,U)),mul(f,mul(V,V)));
+    addConstant([c0,neg(add(add(U,U),av)),O]);
+   }
+  }
   const lift=x=>[x,kmul(ksub(C,x),inv(B))];
   const seats0=roots(ev(A),ev(f)).map(x=>smush(lift(x)));
   for(const G of geom){
@@ -86,15 +100,15 @@ function grade(model,slots,raw,extra){
    for(let i=0;i<tail.length;i++){const j=tail[i],x=bank[j];
     if(5+sel.length+tail.length-i<=finite&&at+tail.length-i<=max)break;
     if(x.gg.some(z=>!caps[z]))continue;
-    const col=new Set([...colors,...x.rays,...sel.map(z=>edge[j][z]).filter(a=>!old.has(a))]);if(col.size>5)continue;
+    const col=new Set([...colors,...x.rays,...(pinOnly?[]:sel.map(z=>edge[j][z]).filter(a=>!old.has(a)))]);if(col.size>(pinOnly?1:5))continue;
     const cc=caps.slice();x.gg.forEach(g=>cc[g]--);
-    const next=tail.slice(i+1).filter(k=>new Set([...col,...bank[k].rays,...(old.has(edge[k][j])?[]:[edge[k][j]])]).size<=5);
+    const next=tail.slice(i+1).filter(k=>new Set([...col,...bank[k].rays,...(pinOnly||old.has(edge[k][j])?[]:[edge[k][j]])]).size<=(pinOnly?1:5));
     rec(sel.concat(j),next,col,cc);
    }
   }
   rec([],bank.flatMap((x,i)=>x.rays.size<=lim?[i]:[]),new Set(),cap);return {finite,maximum:max,visited};
  }
- return {model,p,phase:w,nonsquare:nr,groups:geom.length,weak,finiteBank:bank.length,grades:{two:search(2),three:search(3)}};
+ return {model,p,phase:w,nonsquare:nr,groups:geom.length,weak,finiteBank:bank.length,grades:{two:search(2),three:search(3)},...(trackConstants?{paletteConstants:[...paletteConstants.values()]}:{})};
 }
 module.exports={grade};
 if(require.main===module){const fs=require('node:fs'),models=JSON.parse(fs.readFileSync('../center-four-rim/low-angular-models.json')),raw=JSON.parse(fs.readFileSync('fixed-bank-initial.json'));
