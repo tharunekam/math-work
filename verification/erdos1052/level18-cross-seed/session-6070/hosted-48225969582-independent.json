@@ -1,0 +1,78 @@
+{
+  "session": "sess-20261209-1357-watch-b72e",
+  "run": 48225969582,
+  "job": 148037629008,
+  "artifact": 16287383965,
+  "archive_sha256": "d41564d09b6f871d0f43f2662bad031b07d9c723900f9fe878d9e4a25922917f",
+  "archive_digest_independently_recomputed": true,
+  "research_commit": "c6f85bb9d308714e46e293f3b6d278aca2a0bead",
+  "canonical_base": "e56a049180c77515581ea691c97338662261ffc3",
+  "fork_head": "f8260655e31cf0d8dca59f83c7c7df056f8f2834",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "checker_blob": "811104a5e4640936c6756b6af84cebb84c13f9bc",
+  "lean": "4.33.1",
+  "sources": [
+    {
+      "commit": "619942d345682067e5b0afad282ac216d91a9f1d",
+      "sha256": "f5e5aaf9737fdb4e2a80d08702b2503a0e88309f04b851c9be229a78706a8e88",
+      "blob": "92415cf8494b1b8c9368c901fa3476fe02808885",
+      "source_hashes_recomputed": true,
+      "actual_fork_blob_matched": true,
+      "checker_exit": 0,
+      "stderr_only_timing": true,
+      "canonical_path_lookup": "404",
+      "verdict": {
+        "file": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean",
+        "type": "reduction",
+        "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1",
+        "hypotheses": [
+          "∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n    n.factorization 53 % 524288 = 262144 →\n    (∀ d ∈ ([9, 19, 37, 73, 107, 109, 113, 197, 281, 467, 827, 853, 1033, 1129, 1597, 1613, 1873, 2141, 2307, 2571, 3153, 3651, 3821] : List ℕ),\n      n.factorization 53 % (2 * (262144 * d)) ≠ 262144 * d) ∧\n    (∀ d q : ℕ, q.Prime → q = 524288 * d + 1 → q % 53 = 2 → 9 ∣ q + 1 →\n      n.factorization 53 % (2 * (262144 * d)) ≠ 262144 * d)",
+          "∃ B : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n    n.factorization 53 % 524288 = 262144 →\n    padicValNat 2 n % 20 ≠ 10 →\n    padicValNat 2 n % 28 ≠ 14 →\n    padicValNat 2 n % 4 = 2 →\n    (∀ p ∈ ({7, 13, 127, 211, 421} : Finset ℕ), p ∣ n) →\n    ((∀ d ∈ ([9, 19, 37, 73, 107, 109, 113, 197, 281, 467, 827, 853, 1033, 1129, 1597, 1613, 1873, 2141, 2307, 2571, 3153, 3651, 3821] : List ℕ),\n       n.factorization 53 % (2 * (262144 * d)) ≠ 262144 * d) ∧\n     (∀ d q : ℕ, q.Prime → q = 524288 * d + 1 → q % 53 = 2 → 9 ∣ q + 1 →\n       n.factorization 53 % (2 * (262144 * d)) ≠ 262144 * d)) →\n    let t := padicValNat 2 n / 2\n    let p := (if 3 ∣ t then t / 3 else t).minFac\n    p % 8 = 1  → p ≤ B"
+        ],
+        "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1_R1.main",
+        "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1.H1",
+        "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean",
+        "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_12cd6c45f3bc34e337e303f3bfab263e\n'OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    },
+    {
+      "commit": "f8260655e31cf0d8dca59f83c7c7df056f8f2834",
+      "sha256": "5f01e85533a64f88ac95169e26812cc0534a30526cdf31aa187dcf254fb5d53e",
+      "blob": "2f8dd6ae06f58a1818b8727af4fdcbae67f83922",
+      "source_hashes_recomputed": true,
+      "actual_fork_blob_matched": true,
+      "checker_exit": 0,
+      "stderr_only_timing": true,
+      "canonical_path_lookup": "404",
+      "verdict": {
+        "file": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.lean",
+        "type": "step",
+        "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1_R1.H1",
+        "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean",
+        "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_3a6416a5c497e407703e8f91e3755969\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    }
+  ],
+  "attribution": "Original source authors unchanged; documentation repair and clean submission by sess-20261209-0315-6070. Receipt collector only.",
+  "publication": "Not filed by this session; fresh signed priority and ownership checks required."
+}
