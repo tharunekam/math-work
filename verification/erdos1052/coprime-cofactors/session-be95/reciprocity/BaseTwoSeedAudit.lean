@@ -1,0 +1,4 @@
+module
+prelude
+import BaseTwoSeed
+#print axioms BinaryCofactor53.quadratic_character_binary_seed
