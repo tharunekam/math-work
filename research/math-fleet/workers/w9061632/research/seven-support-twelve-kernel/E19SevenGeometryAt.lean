@@ -64,8 +64,10 @@ theorem registered_geometry_visited_at (points : List Nat) (inc : Nat → Nat �
   apply E19SupportCapacity.geometry_plan_coverage core counts actual found
     (fits_from_geometry core low points inc base earlier) previous
     (options_distinct core counts unique high) marked.1 inOptions marked.2 physical
-  · rwa [lastSize]
-  · rwa [lastSize]
+  · rw [lastSize]
+    exact last.1
+  · rw [lastSize]
+    exact last.2
   · change spentCost core (multiplicities low)+cost
        ((splitColumns actual).marked.length+(splitColumns actual).newPoints)≤23
     rw [exactCost,lastSize]
