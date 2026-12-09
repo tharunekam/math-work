@@ -14,7 +14,7 @@ destination.mkdir(parents=True, exist_ok=True)
 modules = {
     "finite/PlanarGram.lean": ["sqDist_pos", "sqDist_coords", "gram_eq_zero"],
     "finite/MixedGram.lean": ["entry_coords", "minor_zero", "excludes_nonzero_identity"],
-    "geometry/nineteen-nine/Leaf198SixPoint.lean": ["impossible"],
+    "geometry/nineteen-nine/Leaf198SixPoint.lean": ["gram_identity", "forced_equality", "impossible"],
     "geometry/nineteen-nine/MinimumRankSeparation.lean": ["normalized_three_diameters", "center_gap", "equal_chords", "ptolemy_gap", "ptolemy_separation", "general_ptolemy_gap", "general_ptolemy_separation"],
     "geometry/nineteen-nine/CommonMateGap.lean": ["height_bound", "ordinary_gap", "squared_gap"],
     "geometry/nineteen-nine/CircleCapOrder.lean": ["cap_farthest_endpoint", "long_pair_short_third_impossible"],

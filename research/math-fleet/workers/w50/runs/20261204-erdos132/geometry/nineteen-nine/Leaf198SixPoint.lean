@@ -20,11 +20,10 @@ private def gramPattern (s : Fin 8 → ℝ) (i j : Fin 6) : ℝ :=
 private def minor (s : Fin 8 → ℝ) (rows cols : Fin 3 → Fin 6) : ℝ :=
   det3 (fun i j => gramPattern s (rows i) (cols j))
 
-/-- This six-point pattern contradicts the indicated strict distance order. -/
-theorem impossible (p : Fin 6 → Plane) (s : Fin 8 → ℝ)
-    (realization : ∀ i j, sqDist (p i) (p j) = pattern s i j)
-    (lower_gap : s 1 < s 2) (upper_gap : s 6 < s 7)
-    (upper_span : s 5 < s 7) : False := by
+/-- A mixed-Gram identity for the six-point diameter pattern. -/
+theorem gram_identity (p : Fin 6 → Plane) (s : Fin 8 → ℝ)
+    (realization : ∀ i j, sqDist (p i) (p j) = pattern s i j) :
+    2*(s 2-s 1)*(s 7-s 6)*(s 7-s 5) = 0 := by
   have zero_minor (rows cols : Fin 3 → Fin 6) : minor s rows cols = 0 := by
     have geometric := Erdos132.MixedGram.minor_zero (p 0)
       (fun i => p (rows i)) (fun j => p (cols j))
@@ -41,13 +40,27 @@ theorem impossible (p : Fin 6 → Plane) (s : Fin 8 → ℝ)
   have h9 := zero_minor ![2, 3, 4] ![1, 3, 4]
   have h10 := zero_minor ![2, 3, 4] ![2, 3, 4]
   norm_num [minor, gramPattern, pattern, det3] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
-  have vanishing : 2*(s 2-s 1)*(s 7-s 6)*(s 7-s 5) = 0 := by
-    linear_combination 1*h0 - 2*h1 + 1*h2 - 1*h3 + 2*h4 - 2*h5 + 1*h6 - 2*h7 + 2*h8 - 2*h9 + 1*h10
-  have positive : 0 < 2*(s 2-s 1)*(s 7-s 6)*(s 7-s 5) :=
-    mul_pos (mul_pos (mul_pos (by norm_num) (sub_pos.mpr lower_gap))
-      (sub_pos.mpr upper_gap)) (sub_pos.mpr upper_span)
-  exact (ne_of_gt positive) vanishing
+  linear_combination 1*h0 - 2*h1 + 1*h2 - 1*h3 + 2*h4 - 2*h5 + 1*h6 - 2*h7 + 2*h8 - 2*h9 + 1*h10
+
+/-- Two strict shorter levels force the indicated remaining pair equality. -/
+theorem forced_equality (p : Fin 6 → Plane) (s : Fin 8 → ℝ)
+    (realization : ∀ i j, sqDist (p i) (p j) = pattern s i j)
+    (upper_gap : s 6 < s 7) (upper_span : s 5 < s 7) : s 2 = s 1 := by
+  have first := (mul_eq_zero.mp (gram_identity p s realization)).resolve_right
+    (ne_of_gt (sub_pos.mpr upper_span))
+  have second := (mul_eq_zero.mp first).resolve_right
+    (ne_of_gt (sub_pos.mpr upper_gap))
+  exact sub_eq_zero.mp ((mul_eq_zero.mp second).resolve_left (by norm_num))
+
+/-- This six-point pattern contradicts the indicated strict distance order. -/
+theorem impossible (p : Fin 6 → Plane) (s : Fin 8 → ℝ)
+    (realization : ∀ i j, sqDist (p i) (p j) = pattern s i j)
+    (lower_gap : s 1 < s 2) (upper_gap : s 6 < s 7)
+    (upper_span : s 5 < s 7) : False := by
+  exact (ne_of_gt lower_gap) (forced_equality p s realization upper_gap upper_span)
 
 end Erdos132.Leaf198SixPoint
 
+#print axioms Erdos132.Leaf198SixPoint.gram_identity
+#print axioms Erdos132.Leaf198SixPoint.forced_equality
 #print axioms Erdos132.Leaf198SixPoint.impossible
