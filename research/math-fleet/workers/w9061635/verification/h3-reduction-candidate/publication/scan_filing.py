@@ -77,7 +77,7 @@ def fleet():
             ls=buf.splitlines()
             positions=[i for i,l in enumerate(ls) if prefix in l.lower()]
             snippets=["\n".join(ls[max(0,i-2):min(len(ls),i+3)])[:1100] for i in positions[:20]]
-            hits.append({"git_blob":oid,"refs":objrefs[oid],"contains_exact_h3":h3 in buf.lower(),"context":snippets})
+            hits.append({"git_blob":oid,"refs":objrefs[oid],"contains_exact_h3":h3.lower() in buf.lower(),"context":snippets})
     payload={"refs":perref,"total_refs":len(refs),"unique_claim_objects":len(blobs),"missing":failed,"related_claims":hits}
     (out/"worker-claims.json").write_text(json.dumps(payload,indent=2)+"\n")
     print("WORKER AUDIT",len(refs),len(blobs),len(failed),[(q["contains_exact_h3"],q["refs"][:1],q["context"][:1]) for q in hits],flush=True)
