@@ -1,9 +1,9 @@
 /* Complete compatible and sparse physical completions in the single number field. */
 'use strict';
 const {geometry,candidates}=require('./eight-core-observers.js'),{analyze}=require('./eight-core-sparsity.js');
-function grade(w,sol,goal,palette){
- const g=geometry(w,sol),{F,L,P,dist}=g,b=palette-L.length;if(b<0||g.N-2*b<4)throw Error('unsupported old-spoke budget');
- const bank=candidates(g,b),v=P.concat(bank.V),D=v.map((q,i)=>v.map((p,j)=>i<g.N&&j<g.N?g.D[i][j]:dist(q,p))),K=D.map(a=>a.map(F.key)),old=new Set(L.map(F.key)),need=goal-g.N,pins=P.map((_,i)=>i),out=[],reason={};
+function grade(w,sol,goal,palette,alternateBank=null){
+ const g=geometry(w,sol),{F,L,P,dist}=g,b=palette-L.length;if(b<0||(!alternateBank&&g.N-2*b<4))throw Error('unsupported old-spoke budget');
+ const bank=alternateBank?alternateBank(g,b):candidates(g,b),v=P.concat(bank.V),D=v.map((q,i)=>v.map((p,j)=>i<g.N&&j<g.N?g.D[i][j]:dist(q,p))),K=D.map(a=>a.map(F.key)),old=new Set(L.map(F.key)),need=goal-g.N,pins=P.map((_,i)=>i),out=[],reason={};
  function visit(sel,start,extra){
   if(sel.length===need){
    const I=pins.concat(sel),matrix=I.map(i=>I.map(j=>D[i][j])),z=analyze(F,matrix);reason[z.kind]=(reason[z.kind]||0)+1;
