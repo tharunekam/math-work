@@ -20,7 +20,7 @@ function algebra(h){
  const key=a=>a.map(t=>t.toJSON()).join(';'),parse=a=>a.map(t=>{const [v,d]=t.split('/');return K.fromCoefficients(v.split(',').map(BigInt),BigInt(d));});
  return {...K,O,Z,pw,trim,plus,minus,times,sc,mon,quotient,gcd,key,parse};
 }
-function chart(M,name){
+function chart(M,name,expected=7){
  const K=algebra(M.torsion),{F,O,Z,pw,add,sub,mul,trim,plus,minus,times,sc,mon,gcd,key}=K;
  const P=[[Z,Z],...M.pins.map(([,k])=>[pw[k],pw[(M.torsion-k)%M.torsion]])],old=[];
  for(const [i,j] of comb(5,2)){const n=mul(sub(P[i][0],P[j][0]),sub(P[i][1],P[j][1]));if(!old.some(t=>K.zero(sub(t,n))))old.push(n);}
@@ -30,11 +30,11 @@ function chart(M,name){
  const S=[...P.map(([a,b])=>[sc(a,J),sc(b,J)]),[times(x,J),Y]];
  const ds=(i,j)=>times(minus(S[i][0],S[j][0]),minus(S[i][1],S[j][1])),H=[],hmap=new Set();
  for(const [i,j] of pairs){const d=ds(i,j),k=key(d);if(!hmap.has(k)){hmap.add(k);H.push(d);}}
- assert.equal(H.length,7);
+ if(expected!==null)assert.equal(H.length,expected);
  const det=(a,b,c,d)=>minus(times(a,d),times(b,c));
  const cross=(i,j,k)=>det(minus(S[j][0],S[i][0]),minus(S[j][1],S[i][1]),minus(S[k][0],S[i][0]),minus(S[k][1],S[i][1]));
  const norm=S.map(([a,b])=>times(a,b)),D=triples.map(t=>cross(...t));
- const bad=[J,...H,...comb(7,2).map(([i,j])=>minus(H[i],H[j]))];
+ const bad=[J,...H,...comb(H.length,2).map(([i,j])=>minus(H[i],H[j]))];
  for(const q of quads)bad.push(comb(4,3).map(t=>cross(...t.map(i=>q[i]))).reduce(gcd,[]));
  function circle(i,j,k,l){return plus(plus(times(cross(i,j,k),minus(norm[l],norm[i])),times(cross(i,k,l),minus(norm[j],norm[i]))),times(cross(i,l,j),minus(norm[k],norm[i])));}
  for(const q of fives)bad.push(comb(5,4).map(t=>circle(...t.map(i=>q[i]))).reduce(gcd,[]));
@@ -59,7 +59,7 @@ function finite(S,H,p){
  function accept(q){
   const k=q[0]*p+q[1];if(bank.has(k)||mask.has(k))return;
   const sp=S.map(t=>dist(q,t));if(new Set(sp.slice(0,5).filter(d=>!old.has(d))).size===5)return;
-  const fresh=new Set(sp.filter(d=>!hues.has(d)));if(fresh.size<=1)bank.set(k,{q,f:fresh.size?[...fresh][0]:-1});
+  const fresh=new Set(sp.filter(d=>!hues.has(d)));if(fresh.size<=8-H.length)bank.set(k,{q,f:fresh.size?[...fresh][0]:-1});
  }
  for(let t=0;t<triples.length;t++){
   const [i,j,k]=triples[t],a=S[j][1]-S[i][1],b=S[j][0]-S[i][0],c=S[k][1]-S[i][1],d=S[k][0]-S[i][0],den=mod(a*d-b*c);
@@ -77,7 +77,7 @@ function finite(S,H,p){
  const ed=B.map((q,j)=>B.slice(0,j).map(z=>{const d=dist(q.q,z.q);return hues.has(d)?-1:d;}));let best=0;
  function dfs(c,tail,f){best=Math.max(best,c.length);for(let k=0;k<tail.length;k++){if(c.length+tail.length-k<=best)break;
   const j=tail[k];let fresh=f,ok=true;for(const d of [B[j].f,...c.map(t=>ed[j][t])]){
-   if(d===-1)continue;if(fresh===-1)fresh=d;else if(fresh!==d){ok=false;break;}}
+   if(d===-1)continue;if(H.length===8){ok=false;break;}if(fresh===-1)fresh=d;else if(fresh!==d){ok=false;break;}}
   if(ok)dfs([...c,j],tail.slice(k+1),fresh);
  }}
  dfs([],B.map((_,i)=>i),-1);return {bank:B.length,upper:6+best};
