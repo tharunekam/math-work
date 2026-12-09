@@ -36,6 +36,19 @@ function metricDistance([A,B,C]) {
 }
 }
 const distance=metricDistance([1,1,1]);
+function bisectorLines(c){
+ const [A,B,C]=c.form||[1,1,1],out=new Map();
+ const norm=(x,y)=>A*x*x+B*x*y+C*y*y;
+ const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+ for(let i=0;i<c.points.length;i++)for(let j=0;j<i;j++){
+  const [x,y]=c.points[i],[z,w]=c.points[j],u=x-z,v=y-w;
+  let a=2*A*u+B*v,b=B*u+2*C*v,h=norm(x,y)-norm(z,w);
+  const g=gcd(gcd(a,b),h)*(a<0||(a===0&&b<0)?-1:1);a/=g;b/=g;h/=g;
+  const key=[a,b,h].join(',');if(!out.has(key))out.set(key,{a,b,h,pairs:[]});
+  out.get(key).pairs.push([i,j]);
+ }
+ return [...out.values()];
+}
 function observerPool(core,total) {
   const metric=core.form||[1,1,1], [A,B,C]=metric, T=4*A*C-B*B;
   const distance=metricDistance(metric);
@@ -48,7 +61,7 @@ function observerPool(core,total) {
   if(labels.length!==old.size||!labels.every(k=>old.has('1@'+k+'/1')))throw Error('wrong core palette');
   const budget=total-old.size;
   const needOld=core.points.length-2*budget;
-  if(needOld<1||(needOld===1&&budget===0))throw Error('a fully uncalibrated observer remains possible');
+  if(needOld<=1 && pins.length-1<=budget)throw Error('no mixed calibration guaranteed');
   const all=new Map();
   function insert(p){const id=pointKey(p);if(!pinKeys.has(id))all.set(id,p);}
   function intersect(a,U,V,h,f,accept){
@@ -65,7 +78,7 @@ function observerPool(core,total) {
   for(let i=0;i<pins.length;i++)for(let j=0;j<i;j++){
     const a=pins[i],b=pins[j],U=b.x-a.x,V=b.y-a.y,S=norm(U,V);
     for(const f of labels)for(const g of labels)intersect(a,U,V,f-g+S,f,p=>distance(p,b)==='1@'+g+'/1');
-    if(needOld===1){
+    if(needOld<=1){
       for(const c of pins)for(const f of labels){
         const h=norm(b.x-c.x,b.y-c.y)-norm(a.x-c.x,a.y-c.y);
         intersect(c,U,V,h,f,p=>distance(p,a)===distance(p,b));
@@ -78,6 +91,15 @@ function observerPool(core,total) {
       const center=point(a.x*det+S*dd-bb*T,a.y*det+aa*T-cc*S,0,0,1,det);
       if(distance(a,center)!==distance(b,center)||distance(a,center)!==distance(c,center))throw Error('circumcenter');
       insert(center);
+    }
+  }
+  if(needOld<1){
+    const lines=bisectorLines(core);
+    if(pins.length-budget<2||lines.some(l=>l.pairs.length>=pins.length-budget))
+      throw Error('uncalibrated common bisector needs separate grading');
+    for(let i=0;i<lines.length;i++)for(let j=0;j<i;j++){
+      const a=lines[i],b=lines[j],det=a.a*b.b-b.a*a.b;
+      if(det)insert(point(a.h*b.b-b.h*a.b,a.a*b.h-b.a*a.h,0,0,1,det));
     }
   }
   const candidates=[...all.values()].filter(p=>new Set(pins.map(v=>distance(p,v)).filter(x=>!old.has(x))).size<=budget);
