@@ -1,6 +1,6 @@
 'use strict';
 /* Linear rank-gap consequences of the ordered direction angles of opposite diameters. */
-function matchingDirectionOrder(n,diameters){
+function matchingDirectionOrder(n,diameters,rankCount=8){
  const half=n/2,id=Array.from({length:n},()=>[]);let e=0;
  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)id[i][j]=id[j][i]=e++;
  const D=new Set(diameters);
@@ -13,11 +13,11 @@ function matchingDirectionOrder(n,diameters){
   if(!seen.has(k)){forms.push(a);seen.add(k);}
  }
  function step(d){let changed=false;
-  for(const row of forms){const gap=Array(8).fill(0),rank=[];for(const [e,c] of row){const t=c>0?d[e]:(d[e]&-d[e]),z=32-Math.clz32(t);rank.push(z);for(let h=0;h<z;h++)gap[h]+=c;}
+  for(const row of forms){const gap=Array(rankCount).fill(0),rank=[];for(const [e,c] of row){const t=c>0?d[e]:(d[e]&-d[e]),z=32-Math.clz32(t);rank.push(z);for(let h=0;h<z;h++)gap[h]+=c;}
    if(Math.max(...gap)<=0)return {ok:false,rule:'diameter-direction-order'};
    for(let j=0;j<row.length;j++){const [e,c]=row[j],z=rank[j];if(!(d[e]&(d[e]-1)))continue;
     let mask=0;for(let a=d[e];a;a&=a-1){const b=a&-a,r=32-Math.clz32(b);let have=false;
-     for(let h=0;h<8;h++)if(gap[h]+c*((h<r?1:0)-(h<z?1:0))>0){have=true;break;}
+     for(let h=0;h<rankCount;h++)if(gap[h]+c*((h<r?1:0)-(h<z?1:0))>0){have=true;break;}
      if(have)mask|=b;
     }if(!mask)return {ok:false,rule:'diameter-direction-domain'};
     if(mask!==d[e]){d[e]=mask;changed=true;}
