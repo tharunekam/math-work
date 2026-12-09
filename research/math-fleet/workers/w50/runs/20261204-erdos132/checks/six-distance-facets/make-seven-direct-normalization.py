@@ -8,7 +8,7 @@ def pack(w):return sum(int(c)<<(3*i) for i,c in enumerate(w))
 def arr(xs):return "["+",".join(xs)+"]"
 def emit(mod,deps,body,names):
     head="".join("import "+m+"\n" for m in sorted(set(deps)))
-    head+="\nset_option maxHeartbeats 0\nset_option maxRecDepth 400000\nnamespace Erdos132.SevenNormalization\nopen Erdos132.DirectSixNormalization (Catalogue Page Shape Normal layout)\n"
+    head+="\nset_option maxHeartbeats 0\nset_option maxRecDepth 400000\nnamespace Erdos132.SevenNormalization\nopen Erdos132.DirectSixNormalization (Catalogue Page Shape layout)\n"
     end="\nend Erdos132.SevenNormalization\n"+"".join("#print axioms Erdos132.SevenNormalization."+n+"\n" for n in names)
     (work/(mod+".lean")).write_text(head+"\n".join(body)+end,encoding="utf8",newline="\n")
 allwords=read("seven-star-direct/sources.txt").splitlines()
@@ -68,11 +68,11 @@ for root,w in enumerate(oldWords):
         f"theorem {good} : {ls}.all (fun p=>checked p cat7 {old})=true := by\n  simp only [{ls},List.all_cons,List.all_nil,Bool.and_self,"+",".join(facts)+"]",
         f"theorem {cover} : layout 7 {ls}=true := by decide"],[good,cover])
     name=stem+"Physical";th=f"normal7_{root}"
-    emit(name,[combined,"SevenDirectPhysicalNeg","SevenNormalizationPhysical"],[f"theorem {th} : Normal cat7 7 {old} :=\n  normal {good} {cover} negatives"],[th])
+    emit(name,[combined,"SevenDirectPhysicalNeg","SevenNormalizationPhysical"],[f"theorem {th} : Erdos132.DirectSixNormalization.Normal cat7 7 {old} :=\n  normal {good} {cover} negatives"],[th])
     roots.append((name,th))
 emit("SevenNormAll",["DirectCatalogue6","SixPinExcluded"]+[m for m,_ in roots],[
-    "theorem allRoots : Erdos132.SixPinExcluded.Every (fun i=>Normal cat7 7 (Erdos132.DirectSixNormalization.word6 i)) (List.range 111) :=\n  ⟨"+
+    "theorem allRoots : Erdos132.SixPinExcluded.Every (fun i=>Erdos132.DirectSixNormalization.Normal cat7 7 (Erdos132.DirectSixNormalization.word6 i)) (List.range 111) :=\n  ⟨"+
         ",".join([th for _,th in roots]+["True.intro"])+"⟩",
-    "theorem normal7 (i : Nat) (small : i<111) : Normal cat7 7 (Erdos132.DirectSixNormalization.word6 i) :=\n  "
+    "theorem normal7 (i : Nat) (small : i<111) : Erdos132.DirectSixNormalization.Normal cat7 7 (Erdos132.DirectSixNormalization.word6 i) :=\n  "
     "Erdos132.SixPinExcluded.Every.member allRoots (List.mem_range.mpr small)"],["allRoots","normal7"])
 print(json.dumps({"rows":total,"roots":len(roots),"pages":pages_total,"positive":counts[0],"signed":counts[1:]}))
