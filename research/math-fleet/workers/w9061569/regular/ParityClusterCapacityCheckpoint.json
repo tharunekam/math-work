@@ -1,0 +1,79 @@
+{
+  "target": "Erdos552.erdos_552.parts.ii",
+  "status": "Auxiliary mathematical theorem; root open",
+  "ownership": {
+    "worker_head": "eb7c17247e827db4dca0b4aaaea7fff385f6f6ea",
+    "operations_head": "b9bfa178b806ece2982ddb968c2bcf97cd129977",
+    "operations_revision": 5441,
+    "operations_blob": "2b94c89a62ec4dd66ef30d5a6aa263acc2f4330d",
+    "fleet_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+    "fleet_revision": 1792,
+    "fleet_blob": "e25c4a4e52e82a31bdee050509e23ccf631862fd",
+    "generation": 17,
+    "expires_at": "2026-12-08T10:15:37.048000Z",
+    "new_generation_acquired": false,
+    "stock_planner_blob": "03eace2012e8420453fafd4702a0f93d5927b545",
+    "blocker": "Planner read via connector; cannot execute stock Python on exact registry snapshots because raw transfer failed. No shared mutation."
+  },
+  "proof": {
+    "commit": "5996daaf51e2b6dbb62e6720e3a3bbf705c66e63",
+    "path": "research/math-fleet/workers/w9061569/regular/ParityClusterCapacity.md",
+    "scope": "Mixed-energy joint parity: signed good clique of size t must consume t+|signed sum| exceptional column capacity, or total deviation >=t. Exact 1242-vertex separating candidate passes all previous single and joint norm-two cuts; sharp actual graph of order 1016."
+  },
+  "audit": {
+    "commit": "bd027b3d07a63441cb966c64e5e08b6a7cfb86db",
+    "path": "research/math-fleet/workers/w9061569/regular/parity_capacity_audit.py",
+    "blob": "533e572656593648d8f89e293fdb9f0723e32ba5",
+    "sha256": "15e80d5f3e8fd25af71495ed45e4da676d5642a8adc6f9821ad61024db050409",
+    "command": "OPENBLAS_NUM_THREADS=1 python parity_capacity_audit.py",
+    "output_sha256": "3d9281b05de1595b8740f3f25c570bd7cc33e6d91c359506c02d28d44a0255b9",
+    "byte_identical_replay": true,
+    "scalar_cases": 771902,
+    "root_pairs_examined": 6441010,
+    "eligible_sets": 18,
+    "disjoint_pairs": 45,
+    "disjoint_triples": 68,
+    "actual_sharp_signed_capacity": 6,
+    "candidate_capacity_gap": 2
+  },
+  "lean": {
+    "commit": "d38112b210501e73d88d287ecd9933e42a93be1e",
+    "path": "research/math-fleet/workers/w9061569/regular/ParityClusterCapacity.lean",
+    "blob": "6cad1fd79f5baf59813e139ff1577335438f59b6",
+    "sha256": "d48f88e9f485eef7921f65a525a188291c717c9e23ecafe2ceb4ce397b0e447d",
+    "workflow_commit": "7f2167a88ca38ccb9a61eb20ccfd97064e1f32ae",
+    "run": 48238879532,
+    "job": 148080723667,
+    "status": "queued",
+    "historical_verified_declarations": 18,
+    "historical_receipts_commit": "6afc36008b8541d09024b2adad5e44b2f5c6c4bd",
+    "historical_sha256_from_logs": true,
+    "previous_queued_runs": [
+      48109727537,
+      48122902812,
+      48134850450,
+      48145606751,
+      48156423789,
+      48169869293,
+      48180345218,
+      48190621171,
+      48199150465,
+      48208255293,
+      48217399472,
+      48223760506,
+      48231057448
+    ]
+  },
+  "publication": {
+    "w103_pr328": "merged",
+    "h2_current_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+    "h3_current_blob": "3aca2c41407c418682101be0be1ff638353659c2",
+    "unchanged": true,
+    "signed_receipts": "unreachable",
+    "w121_owner": "compile failed, archive successful",
+    "w121_independent": "compile success",
+    "duplicate_submissions": false
+  },
+  "limitations": "No unbounded degree construction at fixed offset; full graph theorem mathematical only; local Lean unavailable; no independent parallel helpers. Historical source SHA256 from compiler logs, immutable/current bytes matched. Local full proof and audit result available in report; committed proof is concise version, exact audit source and Lean blob match local.",
+  "next": "Extend capacity to a packing obstruction across all mixed-energy clusters and near-balanced cuts. Seek fixed-offset unbounded degree separation and root argument rather than repeating earlier rank or norm-two tests."
+}
