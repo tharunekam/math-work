@@ -1,0 +1,54 @@
+{
+  "source": "ClosePairs.lean",
+  "working_directory": "/tmp/3727-runtime/stage/population-close",
+  "parent_claim": "0717e54ed38b41347e1abb171b1bfe8dc22bfc32",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "commands": [
+    {
+      "label": "version",
+      "argv": [
+        "bash",
+        "/tmp/3727-runtime/lean-env.sh",
+        "bash",
+        "-c",
+        "cd \"$1\" && shift && export LEAN_PATH=\"$PWD:$LEAN_PATH\" && exec \"$@\"",
+        "run",
+        "/tmp/3727-runtime/stage/population-close",
+        "lean",
+        "--version"
+      ],
+      "started_utc": "2026-12-09T05:28:36.263826+00:00",
+      "duration_seconds": 0.22,
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "label": "compile",
+      "argv": [
+        "bash",
+        "/tmp/3727-runtime/lean-env.sh",
+        "bash",
+        "-c",
+        "cd \"$1\" && shift && export LEAN_PATH=\"$PWD:$LEAN_PATH\" && exec \"$@\"",
+        "run",
+        "/tmp/3727-runtime/stage/population-close",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "ClosePairs.olean",
+        "ClosePairs.lean"
+      ],
+      "started_utc": "2026-12-09T05:28:36.484057+00:00",
+      "duration_seconds": 117.13,
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'EndpointGapPopulation.near_count' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":57},\"fileName\":\"ClosePairs.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":57},\"severity\":\"information\"}\n",
+      "stderr": ""
+    }
+  ],
+  "passed": false,
+  "source_sha256": "4b93f22f5d1b00d14184c5b80d129f1c4904cf28fc7383639a5c95f8dfec74a7",
+  "olean_sha256": "82c94cdc92a08c789ce508e610e4ee02b6f0d2957356df0df2297aeaf132229c"
+}

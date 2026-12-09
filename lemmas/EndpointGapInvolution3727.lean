@@ -1,6 +1,14 @@
-import Init
+module
+
+public import Init.Omega
+public import Init.Classical
+public import Init.Data.Nat.Lemmas
+public import Init.RCases
+public import Init.ByCases
 
 /-! An involution on pairs of gap labels with a fixed offset in a consistent endpoint code. -/
+
+@[expose] public section
 
 namespace EndpointGapInvolution
 
