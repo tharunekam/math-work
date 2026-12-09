@@ -90,7 +90,9 @@ def run():
     for path in (project/'mathlib').glob('*.lean'):
         mathlib.update(m for m in read_imports(path.read_text(encoding='utf-8')) if m.startswith('Mathlib.'))
     subprocess.run(['lake','exe','cache','get',*sorted(mathlib)],cwd=formal,check=True)
-    lean=Path(subprocess.check_output(['elan','which','lean'],cwd=formal,text=True).strip())
+    pinned_binary = os.environ.get('W47_PINNED_LEAN_EXE')
+    lean = Path(pinned_binary) if pinned_binary else Path(subprocess.check_output(
+        ['elan','which','lean'],cwd=formal,text=True).strip())
     version=subprocess.check_output([lean,'--version'],text=True,encoding='utf-8').strip()
     assert '4.33.1' in version and '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in version
     lib=subprocess.check_output(['lake','env',sys.executable,'-c','import os; print(os.environ["LEAN_PATH"])'],cwd=formal,text=True).strip()
