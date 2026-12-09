@@ -4,6 +4,7 @@ import Mathlib
 namespace Erdos132.ObserverProfile
 
 open Finset Erdos132.PlanarGram Erdos132.ScaledTrilateration
+open scoped Classical
 
 /-- Three marked squared distances identify a site when the marked area is nonzero. -/
 theorem unique {a b c x y : Plane}
