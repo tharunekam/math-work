@@ -8,10 +8,10 @@ open Erdos132.PlanarGram
 open Erdos132.PatternRestriction
 
 private theorem extend_partial {a b : ℕ} (size_bound : a ≤ b)
-    (S : Finset (Fin a)) (partial : S ↪ Fin b) :
-    ∃ total : Fin a ↪ Fin b, ∀ r (member : r ∈ S), total r = partial ⟨r, member⟩ := by
+    (S : Finset (Fin a)) (prescribed : S ↪ Fin b) :
+    ∃ total : Fin a ↪ Fin b, ∀ r (member : r ∈ S), total r = prescribed ⟨r, member⟩ := by
   classical
-  let T : Finset (Fin b) := Finset.univ.map partial
+  let T : Finset (Fin b) := Finset.univ.map prescribed
   let sourceRest : Finset (Fin a) := Finset.univ \ S
   let targetRest : Finset (Fin b) := Finset.univ \ T
   have same_size : T.card = S.card := by
@@ -30,9 +30,9 @@ private theorem extend_partial {a b : ℕ} (size_bound : a ≤ b)
     sourceRest.equivFin.toEmbedding.trans
       (lift.trans targetRest.equivFin.symm.toEmbedding)
   let total (r : Fin a) : Fin b :=
-    if member : r ∈ S then partial ⟨r, member⟩
+    if member : r ∈ S then prescribed ⟨r, member⟩
     else (fill ⟨r, Finset.mem_sdiff.mpr ⟨Finset.mem_univ r, member⟩⟩).val
-  have agrees (r : Fin a) (member : r ∈ S) : total r = partial ⟨r, member⟩ := by
+  have agrees (r : Fin a) (member : r ∈ S) : total r = prescribed ⟨r, member⟩ := by
     simp only [total, dif_pos member]
   have inside (r : Fin a) (member : r ∈ S) : total r ∈ T := by
     rw [agrees r member]
@@ -46,9 +46,9 @@ private theorem extend_partial {a b : ℕ} (size_bound : a ≤ b)
     intro i j equal
     by_cases first : i ∈ S
     · by_cases second : j ∈ S
-      · have partial_equal : partial ⟨i, first⟩ = partial ⟨j, second⟩ := by
+      · have partial_equal : prescribed ⟨i, first⟩ = prescribed ⟨j, second⟩ := by
           simpa only [total, dif_pos first, dif_pos second] using equal
-        exact congrArg Subtype.val (partial.injective partial_equal)
+        exact congrArg Subtype.val (prescribed.injective partial_equal)
       · exact (outside j second (equal ▸ inside i first)).elim
     · by_cases second : j ∈ S
       · exact (outside i first (equal.symm ▸ inside j second)).elim
@@ -69,7 +69,7 @@ private theorem measured_label {n k : ℕ} (c : Colouring n k)
   change sqDist (p i) (p j) = (if i = j then 0 else x (label c i j)) at value
   simpa only [if_neg distinct] using value
 
-/-- Two injective palettes measuring the same upper edges admit a colour
+/-- Two injective palettes measuring the same upper edges have a colour
 embedding with the identity site map. The unused palette entries are free. -/
 theorem exists_embedding {n a b : ℕ} (c : Colouring n a) (d : Colouring n b)
     (size_bound : a ≤ b) (p : Fin n → Plane) (x : Fin a → ℝ) (y : Fin b → ℝ)
@@ -97,8 +97,8 @@ theorem exists_embedding {n a b : ℕ} (c : Colouring n a) (d : Colouring n b)
     apply Subtype.ext
     apply x_injective
     exact (chosen_value r).symm.trans ((congrArg y equal).trans (chosen_value s))
-  let partial : used ↪ Fin b := ⟨chosen, chosen_injective⟩
-  obtain ⟨colours, agrees⟩ := extend_partial size_bound used partial
+  let prescribed : used ↪ Fin b := ⟨chosen, chosen_injective⟩
+  obtain ⟨colours, agrees⟩ := extend_partial size_bound used prescribed
   let e : Embedding c d :=
     { site := Function.Embedding.refl (Fin n)
       colour := colours
@@ -113,7 +113,7 @@ theorem exists_embedding {n a b : ℕ} (c : Colouring n a) (d : Colouring n b)
           y (label d i j) = sqDist (p i) (p j) :=
             (measured_label d p y d_measured i j distinct).symm
           _ = x (label c i j) := measured_label c p x c_measured i j distinct
-          _ = y (partial ⟨label c i j, member⟩) :=
+          _ = y (prescribed ⟨label c i j, member⟩) :=
             (chosen_value ⟨label c i j, member⟩).symm
           _ = y (colours (label c i j)) := congrArg y (agrees _ member).symm }
   exact ⟨e, rfl⟩
