@@ -1,6 +1,6 @@
 'use strict';
 const {descriptor}=require('./bank-descriptor.js'),{grade}=require('../rigid-three-physical/quadratic-pin-incidence.js');
-function generic(model,M,start){
+function generic(model,M,start,captureOrder){
  const sample={t:start.t},z=descriptor(model,M,sample),K=z.K,{F,add,sub,mul,div,zero}=K,O=F(1),Z=F(0),MapQ=new Map();
  const key=f=>f.map(t=>t.toJSON()).join(' ; ');
  for(let f of z.coordinates){
@@ -31,7 +31,7 @@ function generic(model,M,start){
    }
   }
   if(!good)continue;
-  const r=grade(model,[],{prime:p,phase:w},K,true,false,{oldCount:4,explicitPins:z.pins,pinBudget:4,fastSquareRoot:true});
+  const r=grade(model,[],{prime:p,phase:w},K,true,false,{oldCount:4,explicitPins:z.pins,pinBudget:4,fastSquareRoot:true,captureOrder});
   return {model,p,w,phase:sample.t,coordinateClasses:A.length,certifiedRootOverlaps:cnt,
    bank:r,branchGuardCount:K.tests.size,denominatorCount:K.poles.size};
  }
