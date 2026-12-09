@@ -1,16 +1,115 @@
-const classify = ()=>{const n=8,pop=Array(256).fill(0);for(let i=1;i<256;i++)pop[i]=pop[i>>1]+(i&1);
-const isPair=(i,j)=>i<3||j<3||(Math.abs(i-j)===1||Math.abs(i-j)===4);
-const edges=[],adj=[];for(let j=0;j<n;j++)for(let i=0;i<j;i++)if(isPair(i,j)){edges.push([i,j]);}
-for(let i=0;i<edges.length;i++)adj.push([]);
-const choices=[];for(let m=1;m<256;m++){if(pop[m]<2)continue;let bits=0;for(let e=0;e<edges.length;e++){const [i,j]=edges[e];if((m>>i&1)&&(m>>j&1))bits|=1<<e;}let count=0;for(let x=bits;x;x&=x-1)count++;if(count!==pop[m]*(pop[m]-1)/2)continue;const c={m,bits};choices.push(c);for(let e=0;e<edges.length;e++)if(bits>>e&1)adj[e].push(c);}
-const deg=Array(n).fill(0),hist={},incidence={},witnesses={},states={nodes:0,leaves:0,degree_over5:0,impossible_minimum_support:0,cost_over23:0,within_size_and_loss:0,exact13_and_cost:0};
-function dfs(left,count){states.nodes++;if(left){let opts=null;for(let v=left;v;v&=v-1){let i=31-Math.clz32(v&-v);const cur=adj[i].filter(c=>(left&c.bits)===c.bits);if(!opts||cur.length<opts.length)opts=cur;}
-  for(const c of opts){let bad=false;for(let i=0;i<n;i++)if(c.m>>i&1)if(++deg[i]>5)bad=true;
-    if(!bad)dfs(left^c.bits,count+1);else states.degree_over5++;
-    for(let i=0;i<n;i++)if(c.m>>i&1)--deg[i];}return;}
-  states.leaves++;const base=deg.map(z=>Math.max(3,z));const minPts=count+base.reduce((s,z,i)=>s+z-deg[i],0);const cost=base.reduce((s,z)=>s+z*(z-1)/2-1,0);hist[minPts+','+cost]=(hist[minPts+','+cost]||0)+1;
-  if(minPts>13){states.impossible_minimum_support++;return;}
-  if(cost>23){states.cost_over23++;return;}states.within_size_and_loss++;
-  const explore=(i,ex,loss)=>{if(i===8){const pts=minPts+ex;incidence[pts]=(incidence[pts]||0)+1;if(pts===13)states.exact13_and_cost++;return;}for(let s=base[i];s<=5;s++){let total=loss+(s*(s-1)-base[i]*(base[i]-1))/2;if(total<=23)explore(i+1,ex+s-base[i],total);}};explore(0,0,cost);}
-dfs((1<<edges.length)-1,0);return {vertices:n,edges:edges.length,allowed_point_cliques:choices.length,states,hist,feasible_support:incidence}};
-console.log(JSON.stringify(classify(),null,2));
+"use strict";
+
+// Vertices 0, 1, 2 are the three hubs. Vertices 3 through 7 induce a five-cycle.
+const numberOfLines = 8;
+const maximumLoss = 23;
+const edges = [];
+for (let right = 0; right < numberOfLines; right++) {
+  for (let left = 0; left < right; left++) {
+    const gap = right - left;
+    if (left < 3 || gap === 1 || gap === 4) edges.push([left,right]);
+  }
+}
+
+function population(mask) {
+  let count = 0;
+  for (; mask; mask &= mask - 1) count++;
+  return count;
+}
+
+function pairLoss(size) {
+  return size * (size - 1) / 2 - 1;
+}
+
+// Each nonsingleton point represents a clique. Its edges must be covered
+// exactly once by all points. Single-line points are introduced at the leaves.
+const pointOptions = [];
+const optionsAtEdge = edges.map(() => []);
+for (let lines = 1; lines < (1 << numberOfLines); lines++) {
+  const size = population(lines);
+  if (size < 2) continue;
+  let covered = 0;
+  for (let i = 0; i < edges.length; i++) {
+    const [left,right] = edges[i];
+    if ((lines >> left & 1) && (lines >> right & 1)) covered |= 1 << i;
+  }
+  if (population(covered) !== size * (size - 1) / 2) continue;
+  const option = {lines,covered};
+  pointOptions.push(option);
+  for (let i = 0; i < edges.length; i++) {
+    if (covered >> i & 1) optionsAtEdge[i].push(option);
+  }
+}
+
+const states = {
+  nodes:0, leaves:0, degree_over5:0, impossible_minimum_support:0,
+  cost_over23:0, within_size_and_loss:0, exact13_and_cost:0,
+};
+const minimumHist = {};
+const feasibleSupport = {};
+const lineSizes = Array(numberOfLines).fill(0);
+
+function placeSingleLinePoints(base, index, support, loss) {
+  if (index === numberOfLines) {
+    feasibleSupport[support] = (feasibleSupport[support] || 0) + 1;
+    if (support === 13) states.exact13_and_cost++;
+    return;
+  }
+  for (let size = base[index]; size <= 5; size++) {
+    const revised = loss + pairLoss(size) - pairLoss(base[index]);
+    if (revised <= maximumLoss)
+      placeSingleLinePoints(base,index + 1,support + size - base[index],revised);
+  }
+}
+
+function inspectPartition(points) {
+  states.leaves++;
+  const base = lineSizes.map(size => Math.max(3,size));
+  const minSupport = points + base.reduce((sum,size,i) => sum + size - lineSizes[i],0);
+  const loss = base.reduce((sum,size) => sum + pairLoss(size),0);
+  const key = minSupport + "," + loss;
+  minimumHist[key] = (minimumHist[key] || 0) + 1;
+  if (minSupport > 13) {
+    states.impossible_minimum_support++;
+    return;
+  }
+  if (loss > maximumLoss) {
+    states.cost_over23++;
+    return;
+  }
+  states.within_size_and_loss++;
+  placeSingleLinePoints(base,0,minSupport,loss);
+}
+
+function search(uncovered, points) {
+  states.nodes++;
+  if (uncovered === 0) {
+    inspectPartition(points);
+    return;
+  }
+  let smallest;
+  for (let todo = uncovered; todo; todo &= todo - 1) {
+    const position = 31 - Math.clz32(todo & -todo);
+    const options = optionsAtEdge[position].filter(
+      option => (option.covered & uncovered) === option.covered);
+    if (!smallest || options.length < smallest.length) smallest = options;
+  }
+  for (const option of smallest) {
+    const incident = [];
+    for (let i = 0; i < numberOfLines; i++) {
+      if (option.lines >> i & 1) incident.push(i);
+    }
+    for (const i of incident) lineSizes[i]++;
+    if (incident.every(i => lineSizes[i] <= 5))
+      search(uncovered ^ option.covered,points + 1);
+    else
+      states.degree_over5++;
+    for (const i of incident) lineSizes[i]--;
+  }
+}
+
+search((1 << edges.length) - 1,0);
+console.log(JSON.stringify({
+  vertices:numberOfLines, edges:edges.length, allowed_point_cliques:pointOptions.length,
+  states, hist:minimumHist, feasible_support:feasibleSupport,
+},null,2));
