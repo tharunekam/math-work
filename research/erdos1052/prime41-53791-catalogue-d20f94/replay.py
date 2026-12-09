@@ -78,9 +78,9 @@ def main(archive, request, output):
             verified.add(module)
         record()
     if PREFIX in verified:
-        (output/"CatalogueAudit.lean").write_text(f"import {PREFIX}\nset_option pp.width 1000\n#print axioms {AUDIT}\n")
+        (output/"CatalogueAudit.lean").write_text(f"import {PREFIX}\n#print axioms {AUDIT}\n")
         row=report["axioms"]=run(["lean","-j1","-DwarningAsError=true","--root=.","CatalogueAudit.lean"],"audit")
-        contents=(output/"audit.log").read_text().strip()
+        contents=" ".join((output/"audit.log").read_text().split())
         match = re.fullmatch(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^]]+)\])",contents)
         if row["exit"] or not match or match[1]!=AUDIT or (set(match[2].split(", ")) if match[2] else set()) - EXPECTED:
             record()
