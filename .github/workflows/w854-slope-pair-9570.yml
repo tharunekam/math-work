@@ -1,0 +1,121 @@
+name: Verify W854 slopes 18 and 19 on the landed parent
+on:
+  push:
+    branches: [swarm/problem-OeisA247824.conjecture_2]
+    paths:
+      - .github/workflows/w854-slope-pair-9570.yml
+      - verification/w854-slope-pair/9570/inputs.json
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    env:
+      BASE: 74bc0e1825c0f81917213c6adfa07a2db85eb747
+      HEAD_PIN: e5709c00da10d68e81e052a4857f7bec623542e2
+      WORKER: research/math-fleet/workers/w854
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      PROOF: reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.lean
+      CHILD: proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H2.lean
+      LATE: proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H1.lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e336f8004435f38bc641bbd041d4efa67bc7ea9a
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w854/tools/prewarm.py
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: e5709c00da10d68e81e052a4857f7bec623542e2
+          path: canonical
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/OeisA247824.conjecture_2.R2*
+            /proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1*
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Bind original proofs, upstream parent, and exact three-file diff
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          mkdir -p ../results
+          test "$(git rev-parse HEAD)" = "$HEAD_PIN"
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          test "$(git rev-parse HEAD:reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.lean)" = ac1d08fd85aae888c3d94b7dd2608802e407f0dc
+          diff -u <(printf '%s\n' "$PROOF" "$CHILD" "$LATE" | sort) <(git diff --name-only HEAD^ HEAD | sort)
+          git diff --check HEAD^ HEAD
+          git show -s --format='%H %P %T' > ../results/clean-commit.txt
+          git rev-parse HEAD:tools/check.sh HEAD:tools/lint.py HEAD:tools/oma_stage.lean HEAD:tools/oma_audit.lean > ../results/tool-blobs.txt
+          echo 'b31cf41163b8d0ca7690ed420fbf3f1265797309a959e4620cb6b938f1b4879b  reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.lean' | sha256sum --check
+          echo 'b2302ebd11567c17c958ce50051b7b732bbd3970967a2d27717f905f7d19a431  proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H2.lean' | sha256sum --check
+          echo 'ebf43d85953f823bcc25cb82468ba952ea2df99e15d9394bd55659f220cfdbec  proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H1.lean' | sha256sum --check
+          sha256sum "$PROOF" "$CHILD" "$LATE" > ../results/sources.sha256
+      - name: Install the pinned compiler and Mathlib build
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[] | select(.name == "mathlib").rev' lake-manifest.json)" = "$MATHPIN"
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+      - name: Build the two unmodified canonical imports
+        run: python3 "work/$WORKER/tools/prewarm.py"
+      - name: Check the reduction and both proofs using the unmodified canonical checker
+        run: |
+          set -euo pipefail
+          cd canonical
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          failures=0
+          for leaf in split slope18 slope19; do
+            case "$leaf" in
+              split) target="$PROOF" ;;
+              slope18) target="$CHILD" ;;
+              slope19) target="$LATE" ;;
+            esac
+            printf 'OMA_FC=%q bash tools/check.sh %q ../results/%s.verdict.json\n' "$OMA_FC" "$target" "$leaf" > "../results/$leaf.command"
+            rc=0
+            bash tools/check.sh "$target" "../results/$leaf.verdict.json" > "../results/$leaf.stdout" 2> "../results/$leaf.stderr" || rc=$?
+            echo "$rc" > "../results/$leaf.exit"
+            cat "../results/$leaf.stderr" >&2
+            if test -f "../results/$leaf.verdict.json"; then jq '{file,verdict,reason,ok,errors}' "../results/$leaf.verdict.json"; fi
+            if ! test "$rc" = 0 || ! jq -e --arg path "$target" '.file == $path and .verdict == "accepted" and .ok == true' "../results/$leaf.verdict.json"; then
+              if test "$leaf" = split; then exit 1; fi
+              failures=1
+              continue
+            fi
+            if test "$leaf" = split; then
+              mkdir -p "$OMA_FC/OMAReductions"
+              cp "$target" "$OMA_FC/OMAReductions/R_OeisA247824_conjecture_2_R2_H2_R1_H1_R2_H2_R1.lean"
+              (cd "$OMA_FC" && lake build "OMAReductions.R_OeisA247824_conjecture_2_R2_H2_R1_H1_R2_H2_R1")
+            fi
+          done
+          exit "$failures"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: landed-W854-pair-${{ github.run_id }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 45
