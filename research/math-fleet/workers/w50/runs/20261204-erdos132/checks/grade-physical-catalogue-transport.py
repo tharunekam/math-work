@@ -16,7 +16,7 @@ FORMAL_COMMIT = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 MATHLIB_COMMIT = "0df444a360eaa60ab8c11dca51a86af692955474"
 LEAN_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 MANIFEST_SHA256 = "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
-INPUT_COMMIT = "040ef6c2ffbbab870269ffba2f1fff7aaef042f7"
+INPUT_COMMIT = "648ea2fa24b6698c7dce37d6836fa01964368dc8"
 CANONICAL_MODULE = "OMAStatements.S_erdos_132"
 MODULES = [
     {
@@ -88,10 +88,61 @@ MODULES = [
         ],
         "blob": "81526c8214b537e96cecd8debc215be035c8f294",
         "reports": 5
+    },
+    {
+        "name": "ReflectedSparseCore",
+        "path": "finite/ReflectedSparseCore.lean",
+        "dependencies": [],
+        "blob": "78f6eafded4913a09515bd309c43e5085f991756",
+        "reports": 0
+    },
+    {
+        "name": "ReflectedSparseSoundness",
+        "path": "finite/ReflectedSparseSoundness.lean",
+        "dependencies": [
+            "ReflectedSparseCore"
+        ],
+        "blob": "4cdb00be67a0b25f04055c0cefe530fd1ec74ae7",
+        "reports": 1
+    },
+    {
+        "name": "ReflectedGramCore",
+        "path": "finite/ReflectedGramCore.lean",
+        "dependencies": [
+            "ReflectedSparseCore"
+        ],
+        "blob": "eaedfcd5045d582dc34d86c345b96c0f9df775c2",
+        "reports": 0
+    },
+    {
+        "name": "ReflectedGramSoundness",
+        "path": "finite/ReflectedGramSoundness.lean",
+        "dependencies": [
+            "ReflectedSparseSoundness",
+            "ReflectedGramCore",
+            "PatternSoundness"
+        ],
+        "blob": "ea5e23be330d50428208d4dc300e7437aa1c4ab3",
+        "reports": 1
+    },
+    {
+        "name": "ObserverGramCertificates",
+        "path": "geometry/nineteen-nine/ObserverGramCertificates.lean",
+        "dependencies": [
+            "ReflectedGramSoundness",
+            "PatternRestriction"
+        ],
+        "blob": "c81aea1a4199f2e24f84bc69f0201acc8a830605",
+        "reports": 32
     }
 ]
 
-packet, formal, work, output = [Path(argument).resolve() for argument in sys.argv[1:]]
+arguments = sys.argv[1:]
+include_observers = bool(arguments and arguments[-1] == "--include-observers")
+if include_observers:
+    arguments.pop()
+packet, formal, work, output = [Path(argument).resolve() for argument in arguments]
+selected_modules = MODULES if include_observers else MODULES[:8]
 work.mkdir(parents=True, exist_ok=True)
 output.mkdir(parents=True, exist_ok=True)
 
@@ -165,11 +216,12 @@ receipt = {
         "accepted_canonical_job": 146113288579,
         "axiom_reader_git_blob": "557b2975bf9ae18a7f11b41ba9ad0fbe4079417a",
     },
+    "stage": "transport-and-observers" if include_observers else "transport",
     "modules": {},
 }
 write_receipt()
 
-for module in MODULES:
+for module in selected_modules:
     name = module["name"]
     source = packet / module["path"]
     raw = source.read_bytes()
@@ -266,6 +318,6 @@ for module in MODULES:
 
 receipt["completed_at_utc"] = datetime.now(timezone.utc).isoformat()
 receipt["accepted_modules"] = sum(item["accepted"] for item in receipt["modules"].values())
-receipt["accepted"] = receipt["accepted_modules"] == len(MODULES)
+receipt["accepted"] = receipt["accepted_modules"] == len(selected_modules)
 write_receipt()
 sys.exit(0 if receipt["accepted"] else 1)
