@@ -76,7 +76,8 @@ theorem sound (f : Nat → Bool) (db : DB) (steps : List Step)
   | nil => exact ⟨hdb, by simp⟩
   | cons step tail ih =>
     obtain ⟨c, hints⟩ := step
-    have h : propagate db c hints && checked (db.push c) tail = true := hok
+    have h : (propagate db c hints && checked (db.push c) tail) = true := by
+      simpa only [checked] using hok
     have ⟨hp, ht⟩ := Bool.and_eq_true_iff.mp h
     have hc := justified f db hdb c hints hp
     have hpush : allSat f (db.push c) := by
