@@ -1,3 +1,7 @@
+## 2026-12-09 recovery — accepted scalar repair and expired lease recovery
+
+Generation sixteen recovered through 2026-12-09T21:06:14Z at 830fa2bf1d49f0fd4aff344506be5acf6bf60a49. [Pinned run 48328783203](https://github.com/tharunekam/math-work/actions/runs/48328783203) passed all five modules including TranscriptLikelihoodDebt; actual [receipt](receipts/48328783203-recovered-20261209.json) and [job log](receipts/48328783203-job.log) archived. All 63 embedded member byte lengths matched; SHA256 not independently recomputed and artifact ZIP not downloaded. No root verification.
+
 ## 2026-12-09 recovery — correlated deletion replay pin and exclusive handoff
 
 [Receipt](receipts/20261209T1836Z-correlated-deletion-handoff.json): exact stage f0d5264cd3c0585420737e730aa05116f2f917ad, workflow run not yet observed, status not observed. Generation fifteen lease expires 2026-12-09T19:06:11Z; no renewal this turn. Consume HANDOFF only after live claim verification and expected-head update. No root proof.
