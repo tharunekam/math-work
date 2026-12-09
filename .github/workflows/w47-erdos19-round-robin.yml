@@ -1,0 +1,156 @@
+name: Check all completed-pencil matchings and exact color bounds
+'on':
+  push:
+    branches: ['verification/w47-erdos19-round-robin']
+    paths: ['.github/workflows/w47-erdos19-round-robin.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Record runner resources and the bounded native deadline
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          git config --global core.autocrlf false
+          python3 -X utf8 -I - <<'PY'
+          import json, os, pathlib, platform, subprocess, time
+          resource = {"platform":platform.platform(),"architecture":platform.machine(),"cpus":os.cpu_count(),"started_epoch":time.time(),"memory":pathlib.Path("/proc/meminfo").read_text().splitlines()[:5]}
+          pathlib.Path("results/resources.json").write_text(json.dumps(resource,indent=2)+"\n")
+          with open(os.environ["GITHUB_ENV"],"a") as env:
+              env.write("PENCIL_DEADLINE="+str(time.time()+780)+"\n")
+          print(json.dumps(resource,indent=2),flush=True)
+          subprocess.run(["df","-h","."],check=True)
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 269a3b1862ca2072d8fea8a12cf3c70ffe37caa8
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/pencil-eleven/general-pencil/RoundRobin.lean
+            /research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/pencil-eleven/general-pencil/check.cjs
+            /research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/pencil-eleven/general-pencil/replay.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lakefile.toml
+            /lake-manifest.json
+            /lean-toolchain
+      - name: Verify all three exact source and numerical inputs
+        run: |
+          set -euo pipefail
+          python3 -X utf8 -I - <<'PY'
+          import hashlib, json, pathlib, re
+          root = pathlib.Path.cwd()
+          inputs = json.loads(r'''[{"path":"research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/pencil-eleven/general-pencil/RoundRobin.lean","blob":"de3734a86e84f58f5455b0215a626ba9d90c160c"},{"path":"research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/pencil-eleven/general-pencil/check.cjs","blob":"b0c7eed4db0699ace9b82bedf145a959f4fd761d"},{"path":"research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/pencil-eleven/general-pencil/replay.json","blob":"34437a7329346be86164223f448c1749860c74de"}]''')
+          checked = []
+          for row in inputs:
+              data = (root/"proof"/row["path"]).read_bytes()
+              blob = hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+              assert blob==row["blob"], row["path"]
+              checked.append({"path":row["path"],"blob":blob,"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)})
+          source = (root/"proof"/inputs[0]["path"]).read_bytes()
+          assert not re.search(rb"\b(sorry|admit|axiom|unsafe|native_decide)\b",source)
+          assert len(re.findall(rb"^#print axioms ",source,re.M))==24
+          (root/"formal"/"RoundRobin.lean").write_bytes(source)
+          (root/"results"/"RoundRobin.lean").write_bytes(source)
+          (root/"results"/"sources.json").write_text(json.dumps({"source_pin":"269a3b1862ca2072d8fea8a12cf3c70ffe37caa8","checked":checked},indent=2)+"\n")
+          print("Authenticated all three input blobs and24 theorem audit commands",flush=True)
+          PY
+      - name: Install the exact official x86_64 compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 2 --max-time 240 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          lean_bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$lean_bin" >> "$GITHUB_PATH"
+          "$lean_bin/lean" --version | tee results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          df -h .
+      - name: Install and verify the exact catalog dependency cache
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          timeout 420s lake exe cache get Mathlib.Data.Fintype.Card Mathlib.Data.Fin.VecNotation Mathlib.Tactic > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -X utf8 -I - <<'PY'
+          import json, pathlib, subprocess
+          pins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))
+          for entry in pins["packages"]:
+              directory = pathlib.Path(".lake/packages") / entry["name"]
+              actual = subprocess.check_output(["git","-C",str(directory),"rev-parse","HEAD"],text=True).strip()
+              assert actual == entry["rev"], (entry["name"],actual,entry["rev"])
+          PY
+          df -h .
+      - name: Compile the complete pencil proof and audit every named theorem
+        run: |
+          set -euo pipefail
+          python3 -X utf8 -I - <<'PY'
+          import hashlib, json, os, pathlib, re, shutil, subprocess, time
+          root = pathlib.Path.cwd()
+          formal, results = root/"formal", root/"results"
+          version = (results/"lean-version.txt").read_text().strip()
+          output = pathlib.Path(".lake/build/lib/lean/RoundRobin.olean")
+          (formal/output).parent.mkdir(parents=True,exist_ok=True)
+          command = ["lake","env","lean","-j1","-M3500","-DwarningAsError=true","-o",str(output),"RoundRobin.lean"]
+          remaining = float(os.environ["PENCIL_DEADLINE"]) - time.time() - 30
+          started = time.monotonic()
+          timed_out = False
+          if remaining <= 0:
+              stdout, exit_code, timed_out = b"PENCIL_BUDGET_EXHAUSTED\n",124,True
+          else:
+              try:
+                  run = subprocess.run(command,cwd=formal,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=min(300,remaining))
+                  stdout, exit_code = run.stdout, run.returncode
+              except subprocess.TimeoutExpired as error:
+                  stdout, exit_code, timed_out = (error.stdout or b"")+b"\nPENCIL_COMPILER_TIMEOUT\n",124,True
+          log = stdout.decode("utf8",errors="replace")
+          (results/"RoundRobin.log").write_bytes(stdout)
+          audits = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",log)
+          audits += [(name,"") for name in re.findall(r"'([^']+)' does not depend on any axioms",log)]
+          accepted = exit_code==0 and len(audits)==24 and not re.search(r"sorryAx|warning:|error:",log)
+          accepted = accepted and all(not names or set(names.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for _,names in audits)
+          data = (formal/"RoundRobin.lean").read_bytes()
+          receipt = {"source_pin":"269a3b1862ca2072d8fea8a12cf3c70ffe37caa8","git_blob":"de3734a86e84f58f5455b0215a626ba9d90c160c","sha256":hashlib.sha256(data).hexdigest(),"lean":version,"mathlib":"0df444a360eaa60ab8c11dca51a86af692955474","command":command,"exit":exit_code,"timed_out":timed_out,"accepted":accepted,"expected_audits":24,"actual_audits":len(audits),"seconds":round(time.monotonic()-started,3),"stdout":log}
+          (results/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          if accepted:
+              destination = results/"compiled"
+              destination.mkdir()
+              compiled = []
+              for artifact in (formal/output).parent.glob("RoundRobin.*"):
+                  if artifact.is_file():
+                      shutil.copy2(artifact,destination/artifact.name)
+                      compiled.append({"file":artifact.name,"sha256":hashlib.sha256(artifact.read_bytes()).hexdigest(),"bytes":artifact.stat().st_size})
+              (results/"compiled-manifest.json").write_text(json.dumps(compiled,indent=2)+"\n")
+          print(json.dumps(receipt,indent=2),flush=True)
+          if not accepted:
+              raise SystemExit(1)
+          PY
+      - name: Preserve exact source, compiler output and resource receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W47-E19-general-pencil-24-kernel-audits
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
