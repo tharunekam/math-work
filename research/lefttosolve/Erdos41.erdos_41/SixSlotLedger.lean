@@ -52,14 +52,20 @@ theorem subtract {Ω ι : Type} [DecidableEq ι] (rows : Finset Ω)
         ∑ ij ∈ slotPairs,∑ r ∈ rows,if slot r ij.1=slot r ij.2 then weight r else 0 := by
       unfold distinctMass
       rw [Finset.sum_add_distrib,Finset.sum_comm (s:=rows) (t:=slotPairs)]
+      congr 1
+      apply Finset.sum_congr rfl
+      intro r hr
+      by_cases h : Function.Injective (slot r) <;> simp [h]
     _ ≤ _ := Nat.add_le_add_left (Finset.sum_le_sum small) _
 
 theorem fifteen {Ω ι : Type} [DecidableEq ι] (rows : Finset Ω) (slot : Ω → Fin 6 → ι)
     (weight : Ω → Nat) (K : Nat)
     (small : ∀ ij∈slotPairs,(∑ r ∈ rows,if slot r ij.1=slot r ij.2 then weight r else 0)≤K) :
     (∑ r ∈ rows,weight r)≤distinctMass rows slot weight+15*K := by
-  simpa only [Finset.sum_const,smul_eq_mul,pair_count] using
-    subtract rows slot weight (fun _ => K) small
+  have h := subtract rows slot weight (fun _ => K) small
+  simp only [Finset.sum_const,pair_count] at h
+  change (∑ r ∈ rows,weight r) ≤ distinctMass rows slot weight + 15 * K at h
+  exact h
 
 end Erdos41.SixSlotLedger
 #print axioms Erdos41.SixSlotLedger.pair_count
