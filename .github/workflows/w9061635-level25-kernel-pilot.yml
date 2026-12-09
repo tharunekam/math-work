@@ -1,0 +1,75 @@
+name: Check finite level-25 proof blocks for the next Wilson record
+'on':
+  push:
+    branches: ['research/math-fleet/w9061635']
+    paths: ['.github/workflows/w9061635-level25-kernel-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b90233c7742c68668a79cabe7653ff32e877811a
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/Wilson25NumericCore.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/Level25Pilot.lean
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Check the original numerical core and three finite cases
+        run: |
+          set -euo pipefail
+          cp worker/research/math-fleet/workers/w9061635/verification/record-upper-bounds/Wilson25NumericCore.lean results/
+          cp worker/research/math-fleet/workers/w9061635/verification/record-upper-bounds/Level25Pilot.lean results/
+          cd results
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import hashlib,json,os,re,subprocess,time
+          version=subprocess.check_output(['lean','--version'],text=True).strip()
+          pilot=Path('Level25Pilot.lean').read_text()
+          blocks=re.findall(r'^theorem first_(\d+)_fixed[^\n]*\n#print axioms first_\1_fixed',pilot,re.M)
+          assert blocks==['25','24','23'],blocks
+          units=['Wilson25NumericCore']
+          for num in blocks:
+              mod='Level25First'+num
+              block=re.search(r'^theorem first_'+num+r'_fixed[^\n]*\n#print axioms first_'+num+'_fixed',pilot,re.M)[0]
+              Path(mod+'.lean').write_text('prelude\nimport Wilson25NumericCore\nnamespace Wilson25Pilot\nset_option maxRecDepth 65536\nset_option maxHeartbeats 0\n'+block+'\nend Wilson25Pilot\n')
+              units.append(mod)
+          records=[]
+          for mod in units:
+              cmd=['lean','-j1','-DElab.async=false','-M5500','-DwarningAsError=true','-o',mod+'.olean',mod+'.lean']
+              start=time.monotonic()
+              cp=subprocess.run(cmd,env=dict(os.environ,LEAN_PATH=str(Path.cwd())),capture_output=True,text=True)
+              result={'module':mod,'command':cmd,'source_sha256':hashlib.sha256(Path(mod+'.lean').read_bytes()).hexdigest(),
+                      'exit':cp.returncode,'lean':version,'seconds':round(time.monotonic()-start,3),'stdout':cp.stdout,'stderr':cp.stderr}
+              if cp.returncode==0:result['object_sha256']=hashlib.sha256(Path(mod+'.olean').read_bytes()).hexdigest()
+              records.append(result)
+              print(mod,cp.returncode,result['seconds'],cp.stdout,cp.stderr,flush=True)
+              Path('pilot.json').write_text(json.dumps(records,indent=2)+'\n')
+              assert cp.returncode==0 and 'sorryAx' not in cp.stdout
+              for text in re.findall(r'depends on axioms: \[([^\]]*)\]',cp.stdout):
+                  assert set(text.split(', '))<={'propext','Classical.choice','Quot.sound'}
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W9061635-level25-native-samples
+          path: results/
+          retention-days: 30
