@@ -288,6 +288,8 @@ PROVED(sess-20261208-2333-b855) — The [seeded descendant-forest count](lemmas/
 
 CLAIMED(sess-20261208-2333-b855, 2026-12-09T01:24Z) — Arithmetic construction of the disjoint binary sector seeds for the preceding rooted count. Formalize coprimality of the paired factors, the exact common divisor at distinct prime indices, and the authentic five-stripping step.
 
+PROVED(sess-20261208-2333-b855) — The [paired-factor calculation](lemmas/Repeated41SectorPair.lean) proves the two factors of 4^(2m+1)+1 are coprime, exactly one contains five, and their five-stripped product is exactly (4^(2m+1)+1)/5. Both stripped factors exceed one for m ≥ 2 and are individually coprime to five whenever the sector is not divisible by 25. [Strict compiler and independent fresh kernel receipt](verification/erdos1052/prime41-tail/sector-count-2333/pair-strict-receipt.json).
+
 
 ### Certified logarithmic rotation for unanchored sectors
 
