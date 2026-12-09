@@ -60,6 +60,32 @@ theorem bounded_iff {B : ℕ} :
     · exact FiveTrial.of_divisor (by omega) mult five_is_exception.1
     · exact decomposition_of_weighted (by omega) (known n lower upper mult)
 
+/-- A finite result through B settles every composite through B² for the
+weighted criterion away from 5, because its smallest prime factor is at most B. -/
+theorem composite_through_square {B n : ℕ}
+    (known : ∀ m : ℕ, 2≤m → m≤B → HasSierpinskiDecomposition m)
+    (low : 2≤n) (high : n≤B^2) (composite : ¬n.Prime) (free : ¬5∣n) : Weighted n := by
+  let p := n.minFac
+  have hp : p.Prime := Nat.minFac_prime (by omega)
+  have div : p∣n := Nat.minFac_dvd n
+  have sq : p^2≤n := Nat.minFac_sq_le_self (by omega) composite
+  have bound : p≤B := by
+    by_contra! larger
+    have strict : B*B<p*p := calc
+      B*B ≤ B*p := Nat.mul_le_mul_left B (Nat.le_of_lt larger)
+      _ < p*p := Nat.mul_lt_mul_of_pos_right larger hp.pos
+    have product : p*p≤B*B := by simpa only [pow_two] using sq.trans high
+    omega
+  have p5 : p≠5 := by intro eqn; exact free (eqn ▸ div)
+  have wp := weighted_of_decomposition hp p5 (known p hp.two_le bound)
+  obtain ⟨c,form⟩ := div
+  have positive : 0<c := by
+    by_contra! z
+    have zero : c=0 := by omega
+    simp [zero] at form
+    omega
+  simpa only [form,Nat.mul_comm c p] using scale positive wp
+
 /-- Any independently validated full finite Egyptian computation at height
 10^17 implies the exact numerical conclusion of the registered H1. -/
 theorem weighted_in_registered_window
