@@ -1,0 +1,93 @@
+{
+  "source_path": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.H1.lean",
+  "source_lines": 1508,
+  "changed_lines": [
+    1012,
+    1237,
+    1249,
+    1276,
+    1325,
+    1417
+  ],
+  "edits": {
+    "≤m": "4 spaces inserted",
+    "≤i": "3 spaces inserted"
+  },
+  "source_sha256": "ccf499ef618e29433223c50e7f02751305952940eaf734979e9b9e8ba66413f7",
+  "original_source_sha256": "fa617a1ede1cab8a3d6022fbf364b2fbb6a2426b938335b9f5e59d57120dbb9c",
+  "original_focused_sha256": "c325c447223ea5b42a57bb968b51daaad73cd013e4956e11bc8e237cd413af19",
+  "repaired_focused_sha256": "445183b03df14562d8a3c1cc12f81855e8cd412943b8ef45d6c04d9cd37f02ab",
+  "repaired_focused_lines": 1601,
+  "inputs": {
+    "BothNative.lean": "c325c447223ea5b42a57bb968b51daaad73cd013e4956e11bc8e237cd413af19",
+    "focused-prelude.lean": "faff7b99db3a5486e6093cf803bae1254892afaa7227f49a21dd8f8a5243c117",
+    "parent.lean": "ff371c011501904ee8c92efa96714c3bbf061ff84ac401d5a74716f8f02170a7",
+    "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.H1.lean": "fa617a1ede1cab8a3d6022fbf364b2fbb6a2426b938335b9f5e59d57120dbb9c",
+    "receipt.json": "1031a316ddf6f56a8ef9ceaea50465fd18339cc28cfb29cc6843a8ff3957405f",
+    "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.lean": "fe72a713d0a8b7130f1085b738fd6e39522a9328ee13c50a2ab8302e1262b12e",
+    "reproduce_native.py": "b84a1f4771a63bf797fd6dec4b13a5368adfcc6f7fbc07f59ee2e0453623a2ba"
+  },
+  "focus_imports": [
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Data.Finset.Sigma",
+    "Mathlib.Data.Nat.Choose.Sum",
+    "Mathlib.Data.Nat.Log",
+    "Mathlib.Data.Nat.Sqrt",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Algebra.Group.Action.Defs",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Order.Interval.Finset.Nat"
+  ],
+  "only_body_diff": [
+    {
+      "line": 1012,
+      "old": "theorem count_lower (b : ℕ → ℕ) (h : Consistent b) (k m : ℕ) (lo : 4^k≤m*value b (4^k)) :",
+      "new": "theorem count_lower (b : ℕ → ℕ) (h : Consistent b) (k m : ℕ) (lo : 4^k≤ m*value b (4^k)) :"
+    },
+    {
+      "line": 1237,
+      "old": "    (means : ∀ i, a≤i → i<k → 4^(r+i)≤m*value b (4^(r+i))) :",
+      "new": "    (means : ∀ i, a≤ i → i<k → 4^(r+i)≤ m*value b (4^(r+i))) :"
+    },
+    {
+      "line": 1249,
+      "old": "  have one (i) (ai : a≤i) (ik : i<k) : (1:ℚ) ≤ 16*(Q:ℚ)*(v (i+1))^2 := by",
+      "new": "  have one (i) (ai : a≤ i) (ik : i<k) : (1:ℚ) ≤ 16*(Q:ℚ)*(v (i+1))^2 := by"
+    },
+    {
+      "line": 1276,
+      "old": "  let I := (range k).filter (fun i => a≤i)",
+      "new": "  let I := (range k).filter (fun i => a≤ i)"
+    },
+    {
+      "line": 1325,
+      "old": "    (means : ∀ n≥J, 4^n≤m*value b (4^n)) :",
+      "new": "    (means : ∀ n≥J, 4^n≤ m*value b (4^n)) :"
+    },
+    {
+      "line": 1417,
+      "old": "    (means : ∀ n≥J, 4^n≤m*value b (4^n)) :",
+      "new": "    (means : ∀ n≥J, 4^n≤ m*value b (4^n)) :"
+    }
+  ],
+  "axioms": {
+    "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1_H2_R1.main": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.solution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "submission_checks": {
+    "placeholder_or_custom_axiom_tokens": [],
+    "theorem_declaration": "theorem OMA.solution : OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1_H2_R1.H1 := by"
+  }
+}

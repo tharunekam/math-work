@@ -1,0 +1,54 @@
+{
+  "original_focused_sha256": "c325c447223ea5b42a57bb968b51daaad73cd013e4956e11bc8e237cd413af19",
+  "original_parent_git_blob": "29828f3ec6d5b1f61ec23e292d7789cc0b8d5a7f",
+  "repaired_focused_sha256": "445183b03df14562d8a3c1cc12f81855e8cd412943b8ef45d6c04d9cd37f02ab",
+  "full_submission_sha256": "ccf499ef618e29433223c50e7f02751305952940eaf734979e9b9e8ba66413f7",
+  "commands": [
+    {
+      "label": "version",
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "seconds": 1.17,
+      "observed_peak_kib": 16,
+      "halt": null,
+      "log_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+    },
+    {
+      "label": "compile",
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "BothNative.olean",
+        "BothNative.lean"
+      ],
+      "exit": 0,
+      "seconds": 80.55,
+      "observed_peak_kib": 920384,
+      "halt": null,
+      "log_sha256": "fb46f7fd34eff4dea4f7ddf4d2748f57d8350f1a78dd51caadb1d402cd031bd7"
+    },
+    {
+      "label": "kernel",
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "BothNative"
+      ],
+      "exit": 0,
+      "seconds": 274.31,
+      "observed_peak_kib": 1048772,
+      "halt": null,
+      "log_sha256": "c1a0a495fe7029905f06c9527c099a48f02d8fde72818e9cad5281b037641b78"
+    }
+  ],
+  "passed": true,
+  "original_checker_setup": "Original BothNative.setup.json was not bundled. This replay uses the same 13 source imports, original reconstructed parent H2, pinned source-matched IsSidon definition, and complete reduction and proof bodies. Dynamic LEAN_PATH is a read-only union of pinned local caches.",
+  "axiom_log": "{\"caption\":\"\",\"data\":\"'OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1_H2_R1.main' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\"endPos\":{\"column\":6,\"line\":1600},\"fileName\":\"BothNative.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":1600},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":1601},\"fileName\":\"BothNative.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":1601},\"severity\":\"information\"}\n",
+  "olean_sha256": "6acebb1e7f66348b04fb87bb49f97cbaead85152b5cfc709a4d5e5677507729b"
+}
