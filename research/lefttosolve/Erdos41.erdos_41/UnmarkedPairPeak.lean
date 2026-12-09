@@ -104,6 +104,8 @@ theorem lower (A : Set Nat) {a b : Nat} (ab : FirstTwo (fun x => x∈A) a b) (X 
     obtain ⟨old,le⟩ := (site_mem A X x).mp hx
     have lt := ab.2.2.1
     apply (record_mem A _ _ _).mpr
+    change InTwo (fun z => z∈A) (a+x) ∧
+      InTwo (fun z => z∈A) (a+x+(b-a)) ∧ a+x+(b-a)≤X+b
     exact ⟨⟨a,x,ab.1,old,rfl⟩,⟨b,x,ab.2.1,old,by omega⟩,by omega⟩
   · intro x _ y _ same
     change a+x=a+y at same
