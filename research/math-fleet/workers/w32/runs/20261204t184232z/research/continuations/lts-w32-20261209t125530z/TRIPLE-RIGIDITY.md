@@ -1,0 +1,25 @@
+# Triple-overlap radial rigidity and modular matching obstruction (research only)
+
+Let J be quarter-turn, a a nonzero pin, b,c distinct nonzero quarter-turn orbit representatives, A=|a|², B=|b|², C=|c|². Assume B<C and put D=C-B>0. Suppose their attained distance palettes share three distinct labels x<y<z. Set p=y-x>0, q=z-y>0. Each orbit's multiset consists of two pairs symmetric about its center A+B or A+C. Choosing slots for the three distinct labels, one complete symmetric pair must occur among those three. The possible pair sums xy,xz,yz (notation for sums, not products) are strictly ordered, and the lower center must use an earlier pair.
+
+The sum of squares of the two centered offsets (one per complementary pair) is 4AB or 4AC, respectively, since the offsets are 2 a·b and 2 a·Jb. The three possible center-pair choices are:
+* xy / xz: offset-square sums p²/2+pq+q² and (p²+q²)/2. Their difference is negative, contradicting 4A(C-B)>0.
+* xy / yz: center difference D=(p+q)/2 and offset-square difference (p²-q²)/2=4AD, so p=D+2A, q=D-2A.
+* xz / yz: D=p/2 and offset-square difference p²/2+pq=4AD, so p=2D, q=2A-D.
+In both remaining cases the first orbit offset-square sum is 2A²-2AD+5D²/2. Thus necessarily
+    4A² - 4A(B+C) + 5(C-B)² = 0.
+This is exact, not a radial envelope. In particular A belongs to at most two positive radii, with discriminant (B+C)²-5(C-B)² >= 0; the two cases are separated by D=2A, which is impossible. At a given radius the two unsigned offset magnitudes are determined by A,B,C and the applicable case. The ordered pair (a·b,a·Jb) is consequently one of at most eight signed permutations. Since b nonzero, that pair determines a uniquely. Hence at most 16 real pins can have three distinct shared labels, including ratio-two exceptions, improving the earlier 36/56 bounds. No sufficiency claimed. Integer pins require the discriminant to be a square of an integer. For a split prime P !=2,5 exactly two of A,B,C cannot be divisible by P: reduce the displayed polynomial modulo P. (For B,C divisible the constant coefficient 4 suffices.)
+
+## Exact modular matching
+
+Work in Gaussian integer quotient coordinates, and write split-prime coordinates modulo P as (u,v), with norm uv; J acts by (i u,-i v) where i²=-1 in F_P. These arguments require odd P, exact single orientation of selected slots (nonzero complementary coordinate), and absence of both orientations at unselected slots (nonzero norm). In the two-block row-column model from generation 93, each point is divisible by precisely its selected Gaussian factors, and has nonzero norm modulo every unselected split prime; this last condition is stronger than the earlier selected-factor-only test, and must be explicitly checked.
+
+If a,b share a selected factor and c has nonzero norm mod P, every label at a to O(b) is divisible by P. To O(c), the first coordinate of the difference never vanishes; the second coordinate vanishes for at most one rotation, because the four powers of -i are distinct. Hence at most one distinct shared label. More generally this remains true if c is opposite-orientation only (then none unless a's complementary coordinate vanishes). For target orbits of differing column types in any block, one selected shared prime of a,b is unselected at c, so at most one label can be shared under the strengthened exact single-orientation hypotheses.
+
+For target orbits b,c of the same type, choose a selected prime P of both that is unselected at a. Then equality of the two labels mod P forces the complementary coordinates of J^i b and J^j c to coincide, since a's other coordinate is nonzero. Both complementary coordinates are nonzero, and hence j-i is a fixed residue k modulo 4 for every matched label, or no match is possible. All additional unshared primes must give the same k. Consequently all equality lines are
+    2 a·J^i (b-J^k c)=B-C.
+For B!=C opposite lines are disjoint; any two distinct common labels force adjacent lines, yielding
+    a = (B-C)/(2|d|²) (J^i d ± J^(i+1)d), d=b-J^k c.
+The four adjacent intersections form a single quarter-turn orbit. Thus at most four real pins can have two distinct shared labels (and no three), for a fixed target pair and fixed k. Furthermore d is divisible by all selected factors of b,c and by the conjugate factors of the unshared selected primes (forced by the equality mod P), giving an exact denominator/radius filter. For B=C the lines all pass through origin; nonzero pins cannot meet adjacent lines, but opposite labels can coincide (the previous equal-radius reflection classification applies). The triple polynomial excludes same-type unequal-radius triple overlaps even without the nonzero-complementary-coordinate hypotheses if the common selected but pin-unselected prime has P odd and does not divide A.
+
+This restricts a specific strengthened row-column family, not arbitrary Gaussian masks, and only counts actual multi-label coincidences. Single-label coincidences and same-radius pairs are not excluded, and the balanced root is not solved.
