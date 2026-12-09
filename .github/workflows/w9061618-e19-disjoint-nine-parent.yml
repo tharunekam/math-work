@@ -1,4 +1,4 @@
-name: Prove every ten or eleven line input has a legal nine-line parent and a spare matching
+name: Prove all seven, eight, ten and eleven line inputs reduce to two parent ranks
 on:
   push:
     branches: [research/math-fleet/w9061618]
@@ -51,7 +51,7 @@ jobs:
         run: |
           python -X utf8 -I -c "import runpy; runpy.run_path('proven-setup/research/math-fleet/workers/w9061608/checker/prepare.py')['prepare_formal']()"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Compile the 34 original source modules and audit the exact mask decomposition
+      - name: Compile the 35 original source modules and audit the exact mask decomposition
         run: |
           $env:LEAN_BIN = Join-Path $env:GRAPH_LEAN_BIN 'lean.exe'
           $env:LAKE_BIN = Join-Path $env:GRAPH_LEAN_BIN 'lake.exe'

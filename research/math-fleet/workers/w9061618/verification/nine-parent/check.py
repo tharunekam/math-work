@@ -45,8 +45,9 @@ def visit(module):
 
 visit("E19DisjointTriples")
 visit("E19NineParent")
-assert len(order)==34, order
-expected={"E19DisjointTriples":4,"E19NineParent":2}
+visit("E19SharpMatching")
+assert len(order)==35, order
+expected={"E19DisjointTriples":5,"E19NineParent":3,"E19SharpMatching":1}
 assert set(expected).issubset(order)
 result = {}
 failed = set()
