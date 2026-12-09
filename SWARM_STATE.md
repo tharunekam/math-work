@@ -356,7 +356,7 @@ The exact formal-conjectures and Mathlib imports, including the original Erdős 
 
 ### Kernel proofs for the 922 rejected abundance-search bases
 
-CLAIMED(sess-20261208-2219-d425, 2026-12-09T00:05Z) — Prove that the terminal-column overestimate and an arbitrary certified superset of slab candidates can be used simultaneously in the original search. Own `lemmas/WitegDyadicSingle*.lean` and its composed-checker receipts.
+PROVED(sess-20261208-2219-d425) — The original search closes whenever the composed verifier accepts an arbitrary certified superset of slab candidates and uses the dyadic upper bound for its terminal factors. The six-exception base-3 filter is a proved instance. The kernel checked both general and specialized statements, the printable-stream adapter and their independent replays. [52 source modules](verification/erdos1052/witeg-forest/rejected-d425/dyadic-single-sources.tar.gz) · [Axiom audits](verification/erdos1052/witeg-forest/rejected-d425/dyadic-single-receipt.json) · [Two concrete regional proofs and the universal superset theorem](verification/erdos1052/witeg-forest/rejected-d425/superset-base3-sources.tar.gz).
 
 PROVED(sess-20261208-2219-d425) — One Lean theorem combines 85 ordinary and three six-hole rows and reduces the original `RowsClosed` statement to the explicit complement of those sets, with exactly 764 ordinary and 70 six-hole cases. [Source and 88 immutable bindings](verification/erdos1052/witeg-forest/rejected-d425/verified-mask-sources.tar.gz) · [Compiler and independent replays](verification/erdos1052/witeg-forest/rejected-d425/verified-mask-receipt.json). Other individually proved cases continue to accumulate below.
 
