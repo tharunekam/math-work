@@ -1,0 +1,82 @@
+"use strict";
+function validateSearch(legacySource, currentSource) {
+  function assert(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+  function load(source, instrument = false) {
+    let body = source.split("\nif (require.main === module)")[0];
+    if (instrument) {
+      body = body.replace("candidates++;", "candidates++; visits.push(String(m));")
+        .replace("              upper = m;", "");
+    }
+    return new Function("let visits = [];\n" + body +
+      "\nreturn {findHigher, subsetSums, visited: () => visits, clear: () => { visits = []; }};")();
+  }
+  const legacy = load(legacySource), current = load(currentSource);
+  let sumCases = 0, witnessCases = 0, coverageCases = 0, coverageCandidates = 0;
+  for (let modulus = 2n; modulus <= 51n; modulus++) {
+    for (let length = 0; length <= 9; length++) {
+      const entries = Array.from({length}, (_, i) => (BigInt(i) * 17n + 3n) % modulus);
+      const expected = legacy.subsetSums(entries, modulus).sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
+      const actual = current.subsetSums(entries, modulus);
+      assert(JSON.stringify(expected.map(String)) === JSON.stringify(actual.map(String)),
+        "sorted subset sums lost a value or multiplicity");
+      sumCases++;
+    }
+  }
+  const fixtures = [];
+  for (const upper of [-4, 0, 1, 5, 6, 30, 100, 1000]) {
+    for (let initial = 1; initial <= 7; initial++) {
+      for (const fixed of [0, Math.min(2, initial), initial]) {
+        for (const level of [1, 3, 5]) {
+          fixtures.push([level, initial, fixed, String(upper), 0, Infinity, fixed ? [2] : []]);
+        }
+      }
+    }
+  }
+  fixtures.push(
+    [4,8,3,"1000",-5,Infinity,[2]],
+    [3,5,3,"1000",NaN,-1,[2]],
+    [5,8,4,"10000",0,Infinity,[2],[0,3,7,10]],
+    [3,2,2,"1000",0,Infinity,[7]],
+    [3,5,3,"1000",0,Infinity,[2,2]],
+    [4,6,3,"1000",0,Infinity,[2],[]]
+  );
+  for (const args of fixtures) {
+    const expected = legacy.findHigher(...args), actual = current.findHigher(...args);
+    assert((expected.best?.m ?? null) === (actual.best?.m ?? null), "best witness changed");
+    assert(expected.ranges === actual.ranges && expected.totalFamilies === actual.totalFamilies,
+      "family selection changed");
+    witnessCases++;
+  }
+  const fullLegacy = load(legacySource, true), fullCurrent = load(currentSource, true);
+  for (const upper of [1,5,30,1000]) {
+    for (let initial = 1; initial <= 7; initial++) {
+      for (const fixed of [0,Math.min(2,initial),initial]) {
+        const args = [5,initial,fixed,String(upper),0,Infinity,fixed ? [2] : []];
+        fullLegacy.clear();
+        fullCurrent.clear();
+        fullLegacy.findHigher(...args);
+        fullCurrent.findHigher(...args);
+        const before = fullLegacy.visited().sort(), after = fullCurrent.visited().sort();
+        assert(JSON.stringify(before) === JSON.stringify(after), "complete CRT candidate multiset changed");
+        coverageCases++;
+        coverageCandidates += before.length;
+      }
+    }
+  }
+  const large = [
+    {args:[30,26,21,"117856939876894379285296094",0,Infinity,[2,101],[25]],
+      expected:"58230191320850426443427939"},
+    {args:[31,26,22,"2573554987751479983938279671",0,Infinity,[2],[2549]],
+      expected:"2573554987751479983938279670"}
+  ];
+  for (const {args,expected} of large) {
+    assert(legacy.findHigher(...args).best?.m === expected, "reference witness fixture changed");
+    assert(current.findHigher(...args).best?.m === expected, "large witness was lost");
+  }
+  return {status:"passed",subset_sum_cases:sumCases,witness_comparisons:witnessCases,
+    full_candidate_multiset_cases:coverageCases,full_candidate_multiset_size:coverageCandidates,
+    independently_verified_large_witnesses:large.map(x => x.expected)};
+}
+module.exports = validateSearch;
