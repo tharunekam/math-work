@@ -33,9 +33,8 @@ def lastCases : List (List Nat × Nat × Nat) := [
   ([2082,1048,261,522,532,200,176,296,336,608,896],1,1),
   ([3076,518,131,261,266,100,88,148,168,304,448],5,2)]
 
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
-
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 theorem last_four : lastCases.all (fun row => accepts row.1 row.2.1 row.2.2) = true := by decide +kernel
 end E19SixPriorities
 #print axioms E19SixPriorities.sound
