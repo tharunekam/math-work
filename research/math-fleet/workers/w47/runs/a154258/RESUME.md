@@ -1436,3 +1436,12 @@ The actual quadratic correspondence field and both function-field projections ar
 The coherent 15-module closure at 5055262976d652309e49bb5e6605a40382ba1750 has 59 requested axiom audits. Native run 48295573618 uses workflow 87230bc402b78a0d54a9820d5eb5cf68c9926ed9. Current status is pending. Two earlier native failures are preserved with full logs. The numeral-map correction and square-coefficient correction are integrated. The exact integer polynomial replay on the corrected source has zero residual terms.
 
 The boundary calculation at 3b075e814b10e7e00f8f7e9615b17bd33ad90679 requires normalization of the generic component. Finite second projection, full projective divisor push-pull, the quadratic endomorphism relation, and local-operator identification remain open. Source hashes and native provenance are in real-correspondence-sources.json, committed at e55cbc6767d43cdd11126da30a390b57eda8deec.
+
+
+### Beal correspondence native acceptance and local branches at 2026-12-09 12:26:31 UTC
+
+Native run 48295573618 accepted all five declarations in FiveRealCorrespondencePolynomials and both declarations in FiveFractionSquareNorm. Complete stdout, exact commands, hashes, versions and compiled-output hashes are archived at commit 7492b492cd6005ed50638943f53a71e307e914a3. Three foundational simplification and lint issues were repaired there. The owner repaired the explicit finite coefficient sums at bd53351c9b124309ff6ef1604bc2d3a6b16ee177.
+
+The coherent 25-module, 104-audit integration source is 26581d610a79f497b81ee8b5fd331332a9bb6833. Corrected native workflow 612f35b8c50786cc934e2c68fa85db7982c08b28 is running as 48300462961. Its immediately superseded predecessor 48300430159 has a double-escaped audit parser expression. Actual native stdout from either run remains evidence to preserve. Eight exact source-parsed local polynomial certificates and their standalone replay are archived at 4de5b3745aa5c59e6a6558dbae0db0b6737863cf.
+
+Local Hensel factorization source 288a08bc7533d464180035247136e6abb9182343 constructs both roots of the actual normalized correspondence quadratic using the existing complete-ring lifting lemma. All six new audits await native checking. Work continues on both integral ordinate branches and the original chosen-root center. The full Beal target remains open.
