@@ -1,0 +1,30 @@
+# The smallest distance in the three remaining endpoint diagrams
+
+Let D>L>0 be the two highest distances. Suppose four old endpoints A,B,V,W satisfy AV=BV=AW=D while BW≤L and VW≤L. Then
+
+    AB>2(D−L)/√3.
+
+To prove this, scale and rotate so A=(0,0), V=(D,0), B=(x,y), and W=(p,q). Write d²=x²+y² and Δ=D²−L². The common D-circle gives 2Dx=d², so x≥0. The other circle gives p≤D. The short BW edge therefore implies
+
+    Δ+d²≤2xp+2yq≤d²+2yq.
+
+The short VW edge implies p≥D−L²/(2D)>0. Hence
+
+    4D²q²≤L²(4D²−L²).
+
+Since Δ>0 and y²≤d², squaring Δ≤2yq gives
+
+    D²Δ²≤d²L²(4D²−L²).
+
+The strict comparison needed to conclude 3d²>4(D−L)² follows from the positive identity
+
+    3D²(D+L)²−4L²(4D²−L²)
+      =(D−L)²(3D²+12DL+8L²)+4L³(D−L)>0.
+
+Every adjacent endpoint pair in the bare eleven-cycle has this three-diameter configuration. The same holds for every adjacent pair in diagram198. In path diagram194 the exceptions are {0,1} and {5,6}; every other adjacent pair has the configuration. These statements follow directly from the fixed adjacency lists, and all required short pairs are absent from those diameter lists.
+
+A two-contact outsider u with a common diameter mate V satisfies uV<2(D−L)/√3 by the height comparison in common-mate-gap.md. Such an outsider exists in all three retained sectors. Thus all the above ordinary endpoint pairs exceed a genuine distance of the complete board. The existing strict radial ordering makes every nonadjacent endpoint pair longer than an endpoint pair closer along its radial arc. It follows that global rank1 is absent from every old pair in the eleven-cycle and diagram198. In diagram194 only {0,1} and {5,6} may have global rank1.
+
+The old ten- and eleven-site boards have at least eight lengths. In the eleven-cycle and diagram198 they consequently have exactly the global ranks2 through9. Every distance uV from a two-contact outsider and its common mate is the single missing rank1. If two such outsiders use chord lengths s₁ and s₂, their heights satisfy kᵢ−hᵢ=t and t(kᵢ+hᵢ)=D²−L². Therefore their height sums agree, then their heights agree, and their circle equations give s₁²=s₂². Since chord lengths are positive, s₁=s₂. All their contact chords have one common old length.
+
+The solver seed now removes rank1 from every old edge except the two path exceptions. Its complete earlier searches retain their immutable pre-change sources. The repeated-chord consequence is recorded here for the subsequent contact-profile refinement. The argument received an independent mathematical review. Native Lean verification and the complete theorem assembly remain pending.

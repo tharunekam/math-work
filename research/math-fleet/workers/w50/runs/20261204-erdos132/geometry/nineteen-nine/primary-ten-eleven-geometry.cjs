@@ -50,7 +50,11 @@ function board(n,i){
  }
  function seed(mask){
   if(mask<0||mask>=2**H.length)throw Error('bad penultimate mask');
-  const d=pairs.map(()=>127);D.forEach(([a,b])=>d[idx[a][b]]=256);
+  // A three-diameter path separates every adjacent endpoint pair from the
+  // smallest global length, except the two leaf-facing pairs of diagram194.
+  const exceptions=n===10&&i===194?new Set([idx[0][1],idx[5][6]]):new Set();
+  const d=pairs.map((_,edge)=>exceptions.has(edge)?127:126);
+  D.forEach(([a,b])=>d[idx[a][b]]=256);
   H.forEach((e,j)=>{if(mask>>j&1)d[e]=128;});return d;
  }
  function grade(input){
