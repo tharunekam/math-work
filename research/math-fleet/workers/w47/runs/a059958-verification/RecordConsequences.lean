@@ -12,7 +12,7 @@ def rightFactors : Finset ℕ := {2,5,11,19,29,41,43,53,59,71,89,269}
 
 private theorem factors {n : ℕ} (S : Finset ℕ)
     (prime : S.filter (fun p => 2 ≤ p ∧ p.minFac = p) = S)
-    (value : ∏ p ∈ S, p = n) : n.primeFactors = S := by
+    (value : (∏ p ∈ S, p) = n) : n.primeFactors = S := by
   rw [← value]
   exact Nat.primeFactors_prod (Record23.prime_of_minFac_filter S prime)
 
