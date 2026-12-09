@@ -1,4 +1,4 @@
-name: Retire twelve exact superseded queued runs after confirming their retained checks
+name: Retire three superseded Beal overring checks after validating exact replacement
 on:
   push:
     branches: [verification/w47-retire-superseded-queued-checks]
@@ -8,36 +8,42 @@ permissions:
   contents: write
 jobs:
   retire:
-    runs-on: macos-26
+    runs-on: ubuntu-slim
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/math-fleet/workers/w47/verification/superseded-queue-20261209/
+            /research/math-fleet/workers/w47/verification/superseded-overring-queue-20261209/
       - name: Retire only queued, exact-run matches with a healthy retained replacement
         env:
           GH_TOKEN: ${{ github.token }}
-          PLAN_FILE: 'research/math-fleet/workers/w47/verification/superseded-queue-20261209/plan.json'
-        run: python3 -I 'research/math-fleet/workers/w47/verification/superseded-queue-20261209/retire.py'
+          PLAN_FILE: 'research/math-fleet/workers/w47/verification/superseded-overring-queue-20261209/plan.json'
+        run: |
+          python3 -I - <<'PY'
+          import hashlib, pathlib
+          assert hashlib.sha256(pathlib.Path("research/math-fleet/workers/w47/verification/superseded-overring-queue-20261209/retire.py").read_bytes()).hexdigest() == "9043436ea70d3fb1e2a6d0300ac9aa5478074b446e39909a4f72adce10449aa8"
+          assert hashlib.sha256(pathlib.Path("research/math-fleet/workers/w47/verification/superseded-overring-queue-20261209/plan.json").read_bytes()).hexdigest() == "b4a7f7131e054f4ceb2e952815d53ab3795e6a11cf7db44962e223b812227b24"
+          PY
+          python3 -I 'research/math-fleet/workers/w47/verification/superseded-overring-queue-20261209/retire.py'
       - name: Persist the actual cancellation or preservation receipt
         if: always()
         shell: bash
         run: |
           set -euo pipefail
           test -f retirement-results.json
-          target='research/math-fleet/workers/w47/verification/superseded-queue-20261209/actual-results.json'
+          target='research/math-fleet/workers/w47/verification/superseded-overring-queue-20261209/actual-results.json'
           cp retirement-results.json "$target"
           git add -- "$target"
           if ! git diff --cached --quiet; then
-            git -c user.name='Formal verification runner' -c user.email='verification@users.noreply.github.com' commit -m 'Record actual cancellation and preservation outcomes for twelve superseded checks'
+            git -c user.name='Formal verification runner' -c user.email='verification@users.noreply.github.com' commit -m 'Record guarded outcomes for three superseded Beal overring checks'
             git push origin 'HEAD:refs/heads/verification/w47-retire-superseded-queued-checks'
           fi
           git rev-parse HEAD
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: superseded-queued-run-outcomes
+          name: overring-superseded-queued-run-outcomes
           path: retirement-results.json
           retention-days: 30
