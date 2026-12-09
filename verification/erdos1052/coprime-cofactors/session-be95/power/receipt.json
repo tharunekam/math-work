@@ -1,0 +1,61 @@
+{
+  "session": "sess-20261209-0023-be95",
+  "source": {
+    "OddPowerSeedLiftAudit.lean": "97ed68bc92cbe748446916e90fcc010b3efbd366d9abbe1ebba3a0de5879fcc1",
+    "OddPowerSeedLift.lean": "f8fd823351d7041c655470f845acc9163aca58d2b38429dc38fe67f7fb425d4b"
+  },
+  "checks": [
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 30.897,
+      "peak_rss_kib": 85408
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "OddPowerSeedLift.olean",
+        "OddPowerSeedLift.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 72.097,
+      "peak_rss_kib": 163424
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "--verbose",
+        "OddPowerSeedLift"
+      ],
+      "exit": 0,
+      "stdout": "replaying OddPowerSeedLift\n",
+      "stderr": "",
+      "seconds": 123.823,
+      "peak_rss_kib": 163424
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "OddPowerSeedLiftAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'OddPowerSeedLift.lift' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 18.55,
+      "peak_rss_kib": 473880
+    }
+  ]
+}

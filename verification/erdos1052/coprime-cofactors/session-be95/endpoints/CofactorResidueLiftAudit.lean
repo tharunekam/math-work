@@ -1,0 +1,2 @@
+import CofactorResidueLift
+#print axioms CofactorResidueLift.odd_multiple

@@ -1,0 +1,63 @@
+{
+  "session": "sess-20261209-0023-be95",
+  "source": {
+    "CofactorEndpointCore.lean": "729f2ca9ff9b3ef530b84e214b62aa35989621a43856d7ccfb637fbb00936db1",
+    "CofactorResidueLiftAudit.lean": "6adce59c794247489d73f15d3ec97fff7fcac4dfa75c07e0323b2baa09808f71",
+    "CofactorResidueLift.lean": "6456e905bd1704a1514a89a3a6e147f54f3c67ff901189f0bb9aa8c4cc96da4d",
+    "CofactorEndpointCoreAudit.lean": "725de37c6d197ee6143b83d8f455ae71d19665ea75f4fc7b9ae74bb4dba6d50c"
+  },
+  "checks": [
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.057,
+      "peak_rss_kib": 87440
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "CofactorEndpointCore.olean",
+        "CofactorEndpointCore.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 1.35,
+      "peak_rss_kib": 158048
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "--verbose",
+        "CofactorEndpointCore"
+      ],
+      "exit": 0,
+      "stdout": "replaying CofactorEndpointCore\n",
+      "stderr": "",
+      "seconds": 57.852,
+      "peak_rss_kib": 158048
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CofactorEndpointCoreAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'CofactorEndpointCore.obstruction' depends on axioms: [propext, Quot.sound]\n'CofactorEndpointCore.gaps' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.615,
+      "peak_rss_kib": 469380
+    }
+  ]
+}

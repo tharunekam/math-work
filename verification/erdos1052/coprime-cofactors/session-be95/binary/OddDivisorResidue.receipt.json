@@ -1,0 +1,61 @@
+{
+  "session": "sess-20261209-0023-be95",
+  "source": {
+    "OddDivisorResidue.lean": "f447b81daa0c570293890c11b230d17632e2a2d78027e78f3e22b4674ac7668c",
+    "OddDivisorResidueAudit.lean": "8e81c7e38fc0148517630b4c139cc4faa81b2de79b9ad4ae12505cd786290f09"
+  },
+  "checks": [
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.091,
+      "peak_rss_kib": 87648
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "OddDivisorResidue.olean",
+        "OddDivisorResidue.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 24.745,
+      "peak_rss_kib": 155804
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "--verbose",
+        "OddDivisorResidue"
+      ],
+      "exit": 0,
+      "stdout": "replaying OddDivisorResidue\n",
+      "stderr": "",
+      "seconds": 29.576,
+      "peak_rss_kib": 159108
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "OddDivisorResidueAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'OddDivisorResidue.scaled' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 1.865,
+      "peak_rss_kib": 470552
+    }
+  ]
+}
