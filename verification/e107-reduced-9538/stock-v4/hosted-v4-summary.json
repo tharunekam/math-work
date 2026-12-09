@@ -1,0 +1,128 @@
+{
+  "kind": "official_checker_result",
+  "canonical": "a8af5fba346be96a93550656f5c7241e83662f31",
+  "source_sha256": "beb025d50e57fe2386c443437081ffdd682de3be256e6454fa26b090c63c9300",
+  "source_bytes": 423731,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/48199364879",
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/48199364879/job/147947403261",
+  "driver_commit": "04a07ae3c435f9d92843826ecef95a7803d6bcc2",
+  "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/48199364879/artifacts/16238097965",
+  "artifact_bytes": 258534,
+  "artifact_sha256": "fc5de563fcfad10938108dba8a2fa8ebc9a598767763627462747ecabba986df",
+  "receipt_sha256": "120b8c7f5f65be1096612991b10a46b5573e63410cabf1b34b5c3085282c8054",
+  "official_verdict_sha256": "a765b96c3df7a874b2b5edc20f411f668cbdfbed76d87d526a88f2c623bb0d9a",
+  "pass_field": false,
+  "exit_code": 1,
+  "verdict": "rejected",
+  "reason": "timeout: over 30 minutes",
+  "official_lint_errors": [],
+  "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2",
+  "toolchain_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "checker_elapsed_seconds": 2693.98,
+  "checker_phase_seconds": {
+    "lint": 0.8,
+    "prepare": 0.28,
+    "stage": 0.86,
+    "build": 858.84,
+    "lean": 1819.65,
+    "audit": 13.5,
+    "total": 2693.92
+  },
+  "captured_warnings": [
+    {
+      "line": 7,
+      "column": 0,
+      "message": "This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.",
+      "source": "namespace OMA.E107ReachBridge",
+      "nearest_declaration": "file header",
+      "declaration_lines": null
+    },
+    {
+      "line": 10,
+      "column": 0,
+      "message": "This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.",
+      "source": "abbrev Small := Fin 15",
+      "nearest_declaration": "file header",
+      "declaration_lines": null
+    },
+    {
+      "line": 858,
+      "column": 82,
+      "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+      "source": "    cases s <;> cases e\u2081 : h c d e <;> simp_all [Row.lits, Satisfied, Atom.value] <;> tauto",
+      "nearest_declaration": "row_satisfied",
+      "declaration_lines": [
+        829,
+        872
+      ]
+    },
+    {
+      "line": 925,
+      "column": 50,
+      "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+      "source": "    simp [Row.ready, Row.lits, Atom.OK, List.all] <;> simp only [Fin.lt_def] at * <;> (repeat' constructor) <;> omega",
+      "nearest_declaration": "row_ok",
+      "declaration_lines": [
+        904,
+        932
+      ]
+    },
+    {
+      "line": 925,
+      "column": 82,
+      "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+      "source": "    simp [Row.ready, Row.lits, Atom.OK, List.all] <;> simp only [Fin.lt_def] at * <;> (repeat' constructor) <;> omega",
+      "nearest_declaration": "row_ok",
+      "declaration_lines": [
+        904,
+        932
+      ]
+    },
+    {
+      "line": 928,
+      "column": 50,
+      "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+      "source": "    simp [Row.ready, Row.lits, Atom.OK, List.all] <;> simp only [Fin.lt_def] at * <;> (repeat' constructor) <;> omega",
+      "nearest_declaration": "row_ok",
+      "declaration_lines": [
+        904,
+        932
+      ]
+    },
+    {
+      "line": 928,
+      "column": 82,
+      "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+      "source": "    simp [Row.ready, Row.lits, Atom.OK, List.all] <;> simp only [Fin.lt_def] at * <;> (repeat' constructor) <;> omega",
+      "nearest_declaration": "row_ok",
+      "declaration_lines": [
+        904,
+        932
+      ]
+    },
+    {
+      "line": 982,
+      "column": 59,
+      "message": "This simp argument is unused:",
+      "source": "  | false => exact \u27e8x.index, Or.inr \u27e8by simp [literalMask, Nat.testBit_two_pow], hv\u27e9\u27e9",
+      "nearest_declaration": "literal_hold",
+      "declaration_lines": [
+        977,
+        983
+      ]
+    },
+    {
+      "line": 983,
+      "column": 58,
+      "message": "This simp argument is unused:",
+      "source": "  | true => exact \u27e8x.index, Or.inl \u27e8by simp [literalMask, Nat.testBit_two_pow], hv\u27e9\u27e9",
+      "nearest_declaration": "literal_hold",
+      "declaration_lines": [
+        977,
+        983
+      ]
+    }
+  ],
+  "last_emitted_warning_verbatim": "OMASubmission_1894.lean:983:58: warning: This simp argument is unused:\n  Nat.testBit_two_pow\n\nHint: Omit it from the simp argument list.\n  [apply] simp [literalMask]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+  "diagnostic_scope": "The last emitted warning concerns an unused simp argument in literal_hold. The log gives no per-declaration timing and cannot identify which declaration exhausted the budget."
+}
