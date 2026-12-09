@@ -92,5 +92,11 @@ def grade(m):
         out[limit]=dict(finiteMaximum=finite,orderBound=maximum,nodes=nodes,witness=best)
     return dict(model=m,prime=p,phase=w,incidences=[dict(equation=k,cap=geoms[k]['cap'],pins=geoms[k]['pins'],bank=len(geoms[k]['roots'])) for k in G],weak=wi,grades=out)
 if __name__=='__main__':
-    m=int(sys.argv[1]);z=grade(m);(P/f'incidence-bank-{m}.json').write_text(json.dumps(z,separators=(',',':'))+'\n')
+    m=int(sys.argv[1]);prior=json.loads((P/f'fixed-bank-{m}.json').read_text())
+    if prior['orderBound']<17 and '--full' not in sys.argv:
+        z={'model':m,'method':'finite-bank bound sufficient','prime':prior['prime'],'phase':prior['phase'],
+           'grades':{'2':{'orderBound':prior['finiteMaximum']},'3':{'orderBound':prior['orderBound']}}}
+    else:
+        z=grade(m)
+    (P/f'incidence-bank-{m}.json').write_text(json.dumps(z,separators=(',',':'))+'\n')
     print(m,[(t,r['orderBound']) for t,r in z['grades'].items()],flush=True)
