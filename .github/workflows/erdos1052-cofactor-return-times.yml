@@ -1,0 +1,45 @@
+name: Check cofactor intervals, prime survivors and disjoint witnesses
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - '.github/workflows/erdos1052-cofactor-return-times.yml'
+      - 'verification/erdos1052/registered-2657/session-be95/proper-cofactor-blocks/hosted-replay.py'
+      - 'verification/erdos1052/registered-2657/session-be95/proper-cofactor-blocks/FiniteSieve*.lean'
+      - 'verification/erdos1052/infinite-disjoint-prime-obstructions/*.lean'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            verification/erdos1052/coprime-cofactors/session-be95
+            verification/erdos1052/registered-2657/session-be95/proper-cofactor-blocks
+            verification/erdos1052/infinite-disjoint-prime-obstructions
+      - name: Verify the official Linux Lean 4.33.1 release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          asset=lean-4.33.1-linux.tar.zst
+          gh api repos/leanprover/lean4/releases/tags/v4.33.1 > "$RUNNER_TEMP/release.json"
+          digest=$(jq -er --arg file "$asset" '.assets[] | select(.name==$file) | .digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$RUNNER_TEMP/release.json")
+          curl -fsSL --retry 4 "https://github.com/leanprover/lean4/releases/download/v4.33.1/$asset" -o "$RUNNER_TEMP/$asset"
+          echo "$digest  $RUNNER_TEMP/$asset" | sha256sum --check
+          tar --zstd -xf "$RUNNER_TEMP/$asset" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/$asset"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile and replay the source modules and audit named axioms
+        run: python3 -I -X utf8 verification/erdos1052/registered-2657/session-be95/proper-cofactor-blocks/hosted-replay.py "$RUNNER_TEMP/cofactor-replay"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cofactor-return-times-${{ github.run_id }}
+          path: ${{ runner.temp }}/cofactor-replay/receipt.json
+          if-no-files-found: warn

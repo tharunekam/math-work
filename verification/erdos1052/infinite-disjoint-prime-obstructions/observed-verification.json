@@ -1,0 +1,79 @@
+{
+  "session_id": "sess-20261209-0023-be95",
+  "problem": "Erdos1052.erdos_1052",
+  "scope": "Previously checked binary infinite family; recovered source and observable terminal receipts",
+  "lean": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "local_archive": {
+    "name": "infinite-disjoint-prime-obstructions.tar.gz",
+    "bytes": 9223,
+    "sha256": "a0883b8916446a16e78483c908c72d3b5a3283dbcc6b5ef553a25b61652a2ef3",
+    "state": "Successfully packed and source/receipt hashes checked before disconnection. Archive binary was not recovered for this upload."
+  },
+  "commands": {
+    "strict": "lean -j1 -M400 --setup=/tmp/be95-cofactor/infinite/<module>.setup.json -DElab.async=false -DwarningAsError=true -o <module>.olean <module>.lean",
+    "kernel": "leanchecker --verbose <module>"
+  },
+  "observed_modules": [
+    {
+      "module": "InfiniteCoprimeSelection",
+      "strict_exit": 0,
+      "strict_seconds": 0.376,
+      "kernel_exit": 0,
+      "kernel_seconds": 4.687,
+      "kernel_stdout": "replaying InfiniteCoprimeSelection\n"
+    },
+    {
+      "module": "InfiniteBinaryObstructions",
+      "strict_exit": 0,
+      "strict_seconds": 0.315,
+      "kernel_exit": 0,
+      "kernel_seconds": 1.594,
+      "kernel_stdout": "replaying InfiniteBinaryObstructions\n"
+    },
+    {
+      "module": "InfiniteBinaryAudit",
+      "strict_exit": 0,
+      "strict_seconds": 0.202,
+      "kernel_exit": 0,
+      "kernel_seconds": 0.454,
+      "kernel_stdout": "replaying InfiniteBinaryAudit\n"
+    },
+    {
+      "module": "DisjointPrimeObstructions",
+      "strict_exit": 0,
+      "strict_seconds": 0.612,
+      "kernel_exit": 0,
+      "kernel_seconds": 2.276,
+      "kernel_stdout": "replaying DisjointPrimeObstructions\n"
+    },
+    {
+      "module": "DisjointPrimeAudit",
+      "strict_exit": 0,
+      "strict_seconds": 0.131,
+      "kernel_exit": 0,
+      "kernel_seconds": 0.412,
+      "kernel_stdout": "replaying DisjointPrimeAudit\n"
+    }
+  ],
+  "observed_axiom_lines": [
+    "'InfiniteCoprimeSelection.select' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'UniformBinary.infinite_pairwise_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'UniformBinary.ObstructionAt.excludes_all_multipliers' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'UniformBinary.infinite_disjoint_prime_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'UniformBinary.coprime_own_witness' depends on axioms: [propext, Quot.sound]"
+  ],
+  "recovered_source_sha256": {
+    "InfiniteCoprimeSelection.lean": "28d70893db36ee16506d1bff766aac4c0a6c56d503e2fb244f53e0fe11c18caa",
+    "InfiniteBinaryObstructions.lean": "1563812f880b65499454470a84072a92b665656d0507afdd01e7ad9e53090f83",
+    "DisjointPrimeObstructions.lean": "560e2df8357c597d53d98ff0de07e6f393c637b137bde2a62952997d88e1ad20",
+    "InfiniteBinaryAudit.lean": "32c6f3b53c55f669134f3f687d35cc505c29002a3551d9307348b762926c0674",
+    "DisjointPrimeAudit.lean": "e60d73aee62f6233f6677cbb10d8bc3eb26b6d72eb134bfa682aa49819948a18"
+  },
+  "pre_disconnect_hash_comparison": {
+    "InfiniteBinaryAudit": "Recovered source SHA-256 matches its original displayed strict receipt 32c6f3b53c55f669134f3f687d35cc505c29002a3551d9307348b762926c0674.",
+    "DisjointPrimeAudit": "The first two audit queries, before appending the own-witness check, match the previously displayed original source SHA-256 0a607b212e71288a7a99108cad168fce89af618aaef0fad8334a311eb7578c37. The last added line was reconstructed from the original successful edit.",
+    "others": "Three proof sources were reconstructed from the actual creation commands and successful edits. Their previously accepted raw source-digest fields were not individually retained in accessible terminal output."
+  },
+  "scope_limit": "This is a reconstruction of observed successful runs, not a new post-disconnection compilation. Each cutoff and exceptional-prime limit may vary independently; these binary witness results concern the first binary dyadic level. A subsequent arbitrary-level infinite-family extension was not compiled."
+}
