@@ -11,7 +11,7 @@ private theorem even_extension_card {x : ℕ} (odd : x%2=1) :
   have no : 2∉x.primeFactors := fun h => by
     have div := (Nat.mem_primeFactors.mp h).2.1
     omega
-  rw [Nat.primeFactors_mul (by decide : (2:ℕ)≠0) pos,Nat.primeFactors_prime Nat.prime_two]
+  rw [Nat.primeFactors_mul (by decide : (2:ℕ)≠0) pos,Nat.prime_two.primeFactors]
   simpa only [Finset.singleton_union] using Finset.card_insert_of_notMem no
 
 theorem odd22_in_nine {x : ℕ} (odd : x%2=1) (cap : x≤167794296636709341357863056769895) (over : 22≤x.primeFactors.card) :

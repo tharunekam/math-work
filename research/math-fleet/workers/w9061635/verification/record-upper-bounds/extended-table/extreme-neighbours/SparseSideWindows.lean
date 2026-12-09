@@ -95,7 +95,8 @@ theorem member_of_sparse_prime_window {k z H lo mid hi f u j : ℕ} (X : Finset 
       exact remain
   have product : (∏ p∈S\F,p)*(∏ p∈F,p)=z :=
     (Finset.prod_sdiff (f:=id) inc).trans value.symm
-  simpa only [product] using checked (S\F) supp (product ▸ small)
+  have under : (∏ p∈S\F,p)*(∏ p∈F,p)≤H := by simpa only [product] using small
+  simpa only [product] using checked (S\F) supp under
 
 /-- Finite trial division plus an elementary power lower bound controls
 the number of distinct primes in an otherwise unfactored cofactor. -/
