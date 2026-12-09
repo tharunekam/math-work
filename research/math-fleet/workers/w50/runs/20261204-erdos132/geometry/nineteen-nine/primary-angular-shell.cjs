@@ -1,9 +1,10 @@
 'use strict';
 const {graphOrbits}=require('./diameter-blocks.cjs'),{decide}=require('./branch-endpoints.cjs'),{gradeFor,arbitraryPriority}=require('./primary-diameter-shell.cjs'),{allDiameterDirections}=require('./all-diameter-directions.cjs'),{symmetryOrder}=require('./eleven-seven-short-shells.cjs'),{inducedPalette}=require('./thirteen-secondary-endpoints.cjs'),{nineQuartetTable}=require('./small-secondary-endpoints.cjs'),{gram}=require('../../certificates/seventeen-diameter-graphs/verify_twelve_strong.js');
 const {diameterCone}=require('./positive-rank-cone.cjs');
-function engine(n=13,E=11,allAnchors=false,cone=false){const graphs=graphOrbits(n,9,E),table=nineQuartetTable(gram);function one(i,limit=24000){
- const edges=graphs[i],base=gradeFor(n,edges,table),order=arbitraryPriority(n,edges),angle=allDiameterDirections(n,edges,9,allAnchors),gap=cone?diameterCone(angle.forms):null,sym=symmetryOrder(n,edges,order);
- function grade(arg){let seed=arg.seed;for(;;){const q=base({...arg,seed});if(!q.ok)return q;const dir=angle(q.domains);if(!dir.ok)return dir;const s=sym(q.domains);if(!s.ok)return s;if(dir.changed||s.changed){seed=q.domains;continue;}if(gap&&!gap(q.domains))return {ok:false,rule:'common-diameter-rank-gaps'};const p=inducedPalette(n,q.domains,511,9,11,8);return p.ok?q:p;}}
+const {angleConsistency}=require('./diameter-angular-consistency.cjs');
+function engine(n=13,E=11,allAnchors=false,cone=false,angles=false){const graphs=graphOrbits(n,9,E),table=nineQuartetTable(gram);function one(i,limit=24000){
+ const edges=graphs[i],base=gradeFor(n,edges,table),order=arbitraryPriority(n,edges),angle=allDiameterDirections(n,edges,9,allAnchors),gap=cone?diameterCone(angle.forms):null,consistent=angles?angleConsistency(n,edges):null,sym=symmetryOrder(n,edges,order);
+ function grade(arg){let seed=arg.seed;for(;;){const q=base({...arg,seed});if(!q.ok)return q;const dir=angle(q.domains);if(!dir.ok)return dir;const s=sym(q.domains);if(!s.ok)return s;if(dir.changed||s.changed){seed=q.domains;continue;}if(consistent&&!consistent(q.domains))return {ok:false,rule:'additive-diameter-angles'};if(gap&&!gap(q.domains))return {ok:false,rule:'common-diameter-rank-gaps'};const p=inducedPalette(n,q.domains,511,9,11,8);return p.ok?q:p;}}
  return {i,diameters:edges.length,...decide(n,edges,grade,limit,order)};
  }return {graphs,one};}
 module.exports={engine};
