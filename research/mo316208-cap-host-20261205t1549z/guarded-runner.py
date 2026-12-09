@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="0f400efef3475a62abdeee8e6f4c303c64aa77f9"
+BASE="256693b27350fe122367a5afd45e8a826b6e539c"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261208t0817z/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261208t2334z/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261208t2334z-exact-row-channel"
+RUN="mo316208-cap-auto-20261209t0612z-row-degree-cover"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -63,25 +63,25 @@ def guard(ops,legacy,now,claim):
     known="refs/heads/research/agent-claims-host-w09-20261205t1108z"
     remote=git(opsdir,"ls-remote","--heads","origin","refs/heads/research/agent-claims-host-w09-*","refs/heads/research/math-fleet/w09").stdout.splitlines()
     refmap=dict((ref,sha) for sha,ref in (line.split() for line in remote))
-    if refmap.get(known)!="4c7526068458e96c35fbaf01b305277047e1f297" or refmap.get("refs/heads/research/math-fleet/w09")!=W09_HEAD or any(ref.startswith("refs/heads/research/agent-claims-host-w09-") and ref>known for ref in refmap):
+    if any(ref.startswith("refs/heads/research/agent-claims-host-w09-") for ref in refmap) or refmap.get("refs/heads/research/math-fleet/w09")!=W09_HEAD:
         raise RuntimeError("New or changed W09 continuation ref")
     if claim:
         support_known="refs/heads/research/mo316208-cap-host-20261205t1419z"
         support_this="refs/heads/research/mo316208-cap-host-20261205t1549z"
         assert head(support_this.removeprefix("refs/heads/"))==os.environ["GITHUB_SHA"], "A different host source has been staged"
         support_refs=git(opsdir,"ls-remote","--heads","origin","refs/heads/research/mo316208-cap-host-*").stdout.splitlines()
-        assert all(ref in (support_known,support_this) for sha,ref in (line.split() for line in support_refs))
+        assert [ref for sha,ref in (line.split() for line in support_refs)]==[support_this]
         import urllib.parse
         earlier=api("actions/runs?branch="+urllib.parse.quote(support_known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
-        if any(w["status"]!="completed" for w in earlier):raise RuntimeError("Overlapping queued support host")
+        if any(w["status"]!="completed" for w in earlier) or not any(w["id"]==47530120342 and w["head_sha"]=="f8cd2b7a9552fac37a1fccff801dc8ee2f90173f" and w["conclusion"]=="success" for w in earlier):raise RuntimeError("Retired support host terminal evidence changed")
         own_runs=api("actions/runs?branch="+urllib.parse.quote(support_this.removeprefix("refs/heads/"),safe="")+"&per_page=30")["workflow_runs"]
         if any(w["status"]!="completed" and str(w["id"])!=os.environ["GITHUB_RUN_ID"] for w in own_runs):
             raise RuntimeError("Overlapping same-host continuation")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
-        if any(w["status"]!="completed" for w in runs):raise RuntimeError("Overlapping queued W09 continuation")
+        if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=16 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=17 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -172,9 +172,9 @@ with tempfile.TemporaryDirectory() as work:
                     if isinstance(rec,dict):assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
     print("FROZEN_INPUTS="+str(len(deps)),flush=True)
     # Reconcile the four actual unfixed solver receipts and exact model bytes.
-    failed=root/"cap-search/successor-20261208t0817z"
+    failed=root/"cap-search/successor-20261208t2334z"
     previous_results=json.loads((failed/"results.json").read_text())
-    assert len(previous_results)==3
+    assert len(previous_results)==2
     for r in previous_results:
         assert r["mask"]==0 and r["status"]=="UNKNOWN"
         stem=failed/f'unfixed-C{r["C"]}-core{r["core_id"]}'
@@ -182,6 +182,7 @@ with tempfile.TemporaryDirectory() as work:
         assert sha(stem.with_suffix(".pb").read_bytes())==r["model_sha256"]
         assert sha(stem.with_suffix(".model.json").read_bytes())==r["model_description_sha256"]
         assert sha(stem.with_suffix(".pruning.json").read_bytes())==r["pruning_sha256"]
+        assert sha(stem.with_suffix(".row-channels.json").read_bytes())==r["channel_sha256"]
         assert sha((failed/"guarded-runner.py").read_bytes())==r["source_sha256"]
         assert not r["exact_upper_verified"] and not r["cap_full_replay"]
     binary=tmp/"row_dlx"
@@ -190,7 +191,7 @@ with tempfile.TemporaryDirectory() as work:
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261208t2334z"
+        out=root/"cap-search"/"successor-20261209t0612z"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -415,6 +416,34 @@ with tempfile.TemporaryDirectory() as work:
                 result.extend(tuple(sorted(a+row)) for a in match)
             assert len(result)==len(set(result)) and () in result
             return sorted(result)
+        def forest_ok(edges):
+            parent={}
+            tails=set();heads=set()
+            def find(a):
+                while parent.get(a,a)!=a:a=parent[a]
+                return a
+            for a,b in edges:
+                if a in tails or b in heads:return False
+                tails.add(a);heads.add(b)
+                u,v=find(a),find(b)
+                if u==v:return False
+                parent[u]=v
+            return True
+        # Independent directed successor traversal of all partial injections on 4 vertices.
+        geometry_checks=0
+        for count in range(5):
+            for tails in itertools.combinations(range(4),count):
+                for heads in itertools.permutations(range(4),count):
+                    edges=list(zip(tails,heads)); nxt=dict(edges); ok=True
+                    for start in range(4):
+                        seen=set();u=start
+                        while u in nxt:
+                            if u in seen:
+                                ok=False;break
+                            seen.add(u);u=nxt[u]
+                    assert forest_ok(edges)==ok
+                    geometry_checks+=1
+        (out/"degree-cover-controls.json").write_text(json.dumps(dict(partial_injections=geometry_checks),indent=2)+"\n")
         table_checks=0
         for t in range(160):
             gs=[];idx=0
@@ -433,8 +462,8 @@ with tempfile.TemporaryDirectory() as work:
             assert complete_rows(gs,row_limit=0) is None
         (out/"row-channel-controls.json").write_text(json.dumps(dict(brute_assignments=table_checks,seed=316208,product_limit=100000,row_limit=3000),indent=2)+"\n")
         chosen=[dict(C=106,shift=20,sink=30,core_id=5),
-                dict(C=114,shift=20,sink=30,core_id=5)]
-        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in previous_results],chosen=chosen,unfixed=True,new_constraints="complete bounded exact neutral-row selector channel + previous exact integer/carry constraints and universal closures; oversized rows use unrestricted literal fallback"),indent=2)+"\n")
+                dict(C=110,shift=20,sink=30,core_id=5)]
+        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in previous_results],chosen=chosen,unfixed=True,new_constraints="complete exact neutral-row selectors as direct degree exact-cover choices, screened for cycles inside each row, circuit channels retained, unrestricted integer fallback for oversized catalogues"),indent=2)+"\n")
         results=[];begin=monotonic()
         for x in chosen:
             renew_if_due()
@@ -443,7 +472,7 @@ with tempfile.TemporaryDirectory() as work:
             if monotonic()-begin>850:break
             C,s,z,core=(x[k] for k in ("C","shift","sink","core_id"))
             mask=0;dest=out/f"unfixed-C{C}-core{core}"
-            info=dict(**x,mask=mask,solver="CP-SAT exact neutral row selector channels with unrestricted exact integer/carry fallback and universal closure cuts",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
+            info=dict(**x,mask=mask,solver="CP-SAT direct row degree exact cover with forest screening and unrestricted exact integer fallback",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
             t0=monotonic();stage="build"
             try:
                 comp,nc,starts,ends,outs,ins=native.phys.free_chains(C,s,z,core)
@@ -463,15 +492,14 @@ with tempfile.TemporaryDirectory() as work:
                 outgoing=collections.defaultdict(list);incoming=collections.defaultdict(list);poles=collections.defaultdict(list)
                 for i,(a,b) in enumerate(arcs):
                     outgoing[a].append(vs[i]);incoming[b].append(vs[i]);poles[a+b].append(i)
-                for a in rt:model.add(sum(outgoing[a])==1)
-                for b in rh:model.add(sum(incoming[b])==1)
+                degree_out=collections.defaultdict(list);degree_in=collections.defaultdict(list)
                 lookup={e:i for i,e in enumerate(arcs)}
                 for i,(a,b) in enumerate(arcs):
                     if a<b and (b,a) in lookup:model.add(vs[i]+vs[lookup[b,a]]<=1)
                 # Every pole has exact integer weights, regardless of LCM size.
                 # Each row has coefficients in [-16,16]; no big-integer value
                 # ever enters the solver's machine-integer coefficient fields.
-                pole_desc=[];carry_count=0;direct_count=0;congruence_count=0;channel_poles=0;channel_rows=0;channel_records=[]
+                pole_desc=[];carry_count=0;direct_count=0;congruence_count=0;channel_poles=0;channel_rows=0;channel_records=[]; rejected_rows=0
                 for S,ix in sorted(poles.items()):
                     L=math.lcm(*(abs(arcs[i][1]-arcs[i][0]) for i in ix))
                     w=[L//(arcs[i][1]-arcs[i][0]) for i in ix]
@@ -479,17 +507,29 @@ with tempfile.TemporaryDirectory() as work:
                     for i,q in zip(ix,w):groups[abs(arcs[i][1]-arcs[i][0])].append((i,q))
                     rows=complete_rows(list(groups.values()))
                     if rows is not None:
+                        before_count=len(rows)
+                        rows=[row for row in rows if forest_ok([(contracted[arcs[i][0]],contracted[arcs[i][1]]) for i in row])]
+                        rejected_rows+=before_count-len(rows)
+                        assert () in rows
                         weight=dict(zip(ix,w))
                         assert all(sum(weight[i] for i in row)==0 and len({abs(arcs[i][1]-arcs[i][0]) for i in row})==len(row) for row in rows)
                         ys=[model.new_bool_var(f"row{S}_{j}") for j in range(len(rows))]
                         model.add_exactly_one(ys)
                         support=collections.defaultdict(list)
                         for row,y in zip(rows,ys):
-                            for i in row:support[i].append(y)
+                            for i in row:
+                                support[i].append(y)
+                                a,b=arcs[i]
+                                degree_out[a].append(y);degree_in[b].append(y)
                         for i in ix:model.add(vs[i]==sum(support[i]))
                         channel_poles+=1;channel_rows+=len(rows)
                         channel_records.append(dict(S=S,indices=ix,rows=rows))
-                    if channel_poles%10==0:renew_if_due()
+                        pole_desc.append(dict(S=S,indices=ix,lcm=str(L),weights=list(map(str,w)),exact_rows=True))
+                        renew_if_due()
+                        continue
+                    for i in ix:
+                        a,b=arcs[i];degree_out[a].append(vs[i]);degree_in[b].append(vs[i])
+                    renew_if_due()
                     k=n_digits(w);ds=[digits(q,k) for q in w]
                     assert all(sum(v*base_digit**j for j,v in enumerate(d))==q for q,d in zip(w,ds))
                     # Use direct exact integer equalities whenever aggregate
@@ -516,6 +556,9 @@ with tempfile.TemporaryDirectory() as work:
                         model.add(sum(vs[i]*r for i,r in zip(ix,rr) if r)==m*z)
                         cuts.append(m);congruence_count+=1
                     pole_desc.append(dict(S=S,indices=ix,lcm=str(L),weights=list(map(str,w)),digits=k,direct=direct,moduli=cuts))
+                for a in rt:model.add_exactly_one(degree_out[a])
+                for b in rh:model.add_exactly_one(degree_in[b])
+                info["cycle_rejected_rows"]=rejected_rows
                 channel_file=dest.with_suffix(".row-channels.json")
                 channel_file.write_text(json.dumps(channel_records,separators=(",",":"))+"\n")
                 info.update(channel_poles=channel_poles,channel_rows=channel_rows,channel_sha256=sha(channel_file.read_bytes()),fallback_poles=len(poles)-channel_poles)
@@ -610,11 +653,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_exact_row_channel_results"]="cap-search/successor-20261208t2334z/results.json"
+        state["latest_row_degree_cover_results"]="cap-search/successor-20261209t0612z/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="Review actual exact-row channel and unrestricted fallback receipts. For a physical cap, independently replay the 48 paths and Q orbit predicates, obtain the stock original checker and independent review. If no cap, use a different construction; no formal exclusion follows from UNKNOWN or diagnostic INFEASIBLE."
+        state["next"]="Review actual row degree exact-cover and unrestricted fallback receipts. For a physical cap, independently replay the 48 paths and Q orbit predicates, obtain the stock original checker and independent review. If no cap, use a different construction; no formal exclusion follows from UNKNOWN or diagnostic INFEASIBLE."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Exact neutral-row selector channels with unrestricted fallback\n\nPinned predecessor "+BASE+" contains three actual UNKNOWN modular-projection models. Reconciled each receipt, model, description, pruning and source hash. This model uses a complete meet-in-the-middle join of exact integer weights by pole wherever the bounded product and output sizes permit it. Each exact neutral row receives a selector, with exactly one selector per pole, and physical arc literals equal the sums of selectors containing those arcs. Oversized joins are discarded entirely and use the previous unrestricted exact integer/carry model, not a truncated row catalogue. Degree and physical circuit constraints are retained. Independent small controls compare the entire exact join against explicit orientation products and verify fallback. This is a new propagation model, not an exclusion certificate.\n\n"+json.dumps(dict(chosen=chosen,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Direct neutral-row degree exact cover with forest screening\n\nPinned predecessor "+BASE+" contains two actual UNKNOWN exact-row channel models. Reconciled each receipt and frozen model, pruning, channel and source hash. Complete neutral rows are screened against the contracted forest; a cycle in a row cannot extend to a physical forest. Each row selector appears directly in the tail and head exact-cover constraints. Arc literals remain as channels to the physical circuit for enumerated poles; redundant arithmetic rows are removed there. Oversized catalogues use all remaining literals and exact integer/carry constraints. Unlike restricted row-DLX, fallback preserves the full pruned arc universe. Small controls independently check the exact joins and contracted forest screening. Retired W09 and earlier support hosts are fenced by absence of their refs, exact terminal successful workflow receipts, and unchanged parent checkpoint; any new ref or live run blocks claim. No formal exclusion is asserted.\n\n"+json.dumps(dict(chosen=chosen,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -636,7 +679,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Channel exact neutral pole rows into unrestricted physical cap model")
+        git(research,"commit","-q","-m","Direct neutral-row degree exact cover with forest screening")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
