@@ -25,7 +25,19 @@ theorem observed_marked (points : List Nat) (old : Nat → Nat) (on : Nat → Bo
         simpa [addSeventh,markedPoints,choice,splitColumns,zero,lower,other] using congrArg (old p::·) step
 
 private theorem mask_overlap : ∀ a b : Fin 64, a.val &&& b.val ≠ 0 →
-    ∃ i : Fin 6, a.val.testBit i.val=true ∧ b.val.testBit i.val=true := by decide +kernel
+    ∃ i : Fin 6, a.val.testBit i.val=true ∧ b.val.testBit i.val=true := by
+  intro a b nonzero
+  obtain ⟨i,hit⟩:=Nat.exists_testBit_of_ne_zero nonzero
+  rw [Nat.testBit_and,Bool.and_eq_true] at hit
+  have small : i<6 := by
+    by_cases h : i<6
+    · exact h
+    · have grow : 2^6 ≤ (2:Nat)^i := Nat.pow_le_pow_right (by decide) (by omega)
+      have lt : a.val<2^i := Nat.lt_of_lt_of_le a.isLt grow
+      have low:=Nat.testBit_lt_two_pow lt
+      rw [low] at hit
+      cases hit.1
+  exact ⟨⟨i,small⟩,hit⟩
 
 private theorem share_first (inc : Nat → Nat → Bool) (p q : Nat)
     (over : signature inc p &&& signature inc q ≠ 0) :

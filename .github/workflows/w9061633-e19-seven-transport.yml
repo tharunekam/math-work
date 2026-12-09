@@ -1,0 +1,56 @@
+name: Verify the thirteen-point incidence transport and rank-seven geometric reduction
+on:
+  push:
+    branches: [research/math-fleet/w9061633]
+    paths:
+      - .github/workflows/w9061633-e19-seven-transport.yml
+      - research/math-fleet/workers/w9061633/research/rank-seven/verify-transport.py
+permissions:
+  contents: read
+jobs:
+  kernel:
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [geometry, transport]
+    runs-on: windows-2025
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061633/research/rank-seven
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: upstream-research
+          ref: 893607bb2c99118afedb41962e8c9598134e7632
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/research/E19Packed.lean
+            /research/math-fleet/workers/w9061618/research/E19FastPacked.lean
+            /research/math-fleet/workers/w9061618/research/E19Incidence.lean
+            /research/math-fleet/workers/w9061618/research/E19Canonical.lean
+      - name: Install the authenticated Lean 4.33.1 kernel
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 -o $zip 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Lean ZIP checksum mismatch' }
+          7z x $zip "-o$env:RUNNER_TEMP" -bd -bso0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin' | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+      - name: Check every theorem with the original native kernel
+        shell: pwsh
+        run: |
+          $env:W18 = Join-Path $env:GITHUB_WORKSPACE 'upstream-research/research/math-fleet/workers/w9061618/research'
+          $env:PYTHONUTF8 = '1'
+          python -X utf8 research/math-fleet/workers/w9061633/research/rank-seven/verify-transport.py ${{ matrix.stage }} compile
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rank-seven-${{ matrix.stage }}-${{ github.run_id }}
+          path: compile/receipts/
+          if-no-files-found: error
