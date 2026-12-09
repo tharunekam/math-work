@@ -118,6 +118,101 @@ function primeBelow64(n) {
   });
 }
 
+function gcdBigInt(left, right) {
+  while (right !== 0n) {
+    const remainder = left % right;
+    left = right;
+    right = remainder;
+  }
+  return left;
+}
+
+function brentFactor(value, budget) {
+  if (value % 2n === 0n) return 2n;
+  for (const constant of [1n, 3n, 5n, 7n, 11n]) {
+    let current = 2n;
+    let blockLength = 1;
+    let divisor = 1n;
+    let previous = 0n;
+    let saved = current;
+    function advance(point) {
+      budget.remaining--;
+      return (point * point + constant) % value;
+    }
+    while (divisor === 1n && budget.remaining > 0) {
+      previous = current;
+      for (let step = 0; step < blockLength && budget.remaining > 0; step++) {
+        current = advance(current);
+      }
+      let offset = 0;
+      while (offset < blockLength && divisor === 1n && budget.remaining > 0) {
+        saved = current;
+        let product = 1n;
+        const count = Math.min(64, blockLength - offset, budget.remaining);
+        for (let step = 0; step < count; step++) {
+          current = advance(current);
+          const difference = previous > current ? previous - current : current - previous;
+          product = product * difference % value;
+        }
+        divisor = gcdBigInt(product, value);
+        offset += count;
+      }
+      blockLength *= 2;
+    }
+    if (divisor === value) {
+      divisor = 1n;
+      while (divisor === 1n && budget.remaining > 0) {
+        saved = advance(saved);
+        const difference = previous > saved ? previous - saved : saved - previous;
+        divisor = gcdBigInt(difference, value);
+      }
+    }
+    if (divisor > 1n && divisor < value) return divisor;
+    if (budget.remaining <= 0) return null;
+  }
+  return null;
+}
+
+function factorComplete64(value, maximumSteps = 300000) {
+  if (value < 1n || !Number.isSafeInteger(maximumSteps) || maximumSteps < 0) {
+    throw new Error("invalid residual factorization parameters");
+  }
+  if (value >= 1n << 64n) {
+    return {complete: false, reason: "residual exceeds the deterministic primality domain"};
+  }
+  const budget = {remaining: maximumSteps};
+  const pending = [value];
+  const factors = [];
+  while (pending.length) {
+    const current = pending.pop();
+    if (current === 1n) continue;
+    if (primeBelow64(current)) {
+      factors.push(current);
+      continue;
+    }
+    const divisor = brentFactor(current, budget);
+    if (divisor === null) {
+      return {complete: false, reason: "residual factorization budget exhausted",
+        steps: maximumSteps - budget.remaining};
+    }
+    if (current % divisor !== 0n || divisor <= 1n || divisor >= current) {
+      throw new Error("invalid residual divisor");
+    }
+    pending.push(divisor, current / divisor);
+  }
+  factors.sort((left, right) => left < right ? -1 : left > right ? 1 : 0);
+  const powers = [];
+  for (const prime of factors) {
+    const previous = powers.at(-1);
+    if (previous && previous[0] === String(prime)) previous[1]++;
+    else powers.push([String(prime), 1]);
+  }
+  const product = powers.reduce((result, [prime, exponent]) =>
+    result * BigInt(prime) ** BigInt(exponent), 1n);
+  if (product !== value) throw new Error("incomplete residual product");
+  return {complete: true, factors: powers, steps: maximumSteps - budget.remaining};
+}
+
 function removePrime(value, prime, factors) {
   let exponent = 0;
   while (value % prime === 0n) {
@@ -128,7 +223,7 @@ function removePrime(value, prime, factors) {
   return value;
 }
 
-function factorPair(m, fixed, remainingPrimes, level, originalPrimeCount, lowerBoundAfter) {
+function factorPair(m, fixed, remainingPrimes, level, originalPrimeCount, lowerBoundAfter, unresolved) {
   let left = m, right = m + 1n;
   const leftFactors = [], rightFactors = [];
   for (const prime of fixed) {
@@ -146,16 +241,16 @@ function factorPair(m, fixed, remainingPrimes, level, originalPrimeCount, lowerB
     }
     if (left === 1n && right === 1n) break;
   }
-  const needed = level - leftFactors.length - rightFactors.length;
-  if (needed > Number(left > 1n) + Number(right > 1n)) return undefined;
-  if (left > 1n) {
-    if (!primeBelow64(left)) return undefined;
-    leftFactors.push([String(left), 1]);
+  const leftCompletion = factorComplete64(left);
+  const rightCompletion = factorComplete64(right);
+  if (!leftCompletion.complete || !rightCompletion.complete) {
+    unresolved.push({m: String(m), left: String(left), right: String(right),
+      known_factors: leftFactors.length + rightFactors.length,
+      left_status: leftCompletion, right_status: rightCompletion});
+    return undefined;
   }
-  if (right > 1n) {
-    if (!primeBelow64(right)) return undefined;
-    rightFactors.push([String(right), 1]);
-  }
+  leftFactors.push(...leftCompletion.factors);
+  rightFactors.push(...rightCompletion.factors);
   if (leftFactors.length + rightFactors.length < level) return undefined;
   const product = factors => factors.reduce((v, [p, e]) => v * BigInt(p) ** BigInt(e), 1n);
   if (product(leftFactors) !== m || product(rightFactors) !== m + 1n) {
@@ -181,6 +276,7 @@ function findHigher(level, initialCount, fixedCount, initialMaximum, start = 0, 
   }
   let upper = BigInt(initialMaximum), best;
   let candidates = 0, factored = 0, viable = 0, ranges = 0;
+  const unresolved = [];
 
   if (familyIndices !== undefined &&
       (new Set(familyIndices).size !== familyIndices.length ||
@@ -228,7 +324,7 @@ function findHigher(level, initialCount, fixedCount, initialMaximum, start = 0, 
             candidates++;
             if (omitted.some(p => m % p === 0n || (m + 1n) % p === 0n)) continue;
             factored++;
-            const result = factorPair(m, divisors, remaining, level, initialCount, lowerBoundAfter);
+            const result = factorPair(m, divisors, remaining, level, initialCount, lowerBoundAfter, unresolved);
             if (result) {
               viable++;
               upper = m;
@@ -241,7 +337,7 @@ function findHigher(level, initialCount, fixedCount, initialMaximum, start = 0, 
     ranges++;
   }
   return {level, initialCount, fixedCount, requiredPrimes, familyIndices, excludedPrimes, totalFamilies: families.total,
-    ranges, candidates, factored, viable, best};
+    ranges, candidates, factored, viable, best, unresolved};
 }
 
 const plans = [
