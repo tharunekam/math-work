@@ -1,0 +1,179 @@
+name: Sierpiński 10^19 independent replay and kernel proof
+on:
+  push:
+    branches: ['research/sierpinski-weighted-divisors-1e19']
+    paths:
+      - '.github/workflows/w9061631-1e19-lean.yml'
+      - 'research/math-fleet/workers/w9061631/research/finite-1e19/**'
+permissions:
+  contents: read
+jobs:
+  independent-arithmetic:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/research/finite-1e19/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 6b5c4e877143714912d1cee0a861d330ae266d66
+          path: parent
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean
+      - name: Verify the 100 ordered survivor digests and all 13,736,974 ordered witnesses independently in C++
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          dir=worker/research/math-fleet/workers/w9061631/research/finite-1e19
+          g++ --version | head -1 | tee evidence/compiler.txt
+          test "$(git -C parent hash-object 'reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean')" = 2150a04f5e8de94335121fa6b1e97b2f2e2515d3
+          g++ -O3 -std=c++20 "$dir/replay.cpp" -lcrypto -o replay
+          ./replay 'parent/reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean' "$dir/families-1e19.json" "$dir/ordered-index-digests.txt" | tee evidence/replay.txt
+          grep -F 'VERIFIED rows=77280 masks=25 families=2677 survivors=13736975 unit=1 ordered=13736974 upper=10000000000000000000' evidence/replay.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-independent-arithmetic-19-${{ github.run_id }}
+          path: evidence
+          retention-days: 30
+  check:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061631/research/finite-1e19/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 6b5c4e877143714912d1cee0a861d330ae266d66
+          path: parent
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Authenticate the exact registered reduction and new finite proof
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          test "$(git -C parent rev-parse HEAD)" = 6b5c4e877143714912d1cee0a861d330ae266d66
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C parent hash-object 'reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean')" = 2150a04f5e8de94335121fa6b1e97b2f2e2515d3
+          echo 'de2ebcce466c0d3067b20874935cb575e9f3cc555ce3058ccfc798cfdfc45813  worker/research/math-fleet/workers/w9061631/research/finite-1e19/RangeNineteen.lean' | shasum -a 256 -c -
+          test "$(wc -c < 'worker/research/math-fleet/workers/w9061631/research/finite-1e19/RangeNineteen.lean' | tr -d ' ')" = 136567
+          git -C worker rev-parse HEAD >evidence/worker-commit.txt
+          git -C parent rev-parse HEAD >evidence/upstream-commit.txt
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 38ecb6faa1833d59aa646942e25542ed8e5830dd
+          path: template
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/research/finite-1e18/RangeEighteen.lean
+      - name: Rebuild the complete source from its prior theorem and the exact dictionary
+        run: |
+          set -euo pipefail
+          dir=worker/research/math-fleet/workers/w9061631/research/finite-1e19
+          node "$dir/emit.mjs" generate template/research/math-fleet/workers/w9061631/research/finite-1e18/RangeEighteen.lean "$dir/OccupiedBitmap.lean" "$dir/families-1e19.json" "$dir/arithmetic-completion.json" regenerated.lean
+          cmp regenerated.lean "$dir/RangeNineteen.lean"
+      - name: Verify and install the pinned Linux Lean archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(uname -sm)" = "Linux x86_64"
+          df -h "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c - | tee evidence/release-digest.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$native/lean" --version | tee evidence/native-toolchain.txt
+          grep -F "$LEAN_REV" evidence/native-toolchain.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Prove the generic bisection soundness lemma from the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true "worker/research/math-fleet/workers/w9061631/research/finite-1e19/OccupiedBitmap.lean" | tee evidence/bisection-soundness.txt
+      - name: Populate pinned Mathlib using its official cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Stage the registered mathlib prerequisite
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p formal/OMAReductions
+          cp 'parent/reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean' 'formal/OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean'
+          cd formal
+          cat >>lakefile.toml <<'TOML'
+
+          [[lean_lib]]
+          name = "OMAReductions"
+          globs = ["OMAReductions.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+          TOML
+          lake build 'OMAReductions.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2' | tee ../evidence/prerequisite-build.txt
+      - name: Check the prime and composite theorem and ordered divisors
+        env:
+          LEAN_NUM_THREADS: 4
+        run: |
+          set -euo pipefail
+          node 'worker/research/math-fleet/workers/w9061631/research/finite-1e19/emit.mjs' split 'worker/research/math-fleet/workers/w9061631/research/finite-1e19/RangeNineteen.lean' formal/SierpinskiCompute19
+          cd formal
+          cat >>lakefile.toml <<'TOML'
+
+          [[lean_lib]]
+          name = "SierpinskiCompute19"
+          globs = ["SierpinskiCompute19.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, warningAsError = true }
+          TOML
+          printf '%s\n' 'lake build SierpinskiCompute19.Result' >../evidence/command.txt
+          rc=0
+          lake build SierpinskiCompute19.Result 2>&1 | tee ../evidence/lean-build.txt || rc=$?
+          echo "$rc" >../evidence/exit.txt
+          test "$rc" -eq 0
+          cat >Audit.lean <<'LEAN'
+          import SierpinskiCompute19.Result
+          #print axioms SierpinskiRangeNineteen
+          #print axioms SierpinskiBitmapRange19.ordered_window
+          LEAN
+          lake env lean -DwarningAsError=true Audit.lean | tee ../evidence/axioms.txt
+          python3 -I - <<'PY'
+          import pathlib, re
+          data = pathlib.Path("../evidence/axioms.txt").read_text()
+          for name in ["SierpinskiRangeNineteen", "SierpinskiBitmapRange19.ordered_window"]:
+              matches = re.findall("'" + re.escape(name) + r"' depends on axioms: \[(.*?)\]", data)
+              assert len(matches) == 1 and set(map(str.strip, matches[0].split(","))) <= {"propext","Quot.sound","Classical.choice"}, (name, data)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-range-19-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30

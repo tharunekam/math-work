@@ -1,0 +1,115 @@
+name: Sierpinski exact masked and unmasked family-avoidance periods
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths: [.github/workflows/w9061631-sharp-period.yml]
+permissions:
+  contents: read
+jobs:
+  sharp:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 155
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ff3b648da18321262984e2556fe41a74aa8dab38
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061631/research/family-prefilter/sharp-period/
+            /research/math-fleet/workers/w9061631/research/finite-1e19/families-1e19.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 6b5c4e877143714912d1cee0a861d330ae266d66
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+      - name: Verify fixed inputs and independently compute all 72 unmasked minima
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git -C worker rev-parse HEAD)" = ff3b648da18321262984e2556fe41a74aa8dab38
+          test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
+          bank="$PWD/worker/research/math-fleet/workers/w9061631/research/finite-1e19/families-1e19.json"
+          parent="$PWD/canonical/reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean"
+          evidence="$PWD/evidence"
+          cd worker/research/math-fleet/workers/w9061631/research/family-prefilter/sharp-period
+          echo 'b536e31495375f79ea15957ec968fa9dbf7bdb5275c5ec6591d399cbb7cf548f  SharpPeriod.lean' | sha256sum -c -
+          sha256sum SharpPeriod.lean "$bank" "$parent" > "$evidence/inputs.sha256"
+          node verify.mjs "$bank" "$parent" minimum.json SharpPeriod.lean | tee "$evidence/masked-arithmetic.json"
+          node verify-unmasked.mjs "$bank" unmasked-minimum.json minimum.json | tee "$evidence/free-period-primary.json"
+          node verify-unmasked-independent.mjs "$bank" unmasked-minimum.json | tee "$evidence/free-period-independent.json"
+      - name: Verify and install the pinned Linux Lean archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(uname -sm)" = "Linux x86_64"
+          df -h "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c - | tee evidence/release-digest.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$native/lean" --version | tee evidence/native-toolchain.txt
+          grep -F "$LEAN_REV" evidence/native-toolchain.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Populate the exact Mathlib dependency closure
+        shell: bash
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          lake exe cache get Mathlib/Tactic.lean Mathlib/Data/Nat/ModEq.lean Mathlib/Data/Nat/Prime/Basic.lean
+      - name: Elaborate the complete sharp-period theorem and inspect its axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp worker/research/math-fleet/workers/w9061631/research/family-prefilter/sharp-period/SharpPeriod.lean mathlib/SharpPeriod.lean
+          cd mathlib
+          python3 -I - <<'PY'
+          import hashlib, json, pathlib, subprocess, time
+          source = pathlib.Path("SharpPeriod.lean")
+          assert hashlib.sha256(source.read_bytes()).hexdigest() == "b536e31495375f79ea15957ec968fa9dbf7bdb5275c5ec6591d399cbb7cf548f"
+          names = ["SierpinskiBlindPeriod." + x for x in ["necessary", "sufficient", "minimal"]]
+          with source.open("a") as f:
+              for n in names:
+                  f.write("\n#print axioms " + n + "\n")
+          cmd = ["lake", "env", "lean", "-DwarningAsError=true", "SharpPeriod.lean"]
+          start = time.monotonic()
+          try:
+              out = subprocess.run(cmd, capture_output=True, timeout=6800)
+              code, stdout, stderr = out.returncode, out.stdout, out.stderr
+          except subprocess.TimeoutExpired as exc:
+              code, stdout, stderr = 124, exc.stdout or b"", exc.stderr or b""
+          dest = pathlib.Path("../evidence")
+          (dest / "sharp.stdout").write_bytes(stdout)
+          (dest / "sharp.stderr").write_bytes(stderr)
+          log = (stdout + stderr).decode(errors="replace")
+          receipt = {"sourceCommit": "ff3b648da18321262984e2556fe41a74aa8dab38", "command": cmd, "exit": code, "seconds": round(time.monotonic() - start, 3)}
+          print(json.dumps(receipt), flush=True)
+          print(log, flush=True)
+          (dest / "sharp.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          valid = not code and all(n in log for n in names) and not any(v in log for v in ["sorryAx", "Lean.trustCompiler", "Lean.ofReduceBool"])
+          raise SystemExit(0 if valid else 1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-sharp-period-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30

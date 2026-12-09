@@ -1,0 +1,144 @@
+name: Sierpiński exact screen census, first omitted prime and one full 10^19 partition
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths: [.github/workflows/w9061631-crt-boundary-sample.yml]
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c846112ca8ce07541561516e8d5284f1488bc553
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061631/research/family-prefilter/RangeNineteenPrefilter.lean
+            /research/math-fleet/workers/w9061631/research/family-prefilter/CoreFamilies19.lean
+            /research/math-fleet/workers/w9061631/research/family-prefilter/PeriodicCoordinates.lean
+            /research/math-fleet/workers/w9061631/research/type-i-obstruction/bank19-boundary/Boundary.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 6b5c4e877143714912d1cee0a861d330ae266d66
+          path: parent
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Authenticate all four research sources at their immutable worker commit
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          test "$(git -C worker rev-parse HEAD)" = c846112ca8ce07541561516e8d5284f1488bc553
+          echo '0985749624eb237b494c0af611470aa89ddafdb5941e7bd1871c41c1f7409dd4  worker/research/math-fleet/workers/w9061631/research/family-prefilter/RangeNineteenPrefilter.lean' | sha256sum -c -
+          echo '1e90d86c43519f148ac16a09860b5ce45287085f892348a978e142b05e741a8b  worker/research/math-fleet/workers/w9061631/research/family-prefilter/CoreFamilies19.lean' | sha256sum -c -
+          echo '6fb5975def74e0a0e3e5e169c8a59d20575a89cc08b332e19ca1338a7cbe0271  worker/research/math-fleet/workers/w9061631/research/family-prefilter/PeriodicCoordinates.lean' | sha256sum -c -
+          echo 'e1961070586270749697cf6b38721713fd6e027d7dc2b20794cec0a1abf05a50  worker/research/math-fleet/workers/w9061631/research/type-i-obstruction/bank19-boundary/Boundary.lean' | sha256sum -c -
+          test "$(git -C parent hash-object reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean)" = 2150a04f5e8de94335121fa6b1e97b2f2e2515d3
+          git -C worker rev-parse HEAD >evidence/worker-commit.txt
+      - name: Verify and install the pinned Linux Lean archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(uname -sm)" = "Linux x86_64"
+          df -h "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c - | tee evidence/release-digest.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$native/lean" --version | tee evidence/native-toolchain.txt
+          grep -F "$LEAN_REV" evidence/native-toolchain.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Populate pinned Mathlib using its official cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Stage the registered mathlib prerequisite
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p formal/OMAReductions
+          cp 'parent/reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean' 'formal/OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean'
+          cd formal
+          cat >>lakefile.toml <<'TOML'
+
+          [[lean_lib]]
+          name = "OMAReductions"
+          globs = ["OMAReductions.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+          TOML
+          lake build 'OMAReductions.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2' | tee ../evidence/prerequisite-build.txt
+      - name: Check the full-period census, primality certificate and first full numerical partition
+        run: |
+          set -euo pipefail
+          cp 'worker/research/math-fleet/workers/w9061631/research/family-prefilter/CoreFamilies19.lean' formal/CoreFamilies19.lean
+          cp 'worker/research/math-fleet/workers/w9061631/research/family-prefilter/PeriodicCoordinates.lean' formal/PeriodicCoordinates.lean
+          cp 'worker/research/math-fleet/workers/w9061631/research/type-i-obstruction/bank19-boundary/Boundary.lean' formal/Boundary19.lean
+          cat >>formal/lakefile.toml <<'TOML'
+
+          [[lean_lib]]
+          name = "CoreFamilies19"
+          leanOptions = { warningAsError = true }
+          TOML
+          python3 -I - <<'PY'
+          from pathlib import Path
+          source=Path('worker/research/math-fleet/workers/w9061631/research/family-prefilter/RangeNineteenPrefilter.lean').read_text()
+          mark='private def residuesPart1 : List ℕ :='
+          assert source.count(mark)==1
+          prefix=source[:source.index(mark)]
+          assert 'private theorem checkedPart0' in prefix
+          Path('formal/ScreenedSample.lean').write_text(prefix+'\n#print axioms checkedPart0\nend SierpinskiBitmapRange19\n')
+          PY
+          cd formal
+          python3 -I - <<'PY'
+          import json,pathlib,subprocess,time
+          out=pathlib.Path("../evidence")
+          for name,names in [("PeriodicCoordinates",["SierpinskiResidueCoordinates.full_period_survivors","SierpinskiResidueCoordinates.unique_coordinates"]),("Boundary19",["SierpinskiBoundary19.prime_missed_by_all_families","SierpinskiBoundary19.replacement","SierpinskiBoundary19.additional_parent_exclusions"])]:
+              with pathlib.Path(name+".lean").open("a") as f:
+                  for theorem in names: f.write("\n#print axioms "+theorem+"\n")
+          items=[("core",["lake","build","CoreFamilies19"],[]),("period",["lake","env","lean","-DwarningAsError=true","PeriodicCoordinates.lean"],["full_period_survivors","unique_coordinates"]),("prime",["lake","env","lean","-DwarningAsError=true","Boundary19.lean"],["prime_missed_by_all_families","replacement","additional_parent_exclusions"]),("sample",["lake","env","lean","-DwarningAsError=true","ScreenedSample.lean"],["checkedPart0"])]
+          failed=False
+          for label,command,names in items:
+              start=time.monotonic()
+              try:
+                  run=subprocess.run(command,capture_output=True,timeout=3600)
+                  code,stdout,stderr=run.returncode,run.stdout,run.stderr
+              except subprocess.TimeoutExpired as exc:
+                  code,stdout,stderr=124,exc.stdout or b"",exc.stderr or b""
+              (out/(label+".stdout")).write_bytes(stdout)
+              (out/(label+".stderr")).write_bytes(stderr)
+              text=(stdout+stderr).decode("utf-8",errors="replace")
+              rec={"name":label,"command":command,"exit":code,"seconds":round(time.monotonic()-start,3)}
+              print("NARROW_KERNEL",json.dumps(rec),flush=True)
+              print(text,flush=True)
+              (out/(label+".json")).write_text(json.dumps(rec,indent=2)+"\n")
+              failed|=bool(code) or any(n not in text for n in names) or any(s in text for s in ["sorryAx","Lean.trustCompiler","Lean.ofReduceBool"])
+          raise SystemExit(int(failed))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-crt-boundary-sample-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30
