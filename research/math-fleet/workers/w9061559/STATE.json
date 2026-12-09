@@ -19,7 +19,7 @@
     "erdos711/short-obstructions/",
     "erdos711/PeriodTail.lean"
   ],
-  "next_mathematical_goal": "Unrestricted exponent or modular growing-length expansion: exploit exact high cycle rank and two-coordinate relation certificates forced at subpower k by multiplicity polynomial method; prevent low-dimensional slope rigidity or derive contradiction from actual short relations. Monitor current sparse generator replay and semantic link; parent #220990 unmerged; dependent H1 only after canonical landing and current stock/priority gate.",
+  "next_mathematical_goal": "Return to unrestricted exponent and growing-length modular expansion, not near-saturation: exploit exact cycle rank and short relations, or a genuinely new density/phase bound. Exact odd near-saturation threshold now closed with finite certificates (not Lean). Monitor repaired mod75 generator and semantic link, signed-spacing native run, parent #220990; H1 only after exact canonical parent landing and fresh stock/priority gate.",
   "w116": {
     "registry_commit": "ecf048554f8e44e1424d43b730910cddf0481578",
     "status": "BLOCKED_BY_EARLIER_EXACT_PARENT_PR",
@@ -3380,6 +3380,98 @@
     "registry_blobs": {
       "operations": "5badca8656f9fbc33fca8e394d1ce21ab1cdba9b",
       "legacy": "4646d2c48bd2b5151452c9f455488d76f9c89022"
+    }
+  },
+  "quotient_fourier_cyclic_matching": {
+    "status": "WRITTEN_PROOF_EXACT_FINITE_PYTHON_AUDIT_NOT_LEAN",
+    "proof": "erdos711/kakeya/QuotientFourierCyclicMatching.md",
+    "proof_commit": "51e2c0e5246a3b00cd3e61565b5c6a08591efebb",
+    "proof_blob": "5c03546ca1567fbf1b02cd3bf4a995c2f2f02402",
+    "checker": "erdos711/kakeya/check_projection_fourier.py",
+    "checker_commit": "6fab8989bce0d6f494e4a75d2d6bf5ce20d34d20",
+    "checker_blob": "2b94b5e35a8eddeda10c03834b5ba8d800724327",
+    "receipt": "erdos711/kakeya/projection-fourier-receipt.json",
+    "receipt_commit": "58165deb723b08e538346021322f19b55ce4008e",
+    "receipt_blob": "733baed552e5ce988d4942d369e57c9cacae2166",
+    "theorem": "For every sufficiently large modulus M, K(M)<=M-c(M), with exact eventual odd threshold. For hole sets h, a proper quotient q gives at least a_q*h-C*M/h excluded directions by projection mass and Parseval. Odd result superseded by exact all-odd theorem below.",
+    "counts": {
+      "normalized_supports": 29981,
+      "quotient_checks": 41080,
+      "prime_power_corrections": 4381,
+      "pair_masks": 7139,
+      "arbitrary_quotient_supports": 8190,
+      "odd_moduli": 49999,
+      "failures": 0
+    },
+    "native_replay": "Two identical native Python outputs; committed source and receipt blob identities equal local hashes."
+  },
+  "all_odd_cyclic_matching": {
+    "status": "WRITTEN_PROOF_WITH_COMPLETE_FINITE_INTEGER_CERTIFICATE_NOT_LEAN",
+    "theorem": "For every odd integer M>=3, K(M)=(M+M/p)/2 where p is its least prime factor. Sharp for arbitrary independently chosen cyclic AP phases in distinct nonzero directions. This is near-saturation, not growing-length modular expansion.",
+    "proof": "erdos711/kakeya/AllOddCyclicMatching.md",
+    "proof_commit": "13da7e00136251a9a1156341f4935904bd1b016c",
+    "proof_blob": "de2f3c18c3703db2f7068a99878e66c74d80e6ca",
+    "checker": "erdos711/kakeya/check_all_odd_central.py",
+    "checker_commit": "f6ad60d992d3c24d53d2fd0b38fbb1ce22bc7fd4",
+    "checker_blob": "0f66a114862efc49ce84e5c945312f915900d6e6",
+    "checker_sha256": "87bcc3431f9f54c814e74acdc642e3aba9c24a9df577317101b225ff8c3c43bf",
+    "receipt": "erdos711/kakeya/all-odd-central-receipt.json",
+    "receipt_commit": "b706af735b894b5fd150e05fcff29d5187b4f001",
+    "receipt_blob": "05f89732413c27d23aea91a568835d3ef1635e21",
+    "receipt_sha256": "93f174e7ed9ca0825abfdfb8f76ef49aea23d7a7d82c01e2920462030a862e42",
+    "native_replay": "Two identical native Python outputs; immutable commit readbacks match local Git blob hashes. Checker imports pinned quotient-Fourier checker.",
+    "counts": {
+      "factor_cases": 28,
+      "finite_candidates": 403,
+      "projection_fourier_certificates": 402,
+      "sole_exception": 105,
+      "exception_nodes": 788,
+      "exception_pruned": 758,
+      "exception_normalized_supports": 17179869184,
+      "independent_pair_masks": 34,
+      "unresolved": 0,
+      "failures": 0
+    }
+  },
+  "latest_all_odd_publication": {
+    "date_utc": "2026-12-09",
+    "parent": {
+      "pr": 220990,
+      "state": "open",
+      "merged": false,
+      "head": "19cfc5db33a51cf5a30783866e7623a7506b7481",
+      "files": 1,
+      "reviews": 0,
+      "mergeable": false,
+      "comparison": "not rerun; normalized mergeability is not proof of source conflict"
+    },
+    "canonical": {
+      "parent": 404,
+      "H1": 404,
+      "prerequisite_blob": "431f808d58515a343c98908540f2550285f11727"
+    },
+    "other_prs": {
+      "177886": "open unmerged",
+      "193210": "open unmerged",
+      "206831": "open unmerged"
+    },
+    "jobs": {
+      "48029225853": "queued job 147349618042",
+      "48045662691": "completed failure; previous partial 29/40 roots, 11 failures; no new repaired verdict established",
+      "47803094931": "historical success; no fresh signed priority",
+      "47804704735": "historical native success"
+    },
+    "ownership": {
+      "operations_blob": "3e0ba944eac0849cf51a016355c77730f5499f79",
+      "legacy_blob": "4646d2c48bd2b5151452c9f455488d76f9c89022",
+      "result": "No active Erdős711 lease found; W116 blocked reconciliation preserved; no registry mutation"
+    },
+    "endpoint_readback": {
+      "primary_proof": "98bdb49eeaad08899e09254db4a767a10cfc3630",
+      "primary_checker": "26e8daaacf6f71c28e93717bfaffff1ef9a70c3e",
+      "independent_proof": "b302669f4be1d73dc018a264c76fd910ce123298",
+      "decreasing_window_proof": "7ae7b534cbd87adc8d2f027f9be7c69fa72824c4",
+      "replay": "Prior exact replays retained; not executed again this run."
     }
   }
 }
