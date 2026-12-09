@@ -1,6 +1,7 @@
 import Mathlib
 
 namespace Erdos552
+open scoped BigOperators
 
 /-- The elementary nonnegative-weight optimization inequality. -/
 theorem degree_weight_pointwise (j t f : ℝ) (hf : 0 ≤ f) :
