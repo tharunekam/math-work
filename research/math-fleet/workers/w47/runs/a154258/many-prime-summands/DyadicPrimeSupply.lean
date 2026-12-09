@@ -14,7 +14,7 @@ theorem dyadic_prime_supply (d : ℕ) :
     | zero => simp
     | succ n ih =>
       rw [pow_succ]
-      apply Nat.le_of_mul_le_mul_left (a := n + 1) (by omega)
+      refine Nat.le_of_mul_le_mul_left (c := n + 1) ?_ (by omega)
       rw [Nat.succ_mul_centralBinom_succ]
       calc
         (n + 1) * (2 ^ n * 2) ≤ (n + 1) * (n.centralBinom * 2) :=
@@ -24,7 +24,7 @@ theorem dyadic_prime_supply (d : ℕ) :
       n.centralBinom ≤ (2 * n) ^ ((range (2 * n + 1)).filter Nat.Prime).card := by
     let f := fun p : ℕ => p ^ n.centralBinom.factorization p
     have eq : (∏ p ∈ (range (2 * n + 1)).filter Nat.Prime, f p) = n.centralBinom := by
-      rw [← Nat.prod_pow_factorization_centralBinom n]
+      refine Eq.trans ?_ (Nat.prod_pow_factorization_centralBinom n)
       apply Finset.prod_filter_of_ne
       intro p _ hp
       by_contra h
