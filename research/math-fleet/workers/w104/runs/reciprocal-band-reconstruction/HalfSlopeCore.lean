@@ -12,7 +12,7 @@ theorem sum_identity (q S P C E z m u : ℤ)
   have he : q*(2*S*(u+m)-((2*q-1)*P-6*q*z)) = 0 := by
     rw [hC, hE] at hm
     rw [hE] at hu
-    linear_combination -(q+1)*hm + S*hu - 2*u*q*hS
+    linear_combination -(q+1)*hm + S*hu + (P-2*z)*hS
   rcases mul_eq_zero.mp he with h | h
   · exact False.elim (hq h)
   · exact sub_eq_zero.mp h
