@@ -5,7 +5,7 @@ theorem unit_mass (xs : List Nat) (f : Nat → Nat) (distinct : xs.Nodup)
     (unit : ∀ a∈xs,f a≤1)
     (unique : ∀ a∈xs,∀ b∈xs,0<f a → 0<f b → a=b) : mass xs f≤1 := by
   induction xs with
-  | nil => decide
+  | nil => simp [mass]
   | cons a xs ih =>
     have h := List.nodup_cons.mp distinct
     by_cases z : f a=0
