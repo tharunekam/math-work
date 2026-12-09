@@ -18,7 +18,10 @@ function ext(w,H,cb,previous=null){
    for(const {s:[a,b]} of groups[0][j]){const v=[D[a][b],D[a][j],J[a],D[b][j],J[b],c];if(new Set(v).size<=2||hasKite(v))continue outer;}
    for(const {s,old} of groups[1][j]){const v=[];let i=0;for(let a=0;a<4;a++){for(let b=a+1;b<4;b++)v.push(old[i++]);v.push(J[s[a]]);}
     const [k,key]=normalize(v);if(k<7&&!H.has(key))continue outer;}
-   for(const {s,old} of groups[2][j])if(new Set([...old,...s.map(i=>J[i])]).size<7)continue outer;
+   for(const {s,old} of groups[2][j]){
+    const v=[];let it=0;for(let a=0;a<5;a++){for(let b=a+1;b<5;b++)v.push(old[it++]);v.push(J[s[a]]);}
+    const [labels,key]=normalize(v);if(labels<7||(previous&&!previous.has(key)))continue outer;
+   }
    N[c]++;step(j+1,Math.max(m,c));N[c]--;
   }
  }step(0,Max);
