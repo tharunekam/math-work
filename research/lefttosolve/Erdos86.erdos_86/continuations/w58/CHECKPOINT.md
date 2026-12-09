@@ -1,3 +1,7 @@
+## 2026-12-09 recovery — component-resolved phase repair
+
+[Written proof](priced_component_deletion.md) splits deletion phases along active opposite-edge constraint components, derives the exact signed quadratic including singleton fields, and proves an independent-set conditional optimization bound. Exact connector replay: {"schema":1,"graphs":{"2":15,"3":2902,"4":8,"5":8},"row_masks":148608,"component_assignments":201615,"exact_polynomials":201615,"independent_set_bounds":36042,"strict_component_improvements":22,"strict_axis_greedy_improvements_over_axis_matching":8238,"strict_component_price_improvements":0,"max_components":8,"first_strict_example":{"n":4,"graph":"ac337bf4","axis":0,"T":229,"C":3,"axis_min":1,"component_min":0}}. Q4/Q5 sampled, no kernel proof or unrestricted bound. Pinned verification to follow.
+
 ## 2026-12-09 recovery — accepted scalar repair and expired lease recovery
 
 Generation sixteen recovered through 2026-12-09T21:06:14Z at 830fa2bf1d49f0fd4aff344506be5acf6bf60a49. [Pinned run 48328783203](https://github.com/tharunekam/math-work/actions/runs/48328783203) passed all five modules including TranscriptLikelihoodDebt; actual [receipt](receipts/48328783203-recovered-20261209.json) and [job log](receipts/48328783203-job.log) archived. All 63 embedded member byte lengths matched; SHA256 not independently recomputed and artifact ZIP not downloaded. No root verification.
