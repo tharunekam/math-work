@@ -99,6 +99,7 @@ jobs:
           grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$compiler_archive/compiler.txt"
       - name: Preserve the official x86 compiler archive for independent verification
         if: matrix.architecture == 'x86_64' && steps.compiler.outcome == 'success'
+        continue-on-error: true
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w50-catalogue-stock-lean-4.33.1-linux-x86_64-${{ github.run_id }}
@@ -150,6 +151,7 @@ jobs:
           EOF
       - name: Preserve the portable x86 Mathlib environment
         if: steps.portable.outcome == 'success'
+        continue-on-error: true
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w50-catalogue-project-linux-x86_64-${{ github.run_id }}
