@@ -24,7 +24,7 @@ theorem mass_eq (xs : List Nat) (small : ∀a∈xs,a<5) : massKey xs=countKey (c
     have lo:=small a (by simp)
     have which : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 := by omega
     rcases which with rfl|rfl|rfl|rfl|rfl <;>
-      simp [massKey,countKey,census,List.count_cons,show (0 : Fin 5).val=0 from rfl,show (1 : Fin 5).val=1 from rfl,show (2 : Fin 5).val=2 from rfl,show (3 : Fin 5).val=3 from rfl,show (4 : Fin 5).val=4 from rfl] at tail ⊢ <;> omega
+      simp [massKey,countKey,census,show (0 : Fin 5).val=0 from rfl,show (1 : Fin 5).val=1 from rfl,show (2 : Fin 5).val=2 from rfl,show (3 : Fin 5).val=3 from rfl,show (4 : Fin 5).val=4 from rfl] at tail ⊢ <;> omega
 
 theorem countKey_unique {f g : Counts} (smallF : ∀ i,f i<64) (smallG : ∀ i,g i<64)
     (same : countKey f=countKey g) : f=g := by
