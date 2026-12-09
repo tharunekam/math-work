@@ -1,0 +1,167 @@
+name: Check consolidated Beal specialization and common-open geometry on Linux
+on:
+  push:
+    branches: [research/math-fleet/w9061636]
+    paths: ['.github/workflows/w9061636-beal-cm-focused-linux.yml']
+permissions:
+  contents: read
+  actions: write
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+    steps:
+      - name: Preserve original source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          mkdir -p results
+      - name: Consolidate only the five covered queued worker checks
+        env:
+          CHECK_TOKEN: ${{ github.token }}
+        run: |
+          python3 -X utf8 -I - <<'PY'
+          import json, os, pathlib, urllib.request, urllib.error
+          expected = {"48244298813":"8a1564f783e3adea8a7d3ef8d6aa35e270ed79ba","48245802429":"fb0a56d8751cfadb17174ee40df5a90078b79c73","48246927679":"c15d299a0b51f2b81d8b6898673e20ab10480328","48248132448":"dba779f24b92c9196932de50e719cf4ad1a952fe","48249759217":"4c6a745af1f8bdf9ccd88f852d49b06af43056c1"}
+          base = "https://api.github.com/repos/tharunekam/math-work/actions/runs/"
+          headers = {"Authorization":"Bearer " + os.environ["CHECK_TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
+          receipt = []
+          for run, sha in expected.items():
+              try:
+                  request = urllib.request.Request(base + run, headers=headers)
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      data = json.load(response)
+                  owned = data["head_branch"] == "research/math-fleet/w9061636" and data["head_sha"] == sha
+                  entry = {"run":int(run),"head_sha":data["head_sha"],"status":data["status"],"owned":owned}
+                  if owned and data["status"] == "queued":
+                      request = urllib.request.Request(base + run + "/cancel",data=b"",headers=headers,method="POST")
+                      with urllib.request.urlopen(request, timeout=30) as response:
+                          entry["cancel_http"] = response.status
+                  receipt.append(entry)
+              except urllib.error.HTTPError as error:
+                  receipt.append({"run":int(run),"http_status":error.code})
+              except Exception as error:
+                  receipt.append({"run":int(run),"error_type":type(error).__name__})
+          pathlib.Path("results/consolidation.json").write_text(json.dumps(receipt,indent=2),encoding="utf-8")
+          print(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Read 49 immutable specialization and common-open modules
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c42beaf43f993f02647475bcff818c90d0e8013f
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061636/lean/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned native x86_64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Install the catalog Mathlib cache
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get Mathlib > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -X utf8 -I - <<'PY'
+          import json, pathlib, subprocess
+          pins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))
+          for entry in pins["packages"]:
+              directory = pathlib.Path(".lake/packages") / entry["name"]
+              head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
+              assert head == entry["rev"], (entry["name"], head, entry["rev"])
+          PY
+      - name: Compile independent modules and record every result
+        run: |
+          set -euo pipefail
+          python -X utf8 -I - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess, time
+          base = pathlib.Path.cwd()
+          results, formal = base / "results", base / "formal"
+          pins = {"FiveVerticalContent":"6da46c955c7f87ec391a01f801c6429ef512f189","FiveGenericPrimitiveFunction":"71654e39c3d26f08d5a0fb3322b2035049300cc4","FiveOddPoleFiltration":"3760fb09cc3c0886f277c3d5d9914067b96a5aac","FiveDoubleCoverBase":"51e61eea4f0da2c6881402a22190d8a276052efc","FivePoleBaseChange":"94724d1a5944d3348b58311a6c830c4c766448af","FiveSaturatedRelations":"93e6bfcdec5185468ac4eea271ae67385c9b6aad","FiveThickenedGenerators":"60ff85c5320f7c7ffcfc8239b6a10adfaf98d8c3","FivePoleRootStep":"cfb4f268c6b7a1cdb856eed34c2b2238e0aaef36","FivePoleTruncation":"18cdcd5514e34adc764eed43cf493aa239e2bced","FiveChartGenericLocalization":"b7c54f691c4a8e30de41b2b667ac93c73df6c52a","FiveOddDomain":"54be890523fa9f7060361073c0c3298ed937a80b","FiveGenericPowerDescent":"48b305f3ee88983665419bd01b0db31d17811698","FiveTorsionRootSequence":"e56762766593e844651b446576848aa64e8ecd1c","FiveBoundedThickenedRoots":"7597c0bc568c262d931239cd7315e94a54213a48","FiveBoundedSections":"2bcc1e56afe1a1ae8f09b118e0570941b12597f8","FiveSectionAlgebraization":"cd1674fac21616b631ff31280a2fe549c05ac95d","FiveOddRootAlgebraization":"e3db529abc06b9a845a23782f101af5b4383bb7c","FiveHorizontalNormDegree":"83b71e84c9f88257f774a8816e50d817781efe7c","FiveAffineChartUnits":"67a8f215b8efbb6ab104d75dbd837772a5b06751","FiveHorizontalTorsionRoot":"80cd4d9a58e19b6cc8bae467fe05290517a67d95","FiveGenericTorsionPrincipal":"1c90f81085f36656ab9e2b899d2deffe1228eb8c","FiveCompleteHorizontalSpecialization":"2213e7ff61e34f5b7a8c51c72e55d30ac7beb656","FiveCompleteDomainLocal":"11daefcb0ac2dad76fdf67513a86d7963bd9fc89","FiveCompleteFreeModule":"5ae70ba915bbaee2af392f10e259c6be819690cb","FiveCompleteFiniteOrder":"75f5f0d5b6f3dbd9a9ea46fce4ca4db69c4aadd2","FiveFiniteExtensionComplete":"2adbaf387598714370c834418b1d86d9807bb977","FiveIntegralSplitting":"3e4eb2957a303eb7012dc19adb4f592fa3280a78","FiveHorizontalSections":"2ef5a0ce79ae88d7d5cba3cf28e65c391c81032d","FiveSlopeOneBranchMove":"24f88144b69b92fa376400d31193f963e659e291","FiveMoveBranchPolynomial":"cec13941ba0c7b5777ca0f602c4187441ebb1852","FiveSplitRootEnumeration":"f059338b1758231c89f3a4751bfe7684d59a783d","FiveGenericOddPoints":"b1f2988ac4cfd95bac1658d5499174ca4a683a75","FiveGraphDivisorProduct":"1d4cd4a20e17053b5b84f7eaad4c7520b280e712","FiveMoveBranchPoints":"c1bbf2119d6f56c7ec1e35e650dbad6c7c3186e9","FiveFiniteBranchMove":"769ab5139fd483ce48cc1270a2929c03dc322829","FiveLocalizedOddTorsion":"c000b9a1298d9f98a953fa10c5c6c8252c12e9aa","FiveLocalizationKernelSquare":"1d01aff3b05c17b94615219bd478c40a5c2e089f","FiveGenericOddDedekind":"78f8eff12cf6d1ee235ecee257342438592d4fb0","FiveHorizontalConjugatePair":"86d99a93d6227db13b86889ed96fa43c6b45cd73","FiveOddCurveLocalization":"14299ef466014387e31d7c04e168034543f6c833","FiveCommonOpenUnits":"2af847b5243cdd8ca36e888f301d5e6dff730b7f","FiveCommonOpenCoordinates":"22ebe101504f832b80e66107fad1035c983dc4f2","FiveInertiaRealTrace":"590cf98df80f4bc448cc7ef9a99500542948e1d2","FiveOddCoordinateTransport":"e4cd46ce7b02e32e7dd5ece91caaa8f48281f76c","FiveMoveInfinityPolynomial":"62b38157ad6a1a9fd4146e9f9fc0cdc5a1990474","FiveMoveInfinityCoordinates":"a60e8c074dc2653eef923ef0d6573dca64f5ec47","FiveMoveInfinityHensel":"d9c4594b5d0f3621542bf8117baf4bc0030454a2","FiveMoveNonintegralPoint":"7e37ee9f7787709c307c8bd331ef5cac84b9a6be","FiveIntegralPointIdeals":"3768001d5c917631f56b84a468ebae33a597085c"}
+          receipts = []
+          for mod, blob in pins.items():
+              source = base / "proof" / os.environ["SOURCE_DIR"] / (mod + ".lean")
+              data = source.read_bytes()
+              assert hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == blob
+              assert not any(x in data.split() for x in (b"sorry", b"admit", b"axiom", b"unsafe"))
+              (formal / (mod + ".lean")).write_bytes(data)
+              (results / (mod + ".lean")).write_bytes(data)
+              output = pathlib.Path(".lake/build/lib/lean") / (mod + ".olean")
+              (formal / output).parent.mkdir(parents=True, exist_ok=True)
+              cmd = ["lake","env","lean","-j2","-M7500","-DwarningAsError=true","-o",str(output),mod+".lean"]
+              started = time.monotonic()
+              run = subprocess.run(cmd,cwd=formal,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              log = run.stdout.decode("utf-8",errors="replace")
+              (results / (mod+".log")).write_bytes(run.stdout)
+              print(mod, run.returncode, log, flush=True)
+              receipt = {"module":mod,"git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),
+                         "source_commit":subprocess.check_output(["git","-C",str(base/"proof"),"rev-parse","HEAD"],text=True).strip(),"command":cmd,"exit":run.returncode,
+                         "seconds":round(time.monotonic()-started,3),"stdout":log}
+              if run.returncode:
+                  errors = [line for line in log.splitlines() if re.search(r": error(?:\([^)]*\))?:", line)]
+                  lint_only = errors and all(any(key in line for key in ("This simp argument is unused", "Used `tac1", "Try `simp", "automatically included section variable")) for line in errors)
+                  if lint_only:
+                      diagnose = [arg for arg in cmd if arg != "-DwarningAsError=true"]
+                      trial = subprocess.run(diagnose,cwd=formal,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                      diag_log = trial.stdout.decode("utf-8",errors="replace")
+                      (results/(mod+".diagnostic.log")).write_bytes(trial.stdout)
+                      diag_axioms = re.findall(r"(?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms|required no axioms)",diag_log,re.DOTALL)
+                      expected = len(re.findall(rb"(?m)^#print axioms ",data))
+                      used = {entry.strip() for group in diag_axioms for entry in group.split(",") if entry.strip()}
+                      usable = trial.returncode == 0 and bool(expected) and len(diag_axioms) == expected and used <= {"propext","Classical.choice","Quot.sound"}
+                      receipt["diagnostic"] = {"command":diagnose,"exit":trial.returncode,"strict":False,"usable_for_dependency_diagnosis":usable,"axioms":sorted(used),"stdout":diag_log}
+                      if not usable:
+                          (formal/output).unlink(missing_ok=True)
+                      print("Strict-warning failure:",mod,"dependency diagnostic",trial.returncode,usable,flush=True)
+              receipts.append(receipt)
+              (results/"receipts.json").write_text(json.dumps(receipts,indent=2),encoding="utf-8")
+              if not run.returncode:
+                  audits = re.findall(r"(?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms|required no axioms)", log, re.DOTALL)
+                  expected = len(re.findall(rb"(?m)^#print axioms ", data))
+                  allowed = {"propext", "Classical.choice", "Quot.sound"}
+                  used = {a.strip() for group in audits for a in group.split(",") if a.strip()}
+                  receipt['axiom_audit'] = {'expected':expected,'reports':len(audits),'used':sorted(used),'ok':bool(expected and len(audits) == expected and used <= allowed)}
+                  (results/'receipts.json').write_text(json.dumps(receipts,indent=2),encoding='utf-8')
+
+          if not all(r['exit']==0 and r.get('axiom_audit',{}).get('ok') for r in receipts): raise SystemExit(1)
+          PY
+      - name: Preserve all original sources, compiler logs and axiom audits
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: beal-cm-focused-linux-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
