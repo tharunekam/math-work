@@ -57,3 +57,13 @@ The next step is to combine dynamically chosen sides with the conditional Schur 
 ## Verification scope
 
 audit.cjs checks exact F₂ row ranks, rank-pair inequalities, sharp examples, three exact integer-exponential pair gains, adaptive global gain, mean-rank compression, and terminal list collapse. It is finite testing, not a proof. The accompanying Lean file formalizes arithmetic helper inequalities only; pinned hosted checker requested; no local Lean available. Original hosted W163 run 47511497103 independently reconfirmed completed success in this session.
+
+## 6. Exact obstruction to transferring the gain to the FULL alternating partition function
+
+One cannot simply replace rectangular rank in (2) by the original alternating rank, even when the selected direction is entirely cross-supported. This obstruction persists at arbitrary even cross rank q.
+
+Over F₂ take J=diag(J₂,…,J₂), J₂=[[0,1],[1,0]], and E=diag(E₂,…,E₂), E₂=[[0,1],[1,1]], both q×q with q positive even. Both E and E+I are invertible and preserve J under congruence (check the two 2×2 blocks). On X⊕Y with dim X=dim Y=q define
+    A=[[J,E],[E^t,J]],  M=[[0,I],[I,0]],  B=A+M.
+Schur elimination gives rank A=rank B=q since J^{-1}=J and E^t J E=(E+I)^t J (E+I)=J. Both domain-side and codomain-side restrictions that kill the rectangular M delete one whole factor. The surviving form is J in either case, with rank q. Thus the FULL alternating partition function for the uniform family {A,B} does not increase at all under either restriction, at ANY temperature. In contrast the rectangular cross part of both A,B has rank q and becomes zero; its own partition function increases maximally.
+
+Consequently the cost improvement of (2) is genuine for the rectangular code and cannot be used as a full alternating-rank Gibbs increment without a separate residual-rank invariant. This example has no direct bearing on arbitrary tilted isotropic restrictions: a tilt depending on A can kill the residual too, e.g. rad A is M-isotropic here. A viable next step must balance cross energy against conditional Schur energy or exploit such tilted isotropic choices globally. The rectangular audit has independent exact block checks for this obstruction.
