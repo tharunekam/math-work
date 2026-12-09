@@ -1,0 +1,71 @@
+name: Archive exact registered proof verdicts
+on:
+  push:
+    branches: [verification/stock-verdict-archive-d20f94]
+    paths:
+      - .github/workflows/registered-verdict-archive-d20f94.yml
+      - verification/registered-verdict-archive-d20f94/**
+  workflow_run:
+    workflows:
+      - Stock check of three registered eleven proofs on the exact submission branch
+      - Check the repaired A239207 H1 proof on Windows
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      group:
+        description: Which immutable stock run to archive
+        required: true
+        type: choice
+        options: [r11, a239]
+
+permissions: {}
+jobs:
+  regression:
+    if: github.event_name == 'push' && github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: verification/registered-verdict-archive-d20f94
+      - run: python3 -I verification/registered-verdict-archive-d20f94/archive.py regression
+        env:
+          GH_TOKEN: ${{ github.token }}
+  archive:
+    if: |
+      github.repository == 'tharunekam/math-work' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' &&
+      ((github.event.workflow_run.id == 48189719542 && github.event.workflow_run.head_sha == '85c65642cb06c050dcc84d48e652b402f4d1bfd4') ||
+       (github.event.workflow_run.id == 48207240645 && github.event.workflow_run.head_sha == '7c948c232e30abd8592d5d5dfabbf6694cf05e3f'))))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GROUP: ${{ inputs.group || (github.event.workflow_run.id == 48189719542 && 'r11' || 'a239') }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          path: driver
+          persist-credentials: false
+          sparse-checkout: verification/registered-verdict-archive-d20f94
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.GROUP == 'r11' && 'swarm/problem-Erdos1052.erdos_1052' || 'swarm/problem-oeis-a239207' }}
+          path: ledger
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /SWARM_STATE.md
+            /verification/registered-receipts-d20f94/
+      - run: python3 -I driver/verification/registered-verdict-archive-d20f94/archive.py "$GROUP"
+        env:
+          GH_TOKEN: ${{ github.token }}
