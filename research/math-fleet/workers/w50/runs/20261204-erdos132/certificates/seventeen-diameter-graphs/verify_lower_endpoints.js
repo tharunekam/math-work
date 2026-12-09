@@ -5,7 +5,7 @@ function absoluteQuartets(constants){
  for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let c=0;c<4;c++)for(let d=0;d<4;d++){
    const p=[a,b,c,d];if(new Set(p).size===4)perms.push(edges.map(([i,j])=>eid(p[i],p[j])));
  }
- const shapes=new Map(),rows=new Map(),tests=constants.map(C=>perimeter(C));
+ const shapes=new Map(),rows=new Map(),tests=constants.map(C=>Array.isArray(C)?perimeter(C[0],C[1]):perimeter(C));
  const bits=constants.map(()=>new Uint8Array(65536)),count=constants.map(()=>0);let before=0;
  function area(rank){
    const n=Math.max(...rank),get=(a,b)=>rank[eid(a,b)];
