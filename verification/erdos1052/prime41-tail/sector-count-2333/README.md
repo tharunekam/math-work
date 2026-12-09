@@ -1,0 +1,5 @@
+# Counting the sectors that meet the ten known primes
+
+The complete ordinary-prime cover constructs unique suppliers. Each binary root is labelled by the disjoint seed list containing it, and ordinary children inherit that label from their supplier. The ten core vertices other than 3 and 5 have four representatives, 7, 163, 3361 and 8191. Thus at most four sector labels hit the core. For k distinct indices, at least 2k−4 sectors and at least k−4 no-five sectors avoid it, with natural subtraction. The construction also proves that each supplied nonempty seed list labels a nonempty forest. The arithmetic inputs are five-stripped disjoint nonempty lists of binary roots. Strict Lean and independent leanchecker both exited 0 for both modules. The 50,001 analytic valuation bound and the registered H2 upper bound remain open.
+
+Compiler commands, axiom outputs, source hashes, and kernel replay exits are in [the receipt](receipt.json). The lemmas import [the four known-prime groups](../../../../lemmas/Repeated41ForestGroups.lean) and [the unique supplier construction](../../../../lemmas/Repeated41UniqueSupplier.lean).
