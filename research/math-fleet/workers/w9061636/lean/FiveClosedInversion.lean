@@ -163,7 +163,8 @@ theorem inversion_coordinates :
   ⟨inversion_hom_x k, inversion_hom_y k, inversion_hom_constant k⟩
 
 theorem inversion_order : inversion k ^ 4 = 1 := by
-  ext z
+  apply RingEquiv.ext
+  intro z
   change inversionHom k (inversionHom k (inversionHom k (inversionHom k z))) = z
   exact inversion_hom_four k z
 

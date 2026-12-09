@@ -64,7 +64,8 @@ theorem standard_tame_curve_coordinates (i : k) (square : i ^ 2 = -1) :
 
 theorem standard_tame_curve_order (i : k) (square : i ^ 2 = -1) :
     standardTameCurve k i square ^ 4 = 1 := by
-  ext z
+  apply RingEquiv.ext
+  intro z
   exact tameReflect_four (0 : k) 0 i (by ring) square z
 
 def standardWild : ClosedFunctionField k ≃+* ClosedFunctionField k :=
@@ -155,7 +156,8 @@ theorem standard_wild_order : standardWild k ^ 5 = 1 := by
     · change standardWild k (standardWild k (standardWild k (standardWild k
         (standardWild k (closedY k))))) = closedY k
       simp only [(standard_wild_coordinates k).2.1]
-  ext z
+  apply RingEquiv.ext
+  intro z
   exact RingHom.congr_fun equality z
 
 theorem standard_tame_order (i : k) (square : i ^ 2 = -1) :

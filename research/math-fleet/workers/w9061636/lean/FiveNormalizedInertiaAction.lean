@@ -44,11 +44,13 @@ therefore persist on the normalized integral base. -/
 def continueAction : (R≃+*R)→*(S≃+*S) where
   toFun := continueAutomorphism S H
   map_one' := by
-    ext x
+    apply RingEquiv.ext
+    intro x
     apply Subtype.ext
     exact DFunLike.congr_fun (map_one (IsFractionRing.ringEquivOfRingEquivHom R F)) x.val
   map_mul' σ τ := by
-    ext x
+    apply RingEquiv.ext
+    intro x
     apply Subtype.ext
     exact DFunLike.congr_fun (map_mul (IsFractionRing.ringEquivOfRingEquivHom R F) σ τ) x.val
 
@@ -91,7 +93,8 @@ theorem registered_normalization_action (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21)
   let t := wildAutomorphism a
   let q := tameAutomorphism a i hi
   have W : t*q*t=q := by
-    ext x
+    apply RingEquiv.ext
+    intro x
     exact DFunLike.congr_fun (binary_reversal a i hi) x
   refine ⟨H,G t,G q,?_,?_,?_⟩
   · rw [←map_mul,←map_mul,W]

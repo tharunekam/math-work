@@ -48,11 +48,13 @@ def coefficientCurveAction (P : R[X]) :
       (IntegralTower.doubleCover P ≃+* IntegralTower.doubleCover P) where
   toFun := coefficientCurveEquiv P
   map_one' := by
-    ext z
+    apply RingEquiv.ext
+    intro z
     apply QuadraticAlgebra.ext <;> ext n <;>
       simp [coefficientCurveEquiv, IntegralTower.doubleCoverMap]
   map_mul' σ τ := by
-    ext z
+    apply RingEquiv.ext
+    intro z
     apply QuadraticAlgebra.ext <;> ext n <;>
       simp [coefficientCurveEquiv, IntegralTower.doubleCoverMap]
 

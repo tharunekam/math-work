@@ -82,7 +82,8 @@ theorem closed_inversion_coe (z : closedOpen k) :
     ((closedInversion k z : closedOpen k) : ClosedFunctionField k) = inversion k z := rfl
 
 theorem closed_inversion_order : closedInversion k ^ 4 = 1 := by
-  ext z
+  apply RingEquiv.ext
+  intro z
   apply Subtype.ext
   change inversionHom k (inversionHom k (inversionHom k (inversionHom k z))) = z
   exact inversion_hom_four k z
