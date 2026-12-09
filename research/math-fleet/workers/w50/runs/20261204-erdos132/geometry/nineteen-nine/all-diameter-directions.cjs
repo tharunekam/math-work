@@ -1,14 +1,15 @@
 'use strict';
 /* Every pair of different oriented diameter segments either crosses or shares an endpoint.
    Its determinant sign is therefore determined by cyclic order of the strictly convex pins. */
-function allDiameterDirections(n,edges,K=9){
+function allDiameterDirections(n,edges,K=9,allAnchors=false){
  const idx=Array.from({length:n},()=>Array(n).fill(-1));let e=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)idx[i][j]=idx[j][i]=e++;
  const ori=(a,b,c)=>a===c||b===c?0:((c-a+n)%n>(b-a+n)%n?1:-1);
  const cross=(u,v)=>ori(u[0],u[1],v[1])||-ori(u[0],u[1],v[0]);
  const dotTerms=(a,b,c,d)=>[[idx[b][c],1],[idx[a][d],1],[idx[b][d],-1],[idx[a][c],-1]];
  const seen=new Set(),rows=[];
- for(let i=0;i<edges.length;i++){
-  const u=edges[i],D=edges.filter((_,j)=>j!==i).map(v=>cross(u,v)>0?v:[v[1],v[0]]);
+ const anchors=allAnchors?Array.from({length:n},(_,i)=>Array.from({length:n-i-1},(_,k)=>[i,i+k+1])).flat():edges;
+ for(const u of anchors){
+  const D=edges.filter(v=>!(u[0]===v[0]&&u[1]===v[1])&&ori(...u,v[0])*ori(...u,v[1])<=0&&ori(...v,u[0])*ori(...v,u[1])<=0).map(v=>cross(u,v)>0?v:[v[1],v[0]]);
   for(let a=0;a<D.length;a++)for(let b=a+1;b<D.length;b++){
    const s=cross(D[a],D[b]);if(!s)throw Error('parallel diameter axes');
    const terms=new Map();for(const [t,j]of dotTerms(...u,...D[a]))if(t>=0)terms.set(t,(terms.get(t)||0)+s*j);
