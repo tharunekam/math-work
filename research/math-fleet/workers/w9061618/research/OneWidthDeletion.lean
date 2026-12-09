@@ -137,7 +137,12 @@ theorem deletion_jump {V : ℕ → ℕ} (g : Geometry V) {k : ℕ} (hk : 256 ≤
   have w : (width (k+1):ℝ) ≤ (width k:ℝ)+1 := by exact_mod_cast LogCritical.width_step k
   have change := mul_le_mul_of_nonneg_left step (show 0≤rate by linarith [rate_bounds.1])
   have cost := mul_nonneg (show 0≤rate-2/5 by linarith [rate_bounds.1]) (Nat.cast_nonneg k : (0:ℝ)≤_)
-  nlinarith only [change,cost,kr,w]
+  have distributed : rate*(V k:ℝ)+rate*(k:ℝ) ≤ rate*(V (k+1):ℝ) := by
+    simpa only [mul_add] using change
+  have gain : (101:ℝ) ≤ rate*(k:ℝ) := by nlinarith only [cost,kr]
+  have costWidth : 5*(width (k+1):ℝ) ≤ 5*(width k:ℝ)+5 := by linarith only [w]
+  norm_num only [Nat.cast_ofNat]
+  linarith only [distributed,gain,costWidth]
 
 theorem deletion_step {V : ℕ → ℕ} {k : ℕ} (hk : 256 ≤ k)
     (rise : V k+k ≤ V (k+1)) : deletions V k ≤ deletions V (k+1) := by

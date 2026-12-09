@@ -58,8 +58,11 @@ theorem deletion_jump {V : ℕ → ℕ} (g : OneWidth.Geometry V) {k : ℕ} (hk 
   have coeff := mul_nonneg (show (0 : ℝ) ≤ rate-2/5 by linarith [rate_bounds.1])
     (Nat.cast_nonneg k : (0 : ℝ) ≤ _)
   have t : (256 : ℝ) ≤ k := by exact_mod_cast hk
-  push_cast
-  nlinarith only [growth,coeff,t]
+  have distributed : rate*(V k:ℝ)+rate*(k:ℝ) ≤ rate*(V (k+1):ℝ) := by
+    simpa only [mul_add] using growth
+  have gain : (96:ℝ) ≤ rate*(k:ℝ) := by nlinarith only [coeff,t]
+  norm_num only [Nat.cast_ofNat]
+  linarith only [distributed,gain]
 
 theorem owner_separation {V : ℕ → ℕ} (g : OneWidth.Geometry V) {k s : ℕ} (hk : 257 ≤ k) (hs : 256 ≤ s)
     (step : V k ≤ V (k-1) + 2*k + 2) (overlap : V s ≤ labels V k + labels V s) :
