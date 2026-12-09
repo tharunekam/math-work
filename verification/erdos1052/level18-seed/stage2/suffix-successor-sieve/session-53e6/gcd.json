@@ -1,0 +1,65 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "baseline": "6f370d26b00f989a93b99041e1993844b5bad7db",
+  "scope": "Twenty-four exact numerical gcds plus their conditional seed-divisor exclusion.",
+  "arithmetic_definition": "ResidualTable.excludes unfolded at source, with its 65 unrelated historical gcds omitted",
+  "inputs": {
+    "ResidualCofactor.lean": "7c1ac31fbc63e0c0587ad65e930b4cd60c63ac6f5009e664c30b95cdebb0ac23",
+    "ResidualTable.lean": "2e57bab682a4c1ab3a80a2258476ca938779910557f11acf844ab9584d6f750f",
+    "SeedSieveGcd53E6.lean": "39547a9fb68a3bf9301ea01b61ec1cb28c115def8855006aed9f946c029032a7"
+  },
+  "steps": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "ResidualCofactor.olean",
+        "ResidualCofactor.lean"
+      ],
+      "exit": 0,
+      "seconds": 77.866,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "1f211f65614c3412df3eaa5295d8713ee1952e07bd30112df19fda4a0679234d"
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "SeedSieveGcd53E6.olean",
+        "SeedSieveGcd53E6.lean"
+      ],
+      "exit": 0,
+      "seconds": 147.633,
+      "stdout": "'SeedSieveGcd53E6.gcd_certificates' does not depend on any axioms\n'SeedSieveGcd53E6.no_survivor' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "olean_sha256": "dbb15d247826fdf478977947c4c594db3c1dc65d092ea68c54ddf62598290cd6"
+    },
+    {
+      "command": [
+        "leanchecker",
+        "ResidualCofactor"
+      ],
+      "exit": 0,
+      "seconds": 9.68,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SeedSieveGcd53E6"
+      ],
+      "exit": 0,
+      "seconds": 89.519,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}
