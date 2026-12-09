@@ -1,5 +1,12 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## E19 stock replay after exact prerequisite acceptance
+
+The seven registered prerequisite modules compiled successfully in run 48309685143. The signed reducer again received an accepted verdict. The child reached the kernel and exposed three dependent-if rewrite errors. Commit 17c41d53c65e59f0654d0604be0d3eb9f4a25a65 preserves the complete native log, both raw verdicts, original diagnostics, compiled checkpoint manifest and minimal child repair. Clean fork source 3eceed9aca63f28543f2f4ca8886a977c1f4a6e3 preserves the signed reducer and exact child target.
+
+Replay 48321427661 uses workflow 57d872be31002c21ef4637eadc2c1f303b5298d1. It verifies the accepted checkpoint artifact, all 4,578 file identities, the exact compiler and seven prerequisite sources before restoring compiled dependencies and rerunning the unchanged stock checker. The child remains pending native acceptance. Original signed receipts 69517 and 69731–69734 remain queued in the 14:02 official read. The unsigned child is absent from that read.
+
+
 ## Original W843 four-leaf stock recovery completed
 
 The unchanged H1 source was accepted by the stock checker in run48253602805, job148129763103, after its exact canonical prerequisite completed8991 build jobs. The original H2–H4 accepted verdicts are retained alongside the earlier H1 timeout and the fresh H1 acceptance. The full log, all five raw verdicts, complete source/compiler/checker metadata and official read records are durable at 3349af9fccc987fa2009c82bf8fb15000895d754.
