@@ -1,0 +1,169 @@
+name: Check the bounded 201-declaration presentation of the original Wilson proof
+'on':
+  push:
+    branches: ['research/math-fleet/w9061635']
+    paths: ['.github/workflows/w9061635-stock-bounded-windows.yml']
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: windows-2025
+    timeout-minutes: 140
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+    steps:
+      - name: Preserve original source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          mkdir -p results
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Read the immutable one-file submission
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 02677ecfb31d64522a56920cd898312fef179431
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /statements/oeis-a059958.lean
+            /reductions/oeis-a059958.R1.lean
+            /reductions/oeis-a059958.R1.H2.R1.lean
+            /proofs/oeis-a059958.R1.H2.R1.H2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the previously verified native Windows compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          $compilerDirectory = Split-Path $compiler
+          $compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          $version = (& $compiler --version | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+          if (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }
+          $version | Set-Content results/lean-version.txt -Encoding utf8
+          $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
+          Remove-Item lean.zip
+      - name: Install the catalog Mathlib cache
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -X utf8 -I - <<'PY'
+          import json, pathlib, subprocess
+          pins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))
+          for entry in pins["packages"]:
+              directory = pathlib.Path(".lake/packages") / entry["name"]
+              head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
+              assert head == entry["rev"], (entry["name"], head, entry["rev"])
+          PY
+      - name: Verify the single-file fork against its current upstream parent
+        run: |
+          set -euo pipefail
+          git -C canonical rev-parse HEAD | tee results/submission.sha
+          git -C canonical rev-parse HEAD^ | tee results/upstream.sha
+          test "$(cat results/submission.sha)" = 02677ecfb31d64522a56920cd898312fef179431
+          test "$(cat results/upstream.sha)" = 5bdf08930aa8edd41c8f0b201b6ee31ad433ba5e
+          git -C canonical diff-tree --no-commit-id --name-status -r HEAD > results/diff.txt
+          test "$(cut -f1 results/diff.txt)" = A
+          test "$(cut -f2 results/diff.txt)" = "$LEAF"
+          git -C canonical ls-tree -r HEAD -- "$LEAF" tools/check.sh tools/lint.py statements/oeis-a059958.lean reductions/oeis-a059958.R1.lean reductions/oeis-a059958.R1.H2.R1.lean > results/inputs.git-tree
+          test "$(git -C canonical hash-object "$LEAF")" = 2979767c099d6e4470f2df4701656ddee2373181
+          test "$(git -C canonical hash-object tools/check.sh)" = 811104a5e4640936c6756b6af84cebb84c13f9bc
+          test "$(git -C canonical hash-object tools/lint.py)" = 1de1860775096b64aa201a05483e73a5b8309d61
+          test "$(git -C canonical hash-object statements/oeis-a059958.lean)" = fe4e716a04fa26f262fb30eaf81328526fa26b8f
+          test "$(git -C canonical hash-object reductions/oeis-a059958.R1.lean)" = 8efcf8bcbf8b14ce590069f834e99af796798c4d
+          test "$(git -C canonical hash-object reductions/oeis-a059958.R1.H2.R1.lean)" = b8d508954554bbba9d39d0d481867810149f8d3b
+          cp "canonical/$LEAF" results/original.lean
+          sha256sum results/original.lean | tee results/source.sha256
+          test "$(cut -d' ' -f1 results/source.sha256)" = e54dc40e01772e1edfdbfa436e1c752852a2f81d8b980706009fcc0801a9a27d
+      - name: Read the exact 201-declaration candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 0712ebf8965c42fe53be43f144a077f4212fc15a
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/memory-bounded/proofs/oeis-a059958.R1.H2.R1.H2.lean
+            /research/math-fleet/workers/w9061635/verification/memory-bounded/layout.json
+      - name: Stage only the bounded presentation of the same theorem on the pristine checker
+        run: |
+          set -euo pipefail
+          test "$(git -C worker rev-parse HEAD)" = 0712ebf8965c42fe53be43f144a077f4212fc15a
+          test "$(git -C worker hash-object 'research/math-fleet/workers/w9061635/verification/memory-bounded/proofs/oeis-a059958.R1.H2.R1.H2.lean')" = 6ceb16fa71e4c29c3fe02b2e46958b33a87da20c
+          cp 'worker/research/math-fleet/workers/w9061635/verification/memory-bounded/proofs/oeis-a059958.R1.H2.R1.H2.lean' "canonical/$LEAF"
+          git -C canonical diff --name-only > results/candidate-change.txt
+          test "$(cat results/candidate-change.txt)" = "$LEAF"
+          test "$(git -C canonical hash-object "$LEAF")" = 6ceb16fa71e4c29c3fe02b2e46958b33a87da20c
+          cp "canonical/$LEAF" results/bounded.lean
+          sha256sum results/bounded.lean | tee results/bounded.sha256
+          cp 'worker/research/math-fleet/workers/w9061635/verification/memory-bounded/layout.json' results/bounded-layout.json
+      - name: Run the bounded one-file proof through the unchanged stock checker
+        run: |
+          set -euo pipefail
+          export LEAN_NUM_THREADS=1
+          echo "LEAN_NUM_THREADS=$LEAN_NUM_THREADS" > results/thread-setting.txt
+          export PATH="/usr/bin:$PATH"
+          python3() { command python3 -X utf8 "$@"; }
+          pwd() { builtin pwd -W "$@"; }
+          export -f python3 pwd
+          export OMA_FC="$(pwd)/formal"
+          cd canonical
+          set +e
+          bash tools/check.sh "$LEAF" ../results/verdict.json > ../results/check.log 2>&1
+          rc=$?
+          set -e
+          echo "$rc" > ../results/check.exit
+          cat ../results/check.log
+          test -f ../results/verdict.json
+          cat ../results/verdict.json
+          test "$rc" -eq 0
+          python3 -I - <<'PYTHON'
+          import json, os, pathlib
+          v = json.loads(pathlib.Path("../results/verdict.json").read_bytes())
+          assert v["file"] == os.environ["LEAF"] and v["ok"] and v["verdict"] == "accepted", v
+          assert v["target"] == "OMA.R_oeis_a059958_R1_H2_R1.H2", v
+          assert v["errors"] == [] and v["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", v
+          PYTHON
+      - name: Preserve the exact proof, inputs and raw checker output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: A059958-bounded-201-windows-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
