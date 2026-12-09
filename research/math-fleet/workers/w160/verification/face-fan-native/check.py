@@ -58,9 +58,52 @@ def generate(inputs):
     return manifest
 
 
+def repair_exact_sources(inputs, manifest):
+    # Original input bytes and all 41 generator outputs have already been authenticated.
+    # Preserve the originals; compile only the two explicitly patched sources.
+    patched = result / "patched"
+    patched.mkdir(exist_ok=True)
+    changes = []
+    def replace_once(name, src, old, new):
+        before = src.read_bytes()
+        assert before.count(old) == 1, name
+        after = before.replace(old, new, 1)
+        dest = patched / src.name
+        dest.write_bytes(after)
+        changes.append({"module": name, "originalSHA256": hash256(before),
+                        "patchedSHA256": hash256(after), "originalBytes": len(before),
+                        "patchedBytes": len(after)})
+        return dest
+    inputs["RouterFinal"] = replace_once(
+        "RouterFinal", inputs["RouterFinal"],
+        "    exact ⟨j, by simpa only [hj, normalized, point]⟩".encode(),
+        "    exact ⟨j, by rw [hj] <;> rfl⟩".encode())
+    inputs["ArchivedMesh"] = replace_once(
+        "ArchivedMesh", generated / "ArchivedMesh.lean",
+        "def chart (i : U) : X → ℝ := point (vertices i)".encode(),
+        "noncomputable def chart (i : U) : X → ℝ := point (vertices i)".encode())
+    # Recheck the concrete mass and inequality prerequisites over exact integers.
+    poly = json.loads(inputs["poly"].read_bytes())
+    tri = json.loads(inputs["tri"].read_bytes())
+    vs, hs, cells = poly["vertices"], poly["constraints"], tri["simplices"]
+    assert (len(vs), len(hs), len(cells)) == (78, 24, 1006)
+    assert all(len(v) == 10 and sum(v) == 60 for v in vs)
+    assert all(len(h) == 10 for h in hs)
+    assert all(sum(a*b for a,b in zip(v,h)) >= 0 for v in vs for h in hs)
+    assert all(len(c) == len(set(c)) == 10 and all(0 <= j < len(vs) for j in c) for c in cells)
+    audit = {"originalRun": 48108900129, "originalJob": 147628153695,
+             "changes": changes, "vertexMassChecks": len(vs),
+             "integerInequalities": len(vs)*len(hs),
+             "archivedCellMemberships": sum(map(len,cells)),
+             "originalGeneratorManifestSHA256": hash256((generated / "modules.json").read_bytes())}
+    (result / "source-repair.json").write_text(json.dumps(audit, indent=2) + "\n")
+    show("Exact two-source repair", json.dumps(audit, sort_keys=True))
+
+
 def main():
     inputs = checked_inputs()
     manifest = generate(inputs)
+    repair_exact_sources(inputs, manifest)
     show("Bound all", len(inputs), "original files and", manifest["moduleCount"], "emitted modules",
          manifest["leanBytes"], "bytes")
     if "--prepare-only" in sys.argv:
@@ -104,7 +147,7 @@ def main():
         show(name, "PASS" if passed else "FAIL", log[:12000])
         return passed, log
 
-    ordered = [k for k,n in inputs.items() if n.suffix == ".lean"] + [m["module"] for m in manifest["modules"]]
+    ordered = [k for k,n in inputs.items() if n.suffix == ".lean" and k != "ArchivedMesh"] + [m["module"] for m in manifest["modules"]]
     for name in ordered:
         src = inputs.get(name, generated / (name + ".lean"))
         (formal / (name + ".lean")).write_bytes(src.read_bytes())

@@ -3,7 +3,7 @@
   "on": {
     "push": {
       "branches": [
-        "verification/w160-meshnodes-composition-repair-20261208"
+        "verification/w160-router-normalization-20261209"
       ],
       "paths": [
         "research/math-fleet/workers/w160/verification/face-fan-native/request.json"
@@ -118,7 +118,7 @@
         {
           "name": "Preserve all original Lean compiler and audit output",
           "if": "always()",
-          "run": "python3 - <<'PY'\nimport hashlib\nfrom pathlib import Path\nroot = Path(\"result\")\nroot.mkdir(exist_ok=True)\nfor path in sorted(root.rglob(\"*\")):\n    if not path.is_file():\n        continue\n    if path.suffix == \".log\" or path.name in {\"router-checks.json\", \"symmetry-checks.json\", \"modules.json\", \"verification.json\"}:\n        data = path.read_bytes()\n        print(\"BEGIN NATIVE FILE\",path.relative_to(root),len(data),hashlib.sha256(data).hexdigest(),flush=True)\n        print(data.decode(\"utf-8\",errors=\"replace\"),end=\"\",flush=True)\n        print(\"\\nEND NATIVE FILE\",path.relative_to(root),flush=True)\nmanifest = []\nfor path in sorted(root.rglob(\"*\")):\n    if path.is_file() and path.name != \"SHA256SUMS\":\n        manifest.append(hashlib.sha256(path.read_bytes()).hexdigest()+\"  \"+str(path.relative_to(root)))\n(root / \"SHA256SUMS\").write_text(\"\\n\".join(manifest)+\"\\n\")\nPY"
+          "run": "python3 - <<'PY'\nimport hashlib\nfrom pathlib import Path\nroot = Path(\"result\")\nroot.mkdir(exist_ok=True)\nfor path in sorted(root.rglob(\"*\")):\n    if not path.is_file():\n        continue\n    if path.suffix == \".log\" or path.name in {\"router-checks.json\", \"symmetry-checks.json\", \"modules.json\", \"verification.json\", \"source-repair.json\"}:\n        data = path.read_bytes()\n        print(\"BEGIN NATIVE FILE\",path.relative_to(root),len(data),hashlib.sha256(data).hexdigest(),flush=True)\n        print(data.decode(\"utf-8\",errors=\"replace\"),end=\"\",flush=True)\n        print(\"\\nEND NATIVE FILE\",path.relative_to(root),flush=True)\nmanifest = []\nfor path in sorted(root.rglob(\"*\")):\n    if path.is_file() and path.name != \"SHA256SUMS\":\n        manifest.append(hashlib.sha256(path.read_bytes()).hexdigest()+\"  \"+str(path.relative_to(root)))\n(root / \"SHA256SUMS\").write_text(\"\\n\".join(manifest)+\"\\n\")\nPY"
         },
         {
           "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
