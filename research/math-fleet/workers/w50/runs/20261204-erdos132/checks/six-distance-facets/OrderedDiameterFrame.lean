@@ -8,9 +8,9 @@ open Erdos132.CircleChordProgressions renaming sq → chordNormSq, sq_pos → ch
 
 /-- Cyclic order on any finite ordered enumeration, starting at an arbitrary site. -/
 def cyclic {n : Nat} (i j k : Fin n) : Prop :=
-  (i<j ∧ j<k) ∨ (j<k ∧ k<i) ∨ (k<i ∧ i<j)
+  (i < j ∧ j < k) ∨ (j < k ∧ k < i) ∨ (k < i ∧ i < j)
 
-def slope (z : ℂ) : ℝ := z.im/z.re
+noncomputable def slope (z : ℂ) : ℝ := z.im / z.re
 
 def originOrder {α : Type*} (p : α → ℂ) (o a b : α) : Prop :=
   b≠o ∧ (a=o ∨ slope (p a)≤slope (p b))
