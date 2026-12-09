@@ -1,4 +1,4 @@
-name: Check consolidated Beal specialization and common-open geometry on Linux
+name: Check the complete current Beal arithmetic and geometric source closure
 on:
   push:
     branches: [research/math-fleet/w9061636]
@@ -9,7 +9,7 @@ permissions:
 jobs:
   stock:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 240
     defaults:
       run:
         shell: bash
@@ -22,13 +22,13 @@ jobs:
           git config --global core.autocrlf false
           git config --global core.longpaths true
           mkdir -p results
-      - name: Consolidate only the five covered queued worker checks
+      - name: Consolidate the 18 audited source-covered queued worker checks
         env:
           CHECK_TOKEN: ${{ github.token }}
         run: |
           python3 -X utf8 -I - <<'PY'
           import json, os, pathlib, urllib.request, urllib.error
-          expected = {"48244298813":"8a1564f783e3adea8a7d3ef8d6aa35e270ed79ba","48245802429":"fb0a56d8751cfadb17174ee40df5a90078b79c73","48246927679":"c15d299a0b51f2b81d8b6898673e20ab10480328","48248132448":"dba779f24b92c9196932de50e719cf4ad1a952fe","48249759217":"4c6a745af1f8bdf9ccd88f852d49b06af43056c1"}
+          expected = {"48250379862":"95f0c05b105135afc9449552c67adb1eabb0a98a","48249759217":"4c6a745af1f8bdf9ccd88f852d49b06af43056c1","48248132448":"dba779f24b92c9196932de50e719cf4ad1a952fe","48246927679":"c15d299a0b51f2b81d8b6898673e20ab10480328","48245802429":"fb0a56d8751cfadb17174ee40df5a90078b79c73","48244298813":"8a1564f783e3adea8a7d3ef8d6aa35e270ed79ba","48242495995":"5763b1407fa65f3269e45b1b73d0c2e19a863a73","48240828262":"54adc16a169ae805bb7f969f10c1c75b6f012904","48238959361":"dd3f5814ffda134c1ae138a4abe1180db283837b","48237133751":"d22215966edaa80c16384d97b95211ffd2881723","48232270319":"900dc0a98a3ee76bb086d4654c03d53d74370856","48229249854":"26ee754d2962ea00aaddd7b51f3351b2bf7c99e3","48225016334":"ad34f9b4eda122e55effe666533479b8b3fb5e3a","48222901664":"cb588f6fedf28ad6ec6d4486b6373d65e0f52fa3","48220878841":"a15b4497c4e0289349557fc6bda335da026014b3","48216333427":"1d85754459a7bbe60d56e648b55e502cda7eae60","48214500397":"aabfbda5c3fb6b60d42033dbb2cc35de2d871493","48212500745":"6356e955db4d7eba12f21f6e05bcc4ee00a52d48"}
           base = "https://api.github.com/repos/tharunekam/math-work/actions/runs/"
           headers = {"Authorization":"Bearer " + os.environ["CHECK_TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
           receipt = []
@@ -54,10 +54,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Read 49 immutable specialization and common-open modules
+      - name: Read all 207 immutable current Lean modules
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: c42beaf43f993f02647475bcff818c90d0e8013f
+          ref: d045bffdfbb3cc8a745f94e44f3ac587a550fcd7
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -102,60 +102,164 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
-      - name: Compile independent modules and record every result
+      - name: Stage the complete closure and compile in dependency order
         run: |
           set -euo pipefail
           python -X utf8 -I - <<'PY'
           import hashlib, json, os, pathlib, re, subprocess, time
+          
           base = pathlib.Path.cwd()
           results, formal = base / "results", base / "formal"
-          pins = {"FiveVerticalContent":"6da46c955c7f87ec391a01f801c6429ef512f189","FiveGenericPrimitiveFunction":"71654e39c3d26f08d5a0fb3322b2035049300cc4","FiveOddPoleFiltration":"3760fb09cc3c0886f277c3d5d9914067b96a5aac","FiveDoubleCoverBase":"51e61eea4f0da2c6881402a22190d8a276052efc","FivePoleBaseChange":"94724d1a5944d3348b58311a6c830c4c766448af","FiveSaturatedRelations":"93e6bfcdec5185468ac4eea271ae67385c9b6aad","FiveThickenedGenerators":"60ff85c5320f7c7ffcfc8239b6a10adfaf98d8c3","FivePoleRootStep":"cfb4f268c6b7a1cdb856eed34c2b2238e0aaef36","FivePoleTruncation":"18cdcd5514e34adc764eed43cf493aa239e2bced","FiveChartGenericLocalization":"b7c54f691c4a8e30de41b2b667ac93c73df6c52a","FiveOddDomain":"54be890523fa9f7060361073c0c3298ed937a80b","FiveGenericPowerDescent":"48b305f3ee88983665419bd01b0db31d17811698","FiveTorsionRootSequence":"e56762766593e844651b446576848aa64e8ecd1c","FiveBoundedThickenedRoots":"7597c0bc568c262d931239cd7315e94a54213a48","FiveBoundedSections":"2bcc1e56afe1a1ae8f09b118e0570941b12597f8","FiveSectionAlgebraization":"cd1674fac21616b631ff31280a2fe549c05ac95d","FiveOddRootAlgebraization":"e3db529abc06b9a845a23782f101af5b4383bb7c","FiveHorizontalNormDegree":"83b71e84c9f88257f774a8816e50d817781efe7c","FiveAffineChartUnits":"67a8f215b8efbb6ab104d75dbd837772a5b06751","FiveHorizontalTorsionRoot":"80cd4d9a58e19b6cc8bae467fe05290517a67d95","FiveGenericTorsionPrincipal":"1c90f81085f36656ab9e2b899d2deffe1228eb8c","FiveCompleteHorizontalSpecialization":"2213e7ff61e34f5b7a8c51c72e55d30ac7beb656","FiveCompleteDomainLocal":"11daefcb0ac2dad76fdf67513a86d7963bd9fc89","FiveCompleteFreeModule":"5ae70ba915bbaee2af392f10e259c6be819690cb","FiveCompleteFiniteOrder":"75f5f0d5b6f3dbd9a9ea46fce4ca4db69c4aadd2","FiveFiniteExtensionComplete":"2adbaf387598714370c834418b1d86d9807bb977","FiveIntegralSplitting":"3e4eb2957a303eb7012dc19adb4f592fa3280a78","FiveHorizontalSections":"2ef5a0ce79ae88d7d5cba3cf28e65c391c81032d","FiveSlopeOneBranchMove":"24f88144b69b92fa376400d31193f963e659e291","FiveMoveBranchPolynomial":"cec13941ba0c7b5777ca0f602c4187441ebb1852","FiveSplitRootEnumeration":"f059338b1758231c89f3a4751bfe7684d59a783d","FiveGenericOddPoints":"b1f2988ac4cfd95bac1658d5499174ca4a683a75","FiveGraphDivisorProduct":"1d4cd4a20e17053b5b84f7eaad4c7520b280e712","FiveMoveBranchPoints":"c1bbf2119d6f56c7ec1e35e650dbad6c7c3186e9","FiveFiniteBranchMove":"769ab5139fd483ce48cc1270a2929c03dc322829","FiveLocalizedOddTorsion":"c000b9a1298d9f98a953fa10c5c6c8252c12e9aa","FiveLocalizationKernelSquare":"1d01aff3b05c17b94615219bd478c40a5c2e089f","FiveGenericOddDedekind":"78f8eff12cf6d1ee235ecee257342438592d4fb0","FiveHorizontalConjugatePair":"86d99a93d6227db13b86889ed96fa43c6b45cd73","FiveOddCurveLocalization":"14299ef466014387e31d7c04e168034543f6c833","FiveCommonOpenUnits":"2af847b5243cdd8ca36e888f301d5e6dff730b7f","FiveCommonOpenCoordinates":"22ebe101504f832b80e66107fad1035c983dc4f2","FiveInertiaRealTrace":"590cf98df80f4bc448cc7ef9a99500542948e1d2","FiveOddCoordinateTransport":"e4cd46ce7b02e32e7dd5ece91caaa8f48281f76c","FiveMoveInfinityPolynomial":"62b38157ad6a1a9fd4146e9f9fc0cdc5a1990474","FiveMoveInfinityCoordinates":"a60e8c074dc2653eef923ef0d6573dca64f5ec47","FiveMoveInfinityHensel":"d9c4594b5d0f3621542bf8117baf4bc0030454a2","FiveMoveNonintegralPoint":"7e37ee9f7787709c307c8bd331ef5cac84b9a6be","FiveIntegralPointIdeals":"3768001d5c917631f56b84a468ebae33a597085c"}
-          receipts = []
-          for mod, blob in pins.items():
-              source = base / "proof" / os.environ["SOURCE_DIR"] / (mod + ".lean")
+          pins = {"ArtinConductorSum":"aa257a33486692962cacef1e1c96cdf8d127b8b8","BadFiveKummer":"94cba377eb6656ec44cfccbff7b8141ba44b0e89","BadPrimeValuations":"5c3605e889dbeeb5bedd7f5b51c55ac1333af5e9","CMInertiaSubspace":"d9d2eef6ec5eb3e2c99985733e74880aa4881f3e","CMLocalTrace":"b098f9e304b40d4b3bd5043fd53fc916ca134270","EulerLifting":"eaabf12f0b3dcbbb62a9ca06af385348a24eec7b","FiveActualInertiaLift":"677092ba497af8d089052118e41324c6896fe03d","FiveActualReciprocalEquation":"1e221ed52ff63f30722ed4b52584e134d14b2f6e","FiveAffineChartUnits":"67a8f215b8efbb6ab104d75dbd837772a5b06751","FiveAffineDivisorDegree":"ade0728a40d804e3500b60c68a1dbee3327a5e45","FiveBinaryField":"b4f1cfa24f521c44477cc3bfae5b17821dd6c214","FiveBinaryFreyChart":"7da970dde9c5810911332de17ad17e6d7576b573","FiveBinaryGalois":"814eefb35af04c5ecb1403488938a7b04e027bf8","FiveBoundedSections":"2bcc1e56afe1a1ae8f09b118e0570941b12597f8","FiveBoundedThickenedRoots":"7597c0bc568c262d931239cd7315e94a54213a48","FiveCharacteristicFiveBranches":"7e52d2752cbef832c316427757f5844a83780a85","FiveChartGenericLocalization":"b7c54f691c4a8e30de41b2b667ac93c73df6c52a","FiveChartReduction":"9802149820fe6c70fb3a650c900d0fe3bb7c9195","FiveClosedActionRestrictions":"a8a28ee7b1075f3eb4e9f10b764ddcc952704770","FiveClosedConjugation":"ad869ecd5a62e25374e7d43a5722cea95490f957","FiveClosedFibreAlgebra":"1323a67e6dce46489ef7ee71b5ba9e1fde95c43c","FiveClosedIntegralFibre":"525e41223c024ffbe8c51fd5180de01d7bd6a5ae","FiveClosedInversion":"3002cfe4845ac47d0051567c7455b4404c89789d","FiveClosedInversionOpen":"4f2789d4f2aac4f6cb4d70b431423fcd6f73f4dc","FiveClosedPoints":"ababd5d8b0e14e9cb8f945448d99d93b2964eb98","FiveClosedStandardActions":"1814e4b1c41d426f34ba259e3a5249c4648d015e","FiveCoefficientFractionAction":"92b4a2d337d0521c9f2c3d16be06958054eb9543","FiveCommonOpenAction":"6c0717838a818942ad69b6f6b4c2bda2f373bab4","FiveCommonOpenCoordinates":"22ebe101504f832b80e66107fad1035c983dc4f2","FiveCommonOpenLocalization":"421f720553bfb68520d4b224f223bc798f3685f6","FiveCommonOpenReduction":"9605ab6cade7c5a9c60d299a9fa59eb8b0dd062d","FiveCommonOpenUnits":"2af847b5243cdd8ca36e888f301d5e6dff730b7f","FiveCompleteDomainLocal":"11daefcb0ac2dad76fdf67513a86d7963bd9fc89","FiveCompleteFiniteOrder":"75f5f0d5b6f3dbd9a9ea46fce4ca4db69c4aadd2","FiveCompleteFreeModule":"5ae70ba915bbaee2af392f10e259c6be819690cb","FiveCompleteHorizontalSpecialization":"2213e7ff61e34f5b7a8c51c72e55d30ac7beb656","FiveCompleteInertiaLift":"03093cedbcca1873b4c4d4afe2f349623df0e968","FiveCompleteRegisteredBase":"9406755fa8a410c20f7dba8f011cec6870d0730d","FiveCoordinateActions":"a678041243787fdbe4749d227f181b789c2a5436","FiveCoordinateRing":"9cd54ad73ced387ab7b75d6f2f29ffdf778891b6","FiveCurveCoefficientAction":"65f922b38e9071bf599ab2bfea55305d7a4d9601","FiveCurveFunctionEquation":"d021d41fa8aa41771205c020ba9f3a3637c9ab0c","FiveCurveNormalDescent":"4cfa00ca83f0a5cd3e03e450c01e51cf0cfb7500","FiveCyclicClasses":"5b7c1fcfd936ab516e7b55a93f5f450eaf74529c","FiveDoubleCoverBase":"51e61eea4f0da2c6881402a22190d8a276052efc","FiveDoubleCoverEmbedding":"b7ee153986a3e3a5e70f5ec8ac0b972a96816fae","FiveDoubleCoverHomExt":"e6aae200eac99df844c298bfeba482c1528bf31b","FiveFiniteBranchMove":"769ab5139fd483ce48cc1270a2929c03dc322829","FiveFiniteDivisorDegree":"10c2e21fdb080b1a63f876b23a425438571e15df","FiveFiniteExtensionComplete":"2adbaf387598714370c834418b1d86d9807bb977","FiveFiniteFractionField":"2870d0683c9ccbd0dc8bc952299ed58b86e4b6af","FiveFiniteGaloisSupport":"a66eda846acedb7a1804d163139224f24748459c","FiveFiniteHorizontalJets":"5ef542b156e144717b425a22203b7116afe98829","FiveFreyGaloisMatch":"52b53a08fbd9d12f8fb1c99853b0ccbd4d04a97f","FiveFreyInertiaTransport":"67ef7535d575c0b40371290e42e70bd6c27d7d8a","FiveFreyIntegralCharts":"b5cea71899e7aa653332f1a7ef8cb8f2efb17aba","FiveFreySpecialFibre":"a730766fcca7caf26f18691bfd37c1702f26380d","FiveGaloisCompleteSupport":"4cb1b242cb9f80b613e92e849199badd320d17b4","FiveGaloisResidueCorrection":"96fd9927bbf5219d1f0806755544a5ea5970500d","FiveGenericOddDedekind":"78f8eff12cf6d1ee235ecee257342438592d4fb0","FiveGenericOddPoints":"b1f2988ac4cfd95bac1658d5499174ca4a683a75","FiveGenericPowerDescent":"48b305f3ee88983665419bd01b0db31d17811698","FiveGenericPrimitiveFunction":"71654e39c3d26f08d5a0fb3322b2035049300cc4","FiveGenericSmoothCharts":"abf66e859d0efcfc74b55896291601e625664674","FiveGenericTorsionImage":"3b06d999a77bc14de401e7f2b4642f444005c0e1","FiveGenericTorsionPrincipal":"1c90f81085f36656ab9e2b899d2deffe1228eb8c","FiveGeometricDedekind":"c2400d0dd409bf1b06d3a9edecfd66dbd7b99ebb","FiveGlobalOrbitNorm":"b682f5749d8c720de9b4a1b5f6ea6dde608c8d36","FiveGraphDivisorProduct":"1d4cd4a20e17053b5b84f7eaad4c7520b280e712","FiveHorizontalConjugatePair":"86d99a93d6227db13b86889ed96fa43c6b45cd73","FiveHorizontalDenominators":"89baa88c62275ee53239e3a3e1f27276a8f344da","FiveHorizontalFractional":"8df1a57a4ff64a5942ea9324ab72f12584d4da21","FiveHorizontalNormDegree":"83b71e84c9f88257f774a8816e50d817781efe7c","FiveHorizontalSections":"2ef5a0ce79ae88d7d5cba3cf28e65c391c81032d","FiveHorizontalTorsionRoot":"80cd4d9a58e19b6cc8bae467fe05290517a67d95","FiveInertiaRealTrace":"590cf98df80f4bc448cc7ef9a99500542948e1d2","FiveInfinityChart":"fa67f2d14039ec89f3d9a21206250743b9b81fff","FiveInfinityValuation":"8de101b9d503878cd608dc397a15139ea50237f7","FiveIntegralBaseChange":"8abfbecd8ee1db0fc8b6241d2940a930a3f2c0fa","FiveIntegralInertia":"ac39463e00034016d4f54fbf642c61bd53bf9528","FiveIntegralPointIdeals":"3768001d5c917631f56b84a468ebae33a597085c","FiveIntegralSmoothCharts":"ed61d7d2b8ea9f1b0396971878fb28dce6feebab","FiveIntegralSplitting":"3e4eb2957a303eb7012dc19adb4f592fa3280a78","FiveIntegralTowerBase":"0875e61899ef2057f4d5250b9a2858cc3073f3b8","FiveIntegralUniformizer":"eabe8e00fca24182e4955cd9f8a2932da2cff5ed","FiveLineTrivialization":"34b56851cf72a7957f91e892cf408e2133dfbb01","FiveLocalResidueCorrection":"2f9c0d8e5cb58fda0904753fcd10f776800ddbff","FiveLocalizationKernelSquare":"7ec89e10ca5edc3590f6840340c07848afa04ee5","FiveLocalizedOddTorsion":"c000b9a1298d9f98a953fa10c5c6c8252c12e9aa","FiveMoveBranchPoints":"c1bbf2119d6f56c7ec1e35e650dbad6c7c3186e9","FiveMoveBranchPolynomial":"cec13941ba0c7b5777ca0f602c4187441ebb1852","FiveMoveInfinityCoordinates":"a60e8c074dc2653eef923ef0d6573dca64f5ec47","FiveMoveInfinityHensel":"d9c4594b5d0f3621542bf8117baf4bc0030454a2","FiveMoveInfinityPolynomial":"62b38157ad6a1a9fd4146e9f9fc0cdc5a1990474","FiveMoveNonintegralPoint":"7e37ee9f7787709c307c8bd331ef5cac84b9a6be","FiveNormalRetraction":"f5ac101ce0b8026f699261781ead0585b6ff003f","FiveNormalizationResidue":"20ff9b046466c763053e2f1622acfcb3599ef3d8","FiveNormalizedInertiaAction":"e13f308187f273984639ea01ed5264ce615bee90","FiveNormalizedOrder":"16f19699fca2fbb5ac60af3a728abed05135114e","FiveNormalizedSupportInertia":"a9d3f51ee14181f208dd6a030ed5bf4576ac4340","FiveOddChart":"1687c0d2f76d95f36fb010e84e98d82894508dff","FiveOddChartBaseChange":"eabfb41d78ff5531cfb0633e16bdd621bd496990","FiveOddCoordinateTransport":"e4cd46ce7b02e32e7dd5ece91caaa8f48281f76c","FiveOddCurveLocalization":"14299ef466014387e31d7c04e168034543f6c833","FiveOddDomain":"54be890523fa9f7060361073c0c3298ed937a80b","FiveOddPoleFiltration":"3760fb09cc3c0886f277c3d5d9914067b96a5aac","FiveOddRootAlgebraization":"e3db529abc06b9a845a23782f101af5b4383bb7c","FiveOddRootCorrection":"1d37b5328703e7e93a80199ebee7a508ab858c95","FiveOpenHorizontalSpecialization":"fddb2e14cef2e32b195071040b2447f3a3c507c6","FiveOrbitClasses":"559e8a86845dd16cf1884574da88ad20c167a4ca","FivePicardNorm":"e7ddf9ef21632be1ff42ec3c6603059d1a7a5fba","FivePointIdeal":"eda4fb33854df5c45207e5e5da6544a2904b6e97","FivePointedFunctionAction":"ea99001a507ce74f7fcb987ab282c7c775f11876","FivePoleBaseChange":"94724d1a5944d3348b58311a6c830c4c766448af","FivePoleRootStep":"cfb4f268c6b7a1cdb856eed34c2b2238e0aaef36","FivePoleTruncation":"18cdcd5514e34adc764eed43cf493aa239e2bced","FivePrincipalRoots":"42be7e59c72f30270a197f43e745c5dd2a758cb2","FivePrincipalTransitions":"d75b25819ec7a1dbba1575dbc50ed32bc211495a","FiveProjectiveDivisorDegree":"e2628c743054fe9002686fbf520f8b7c8926d1f6","FiveProjectiveInertia":"6acbfb175b17c110467a1195c4bb061735b4f706","FiveProjectivePicZero":"06142684da4bad286b0082d6d4e5d3e7ad8ec034","FiveRationalPrincipalDivisor":"051599f5bf130fbe6ab113b1e89fc824a2c18e32","FiveRealCoefficientField":"92b2162e29c78f034befb070fd6e6b1dfb6ac2d1","FiveRegisteredCoefficientData":"c5aac9a525cb7329a7c9e5a1d2ca26fa1d41cdad","FiveRegisteredCompleteMaximal":"07904607ffad6e92a6c42fb6295f41f29b438ab8","FiveRegisteredFractionField":"d2f5f1d12a095dba96b7f5ccfb584606ec2a2736","FiveRegisteredFunctionAction":"e8e38eb7f71d928cc59e8008411d4165e175dec8","FiveRegisteredGoodCharts":"46c0843f6e7c43c409ff562da85d9d5ea7dbf7d7","FiveRegisteredInertia":"2e1efbf17c4d3102b3e4c5b3bf330f78997e77ad","FiveRegisteredIntegralRoots":"428b1cdaec3a84b8ec349a0cc4cc0d87cf4a6116","FiveRegisteredNormalizedOrder":"2795acecc6b92c58b9da971211ab646be6700850","FiveRegisteredOddChart":"ec078ce995a6c3c94beda87be6f93a2d103af231","FiveRegisteredOrderUnits":"ecbbbc3e2e1c9c3f70804050ca6d8344056e08c9","FiveRegisteredOriginalCurve":"f6c3f6b759d1c5f5de3ef93fe77b26d241a5f660","FiveRegisteredPointedUnits":"1b13306231a6c723e67cdc1e2e1b245f3c93d0cd","FiveRegisteredSextic":"a4716e0cbc44aa2affeec92c2da522f115d80622","FiveRegisteredSupportAction":"01294076bdcdd1deacf7f340bdf56e6fd236c5b3","FiveRegisteredUniformizer":"ce857522106fbd2789f309ed749a4d104fa728a5","FiveResidueCorrection":"d5fc544573be6d49decd5b25d17b37879673c9f6","FiveSaturatedRelations":"93e6bfcdec5185468ac4eea271ae67385c9b6aad","FiveSectionAlgebraization":"cd1674fac21616b631ff31280a2fe549c05ac95d","FiveSimpleBranchDomain":"66b7ed17bb3d9595bb2da4d5bb604d5fe84ff667","FiveSlopeOneBranchMove":"24f88144b69b92fa376400d31193f963e659e291","FiveSpecializeRelations":"405cb6d55de7d67d835553b20bee7286c677e153","FiveSplitCurveLocalization":"ace4021f9f41eb10ea25ad9aee247220988bc7c4","FiveSplitRootEnumeration":"f059338b1758231c89f3a4751bfe7684d59a783d","FiveThickenedGenerators":"60ff85c5320f7c7ffcfc8239b6a10adfaf98d8c3","FiveTorsionIrreducibility":"da1f194dc28718f25217c97c58cc4171958c2de4","FiveTorsionRootSequence":"e56762766593e844651b446576848aa64e8ecd1c","FiveTranslationFibre":"3cfe9f2e5bfeb9438fce404a9dd189d4c46ee2e3","FiveTranslationIrreducibility":"d20b1c993e932a1a814f16602d68866c962959ff","FiveValuativeExtension":"77bd0a6b07b88fb57fe186063690c80697004480","FiveVerticalContent":"6da46c955c7f87ec391a01f801c6429ef512f189","FiveVerticalFibres":"4c783e84a954493ff7eebb6b0fc89066a7e15132","FixedPrimeModels":"62f0cd36f4f28822ebf74f64985ef656c83aac22","FixedPrimeRoot":"f84340f4d62e1fe3350d9d187b967c74d8b91f2d","FixedPrimeSplit":"4afe97c11466bea49b11a29debb457452a7a6717","FixedResidueEquiv":"1151a43ab8eb1346f83d43cd8d1e6215ab5e08a3","FreyBranchAlgebra":"fe3e762f9c75bd1b6f43f03f5fcc23d7e39ab997","FreyBranchField":"5b504a79d05535da027c577dc6b264e94006d11d","FreyBranchQuintic":"80bbcaf6da46caef86ffb9a20f86b131e1aa8757","FreyClusterLifts":"bf7acbf5ff677088937841d17d4aac62d6c9c202","FreyGoodFiber":"a2a7fa4f7ef8967a91f6a2e51f1263d8a4bea0ec","FreyRootDifferences":"39829c9619c6eab689d5b41169a20e2bfffe9fea","FrobeniusQuotient":"df458e264c383eccd49bb7267fa56fea373dffc4","GoldenUnitNorm":"a9bda3232a134c43192ab1d10a730bdd34e6676c","InertiaConductorDimension":"b8fa548c041db8e3fec1bcb45e74d0ba81e04de3","IntegralDiscriminant":"d9fb6dc8535bee6a5e0b002da5fa6c0875b250ff","IntegralValuations":"65e273accbe271116d8ffdf718957b341d99a7c3","KummerEisenstein":"7d511d4432682204cd47360eabc94c4ac99a0828","KummerSplittingGroup":"af18e458ffcf3c1a3f6b83826f5561ee951b0be0","PrimitiveLocalModels":"f5ab0a19306b5536e6fd6d360d7616828ee42dcd","ProjectionRank":"0e6f6f608956ca4e6cb0804bb7fc798faeb8105a","QuarticCharacterTrace":"dbc1b412079cc9807648749eb3a9aa5f38d3d933","RMCoefficientFields":"0cc156c841338fac4d443f0ddebb05a363bd471e","RegisteredFrobeniusAtTwo":"efa92946ea405fe23bea97651bc089dca56aa50c","ResidualFixedLattice":"11f0fd0f3738a70b7994f8bebfd6355aa4e9188c","ResidualInertia":"c5c7e683e6536e83ec62e4bee4cc038b3f3b0b09","SignedResidues":"29a3af4428330495e6255bd92614d97eef8bb286","ThreeAbsoluteInertia":"376344b89b421824f5f3a5261bbe5774d25de590","ThreeCentreRadius":"c9cee9e0127bb0aa40b1206b528272fa7371663b","ThreeClusterTest":"3aab28f67ff117f5b9406cdf7f5fd696445350f5","ThreeDistanceValuation":"fc340090aebe0e0db57c64f486334cce036dde7a","ThreeEllipticAutomorphisms":"f09783ee073dfe3576f5597480e02fa2345173b4","ThreeEllipticClusterChart":"df584cd1346d32b7b7db7e2f827c68cfd7e5bc16","ThreeEllipticComponentInertia":"2c6b2b9c6bf9430e3385d8d008062bac2cc5e673","ThreeEllipticDifferential":"d5c12fb8d3ddc5e07ba3ba3d34f79a045dc772c1","ThreeEllipticInertiaOrders":"315dfa21c02654425ae3c7106c63ac0281dd0c6f","ThreeEllipticTorsionQuotient":"4ac03eddf867214251d54e7f2dd837d3eb57dd6d","ThreeGeometricInertia":"52be8081dfb6398bf8028292df8e15b4e15327ff","ThreeGeometricTate":"6a0ffde4584037e8a4dfbb1c63a273ed85abc2b7","ThreeIntegralClusters":"787ce980a638b25c94079ba76ad3ccfcfe4e07bc","ThreeNodeLineGluing":"456620facfdbba62fc0d5ecd58124b704b992a84","ThreeNodeNormalisation":"577ccacb9e1bfca59fcb7ba81dafd36c44327dea","ThreeQuarticInertia":"533c22dfcb0559851180772fe5c29117f0b6b2ae","ThreeQuarticPointHom":"dad5455b013fe70a28601e8dae4c5d68ca9b5d4d","ThreeRamificationDigits":"a7be91bc0befd795bce5b79d0df94eff1256ab62","ThreeResidueFactorization":"de47012b47db61ff57a4654e6ea15d5f52641b99","ThreeSeparatingNode":"f92dbdcd18822cc1e92f98a8401ad034ae36d5ee","ThreeTameCMExclusion":"1d793ab5d3d1cdb14c06f1482f43dfcd6dd894ad","ThreeTameTorsion":"cc81cccf71dc830f92ab7a8b354742bc14f65c04","ThreeWildCMExclusion":"0e7fe88f3d65af9481b2374777d6781271b24c8a","ThreeWildRamification":"533aa0febeee7a005008be34b5b63a6c5d334e31","ThreeWildTorsion":"158294fc07a438c5de6ec1e112edc4a3b5c5a7aa","TwoByTwoCentralizer":"c26c19757b7b476d4cab0ca1563c6a74ba5f4212","WildKummerTower":"f043e6f63e6d51871dbdbae3f6116b9acd23ad57","WildPlaneInvariants":"3fe211d8cc4492e6fe1c7f09d32a4732b66f6d54"}
+          order = ["ResidualInertia","ProjectionRank","InertiaConductorDimension","ArtinConductorSum","BadFiveKummer","IntegralDiscriminant","IntegralValuations","BadPrimeValuations","CMInertiaSubspace","CMLocalTrace","EulerLifting","FiveCoefficientFractionAction","FiveResidueCorrection","FiveLocalResidueCorrection","FiveGaloisResidueCorrection","FiveActualInertiaLift","FreyClusterLifts","FiveFreyIntegralCharts","FiveTranslationFibre","FiveFreySpecialFibre","FiveFreyGaloisMatch","FiveFreyInertiaTransport","FiveBinaryFreyChart","KummerEisenstein","FreyBranchQuintic","FiveIntegralTowerBase","FiveIntegralInertia","FiveBinaryGalois","FiveCompleteFreeModule","FreyBranchAlgebra","FiveIntegralBaseChange","WildKummerTower","FiveBinaryField","FiveRegisteredIntegralRoots","FiveRegisteredSextic","FiveRegisteredInertia","FiveIntegralSmoothCharts","FiveGenericSmoothCharts","FiveOddChart","FiveOddChartBaseChange","FiveActualReciprocalEquation","FiveAffineChartUnits","FiveCoordinateRing","FivePointIdeal","FiveClosedPoints","FiveGeometricDedekind","FiveCoordinateActions","FiveGlobalOrbitNorm","FiveAffineDivisorDegree","FiveBoundedSections","FiveOddPoleFiltration","FiveDoubleCoverBase","FivePoleBaseChange","FiveSaturatedRelations","FiveThickenedGenerators","FivePoleRootStep","FivePoleTruncation","FiveTorsionRootSequence","FiveBoundedThickenedRoots","FiveNormalRetraction","FiveOddDomain","FiveGenericOddPoints","FiveHorizontalSections","FiveGenericOddDedekind","FiveCurveNormalDescent","FiveCharacteristicFiveBranches","FiveChartGenericLocalization","FiveRegisteredGoodCharts","FiveValuativeExtension","FiveChartReduction","FiveDoubleCoverEmbedding","FiveDoubleCoverHomExt","FiveCommonOpenCoordinates","FiveClosedInversion","FiveCommonOpenUnits","FiveCommonOpenAction","FiveClosedInversionOpen","FiveClosedStandardActions","FiveClosedConjugation","FiveClosedActionRestrictions","FiveClosedIntegralFibre","FiveClosedFibreAlgebra","FiveCommonOpenLocalization","FiveCommonOpenReduction","FiveCompleteDomainLocal","FiveCompleteFiniteOrder","FiveVerticalContent","FiveGenericPrimitiveFunction","FiveGenericPowerDescent","FiveSectionAlgebraization","FiveOddRootAlgebraization","FiveHorizontalNormDegree","FiveHorizontalTorsionRoot","FiveGenericTorsionPrincipal","FiveCompleteHorizontalSpecialization","FiveFiniteExtensionComplete","FiveCompleteInertiaLift","FiveIntegralUniformizer","FiveRegisteredUniformizer","FiveNormalizedOrder","FiveNormalizationResidue","FiveRegisteredNormalizedOrder","FiveCompleteRegisteredBase","FiveCurveCoefficientAction","FiveCurveFunctionEquation","FivePicardNorm","FiveVerticalFibres","FiveFiniteDivisorDegree","FiveInfinityChart","FiveProjectiveDivisorDegree","FiveProjectivePicZero","FiveInfinityValuation","FiveRationalPrincipalDivisor","FiveCyclicClasses","FiveIntegralSplitting","FiveSlopeOneBranchMove","FiveMoveBranchPolynomial","FiveSplitRootEnumeration","FiveGraphDivisorProduct","FiveMoveBranchPoints","FiveFiniteBranchMove","FiveFiniteFractionField","FiveFiniteGaloisSupport","FiveHorizontalDenominators","FiveFiniteHorizontalJets","FiveGaloisCompleteSupport","FiveProjectiveInertia","FiveTranslationIrreducibility","FiveTorsionIrreducibility","FiveGenericTorsionImage","FiveHorizontalConjugatePair","FiveHorizontalFractional","FiveInertiaRealTrace","FiveIntegralPointIdeals","FiveLineTrivialization","FiveLocalizedOddTorsion","FiveLocalizationKernelSquare","FiveMoveInfinityPolynomial","FiveMoveInfinityCoordinates","FiveMoveInfinityHensel","FiveMoveNonintegralPoint","FiveNormalizedInertiaAction","FiveNormalizedSupportInertia","FiveOddCoordinateTransport","FiveOddCurveLocalization","FiveOddRootCorrection","FiveSplitCurveLocalization","FiveOpenHorizontalSpecialization","FiveOrbitClasses","FivePointedFunctionAction","FivePrincipalRoots","FivePrincipalTransitions","FiveRealCoefficientField","FiveRegisteredFractionField","FiveRegisteredCompleteMaximal","FiveRegisteredCoefficientData","FiveSimpleBranchDomain","FiveRegisteredOriginalCurve","FiveRegisteredFunctionAction","FiveRegisteredOrderUnits","FiveRegisteredOddChart","FiveRegisteredPointedUnits","FiveRegisteredSupportAction","FiveSpecializeRelations","FixedPrimeRoot","FixedPrimeSplit","FixedPrimeModels","ResidualFixedLattice","FixedResidueEquiv","FreyBranchField","FreyGoodFiber","ThreeClusterTest","FreyRootDifferences","FrobeniusQuotient","GoldenUnitNorm","KummerSplittingGroup","PrimitiveLocalModels","QuarticCharacterTrace","RMCoefficientFields","RegisteredFrobeniusAtTwo","SignedResidues","ThreeEllipticAutomorphisms","ThreeEllipticClusterChart","ThreeWildTorsion","ThreeEllipticDifferential","ThreeTameTorsion","ThreeEllipticTorsionQuotient","ThreeGeometricTate","ThreeQuarticPointHom","ThreeAbsoluteInertia","ThreeResidueFactorization","ThreeDistanceValuation","ThreeIntegralClusters","ThreeCentreRadius","ThreeEllipticInertiaOrders","ThreeEllipticComponentInertia","ThreeQuarticInertia","ThreeGeometricInertia","ThreeNodeNormalisation","ThreeNodeLineGluing","ThreeWildRamification","ThreeRamificationDigits","ThreeSeparatingNode","TwoByTwoCentralizer","ThreeTameCMExclusion","ThreeWildCMExclusion","WildPlaneInvariants"]
+          expected_audits = {"ResidualInertia":3,"ProjectionRank":2,"InertiaConductorDimension":3,"ArtinConductorSum":3,"BadFiveKummer":3,"IntegralDiscriminant":2,"IntegralValuations":2,"BadPrimeValuations":2,"CMInertiaSubspace":1,"CMLocalTrace":4,"EulerLifting":1,"FiveCoefficientFractionAction":1,"FiveResidueCorrection":4,"FiveLocalResidueCorrection":2,"FiveGaloisResidueCorrection":2,"FiveActualInertiaLift":1,"FreyClusterLifts":3,"FiveFreyIntegralCharts":4,"FiveTranslationFibre":2,"FiveFreySpecialFibre":3,"FiveFreyGaloisMatch":2,"FiveFreyInertiaTransport":4,"FiveBinaryFreyChart":4,"KummerEisenstein":4,"FreyBranchQuintic":3,"FiveIntegralTowerBase":2,"FiveIntegralInertia":2,"FiveBinaryGalois":5,"FiveCompleteFreeModule":1,"FreyBranchAlgebra":2,"FiveIntegralBaseChange":2,"WildKummerTower":3,"FiveBinaryField":3,"FiveRegisteredIntegralRoots":2,"FiveRegisteredSextic":2,"FiveRegisteredInertia":2,"FiveIntegralSmoothCharts":3,"FiveGenericSmoothCharts":3,"FiveOddChart":3,"FiveOddChartBaseChange":1,"FiveActualReciprocalEquation":2,"FiveAffineChartUnits":1,"FiveCoordinateRing":3,"FivePointIdeal":2,"FiveClosedPoints":2,"FiveGeometricDedekind":2,"FiveCoordinateActions":3,"FiveGlobalOrbitNorm":2,"FiveAffineDivisorDegree":2,"FiveBoundedSections":2,"FiveOddPoleFiltration":4,"FiveDoubleCoverBase":2,"FivePoleBaseChange":3,"FiveSaturatedRelations":3,"FiveThickenedGenerators":2,"FivePoleRootStep":1,"FivePoleTruncation":3,"FiveTorsionRootSequence":4,"FiveBoundedThickenedRoots":1,"FiveNormalRetraction":1,"FiveOddDomain":1,"FiveGenericOddPoints":2,"FiveHorizontalSections":2,"FiveGenericOddDedekind":3,"FiveCurveNormalDescent":3,"FiveCharacteristicFiveBranches":2,"FiveChartGenericLocalization":2,"FiveRegisteredGoodCharts":1,"FiveValuativeExtension":4,"FiveChartReduction":4,"FiveDoubleCoverEmbedding":3,"FiveDoubleCoverHomExt":2,"FiveCommonOpenCoordinates":5,"FiveClosedInversion":8,"FiveCommonOpenUnits":4,"FiveCommonOpenAction":2,"FiveClosedInversionOpen":4,"FiveClosedStandardActions":8,"FiveClosedConjugation":5,"FiveClosedActionRestrictions":6,"FiveClosedIntegralFibre":2,"FiveClosedFibreAlgebra":1,"FiveCommonOpenLocalization":2,"FiveCommonOpenReduction":3,"FiveCompleteDomainLocal":3,"FiveCompleteFiniteOrder":2,"FiveVerticalContent":1,"FiveGenericPrimitiveFunction":2,"FiveGenericPowerDescent":2,"FiveSectionAlgebraization":2,"FiveOddRootAlgebraization":2,"FiveHorizontalNormDegree":3,"FiveHorizontalTorsionRoot":2,"FiveGenericTorsionPrincipal":2,"FiveCompleteHorizontalSpecialization":2,"FiveFiniteExtensionComplete":3,"FiveCompleteInertiaLift":1,"FiveIntegralUniformizer":2,"FiveRegisteredUniformizer":3,"FiveNormalizedOrder":4,"FiveNormalizationResidue":2,"FiveRegisteredNormalizedOrder":2,"FiveCompleteRegisteredBase":4,"FiveCurveCoefficientAction":3,"FiveCurveFunctionEquation":1,"FivePicardNorm":2,"FiveVerticalFibres":2,"FiveFiniteDivisorDegree":2,"FiveInfinityChart":3,"FiveProjectiveDivisorDegree":3,"FiveProjectivePicZero":3,"FiveInfinityValuation":3,"FiveRationalPrincipalDivisor":2,"FiveCyclicClasses":3,"FiveIntegralSplitting":2,"FiveSlopeOneBranchMove":4,"FiveMoveBranchPolynomial":3,"FiveSplitRootEnumeration":2,"FiveGraphDivisorProduct":1,"FiveMoveBranchPoints":2,"FiveFiniteBranchMove":1,"FiveFiniteFractionField":2,"FiveFiniteGaloisSupport":2,"FiveHorizontalDenominators":3,"FiveFiniteHorizontalJets":4,"FiveGaloisCompleteSupport":1,"FiveProjectiveInertia":2,"FiveTranslationIrreducibility":2,"FiveTorsionIrreducibility":2,"FiveGenericTorsionImage":2,"FiveHorizontalConjugatePair":3,"FiveHorizontalFractional":2,"FiveInertiaRealTrace":4,"FiveIntegralPointIdeals":4,"FiveLineTrivialization":1,"FiveLocalizedOddTorsion":3,"FiveLocalizationKernelSquare":3,"FiveMoveInfinityPolynomial":3,"FiveMoveInfinityCoordinates":1,"FiveMoveInfinityHensel":3,"FiveMoveNonintegralPoint":1,"FiveNormalizedInertiaAction":3,"FiveNormalizedSupportInertia":1,"FiveOddCoordinateTransport":4,"FiveOddCurveLocalization":5,"FiveOddRootCorrection":1,"FiveSplitCurveLocalization":3,"FiveOpenHorizontalSpecialization":2,"FiveOrbitClasses":2,"FivePointedFunctionAction":1,"FivePrincipalRoots":2,"FivePrincipalTransitions":2,"FiveRealCoefficientField":3,"FiveRegisteredFractionField":3,"FiveRegisteredCompleteMaximal":1,"FiveRegisteredCoefficientData":1,"FiveSimpleBranchDomain":2,"FiveRegisteredOriginalCurve":2,"FiveRegisteredFunctionAction":1,"FiveRegisteredOrderUnits":1,"FiveRegisteredOddChart":2,"FiveRegisteredPointedUnits":1,"FiveRegisteredSupportAction":1,"FiveSpecializeRelations":3,"FixedPrimeRoot":2,"FixedPrimeSplit":2,"FixedPrimeModels":1,"ResidualFixedLattice":3,"FixedResidueEquiv":1,"FreyBranchField":1,"FreyGoodFiber":3,"ThreeClusterTest":3,"FreyRootDifferences":1,"FrobeniusQuotient":6,"GoldenUnitNorm":3,"KummerSplittingGroup":2,"PrimitiveLocalModels":1,"QuarticCharacterTrace":2,"RMCoefficientFields":3,"RegisteredFrobeniusAtTwo":1,"SignedResidues":2,"ThreeEllipticAutomorphisms":5,"ThreeEllipticClusterChart":7,"ThreeWildTorsion":3,"ThreeEllipticDifferential":4,"ThreeTameTorsion":3,"ThreeEllipticTorsionQuotient":4,"ThreeGeometricTate":3,"ThreeQuarticPointHom":2,"ThreeAbsoluteInertia":4,"ThreeResidueFactorization":5,"ThreeDistanceValuation":4,"ThreeIntegralClusters":3,"ThreeCentreRadius":5,"ThreeEllipticInertiaOrders":2,"ThreeEllipticComponentInertia":1,"ThreeQuarticInertia":5,"ThreeGeometricInertia":3,"ThreeNodeNormalisation":3,"ThreeNodeLineGluing":2,"ThreeWildRamification":4,"ThreeRamificationDigits":3,"ThreeSeparatingNode":4,"TwoByTwoCentralizer":1,"ThreeTameCMExclusion":3,"ThreeWildCMExclusion":1,"WildPlaneInvariants":3}
+          source_commit = "d045bffdfbb3cc8a745f94e44f3ac587a550fcd7"
+          allowed_axioms = {"propext", "Classical.choice", "Quot.sound"}
+          
+          def lean_code(data):
+              text = data.decode("utf-8")
+              result = []
+              i, depth = 0, 0
+              while i < len(text):
+                  if depth:
+                      if text.startswith("/-", i):
+                          depth += 1
+                          i += 2
+                      elif text.startswith("-/", i):
+                          depth -= 1
+                          i += 2
+                      else:
+                          result.append("\n" if text[i] == "\n" else " ")
+                          i += 1
+                  elif text.startswith("/-", i):
+                      result.append(" ")
+                      depth = 1
+                      i += 2
+                  elif text.startswith("--", i):
+                      end = text.find("\n", i)
+                      i = len(text) if end < 0 else end
+                      result.append(" ")
+                  elif text[i] == '"':
+                      result.append(" ")
+                      i += 1
+                      while i < len(text):
+                          if text[i] == "\\":
+                              i += 2
+                          elif text[i] == '"':
+                              i += 1
+                              break
+                          else:
+                              result.append("\n" if text[i] == "\n" else " ")
+                              i += 1
+                  else:
+                      result.append(text[i])
+                      i += 1
+              assert depth == 0, "Unclosed Lean comment"
+              return "".join(result)
+          
+          def audit_output(log, expected):
+              reports = re.findall(
+                  r"(?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms|required no axioms)",
+                  log, re.DOTALL)
+              used = {entry.strip() for group in reports for entry in group.split(",") if entry.strip()}
+              return {"expected": expected, "reports": len(reports), "used": sorted(used),
+                      "ok": expected > 0 and len(reports) == expected and used <= allowed_axioms}
+          
+          actual_source = subprocess.check_output(
+              ["git", "-C", str(base / "proof"), "rev-parse", "HEAD"], text=True).strip()
+          assert actual_source == source_commit, (actual_source, source_commit)
+          assert len(order) == len(set(order)) == len(pins)
+          assert set(order) == set(pins) == set(expected_audits)
+          sources, dependencies = {}, {}
+          for module in order:
+              source = base / "proof" / os.environ["SOURCE_DIR"] / (module + ".lean")
               data = source.read_bytes()
-              assert hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == blob
-              assert not any(x in data.split() for x in (b"sorry", b"admit", b"axiom", b"unsafe"))
-              (formal / (mod + ".lean")).write_bytes(data)
-              (results / (mod + ".lean")).write_bytes(data)
-              output = pathlib.Path(".lake/build/lib/lean") / (mod + ".olean")
-              (formal / output).parent.mkdir(parents=True, exist_ok=True)
-              cmd = ["lake","env","lean","-j2","-M7500","-DwarningAsError=true","-o",str(output),mod+".lean"]
+              blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+              assert blob == pins[module], (module, blob, pins[module])
+              code = lean_code(data)
+              assert not re.search(r"\b(?:sorry|admit|axiom|unsafe)\b", code), module
+              assert len(re.findall(r"(?m)^#print axioms ", code)) == expected_audits[module], module
+              imports = [name for line in re.findall(r"(?m)^\s*import\s+([^\n]+)", code)
+                         for name in line.split()]
+              local = [name for name in imports if not name.startswith(("Mathlib", "Lean", "Init", "Std", "Batteries"))]
+              assert all(name in pins for name in local), (module, local)
+              dependencies[module] = local
+              sources[module] = data
+              (formal / (module + ".lean")).write_bytes(data)
+              (results / (module + ".lean")).write_bytes(data)
+          
+          seen = set()
+          for module in order:
+              assert set(dependencies[module]) <= seen, (module, dependencies[module])
+              seen.add(module)
+          manifest = {"source_commit": source_commit, "module_count": len(order),
+                      "audit_count": sum(expected_audits.values()), "order": order,
+                      "git_blobs": pins, "dependencies": dependencies}
+          (results / "source-manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+          print("Staged", len(order), "immutable modules with", sum(expected_audits.values()),
+                "audit roots and complete local dependencies", flush=True)
+          
+          receipts, strict_closure, diagnostic_usable = [], {}, {}
+          for module in order:
+              data = sources[module]
+              output = pathlib.Path(".lake/build/lib/lean") / (module + ".olean")
+              target = formal / output
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.unlink(missing_ok=True)
+              command = ["lake", "env", "lean", "-j2", "-M7500", "-DwarningAsError=true",
+                         "-o", str(output), module + ".lean"]
               started = time.monotonic()
-              run = subprocess.run(cmd,cwd=formal,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-              log = run.stdout.decode("utf-8",errors="replace")
-              (results / (mod+".log")).write_bytes(run.stdout)
-              print(mod, run.returncode, log, flush=True)
-              receipt = {"module":mod,"git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),
-                         "source_commit":subprocess.check_output(["git","-C",str(base/"proof"),"rev-parse","HEAD"],text=True).strip(),"command":cmd,"exit":run.returncode,
-                         "seconds":round(time.monotonic()-started,3),"stdout":log}
-              if run.returncode:
-                  errors = [line for line in log.splitlines() if re.search(r": error(?:\([^)]*\))?:", line)]
-                  lint_only = errors and all(any(key in line for key in ("This simp argument is unused", "Used `tac1", "Try `simp", "automatically included section variable")) for line in errors)
+              run = subprocess.run(command, cwd=formal, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              log = run.stdout.decode("utf-8", errors="replace")
+              (results / (module + ".log")).write_bytes(run.stdout)
+              audit = audit_output(log, expected_audits[module])
+              strict_ok = run.returncode == 0 and audit["ok"]
+              closure_ok = strict_ok and all(strict_closure[d] for d in dependencies[module])
+              receipt = {"module": module, "git_blob": pins[module],
+                         "sha256": hashlib.sha256(data).hexdigest(), "source_commit": source_commit,
+                         "command": command, "exit": run.returncode,
+                         "seconds": round(time.monotonic() - started, 3), "stdout": log,
+                         "axiom_audit": audit, "strict_source_accepted": strict_ok,
+                         "strict_dependency_closure": closure_ok,
+                         "local_dependencies": dependencies[module]}
+              strict_closure[module] = closure_ok
+              diagnostic_usable[module] = strict_ok
+              if not strict_ok:
+                  target.unlink(missing_ok=True)
+                  errors = [line for line in log.splitlines()
+                            if re.search(r": error(?:\([^)]*\))?:", line)]
+                  lint_only = errors and all(any(key in line for key in (
+                      "This simp argument is unused", "Used " + chr(96) + "tac1",
+                      "Try " + chr(96) + "simp", "automatically included section variable"))
+                      for line in errors)
                   if lint_only:
-                      diagnose = [arg for arg in cmd if arg != "-DwarningAsError=true"]
-                      trial = subprocess.run(diagnose,cwd=formal,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-                      diag_log = trial.stdout.decode("utf-8",errors="replace")
-                      (results/(mod+".diagnostic.log")).write_bytes(trial.stdout)
-                      diag_axioms = re.findall(r"(?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms|required no axioms)",diag_log,re.DOTALL)
-                      expected = len(re.findall(rb"(?m)^#print axioms ",data))
-                      used = {entry.strip() for group in diag_axioms for entry in group.split(",") if entry.strip()}
-                      usable = trial.returncode == 0 and bool(expected) and len(diag_axioms) == expected and used <= {"propext","Classical.choice","Quot.sound"}
-                      receipt["diagnostic"] = {"command":diagnose,"exit":trial.returncode,"strict":False,"usable_for_dependency_diagnosis":usable,"axioms":sorted(used),"stdout":diag_log}
+                      diagnose = [arg for arg in command if arg != "-DwarningAsError=true"]
+                      trial = subprocess.run(diagnose, cwd=formal,
+                                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                      diagnostic_log = trial.stdout.decode("utf-8", errors="replace")
+                      diagnostic_audit = audit_output(diagnostic_log, expected_audits[module])
+                      usable = trial.returncode == 0 and diagnostic_audit["ok"]
+                      diagnostic_usable[module] = usable
+                      receipt["diagnostic"] = {"command": diagnose, "exit": trial.returncode,
+                                               "strict": False, "usable_for_dependency_diagnosis": usable,
+                                               "axiom_audit": diagnostic_audit, "stdout": diagnostic_log}
+                      (results / (module + ".diagnostic.log")).write_bytes(trial.stdout)
                       if not usable:
-                          (formal/output).unlink(missing_ok=True)
-                      print("Strict-warning failure:",mod,"dependency diagnostic",trial.returncode,usable,flush=True)
+                          target.unlink(missing_ok=True)
               receipts.append(receipt)
-              (results/"receipts.json").write_text(json.dumps(receipts,indent=2),encoding="utf-8")
-              if not run.returncode:
-                  audits = re.findall(r"(?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms|required no axioms)", log, re.DOTALL)
-                  expected = len(re.findall(rb"(?m)^#print axioms ", data))
-                  allowed = {"propext", "Classical.choice", "Quot.sound"}
-                  used = {a.strip() for group in audits for a in group.split(",") if a.strip()}
-                  receipt['axiom_audit'] = {'expected':expected,'reports':len(audits),'used':sorted(used),'ok':bool(expected and len(audits) == expected and used <= allowed)}
-                  (results/'receipts.json').write_text(json.dumps(receipts,indent=2),encoding='utf-8')
-
-          if not all(r['exit']==0 and r.get('axiom_audit',{}).get('ok') for r in receipts): raise SystemExit(1)
+              (results / "receipts.json").write_text(json.dumps(receipts, indent=2), encoding="utf-8")
+              print(module, "exit", run.returncode, "strict", strict_ok,
+                    "strict dependency closure", closure_ok, "\n" + log, flush=True)
+          
+          summary = {"source_commit": source_commit, "modules": len(receipts),
+                     "strict_passed": sum(r["strict_source_accepted"] for r in receipts),
+                     "complete_strict_dependency_closures": sum(r["strict_dependency_closure"] for r in receipts),
+                     "audit_roots": sum(expected_audits.values()),
+                     "accepted": all(r["strict_dependency_closure"] for r in receipts)}
+          (results / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+          print(json.dumps(summary, indent=2), flush=True)
+          if not summary["accepted"]:
+              raise SystemExit(1)
           PY
       - name: Preserve all original sources, compiler logs and axiom audits
         if: always()
