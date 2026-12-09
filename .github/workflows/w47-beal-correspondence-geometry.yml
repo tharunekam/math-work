@@ -1,4 +1,4 @@
-name: Verify the actual Beal correspondence function-field maps
+name: Verify genuine correspondence irreducibility and both function-field maps
 on:
   push:
     branches: [verification/w47-beal-correspondence-geometry]
@@ -27,7 +27,7 @@ jobs:
       - name: Read the complete source closure
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 3fb69cbd4bbcd34626dbf3c9447a506e24b90c08
+          ref: 880a1bdd02af18c404da52990e37c4871e5bfc98
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -116,7 +116,7 @@ jobs:
           base = pathlib.Path.cwd()
           results = base / "results"
           formal = base / "formal"
-          source_commit = "3fb69cbd4bbcd34626dbf3c9447a506e24b90c08"
+          source_commit = "880a1bdd02af18c404da52990e37c4871e5bfc98"
           modules = [
             {
               "module": "FiveDoubleCoverBase",
@@ -196,9 +196,9 @@ jobs:
             },
             {
               "module": "FiveRealCorrespondenceTranscendence",
-              "bytes": 2116,
-              "git_blob": "3ef836eb5ee98a3aeb98dd14c7c6aae48a22b144",
-              "sha256": "2a71a219eafb17a743fea64825b5c956273241ae36419b35c42da5596e228d93",
+              "bytes": 2194,
+              "git_blob": "072a339b205f9ae386715dac60b453e662ad6c76",
+              "sha256": "6d282ee6fad25d5ef3fe2915ee5d37b8b372c5384ea3e48a1531c2cc3e3112de",
               "expected_audits": 2,
               "audit_names": [
                 "algebraic_element_is_constant",
@@ -271,9 +271,9 @@ jobs:
             },
             {
               "module": "FiveCorrespondenceIrreducible",
-              "bytes": 7093,
-              "git_blob": "ba2371e56329006065484f6fe237edef8454e58f",
-              "sha256": "b5cc05d05f41aef43717ca54193633056020bfc001e1f6116efa7b9566574e51",
+              "bytes": 7223,
+              "git_blob": "6a1ad16946b1c061ba1309cbf0fe015d2edc10e6",
+              "sha256": "72b843f81990260085640898827fa3ccd324bb04f58c472ffce6efb7c6a430f2",
               "expected_audits": 5,
               "audit_names": [
                 "coordinate_discriminant_norm",
