@@ -3,11 +3,12 @@ const {turnWords,seeded,nineQuartetTable}=require('./small-secondary-endpoints.c
 const {makeGrade}=require('./seventeen-eight-shell.cjs');
 const {gram}=require('../../certificates/seventeen-diameter-graphs/verify_twelve_strong.js');
 const {angleTest}=require('../../certificates/seventeen-diameter-graphs/convex-angle-order.js');
-function gradeTurns(cutoff,lo,hi,limit=5000){
+function gradeTurns(cutoff,lo,hi,limit=5000,selectedWords=null){
+ const selected=selectedWords?new Set(selectedWords):null;
  const n=9,table=nineQuartetTable(gram),angle=angleTest(n,cutoff,true),rows=[];
  let grade,edges,past=0;
  const census=turnWords(n,(ids,seed,word,pairs)=>{
-  const ordinal=past++;if(ordinal<lo||ordinal>=hi)return {closed:true,root:'outside-shard'};
+  const ordinal=past++;if(ordinal<lo||ordinal>=hi||(selected&&!selected.has(word)))return {closed:true,root:'outside-shard'};
   if(!grade){edges=ids.map(i=>pairs[i]);const base=makeGrade(n,edges,cutoff,table,8,12);
    grade=arg=>{const g=base(arg);if(!g.ok)return g;const rule=angle(g.domains,g.circles);return rule?{ok:false,rule}:g;};}
   const r=grade({m:n,w:edges,seed});if(!r.ok)return {closed:true,root:r.rule};
