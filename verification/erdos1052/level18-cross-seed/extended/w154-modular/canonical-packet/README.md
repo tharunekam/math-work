@@ -20,4 +20,6 @@ In a configured checkout matching the pinned Mathlib and Lean versions, run the 
 lake env python3 /path/to/canonical-packet/replay.py /tmp/level18-canonical-replay
 ```
 
-For a source-only integrity check, run `python3 replay.py /tmp/level18-canonical-sources --unpack-only`. The optional `--public-map` takes a local Lean module setup listing genuine pinned public `.olean` and IR paths. `--kernel all` additionally invokes the unmodified release `leanchecker` on every local module. Every invocation and its process exit, stdout and stderr are written to `replay.json`.
+For a source-only integrity check, run `python3 replay.py /tmp/level18-canonical-sources --unpack-only`. The optional `--public-map` takes a local Lean module setup listing genuine pinned public `.olean` and IR paths. `package-scopes.json.gz` records the external package names needed by each projected mathematical module. `--resume` reuses previously successful public and private objects only after comparing both SHA-256 digests to the earlier command receipt. `--kernel all` additionally invokes the unmodified release `leanchecker` on every local module. Every invocation and its process exit, stdout and stderr are written to `replay.json`.
+
+A second build began in an empty directory by unpacking this archive and strictly recompiled all 96 source files. 3 external resource interruptions were resumed using object hashes. `clean-archive-replay.json.gz` preserves all attempts, including those external exits. The final audit reproduced exactly the three standard kernel axioms.
