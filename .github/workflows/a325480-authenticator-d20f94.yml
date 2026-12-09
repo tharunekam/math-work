@@ -1,0 +1,44 @@
+name: A325480 original inherited table authenticator
+on:
+  push:
+    branches: [verification/oeis-a325480-native-oracle-d20f94]
+permissions:
+  contents: read
+concurrency:
+  group: a325480-original-oracle-d20f94
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/verification/oeis-a325480-native-oracle-d20f94'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out the pinned runner and source manifest
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/oeis-a325480/inherited-tables-d20f94/
+      - name: Install the official Lean 4.33.1 Linux release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/native-toolchain"
+          curl --fail --show-error --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP/native-toolchain"
+          echo "$RUNNER_TEMP/native-toolchain/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify the seven original modules and inspect the authenticator's axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet=research/oeis-a325480/inherited-tables-d20f94
+          python3 "$packet/check_full_oracle.py" --receipt "$packet/verification.json" --results results
+      - name: Preserve the per-module logs and verification receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a325480-original-oracle-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
