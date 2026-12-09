@@ -1,0 +1,250 @@
+'use strict';
+
+const primeKeys = [2, 3, 5, 7, 11, 13, 17, 19];
+
+function integerGcd(a, b) {
+  a = a < 0n ? -a : a;
+  b = b < 0n ? -b : b;
+  while (b) [a, b] = [b, a % b];
+  return a;
+}
+
+function monomials(colors) {
+  const list = [];
+  for (let a = 0; a < colors; a++) {
+    for (let b = a; b < colors; b++) {
+      for (let c = b; c < colors; c++) list.push([a, b, c]);
+    }
+  }
+  return list;
+}
+
+function gramRows(word, sites, colors) {
+  const labels = Array.from(word, Number);
+  if (labels.length !== sites * (sites - 1) / 2) throw Error('wrong word length');
+  if (sites < 4 || sites > 16 || colors < 1 || colors > 8) throw Error('unsupported shape');
+  if (labels.some(x => !Number.isInteger(x) || x < 0 || x >= colors)) throw Error('invalid color');
+  const distances = Array.from({length: sites}, () => Array(sites).fill(-1));
+  let next = 0;
+  for (let i = 0; i < sites; i++) {
+    for (let j = i + 1; j < sites; j++) distances[i][j] = distances[j][i] = labels[next++];
+  }
+  const terms = monomials(colors);
+  const positions = new Map(terms.map((term, i) => [term.join(','), i]));
+  const products = Array.from({length: colors}, (_, a) =>
+    Array.from({length: colors}, (_, b) =>
+      Array.from({length: colors}, (_, c) =>
+        positions.get([a, b, c].sort((x, y) => x - y).join(',')))));
+  const entries = distances.map((row, i) => row.map((color, j) => {
+    const result = Array(colors).fill(0);
+    if (distances[0][i] >= 0) result[distances[0][i]]++;
+    if (distances[0][j] >= 0) result[distances[0][j]]++;
+    if (color >= 0) result[color]--;
+    return result;
+  }));
+  const triples = [];
+  for (let a = 1; a < sites; a++) {
+    for (let b = a + 1; b < sites; b++) {
+      for (let c = b + 1; c < sites; c++) triples.push([a, b, c]);
+    }
+  }
+  const permutations = [
+    [0, 1, 2, 1], [1, 2, 0, 1], [2, 0, 1, 1],
+    [0, 2, 1, -1], [2, 1, 0, -1], [1, 0, 2, -1]
+  ];
+  const rows = [];
+  const seen = new Set();
+  for (let i = 0; i < triples.length; i++) {
+    for (let j = 0; j <= i; j++) {
+      const rowPins = triples[i];
+      const columnPins = triples[j];
+      const coefficients = Array(terms.length).fill(0);
+      for (const [u, v, w, sign] of permutations) {
+        const left = entries[rowPins[0]][columnPins[u]];
+        const middle = entries[rowPins[1]][columnPins[v]];
+        const right = entries[rowPins[2]][columnPins[w]];
+        for (let a = 0; a < colors; a++) if (left[a]) {
+          for (let b = 0; b < colors; b++) if (middle[b]) {
+            for (let c = 0; c < colors; c++) if (right[c]) {
+              coefficients[products[a][b][c]] += sign * left[a] * middle[b] * right[c];
+            }
+          }
+        }
+      }
+      if (!coefficients.some(Boolean)) continue;
+      const key = coefficients.join(',');
+      if (seen.has(key)) continue;
+      seen.add(key);
+      rows.push({base: 0, rows: rowPins, columns: columnPins, coefficients});
+    }
+  }
+  return {word: labels, sites, colors, monomials: terms, rows};
+}
+
+function modularBasis(rows, prime = 1009) {
+  const size = rows[0].coefficients.length;
+  const basis = Array(size).fill(null);
+  const inverse = new Uint16Array(prime);
+  inverse[1] = 1;
+  for (let i = 2; i < prime; i++) {
+    inverse[i] = (prime - Math.floor(prime / i) * inverse[prime % i] % prime) % prime;
+  }
+  const selected = [];
+  const pivots = [];
+  rows.forEach((item, index) => {
+    const row = Uint16Array.from(item.coefficients, x => (x % prime + prime) % prime);
+    for (let i = 0; i < size; i++) {
+      if (!row[i]) continue;
+      if (!basis[i]) {
+        const scale = inverse[row[i]];
+        for (let j = i; j < size; j++) row[j] = row[j] * scale % prime;
+        basis[i] = row;
+        selected.push(index);
+        pivots.push(i);
+        return;
+      }
+      const scale = row[i];
+      for (let j = i; j < size; j++) {
+        row[j] = (row[j] + prime * prime - scale * basis[i][j]) % prime;
+      }
+    }
+  });
+  function contains(coefficients) {
+    const row = Uint16Array.from(coefficients, x => (x % prime + prime) % prime);
+    for (let i = 0; i < size; i++) {
+      if (!row[i]) continue;
+      if (!basis[i]) return false;
+      const scale = row[i];
+      for (let j = i; j < size; j++) {
+        row[j] = (row[j] + prime * prime - scale * basis[i][j]) % prime;
+      }
+    }
+    return true;
+  }
+  return {prime, selected, pivots, contains};
+}
+
+function fraction(numerator, denominator = 1n) {
+  if (!denominator) throw Error('zero denominator');
+  const divisor = integerGcd(numerator, denominator) * (denominator < 0n ? -1n : 1n);
+  return [numerator / divisor, denominator / divisor];
+}
+
+function solveIntegerSystem(matrix, values) {
+  const size = matrix.length;
+  const rows = matrix.map((row, i) => [...row.map(BigInt), BigInt(values[i])]);
+  let previous = 1n;
+  for (let column = 0; column < size - 1; column++) {
+    const pivotRow = rows.findIndex((row, i) => i >= column && row[column] !== 0n);
+    if (pivotRow < 0) throw Error('singular selected matrix');
+    [rows[column], rows[pivotRow]] = [rows[pivotRow], rows[column]];
+    const pivot = rows[column][column];
+    for (let i = column + 1; i < size; i++) {
+      for (let j = column + 1; j <= size; j++) {
+        const value = rows[i][j] * pivot - rows[i][column] * rows[column][j];
+        if (value % previous) throw Error('inexact Bareiss division');
+        rows[i][j] = value / previous;
+      }
+      rows[i][column] = 0n;
+    }
+    previous = pivot;
+  }
+  const solution = Array(size);
+  for (let i = size - 1; i >= 0; i--) {
+    let [numerator, denominator] = [rows[i][size], 1n];
+    for (let j = i + 1; j < size; j++) {
+      const [a, b] = solution[j];
+      [numerator, denominator] = fraction(
+        numerator * b - denominator * rows[i][j] * a, denominator * b);
+    }
+    solution[i] = fraction(numerator, denominator * rows[i][i]);
+  }
+  let denominator = 1n;
+  for (const [, d] of solution) denominator = denominator / integerGcd(denominator, d) * d;
+  return {scale: denominator, coefficients: solution.map(([n, d]) => n * (denominator / d))};
+}
+
+function factorCoefficients(factor, colors) {
+  const coefficients = Array(colors).fill(0);
+  coefficients[factor[0]]++;
+  if (factor[1]) coefficients[factor[1] - 1]--;
+  return coefficients;
+}
+
+function cubicProduct(factors, colors, terms) {
+  if (factors.length !== 3) throw Error('three factors required');
+  const forms = factors.map(factor => factorCoefficients(factor, colors));
+  const positions = new Map(terms.map((term, i) => [term.join(','), i]));
+  const result = Array(terms.length).fill(0);
+  for (let a = 0; a < colors; a++) if (forms[0][a]) {
+    for (let b = 0; b < colors; b++) if (forms[1][b]) {
+      for (let c = 0; c < colors; c++) if (forms[2][c]) {
+        const key = [a, b, c].sort((x, y) => x - y).join(',');
+        result[positions.get(key)] += forms[0][a] * forms[1][b] * forms[2][c];
+      }
+    }
+  }
+  return result;
+}
+
+function exactCertificate(data, modular, factors) {
+  const target = cubicProduct(factors, data.colors, data.monomials);
+  if (!modular.contains(target)) return null;
+  const matrix = modular.pivots.map(column =>
+    modular.selected.map(index => data.rows[index].coefficients[column]));
+  const right = modular.pivots.map(column => target[column]);
+  const witness = solveIntegerSystem(matrix, right);
+  const terms = [];
+  modular.selected.forEach((index, i) => {
+    if (witness.coefficients[i]) {
+      const row = data.rows[index];
+      terms.push({base: row.base, rows: row.rows, columns: row.columns,
+        coefficient: String(witness.coefficients[i])});
+    }
+  });
+  const certificate = {sites: data.sites, colors: data.colors, word: data.word.join(''),
+    scale: String(witness.scale), factors, terms,
+    discovery: {prime: modular.prime, modularRank: modular.selected.length}};
+  return verifyCertificate(certificate) ? certificate : null;
+}
+
+function verifyCertificate(certificate) {
+  if (!Array.isArray(certificate.factors) || certificate.factors.length !== 3) return false;
+  if (certificate.factors.some(([a, b]) => !Number.isInteger(a) || !Number.isInteger(b) ||
+      a < 0 || a >= certificate.colors || b < 0 || b > certificate.colors || b === a + 1)) {
+    return false;
+  }
+  const data = gramRows(certificate.word, certificate.sites, certificate.colors);
+  const lookup = new Map(data.rows.map(row =>
+    [JSON.stringify([row.base, row.rows, row.columns]), row.coefficients]));
+  const target = cubicProduct(certificate.factors, data.colors, data.monomials)
+    .map(x => BigInt(x) * BigInt(certificate.scale));
+  for (const term of certificate.terms) {
+    const row = lookup.get(JSON.stringify([term.base, term.rows, term.columns]));
+    if (!row) throw Error('unknown Gram minor');
+    const coefficient = BigInt(term.coefficient);
+    row.forEach((x, i) => target[i] -= coefficient * BigInt(x));
+  }
+  return BigInt(certificate.scale) !== 0n && target.every(x => x === 0n);
+}
+
+function findCertificate(word, sites, colors) {
+  const data = gramRows(word, sites, colors);
+  if (!data.rows.length) return null;
+  const modular = modularBasis(data.rows);
+  const factors = Array.from({length: colors}, (_, i) => [i, 0]);
+  for (let i = 0; i < colors; i++) {
+    for (let j = i + 1; j < colors; j++) factors.push([i, j + 1]);
+  }
+  for (let a = 0; a < factors.length; a++) {
+    for (let b = a; b < factors.length; b++) {
+      for (let c = b; c < factors.length; c++) {
+        const certificate = exactCertificate(data, modular, [factors[a], factors[b], factors[c]]);
+        if (certificate) return certificate;
+      }
+    }
+  }
+  return null;
+}
+
+module.exports = {primeKeys, gramRows, cubicProduct, findCertificate, verifyCertificate};
