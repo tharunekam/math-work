@@ -1,0 +1,115 @@
+{
+  "target": "Erdos1052.Force8191Pointwise.forced",
+  "modules": [
+    {
+      "name": "Force8191Exponent",
+      "source": "lane8191/exponent/Force8191Exponent.lean",
+      "sha256": "f099775f9ec1af833e17547dea2b5b0e84ee17c49c219976146d9ce23effea1c",
+      "imports": []
+    },
+    {
+      "name": "Force8191Euler",
+      "source": "2333-8191-adapter/Force8191Euler.lean",
+      "sha256": "f22912283353399913a5aaf849deb708f90b5d58a2b425afdd6d307d84888f73",
+      "imports": []
+    },
+    {
+      "name": "Force8191Dyadic",
+      "source": "lane8191/dyadic/Force8191Dyadic.lean",
+      "sha256": "1a1a75039f79d6cef8d6e065c7fff566300580cbe8b76a6694869b11b114a935",
+      "imports": [
+        "Force8191Euler"
+      ]
+    },
+    {
+      "name": "Force8191Wheel",
+      "source": "lane8191/wheel/Force8191Wheel.lean",
+      "sha256": "cdb8650eb6253ec215f1ad82838a509f096f9d973431ddbac2cdfc7abe8117d7",
+      "imports": []
+    },
+    {
+      "name": "Force8191Forest",
+      "source": "2333-8191-adapter/Force8191Forest.lean",
+      "sha256": "044b0b8fa83ca5c00beec730309c9c8fa26ecf5b0d28caaf62cd294ed3e277a7",
+      "imports": []
+    },
+    {
+      "name": "Force8191Tail",
+      "source": "2333-8191-adapter/Force8191Tail.lean",
+      "sha256": "107300e98d76b148d0eb425889bca6c4958e40b849b808144319043dd941291c",
+      "imports": [
+        "Force8191Forest"
+      ]
+    },
+    {
+      "name": "Force8191ForestSupport",
+      "source": "2333-8191-adapter/Force8191ForestSupport.lean",
+      "sha256": "d4cc9e162a69ce6ea15499a678dceacacf67c25f8ea98046eb88307bb836c6b1",
+      "imports": [
+        "Force8191Forest"
+      ]
+    },
+    {
+      "name": "Force8191WheelForest",
+      "source": "lane8191/wheel/Force8191WheelForest.lean",
+      "sha256": "77543b75106d0de1e2cef0852e155adc99e5c09cedbec3329375d772e70292a5",
+      "imports": [
+        "Force8191Wheel",
+        "Force8191Tail",
+        "Force8191ForestSupport"
+      ]
+    },
+    {
+      "name": "Force8191Reduced",
+      "source": "2333-8191-adapter/Force8191Reduced.lean",
+      "sha256": "971e6d7db49b4d8f5efaeb85c42a689889400fe78f582aaf5c548e5c2a1bda47",
+      "imports": [
+        "Force8191Euler",
+        "Force8191ForestSupport"
+      ]
+    },
+    {
+      "name": "Force8191ForestMembership",
+      "source": "lane8191/dyadic/Force8191ForestMembership.lean",
+      "sha256": "b0e636ab7eddd7824ca1a7c3cfed91df6df04dcd643a3ff43501ec53803fdd12",
+      "imports": [
+        "Force8191Dyadic",
+        "Force8191WheelForest",
+        "Force8191Reduced"
+      ]
+    },
+    {
+      "name": "Force8191ListBalance",
+      "source": "lane8191/portable-final/Force8191ListBalance.lean",
+      "sha256": "6eabb3b9580c11d3073e4394f4855b14fde21cca6497016137b2540ea5818fd1",
+      "imports": [
+        "Force8191Euler"
+      ]
+    },
+    {
+      "name": "Force8191TerminalPowers",
+      "source": "lane8191/terminal/Force8191TerminalPowers.lean",
+      "sha256": "6045792eff50aef76c34401a514659df334ca404b02de7ea4fcbb7c64722421f",
+      "imports": []
+    },
+    {
+      "name": "Force8191SupplierStrengthening",
+      "source": "lane8191/strong/Force8191SupplierStrengthening.lean",
+      "sha256": "efc239be93cf65045dadb9298ff51e5c3dca7174cbd13635e2fc01dbee62ed04",
+      "imports": [
+        "Force8191ForestMembership",
+        "Force8191ListBalance",
+        "Force8191TerminalPowers"
+      ]
+    },
+    {
+      "name": "PointwiseCanonical",
+      "source": "lane8191/strong-canonical/PointwiseCanonical.lean",
+      "sha256": "ed7d43e360aedbb966748bec5010b79188c919893f48891f0deb269c1099d1ab",
+      "imports": [
+        "Force8191Exponent",
+        "Force8191SupplierStrengthening"
+      ]
+    }
+  ]
+}

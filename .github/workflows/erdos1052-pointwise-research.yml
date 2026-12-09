@@ -1,0 +1,154 @@
+name: Verify the two repeated-41 pointwise research theorems
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/erdos1052-pointwise-research.yml
+      - verification/erdos1052/prime41-8191/hosted-research/**
+
+permissions:
+  contents: read
+
+jobs:
+  pointwise-research:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos1052.erdos_1052'
+    runs-on: windows-latest
+    timeout-minutes: 350
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      GIT_TERMINAL_PROMPT: '0'
+      MSYSTEM: MSYS
+      CHERE_INVOKING: '1'
+    steps:
+      - name: Preserve exact source bytes and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/four-registered-stock/run.py
+            /verification/erdos1052/prime41-8191/hosted-research/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: lefttosolve2/open-math-agents
+          ref: '74bc0e1825c0f81917213c6adfa07a2db85eb747'
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/
+            /tools/
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proven-setup
+          ref: 376d892c289c70b881dbe5b950a719d95d88e12f
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061608/checker/prepare.py
+            /research/math-fleet/workers/w9061608/checker/inputs.json
+      - name: Restore the pinned Windows Lean release and Mathlib cache
+        run: |
+          python -X utf8 -I -c "import runpy; runpy.run_path('proven-setup/research/math-fleet/workers/w9061608/checker/prepare.py')['prepare_formal']()"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install the official checker's POSIX utilities
+        run: |
+          & 'C:\msys64\usr\bin\bash.exe' --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils diffutils git; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore compiled Formal Conjectures dependencies
+        id: restore-fc
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formal/.lake/build
+          key: forced-8191-winlatest-1ec8bdb7-fc9097e2f90e66-lean819816b2e0a3-v1
+      - name: Check research source digests and dependency order
+        run: |
+          python -X utf8 -I harness/verification/erdos1052/prime41-8191/hosted-research/research.py inventory
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build the full registered ancestor from pinned upstream sources
+        id: warm
+        timeout-minutes: 85
+        run: |
+          python -X utf8 -I harness/verification/erdos1052/prime41-8191/hosted-research/research.py warm
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Forced 8191 without either exponent bound
+        id: h1
+        if: always() && !cancelled() && steps.warm.outcome == 'success'
+        timeout-minutes: 75
+        run: |
+          python -X utf8 -I harness/verification/erdos1052/prime41-8191/hosted-research/research.py case h1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve h1 diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: repeated41-h1-research-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/research/h1/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Lower bound 3642 for the binary exponent
+        id: h2
+        if: always() && !cancelled() && steps.warm.outcome == 'success'
+        timeout-minutes: 130
+        run: |
+          python -X utf8 -I harness/verification/erdos1052/prime41-8191/hosted-research/research.py case h2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve h2 diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: repeated41-h2-research-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/research/h2/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Record both research verdicts
+        if: always()
+        run: |
+          python -X utf8 -I harness/verification/erdos1052/prime41-8191/hosted-research/research.py summary
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve shared inputs and the combined verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: repeated41-research-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            result/research/summary.json
+            result/research/common/
+            result/research/checked/
+            result/common/
+            result/platform.json
+            result/cache.log
+            harness/verification/erdos1052/prime41-8191/hosted-research/pins.json
+            harness/verification/erdos1052/prime41-8191/hosted-research/h1-sources.json
+            harness/verification/erdos1052/prime41-8191/hosted-research/h2-sources.json
+          if-no-files-found: warn
+          retention-days: 30

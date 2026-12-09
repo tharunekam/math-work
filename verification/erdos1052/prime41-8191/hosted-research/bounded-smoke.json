@@ -1,0 +1,50 @@
+{
+  "fixture": "disposable Init.Prelude theorem, separate local Lake project",
+  "outer_timeout_seconds": 100,
+  "outer_exit": 124,
+  "compile": {
+    "argv": [
+      "/usr/bin/timeout",
+      "--kill-after=20s",
+      "1800",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-o",
+      "/tmp/2333-hosted-research-smoke-fast/formal/.lake/build/lib/lean/Smoke.olean",
+      "Smoke.lean"
+    ],
+    "cwd": "/tmp/2333-hosted-research-smoke-fast/formal",
+    "exit": 0,
+    "seconds": 47.56,
+    "stdout": "compile.stdout",
+    "stderr": "compile.stderr"
+  },
+  "last_stage": "lake env leanchecker Smoke",
+  "kernel_stdout": "",
+  "kernel_stderr": "",
+  "result": "local time bound reached before independent kernel receipt",
+  "separate_native_followup": {
+    "kernel_command": [
+      "leanchecker",
+      "Smoke"
+    ],
+    "kernel_exit": 0,
+    "kernel_stderr": "",
+    "audit_command": [
+      "lean",
+      "-j1",
+      "--json",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "LeanAudit.lean"
+    ],
+    "audit_exit": 0,
+    "audit_stdout": "{\"caption\":\"\",\"data\":\"'ResearchSmoke.identity' does not depend on any axioms\",\"endPos\":{\"column\":6,\"line\":3},\"fileName\":\"LeanAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":3},\"severity\":\"information\"}\n",
+    "parsed_axioms": [],
+    "disallowed_sorryAx_test_rejected": true
+  }
+}
