@@ -25,9 +25,16 @@ private theorem eval_diff {n : ℕ} (p : MvPolynomial (Fin (n + 1)) ℂ) :
   induction p using MvPolynomial.induction_on with
   | C c => simpa only [MvPolynomial.eval_C] using
       (differentiable_const (c := c) : Differentiable ℂ (fun _ : Coord n => c))
-  | add p q hp hq => simpa only [map_add] using hp.add hq
-  | mul_X p i hp => simpa only [map_mul, MvPolynomial.eval_X] using
-      hp.mul (differentiable_apply (𝕜 := ℂ) (F' := fun _ : Fin (n + 1) => ℂ) i)
+  | add p q hp hq =>
+      have h : Differentiable ℂ (fun w : Coord n => MvPolynomial.eval w p + MvPolynomial.eval w q) :=
+        hp.fun_add hq
+      simpa only [map_add] using h
+  | mul_X p i hp =>
+      have hi : Differentiable ℂ (fun w : Coord n => w i) :=
+        differentiable_apply (𝕜 := ℂ) (F' := fun _ : Fin (n + 1) => ℂ) i
+      have h : Differentiable ℂ (fun w : Coord n => MvPolynomial.eval w p * w i) :=
+        hp.fun_mul hi
+      simpa only [map_mul, MvPolynomial.eval_X] using h
 
 private theorem kill_germ {𝕜 A B C : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup A] [NormedSpace 𝕜 A] [NormedAddCommGroup B] [NormedSpace 𝕜 B]
@@ -36,7 +43,7 @@ private theorem kill_germ {𝕜 A B C : Type*} [NontriviallyNormedField 𝕜]
     (same : f ∘ g =ᶠ[𝓝 u] fun _ => k) (v : A) : fderiv 𝕜 f (g u) (D v) = 0 := by
   have eqn := ((df.hasFDerivAt.comp u dg).congr_of_eventuallyEq same.symm).fderiv
   have ev := congrArg (fun L : A →L[𝕜] C => L v) eqn.symm
-  simpa only [ContinuousLinearMap.comp_apply, fderiv_const_apply, ContinuousLinearMap.zero_apply]
+  simpa only [ContinuousLinearMap.comp_apply, fderiv_const_apply, zero_apply]
     using ev
 
 private theorem proj_scaled {n : ℕ} {z : Coord n} (hz : z ≠ 0) {c : ℂ} (hc : c ≠ 0) :
@@ -78,7 +85,13 @@ theorem chartPlane_injective {n d : ℕ} {X : Set (HSpace n)} {U : Set (HChartSp
   simp only [chartPlane_apply] at h
   have e := congrArg (fderiv ℝ (projPt (n := n)) (g u)) h
   simp only [map_add, projector_radial nz, zero_add] at e
-  have v : p.2 = q.2 := imm (by rw [chain]; exact e)
+  have ep := congrArg (fun L : HChartSpace d →L[ℝ] HSpace n => L p.2) chain
+  have eq := congrArg (fun L : HChartSpace d →L[ℝ] HSpace n => L q.2) chain
+  change (fderiv ℝ (fun t => projPt (g t)) u) p.2 =
+    (fderiv ℝ (projPt (n := n)) (g u)) ((fderiv ℂ g u) p.2) at ep
+  change (fderiv ℝ (fun t => projPt (g t)) u) q.2 =
+    (fderiv ℝ (projPt (n := n)) (g u)) ((fderiv ℂ g u) q.2) at eq
+  have v : p.2 = q.2 := imm (ep.trans (e.trans eq.symm))
   have s : p.1 • g u = q.1 • g u := add_right_cancel (by simpa only [v] using h)
   have zero : (p.1 - q.1) • g u = 0 := by rw [sub_smul, s, sub_self]
   exact Prod.ext (sub_eq_zero.mp ((smul_eq_zero.mp zero).resolve_right nz)) v
@@ -160,7 +173,11 @@ theorem squared_equation {n : ℕ} (p : MvPolynomial (Fin (n + 1)) ℂ) (z : Coo
   constructor
   · rw [map_pow, sq_eq_zero_iff]
   · intro hp
-    simp only [map_pow, pow_two, fderiv_fun_mul (eval_diff p z) (eval_diff p z),
-      hp, zero_smul, add_zero]
+    have same : (fun w : Coord n => MvPolynomial.eval w (p ^ 2)) =
+        (fun w : Coord n => MvPolynomial.eval w p * MvPolynomial.eval w p) := by
+      funext w
+      rw [map_pow, pow_two]
+    rw [same, fderiv_fun_mul (eval_diff p z) (eval_diff p z)]
+    simp only [hp, zero_smul, add_zero]
 
 end W863LiftTangent

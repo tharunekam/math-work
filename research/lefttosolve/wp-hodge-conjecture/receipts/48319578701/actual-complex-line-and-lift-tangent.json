@@ -1,0 +1,63 @@
+{
+  "run": 48319578701,
+  "job": 148358131634,
+  "source_commit": "4ac21659711032cf1af6dec02d3f843e54bfdc19",
+  "observed_head": "df9347cc27b8a26856bf5229a516fd79e2eaea6c",
+  "raw_native_log_path": "research/lefttosolve/wp-hodge-conjecture/receipts/48319578701/native-log.txt",
+  "raw_native_log_blob": "5f4bbf1de294b2c493318e3fca79d4b42c845811",
+  "raw_selected_lines": [
+    "2026-12-09T19:57:50.2713416Z W863_SCHEME_COMMAND {\"module\": \"W863LiftTangent\", \"args\": [\"lake\", \"env\", \"lean\", \"-DautoImplicit=false\", \"-DwarningAsError=true\", \"-o\", \".lake/build/lib/lean/W863LiftTangent.olean\", \"W863LiftTangent.lean\"], \"exit_code\": 1, \"stdout\": \"W863LiftTangent.lean:28:21: error: Type mismatch: After simplification, term\\n  Differentiable.add hp hq\\n has type\\n  @Differentiable \\u2102 DenselyNormedField.toNontriviallyNormedField (Coord n) Pi.normedAddCommGroup.toAddCommGroup\\n    Pi.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace \\u2102\\n    Complex.instNormedAddCommGroup.toAddCommGroup RCLike.innerProductSpace.toModule\\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace\\n    ((fun w => (MvPolynomial.eval w) p) + fun w => (MvPolynomial.eval w) q)\\nbut is expected to have type\\n  @Differentiable \\u2102 DenselyNormedField.toNontriviallyNormedField (Coord n) Pi.addCommGroup\\n    (Pi.Function.module (Fin (n + 1)) \\u2102 \\u2102) Pi.topologicalSpace \\u2102 Complex.addCommGroup Semiring.toModule\\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun w => (MvPolynomial.eval w) p + (MvPolynomial.eval w) q\\nW863LiftTangent.lean:29:20: error: Type mismatch: After simplification, term\\n  Differentiable.mul hp\\n has type\\n  Differentiable \\u2102 ?m.96 \\u2192 Differentiable \\u2102 ((fun w => (MvPolynomial.eval w) p) * ?m.96)\\nbut is expected to have type\\n  Differentiable \\u2102 fun w => (MvPolynomial.eval w) p * w i\\nW863LiftTangent.lean:30:13: error: unexpected token '('; expected command\\nW863LiftTangent.lean:39:66: error: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead\\n\\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).\\nW863LiftTangent.lean:81:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\\n  fderiv \\u211d (projPt \\u2218 g) u\\nin the target expression\\n  (fderiv \\u211d (fun t => projPt (g t)) u) p.2 = (fderiv \\u211d (fun t => projPt (g t)) u) q.2\\n\\nn d : \\u2115\\nX : Set (HSpace n)\\nU : Set (HChartSpace d)\\ng : HChartSpace d \\u2192 Coord n\\nhg : HolLiftInto X U g\\nu : HChartSpace d\\nhu : u \\u2208 U\\nimm : Function.Injective \\u21d1(fderiv \\u211d (fun t => projPt (g t)) u)\\nnz : g u \\u2260 0\\ndg : HasFDerivAt g (fderiv \\u2102 g u) u\\ndp : DifferentiableAt \\u211d projPt (g u)\\nchain : fderiv \\u211d (projPt \\u2218 g) u = fderiv \\u211d projPt (g u) \\u2218SL ContinuousLinearMap.restrictScalars \\u211d (fderiv \\u2102 g u)\\np q : \\u2102 \\u00d7 HChartSpace d\\nh : p.1 \\u2022 g u + (fderiv \\u2102 g u) p.2 = q.1 \\u2022 g u + (fderiv \\u2102 g u) q.2\\ne : (fderiv \\u211d projPt (g u)) ((fderiv \\u2102 g u) p.2) = (fderiv \\u211d projPt (g u)) ((fderiv \\u2102 g u) q.2)\\n\\u22a2 (fderiv \\u211d (fun t => projPt (g t)) u) p.2 = (fderiv \\u211d (fun t => projPt (g t)) u) q.2\\nW863LiftTangent.lean:162:2: error: unsolved goals\\ncase right\\nn : \\u2115\\np : MvPolynomial (Fin (n + 1)) \\u2102\\nz : Coord n\\nhp : (MvPolynomial.eval z) p = 0\\n\\u22a2 fderiv \\u2102 (fun w => (MvPolynomial.eval w) (p * p)) z = 0\\nW863LiftTangent.lean:163:15: error: This simp argument is unused:\\n  map_pow\\n\\nHint: Omit it from the simp argument list.\\n  [apply] simp only [pow_two, fderiv_fun_mul (eval_diff p z) (eval_diff p z), hp, zero_smul, add_zero]\\n\\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\\nW863LiftTangent.lean:163:33: error: This simp argument is unused:\\n  fderiv_fun_mul (eval_diff p z) (eval_diff p z)\\n\\nHint: Omit it from the simp argument list.\\n  [apply] simp only [map_pow, pow_two, hp, zero_smul, add_zero]\\n\\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\\nW863LiftTangent.lean:164:6: error: This simp argument is unused:\\n  hp\\n\\nHint: Omit it from the simp argument list.\\n  [apply] simp only [map_pow, pow_two, fderiv_fun_mul (eval_diff p z) (eval_diff p z), zero_smul, add_zero]\\n\\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\\nW863LiftTangent.lean:164:10: error: This simp argument is unused:\\n  zero_smul\\n\\nHint: Omit it from the simp argument list.\\n  [apply] simp only [map_pow, pow_two, fderiv_fun_mul (eval_diff p z) (eval_diff p z), hp, add_zero]\\n\\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\\nW863LiftTangent.lean:164:21: error: This simp argument is unused:\\n  add_zero\\n\\nHint: Omit it from the simp argument list.\\n  [apply] simp only [map_pow, pow_two, fderiv_fun_mul (eval_diff p z) (eval_diff p z), hp, zero_smul]\\n\\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\\n\", \"stderr\": \"\"}",
+    "2026-12-09T19:58:07.3618434Z W863_SCHEME_COMMAND {\"module\": \"W863ComplexIrrationalGraph\", \"args\": [\"lake\", \"build\", \"Mathlib.Algebra.Module.Prod\", \"Mathlib.Algebra.Module.Submodule.Defs\", \"Mathlib.Data.Complex.Basic\", \"Mathlib.NumberTheory.Real.Irrational\"], \"exit_code\": 0, \"stdout\": \"Build completed successfully (1847 jobs).\\n\", \"stderr\": \"\"}",
+    "2026-12-09T19:58:08.9768549Z W863_SCHEME_COMMAND {\"module\": \"W863ComplexIrrationalGraph\", \"args\": [\"lake\", \"env\", \"lean\", \"-DautoImplicit=false\", \"-DwarningAsError=true\", \"-o\", \".lake/build/lib/lean/W863ComplexIrrationalGraph.olean\", \"W863ComplexIrrationalGraph.lean\"], \"exit_code\": 0, \"stdout\": \"\", \"stderr\": \"\"}",
+    "2026-12-09T19:58:10.9694168Z W863_SCHEME_COMMAND {\"module\": \"W863ComplexIrrationalGraph\", \"args\": [\"lake\", \"env\", \"lean\", \"-DwarningAsError=true\", \"W863SchemeAudit.lean\"], \"exit_code\": 0, \"stdout\": \"W863ComplexIrrationalGraph.line: [propext, Classical.choice, Quot.sound]\\nW863ComplexIrrationalGraph.mem_line: [propext, Classical.choice, Quot.sound]\\nW863ComplexIrrationalGraph.projection_surjective: [propext, Classical.choice, Quot.sound]\\nW863ComplexIrrationalGraph.conjugate_mem_iff: [propext, Classical.choice, Quot.sound]\\nW863ComplexIrrationalGraph.rational_points: [propext, Classical.choice, Quot.sound]\\nW863ComplexIrrationalGraph.one_has_no_rational_lift: [propext, Classical.choice, Quot.sound]\\n\", \"stderr\": \"\"}",
+    "2026-12-09T19:58:10.9721536Z W863_SCHEME_PASSED W863ComplexIrrationalGraph ae2e0d41344b33f69b01d7d785be356d404ac515 6"
+  ],
+  "actual_complex_line": {
+    "source_blob": "ae2e0d41344b33f69b01d7d785be356d404ac515",
+    "source_path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863ComplexIrrationalGraph.lean",
+    "compile_exit": 0,
+    "audit_exit": 0,
+    "warning_as_error": true,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "new_distinct_declarations": [
+      "W863ComplexIrrationalGraph.line",
+      "W863ComplexIrrationalGraph.mem_line",
+      "W863ComplexIrrationalGraph.projection_surjective",
+      "W863ComplexIrrationalGraph.conjugate_mem_iff",
+      "W863ComplexIrrationalGraph.rational_points",
+      "W863ComplexIrrationalGraph.one_has_no_rational_lift"
+    ],
+    "new_distinct_theorems": [
+      "W863ComplexIrrationalGraph.mem_line",
+      "W863ComplexIrrationalGraph.projection_surjective",
+      "W863ComplexIrrationalGraph.conjugate_mem_iff",
+      "W863ComplexIrrationalGraph.rational_points",
+      "W863ComplexIrrationalGraph.one_has_no_rational_lift"
+    ],
+    "prior_eight_module_inventory_blob": "394ca43558d15ffba75cebd26ff7fc2c4f2ec793",
+    "prior_helper_inventory_blob": "903bab14958741e0267585b2a9688599f940f0b4",
+    "classification": "Exact source theorem declarations; no separate kernel type classification. Not registered H1 or H2 acceptance."
+  },
+  "lift_tangent": {
+    "old_blob": "1f3dc0a7f11750c00a73e9eba424f3cebf823ddf",
+    "repair_status": "candidate_native_pending",
+    "reasons": [
+      "Use lambda-form differentiability and explicit branch indentation.",
+      "Replace deprecated zero evaluation.",
+      "Compose typed chain rule evaluations rather than rewriting function syntax.",
+      "Prove square evaluation as a function identity before differentiating."
+    ]
+  },
+  "successor_observations": {
+    "stock_48403897932": "queued",
+    "helper_48403897950": "no jobs returned",
+    "scheme_48403897841": "queued",
+    "census_48404012685": "queued"
+  },
+  "canonical_W390_blob": "f0a656fca1fac385d3a55379097b06f532c0a804",
+  "registered_stock_accepted": false
+}
