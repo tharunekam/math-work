@@ -1,0 +1,101 @@
+name: A325480 original dictionary kernel replay
+on:
+  push:
+    branches: [main]
+    paths: [verification/oeis-a325480/dictionary-nine-d20f94/request.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    name: Native replay seed ${{ matrix.seed }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [26, 27, 28, 29, 30, 31, 32, 33, 34]
+    env:
+      SEED: ${{ matrix.seed }}
+      DRIVER: verification/oeis-a325480/dictionary-nine-d20f94
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: driver
+          persist-credentials: false
+          sparse-checkout: verification/oeis-a325480/dictionary-nine-d20f94
+      - name: Bind the source revisions
+        id: pins
+        run: |
+          python3 -I - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          directory = Path("driver") / os.environ["DRIVER"]
+          request = json.loads((directory / "request.json").read_bytes())
+          assert hashlib.sha256((directory / "nine-pins.json").read_bytes()).hexdigest() == request["pins_sha256"]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              for key in ("archive_commit", "cofactor_commit"):
+                  assert re.fullmatch("[0-9a-f]{40}", request[key])
+                  print(f"{key}={request[key]}", file=output)
+              for key in ("source_prefix", "cofactor_path"):
+                  assert re.fullmatch(r"research/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_.-]+", request[key])
+                  print(f"{key}={request[key]}", file=output)
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.pins.outputs.archive_commit }}
+          path: inputs
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /${{ steps.pins.outputs.source_prefix }}/nine-pins.json
+            /${{ steps.pins.outputs.source_prefix }}/seed-${{ matrix.seed }}/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.pins.outputs.cofactor_commit }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /${{ steps.pins.outputs.cofactor_path }}
+      - name: Install digest-verified Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 4 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Rebuild and replay every original dictionary in this seed
+        env:
+          ARCHIVE_COMMIT: ${{ steps.pins.outputs.archive_commit }}
+          COFACTOR_COMMIT: ${{ steps.pins.outputs.cofactor_commit }}
+          SOURCE_PREFIX: ${{ steps.pins.outputs.source_prefix }}
+          COFACTOR_PATH: ${{ steps.pins.outputs.cofactor_path }}
+        run: |
+          set -euo pipefail
+          test "$(git -C inputs rev-parse HEAD)" = "$ARCHIVE_COMMIT"
+          test "$(git -C worker rev-parse HEAD)" = "$COFACTOR_COMMIT"
+          cmp "inputs/$SOURCE_PREFIX/nine-pins.json" "driver/$DRIVER/nine-pins.json"
+          python3 -I "driver/$DRIVER/replay.py" "$SEED" "inputs/$SOURCE_PREFIX/seed-$SEED" "worker/$COFACTOR_PATH" "$RUNNER_TEMP/result" --jobs 2
+          python3 -I - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          from pathlib import Path
+          row = json.loads((Path(os.environ["RUNNER_TEMP"]) / "result/summary.json").read_bytes())
+          assert row["all_groups"] and len(row["groups"]) == len(row["axioms"]) == len(row["dictionary_objects"]) == row["pins"]["groups"]
+          assert row["data_nodes"] == row["pins"]["nodes"]
+          print(f'Seed {row["seed"]} passed for {len(row["groups"])} original dictionaries and {row["data_nodes"]} nodes.')
+          PY
+      - name: Retain the objects, axiom reports and both native logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a325480-original-dictionaries-seed-${{ matrix.seed }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/result/summary.json
+            ${{ runner.temp }}/result/raw/
+            ${{ runner.temp }}/result/build/*.olean
+            ${{ runner.temp }}/result/build/Owner36DictionaryAudit*.lean
+          retention-days: 30
+          if-no-files-found: warn
