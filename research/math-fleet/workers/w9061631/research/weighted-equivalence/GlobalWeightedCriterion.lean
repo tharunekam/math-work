@@ -63,7 +63,7 @@ theorem bounded_iff {B : ℕ} :
 /-- A finite result through B settles every composite through B² for the
 weighted criterion away from 5, because its smallest prime factor is at most B. -/
 theorem composite_through_square {B n : ℕ}
-    (known : ∀ m : ℕ, 2≤m → m≤B → HasSierpinskiDecomposition m)
+    (known : ∀ m : ℕ, 2 ≤ m → m≤B → HasSierpinskiDecomposition m)
     (low : 2≤n) (high : n≤B^2) (composite : ¬n.Prime) (free : ¬5∣n) : Weighted n := by
   let p := n.minFac
   have hp : p.Prime := Nat.minFac_prime (by omega)
