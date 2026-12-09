@@ -1,0 +1,58 @@
+{
+  "completed_utc": "2026-12-09T19:31:38.863322+00:00",
+  "source_commit": "3226b086850a9a502e81cb124f940393705aafef",
+  "source_blob": "43c005215e2a15714f6d750108d25d2854d89d6b",
+  "source_sha256": "99cb3b28e7a484af3be936c8be15ea402d2404f4c92bd3328d6545345dd7072d",
+  "source_path": "research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/reductions/oeis-a059958.R1.H2.R1.H3.R1.lean",
+  "upstream_target": "reductions/oeis-a059958.R1.H2.R1.H3.R1.lean",
+  "canonical_commit": "011441f1e7a48845896ec6527c08d583be64330e",
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "harness_commit": "b1b135204f05347a8e4a6730816fdbabcd4c662e",
+  "workflow_commit": "8cd86d4fcdd4fd17ea6e464f8c2a01d67fe0a187",
+  "run_id": "48300421243",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "command": [
+    "bash",
+    "tools/check.sh",
+    "reductions/oeis-a059958.R1.H2.R1.H3.R1.lean",
+    "/home/runner/work/math-work/math-work/results/stock-verdict.json"
+  ],
+  "working_directory": "/home/runner/work/math-work/math-work/canonical",
+  "checker_files_sha256": {
+    "check.sh": "c55e2bb843b262dfffc4ec9d13a83c282bd6a21086fa1448fb13e394722b2b1a",
+    "lint.py": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f",
+    "oma_stage.lean": "ccf2bd27bc87570ee91426abbac757757239c7a3087beacadca12d784c4610f4",
+    "oma_audit.lean": "d473a98797e10a52126c5960dcdd64c54fe1fb85124b8c4abecb6428d8da820f"
+  },
+  "checker_exit": 1,
+  "harness_timeout": false,
+  "harness_exit": 1,
+  "seconds": 27.521,
+  "stock_verdict": {
+    "file": "reductions/oeis-a059958.R1.H2.R1.H3.R1.lean",
+    "type": "reduction",
+    "problem": "oeis-a059958.R1.H2.R1.H3.R1",
+    "hypotheses": [
+      "∀ (i : Fin 11) (m : ℕ), 567969628457303709 < m →\n    m ≤ ![11633946302454493380,\n    63802619805897502530,\n    1891859025782808017649,\n    52947359934592422422045,\n    497808175970941461312609,\n    6764261324039879014442009,\n    58230191320850426443427939,\n    1918481460488968448250429329,\n    10554943949396025018696859470,\n    1110055959730226301023786976420,\n    5242673645371019522913412196109] i →\n    i.val + 25 ≤ (m * (m + 1)).primeFactors.card →\n    (∀ (k q : ℕ) (T B : Finset ℕ), 2 ≤ k → T.card = k → k + B.card = i.val + 24 →\n      (∀ p ∈ T, p.Prime) → (∀ p ∈ B, p.Prime) → Disjoint T B →\n      (∏ p ∈ B, p - 1) ≤ k → m * (m + 1) = (∏ p ∈ T, p) * q →\n      (k / (∏ p ∈ B, p - 1)) * q ≤ m) →\n    ∃ r : ℕ, 1 ≤ r ∧ r < m ∧ ∃ S : Finset ℕ, S.card = i.val + 24 ∧\n      (∀ p ∈ S, p.Prime) ∧ (∏ p ∈ S, p) ∣ r * (r + 1)",
+      "∀ n m : ℕ, 35 ≤ n → 567969628457303709 < m →\n    n + 1 ≤ (m * (m + 1)).primeFactors.card →\n    (∀ (k q : ℕ) (T B : Finset ℕ), 2 ≤ k → T.card = k → k + B.card = n →\n      (∀ p ∈ T, p.Prime) → (∀ p ∈ B, p.Prime) → Disjoint T B →\n      (∏ p ∈ B, p - 1) ≤ k → m * (m + 1) = (∏ p ∈ T, p) * q →\n      (k / (∏ p ∈ B, p - 1)) * q ≤ m) →\n    ∃ r : ℕ, 1 ≤ r ∧ r < m ∧ ∃ S : Finset ℕ, S.card = n ∧\n      (∀ p ∈ S, p.Prime) ∧ (∏ p ∈ S, p) ∣ r * (r + 1)"
+    ],
+    "module": "OMAReductions.R_oeis_a059958_R1_H2_R1_H3_R1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_oeis_a059958_R1_H2_R1_H3_R1.main",
+    "imports": "OMAReductions.R_oeis_a059958_R1_H2_R1",
+    "errors": [],
+    "target": "OMA.R_oeis_a059958_R1_H2_R1.H3",
+    "prerequisite": "reductions/oeis-a059958.R1.H2.R1.lean",
+    "needsReduction": "oeis-a059958.R1.H2.R1",
+    "verdict": "rejected",
+    "reason": "does not compile",
+    "log": "OMASubmission_3763.lean:383:4: error: Tactic `apply` failed: could not unify the conclusion of `@Finset.prod_pos`\n  0 < ∏ i ∈ ?s, ?f i\nwith the goal\n  0 < C\n\nNote: The full type of `@Finset.prod_pos` is\n  ∀ {ι : Type ?u.120} {R : Type ?u.119} [inst : CommMonoidWithZero R] [inst_1 : PartialOrder R] [ZeroLEOneClass R]\n    [PosMulStrictMono R] [Nontrivial R] {f : ι → R} {s : Finset ι}, (∀ i ∈ s, 0 < f i) → 0 < ∏ i ∈ s, f i\n\nB : Finset ℕ\nhB : ∀ p ∈ B, 2 ≤ p\nk H : ℕ\nx : ℕ → ℕ\ninside : ∀ j ≤ k, x j ≤ H\nenough : ∏ p ∈ B, p - 1 ≤ k\nC : ℕ := ∏ p ∈ B, p - 1\nq : ℕ := k / C\nL : ℕ := H / q + 1\n⊢ 0 < C\nOMASubmission_3763.lean:404:40: error: Type mismatch\n  Finset.prod_coe_sort B fun p => p - 1\nhas type\n  ∏ i, (↑i - 1) = ∏ i ∈ B, (i - 1)\nbut is expected to have type\n  ∏ p, width p = C\nOMA_AUDIT_34d7d5f1ed28d658f57fa2d0efa3a606\n'OMA.R_oeis_a059958_R1_H2_R1_H3_R1.main' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+  },
+  "accepted": false,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "1e1a0d997534fb85e993dfa4a04867f5cfdf1f6734d31e486b8c70dffd7fdc3f",
+  "filing_status": "PROSPECTIVE_UNCLAIMED"
+}
