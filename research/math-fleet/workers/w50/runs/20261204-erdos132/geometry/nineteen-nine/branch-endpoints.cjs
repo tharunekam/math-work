@@ -1,7 +1,7 @@
 'use strict';
 const {graphOrbits}=require('./seventeen-diameter-endpoints.cjs');
 const {congruentFrames}=require('../../certificates/seventeen-diameter-graphs/verify_twelve_strong.js');
-function rangeProp({m:n,w:edges,seed},cap=11){const K=9;
+function rangeProp({m:n,w:edges,seed},cap=11,K=9){
  const ids=Array.from({length:n},()=>Array(n).fill(-1)),pairs=[];
  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){ids[i][j]=ids[j][i]=pairs.length;pairs.push([i,j]);}
  const top=1<<(K-1),dom=Array(pairs.length).fill(top-1);
@@ -48,10 +48,11 @@ function decide(n,edges,grade,limit) {
  }
  search(root.domains);return {nodes,leaves,frontier};
 }
-const grade=congruentFrames(rangeProp,11,9);
-module.exports={rangeProp,decide};
+function makeGrade(cap,K=9){return congruentFrames(arg=>rangeProp(arg,cap,K),cap,9);}
+module.exports={rangeProp,decide,makeGrade};
 if(require.main===module){
  const n=Number(process.argv[2]||16),limit=Number(process.argv[3]||10000);
+ const cap=Number(process.argv[4]||(n===15?10:11)),grade=makeGrade(cap);
  const rows=graphOrbits(n).map((e,i)=>({i,...decide(n,e,grade,limit)}));
- console.log(JSON.stringify({n,limit,rows}));
+ console.log(JSON.stringify({n,cap,limit,rows}));
 }
