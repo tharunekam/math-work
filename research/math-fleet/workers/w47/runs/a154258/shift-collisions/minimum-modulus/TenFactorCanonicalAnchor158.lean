@@ -734,7 +734,7 @@ def closure : Finset Nat :=
 
 def support : Finset Nat := (Finset.range 255).filter (fun index => 158 ≤ index)
 
-def choiceForDivisor (divisor : Nat) : Nat :=
+def choiceForDivisor (_divisor : Nat) : Nat :=
   0
 
 theorem factorizations :
