@@ -1,0 +1,83 @@
+{
+  "result": "success",
+  "statement": "For every natural prime p dividing 53^(2^18)+1 with p % 1048576 = 524289, (p+1).factorization 53 = 0.",
+  "source_commit": "3340bdb972c8bc83f0a302563ac461f14dc3ff32",
+  "source_url": "https://github.com/tharunekam/math-work/tree/3340bdb972c8bc83f0a302563ac461f14dc3ff32/verification/erdos1052/level18-seed/stage2/",
+  "original_source_commit": "43fb798da6ba7b2d0d62a60e01b4b023a32915bd",
+  "workflow": {
+    "run_id": 48190109438,
+    "job_id": 147915396623,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/48190109438",
+    "job_url": "https://github.com/tharunekam/math-work/actions/runs/48190109438/job/147915396623",
+    "event": "push",
+    "runner": "windows-2022",
+    "started_utc": "2026-12-09T00:03:30Z",
+    "completed_utc": "2026-12-09T00:06:19Z"
+  },
+  "toolchain": {
+    "version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "release_sha256": "f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
+  },
+  "modules": {
+    "SeedResidues": {
+      "source_sha256": "aca9c302ac6bb4021d697bbcf525be90e570bf3b9a83e9754c37fe10ca1a14ee",
+      "olean_sha256": "d37073f6201028e610477e3860c8219fcd8cd8d481a57393b42b978daf5c7986"
+    },
+    "SeedExponent": {
+      "source_sha256": "b43c57a3c091fc5a75c6e2cb7f02fee248c2614cf45992a3e5a71f39455f5144",
+      "olean_sha256": "72242a7ac0cc3ef48aab74a4e46ebe7934fe5c76be9ea1c5f240d8dea78ed2f4"
+    },
+    "SeedOrder": {
+      "source_sha256": "91fb9269d5c499a96909d4d4a9608b738ea1fd239e2a741ae9b191439612caac",
+      "olean_sha256": "9599349322dd4de8ee663648ae63f5f2500a58ee78a49001b4b33dba6b391e7b"
+    },
+    "NonDonorCore": {
+      "source_sha256": "3ef1a5f4c97f61bd1a7f7949150a5e62042cacae3c9b05ed7382c95caf9a760c",
+      "olean_sha256": "416560d36fb558b2e88884c047719785e5896d01227bcd2a9655a872ec17cfe6"
+    },
+    "NonDonorPrime": {
+      "source_sha256": "3356b33f8b2436fd2e7b5d4c73cc8219c06f21ef4b8fa69438378ee78eee9e7c",
+      "olean_sha256": "c8b7d009dfa5b2268f1f681d178cd1aa21b36ee382d073adb81c401e53cad893"
+    }
+  },
+  "commands": {
+    "compile": "lean -j1 -DwarningAsError=true -o <module>.olean <module>.lean",
+    "kernel": "leanchecker NonDonorPrime",
+    "axioms": "lean -j1 -DwarningAsError=true PrimeAudit.lean"
+  },
+  "exit_codes": {
+    "version": 0,
+    "formal": 0,
+    "mathlib": 0,
+    "compile-SeedResidues": 0,
+    "compile-SeedExponent": 0,
+    "compile-SeedOrder": 0,
+    "compile-NonDonorCore": 0,
+    "compile-NonDonorPrime": 0,
+    "kernel-NonDonorPrime": 0,
+    "prime-axioms": 0
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_reports": [
+    "'NonDonorPrime.base_nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'NonDonorPrime.prime_nonsquare_mod53' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'NonDonorPrime.successor_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'NonDonorPrime.valuation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "artifact": {
+    "id": 16230409692,
+    "url": "https://github.com/tharunekam/math-work/actions/runs/48190109438/artifacts/16230409692",
+    "sha256": "d13015e7c28e879602e535369886f415f14d10a40ebcb392cbd85d3950cbf076",
+    "size_bytes": 11625,
+    "embedded_verdict_sha256": "c537b32474c001cd6a0ab821423bbbfa09b75f61834a66415508fac26b5057bb",
+    "observations": "Downloaded archive matched GitHub SHA256 and passed ZIP CRC validation. The five archived inputs and ten archived log files matched their recorded hashes. Object hashes are compiler-run measurements included in native/verdict.json."
+  }
+}
