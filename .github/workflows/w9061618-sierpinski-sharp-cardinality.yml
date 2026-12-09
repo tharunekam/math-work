@@ -1,4 +1,4 @@
-name: Verify the sharp-width 467-family Sierpinski construction
+name: Verify the sharp-width 462-family Sierpinski construction
 on:
   push:
     branches: [research/math-fleet/w9061618]
@@ -55,7 +55,7 @@ jobs:
         run: |
           python -X utf8 -I -c "import runpy; runpy.run_path('proven-setup/research/math-fleet/workers/w9061608/checker/prepare.py')['prepare_formal']()"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Prove the 467-family bounded cover and its exact width
+      - name: Prove the 462-family bounded cover and its exact width
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061618/verification/check-sierpinski-sharp-cardinality.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
