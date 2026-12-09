@@ -353,5 +353,125 @@ function emitLean(records, namespace = 'Erdos132.ObserverGramCertificates') {
   return {source: lines.join('\n'), exports};
 }
 
-module.exports = {primeKeys, gramRows, cubicProduct, findCertificate, verifyCertificate, emitLean};
+
+function degreeKeys(colors, degree) {
+  const result = [];
+  function visit(remaining, first, key) {
+    if (!remaining) {
+      result.push(key);
+      return;
+    }
+    for (let color = first; color < colors; color++) {
+      const next = key * primeKeys[color];
+      if (!Number.isSafeInteger(next)) throw Error('monomial key exceeds exact integer range');
+      visit(remaining - 1, color, next);
+    }
+  }
+  visit(degree, 0, 1);
+  return result;
+}
+
+function multiplySparse(left, right) {
+  const result = new Map();
+  for (const [a, x] of left) {
+    for (const [b, y] of right) {
+      const key = a * b;
+      if (!Number.isSafeInteger(key)) throw Error('monomial key exceeds exact integer range');
+      const value = (result.get(key) || 0n) + x * y;
+      if (value) result.set(key, value);
+      else result.delete(key);
+    }
+  }
+  return result;
+}
+
+function sparseFactor(factor) {
+  const polynomial = new Map([[primeKeys[factor[0]], 1n]]);
+  if (factor[1]) {
+    const key = primeKeys[factor[1] - 1];
+    const value = (polynomial.get(key) || 0n) - 1n;
+    if (value) polynomial.set(key, value);
+    else polynomial.delete(key);
+  }
+  return polynomial;
+}
+
+function liftedGramSpan(word, sites, colors, degree) {
+  if (degree < 3) throw Error('Gram multiples require degree at least three');
+  const data = gramRows(word, sites, colors);
+  const keys = degreeKeys(colors, degree);
+  const positions = new Map(keys.map((key, i) => [key, i]));
+  const weights = degreeKeys(colors, degree - 3);
+  const rows = [];
+  data.rows.forEach((minor, minorIndex) => {
+    const polynomial = sparseRow(data, minor.coefficients);
+    for (const weight of weights) {
+      const coefficients = Array(keys.length).fill(0);
+      for (const [key, coefficient] of polynomial) coefficients[positions.get(key * weight)] = Number(coefficient);
+      rows.push({coefficients, minorIndex, weight});
+    }
+  });
+  return {data, degree, keys, positions, rows, modular: modularBasis(rows)};
+}
+
+function proveTarget(span, target, factors) {
+  let product = new Map(target.map(([key, coefficient]) => [key, BigInt(coefficient)]));
+  for (const factor of factors) product = multiplySparse(product, sparseFactor(factor));
+  const right = Array(span.keys.length).fill(0);
+  for (const [key, coefficient] of product) {
+    if (!span.positions.has(key)) throw Error('target has wrong homogeneous degree');
+    if (!Number.isSafeInteger(Number(coefficient))) throw Error('target coefficient exceeds safe modular input range');
+    right[span.positions.get(key)] = Number(coefficient);
+  }
+  if (!span.modular.contains(right)) return null;
+  const selected = span.modular.selected.map(i => span.rows[i]);
+  const matrix = span.modular.pivots.map(column => selected.map(row => row.coefficients[column]));
+  const witness = solveIntegerSystem(matrix, span.modular.pivots.map(column => right[column]));
+  const residual = right.map(x => BigInt(x) * witness.scale);
+  const combination = new Map();
+  selected.forEach((row, i) => {
+    const coefficient = witness.coefficients[i];
+    if (!coefficient) return;
+    row.coefficients.forEach((value, column) => residual[column] -= coefficient * BigInt(value));
+    if (!combination.has(row.minorIndex)) combination.set(row.minorIndex, new Map());
+    const polynomial = combination.get(row.minorIndex);
+    polynomial.set(row.weight, (polynomial.get(row.weight) || 0n) + coefficient);
+  });
+  if (residual.some(value => value !== 0n)) return null;
+  const terms = [...combination].map(([index, polynomial]) => {
+    const minor = span.data.rows[index];
+    return {base: minor.base, rows: minor.rows, columns: minor.columns,
+      weight: [...polynomial].filter(([, value]) => value !== 0n).map(([key, value]) => [key, String(value)])};
+  });
+  return {sites: span.data.sites, colors: span.data.colors, word: span.data.word.join(''),
+    target: target.map(([key, coefficient]) => [key, String(coefficient)]),
+    scale: String(witness.scale), nonzeroFactors: factors, terms,
+    discovery: {prime: span.modular.prime, rank: selected.length, degree: span.degree}};
+}
+
+
+function verifyTarget(certificate) {
+  const {colors, nonzeroFactors} = certificate;
+  if (!BigInt(certificate.scale)) return false;
+  if (nonzeroFactors.some(([a, b]) => !Number.isInteger(a) || !Number.isInteger(b) ||
+      a < 0 || a >= colors || b < 0 || b > colors || b === a + 1)) return false;
+  const data = gramRows(certificate.word, certificate.sites, colors);
+  const lookup = new Map(data.rows.map(row =>
+    [JSON.stringify([row.base, row.rows, row.columns]), sparseRow(data, row.coefficients)]));
+  let left = new Map(certificate.target.map(([key, value]) =>
+    [key, BigInt(value) * BigInt(certificate.scale)]));
+  for (const factor of nonzeroFactors) left = multiplySparse(left, sparseFactor(factor));
+  for (const term of certificate.terms) {
+    const minor = lookup.get(JSON.stringify([term.base, term.rows, term.columns]));
+    if (!minor) return false;
+    const weight = new Map(term.weight.map(([key, value]) => [key, BigInt(value)]));
+    left = addWeightedPolynomial(left, multiplySparse(weight, minor), -1n);
+  }
+  return left.size === 0;
+}
+
+module.exports = {primeKeys, gramRows, cubicProduct, findCertificate, verifyCertificate,
+  emitLean, liftedGramSpan, proveTarget, verifyTarget, multiplySparse, sparseFactor};
+
+
 
