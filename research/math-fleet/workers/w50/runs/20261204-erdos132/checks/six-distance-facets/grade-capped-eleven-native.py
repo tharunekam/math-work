@@ -76,6 +76,20 @@ summary={"worker_commit":head,"lean":version,"formal":formal,"mathlib":mathlib,"
          "stage":stage,"shard":shard,"targets":targets,"closure":len(need),"artifacts":{},"modules":{}}
 save(receipt/"source-closure.json",{n:{"blob":source[n],"imports":deps[n],"generated":generated[n]} for n in sorted(need)})
 accepted={};candidates={};done_artifacts=set();status={}
+# Some separate finite checkers need only the stock Lean distribution. Their
+# receipts consequently have no project or Mathlib revision. Reuse one only
+# when every external import in its actual source closure belongs to Lean.
+from functools import lru_cache
+@lru_cache(None)
+def stock_closure(n):
+    raw=(work/(n+".lean")).read_text(encoding="utf8")
+    lines=re.findall(r"^(?:(?:public|private|meta) )*import ([^\\n]+)$",raw,re.M)
+    for line in lines:
+        for module in line.split("--",1)[0].split():
+            if module not in deps[n] and module.split(".")[0] not in {"Init","Std","Lean"}:
+                return False
+    return all(stock_closure(d) for d in deps[n])
+
 axiom_re=re.compile(r"^'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",re.M)
 allowed={"propext","Classical.choice","Quot.sound"}
 def parsed_axes(stdout):
@@ -95,6 +109,8 @@ def api(url):
 donors=json.loads(committed(packet/"capped-eleven-native-donors.json"))
 if unrestricted:
     donors.update(json.loads(committed(packet/"uncapped-eleven-donors.json")))
+    if stage.startswith("compact_"):
+        donors.update(json.loads(committed(packet/"twelve-site-native-donors.json")))
 same_run=int(os.environ.get("GITHUB_RUN_ID","0"))
 def refresh():
     requested={int(k):v for k,v in donors.items()}
@@ -129,11 +145,12 @@ def refresh():
                         report=json.loads(z.read(rec))
                         tool=str(report.get("compiler",report.get("lean",report.get("lean_version",""))))
                         if compiler not in tool:continue
-                        if unrestricted and (report.get("formal")!=formal or report.get("mathlib")!=mathlib):continue
+                        stock_only=unrestricted and (report.get("formal")!=formal or report.get("mathlib")!=mathlib)
                         reprs=report.get("modules",{})
                         if not isinstance(reprs,dict):continue
                         for n,item in reprs.items():
                             if n not in need or not isinstance(item,dict):continue
+                            if stock_only and not stock_closure(n):continue
                             if item.get("exit",item.get("exit_status",1))!=0 or item.get("accepted",True) is False:continue
                             expect=item.get("olean_sha256",item.get("object_sha256"))
                             loghash=item.get("stdout_sha256")
