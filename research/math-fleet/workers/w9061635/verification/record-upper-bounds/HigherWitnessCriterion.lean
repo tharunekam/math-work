@@ -4,9 +4,12 @@ namespace WilsonHigher
 
 open Finset OMA.S_oeis_a059958
 
+/-- The numerical endpoint of the registered high-record window. -/
+def witness : ℕ := 567969628457303709
+
 /-- Exactly the witness conclusion of the registered high-record reduction at a single index. -/
 def AtLevel (n : ℕ) : Prop :=
-  ∀ m : ℕ, RecordSearch.witness < m → n + 1 ≤ (m * (m + 1)).primeFactors.card →
+  ∀ m : ℕ, witness < m → n + 1 ≤ (m * (m + 1)).primeFactors.card →
     (∀ S : Finset ℕ, S.card = n → S ⊆ (m * (m + 1)).primeFactors →
       let D := ∏ p ∈ S, p
       D = m ∨ D = m + 1 ∨ 2 * m + 1 ≤ D) →
@@ -41,7 +44,7 @@ theorem atLevel_iff_wilson (n : ℕ) (hn : 24 ≤ n)
   intro witnesses
   obtain ⟨hpos, hge⟩ := Record23.least_spec n
   change n ≤ ((a n) * (a n + 1)).primeFactors.card at hge
-  have hw : RecordSearch.witness < a n := by
+  have hw : witness < a n := by
     by_contra! bounded
     have hlt := RecordSearch.no_level24_of_reject checked (a n) hpos bounded
     change ((a n) * (a n + 1)).primeFactors.card < 24 at hlt
