@@ -1,4 +1,4 @@
-name: Verify Sun six-family exact residue classes for arbitrary positive moduli
+name: Verify the corrected Fibonacci zero rank and both prime and composite starting classes
 on:
   push:
     branches: [verification/w47-six-composite-rank-classes]
@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 85
     steps:
       - name: Preserve the exact source blobs
@@ -16,7 +16,7 @@ jobs:
           git config --global core.autocrlf false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: f9f796815d3081f597493b8832d2ec27843707ea
+          ref: 98aa4134564dcde8ae49a9891d7394ae6f88ec56
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -62,11 +62,20 @@ jobs:
       - name: Check arbitrary-modulus classification and exactly two classes at primes at least five
         shell: bash
         env:
-          SOURCE_PIN: 'f9f796815d3081f597493b8832d2ec27843707ea'
+          SOURCE_PIN: '98aa4134564dcde8ae49a9891d7394ae6f88ec56'
           PYTHONUTF8: 1
         run: |
           set -euo pipefail
           python3 -I -X utf8 'proof/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/long-progressions/maximum-common-prime/check-composite-classes.py'
+      - name: Retain each native command, source digest, stdout, and outcome
+        if: always()
+        run: |
+          python3 -I - <<'PY'
+          from pathlib import Path
+          for p in sorted(Path("results").glob("*.json")):
+              if p.name != "complete-modulus-orbits.json":
+                  print("SUN_NATIVE_RECEIPT "+p.name+" "+p.read_bytes().hex(),flush=True)
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
