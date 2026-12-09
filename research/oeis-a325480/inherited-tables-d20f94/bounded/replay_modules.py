@@ -79,7 +79,7 @@ def main():
     if "version 4.33.1," not in version or GIT_COMMIT not in version:
         parser.error("release 4.33.1 at the expected commit is required")
     release = Path(subprocess.check_output([str(lean), "--print-prefix"], text=True).strip())
-    checker = release / "bin/leanchecker"
+    checker = Path(shutil.which("leanchecker") or release / "bin/leanchecker")
     out_env = {**os.environ, "PATH": str(lean.parent) + os.pathsep + os.environ["PATH"],
                "LEAN_PATH": str(out), "LEAN_NUM_THREADS": "1", "MALLOC_ARENA_MAX": "1"}
     if not checker.is_file():
@@ -108,7 +108,7 @@ def main():
                            "dynlibs": [], "plugins": [], "options": {}})
         obj = out / (m + ".olean")
         command = [str(lean), "--setup=" + setup.name, "--root=.", "-DElab.async=false",
-                   "-j1", "-M1350", "-DwarningAsError=true", "-o", obj.name, m + ".lean"]
+                   "-j1", "-DwarningAsError=true", "-o", obj.name, m + ".lean"]
         row["compile"] = checked_run(command, out, out_env, m + ".compile")
         if not obj.exists() or not obj.stat().st_size:
             raise RuntimeError(f"{m}: compiler produced no nonempty object")

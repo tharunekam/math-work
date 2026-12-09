@@ -1,0 +1,81 @@
+name: Replay the A325480 original and bounded authenticator on Windows
+on:
+  push:
+    branches: [verification/oeis-a325480-bounded-inherited-d20f94]
+    paths:
+      - '.github/workflows/a325480-original-windows-d20f94.yml'
+      - 'research/oeis-a325480/inherited-tables-d20f94/bounded/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2025
+    timeout-minutes: 335
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - name: Preserve source bytes
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: driver
+          persist-credentials: false
+          sparse-checkout: research/oeis-a325480/inherited-tables-d20f94
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6b74b5e3c7c09f3e1ca641043cdd518eb33cb97a
+          path: original
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061626/experiments/cofactor-oracle/oracle-family-checkpoint.tar.gz
+            /research/math-fleet/workers/w9061626/experiments/coset-words/word-certificate-checkpoint.tar.gz
+      - name: Install the hash-verified Windows release and collect the two pinned archives
+        id: setup
+        shell: pwsh
+        timeout-minutes: 35
+        run: |
+          $loader = 'native-loader/research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py'
+          if ((git hash-object $loader) -ne '8c0b8fb00eb8392100d37c716d3695d96b1bbb6f') { throw 'Unexpected native loader' }
+          python -X utf8 -I -c "import runpy,sys,os; x=runpy.run_path(sys.argv[1]); x['TEMP'].mkdir(parents=True, exist_ok=True); lean=x['toolchain'](); open(os.environ['GITHUB_PATH'],'a',encoding='utf-8').write(str(lean.parent)+'\n')" $loader
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force archives | Out-Null
+          Copy-Item original/research/math-fleet/workers/w9061626/experiments/cofactor-oracle/oracle-family-checkpoint.tar.gz archives/
+          Copy-Item original/research/math-fleet/workers/w9061626/experiments/coset-words/word-certificate-checkpoint.tar.gz archives/
+      - name: Verify the exact seven original sources and their proof objects
+        id: original
+        shell: pwsh
+        timeout-minutes: 120
+        run: |
+          python -X utf8 -I driver/research/oeis-a325480/inherited-tables-d20f94/bounded/check_original.py --receipt driver/research/oeis-a325480/inherited-tables-d20f94/verification.json --archives archives --results original-results
+          exit $LASTEXITCODE
+      - name: Verify all bounded modules and their independent kernel checks
+        if: always() && !cancelled() && steps.setup.outcome == 'success'
+        shell: pwsh
+        timeout-minutes: 155
+        run: |
+          python -X utf8 -I driver/research/oeis-a325480/inherited-tables-d20f94/bounded/verify.py archives/oracle-family-checkpoint.tar.gz archives/word-certificate-checkpoint.tar.gz bounded-results
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: a325480-windows-table-proofs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            original-results/
+            bounded-results/objects/*.json
+            bounded-results/objects/*.log
+            bounded-results/objects/*.olean
+          retention-days: 30
