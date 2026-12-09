@@ -70,7 +70,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           lean --version | tee ../receipt/compiler.txt
-          rg -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipt/compiler.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipt/compiler.txt
           lake exe cache get
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           lake env python3 -c 'import os; from pathlib import Path; print(os.pathsep.join(str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep)))' > ../receipt/mathlib-path.txt
