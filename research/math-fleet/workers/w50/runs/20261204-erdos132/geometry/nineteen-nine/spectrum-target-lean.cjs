@@ -32,7 +32,7 @@ function expression(target, colors, reflected) {
     for (const variable of variables.slice(1)) {
       product = reflected ? '(mul ' + product + ' ' + variable + ')' : '(' + product + ' * ' + variable + ')';
     }
-    return reflected ? '(mul (constant ' + coefficient + ') ' + product + ')' :
+    return reflected ? '(mul (constant (' + coefficient + ')) ' + product + ')' :
       '((' + coefficient + ' : ℝ) * ' + product + ')';
   });
   if (!terms.length) return reflected ? '(constant 0)' : '(0 : ℝ)';

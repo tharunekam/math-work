@@ -14,7 +14,7 @@ private abbrev tbl := table 7 7 0x6449b61663281000
 private def codes : List Nat := [0x3213210, 0x3216210, 0x6216210, 0x3214310, 0x4314310, 0x3215310, 0x5215310, 0x6215310, 0x4315310, 0x5315310, 0x3216310, 0x4216310, 0x6216310, 0x4316310, 0x5316310, 0x5215410, 0x5315410, 0x6315410, 0x5415410, 0x6216410, 0x5316410, 0x5216510, 0x6216510, 0x5316510, 0x6516510, 0x6314320, 0x6514320, 0x5315320, 0x6315320, 0x6515320, 0x5416320, 0x5216520, 0x6216520, 0x6526520, 0x4315430, 0x6515430, 0x5435430, 0x5416530]
 private def bank : List Poly := codes.map (minor tbl)
 
-def target : Poly := (add (mul (constant 1) (indeterminate (primeKey 1))) (mul (constant -3) (indeterminate (primeKey 0))))
+def target : Poly := (add (mul (constant (1)) (indeterminate (primeKey 1))) (mul (constant (-3)) (indeterminate (primeKey 0))))
 
 private theorem minor_0 : bank.getD 0 [] = [(18, -2), (30, 4), (42, 4), (50, -2), (70, 4), (98, -2), (105, -2)] := by decide +kernel
 private theorem minor_1 : bank.getD 1 [] = [(18, -2), (42, 2), (50, -2), (70, 2), (75, 1), (78, 2), (105, -1), (130, 2), (182, -2), (195, -1)] := by decide +kernel
@@ -263,7 +263,7 @@ private abbrev tbl := table 7 7 0x6449b61663281000
 private def codes : List Nat := [0x3213210, 0x3216210, 0x6216210, 0x3214310, 0x4314310, 0x3215310, 0x6215310, 0x4315310, 0x5315310, 0x3216310, 0x5216310, 0x6216310, 0x4316310, 0x5316310, 0x5315410, 0x6315410, 0x5415410, 0x6216410, 0x5316410, 0x5216510, 0x6216510, 0x6316510, 0x6516510, 0x5315320, 0x6315320, 0x6415320, 0x6515320, 0x5216520, 0x6216520, 0x6526520, 0x6515430, 0x5435430, 0x5416530]
 private def bank : List Poly := codes.map (minor tbl)
 
-def target : Poly := (add (add (mul (constant 3) (indeterminate (primeKey 2))) (mul (constant -1) (indeterminate (primeKey 6)))) (mul (constant 1) (indeterminate (primeKey 0))))
+def target : Poly := (add (add (mul (constant (3)) (indeterminate (primeKey 2))) (mul (constant (-1)) (indeterminate (primeKey 6)))) (mul (constant (1)) (indeterminate (primeKey 0))))
 
 private theorem minor_0 : bank.getD 0 [] = [(18, -2), (30, 4), (42, 4), (50, -2), (70, 4), (98, -2), (105, -2)] := by decide +kernel
 private theorem minor_1 : bank.getD 1 [] = [(18, -2), (42, 2), (50, -2), (70, 2), (75, 1), (78, 2), (105, -1), (130, 2), (182, -2), (195, -1)] := by decide +kernel
@@ -487,7 +487,7 @@ private abbrev tbl := table 7 7 0x6449b61663281000
 private def codes : List Nat := [0x3213210, 0x5215210, 0x3216210, 0x6216210, 0x3214310, 0x4314310, 0x5215310, 0x6215310, 0x4315310, 0x5315310, 0x3216310, 0x5216310, 0x6216310, 0x4316310, 0x5316310, 0x5215410, 0x5315410, 0x6315410, 0x5415410, 0x6216410, 0x5316410, 0x5216510, 0x6216510, 0x5316510, 0x6316510, 0x5416510, 0x6516510, 0x6314320, 0x6514320, 0x5315320, 0x6315320, 0x6415320, 0x6515320, 0x5416320, 0x5216520, 0x6216520, 0x5316520, 0x6526520, 0x4315430, 0x5315430, 0x5415430, 0x6515430, 0x5435430, 0x5416530]
 private def bank : List Poly := codes.map (minor tbl)
 
-def target : Poly := (add (add (mul (constant 3) (indeterminate (primeKey 3))) (mul (constant 1) (indeterminate (primeKey 6)))) (mul (constant -8) (indeterminate (primeKey 0))))
+def target : Poly := (add (add (mul (constant (3)) (indeterminate (primeKey 3))) (mul (constant (1)) (indeterminate (primeKey 6)))) (mul (constant (-8)) (indeterminate (primeKey 0))))
 
 private theorem minor_0 : bank.getD 0 [] = [(18, -2), (30, 4), (42, 4), (50, -2), (70, 4), (98, -2), (105, -2)] := by decide +kernel
 private theorem minor_1 : bank.getD 1 [] = [(20, -2), (30, 4), (45, -2), (75, -2), (110, 4), (165, 4), (605, -2)] := by decide +kernel
@@ -766,7 +766,7 @@ private abbrev tbl := table 7 7 0x6449b61663281000
 private def codes : List Nat := [0x3213210, 0x3216210, 0x6216210, 0x3214310, 0x4314310, 0x3215310, 0x5215310, 0x6215310, 0x4315310, 0x5315310, 0x3216310, 0x4216310, 0x6216310, 0x4316310, 0x5316310, 0x5215410, 0x5315410, 0x6315410, 0x5415410, 0x6216410, 0x5316410, 0x5216510, 0x6216510, 0x5316510, 0x6516510, 0x6314320, 0x6514320, 0x5315320, 0x6315320, 0x6415320, 0x6515320, 0x5416320, 0x5216520, 0x6216520, 0x6526520, 0x4315430, 0x6515430, 0x5435430, 0x5416530]
 private def bank : List Poly := codes.map (minor tbl)
 
-def target : Poly := (add (add (mul (constant 1) (indeterminate (primeKey 4))) (mul (constant 1) (indeterminate (primeKey 6)))) (mul (constant -9) (indeterminate (primeKey 0))))
+def target : Poly := (add (add (mul (constant (1)) (indeterminate (primeKey 4))) (mul (constant (1)) (indeterminate (primeKey 6)))) (mul (constant (-9)) (indeterminate (primeKey 0))))
 
 private theorem minor_0 : bank.getD 0 [] = [(18, -2), (30, 4), (42, 4), (50, -2), (70, 4), (98, -2), (105, -2)] := by decide +kernel
 private theorem minor_1 : bank.getD 1 [] = [(18, -2), (42, 2), (50, -2), (70, 2), (75, 1), (78, 2), (105, -1), (130, 2), (182, -2), (195, -1)] := by decide +kernel
@@ -1020,7 +1020,7 @@ private abbrev tbl := table 7 7 0x6449b61663281000
 private def codes : List Nat := [0x3213210, 0x5215210, 0x3216210, 0x6216210, 0x3214310, 0x4314310, 0x3215310, 0x5215310, 0x6215310, 0x4315310, 0x5315310, 0x3216310, 0x4216310, 0x5216310, 0x6216310, 0x4316310, 0x5316310, 0x5215410, 0x5315410, 0x6315410, 0x5415410, 0x6216410, 0x5316410, 0x5216510, 0x6216510, 0x5316510, 0x6316510, 0x5416510, 0x6516510, 0x6314320, 0x6514320, 0x5315320, 0x6315320, 0x6415320, 0x6515320, 0x5416320, 0x5216520, 0x6216520, 0x5316520, 0x6526520, 0x4315430, 0x5315430, 0x5415430, 0x6515430, 0x5435430, 0x5416530]
 private def bank : List Poly := codes.map (minor tbl)
 
-def target : Poly := (add (mul (constant 3) (indeterminate (primeKey 5))) (mul (constant -11) (indeterminate (primeKey 0))))
+def target : Poly := (add (mul (constant (3)) (indeterminate (primeKey 5))) (mul (constant (-11)) (indeterminate (primeKey 0))))
 
 private theorem minor_0 : bank.getD 0 [] = [(18, -2), (30, 4), (42, 4), (50, -2), (70, 4), (98, -2), (105, -2)] := by decide +kernel
 private theorem minor_1 : bank.getD 1 [] = [(20, -2), (30, 4), (45, -2), (75, -2), (110, 4), (165, 4), (605, -2)] := by decide +kernel
@@ -1309,7 +1309,7 @@ private abbrev tbl := table 7 7 0x6449b61663281000
 private def codes : List Nat := [0x3213210, 0x3216210, 0x6216210, 0x3214310, 0x4314310, 0x3215310, 0x5215310, 0x6215310, 0x4315310, 0x5315310, 0x3216310, 0x6216310, 0x4316310, 0x5316310, 0x5215410, 0x5315410, 0x6315410, 0x5415410, 0x6216410, 0x5316410, 0x5216510, 0x6216510, 0x5316510, 0x6316510, 0x6516510, 0x6314320, 0x6514320, 0x5315320, 0x6315320, 0x6415320, 0x6515320, 0x5416320, 0x5216520, 0x6216520, 0x6526520, 0x4315430, 0x6515430, 0x5435430, 0x5416530, 0x6516530]
 private def bank : List Poly := codes.map (minor tbl)
 
-def target : Poly := (add (add (mul (constant 1) (mul (indeterminate (primeKey 6)) (indeterminate (primeKey 6)))) (mul (constant -9) (mul (indeterminate (primeKey 0)) (indeterminate (primeKey 6))))) (mul (constant 12) (mul (indeterminate (primeKey 0)) (indeterminate (primeKey 0)))))
+def target : Poly := (add (add (mul (constant (1)) (mul (indeterminate (primeKey 6)) (indeterminate (primeKey 6)))) (mul (constant (-9)) (mul (indeterminate (primeKey 0)) (indeterminate (primeKey 6))))) (mul (constant (12)) (mul (indeterminate (primeKey 0)) (indeterminate (primeKey 0)))))
 
 private theorem minor_0 : bank.getD 0 [] = [(18, -2), (30, 4), (42, 4), (50, -2), (70, 4), (98, -2), (105, -2)] := by decide +kernel
 private theorem minor_1 : bank.getD 1 [] = [(18, -2), (42, 2), (50, -2), (70, 2), (75, 1), (78, 2), (105, -1), (130, 2), (182, -2), (195, -1)] := by decide +kernel

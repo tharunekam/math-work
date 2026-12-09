@@ -10,7 +10,34 @@ function vector(values) {
   return '![' + values.map(value => Array.isArray(value) ? vector(value) : String(value)).join(', ') + ']';
 }
 
-function emit(input) {
+function polynomial(coefficients) {
+  let value = '(constant (' + coefficients.at(-1) + '))';
+  for (let i = coefficients.length - 2; i >= 0; i--) {
+    value = '(add (constant (' + coefficients[i] + ')) (mul variable ' + value + '))';
+  }
+  return value;
+}
+
+function realPolynomial(coefficients) {
+  const terms = coefficients.map((coefficient, degree) => {
+    if (BigInt(coefficient) === 0n) return null;
+    return '(' + coefficient + ' : ℝ)' +
+      (degree === 0 ? '' : degree === 1 ? '*t' : '*t^' + degree);
+  }).filter(Boolean);
+  return terms.join(' + ') || '(0 : ℝ)';
+}
+
+function emit(input, namespace = 'Erdos132.CoreTwentyNineQuadraticFiber') {
+  if (!/^[A-Za-z0-9_.]+$/.test(namespace)) throw Error('invalid namespace');
+  if (input.cases.length !== 343 || input.cases.some((item, i) =>
+      item.triple.join('') !== [Math.floor(i / 49), Math.floor(i / 7) % 7, i % 7].join(''))) {
+    throw Error('incomplete or unordered observer triples');
+  }
+  const survivors = input.cases.filter(item => item.kind === 'survivor').map(item => item.triple.join(''));
+  if (survivors.length !== 2) throw Error('this emitter expects two surviving profiles');
+  const rootExpression = realPolynomial(input.polynomial);
+  const conclusion = survivors.map(digits => '(a = ' + digits[0] +
+    ' ∧ b = ' + digits[1] + ' ∧ c = ' + digits[2] + ')').join(' ∨ ');
   const matrix = Array.from({length: 6}, () => Array(6).fill(0));
   let position = 0;
   for (let i = 0; i < 6; i++) {
@@ -18,22 +45,15 @@ function emit(input) {
   }
   const lines = [
     'import TrilaterationPolynomial', '',
-    'namespace Erdos132.CoreTwentyNineQuadraticFiber', '',
+    'namespace ' + namespace, '',
     'open Erdos132.ReflectedSparse Erdos132.TrilaterationPolynomial', '',
     'set_option maxHeartbeats 0',
     'set_option maxRecDepth 150000', '',
     'def at (t : ℝ) : Nat → ℝ := fun _ => t',
     'def variable : Poly := indeterminate 2', '',
-    'def palettePolynomial : Fin 7 → Poly :=',
-    '  ![mul (constant 3) variable, mul (constant 9) variable,',
-    '    sub (constant 1) variable, add (constant (-1)) (mul (constant 8) variable),',
-    '    add (constant (-3)) (mul (constant 27) variable),',
-    '    mul (constant 11) variable, constant 3]', '',
-    'def palette (t : ℝ) : Fin 7 → ℝ :=',
-    '  ![3*t, 9*t, 1-t, -1+8*t, -3+27*t, 11*t, 3]', '',
-    'def modulus : Poly :=',
-    '  add (add (constant 1) (mul (constant (-9)) variable))',
-    '    (mul (constant 12) (mul variable variable))', '',
+    'def palettePolynomial : Fin 7 → Poly := ' + vector(input.palette.map(polynomial)), '',
+    'def palette (t : ℝ) : Fin 7 → ℝ := ' + vector(input.palette.map(realPolynomial)), '',
+    'def modulus : Poly := ' + polynomial(input.polynomial), '',
     'def core : Fin 6 → Fin 6 → Fin 7 := ' + vector(matrix), '',
     'def lastPin (i : Fin 3) : Fin 6 := ⟨i.val + 3, by omega⟩', '',
     'def areaPolynomial : Poly := area (palettePolynomial 0) (palettePolynomial 0) (palettePolynomial 2)', '',
@@ -57,7 +77,7 @@ function emit(input) {
     '    eval (at t) (palettePolynomial i) = palette t i := by',
     '  fin_cases i <;> dsimp [palettePolynomial, palette] <;>',
     '    simp only [eval_add, eval_sub, eval_mul, eval_constant, variable_value] <;> norm_num <;> ring', '',
-    'theorem modulus_value (t : ℝ) : eval (at t) modulus = 1 - 9*t + 12*t^2 := by',
+    'theorem modulus_value (t : ℝ) : eval (at t) modulus = ' + rootExpression + ' := by',
     '  simp only [modulus, eval_add, eval_mul, eval_constant, variable_value] <;> norm_num <;> ring', ''
   ];
   function certificate(name, subject, data) {
@@ -79,7 +99,7 @@ function emit(input) {
     }
   }
   lines.push(
-    'theorem area_nonzero (t : ℝ) (root : 1 - 9*t + 12*t^2 = 0) :',
+    'theorem area_nonzero (t : ℝ) (root : ' + rootExpression + ' = 0) :',
     '    Erdos132.ScaledTrilateration.areaFactor (palette t 0) (palette t 0) (palette t 2) ≠ 0 := by',
     '  have polynomialRoot : eval (at t) modulus = 0 := by rw [modulus_value]; exact root',
     '  have result := NonzeroCertificate.nonzero areaCertificate areaCertificate_checked (at t) polynomialRoot',
@@ -88,7 +108,7 @@ function emit(input) {
     '    (root : eval (at t) modulus = 0)',
     '    (measuredNorm : eval (at t) (normTest a b c) = 0)',
     '    (measuredSpokes : ∀ pin : Fin 3, ∃ rank : Fin 7, eval (at t) (spokeTest a b c pin rank) = 0) :',
-    '    (a = 0 ∧ b = 1 ∧ c = 5) ∨ (a = 0 ∧ b = 5 ∧ c = 1) := by',
+    '    ' + conclusion + ' := by',
     '  fin_cases a <;> fin_cases b <;> fin_cases c'
   );
   for (const item of input.cases) {
@@ -105,15 +125,15 @@ function emit(input) {
           name + '_checked (at t) root measured)');
       });
     } else {
-      if (digits !== '015' && digits !== '051') throw Error('unexpected survivor');
-      lines.push('  · exact Or.' + (digits === '015' ? 'inl' : 'inr') + ' ⟨rfl, rfl, rfl⟩');
+      if (!survivors.includes(digits)) throw Error('unexpected survivor');
+      lines.push('  · exact Or.' + (digits === survivors[0] ? 'inl' : 'inr') + ' ⟨rfl, rfl, rfl⟩');
     }
   }
-  lines.push('', 'end Erdos132.CoreTwentyNineQuadraticFiber', '',
-    '#print axioms Erdos132.CoreTwentyNineQuadraticFiber.palette_value',
-    '#print axioms Erdos132.CoreTwentyNineQuadraticFiber.modulus_value',
-    '#print axioms Erdos132.CoreTwentyNineQuadraticFiber.area_nonzero',
-    '#print axioms Erdos132.CoreTwentyNineQuadraticFiber.classifies', '');
+  lines.push('', 'end ' + namespace, '',
+    '#print axioms ' + namespace + '.palette_value',
+    '#print axioms ' + namespace + '.modulus_value',
+    '#print axioms ' + namespace + '.area_nonzero',
+    '#print axioms ' + namespace + '.classifies', '');
   return lines.join('\n');
 }
 
