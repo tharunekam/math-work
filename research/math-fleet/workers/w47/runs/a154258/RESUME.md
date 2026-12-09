@@ -1562,3 +1562,15 @@ The actual normalization and target-prime norm closure is queued as run 48317241
 FiveDiscreteValuationUniqueness and FiveDedekindOverringPlaces prove normalized valuation uniqueness, equality of local valuation rings in a birational Dedekind overring, exact principal-order transport and injectivity of surviving-prime contraction. Their source is 02056d8a0ec03742b13e1677c5bb486659e55165. Run 48318104757 checks both modules and seven audits. FiveSplitFibreOrders at bb0204730d8e94da26f948d6e27c5b3dffdd0424 applies that transport to the actual split ideal product and the infinity correction, giving multiplicity one for the full corrected point pullback. Its three audits are awaiting native verification.
 
 The original A154258 theorem and exact Beal leaf remain open. The regular-fibre construction still needs its actual local-ring instantiation and complete positive-support argument. The owner is checking the actual global exceptional-boundary residue-point construction in run 48318051798.
+
+## Complete regular-fibre ideal factorization at 2026-12-09T14:21:53Z
+
+FiveSplitPointFactorization at 93a7827800b6c90bd0625484e8040715666a6f6a derives the complete actual fractional-ideal identity
+`normalizedPointPullback = p0 * p1 * infinityPullback^-1`.
+Its hypotheses use the actual source-point localization and its integral closure, the two exact split fibre ideals, and their nonzero global contractions. The proof derives multiplicity one, constructs a genuine local-normalization prime above every positive regular global place, excludes all other positive support, and includes every negative pole order through the infinity correction.
+
+The full seventeen-module source closure is pinned at a2a0eff781c015deee78dcdd03761d038678e263. Native workflow bd0ad9048a4a7455c99e33b258a1984f4f9251f5 runs all 51 requested kernel audits as 48322782662, job 148369560502. Native acceptance remains pending. The exact source manifest is `research/math-fleet/workers/w47/runs/beal-cm-assist/regular-support-source-closure.json`.
+
+All thirteen direct errors in the previous boundary run have source repairs consolidated at b7f318e41aa83d223dee0523fd16050a59c711b1. Its 86-module/250-audit replay is 48319590081. The last completed correspondence run accepted 20 modules and 87 audits. Both remaining direct errors were repaired at 3fb69cbd4bbcd34626dbf3c9447a506e24b90c08, and the 30-module/126-audit replay is 48319090429. The 11-module/38-audit normalization replay remains 48317241082. Each replay was queued at the latest read.
+
+The Beal owner is deriving the actual source-local coordinate elements, leading unit, Hensel roots and second-projection coordinates. Root must consume all native results, integrate the actual split-point factorization with the accepted geometric prime norm and the owner's boundary principality, and complete the original theorem before the unchanged stock submission checker. Both the exact Beal leaf and original A154258 remain open.
