@@ -524,9 +524,9 @@ end WilsonCRT
 namespace OMA.R_oeis_a059958_R1_H2_R1_H3_R1
 open Finset OMA.S_oeis_a059958
 
-/-- The remaining bounded intervals satisfy every uniform CRT cofactor restriction. -/
+/-- The remaining bounded intervals under the uniform CRT cofactor restrictions. -/
 def H1 : Prop :=
-  ∀ (i : Fin 11) (m : ℕ), RecordSearch.witness < m →
+  ∀ (i : Fin 11) (m : ℕ), 567969628457303709 < m →
     m ≤ ![11633946302454493380,
     63802619805897502530,
     1891859025782808017649,
@@ -546,9 +546,9 @@ def H1 : Prop :=
     ∃ r : ℕ, 1 ≤ r ∧ r < m ∧ ∃ S : Finset ℕ, S.card = i.val + 24 ∧
       (∀ p ∈ S, p.Prime) ∧ (∏ p ∈ S, p) ∣ r * (r + 1)
 
-/-- The higher levels satisfy the same restrictions for every disjoint pair of prime sets. -/
+/-- The higher levels under the restrictions for every disjoint pair of prime sets. -/
 def H2 : Prop :=
-  ∀ n m : ℕ, 35 ≤ n → RecordSearch.witness < m →
+  ∀ n m : ℕ, 35 ≤ n → 567969628457303709 < m →
     n + 1 ≤ (m * (m + 1)).primeFactors.card →
     (∀ (k q : ℕ) (T B : Finset ℕ), 2 ≤ k → T.card = k → k + B.card = n →
       (∀ p ∈ T, p.Prime) → (∀ p ∈ B, p.Prime) → Disjoint T B →
@@ -560,6 +560,7 @@ def H2 : Prop :=
 theorem main : H1 → H2 → OMA.R_oeis_a059958_R1_H2_R1.H3 := by
   classical
   intro finite higher n m level after overshoot _window
+  change 567969628457303709 < m at after
   change n + 1 ≤ (m * (m + 1)).primeFactors.card at overshoot
   by_contra first
   have positive : 1 ≤ m := by omega
