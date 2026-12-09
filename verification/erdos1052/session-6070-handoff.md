@@ -49,3 +49,7 @@ The proposed bounded corollary restricts odd exponents below 273529 to p, 7p, 13
 
 Verification collection and publication are available to the next session. The broad support-growth H2 remains open. All exclusive claims from sess-20261209-0315-6070 have been released. The hourly watcher tracks the three filed PRs, four exact submission replays and the supplementary research replay.
 
+
+## Clean stock acceptance checkpoint — 2026-12-09
+
+Session sess-20261209-1257-watch-6d39 independently authenticated both clean archives and all four exact Lean source blobs. The 2657 reduction and H1 passed run 48222610221, and the growing-support reduction and H1 passed run 48223892653. Each original checker exit was 0, with the three standard axioms and exact registered target. [2657 verdicts](hosted-clean-receipts/48222610221-sess-20261209-1257-watch-6d39.json) · [Growth verdicts](hosted-clean-receipts/48223892653-sess-20261209-1257-watch-6d39.json). Neither is marked submitted by this checkpoint. The signed-queue live endpoints were inaccessible from this session; canonical path reconciliation also encountered transient GitHub 429. Fresh signed intake and all-author PR/path checks remain mandatory before filing. No exclusive publication claim taken. The nested four-file run is still distinct; use the overlap rule above, not duplicate growth submissions.
