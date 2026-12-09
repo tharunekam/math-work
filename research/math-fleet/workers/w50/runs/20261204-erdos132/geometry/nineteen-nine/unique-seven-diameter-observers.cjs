@@ -15,7 +15,7 @@ function radialWords(word,small,octads){
 function uniqueObservers(word,small,octads,lo=0,hi=21){
  const w=Array.from(word,Number),{groups,pairs}=radialWords(w,small,octads),result={word:w.join(''),lo,hi,profiles:groups.map(x=>x.length),finite:[],generic:[],nodes:Array(8).fill(0),leaves:{}};
  if(!groups.slice(lo,hi).some(x=>x.length))return result;
- const state=anchor(w,7),evaluate=classifier(state.cell,w,small,result);result.base=[state.cell.source,state.cell.target];
+ const state=anchor(w,7);if(state.q!==7||state.cell.coeff.length!==7)throw Error('the full seven-label ambient Gram algebra is required');const evaluate=classifier(state.cell,w,small,result);result.paletteVariables=state.q;result.base=[state.cell.source,state.cell.target];
  const leaf=k=>result.leaves[k]=(result.leaves[k]||0)+1;
  function visit(order,spokes,words){
   const h=spokes.length;result.nodes[h]++;
