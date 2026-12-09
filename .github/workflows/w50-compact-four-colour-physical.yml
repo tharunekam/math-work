@@ -66,6 +66,16 @@ jobs:
           packet="$GITHUB_WORKSPACE/pinned/research/math-fleet/workers/w50/runs/20261204-erdos132"
           test "$(git -C "$GITHUB_WORKSPACE/evidence" rev-parse HEAD)" = dc65c2b4647c2d9499a95f19e8661699111293bc
           test "$(git hash-object "$src/AmalgamationBatch.lean")" = 41bd07848fdc85b66d62f8aeefd30247f37da67b
+          fixed_path="research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/four-colour-amalgamation/AmalgamationGeometry.lean"
+          curl --fail --location --retry 3 --silent --show-error "https://raw.githubusercontent.com/tharunekam/math-work/d69d9c0287bd89e10a0c53ebde1816ce3f50d5f0/$fixed_path" -o "$src/AmalgamationGeometry.lean"
+          test "$(git hash-object "$src/AmalgamationGeometry.lean")" = 97727c26717d41df44b8ba88b83611c6a90fabdb
+          mkdir -p "$GITHUB_WORKSPACE/receipt"
+          {
+            echo "baseline=dc65c2b4647c2d9499a95f19e8661699111293bc"
+            echo "geometry_commit=d69d9c0287bd89e10a0c53ebde1816ce3f50d5f0"
+            echo "geometry_blob=$(git hash-object "$src/AmalgamationGeometry.lean")"
+            echo "workflow_commit=$GITHUB_SHA"
+          } > "$GITHUB_WORKSPACE/receipt/source-revisions.txt"
           python "$src/grade_geometry.py" "$packet" "$RUNNER_TEMP/compact-four-colour" "$GITHUB_WORKSPACE/receipt" all
           python "$src/archive_compact.py" "$RUNNER_TEMP/compact-four-colour/amalgamation" "$GITHUB_WORKSPACE/receipt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

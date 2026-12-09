@@ -154,7 +154,13 @@ def refresh():
                     ok=all(closed(crate) for crate in deps[n])
                     old_verified[n]=ok;return ok
                 for n,item in found.items():
-                    if closed(n):candidates.setdefault(n,[]).append(item)
+                    if not closed(n):
+                        continue
+                    if item["imports"] is None:
+                        # Legacy receipts can supply only the import objects
+                        # bundled with that same native build.
+                        item = dict(item, imports={d: found[d]["object"] for d in deps[n]})
+                    candidates.setdefault(n,[]).append(item)
                 print("Checked donor",rid,aid,len(found),flush=True)
             except Exception as err:
                 summary["artifacts"][str(aid)]={"run":rid,"ignored":str(err)}
