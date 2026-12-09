@@ -1,0 +1,38 @@
+name: Check global ten-endpoint spoke joins
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-global-ten-endpoint-spokes.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-ten-global-spokes.cjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-ten-global-replay.cjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-ten-catalog-domains.json
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ['183 184 188', '189 190 193', '194 198', '199 200 201']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine
+      - name: Check all remaining global edge sets and archive full per-mask evidence
+        env:
+          ORBITS: ${{ matrix.group }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          cd research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine
+          for i in $ORBITS; do
+            node primary-ten-global-replay.cjs "$i" "$GITHUB_WORKSPACE/output/$i.json"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ten-spoke-orbits-${{ strategy.job-index }}-${{ github.run_id }}
+          path: output/
