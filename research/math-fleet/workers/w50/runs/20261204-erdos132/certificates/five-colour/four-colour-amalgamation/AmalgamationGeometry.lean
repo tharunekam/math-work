@@ -46,9 +46,9 @@ theorem coordinates_determine (b : Block) (layout : layoutTest b=true)
   funext v
   obtain ⟨j,eq⟩ := covers v
   apply Fin.ext
-  have calc := eqs j
-  rw [eq] at calc
-  exact calc.trans (fit j v eq).symm
+  have agreement := eqs j
+  rw [eq] at agreement
+  exact agreement.trans (fit j v eq).symm
 
 theorem physical_output (b : Block) (layout : layoutTest b=true) (audited : Audited b)
     (r : Fin b.oldSize→Fin 4) (physical : Realizable (addRow (packed b.oldSize b.oldCode) r))
