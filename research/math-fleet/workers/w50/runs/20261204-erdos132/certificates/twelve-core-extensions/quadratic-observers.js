@@ -18,7 +18,10 @@ function point(x,y,u=0,v=0,r=1,d=1) {
 function pointKey(p){return [p.x,p.y,p.u,p.v,p.r,p.d].join(',');}
 function norm(x,y){return checked(checked(x*x)+checked(x*y)+checked(y*y));}
 function bilinear(x,y,u,v){return checked(checked(2*x*u)+checked(x*v)+checked(y*u)+checked(2*y*v));}
-function distance(a,b) {
+function metricDistance([A,B,C]) {
+ const norm=(x,y)=>checked(checked(A*x*x)+checked(B*x*y)+checked(C*y*y));
+ const bilinear=(x,y,u,v)=>checked(checked(2*A*x*u)+checked(B*x*v)+checked(B*y*u)+checked(2*C*y*v));
+ return function distance(a,b) {
   const x=checked(a.x*b.d-b.x*a.d), y=checked(a.y*b.d-b.y*a.d);
   const u=a.u*b.d,v=a.v*b.d,w=-b.u*a.d,t=-b.v*a.d;
   const terms=new Map([[1,checked(norm(x,y)+checked(a.r*norm(u,v))+checked(b.r*norm(w,t)))]]);
@@ -31,7 +34,12 @@ function distance(a,b) {
   const factor=parts.reduce((c,[,k])=>gcd(c,k),denominator);
   return parts.map(([s,k])=>s+'@'+(k/factor)).join(',')+'/'+(denominator/factor);
 }
+}
+const distance=metricDistance([1,1,1]);
 function observerPool(core,total) {
+  const metric=core.form||[1,1,1], [A,B,C]=metric, T=4*A*C-B*B;
+  const distance=metricDistance(metric);
+  const norm=(x,y)=>checked(A*x*x+B*x*y+C*y*y);
   const pins=core.points.map(([x,y])=>point(x,y));
   const pinKeys=new Set(pins.map(pointKey));
   const old=new Set();
@@ -39,25 +47,33 @@ function observerPool(core,total) {
   const labels=core.palette;
   if(labels.length!==old.size||!labels.every(k=>old.has('1@'+k+'/1')))throw Error('wrong core palette');
   const budget=total-old.size;
-  if(core.points.length-2*budget<2)throw Error('two old spokes not forced');
+  const needOld=core.points.length-2*budget;
+  if(needOld<1||(needOld===1&&budget===0))throw Error('a fully uncalibrated observer remains possible');
   const all=new Map();
   function insert(p){const id=pointKey(p);if(!pinKeys.has(id))all.set(id,p);}
-  for(let i=0;i<pins.length;i++)for(let j=0;j<i;j++){
-    const a=pins[i],b=pins[j],U=b.x-a.x,V=b.y-a.y,S=norm(U,V);
-    for(const f of labels)for(const g of labels){
-      const h=f-g+S, delta=3*(4*S*f-h*h);
-      if(delta<0)continue;
+  function intersect(a,U,V,h,f,accept){
+      const S=norm(U,V),delta=T*(4*S*f-h*h);
+      if(delta<0)return;
       const [factor,radical]=delta===0?[0,1]:squarefree(delta);
       for(const sign of (delta?[1,-1]:[1])){
-        const p=point(6*S*a.x+3*h*U,6*S*a.y+3*h*V,
-                      -sign*factor*(U+2*V),sign*factor*(2*U+V),radical,6*S);
-        if(distance(p,a)!=='1@'+f+'/1'||distance(p,b)!=='1@'+g+'/1')throw Error('circle reconstruction');
+        const p=point(2*T*S*a.x+T*h*U,2*T*S*a.y+T*h*V,
+                      -sign*factor*(B*U+2*C*V),sign*factor*(2*A*U+B*V),radical,2*T*S);
+        if(distance(p,a)!=='1@'+f+'/1'||!accept(p))throw Error('circle reconstruction');
         insert(p);
+      }
+  }
+  for(let i=0;i<pins.length;i++)for(let j=0;j<i;j++){
+    const a=pins[i],b=pins[j],U=b.x-a.x,V=b.y-a.y,S=norm(U,V);
+    for(const f of labels)for(const g of labels)intersect(a,U,V,f-g+S,f,p=>distance(p,b)==='1@'+g+'/1');
+    if(needOld===1){
+      for(const c of pins)for(const f of labels){
+        const h=norm(b.x-c.x,b.y-c.y)-norm(a.x-c.x,a.y-c.y);
+        intersect(c,U,V,h,f,p=>distance(p,a)===distance(p,b));
       }
     }
     for(let k=0;k<j;k++){
       const c=pins[k],W=c.x-a.x,L=c.y-a.y,T=norm(W,L);
-      const aa=2*U+V, bb=U+2*V, cc=2*W+L, dd=W+2*L, det=aa*dd-bb*cc;
+      const aa=2*A*U+B*V, bb=B*U+2*C*V, cc=2*A*W+B*L, dd=B*W+2*C*L, det=aa*dd-bb*cc;
       if(!det)continue;
       const center=point(a.x*det+S*dd-bb*T,a.y*det+aa*T-cc*S,0,0,1,det);
       if(distance(a,center)!==distance(b,center)||distance(a,center)!==distance(c,center))throw Error('circumcenter');
@@ -93,9 +109,9 @@ function gradeExtensions(pins,candidates,old,total,maxSize,distance) {
 function classify(core,total,maxSize=32) {
   const {pins,candidates,old,pool}=observerPool(core,total);
   return {old:old.size,pool,candidates:candidates.length,irrational:candidates.filter(p=>p.r!==1).length,
-          ...gradeExtensions(pins,candidates,old,total,maxSize,distance)};
+          ...gradeExtensions(pins,candidates,old,total,maxSize,metricDistance(core.form||[1,1,1]))};
 }
-module.exports={classify,observerPool,distance,point,gradeExtensions};
+module.exports={classify,observerPool,distance,point,gradeExtensions,metricDistance};
 if(require.main===module){
  const fs=require('fs'),path=require('path'),total=Number(process.argv[2]||9);
  const cores=JSON.parse(fs.readFileSync(path.join(__dirname,'triangular-cores.json'),'utf8'));
