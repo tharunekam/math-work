@@ -78,7 +78,9 @@ function verifyFibers(pattern,rec,cell){
  const {zero,two,four,eq,isZero,neg,mul,add,sub,div}=K,{F,p,z}=cell;
  const red=x=>K.residue(x,F,z);
  function pairInfo(g){
-   const P=pins[g.i],V=diff(pins[g.j],P),l=linear(V),S=D[g.i][g.j],h=add(sub(labels[g.f],labels[g.g]),S),den=mul(two,S);
+   const B=pins[g.i],V=diff(pins[g.j],B),l=linear(V),S=D[g.i][g.j],den=mul(two,S);
+   const P=g.kind==='mixed'?pins[g.k]:B;
+   const h=g.kind==='mixed'?sub(S,mul(two,dot(diff(P,B),V))):add(sub(labels[g.f],labels[g.g]),S);
    const H=div(sub(mul(four,mul(S,labels[g.f])),mul(h,h)),delta);
    const center=[add(P[0],div(mul(h,V[0]),den)),add(P[1],div(mul(h,V[1]),den))],step=[div(neg(l[1]),den),div(l[0],den)];
    return {center,step,H,root:g.root};
@@ -111,9 +113,10 @@ function verifyFibers(pattern,rec,cell){
    function equalSpokes(i,j){return vanishes(sub(spokes[i][0],spokes[j][0]),sub(spokes[i][1],spokes[j][1]));}
    for(const g of bucket.gen){
      generators++;
-     if(g.kind==='pair'){
+     if(g.kind==='pair'||g.kind==='mixed'){
        if(!g.root){tangencies++;if(!isZero(pairInfo(g).H))throw Error('two distinct roots collapsed');}
-       if(!spoke(g.i,labels[g.f])||!spoke(g.j,labels[g.g]))throw Error('distinct old-circle lifts collide');
+       if(g.kind==='pair'&&(!spoke(g.i,labels[g.f])||!spoke(g.j,labels[g.g])))throw Error('distinct old-circle lifts collide');
+       if(g.kind==='mixed'&&(!spoke(g.k,labels[g.f])||!equalSpokes(g.i,g.j)))throw Error('distinct circle/bisector lifts collide');
      }else if(!equalSpokes(g.i,g.j)||!equalSpokes(g.j,g.k))throw Error('distinct circumcenter lifts collide');
    }
  }
