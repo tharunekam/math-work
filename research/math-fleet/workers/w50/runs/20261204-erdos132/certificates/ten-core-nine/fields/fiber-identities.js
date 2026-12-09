@@ -73,7 +73,7 @@ function exactShape(pattern,rec,basis){
  for(let i=0;i<n;i++)for(let j=0;j<i;j++)if(!K.eq(dist(pins[i],pins[j]),D[i][j]))throw Error('exact placement disagrees');
  return {K,pins,labels,delta,D,linear,diff,dot,dist};
 }
-function verifyFibers(pattern,rec,cell){
+function verifyFibers(pattern,rec,cell,strictSpokes=false,observe=null){
  const shape=exactShape(pattern,rec,cell.basis),{K,pins,labels,delta,D,linear,diff,dot,dist}=shape;
  const {zero,two,four,eq,isZero,neg,mul,add,sub,div}=K,{F,p,z}=cell;
  const red=x=>K.residue(x,F,z);
@@ -125,6 +125,14 @@ function verifyFibers(pattern,rec,cell){
    }
    function spoke(i,q){return vanishes(sub(spokes[i][0],q),spokes[i][1]);}
    function equalSpokes(i,j){return vanishes(sub(spokes[i][0],spokes[j][0]),sub(spokes[i][1],spokes[j][1]));}
+   if(strictSpokes){
+     const residues=cell.pins.map(P=>cell.dist(P,bucket.x));
+     for(let i=0;i<n;i++){
+       const j=cell.labels.indexOf(residues[i]);if(j>=0&&!spoke(i,labels[j]))throw Error('an accidental old spoke');
+       for(let j=0;j<i;j++)if(residues[j]===residues[i]&&!equalSpokes(i,j))throw Error('two distinct spokes collide');
+     }
+   }
+   if(observe)observe({bucket,shape,spokes,vanishes});
    for(const g of bucket.gen){
      generators++;
      if(g.kind==='pair'||g.kind==='mixed'){
@@ -138,4 +146,4 @@ function verifyFibers(pattern,rec,cell){
  }
  return {omittedCollinearTriples:omitted,exactTangencies:tangencies,checkedGenerators:generators,eligibleResidues:cell.all.length};
 }
-module.exports={field,verifyFibers};
+module.exports={field,exactShape,verifyFibers};
