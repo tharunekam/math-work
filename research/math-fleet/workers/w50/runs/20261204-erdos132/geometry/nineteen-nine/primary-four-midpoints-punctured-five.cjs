@@ -9,24 +9,24 @@ function chartSeeds(chart){
   seed(s,h0,h1){const x=mul(den,h0),y=add(h1,mul(prev(e),h0));
   const norm=sub(sub(add(sq(x),sq(y)),mul(z,mul(x,y))),mul(sq(den),mul(sub(four,sq(z)),sub(sc(s,2),four))));
   const at=v=>v===-1?sub(mul(z,x),y):v===0?x:sub(mul(U[v-1],y),mul(prev(v),x));
-  const projections=[sc(at(e),-1),...core.slice(2).flatMap(v=>[at(v),sc(at(v),-1)]),at(single)];
+  const projections=[sc(at(e),-1),...core.slice(2).flatMap(v=>[at(v),sc(at(v),-1)]),...(single===null?[]:[at(single)])];
   return {norm,den,projections};}};
 }
-function hexagonSeeds(){
+function hexagonSeeds(withSingleton=true){
  // Let t = tan(phi/2)/sqrt(3), B=1+3t², X=2B cos(phi), Y=2B cos(phi-pi/3).
  const B=[1n,0n,3n], X=[2n,0n,-6n], Y=[1n,6n,-3n];
  const palette=[sc(B,4),B,sc(B,3),...[X,Y,sub(Y,X)].flatMap(v=>[add(sc(B,2),v),sub(sc(B,2),v)])];
- return {palette,core:['1','omega','omega^2','q'],single:'q omega',field:[],denominator:B,walls:[B],
+ return {palette,core:['1','omega','omega^2','q'],single:withSingleton?'q omega':null,field:[],denominator:B,walls:[B],
   seed(s,h0,h1){
    const norm=sub(sub(add(sq(h0),sq(h1)),mul(h0,h1)),mul(B,sub(sc(s,6),sc(B,12))));
    const den=sc(B,3), h2=mul(den,sub(h1,h0));
    const hq=add(mul(sub(sc(X,2),Y),h0),mul(sub(sc(Y,2),X),h1));
    const hqw=add(mul(sub(X,sc(Y,2)),h0),mul(add(X,Y),h1));
-   return {norm,den,projections:[sc(mul(den,h1),-1),h2,sc(h2,-1),hq,sc(hq,-1),hqw]};
+   return {norm,den,projections:[sc(mul(den,h1),-1),h2,sc(h2,-1),hq,sc(hq,-1),...(withSingleton?[hqw]:[])]};
   }};
 }
 function grades(chart){
- const model=chart.hexagon?hexagonSeeds():chartSeeds(chart), {palette,core,single,field,denominator}=model;
+ const model=chart.hexagon?hexagonSeeds(chart.single!==null):chartSeeds(chart), {palette,core,single,field,denominator}=model;
  const walls=[...model.walls,...palette,...palette.flatMap((a,i)=>palette.slice(i+1).map(b=>sub(a,b)))];
  const generic=[],records=[];
  function valid(p,extra){if(!p.length)return [];let g=radical(p);for(const b of walls.concat([extra])){g=exclude(g,b);if(g.length<2)return one;}return g;}
