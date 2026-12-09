@@ -34,11 +34,39 @@ with tarfile.open(archive,'r:gz') as tar:
             raise ValueError(entry.name)
         (stage/name).parent.mkdir(parents=True,exist_ok=True)
         (stage/name).write_bytes(data)
+# Source-bound repair for the two elaboration diagnostics from 48224873522.
+# Keep the original tarball and manifest unchanged; verify them above, then
+# record the exact derived bytes as the sources actually compiled.
+original_sources = dict(manifest['sources'])
+endpoint_name = 'CofactorCanonicalEndpoints.lean'
+endpoint = stage / endpoint_name
+before = endpoint.read_bytes()
+if sha(before) != 'a5e51fb390583879e2a4e847a4f878cd82bdc2cc93177d07185ceb9cb9464f9f':
+    raise ValueError('Unexpected original endpoint source')
+old = """  have q2 : q≠2 := by intro eq; subst q; exact (by decide : ¬ 9∣2+1) nine
+  have q53 : q≠53 := by intro eq; subst q; contradiction"""
+new = """  have q2 : q≠2 := by
+    intro eq
+    have impossible : 9∣2+1 := by
+      simpa only [eq] using nine
+    exact (by decide : ¬ 9∣2+1) impossible
+  have q53 : q≠53 := by
+    intro eq
+    have impossible : 53%53=2 := by
+      simpa only [eq] using r53
+    exact (by decide : 53%53≠2) impossible"""
+old_bytes = old.encode('utf-8')
+new_bytes = new.encode('utf-8')
+if before.count(old_bytes) != 1:
+    raise ValueError('Original endpoint fragment not unique')
+after = before.replace(old_bytes, new_bytes)
+endpoint.write_bytes(after)
+manifest['sources'][endpoint_name] = sha(after)
 lake = Path.cwd().resolve()
 env = dict(os.environ)
 paths = [str(Path(x).resolve()) for x in env['LEAN_PATH'].split(os.pathsep) if x]
 env['LEAN_PATH'] = os.pathsep.join([str(stage),*paths])
-receipt = {'source_commit':env.get('GITHUB_SHA'), 'sources':manifest['sources'], 'checks':[]}
+receipt = {'source_commit':env.get('GITHUB_SHA'), 'original_sources':original_sources, 'sources':manifest['sources'], 'repair':{'run':48224873522,'module':endpoint_name,'original_sha256':sha(before),'derived_sha256':sha(after)}, 'checks':[]}
 def run(cmd, cwd=stage):
     started=time.monotonic()
     result = subprocess.run(cmd,cwd=cwd,env=env,capture_output=True,text=True,encoding='utf-8')
