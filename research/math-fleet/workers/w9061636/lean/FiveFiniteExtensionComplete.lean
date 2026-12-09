@@ -29,7 +29,8 @@ to its positive power of the new maximal ideal. -/
 theorem finite_complete_dvr {R C:Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [CommRing C] [IsDedekindDomain C] [Algebra R C] [FaithfulSMul R C] [Module.Finite R C]
     [IsAdicComplete (IsLocalRing.maximalIdeal R) R] :
-    IsDiscreteValuationRing C ∧ IsAdicComplete (IsLocalRing.maximalIdeal C) C := by
+    ∃dvr:IsDiscreteValuationRing C, letI:=dvr
+      IsAdicComplete (IsLocalRing.maximalIdeal C) C := by
   let m:=IsLocalRing.maximalIdeal R
   let J:=m.map (algebraMap R C)
   letI:IsAdicComplete m C:=complete_finite_module m
@@ -68,8 +69,8 @@ theorem finite_extension_complete_order (R K L:Type*) [CommRing R] [IsDomain R]
     [FiniteDimensional K L] [Algebra.IsSeparable K L]
     [IsAdicComplete (IsLocalRing.maximalIdeal R) R] :
     let C:=integralClosure R L
-    IsDiscreteValuationRing C ∧ IsFractionRing C L ∧
-      IsAdicComplete (IsLocalRing.maximalIdeal C) C ∧ Module.Finite R C := by
+    ∃dvr:IsDiscreteValuationRing C, letI:=dvr
+      IsFractionRing C L ∧ IsAdicComplete (IsLocalRing.maximalIdeal C) C ∧ Module.Finite R C := by
   let C:=integralClosure R L
   letI:Module.Finite R C:=IsIntegralClosure.finite R K L C
   letI:IsDedekindDomain C:=integralClosure.isDedekindDomain R K L
