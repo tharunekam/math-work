@@ -1,0 +1,36 @@
+PrimePrefixCompletion.lean:29:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  d - e ≤ -1
+  c ≥ 0
+  c - d ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+where
+ a := ↑hi
+ b := ↑lo
+ c := ↑(#A)
+ d := ↑(#F)
+ e := ↑(#(primesThrough lo))
+PrimePrefixCompletion.lean:36:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∏ x ∈ A, id x
+in the target expression
+  ∏ p ∈ A, p ≤ ∏ p ∈ T ∪ F, p
+
+lo hi : ℕ
+h : lo ≤ hi
+T : Finset ℕ
+miss : Disjoint T (primesThrough lo)
+pr : ∀ p ∈ T, Nat.Prime p
+size : #(primesThrough hi \ primesThrough lo) = #T
+F : Finset ℕ := primesThrough lo
+A : Finset ℕ := primesThrough hi
+sub : F ⊆ A
+card : #A = #(T ∪ F)
+allPrime : ∀ p ∈ T ∪ F, Nat.Prime p
+compare : ∏ p ∈ A, p ≤ ∏ p ∈ T ∪ F, p
+⊢ ∏ p ∈ primesThrough hi \ primesThrough lo, p ≤ ∏ p ∈ T, p
+'WilsonCRT.tail_prime_prefix_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'WilsonCRT.prime_intersection_completion' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
