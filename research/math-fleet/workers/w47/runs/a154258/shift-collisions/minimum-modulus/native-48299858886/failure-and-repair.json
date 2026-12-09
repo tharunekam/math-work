@@ -1,0 +1,65 @@
+{
+  "run": 48299858886,
+  "job": 148288937517,
+  "status": "FAILED",
+  "source": "e78b7eb86a8aca611be6c0496f3717fafb187bf1",
+  "workflow": "7a391e023632e8c666e79e05d4b207e367335978",
+  "log_sha256": "35202ebc73a75eb0a240baeb0d2ec5a9331cce7d2f63e0895ca0ccf21c3437d1",
+  "accepted": [
+    {
+      "name": "FiniteDivisibilityProfiles",
+      "sha256": "d25848236481c96647ce061b68fc7528a2da7ccd9385cfd470d7ae26b08848f7",
+      "reports": 11
+    },
+    {
+      "name": "FiniteCoverCertificates",
+      "sha256": "d76ad1c3f10e0fe054c0b60621642911c966e34051f62e3ce9c84a0eafc1365f",
+      "reports": 9
+    },
+    {
+      "name": "FiniteCoverBitsets",
+      "sha256": "6d687e09d078358cc48d4401d1e7b05ca3f3bec7de96b88972b1676ab7abc31b",
+      "reports": 10
+    },
+    {
+      "name": "TenFactorSampleValues",
+      "sha256": "af4a0790186aa5ee2b654527485bff604ae910f35c462395424121cef81dc094",
+      "reports": 4
+    },
+    {
+      "name": "FiniteResidueCovers",
+      "sha256": "c8eba422a9e7abf0430fc839247022a1bf9ca3956d1994e93e9b1b4087acf6b5",
+      "reports": 3
+    },
+    {
+      "name": "TenFactorSampleCollisions",
+      "sha256": "2a4cd6377adbe1719bdb4acbc56813fe0c5e4a66678e32955de13957d395eff6",
+      "reports": 3
+    }
+  ],
+  "accepted_reports": 40,
+  "failures": [
+    {
+      "name": "TenFactorData",
+      "exit": 3221226505,
+      "diagnosis": "Interpreter memory limit exceeded after approximately617seconds under6800MiB limit. Requires concrete data proof reduction."
+    },
+    {
+      "name": "FiniteGcdCapture",
+      "exit": 1,
+      "diagnosis": "Unused automatically included DecidableEq κ instance. Localized explicit theorem binder preserves declaration parameters."
+    },
+    {
+      "name": "FiniteResiduePartitions",
+      "exit": 1,
+      "diagnosis": "Unused automatically included DecidableEq κ instance. Localized explicit theorem binder preserves declaration parameters."
+    }
+  ],
+  "artifact": {
+    "id": 16283083203,
+    "bytes": 4233518,
+    "sha256": "8e3cc56bffc967565eab4549ad1a9d7af37a97e7000469f73aafcb91a39c869a"
+  },
+  "command": "<authenticated lake.exe> env <authenticated lean.exe> -j2 -M6800 -DwarningAsError=true -o .lake/build/lib/lean/<module>.olean <module>.lean",
+  "endpoint_verification": "Pending complete native dependency closure."
+}

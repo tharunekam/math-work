@@ -1,5 +1,14 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## Native Sun repairs and exact E19 import prebuild
+
+The Windows ten-factor run 48299858886 accepted six modules and forty approved-axiom reports. TenFactorData exceeded its 6800MiB interpreter limit. Two generic capture modules reached all requested reports and failed an unused instance warning. Their instance binders are now explicit. Complete raw logs and source-bound module stdout are archived under minimum-modulus/native-48299858886.
+
+Run 48301543919 accepted nine six-term modules and twenty-one reports, including both ModularOddSix endpoints. Four definitional equality goals remain in CompositeRankClasses and SixPrimeRank. Four sequential rfl steps restore those closures. The complete native receipts are archived under maximum-common-prime/native-48301543919. The full twelve-module replay follows this source checkpoint.
+
+Erdos19 run 48302645243 is queued on the exact two-file canonical proof branch. Seven canonical imports are prebuilt with authenticated hashes before the unchanged stock commands. All original proof bytes and signed priorities are preserved.
+
+
 ## E19 imported dependency recovery and Sun rank replay
 
 E19 clean stock run 48244923753 ended with imported-dependency build faults after its two 1200-second build phases. The original two source files remain pinned at 9b361c68cd0fe7c5f2ef1087c6a290a57b9c4bff. The complete native log, parent verdict, official pre/post snapshots and a source-preserving seven-module prebuild recovery are archived under `publication/erdos19-six-line-child/native-48244923753/`. At 12:25 UTC the four W843 leaves and E19 reducer retained their original signed priorities, with both earliest PR maps empty as of 12:15 UTC. The E19 child remains absent from the signed snapshot.

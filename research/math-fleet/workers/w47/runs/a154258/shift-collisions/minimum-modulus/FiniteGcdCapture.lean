@@ -4,7 +4,7 @@ namespace A154258.FiniteGcdCapture
 
 open FiniteDivisibilityProfiles
 
-variable {ι κ : Type*} [DecidableEq ι] [DecidableEq κ]
+variable {ι κ : Type*} [DecidableEq ι]
 
 /-- A finite set closed under gcd with the indexed values contains every selected gcd. -/
 theorem gcd_mem_of_closed
@@ -75,7 +75,7 @@ theorem class_gcd_gt_one_of_large
   exact different (only_zero index in_indices zero)
 
 /-- A finite closed gcd table captures every large prime-divisibility class. -/
-theorem prime_class_captured
+theorem prime_class_captured [DecidableEq κ]
     (indices : Finset ι) (value : ι → Nat) (anchor : ι)
     (closure : Finset Nat) (allowed : Finset κ)
     (mask : κ → Finset ι) (label : κ → Int)
@@ -107,7 +107,7 @@ theorem prime_class_captured
   exact ⟨choice, permitted, negative, same.trans exact_mask⟩
 
 /-- Recorded factors transfer arbitrary large-prime residue classes to the finite gcd table. -/
-theorem residue_class_captured
+theorem residue_class_captured [DecidableEq κ]
     (indices : Finset ι) (values residual : ι → Nat) (anchor : ι)
     (factors : ι → List Nat) (cutoff : Nat)
     (closure : Finset Nat) (allowed : Finset κ)

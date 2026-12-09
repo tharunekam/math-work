@@ -1,0 +1,18 @@
+{
+  "module": "SixPrimeRank",
+  "source": "dc5e505d4da936b6591aba6782e6f8bacb764d75",
+  "sha256": "beaad64c01275f477b745e79d710d14fe3102b44a14baae41d83590bbeb615b7",
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-DwarningAsError=true",
+    "-o",
+    "D:\\a\\math-work\\math-work\\formal\\.lake\\build\\lib\\lean\\SixPrimeRank.olean",
+    "SixPrimeRank.lean"
+  ],
+  "exit": 1,
+  "stdout": "SixPrimeRank.lean:20:52: error: unsolved goals\nq k : ℕ\ninst✝ : Fact (Nat.Prime q)\nstep_zero : q ∣ Nat.fib (2 * k + 4)\nu : ZMod q := ↑(Nat.fib k)\nv : ZMod q := ↑(Nat.fib (k + 1))\ne : ZMod q := (-1) ^ k\nx : ZMod q := (u + v) ^ 2 + v ^ 2 + u ^ 2\n⊢ (↑(Nat.fib k) + ↑(Nat.fib (k + 1))) ^ 2 + ↑(Nat.fib (k + 1)) ^ 2 = (u + v) ^ 2 + v ^ 2\nSixPrimeRank.lean:23:54: error: unsolved goals\nq k : ℕ\ninst✝ : Fact (Nat.Prime q)\nstep_zero : q ∣ Nat.fib (2 * k + 4)\nu : ZMod q := ↑(Nat.fib k)\nv : ZMod q := ↑(Nat.fib (k + 1))\ne : ZMod q := (-1) ^ k\nx : ZMod q := (u + v) ^ 2 + v ^ 2 + u ^ 2\nhs : ↑(Nat.fib (2 * k + 3)) = (u + v) ^ 2 + v ^ 2\n⊢ (↑(Nat.fib k) + ↑(Nat.fib (k + 1))) * (↑(Nat.fib k) + 3 * ↑(Nat.fib (k + 1))) = (u + v) * (u + 3 * v)\nSixPrimeRank.lean:95:87: error: unsolved goals\nq j : ℕ\ninst✝ : Fact (Nat.Prime q)\nwhole : q ∣ Nat.fib (6 * (j + 2))\nraw :\n  (q ∣ Nat.fib (3 * (j + 2)) →\n      ↑(Nat.fib (6 * j + 11)) + ↑(Nat.fib (3 * j + 4)) ^ 2 = 2 * if (j + 2) % 2 = 0 then 1 else -1) ∧\n    (¬q ∣ Nat.fib (3 * (j + 2)) →\n      5 * (↑(Nat.fib (6 * j + 11)) + ↑(Nat.fib (3 * j + 4)) ^ 2) = -14 * if (j + 2) % 2 = 0 then 1 else -1)\n⊢ ↑(Nat.fib (6 * j + 11)) + ↑(Nat.fib (3 * j + 4)) ^ 2 = ↑(Nat.fib (6 * j + 11)) + ↑(Nat.fib (3 * j + 4)) ^ 2\n'A154258.MaximumCommonPrime.exactly_two_prime_offset_classes' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'A154258.MaximumCommonPrime.exact_prime_residue_table' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'A154258.MaximumCommonPrime.all_prime_offset_classes' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'A154258.MaximumCommonPrime.primary_residue' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'A154258.MaximumCommonPrime.secondary_residue' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'A154258.MaximumCommonPrime.prime_rank_upper' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'A154258.MaximumCommonPrime.exact_local_equations' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+  "axioms": {}
+}

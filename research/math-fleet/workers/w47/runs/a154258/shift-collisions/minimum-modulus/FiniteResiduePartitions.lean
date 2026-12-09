@@ -2,7 +2,7 @@ import FiniteCoverCertificates
 
 namespace A154258.FiniteResiduePartitions
 
-variable {ι κ : Type*} [DecidableEq ι] [DecidableEq κ]
+variable {ι κ : Type*} [DecidableEq ι]
 
 /-- A complete residue-indexed partition identifies each residue class exactly. -/
 theorem residue_class_eq_part
@@ -27,7 +27,7 @@ theorem residue_class_eq_part
       ⟨inside residue present member, uniform residue present index member⟩
 
 /-- Capture of large partition parts captures every large residue class. -/
-theorem residue_class_captured
+theorem residue_class_captured [DecidableEq κ]
     (indices : Finset ι) (values : ι → Nat) (modulus : Nat)
     (residues : Finset Nat) (parts : Nat → Finset ι)
     (allowed : Finset κ) (mask : κ → Finset ι) (label : κ → Int)

@@ -20,9 +20,11 @@ theorem exact_local_equations (q k : ℕ) [Fact q.Prime]
   have hs : (Nat.fib (2*k+3):ZMod q)=(u+v)^2+v^2 := by
     rw [offset_square_start]
     simp only [Nat.cast_add,Nat.cast_pow]
+    rfl
   have ds : (Nat.fib (2*k+4):ZMod q)=(u+v)*(u+3*v) := by
     rw [offset_product_step]
     simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat]
+    rfl
   have det : v^2-u*v-u^2=e := by
     have t := congrArg (fun z : ℤ => (z:ZMod q)) (offset_cassini k)
     push_cast at t
@@ -95,6 +97,7 @@ private theorem at_parameter (q j : ℕ) [Fact q.Prime] (whole : q ∣ Nat.fib (
   have hx : (start 1 j:ZMod q)=(Nat.fib (6*j+11):ZMod q)+(Nat.fib (3*j+4):ZMod q)^2 := by
     change ((Nat.fib (6*j+11)+Nat.fib (3*j+4)^2:ℕ):ZMod q)=_
     push_cast
+    rfl
   rw [hx]
   exact raw
 
