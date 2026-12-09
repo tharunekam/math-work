@@ -1,4 +1,4 @@
-name: Verify the actual split quadratic normalization fibres
+name: Verify actual normalization fibres and their complete ideal product
 on:
   push:
     branches: [verification/w47-beal-unit-discriminant-normalization]
@@ -27,13 +27,16 @@ jobs:
       - name: Read the complete source closure
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: e62a2cb51ec9e3e7deaa971ebd9c27fb55de1436
+          ref: b2a72f2e87926016113bfc7d9d52bfefd09be86a
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w9061636/lean/FiveUnitDiscriminantNormalization.lean
             /research/math-fleet/workers/w9061636/lean/FiveSplitQuadraticNormalization.lean
+            /research/math-fleet/workers/w9061636/lean/FiveSplitFibreProduct.lean
+            /research/math-fleet/workers/w9061636/lean/FiveMonogenicDenominatorUnit.lean
+            /research/math-fleet/workers/w9061636/lean/FiveNormalizationOverring.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -68,7 +71,7 @@ jobs:
           lean --version | tee ../results/lean-version.txt
           grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
           test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          lake exe cache get Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed Mathlib.RingTheory.AdjoinRoot Mathlib.RingTheory.Discriminant Mathlib.RingTheory.Ideal.Maps Mathlib.RingTheory.LocalRing.RingHom.Basic Mathlib.Tactic.FinCases Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Ring > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          lake exe cache get Mathlib.Algebra.Polynomial.RingDivision Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed Mathlib.RingTheory.AdjoinRoot Mathlib.RingTheory.Discriminant Mathlib.RingTheory.Ideal.Maps Mathlib.RingTheory.Ideal.Operations Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic Mathlib.RingTheory.LocalRing.RingHom.Basic Mathlib.RingTheory.Polynomial.Basic Mathlib.Tactic.FinCases Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Ring > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
           python3 -X utf8 -I - <<'PY'
@@ -79,7 +82,7 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
-      - name: Check 2 modules and all 11 kernel audits
+      - name: Check 5 modules and all 21 kernel audits
         run: |
           set -euo pipefail
           python -X utf8 -I - <<'PY'
@@ -88,13 +91,13 @@ jobs:
           base = pathlib.Path.cwd()
           results = base / "results"
           formal = base / "formal"
-          source_commit = "e62a2cb51ec9e3e7deaa971ebd9c27fb55de1436"
+          source_commit = "b2a72f2e87926016113bfc7d9d52bfefd09be86a"
           modules = [
             {
               "module": "FiveUnitDiscriminantNormalization",
-              "bytes": 7442,
-              "git_blob": "7ff8dbd10389a8fd5b1667946c1c01cf1640c908",
-              "sha256": "6dd60f7fc08209c7c8170fed9e73b92db33fb331623cd37269a24b4200ff977d",
+              "bytes": 7637,
+              "git_blob": "9be64086f1d1a505066b362abbb89447d8ff8ebd",
+              "sha256": "87267ceccbb4b4ce968951a73ce00bb6f5ed7d4b0c63f95a58113b287b74fd85",
               "expected_audits": 8,
               "audit_names": [
                 "integral_closure_eq_adjoin_of_unit_discriminant",
@@ -110,13 +113,50 @@ jobs:
             {
               "module": "FiveSplitQuadraticNormalization",
               "bytes": 7006,
-              "git_blob": "3bf17527a9db81fdeda53c8784ed98054c38b520",
-              "sha256": "7d139a94e5479cab179582ff82bc2554e43a8a76a7c1dcc27aa80b13611e2754",
+              "git_blob": "3b2e4125b775015d2b97a81d9711b512a4ac650f",
+              "sha256": "cdbf1240b3bd2034cb6732f21cb9acb175eff08651b7bc76687a3070f8819084",
               "expected_audits": 3,
               "audit_names": [
                 "quadratic_power_basis_discriminant",
                 "quadratic_discriminant_unit_of_split_fibre",
                 "split_quadratic_normalization_evaluations"
+              ]
+            },
+            {
+              "module": "FiveSplitFibreProduct",
+              "bytes": 6020,
+              "git_blob": "c434a6f4cf934567297a3930a68dff5442f1161b",
+              "sha256": "6baed5a250b7328d06b76914a1b6fdd5effa615e88c6708b074fd8aeeb1f437c",
+              "expected_audits": 2,
+              "audit_names": [
+                "adjoin_root_split_fibre_product",
+                "normalization_split_fibre_product"
+              ]
+            },
+            {
+              "module": "FiveMonogenicDenominatorUnit",
+              "bytes": 2678,
+              "git_blob": "2566b18814270f740e8138347e834bd8158b394e",
+              "sha256": "34b63b38ca533818914de98f85b72371722ac3fc7b3c3cceee56f3916772f626",
+              "expected_audits": 3,
+              "audit_names": [
+                "quadratic_linear_product",
+                "quadratic_linear_unit",
+                "quadratic_linear_unit_of_residue_values"
+              ]
+            },
+            {
+              "module": "FiveNormalizationOverring",
+              "bytes": 3627,
+              "git_blob": "94f6e995d0a483b45025f89dccce232baa3bf5bf",
+              "sha256": "b77b04e1bc25a4769c3ab58d15b7ab1aa27199512ae240dfc5b5acd2907387a0",
+              "expected_audits": 5,
+              "audit_names": [
+                "integral_of_regular_projection",
+                "normalizationOverringMap",
+                "normalization_overring_map_injective",
+                "normalization_overring_map_algebraMap",
+                "normalization_overring_evaluation_surjective"
               ]
             }
           ]
