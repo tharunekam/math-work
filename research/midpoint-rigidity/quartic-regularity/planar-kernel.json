@@ -1,0 +1,46 @@
+{
+  "session": "sess-20261209-0339-418854",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "canonical_mathematical_input": "96b73a11ede13ad76e6333b970e9c99c7dff212e",
+  "independent_planar_computations": "90e0b9711168be6dc1df2c0ff813f7d09150bd26",
+  "sources": {
+    "PlanarQuarticTangency.lean": "067aaf06107f7fa4507d714998084607a340e349260e7a48c72bcc3ff95881b7",
+    "AuditPlanarTangency.lean": "14c4a1e795f144a85a3f10ffc9c4d06c6288edcc1469e511d4500645f994142c"
+  },
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PlanarQuarticTangency.olean",
+        "PlanarQuarticTangency.lean"
+      ],
+      "exit": 0,
+      "stdout_and_stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "AuditPlanarTangency.lean"
+      ],
+      "exit": 0,
+      "stdout_and_stderr": "'PlanarQuarticTangency.first_null_direction' depends on axioms: [propext]\n'PlanarQuarticTangency.second_null_direction' depends on axioms: [propext]\n'PlanarQuarticTangency.first_minor_derivative' depends on axioms: [propext]\n'PlanarQuarticTangency.second_minor_derivative' depends on axioms: [propext]\n"
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "PlanarQuarticTangency"
+      ],
+      "exit": 0,
+      "stdout_and_stderr": "replaying PlanarQuarticTangency\n"
+    }
+  ],
+  "result": "accepted"
+}
