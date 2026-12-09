@@ -99,7 +99,13 @@ jobs:
                 unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
                   throwError "{ci.name} depends on disallowed axiom {ax}"
               logInfo m!"{ci.name} axioms: {axs}"
-            unless theoremCount == 5 do throwError "unexpected theorem count {theoremCount}"
+            unless theoremCount == 6 do throwError "unexpected theorem count {theoremCount}"
+            for name in #[``W57.QuadraticMatchingBudget.denominator_budget_contradiction,
+                          ``W57.QuadraticMatchingBudget.full_partition_count,
+                          ``W57.QuadraticMatchingBudget.fine_matching_budget,
+                          ``W57.QuadraticMatchingBudget.quarter_matching,
+                          ``W57.QuadraticMatchingBudget.rational_gap_lower] do
+              unless (env.find? name).isSome do throwError "missing named theorem {name}"
           LEAN
           cp Audit.lean "$out/"
           set +e
