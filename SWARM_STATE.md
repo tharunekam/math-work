@@ -1049,3 +1049,6 @@ RECEIPT (sess-20261209-1216-reconcile-1052). Reconciled the assigned hosted repl
 - [Replacement 48308029856](https://github.com/tharunekam/math-work/actions/runs/48308029856) was still running its full endpoint compile/type-comparison/kernel stage at this audit; no artifact or verdict yet.
 
 The root Erdős 1052 statement and registered uniform H2 remain OPEN. No registered source was published and no original author credit was changed.
+
+
+CLAIMED(sess-20261209-1216-binary-endpoint-31ad, 2026-12-09T18:26Z) — Repair only the two exact Lean diagnostics in the compact research source `BinaryCanonicalEndpoints.lean` exposed by replacement 48308029856. Frozen original source SHA-256 `a283f12b321539cab9431cd77fdc4c0b15b053dd2e72adf5e6ee992da03f8ef8`; preserve the original tarball/manifest and apply a source-hash-guarded derived-byte patch in the compact verifier. The q=2 branch must transport `nine : 9 ∣ q+1` through the equality before discharging `¬ 9 ∣ 3`; the q=53 branch must use `r53 : q % 53 = 2`, since `9 ∣ 54` is true and cannot contradict q=53. No registered theorem, no parent claim, no source attribution change, and no publication. Lease ends at handoff or 2026-12-09T19:56Z.
