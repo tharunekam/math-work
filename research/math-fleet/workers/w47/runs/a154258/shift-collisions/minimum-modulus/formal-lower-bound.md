@@ -1,0 +1,11 @@
+# Formalizing the arbitrary-prime lower bound
+
+The completed numerical lower bound uses 255 distinct duplicated shifts and 5,148 finite profiles. No nine profile choices cover the sample, even after allowing an arbitrary pair of uncovered positions as one choice. The original verifier visits 2,159 nodes and makes 1,783 capacity cuts. Its mathematical argument covers prime factors of arbitrary size.
+
+The first formal component is `FiniteDivisibilityProfiles.lean`. Seven theorem proofs connect a prime's exact residue class to the gcd of the stripped differences at an anchor. They establish membership in an iterative finite gcd closure, recover the class exactly from that gcd, exclude zero and one when a nonzero selected difference exists, handle differences of either sign, and preserve divisibility when removed factors avoid the prime.
+
+The closure includes zero as the gcd of the empty selection. Each new value retains the old closure and adds its gcd with every old entry. This gives a direct completeness invariant for the existing finite profile generator. The indexed membership theorem records the exact image-enumeration obligation. The stripping theorem records the exact divisibility-preservation obligation.
+
+Next components are the concrete finite profile data, the covering-certificate checker and its soundness theorem, followed by the prime-progression application. The source currently has no proof placeholders or new axioms. All seven named axiom audits and native compilation are pending. The whole ten-factor optimality statement and the original universal A154258 statement remain open in Lean.
+
+The existing independent numerical lower-bound receipts and queued 20-module native run remain pinned to their recorded immutable commits. This additional module will receive its own source-specific checker receipt.
