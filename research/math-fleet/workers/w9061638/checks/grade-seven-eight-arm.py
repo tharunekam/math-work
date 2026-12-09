@@ -210,7 +210,7 @@ def official_with_import_recovery(candidate, receipt, environment):
         attempts.append({"command": official, "verdict": verdict})
         if attempt == 2 or not import_build_timeout(official, verdict, receipt):
             break
-        lint = json.loads((receipt / "lint.stdout").read_text())
+        lint = json.loads((receipt / "preverify-lint.stdout").read_text())
         module = lint["imports"]
         assert verdict["reason"] == f"could not build imported module {module}"
         warmup = captured(
@@ -235,14 +235,22 @@ def official_with_import_recovery(candidate, receipt, environment):
     return official, verdict, attempts, warmups
 
 
-def verify():
+def verify(selected_name=None):
     environment_receipt = verify_environment()
     environment = dict(os.environ, OMA_FC=str(PROJECT), OMA_CHECK_GIT_SOURCE="1")
     summaries = []
-    for candidate in CANDIDATES:
+    candidates = [item for item in CANDIDATES if selected_name is None or item["name"] == selected_name]
+    for candidate in candidates:
         receipt = RESULTS / candidate["name"]
         target = CHECKER / candidate["target_path"]
         assert sha256(target) == candidate["sha256"]
+        lint = captured(
+            ["python3", "-I", "tools/lint.py", candidate["target_path"], "data/catalog.json"],
+            CHECKER, receipt, "preverify-lint", environment
+        )
+        assert lint["exit_status"] == 0, candidate["name"]
+        lint_result = json.loads((receipt / "preverify-lint.stdout").read_text())
+        assert not lint_result.get("errors"), lint_result
         official, verdict, attempts, warmups = official_with_import_recovery(
             candidate, receipt, environment
         )
@@ -305,12 +313,13 @@ def verify():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("phase", choices=["prepare", "environment", "verify"])
+    parser.add_argument("--candidate", choices=["seven", "eight"])
     args = parser.parse_args()
     if args.phase == "prepare":
         prepare()
     elif args.phase == "environment":
         verify_environment()
-    elif not verify():
+    elif not verify(args.candidate):
         return 1
     return 0
 
