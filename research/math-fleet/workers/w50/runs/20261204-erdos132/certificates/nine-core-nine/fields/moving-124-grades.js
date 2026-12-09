@@ -21,49 +21,9 @@ function genericBoard(results){
   for(let j=0;j<3;j++){if(!pinsOnly.has(k(P)))vals.set(k(P),P);P=spin(P);}
  }
  return {core,extra:[...vals.values()]};
-}function smallFactors(p){
- p=primitive(p);if(p.length<3)return [p];
- function divisors(x){x=x<0n?-x:x;let r=[];for(let i=1n;i*i<=x;i++)if(x%i===0n){r.push(i);if(i*i!==x)r.push(x/i);}return r;}
- if(!p[0])return [[0n,1n],...smallFactors(p.slice(1))];
- const a0=divisors(p[0]),lead=divisors(p.at(-1));
- function tryFactor(q){const g=gcd(p,q);if(g.length>1&&g.length<p.length)return [...smallFactors(g),...smallFactors(quotient(p,g))];return null;}
- for(const a of lead)for(const b of a0)for(const sign of [1n,-1n]){let r=tryFactor([b*sign,a]);if(r)return r;}
- if(p.length===5){
-   const [c0,c1,c2,c3,c4]=p;
-   for(const a of lead)for(const k of a0)for(const sign of [1n,-1n]){
-     const c=k*sign,d=c4/a,f=c0/c,det=a*f-c*d;
-     let middle=[];
-     if(det!==0n){
-       const N=a*c1-c*c3;if(N%det)continue;middle=[N/det];
-     }else{
-       const e0=c2-a*f-c*d,Q=(c3*c3-4n*d*a*e0);if(Q<0n)continue;
-       let u=0n;
-       if(Q){u=1n<<BigInt((Q.toString(2).length+1)>>1);for(;;){let v=(u+Q/u)/2n;if(v>=u)break;u=v;}}
-       if(u*u!==Q)continue;
-       for(const x of [c3+u,c3-u])if(x%(2n*d)===0n)middle.push(x/(2n*d));
-     }
-     for(const b of middle){let r=tryFactor([c,b,a]);if(r)return r;}
-   }
- }
- if(p.length>5)throw Error('higher degree factor');
- return [p];
-}
-function combineRecord(q){
- const lc=q.at(-1);function frac(a,b){let x=a<0n?-a:a,y=b<0n?-b:b;while(y){[x,y]=[y,x%y];}
-    if(b<0n)x=-x;a/=x;b/=x;return b===1n?String(a):String(a)+'/'+String(b);}
- function rem(p){p=p.slice();let d=1n;
-   while(p.length>=q.length){const shift=p.length-q.length,u=p.at(-1);p=scale(p,lc);d*=lc;
-      for(let j=0;j<q.length;j++)p[j+shift]-=u*q[j];pp.trim(p);}
-   return Array.from({length:q.length-1},(_,i)=>frac(p[i]||0n,d));
- }
- return {f:q.map(x=>frac(x,lc)),lengths:old.map(rem)};
-}
-function exclusions(q){return old.some((a,i)=>gcd(a,q).length===q.length||old.slice(0,i).some(b=>gcd(sub(a,b),q).length===q.length));}
-function carriers(results){
- const by=new Map();for(const row of results)for(let s of row.factors)for(const q of smallFactors(s.split(',').map(BigInt)))if(!exclusions(q))by.set(q.join(','),q);
- return [...by.values()].sort((a,b)=>a.length-b.length||a.join(',').localeCompare(b.join(',')));
-}function genericGrades(results){
- const {core,extra}=genericBoard(results),all=[...core,...extra];
+}const {smallFactors,combineRecord,exclusions,carriers}=require('./moving-factorization.js');
+function genericGrades(results,board=genericBoard(results)){
+ const {core,extra}=board,all=[...core,...extra];
  if(all.some(p=>p[2].length!==1||3n%p[2][0]!==0n))throw Error('nonconstant generic denominators');
  const points=all.map(([x,y,d])=>[scale(x,3n/d[0]),scale(y,3n/d[0])]);
  const labels=[],ids=new Map(),matrix=[];
@@ -85,7 +45,7 @@ function carriers(results){
      return p.map(a=>a/g).join(',')+'/'+d/g;
    }
    const h=new Map(),map=labels.map(p=>{const k=key(p);if(!h.has(k))h.set(k,h.size);return h.get(k);});
-   const table=matrix.map(row=>row.map(i=>map[i])),m=new Int16Array(h.size),sel=Array.from({length:9},(_,i)=>i);
+   const table=matrix.map(row=>row.map(i=>map[i])),m=new Int16Array(h.size),sel=Array.from({length:core.length},(_,i)=>i);
    for(const j of sel)for(const v of table[j])m[v]++;
    let maximum=0,minRare=100,boards19=0;
    function visit(start,k){const n=sel.length;maximum=Math.max(maximum,n);
@@ -96,7 +56,7 @@ function carriers(results){
        for(const i of sel)m[table[j][i]]--;
      }
    }
-   const k=m.reduce((a,b)=>a+Number(!!b),0);if(k!==5)throw Error('core palette collapsed');visit(9,k);
+   const k=m.reduce((a,b)=>a+Number(!!b),0);if(k!==5)throw Error('core palette collapsed');visit(core.length,k);
    return {maximum,boards19,minRare:boards19?minRare:null};
  }
  const records=[];for(const [p,q] of carriers)records.push({q:p,...gradeAt(q)});
@@ -120,6 +80,7 @@ function replay(pattern){
  if(specialized.some(r=>r.maxOrder>21||Object.values(r.large).some(a=>a.minRare<5)))throw Error('specialized frequency cutoff');
  return {projection,generic,specialized};
 }
+module.exports={normalized,genericGrades};
 if(require.main===module){
  const root=process.argv[2],pattern=JSON.parse(fs.readFileSync(path.join(root,'certificates/L9.json'))).patterns[124];
  const result=replay(pattern);
