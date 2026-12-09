@@ -67,7 +67,7 @@ theorem pivot_bound {I X : Type*} [DecidableEq I] (s : Finset I) (t : Finset X)
   have hp : 0 < (t.card : ℝ) := by
     exact_mod_cast Finset.card_pos.mpr ht
   have hw : (∑ i ∈ s, (w i)^2) ≤ 4*k^2 :=
-    (mul_le_mul_left hp).mp hsum
+    le_of_mul_le_mul_left hsum hp
   linarith
 
 theorem integer_weight (z : ℤ) : |(z : ℝ)| ≤ (z : ℝ)^2 := by
