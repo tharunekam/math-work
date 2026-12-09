@@ -1,0 +1,5 @@
+module
+prelude
+import ProperCofactorBlocks
+#print axioms UniformBinary.excluded_cofactor_blocks
+#print axioms UniformBinary.registered_2657_cofactor_gaps
