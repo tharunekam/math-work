@@ -1,0 +1,16 @@
+# Registered Erdős 1191(i) submissions pending full checker replay
+
+The canonical dependency, reduction Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1, landed in upstream PR #231094 at b46cfca8d40757de5affd8edfeec426ac738770f. The parent file has Git blob 29828f3ec6d5b1f61ec23e292d7789cc0b8d5a7f. Preserve the attribution of the original work. Upstream #226118 is the separate parent H1 transport proof. The new registered candidates were both absent from upstream ae0c7a4a54769fc35e21c07131a8bf7ace79569d on the latest path check.
+
+| File | Git blob | Current evidence |
+| --- | --- | --- |
+| reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.lean | a3c9d3e6b8bda0f07339b28d31de5ce654f27c91 | Exact prior per-file stock verdict accepted, current clean-tree lint passed. The fresh local checker timed out while building the prerequisite. |
+| proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.H1.lean | 47b69ca140d87750d08239a6904cc31b689f7f1e | Corrected at seven token boundaries. Complete 1,508-line proof passes warning-clean elaboration and independent kernel replay using focused imports. Current clean-tree lint passed. Fresh stock verdict pending. |
+
+The original and repaired source, official compiler versions, full old per-file verdicts and focused replay are in this directory and its parent. For the hosted check, open [run 48232951301](https://github.com/tharunekam/math-work/actions/runs/48232951301). Its immutable research head is 3d5d768585a277d02e85fdb068245743c5b00b4a. It reconstructs the exact clean upstream tree 3385d80b20080c150e99d6c30c04c3c5c59e171d from upstream b2c995df8c976d6547ef73cc29ae9393ee88be41 with the two files in the path table. The formal-conjectures commit is 9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib is 0df444a360eaa60ab8c11dca51a86af692955474, and Lean 4.33.1 is 819816b2e0a3bf405af45ae5c7af2491d8f5bee6.
+
+Recover each file's own verdict and run artifact. If both pass, the paired batch can include both files. If only the unchanged reduction has a new clean acceptance, submit the reduction alone and keep H1 in its own verification task. Recheck the live branches, upstream main, signed queue and open PRs for each exact path before staking the publication claim. The single-file draft title and body are next to this document. Include the new receipt and verified head in the PR. Following an HTTP 502 or timeout, check the exact fork head and all-state upstream PRs before retrying.
+
+The clean single-file candidate was a895c5f523eb9e37bce0dc61498e30f6235a1f18 atop 0279d7b5dd3bbb3d2fe01f4ae202e7db91d91124. The stock checker reached the genuine 8,971-module dependency setup and stopped while building the registered parent. The separate replay of Lake's exact FC1191 compiler invocation also ended by signal 9. The receipts give the exact commands. Source-identical installed or archived FC1191 and prerequisite objects, or enough memory to compile these pinned originals, allow the local stock check to proceed.
+
+The 31 endpoint exchange theorems belong to the separate research packet. The unresolved registered H2 asks for arbitrarily late escapes of the normalized endpoint means from bounded positive intervals. The all-horizon exchange-density conclusion supplies a new necessary consequence for a putative bounded code.
