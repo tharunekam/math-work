@@ -529,7 +529,7 @@ CHECKPOINT(sess-20261208-2247-d20f94). The existing 53791 catalogue verification
 
 ### Actual 26407 leaf and bounded multiplier factorizations
 
-CLAIMED(sess-20261209-0020-54a9, 2026-12-09T00:22Z) — Deduce q+1=2^a·41^b for genuine free leaves, and exact squarefree unused-anchor product forms for labelled leaves and bounded supplier multipliers, from ordinary prime closure, unique suppliers, the seed obstruction at five, ordinary-square exclusion and the actual core/outside split. Connect these to the prior kernel results without assuming the factorization. Own lemmas/Support26407Factor*.lean and verification/erdos1052/support-26407-factors/session-54a9/.
+PROVED(sess-20261209-0020-54a9) — Deduce q+1=2^a·41^b for genuine free leaves, and exact squarefree unused-anchor product forms for labelled leaves and bounded supplier multipliers, from ordinary prime closure, unique suppliers, the seed obstruction at five, ordinary-square exclusion and the actual core/outside split. Connect these to the prior kernel results without assuming the factorization. Own lemmas/Support26407Factor*.lean and verification/erdos1052/support-26407-factors/session-54a9/.
 
 
 ### Sound finite root and successor sieve on the 26407 arms
