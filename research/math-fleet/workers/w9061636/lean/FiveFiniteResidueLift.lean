@@ -92,7 +92,7 @@ theorem finite_residue_power_basis_lift
   have theta_integral : IsIntegral B theta := ⟨P, monic, theta_equation⟩
   let root : C := ⟨theta, theta_integral⟩
   have root_equation : aeval root P = 0 := by
-    apply (Subalgebra.val C).injective
+    apply (integralClosure B L).val.injective
     rw [map_zero, ← Polynomial.aeval_algHom_apply]
     exact theta_equation
   exact ⟨P, monic, reduction, irreducible_fraction, dvr, faithful,
