@@ -334,4 +334,92 @@ end ${namespace}
   return { files, manifests };
 }
 
-module.exports = { edgePairs, matrix, permutations, witness, completion, check, pack, run, emitPages };
+function emitFullCatalogue(patterns, retainedModels) {
+  if (patterns.length !== 20229 || retainedModels.length !== 831) throw new Error('Unexpected catalogue sizes');
+  const packed = patterns.map(word => word.reduce((value, color, index) => {
+    if (color < 0 || color >= 6) throw new Error('Color outside six-color palette');
+    return value + (BigInt(color) << BigInt(3 * index));
+  }, 0n));
+  const blocks = [];
+  for (let start = 0; start < patterns.length; start += 256) {
+    let block = 0n;
+    for (let offset = 0; offset < Math.min(256, patterns.length - start); offset++) {
+      block |= packed[start + offset] << BigInt(45 * offset);
+    }
+    blocks.push('0x' + block.toString(16));
+  }
+  for (let index = 0; index < packed.length; index++) {
+    const decoded = (BigInt(blocks[Math.floor(index / 256)]) >> BigInt(45 * (index % 256))) & ((1n << 45n) - 1n);
+    if (decoded !== packed[index]) throw new Error('Full-catalogue packing mismatch');
+  }
+  for (const record of retainedModels) {
+    if (patterns[record.id].join('') !== record.word) throw new Error('Retained-model identity mismatch');
+  }
+  const source = `import SixCataloguePhysical
+import SixObserverCatalogue
+import ReflectedGramSoundness
+
+namespace Erdos132.SixFullCatalogue
+
+open Erdos132.PlanarGram Erdos132.PatternRestriction
+open Erdos132.PhysicalCatalogueTransport
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 150000
+
+private def blocks : Fin 80 → Nat := ![${blocks.join(',\n  ')}]
+
+def words (index : Fin 20229) : Nat :=
+  (blocks ⟨index.val / 256, by have bound := index.isLt; omega⟩ >>>
+    (45 * (index.val % 256))) % 35184372088832
+
+def model (index : Fin 20229) : Colouring 6 6 :=
+  Erdos132.ReflectedPattern.colour (words index)
+
+private theorem retained_bound : ∀ entry : Fin 831,
+    SixObserverCatalogue.catalogueId entry < 20229 := by decide +kernel
+
+def retained (entry : Fin 831) : Fin 20229 :=
+  ⟨SixObserverCatalogue.catalogueId entry, retained_bound entry⟩
+
+theorem retained_word_agrees : ∀ entry : Fin 831,
+    words (retained entry) = SixObserverCatalogue.words entry := by decide +kernel
+
+theorem retained_model (entry : Fin 831) :
+    model (retained entry) = SixObserverCatalogue.model entry := by
+  simp only [model, SixObserverCatalogue.model, retained_word_agrees entry]
+
+def CoversAmbient (ambient : Finset Plane) : Prop :=
+  ∀ pattern : Colouring 6 6, Contains ambient pattern →
+    ∃ index : Fin 20229, Nonempty (Embedding (model index) pattern)
+
+/-- Full six-site coverage and the exact omitted-model exclusions imply
+coverage by the retained observer catalogue. -/
+theorem covers_retained (ambient : Finset Plane) (classified : CoversAmbient ambient)
+    (excluded : ∀ index : Fin 20229,
+      (∀ entry : Fin 831, retained entry ≠ index) → ¬ Contains ambient (model index)) :
+    SixCataloguePhysical.CoversAmbient ambient := by
+  classical
+  intro pattern actual
+  obtain ⟨index, ⟨embedding⟩⟩ := classified pattern actual
+  by_cases selected : ∃ entry : Fin 831, retained entry = index
+  · obtain ⟨entry, equal⟩ := selected
+    subst index
+    refine ⟨entry, ⟨?_⟩⟩
+    simpa only [retained_model] using embedding
+  · have outside : ∀ entry : Fin 831, retained entry ≠ index := by
+      intro entry equal
+      exact selected ⟨entry, equal⟩
+    exact (excluded index outside (restrict embedding actual)).elim
+
+end Erdos132.SixFullCatalogue
+
+#print axioms Erdos132.SixFullCatalogue.retained_word_agrees
+#print axioms Erdos132.SixFullCatalogue.retained_model
+#print axioms Erdos132.SixFullCatalogue.covers_retained
+`;
+  return { source, blocks: blocks.length, patterns: patterns.length,
+    retainedModels: retainedModels.length, exactRetainedMatches: retainedModels.length };
+}
+
+module.exports = { edgePairs, matrix, permutations, witness, completion, check, pack, run, emitPages, emitFullCatalogue };
