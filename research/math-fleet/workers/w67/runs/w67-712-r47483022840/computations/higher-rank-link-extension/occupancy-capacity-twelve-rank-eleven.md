@@ -1,0 +1,9 @@
+# Capacity twelve, rank eleven: exact occupancy lower construction
+
+The same cyclic-orbit set-cover algorithm as the preceding rank-ten certificate now completes at rank eleven using native Node.js. Partition vertices into twelve equal asymptotic fibres. Forbid all 11-subsets whose occupancy vector belongs to the selected cyclic orbits of rank-eleven compositions. Every labelled composition of 13 into twelve nonnegative coordinates dominates a forbidden composition of 11. The separate verifier enumerates bounded subcompositions directly rather than using the discovery incidence lists, verifying all 2,496,144 parent vectors and 55,023,696 bounded subpatterns. The exact multinomial enumeration over 705,432 rank vectors counts 50,700,591,492 forbidden ordered words out of 743,008,370,688. Thus no 13-clique exists for any finite fibre sizes, and equal asymptotic masses give
+
+d(13,11) >= 692307779196 / 743008370688.
+
+At q=k-1 a positive multiple of 12, the additive-capacity join yields d(k,11) >= 1 - 4225049291/q^10. For the prior simplex capacity eleven the missing coefficient is 5622113047 (see occupancy-simplex-ten-eleven.md). Every q>=110 has a nonnegative representation q=11a+12b: divide by 11, use remainder b<=10 and quotient >=10. Join with masses proportional to capacities to get d(k,11) >= 1 - 5622113047/q^10 for every k>=111. This also applies to each smaller representable capacity. The new capacity-twelve coefficient is strictly below the previous capacity-eleven coefficient and the classical coefficient 10^10.
+
+Replay: node occupancy-capacity-twelve-rank-eleven.js 11 . The receipt is the deterministic JSON stdout, reproduced twice by equivalent implementations of the exact same search and independent verifier. All encodings and multinomial counts are safe integers. Discovery is greedy, not an optimum claim; neither literature priority nor Lean verification is claimed. The registered exact root remains IN_PROGRESS.
