@@ -1,0 +1,7 @@
+# Ordered directions of crossing diameter pairs
+
+Let the strict convex hull be indexed counterclockwise with 2h vertices, and suppose every opposite pair is a diameter. Orient its vector v_i from vertex i to vertex i+h, numbering modulo 2h. When 0<j−i<h, the endpoints of chords i,i+h and j,j+h alternate in cyclic boundary order. The oriented cross product v_i × v_j is then positive, by convexity and the fact that the intersection is interior to both chords. The vector v_(i+h) equals −v_i. Hence for fixed i the angles from v_i to v_(i+1),…,v_(i+h−1) strictly increase between 0 and π. All these vectors have the same length, so their dot products with v_i strictly decrease.
+
+Twice the dot product is the difference of four squared distances:
+`2 v_i·v_j = d(i+h,j)+d(i,j+h)−d(i,j)−d(i+h,j+h)`.
+Each resulting strict linear inequality in squared distance ranks has a necessary monotone bound: use the largest allowed rank on a positive edge coefficient and the smallest on a negative one. Expand every rank as a sum of successive positive differences. If no coefficient in this *maximized* row is positive, the required strict inequality is impossible. Repeating this with one rank fixed rejects exact domain alternatives. The recurrence is valid for real squared-distance ranks. This is the calculation in matching-direction-order.js. The independent eightSubsetHues transfer uses exact bipartite Hall constraints: every hue must occur on each eight-point restriction; if the union of potential edges for r hues has size r, all those edges have one of those hues.
