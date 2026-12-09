@@ -1,6 +1,8 @@
 import Positive
 import SixStepPolynomial
 import Mathlib.Algebra.Field.ZMod
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.NormNum
 
 namespace A154258.MaximumCommonPrime
 
@@ -277,6 +279,62 @@ theorem all_prime_offset_classes (q : ℕ) [prime : Fact q.Prime] :
         x=2 ∨ (r%2=1 ∧ x= -2) ∨ (r%4=2 ∧ 5*x=14) ∨ (r%4=0 ∧ 5*x= -14) := by
   obtain ⟨r,hr,rank⟩ := fibonacci_rank q prime.out.ne_zero
   exact ⟨r,hr,rank,exact_prime_residue_table q r hr rank⟩
+
+/-- For each prime at least five there are exactly two distinct starting
+residues. Both occur beyond every prescribed parameter bound. -/
+theorem exactly_two_prime_offset_classes (q : ℕ) [prime : Fact q.Prime] (large : 5≤q) :
+    ∃ b : ZMod q, b≠2 ∧ ∀ x : ZMod q,
+      (∀ B : ℕ, ∃ j>B, q ∣ step 1 j ∧ (start 1 j:ZMod q)=x) ↔ x=2 ∨ x=b := by
+  obtain ⟨r,hr,rank⟩ := fibonacci_rank q prime.out.ne_zero
+  obtain ⟨j,_,_,odd,two,four⟩ := secondary_residue q r 0 hr rank
+  let b : ZMod q := start 1 j
+  let alt := fun x : ZMod q =>
+    (r%2=1 ∧ x= -2) ∨ (r%4=2 ∧ 5*x=14) ∨ (r%4=0 ∧ 5*x= -14)
+  have hb : alt b := by
+    rcases (show r%2=1 ∨ r%4=2 ∨ r%4=0 by omega) with h|h|h
+    · exact Or.inl ⟨h,odd h⟩
+    · exact Or.inr (Or.inl ⟨h,two h⟩)
+    · exact Or.inr (Or.inr ⟨h,four h⟩)
+  have four_ne : (4:ZMod q)≠0 := by
+    intro h
+    have dv : q ∣ 4 := (ZMod.natCast_eq_zero_iff 4 q).mp (by simpa using h)
+    have le := Nat.le_of_dvd (by decide : 0<4) dv
+    omega
+  have twentyfour_ne : (24:ZMod q)≠0 := by
+    intro h
+    have dv : q ∣ 24 := (ZMod.natCast_eq_zero_iff 24 q).mp (by simpa using h)
+    have le := Nat.le_of_dvd (by decide : 0<24) dv
+    have hp : q.Prime := prime.out
+    interval_cases q <;> norm_num at *
+  have distinct : b≠2 := by
+    intro eq
+    have h : alt 2 := eq ▸ hb
+    rcases h with ⟨_,h⟩|⟨_,h⟩|⟨_,h⟩
+    · apply four_ne
+      linear_combination h
+    · apply four_ne
+      linear_combination -h
+    · apply twentyfour_ne
+      linear_combination h
+  refine ⟨b,distinct,?_⟩
+  intro x
+  rw [exact_prime_residue_table q r hr rank x]
+  change (x=2 ∨ alt x) ↔ x=2 ∨ x=b
+  constructor
+  · rintro (h|h)
+    · exact Or.inl h
+    · right
+      rcases h with ⟨s,h⟩|⟨s,h⟩|⟨s,h⟩
+      · exact h.trans (odd s).symm
+      · exact mul_left_cancel₀ (five_ne_zero_of_even_rank q r rank (by omega))
+          (h.trans (two s).symm)
+      · exact mul_left_cancel₀ (five_ne_zero_of_even_rank q r rank (by omega))
+          (h.trans (four s).symm)
+  · rintro (h|rfl)
+    · exact Or.inl h
+    · exact Or.inr hb
+
+#print axioms exactly_two_prime_offset_classes
 
 #print axioms exact_prime_residue_table
 #print axioms all_prime_offset_classes
