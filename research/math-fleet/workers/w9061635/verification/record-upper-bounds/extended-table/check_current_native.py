@@ -105,8 +105,33 @@ crt_check = [
     ("RefinedHigherWitnesses", table, []),
     ("ExpandedHigherWitnesses", table, ["RefinedHigherWitnesses"]),
 ]
+
+reflection = [
+    ("PrimeWindows", "crt", []),
+    ("PrimePrefixCompletion", "level27-arithmetic", ["PrimeWindows"]),
+    ("FlexiblePrefixCompletion", "level27-arithmetic", ["PrimePrefixCompletion"]),
+    ("PronicSubsetSum", "level27-arithmetic", []),
+    ("PronicHalfSums", "level27-arithmetic", ["PronicSubsetSum"]),
+    ("PronicRangeTree", "level27-arithmetic", ["PronicHalfSums"]),
+    ("PronicBalancedCheck", "level27-arithmetic", ["PronicRangeTree"]),
+    ("ResidualCountCertificate", "level27-arithmetic", ["PrimePrefixCompletion"]),
+    ("PrunedPrefixLists", "level27-arithmetic", []),
+    ("PrefixClassCoverage", "level27-arithmetic", ["PrunedPrefixLists", "PrimePrefixCompletion"]),
+    ("FlexiblePrefixClassCoverage", "level27-arithmetic", ["PrunedPrefixLists", "FlexiblePrefixCompletion"]),
+    ("PrefixPilotCore", "level27-arithmetic/kernel-pilot", []),
+    ("TrialCountSound", "level27-arithmetic/kernel-pilot", ["PrefixPilotCore"]),
+    ("ExecutableClassSound", "level27-arithmetic/kernel-pilot", ["TrialCountSound", "PronicBalancedCheck"]),
+    ("PrefixCertificateCore", "level27-arithmetic/kernel-pilot", ["PrefixPilotCore"]),
+    ("PrefixCertificateSound", "level27-arithmetic/kernel-pilot", ["PrefixCertificateCore", "ExecutableClassSound"]),
+]
+repair = algebra + reflection + [
+    ("SixPrimeMultiplierTable", jacobi, []),
+    ("FixedCover255255", jacobi, ["MultiplierCover", "SixPrimeMultiplierTable"]),
+    ("UniformSixPrimePrefix", jacobi, ["FixedCover255255"]),
+]
+
 lane = os.environ["MATH_LANE"]
-modules = {"finite": finite, "algebra": algebra, "prefix": prefix, "crt": crt_check}[lane]
+modules = {"finite": finite, "algebra": algebra, "prefix": prefix, "crt": crt_check, "repair": repair}[lane]
 expected_axioms = {"propext", "Classical.choice", "Quot.sound"}
 records = {}
 def sha(path):
@@ -145,16 +170,23 @@ for name,folder,deps in modules:
     cmd=["lake","env","lean","-j1","-DElab.async=false","-M6500","-DwarningAsError=true",
          "-o",obj.relative_to(formal).as_posix(),src.name]
     when=time.monotonic()
-    cp=subprocess.run(cmd,cwd=formal,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    timed_out = False
+    try:
+        cp = subprocess.run(cmd, cwd=formal, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            timeout=int(os.environ.get("MATH_MODULE_TIMEOUT_SECONDS", "1800")))
+        exit_code, output = cp.returncode, cp.stdout
+    except subprocess.TimeoutExpired as failure:
+        timed_out = True
+        exit_code, output = None, failure.stdout or b""
     log=results/(name+".log")
-    log.write_bytes(cp.stdout)
-    out=cp.stdout.decode("utf-8",errors="replace")
+    log.write_bytes(output)
+    out=output.decode("utf-8",errors="replace")
     print(name, out, flush=True)
     reports=re.findall(r"depends on axioms: \[([^\]]*)\]|does not depend on any axioms",out)
     axioms={a.strip() for r in reports for a in r.split(",") if a.strip()}
     count=sum(line.startswith("#print axioms ") for line in src.read_text(encoding="utf-8").splitlines())
-    ok=cp.returncode==0 and obj.is_file() and len(reports)==count and (count>0 or name=="PrefixPilotCore") and axioms<=expected_axioms
-    records[name]={"status":"passed" if ok else "failed","command":cmd,"exit":cp.returncode,
+    ok=exit_code==0 and obj.is_file() and len(reports)==count and (count>0 or name in {"PrefixPilotCore", "PrefixCertificateCore"}) and axioms<=expected_axioms
+    records[name]={"status":"passed" if ok else "timed_out" if timed_out else "failed","command":cmd,"exit":exit_code,"timed_out":timed_out,
       "math_work_source":os.environ["MATH_SOURCE_PIN"],"upstream":os.environ["CANONICAL_PIN"],
       "lean":(results/"lean-version.txt").read_text(encoding="utf-8").strip(),"source_sha256":sha(src),
       "stdout_sha256":sha(log),"seconds":round(time.monotonic()-when,3),
@@ -163,5 +195,6 @@ for name,folder,deps in modules:
     save()
     print(name,records[name],flush=True)
     preserve(name)
+preserve(modules[-1][0])
 if any(row["status"]!="passed" for row in records.values()):
     raise SystemExit(1)
