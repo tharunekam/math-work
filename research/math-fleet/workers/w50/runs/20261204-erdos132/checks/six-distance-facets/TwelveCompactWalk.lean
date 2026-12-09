@@ -23,8 +23,7 @@ theorem Match.attach {A w} {c : Cloud A w} {q : Drawing A} (m : Match c q) (g : 
       let tail ← attachments g.graph (m.key j) (xs.map m.key)
       return h::tail)=_
     change g.graph.edge (m.key a) (m.key j)=_ at first
-    rw [first,later]
-    rfl
+    rw [first,later] <;> rfl
 
 theorem Match.advance {A w} {c : Cloud A w} {q : Drawing A} (m : Match c q) (g : CompactPairRoot w)
     (large : 11≤A.card) (j : Fin 5) {k : Nat} {mass final : List Nat}

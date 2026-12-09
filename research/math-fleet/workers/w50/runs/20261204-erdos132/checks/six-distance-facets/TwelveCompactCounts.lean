@@ -40,7 +40,8 @@ theorem Drawing.count_val {A} (q : Drawing A) (c : Fin 5) :
   simp only [List.count_eq_countP,List.countP_map]
   apply List.countP_congr
   intro p _
-  simp [Function.comp_def,beq_iff_eq]
+  change ((q.label p.1 p.2).val==c.val)=true ↔ (q.label p.1 p.2==c)=true
+  simp only [beq_iff_eq,Fin.val_inj]
 
 theorem Drawing.count_le {A} (q : Drawing A) (h : Fin 5) :
     (q.labels edges).count h≤pairMultiplicity A (q.value h) := by
