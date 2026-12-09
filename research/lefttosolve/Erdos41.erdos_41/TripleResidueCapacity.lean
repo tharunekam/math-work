@@ -1,6 +1,8 @@
 module
 prelude
 public import Init.Grind
+public import Init.Data.Int.OfNat
+public import Init.GrindInstances.Ring.Nat
 public import Init.Omega
 public import Init.RCases
 
