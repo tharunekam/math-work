@@ -43,33 +43,89 @@ theorem valid_accepted (actual : Fin 6 → Fin 7)
       (mask omitted).testBit (encode row).val = true) at member
   exact (Finset.mem_filter.mp member).2
 
+private theorem first_0_chunks : ∀ b c d e f : Fin 7,
+    Accepted (![0, b, c, d, e, f]) →
+      Fresh (![0, b, c, d, e, f]) ∧ ∃ entry : Fin 653, ![0, b, c, d, e, f] = profiles entry := by decide +kernel
+
 private theorem first_0 : ∀ rest : Fin 16807,
     Accepted (profile 0 rest) →
-      Fresh (profile 0 rest) ∧ ∃ entry : Fin 653, profile 0 rest = profiles entry := by decide +kernel
+      Fresh (profile 0 rest) ∧ ∃ entry : Fin 653, profile 0 rest = profiles entry := by
+  intro rest
+  simpa only [profile_components] using
+    (first_0_chunks (decode rest 0) (decode rest 1) (decode rest 2)
+      (decode rest 3) (decode rest 4))
+
+private theorem first_1_chunks : ∀ b c d e f : Fin 7,
+    Accepted (![1, b, c, d, e, f]) →
+      Fresh (![1, b, c, d, e, f]) ∧ ∃ entry : Fin 653, ![1, b, c, d, e, f] = profiles entry := by decide +kernel
 
 private theorem first_1 : ∀ rest : Fin 16807,
     Accepted (profile 1 rest) →
-      Fresh (profile 1 rest) ∧ ∃ entry : Fin 653, profile 1 rest = profiles entry := by decide +kernel
+      Fresh (profile 1 rest) ∧ ∃ entry : Fin 653, profile 1 rest = profiles entry := by
+  intro rest
+  simpa only [profile_components] using
+    (first_1_chunks (decode rest 0) (decode rest 1) (decode rest 2)
+      (decode rest 3) (decode rest 4))
+
+private theorem first_2_chunks : ∀ b c d e f : Fin 7,
+    Accepted (![2, b, c, d, e, f]) →
+      Fresh (![2, b, c, d, e, f]) ∧ ∃ entry : Fin 653, ![2, b, c, d, e, f] = profiles entry := by decide +kernel
 
 private theorem first_2 : ∀ rest : Fin 16807,
     Accepted (profile 2 rest) →
-      Fresh (profile 2 rest) ∧ ∃ entry : Fin 653, profile 2 rest = profiles entry := by decide +kernel
+      Fresh (profile 2 rest) ∧ ∃ entry : Fin 653, profile 2 rest = profiles entry := by
+  intro rest
+  simpa only [profile_components] using
+    (first_2_chunks (decode rest 0) (decode rest 1) (decode rest 2)
+      (decode rest 3) (decode rest 4))
+
+private theorem first_3_chunks : ∀ b c d e f : Fin 7,
+    Accepted (![3, b, c, d, e, f]) →
+      Fresh (![3, b, c, d, e, f]) ∧ ∃ entry : Fin 653, ![3, b, c, d, e, f] = profiles entry := by decide +kernel
 
 private theorem first_3 : ∀ rest : Fin 16807,
     Accepted (profile 3 rest) →
-      Fresh (profile 3 rest) ∧ ∃ entry : Fin 653, profile 3 rest = profiles entry := by decide +kernel
+      Fresh (profile 3 rest) ∧ ∃ entry : Fin 653, profile 3 rest = profiles entry := by
+  intro rest
+  simpa only [profile_components] using
+    (first_3_chunks (decode rest 0) (decode rest 1) (decode rest 2)
+      (decode rest 3) (decode rest 4))
+
+private theorem first_4_chunks : ∀ b c d e f : Fin 7,
+    Accepted (![4, b, c, d, e, f]) →
+      Fresh (![4, b, c, d, e, f]) ∧ ∃ entry : Fin 653, ![4, b, c, d, e, f] = profiles entry := by decide +kernel
 
 private theorem first_4 : ∀ rest : Fin 16807,
     Accepted (profile 4 rest) →
-      Fresh (profile 4 rest) ∧ ∃ entry : Fin 653, profile 4 rest = profiles entry := by decide +kernel
+      Fresh (profile 4 rest) ∧ ∃ entry : Fin 653, profile 4 rest = profiles entry := by
+  intro rest
+  simpa only [profile_components] using
+    (first_4_chunks (decode rest 0) (decode rest 1) (decode rest 2)
+      (decode rest 3) (decode rest 4))
+
+private theorem first_5_chunks : ∀ b c d e f : Fin 7,
+    Accepted (![5, b, c, d, e, f]) →
+      Fresh (![5, b, c, d, e, f]) ∧ ∃ entry : Fin 653, ![5, b, c, d, e, f] = profiles entry := by decide +kernel
 
 private theorem first_5 : ∀ rest : Fin 16807,
     Accepted (profile 5 rest) →
-      Fresh (profile 5 rest) ∧ ∃ entry : Fin 653, profile 5 rest = profiles entry := by decide +kernel
+      Fresh (profile 5 rest) ∧ ∃ entry : Fin 653, profile 5 rest = profiles entry := by
+  intro rest
+  simpa only [profile_components] using
+    (first_5_chunks (decode rest 0) (decode rest 1) (decode rest 2)
+      (decode rest 3) (decode rest 4))
+
+private theorem first_6_chunks : ∀ b c d e f : Fin 7,
+    Accepted (![6, b, c, d, e, f]) →
+      Fresh (![6, b, c, d, e, f]) ∧ ∃ entry : Fin 653, ![6, b, c, d, e, f] = profiles entry := by decide +kernel
 
 private theorem first_6 : ∀ rest : Fin 16807,
     Accepted (profile 6 rest) →
-      Fresh (profile 6 rest) ∧ ∃ entry : Fin 653, profile 6 rest = profiles entry := by decide +kernel
+      Fresh (profile 6 rest) ∧ ∃ entry : Fin 653, profile 6 rest = profiles entry := by
+  intro rest
+  simpa only [profile_components] using
+    (first_6_chunks (decode rest 0) (decode rest 1) (decode rest 2)
+      (decode rest 3) (decode rest 4))
 
 theorem classify (first : Fin 7) (rest : Fin 16807)
     (accepted : Accepted (profile first rest)) (_fresh : Fresh (profile first rest)) :

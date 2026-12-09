@@ -32,6 +32,12 @@ theorem decode_encode (row : Row) : decode (encode row) = row := by
 def profile (first : Fin 7) (rest : Fin 16807) : Fin 6 → Fin 7 :=
   Fin.cases first (decode rest)
 
+theorem profile_components (first : Fin 7) (rest : Fin 16807) :
+    profile first rest =
+      ![first, decode rest 0, decode rest 1, decode rest 2, decode rest 3, decode rest 4] := by
+  funext i
+  fin_cases i <;> rfl
+
 theorem rebuild (actual : Fin 6 → Fin 7) :
     profile (actual 0) (encode (fun i : Fin 5 => actual i.succ)) = actual := by
   funext i
@@ -41,4 +47,5 @@ theorem rebuild (actual : Fin 6 → Fin 7) :
 end Erdos132.FiveSpokeEncoding
 
 #print axioms Erdos132.FiveSpokeEncoding.decode_encode
+#print axioms Erdos132.FiveSpokeEncoding.profile_components
 #print axioms Erdos132.FiveSpokeEncoding.rebuild

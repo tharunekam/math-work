@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "updatedUTC": "2026-12-09 13:11:15 UTC",
+  "files": [
+    {
+      "path": "FiveSpokeEncoding.lean",
+      "bytes": 1632
+    },
+    {
+      "path": "CoreTwentyNineSupport.lean",
+      "bytes": 32769
+    },
+    {
+      "path": "CoreFourSupport.lean",
+      "bytes": 32712
+    }
+  ],
+  "reason": "Native SixPinCoverageRanges exhausted the stack on a 15625-element Fin reduction even with -s65536. These support proofs formerly quantified directly over Fin 16807.",
+  "implementation": "Each first-digit computational proof now uses five nested Fin 7 binders. The public Fin 16807 interface follows symbolically from FiveSpokeEncoding.profile_components.",
+  "profilesPerCore": 117649,
+  "unchangedMasks": true,
+  "unchangedProfiles": true,
+  "sourceReview": "The new vector at each tuple is definitionally the decoded profile. Each previous tuple is covered exactly once. Existing public signatures are preserved.",
+  "nativeStatus": "pending"
+}
