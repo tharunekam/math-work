@@ -1,6 +1,6 @@
 "use strict";
 function audit() {
-  let seed=0x163512, count={cases:0,zeroCut:0,nonemptyK:0,nonzeroResidual:0,nontrivialClasses:0,schurPairs:0,rankChecks:0,separatorChecks:0,codeCuts:0,arbitraryCuts:0,halfRankChecks:0,highDeficiency:0,localDensityChecks:0,localDualCases:0,localDualCuts:0,shortDualWords:0,noShortDualCases:0,localDeficiencySavings:0,positiveLocalDeficiencySavings:0};
+  let seed=0x163512, count={cases:0,zeroCut:0,nonemptyK:0,nonzeroResidual:0,nontrivialClasses:0,schurPairs:0,rankChecks:0,separatorChecks:0,codeCuts:0,arbitraryCuts:0,halfRankChecks:0,highDeficiency:0,localDensityChecks:0,localDualCases:0,localDualCuts:0,shortDualWords:0,noShortDualCases:0,localDeficiencySavings:0,positiveLocalDeficiencySavings:0,shortDualEnlargedCuts:0};
   function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n;}
   function ok(x,msg){if(!x)throw Error(msg);}
   function dot(a,b){let x=a&b,p=0;while(x){p^=1;x&=x-1;}return p;}
@@ -99,6 +99,11 @@ function audit() {
       ok(sp.r<=def&&short.every(row=>sp.T.some(i=>row[i])),"information set hits short dual words");
       if(!short.length)count.noShortDualCases++;
       if(sp.r<def){count.localDeficiencySavings++;if(sp.r)count.positiveLocalDeficiencySavings++;}
+      let enlargedMax=0;
+      for(let mask=0;mask<(1<<b);mask++)if(short.every(row=>row.reduce((z,v,i)=>z^(v&((mask>>i)&1)),0)===0)){
+        const X=I.filter(i=>(mask>>block[i])&1),Y=I.filter(i=>!((mask>>block[i])&1));enlargedMax=Math.max(enlargedMax,rank(sub(A,X,Y)));count.shortDualEnlargedCuts++;
+      }
+      ok(enlargedMax===k,"short-check enlargement preserves exact max cut rank");
       const left=ids(b).filter(i=>!deleted.has(i)),coords=I.filter(i=>!deleted.has(block[i]));
       for(let mask=0;mask<(1<<left.length);mask++){const chosen=new Set(left.filter((v,j)=>(mask>>j)&1)),X=coords.filter(i=>chosen.has(block[i])),Y=coords.filter(i=>!chosen.has(block[i]));ok(rank(sub(A,X,Y))<=k,"short-dual removal restores arbitrary cut bound");count.localDualCuts++;}
     }
