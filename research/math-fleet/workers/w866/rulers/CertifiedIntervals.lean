@@ -37,15 +37,15 @@ theorem strengthened (N : ℕ) (low : 97158 ≤ N) (high : N ≤ 262357) :
     (N+811).sqrt+1 ≤ capacity N := by
   apply interval_of_sizes (lo := 313) (hi := 513)
   · exact all_sizes
-  · norm_num at * <;> omega
-  · norm_num at * <;> omega
+  · norm_num at *; omega
+  · norm_num at *; omega
 
 theorem continuation (N : ℕ) (low : 97964 ≤ N) (high : N ≤ 263163) :
     (N+5).sqrt+1 ≤ capacity N := by
   apply interval_of_sizes (lo := 313) (hi := 513)
   · intro m hl hr
     exact (all_sizes m hl hr).trans (capacity_mono (by omega))
-  · norm_num at * <;> omega
-  · norm_num at * <;> omega
+  · norm_num at *; omega
+  · norm_num at *; omega
 
 end W866.SidonCrops
