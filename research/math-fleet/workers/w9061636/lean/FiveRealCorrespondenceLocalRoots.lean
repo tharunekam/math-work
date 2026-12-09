@@ -12,7 +12,7 @@ section Polynomial
 variable {R : Type*} [CommRing R]
 
 /-- The actual integral quadratic in the normalized difference coordinate. -/
-def scaledCorrespondencePolynomial (A rho s V fiveFactor u : R) : R[X] :=
+noncomputable def scaledCorrespondencePolynomial (A rho s V fiveFactor u : R) : R[X] :=
   C (4 * s ^ 2) * X ^ 2 +
     C (u ^ 2 * (rho + u ^ 4 * fiveFactor) * s ^ 3 -
       u ^ 3 * (u ^ 4 * rho + 1) * V +
@@ -94,7 +94,9 @@ theorem normalized_scaled_monic (A rho s V fiveFactor u : R) (leading : Rˣ)
       scaledCorrespondencePolynomial A rho s V fiveFactor u).natDegree = 2 := by
   let P := scaledCorrespondencePolynomial A rho s V fiveFactor u
   have coefficient : P.coeff 2 = 4 * s ^ 2 := by
-    simp [P, scaledCorrespondencePolynomial]
+    simp only [P, scaledCorrespondencePolynomial, coeff_add, coeff_C_mul,
+      coeff_X_pow, coeff_X, coeff_C]
+    norm_num
   have degree : P.natDegree = 2 := natDegree_eq_of_le_of_coeff_ne_zero
     (by dsimp [P, scaledCorrespondencePolynomial]; compute_degree!)
     (by rw [coefficient, ← leading_value]; exact leading.ne_zero)
