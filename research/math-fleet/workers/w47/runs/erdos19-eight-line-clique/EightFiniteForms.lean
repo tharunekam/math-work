@@ -7,6 +7,27 @@ private def distinctAux : List Nat → List Nat → List Nat
   | x::xs,seen =>
     if x∈seen then distinctAux xs seen else x::distinctAux xs (x::seen)
 
+/-- Distinct occupied point types occur in first-occurrence order. -/
+def oldTypes (before : List Nat) := distinctAux before []
+
+private theorem mem_distinctAux (m : Nat) (xs seen : List Nat) :
+    m∈distinctAux xs seen ↔ m∈xs ∧ m∉seen := by
+  induction xs generalizing seen with
+  | nil => simp [distinctAux]
+  | cons x xs ih =>
+    by_cases used : x∈seen <;> by_cases equal : m=x <;> simp_all [distinctAux,List.mem_cons]
+
+private theorem nodup_distinctAux (xs seen : List Nat) : (distinctAux xs seen).Nodup := by
+  induction xs generalizing seen with
+  | nil => simp [distinctAux]
+  | cons x xs ih =>
+    by_cases used : x∈seen <;> simp [distinctAux,used,ih,mem_distinctAux]
+
+theorem mem_oldTypes {m : Nat} {xs : List Nat} : m∈oldTypes xs ↔ m∈xs := by
+  simp [oldTypes,mem_distinctAux]
+
+theorem nodup_oldTypes (xs : List Nat) : (oldTypes xs).Nodup := nodup_distinctAux xs []
+
 def markFirst (bit sig : Nat) : List Nat → List Nat
   | [] => []
   | x::xs => if x=sig then (sig+bit)::xs else x::markFirst bit sig xs
@@ -14,7 +35,7 @@ def markFirst (bit sig : Nat) : List Nat → List Nat
 def appendLine (bit : Nat) (last : Bool) (before : List Nat) (spent : Nat) :
     List (List Nat × Nat) :=
   (List.range 6).flatMap fun n =>
-    (E19Seven.siteChoices (distinctAux before []) 0 n).flatMap fun selected =>
+    (E19Seven.siteChoices (oldTypes before) 0 n).flatMap fun selected =>
       (List.range (6-n)).filterMap fun fresh =>
         let total := spent+E19Seven.cost (n+fresh)
         if 3≤n+fresh ∧ before.length+fresh≤13 ∧
