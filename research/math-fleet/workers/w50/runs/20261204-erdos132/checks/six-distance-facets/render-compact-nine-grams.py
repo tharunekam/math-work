@@ -19,11 +19,12 @@ def header():
     if native:return ["module","prelude","public import TwelveAuditGramCore","public import Init.Tactics","@[expose] public section","noncomputable section"]
     return ["import ReflectedGramCore"]
 schedule=[]
-for start in range(0,len(rows),8):
-    name=f"CompactNineGram{start:03}"
+page=2 if native else 8
+for start in range(0,len(rows),page):
+    name=(f"CompactNineNative{start:03}" if native else f"CompactNineGram{start:03}")
     schedule.append(name)
     buf=header()+["set_option maxRecDepth 100000","set_option maxHeartbeats 0","namespace Erdos132.CompactNine","open Erdos132.ReflectedPattern"]
-    for i,line in enumerate(rows[start:start+8],start):
+    for i,line in enumerate(rows[start:start+page],start):
         rr,aa,bb,hh,ss,ff,cc=line.split("/")
         r,a,b,h,scale=[int(x,36) for x in [rr,aa,bb,hh,ss]]
         factors="["+",".join(f"({ff[k]},{ff[k+1]})" for k in range(0,6,2))+"]"
