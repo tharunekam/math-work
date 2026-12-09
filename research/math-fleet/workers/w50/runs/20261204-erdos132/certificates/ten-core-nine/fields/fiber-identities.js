@@ -92,7 +92,7 @@ function verifyFibers(pattern,rec,cell,strictSpokes=false,observe=null){
  }
  let omitted=0,tangencies=0,generators=0;
  const n=pins.length;
- if(n-2*(9-labels.length)<1){
+ if(n-2*((cell.cap??9)-labels.length)<1){
    const directions=[];
    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)directions.push(diff(pins[j],pins[i]));
    for(let j=0;j<directions.length;j++)for(let i=0;i<j;i++){
