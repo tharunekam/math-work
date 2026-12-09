@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedUTC": "2026-12-09 13:37:12 UTC",
+  "updatedUTC": "2026-12-09 13:45:37 UTC",
   "generic": "SixCataloguePhysical.lean",
   "ambientPremise": "CoversAmbient A says that every six-site, six-color pattern realized inside A has an embedding from one of the 831 registered models.",
   "composition": [
@@ -52,9 +52,17 @@
     },
     {
       "path": "CoreTwentyNineCatalogueObserver.lean",
-      "characters": 908,
+      "characters": 2222,
       "exports": [
-        "Erdos132.CoreTwentyNineCatalogueObserver.excludes"
+        "Erdos132.CoreTwentyNineCatalogueObserver.excludes",
+        "Erdos132.CoreTwentyNineCatalogueObserver.excludes_core"
+      ]
+    },
+    {
+      "path": "PhysicalOnePointExtension.lean",
+      "characters": 6107,
+      "exports": [
+        "Erdos132.PhysicalOnePointExtension.exists_extension"
       ]
     }
   ],
@@ -76,7 +84,8 @@
       "boardSubsetAmbient": true,
       "minimumBoardSites": 9,
       "maximumBoardDistances": 7,
-      "forbiddenSixCore": "000012134314511"
+      "forbiddenSixCore": "000012134314511",
+      "sixCoreExcludedDirectly": true
     },
     {
       "source": "CoreFourCataloguePair.lean",
@@ -88,10 +97,28 @@
     }
   ],
   "remaining": [
-    "Prove CoversAmbient for the relevant nineteen-site, nine-distance ambient set with at most one rare distance.",
+    "Prove CoversAmbient for the saturated nine-site seven-distance board T inside the fourteen-site eight-distance board, retaining the nineteen-site one-rare ambient hypotheses used by the finite six-core census.",
     "Obtain actual Lean acceptance for these sources and all finite certificate pages.",
     "Complete the remaining observer cases and assemble the conditional fourteen-site theorem."
   ],
   "rootSorryCount": 1,
-  "nativeStatus": "pending"
+  "nativeStatus": "pending",
+  "intendedInstantiation": {
+    "catalogueBoardSites": 9,
+    "catalogueBoardDistanceCount": 7,
+    "everySevenSubsetDistanceCount": 7,
+    "enclosingBoardSites": 14,
+    "enclosingBoardDistanceCap": 8,
+    "outerAmbientSites": 19,
+    "outerAmbientDistanceCap": 9,
+    "outerAmbientRareCountCap": 1,
+    "outerAmbientRareMultiplicityThreshold": 19,
+    "finitePassCommit": "bdc86adea50fdc84f9de2035bb6788e48d177440",
+    "finitePassTemplates": 20229,
+    "finitePassFields": 21726,
+    "finitePassNineWords": 57
+  },
+  "independentPhysicalReview": "0c64966a216f2022ab954c63e05240f61efa140e",
+  "independentSemanticCatalogueReplay": "5345cff3aa4642497fb2f058fdfcb681dd5d3b7a",
+  "standardizationSource": "2520546358bae490507ce45f94839a2c196ed7e0"
 }
