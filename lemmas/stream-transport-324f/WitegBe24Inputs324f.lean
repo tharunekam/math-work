@@ -1,0 +1,43 @@
+import Init
+
+namespace WitegBe24Inputs324f
+def bases : List Nat := [
+  13417, 21701, 23209, 23549, 15137, 19489, 24733, 23909,
+  17021, 18617, 17077, 17977, 18257, 22013, 22109, 22961,
+  23201, 15773, 6793, 9941, 14533, 5693, 7121, 9781,
+  7793, 12413, 17053, 17881, 19709, 6133, 8501, 19237]
+
+def cells : List Nat := [
+  0x1e3e80fbeaeb6fd7fdab6dda3ada36f6f7aeef7defab476c6fb6d6beaed29,
+  0x1e00ebbefb5d7d5bf5ff7fed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b29,
+  0xf01f7d5dadbd46ee8ddd6bfed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b2a,
+  0xf007df5758c7b57affb51bebeaed075b475bdbdebbbddef7d5a37db6b5b2a,
+  0xf01f6baddae36daeaed75aed063febbada35bdbdebbbddef7d5a37db6b5b2b,
+  0x1e0003ed7ad83f5d58dff576d075d6836f6f7aeef77bdf57501bedb5f56ed2c,
+  0xf01f7d5dadd71beb7ad7fdabaeb7683add1b7b7bd777bef7d5a37db6b5b2b,
+  0x6e03ed75b75d6d7aeadbaf6bb68eb68ddabbb7b7aeef77bdf568ed7db6b5b2e,
+  0x3c07df575baebad7affb575d6ed01febadd1b7b7bd777bef7d5a37db6b5b2c,
+  0x3c007df575b1faffb56eb6dff57683adae8dbdbdebbbddef7d5a37db6b5b29,
+  0x7803efabac76b63f5ff6afab7d7d5da0eb68eb7b7bd777bef7d5a37db6b5b2a,
+  0x1e00ebed5d5d7daebadfafb756df6bb68eb68dbdbdebbbddef7d5a37db6b5b34,
+  0xf007df575dad8fabaf5f5d6bfed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b2b,
+  0x3c07dbdf576b6fbd77ad7fdff55b6ed1d6d1b7b7bd777bef7d5a37db6b5b27,
+  0x7803ed758c7eba8c6f6beaed075b41debed7b5bdbdebbbddef7d5a37db6b5b27,
+  0x1e00efdaeb18ed1b5eba8ddeaf5f57683ada3b5bdbdebbbddef7d5a37db6b5b29,
+  0x3c07df576b6ed1bab5ebabd6bfed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b2a,
+  0xf01ff7fd5f6b69f566ebfffed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b29,
+  0xf0063d7dafb5ff6d6fd7fdff5d5b6ed1d6d1b7b7bd777bef7d5a37db6b5b28,
+  0x3c07df57db5b1d1d68dd1aebabfed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b2d,
+  0x7803efabb58c7abebeb5ff6a37d7d5da0eb68eb7b7bd777bef7d5a37db6b5b29,
+  0x3c01f7d5d631dac6ebad751beaf5f57683ada3b5bdbdebbbddef7d5a37db6b5b2e,
+  0xdc01f6bac63f5d46faedefabb683aed6d1d76aeedef5ddeef7bead1d7db6b5b28,
+  0x1e003ed75da31fa3aeb7d751baf5f57683ada3b5bdbdebbbddef7d5a37db6b5b28,
+  0x6e00fb5d6edac18deba8df5defabb683ada3aeaeedef5ddeef7bead1d7db6b5b2a,
+  0x3c077fbfeaeb6fd7fffdffff55b6ed1d6d1b7b7bd777bef7d5a37db6b5b29,
+  0x7803efabadd1eb5b1faeafab77afabb41d6d1f6b7b7bd777bef7d5a37db6b5b2b,
+  0xf01f7d5f6d6c6301d5d75d7dabfed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b27,
+  0xf01dfbfabedad8c63746ebabffed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b27,
+  0x3c07df576b6eba3fd1febfeabfed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b2d,
+  0x1e03efabb5b1d6375b475baeaf5eb5d5b6ed1d6d1b7b7bd777bef7d5a37db6b5b2f,
+  0x1e00fbea3ad831baeb5ff6adb768ebfef7ddad1b7b7bd777bef7d5a37db6b5b27]
+end WitegBe24Inputs324f
