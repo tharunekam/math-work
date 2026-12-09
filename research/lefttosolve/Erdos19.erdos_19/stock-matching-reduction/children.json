@@ -1,0 +1,26 @@
+{
+  "origin": {
+    "repository": "lefttosolve2/open-math-agents",
+    "official_commit": "5a8e93d2a477dbc9d962363a962e6fdd58a4206e",
+    "prerequisite_file": "reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean",
+    "prerequisite_git_blob": "f3cac281fb9fcb974130eab69812ca32563ee094"
+  },
+  "target": "OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1.H3",
+  "proposed_reduction": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H3.R1",
+  "children": [
+    {
+      "step": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H3.R1.H1",
+      "theorem": "OMA.solution",
+      "statement": "OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1_H3_R1.H1",
+      "proof_file": "proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H3.R1.H1.lean",
+      "body": "∀ (P : Finset (Finset (Fin 13))) (S : Finset (Fin 13)),\n  (∀ A ∈ P, 2 ≤ A.card) →\n  (∀ A ∈ P, ∀ B ∈ P, A ≠ B → (A ∩ B).card ≤ 1) →\n  (∀ A ∈ P, A.card ≤ 5) → S.card ≤ 12 →\n  (∀ A ∈ P.filter (fun A => 3 ≤ A.card), A ⊆ S) →\n  (∑ A ∈ P.filter (fun A => 3 ≤ A.card), A.card.choose 2 - 1) ≤ 23 →\n  (P.filter fun A => 3 ≤ A.card).card = 6 →\n  ∃ c : P → Fin 12, ∀ A B : P, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B"
+    },
+    {
+      "step": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H3.R1.H2",
+      "theorem": "OMA.solution",
+      "statement": "OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1_H3_R1.H2",
+      "proof_file": "proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H3.R1.H2.lean",
+      "body": "∀ (P : Finset (Finset (Fin 13))) (S : Finset (Fin 13)),\n  (∀ A ∈ P, 2 ≤ A.card) →\n  (∀ A ∈ P, ∀ B ∈ P, A ≠ B → (A ∩ B).card ≤ 1) →\n  (∀ A ∈ P, A.card ≤ 5) → S.card ≤ 12 →\n  (∀ A ∈ P.filter (fun A => 3 ≤ A.card), A ⊆ S) →\n  (∑ A ∈ P.filter (fun A => 3 ≤ A.card), A.card.choose 2 - 1) ≤ 23 →\n  (P.filter fun A => 3 ≤ A.card).card = 9 →\n  ∃ c : P → Fin 12, ∀ A B : P, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B"
+    }
+  ]
+}

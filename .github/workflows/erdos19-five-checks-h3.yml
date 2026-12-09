@@ -1,0 +1,93 @@
+name: Native symbolic bridge from five explicit physical checks to Erdos 19 H3
+on:
+  push:
+    branches: [research/erdos19-stock-matching-reduction]
+    paths:
+      - '.github/workflows/erdos19-five-checks-h3.yml'
+      - 'research/lefttosolve/Erdos19.erdos_19/v3-stock-checker-tools/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PACKAGE: research/lefttosolve/Erdos19.erdos_19/v3-stock-checker-tools
+  FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MAT: 0df444a360eaa60ab8c11dca51a86af692955474
+jobs:
+  symbolic:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 135
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04,macos-15]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: work
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/v3-stock-checker-tools
+      - name: Prepare receipts
+        run: mkdir -p result
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c20fe096b360021dbdddf127baa2c8c3c9099d99
+          path: loader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - name: Prepare the official Formal Conjectures checkout and all pinned Mathlib dependencies
+        run: |
+          set -euo pipefail
+          script=loader/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          python3 -I -c 'import hashlib,sys; assert hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest()=="a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"' "$script"
+          python3 -I -c 'import hashlib; assert hashlib.sha256(open("formal/lake-manifest.json","rb").read()).hexdigest()=="c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"'
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$script" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' result/version.txt
+          (cd formal && lake exe cache get) > result/mathlib-cache.log 2>&1
+          test "$(git -C formal rev-parse HEAD)" = "$FC"
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MAT"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check the full symbolic theorem and its axiom set
+        run: |
+          set -euo pipefail
+          cp "work/$PACKAGE/E19FiveChecksImplyH3.lean" formal/
+          python3 -I - <<'PY'
+          import hashlib,json,os,re,subprocess,time
+          from pathlib import Path
+          source=Path("formal/E19FiveChecksImplyH3.lean").read_bytes()
+          assert hashlib.sha256(source).hexdigest()=="2f731da6c13cb233c92b9a67c8420e57ea2af9c083f2def4dd9a8eaff6c54bf4"
+          command=["lake","env","lean","-j1","-DElab.async=false","-DwarningAsError=true","--json","-o","E19FiveChecksImplyH3.olean","E19FiveChecksImplyH3.lean"]
+          root=Path("result")
+          (root/"command.json").write_text(json.dumps(command)+"\n")
+          start=time.monotonic()
+          try:
+              r=subprocess.run(command,cwd="formal",capture_output=True,timeout=1800)
+              status,stdout,stderr=r.returncode,r.stdout,r.stderr
+          except subprocess.TimeoutExpired as e:
+              status,stdout,stderr=124,e.stdout or b"",e.stderr or b""
+          (root/"stdout.jsonl").write_bytes(stdout)
+          (root/"stderr.txt").write_bytes(stderr)
+          (root/"exit.txt").write_text(str(status)+"\n")
+          (root/"timing.json").write_text(json.dumps({"commit":os.environ["GITHUB_SHA"],"exit":status,"elapsed_seconds":round(time.monotonic()-start,3)},indent=2)+"\n")
+          print(stdout[-4000:].decode("utf8","replace"),stderr[-1000:].decode("utf8","replace"))
+          assert status==0 and not stderr
+          messages=[json.loads(v) for v in stdout.splitlines()]
+          assert len(messages)==1 and messages[0]["severity"]=="information"
+          m=re.fullmatch(r"'E19V3FiniteChecks\.implies_H3' depends on axioms: \[([^\]]+)\]",messages[0]["data"])
+          assert m and set(m[1].split(", "))<={"propext","Classical.choice","Quot.sound"}
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: five-fixed-checks-symbolic-${{ matrix.os }}
+          path: result/
