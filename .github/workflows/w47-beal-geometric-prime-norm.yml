@@ -1,4 +1,4 @@
-name: Verify actual geometric prime ideal norms
+name: Verify the actual geometric prime norm
 on:
   push:
     branches: [verification/w47-beal-geometric-prime-norm]
@@ -27,7 +27,7 @@ jobs:
       - name: Read the complete source closure
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 8eb33d7bd79fb37e43fbecb211f49ee8e46718d6
+          ref: 1b9b74c5c2fa7c368a9f2bc268a57cacc79c9fe5
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -91,7 +91,7 @@ jobs:
           base = pathlib.Path.cwd()
           results = base / "results"
           formal = base / "formal"
-          source_commit = "8eb33d7bd79fb37e43fbecb211f49ee8e46718d6"
+          source_commit = "1b9b74c5c2fa7c368a9f2bc268a57cacc79c9fe5"
           modules = [
             {
               "module": "FiveDoubleCoverBase",
@@ -143,9 +143,9 @@ jobs:
             },
             {
               "module": "FiveGeometricPrimeNorm",
-              "bytes": 3985,
-              "git_blob": "ca91b20d5dd95d2495ada016cb7a8666fea97081",
-              "sha256": "23f5bcac149ec85694fb78b6835b577037b4c93268d23ecb203852d1736187fa",
+              "bytes": 3996,
+              "git_blob": "607b44b1cd4cef06bdf8e5fac6941f4fe0d882fb",
+              "sha256": "e3764172296706d675b50d094192b5973b1d8213d27fdc558f336a3d76ac90ab",
               "expected_audits": 3,
               "audit_names": [
                 "geometric_prime_inertia_degree",
