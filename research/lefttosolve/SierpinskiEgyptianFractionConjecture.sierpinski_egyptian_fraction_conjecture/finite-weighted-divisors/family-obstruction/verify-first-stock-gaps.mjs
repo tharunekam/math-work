@@ -144,6 +144,19 @@ function replay(official, restricted, complete) {
     const mask=(1<<disjoint[i])|(1<<disjoint[j]);
     assert.equal(classified.find(v=>v.mask===mask).count,0);
   }
+  let minimum;
+  for(let w=1n;w<=2001n&&!minimum;w++) {
+    const modulus=5n*w;
+    const r=(modulus-first%modulus)%modulus;
+    const s=inv(r,modulus);
+    if(s===null)continue;
+    for(const a of allDiv(w)) {
+      const n=5n*a*w+1n;
+      if(n%r===0n) { minimum=[a,w/a,r]; break; }
+      if(n%s===0n) { minimum=[a,w/a,n/s]; break; }
+    }
+  }
+  assert.deepEqual(minimum.map(String),["3","667","224"]);
   const m=5n*3n*667n,f=224n,e=134n,v=(first+f)/m,h=v*e-3n;
   const x=3n*v*667n,y=h*v*667n,z=3n*h*667n*first;
   assert.ok(0n<x && x<y && y<z && first<5n*x && 5n*x<=3n*first);
@@ -152,7 +165,7 @@ function replay(official, restricted, complete) {
   return {lower:String(lo),upper:String(hi),masked:rows.length,original_bank_misses:all.map(String),
     first_uncovered_prime:String(first),covered_before_first_gap:prior.length,
     last_covered_before_first_gap:prior.at(-1).p,prime_witness:58,
-    factors_of_prime_predecessor:factors.map(String),new_minimum_for_fixed_859:two,
+    factors_of_prime_predecessor:factors.map(String),first_gap_minimum_width:10005,first_gap_minimum_width_triple:minimum.map(String),new_minimum_for_fixed_859:two,
     common_difference_period:String(period),reduced_bank_misses:seven,
     new_minimum_for_either_fixed_reduced_bank:four,
     pairwise_incompatible_inputs:disjoint.map(i=>seven[i]),
