@@ -4,6 +4,8 @@ Suppose nineteen distinct planar sites have nine distances, at most one of which
 
 For arbitrary four antipodal pairs, their internal chord count is at most nine. The seven- and eight-chord strata, and all smaller strata, are excluded by the same core results cited below. In the remaining nine-chord stratum their antipodal chord is automatically the largest distance of the whole board, since the core already supplies every length. It therefore suffices to consider four primary diameters.
 
+The endpoint bound uses the independent thirteen-endpoint proof at 6912518a811efbe27b88fc622c15dcee6915d794 and its complete audit at 9290e700a990a5d60895f572bfc05dfe0f39fe2c, together with the previously closed higher endpoint counts. These immutable certificates precede the present antipodal-core argument.
+
 The primary endpoint exclusions in this run bound the number of diameter endpoints by twelve. Four common-midpoint diameters would have eight distinct endpoints, with at least seven other sites having no diameter contact to any site in the board. In particular they are clean relative to these eight pins. The geometric and finite reductions below prove that there are at most two clean sites outside the pins. This is a contradiction. The conclusion applies directly to every surviving primary twelve-endpoint search.
 
 The source chain is as follows.
@@ -16,15 +18,15 @@ The source chain is as follows.
 ## Homogeneous algebra for the cross
 
 Write the pin coordinates as (±a,±b) and (±c,±d), with a,b,c,d positive and a²+b²=c²+d²=T. Their nine squared levels have non-diameter part
-[
+$$
  4U, 4(T-U), 4V, 4(T-V), 2T+2Z+2W, 2T+2Z-2W, 2T-2Z+2W, 2T-2Z-2W,
-]
+$$
 where U=a², V=c², Z=ac and W=bd. Thus Z²=UV and W²=(T−U)(T−V). All five homogeneous variables T,U,V,Z,W are positive. The eight levels above are distinct, positive and shorter than 4T.
 
 A noncentral clean observer on the horizontal axis has four distinct spoke values L1,L2,L3,L4, with the first pair at the first rectangle and the second at the other. Their sums agree. Let S=L1+L2−2T=2r², X=L1−L2 and Y=L3−L4. Then
-[
+$$
   L1+L2=L3+L4,quad X²=8US,quad Y²=8VS,quad XY=8ZS.
-]
+$$
 The same equations cover a vertical observer by exchanging the coordinate axes in the complete core. The earlier circle exclusion gives S−2T≠0, and r≠0 gives S≠0. The two rectangle signs can be reversed simultaneously, so choosing L1's label smaller than L2's leaves all 28×6×5=840 distinct ordered assignments, with all four labels different.
 
 primary-four-midpoints-cross-algebra.cjs lifts the linear equation and five quadratic equations to homogeneous degree three in the five variables. It forms the degree-three and degree-four quotient spaces exactly over the rationals. Kernel elimination by multiplication is iterated for the nonzero linear forms S, S−2T, each realized squared length and each difference of two lengths. The same operation on positive coordinate sums is valid because T,U,V,Z,W are positive. Every appended relation thus vanishes on the physical locus. An empty degree-three or degree-four space excludes the assignment since T is nonzero.
