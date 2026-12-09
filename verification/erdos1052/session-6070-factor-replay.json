@@ -1,0 +1,94 @@
+{
+  "session": "sess-20261209-0315-6070",
+  "hosted": [
+    {
+      "id": 148075548745,
+      "run_id": 48237329909,
+      "name": "factor-frontier",
+      "head_sha": "5ba8c7dd879adbe51ea0961c31ee9b6826b526f8",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/tharunekam/math-work/actions/runs/48237329909/job/148075548745",
+      "labels": [
+        "windows-2022"
+      ]
+    }
+  ],
+  "workflow_validation": {
+    "workflow": "erdos1052-native-factor-frontier-6070.yml",
+    "workflowSHA256": "3a864aa8632e5284505ffae9be5c1b360b4637235a467a11b12c26652c3a9ba9",
+    "bytes": 20580,
+    "yamlParser": "PyYAML BaseLoader plus verified path/event/job gates",
+    "shellParsing": "bash -n for every run step",
+    "embeddedPython": "exact equality to source and ast.parse",
+    "inputsOnly": "executed entire embedded input step under bash with genuine local Git objects at both exact commit IDs",
+    "moduleCount": 28,
+    "namedTheoremCount": 85,
+    "archivedAxiomOutputRowsTested": 16,
+    "parserCases": "synthetic valid zero and multiline standard; rejects simulated sorryAx, name mismatch, duplicate, and empty log",
+    "verifiedHere": "workflow structure, source authentication and named-axiom parser; hosted 28-module native replay remains pending",
+    "resultDirectory": "result/"
+  },
+  "local_registered_check": {
+    "session_id": "sess-20261209-0315-6070",
+    "module": "RegisteredOddFactorForm5236070",
+    "source_sha256": "59a8caead76066856dfe0184fc2d300c14bf83c2dfc3c73136d7a70297a1b65f",
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "purpose": "Exact registered research form. This resource result carries no acceptance verdict.",
+    "source_imports": [
+      "ResidualOddGap6070",
+      "ResidualAllPrimeFactors523",
+      "ResidualSmallPrimePredicate523"
+    ],
+    "command": [
+      "lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "RegisteredOddFactorForm5236070.olean",
+      "RegisteredOddFactorForm5236070.lean"
+    ],
+    "started_utc": "2026-12-09T05:27:50.097932+00:00",
+    "finished_utc_approx": "2026-12-09T05:34:28.212932+00:00",
+    "elapsed_seconds": 398.115,
+    "exit": 137,
+    "combined_output": "",
+    "theorem_diagnostic": null,
+    "kernel_attempted": false,
+    "named_audit_attempted": false,
+    "host_observation": "The process exited 137 (SIGKILL) during original-scope verification. System MemAvailable was 1,342,872 kiB on the observation immediately after this exit. The run emitted no Lean diagnostic and no object. The frozen module awaits an ordinary host replay.",
+    "preload": false,
+    "raw_receipt_sha256": "3e51186088088bdf37c4c6cc4ae7bfcd414d1d1c5e9d1606ef8d787f4755dad7"
+  },
+  "counting_program": "\"\"\"Count the arithmetic candidates in the proved open interval 5 <= a < 523^2.\"\"\"\nfrom hashlib import sha256\nfrom math import isqrt\nimport json\n\nlimit = 523**2\nsieve = bytearray([1]) * limit\nsieve[:2] = bytes(2)\nfor factor in range(2, isqrt(limit - 1) + 1):\n    if sieve[factor]:\n        start = factor * factor\n        sieve[start::factor] = bytes((limit - 1 - start) // factor + 1)\n\nlarge_primes = [p for p in range(523, limit, 6) if sieve[p]]\nby_factor = {e: [e*p for p in large_primes if e*p < limit] for e in (1, 7, 13, 19)}\ndistinct = sorted({a for values in by_factor.values() for a in values})\nassert sum(map(len, by_factor.values())) == len(distinct)\nassert all(5 <= n < limit and n % 2 == 1 for n in distinct)\nprint(json.dumps({\n    'lower_inclusive': 5,\n    'upper_exclusive': limit,\n    'possible_odd_exponents_before_factor_restrictions': len(range(5, limit, 2)),\n    'remaining_candidates_by_small_factor': {e: len(xs) for e, xs in by_factor.items()},\n    'remaining_distinct_candidates': len(distinct),\n    'remaining_candidates_sha256_decimal_one_per_line': sha256(\n        ''.join(f'{a}\\n' for a in distinct).encode()).hexdigest(),\n    'scope': 'Necessary prime factor shapes only. Further registered equations can exclude candidates.'\n}, indent=2))\n",
+  "counting_output": {
+    "lower_inclusive": 5,
+    "upper_exclusive": 273529,
+    "possible_odd_exponents_before_factor_restrictions": 136762,
+    "remaining_candidates_by_small_factor": {
+      "1": 11897,
+      "7": 2001,
+      "13": 1132,
+      "19": 788
+    },
+    "remaining_distinct_candidates": 15818,
+    "remaining_candidates_sha256_decimal_one_per_line": "97d0266cf6592efa0fb26e5b9ba9bed418d39282ef7f2f8ec5a8bb0820527f05",
+    "scope": "Necessary prime factor shapes only. Further registered equations can exclude candidates."
+  },
+  "arithmetic_archives": {
+    "odd-factor-form-pure-stock.tar.gz": {
+      "bytes": 2286,
+      "sha256": "258e4d5d31395e7a7aea646eaab5f7073eb6f0d4b696c8cae85053331fb93cd1",
+      "encoding": "base64",
+      "data": "H4sIAAAAAAAC/+1azW/jxhX3WX/F1EWwUioz/KaorhIYTQ+9tG6b28YQhuRIZEqR3CEpr+EYSDdAur4VPfSaAg2wKbD39rx/iv6SvpkhKerLlj9iN808QBI58z7mDd+bmfejjssgKv5A8igocfzHGY7jT6O8iJJpGeUhCU4oCSIfF8TSDSUmODm4A6lAtmnyX6D1X1U3reaat2uOZtgHSD14BCrzAlMwf/DTpGiWpbRA+0VA5+cZjZIC4VdROsv3FFIKPL2bYEqDKMH0vHMg6Yei4438P6HRjDxI3u+b/5qhr+W/Zaq6zP+nyv+NCLgufTfDZYL9IqUyaX8U9ANv/fvkv2Hqxlr+25qlyvx/DJqlQRmTTlZ6ceSj/VaDzkdHP0OfhQTF2CNxjtIJKuCuCCkhKEvzPPJigsgrn2RFlCY4RmJJyFFACkJnUcKYSSdohxua47gkCjpOUL3viyY0SalPcm6i0YmKFHkEpQlIHH3UqcefE5/1dhI8I3mGfbLvwaYD2lNKZggOK+gCo5doiH6Li0t0cSKu0OKbv6ETmmaXqAsDmkHr4s3XiCBP9PdRl4w0aPsekZFT/WpGfeH24OotwiPyocevtOf8t4M4Ld58hbJa0QlcMmvw/eafoJ9dwxjR4uo73vYWvj9ANhohrcflu7hYvP4LiDtcAnOJlyNN64muPy9efw29fDTLbntgLPuvWL+70m8atgsahh0xwO2+doWzbytzVRO39La2UTe6VaNQ3Gu5vzEtd54QNBwh7xzUpl6BowQtvv2e9L1+SPp5FkdFf1r0IRYX3/6LMbLnCKwhnhOITLBGqgmAPhD0hAwwAxMlExa2lb5Pxuv6GIuPc4hTCNOzqAgRncToy/VvYHv/bwhjyAf0O6pESby1laJu1QsGgaEvnnBAwFJvJ/dWKf7wheDNknRN8qqRbBKkSc6bsgQyaQppPfzRxE6VTI2DQ/BvcfUPpGnCOL+BUbXuVnJEQ89Z8lw/AnyH6IWZ3Ba+YoLrAIalkEdwW00Tk2xV40EZQhiC1nE/ZEp2XHPJJlDC1dtmfhQNhT2FxNFsF4O+D4veYuGOYBYpeOQJL1AOexIG7+Jz9AJ87LNJVeBiPCvjU1TmsJ4jPjkgL7SDgsXf/8PcWWZnhyTBvnuBPP9tnv8o8UmUFcoXeZo89PlPNwx7Hf+xJf7zOHQBaXPITveHQ3RoKoahaId91jbDRRhHHmtWg4lpmtiwVYKxrWJv4Gta4GNLwwMbT2xXdy3LdEwhmKclnNfGeYh1y2bivq9OHMMi6iRwHBObpqOp2MeONfE8V3OdiQVttk8M03EGgTWABl0nhmp5dqA7vivU+iHx/5SDvhd8Lbmolv9DP53NcBI0HbyRO9Rf3h99oa3cfnqGaQKRfpz/mtKUjgpakhWGtH23L1y1bvUWtdVhJXVaix+SV1EBTqlNQ1n4bDZ1VbePNP1IdT9TraE+GFqmAhNn2/YvVHWoqodLDTHOcsJmRlVszW7a07LISqb7UFi97O85o/wRELoyUUdzQr00J7f3+z4uW4rqmqrt7nbZVFTN3eIyJVmMz9mmsd8oP09uOUn3CbvjW4Lx95lCV9E0w7Kd66LG0KwtU/hsf9z3GQpSOH4kaQEHyYztwVC64eS8QpI+T57dEgq+UWH1tOD7tHMpMajb7f8PD/3us/9burmO/5qmLvHfx8R/1gCg3yRwnuYwzzFKcFFSHKOknHmEorMQVnuUs3BBGYsXFETzKGfoDqyHKMMRPYuAI6Og2S+glZIOJXlBI7+AejDE0AQJnEDDPAK9sJJmMZmRpGBFl0CKUF5mbCCE53eM6ZQIY/lWuGcX3rMFugItc7hGdTnLS4cxd2dc2YbCVpS1oh5kHuW8jP0KlWjelLFlBfOUNcxTCpgHyrvuvOqb133zpu/9O1R+OBe14E3oyj5I0jYEqZtVglktmLXt17VwXSZ652NRJqa+X1a+sgEth7NzGBViIoCFdtWKQvh4fVRDKMyYUC/q0hacwtgq9IEJiUoXfTKuK9EIQiWFQYcZCjLeIuo88WAI6yGss8slee3HakSoD8fBPGB14jgmkwI4g2wFAgHrWh/hfguJ6dclZx9NyqQ2ikYf13MDMtAXwifIYIC8tqxjqY6fTTCkjZV0RTgPkaY7DDGoYAc/xnkeTc6rSLuoHubldgBh6wMWaAmE+eLquwpZ+MAeab3KQv5SoITv35luHX+8scIH37/T7I2OK95h2FrV8dSA4yOCq01+cFhCRFu3WQHYFJVwuX0ZqEx3c8a9YzUYrqwFLdCmCnixgPIWAVGWjIeFNgvrguIExlPfsiin0TQs2BrV2yI8v0GYp8gclauyFX4Enm7FNJ//8uOGZb6VhWthi+s0xXGOJjCJRTU5X1ZpKOKybXW1j0fTtd1XG93c5xA6mdciWruQ2ZBi5Yy/QOg1p+6a9XXNyu3t4k5nZIofyszVXc1cO8S7WdoBmE8oIdXyvWWr5ElRZwjJBYQOmQSZLdC7fTBxHkUB8aOA1KqmBVseYHX0WmmBsyw+5yEcF+N0MoYiYDwlrYzxcLAM+Dg9qyNehHd7I6g56Rl6UXNwcHHxzV+Fn6cwc0xHpz1Hqy8B2i8V6t2qtVdl3nLpAG+yZZqv7lPLfMy8LSnpIdJbvlxodglmAPNJFS6zKKk+eenBmTYp4HDV3u26E/56rnlHEEKmew30uoONtthvw0938rdHtwWW3TyyyRrtCeu/e+G+++K/mmNtvP/X5Pv//xf8V1cNz9AdV/WtYGD6quliw8Oqb1reINBN4g88nZiaMdBdzdTtQeDYrq27pmValm4Z1v8W/ruZI9fjvtsxlTsjd85Q1RTVHAxs/TrkztGcJ8J7N/y9n6uObeu2tdtVTXFVe3+cd2N0T4zvPnx0GIrt6M7Aui46TNu+Edfd9b++ZxXwmnPklaOuMEdw/s7IK6ivfsUPKD6OFT9MIx+OVL8v00KBRSEJTiU8K0mSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmS9OD0XwPvId8AUAAA"
+    },
+    "bounded-odd-523-init-source-receipt.tar.gz": {
+      "bytes": 2121,
+      "sha256": "10d634218c33abdc43f0fec8afd7bd7bd9fee81d9d12c40e0d7f6e3df9e45e57",
+      "encoding": "base64",
+      "data": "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"
+    }
+  }
+}
