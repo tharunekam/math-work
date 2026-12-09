@@ -1,0 +1,24 @@
+{
+  "session": "sess-20261208-2333-b855",
+  "lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_sha256": "efc239be93cf65045dadb9298ff51e5c3dca7174cbd13635e2fc01dbee62ed04",
+  "object_sha256": "1dfe0ac5ef7bc16a931853c63cd21037b68be1aa24badcf25ea8fca31760ee27",
+  "checks": [
+    {
+      "command": "lean -j1 -M570 -DElab.async=false -DwarningAsError=true -o Force8191SupplierStrengthening.olean Force8191SupplierStrengthening.lean",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "leanchecker Force8191SupplierStrengthening",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -M530 -DElab.async=false -DwarningAsError=true Audit.lean",
+      "exit": 0,
+      "output": "'Force8191SupplierStrengthening.forced' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "audit_source": "module\nprelude\nimport Force8191SupplierStrengthening\n#print axioms Force8191SupplierStrengthening.forced\n"
+}
