@@ -103,6 +103,36 @@ private theorem parity_sign (q n : ℕ) :
   · rw [if_neg even,show n = 2*(n/2)+1 by omega,pow_succ,pow_mul]
     norm_num
 
+private theorem at_parameter (q j : ℕ) [Fact q.Prime] (whole : q ∣ Nat.fib (6*(j+2))) :
+    (q ∣ Nat.fib (3*(j+2)) →
+      (start 1 j:ZMod q)=2*(if (j+2)%2=0 then 1 else -1)) ∧
+    (¬q ∣ Nat.fib (3*(j+2)) →
+      5*(start 1 j:ZMod q)= -14*(if (j+2)%2=0 then 1 else -1)) := by
+  have raw := exact_local_equations q (3*j+4)
+    (by rwa [show 2*(3*j+4)+4=6*(j+2) by omega])
+  dsimp only at raw
+  rw [show 2*(3*j+4)+3=6*j+11 by omega,show 3*j+4+2=3*(j+2) by omega,
+    parity_sign q (3*j+4),show (3*j+4)%2=(j+2)%2 by omega] at raw
+  have hx : (start 1 j:ZMod q)=(Nat.fib (6*j+11):ZMod q)+(Nat.fib (3*j+4):ZMod q)^2 := by
+    change ((Nat.fib (6*j+11)+Nat.fib (3*j+4)^2:ℕ):ZMod q)=_
+    push_cast <;> rfl
+  rw [hx]
+  exact raw
+
+private theorem realize_parameter (q r t B : ℕ) [Fact q.Prime] (rank : ∀ n, q ∣ Nat.fib n ↔ r ∣ n)
+    (large : B+2<t) (whole : r ∣ 6*t) :
+    ∃ j>B, q ∣ step 1 j ∧
+      (r ∣ 3*t → (start 1 j:ZMod q)=2*(if t%2=0 then 1 else -1)) ∧
+      (¬r ∣ 3*t → 5*(start 1 j:ZMod q)= -14*(if t%2=0 then 1 else -1)) := by
+  let j:=t-2
+  have jt : j+2=t := by dsimp [j]; omega
+  have hz := (rank (6*t)).mpr whole
+  have hc := at_parameter q j (by rwa [jt])
+  rw [jt] at hc
+  refine ⟨j,by omega,?_,fun h => hc.1 ((rank _).mpr h),fun h => hc.2 (fun hh => h ((rank _).mp hh))⟩
+  change q ∣ Nat.fib (6*j+12)
+  rwa [show 6*j+12=6*t by omega]
+
 /-- Necessary prime residue classes, selected by the rank modulo four. -/
 theorem prime_rank_upper (q r j : ℕ) [Fact q.Prime] (hr : 0<r)
     (rank : ∀ n, q ∣ Nat.fib n ↔ r ∣ n) (hd : q ∣ step 1 j) :
@@ -117,16 +147,10 @@ theorem prime_rank_upper (q r j : ℕ) [Fact q.Prime] (hr : 0<r)
   have eq' : 6*t=r*h := eq
   obtain ⟨a,b,c⟩ := rank_parities r h t eq'
   have half : q ∣ Nat.fib (3*t) ↔ 2 ∣ h := (rank _).trans (half_divides hr eq')
-  have raw := exact_local_equations q (3*j+4)
-    (by rwa [show 2*(3*j+4)+4=6*t by dsimp [t]; omega])
-  dsimp only at raw
-  rw [show 2*(3*j+4)+3=6*j+11 by omega, show 3*j+4+2=3*t by dsimp [t]; omega,
-    parity_sign q (3*j+4), show (3*j+4)%2=t%2 by dsimp [t]; omega] at raw
-  have hx : x=(Nat.fib (6*j+11):ZMod q)+(Nat.fib (3*j+4):ZMod q)^2 := by
-    change ((Nat.fib (6*j+11)+Nat.fib (3*j+4)^2:ℕ):ZMod q)=_
-    push_cast <;> rfl
+  have raw := at_parameter q j whole
+  change (q ∣ Nat.fib (3*t) → x=2*(if t%2=0 then 1 else -1)) ∧
+    (¬q ∣ Nat.fib (3*t) → 5*x= -14*(if t%2=0 then 1 else -1)) at raw
   change x=2 ∨ (r%2=1 ∧ x= -2) ∨ (r%4=2 ∧ 5*x=14) ∨ (r%4=0 ∧ 5*x= -14)
-  rw [← hx] at raw
   by_cases eh : h%2=0
   · have ax := raw.1 (half.mpr (Nat.dvd_of_mod_eq_zero eh))
     by_cases et : t%2=0
@@ -139,6 +163,81 @@ theorem prime_rank_upper (q r j : ℕ) [Fact q.Prime] (hr : 0<r)
       simpa [et] using ax
     · refine Or.inr (Or.inr (Or.inl ⟨b (by omega) (by omega),?_⟩))
       simpa [et] using ax
+
+
+/-- The residue 2 is attained at arbitrarily large parameters for every rank. -/
+theorem primary_residue (q r B : ℕ) [Fact q.Prime] (hr : 0<r)
+    (rank : ∀ n, q ∣ Nat.fib n ↔ r ∣ n) :
+    ∃ j>B, q ∣ step 1 j ∧ (start 1 j:ZMod q)=2 := by
+  let u:=B+3
+  let t:=r*(2*u)
+  have large : B+2<t := by
+    have h := Nat.le_mul_of_pos_left (2*u) hr
+    dsimp [t,u] at *
+    omega
+  have full : r ∣ 6*t := ⟨6*(2*u),by dsimp [t]; ring⟩
+  have half : r ∣ 3*t := ⟨3*(2*u),by dsimp [t]; ring⟩
+  have even : t%2=0 := Nat.mod_eq_zero_of_dvd ⟨r*u,by dsimp [t]; ring⟩
+  obtain ⟨j,hj,div,yes,_⟩ := realize_parameter q r t B rank large full
+  exact ⟨j,hj,div,by simpa [even] using yes half⟩
+
+/-- Every prime rank also attains its signed second residue at arbitrarily
+large parameters. Equivalent linear equations include primes 2 and 5. -/
+theorem secondary_residue (q r B : ℕ) [Fact q.Prime] (hr : 0<r)
+    (rank : ∀ n, q ∣ Nat.fib n ↔ r ∣ n) :
+    ∃ j>B, q ∣ step 1 j ∧
+      (r%2=1 → (start 1 j:ZMod q)= -2) ∧
+      (r%4=2 → 5*(start 1 j:ZMod q)=14) ∧
+      (r%4=0 → 5*(start 1 j:ZMod q)= -14) := by
+  let u := 2*(B+3)+1
+  have odd_u : u%2=1 := by dsimp [u]; omega
+  by_cases er : r%2=0
+  · obtain ⟨s,rs⟩ := Nat.dvd_of_mod_eq_zero er
+    have hs : 0<s := by omega
+    let t:=s*u
+    have large : B+2<t := by
+      have h := Nat.le_mul_of_pos_left u hs
+      dsimp [t,u] at *
+      omega
+    have full : r ∣ 6*t := ⟨3*u,by rw [rs]; dsimp [t]; ring⟩
+    have not_half : ¬r ∣ 3*t := by
+      rintro ⟨v,hv⟩
+      have impossible : 3*u=2*v := Nat.eq_of_mul_eq_mul_left hs (by
+        calc
+          s*(3*u)=3*t := by dsimp [t]; ring
+          _ = r*v := hv
+          _ = s*(2*v) := by rw [rs]; ring)
+      dsimp [u] at impossible
+      omega
+    have tm : t%2=s%2 := by
+      change s*u%2=s%2
+      rw [Nat.mul_mod,odd_u]
+      simp
+    obtain ⟨j,hj,div,_,no⟩ := realize_parameter q r t B rank large full
+    have ax:=no not_half
+    refine ⟨j,hj,div,by omega,?_,?_⟩
+    · intro h
+      have et : t%2 ≠ 0 := by omega
+      simpa [et] using ax
+    · intro h
+      have et : t%2=0 := by omega
+      simpa [et] using ax
+  · let t:=r*u
+    have large : B+2<t := by
+      have h := Nat.le_mul_of_pos_left u hr
+      dsimp [t,u] at *
+      omega
+    have full : r ∣ 6*t := ⟨6*u,by dsimp [t]; ring⟩
+    have half : r ∣ 3*t := ⟨3*u,by dsimp [t]; ring⟩
+    have et : t%2≠0 := by
+      change r*u%2≠0
+      rw [Nat.mul_mod,odd_u]
+      simp [er]
+    obtain ⟨j,hj,div,yes,_⟩ := realize_parameter q r t B rank large full
+    exact ⟨j,hj,div,fun _ => by simpa [et] using yes half,by omega,by omega⟩
+
+#print axioms primary_residue
+#print axioms secondary_residue
 
 #print axioms prime_rank_upper
 #print axioms fibonacci_rank
