@@ -28,7 +28,7 @@ git -C "$mathlib" rev-parse HEAD >"$receipt/mathlib-commit.txt"
 sha256sum "$mathlib/lake-manifest.json" >"$receipt/mathlib-manifest.sha256"
 
 modules=(CertifiedLogRotation Prime41LogEnclosuresPowers Prime41LogEnclosuresEndpoints
-         Prime41LogEnclosuresBridge Prime41LogEnclosures Prime41LogEnclosuresRotation)
+         Prime41LogPowerEliminators Prime41LogEnclosuresBridge Prime41LogEnclosures Prime41LogEnclosuresRotation)
 : >"$receipt/sources.git-blobs"
 : >"$receipt/sources.sha256"
 for module in "${modules[@]}"; do
@@ -60,7 +60,7 @@ for module in "${modules[@]}"; do
   sha256sum "$module.olean" >>"$receipt/objects.sha256"
 done
 
-# Resolve all six freshly compiled modules in one downstream import.
+# Resolve all seven freshly compiled modules in one downstream import.
 {
   for module in "${modules[@]}"; do printf 'import %s\n' "$module"; done
   printf '\nset_option format.width 1200\n'
@@ -72,6 +72,7 @@ done
         names=(unshifted_avoids shifted_avoids remainder_guards unshifted_first_hit shifted_first_hit) ;;
       Prime41LogEnclosuresPowers) names=(pow_cell_41 pow_cell_5 pow_cell_cap) ;;
       Prime41LogEnclosuresEndpoints) names=(endpoint_one endpoint_five) ;;
+      Prime41LogPowerEliminators) names=(use_pow_cell_41 use_pow_cell_5 use_pow_cell_cap) ;;
       Prime41LogEnclosuresBridge) names=(log_cell_of_powers) ;;
       Prime41LogEnclosures) names=(cell_41 cell_5 cell_cap) ;;
       Prime41LogEnclosuresRotation) names=(lower_endpoint_log unshifted_euler_exclusion shifted_euler_exclusion) ;;
@@ -94,8 +95,8 @@ import sys
 receipt = pathlib.Path(sys.argv[1])
 expected = (receipt / "axiom-names.txt").read_text().splitlines()
 lines = (receipt / "named-axioms.log").read_text().splitlines()
-if len(expected) != 17 or len(set(expected)) != 17 or len(lines) != len(expected):
-    raise SystemExit(f"Expected 17 distinct named reports, got {len(expected)} names and {len(lines)} output lines")
+if len(expected) != 20 or len(set(expected)) != 20 or len(lines) != len(expected):
+    raise SystemExit(f"Expected 20 distinct named reports, got {len(expected)} names and {len(lines)} output lines")
 pattern = re.compile(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]+)\])")
 allowed = {"propext", "Quot.sound", "Classical.choice"}
 for name, line in zip(expected, lines):
