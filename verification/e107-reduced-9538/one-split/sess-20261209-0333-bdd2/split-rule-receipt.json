@@ -1,0 +1,23 @@
+{
+  "source": "PackedDecision.lean",
+  "source_sha256": "0d876833fff965e47c5ccad597d52d0a10b8c278dbe05a1956f408a1acea7cb5",
+  "olean_sha256": "c9d604749de38d84e587568bd52f5c9182389a7ab85539c1f1794fd21348d2d1",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "imports": {
+    "PackedDefinitions.lean": "9055a899357c422a04dbb3176af9139f09ace803ba63b9ded061abc444a12b12",
+    "CoreTraceAndFleet.lean": "35f3e322237dcb76d4ce07199d38645674a971f3fa68b2d98474f75741231e54"
+  },
+  "checks": [
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o PackedDecision.olean PackedDecision.lean",
+      "exit": 0,
+      "output": "'E107.PackedDecision.exclude_from_split' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "command": "leanchecker -v PackedDecision",
+      "exit": 0,
+      "output": "replaying PackedDecision\n"
+    }
+  ],
+  "scope": "For any sign word and any chosen bit, if a resolution chain closes on each of the two bit values in the original packed database with one extra unit, no compatible valuation exists."
+}
