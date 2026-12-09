@@ -1,5 +1,7 @@
 # A further saving for double stars with two nontrivial pendant fans
 
+The common-side fan geometry, opposite-family monotonicity and minimum-angle leaf pair already appear in `../diameter-gap-star/all-joined-double-stars-six-diameters.md`. That paper gives the stronger general bound e_L+d≤n+6 and therefore covers the rarity consequence below. This note is a shorter conditional count retaining the penultimate spoke degrees.
+
 In the notation of `double-star-rare-bound.md`, if both b_o≥2 and b_p≥2, subtract one more from its upper bound for e_L. In particular two rare distances follow when the total pendant excess is at least two in this case.
 
 Normalize D=1 and place o=(0,0) and p=(1,0). Each pendant edge at o must properly cross every pendant edge at p. Their tips therefore all lie in the same open half-plane of op. Reflect it above the axis. The two lists of tips have the form X(α)=(cos α,sin α) and Y(β)=(1−cos β,sin β), with 0<α,β<π/3. Indeed the distance from a pendant to the opposite center is at most L<1.
