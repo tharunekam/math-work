@@ -1,6 +1,8 @@
-# Four primary diameters cannot share a midpoint in the one-rare nineteen problem
+# Four equal antipodal chords cannot share a midpoint in the one-rare nineteen problem
 
-Suppose nineteen distinct planar sites have nine distances, at most one of which occurs on at most nineteen pairs. No four diameters have the same midpoint.
+Suppose nineteen distinct planar sites have nine distances, at most one of which occurs on at most nineteen pairs. No eight of the sites are concyclic and centrally symmetric. In particular, no four diameters have the same midpoint.
+
+For arbitrary four antipodal pairs, their internal chord count is at most nine. The seven- and eight-chord strata, and all smaller strata, are excluded by the same core results cited below. In the remaining nine-chord stratum their antipodal chord is automatically the largest distance of the whole board, since the core already supplies every length. It therefore suffices to consider four primary diameters.
 
 The primary endpoint exclusions in this run bound the number of diameter endpoints by twelve. Four common-midpoint diameters would have eight distinct endpoints, with at least seven other sites having no diameter contact to any site in the board. In particular they are clean relative to these eight pins. The geometric and finite reductions below prove that there are at most two clean sites outside the pins. This is a contradiction. The conclusion applies directly to every surviving primary twelve-endpoint search.
 
