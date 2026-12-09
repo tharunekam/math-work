@@ -33,6 +33,7 @@ function board(n,i){
  const angles=directionSystem(n,D,9),cones=convexLengthCones(n,9,n===10,mateGaps),order=arbitraryPriority(n,D);
  const products=trapezoidProducts(n,D,9);
  const boundary=Array.from({length:n},(_,a)=>idx[a][(a+1)%n]);
+ const commonBoundary=n===10&&i===194?boundary.filter((_,a)=>a!==0&&a!==5):boundary;
  const baseForms=cones.ordinary.length;
  function withSignature(signature){
   if(n!==10)throw Error('contact labels use ten-site indexing');
@@ -52,10 +53,9 @@ function board(n,i){
  }
  function seed(mask){
   if(mask<0||mask>=2**H.length)throw Error('bad penultimate mask');
-  // A three-diameter path separates every adjacent endpoint pair from the
-  // smallest global length, except the two leaf-facing pairs of diagram194.
-  const exceptions=n===10&&i===194?new Set([idx[0][1],idx[5][6]]):new Set();
-  const d=pairs.map((_,edge)=>exceptions.has(edge)?127:126);
+  // Three-diameter paths and the two Ptolemy comparisons put every old
+  // distance strictly above a genuine outsider-to-mate distance.
+  const d=pairs.map(()=>126);
   D.forEach(([a,b])=>d[idx[a][b]]=256);
   H.forEach((e,j)=>{if(mask>>j&1)d[e]=128;});return d;
  }
@@ -67,13 +67,12 @@ function board(n,i){
    if(p.changed){seed=r.domains;continue;}
    const t=products.test(r.domains);if(!t.ok)return t;
    if(t.changed){seed=r.domains;continue;}
-   if(n===11||i===198){
-    const oldChords=r.domains.filter(mask=>mask===128).length;
-    const minimum=(n===11?12:11)-oldChords;
-    const repeats=repeatedRank(r.domains,boundary,minimum);
-    if(!repeats.ok)return repeats;
-    if(repeats.changed){seed=r.domains;continue;}
-   }
+   const oldChords=r.domains.filter(mask=>mask===128).length;
+   const minimum=n===11?12-oldChords:
+    (i===198?11-oldChords:Math.max(1,9-oldChords));
+   const repeats=repeatedRank(r.domains,commonBoundary,minimum);
+   if(!repeats.ok)return repeats;
+   if(repeats.changed){seed=r.domains;continue;}
    const a=angles.test(r.domains);if(!a.ok)return a;
    const c=cones.run(r.domains);if(!c.ok)return c;
    return r;

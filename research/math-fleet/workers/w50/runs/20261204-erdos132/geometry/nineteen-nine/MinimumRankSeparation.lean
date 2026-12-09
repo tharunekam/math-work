@@ -117,8 +117,40 @@ theorem equal_chords {D L s₁ s₂ h₁ h₂ k₁ k₂ : ℝ}
   · linarith only [equal]
   · linarith only [vanishing, first_nonnegative, second_nonnegative]
 
+/-- The scalar Ptolemy estimate is stronger than the common-mate threshold. -/
+theorem ptolemy_gap {D L s : ℝ}
+    (radius_positive : 0 < L) (radius_order : L < D)
+    (ptolemy_bound : D^2 ≤ s*L+L^2) : 2*(D-L) < s := by
+  have gap_positive : 0 < D-L := by linarith
+  have positive_square := mul_pos gap_positive gap_positive
+  by_contra! contrary
+  have product := mul_nonneg (show 0 ≤ 2*(D-L)-s by linarith)
+    radius_positive.le
+  nlinarith only [ptolemy_bound, positive_square, product]
+
+/-- An opposite diameter matching gives the required bound at the two
+remaining boundary pairs. -/
+theorem ptolemy_separation {E P : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MetricSpace P]
+    [NormedAddTorsor E P] (a b v w : P) {D L : ℝ}
+    (radius_positive : 0 < L) (radius_order : L < D)
+    (first_diameter : dist a v = D) (second_diameter : dist b w = D)
+    (short_far : dist v w ≤ L) (short_first : dist b v ≤ L)
+    (short_second : dist a w ≤ L) : 2*(D-L) < dist a b := by
+  have ptolemy := EuclideanGeometry.mul_dist_le_mul_dist_add_mul_dist
+    (V := E) a b v w
+  rw [first_diameter, second_diameter] at ptolemy
+  have first := mul_le_mul_of_nonneg_left short_far (dist_nonneg (x := a) (y := b))
+  have second := mul_le_mul short_first short_second
+    (dist_nonneg (x := a) (y := w)) radius_positive.le
+  apply ptolemy_gap radius_positive radius_order
+  nlinarith only [ptolemy, first, second]
+
 end Erdos132.MinimumRankSeparation
 
 #print axioms Erdos132.MinimumRankSeparation.normalized_three_diameters
 #print axioms Erdos132.MinimumRankSeparation.center_gap
 #print axioms Erdos132.MinimumRankSeparation.equal_chords
+
+#print axioms Erdos132.MinimumRankSeparation.ptolemy_gap
+#print axioms Erdos132.MinimumRankSeparation.ptolemy_separation
