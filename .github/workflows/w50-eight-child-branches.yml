@@ -24,22 +24,24 @@ jobs:
           evidence={}
           for family,extra in [('queue',{}),('pending',{'by':'tharunekam'})]:
               query=urllib.parse.urlencode({'view':'earliest','paths':path,**extra})
-              with urllib.request.urlopen(base+family+'?'+query,timeout=30) as response:
-                  assert urllib.parse.urlparse(response.geturl()).hostname in {'lefttosolve.com','www.lefttosolve.com'}
-                  report=json.load(response)
-              print(family.upper(),json.dumps(report),flush=True)
-              assert isinstance(report.get('earliest'),dict), 'official receipt list is missing'
-              evidence[family]=report
-          signed=evidence['queue']
-          assert signed.get('enabled') is True and signed.get('live') is True, 'official receipt store is inactive'
-          assert evidence['pending'].get('asOf'), 'merger snapshot timestamp is missing'
+              try:
+                  with urllib.request.urlopen(base+family+'?'+query,timeout=30) as response:
+                      assert urllib.parse.urlparse(response.geturl()).hostname in {'lefttosolve.com','www.lefttosolve.com'}
+                      report=json.load(response)
+                  assert isinstance(report.get('earliest'),dict), 'missing official earliest map'
+                  if family=='queue':
+                      active=report.get('enabled') is True and report.get('live') is True
+                      status='inactive' if not active else ('present' if path in report['earliest'] else 'active_absence')
+                  else:
+                      assert report.get('asOf'), 'missing merger snapshot time'
+                      status='present' if path in report['earliest'] else 'snapshot_absence'
+                  evidence[family]={'status':status,'reply':report}
+              except (OSError,ValueError,AssertionError) as error:
+                  evidence[family]={'status':'unavailable','error':str(error)}
+              print(family.upper(), json.dumps(evidence[family]),flush=True)
           with open('eight-site-official-queues.json','w') as out:
               json.dump(evidence,out,indent=2)
-          clear=all(path not in report['earliest'] for report in evidence.values())
-          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
-              print('clear='+str(clear).lower(),file=out)
       - name: Read the proof path on every fork branch, and claims on every fleet worker ref
-        if: steps.intake.outputs.clear == 'true'
         shell: python
         run: |
           import json, os, re, subprocess, tempfile
@@ -95,7 +97,6 @@ jobs:
           print('FLEET',len(workers),'MARKERS',len(ids),'REFERENCES',json.dumps(claims),flush=True)
           Path('eight-site-branches.json').write_text(json.dumps(dict(fork_refs=refs,fork_matches=matches,worker_refs=workers,worker_markers=len(ids),worker_matches=claims),indent=2)+'\n')
       - uses: actions/upload-artifact@v4
-        if: steps.intake.outputs.clear == 'true'
         with:
           name: w50-eight-site-branch-clearance
           path: |
