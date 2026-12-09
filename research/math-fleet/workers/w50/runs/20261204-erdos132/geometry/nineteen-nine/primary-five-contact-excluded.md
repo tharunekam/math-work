@@ -80,7 +80,7 @@ D² at most 1+t²+2tD/sqrt(3).
 
 Comparison with D² equals 1+t²+2ht forces 3h² at most D². This is impossible because 3h² is at least 9/4 while D² is at most 4/3. Therefore every outsider has at most two old minimum neighbors.
 
-The exact checker verifies positive barycentric identities on four rational surrounding triples and the centered variance and Cauchy identities on 62500 integer mate triples. The geometric and weighted-variance Lean transports are being assembled separately.
+The exact checker verifies positive barycentric identities on four rational surrounding triples and the centered variance and Cauchy identities on 62500 integer mate triples. Positive barycentric weights and the weighted three-mate contradiction now have source-complete Lean statements. Their native compilation and the remaining finite-set interfaces are tracked separately.
 
 ## Minimum-distance edges inside U
 
@@ -100,4 +100,4 @@ Thus H equals five is impossible in all ten trees.
 
 A separate geometry review checked the cone exclusion, the Ptolemy threshold, positive barycentric reduction, weighted variance, small-component outerplanarity, and final counting contradiction. The independent scalar source review confirmed all six ContactMinimumSingleton statements and their algebraic signs. The explicit matching witnesses and exact arithmetic checks are retained with this note.
 
-This is a complete ordinary geometric exclusion under the stated global prerequisites. The general finite-set interfaces, barycentric and weighted-variance Lean assembly, minimum-contact graph planar transport, and final root theorem remain pending. Production application must retain these proof obligations explicitly.
+This is a complete ordinary geometric exclusion under the stated global prerequisites. The general finite-set interfaces, native verification of the barycentric and weighted-variance Lean modules, minimum-contact graph planar transport, and final root theorem remain pending. Production application must retain these proof obligations explicitly.
