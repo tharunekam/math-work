@@ -24,7 +24,7 @@
   },
   "root_verified": false,
   "checkpoint": {
-    "updated_at": "2026-12-08T23:37:45Z",
+    "updated_at": "2026-12-09T00:46:00Z",
     "finite_folkman": {
       "source_commit": "008b166508340af2d105bf8381d1f7e7099ed857",
       "construction": "JaviSoto, upstream PR #2517",
@@ -275,11 +275,11 @@
       "conditional_source": "bd64c0e8f4fd96ce4cd3eee292d073bd4c146509",
       "claim": "Verified formal reduction of the general finite 28-edge four-colourability lower bound to the explicit PositiveNine attachment predicate.",
       "nine_core_count": 14664,
-      "native_full_catalogue_verified": false,
+      "native_full_catalogue_verified": true,
       "positive_coverage_packet": "eb771b4ba523595ca44e7d6746f02a1a479952ce",
       "fresh_independent_replay": "302f65e7ca9a77b1c1062fdd40e39499167b7954",
       "computational_lower_verified": true,
-      "remaining": "Kernel replay of explicit coverage permutations and positive integer-weight certificates, followed by elimination of the PositiveNine hypothesis in ExactTwentyNine.lean.",
+      "remaining": "Numerical all_cores theorem verified; final graph composition including coverage completeness and PositiveNine discharge remains.",
       "positive_integer_packet": "4a75bdc6ce73b147fb20598548d2a64596effb4d",
       "positive_integer_archive_sha256": "ded6bafc4aab40e0c04449c315a7d04e614efbdf147382795dcec22cdc5e5c36",
       "positive_certificate_statistics": {
@@ -552,6 +552,43 @@
           "Signed, constant and six-branch pivot constructors at indices 349, 1241 and 8056"
         ],
         "passed": false
+      },
+      "numeric_join": {
+        "status": "ALL_NUMERIC_CORES_KERNEL_VERIFIED",
+        "run": 48122369359,
+        "job": 147676124974,
+        "head": "d54626e780a0da43ac3f093b49b5f2edb11a2550",
+        "artifact": {
+          "id": 16235580736,
+          "digest": "sha256:84aaa4071117048c7023a4f961dd35cb703e2f0a26d4cda62539b02367a8a0a9",
+          "size_bytes": 287002
+        },
+        "compiler": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "root_theorem": "W868.NineMasks.all_cores",
+        "interval": [
+          0,
+          14664
+        ],
+        "independent_zip_audit": {
+          "sha256_match": true,
+          "crc_test_pass": true,
+          "entries": 33,
+          "receipt_json_matches": 4,
+          "stdout_sha256_matches": 4,
+          "source_sha256_matches": 4,
+          "public_object_sha256_matches": 4,
+          "allowed_axiom_audits": 4,
+          "authenticated_input_manifest_source_entries": 1159,
+          "authenticated_input_manifest_object_entries": 1159,
+          "limitation": "Individual quarter ZIPs not re-extracted in this session; manifest and runner authentication checked. No independent Lean rerun."
+        },
+        "ordinary_import_probe": "W868Draft.NineJoinOrdinaryProbe",
+        "root_verified": false,
+        "graph_result_verified": false,
+        "scope": "Numerical catalogue theorem alone; final finite graph composition still required.",
+        "raw_log": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-job-147676124974.log",
+        "audit": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-job-147676124974-audit.json"
       }
     },
     "local_home_conflicts": {
@@ -3689,27 +3726,64 @@
       "limitations": "All four individual quarter theorems passed; final mixed-provenance ordinary import join not yet run. No graph or infinite original proof."
     },
     "mixed_provenance_join_draft": {
-      "status": "ACTIVATION_COMMITTED_AWAITING_TESTS_AND_KERNEL",
+      "status": "PASSED",
       "driver": "research/lefttosolve/Erdos595.erdos_595/w868/native/mixed-quarter-join.py",
       "review": "research/lefttosolve/Erdos595.erdos_595/w868/native/MixedQuarterJoin.md",
       "q0_artifact": 16162822632,
       "q1_artifact": 16164509985,
       "second_wave_run": 48061938049,
-      "remaining": "Run single hosted workflow; gate on syntax/negative tests and real archive identity. Preserve genuine final receipts; independent review still unclaimed.",
+      "remaining": "Compose numeric all_cores with canonical graph bridge and coverage completeness; independently review final result.",
       "wave_pins": "research/lefttosolve/Erdos595.erdos_595/w868/native/mixed-quarter-wave-pins.json",
       "workflow": ".github/workflows/w868-numeric-mixed-join.yml",
       "test": "research/lefttosolve/Erdos595.erdos_595/w868/native/mixed-quarter-join-test.py",
       "activation_notes": "research/lefttosolve/Erdos595.erdos_595/w868/native/MixedQuarterJoinActivation.md",
       "run_id": 48122369359,
-      "run_status": "queued",
+      "run_status": "completed",
       "trigger_head": "d54626e780a0da43ac3f093b49b5f2edb11a2550",
       "jobs": [
         {
           "id": 147676124974,
-          "status": "queued",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         }
-      ]
+      ],
+      "receipt": {
+        "status": "ALL_NUMERIC_CORES_KERNEL_VERIFIED",
+        "run": 48122369359,
+        "job": 147676124974,
+        "head": "d54626e780a0da43ac3f093b49b5f2edb11a2550",
+        "artifact": {
+          "id": 16235580736,
+          "digest": "sha256:84aaa4071117048c7023a4f961dd35cb703e2f0a26d4cda62539b02367a8a0a9",
+          "size_bytes": 287002
+        },
+        "compiler": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "root_theorem": "W868.NineMasks.all_cores",
+        "interval": [
+          0,
+          14664
+        ],
+        "independent_zip_audit": {
+          "sha256_match": true,
+          "crc_test_pass": true,
+          "entries": 33,
+          "receipt_json_matches": 4,
+          "stdout_sha256_matches": 4,
+          "source_sha256_matches": 4,
+          "public_object_sha256_matches": 4,
+          "allowed_axiom_audits": 4,
+          "authenticated_input_manifest_source_entries": 1159,
+          "authenticated_input_manifest_object_entries": 1159,
+          "limitation": "Individual quarter ZIPs not re-extracted in this session; manifest and runner authentication checked. No independent Lean rerun."
+        },
+        "ordinary_import_probe": "W868Draft.NineJoinOrdinaryProbe",
+        "root_verified": false,
+        "graph_result_verified": false,
+        "scope": "Numerical catalogue theorem alone; final finite graph composition still required.",
+        "raw_log": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-job-147676124974.log",
+        "audit": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-job-147676124974-audit.json"
+      }
     },
     "latest_reconciliation_1339": {
       "canonical_main": "86ad732bde57e0c02644c559b01f32844eaaa524",
