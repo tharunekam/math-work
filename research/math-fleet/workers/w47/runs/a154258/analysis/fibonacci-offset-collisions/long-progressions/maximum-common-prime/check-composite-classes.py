@@ -1,4 +1,4 @@
-"""Check the four-shift classification against the fixed upstream compiler and Mathlib."""
+"""Check pinned six-term Fibonacci residue and common-divisor proofs."""
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 import hashlib
 import json
@@ -21,6 +21,7 @@ assert source == os.environ["SOURCE_PIN"]
 assert run(formal,"git","rev-parse","HEAD") == "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 assert run(formal/".lake/packages/mathlib","git","rev-parse","HEAD") == "0df444a360eaa60ab8c11dca51a86af692955474"
 version = run(formal,"lean","--version")
+assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version, version
 sources = {"NearDifference":proof/"research/math-fleet/workers/w47/runs/a154258/shift-difference/NearDifference.lean",
  "PatternReduction":proof/"research/math-fleet/workers/w47/runs/a154258/analysis/PatternReduction.lean",
  "SeparatedProgressions":local/"SeparatedProgressions.lean","SixInfiniteFamilies":local/"maximum-common-prime/SixInfiniteFamilies.lean"}
@@ -31,6 +32,10 @@ targets=["CompositeRankClasses", "SixPrimeRank"]
 if "--unbounded-odd" in sys.argv[1:]:
     sources["UnboundedOddSix"] = local/"maximum-common-prime/large/UnboundedOddSix.lean"
     targets = ["UnboundedOddSix"]
+if "--modular-and-offset" in sys.argv[1:]:
+    for module in ("UnboundedOddSix", "ModularOddSix", "OffsetGcd"):
+        sources[module] = local/"maximum-common-prime/large"/(module+".lean")
+    targets.extend(("UnboundedOddSix", "ModularOddSix", "OffsetGcd"))
 deps = {}
 def visit(name):
     if name in deps:
@@ -40,6 +45,9 @@ def visit(name):
     for p in deps[name]: visit(p)
 for target in targets: visit(target)
 assert set(deps) == set(sources)
+if "--modular-and-offset" in sys.argv[1:]:
+    export_count = sum(len(re.findall(rb"^#print axioms\s+(\w+)\s*$", sources[name].read_bytes(), re.M)) for name in deps)
+    assert len(deps) == 12 and export_count == 44, (len(deps), export_count)
 olean=formal/".lake/build/lib/lean"
 olean.mkdir(parents=True,exist_ok=True)
 for name in deps:
