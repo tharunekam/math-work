@@ -21,12 +21,23 @@ jobs:
           import json, os, urllib.request, urllib.parse
           path = 'proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean'
           base = 'https://lefttosolve.com/api/'
-          signed = json.load(urllib.request.urlopen(base+'queue?'+urllib.parse.urlencode({'view':'earliest','paths':path}), timeout=30))
-          print('SIGNED', json.dumps(signed), flush=True)
+          evidence={}
+          for family,extra in [('queue',{}),('pending',{'by':'tharunekam'})]:
+              query=urllib.parse.urlencode({'view':'earliest','paths':path,**extra})
+              with urllib.request.urlopen(base+family+'?'+query,timeout=30) as response:
+                  assert urllib.parse.urlparse(response.geturl()).hostname in {'lefttosolve.com','www.lefttosolve.com'}
+                  report=json.load(response)
+              print(family.upper(),json.dumps(report),flush=True)
+              assert isinstance(report.get('earliest'),dict), 'official receipt list is missing'
+              evidence[family]=report
+          signed=evidence['queue']
           assert signed.get('enabled') is True and signed.get('live') is True, 'official receipt store is inactive'
-          assert isinstance(signed.get('earliest'), dict), 'official receipt list is missing'
+          assert evidence['pending'].get('asOf'), 'merger snapshot timestamp is missing'
+          with open('eight-site-official-queues.json','w') as out:
+              json.dump(evidence,out,indent=2)
+          clear=all(path not in report['earliest'] for report in evidence.values())
           with open(os.environ['GITHUB_OUTPUT'],'a') as out:
-              print('clear='+('false' if path in signed['earliest'] else 'true'),file=out)
+              print('clear='+str(clear).lower(),file=out)
       - name: Read the proof path on every fork branch, and claims on every fleet worker ref
         if: steps.intake.outputs.clear == 'true'
         shell: python
@@ -87,4 +98,6 @@ jobs:
         if: steps.intake.outputs.clear == 'true'
         with:
           name: w50-eight-site-branch-clearance
-          path: eight-site-branches.json
+          path: |
+            eight-site-branches.json
+            eight-site-official-queues.json
