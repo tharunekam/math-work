@@ -67,8 +67,36 @@ theorem third_contact_diameter {r s h k x y : ℝ}
   · exact Or.inl ⟨by linarith, zero_height⟩
   · exact Or.inr ⟨by linarith, zero_height⟩
 
+
+/-- The normalized five-site penultimate-contact obstruction. -/
+theorem no_third_contact {r s h k x y : ℝ}
+    (radius : 1 < r) (diameter_bound : r^2 ≤ 2)
+    (chord_nonnegative : 0 ≤ s) (chord_bound : s ≤ 1)
+    (height_nonnegative : 0 ≤ h)
+    (unit_circle : h^2 + s^2/4 = 1)
+    (diameter_circle : k^2 + s^2/4 = r^2)
+    (center_distance : (k-h)^2 ≤ 1)
+    (third_unit : x^2 + (y-h)^2 = 1)
+    (third_alternative : x^2 + (y-k)^2 ≤ 1 ∨ x^2 + (y-k)^2 = r^2)
+    (left_bound : (x+s/2)^2 + y^2 ≤ r^2)
+    (right_bound : (x-s/2)^2 + y^2 ≤ r^2)
+    (distinct_left : ¬(x = -s/2 ∧ y = 0))
+    (distinct_right : ¬(x = s/2 ∧ y = 0)) : False := by
+  obtain ⟨height_positive, height_order⟩ := ordered_centers radius
+    chord_nonnegative chord_bound height_nonnegative unit_circle
+    diameter_circle center_distance
+  rcases third_alternative with third_short | third_diameter
+  · exact third_contact_short_impossible height_positive height_order
+      diameter_bound unit_circle third_unit third_short left_bound right_bound
+  · rcases third_contact_diameter height_order unit_circle diameter_circle
+      third_unit third_diameter with left_pin | right_pin
+    · exact distinct_left left_pin
+    · exact distinct_right right_pin
+
 end Erdos132.FivePointGap
 
 #print axioms Erdos132.FivePointGap.ordered_centers
 #print axioms Erdos132.FivePointGap.third_contact_short_impossible
 #print axioms Erdos132.FivePointGap.third_contact_diameter
+
+#print axioms Erdos132.FivePointGap.no_third_contact
