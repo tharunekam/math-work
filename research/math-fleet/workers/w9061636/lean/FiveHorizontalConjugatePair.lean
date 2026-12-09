@@ -65,6 +65,20 @@ theorem horizontal_pair_on_model {R:Type*} [CommRing R] (P:R[X]) (u v:R)
   apply integral_conjugate_pair t _ _ _ (f Q) (hp.map (f.comp C))
   linear_combination hsquare-hv2+ed+t*eq
 
+/-- On every local integral lift of the good odd chart, the derivative
+at an integral section is a unit because it reduces to minus one. -/
+theorem odd_derivative_unit {R k:Type*} [CommRing R] [Field k] [CharP k 5]
+    (red:R→+*k) [IsLocalHom red] (P:R[X]) (h:P.map red=X^5-X) (u:R) :
+    IsUnit (P.derivative.eval u) := by
+  apply (isUnit_map_iff red _).mp
+  apply isUnit_iff_ne_zero.mpr
+  have eq : red (P.derivative.eval u)=(P.map red).derivative.eval (red u) := by
+    rw [Polynomial.derivative_map,Polynomial.eval_map,Polynomial.eval₂_at_apply]
+  rw [eq,h]
+  have five : (5:k[X])=0 := CharP.cast_eq_zero _ 5
+  simp [derivative_X_pow,five]
+
+#print axioms odd_derivative_unit
 #print axioms integral_conjugate_pair
 #print axioms horizontal_pair_on_model
 end

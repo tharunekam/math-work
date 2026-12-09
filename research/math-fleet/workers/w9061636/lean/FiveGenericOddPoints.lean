@@ -9,12 +9,12 @@ namespace BealCM.FiveFibre.GeometricOdd
 noncomputable section
 open IntegralTower
 
-def scalar {k:Type*} [Field k] (P:k[X]) : k→+*doubleCover P :=
+def scalar {k:Type*} [CommRing k] (P:k[X]) : k→+*doubleCover P :=
   (algebraMap k[X] (doubleCover P)).comp C
-def xcoord {k:Type*} [Field k] (P:k[X]) : doubleCover P:=algebraMap k[X] _ X
-def ycoord {k:Type*} [Field k] (P:k[X]) : doubleCover P:=QuadraticAlgebra.omega
+def xcoord {k:Type*} [CommRing k] (P:k[X]) : doubleCover P:=algebraMap k[X] _ X
+def ycoord {k:Type*} [CommRing k] (P:k[X]) : doubleCover P:=QuadraticAlgebra.omega
 
-def evalPoint {k:Type*} [Field k] (P:k[X]) (u v:k) (rel:v^2=P.eval u) : doubleCover P→+*k where
+def evalPoint {k:Type*} [CommRing k] (P:k[X]) (u v:k) (rel:v^2=P.eval u) : doubleCover P→+*k where
   toFun z:=z.re.eval u+z.im.eval u*v
   map_zero':=by simp
   map_one':=by simp
@@ -23,10 +23,10 @@ def evalPoint {k:Type*} [Field k] (P:k[X]) (u v:k) (rel:v^2=P.eval u) : doubleCo
     simp [QuadraticAlgebra.re_mul,QuadraticAlgebra.im_mul]
     <;> linear_combination -(a.im.eval u*b.im.eval u)*rel
 
-def pointIdeal {k:Type*} [Field k] (P:k[X]) (u v:k) : Ideal (doubleCover P):=
+def pointIdeal {k:Type*} [CommRing k] (P:k[X]) (u v:k) : Ideal (doubleCover P):=
   Ideal.span {ycoord P-scalar P v} ⊔ Ideal.span {xcoord P-scalar P u}
 
-theorem point_kernel {k:Type*} [Field k] (P:k[X]) (u v:k) (rel:v^2=P.eval u) :
+theorem point_kernel {k:Type*} [CommRing k] (P:k[X]) (u v:k) (rel:v^2=P.eval u) :
     pointIdeal P u v=RingHom.ker (evalPoint P u v rel) := by
   let a:=algebraMap k[X] (doubleCover P)
   let s:=scalar P

@@ -1,6 +1,5 @@
 import FiveOddDomain
 import FiveHorizontalConjugatePair
-import FiveRegisteredOddChart
 import Mathlib.RingTheory.ClassGroup.Basic
 
 open Polynomial
@@ -44,18 +43,6 @@ theorem horizontal_fractional_units {R:Type*} [CommRing R] [IsDomain R]
     rfl
   exact ⟨isUnit_of_mul_isUnit_left U,isUnit_of_mul_isUnit_right U⟩
 
-/-- On any local integral lift of the good signed chart, its closed
-derivative is identically minus one, hence the preceding global principal
-product applies at every integral section. -/
-theorem odd_derivative_unit {R k:Type*} [CommRing R] [Field k] [CharP k 5]
-    (red:R→+*k) [IsLocalHom red] (P:R[X]) (h:P.map red=X^5-X) (u:R) :
-    IsUnit (P.derivative.eval u) := by
-  apply (isUnit_map_iff red _).mp
-  apply isUnit_iff_ne_zero.mpr
-  have eq : red (P.derivative.eval u)=(P.map red).derivative.eval (red u) := by
-    rw [Polynomial.derivative_map,Polynomial.eval_map,Polynomial.eval₂_at_apply]
-  rw [eq,h,(IntegralTower.reduced_derivatives (k:=k)).1]
-  simp
 
 #print axioms horizontal_fractional_units
 #print axioms odd_derivative_unit
