@@ -5,7 +5,7 @@ const D=Array.from({length:n},(_,i)=>(1<<i)|(1<<((i+5)%n)));
 const H=Array.from({length:n},(_,i)=>(1<<i)|(1<<((i+4)%n)));
 const dadj=Array(n).fill(0);
 for(const e of D){const[a,b]=bits(e);dadj[a]|=1<<b;dadj[b]|=1<<a;}
-function candidates(h,onModel){
+function candidates(h,onModel,adjacentOnly=false){
  const old=H.filter((e,i)=>h>>i&1),ne=old.length;
  const all=D.concat(old);
  const independent=Array.from({length:full},(_,m)=>m+1).filter(m=>pop(m)>1&&!all.some(e=>(e&m)===e));
@@ -24,7 +24,7 @@ function candidates(h,onModel){
   const active=bits(full^I),pairs=[];
   for(let j=0;j<active.length;j++){
    const a=active[j],b=active[(j+1)%active.length],gap=(b-a+n)%n;
-   if(gap<=2){const m=(1<<a)|(1<<b);if(possible(m))pairs.push(m);}
+   if(gap<=(adjacentOnly?1:2)){const m=(1<<a)|(1<<b);if(possible(m))pairs.push(m);}
   }
   for(let chosen=0;chosen<2**pairs.length;chosen++){
    const k=pop(chosen),singles=20-ne-2*k,z=8-k-singles;
