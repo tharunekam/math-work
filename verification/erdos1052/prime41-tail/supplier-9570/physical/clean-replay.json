@@ -1,0 +1,136 @@
+{
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "packet_sha256": "d366c32a1b7b8548b3034b490bf009e64b7c7f03f2ccaff4f137fbd52ea42d2d",
+  "stages": [
+    {
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "Support53791RuleProof"
+      ],
+      "returncode": 0,
+      "seconds": 7.841,
+      "log": "replaying Support53791RuleProof\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Support53791Projection.olean",
+        "Support53791Projection.lean"
+      ],
+      "returncode": 0,
+      "seconds": 0.974,
+      "log": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "Support53791Projection"
+      ],
+      "returncode": 0,
+      "seconds": 3.925,
+      "log": "replaying Support53791Projection\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Support53791Numerical.olean",
+        "Support53791Numerical.lean"
+      ],
+      "returncode": 0,
+      "seconds": 0.694,
+      "log": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "Support53791Numerical"
+      ],
+      "returncode": 0,
+      "seconds": 7.491,
+      "log": "replaying Support53791Numerical\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Support53791Classification.olean",
+        "Support53791Classification.lean"
+      ],
+      "returncode": 0,
+      "seconds": 0.661,
+      "log": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "Support53791Classification"
+      ],
+      "returncode": 0,
+      "seconds": 4.919,
+      "log": "replaying Support53791Classification\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Support53791Physical.olean",
+        "Support53791Physical.lean"
+      ],
+      "returncode": 0,
+      "seconds": 0.414,
+      "log": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "Support53791Physical"
+      ],
+      "returncode": 0,
+      "seconds": 4.819,
+      "log": "replaying Support53791Physical\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PhysicalTransferAudit.olean",
+        "PhysicalTransferAudit.lean"
+      ],
+      "returncode": 0,
+      "seconds": 0.465,
+      "log": "@physical_numerical : \u2200 {actual : Nat} (w : PhysicalConditions actual),\n  List.filter (fun x => decide (x \u2264 10 ^ 9)) (smallPrimes primes actual ++ w.tail) \u2208 physicalPatterns\n@numerical_classification : \u2200 {actual : Nat},\n  Erdos1052.Support53791.Sub actual (2 ^ primes.length - 1) \u2192\n    SupplierLaws supplierData actual \u2192\n      PhysicalEuler primes actual \u2192 smallPrimes primes (actual &&& low) \u2208 physicalPatterns\n@nine_forced : \u2200 {actual p : Nat},\n  Erdos1052.Support53791.Sub actual (2 ^ primes.length - 1) \u2192\n    SupplierLaws supplierData actual \u2192\n      PhysicalEuler primes actual \u2192 p \u2208 forcedValues \u2192 p \u2208 smallPrimes primes (actual &&& low)\n'Erdos1052.Support53791.projection' depends on axioms: [propext, Quot.sound]\n'Erdos1052.Support53791.Instance.physical_numerical_of_rules' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.Support53791.Instance.physical_numerical' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.Support53791.Instance.numerical_classification' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.Support53791.Instance.classification' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.Support53791.Instance.nine_forced' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "PhysicalTransferAudit"
+      ],
+      "returncode": 0,
+      "seconds": 2.368,
+      "log": "replaying PhysicalTransferAudit\n"
+    }
+  ]
+}
