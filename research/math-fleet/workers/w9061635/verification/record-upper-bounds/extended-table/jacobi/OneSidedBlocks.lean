@@ -62,7 +62,7 @@ theorem negative_block {ι : Type*} [DecidableEq ι] (S : Finset ι) (d : ι →
   have vmass := error_sum_le V d qpos epos sizeV.le (fun i hi => (each i (contained hi)).2)
   have gap : 1-(∑ i∈U,d i)≤eps := by linarith
   have some : U.Nonempty := by
-    by_contra! none
+    by_contra none
     have void : U=∅ := Finset.not_nonempty_iff_eq_empty.mp none
     simp only [void,Finset.sum_empty,sub_zero] at gap
     linarith
