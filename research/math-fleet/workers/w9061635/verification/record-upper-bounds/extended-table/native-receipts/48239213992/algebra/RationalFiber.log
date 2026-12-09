@@ -1,0 +1,111 @@
+RationalFiber.lean:33:36: error: linarith failed to find a contradiction
+ι : Type u_1
+inst✝ : DecidableEq ι
+S : Finset ι
+x w : ι → ℝ
+q : ℕ
+b : ℤ
+eps : ℝ
+qpos : 0 < q
+epos : 0 < eps
+small : eps < 1
+error : ∀ i ∈ S, 0 < |x i - ↑b / ↑q| ∧ |x i - ↑b / ↑q| ≤ eps / ↑q
+weight : ∀ i ∈ S, w i ≤ ↑q * |x i - ↑b / ↑q|
+avoids : ∀ T ⊆ S, T.Nonempty → ∀ (z : ℤ), ¬(0 < ∑ i ∈ T, x i - ↑z ∧ ∑ i ∈ T, x i - ↑z ≤ eps)
+base : ℝ := ↑b / ↑q
+P : Finset ι := {i ∈ S | base < x i}
+N : Finset ι := S \ P
+inS : P ⊆ S
+inN : N ⊆ S
+qR : 0 < ↑q
+positive : ∀ i ∈ P, 0 < x i - base ∧ x i - base ≤ eps / ↑q
+i : ι
+hi : i ∈ N
+hs : i ∈ S
+out : i ∉ P
+upper : x i ≤ base
+ne : x i - base ≠ 0
+a✝ : 0 ≤ x i - base
+⊢ False
+failed
+RationalFiber.lean:43:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?m.471, (?f x - ?g x)
+in the target expression
+  ∑ i ∈ T, x i - base = ∑ i ∈ T, x i - ↑b
+
+ι : Type u_1
+inst✝ : DecidableEq ι
+S : Finset ι
+x w : ι → ℝ
+q : ℕ
+b : ℤ
+eps : ℝ
+qpos : 0 < q
+epos : 0 < eps
+small : eps < 1
+error : ∀ i ∈ S, 0 < |x i - ↑b / ↑q| ∧ |x i - ↑b / ↑q| ≤ eps / ↑q
+weight : ∀ i ∈ S, w i ≤ ↑q * |x i - ↑b / ↑q|
+avoids : ∀ T ⊆ S, T.Nonempty → ∀ (z : ℤ), ¬(0 < ∑ i ∈ T, x i - ↑z ∧ ∑ i ∈ T, x i - ↑z ≤ eps)
+base : ℝ := ↑b / ↑q
+P : Finset ι := {i ∈ S | base < x i}
+N : Finset ι := S \ P
+inS : P ⊆ S
+inN : N ⊆ S
+qR : 0 < ↑q
+positive : ∀ i ∈ P, 0 < x i - base ∧ x i - base ≤ eps / ↑q
+negative : ∀ i ∈ N, 0 < base - x i ∧ base - x i ≤ eps / ↑q
+many : q ≤ #P
+T : Finset ι
+sub : T ⊆ P
+size : #T = q
+pos : 0 < ∑ i ∈ T, (x i - base)
+amount : ∑ i ∈ T, (x i - base) ≤ eps
+⊢ ∑ i ∈ T, x i - base = ∑ i ∈ T, x i - ↑b
+RationalFiber.lean:46:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i ∈ T, x i - base
+in the target expression
+  0 < ∑ i ∈ T, (x i - base)
+
+ι : Type u_1
+inst✝ : DecidableEq ι
+S : Finset ι
+x w : ι → ℝ
+q : ℕ
+b : ℤ
+eps : ℝ
+qpos : 0 < q
+epos : 0 < eps
+small : eps < 1
+error : ∀ i ∈ S, 0 < |x i - ↑b / ↑q| ∧ |x i - ↑b / ↑q| ≤ eps / ↑q
+weight : ∀ i ∈ S, w i ≤ ↑q * |x i - ↑b / ↑q|
+avoids : ∀ T ⊆ S, T.Nonempty → ∀ (z : ℤ), ¬(0 < ∑ i ∈ T, x i - ↑z ∧ ∑ i ∈ T, x i - ↑z ≤ eps)
+base : ℝ := ↑b / ↑q
+P : Finset ι := {i ∈ S | base < x i}
+N : Finset ι := S \ P
+inS : P ⊆ S
+inN : N ⊆ S
+qR : 0 < ↑q
+positive : ∀ i ∈ P, 0 < x i - base ∧ x i - base ≤ eps / ↑q
+negative : ∀ i ∈ N, 0 < base - x i ∧ base - x i ≤ eps / ↑q
+many : q ≤ #P
+T : Finset ι
+sub : T ⊆ P
+size : #T = q
+pos : 0 < ∑ i ∈ T, (x i - base)
+amount : ∑ i ∈ T, (x i - base) ≤ eps
+sumEq : ∑ i ∈ T, x i - base = ∑ i ∈ T, x i - ↑b
+⊢ False
+RationalFiber.lean:51:6: error: invalid 'calc' step, left-hand side is
+  ∑ i ∈ P, (x i - base) : ℝ
+but is expected to be
+  ∑ i ∈ P, x i - base : ℝ
+RationalFiber.lean:56:30: error(lean.unknownIdentifier): Unknown identifier `i`
+RationalFiber.lean:61:33: error(lean.unknownIdentifier): Unknown identifier `i`
+RationalFiber.lean:71:4: error: Type mismatch
+  sum_congr rfl fun i hi => abs_of_pos (positive i hi).left
+has type
+  ∑ i ∈ P, |x i - base| = ∑ i ∈ P, (x i - base)
+but is expected to have type
+  ∑ i ∈ P, |x i - base| = ∑ i ∈ P, x i - base
+RationalFiber.lean:72:53: error(lean.unknownIdentifier): Unknown identifier `i`
+'WilsonOneSided.weight_in_rational_fiber' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
