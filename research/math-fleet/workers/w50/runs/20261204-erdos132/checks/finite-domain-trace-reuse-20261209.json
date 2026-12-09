@@ -1,0 +1,95 @@
+{
+  "recordedAtUtc": "2026-12-09T11:01:39.942Z",
+  "sourceCommit": "30ed164a9e7f766c9fd2088a5dabbacca2c602eb",
+  "goal": "Reuse finite-domain branching and checked-certificate soundness for the eleven-site eight-color C11 trace.",
+  "reviewedNativeReceipts": [
+    "receipts/early-geometry-induction.json",
+    "receipts/20261209-four-hue-root-stock.json",
+    "receipts/20261209-capped-eleven-native-567.json",
+    "receipts/20261209-compact-twelve-chart-291.json"
+  ],
+  "modules": [
+    {
+      "path": "certificates/CoverageCubes.lean",
+      "gitBlob": "0897b62739c57a2056c3d7948bc43db4084894b5",
+      "interface": [
+        "Partial n",
+        "Extends",
+        "assign",
+        "Tree.branch",
+        "sound",
+        "covers"
+      ],
+      "properties": [
+        "Adaptive branch variable i : Fin n",
+        "Soundness by induction on checked tree",
+        "Root coverage from the empty partial assignment"
+      ],
+      "specializations": [
+        "Four colors represented by Fin4",
+        "Leaf validation uses catalogue subword embeddings"
+      ],
+      "nativeAcceptance": {
+        "sourceCommit": "cc23f70f46b9a13cad761e8c8bb482cf66646e8c",
+        "run": 47508894349,
+        "job": 145639367872,
+        "sourceSha256": "bf78c32daaf7b9ebcec7fa2c34fde648d5952557d1a2f6213e4a57791670ef09",
+        "currentGitBlobIdentical": true,
+        "exitStatus": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "receipt": "receipts/early-geometry-induction.json"
+      }
+    },
+    {
+      "path": "certificates/CubeChunks.lean",
+      "gitBlob": "67e2b4f1fc654f09419270ab0ab31f02cbac1b7f",
+      "interface": [
+        "joinChecked"
+      ],
+      "properties": [
+        "Compose four verified branches without reducing the child certificates again"
+      ],
+      "nativeAcceptance": "Source reviewed; native receipt was not located in this audit."
+    },
+    {
+      "path": "finite/StarTrie.lean",
+      "gitBlob": "b2605547585b0482ca03bf3f0c32217aafa7029e",
+      "interface": [
+        "Literal",
+        "Rule",
+        "Certificate",
+        "verify",
+        "sound"
+      ],
+      "properties": [
+        "Abstract assignment and literal-rule semantics",
+        "Leaf soundness returns a matching rule from an indexed array",
+        "Geometry supplied independently by callers"
+      ],
+      "specializations": [
+        "Five explicit branches",
+        "Fixed next-variable depth order"
+      ],
+      "nativeAcceptance": "Source reviewed; native receipt was not located in this audit."
+    },
+    {
+      "path": "checks/six-distance-facets/GramProjectionTreeSoundness.lean",
+      "gitBlob": "d4840a5e47309e7546820a7413816bc74d308288",
+      "interface": [
+        "cover_append"
+      ],
+      "properties": [
+        "Induction proves exhaustive coverage of admissible list-domain choices"
+      ],
+      "specializations": [
+        "Packet and leaf acceptance are tied to seven-point interval projection"
+      ],
+      "nativeAcceptance": "Source reviewed; native receipt was not located in this audit."
+    }
+  ],
+  "conclusion": "The existing adaptive partial-assignment kernel and abstract rule kernel provide small reusable soundness arguments. An eight-color trace must explicitly generalize the color arity and supply geometry-valid restriction/leaf rules. No existing fully generic eight-color domain-restriction checker was found among the inspected sources."
+}
