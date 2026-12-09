@@ -29,7 +29,7 @@ function chart(shape){
  for(let j=0;j<6;j++)for(let i=0;i<j;i++){
   const d=P[j].map((v,l)=>sub(v,P[i][l])),v=norm(d);ls.set(v.join(),v);E.push({i,j,a:sc(d[0],2),b:sc(d[1],2),C:sub(N[j],N[i])});
  }
- if(ls.size!==6)throw Error('physical exact palette count');
+ if(ls.size!==(shape.colors||6))throw Error('physical exact palette count');
  return {F,k,m,D:sub(m,sq(k)),P,N,E,old:[...ls.values()]};
 }
 module.exports={gcd,field,chart};
