@@ -12,6 +12,7 @@ import sys
 packet, formal, destination = [Path(arg).resolve() for arg in sys.argv[1:]]
 destination.mkdir(parents=True, exist_ok=True)
 modules = {
+    "geometry/nineteen-nine/MinimumRankSeparation.lean": ["normalized_three_diameters", "center_gap", "equal_chords"],
     "geometry/nineteen-nine/CommonMateGap.lean": ["height_bound", "ordinary_gap", "squared_gap"],
     "geometry/nineteen-nine/CircleCapOrder.lean": ["cap_farthest_endpoint", "long_pair_short_third_impossible"],
     "geometry/nineteen-nine/FivePointGap.lean": ["ordered_centers", "third_contact_short_impossible", "third_contact_diameter", "no_third_contact"],
