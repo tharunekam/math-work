@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: tharunekam/math-work
-          ref: ef25fab9a5ae58e36dc7aa01cc79869df2289a05
+          ref: 72bb189d3e7902121b61ba26dcabea82f9accfe4
           path: proofs
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -25,6 +25,8 @@ jobs:
             /research/math-fleet/workers/w47/runs/beal-cm-assist/CMInertiaSubspace.lean
             /research/math-fleet/workers/w47/runs/beal-cm-assist/BinaryFreyFields.lean
             /research/math-fleet/workers/w47/runs/beal-cm-assist/FreyAtTwo.lean
+            /research/math-fleet/workers/w47/runs/beal-cm-assist/CMFrobeniusTraces.lean
+            /research/math-fleet/workers/w47/runs/beal-cm-assist/FreyAtTwoModel.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -61,10 +63,10 @@ jobs:
           root = pathlib.Path.cwd()
           formal, results = root/"formal", root/"results"
           directory = root/"proofs"/"research/math-fleet/workers/w47/runs/beal-cm-assist/"
-          pins = {"CMLocalTrace":"b098f9e304b40d4b3bd5043fd53fc916ca134270","CMInertiaSubspace":"d9d2eef6ec5eb3e2c99985733e74880aa4881f3e","BinaryFreyFields":"afbca0a412c3dfb2457812c8dfa56c70f00805fe","FreyAtTwo":"872a11e7d883c1f730200a78b18cb723796e4ff2"}
+          pins = {"CMLocalTrace":"b098f9e304b40d4b3bd5043fd53fc916ca134270","CMInertiaSubspace":"d9d2eef6ec5eb3e2c99985733e74880aa4881f3e","BinaryFreyFields":"afbca0a412c3dfb2457812c8dfa56c70f00805fe","FreyAtTwo":"872a11e7d883c1f730200a78b18cb723796e4ff2","CMFrobeniusTraces":"a18f34161743b1bd14a16d0b46e80511e16960d2","FreyAtTwoModel":"2e24ee6828d787964aae62e222cb3bc41159404a"}
           version = (results/"lean-version.txt").read_text().strip()
           assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
-          expected = {"CMLocalTrace":4,"CMInertiaSubspace":1,"BinaryFreyFields":0,"FreyAtTwo":6}
+          expected = {"CMLocalTrace":4,"CMInertiaSubspace":1,"BinaryFreyFields":0,"FreyAtTwo":6,"CMFrobeniusTraces":4,"FreyAtTwoModel":8}
           reports = []
           for name, blob in pins.items():
               data = (directory/(name+".lean")).read_bytes()
@@ -82,14 +84,14 @@ jobs:
               audits = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",log)
               valid = run.returncode==0 and len(audits)==expected[name] and not re.search(r"sorryAx|warning:|error:",log)
               valid = valid and all(set(items.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for _,items in audits)
-              report = {"name":name,"source_pin":"ef25fab9a5ae58e36dc7aa01cc79869df2289a05","git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),"lean":version,"command":cmd,"exit":run.returncode,"valid":valid,"seconds":round(time.monotonic()-start,3),"stdout":log}
+              report = {"name":name,"source_pin":"72bb189d3e7902121b61ba26dcabea82f9accfe4","git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),"lean":version,"command":cmd,"exit":run.returncode,"valid":valid,"seconds":round(time.monotonic()-start,3),"stdout":log}
               reports.append(report)
               (results/"receipts.json").write_text(json.dumps(reports,indent=2)+"\n")
               print(name,run.returncode,valid,log,flush=True)
           if not all(report["valid"] for report in reports):
               raise SystemExit(1)
           PY
-      - name: Preserve the four proof inputs and their complete kernel receipts
+      - name: Preserve the six proof inputs and their complete kernel receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
