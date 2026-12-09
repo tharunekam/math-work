@@ -1,0 +1,9 @@
+# Seven-line incidence coverage on thirteen points
+
+`E19Seven.registered_geometry_visited` proves that any seven-line incidence family with the registered size and pair-budget constraints, full support, and a specified six-line clique supplies a column list visited by the finite enumerator. The proof accounts for every old incidence type, all private points, the new marked points, the line sizes, and the original pair budget. It applies uniformly to arbitrary incidence functions satisfying the hypotheses.
+
+`E19Seven.thirteen_incidence_isomorphism` turns matching column multisets into an actual bijection of the thirteen points. `E19Seven.classified_point_transport` recovers literal Boolean incidences under the bijection and attaches a verified twelve-coloring of the corresponding representative. `E19Packed.Seven.all_thirteen_colored` checks all thirteen representative color certificates. The remaining numerical interface is that each visited column list belongs to the thirteen classified orbits. Its independent calculation and formal kernel evaluation are tracked in the previous census packet.
+
+`E19TipPair.coloring` supplies a second, algebraic route for a six-spoke pencil: two distinct unordered tip pairs with a common tip get different sums under cancellative labels; the explicit six center sums are distinct modulo thirteen. Its abstract overlap/coloring lemmas require no axioms. The exact source digests, compiled object digests and warnings-as-errors output are recorded in `kernel/complete-incidence-and-finite-transport.json`.
+
+The incidence normalization and column reconstruction are the W18 modules E19Incidence/E19Canonical; W32 contributed the correction to the measured-cost proof. The packed-color modules E19Packed and E19FastPacked are in the adjacent `../sharp/exact/kernel-285/` package. Compile those first, then the modules here in dependency order with the original Lean 4.33.1 release.
