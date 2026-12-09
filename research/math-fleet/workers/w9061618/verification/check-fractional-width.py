@@ -43,7 +43,7 @@ assert b"819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
 library = run([lake,"env",sys.executable,"-I","-c","import os;print(os.environ['LEAN_PATH'])"],formal,"path").stdout.decode().strip()
 env["LEAN_PATH"] = os.pathsep.join([str(stage)]+[str((formal/entry).resolve()) for entry in library.split(os.pathsep) if entry])
 invalid = set()
-theorems = {"FractionalWidthDeletion": ["near_cost","label_gap","collision_exponent","label_jump","deletion_jump","twice_labels_le","supply_room"]}
+theorems = {"FractionalWidthDeletion": ["near_cost","label_gap","collision_exponent","label_jump","deletion_jump","twice_labels_le","supply_room","owner_separation","extra_label_bits"]}
 summary = {}
 for module in "MixedRadixSidon MixedRadixRigidity ModulusBlocks CollisionWitness CollisionList AlterationCount CriticalSidonBudget CriticalSidonHeight LogCriticalBudget OneWidthDeletion FractionalWidthDeletion".split():
     name = module + ".lean"

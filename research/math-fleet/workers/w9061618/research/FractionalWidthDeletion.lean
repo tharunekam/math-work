@@ -162,6 +162,53 @@ theorem supply_room {V : ℕ → ℕ} (g : Geometry V) {k E : ℕ} (hk : 256≤k
       simp only [Nat.pow_add]
       ring
 
+theorem owner_separation {V : ℕ → ℕ} (g : Geometry V) {k s : ℕ} (hk : 257 ≤ k) (hs : 256 ≤ s)
+    (step : V k ≤ V (k-1) + 2*k + 2) (overlap : V s ≤ labels V k + labels V s) :
+    1 + (labels V k + labels V s) < 2 * labels V (k-1) := by
+  have cap (n : ℕ) (hn : 256≤n) : (labels V n:ℝ) ≤ (5/12)*(V n:ℝ) := by
+    have h := upper_label g hn
+    have cost := mul_nonneg (show 0 ≤ 5/12-rate by linarith [rate_bounds.2])
+      (Nat.cast_nonneg (V n) : (0:ℝ)≤_)
+    nlinarith only [h,cost,show (0:ℝ)≤discount n by positivity]
+  have ov : (V s:ℝ) ≤ (labels V k:ℝ)+labels V s := by exact_mod_cast overlap
+  have upper : 7*((labels V k:ℝ)+labels V s) ≤ 5*(V k:ℝ) := by
+    linarith only [cap k (by omega),cap s hs,ov]
+  have prev : rate*(V (k-1):ℝ)-(discount (k-1):ℝ) < (labels V (k-1):ℝ)+1 := Nat.lt_floor_add_one _
+  have wprev : (discount (k-1):ℝ) ≤ (k:ℝ)+2 := by
+    have h := discount_cap (k-1)
+    have w := width_small (k-1)
+    exact_mod_cast (show discount (k-1) ≤ k+2 by omega)
+  have delta : (V k:ℝ) ≤ (V (k-1):ℝ) + 2*(k:ℝ) + 2 := by exact_mod_cast step
+  have coeff := mul_nonneg (show 0 ≤ rate-2/5 by linarith [rate_bounds.1])
+    (Nat.cast_nonneg (V (k-1)) : (0:ℝ)≤_)
+  have kr : (257:ℝ) ≤ k := by exact_mod_cast hk
+  have growth : (k:ℝ)*(k:ℝ) ≤ 2*(V k:ℝ) := by exact_mod_cast g.lower k
+  have large := mul_nonneg (sub_nonneg.mpr kr) (Nat.cast_nonneg k : (0:ℝ)≤_)
+  have result : 1+((labels V k:ℝ)+labels V s) < 2*(labels V (k-1):ℝ) := by
+    nlinarith only [upper,prev,wprev,delta,coeff,kr,growth,large]
+  exact_mod_cast result
+
+/-- The new prime-label exponent gains exactly floor(19 width / 29) minus
+two bits at each active height, relative to the one-width construction. -/
+theorem extra_label_bits {V : ℕ → ℕ} (g : Geometry V) {k : ℕ} (hk : 256≤k) :
+    labels V k = OneWidth.labels V k + (19*width k/29-2) := by
+  have wlarge : 4 ≤ width k := by
+    have h : 3 ≤ (k+1).log2 := (Nat.le_log2 (Nat.succ_ne_zero k)).mpr (by norm_num; omega)
+    unfold width
+    omega
+  have arith : discount k + (19*width k/29-2) = width k := by
+    unfold discount
+    omega
+  have dr : (discount k:ℝ)+((19*width k/29-2:ℕ):ℝ) = (width k:ℝ) := by
+    exact_mod_cast arith
+  have valid : 0≤rate*(V k:ℝ)-(width k:ℝ) := by
+    have nh := nonnegative g hk
+    linarith only [nh,show (0:ℝ)≤discount k by positivity,show (0:ℝ)≤width k by positivity]
+  unfold labels OneWidth.labels
+  rw [←Nat.floor_add_natCast valid (19*width k/29-2)]
+  congr 1
+  linarith only [dr]
+
 end DenseSidon.MixedRadix.FractionalWidth
 
 #print axioms DenseSidon.MixedRadix.FractionalWidth.near_cost
@@ -171,3 +218,5 @@ end DenseSidon.MixedRadix.FractionalWidth
 #print axioms DenseSidon.MixedRadix.FractionalWidth.deletion_jump
 #print axioms DenseSidon.MixedRadix.FractionalWidth.twice_labels_le
 #print axioms DenseSidon.MixedRadix.FractionalWidth.supply_room
+#print axioms DenseSidon.MixedRadix.FractionalWidth.owner_separation
+#print axioms DenseSidon.MixedRadix.FractionalWidth.extra_label_bits
