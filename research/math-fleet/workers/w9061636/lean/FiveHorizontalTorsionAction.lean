@@ -3,6 +3,7 @@ import FiveOddTorsionTransport
 import FiveHorizontalClassMap
 
 open Polynomial
+open scoped BigOperators
 namespace BealCM.FiveFibre.GeometricOdd
 noncomputable section
 open IntegralTower LocalizedTorsion
