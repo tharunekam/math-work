@@ -2,6 +2,8 @@ import LimitOrdinalDeletion
 import RaylessComponentInduction
 import CanonicalEHM
 
+/-! # Full suborders with short components at limit ordinals -/
+
 namespace OrdinalRay
 
 open Erdos601 Ordinal Set SimpleGraph

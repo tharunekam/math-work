@@ -1,6 +1,8 @@
 import FiniteColorCompactness
 import RowInteraction
 
+/-! # Chromatic obstructions at principal ordinals -/
+
 namespace OrdinalRay
 
 open Ordinal SimpleGraph Set

@@ -1,6 +1,8 @@
 import NatLexSumOrderType
 import CanonicalEHM
 
+/-! # Order types of subsets of countable lexicographic sums -/
+
 namespace OrdinalRay
 
 open Ordinal Set

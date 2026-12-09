@@ -1,6 +1,8 @@
 import UniformLexRows
 import SmallIndexOrdinalProduct
 
+/-! # Order types of restricted lexicographic rows -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Set

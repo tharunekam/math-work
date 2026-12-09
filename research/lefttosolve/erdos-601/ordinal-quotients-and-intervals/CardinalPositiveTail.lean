@@ -1,6 +1,8 @@
 import CardinalOrdinalBlocks
 import LocallyCountableOrdinals
 
+/-! # Attaching a small positive tail to ordinal rows -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 Set SimpleGraph

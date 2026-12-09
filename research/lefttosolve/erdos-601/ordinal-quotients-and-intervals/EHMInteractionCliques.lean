@@ -1,6 +1,8 @@
 import RegularCliqueExtensions
 import RowInteraction
 
+/-! # Cliques between rows at the Erdős–Hajnal–Milner boundary -/
+
 namespace OrdinalRay
 
 open Set Cardinal Ordinal SimpleGraph

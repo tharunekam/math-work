@@ -1,6 +1,8 @@
 import ConnectedPieceContractions
 import FiniteColorCompactness
 
+/-! # Finite chromatic obstructions after deleting vertices -/
+
 namespace OrdinalRay
 
 open Set Cardinal SimpleGraph

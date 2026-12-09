@@ -1,6 +1,8 @@
 import RowInteractionGraph
 import IndependentSpectrum
 
+/-! # Independent sets in noninteracting lexicographic rows -/
+
 namespace OrdinalRay
 
 open Set Ordinal SimpleGraph Erdos601

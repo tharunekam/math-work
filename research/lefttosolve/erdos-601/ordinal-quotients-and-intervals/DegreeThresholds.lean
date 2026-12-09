@@ -2,6 +2,8 @@ import CardinalRemainderClassification
 import SingularNeighborhoodUnions
 import OrdinalClassificationReduction
 
+/-! # Ordinal quotients at a fixed maximum degree -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 SimpleGraph

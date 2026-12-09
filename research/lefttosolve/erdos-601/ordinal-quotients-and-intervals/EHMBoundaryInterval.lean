@@ -1,6 +1,8 @@
 import RegularCofinalityPropagation
 import CanonicalEHM
 
+/-! # Cofinality and reflection at the Erdős–Hajnal–Milner boundary -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601

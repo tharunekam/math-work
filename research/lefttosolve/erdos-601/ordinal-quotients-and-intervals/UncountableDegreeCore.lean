@@ -1,5 +1,7 @@
 import LocallyCountableClassification
 
+/-! # Vertices of uncountable degree in full suborders -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 Set SimpleGraph

@@ -1,6 +1,8 @@
 import LocallyCountableOrdinalBlocks
 import UncountablePartCriterion
 
+/-! # Partition properties of locally countable graphs -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 Set SimpleGraph

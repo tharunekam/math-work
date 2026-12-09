@@ -1,5 +1,7 @@
 import FiniteRowIndependentFamilies
 
+/-! # Failure of finite-pattern packing at countable cardinality -/
+
 namespace OrdinalRay
 
 open Set SimpleGraph

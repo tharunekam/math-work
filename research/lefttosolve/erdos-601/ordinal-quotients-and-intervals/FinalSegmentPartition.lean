@@ -1,5 +1,7 @@
 import ShortTailGraphReflection
 
+/-! # The partition property on final segments -/
+
 namespace OrdinalRay
 
 open Ordinal Erdos601 Set SimpleGraph

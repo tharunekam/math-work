@@ -1,6 +1,8 @@
 import FinitePortComponents
 import EHMInteractionCliques
 
+/-! # External edge endpoints in boundary counterexamples -/
+
 namespace OrdinalRay
 
 open Set Cardinal Ordinal SimpleGraph

@@ -1,6 +1,8 @@
 import FinitePatternPacking
 import LimitOrdinalDeletion
 
+/-! # Disjoint obstructions and induced matchings -/
+
 namespace OrdinalRay
 
 open Set Ordinal SimpleGraph

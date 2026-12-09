@@ -1,5 +1,7 @@
 import CanonicalEHM
 
+/-! # Axiom audit of the canonical Erdős–Hajnal–Milner lemmas -/
+
 #print axioms OMA.Erdos601EHM.typeLT_sumLex
 #print axioms OMA.Erdos601EHM.typeLT_prodLex
 #print axioms OMA.Erdos601EHM.typeLT_union_le_add

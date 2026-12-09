@@ -1,5 +1,7 @@
 import UncountableDegreeCore
 
+/-! # Embedding scheduled forests in degree-pruning stages -/
+
 namespace OrdinalRay
 
 open Set SimpleGraph Ordinal

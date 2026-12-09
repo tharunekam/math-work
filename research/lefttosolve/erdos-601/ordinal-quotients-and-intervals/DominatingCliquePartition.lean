@@ -1,6 +1,8 @@
 import DominatingRayCliques
 import IndependentSpectrum
 
+/-! # Dominating cliques and the ordinal graph partition property -/
+
 namespace OrdinalRay
 
 open Erdos601 Ordinal SimpleGraph Set

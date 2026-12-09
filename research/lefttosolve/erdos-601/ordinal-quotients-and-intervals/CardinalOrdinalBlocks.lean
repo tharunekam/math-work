@@ -1,6 +1,8 @@
 import CardinalGraphRows
 import LocallyCountableOrdinalBlocks
 
+/-! # Independent subsets of ordinal blocks outside small sets -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Set SimpleGraph

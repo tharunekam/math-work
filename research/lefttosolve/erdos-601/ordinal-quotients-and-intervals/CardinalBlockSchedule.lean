@@ -1,5 +1,7 @@
 import CofinalityEndpoint
 
+/-! # Scheduling small blocks at an infinite cardinal -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Set

@@ -1,5 +1,7 @@
 import CanonicalEHM
 
+/-! # Uniform upper bounds on lexicographic row order types -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Set

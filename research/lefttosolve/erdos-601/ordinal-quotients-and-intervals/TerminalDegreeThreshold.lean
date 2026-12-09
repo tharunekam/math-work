@@ -1,5 +1,7 @@
 import DegreeThresholds
 
+/-! # Terminal remainders and initial-ordinal degree thresholds -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 SimpleGraph

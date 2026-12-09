@@ -1,5 +1,7 @@
 import InfiniteIndependentRowProfiles
 
+/-! # Full row families of infinite width -/
+
 namespace OrdinalRay
 
 open Set Cardinal Ordinal SimpleGraph

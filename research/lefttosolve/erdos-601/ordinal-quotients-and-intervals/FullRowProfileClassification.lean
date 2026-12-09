@@ -1,5 +1,7 @@
 import InfiniteWidthFullFamilies
 
+/-! # Classification of full families of independent rows -/
+
 namespace OrdinalRay
 
 open Set Cardinal SimpleGraph

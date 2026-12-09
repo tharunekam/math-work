@@ -3,6 +3,8 @@ import FinitelyEnumeratedColoring
 import HajnalBoundedFreeSet
 import Mathlib.SetTheory.Cardinal.Pigeonhole
 
+/-! # Independent finite rows on a full subfamily -/
+
 namespace OrdinalRay
 
 open Set Cardinal SimpleGraph

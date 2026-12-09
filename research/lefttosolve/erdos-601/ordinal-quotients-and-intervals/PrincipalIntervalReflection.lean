@@ -1,6 +1,8 @@
 import FinalSegmentPartition
 import OmegaProductReflection
 
+/-! # Reflection between a principal ordinal and its omega multiple -/
+
 namespace OrdinalRay
 
 open Ordinal Erdos601

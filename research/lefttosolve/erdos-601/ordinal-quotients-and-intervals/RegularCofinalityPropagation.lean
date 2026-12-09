@@ -1,5 +1,7 @@
 import CofinalityEndpoint
 
+/-! # Iterating reflection across regular-cardinal products -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601

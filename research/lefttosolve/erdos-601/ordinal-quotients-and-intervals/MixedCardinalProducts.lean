@@ -1,6 +1,8 @@
 import CountablePointPartitions
 import HomogeneousOrdinalProducts
 
+/-! # Partition properties of products of different cardinalities -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 Set

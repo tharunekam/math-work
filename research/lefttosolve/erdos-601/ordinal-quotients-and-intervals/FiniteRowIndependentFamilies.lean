@@ -1,5 +1,7 @@
 import ArbitraryRowUniversality
 
+/-! # Independent subfamilies of finite rows -/
+
 namespace OrdinalRay
 
 open Set SimpleGraph Cardinal

@@ -1,6 +1,8 @@
 import ScheduledForestEmbedding
 import ForestOrderKey
 
+/-! # Embedding forests of bounded finite height -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Set SimpleGraph

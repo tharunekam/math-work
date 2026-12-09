@@ -3,6 +3,8 @@ import CardinalForestOrderKey
 import CofinalityEndpoint
 import PrincipalDegreeThresholds
 
+/-! # Universal forest embeddings at infinite cardinals -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Set SimpleGraph

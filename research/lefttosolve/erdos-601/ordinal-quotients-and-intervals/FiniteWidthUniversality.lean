@@ -1,6 +1,8 @@
 import DependentRowInteractions
 import FinitePortComponents
 
+/-! # Universal row-interaction graphs at finite width -/
+
 namespace OrdinalRay
 
 open Set Cardinal SimpleGraph

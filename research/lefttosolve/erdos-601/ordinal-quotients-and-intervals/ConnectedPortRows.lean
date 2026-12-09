@@ -1,6 +1,8 @@
 import ConnectedRowRays
 import RowInteraction
 
+/-! # Paths between external edge endpoints of a row -/
+
 namespace OrdinalRay
 
 open SimpleGraph Set Ordinal Cardinal

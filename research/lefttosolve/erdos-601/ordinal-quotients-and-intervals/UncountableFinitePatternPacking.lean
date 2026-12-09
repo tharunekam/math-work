@@ -1,5 +1,7 @@
 import FullFiniteRowIndependence
 
+/-! # Packing finite patterns at uncountable cardinals -/
+
 namespace OrdinalRay
 
 open Set Cardinal SimpleGraph

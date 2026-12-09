@@ -2,6 +2,8 @@ import LexSumSubsetType
 import RayMapEmbedding
 import ShortOrdinalTail
 
+/-! # Reflection across a short isolated ordinal tail -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 Set SimpleGraph

@@ -1,6 +1,8 @@
 import ShortComponentReduction
 import RegularCardinalDegreeCore
 
+/-! # Large components of smaller order type -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 SimpleGraph Set

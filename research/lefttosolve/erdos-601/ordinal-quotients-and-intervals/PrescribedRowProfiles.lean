@@ -1,5 +1,7 @@
 import FullRowProfileClassification
 
+/-! # Independent row families with prescribed width profiles -/
+
 namespace OrdinalRay
 
 open Set Cardinal SimpleGraph

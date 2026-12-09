@@ -1,5 +1,7 @@
 import LocalizedObstructions
 
+/-! # Independent subsets of sparse ordinal graphs -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 SimpleGraph Set
