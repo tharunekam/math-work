@@ -1,4 +1,4 @@
-import FivePicardNorm
+import FiveClassMapBase
 
 open scoped BigOperators nonZeroDivisors
 
