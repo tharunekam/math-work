@@ -1,0 +1,4 @@
+module
+prelude
+public import SimultaneousShiftedPowers
+#print axioms Uniform53.simultaneous_affine_shifted_prime_divisors
