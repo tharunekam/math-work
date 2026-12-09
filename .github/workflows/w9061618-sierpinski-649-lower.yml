@@ -1,0 +1,35 @@
+name: Check the sharp Sierpinski 649-family lower bound in the Lean kernel
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-sierpinski-649-lower.yml
+      - research/math-fleet/workers/w9061618/publication/sierpinski-finite-1e17/minimum-stock-bank/lean/**
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/publication/sierpinski-finite-1e17/minimum-stock-bank/lean
+      - name: Install the pinned native Lean release
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail -sSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+      - name: Check the input witnesses, family ranges, and pigeonhole theorem
+        run: python3 research/math-fleet/workers/w9061618/publication/sierpinski-finite-1e17/minimum-stock-bank/lean/check.py "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" research/math-fleet/workers/w9061618/publication/sierpinski-finite-1e17/minimum-stock-bank/lean evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: minimum-stock-family-lower-bound-${{ github.run_id }}
+          path: |
+            evidence/
+            !evidence/*.olean
