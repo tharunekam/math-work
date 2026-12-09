@@ -291,7 +291,7 @@ function emitLean(records, namespace = 'Erdos132.ObserverGramCertificates') {
   for (const record of records) {
     const certificate = record.certificate;
     if (!verifyCertificate(certificate)) throw Error('invalid certificate');
-    const name = 'Core' + record.coreId + 'Spokes' + record.observerSpokes.join('');
+    const name = record.name || ('Core' + record.coreId + 'Spokes' + record.observerSpokes.join(''));
     if (!/^[A-Za-z0-9]+$/.test(name)) throw Error('invalid Lean namespace');
     const data = gramRows(certificate.word, certificate.sites, certificate.colors);
     const byMinor = new Map(data.rows.map(row =>
