@@ -97,6 +97,79 @@ theorem middle_gap {p x y z : ℕ} (hp : p.Prime) (p5 : 5 < p)
   have cap := first_bound hp xy yz (by omega) (by omega) eqn
   have combined : p*(5*y) ≤ p*(3*z) := by
     nlinarith only [Nat.mul_le_mul_left 5 first,Nat.mul_le_mul_right z cap]
-  exact (Nat.mul_le_mul_left hp.pos).mp combined
+  by_contra! bad
+  exact (Nat.not_lt_of_ge combined) (Nat.mul_lt_mul_of_pos_left bad hp.pos)
+
+
+private theorem factor_balance {p x y t f a b : ℕ} (hf : 0 < f)
+    (hy : f*y=p*x+a) (ht : f*t=x+b) :
+    f*y*t=p*x*t+x*y ↔ a*b=p*x*x := by
+  have eqn : a*b+f*(p*x*t+x*y) = p*x*x+f*(f*y*t) := by
+    calc
+      a*b+f*(p*x*t+x*y) = a*b+p*x*(f*t)+x*(f*y) := by ring
+      _ = a*b+p*x*(x+b)+x*(p*x+a) := by rw [ht,hy]
+      _ = p*x*x+(p*x+a)*(x+b) := by ring
+      _ = p*x*x+(f*y)*(f*t) := by rw [ht,hy]
+      _ = p*x*x+f*(f*y*t) := by ring
+  constructor
+  · intro h; rw [h] at eqn; omega
+  · intro h; rw [h] at eqn
+    exact Nat.eq_of_mul_eq_mul_left hf (show f*(f*y*t)=f*(p*x*t+x*y) by omega)
+
+private theorem offset_equation {p x y t f : ℕ} (total : 5*x=p+f) :
+    5*x*y*t=p*y*t+x*p*t+x*y ↔ f*y*t=p*x*t+x*y := by
+  have sum : 5*x*y*t=p*y*t+f*y*t := by rw [total]; ring
+  have ex : x*p*t=p*x*t := by ring
+  rw [sum,ex]
+  omega
+
+/-- Fix the smallest denominator x and positive offset f=5x-p. The two
+positive factors of p*x² determine the entire ordered triple, including
+which of the two complementary factors is on the largest-denominator side. -/
+theorem ordered_iff_divisor_pair {p x f : ℕ} (hp : p.Prime) (p5 : 5<p)
+    (hx : 0<x) (hf : 0<f) (total : 5*x=p+f) :
+    (∃ y z : ℕ, x≤y ∧ y≤z ∧ 5*x*y*z=p*(y*z+x*z+x*y)) ↔
+    ∃ a b : ℕ, 0<a ∧ 0<b ∧ a*b=p*x*x ∧ f∣p*x+a ∧ f∣x+b ∧
+      f*x≤p*x+a ∧ a≤p*b := by
+  rw [ordered_iff hp p5 hx]
+  constructor
+  · rintro ⟨y,t,xy,yt,form⟩
+    have hy : 0<y := by omega
+    have ht : 0<t := by by_contra! bad; have : t=0 := by omega; simp [this] at yt; omega
+    have reduced := (offset_equation total).mp form
+    have left : p*x<f*y := by
+      by_contra! neg
+      have e := Nat.mul_le_mul_right t neg
+      nlinarith only [reduced,e,Nat.mul_pos hx hy]
+    have right : x<f*t := by
+      by_contra! neg
+      have e := Nat.mul_le_mul_right y neg
+      nlinarith only [reduced,e,Nat.mul_pos (Nat.mul_pos hp.pos hx) ht]
+    let a := f*y-p*x
+    let b := f*t-x
+    have ea : f*y=p*x+a := by dsimp [a]; omega
+    have eb : f*t=x+b := by dsimp [b]; omega
+    have limits : p*x+a ≤ p*x+p*b := by
+      calc p*x+a = f*y := ea.symm
+           _ ≤ f*(p*t) := Nat.mul_le_mul_left f yt
+           _ = p*(f*t) := by ring
+           _ = p*x+p*b := by rw [eb]; ring
+    exact ⟨a,b,by dsimp [a]; omega,by dsimp [b]; omega,
+      (factor_balance hf ea eb).mp reduced,⟨y,ea.symm⟩,⟨t,eb.symm⟩,
+      ea ▸ Nat.mul_le_mul_left f xy,by omega⟩
+  · rintro ⟨a,b,_,_,ab,⟨y,ey⟩,⟨t,et⟩,low,ordered⟩
+    have xy : x≤y := by
+      by_contra! bad
+      have strict := Nat.mul_lt_mul_of_pos_left bad hf
+      omega
+    have yt : y≤p*t := by
+      by_contra! bad
+      have strict := Nat.mul_lt_mul_of_pos_left bad hf
+      have eqn : f*(p*t)=p*x+p*b := by
+        calc f*(p*t) = p*(f*t) := by ring
+             _ = p*(x+b) := by rw [←et]
+             _ = p*x+p*b := by ring
+      omega
+    exact ⟨y,t,xy,yt,(offset_equation total).mpr ((factor_balance hf ey.symm et.symm).mpr ab)⟩
 
 end SierpinskiOrderedEgyptian
