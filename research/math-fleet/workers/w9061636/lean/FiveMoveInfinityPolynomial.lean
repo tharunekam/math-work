@@ -35,8 +35,13 @@ theorem quintic_tail_factor {R:Type*} [CommRing R] (P:R[X]) (deg:P.natDegree≤5
 theorem quintic_tail_reduction {R k:Type*} [CommRing R] [CommRing k]
     (q:R→+*k) (P:R[X]) (deg:P.natDegree≤5) (u:R) (zero:q u=0) :
     (quinticTail P u).map q=P.map q := by
-  rw [quintic_expansion P deg]
-  simp [quinticTail,zero]
+  have cf (j:ℕ):q (P.coeff j)=(P.map q).coeff j:=by simp
+  change (quinticTail P u).map q=P.map q
+  simp only [quinticTail,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_pow,map_C,map_X]
+  simp only [map_add,map_mul,map_pow,zero,zero_pow (by decide:1≠0),zero_pow (by decide:2≠0),
+    zero_pow (by decide:3≠0),zero_pow (by decide:4≠0),zero_pow (by decide:5≠0),zero_mul,add_zero]
+  simp_rw [cf]
+  exact (quintic_expansion (P.map q) (natDegree_map_le.trans deg)).symm
 
 /-- The tail leading coefficient is a unit, and its monic scaling
 reduces to the original monic quintic. -/
@@ -51,7 +56,7 @@ theorem normalized_tail {R k:Type*} [CommRing R] [Field k] (q:R→+*k) [IsLocalH
   obtain ⟨v,hv⟩:=unit
   refine ⟨v,hv,?_⟩
   have inv:q (↑v⁻¹:R)=1:=by
-    have h:=congrArg q (v.val_inv)
+    have h:=congrArg q (Units.val_inv v)
     rw [map_mul,map_one,hv,lead,one_mul] at h
     exact h
   rw [Polynomial.map_mul,map_C,quintic_tail_reduction q P (by omega) u zero,inv,C_1,one_mul]
