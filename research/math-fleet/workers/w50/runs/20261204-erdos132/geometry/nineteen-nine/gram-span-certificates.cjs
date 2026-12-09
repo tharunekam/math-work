@@ -247,4 +247,110 @@ function findCertificate(word, sites, colors) {
   return null;
 }
 
-module.exports = {primeKeys, gramRows, cubicProduct, findCertificate, verifyCertificate};
+
+function leanPolynomial(polynomial) {
+  return '[' + [...polynomial].sort((a, b) => a[0] - b[0])
+    .map(([key, coefficient]) => '(' + key + ', ' + coefficient + ')').join(', ') + ']';
+}
+
+function sparseRow(data, coefficients) {
+  const result = new Map();
+  data.monomials.forEach((term, i) => {
+    if (coefficients[i]) result.set(term.reduce((key, color) => key * primeKeys[color], 1),
+      BigInt(coefficients[i]));
+  });
+  return result;
+}
+
+function addWeightedPolynomial(total, polynomial, coefficient) {
+  const result = new Map(total);
+  for (const [key, value] of polynomial) {
+    const next = (result.get(key) || 0n) + coefficient * value;
+    if (next) result.set(key, next);
+    else result.delete(key);
+  }
+  return result;
+}
+
+function emitLean(records) {
+  const lines = [
+    'import ReflectedGramSoundness',
+    'import PatternRestriction',
+    '',
+    'namespace Erdos132.ObserverGramCertificates',
+    '',
+    'open Erdos132.ReflectedSparse Erdos132.ReflectedPattern',
+    'open Erdos132.PatternRestriction',
+    '',
+    'set_option maxHeartbeats 0',
+    'set_option maxRecDepth 150000',
+    ''
+  ];
+  const exports = [];
+  for (const record of records) {
+    const certificate = record.certificate;
+    if (!verifyCertificate(certificate)) throw Error('invalid certificate');
+    const name = 'Core' + record.coreId + 'Spokes' + record.observerSpokes.join('');
+    if (!/^[A-Za-z0-9]+$/.test(name)) throw Error('invalid Lean namespace');
+    const data = gramRows(certificate.word, certificate.sites, certificate.colors);
+    const byMinor = new Map(data.rows.map(row =>
+      [JSON.stringify([row.base, row.rows, row.columns]), sparseRow(data, row.coefficients)]));
+    const packedWord = data.word.reduce((word, color, i) => word + (BigInt(color) << BigInt(3 * i)), 0n);
+    const wordLiteral = '0x' + packedWord.toString(16);
+    const terms = certificate.terms.map(term => ({
+      packed: [term.base, ...term.rows, ...term.columns]
+        .reduce((word, vertex, i) => word + (BigInt(vertex) << BigInt(4 * i)), 0n),
+      coefficient: BigInt(term.coefficient),
+      polynomial: byMinor.get(JSON.stringify([term.base, term.rows, term.columns]))
+    }));
+    lines.push('namespace ' + name, '',
+      'private abbrev tbl := table ' + data.sites + ' ' + data.colors + ' ' + wordLiteral, '');
+    terms.forEach((term, i) => lines.push(
+      'private theorem minor_' + i + ' : minor tbl 0x' + term.packed.toString(16) +
+      ' = ' + leanPolynomial(term.polynomial) + ' := by decide +kernel'));
+    lines.push('', 'private def tail_' + terms.length + ' : List WeightedMinor := []',
+      'private theorem value_' + terms.length + ' : sumTerms tbl tail_' + terms.length + ' = [] := rfl');
+    let total = new Map();
+    for (let i = terms.length - 1; i >= 0; i--) {
+      const term = terms[i];
+      const weight = '[(1, ' + term.coefficient + ')]';
+      total = addWeightedPolynomial(total, term.polynomial, term.coefficient);
+      lines.push(
+        'private def tail_' + i + ' : List WeightedMinor := (0x' +
+          term.packed.toString(16) + ', ' + weight + ') :: tail_' + (i + 1),
+        'private theorem value_' + i + ' : sumTerms tbl tail_' + i + ' = ' + leanPolynomial(total) + ' := by',
+        '  change add (mul ' + weight + ' (minor tbl 0x' + term.packed.toString(16) +
+          ')) (sumTerms tbl tail_' + (i + 1) + ') = _',
+        '  rw [minor_' + i + ', value_' + (i + 1) + '] <;> decide +kernel');
+    }
+    const factors = '[' + certificate.factors.map(([a, b]) => '(' + a + ', ' + b + ')').join(', ') + ']';
+    lines.push('', 'def certificate : Certificate :=',
+      '  { word := ' + wordLiteral + ', scale := ' + certificate.scale + ',',
+      '    factors := ' + factors + ', terms := tail_0 }',
+      '',
+      'theorem all_checked : checked ' + data.sites + ' ' + data.colors + ' certificate = true := by',
+      '  change (factorsValid ' + data.colors +
+        ' certificate && isZero (sub (mul (constant ' + certificate.scale +
+        ') (product primeKey certificate.factors)) (sumTerms tbl tail_0))) = true',
+      '  rw [value_0] <;> decide +kernel',
+      '',
+      'def pattern : Colouring ' + data.sites + ' ' + data.colors + ' := colour certificate.word',
+      '',
+      'theorem no_realization : ¬ Realizable pattern := by',
+      '  rintro ⟨p, x, hp, hx, edges⟩',
+      '  exact excludes_realization (by decide) certificate all_checked p hp x hx edges (by decide +kernel)',
+      '',
+      'end ' + name,
+      '',
+      '#print axioms ' + name + '.all_checked',
+      '#print axioms ' + name + '.no_realization',
+      '');
+    exports.push('Erdos132.ObserverGramCertificates.' + name + '.all_checked',
+      'Erdos132.ObserverGramCertificates.' + name + '.no_realization');
+  }
+  lines.push('end Erdos132.ObserverGramCertificates', '');
+  return {source: lines.join('\n'), exports};
+}
+
+module.exports = {primeKeys, gramRows, cubicProduct, findCertificate, verifyCertificate, emitLean};
+
