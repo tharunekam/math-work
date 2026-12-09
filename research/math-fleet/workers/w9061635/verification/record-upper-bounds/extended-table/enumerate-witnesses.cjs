@@ -11,20 +11,54 @@ function primesThrough(maximum) {
   return primes;
 }
 
-function subsetsOfSize(values, count) {
-  const result = [];
-  function extend(start, chosen) {
-    if (chosen.length === count) {
-      result.push(chosen);
-      return;
-    }
-    const missing = count - chosen.length;
-    for (let i = start; i <= values.length - missing; i++) {
-      extend(i + 1, chosen.concat(values[i]));
+function makePrimeFamilyIndex(values, count, requiredValues) {
+  const required = [...new Set(requiredValues)];
+  const available = values.filter(value => !required.includes(value));
+  const needed = count - required.length;
+  if (needed < 0 || needed > available.length ||
+      required.some(value => !values.includes(value))) {
+    return { total: 0, at() { throw new Error("empty family index"); } };
+  }
+  const binomial = Array.from({ length: available.length + 1 },
+    () => new Array(needed + 1).fill(0n));
+  for (let n = 0; n <= available.length; n++) {
+    binomial[n][0] = 1n;
+    for (let k = 1; k <= Math.min(n, needed); k++) {
+      binomial[n][k] = binomial[n - 1][k - 1] + binomial[n - 1][k];
     }
   }
-  extend(0, []);
-  return result;
+  const totalExact = binomial[available.length][needed];
+  if (totalExact > BigInt(Number.MAX_SAFE_INTEGER)) {
+    throw new Error("family count exceeds exact JavaScript indices");
+  }
+  const total = Number(totalExact);
+  function at(index) {
+    if (!Number.isSafeInteger(index) || index < 0 || index >= total) {
+      throw new Error("invalid family index");
+    }
+    let rank = BigInt(index);
+    let remaining = needed;
+    let position = 0;
+    const family = required.slice();
+    while (remaining > 0) {
+      const block = binomial[available.length - position - 1][remaining - 1];
+      if (rank < block) {
+        family.push(available[position]);
+        remaining--;
+      } else {
+        rank -= block;
+      }
+      position++;
+    }
+    return family.sort((left, right) => left - right);
+  }
+  return { total, at };
+}
+
+function normalizeFamilySlice(index, total) {
+  const truncated = Math.trunc(index);
+  const integer = Number.isNaN(truncated) ? 0 : truncated;
+  return integer < 0 ? Math.max(total + integer, 0) : Math.min(integer, total);
 }
 
 function subsetSums(values, modulus) {
@@ -130,20 +164,23 @@ function findHigher(level, initialCount, fixedCount, initialMaximum, start = 0, 
   const primes = primesThrough(12000);
   const initial = primes.slice(0, initialCount);
   const remaining = primes.slice(initialCount).map(BigInt);
-  const families = subsetsOfSize(initial, fixedCount)
-    .filter(family => requiredPrimes.every(prime => family.includes(prime)));
+  const families = makePrimeFamilyIndex(initial, fixedCount, requiredPrimes);
   let upper = BigInt(initialMaximum), best;
   let candidates = 0, factored = 0, viable = 0, ranges = 0;
 
   if (familyIndices !== undefined &&
       (new Set(familyIndices).size !== familyIndices.length ||
-        familyIndices.some(index => !Number.isSafeInteger(index) || index < 0 || index >= families.length))) {
+        familyIndices.some(index => !Number.isSafeInteger(index) || index < 0 || index >= families.total))) {
     throw new Error("invalid explicit family indices");
   }
-  const chosenFamilies = familyIndices === undefined
-    ? families.slice(start, stop)
-    : familyIndices.map(index => families[index]);
-  for (const fixed of chosenFamilies) {
+  const firstFamily = normalizeFamilySlice(start, families.total);
+  const lastFamily = normalizeFamilySlice(stop, families.total);
+  const selectedCount = familyIndices === undefined
+    ? Math.max(lastFamily - firstFamily, 0)
+    : familyIndices.length;
+  for (let offset = 0; offset < selectedCount; offset++) {
+    const familyIndex = familyIndices === undefined ? firstFamily + offset : familyIndices[offset];
+    const fixed = families.at(familyIndex);
     const selected = new Set(fixed);
     const omitted = initial.filter(p => !selected.has(p)).map(BigInt);
     const divisors = fixed.map(BigInt);
@@ -185,7 +222,7 @@ function findHigher(level, initialCount, fixedCount, initialMaximum, start = 0, 
     }
     ranges++;
   }
-  return {level, initialCount, fixedCount, requiredPrimes, familyIndices, totalFamilies: families.length,
+  return {level, initialCount, fixedCount, requiredPrimes, familyIndices, totalFamilies: families.total,
     ranges, candidates, factored, viable, best};
 }
 
