@@ -1,0 +1,17 @@
+# December 9 pinned verification — zero-cell Schur capacity
+
+- Source commit: 64fcfc6049dc918efdf9f50035d82ea6fe895b59
+- Source path: research/lefttosolve/Erdos41.erdos_41/TripleResidueCapacity.lean
+- Source blob at that commit: 8a9c4607293ccb61a2bc213161a6b18fbd3135c2
+- Workflow: https://github.com/tharunekam/math-work/actions/runs/48281063700
+- Successful job: 148461047576 (verify)
+- Job step: “Compile research files and show axiom dependencies” — completed successfully.
+- Artifact: w48-pinned-formal-objects, id 16333000590, SHA-256 digest f9a4d7fda95e4c197094f43a96e8adcfa4e433f808e0d84c935ec6607b044832.
+
+The pinned Lean source proves, for all natural a,b,c,
+  (a+b+c)^3 <= 4 * (a^3+b^3+c^3+6abc),
+and, with unitMass as defined in the source,
+  4*unitMass(a,b,c) <= 3*(a+b+c)^3.
+It also proves sharp attainment at (n,n,0). The proof is the ordered six-case reduction to c<=b<=a, an exact polynomial identity, and arithmetic normalization. The successful pinned workflow is evidence that this source compiled in the pinned environment; the theorem is a local residue-capacity lemma, not a proof of the Erdős 41 root.
+
+This supersedes stale STATE prose saying zero-cell Schur packing had no successful pinned verdict. It does not verify the unrestricted root, and it does not turn the separate failed dependency-axiom job 148223421498 into a success.
