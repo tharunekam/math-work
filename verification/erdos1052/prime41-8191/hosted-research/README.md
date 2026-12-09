@@ -4,10 +4,10 @@ These checks compile the two source theorems against the original registered red
 
 | Target | Theorem | Source set |
 | --- | --- | --- |
-| H1 | `Erdos1052.Force8191Pointwise.forced` | [14 ordered modules](h1-sources.json) |
+| H1 | `Erdos1052.Force8191Pointwise.forced` | [27 ordered modules](h1-sources.json) |
 | H2 | `Erdos1052.Repeated41PointwiseLower.lower` | [22 forest modules, ten arithmetic adapters and two shared H1 dependencies](h2-sources.json) |
 
-The [source archive](research-sources.zip) contains the 46 distinct Lean files. The [environment pins](pins.json) identify canonical commit `74bc0e1825c0f81917213c6adfa07a2db85eb747`, all ten ancestor blobs, Formal Conjectures, Mathlib, Lean 4.33.1, the warm driver, the two manifests, and the archive. The Windows runner verifies these bindings and uses the canonical staging program to rebuild the full registered parent. The two imported ancestor proof implementations therefore come from their registered source files.
+The [source archive](research-sources.zip) contains the 59 distinct Lean files. The [environment pins](pins.json) identify canonical commit `74bc0e1825c0f81917213c6adfa07a2db85eb747`, all ten ancestor blobs, Formal Conjectures, Mathlib, Lean 4.33.1, the warm driver, the two manifests, and the archive. The Windows runner verifies these bindings and uses the canonical staging program to rebuild the full registered parent. The two imported ancestor proof implementations therefore come from their registered source files.
 
 Place the [workflow](erdos1052-pointwise-research.yml) at `.github/workflows/erdos1052-pointwise-research.yml` on the research branch. Its support path is `verification/erdos1052/prime41-8191/hosted-research/`, where the job reads `research.py`, `pins.json`, `h1-sources.json`, `h2-sources.json` and `research-sources.zip`. The workflow uses the existing pinned four-case warm driver from the same research checkout. Pushing the workflow or its support package on that branch triggers a run.
 

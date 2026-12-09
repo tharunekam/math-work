@@ -18,6 +18,7 @@ OUT = WORK / "result" / "research"
 LIB = FORMAL / ".lake/build/lib/lean"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 CASES = ("h1", "h2")
+EXTERNAL_ROOTS = {"Init", "Std", "Lean", "Mathlib", "FormalConjectures", "OMAReductions"}
 PINS = json.loads((HERE / "pins.json").read_bytes())
 FLAGS = ["-j1", "-DElab.async=false", "-DwarningAsError=true"]
 
@@ -52,7 +53,7 @@ def inventory():
             manifest = json.loads(raw)
             manifest_names = [r["name"] for r in manifest["modules"]]
             if tag == "h1":
-                demand(len(manifest_names) == 14, "expected fourteen H1 modules")
+                demand(len(manifest_names) == 27, "expected twenty-seven H1 modules")
             else:
                 forest = manifest["forest_modules"]
                 demand(len(forest) == 22, "expected twenty-two verified forest modules")
@@ -64,8 +65,11 @@ def inventory():
                 demand(re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name) and name not in seen, name)
                 content = z.read(name + ".lean")
                 demand(sha(content) == record["sha256"], name + " digest")
-                imports = re.findall(r"^(?:(?:public|private|meta) )*import ([A-Za-z0-9_.]+)", content.decode(), re.M)
-                local = [d for d in imports if d.startswith(("Force8191", "Repeated41", "Pointwise"))]
+                imports = re.findall(
+                    r"^[ \t]*(?:(?:public|private|meta)[ \t]+)*import[ \t]+(?:all[ \t]+)?([A-Za-z][A-Za-z0-9_.]*)\b",
+                    content.decode("utf-8"), re.M,
+                )
+                local = [module for module in imports if module.split(".", 1)[0] not in EXTERNAL_ROOTS]
                 demand(record["imports"] == local and set(local) <= seen, name + " dependency order")
                 demand(name not in records or records[name] == record, name + " shared definition")
                 records[name] = record
