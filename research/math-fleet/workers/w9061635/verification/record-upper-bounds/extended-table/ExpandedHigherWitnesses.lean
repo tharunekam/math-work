@@ -129,4 +129,18 @@ theorem sharper_upper_exact_34 :
 
 #print axioms sharper_upper_exact_34
 
+theorem sharper_upper_exact_31 :
+    let m : ℕ := 1918481460488968448250429329
+    (m*(m+1)).primeFactors.card=31 ∧ a 31≤m ∧ base 31≤m+1 := by
+  let m : ℕ := 1918481460488968448250429329
+  let L : Finset ℕ := {7,11,17,23,29,31,43,47,67,71,79,97,193,251,19861}
+  let R : Finset ℕ := {2,3,5,13,19,37,53,101,103,109,113,127,199,293,347,401}
+  have left : m.primeFactors=L :=
+    factors_with_excess (e:=1) L (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
+  have right : (m+1).primeFactors=R :=
+    factors_with_excess (e:=1) R (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
+  exact upper_of_exact_factors (by decide) L R left right (by decide +kernel) (by decide +kernel)
+
+#print axioms sharper_upper_exact_31
+
 end WilsonExpandedWitnesses
