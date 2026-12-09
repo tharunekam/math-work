@@ -1,0 +1,23 @@
+# Four antipodal diameter pairs at nineteen need at least eight chord lengths
+
+Let eight points on a common circle form four antipodal pairs and determine precisely seven chord lengths. Any planar set with at most nine distances containing those pins has at most five further sites off that circle. In a nineteen-site one-rare configuration with nine distances this is impossible: at least fourteen sites would be concyclic, while ten already force two rare distances. The argument does not require the antipodal segments to be diameters of the full board.
+
+The quotient classification in primary-four-midpoints-all-observers.md gives four consecutive axes in the projective circle, or a regular host of order fourteen or sixteen. Fewer than seven chord lengths are already excluded by the global eight-site/six-distance theorem. We grade every seven-chord case with two fresh distances allowed.
+
+## Consecutive axes
+
+Write the eight pins as ±1, ±q, ±q² and ±q³ on the unit circle. The order of q modulo sign is at least seven, since smaller order puts all the pins in a regular polygon of at most twelve vertices. The only other possible site on the diameter circle in a one-rare nineteen-set need not be included in the off-circle count.
+
+The calibrated off-axis three-pin test in ../verify_eight_seven_chords.js is run with two fresh values. An off-axis observer sees eight distinct spokes, so at most two are fresh. At least three of the first five pins therefore have old, distinct spokes. The three assigned old squared lengths determine the observer by linear differences. For each of the 2,100 such anchors the checker imposes its norm identity and the requisite remaining old spoke identities, and excludes the circle itself, the bisectors, and low quotient order. No generic or exceptional solution remains.
+
+Away from the circle and its center, a site on a pin bisector has at least four distinct projected levels. Each level is realized at most twice, since a line meets the pin circle at most twice. Among any four distinct levels at least two are old. Two chosen old values recover the signed radial coordinate N/D. The single remaining norm identity and required old matches are univariate polynomial equalities over Q(i). Across twelve axis/phase classes the search checks 3,024 anchor pairs and finds 460 exceptional seed records without a generic family. Splitting their square-free factors and identifying coincident radial coordinates gives 161 disjoint polynomial classes. There are 136 classes with two candidate coordinates, 17 with four, four with six, two with eight and two with ten.
+
+For each class, adjoin the center and test subsets of the possible axial sites against the common limit of nine lengths, including all distances between chosen outsiders. The six, 138 and seventeen output classes have respectively upper bounds ten, eleven and thirteen on the size of the eight pins together with off-circle sites. Thus at most five off-circle points occur. This uses exact polynomial arithmetic with further splitting wherever an equality on a proper polynomial divisor requires it. The early count bound on classes with at most five axial candidates is also valid if some candidates are unrealizable.
+
+## Regular host exceptions
+
+The finite checker uses the degree-six or degree-eight cyclotomic field of the primitive fourteenth or sixteenth root of unity. There are four dihedral choices of four axes in the fourteen-gon and two in the sixteen-gon with seven chords. A noncentral observer can have at most two pin spokes of either fresh length, since each such circle meets the original circle at at most two points. Thus at least four spokes are old. Any three distinct pin locations give independent linear difference equations, and their three old lengths determine the observer exactly. All 56×7³ ordered assignments per host are included, plus the center separately.
+
+Splitting primes 113 and 97 give inexpensive necessary tests before computing the exact coordinates. Every frame denominator is nonzero in the reduction and is then inverted exactly in the cyclotomic field by its Galois norm. The final original spoke test, coordinate deduplication and all pair labels are computed in characteristic zero. In the fourteen-gon the six other regular vertices and center are the only exterior candidates; in the sixteen-gon these are the other eight regular vertices and center. Thus only the center can be off the circle in these cases.
+
+Replay primary-four-midpoints-progression.cjs and primary-four-midpoints-regular.cjs in this directory with Node, comparing their outputs with the corresponding JSON receipts. The exact enumeration is an ordinary proof; the global Lean theorem remains open.
