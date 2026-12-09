@@ -1,0 +1,142 @@
+name: Check both files on the refreshed two-parent candidate for existing PR 220573
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths:
+      - .github/workflows/w47-220573-current-two-parent.yml
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      REPAIRED: c2c39a1985391f8a7cec0d171f45335efc4c9e0a
+      OLD_PR: 459227542fcd2cd9451f40746641c289a05c4417
+      BASE: 42528211a260008d77f34ba3f93b0ca4f8bc0bbb
+      BSD: proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean
+      FIB: reductions/oeis-a154258.R1.H2.R1.H2.R1.lean
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Read the pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 77edbb9e3e97e66085eb45885d506a43fa4f69c1
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Read the actual repaired submission and canonical imports
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: c2c39a1985391f8a7cec0d171f45335efc4c9e0a
+          path: canonical
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean
+            /reductions/WeierstrassCurve.Affine.Rat.weakBSD*.lean
+            /reductions/oeis-a154258*.lean
+            /statements/WeierstrassCurve.Affine.Rat.weakBSD.lean
+            /statements/oeis-a154258.lean
+      - name: Obtain the original locked Formal Conjectures tree
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify both parents, exact tree delta, blobs and canonical length verdict
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result/bsd result/fibonacci
+          test "$(git -C canonical rev-parse HEAD)" = "$REPAIRED"
+          test "$(git -C canonical rev-parse HEAD^1)" = "$OLD_PR"
+          test "$(git -C canonical rev-parse HEAD^2)" = "$BASE"
+          test "$(git -C canonical rev-parse 'HEAD^{tree}')" = 2eb3346867c448b3ceb796c6c708e1a189d7ee22
+          test "$(git -C canonical rev-parse 'HEAD^2^{tree}')" = 58275bab9622621fc316f1c0d850580d78ead018
+          printf 'M\t%s\nA\t%s\n' "$BSD" "$FIB" > result/expected-diff.tsv
+          git -C canonical diff --name-status --no-renames "$BASE" HEAD > result/actual-diff.tsv
+          diff -u result/expected-diff.tsv result/actual-diff.tsv
+          for file in "$BSD" "$FIB"; do
+            test "$(git -C canonical rev-parse "HEAD:$file")" = "$(git -C canonical rev-parse "HEAD^1:$file")"
+          done
+          test "$(git -C canonical rev-parse HEAD:"$BSD")" = 986a25b34bac686eb721ba8d58cfa74c86b5d770
+          test "$(git -C canonical rev-parse HEAD:"$FIB")" = 477cf6600da046c1543d55c1a7f18badc7afef40
+          test "$(git -C canonical rev-parse HEAD^2:"$BSD")" = 063e48924a3f241d5891c1a92fdded2b2efef077
+          git -C canonical show "HEAD^2:$BSD" > result/incumbent.lean
+          python3 -I canonical/tools/prooflen.py result/incumbent.lean "canonical/$BSD" | tee result/proof-length.txt
+          grep -qx 'shorter 12613 31581' result/proof-length.txt
+          git -C canonical log -1 --format='%H %P %T' > result/head.txt
+          (cd canonical && sha256sum "$BSD" "$FIB") > result/sources.sha256
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(jq -r '.packages[] | select(.name=="mathlib") | .rev' formal/lake-manifest.json)" = "$MATHLIB"
+      - name: Restore Lean 4.33.1 and the pinned Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=harness/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then break; fi
+            test "$attempt" -lt 3
+            sleep 10
+          done
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Execute both upstream checks with no network access
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/batch-220573-rootfs"
+          mkdir -p "$base"/{usr,etc,tmp,repo,out}
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+          tar -C "$base" -cf - . | docker import - batch-220573-rootfs:local >/dev/null
+          failed=0
+          for key in fibonacci bsd; do
+            if test "$key" = fibonacci; then
+              file="$FIB"
+              target=OMA.R_oeis_a154258_R1_H2_R1.H2
+            else
+              file="$BSD"
+              target=OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H2_R2_H2_R2.H2
+            fi
+            out="$PWD/result/$key"
+            printf '%s\n' "bash /repo/tools/check.sh $file /out/verdict.json" > "$out/command.txt"
+            rc=0
+            timeout -k 20 3000 docker run --rm --network none --read-only --cap-drop ALL \
+              --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+              --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+              -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+              -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+              -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+              -e OMA_CHECK_GIT_SOURCE=1 -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+              -w /repo batch-220573-rootfs:local bash /repo/tools/check.sh "$file" /out/verdict.json \
+              > "$out/checker.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" > "$out/exit.txt"
+            cat "$out/checker.log"
+            if ! test "$rc" -eq 0 || ! jq -e --arg f "$file" --arg t "$target" '.file == $f and .target == $t and .verdict == "accepted" and .ok and .errors == []' "$out/verdict.json"; then failed=1; fi
+          done
+          exit "$failed"
+      - name: Preserve the complete comparison, compiler logs and verdicts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W47-220573-current-two-parent-${{ github.run_id }}
+          path: |
+            result/
+            !result/bsd/objects/
+            !result/fibonacci/objects/
+          retention-days: 30
