@@ -1,0 +1,54 @@
+{
+  "session": "sess-20261209-0315-6070",
+  "source": "ResidualDyadicSearch6070.lean",
+  "source_sha256": "b574b7232e89149bf08c8a110af82d003a85270b036df60e5b4f884cb51fb98b",
+  "object_sha256": "2e919390efbd2822390841713b3a247cc61e46c45e17049c3e67228555436187",
+  "dependencies": {
+    "ResidualFactorSearch6070": "52519a8c3c3617a8694399aada5842775e36a069b8e3010b3cca4131e7753af1",
+    "ResidualSharpBound": "0d5c69e346083caaa48ec37960982e50682272f3bd2de510e426432ed28b6c97"
+  },
+  "checks": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "ResidualDyadicSearch6070.olean",
+        "ResidualDyadicSearch6070.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "ResidualDyadicSearch6070"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditResidualDyadicSearch6070.lean"
+      ],
+      "exit": 0,
+      "stdout": "'ResidualEffectiveBound.exponent_le_residualMax' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ResidualEffectiveBound.residual_dyadic_balance_iff' depends on axioms: [propext, Quot.sound]\n'ResidualEffectiveBound.mem_dyadicFactorSearch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

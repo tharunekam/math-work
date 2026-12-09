@@ -1,0 +1,66 @@
+{
+  "session": "sess-20261209-0315-6070",
+  "branch_snapshot": "cd6ac4a5d1db62a9a76073a517b122aa11681979",
+  "origin_run": 48200998725,
+  "origin_job": 147952993065,
+  "origin_evidence_commit": "05b42921c8565c073cd111bafcc150858ee3a353",
+  "original_artifact_sha256": "d10f2c8b7e16be1b70bdc87f2c17d27ecb131e0c085ce841bbaa57a87047ad1a",
+  "known_strict_diagnostics": {
+    "CofactorReciprocityQR.lean": [
+      "CofactorReciprocityQR.lean:32:73: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+      "",
+      "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+    ],
+    "CoprimeCofactorObstructions.lean": [
+      "CoprimeCofactorObstructions.lean:3:0: error: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.",
+      "",
+      "Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`",
+      "CoprimeCofactorObstructions.lean:127:73: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+      "",
+      "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+      "CoprimeCofactorObstructions.lean:239:4: error: Try this: intro n hn unique equal"
+    ]
+  },
+  "source_sha256": {
+    "verification/erdos1052/coprime-cofactors/session-6070/CofactorReciprocityQR.lean": "4ccb1193110dd39db4e5e4e5678d2c70659a777e21e804b325202d74b32d2f13",
+    "lemmas/CoprimeCofactorObstructions.lean": "eaf08357468f8dba90150e1961e46b5555eeb84884705a46753e6111baab44ec",
+    "lemmas/BinaryCofactorObstructions.lean": "70c54c26182d3cb5eebb3eef1c9f21db36f8145d0aec5f6698b9264a3f062836"
+  },
+  "standalone_qr_strict": {
+    "command": [
+      "lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-DElab.async=false",
+      "-o",
+      "CofactorReciprocityQR.olean",
+      "CofactorReciprocityQR.lean"
+    ],
+    "exit": 0,
+    "seconds": 37.04,
+    "source_sha256": "4ccb1193110dd39db4e5e4e5678d2c70659a777e21e804b325202d74b32d2f13",
+    "stdout_and_stderr": "",
+    "peak_kib": 1335992
+  },
+  "pinned_runtime": {
+    "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "known_changes": {
+    "standalone_qr": "Split the single-goal rewrite and terminal decide into consecutive tactics, preserving all assumptions, goals and the proof term semantics.",
+    "coprime": "The branch already includes its module docstring, the same sequential tactics, and the single combined intro suggested by the linter.",
+    "binary": "The original failed job stopped while compiling Coprime. No Binary diagnostic was emitted. The branch already has a module docstring and a single combined intro at the analogous proof site."
+  },
+  "standalone_qr_kernel": {
+    "command": [
+      "leanchecker",
+      "--verbose",
+      "CofactorReciprocityQR"
+    ],
+    "exit": 0,
+    "seconds": 491.07,
+    "source_sha256": "4ccb1193110dd39db4e5e4e5678d2c70659a777e21e804b325202d74b32d2f13",
+    "stdout_and_stderr": "replaying CofactorReciprocityQR\n",
+    "peak_kib": 1335992
+  }
+}
