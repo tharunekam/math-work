@@ -112,7 +112,11 @@ theorem label_jump {V : ℕ → ℕ} (g : Geometry V) {k : ℕ} (hk : 256≤k)
   have gain := mul_le_mul_of_nonneg_left step (show 0≤rate by linarith [rate_bounds.1])
   have reserve := mul_nonneg (show 0≤rate-2/5 by linarith [rate_bounds.1])
     (Nat.cast_nonneg k : (0:ℝ)≤_)
-  nlinarith only [kr,d,gain,reserve]
+  have distributed : rate*(V k:ℝ)+rate*(k:ℝ) ≤ rate*(V (k+1):ℝ) := by
+    simpa only [mul_add] using gain
+  have paid : (101:ℝ) ≤ rate*(k:ℝ) := by nlinarith only [reserve,kr]
+  norm_num only [Nat.cast_ofNat]
+  linarith only [distributed,paid,d]
 
 theorem deletion_jump {V : ℕ → ℕ} (g : Geometry V) {k : ℕ} (hk : 256≤k)
     (rise : V k+k ≤ V (k+1)) : deletions V k+96 ≤ deletions V (k+1) := by
@@ -126,7 +130,11 @@ theorem deletion_jump {V : ℕ → ℕ} (g : Geometry V) {k : ℕ} (hk : 256≤k
   have gain := mul_le_mul_of_nonneg_left step (show 0≤rate by linarith [rate_bounds.1])
   have reserve := mul_nonneg (show 0≤rate-2/5 by linarith [rate_bounds.1])
     (Nat.cast_nonneg k : (0:ℝ)≤_)
-  nlinarith only [kr,d,w,gain,reserve]
+  have distributed : rate*(V k:ℝ)+rate*(k:ℝ) ≤ rate*(V (k+1):ℝ) := by
+    simpa only [mul_add] using gain
+  have paid : (101:ℝ) ≤ rate*(k:ℝ) := by nlinarith only [reserve,kr]
+  norm_num only [Nat.cast_ofNat]
+  linarith only [distributed,paid,d,w]
 
 theorem twice_labels_le {V : ℕ → ℕ} (g : Geometry V) {k : ℕ} (hk : 256≤k) :
     2*labels V k ≤ V k := by
