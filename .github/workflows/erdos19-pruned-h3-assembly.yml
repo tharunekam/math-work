@@ -71,6 +71,16 @@ jobs:
           sparse-checkout: research/math-fleet/workers/w9061618/research
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          path: physical
+          ref: 62d4e79c59f3d46705509a0016377f49007277dd
+          persist-credentials: false
+          sparse-checkout: |
+            research/lefttosolve/Erdos19.erdos_19/physical-census-reduction
+            research/lefttosolve/Erdos19.erdos_19/physical-palette-classification
+            research/lefttosolve/Erdos19.erdos_19/palette-transport
+            research/lefttosolve/Erdos19.erdos_19/support-twelve-census-induction/sources
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
           path: formal
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
@@ -154,7 +164,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Resolve the actual kernel dependency graph and elaborate the registered H3 proof
         run: |
-          python -X utf8 -I harness/research/lefttosolve/Erdos19.erdos_19/pruned-h3-assembly/join-objects.py worker/research/math-fleet/workers/w9061618/research downloads formal "$env:GRAPH_LEAN_BIN" joined-receipts --commit 55fa83965d1940ed862cb61ef2c745dc6467462c
+          python -X utf8 -I harness/research/lefttosolve/Erdos19.erdos_19/pruned-h3-assembly/join-objects.py worker/research/math-fleet/workers/w9061618/research downloads formal "$env:GRAPH_LEAN_BIN" joined-receipts --physical physical --commit 55fa83965d1940ed862cb61ef2c745dc6467462c
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

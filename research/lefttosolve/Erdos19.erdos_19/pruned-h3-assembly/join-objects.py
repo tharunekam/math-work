@@ -14,6 +14,7 @@ ap.add_argument("worker",type=Path)
 ap.add_argument("downloads",type=Path)
 ap.add_argument("formal",type=Path)
 ap.add_argument("kernel_bin",type=Path)
+ap.add_argument("--physical",type=Path,required=True,help="pinned public physical-bridge checkout")
 ap.add_argument("receipts",type=Path)
 ap.add_argument("--commit",required=True)
 args=ap.parse_args()
@@ -58,12 +59,23 @@ for tarball in list(downloads.rglob("*-native.tar.zst")):
 versions={}
 for path in downloads.rglob("E19*.lean"):
     versions.setdefault(path.stem,[]).append(path)
+physical=args.physical.resolve()/"research/lefttosolve/Erdos19.erdos_19"
+locations={"E19PhysicalPalette":"physical-palette-classification","E19PaletteTransport":"palette-transport",
+           "E19PalettePigeonhole":"support-twelve-census-induction/sources"}
+for name in ["E19PhysicalCensus","E19ArbitraryHole","E19RegisteredPalette","E19RegisteredFresh",
+             "E19NineParent","E19DisjointTriples","E19PhysicalMatchingExtension","E19FreshMatching",
+             "E19ExactPaletteTable"]:
+    locations[name]="physical-census-reduction"
+assert rev(args.physical.resolve())=="62d4e79c59f3d46705509a0016377f49007277dd"
 directories=[worker/"survivor-indexed",worker/"survivor-pruning",worker/"indexed-adapters",worker]
 resolved={}
 def choose(module):
     if module in resolved:
         return resolved[module]
     local=next((d/(module+".lean") for d in directories if (d/(module+".lean")).is_file()),None)
+    if module in locations:
+        local=physical/locations[module]/(module+".lean")
+        if not local.is_file():raise FileNotFoundError(local)
     records=versions.get(module,[])
     if local is None and not records:
         raise FileNotFoundError("no original source for "+module)
