@@ -26,9 +26,9 @@ theorem mapped_fixed_infinity_equation
     rw [← mapped_values]
     exact ((W j).isUnit.map f).ne_zero
   have scale : D = ∏ j : Fin 5, (f (A : R) + f lambda * f (E j)) := by
-    change f (fixedInfinityScale W : R) = _
-    simp only [fixedInfinityScale, Units.val_prod, map_prod]
-    exact Finset.prod_congr rfl (fun j _ => mapped_values j)
+    calc
+      D = ∏ j : Fin 5, f (W j : R) := by simp [D, fixedInfinityScale]
+      _ = _ := Finset.prod_congr rfl (fun j _ => mapped_values j)
   have roots (j : Fin 5) :
       f (fixedInfinityRoots A E W j) =
         D * f (A : R) * f (E j) / (f (A : R) + f lambda * f (E j)) := by
