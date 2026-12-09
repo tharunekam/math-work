@@ -24,17 +24,13 @@ theorem six_in_prime_plus_two_class (M : ℕ) (positive : 0 < M)
     rw [show q*K+i = i+e*(q*(L+3)) by dsimp [K]; ring]
     exact (ZMod.natCast_eq_natCast_iff _ _ _).mpr (per _ _)
   have hz3 : (Nat.fib (3*j+6) : ZMod T) = 0 := by
-    rw [show 3*j+6 = 3*K+0 by omega, ret]
-    simp
+    rw [show 3*j+6 = 3*K+0 by omega, ret] <;> simp
   have ho3 : (Nat.fib (3*j+7) : ZMod T) = 1 := by
-    rw [show 3*j+7 = 3*K+1 by omega, ret]
-    simp
+    rw [show 3*j+7 = 3*K+1 by omega, ret] <;> simp
   have hz6 : (Nat.fib (6*j+12) : ZMod T) = 0 := by
-    rw [show 6*j+12 = 6*K+0 by omega, ret]
-    simp
+    rw [show 6*j+12 = 6*K+0 by omega, ret] <;> simp
   have ho6 : (Nat.fib (6*j+13) : ZMod T) = 1 := by
-    rw [show 6*j+13 = 6*K+1 by omega, ret]
-    simp
+    rw [show 6*j+13 = 6*K+1 by omega, ret] <;> simp
   have recurrence (n : ℕ) : (Nat.fib (n+2) : ZMod T) =
       (Nat.fib n : ZMod T) + Nat.fib (n+1) := by rw [Nat.fib_add_two, Nat.cast_add]
   have u := recurrence (3*j+4)
@@ -72,5 +68,21 @@ theorem six_in_prime_plus_two_class (M : ℕ) (positive : 0 < M)
     have last : (p+2)%2 = 1 := by have h := Nat.odd_iff.mp odd; omega
     exact (congruent.of_dvd twoT).trans last
 
+/-- In each residue class of the form a+2 with a coprime to the modulus,
+arbitrarily large common primes admit these six-term progressions. -/
+theorem arbitrarily_large_common_prime_in_class (M a : ℕ) (positive : 0 < M)
+    (coprime : a.Coprime M) (P L : ℕ) :
+    ∃ p x d : ℕ, P < p ∧ p.Prime ∧ Odd p ∧ p ≡ a [MOD M] ∧
+      L < x ∧ L < d ∧ M ∣ d ∧ ∀ i : Fin 6,
+        (x + i.val*d) ≡ a+2 [MOD M] ∧ Odd (x + i.val*d) ∧ Witness (x + i.val*d) p := by
+  obtain ⟨p, hp, prime, ha⟩ := Nat.forall_exists_prime_gt_and_modEq (P+2) positive.ne' coprime
+  have odd : Odd p := prime.odd_of_ne_two (by omega)
+  obtain ⟨x, d, hx, hd, div, terms⟩ := six_in_prime_plus_two_class M positive p prime odd L
+  refine ⟨p,x,d,by omega,prime,odd,ha,hx,hd,div,?_⟩
+  intro i
+  obtain ⟨hc,ho,hw⟩ := terms i
+  exact ⟨hc.trans (ha.add_right 2),ho,hw⟩
+
 #print axioms six_in_prime_plus_two_class
+#print axioms arbitrarily_large_common_prime_in_class
 end A154258.MaximumCommonPrime

@@ -28,11 +28,16 @@ targets=["SixInfiniteFamilies"]
 if "--unbounded-odd" in sys.argv[1:]:
     sources["UnboundedOddSix"] = local/"maximum-common-prime/large/UnboundedOddSix.lean"
     targets = ["UnboundedOddSix"]
+if "--modular-odd" in sys.argv[1:]:
+    sources["UnboundedOddSix"] = local/"maximum-common-prime/large/UnboundedOddSix.lean"
+    sources["ModularOddSix"] = local/"maximum-common-prime/large/ModularOddSix.lean"
+    sources["Positive"] = proof/"research/math-fleet/workers/w47/runs/a154258/positive/Positive.lean"
+    targets = ["UnboundedOddSix","ModularOddSix"]
 deps = {}
 def visit(name):
     if name in deps:
         return
-    imports = re.findall(r"^import\s+(\w+)\s*$",sources[name].read_text(),re.M)
+    imports = re.findall(r"^(?:public )?import\s+(\w+)\s*$",sources[name].read_text(),re.M)
     deps[name]={p for p in imports if p in sources}
     for p in deps[name]: visit(p)
 for target in targets: visit(target)
@@ -64,14 +69,14 @@ def compile_one(name):
 waiting=set(deps)
 tasks={}
 done={}
-with ThreadPoolExecutor(max_workers=4) as pool:
+with ThreadPoolExecutor(max_workers=2) as pool:
     while waiting or tasks:
         for name in sorted(waiting):
             if not deps[name]<=done.keys(): continue
             if any(not done[d] for d in deps[name]):
                 done[name]=False
                 waiting.remove(name)
-            elif len(tasks)<4:
+            elif len(tasks)<2:
                 tasks[pool.submit(compile_one,name)]=name
                 waiting.remove(name)
         if tasks:
