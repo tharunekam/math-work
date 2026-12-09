@@ -9,6 +9,7 @@ import shutil
 import subprocess
 
 HERE = Path(__file__).resolve().parent
+SOURCES = HERE.parents[4] / "lemmas"
 PIN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -40,7 +41,7 @@ def named_audits(module, source, output):
 
 
 def read_record(module):
-    source = (HERE.parent / (module + ".lean")).read_bytes()
+    source = (SOURCES / (module + ".lean")).read_bytes()
     record = json.loads((HERE / (module + ".json")).read_text())
     if (record["module"], record["complete"], record["lean_commit"], record["mathlib_commit"],
         record["source_sha256"]) != (module, True, PIN, MATHLIB, digest(source)):
@@ -83,7 +84,7 @@ def main():
     if any(output.iterdir()):
         raise ValueError("Use an empty output directory")
     for module, source, record, count in records:
-        shutil.copyfile(HERE.parent / (module + ".lean"), output / (module + ".lean"))
+        shutil.copyfile(SOURCES / (module + ".lean"), output / (module + ".lean"))
         for step in ("compiler", "kernel"):
             result = subprocess.run(record[step]["command"], cwd=output, env=env,
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT)

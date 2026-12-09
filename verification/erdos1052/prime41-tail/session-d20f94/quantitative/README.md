@@ -12,8 +12,10 @@ Consequently the two indices cannot coexist when all ordinary primes are at most
 
 For the single-index results, extract the multiplicative order of 2 modulo each nonanchor prime factor. The order is 4d. The uniqueness of the ordinary supplier of 3 strengthens the prime progression to 1 modulo 12d. The two finite scans cover the first 100,000 positive multiples in each of these progressions for each d. For the mixed index, a separate exact binary modular-exponentiation check excludes the first 12,000 positive steps in the 84,779,556 progression. Coprimality and the two mixed primitive components give the two distinct large primes in the same set.
 
-The proof is built on the original archived repeated-41 modules and the verified interval and factor results in the parent directory. The sources and replay driver in the parent directory can be run with the pinned Lean 4.33.1 and Mathlib environment. The compiler and independent kernel receipt for the final module records the five named declarations, commands, source and object SHA-256, stdout, and exits. [Final module and axiom receipt](trillion-primes-native.json)
+The proof is built on the original archived repeated-41 modules and the verified interval and factor results on this shared branch. The sources under `lemmas/` and the replay driver in this directory can be run with the pinned Lean 4.33.1 and Mathlib environment. The compiler and independent kernel receipt for the final module records the five named declarations, commands, source and object SHA-256, stdout, and exits. [Final module and axiom receipt](trillion-primes-native.json)
 
 ## Integrated replay
 
 The integrated build reconstructed 56 authenticated historical objects, ran 33 strict native module compiles and 33 separate kernel replays, and audited 61 named declarations. 10 used no axioms. All stages exited zero. The validator accepts Lean's multiline axiom output by splitting on commas and stripping whitespace. [Complete commands, sources, objects, logs and axioms](integrated-native.json)
+
+For a fresh build, run `lake env python3 replay.py SWARM_CHECKOUT SWARM_CHECKOUT/lemmas NEW_BUILD MATHLIB_CHECKOUT` with absolute paths from the pinned Mathlib project and supply the path of this script in place of `replay.py`.
