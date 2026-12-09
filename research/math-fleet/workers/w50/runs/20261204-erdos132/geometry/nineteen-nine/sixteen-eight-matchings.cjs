@@ -4,7 +4,7 @@ const {prepare}=require('./fifteen-eight-side-grade.cjs');
 const {nineQuartetTable}=require('./small-secondary-endpoints.cjs');
 const {angleTest}=require('../../certificates/seventeen-diameter-graphs/convex-angle-order.js');
 const G=require('../../certificates/seventeen-diameter-graphs/verify_twelve_strong.js');
-function setup(){
+function setup(makeGrade=prepare){
  const n=10,all=graphOrbits(n,8,n),quartets=nineQuartetTable(G.gram);
  function graph(i){
   const edges=all[i];if(!edges||!coverAtMost(edges,5)||coverAtMost(edges,4))throw Error('cover five required');
@@ -15,7 +15,7 @@ function setup(){
   for(;;){const next=core.filter(a=>core.filter(b=>diam.has(id[a][b])).length>=2);if(next.length===core.length)break;core=next;}
   const hasNineCycle=core.length===9&&core.every(a=>core.filter(b=>diam.has(id[a][b])).length===2);
   for(let a=0;a<n;a++)for(const sign of [1,-1]){const side=[];for(let k=1;k<n;k++){const e=id[a][(a+sign*k+n)%n];if(diam.has(e))break;side.push(e);}if(side.length)sides.push(side);}
-  const grade=prepare(n,edges,quartets),angle=angleTest(n,7,true),grams=G.testPrincipal(()=>false),cache=new Map();
+  const grade=makeGrade(n,edges,quartets),angle=angleTest(n,7,true),grams=G.testPrincipal(()=>false),cache=new Map();
   const encode=d=>d.map(v=>v.toString(16).padStart(2,'0')).join('');
   const decode=s=>{if(s.length!==90)throw Error('bad seed');return s.match(/../g).map(v=>parseInt(v,16));};
   function advance(previous,budget){
