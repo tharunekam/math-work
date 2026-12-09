@@ -18,6 +18,7 @@ def coordinateDiscriminant (P : K[X]) (A B r : K) : doubleCover P :=
   ⟨discriminantConstant (C A) (C B) (C r) X,
     discriminantOrdinate (C A) (C r) X⟩
 
+omit [CharZero K] in
 theorem coordinate_discriminant_norm (P : K[X]) (A B r : K)
     (model : P = freyValue (C A) (C B) X) (square_root : r ^ 2 = 5) :
     QuadraticAlgebra.norm (coordinateDiscriminant P A B r) =
@@ -46,9 +47,9 @@ theorem coordinate_discriminant_eq (P : K[X]) (A B r : K)
         change (QuadraticAlgebra.omega : doubleCover P) ^ 2 = _
         rw [pow_two, QuadraticAlgebra.omega_mul_omega_eq_mk]
         rfl
+      _ = j (freyValue (C A) (C B) X) := congrArg j model
       _ = _ := by
-        rw [model]
-        simp [j, freyValue, scalar, xcoord]
+        simp [j, freyValue, scalar, xcoord, _root_.map_ofNat]
   have root : scalar P r ^ 2 = 5 := by
     rw [← map_pow, square_root, map_ofNat]
   rw [correspondence_discriminant_components
@@ -56,11 +57,11 @@ theorem coordinate_discriminant_eq (P : K[X]) (A B r : K)
   have constant :
       discriminantConstant (scalar P A) (scalar P B) (scalar P r) (xcoord P) =
         j (discriminantConstant (C A) (C B) (C r) X) := by
-    simp [j, discriminantConstant, scalar, xcoord]
+    simp [j, discriminantConstant, scalar, xcoord, _root_.map_ofNat]
   have ordinate :
       discriminantOrdinate (scalar P A) (scalar P r) (xcoord P) =
         j (discriminantOrdinate (C A) (C r) X) := by
-    simp [j, discriminantOrdinate, scalar, xcoord]
+    simp [j, discriminantOrdinate, scalar, xcoord, _root_.map_ofNat]
   rw [constant, ordinate]
   apply QuadraticAlgebra.ext <;>
     simp [j, coordinateDiscriminant, ycoord, QuadraticAlgebra.re_mul,
@@ -85,7 +86,7 @@ theorem function_field_discriminant_nonsquare
         correspondenceDiscriminant (j (scalar P A)) (j (scalar P r))
           (j (xcoord P)) (j (ycoord P)) := by
     rw [← coordinate_discriminant_eq P A B r model square_root]
-    simp [correspondenceDiscriminant]
+    simp [correspondenceDiscriminant, _root_.map_ofNat]
   intro square
   obtain ⟨q, norm_square⟩ := quadratic_fraction_square_norm P 0
     (coordinateDiscriminant P A B r) x (square.trans image.symm)
@@ -102,7 +103,7 @@ theorem quadratic_irreducible_of_discriminant_nonsquare
     (nonsquare : ∀ x : F, x ^ 2 ≠ b ^ 2 - 4 * a * c) :
     Irreducible (C a * X ^ 2 + C b * X + C c) := by
   have degree : (C a * X ^ 2 + C b * X + C c).natDegree = 2 := by
-    compute_degree <;> assumption
+    compute_degree <;> simp_all
   apply Polynomial.irreducible_of_degree_le_three_of_not_isRoot
     (by simpa only [degree, Finset.mem_Icc] using
       (show 1 ≤ (2 : ℕ) ∧ 2 ≤ 3 by decide))

@@ -42,8 +42,9 @@ theorem generic_correspondence_root_transcendental
   rw [constants] at constant
   apply generic_correspondence_no_constant_root P A r c square_root
   apply injective
-  simpa only [correspondence, map_add, map_sub, map_mul, map_pow,
-    map_ofNat, map_zero, constant] using relation
+  simpa only [correspondence, _root_.map_add, _root_.map_sub, _root_.map_neg,
+    _root_.map_mul, _root_.map_pow, _root_.map_ofNat, _root_.map_one,
+    _root_.map_zero, constant] using relation
 
 end GenericProjection
 
