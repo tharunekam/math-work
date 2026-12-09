@@ -1,0 +1,481 @@
+{
+  "claim": "d766e123e841b4337bb8f1f2454b3141646726dc",
+  "scope": "Exact original supplier predicate for the 53791/no-41983 arm. The finite cells below each have separate kernel proof objects. Original six-module proof terms enter through the attached declaration selector.",
+  "input_declarations_sha256": "7d81ed9387981ebb8e49bebb17f21f418736a0d23ac288b35aa57a673066b1df",
+  "selector": "module\nprelude\n\npublic import Lean.Environment\npublic import Lean.Util.FoldConsts\n\n@[expose] public section\n\nopen Lean\n\nabbrev Decls := Std.HashMap Name ConstantInfo\n\nunsafe def readDecls (path : System.FilePath) : IO Decls := do\n  let mut fs := #[path]\n  let server := OLeanLevel.server.adjustFileName path\n  let priv := OLeanLevel.private.adjustFileName path\n  if \u2190 server.pathExists then\n    fs := fs.push server\n    if \u2190 priv.pathExists then fs := fs.push priv\n  let parts \u2190 readModuleDataParts fs\n  let some (data, _) := parts.back? | throw (IO.userError \"empty object\")\n  let mut entries : Decls := {}\n  for ci in data.constants do entries := entries.insert ci.name ci\n  return entries\n\npartial def closure (entries : Decls) (todo : List Name) (seen : Std.HashSet Name) (acc : Decls) : Decls :=\n  match todo with\n  | [] => acc\n  | n :: rest =>\n    if seen.contains n then closure entries rest seen acc\n    else match entries[n]? with\n      | none => closure entries rest (seen.insert n) acc\n      | some ci => closure entries (ci.getUsedConstantsAsSet.toList ++ rest) (seen.insert n) (acc.insert n ci)\n\nunsafe def writeDecls (file : String) (name : Name) (imports : Array Import) (consts : Array ConstantInfo) : IO Unit := do\n  let data : ModuleData := {\n    isModule := true\n    imports := imports\n    constants := consts\n    constNames := consts.map ConstantInfo.name\n    extraConstNames := #[]\n    entries := #[]\n  }\n  let path := System.FilePath.mk file\n  saveModuleDataParts name #[(path, data), (OLeanLevel.server.adjustFileName path, data), (OLeanLevel.private.adjustFileName path, data)]\n  saveModuleDataParts (name ++ `ir) #[(path.withExtension \"ir.sig\", default), (path.withExtension \"ir\", default)]\n\nunsafe def main : IO Unit := do\n  let mut all : Decls := {}\n  for name in [\"Support53791Supplier\",\"Support53791Tables\",\"Support53791RuleData\",\"Support53791RuleInstance\",\"Support53791RuleWords\",\"Support53791RulePacked\"] do\n    let tab \u2190 readDecls (\"/workspace/scratch/6f9bb6004939/fresh/\" ++ name ++ \".olean\")\n    for (n,ci) in tab.toList do all := all.insert n ci\n  let ns := `Erdos1052.Support53791.Instance.FastSupplier\n  let seeds := [\"cell\",\"Good\",\"single\",\"glue\",\"validRules\"].map (Name.str ns)\n  for n in seeds do unless all.contains n do throw (IO.userError s!\"absent {n}\")\n  let wanted := closure all seeds {} {}\n  for (_,ci) in wanted.toList do\n    if ci.isUnsafe || ci.isPartial || ci.getUsedConstantsAsSet.contains `sorryAx then throw (IO.userError s!\"inadmissible {ci.name}\")\n    if let .axiomInfo _ := ci then throw (IO.userError s!\"local axiom {ci.name}\")\n  writeDecls \"slice/ErdSupplierObjects.olean\" `ErdSupplierObjects\n    #[{module := `Init.Data.Array.Basic}, {module := `Init.Data.Nat.Bitwise.Basic}, {module := `Init.Data.Nat.Div.Basic}, {module := `Init.Data.List.Range}, {module := `Init.Data.Option.Basic}, {module := `Init.NotationExtra}]\n    (wanted.toList.map Prod.snd).toArray\n  IO.println s!\"{wanted.size} original, unchanged declarations\"\n",
+  "proved_rows": [
+    {
+      "certificate": "module\nprelude\npublic import ErdSupplierObjects\npublic section\nnamespace Erdos1052.Support53791.Instance.FastSupplier\nset_option exponentiation.threshold 65536\nset_option maxHeartbeats 0\nset_option maxRecDepth 30000\n\ntheorem checkedCell288 : cell 288 = true := rfl\n\n#print axioms checkedCell288\nend Erdos1052.Support53791.Instance.FastSupplier\n",
+      "receipt": {
+        "module": "SupplierCell288",
+        "lean_version": "4.33.1",
+        "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "source_sha256": "b1be2d88f0459385d7b4138855f0e98fcbd6d77ff02852ac5dc7e66d0b00be03",
+        "import_objects": {
+          "ErdSupplierObjects": "7d81ed9387981ebb8e49bebb17f21f418736a0d23ac288b35aa57a673066b1df"
+        },
+        "stages": [
+          {
+            "command": [
+              "lean",
+              "-j1",
+              "-DElab.async=false",
+              "-DwarningAsError=true",
+              "--setup",
+              "/workspace/scratch/b183712b4030/supplier9570/slice/setup-5xsvit86/SupplierCell288.json",
+              "-o",
+              "SupplierCell288.olean",
+              "SupplierCell288.lean"
+            ],
+            "exit": 0,
+            "seconds": 1.02,
+            "end_utc": "2026-12-09T00:17:16.213308+00:00",
+            "output": "'Erdos1052.Support53791.Instance.FastSupplier.checkedCell288' depends on axioms: [propext]\n"
+          },
+          {
+            "command": [
+              "leanchecker",
+              "-v",
+              "SupplierCell288"
+            ],
+            "exit": 0,
+            "seconds": 1.334,
+            "end_utc": "2026-12-09T00:17:17.548186+00:00",
+            "output": "replaying SupplierCell288\n"
+          }
+        ],
+        "object_sha256": "1331cb95c7ed0eb68ef317d9f3d602fd9105c23f55df33440a6abac19763d136"
+      }
+    },
+    {
+      "certificate": "module\nprelude\npublic import ErdSupplierObjects\npublic section\nnamespace Erdos1052.Support53791.Instance.FastSupplier\nset_option exponentiation.threshold 65536\nset_option maxHeartbeats 0\nset_option maxRecDepth 30000\n\ntheorem checkedCell289 : cell 289 = true := rfl\n\n#print axioms checkedCell289\nend Erdos1052.Support53791.Instance.FastSupplier\n",
+      "receipt": {
+        "module": "SupplierCell289",
+        "lean_version": "4.33.1",
+        "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "source_sha256": "ce6dc25e627f1f3542c835d7323b953372253112017028c3bb09b794df45dfb5",
+        "import_objects": {
+          "ErdSupplierObjects": "7d81ed9387981ebb8e49bebb17f21f418736a0d23ac288b35aa57a673066b1df"
+        },
+        "stages": [
+          {
+            "command": [
+              "lean",
+              "-j1",
+              "-DElab.async=false",
+              "-DwarningAsError=true",
+              "--setup",
+              "/workspace/scratch/b183712b4030/supplier9570/slice/setup-983_89jf/SupplierCell289.json",
+              "-o",
+              "SupplierCell289.olean",
+              "SupplierCell289.lean"
+            ],
+            "exit": 0,
+            "seconds": 1.048,
+            "end_utc": "2026-12-09T00:17:16.247683+00:00",
+            "output": "'Erdos1052.Support53791.Instance.FastSupplier.checkedCell289' depends on axioms: [propext]\n"
+          },
+          {
+            "command": [
+              "leanchecker",
+              "-v",
+              "SupplierCell289"
+            ],
+            "exit": 0,
+            "seconds": 1.3,
+            "end_utc": "2026-12-09T00:17:17.548445+00:00",
+            "output": "replaying SupplierCell289\n"
+          }
+        ],
+        "object_sha256": "a83e4ba8c1a928c97cff6b771c5e0bbd8791d5bcffe34f8c6323729ad256dcf3"
+      }
+    },
+    {
+      "certificate": "module\nprelude\npublic import ErdSupplierObjects\npublic section\nnamespace Erdos1052.Support53791.Instance.FastSupplier\nset_option exponentiation.threshold 65536\nset_option maxHeartbeats 0\nset_option maxRecDepth 30000\n\ntheorem checkedCell290 : cell 290 = true := rfl\n\n#print axioms checkedCell290\nend Erdos1052.Support53791.Instance.FastSupplier\n",
+      "receipt": {
+        "module": "SupplierCell290",
+        "lean_version": "4.33.1",
+        "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "source_sha256": "1e165e31719d6a80a7dcbdfb03c3b3d697af0b26c8d224a559bd68294dd48215",
+        "import_objects": {
+          "ErdSupplierObjects": "7d81ed9387981ebb8e49bebb17f21f418736a0d23ac288b35aa57a673066b1df"
+        },
+        "stages": [
+          {
+            "command": [
+              "lean",
+              "-j1",
+              "-DElab.async=false",
+              "-DwarningAsError=true",
+              "--setup",
+              "/workspace/scratch/b183712b4030/supplier9570/slice/setup-j3zybux5/SupplierCell290.json",
+              "-o",
+              "SupplierCell290.olean",
+              "SupplierCell290.lean"
+            ],
+            "exit": 0,
+            "seconds": 1.004,
+            "end_utc": "2026-12-09T00:17:16.201513+00:00",
+            "output": "'Erdos1052.Support53791.Instance.FastSupplier.checkedCell290' depends on axioms: [propext]\n"
+          },
+          {
+            "command": [
+              "leanchecker",
+              "-v",
+              "SupplierCell290"
+            ],
+            "exit": 0,
+            "seconds": 1.339,
+            "end_utc": "2026-12-09T00:17:17.548526+00:00",
+            "output": "replaying SupplierCell290\n"
+          }
+        ],
+        "object_sha256": "17f4840bb62d419ba3e505c77c06c5908fd0d6de17f26e3282ac8543321d5ab9"
+      }
+    },
+    {
+      "certificate": "module\nprelude\npublic import ErdSupplierObjects\npublic section\nnamespace Erdos1052.Support53791.Instance.FastSupplier\nset_option exponentiation.threshold 65536\nset_option maxHeartbeats 0\nset_option maxRecDepth 30000\n\ntheorem checkedCell291 : cell 291 = true := rfl\n\n#print axioms checkedCell291\nend Erdos1052.Support53791.Instance.FastSupplier\n",
+      "receipt": {
+        "module": "SupplierCell291",
+        "lean_version": "4.33.1",
+        "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "source_sha256": "7a839237716e07fcc9faf35cf80c7272282138608afd355da80f9a06c608bafc",
+        "import_objects": {
+          "ErdSupplierObjects": "7d81ed9387981ebb8e49bebb17f21f418736a0d23ac288b35aa57a673066b1df"
+        },
+        "stages": [
+          {
+            "command": [
+              "lean",
+              "-j1",
+              "-DElab.async=false",
+              "-DwarningAsError=true",
+              "--setup",
+              "/workspace/scratch/b183712b4030/supplier9570/slice/setup-k8tnrp0k/SupplierCell291.json",
+              "-o",
+              "SupplierCell291.olean",
+              "SupplierCell291.lean"
+            ],
+            "exit": 0,
+            "seconds": 1.297,
+            "end_utc": "2026-12-09T00:17:18.859735+00:00",
+            "output": "'Erdos1052.Support53791.Instance.FastSupplier.checkedCell291' depends on axioms: [propext]\n"
+          },
+          {
+            "command": [
+              "leanchecker",
+              "-v",
+              "SupplierCell291"
+            ],
+            "exit": 0,
+            "seconds": 0.556,
+            "end_utc": "2026-12-09T00:17:19.417872+00:00",
+            "output": "replaying SupplierCell291\n"
+          }
+        ],
+        "object_sha256": "edc450dc569d3c642da2689e472858e8aa95e939523402aa59d00241ddf5642d"
+      }
+    },
+    {
+      "certificate": "module\nprelude\npublic import ErdSupplierObjects\npublic section\nnamespace Erdos1052.Support53791.Instance.FastSupplier\nset_option exponentiation.threshold 65536\nset_option maxHeartbeats 0\nset_option maxRecDepth 30000\n\ntheorem checkedCell292 : cell 292 = true := rfl\n\n#print axioms checkedCell292\nend Erdos1052.Support53791.Instance.FastSupplier\n",
+      "receipt": {
+        "module": "SupplierCell292",
+        "lean_version": "4.33.1",
+        "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "source_sha256": "bb03905c5470b2e68a6840d950cafaa9dfc7c2619f9ec31afd134095ffbaad72",
+        "import_objects": {
+          "ErdSupplierObjects": "7d81ed9387981ebb8e49bebb17f21f418736a0d23ac288b35aa57a673066b1df"
+        },
+        "stages": [
+          {
+            "command": [
+              "lean",
+              "-j1",
+              "-DElab.async=false",
+              "-DwarningAsError=true",
+              "--setup",
+              "/workspace/scratch/b183712b4030/supplier9570/slice/setup-kxlzsoa2/SupplierCell292.json",
+              "-o",
+              "SupplierCell292.olean",
+              "SupplierCell292.lean"
+            ],
+            "exit": 0,
+            "seconds": 1.437,
+            "end_utc": "2026-12-09T00:17:18.999530+00:00",
+            "output": "'Erdos1052.Support53791.Instance.FastSupplier.checkedCell292' depends on axioms: [propext]\n"
+          },
+          {
+            "command": [
+              "leanchecker",
+              "-v",
+              "SupplierCell292"
+            ],
+            "exit": 0,
+            "seconds": 0.418,
+            "end_utc": "2026-12-09T00:17:19.418010+00:00",
+            "output": "replaying SupplierCell292\n"
+          }
+        ],
+        "object_sha256": "963b7eb03f6bf6a9f51fa8833929fe6a4365fda772c771d3577b4c8fe4d614ec"
+      }
+    },
+    {
+      "certificate": "module\nprelude\npublic import ErdSupplierObjects\npublic section\nnamespace Erdos1052.Support53791.Instance.FastSupplier\nset_option exponentiation.threshold 65536\nset_option maxHeartbeats 0\nset_option maxRecDepth 30000\n\ntheorem checkedCell293 : cell 293 = true := rfl\n\n#print axioms checkedCell293\nend Erdos1052.Support53791.Instance.FastSupplier\n",
+      "receipt": {
+        "module": "SupplierCell293",
+        "lean_version": "4.33.1",
+        "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "source_sha256": "6e36c802f74aa9ad8b257d09d7b2fec5495ab3bb470b13668deab9148e0586bf",
+        "import_objects": {
+          "ErdSupplierObjects": "7d81ed9387981ebb8e49bebb17f21f418736a0d23ac288b35aa57a673066b1df"
+        },
+        "stages": [
+          {
+            "command": [
+              "lean",
+              "-j1",
+              "-DElab.async=false",
+              "-DwarningAsError=true",
+              "--setup",
+              "/workspace/scratch/b183712b4030/supplier9570/slice/setup-zwz2_nd5/SupplierCell293.json",
+              "-o",
+              "SupplierCell293.olean",
+              "SupplierCell293.lean"
+            ],
+            "exit": 0,
+            "seconds": 1.668,
+            "end_utc": "2026-12-09T00:17:19.230502+00:00",
+            "output": "'Erdos1052.Support53791.Instance.FastSupplier.checkedCell293' depends on axioms: [propext]\n"
+          },
+          {
+            "command": [
+              "leanchecker",
+              "-v",
+              "SupplierCell293"
+            ],
+            "exit": 0,
+            "seconds": 1.814,
+            "end_utc": "2026-12-09T00:17:21.044695+00:00",
+            "output": "replaying SupplierCell293\n"
+          }
+        ],
+        "object_sha256": "b7884f800a5131bf51e05d8b6e4faee43acaab5397f74b5e0718e0c58523c014"
+      }
+    },
+    {
+      "certificate": "module\nprelude\npublic import ErdSupplierObjects\npublic section\nnamespace Erdos1052.Support53791.Instance.FastSupplier\nset_option exponentiation.threshold 65536\nset_option maxHeartbeats 0\nset_option maxRecDepth 30000\n\ntheorem checkedCell294 : cell 294 = true := rfl\n\n#print axioms checkedCell294\nend Erdos1052.Support53791.Instance.FastSupplier\n",
+      "receipt": {
+        "module": "SupplierCell294",
+        "lean_version": "4.33.1",
+        "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "source_sha256": "891b385762286742d9fee54253caed8502847a8e22376cb5a68adf2e5e0d4a05",
+        "import_objects": {
+          "ErdSupplierObjects": "7d81ed9387981ebb8e49bebb17f21f418736a0d23ac288b35aa57a673066b1df"
+        },
+        "stages": [
+          {
+            "command": [
+              "lean",
+              "-j1",
+              "-DElab.async=false",
+              "-DwarningAsError=true",
+              "--setup",
+              "/workspace/scratch/b183712b4030/supplier9570/slice/setup-ie_890u3/SupplierCell294.json",
+              "-o",
+              "SupplierCell294.olean",
+              "SupplierCell294.lean"
+            ],
+            "exit": 0,
+            "seconds": 2.054,
+            "end_utc": "2026-12-09T00:17:21.480859+00:00",
+            "output": "'Erdos1052.Support53791.Instance.FastSupplier.checkedCell294' depends on axioms: [propext]\n"
+          },
+          {
+            "command": [
+              "leanchecker",
+              "-v",
+              "SupplierCell294"
+            ],
+            "exit": 0,
+            "seconds": 2.218,
+            "end_utc": "2026-12-09T00:17:23.699586+00:00",
+            "output": "replaying SupplierCell294\n"
+          }
+        ],
+        "object_sha256": "227babe7b88ea0c495cffae201c872f7a41b974cf72a38b5bb4132fcb6111c6b"
+      }
+    },
+    {
+      "certificate": "module\nprelude\npublic import ErdSupplierObjects\npublic section\nnamespace Erdos1052.Support53791.Instance.FastSupplier\nset_option exponentiation.threshold 65536\nset_option maxHeartbeats 0\nset_option maxRecDepth 30000\n\ntheorem checkedCell295 : cell 295 = true := rfl\n\n#print axioms checkedCell295\nend Erdos1052.Support53791.Instance.FastSupplier\n",
+      "receipt": {
+        "module": "SupplierCell295",
+        "lean_version": "4.33.1",
+        "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "source_sha256": "35b9613b7df789563d6dcae707800d15d50c95c13de9baf2e7ccfb58f7eaeea5",
+        "import_objects": {
+          "ErdSupplierObjects": "7d81ed9387981ebb8e49bebb17f21f418736a0d23ac288b35aa57a673066b1df"
+        },
+        "stages": [
+          {
+            "command": [
+              "lean",
+              "-j1",
+              "-DElab.async=false",
+              "-DwarningAsError=true",
+              "--setup",
+              "/workspace/scratch/b183712b4030/supplier9570/slice/setup-tjrh6i_s/SupplierCell295.json",
+              "-o",
+              "SupplierCell295.olean",
+              "SupplierCell295.lean"
+            ],
+            "exit": 0,
+            "seconds": 2.027,
+            "end_utc": "2026-12-09T00:17:21.467423+00:00",
+            "output": "'Erdos1052.Support53791.Instance.FastSupplier.checkedCell295' depends on axioms: [propext]\n"
+          },
+          {
+            "command": [
+              "leanchecker",
+              "-v",
+              "SupplierCell295"
+            ],
+            "exit": 0,
+            "seconds": 2.239,
+            "end_utc": "2026-12-09T00:17:23.706290+00:00",
+            "output": "replaying SupplierCell295\n"
+          }
+        ],
+        "object_sha256": "7d66e64f5e1f53559f0a747742e03772e848d517a8a8b2535499dfb6d757618a"
+      }
+    },
+    {
+      "certificate": "module\nprelude\npublic import ErdSupplierObjects\npublic section\nnamespace Erdos1052.Support53791.Instance.FastSupplier\nset_option exponentiation.threshold 65536\nset_option maxHeartbeats 0\nset_option maxRecDepth 30000\n\ntheorem checkedCell296 : cell 296 = true := rfl\n\n#print axioms checkedCell296\nend Erdos1052.Support53791.Instance.FastSupplier\n",
+      "receipt": {
+        "module": "SupplierCell296",
+        "lean_version": "4.33.1",
+        "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "source_sha256": "ddacf32a14e4e959e64f7692c06467395f6ebf90b39fbc06eba6d022c54edf84",
+        "import_objects": {
+          "ErdSupplierObjects": "7d81ed9387981ebb8e49bebb17f21f418736a0d23ac288b35aa57a673066b1df"
+        },
+        "stages": [
+          {
+            "command": [
+              "lean",
+              "-j1",
+              "-DElab.async=false",
+              "-DwarningAsError=true",
+              "--setup",
+              "/workspace/scratch/b183712b4030/supplier9570/slice/setup-ex6e5mfe/SupplierCell296.json",
+              "-o",
+              "SupplierCell296.olean",
+              "SupplierCell296.lean"
+            ],
+            "exit": 0,
+            "seconds": 1.249,
+            "end_utc": "2026-12-09T00:17:22.315262+00:00",
+            "output": "'Erdos1052.Support53791.Instance.FastSupplier.checkedCell296' depends on axioms: [propext]\n"
+          },
+          {
+            "command": [
+              "leanchecker",
+              "-v",
+              "SupplierCell296"
+            ],
+            "exit": 0,
+            "seconds": 2.326,
+            "end_utc": "2026-12-09T00:17:24.641755+00:00",
+            "output": "replaying SupplierCell296\n"
+          }
+        ],
+        "object_sha256": "dfd9d67e8c525a9dce7bc173813dbeed287f0bc96ad7dfccdda1781dc4017e76"
+      }
+    },
+    {
+      "certificate": "module\nprelude\npublic import ErdSupplierObjects\npublic section\nnamespace Erdos1052.Support53791.Instance.FastSupplier\nset_option exponentiation.threshold 65536\nset_option maxHeartbeats 0\nset_option maxRecDepth 30000\n\ntheorem checkedCell297 : cell 297 = true := rfl\n\n#print axioms checkedCell297\nend Erdos1052.Support53791.Instance.FastSupplier\n",
+      "receipt": {
+        "module": "SupplierCell297",
+        "lean_version": "4.33.1",
+        "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "source_sha256": "43cde19c7901a0a597345ada7953620effaf46274fe615aa9b7ca785162790e3",
+        "import_objects": {
+          "ErdSupplierObjects": "7d81ed9387981ebb8e49bebb17f21f418736a0d23ac288b35aa57a673066b1df"
+        },
+        "stages": [
+          {
+            "command": [
+              "lean",
+              "-j1",
+              "-DElab.async=false",
+              "-DwarningAsError=true",
+              "--setup",
+              "/workspace/scratch/b183712b4030/supplier9570/slice/setup-c1n13e92/SupplierCell297.json",
+              "-o",
+              "SupplierCell297.olean",
+              "SupplierCell297.lean"
+            ],
+            "exit": 0,
+            "seconds": 2.939,
+            "end_utc": "2026-12-09T00:17:26.652857+00:00",
+            "output": "'Erdos1052.Support53791.Instance.FastSupplier.checkedCell297' depends on axioms: [propext]\n"
+          },
+          {
+            "command": [
+              "leanchecker",
+              "-v",
+              "SupplierCell297"
+            ],
+            "exit": 0,
+            "seconds": 6.857,
+            "end_utc": "2026-12-09T00:17:33.510360+00:00",
+            "output": "replaying SupplierCell297\n"
+          }
+        ],
+        "object_sha256": "256c56b7b0c9c0757fc224e8fa8e45b0a758162a338bb8508a1f97de882dd7fb"
+      }
+    },
+    {
+      "certificate": "module\nprelude\npublic import ErdSupplierObjects\npublic section\nnamespace Erdos1052.Support53791.Instance.FastSupplier\nset_option exponentiation.threshold 65536\nset_option maxHeartbeats 0\nset_option maxRecDepth 30000\n\ntheorem checkedCell298 : cell 298 = true := rfl\n\n#print axioms checkedCell298\nend Erdos1052.Support53791.Instance.FastSupplier\n",
+      "receipt": {
+        "module": "SupplierCell298",
+        "lean_version": "4.33.1",
+        "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "source_sha256": "1b747e0fc0964605e13cc97d3b352b5ea2d766f564c010bf7c41d43b030b4251",
+        "import_objects": {
+          "ErdSupplierObjects": "7d81ed9387981ebb8e49bebb17f21f418736a0d23ac288b35aa57a673066b1df"
+        },
+        "stages": [
+          {
+            "command": [
+              "lean",
+              "-j1",
+              "-DElab.async=false",
+              "-DwarningAsError=true",
+              "--setup",
+              "/workspace/scratch/b183712b4030/supplier9570/slice/setup-3674l4be/SupplierCell298.json",
+              "-o",
+              "SupplierCell298.olean",
+              "SupplierCell298.lean"
+            ],
+            "exit": 0,
+            "seconds": 2.685,
+            "end_utc": "2026-12-09T00:17:26.403970+00:00",
+            "output": "'Erdos1052.Support53791.Instance.FastSupplier.checkedCell298' depends on axioms: [propext]\n"
+          },
+          {
+            "command": [
+              "leanchecker",
+              "-v",
+              "SupplierCell298"
+            ],
+            "exit": 0,
+            "seconds": 7.071,
+            "end_utc": "2026-12-09T00:17:33.476564+00:00",
+            "output": "replaying SupplierCell298\n"
+          }
+        ],
+        "object_sha256": "9811d10d1cb8e4f6ff49d69418aa098cde1aa595e64bafef4388eb3988dcca0f"
+      }
+    }
+  ]
+}
