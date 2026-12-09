@@ -12,8 +12,13 @@ import time
 
 ROOT=Path.cwd()
 SOURCE=ROOT/"worker"/"research/math-fleet/workers/w9061635/verification/record-upper-bounds"
-HERE=ROOT/"level25-native"
-TREE=json.loads((SOURCE/"level25/frontier.json").read_bytes())
+DEGREE=int(os.environ.get("WILSON_SUPPORT_SIZE","25"))
+if DEGREE not in {25,26}: raise ValueError("unsupported proof degree")
+TOTAL={25:206145096,26:7574153}[DEGREE]
+PREFIX=f"Wilson{DEGREE}"
+CORE=PREFIX+"NumericCore"
+HERE=ROOT/f"level{DEGREE}-native"
+TREE=json.loads((SOURCE/f"level{DEGREE}"/"frontier.json").read_bytes())
 KERNEL="819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 SOURCE_COMMIT=os.environ["MATH_SOURCE_PIN"]
 ALLOWED={"propext","Classical.choice","Quot.sound"}
@@ -54,13 +59,13 @@ def check(name, extras=(), limit=2500):
     return row
 
 def emit(name,imports,lines):
-    body="prelude\n"+"".join("import "+v+"\n" for v in sorted(set(imports)))+"\nnamespace Wilson25Proofs\nset_option maxRecDepth 65536\nset_option maxHeartbeats 0\n\n"+"\n".join(lines)+"\nend Wilson25Proofs\n"
+    body="prelude\n"+"".join("import "+v+"\n" for v in sorted(set(imports)))+"\nnamespace "+PREFIX+"Proofs\nset_option maxRecDepth 65536\nset_option maxHeartbeats 0\n\n"+"\n".join(lines)+"\nend "+PREFIX+"Proofs\n"
     assert not re.search(r"\b(?:sorry|admit|axiom|unsafe)\b",body)
     (HERE/(name+".lean")).write_text(body,encoding="utf-8",newline="\n")
 def tile_modules(row,executable):
     tile=row["id"]
-    name=f"WL25T{tile:03d}"
-    text=run([str(executable),str(row["i"]),str(row["k"]),row["a"],str(row["weight"]),"3400"])
+    name=f"WL{DEGREE}T{tile:03d}"
+    text=run([*executable,str(row["i"]),str(row["k"]),row["a"],str(row["weight"]),"3400"])
     nodes=[tuple(map(int,line.split())) for line in text.splitlines()]
     assert all(n[0]==i for i,n in enumerate(nodes))
     assert nodes[-1][1:5]==(row["i"],row["k"],int(row["a"]),row["weight"])
@@ -76,26 +81,26 @@ def tile_modules(row,executable):
     if block: grouped.append(block)
     members={}; lmods=[]; jmods=[]
     def term(n): return f"t{tile}c{n}"
-    def sig(n,i,k,a): return f"theorem {term(n)} : Wilson25ModularSearch.holds {i} {k} {a} := "
+    def sig(n,i,k,a): return f"theorem {term(n)} : {PREFIX}ModularSearch.holds {i} {k} {a} := "
     for j,block in enumerate(grouped):
         mod=f"{name}L{j:03d}"
         lines=[]
         for n,i,k,a,w,left,right,p in block:
             lines.append(sig(n,i,k,a)+"by decide +kernel");members[n]=mod
-        emit(mod,["Wilson25NumericCore"],lines)
+        emit(mod,[CORE],lines)
         lmods.append(mod)
     for j in range(0,len(joins),120):
-        mod=f"{name}J{j//120:03d}"; deps={"Wilson25NumericCore"};lines=[]
+        mod=f"{name}J{j//120:03d}"; deps={CORE};lines=[]
         for n,i,k,a,w,left,right,p in joins[j:j+120]:
             assert left<n and right<n and nodes[left][1:4]==(i+1,k-1,a*p) and nodes[right][1:4]==(i+1,k,a)
             assert nodes[left][4]+nodes[right][4]==w
             deps.update([members[left],members[right]])
-            lines.append(sig(n,i,k,a)+f"Wilson25ModularSearch.branches {i} {k-1} {a} {p} rfl {term(left)} {term(right)}")
+            lines.append(sig(n,i,k,a)+f"{PREFIX}ModularSearch.branches {i} {k-1} {a} {p} rfl {term(left)} {term(right)}")
             members[n]=mod
         deps.discard(mod);emit(mod,deps,lines);jmods.append(mod)
     n,i,k,a,w,_,_,_=nodes[-1]
     endpoint=name+"Closed"
-    emit(endpoint,[members[n]],[f"theorem tile{tile} : Wilson25ModularSearch.holds {i} {k} {a} := {term(n)}",
+    emit(endpoint,[members[n]],[f"theorem tile{tile} : {PREFIX}ModularSearch.holds {i} {k} {a} := {term(n)}",
                                f"#print axioms tile{tile}"])
     return {"tile":tile,"weight":w,"leaf_count":len(leaves),"join_count":len(joins),
             "leaves":lmods,"joins":jmods,"endpoint":endpoint}
@@ -107,10 +112,14 @@ def collect(name,path=HERE):
     return row
 def lane(index):
     HERE.mkdir(exist_ok=True)
-    shutil.copyfile(SOURCE/"Wilson25NumericCore.lean",HERE/"Wilson25NumericCore.lean")
-    check("Wilson25NumericCore")
-    executable=ROOT/"split-wilson-tile"
-    subprocess.run(["clang++","-std=c++17","-O3",str(SOURCE/"level25/split_tile.cpp"),"-o",str(executable)],check=True)
+    shutil.copyfile(SOURCE/(CORE+".lean"),HERE/(CORE+".lean"))
+    check(CORE)
+    if DEGREE==25:
+        binary=ROOT/"split-wilson-tile"
+        subprocess.run(["clang++","-std=c++17","-O3",str(SOURCE/"level25/split_tile.cpp"),"-o",str(binary)],check=True)
+        executable=[str(binary)]
+    else:
+        executable=["node",str(SOURCE/"level26/split_tile.cjs")]
     group=TREE["groups"][index]
     assert group["id"]==index
     tiles=[tile_modules(TREE["nodes"][i],executable) for i in group["roots"]]
@@ -120,12 +129,12 @@ def lane(index):
     def join(t):
         for mod in t["joins"]+[t["endpoint"]]: check(mod)
         row=collect(t["endpoint"])
-        t["axioms"]=audit("Wilson25Proofs.tile"+str(t["tile"]),row["stdout"])
+        t["axioms"]=audit(PREFIX+"Proofs.tile"+str(t["tile"]),row["stdout"])
     with ThreadPoolExecutor(max_workers=3) as pool:
         for _ in pool.map(join,tiles): pass
     weight=sum(t["weight"] for t in tiles)
     assert weight==group["weight"]
-    modules=["Wilson25NumericCore"]+[m for t in tiles for m in [*t["leaves"],*t["joins"],t["endpoint"]]]
+    modules=[CORE]+[m for t in tiles for m in [*t["leaves"],*t["joins"],t["endpoint"]]]
     save(HERE/"lane.json",{"lane":index,"weight":weight,"source":SOURCE_COMMIT,"tiles":tiles,
                            "modules":[collect(m) for m in modules]})
     print("KERNEL LANE COMPLETE",index,weight,len(modules),flush=True)
@@ -135,24 +144,24 @@ def combine(archives):
     extras=[];tiles={}
     names=set();weight=0
     for i,group in enumerate(TREE["groups"]):
-        path=archives/f"wilson25-lane-{i}"
+        path=archives/f"wilson{DEGREE}-lane-{i}"
         lane_data=json.loads((path/"lane.json").read_bytes())
         assert lane_data["source"]==SOURCE_COMMIT and lane_data["lane"]==i and lane_data["weight"]==group["weight"]
         assert [t["tile"] for t in lane_data["tiles"]]==group["roots"]
         for r in lane_data["modules"]:
             name=r["name"];assert collect(name,path)==r
-            if name=="Wilson25NumericCore":
-                assert r["source_sha256"]==sha(SOURCE/"Wilson25NumericCore.lean")
+            if name==CORE:
+                assert r["source_sha256"]==sha(SOURCE/(CORE+".lean"))
             else:
                 assert name not in names;names.add(name)
         extras.append(path)
         for t in lane_data["tiles"]:
             assert t["weight"]==TREE["nodes"][t["tile"]]["weight"]
             tiles[t["tile"]]=t["endpoint"];weight+=t["weight"]
-    assert weight==TREE["total"]==206145096 and len(tiles)==91
-    ps=[n for n in range(2,5695) if all(n%d for d in range(2,int(n**.5)+1))]
-    assert len(ps)==750
-    lines=[];imports=set(tiles.values());imports.add("Wilson25NumericCore")
+    assert weight==TREE["total"]==TOTAL and len(tiles)==len([r for r in TREE["nodes"] if "left" not in r])
+    ps=[n for n in range(2,TREE["prime_limit"]+1) if all(n%d for d in range(2,int(n**.5)+1))]
+    assert len(ps)==TREE["primes"]
+    lines=[];imports=set(tiles.values());imports.add(CORE)
     for row in reversed(TREE["nodes"]):
         n,i,k,a=row["id"],row["i"],row["k"],int(row["a"])
         if n in tiles: body="tile"+str(n)
@@ -161,13 +170,13 @@ def combine(archives):
             left,right=TREE["nodes"][x],TREE["nodes"][y]
             assert (left["i"],left["k"],int(left["a"]))==(i+1,k-1,a*ps[i])
             assert (right["i"],right["k"],int(right["a"]))==(i+1,k,a)
-            body=f"Wilson25ModularSearch.branches {i} {k-1} {a} {ps[i]} rfl outer{x} outer{y}"
-        lines.append(f"theorem outer{n} : Wilson25ModularSearch.holds {i} {k} {a} := "+body)
-    lines.extend(["theorem complete : Wilson25Core.reject Wilson25Core.cap Wilson25Core.allowed 25 1 = true :=",
-                 "  Wilson25ModularSearch.sound _ _ _ _ outer0","#print axioms complete"])
-    emit("Wilson25Complete",imports,lines)
-    last=check("Wilson25Complete",extras,5000)
-    axioms=audit("Wilson25Proofs.complete",last["stdout"])
+            body=f"{PREFIX}ModularSearch.branches {i} {k-1} {a} {ps[i]} rfl outer{x} outer{y}"
+        lines.append(f"theorem outer{n} : {PREFIX}ModularSearch.holds {i} {k} {a} := "+body)
+    lines.extend([f"theorem complete : {PREFIX}Core.reject {PREFIX}Core.cap {PREFIX}Core.allowed {DEGREE} 1 = true :=",
+                 f"  {PREFIX}ModularSearch.sound _ _ _ _ outer0","#print axioms complete"])
+    emit(PREFIX+"Complete",imports,lines)
+    last=check(PREFIX+"Complete",extras,5000)
+    axioms=audit(PREFIX+"Proofs.complete",last["stdout"])
     save(HERE/"complete.json",{"source":SOURCE_COMMIT,"lanes":len(extras),"weight":weight,"tiles":len(tiles),
           "distinct_generated_modules":len(names),"numeric_axioms":axioms,"root_receipt":last})
     (HERE/"paths.txt").write_text(os.pathsep.join(map(str,[HERE,*extras])))
