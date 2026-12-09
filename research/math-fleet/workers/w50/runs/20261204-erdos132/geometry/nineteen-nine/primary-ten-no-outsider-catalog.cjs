@@ -16,10 +16,10 @@ function pairs(order){
 }
 // Shapes are the full ten-endpoint diameter graphs of fourteen sites in at most eight distances.
 // Use all cover-five shapes; allowing additional graphs only enlarges the search.
-function catalogue(){
+function catalogue(excluded=[]){
  const sets=new Map();
- for(const E of graphOrbits(10,8,10)){
-  if(coverAtMost(E,4))continue;
+ for(const [i,E] of graphOrbits(10,8,10).entries()){
+  if(excluded.includes(i)||coverAtMost(E,4))continue;
   const edges=new Set(E.map(([a,b])=>(1<<a)|(1<<b)));
   for(let u=0;u<1024;u++){
    if(weight(u)!==5||[...edges].some(e=>(e&u)===e))continue;
