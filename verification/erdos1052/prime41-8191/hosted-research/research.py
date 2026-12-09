@@ -41,6 +41,23 @@ def git(dirpath, *args):
     return subprocess.check_output(["git", "-C", str(dirpath), *args], text=True).strip()
 
 
+def staged_source(name, content):
+    """Apply the single documented lint repair to the immutable H1 archive member."""
+    if name != "PointwiseCanonical":
+        return content
+    demand(sha(content) == "ed7d43e360aedbb966748bec5010b79188c919893f48891f0deb269c1099d1ab",
+           "unexpected original PointwiseCanonical source")
+    source = content.decode("utf-8")
+    imports = list(re.finditer(
+        r"^[ \t]*(?:(?:public|private|meta)[ \t]+)*import[ \t]+[^\r\n]+\r?\n",
+        source, re.M,
+    ))
+    demand(bool(imports), "PointwiseCanonical import header unavailable")
+    offset = imports[-1].end()
+    documentation = "\n/-! # Pointwise forced factor 8191\n\nCanonical application of the supplier-strengthening argument to the original\nunitary-perfect hypotheses, without the two auxiliary exponent bounds.\n-/\n"
+    return (source[:offset] + documentation + source[offset:]).encode("utf-8")
+
+
 def inventory():
     archive = HERE / "research-sources.zip"
     demand(sha(archive.read_bytes()) == PINS["bundle_sha256"], "source archive digest")
@@ -71,6 +88,9 @@ def inventory():
                 )
                 local = [module for module in imports if module.split(".", 1)[0] not in EXTERNAL_ROOTS]
                 demand(record["imports"] == local and set(local) <= seen, name + " dependency order")
+                if name == "PointwiseCanonical":
+                    record["original_sha256"] = record["sha256"]
+                    record["sha256"] = sha(staged_source(name, content))
                 demand(name not in records or records[name] == record, name + " shared definition")
                 records[name] = record
                 seen.add(name)
@@ -128,8 +148,12 @@ def warm():
         for name in records:
             source = FORMAL / (name + ".lean")
             demand(not source.exists(), "research module conflicts with checkout: " + str(source))
-            source.write_bytes(z.read(name+".lean"))
-    write(warm_dir/"bindings.json",{"pins":PINS,"ancestors":checked,"cases":list(manifests),"modules":len(records)})
+            source.write_bytes(staged_source(name, z.read(name+".lean")))
+            demand(sha(source.read_bytes()) == records[name]["sha256"], name + " staged digest")
+            if name == "PointwiseCanonical":
+                (warm_dir / "PointwiseCanonical.repaired.lean").write_bytes(source.read_bytes())
+    write(warm_dir/"bindings.json",{"pins":PINS,"ancestors":checked,"cases":list(manifests),"modules":len(records),
+                                  "documentation_repair":records["PointwiseCanonical"]})
 
 
 def audit_output(data, target):
@@ -187,7 +211,10 @@ def case(tag):
                     if "ten_prime_lower" in line and "axiom" in line:
                         print("VERIFIED_NATURAL_THEOREM", line, flush=True)
         probe = FORMAL / ("ResearchAudit" + tag.upper() + ".lean")
-        probe.write_text("import " + checked[-1] + "\n#print axioms " + target + "\n", encoding="utf-8")
+        probe.write_text("import " + checked[-1] + "\n\n/-! # Named research endpoint axiom audit -/\n\n#print axioms " + target + "\n", encoding="utf-8")
+        (case_dir / probe.name).write_bytes(probe.read_bytes())
+        verdict["endpoint_source_sha256"] = manifest["modules"][-1]["sha256"]
+        verdict["audit_source_sha256"] = sha(probe.read_bytes())
         run(case_dir,"axiom-audit",["lake","env","lean","--json",*FLAGS,probe.name])
         verdict["axioms"] = audit_output((case_dir/"axiom-audit.stdout").read_text(encoding="utf-8"), target)
         verdict["accepted"] = True
