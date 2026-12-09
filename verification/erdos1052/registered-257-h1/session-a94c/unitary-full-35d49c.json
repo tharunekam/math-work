@@ -1,0 +1,106 @@
+{
+  "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H1.R1.H1.R2.H1.R1.H1",
+  "scope": "Assume n is unitary perfect, 257 is the unique repeated odd prime, 5 divides n, the exponent of 257 is 2^19 modulo 2^20, and the level-19 odd cofactor factors as p*q for primes p<q. The two half-successors have distinct prime factors s and t occurring with exponent one in n, each outside {2,3,5,257,p,q}. The registered H1 bound remains open.",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "working_directory": "/workspace/scratch/05b17b982b75/research257",
+  "formal_conjectures_head": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_head": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/05b17b982b75/research257:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "path_prefix": "/workspace/scratch/05b17b982b75/verify-runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin",
+  "source_imports": [
+    "Level19CofactorA94c",
+    "SemiprimeOutsidePrimes"
+  ],
+  "compiler": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3000",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "--root=.",
+      "-o",
+      "Level19UnitarySemiprime.olean",
+      "Level19UnitarySemiprime.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 256.102,
+    "sampled_high_water_kib": 3617656
+  },
+  "axiom_audit": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout": "'Repeated257.Level19UnitarySemiprime.two_new_primes_of_unitary_semiprime' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n<stdin>:2:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n",
+    "stderr": "",
+    "elapsed_seconds": 226.61,
+    "sampled_high_water_kib": 3351820,
+    "stdin": "import Level19UnitarySemiprime\n#print axioms Repeated257.Level19UnitarySemiprime.two_new_primes_of_unitary_semiprime\n"
+  },
+  "standalone_kernel_replay": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "Level19UnitarySemiprime"
+    ],
+    "exit_code": 0,
+    "stdout": "replaying Level19UnitarySemiprime\n",
+    "stderr": "",
+    "elapsed_seconds": 80.863,
+    "sampled_high_water_kib": 5109048
+  },
+  "verified_utc": "2026-12-09T06:23:54+00:00",
+  "files": {
+    "Level19UnitarySemiprime.lean": {
+      "bytes": 7052,
+      "sha256": "35d49c744c8e4537d010336c63f5dabf3559fe1b04d16e7440bab7d2e5747ee7"
+    },
+    "Level19UnitarySemiprime.olean": {
+      "bytes": 458056,
+      "sha256": "d0538818f1265baa7cd198648b7e4c52c45b3857e4f43b912c5093a9b67083fe"
+    },
+    "Level19CofactorA94c.lean": {
+      "bytes": 5033,
+      "sha256": "3891c23aa94093edc365356a6bbad5e295bb1ac352e1b0988551738b1401b5e5"
+    },
+    "Level19CofactorA94c.olean": {
+      "bytes": 240056,
+      "sha256": "99dd3aa28f8ac69b0ad0486a938416368508c5068324d324348a8b3a7b2c7ff5"
+    },
+    "SemiprimeOutsidePrimes.lean": {
+      "bytes": 2727,
+      "sha256": "d95ca2b1a4b03af62325733796af36cdbe38b7c5692f65ff4e9d8c9940744c90"
+    },
+    "SemiprimeOutsidePrimes.olean": {
+      "bytes": 266512,
+      "sha256": "ea0dd7623b9f51dc953e95404aa0789046e5595ff3febea6c0a346e0acaa34c5"
+    }
+  },
+  "launcher": {
+    "cwd": "/workspace/scratch/05b17b982b75",
+    "argv": [
+      "nice",
+      "-n",
+      "8",
+      "python",
+      "-u",
+      "tmp-index257/audit-unitary.py"
+    ]
+  },
+  "canonical_cofactor_verification": {
+    "path": "run257/cofactor-application-check.json",
+    "sha256": "c197da5bcd232c5c6abe5782eb3af22bddc9c29ea82b375022622944814cd211",
+    "compiler_exit_code": 0,
+    "axiom_audit_exit_code": 0,
+    "kernel_replay_exit_code": 0
+  }
+}
