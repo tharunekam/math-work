@@ -39,8 +39,7 @@ theorem finite_generic_affine_torsion_coordinates {K Ω ι : Type*}
     exact F.val.commutes r
   have matching : I.map (doubleCoverMap F.val.toRingHom PF PΩ polynomial) = J := by
     rw [point_product_basechange]
-    simp only [abscissae, ordinates]
-    rfl
+    simpa only [abscissae, ordinates]
   have matching_power :
       (I ^ m).map (doubleCoverMap F.val.toRingHom PF PΩ polynomial) = J ^ m := by
     rw [Ideal.map_pow, matching]
