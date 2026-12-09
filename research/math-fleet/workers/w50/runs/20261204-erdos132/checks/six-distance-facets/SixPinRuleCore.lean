@@ -30,9 +30,9 @@ def Rule.valid (r : Rule) (base : Nat) : Bool :=
    pairs r.order (fun i j=>decide (hue base r.pad (entry r.sites i) (entry r.sites j)%5=
      entry r.colors (digit r.order r.word i j%r.palette)))))))
 
-theorem matched_at (r : Rule) {raw i : Nat} (matches : r.matches raw=true)
+theorem matched_at (r : Rule) {raw i : Nat} (matched : r.matches raw=true)
     (small : i<6) (chosen : r.mask.testBit i=true) : spoke raw i=spoke r.pad i := by
-  have observed:=List.all_eq_true.mp matches i (List.mem_range.mpr small)
+  have observed:=List.all_eq_true.mp matched i (List.mem_range.mpr small)
   simpa only [chosen,Bool.not_true,Bool.false_or,decide_eq_true_eq] using observed
 
 end Erdos132.SixPinRules

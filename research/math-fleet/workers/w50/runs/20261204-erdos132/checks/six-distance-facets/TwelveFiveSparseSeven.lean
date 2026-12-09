@@ -7,15 +7,15 @@ namespace Erdos132.EvenDiameterTwelve
 open Finset
 open Erdos132.ScarceColourCover (Plane spectrum)
 open Erdos132.EndpointDeletions (complexChart complexChart_dist regularImage rotation_orbit_eq_fibre)
-open Erdos132.CircleChordProgressions (sq)
+open Erdos132.CircleChordProgressions renaming sq → chordNormSq
 open Erdos132.DiameterFrame (Endpoint cyclic det)
 open Erdos132.ElevenRegular (HitsSix regular_from_hits)
 open Erdos132.DiameterCycleOrbit (index)
 
-private theorem sqChart (a b : Plane) : sq (complexChart a-complexChart b)=(dist a b)^2 := by
-  have metric (z : ℂ) : sq z=‖z‖^2 := by
+private theorem sqChart (a b : Plane) : chordNormSq (complexChart a-complexChart b)=(dist a b)^2 := by
+  have metric (z : ℂ) : chordNormSq z=‖z‖^2 := by
     rw [Complex.sq_norm,Complex.normSq_apply]
-    simp [sq,pow_two]
+    simp [chordNormSq,pow_two]
   rw [metric,←dist_eq_norm,complexChart_dist]
 
 private theorem monotoneSpectrum {B A : Finset Plane} (sub : B⊆A) : spectrum B⊆spectrum A := by
@@ -130,10 +130,10 @@ theorem sparse_seven (A : Finset Plane) (size : A.card=12) (levels : (spectrum A
   obtain ⟨b,eb⟩:=full hx
   obtain ⟨a,ea⟩:=full hy
   have different : a≠b := by intro e;apply ne;rw [←ea,←eb,e]
-  have diam : sq (p b-p a)=v 4 := by
-    change sq (complexChart (site b)-complexChart (site a))=(L 4)^2
+  have diam : chordNormSq (p b-p a)=v 4 := by
+    change chordNormSq (complexChart (site b)-complexChart (site a))=(L 4)^2
     rw [sqChart,eb,ea,diameter]
-  have metric (i j : Site) : sq (p i-p j)≤v 4 := (sqChart _ _).trans_le (bound (old i) (old j))
+  have metric (i j : Site) : chordNormSq (p i-p j)≤v 4 := (sqChart _ _).trans_le (bound (old i) (old j))
   obtain ⟨perm,ordered⟩ : ∃e : Site ≃ Site,∀i j k,cyclic i j k →
       Endpoint p (v 4) (e i) → Endpoint p (v 4) (e j) → Endpoint p (v 4) (e k) →
       0<det (p (e j)-p (e i)) (p (e k)-p (e i)) := by
@@ -177,7 +177,7 @@ theorem sparse_seven (A : Finset Plane) (size : A.card=12) (levels : (spectrum A
     have apart : i≠t := fun same=>neq ((congrArg map same).trans eq)
     intro far
     apply avoids t apart
-    change sq (complexChart z-complexChart (map t))=D^2
+    change chordNormSq (complexChart z-complexChart (map t))=D^2
     rw [sqChart,eq,far]
   let H:=A.erase z
   have small : H.card=11 := by rw [show H=A.erase z from rfl,card_erase_of_mem zIn,size]

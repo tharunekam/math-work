@@ -2,7 +2,7 @@ import PuncturedTwelveOrbit
 import SixColourWords
 
 namespace Erdos132.PuncturedWord
-open Erdos132.CircleChordProgressions (sq sq_pos)
+open Erdos132.CircleChordProgressions renaming sq → chordNormSq, sq_pos → chordNormSq_pos
 open Erdos132.PuncturedWalk (displacement twelve_punctured_orbit)
 
 def actual : String := "001232451431032421545545343022544303213501410054112125035201230345"
@@ -42,9 +42,9 @@ private theorem distinct {site : Fin 12 → ℂ} (hinj : Function.Injective site
   exact different (by simpa only [reduce,Nat.mod_eq_of_lt hi,Nat.mod_eq_of_lt hj] using f)
 
 private theorem interval {site : Fin 12 → ℂ} (hinj : Function.Injective site)
-    {value : Nat → ℝ} (observed : ∀ a b, a≠b → sq (site a-site b)=value (hue a b))
+    {value : Nat → ℝ} (observed : ∀ a b, a≠b → chordNormSq (site a-site b)=value (hue a b))
     {i k : Nat} (hk : 0<k) (bound : i+k≤11) :
-    sq (point site (i+k)-point site i)=value (lag k) := by
+    chordNormSq (point site (i+k)-point site i)=value (lag k) := by
   have hi : i<12 := by omega
   have hj : i+k<12 := by omega
   have hi' : (reduce i).val=i := Nat.mod_eq_of_lt hi
@@ -72,20 +72,20 @@ private theorem partial (site : Fin 12 → ℂ) (i : Nat) :
 lies on a scaled, translated orbit of a nontrivial thirteenth root of unity.
 The circular order is a relabeling, recorded explicitly in `walk`. -/
 theorem from_word (site : Fin 12 → ℂ) (hinj : Function.Injective site) (value : Nat → ℝ)
-    (observed : ∀ a b, a≠b → sq (site a-site b)=value (hue a b)) :
+    (observed : ∀ a b, a≠b → chordNormSq (site a-site b)=value (hue a b)) :
     ∃ W q : ℂ, W≠0 ∧ q^13=1 ∧ q≠1 ∧ ∀ i, i≤11 →
       point site i=point site 0+W*(q^i-1) := by
-  have first (i : Nat) (hi : i≤10) : sq (step site i)=value (lag 1) :=
+  have first (i : Nat) (hi : i≤10) : chordNormSq (step site i)=value (lag 1) :=
     interval hinj observed (by decide) (by omega)
   have second (i : Nat) (hi : i+1≤10) :
-      sq (step site i+step site (i+1))=value (lag 2) := by
+      chordNormSq (step site i+step site (i+1))=value (lag 2) := by
     have sum : step site i+step site (i+1)=point site (i+2)-point site i := by
       unfold step
       ring
     rw [sum]
     exact interval hinj observed (by decide) (by omega)
   have third (i : Nat) (hi : i+2≤10) :
-      sq (step site i+step site (i+1)+step site (i+2))=value (lag 3) := by
+      chordNormSq (step site i+step site (i+1)+step site (i+2))=value (lag 3) := by
     have sum : step site i+step site (i+1)+step site (i+2)=point site (i+3)-point site i := by
       unfold step
       ring
@@ -93,16 +93,16 @@ theorem from_word (site : Fin 12 → ℂ) (hinj : Function.Injective site) (valu
     exact interval hinj observed (by decide) (by omega)
   have positive : 0<value (lag 1) := by
     rw [← first 0 (by decide)]
-    exact sq_pos (sub_ne_zero.mpr (distinct hinj (by decide) (by decide) (by decide)))
+    exact chordNormSq_pos (sub_ne_zero.mpr (distinct hinj (by decide) (by decide) (by decide)))
   have nonzero (i : Nat) (hpos : 0<i) (bound : i≤11) : displacement (step site) i≠0 := by
     rw [partial]
     exact sub_ne_zero.mpr (distinct hinj (by omega) (by decide) (by omega))
   have fromZero (i : Nat) (hpos : 0<i) (bound : i≤11) :
-      sq (displacement (step site) i)=value (lag i) := by
+      chordNormSq (displacement (step site) i)=value (lag i) := by
     rw [partial]
     simpa only [Nat.zero_add] using interval hinj observed (i:=0) (k:=i) hpos (by omega)
   have wraps (i j : Nat) (hip : 0<i) (hib : i≤11) (hjp : 0<j) (hjb : j≤11)
-      (same : lag i=lag j) : sq (displacement (step site) i)=sq (displacement (step site) j) :=
+      (same : lag i=lag j) : chordNormSq (displacement (step site) i)=chordNormSq (displacement (step site) j) :=
     (fromZero i hip hib).trans ((congrArg value same).trans (fromZero j hjp hjb).symm)
   obtain ⟨W,q,hW,hq,h1,shape⟩ := twelve_punctured_orbit (step site) _ _ _ positive
     first second third (nonzero 2 (by decide) (by decide)) (nonzero 9 (by decide) (by decide))
@@ -117,7 +117,7 @@ theorem from_word (site : Fin 12 → ℂ) (hinj : Function.Injective site) (valu
 
 /-- The orbit coordinates parametrize every original site, in both directions. -/
 theorem site_range (site : Fin 12 → ℂ) (hinj : Function.Injective site) (value : Nat → ℝ)
-    (observed : ∀ a b, a≠b → sq (site a-site b)=value (hue a b)) :
+    (observed : ∀ a b, a≠b → chordNormSq (site a-site b)=value (hue a b)) :
     ∃ C W q : ℂ, W≠0 ∧ q^13=1 ∧ q≠1 ∧
       Set.range site=Set.range (fun i : Fin 12 => C+W*q^i.val) := by
   obtain ⟨W,q,hW,hq,h1,shape⟩ := from_word site hinj value observed

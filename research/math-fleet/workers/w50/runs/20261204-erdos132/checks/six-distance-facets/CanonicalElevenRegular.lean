@@ -7,14 +7,14 @@ namespace Erdos132.ElevenRegular
 open Finset
 open Erdos132.ScarceColourCover (Plane spectrum)
 open Erdos132.EndpointDeletions (complexChart complexChart_dist regularImage rotation_orbit_eq_fibre)
-open Erdos132.CircleChordProgressions (sq)
+open Erdos132.CircleChordProgressions renaming sq → chordNormSq
 open Erdos132.DiameterCycleOrbit (index)
 
 private theorem chart_sq (a b : Plane) :
-    sq (complexChart a-complexChart b)=(dist a b)^2 := by
-  have norm_sq (z : ℂ) : sq z=‖z‖^2 := by
+    chordNormSq (complexChart a-complexChart b)=(dist a b)^2 := by
+  have norm_sq (z : ℂ) : chordNormSq z=‖z‖^2 := by
     rw [Complex.sq_norm,Complex.normSq_apply]
-    simp [sq,pow_two]
+    simp [chordNormSq,pow_two]
   rw [norm_sq,←dist_eq_norm,complexChart_dist]
 
 private theorem spectrum_sub {A B : Finset Plane} (h : B⊆A) : spectrum B⊆spectrum A := by
@@ -56,15 +56,15 @@ theorem regular_of_no_sparse_six (A : Finset Plane) (size : A.card=11)
   have cover {x : Plane} (hx : x∈A) : ∃i,site i=x := by
     let y:↥A:=⟨x,hx⟩
     exact ⟨enum y,congrArg Subtype.val (enum.symm_apply_apply y)⟩
-  have palette (i j : Fin 11) (ne : i≠j) : ∃r,sq (P i-P j)=v r := by
+  have palette (i j : Fin 11) (ne : i≠j) : ∃r,chordNormSq (P i-P j)=v r := by
     have mem : dist (site i) (site j)∈spectrum A :=
       mem_image.mpr ⟨(site i,site j),mem_offDiag.mpr ⟨insideA i,insideA j,site.injective.ne ne⟩,rfl⟩
     obtain ⟨r,e⟩:=listed _ mem
     exact ⟨r,(chart_sq _ _).trans (congrArg (fun x : ℝ=>x^2) e.symm)⟩
-  have bound (i j : Fin 11) : sq (P i-P j)≤v 4 := by
+  have bound (i j : Fin 11) : chordNormSq (P i-P j)≤v 4 := by
     by_cases same : i=j
     · subst j
-      simp [v,sq]
+      simp [v,chordNormSq]
     · obtain ⟨r,h⟩:=palette i j same
       exact h.le.trans (monotone.monotone (show r≤4 by omega))
   have maxMem:=each 4
@@ -76,8 +76,8 @@ theorem regular_of_no_sparse_six (A : Finset Plane) (size : A.card=11)
     intro eq
     apply ne
     rw [←eu,←ew,eq]
-  have diam : sq (P b-P a)=v 4 := by
-    change sq (complexChart (site b)-complexChart (site a))=(L 4)^2
+  have diam : chordNormSq (P b-P a)=v 4 := by
+    change chordNormSq (complexChart (site b)-complexChart (site a))=(L 4)^2
     rw [chart_sq,eu,ew,dist]
   have hits : HitsSix P (v 4) := by
     intro T card

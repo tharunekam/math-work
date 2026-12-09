@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Euclidean.Sphere.Basic
 import Mathlib.Analysis.Complex.Norm
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 namespace Erdos132.RegularDeletion
 
@@ -62,7 +63,8 @@ theorem two_deletions_cannot_both_be_regular {n : ℕ} (hn : n ≠ 0)
   have sameE : (↑(A.erase p) : Set ℂ) = ↑(A.erase q) := first.trans (same.trans second.symm)
   have qmem : q ∈ (↑(A.erase p) : Set ℂ) := mem_erase.mpr ⟨different.symm,hq⟩
   have never : q ∉ A.erase q := notMem_erase _ _
-  exact never (sameE ▸ qmem)
+  rw [sameE] at qmem
+  exact never qmem
 
 end Erdos132.RegularDeletion
 

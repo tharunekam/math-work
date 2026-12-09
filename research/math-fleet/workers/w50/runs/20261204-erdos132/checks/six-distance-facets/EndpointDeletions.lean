@@ -62,14 +62,14 @@ theorem exclude_singleton_by_deletions (A : Finset Plane) (d : ℝ)
       (∀ e ∈ spectrum (A.erase v), pairMultiplicity (A.erase v) e ≤ k) → P (A.erase v))
     (overlap : ∀ p ∈ A, ∀ q ∈ A, p ≠ q → P (A.erase p) → P (A.erase q) → False) : False := by
   classical
-  obtain ⟨p,hp,q,hq,diff,eq,omit⟩ := erase_endpoints A d one
+  obtain ⟨p,hp,q,hq,diff,eq,missingFromDeletion⟩ := erase_endpoints A d one
   have live : d ∈ spectrum A :=
     mem_image.mpr ⟨(p,q),mem_offDiag.mpr ⟨hp,hq,diff⟩,eq⟩
   have limited : ((spectrum A).erase d).card ≤ m := by
     rw [card_erase_of_mem live]
     omega
   have good (v : Plane) (hv : v ∈ A) (v_end : v = p ∨ v = q) : P (A.erase v) := by
-    have sub := omit v v_end
+    have sub := missingFromDeletion v v_end
     refine classify v hv ((card_le_card sub).trans limited) ?_
     intro e he
     obtain ⟨ne,original⟩ := mem_erase.mp (sub he)

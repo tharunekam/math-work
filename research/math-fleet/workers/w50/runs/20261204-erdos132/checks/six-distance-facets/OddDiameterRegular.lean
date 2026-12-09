@@ -3,7 +3,7 @@ import DiameterCycleOrbit
 import Mathlib.Order.Preorder.Finite
 
 namespace Erdos132.DiameterFrame
-open Erdos132.CircleChordProgressions (sq)
+open Erdos132.CircleChordProgressions renaming sq → chordNormSq
 
 private theorem wrap_add_turn (n : Nat) (pn : 0<n) (i : Nat) :
     wrap n pn (i+n)=wrap n pn i := by
@@ -20,16 +20,16 @@ private theorem exhaust {k : Nat} (f : Fin k → Fin k)
 /-- A full odd diameter cycle with only k distances is regular. Unlike the
 eleven-point specialization this works uniformly at every odd order 2k+1. -/
 theorem odd_regular_from_half {k : Nat} (three : 3≤k) (p : Fin (2*k+1) → ℂ)
-    (inj : Function.Injective p) (D : ℝ) (bound : ∀ i j,sq (p i-p j)≤D)
+    (inj : Function.Injective p) (D : ℝ) (bound : ∀ i j,chordNormSq (p i-p j)≤D)
     (orient : ∀ i j l,cyclic i j l → Endpoint p D i → Endpoint p D j → Endpoint p D l →
       0<det (p j-p i) (p l-p i)) (half : HitsAnyHalf p D)
-    (v : Fin k → ℝ) (sorted : StrictMono v) (palette : ∀i j,i≠j → ∃t,sq (p i-p j)=v t) :
+    (v : Fin k → ℝ) (sorted : StrictMono v) (palette : ∀i j,i≠j → ∃t,chordNormSq (p i-p j)=v t) :
     ∃ C W q : ℂ,W≠0 ∧ q^(2*k+1)=1 ∧ q≠1 ∧
       ∀i,i≤2*k+1 → p (wrap _ (by omega) i)=C+W*q^i := by
   let N:=2*k+1
   have pn : 0<N := by dsimp [N];omega
   let P:=fun i : Nat => p (wrap N pn i)
-  have full (x y : Nat) (yform : y=x+k ∨ y=x+k+1) : sq (P x-P y)=D :=
+  have full (x y : Nat) (yform : y=x+k ∨ y=x+k+1) : chordNormSq (P x-P y)=D :=
     (odd_cycle_from_half p inj D bound orient half (show x<y by rcases yform with h|h <;> omega)
       (show y<x+(2*k+1) by rcases yform with h|h <;> omega)).mpr yform
   have allEndpoints (x : Nat) : Endpoint p D (wrap N pn x) :=
@@ -39,12 +39,12 @@ theorem odd_regular_from_half {k : Nat} (three : 3≤k) (p : Fin (2*k+1) → ℂ
     orient _ _ _ (consecutive_cyclic pn xy yz width) (allEndpoints x) (allEndpoints y) (allEndpoints z)
   have period (x : Nat) : P (x+N)=P x := congrArg p (wrap_add_turn N pn x)
   have chain (i s : Nat) (pos : 0<s) (small : s<k) :
-      sq (P (i+s)-P i)<sq (P (i+(s+1))-P i) := by
+      chordNormSq (P (i+s)-P i)<chordNormSq (P (i+(s+1))-P i) := by
     let a:=i+s
     let b:=i+(s+1)
     let o:=i+s+k+1
-    have ao : sq (P a-P o)=D := full a o (Or.inr rfl)
-    have bo : sq (P b-P o)=D := full b o (Or.inl (by dsimp [b,o];omega))
+    have ao : chordNormSq (P a-P o)=D := full a o (Or.inr rfl)
+    have bo : chordNormSq (P b-P o)=D := full b o (Or.inl (by dsimp [b,o];omega))
     have ab := triangle o (a+N) (b+N) (by dsimp [a,o,N];omega)
       (by dsimp [a,b];omega) (by dsimp [b,o];omega)
     have ia := triangle o (i+N) (a+N) (by dsimp [o,N];omega)
@@ -57,8 +57,8 @@ theorem odd_regular_from_half {k : Nat} (three : 3≤k) (p : Fin (2*k+1) → ℂ
     have right : (P b-P o)-(P i-P o)=P b-P i := by ring
     rw [left,right] at h
     exact h
-  have uniform (i : Nat) (t : Fin k) : sq (P (i+(t.val+1))-P i)=v t := by
-    have chosen (j : Fin k) : ∃r,sq (P (i+(j.val+1))-P i)=v r := by
+  have uniform (i : Nat) (t : Fin k) : chordNormSq (P (i+(t.val+1))-P i)=v t := by
+    have chosen (j : Fin k) : ∃r,chordNormSq (P (i+(j.val+1))-P i)=v r := by
       apply palette
       exact (consecutive_different pn (show i<i+(j.val+1) by omega) (by dsimp [N];omega)).symm
     choose f eq using chosen

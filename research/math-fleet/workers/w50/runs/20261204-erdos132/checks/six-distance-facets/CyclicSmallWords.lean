@@ -2,7 +2,8 @@ import OddClosedSites
 import SixColourWords
 
 namespace Erdos132.CyclicSmallWords
-open Erdos132.CircleChordProgressions (sq sq_pos consecutive segment full_period)
+open Erdos132.CircleChordProgressions renaming sq → chordNormSq, sq_pos → chordNormSq_pos
+open Erdos132.CircleChordProgressions (consecutive segment full_period)
 
 def hue {n : Nat} (word : String) (a b : Fin n) : Nat :=
   let i := min a.val b.val
@@ -43,13 +44,13 @@ private theorem no_early_return : ∀ i : Fin 11, 0<i.val → rim11 i.val≠rim1
 /-- Word 14 on twelve sites consists of an eleven-point rotation orbit
 and its actual center, here vertex 9. -/
 theorem centered_eleven (site : Fin 12 → ℂ) (inj : Function.Injective site) (value : Nat → ℝ)
-    (measured : ∀ a b, a≠b → sq (site a-site b)=value (hue word11 a b)) :
+    (measured : ∀ a b, a≠b → chordNormSq (site a-site b)=value (hue word11 a b)) :
     ∃ W q : ℂ, W≠0 ∧ q^11=1 ∧ (∀ i, 0<i → i<11 → q^i≠1) ∧
       ∀ i, i≤11 → site (rim11 i)=site 9+W*q^i := by
   let z (i : Nat) := site (rim11 i)-site 9
   have nonzero (i : Nat) (bound : i≤11) : z i≠0 :=
     sub_ne_zero.mpr (inj.ne (rim11_data ⟨i,by omega⟩).1)
-  have radius (i : Nat) (bound : i≤11) : sq (z i)=value 5 := by
+  have radius (i : Nat) (bound : i≤11) : chordNormSq (z i)=value 5 := by
     obtain ⟨h,e,_⟩ := rim11_data ⟨i,by omega⟩
     exact (measured _ _ h).trans (congrArg value e)
   have triple (i : Nat) (bound : i+2≤11) : z i*z (i+2)=(z (i+1))^2 := by
@@ -89,7 +90,7 @@ private theorem rim13_data : ∀ i : Fin 13,
 
 /-- The uniform thirteen-site word is a full thirteenth-root orbit. -/
 theorem regular_thirteen (site : Fin 13 → ℂ) (inj : Function.Injective site) (value : Nat → ℝ)
-    (measured : ∀ a b, a≠b → sq (site a-site b)=value (hue word13 a b)) :
+    (measured : ∀ a b, a≠b → chordNormSq (site a-site b)=value (hue word13 a b)) :
     ∃ C W q : ℂ, W≠0 ∧ q^13=1 ∧ q≠1 ∧ ∀ i, i≤13 → site (rim13 i)=C+W*q^i := by
   apply Erdos132.OddClosedWalk.from_positions (fun i => site (rim13 i)) (t:=6) (by decide)
     (L:=value 0) (H:=value 1) (J:=value 5) (inj.ne (by decide)) (by rfl)

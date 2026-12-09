@@ -25,8 +25,9 @@ def eligible (b : Bank) (s t h : Nat) : Bool :=
   let vs:=List.range 8
   let all:=observed b s t h vs
   (List.range 5).all (fun c=>decide (all.count c≤13)) &&
-    vs.all (fun omit=>let reduced:=observed b s t h (vs.erase omit)
-                      (List.range 5).all (fun c=>reduced.contains c))
+    vs.all (fun omitted =>
+      let reduced := observed b s t h (vs.erase omitted)
+      (List.range 5).all (fun c => reduced.contains c))
 
 structure Ban where
   h : Nat
@@ -73,7 +74,7 @@ theorem Census.alternatives {c : Census} (valid : c.valid=true) {a b h : Nat}
   obtain ⟨options,bans⟩:=Bool.and_eq_true_iff.mp (List.all_eq_true.mp checked g hg)
   have htest:=List.all_eq_true.mp options h (List.mem_range.mpr small)
   rw [first,last] at htest
-  have out : (colors c.bank a b).contains h || g.bans.any (fun z => decide (z.h=h))=true := by
+  have out : ((colors c.bank a b).contains h || g.bans.any (fun z => decide (z.h=h))) = true := by
     simpa only [allowed,Bool.not_true,Bool.false_or] using htest
   rcases Bool.or_eq_true_iff.mp out with yes|no
   · exact Or.inl (List.contains_iff_mem.mp yes)

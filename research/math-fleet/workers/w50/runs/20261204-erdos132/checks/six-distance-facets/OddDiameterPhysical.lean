@@ -3,7 +3,7 @@ import OddDiameterIntervals
 import Mathlib.Data.Nat.ModEq
 
 namespace Erdos132.DiameterFrame
-open Erdos132.CircleChordProgressions (sq)
+open Erdos132.CircleChordProgressions renaming sq → chordNormSq
 
 def wrap (n : Nat) (pn : 0<n) (a : Nat) : Fin n := ⟨a%n,Nat.mod_lt _ pn⟩
 
@@ -42,10 +42,10 @@ theorem consecutive_cyclic {n : Nat} (pn : 0<n) {a b c : Nat} (ab : a<b) (bc : b
       omega
 
 def arcEdge {k : Nat} (p : Fin (2*k+1) → ℂ) (D : ℝ) (a b : Nat) : Prop :=
-  sq (p (wrap _ (by omega) a)-p (wrap _ (by omega) b))=D
+  chordNormSq (p (wrap _ (by omega) a)-p (wrap _ (by omega) b))=D
 
 theorem physical_separate {k : Nat} (p : Fin (2*k+1) → ℂ) (inj : Function.Injective p) (D : ℝ)
-    (bound : ∀ i j,sq (p i-p j)≤D)
+    (bound : ∀ i j,chordNormSq (p i-p j)≤D)
     (orient : ∀ i j l,cyclic i j l → Endpoint p D i → Endpoint p D j → Endpoint p D l →
       0<det (p j-p i) (p l-p i)) : Erdos132.OddDiameterIntervals.Separate k (arcEdge p D) := by
   intro a b c d ab bc cd width e f
@@ -63,7 +63,7 @@ theorem physical_separate {k : Nat} (p : Fin (2*k+1) → ℂ) (inj : Function.In
 
 def HitsAnyHalf {k : Nat} (p : Fin (2*k+1) → ℂ) (D : ℝ) : Prop :=
   ∀ T : Finset (Fin (2*k+1)), T.card=k+1 →
-    ∃i∈T,∃j∈T,i≠j ∧ sq (p i-p j)=D
+    ∃i∈T,∃j∈T,i≠j ∧ chordNormSq (p i-p j)=D
 
 theorem hits_consecutive {k : Nat} (p : Fin (2*k+1) → ℂ) (D : ℝ) (h : HitsAnyHalf p D) :
     Erdos132.OddDiameterIntervals.Hits k (arcEdge p D) := by
@@ -94,7 +94,7 @@ theorem hits_consecutive {k : Nat} (p : Fin (2*k+1) → ℂ) (D : ℝ) (h : Hits
 /-- For arbitrary odd cardinality, the actual diameter edges are exactly all
 steps k and k+1 if every k+1 sites contain a diameter. -/
 theorem odd_cycle_from_half {k : Nat} (p : Fin (2*k+1) → ℂ)
-    (inj : Function.Injective p) (D : ℝ) (bound : ∀ i j,sq (p i-p j)≤D)
+    (inj : Function.Injective p) (D : ℝ) (bound : ∀ i j,chordNormSq (p i-p j)≤D)
     (orient : ∀ i j l,cyclic i j l → Endpoint p D i → Endpoint p D j → Endpoint p D l →
       0<det (p j-p i) (p l-p i)) (hit : HitsAnyHalf p D)
     {a b : Nat} (ab : a<b) (oneTurn : b<a+(2*k+1)) :

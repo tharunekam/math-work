@@ -2,7 +2,7 @@ import CircleChordProgressions
 
 namespace Erdos132.DiameterFrame
 
-open Erdos132.CircleChordProgressions (sq sq_pos)
+open Erdos132.CircleChordProgressions renaming sq → chordNormSq, sq_pos → chordNormSq_pos
 
 def dot (u v : ℂ) : ℝ := u.re*v.re + u.im*v.im
 def det (u v : ℂ) : ℝ := u.re*v.im - u.im*v.re
@@ -10,44 +10,44 @@ def det (u v : ℂ) : ℝ := u.re*v.im - u.im*v.re
 def coordinates (o v p : ℂ) : ℂ := ⟨dot (p-o) v, det v (p-o)⟩
 
 theorem coordinates_sq (o v p q : ℂ) :
-    sq (coordinates o v p-coordinates o v q)=sq v*sq (p-q) := by
-  simp only [coordinates,dot,det,sq,Complex.sub_re,Complex.sub_im]
+    chordNormSq (coordinates o v p-coordinates o v q)=chordNormSq v*chordNormSq (p-q) := by
+  simp only [coordinates,dot,det,chordNormSq,Complex.sub_re,Complex.sub_im]
   ring
 
 theorem coordinates_det (o v a b c : ℂ) :
     det (coordinates o v b-coordinates o v a) (coordinates o v c-coordinates o v a)=
-      sq v*det (b-a) (c-a) := by
-  simp only [coordinates,dot,det,sq,Complex.sub_re,Complex.sub_im]
+      chordNormSq v*det (b-a) (c-a) := by
+  simp only [coordinates,dot,det,chordNormSq,Complex.sub_re,Complex.sub_im]
   ring
 
 theorem coordinates_origin (o v : ℂ) : coordinates o v o=0 := by
   apply Complex.ext <;> simp [coordinates,dot,det]
 
-theorem coordinates_other (a b : ℂ) : coordinates a (b-a) b=⟨sq (b-a),0⟩ := by
-  apply Complex.ext <;> simp [coordinates,dot,det,sq] <;> ring
+theorem coordinates_other (a b : ℂ) : coordinates a (b-a) b=⟨chordNormSq (b-a),0⟩ := by
+  apply Complex.ext <;> simp [coordinates,dot,det,chordNormSq] <;> ring
 
-theorem horizontal_pos {a b p : ℂ} (other : p≠a) (bound : sq (p-b)≤sq (b-a)) :
+theorem horizontal_pos {a b p : ℂ} (other : p≠a) (bound : chordNormSq (p-b)≤chordNormSq (b-a)) :
     0 < (coordinates a (b-a) p).re := by
-  have h : 2*(coordinates a (b-a) p).re=sq (p-a)+sq (b-a)-sq (p-b) := by
-    simp only [coordinates,dot,sq,Complex.sub_re,Complex.sub_im]
+  have h : 2*(coordinates a (b-a) p).re=chordNormSq (p-a)+chordNormSq (b-a)-chordNormSq (p-b) := by
+    simp only [coordinates,dot,chordNormSq,Complex.sub_re,Complex.sub_im]
     ring
-  linarith only [h,bound,sq_pos (sub_ne_zero.mpr other)]
+  linarith only [h,bound,chordNormSq_pos (sub_ne_zero.mpr other)]
 
-theorem horizontal_lt {a b p : ℂ} (other : p≠b) (bound : sq (p-a)≤sq (b-a)) :
-    (coordinates a (b-a) p).re < sq (b-a) := by
-  have h : 2*(sq (b-a)-(coordinates a (b-a) p).re)=sq (p-b)+sq (b-a)-sq (p-a) := by
-    simp only [coordinates,dot,sq,Complex.sub_re,Complex.sub_im]
+theorem horizontal_lt {a b p : ℂ} (other : p≠b) (bound : chordNormSq (p-a)≤chordNormSq (b-a)) :
+    (coordinates a (b-a) p).re < chordNormSq (b-a) := by
+  have h : 2*(chordNormSq (b-a)-(coordinates a (b-a) p).re)=chordNormSq (p-b)+chordNormSq (b-a)-chordNormSq (p-a) := by
+    simp only [coordinates,dot,chordNormSq,Complex.sub_re,Complex.sub_im]
     ring
-  linarith only [h,bound,sq_pos (sub_ne_zero.mpr other)]
+  linarith only [h,bound,chordNormSq_pos (sub_ne_zero.mpr other)]
 
 /-- A farthest point b from z has a strictly supporting real linear form
 on every different point w of the same closed disk. -/
-theorem strictly_supported {z b w : ℂ} (ne : b≠w) (bound : sq (w-z)≤sq (b-z)) :
+theorem strictly_supported {z b w : ℂ} (ne : b≠w) (bound : chordNormSq (w-z)≤chordNormSq (b-z)) :
     0 < dot (b-z) (b-w) := by
-  have h : 2*dot (b-z) (b-w)=sq (b-z)-sq (w-z)+sq (b-w) := by
-    simp only [dot,sq,Complex.sub_re,Complex.sub_im]
+  have h : 2*dot (b-z) (b-w)=chordNormSq (b-z)-chordNormSq (w-z)+chordNormSq (b-w) := by
+    simp only [dot,chordNormSq,Complex.sub_re,Complex.sub_im]
     ring
-  linarith only [h,bound,sq_pos (sub_ne_zero.mpr ne)]
+  linarith only [h,bound,chordNormSq_pos (sub_ne_zero.mpr ne)]
 
 private theorem no_ray {a b u : ℂ} (ax : 0<a.re) (ordered : a.re≤b.re)
     (support0 : 0<dot u a) (supportB : 0<dot u (a-b)) : det a b≠0 := by
@@ -98,15 +98,15 @@ private theorem shorter_component {a b : ℝ} (ha : 0<a) (hab : a≤b) : (b-a)^2
   nlinarith only [mul_pos ha h]
 
 private theorem higher_site {D : ℝ} {c d : ℂ} (cx : 0<c.re) (cx' : c.re<D)
-    (cy : 0<c.im) (h : c.im≤d.im) (left : sq d≤D^2) (right : sq (d-(⟨D,0⟩:ℂ))≤D^2) :
-    sq (d-c)<D^2 := by
+    (cy : 0<c.im) (h : c.im≤d.im) (left : chordNormSq d≤D^2) (right : chordNormSq (d-(⟨D,0⟩:ℂ))≤D^2) :
+    chordNormSq (d-c)<D^2 := by
   have yy := shorter_component cy h
   rcases le_total c.re d.re with le|ge
   · have xx := shorter_component cx le
-    simp only [sq,Complex.sub_re,Complex.sub_im] at left ⊢
+    simp only [chordNormSq,Complex.sub_re,Complex.sub_im] at left ⊢
     nlinarith only [xx,yy,left]
   · have xx := shorter_component (sub_pos.mpr cx') (show D-c.re≤D-d.re by linarith)
-    simp only [sq,Complex.sub_re,Complex.sub_im] at right ⊢
+    simp only [chordNormSq,Complex.sub_re,Complex.sub_im] at right ⊢
     nlinarith only [xx,yy,right]
 
 /-- Two sites strictly above the diameter axis cannot themselves form a
@@ -114,13 +114,13 @@ diameter. This argument uses only rectangular-coordinate comparisons. -/
 theorem same_half_shorter {D : ℝ} {c d : ℂ}
     (cx : 0<c.re) (cx' : c.re<D) (dx : 0<d.re) (dx' : d.re<D)
     (cy : 0<c.im) (dy : 0<d.im)
-    (c0 : sq c≤D^2) (c1 : sq (c-(⟨D,0⟩:ℂ))≤D^2)
-    (d0 : sq d≤D^2) (d1 : sq (d-(⟨D,0⟩:ℂ))≤D^2) : sq (d-c)<D^2 := by
+    (c0 : chordNormSq c≤D^2) (c1 : chordNormSq (c-(⟨D,0⟩:ℂ))≤D^2)
+    (d0 : chordNormSq d≤D^2) (d1 : chordNormSq (d-(⟨D,0⟩:ℂ))≤D^2) : chordNormSq (d-c)<D^2 := by
   rcases le_total c.im d.im with h|h
   · exact higher_site cx cx' cy h d0 d1
   · have dist := higher_site dx dx' dy h c0 c1
-    have swap : sq (d-c)=sq (c-d) := by
-      simp only [sq,Complex.sub_re,Complex.sub_im]
+    have swap : chordNormSq (d-c)=chordNormSq (c-d) := by
+      simp only [chordNormSq,Complex.sub_re,Complex.sub_im]
       ring
     simpa only [swap] using dist
 

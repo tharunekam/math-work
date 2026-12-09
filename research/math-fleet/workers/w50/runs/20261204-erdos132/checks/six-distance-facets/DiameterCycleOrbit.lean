@@ -2,7 +2,7 @@ import OddClosedSites
 
 namespace Erdos132.DiameterCycleOrbit
 
-open Erdos132.CircleChordProgressions (sq)
+open Erdos132.CircleChordProgressions renaming sq → chordNormSq
 
 def det (a b : ℂ) : ℝ := a.re * b.im - a.im * b.re
 
@@ -10,10 +10,10 @@ private def dot (a b : ℂ) : ℝ := a.re * b.re + a.im * b.im
 
 /-- The oriented sector at the common far endpoint determines which end of the
 opposite side is nearer. Only equality of the two squared radii is needed. -/
-theorem closer {u v w : ℂ} (equal : sq u = sq v) (side : 0 < det u v)
-    (left : 0 < det w u) (right : 0 < det w v) : sq (u-w) < sq (v-w) := by
+theorem closer {u v w : ℂ} (equal : chordNormSq u = chordNormSq v) (side : 0 < det u v)
+    (left : 0 < det w u) (right : 0 < det w v) : chordNormSq (u-w) < chordNormSq (v-w) := by
   have orth : dot (u-v) (u+v)=0 := by
-    simp only [dot,sq,Complex.add_re,Complex.add_im,Complex.sub_re,Complex.sub_im] at equal ⊢
+    simp only [dot,chordNormSq,Complex.add_re,Complex.add_im,Complex.sub_re,Complex.sub_im] at equal ⊢
     nlinarith only [equal]
   have a : det w (u+v)=det w u+det w v := by
     simp only [det,Complex.add_re,Complex.add_im]
@@ -25,18 +25,18 @@ theorem closer {u v w : ℂ} (equal : sq u = sq v) (side : 0 < det u v)
     rw [a,b]
     exact mul_pos (add_pos left right) (mul_pos (by norm_num) side)
   have identity : det w (u+v)*det (u-v) (u+v) =
-      sq (u+v)*dot w (u-v)-dot w (u+v)*dot (u-v) (u+v) := by
-    simp only [det,dot,sq,Complex.add_re,Complex.add_im,Complex.sub_re,Complex.sub_im]
+      chordNormSq (u+v)*dot w (u-v)-dot w (u+v)*dot (u-v) (u+v) := by
+    simp only [det,dot,chordNormSq,Complex.add_re,Complex.add_im,Complex.sub_re,Complex.sub_im]
     ring
   rw [identity,orth,mul_zero,sub_zero] at prod
-  have nn : 0 ≤ sq (u+v) := by
-    unfold sq
+  have nn : 0 ≤ chordNormSq (u+v) := by
+    unfold chordNormSq
     positivity
   have signed : 0 < dot w (u-v) := by
     by_contra! bad
     exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos nn bad)) prod
-  have dif : sq (v-w)-sq (u-w)=sq v-sq u+2*dot w (u-v) := by
-    simp only [sq,dot,Complex.sub_re,Complex.sub_im]
+  have dif : chordNormSq (v-w)-chordNormSq (u-w)=chordNormSq v-chordNormSq u+2*dot w (u-v) := by
+    simp only [chordNormSq,dot,Complex.sub_re,Complex.sub_im]
     ring
   linarith only [equal,dif,signed]
 
@@ -54,9 +54,9 @@ private theorem local_order : ∀ i : Fin 11, ∀ k : Fin 4,
 
 theorem increases (p : Fin 11 → ℂ)
     (orient : ∀ a b c, counterclockwise a b c → 0<det (p b-p a) (p c-p a))
-    (D : ℝ) (diam : ∀ a b, fullDiameter a b → sq (p a-p b)=D)
+    (D : ℝ) (diam : ∀ a b, fullDiameter a b → chordNormSq (p a-p b)=D)
     (i : Fin 11) (k : Fin 4) :
-    sq (p (step i (k.val+1))-p i) < sq (p (step i (k.val+2))-p i) := by
+    chordNormSq (p (step i (k.val+1))-p i) < chordNormSq (p (step i (k.val+2))-p i) := by
   let a:=step i (k.val+1)
   let b:=step i (k.val+2)
   let o:=step i (k.val+7)
@@ -72,10 +72,10 @@ private theorem five_ranks : ∀ a b c d e : Fin 5,
     a<b → b<c → c<d → d<e → a=0 ∧ b=1 ∧ c=2 ∧ d=3 ∧ e=4 := by decide
 
 theorem uniform (p : Fin 11 → ℂ) (value : Fin 5 → ℝ) (ordered : StrictMono value)
-    (palette : ∀ i : Fin 11, ∀ k : Fin 5, ∃ r, sq (p (step i (k.val+1))-p i)=value r)
+    (palette : ∀ i : Fin 11, ∀ k : Fin 5, ∃ r, chordNormSq (p (step i (k.val+1))-p i)=value r)
     (chain : ∀ i : Fin 11, ∀ k : Fin 4,
-      sq (p (step i (k.val+1))-p i)<sq (p (step i (k.val+2))-p i))
-    (i : Fin 11) (k : Fin 5) : sq (p (step i (k.val+1))-p i)=value k := by
+      chordNormSq (p (step i (k.val+1))-p i)<chordNormSq (p (step i (k.val+2))-p i))
+    (i : Fin 11) (k : Fin 5) : chordNormSq (p (step i (k.val+1))-p i)=value k := by
   choose rank seen using palette i
   have l0 : rank 0 < rank 1 := ordered.lt_iff_lt.mp
     (by simpa only [←seen 0,←seen 1] using chain i 0)
@@ -98,11 +98,11 @@ private theorem step_index (i k : Nat) : step (index i) k=index (i+k) := by
 
 theorem regular (p : Fin 11 → ℂ) (inj : Function.Injective p)
     (orient : ∀ a b c, counterclockwise a b c → 0<det (p b-p a) (p c-p a))
-    (D : ℝ) (diam : ∀ a b, fullDiameter a b → sq (p a-p b)=D)
+    (D : ℝ) (diam : ∀ a b, fullDiameter a b → chordNormSq (p a-p b)=D)
     (value : Fin 5 → ℝ) (ordered : StrictMono value)
-    (palette : ∀ i : Fin 11, ∀ k : Fin 5, ∃ r, sq (p (step i (k.val+1))-p i)=value r) :
+    (palette : ∀ i : Fin 11, ∀ k : Fin 5, ∃ r, chordNormSq (p (step i (k.val+1))-p i)=value r) :
     ∃ C W q : ℂ, W≠0 ∧ q^11=1 ∧ q≠1 ∧ ∀ i, i≤11 → p (index i)=C+W*q^i := by
-  have chord (i : Nat) (k : Fin 5) : sq (p (index (i+(k.val+1)))-p (index i))=value k := by
+  have chord (i : Nat) (k : Fin 5) : chordNormSq (p (index (i+(k.val+1)))-p (index i))=value k := by
     rw [←step_index]
     exact uniform p value ordered palette (increases p orient D diam) (index i) k
   apply Erdos132.OddClosedWalk.from_positions (fun i=>p (index i)) (t:=5) (by decide)

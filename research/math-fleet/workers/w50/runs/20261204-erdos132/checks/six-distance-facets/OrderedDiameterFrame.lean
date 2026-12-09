@@ -4,7 +4,7 @@ import Mathlib.Data.Finset.Sort
 
 namespace Erdos132.DiameterFrame
 
-open Erdos132.CircleChordProgressions (sq sq_pos)
+open Erdos132.CircleChordProgressions renaming sq → chordNormSq, sq_pos → chordNormSq_pos
 
 /-- Cyclic order on any finite ordered enumeration, starting at an arbitrary site. -/
 def cyclic {n : Nat} (i j k : Fin n) : Prop :=
@@ -110,35 +110,35 @@ theorem ordered_supported {α : Type*} [Fintype α] (p : α → ℂ) (o : α)
     exact increasing k i j ki ij sk si sj
 
 def Endpoint {α : Type*} (p : α → ℂ) (D : ℝ) (i : α) : Prop :=
-  ∃j, sq (p i-p j)=D
+  ∃j, chordNormSq (p i-p j)=D
 
 /-- Every finite plane set with a selected nonzero diameter has a cyclic ordering
 of all its sites in which triples of diameter endpoints are strictly positive. -/
 theorem ordered_diameter {α : Type*} [Fintype α] (p : α → ℂ) (inj : Function.Injective p)
-    (a b : α) (different : a≠b) (bound : ∀ i j, sq (p i-p j)≤sq (p b-p a)) :
+    (a b : α) (different : a≠b) (bound : ∀ i j, chordNormSq (p i-p j)≤chordNormSq (p b-p a)) :
     ∃e : Fin (Fintype.card α) ≃ α, ∀ i j k, cyclic i j k →
-      Endpoint p (sq (p b-p a)) (e i) → Endpoint p (sq (p b-p a)) (e j) →
-      Endpoint p (sq (p b-p a)) (e k) →
+      Endpoint p (chordNormSq (p b-p a)) (e i) → Endpoint p (chordNormSq (p b-p a)) (e j) →
+      Endpoint p (chordNormSq (p b-p a)) (e k) →
       0<det (p (e j)-p (e i)) (p (e k)-p (e i)) := by
   let base := p b-p a
   let z := fun i => coordinates (p a) base (p i)
-  have positive : 0<sq base := sq_pos (sub_ne_zero.mpr (inj.ne different.symm))
+  have positive : 0<chordNormSq base := chordNormSq_pos (sub_ne_zero.mpr (inj.ne different.symm))
   have zinj : Function.Injective z := by
     intro i j same
     by_contra ne
-    have h := mul_pos positive (sq_pos (sub_ne_zero.mpr (inj.ne ne)))
+    have h := mul_pos positive (chordNormSq_pos (sub_ne_zero.mpr (inj.ne ne)))
     have eq := coordinates_sq (p a) base (p i) (p j)
-    change sq (z i-z j)=_ at eq
+    change chordNormSq (z i-z j)=_ at eq
     rw [same,sub_self] at eq
-    have zero : sq 0=0 := by simp [sq]
+    have zero : chordNormSq 0=0 := by simp [chordNormSq]
     linarith only [eq,zero,h]
-  have supported (i : α) (endp : Endpoint p (sq base) i) : Supported z i := by
+  have supported (i : α) (endp : Endpoint p (chordNormSq base) i) : Supported z i := by
     obtain ⟨j,eq⟩ := endp
     refine ⟨z i-z j,?_⟩
     intro k ne
     apply strictly_supported (zinj.ne ne)
-    change sq (coordinates (p a) base (p k)-coordinates (p a) base (p j))≤
-      sq (coordinates (p a) base (p i)-coordinates (p a) base (p j))
+    change chordNormSq (coordinates (p a) base (p k)-coordinates (p a) base (p j))≤
+      chordNormSq (coordinates (p a) base (p i)-coordinates (p a) base (p j))
     rw [coordinates_sq,coordinates_sq,eq]
     exact mul_le_mul_of_nonneg_left (bound k j) positive.le
   obtain ⟨e,orient⟩ := ordered_supported z a (coordinates_origin (p a) base)

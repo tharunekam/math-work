@@ -7,7 +7,7 @@ set_option maxRecDepth 200000
 
 namespace Erdos132.ElevenRegular
 
-open Erdos132.CircleChordProgressions (sq)
+open Erdos132.CircleChordProgressions renaming sq → chordNormSq
 open Erdos132.DiameterFrame (Endpoint cyclic det no_same_arc sq_swap)
 open Erdos132.ElevenDiameter (edge meet vertices internal expected)
 open Erdos132.DiameterCycleOrbit (index step fullDiameter counterclockwise)
@@ -48,13 +48,13 @@ private theorem inside {m : Nat} {e : Fin 55}
   · simpa [last,Nat.mod_eq_of_lt b] using (Finset.mem_filter.mp hb).2
 
 def HitsSix (p : Fin 11 → ℂ) (D : ℝ) : Prop :=
-  ∀ T : Finset (Fin 11), T.card=6 → ∃a∈T,∃b∈T,a≠b ∧ sq (p a-p b)=D
+  ∀ T : Finset (Fin 11), T.card=6 → ∃a∈T,∃b∈T,a≠b ∧ chordNormSq (p a-p b)=D
 
 private def uses (p : Fin 11 → ℂ) (D : ℝ) (e : Nat) : Prop :=
-  e<55 ∧ sq (p (last e)-p (first e))=D
+  e<55 ∧ chordNormSq (p (last e)-p (first e))=D
 
 private theorem graph_conditions (p : Fin 11 → ℂ) (inj : Function.Injective p) (D : ℝ)
-    (bound : ∀ i j,sq (p i-p j)≤D)
+    (bound : ∀ i j,chordNormSq (p i-p j)≤D)
     (orient : ∀ i j k,cyclic i j k → Endpoint p D i → Endpoint p D j → Endpoint p D k →
       0<det (p j-p i) (p k-p i)) (hits : HitsSix p D) :
     Erdos132.ElevenDiameter.Conditions (uses p D) := by
@@ -81,10 +81,10 @@ private theorem graph_conditions (p : Fin 11 → ℂ) (inj : Function.Injective 
 /-- Every six sites containing a diameter forces all step-five chords to have
 that length. The cyclic orientation is required only at actual diameter sites. -/
 theorem full_cycle (p : Fin 11 → ℂ) (inj : Function.Injective p) (D : ℝ)
-    (bound : ∀ i j,sq (p i-p j)≤D)
+    (bound : ∀ i j,chordNormSq (p i-p j)≤D)
     (orient : ∀ i j k,cyclic i j k → Endpoint p D i → Endpoint p D j → Endpoint p D k →
       0<det (p j-p i) (p k-p i)) (hits : HitsSix p D) :
-    ∀ i j, fullDiameter i j → sq (p i-p j)=D := by
+    ∀ i j, fullDiameter i j → chordNormSq (p i-p j)=D := by
   have g := graph_conditions p inj D bound orient hits
   intro i j h
   obtain ⟨e,mem,order⟩ := expected_pair i j h
@@ -105,10 +105,10 @@ theorem hits_reindex (p : Fin 11 → ℂ) (D : ℝ) (e : Fin 11 ≃ Fin 11) (hit
 /-- A classification-free regular eleven-gon result. The finite star and Gram
 certificate supplies the six-site diameter hitting premise for a capped set. -/
 theorem regular_from_hits (p : Fin 11 → ℂ) (inj : Function.Injective p)
-    (a b : Fin 11) (ne : a≠b) (D : ℝ) (diam : sq (p b-p a)=D)
-    (bound : ∀ i j,sq (p i-p j)≤D) (hits : HitsSix p D)
+    (a b : Fin 11) (ne : a≠b) (D : ℝ) (diam : chordNormSq (p b-p a)=D)
+    (bound : ∀ i j,chordNormSq (p i-p j)≤D) (hits : HitsSix p D)
     (v : Fin 5 → ℝ) (sorted : StrictMono v)
-    (palette : ∀ i j,i≠j → ∃r,sq (p i-p j)=v r) :
+    (palette : ∀ i j,i≠j → ∃r,chordNormSq (p i-p j)=v r) :
     ∃e : Fin 11 ≃ Fin 11,∃ C W q : ℂ, W≠0 ∧ q^11=1 ∧ q≠1 ∧
       ∀i,i≤11 → p (e (index i))=C+W*q^i := by
   obtain ⟨e,order⟩ : ∃ e : Fin 11 ≃ Fin 11,∀ i j k,cyclic i j k →

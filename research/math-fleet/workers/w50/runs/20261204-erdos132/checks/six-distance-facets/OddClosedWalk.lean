@@ -2,13 +2,13 @@ import PuncturedWalkSteps
 import WalkDisplacement
 
 namespace Erdos132.OddClosedWalk
-open Erdos132.CircleChordProgressions (sq sq_pos sq_mul)
+open Erdos132.CircleChordProgressions renaming sq → chordNormSq, sq_pos → chordNormSq_pos, sq_mul → chordNormSq_mul
 open Erdos132.PuncturedWalk (displacement shift_dichotomy)
 
 /-- A positive odd number of equal-length edges cannot close if the step
 vectors alternate. The two directions would occur different numbers of times. -/
 theorem no_alternating {u : Nat → ℂ} {t : Nat} (ht : 1≤t)
-    (equal : sq (u 0)=sq (u 1)) (pos : 0<sq (u 0))
+    (equal : chordNormSq (u 0)=chordNormSq (u 1)) (pos : 0<chordNormSq (u 0))
     (closed : displacement u (2*t+1)=0)
     (alternate : ∀ i, i+2≤2*t → u (i+2)=u i) : False := by
   have even (i : Nat) (hi : i≤t) : u (2*i)=u 0 := by
@@ -30,11 +30,11 @@ theorem no_alternating {u : Nat → ℂ} {t : Nat} (ht : 1≤t)
       ring
   rw [displacement,evenSum t (by omega),even t (by omega)] at closed
   have vectors : (((t:ℂ)+1)*u 0) = -((t:ℂ)*u 1) := by linear_combination closed
-  have lens := congrArg sq vectors
-  have sqNeg (z : ℂ) : sq (-z)=sq z := by simp [sq]
-  have scaleA : sq ((t:ℂ)+1)=((t:ℝ)+1)^2 := by simp [sq]
-  have scaleB : sq (t:ℂ)=(t:ℝ)^2 := by simp [sq]
-  rw [sqNeg,sq_mul,sq_mul,scaleA,scaleB,← equal] at lens
+  have lens := congrArg chordNormSq vectors
+  have sqNeg (z : ℂ) : chordNormSq (-z)=chordNormSq z := by simp [chordNormSq]
+  have scaleA : chordNormSq ((t:ℂ)+1)=((t:ℝ)+1)^2 := by simp [chordNormSq]
+  have scaleB : chordNormSq (t:ℂ)=(t:ℝ)^2 := by simp [chordNormSq]
+  rw [sqNeg,chordNormSq_mul,chordNormSq_mul,scaleA,scaleB,← equal] at lens
   have impossible := mul_right_cancel₀ pos.ne' lens
   have nt : (0:ℝ)≤t := by positivity
   nlinarith
@@ -43,18 +43,18 @@ theorem no_alternating {u : Nat → ℂ} {t : Nat} (ht : 1≤t)
 an orbit of a root of unity. The conclusion allows star polygons and does
 not assume the walk is convex, simple, or labelled in angular order. -/
 theorem orbit {u : Nat → ℂ} {t : Nat} (ht : 1≤t) {L H J : ℝ} (positive : 0<L)
-    (first : ∀ i, i≤2*t → sq (u i)=L)
-    (second : ∀ i, i+1≤2*t → sq (u i+u (i+1))=H)
-    (third : ∀ i, i+2≤2*t → sq (u i+u (i+1)+u (i+2))=J)
+    (first : ∀ i, i≤2*t → chordNormSq (u i)=L)
+    (second : ∀ i, i+1≤2*t → chordNormSq (u i+u (i+1))=H)
+    (third : ∀ i, i+2≤2*t → chordNormSq (u i+u (i+1)+u (i+2))=J)
     (closed : displacement u (2*t+1)=0) :
     ∃ W q : ℂ, W≠0 ∧ q^(2*t+1)=1 ∧ q≠1 ∧
       ∀ i, i≤2*t+1 → displacement u i=W*(q^i-1) := by
   have h0 := first 0 (by omega)
   have h1 := first 1 (by omega)
-  have positive0 : 0<sq (u 0) := by rwa [h0]
+  have positive0 : 0<chordNormSq (u 0) := by rwa [h0]
   have seed : u 0≠0 := by
     intro eq
-    norm_num [eq,sq] at positive0
+    norm_num [eq,chordNormSq] at positive0
   have no_period := no_alternating ht (h0.trans h1.symm) positive0 closed
   let q := u 1/u 0
   have steps : ∀ i, i≤2*t → u i=u 0*q^i :=

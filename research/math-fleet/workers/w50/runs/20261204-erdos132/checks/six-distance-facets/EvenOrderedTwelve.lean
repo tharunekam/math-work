@@ -4,14 +4,14 @@ import Mathlib.Data.Finset.Card
 namespace Erdos132.EvenDiameterTwelve
 
 open Finset
-open Erdos132.CircleChordProgressions (sq)
+open Erdos132.CircleChordProgressions renaming sq → chordNormSq
 open Erdos132.DiameterFrame (cyclic Endpoint det sq_swap no_same_arc)
 
 def HitsSeven (p : Site → ℂ) (D : ℝ) : Prop :=
-  ∀S : Finset Site,S.card=7 → ∃i∈S,∃j∈S,i≠j ∧ sq (p i-p j)=D
+  ∀S : Finset Site,S.card=7 → ∃i∈S,∃j∈S,i≠j ∧ chordNormSq (p i-p j)=D
 
 private def used (p : Site → ℂ) (D : ℝ) (e : Chord) : Prop :=
-  sq (p (ends e).2-p (ends e).1)=D
+  chordNormSq (p (ends e).2-p (ends e).1)=D
 
 private theorem enumerate : ∀a b : Site,a≠b → ∃e : Chord,
     (ends e=(a,b)) ∨ (ends e=(b,a)) := by decide
@@ -27,9 +27,9 @@ private theorem opposite_formula : ∀i : Site,∃e : Fin 6,
     ends (opposite e)=(i,move i 6) ∨ ends (opposite e)=(move i 6,i) := by decide
 
 private theorem graph {p : Site → ℂ} (inj : Function.Injective p) {D : ℝ}
-    (bound : ∀i j,sq (p i-p j)≤D)
+    (bound : ∀i j,chordNormSq (p i-p j)≤D)
     (oriented : ∀i j k,cyclic i j k → Endpoint p D i → Endpoint p D j → Endpoint p D k →
-      0<det (p j-p i) (p k-p i)) (allEnds : ∀i,∃j,i≠j ∧ sq (p i-p j)=D)
+      0<det (p j-p i) (p k-p i)) (allEnds : ∀i,∃j,i≠j ∧ chordNormSq (p i-p j)=D)
     (hits : HitsSeven p D) : Admissible (used p D) := by
   classical
   constructor
@@ -66,14 +66,14 @@ private theorem graph {p : Site → ℂ} (inj : Function.Injective p) {D : ℝ}
       · exact no_same_arc p inj D bound oriented ne.symm cb ca db da ((sq_swap _ _).trans hs) ht ac ad
 
 theorem isolated_of_five (p : Site → ℂ) (inj : Function.Injective p)
-    (v : Fin 5 → ℝ) (sorted : StrictMono v) (bound : ∀i j,sq (p i-p j)≤v 4)
+    (v : Fin 5 → ℝ) (sorted : StrictMono v) (bound : ∀i j,chordNormSq (p i-p j)≤v 4)
     (orient : ∀i j k,cyclic i j k → Endpoint p (v 4) i → Endpoint p (v 4) j → Endpoint p (v 4) k →
       0<det (p j-p i) (p k-p i))
-    (hits : HitsSeven p (v 4)) (palette : ∀i j,i≠j → ∃c,sq (p i-p j)=v c) :
-    ∃i : Site,∀j,i≠j → sq (p i-p j)≠v 4 := by
+    (hits : HitsSeven p (v 4)) (palette : ∀i j,i≠j → ∃c,chordNormSq (p i-p j)=v c) :
+    ∃i : Site,∀j,i≠j → chordNormSq (p i-p j)≠v 4 := by
   classical
   by_contra empty
-  have all (i : Site) : ∃j,i≠j ∧ sq (p i-p j)=v 4 := by
+  have all (i : Site) : ∃j,i≠j ∧ chordNormSq (p i-p j)=v 4 := by
     by_contra missing
     apply empty
     exact ⟨i,fun j ne eq=>missing ⟨j,ne,eq⟩⟩

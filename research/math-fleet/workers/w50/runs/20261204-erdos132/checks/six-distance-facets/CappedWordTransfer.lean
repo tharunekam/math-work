@@ -6,7 +6,7 @@ open Finset
 open Erdos132.ScarceColourCover (Plane spectrum)
 open OMA.S_erdos_132 (pairMultiplicity)
 open Erdos132.EndpointDeletions (complexChart complexChart_dist regularImage rotation_orbit_eq_fibre)
-open Erdos132.CircleChordProgressions (sq)
+open Erdos132.CircleChordProgressions renaming sq → chordNormSq
 open Erdos132.CyclicSmallWords (hue)
 
 /-- A measured equality word is parametrized by the actual Euclidean sites.
@@ -57,10 +57,10 @@ theorem realized {A : Finset Plane} {n : Nat} {w : String} (model : RealizedWord
 
 theorem chart_measured {A : Finset Plane} {n : Nat} {w : String} (model : RealizedWord A n w)
     (i j : Fin n) (diff : i≠j) :
-    sq (complexChart (model.site i)-complexChart (model.site j))=(model.value (hue w i j))^2 := by
-  have norm_sq (z : ℂ) : sq z=‖z‖^2 := by
+    chordNormSq (complexChart (model.site i)-complexChart (model.site j))=(model.value (hue w i j))^2 := by
+  have norm_sq (z : ℂ) : chordNormSq z=‖z‖^2 := by
     rw [Complex.sq_norm,Complex.normSq_apply]
-    simp [sq,pow_two]
+    simp [chordNormSq,pow_two]
   rw [norm_sq,← dist_eq_norm,complexChart_dist,model.measured i j diff]
 
 /-- A prime cycle spanning the site's word is an entire canonical regular

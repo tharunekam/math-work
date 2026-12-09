@@ -1,3 +1,4 @@
+import Mathlib.Data.Finset.Dedup
 import CompleteOrientations
 import WholeColouringObstructions
 import OMAStatements.S_erdos_132
@@ -21,7 +22,7 @@ theorem measured_eq_multiplicity (A : Finset EuclideanPlane)
   let pairs := upperPairs vs
   have complete : (pairs ++ pairs.map Prod.swap).Perm A.offDiag.toList := by
     apply complete_orientations vs unique
-    · simp
+    · exact A.offDiag.nodup_toList
     · intro x y
       simp only [Finset.mem_toList, Finset.mem_offDiag, same]
   let isD := fun (e : EuclideanPlane × EuclideanPlane) => decide (dist e.1 e.2 = d)
@@ -30,8 +31,7 @@ theorem measured_eq_multiplicity (A : Finset EuclideanPlane)
     ext e
     simp [selected,isD]
   have nd : selected.Nodup := by
-    apply List.Nodup.filter
-    simp
+    exact List.Nodup.filter _ A.offDiag.nodup_toList
   have count : (A.offDiag.filter (fun e => dist e.1 e.2=d)).card = selected.length := by
     rw [← fset]
     exact List.toFinset_card_of_nodup nd
@@ -50,14 +50,13 @@ theorem measured_eq_multiplicity (A : Finset EuclideanPlane)
 
 theorem measured_sites (A : Finset EuclideanPlane) (d : ℝ) :
     measured A.toList edgeDistance d = pairMultiplicity A d :=
-  measured_eq_multiplicity A A.toList (by simp) (by simp) d
+  measured_eq_multiplicity A A.toList A.nodup_toList (by simp) d
 
 theorem measured_erased_sites (A : Finset EuclideanPlane) (v : EuclideanPlane) (d : ℝ) :
     measured (deleteSite v A.toList) edgeDistance d = pairMultiplicity (A.erase v) d := by
   classical
   apply measured_eq_multiplicity
-  · apply List.Nodup.filter
-    simp
+  · exact List.Nodup.filter _ A.nodup_toList
   · intro x
     simp [deleteSite, and_comm]
 
@@ -71,7 +70,7 @@ theorem exclude_thirteen_canonical_histograms (A : Finset EuclideanPlane) (size 
       row.Perm (pairMultiplicity (A.erase v) d ::
         (List.replicate (5-others.length) 0 ++ others.map (pairMultiplicity (A.erase v))))) :
     False := by
-  apply exclude_thirteen_colouring A.toList (by simp) (by simpa using size) edgeDistance d others distinct
+  apply exclude_thirteen_colouring A.toList A.nodup_toList (by simpa using size) edgeDistance d others distinct
   · simpa only [measured_sites] using positive
   · simpa only [measured_sites] using small
   · simpa only [measured_sites] using heavy
@@ -92,7 +91,7 @@ theorem exclude_fourteen_canonical_histograms (A : Finset EuclideanPlane) (size 
     (classified : ∀ v ∈ A, ∃ row ∈ spectra13,
       row.Perm (pairMultiplicity (A.erase v) d :: pairMultiplicity (A.erase v) h ::
         others.map (pairMultiplicity (A.erase v)))) : False := by
-  apply exclude_fourteen_colouring A.toList (by simp) (by simpa using size) edgeDistance d h others distinct
+  apply exclude_fourteen_colouring A.toList A.nodup_toList (by simpa using size) edgeDistance d h others distinct
   · simpa only [measured_sites] using positive
   · simpa only [measured_sites] using small
   · simpa only [measured_sites] using common

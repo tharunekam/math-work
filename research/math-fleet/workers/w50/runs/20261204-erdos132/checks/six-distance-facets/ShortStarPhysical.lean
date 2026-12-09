@@ -15,8 +15,8 @@ theorem incompatible {b : Erdos132.SevenAnchorPairs.Bank} {g : Ban} (good : g.so
   obtain ⟨w,ok⟩ := witness_for_color good c.isLt
   obtain ⟨bound,rest⟩ := Bool.and_eq_true_iff.mp ok
   obtain ⟨positiveN,positiveK,width⟩ := of_decide_eq_true bound
-  letI : NeZero w.n := ⟨Nat.ne_of_gt positiveN⟩
-  letI : NeZero w.k := ⟨Nat.ne_of_gt positiveK⟩
+  let _ : NeZero w.n := ⟨Nat.ne_of_gt positiveN⟩
+  let _ : NeZero w.k := ⟨Nat.ne_of_gt positiveK⟩
   obtain ⟨cert,embedding⟩ := Bool.and_eq_true_iff.mp rest
   exact Erdos132.PackedSubword.excludes_superword width w.cert cert
     (pairWord b g.u g.v c) w.sites w.colors embedding p x inj positive seen

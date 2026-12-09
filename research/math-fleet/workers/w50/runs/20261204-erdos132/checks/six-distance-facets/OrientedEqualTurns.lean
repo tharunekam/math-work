@@ -3,27 +3,27 @@ import WalkDisplacement
 
 namespace Erdos132.OrientedEqualTurns
 
-open Erdos132.CircleChordProgressions (sq)
+open Erdos132.CircleChordProgressions renaming sq → chordNormSq
 open Erdos132.DiameterFrame (dot det)
 open Erdos132.PuncturedWalk (displacement)
 
 private theorem magnitude (a b : ℂ) :
-    (dot a b)^2+(det a b)^2=sq a*sq b := by
-  simp only [dot,det,sq]
+    (dot a b)^2+(det a b)^2=chordNormSq a*chordNormSq b := by
+  simp only [dot,det,chordNormSq]
   ring
 
 private theorem restore (a b : ℂ) :
-    (sq a : ℂ)*b=a*(⟨dot a b,det a b⟩ : ℂ) := by
-  apply Complex.ext <;> simp [Complex.mul_re,Complex.mul_im,dot,det,sq] <;> ring
+    (chordNormSq a : ℂ)*b=a*(⟨dot a b,det a b⟩ : ℂ) := by
+  apply Complex.ext <;> simp [Complex.mul_re,Complex.mul_im,dot,det,chordNormSq] <;> ring
 
 /-- Equal lengths, equal adjacent two-step chords and the orientation select
 a single complex multiplier, independent of the initial edge vector. -/
 theorem same_turn {a b u v : ℂ} {L H : ℝ} (pos : 0<L)
-    (sa : sq a=L) (sb : sq b=L) (su : sq u=L) (sv : sq v=L)
-    (ab : sq (a+b)=H) (uv : sq (u+v)=H) (left : 0<det a b) (right : 0<det u v) :
+    (sa : chordNormSq a=L) (sb : chordNormSq b=L) (su : chordNormSq u=L) (sv : chordNormSq v=L)
+    (ab : chordNormSq (a+b)=H) (uv : chordNormSq (u+v)=H) (left : 0<det a b) (right : 0<det u v) :
     a*v=u*b := by
   have dots : dot a b=dot u v := by
-    simp only [dot,sq,Complex.add_re,Complex.add_im] at *
+    simp only [dot,chordNormSq,Complex.add_re,Complex.add_im] at *
     nlinarith
   have p:=magnitude a b
   have q:=magnitude u v
@@ -47,8 +47,8 @@ theorem same_turn {a b u v : ℂ} {L H : ℝ} (pos : 0<L)
 /-- An equilateral closed walk whose internal signed turns agree is a regular
 orbit even when the angle between the last and first edge has been left free. -/
 theorem closed_open_chain {n : Nat} (two : 2≤n) (u : Nat → ℂ) (L H : ℝ) (pos : 0<L)
-    (first : ∀i,i<n → sq (u i)=L)
-    (second : ∀i,i+1<n → sq (u i+u (i+1))=H)
+    (first : ∀i,i<n → chordNormSq (u i)=L)
+    (second : ∀i,i+1<n → chordNormSq (u i+u (i+1))=H)
     (oriented : ∀i,i+1<n → 0<det (u i) (u (i+1)))
     (closed : displacement u n=0) :
     ∃ W q : ℂ,W≠0 ∧ q^n=1 ∧ q≠1 ∧
@@ -57,7 +57,7 @@ theorem closed_open_chain {n : Nat} (two : 2≤n) (u : Nat → ℂ) (L H : ℝ) 
   have s1:=first 1 (by omega)
   have nz : u 0≠0 := by
     intro e
-    simp [e,sq] at s0
+    simp [e,chordNormSq] at s0
     linarith
   let q:=u 1/u 0
   have follows (i : Nat) (h : i+1<n) : u (i+1)=u i*q := by

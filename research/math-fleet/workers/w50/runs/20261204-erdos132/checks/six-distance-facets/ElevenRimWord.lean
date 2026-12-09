@@ -1,7 +1,7 @@
 import CyclicSmallWords
 
 namespace Erdos132.CyclicSmallWords
-open Erdos132.CircleChordProgressions (sq)
+open Erdos132.CircleChordProgressions renaming sq → chordNormSq
 
 def bare11 := "0123043142420334211332024101144030401224104322123301034"
 def bareRim11 (i : Nat) : Fin 11 :=
@@ -22,7 +22,7 @@ private theorem bare_data : ∀ i : Fin 11,
 /-- The only capped five-distance word at order eleven is a full regular
 eleven-gon. All of its adjacent, second, and third chords are read from the word. -/
 theorem regular_eleven (site : Fin 11 → ℂ) (inj : Function.Injective site) (value : Nat → ℝ)
-    (measured : ∀ a b, a≠b → sq (site a-site b)=value (hue bare11 a b)) :
+    (measured : ∀ a b, a≠b → chordNormSq (site a-site b)=value (hue bare11 a b)) :
     ∃ C W q : ℂ, W≠0 ∧ q^11=1 ∧ q≠1 ∧ ∀ i, i≤11 → site (bareRim11 i)=C+W*q^i := by
   apply Erdos132.OddClosedWalk.from_positions (fun i => site (bareRim11 i)) (t:=5) (by decide)
     (L:=value 0) (H:=value 3) (J:=value 4) (inj.ne (by decide)) (by rfl)
