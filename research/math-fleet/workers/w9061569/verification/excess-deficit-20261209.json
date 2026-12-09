@@ -1,0 +1,219 @@
+{
+  "worker": "w9061569",
+  "scope": "Independent verification; no central lease acquired or altered",
+  "worker_head": "eb7c17247e827db4dca0b4aaaea7fff385f6f6ea",
+  "operations_revision": 5353,
+  "operations_blob": "c1be80e114c8a8df578c78ea8d73f6b870b15dfc",
+  "fleet_revision": 1789,
+  "fleet_blob": "4646d2c48bd2b5151452c9f455488d76f9c89022",
+  "central_generation": 17,
+  "central_lease_expires": "2026-12-08T10:15:37.048000Z",
+  "new_milestone": "3c0049348ef84f820a19fa5ef1fce9716c8b72eb",
+  "research": "Global excess-deficit bound e=O(r+1) whenever r=o(D) at all fixed m,h; unconditional Omega(sqrt D) for every field and diagonal at every fixed positive projective deficit, using prior multi-extension theorem. Root remains open.",
+  "new_source": {
+    "path": "research/math-fleet/workers/w9061569/regular/ExcessDeficit.lean",
+    "blob": "f9954e322862857c974d62c1c638db4c086d30aa",
+    "sha256": "a8a971e9068f4384229b097a57dd830b8ccfb1fa9ecf3f66810a34ee050cdd61",
+    "run_id": 48208255293,
+    "status": "queued; no kernel verdict"
+  },
+  "prior_deficit_overlap": {
+    "run_id": 48199150465,
+    "status": "queued"
+  },
+  "audit": {
+    "command": "python excess_deficit_audit.py | cmp - excess_deficit_audit.json",
+    "replayed_byte_for_byte": true,
+    "source_blob": "cac384fdc233990cb9eed8e6954a66ba1a248b29",
+    "result_blob": "e5123af2ad8054fd329aab7b9a2151a2e1311c9c",
+    "source_sha256": "72f69321df252fbe2e0026ba6d7aa8a22451560001d4d2bd9d02f9384343ba07",
+    "result_sha256": "00e3193d8e8df80c6acaf591dded39bf1cc66c234176cd40c98449e5aa6fc805",
+    "eligible_graphs": 305,
+    "row_checks": 14534,
+    "nonvacuous_global_checks": 212,
+    "nonvacuous_m_ge_5": 101,
+    "correction": "Initial test caught treating bad deficient vertices as though all their leave neighbors were deficient; final proof explicitly restricts to s_v>0 and budgets exceptional vertices."
+  },
+  "historical_kernel_receipts": [
+    {
+      "run_id": 47722319188,
+      "job_id": 146312572935,
+      "receipt": {
+        "source_commit": "6c71ca882359c5b73dfed887d68e81f1351520fa",
+        "source": "research/math-fleet/workers/w9061569/regular/LeaveParity.lean",
+        "blob": "5d5be8bc8e97988548fe61603b98a484b63af98b",
+        "sha256": "5a1e77a46cecf7751bbf658bfdfbfa458b64f6bcdf7af88ae1261463826313a1",
+        "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          "LeaveParity.olean",
+          "LeaveParity.lean"
+        ],
+        "axioms": {
+          "Erdos552.even_finrank_of_comp_self_eq_nonsquare_smul_id": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Erdos552.even_finrank_invariant_of_sq_eq_nonsquare_smul": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "exit_code": 0
+      },
+      "independent_sha256": "5a1e77a46cecf7751bbf658bfdfbfa458b64f6bcdf7af88ae1261463826313a1",
+      "current_worker_blob": "5d5be8bc8e97988548fe61603b98a484b63af98b",
+      "actual_kernel_output": [
+        "'Erdos552.even_finrank_of_comp_self_eq_nonsquare_smul_id' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos552.even_finrank_invariant_of_sq_eq_nonsquare_smul' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "run_id": 47724363063,
+      "job_id": 146319074566,
+      "receipt": {
+        "source_commit": "760605334ea446e078bb170f3b274933fbfa12c8",
+        "source": "research/math-fleet/workers/w9061569/regular/LiftedDiagonal.lean",
+        "blob": "8404ebd0f81a251970deb76575c30471e5973cf6",
+        "sha256": "95023b0089a5ec69d512564427fec2c4a4ad39a4ebbb78d7b27c244da795d3aa",
+        "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          "LiftedDiagonal.olean",
+          "LiftedDiagonal.lean"
+        ],
+        "axioms": {
+          "Erdos552.four_dvd_diag_square_sub_row_squares": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Erdos552.no_symmetric_square_lifting_binary_of_bad_diagonal": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "exit_code": 0
+      },
+      "independent_sha256": "95023b0089a5ec69d512564427fec2c4a4ad39a4ebbb78d7b27c244da795d3aa",
+      "current_worker_blob": "8404ebd0f81a251970deb76575c30471e5973cf6",
+      "actual_kernel_output": [
+        "'Erdos552.four_dvd_diag_square_sub_row_squares' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos552.no_symmetric_square_lifting_binary_of_bad_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "run_id": 47724363063,
+      "job_id": 146319074924,
+      "receipt": {
+        "source_commit": "760605334ea446e078bb170f3b274933fbfa12c8",
+        "source": "research/math-fleet/workers/w9061569/regular/PairMoments.lean",
+        "blob": "10abc6bffc687b4576ddfe7a6369bd39e6c9bc28",
+        "sha256": "c8c2657de5ffc26e58e5f30a628edf310e0b46780d4c67b4bf13381ca51ee170",
+        "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          "PairMoments.olean",
+          "PairMoments.lean"
+        ],
+        "axioms": {
+          "Erdos552.private_pair_cap_of_incidence_moments": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Erdos552.shifted_profile_bound_of_private_pair_cap": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "exit_code": 0
+      },
+      "independent_sha256": "c8c2657de5ffc26e58e5f30a628edf310e0b46780d4c67b4bf13381ca51ee170",
+      "current_worker_blob": "10abc6bffc687b4576ddfe7a6369bd39e6c9bc28",
+      "actual_kernel_output": [
+        "'Erdos552.private_pair_cap_of_incidence_moments' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos552.shifted_profile_bound_of_private_pair_cap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "run_id": 47727504056,
+      "job_id": 146329049803,
+      "receipt": {
+        "source_commit": "c491336ee952a99d1f2fbb29e8ae05d26ee606fc",
+        "source": "research/math-fleet/workers/w9061569/regular/PrivatePairs.lean",
+        "blob": "d935ac0c7afb9c08273e0db0d4f576a9c0b269b1",
+        "sha256": "0cf7f9ccf7d32a4f2626c86af089f3bad6ef5e12c292a209ff039c1f7c18532a",
+        "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          "PrivatePairs.olean",
+          "PrivatePairs.lean"
+        ],
+        "axioms": {
+          "Erdos552.private_pair_block_opposite_parity": [],
+          "Erdos552.private_pair_block_same_parity": [],
+          "Erdos552.common_neighbor_grid_bound": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Erdos552.private_pair_order_le_degree_product_add_two": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "exit_code": 0
+      },
+      "independent_sha256": "0cf7f9ccf7d32a4f2626c86af089f3bad6ef5e12c292a209ff039c1f7c18532a",
+      "current_worker_blob": "d935ac0c7afb9c08273e0db0d4f576a9c0b269b1",
+      "actual_kernel_output": [
+        "'Erdos552.private_pair_block_opposite_parity' does not depend on any axioms",
+        "'Erdos552.private_pair_block_same_parity' does not depend on any axioms",
+        "'Erdos552.common_neighbor_grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos552.private_pair_order_le_degree_product_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  ],
+  "publication": {
+    "W103_PR_328": "merged internal; requested canonical path not found in upstream main read; preserve existing filing",
+    "H2": "receipt 36646 attributed in canonical landing 1d177c38be4fa5b9260a2c0238a9cff87f56b130",
+    "H3": "receipt 36280 attributed in canonical landing 737f550cababfc8a9992fcf91298726a21e97760",
+    "signed_endpoints": "inaccessible; no duplicate filing",
+    "W121": "owner compile failed; archive success is not compile success; separate equivalent compile success; no writes"
+  },
+  "blockers": [
+    "Local git network DNS failure and no local Lean; stock planner retrieved but exact inputs cannot be transferred for execution. No lease mutation.",
+    "Graph-level proof not kernel-formalized; scalar candidate queued."
+  ],
+  "next_action": [
+    "Check actual queued run 48208255293 and preceding 48199150465; never replay while queued.",
+    "Try improve square-root bound toward linear by exploiting the fact that all maximum-degree leave edges meet the O(r)-sized set outside N_G(S), and the cross-block codegree witnesses outside S.",
+    "Do not replay same-class or small-extra-deficit theorem; both are subsumed in new bounded-deficit regime."
+  ]
+}
