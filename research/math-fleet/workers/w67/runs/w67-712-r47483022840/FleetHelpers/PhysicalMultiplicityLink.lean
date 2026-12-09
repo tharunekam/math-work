@@ -163,7 +163,7 @@ theorem type_link_free {Q : Type*} [Fintype Q] [DecidableEq Q]
     simpa only [card_univ] using card_le_card (subset_univ S)
   omega
 
-/-- A partition into a full colour fibre and its complement is unique. -/
+/- A partition into a full colour fibre and its complement is unique. -/
 omit [Fintype V] [DecidableEq W] in
 private theorem partition_unique (f : V → W) (i : W)
     {A T B U : Finset V} (eq : B ∪ U = A ∪ T)
