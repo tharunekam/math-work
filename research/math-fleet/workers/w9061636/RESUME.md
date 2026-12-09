@@ -1,25 +1,40 @@
 # W9061636 Beal CM continuation
 
-The exact registered conclusion remains unproved. This worker owns the existing claim and has no upstream target PR.
+The exact registered theorem remains unproved. This worker owns the existing Beal claim and has no upstream target PR. The new source declarations contain zero proof placeholders. Native acceptance is recorded separately for each exact source blob.
 
-## Durable state
+## Current mathematical construction
 
-The current source head before this record is 13024f89342c16c25020d79947b2568a99b25792. The actual Frey correspondence class equivariance is at 13024f89342c16c25020d79947b2568a99b25792. The registered fixed-infinity model and birational equivalence are at 3387e094e3bb08869b9c94e344508eb5bd2510b4. These new modules contain no proof placeholders and await native acceptance.
+The registered fixed-infinity model is monic of degree five and reduces to X^5-X. Its coordinates are X=D*A*t/(A+lambda*t) and Y=D^2*A^5*v/(A+lambda*t)^3, with actual units A and D reducing to one. The exceptional original base-field sextic root is its infinity. The actual Frey correspondence has a complete fractional-ideal boundary correction, a genuine class-group endomorphism, semilinearity and a full affine p-torsion restriction.
 
-The fixed-infinity chart uses W_j=A+lambda*E_j, D=product W_j, X=D*A*t/(A+lambda*t), and Y=D^2*A^5*v/(A+lambda*t)^3. Its monic roots are D*A*E_j/W_j. Every W_j, D and A is a unit reducing to one, so the closed coordinates remain t and v. Its infinity is the small original base-field sextic root rs.
+FiveCurveClassPointRepresentatives and FiveFiniteGeometricClassSupport now supply actual finite good supports for arbitrary finite collections of full geometric torsion classes. Individual classes and individual exponent relations are preserved.
 
-FiveAffineCurveRestriction.affine_curve_action_of_units derives inverse stability directly from the nonzero affine and ordinate multipliers. It supports arbitrary-order coefficient-field actions. FiveNormalizationAction constructs the actual semilinear automorphism of the integral closure. FiveAffineFractionalIdeals proves invariance of the complete infinity correction H=(1+span X)^2/(1+span Y). FiveAffinePointIdeals and FiveCorrectedPullbackAction prove the actual prime and integral ideal pullback squares. FiveProjectiveClassAction descends them through the fractional class quotient and genuine classNorm. FiveNormalizedClassAction and FiveFreyClassAction instantiate the actual finite normalization and irreducible Frey AdjoinRoot correspondence.
+FiveFixedInfinityAffineCoefficients, FiveFixedInfinityIntegralCurveAction and FiveFixedInfinityInertiaScales derive actual unit affine multipliers, the full integral RingEquiv and its reduction square. Both denominator scales come from the same chosen Hensel roots. Registered assembly still needs to install these objects on the chosen actual coefficient order.
 
-## Verification
+## Actual global boundary
 
-Native run 48307298641 accepted ten modules and 34 audits. Its complete raw log and 22 receipts are in verification/native-48307298641. The direct source repairs are at 9f9104be2d5203957394e238a4c8c9b69098cc2a.
+Six new modules through f053f09525dca31147087026ddd73997a504c60e construct the exceptional boundary point from every positive prime count of infinityPullback.
 
-The current coherent revision is run 48309892270, workflow 1a8b36469f4bb13677a35e02c88d7230a3102e9b, source 9f9104be2d5203957394e238a4c8c9b69098cc2a. It covers 25 modules and 85 audits, adding the actual affine and corrected pullback action sources. The exact hashes, source list and verification branch are in verification/projective-class-pullback-current.json. Preserve completed runs and original independent pending baseline jobs.
+- FiveBoundaryInverseCoordinates derives original orders 2e and e and constructs the genuine valuation subring of fractionalPlace.
+- FiveBoundarySecondProjection proves integrality of both second coordinates from the unit-leading quadratic and the curve equation.
+- FiveBoundaryResiduePoint constructs the actual residue point and descends its two coordinates individually to the algebraically closed geometric coefficient field.
+- FiveBoundaryPrimePoint applies this construction to the actual positive divisor prime.
+- FiveBoundaryTargetCoordinates identifies the exact residues of the target affine X and Y generators.
+- FiveBoundaryFixedChart identifies the affine reciprocal formula with the local exceptional fixed-infinity formula and proves its nonintegrality.
 
-## Coordination
+All 15 new boundary audits await native acceptance. Root's two exceptional modules were adopted after their Git blobs matched the clean native receipts from run48308213526. The argument does not require an identification of the whole valuation residue field with the geometric coefficient field.
 
-Root owns actual local two-branch specialization, exceptional-fibre specialization and the finite split-fibre pullback/norm identity. Publication supplied FiveFractionalClassAction at feec3d451f25283acd92ebaf7aab8d888985bccb, adopted on this branch. Root's GenericOddPoints repair7174fa4 is now accepted in the 22-module native run.
+## Native verification
 
-Continue the registered fixed-infinity coefficient-action assembly and source-specific native repairs. Then integrate the actual fibre norm/specialization identity. The geometric torsion rank, registered residual/RM realization and CM/modularity representation bridge remain substantive obligations.
+Run48313062431 checked34 modules and118 audits. Fourteen modules and47 audits passed cleanly. Full raw log and all34 per-module receipts are under verification/native-48313062431.
 
-The cloud runtime reset at 12:51 UTC. All checkpoints remained in Git. Restorable GitHub and hash helpers are in verification/cloud-session-helpers.js. Shell retry at 12:55 UTC still returned no selected execution environment.
+The five direct repairs are at a6e95af582c305deac95d6be142ada02d30d4356. They align the actual polynomial map, type the valuation, avoid a reserved identifier, keep ideals fixed when rewriting a generator, omit one unused instance, explicitly select the semilinear algebra module for a self-ring class map, and expose subgroup membership equations. The next coherent closure contains44 modules and153 audits, incorporating the new genuine global boundary construction.
+
+Preserve completed jobs and all source-distinct baseline checks. Current native runs and source hashes are recorded in verification/projective-class-pullback-current.json and the dispatch receipts.
+
+## Coordination and remaining obligations
+
+Root owns the actual regular two-branch normalization fibre, relative ideal norm and local multiplicity transport. This worker owns the exceptional global boundary and integral affine model assembly. Root's actual geometric prime norm is fully accepted from run48311109772.
+
+The exact prime-to-five specialization and the local correspondence identity still need end-to-end native checking in the chosen model. Intrinsic torsion rank, the registered residual/RM realization, and the CM/modularity representation bridge remain substantive obligations.
+
+Cloud GitHub operations and source-specific native CI remain available. The 13:56 UTC shell retry returned no selected execution environment. Restorable cloud helpers are in verification/cloud-session-helpers.js. Durable sources and complete receipts are in Git.

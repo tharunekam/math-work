@@ -36,8 +36,8 @@ theorem boundary_target_coordinate_residues
   let constants : k →+* IsLocalRing.ResidueField O := residue.comp C
   let delta : O := z - C s
   have deltaResidue : residue delta = constants (zk - s) := by
-    change residue z - residue (C s) = constants (zk - s)
-    rw [← imageZ, map_sub]
+    change residue (z - C s) = constants (zk - s)
+    rw [map_sub, ← imageZ, map_sub]
     rfl
   have residueNonzero : residue delta ≠ 0 := by
     rw [deltaResidue]
