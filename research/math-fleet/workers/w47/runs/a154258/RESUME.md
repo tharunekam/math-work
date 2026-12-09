@@ -1390,3 +1390,14 @@ The source package at c488be3751b68674db83d46129e07b78fedc692e constructs good r
 The seven exact source files and their Git blob and SHA-256 hashes are recorded in `research/math-fleet/workers/w47/runs/beal-cm-assist/simultaneous-good-family-sources.json` at f5830c158213e5682af3c4b6cc8a82dc93e885c2. All seven named axiom audits await native Lean compilation. Source scans found zero proof placeholders or custom axioms. The previous finite-good-support theorem statement matches its prior version byte for byte after the pointwise helper extraction.
 
 The Beal owner has the source commits and is integrating actual geometric specialization and registered inertia actions. Intrinsic geometric torsion rank, global Jacobian real multiplication, and the remaining registered Beal arithmetic and modularity obligations remain open.
+
+
+## Explicit global Frey correspondence, 2026-12-09 11:21:12 UTC
+
+The actual Frey model is `f(A,B,s)=s^6+10*A*s^3+12*B*s+5*A^2`, with registered `A=5*k`. Kumar and Mukamel's published Theorem 14 supplies the normalized discriminant-five family and its quadratic correspondence. Scaling its parameter-zero member gives the exact quadratic relation now formalized in `FiveRealCorrespondencePolynomials.lean`. The source link is https://doi.org/10.1112/S1461157016000188.
+
+Root derived the explicit second ordinate `M/(2*H)` and generated an integral certificate `s*(M^2-4*H^2*f(z))=QF*F+QV*(v^2-f(s))+QR*(r^2-5)`. A standalone exact BigInt checker parses all seven relevant definitions directly from the immutable Lean file and verifies zero residual in the six-variable integer polynomial ring. The replay and its source hash are archived at b81f1a607602e5b9827c392052020e001028425d.
+
+The five-declaration core source is 4cc2f72ce0893cae3ce82acc471fed1611c6b01c. The three-declaration registered-sextic bridge is 296ec96a626a6aa3a35dfa1e21e5178010ae59b2. Source and workflow hashes are recorded at 1f0f7d621e0fc4ca4b6596e2fc0c5996ffd17e89. Native Windows run 48289952855, job 148254481533, is queued for the core's five exact axiom audits. The bridge remains in the owner's pending dependency closure.
+
+Further work must construct the full projective divisor action, prove its quadratic endomorphism relation, and identify it with the actual local trace operator. The denominator can remove ordinary affine points, so the proper divisor construction must account for their classes. Root is deriving the denominator norm and differential trace identities next.
