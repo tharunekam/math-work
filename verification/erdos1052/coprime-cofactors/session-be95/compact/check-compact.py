@@ -62,11 +62,33 @@ if before.count(old_bytes) != 1:
 after = before.replace(old_bytes, new_bytes)
 endpoint.write_bytes(after)
 manifest['sources'][endpoint_name] = sha(after)
+binary_name = 'BinaryCanonicalEndpoints.lean'
+binary = stage / binary_name
+binary_before = binary.read_bytes()
+if sha(binary_before) != 'a283f12b321539cab9431cd77fdc4c0b15b053dd2e72adf5e6ee992da03f8ef8':
+    raise ValueError('Unexpected original binary endpoint source')
+binary_old = """  have q2 : q≠2 := by intro eq; subst q; exact (by decide : ¬ 9∣2+1) nine
+  have q53 : q≠53 := by intro eq; subst q; contradiction"""
+binary_new = """  have q2 : q≠2 := by
+    intro eq
+    have impossible : 9∣2+1 := by
+      simpa only [eq] using nine
+    exact (by decide : ¬ 9∣2+1) impossible
+  have q53 : q≠53 := by
+    intro eq
+    have impossible : 53%53=2 := by
+      simpa only [eq] using r53
+    exact (by decide : 53%53≠2) impossible"""
+if binary_before.count(binary_old.encode('utf-8')) != 1:
+    raise ValueError('Original binary endpoint fragment not unique')
+binary_after = binary_before.replace(binary_old.encode('utf-8'), binary_new.encode('utf-8'))
+binary.write_bytes(binary_after)
+manifest['sources'][binary_name] = sha(binary_after)
 lake = Path.cwd().resolve()
 env = dict(os.environ)
 paths = [str(Path(x).resolve()) for x in env['LEAN_PATH'].split(os.pathsep) if x]
 env['LEAN_PATH'] = os.pathsep.join([str(stage),*paths])
-receipt = {'source_commit':env.get('GITHUB_SHA'), 'original_sources':original_sources, 'sources':manifest['sources'], 'repair':{'run':48224873522,'module':endpoint_name,'original_sha256':sha(before),'derived_sha256':sha(after)}, 'checks':[]}
+receipt = {'source_commit':env.get('GITHUB_SHA'), 'original_sources':original_sources, 'sources':manifest['sources'], 'repair':{'run':48224873522,'module':endpoint_name,'original_sha256':sha(before),'derived_sha256':sha(after)}, 'repair_binary':{'run':48308029856,'module':binary_name,'original_sha256':sha(binary_before),'derived_sha256':sha(binary_after)}, 'checks':[]}
 def run(cmd, cwd=stage):
     started=time.monotonic()
     result = subprocess.run(cmd,cwd=cwd,env=env,capture_output=True,text=True,encoding='utf-8')
