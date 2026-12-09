@@ -49,14 +49,14 @@ theorem fixed_boundary_inverse_orders
   have first : nu (c b / (X - c a)) = ((2 * e : ℤ) : WithTop ℤ) := by
     rw [nu.map_div, coefficients b nonzeroB, difference]
     change ((0 : ℤ) : WithTop ℤ) - ((-2 * e : ℤ) : WithTop ℤ) = _
-    rw [← WithTop.coe_sub]
+    rw [← WithTop.LinearOrderedAddCommGroup.coe_sub]
     congr 1
     ring
   refine ⟨first, ?_⟩
   rw [nu.map_div, nu.map_mul, nu.map_pow, ordinate, first, coefficients d nonzeroD]
   change ((-5 * e : ℤ) : WithTop ℤ) + 3 • ((2 * e : ℤ) : WithTop ℤ) -
     ((0 : ℤ) : WithTop ℤ) = (e : WithTop ℤ)
-  rw [← WithTop.coe_nsmul, ← WithTop.coe_add, ← WithTop.coe_sub]
+  rw [← WithTop.coe_nsmul, ← WithTop.coe_add, ← WithTop.LinearOrderedAddCommGroup.coe_sub]
   congr 1
   simp only [nsmul_eq_mul]
   ring
@@ -82,10 +82,10 @@ theorem fixed_boundary_original_orders
     rw [abscissaFormula, add_sub_cancel_left]
   have inverseX : c b / (X - c a) = U - c s := by
     rw [difference]
-    field_simp [imageB, finite] <;> ring
+    field_simp [imageB, finite]
   have inverseY : Y * (c b / (X - c a)) ^ 3 / c d = V := by
     rw [inverseX, ordinateFormula]
-    field_simp [imageD, finite] <;> ring
+    field_simp [imageD, finite]
   obtain ⟨first, second⟩ :=
     fixed_boundary_inverse_orders nu c coefficients X Y a b d nonzeroB nonzeroD
       e positive abscissa ordinate
@@ -101,7 +101,7 @@ theorem boundary_residue_zero_iff
       0 < nu (z : L) := by
   change Ideal.Quotient.mk (IsLocalRing.maximalIdeal (boundaryValuationRing nu)) z = 0 ↔ _
   rw [Ideal.Quotient.eq_zero_iff_mem]
-  exact Valuation.mem_maximalIdeal_iff nu.toValuation
+  exact Valuation.mem_maximalIdeal_iff (K := L) (v := nu.toValuation) (a := z)
 
 /-- The original coordinates give actual elements of the boundary
 valuation ring with residue equal to the exceptional first point. -/

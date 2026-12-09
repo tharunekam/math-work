@@ -54,19 +54,23 @@ def classEquiv {R S : Type*} [CommRing R] [CommRing S]
   toFun := classMap e.toRingHom e.injective
   invFun := classMap e.symm.toRingHom e.symm.injective
   left_inv D := by
-    rw [classMap_comp]
+    have composition := classMap_comp e.toRingHom e.symm.toRingHom
+      (show Function.Injective e.toRingHom from e.injective)
+      (show Function.Injective e.symm.toRingHom from e.symm.injective) D
     have identity : e.symm.toRingHom.comp e.toRingHom = RingHom.id R := by
       apply RingHom.ext
       intro z
       exact e.symm_apply_apply z
-    simpa only [identity] using classMap_identity D
+    exact composition.trans (by simpa only [identity] using classMap_identity D)
   right_inv D := by
-    rw [classMap_comp]
+    have composition := classMap_comp e.symm.toRingHom e.toRingHom
+      (show Function.Injective e.symm.toRingHom from e.symm.injective)
+      (show Function.Injective e.toRingHom from e.injective) D
     have identity : e.toRingHom.comp e.symm.toRingHom = RingHom.id S := by
       apply RingHom.ext
       intro z
       exact e.apply_symm_apply z
-    simpa only [identity] using classMap_identity D
+    exact composition.trans (by simpa only [identity] using classMap_identity D)
   map_mul' := (classMap e.toRingHom e.injective).map_mul
 
 theorem classEquiv_apply {R : Type*} [CommRing R] [IsDedekindDomain R]
@@ -94,7 +98,7 @@ theorem classMap_intertwines {R S : Type*} [CommRing R] [CommRing S]
       classMap f hf (classEnd sourceAction sourceInjective D) := by
   change classMap targetAction targetInjective (classMap f hf D) =
     classMap f hf (classMap sourceAction sourceInjective D)
-  rw [classMap_comp, classMap_comp, compatible]
+  simp only [classMap_comp, compatible]
 
 /-- A finite norm identity descends along a surjective map of actual class groups. -/
 theorem class_norm_descends {R S ι : Type*} [CommRing R] [CommRing S]

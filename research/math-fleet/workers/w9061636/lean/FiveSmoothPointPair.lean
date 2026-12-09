@@ -32,7 +32,8 @@ theorem conjugate_pair_of_unit_difference
   · apply (Ideal.span_singleton_le_iff_mem _).mpr
     have product : t * (w - z) ∈ I * J := by
       have member := (I * J).sub_mem (Ideal.mul_mem_mul ti wj) (Ideal.mul_mem_mul zi tj)
-      convert member using 1 <;> ring
+      convert member using 1
+      ring
     obtain ⟨u, value⟩ := unit
     have recover : t = (t * (w - z)) * (↑u⁻¹ : R) := by
       rw [← value]
