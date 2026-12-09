@@ -1,0 +1,120 @@
+name: Preserve the original Wilson certificate and verify two explicit sequence intervals
+'on':
+  push:
+    branches: ['research/math-fleet/w9061635']
+    paths: ['.github/workflows/w9061635-verified-wilson-intervals.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  prove:
+    runs-on: macos-15
+    timeout-minutes: 105
+    env:
+      PYTHONUTF8: '1'
+      EXACT_PIN: 9935929786a75eac6dd85c11efd29ed4187818e2
+      FINAL_ID: '16242453489'
+      FINAL_DIGEST: '03bcbb9b31f5694d5afa82a531cd13178a1669c1f32836c54cd13276ff557dc5'
+      FINAL_BYTES: '2655228'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9935929786a75eac6dd85c11efd29ed4187818e2
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/ExplicitRecordUpper.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/NextTwoWilsonIntervals.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/Wilson25NumericCore.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/Level25Canonical.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/verify_intervals.py
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/preserve_native_archives.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w9061635
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/registered-consequences/native-archives/
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/native/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify artifact digests and preserve the four unmodified native ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/record-upper-bounds/preserve_native_archives.py
+          cd evidence
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- research/math-fleet/workers/w9061635/verification/registered-consequences/native-archives/
+          if ! git diff --cached --quiet; then
+            git commit -m 'A059958 H2: preserve four original native ZIPs for the numerical tree, canonical H2 and index-23 identity (0 sorry)'
+            for attempt in 1 2 3 4; do
+              git pull --rebase --no-tags origin research/math-fleet/w9061635
+              if git push origin HEAD:refs/heads/research/math-fleet/w9061635; then break; fi
+              if [ "$attempt" = 4 ]; then exit 1; fi
+            done
+          fi
+          cd ..
+          mkdir checked
+          unzip -q evidence/research/math-fleet/workers/w9061635/verification/registered-consequences/native-archives/unconditional-canonical-macos.zip -d checked
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Restore the original Mathlib build
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | shasum -a 256 --check
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -40 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check the sharper explicit witnesses and the implication for index 24
+        run: python3 -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/record-upper-bounds/verify_intervals.py
+      - name: Archive the complete new receipts on the original worker
+        if: always()
+        run: |
+          set -euo pipefail
+          test -f upper-results/native-results.json || exit 0
+          dest=evidence/research/math-fleet/workers/w9061635/verification/record-upper-bounds/native
+          mkdir -p "$dest"
+          cp upper-results/native-results.json "$dest/"
+          for log in upper-results/*.log; do
+            if [ -f "$log" ]; then cp "$log" "$dest/"; fi
+          done
+          cd evidence
+          git add -- research/math-fleet/workers/w9061635/verification/record-upper-bounds/native/
+          if ! git diff --cached --quiet; then
+            git commit -m 'A059958: preserve native receipts for exact 24/25-factor witnesses and the 25-prime criterion'
+            for attempt in 1 2 3 4; do
+              git pull --rebase --no-tags origin research/math-fleet/w9061635
+              if git push origin HEAD:refs/heads/research/math-fleet/w9061635; then break; fi
+              if [ "$attempt" = 4 ]; then exit 1; fi
+            done
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W9061635-Wilson-upper-witnesses-and-criterion
+          path: |
+            results/
+            upper-results/
+          retention-days: 30
