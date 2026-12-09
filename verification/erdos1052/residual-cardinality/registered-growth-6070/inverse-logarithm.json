@@ -1,0 +1,51 @@
+{
+  "session": "sess-20261209-0315-6070",
+  "source_sha256": "56d2c116b1ad56aa5f5582084910e7bb9ed47064e04169ac274e1853170df147",
+  "object_sha256": "68ea25ebf21ec8a83ea2b401fc057fee34a03f22b0ad9ffea838804d7b5fde1d",
+  "parent_olean_sha256": "9f162eaff2c3af99e59333896e34bbf5b9985c24df2d553730d704cea059dce3",
+  "checks": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "ResidualInverseLog6070.olean",
+        "ResidualInverseLog6070.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "ResidualInverseLog6070"
+      ],
+      "exit": 0,
+      "stdout": "replaying ResidualInverseLog6070\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditResidualInverseLog6070.lean"
+      ],
+      "exit": 0,
+      "stdout": "'ResidualLogEscape6070.minimum_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ResidualLogEscape6070.minimum_support_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
