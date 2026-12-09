@@ -1,0 +1,172 @@
+name: Stock-check the typed finite-line pencil reducer and its six-line terminal
+on:
+  push:
+    branches: [verification/w47-e19-six-typed-stock]
+    paths: ['.github/workflows/w47-e19-six-typed-stock.yml']
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: macos-15
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      PROBLEM: Erdos19.erdos_19
+    steps:
+      - name: Preserve original source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          mkdir -p results
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Read the immutable two-file submission
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 84e14de8c7ee6d9f7b1064b03018e55b559c1e4d
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/Erdos19.erdos_19.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean
+            /proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Enable GNU timeout used by the unchanged stock checker
+        run: |
+          set -euo pipefail
+          if ! command -v timeout >/dev/null; then
+            if ! brew list coreutils >/dev/null 2>&1; then brew install coreutils; fi
+            echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+          fi
+      - name: Install the catalog Mathlib cache
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -X utf8 -I - <<'PY'
+          import json, pathlib, subprocess
+          pins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))
+          for entry in pins["packages"]:
+              directory = pathlib.Path(".lake/packages") / entry["name"]
+              head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
+              assert head == entry["rev"], (entry["name"], head, entry["rev"])
+          PY
+      - name: Verify the fork parent, the two additions and every input byte
+        run: |
+          set -euo pipefail
+          git -C canonical rev-parse HEAD | tee results/submission.sha
+          git -C canonical rev-parse HEAD^ | tee results/upstream.sha
+          test "$(cat results/submission.sha)" = 84e14de8c7ee6d9f7b1064b03018e55b559c1e4d
+          test "$(cat results/upstream.sha)" = f9072f63e8a39af740a81c0608f50aabc63a0d47
+          git -C canonical diff-tree --no-commit-id --name-status -r HEAD > results/diff.txt
+          python -X utf8 -I - <<'PY'
+          import hashlib, json, pathlib, shutil, subprocess
+          sources = {"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean":["4ba24d7b62ebe1187827af578fdc9c3e1ab7c7c4","9f9e2a738fd6ee98cc7cdc66cc986003cec856b2a22f510ba96f1d3d4ae6b055","OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1.H4","OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1_H4_R1.main"],"proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean":["91c02d39d555179e01ba5ff7af1969f38ae0169a","006f52db5f75c93205d525d65812b346cf7e54d3a63ddcbedae07d2e41a1c6f3","OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1_H4_R1.H1","OMA.solution"]}
+          parents = {"tools/lint.py":"1de1860775096b64aa201a05483e73a5b8309d61","tools/check.sh":"811104a5e4640936c6756b6af84cebb84c13f9bc","reductions/Erdos19.erdos_19.R1.H1.R1.lean":"f95ec8c28fd43a47541c870a800629fcd036127e","reductions/Erdos19.erdos_19.R1.lean":"95a988d06f715cf10f919c88379675cc1cf66a17","reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean":"f3cac281fb9fcb974130eab69812ca32563ee094","reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.lean":"1671ac0cf615d56fe0dbf4df111ff39bbf9613f2","reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean":"9eb9e29cb236c9adb5fb9190e16d95737edbcba5","reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.lean":"5e8765eac830cb0170de98a9d4bb6bf7ea4c3422"}
+          root = pathlib.Path("canonical")
+          out = pathlib.Path("results")
+          diff = dict((path,kind) for kind,path in (s.split("\t") for s in (out/"diff.txt").read_text().splitlines()))
+          assert diff == {f:"A" for f in sources}, diff
+          for f, expected in (parents | {p:v[0] for p,v in sources.items()}).items():
+              raw = (root/f).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest() == expected,f
+              if f in sources:
+                  assert hashlib.sha256(raw).hexdigest() == sources[f][1]
+                  target = out / "source" / f
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  target.write_bytes(raw)
+          (out/"registered-targets.json").write_text(json.dumps(sources,indent=2),encoding="utf-8")
+          (out/"files.txt").write_text("\n".join(sources)+"\n",encoding="utf-8",newline="\n")
+          PY
+      - name: Run both unchanged stock checker invocations
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          export OMA_CHECK_GIT_SOURCE=1
+          cd canonical
+          code=0
+          while IFS= read -r target; do
+            name="$(basename "$target" .lean)"
+            set +e
+            bash tools/check.sh "$target" "../results/$name.verdict.json" > "../results/$name.log" 2>&1
+            rc=$?
+            set -e
+            echo "$rc" > "../results/$name.exit"
+            echo "$target exited $rc"
+            if [ "$rc" -ne 0 ]; then code=1; fi
+          done < ../results/files.txt
+          python3 -I - <<'PY'
+          import json, pathlib
+          root = pathlib.Path("../results")
+          inputs = json.loads((root/"registered-targets.json").read_bytes())
+          for path, (_,_,target,theorem) in inputs.items():
+              name = pathlib.Path(path).stem
+              v = json.loads((root/(name+".verdict.json")).read_bytes())
+              print("EXACT_STOCK " + (root/(name+".verdict.json")).read_bytes().hex(),flush=True)
+              print(v["file"],v["verdict"],v["target"],v["reason"],flush=True)
+              assert v["ok"] and v["verdict"] == "accepted" and v["errors"] == [],v
+              assert (v["file"],v["target"],v["theorem"]) == (path,target,theorem),v
+              assert v["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+          PY
+          test "$code" -eq 0
+      - name: Retain the original-coordinate Lean diagnostics when the terminal fails
+        if: failure()
+        run: |
+          target='proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean'
+          if [ -f "results/$(basename "$target" .lean).verdict.json" ]; then
+            set +e
+            (cd formal && timeout 420 lake env lean "$GITHUB_WORKSPACE/canonical/$target") > results/H1-additional-diagnostics.txt 2>&1
+            sed -n '1,130p' results/H1-additional-diagnostics.txt
+            exit 0
+          fi
+      - name: Preserve the two stock verdicts immediately
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Erdos19-clean-typed-six-macOS
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
