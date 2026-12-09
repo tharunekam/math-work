@@ -6,8 +6,10 @@ The preceding [strict-window theorem](https://github.com/tharunekam/math-work/bl
 
 ## Replay
 
-With the official Lean 4.33.1 release on PATH, run `bash replay.sh` in this directory. It compiles five source files in dependency order in an empty temporary directory, rejects warnings, and invokes the independent kernel checker on each module. These sources only import the Lean distribution. The two numerical endpoint declarations have no axiom dependencies. Both least-exponent declarations use Lean's standard `propext`, `Classical.choice`, and `Quot.sound`.
+With the official Lean 4.33.1 release on PATH, run `bash replay.sh` in this directory. It compiles six source files in dependency order in an empty temporary directory, rejects warnings, and invokes the independent kernel checker on each module. These sources only import the Lean distribution. The two numerical endpoint declarations have no axiom dependencies. Both least-exponent declarations use Lean's standard `propext`, `Classical.choice`, and `Quot.sound`.
 
 The two top-level declarations are `Erdos1052.Prime41LogEnclosures.least_unshifted` and `Erdos1052.Prime41LogEnclosures.least_shifted`. Their predicate `EntersWindow` clears positive denominators using natural powers. The exclusions range over both dyadic shift indices. The predicate and theorem statements can be read directly in the final two Lean files.
 
 Session `sess-20261208-2247-d20f94`.
+
+The [signed rational power theorems](SIGNED-POWERS.md) use Lean’s `Rat` and `Int` to express exclusions, witnesses and minimality directly. The same note derives the error bound for an independent logarithm calculation.
