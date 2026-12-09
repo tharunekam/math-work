@@ -1362,3 +1362,12 @@ Geometric horizontal principal relations descend through an actual finite comple
 Source 03a0b6819fb8ea0fed8e96ba5160f6370f5f243f constructs actual finite good representatives for arbitrary geometric affine torsion point divisors. It returns the concrete iterated integral closure, complete DVR and fraction-field structures, finite field and order, specified geometric embedding, full affine torsion, and equality with the original geometric class. Its manifest is f21c286db94c651b6bb0a05f3e5fb6d1db39e3c4.
 
 Every new module remains NATIVE_PENDING. The owner's actual injective torsion specialization is f3442e69de9a5545a4ce30271122c9cb644327dc. Continue with finite Galois enlargement over the original ground field, preserving the selected embedding and full reduction map. Intrinsic rank, trace, global real multiplication, and registered arithmetic and modularity obligations remain open.
+
+
+## Sun hundred-million native completion and repaired replay at 2026-12-09 10:48:42 UTC
+
+Run 48240653215 completed with a final import-header failure. All 1,004 interval certificates, covering 99,803,552 ordinary inputs from 196444 through 100000000, passed. The only gaps are the five exceptional points, and all five original point proofs also passed. All six range aggregates passed. The final HundredMillionBudget file failed before elaboration because its module header imported ordinary Point files.
+
+Header repair f55e48b78827c91c34f4766f0500c94d45586ddb removes the module/public header markers. Every theorem signature and proof body is byte-identical. The raw native log and artifact identity are saved in that commit. Artifact 16272917429 contains the accepted receipts and has ZIP SHA256 ca6f012e153b265aba2d5fc5db4b82df2688a2afc4b794578aeece8873bbc621.
+
+Repaired source 81cd3ff73602d9af323e45ac23ae27be7cc24da2 is queued in run 48284908744, job 148236861190, workflow 767b06cfc3bf3fbf2f4fdddc871ef935920a225a. Full dispatch archive is 853a6cd73187ac06b980b03cacc45c962b91c986. The workflow now always archives native build outputs with compiler/source identities and file hashes. The accepted whole-prefix theorem remains at 30000000 until the repaired aggregate passes all four axiom audits.
