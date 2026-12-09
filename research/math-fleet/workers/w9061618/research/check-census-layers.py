@@ -12,14 +12,14 @@ import sys
 parser = ArgumentParser(description=__doc__)
 parser.add_argument("kernel", type=Path)
 parser.add_argument("evidence", type=Path)
-parser.add_argument("--depth", type=int, choices=range(1, 5), default=4)
+parser.add_argument("--depth", type=int, choices=range(1, 7), default=4)
 args = parser.parse_args()
 kernel = args.kernel.resolve()
 out = args.evidence.resolve()
 sources = Path(__file__).resolve().parent
 subprocess.run([sys.executable, str(sources/"make-census-edges.py"),
                 str(sources/"w632-original-enumerate.mjs"), str(out), str(args.depth)], check=True)
-counts = [(1,3,3), (3,12,12), (12,56,75), (56,223,418)]
+counts = [(1,3,3), (3,12,12), (12,56,75), (56,223,418), (223,1034,2466), (1034,4823,12568)]
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -70,3 +70,14 @@ for depth in range(1, args.depth+1):
         "parents":observed[0],"representatives":observed[1],"edges":observed[2],
         "checks":records},indent=2)+"\n")
     print(f"Depth {depth}: {observed} verified in {len(records)} modules", flush=True)
+
+if (out/"E19CensusInduction.olean").exists():
+    entries = []
+    for depth in range(1, args.depth+1):
+        name = f"E19CensusDepth{depth}"
+        entries.append(check(name+"Entries", [name+".regular_sources",name+".entry"]))
+    name = f"E19CensusFirst{args.depth}"
+    entries.append(check(name, [name+".covers"]))
+    (out/(name+"-receipt.json")).write_text(json.dumps(entries,indent=2)+"\n")
+else:
+    raise RuntimeError("numerical layer checks finished, missing structural induction object")
