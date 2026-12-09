@@ -12,9 +12,9 @@ theorem same_digits (n s t : Nat) (hs : s<5^n) (ht : t<5^n)
   induction n generalizing s t with
   | zero => simp only [Nat.pow_zero] at hs ht; omega
   | succ n ih =>
-    have heads : s%5=t%5 := by simpa [digit] using eq 0 (by omega)
+    have heads : s%5=t%5 := by simpa [digit] using eq 0 (Nat.zero_lt_succ n)
     have tails (i : Nat) (hi : i<n) : digit (s/5) i=digit (t/5) i := by
-      have more:=eq (i+1) (by omega)
+      have more:=eq (i+1) (Nat.succ_lt_succ hi)
       simpa only [digit,Nat.div_div_eq_div_mul,Nat.pow_succ,Nat.mul_comm 5] using more
     rw [Nat.pow_succ] at hs ht
     have left : s/5<5^n := by omega
