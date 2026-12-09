@@ -26,4 +26,31 @@ function resolver(data){
   return options.has(profile);
  };
 }
-module.exports={index,resolver,edges,canonical};
+
+function compile(A,order,data){
+ const book=new Map(data.entries),constraints=[],n=A.length;if(n!==6)throw Error('six-mark extension expected');
+ for(let omit=0;omit<6;omit++){
+   const scope=order.map((v,k)=>[v,k]).filter(([v])=>v!==omit),pins=scope.map(([v])=>v),positions=scope.map(([,k])=>k);
+   const raw=edges.map(([i,j])=>A[pins[i]][pins[j]]),c=canonical(raw),frame=c.maps[0],names=frame.labels;
+   const possible=Array.from({length:6},(_,i)=>new Uint8Array(7**i)),full=possible[5],all=127;
+   let oldMask=0;for(const v of raw)oldMask|=1<<v;
+   // Seven-color six-subsets need no membership in this smaller catalogue.
+   for(let code=0;code<16807;code++){let x=code,mask=oldMask;for(let k=0;k<5;k++){mask|=1<<(x%7);x=Math.floor(x/7);}if(mask===all)full[code]=1;}
+   const unused=Array.from({length:7},(_,j)=>j).filter(v=>!names.includes(v));
+   for(const option of book.get(c.key)||[]){
+     const v=Array.from(option,Number),count=1+Math.max(...v),assignment=names.slice();
+     function fill(remaining){
+       if(assignment.length===count){const x=Array(5);for(let j=0;j<5;j++)x[frame.pins[j]]=assignment[v[j]];let code=0;for(const a of x)code=7*code+a;full[code]=1;return;}
+       for(const a of remaining){assignment.push(a);fill(remaining.filter(z=>z!==a));assignment.pop();}
+     }fill(unused);
+   }
+   for(let depth=5;depth>0;depth--)for(let code=0;code<possible[depth].length;code++)if(possible[depth][code])possible[depth-1][Math.floor(code/7)]=1;
+   constraints.push({positions,possible});
+ }
+ return spokes=>{
+   for(const {positions,possible} of constraints){let depth=0,code=0;for(const k of positions){if(k>=spokes.length)break;depth++;code=7*code+spokes[k];}if(!possible[depth][code])return false;}
+   return true;
+ };
+}
+
+module.exports={index,resolver,edges,canonical,compile};
