@@ -2,6 +2,7 @@
 'use strict';
 function gcd(a,b){if(a<0n)a=-a;if(b<0n)b=-b;while(b){const t=a%b;a=b;b=t;}return a;}
 function field(poly){
+ if(poly.length===4)return require("./six-cubic-field.js").cubic(poly);
  const p=poly.map(BigInt),[p0,p1]=p,p2=p[2]||0n;
  function el(a,b=0n,d=1n){
   if(!p2&&b){a=a*p1-b*p0;d*=p1;b=0n;}
