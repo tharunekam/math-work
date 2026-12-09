@@ -1,4 +1,4 @@
-"""Measure the unchanged pure Lean pilot on the verified native Windows compiler."""
+"""Measure source-pinned pure Lean cases and retain original reduction diagnostics."""
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -12,14 +12,18 @@ import time
 
 ROOT = Path.cwd()
 DIRECTORY = Path("research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot")
-SOURCE_PIN = "44af312c4126766c2ff049f505f9ab9a318c6f10"
+SOURCE_PIN = "9be6c1819ab4c508276673b6582a45aa73f9720f"
 COMPILER_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 BRANCH = "research/math-fleet/w9061635"
 OUT = ROOT / "results" / "prefix-pilot"
 OUT.mkdir(parents=True, exist_ok=True)
 BUDGET_SECONDS = 600
+DEFINITION_CASES = {"OriginalPrefixPilotCore", "PrefixPilotOriginalDiagnostic", "PrefixPilotCore"}
 CASES = [
+    ("OriginalPrefixPilotCore", 0, 30),
+    ("PrefixPilotOriginalDiagnostic", 0, 30),
     ("PrefixPilotCore", 0, 90),
+    ("PrefixPilotSanity", 0, 30),
     ("PrefixPilot30000", 0, 90),
     ("PrefixPilot1000", 107, 120),
     ("PrefixPilot666", 478, 180),
@@ -161,7 +165,7 @@ def measure():
         axioms = {value.strip() for group in reports for value in group.split(",") if value.strip()}
         obj = OUT / (name + ".olean")
         passed = code == 0 and obj.is_file() and not timed_out and (
-            name == "PrefixPilotCore" or len(reports) == 1 and not axioms)
+            name in DEFINITION_CASES or len(reports) == 1 and not axioms)
         receipt["cases"][name] = {
             "command": command,
             "exit": code,
@@ -175,6 +179,7 @@ def measure():
             "child_maxrss_kib_cumulative": None,
             "resource_measurements_available": False,
             "representatives": representatives,
+            "kind": "definition_diagnostic" if name in DEFINITION_CASES else "kernel_proof",
             "axiom_reports": len(reports),
             "axioms": sorted(axioms),
             "stdout": stdout,
