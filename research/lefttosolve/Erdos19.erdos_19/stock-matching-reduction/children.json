@@ -13,7 +13,7 @@
       "theorem": "OMA.solution",
       "statement": "OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1_H3_R1.H1",
       "proof_file": "proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H3.R1.H1.lean",
-      "body": "∀ (P : Finset (Finset (Fin 13))) (S : Finset (Fin 13)),\n  (∀ A ∈ P, 2 ≤ A.card) →\n  (∀ A ∈ P, ∀ B ∈ P, A ≠ B → (A ∩ B).card ≤ 1) →\n  (∀ A ∈ P, A.card ≤ 5) → S.card ≤ 12 →\n  (∀ A ∈ P.filter (fun A => 3 ≤ A.card), A ⊆ S) →\n  (∑ A ∈ P.filter (fun A => 3 ≤ A.card), A.card.choose 2 - 1) ≤ 23 →\n  6 ≤ (P.filter fun A => 3 ≤ A.card).card → (P.filter fun A => 3 ≤ A.card).card ≤ 8 →\n  ∃ c : P → Fin 12, ∀ A B : P, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B"
+      "body": "∀ (P : Finset (Finset (Fin 13))) (S : Finset (Fin 13)),\n  (∀ A ∈ P, 2 ≤ A.card) →\n  (∀ A ∈ P, ∀ B ∈ P, A ≠ B → (A ∩ B).card ≤ 1) →\n  (∀ A ∈ P, A.card ≤ 5) → S.card ≤ 12 →\n  (∀ A ∈ P.filter (fun A => 3 ≤ A.card), A ⊆ S) →\n  (∑ A ∈ P.filter (fun A => 3 ≤ A.card), A.card.choose 2 - 1) ≤ 23 →\n  (P.filter fun A => 3 ≤ A.card).card = 6 →\n  ∃ c : P → Fin 12, ∀ A B : P, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B"
     },
     {
       "step": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H3.R1.H2",

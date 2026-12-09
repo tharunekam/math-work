@@ -68,24 +68,13 @@ private theorem pencil_bound {F : Finset (Finset α)} {S : Finset α}
     _ = (F.biUnion fun A => A.erase x).card := (Finset.card_biUnion dis).symm
     _ ≤ (S.erase x).card := Finset.card_le_card sub
 
-/-- An intersecting linear family of triples without a common point has
-at most seven members. Choose one triple and count the other triples meeting it. -/
-private theorem nonpencil_bound {F : Finset (Finset α)}
-    (triple : ∀ A∈F, A.card=3)
-    (linear : ∀ A∈F, ∀ B∈F, A≠B → (A∩B).card≤1)
-    (meets : ∀ A∈F, ∀ B∈F, ∃ p∈A, p∈B)
-    (nocenter : ¬∃ x, ∀ A∈F, x∈A) (nonempty : F.Nonempty) :
-    F.card≤7 := by
+private theorem count_through_triple {F : Finset (Finset α)} {B : Finset α} (hb : B∈F)
+    (three : B.card=3) (meets : ∀ A∈F, ∀ C∈F, ∃ p∈A, p∈C)
+    (star : ∀ x∈B, (F.filter fun A => x∈A).card≤3) : F.card≤7 := by
   classical
-  obtain ⟨B,hb⟩ := nonempty
   let neighbors (x : α) := (F.filter (fun A => x∈A)).erase B
   have small (x : α) (hx : x∈B) : (neighbors x).card≤2 := by
-    have miss : ∃ A∈F, x∉A := by
-      by_contra! h
-      exact nocenter ⟨x,h⟩
-    obtain ⟨A,ha,notx⟩ := miss
-    have bound := star_le linear meets x ha notx
-    rw [triple A ha] at bound
+    have h:=star x hx
     dsimp [neighbors]
     rw [Finset.card_erase_of_mem (Finset.mem_filter.mpr ⟨hb,hx⟩)]
     omega
@@ -98,9 +87,27 @@ private theorem nonpencil_bound {F : Finset (Finset α)}
     _ ≤ (B.biUnion neighbors).card := Finset.card_le_card sub
     _ ≤ ∑ x∈B,(neighbors x).card := Finset.card_biUnion_le
     _ ≤ ∑ _x∈B, (2:ℕ) := Finset.sum_le_sum small
-    _ = 6 := by simp [triple B hb]
+    _ = 6 := by simp [three]
   have erase := Finset.card_erase_add_one hb
   omega
+
+/-- An intersecting linear family of triples without a common point has
+at most seven members. Choose one triple and count the other triples meeting it. -/
+private theorem nonpencil_bound {F : Finset (Finset α)}
+    (triple : ∀ A∈F, A.card=3)
+    (linear : ∀ A∈F, ∀ B∈F, A≠B → (A∩B).card≤1)
+    (meets : ∀ A∈F, ∀ B∈F, ∃ p∈A, p∈B)
+    (nocenter : ¬∃ x, ∀ A∈F, x∈A) (nonempty : F.Nonempty) :
+    F.card≤7 := by
+  classical
+  obtain ⟨B,hb⟩ := nonempty
+  apply count_through_triple hb (triple B hb) meets
+  intro x _
+  have miss : ∃ A∈F, x∉A := by
+    by_contra! h
+    exact nocenter ⟨x,h⟩
+  obtain ⟨A,ha,notx⟩ := miss
+  exact (star_le linear meets x ha notx).trans (triple A ha).le
 
 /-- Eight linear triples on at most twelve sites contain two disjoint triples. -/
 theorem disjoint_of_eight {F : Finset (Finset α)} {S : Finset α}
@@ -182,6 +189,54 @@ theorem disjoint_within_budget {F : Finset (Finset α)} {S : Finset α}
     (fun A h B j => linear A (Finset.mem_filter.mp h).1 B (Finset.mem_filter.mp j).1) eight
   exact ⟨A,(Finset.mem_filter.mp ha).1,B,(Finset.mem_filter.mp hb).1,
     (Finset.mem_filter.mp ha).2,(Finset.mem_filter.mp hb).2,ne,dis⟩
+
+/-- Six triples already force the absence of a common site on at most twelve
+sites. If eight arbitrary large blocks were pairwise intersecting, all their
+point degrees would then be at most three, using an avoiding triple. -/
+theorem some_disjoint_of_six_triples {F : Finset (Finset α)} {S : Finset α}
+    (sites : S.card≤12) (inside : ∀ A∈F, A⊆S)
+    (large : ∀ A∈F, 3≤A.card)
+    (linear : ∀ A∈F, ∀ B∈F, A≠B → (A∩B).card≤1)
+    (six : 6≤(F.filter fun A => A.card=3).card) (eight : 8≤F.card) :
+    ∃ A∈F, ∃ B∈F, A≠B ∧ Disjoint A B := by
+  classical
+  let T:=F.filter fun A => A.card=3
+  have size : 6≤T.card := six
+  obtain ⟨B,hb⟩ := Finset.card_pos.mp (show 0<T.card by omega)
+  have b:=Finset.mem_filter.mp hb
+  have avoid (x : α) : ∃ A∈T, x∉A := by
+    by_contra! common
+    have petal := pencil_bound (F:=T) (fun A h => inside A (Finset.mem_filter.mp h).1)
+      (fun A h => (Finset.mem_filter.mp h).2)
+      (fun A h C j => linear A (Finset.mem_filter.mp h).1 C (Finset.mem_filter.mp j).1) x common
+    have xs := inside B b.1 (common B hb)
+    have erase := Finset.card_erase_add_one xs
+    omega
+  by_contra failed
+  have meets (A : Finset α) (ha : A∈F) (C : Finset α) (hc : C∈F) : ∃ p∈A, p∈C := by
+    by_cases same : A=C
+    · subst C
+      obtain ⟨p,h⟩ := Finset.card_pos.mp (show 0<A.card by have n:=large A ha; omega)
+      exact ⟨p,h,h⟩
+    · by_contra! empty
+      apply failed
+      refine ⟨A,ha,C,hc,same,Finset.disjoint_left.mpr ?_⟩
+      intro x hx hy
+      exact empty x hx hy
+  have cap := count_through_triple b.1 b.2 meets (fun x _ => by
+    obtain ⟨A,ha,xmiss⟩ := avoid x
+    have data:=Finset.mem_filter.mp ha
+    exact (star_le linear meets x data.1 xmiss).trans data.2.le)
+  omega
+
+theorem disjoint_at_eight {F : Finset (Finset α)} {S : Finset α}
+    (sites : S.card≤12) (inside : ∀ A∈F, A⊆S) (large : ∀ A∈F, 3≤A.card)
+    (linear : ∀ A∈F, ∀ B∈F, A≠B → (A∩B).card≤1)
+    (budget : (∑ A∈F, A.card.choose 2-1)≤23) (eight : 8≤F.card) :
+    ∃ A∈F, ∃ B∈F, A≠B ∧ Disjoint A B := by
+  apply some_disjoint_of_six_triples sites inside large linear _ eight
+  have bound:=triple_penalty large
+  omega
 
 end E19DisjointTriples
 
@@ -279,32 +334,35 @@ theorem restore (L R : Finset (Finset (Fin 13)))
     · exact matching _ (removed A ha) _ (removed B hb)
         (fun h => diff (Subtype.ext h)) overlap
 
-theorem choose_removed (F : Finset (Finset (Fin 13))) (S : Finset (Fin 13))
-    (sites : S.card ≤ 12) (inside : ∀ a ∈ F, a ⊆ S)
-    (large : ∀ a ∈ F, 3 ≤ a.card)
+theorem choose_removed (k : Nat) (F : Finset (Finset (Fin 13))) (S : Finset (Fin 13))
+    (sites : S.card ≤ 12) (inside : ∀ a ∈ F, a ⊆ S) (large : ∀ a ∈ F, 3 ≤ a.card)
     (linear : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → (a ∩ b).card ≤ 1)
     (paid : (∑ a ∈ F, a.card.choose 2 - 1) ≤ 23)
-    (low : 9 ≤ F.card) (high : F.card ≤ 11) :
-    ∃ R ⊆ F, (F \ R).card = 9 ∧ ∀ a ∈ R, ∀ b ∈ R, a ≠ b → ¬ (a ∩ b).Nonempty := by
+    (base : 6 ≤ k) (low : k ≤ F.card) (high : F.card ≤ k+2) :
+    ∃ R ⊆ F, (F \ R).card = k ∧ ∀ a ∈ R, ∀ b ∈ R, a ≠ b → ¬ (a ∩ b).Nonempty := by
   classical
-  by_cases nine : F.card = 9
+  by_cases same : F.card = k
   · refine ⟨∅,Finset.empty_subset _,?_,?_⟩
-    · simpa using nine
+    · simpa using same
     · simp
-  obtain ⟨a,ha,b,hb,_,_,ab,dis⟩ :=
-    E19DisjointTriples.disjoint_within_budget sites inside large linear paid low
-  by_cases ten : F.card = 10
-  · have sub : ({a} : Finset _) ⊆ F := Finset.singleton_subset_iff.mpr ha
+  by_cases one : F.card = k+1
+  · obtain ⟨a,ha⟩ := Finset.card_pos.mp (by omega : 0 < F.card)
+    have sub : ({a} : Finset _) ⊆ F := Finset.singleton_subset_iff.mpr ha
     refine ⟨{a},sub,?_,?_⟩
-    · rw [Finset.card_sdiff_of_subset sub,ten,Finset.card_singleton]
+    · rw [Finset.card_sdiff_of_subset sub,Finset.card_singleton]
+      omega
     · intro x hx y hy neq
       exact False.elim (neq ((Finset.mem_singleton.mp hx).trans (Finset.mem_singleton.mp hy).symm))
-  · have eleven : F.card = 11 := by omega
+  · have two : F.card = k+2 := by omega
+    have eight : 8 ≤ F.card := by omega
+    obtain ⟨a,ha,b,hb,ab,dis⟩ :=
+      E19DisjointTriples.disjoint_at_eight sites inside large linear paid eight
     have sub : ({a,b} : Finset _) ⊆ F :=
       Finset.insert_subset_iff.mpr ⟨ha,Finset.singleton_subset_iff.mpr hb⟩
+    have card : ({a,b} : Finset _).card = 2 := by simp [ab]
     refine ⟨{a,b},sub,?_,?_⟩
-    · rw [Finset.card_sdiff_of_subset sub,eleven]
-      simp [ab]
+    · rw [Finset.card_sdiff_of_subset sub,card]
+      omega
     · intro x hx y hy neq
       simp only [Finset.mem_insert,Finset.mem_singleton] at hx hy
       rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
@@ -327,7 +385,7 @@ def H1 : Prop := ∀ (P : Finset (Finset (Fin 13))) (S : Finset (Fin 13)),
   (∀ A ∈ P, A.card ≤ 5) → S.card ≤ 12 →
   (∀ A ∈ P.filter (fun A => 3 ≤ A.card), A ⊆ S) →
   (∑ A ∈ P.filter (fun A => 3 ≤ A.card), A.card.choose 2 - 1) ≤ 23 →
-  6 ≤ (P.filter fun A => 3 ≤ A.card).card → (P.filter fun A => 3 ≤ A.card).card ≤ 8 →
+  (P.filter fun A => 3 ≤ A.card).card = 6 →
   ∃ c : P → Fin 12, ∀ A B : P, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B
 
 def H2 : Prop := ∀ (P : Finset (Finset (Fin 13))) (S : Finset (Fin 13)),
@@ -349,33 +407,40 @@ theorem main : H1 → H2 → OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H
     intro v hv
     exact Finset.mem_biUnion.mpr ⟨A,ha,hv⟩
   have paid : (∑ A ∈ F, A.card.choose 2 - 1) ≤ 23 := E19PartialFamilies.budget minimum linear covers many
+  let k := if F.card ≤ 8 then 6 else 9
+  have lowerF : 6 ≤ F.card := left
+  have upperF : F.card ≤ 11 := right
+  have size : 6 ≤ k ∧ k ≤ F.card ∧ F.card ≤ k+2 := by
+    dsimp [k]
+    split <;> omega
+  obtain ⟨R,_,remaining,matching⟩ :=
+    E19PartialFamilies.choose_removed k F S cardS inside (fun _ h => (Finset.mem_filter.mp h).2)
+      (fun _ ha _ hb => linear _ (Finset.mem_filter.mp ha).1 _ (Finset.mem_filter.mp hb).1)
+      paid size.1 size.2.1 size.2.2
+  let P := L \ R
+  have subset (A : Finset (Fin 13)) (ha : A ∈ P) : A ∈ L := (Finset.mem_sdiff.mp ha).1
+  have ident : P.filter (fun A => 3 ≤ A.card) = F \ R := by
+    ext A
+    simp only [P,F,Finset.mem_filter,Finset.mem_sdiff]
+    tauto
+  have smallF : F \ R ⊆ F := fun _ h => (Finset.mem_sdiff.mp h).1
+  have insideP : ∀ A ∈ P.filter (fun A => 3 ≤ A.card), A ⊆ S := by
+    rw [ident]
+    exact fun A ha => inside A (smallF ha)
+  have paidP : (∑ A ∈ P.filter (fun A => 3 ≤ A.card), A.card.choose 2 - 1) ≤ 23 := by
+    rw [ident]
+    exact (Finset.sum_le_sum_of_subset_of_nonneg smallF (fun _ _ _ => Nat.zero_le _)).trans paid
+
+  have rankP : (P.filter fun A => 3 ≤ A.card).card = k := by rwa [ident]
+  apply E19PartialFamilies.restore L R _ matching
   by_cases low : F.card ≤ 8
-  · obtain ⟨c,correct⟩ := lower L S minimum linear upper cardS inside paid left low
-    refine ⟨fun A => (c A).castSucc,?_⟩
-    intro A B ne meet eq
-    exact correct A B ne meet (Fin.ext (congrArg Fin.val eq))
-  · have h9 : 9 ≤ F.card := by omega
-    obtain ⟨R,sub,remaining,matching⟩ :=
-      E19PartialFamilies.choose_removed F S cardS inside (fun _ h => (Finset.mem_filter.mp h).2)
-        (fun _ ha _ hb => linear _ (Finset.mem_filter.mp ha).1 _ (Finset.mem_filter.mp hb).1)
-        paid h9 right
-    let P := L \ R
-    have subset (A : Finset (Fin 13)) (ha : A ∈ P) : A ∈ L := (Finset.mem_sdiff.mp ha).1
-    have ident : P.filter (fun A => 3 ≤ A.card) = F \ R := by
-      ext A
-      simp only [P,F,Finset.mem_filter,Finset.mem_sdiff]
-      tauto
-    have smallF : F \ R ⊆ F := fun _ h => (Finset.mem_sdiff.mp h).1
-    have insideP : ∀ A ∈ P.filter (fun A => 3 ≤ A.card), A ⊆ S := by
-      rw [ident]
-      exact fun A ha => inside A (smallF ha)
-    have paidP : (∑ A ∈ P.filter (fun A => 3 ≤ A.card), A.card.choose 2 - 1) ≤ 23 := by
-      rw [ident]
-      exact (Finset.sum_le_sum_of_subset_of_nonneg smallF (by intros; omega)).trans paid
-    have rankP : (P.filter fun A => 3 ≤ A.card).card = 9 := by rwa [ident]
-    apply E19PartialFamilies.restore L R _ matching
+  · have six : (P.filter fun A => 3 ≤ A.card).card = 6 := by simpa [k,low] using rankP
+    exact lower P S (fun A ha => minimum A (subset A ha))
+      (fun A ha B hb => linear A (subset A ha) B (subset B hb))
+      (fun A ha => upper A (subset A ha)) cardS insideP paidP six
+  · have rankNine : (P.filter fun A => 3 ≤ A.card).card = 9 := by simpa [k,low] using rankP
     exact nine P S (fun A ha => minimum A (subset A ha))
       (fun A ha B hb => linear A (subset A ha) B (subset B hb))
-      (fun A ha => upper A (subset A ha)) cardS insideP paidP rankP
+      (fun A ha => upper A (subset A ha)) cardS insideP paidP rankNine
 
 end OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1_H3_R1
