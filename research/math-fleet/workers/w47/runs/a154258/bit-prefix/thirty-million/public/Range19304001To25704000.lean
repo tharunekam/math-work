@@ -1,0 +1,18 @@
+module
+
+public import CertifiedRange
+import Range19304001To20104000
+import Range20104001To20904000
+import Range20904001To21704000
+import Range21704001To22504000
+import Range22504001To23304000
+import Range23304001To24104000
+import Range24104001To24904000
+import Range24904001To25704000
+
+public section
+namespace A154258.SegmentedPrimeCover
+theorem range_19304001_25704000 : Covers 196443 19304001 25704000 :=
+  (join (b := 22504000) (join (b := 20904000) (join (b := 20104000) range_19304001_20104000 range_20104001_20904000) (join (b := 21704000) range_20904001_21704000 range_21704001_22504000)) (join (b := 24104000) (join (b := 23304000) range_22504001_23304000 range_23304001_24104000) (join (b := 24904000) range_24104001_24904000 range_24904001_25704000)))
+#print axioms range_19304001_25704000
+end A154258.SegmentedPrimeCover
