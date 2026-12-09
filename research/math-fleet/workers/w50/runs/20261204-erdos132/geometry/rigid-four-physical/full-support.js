@@ -11,7 +11,22 @@ function support(model,M,name,shallow){
  const first=1,second=[2,3,4].find(i=>!zero(sub(mul(P[first][1],P[i][0]),mul(P[first][0],P[i][1]))));
  assert(second!==undefined);const [u,v]=P[first],[s,t]=P[second],iv=div(O,sub(mul(v,s),mul(u,t)));
  const idx=new Map(),generics=[],gh=[],uv=[],finite=[],possibleHigh=[],walls=new Map(),carrier=new Map();
- function common(a,b){let A=key(a),B=key(b);if(A>B)[A,B]=[B,A];const label=A+'|'+B;if(!idx.has(label))idx.set(label,gcd(a,b));return idx.get(label);}
+ const fast=M.primes?M.primes().slice(0,2):[],reductions=fast.map(()=>new Map());
+ function common(a,b){
+  if(!a.length||!b.length)return gcd(a,b);
+  const A=key(a),B=key(b),label=A<B?A+'|'+B:B+'|'+A;if(idx.has(label))return idx.get(label);
+  for(let i=0;i<fast.length;i++){
+   const z=fast[i],cache=reductions[i],reduce=(f,k)=>{if(!cache.has(k))cache.set(k,f.map(c=>K.specialize(c,z.w,z.p,z.mod,z.inv)));return cache.get(k).slice();};
+   let x,y;try{x=reduce(a,A);y=reduce(b,B);}catch(e){if(e.message==='prime denominator')continue;throw e;}
+   // The monic candidate x keeps its degree, hence its roots are integral
+   // at this good prime. A unit residue gcd implies a unit exact gcd.
+   if(!x.at(-1))continue;while(y.length&&!y.at(-1))y.pop();
+   while(y.length){const iv=z.inv(y.at(-1));while(x.length>=y.length){const j=x.length-y.length,c=x.at(-1)*iv%z.p;
+    for(let k=0;k<y.length;k++)x[j+k]=z.mod(x[j+k]-c*y[k]);while(x.length&&!x.at(-1))x.pop();}[x,y]=[y,x];}
+   if(x.length===1){idx.set(label,[O]);return [O];}break;
+  }
+  const g=gcd(a,b);idx.set(label,g);return g;
+ }
  let checked=0;
  for(let a=0;a<8;a++)for(let b=0;b<8;b++)for(let c=0;c<8;c++){
   checked++;const f=plus(minus(hues[a],hues[b]),J),g=plus(minus(hues[a],hues[c]),J);
