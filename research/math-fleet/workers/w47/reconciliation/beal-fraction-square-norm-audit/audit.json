@@ -1,0 +1,59 @@
+{
+  "owner_source_commit": "3622fa5cd67d46e2343017a17247c641f99e590b",
+  "review_type": "Independent static mathematics and pinned Mathlib API review",
+  "native_acceptance": "PENDING",
+  "source_files": [
+    {
+      "path": "research/math-fleet/workers/w9061636/lean/FiveFractionSquareNorm.lean",
+      "sha256": "a7546229f528cb5258b34d0eabe5a17880ae70e12744339ed080949412ba62d7",
+      "audits": 2
+    },
+    {
+      "path": "research/math-fleet/workers/w9061636/lean/FiveCorrespondenceIrreducible.lean",
+      "sha256": "b5cc05d05f41aef43717ca54193633056020bfc001e1f6116efa7b9566574e51",
+      "audits": 5
+    }
+  ],
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "api_checks": [
+    {
+      "file": "Mathlib/RingTheory/Localization/FractionRing.lean",
+      "line": 260,
+      "declaration": "IsFractionRing.div_surjective",
+      "verified_direction": "algebraMap u / algebraMap v = x with regular v",
+      "sha256": "9a2eb816e65ada71fd158e5242f01193222f841ee4769be45d0f99919d930930"
+    },
+    {
+      "file": "Mathlib/Algebra/QuadraticAlgebra/Basic.lean",
+      "line": 299,
+      "declaration": "QuadraticAlgebra.norm_mem_nonZeroDivisors_iff",
+      "verified_direction": "norm v is regular iff v is regular, so .mpr regular supplies the norm denominator",
+      "sha256": "0cdb07cb3e3a031d1164bb5eff4f680d2feb836dc5d29edb23f5691a66a6b848"
+    },
+    {
+      "file": "Mathlib/RingTheory/IntegralClosure/IntegrallyClosed.lean",
+      "line": 252,
+      "declaration": "IsIntegrallyClosed.exists_algebraMap_eq_of_isIntegral_pow",
+      "verified_direction": "A positive integral power in the domain makes its fraction-field root an image of the domain"
+    },
+    {
+      "file": "Mathlib/Algebra/Polynomial/SpecificDegree.lean",
+      "line": 58,
+      "declaration": "Polynomial.irreducible_of_degree_le_three_of_not_isRoot",
+      "verified_direction": "Nat-degree in [1,3] and absence of roots imply irreducibility"
+    }
+  ],
+  "mathematical_checks": [
+    "The represented equation x²=j(z) yields u²=zv² by injection after clearing a nonzero denominator.",
+    "Multiplicativity of the quadratic norm gives N(u)²=N(z)N(v)² with N(v) nonzero.",
+    "Integral closedness reflects the resulting square in FractionRing R to a square in R.",
+    "The doubleCover coordinate is the pair of constant and ordinate discriminant components, with quadratic relation y²=P.",
+    "Its norm is constant²−P·ordinate², matching the independently computed discriminant norm polynomial.",
+    "The function-field contradiction uses the same A,B,r and exact P=Frey polynomial model, A≠0 and r²=5.",
+    "The proposed quadratic has exactly the registered correspondence coefficients. Its root would yield the square (2as+b)²=b²−4ac.",
+    "The leading coefficient 4s² is nonzero using injection of both generic abscissa and characteristic-zero constants."
+  ],
+  "static_issues_found": [],
+  "map_ofNat_review": "The related native failure reported by root was resolved by adding explicit map_ofNat. These two sites in the inspected irreducibility source already use it.",
+  "dependencies": "The underlying polynomial obstruction has its own owner-managed native repair. Full acceptance of this seven-audit extension remains pending."
+}

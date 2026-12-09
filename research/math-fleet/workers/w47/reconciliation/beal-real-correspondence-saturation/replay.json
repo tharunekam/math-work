@@ -1,0 +1,186 @@
+{
+  "saturationChecks": [
+    {
+      "name": "saturated_relation_identity",
+      "goal": "(v + r * A) * correspondence A r s v z - s * saturatedCorrespondence A B r s v z",
+      "certificate": "-(r + 1) * z * point + A * z * (A - v) * square_root",
+      "residual_terms": 0
+    },
+    {
+      "name": "saturated_boundary_value",
+      "goal": "saturatedCorrespondence A B r 0 (r * A) z - 4 * (r + 1) * (5 * A ^ 2 - 3 * B * z)",
+      "certificate": "2 * (r + 2) * A ^ 2 * square_root",
+      "residual_terms": 0
+    },
+    {
+      "name": "conjugate_boundary_correspondence",
+      "goal": "correspondence A r 0 (-r * A) z - 2 * r * (r + 1) * A * z",
+      "certificate": "-(A * z) * square_root",
+      "residual_terms": 0
+    },
+    {
+      "name": "conjugate_boundary_denominator",
+      "goal": "ordinateDenominator A r 0 (-r * A) z + 2 * r * A",
+      "certificate": "0",
+      "residual_terms": 0
+    },
+    {
+      "name": "conjugate_boundary_numerator",
+      "goal": "ordinateNumerator A B r 0 (-r * A) 0 - 20 * A ^ 2",
+      "certificate": "(4 - r) * A ^ 2 * square_root",
+      "residual_terms": 0
+    },
+    {
+      "name": "conjugate_boundary_second_ordinate",
+      "goal": "ordinateNumerator A B r 0 (-r * A) 0 - (-r * A) * (2 * ordinateDenominator A r 0 (-r * A) 0)",
+      "certificate": "-(r * A ^ 2) * square_root",
+      "residual_terms": 0
+    }
+  ],
+  "boundaryChecks": [
+    {
+      "name": "boundary_point_on_curve",
+      "goal": "(r * A) ^ 2 - freyValue A B 0",
+      "certificate": "A ^ 2 * square_root",
+      "residual_terms": 0
+    },
+    {
+      "name": "boundary_correspondence_zero",
+      "goal": "correspondence A r 0 (r * A) z",
+      "certificate": "-(A * z) * square_root",
+      "residual_terms": 0
+    },
+    {
+      "name": "boundary_denominator_zero",
+      "goal": "ordinateDenominator A r 0 (r * A) z",
+      "certificate": "0",
+      "residual_terms": 0
+    },
+    {
+      "name": "boundary_numerator_value",
+      "goal": "ordinateNumerator A B r 0 (r * A) z - 2 * (r + 1) * (3 * B * z - 5 * A ^ 2)",
+      "certificate": "-(r + 2) * A ^ 2 * square_root",
+      "residual_terms": 0
+    },
+    {
+      "name": "boundary_norm_factor_value",
+      "goal": "denominatorNormFactor A r 0 (r * A) - 2 * (5 - r) * A",
+      "certificate": "3 * A * square_root",
+      "residual_terms": 0
+    }
+  ],
+  "arithmetic": "Exact sparse multivariate integer polynomials",
+  "variables": [
+    "A",
+    "B",
+    "r",
+    "s",
+    "v",
+    "z₁",
+    "z₂"
+  ],
+  "parsed_definitions": {
+    "freyValue": {
+      "args": [
+        "A",
+        "B",
+        "x"
+      ],
+      "body": "x ^ 6 + 10 * A * x ^ 3 + 12 * B * x + 5 * A ^ 2"
+    },
+    "correspondence": {
+      "args": [
+        "A",
+        "r",
+        "s",
+        "v",
+        "z"
+      ],
+      "body": "4 * s ^ 2 * z ^ 2 +\n    (-(r + 1) * v + (r - 3) * s ^ 3 + (r + 5) * A) * z +\n    (r - 1) * s * v + (r - 1) * s ^ 4 + (3 * r + 5) * A * s"
+    },
+    "correspondenceLinearCoefficient": {
+      "args": [
+        "A",
+        "r",
+        "s",
+        "v"
+      ],
+      "body": "-(r + 1) * v + (r - 3) * s ^ 3 + (r + 5) * A"
+    },
+    "ordinateDenominator": {
+      "args": [
+        "A",
+        "r",
+        "s",
+        "v",
+        "z"
+      ],
+      "body": "v + (2 * r - 1) * s ^ 3 - r * A + (1 - r) * s ^ 2 * z"
+    },
+    "denominatorConjugate": {
+      "args": [
+        "A",
+        "r",
+        "s",
+        "v",
+        "z"
+      ],
+      "body": "4 * s ^ 2 * (v + (2 * r - 1) * s ^ 3 - r * A - (1 - r) * s ^ 2 * z) -\n    (1 - r) * s ^ 2 * correspondenceLinearCoefficient A r s v"
+    },
+    "denominatorNormFactor": {
+      "args": [
+        "A",
+        "r",
+        "s",
+        "v"
+      ],
+      "body": "(r - 5) * A + (3 * r + 5) * s ^ 3 + 3 * (r - 1) * v"
+    },
+    "ordinateNumerator": {
+      "args": [
+        "A",
+        "B",
+        "r",
+        "s",
+        "v",
+        "z"
+      ],
+      "body": "-v * (8 * s * z ^ 2 + 3 * (r - 3) * s ^ 2 * z +\n    (r - 1) * v + 4 * (r - 1) * s ^ 3 + (3 * r + 5) * A) +\n    (3 * s ^ 5 + 15 * A * s ^ 2 + 6 * B) * ((r + 1) * z - (r - 1) * s)"
+    },
+    "saturatedCorrespondence": {
+      "args": [
+        "A",
+        "B",
+        "r",
+        "s",
+        "v",
+        "z"
+      ],
+      "body": "(v + r * A) *\n    (4 * s * z ^ 2 + (r - 3) * s ^ 2 * z +\n      (r - 1) * v + (r - 1) * s ^ 3 + (3 * r + 5) * A) -\n    (r + 1) * (12 * B + 10 * A * s ^ 2 + s ^ 5) * z"
+    }
+  },
+  "parsed_certificates": [
+    "s ^ 2 * (-r * A ^ 2 + (4 * r - 6) * A * s ^ 3 + (r + 1) * A * v +\n      (3 * r + 4) * s ^ 6 - (r + 1) * s ^ 3 * v - v ^ 2) * square_root -\n    ((1 - r) * s ^ 2) ^ 2 * relation",
+    "(z₁ - z₂) * (1 - r) * vieta +\n      (z₁ - z₂) * (s ^ 3 + A - v) * square_root"
+  ],
+  "identities": [
+    {
+      "name": "denominator_norm",
+      "left_terms": 35,
+      "right_terms": 35,
+      "residual_terms": 0
+    },
+    {
+      "name": "weighted_denominator_difference",
+      "left_terms": 12,
+      "right_terms": 12,
+      "residual_terms": 0
+    }
+  ],
+  "native_status": "PENDING",
+  "source_sha256": [
+    "6d2d0ad050ac48f340595dd717d2f382dd793d393af61851130ac66e4955e457",
+    "9acc1255642483be5b379ee18316845d53b8a8edd0f59a7ec780a768ba1f6f82",
+    "8245dc04013a9d999770bba57a6000be5b8d7a3f52b46a260ea575676a488f87"
+  ]
+}
