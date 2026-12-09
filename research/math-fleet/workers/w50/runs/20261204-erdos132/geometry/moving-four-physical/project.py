@@ -114,11 +114,25 @@ class Project:
     if len(allid)+len(universal)>=11:
       for i,j in combinations(curves,2):pairwalls.update(self.pair(i,j))
     cand.update(pairwalls)
+    # Active curve words use a single marker coordinate. Having chosen one
+    # curve, every other active curve must share an angular resultant factor.
+    before=sorted(cand,key=lambda h:(len(h),h));fiberBounds=[]
+    for h in before:
+      finite=set(universal)|fs.get(h,set())
+      bound=len(finite)
+      for i in curves:
+        compatible=set(branches[i])
+        for j in curves:
+          if i!=j and h in self.pair(i,j):compatible.update(branches[j])
+        bound=max(bound,len(finite|compatible))
+      fiberBounds.append(bound)
+    cand={h for h,b in zip(before,fiberBounds) if b>=11}
     return dict(model=self.m,chart=self.name,colors=len(self.H),reference=self.ref,universal=universal,
       commonCurveMaximum=qmax,genericBound=6+len(universal)+qmax,
       positiveDimensionalCandidate=bool(len(universal)+qmax>=11),
       genericCurves=[dict(form=str(self.pol[q]),words=sorted(branches[q])) for q in curves],
       firstResultants=len(self.rc),finitePerWordSupports=len(fs),genericCrossingPolynomials=sorted(pairwalls),
+      coarsePhaseBounds=[dict(h=h,wordCap=b) for h,b in zip(before,fiberBounds)],
       firstCoordinate=sorted(cand,key=lambda h:(len(h),h)))
 if __name__=='__main__':
  m=int(sys.argv[1]);c=sys.argv[2];r=Project(m,c).run();f=P/f'angular-{m}-{c}.json'
