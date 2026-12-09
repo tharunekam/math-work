@@ -6,8 +6,8 @@ namespace A154258.TenFactorProgressions
 
 open TenFactorSampleValues TenFactorSampleCollisions TenFactorProgressionResidues
 
-/-- Every sufficiently long odd-modulus progression with at most nine prime factors
-contains a repeated odd-prime witness with both original admissibility conditions. -/
+/-- Any odd-modulus progression with at most nine distinct prime factors contains
+arbitrarily large inputs with a repeated admissible odd-prime witness. -/
 theorem repeated_witness_above (modulus inputResidue : Nat)
     (odd_modulus : Odd modulus) (few_factors : modulus.primeFactors.card ≤ 9)
     (bound : Nat) :
