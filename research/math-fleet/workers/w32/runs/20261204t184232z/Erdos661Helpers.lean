@@ -8798,21 +8798,23 @@ theorem nonparallel_recurrence_step (q c a b x y z : ℤ) (k : ℕ)
 
 /-- Every coordinate in the interior of a rotation chain gains a power per layer. -/
 theorem nonparallel_chain_interior (q c r s : ℤ) (u : ℕ → ℤ) (N : ℕ)
-    (hbez : r*c+s*q=1)
-    (hrec : ∀ i : ℕ, i+2 ≤ N → c*u (i+1)=q*(u i+u (i+2)))
-    (k i : ℕ) (hlo : k≤i) (hhi : i+k≤N) :
-    q^k ∣ u i := by
+    (hbez : r * c + s * q = 1)
+    (hrec : ∀ (j : ℕ), j + 2 ≤ N →
+      c * (u (j + 1)) = q * ((u j) + (u (j + 2))))
+    (k i : ℕ) (hlo : k ≤ i) (hhi : i + k ≤ N) :
+    (q ^ k) ∣ (u i) := by
   induction k generalizing i with
   | zero => simp
   | succ k ih =>
-    obtain ⟨a,b,hab⟩ := nonparallel_bezout_power q c r s hbez (k+1)
-    have hleft := ih (i-1) (by omega) (by omega)
-    have hright := ih (i+1) (by omega) (by omega)
-    have hr := hrec (i-1) (by omega)
-    have h1 : i-1+1=i := by omega
-    have h2 : i-1+2=i+1 := by omega
-    rw [h1,h2] at hr
-    exact nonparallel_recurrence_step q c a b _ _ _ k hab hr hleft hright
+    obtain ⟨a, b, hab⟩ := nonparallel_bezout_power q c r s hbez (k + 1)
+    have hleft : q ^ k ∣ u (i - 1) := ih (i - 1) (by omega) (by omega)
+    have hright : q ^ k ∣ u (i + 1) := ih (i + 1) (by omega) (by omega)
+    have hstep := hrec (i - 1) (by omega)
+    have h1 : (i - 1) + 1 = i := by omega
+    have h2 : (i - 1) + 2 = i + 1 := by omega
+    rw [h1, h2] at hstep
+    exact nonparallel_recurrence_step q c a b (u (i - 1)) (u i)
+      (u (i + 1)) k hab hstep hleft hright
 
 /-- One integral rotation step forces its denominator to divide the input norm. -/
 theorem nonparallel_integral_step_norm (q a b r s x y u v : ℤ)
