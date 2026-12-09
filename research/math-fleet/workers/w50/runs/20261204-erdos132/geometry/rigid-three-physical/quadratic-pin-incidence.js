@@ -47,7 +47,15 @@ function grade(model,slots,raw,extra,pinOnly=false,trackConstants=false,opt={}){
  const fpow=(t,n)=>{let s=1;for(t=mod(t);n;n=Math.floor(n/2)){if(n%2)s=mod(s*t);t=mod(t*t);}return s;};
  const inv=a=>{assert(mod(a));return fpow(a,p-2);},ev=a=>A.specialize(a,w,p,mod,inv);
  let nr=2;while(fpow(nr,(p-1)/2)!==p-1)nr++;
- const sqrt=new Map();for(let a=0;a<p;a++)sqrt.set(mod(a*a),a);
+ const sqrt=new Map();
+ if(opt.fastSquareRoot){
+  const cache=new Map();
+  function root(a){if(cache.has(a))return cache.get(a);if(!a)return 0;if(fpow(a,(p-1)/2)!==1)return null;
+   let q=p-1,s=0;while(!(q%2)){s++;q/=2;}let cc=fpow(nr,q),x=fpow(a,(q+1)/2),t=fpow(a,q),m=s;
+   while(t!==1){let i=1,u=mod(t*t);while(u!==1){u=mod(u*u);i++;}const b=fpow(cc,2**(m-i-1));x=mod(x*b);cc=mod(b*b);t=mod(t*cc);m=i;}
+   x=Math.max(x,p-x);cache.set(a,x);return x;}
+  sqrt.has=a=>root(a)!==null;sqrt.get=root;
+ }else for(let a=0;a<p;a++)sqrt.set(mod(a*a),a);
  const kmul=(a,b)=>{const u=a%p,v=Math.floor(a/p),x=b%p,y=Math.floor(b/p);return mod(u*x+nr*v*y)+p*mod(u*y+v*x);};
  const ksub=(a,b)=>mod(a%p-b%p)+p*mod(Math.floor(a/p)-Math.floor(b/p));
  const roots=(a,f)=>{const disc=mod(a*a+4*f),u=mod(a*inv(2));if(!disc)return [u];
