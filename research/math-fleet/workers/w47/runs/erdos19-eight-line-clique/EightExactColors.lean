@@ -1,6 +1,7 @@
 import EightColorTables
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Finset.Card
+import Mathlib.Tactic.Choose
 import Init.Data.Nat.Bitwise.Lemmas
 
 namespace Erdos19.EightColor
@@ -26,9 +27,10 @@ theorem coloring_from_checked_rows {k : Nat} {t : Entry} (accepted : checked k t
       a.1 == b.1 || a.2 != b.2 || (a.1 &&& b.1) == 0))=true :=
     (Bool.and_eq_true_iff.mp official).2
   have coverage (x : Lines t.1) : ∃ r ∈ rows, r.1=x.val := by
-    apply List.mem_map.mp (f:=Prod.fst)
-    rw [show rows.map Prod.fst=E19Packed.keys t.1 from unpack_first _ _]
-    exact List.mem_toFinset.mp x.property
+    have found : x.val ∈ rows.map Prod.fst := by
+      rw [show rows.map Prod.fst=E19Packed.keys t.1 from unpack_first _ _]
+      exact List.mem_toFinset.mp x.property
+    exact List.mem_map.mp found
   choose row member repr using coverage
   have rowTest (x : Lines t.1) := Bool.and_eq_true_iff.mp (List.all_eq_true.mp tests (row x) (member x))
   let color : Lines t.1 → Fin k := fun x => ⟨(row x).2,of_decide_eq_true (rowTest x).1⟩

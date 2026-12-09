@@ -29,7 +29,7 @@ private theorem table10_0_checked : table10_0.all (checked 10) = true := by deci
 def models10 := table10_0
 
 theorem all10 : models10.all (checked 10)=true := by
-  simp only [models10,List.all_append,table10_0_checked,Bool.and_self]
+  exact table10_0_checked
 
 def table11_0 : List Entry := [
   ([7,25,42,52,193,769,3084,5138],0x4278a596363a98270a428979735084062a8951674343210615157a42,6),
