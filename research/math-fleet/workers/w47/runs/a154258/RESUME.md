@@ -1619,3 +1619,8 @@ A fresh read of upstream `main` still found all three exact paths absent. Exact 
 ## Independent replay of the twentieth certified 596-digit competitor — 2026-12-09 19:45 UTC
 
 A fresh V8 BigInt implementation independently replayed `competitor-128-20.json` byte-for-byte. It verified the Proth shape and witness, all 70 elliptic descent links, unit discriminants, on-curve points, prime-order annihilations, strict Hasse separation, and all 11 Lucas factorization nodes. The original representation `114 = F_11 + F_5^2` and competing representation `m^2 + 114 = (m^2 - 3373346374644410040) + F_5 + F_16^2` both replay exactly. The competitor prime has 596 digits. Exact source Git blob and byte count are recorded in `independent-replay-128-20.json`. This is one finite H2 witness only: it is not a universal theorem, not a counterexample, and not a Lean kernel result.
+
+
+## Existing A154258 reduction PR: current two-parent native stock acceptance — 2026-12-09 19:50 UTC
+
+The unchanged official stock checker completed successfully in run `48223549872`, job `148029492710`, with artifact `16312596239` (SHA-256 `9e753432f59b417bb3a8f5c3bea444bab385c4fc27df3bdc361a1593c93e5853`). Both registered files passed: the BSD quartic theorem and `reductions/oeis-a154258.R1.H2.R1.H2.R1.lean`. The run pins repaired candidate `c2c39a1985391f8a7cec0d171f45335efc4c9e0a`, prior PR head `459227542fcd2cd9451f40746641c289a05c4417`, and base `42528211a260008d77f34ba3f93b0ca4f8bc0bbb`. Upstream PR [#220573](https://github.com/lefttosolve2/open-math-agents/pull/220573) is still open under original author `tharunekam`, with the same two files. This is native stock acceptance, not a merge; preserve the existing PR and do not duplicate it.
