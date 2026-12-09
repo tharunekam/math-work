@@ -1,6 +1,55 @@
-// Check a resultant by fraction-free elimination on the integer Sylvester matrix.
-function resultantCheck(x,y){const f=[5n,-12n*y,0n,-10n*x**5n,0n,0n,x**10n],g=f.slice(0,6).map((a,i)=>BigInt(6-i)*a);const a=Array.from({length:11},()=>Array(11).fill(0n));for(let r=0;r<5;r++)f.forEach((n,j)=>a[r][r+j]=n);for(let r=0;r<6;r++)g.forEach((n,j)=>a[r+5][r+j]=n);let scale=1n,sign=1n;for(let i=0;i<10;i++){if(a[i][i]===0n){let q=i+1;while(q<11&&a[q][i]===0n)q++;if(q===11)return check(0n);[a[i],a[q]]=[a[q],a[i]];sign=-sign}const d=a[i][i];for(let j=i+1;j<11;j++){for(let k=i+1;k<11;k++){const v=d*a[j][k]-a[j][i]*a[i][k];if(v%scale)throw Error("division");a[j][k]=v/scale}a[j][i]=0n}scale=d}return check(sign*a[10][10]);function check(r){const expected=-64n*30n**6n*x**40n*(x**5n+y**3n)**2n;if(r!==expected)throw Error("determinant mismatch "+x+" "+y);return {x:String(x),y:String(y),resultant:String(r),discriminant:String(-r/5n)}}}
-let count=0;
-for(let i=-24;i<=24;i++) for(let j=-24;j<=24;j++){resultantCheck(BigInt(i),BigInt(j));count++}
-for(const [x,y] of [[2755n,16n],[31n**16n+1n,-(19n**9n)],[11n**22n,-(23n**13n)]]){resultantCheck(x,y);count++}
-console.log(count+" scalar discriminants confirmed")
+// Compute the determinant of an integer matrix by fraction-free Bareiss elimination.
+function determinant(matrix) {
+  const a = matrix.map(row => [...row]);
+  let previousPivot = 1n;
+  let sign = 1n;
+  for (let column = 0; column + 1 < a.length; column++) {
+    if (a[column][column] === 0n) {
+      let nextRow = column + 1;
+      while (nextRow < a.length && a[nextRow][column] === 0n) nextRow++;
+      if (nextRow === a.length) return 0n;
+      [a[column], a[nextRow]] = [a[nextRow], a[column]];
+      sign = -sign;
+    }
+    const pivot = a[column][column];
+    for (let row = column + 1; row < a.length; row++) {
+      for (let j = column + 1; j < a.length; j++) {
+        const numerator = pivot * a[row][j] - a[row][column] * a[column][j];
+        if (numerator % previousPivot !== 0n) throw Error("Nonexact Bareiss division");
+        a[row][j] = numerator / previousPivot;
+      }
+      a[row][column] = 0n;
+    }
+    previousPivot = pivot;
+  }
+  return sign * a[a.length - 1][a.length - 1];
+}
+
+function check(x, y) {
+  const coefficients = [5n, -12n*y, 0n, -10n*x**5n, 0n, 0n, x**10n];
+  const derivative = coefficients.slice(0, 6).map((a,i) => BigInt(6-i) * a);
+  const matrix = Array.from({length:11}, () => Array(11).fill(0n));
+  for (let i=0; i<5; i++) coefficients.forEach((a,j) => {matrix[i][i+j] = a});
+  for (let i=0; i<6; i++) derivative.forEach((a,j) => {matrix[i+5][i+j] = a});
+  const actual = determinant(matrix);
+  const expected = -64n * 30n**6n * x**40n * (x**5n + y**3n)**2n;
+  if (actual !== expected) throw Error("Resultant mismatch at x=" + x + ", y=" + y);
+}
+
+let count = 0;
+for (let x = -24; x <= 24; x++) {
+  for (let y = -24; y <= 24; y++) {
+    check(BigInt(x), BigInt(y));
+    count++;
+  }
+}
+const additional = [
+  [2755n, 16n],
+  [31n**16n + 1n, -(19n**9n)],
+  [11n**22n, -(23n**13n)],
+];
+for (const [x,y] of additional) {
+  check(x,y);
+  count++;
+}
+console.log(count + " scalar discriminants confirmed");
