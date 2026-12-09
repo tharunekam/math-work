@@ -57,7 +57,8 @@ visit("E39ResidueSelection")
 visit("E39UnusedPrimeModuli")
 visit("E39IndexTwelveTags")
 visit("E39ThreeHeightColors")
-expected = {"E39ThreeHeightColors": 3, "E39IndexTwelveTags": 5, "E39UnusedPrimeModuli": 3, "E39ResidueSelection": 7, "E39IntervalSelection": 5, "E39HeightClassSelection": 2, "E39PhysicalPrimeOwners": 5, "E39OneSidedDeletion": 7, "E39PrimeReconstruction": 5, "E39PrunedPrimeOwners": 5, "E39IndexTwelveDeficit": 14, "E39ParityPenalty": 6, "E39ParityGeometry": 3, "E39ParityPrimeHeight": 4, "E39ParityDeletion": 5,
+visit("E39ThreeStrideTags")
+expected = {"E39ThreeStrideTags": 4, "E39ThreeHeightColors": 3, "E39IndexTwelveTags": 5, "E39UnusedPrimeModuli": 3, "E39ResidueSelection": 7, "E39IntervalSelection": 5, "E39HeightClassSelection": 2, "E39PhysicalPrimeOwners": 5, "E39OneSidedDeletion": 7, "E39PrimeReconstruction": 5, "E39PrunedPrimeOwners": 5, "E39IndexTwelveDeficit": 14, "E39ParityPenalty": 6, "E39ParityGeometry": 3, "E39ParityPrimeHeight": 4, "E39ParityDeletion": 5,
             "E39ParitySidonSet": 4, "E39ParityDensity": 2, "E39ParityRationalPower": 4, "E39OddPrimeWitness": 4, "E39ActiveScales": 4, "E39SparseCharges": 3, "E39PrimeWitnesses": 4, "E39ConstantPenalty": 6,
             "E39ConstantGeometry": 3, "E39ConstantPrimeHeight": 4, "E39ConstantDeletion": 5,
             "E39ConstantSidonSet": 4, "E39ConstantDensity": 2, "E39ConstantRationalPower": 4}
