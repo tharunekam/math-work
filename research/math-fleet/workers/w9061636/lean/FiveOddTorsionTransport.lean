@@ -1,4 +1,6 @@
-import FiveOddTorsionLocalization
+import FivePowerTorsion
+import Mathlib.Algebra.Ring.Parity
+import Lean.Elab.Tactic.Omega
 
 namespace BealCM.FiveFibre.LocalizedTorsion
 noncomputable section

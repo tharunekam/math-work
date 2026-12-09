@@ -7,14 +7,6 @@ namespace BealCM.FiveFibre.LocalizedTorsion
 noncomputable section
 open IntegralTower GeometricOdd
 
-def torsionMap {G H : Type*} [CommGroup G] [CommGroup H]
-    (f : G →* H) (m : ℕ) : powerTorsion G m →* powerTorsion H m where
-  toFun x := ⟨f x.val, by
-    change f x.val ^ m = 1
-    rw [← map_pow, x.property, map_one]⟩
-  map_one' := Subtype.ext f.map_one
-  map_mul' x y := Subtype.ext (f.map_mul x y)
-
 /-- A surjective homomorphism with two-torsion kernel induces a
 bijection on every odd-order torsion subgroup. -/
 theorem odd_torsion_map_bijective {G H : Type*} [CommGroup G] [CommGroup H]
@@ -87,7 +79,6 @@ theorem splitCurveOddTorsionEquiv_apply {k : Type*} [Field k]
     (splitCurveOddTorsionEquiv P roots distinct factor S m odd x).val =
       ClassGroup.extendedHom (doubleCover P) S x.val := rfl
 
-#print axioms torsionMap
 #print axioms odd_torsion_map_bijective
 #print axioms oddTorsionEquiv
 #print axioms splitCurveOddTorsionEquiv
