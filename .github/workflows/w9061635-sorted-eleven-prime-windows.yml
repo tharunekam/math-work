@@ -1,26 +1,58 @@
-name: Verify Wilson's 22 finite windows and their shared sorted-support argument
+name: Recheck corrected Wilson windows, Jacobi records and one-sided residue lemmas
 'on':
   push:
     branches: ['research/math-fleet/w9061635']
     paths: ['.github/workflows/w9061635-sorted-eleven-prime-windows.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   kernel:
     runs-on: macos-26
-    timeout-minutes: 260
+    timeout-minutes: 340
     env:
       PYTHONUTF8: '1'
+      MATH_SOURCE_PIN: 2336ccfc8e3d0882e05508d9ed5b40b36295c245
+      CANONICAL_PIN: 68110b4ab12828c4da5cf71615a720feef9d91ae
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 64a9fe63eb25835dbc2f5b4fa37d63aea109a7cd
+          ref: 2336ccfc8e3d0882e05508d9ed5b40b36295c245
           path: worker
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/crt/PrimeWindows.lean
-            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/extended-table/strong-floors/
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/crt/
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/extended-table/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w9061635
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061635/verification/record-upper-bounds/extended-table/native-receipts/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0341b2cf8d56bbbe6eab1da804e31bf1d4c57686
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w47/runs/a059958-verification/prepare.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 68110b4ab12828c4da5cf71615a720feef9d91ae
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /statements/oeis-a059958.lean
+            /reductions/oeis-a059958.R1.lean
+            /reductions/oeis-a059958.R1.H2.R1.lean
+      - name: Validate the native checker and configure receipt commits
+        run: |
+          python3 -m py_compile worker/research/math-fleet/workers/w9061635/verification/record-upper-bounds/extended-table/check_all_native_components.py
+          git -C evidence config user.name 'github-actions[bot]'
+          git -C evidence config user.email '41898282+github-actions[bot]@users.noreply.github.com'
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -49,12 +81,14 @@ jobs:
           echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | shasum -a 256 --check
           lake exe cache get > ../results/cache.log 2>&1 || { tail -40 ../results/cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-      - name: Kernel-replay all 22 numerical support windows and the shared soundness theorem
-        run: python3 -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/record-upper-bounds/extended-table/strong-floors/check_sorted_windows.py
+      - name: Verify the registered ancestor modules before checking the sequence consequences
+        run: python3 -X utf8 -I driver/research/math-fleet/workers/w47/runs/a059958-verification/prepare.py
+      - name: Check the corrected dependencies and persist each actual compiler verdict
+        run: python3 -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/record-upper-bounds/extended-table/check_all_native_components.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: Wilson-eleven-doubled-primorial-windows-${{ github.sha }}
+          name: Wilson-native-corrected-record-components-${{ github.sha }}
           path: results/
           if-no-files-found: error
           retention-days: 30
