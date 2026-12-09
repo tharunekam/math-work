@@ -133,7 +133,45 @@ theorem reindex {n a b : ℕ} {c : Colouring n a} {d : Colouring n b}
     e.colour (label c (sites.symm i) (sites.symm j)) at edge
   simpa only [Equiv.apply_symm_apply] using edge
 
+
+/-- Every finite color injection can be sent to the initial target labels
+by a permutation of the full target palette. -/
+theorem exists_standardizing_permutation {a b : ℕ} (size_bound : a ≤ b)
+    (e : Fin a ↪ Fin b) :
+    ∃ permutation : Equiv.Perm (Fin b),
+      ∀ i, permutation (e i) = Fin.castLE size_bound i := by
+  classical
+  let used : Finset (Fin b) := Finset.univ.map e
+  have represented (r : used) : ∃ i : Fin a, e i = r.val := by
+    obtain ⟨i, _, equal⟩ := Finset.mem_map.mp r.property
+    exact ⟨i, equal⟩
+  let inverse (r : used) : Fin a := Classical.choose (represented r)
+  have inverse_value (r : used) : e (inverse r) = r.val :=
+    Classical.choose_spec (represented r)
+  have inverse_injective : Function.Injective inverse := by
+    intro r s equal
+    apply Subtype.ext
+    exact (inverse_value r).symm.trans ((congrArg e equal).trans (inverse_value s))
+  let prescribed : used ↪ Fin b :=
+    ⟨fun r => Fin.castLE size_bound (inverse r),
+      (Fin.castLE_injective size_bound).comp inverse_injective⟩
+  obtain ⟨total, agrees⟩ := extend_partial (Nat.le_refl b) used prescribed
+  let permutation : Equiv.Perm (Fin b) := Equiv.ofBijective total
+    ⟨total.injective, Finite.surjective_of_injective total.injective⟩
+  refine ⟨permutation, ?_⟩
+  intro i
+  have member : e i ∈ used :=
+    Finset.mem_map.mpr ⟨i, Finset.mem_univ _, rfl⟩
+  have inverse_eq : inverse ⟨e i, member⟩ = i :=
+    e.injective (inverse_value ⟨e i, member⟩)
+  change total (e i) = Fin.castLE size_bound i
+  rw [agrees (e i) member]
+  change Fin.castLE size_bound (inverse ⟨e i, member⟩) = Fin.castLE size_bound i
+  rw [inverse_eq]
+
 end Erdos132.PaletteRefinement
 
 #print axioms Erdos132.PaletteRefinement.exists_embedding
 #print axioms Erdos132.PaletteRefinement.reindex
+
+#print axioms Erdos132.PaletteRefinement.exists_standardizing_permutation
