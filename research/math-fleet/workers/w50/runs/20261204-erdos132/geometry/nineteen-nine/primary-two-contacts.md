@@ -100,3 +100,14 @@ In the residual twelve-endpoint sector, an induced pair of diameters gives \(D^2
 Consequently the \(H=3\) equality case requires the six outsiders on its three matching edges to use old contact pairs having no common diameter mate. Only the isolated outsider can use a common-mate pair.
 
 The normalized half-plane and cone lemmas are recorded at commit 59e96bee12cb7294638ffc0508abee61f065f705. The strict cone and positive-weight-mass lemmas are recorded at commit c147de512aa7a01dbfb26b8815992792ed51ba66. Their native verification remains pending.
+
+
+## Distinct two-contact masks
+
+Two distinct outsiders cannot share the same unordered pair of old L-contacts. Their two radius-L circles intersect at those contacts. The intersection of the corresponding closed disks has diameter equal to the contact chord. Every old endpoint lies in that intersection. Since the contact chord is at most D, equality for any old D-pair forces that pair to be exactly the two contacts. A full primary endpoint set with at least three points is therefore impossible.
+
+The complete arbitrary-plane observer_unique theorem and its finite-set endpoint_card_le_two consequence are in TwoContactUniqueness.lean at e308879386a6c343ece23a0256646ebb49aa3cb6. The proof has no ratio assumption. Native compilation remains pending.
+
+In the H=3 equality case, all seven two-contact pairs are distinct. At least six of those distinct pairs have no common diameter mate, because they belong to the six outsiders on the three outsider L-matching edges. Only the isolated outsider can use a common-mate pair.
+
+ThreeContactGeometry.lean now supplies the full arbitrary-scale finite-set cardinality transport for the original two-contact bound, including translation, scaling, and diameter-mate membership. Its eight exported declarations are included in the native companion grader.
