@@ -1,5 +1,5 @@
 'use strict';
-function congruentFrames(base,cap,K=9){
+function congruentFrames(base,cap,K=9,excludeAntipodalEight=false){
  let n=0,id,seg,fa,fb,side,pop,table,epochs,entry,groups,A,B;let epoch=0;
  const W=2*(K+1)*(K+1);
  function init(m){n=m;id=Array.from({length:n},()=>new Int16Array(n));seg=[];fa=[];fb=[];side=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){id[i][j]=id[j][i]=seg.length;seg.push([i,j]);for(const [a,b]of [[i,j],[j,i]]){fa.push(a);fb.push(b);side.push(Array.from({length:n},(_,x)=>((b-a+n)%n)<((x-a+n)%n)?0:1));}}
@@ -12,6 +12,10 @@ function congruentFrames(base,cap,K=9){
   for(const g of groups)for(const f of g)if(!(f&1))for(const t of g)for(let parity=0;parity<2;parity++){if(f===t&&!parity)continue;const ef=entry[f],fs=f*W,ts=t*W;A[0]=fa[f];A[1]=fb[f];B[0]=fa[t];B[1]=fb[t];let h=2;
    for(let j=1;j<=ef[0];j++){const k=ef[j],v=ts+(k^parity);if(epochs[v]===epoch){A[h]=table[fs+k];B[h]=table[v];h++;}}
    if(h<3)continue;for(let i=3;i<h;i++)for(let j=2;j<i;j++){const e=id[A[i]][A[j]],c=id[B[i]][B[j]],u=d[e]&d[c];if(!u)return {ok:false,rule:'frame-distance'};if(u!==d[e]||u!==d[c]){d[e]=d[c]=u;changed=true;}}
+   if(excludeAntipodalEight&&!parity&&h>=5){
+    let halfTurn=false;for(let i=0;i<h&&!halfTurn;i++)for(let j=i+1;j<h;j++)if(A[i]===B[j]&&A[j]===B[i]&&A[i]!==A[j]){halfTurn=true;break;}
+    if(halfTurn){const radial=Array(K+1).fill(0);for(let i=0;i<h;i++)if(A[i]!==B[i]){const v=d[id[A[i]][B[i]]];if(v&(v-1))continue;const k=32-Math.clz32(v);radial[k]|=(1<<A[i])|(1<<B[i]);if(pop[radial[k]]>=8)return {ok:false,rule:'frame-antipodal-eight'};}}
+   }
    if(!parity){let seen=0;for(let j=0;j<h;j++){const z=1<<A[j];if(z&seen)continue;let C=z;for(;;){const old=C;for(let i=0;i<h;i++){const p=(1<<A[i])|(1<<B[i]);if(p&C)C|=p;}if(C===old)break;}seen|=C;if(pop[C]>=4)merge(C);}}
   }
   let mx=0;for(const c of circles)mx=Math.max(mx,pop[c]);if(mx>=cap)return {ok:false,rule:'frame-circle'+cap};if(!changed)return {...q,circles,circle:mx};seed=d;
