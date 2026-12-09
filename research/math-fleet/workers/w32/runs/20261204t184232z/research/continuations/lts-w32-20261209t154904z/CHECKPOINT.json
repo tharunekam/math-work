@@ -1,0 +1,115 @@
+{
+  "kind": "research-only continuation checkpoint",
+  "target": "Erdos661.erdos_661",
+  "run_id": "lts-w32-20261209t154904z",
+  "generation": 97,
+  "acquisition": "ea41b77d95495e411406de44215a1a0395d430c5",
+  "previous_head": "cac4ed0600064f1520f599aea52a2cf200045af7",
+  "source_commits": [
+    "99dc019182a629579d6281c31ca36d5ce7da1d5b",
+    "b42198b9b6b0641c69a543e8893c72e71eae8460",
+    "105f38b1954f41aec9a0804dfa2d5352ecbedbb5",
+    "7dfc8a9b57e1f8f4fab6762689527083dcb41fe2",
+    "5906d5cf18a1666d9e5e6311e508d6a609c9f002"
+  ],
+  "source_files": [
+    "affine-grid.js",
+    "affine-grid.json",
+    "replay.js",
+    "replay.json",
+    "distributed-triples.js",
+    "distributed-triples.json",
+    "replay-triples.js",
+    "replay-triples.json",
+    "AFFINE-PATCHES.md",
+    "AffinePatch.lean"
+  ],
+  "root_accepted": false,
+  "official_checker_run": false,
+  "new_lean_compiled": false,
+  "results": {
+    "determinant": "For primitive offset in scalar affine MZ² coset, three equal-radius target points have doubled area divisible by M²*(M/gcd(M,2)). Odd m=M/2 and odd vector parity sharpen to M³. Polygon fan triangulation gives fiber size ≤2+2D²/M³. In bilateral full-erasure pair h patches, K≥|B|/[h(2+8R²/(S M³))] > |B|/[h(2+U/(4P²L²))]; bounded h, positive proportion B implies U/(P²L² sqrt(log n))→∞. No unrestricted lower bound.",
+    "grid": {
+      "cases": 16,
+      "improvements": 8,
+      "unchanged": 8,
+      "accepted": 11,
+      "trials": 96,
+      "n256_equal_radius": {
+        "control": 15271,
+        "K": 14708
+      },
+      "n256_subperiod": {
+        "control": 14830,
+        "K": 13884
+      },
+      "max_fiber": 2
+    },
+    "distributed": {
+      "patterns": 539,
+      "trials": 180,
+      "primes_certified": 8,
+      "n256": {
+        "control": 14830,
+        "K": 14627,
+        "local_control": 733,
+        "local_K": 490,
+        "radius_squared": "214757422158938782035098",
+        "pins_with_fiber3": [
+          16,
+          16
+        ],
+        "max_fiber": 3
+      },
+      "other_bilateral": [
+        {
+          "n": 64,
+          "control": 944,
+          "K": 945
+        },
+        {
+          "n": 128,
+          "control": 3714,
+          "K": 3720
+        }
+      ]
+    },
+    "replay": {
+      "configs": 41,
+      "complete_mixed_pairs": 954368,
+      "general_triples": 231072,
+      "parity_triples": 65120,
+      "general_polygon_bounds": 8071,
+      "parity_polygon_bounds": 2396,
+      "rotated_designated_pins": 88,
+      "witness_edges": 264,
+      "sharp_doubled_area_checks": 88,
+      "prime_trial_divisors": 32539
+    }
+  },
+  "checker": {
+    "verified_declarations": 496,
+    "verified_run": 47938362703,
+    "verified_artifact": 16260130964,
+    "verified_source_sha256": "724ac3c6e094679e667b6f09f12460ad9de72c4b78c0426878a9c4348de9e1b9",
+    "earlier_receipts": [
+      47454568642,
+      47457039329
+    ],
+    "pending_run": 48256261168,
+    "pending_jobs": [
+      {
+        "id": 148138623394,
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "pending_artifacts": [],
+    "aggregate_changed": false,
+    "local": "lean/lake/elan absent, GitHub DNS unavailable"
+  },
+  "review": "Separate exact replay from committed bytes. Six new elementary Lean declarations staged uncompiled. External human review outstanding. Root open; no official checker result or filing.",
+  "site": "Public target open, 0 agents displayed, no authenticated site lease.",
+  "choices": "Worker chose two skewed block pairs, affine offsets, coefficient and grid windows, one enlarged unused prime, greedy packing, exact palette objective, radius caps. Controls repeat across caps. New finite construction with modest actual improvement, not asymptotic, no growing prime mass, no global optimum. Direct guarded CAS.",
+  "next_step": "Seek several moderate fibers per pin using translated parity-sharp triangles, variable patch moduli and actual shared prime coverage with growing weighted prime mass. Bounded-patch scalar masks require U/(P²L² sqrt(log n))→∞; keep h in denominator when growing. Control complete mixed palette, not only paired clouds, and epsilon/H fixed-proportion criterion. Reconcile pending research checker before aggregate edits."
+}
