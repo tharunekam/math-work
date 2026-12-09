@@ -1,0 +1,76 @@
+name: Verify Sun six-family exact residue classes for arbitrary positive moduli
+on:
+  push:
+    branches: [verification/w47-six-composite-rank-classes]
+    paths: ['.github/workflows/w47-six-composite-rank-classes.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 85
+    steps:
+      - name: Preserve the exact source blobs
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f9f796815d3081f597493b8832d2ec27843707ea
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/shift-difference/NearDifference.lean
+            /research/math-fleet/workers/w47/runs/a154258/positive/Positive.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/PatternReduction.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/long-progressions/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Replay every Fibonacci-pair orbit for positive moduli through 3000
+        run: |
+          set -euo pipefail
+          node "proof/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/long-progressions/maximum-common-prime/large/replay-composite-classes.cjs" > results/complete-modulus-orbits.json
+          python3 -I - <<'PY'
+          import json, pathlib
+          output=json.loads(pathlib.Path('results/complete-modulus-orbits.json').read_bytes())
+          expected=json.loads(pathlib.Path('proof/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/long-progressions/maximum-common-prime/large/composite-classes-through-3000.json').read_bytes())
+          assert output==expected and output['limit']==3000 and len(output['all'])==3000
+          print('All 3000 moduli matched.', output['hist'])
+          PY
+      - name: Restore the pinned compiled Mathlib imports
+        working-directory: formal
+        run: lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.Choose Mathlib.Tactic.FinCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Data.Finset.Max Mathlib.Algebra.Ring.Parity Mathlib.Data.Nat.Prime.Basic Mathlib.NumberTheory.LSeries.PrimesInAP Mathlib.GroupTheory.Perm.Finite Mathlib.Tactic.LinearCombination Mathlib.Algebra.Field.ZMod Mathlib.Tactic.IntervalCases Mathlib.Tactic.NormNum
+      - name: Check arbitrary-modulus classification and exactly two classes at primes at least five
+        shell: bash
+        env:
+          SOURCE_PIN: 'f9f796815d3081f597493b8832d2ec27843707ea'
+          PYTHONUTF8: 1
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 'proof/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/long-progressions/maximum-common-prime/check-composite-classes.py'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sun-six-all-positive-moduli-exact-classes
+          path: |
+            results/
+          retention-days: 30
