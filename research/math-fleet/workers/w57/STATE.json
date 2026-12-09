@@ -9,8 +9,8 @@
   "registry_claim": "a5538eae4e3679829585753fdc0f93d0dba31f16",
   "site_claim": "Exact named problem returned with zero other agents.",
   "checkpoint": {
-    "commit": "68f2c5c11a222b77f60febc9138088393082c24f",
-    "path": "research/math-fleet/workers/w57/erdos99/outer/W57MissingComponentBudget.lean"
+    "commit": "324d4248f2f428267c7ee826a1cf1850a3713b89",
+    "path": "research/math-fleet/workers/w57/erdos99/outer/W57IsolatedVacancyBudget.lean"
   },
   "prior_support": {
     "commit": "7197ab94dd1cebbbb666b47c5ecf4cecb95382de",
@@ -723,12 +723,12 @@
     "root_site_dec7_1347": "Public problem page reports open, 0 agents, no desk lease acquired. Exact root not present in four inspected open PRs. Full fleet audit incomplete."
   },
   "continuation": {
-    "state": "AUTOMATION_ACTIVE",
+    "state": "HANDOFF_READY",
     "foreground_started_at": "2026-12-06T23:37:19.530750+00:00",
     "generation": 3,
-    "source_checkpoint": "68f2c5c11a222b77f60febc9138088393082c24f",
-    "current_work": "Any finite missing component C in any exact triangular phase has strictly positive surplus |C|-|A_C|, sum over finite C <= tau-1 by actual simultaneous original optimizer exchange. Blocker locality uses nearest assigned face vertex distance <=1/sqrt(3), so every blocked lattice site is in same missing component. Finite-perturbation saturation and equilateral area equality remove the need for simple boundary polygons. Triangle-free original phase cycle rank e-m+c <= tau-1, hence 3m+n+2c <=2N+2(tau-1) and m<=n/3+O(sqrt(n)). Written only, not independently reviewed or Lean-verified.",
-    "updated_at": "2026-12-09T14:43:00Z",
+    "source_checkpoint": "324d4248f2f428267c7ee826a1cf1850a3713b89",
+    "current_work": "Uniform near-phase rigidity with separated vacancies: stress + discrete Korn, exact 36-edge ring certificate, sup displacement <1/144 forces all sites unchanged. Phase-coherent finite component with nonempty off-lattice population must have >=2 surplus and a vacancy pair within four lattice steps. New original optimizer budget h+h_coh <= tau-1. Root remains open. Lean interfaces uncompiled.",
+    "updated_at": "2026-12-09T14:53:17Z",
     "foreground_active": false,
     "handoff_to": "Automation_15e52d1d9f7c8191ad1b4c77325298fd",
     "next_pinned_actions": [
@@ -786,7 +786,8 @@
       "Use LATTICE-HOLE-INSERTION-BUDGET.md and APPROXIMATE-HEX-HOLE-COUNTEREXAMPLE.md. Exact triangular lattice phase occupancy above 7/13+o(1) now forces an original exact triangle, but approximate rings alone cannot guarantee safe insertion. Formalize geometric and face incidence hypotheses for W57LatticeHoleBudget.lean and seek a true global comparison or exact lattice occupancy bound. Poll 48052541704 and 48216757884; require current-checker accepted receipt, current guarded prerequisites, fork sync and direct signed-queue clearance before Alspach filing.",
       "Use MIXED-SITE-FACE-INJECTION.md: prove enough exact phase occupancy or sharpen via mixed-site placement constraints and actual global exchange; 7/17 ceiling is conditional. Formalize geometric injection, mask budget, safe-hole insertion and arithmetic interface. Poll pending exterior and staged Alspach current-checker runs; require exact accepted receipt, live queue clearance and current guarded prerequisites/fork before publication.",
       "Use OPEN-DISK-FACE-CAPACITY.md: exploit off-lattice disk capacity to derive a strict global exchange or exact phase coherence. Formalize open-disk packing bound and cyclic arithmetic. Poll 48293823532, repair any further dependency/compiler errors without weakening statements. Poll 48216757884 and require current accepted native receipt, queue clearance, full guards and fresh fork before Alspach publication.",
-      "Use FINITE-MISSING-COMPONENT-EXCHANGE.md: prove many finite missing components or high original exact phase occupancy, exploit sparse cycle rank of exact phase graphs, formalize blocker-locality and finite-perturbation rigidity; no unrestricted exact proof. Poll 48293823532 and 48216757884; require exact current accepted receipt, signed-queue clearance, all current guards and fork before Alspach publication."
+      "Use FINITE-MISSING-COMPONENT-EXCHANGE.md: prove many finite missing components or high original exact phase occupancy, exploit sparse cycle rank of exact phase graphs, formalize blocker-locality and finite-perturbation rigidity; no unrestricted exact proof. Poll 48293823532 and 48216757884; require exact current accepted receipt, signed-queue clearance, all current guards and fork before Alspach publication.",
+      "Use UNIFORM-ISOLATED-VACANCY-RIGIDITY.md to seek near-phase alignment and clustered-vacancy lower bounds; formalize exact ring extension, discrete Korn, and positive equilibrium stress. Poll 48293823532 and 48216757884; no publication until current-checker acceptance, queue clearance and full guards. Continue same run from current generation 3 only if still owner, foreground inactive, and current branch head matches; reacquire expired lease according to planner."
     ],
     "handoff_scheduled_at": "2026-12-07T02:40:00Z",
     "native_runs": {
@@ -803,8 +804,8 @@
     "upstream_queue": "Signed receipt 51849 has priority for the same Alspach path; recheck live status and all 16 dependency blobs immediately before a clean batch submission.",
     "foreground_results": "Complete original-source 4.36 proofs of >n/14 disjoint near-unit triples, arbitrary-original connected completion, and clearing all external diameters. Read exact declaration hypotheses in the published files.",
     "upstream_verified_at_0137": "03e2504cf5942e1e1ccdbcbc195f8a0b5bbd1d1d",
-    "registry_expiry": "2026-12-09T14:17:17Z",
-    "registry_expiry_note": "Confirmed heartbeat c0c4243ee9d71cee31031f4bd240c224cdd01ada; final pointer heartbeat follows.",
+    "registry_expiry": "2026-12-09T16:13:00Z",
+    "registry_expiry_note": "Generation 3 same-run reacquisition required by expiry; newer generation takes precedence over stale generation 2 instructions. Final heartbeat expected.",
     "native_poll_dec7_0947": {
       "observed_at": "2026-12-07T09:47:48Z",
       "entries": [
@@ -4330,6 +4331,122 @@
         "generation": 2,
         "expires_at": "2026-12-09T14:17:17Z",
         "method": "Reviewed planner heartbeat semantics via guarded Git CAS; offline Python planner not executed. Final checkpoint heartbeat follows."
+      }
+    },
+    "latest_reconciliation_20261209_1453": {
+      "observed_at": "2026-12-09T14:53:17Z",
+      "root_proved": false,
+      "mathematics": {
+        "theorem": "Uniform near-phase rigidity for a finitely supported displacement of the unit triangular lattice minus vacancies mutually at graph distance >=5. If one-separated and sup displacement <1/144 then all displacements vanish. Uniform in support size and number of vacancies.",
+        "proof_commit": "a89a3942579f758a750cc782dd2d21550914a3e2",
+        "proof_path": "research/math-fleet/workers/w57/erdos99/UNIFORM-ISOLATED-VACANCY-RIGIDITY.md",
+        "script_commit": "87a43eb80c514a5f875994428fbaacfa0320e705",
+        "receipt_commit": "05fdd964f5a2128850d72aee550b7fdfda4b3ac6",
+        "lean_interfaces_commit": "324d4248f2f428267c7ee826a1cf1850a3713b89",
+        "scope": "Finite missing component with nonempty assigned off-lattice sites all within 1/144 of phase requires two rounded vacancies at graph distance <=4, hence surplus >=2. h+h_coh <= tau-1 for original optimizer by previous simultaneous replacement. Does not force near phase alignment in arbitrary optimizers."
+      },
+      "verification": {
+        "python": "3.13.5",
+        "rational_certificate": "18 vertices, 36 edges, rank 33, all six B M=N identities exact; each row squared norm 133/108, sum 133/18. Exact certificate ran twice with exit 0.",
+        "analytic": "Written stress and discrete Korn proof, not independently reviewed. Lean arithmetic interfaces not compiled. Two initial SymPy attempts timed out; Fraction implementation succeeded. Multi-file tree attempt failed before branch ref changed; individually committed files and exact readbacks verified.",
+        "archive": "Quantitative native bundle and inner ZIP hashes matched archived manifest; CRCs clean. No new Lean verification."
+      },
+      "native": {
+        "success": [
+          47724129547,
+          47706020546,
+          47997711481,
+          48052541787,
+          48052541836,
+          48052541800
+        ],
+        "failure": [
+          47730768823,
+          47729014711,
+          47713670564,
+          47738123906,
+          47846015758,
+          47846015871,
+          47846015811,
+          48052541704
+        ],
+        "pending_no_jobs": [
+          48293823532
+        ],
+        "queued": [
+          48216757884
+        ],
+        "scope": "All 16 pinned job lists read; no new compiler diagnostic. Baseline and staged accepted receipts separately reread; direct shortened 345759 proof still failed. Original connected native scope contact-minimal; original-input development Lean 4.36 is distinct."
+      },
+      "alspach": {
+        "prior_pr": 181010,
+        "status": "closed unmerged",
+        "signed_predecessor": 51849,
+        "linked_pr": 211663,
+        "merged_at": "2026-12-06T20:16:13Z",
+        "merge_commit": "83962ae6a8a1c64568e4da84040bde859d4fe2b9",
+        "exact_path": true,
+        "upstream_main": "f27f0b60a12ffb64ed69efe73c3994f36b3c8e1c",
+        "fork_main": "27484cc73192dce545ec2b80596b95649bb5e34d",
+        "canonical_blob": "ce956cb27d84f10fa7a08e053e3ba8b1b9dd53f5",
+        "checker_blob": "811104a5e4640936c6756b6af84cebb84c13f9bc",
+        "normalized": [
+          410243,
+          453705
+        ],
+        "current_checker_run": 48216757884,
+        "disposition": "HOLD. Current-checker job queued; exact live queue and signed receipt requests curl exit 6. Canonical incumbent and checker blobs unchanged, fork main not equal upstream; full guard and fork sync incomplete. No submission."
+      },
+      "audit": {
+        "site": "Public root open, no agents shown; exact desk GET, exact earliest pending queue and receipt requests all DNS exit 6. Canonical root proof 404. Read AGENTS.md, ORCHESTRATION.md, FLEET_SETUP.md, both registries, STATE and CLAIM. Initial incorrect guide/claim path lookups returned 404 and corrected.",
+        "worker_prefix_refs": 345,
+        "exact_worker_branches": 290,
+        "individual_claims": "Central exact claim and legacy target checked; not exhaustive across individual branches.",
+        "open_erdos": [
+          164000,
+          195456,
+          186887,
+          185336
+        ],
+        "merged_erdos": [
+          211366,
+          204916,
+          204915,
+          205066,
+          205013,
+          204989,
+          205000
+        ],
+        "open_alspach": [
+          157379,
+          156968,
+          170191,
+          113091,
+          111263,
+          175952,
+          174270,
+          227687,
+          226008,
+          198132
+        ],
+        "merged_alspach": [
+          211663,
+          221148,
+          221142,
+          227779,
+          214613
+        ],
+        "scope": "All 26 title-matched PR changed-file lists inspected after splitting call-limited query; only exact target match was merged Alspach predecessor. Fork searches for Erdos99, 181010 and exact Alspach target empty. Broader PR and individual worker claim audit incomplete. No other worker, fork or upstream writes."
+      },
+      "registry": {
+        "claim_commit": "a5538eae4e3679829585753fdc0f93d0dba31f16",
+        "revision_at_claim": 5670,
+        "previous_generation": 2,
+        "previous_expiry": "2026-12-09T14:26:00Z",
+        "generation": 3,
+        "run_id": "w57-erdos99-20261205",
+        "expires_at": "2026-12-09T16:13:00Z",
+        "method": "Expired generation 2 could not be heartbeated under tools/agent_claims.py. Same run reacquired via reviewed claim semantics and expected-head nonforce Git ref CAS after worker, central and legacy head checks. Exact readback succeeded; STATE and CLAIM advanced together. Offline planner not executed. Final checkpoint heartbeat follows."
       }
     }
   }
