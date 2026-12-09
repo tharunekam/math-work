@@ -14,7 +14,7 @@ open Finset
 private abbrev countAt (m : ℕ) : ℕ := (m*(m+1)).primeFactors.card
 
 private theorem smallest_product (T S : Finset ℕ) (B : ℕ)
-    (hc : T.card=S.card) (hT : ∀ p∈T,p≤B) (hS : ∀ p∈S\T, B≤p) :
+    (hc : T.card=S.card) (hT : ∀ p∈T,p ≤ B) (hS : ∀ p∈S\T, B ≤ p) :
     (∏ p∈T,p) ≤ ∏ p∈S,p := by
   have hd : (T\S).card = (S\T).card := Finset.card_sdiff_comm hc
   have ha := Finset.prod_le_pow_card (T\S) id B
@@ -29,7 +29,7 @@ private theorem smallest_product (T S : Finset ℕ) (B : ℕ)
   exact hmul
 
 private theorem lower_product_of_sorted {xs ys : List ℕ} (sub : ys.Sublist xs)
-    (sorted : xs.Pairwise (·≤·)) : (xs.take ys.length).prod ≤ ys.prod := by
+    (sorted : xs.Pairwise (· ≤ ·)) : (xs.take ys.length).prod ≤ ys.prod := by
   induction sub with
   | slnil => simp
   | @cons ys xs a h ih =>
@@ -60,10 +60,12 @@ private theorem first25_product (S : Finset ℕ) (hc : S.card = 25)
   apply smallest_product first25Primes S 97 (by rw [hc]; decide)
   · intro p hp
     have h := mem_range.mp (mem_filter.mp hp).1
+    change p ≤ 97
     omega
   · intro p hp
     obtain ⟨hmem,hnot⟩ := mem_sdiff.mp hp
     have h : ¬p < 98 := fun h => hnot (mem_filter.mpr ⟨mem_range.mpr h,hS p hmem⟩)
+    change 97 ≤ p
     omega
 
 
@@ -105,7 +107,7 @@ private theorem reject_leaf {bound acc q : ℕ} {xs : List ℕ} (ha : 0 < acc) (
   simpa [Nat.sub_add_cancel hq] using h (q-1) hmem
 
 private theorem reject_sound (bound : ℕ) {xs ys : List ℕ} (sub : ys.Sublist xs)
-    (sorted : xs.Pairwise (·≤·)) (acc q : ℕ) (ha : 0 < acc*ys.prod)
+    (sorted : xs.Pairwise (· ≤ ·)) (acc q : ℕ) (ha : 0 < acc*ys.prod)
     (hq : 0 < q) (hCap : (acc*ys.prod)*q ≤ bound)
     (h : reject bound xs ys.length acc = true) :
     nonsquare ((acc*ys.prod)*q) = true := by
@@ -151,10 +153,10 @@ theorem no_level26_of_reject (checked : reject cap allowed 26 1 = true)
     have hzero : q = 0 := by omega
     simp [hzero] at hq
     omega
-  let ys := S.sort (·≤·)
+  let ys := S.sort (· ≤ ·)
   have hlen : ys.length = 26 := (S.length_sort _).trans hcard
   have hsprod : ys.prod = D := by
-    simpa [ys, D] using (List.prod_toFinset id (S.sort_nodup (·≤·))).symm
+    simpa [ys, D] using (List.prod_toFinset id (S.sort_nodup (· ≤ ·))).symm
   have subset : ys ⊆ allowed := by
     intro p hp
     apply List.mem_toFinset.mp
