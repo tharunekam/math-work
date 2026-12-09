@@ -102,14 +102,34 @@ def realization(archive):
                                                       for k in sorted(set(banned.values()))}}}
 
 
+def check_lean_table(result, lean_file):
+    """Verify all three finite inputs to the greatest-subset theorem."""
+    source = lean_file.read_text()
+    ps = sorted(result["baseline"] + [row[0] for row in result["rows"]])
+    edges = [(row[0], child) for row in result["rows"] for child in row[3]]
+    forbidden = [n for layer in result["without_41983"]["excluded_by_distance"].values() for n in layer]
+    for name, want in [("candidates", ps), ("forbidden", forbidden)]:
+        match = re.search(r"def " + name + r" : List Nat := \[([^\]]+)\]", source)
+        if not match or natural_list(match[1]) != want:
+            raise ValueError(f"Lean {name} differs from the original catalogue certificate")
+    match = re.search(r"def required : List \(Nat × Nat\) := \[([^\]]+)\]", source)
+    if not match:
+        raise ValueError("Lean required-factor table is missing")
+    if match[1] != ", ".join(f"({p}, {q})" for p, q in edges):
+        raise ValueError("Lean required-factor edges differ from complete factorization")
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive",type=Path)
+    parser.add_argument("--check-lean", type=Path)
     action=parser.add_mutually_exclusive_group()
     action.add_argument("--write",type=Path)
     action.add_argument("--check",type=Path)
     args=parser.parse_args()
     result=realization(args.archive)
+    if args.check_lean:
+        check_lean_table(result, args.check_lean)
     serialized=json.dumps(result,separators=(",",":"))+"\n"
     if args.write:
         args.write.write_text(serialized,encoding="utf-8")
