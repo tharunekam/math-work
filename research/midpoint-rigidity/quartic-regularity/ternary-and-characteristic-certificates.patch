@@ -1,0 +1,887 @@
+diff --git a/research/midpoint-rigidity/quartic-regularity/RANK-OBSTRUCTION.md b/research/midpoint-rigidity/quartic-regularity/RANK-OBSTRUCTION.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..da30de1cbdfc636f75a86130e5b937f4ff6b582b
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/RANK-OBSTRUCTION.md
+@@ -0,0 +1,46 @@
++# First-order rank tangency and mixed second derivatives at a ternary harmonic cubic
++
++Let C be the symmetric ternary cubic with C000 = −1, C011 = 1 and all other sorted entries zero. Its polynomial is −x³ + 3xy². For the necessary quartic system P from the accompanying strategy notes, two rank strata have a common nonzero tangent jet at C. The differentiated quartic equation and symmetry of second derivatives nevertheless force every twice continuously differentiable solution to have zero derivative at that value. These are pointwise statements. The second result does not by itself give constancy of an arbitrary field attaining that value.
++
++## Joint first-order obstruction
++
++Order the thirty derivative components by the spatial slot followed by lexicographic unordered tensor triples, with zero-based coordinates. P_C has rank 28, as certified by a 28 × 28 determinant of 115113338999930880000 and the following independent null vectors j and n:
++
++| jet | nonzero index-to-value pairs |
++| --- | --- |
++| j | 4 ↦ −3, 12 ↦ −3, 17 ↦ 3, 21 ↦ −1, 26 ↦ 1 |
++| n | 29 ↦ 1 |
++
++A direction D annihilates all (r+1)-minors to first order at a matrix M of rank r exactly when D(ker M) is contained in im M. This follows by reducing M by invertible row and column operations to its rank normal form: the zero southeast block entries of D become derivatives of these minors, and every other minor derivative vanishes. With M = P_C, the three matrices D = P_{j_i}, i = 0,1,2, satisfy this criterion on both null-basis vectors. The packet provides six sparse integer vectors u[i,k] with P_C u[i,k] = P_{j_i}k, for k in (j,n).
++
++For the flattening, ker C is the z-axis and im C is spanned by C_0 and C_1. Contracting j_i with z gives, in order, −3 C_1, 3 C_0, and 0, all in the image. Conversely n_2 contracted with z has nonzero zz entry, which is zero throughout that image. Thus j spans the simultaneous tangent jets. The pure null jet n also fails symbol tangency: the zzzz monomial in the z output of P_{n_2}n equals 3, and the corresponding row of P_C is identically zero. This is an explicit obstruction to the strategy of using only the two rank bounds and their first derivatives.
++
++## All second jets at the specified value
++
++Write an arbitrary solution jet V at this value as λj+μn. If H_{ia} denotes the second derivative in spatial slots i,a, then H_{ia}=H_{ai} and
++
++    P_C(H_i) + P_{V_i}(V) = 0.
++
++In spatial direction i=2, the zzzz monomial in the z output reads 3μ²=0: the bilinear table in the ordered basis j,n is [[0,0],[0,3]] and the row of P_C is zero. Thus μ=0 even without any local rank assumption.
++
++When V=λj, the second derivatives are H_i = −λ² u[i,j] + p_i j + q_i n. In tensor slot 001, both kernel corrections vanish in the first two spatial directions. The indicated entries of u[0,j] and u[1,j] therefore give
++
++    (H_01 − H_10)_001 = −33 λ².
++
++Equality of mixed partials forces λ=0. This proves the unrestricted pointwise zero-derivative conclusion.
++
++The independent homogeneous-coordinate grid calculation in verify_ternary_jet.py also reports ranks 59 and 62 for the second-derivative linear system before and after adding all three quadratic columns. It represents the quartic polynomial by its values along selected directions. The monomial certificate here represents that same polynomial directly by its coefficients and needs only two scalar obstructions.
++
++## Alternative intrinsic argument on the orbit
++
++Suppose the entire field takes values in scalar multiples of the orthogonal orbit of the cubic above, with the scalar everywhere nonzero. The unit generator m of its one-dimensional radical exists smoothly locally. The tangent calculation forces V=λj in each orthonormal frame with the cubic equal to ρC. Differentiating the radical identity gives
++
++    ρ C(∂_v m, ⋅, ⋅) = −V_v(m, ⋅, ⋅).
++
++The three displayed flattening contractions and unit length give ∂_v m=(3λ/ρ)m × v in an oriented frame with m=e₂. In particular the derivative of m is skew-adjoint. The Euclidean Killing equation then forces all second partials of m to vanish: twice commuting mixed derivatives and using skew symmetry in the derivative and vector slots gives each second derivative equal to its negative. Hence m is affine on each small ball. Since its squared norm is constant, its affine linear part is zero. The displayed equation gives λ=0, so the entire cubic field is constant on a connected domain satisfying this orbit hypothesis.
++
++## Reproduction and scope
++
++Run `python verify_rank_obstruction.py` in this directory. The standard-library checker uses verify_radial.matrix and the integer Bareiss determinant in quartic_symbol. It reads rank-obstruction.json, independently assembles all matrix rows from the coefficients, and checks all preimage, null-vector, flattening and mixed-partial identities by exact integer arithmetic. The grid calculation was performed independently before exchanging the final quadratic obstruction.
++
++The analytic source deriving the quartic equation and proving the all-dimensional midpoint theorem with additional jet and geometric information is JD Jones's MIT-licensed MidpointRigidity work, as attributed in the main notes. The example and the two verifications here address an exploratory shorter proof strategy. No nonconstant solution of the quartic system is exhibited, and no general theorem for arbitrary ternary or higher-dimensional cubics follows just from the tests at this value.
+diff --git a/research/midpoint-rigidity/quartic-regularity/SYMMETRIC-JET.md b/research/midpoint-rigidity/quartic-regularity/SYMMETRIC-JET.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..687ddaf59fdf2f06cbd489a74c316bfe6854f139
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/SYMMETRIC-JET.md
+@@ -0,0 +1,19 @@
++# Rigidity of quartic solutions with fully symmetric spatial derivative
++
++Let V be finite-dimensional Euclidean space, Ω connected and open, and C a continuously differentiable symmetric cubic field solving the quartic midpoint equation. Assume that J = dC is symmetric in all four slots at every point of Ω, including its spatial derivative slot. This includes cubic fields given by the third derivative of a scalar potential of class C⁴.
++
++**Theorem.** Under these assumptions C is constant, with no constraint on the ranks of C or dC.
++
++Fix a point, and for any h set A=C(h,·,·) and B=J(h,h,·,·), regarded as self-adjoint operators. Full symmetry turns the quartic equation into
++
++    2 A B h + B A h = 0.
++
++Pairing with h gives ⟨C(h,h),J(h,h,h)⟩=0. Differentiation of this identity in the direction of an arbitrary input vector, still at the same spatial point, yields
++
++    2 A B h + 3 B A h = 0.
++
++Subtract the original vector equation to obtain B A h=0 and then A B h=0. Differentiating the vector identity C(h,J(h,h,h))=0 with respect to h gives C_{J(h,h,h)}+3AB=0 as operators. Since the first operator is self-adjoint, AB=BA.
++
++Now fix a spatial point p and vector h. On a short interval containing zero put A(t)=C(p+th)_h; then A'(t)=B(t)=dC(p+th)_{hh}. At every time, A(t)B(t)=B(t)A(t) and A(t)B(t)h=0. The times where A has locally constant rank form a dense open set: in any open interval choose a point of maximal rank and retain a smaller interval where a witnessing minor stays nonzero. At such times B maps ker A to im A by differentiating the constant-rank constraint. Commutation shows that B also preserves ker A. Therefore B vanishes on ker A, so im B is orthogonal to ker A. Since Bh lies in both spaces, Bh=0. Continuity extends this to every t. Applying at zero and varying h gives J(p)(h,h,h,·)=0 for all h. Polarization gives J(p)=0. Finally connected openness and dC=0 imply C is constant.
++
++The argument works with C¹ spatial regularity. The matrix calculation uses ordinary real symmetric operators and does not require the sixth midpoint jet. The registered midpoint premise supplies total symmetry in the three cubic slots only. This theorem therefore cannot replace a proof for arbitrary registered fields.
+diff --git a/research/midpoint-rigidity/quartic-regularity/characteristic-coefficients.json b/research/midpoint-rigidity/quartic-regularity/characteristic-coefficients.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..2ef84dac30c3ac04af75259fc01b9c808267c8b2
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/characteristic-coefficients.json
+@@ -0,0 +1,53 @@
++{
++  "checks": [
++    {
++      "dimension": 2,
++      "cubic_basis": 4,
++      "simplex_grid": 4,
++      "matrix_tests": {
++        "q_branch": 32,
++        "general_top_rows": 48,
++        "reduced_rows": 24,
++        "constant_row": 12
++      }
++    },
++    {
++      "dimension": 3,
++      "cubic_basis": 10,
++      "simplex_grid": 10,
++      "matrix_tests": {
++        "q_branch": 300,
++        "general_top_rows": 700,
++        "reduced_rows": 490,
++        "constant_row": 280
++      }
++    },
++    {
++      "dimension": 4,
++      "cubic_basis": 20,
++      "simplex_grid": 20,
++      "matrix_tests": {
++        "q_branch": 1600,
++        "general_top_rows": 5600,
++        "reduced_rows": 4480,
++        "constant_row": 2800
++      }
++    }
++  ],
++  "projected_row_tests": [
++    {
++      "dimension_of_W": 2,
++      "basis_and_grid_cases": 16
++    },
++    {
++      "dimension_of_W": 3,
++      "basis_and_grid_cases": 400
++    },
++    {
++      "dimension_of_W": 4,
++      "basis_and_grid_cases": 4000
++    }
++  ],
++  "method": "Exhaustive pairs of cubic basis tensors in the indicated linear coordinate slices. Ordered contractions of P are evaluated at s=1,2,3,4. The quotient is cubic and all tested v coefficients have degree at most three.",
++  "source_sha256": "3aac4fbaf1953ca1ebf32c1d0b6d64d90d643d47398cfb3136971273956e83b6"
++}
+diff --git a/research/midpoint-rigidity/quartic-regularity/characteristic-verdict.json b/research/midpoint-rigidity/quartic-regularity/characteristic-verdict.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..ac0cc566267675430f2b2837088589c9e5ec218f
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/characteristic-verdict.json
+@@ -0,0 +1,11 @@
++{
++  "ambient_dimension": 4,
++  "symmetric_cubic_basis_size": 20,
++  "coefficient_basis_pairs": 400,
++  "v": [
++    2,
++    -3,
++    5
++  ],
++  "all_rows": "verified"
++}
+diff --git a/research/midpoint-rigidity/quartic-regularity/rank-obstruction-verdict.json b/research/midpoint-rigidity/quartic-regularity/rank-obstruction-verdict.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..d13b6996002ba93a9257f0696058743a269b43d1
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/rank-obstruction-verdict.json
+@@ -0,0 +1,8 @@
++{
++  "symbol_rank": 28,
++  "flattening_rank": 2,
++  "common_first_order_tangent_kernel_dimension": 1,
++  "pure_null_quadratic_coefficient": 3,
++  "remaining_mixed_partial_obstruction": -33,
++  "jet_of_any_twice_differentiable_solution_at_cubic": "zero"
++}
+diff --git a/research/midpoint-rigidity/quartic-regularity/rank-obstruction.json b/research/midpoint-rigidity/quartic-regularity/rank-obstruction.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..26314032140a7447d156fc43e432129db841eafc
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/rank-obstruction.json
+@@ -0,0 +1,232 @@
++{
++  "rows": [
++    0,
++    1,
++    2,
++    3,
++    4,
++    5,
++    6,
++    7,
++    8,
++    9,
++    10,
++    11,
++    12,
++    13,
++    15,
++    16,
++    17,
++    18,
++    19,
++    20,
++    22,
++    23,
++    26,
++    27,
++    30,
++    32,
++    35,
++    38
++  ],
++  "columns": [
++    0,
++    1,
++    2,
++    3,
++    4,
++    5,
++    6,
++    7,
++    8,
++    9,
++    10,
++    11,
++    12,
++    13,
++    14,
++    15,
++    16,
++    17,
++    18,
++    19,
++    20,
++    21,
++    22,
++    23,
++    24,
++    25,
++    27,
++    28
++  ],
++  "determinant": 115113338999930880000,
++  "kernel": [
++    [
++      [
++        4,
++        "-3"
++      ],
++      [
++        12,
++        "-3"
++      ],
++      [
++        17,
++        "3"
++      ],
++      [
++        21,
++        "-1"
++      ],
++      [
++        26,
++        "1"
++      ]
++    ],
++    [
++      [
++        29,
++        "1"
++      ]
++    ]
++  ],
++  "J": [
++    [
++      4,
++      "-3"
++    ],
++    [
++      12,
++      "-3"
++    ],
++    [
++      17,
++      "3"
++    ],
++    [
++      21,
++      "-1"
++    ],
++    [
++      26,
++      "1"
++    ]
++  ],
++  "preimages": [
++    [
++      [
++        [
++          3,
++          "18"
++        ],
++        [
++          5,
++          "-18"
++        ],
++        [
++          11,
++          "12"
++        ],
++        [
++          16,
++          "-30"
++        ],
++        [
++          18,
++          "18"
++        ],
++        [
++          22,
++          "-12"
++        ],
++        [
++          27,
++          "12"
++        ]
++      ],
++      [
++        [
++          19,
++          "-3"
++        ],
++        [
++          28,
++          "-3"
++        ]
++      ]
++    ],
++    [
++      [
++        [
++          1,
++          "-21"
++        ],
++        [
++          6,
++          "3"
++        ],
++        [
++          8,
++          "18"
++        ],
++        [
++          10,
++          "-27"
++        ],
++        [
++          13,
++          "9"
++        ],
++        [
++          15,
++          "18"
++        ],
++        [
++          24,
++          "12"
++        ]
++      ],
++      [
++        [
++          9,
++          "3"
++        ],
++        [
++          25,
++          "3"
++        ]
++      ]
++    ],
++    [
++      [
++        [
++          2,
++          "-3"
++        ],
++        [
++          7,
++          "3"
++        ],
++        [
++          14,
++          "3"
++        ],
++        [
++          20,
++          "-1"
++        ],
++        [
++          23,
++          "1"
++        ]
++      ],
++      []
++    ]
++  ],
++  "curl_witness": [
++    [
++      1,
++      "1"
++    ]
++  ]
++}
+diff --git a/research/midpoint-rigidity/quartic-regularity/ternary-jet.json b/research/midpoint-rigidity/quartic-regularity/ternary-jet.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0ffc84195ad90debf191d0ea4c2cc475088d6f55
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/ternary-jet.json
+@@ -0,0 +1,86 @@
++{
++  "sample_vectors": 15,
++  "design_shape": [
++    45,
++    30
++  ],
++  "symbol_rank": 28,
++  "flattening_rank": 2,
++  "rank_tangent_restrictions_on_symbol_kernel": [
++    1,
++    1,
++    1
++  ],
++  "hessian_shape": [
++    135,
++    60
++  ],
++  "hessian_rank": 59,
++  "with_three_quadratic_columns_rank": 62,
++  "rational_symbol_kernel_basis": [
++    [
++      0,
++      0,
++      0,
++      0,
++      -3,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      -3,
++      0,
++      0,
++      0,
++      0,
++      3,
++      0,
++      0,
++      0,
++      -1,
++      0,
++      0,
++      0,
++      0,
++      1,
++      0,
++      0,
++      0
++    ],
++    [
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      1
++    ]
++  ]
++}
+diff --git a/research/midpoint-rigidity/quartic-regularity/verify_characteristic_rows.py b/research/midpoint-rigidity/quartic-regularity/verify_characteristic_rows.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ddcd8efda5114120c6daa44ad56356e89639336f
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/verify_characteristic_rows.py
+@@ -0,0 +1,81 @@
++"""Test the characteristic coefficient identities on four-dimensional coordinate cubics."""
++from itertools import combinations_with_replacement
++from fractions import Fraction
++import json
++
++
++def dot(a, b):
++    return sum(x*y for x, y in zip(a, b))
++
++
++def linear(*terms):
++    return [sum(k*v[i] for k, v in terms) for i in range(len(terms[0][1]))]
++
++
++def product(triple, v, w):
++    return [sum(v[j]*w[k] for j in range(4) for k in range(4)
++                if tuple(sorted((i,j,k))) == triple) for i in range(4)]
++
++
++def equation(c, d, s, v):
++    h = [s, *v]
++    k, u = product(c, h, h), product(d, h, h)
++    return linear((2*s, product(c, h, u)), (5*k[0], u), (-4*s, product(d, h, k)))
++
++
++def coefficients(evaluations):
++    """Recover an exact degree-four vector polynomial by interpolation."""
++    result = [[Fraction(0)]*4 for degree in range(5)]
++    for k, vector in enumerate(evaluations):
++        p = [Fraction(1)]
++        for t in range(5):
++            if k == t:
++                continue
++            q = [Fraction(0)] * (len(p)+1)
++            for i, x in enumerate(p):
++                q[i] -= t*x/(k-t)
++                q[i+1] += x/(k-t)
++            p = q
++        for degree, value in enumerate(p):
++            result[degree] = linear((1,result[degree]),(value,vector))
++    return result
++
++
++v = [2,-3,5]
++e = [1,0,0,0]
++w = [0,*v]
++triples = list(combinations_with_replacement(range(4),3))
++for c in triples:
++    a, *b = product(c,e,e)
++    qv = product(c,w,w)[0]
++    tvv = product(c,w,w)[1:]
++    for d in triples:
++        u = coefficients([equation(c,d,s,v) for s in range(5)])
++        alpha, *beta = product(d,e,e)
++        bv, betav = dot(b,v), dot(beta,v)
++        if c.count(0) == 1:
++            if d.count(0) >= 2:
++                assert u[1][0] == 6*qv*betav
++                if not any(beta):
++                    assert u[2][0] == alpha*qv
++            continue
++        def h(z):
++            return product(d,e,[0,*z])[1:]
++        def t(z, y):
++            return product(c,[0,*z],[0,*y])[1:]
++        def f(z, y):
++            return product(d,[0,*z],[0,*y])[1:]
++        assert u[4][0] == 3*a*alpha-2*dot(b,beta)
++        assert u[3][0] == 10*a*betav+4*alpha*bv
++        assert u[4][1:] == linear((2*alpha,b),(a,beta),(-4,h(b)))
++        assert u[3][1:] == linear((4*betav,b),(2*bv,beta),(2,t(v,beta)),
++                                   (6*a,h(v)),(-4,f(v,b)))
++        if alpha == 0 and not any(beta):
++            assert u[2][0] == 7*a*dot(v,h(v))+2*dot(b,f(v,v))
++            assert u[2][1:] == linear((2*dot(v,h(v)),b),(4,t(v,h(v))),
++                                       (5*a,f(v,v)),(12*bv,h(v)),(-4,h(tvv)))
++            if d.count(0) == 0:
++                assert u[1][1:] == linear((2,t(v,f(v,v))),(10*bv,f(v,v)),(-4,f(v,tvv)))
++print(json.dumps({'ambient_dimension':4,'symmetric_cubic_basis_size':len(triples),
++                  'coefficient_basis_pairs':len(triples)**2,
++                  'v':v,'all_rows':'verified'},indent=2))
+diff --git a/research/midpoint-rigidity/quartic-regularity/verify_characteristics.py b/research/midpoint-rigidity/quartic-regularity/verify_characteristics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..72efcb0cb3a9cd22aa95992dc027b5017f344cdc
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/verify_characteristics.py
+@@ -0,0 +1,132 @@
++"""Check the rank-one symbol coefficient equations by direct ordered tensor contractions.
++
++The tensor bases are exhaustive for dimensions 2, 3 and 4. The simplex grid
++in v has total degree three, and four distinct values of s determine P/s.
++"""
++from itertools import combinations_with_replacement, permutations, product
++from pathlib import Path
++import hashlib
++import json
++
++def add(x, y):
++    return tuple(a+b for a,b in zip(x,y))
++def mul(k, x):
++    return tuple(k*a for a in x)
++def dot(x, y):
++    return sum(a*b for a,b in zip(x,y))
++
++class Cubic:
++    def __init__(self, dim, triple):
++        self.dim = dim
++        self.indices = sorted(set(permutations(triple)))
++    def pair(self, x, y):
++        result = [0]*self.dim
++        for i,j,k in self.indices:
++            result[i] += x[j]*y[k]
++        return tuple(result)
++
++def quotient(C, D, s, v):
++    """Evaluate P_C(e* ⊗ D)(s e + v)/s from the three original products."""
++    h = (s, *v)
++    k = C.pair(h,h)
++    u = D.pair(h,h)
++    p = add(add(mul(2*s,C.pair(h,u)),mul(5*k[0],u)),mul(-4*s,D.pair(h,k)))
++    assert all(x % s == 0 for x in p)
++    return tuple(x//s for x in p)
++
++def coefficients(vals):
++    """Ordinary polynomial coefficients, constant first, from inputs 1 through 4."""
++    cols = []
++    for v1,v2,v3,v4 in zip(*vals):
++        t3 = v4 - 3*v3 + 3*v2 - v1
++        assert t3 % 6 == 0
++        c3 = t3//6
++        t2 = v3 - 2*v2 + v1 - 12*c3
++        assert t2 % 2 == 0
++        c2 = t2//2
++        c1 = v2-v1-7*c3-3*c2
++        cols.append((v1-c1-c2-c3,c1,c2,c3))
++    return list(zip(*cols))
++
++def audit(dim):
++    e = (1,)+(0,)*(dim-1)
++    basis = list(combinations_with_replacement(range(dim),3))
++    # Every recorded coefficient has spatial v-degree <=3. A polynomial of
++    # total degree <=3 is determined by integer nodes with nonnegative sum <=3.
++    grid = [v for v in product(range(4),repeat=dim-1) if sum(v)<=3]
++    cases = {'q_branch':0,'general_top_rows':0,'reduced_rows':0,'constant_row':0}
++    for ct,dt in product(basis,repeat=2):
++        C,D = Cubic(dim,ct),Cubic(dim,dt)
++        a,*b = C.pair(e,e)
++        alpha,*beta = D.pair(e,e)
++        nce, nde = ct.count(0),dt.count(0)
++        if nce == 1 and nde < 2:
++            continue
++        for v in grid:
++            fullv = (0,*v)
++            coeff = coefficients([quotient(C,D,s,v) for s in range(1,5)])
++            c0,c1,c2,c3 = coeff
++            if nde >= 2:
++                q = C.pair(fullv,fullv)[0]
++                assert c0[0] == 6*q*dot(beta,v)
++                if nde == 3:
++                    assert c1[0] == alpha*q
++                cases['q_branch']+=1
++            if nce == 1:
++                continue
++            bv,betav = dot(b,v),dot(beta,v)
++            def H(w):
++                return D.pair(e,(0,*w))[1:]
++            def T(w,z):
++                return C.pair((0,*w),(0,*z))[1:]
++            def U(w,z):
++                return D.pair((0,*w),(0,*z))[1:]
++            Hv = H(v)
++            assert c3[0] == 3*a*alpha-2*dot(b,beta)
++            assert c2[0] == 10*a*betav+4*alpha*bv
++            assert c3[1:] == add(add(mul(2*alpha,b),mul(a,beta)),mul(-4,H(b)))
++            assert c2[1:] == add(add(add(mul(4*betav,b),mul(2*bv,beta)),mul(2,T(v,beta))),
++                                 add(mul(6*a,Hv),mul(-4,U(v,b))))
++            cases['general_top_rows']+=1
++            if nde <= 1:
++                Hvv = dot(Hv,v)
++                assert c1[0] == 7*a*Hvv+2*dot(b,U(v,v))
++                assert c1[1:] == add(add(mul(2*Hvv,b),mul(4,T(v,Hv))),
++                                     add(mul(5*a,U(v,v)),add(mul(12*bv,Hv),mul(-4,H(T(v,v))))))
++                cases['reduced_rows']+=1
++            if nde == 0:
++                expected = add(T(v,U(v,v)),add(mul(5*bv,U(v,v)),mul(-2,U(v,T(v,v)))))
++                assert c0[1:] == mul(2,expected)
++                cases['constant_row']+=1
++    return {'dimension':dim,'cubic_basis':len(basis),'simplex_grid':len(grid),'matrix_tests':cases}
++
++def projected_row_tests(dim):
++    """Test the last constant-row contraction and the coefficient linear in t."""
++    # Here dim is the dimension of W before taking the perpendicular to b.
++    e = (1,)+(0,)*(dim-1)
++    b = mul(2,e)
++    basis = list(combinations_with_replacement(range(dim),3))
++    u_basis = [t for t in basis if 0 not in t]
++    ws = [(0,*v) for v in product(range(4),repeat=dim-1) if sum(v)<=3]
++    count = 0
++    def proj(x):
++        return (0,*x[1:])
++    for tt,ut in product(basis,u_basis):
++        T,U = Cubic(dim,tt).pair,Cubic(dim,ut).pair
++        def residual(v):
++            uvv=U(v,v)
++            return add(T(v,uvv),add(mul(5*dot(b,v),uvv),mul(-2,U(v,T(v,v)))))
++        for w in ws:
++            Aw = proj(T(b,w))
++            uww = U(w,w)
++            assert dot(b,residual(w)) == dot(Aw,uww)
++            # U_b=0 makes residual(w+t*b) at most quadratic in t.
++            odd_part = add(residual(add(w,b)),mul(-1,residual(add(w,mul(-1,b)))))
++            right = add(proj(T(b,uww)),add(mul(5*dot(b,b),uww),mul(-4,U(w,Aw))))
++            assert proj(odd_part) == mul(2,right)
++            count += 1
++    return {'dimension_of_W':dim,'basis_and_grid_cases':count}
++
++if __name__=='__main__':
++    result = {'checks':[audit(d) for d in (2,3,4)],'projected_row_tests':[projected_row_tests(d) for d in (2,3,4)],'method':'Exhaustive pairs of cubic basis tensors in the indicated linear coordinate slices. Ordered contractions of P are evaluated at s=1,2,3,4. The quotient is cubic and all tested v coefficients have degree at most three.','source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++    print(json.dumps(result,indent=2))
+diff --git a/research/midpoint-rigidity/quartic-regularity/verify_rank_obstruction.py b/research/midpoint-rigidity/quartic-regularity/verify_rank_obstruction.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..296171f7d04d4894957ec71a17afccc4596fd311
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/verify_rank_obstruction.py
+@@ -0,0 +1,71 @@
++"""Exact monomial certificate for joint rank tangency and incompatible second jets."""
++import json
++from pathlib import Path
++from itertools import combinations_with_replacement
++from quartic_symbol import determinant
++from verify_radial import matrix
++
++
++def unpack(sparse):
++    vec = [0] * 30
++    for i, value in sparse:
++        vec[i] = int(value)
++    return vec
++
++
++def apply(mat, vec):
++    return [sum(a*b for a, b in zip(row, vec)) for row in mat]
++
++
++def slice_of(vec, i):
++    return dict(zip(triples, vec[10*i:10*(i+1)]))
++
++
++def contract(cubic, i):
++    return [cubic.get(tuple(sorted((i, j, k))), 0)
++            for j, k in combinations_with_replacement(range(3), 2)]
++
++
++packet = json.loads(Path(__file__).with_name('rank-obstruction.json').read_text())
++cubic = {(0, 0, 0): -1, (0, 1, 1): 1}
++rows, columns, mat = matrix(3, cubic)
++triples = [t for i, t in columns if i == 0]
++rs, cs = packet['rows'], packet['columns']
++assert len(rows) == 45 and len(columns) == 30
++assert len(set(rs)) == len(set(cs)) == 28
++assert determinant([[mat[r][i] for i in cs] for r in rs]) == packet['determinant'] != 0
++j, n = map(unpack, packet['kernel'])
++assert j[4] == -3 and j[29] == 0 and n == [0]*29 + [1]
++assert not any(apply(mat, j)) and not any(apply(mat, n))
++assert j == unpack(packet['J'])
++pre = [[unpack(entry) for entry in row] for row in packet['preimages']]
++for i in range(3):
++    direction = matrix(3, slice_of(j, i))[2]
++    for h, preimage in zip((j, n), pre[i]):
++        assert apply(direction, h) == apply(mat, preimage)
++
++# Flattening takes e_i to C(e_i,*,*); in symmetric-pair order these span its image.
++basis = [contract(cubic, i) for i in range(3)]
++assert basis == [[-1, 0, 0, 1, 0, 0], [0, 1, 0, 0, 0, 0], [0]*6]
++assert [contract(slice_of(j, i), 2) for i in range(3)] == [
++    [-3*x for x in basis[1]], [3*x for x in basis[0]], [0]*6]
++assert contract(slice_of(n, 2), 2)[-1] == 1
++
++# In the zzzz output-z row with spatial derivative z, no P_C(H_z) term survives.
++r = rows.index((2, (2, 2, 2, 2)))
++assert not any(mat[r])
++bilinear = [[apply(matrix(3, slice_of(v, 2))[2], w)[r] for w in (j, n)] for v in (j, n)]
++assert bilinear == [[0, 0], [0, 3]]
++
++# For jet j, the particular second-derivative slices are -pre[i][0].
++# Neither homogeneous solution in either slice changes this mixed-partial defect.
++a = columns.index((1, (0, 0, 1)))
++b = columns.index((0, (0, 0, 1)))
++assert all(v[a] == v[b] == 0 for v in (j, n))
++curl = -pre[0][0][a] + pre[1][0][b]
++assert curl == -33
++print(json.dumps({'symbol_rank': 28, 'flattening_rank': 2,
++                  'common_first_order_tangent_kernel_dimension': 1,
++                  'pure_null_quadratic_coefficient': bilinear[1][1],
++                  'remaining_mixed_partial_obstruction': curl,
++                  'jet_of_any_twice_differentiable_solution_at_cubic': 'zero'}, indent=2))
+diff --git a/research/midpoint-rigidity/quartic-regularity/verify_ternary_jet.py b/research/midpoint-rigidity/quartic-regularity/verify_ternary_jet.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..8363b0a76c3f629dbf44ee380ad528b9e4ecdf12
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/verify_ternary_jet.py
+@@ -0,0 +1,82 @@
++"""Exact first and second jet checks for the harmonic binary cubic in dimension three."""
++from itertools import combinations_with_replacement, product
++import json
++from sympy import Matrix, zeros
++
++n = 3
++V = range(n)
++triples = list(combinations_with_replacement(V, 3))
++directions = [(a,b,1) for a in range(5) for b in range(5-a)]
++slots = [(l,t) for l in V for t in triples]
++
++def tensors(coords):
++    return [[[coords[triples.index(tuple(sorted((a,b,c))))] for c in V] for b in V] for a in V]
++
++def apply(c, u, v):
++    return [sum(c[i][j][k]*u[j]*v[k] for j,k in product(V, repeat=2)) for i in V]
++
++def design(coords):
++    c = tensors(coords)
++    cols = []
++    for l,t in slots:
++        b = tensors([int(s == t) for s in triples])
++        col = []
++        for h in directions:
++            k = apply(c,h,h)
++            j = apply(b,h,h)
++            a = apply(c,h,j)
++            d = apply(b,h,k)
++            col.extend(2*h[l]*a[i]+5*k[l]*j[i]-4*h[l]*d[i] for i in V)
++        cols.append(col)
++    return Matrix(cols).T
++
++def flatten(coords):
++    T = tensors(coords)
++    return Matrix([[T[i][j][k] for i in V] for j,k in combinations_with_replacement(V,2)])
++
++def lin_test(fn, deriv, rker, lker):
++    return [v for k in V for v in lker * fn(deriv[10*k:10*(k+1)]) * rker]
++
++def audit():
++    coords = [-1,0,0,1,0,0,0,0,0,0]
++    M = design(coords)
++    F = flatten(coords)
++    K = Matrix.hstack(*M.nullspace())
++    L = Matrix.hstack(*M.T.nullspace()).T
++    FK = Matrix.hstack(*F.nullspace())
++    FL = Matrix.hstack(*F.T.nullspace()).T
++    Q = Matrix([lin_test(design,vec,K,L) for vec in K.columnspace()]).T
++    B = Matrix([lin_test(flatten,vec,FK,FL) for vec in K.columnspace()]).T
++    assert (Q.rank(), B.rank(), Q.col_join(B).rank()) == (1, 1, 1)
++    assert M.rank() == 28 and F.rank() == 2
++    # Differentiate P_C(DC)=0. A Hessian has two symmetric spatial slots.
++    pairs = list(combinations_with_replacement(V, 2))
++    hessian = zeros(135, 60)
++    for k,l in product(V, repeat=2):
++        col = 10*pairs.index(tuple(sorted((k,l))))
++        hessian[45*k:45*(k+1), col:col+10] += M[:, 10*l:10*(l+1)]
++
++    def term(u, v):
++        return Matrix.vstack(*(design(u[10*k:10*(k+1)])*v for k in V))
++
++    j, m = K.columnspace()
++    columns = Matrix.hstack(term(j,j), term(j,m)+term(m,j), term(m,m))
++    rank = lambda A: A.to_DM().rank()
++    hessian_rank = rank(hessian)
++    augmented_rank = rank(hessian.row_join(columns))
++    assert (hessian_rank, augmented_rank) == (59, 62)
++    # Thus j^2, jm, m^2 coefficients must all vanish modulo the Hessian image.
++    result = {
++        "sample_vectors": len(directions),
++        "design_shape": list(M.shape),
++        "symbol_rank": M.rank(),
++        "flattening_rank": F.rank(),
++        "rank_tangent_restrictions_on_symbol_kernel": [Q.rank(), B.rank(), Q.col_join(B).rank()],
++        "hessian_shape": list(hessian.shape),
++        "hessian_rank": hessian_rank,
++        "with_three_quadratic_columns_rank": augmented_rank,
++        "rational_symbol_kernel_basis": [list(map(int,z)) for z in (j,m)]
++    }
++    print(json.dumps(result, indent=2))
++if __name__ == '__main__':
++    audit()
