@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-09T13:37:33Z",
+  "reviewer": "native_transfer",
+  "status": "GENERIC_SOURCE_AND_EXACT_INCLUSION_REVIEW_PASSED_NATIVE_PENDING",
+  "sources": [
+    {
+      "path": "geometry/nineteen-nine/SixCatalogueSupport.lean",
+      "commit": "cf85c0e0a46114109eb1bccaa1b41a339b37c369",
+      "blob": "eed8ef415013c0ea75288cfe76d0552868567e75"
+    },
+    {
+      "path": "geometry/nineteen-nine/SixObserverCatalogue.lean",
+      "commit": "6b6f8f67b751614efdba5b1ec1be0c4122008f9e",
+      "blob": "7f843a3657e39bb69d4cfcfbcbfb909151369c4e"
+    },
+    {
+      "path": "finite/PaletteCompression.lean",
+      "commit": "a7cf9d9d67ddee24948001e5d20ab107d34e0bea",
+      "blob": "5a908739113c3f7101aadefd2678298be169a78a"
+    }
+  ],
+  "observed_source_repair": {
+    "reserved_binder": "matches",
+    "renamed_binder": "frame_matches",
+    "tokens": 14,
+    "repair_commit": "cf85c0e0a46114109eb1bccaa1b41a339b37c369",
+    "exact_token_only_change_verified": true,
+    "native_precedent": "UncappedStarGeometry failure from run48256830109"
+  },
+  "review": [
+    "FullCheck quantifies five independent seven-color spokes. Function extensionality specializes the checked five-tuple to every Row.",
+    "The rejection branch detects either direction of an equality-pattern mismatch between model and frame edges. Both contradictions use the stated color injection and measured frame matches.",
+    "BindingValid accounts for every one of the six source colors. The completion theorem identifies its concrete template with the supplied color injection, including source colors unused on measured edges.",
+    "All site orders are covered by five successive Equiv.Perm.decomposeFin choices. The inverse-site reindexing aligns the ten old edges and five observer spokes with the target order.",
+    "PaletteRefinement composes the classified six-color model with the shared seven-color measurement while preserving every used color.",
+    "PaletteCompression chooses the predecessor of each measured color under omitted.succAbove. The missing-color premise supplies existence on every upper edge, and positive palette size supplies the total fallback value.",
+    "The current semantic replay enumerates full permutations and constructs compatible color injections by direct partial-map consistency. It verifies every distinct completion on the unassigned source colors."
+  ],
+  "pinned_mathlib": {
+    "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "apis": [
+      {
+        "path": "Mathlib/GroupTheory/Perm/Fin.lean",
+        "blob": "e2582a29d62569d765f5f5e5daa0426b8d8e41cb",
+        "declarations": [
+          "Equiv.Perm.decomposeFin",
+          "Equiv.Perm.decomposeFin_symm_apply_zero",
+          "Equiv.Perm.decomposeFin_symm_apply_succ"
+        ]
+      },
+      {
+        "path": "Mathlib/Data/Fin/SuccPred.lean",
+        "blob": "99d0eb5599a338421a1dcb30e40af5b61e1a348b",
+        "declarations": [
+          "Fin.exists_succAbove_eq",
+          "Fin.succAbove_right_injective"
+        ]
+      }
+    ]
+  },
+  "reproducer": {
+    "commit": "930b43764d0e613cf5c90443b14796e4f79e40fe",
+    "path": "checks/audit-six-catalogue-inclusion.cjs",
+    "entry_point": "auditSixCatalogueSupport(catalogueSource, catalogueJSON, coreInputs)",
+    "runtime": "V8 with exact BigInt model words and support masks"
+  },
+  "exact_result": {
+    "models": 831,
+    "decodedEdges": 12465,
+    "colorCounts": {
+      "3": 7,
+      "4": 23,
+      "5": 39,
+      "6": 762
+    },
+    "sitePermutations": 720,
+    "decomposeFinParameterizations": 720,
+    "results": [
+      {
+        "coreId": 4,
+        "checkedCases": 3589920,
+        "rejectedCases": 3589698,
+        "compatibleCases": 222,
+        "distinctCompletionChecks": 822,
+        "fullPaletteRowsTested": 100842,
+        "fullPaletteRowsAdmitted": 30482
+      },
+      {
+        "coreId": 29,
+        "checkedCases": 3589920,
+        "rejectedCases": 3589380,
+        "compatibleCases": 540,
+        "distinctCompletionChecks": 1080,
+        "fullPaletteRowsTested": 100842,
+        "fullPaletteRowsAdmitted": 26280
+      }
+    ]
+  },
+  "mutation_checks": [
+    {
+      "name": "packed_model_edge",
+      "rejected": true,
+      "reason": "Error: Packed model edge mismatch"
+    },
+    {
+      "name": "full_palette_support_bit",
+      "rejected": true,
+      "reason": "Error: Full seven-color row missing from support"
+    }
+  ],
+  "remaining": [
+    "Native acceptance of the generic sources and literal certificate pages.",
+    "Physical coverage of the831-model local catalogue."
+  ]
+}
