@@ -11,7 +11,7 @@ Let R be the rational span of the integer vectors z satisfying b dot z=0 and max
     k >= C_h B^(h/(h+1))                 if t=0,
     k >= C_h B^t                        if t>=1.             (1)
 
-No common spatial span is required. For dense coefficient boxes M comparable to B^h, this beats the generic cube-root length exponent in M whenever t<h/3 (including t=0 and h>=3). The result is structural, not a smaller unrestricted exponent.
+No common spatial span is required. For dense coefficient boxes M comparable to B^h, this beats the generic cube-root length exponent in M if t=0 and h>=3, or if 1<=t<h/3. The result is structural, not a smaller unrestricted exponent.
 
 We also give a finite form for unequal box side lengths and a scale-independent sparse fallback without the rank assumption.
 
@@ -64,7 +64,7 @@ Take P=ceil(D_h B^(h/(h+1))) if t=0. For p>P, if p<=B, then mu_0(p)<= (2B/p)^h, 
 
 For a concrete rank-zero family choose b_j=T^j, 0<=j<=h, with integer T>2MB+1, and all M=B^h vectors. Every nonzero coefficient vector of sup norm <=MB has a largest nonzero index j whose contribution to the dot product dominates the sum of smaller-index contributions. Thus R=0, all directions are positive and distinct, and (1) gives k=O_h(M^(1/(h+1))). For h>=3 this improves the generic cube-root length bound as a function of the family cardinality. These directions can be extremely sparse in the ambient interval; this example is not an unrestricted exponent saving.
 
-Rank-t cases need not have a separated positional representation. The condition involves the dimension of all short relations, not the magnitudes of the weights. For example one may impose a fixed small number of linear dependencies on otherwise sufficiently separated weight groups; the rank certificate still applies. The bound transfers to cyclic progressions whenever the exact empty-gap lifting lemma of FiniteModulus.md applies, without requiring the cyclic modulus to be prime.
+Rank-t cases need not have a separated positional representation. The condition involves the dimension of all short relations, not the magnitudes of the weights. For a concrete rank-one full box take h>=4, M=B^h, T>4MB+1, b_j=T^j for 0<=j<h and b_h=T^(h-1)+1. A short relation z rewrites as a base-T combination with coefficients z_0+z_h, z_1,...,z_(h-2), z_(h-1)+z_h of magnitudes <=2MB. Largest-index domination shows all these coefficients vanish. Conversely (-1,0,...,0,-1,1) is a short relation, so R has dimension exactly one. Two box vectors cannot give equal directions: their difference would be a short relation with first coordinate zero, forcing z_h=0 and then every coordinate zero. The full family therefore has M distinct positive directions and k=O_h(B)=O_h(M^(1/h)), strictly better than the cube-root length for h>=4. The bound transfers to cyclic progressions whenever the exact empty-gap lifting lemma of FiniteModulus.md applies, without requiring the cyclic modulus to be prime.
 
 ## 6. Arbitrary rank: compress the actual witness to bounded integer directions
 
