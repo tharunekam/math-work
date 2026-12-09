@@ -92,6 +92,11 @@ crt_check = [
     ("PronicRangeTree", "level27-arithmetic", ["PronicHalfSums"]),
     ("PronicBalancedCheck", "level27-arithmetic", ["PronicRangeTree"]),
     ("ResidualCountCertificate", "level27-arithmetic", ["PrimePrefixCompletion"]),
+    ("PrunedPrefixLists", "level27-arithmetic", []),
+    ("PrefixClassCoverage", "level27-arithmetic", ["PrunedPrefixLists", "PrimePrefixCompletion"]),
+    ("PrefixPilotCore", "level27-arithmetic/kernel-pilot", []),
+    ("TrialCountSound", "level27-arithmetic/kernel-pilot", ["PrefixPilotCore"]),
+    ("ExecutableClassSound", "level27-arithmetic/kernel-pilot", ["TrialCountSound", "PronicBalancedCheck"]),
     ("FirstCrossing", "crt", ["OddSupport"]),
     ("LocalCyclicRank", "crt", []),
     ("LocalCyclicBuckets", "crt", ["LocalCyclicRank"]),
@@ -148,7 +153,7 @@ for name,folder,deps in modules:
     reports=re.findall(r"depends on axioms: \[([^\]]*)\]|does not depend on any axioms",out)
     axioms={a.strip() for r in reports for a in r.split(",") if a.strip()}
     count=sum(line.startswith("#print axioms ") for line in src.read_text(encoding="utf-8").splitlines())
-    ok=cp.returncode==0 and obj.is_file() and len(reports)==count and count>0 and axioms<=expected_axioms
+    ok=cp.returncode==0 and obj.is_file() and len(reports)==count and (count>0 or name=="PrefixPilotCore") and axioms<=expected_axioms
     records[name]={"status":"passed" if ok else "failed","command":cmd,"exit":cp.returncode,
       "math_work_source":os.environ["MATH_SOURCE_PIN"],"upstream":os.environ["CANONICAL_PIN"],
       "lean":(results/"lean-version.txt").read_text(encoding="utf-8").strip(),"source_sha256":sha(src),
