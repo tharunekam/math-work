@@ -2,12 +2,10 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { extensionLayer, rowsFromKey } from './independent-census.mjs';
 import { coloring, fullLines, pack } from './palette-search.mjs';
 
-const [output, rankArg="9"] = process.argv.slice(2);
-const last = Number(rankArg);
-assert(output && Number.isInteger(last) && last >= 6 && last <= 11);
 const expected = {
   6: [4823, 1901, 2921, 1],
   7: [22745, 6168, 16529, 48],
@@ -71,17 +69,22 @@ export function classify(rows, rank, destination) {
   return result;
 }
 
-mkdirSync(output,{recursive:true});
-let rows = [[]];
-for (let rank=1; rank<=last; rank++) {
-  const {keys,edges} = extensionLayer(rows);
-  rows = Array.from(keys,key=>rowsFromKey(key,rank));
-  if (rank < 6) continue;
-  const result = classify(rows,rank,join(output,'rank-'+rank));
-  result.extensions = edges;
-  if (rank <= 9) {
-    const frozen = new URL('./banks/rank-'+rank+'.ndjson',import.meta.url);
-    assert.equal(sha(readFileSync(frozen)),result.bank_sha256);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [output, rankArg="9"] = process.argv.slice(2);
+  const last = Number(rankArg);
+  assert(output && Number.isInteger(last) && last >= 6 && last <= 11);
+  mkdirSync(output,{recursive:true});
+  let rows = [[]];
+  for (let rank=1; rank<=last; rank++) {
+    const {keys,edges} = extensionLayer(rows);
+    rows = Array.from(keys,key=>rowsFromKey(key,rank));
+    if (rank < 6) continue;
+    const result = classify(rows,rank,join(output,'rank-'+rank));
+    result.extensions = edges;
+    if (rank <= 9) {
+      const frozen = new URL('./banks/rank-'+rank+'.ndjson',import.meta.url);
+      assert.equal(sha(readFileSync(frozen)),result.bank_sha256);
+    }
+    console.log(JSON.stringify(result));
   }
-  console.log(JSON.stringify(result));
 }
