@@ -334,7 +334,27 @@ function extendRootAtoms(data,R){
       const banks=new Map();
       for(const x of extra)banks.set(x,union(base,Array.from({length:pinnedCount},(_,i)=>label(x,i))));
       let maximum=pinnedCount,visits=0;
+      function thirteenAllowed(picked) {
+        const vertices=[...Array.from({length:pinnedCount},(_,i)=>i),...picked];
+        if(vertices.length!==13)return true;
+        const total=1<<13, masks=new Uint16Array(total), sizes=new Uint8Array(total),byLabel=new Map();
+        function edgeColor(i,j){
+          const tag=label(vertices[i],vertices[j]);if(!byLabel.has(tag))byLabel.set(tag,byLabel.size);
+          return 1<<byLabel.get(tag);
+        }
+        for(let set=1;set<total;set++){
+          const bit=set&-set,i=31-Math.clz32(bit),rest=set^bit;
+          sizes[set]=sizes[rest]+1;if(sizes[set]>12)continue;
+          let known=masks[rest];
+          for(let v=rest;v;v&=v-1)known|=edgeColor(i,31-Math.clz32(v&-v));
+          masks[set]=known;if(sizes[set]!==8&&sizes[set]!==12)continue;
+          let count=0;for(let v=known;v;v&=v-1)count++;
+          if(count<(sizes[set]===8?7:8))return false;
+        }
+        return true;
+      }
       function expand(picked,remaining,colors){
+        if(data.checkThirteenSubboards&&!thirteenAllowed(picked))return;
         maximum=Math.max(maximum,pinnedCount+picked.length);visits++;
         for(let j=0;j<remaining.length;j++){
           const x=remaining[j],vals=union(union(colors,banks.get(x)),picked.map(y=>label(x,y)));
