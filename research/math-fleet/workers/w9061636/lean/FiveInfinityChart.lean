@@ -44,11 +44,11 @@ ideal and c integral, v(t)=2. -/
 theorem infinity_ramification {k : Type*} [Field k] (ν : AddValuation k (WithTop ℤ))
     (c t s : k) (hc : 0≤ν c) (ht : 0<ν t) (hs : ν s=1) (hh : infinityEquation c t s) :
     ν t=2 := by
-  have hct : 0≤ν(c*t) := by rw [ν.map_mul]; exact add_nonneg hc ht.le
-  have hn : 0≤ν(c*t-1) := ν.map_le_sub hct (by simp)
-  have hpow : 0<ν(t^4) := by rw [ν.map_pow]; exact nsmul_pos ht (by decide)
-  have hprod : 0<ν(t^4*(c*t-1)) := by rw [ν.map_mul]; exact add_pos_of_pos_of_nonneg hpow hn
-  have hu : ν(1+t^4*(c*t-1))=0 := by
+  have hct : 0≤ν (c*t) := by rw [ν.map_mul]; exact add_nonneg hc ht.le
+  have hn : 0≤ν (c*t-1) := ν.map_le_sub hct (by simp)
+  have hpow : 0<ν (t^4) := by rw [ν.map_pow]; exact nsmul_pos ht (by decide)
+  have hprod : 0<ν (t^4*(c*t-1)) := by rw [ν.map_mul]; exact add_pos_of_pos_of_nonneg hpow hn
+  have hu : ν (1+t^4*(c*t-1))=0 := by
     rw [ν.map_add_eq_of_lt_left (by simpa using hprod),ν.map_one]
   have hv := congrArg ν (infinity_relation c t s hh)
   rw [ν.map_pow,ν.map_mul,hs,hu,add_zero] at hv
@@ -70,10 +70,16 @@ theorem infinity_pole_orders {k : Type*} [Field k] (ν : AddValuation k (WithTop
   let b := (ν y).untop ny
   have ha : (a:WithTop ℤ)=ν x := WithTop.coe_untop _ _
   have hb : (b:WithTop ℤ)=ν y := WithTop.coe_untop _ _
-  rw [←ha] at hx ⊢
-  rw [←hb] at hy ⊢
-  norm_cast at hx hy ⊢
-  constructor <;> omega
+  have six : (3:ℕ) • (2:WithTop ℤ)=6 := by decide
+  rw [six] at hy
+  have hxa : a+2=0 := WithTop.coe_injective (by
+    change (a:WithTop ℤ)+2=0
+    rwa [ha])
+  have hyb : b+6=1 := WithTop.coe_injective (by
+    change (b:WithTop ℤ)+6=1
+    rwa [hb])
+  exact ⟨ha.symm.trans (congrArg (fun n:ℤ=>(n:WithTop ℤ)) (show a= -2 by omega)),
+    hb.symm.trans (congrArg (fun n:ℤ=>(n:WithTop ℤ)) (show b= -5 by omega))⟩
 
 #print axioms two_charts
 #print axioms infinity_ramification

@@ -27,7 +27,7 @@ theorem five_translation_no_eigenline {K V : Type*} [Field K] [AddCommGroup V] [
   have hsplit : (l-1)*(l+1)=0 := by linear_combination hs'
   rcases mul_eq_zero.mp hsplit with plus | minus
   · rw [sub_eq_zero.mp plus] at hn'
-    exact h₅ (by simpa using hn')
+    exact h₅ (by linear_combination hn')
   · have hl : l=(-1) := by linear_combination minus
     rw [hl] at hn'
     norm_num at hn'

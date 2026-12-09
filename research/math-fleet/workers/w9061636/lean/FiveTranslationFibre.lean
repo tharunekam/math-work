@@ -8,6 +8,8 @@ open scoped BigOperators
 
 namespace BealCM.FiveFibre
 
+local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
+
 private abbrev gen {R : Type*} [CommRing R] (x : R) : Ideal R := Ideal.span {x}
 
 private theorem join_pair {R : Type*} [CommRing R] (I : Ideal R) (a b : R)
@@ -52,6 +54,8 @@ theorem orbit_factor {R : Type*} [CommRing R] [CharP R 5]
   let a : Fin 5 → R := ![0,1,2,3,4]
   have entries : (fun j : Fin 5 => m (show ZMod 5 from j))=a := by
     funext j
+    have cj : (show ZMod 5 from j)=(j.val:ZMod 5) := (ZMod.natCast_zmod_val _).symm
+    rw [cj,map_natCast]
     fin_cases j <;> norm_num [a]
   change (∏ j : Fin 5, (t - (fun j : Fin 5 => m (show ZMod 5 from j)) j))=_
   rw [entries]
@@ -72,7 +76,7 @@ theorem translation_orbit_principal {R : Type*} [CommRing R] [CharP R 5]
     calc
       _ = d*(m j-m i) := by ring
       _ = m ((j-i)⁻¹*(j-i)) := by simp [d]
-      _ = 1 := by simp [sub_ne_zero.mpr (Ne.symm hij)]
+      _ = 1 := (congrArg m (inv_mul_cancel₀ (sub_ne_zero.mpr hij.symm))).trans (map_one m)
   rw [finite_join_product (gen (y-v)) _ cop Finset.univ]
   have hprod : (∏ j : ZMod 5, (x-(u+m j)))=(y-v)*(y+v) := by
     simp_rw [show ∀ j : ZMod 5, x-(u+m j)=(x-u)-m j from fun j => by ring]

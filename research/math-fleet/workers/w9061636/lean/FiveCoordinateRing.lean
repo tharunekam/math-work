@@ -6,6 +6,8 @@ open Polynomial
 
 namespace BealCM.FiveFibre
 
+noncomputable section
+
 def branchPolynomial {k : Type*} [Field k] (c : k) : k[X] := X^5-X+C c
 
 abbrev CurveRing {k : Type*} [Field k] (c : k) :=
@@ -54,19 +56,24 @@ def constantMap {k : Type*} [Field k] (c : k) : k →+* CurveRing c :=
 
 theorem genuine_curve_equation {k : Type*} [Field k] (c : k) :
     (fibreY c)^2 = (fibreX c)^5-fibreX c+constantMap c c := by
-  change (QuadraticAlgebra.mk 0 1 : CurveRing c)^2 =
-    (algebraMap k[X] (CurveRing c) X)^5-algebraMap k[X] (CurveRing c) X+
-      algebraMap k[X] (CurveRing c) (C c)
-  rw [← map_pow,← map_sub,← map_add]
-  ext <;> simp [pow_two,branchPolynomial]
+  calc (fibreY c)^2=algebraMap k[X] (CurveRing c) (branchPolynomial c) := by
+         change (QuadraticAlgebra.omega : CurveRing c)^2=_
+         rw [pow_two,QuadraticAlgebra.omega_mul_omega_eq_mk]
+         rfl
+       _=_ := by
+         change (algebraMap k[X] (CurveRing c)) (X^5-X+C c)=
+           (algebraMap k[X] (CurveRing c) X)^5-algebraMap k[X] (CurveRing c) X+
+           algebraMap k[X] (CurveRing c) (C c)
+         rw [map_add,map_sub,map_pow]
 
 theorem fibreY_ne_constant {k : Type*} [Field k] (c v : k) :
     fibreY c - constantMap c v ≠ 0 := by
   intro he
   have hi := congrArg QuadraticAlgebra.im he
-  simpa [fibreY,constantMap] using hi
+  simp [fibreY,constantMap] at hi
 
 #print axioms norm_zero_point
 #print axioms genuine_curve_equation
 #print axioms fibreY_ne_constant
+end
 end BealCM.FiveFibre
