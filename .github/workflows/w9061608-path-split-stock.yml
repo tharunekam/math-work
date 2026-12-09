@@ -1,7 +1,7 @@
-name: Verify the Erdős 64 longest-path reduction and four branch proofs
+name: Replay exact Erdős 64 longest-path R2 and four branches against the current guarded stock checker
 on:
   push:
-    branches: [research/math-fleet/w9061608]
+    branches: [verification/e64-longest-path-r2-current-stock-20261209t2147z]
     paths:
       - '.github/workflows/w9061608-path-split-stock.yml'
       - 'research/math-fleet/workers/w9061608/path-reduction/**'
@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 64eeefc69e4afd73a9d56aa26f72e54bbb370e52
+          ref: 3a8dd931a0a69d24259f169da4a17439b0322a72
           path: canonical
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -72,7 +72,7 @@ jobs:
         run: |
           $env:MSYSTEM = 'MSYS'
           $env:CHERE_INVOKING = '1'
-          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w9061608/checker/check.sh warm
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w9061608/path-stock/warm.sh
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache the freshly built canonical libraries before checking the submission
         if: steps.canonical-libs.outputs.cache-hit != 'true'

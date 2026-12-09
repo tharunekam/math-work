@@ -13,7 +13,18 @@ receipt="$result/check-$index"
 mkdir -p "$receipt"
 git rev-parse HEAD > "$receipt/checked-commit.txt"
 lean --version | tee "$receipt/lean-version.txt"
-sha256sum "$file" | tee "$receipt/proof.sha256"
+python3 -I - "$result/clean-tree.json" "$index" "$file" <<'PY'
+from pathlib import Path
+from hashlib import sha256
+import json, subprocess, sys
+item = json.loads(Path(sys.argv[1]).read_bytes())["files"][int(sys.argv[2])]
+path = sys.argv[3]
+raw = Path(path).read_bytes()
+assert path == item["path"]
+assert len(raw) == item["bytes"] and sha256(raw).hexdigest() == item["sha256"]
+assert subprocess.check_output(["git", "cat-file", "blob", "HEAD:" + path]) == raw
+PY
+sha256sum -b "$file" | tee "$receipt/proof.sha256"
 printf 'OMA_FC=%q bash tools/check.sh %q %q\n' "$formal" "$file" "$receipt/verdict.json" | tee "$receipt/command.txt"
 rc=0
 OMA_FC="$formal" bash tools/check.sh "$file" "$receipt/verdict.json" > "$receipt/stdout.log" 2>"$receipt/stderr.log" || rc=$?
