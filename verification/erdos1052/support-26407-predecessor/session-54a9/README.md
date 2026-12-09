@@ -33,6 +33,10 @@ python3 "$tools_dir/replay_checkout.py" "$PWD" Support26407PredecessorConclusion
 
 The independently recomputed integer margins and original 96 mask classifications are in [the numerical cross-check](crosscheck.json) and [the predecessor cross-check](predecessor-crosscheck.json). The [reproduction archive](arithmetic.tar.gz) contains the exact inputs and instructions.
 
+[The witness-search programs and Lean source generators](generators.tar.gz) preserve how to extend the certificate search. Using the four published input files, the five generators reproduced all 53 generated Lean files byte for byte. The exact integer and kernel checks certify each proposed witness.
+
+[The independent ARM replay](https://github.com/tharunekam/math-work/actions/runs/48206247338) uses the recorded source commit and the same portable driver on a clean checkout. Its job page records the live status and retains the per-module outputs. [The completed two-module clean-checkout smoke test](replay-smoke.json) verifies the driver and records the official compiler and kernel commands.
+
 ## Open mathematics
 
 The nine masks are necessary. Existence for each survivor remains open. The registered repeated-41 H2 target still asks for a uniform upper bound on the binary valuation. To use this classification there, derive the arm hypotheses in the relevant large-exponent case and eliminate or bound the surviving configurations. The separate 53791 branch retains its own proof and ownership history. [The registered H2 reduction](https://github.com/lefttosolve2/open-math-agents/blob/a8af5fba346be96a93550656f5c7241e83662f31/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1.lean) and [the local canonical import diagnostic](canonical-supplier-import.json) identify the upstream target and the local environment probe.
