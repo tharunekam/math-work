@@ -1,6 +1,6 @@
 "use strict";
 
-function generateMaskBoundChunks(original, singletonHelper) {
+const generateMaskBoundChunks = function(original, singletonHelper) {
  const tableEnd=original.indexOf("theorem masks_bounded");
  const remainingStart=original.indexOf("#print axioms masks_bounded");
  if(tableEnd<0||remainingStart<tableEnd)throw Error("Mask-bound source markers missing");
@@ -79,7 +79,8 @@ set_option maxRecDepth 65000
 set_option maxHeartbeats 0
 
 `+rest;
+ files["TenFactorSingletonBitsPilot.lean"] = "import FiniteCoverBitsetSingletons\n\nnamespace A154258.FiniteCoverBitsets\n\ntheorem single_bit_zero : positions 5148 1 = {0} := by\n  exact positions_two_pow 5148 0 (by decide)\n\ntheorem single_bit_3665 : positions 5148 (2 ^ 3665) = {3665} := by\n  exact positions_two_pow 5148 3665 (by decide)\n\n#print axioms positions_two_pow\n#print axioms single_bit_zero\n#print axioms single_bit_3665\n\nend A154258.FiniteCoverBitsets\n";
  return {files,ranges,replacements};
-}
+};
 
-module.exports = { generateMaskBoundChunks };
+module.exports = {generateMaskBoundChunks};

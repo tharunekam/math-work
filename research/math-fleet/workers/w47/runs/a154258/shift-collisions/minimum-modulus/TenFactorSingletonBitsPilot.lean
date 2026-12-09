@@ -1,13 +1,6 @@
-import FiniteCoverBitsets
+import FiniteCoverBitsetSingletons
 
 namespace A154258.FiniteCoverBitsets
-
-theorem positions_two_pow (width choice : Nat) (within : choice < width) :
-    positions width (2 ^ choice) = {choice} := by
-  ext index
-  simp only [mem_positions, Nat.testBit_two_pow, decide_eq_true_eq,
-    Finset.mem_singleton]
-  omega
 
 theorem single_bit_zero : positions 5148 1 = {0} := by
   exact positions_two_pow 5148 0 (by decide)
