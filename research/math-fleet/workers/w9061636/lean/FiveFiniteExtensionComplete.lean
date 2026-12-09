@@ -72,6 +72,7 @@ theorem finite_extension_complete_order (R K L:Type*) [CommRing R] [IsDomain R]
     ∃dvr:IsDiscreteValuationRing C, letI:=dvr
       IsFractionRing C L ∧ IsAdicComplete (IsLocalRing.maximalIdeal C) C ∧ Module.Finite R C := by
   let C:=integralClosure R L
+  have : Module.IsTorsionFree R L := Module.IsTorsionFree.trans_faithfulSMul R K L
   have:Module.Finite R C:=IsIntegralClosure.finite R K L C
   have:IsDedekindDomain C:=integralClosure.isDedekindDomain R K L
   have:IsFractionRing C L:=IsIntegralClosure.isFractionRing_of_finite_extension R K L C
