@@ -69,7 +69,7 @@ theorem six_in_prime_plus_two_class (M : ℕ) (positive : 0 < M)
     exact (congruent.of_dvd twoT).trans last
 
 /-- In each residue class of the form a+2 with a coprime to the modulus,
-arbitrarily large common primes admit these six-term progressions. -/
+such six-term progressions exist for arbitrarily large common primes. -/
 theorem arbitrarily_large_common_prime_in_class (M a : ℕ) (positive : 0 < M)
     (coprime : a.Coprime M) (P L : ℕ) :
     ∃ p x d : ℕ, P < p ∧ p.Prime ∧ Odd p ∧ p ≡ a [MOD M] ∧
