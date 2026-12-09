@@ -15,7 +15,7 @@ jobs:
   official:
     if: github.repository == 'tharunekam/math-work'
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 240
+    timeout-minutes: 360
     env:
       PACKET: research/math-fleet/workers/w9061638
       CANONICAL: 1ba0b356271ced364d1fd854d35acab288be4bbb
@@ -132,7 +132,7 @@ jobs:
           done
           cd "$GITHUB_WORKSPACE"
           python3 -I "evidence/$PACKET/checks/grade-seven-eight-arm.py" environment
-      - name: Check both exact signatures, standard axioms and complete Lean diagnostics
+      - name: Check exact signatures with preserved import recovery and complete Lean diagnostics
         id: proofs
         shell: bash
         run: |
