@@ -1,6 +1,6 @@
 function audit(){
  let seed=0x16323, counts={pairs:0,weightChecks:0,strictPairGains:0,instances:0,steps:0,domainSteps:0,rangeSteps:0,globalGain:0,listSurvivors:0,meanSteps:0,sharp:0};
- const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n};
+ const rnd=n=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)%n};
  const rank=(rows,n)=>{let a=rows.slice(),k=0;for(let j=0;j<n;j++){let i=a.findIndex((v,i)=>i>=k&&((v>>j)&1));if(i<0)continue;[a[k],a[i]]=[a[i],a[k]];for(let t=k+1;t<a.length;t++)if((a[t]>>j)&1)a[t]^=a[k];k++}return k};
  const par=x=>{let p=0;while(x){p^=1;x&=x-1}return p};
  const tr=(a,n)=>Array.from({length:n},(_,j)=>a.reduce((v,r,i)=>v|(((r>>j)&1)<<i),0));
@@ -38,7 +38,7 @@ function audit(){
    else{ck(z(a,n)*gDen>=initialZ*gNum,"global product");ck(a.every(v=>rank(xor(v,a[0]),n)===0||rank(xor(v,a[0]),n)>s),"terminal threshold");if(list.length){let x=a[list[0]];ck(list.every(i=>a[i].every((w,h)=>w===x[h])),"rank list collapsed");counts.listSurvivors+=list.length}}
    counts.instances++;
  }
- for(let q=1;q<=8;q++){let S=wt(0,1);ck((2n*S)*(S+wt(q,1))===2n*S*(S+wt(q,1)),"sharp");counts.sharp++}
+ for(let q=1;q<=8;q++){let M=Array.from({length:q},(_,i)=>1<<i),A=M.map(()=>0),k=ker(M,q),l=ker(tr(M,q),q);let a=rank(A,q),b=rank(M,q),u=rank(restrict(A,k),k.length),v=rank(restrict(tr(A,q),l),l.length),S=wt(0,1);ck(a+b===q+u+v,"sharp rank");ck((wt(u,1)+wt(v,1))*(S+wt(q,1))===2n*S*(wt(a,1)+wt(b,1)),"sharp weight");counts.sharp++}
  return counts
 }
 console.log(JSON.stringify(audit()));
