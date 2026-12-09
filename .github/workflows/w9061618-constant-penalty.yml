@@ -57,7 +57,7 @@ jobs:
         run: |
           python -X utf8 -I -c "import runpy; runpy.run_path('proven-setup/research/math-fleet/workers/w9061608/checker/prepare.py')['prepare_formal']()"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Replay 201600 octave height pairs across exact label schedules
+      - name: Replay 302400 octave height pairs across exact label schedules
         run: node harness/research/math-fleet/workers/w9061618/verification/test-prime-height-envelopes.js
       - name: Compile and audit the constant-penalty prime schedule
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061618/verification/check-constant-penalty.py

@@ -14,14 +14,14 @@ for (const profile of ["lower", "upper", "alternating", "mixed"]) {
       (profile === "mixed" && (k * k + 13 * k + 7) % 19 < 9);
     V.push(V[k] + k + 1 + Number(extra));
   }
-  for (const schedule of ["one-width", "constant-sixteen"]) {
+  for (const schedule of ["one-width", "constant-sixteen", "constant-two"]) {
     let nonempty = 0, admissible = 0, models = 0;
     let cumulative = 0n, peak = 0n, previous = 0n;
     for (let k = 0; k < V.length; k++) {
       const vol = BigInt(V[k]), rateFloor = Number(isqrt(2n * vol * vol) - vol);
       const width = (k+1).toString(2).length;
-      L[k] = Math.max(0,rateFloor - (schedule === "one-width" ? width : 16));
-      D[k] = Math.max(0,rateFloor - (schedule === "one-width" ? 5*width+6 : 96));
+      L[k] = Math.max(0,rateFloor - (schedule === "one-width" ? width : schedule === "constant-sixteen" ? 16 : 2));
+      D[k] = Math.max(0,rateFloor - (schedule === "one-width" ? 5*width+6 : schedule === "constant-sixteen" ? 96 : 13));
       if (k < 257) continue;
       let row = 0n;
       for (let s = 257; s <= k; s++) {
