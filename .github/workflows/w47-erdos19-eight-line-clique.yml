@@ -1,0 +1,92 @@
+name: Check the eight-line conflict classification and thirteen-point obstruction
+on:
+  push:
+    branches: [verification/w47-erdos19-eight-line-clique]
+    paths: ['.github/workflows/w47-erdos19-eight-line-clique.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: macos-15
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3f1e2277f107c106fc1d625f4f99917b6a31e1d6
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Kernel-check all normalized eight-line graphs before fetching Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C proof rev-parse HEAD)" = '3f1e2277f107c106fc1d625f4f99917b6a31e1d6'
+          src='proof/research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/EightGraph.lean'
+          shasum -a 256 "$src" > results/eight-graph-source.sha256
+          lean -DwarningAsError=true "$src" 2>&1 | tee results/eight-graph.log
+          python3 -I - <<'PY'
+          import pathlib,re
+          s=pathlib.Path("results/eight-graph.log").read_text()
+          assert re.search(r"'Erdos19.EightGraph.normalized_eight_graph_classification' (does not depend on any axioms|depends on axioms:)",s),s
+          for group in re.findall(r"depends on axioms:\s*\[([^\]]+)\]",s):
+              assert {a.strip() for a in group.split(",")} <= {"propext","Classical.choice","Quot.sound"},group
+          PY
+      - name: Replay all point-clique partitions of the exceptional graph
+        shell: bash
+        run: |
+          set -euo pipefail
+          node 'proof/research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/exceptional-graph-replay.cjs' > results/exceptional-graph.json
+          python3 -I - <<'PY'
+          import pathlib,json
+          actual=json.loads(pathlib.Path("results/exceptional-graph.json").read_bytes())
+          expected=json.loads(pathlib.Path("proof/research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/exceptional-graph-verified.json").read_bytes())
+          assert actual==expected and actual['states']['exact13_and_cost']==0,actual
+          print(actual['states'])
+          PY
+      - name: Restore the exact three Mathlib roots for the geometry proof
+        working-directory: formal
+        run: lake exe cache get Mathlib.Data.Finset.Card Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Data.Nat.Choose.Basic
+      - name: Kernel-check the geometric obstruction and pair-incidence budget
+        shell: bash
+        run: |
+          set -euo pipefail
+          src='proof/research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/WheelSupport.lean'
+          shasum -a 256 "$src" > results/wheel-support-source.sha256
+          cp "$src" formal/WheelSupport.lean
+          (cd formal && lake env lean -DwarningAsError=true WheelSupport.lean) 2>&1 | tee results/wheel-support.log
+          python3 -I - <<'PY'
+          import pathlib,re
+          s=pathlib.Path("results/wheel-support.log").read_text()
+          for n in ["eight_line_incidence_budget","wheel_support_at_most_twelve"]:
+              assert re.search(r"'Erdos19.EightLines\."+n+r"' (does not depend on any axioms|depends on axioms:)",s),s
+          for group in re.findall(r"depends on axioms:\s*\[([^\]]+)\]",s):
+              assert {a.strip() for a in group.split(",")} <= {"propext","Classical.choice","Quot.sound"},group
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos19-eight-line-clique-kernel
+          path: results/
+          retention-days: 30
