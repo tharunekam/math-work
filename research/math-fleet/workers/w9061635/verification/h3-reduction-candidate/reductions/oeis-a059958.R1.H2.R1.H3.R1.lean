@@ -371,15 +371,16 @@ namespace WilsonCRT
 bounded, and every prescribed prime sees the same orientation of a 0/1 step.
 The moduli for this combinatorial statement need only be at least two. -/
 theorem close_forward_moduli (B : Finset ℕ) (hB : ∀ p ∈ B, 2 ≤ p)
-    (k H : ℕ) (x : ℕ → ℕ) (inside : ∀ j ≤ k, x j ≤ H) (enough : (∏ p ∈ B,p-1) ≤ k) :
+    (k H : ℕ) (x : ℕ → ℕ) (inside : ∀ j ≤ k, x j ≤ H) (enough : (∏ p ∈ B, (p - 1)) ≤ k) :
     ∃ i j : ℕ, i < j ∧ j ≤ k ∧
       (∀ p ∈ B, x j ≡ x i [MOD p] ∨ x j ≡ x i+1 [MOD p]) ∧
-      (k/(∏ p ∈ B,p-1))*(x j-x i) ≤ H ∧ (k/(∏ p ∈ B,p-1))*(x i-x j) ≤ H := by
+      (k/(∏ p ∈ B, (p - 1)))*(x j-x i) ≤ H ∧ (k/(∏ p ∈ B, (p - 1)))*(x i-x j) ≤ H := by
   classical
-  let C := (∏ p ∈ B,p-1)
+  let C := (∏ p ∈ B, (p - 1))
   let q := k/C
   let L := H/q+1
   have Cpos : 0 < C := by
+    dsimp [C]
     apply Finset.prod_pos
     intro p hp
     have two := hB p hp
@@ -401,7 +402,8 @@ theorem close_forward_moduli (B : Finset ℕ) (hB : ∀ p ∈ B, 2 ≤ p)
   let idx := cell.orderEmbOfFin rfl
   have belongs (a : Fin cell.card) : idx a ∈ cell := cell.orderEmbOfFin_mem rfl a
   let width := fun p : B => p.val-1
-  have widths : (∏ p : B, width p)=C := Finset.prod_coe_sort B (fun p : ℕ => p-1)
+  have widths : (∏ p : B, width p)=C := by
+    simpa only [width, C] using Finset.prod_coe_sort B (fun p : ℕ => p-1)
   have pos (p : B) : 0 < width p := by
     have two := hB p p.property
     dsimp [width]
@@ -450,8 +452,8 @@ open Finset OMA.S_oeis_a059958
 
 theorem totient_support_witness {k : ℕ} (hk : 2 ≤ k) (T B : Finset ℕ)
     (size : T.card=k) (primeT : ∀ p ∈ T,p.Prime) (primeB : ∀ p ∈ B,p.Prime)
-    (disjoint : Disjoint T B) (enough : (∏ p ∈ B,p-1) ≤ k) :
-    ∃ r : ℕ, 1 ≤ r ∧ (k/(∏ p ∈ B,p-1))*r ≤ (∏ p ∈ T,p)-1 ∧
+    (disjoint : Disjoint T B) (enough : (∏ p ∈ B, (p - 1)) ≤ k) :
+    ∃ r : ℕ, 1 ≤ r ∧ (k/(∏ p ∈ B, (p - 1)))*r ≤ (∏ p ∈ T,p)-1 ∧
       (T∪B).card=k+B.card ∧ (∀ p ∈ T∪B,p.Prime) ∧ (∏ p ∈ T∪B,p) ∣ r*(r+1) := by
   apply fixed_prime_witness hk T B size primeT primeB disjoint
   exact fun x inside => close_forward_moduli B (fun p hp => (primeB p hp).two_le)
@@ -459,10 +461,10 @@ theorem totient_support_witness {k : ℕ} (hk : 2 ≤ k) (T B : Finset ℕ)
 
 theorem totient_cofactor_bound {k m q : ℕ} (hm : 1 ≤ m) (hk : 2 ≤ k) (T B : Finset ℕ)
     (size : T.card=k) (primeT : ∀ p ∈ T,p.Prime) (primeB : ∀ p ∈ B,p.Prime)
-    (disjoint : Disjoint T B) (enough : (∏ p ∈ B,p-1) ≤ k)
+    (disjoint : Disjoint T B) (enough : (∏ p ∈ B, (p - 1)) ≤ k)
     (factor : m*(m+1)=(∏ p ∈ T,p)*q)
     (first : ¬∃ r : ℕ, 1 ≤ r ∧ r < m ∧ ∃ S : Finset ℕ, S.card=k+B.card ∧
-      (∀ p ∈ S,p.Prime) ∧ (∏ p ∈ S,p) ∣ r*(r+1)) : (k/(∏ p ∈ B,p-1))*q ≤ m :=
+      (∀ p ∈ S,p.Prime) ∧ (∏ p ∈ S,p) ∣ r*(r+1)) : (k/(∏ p ∈ B, (p - 1)))*q ≤ m :=
   cofactor_bound_of_short_witness hm T B primeT factor
     (totient_support_witness hk T B size primeT primeB disjoint enough) first
 end WilsonCRT
@@ -541,8 +543,8 @@ def H1 : Prop :=
     i.val + 25 ≤ (m * (m + 1)).primeFactors.card →
     (∀ (k q : ℕ) (T B : Finset ℕ), 2 ≤ k → T.card = k → k + B.card = i.val + 24 →
       (∀ p ∈ T, p.Prime) → (∀ p ∈ B, p.Prime) → Disjoint T B →
-      (∏ p ∈ B, p - 1) ≤ k → m * (m + 1) = (∏ p ∈ T, p) * q →
-      (k / (∏ p ∈ B, p - 1)) * q ≤ m) →
+      (∏ p ∈ B, (p - 1)) ≤ k → m * (m + 1) = (∏ p ∈ T, p) * q →
+      (k / (∏ p ∈ B, (p - 1))) * q ≤ m) →
     ∃ r : ℕ, 1 ≤ r ∧ r < m ∧ ∃ S : Finset ℕ, S.card = i.val + 24 ∧
       (∀ p ∈ S, p.Prime) ∧ (∏ p ∈ S, p) ∣ r * (r + 1)
 
@@ -552,8 +554,8 @@ def H2 : Prop :=
     n + 1 ≤ (m * (m + 1)).primeFactors.card →
     (∀ (k q : ℕ) (T B : Finset ℕ), 2 ≤ k → T.card = k → k + B.card = n →
       (∀ p ∈ T, p.Prime) → (∀ p ∈ B, p.Prime) → Disjoint T B →
-      (∏ p ∈ B, p - 1) ≤ k → m * (m + 1) = (∏ p ∈ T, p) * q →
-      (k / (∏ p ∈ B, p - 1)) * q ≤ m) →
+      (∏ p ∈ B, (p - 1)) ≤ k → m * (m + 1) = (∏ p ∈ T, p) * q →
+      (k / (∏ p ∈ B, (p - 1))) * q ≤ m) →
     ∃ r : ℕ, 1 ≤ r ∧ r < m ∧ ∃ S : Finset ℕ, S.card = n ∧
       (∀ p ∈ S, p.Prime) ∧ (∏ p ∈ S, p) ∣ r * (r + 1)
 
@@ -566,8 +568,8 @@ theorem main : H1 → H2 → OMA.R_oeis_a059958_R1_H2_R1.H3 := by
   have positive : 1 ≤ m := by omega
   have restriction : (∀ (k q : ℕ) (T B : Finset ℕ), 2 ≤ k → T.card = k → k + B.card = n →
       (∀ p ∈ T, p.Prime) → (∀ p ∈ B, p.Prime) → Disjoint T B →
-      (∏ p ∈ B, p - 1) ≤ k → m * (m + 1) = (∏ p ∈ T, p) * q →
-      (k / (∏ p ∈ B, p - 1)) * q ≤ m) := by
+      (∏ p ∈ B, (p - 1)) ≤ k → m * (m + 1) = (∏ p ∈ T, p) * q →
+      (k / (∏ p ∈ B, (p - 1))) * q ≤ m) := by
     intro k q T B enoughPrimes size total primeT primeB disjoint enough factor
     have firstAt : ¬∃ r : ℕ, 1 ≤ r ∧ r < m ∧ ∃ S : Finset ℕ,
         S.card = k + B.card ∧ (∀ p ∈ S, p.Prime) ∧
