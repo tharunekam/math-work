@@ -4,7 +4,7 @@
 // and the unordered pair of incident lengths. Use radians throughout.
 const {cosineSign}=require('./ordinal-angle-cosines.js');
 const {linearAngles}=require('./convex-angle-linear.js');
-function angleTest(order, circleLimit = 5, exact = true) {
+function angleTest(order, circleLimit = 5, exact = true, cone = null) {
   const edge = Array.from({length: order}, () => []);
   let e = 0;
   for (let i = 0; i < order; i++)
@@ -104,7 +104,7 @@ function angleTest(order, circleLimit = 5, exact = true) {
     if(seen<size)return 'convex-angle-order';
     let classes=null;
     if(exact && sums.length>=12){
-      const linear=linearAngles(symbols.size,sums,strict,find);
+      const linear=linearAngles(symbols.size,sums,strict,find,cone);
       if(linear.rule)return linear.rule;
       classes=linear.classes;
     }

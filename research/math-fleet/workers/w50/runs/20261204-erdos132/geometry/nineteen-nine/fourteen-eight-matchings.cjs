@@ -4,6 +4,8 @@ const {prepare} = require('./fifteen-eight-side-grade.cjs');
 const {paletteWitnesses} = require('./palette-witnesses.cjs');
 const {convexLengthCones} = require('./convex-length-cones.cjs');
 const localTemplates = require('./small-rank-catalogues.cjs');
+const {feasible} = require('./strict-gap-cone.cjs');
+const {angleTest} = require('../../certificates/seventeen-diameter-graphs/convex-angle-order.js');
 const grams = require('../../certificates/seventeen-diameter-graphs/verify_twelve_strong.js');
 
 // A cyclic labelling of the endpoints may be changed by any dihedral symmetry
@@ -48,6 +50,7 @@ function setup(templates = require('./small-rank-catalogues.json')) {
   const small = localTemplates.prepare(10,templates,48,24);
   const cones = convexLengthCones(10,8,true);
   const principal = grams.testPrincipal(() => false);
+  const angles = angleTest(10,7,true,feasible);
   const gramCache = new Map();
   const allEight = paletteWitnesses(10,8,[[10,8]]);
   function prepareFourteen(n,edges,quartets) {
@@ -73,6 +76,10 @@ function setup(templates = require('./small-rank-catalogues.json')) {
           const obstruction=principal(n,result.domains,gramCache,grams.gram);
           if (obstruction) return {ok:false,rule:obstruction};
         }
+        if (fixed >= 23) {
+          const angleObstruction=angles(result.domains,result.circles);
+          if (angleObstruction) return {ok:false,rule:angleObstruction};
+        }
         const cone = cones.run(result.domains);
         return cone.ok ? result : cone;
       }
@@ -82,9 +89,9 @@ function setup(templates = require('./small-rank-catalogues.json')) {
   function graph(i) {
     const original = search.graph(i);
     function advance(previous,budget) {
-      if (previous && !['fourteen-eight-cones-v1','fourteen-eight-cones-v2','fourteen-eight-cones-v3'].includes(previous.grade)) throw Error('unexpected endpoint grade');
+      if (previous && !['fourteen-eight-cones-v1','fourteen-eight-cones-v2','fourteen-eight-cones-v3','fourteen-eight-cones-v4'].includes(previous.grade)) throw Error('unexpected endpoint grade');
       const next = original.advance(previous,budget);
-      next.grade = 'fourteen-eight-cones-v3';
+      next.grade = 'fourteen-eight-cones-v4';
       return next;
     }
     return {advance};

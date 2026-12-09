@@ -2,7 +2,7 @@
 
 // Exact affine reduction of interior angles, in units of a straight angle.
 // An odd literal denotes the supplement of the preceding even literal.
-function linearAngles(symbolCount,sums,strict,parent){
+function linearAngles(symbolCount,sums,strict,parent,cone = null){
   const unit=symbolCount, cols=unit+1, basis=new Array(cols);
   const abs=x=>x<0n?-x:x;
   function gcd(a,b){a=abs(a);b=abs(b);while(b){const r=a%b;a=b;b=r;}return a;}
@@ -66,6 +66,27 @@ function linearAngles(symbolCount,sums,strict,parent){
       if(v>0n)hi+=v;
     }
     if(hi<=0n)return {rule:'convex-angle-linear-order'};
+  }
+  if(cone){
+    const free=Array.from({length:cols},(_,i)=>i).filter(i=>!basis[i]);
+    if(!free.includes(unit))free.push(unit);
+    const rows=[];
+    function constraint(vector){
+      const h=vector.reduce(gcd,0n)||1n;
+      const a=free.map(i=>Number(vector[i]/h));
+      if(a.some(x=>!Number.isSafeInteger(x)||Math.abs(x)>1000000000))return;
+      rows.push({a,strict:true});
+    }
+    for(const {r,den} of forms){
+      constraint(r);
+      const u=r.map(x=>-x);u[unit]+=den;constraint(u);
+    }
+    for(const [a,b] of strict){
+      const A=forms[a],B=forms[b];
+      constraint(B.r.map((x,i)=>x*A.den-A.r[i]*B.den));
+    }
+    const verdict=cone(rows,free.length,60);
+    if(verdict.feasible===false)return {rule:'convex-angle-joint-cone'};
   }
   return {classes:forms.map(({r,den})=>[den,...r].join(','))};
 }
