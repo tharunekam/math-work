@@ -69,7 +69,10 @@ function forcedCircles(n,edges,K=9){
  return {circle:Math.max(0,...circ.map(bits))};
 }
 
+module.exports={graphOrbits,forcedCircles};
+if(require.main===module){
 const n=17,rows=graphOrbits(n).map(edges=>({edges,forced:forcedCircles(n,edges).circle}));
 const histogram={};for(const r of rows)histogram[r.forced]=(histogram[r.forced]||0)+1;
 if(JSON.stringify(histogram)!==JSON.stringify({14:1,15:8,16:54,17:36}))throw Error('unexpected endpoint closure');
 console.log(JSON.stringify({n,histogram,rows}));
+}
