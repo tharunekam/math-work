@@ -3190,7 +3190,6 @@ theorem actual_in_upper (forced : Finset (Fin d.size))
         exact ⟨distinct, safe, missing, backward⟩
       have named := Diagram.namedMask_bit d (capacityCandidate d forced u) v eligible
       refine Or.inr (Or.inr ?_)
-      change (capacitySurvivors d forced u).testBit v.val = true
       cases bit : (capacitySurvivors d forced u).testBit v.val with
       | true => rfl
       | false =>
@@ -3464,20 +3463,22 @@ private def single {n : Nat} {b child : PackedBoard} (step : Excluded n child �
     Checked n b := ⟨[child],fun impossible => step impossible.1⟩
 
 /-- Packed row sweep for the capacity checks, using the same upper-neighbor set. -/
-private def packedUpperRow (b : PackedBoard) (u : Fin b.size) : Finset (Fin b.size) :=
-  let d := b.diagram
-  let keep := W402.EndpointMasks.sweepRowsAll d.cachedNeighbors b.rowBits b.size u.val
-    (d.namedMask (capacityCandidate d d.markSet u))
-  Finset.univ.filter fun v => d.edge u.val v.val = true ∨ d.edge v.val u.val = true ∨
+private def packedUpperRow (b : PackedBoard) (u : Fin b.diagram.size) : Finset (Fin b.diagram.size) :=
+  let keep := W402.EndpointMasks.sweepRowsAll b.diagram.cachedNeighbors b.rowBits b.diagram.size u.val
+    (b.diagram.namedMask (capacityCandidate b.diagram b.diagram.markSet u))
+  Finset.univ.filter fun v => b.diagram.edge u.val v.val = true ∨ b.diagram.edge v.val u.val = true ∨
     keep.testBit v.val = true
 
-private theorem packedUpperRow_eq (b : PackedBoard) (u : Fin b.size) :
+private theorem packedUpperRow_eq (b : PackedBoard) (u : Fin b.diagram.size) :
     packedUpperRow b u = upperRow b.diagram b.diagram.markSet u := by
   have rows (v t : Nat) : (b.rowBits v).testBit t = true ↔ t ∈ b.diagram.cachedNeighbors v := by
     rw [b.diagram.cachedNeighbors_eq]
     exact b.rowBits_mem v t
-  unfold packedUpperRow upperRow capacitySurvivors
-  rw [W402.EndpointMasks.sweepRowsAll_eq _ _ rows]
+  have sweep := W402.EndpointMasks.sweepRowsAll_eq b.diagram.cachedNeighbors b.rowBits rows
+    b.diagram.size u.val (b.diagram.namedMask (capacityCandidate b.diagram b.diagram.markSet u))
+  exact congrArg (fun keep : Nat => Finset.univ.filter fun v : Fin b.diagram.size =>
+    b.diagram.edge u.val v.val = true ∨ b.diagram.edge v.val u.val = true ∨
+      keep.testBit v.val = true) sweep
 
 def certify (n : Nat) (b : PackedBoard) : Command → Option (Checked n b)
   | .branch u => if h : u < b.size then
@@ -3489,9 +3490,9 @@ def certify (n : Nat) (b : PackedBoard) : Command → Option (Checked n b)
     else none
   | .mark u => if span : b.size = 21 then
       if h : u < b.size then
-        let v : Fin b.size := ⟨u,h⟩
+        let v : Fin b.diagram.size := ⟨u,h⟩
         if enough : (packedUpperRow b v).card ≤ 2 then
-          some (single (mark_step n b span v (by simpa only [packedUpperRow_eq] using enough)))
+          some (single (mark_step n b span v (Eq.mp (congrArg (fun row : Finset (Fin b.diagram.size) => row.card ≤ 2) (packedUpperRow_eq b v)) enough)))
         else none
       else none
     else none
@@ -3499,17 +3500,18 @@ def certify (n : Nat) (b : PackedBoard) : Command → Option (Checked n b)
       if uv : u < b.size ∧ v < b.size then
         let a : Fin b.diagram.size := ⟨u,uv.1⟩
         let c : Fin b.diagram.size := ⟨v,uv.2⟩
-        let available : Finset (Fin b.diagram.size) := packedUpperRow b a
-        if ok : available.card ≤ minimum b.diagram a ∧ c ∈ available then
-          some (single (edge_step n b span a c (by simpa only [available, packedUpperRow_eq] using ok.1) (by simpa only [available, packedUpperRow_eq] using ok.2)))
+        if ok : (packedUpperRow b a).card ≤ minimum b.diagram a ∧ c ∈ packedUpperRow b a then
+          some (single (edge_step n b span a c
+            (Eq.mp (congrArg (fun row : Finset (Fin b.diagram.size) => row.card ≤ minimum b.diagram a) (packedUpperRow_eq b a)) ok.1)
+            (Eq.mp (congrArg (fun row : Finset (Fin b.diagram.size) => c ∈ row) (packedUpperRow_eq b a)) ok.2)))
         else none
       else none
     else none
   | .short u => if span : b.size = 21 then
       if h : u < b.size then
-        let a : Fin b.size := ⟨u,h⟩
+        let a : Fin b.diagram.size := ⟨u,h⟩
         if low : (packedUpperRow b a).card < minimum b.diagram a then
-          some (finish (short_row n b span a (by simpa only [packedUpperRow_eq] using low)))
+          some (finish (short_row n b span a (Eq.mp (congrArg (fun row : Finset (Fin b.diagram.size) => row.card < minimum b.diagram a) (packedUpperRow_eq b a)) low)))
         else none
       else none
     else none
