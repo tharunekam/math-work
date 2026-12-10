@@ -62,7 +62,7 @@ theorem height_sum {α : Type*} {adj : α → α → Prop} {F : Site → α}
     p.val + q.val = 4 := by
   by_contra bad
   exact sites_distinct g h (a:=(0,q)) (b:=(6,p))
-    (Or.inl ⟨by decide,Or.inr (by omega)⟩) e.symm
+    (Or.inl ⟨show (0:ℕ) < 6 by decide,Or.inr (show q.val + p.val ≠ 4 by omega)⟩) e.symm
 
 theorem first_six {α : Type*} {adj : α → α → Prop} {F : Site → α}
     (g : NoShort adj) (h : Immersed adj F) {a b : Site}
