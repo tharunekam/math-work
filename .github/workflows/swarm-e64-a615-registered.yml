@@ -1,0 +1,139 @@
+name: E64 a615 exact upstream H2 proof check
+on:
+  push:
+    branches: [swarm/problem-Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2]
+    paths:
+      - 'verification/session-a615/submission/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2.lean'
+      - 'verification/session-a615/submission/base.txt'
+permissions:
+  contents: read
+env:
+  PROBLEM: Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2
+  SOURCE_DIR: verification/session-a615/submission
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: verification/session-a615/submission
+      - name: Read the exact upstream revision
+        id: upstream
+        run: |
+          set -euo pipefail
+          base="$(cat "evidence/$SOURCE_DIR/base.txt")"
+          [[ "$base" =~ ^[a-f0-9]{40}$ ]]
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ steps.upstream.outputs.base }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            tools
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Stage one added file directly over main and check the exact parent
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          mkdir -p ../results proofs
+          git rev-parse HEAD | tee ../results/upstream-base
+          git -C ../evidence rev-parse HEAD > ../results/worker-head
+          git rev-parse "HEAD:reductions/${PROBLEM%.H2}.lean" | tee ../results/prerequisite
+          grep -Fx c8d6e2b17edd334aca4e02370ba035aa93f27e95 ../results/prerequisite
+          target="proofs/$PROBLEM.lean"
+          test -z "$(git ls-tree HEAD -- "$target")"
+          git switch -c research/cage-70-order35-a615
+          cp "../evidence/$SOURCE_DIR/$PROBLEM.lean" "$target"
+          git add --sparse -- "$target"
+          git -c user.name="Math fleet" -c user.email="actions@users.noreply.github.com" commit -m "Prove the order-35 incidence classification ($PROBLEM)"
+          git diff-tree --no-commit-id --name-status -r HEAD | tee ../results/diff
+          test "$(cat ../results/diff)" = "$(printf 'A\t%s' "$target")"
+          git rev-parse HEAD > ../results/tested-commit
+          git rev-parse "HEAD:$target" | tee ../results/proof-blob
+          sha256sum "$target" | tee ../results/proof-sha256
+          sha256sum tools/check.sh tools/lint.py tools/proof_checkout.py > ../results/checker-sha256
+          git bundle create ../results/clean.bundle HEAD^..refs/heads/research/cage-70-order35-a615
+          git bundle verify ../results/clean.bundle
+          python3 -I tools/proof_checkout.py "$target"
+          python3 -I tools/lint.py "$target" data/catalog.json | tee ../results/lint.json
+          test "$(git -C ../formal rev-parse HEAD)" = "$(python3 -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')"
+      - name: Install the release required by the pinned catalog
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/lean-version
+          lake exe cache get > ../results/cache.stdout 2> ../results/cache.stderr
+      - name: Run upstream compiler, signature guard and axiom audit
+        working-directory: checker
+        env:
+          OMA_CHECK_GIT_SOURCE: '1'
+          OMA_FC: ${{ github.workspace }}/formal
+        run: |
+          set -euo pipefail
+          target="proofs/$PROBLEM.lean"
+          echo "bash tools/check.sh $target ../results/verdict.json" > ../results/command
+          rc=0
+          bash tools/check.sh "$target" ../results/verdict.json > ../results/check.stdout 2>&1 || rc=$?
+          if test "$rc" -eq 2 && python3 - <<'PYRETRY'
+          import json
+          from pathlib import Path
+          result = Path("../results/verdict.json")
+          if not result.is_file():
+              raise SystemExit(1)
+          verdict = json.loads(result.read_text())
+          raise SystemExit(0 if verdict.get("verdict") == "fault"
+                           and verdict.get("reason", "").startswith("could not build imported module ") else 1)
+          PYRETRY
+          then
+            cp ../results/verdict.json ../results/initial-verdict.json
+            cp ../results/check.stdout ../results/initial-check.stdout
+            echo "$rc" > ../results/initial-check.exit
+            module=$(python3 -c 'import json; print(json.load(open("../results/lint.json"))["imports"])')
+            echo "lake build $module" > ../results/ancestor-command
+            build_rc=0
+            (cd ../formal && timeout 3600 lake build "$module") > ../results/ancestor.stdout 2>&1 || build_rc=$?
+            echo "$build_rc" > ../results/ancestor.exit
+            if test "$build_rc" -eq 0; then
+              rc=0
+              bash tools/check.sh "$target" ../results/verdict.json > ../results/check.stdout 2>&1 || rc=$?
+            fi
+          fi
+          cat ../results/check.stdout
+          echo "$rc" > ../results/check.exit
+          cat ../results/verdict.json
+          test "$rc" -eq 0
+          python3 - <<'PY'
+          import json, os
+          v=json.load(open("../results/verdict.json"))
+          expected="OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2_H1_R1.H2"
+          assert v["ok"] and v["verdict"]=="accepted" and v["polarity"]=="proof"
+          assert v["target"]==expected and v["file"]=="proofs/"+os.environ["PROBLEM"]+".lean"
+          PY
+      - name: Archive results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e64-a615-stock-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 60
