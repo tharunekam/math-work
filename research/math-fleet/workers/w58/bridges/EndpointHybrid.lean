@@ -56,8 +56,9 @@ theorem free_of_no_pair (H : SimpleGraph (Cube n)) (hle : H ≤ hypercube n)
   rintro v i j hij ⟨a, b, c, d⟩
   apply h v i j hij
   refine ⟨⟨a, ?_⟩, d.symm, b⟩
-  rw [← flip_comm v hij]
-  exact c.symm
+  change H.Adj (flip v j) (flip (flip v j) i)
+  have hc : H.Adj (flip (flip v i) j) (flip v j) := c
+  exact (flip_comm v hij) ▸ hc.symm
 
 def hybrid (A B : SimpleGraph (Cube n)) (S : Finset (Fin n)) :
     SimpleGraph (Cube n) := rowGraph (fun i => if i ∈ S then B else A)
@@ -85,15 +86,27 @@ theorem hybrid_free_iff (A B : SimpleGraph (Cube n)) (S : Finset (Fin n))
     intro v i j hij hp
     by_cases hi : i ∈ S
     · by_cases hj : j ∈ S
-      · exact no_full_pair B hB v hij
-          (by simpa only [pair_hybrid, if_pos hi, if_pos hj] using hp)
-      · exact hm v i j hi hj
-          (by simpa only [pair_hybrid, if_pos hi, if_neg hj] using hp)
+      · have h₁ := (pair_hybrid A B S v i j).mp hp.1
+        have h₂ := (pair_hybrid A B S v j i).mp hp.2
+        rw [if_pos hi] at h₁
+        rw [if_pos hj] at h₂
+        exact no_full_pair B hB v hij ⟨h₁, h₂⟩
+      · have h₁ := (pair_hybrid A B S v i j).mp hp.1
+        have h₂ := (pair_hybrid A B S v j i).mp hp.2
+        rw [if_pos hi] at h₁
+        rw [if_neg hj] at h₂
+        exact hm v i j hi hj ⟨h₁, h₂⟩
     · by_cases hj : j ∈ S
-      · exact hm v j i hj hi
-          (by simpa only [pair_hybrid, if_pos hj, if_neg hi] using And.intro hp.2 hp.1)
-      · exact no_full_pair A hA v hij
-          (by simpa only [pair_hybrid, if_neg hi, if_neg hj] using hp)
+      · have h₁ := (pair_hybrid A B S v i j).mp hp.1
+        have h₂ := (pair_hybrid A B S v j i).mp hp.2
+        rw [if_neg hi] at h₁
+        rw [if_pos hj] at h₂
+        exact hm v j i hj hi ⟨h₂, h₁⟩
+      · have h₁ := (pair_hybrid A B S v i j).mp hp.1
+        have h₂ := (pair_hybrid A B S v j i).mp hp.2
+        rw [if_neg hi] at h₁
+        rw [if_neg hj] at h₂
+        exact no_full_pair A hA v hij ⟨h₁, h₂⟩
 
 def RowSub (A B : SimpleGraph (Cube n)) (i : Fin n) : Prop :=
   ∀ v, A.Adj v (flip v i) → B.Adj v (flip v i)
@@ -157,8 +170,11 @@ theorem compressed_unchanged (G : ℕ → SimpleGraph (Cube n)) (pos : Fin n →
     (compressed G pos N t).Adj v (flip v j) ↔
       (compressed G pos N (t + 1)).Adj v (flip v j) := by
   simp only [compressed, rowGraph_adj]
-  have he : pos j < t ↔ pos j < t + 1 := by omega
-  rw [he]
+  by_cases he : pos j < t
+  · have he' : pos j < t + 1 := by omega
+    simp only [if_pos he, if_pos he']
+  · have he' : ¬ pos j < t + 1 := by omega
+    simp only [if_neg he, if_neg he']
 
 theorem compressed_end (G : ℕ → SimpleGraph (Cube n)) (pos : Fin n → ℕ) (N : ℕ)
     (hpos : ∀ i, pos i < N) (hG : G N ≤ hypercube n) :
@@ -171,7 +187,10 @@ theorem compressed_end (G : ℕ → SimpleGraph (Cube n)) (pos : Fin n → ℕ) 
     exact h
   · intro h
     obtain ⟨i, hi⟩ := hypercube_adj_iff_exists_flip.mp (hG h)
-    exact ⟨i, hi, by rw [if_pos (hpos i)]; exact h⟩
+    refine ⟨i, hi, ?_⟩
+    change (if pos i < N then G N else G (pos i)).Adj x y
+    rw [if_pos (hpos i)]
+    exact h
 
 theorem firstTouch_hits (G : ℕ → SimpleGraph (Cube n)) (pos : Fin n → ℕ)
     (N : ℕ) (v : Cube n) (i j : Fin n) (hij : pos i < pos j)
