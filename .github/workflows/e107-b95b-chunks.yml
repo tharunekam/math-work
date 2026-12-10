@@ -1,0 +1,43 @@
+name: E107 b95b canonical block assembly
+run-name: E107 b95b projected equality at ${{ github.sha }}
+on:
+  push:
+    branches: [swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2]
+    paths:
+      - .github/workflows/e107-b95b-chunks.yml
+      - verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/check_hosted.py
+      - verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Symbolic.lean
+      - verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Bridge.lean
+permissions:
+  contents: read
+jobs:
+  independent-component:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          sparse-checkout: verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate
+      - name: Verify pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          base=lean-4.33.1-linux
+          archive="$RUNNER_TEMP/$base.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors "https://github.com/leanprover/lean4/releases/download/v4.33.1/$base.tar.zst" -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check | tee evidence/release-check.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          printf '%s\n' "$RUNNER_TEMP/$base/bin" >> "$GITHUB_PATH"
+      - name: Verify every bound module and the final equality
+        run: python3 -I verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/check_hosted.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e107-b95b-projected-equality-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
