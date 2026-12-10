@@ -1,0 +1,26 @@
+# Numeric restoration from the original eligible schedule
+
+Session `sess-20261210-010820-87e9`. Source candidate; the final ten-module check is pending. No native acceptance is inferred from review or queue position.
+
+## Exact result and remaining inputs
+
+`SunPeelingIntegration87e9.numeric_survivors` constructs a duplicate-free list of numbers below the original period, of length at least `survivorLowerBound`, each avoiding the normalized forbidden class for every original row. It needs:
+
+* `PreserveLift` and `UniqueLift`: the existing one-step preservation and at-most-one-bad-digit signatures of a62e, with coprimality expressed as a gcd equation.
+* For the chosen prime-indexed function, a numeric seed list with no duplicates, length at least 735, and every seed below 2027025 avoiding the normalized classes of all 48 core rows. These match the three separate a639 seed contracts.
+
+The result does not assume decoder alignment, validity of reached histories or injectivity. The proof derives those using the actual reverse stages and the two a62e decoder modules. The existence of a forbidden family with the required semantics, the arithmetic contracts and seed construction must be supplied by their own modules in a later joint assembly. The registered H2, large-prime control and universal conjecture remain open.
+
+## Proof structure
+
+Induct on the original deletion list, restoring its tail first. Append a final stage using the reached parent lists and the union of all previously installed row occurrences. The terminal rows are identified by eligibility, and the exact schedule transfers membership back to the smaller period's rows. Their moduli divide that period. For charged rows, eligibility supplies the factorization and coprimality needed for digit uniqueness. No row is removed just because it has a repeated modulus.
+
+A valid history has one entry per restored digit and one extra entry for its reduced seed. The history length therefore selects the correct suffix of the original radices. The decoder on that suffix obeys the one-digit lift law, because its period equals the current eligible period. Projecting the actual survivors through the existing numeric decoder preserves length and distinctness and supplies the strict period bound.
+
+## Verification and handoff
+
+Review source commit `847743eecf5ab29391e4fbfb63a7a2ffc2a09091`, integration blob `5ee70c1dec61a618da41c01d2226855bed9776fd`. See [all ten exact inputs](manifest.json) and [the verifier](verify.py). The separate source-bound workflow checks 130 distinct public theorem names, including 15 integration theorems. It requires fatal warnings, exact type and axiom reports, one fresh replay for each module, immutable source and compiled-object hashes, and a declaration-free forwarding import. The allowed axioms are propext, Classical.choice and Quot.sound only.
+
+In the exact checkout, use the authenticated full Lean 4.33.1 archive pinned in the manifest. Run `python3 verification/pointwise-representability/session-87e9/integration/verify.py --lean-root /path/to/lean --checkout /path/to/checkout --results /path/to/empty-directory`. If a dependency fails or is killed, preserve the partial receipt and use its owner's verified revision when available. Do not replace the table, weaken gates or infer acceptance from an earlier partial run.
+
+Original 91c7b2 mathematics; counting, schedule certificate, forwarding import and seed interfaces a639; decoder, eligibility and one-step arithmetic a62e; reverse assembly and reached-parent integration 87e9. Prime/order semantics 062e and W105 root ownership preserved.
