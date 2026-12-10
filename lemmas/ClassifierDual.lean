@@ -56,7 +56,7 @@ theorem catalogue_of_sixteen {b c : Models}
     (h4699 : ClassifiesMask b c 4699)
     (h4700 : ClassifiesMask b c 4700)
     (h4702 : ClassifiesMask b c 4702)
-    (h4970 : ClassifiesMask b c 4970)
+    (h4732 : ClassifiesMask b c 4732)
     (h4972 : ClassifiesMask b c 4972) :
     ∀ k : Fin 22, ClassifiesMask b c (rep k) := by
   intro k
@@ -79,9 +79,9 @@ theorem catalogue_of_sixteen {b c : Models}
   · exact h4699
   · exact h4700
   · exact h4702
-  · exact classifiesMask_of_dual (m := 4970) (n := 4732) (by decide) h4970
+  · exact classifiesMask_of_dual (m := 4732) (n := 4970) (by decide) h4732
   · exact classifiesMask_of_dual (m := 4702) (n := 4954) (by decide) h4702
-  · exact h4970
+  · exact h4732
   · exact h4972
 
 end Cage70.Checker
