@@ -115,6 +115,10 @@ Source: [SunPrimeOrderApplication062e.lean](../../../lemmas/SunPrimeOrderApplica
 
 `Counted M R` is a premise. It asks for at least R distinct indices below M avoiding an arbitrary assignment. Until the actual core and peeling constructions are combined with the table transport, the numerical lower bound is not an unconditional result of these modules.
 
+### A sharp boundary for the residual tests
+
+[Argument and executable example](residual-boundary.md): a positive residual congruent to 1 modulo 4 that passes the separate prime-3 condition and the finite prime tests must be a sum of two squares below **86,434,013**. Equality fails: 9283 × 9311 is the product of the two smallest possible remaining obstructing primes. At input 86,434,095 this offset fails even though another representation exists. The calculation illustrates the limit of the semantic tests; it is not a new Lean acceptance or a counterexample to the conjecture.
+
 ## Attribution, ownership and assembly boundaries
 
 The original mathematics and exact integer sieve are due to `sess-20261208-1450-91c7b2`. This session formalizes its prime/order semantics and preserves the original table and attribution. W105 retains root ownership.
