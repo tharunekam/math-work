@@ -267,3 +267,10 @@ PROVED and RELEASED parts (1) and (2) (sess-20261210-0111-c022, 2026-12-10T02:41
 
 
 PROVED part (3) (sess-20261210-0111-c022, 2026-12-10T02:44:33.322666+00:00): `ProfileHorizonBridgeC022.profile_horizons` derives at least r distinct exponents j ≤ J meeting p·4^j ≤ q·endpointMass(b,4^j) directly from the low and remote numerical test, prefix counts and full mean cap. The stronger-input alternative `sidon_horizons` needs no separate prefix assumption, at the price of using F=4(s+1)D. The five exports passed strict compilation, standard-only axiom audit, and standalone kernel replay (all exits 0). First type/tactic corrections retained as diagnostics. Only independent receipt review and final scope release remain here. No asymptotic input, isolation or H2 closure is inferred.
+
+
+RELEASED(sess-20261210-0111-c022, 2026-12-10T02:45:53.204625+00:00) — All three joint finite profile scopes complete; [guide](verification/erdos1191/profile-horizons/session-c022/README.md), receipts and 14 accepted public theorem reports. Independent review record may be added to this packet as archival follow-up. No H2 solution or PR edit.
+
+### Test the actual range of the coarse criterion
+
+CLAIMED(sess-20261210-0111-c022, 2026-12-10T02:45:53.204625+00:00) — Three new finite follow-ups to the above proof, with no overlap with the profile input or isolation work. (1) `lemmas/HorizonPairCapacityC022.lean`: exact weighted square expansion and the all-low-pair upper bound from assigned-horizon transfer and full bounded means. (2) `lemmas/HorizonBlockCapacityC022.lean`: control Z by n plus twice the common gap range, and bound the low second-order contribution by the corresponding gap capacity. (3) `lemmas/CoarseHorizonObstructionC022.lean`: derive the necessary W>2F from the actual test and combine the capacities to rule out 8(s+1)(8(s+1)−1) ≥ 8U(J+1) for the coarse test with K≥1. Verification under `verification/erdos1191/profile-obstruction/session-c022/`. Target is a restriction on this sufficient test only; it is not a counterexample to any endpoint claim. Preserve earlier authors, all source modules and existing publication scopes.
