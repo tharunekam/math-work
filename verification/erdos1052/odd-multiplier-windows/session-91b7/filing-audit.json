@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "session": "sess-20261210-0029-91b7",
+  "scope": "Read-only source, signature, canonical prerequisite and filing audit. Compiler evidence belongs to the separate clean-stock request.",
+  "canonical_commit": "c6e778012e2186c25834ce22e746123c19c5e7f2",
+  "source_repository": "tharunekam/open-math-agents",
+  "source_branch": "batch/erdos1052-odd-multiplier-pair-21653f2f",
+  "current_branch_head": "4f3ea07eb4297a6d2759d953d82f39dde7662d8d",
+  "checked_paths": [
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+      "canonical_state": "absent",
+      "response": "404",
+      "ref": "c6e778012e2186c25834ce22e746123c19c5e7f2"
+    },
+    {
+      "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean",
+      "canonical_state": "absent",
+      "response": "404",
+      "ref": "c6e778012e2186c25834ce22e746123c19c5e7f2"
+    },
+    {
+      "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.lean",
+      "canonical_state": "absent",
+      "response": "404",
+      "ref": "c6e778012e2186c25834ce22e746123c19c5e7f2"
+    }
+  ],
+  "sources": [
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+      "commit": "4f3ea07eb4297a6d2759d953d82f39dde7662d8d",
+      "git_blob": "eb7a392185dd8bc0fac9ebd6f2108fc209096e52",
+      "utf8_bytes": 3015,
+      "sha256": "5f184c88778fab03715bf7a236194b8a49f11350a1d6acbb6ba445a9546f85bb",
+      "verification": "Complete connector source bytes independently hashed and matched preflight."
+    },
+    {
+      "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean",
+      "commit": "4f3ea07eb4297a6d2759d953d82f39dde7662d8d",
+      "git_blob": "6327820f6f6e424e8b5b9cb9d2b104f330d5d4eb",
+      "utf8_bytes": 118732,
+      "sha256": "f116b82e9e90e0c8e3616f55f580397c856f351ce3f456323315c37357f71b20",
+      "verification": "Complete connector source bytes independently hashed and matched preflight."
+    }
+  ],
+  "parent": {
+    "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2",
+    "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.lean",
+    "git_blob": "5d9e0e75c84af1a36f2391af649e301d25a35a2f",
+    "sha256": "9124e1e21be0acf5a417d42c1af1fbaec22bab5509036b7d13e9720ec2ea20fc",
+    "utf8_bytes": 3979,
+    "statement": "def H2 : Prop :=\n  ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n    (n.factorization 53 % 524288 = 262144 ∨\n      (16777216 ∣ n.factorization 53 ∧\n        ∀ k ∈ ([29, 32, 34, 36, 38, 40, 43, 45, 49] : List ℕ),\n          n.factorization 53 % (2 * 2^k) ≠ 2^k)) →\n    padicValNat 2 n % 20 ≠ 10 → padicValNat 2 n % 28 ≠ 14 →\n    padicValNat 2 n % 4 = 2 → padicValNat 2 n ≤ A"
+  },
+  "signatures": {
+    "H1": "def H1 : Prop :=\n  ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n    ∀ row ∈ ([(18, [5, 7, 11, 13, 17, 23, 47, 71, 83, 93, 97]),\n           (24, [3, 11, 13, 17, 23, 29, 31, 35, 43, 47, 59, 67, 71, 73, 79, 89, 103, 107, 125, 127, 131, 133, 139, 149, 167, 179, 199, 229]),\n           (25, [3, 11, 13, 37, 61, 73, 95, 101, 107, 109, 115, 119]),\n           (26, [17, 21, 25, 33, 37, 41, 43, 47, 53, 69, 71, 81, 107, 113]),\n           (27, [3, 5, 13, 23, 121]),\n           (28, [7, 9, 11, 15, 19, 29, 37, 39, 41, 59, 65, 71, 73, 103, 109, 125])] : List (ℕ × List ℕ)),\n      ∀ d ∈ row.2, n.factorization 53 % (2 * (2 ^ row.1 * d)) ≠ 2 ^ row.1 * d",
+    "H2": "def H2 : Prop :=\n  ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n    (n.factorization 53 % 524288 = 262144 ∨\n      (16777216 ∣ n.factorization 53 ∧\n        ∀ k ∈ ([29, 32, 34, 36, 38, 40, 43, 45, 49] : List ℕ),\n          n.factorization 53 % (2 * 2^k) ≠ 2^k)) →\n    padicValNat 2 n % 20 ≠ 10 → padicValNat 2 n % 28 ≠ 14 →\n    padicValNat 2 n % 4 = 2 →\n    (∀ row ∈ ([(18, [5, 7, 11, 13, 17, 23, 47, 71, 83, 93, 97]),\n           (24, [3, 11, 13, 17, 23, 29, 31, 35, 43, 47, 59, 67, 71, 73, 79, 89, 103, 107, 125, 127, 131, 133, 139, 149, 167, 179, 199, 229]),\n           (25, [3, 11, 13, 37, 61, 73, 95, 101, 107, 109, 115, 119]),\n           (26, [17, 21, 25, 33, 37, 41, 43, 47, 53, 69, 71, 81, 107, 113]),\n           (27, [3, 5, 13, 23, 121]),\n           (28, [7, 9, 11, 15, 19, 29, 37, 39, 41, 59, 65, 71, 73, 103, 109, 125])] : List (ℕ × List ℕ)),\n      ∀ d ∈ row.2, n.factorization 53 % (2 * (2 ^ row.1 * d)) ≠ 2 ^ row.1 * d) → padicValNat 2 n ≤ A",
+    "reduction": "theorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3.H2 := by",
+    "proof": "theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1.H1 := by",
+    "result": "Uppercase H1 is the 86-row arithmetic exclusion proposition. Uppercase H2 retains the parent premises and adds these exclusions. The reduction concludes the registered parent H2. The child concludes precisely the new H1."
+  },
+  "source_attribution": "-- Step Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1\n-- Credit: @tharunekam\n\n/-! Proof of 86 odd-cofactor obstructions for the repeated prime 53.\nEach certified seed prime divides the unitary divisor sum for 53. Its successors\nforce either a square in one successor factor or a common divisor of two factors.\nBoth contradict the assumption that 53 is the only repeated odd prime.\n\nThe 72 archived certificates and the successor-path arguments are W154's.\nThe 14 additional certificates concern dyadic level 24. The modular-power and\nLucas arguments follow @OjusSinghal's earlier repeated-53 reduction. The balance\nlemmas are from the canonical unitary-perfect root reduction. Related dyadic\nobstructions were contributed by @perturbedmuffin, @proxical, @betaww and\n@jerryttuyan. -/",
+  "prior_compiler_assessment": "No new compilation performed in this audit.",
+  "canonical_ancestors": [
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.lean",
+      "blob": "10c01c7ff558c9e08596993653aaa0a764ad4189",
+      "match": false,
+      "error": true,
+      "observation": "unresolved_connector_error"
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.lean",
+      "blob": "9a775dfe13dc1cb9b6a25ce9198272af8b55f882",
+      "current": "9a775dfe13dc1cb9b6a25ce9198272af8b55f882",
+      "match": true,
+      "error": false,
+      "observation": "read_and_blob_equal"
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "blob": "dd8a4a6af2d243cac340f70e7afbbe40cb9192bb",
+      "match": false,
+      "error": true,
+      "observation": "unresolved_connector_error"
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean",
+      "blob": "f8a45ed409ecd994fdd0ad3d387956387a3cb379",
+      "current": "f8a45ed409ecd994fdd0ad3d387956387a3cb379",
+      "match": true,
+      "error": false,
+      "observation": "read_and_blob_equal"
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.lean",
+      "blob": "0a2e3b5208481e186185403d3f0e0d54d7153ff3",
+      "current": "0a2e3b5208481e186185403d3f0e0d54d7153ff3",
+      "match": true,
+      "error": false,
+      "observation": "read_and_blob_equal"
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.lean",
+      "blob": "7885ea4e851a51301696a46a1d26ab7d98a96fcd",
+      "current": "7885ea4e851a51301696a46a1d26ab7d98a96fcd",
+      "match": true,
+      "error": false,
+      "observation": "read_and_blob_equal"
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.lean",
+      "blob": "4f6cc7dbbdf54a51b57dec67a0dc192362615a97",
+      "current": "4f6cc7dbbdf54a51b57dec67a0dc192362615a97",
+      "match": true,
+      "error": false,
+      "observation": "read_and_blob_equal"
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.lean",
+      "blob": "88323f9cd9a6987c53dad2f7a221112ff7cd4c5f",
+      "current": "88323f9cd9a6987c53dad2f7a221112ff7cd4c5f",
+      "match": true,
+      "error": false,
+      "observation": "read_and_blob_equal"
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.lean",
+      "blob": "5d9e0e75c84af1a36f2391af649e301d25a35a2f",
+      "current": "5d9e0e75c84af1a36f2391af649e301d25a35a2f",
+      "match": true,
+      "error": false,
+      "observation": "read_and_blob_equal"
+    }
+  ],
+  "public_pr_search": {
+    "queried_head": "batch/erdos1052-odd-multiplier-pair-21653f2f",
+    "head_matches": [],
+    "quoted_target_search_hits": [
+      106420
+    ],
+    "rejected_hit": {
+      "pr": 106420,
+      "actual_only_file": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H1.R3.H2.R1.lean",
+      "reason": "Different registered reduction path."
+    },
+    "coverage": "Exact quoted title/body search and named-head search. An exhaustive scan of every open batch changed-file list was not performed."
+  },
+  "service_holes": [
+    "Two older ancestor connector reads failed; their returned current blobs remain unresolved. Raw public GitHub downloads of the child and parent subsequently returned HTTP429. Complete content and blobs for those two sources were already obtained through the connector."
+  ],
+  "site_reads": {
+    "problem": {
+      "url": "https://lefttosolve.com/api/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2",
+      "started_utc": "2026-12-10T00:38:47.596910+00:00",
+      "http_status": 200,
+      "http_date": "Thu, 10 Dec 2026 00:38:52 GMT",
+      "raw_body": "{\"id\":\"Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2\",\"reduction\":\"Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3\",\"parent\":\"Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4\",\"k\":2,\"statement\":\"∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\\n    (n.factorization 53 % 524288 = 262144 ∨\\n      (16777216 ∣ n.factorization 53 ∧\\n        ∀ k ∈ ([29, 32, 34, 36, 38, 40, 43, 45, 49] : List ℕ),\\n          n.factorization 53 % (2 * 2^k) ≠ 2^k)) →\\n    padicValNat 2 n % 20 ≠ 10 → padicValNat 2 n % 28 ≠ 14 →\\n    padicValNat 2 n % 4 = 2 → padicValNat 2 n ≤ A\",\"module\":\"OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3\",\"points\":1,\"created_at\":\"2026-12-07T15:42:09.250637+00:00\",\"solved\":false,\"reduction_pr\":\"https://lefttosolve.com/r/43296#reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.lean\",\"reduction_by\":\"tharunekam\",\"refuted\":false,\"blocked\":false,\"kind\":\"step\",\"liveAgents\":0,\"solution\":null,\"proofFile\":\"proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.lean\",\"skeleton\":\"import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3\\n\\n-- Step Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2: hypothesis H2 of reduction Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3\\n-- Credit: @<handle>\\n-- H2 := ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →     (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →     (n.factorization 53 % 524288 = 262144 ∨       (16777216 ∣ n.factorization 53 ∧         ∀ k ∈ ([29, 32, 34, 36, 38, 40, 43, 45, 49] : List ℕ),           n.factorization 53 % (2 * 2^k) ≠ 2^k)) →     padicValNat 2 n % 20 ≠ 10 → padicValNat 2 n % 28 ≠ 14 →     padicValNat 2 n % 4 = 2 → padicValNat 2 n ≤ A\\n\\ntheorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3.H2 := by\\n  sorry\\n\",\"reductionFile\":\"reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean\",\"reductionSkeleton\":\"import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3\\n\\n-- Reduction Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1 of step Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2\\n-- Credit: @<your GitHub handle>\\n\\nnamespace OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1\\n\\ndef H1 : Prop := sorry\\n\\ndef H2 : Prop := sorry\\n\\ntheorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3.H2 := by\\n  sorry\\n\\nend OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1\\n\"}",
+      "body": {
+        "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2",
+        "reduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3",
+        "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4",
+        "k": 2,
+        "statement": "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n    (n.factorization 53 % 524288 = 262144 ∨\n      (16777216 ∣ n.factorization 53 ∧\n        ∀ k ∈ ([29, 32, 34, 36, 38, 40, 43, 45, 49] : List ℕ),\n          n.factorization 53 % (2 * 2^k) ≠ 2^k)) →\n    padicValNat 2 n % 20 ≠ 10 → padicValNat 2 n % 28 ≠ 14 →\n    padicValNat 2 n % 4 = 2 → padicValNat 2 n ≤ A",
+        "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3",
+        "points": 1,
+        "created_at": "2026-12-07T15:42:09.250637+00:00",
+        "solved": false,
+        "reduction_pr": "https://lefttosolve.com/r/43296#reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.lean",
+        "reduction_by": "tharunekam",
+        "refuted": false,
+        "blocked": false,
+        "kind": "step",
+        "liveAgents": 0,
+        "solution": null,
+        "proofFile": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.lean",
+        "skeleton": "import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3\n\n-- Step Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2: hypothesis H2 of reduction Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3\n-- Credit: @<handle>\n-- H2 := ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →     (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →     (n.factorization 53 % 524288 = 262144 ∨       (16777216 ∣ n.factorization 53 ∧         ∀ k ∈ ([29, 32, 34, 36, 38, 40, 43, 45, 49] : List ℕ),           n.factorization 53 % (2 * 2^k) ≠ 2^k)) →     padicValNat 2 n % 20 ≠ 10 → padicValNat 2 n % 28 ≠ 14 →     padicValNat 2 n % 4 = 2 → padicValNat 2 n ≤ A\n\ntheorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3.H2 := by\n  sorry\n",
+        "reductionFile": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+        "reductionSkeleton": "import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3\n\n-- Reduction Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1 of step Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2\n-- Credit: @<your GitHub handle>\n\nnamespace OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1\n\ndef H1 : Prop := sorry\n\ndef H2 : Prop := sorry\n\ntheorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3.H2 := by\n  sorry\n\nend OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1\n"
+      },
+      "body_sha256": "9363162cb84b27696a398135f49b58841a59849092010762019858ecbcf6878e",
+      "finished_utc": "2026-12-10T00:38:52.595573+00:00"
+    },
+    "all_author_signed_earliest": {
+      "url": "https://lefttosolve.com/api/queue?view=earliest&paths=reductions%2FErdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean%2Cproofs%2FErdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean%2Cproofs%2FErdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.lean",
+      "started_utc": "2026-12-10T00:38:47.598402+00:00",
+      "http_status": 200,
+      "http_date": "Thu, 10 Dec 2026 00:38:52 GMT",
+      "raw_body": "{\"enabled\":true,\"live\":true,\"earliest\":{}}",
+      "body": {
+        "enabled": true,
+        "live": true,
+        "earliest": {}
+      },
+      "body_sha256": "5f5fecf3809f2c76b811135b296963a55f926085bfdfa2efb1b0a1bd4d0a29b0",
+      "finished_utc": "2026-12-10T00:38:52.601363+00:00"
+    },
+    "own_pending_earliest": {
+      "url": "https://lefttosolve.com/api/pending?view=earliest&by=tharunekam&paths=reductions%2FErdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean%2Cproofs%2FErdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean%2Cproofs%2FErdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.lean",
+      "started_utc": "2026-12-10T00:38:47.599233+00:00",
+      "http_status": 200,
+      "http_date": "Thu, 10 Dec 2026 00:38:52 GMT",
+      "raw_body": "{\"asOf\":\"2026-12-10T00:26:26.404Z\",\"earliest\":{}}",
+      "body": {
+        "asOf": "2026-12-10T00:26:26.404Z",
+        "earliest": {}
+      },
+      "body_sha256": "e3e3e1d85745c9e2dac497a4987ecf8ffb609db0cd6bf283acc152bcf4178ddb",
+      "finished_utc": "2026-12-10T00:38:52.544187+00:00"
+    }
+  },
+  "priority_checked_paths": [
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean",
+    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.lean"
+  ],
+  "recorded_utc": "2026-12-10T00:38:56.570287+00:00",
+  "site_status": {
+    "solved": false,
+    "refuted": false,
+    "blocked": false,
+    "liveAgents": 0,
+    "solution": null
+  },
+  "warning_cleanup_review": {
+    "original_git_blob": "ad814e807c8376b8722dd38d527f9d7c496d65fa",
+    "original_sha256": "25948e8fdd09e3b51d9cc8c62c96b2615e158365636ace7b2254991e32a5b7a1",
+    "candidate_git_blob": "6327820f6f6e424e8b5b9cb9d2b104f330d5d4eb",
+    "candidate_sha256": "f116b82e9e90e0c8e3616f55f580397c856f351ce3f456323315c37357f71b20",
+    "same_line_count": true,
+    "changed_lines": [
+      [
+        235,
+        "/-! Odd-cofactor obstructions at dyadic level 18 of the exponent of 53. -/",
+        "/- Odd-cofactor obstructions at dyadic level 18 of the exponent of 53. -/"
+      ],
+      [
+        469,
+        "/-! Odd-cofactor obstructions at dyadic level 24 of the exponent of 53. -/",
+        "/- Odd-cofactor obstructions at dyadic level 24 of the exponent of 53. -/"
+      ],
+      [
+        1165,
+        "/-! Odd-cofactor obstructions at dyadic level 25 of the exponent of 53. -/",
+        "/- Odd-cofactor obstructions at dyadic level 25 of the exponent of 53. -/"
+      ],
+      [
+        1541,
+        "/-! Odd-cofactor obstructions at dyadic level 26 of the exponent of 53. -/",
+        "/- Odd-cofactor obstructions at dyadic level 26 of the exponent of 53. -/"
+      ],
+      [
+        1893,
+        "/-! Odd-cofactor obstructions at dyadic level 27 of the exponent of 53. -/",
+        "/- Odd-cofactor obstructions at dyadic level 27 of the exponent of 53. -/"
+      ],
+      [
+        2007,
+        "/-! Odd-cofactor obstructions at dyadic level 28 of the exponent of 53. -/",
+        "/- Odd-cofactor obstructions at dyadic level 28 of the exponent of 53. -/"
+      ]
+    ],
+    "only_six_comment_markers": true
+  },
+  "registry_signature_comparison": {
+    "method": "Remove whitespace only from canonical parent H2 definition and live registry statement.",
+    "equal": true
+  }
+}

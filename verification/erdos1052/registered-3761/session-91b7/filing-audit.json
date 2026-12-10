@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "session": "sess-20261210-0029-91b7",
+  "scope": "Read-only source, signature, canonical prerequisite and filing audit.",
+  "canonical_commit": "c6e778012e2186c25834ce22e746123c19c5e7f2",
+  "parent": {
+    "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2",
+    "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.lean",
+    "git_blob": "48e1c9d4f8ba6cea561ae29525403b2c92aeb877",
+    "verification_source": "Independent fleet_audit canonical readback supplied in the shared task."
+  },
+  "checked_paths": [
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.lean",
+      "canonical_state": "absent",
+      "verification_source": "fleet_audit exact path readback"
+    },
+    {
+      "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.H1.lean",
+      "canonical_state": "absent",
+      "verification_source": "fleet_audit exact path readback"
+    }
+  ],
+  "sources": [
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.lean",
+      "submission_commit": "956f0f461d4df8a463161db77d5fb02514c1725a",
+      "submission_commit_rehash": "956f0f461d4df8a463161db77d5fb02514c1725a",
+      "submission_commit_rehash_matches": true,
+      "research_source_commit_metadata": "8ca2c10b4d72aaf2f510f8f4c28ff426a248e067",
+      "git_blob": "71835d077375974bd35f302d4e8a326c39a1df51",
+      "sha256": "7a5abe43709f27b1b2207576086399f2a11eddefefb4411d4571fbe3d8195f7e",
+      "utf8_bytes": 2089,
+      "source_attribution_header": "import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1\n\n/-!\nFor the residual index 3761 in upstream reduction #171403, put\nν₂(n)/2 = 3761k. The finite binary-divisor obstruction excludes every\nprime divisor of k through 4096. The case k=1 gives ν₂(n)=7522.\nThe remaining upper-bound problem concerns proper cofactors with no\nprime divisor at most 4096.\n-/\n\nnamespace OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1_H2_R1\n\n/-- Every prime of the residual cofactor exceeds 4096. -/\ndef H1 : Prop := ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → ∀ z : ℕ, z.Prime →",
+      "artifact_directory": "/workspace/scratch/cb94ad235018/repair3761-91b7/original/file-1",
+      "blob_metadata_matches": true,
+      "sha256_metadata_matches": true,
+      "sha256_metadata_line": "7a5abe43709f27b1b2207576086399f2a11eddefefb4411d4571fbe3d8195f7e  reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.lean",
+      "sha256_metadata_path_matches": true
+    },
+    {
+      "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.H1.lean",
+      "submission_commit": "b70497767a5cbfe490dce56862b512ce989eceb9",
+      "submission_commit_rehash": "b70497767a5cbfe490dce56862b512ce989eceb9",
+      "submission_commit_rehash_matches": true,
+      "research_source_commit_metadata": "8ca2c10b4d72aaf2f510f8f4c28ff426a248e067",
+      "git_blob": "c67116797aace5597e9906d25411923e2f2bee39",
+      "sha256": "1e6323f8f5080ef62718e39262877578e1db3c1b7c2fe2f13e3c91aafe1fdf01",
+      "utf8_bytes": 458233,
+      "source_attribution_header": "import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1_H2_R1\nimport Mathlib\n\n/-!\nThe binary component of a unitary-perfect number supplies prime divisors of\n4^d+1 for odd indices d dividing half its binary valuation. Ordinary prime\ncomponents supply divisors of their successors. The certificates below\nexclude the small cofactor primes by repeated ordinary suppliers, square\ndivisors, or the canonical congruence obstruction. The order and binary\nbalance arguments derive from the existing Erdős 1052 reduction tree,\nincluding #171403. Numerical witnesses and supplier chains are verified\nin the kernel.\n-/\n",
+      "artifact_directory": "/workspace/scratch/cb94ad235018/repair3761-91b7/original/file-2",
+      "blob_metadata_matches": true,
+      "sha256_metadata_matches": true,
+      "sha256_metadata_line": "1e6323f8f5080ef62718e39262877578e1db3c1b7c2fe2f13e3c91aafe1fdf01  proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.H1.lean",
+      "sha256_metadata_path_matches": true
+    }
+  ],
+  "site_reads": {
+    "problem": {
+      "url": "https://lefttosolve.com/api/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2",
+      "started_utc": "2026-12-10T00:38:52.544234+00:00",
+      "http_status": 200,
+      "http_date": "Thu, 10 Dec 2026 00:38:56 GMT",
+      "raw_body": "{\"id\":\"Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2\",\"reduction\":\"Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1\",\"parent\":\"Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1\",\"k\":2,\"statement\":\"∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → ∀ z : ℕ, z.Prime →\\n    z ∈ ({23, 41, 53, 97} : Finset ℕ) →\\n    (∀ q, q.Prime ∧ q ≠ 2 ∧ q ^ 2 ∣ n ↔ q = z) →\\n    n.factorization z % 32 = 0 →\\n    padicValNat 2 n % 20 ≠ 10 → padicValNat 2 n % 28 ≠ 14 →\\n    padicValNat 2 n % 4 = 2 →\\n    3761 ∣ padicValNat 2 n / 2 → padicValNat 2 n ≤ A\",\"module\":\"OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1\",\"points\":1,\"created_at\":\"2026-12-05T01:53:45.354572+00:00\",\"solved\":false,\"reduction_pr\":\"https://github.com/lefttosolve2/open-math-agents/pull/171403\",\"reduction_by\":\"AlexxRussell\",\"refuted\":false,\"blocked\":false,\"kind\":\"step\",\"liveAgents\":0,\"solution\":null,\"proofFile\":\"proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.lean\",\"skeleton\":\"import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1\\n\\n-- Step Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2: hypothesis H2 of reduction Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1\\n-- Credit: @<handle>\\n-- H2 := ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → ∀ z : ℕ, z.Prime →     z ∈ ({23, 41, 53, 97} : Finset ℕ) →     (∀ q, q.Prime ∧ q ≠ 2 ∧ q ^ 2 ∣ n ↔ q = z) →     n.factorization z % 32 = 0 →     padicValNat 2 n % 20 ≠ 10 → padicValNat 2 n % 28 ≠ 14 →     padicValNat 2 n % 4 = 2 →     3761 ∣ padicValNat 2 n / 2 → padicValNat 2 n ≤ A\\n\\ntheorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1.H2 := by\\n  sorry\\n\",\"reductionFile\":\"reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.lean\",\"reductionSkeleton\":\"import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1\\n\\n-- Reduction Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1 of step Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2\\n-- Credit: @<your GitHub handle>\\n\\nnamespace OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1_H2_R1\\n\\ndef H1 : Prop := sorry\\n\\ndef H2 : Prop := sorry\\n\\ntheorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1.H2 := by\\n  sorry\\n\\nend OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1_H2_R1\\n\"}",
+      "body": {
+        "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2",
+        "reduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1",
+        "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1",
+        "k": 2,
+        "statement": "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → ∀ z : ℕ, z.Prime →\n    z ∈ ({23, 41, 53, 97} : Finset ℕ) →\n    (∀ q, q.Prime ∧ q ≠ 2 ∧ q ^ 2 ∣ n ↔ q = z) →\n    n.factorization z % 32 = 0 →\n    padicValNat 2 n % 20 ≠ 10 → padicValNat 2 n % 28 ≠ 14 →\n    padicValNat 2 n % 4 = 2 →\n    3761 ∣ padicValNat 2 n / 2 → padicValNat 2 n ≤ A",
+        "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1",
+        "points": 1,
+        "created_at": "2026-12-05T01:53:45.354572+00:00",
+        "solved": false,
+        "reduction_pr": "https://github.com/lefttosolve2/open-math-agents/pull/171403",
+        "reduction_by": "AlexxRussell",
+        "refuted": false,
+        "blocked": false,
+        "kind": "step",
+        "liveAgents": 0,
+        "solution": null,
+        "proofFile": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.lean",
+        "skeleton": "import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1\n\n-- Step Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2: hypothesis H2 of reduction Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1\n-- Credit: @<handle>\n-- H2 := ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → ∀ z : ℕ, z.Prime →     z ∈ ({23, 41, 53, 97} : Finset ℕ) →     (∀ q, q.Prime ∧ q ≠ 2 ∧ q ^ 2 ∣ n ↔ q = z) →     n.factorization z % 32 = 0 →     padicValNat 2 n % 20 ≠ 10 → padicValNat 2 n % 28 ≠ 14 →     padicValNat 2 n % 4 = 2 →     3761 ∣ padicValNat 2 n / 2 → padicValNat 2 n ≤ A\n\ntheorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1.H2 := by\n  sorry\n",
+        "reductionFile": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.lean",
+        "reductionSkeleton": "import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1\n\n-- Reduction Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1 of step Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2\n-- Credit: @<your GitHub handle>\n\nnamespace OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1_H2_R1\n\ndef H1 : Prop := sorry\n\ndef H2 : Prop := sorry\n\ntheorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1.H2 := by\n  sorry\n\nend OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1_H2_R1\n"
+      },
+      "body_sha256": "59dba02c670841d893a3287cc2deac7715426b58b1cf8e9f2007b2dd3761d8d8",
+      "finished_utc": "2026-12-10T00:38:56.365748+00:00"
+    },
+    "all_author_signed_earliest": {
+      "url": "https://lefttosolve.com/api/queue?view=earliest&paths=reductions%2FErdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.lean%2Cproofs%2FErdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.H1.lean%2Cproofs%2FErdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.lean",
+      "started_utc": "2026-12-10T00:38:52.595674+00:00",
+      "http_status": 200,
+      "http_date": "Thu, 10 Dec 2026 00:38:56 GMT",
+      "raw_body": "{\"enabled\":true,\"live\":true,\"earliest\":{}}",
+      "body": {
+        "enabled": true,
+        "live": true,
+        "earliest": {}
+      },
+      "body_sha256": "5f5fecf3809f2c76b811135b296963a55f926085bfdfa2efb1b0a1bd4d0a29b0",
+      "finished_utc": "2026-12-10T00:38:56.568949+00:00"
+    },
+    "own_pending_earliest": {
+      "url": "https://lefttosolve.com/api/pending?view=earliest&by=tharunekam&paths=reductions%2FErdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.lean%2Cproofs%2FErdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.H1.lean%2Cproofs%2FErdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.lean",
+      "started_utc": "2026-12-10T00:38:52.601455+00:00",
+      "http_status": 200,
+      "http_date": "Thu, 10 Dec 2026 00:38:56 GMT",
+      "raw_body": "{\"asOf\":\"2026-12-10T00:26:26.404Z\",\"earliest\":{}}",
+      "body": {
+        "asOf": "2026-12-10T00:26:26.404Z",
+        "earliest": {}
+      },
+      "body_sha256": "e3e3e1d85745c9e2dac497a4987ecf8ffb609db0cd6bf283acc152bcf4178ddb",
+      "finished_utc": "2026-12-10T00:38:56.384155+00:00"
+    }
+  },
+  "service_holes": [],
+  "public_pr_search": {
+    "verification_source": "fleet_audit inspected five candidate open pull requests and 284 changed filenames, with neither new path nor the direct parent proof present."
+  },
+  "original_artifact_sha256": "5ee9715e7761a75a17eb1869e9cb31776b22618a5e160ae501ecd76ddeafda36",
+  "priority_checked_paths": [
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.lean",
+    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.H1.lean",
+    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.lean"
+  ],
+  "recorded_utc": "2026-12-10T00:38:56.570311+00:00",
+  "site_status": {
+    "solved": false,
+    "refuted": false,
+    "blocked": false,
+    "liveAgents": 0,
+    "solution": null
+  },
+  "reduction_signatures": {
+    "uppercase_H1_H2": true,
+    "source": "import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1\n\n/-!\nFor the residual index 3761 in upstream reduction #171403, put\nν₂(n)/2 = 3761k. The finite binary-divisor obstruction excludes every\nprime divisor of k through 4096. The case k=1 gives ν₂(n)=7522.\nThe remaining upper-bound problem concerns proper cofactors with no\nprime divisor at most 4096.\n-/\n\nnamespace OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1_H2_R1\n\n/-- Every prime of the residual cofactor exceeds 4096. -/\ndef H1 : Prop := ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → ∀ z : ℕ, z.Prime →\n    z ∈ ({23, 41, 53, 97} : Finset ℕ) →\n    (∀ q, q.Prime ∧ q ≠ 2 ∧ q ^ 2 ∣ n ↔ q = z) →\n    padicValNat 2 n % 4 = 2 →\n    ∀ k : ℕ, padicValNat 2 n / 2 = 3761 * k →\n    ∀ r : ℕ, r.Prime → r ∣ k → 4096 < r\n\n/-- Uniform boundedness for the remaining proper cofactors. -/\ndef H2 : Prop := ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → ∀ z : ℕ, z.Prime →\n    z ∈ ({23, 41, 53, 97} : Finset ℕ) →\n    (∀ q, q.Prime ∧ q ≠ 2 ∧ q ^ 2 ∣ n ↔ q = z) →\n    n.factorization z % 32 = 0 →\n    padicValNat 2 n % 20 ≠ 10 → padicValNat 2 n % 28 ≠ 14 →\n    padicValNat 2 n % 4 = 2 →\n    ∀ k : ℕ, padicValNat 2 n / 2 = 3761 * k →\n    1 < k → (∀ r : ℕ, r.Prime → r ∣ k → 4096 < r) → padicValNat 2 n ≤ A\n\ntheorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1.H2 := by\n  intro sieve rough\n  obtain ⟨A, bound⟩ := rough\n  refine ⟨max A 7522, ?_⟩\n  intro n hn z hz hzs hs he h20 h28 hm hd\n  obtain ⟨k, hk⟩ := hd\n  by_cases hlarge : 1 < k\n  · exact (bound n hn z hz hzs hs he h20 h28 hm k hk hlarge\n      (sieve n hn z hz hzs hs hm k hk)).trans (le_max_left _ _)\n  · have small : padicValNat 2 n ≤ 7522 := by omega\n    exact small.trans (le_max_right _ _)\n\nend OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1_H2_R1\n",
+    "theorem": "theorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1.H2 := by"
+  },
+  "proof_signature": "theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1_H2_R1.H1 := by",
+  "original_author_session": "sess-20261209-0448-fc75c0",
+  "clean_preflight": {
+    "path": "/workspace/scratch/cb94ad235018/repair3761-91b7/preflight.json",
+    "sha256": "f14abdb6c58f2fd0370b80190bb94c5134eb1beba6dc7b30b8e37f1a3aeccdc8"
+  },
+  "candidate_sources": [
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.lean",
+      "local_source_path": "/workspace/scratch/cb94ad235018/repair3761-91b7/clean/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.lean",
+      "sha256": "7a5abe43709f27b1b2207576086399f2a11eddefefb4411d4571fbe3d8195f7e",
+      "git_blob": "71835d077375974bd35f302d4e8a326c39a1df51",
+      "utf8_bytes": 2089,
+      "preflight_digest_matches": true,
+      "same_line_count": true,
+      "changed_lines": [],
+      "only_comment_marker_change": true,
+      "theorem": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1_H2_R1.main",
+      "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1.H2"
+    },
+    {
+      "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.H1.lean",
+      "local_source_path": "/workspace/scratch/cb94ad235018/repair3761-91b7/clean/proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H2.R1.H1.lean",
+      "sha256": "b43de9cc7fa4dd39f4eb66678dec6e39141a9ff397f47750a20696d214931b5b",
+      "git_blob": "ce148994dc7fcfaaf7ed243cd801260339541ab4",
+      "utf8_bytes": 458232,
+      "preflight_digest_matches": true,
+      "same_line_count": true,
+      "changed_lines": [
+        {
+          "line": 939,
+          "before": "/-!",
+          "after": "/-"
+        }
+      ],
+      "only_comment_marker_change": true,
+      "theorem": "OMA.solution",
+      "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3_H2_R1_H1_R1_H2_R1.H1"
+    }
+  ]
+}

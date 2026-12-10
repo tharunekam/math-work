@@ -1,0 +1,483 @@
+{
+  "session": "sess-20261210-0029-91b7",
+  "kind": "synthetic_git_checkout_regression",
+  "script_sha256": "4a6a4c5280e9e589bdf8031397cb9cdff4b83d5e3ad71d3e73ba430082ab4928",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "-q"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "user.name",
+        "Checkout byte regression"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "user.email",
+        "checkout-byte-regression@example.invalid"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "core.autocrlf",
+        "false"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "core.safecrlf",
+        "false"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "tools"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "Synthetic checker fixture"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "b00943da887a37ff1f3691a4d4410b41244eb304\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "Synthetic exact source addition"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "d6086dce93c82f3fc6e25edd2afe30d4fab2d3ba\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "Synthetic exact source addition"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "9bc9801dc52e38320524ab02dec2e7603ddfe78b\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "core.autocrlf",
+        "true"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "core.eol",
+        "crlf"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--quiet",
+        "--detach",
+        "b00943da887a37ff1f3691a4d4410b41244eb304"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail\nverify() {\n  local no=$1 file=$2 blob=$3 sha=$4 module=$5 name=$6 commit=$7 target=$8 parent folder rc=0\n  folder=\"$result/file-$no\"\n  mkdir -p \"$folder\"\n  parent=$(git rev-parse HEAD)\n  printf '%s\\n' \"$parent\" > \"$folder/parent.txt\"\n  test -z \"$(git status --porcelain)\"\n  test -z \"$(git ls-tree \"$parent\" -- \"$file\")\"\n  test \"$(git rev-parse \"$commit^\")\" = \"$parent\"\n  git checkout --quiet --detach \"$commit\"\n  test \"$(git rev-parse HEAD)\" = \"$commit\"\n  test \"$(git diff --name-status \"$parent\" HEAD)\" = \"$(printf 'A\\t%s' \"$file\")\"\n  test \"$(git rev-parse \"HEAD:$file\")\" = \"$blob\"\n  test \"$(git hash-object \"$file\")\" = \"$blob\"\n  printf '%s  %s\\n' \"$sha\" \"$file\" | sha256sum -c -\n  test -z \"$(git status --porcelain)\"\n  printf '%s\\n' \"$file\" > \"$folder/source-path.txt\"\n  git rev-parse HEAD > \"$folder/commit.txt\"\n  git cat-file commit HEAD > \"$folder/commit-object.txt\"\n  cp \"$file\" \"$folder/source.lean\"\n}\nverify \"$1\" \"$2\" \"$3\" \"$4\" module theorem \"$5\" target\nverify \"$6\" \"$7\" \"$8\" \"$9\" module theorem \"${10}\" target\n",
+        "original",
+        "1",
+        "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+        "eb7a392185dd8bc0fac9ebd6f2108fc209096e52",
+        "5f184c88778fab03715bf7a236194b8a49f11350a1d6acbb6ba445a9546f85bb",
+        "d6086dce93c82f3fc6e25edd2afe30d4fab2d3ba",
+        "2",
+        "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean",
+        "6327820f6f6e424e8b5b9cb9d2b104f330d5d4eb",
+        "f116b82e9e90e0c8e3616f55f580397c856f351ce3f456323315c37357f71b20",
+        "9bc9801dc52e38320524ab02dec2e7603ddfe78b"
+      ],
+      "exit": 1,
+      "stdout": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean: FAILED\n",
+      "stderr": "sha256sum: WARNING: 1 computed checksum did NOT match\n"
+    },
+    {
+      "argv": [
+        "git",
+        "hash-object",
+        "/workspace/scratch/cb94ad235018/repair91b7/byte-check-lyg9eu0o/repo/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean"
+      ],
+      "exit": 0,
+      "stdout": "eb7a392185dd8bc0fac9ebd6f2108fc209096e52\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "hash-object",
+        "--no-filters",
+        "/workspace/scratch/cb94ad235018/repair91b7/byte-check-lyg9eu0o/repo/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean"
+      ],
+      "exit": 0,
+      "stdout": "cc8c8553d7912699b67e2db80b5d41e5776e6f03\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--quiet",
+        "--detach",
+        "9bc9801dc52e38320524ab02dec2e7603ddfe78b"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail\ntest -z \"$(git status --porcelain)\"\ngit config --local core.autocrlf false\ngit config --local core.eol lf\ngit checkout-index --force --all --index\ngit checkout --quiet --detach \"$BASE\"\nverify() {\n  local no=$1 file=$2 blob=$3 sha=$4 module=$5 name=$6 commit=$7 target=$8 parent folder rc=0\n  folder=\"$result/file-$no\"\n  mkdir -p \"$folder\"\n  parent=$(git rev-parse HEAD)\n  printf '%s\\n' \"$parent\" > \"$folder/parent.txt\"\n  test -z \"$(git status --porcelain)\"\n  test -z \"$(git ls-tree \"$parent\" -- \"$file\")\"\n  test \"$(git rev-parse \"$commit^\")\" = \"$parent\"\n  git checkout --quiet --detach \"$commit\"\n  test \"$(git rev-parse HEAD)\" = \"$commit\"\n  test \"$(git diff --name-status \"$parent\" HEAD)\" = \"$(printf 'A\\t%s' \"$file\")\"\n  test \"$(git rev-parse \"HEAD:$file\")\" = \"$blob\"\n  test \"$(git hash-object --no-filters \"$file\")\" = \"$blob\"\n  printf '%s  %s\\n' \"$sha\" \"$file\" | sha256sum -c -\n  test -z \"$(git status --porcelain)\"\n  printf '%s\\n' \"$file\" > \"$folder/source-path.txt\"\n  git rev-parse HEAD > \"$folder/commit.txt\"\n  git cat-file commit HEAD > \"$folder/commit-object.txt\"\n  cp \"$file\" \"$folder/source.lean\"\n}\nverify \"$1\" \"$2\" \"$3\" \"$4\" module theorem \"$5\" target\nverify \"$6\" \"$7\" \"$8\" \"$9\" module theorem \"${10}\" target\n",
+        "repaired",
+        "1",
+        "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+        "eb7a392185dd8bc0fac9ebd6f2108fc209096e52",
+        "5f184c88778fab03715bf7a236194b8a49f11350a1d6acbb6ba445a9546f85bb",
+        "d6086dce93c82f3fc6e25edd2afe30d4fab2d3ba",
+        "2",
+        "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean",
+        "6327820f6f6e424e8b5b9cb9d2b104f330d5d4eb",
+        "f116b82e9e90e0c8e3616f55f580397c856f351ce3f456323315c37357f71b20",
+        "9bc9801dc52e38320524ab02dec2e7603ddfe78b"
+      ],
+      "exit": 0,
+      "stdout": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean: OK\nproofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean: OK\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--quiet",
+        "--detach",
+        "9bc9801dc52e38320524ab02dec2e7603ddfe78b"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail\ntest -z \"$(git status --porcelain)\"\ngit config --local core.autocrlf false\ngit config --local core.eol lf\ngit checkout-index --force --all --index\ngit checkout --quiet --detach \"$BASE\"\nverify() {\n  local no=$1 file=$2 blob=$3 sha=$4 module=$5 name=$6 commit=$7 target=$8 parent folder rc=0\n  folder=\"$result/file-$no\"\n  mkdir -p \"$folder\"\n  parent=$(git rev-parse HEAD)\n  printf '%s\\n' \"$parent\" > \"$folder/parent.txt\"\n  test -z \"$(git status --porcelain)\"\n  test -z \"$(git ls-tree \"$parent\" -- \"$file\")\"\n  test \"$(git rev-parse \"$commit^\")\" = \"$parent\"\n  git checkout --quiet --detach \"$commit\"\n  test \"$(git rev-parse HEAD)\" = \"$commit\"\n  test \"$(git diff --name-status \"$parent\" HEAD)\" = \"$(printf 'A\\t%s' \"$file\")\"\n  test \"$(git rev-parse \"HEAD:$file\")\" = \"$blob\"\n  test \"$(git hash-object --no-filters \"$file\")\" = \"$blob\"\n  printf '%s  %s\\n' \"$sha\" \"$file\" | sha256sum -c -\n  test -z \"$(git status --porcelain)\"\n  printf '%s\\n' \"$file\" > \"$folder/source-path.txt\"\n  git rev-parse HEAD > \"$folder/commit.txt\"\n  git cat-file commit HEAD > \"$folder/commit-object.txt\"\n  cp \"$file\" \"$folder/source.lean\"\n}\nverify \"$1\" \"$2\" \"$3\" \"$4\" module theorem \"$5\" target\nverify \"$6\" \"$7\" \"$8\" \"$9\" module theorem \"${10}\" target\n",
+        "repaired",
+        "1",
+        "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+        "eb7a392185dd8bc0fac9ebd6f2108fc209096e52",
+        "5f184c88778fab03715bf7a236194b8a49f11350a1d6acbb6ba445a9546f85bb",
+        "d6086dce93c82f3fc6e25edd2afe30d4fab2d3ba",
+        "2",
+        "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean",
+        "6327820f6f6e424e8b5b9cb9d2b104f330d5d4eb",
+        "f116b82e9e90e0c8e3616f55f580397c856f351ce3f456323315c37357f71b20",
+        "9bc9801dc52e38320524ab02dec2e7603ddfe78b"
+      ],
+      "exit": 0,
+      "stdout": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean: OK\nproofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean: OK\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail\ntest -z \"$(git status --porcelain)\"\ngit config --local core.autocrlf false\ngit config --local core.eol lf\ngit checkout-index --force --all --index\ngit checkout --quiet --detach \"$BASE\"\nverify() {\n  local no=$1 file=$2 blob=$3 sha=$4 module=$5 name=$6 commit=$7 target=$8 parent folder rc=0\n  folder=\"$result/file-$no\"\n  mkdir -p \"$folder\"\n  parent=$(git rev-parse HEAD)\n  printf '%s\\n' \"$parent\" > \"$folder/parent.txt\"\n  test -z \"$(git status --porcelain)\"\n  test -z \"$(git ls-tree \"$parent\" -- \"$file\")\"\n  test \"$(git rev-parse \"$commit^\")\" = \"$parent\"\n  git checkout --quiet --detach \"$commit\"\n  test \"$(git rev-parse HEAD)\" = \"$commit\"\n  test \"$(git diff --name-status \"$parent\" HEAD)\" = \"$(printf 'A\\t%s' \"$file\")\"\n  test \"$(git rev-parse \"HEAD:$file\")\" = \"$blob\"\n  test \"$(git hash-object --no-filters \"$file\")\" = \"$blob\"\n  printf '%s  %s\\n' \"$sha\" \"$file\" | sha256sum -c -\n  test -z \"$(git status --porcelain)\"\n  printf '%s\\n' \"$file\" > \"$folder/source-path.txt\"\n  git rev-parse HEAD > \"$folder/commit.txt\"\n  git cat-file commit HEAD > \"$folder/commit-object.txt\"\n  cp \"$file\" \"$folder/source.lean\"\n}\nverify \"$1\" \"$2\" \"$3\" \"$4\" module theorem \"$5\" target\nverify \"$6\" \"$7\" \"$8\" \"$9\" module theorem \"${10}\" target\n",
+        "wrong-source-pin",
+        "1",
+        "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+        "0000000000000000000000000000000000000000",
+        "5f184c88778fab03715bf7a236194b8a49f11350a1d6acbb6ba445a9546f85bb",
+        "d6086dce93c82f3fc6e25edd2afe30d4fab2d3ba",
+        "2",
+        "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean",
+        "6327820f6f6e424e8b5b9cb9d2b104f330d5d4eb",
+        "f116b82e9e90e0c8e3616f55f580397c856f351ce3f456323315c37357f71b20",
+        "9bc9801dc52e38320524ab02dec2e7603ddfe78b"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail\ntest -z \"$(git status --porcelain)\"\ngit config --local core.autocrlf false\ngit config --local core.eol lf\ngit checkout-index --force --all --index\ngit checkout --quiet --detach \"$BASE\"\nverify() {\n  local no=$1 file=$2 blob=$3 sha=$4 module=$5 name=$6 commit=$7 target=$8 parent folder rc=0\n  folder=\"$result/file-$no\"\n  mkdir -p \"$folder\"\n  parent=$(git rev-parse HEAD)\n  printf '%s\\n' \"$parent\" > \"$folder/parent.txt\"\n  test -z \"$(git status --porcelain)\"\n  test -z \"$(git ls-tree \"$parent\" -- \"$file\")\"\n  test \"$(git rev-parse \"$commit^\")\" = \"$parent\"\n  git checkout --quiet --detach \"$commit\"\n  test \"$(git rev-parse HEAD)\" = \"$commit\"\n  test \"$(git diff --name-status \"$parent\" HEAD)\" = \"$(printf 'A\\t%s' \"$file\")\"\n  test \"$(git rev-parse \"HEAD:$file\")\" = \"$blob\"\n  test \"$(git hash-object --no-filters \"$file\")\" = \"$blob\"\n  printf '%s  %s\\n' \"$sha\" \"$file\" | sha256sum -c -\n  test -z \"$(git status --porcelain)\"\n  printf '%s\\n' \"$file\" > \"$folder/source-path.txt\"\n  git rev-parse HEAD > \"$folder/commit.txt\"\n  git cat-file commit HEAD > \"$folder/commit-object.txt\"\n  cp \"$file\" \"$folder/source.lean\"\n}\nverify \"$1\" \"$2\" \"$3\" \"$4\" module theorem \"$5\" target\nverify \"$6\" \"$7\" \"$8\" \"$9\" module theorem \"${10}\" target\n",
+        "wrong-source-pin",
+        "1",
+        "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+        "eb7a392185dd8bc0fac9ebd6f2108fc209096e52",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "d6086dce93c82f3fc6e25edd2afe30d4fab2d3ba",
+        "2",
+        "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean",
+        "6327820f6f6e424e8b5b9cb9d2b104f330d5d4eb",
+        "f116b82e9e90e0c8e3616f55f580397c856f351ce3f456323315c37357f71b20",
+        "9bc9801dc52e38320524ab02dec2e7603ddfe78b"
+      ],
+      "exit": 1,
+      "stdout": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean: FAILED\n",
+      "stderr": "sha256sum: WARNING: 1 computed checksum did NOT match\n"
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "core.autocrlf",
+        "true"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--quiet",
+        "--detach",
+        "b00943da887a37ff1f3691a4d4410b41244eb304"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail\nverify() {\n  local no=$1 file=$2 blob=$3 sha=$4 module=$5 name=$6 commit=$7 target=$8 parent folder rc=0\n  folder=\"$result/file-$no\"\n  mkdir -p \"$folder\"\n  parent=$(git rev-parse HEAD)\n  printf '%s\\n' \"$parent\" > \"$folder/parent.txt\"\n  test -z \"$(git status --porcelain)\"\n  test -z \"$(git ls-tree \"$parent\" -- \"$file\")\"\n  test \"$(git rev-parse \"$commit^\")\" = \"$parent\"\n  git checkout --quiet --detach \"$commit\"\n  test \"$(git rev-parse HEAD)\" = \"$commit\"\n  test \"$(git diff --name-status \"$parent\" HEAD)\" = \"$(printf 'A\\t%s' \"$file\")\"\n  test \"$(git rev-parse \"HEAD:$file\")\" = \"$blob\"\n  test \"$(git hash-object --no-filters \"$file\")\" = \"$blob\"\n  printf '%s  %s\\n' \"$sha\" \"$file\" | sha256sum -c -\n  test -z \"$(git status --porcelain)\"\n  printf '%s\\n' \"$file\" > \"$folder/source-path.txt\"\n  git rev-parse HEAD > \"$folder/commit.txt\"\n  git cat-file commit HEAD > \"$folder/commit-object.txt\"\n  cp \"$file\" \"$folder/source.lean\"\n}\nverify \"$1\" \"$2\" \"$3\" \"$4\" module theorem \"$5\" target\nverify \"$6\" \"$7\" \"$8\" \"$9\" module theorem \"${10}\" target\n",
+        "converted-source",
+        "1",
+        "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+        "eb7a392185dd8bc0fac9ebd6f2108fc209096e52",
+        "5f184c88778fab03715bf7a236194b8a49f11350a1d6acbb6ba445a9546f85bb",
+        "d6086dce93c82f3fc6e25edd2afe30d4fab2d3ba",
+        "2",
+        "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean",
+        "6327820f6f6e424e8b5b9cb9d2b104f330d5d4eb",
+        "f116b82e9e90e0c8e3616f55f580397c856f351ce3f456323315c37357f71b20",
+        "9bc9801dc52e38320524ab02dec2e7603ddfe78b"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail\ntest -z \"$(git status --porcelain)\"\ngit config --local core.autocrlf false\ngit config --local core.eol lf\ngit checkout-index --force --all --index\ngit checkout --quiet --detach \"$BASE\"\n"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "python3 -I - \"$request_dir/request.json\" \"$result/checker-pins.json\" <<'PY'\nimport hashlib\nimport json\nimport re\nimport subprocess\nimport sys\nfrom pathlib import Path\n\nrequest_path, receipt_path = map(Path, sys.argv[1:])\nrequest = json.loads(request_path.read_bytes())\npins = request[\"checker_blobs\"]\nrequired = {\n    \"tools/check.sh\",\n    \"tools/oma_stage.lean\",\n    \"tools/lint.py\",\n    \"tools/proof_checkout.py\",\n    \"tools/oma_guard.lean\",\n}\nassert set(pins) == required, \"Incomplete or unexpected checker pins\"\nrows = []\nfor filename, expected in sorted(pins.items()):\n    assert re.fullmatch(r\"[0-9a-f]{40}\", expected), filename\n    data = Path(filename).read_bytes()\n    stored = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD:\" + filename], text=True).strip()\n    actual = hashlib.sha1(b\"blob \" + str(len(data)).encode() + b\"\\0\" + data).hexdigest()\n    rows.append({\"path\": filename, \"expected_blob\": expected, \"git_blob\": stored,\n                 \"raw_blob\": actual, \"sha256\": hashlib.sha256(data).hexdigest()})\nreceipt = {\"base\": request[\"base\"], \"files\": rows,\n           \"passed\": all(row[\"expected_blob\"] == row[\"git_blob\"] == row[\"raw_blob\"] for row in rows)}\nreceipt_path.write_text(json.dumps(receipt, indent=2) + \"\\n\", encoding=\"utf-8\")\nassert receipt[\"passed\"], receipt\nPY\n"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "python3 -I - \"$request_dir/request.json\" \"$result/checker-pins.json\" <<'PY'\nimport hashlib\nimport json\nimport re\nimport subprocess\nimport sys\nfrom pathlib import Path\n\nrequest_path, receipt_path = map(Path, sys.argv[1:])\nrequest = json.loads(request_path.read_bytes())\npins = request[\"checker_blobs\"]\nrequired = {\n    \"tools/check.sh\",\n    \"tools/oma_stage.lean\",\n    \"tools/lint.py\",\n    \"tools/proof_checkout.py\",\n    \"tools/oma_guard.lean\",\n}\nassert set(pins) == required, \"Incomplete or unexpected checker pins\"\nrows = []\nfor filename, expected in sorted(pins.items()):\n    assert re.fullmatch(r\"[0-9a-f]{40}\", expected), filename\n    data = Path(filename).read_bytes()\n    stored = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD:\" + filename], text=True).strip()\n    actual = hashlib.sha1(b\"blob \" + str(len(data)).encode() + b\"\\0\" + data).hexdigest()\n    rows.append({\"path\": filename, \"expected_blob\": expected, \"git_blob\": stored,\n                 \"raw_blob\": actual, \"sha256\": hashlib.sha256(data).hexdigest()})\nreceipt = {\"base\": request[\"base\"], \"files\": rows,\n           \"passed\": all(row[\"expected_blob\"] == row[\"git_blob\"] == row[\"raw_blob\"] for row in rows)}\nreceipt_path.write_text(json.dumps(receipt, indent=2) + \"\\n\", encoding=\"utf-8\")\nassert receipt[\"passed\"], receipt\nPY\n"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 18, in <module>\nAssertionError: Incomplete or unexpected checker pins\n"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "python3 -I - \"$request_dir/request.json\" \"$result/checker-pins.json\" <<'PY'\nimport hashlib\nimport json\nimport re\nimport subprocess\nimport sys\nfrom pathlib import Path\n\nrequest_path, receipt_path = map(Path, sys.argv[1:])\nrequest = json.loads(request_path.read_bytes())\npins = request[\"checker_blobs\"]\nrequired = {\n    \"tools/check.sh\",\n    \"tools/oma_stage.lean\",\n    \"tools/lint.py\",\n    \"tools/proof_checkout.py\",\n    \"tools/oma_guard.lean\",\n}\nassert set(pins) == required, \"Incomplete or unexpected checker pins\"\nrows = []\nfor filename, expected in sorted(pins.items()):\n    assert re.fullmatch(r\"[0-9a-f]{40}\", expected), filename\n    data = Path(filename).read_bytes()\n    stored = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD:\" + filename], text=True).strip()\n    actual = hashlib.sha1(b\"blob \" + str(len(data)).encode() + b\"\\0\" + data).hexdigest()\n    rows.append({\"path\": filename, \"expected_blob\": expected, \"git_blob\": stored,\n                 \"raw_blob\": actual, \"sha256\": hashlib.sha256(data).hexdigest()})\nreceipt = {\"base\": request[\"base\"], \"files\": rows,\n           \"passed\": all(row[\"expected_blob\"] == row[\"git_blob\"] == row[\"raw_blob\"] for row in rows)}\nreceipt_path.write_text(json.dumps(receipt, indent=2) + \"\\n\", encoding=\"utf-8\")\nassert receipt[\"passed\"], receipt\nPY\n"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 30, in <module>\nAssertionError: {'base': 'b00943da887a37ff1f3691a4d4410b41244eb304', 'files': [{'path': 'tools/check.sh', 'expected_blob': 'cddd137307c4c11f6591d3a5d2504e8be4880433', 'git_blob': 'cddd137307c4c11f6591d3a5d2504e8be4880433', 'raw_blob': 'cddd137307c4c11f6591d3a5d2504e8be4880433', 'sha256': '401633522216eb059e0edfbda3b805f67dbfc041a640a3d256714b7cf73390b8'}, {'path': 'tools/lint.py', 'expected_blob': 'fc80a8887f9b400942dc6fca5972a813027d5ae2', 'git_blob': 'fc80a8887f9b400942dc6fca5972a813027d5ae2', 'raw_blob': 'fc80a8887f9b400942dc6fca5972a813027d5ae2', 'sha256': 'fd20eda259aaafdb60fde2730ad624fb8f86694a674365c4f0986f26a0e60db3'}, {'path': 'tools/oma_guard.lean', 'expected_blob': 'c7e842f2805652ac61db00a2747846c0b22d59f8', 'git_blob': 'c7e842f2805652ac61db00a2747846c0b22d59f8', 'raw_blob': 'e4dbd2446f012d77761a272dc15f72e106fb0be3', 'sha256': '99e60b3e5a13918ab0b952a90e4bbb40cc77691e8bf30cb3490cac4018dce264'}, {'path': 'tools/oma_stage.lean', 'expected_blob': '487e572fecba06be3d67f01fcce5ac5625f1be87', 'git_blob': '487e572fecba06be3d67f01fcce5ac5625f1be87', 'raw_blob': '487e572fecba06be3d67f01fcce5ac5625f1be87', 'sha256': '6da031eb0837ededc482506f39cdf9b6abe390dcf1247c2221b94feb90eb02d9'}, {'path': 'tools/proof_checkout.py', 'expected_blob': 'b3cf9d9bb179464169b5342da62513b150f2c43c', 'git_blob': 'b3cf9d9bb179464169b5342da62513b150f2c43c', 'raw_blob': 'b3cf9d9bb179464169b5342da62513b150f2c43c', 'sha256': '772e6bd9b90710d73300fe3e91bdb310b949cb527486bcecbf2c854d7aaf7b48'}], 'passed': False}\n"
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail\ntest -z \"$(git status --porcelain)\"\ngit config --local core.autocrlf false\ngit config --local core.eol lf\ngit checkout-index --force --all --index\ngit checkout --quiet --detach \"$BASE\"\n"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "-n",
+        "/workspace/scratch/cb94ad235018/repair91b7/check.sh"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "sources": [
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+      "bytes": 3015,
+      "git_blob": "eb7a392185dd8bc0fac9ebd6f2108fc209096e52",
+      "sha256": "5f184c88778fab03715bf7a236194b8a49f11350a1d6acbb6ba445a9546f85bb"
+    },
+    {
+      "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean",
+      "bytes": 118732,
+      "git_blob": "6327820f6f6e424e8b5b9cb9d2b104f330d5d4eb",
+      "sha256": "f116b82e9e90e0c8e3616f55f580397c856f351ce3f456323315c37357f71b20"
+    }
+  ],
+  "original_failure": {
+    "filtered_git_blob": "eb7a392185dd8bc0fac9ebd6f2108fc209096e52",
+    "raw_git_blob": "cc8c8553d7912699b67e2db80b5d41e5776e6f03",
+    "raw_sha256": "ab1d71456dc45a10ab5fede0ab31d9e0cd7c3e066c43621acd87489dacb68a2b",
+    "bytes": 3065
+  },
+  "passed": true
+}
