@@ -51,7 +51,7 @@ private theorem filter_partition_count (r : List Row)
   | nil => simp
   | cons row r ih =>
       cases hp : pick row <;> cases ht : test row <;>
-        simp [hp, ht, List.countP_cons] at * <;> omega
+        simp [hp, ht] at * <;> omega
 
 /-- Every occurrence is charged now or retained, never silently discarded. -/
 theorem charged_remaining_count (r : List Row) (s : Step) (test : Row → Bool) :
@@ -62,7 +62,7 @@ theorem charged_remaining_count (r : List Row) (s : Step) (test : Row → Bool) 
 theorem mem_charged_or_remaining (r : List Row) (s : Step) (row : Row) :
     row ∈ r ↔ row ∈ charged r s ∨ row ∈ remainingRows r s := by
   simp only [charged, remainingRows, List.mem_filter]
-  cases h : containsDigit s row <;> simp [h]
+  cases containsDigit s row <;> simp
 
 /-- The trace has exactly one entry for each original step, in order. -/
 theorem chargedSchedule_steps (r : List Row) (ss : List Step) :

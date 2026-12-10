@@ -126,9 +126,9 @@ SOURCE_BINDINGS = json.loads(r'''[
   {
     "path": "lemmas/SunPeelingSchedule87e9.lean",
     "module": "lemmas.SunPeelingSchedule87e9",
-    "git_blob": "63044345309fc72e2baa016d9990a8a75eeafe13",
-    "sha256": "d33f0c052aa67db6da8e4556fc500bec137914429a9af2889aa622dd26b02b36",
-    "bytes": 20372,
+    "git_blob": "45d922f6624fdc180be15b4edda7c27d6bc4bd22",
+    "sha256": "3d144eee488e136cdab656092b09c79fd7dafb4b3cb1b504cbb641ccfa6eb9e6",
+    "bytes": 20346,
     "public_theorems": [
       "SunPeelingSchedule87e9.charged_remaining_count",
       "SunPeelingSchedule87e9.mem_charged_or_remaining",
