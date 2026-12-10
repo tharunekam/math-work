@@ -2,6 +2,7 @@ module
 prelude
 public import Init.Data.List.Count
 public import Init.Data.List.Pairwise
+public import Init.Data.List.Range
 public import Init.Data.List.Nat.Range
 public import Init.Data.List.Nat.Sum
 import Init.Data.Nat.Lemmas
@@ -27,11 +28,13 @@ public section
 namespace SunDigitPeelingA639
 
 /-- A value is blocked if one of the listed constraints excludes it. -/
+@[expose]
 def blocked {α : Type u} {β : Type v} (rows : List β)
     (bad : β → α → Bool) (x : α) : Bool :=
   rows.any (fun row => bad row x)
 
 /-- The surviving values, in their original order. -/
+@[expose]
 def surviving {α : Type u} {β : Type v} (choices : List α)
     (rows : List β) (bad : β → α → Bool) : List α :=
   choices.filter (fun x => !(blocked rows bad x))
@@ -81,7 +84,7 @@ theorem countP_le_one_of_unique {α : Type u} (choices : List α) (test : α →
         have eq : x = a := unique x (List.mem_cons_of_mem _ hx)
           a List.mem_cons_self tx ha
         exact not_mem (eq ▸ hx)
-      simp [List.countP_cons, ha, tail_zero]
+      simp [ha, tail_zero]
 
 /-- The union of the excluded values has size at most the number of constraints.
 No independence or disjointness of the exclusions is required. -/
@@ -147,7 +150,8 @@ theorem digit_survivor_exists {β : Type u} (q : Nat) (rows : List β)
   exact ⟨x, List.mem_range.mp in_range, avoids⟩
 
 /-- Tag every surviving digit with its previously assigned parent. -/
-def extensions {α : Type u} {β : Type v} {γ : Type w} (prefixes : List γ)
+@[expose]
+noncomputable def extensions {α : Type u} {β : Type v} {γ : Type w} (prefixes : List γ)
     (choices : γ → List α) (rows : γ → List β)
     (bad : γ → β → α → Bool) : List (γ × α) :=
   prefixes.flatMap (fun parent =>
@@ -195,7 +199,7 @@ theorem extensions_nodup {α : Type u} {β : Type v} {γ : Type w}
   constructor
   · intro parent hp
     apply List.Pairwise.map (fun digit => (parent, digit))
-      (fun x y different eq => different (congrArg Prod.snd eq))
+      (fun x y (different : x ≠ y) eq => different (congrArg Prod.snd eq))
     exact surviving_nodup (choices parent) (rows parent) (bad parent) (digit_distinct parent hp)
   · apply List.Pairwise.imp ?_ prefix_distinct
     intro p q different x hx y hy eq

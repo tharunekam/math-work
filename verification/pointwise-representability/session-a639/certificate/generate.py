@@ -83,14 +83,40 @@ def remainingLevels (levels : List Level) (s : Step) : List Level :=
   if s.2.1 == 1 then levels.filter (fun row => row.1 != s.1)
   else levels.map (fun row => if row.1 == s.1 then (row.1, s.2.1 - 1) else row)
 
-/-- The list filter preserves the multiplicity of every uncharged constraint. -/
-def checkPeeling (r : List Row) (levels : List Level) : List Step → Bool
-  | [] => (r == coreRows) && (levels == coreLevels)
+/-- A finite schedule with an explicit terminal state. The row filter retains
+multiplicity; chunking changes only how the closed proof is elaborated. -/
+def checkSegment (endRows : List Row) (endLevels : List Level)
+    (r : List Row) (levels : List Level) : List Step → Bool
+  | [] => (r == endRows) && (levels == endLevels)
   | s :: tail =>
     decide (1 < s.1) && decide (0 < s.2.1) &&
     (levelAt s.1 levels == s.2.1) &&
     (r.countP (containsDigit s) == s.2.2) && decide (s.2.2 < s.1) &&
-    checkPeeling (remainingRows r s) (remainingLevels levels s) tail
+    checkSegment endRows endLevels (remainingRows r s) (remainingLevels levels s) tail
+
+/-- The original terminal state is unchanged. -/
+def checkPeeling (r : List Row) (levels : List Level) (ss : List Step) : Bool :=
+  checkSegment coreRows coreLevels r levels ss
+
+theorem checkSegment_append
+    (xs ys : List Step) (r midRows endRows : List Row)
+    (levels midLevels endLevels : List Level)
+    (hfirst : checkSegment midRows midLevels r levels xs = true)
+    (hsecond : checkSegment endRows endLevels midRows midLevels ys = true) :
+    checkSegment endRows endLevels r levels (xs ++ ys) = true := by
+  induction xs generalizing r levels with
+  | nil =>
+    have h := Bool.and_eq_true_iff.mp hfirst
+    have hr : r = midRows := eq_of_beq h.1
+    have hl : levels = midLevels := eq_of_beq h.2
+    subst r
+    subst levels
+    exact hsecond
+  | cons s tail ih =>
+    have h := Bool.and_eq_true_iff.mp hfirst
+    change (_ && checkSegment endRows endLevels
+      (remainingRows r s) (remainingLevels levels s) (tail ++ ys)) = true
+    exact Bool.and_eq_true_iff.mpr ⟨h.1, ih _ _ h.2⟩
 
 def levelProduct (levels : List Level) : Nat :=
   (levels.map (fun row => row.1 ^ row.2)).prod
@@ -119,12 +145,7 @@ def coreProduct : Nat := (axes.map (fun axis => axis.2.2)).prod
 
 def mixedBudget : Nat := ((coreRows.filter (fun row => !(isPure row))).map mixedWeight).sum
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
-theorem peeling_verified : checkPeeling rows initialLevels steps = true := by
-  decide +kernel
-
-theorem table_sizes : rows.length = 575 ∧ steps.length = 231 ∧ coreRows.length = 48 := by
+__CHUNKS__theorem table_sizes : rows.length = 575 ∧ steps.length = 231 ∧ coreRows.length = 48 := by
   decide +kernel
 
 set_option maxRecDepth 20000 in
@@ -185,7 +206,59 @@ theorem positive_bound : 0 < survivorLowerBound ∧ survivorLowerBound ≤ perio
 
 end SunPeelingCertificateA639
 '''
+
+CHUNK_SIZE = 8
+states = [(list(rows), list(initial))]
+for q, e, k in steps:
+    previous_rows, previous_levels = states[-1]
+    modulus = q ** e
+    charged = [row for row in previous_rows if row[1] % modulus == 0]
+    assert q > 1 and e > 0 and k < q
+    assert len(charged) == k
+    assert dict(previous_levels)[q] == e
+    next_rows = [row for row in previous_rows if row[1] % modulus != 0]
+    next_levels = ([row for row in previous_levels if row[0] != q] if e == 1 else
+                   [(r, e - 1) if r == q else (r, f) for r, f in previous_levels])
+    states.append((next_rows, next_levels))
+assert states[-1] == (list(core), list(core_levels))
+block_count = (len(steps) + CHUNK_SIZE - 1) // CHUNK_SIZE
+
+def flat_list(values):
+    return "[" + ", ".join("(" + ", ".join(map(str, v)) + ")" for v in values) + "]"
+
+def row_name(i):
+    return "rows" if i == 0 else "coreRows" if i == block_count else "rows" + str(i)
+
+def level_name(i):
+    return "initialLevels" if i == 0 else "coreLevels" if i == block_count else "levels" + str(i)
+
+chunks = "\n/- Each closed chunk checks at most eight unchanged peeling transitions. -/\n"
+for i in range(1, block_count):
+    rr, ll = states[i * CHUNK_SIZE]
+    chunks += f"private def rows{i} : List Row := {flat_list(rr)}\n\n"
+    chunks += f"private def levels{i} : List Level := {flat_list(ll)}\n\n"
+for i in range(block_count):
+    segment_steps = steps[i * CHUNK_SIZE:(i + 1) * CHUNK_SIZE]
+    chunks += f"private def steps{i} : List Step := {flat_list(segment_steps)}\n\n"
+for i in range(block_count):
+    chunks += (
+        "set_option maxRecDepth 20000 in\n"
+        "set_option maxHeartbeats 20000000 in\n"
+        f"private theorem chunk{i}_verified :\n"
+        f"    checkSegment {row_name(i+1)} {level_name(i+1)} "
+        f"{row_name(i)} {level_name(i)} steps{i} = true := by\n"
+        "  decide +kernel\n\n")
+chunks += "theorem peeling_verified : checkPeeling rows initialLevels steps = true := by\n"
+chunks += f"  have h{block_count-1} := chunk{block_count-1}_verified\n"
+for i in range(block_count - 2, -1, -1):
+    tail_steps = " ++ ".join("steps" + str(j) for j in range(i + 1, block_count))
+    chunks += (f"  have h{i} := checkSegment_append steps{i} ({tail_steps})\n"
+               f"    {row_name(i)} {row_name(i+1)} coreRows "
+               f"{level_name(i)} {level_name(i+1)} coreLevels chunk{i}_verified h{i+1}\n")
+chunks += "  exact h0\n\n"
+
 replacements = {
+    "__CHUNKS__": chunks,
     "__ROWS__": lean_list(rows), "__INITIAL__": lean_list(initial),
     "__STEPS__": lean_list(steps), "__CORE__": lean_list(core),
     "__CORELEVELS__": lean_list(core_levels), "__AXES__": lean_list(axes),
@@ -199,6 +272,7 @@ meta = {
     "original_generator_git_blob": "c9171b6f8cd0c13a7a6f6c4de1103168f0214fa7",
     "original_generator_sha256": hashlib.sha256((ROOT / "original-verify.py").read_bytes()).hexdigest(),
     "generated_source_sha256": hashlib.sha256(source.encode()).hexdigest(),
+    "proof_chunk_size": CHUNK_SIZE, "proof_chunk_count": block_count,
     "rows": len(rows), "peeled_digits": len(steps), "charged_constraints": sum(s[2] for s in steps),
     "core_constraints": len(core), "core_levels": core_levels, "axes": axes,
     "core_product": product_lower, "mixed_budget": sum(weights), "core_slack": 735,

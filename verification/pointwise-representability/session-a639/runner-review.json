@@ -1,0 +1,154 @@
+{
+  "session": "sess-20261210-0037-a639",
+  "scope": "Standalone finite-research helper verification only; no registered proof or upstream official check acceptance.",
+  "base_commit": "02e03dad65b056925b4a2ae47bc18d59a5c64a36",
+  "files": [
+    {
+      "path": "verification/pointwise-representability/session-a639/runner.py",
+      "git_blob": "5f7f78b1a376445d10c4678bf241b831f91e4910",
+      "sha256": "d7c8678133321e36e3bcaca0d930fe023b9522f6341e61622af82a4a0203a03d",
+      "bytes": 17672
+    },
+    {
+      "path": ".github/workflows/sun-peeling-a639.yml",
+      "git_blob": "c660622f83bfdb6f0d2dd02ef6fe0fee7345aa14",
+      "sha256": "0629a5cdc83a04aeea057e2a454f0b017d293c5bbc3186f14a6b9a443ec7b635",
+      "bytes": 6890
+    }
+  ],
+  "source_order": [
+    "lemmas.SunDigitPeelingA639",
+    "lemmas.SunDigitPeelingCompositionA639",
+    "lemmas.SunCoreCapacityA639",
+    "lemmas.SunPeelingCertificateA639"
+  ],
+  "public_theorem_counts": {
+    "lemmas.SunDigitPeelingA639": 9,
+    "lemmas.SunDigitPeelingCompositionA639": 9,
+    "lemmas.SunCoreCapacityA639": 14,
+    "lemmas.SunPeelingCertificateA639": 15
+  },
+  "expected_public_theorems": [
+    "SunDigitPeelingA639.mem_surviving",
+    "SunDigitPeelingA639.countP_le_one_of_unique",
+    "SunDigitPeelingA639.blocked_count_le",
+    "SunDigitPeelingA639.surviving_length_lower",
+    "SunDigitPeelingA639.surviving_nodup",
+    "SunDigitPeelingA639.digit_survivors_bound",
+    "SunDigitPeelingA639.digit_survivor_exists",
+    "SunDigitPeelingA639.extensions_count",
+    "SunDigitPeelingA639.extensions_nodup",
+    "SunDigitPeelingCompositionA639.blocked_count_le_sum",
+    "SunDigitPeelingCompositionA639.surviving_length_lower_sum",
+    "SunDigitPeelingCompositionA639.survivor_exists_of_sum_lt",
+    "SunDigitPeelingCompositionA639.advance_count",
+    "SunDigitPeelingCompositionA639.advance_nodup",
+    "SunDigitPeelingCompositionA639.mem_advance",
+    "SunDigitPeelingCompositionA639.complete_count",
+    "SunDigitPeelingCompositionA639.complete_nodup",
+    "SunDigitPeelingCompositionA639.mem_complete",
+    "SunCoreCapacityA639.coordinate_ratio",
+    "SunCoreCapacityA639.product_mono",
+    "SunCoreCapacityA639.product_positive",
+    "SunCoreCapacityA639.product_ratio",
+    "SunCoreCapacityA639.grid_length",
+    "SunCoreCapacityA639.grid_vector_length",
+    "SunCoreCapacityA639.grid_nodup",
+    "SunCoreCapacityA639.rectangle_count",
+    "SunCoreCapacityA639.rectangle_ratio",
+    "SunCoreCapacityA639.scaled_sum_bound",
+    "SunCoreCapacityA639.normalized_survivor_exists",
+    "SunCoreCapacityA639.normalized_survivor_count",
+    "SunCoreCapacityA639.cartesian_survivor_count",
+    "SunCoreCapacityA639.cartesian_survivor_exists",
+    "SunPeelingCertificateA639.checkSegment_append",
+    "SunPeelingCertificateA639.peeling_verified",
+    "SunPeelingCertificateA639.table_sizes",
+    "SunPeelingCertificateA639.digit_budgets",
+    "SunPeelingCertificateA639.every_digit_has_spare",
+    "SunPeelingCertificateA639.exact_charge_total",
+    "SunPeelingCertificateA639.exact_period",
+    "SunPeelingCertificateA639.core_period",
+    "SunPeelingCertificateA639.all_table_moduli_divide",
+    "SunPeelingCertificateA639.core_moduli_divide",
+    "SunPeelingCertificateA639.exact_axis_lower_bounds",
+    "SunPeelingCertificateA639.core_budget_identity",
+    "SunPeelingCertificateA639.core_budget_strict",
+    "SunPeelingCertificateA639.exact_restoration_factor",
+    "SunPeelingCertificateA639.positive_bound"
+  ],
+  "audit_header": [
+    "prelude"
+  ],
+  "allowed_local_imports": {
+    "lemmas.SunDigitPeelingA639": [],
+    "lemmas.SunDigitPeelingCompositionA639": [
+      "lemmas.SunDigitPeelingA639"
+    ],
+    "lemmas.SunCoreCapacityA639": [
+      "lemmas.SunDigitPeelingA639",
+      "lemmas.SunDigitPeelingCompositionA639"
+    ],
+    "lemmas.SunPeelingCertificateA639": [
+      "lemmas.SunDigitPeelingA639",
+      "lemmas.SunDigitPeelingCompositionA639",
+      "lemmas.SunCoreCapacityA639"
+    ]
+  },
+  "required_lean_version": "4.33.1",
+  "required_lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "pinned_release_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "additions": [
+    "Four source modules compile in exact dependency order.",
+    "Runner and proof inputs must equal their immutable git-show bytes from the workflow commit.",
+    "Pinned Lean bin directory is prepended to PATH so leanchecker invokes the same lean executable.",
+    "Exact Lean release commit checked in version output.",
+    "Explicit per-module earlier-local-import allowlists; every token on multi-module import lines is inspected.",
+    "Complete named public-theorem manifests checked against the sources and workflow environment.",
+    "Each named theorem requires one type report and one allowed-axiom report.",
+    "Every source module requires a separate --fresh --verbose kernel replay and exact module marker.",
+    "Audit uses legacy prelude mode so it can import the certificate without a module header.",
+    "Workflow concurrency group sun-peeling-a639 cancels superseded runs.",
+    "Final acceptance still requires four successful fresh replays and all 47 named audits."
+  ],
+  "retained": [
+    "Single original SHA256-pinned installation step byte unchanged",
+    "Fatal warnings",
+    "Research-only receipt flags",
+    "Source/compiled object hashes",
+    "Full stdout/stderr and artifact preservation",
+    "No branch/ref/commit mutations by reviewer"
+  ],
+  "review_findings": [
+    {
+      "issue": "Pinned leanchecker still needs lean on PATH",
+      "resolution": "Explicit prepend of verified lean_root/bin"
+    },
+    {
+      "issue": "Module-mode audit cannot import legacy certificate",
+      "resolution": "Removed module header and retained prelude"
+    },
+    {
+      "issue": "Partial name lists could previously omit targets",
+      "resolution": "Exact47-name manifest and source-name comparison"
+    }
+  ],
+  "static_validation": {
+    "immutable_readback": true,
+    "first_three_source_name_manifests_match": true,
+    "workflow_manifest_matches_runner": true,
+    "audit_name_count": 47,
+    "original_install_step_byte_unchanged": true,
+    "independent_reviewer": "/root/swarm_audit",
+    "independent_reviewer_result": "No further concrete Python/YAML issue after removing module audit header; exact Lean Environment and LeanChecker code confirm private-body replay.",
+    "python_syntax_executed_by_this_agent": false,
+    "yaml_parse_executed_by_this_agent": false,
+    "complete_four_source_pipeline_executed_by_this_agent": false,
+    "remaining": "Root to run Python syntax, YAML/source-manifest validation and full pipeline on the exact checkpoint. Certificate target adds checkSegment_append; later soundness additions require an explicit manifest update."
+  }
+}

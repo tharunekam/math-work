@@ -1,4 +1,4 @@
-name: Sun peeling core Lean and full fresh kernel checks a639
+name: Sun finite helpers Lean and full fresh kernel checks a639
 
 on:
   push:
@@ -6,10 +6,16 @@ on:
       - swarm/problem-OeisA308734.conjecture
     paths:
       - lemmas/SunDigitPeelingA639.lean
+      - lemmas/SunDigitPeelingCompositionA639.lean
+      - lemmas/SunCoreCapacityA639.lean
       - lemmas/SunPeelingCertificateA639.lean
       - verification/pointwise-representability/session-a639/runner.py
       - .github/workflows/sun-peeling-a639.yml
   workflow_dispatch:
+
+concurrency:
+  group: sun-peeling-a639
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -29,6 +35,30 @@ jobs:
         SunDigitPeelingA639.digit_survivor_exists
         SunDigitPeelingA639.extensions_count
         SunDigitPeelingA639.extensions_nodup
+        SunDigitPeelingCompositionA639.blocked_count_le_sum
+        SunDigitPeelingCompositionA639.surviving_length_lower_sum
+        SunDigitPeelingCompositionA639.survivor_exists_of_sum_lt
+        SunDigitPeelingCompositionA639.advance_count
+        SunDigitPeelingCompositionA639.advance_nodup
+        SunDigitPeelingCompositionA639.mem_advance
+        SunDigitPeelingCompositionA639.complete_count
+        SunDigitPeelingCompositionA639.complete_nodup
+        SunDigitPeelingCompositionA639.mem_complete
+        SunCoreCapacityA639.coordinate_ratio
+        SunCoreCapacityA639.product_mono
+        SunCoreCapacityA639.product_positive
+        SunCoreCapacityA639.product_ratio
+        SunCoreCapacityA639.grid_length
+        SunCoreCapacityA639.grid_vector_length
+        SunCoreCapacityA639.grid_nodup
+        SunCoreCapacityA639.rectangle_count
+        SunCoreCapacityA639.rectangle_ratio
+        SunCoreCapacityA639.scaled_sum_bound
+        SunCoreCapacityA639.normalized_survivor_exists
+        SunCoreCapacityA639.normalized_survivor_count
+        SunCoreCapacityA639.cartesian_survivor_count
+        SunCoreCapacityA639.cartesian_survivor_exists
+        SunPeelingCertificateA639.checkSegment_append
         SunPeelingCertificateA639.peeling_verified
         SunPeelingCertificateA639.table_sizes
         SunPeelingCertificateA639.digit_budgets
@@ -50,6 +80,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             lemmas/SunDigitPeelingA639.lean
+            lemmas/SunDigitPeelingCompositionA639.lean
+            lemmas/SunCoreCapacityA639.lean
             lemmas/SunPeelingCertificateA639.lean
             verification/pointwise-representability/session-a639
           sparse-checkout-cone-mode: false
@@ -60,7 +92,11 @@ jobs:
           mkdir -p sun-receipts
           python3 -m py_compile verification/pointwise-representability/session-a639/runner.py
           git rev-parse HEAD > sun-receipts/harness-commit.txt
-          sha256sum lemmas/SunDigitPeelingA639.lean lemmas/SunPeelingCertificateA639.lean \
+          sha256sum \
+            lemmas/SunDigitPeelingA639.lean \
+            lemmas/SunDigitPeelingCompositionA639.lean \
+            lemmas/SunCoreCapacityA639.lean \
+            lemmas/SunPeelingCertificateA639.lean \
             verification/pointwise-representability/session-a639/runner.py > sun-receipts/source-sha256.txt
       - name: Install SHA256-pinned Lean 4.33.1 and leanchecker
         shell: bash
@@ -96,5 +132,24 @@ jobs:
         if: always()
         shell: bash
         run: |
-          python3 -c 'import json; d=json.load(open("sun-receipts/receipt.json")); assert d["state"] == "accepted"; assert len(d["sources"]) == 2; assert all(x["fresh_kernel_replay"] == "passed" for x in d["sources"]); assert set(d["named_axioms"]) == set(d["audit_names"])'
+          python3 - <<'PY'
+          import json
+          with open("sun-receipts/receipt.json") as source:
+              receipt = json.load(source)
+          expected_sources = [
+              "lemmas.SunDigitPeelingA639",
+              "lemmas.SunDigitPeelingCompositionA639",
+              "lemmas.SunCoreCapacityA639",
+              "lemmas.SunPeelingCertificateA639",
+          ]
+          assert receipt["state"] == "accepted"
+          assert [entry["module"] for entry in receipt["sources"]] == expected_sources
+          assert receipt["source_order"] == expected_sources
+          assert all(entry["fresh_kernel_replay"] == "passed" for entry in receipt["sources"])
+          assert receipt["expected_public_theorem_count"] == 47
+          assert len(receipt["audit_names"]) == 47
+          assert set(receipt["named_axioms"]) == set(receipt["audit_names"])
+          assert receipt["registered_problem_solved"] is False
+          assert receipt["official_checker_run"] is False
+          PY
 
