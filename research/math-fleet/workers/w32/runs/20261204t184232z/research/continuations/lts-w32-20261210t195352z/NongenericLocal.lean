@@ -50,15 +50,19 @@ theorem nongenericLocal_extra_coeff_decode (a b e c d f : ℤ) (ha : a ≠ 0)
   rcases mul_eq_zero.mp h with h | h
   · have hc : c=a := by omega
     subst c
-    have hb : a*(b-d)=0 := by linear_combination (h1-h3)/2
-    have he : a*(e-f)=0 := by linear_combination (h1+h3)/2
+    have hb2 : 2*(a*(b-d))=0 := by linear_combination h1-h3
+    have hb : a*(b-d)=0 := by omega
+    have he2 : 2*(a*(e-f))=0 := by linear_combination h1+h3
+    have he : a*(e-f)=0 := by omega
     left
     exact ⟨rfl, sub_eq_zero.mp ((mul_eq_zero.mp hb).resolve_left ha),
       sub_eq_zero.mp ((mul_eq_zero.mp he).resolve_left ha)⟩
   · have hc : c= -a := by omega
     subst c
-    have hb : a*(b+d)=0 := by linear_combination (h1-h3)/2
-    have he : a*(e+f)=0 := by linear_combination (h1+h3)/2
+    have hb2 : 2*(a*(b+d))=0 := by linear_combination h1-h3
+    have hb : a*(b+d)=0 := by omega
+    have he2 : 2*(a*(e+f))=0 := by linear_combination h1+h3
+    have he : a*(e+f)=0 := by omega
     right
     have hb' := (mul_eq_zero.mp hb).resolve_left ha
     have he' := (mul_eq_zero.mp he).resolve_left ha
