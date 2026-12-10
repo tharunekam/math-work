@@ -6,7 +6,7 @@ import ClassifierPerfectStrip
 /-! # Exact equality and color of the projected sites
 Session sess-20261210-0059-a615. -/
 namespace Cage70.PerfectStrip
-open Erdos64Cage35 Finset Cage70.Geometry Cage70.Strip
+open Erdos64Cage35 Finset Cage70.Geometry Cage70.Geometry.RootDistance Cage70.Strip
 open private not_far from ClassifierPerfectStrip
 variable {R : Inc} {F : Fin 7 → Fin 5 → Node}
 
@@ -100,12 +100,12 @@ lemma projected_color (pr : Projection (Adj R) (Far R) F) (root : (F 0 0).1 = fa
   have low (i : Fin 7) : (F i 0).1 = color (i,0) := by
     induction i using Fin.induction with
     | zero => exact root
-    | succ i ih => exact next _ _ _ _ (Or.inr ⟨rfl,Or.inl rfl,Or.inl rfl⟩) ih
+    | succ i ih => exact next i.castSucc i.succ 0 0 (Or.inr ⟨rfl,Or.inl rfl,Or.inl rfl⟩) ih
   rcases a with ⟨i,p⟩
   change (F i p).1 = color (i,p)
   induction p using Fin.induction with
   | zero => exact low i
-  | succ p ih => exact next _ _ _ _ (Or.inl ⟨rfl,Or.inl rfl⟩) ih
+  | succ p ih => exact next i i p.castSucc p.succ (Or.inl ⟨rfl,Or.inl rfl⟩) ih
 
 end Cage70.PerfectStrip
 #print axioms Cage70.PerfectStrip.shape
