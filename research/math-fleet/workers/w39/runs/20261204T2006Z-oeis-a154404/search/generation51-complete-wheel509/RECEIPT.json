@@ -1,0 +1,106 @@
+{
+  "generation": 51,
+  "run_id": "w39-recovery-20261210t1907z",
+  "claim_commit": "683ae67cbf482faedf3067a25267fd391bacb263",
+  "parent": "7a72f7d791b4646409b90ab0a8d216d42def7f42",
+  "scope": "Exact finite counts on all selected feasible lifts, not entire enclosing interval or universal",
+  "interval": [
+    "6000000000000001025",
+    "6999999999999999999"
+  ],
+  "modulus": "13082761331670030",
+  "classes": 2048,
+  "classes_per_parity": 1024,
+  "shifts": 3140,
+  "targets": 156513,
+  "tests_per_implementation": 20552392,
+  "distinct_prime_witness_occurrences": 5322045,
+  "indexed_triples": 5335902,
+  "min_distinct": 7,
+  "min_indexed": 7,
+  "counterexamples": 0,
+  "minimizer": "6562958883935840035",
+  "minimizer_class": "8495456769155005",
+  "minimizer_wheel_survivors": 84,
+  "minimizer_witnesses": [
+    [
+      13,
+      31,
+      "6548414247896612893"
+    ],
+    [
+      28,
+      15,
+      "6562958883925827379"
+    ],
+    [
+      52,
+      3,
+      "6562958850984559931"
+    ],
+    [
+      60,
+      10,
+      "6562957335927067319"
+    ],
+    [
+      67,
+      31,
+      "6548369302326400273"
+    ],
+    [
+      73,
+      3,
+      "6562152368402790637"
+    ],
+    [
+      80,
+      7,
+      "6539542155587371921"
+    ]
+  ],
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "commands": [
+    "g++ -O3 -std=c++20 -pthread -Wall -Wextra primary.cpp -o primary",
+    "g++ -O3 -std=c++20 -pthread -Wall -Wextra audit.cpp -o audit",
+    "/usr/bin/time -p -o primary.time ./primary > primary.log",
+    "/usr/bin/time -p -o audit.time ./audit > audit.log",
+    "cmp primary.tsv audit.tsv"
+  ],
+  "exit_status": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "wall_seconds": [
+    8.3,
+    11.99
+  ],
+  "raw_stream_bytes": 75045580,
+  "raw_classes_bytes": 35108,
+  "raw_stream_uploaded": false,
+  "sha256": {
+    "primary.cpp": "e618eaca3f047edf22cf14d59682504d7997f39b8c170e8995eea98d0ae25aad",
+    "audit.cpp": "238af78beaa1bdc8b82863ef239820af10ef22b7df3a41523c65835ac81dbe4e",
+    "classes.tsv": "2329b637690a53c22011fa4b96f701ce964d7299e121aaf47bdc278e689d93e1",
+    "primary.tsv": "e620f6c862ffc0c92272d588e75b649b56f5f81b1f6605b2582934c7c4257f65",
+    "audit.tsv": "e620f6c862ffc0c92272d588e75b649b56f5f81b1f6605b2582934c7c4257f65",
+    "primary.log": "a9c565043a2231d0966c13c234d1395f82a7595561c9d071ebef95ec0056633a",
+    "audit.log": "21d6ff0b17a52a0fd607052152000ecf09dde4d997d11150cff699239709fe76",
+    "primary.time": "26671e5258e94c3103046d7c9beaf2e44842cd0137521818ba4e4445582e4ce5",
+    "audit.time": "6ca9472c572f9c2f13ca760fa01e75ddca60082295e817949997dfbeb0820c06"
+  },
+  "git_blobs": {
+    "primary.cpp": "5fe428bd5108593897a17404fd8324c6ffd9252a",
+    "audit.cpp": "1715e669e2131b3c28a18b32bb1f9b28c4bd2c76",
+    "primary.log": "a8d93c1bb663460873cde3bc34fadcd3fed479ce",
+    "audit.log": "ebe2b68b4c087463eefedb0910ad8e85f187c69d",
+    "primary.time": "7a65e19418ec99ad82480ef759d687e759604384",
+    "audit.time": "064248472264891234cb8046ca49697bc50b488a",
+    "README.md": "93060c8d72f982f11ed02c77e9c7c3b7b11ba773"
+  },
+  "root_proved": false,
+  "lean_verified": false
+}
