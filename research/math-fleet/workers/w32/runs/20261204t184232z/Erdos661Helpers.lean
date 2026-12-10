@@ -9185,7 +9185,7 @@ theorem not_summable_prime_one_mod_four_reciprocals :
   have hw : Summable w := hsum
   have he : Summable e := summable_residueClass_non_primes_div a
   have hmem (n : ℕ) : (n : ZMod 4) = a ↔ n % 4 = 1 := by
-    simpa only [a, Nat.cast_ofNat, Nat.reduceMod] using ZMod.natCast_eq_natCast_iff' n 1 4
+    simpa only [a, Nat.cast_one, Nat.reduceMod] using ZMod.natCast_eq_natCast_iff' n 1 4
   have htpos : ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t := self_mem_nhdsWithin
   have htlt : ∀ᶠ t : ℝ in 𝓝[>] 0, t < 1 :=
     (eventually_lt_nhds (show (0 : ℝ) < 1 by norm_num)).filter_mono nhdsWithin_le_nhds
@@ -9315,7 +9315,7 @@ theorem exists_split_prime_tail_weighted_mass_gt (M : ℕ) (C : ℝ) :
   refine ⟨S,hS,?_⟩
   calc
     C < (∑ p ∈ S, 1 / (p : ℝ)) * Real.log 2 := (div_lt_iff₀ hlog).mp hs
-    _ = ∑ p ∈ S, (1 / (p : ℝ)) * Real.log 2 := (Finset.sum_mul ..).symm
+    _ = ∑ p ∈ S, (1 / (p : ℝ)) * Real.log 2 := Finset.sum_mul ..
     _ ≤ ∑ p ∈ S, Real.log (p : ℝ) / (p : ℝ) := by
       apply Finset.sum_le_sum
       intro p hp

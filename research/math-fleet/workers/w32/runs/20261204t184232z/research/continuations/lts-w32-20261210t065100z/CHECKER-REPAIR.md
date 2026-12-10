@@ -1,0 +1,3 @@
+# Research checker repair
+
+Run 48484667171 / job 148940466221 failed at research compilation; artifact 16372756151 (ZIP digest dce9b7399b61db7a2f242791be8e5399269808289dab9b9cde14de59dc2bbee3). Four divergence-dependent declarations reported sorryAx from compiler recovery, not accepted. Exact printed receipt archived here. Two repairs: use Nat.cast_one instead of Nat.cast_ofNat for cast of one; orient Finset.sum_mul as required by compiler. No statement changes. New source SHA-256 a18056b89d879a71ea39129e8bca60c719b0a2aaa8d94afac5292b2079ada688. Research-only; awaiting verification. Last accepted research count 536.
