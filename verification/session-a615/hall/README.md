@@ -54,3 +54,10 @@ The diagnostic benchmark reads the experimental W878 C++ source at git blob
 4e530b65bfdc4de5aced0f8caf78fe4ca8c9e857. This differs from the older C++
 inside the checked-program capsule, which predates Hall pruning. The script
 checks the exact blob before applying its three literal edits.
+
+The strict witness initially exposed opaque proof transport through Finset.sort.
+Selection now filters List.finRange35 before zipIdx, retaining ascending
+known-label order without quotient sorting. The full optimized generic proof
+and strict witness passed browser Lean4.36 diagnostics with the three approved
+standard axioms. This is a diagnostic only; the pinned4.33 module run remains
+the authoritative gate.

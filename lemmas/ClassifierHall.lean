@@ -119,7 +119,7 @@ def hallLayer (ap : ℕ) (x : Lab) : Finset Lab :=
 
 /-- The six-bit subset index uses ascending labels in the marked layer. -/
 def hallSelection (ap : ℕ) (x : Lab) (choice : ℕ) : Finset Lab :=
-  ((((hallLayer ap x).sort (· ≤ ·)).zipIdx.filter
+  ((((List.finRange 35).filter (fun y => decide (linked (known ap) x y))).zipIdx.filter
     (fun yi => choice.testBit yi.2)).map Prod.fst).toFinset
 
 /-- Materialize candidate rows once before running the finite Hall test. -/
