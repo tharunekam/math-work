@@ -22,6 +22,10 @@ abbrev open0 (w : EdgeBits) : Prop :=
   sameFour (route w 0 1 4 0) (route w 0 2 3 0) (route w 0 3 2 0) (route w 0 4 1 0) ∨
   sameFour (route w 0 1 3 0) (route w 0 2 4 0) (route w 0 3 1 0) (route w 0 4 2 0)
 
+local instance decOpen0 (w : EdgeBits) : Decidable (open0 w) := by
+  unfold open0 sameFour
+  infer_instance
+
 theorem blocked0 (w : EdgeBits) (hn : ¬ open0 w) : ForcedTwin w 0 0 := by
   intro s ne hc
   fin_cases s
@@ -40,6 +44,10 @@ theorem blocked0 (w : EdgeBits) (hn : ¬ open0 w) : ForcedTwin w 0 0 := by
 abbrev open3 (w : EdgeBits) : Prop :=
   sameFour (route w 1 0 3 0) (route w 1 2 4 0) (route w 1 3 0 0) (route w 1 4 2 0) ∨
   sameFour (route w 1 0 4 0) (route w 1 2 3 0) (route w 1 3 2 0) (route w 1 4 0 0)
+
+local instance decOpen3 (w : EdgeBits) : Decidable (open3 w) := by
+  unfold open3 sameFour
+  infer_instance
 
 theorem blocked3 (w : EdgeBits) (hn : ¬ open3 w) : ForcedTwin w 1 0 := by
   intro s ne hc
@@ -60,6 +68,10 @@ abbrev open7 (w : EdgeBits) : Prop :=
   sameFour (route w 2 0 4 1) (route w 2 1 3 1) (route w 2 3 1 1) (route w 2 4 0 1) ∨
   sameFour (route w 2 0 1 1) (route w 2 1 0 1) (route w 2 3 4 1) (route w 2 4 3 1)
 
+local instance decOpen7 (w : EdgeBits) : Decidable (open7 w) := by
+  unfold open7 sameFour
+  infer_instance
+
 theorem blocked7 (w : EdgeBits) (hn : ¬ open7 w) : ForcedTwin w 2 1 := by
   intro s ne hc
   fin_cases s
@@ -78,6 +90,10 @@ theorem blocked7 (w : EdgeBits) (hn : ¬ open7 w) : ForcedTwin w 2 1 := by
 abbrev open11 (w : EdgeBits) : Prop :=
   sameFour (route w 3 0 4 2) (route w 3 1 2 2) (route w 3 2 1 2) (route w 3 4 0 2) ∨
   sameFour (route w 3 0 1 2) (route w 3 1 0 2) (route w 3 2 4 2) (route w 3 4 2 2)
+
+local instance decOpen11 (w : EdgeBits) : Decidable (open11 w) := by
+  unfold open11 sameFour
+  infer_instance
 
 theorem blocked11 (w : EdgeBits) (hn : ¬ open11 w) : ForcedTwin w 3 2 := by
   intro s ne hc
@@ -98,6 +114,10 @@ abbrev open8 (w : EdgeBits) : Prop :=
   sameFour (route w 2 0 3 2) (route w 2 1 4 2) (route w 2 3 0 2) (route w 2 4 1 2) ∨
   sameFour (route w 2 0 1 2) (route w 2 1 0 2) (route w 2 3 4 2) (route w 2 4 3 2)
 
+local instance decOpen8 (w : EdgeBits) : Decidable (open8 w) := by
+  unfold open8 sameFour
+  infer_instance
+
 theorem blocked8 (w : EdgeBits) (hn : ¬ open8 w) : ForcedTwin w 2 2 := by
   intro s ne hc
   fin_cases s
@@ -116,6 +136,10 @@ theorem blocked8 (w : EdgeBits) (hn : ¬ open8 w) : ForcedTwin w 2 2 := by
 abbrev open10 (w : EdgeBits) : Prop :=
   sameFour (route w 3 0 2 1) (route w 3 1 4 1) (route w 3 2 0 1) (route w 3 4 1 1) ∨
   sameFour (route w 3 0 1 1) (route w 3 1 0 1) (route w 3 2 4 1) (route w 3 4 2 1)
+
+local instance decOpen10 (w : EdgeBits) : Decidable (open10 w) := by
+  unfold open10 sameFour
+  infer_instance
 
 theorem blocked10 (w : EdgeBits) (hn : ¬ open10 w) : ForcedTwin w 3 1 := by
   intro s ne hc
@@ -136,6 +160,10 @@ abbrev open1 (w : EdgeBits) : Prop :=
   sameFour (route w 0 1 4 1) (route w 0 2 3 1) (route w 0 3 2 1) (route w 0 4 1 1) ∨
   sameFour (route w 0 1 2 1) (route w 0 2 1 1) (route w 0 3 4 1) (route w 0 4 3 1)
 
+local instance decOpen1 (w : EdgeBits) : Decidable (open1 w) := by
+  unfold open1 sameFour
+  infer_instance
+
 theorem blocked1 (w : EdgeBits) (hn : ¬ open1 w) : ForcedTwin w 0 1 := by
   intro s ne hc
   fin_cases s
@@ -154,6 +182,10 @@ theorem blocked1 (w : EdgeBits) (hn : ¬ open1 w) : ForcedTwin w 0 1 := by
 abbrev open9 (w : EdgeBits) : Prop :=
   sameFour (route w 3 0 2 0) (route w 3 1 4 0) (route w 3 2 0 0) (route w 3 4 1 0) ∨
   sameFour (route w 3 0 4 0) (route w 3 1 2 0) (route w 3 2 1 0) (route w 3 4 0 0)
+
+local instance decOpen9 (w : EdgeBits) : Decidable (open9 w) := by
+  unfold open9 sameFour
+  infer_instance
 
 theorem blocked9 (w : EdgeBits) (hn : ¬ open9 w) : ForcedTwin w 3 0 := by
   intro s ne hc
@@ -174,6 +206,10 @@ abbrev open13 (w : EdgeBits) : Prop :=
   sameFour (route w 4 0 3 1) (route w 4 1 2 1) (route w 4 2 1 1) (route w 4 3 0 1) ∨
   sameFour (route w 4 0 1 1) (route w 4 1 0 1) (route w 4 2 3 1) (route w 4 3 2 1)
 
+local instance decOpen13 (w : EdgeBits) : Decidable (open13 w) := by
+  unfold open13 sameFour
+  infer_instance
+
 theorem blocked13 (w : EdgeBits) (hn : ¬ open13 w) : ForcedTwin w 4 1 := by
   intro s ne hc
   fin_cases s
@@ -193,6 +229,10 @@ abbrev open14 (w : EdgeBits) : Prop :=
   sameFour (route w 4 0 2 2) (route w 4 1 3 2) (route w 4 2 0 2) (route w 4 3 1 2) ∨
   sameFour (route w 4 0 1 2) (route w 4 1 0 2) (route w 4 2 3 2) (route w 4 3 2 2)
 
+local instance decOpen14 (w : EdgeBits) : Decidable (open14 w) := by
+  unfold open14 sameFour
+  infer_instance
+
 theorem blocked14 (w : EdgeBits) (hn : ¬ open14 w) : ForcedTwin w 4 2 := by
   intro s ne hc
   fin_cases s
@@ -211,6 +251,10 @@ theorem blocked14 (w : EdgeBits) (hn : ¬ open14 w) : ForcedTwin w 4 2 := by
 abbrev open6 (w : EdgeBits) : Prop :=
   sameFour (route w 2 0 4 0) (route w 2 1 3 0) (route w 2 3 1 0) (route w 2 4 0 0) ∨
   sameFour (route w 2 0 3 0) (route w 2 1 4 0) (route w 2 3 0 0) (route w 2 4 1 0)
+
+local instance decOpen6 (w : EdgeBits) : Decidable (open6 w) := by
+  unfold open6 sameFour
+  infer_instance
 
 theorem blocked6 (w : EdgeBits) (hn : ¬ open6 w) : ForcedTwin w 2 0 := by
   intro s ne hc
@@ -235,6 +279,10 @@ abbrev tests (w : EdgeBits) : Prop :=
   (open8 w ∨ open13 w) ∧
   (open7 w ∨ open14 w) ∧
   (open6 w ∨ open9 w)
+
+local instance decTests (w : EdgeBits) : Decidable (tests w) := by
+  unfold tests
+  infer_instance
 
 def signature (a b c d e f : Sheet) : EdgeBits :=
   ![![0,0,0], ![0,0,0], ![0,a,b], ![0,c,d], ![0,e,f]]
