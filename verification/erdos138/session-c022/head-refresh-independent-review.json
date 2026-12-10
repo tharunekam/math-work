@@ -1,0 +1,126 @@
+{
+  "schema": "independent-existing-pr-refresh-review/v1",
+  "session_id": "sess-20261210-0111-c022",
+  "reviewer": "audit_prs",
+  "observed_at_utc": "2026-12-10T01:51:26Z",
+  "result": "HEAD_REFRESH_CONFIRMED_WITH_STALE_PR_DIFF_METADATA",
+  "scope": "Independent verification of one existing-branch, source-identical refresh; no new theorem or current Lean acceptance claim.",
+  "coordination": {
+    "repository": "tharunekam/math-work",
+    "branch": "swarm/problem-Erdos138.erdos_138.variants.upper.R2.H2.R1",
+    "claim_commit": "1c06decd29aa2fd1aae3f238704d904b03d74231",
+    "claim_state_path": "SWARM_STATE.md",
+    "claim_state_blob": "119ec200df69a285a0f960b1205098da043b14bf",
+    "claim_session_present": true,
+    "claim_pr_present": true,
+    "claimed_at_utc": "2026-12-10T01:47:56Z"
+  },
+  "submission": {
+    "repository": "tharunekam/open-math-agents",
+    "branch": "batch-erdos138-regularity-increment-w9061593",
+    "prior_head": "7def0ab427ac865bd3b0d20ca2334b6d915de985",
+    "refreshed_head": "e1d07d7c8ffe9bb4af9bde4b8741b6494f08f34e",
+    "parent_shas": [
+      "7def0ab427ac865bd3b0d20ca2334b6d915de985"
+    ],
+    "tree": "a831b6e738c9a6c919e89599280ce75cb7fde356",
+    "sole_parent_matches": true,
+    "tree_unchanged": true,
+    "parent_to_child_diff": {
+      "ahead_by": 1,
+      "behind_by": 0,
+      "files": []
+    }
+  },
+  "pr": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/222000",
+    "number": 222000,
+    "state": "open",
+    "merged": false,
+    "title": "[batch] Erdős 138: prove the regularity increments for k = 3, 4, 5 and the tower schedule",
+    "title_preserved": true,
+    "body_preserved": true,
+    "body_sha256": "f28206aa02a9f9085ed43cbca5d7fc90cf437022d68e6ef7f9157e9b3f5fdbdd",
+    "updated_at": "2026-12-10T01:49:15Z",
+    "metadata_head": "e1d07d7c8ffe9bb4af9bde4b8741b6494f08f34e",
+    "actual_pull_head": "e1d07d7c8ffe9bb4af9bde4b8741b6494f08f34e",
+    "actual_fork_head": "e1d07d7c8ffe9bb4af9bde4b8741b6494f08f34e",
+    "all_head_refs_converged": true,
+    "raw_base_sha": "50a509af8e49912273a61ac9d15b9d0f143bc2e4",
+    "raw_changed_files": 2525,
+    "raw_mergeable": null,
+    "raw_mergeable_state": "unknown"
+  },
+  "actual_batch_input": {
+    "repository": "lefttosolve2/open-math-agents",
+    "upstream_main": "50e65bde601b00d271f09bd522eeb4759e00688f",
+    "head": "e1d07d7c8ffe9bb4af9bde4b8741b6494f08f34e",
+    "merge_base": "b74143422fa42e4d8a016f838eea4a3f962b564c",
+    "ahead_by": 7,
+    "behind_by": 17149,
+    "exactly_four_expected_files": true,
+    "files": [
+      {
+        "path": "proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H1.lean",
+        "git_blob": "50910431442fa47c2521a290a18c60cf9b357f02",
+        "status": "added"
+      },
+      {
+        "path": "proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H3.lean",
+        "git_blob": "688b5a04ca3f326c258c66fd3fe7814b554d219e",
+        "status": "added"
+      },
+      {
+        "path": "proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H4.lean",
+        "git_blob": "3e532310b69a428921f6edeb9e2ce1abd1f505e2",
+        "status": "added"
+      },
+      {
+        "path": "reductions/Erdos138.erdos_138.variants.upper.R2.H2.R1.lean",
+        "git_blob": "8b86cfaada4250575c18bb502921ed79ab307858",
+        "status": "added"
+      }
+    ],
+    "comparison_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/compare/50e65bde601b00d271f09bd522eeb4759e00688f...e1d07d7c8ffe9bb4af9bde4b8741b6494f08f34e"
+  },
+  "metadata_anomaly": {
+    "observed": true,
+    "description": "PR base metadata remains 50a509af8e49912273a61ac9d15b9d0f143bc2e4 and the raw files endpoint reports inherited upstream changes (2525 total). The actual upstream main-to-head comparison reports exactly the four expected submissions. The trusted batch gate fetches current main and pull/head and computes their merge-base diff.",
+    "classification": "stale PR base/diff metadata relative to actual current main",
+    "raw_files_exactly_four": false,
+    "ancestry_repair_justified": false,
+    "recommendation": "Retain current head; record discrepancy without further head churn."
+  },
+  "ci": {
+    "workflow_run_id": 48451712703,
+    "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/48451712703",
+    "name": "check-proof #222000",
+    "status": "completed",
+    "conclusion": "skipped",
+    "interpretation": "Expected regular-pipeline exclusion for title starting [batch]; neither Lean success nor Lean failure.",
+    "workflow_rule_source": "https://github.com/lefttosolve2/open-math-agents/blob/50e65bde601b00d271f09bd522eeb4759e00688f/.github/workflows/check-proof.yml",
+    "workflow_rule_line": 21,
+    "current_stock_acceptance": "Not asserted; separate current trusted-checker verification is pending."
+  },
+  "audit_mutations": {
+    "submission_refs": false,
+    "pr_updates": false,
+    "comments": false,
+    "proof_source_edits": false,
+    "archive_only": "This JSON is authorized for creation as an immutable blob in tharunekam/math-work; no refs updated by reviewer."
+  },
+  "acceptance_scope": {
+    "historical_runs": [
+      "https://github.com/tharunekam/math-work/actions/runs/48006959269/job/147275398260",
+      "https://github.com/tharunekam/math-work/actions/runs/48006085438/job/147272520997"
+    ],
+    "historical_exact_source_confirmed_by": "lean_environment independent reviewer",
+    "current_pins": {
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "lean_toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "current_guard_changed_since_historical_receipt": true,
+    "statement": "Same tree and four Git blobs preserve the historical source identity. This receipt does not turn historical checks into current-checker acceptance."
+  }
+}
