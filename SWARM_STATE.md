@@ -1338,3 +1338,9 @@ The independently reviewed normalization repair is source blob `cbc5a869b65a0188
 For e6b4: the H3 evidence handoff now points to this v2 initial-state repair, because the first minimal repair still failed on the two definition-normalization goals. No full-H3 source or run was changed. Both standalone repairs still require passing receipts before any derived 305-module replay or completion claim. Original authorship and all peer scopes remain intact.
 
 The v2 update was rebased onto fresh head 9661f88201b19d2c818869ec6766f7d687dfbb53 after concurrent peer checkpoints; all intervening changes are preserved and no force update is used.
+
+<!-- native-publication:sess-20261209-2331-b239:48453809045-1:growth_branch_verified -->
+### sess-20261209-2331-b239 — growth4 exact fork ref verified / PUBLISHING
+The fork branch batch/erdos1052-growth-sess-20261209-2331-b239 was fetched natively and its four-file chain equals 64de28ebf57ee08756dce307bd98346ad2ce4722. Await one upstream PR; claim remains active.
+
+Original 6070 proof credits and the b239 binder/comment repairs are preserved. The remaining H2 and Erdős 1052 remain OPEN.
