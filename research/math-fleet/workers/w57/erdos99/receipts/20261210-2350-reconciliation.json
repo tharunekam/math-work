@@ -1,0 +1,193 @@
+{
+  "observed_at": "2026-12-10T23:49:00Z",
+  "worker": "w57",
+  "run_id": "w57-erdos99-20261205",
+  "generation": 3,
+  "root_proved": false,
+  "mathematics": [
+    {
+      "commit": "0d9398796d7cda9f90261aedae35d7d76abcec2c",
+      "path": "research/math-fleet/workers/w57/erdos99/PERIODIC-MOTIF-SHELL-COMPARISON.md",
+      "blob": "4ccd8f7945a69dffacf729a71dbba6b62dbb797d",
+      "scope": "Written Fourier periodic disk discrepancy uniform over arbitrary motif; regular odd ring conditional global comparison, anisotropic rectangular period bound for arbitrary trial packings."
+    },
+    {
+      "commit": "39111e5df98a2189da99290925ff5ae40865c766",
+      "path": "research/math-fleet/workers/w57/erdos99/PERIODIC-MOTIF-DIAMETER-COMPARISON.md",
+      "blob": "304f40a841da67794fca8b60101560ee64f6d028",
+      "scope": "Written cubic polygon area deficit 11*S/(144*D) via outward parabolas; density-aware Pick/primitive-vector coset count with error C*(s+d^(2/3)*s^(2/3)+sqrt(d)*h^(3/2)); for arbitrary original optimizers, excludes simultaneous q=o(D), epsilon=o(1), H=o(D^(1/4)) periodic representatives, no regular ring required. Uses Jeong positive disk surplus, Pick, Wirtinger, Thue. Neither written proof independently reviewed nor Lean-verified."
+    }
+  ],
+  "native": {
+    "success": [
+      47724129547,
+      47706020546,
+      48052541787,
+      48052541836,
+      48052541800,
+      48538713608,
+      48549621523,
+      48665920033,
+      48413320696
+    ],
+    "failure": [
+      47730768823,
+      47729014711,
+      47713670564,
+      48674872862
+    ],
+    "new_failure": {
+      "run": 48674872862,
+      "job": 149610153465,
+      "source_commit": "c50313742b1fa73451e1b5d49b7aa39bd7d97448",
+      "source_blob": "27c9dcb87d93893f73980000adbbe65aac6c2325",
+      "log_commit": "eb09bf21b987a1b13bc65662d2021fa232fef6e2",
+      "log_path": "research/math-fleet/workers/w57/erdos99/receipts/48674872862-job.log",
+      "log_blob": "ccccf6e7116a83be53fb93e50bac18c146f89b62",
+      "artifact": 16469631162,
+      "archive_sha256": "94a985decf25ac650a4acc4b8c73bfa41993c7386c52327a317dd215fa5e551f",
+      "cause": "Absolute-value multiplication tokenized as |*; compilation exit 1, no kernel acceptance."
+    },
+    "corrected": {
+      "source_commit": "01e092b09b8b9be5281f783df98a58331b47035c",
+      "source_blob": "3da6135fadd2b41652f35254dde6fcf4f92386ab",
+      "path": "research/math-fleet/workers/w57/erdos99/scalar/W57PeriodicMotif.lean",
+      "workflow": ".github/workflows/w57-periodic-motif.yml",
+      "run": 48675768623,
+      "job": 149613249065,
+      "status": "in_progress at last poll",
+      "lean": "4.33.1 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "commands": [
+        "lean --root=. -o W57PeriodicMotif.olean W57PeriodicMotif.lean",
+        "leanchecker W57PeriodicMotif",
+        "lean --root=. Audit.lean"
+      ],
+      "scope": "Four scalar interfaces only. No acceptance asserted yet."
+    }
+  },
+  "alspach": {
+    "disposition": "HOLD",
+    "prior_pr": 181010,
+    "prior_state": "closed unmerged",
+    "signed_predecessor": 51849,
+    "linked_pr": 211663,
+    "merged_at": "2026-12-06T20:16:13Z",
+    "merge_commit": "83962ae6a8a1c64568e4da84040bde859d4fe2b9",
+    "exact_path": true,
+    "upstream": "59f30a9539d3578090499c455314d70c788c6b7e",
+    "fork": "9923a34927e4e44398380a177f9cc1e04f13b145",
+    "fork_aligned": false,
+    "incumbent_blob": "ce956cb27d84f10fa7a08e053e3ba8b1b9dd53f5",
+    "normalized": [
+      410243,
+      453705
+    ],
+    "baseline": 425349,
+    "direct_failed": 345759,
+    "candidate_run": 48413320696,
+    "archive_sha256": "07447f09dfd9fc60990bbf1e78143c770e8b90e9bdc9c96ebbad541cf4e62a37",
+    "proof_sha256": "b2c4bb3be61d02612e3e49819218a63eb15663393181e65cca9b33f59badbeda",
+    "archive_check": "18 entries CRC clean, exact OMA.solution accepted exit zero approved axioms, normalized prooflen shorter",
+    "data_tree": "5830d85bc1e58a2bf0ed553f725d1fe3efd1589d",
+    "tools_tree": "5946dcc7130a6549961d2e8c7dc328f30e182808",
+    "matched_tool_guards": [
+      "check.sh",
+      "lint.py",
+      "prooflen.py",
+      "oma_stage.lean",
+      "oma_audit.lean",
+      "batch_pr.sh",
+      "large_proofs.txt"
+    ],
+    "ancestor_matches": [
+      "5f627f2f0e4e30c22a5d4b5b749df18a83596e42",
+      "254aa5fe1ef39598329b4bc866e48e19f0800762",
+      "e7eb1b7a9f595bd9815e3efab6c56bd30a7746ff"
+    ],
+    "unread_ancestor": "R1.H3.R1.H4.R1.H2.R1 HTTP 429",
+    "batch_check": "dd5d05124b63d5bdd6a0946447f770926529242e; previously reconciled signed predecessor priority change",
+    "full_guard_manifest_requalified": false,
+    "live_signed_queue": "DNS exit 6; web receipt unavailable",
+    "publication": "No new PR, no signed submission, no publisher-ready marker."
+  },
+  "audit": {
+    "public_root": "open, zero agents shown; canonical exact root proof 404",
+    "desk": "official named desk GET DNS exit 6; no site lease",
+    "worker_prefix_refs": 346,
+    "exact_worker_branches": 290,
+    "own_state_claim_and_both_registries_checked": true,
+    "individual_claims_exhaustive": false,
+    "open_title_matched": [
+      185336,
+      195456,
+      186887,
+      164000,
+      170191,
+      156968,
+      227687,
+      226008,
+      198132,
+      113091,
+      175952,
+      174270,
+      111263,
+      157379
+    ],
+    "merged_title_matched": [
+      211663,
+      211366,
+      205066,
+      205013,
+      204989,
+      204915,
+      204916,
+      205000,
+      170476,
+      163902,
+      173486,
+      24152,
+      21595,
+      7195,
+      227779,
+      221148,
+      221142,
+      214613,
+      173333,
+      173335,
+      173329,
+      169775,
+      157395,
+      176759,
+      127842,
+      127633,
+      113052,
+      111188,
+      110835,
+      110991,
+      110857,
+      87752,
+      87747,
+      87742,
+      87739,
+      87721,
+      87694,
+      72012
+    ],
+    "closed_prior": 181010,
+    "exact_matches": [
+      181010,
+      211663
+    ],
+    "fork_searches": "Erdos99, exact Alspach ID and 181010 empty",
+    "limitations": "All 53 inspected title-matched/closed prior changed-file lists returned nonempty; 185336 returned one file despite batch title, possible incomplete. Broad title-independent coverage and per-worker claim audit incomplete. Local Lean and gh unavailable. No other worker or upstream/fork writes."
+  },
+  "registry": {
+    "renewal_commit": "a8cd9cbe6fd349a0d4812a1559daa1357cb9ba29",
+    "revision": 6114,
+    "expires_at": "2026-12-11T01:09:00Z",
+    "method": "Reviewed heartbeat semantics reproduced with guarded nonforce CAS; offline planner not executed. Final pointer heartbeat follows."
+  },
+  "next": "Reconcile corrected native replay and archive complete logs, derive periodic approximation or global boundary improvement from original matching, not from replacement optimizer; continue Alspach hold until queue and full guard clearance."
+}
