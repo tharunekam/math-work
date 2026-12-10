@@ -93,7 +93,8 @@ del os.environ["GH_TOKEN"]
 targets = [(m,root/"lemmas"/(m+".lean")) for m in [
     "ClassifierStripGeometry","ClassifierStripNode","ClassifierStripGirth",
     "ClassifierFirstUse","ClassifierSevenOverlap","ClassifierStripRoutes",
-    "ClassifierStripTags","ClassifierPerfectStrip"]]
+    "ClassifierStripTags","ClassifierPerfectStrip",
+    "ClassifierStripRename","ClassifierStripShape","ClassifierStripStarts"]]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
     "status": "IN_PROGRESS",
@@ -112,7 +113,8 @@ try:
     failures = []
     requires = {"ClassifierStripGirth":["ClassifierStripGeometry","ClassifierStripNode"],
                 "ClassifierStripRoutes":["ClassifierStripGeometry"],
-                "ClassifierPerfectStrip":["ClassifierStripGeometry","ClassifierStripNode"]}
+                "ClassifierPerfectStrip":["ClassifierStripGeometry","ClassifierStripNode"],
+                "ClassifierStripStarts":["ClassifierStripRename","ClassifierStripShape"]}
     for module, source in targets:
         if any(not (results/(dep+".olean")).is_file() for dep in requires.get(module, [])):
             print("Blocked by an earlier failed dependency:",module,flush=True)
