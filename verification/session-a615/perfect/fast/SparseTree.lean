@@ -29,6 +29,7 @@ theorem Table.below_bound {g : Table} {s : Bool} {f u v : V}
   rw [Table.below, beq_iff_eq] at test
   rw [mem_bits, Table.row, rowMask_testBit _ _ _ _ v.isLt] at hit
   have less := shiftBound test hit
+  change u.val < f.val
   omega
 
 inductive Goal where
@@ -56,7 +57,8 @@ theorem choose_new {g a : Table} {q : Data} {s : Bool} {x : V} {f : Option V}
     (h : (Goal.query g a q).has) (ok : ready g a s x f = true) :
     (Goal.choices g a s x (reduceFresh (branchMask g q s x) f)).has := by
   obtain ⟨R,base,hq⟩ := h
-  rw [ready, Bool.and_eq_true] at ok
+  unfold ready at ok
+  rw [Bool.and_eq_true] at ok
   have short : (bits (g.row s x)).card < 3 := by
     have lt : g.row s x < 2^35 := rowMask_lt _ _ _
     by_contra! big
@@ -67,8 +69,8 @@ theorem choose_new {g a : Table} {q : Data} {s : Bool} {x : V} {f : Option V}
     have no := ok.1
     simp [full] at no
   have existsEdge : ∃ y ∈ neighbors R s x, y ∉ bits (g.row s x) := by
-    by_contra! fail
-    have sub : neighbors R s x ⊆ bits (g.row s x) := fun y hy => fail y hy
+    by_contra! allEdges
+    have sub : neighbors R s x ⊆ bits (g.row s x) := fun y hy => allEdges y hy
     have le := card_le_card sub
     rw [hq.neighbors_card] at le
     omega
@@ -79,10 +81,11 @@ theorem choose_new {g a : Table} {q : Data} {s : Bool} {x : V} {f : Option V}
   | none => exact ⟨y,cand,R,base.addI edge⟩
   | some f =>
     by_cases lt : y < f
-    · refine ⟨y,hit_or.mpr (Or.inl ?_),R,base.addI edge⟩
-      rw [mem_bits,Nat.testBit_mod_two_pow,decide_eq_true (show y.val < f.val from lt),
-        Bool.true_and]
-      exact mem_bits.mp cand
+    · have m : y ∈ bits (branchMask g q s x % 2^f.val) := by
+        rw [mem_bits,Nat.testBit_mod_two_pow,decide_eq_true (show y.val < f.val from lt),
+          Bool.true_and]
+        exact mem_bits.mp cand
+      exact ⟨y,hit_or.mpr (Or.inl m),R,base.addI edge⟩
     · have test : freshTest g a s f = true := ok.2
       rw [freshTest, Bool.and_eq_true, Bool.and_eq_true, List.all_eq_true] at test
       refine ⟨f,hit_or.mpr (Or.inr (mem_mask.mpr rfl)),?_⟩

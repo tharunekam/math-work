@@ -71,32 +71,53 @@ theorem Ok.forceWitness (h : Ok R q)
   have far : distant (side R (!s)) b z := by rw [side_flip]; exact d
   exact ⟨edge,rev_distant far⟩
 
+
+def Data.followUpper (q : Data) (s : Bool) (row : ℕ) : List V → ℕ
+  | [] => 0
+  | x::xs =>
+    let rest := q.followUpper s row xs
+    if row.testBit x.val then q.upper (!s) x ||| rest else rest
+
+theorem follow_mem {l : List V} {r : ℕ} (inl : z ∈ l) (first : z ∈ bits r)
+    (second : y ∈ bits (q.upper (!s) z)) : y ∈ bits (q.followUpper s r l) := by
+  induction l with
+  | nil => simp at inl
+  | cons u us ih =>
+    rw [List.mem_cons] at inl
+    rw [Data.followUpper]
+    dsimp only
+    rcases inl with eq | tail
+    · subst u
+      rw [if_pos (mem_bits.mp first)]
+      exact hit_or.mpr (Or.inl second)
+    · split
+      · exact hit_or.mpr (Or.inr (ih tail))
+      · exact ih tail
+
+def Data.ball (q : Data) (s : Bool) (x : V) : ℕ :=
+  mask x ||| q.followUpper s (q.upper s x) (List.finRange 35)
+
+theorem Ok.inBall (h : Ok R q) (a : linked (side R s) x y) : y ∈ bits (q.ball s x) := by
+  obtain ⟨_,l,first,second⟩ := a
+  have rev : side R (!s) l y = true := by rw [side_flip]; exact second
+  have u := h.subU s x (show l ∈ neighbors R s x from mem_filter.mpr ⟨mem_univ _,first⟩)
+  have v := h.subU (!s) l (show y ∈ neighbors R (!s) l from mem_filter.mpr ⟨mem_univ _,rev⟩)
+  exact hit_or.mpr (Or.inr (follow_mem (List.mem_finRange _) u v))
+
 def Data.missing (q : Data) (s : Bool) (x y : V) : Bool :=
-  (x != y) && (List.finRange 35).all (fun m =>
-    (q.upper s x &&& q.upper s m == 0) || (q.upper s y &&& q.upper s m == 0))
+  q.ball s x &&& q.ball s y == 0
 
 theorem Ok.missing (h : Ok R q) (test : q.missing s x y = true) :
     distant (side R s) x y := by
-  rw [Data.missing, Bool.and_eq_true, List.all_eq_true] at test
-  have ne : x ≠ y := by simpa using test.1
-  have touch {u v : V} (a : linked (side R s) u v) :
-      q.upper s u &&& q.upper s v ≠ 0 := by
-    obtain ⟨_,l,ul,vl⟩ := a
-    exact hit (h.subU s u (mem_filter.mpr ⟨mem_univ _,ul⟩))
-      (h.subU s v (mem_filter.mpr ⟨mem_univ _,vl⟩))
-  have exclude (m : V) (a : q.upper s x &&& q.upper s m ≠ 0)
-      (b : q.upper s y &&& q.upper s m ≠ 0) : False := by
-    have t := test.2 m (List.mem_finRange _)
-    rw [Bool.or_eq_true, beq_iff_eq, beq_iff_eq] at t
-    exact t.elim a b
-  refine ⟨ne,?_,?_⟩
-  · intro l
-    apply exclude y (touch l)
-    obtain ⟨_,z,_,e⟩ := l
-    have bit := h.subU s y (show z ∈ neighbors R s y from mem_filter.mpr ⟨mem_univ _,e⟩)
-    exact hit bit bit
-  · rintro m ⟨a,b⟩
-    exact exclude m (touch a) (by rw [Nat.and_comm]; exact touch b)
+  rw [Data.missing, beq_iff_eq] at test
+  have center (u : V) : u ∈ bits (q.ball s u) := hit_or.mpr (Or.inl (mem_mask.mpr rfl))
+  refine ⟨?_,fun e => hit (h.inBall e) (center y) test,?_⟩
+  · intro eq
+    subst y
+    exact hit (center x) (center x) test
+  · rintro m ⟨a,ne,l,ml,yl⟩
+    have rev : linked (side R s) y m := ⟨ne.symm,l,yl,ml⟩
+    exact hit (h.inBall a) (h.inBall rev) test
 
 end Cage70.Strip.Search
 #print axioms Cage70.Strip.Search.Ok.noExtra
