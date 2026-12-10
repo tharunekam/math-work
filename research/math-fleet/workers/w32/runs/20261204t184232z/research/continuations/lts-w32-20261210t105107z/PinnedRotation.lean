@@ -17,16 +17,16 @@ theorem pinnedRotation_scalar_lower (C x y : ℤ) (h : x ≠ 0 ∨ y ≠ 0) :
     · have hx' : 1 ≤ x^2 := by
         rcases lt_or_gt_of_ne hx with hn | hp
         · have : x ≤ -1 := by omega
-          nlinarith
+          nlinarith [sq_nonneg (x+1)]
         · have : 1 ≤ x := by omega
-          nlinarith
+          nlinarith [sq_nonneg (x-1)]
       nlinarith [sq_nonneg y]
     · have hy' : 1 ≤ y^2 := by
         rcases lt_or_gt_of_ne hy with hn | hp
         · have : y ≤ -1 := by omega
-          nlinarith
+          nlinarith [sq_nonneg (y+1)]
         · have : 1 ≤ y := by omega
-          nlinarith
+          nlinarith [sq_nonneg (y-1)]
       nlinarith [sq_nonneg x]
   calc
     C^2 = C^2*1 := by ring
