@@ -1,0 +1,75 @@
+{
+  "session": "sess-20261210-010820-87e9",
+  "scope": "Correspondence with numeric_survivors. These are original, separately verified Lean results. This index does not assert that the downstream consumer or the weighted improvement was checked in the same build.",
+  "sources": [
+    {
+      "run": "https://github.com/tharunekam/math-work/actions/runs/48457366384/job/148848754471",
+      "source_commit": "7a2555fdb05b70f8bbed9b1d0d247fc45bd87d71",
+      "source": "lemmas/SunCoreSurvivorsA639.lean",
+      "blob": "ff34714f10366d619a70e8034de4ef64ca12eb01",
+      "sha256": "2439d6940d73c875151fd6a7751aefe3ec2c8afec70b73d9edcef78a70d193e4",
+      "state": "accepted",
+      "method": "One full fresh replay of the final contract module, including its complete imported environment and all eleven staged source modules.",
+      "total_named_reports": 106,
+      "verified_command_count": 40,
+      "selected_declarations": {
+        "SunCoreSurvivorsA639.coreSeeds_nodup": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "report": "'SunCoreSurvivorsA639.coreSeeds_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "type": "SunCoreSurvivorsA639.coreSeeds_nodup : ∀ (forbidden : ℕ → ℕ), (SunCoreSurvivorsA639.coreSeeds forbidden).Nodup"
+        },
+        "SunCoreSurvivorsA639.coreSeeds_length_lower": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "report": "'SunCoreSurvivorsA639.coreSeeds_length_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "type": "SunCoreSurvivorsA639.coreSeeds_length_lower : ∀ (forbidden : ℕ → ℕ),\n  735 ≤ (SunCoreSurvivorsA639.coreSeeds forbidden).length"
+        },
+        "SunCoreSurvivorsA639.coreSeeds_safe": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "report": "'SunCoreSurvivorsA639.coreSeeds_safe' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "type": "SunCoreSurvivorsA639.coreSeeds_safe : ∀ (forbidden : ℕ → ℕ),\n  ∀ b ∈ SunCoreSurvivorsA639.coreSeeds forbidden,\n    b < 2027025 ∧ ∀ row ∈ SunPeelingCertificateA639.coreRows, b % row.2 ≠ forbidden row.1 % row.2"
+        }
+      }
+    },
+    {
+      "run": "https://github.com/tharunekam/math-work/actions/runs/48459121489/job/148854695116",
+      "source_commit": "d3316410dde073a2d15ec145479361853eeb99e3",
+      "source": "lemmas/SunDigitArithmeticA62e.lean",
+      "blob": "310faee71e2fbc7cc520513837dfb358edee5799",
+      "sha256": "d35ab258d81e7fb5102bf48338be2f492db6a3d49b48b63965b9dfa45d556a7f",
+      "state": "accepted",
+      "method": "All new safe declarations in each exact module; pinned imported environments remain trusted.",
+      "total_named_reports": 79,
+      "verified_command_count": 29,
+      "selected_declarations": {
+        "SunDigitArithmeticA62e.lift_avoids_of_avoids": {
+          "axioms": [
+            "propext"
+          ],
+          "report": "'SunDigitArithmeticA62e.lift_avoids_of_avoids' depends on axioms: [propext]",
+          "type": "@SunDigitArithmeticA62e.lift_avoids_of_avoids : ∀ {m N b t r : ℕ}, m ∣ N → b % m ≠ r % m → (b + t * N) % m ≠ r % m"
+        },
+        "SunDigitArithmeticA62e.at_most_one_bad_digit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "report": "'SunDigitArithmeticA62e.at_most_one_bad_digit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "type": "@SunDigitArithmeticA62e.at_most_one_bad_digit : ∀ {N q d b r t u : ℕ},\n  0 < d →\n    d ∣ N →\n      q.Coprime (N / d) →\n        t < q → u < q → (b + t * N) % (q * d) = r % (q * d) → (b + u * N) % (q * d) = r % (q * d) → t = u"
+        }
+      }
+    }
+  ]
+}

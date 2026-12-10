@@ -8,7 +8,9 @@ The [explicit-premise integration](conditional/README.md) passed ten module chec
 
 The [first unsplit attempt](https://github.com/tharunekam/math-work/actions/runs/48456956025) ended with a runner shutdown before the integration module. Its [original job log](failed-48456956025/) remains available. The [arithmetic note](eligibility-handoff.md), [consumer proof pattern](consumer.md), and [weighted refinement](weighted/) are separate handoffs. The weighted bound is a mathematical and exact-integer result, outside the scope of these Lean receipts.
 
-## Exact result and remaining inputs
+## Verified inputs to the numerical theorem
+
+The [five original Lean signatures](five-inputs.json) were read from the successful jobs for the [core seeds](https://github.com/tharunekam/math-work/actions/runs/48457366384) and [lift arithmetic](https://github.com/tharunekam/math-work/actions/runs/48459121489). The seed result holds for every prime-indexed assignment. The [full consumer check](https://github.com/tharunekam/math-work/actions/runs/48462483658) is a separate a639 obligation.
 
 `SunPeelingIntegration87e9.numeric_survivors` constructs a duplicate-free list of numbers below the original period, of length at least `survivorLowerBound`, each avoiding the normalized forbidden class for every original row. It needs:
 
