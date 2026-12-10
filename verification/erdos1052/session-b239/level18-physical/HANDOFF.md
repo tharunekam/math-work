@@ -1,0 +1,27 @@
+# Level-18 application: compilation passed, fresh kernel verdict pending
+
+The public proof-source checkpoint is [2416e82f](https://github.com/tharunekam/math-work/commit/2416e82f617fae4ae329250be17633e375ca5bbc). The live console of [run 48455649845, job 148842912374](https://github.com/tharunekam/math-work/actions/runs/48455649845/job/148842912374#step:7:25) showed all 15 Lean builds followed by `physical-axioms` and then `physical-kernel ['leanchecker', '--fresh', 'Level18Physical']`. The original [driver](https://github.com/tharunekam/math-work/blob/2416e82f617fae4ae329250be17633e375ca5bbc/verification/erdos1052/level18-seed/physical-sieve-53e6/verify.py) stops immediately on any failed module build, so reaching this step establishes successful compilation of the repaired application. It deliberately defers its check of the axiom command's exit until after the kernel run. The live console alone **does not** establish either audit or final acceptance.
+
+The pinned [LeanChecker source](https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/LeanChecker.lean) constructs an empty environment and replays all constants including imports in fresh mode. Keep this exact check. The original workflow allows 150 minutes; long silence is not a rejection or success.
+
+## Collect this job, do not send a second build
+
+1. Read the latest shared ledger for ownership and a possible completed handoff. Reuse run 48455649845, attempt 1, job 148842912374. If in progress, leave the proof run undisturbed.
+2. On completion, read the full GitHub REST run, job and artifact objects. Require one original `level18-cofactor-physical-verdict` artifact for this source and download its ZIP as-is; do not unpack and repack it. In a copy of `expected-at-launch.json`, replace only `run`, `job` and `artifact` by those three objects. Preserve the original launch manifest.
+3. Save the copy as `expected.json`. From this directory run `python3 verify-physical-b239.py expected.json artifact.zip > authenticated.json` and inspect the exit status and JSON. The pinned reader SHA256 is `1d015ca02e36baa5cb49cfcfe5094c6eb4bbe35683b5a2eb4c286935feefec06`. Only exit 0 with `AUTHENTICATED_HOSTED_PHYSICAL_COFACTOR_REPLAY` counts. It checks all 38 members, 18 commands, 15 source identities, the fresh kernel invocation, and all five requested named audits. Object files are not archived; their hashes are reports from the hosted job.
+4. Archive the original ZIP, completed metadata, raw receipt and reader output. If a command fails, preserve its exact logs and distinguish compiler failure, timeout, resource loss and a real kernel or audit error. Never infer a kernel rejection solely from a nonzero runner exit. Check the original driver before changing anything.
+5. Retain 53e6, 7079b0, W154, SeedOrder/PrimeSeedChild, sieve and registered contributor credits. Update only the owned metadata and ledger with pull --rebase, a nonforced update and immediate native readback. No replacement submission of this research application is warranted.
+
+## What the bound does and does not prove
+
+For a unitary-perfect number `n`, suppose 53 is the only prime other than 2 whose square divides `n`, and the exponent of 2 in `n` is 2 modulo 4. Put `m = 262144` (pure row) or `m = 786432` (triple row). The row requires the exponent of 53 in `n` to be congruent to `m` modulo `2m`. If a prime `q` divides `53^m + 1` and
+`q + 1 = 2 c 53^s`, with `s` the **exact** exponent of 53 in `q + 1`, the application concludes `c > 5000`.
+
+The application derives the sieve's hypotheses from the original unitary-perfect assumptions. The component product supplies the recursive sieve laws and factor restrictions. The seed congruence is obtained using Fermat's theorem and the order calculation. In the pure row, `q` also divides the triple seed: for `x = 53^262144`, `x + 1` divides `x^3 + 1`. This is a divisibility transfer, **not** a claim that the pure row satisfies the triple valuation hypothesis. The proof uses the original pure valuation when showing that `q` divides `n`.
+
+
+At upstream `9980f99f04c3135931eb8bf0af3b83840b7edcc3`, [the scoped scan](registered-scope.json) found 20 reductions with 41 numbered children under the imported parent, plus one proof. Each child's conclusion is an upper bound on the exponent of 2 uniform in the admissible number. A lower bound on the exact residual cofactor is an intermediate result. The remaining mathematical task is to use the restrictions to obtain the uniform bound, not to file these two lemmas as direct proofs of those children. The parent and Erdős 1052 remain open.
+
+## Reuse the quantitative bound, rather than redoing the finite sieve
+
+The earlier 53e6 theorem [divisor_scale_bound](https://github.com/tharunekam/math-work/blob/2416e82f617fae4ae329250be17633e375ca5bbc/lemmas/SeedSieveResidueCover53e6.lean#L273) uses the same sieve inputs. The congruence gives `c ≡ 1 (mod 4)`. Of the first two possible values above 5000, 5001 is divisible by 3 and 5005 by 5, both excluded by the sieve. Thus `c ≥ 5009`, so `q + 1 = 2 c 53^s ≥ 10018 · 53^s` and `q ≥ 10017 · 53^s`. These inequalities already occur in that theorem and its proof, not as new b239 declarations. A downstream proof should reuse them with `cofactor_passes`, `seed_residue` and the pure-case divisibility lift as applicable. They still give no uniform upper bound on the exponent of 2.
