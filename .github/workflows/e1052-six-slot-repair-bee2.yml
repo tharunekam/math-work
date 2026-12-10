@@ -1,0 +1,129 @@
+name: Erdős 1052 full-range replay with explicit slice joins
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - swarm/problem-Erdos1052.erdos_1052
+    paths:
+      - .github/workflows/e1052-six-slot-repair-bee2.yml
+      - verification/erdos1052/residual-cardinality/session-bee2/repair_sources.py
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      PACKET_PATH: verification/erdos1052/residual-cardinality/session-4d7f/full-range/six-slot-full.tar.gz.b64
+      REPAIR_PATH: verification/erdos1052/residual-cardinality/session-bee2
+    steps:
+      - name: Check out the original packet and correction
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: project
+          sparse-checkout: |
+            verification/erdos1052/residual-cardinality/session-4d7f/full-range
+            verification/erdos1052/residual-cardinality/session-bee2
+          persist-credentials: false
+      - name: Verify the original source packet and import closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir packet results derived-sources
+          git -C project rev-parse HEAD | tee results/project-head.txt
+          test "$(cat results/project-head.txt)" = "$GITHUB_SHA"
+          python -I - <<'PY'
+          import base64, hashlib, io, os, tarfile
+          from pathlib import Path
+          packed = base64.b64decode(b"".join((Path("project") / os.environ["PACKET_PATH"]).read_bytes().split()), validate=True)
+          assert hashlib.sha256(packed).hexdigest() == "cfc479252aa8689d1a192d0f5721614cb0889ca6a38cb43966154faa47121d62"
+          with tarfile.open(fileobj=io.BytesIO(packed)) as tar:
+              members = tar.getmembers()
+              assert len({m.name for m in members}) == len(members) and all(m.isfile() for m in members)
+              tar.extractall("packet", members=members, filter="data")
+          PY
+          python -I packet/verify-finset.py --donor-sources packet/sources --sources packet/sources --plan > results/original-module-plan.json
+          cmp results/original-module-plan.json packet/module-plan.json
+          python -I - <<'PY'
+          import hashlib, json, shutil
+          from pathlib import Path
+          plan = json.loads(Path("results/original-module-plan.json").read_text())
+          assert len(plan) == 154
+          assert set(plan) == {p.stem for p in Path("packet/sources").glob("*.lean")}
+          for name, digest in plan.items():
+              source = Path("packet/sources")/(name+".lean")
+              assert hashlib.sha256(source.read_bytes()).hexdigest() == digest
+              shutil.copy2(source, Path("derived-sources")/source.name)
+          PY
+          cp packet/finset-donor-bindings.json packet/runtime-source-bindings.json results/
+      - name: Apply and bind the explicit adjacent-slice proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I "project/$REPAIR_PATH/repair_sources.py" --original packet/sources --output derived-sources --receipt results/source-repair.json
+          python -I - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          def rows(path):
+              data = json.loads(path.read_text())
+              assert data["source_packet_sha256"] == "cfc479252aa8689d1a192d0f5721614cb0889ca6a38cb43966154faa47121d62"
+              return {row["module"]: row for row in data["changed_modules"]}
+          expected = rows(Path("project") / os.environ["REPAIR_PATH"] / "source-repair.json")
+          actual = rows(Path("results/source-repair.json"))
+          assert actual == expected and len(actual) == 71
+          plan = json.loads(Path("results/original-module-plan.json").read_text())
+          for name, row in expected.items():
+              assert plan[name] == row["original_sha256"]
+              plan[name] = row["derived_sha256"]
+          for name, digest in plan.items():
+              assert hashlib.sha256((Path("derived-sources")/(name+".lean")).read_bytes()).hexdigest() == digest
+          Path("results/expected-derived-plan.json").write_text(json.dumps(plan, indent=2)+"\n")
+          PY
+          python -I packet/verify-finset.py --donor-sources packet/sources --sources derived-sources --plan > results/derived-module-plan.json
+          cmp results/expected-derived-plan.json results/derived-module-plan.json
+      - name: Check out the pinned Mathlib revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install the pinned Lean distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          release=lean-4.33.1-linux
+          archive="$RUNNER_TEMP/$release.tar.zst"
+          curl -fsSL --retry 4 --retry-all-errors "https://github.com/leanprover/lean4/releases/download/v4.33.1/$release.tar.zst" -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check | tee results/lean-release-check.log
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/$release/bin" >> "$GITHUB_PATH"
+      - name: Load the pinned Mathlib dependency groups
+        shell: bash
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Data.Finset.Sort Mathlib.Data.Nat.Prime.Basic 2>&1 | tee ../results/mathlib-cache.log
+          git diff --exit-code -- lake-manifest.json lean-toolchain
+      - name: Compile and independently kernel-check all 154 sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I packet/verify-finset.py --donor-sources packet/sources --sources derived-sources --mathlib "$GITHUB_WORKSPACE/mathlib" --stage "$RUNNER_TEMP/six-finset-full" 2>&1 | tee results/replay.log
+      - name: Preserve the exact receipt
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p results
+          if test -f "$RUNNER_TEMP/six-finset-full/receipt.json"; then cp "$RUNNER_TEMP/six-finset-full/receipt.json" results/; fi
+      - name: Upload source bindings and verification receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: six-slot-full-repaired-bee2
+          path: results
+          if-no-files-found: error

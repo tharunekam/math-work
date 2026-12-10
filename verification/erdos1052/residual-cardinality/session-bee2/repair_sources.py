@@ -1,8 +1,13 @@
 """Make slice joins explicit while preserving the original theorem declarations."""
 from pathlib import Path
-import hashlib,json,re
+import argparse,hashlib,json,re
 root=Path(__file__).resolve().parent
-original=root/'packet/sources';out=root/'repaired';out.mkdir(exist_ok=True)
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--original',type=Path,default=root/'packet/sources')
+parser.add_argument('--output',type=Path,default=root/'repaired')
+parser.add_argument('--receipt',type=Path,default=root/'source-repair.json')
+args=parser.parse_args()
+original=args.original;out=args.output;out.mkdir(parents=True,exist_ok=True)
 changes=[]
 def sha(b):return hashlib.sha256(b).hexdigest()
 for path in original.glob('ResidualSix*.lean'):
@@ -41,5 +46,5 @@ for path in original.glob('ResidualSix*.lean'):
   new=new.replace('theorem '+name,'set_option maxRecDepth 40000 in\ntheorem '+name,1)
  b=new.encode();(out/path.name).write_bytes(b)
  changes.append({'module':path.stem,'theorem':name,'type':typ,'original_sha256':sha(data),'derived_sha256':sha(b),'operation':'Make existing adjacent-slice concatenations explicit in the identical theorem type'})
-(root/'source-repair.json').write_text(json.dumps({'session':'sess-20261209-2356-bee2','source_packet_sha256':'cfc479252aa8689d1a192d0f5721614cb0889ca6a38cb43966154faa47121d62','changed_modules':changes},indent=2)+'\n')
-print([(x['module'],x['theorem']) for x in changes])
+args.receipt.write_text(json.dumps({'session':'sess-20261209-2356-bee2','source_packet_sha256':'cfc479252aa8689d1a192d0f5721614cb0889ca6a38cb43966154faa47121d62','changed_modules':changes},indent=2)+'\n')
+print(f'Made the existing joins explicit in {len(changes)} modules.')
