@@ -17,9 +17,9 @@ for(const m of [3,4,5,6]){let Q=cube(m),N=Q.N;for(let rep=0;rep<96;rep++){let A=
 let s=stats(Q,T),sum=A.reduce((v,x,i)=>v+x+B[i],0),QF=Q.faces.length;
 assert(4*QF*sum <= m*N*(3*QF-s.zero),"face cap");out.face_capacity_checks++;
 let parity=[0,0];for(let x=0;x<N;x++)if(T[x])parity[pc(x)%2]++;
-assert(2*(m-1)*sum*N <= (m*N+2*m*s.k)*(m-1)*N-(m*(parity[0]**2+parity[1]**2)*2-2*s.k*N)-(m-1)*s.a*N,"parity cap");out.parity_capacity_checks++;
+assert(2*(m-1)*sum*N <= (m*N+2*m*s.k)*(m-1)*N-(2*m*m*(parity[0]**2+parity[1]**2)-m*s.k*N)-(m-1)*s.a*N,"parity cap");out.parity_capacity_checks++;
 let sumT=0,sumB=0,sumC=0,sumEdges=0,faces=0;
 for(let i=0;i<m;i++)for(let j=i+1;j<m;j++)for(let k=j+1;k<m;k++){let mask=(1<<i)|(1<<j)|(1<<k);for(let base=0;base<N;base++)if(!(base&mask)){let verts=[];for(let bits=0;bits<8;bits++)verts.push(base|((bits&1)?1<<i:0)|((bits&2)?1<<j:0)|((bits&4)?1<<k:0));let local=stats(cube(3),verts.map(x=>T[x]));let e=0;for(const x of verts)for(const l of [i,j,k])if(!(x>>l&1)){let z=Q.idx[l][x];e+=A[z]+B[z];}assert(e<=12+3*local.k-2*local.b+2*local.c,"3face");sumT+=local.k;sumB+=local.b;sumC+=local.c;sumEdges+=e;faces++;out.actual_three_faces++;}}
 assert(sumT*N===faces*8*s.k,"T average");assert(sumB*N*m*(m-1)===faces*48*s.b,"pair average");assert(sumC*N*m*(m-1)*(m-2)===faces*48*s.c,"triple average");assert(sumEdges*m*N===24*faces*sum,"edge average");out.integer_averaging_checks+=4;
-let q=s.k/N,phi=q<=.25?q*q-2*q*q*q/3:3*q/8-1/24;assert(sum/(m*N)<=.5+q-phi+1/(4*(m-1))+1e-12,"cubic cap");out.cubic_capacity_checks++;out.sampled_pairs++;}}
+let k=s.k;if(4*k<=N){assert(12*(m-1)*N*N*sum<=6*m*N**3*(m-1)+12*m*k*N*N*(m-1)-4*m*(m-1)*(3*k*k*N-2*k**3)+3*m*N**3,"cubic cap small");}else{assert(24*(m-1)*sum<=13*m*N*(m-1)+15*m*k*(m-1)+6*m*N,"cubic cap large");}out.cubic_capacity_checks++;out.sampled_pairs++;}}
 console.log(JSON.stringify(out));
