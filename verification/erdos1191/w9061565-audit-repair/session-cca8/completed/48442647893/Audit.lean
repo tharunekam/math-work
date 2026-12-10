@@ -1,0 +1,19 @@
+import EarlyDifferenceCase
+import ConcreteSidonBands
+import SidonSparseHardCase
+import SidonRepairLiminf
+
+/-! Pinned axiom audit for the declared Sidon research results. -/
+#print axioms EarlyDifferenceDensity.earlyCount_mono
+#print axioms EarlyDifferenceDensity.truncated_differences
+#print axioms EarlyDifferenceDensity.interpolate
+#print axioms EarlyDifferenceDensity.early_at_all_large_widths
+#print axioms EarlyDifferenceCase.liminf_of_no_capped_enumeration
+#print axioms EarlyDifferenceCase.liminf_zero_of_sparse_early_differences
+#print axioms ConcreteSidonBands.band_prefix
+#print axioms ConcreteSidonBands.band_budget
+#print axioms SidonRepairDensity.finite_density_budget
+#print axioms SidonRepairDensityTransfer.eventually_scaled_budget
+#print axioms SidonRepairDensityTransfer.normalized_transfer
+#print axioms SidonSparseHardCase.liminf_zero_of_sparse_hard_insertions
+#print axioms SidonRepairLiminf.lower_density_transfer

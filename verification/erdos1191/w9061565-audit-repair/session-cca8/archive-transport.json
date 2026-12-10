@@ -1,0 +1,98 @@
+{
+  "initial_attempt": {
+    "attempted": true,
+    "workdir": "/",
+    "process_started": false,
+    "pull_rebase_succeeded": false,
+    "error": "exec_command failed before process launch: failed to query exec-server capabilities; exec-server websocket connection returned HTTP 502 Bad Gateway.",
+    "fallback": "Fresh-head GitData expected_sha CAS with force=false; repository reads and writes through connector."
+  },
+  "retry": {
+    "steps": [
+      {
+        "command": [
+          "git",
+          "clone",
+          "--depth=1",
+          "--filter=blob:none",
+          "--no-checkout",
+          "--single-branch",
+          "--branch",
+          "verification/w9061565-density-endpoint-cca8",
+          "https://github.com/tharunekam/math-work.git",
+          "/workspace/scratch/6d7f21548850/receipt-archive-u5r2pbru/repo"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "Cloning into '/workspace/scratch/6d7f21548850/receipt-archive-u5r2pbru/repo'...\n"
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "/workspace/scratch/6d7f21548850/receipt-archive-u5r2pbru/repo",
+          "sparse-checkout",
+          "init",
+          "--cone"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "/workspace/scratch/6d7f21548850/receipt-archive-u5r2pbru/repo",
+          "sparse-checkout",
+          "set",
+          "verification/erdos1191/w9061565-audit-repair/session-cca8"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "/workspace/scratch/6d7f21548850/receipt-archive-u5r2pbru/repo",
+          "checkout",
+          "verification/w9061565-density-endpoint-cca8"
+        ],
+        "returncode": 0,
+        "stdout": "Your branch is up to date with 'origin/verification/w9061565-density-endpoint-cca8'.\n",
+        "stderr": "Already on 'verification/w9061565-density-endpoint-cca8'\n"
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "/workspace/scratch/6d7f21548850/receipt-archive-u5r2pbru/repo",
+          "pull",
+          "--rebase",
+          "origin",
+          "verification/w9061565-density-endpoint-cca8"
+        ],
+        "returncode": 0,
+        "stdout": "Already up to date.\n",
+        "stderr": "From https://github.com/tharunekam/math-work\n * branch            verification/w9061565-density-endpoint-cca8 -> FETCH_HEAD\n"
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "/workspace/scratch/6d7f21548850/receipt-archive-u5r2pbru/repo",
+          "rev-parse",
+          "HEAD"
+        ],
+        "returncode": 0,
+        "stdout": "c90fc0a219f55d9a6e66b6f8b7763eb08ed990f3\n",
+        "stderr": ""
+      }
+    ],
+    "pull_rebase_succeeded": true,
+    "ephemeral_clone": true
+  },
+  "publication": "GitData commit with fresh expected_sha CAS, force=false after successful native pull --rebase at identical head."
+}

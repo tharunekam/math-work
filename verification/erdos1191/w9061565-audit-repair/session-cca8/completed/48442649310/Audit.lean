@@ -1,0 +1,58 @@
+import FourfoldSidonBudget
+import DifferenceDensityTruncation
+import CappedSidonDifferences
+import SidonFiniteRepairCriterion
+import SparseDifferenceCase
+
+/-! Pinned axiom audit for the declared Sidon research results. -/
+#print axioms RankPrefixStabilization.infiniteExtension_iff_all
+#print axioms RankPrefixStabilization.projected_sets_stabilize
+#print axioms SidonBlockCounting.occupancy_square_sum
+#print axioms DifferenceDensityBudget.multiscale_energy
+#print axioms DifferenceDensityBudget.shell_square
+#print axioms DifferenceDensityBudget.difference_budget
+#print axioms FourfoldSidonBudget.represented_differences
+#print axioms DifferenceDensityProfile.squared_cumulative
+#print axioms DifferenceDensityProfile.profile_tangent
+#print axioms DifferenceDensityProfile.profile_energy
+#print axioms DifferenceDensityProfile.localized_difference_budget
+#print axioms DifferenceDensityProfile.harmonic_log
+#print axioms DifferenceDensityTruncation.truncate_cumulative
+#print axioms DifferenceDensityTruncation.prefix_error
+#print axioms DifferenceDensityTruncation.truncated_budget
+#print axioms RankDensityTransfer.width_pos
+#print axioms RankDensityTransfer.width_rank
+#print axioms RankDensityTransfer.all_widths
+#print axioms ConcreteSidonBlocks.mem_prefix
+#print axioms ConcreteSidonBlocks.mem_diffs
+#print axioms ConcreteSidonBlocks.prefixCard_mono
+#print axioms ConcreteSidonBlocks.diffCard_mono
+#print axioms ConcreteSidonBlocks.diffCard_le
+#print axioms ConcreteSidonBlocks.prefix_card_sq
+#print axioms ConcreteSidonBlocks.prefix_card_sub_one
+#print axioms ConcreteSidonBlocks.concrete_budget
+#print axioms CappedSidonDifferences.represented_at_all_large_widths
+#print axioms CappedSidonDifferences.sparse_differences_exclude_cap
+#print axioms SidonInsertion.fixed_partner
+#print axioms SidonInsertion.fixed_singleton
+#print axioms SidonInsertion.singleton_rows_eq
+#print axioms SidonInsertion.partner_rows_eq
+#print axioms SidonInsertion.degree_le_two
+#print axioms SidonInsertion.deletion_meets_row
+#print axioms SidonInsertion.deletion_bound
+#print axioms SidonRepairMatching.matching_of_cover
+#print axioms SidonRepairMatching.cover_of_matching
+#print axioms SidonRepairMatching.exact_cover_matching
+#print axioms SidonRepairMatching.shared_mark_orients
+#print axioms SidonRepairMatching.sidon_regular_matching
+#print axioms SidonRepairEquivalence.repair_iff
+#print axioms SidonRepairEquivalence.optimal_repair_no_midpoint
+#print axioms SidonPerfectDifferenceRigidity.finite_partner_bound
+#print axioms SidonPerfectDifferenceRigidity.all_old_marks_are_partners
+#print axioms SidonPerfectDifferenceRigidity.no_finite_repair
+#print axioms SidonPerfectDifferenceRigidity.cofinite_rigidity
+#print axioms W69Density.liminf_zero_of_sparse_dyadic_ranks
+#print axioms W69Density.liminf_zero_of_escaping_dyadic_marks
+#print axioms SparseDifferenceCase.liminf_zero_of_sparse_differences
+#print axioms SparseDifferenceCase.liminf_zero_of_zero_lower_difference_density
+#print axioms SidonFiniteRepairCriterion.finite_repair_iff_partners_finite
