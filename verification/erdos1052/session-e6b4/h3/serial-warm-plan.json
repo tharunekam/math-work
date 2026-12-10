@@ -1,0 +1,22 @@
+{
+  "created_at": "2026-12-10T00:22:20.621745+00:00",
+  "status": "HELD_FOR_SERIAL_HANDOFF",
+  "hold_reason": "Parent requires original cofactor replay to finish or a controlled, source-qualified handoff before another heavy Lean process.",
+  "source_binding": "attempt2/source-binding.json",
+  "source_binding_sha256": "8b0b09d74038db1480622147198050d5ef706761767c599036a1d7b875ca3e5d",
+  "candidate_sha256": "8e984a2af4d0084d948e0f84116ab1bfb4a1c58355e25a8b3e4fd8b9fa8b3399",
+  "official_checked_commit": "315678bc25db214915abf4dfe85d5440c4ffdcd9",
+  "official_base": "679604ac18d66967a381c1e89c5b0d2c67712bf9",
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "warm_cwd": "/workspace/scratch/dd202452f937/formal",
+  "warm_command": [
+    "lake",
+    "build",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R2_H1_R1_H1_R1"
+  ],
+  "source_policy": "Use only unchanged official Git-source staging and existing exact pinned sources. Do not change source/imports/options, fabricate Lake traces, or run concurrent heavy Lean processes.",
+  "qualification": "If reusing a completed source-qualified cache, verify exact source/module identity, toolchain and Mathlib pins, all native facets, and genuine Lake trace provenance before parent authorization to reuse. Otherwise build the exact imported dependency module natively.",
+  "post_warm_gate": "Only after an actual successful dependency warm exit and no competing Lean process, make a separate attempt3 and run bash tools/check.sh on the unchanged candidate with OMA_FC=absolute formal and OMA_CHECK_GIT_SOURCE=1. Retain stock1200s imported-build/1800s candidate limits. Require actual accepted JSON, exact target, guard confirmation and allowed named axioms."
+}
