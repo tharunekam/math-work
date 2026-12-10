@@ -27,7 +27,10 @@ theorem witness_apply (v : Cube n) (i j : Fin n) (b : Bool) (a : Fin n)
     witness v i j b a = if a = j then !v a else v a := by
   cases b
   · by_cases h : a = j <;> simp [witness, AlternatingLayers.flip, h]
-  · by_cases h : a = j <;> simp [witness, AlternatingLayers.flip, ha, h]
+  · by_cases h : a = j
+    · subst a
+      simp [witness, AlternatingLayers.flip, ha]
+    · simp [witness, AlternatingLayers.flip, ha, h]
 
 theorem witness_injective (v : Cube n) (i : Fin n) (b : Fin n → Bool) :
     Function.Injective (fun j => witness v i j (b j)) := by
@@ -36,10 +39,12 @@ theorem witness_injective (v : Cube n) (i : Fin n) (b : Fin n → Bool) :
   by_cases hji : j = i
   · have hki : k ≠ i := fun h => hjk (hji.trans h.symm)
     have hh := congrFun he k
+    change witness v i j (b j) k = witness v i k (b k) k at hh
     rw [witness_apply v i j (b j) k hki, witness_apply v i k (b k) k hki,
       if_neg hjk.symm, if_pos rfl] at hh
     cases h : v k <;> simp_all
   · have hh := congrFun he j
+    change witness v i j (b j) j = witness v i k (b k) j at hh
     rw [witness_apply v i j (b j) j hji, witness_apply v i k (b k) j hji,
       if_pos rfl, if_neg hjk] at hh
     cases h : v j <;> simp_all
@@ -57,12 +62,11 @@ theorem blocker_hit (G H : SimpleGraph (Cube n)) (v : Cube n) (i j : Fin n)
         exact no_full_pair H hf v hne ⟨⟨ha, ho⟩, hl, h⟩
       right
       refine ⟨flip v i, ?_, ?_⟩
-      · rw [← flip_comm v hne]
-        exact hright.symm
+      · have hc : flip (flip v i) j = flip (flip v j) i := flip_comm v hne
+        exact (congrArg (fun z => G.Adj z (flip v i)) hc).mp hright.symm
       · intro h
-        apply hr
-        rw [flip_comm v hne]
-        exact h.symm
+        have hc : flip (flip v i) j = flip (flip v j) i := flip_comm v hne
+        exact hr ((congrArg (fun z => H.Adj (flip v i) z) hc).mpr h.symm)
     · exact Or.inl ⟨flip (flip v j) i, hopp, ho⟩
   · exact Or.inl ⟨v, hleft.symm, fun h => hl h.symm⟩
 
@@ -87,10 +91,16 @@ theorem blocker_support_card (G H : SimpleGraph (Cube n)) (v : Cube n)
     · have hm : flip v j ∈ D := by
         obtain ⟨y, hg, hn⟩ := hl
         exact hD (flip v j) y hg hn
-      simpa [f, b, hl, witness] using hm
+      have hb : b j = false := if_pos hl
+      change witness v i j (b j) ∈ D
+      rw [hb]
+      exact hm
     · obtain ⟨y, hg, hn⟩ := hh.resolve_left hl
       have hm := hD (flip (flip v j) i) y hg hn
-      simpa [f, b, hl, witness] using hm
+      have hb : b j = true := if_neg hl
+      change witness v i j (b j) ∈ D
+      rw [hb]
+      exact hm
   calc
     S.card = (S.image f).card := (Finset.card_image_of_injective S hi).symm
     _ ≤ D.card := Finset.card_le_card hs
