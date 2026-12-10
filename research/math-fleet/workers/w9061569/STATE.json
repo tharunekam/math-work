@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 confirmed live at operations registry revision 6070, owner w9061569-erdos552-lattice-20261207t0101z, checkpoint 5f15466ee51449533abc8119f57c715472546feb, expiry 2026-12-10T21:30:59.905072Z; guarded stock heartbeat follows.",
+  "coordination": "G23 designated owner confirmed at operations registry revision 6083, checkpoint 034f16e271ef6cfa340c844334d58f68a2bcd9ae, expiry 2026-12-10T22:26:06.319449Z; stock planner heartbeat follows.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1118,6 +1118,38 @@
         "surviving_arithmetic_profiles": 746,
         "repeat_byte_identical": true
       }
+    },
+    "g23_square_hub_concentration": {
+      "proof": "f5c10ff28ec524608fe4d6dae055666654dd84fa",
+      "audit_source": "6460e56209bbc09a215c7e5ad4a8a23803c2c793",
+      "audit_result": "cf5ba25caca079e80c918b75acfcc6ddd441f540",
+      "lean_source": "bdf86664c4b9e85f073fbe372ea6d4c9ebc47b16",
+      "workflow": "246acac686a1c118962b2467930dfc2614ee013a",
+      "scope": "Actual C4-free graph at even N=D^2 with degrees D-1,D,D+1 mean>=D. Clean H sole leave C partner is original neighbor; equal-degree commutator and C4-freeness force no cross hub edges. Hub count and centered propagation (A-I)(y+x)=delta+x²-3x-L(1+x) contradict m<=2D for D>=600; m>2D+K for D>=100(K+10)^3, including possible positive delta. Excludes entire prior small-middle range, gives Omega(D^(1/3)) excess. Does not exclude regular or lower-mean witnesses or wider spreads. No external novelty claim.",
+      "audit": {
+        "graphs": 8757,
+        "profiles": 4504,
+        "three_nonempty": 2867,
+        "clean_high": 1047,
+        "distinct_hub_pairs": 930,
+        "shared_hub_pairs": 255,
+        "propagation_checks": 28430,
+        "square_high_mean": 167,
+        "square_D4_profiles": 155,
+        "square_D4_candidates": 20349,
+        "scalar_threshold_checks": 19701,
+        "repeat_identical": true
+      },
+      "kernel": {
+        "run": 48653681722,
+        "job": 149535598225,
+        "declarations": 5,
+        "blob": "2d9ca60a7488a5220d253105657821ec87008bb6",
+        "sha256": "d2467abc805d6aa8ec1b29ececb69f389dbda41f12c2c77e1e231e60e7f1e0c5",
+        "receipt": "e103f2901c302a3d8f5d65015b4dbbd0c5d4dd96",
+        "original_ten_revalidated": "afee80a35911701a31023ed09b5c8de44d790443",
+        "status": "success; immutable/current source match; exact pinned command and allowed axioms preserved"
+      }
     }
   },
   "results": [
@@ -1467,8 +1499,8 @@
     }
   },
   "next_action": [
-    "At even square orders inspect balanced D-1,D,D+1 profiles with central class m=2D-4,2D-2,2D. Use exact retained residual and odd-neighborhood matching to force concentration of the middle incidence or derive a further graph-level obstruction. Also extend exact signed ledger to bounded larger spread and mean below D, and regular case; distinguish every family from universal nonexistence.",
-    "Recheck current registry and latest worker HEAD, preserve all existing source hashes and publication attribution; no duplicate proof dispatch or root claim."
+    "Investigate large-middle profiles and lower mean cases; exploit clean-hub concentration inequalities quantitatively beyond m=2D+O(D^(1/3)), and seek direct obstruction for regular and general minimum-degree graphs at actual H2 orders. No universal forbidden-order theorem yet.",
+    "Recheck current registry and branch; honor newer live owners, use existing W103 dependency; no duplicate publication/checker dispatch."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1627,28 +1659,35 @@
       "result_sha256": "b5c000b0bead071818660cb6290134f026d86555a8c5f1105f0f7e2ab3bbf414",
       "passed": true,
       "repeat_byte_identical": true
+    },
+    "g23_square_hub_concentration": {
+      "command": "node square_hub_concentration_audit.js | cmp - square_hub_concentration_audit.json",
+      "passed": true,
+      "repeat_byte_identical": true,
+      "execution": "Two deterministic exact JS executions in connected tool runtime; Number integer operations bounded on finite graph controls, BigInt on scalar threshold checks."
     }
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Exact actual-graph degree ledger and odd-degree strengthening at H2 square orders. Eleven new scalar declarations kernel-accepted, seventeen prior declarations revalidated. Full graph-level extraction and final count corollary mathematical only.",
+  "current_scope": "Square hub concentration theorem excludes all three previously surviving small-middle histograms, and yields a growing middle excess for every high-mean three-class profile. Five scalar declarations kernel-accepted; graph-level proof mathematical only.",
   "most_recent_pinned_check": {
-    "run": 48644953669,
-    "job": 149504382855,
+    "run": 48653681722,
+    "job": 149535598225,
     "status": "success",
-    "declarations": 6,
-    "source_commit": "1af4187bbbe27edb1388012b917bed363fd95059",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g23/three-class-parity-receipt.json"
+    "declarations": 5,
+    "source_commit": "246acac686a1c118962b2467930dfc2614ee013a",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g23/square-hub-concentration-compiler-receipt.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
-    "canonical_h2_fresh_match": true,
+    "canonical_h2_fresh_match": "429; immutable landing file path reconfirmed",
     "canonical_h3_blob": "3aca2c41407c418682101be0be1ff638353659c2",
-    "canonical_h3_fresh_match": "429, immutable landing receipt 50306 Cameron-Lyons read",
+    "canonical_h3_fresh_match": "429; immutable replacement landing file path reconfirmed",
     "prior_attribution_preserved": "H2 tharunekam receipt 36646, H3 replacement Cameron-Lyons receipt 50306",
-    "root": "Open on current public record and canonical exact proof path 404",
-    "w121": "47718911940 compile failure/archive success; 47718378237 compile success, read-only rechecked.",
-    "w103": "Preserve existing PR 328/dependent intake; no duplicate submission."
+    "root": "Public problem freshly open; canonical file read 429, not independently confirmed absent",
+    "w121": "Owner 47718911940 compile failed, archive success; independent 47718378237 compile success; read-only",
+    "w103": "Preserve existing PR 328/dependent intake; no duplicate submission.",
+    "signed_api": "Both original submission URLs inaccessible; no new filing"
   },
   "formalization": {
     "g23_binary_rank_profile": {
