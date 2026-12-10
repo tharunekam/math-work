@@ -111,7 +111,13 @@ receipt = {
 started = time.monotonic()
 try:
     failures = []
+    requires = {"ClassifierNoMiddle":["ClassifierCoordinates","ClassifierIncidenceMatching"],
+                "ClassifierFiveOfCut":["ClassifierNoMiddle","ClassifierValidFrame"]}
     for module, source in targets:
+        if any(not (results/(dep+".olean")).is_file() for dep in requires.get(module, [])):
+            print("Blocked by an earlier failed dependency:",module,flush=True)
+            failures.append((module,"dependency not built"))
+            continue
         shutil.copy2(source, results / source.name)
         try:
             pinned_programs.compile_module(module, source, results, timeout=900)
