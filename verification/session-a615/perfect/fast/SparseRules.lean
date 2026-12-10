@@ -96,7 +96,7 @@ theorem Ok.missing (h : Ok R q) (test : q.missing s x y = true) :
     have bit := h.subU s y (show z ∈ neighbors R s y from mem_filter.mpr ⟨mem_univ _,e⟩)
     exact hit bit bit
   · rintro m ⟨a,b⟩
-    exact exclude m (touch a) (touch b)
+    exact exclude m (touch a) (by rw [Nat.and_comm]; exact touch b)
 
 end Cage70.Strip.Search
 #print axioms Cage70.Strip.Search.Ok.noExtra

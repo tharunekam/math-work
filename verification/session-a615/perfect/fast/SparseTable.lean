@@ -53,7 +53,7 @@ theorem SymmI.add {a : Table} (h : SymmI a) (s : Bool) (x y : V) :
   intro t i j
   simp only [Table.addI, Table.put_iff]
   rw [h t i j]
-  cases t <;> cases s <;> simp [or_assoc, or_comm, or_left_comm]
+  cases t <;> cases s <;> simp [and_comm]
 
 structure Data where
   g : Table := {}
