@@ -12,7 +12,7 @@ These are support results for the finite-prime sieve. Neither module asserts a r
 
 ## Verification status at this checkpoint
 
-UNVERIFIED_CANDIDATES. Two independent integer reconstructions and a separate static Lean/harness review pass. A source-bound hosted job is being launched. Do not mark a module PROVED until its actual strict compilation, explicit type/axiom reports and fresh native kernel replay succeed. Partial module successes are recorded separately; the aggregate requires both.
+UNVERIFIED_CANDIDATES. Two independent integer reconstructions and a separate static Lean/harness review pass. A source-bound hosted job is being launched. Do not mark a module PROVED until its actual strict compilation, explicit type/axiom reports and fresh native kernel replay succeed. Partial module successes are recorded separately; the aggregate requires all three.
 
 Exact pins:
 
@@ -21,7 +21,7 @@ Exact pins:
 - Formal-conjectures manifest: `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
 - Linux compiler archive SHA256: `890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235`.
 
-The session-owned workflow pins the source commit, compiler archive, compiler version, Mathlib and formal manifest. It compiles with fatal warnings, audits all eleven exported theorem names against only propext/Classical.choice/Quot.sound, and runs `leanchecker --fresh --verbose` separately for each exact module. This is native fresh-kernel replay, not an external verifier or the official registered-target checker. The receipt states those limits explicitly.
+The session-owned workflow pins the source commit, compiler archive, compiler version, Mathlib and formal manifest. It compiles with fatal warnings, audits all sixteen exported theorem names against only propext/Classical.choice/Quot.sound, and runs `leanchecker --fresh --verbose` separately for each exact module. This is native fresh-kernel replay, not an external verifier or the official registered-target checker. The receipt states those limits explicitly.
 
 Every command, exit, raw stdout/stderr, source digest and object digest is retained. The workflow always uploads receipts and prints the complete receipt and raw command logs, so an executor outage does not make verification evidence inaccessible. Receipt-only and ledger changes do not trigger a new job.
 
@@ -41,3 +41,7 @@ The generator checks the exact original Git blob before parsing its literal list
 The two prime/order scopes remain claimed by this session until a final release or transfer in SWARM_STATE.md. a639 retains its digit/counting/finite-schedule scopes and a62e retains the axis/CRT scopes. No upstream PR is appropriate for these helpers as a substitute for the registered theorem.
 
 The local filesystem exhausted capacity, then the executor stopped launching commands. A minimal native pull/rebase had succeeded before the outage. Subsequent writes use freshly fetched parents and non-forced expected-head Git ref updates, followed by readback; other sessions' files and ledger text are retained.
+
+## Three-module interface checkpoint
+
+The added SunPrimeOrderBridge062e module discharges the original coefficient cases alpha=1 or4 and selects a separately indexed optional forbidden residue for every prime/order row. Its five declarations have an independent static review. The complete verifier now audits sixteen named theorems and three source modules. The first two-module job was superseded while queued with no steps; no acceptance is inferred. The original generic and numerical source blobs are unchanged. See bridge-independent-review.json and generator-reproduction.json for the exact source-bound additional checks.

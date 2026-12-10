@@ -1,0 +1,32 @@
+{
+  "session": "sess-20261210-0106-062e",
+  "reviewer_task": "prime_certificate",
+  "review_kind": "independent_static_source_review",
+  "status": "PASS_STATIC_REVIEW_AWAITING_NATIVE_CHECK",
+  "reviewed_git_blob": "cbc2b55220193e20f26744baeb5f0a49088e471c",
+  "path": "lemmas/SunPrimeOrderBridge062e.lean",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "reviewed_public_declarations": [
+    "SunPrimeOrderBridge062e.row_not_dvd_nine",
+    "SunPrimeOrderBridge062e.row_not_dvd_coefficient",
+    "SunPrimeOrderBridge062e.row_order_positive",
+    "SunPrimeOrderBridge062e.row_bad_empty_or_unique_residue",
+    "SunPrimeOrderBridge062e.exists_forbidden_family"
+  ],
+  "findings": [
+    "The lower bound p>=7 and prime p imply p does not divide9: a divisor of3*3 divides3, contradicting Nat.le_of_dvd.",
+    "The two coefficient choices1 and4 are positive and smaller than every listed prime, so a listed prime cannot divide either coefficient.",
+    "The positive actual order is transported to the literal row modulus only by rows_sound's order equality.",
+    "The bad-exponent predicate uses ring subtraction in ZMod p, retaining arbitrary natural n,beta,d.",
+    "The optional forbidden-class family is indexed by the whole prime/order pair; distinct primes with equal orders are not collapsed.",
+    "Option.some equality and the classical choice witness are used with the correct equality orientation and dependent Fin modulus.",
+    "The bridge makes no claim that simultaneous survivors exist and does not assert registered H2 or the root."
+  ],
+  "limitations": [
+    "Neither Lean compilation nor independent kernel replay was available to this reviewer.",
+    "The direct Lean equality with the original a639 table remains an integration task; current literal-row identity is source-authenticated.",
+    "No concrete pinned-source evidence proved that the frozen numerical tail `all_goals reduce_mod_char <;> decide` causes an unused-tactic warning. Await the actual strict compiler before changing it."
+  ],
+  "native_check_performed": false
+}

@@ -33,6 +33,13 @@ MODULES = [
         "SunPrimeOrderData062e.rows_complete",
         "SunPrimeOrderData062e.prime_order_table",
     ]),
+    ("lemmas.SunPrimeOrderBridge062e", [
+        "SunPrimeOrderBridge062e.row_not_dvd_nine",
+        "SunPrimeOrderBridge062e.row_not_dvd_coefficient",
+        "SunPrimeOrderBridge062e.row_order_positive",
+        "SunPrimeOrderBridge062e.row_bad_empty_or_unique_residue",
+        "SunPrimeOrderBridge062e.exists_forbidden_family",
+    ]),
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 FLAGS = ["-j1", "-DwarningAsError=true", "-DElab.async=false",
@@ -208,7 +215,7 @@ def main():
             destination.write_bytes(raw)
             active["sha256"], active["bytes"] = sha(destination), len(raw)
             obj = destination.with_suffix(".olean")
-            run([lean, *FLAGS, "--json", "-o", obj, path], project, "compile-" + str(number), timeout=(360 if number == 1 else 720))
+            run([lean, *FLAGS, "--json", "-o", obj, path], project, "compile-" + str(number), timeout=(720 if number == 2 else 360))
             active["compile_exit_code"], active["olean_sha256"] = 0, sha(obj)
             save()
 

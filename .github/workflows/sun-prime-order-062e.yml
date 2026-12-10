@@ -6,6 +6,7 @@ on:
     paths:
       - lemmas/SunPrimeOrder062e.lean
       - lemmas/SunPrimeOrderData062e.lean
+      - lemmas/SunPrimeOrderBridge062e.lean
       - verification/pointwise-representability/session-062e/check.py
       - .github/workflows/sun-prime-order-062e.yml
 
@@ -33,6 +34,7 @@ jobs:
           sparse-checkout: |
             /lemmas/SunPrimeOrder062e.lean
             /lemmas/SunPrimeOrderData062e.lean
+            /lemmas/SunPrimeOrderBridge062e.lean
             /verification/pointwise-representability/session-062e/check.py
             /.github/workflows/sun-prime-order-062e.yml
       - name: Check out the exact Mathlib source and manifest
@@ -64,6 +66,7 @@ jobs:
           python3 -m py_compile sources/verification/pointwise-representability/session-062e/check.py
           git -C sources rev-parse HEAD | tee receipts/source-commit.txt
           sha256sum sources/lemmas/SunPrimeOrder062e.lean sources/lemmas/SunPrimeOrderData062e.lean \
+            sources/lemmas/SunPrimeOrderBridge062e.lean \
             sources/verification/pointwise-representability/session-062e/check.py \
             sources/.github/workflows/sun-prime-order-062e.yml > receipts/source-sha256.txt
           curl --fail --location --retry 3 --max-time 450 \
@@ -92,7 +95,7 @@ jobs:
             Mathlib/Tactic/ReduceModChar.lean \
             Mathlib/Tactic/NormNum/Prime.lean \
             Mathlib/Tactic/NormNum.lean)
-      - name: Check the generic module completely before the numerical certificate
+      - name: Check each module completely before compiling its dependents
         timeout-minutes: 46
         shell: bash
         run: |
@@ -137,11 +140,12 @@ jobs:
             receipts/
             sources/lemmas/SunPrimeOrder062e.lean
             sources/lemmas/SunPrimeOrderData062e.lean
+            sources/lemmas/SunPrimeOrderBridge062e.lean
             sources/verification/pointwise-representability/session-062e/check.py
             sources/.github/workflows/sun-prime-order-062e.yml
           if-no-files-found: warn
           retention-days: 30
-      - name: Require full acceptance of both owned modules
+      - name: Require full acceptance of all three owned modules
         if: always()
         shell: bash
         run: |
@@ -150,7 +154,7 @@ jobs:
           from pathlib import Path
           data = json.loads(Path("receipts/receipt.json").read_text())
           assert data["state"] == "accepted" and data["exit_code"] == 0
-          assert len(data["sources"]) == 2
+          assert len(data["sources"]) == 3
           assert all(row["state"] == "accepted" and row["compile_exit_code"] == 0
                      and row["fresh_kernel_replay"] == "passed" and row["kernel_exit_code"] == 0
                      for row in data["sources"])
