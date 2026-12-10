@@ -1,0 +1,18 @@
+{
+  "case": 5,
+  "command": [
+    "lean",
+    "--root=.",
+    "-j1",
+    "-M1800",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "-o",
+    "KernelCase5.olean",
+    "KernelCase5.lean"
+  ],
+  "elapsed_seconds": 17.50274347100003,
+  "exit_code": 1,
+  "stdout": "KernelCase5.lean:4:69: error: Tactic `decide` failed for proposition\n  ExactTrieNumeric.success \u27e85, \u22ef\u27e9 = true\nbecause its `Decidable` instance\n  instDecidableEqBool (ExactTrieNumeric.success \u27e85, \u22ef\u27e9) true\ndid not reduce to `isTrue` or `isFalse`.\n\nReduction got stuck at the `Decidable` instance\n  match ExactTrieNumeric.success \u27e85, \u22ef\u27e9, true with\n  | false, false => isTrue \u22ef\n  | false, true => isFalse \u22ef\n  | true, false => isFalse \u22ef\n  | true, true => isTrue \u22ef\n'case5' depends on axioms: [propext, sorryAx, Quot.sound]\n",
+  "stderr": ""
+}

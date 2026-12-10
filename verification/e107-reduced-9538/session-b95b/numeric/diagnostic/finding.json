@@ -1,0 +1,33 @@
+{
+  "status": "diagnostic only; v1 numerical kernel probes not accepted",
+  "pinned_lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Elab/Tactic/Decide.lean",
+  "source_git_blob_sha": "929dd0a01dc12e7df21860ef791f6a2cf2a038c0",
+  "finding": "doKernel catches any exception from mkAuxLemma. Its diagnostic then attempts meta reduction. Unless meta reduction reaches isTrue or itself throws, diagnose replaces the original kernel exception with a generic decidability-reduction message. Therefore the observed v1 did-not-reduce message does not establish an opaque computational constant.",
+  "isolated_successes": [
+    "Complete/Decidable wrapper minimal Init example strict compiler exit0",
+    "PArray.depth 9538 = 14 by decide +kernel strict compiler exit0; no axioms"
+  ],
+  "resource_limits": [
+    {
+      "probe": "StageProbes",
+      "outcome": "OS killed, exit137, no Lean messages",
+      "memory_limit_mib": 1800,
+      "timeout_seconds": 180
+    },
+    {
+      "probe": "ReduceCase0",
+      "outcome": "wall timeout124, no Lean messages",
+      "memory_limit_mib": 1600,
+      "timeout_seconds": 120
+    },
+    {
+      "probe": "RawSizeProbe",
+      "outcome": "OS killed, exit137, no Lean messages",
+      "memory_limit_mib": 900,
+      "timeout_seconds": 60
+    }
+  ],
+  "throw_interposition": "Diagnostic preload produced no exception records, likely because the release shared library does not expose __cxa_throw dynamically. It establishes no exception cause and is not verification evidence.",
+  "conclusion": "No opaque, partial, noncomputable, or classical computational constant was identified. Parent subsequently obtained strict compilation and independent kernel replay with on-demand packed base lookup. The failed eager-trie tests are not accepted proofs; their generated sorryAx results are errors, not evidence."
+}

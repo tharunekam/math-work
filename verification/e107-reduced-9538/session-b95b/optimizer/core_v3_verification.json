@@ -1,0 +1,63 @@
+{
+  "session_id": "sess-20261210-0027-b95b",
+  "status": "GENERIC_CORE_ACCEPTED",
+  "recorded_at": "2026-12-10T00:52:58.636894+00:00",
+  "files": [
+    {
+      "path": "lemmas/E107SessionB95b/optimized_array_v3.lean",
+      "sha256": "333de53005599cab156c8f9a7e2e5c9c7529f65e956e2f386380313ec09def44"
+    },
+    {
+      "path": "lemmas/E107SessionB95b/optimized_checker.lean.inc",
+      "sha256": "b5c1b83d8f8763652c4cf2c291a01571ddafd26df0909856734f4ace8241f9e2"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-b95b/optimizer/integrated_core_v3_test.lean",
+      "sha256": "d2c160c0f9775c00ba67ef8a3fa4bb54c4131a561efad7c747995fa614bdb3ac"
+    }
+  ],
+  "compiler": {
+    "command": [
+      "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+      "-j1",
+      "-M700",
+      "-DwarningAsError=true",
+      "--root=.",
+      "-o",
+      "integrated_core_v3_test.olean",
+      "integrated_core_v3_test.lean"
+    ],
+    "cwd": "verification/e107-reduced-9538/session-b95b/optimizer",
+    "seconds": 15.354677923999589,
+    "exit_code": 0,
+    "stdout": "'E107Optimized.Resolution.traceChecks_sound' depends on axioms: [propext, Quot.sound]\n'E107Optimized.Resolution.valid_of_array_case' depends on axioms: [propext, Quot.sound]\n'E107Optimized.Resolution.valid_more' depends on axioms: [propext, Quot.sound]\n'E107Optimized.Trie.all_update' does not depend on any axioms\n",
+    "stderr": ""
+  },
+  "independent_kernel": {
+    "command": [
+      "leanchecker",
+      "-v",
+      "integrated_core_v3_test"
+    ],
+    "cwd": "verification/e107-reduced-9538/session-b95b/optimizer",
+    "seconds": 1.0997684940002728,
+    "exit_code": 0,
+    "stdout": "replaying integrated_core_v3_test\n",
+    "stderr": ""
+  },
+  "profile": {
+    "kind": "TrieBenchV3",
+    "command": [
+      "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+      "-j1",
+      "-M700",
+      "-DwarningAsError=true",
+      "verification/e107-reduced-9538/session-b95b/optimizer/eval_profiles/TrieBenchV3.lean"
+    ],
+    "seconds": 5.241736140999819,
+    "exit_code": 0,
+    "stdout": "'_private.verification.\u00abe107-reduced-9538\u00bb.\u00absession-b95b\u00bb.optimizer.eval_profiles.TrieBenchV3.0.checked' does not depend on any axioms\n",
+    "stderr": ""
+  },
+  "scope": "Generic structure and trusted resolution checked; full990 numerical obligations and current official stock check remain pending"
+}

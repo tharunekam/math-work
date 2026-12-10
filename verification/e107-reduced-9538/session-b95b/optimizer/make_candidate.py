@@ -14,6 +14,25 @@ from pathlib import Path
 import re
 
 
+def render_shift_cut(source: str) -> str:
+    original = (
+        "def Clause.cut (a b : Clause) (p : Nat) : Clause :=\n"
+        "  ⟨(a.pos ^^^ (2 ^ p)) ||| b.pos, a.neg ||| (b.neg ^^^ (2 ^ p))⟩"
+    )
+    replacement = (
+        "def Clause.cut (a b : Clause) (p : Nat) : Clause :=\n"
+        "  ⟨(a.pos ^^^ ((1 : Nat) <<< p)) ||| b.pos, a.neg ||| (b.neg ^^^ ((1 : Nat) <<< p))⟩"
+    )
+    assert source.count(original) == 1
+    source = source.replace(original, replacement)
+    start = source.index("theorem Clause.holds_cut ")
+    stop = source.index("\ndef pivot", start)
+    block = source[start:stop]
+    assert block.count("[cut, Nat.testBit_") == 4
+    block = block.replace("[cut, Nat.testBit_", "[cut, Nat.one_shiftLeft, Nat.testBit_")
+    return source[:start] + block + source[stop:]
+
+
 def render(original: str, array_source: str) -> str:
     start = original.index("namespace OMA.E107TraceSolver\n")
     stop = original.index("\nend OMA.E107TraceSolver", start)
@@ -100,14 +119,32 @@ def main() -> None:
     parser.add_argument("array", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--checker", type=Path)
+    parser.add_argument("--lazy-checker", type=Path)
+    parser.add_argument("--fast-pivot", type=Path)
+    parser.add_argument("--shift-cut", action="store_true")
     parser.add_argument("--split-window-goals", action="store_true")
     args = parser.parse_args()
     raw = args.source.read_bytes()
     original = raw.decode()
     assert hashlib.sha256(raw).hexdigest() == "26ecbd332c473bb4bc3ac52147a44ca009ea9d33ae599e022a9a804675afb3cb"
     rendered = render(original, args.array.read_text())
+    if args.fast_pivot:
+        pivot_source = args.fast_pivot.read_text()
+        pivot_body = pivot_source.split("namespace Fleet107\n", 1)[1].split("\nend Fleet107", 1)[0].strip()
+        old_pivot = "def pivotIndex (mask : Nat) : Nat := mask.log2"
+        assert rendered.count(old_pivot) == 1
+        rendered = rendered.replace(old_pivot, pivot_body)
+    if args.shift_cut:
+        rendered = render_shift_cut(rendered)
+    assert not (args.checker and args.lazy_checker)
     if args.checker:
         rendered = render_checker(rendered, args.checker.read_text())
+    if args.lazy_checker:
+        rendered = render_checker(rendered, args.lazy_checker.read_text())
+        rendered = rendered.replace("E107Optimized.Resolution", "E107Optimized.LazyResolution")
+        rendered = rendered.replace(
+            "private def selectedTree := E107Optimized.PArray.ofArray selectedBase",
+            "private def selectedTree := E107Optimized.LazyResolution.ofArray selectedBase")
     if args.split_window_goals:
         rendered, count = re.subn(
             r"(private theorem e107Window_\d+_\d+ : E107Window e107DispatchCase \d+ \d+ := )by decide \+kernel",
@@ -123,8 +160,10 @@ def main() -> None:
         "source_sha256": hashlib.sha256(raw).hexdigest(),
         "rendered_sha256": hashlib.sha256(out).hexdigest(),
         "rendered_bytes": len(out),
-        "changed_scope": "persistent untrusted trace reconstruction and sound trie replay" if args.checker else "untrusted SAT trace reconstruction only",
+        "changed_scope": "persistent untrusted reconstruction with lazy original-clause replay" if args.lazy_checker else "persistent untrusted trace reconstruction and sound trie replay" if args.checker else "untrusted SAT trace reconstruction only",
         "split_window_goals": args.split_window_goals,
+        "fast_pivot": bool(args.fast_pivot),
+        "shift_cut": args.shift_cut,
         "kernel_status": "UNVERIFIED",
     }, indent=2))
 

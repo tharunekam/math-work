@@ -1,0 +1,32 @@
+function encode16(){
+ const n=16,ids=new Map,clauses=[],stateName=(name,...xs)=>name+xs.join(',');
+ function id(name,...xs){const k=stateName(name,...xs);if(!ids.has(k))ids.set(k,ids.size+1);return ids.get(k)}
+ const O=(a,b,c)=>id('o',a,b,c),U=(a,c,d)=>id('u',a,c,d),V=(a,c,d)=>id('v',a,c,d),Z=(a,d,e)=>id('z',a,d,e),M=(a,d)=>id('m',a,d),put=(...xs)=>clauses.push(xs);
+ for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)O(a,b,c);
+ for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)for(let d=c+1;d<n;d++){
+  const g=[O(a,b,c),O(a,b,d),O(a,c,d),O(b,c,d)];
+  for(let j=0;j<4;j++){const t=g.filter((_,i)=>i!==j);put(-t[0],t[1],-t[2]);put(t[0],-t[1],t[2])}
+  put(-g[0],-g[3],U(a,c,d));put(g[0],g[3],V(a,c,d));
+ }
+ for(let a=0;a<n;a++)for(let c=a+2;c<n;c++)for(let d=c+1;d<n;d++){
+  const u=U(a,c,d),v=V(a,c,d);put(-u,M(a,d));put(-v,-M(a,d));put(-u,O(a,c,d));put(-v,-O(a,c,d));
+  for(let e=d+1;e<n;e++){put(-u,-O(c,d,e));put(-v,O(c,d,e),Z(a,d,e))}
+ }
+ for(let a=0;a<n;a++)for(let d=a+3;d<n;d++)for(let e=d+1;e<n;e++){
+  const z=Z(a,d,e);for(let b=a+1;b<e;b++)put(-z,-O(a,b,e));
+  for(let f=e+1;f<n;f++)put(-z,O(d,e,f));
+ }
+ put(O(6,7,8));put(O(6,7,9));put(-O(6,8,9));put(-O(7,8,9));
+ return {vars:ids.size,clauses,ids}
+}
+function admissible(n=16) {
+ const m=n-2, out=[];
+ for(let w=0;w<1<<m;w++){
+  if((w>>6&1)!==1||(w>>7&1)!==0)continue;
+  let pos=0,neg=0,good=true;
+  for(let i=0;i<m;i++){if(w>>i&1){pos++;neg=0}else{neg++;pos=0}if(pos>=3||neg>=4){good=false;break}}
+  if(good)out.push(w);
+ }
+ return out;
+}
+export {encode16,admissible};
