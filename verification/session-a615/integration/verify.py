@@ -92,7 +92,11 @@ old_path = [str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pat
 os.environ["LEAN_PATH"] = os.pathsep.join([str(lake_lib), *old_path])
 replay = Path("isolated_replay").resolve()
 replay.mkdir()
+# The pinned verifier checks both git commits from its working directory
+# after each compilation. Retain access to the original dependency checkout.
+(replay/".lake").symlink_to(Path(".lake").resolve(), target_is_directory=True)
 os.chdir(replay)
+assert pinned_programs.verify_environment() == compiler
 artifacts = [[16358009564,"hall-proof","6ceb2f5d11ee12c020654bf526a22c69f205cf8f163363ff804547af80884398"],
              [16360288866,"hall-4732","aa7ba3c275932cba7dea5721a3a49004adbf803fb3e01d4d5ad54c61189096b3"],
              [16264291796,"w878-program-accepted-M4412","2a459abd1593b15009d9f1d7a77835513871bcb402e81ae503ee6978bf97cd1f"],[16263919441,"w878-program-accepted-M4414","433334211f6acd2bd92511ba0ef53a04a8e8d279a34c08dc3395a5269209468a"],[16260883900,"w878-program-accepted-M4382","eb7995f0e37fb13704a3a44d461c7334d6ebaaf6d5399221332d48587c3b92a3"],[16255642752,"w878-program-accepted-M4398","32088603df2da9486a847462e7857295e29a80c080689909f09e147c3f73dccd"],[16147918494,"w878-program-M4702-L0","2007f5b34c569770d65a528e277a48139acd9861bf51fe5b234d5a469b97555e"],[16137616873,"w878-program-M4459-L0","2f6a991461c4db720bf262b61f18b4439f92d96a368538b18455742a131b4f35"],[16134710055,"w878-program-M4412-L0","09e2526f6eb7722e632a89b07999d2b38ccefc32dd9c778f1b8dc588049b4872"],[16133021924,"w878-program-M4398-L0","29f03e72f9a246b270c440c05021c05d72b7b3689159d0b3c9e72712c02629d8"],[16132487663,"w878-program-M4414-L0","a0301fcdc6e4b5722be30ed0c1171c44b44d6deaa7877bea91f757cbcf28c8eb"],[16131042514,"w878-program-M4382-L0","40cdd57416bf7e9772c3590d33eed483ff66c17fe27fa483542d489c1bf4bdf9"],[16033811793,"w878-program-base","5f7b8d72d615125ced0f536f1098250fb0e5f84846ced006752b560f79c55fc9"]]
