@@ -1,0 +1,84 @@
+{
+  "run": 48540690878,
+  "job": 149131736145,
+  "checked_source": "86ff677f3def3d69baec04d7252910305c41832e",
+  "artifact": {
+    "metadata": [
+      {
+        "id": 16404343580,
+        "name": "w863-scheme-points-48540690878-1",
+        "size_in_bytes": 34990,
+        "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16404343580",
+        "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16404343580/zip",
+        "expired": false,
+        "created_at": "2026-12-10T12:14:51Z",
+        "expires_at": "2026-12-24T12:14:49Z",
+        "updated_at": "2026-12-10T12:14:51Z",
+        "digest": "sha256:2d5138fa70e7f597da8aeba30a68aa171a0dd56abb0f070837b1557176692c4d",
+        "workflow_run": {
+          "id": 48540690878,
+          "repository_id": 1481102258,
+          "head_repository_id": 1481102258,
+          "head_branch": "research/math-fleet/w863",
+          "head_sha": "86ff677f3def3d69baec04d7252910305c41832e"
+        }
+      }
+    ],
+    "native_upload_sha256": "2d5138fa70e7f597da8aeba30a68aa171a0dd56abb0f070837b1557176692c4d",
+    "digest_matches": true,
+    "archive_bytes_independently_replayed": false
+  },
+  "strict_passes": 105,
+  "changed_pass_records": [],
+  "additional_distinct_theorems": 0,
+  "failed_compile_records": [
+    {
+      "module": "W863RegisteredSchemePairs",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863RegisteredSchemePairs.olean",
+        "W863RegisteredSchemePairs.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863RegisteredSchemePairs.lean:47:8: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n",
+      "stderr": ""
+    },
+    {
+      "module": "W863ProjectiveDimension",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863ProjectiveDimension.olean",
+        "W863ProjectiveDimension.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863ProjectiveDimension.lean:66:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ↑(polynomialLocus P)\nin the target expression\n  (Over.Hom.left (ClosedComplexLocus.inclusion (ambient n) (polynomialLocus P))) (OrderDual.ofDual x) ∈\n    polynomialLocus P\n\nn : ℕ\nP : Set (Poly n)\nx : (↥(closedScheme P).left)ᵒᵈ\nz : ProjectiveSpectrum (Grading n) := (inclusionToProj P) (OrderDual.ofDual x)\n⊢ (Over.Hom.left (ClosedComplexLocus.inclusion (ambient n) (polynomialLocus P))) (OrderDual.ofDual x) ∈\n    polynomialLocus P\nW863ProjectiveDimension.lean:74:4: error: 'change' tactic failed, pattern\n  (inclusionToProj P) (OrderDual.ofDual x) ≤ (inclusionToProj P) (OrderDual.ofDual y) ↔\n    OrderDual.ofDual y ≤ OrderDual.ofDual x\nis not definitionally equal to target\n  affinePoint x ≤ affinePoint y ↔ x ≤ y\n",
+      "stderr": ""
+    },
+    {
+      "module": "W863BernsteinChains",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863BernsteinChains.olean",
+        "W863BernsteinChains.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863BernsteinChains.lean:20:0: error: automatically included section variable(s) unused in theorem `W863BernsteinChains.image_single`:\n  [NormedSpace ℝ F]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [NormedSpace ℝ F] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW863BernsteinChains.lean:36:0: error: automatically included section variable(s) unused in theorem `W863BernsteinChains.image_preimage`:\n  [NormedSpace ℝ F]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [NormedSpace ℝ F] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n",
+      "stderr": ""
+    }
+  ],
+  "note": "No additional names counted; repeated passes excluded."
+}

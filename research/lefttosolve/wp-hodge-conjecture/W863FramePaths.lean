@@ -40,7 +40,11 @@ theorem eval_det {n : ℕ} (A : Frame n) (z : ℂ) :
   ext i j
   change Polynomial.eval z ((1 - Polynomial.X) * Polynomial.C ((1 : Frame n) i j) +
     Polynomial.X * Polynomial.C (A i j)) = _
-  simp [pencil, mul_comm]
+  change Polynomial.eval z ((1 - Polynomial.X) * Polynomial.C ((1 : Frame n) i j) +
+    Polynomial.X * Polynomial.C (A i j)) =
+    (1 - z) * (1 : Frame n) i j + z * A i j
+  simp only [Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul,
+    Polynomial.eval_one, Polynomial.eval_X, Polynomial.eval_C]
 
 /-- The parameter moves in the complex plane around the finitely many singular points
 of the matrix pencil. Its endpoints are the identity and the prescribed frame. -/

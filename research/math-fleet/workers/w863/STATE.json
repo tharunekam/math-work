@@ -248,7 +248,9 @@
       "W863SegreAffine",
       "W863SegreChartCover",
       "W863FrameAction",
-      "W863ProjectiveTransform"
+      "W863ProjectiveTransform",
+      "W863ProductDeformation",
+      "W863FramedCutoff"
     ],
     "remaining": "Construct one small algebraic support for every diagonal rational class in an arbitrary smooth projective variety, and obtain kernel confirmations of the pending helper modules.",
     "manifest": "research/lefttosolve/wp-hodge-conjecture/modules.json",
@@ -1294,7 +1296,17 @@
       "W863ProjectiveTransform.image_eq_act",
       "W863ProjectiveTransform.image_mono",
       "W863ProjectiveTransform.projAlg_image",
-      "W863ProjectiveTransform.smallSupport_image"
+      "W863ProjectiveTransform.smallSupport_image",
+      "W863ProductDeformation.Board",
+      "W863ProductDeformation.threshold",
+      "W863ProductDeformation.continuous_threshold",
+      "W863ProductDeformation.good",
+      "W863ProductDeformation.skeleton",
+      "W863ProductDeformation.forget",
+      "W863ProductDeformation.mem_good_iff",
+      "W863ProductDeformation.deformation",
+      "W863FramedCutoff.transformed_good_iff",
+      "W863FramedCutoff.transformed_good_first"
     ],
     "baseline_evidence": "research/lefttosolve/wp-hodge-conjecture/receipts/47657338348/evidence.json",
     "small_cycle_class": "The iterates preserve support and cyclehood; a telescoping chain in the same space bounds the difference. Small simplices have strictly controlled diameter. Independent finite arithmetic checks accompany the source; Lean kernel verdict pending.",
@@ -5058,6 +5070,49 @@
       "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48530831768/native-receipt.json",
       "checked_source": "0c17e4a150e02217bb06e66cb89a4430a9841794",
       "run": 48530831768,
+      "blob": "9831cb8d80bdf16b753c43f948796d0502a3d813",
+      "verdict": "accepted",
+      "new_registered_theorems": 0
+    },
+    "native_helpers_48540690907": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48540690907/native-receipt.json",
+      "run": 48540690907,
+      "checked_source": "86ff677f3def3d69baec04d7252910305c41832e",
+      "strict_passes": 154,
+      "additional_distinct_theorems": 5,
+      "theorems": [
+        "W863ProductDeformation.continuous_threshold",
+        "W863ProductDeformation.mem_good_iff",
+        "W863ProductDeformation.deformation",
+        "W863FramedCutoff.transformed_good_iff",
+        "W863FramedCutoff.transformed_good_first"
+      ],
+      "repairs": [
+        {
+          "path": "research/lefttosolve/wp-hodge-conjecture/W863FramePaths.lean",
+          "old_blob": "3935424216001ed3b32f9342b65efe2451c79f0a",
+          "why": "Replace recursive unrestricted simplification with evaluation ring identities and explicit pencil expression.",
+          "status": "proposed; native verification pending"
+        },
+        {
+          "path": "research/lefttosolve/wp-hodge-conjecture/W863ProductTransport.lean",
+          "old_blob": "79d686e51173e4cfb18fc4ae0fa06c581cdd5a3b",
+          "why": "Use native-verified ProductDeformation's bundled continuous-map constructor pattern for the transport homotopy.",
+          "status": "proposed; native verification pending"
+        }
+      ]
+    },
+    "native_scheme_48540690878": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48540690878/native-receipt.json",
+      "run": 48540690878,
+      "checked_source": "86ff677f3def3d69baec04d7252910305c41832e",
+      "strict_passes": 105,
+      "additional_distinct_theorems": 0
+    },
+    "native_stock_replay_48540690754": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48540690754/native-receipt.json",
+      "run": 48540690754,
+      "checked_source": "86ff677f3def3d69baec04d7252910305c41832e",
       "blob": "9831cb8d80bdf16b753c43f948796d0502a3d813",
       "verdict": "accepted",
       "new_registered_theorems": 0

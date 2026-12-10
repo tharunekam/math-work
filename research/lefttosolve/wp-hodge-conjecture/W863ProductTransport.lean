@@ -44,10 +44,11 @@ theorem transport (h : B ≃ₜ X) (S T : Set B) (r : C(S, T))
         ((ContinuousMap.inclusion (image_subset h T)).comp R) := by
   obtain ⟨H⟩ := H
   let R := (fromParameter h T).comp (r.comp (toParameter h S))
-  refine ⟨R, ⟨{ toFun := fun tu => h (H (tu.1, toParameter h S tu.2)),
-    continuous_toFun := h.continuous.comp (H.continuous.comp
-      (continuous_fst.prodMk ((toParameter h S).continuous.comp continuous_snd))),
-    map_zero_left := ?_, map_one_left := ?_ }⟩⟩
+  let M : C(unitInterval × ambientImage h S, X) :=
+    ⟨fun tu => h (H (tu.1, toParameter h S tu.2)),
+      h.continuous.comp (H.continuous.comp
+        (continuous_fst.prodMk ((toParameter h S).continuous.comp continuous_snd)))⟩
+  refine ⟨R, ⟨⟨M, ?_, ?_⟩⟩⟩
   · intro u
     exact (congrArg h (H.map_zero_left (toParameter h S u))).trans (h.apply_symm_apply _)
   · intro u
