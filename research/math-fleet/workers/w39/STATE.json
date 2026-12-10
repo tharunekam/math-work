@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261210t0008z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-10T00:16:00Z",
+  "updated_at": "2026-12-10T00:29:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Exploit collision-divisor profiles for optimized multiplier weights and conditional fibers; pursue full proof or complete counterexample. Do not file partial results.",
+  "next_action": "Use weight-independent collision vectors to optimize odd conditional laws and prove stronger global admissibility or a genuine complete counterexample; do not file partial results.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 38: factorization-free exact primitive-cofactor collision filtration; 894 cofactor partitions cross-checked; 91 long-period odd nonzero coordinates with no short coordinate, 74 with one short coordinate; even unchanged 145. Root unresolved.",
+  "research_checkpoint": "Generation 38: exact cofactor collision filtration and reusable weighted conditional vectors. Odd long-period cutoff 91, even 154 (no short nonzero coordinates); one short: odd 74, even 128; even two short: 108. Full target unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "Written collision-divisor theorem and exact arithmetic, including grouped-product cross-check, not Lean or independent analytical review.",
+  "theory_checkpoint": "Written deductions with exact arithmetic and independent collision/fiber cross-replay, not Lean or independent analytical review.",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -1877,5 +1877,57 @@
     "cross_partitions": 894,
     "result_sha256": "e6e5e76f9efef433c46fcabe792fe969f912f6f5e330e57a038e35aa43a0ae12",
     "root_proved": false
+  },
+  "generation38_conditional_vectors": {
+    "generation": 38,
+    "run_id": "w39-recovery-20261210t0008z",
+    "parent": "380faa8980bef2aa89c2d57ffe223c8edac7d1fb",
+    "scope": "Fixed-progression admissibility only, not universal positivity.",
+    "root_proved": false,
+    "lean_verified": false,
+    "independent_analytical_review": false,
+    "commands": [
+      "python vector_profiles.py",
+      "python check_fibers.py",
+      "python verify_conditional.py",
+      "python cross_conditional.py"
+    ],
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "uniform_replays": 1260,
+    "conditional_coefficient_replays": 9240,
+    "conditional_prime_mass_replays": 224,
+    "full_cross_replay": {
+      "rows": 16,
+      "period_bounds": 49766,
+      "prime_histograms": 859,
+      "cofactor_partitions": 398,
+      "capacities": 508
+    },
+    "even_no_short_cutoff": 154,
+    "even_one_short_cutoff": 128,
+    "even_two_short_cutoff": 108,
+    "even_zero_short_hit_bound": "4436068093981/1485013495680",
+    "git_blobs": {
+      "vector_profiles.py": "eb1cc91b678f581c80d7842a0840d503beaedcd0",
+      "check_fibers.py": "509733347e82451b6c879fa7fdfde255eaced3a3",
+      "verify_conditional.py": "12e19165eb3aa9aae5609faf951dc1cd63968778",
+      "cross_conditional.py": "6c7cb9b668326bd7ab4c68c9d03a4cf6e0e2a24a",
+      "conditional-result.json": "79b874c9b65b61b6aa414b2875111784f5cf56db"
+    },
+    "sha256": {
+      "vector_profiles.py": "f7e6841d8894d64de76552101e062df83d380c99d7394927f64239248706217d",
+      "check_fibers.py": "99f5f7e2293dc8e381ef8d720ffd7dfcb1e0eda0fc347fa8e3c54e04db467200",
+      "verify_conditional.py": "36d6a8a8e4066f16cff35e621c3312e21479ea71e63467ddd657504f1839e762",
+      "cross_conditional.py": "74d421f191e6d46a21eea711fe94b9864ce9fca144490d1a829d50516874b0c1",
+      "conditional-result.json": "b66bfcd6f0d73e19b77dacc5c5868d9de865a54f575e0ef99f8a88cf6e69d010"
+    },
+    "limitations": "Shared exact inventory and primitive parts from preceding work; independent fiber and collision implementations, not independent full analytical proof. Initial fraction-heavy cross timed out; integer-denominator rewrite completed. Odd conditional 92 discovery not established; no impossibility claim.",
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation38-collision-divisors/CONDITIONAL.md",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation38-collision-divisors/CONDITIONAL-RECEIPT.json"
   }
 }
