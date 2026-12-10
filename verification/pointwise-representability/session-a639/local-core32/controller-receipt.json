@@ -1,0 +1,399 @@
+{
+  "schema": "a639-observed-controller-receipt-v1",
+  "session": "sess-20261210-0037-a639",
+  "evidence_origin": "Reconstructed from exact machine-readable COMPILE_RESULT, AUDIT_RESULT, RUNTIME_READY and PACKET_META outputs returned to the controller. This is not the original raw-log archive.",
+  "execution_status": "All three full modules compiled with strict warnings, all32 explicitly named theorems passed axiom audits, and each complete module passed a separate leanchecker --fresh replay.",
+  "durability_limitation": "The executor disconnected during the first archive-export call. The original raw logs, compiled objects and completed archive were not transferred to durable storage before disconnection. Their observed hashes are retained below. Raw logs must be reproduced by rerunning the committed sources to obtain a complete downloadable verification artifact.",
+  "source_commit": "2882236bd19b53a7b6a36465e176a75ef3558218",
+  "official_checker_run": false,
+  "registered_problem_solved": false,
+  "external_verifier": false,
+  "kernel_replay_method": "Official Lean4.33.1 leanchecker in a separate process, replaying imported and defined declarations in a fresh empty environment. This is Lean's own kernel implementation, not an external independent implementation.",
+  "runtime": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lean_root": "/workspace/scratch/3f1898b75758/runtime/lean-4.33.1-linux",
+    "release_url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+    "release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "compressed_release_bytes": 570405234,
+    "all_archive_bytes_hashed_before_binary_execution": true,
+    "closure_modules": 150,
+    "closure_files": 750,
+    "base_selected_bytes": 254159220,
+    "closure_selected_bytes": 106256552,
+    "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "leanchecker_binary_sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0",
+    "base_receipt_sha256": "dde05ac540588e32ceb20323a1fa71afd9c64bb95018eb9a6658e0c4a5312b6c",
+    "core_receipt_sha256": "5205167a60c885c676f1f133f1a9d82620e1a61c1e5e71544eecbbd489b6e341"
+  },
+  "modules": [
+    {
+      "module": "lemmas.SunDigitPeelingA639",
+      "source_git_blob": "925148f7370baccb6462eda6c03a0ba145653bdd",
+      "source_sha256": "e9b77e57a6546612e72a126b33c51908e2dc4c206b9edc635c321ea5c15aac53",
+      "compile": {
+        "command": [
+          "/workspace/scratch/3f1898b75758/runtime/lean-4.33.1-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-DElab.async=false",
+          "-DmaxHeartbeats=4000000",
+          "-DmaxRecDepth=4096",
+          "--json",
+          "-o",
+          "/workspace/scratch/3f1898b75758/sun-project/lemmas/SunDigitPeelingA639.olean",
+          "/workspace/scratch/3f1898b75758/sun-project/lemmas/SunDigitPeelingA639.lean"
+        ],
+        "exit_code": 0,
+        "seconds": 0.515,
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      "axiom_audit": {
+        "command": [
+          "/workspace/scratch/3f1898b75758/runtime/lean-4.33.1-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-DElab.async=false",
+          "-DmaxHeartbeats=4000000",
+          "-DmaxRecDepth=4096",
+          "--json",
+          "/workspace/scratch/3f1898b75758/sun-project/receipts/SunDigitPeelingA639/audit-fresh/AxiomAudit.lean"
+        ],
+        "exit_code": 0,
+        "seconds": 1.005,
+        "stdout_bytes": 9061,
+        "stdout_sha256": "561d71b3d5336f2b8b8d4884d18a30e821c3c19c7f26789a064f4043e346f05d",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "names_match": true,
+        "axioms_approved": true,
+        "error_or_warning_messages": [],
+        "named_axioms": {
+          "SunDigitPeelingA639.mem_surviving": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SunDigitPeelingA639.countP_le_one_of_unique": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunDigitPeelingA639.blocked_count_le": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunDigitPeelingA639.surviving_length_lower": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunDigitPeelingA639.surviving_nodup": [
+            "propext"
+          ],
+          "SunDigitPeelingA639.digit_survivors_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunDigitPeelingA639.digit_survivor_exists": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunDigitPeelingA639.extensions_count": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunDigitPeelingA639.extensions_nodup": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      },
+      "fresh_kernel_replay": {
+        "command": [
+          "/workspace/scratch/3f1898b75758/runtime/lean-4.33.1-linux/bin/leanchecker",
+          "--fresh",
+          "--verbose",
+          "lemmas.SunDigitPeelingA639"
+        ],
+        "exit_code": 0,
+        "seconds": 12.032,
+        "stdout_bytes": 50,
+        "stdout_sha256": "43ca8ad4b3bfb440953e1794b2a1dd2b6ae429b5ced789b6e955cc6a88e4de32",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "module_marker_checked_before_archiving": true
+      }
+    },
+    {
+      "module": "lemmas.SunDigitPeelingCompositionA639",
+      "source_git_blob": "2a8d5644bc89394222f6fc45bf3abfc38eca7f77",
+      "source_sha256": "23ce629ddb6cb91ead081c5ec20b9d5c58a7e2a5162fb087f7e83ade43be4c73",
+      "compile": {
+        "command": [
+          "/workspace/scratch/3f1898b75758/runtime/lean-4.33.1-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-DElab.async=false",
+          "-DmaxHeartbeats=4000000",
+          "-DmaxRecDepth=4096",
+          "--json",
+          "-o",
+          "/workspace/scratch/3f1898b75758/sun-project/lemmas/SunDigitPeelingCompositionA639.olean",
+          "/workspace/scratch/3f1898b75758/sun-project/lemmas/SunDigitPeelingCompositionA639.lean"
+        ],
+        "exit_code": 0,
+        "seconds": 0.665,
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      "axiom_audit": {
+        "command": [
+          "/workspace/scratch/3f1898b75758/runtime/lean-4.33.1-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-DElab.async=false",
+          "-DmaxHeartbeats=4000000",
+          "-DmaxRecDepth=4096",
+          "--json",
+          "/workspace/scratch/3f1898b75758/sun-project/receipts/SunDigitPeelingCompositionA639/audit-fresh/AxiomAudit.lean"
+        ],
+        "exit_code": 0,
+        "seconds": 0.15,
+        "stdout_bytes": 9221,
+        "stdout_sha256": "9f4b6e26f6489df6c3709181ce0aa40b7edd91f967bf155aae208e19f9a54a0a",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "names_match": true,
+        "axioms_approved": true,
+        "error_or_warning_messages": [],
+        "named_axioms": {
+          "SunDigitPeelingCompositionA639.blocked_count_le_sum": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunDigitPeelingCompositionA639.surviving_length_lower_sum": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunDigitPeelingCompositionA639.survivor_exists_of_sum_lt": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunDigitPeelingCompositionA639.advance_count": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunDigitPeelingCompositionA639.advance_nodup": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunDigitPeelingCompositionA639.mem_advance": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SunDigitPeelingCompositionA639.complete_count": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunDigitPeelingCompositionA639.complete_nodup": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunDigitPeelingCompositionA639.mem_complete": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      },
+      "fresh_kernel_replay": {
+        "command": [
+          "/workspace/scratch/3f1898b75758/runtime/lean-4.33.1-linux/bin/leanchecker",
+          "--fresh",
+          "--verbose",
+          "lemmas.SunDigitPeelingCompositionA639"
+        ],
+        "exit_code": 0,
+        "seconds": 9.454,
+        "stdout_bytes": 61,
+        "stdout_sha256": "617828f6eb1fcf030b19c84359209dc8850fedb741975146357a447f7ecf67fe",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "module_marker_checked_before_archiving": true
+      }
+    },
+    {
+      "module": "lemmas.SunCoreCapacityA639",
+      "source_git_blob": "6051b4aaed6da6dff3dc43c63834c9f6b0984c54",
+      "source_sha256": "91236a1bf8c75ee7966929b0d0f09746956825b5168632af9d835c3c0afb9906",
+      "compile": {
+        "command": [
+          "/workspace/scratch/3f1898b75758/runtime/lean-4.33.1-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-DElab.async=false",
+          "-DmaxHeartbeats=4000000",
+          "-DmaxRecDepth=4096",
+          "--json",
+          "-o",
+          "/workspace/scratch/3f1898b75758/sun-project/lemmas/SunCoreCapacityA639.olean",
+          "/workspace/scratch/3f1898b75758/sun-project/lemmas/SunCoreCapacityA639.lean"
+        ],
+        "exit_code": 0,
+        "seconds": 0.843,
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      "axiom_audit": {
+        "command": [
+          "/workspace/scratch/3f1898b75758/runtime/lean-4.33.1-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-DElab.async=false",
+          "-DmaxHeartbeats=4000000",
+          "-DmaxRecDepth=4096",
+          "--json",
+          "/workspace/scratch/3f1898b75758/sun-project/receipts/SunCoreCapacityA639/audit-fresh/AxiomAudit.lean"
+        ],
+        "exit_code": 0,
+        "seconds": 0.189,
+        "stdout_bytes": 14908,
+        "stdout_sha256": "82e5d6644797f29695210920e64ea9b6f62f4da59b70482d35243aa675f2fc6b",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "names_match": true,
+        "axioms_approved": true,
+        "error_or_warning_messages": [],
+        "named_axioms": {
+          "SunCoreCapacityA639.coordinate_ratio": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SunCoreCapacityA639.product_mono": [
+            "propext"
+          ],
+          "SunCoreCapacityA639.product_positive": [
+            "propext"
+          ],
+          "SunCoreCapacityA639.product_ratio": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SunCoreCapacityA639.grid_length": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SunCoreCapacityA639.grid_vector_length": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SunCoreCapacityA639.grid_nodup": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SunCoreCapacityA639.rectangle_count": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunCoreCapacityA639.rectangle_ratio": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunCoreCapacityA639.scaled_sum_bound": [
+            "propext"
+          ],
+          "SunCoreCapacityA639.normalized_survivor_exists": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunCoreCapacityA639.normalized_survivor_count": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunCoreCapacityA639.cartesian_survivor_count": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SunCoreCapacityA639.cartesian_survivor_exists": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "fresh_kernel_replay": {
+        "command": [
+          "/workspace/scratch/3f1898b75758/runtime/lean-4.33.1-linux/bin/leanchecker",
+          "--fresh",
+          "--verbose",
+          "lemmas.SunCoreCapacityA639"
+        ],
+        "exit_code": 0,
+        "seconds": 9.631,
+        "stdout_bytes": 50,
+        "stdout_sha256": "89324c1f401b25e999d75d4ac077c2278739da3ebe56b02282a03018bb3cf8fc",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "module_marker_checked_before_archiving": true
+      }
+    }
+  ],
+  "environment": {
+    "cwd": "/workspace/scratch/3f1898b75758/sun-project",
+    "LEAN_PATH": "/workspace/scratch/3f1898b75758/sun-project",
+    "PATH_prefix": "/workspace/scratch/3f1898b75758/runtime/lean-4.33.1-linux/bin"
+  },
+  "all32_completion_marker_observed": true,
+  "unavailable_raw_artifact": {
+    "archive_name": "all32-accepted.zip",
+    "bytes": 563309,
+    "files": 60,
+    "sha256": "41ee728ef83b9fa04f2ad90ab0b60e994966b7c5dd5f9504d2b53ac6fb43e6f1",
+    "summary_bytes": 26262,
+    "summary_sha256": "a6bb4cb07ce935da6a8546bc39d01a88ad1744278377b76af0c44d37c1598fcf",
+    "transferred": false
+  },
+  "compiled_objects_observed": {
+    "project/lemmas/SunDigitPeelingA639.olean.private": "71ddd550213457f5fcee2405d789efcda277db262285e672cabb8236ae370ae6",
+    "project/lemmas/SunDigitPeelingA639.olean.server": "60852d2ab0b722b0785b03ace25e12f029f2dcc56a7533f680220f97fefbfc22",
+    "project/lemmas/SunDigitPeelingA639.olean": "cd5dec58dc8a1e32ac27a65c49dc268b27df245bf93f1dd3b38b04fab5dd36a1",
+    "project/lemmas/SunDigitPeelingCompositionA639.olean.private": "0d2c555f6815559525a7b640058aec81685c67b06b72616f165a0626c15b4458",
+    "project/lemmas/SunDigitPeelingCompositionA639.olean.server": "f8a260c3d3cec0eec49943f5b5938b1e825cbf4d4e715e653583fb772c2d3683",
+    "project/lemmas/SunDigitPeelingCompositionA639.olean": "aeeacb02e74d594851ba6ac28b40f5a056dc1d39e77627425193024b007b8c18",
+    "project/lemmas/SunCoreCapacityA639.olean.private": "c3336b79942c1b4a757ad679ee6f880849d01add084d96b07218f971875a239d",
+    "project/lemmas/SunCoreCapacityA639.olean.server": "6354e5d97f24434c816c25a0ec46acd0c6f37ba0a73755d323fe5efb803b16ad",
+    "project/lemmas/SunCoreCapacityA639.olean": "e40e106446d990497cf698c8b9a29b9b27d6980198777911e13e9d346bb7f571"
+  },
+  "certificate_prefix_probe": {
+    "scope": "Exact certificate source through checkSegment_append, namespace closed; only identifier replacement of_beq_eq_true→eq_of_beq.",
+    "source_sha256": "21278706b6ef50f569ff92c31fe8aaa4e328bb7752dae1427ce1944da4daba52",
+    "source_git_blob": "db0787d2c9efa333ca64621ae7a1b09b486239ff",
+    "exit_code": 0,
+    "seconds": 2.092,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "full_certificate_compiled": false,
+    "full_certificate_git_blob": "31e34dbb582fbcb5bdc3c6e7d263b9905ffbdc1f"
+  },
+  "native_git_sync": {
+    "head": "ccffeebe253c7f0102ca09357bbc1442c01f9ca5",
+    "pull_command": [
+      "git",
+      "-C",
+      "/workspace/scratch/3f1898b75758/sun-git",
+      "pull",
+      "--rebase"
+    ],
+    "exit_code": 0,
+    "stdout": "Already up to date.\n"
+  }
+}
