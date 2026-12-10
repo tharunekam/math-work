@@ -24,7 +24,7 @@ The [short-case proof and evidence](native/original-dispatch/SHORT-CASES.md) cov
 
 ## Hosted jobs
 
-At 2026-12-10 03:03:51 UTC, [run 48451343753](https://github.com/tharunekam/math-work/actions/runs/48451343753) reported success for the reducer. [Groups 1 and 3](repair-v2/shutdowns.json) ended with shutdown signals and exit 143. [Group 2](repair-v2/group2-no-verdict.json) was marked failed and its log still returned HTTP 404. Group 4 was in progress. See the [job snapshot](repair-v2/final-run-status.json). These operational statuses do not establish mathematical rejection.
+At 2026-12-10 03:06:20 UTC, [run 48451343753](https://github.com/tharunekam/math-work/actions/runs/48451343753) reported success for the reducer. [Groups 1 and 3](repair-v2/shutdowns.json) ended with shutdown signals and exit 143. [Group 2](repair-v2/group2-no-verdict.json) and [group 4](https://github.com/tharunekam/math-work/actions/runs/48451343753/job/148828056270) both closed as failed. Their log requests returned HTTP 404. GitHub listed only the reducer artifact. See the [job snapshot](repair-v2/final-run-status.json). These operational statuses do not establish mathematical rejection.
 
 ## Unverified case 10 experiment
 
