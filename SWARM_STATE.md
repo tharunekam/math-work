@@ -1,6 +1,6 @@
 # Erdős 64 order-35 incidence classification
 
-Status IN_PROGRESS. Session sess-20261210-0059-a615 resumed the saved W878 proof at 2026-12-10T01:04:33Z. Latest substantive checkpoint: 2026-12-10T03:44:33Z.
+Status IN_PROGRESS. Session sess-20261210-0059-a615 resumed the saved W878 proof at 2026-12-10T01:04:33Z. Latest substantive checkpoint: 2026-12-10T03:56:37Z.
 
 The exact target is `Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2`. The [registered statement](https://www.lefttosolve.com/p/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2) asks for the three-model classification. Source work is inherited from `research/math-fleet/w878` at `4e8d20d0acfc319b1aa3751fd4e814f578beea88`. Existing author credits are in the inherited source. This session owns the remaining computational verification and integration.
 
@@ -8,9 +8,9 @@ The exact target is `Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2`. The 
 
 | Obligation | Status | Deliverable |
 | --- | --- | --- |
-| Recover and complete remaining mask certificates | CLAIMED(sess-20261210-0059-a615, 2026-12-10T03:44:33Z) | Resume the immutable bundle sources from run 47716471019 using archived checked objects and additional disjoint lanes. Record exact native compiler and independent kernel results. |
-| Integrate proved Hall pruning if needed for final checker resources | CLAIMED(sess-20261210-0059-a615, 2026-12-10T03:44:33Z) | Preserve the classifier soundness and source credits. Use the existing checked partial-layer Hall theorem from run 47902975051. Keep reusable original mask certificates. |
-| Assemble and run the exact registered stock checker | CLAIMED(sess-20261210-0059-a615, 2026-12-10T03:44:33Z) | Clean source under the upstream size limit, verbatim registered signature, unchanged tools/check.sh accepted verdict, axiom audit and independent review. |
+| Recover and complete remaining mask certificates | CLAIMED(sess-20261210-0059-a615, 2026-12-10T03:56:37Z) | Resume the immutable bundle sources from run 47716471019 using archived checked objects and additional disjoint lanes. Record exact native compiler and independent kernel results. |
+| Integrate proved Hall pruning if needed for final checker resources | CLAIMED(sess-20261210-0059-a615, 2026-12-10T03:56:37Z) | Preserve the classifier soundness and source credits. Use the existing checked partial-layer Hall theorem from run 47902975051. Keep reusable original mask certificates. |
+| Assemble and run the exact registered stock checker | CLAIMED(sess-20261210-0059-a615, 2026-12-10T03:56:37Z) | Clean source under the upstream size limit, verbatim registered signature, unchanged tools/check.sh accepted verdict, axiom audit and independent review. |
 | Publication and canonical merge | OPEN | Claim publishing after the full stock verdict passes and after a fresh exact-file priority check. |
 
 ## Verified inputs
@@ -104,3 +104,9 @@ The exact target is **still open**. Keep all three session claims while actively
 - [48465540450](https://github.com/tharunekam/math-work/actions/runs/48465540450) verified the registered H2 statement **conditional on** 4396, 4397, 4458, 4680, 4681, 4697, 4698, 4699, 4700 and 4972. Six actual upstream ancestors at 429658331daccea06b9dd313aeff7900bbfc092d were rebuilt using the pinned release. Nine new modules with independent SHA and stdout checks in verification/session-a615/verified/ten-target.json. No unconditional classification or stock acceptance.
 - [48466238129](https://github.com/tharunekam/math-work/actions/runs/48466238129) passed all 23 reports, including PerfectStrip.seven_of_maximal, girth, seven_overlap, routes_valid and relabel_tags. Eight modules authenticated in verified/strip-projection.json. Connecting these to maximal_four_forces_five in [48466620367](https://github.com/tharunekam/math-work/actions/runs/48466620367), pending rejection of four numerical seeds. The binary bound requires **global** maximality. Never substitute it at an arbitrary 4680 root.
 - New proof tracks under this session are SparseBits and SparseTable plus branch and seed soundness, the reciprocal score-five strip, and Petersen cover decoding. Numerical results are search guides only. Still IN_PROGRESS.
+
+## Twelve checked masks and the two-tree route (2026-12-10T03:56:37Z)
+
+- Full kernel verdicts [48466828001](https://github.com/tharunekam/math-work/actions/runs/48466828001) for 4396 and 4699. Authenticated in verification/session-a615/hall/packets/{4396,4699}/. Eight independent masks still pending on the arbitrary-root route are 4397, 4458, 4680, 4681, 4697, 4698, 4700 and 4972. Testing their exact conditional integration with ClassifierTwelveTarget in [48468058333](https://github.com/tharunekam/math-work/actions/runs/48468058333).
+- [48467151779](https://github.com/tharunekam/math-work/actions/runs/48467151779) passes projection normalization, safe fresh-label branching and packed seed initialization. Seven checked modules in verified/strip-starts.json. [48466329937](https://github.com/tharunekam/math-work/actions/runs/48466329937) passed the classification from a distance five-clique to the exact model vectors, including both orientations.
+- Alternative route avoids all masks. If E is binary use seven_of_maximal's underlying lemma seven and sparse replay. If E[x,z]≥2 use two trees rooted at x,z. For 3 they are disjoint. For 2 their only overlap is the central edge of the unique length-five path. The matching between depth-three leaves is classified up to sibling groups. All 44 + 130 starts explored in verification/session-a615/seven-distance/twins.cpp commit 4e457f8614b2e19181febd1b7ea1954cbfb8a119. 11,633 states, 480 positives, each explicitly matched to one of the three canonical models. **Numerical only**. Geometry, quotienting, search replay and stock assembly remain IN_PROGRESS.
