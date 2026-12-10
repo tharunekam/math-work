@@ -95,7 +95,6 @@ theorem square_refined_norm_bound (Z S B m D delta K H M : ℤ)
   have h1 := mul_nonneg hK (show 0 ≤ -H by omega)
   have h2 := mul_nonneg (show 0 ≤ K+1 by omega) (show 0 ≤ B-S by omega)
   have h3 := congrArg (fun x : ℤ => K*x) hz
-  dsimp at h3
   nlinarith only [h1,h2,h3,hy]
 
 theorem square_hub_scaled_contradiction (D p W Z a b c : ℝ)
