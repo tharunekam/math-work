@@ -1,0 +1,11 @@
+# Genuine four-module cache compatibility
+
+The four historical, full canonical native modules were installed in an isolated FormalConjectures project with the unmodified supplied source/hash/configuration guarded restorer. The first restorer wrapper reached its 120-second limit before a final report; all four modules had been installed. Its empty streams and timeout are preserved.
+
+Two subsequent explicit `lake --no-build --no-cache build +OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1:olean` commands exited zero and reported all 8,991 targets up to date: 55.45 seconds with the exact stock library configuration, then 21.75 seconds with the exact live original-replay configuration. These configurations differ only in the order of the identical OMAReductions and OMAStatements library declarations. All 28 archive facets remain byte-identical to the public manifest after both checks. No source, trace hash, or toolchain option was altered.
+
+The isolated project shared the existing complete immutable FormalConjectures helper artifacts and pinned package sources/cache for reading; its root configuration and canonical output directories were private. Source/pin/archive verification is recorded in the independent bootstrap audit. Normal no-build checks rejected any need for compilation; no mathematical Lean compilation was launched in this test. The four coherent historical modules must be used together because their predecessor object hashes form one consistent chain.
+
+This is a cache-compatibility result. It does not establish the original cofactor theorems or registered H3. The live original replay was never changed to use these artifacts: it ended with a resource exit while its separate hosted regression succeeded. The original research sources, live configuration, proof output caches and H3 cache remain untouched by this test.
+
+The complete historical archive set remains at `verification/erdos1052/native-4.33.1-bootstrap/registered-cache/` in the research branch; `bootstrap-manifest.json` binds the original archive and all member hashes. The isolated temporary checkout and linked packet directory are removed after archiving these receipts to recover workspace headroom.

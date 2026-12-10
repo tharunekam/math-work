@@ -1,0 +1,934 @@
+{
+  "status": "passed",
+  "audited_utc": "2026-12-10T00:58:38.202807+00:00",
+  "scope": "Exact hosted replay of both original cofactor files plus the standalone reciprocity source; unchanged mathematical declarations and proof tokens.",
+  "run_id": 48433508194,
+  "job_id": 148766085766,
+  "artifact_id": 16352602762,
+  "archive_sha256": "732cd7985b81ad0dffbf4450502f588681a480255539b170e7653b74d0ee2469",
+  "pins": {
+    "evidence": "865ad249fae086a0d0aaf3eb2f2c7602d837f80f",
+    "canonical": "a4e10c75eff962e92a870b2acc40b2b39c11505f",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "runner_sha256": "a10df245c689b23f13320e22265da6ef7064d8295680e75e061b4279374b5c25",
+  "workflow_sha256": "52a2e4a130e102630c33cce234e42aa1d1eb0da8c6015eede6565d100f11a04c",
+  "command_count": 26,
+  "all_commands_exit_zero": true,
+  "source_checks": {
+    "CofactorReciprocityQR": {
+      "original_sha256": "4ccb1193110dd39db4e5e4e5678d2c70659a777e21e804b325202d74b32d2f13",
+      "staged_sha256": "4ccb1193110dd39db4e5e4e5678d2c70659a777e21e804b325202d74b32d2f13",
+      "staged_bytes": 1591,
+      "matches_original_except_guarded_comment_repair": true
+    },
+    "Repeated53Levels": {
+      "original_sha256": "48051836f75e85b0688e983db26d51cee3e24d705ee440a70062e482b93d48b5",
+      "staged_sha256": "48051836f75e85b0688e983db26d51cee3e24d705ee440a70062e482b93d48b5",
+      "staged_bytes": 13969,
+      "matches_original_except_guarded_comment_repair": true
+    },
+    "UnitaryOrdinaryPaths": {
+      "original_sha256": "240e13a05ca3823f1951a4aba758e0fa7d8601b39d53655bc3123c904fb47b30",
+      "staged_sha256": "240e13a05ca3823f1951a4aba758e0fa7d8601b39d53655bc3123c904fb47b30",
+      "staged_bytes": 4222,
+      "matches_original_except_guarded_comment_repair": true
+    },
+    "Unitary53OddPaths": {
+      "original_sha256": "074e27bbb48e0c41e716af6574b634b4c22d840b7d356b06bfd596049b28dbae",
+      "staged_sha256": "074e27bbb48e0c41e716af6574b634b4c22d840b7d356b06bfd596049b28dbae",
+      "staged_bytes": 2075,
+      "matches_original_except_guarded_comment_repair": true
+    },
+    "CoprimeCofactorObstructions": {
+      "original_sha256": "eaf08357468f8dba90150e1961e46b5555eeb84884705a46753e6111baab44ec",
+      "staged_sha256": "ac3e6b59b06365724ef62b96d23e158e3b7e348e8228ae37f454890cf32fd4ee",
+      "staged_bytes": 11838,
+      "matches_original_except_guarded_comment_repair": true
+    },
+    "BinaryCofactorObstructions": {
+      "original_sha256": "70c54c26182d3cb5eebb3eef1c9f21db36f8145d0aec5f6698b9264a3f062836",
+      "staged_sha256": "70c54c26182d3cb5eebb3eef1c9f21db36f8145d0aec5f6698b9264a3f062836",
+      "staged_bytes": 7604,
+      "matches_original_except_guarded_comment_repair": true
+    }
+  },
+  "canonical_sources": {
+    "OMAReductions/R_Erdos1052_erdos_1052_R1.lean": {
+      "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+      "bytes": 16852,
+      "matches_prebuild_local_frozen_source": true
+    },
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1.lean": {
+      "sha256": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a",
+      "bytes": 94922,
+      "matches_prebuild_local_frozen_source": true
+    },
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.lean": {
+      "sha256": "6e641f7ea1c14b4936014ba3273024c044e5ba56d3abe0eff90f729e6b4518ef",
+      "bytes": 237099,
+      "matches_prebuild_local_frozen_source": true
+    },
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1.lean": {
+      "sha256": "0ec741ce252ff123ef0a9001df9fbaa06b25b9b46366534eb39093a387d3b44b",
+      "bytes": 511904,
+      "matches_prebuild_local_frozen_source": true
+    },
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1.lean": {
+      "sha256": "f6a20b7c45dc390f423d1b9b5338e9a04c761cee3a4a0566ab7026f55e3fd606",
+      "bytes": 515338,
+      "matches_prebuild_local_frozen_source": true
+    },
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1.lean": {
+      "sha256": "ab0e36decb46a653e670226a0c8c7a77b4023c5438b3ed218a7ae75f4c25f19e",
+      "bytes": 509248,
+      "matches_prebuild_local_frozen_source": true
+    },
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1.lean": {
+      "sha256": "80721ebf8a964dc77b6b6ca6f610d375954d2f2e0189dbd93f11b6c0053514f0",
+      "bytes": 248060,
+      "matches_prebuild_local_frozen_source": true
+    },
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3.lean": {
+      "sha256": "ecdd73e89146743088460f04515399bf45082ccfe453c14d98fd3e5394bbf36b",
+      "bytes": 93967,
+      "matches_prebuild_local_frozen_source": true
+    },
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1.lean": {
+      "sha256": "42baaaef6cc3a98e6ff7efa13841f7fbad99334218e13a8222084dd77ffcde96",
+      "bytes": 13752,
+      "matches_prebuild_local_frozen_source": true
+    }
+  },
+  "target_types": {
+    "qr:Level18Uniform.reciprocity_seed": {
+      "module": "CofactorReciprocityQR",
+      "signature": "theorem reciprocity_seed {k d q : ℕ} (hq : q.Prime)\n    (hshape : q = 2 ^ (k + 1) * d + 1) (hres : q % 53 = 2) :\n    q ∣ 53 ^ (2 ^ k * d) + 1",
+      "signature_sha256": "476db30497aca6c42b9134bb123f570c8b5ee42b7b233c6149475aa3afe04653",
+      "unchanged_from_original": true
+    },
+    "originals:Uniform53.exists_seed_progression": {
+      "module": "CoprimeCofactorObstructions",
+      "signature": "theorem exists_seed_progression (k M B : ℕ) (hM : 0 < M) :\n    ∃ d q : ℕ, B < d ∧ Odd d ∧ Nat.Coprime d M ∧ q.Prime ∧\n      q = 2^(k+1)*d+1 ∧ q % 53 = 2 ∧ 9 ∣ q+1",
+      "signature_sha256": "d5f95ed845c8eac4aaa9bba8c582139335f4d0c8621adfb72d5341ee0a221098",
+      "unchanged_from_original": true
+    },
+    "originals:Level18Uniform.reciprocity_seed": {
+      "module": "CoprimeCofactorObstructions",
+      "signature": "theorem reciprocity_seed {k d q : ℕ} (hq : q.Prime)\n    (hshape : q = 2 ^ (k + 1) * d + 1) (hres : q % 53 = 2) :\n    q ∣ 53 ^ (2 ^ k * d) + 1",
+      "signature_sha256": "476db30497aca6c42b9134bb123f570c8b5ee42b7b233c6149475aa3afe04653",
+      "unchanged_from_original": true
+    },
+    "originals:Uniform53.excludes_class": {
+      "module": "CoprimeCofactorObstructions",
+      "signature": "theorem excludes_class {k d q : ℕ} (hq : q.Prime)\n    (hqshape : q = 2 ^ (k + 1) * d + 1) (hq53 : q % 53 = 2)\n    (h9 : 9 ∣ q + 1) {n : ℕ} (hu : Erdos1052.IsUnitaryPerfect n)\n    (uniq : ∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) :\n    n.factorization 53 % (2 * (2 ^ k * d)) ≠ 2 ^ k * d",
+      "signature_sha256": "0d8edf6ffea6d0690fdc63578221566f87edc8b496a20d5cf89e6f4430f9994c",
+      "unchanged_from_original": true
+    },
+    "originals:Uniform53.exists_coprime_obstruction": {
+      "module": "CoprimeCofactorObstructions",
+      "signature": "theorem exists_coprime_obstruction (k M B : ℕ) (hM : 0 < M) :\n    ∃ d : ℕ, B < d ∧ Odd d ∧ Nat.Coprime d M ∧\n      ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n        (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n        ∀ u : ℕ, Odd u → n.factorization 53 ≠ 2 ^ k * d * u",
+      "signature_sha256": "6f1097ca77fef98cb1f20e9979d4f83581dcb7811763174e882491abad61ff51",
+      "unchanged_from_original": true
+    },
+    "originals:Uniform53.arbitrary_progression_gaps": {
+      "module": "CoprimeCofactorObstructions",
+      "signature": "theorem arbitrary_progression_gaps (k a s length B : ℕ) (hs : 0 < s)\n    (h2 : 2 ∣ s) (ha : Odd a) :\n    ∃ j : ℕ, B < j ∧ ∀ i < length, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n      (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n      n.factorization 53 ≠ 2^k*(a+s*(j+i))",
+      "signature_sha256": "dbfb6fc7f53cf9e79df5be5e0fa1434f7c4b0723a5bca170d661e0a7ddadcf89",
+      "unchanged_from_original": true
+    },
+    "originals:BinaryCofactor53.forbidden_binary_divisor": {
+      "module": "BinaryCofactorObstructions",
+      "signature": "theorem forbidden_binary_divisor {q d m n : ℕ} (prime : q.Prime) (shape : q = 4*d+1)\n    (q53 : q ≠ 53) (nine : 9 ∣ q+1) (od : Odd d) (om : Odd m)\n    (hu : Erdos1052.IsUnitaryPerfect n)\n    (uniq : ∀ p, p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n ↔ p = 53)\n    (binary : padicValNat 2 n = 2*m) : ¬d ∣ m",
+      "signature_sha256": "2c2b303c813343dfd19af1893be63d97418af65d8e45ee26d5c5bba7c40509bd",
+      "unchanged_from_original": true
+    },
+    "originals:BinaryCofactor53.fresh_binary_divisor": {
+      "module": "BinaryCofactorObstructions",
+      "signature": "theorem fresh_binary_divisor (M B : ℕ) (hM : 0 < M) :\n    ∃ d : ℕ, B < d ∧ Odd d ∧ Nat.Coprime d M ∧\n      ∀ n m : ℕ, Erdos1052.IsUnitaryPerfect n →\n        (∀ p, p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n ↔ p = 53) →\n        padicValNat 2 n = 2*m → Odd m → ¬d ∣ m",
+      "signature_sha256": "eb51f92231904c98ed4df265b2c51a69d4605dbbe3ab54108d7b54e8ced35e0b",
+      "unchanged_from_original": true
+    },
+    "originals:BinaryCofactor53.explicit_binary_divisors": {
+      "module": "BinaryCofactorObstructions",
+      "signature": "theorem explicit_binary_divisors {n m : ℕ} (hu : Erdos1052.IsUnitaryPerfect n)\n    (uniq : ∀ p, p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n ↔ p = 53)\n    (hbin : padicValNat 2 n = 2*m) (om : Odd m) :\n    ∀ d ∈ ([67,139,193,373,409,499] : List ℕ), ¬d ∣ m",
+      "signature_sha256": "6499faf3a3c167459b7231dd7b3f0e32cb4b346c107275256d3b0faa3fd6dab3",
+      "unchanged_from_original": true
+    },
+    "originals:BinaryCofactor53.arbitrary_binary_gaps": {
+      "module": "BinaryCofactorObstructions",
+      "signature": "theorem arbitrary_binary_gaps (a s length B : ℕ) (hs : 0 < s)\n    (h2 : 2 ∣ s) (ha : Odd a) :\n    ∃ j : ℕ, B < j ∧ ∀ i < length, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n      (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n      padicValNat 2 n ≠ 2*(a+s*(j+i))",
+      "signature_sha256": "830f39cec7a8c6698abbcf5439d57de6e832700d4af4ac6b8dad20909eb8bc03",
+      "unchanged_from_original": true
+    }
+  },
+  "named_axiom_audits": {
+    "qr:CofactorReciprocityQR": {
+      "targets": {
+        "Level18Uniform.reciprocity_seed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "strict_compile_seconds": 4.843,
+      "kernel_seconds": 9.891,
+      "axiom_seconds": 5.125
+    },
+    "originals:CoprimeCofactorObstructions": {
+      "targets": {
+        "Uniform53.exists_seed_progression": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Level18Uniform.reciprocity_seed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Uniform53.excludes_class": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Uniform53.exists_coprime_obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Uniform53.arbitrary_progression_gaps": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "strict_compile_seconds": 14.203,
+      "kernel_seconds": 20.375,
+      "axiom_seconds": 11.453
+    },
+    "originals:BinaryCofactorObstructions": {
+      "targets": {
+        "BinaryCofactor53.forbidden_binary_divisor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BinaryCofactor53.fresh_binary_divisor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BinaryCofactor53.explicit_binary_divisors": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BinaryCofactor53.arbitrary_binary_gaps": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "strict_compile_seconds": 20.11,
+      "kernel_seconds": 26.844,
+      "axiom_seconds": 11.5
+    }
+  },
+  "original_target_count": 9,
+  "standalone_qr_target_count": 1,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "recorded_object_hashes": {
+    "CofactorReciprocityQR": {
+      "receipt_sha256": "4fd4f5f1ad3307806acc6ba52c0ce32b384f0d2cc0b09c4f6afcc77cd91462f3",
+      "payload_archived": false,
+      "digest_independently_recomputed": false
+    },
+    "Repeated53Levels": {
+      "receipt_sha256": "e95a45b6fea01fe4144e94ef78b5105fc367c6f9be5d8051206f264c9a9ac1a4",
+      "payload_archived": false,
+      "digest_independently_recomputed": false
+    },
+    "UnitaryOrdinaryPaths": {
+      "receipt_sha256": "cf492205a4644f9415f7f3966c59e0bef189d158f33fda448117b22e3071fda3",
+      "payload_archived": false,
+      "digest_independently_recomputed": false
+    },
+    "Unitary53OddPaths": {
+      "receipt_sha256": "11649967cc0a625c0f3d1579fa0d6c8ee3d341374d3cdc4cf1effea1bdaa3cd9",
+      "payload_archived": false,
+      "digest_independently_recomputed": false
+    },
+    "CoprimeCofactorObstructions": {
+      "receipt_sha256": "6488675726809336e82b9021858ae03006280a7df2d4edbc0b4bdba64c42659a",
+      "payload_archived": false,
+      "digest_independently_recomputed": false
+    },
+    "BinaryCofactorObstructions": {
+      "receipt_sha256": "0b7a395c03c9d1fc6e0bcfce885ff8a1dcbddaf059e8dfdb6a5139f4a7936dc2",
+      "payload_archived": false,
+      "digest_independently_recomputed": false
+    }
+  },
+  "commands": [
+    {
+      "mode": "qr",
+      "label": "git-evidence",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\evidence",
+      "exit": 0,
+      "seconds": 0.032
+    },
+    {
+      "mode": "qr",
+      "label": "git-canonical",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\checker",
+      "exit": 0,
+      "seconds": 0.015
+    },
+    {
+      "mode": "qr",
+      "label": "git-formal",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\formal",
+      "exit": 0,
+      "seconds": 0.032
+    },
+    {
+      "mode": "qr",
+      "label": "git-mathlib",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\formal\\.lake\\packages\\mathlib",
+      "exit": 0,
+      "seconds": 0.015
+    },
+    {
+      "mode": "qr",
+      "label": "lean-version",
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\formal",
+      "exit": 0,
+      "seconds": 0.047
+    },
+    {
+      "mode": "qr",
+      "label": "lean-path",
+      "command": [
+        "lake",
+        "env",
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "-I",
+        "-c",
+        "import os; print(os.environ[\"LEAN_PATH\"])"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\formal",
+      "exit": 0,
+      "seconds": 1.281
+    },
+    {
+      "mode": "qr",
+      "label": "compile-CofactorReciprocityQR",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "CofactorReciprocityQR.olean",
+        "CofactorReciprocityQR.lean"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\stage-qr",
+      "exit": 0,
+      "seconds": 4.843
+    },
+    {
+      "mode": "qr",
+      "label": "kernel-CofactorReciprocityQR",
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "CofactorReciprocityQR"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\stage-qr",
+      "exit": 0,
+      "seconds": 9.891
+    },
+    {
+      "mode": "qr",
+      "label": "axioms-CofactorReciprocityQR",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditCofactorReciprocityQR.lean"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\stage-qr",
+      "exit": 0,
+      "seconds": 5.125
+    },
+    {
+      "mode": "originals",
+      "label": "git-evidence",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\evidence",
+      "exit": 0,
+      "seconds": 0.016
+    },
+    {
+      "mode": "originals",
+      "label": "git-canonical",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\checker",
+      "exit": 0,
+      "seconds": 0.031
+    },
+    {
+      "mode": "originals",
+      "label": "git-formal",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\formal",
+      "exit": 0,
+      "seconds": 0.016
+    },
+    {
+      "mode": "originals",
+      "label": "git-mathlib",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\formal\\.lake\\packages\\mathlib",
+      "exit": 0,
+      "seconds": 0.015
+    },
+    {
+      "mode": "originals",
+      "label": "lean-version",
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\formal",
+      "exit": 0,
+      "seconds": 0.047
+    },
+    {
+      "mode": "originals",
+      "label": "stage-canonical",
+      "command": [
+        "lean",
+        "--run",
+        "D:\\a\\math-work\\math-work\\checker\\tools\\oma_stage.lean",
+        "D:\\a\\math-work\\math-work\\checker",
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1",
+        "--git"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\formal",
+      "exit": 0,
+      "seconds": 1.906
+    },
+    {
+      "mode": "originals",
+      "label": "build-canonical",
+      "command": [
+        "lake",
+        "build",
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\formal",
+      "exit": 0,
+      "seconds": 920.75
+    },
+    {
+      "mode": "originals",
+      "label": "lean-path",
+      "command": [
+        "lake",
+        "env",
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "-I",
+        "-c",
+        "import os; print(os.environ[\"LEAN_PATH\"])"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\formal",
+      "exit": 0,
+      "seconds": 1.266
+    },
+    {
+      "mode": "originals",
+      "label": "compile-Repeated53Levels",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "Repeated53Levels.olean",
+        "Repeated53Levels.lean"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\stage-originals",
+      "exit": 0,
+      "seconds": 12.156
+    },
+    {
+      "mode": "originals",
+      "label": "compile-UnitaryOrdinaryPaths",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "UnitaryOrdinaryPaths.olean",
+        "UnitaryOrdinaryPaths.lean"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\stage-originals",
+      "exit": 0,
+      "seconds": 12.047
+    },
+    {
+      "mode": "originals",
+      "label": "compile-Unitary53OddPaths",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "Unitary53OddPaths.olean",
+        "Unitary53OddPaths.lean"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\stage-originals",
+      "exit": 0,
+      "seconds": 13.188
+    },
+    {
+      "mode": "originals",
+      "label": "compile-CoprimeCofactorObstructions",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "CoprimeCofactorObstructions.olean",
+        "CoprimeCofactorObstructions.lean"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\stage-originals",
+      "exit": 0,
+      "seconds": 14.203
+    },
+    {
+      "mode": "originals",
+      "label": "kernel-CoprimeCofactorObstructions",
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "CoprimeCofactorObstructions"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\stage-originals",
+      "exit": 0,
+      "seconds": 20.375
+    },
+    {
+      "mode": "originals",
+      "label": "axioms-CoprimeCofactorObstructions",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditCoprimeCofactorObstructions.lean"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\stage-originals",
+      "exit": 0,
+      "seconds": 11.453
+    },
+    {
+      "mode": "originals",
+      "label": "compile-BinaryCofactorObstructions",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "BinaryCofactorObstructions.olean",
+        "BinaryCofactorObstructions.lean"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\stage-originals",
+      "exit": 0,
+      "seconds": 20.11
+    },
+    {
+      "mode": "originals",
+      "label": "kernel-BinaryCofactorObstructions",
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "BinaryCofactorObstructions"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\stage-originals",
+      "exit": 0,
+      "seconds": 26.844
+    },
+    {
+      "mode": "originals",
+      "label": "axioms-BinaryCofactorObstructions",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditBinaryCofactorObstructions.lean"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\stage-originals",
+      "exit": 0,
+      "seconds": 11.5
+    }
+  ],
+  "artifact_members": {
+    "full-cache.log": {
+      "bytes": 10649,
+      "sha256": "35fe897d3558a9e76e8c14b329fae70d5394e3dd67b6d6a8677c8ecb7a9ddb38"
+    },
+    "mathlib-cache.log": {
+      "bytes": 7754,
+      "sha256": "bc2b8184b140804e546f84c845c6c95188f537e781b051642bb1aede3674de9d"
+    },
+    "originals/AuditBinaryCofactorObstructions.lean": {
+      "bytes": 281,
+      "sha256": "056aa3000d207810445265b7e93ccf7043887c3a0d3823626b722264165cd4db"
+    },
+    "originals/AuditCoprimeCofactorObstructions.lean": {
+      "bytes": 301,
+      "sha256": "b53e8b0e2c7b2e76388b62007fd2ed99a307f87f92f275a1a961e30baa5a92ff"
+    },
+    "originals/axioms-BinaryCofactorObstructions.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/axioms-BinaryCofactorObstructions.stdout": {
+      "bytes": 405,
+      "sha256": "1b4df9f78f4ec3de33894b3c9d4791bc820561d3bdeb659f881a1db95e180ee3"
+    },
+    "originals/axioms-CoprimeCofactorObstructions.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/axioms-CoprimeCofactorObstructions.stdout": {
+      "bytes": 470,
+      "sha256": "c722b3c2f9293015323ef8a8b1c1e487d0da3f8c937ba5264f58476fde67956b"
+    },
+    "originals/BinaryCofactorObstructions.lean": {
+      "bytes": 7604,
+      "sha256": "70c54c26182d3cb5eebb3eef1c9f21db36f8145d0aec5f6698b9264a3f062836"
+    },
+    "originals/build-canonical.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/build-canonical.stdout": {
+      "bytes": 859415,
+      "sha256": "c96f275caa94dd020763c6c654ac896865ce1c22a87a3d0c5e923d17508201a4"
+    },
+    "originals/canonical-sources/OMAReductions/R_Erdos1052_erdos_1052_R1.lean": {
+      "bytes": 16852,
+      "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0"
+    },
+    "originals/canonical-sources/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1.lean": {
+      "bytes": 94922,
+      "sha256": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a"
+    },
+    "originals/canonical-sources/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.lean": {
+      "bytes": 237099,
+      "sha256": "6e641f7ea1c14b4936014ba3273024c044e5ba56d3abe0eff90f729e6b4518ef"
+    },
+    "originals/canonical-sources/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1.lean": {
+      "bytes": 511904,
+      "sha256": "0ec741ce252ff123ef0a9001df9fbaa06b25b9b46366534eb39093a387d3b44b"
+    },
+    "originals/canonical-sources/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1.lean": {
+      "bytes": 509248,
+      "sha256": "ab0e36decb46a653e670226a0c8c7a77b4023c5438b3ed218a7ae75f4c25f19e"
+    },
+    "originals/canonical-sources/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1.lean": {
+      "bytes": 515338,
+      "sha256": "f6a20b7c45dc390f423d1b9b5338e9a04c761cee3a4a0566ab7026f55e3fd606"
+    },
+    "originals/canonical-sources/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1.lean": {
+      "bytes": 248060,
+      "sha256": "80721ebf8a964dc77b6b6ca6f610d375954d2f2e0189dbd93f11b6c0053514f0"
+    },
+    "originals/canonical-sources/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3.lean": {
+      "bytes": 93967,
+      "sha256": "ecdd73e89146743088460f04515399bf45082ccfe453c14d98fd3e5394bbf36b"
+    },
+    "originals/canonical-sources/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1.lean": {
+      "bytes": 13752,
+      "sha256": "42baaaef6cc3a98e6ff7efa13841f7fbad99334218e13a8222084dd77ffcde96"
+    },
+    "originals/compile-BinaryCofactorObstructions.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/compile-BinaryCofactorObstructions.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/compile-CoprimeCofactorObstructions.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/compile-CoprimeCofactorObstructions.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/compile-Repeated53Levels.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/compile-Repeated53Levels.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/compile-Unitary53OddPaths.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/compile-Unitary53OddPaths.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/compile-UnitaryOrdinaryPaths.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/compile-UnitaryOrdinaryPaths.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/CoprimeCofactorObstructions.lean": {
+      "bytes": 11838,
+      "sha256": "ac3e6b59b06365724ef62b96d23e158e3b7e348e8228ae37f454890cf32fd4ee"
+    },
+    "originals/git-canonical.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/git-canonical.stdout": {
+      "bytes": 41,
+      "sha256": "762725b2d428ae9f1f1478f25dc0a1920ba36e8165c9ce65bcc09b0a686ecfc6"
+    },
+    "originals/git-evidence.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/git-evidence.stdout": {
+      "bytes": 41,
+      "sha256": "4eef9218a00be58a8bb9f2bc6140870022ca6e172a9bf4405cb55e4ca8470405"
+    },
+    "originals/git-formal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/git-formal.stdout": {
+      "bytes": 41,
+      "sha256": "31d861ac0546d4b0c8cea53e88586dab28a48f466d6b658741e95822f5757b16"
+    },
+    "originals/git-mathlib.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/git-mathlib.stdout": {
+      "bytes": 41,
+      "sha256": "7cf32a824e26133738b30903ed97bc24def8e93db8039483d6bdf7fce7a0efee"
+    },
+    "originals/kernel-BinaryCofactorObstructions.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/kernel-BinaryCofactorObstructions.stdout": {
+      "bytes": 37,
+      "sha256": "98a378f2b46dd4a2bd11513b7ec55a78154b7f3b7506495dbdf26c2a779fef6b"
+    },
+    "originals/kernel-CoprimeCofactorObstructions.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/kernel-CoprimeCofactorObstructions.stdout": {
+      "bytes": 38,
+      "sha256": "19f8bd7c89f3e4a05ee88ecacd0bdef0bbce02df5a83417e8097d868ddd77633"
+    },
+    "originals/lean-path.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/lean-path.stdout": {
+      "bytes": 789,
+      "sha256": "d20d7fabc691c60e706cbd3c1d38ef7686853caa38340bd4b09e23e01d134e20"
+    },
+    "originals/lean-version.stdout": {
+      "bytes": 104,
+      "sha256": "89c79d9c5b24343255f93bb0203ae89e6b8715c652def77008a34f37656c9c82"
+    },
+    "originals/lean-version.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/original-sources/CoprimeCofactorObstructions.lean": {
+      "bytes": 11839,
+      "sha256": "eaf08357468f8dba90150e1961e46b5555eeb84884705a46753e6111baab44ec"
+    },
+    "originals/receipt.json": {
+      "bytes": 10402,
+      "sha256": "eba02a152e60cce79c3358314a8f336460be8ca85926a84e188e784515683550"
+    },
+    "originals/Repeated53Levels.lean": {
+      "bytes": 13969,
+      "sha256": "48051836f75e85b0688e983db26d51cee3e24d705ee440a70062e482b93d48b5"
+    },
+    "originals/stage-canonical.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/stage-canonical.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originals/Unitary53OddPaths.lean": {
+      "bytes": 2075,
+      "sha256": "074e27bbb48e0c41e716af6574b634b4c22d840b7d356b06bfd596049b28dbae"
+    },
+    "qr/AuditCofactorReciprocityQR.lean": {
+      "bytes": 102,
+      "sha256": "bc23078849d9566f46aeddffd1366820d0d3a550482537805cf014a1f4eb7215"
+    },
+    "originals/UnitaryOrdinaryPaths.lean": {
+      "bytes": 4222,
+      "sha256": "240e13a05ca3823f1951a4aba758e0fa7d8601b39d53655bc3123c904fb47b30"
+    },
+    "qr/axioms-CofactorReciprocityQR.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qr/axioms-CofactorReciprocityQR.stdout": {
+      "bytes": 93,
+      "sha256": "7215d30dd9c2849fe9e6cf295a18acabda84876dfb426811f187e8752a675394"
+    },
+    "qr/CofactorReciprocityQR.lean": {
+      "bytes": 1591,
+      "sha256": "4ccb1193110dd39db4e5e4e5678d2c70659a777e21e804b325202d74b32d2f13"
+    },
+    "qr/compile-CofactorReciprocityQR.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qr/compile-CofactorReciprocityQR.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qr/git-canonical.stdout": {
+      "bytes": 41,
+      "sha256": "762725b2d428ae9f1f1478f25dc0a1920ba36e8165c9ce65bcc09b0a686ecfc6"
+    },
+    "qr/git-evidence.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qr/git-canonical.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qr/git-evidence.stdout": {
+      "bytes": 41,
+      "sha256": "4eef9218a00be58a8bb9f2bc6140870022ca6e172a9bf4405cb55e4ca8470405"
+    },
+    "qr/git-formal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qr/git-mathlib.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qr/git-formal.stdout": {
+      "bytes": 41,
+      "sha256": "31d861ac0546d4b0c8cea53e88586dab28a48f466d6b658741e95822f5757b16"
+    },
+    "qr/git-mathlib.stdout": {
+      "bytes": 41,
+      "sha256": "7cf32a824e26133738b30903ed97bc24def8e93db8039483d6bdf7fce7a0efee"
+    },
+    "qr/kernel-CofactorReciprocityQR.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qr/lean-path.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qr/kernel-CofactorReciprocityQR.stdout": {
+      "bytes": 32,
+      "sha256": "b68a549ed674e904ca90f1b87e350c1e8547fb09e0061d49d86b1201a24520bb"
+    },
+    "qr/lean-path.stdout": {
+      "bytes": 789,
+      "sha256": "d20d7fabc691c60e706cbd3c1d38ef7686853caa38340bd4b09e23e01d134e20"
+    },
+    "qr/lean-version.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qr/lean-version.stdout": {
+      "bytes": 104,
+      "sha256": "89c79d9c5b24343255f93bb0203ae89e6b8715c652def77008a34f37656c9c82"
+    },
+    "qr/receipt.json": {
+      "bytes": 3523,
+      "sha256": "abed1bafdbde588ec497e4e012178f1e812af341dc0c8a5ddba0a27c46bfd080"
+    },
+    "source-commit.txt": {
+      "bytes": 41,
+      "sha256": "4eef9218a00be58a8bb9f2bc6140870022ca6e172a9bf4405cb55e4ca8470405"
+    },
+    "toolchain.txt": {
+      "bytes": 104,
+      "sha256": "89c79d9c5b24343255f93bb0203ae89e6b8715c652def77008a34f37656c9c82"
+    }
+  },
+  "limitations": [
+    "This audit checks the exact hosted raw kernel/compile/axiom receipts; it is not a second local Lean replay.",
+    "The hosted packet contains six recorded .olean digests, not native object payloads or facet-presence data; those object digests cannot be recomputed from this ZIP.",
+    "No complete Linux original cofactor replay is claimed: local attempt 2 ended with compiler exit 137 before the original targets.",
+    "These cofactor lemmas do not close H3, RowsClosed, or any broader full-classification theorem."
+  ]
+}
