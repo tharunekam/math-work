@@ -1,0 +1,110 @@
+{
+  "session": "sess-20261210-0027-b95b",
+  "reviewer": "lean_environment subagent",
+  "scope": "Independent strict compilation and standalone kernel replay of seven persistent-array soundness helpers. No registered H2 acceptance is claimed.",
+  "source_path": "lemmas/E107SessionB95b/optimized_array.lean",
+  "source_sha256": "826a0100bf77a1ed92ad63160985b705e913ce56680c0e54390ce59aa1f458e0",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_executable_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "leanchecker_executable_sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0",
+  "object_sha256": {
+    "optimized_array": "ceeae03aff96b47039fda5a08b66257398e59b4ba70b2c7cb06831db31344b50",
+    "HelperAxioms": "000c90714013412728b3eac718b6f900f32cd650101223dce3d626ee9ae709b8"
+  },
+  "axioms": {
+    "E107Optimized.Trie.all_lookup": [
+      "propext"
+    ],
+    "E107Optimized.Trie.all_insert": [],
+    "E107Optimized.PArray.all_empty": [],
+    "E107Optimized.PArray.all_push": [],
+    "E107Optimized.PArray.all_get": [
+      "propext"
+    ],
+    "E107Optimized.PArray.all_fold_push": [
+      "propext"
+    ],
+    "E107Optimized.PArray.all_ofList": [
+      "propext"
+    ]
+  },
+  "stages": [
+    {
+      "module": "optimized_array",
+      "stage": "compiler",
+      "argv": [
+        "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+        "--root=.",
+        "-j1",
+        "-M1500",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "optimized_array.olean",
+        "optimized_array.lean"
+      ],
+      "cwd": "/workspace/scratch/10f810228ce2/lean-runtime/helper-review",
+      "utc": "2026-12-10T00:45:32.396972+00:00",
+      "seconds": 5.214,
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "826a0100bf77a1ed92ad63160985b705e913ce56680c0e54390ce59aa1f458e0"
+    },
+    {
+      "module": "optimized_array",
+      "stage": "kernel",
+      "argv": [
+        "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/leanchecker",
+        "-v",
+        "optimized_array"
+      ],
+      "cwd": "/workspace/scratch/10f810228ce2/lean-runtime/helper-review",
+      "utc": "2026-12-10T00:45:37.613197+00:00",
+      "seconds": 0.691,
+      "exit_code": 0,
+      "stdout_sha256": "7331e73453f41f1968a73dcaa3493c5193221484778eefe3b95b67f18df9a4a7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "826a0100bf77a1ed92ad63160985b705e913ce56680c0e54390ce59aa1f458e0"
+    },
+    {
+      "module": "HelperAxioms",
+      "stage": "compiler",
+      "argv": [
+        "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+        "--root=.",
+        "-j1",
+        "-M1500",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "HelperAxioms.olean",
+        "HelperAxioms.lean"
+      ],
+      "cwd": "/workspace/scratch/10f810228ce2/lean-runtime/helper-review",
+      "utc": "2026-12-10T00:45:38.304615+00:00",
+      "seconds": 0.654,
+      "exit_code": 0,
+      "stdout_sha256": "9b225367840429e72eca05e59815afb2ba7e7db69ef33201014c2cb25a3e2c8c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "d5595419b86b30e6c571e3ce9db62a847931067f8d3729c92b2a057b04b07e52"
+    },
+    {
+      "module": "HelperAxioms",
+      "stage": "kernel",
+      "argv": [
+        "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/leanchecker",
+        "-v",
+        "HelperAxioms"
+      ],
+      "cwd": "/workspace/scratch/10f810228ce2/lean-runtime/helper-review",
+      "utc": "2026-12-10T00:45:38.958438+00:00",
+      "seconds": 0.779,
+      "exit_code": 0,
+      "stdout_sha256": "4db8aa39bc75ff48f470ef7f85cf898b55ecd13ca581f0138957fce24390cada",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "d5595419b86b30e6c571e3ce9db62a847931067f8d3729c92b2a057b04b07e52"
+    }
+  ],
+  "passed": true
+}
