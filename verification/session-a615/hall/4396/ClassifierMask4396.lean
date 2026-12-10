@@ -1,22 +1,16 @@
-import CertificateEncoding
+import Mask4396Encoding
 
-/-!
-The entire mask4396 decision tree contains 22,633 nodes, 11,317
-degree-contradiction leaves, and no positive-model leaves. Quotation
-supplies ordinary natural numbers only. The proof checks the decoded
-certificate independently with checkFrom and the kernel.
--/
-namespace Cage70.Checker
-open Erdos64Cage35 CageWitness.Examples _root_.Cage70.Checker.Composition
+namespace Cage70.Checker.Sized4396
+open Erdos64Cage35 CageWitness.Examples
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-def mask4396Data : List Nat := eval%
-  (chunks (Program.fromSeed allModelAt 96 (seed 4396 true) (seed 4396 false)))
+def mask4396Data : Nat := eval%
+  ((encode (Program.fromSeed allModelAt 96 (seed 4396 true) (seed 4396 false))).2)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-def mask4396Cert : Cert := fromChunks 96 mask4396Data
+def mask4396Cert : Cert := decode 96 mask4396Data
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -29,6 +23,6 @@ theorem classify4396 {R : Lab → Lab → Bool}
     (hm : tailBlock R = maskBit 4396) : Supports b c R :=
   classify_mask 4396 hv ht hm mask4396Cert mask4396_checked
 
-end Cage70.Checker
-#print axioms Cage70.Checker.mask4396_checked
-#print axioms Cage70.Checker.classify4396
+end Cage70.Checker.Sized4396
+#print axioms Cage70.Checker.Sized4396.mask4396_checked
+#print axioms Cage70.Checker.Sized4396.classify4396

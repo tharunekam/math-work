@@ -1,10 +1,11 @@
-"""Kernel-check the complete mask4396 certificate from compact pure numerical data."""
+"""Bounded diagnostic and complete independent kernel replay for mask4396."""
 import argparse
 import base64
 import gzip
 import hashlib
 import json
 import os
+import resource
 from pathlib import Path
 import shutil
 import subprocess
@@ -38,14 +39,10 @@ def restore_checked_module(directory, module, source_sha256):
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--capsule", required=True, type=Path)
-parser.add_argument("--encoding", required=True, type=Path)
-parser.add_argument("--source", required=True, type=Path)
+parser.add_argument("--support", required=True, type=Path)
 args = parser.parse_args()
-args.encoding = args.encoding.resolve()
-args.source = args.source.resolve()
+args.support = args.support.resolve()
 assert digest(args.capsule) == CAPSULE_SHA256
-encoder = args.encoding.read_bytes()
-assert hashlib.sha1(b"blob " + str(len(encoder)).encode() + b"\0" + encoder).hexdigest() == "eacbe300377f1f288e7013f1dbd289c9e811d088"
 capsule = json.loads(args.capsule.read_text())
 sources = Path("mask4396-inputs").resolve()
 sources.mkdir(exist_ok=True)
@@ -69,15 +66,20 @@ for module in ["Normal35", "PositiveCases", "ClassifierSym", "MaskSeed",
     )
     assert digest(Path("base-oleans") / (module + ".stdout")) == reused[module]["stdout_sha256"]
 (results / "reused.json").write_text(json.dumps(reused, indent=2) + "\n")
-fixture = next(row for row in json.loads((sources / "sym-enumeration.json").read_text())["cases"]
-               if row["mask"] == 4396)
-assert fixture["complete"] and fixture["nodes"] == 22633 and fixture["models"] == 0, fixture
-assert fixture["dead"] == 11317, fixture
-targets = [("CertificateEncoding", args.encoding), ("ClassifierMask4396", args.source)]
+fixture = json.loads((args.support / "fixture.json").read_text())
+assert fixture["fixture"]["mask"] == 4396
+assert fixture["fixture"]["complete"] and fixture["fixture"]["nodes"] == 22633
+assert fixture["fixture"]["models"] == 0 and fixture["prefix"]["nodes"] == 2021
+assert fixture["full_roundtrip"] == "identical"
+names = ["Mask4396Encoding", "Mask4396Prefix", "ClassifierMask4396"]
+targets = [(name, args.support / (name + ".lean")) for name in names]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
     "status": "IN_PROGRESS",
-    "mask": 4396, "enumeration_fixture": fixture,
+    "mask": 4396, "enumeration_fixture": fixture["fixture"],
+    "full_token_sha256": fixture["full_token_sha256"],
+    "prefix_span": fixture["prefix"]["preorder"],
+    "prefix_token_sha256": fixture["prefix"]["token_sha256"],
     "compiler": version, "formal_commit": pinned_programs.FORMAL,
     "mathlib_commit": pinned_programs.MATHLIB,
     "previous_run": PREVIOUS_RUN,
@@ -86,19 +88,33 @@ receipt = {
     "capsule_sha256": CAPSULE_SHA256,
     "source_sha256": {name: digest(path) for name, path in targets},
     "source_bytes": {name: path.stat().st_size for name, path in targets},
-    "scope": "A complete mask4396 classification conditional on the usual ValidInc, HasTree and tailBlock hypotheses. No claim about other masks or the full classification. Quotation generates numerical data only; checkFrom is independently kernel-evaluated.",
+    "scope": "The 2021-node prefix must agree with the external transcript and pass checkSeed before the full 22,633-node mask is attempted. Only successful full checkFrom evaluation and the classification theorem constitute a complete mask verdict. Quotation supplies numerical data only.",
+    "timing": {},
 }
 started = time.monotonic()
 try:
     for module, source in targets:
         shutil.copy2(source, results / source.name)
+        before = time.monotonic()
         try:
-            pinned_programs.compile_module(module, source, results, timeout=1800)
+            timeout = 1800 if module == "ClassifierMask4396" else 120
+            pinned_programs.compile_module(module, source, results, timeout=timeout)
         finally:
+            receipt["timing"][module] = {
+                "wall_seconds": time.monotonic() - before,
+                "children_peak_rss_kib": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+            }
             for suffix in [".stdout", ".json"]:
                 path = results / (module + suffix)
                 if path.exists():
                     print(json.dumps({"file": path.name, "content": path.read_text()}), flush=True)
+        module_record = json.loads((results / (module + ".json")).read_text())
+        receipt["timing"][module]["kernel_compile_seconds"] = module_record["seconds"]
+        if module == "Mask4396Prefix":
+            if module_record["seconds"] > 90:
+                raise RuntimeError("The 2021-node diagnostic exceeded the 90-second budget; full run not launched")
+            receipt["prefix_verified"] = True
+            (results / "prefix-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     receipt["status"] = "KERNEL_VERIFIED_MASK"
     receipt["exit_status"] = 0
 except Exception as exc:

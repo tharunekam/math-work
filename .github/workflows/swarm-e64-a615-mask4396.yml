@@ -1,10 +1,11 @@
-name: E64 a615 complete mask 4396 compact kernel replay
+name: E64 a615 complete mask 4396 sized kernel replay
 on:
   push:
     branches:
       - swarm/problem-Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2
     paths:
-      - verification/session-a615/hall/4396/ClassifierMask4396.lean
+      - verification/session-a615/hall/4396/*.lean
+      - verification/session-a615/hall/4396/fixture.json
       - verification/session-a615/hall/4396/verify_4396.py
       - .github/workflows/swarm-e64-a615-mask4396.yml
 permissions:
@@ -21,7 +22,6 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
           sparse-checkout: |
-            verification/session-a615/composition
             verification/session-a615/hall/4396
             research/math-fleet/workers/w878/search
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -52,7 +52,7 @@ jobs:
           run-id: 47716471019
           github-token: ${{ github.token }}
           path: formal/base-oleans
-      - name: Check the complete mask4396 certificate and semantic conclusion
+      - name: Gate on a 2021-node diagnostic, then check the complete mask4396 certificate
         working-directory: formal
         shell: bash
         run: |
@@ -60,8 +60,7 @@ jobs:
           support=../evidence/verification/session-a615/hall/4396
           lake env python3 "$support/verify_4396.py" \
             --capsule ../evidence/research/math-fleet/workers/w878/search/pinned-programs-capsule.json \
-            --encoding ../evidence/verification/session-a615/composition/CertificateEncoding.lean \
-            --source "$support/ClassifierMask4396.lean" 2>&1 | tee results/compiler.log
+            --support "$support" 2>&1 | tee results/compiler.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
