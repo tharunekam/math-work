@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="527e9816199468fd9efee5b533f1d9d681833b23"
+BASE="1f01d1f9d1ada034e329f9a507457b3a5f77c905"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261210-coupled-fallback-support-31/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261210-mitm-coupled-32/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261210-mitm-coupled-32"
+RUN="mo316208-cap-auto-20261210-diverse-row-support-33"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -77,12 +77,12 @@ def guard(ops,legacy,now,claim):
         own_runs=api("actions/runs?branch="+urllib.parse.quote(support_this.removeprefix("refs/heads/"),safe="")+"&per_page=30")["workflow_runs"]
         if any(w["status"]!="completed" and str(w["id"])!=os.environ["GITHUB_RUN_ID"] for w in own_runs):
             raise RuntimeError("Overlapping same-host continuation")
-        if not any(w["id"]==48577902582 and w["head_sha"]=="ce2e1039a89b233cb243a2af34e3e5feaedc4a0c" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
+        if not any(w["id"]==48590761827 and w["head_sha"]=="bd7e840d92a2a13e8e017d74155051d9b99fa2c8" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=31 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=32 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -351,13 +351,27 @@ with tempfile.TemporaryDirectory() as work:
             assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
         assert sha((latest31/"guarded-runner.py").read_bytes())==r["source_sha256"]=="ecd38b38dd508a25615101ae2513f3cea399b423d4bbbe81a1cde86af6008fd7"
         assert r["model_sha256"] in prior_model_hashes
+    # Reconcile generation 32 receipts and exact source/model/cut bytes before claiming.
+    latest32=root/"cap-search"/"successor-20261210-mitm-coupled-32"
+    last32=json.loads((latest32/"results.json").read_text())
+    assert len(last32)==2 and {r["C"] for r in last32}=={106,110}
+    wide_by_width={r["C"]:r for r in last32}
+    for r in last32:
+        stem=latest32/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["mask"]==0
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256"),(".conditional-hall.json","conditional_hall_sha256"),(".pair-support.json","pair_support_sha256"),(".arc-pair-cuts.json","arc_pair_cuts_sha256"),(".conditional-modular.json","conditional_modular_sha256"),(".conditional-degree.json","conditional_degree_sha256"),(".conditional-propagation.json","conditional_propagation_sha256"),(".bidirectional-propagation.json","bidirectional_propagation_sha256"),(".whole-row-propagation.json","whole_row_propagation_sha256"),(".row-intersection-matching.json","row_intersection_matching_sha256"),(".fallback-row-modular.json","fallback_row_modular_sha256"),(".exact-residual-support.json","exact_residual_support_sha256"),(".coupled-fallback-support.json","coupled_fallback_support_sha256"),(".mitm-coupled-support.json","mitm_coupled_support_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest32/"guarded-runner.py").read_bytes())==r["source_sha256"]=="e2b297ebfcfc64248c540699c68b44324f0d89bbf3ce35cbb30e92a2c913c87f"
+        assert r["model_sha256"] in prior_model_hashes
     binary=tmp/"row_dlx"
     subprocess.run([sys.executable,"-c","import numpy, scipy; print(numpy.__version__,scipy.__version__)"],check=True,env=env)
     subprocess.run([sys.executable,"-m","pip","install","ortools==9.15.6755"],check=True,env=env,timeout=150)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261210-mitm-coupled-32"
+        out=root/"cap-search"/"successor-20261210-diverse-row-support-33"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -1530,7 +1544,7 @@ with tempfile.TemporaryDirectory() as work:
         assert mitm_tests==dict(cases=600,enumerated_tuples=29335,feasible_pairs=1152,contradictions=202,budget_skips=1148,wide_catalogue_fixture=True,wide_pair_fixture=True)
         (out/"mitm-coupled-controls.json").write_text(json.dumps(mitm_tests,indent=2)+"\n")
 
-        def whole_row_propagation(cats,arcs,poles,rt,rh,pairs,unary,positive,prior_row_cuts,tick=lambda:None,row_limit=1024,round_limit=6,cut_limit=100000,stronger=False,previous=None,fallback=False,exact_fallback=False,coupled=False,wide_coupled=False):
+        def whole_row_propagation(cats,arcs,poles,rt,rh,pairs,unary,positive,prior_row_cuts,tick=lambda:None,row_limit=1024,round_limit=6,cut_limit=100000,stronger=False,previous=None,fallback=False,exact_fallback=False,coupled=False,wide_coupled=False,row_offset=0,diverse=False):
             # For a chosen COMPLETE pole row R, every feasible cap X extending R
             # has X intersect pole exactly R (including when R is empty).
             # Maintain forced subset X subset allowed. All cuts use the row
@@ -1580,9 +1594,20 @@ with tempfile.TemporaryDirectory() as work:
             # Finite deterministic budget chooses long rows first, then small catalogues.
             # Unexamined rows are retained, never excluded by the budget.
             candidates=sorted(((-len(row),len(rows),S,tuple(row)) for S,rows in cats.items() if rows is not None for row in rows))
+            assert 0<=row_offset<=len(candidates) and row_limit>=0
+            if diverse:
+                # Exclude the entire old prefix, then spread the new conditions
+                # over different poles before revisiting any one pole.
+                families=collections.defaultdict(list)
+                for candidate in candidates[row_offset:]:families[candidate[2]].append(candidate)
+                interleaved=sorted((rank,*candidate) for rows in families.values() for rank,candidate in enumerate(rows))
+                selected=[q[1:] for q in interleaved[:row_limit]]
+                assert not set(selected)&set(candidates[:row_offset])
+                assert len(selected)==len(set(selected))
+            else:selected=candidates[row_offset:row_offset+row_limit]
             records=[];tests=passes=neg=pos=dead=0
             previous={} if previous is None else previous
-            for _,_,S,row in candidates[:row_limit]:
+            for _,_,S,row in selected:
                 old=previous.get((S,row),{})
                 if old.get("dead"):continue
                 forced=mask(row)|mask(old.get("positive",()))
@@ -1692,6 +1717,8 @@ with tempfile.TemporaryDirectory() as work:
                     if nn or pp:records.append(dict(S=S,row=row,dead=False,negative=nn,positive=pp))
                     neg+=len(nn);pos+=len(pp)
             audit=dict(candidate_rows=len(candidates),tested_rows=tests,passes=passes,negative=neg,positive=pos,dead=dead,row_limit=row_limit,round_limit=round_limit,cut_limit=cut_limit)
+            if diverse:
+                audit.update(row_offset=row_offset,diverse_pole_round_robin=True,selected_poles=len({q[2] for q in selected}),selected_rows_sha256=sha(json.dumps([(q[2],q[3]) for q in selected],separators=(",",":")).encode()))
             if stronger:audit["row_intersection_and_residual_matching"]=True
             if fallback:audit.update(fallback_poles=len(fallback_specs),fallback_modular_calls=fallback_calls,fallback_modular_removed=fallback_removed,modulus_budget_per_pole=4)
             if exact_fallback:audit.update(exact_calls=exact_calls,exact_checked=exact_checked,exact_skipped=exact_skipped,exact_negative=exact_negative,exact_positive=exact_positive,exact_dead=exact_dead,exact_half_product_limit=512,exact_call_limit=8192)
@@ -1702,7 +1729,7 @@ with tempfile.TemporaryDirectory() as work:
             # Independently enumerate actual small degree covers satisfying
             # exact row membership, reversal and arbitrary certified conflicts.
             # Compare every reported deduction with every feasible cover.
-            rr=random.Random(31620825);cases=0;covers=0;neg=pos=dead_count=0;clneg=clpos=cldead=0;rowtests=rowneg=rowpos=rowdead=0;newtests=newneg=newpos=newdead=0
+            rr=random.Random(31620825);cases=0;covers=0;neg=pos=dead_count=0;clneg=clpos=cldead=0;rowtests=rowneg=rowpos=rowdead=0;newtests=newneg=newpos=newdead=0;windowtests=windowcovers=0
             for n in range(2,6):
                 aa=list(itertools.product(range(n),repeat=2))
                 # Avoid diagonal self-loops in this physical graph control.
@@ -1729,6 +1756,12 @@ with tempfile.TemporaryDirectory() as work:
                     oldrows={(r["S"],tuple(r["row"])):r for r in wr}
                     strengthened,sa=whole_row_propagation(cc,aa,pp,list(range(n)),list(range(n)),old|set(ng)|set(cg),bad|set(dd)|set(cd),ps+cs,{},stronger=True,previous=oldrows)
                     newtests+=sa["tested_rows"];newneg+=sa["negative"];newpos+=sa["positive"];newdead+=sa["dead"]
+                    ordered=sorted(((-len(row),len(rows),S,tuple(row)) for S,rows in cc.items() if rows is not None for row in rows))
+                    offset=min(3,len(ordered))
+                    window,wa2=whole_row_propagation(cc,aa,pp,list(range(n)),list(range(n)),old|set(ng)|set(cg),bad|set(dd)|set(cd),ps+cs,{},row_limit=3,stronger=True,row_offset=offset,diverse=True)
+                    assert wa2["tested_rows"]==min(3,len(ordered)-offset)
+                    assert not {(r["S"],tuple(r["row"])) for r in window}&{(q[2],q[3]) for q in ordered[:offset]}
+                    windowtests+=wa2["tested_rows"]
                     for perm in itertools.permutations(range(n)):
                         if any((a,b) not in aa for a,b in enumerate(perm)):continue
                         selected={aa.index((a,b)) for a,b in enumerate(perm)}
@@ -1741,10 +1774,10 @@ with tempfile.TemporaryDirectory() as work:
                         assert not selected.intersection(cd)
                         assert all(not({i,j}<=selected) for i,j in cg)
                         assert all(i not in selected or j in selected for i,j in cs)
-                        for r in wr+strengthened:
+                        for r in wr+strengthened+window:
                             if tuple(sorted(selected.intersection(pp[r["S"]])))!=tuple(r["row"]):continue
                             assert not r["dead"] and not selected.intersection(r["negative"]) and set(r["positive"])<=selected
-                        covers+=1
+                        covers+=1;windowcovers+=1
                     cases+=1;neg+=len(ng);pos+=len(ps);dead_count+=len(dd)
             # Explicit forced three-cycle and a contradictory slot fixture.
             aa=[(0,1),(1,2),(2,0),(0,2),(1,0),(2,1)]
@@ -1779,13 +1812,13 @@ with tempfile.TemporaryDirectory() as work:
                 assert all(not({i,j}<=selected) for i,j in cg)
                 assert all(i not in selected or j in selected for i,j in cs)
                 fixture_covers+=1
-            assert fixture_covers>0 and rowtests>0 and rowdead>0 and rowneg+rowpos>0
-            return dict(row_matching_tests=newtests,row_matching_negative=newneg,row_matching_positive=newpos,row_matching_dead=newdead,whole_row_tests=rowtests,whole_row_negative=rowneg,whole_row_positive=rowpos,whole_row_dead=rowdead,cases=cases,feasible_covers=covers,negative_cuts=neg,positive_implications=pos,unary=dead_count,closure_negative=clneg,closure_positive=clpos,closure_unary=cldead,implication_fixture_covers=fixture_covers,forward_chain_fixture=True,absent_consequent_fixture=True,forced_cycle_fixture=True,contradictory_slot_fixture=True)
+            assert fixture_covers>0 and rowtests>0 and rowdead>0 and rowneg+rowpos>0 and windowtests>0 and windowcovers==covers
+            return dict(diverse_window_tests=windowtests,diverse_window_feasible_covers=windowcovers,row_matching_tests=newtests,row_matching_negative=newneg,row_matching_positive=newpos,row_matching_dead=newdead,whole_row_tests=rowtests,whole_row_negative=rowneg,whole_row_positive=rowpos,whole_row_dead=rowdead,cases=cases,feasible_covers=covers,negative_cuts=neg,positive_implications=pos,unary=dead_count,closure_negative=clneg,closure_positive=clpos,closure_unary=cldead,implication_fixture_covers=fixture_covers,forward_chain_fixture=True,absent_consequent_fixture=True,forced_cycle_fixture=True,contradictory_slot_fixture=True)
         propagation_controls=conditional_propagation_controls()
         (out/"conditional-propagation-controls.json").write_text(json.dumps(propagation_controls,indent=2)+"\n")
         chosen=[dict(C=106,shift=20,sink=30,core_id=5),
                 dict(C=110,shift=20,sink=30,core_id=5)]
-        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in latest_results],chosen=chosen,unfixed=True,new_constraints="mandatory neutral-row intersections and conditional residual matching support, all previous exact constraints retained"),indent=2)+"\n")
+        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in latest_results],chosen=chosen,unfixed=True,new_constraints="disjoint pole-diverse conditional row support beyond original 1024-row prefix, all previous exact constraints retained"),indent=2)+"\n")
         results=[];begin=monotonic()
         for x in chosen:
             renew_if_due()
@@ -1986,6 +2019,16 @@ with tempfile.TemporaryDirectory() as work:
                 wide_file=dest.with_suffix(".mitm-coupled-support.json")
                 wide_file.write_text(json.dumps(dict(**wide_audit,records=wide_records),separators=(",",":"))+"\n")
                 info.update(mitm_coupled_support_sha256=sha(wide_file.read_bytes()),mitm_coupled_support_audit=wide_audit)
+                assert info["mitm_coupled_support_sha256"]==wide_by_width[C]["mitm_coupled_support_sha256"]
+                for k,r in wide_by.items():
+                    old=merged_rows.get(k,{})
+                    merged_rows[k]=dict(S=r["S"],row=r["row"],dead=bool(old.get("dead") or r["dead"]),negative=sorted(set(old.get("negative",()))|set(r["negative"])),positive=sorted(set(old.get("positive",()))|set(r["positive"])))
+                diverse_records,diverse_audit=whole_row_propagation(catalogues,arcs,poles,rt,rh,old_cd|set(cd_pairs)|set(pr_pairs)|set(cl_pairs),set(cm_unary)|set(cd_unary)|set(pr_unary)|set(cl_unary),pr_positive+cl_positive,pair_cuts,renew_if_due,row_limit=512,round_limit=6,stronger=True,previous=merged_rows,fallback=True,exact_fallback=True,coupled=True,wide_coupled=True,row_offset=1024,diverse=True)
+                diverse_by={(r["S"],tuple(r["row"])):r for r in diverse_records}
+                assert len(diverse_by)==len(diverse_records) and not set(diverse_by)&set(merged_rows)
+                diverse_file=dest.with_suffix(".diverse-row-support.json")
+                diverse_file.write_text(json.dumps(dict(**diverse_audit,records=diverse_records),separators=(",",":"))+"\n")
+                info.update(diverse_row_support_sha256=sha(diverse_file.read_bytes()),diverse_row_support_audit=diverse_audit)
                 degree_out=collections.defaultdict(list);degree_in=collections.defaultdict(list)
                 lookup={e:i for i,e in enumerate(arcs)}
                 for i,(a,b) in enumerate(arcs):
@@ -2040,6 +2083,12 @@ with tempfile.TemporaryDirectory() as work:
                                     if extra["negative"]:model.add_bool_and([vs[i].Not() for i in extra["negative"]]).only_enforce_if(y)
                                     if extra["positive"]:model.add_bool_and([vs[i] for i in extra["positive"]]).only_enforce_if(y)
                             extra=wide_by.get((S,tuple(row)))
+                            if extra is not None:
+                                if extra["dead"]:model.add(y==0)
+                                else:
+                                    if extra["negative"]:model.add_bool_and([vs[i].Not() for i in extra["negative"]]).only_enforce_if(y)
+                                    if extra["positive"]:model.add_bool_and([vs[i] for i in extra["positive"]]).only_enforce_if(y)
+                            extra=diverse_by.get((S,tuple(row)))
                             if extra is not None:
                                 if extra["dead"]:model.add(y==0)
                                 else:
@@ -2135,9 +2184,9 @@ with tempfile.TemporaryDirectory() as work:
                 dest.with_suffix(".model.json").write_text(model_text)
                 info["component_label_roundtrip"]=True
                 info["model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
-                if not wide_records:
-                    assert info["model_sha256"]==coupled_by_width[C]["model_sha256"]
-                    info["status"]="NO_NEW_MITM_COUPLED_SUPPORT_CUTS_NOT_SOLVED"
+                if not diverse_records:
+                    assert info["model_sha256"]==wide_by_width[C]["model_sha256"]
+                    info["status"]="NO_NEW_DIVERSE_ROW_SUPPORT_CUTS_NOT_SOLVED"
                 elif info["model_sha256"] in prior_model_hashes:
                     info["status"]="UNCHANGED_MODEL_NOT_SOLVED"
                 else:
@@ -2187,11 +2236,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_mitm_coupled_support_results"]="cap-search/successor-20261210-mitm-coupled-32/results.json"
+        state["latest_diverse_row_support_results"]="cap-search/successor-20261210-diverse-row-support-33/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="Review the expanded exact coupled support and rational cap replay. If no cap, prioritize new conditioned-row families or a degree/pole relaxation with exact repair. Do not rerun unchanged model digests. Diagnostic solver outcomes do not establish nonexistence."
+        state["next"]="Review disjoint pole-diverse conditional support and rational cap replay. If no cap, assess degree/pole relaxation with exact repair rather than re-running unchanged model digests. Diagnostic solver outcomes do not establish nonexistence."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Meet-in-the-middle exact coupled fallback-pole support\n\nPinned predecessor "+BASE+" checked 11 and 6 pairs with no pair-specific deductions; ordinary propagation added 376 and 65 exclusions, both solves UNKNOWN. Reconstruct and verify all prior cut digests. New pass uses two complete complementary integer-sum catalogues to obtain every exact neutral residual row, with at most 1024 tuples per half and 256 actual neutral rows; exceeding either budget yields None, never a truncated catalogue or a contradiction. For two disjoint poles, index every right row by its selected arcs and remove all partners containing a certified incompatible arc. A left row is supported iff at least one right partner remains. The right support is the union of these partner bitsets. The union and intersection of retained rows on each side give the exact support and forced arcs for this necessary relaxation; the pole masks are disjoint, so the intersection of pair unions is the union of each side's intersections. This avoids the old Cartesian pair budget of 4096. At most 4096 catalogue calls and 2048 checked pairs per width; 512 conditioned rows, six passes. Exact arithmetic, all previous model constraints and all prior cuts are preserved. Local standalone controls gave 600 cases, 29335 enumerated tuples, 1152 compatible pairs, 202 contradictions, 1148 safe budget skips and two larger fixtures. Hosted replay checks the same controls. No independent external review or formal exclusion is claimed. Unchanged models are not solved.\n\n"+json.dumps(dict(chosen=chosen,mitm_controls=mitm_tests,coupled_controls=coupled_tests,exact_controls=exact_tests,fallback_controls=fallback_tests,matching_controls=matching_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Disjoint pole-diverse neutral-row conditional support\n\nPinned predecessor "+BASE+" checked 2048 coupled pairs at each width, adding 48 and 30 conditional exclusions (21 and 26 from coupled support), both solves UNKNOWN. Reconstruct and verify every prior cut and actual model digest. The previous whole-row families considered only the first 1024 rows in a fixed ordering. This pass excludes that entire prefix, groups remaining complete neutral rows by pole, and interleaves their ranks to give each pole a chance before revisiting one. Select at most 512 distinct previously unconditioned rows per width, six passes; retain all untested rows. Run exact propagation, residual degree matching, modular and exact residual support and bounded bitset joins with the existing budgets. Every new cut is conditional on a complete neutral row. Preserve all exact equations and previous cuts. The synthetic exhaustive controls replay the new disjoint selection and verify every reported deduction against actual feasible covers. No independent external review or formal exclusion is claimed. No unchanged model digest is solved.\n\n"+json.dumps(dict(chosen=chosen,mitm_controls=mitm_tests,coupled_controls=coupled_tests,exact_controls=exact_tests,fallback_controls=fallback_tests,matching_controls=matching_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -2213,7 +2262,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Expand exact coupled fallback-pole support by meet-in-the-middle and bitset joins")
+        git(research,"commit","-q","-m","Add disjoint pole-diverse neutral-row conditional support")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
