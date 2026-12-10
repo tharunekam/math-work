@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261210t1609z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-10T16:11:00Z",
+  "updated_at": "2026-12-10T16:16:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Continue full pointwise proof or counterexample, develop conflict-cut weighted certificates, independently review/formalize. Do not repeat completed ranges.",
+  "next_action": "Pursue full pointwise proof or complete counterexample; independent analytical review and formalization of projected conflict deletion, investigate grouping/projection covers for more difficult wheel families. No repeated ECPP or completed numerical ranges.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation49 wheel509 two-resolution disjoint selected-target search; full conjecture unresolved.",
+  "research_checkpoint": "Generation49 wheel509 and projected conflict-deletion hard/charged certificates; full conjecture unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -3425,5 +3425,80 @@
     "lean_verified": false,
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation49-wheel509/RECEIPT.json",
     "receipt_blob": "637662cd9a027b949539c66c6dbb3eb95dabc1e0"
+  },
+  "generation49_projected_conflict": {
+    "generation": 49,
+    "run_id": "w39-recovery-20261210t1609z",
+    "parent": "ff39d8925cc360f7471449748e48e2a05ad83685",
+    "claim_commit": "bc579461238e0ac9a176a6785400162cb459b9dc",
+    "scope": "Projected hard deletion and conditional charging, restricted progression only",
+    "hard": {
+      "primes": 11,
+      "total": 2880,
+      "avoid": 198,
+      "lower": "11/9600",
+      "oldHubLower": "12143/11844",
+      "loads": {
+        "5": "239/240",
+        "7": "1/2",
+        "11": "2/5",
+        "13": "1/12"
+      },
+      "budgets": {
+        "5": "1/240",
+        "7": "1/2",
+        "11": "3/5",
+        "13": "11/12"
+      }
+    },
+    "soft": {
+      "total": 24,
+      "avoid": 6,
+      "bad": 1,
+      "projected": "1/6",
+      "oldCutLower": "1/5",
+      "oldFiberLower": "4/23"
+    },
+    "verification": {
+      "status": "PASS",
+      "hard": {
+        "total": 2880,
+        "avoid": 198,
+        "bad": 0,
+        "witness": 61,
+        "hitCounts": {
+          "0": 198
+        }
+      },
+      "soft": {
+        "total": 24,
+        "avoid": 6,
+        "bad": 1,
+        "witness": 61,
+        "hitCounts": {
+          "1": 5,
+          "2": 1
+        }
+      },
+      "totalChecks": 31848,
+      "localChecks": 339,
+      "abstractRegression": {
+        "families": 2600,
+        "passing": 444,
+        "inequalities": 5328,
+        "conditional": 92352,
+        "strict": 0
+      }
+    },
+    "git_blobs": {
+      "verify.mjs": "5d58f8a3d41b1633ff4ab478fbef34076010be2c",
+      "result.json": "f15fea8dc3b1999775e2703193d74e62c962300f",
+      "README.md": "b2ac22442b4aa11e17d037f1beb5fb8d8a6828fd"
+    },
+    "root_proved": false,
+    "lean_verified": false,
+    "independent_analytical_review": false,
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation49-projected-conflict-deletion/RECEIPT.json",
+    "receipt_blob": "8e533812874d869e9c18b77bd25ca02eb8fe41f2"
   }
 }
