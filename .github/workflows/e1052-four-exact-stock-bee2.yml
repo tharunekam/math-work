@@ -1,0 +1,88 @@
+name: E1052 four exact stock checks bee2
+
+on:
+  push:
+    branches:
+      - swarm/problem-Erdos1052.erdos_1052
+    paths:
+      - .github/workflows/e1052-four-exact-stock-bee2.yml
+      - verification/erdos1052/session-bee2/stock/stock-exact-replay.py
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Exact canonical base commit
+        required: true
+        default: fbcab554a2848f0ec29798925939c1b001cad3b1
+        type: string
+      candidate:
+        description: Exact clean four-file candidate commit
+        required: true
+        default: d43f4054bf8db0b9d1b1b1cc7b536fe490d92e39
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      BASE_SHA: ${{ inputs.base || 'fbcab554a2848f0ec29798925939c1b001cad3b1' }}
+      CANDIDATE_SHA: ${{ inputs.candidate || 'd43f4054bf8db0b9d1b1b1cc7b536fe490d92e39' }}
+      REPLAY_DIR: verification/erdos1052/session-bee2/stock
+      FORMAL_SHA: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      LEAN_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    steps:
+      - name: Check out the replay harness
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/session-bee2/stock
+      - name: Validate commit inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          mkdir -p "$GITHUB_WORKSPACE/receipts"
+          git rev-parse HEAD > "$GITHUB_WORKSPACE/receipts/harness-commit.txt"
+          sha256sum "$REPLAY_DIR/stock-exact-replay.py" "$REPLAY_DIR/stock-source-manifest.json" > "$GITHUB_WORKSPACE/receipts/harness-sha256.txt"
+      - name: Install the exact official Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 4 --output "$RUNNER_TEMP/lean.tar.zst" \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' "$LEAN_SHA256" "$RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          printf '%s\n' "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Prepare the exact Formal Conjectures and Mathlib environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$GITHUB_WORKSPACE/formal"
+          git -C "$GITHUB_WORKSPACE/formal" remote add origin https://github.com/google-deepmind/formal-conjectures.git
+          git -C "$GITHUB_WORKSPACE/formal" fetch --no-tags --depth=1 origin "$FORMAL_SHA"
+          git -C "$GITHUB_WORKSPACE/formal" checkout --detach "$FORMAL_SHA"
+          cd "$GITHUB_WORKSPACE/formal"
+          lake exe cache get 2>&1 | tee "$GITHUB_WORKSPACE/receipts/cache.log"
+      - name: Replay all four original stock checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$REPLAY_DIR/stock-exact-replay.py" \
+            --base "$BASE_SHA" \
+            --candidate "$CANDIDATE_SHA" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --result "$GITHUB_WORKSPACE/receipts/replay" \
+            2>&1 | tee "$GITHUB_WORKSPACE/receipts/replay.log"
+      - name: Preserve exact receipts and raw checker output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1052-four-exact-stock-bee2-${{ github.run_id }}
+          path: receipts
+          if-no-files-found: warn
+          retention-days: 30
