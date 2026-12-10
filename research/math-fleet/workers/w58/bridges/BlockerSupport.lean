@@ -41,7 +41,7 @@ theorem witness_injective (v : Cube n) (i : Fin n) (b : Fin n → Bool) :
     have hh := congrFun he k
     change witness v i j (b j) k = witness v i k (b k) k at hh
     rw [witness_apply v i j (b j) k hki, witness_apply v i k (b k) k hki,
-      if_neg hjk.symm, if_pos rfl] at hh
+      if_neg (fun h => hjk h.symm), if_pos rfl] at hh
     cases h : v k <;> simp_all
   · have hh := congrFun he j
     change witness v i j (b j) j = witness v i k (b k) j at hh
