@@ -31,7 +31,7 @@ version = pinned_programs.verify_environment()
 results = Path("results").resolve()
 results.mkdir(exist_ok=True)
 targets = [(m,root/"lemmas"/(m+".lean")) for m in [
-    "ClassifierFirstUse","ClassifierSevenOverlap"]]
+    "ClassifierFirstUse","ClassifierSevenOverlap","ClassifierStripGeometry","ClassifierStripRoutes"]]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
     "status": "IN_PROGRESS",
@@ -43,7 +43,7 @@ receipt = {
     "workflow_run": os.environ.get("GITHUB_RUN_ID"),
     "capsule_sha256": CAPSULE_SHA256,
     "source_sha256": {name: digest(path) for name, path in targets},
-    "scope": "Two-color first-appearance normalization and the four cubic intersection patterns, given the height bound.",
+    "scope": "Two-color first-appearance normalization and the four cubic intersection patterns, including the short-walk height bound under the girth hypothesis.",
 }
 started = time.monotonic()
 try:
