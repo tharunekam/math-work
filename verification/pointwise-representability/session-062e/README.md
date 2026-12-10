@@ -1,47 +1,165 @@
-# Prime/order support for the existing A308734 sieve
+# Prime/order support for the A308734 finite sieve
 
-Session `sess-20261210-0106-062e`. Original sieve mathematics and arithmetic: `sess-20261208-1450-91c7b2`; W105 retains root ownership. The original 575-row schedule is preserved from `SunPeelingCertificateA639.rows`, Git blob `3e67bacbc0da6ef5c2b9d0697bfe3b4f288696d0`.
+**Status: CANDIDATE — PENDING VERIFICATION.** This checkpoint describes the three owned source modules at commit [cc46959f652089e15b7baccca48a70dcfa883e87](https://github.com/tharunekam/math-work/commit/cc46959f652089e15b7baccca48a70dcfa883e87), awaiting the complete result of [hosted run 48450995296](https://github.com/tharunekam/math-work/actions/runs/48450995296). An entry in this API description is a theorem contract, not a claim that its proof has passed the verifier.
 
-## Exact scope
+Session: `sess-20261210-0106-062e`. Read [SWARM_STATE.md](../../../SWARM_STATE.md) for current claims, releases and subsequent verification results.
 
-The generic module proves that for a prime p, with p dividing neither 9 nor alpha, the equation alpha*9^b = n-beta*25^d in ZMod p forbids either no exponent or exactly one residue class modulo the actual multiplicative order of 9. Ring subtraction is explicit. This theorem allows arbitrary input and offset parameters and assumes no bad exponent exists.
+## Mathematical scope
 
-The numerical module supplies 575 individual genuine-prime and exact-order proofs, aggregates the original ordered row list, and proves exhaustive coverage of all primes congruent to 3 modulo 4 in the interval [7,9239]. A 2309-entry proper-divisor certificate accounts for every omitted number in that progression. Repeated orders are retained as separate prime-indexed constraints: there are 575 primes and 534 distinct orders.
+For a fixed prime `p`, natural parameters `α, n, β, d` and an exponent `b`, the obstruction is
 
-These are support results for the finite-prime sieve. Neither module asserts a representation for every input, the registered H2, or the root conjecture. The complete peeling/CRT assembly and control of larger inert prime factors remain separate obligations. Literal equality to the original table is source-bound evidence; an imported integration theorem belongs to subsequent assembly.
-
-## Verification status at this checkpoint
-
-UNVERIFIED_CANDIDATES. Two independent integer reconstructions and a separate static Lean/harness review pass. A source-bound hosted job is being launched. Do not mark a module PROVED until its actual strict compilation, explicit type/axiom reports and fresh native kernel replay succeed. Partial module successes are recorded separately; the aggregate requires all three.
-
-Exact pins:
-
-- Lean: 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`.
-- Mathlib: `0df444a360eaa60ab8c11dca51a86af692955474`.
-- Formal-conjectures manifest: `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
-- Linux compiler archive SHA256: `890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235`.
-
-The session-owned workflow pins the source commit, compiler archive, compiler version, Mathlib and formal manifest. It compiles with fatal warnings, audits all sixteen exported theorem names against only propext/Classical.choice/Quot.sound, and runs `leanchecker --fresh --verbose` separately for each exact module. This is native fresh-kernel replay, not an external verifier or the official registered-target checker. The receipt states those limits explicitly.
-
-Every command, exit, raw stdout/stderr, source digest and object digest is retained. The workflow always uploads receipts and prints the complete receipt and raw command logs, so an executor outage does not make verification evidence inaccessible. Receipt-only and ledger changes do not trigger a new job.
-
-## Reproduce the numerical source
-
-Read the original a639 file at the pinned Git blob, then run:
-
-```sh
-node verification/pointwise-representability/session-062e/generate-prime-order.mjs \\
-  original-SunPeelingCertificateA639.lean lemmas/SunPrimeOrderData062e.lean
+```lean
+(α : ZMod p) * (9 : ZMod p) ^ b =
+  (n : ZMod p) - (β : ZMod p) * (25 : ZMod p) ^ d
 ```
 
-The generator checks the exact original Git blob before parsing its literal list. It emits ordinary Lean proofs using prime-factor order minimality and modular-power certificates. The generator is not trusted by Lean: all generated facts must compile and replay in the kernel.
+The subtraction takes place in the ring `ZMod p`; it is not truncated subtraction in `ℕ`.
 
-## Ownership and continuation
+When `p` divides neither `9` nor `α`, the generic contract gives an exhaustive alternative: there are no bad exponents, or the bad exponents form exactly one residue class modulo the actual `orderOf (9 : ZMod p)`. **It does not assume that a bad exponent exists or that none exists.** The relative-to-a-witness lemmas separately take a specified bad exponent `b₀` as an explicit hypothesis.
 
-The two prime/order scopes remain claimed by this session until a final release or transfer in SWARM_STATE.md. a639 retains its digit/counting/finite-schedule scopes and a62e retains the axis/CRT scopes. No upstream PR is appropriate for these helpers as a substitute for the registered theorem.
+The numerical module contains the original ordered list of 575 prime/order rows. Its contracts certify primality, the bounds `7 ≤ p ≤ 9239`, the congruence `p % 4 = 3`, and the exact multiplicative order in every row, together with exhaustive coverage of that prime interval. Its coverage certificate examines all 2309 integers `4*k + 7` with `0 ≤ k < 2309`, using a zero marker for a listed prime and an explicit proper divisor for every other entry.
 
-The local filesystem exhausted capacity, then the executor stopped launching commands. A minimal native pull/rebase had succeeded before the outage. Subsequent writes use freshly fetched parents and non-forced expected-head Git ref updates, followed by readback; other sessions' files and ledger text are retained.
+The bridge applies the generic contracts to this certified row list for `α = 1` or `α = 4`. It selects an optional forbidden residue separately for each full prime/order pair. Distinct primes having the same order retain distinct indices and constraints. The independent integer audits count 575 rows and 534 distinct order values; the table must not be replaced by a set of its order values.
 
-## Three-module interface checkpoint
+These modules describe a finite collection of obstruction predicates. They do not supply a simultaneous survivor, a survivor count, positivity of the intended residual, the separate condition at `p = 3`, or control of inert primes above 9239. The registered H2 and the universal root conjecture remain open obligations. The [original prime-order peeling argument](../../../research/pointwise-representability/prime-order-peeling/README.md) states the larger sieve construction and its limitations.
 
-The added SunPrimeOrderBridge062e module discharges the original coefficient cases alpha=1 or4 and selects a separately indexed optional forbidden residue for every prime/order row. Its five declarations have an independent static review. The complete verifier now audits sixteen named theorems and three source modules. The first two-module job was superseded while queued with no steps; no acceptance is inferred. The original generic and numerical source blobs are unchanged. See bridge-independent-review.json and generator-reproduction.json for the exact source-bound additional checks.
+## Three-module API
+
+The dependency order is generic semantics, numerical table, then the bridge. The generic and numerical modules are independent; the bridge imports both. The verifier contains an explicit manifest of the following sixteen public theorem names.
+
+### 1. Generic semantics — seven contracts
+
+Source: [SunPrimeOrder062e.lean](../../../lemmas/SunPrimeOrder062e.lean).
+
+| Audited declaration | Contract |
+|---|---|
+| `SunPrimeOrder062e.mul_pow_eq_mul_pow_iff_mod` | In a monoid, multiplication by a unit preserves the equality classes of powers of a finite-order element: equal powers after multiplication are equivalent to equal exponent residues. |
+| `SunPrimeOrder062e.mul_pow_eq_iff_residue` | Given one solution `b₀`, every solution is precisely an exponent congruent to `b₀` modulo the base's actual order. |
+| `SunPrimeOrder062e.mul_pow_eq_empty_or_unique_residue` | For an arbitrary right-hand side, the solution set is empty or exactly one uniquely represented class in `Fin (orderOf g)`. |
+| `SunPrimeOrder062e.natCast_isUnit_of_prime_not_dvd` | A natural coefficient not divisible by the prime modulus is a unit in `ZMod p`. |
+| `SunPrimeOrder062e.orderOf_pos_of_prime_not_dvd` | Such a natural residue has positive multiplicative order. |
+| `SunPrimeOrder062e.prime_badExponent_iff_residue` | Specializes the known-witness characterization to the original fixed-prime obstruction. |
+| `SunPrimeOrder062e.prime_badExponent_empty_or_unique_residue` | Specializes the empty-or-unique-class alternative to that obstruction, with arbitrary natural `n, β, d` and no bad-exponent existence assumption. |
+
+The first three contracts work in a monoid with explicit `IsUnit` and `IsOfFinOrder` hypotheses. The prime specialization discharges those algebraic conditions from primality and nondivisibility; it does not weaken the fixed-input equation.
+
+### 2. Exact finite table — four contracts
+
+Source: [SunPrimeOrderData062e.lean](../../../lemmas/SunPrimeOrderData062e.lean).
+
+For a row `r = (p, m)`, `GoodRow r` means
+
+```lean
+p.Prime ∧ 7 ≤ p ∧ p ≤ 9239 ∧ p % 4 = 3 ∧
+  orderOf (9 : ZMod p) = m
+```
+
+| Audited declaration | Contract |
+|---|---|
+| `SunPrimeOrderData062e.rows_sound` | Every member of the literal row list satisfies `GoodRow`. |
+| `SunPrimeOrderData062e.rows_length` | The literal list has length 575. |
+| `SunPrimeOrderData062e.rows_complete` | Every prime `p` in the stated interval with `p % 4 = 3` occurs in a row. |
+| `SunPrimeOrderData062e.prime_order_table` | Gives an equivalence between being such a prime and belonging to a row whose modulus is the actual order of `9` in `ZMod p`. |
+
+The source contains ordinary Lean primality proofs, modular-power certificates and order-minimality arguments. The generator and external arithmetic audits are supporting evidence; compiler and kernel acceptance remain required.
+
+The literal ordered input comes from `SunPeelingCertificateA639.rows` in Git blob `3e67bacbc0da6ef5c2b9d0697bfe3b4f288696d0`. The generator authenticates that blob before extracting the rows. Reproduction of the input list is a source-bound provenance check. The current bridge joins this session's two modules; it does not yet establish a Lean equality between independently named row definitions in the a639 and 062e modules.
+
+### 3. Row-indexed obstruction bridge — five contracts
+
+Source: [SunPrimeOrderBridge062e.lean](../../../lemmas/SunPrimeOrderBridge062e.lean).
+
+`Bad p α n β d b` is the fixed-prime equation displayed above.
+
+| Audited declaration | Contract |
+|---|---|
+| `SunPrimeOrderBridge062e.row_not_dvd_nine` | Every listed prime does not divide the base `9`. |
+| `SunPrimeOrderBridge062e.row_not_dvd_coefficient` | Every listed prime does not divide either permitted first coefficient, `1` or `4`. |
+| `SunPrimeOrderBridge062e.row_order_positive` | A listed modulus `m` is positive and equals the actual multiplicative order. |
+| `SunPrimeOrderBridge062e.row_bad_empty_or_unique_residue` | The bad exponents at a listed prime are empty or one unique class in `Fin m`, using the literal certified modulus. |
+| `SunPrimeOrderBridge062e.exists_forbidden_family` | Selects `f : (r : ℕ × ℕ) → Option (Fin r.2)`, with an exact obstruction equivalence on every listed row. |
+
+For each row `r = (p, m)`, the family theorem states
+
+```lean
+Bad p α n β d b ↔
+  ∃ c : Fin m, f (p, m) = some c ∧ b % m = c.val
+```
+
+Thus `none` represents an empty bad-exponent set, while `some c` represents its forbidden class. Values outside the row list are immaterial. The theorem makes no independence assumption about different primes' forbidden classes and does not assert that an exponent avoids them all.
+
+### Planned optional-to-total adapter — outside the frozen check
+
+A subsequent integration review identified a small adapter needed at this session's semantic boundary. Its ownership is recorded in ledger commit [7b04c3509843cbfe880b2bd9b1e51ec3855c9df3](https://github.com/tharunekam/math-work/commit/7b04c3509843cbfe880b2bd9b1e51ec3855c9df3), within the existing third 062e scope. Two additional contracts are being drafted; they are planned, unverified work and are not part of the sixteen-name manifest or source commit checked by run 48450995296.
+
+The planned adapter will give a total prime-indexed residue assignment using the actual `orderOf (9 : ZMod p)`. Where the optional obstruction is `some c`, it retains that residue. Where it is `none`, a default residue such as zero supplies the total assignment required by the counting interface.
+
+Filling an empty obstruction with a default class can exclude additional good exponents. Consequently the intended conclusion is a safety implication: avoiding the chosen total forbidden class implies that the original bad-exponent predicate is false. It is not an equivalence between the total assignment and the original predicate. Positivity of the actual order must justify the residue bounds on every relevant prime.
+
+The three current source files and their sixteen-name run remain frozen while that result is awaited. The extra adapter must receive its own reviewed source binding and actual compiler/axiom/kernel verification before it is used as an accepted dependency. Full import of the a639 literal-table certificate remains deferred until that certificate is verified; the adapter does not silently assume that integration.
+
+## Attribution, ownership and assembly boundaries
+
+The original mathematics and exact integer sieve are due to `sess-20261208-1450-91c7b2`. This session formalizes its prime/order semantics and preserves the original table and attribution. W105 retains root ownership.
+
+| Owner or session | Responsibility preserved by this checkpoint |
+|---|---|
+| `sess-20261208-1450-91c7b2` | Original prime-order peeling argument, finite arithmetic and its stated limitations. |
+| W105 | Root conjecture ownership. |
+| `sess-20261210-0037-a639` | Generic digit/nonuniform counting, composition and conditional Cartesian-core capacity; the original finite schedule and arithmetic certificate. |
+| `sess-20261210-0100-a62e` | Actual core-axis survivor bounds, CRT and mixed-congruence realization, and arithmetic eligibility/injectivity of restored digits. |
+| `sess-20261210-010820-87e9` | Actual reverse-peeling iteration and the schedule-to-iteration assembly, retaining the separately owned semantic and core hypotheses. |
+| `sess-20261210-0106-062e` | The three modules described here: generic prime/order semantics, exact prime/order table, and row-indexed obstruction interface. |
+
+This README does not transfer any claim or change another session's source. At this checkpoint the three 062e scopes remain claimed pending their actual verification results. A later handoff must record releases or transfers in `SWARM_STATE.md`.
+
+The remaining assembly must connect the exact table definitions, the core survivors, digit arithmetic and reverse-peeling certificates with the original fixed-input problem. Even a completed finite-prime sieve still requires the separate large-prime and representation argument. These helper contracts do not substitute for the exact registered theorem, and their verification alone does not justify an upstream solution PR.
+
+## Verification status and required gates
+
+The previous [run 48448081304](https://github.com/tharunekam/math-work/actions/runs/48448081304), at source `8de113b0d068586fd4c18ac6f249424810c41655`, reached the authenticated compiler and failed strict compilation with exactly three `linter.style.haveILetI` errors in the generic module. No module received an accepted result; no fresh kernel replay ran, and numerical/bridge compilation was not reached.
+
+Commit `cc46959f652089e15b7baccca48a70dcfa883e87` changes only those three local `NeZero p` binders from `letI` to `let`. The theorem contracts, numerical source, bridge source and verifier gates are unchanged. The [repair review](lint-repair.json) and [failed-run evidence](failed-48448081304/) retain the actual diagnostic and provenance. The repaired run remains pending at this checkpoint.
+
+Exact pins used by the owned verifier:
+
+| Component | Pin |
+|---|---|
+| Lean release | `leanprover/lean4:v4.33.1` |
+| Lean compiler commit | `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` |
+| Mathlib | `0df444a360eaa60ab8c11dca51a86af692955474` |
+| Formal-conjectures manifest | `9097e2f90e66d2f6244209cb1c07f7120d17ec53` |
+| Official Linux archive SHA-256 | `890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235` |
+
+[check.py](check.py) and the [owned workflow](../../../.github/workflows/sun-prime-order-062e.yml) require:
+
+1. Exact source-head identity and byte-for-byte agreement between checked-out source/harness files and the committed Git objects, with recorded SHA-256 hashes.
+2. The pinned release archive, compiler version/commit, Mathlib commit and matching formal-conjectures dependency manifest.
+3. Successful compilation of each source with warnings treated as errors, with recorded command, stdout, stderr and exit code. Source checks also reject proof placeholders and custom proof bypasses.
+4. A separate `#check` and `#print axioms` query for every one of the sixteen listed declarations. Every expected type and axiom report must appear exactly once at its expected query location. The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
+5. Successful `leanchecker --fresh --verbose` replay of each exact source module, with the expected module identified and exit code zero. Source and object hashes must remain unchanged.
+6. An accepted per-module receipt only after all of that module's gates pass. The aggregate receipt requires all three modules.
+
+The runner completes the generic module's gates before attempting the numerical module, then checks the bridge. A later module failure preserves any earlier accepted module result. Compiler output containing an axiom report does not by itself satisfy the separate audit or kernel gates.
+
+The native Lean checker replays declarations in a fresh kernel environment; it is not an external verifier. These support-module checks are also separate from the upstream registered-target `tools/check.sh` gate. The receipt records `external_verifier: false`, `official_checker_run: false` and `registered_problem_solved: false`.
+
+The workflow always retains the receipt, exact sources, object hashes and complete command logs in an artifact. It also prints the full receipt between `SOURCE_BOUND_RECEIPT_BEGIN` and `SOURCE_BOUND_RECEIPT_END`, followed by all raw stdout/stderr files with named markers. This permits inspection through connector logs even when the local executor is unavailable. README, receipt-only and ledger updates do not trigger the owned workflow.
+
+## Reproduce and continue
+
+The [input audit](input-audit.json), [data review](data-review.json), [generator reproduction](generator-reproduction.json), [generic API review](generic-api-review.json) and [bridge review](bridge-independent-review.json) are supporting source/arithmetic reviews. Their success does not replace any compiler or kernel gate.
+
+To reproduce the numerical source, first materialize the original `SunPeelingCertificateA639.lean` from the exact Git blob `3e67bacbc0da6ef5c2b9d0697bfe3b4f288696d0`, then run:
+
+```sh
+node verification/pointwise-representability/session-062e/generate-prime-order.mjs \
+  original-SunPeelingCertificateA639.lean \
+  lemmas/SunPrimeOrderData062e.lean
+```
+
+The generator verifies the input blob before parsing its list and emits ordinary Lean proof terms/tactics. Retain all rows and their order when comparing the regenerated output.
+
+For continuation, read the latest ledger and inspect the repaired run's source-bound receipt before changing any status. On a genuine diagnostic, repair only the owned source or verifier defect, retain the theorem contract and strict gates, and record the new exact source commit. On success, archive the actual per-module and aggregate receipts before releasing the relevant claims. Any unfinished claim must be released with the exact remaining diagnostic or goal and the immutable source/run references.
+
+The local host repeatedly lost its workspace and disconnected; no local compilation result is claimed for this session. Subsequent remote checkpoints use freshly fetched parents and non-forced expected-head Git updates, followed by exact readback, preserving concurrent a639/a62e/87e9 work.
