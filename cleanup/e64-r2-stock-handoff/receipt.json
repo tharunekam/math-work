@@ -1,0 +1,113 @@
+{
+  "status": "STOCK_VERIFIED_PUBLICATION_HOLD",
+  "scope": "Only the longest-path R2 and solved children H1/H2. The 3–21 graph theorem is not yet stock verified as a whole. This is not the previously signed R1 distance reduction.",
+  "source_commit": "947355c2f5c78d15c2e98559d8972dc4a15cf180",
+  "source_branch": "research/math-fleet/w9061608",
+  "authors": "Preserve original W402 certificate authorship and W9061608 longest-path adaptation. No new authorship claim.",
+  "canonical_base": "3a8dd931a0a69d24259f169da4a17439b0322a72",
+  "lean": "4.33.1",
+  "kernel": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "ancestor_blob": "7c55faf79af5b591424c4fc75a9463b59bb2ccfa",
+  "run": 48413430430,
+  "job": 148694943086,
+  "artifact": 16343978669,
+  "artifact_sha256": "57bb447b0221f516fd1b3fb04999133202437f996227816133123075c4d2cb97",
+  "receipt_commit": "15e549d03c3c7a10659d4c048801c175cbae84a7",
+  "receipt_blob": "1f17734f03e11632fbed0419640093e2d1ac8333",
+  "intake_manifest_blob": "4b25672ab59a8689fac203108db78d43948d8818",
+  "exact_intake_matches": 0,
+  "files": [
+    {
+      "sha256": "c2b8a9f755e451100d69ec0dab0321a6ac5ecb11f55541a6ac39388526070ce3",
+      "exit": 0,
+      "command": "OMA_FC=/d/a/math-work/math-work/formal bash tools/check.sh reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.lean /d/a/math-work/math-work/result/check-0/verdict.json",
+      "verdict": {
+        "file": "reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.lean",
+        "type": "reduction",
+        "problem": "Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2",
+        "hypotheses": [
+          "∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (M : Finset V),\n    3 ≤ Fintype.card V → Fintype.card V ≤ 21 → M.card ≤ 2 →\n    (∀ v, 2 ≤ G.degree v) → (∀ v ∉ M, 3 ≤ G.degree v) →\n    (¬ ∃ e : Nat, 2 ≤ e ∧ cycleGraph (2^e) ⊑ G) →\n    ∃ (X : Type) (_ : Fintype X) (K : SimpleGraph X) (_ : DecidableRel K.Adj) (a b : X) (xs : List X),\n      Fintype.card X ≤ 21 ∧\n      a ≠ b ∧\n      K.degree a = 2 ∧\n      K.degree b = 2 ∧\n      (∀ v, 2 ≤ K.degree v) ∧\n      (∀ v, K.degree v = 2 → v = a ∨ v = b) ∧\n      (∀ u v, K.degree u = 2 → K.degree v = 2 → ¬ K.Adj u v) ∧\n      (∀ u v, K.degree u = 2 → K.Adj u v → K.degree v ≤ 3) ∧\n      (∀ u v, 4 ≤ K.degree u → 4 ≤ K.degree v → ¬ K.Adj u v) ∧\n      3 ≤ xs.length ∧ xs.Nodup ∧ xs.IsChain K.Adj ∧\n      (∀ ys : List X, ys.Nodup → ys.IsChain K.Adj → ys.length ≤ xs.length) ∧\n      ¬ ∃ e : Nat, 2 ≤ e ∧ cycleGraph (2^e) ⊑ K",
+          "∀ (X : Type) [Fintype X] (K : SimpleGraph X) [DecidableRel K.Adj] (a b : X),\n    Fintype.card X ≤ 21 →\n    a ≠ b →\n    K.degree a = 2 →\n    K.degree b = 2 →\n    (∀ v, 2 ≤ K.degree v) →\n    (∀ v, K.degree v = 2 → v = a ∨ v = b) →\n    (∀ u v, K.degree u = 2 → K.degree v = 2 → ¬ K.Adj u v) →\n    (∀ u v, K.degree u = 2 → K.Adj u v → K.degree v ≤ 3) →\n    (∀ u v, 4 ≤ K.degree u → 4 ≤ K.degree v → ¬ K.Adj u v) →\n    ∀ xs : List X, xs.Nodup → xs.IsChain K.Adj →\n    (∀ ys : List X, ys.Nodup → ys.IsChain K.Adj → ys.length ≤ xs.length) →\n    3 ≤ xs.length → xs.length ≤ 12 → ∃ e : Nat, 2 ≤ e ∧ cycleGraph (2^e) ⊑ K",
+          "∀ (X : Type) [Fintype X] (K : SimpleGraph X) [DecidableRel K.Adj] (a b : X),\n    Fintype.card X ≤ 21 →\n    a ≠ b →\n    K.degree a = 2 →\n    K.degree b = 2 →\n    (∀ v, 2 ≤ K.degree v) →\n    (∀ v, K.degree v = 2 → v = a ∨ v = b) →\n    (∀ u v, K.degree u = 2 → K.degree v = 2 → ¬ K.Adj u v) →\n    (∀ u v, K.degree u = 2 → K.Adj u v → K.degree v ≤ 3) →\n    (∀ u v, 4 ≤ K.degree u → 4 ≤ K.degree v → ¬ K.Adj u v) →\n    ∀ xs : List X, xs.Nodup → xs.IsChain K.Adj →\n    (∀ ys : List X, ys.Nodup → ys.IsChain K.Adj → ys.length ≤ xs.length) →\n    xs.length = 21 → ∃ e : Nat, 2 ≤ e ∧ cycleGraph (2^e) ⊑ K",
+          "∀ (X : Type) [Fintype X] (K : SimpleGraph X) [DecidableRel K.Adj] (a b : X),\n    Fintype.card X ≤ 21 →\n    a ≠ b →\n    K.degree a = 2 →\n    K.degree b = 2 →\n    (∀ v, 2 ≤ K.degree v) →\n    (∀ v, K.degree v = 2 → v = a ∨ v = b) →\n    (∀ u v, K.degree u = 2 → K.degree v = 2 → ¬ K.Adj u v) →\n    (∀ u v, K.degree u = 2 → K.Adj u v → K.degree v ≤ 3) →\n    (∀ u v, 4 ≤ K.degree u → 4 ≤ K.degree v → ¬ K.Adj u v) →\n    ∀ xs : List X, xs.Nodup → xs.IsChain K.Adj →\n    (∀ ys : List X, ys.Nodup → ys.IsChain K.Adj → ys.length ≤ xs.length) →\n    13 ≤ xs.length → xs.length ≤ 20 → ∃ e : Nat, 2 ≤ e ∧ cycleGraph (2^e) ⊑ K"
+        ],
+        "module": "OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R2",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R2.main",
+        "imports": "OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1.H1",
+        "prerequisite": "reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.lean",
+        "needsReduction": "Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMASubmission_632.lean:80:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_632.lean:81:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMA guard: ok\nOMA_AUDIT_7bf3e56b681e5a1216b7edaad04c3cdc\n'OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R2.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      },
+      "source": "research/math-fleet/workers/w9061608/path-reduction/reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.lean",
+      "git_blob": "4517ce7cf85bec9ee10ba2a594e9609630df2a74"
+    },
+    {
+      "sha256": "f0c7faeda52afe7947adbcef5bf15e46fa6105330c095cf31a55bcb437604fa7",
+      "exit": 0,
+      "command": "OMA_FC=/d/a/math-work/math-work/formal bash tools/check.sh proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H1.lean /d/a/math-work/math-work/result/check-1/verdict.json",
+      "verdict": {
+        "file": "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H1.lean",
+        "type": "step",
+        "problem": "Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R2",
+        "errors": [],
+        "target": "OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R2.H1",
+        "prerequisite": "reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.lean",
+        "needsReduction": "Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMASubmission_1317.lean:17:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMA guard: ok\nOMA_AUDIT_4e4481cc80aa00b4eec2e51367f9659e\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "source": "research/math-fleet/workers/w9061608/path-reduction/proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H1.lean",
+      "git_blob": "c6c3a6c3947122e755391e847b64d1b4f83dd59f"
+    },
+    {
+      "sha256": "a072d6e67334e7f6373c3e9dfaf3573e657d3d29d8cc91654c2115ef136393e0",
+      "exit": 0,
+      "command": "OMA_FC=/d/a/math-work/math-work/formal bash tools/check.sh proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H2.lean /d/a/math-work/math-work/result/check-2/verdict.json",
+      "verdict": {
+        "file": "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H2.lean",
+        "type": "step",
+        "problem": "Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H2",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R2",
+        "errors": [],
+        "target": "OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R2.H2",
+        "prerequisite": "reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.lean",
+        "needsReduction": "Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMASubmission_1222.lean:17:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMA guard: ok\nOMA_AUDIT_cf66295f14cc2d30bf2996c07f456418\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "source": "research/math-fleet/workers/w9061608/path-reduction/proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H2.lean",
+      "git_blob": "b5cf6ad6fbbf58454fb17a09805305be91e458f6"
+    }
+  ],
+  "publication_title": "[batch] Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2, H1, H2",
+  "publication_body": "Longest-path reduction for the exact bounded 3–21 graph step. H1 proves the counterexample normalization; H2 proves the normalized longest-path cases 3–12. Each file independently passed the stock guarded checker with standard axioms on the pinned canonical base. R2 must be staged before its H1 and H2 children; H3 and H4 are not included. Preserve W402 and W9061608 provenance. This is not a proof of the unrestricted Erdős problem.",
+  "hold": [
+    "Signed earliest all-author intake unavailable; no duplicate-safe filing authorization.",
+    "Operations generation 2 expired and disagrees with worker STATE on worker/branch; no valid principal lease.",
+    "Refresh exact canonical ancestor, all target paths, and checker before intake; canonical reads were rate-limited.",
+    "The two child steps require their exact R2 reduction to be registered or staged in official dependency order.",
+    "Accepted verdicts contain nonfatal source warnings; do not represent as warning-clean."
+  ],
+  "signed_submission": null,
+  "upstream_pr": null
+}
