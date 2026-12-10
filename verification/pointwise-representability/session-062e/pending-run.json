@@ -1,29 +1,22 @@
 {
   "session": "sess-20261210-0106-062e",
-  "recorded_at": "2026-12-10 02:18:13 UTC",
   "status": "AWAITING_CURRENT_NATIVE_CHECK",
-  "source_commit": "b49295b50b185331cd9daf56d81d08cae72fe780",
-  "source_tree": "f26b9cbd8be0d675a5cd243bf3a3082761b41821",
-  "run": {
-    "id": 48455356191,
-    "job_id": 148841875499,
-    "url": "https://github.com/tharunekam/math-work/actions/runs/48455356191",
-    "status_at_discovery": "queued"
-  },
   "modules": {
     "lemmas/SunPrimeOrder062e.lean": "cb0329c9e6f483493c6dd2351eadaa1282d1dd12",
     "lemmas/SunPrimeOrderData062e.lean": "dcd4e5f6c2aaace4c4afd55d47598cde20c3def4",
-    "lemmas/SunPrimeOrderBridge062e.lean": "53e99759fc613acaf4f8ae2473e1c40cccc84613"
+    "lemmas/SunPrimeOrderBridge062e.lean": "4e5e2ada5971eca9ea29414ef3f0b567a2e8720b",
+    "lemmas/SunPrimeOrderApplication062e.lean": "19b46c56066f4934e7cd3e4648457f7eabf3978c"
   },
   "source_sha256": {
     "generic": "db3e37eaef6eb2acf50bebfda192f2812a372b732dd6720caf9277ecd99e2f10",
     "data": "39801510988009b783563504f6fd55b802d3bd82c9a2f711edcdf4662e989f74",
-    "bridge": "f9e00065ec55145c7c1cd1a610bccbb882ea34ea7ac2befd5cafd10b2823863d",
-    "runner": "b9b7d78ae7d873ce438c765729fbd78a98433ee38363e2a8a7261f04e9f6ddc4",
-    "workflow": "859cf1c14caf6066a605a2f3ecee2207c60aed5dac0e01276eef3ae43ed25154"
+    "bridge": "a7ca746d4052d8c5b7debf0f135a3d8555f790d8faae5d7deb8ed24ea87a8f62",
+    "runner": "12b5ce9e5f6b42cbffad27776daf10b57b041012df3ae62c69b8f1467d1595f8",
+    "workflow": "91871edccdf31f8f3fd2f65ba80a22f05144ab225d8132590bcbd75d4504fcea",
+    "application": "67d36fab26cb5c3491f74c56467ebe24460b84bddc333c081f8982c554be2403"
   },
-  "runner_blob": "4d66eb0801f85934ec903de042582bd8479b1b51",
-  "workflow_blob": "849221b27f670ecaf93db936eefe81868f06178f",
+  "runner_blob": "cc054358f294f89dc75cc60aadf7b85b37b82824",
+  "workflow_blob": "fd8e895a0f4cc834d24eeaf28ac7166180fe5795",
   "public_audit_names": [
     "SunPrimeOrder062e.mul_pow_eq_mul_pow_iff_mod",
     "SunPrimeOrder062e.mul_pow_eq_iff_residue",
@@ -42,9 +35,13 @@
     "SunPrimeOrderBridge062e.row_bad_empty_or_unique_residue",
     "SunPrimeOrderBridge062e.exists_forbidden_family",
     "SunPrimeOrderBridge062e.exists_total_forbidden_family",
-    "SunPrimeOrderBridge062e.exists_total_safe_family"
+    "SunPrimeOrderBridge062e.exists_total_safe_family",
+    "SunPrimeOrderApplication062e.dvd_residual_iff_bad",
+    "SunPrimeOrderApplication062e.unshift_class",
+    "SunPrimeOrderApplication062e.exists_residual_sieve",
+    "SunPrimeOrderApplication062e.counted_positive_residuals"
   ],
-  "public_audit_count": 18,
+  "public_audit_count": 22,
   "previous_acceptance": {
     "generic_scope": "PROVED_RELEASED",
     "source_commit": "cc46959f652089e15b7baccca48a70dcfa883e87",
@@ -54,33 +51,9 @@
     "root_authentication": "generic-acceptance.json",
     "source_unchanged": true
   },
-  "remaining_claimed_scopes": [
-    "exact numerical table",
-    "extended prime-order obstruction interface"
-  ],
-  "previous_numeric_failure": {
-    "id": 48452869057,
-    "evidence": "failed-48452869057/",
-    "repair": "Right-associate all 23 blocks and scope depth options on coverageSieve.",
-    "diagnostics": [
-      {
-        "file": "lemmas/SunPrimeOrderData062e.lean",
-        "line": 7205,
-        "kind": "[anonymous]",
-        "detail": "Tactic `rcases` failed: `(8819, 4409)` is not a free variable"
-      },
-      {
-        "file": "lemmas/SunPrimeOrderData062e.lean",
-        "line": 7237,
-        "kind": "[anonymous]",
-        "detail": "maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information"
-      }
-    ]
-  },
-  "current_numeric_or_bridge_acceptance_claimed": false,
   "official_checker_run": false,
   "registered_h2_or_root_solved": false,
-  "local_executor": "Workspace/transport unavailable after repeated disconnects; hosted exact-pin verification is active.",
+  "local_executor": "Latest native installation interrupted before Lean execution. Separate Node generator verification succeeded.",
   "resume": [
     "Inspect this exact existing run and job; do not launch a duplicate for queue delay alone.",
     "On result inspect exact source/harness hashes, all named types/axioms, strict compiler exits and each fresh native kernel replay.",
@@ -88,5 +61,26 @@
     "Repair only concrete diagnostics within the two current owned scopes, preserving all other sessions' work and the already accepted generic source.",
     "Mark only actually accepted modules PROVED and release their scopes. Registered H2/root and official submission remain separate.",
     "If handing off unfinished work, release remaining claims OPEN with this exact source/run reference and any observed diagnostic."
+  ],
+  "source_commit": "2b095be5f18603ee89db77b6b7f2cd3231d5b148",
+  "source_tree": "27b5d703d6b53f0b89540211989e1f86bcd63c97",
+  "run": {
+    "id": 48458007446,
+    "job_id": 148850937510,
+    "url": "https://github.com/tharunekam/math-work/actions/runs/48458007446",
+    "status_at_discovery": "queued"
+  },
+  "recorded_at": "2026-12-10 02:37:53 UTC",
+  "accepted_table": {
+    "run_id": 48455356191,
+    "job_id": 148841875499,
+    "source_commit": "b49295b50b185331cd9daf56d81d08cae72fe780",
+    "record": "table-acceptance.json",
+    "state": "PROVED_RELEASED",
+    "source_unchanged": true
+  },
+  "remaining_claimed_scopes": [
+    "corrected bridge",
+    "shifted natural residual application"
   ]
 }

@@ -171,6 +171,10 @@ The [exact registered-target audit](registered-target-gap-audit.md) reads the ac
 
 The [narrow fleet refresh](fleet-refresh.json) records the exact fourteen other inspected ledgers, the existing active owners, and later submissions that supersede old OPEN entries. Its closest conditional handoffs require a predecessor to land or an earlier filing to be reconciled. It found no unclaimed near-complete registered leaf ready for immediate proof or publication. Its individual observations are explicitly not an atomic repository-wide snapshot.
 
+## Subsequent independent ZIP verification
+
+[Direct archive audit](archive-rehash.json) verifies all four original ZIPs from runs 48448081304, 48450995296, 48452869057 and 48455356191 after the earlier per-run provenance was recorded. It verifies all four actual ZIP digests and CRCs, 128 command output files, eight executed source instances, the matching harnesses and four compiled object instances. These checks authenticate the evidence; each original module verdict is retained. [Check script](verify-archive.py) takes the expected SHA-256 as its argument and the current artifact download URL on standard input.
+
 ## Reproduce and continue
 
 The [input audit](input-audit.json), [data review](data-review.json), [generator reproduction](generator-reproduction.json), [generic API review](generic-api-review.json) and [bridge review](bridge-independent-review.json) are supporting source/arithmetic reviews. Their success does not replace any compiler or kernel gate.
