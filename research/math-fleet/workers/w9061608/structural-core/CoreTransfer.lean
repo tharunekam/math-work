@@ -14,8 +14,8 @@ theorem dyadic_of_bounded_paths (bound : Nat)
   classical
   obtain ⟨X,fx,K,dk,a,b,⟨copy⟩,_,_,_,floorK,except,separated,near,indep⟩ :=
     embedded_core G M many few floor ordinary
-  letI : Fintype X := fx
-  letI : DecidableRel K.Adj := dk
+  let : Fintype X := fx
+  let : DecidableRel K.Adj := dk
   obtain ⟨xs,longest⟩ := exists_longest K.Adj
   have enough : 1 < (K.neighborFinset a).card := by
     rw [card_neighborFinset_eq_degree]
