@@ -13,11 +13,12 @@ from pathlib import Path
 from hashlib import sha256
 import sys
 d=Path(sys.argv[1]); raw=(d/'Candidate.lean').read_bytes()
-assert len(raw)==356937 and sha256(raw).hexdigest()=='2c5f53995eea0f452cb05a87132613df4dbd139eb9ed8127326f711f5d69f3b2'
+assert len(raw)==356937 and sha256(raw).hexdigest()=='2c5f53995eea0f452cb05a87132613df4dbd139eb9ed8127326f711f5d69f3b2', ('candidate size or digest mismatch', len(raw), sha256(raw).hexdigest())
 marker=b'namespace W402.LongestPath.Fixed.LocalCertificate.ForcedWire.Spanning21'
 assert raw.count(marker)==1
 prefix,suffix=raw.split(marker)
-assert sha256(marker+suffix).hexdigest()=='2871c240f462aaf138d3fd293429f7c83c09dc9d3f6bc447a78bb8c60b'
+suffix_digest=sha256(marker+suffix).hexdigest()
+assert suffix_digest=='2871c240f462aaf138d3fd293429f7c78cf7c83c09dc9d3f6bc447a78bb8c60b', ('certificate suffix SHA-256 mismatch', suffix_digest)
 audit='\n'.join('#print axioms '+n for n in [
 'W402.LongestPath.Fixed.LocalCertificate.Capacity.actual_in_upper',
 'W402.LongestPath.Fixed.LocalCertificate.Capacity.spanning_excluded',
