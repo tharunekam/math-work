@@ -63,3 +63,5 @@ def seed (k : Fin 174) : ℕ :=
     0x812284500, 0x888484500, 0x80a484500, 0x40a884500, 0x812206500, 0x488806500 ] : Array ℕ)[k.val]!)
 
 end Cage70.Twins
+
+#print axioms Cage70.Twins.seed

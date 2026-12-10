@@ -1,10 +1,11 @@
-name: E64 a615 paired tree geometry
+name: E64 a615 radius-three parent matrices
 on:
   push:
     branches:
       - swarm/problem-Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2
     paths:
-      - verification/session-a615/seven-distance/verify_twins.py
+      - lemmas/ClassifierTwins*.lean
+      - verification/session-a615/seven-distance/twins/verify.py
       - .github/workflows/swarm-e64-a615-twins.yml
 permissions:
   contents: read
@@ -12,7 +13,7 @@ permissions:
 jobs:
   assemble:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 26
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -21,7 +22,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             lemmas
-            verification/session-a615/seven-distance
+            verification/session-a615/seven-distance/twins
             research/math-fleet/workers/w878/search
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -45,13 +46,11 @@ jobs:
           echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
           lean --version | tee results/version
           lake exe cache get > results/cache.stdout 2> results/cache.stderr
-      - name: Check paired tree geometry and relabeling
+      - name: Verify parent incidence classes and inspect axioms
         working-directory: formal
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -eo pipefail
-          lake env python3 ../evidence/verification/session-a615/seven-distance/verify_twins.py 2>&1 | tee results/twins.log
+          lake env python3 ../evidence/verification/session-a615/seven-distance/twins/verify.py 2>&1 | tee results/twins.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
