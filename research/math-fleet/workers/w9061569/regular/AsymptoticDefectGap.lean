@@ -44,8 +44,9 @@ theorem asymptotic_opposite_capacity {ι : Type*} [Fintype ι] [DecidableEq ι]
     obtain ⟨k,hkt,hk⟩ := hw x hxx
     have hsingle : B x i * B x k ≤ ∑ l ∈ T, B x i * B x l :=
       Finset.single_le_sum (fun l _ => mul_nonneg (hB0 x i) (hB0 x l)) hkt
-    rw [hx x hxx, hk, one_mul] at hsingle
-    exact hsingle
+    calc
+      (1 : ℤ) = B x i * B x k := by rw [hx x hxx, hk, one_mul]
+      _ ≤ ∑ l ∈ T, B x i * B x l := hsingle
   calc
     (X.card : ℤ) = ∑ x ∈ X, (1 : ℤ) := by simp
     _ ≤ ∑ x ∈ X, ∑ k ∈ T, B x i * B x k :=
@@ -62,13 +63,16 @@ theorem asymptotic_opposite_capacity {ι : Type*} [Fintype ι] [DecidableEq ι]
     _ ≤ ∑ k ∈ T, (1 + max (E i k) 0) := by
       apply Finset.sum_le_sum
       intro k hk
-      exact add_le_add_left (le_max_left _ _) _
+      have h := le_max_left (E i k) (0 : ℤ)
+      omega
     _ = (T.card : ℤ) + ∑ k ∈ T, max (E i k) 0 := by
       rw [Finset.sum_add_distrib]
       simp
     _ ≤ (T.card : ℤ) + ∑ k, max (E i k) 0 := by
-      exact add_le_add_left (Finset.sum_le_sum_of_subset_of_nonneg
-        (Finset.subset_univ T) (fun k _ _ => le_max_right _ _)) _
+      have hh : (∑ k ∈ T, max (E i k) 0) ≤ ∑ k, max (E i k) 0 :=
+        Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ T)
+          (fun k _ _ => le_max_right _ _)
+      omega
 
 theorem asymptotic_clean_bad_count (d m p a b t : ℤ)
     (hd : 0 < d) (ht : 0 < t) (hm : d ≤ m) (hmp : m ≤ p)
