@@ -1,0 +1,108 @@
+{
+  "schema": "sun-conditional-diagnostic-derivation/v1",
+  "session": "sess-20261210-010820-87e9",
+  "base_commit": "32dc3e2a0d3b883d4eb7bb97bb05b547e2b8f596",
+  "scope": "Conditional research diagnostic only. The numerical arithmetic certificate and the original full integration are not compiled or certified by this diagnostic.",
+  "originals": [
+    {
+      "path": "lemmas/SunDigitArithmeticDataA62e.lean",
+      "module": "SunDigitArithmeticDataA62e",
+      "git_blob": "09101aa13e5d37848fab19cbea9d0891da3985f8",
+      "sha256": "83ecec5a42e9cb427129037266aae3db8a3a0e3c43fe53e83e9220d6d78c0de6",
+      "bytes": 195987
+    },
+    {
+      "path": "lemmas/SunPeelingIntegration87e9.lean",
+      "module": "lemmas.SunPeelingIntegration87e9",
+      "git_blob": "5ee70c1dec61a618da41c01d2226855bed9776fd",
+      "sha256": "82d3a6ab63daa3b63c112ce92ebc01d5a491f16c05562d357908f3e4964a000c",
+      "bytes": 17297
+    }
+  ],
+  "prefix": {
+    "source_line_range_inclusive": [
+      1,
+      154
+    ],
+    "append_after_preserved_newline": "\nend SunDigitArithmeticDataA62e\n",
+    "module": "SunEligibilityInterface87e9",
+    "namespace": "SunDigitArithmeticDataA62e",
+    "preserved_theorems": [
+      "SunDigitArithmeticDataA62e.stepGuard_sound",
+      "SunDigitArithmeticDataA62e.charged_row_guards",
+      "SunDigitArithmeticDataA62e.uncharged_row_divides",
+      "SunDigitArithmeticDataA62e.checkArithmetic_sound",
+      "SunDigitArithmeticDataA62e.checkArithmeticSegment_then"
+    ],
+    "excluded_closed_theorems": [
+      "SunDigitArithmeticDataA62e.arithmetic_verified",
+      "SunDigitArithmeticDataA62e.original_schedule_eligible"
+    ],
+    "sha256": "79f5cca71033b5609967ce1abbdfbd40b73d8b6827b380301bfd74a956660d1a",
+    "bytes": 6837
+  },
+  "conditional": {
+    "module": "lemmas.SunConditionalIntegration87e9",
+    "namespace": "SunConditionalIntegration87e9",
+    "extra_premise": "(eligibility : Eligible period rows steps)",
+    "quantified_in": [
+      "SunConditionalIntegration87e9.certified_eligible_restoration",
+      "SunConditionalIntegration87e9.numeric_survivors"
+    ],
+    "logic": "The original three uses of the closed arithmetic result become local parameter references. The numeric theorem passes that same parameter explicitly to the restoration theorem. All conclusions, all other hypotheses and every other proof body are preserved.",
+    "ordered_exact_replacements": [
+      {
+        "before": "import SunDigitArithmeticDataA62e\n",
+        "after": "import SunEligibilityInterface87e9\n",
+        "count": 1
+      },
+      {
+        "before": "# From period eligibility to reached-fiber restoration",
+        "after": "# Conditional diagnostic for restoration under explicit period eligibility\n\nThe two closed-schedule applications below quantify eligibility as a premise.\nThis diagnostic does not certify that premise or the full numerical integration.",
+        "count": 1
+      },
+      {
+        "before": "namespace SunPeelingIntegration87e9\n",
+        "after": "namespace SunConditionalIntegration87e9\n",
+        "count": 1
+      },
+      {
+        "before": "end SunPeelingIntegration87e9\n",
+        "after": "end SunConditionalIntegration87e9\n",
+        "count": 1
+      },
+      {
+        "before": "/-- Apply the actual 231-step arithmetic certificate to the counted survivors. -/",
+        "after": "/-- Count survivors provided the original 231 steps are arithmetically eligible. -/",
+        "count": 1
+      },
+      {
+        "before": "theorem certified_eligible_restoration (preserve : PreserveLift) (uniq : UniqueLift)\n",
+        "after": "theorem certified_eligible_restoration (preserve : PreserveLift) (uniq : UniqueLift)\n    (eligibility : Eligible period rows steps)\n",
+        "count": 1
+      },
+      {
+        "before": "representatives avoiding every original row. Inputs are the two arithmetic\ncontracts and exactly the three core-seed contracts, not an abstract decoder\nor an assumption of reached-stage compatibility. -/",
+        "after": "representatives avoiding every original row, conditional on the original\nschedule's eligibility, two arithmetic contracts and three core seed contracts. -/",
+        "count": 1
+      },
+      {
+        "before": "theorem numeric_survivors (preserve : PreserveLift) (uniq : UniqueLift)\n",
+        "after": "theorem numeric_survivors (preserve : PreserveLift) (uniq : UniqueLift)\n    (eligibility : Eligible period rows steps)\n",
+        "count": 1
+      },
+      {
+        "before": "original_schedule_eligible",
+        "after": "eligibility",
+        "count": 3
+      },
+      {
+        "before": " := certified_eligible_restoration preserve uniq\n",
+        "after": " := certified_eligible_restoration preserve uniq eligibility\n",
+        "count": 1
+      }
+    ],
+    "sha256": "c8d85f16933237ae35f0a09f62997245d5e4aba82286d7ff819f42028d0f98ae",
+    "bytes": 17501
+  }
+}

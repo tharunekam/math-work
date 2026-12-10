@@ -1,0 +1,33 @@
+prelude
+import lemmas.SunConditionalIntegration87e9
+
+#check @_root_.SunConditionalIntegration87e9.UniqueAlong_snoc
+#print axioms _root_.SunConditionalIntegration87e9.UniqueAlong_snoc
+#check @_root_.SunConditionalIntegration87e9.CompatibleAlong_snoc
+#print axioms _root_.SunConditionalIntegration87e9.CompatibleAlong_snoc
+#check @_root_.SunConditionalIntegration87e9.eligible_final
+#print axioms _root_.SunConditionalIntegration87e9.eligible_final
+#check @_root_.SunConditionalIntegration87e9.installed_iff
+#print axioms _root_.SunConditionalIntegration87e9.installed_iff
+#check @_root_.SunConditionalIntegration87e9.charged_unique
+#print axioms _root_.SunConditionalIntegration87e9.charged_unique
+#check @_root_.SunConditionalIntegration87e9.retained_divides
+#print axioms _root_.SunConditionalIntegration87e9.retained_divides
+#check @_root_.SunConditionalIntegration87e9.restore_cons
+#print axioms _root_.SunConditionalIntegration87e9.restore_cons
+#check @_root_.SunConditionalIntegration87e9.eligible_reached
+#print axioms _root_.SunConditionalIntegration87e9.eligible_reached
+#check @_root_.SunConditionalIntegration87e9.certified_eligible_restoration
+#print axioms _root_.SunConditionalIntegration87e9.certified_eligible_restoration
+#check @_root_.SunConditionalIntegration87e9.eligible_decoder_period
+#print axioms _root_.SunConditionalIntegration87e9.eligible_decoder_period
+#check @_root_.SunConditionalIntegration87e9.restored_histories_valid
+#print axioms _root_.SunConditionalIntegration87e9.restored_histories_valid
+#check @_root_.SunConditionalIntegration87e9.readAt_suffix
+#print axioms _root_.SunConditionalIntegration87e9.readAt_suffix
+#check @_root_.SunConditionalIntegration87e9.readAt_aligned
+#print axioms _root_.SunConditionalIntegration87e9.readAt_aligned
+#check @_root_.SunConditionalIntegration87e9.singleton_seeds_nodup
+#print axioms _root_.SunConditionalIntegration87e9.singleton_seeds_nodup
+#check @_root_.SunConditionalIntegration87e9.numeric_survivors
+#print axioms _root_.SunConditionalIntegration87e9.numeric_survivors

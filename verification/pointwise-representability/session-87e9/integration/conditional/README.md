@@ -1,6 +1,6 @@
 # Conditional integration with eligibility supplied
 
-[Run 48459366114](https://github.com/tharunekam/math-work/actions/runs/48459366114) at `29b1e4588d1216d791a81cbed7ec565381743bb2` was queued at the last observation. No proof acceptance is inferred from its launch.
+[Run 48459366114](https://github.com/tharunekam/math-work/actions/runs/48459366114) at `29b1e4588d1216d791a81cbed7ec565381743bb2` passed all ten compilation, type/axiom and fresh kernel checks for 128 public theorem names, including all 15 integration theorems in the conditional namespace. The [authenticated original bundle](accepted-48459366114/) and [completion record](completion.json) preserve the exact sources, raw Lean reports, commands and verdict. The 128 names include the earlier 88 and should not be added to them.
 
 ## Read the quantified result
 

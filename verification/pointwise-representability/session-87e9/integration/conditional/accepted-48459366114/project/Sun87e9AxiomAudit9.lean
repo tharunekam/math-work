@@ -1,0 +1,13 @@
+prelude
+import SunEligibilityInterface87e9
+
+#check @_root_.SunDigitArithmeticDataA62e.stepGuard_sound
+#print axioms _root_.SunDigitArithmeticDataA62e.stepGuard_sound
+#check @_root_.SunDigitArithmeticDataA62e.charged_row_guards
+#print axioms _root_.SunDigitArithmeticDataA62e.charged_row_guards
+#check @_root_.SunDigitArithmeticDataA62e.uncharged_row_divides
+#print axioms _root_.SunDigitArithmeticDataA62e.uncharged_row_divides
+#check @_root_.SunDigitArithmeticDataA62e.checkArithmetic_sound
+#print axioms _root_.SunDigitArithmeticDataA62e.checkArithmetic_sound
+#check @_root_.SunDigitArithmeticDataA62e.checkArithmeticSegment_then
+#print axioms _root_.SunDigitArithmeticDataA62e.checkArithmeticSegment_then

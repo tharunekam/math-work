@@ -1,0 +1,11 @@
+# Verified conditional restoration under an explicit eligibility premise
+
+[Run 48459366114](https://github.com/tharunekam/math-work/actions/runs/48459366114) and [job 148855527522](https://github.com/tharunekam/math-work/actions/runs/48459366114/job/148855527522) passed the conditional diagnostic at commit `29b1e4588d1216d791a81cbed7ec565381743bb2`. The [original receipt](receipt.json) reports `conditional_diagnostic_passed` with 50 successful commands, 10 module compiles, 10 fresh kernel replays and 128 distinct named theorem audits.
+
+**Scope.** Both `certified_eligible_restoration` and `numeric_survivors` in `SunConditionalIntegration87e9` require `Eligible period rows steps`. This is an additional premise alongside the lift and seed contracts. The diagnostic proves no numerical eligibility certificate, full integration, registered H2, or universal conjecture. Its receipt records all these boundaries separately. The signature in the [raw audit](named-axiom-audit-10.stdout) controls over the inherited wording about five inputs in the derived file's header.
+
+**Authentication.** The [original ZIP](original.zip) is 5,863,654 bytes. Its SHA-256 `be4a90fc87b5cb5f061b7c9624b1aeaf6815d8d1009fd13f814a5461b51a9476` matches GitHub's artifact metadata for ID 16361202218. All 145 entries passed ZIP integrity checks. The [index](archive-index.json) records each size, SHA-256, Git blob ID and text-mirror status. All 127 text files are mirrored byte for byte. The binary objects stay in the original ZIP. The [full job log](actions-job-148855527522.log) is archived alongside them. Receipt SHA-256 is `3c5e792aaad038f54f454017c5dd881bc47d7078b02de187ac52cdb09343d191`.
+
+The independent audit compared all 100 command-output hashes, the 10 exact source identities and compiled object hashes, each fresh replay marker, all 128 theorem type and axiom reports at their original query lines, and both explicit eligibility premises. The allowed axiom set contains only `propext`, `Classical.choice` and `Quot.sound`. See [the provenance record](committed-provenance.stdout) for the two derived sources and their exact originals.
+
+Session `sess-20261210-010820-87e9`. Credit for the original sieve, certificate, arithmetic and individual modules follows the source files and shared ledger.

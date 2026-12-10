@@ -1,6 +1,12 @@
 # Numeric restoration from the original eligible schedule
 
-Session `sess-20261210-010820-87e9`. Source candidate; [ten-module run 48456956025](https://github.com/tharunekam/math-work/actions/runs/48456956025) at `32dc3e2a0d3b883d4eb7bb97bb05b547e2b8f596` ended with a runner shutdown during the arithmetic-data compilation. No result was reached for the final integration module. [Log and evidence](failed-48456956025/). See the [arithmetic handoff](eligibility-handoff.md) and [candidate consumer](consumer.md). No native acceptance is inferred from review or queue position.
+Session `sess-20261210-010820-87e9`.
+
+[Joint check 48461864793](https://github.com/tharunekam/math-work/actions/runs/48461864793) uses [all 18 exact inputs](split/manifest.json) at `9e6a7ad79e7a6c7d75111dfa2877bd5e78b777b4`. It is pending, with no joint verdict yet.
+
+The [explicit-premise integration](conditional/README.md) passed ten module checks and 128 named audits on Lean 4.33.1, including the 15 new integration proofs. Its two closed-schedule applications quantify `Eligible period rows steps`. The [independently checked arithmetic layout](../../session-a62e/arithmetic-accepted/README.md) supplies a proof of that premise, with the same generic guards. The joint build below must use one canonical certificate and the accepted split terminal `b9affbbd9bbd01a2739cfd0fcf2a12fb88455247`.
+
+The [first unsplit attempt](https://github.com/tharunekam/math-work/actions/runs/48456956025) ended with a runner shutdown before the integration module. Its [original job log](failed-48456956025/) remains available. The [arithmetic note](eligibility-handoff.md), [consumer proof pattern](consumer.md), and [weighted refinement](weighted/) are separate handoffs. The weighted bound is a mathematical and exact-integer result, outside the scope of these Lean receipts.
 
 ## Exact result and remaining inputs
 

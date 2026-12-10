@@ -1,0 +1,35 @@
+{
+  "session": "sess-20261210-010820-87e9",
+  "source_commit": "29b1e4588d1216d791a81cbed7ec565381743bb2",
+  "verdict": "conditional_diagnostic_passed",
+  "finished_utc": "2026-12-10T03:02:09.506858+00:00",
+  "run_id": 48459366114,
+  "job_id": 148855527522,
+  "artifact_id": 16361202218,
+  "zip_bytes": 5863654,
+  "zip_sha256": "be4a90fc87b5cb5f061b7c9624b1aeaf6815d8d1009fd13f814a5461b51a9476",
+  "zip_git_blob": "d45133048650a20ea63af690e4608e517d76ec1e",
+  "receipt_sha256": "3c5e792aaad038f54f454017c5dd881bc47d7078b02de187ac52cdb09343d191",
+  "receipt_git_blob": "4bec51a9527add4a40fd5ddd2a49c5c3df5a2afb",
+  "receipt": "accepted-48459366114/receipt.json",
+  "archive_subtree": "1bcf8e237fd4b7b8d1a96deb2b61836da360e81c",
+  "verified": {
+    "errors": [],
+    "n": 128,
+    "modules": 10,
+    "commands": 50,
+    "axioms": [
+      "Quot.sound",
+      "propext",
+      "Classical.choice"
+    ]
+  },
+  "conditional_theorems": [
+    "SunConditionalIntegration87e9.certified_eligible_restoration : SunConditionalIntegration87e9.PreserveLift →\n  SunConditionalIntegration87e9.UniqueLift →\n    SunDigitArithmeticDataA62e.Eligible SunPeelingCertificateA639.period SunPeelingCertificateA639.rows\n        SunPeelingCertificateA639.steps →\n      ∀ (D : List Nat → Nat) (f : Nat → Nat) (seeds : List (List Nat)),\n        SunConditionalIntegration87e9.Aligned D f seeds SunPeelingCertificateA639.period SunPeelingCertificateA639.rows\n            SunPeelingCertificateA639.steps →\n          seeds.Nodup →\n            735 ≤ seeds.length →\n              (∀ (seed : List Nat),\n                  seed ∈ seeds →\n                    SunPeelingIteration87e9.SafeRows (SunConditionalIntegration87e9.avoids D f)\n                      SunPeelingCertificateA639.coreRows seed) →\n                SunPeelingCertificateA639.survivorLowerBound ≤\n                    (SunPeelingIteration87e9.iterate\n                        (SunPeelingSchedule87e9.restorationStages SunPeelingCertificateA639.rows\n                          SunPeelingCertificateA639.steps (SunConditionalIntegration87e9.excluded D f))\n                        seeds).length ∧\n                  (SunPeelingIteration87e9.iterate\n                        (SunPeelingSchedule87e9.restorationStages SunPeelingCertificateA639.rows\n                          SunPeelingCertificateA639.steps (SunConditionalIntegration87e9.excluded D f))\n                        seeds).Nodup ∧\n                    ∀ (h : List Nat),\n                      h ∈\n                          SunPeelingIteration87e9.iterate\n                            (SunPeelingSchedule87e9.restorationStages SunPeelingCertificateA639.rows\n                              SunPeelingCertificateA639.steps (SunConditionalIntegration87e9.excluded D f))\n                            seeds →\n                        ∀ (row : SunPeelingCertificateA639.Row),\n                          row ∈ SunPeelingCertificateA639.rows → D h % row.snd ≠ f row.fst % row.snd",
+    "SunConditionalIntegration87e9.numeric_survivors : SunConditionalIntegration87e9.PreserveLift →\n  SunConditionalIntegration87e9.UniqueLift →\n    SunDigitArithmeticDataA62e.Eligible SunPeelingCertificateA639.period SunPeelingCertificateA639.rows\n        SunPeelingCertificateA639.steps →\n      ∀ (f : Nat → Nat) (bs : List Nat),\n        bs.Nodup →\n          735 ≤ bs.length →\n            (∀ (b : Nat),\n                b ∈ bs →\n                  b < 2027025 ∧\n                    ∀ (row : SunPeelingCertificateA639.Row),\n                      row ∈ SunPeelingCertificateA639.coreRows → b % row.snd ≠ f row.fst % row.snd) →\n              ∃ values,\n                SunPeelingCertificateA639.survivorLowerBound ≤ values.length ∧\n                  values.Nodup ∧\n                    ∀ (n : Nat),\n                      n ∈ values →\n                        n < SunPeelingCertificateA639.period ∧\n                          ∀ (row : SunPeelingCertificateA639.Row),\n                            row ∈ SunPeelingCertificateA639.rows → n % row.snd ≠ f row.fst % row.snd"
+  ],
+  "numerical_eligibility_certified": false,
+  "original_integration_verified": false,
+  "registered_problem_solved": false,
+  "official_checker_run": false
+}
