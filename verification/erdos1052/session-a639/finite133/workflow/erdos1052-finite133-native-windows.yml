@@ -1,0 +1,77 @@
+name: Native Lean 4.33.1 replay of the Erdős 1052 finite prime bounds
+on:
+  workflow_dispatch:
+  push:
+    branches: ['swarm/problem-Erdos1052.erdos_1052']
+    paths:
+      - '.github/workflows/erdos1052-finite133-native-windows.yml'
+      - 'verification/erdos1052/coprime-cofactors/binary/residual-factors/finite-bound/windows-4331/verify.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 240
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve Git source bytes and support long Windows paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/coprime-cofactors/binary/residual-factors/finite-bound/windows-4331/verify.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0d3313fc97013b02f05cfcb4fd1f95a53d9a212e
+          path: original
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/BinaryResidualTripleExclusions.lean
+            /lemmas/BinaryLeastPrimeCertificates.lean
+            /lemmas/BinaryResidualFiniteBound.lean
+            /verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion/prepare_sources.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: cb3ebbbcf733e580193808923dcdd887cfe01427
+          path: four
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/BinaryResidualTripleExclusions.lean
+            /lemmas/BinaryLeastPrimeCertificates.lean
+            /lemmas/BinaryResidualFiniteBound.lean
+            /lemmas/BinaryFourPrimeFiniteBound.lean
+            /lemmas/BinaryResidualMultiplicities.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Compile original sources, audit axioms and replay the kernel
+        run: |
+          python -X utf8 -I harness/verification/erdos1052/coprime-cofactors/binary/residual-factors/finite-bound/windows-4331/verify.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: finite-bounds-native-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30

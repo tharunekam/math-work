@@ -1,0 +1,205 @@
+name: Check the Erdős 1052 binary residual factors
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - 'lemmas/BinaryResidualFactors.lean'
+      - 'lemmas/BinaryResidualFermat.lean'
+      - 'lemmas/BinaryResidualComposite.lean'
+      - 'lemmas/BinaryResidualLucasIdentities.lean'
+      - 'lemmas/BinaryResidualLucasCertificates.lean'
+      - 'lemmas/BinaryResidualTripleExclusions.lean'
+      - 'lemmas/BinaryLeastPrimeCertificates.lean'
+      - 'lemmas/BinaryResidualFiniteBound.lean'
+      - 'lemmas/BinaryFourPrimeFiniteBound.lean'
+      - 'lemmas/BinaryResidualMultiplicities.lean'
+      - 'verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion/prepare_sources.py'
+      - 'lemmas/ExtendedSeed53.lean'
+      - '.github/workflows/swarm-e1052-binary-residual.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            lemmas
+            verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion
+      - name: Install the exact upstream Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile and independently replay the algebraic statements
+        working-directory: lemmas
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD"
+          mkdir -p ../results
+          lean --version | tee ../results/compiler.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/compiler.txt
+          sha256sum BinaryResidualFactors.lean > ../results/source.sha256
+          lean -j1 -DwarningAsError=true -o BinaryResidualFactors.olean BinaryResidualFactors.lean 2>&1 | tee ../results/compile.log
+          leanchecker BinaryResidualFactors 2>&1 | tee ../results/kernel.log
+          for module in ExtendedSeed53 BinaryResidualFermat BinaryResidualLucasCertificates; do
+            sha256sum "$module.lean" >> ../results/source.sha256
+            lean -j1 -DwarningAsError=true -o "$module.olean" "$module.lean" 2>&1 | tee "../results/$module.compile.log"
+          done
+          leanchecker BinaryResidualLucasCertificates 2>&1 | tee ../results/lucas-certificates-kernel.log
+          cat > NumericAudit.lean <<'LEAN'
+          import BinaryResidualLucasCertificates
+          #print axioms BinaryResidualLucas.exponent_fits
+          #print axioms BinaryResidualLucas.p2657_lower
+          #print axioms BinaryResidualLucas.p2657_upper
+          #print axioms BinaryResidualLucas.p2657_triple_lower
+          #print axioms BinaryResidualLucas.p2657_triple_upper
+          #print axioms BinaryResidualLucas.p3761_lower
+          #print axioms BinaryResidualLucas.p3761_upper
+          #print axioms BinaryResidualLucas.p3761_triple_lower
+          #print axioms BinaryResidualLucas.p3761_triple_upper
+          LEAN
+          lean -j1 -DwarningAsError=true NumericAudit.lean | tee ../results/lucas-certificates-axioms.txt
+          test "$(grep -Fc 'depends on axioms: [propext]' ../results/lucas-certificates-axioms.txt)" = 8
+          grep -F 'does not depend on any axioms' ../results/lucas-certificates-axioms.txt
+          leanchecker BinaryResidualFermat 2>&1 | tee ../results/fermat-kernel.log
+          cat > ResidualAudit.lean <<'LEAN'
+          import BinaryResidualFermat
+          #print axioms BinaryResidualFactors.split_odd
+          #print axioms BinaryResidualFactors.residue_one
+          #print axioms BinaryResidualFactors.residue_seventeen
+          #print axioms BinaryResidualFactors.split_coprime
+          #print axioms BinaryResidualFactors.normalized_coprime
+          #print axioms BinaryResidualFermat.four_fermat_failures
+          #print axioms BinaryResidualFermat.eight_fermat_failures
+          LEAN
+          lean -j1 -DwarningAsError=true ResidualAudit.lean | tee ../results/axioms.txt
+          test "$(grep -Fc 'depends on axioms: [propext, Quot.sound]' ../results/axioms.txt)" = 7
+          sha256sum BinaryResidualFactors.olean BinaryResidualFermat.olean ExtendedSeed53.olean > ../results/object.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: binary-residual-factors
+          path: results/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pure-objects
+          path: lemmas/*.olean
+  prime:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            lemmas
+            verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install the exact upstream Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: pure-objects
+          path: lemmas
+      - name: Check the implication from a Fermat failure to compositeness
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          root="$PWD"
+          cd mathlib
+          test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake exe cache get Mathlib/FieldTheory/Finite/Basic.lean Mathlib/Tactic/LinearCombination.lean Mathlib/Tactic/NormNum.lean Mathlib/NumberTheory/LucasPrimality.lean Mathlib/Algebra/Ring/GeomSum.lean Mathlib/Tactic/NormNum/Prime.lean Mathlib/Tactic/Ring.lean Mathlib/Data/Nat/Factorization/Divisors.lean Mathlib/Algebra/BigOperators/Ring/Finset.lean Mathlib/NumberTheory/Divisors.lean
+          lake env printenv LEAN_PATH > "$root/results/mathlib.path"
+          # Lake can emit relative search paths. Resolve them before changing directory.
+          library_path="$(python3 -c 'import os; print(os.pathsep.join(os.path.abspath(p) for p in open("../results/mathlib.path").read().strip().split(os.pathsep) if p))')"
+          cd "$root/lemmas"
+          export LEAN_PATH="$PWD:$library_path"
+          lean --version > ../results/compiler.txt
+          sha256sum BinaryResidualComposite.lean > ../results/source.sha256
+          lean -j1 -DwarningAsError=true -o BinaryResidualComposite.olean BinaryResidualComposite.lean 2>&1 | tee ../results/compile.log
+          leanchecker BinaryResidualComposite 2>&1 | tee ../results/kernel.log
+          cat > CompositeAudit.lean <<'LEAN'
+          import BinaryResidualComposite
+          #print axioms BinaryResidualFermat.four_not_prime
+          #print axioms BinaryResidualFermat.eight_not_prime
+          LEAN
+          lean -j1 -DwarningAsError=true CompositeAudit.lean | tee ../results/axioms.txt
+          grep -F 'depends on axioms: [propext, Classical.choice, Quot.sound]' ../results/axioms.txt
+          sha256sum BinaryResidualComposite.olean > ../results/object.sha256
+          lean -j1 -DwarningAsError=true -o BinaryResidualLucasIdentities.olean BinaryResidualLucasIdentities.lean 2>&1 | tee ../results/lucas-identities-compile.log
+          leanchecker BinaryResidualLucasIdentities 2>&1 | tee ../results/lucas-identities-kernel.log
+          cat > LucasIdentitiesAudit.lean <<'LEAN'
+          import BinaryResidualLucasIdentities
+          #print axioms BinaryResidualLucasIdentities.trace_even
+          #print axioms BinaryResidualLucasIdentities.trace_odd
+          #print axioms BinaryResidualLucasIdentities.trace_two_of_dvd
+          #print axioms BinaryResidualLucasIdentities.unitTrace_even
+          #print axioms BinaryResidualLucasIdentities.unitTrace_odd
+          #print axioms BinaryResidualLucasIdentities.unitTrace_two_of_order
+          #print axioms BinaryResidualLucasIdentities.step_trace
+          #print axioms BinaryResidualLucasIdentities.fold_from
+          #print axioms BinaryResidualLucasIdentities.fold_correct
+          LEAN
+          lean -j1 -DwarningAsError=true LucasIdentitiesAudit.lean | tee ../results/lucas-identities-axioms.txt
+          test "$(grep -Fc 'depends on axioms: [propext, Quot.sound]' ../results/lucas-identities-axioms.txt)" = 7
+          test "$(grep -Fc 'depends on axioms: [propext]' ../results/lucas-identities-axioms.txt)" = 2
+          sha256sum BinaryResidualLucasIdentities.lean >> ../results/source.sha256
+          sha256sum BinaryResidualLucasIdentities.olean >> ../results/object.sha256
+          python3 "$root/verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion/prepare_sources.py" "$RUNNER_TEMP/triple"
+          cp BinaryResidualTripleExclusions.lean BinaryLeastPrimeCertificates.lean BinaryResidualFiniteBound.lean BinaryFourPrimeFiniteBound.lean BinaryResidualMultiplicities.lean "$RUNNER_TEMP/triple/"
+          cd "$RUNNER_TEMP/triple"
+          export LEAN_PATH="$PWD:$library_path"
+          while IFS= read -r module; do
+            lean -j1 -DwarningAsError=true -o "$module.olean" "$module.lean"
+          done < order.txt
+          lean -j1 -DwarningAsError=true -o BinaryFourPrimeFiniteBound.olean BinaryFourPrimeFiniteBound.lean
+          lean -j1 -DwarningAsError=true -o BinaryResidualMultiplicities.olean BinaryResidualMultiplicities.lean
+          leanchecker BinaryResidualTripleExclusions 2>&1 | tee "$root/results/triple-kernel.log"
+          cat > TripleAudit.lean <<'LEAN'
+          import BinaryFourPrimeFiniteBound
+          import BinaryResidualMultiplicities
+          #print axioms BinaryResidualMultiplicities.exclusions
+          #print axioms BinaryFourPrimeFiniteBound.prime_gt_4096
+          #print axioms BinaryLeastPrime53.finite_alternatives_unconditional
+          #print axioms BinaryResidualTripleExclusions.excludes_7971_of_support
+          #print axioms BinaryResidualTripleExclusions.excludes_11283_of_support
+          #print axioms BinaryResidualFiniteBound.prime_gt_4096
+          #print axioms BinaryResidualFiniteBound.prime_gt_4096_of_three
+          #print axioms BinaryResidualFiniteBound.sixty_five_dvd_of_three
+          #print axioms BinaryResidualTripleExclusions.exclusions
+          LEAN
+          lean -j1 -DwarningAsError=true TripleAudit.lean | tee "$root/results/triple-axioms.txt"
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$root/results/triple-axioms.txt")" = 9
+          leanchecker BinaryResidualFiniteBound 2>&1 | tee "$root/results/finite-kernel.log"
+          leanchecker BinaryFourPrimeFiniteBound 2>&1 | tee "$root/results/four-prime-kernel.log"
+          leanchecker BinaryResidualMultiplicities 2>&1 | tee "$root/results/multiplicities-kernel.log"
+          sha256sum BinaryResidualMultiplicities.lean BinaryFourPrimeFiniteBound.lean BinaryResidualFiniteBound.lean BinaryLeastPrimeCertificates.lean BinaryResidualTripleExclusions.lean >> "$root/results/source.sha256"
+          sha256sum BinaryResidualMultiplicities.olean BinaryResidualTripleExclusions.olean BinaryFourPrimeFiniteBound.olean >> "$root/results/object.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: binary-residual-primality
+          path: results/
