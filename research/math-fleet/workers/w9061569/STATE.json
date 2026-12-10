@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 designated owner confirmed at operations registry revision 6083, checkpoint 034f16e271ef6cfa340c844334d58f68a2bcd9ae, expiry 2026-12-10T22:26:06.319449Z; stock planner heartbeat follows.",
+  "coordination": "G23 owner confirmed at registry revision 6086; registered checkpoint ca5775886e4f1cd43f11745db840bba6bcf9d60d, expiry 2026-12-10T23:12:28.362954Z. Guarded stock planner follows for final checkpoint.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1150,6 +1150,67 @@
         "original_ten_revalidated": "afee80a35911701a31023ed09b5c8de44d790443",
         "status": "success; immutable/current source match; exact pinned command and allowed axioms preserved"
       }
+    },
+    "g23_square_hub_linear_gap": {
+      "proof": "10a6aaca41c0572b87ca72a9a1e99615f15d5c48",
+      "audit_source": "1d4d959162444a4d258cd7dfc8073f5858e3b676",
+      "audit_result": "eecb560b3bcc4d1df0df4a5e41877fc18f7ae97b",
+      "lean_source": "82f290e30262f5561127187e4df8f48bdb92d8eb",
+      "workflow": "a573d83641c3c7fe9435e7d2ed7043c1fe5e987b",
+      "scope": "All even D>=10000 at N=D² with degrees D-1,D,D+1 mean>=D: m>101D/50. New use of all high original incidences, bad-high-to-hub incidence e²<=t(e+p²), avoids tD loss; p<=18D/5 even for quadratic B, W>=0.9D², norm²<=0.043D², strict contradiction. Supersedes sublinear excess for sufficiently large D.",
+      "audit": {
+        "graphs": 167,
+        "sharp_pair_checks": 47,
+        "positive_bad_to_hub": 0,
+        "positive_abstract_exceptional_incidences": 18520,
+        "scalar_budget_checks": 20002,
+        "scalar_gap_checks": 20002,
+        "repeat_identical": true
+      },
+      "kernel": {
+        "run": 48654738599,
+        "job": 149539343605,
+        "declarations": 6,
+        "blob": "9a8b95348edef9f25c8d6a8c26cbfe9c625b87db",
+        "sha256": "451a2e5ae770da54e171459ccda586934ffc37b9e682eca85d6c506cc0caf043",
+        "receipt": "7e4e1f9bbf7be4d4412ce097fec987e0642c38a7",
+        "status": "success; immutable/current bytes match"
+      }
+    },
+    "g23_square_hub_negative_mean": {
+      "proof": "4cf13294d6ef13d6d0217e83fe0a7e8af1676f98",
+      "audit_source": "97e5c960c1d95a9a2bb6b21bbbabd2f526f54311",
+      "audit_result": "4c07662e4a5108bd40bfa57666f46640b5d052af",
+      "lean_source": "06bb4b24aa8bd3c7deac7b7b978b6ae2d8d59bd8",
+      "workflow": "1714d9fa99a1e4c17598329501db97cd076ca9be",
+      "scope": "Same linear bound m>101D/50 for even D>=10000 with mean>=D-1/(1000D). Negative total surplus delta=-w, 1000w<=D: B<=D²/40, p<=37D/10, W>=0.97D², ||z||²<=0.052D², contradiction. Actual graph identities, not universal forbidden orders. Positive GF(4) control D=4 with h=4,l=8,m=4, three distinct hubs, one bad high with 3 original hub edges, W=20, norm²=74; outside large-D threshold.",
+      "audit": {
+        "square_three_class_graphs": 1954,
+        "negative_mean_controls": 1787,
+        "negative_mean_all_classes": 1635,
+        "negative_nonempty_hubs": 1377,
+        "positive_bad_hub_edges": 87,
+        "large_integer_budget_checks": 40004,
+        "large_integer_gap_checks": 40004,
+        "repeat_identical": true
+      },
+      "kernel": {
+        "run": 48655247929,
+        "job": 149541150045,
+        "declarations": 6,
+        "blob": "d54c71d6ea8ff9a64786cd9e6f9c5412159b60dd",
+        "sha256": "76e3c2c5e39976f5a5fa5c3b69da8e870efc322e4b2d1622f4fce8480df9da90",
+        "receipt": "452b87995c85d229d9d756a99319ae14204b197d",
+        "status": "success; immutable/current bytes match"
+      }
+    },
+    "g23_square_hub_geometry": {
+      "lean_source": "194eceeeb433b8b8f762f89cc41348d5b95f2d1c",
+      "workflow": "c42054b9c2955c33ace2ad17b38bbf87316c0a7d",
+      "run": 48655757522,
+      "job": 149542990748,
+      "status": "in progress at read; no acceptance yet",
+      "scope": "Two finite matrix lemmas formalize no-cross hubs under integer adjacency, leave, commutator and codegree assumptions, and second centered propagation from exact Gram row identity assumptions."
     }
   },
   "results": [
@@ -1499,8 +1560,8 @@
     }
   },
   "next_action": [
-    "Investigate large-middle profiles and lower mean cases; exploit clean-hub concentration inequalities quantitatively beyond m=2D+O(D^(1/3)), and seek direct obstruction for regular and general minimum-degree graphs at actual H2 orders. No universal forbidden-order theorem yet.",
-    "Recheck current registry and branch; honor newer live owners, use existing W103 dependency; no duplicate publication/checker dispatch."
+    "Check and if needed repair actual SquareHubGeometry run 48655757522 without duplicate dispatch. Investigate larger negative total surplus and wider degree classes; seek direct constraints for regular and all minimum-degree graphs at actual H2 orders. Full root remains open.",
+    "Recheck registry and branch before each scope; honor live owners and existing publication attribution. No duplicate submissions."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1665,18 +1726,28 @@
       "passed": true,
       "repeat_byte_identical": true,
       "execution": "Two deterministic exact JS executions in connected tool runtime; Number integer operations bounded on finite graph controls, BigInt on scalar threshold checks."
+    },
+    "g23_square_hub_linear_gap": {
+      "command": "node square_hub_linear_gap_audit.js | cmp - square_hub_linear_gap_audit.json",
+      "passed": true,
+      "repeat_byte_identical": true
+    },
+    "g23_square_hub_negative_mean": {
+      "command": "node square_hub_negative_mean_audit.js | cmp - square_hub_negative_mean_audit.json",
+      "passed": true,
+      "repeat_byte_identical": true
     }
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Square hub concentration theorem excludes all three previously surviving small-middle histograms, and yields a growing middle excess for every high-mean three-class profile. Five scalar declarations kernel-accepted; graph-level proof mathematical only.",
+  "current_scope": "At even square orders, linear middle-class gap m>101D/50 for D>=10000 and mean>=D-1/(1000D), and m>2D for D>=600 when mean>=D. Seventeen scalar auxiliary declarations verified, ten original revalidated; two finite matrix lemmas checking. Full graph theorem remains mathematical.",
   "most_recent_pinned_check": {
-    "run": 48653681722,
-    "job": 149535598225,
+    "run": 48655247929,
+    "job": 149541150045,
     "status": "success",
-    "declarations": 5,
-    "source_commit": "246acac686a1c118962b2467930dfc2614ee013a",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g23/square-hub-concentration-compiler-receipt.json"
+    "declarations": 6,
+    "source_commit": "1714d9fa99a1e4c17598329501db97cd076ca9be",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g23/square-hub-negative-mean-compiler-receipt.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
@@ -1686,7 +1757,7 @@
     "prior_attribution_preserved": "H2 tharunekam receipt 36646, H3 replacement Cameron-Lyons receipt 50306",
     "root": "Public problem freshly open; canonical file read 429, not independently confirmed absent",
     "w121": "Owner 47718911940 compile failed, archive success; independent 47718378237 compile success; read-only",
-    "w103": "Preserve existing PR 328/dependent intake; no duplicate submission.",
+    "w103": "PR 328 merged, merge 782b736876a7225e42bebd727248993e8b4a4c8a, preserve dependent intake and signed 36648",
     "signed_api": "Both original submission URLs inaccessible; no new filing"
   },
   "formalization": {
