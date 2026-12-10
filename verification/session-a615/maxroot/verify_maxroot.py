@@ -41,10 +41,12 @@ parser.add_argument("--capsule", required=True, type=Path)
 parser.add_argument("--helper", required=True, type=Path)
 parser.add_argument("--geometry", required=True, type=Path)
 parser.add_argument("--domains", required=True, type=Path)
+parser.add_argument("--petersen", required=True, type=Path)
 args = parser.parse_args()
 args.helper = args.helper.resolve()
 args.geometry = args.geometry.resolve()
 args.domains = args.domains.resolve()
+args.petersen = args.petersen.resolve()
 assert digest(args.geometry) == "6977bdf620c727ac18221188d39fe7f05b4cae5ffa89cdf0f56ab6ed36b9e594"
 assert digest(args.capsule) == CAPSULE_SHA256
 capsule = json.loads(args.capsule.read_text())
@@ -73,6 +75,7 @@ targets = [
     ("ClassifierMaxRoot", args.helper),
     ("ClassifierHallGeometry", args.geometry),
     ("ClassifierDistantDomains", args.domains),
+    ("ClassifierPetersen", args.petersen),
 ]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
@@ -85,7 +88,7 @@ receipt = {
     "workflow_run": os.environ.get("GITHUB_RUN_ID"),
     "capsule_sha256": CAPSULE_SHA256,
     "source_sha256": {name: digest(path) for name, path in targets},
-    "scope": "Finite selection of a globally maximal normalized root, reduction of Supports to those roots, and sound rejection by a marked larger-root witness. Also derive exact distant domains and sound symmetric pruning for any proved local filter. These are helper proofs, not a completed classification.",
+    "scope": "Finite selection of a globally maximal normalized root, reduction of Supports to those roots, and sound rejection by a marked larger-root witness. Also derive exact distant domains and sound symmetric pruning for any proved local filter. The conditional five-center reduction proves the partition, cross-group pairing, and transversal count. These are helper proofs, not a completed classification.",
 }
 started = time.monotonic()
 failures = {}

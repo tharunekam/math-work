@@ -27,7 +27,7 @@ concrete universe of pairs of permutations of 35 coordinates. -/
 private theorem finite_max {α : Type} [Finite α] (P : α → Prop)
     (f : α → ℕ) (ne : ∃ a, P a) : ∃ a, P a ∧ ∀ t, P t → f t ≤ f a := by
   classical
-  letI := Fintype.ofFinite α
+  let _ := Fintype.ofFinite α
   let S : Finset α := univ.filter P
   have hn : S.Nonempty := by
     obtain ⟨a, ha⟩ := ne
@@ -79,7 +79,7 @@ def tailEdges (R : Rel) : ℕ :=
 /-- Reordering only the four tail coordinates preserves the score. -/
 theorem tailEdges_liftTail4 (R : Rel) (p l : Equiv.Perm (Fin 4)) :
     tailEdges (relabel R (liftTail4 p) (liftTail4 l)) = tailEdges R := by
-  simp only [tailEdges, Finset.card_filter, relabel, tailBlock_relabel]
+  simp only [tailEdges, Finset.card_filter]
   exact Equiv.sum_comp (Equiv.prodCongr p l)
     (fun q : Fin 4 × Fin 4 => if tailBlock R q.1 q.2 = true then (1 : ℕ) else 0)
 

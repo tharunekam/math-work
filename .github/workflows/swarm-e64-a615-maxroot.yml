@@ -6,6 +6,7 @@ on:
     paths:
       - lemmas/ClassifierMaxRoot.lean
       - lemmas/ClassifierDistantDomains.lean
+      - lemmas/ClassifierPetersen.lean
       - verification/session-a615/maxroot/**
       - .github/workflows/swarm-e64-a615-maxroot.yml
 permissions:
@@ -63,6 +64,7 @@ jobs:
             --capsule ../evidence/research/math-fleet/workers/w878/search/pinned-programs-capsule.json \
             --geometry ../evidence/lemmas/ClassifierHallGeometry.lean \
             --domains ../evidence/lemmas/ClassifierDistantDomains.lean \
+            --petersen ../evidence/lemmas/ClassifierPetersen.lean \
             --helper ../evidence/lemmas/ClassifierMaxRoot.lean 2>&1 | tee results/compiler.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
