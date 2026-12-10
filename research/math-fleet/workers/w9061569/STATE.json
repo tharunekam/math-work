@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 same designated owner confirmed at operations revision 6105; prior registered checkpoint 0b896f4436e4cf97bd14a2fb55d8162a394eb327, expiry 2026-12-10T23:22:50.245930Z. Four-class receipt integrated; guarded stock heartbeat follows.",
+  "coordination": "G23 same designated owner confirmed at operations revision 6110; prior registered checkpoint cad4cef7893cea2c29f01fafc7bfd3beb795f038, expiry 2026-12-11T00:30:39.307589Z. New odd-square theorem, polarity embedding obstruction and strict receipt integrated; guarded stock heartbeat follows.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1226,6 +1226,62 @@
       "audit_result_blob": "113210dfbcd29609b4192e8689259501d5393c6d",
       "audit_result_sha256": "45cdcb641c1eb465114bec15a3fb96952b76857bb72043ee3537cb1f19a09e74",
       "scope": "Minimum degree D-1 at even square D² forces four classes; exact top-vertex cost (D²-1)j in parity budget. If m<=3D and mean>=D, top vertex implies m>=3D-8. Top class absent for D>=10000, m<=2.96D and delta>=-0.012D. New integer Young norm and Cauchy on nonclean rows. At D>=10^6, min degree>=D-1, mean>=D-1/(1000D) forces m>2.04D, and mean>=D-0.012/D forces m>2D. Actual graphs, not universal H2 nonexistence. Audit passed twice byte-identically, 21145 genuine graphs, 1929 eligible profiles, 1533 clean-hub cases, 9635 norm checks, 786600 hypothetical profiles and 30685 extra top exclusions, two actual top-class controls incl D=6. Graph-level proof mathematical."
+    },
+    "g23_odd_square_high": {
+      "proof": "d9db30ca84020128d9510ab3964068cb35d92510",
+      "path": "odd_square_high.md",
+      "scope": "Odd D>=3, N=D², high class H={g>=D+1}, h0=D(D-1)/2: h<=h0 and exact (D-1)E+F+Q=j(D+j), j=h0-h. At h=h0 middle count m<=D+1; mean>=D forces m=D+1, lows D-1, delta=1, all H full leave isolates, pair bijection from U to unordered pairs M. If j>=1 and D>max(j³,2j+1,j(j+1)+1), mean>=D excludes saturated E=j via actual weighted deficit pair packing. For min>=D-k, D>=4(k+1)(k+2), 32(k+1)^2*j<=D, max<=D+floor((k+1)/2). No minimum-degree restriction for first two results. Not universal forbidden orders. Conic deletion attains h0, delta=-D for all odd primes.",
+      "audit_source_commit": "e0b501a7d0cb1677960c048799f33424d20f7fd0",
+      "audit_result_commit": "702e54c152cb684f4ba6d135d0c193794460bfcd",
+      "audit_source_blob": "49ad3542be4ab5b950107b741050759ca4235915",
+      "audit_result_blob": "72dfab44c59ae6f99aab2952158f75965b195664",
+      "audit_source_sha256": "1cb9d0bf0ef3d0ca82609a743728ab17400f06200b5c42c961d089b3b2471374",
+      "audit_result_sha256": "2731015782c8ba9084f58cb80b6a2aaef242f3cd6b7b8523533f0657164ada52",
+      "audit": {
+        "graphs": 7583,
+        "exact_saturation": 724,
+        "nonempty_middle": 681,
+        "saturated_positive_budget": 584,
+        "single_deficit": 420,
+        "distributed_deficit": 164,
+        "middle_deficit_checks": 59529,
+        "local_cap_checks": 56598,
+        "arithmetic_checks": 1101,
+        "repeat_byte_identical": true
+      },
+      "lean": {
+        "initial_failed_run": 48671063443,
+        "repair_commit": "660d0fb3aa9f92cc19627f7a1991c55a4f950424",
+        "run": 48671473372,
+        "job": 149598353033,
+        "status": "success",
+        "declarations": 10,
+        "source_blob": "379c8e47864db56d00212cbdb99014abba83bd82",
+        "source_sha256": "1e5fe2bd36072794607c0a6828715cded10fe9445335ee745e3ce52ea69b7a31",
+        "receipt_commit": "6a6695805ab1634dde0c9dc3060e694f3683f5c2",
+        "receipt_path": "verification/g23/odd-square-high-and-prior-compiler-receipts.json",
+        "original_ten_and_four_class_eleven_revalidated": true
+      }
+    },
+    "g23_odd_square_polarity_boundary": {
+      "proof": "a4085c74021ac504eec789695c361e571a459b70",
+      "path": "odd_square_polarity_boundary.md",
+      "scope": "If h=h0 at odd N=D² and graph embeds as induced simple graph in symmetric binary B²=D I+J of projective order D, the D+1 deleted points form oval, old-to-new degree in {D-1,D}, old incidence row in {0,1,2}, singleton partition eta_i+u_i=1. If e counts new vertices of old degree D, total degree surplus delta satisfies 3delta<=2-D-2e. Uses elementary absolute-point lower bound; no Desarguesian assumption. Rules out polarity completion for high mean equality but does NOT prove no actual graph exists. Mathematical proof only.",
+      "audit_source_commit": "d941ad56e52ba10370430141c340218c2f329a26",
+      "audit_result_commit": "a90e854bd0716620b100cfecef7b8c474575c0fb",
+      "audit_source_blob": "9d67ec68ea22d7b85d9fbba217b0a600627820de",
+      "audit_result_blob": "b4ea02a88f4c1d81628a6b11d472fb75f5fb0b49",
+      "audit_source_sha256": "f9d5b662578d5a5c11c1b2e45469d785e45d304d7a201192eec4b86fc2fd219f",
+      "audit_result_sha256": "8f80c63ca0d6b63855ede941b7a7b2bb714345aa9c0eebc6f289ca9fb0f326bc",
+      "audit": {
+        "deletions": 4271,
+        "saturated": 36,
+        "positive_old_loops": 23,
+        "mixed_new_degrees": 6,
+        "partition_checks": 302,
+        "tight_bound": 13,
+        "repeat_byte_identical": true
+      }
     }
   },
   "results": [
@@ -1575,8 +1631,8 @@
     }
   },
   "next_action": [
-    "Investigate high-class counts near the joint rounded-cut saturation h=(D²-D)/2 for all fixed minimum-degree offsets, using averaged subsets and pair coverage. Work on unrestricted actual H2 graphs; root remains open.",
-    "Recheck lease and branch before shared writes. Respect other workers and existing publication attribution."
+    "Investigate unsaturated E<=j-1 budgets and broader h deficits at odd-square order, or derive structural constraints on the actual saturated high-mean candidate m=D+1, delta=1 without assuming polarity completion. In particular, do not treat the conditional embedding obstruction as actual graph nonexistence. Recheck exact H2 minimum-degree orders and pursue unrestricted witnesses, including lower mean and regular cases.",
+    "Recheck both registries and branch head before shared writes; honor ownership and existing attribution."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1760,29 +1816,45 @@
       ],
       "passed": true,
       "repeat_byte_identical": true
+    },
+    "g23_odd_square_high": {
+      "command": "OPENBLAS_NUM_THREADS=1 python odd_square_high_audit.py | cmp - odd_square_high_audit.json",
+      "passed": true,
+      "repeat_byte_identical": true,
+      "dependencies": [
+        "numpy"
+      ]
+    },
+    "g23_odd_square_polarity": {
+      "command": "OPENBLAS_NUM_THREADS=1 python odd_square_polarity_audit.py | cmp - odd_square_polarity_audit.json",
+      "passed": true,
+      "repeat_byte_identical": true,
+      "dependencies": [
+        "numpy"
+      ]
     }
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Four-class square theorem, refined norm bound, and stronger middle-class gaps without max-degree hypothesis for min D-1; eleven new auxiliary declarations kernel-accepted, ten G16 original declarations revalidated. Root open.",
+  "current_scope": "Odd square high-class cap, near-saturation weighted deficit packing, and conditional polarity-embedding obstruction. Ten new auxiliary declarations kernel accepted, 21 historical declarations revalidated. Actual graph root remains open.",
   "most_recent_pinned_check": {
-    "run": 48666914169,
-    "job": 149582380381,
+    "run": 48671473372,
+    "job": 149598353033,
     "status": "success",
-    "declarations": 11,
-    "source_commit": "34dee35dea7f372c3c4eda5a0e0e25f1d3196d67",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g23/four-class-and-original-compiler-receipts.json"
+    "declarations": 10,
+    "source_commit": "660d0fb3aa9f92cc19627f7a1991c55a4f950424",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g23/odd-square-high-and-prior-compiler-receipts.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
     "canonical_h2_fresh_match": true,
     "canonical_h3_blob": "3aca2c41407c418682101be0be1ff638353659c2",
     "canonical_h3_fresh_match": true,
-    "prior_attribution_preserved": "H2 tharunekam receipt 36646; H3 replacement Cameron-Lyons receipt 50306",
-    "root": "Fresh public status open; canonical root path 404",
+    "prior_attribution_preserved": "H2 tharunekam signed 36646 immutable landing 1d177c38be4fa5b9260a2c0238a9cff87f56b130; H3 Cameron-Lyons replacement signed 50306 immutable landing 5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
+    "root": "Public root open, canonical proof path 404",
     "w121": "Owner 47718911940 compile failure, archive success; independent 47718378237 compile success; read-only",
-    "w103": "PR 328 merged, merge 782b736876a7225e42bebd727248993e8b4a4c8a; preserve signed 36648",
-    "signed_api": "Both original URLs inaccessible; no duplicate filing."
+    "w103": "Preserve previously merged PR 328 and signed 36648; no new disposition observed",
+    "signed_api": "Both original submission URLs inaccessible; no duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -1822,6 +1894,19 @@
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/four-class-and-original-compiler-receipts.json",
       "receipt_commit": "84a719b7e506737d5fce1fb84e28468639f6f9c4",
       "original_ten_revalidated": true
+    },
+    "g23_odd_square_high": {
+      "initial_failed_run": 48671063443,
+      "repair_commit": "660d0fb3aa9f92cc19627f7a1991c55a4f950424",
+      "run": 48671473372,
+      "job": 149598353033,
+      "status": "success",
+      "declarations": 10,
+      "source_blob": "379c8e47864db56d00212cbdb99014abba83bd82",
+      "source_sha256": "1e5fe2bd36072794607c0a6828715cded10fe9445335ee745e3ce52ea69b7a31",
+      "receipt_commit": "6a6695805ab1634dde0c9dc3060e694f3683f5c2",
+      "receipt_path": "verification/g23/odd-square-high-and-prior-compiler-receipts.json",
+      "original_ten_and_four_class_eleven_revalidated": true
     }
   },
   "lean": {}
