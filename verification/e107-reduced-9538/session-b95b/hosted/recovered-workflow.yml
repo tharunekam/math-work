@@ -1,0 +1,115 @@
+name: E107 b95b pinned Ubuntu full stock verification
+run-name: E107 b95b full stock at ${{ github.sha }}
+on:
+  push:
+    branches: [swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2]
+    paths:
+      - .github/workflows/e107-b95b-stock.yml
+      - verification/e107-reduced-9538/session-b95b/hosted/**
+permissions:
+  contents: read
+concurrency:
+  group: e107-b95b-stock-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'
+    runs-on: ubuntu-latest
+    # Match the current official one-file job and its unchanged internal limits.
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      DRIVER_COMMIT: ${{ github.sha }}
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Record runner and preserve exact bytes
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          mkdir -p results
+          printf '%s\n' "$DRIVER_COMMIT" > results/event-commit.txt
+          uname -a > results/host.txt
+          free -b > results/memory.txt
+          nproc > results/cpu-count.txt
+          ulimit -a > results/shell-limits.txt
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.DRIVER_COMMIT }}
+          path: harness
+          persist-credentials: false
+          sparse-checkout: verification/e107-reduced-9538/session-b95b
+      - name: Refuse unarmed or mismatched candidate before setup
+        id: pins
+        run: python3 -I harness/verification/e107-reduced-9538/session-b95b/hosted/verify.py preflight
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ steps.pins.outputs.canonical }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /.github/workflows/check-proof.yml
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ steps.pins.outputs.formal }}
+          path: formal
+          persist-credentials: false
+      - name: Bind source, ancestors, official checker, guard and catalog
+        run: |
+          set -euo pipefail
+          git ls-remote https://github.com/lefttosolve2/open-math-agents.git refs/heads/main > results/upstream-main-at-bind.txt
+          python3 -I harness/verification/e107-reduced-9538/session-b95b/hosted/verify.py bind
+      - name: Install exact official Linux Lean release
+        run: |
+          set -euo pipefail
+          base=lean-4.33.1-linux
+          archive="$RUNNER_TEMP/$base.tar.zst"
+          expected=$(python3 -I -c 'import json; print(json.load(open("harness/verification/e107-reduced-9538/session-b95b/hosted/pins.json"))["linux_release_sha256"])')
+          curl -fsSL --retry 5 --retry-all-errors "https://github.com/leanprover/lean4/releases/download/v4.33.1/$base.tar.zst" -o "$archive"
+          printf '%s  %s\n' "$expected" "$archive" | sha256sum --check | tee results/release-check.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          bin="$RUNNER_TEMP/$base/bin"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          printf '%s\n' "$bin" >> "$GITHUB_PATH"
+      - name: Restore official pinned dependency cache
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          lake exe cache get > ../results/cache.log 2>&1 || {
+            tail -40 ../results/cache.log
+            lake exe cache get >> ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          }
+          tail -12 ../results/cache.log
+          python3 -I ../harness/verification/e107-reduced-9538/session-b95b/hosted/verify.py deps
+      - name: Run unchanged stock checker and retain full output
+        run: python3 -I harness/verification/e107-reduced-9538/session-b95b/hosted/verify.py check
+      - name: Finalize evidence after success or failure
+        if: always()
+        run: |
+          if [[ -f harness/verification/e107-reduced-9538/session-b95b/hosted/verify.py ]]; then
+            python3 -I harness/verification/e107-reduced-9538/session-b95b/hosted/verify.py finalize
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e107-b95b-stock-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
