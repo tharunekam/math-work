@@ -11,7 +11,7 @@ theorem Meet.short_edge (h : ValidInc 35 R) (t : Trees true R)
   have rev (x y : V) (e : side R s x y = true) : Adj R (s,x) (!s,y) :=
     ⟨show s ≠ !s by cases s <;> decide,e⟩
   have rev' (x y : V) (e : side R (!s) x y = true) : Adj R (!s,x) (s,y) :=
-    ⟨show !s ≠ s by cases s <;> decide,e⟩
+    ⟨show (!s) ≠ s by cases s <;> decide,e⟩
   have a := t.last s i
   have d := t.last (!s) j
   unfold parent at a d
