@@ -1,0 +1,136 @@
+{
+  "kind": "independent_source_and_arithmetic_review",
+  "session": "sess-20261210-0037-a639",
+  "claim_commit": "ce2a90f8e932f900125e5394dc3395c4ae4e6cbf",
+  "claim_ledger_blob": "c83643e573163608219b29486154e73e32466326",
+  "original_sieve": "sess-20261208-1450-91c7b2",
+  "prior_parity_and_injection": "sess-20261208-0538-137e",
+  "scope": "Conditional aggregation from per-column witnesses. No construction of those lists, exclusion of larger primes, or registered proof. Static and finite checks only. No Lean verdict inferred.",
+  "sources": [
+    {
+      "path": "lemmas/SunThreeColumnsA639.lean",
+      "bytes": 4481,
+      "sha256": "53b2acee44b4902e67b00e21a0c8034e8e9f13d6cab8dee38d17f001a88aae91",
+      "git_blob": "94583576b3ab80f5ae834238effc0b4e64af036f"
+    },
+    {
+      "path": "lemmas/SunColumnResidualsA639.lean",
+      "bytes": 10151,
+      "sha256": "0a133815b802a3c1ed9a03d8692f0a8b605bd1d54c81b33bd1ac23596cf94a3d",
+      "git_blob": "2c642b97fd8bc3b54511372d00d9cdff508f06dd"
+    }
+  ],
+  "interface": {
+    "public_theorems": [
+      "combine_columns",
+      "residual_injective",
+      "distinct_residuals",
+      "parity_residuals"
+    ],
+    "private_theorems": [
+      "residue_separates",
+      "residual_class",
+      "offset_fits",
+      "residual_parity"
+    ],
+    "conditional_input": "Each selected column has its own distinct list of zero-based b < M, of length at least R, with positive residuals satisfying the same arbitrary P. The final parity theorem obtains these lists under the stated endpoint bound.",
+    "collision_argument": "Positivity prevents truncation. The term alpha * 9^(b+2) vanishes modulo 27. Distinct columns have distinct residues, so equality recovers d. Cancelling the equal column offsets and positive coefficient then recovers b by strict growth of powers of 9.",
+    "aggregation": "Mapping an admissible column preserves distinctness by restricted injectivity. A duplicate between the head and the tail would equate the head column to a tail member. Appending therefore preserves distinctness and adds lengths, without a disjointness assumption.",
+    "core_api": "Lean 4.33.1 Init.Data.List.Pairwise and Init.Data.Nat.Basic/Lemmas checked at 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, including Pairwise.imp_of_mem, nodup_append, pairwise_map, sub_sub, pow_right_inj and pow_mod."
+  },
+  "separation": {
+    "algorithm": "For each beta in [1,4] and t in 0..26, compute (t+27−(beta*25^d mod 27)) mod 27 for d in 0..8 by integer exponentiation. Compare every ordered pair d,e and assert equality iff d=e. Each hash covers compact JSON for the 27 ordered rows of 9 residues.",
+    "tables": [
+      {
+        "beta": 1,
+        "offsets_mod_27": [
+          1,
+          25,
+          4,
+          19,
+          16,
+          22,
+          10,
+          7,
+          13
+        ],
+        "ordered_residue_table_sha256": "dac486e392ac0a0eebe860f20ab06687ffb278dfe170ec2ef12650f779743edd"
+      },
+      {
+        "beta": 4,
+        "offsets_mod_27": [
+          4,
+          19,
+          16,
+          22,
+          10,
+          7,
+          13,
+          1,
+          25
+        ],
+        "ordered_residue_table_sha256": "a0689d0923bed45f48c3587659b930c707737cd5944762a8408c3c3aa1a36029"
+      }
+    ],
+    "comparisons": 4374,
+    "equal_diagonal": 486,
+    "unequal_off_diagonal": 3888
+  },
+  "endpoint": {
+    "power_25_8": 152587890625,
+    "power_9_12": 282429536481,
+    "slack": 129841645856,
+    "argument": "M ≥ 11 implies 9^(M+1) ≥ 9^12 ≥ 25^8. Thus for d < 9 and both coefficients at most 4, the endpoint offset is at most 8*9^(M+1). For b < M the exponent b+2 is at most M+1.",
+    "M11_all_four_coefficient_pairs": {
+      "offsets_tested": 396,
+      "within_shape_unordered_comparisons": 19404,
+      "largest_offset": 1740069708424,
+      "threshold": 2259436291848
+    }
+  },
+  "parity": {
+    "shapes_by_n_mod_4": [
+      {
+        "remainder": 1,
+        "a": 1,
+        "c": 1,
+        "alpha": 4,
+        "beta": 4
+      },
+      {
+        "remainder": 2,
+        "a": 1,
+        "c": 0,
+        "alpha": 4,
+        "beta": 1
+      },
+      {
+        "remainder": 3,
+        "a": 0,
+        "c": 0,
+        "alpha": 1,
+        "beta": 1
+      }
+    ],
+    "argument": "9 and 25 are both 1 modulo 4. Each displayed shape gives n−alpha−beta congruent to 1 modulo 4.",
+    "boundary_test": "Use M = R = 11, P identically true, and n = 8*9^12 + k for k=1..108 excluding multiples of 4. These cover all 81 primitive classes modulo 108. Test each b=0..10 and d=0..8, with all selected residuals positive, distinct, 1 modulo 4, and satisfying the prime-three test.",
+    "classes": 81,
+    "two_column_classes": 27,
+    "nine_column_classes": 54,
+    "residual_positions": 8019,
+    "selected_residuals": 5940
+  },
+  "harness_review": {
+    "runner": {
+      "bytes": 17870,
+      "sha256": "f5b8a93c8e906d82f41c9ea6e48732b5ec8f1b73c26d4cabb77ee8791394d3b1",
+      "git_blob": "39574d5d43de05ea60614531826502620e0982ae"
+    },
+    "workflow": {
+      "bytes": 5212,
+      "sha256": "746b658829a1e6e7a280d9611f4a74de1bea99951e1a752dec7dc2e94e991879",
+      "git_blob": "866fee6bf65d6da7ecd4cd9cbb852205058b8bc9"
+    },
+    "result": "Native Python compilation, runner import and digest helpers and safe YAML parsing succeeded on both exact source strings. The manifest contains 10 public and 6 private theorem names. No proof bypass tokens found."
+  }
+}
