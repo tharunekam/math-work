@@ -1,0 +1,33 @@
+{
+  "kind": "local_core_diagnostic_only",
+  "session": "sess-20261210-0037-a639",
+  "candidate_blob": "8aceefd210573b1c47b9ee3a2e70cde27707e2be",
+  "scope": "The exact mixedRows and core_modulus_divides declarations, plus isolated generic finite List/Nat proof steps for the authentic 493473-weight budget and mixed-row avoidance. The latter two diagnostics take a list-domain input explicitly; neither establishes the required CRT witness, pure-axis condition, nor the full theorem. No inherited source, proof or import list altered.",
+  "not_upstream_solution": true,
+  "full_candidate_compiled": false,
+  "dependencies_native_receipt_blob": "352eea03eed1c59935eeb890e8004976c56e3dda",
+  "probe_source": "prelude\nimport SunCoreDataBridgeA62e\nimport lemmas.SunCoreCapacityA639\n\n/-! Local diagnostics for exact imported Core statements; no Mathlib or registered solution claim. -/\nnamespace SunCoreSurvivorsA639Probe\nopen SunPeelingCertificateA639\n\nprivate def mixedRows : List Row :=\n  coreRows.filter (fun row => !(isPure row))\n\nprivate theorem core_modulus_divides (row : Row) (hr : row ∈ coreRows) :\n    row.2 ∣ 2027025 := by\n  have checked := List.all_eq_true.mp core_moduli_divide row hr\n  exact Nat.dvd_of_mod_eq_zero (eq_of_beq (Bool.and_eq_true_iff.mp checked).2)\n\n/-- Reuse the actual finite divisor bridge on every original core row. -/\ntheorem divisor_for_all : ∀ row ∈ coreRows, row.2 ∣ 2027025 := core_modulus_divides\n\nprivate def badCore (forbidden : Nat → Nat) (row : Row) (b : Fin 2027025) : Bool :=\n  decide (b.val % row.2 = forbidden row.1 % row.2)\n\ntheorem count_probe (forbidden : Nat → Nat) (choices : List (Fin 2027025))\n    (size_lower : 494208 ≤ choices.length)\n    (capacities : ∀ row ∈ mixedRows,\n      494208 * choices.countP (badCore forbidden row) ≤\n        SunCoreDataBridgeA62e.gcdWeight row * choices.length) :\n    735 ≤ (SunDigitPeelingA639.surviving choices mixedRows (badCore forbidden)).length := by\n  have sum_weight : (mixedRows.map SunCoreDataBridgeA62e.gcdWeight).sum = 493473 :=\n    SunCoreDataBridgeA62e.gcd_mixed_budget\n  have budget : (mixedRows.map SunCoreDataBridgeA62e.gcdWeight).sum ≤ 494208 := by\n    rw [sum_weight]\n    decide\n  have count : 494208 - (mixedRows.map SunCoreDataBridgeA62e.gcdWeight).sum ≤\n      (SunDigitPeelingA639.surviving choices mixedRows (badCore forbidden)).length :=\n    SunCoreCapacityA639.normalized_survivor_count choices mixedRows\n      (badCore forbidden) SunCoreDataBridgeA62e.gcdWeight 494208\n      (by decide) size_lower capacities budget\n  rw [sum_weight] at count\n  exact count\n\ntheorem mixed_avoidance_probe (forbidden : Nat → Nat)\n    (choices : List (Fin 2027025)) (x : Fin 2027025)\n    (hx : x ∈ SunDigitPeelingA639.surviving choices mixedRows (badCore forbidden))\n    (row : Row) (hr : row ∈ coreRows) (hp : isPure row = false) :\n    x.val % row.2 ≠ forbidden row.1 % row.2 := by\n    have surviving := (SunDigitPeelingA639.mem_surviving choices mixedRows\n      (badCore forbidden) x).mp hx\n    have hrow : row ∈ mixedRows := List.mem_filter.mpr ⟨hr, by simp only [hp, Bool.not_false]⟩\n    have avoided := surviving.2 row hrow\n    exact of_decide_eq_false avoided\n\nend SunCoreSurvivorsA639Probe\n",
+  "result": {
+    "source_sha256": "16102fcf0ec48d1b698da6dbd2dc53f2d4653fbee28ba1779b2568de14b8908a",
+    "command": [
+      "/workspace/scratch/3f1898b75758/mathlib-runtime/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-DElab.async=false",
+      "-DmaxHeartbeats=4000000",
+      "-DmaxRecDepth=4096",
+      "--json",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "--root=.",
+      "-o",
+      "/workspace/scratch/3f1898b75758/core-seed/GenericCoreDiagnostics.olean",
+      "GenericCoreDiagnostics.lean"
+    ],
+    "exit_code": 0,
+    "seconds": 0.26,
+    "stdout": "",
+    "stderr": "",
+    "object_sha256": "c4ccf40acde3256282706faee92f236873bbfe954004038acfcf7a4a10aa6cca"
+  }
+}
