@@ -1,0 +1,9 @@
+# Linear period naturality — native acceptance
+
+Event commit `6e89e2a6622878ff255c78bd10fdb586e8be0d84`; current identical source blob `dce6e0379e37eea75cae153cee65c8023d2d11c1`. Run 48668448683 job 149587749826. Five theorem declarations and one definition passed all permitted-axiom audits; `W863LinearPeriods.pull` is a definition, not additional theorem credit. No previous strict helper source regressed (178/201 now accepted; prior 177/201).
+
+For a real continuous linear map L between the registered ambient spaces, the pullback of a degree-j ambient form is the composition of the form at Lx with L on every argument. The verified theorems show C^r regularity, exterior derivative naturality at a differentiability point, preservation of smooth simplices, simplex period naturality and rational chain period naturality. The chain theorem accounts for collisions of pushed simplices and includes degree zero.
+
+A useful consequence (informal, not a new Lean verdict): if L maps X into Y, then the pushed supported smooth cycle is supported in Y. If every off-diagonal test form on Y pulls back to an admissible test form on X (or a finite linear combination thereof), vanishing of source periods implies vanishing of all target periods by the verified naturality equality. This test-form compatibility is a separate geometric obligation: arbitrary real-linear L need not preserve complex Hodge type, and the result alone does not prove the registered diagonal-to-carried containment. For an invertible ambient map with compatible tests in both directions, the same argument yields equivalence of the period conditions. This suggests checking the actual Segre/Veronese map compatibility rather than assuming it.
+
+The full native helper receipt, the independent scheme suite receipt, and the exact registered H2 stock replay are archived alongside this note. No additional registered theorem credit for the repeated H2 acceptance.
