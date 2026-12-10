@@ -1,0 +1,91 @@
+{
+  "kind": "research-only continuation checkpoint",
+  "run_id": "lts-w32-20261210t085018z",
+  "generation": 112,
+  "target": "Erdos661.erdos_661",
+  "acquisition": "88a11e3f1ff63e421073ff6507e063c4c311c1c3",
+  "previous_head": "1119a7e39c18cd69f96c103f523e1458fe3d6b27",
+  "source_commits": [
+    "5465a0a68c4a3bc0354792e0a8a72a71332710da",
+    "0b3f53d9dbc127509aab9f5a2267a984ebc520e6",
+    "f70ec4cc5cfad0f7ff1efc9271416de7c805b097",
+    "63659dc3e11a5101c30e1f06b01a586e5f3a1220",
+    "a826289a64429ca7b9525aaf2c42c26711e299df",
+    "9048a8d7bc9133b52d5f59ee240949adb269ee63"
+  ],
+  "root_accepted": false,
+  "official_checker_run": false,
+  "verified_research": {
+    "declarations": 551,
+    "run": 48509682364,
+    "job": 149024457003,
+    "source_commit": "63659dc3e11a5101c30e1f06b01a586e5f3a1220",
+    "source_sha256": "fc018781c1b0d96b1120938b8e893b1b281648427512870d66d7c9a3eea63197",
+    "artifact": 16384109944,
+    "artifact_digest": "sha256:f4b575e8475285e9ee9826033a0ee13b36de9af377abc00aa4f1baf1bed0a7d7",
+    "artifact_expired": false,
+    "compiler_rc": 0,
+    "research_rc": 0,
+    "problems": [],
+    "stderr_bytes": 0,
+    "axioms_allowed": true,
+    "receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t085018z/research-receipt-48509682364.json",
+    "reconciled_previous_run": 48491029984
+  },
+  "results": {
+    "clustered_equal_radius": [
+      [
+        16,
+        108,
+        106
+      ],
+      [
+        64,
+        1283,
+        1167
+      ],
+      [
+        128,
+        5092,
+        3934
+      ]
+    ],
+    "templates": 3600,
+    "valid_templates": 3221,
+    "group_and_single_swaps": 10762,
+    "all_target_cases": [
+      [
+        36,
+        360,
+        16
+      ],
+      [
+        64,
+        1000,
+        25
+      ],
+      [
+        256,
+        10000,
+        125
+      ],
+      [
+        500,
+        33750,
+        216
+      ]
+    ],
+    "all_target_erasure_checks": 1510656,
+    "complete_mixed_pairs_replayed": 362400,
+    "prime_checks_replayed": 6652240,
+    "point_type_checks": 33512,
+    "all_actual_pin_palettes_injective": true,
+    "actual_cross_profile_norm_collisions": 0,
+    "profile_bound": "One-hot embedding and sharp Boolean cube Brunn–Minkowski gives V>=n^(log_2 3); root requires mean actual profiles per norm omega(n^(log_2 3-1)*sqrt(log n)). Clean-profile fraction tends to zero at root scale.",
+    "all_target_construction": "CRT signs erase all omitted primes at differing types in every targeted block; no common opposite target factor, unbounded weighted split-prime mass and arbitrarily small R/q via large buffer primes. Finite spectra primitive; asymptotic primitive spectrum not established. Exact actual palette remains superlinear."
+  },
+  "review": "Same-worker separate modular-root replay and ordinary proof review; no external independent reviewer. Two elementary Lean interfaces verified, not the Boolean-cube inequality nor the full Gaussian CRT theorem.",
+  "limitations": "Worker-selected prior pools, seed, scoring templates, grouped proposals, block widths, prime thresholds, buffer sizes, coefficient windows. No global optimum, no asymptotic compression, no full root Lean proof. Authenticated site claim unavailable; site public open. Research-only checker; artifact ZIP not independently downloaded, raw exact receipts from successful job logs. Direct guarded CAS rather than offline planner.",
+  "publication": "NONE",
+  "next": "Investigate actual scalar collisions across many erased profiles in fully targeted signed blocks, possibly joint coefficient constraints or mixed type quotas; distinguish fingerprint compression from norm compression. Preserve fixed-proportion epsilon/H criterion and filing order."
+}
