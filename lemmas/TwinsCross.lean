@@ -88,6 +88,7 @@ theorem values_agree (h : ValidInc 35 R) (e : 2 ≤ pointCount R x z)
     have l := link_second t j
     rw [← eq] at l
     exact (near_forbidden e (u.first i)).2 l
+  have truth (P : Prop) [Decidable P] : P ↔ decide P = true := ⟨fun h => decide_eq_true h,of_decide_eq_true⟩
   have no {i j : V} (ne : i ≠ j) : i = j ↔ false = true :=
     ⟨fun he => (ne he).elim, fun he => (Bool.false_ne_true he).elim⟩
   rcases a with _ | i | j | k <;> rcases b with _ | r | s | w
@@ -96,17 +97,17 @@ theorem values_agree (h : ValidInc 35 R) (e : 2 ≤ pointCount R x z)
   · exact no (t.root s).symm
   · exact no (xc w)
   · exact no (xa i).symm
-  · exact u.ai.eq_iff.trans (decide_eq_true_iff _).symm
+  · exact u.ai.eq_iff.trans (truth _)
   · exact no (ab i s)
   · exact no (u.diff i w)
   · exact no (t.root j)
   · exact no (ab r j).symm
-  · exact t.bi.eq_iff.trans (decide_eq_true_iff _).symm
-  · exact (cross_eq h e rem ov j w).trans (decide_eq_true_iff _).symm
+  · exact t.bi.eq_iff.trans (truth _)
+  · exact (cross_eq h e rem ov j w).trans (truth _)
   · exact no (xc k).symm
   · exact no (u.diff r k).symm
-  · exact eq_comm.trans ((cross_eq h e rem ov s k).trans (decide_eq_true_iff _).symm)
-  · exact u.ci.eq_iff.trans (decide_eq_true_iff _).symm
+  · exact eq_comm.trans ((cross_eq h e rem ov s k).trans (truth _))
+  · exact u.ci.eq_iff.trans (truth _)
 
 end Cage70.Twins
 
