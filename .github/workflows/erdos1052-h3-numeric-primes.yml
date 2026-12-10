@@ -31,6 +31,9 @@ jobs:
           sparse-checkout: |
             /lemmas/numeric-primes-58f9/
             /verification/erdos1052/witeg-forest/numeric-primes-58f9/stock.sh
+            /verification/erdos1052/witeg-forest/numeric-primes-58f9/preserve.py
+            /verification/erdos1052/witeg-forest/numeric-primes-58f9/sample.py
+            /.github/workflows/erdos1052-h3-numeric-primes.yml
       - name: Read the unmodified checker and exact ancestral reductions
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -88,9 +91,19 @@ jobs:
         run: |
           set -euo pipefail
           { nproc; free -b; df -B1 "$GITHUB_WORKSPACE"; } | tee result/runner-resources.txt
-      - name: Warm exact ancestors and run the unchanged checker
-        timeout-minutes: 210
-        run: bash candidate/verification/erdos1052/witeg-forest/numeric-primes-58f9/stock.sh
+      - name: Prepare and verify the nine exact native ancestors
+        timeout-minutes: 165
+        run: bash candidate/verification/erdos1052/witeg-forest/numeric-primes-58f9/stock.sh prepare
+      - name: Preserve verified setup before stock
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: numeric-h3-setup-${{ github.run_id }}-${{ github.run_attempt }}
+          path: setup-proof/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Rebind the prepared inputs and run the unchanged checker
+        timeout-minutes: 62
+        run: bash candidate/verification/erdos1052/witeg-forest/numeric-primes-58f9/stock.sh check
       - name: Preserve checker logs and verdict
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

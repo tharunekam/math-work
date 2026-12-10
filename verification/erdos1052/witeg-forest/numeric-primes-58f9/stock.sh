@@ -7,6 +7,10 @@ result=$root/result
 mkdir -p "$result"
 lemmas=lemmas/numeric-primes-58f9
 target="proofs/${PARENT}.H3.lean"
+mode=${1:-full}
+case "$mode" in prepare|check|full) ;; *) echo "Expected prepare, check or full" >&2; exit 64 ;; esac
+helpers="$root/candidate/verification/erdos1052/witeg-forest/numeric-primes-58f9"
+if [[ "$mode" != check ]]; then
 git -C candidate rev-parse HEAD > "$result/research-commit.txt"
 git -C official rev-parse HEAD > "$result/upstream-commit.txt"
 test "$(cat "$result/upstream-commit.txt")" = "$PIN"
@@ -143,6 +147,25 @@ for row in pins["ancestors"]:
 (result / "ancestor-native-manifest.json").write_text(json.dumps(records, indent=2) + "\n")
 print("H3_RECOVERY genuine native outputs recorded; final stock verdict required", flush=True)
 PYNATIVE
+cd "$root"
+python3 -I "$helpers/preserve.py" "$root" archive
+if [[ "$mode" == prepare ]]; then exit 0; fi
+fi
+cd "$root/formal"
+mod="OMAReductions.R_${PARENT//./_}"
+timeout --signal=TERM --kill-after=30s 300s lake --no-build --no-cache build "$mod" > "$result/after-upload-no-build.log" 2>&1
+tail -n 1 "$result/after-upload-no-build.log"
+python3 -I "$helpers/preserve.py" "$root" rebind
+python3 -I -u "$helpers/sample.py" "$root" &
+sampler=$!
+cleanup_sampler() {
+  local saved_rc=$?
+  trap - EXIT
+  kill "$sampler" 2>/dev/null || :
+  wait "$sampler" 2>/dev/null || :
+  exit "$saved_rc"
+}
+trap cleanup_sampler EXIT
 cd "$root/official"
 echo 'H3_RECOVERY phase=unchanged-stock import_seconds=1200 candidate_seconds=1800'
 export OMA_FC="$root/formal" OMA_CHECK_GIT_SOURCE=1
