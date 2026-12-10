@@ -1,0 +1,139 @@
+{
+  "session": "sess-20261210-0027-b95b",
+  "purpose": "Source-bound numerical case10 diagnostic; not a full-target acceptance",
+  "candidate_sha256": "994ee57e72ef29f072f6900e9806739f2ac241357613a581d4094a94893ef18b",
+  "checks": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "verification/e107-reduced-9538/session-b95b/numeric/prepare_projection.mjs",
+        "verification/e107-reduced-9538/session-b95b/numeric/chunked-projection/candidate.lean",
+        "/workspace/scratch/10f810228ce2/swarm-e107/verification/e107-reduced-9538/session-b95b/numeric/chunked-projection"
+      ],
+      "exit_code": 0,
+      "seconds": 0.28994346400031645,
+      "stdout": "{\n  \"session\": \"sess-20261210-0027-b95b\",\n  \"purpose\": \"Numerical performance diagnostic; not an official proof receipt.\",\n  \"original_sha256\": \"26ecbd332c473bb4bc3ac52147a44ca009ea9d33ae599e022a9a804675afb3cb\",\n  \"candidate_sha256\": \"994ee57e72ef29f072f6900e9806739f2ac241357613a581d4094a94893ef18b\",\n  \"raw_generated_rows\": 26849,\n  \"selected_rows\": 9538,\n  \"checker\": \"E107Optimized.LazyResolution\",\n  \"packed_input\": true,\n  \"read_on_demand_base\": true,\n  \"selected_json_sha256\": \"e51a11cd448747e5aa6b87c9171b43b79d3ded3bf60a8f0dfdce3caaa18647a7\",\n  \"source_binding\": \"Exact 990 words, units, choice stream, selected mask, numerical definitions, and optimized checker copied from the bound candidate. Raw rows regenerated with the archived independent encode16 formula.\",\n  \"files\": {\n    \"NumericCore.lean\": {\n      \"bytes\": 117840,\n      \"sha256\": \"3f54657d253ae7ff9323e7296f30cdb92714a1c4e1f21b96627aeb585bbd2ead\"\n    },\n    \"NumericRows.lean\": {\n      \"bytes\": 480,\n      \"sha256\": \"f067ee38ba04ad3e18c7567a5bc421e40d343eff02d8cac55c2b4e62fce127fe\"\n    },\n    \"TrieNumeric.lean\": {\n      \"bytes\": 224636,\n      \"sha256\": \"95ca46e1f5246d71a269ba8d641f979be6956b981c4a79f05987f23d2b029d5c\"\n    },\n    \"NativeReplay.lean\": {\n      \"bytes\": 758,\n      \"sha256\": \"bc9334637a9ded63e1cb863b49f263099b2feb40671fe925a5900407e28982fb\"\n    }\n  }\n}\n",
+      "stderr": "",
+      "cumulative_children_peak_rss_kib": 67412
+    },
+    {
+      "command": [
+        "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+        "--root=.",
+        "-j1",
+        "-M1000",
+        "-DwarningAsError=true",
+        "-o",
+        "NumericCore.olean",
+        "NumericCore.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.516867322000053,
+      "stdout": "",
+      "stderr": "",
+      "cumulative_children_peak_rss_kib": 525552
+    },
+    {
+      "command": [
+        "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+        "--root=.",
+        "-j1",
+        "-M1000",
+        "-DwarningAsError=true",
+        "-o",
+        "NumericRows.olean",
+        "NumericRows.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3458872810001594,
+      "stdout": "",
+      "stderr": "",
+      "cumulative_children_peak_rss_kib": 525552
+    },
+    {
+      "command": [
+        "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+        "--root=.",
+        "-j1",
+        "-M1000",
+        "-DwarningAsError=true",
+        "-o",
+        "TrieNumeric.olean",
+        "TrieNumeric.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 4.183705091999855,
+      "stdout": "",
+      "stderr": "",
+      "cumulative_children_peak_rss_kib": 603492
+    },
+    {
+      "command": [
+        "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+        "--root=.",
+        "-j1",
+        "-M1800",
+        "-DwarningAsError=true",
+        "-o",
+        "KernelCase10.olean",
+        "KernelCase10.lean"
+      ],
+      "exit_code": 1,
+      "seconds": 9.503337727999678,
+      "stdout": "KernelCase10.lean:4:71: error: Tactic `decide` failed for proposition\n  ExactTrieNumeric.success ⟨10, ⋯⟩ = true\nbecause its `Decidable` instance\n  instDecidableEqBool (ExactTrieNumeric.success ⟨10, ⋯⟩) true\ndid not reduce to `isTrue` or `isFalse`.\n\nReduction got stuck at the `Decidable` instance\n  match ExactTrieNumeric.success ⟨10, ⋯⟩, true with\n  | false, false => isTrue ⋯\n  | false, true => isFalse ⋯\n  | true, false => isFalse ⋯\n  | true, true => isTrue ⋯\n'case10' depends on axioms: [propext, sorryAx, Quot.sound]\n",
+      "stderr": "",
+      "cumulative_children_peak_rss_kib": 1845880
+    }
+  ],
+  "accepted_case10": false,
+  "full_target_status": "UNVERIFIED",
+  "files": {
+    "TrieNumeric.olean": {
+      "bytes": 6494136,
+      "sha256": "957dd9ab17e87f7c5447f3fb96ead89b2e3e20d873242b220bba79c6ceec50f3"
+    },
+    "NumericRows.olean": {
+      "bytes": 58736,
+      "sha256": "2aa6ed2d78b6c803bcd38c665d270bc06c7b5b056ab3e1a58077ea41fa4aac3b"
+    },
+    "NumericCore.olean": {
+      "bytes": 1918752,
+      "sha256": "29d03f9633d7b727ba1875cddf186a4583de5b76a20928b7cf6b4e036a62cf08"
+    },
+    "NativeReplay.lean": {
+      "bytes": 758,
+      "sha256": "bc9334637a9ded63e1cb863b49f263099b2feb40671fe925a5900407e28982fb"
+    },
+    "TrieNumeric.lean": {
+      "bytes": 224636,
+      "sha256": "95ca46e1f5246d71a269ba8d641f979be6956b981c4a79f05987f23d2b029d5c"
+    },
+    "NumericRows.lean": {
+      "bytes": 480,
+      "sha256": "f067ee38ba04ad3e18c7567a5bc421e40d343eff02d8cac55c2b4e62fce127fe"
+    },
+    "NumericCore.lean": {
+      "bytes": 117840,
+      "sha256": "3f54657d253ae7ff9323e7296f30cdb92714a1c4e1f21b96627aeb585bbd2ead"
+    },
+    "KernelCase10.lean": {
+      "bytes": 187,
+      "sha256": "96f85daeb3e6d7145fa8353c3f0fa6bd293093302320d020a1c981c0aa70ab4f"
+    },
+    "candidate.lean": {
+      "bytes": 521501,
+      "sha256": "994ee57e72ef29f072f6900e9806739f2ac241357613a581d4094a94893ef18b"
+    }
+  },
+  "runtime": {
+    "archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "archive_bytes": 570405234,
+    "selected_bytes": 615967489,
+    "init_files": 1893,
+    "init_bytes": 370455688,
+    "init_manifest_sha256": "549a1696a8bc03edeea8ebde5cd270de423c1ffcad28ce79c7364c98010ba03c",
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "classification": "FAILED_DIAGNOSTIC_NO_ACCEPTED_CASE10_OBJECT",
+  "note": "The diagnostic source has no admission. The compiler's recovery sorryAx appears only after tactic failure and is not accepted evidence."
+}

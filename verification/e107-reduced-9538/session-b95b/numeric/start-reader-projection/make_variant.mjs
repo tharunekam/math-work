@@ -1,0 +1,15 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const sha=s=>createHash('sha256').update(s).digest('hex');
+const [input,output]=process.argv.slice(2);
+if(!input||!output)throw Error('usage: node SCRIPT input.lean output.lean');
+const source=readFileSync(input,'utf8');
+if(sha(source)!=='19b2e597fd1218a13de26c5414e6a6bebcc30d0552c229e07403411889816335')throw Error('wrong bound baseline');
+const a=source.indexOf('private def start (n : Nat) (cs : Array RawClause)'),b=source.indexOf('private def propagate',a);
+if(a<0||b<a)throw Error('missing start');
+const block=source.slice(a,b),old='let c := atD cs i';
+if(block.split(old).length!==2)throw Error('nonunique start read');
+const result=source.slice(0,a)+block.replace(old,'let c := fastAtD s.clauses i')+source.slice(b);
+if(Buffer.byteLength(result)>524288)throw Error('over stock byte limit');
+writeFileSync(output,result);
+console.log(JSON.stringify({status:'UNVERIFIED_DIAGNOSTIC_VARIANT',bytes:Buffer.byteLength(result),sha256:sha(result)}));
