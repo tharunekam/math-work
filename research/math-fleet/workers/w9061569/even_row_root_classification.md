@@ -1,0 +1,35 @@
+# Full even-row binary square-root criterion, including the marked vector at even order
+
+This extends binary_rank_profile.md and hyperbolic_root_classification.md. It is an exact characteristic-two relaxation, not an integer adjacency-square realization or the H2 universal missing-order theorem.
+
+Let P be any symmetric hollow n-by-n matrix over F2 with P1=0. We seek a symmetric hollow A with A1=0 and A²=P. Put Q=1^perp/(span(1) intersect 1^perp), let D be induced by P, and use the induced nondegenerate alternating form b on Q. For an irreducible f of degree e, define drops b_j(T,f)=rank f(T)^(j-1)-rank f(T)^j. The profile test is that the drops are nonincreasing, divisible by 2e, and every equality of two adjacent drops is divisible by 4e.
+
+**Theorem.** At odd n the profile test for D for every irreducible f is necessary and sufficient. At even n the same test for D together with the full-space test for (P,f=x) is necessary and sufficient. Only irreducible factors of the respective characteristic polynomial need be checked. The additional full-space zero-primary test cannot be omitted.
+
+At odd n this follows from the symplectic quotient classification and extension by zero on the nondegenerate constants. At even n choose c=1 and e with <c,e>=1. On U=span(c,e)^perp, identify Q with U. We have <e,e>=1, <c,c>=0, and U is symplectic. Symmetry, hollowness and P c=0 give a unique w in U with
+P c=0, P u=b(w,u)c+D u, P e=w.
+Indeed the coefficient of e is zero by P c=0, the coefficient of c in P e is zero by hollowness (the alternating form <x,Px>), and symmetry determines the coefficient of c on U. The same description for A uses v and C. Thus A²=P is equivalent to C²=D with C alternating self-adjoint on U and Cv=w. Here b(v,v)=0 accounts for the c coefficient in A²e. Any actual A induces such a quotient root, and all powers A^j (j>=1) are alternating: odd powers by hollowness, even powers by the row-zero identity. Since n is even, rank A^0=n is even as well. The pair-sum rank argument therefore makes the full-space zero-primary test necessary.
+
+## Marked-vector rank effect
+
+On the nilpotent primary component of D, choose cyclic Jordan generators. Define h as the largest block length for which w modulo im D has a nonzero top coefficient, with h=0 when w belongs to im D. The quantity is independent of the choice of generators, since equivalently h is the largest j>=1 for which D^(j-1)w is outside im D^j. For j>=1,
+P^j u=b(D^(j-1)w,u)c+D^j u, P^j e=D^(j-1)w, P^j c=0.
+These formulas follow by induction using b(w,D^k w)=0 for every k>=0. Write t=D^(j-1)w. If t=D^j x, the image of U is the graph of the linear functional b(x,-) on im D^j. It contains t (with zero c coefficient), since b(x,D^j x)=0. Otherwise b(t,-) is nonzero on ker D^j, because im D^j=(ker D^j)^perp; the image of U adds c and the image of e adds a further independent vector. Consequently
+rank P^j = rank D^j + 2 [j<=h].
+The same identity holds at j=0 using rank P^0=rank D^0+2. The equivalence between h and the top coefficients follows by evaluating D^(j-1) on each nilpotent Jordan chain; the nonzero-primary component is invertible and contributes no obstruction.
+
+Put c_j=b_j(D,x)/2 and c'_j=b_j(P,x)/2. It follows that c'_j=c_j except c'_(h+1)=c_(h+1)+1. Both sequences are eventually zero, and the profile test says each is nonincreasing with equal adjacent entries even.
+
+## Sufficiency and the symplectic centralizer
+
+If h=0, w is in im D and hence in im C for every quotient square root C. Suppose h>=1. Use the hyperbolic paired decomposition D=diag(B,B^t) from hyperbolic_root_classification.md. On the zero-primary part of B the balanced ordinary-root block-count sequence is
+d_(2j-1)=ceil(c_j/2), d_(2j)=floor(c_j/2).
+It is nonincreasing by the quotient profile test, and the sequence d' formed from c' is also nonincreasing. Replacing c_(h+1) by c_(h+1)+1 increments exactly one of d_(2h+1),d_(2h+2). Monotonicity of d' forces a strict drop in d at the preceding index: 2h if c_(h+1) is even, or 2h+1 if it is odd. Thus the balanced square root of B contains a chain of length 2h or 2h+1. Its square splits into even/odd subchains, and the image of the root contains the top generator of a length-h subchain. Transporting this through the conjugacy to B gives, in the quotient symplectic square root C0, a vector w0 in im C0 whose class modulo im D has maximal top length h. In the odd-length case the shorter subchain starts at the second root-chain vector, which belongs to the root image; in the even-length case one of the equal-length subchains does so.
+
+To align w0 with w we use the following centralizer fact: classes in U/im D with the same nonzero maximal top length h are in a single orbit of the symplectic automorphisms commuting with D. Work on the zero-primary component and use hyperbolic paired chains u_i,v_i (i=0,...,l-1) for each block length l, with D shifting indices forward and b(u_i,v_j)=delta_(i+j,l-1). In the group of all pairs of a given length, the top-coefficient space carries the standard symplectic pairing b(x,D^(l-1)y). Any symplectic basis transformation on this coefficient space applied identically at each level preserves the chain pairing and commutes with D. Such transformations are transitive on nonzero top vectors, by extending a nonzero vector to a symplectic basis. We may therefore move each nonzero length-group component to a single chosen generator of the first isotropic factor of the paired decomposition. All selected generators now lie in that factor. A D-linear shear sends the longest selected generator u_h to u_h plus the sum of the shorter selected generators and fixes the other generators. It is well defined (every shorter chain is killed by D^h) and invertible (the added combination is fixed). Extend this automorphism on the first isotropic factor by the inverse transpose on its dual factor; the extension is symplectic and commutes with D. It cancels the shorter components in the class. Thus every class of maximal length h can be moved to the same chosen length-h generator, proving the orbit assertion.
+
+Conjugate C0 by a D-commuting symplectic automorphism sending the class of w0 to the class of w. This produces a quotient root C with w in im C because im D is contained in im C. Solve Cv=w and use the displayed block form to lift A. This proves sufficiency and the theorem.
+
+## Exhaustive audit
+
+even_row_root_audit.py enumerates every symmetric hollow row-zero binary matrix through order 7, independently computes the set of actual square images, and compares membership to the theorem's tests. It imports exact integer-bitset arithmetic from hyperbolic_root_audit.py. All 33,868 cases agree; 15,475 are square images. At order 6, 544 of 1,024 pass the quotient test, 604 pass the full zero-primary test, and exactly 304 pass both and admit roots. This shows neither test is redundant. The audit includes explicit witnesses for both failures. These checks concern binary-field roots, not integer adjacency squares or a universal H2 obstruction.
