@@ -1,0 +1,100 @@
+prelude
+import lemmas.SunDigitPeelingA639
+import lemmas.SunDigitPeelingCompositionA639
+import lemmas.SunCoreCapacityA639
+import lemmas.SunPeelingCertificateA639
+
+#check @_root_.SunDigitPeelingA639.mem_surviving
+#print axioms _root_.SunDigitPeelingA639.mem_surviving
+#check @_root_.SunDigitPeelingA639.countP_le_one_of_unique
+#print axioms _root_.SunDigitPeelingA639.countP_le_one_of_unique
+#check @_root_.SunDigitPeelingA639.blocked_count_le
+#print axioms _root_.SunDigitPeelingA639.blocked_count_le
+#check @_root_.SunDigitPeelingA639.surviving_length_lower
+#print axioms _root_.SunDigitPeelingA639.surviving_length_lower
+#check @_root_.SunDigitPeelingA639.surviving_nodup
+#print axioms _root_.SunDigitPeelingA639.surviving_nodup
+#check @_root_.SunDigitPeelingA639.digit_survivors_bound
+#print axioms _root_.SunDigitPeelingA639.digit_survivors_bound
+#check @_root_.SunDigitPeelingA639.digit_survivor_exists
+#print axioms _root_.SunDigitPeelingA639.digit_survivor_exists
+#check @_root_.SunDigitPeelingA639.extensions_count
+#print axioms _root_.SunDigitPeelingA639.extensions_count
+#check @_root_.SunDigitPeelingA639.extensions_nodup
+#print axioms _root_.SunDigitPeelingA639.extensions_nodup
+#check @_root_.SunDigitPeelingCompositionA639.blocked_count_le_sum
+#print axioms _root_.SunDigitPeelingCompositionA639.blocked_count_le_sum
+#check @_root_.SunDigitPeelingCompositionA639.surviving_length_lower_sum
+#print axioms _root_.SunDigitPeelingCompositionA639.surviving_length_lower_sum
+#check @_root_.SunDigitPeelingCompositionA639.survivor_exists_of_sum_lt
+#print axioms _root_.SunDigitPeelingCompositionA639.survivor_exists_of_sum_lt
+#check @_root_.SunDigitPeelingCompositionA639.advance_count
+#print axioms _root_.SunDigitPeelingCompositionA639.advance_count
+#check @_root_.SunDigitPeelingCompositionA639.advance_nodup
+#print axioms _root_.SunDigitPeelingCompositionA639.advance_nodup
+#check @_root_.SunDigitPeelingCompositionA639.mem_advance
+#print axioms _root_.SunDigitPeelingCompositionA639.mem_advance
+#check @_root_.SunDigitPeelingCompositionA639.complete_count
+#print axioms _root_.SunDigitPeelingCompositionA639.complete_count
+#check @_root_.SunDigitPeelingCompositionA639.complete_nodup
+#print axioms _root_.SunDigitPeelingCompositionA639.complete_nodup
+#check @_root_.SunDigitPeelingCompositionA639.mem_complete
+#print axioms _root_.SunDigitPeelingCompositionA639.mem_complete
+#check @_root_.SunCoreCapacityA639.coordinate_ratio
+#print axioms _root_.SunCoreCapacityA639.coordinate_ratio
+#check @_root_.SunCoreCapacityA639.product_mono
+#print axioms _root_.SunCoreCapacityA639.product_mono
+#check @_root_.SunCoreCapacityA639.product_positive
+#print axioms _root_.SunCoreCapacityA639.product_positive
+#check @_root_.SunCoreCapacityA639.product_ratio
+#print axioms _root_.SunCoreCapacityA639.product_ratio
+#check @_root_.SunCoreCapacityA639.grid_length
+#print axioms _root_.SunCoreCapacityA639.grid_length
+#check @_root_.SunCoreCapacityA639.grid_vector_length
+#print axioms _root_.SunCoreCapacityA639.grid_vector_length
+#check @_root_.SunCoreCapacityA639.grid_nodup
+#print axioms _root_.SunCoreCapacityA639.grid_nodup
+#check @_root_.SunCoreCapacityA639.rectangle_count
+#print axioms _root_.SunCoreCapacityA639.rectangle_count
+#check @_root_.SunCoreCapacityA639.rectangle_ratio
+#print axioms _root_.SunCoreCapacityA639.rectangle_ratio
+#check @_root_.SunCoreCapacityA639.scaled_sum_bound
+#print axioms _root_.SunCoreCapacityA639.scaled_sum_bound
+#check @_root_.SunCoreCapacityA639.normalized_survivor_exists
+#print axioms _root_.SunCoreCapacityA639.normalized_survivor_exists
+#check @_root_.SunCoreCapacityA639.normalized_survivor_count
+#print axioms _root_.SunCoreCapacityA639.normalized_survivor_count
+#check @_root_.SunCoreCapacityA639.cartesian_survivor_count
+#print axioms _root_.SunCoreCapacityA639.cartesian_survivor_count
+#check @_root_.SunCoreCapacityA639.cartesian_survivor_exists
+#print axioms _root_.SunCoreCapacityA639.cartesian_survivor_exists
+#check @_root_.SunPeelingCertificateA639.checkSegment_append
+#print axioms _root_.SunPeelingCertificateA639.checkSegment_append
+#check @_root_.SunPeelingCertificateA639.peeling_verified
+#print axioms _root_.SunPeelingCertificateA639.peeling_verified
+#check @_root_.SunPeelingCertificateA639.table_sizes
+#print axioms _root_.SunPeelingCertificateA639.table_sizes
+#check @_root_.SunPeelingCertificateA639.digit_budgets
+#print axioms _root_.SunPeelingCertificateA639.digit_budgets
+#check @_root_.SunPeelingCertificateA639.every_digit_has_spare
+#print axioms _root_.SunPeelingCertificateA639.every_digit_has_spare
+#check @_root_.SunPeelingCertificateA639.exact_charge_total
+#print axioms _root_.SunPeelingCertificateA639.exact_charge_total
+#check @_root_.SunPeelingCertificateA639.exact_period
+#print axioms _root_.SunPeelingCertificateA639.exact_period
+#check @_root_.SunPeelingCertificateA639.core_period
+#print axioms _root_.SunPeelingCertificateA639.core_period
+#check @_root_.SunPeelingCertificateA639.all_table_moduli_divide
+#print axioms _root_.SunPeelingCertificateA639.all_table_moduli_divide
+#check @_root_.SunPeelingCertificateA639.core_moduli_divide
+#print axioms _root_.SunPeelingCertificateA639.core_moduli_divide
+#check @_root_.SunPeelingCertificateA639.exact_axis_lower_bounds
+#print axioms _root_.SunPeelingCertificateA639.exact_axis_lower_bounds
+#check @_root_.SunPeelingCertificateA639.core_budget_identity
+#print axioms _root_.SunPeelingCertificateA639.core_budget_identity
+#check @_root_.SunPeelingCertificateA639.core_budget_strict
+#print axioms _root_.SunPeelingCertificateA639.core_budget_strict
+#check @_root_.SunPeelingCertificateA639.exact_restoration_factor
+#print axioms _root_.SunPeelingCertificateA639.exact_restoration_factor
+#check @_root_.SunPeelingCertificateA639.positive_bound
+#print axioms _root_.SunPeelingCertificateA639.positive_bound

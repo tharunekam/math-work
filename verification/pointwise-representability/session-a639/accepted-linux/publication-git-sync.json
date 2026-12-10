@@ -1,0 +1,70 @@
+[
+  {
+    "command": [
+      "git",
+      "clone",
+      "--no-checkout",
+      "--filter=blob:none",
+      "--depth",
+      "1",
+      "--single-branch",
+      "--branch",
+      "swarm/problem-OeisA308734.conjecture",
+      "https://github.com/tharunekam/math-work.git",
+      "/workspace/scratch/3f1898b75758/a639-packet-sync"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Cloning into '/workspace/scratch/3f1898b75758/a639-packet-sync'...\n"
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/workspace/scratch/3f1898b75758/a639-packet-sync",
+      "sparse-checkout",
+      "set",
+      "--no-cone",
+      "/SWARM_STATE.md"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/workspace/scratch/3f1898b75758/a639-packet-sync",
+      "checkout",
+      "swarm/problem-OeisA308734.conjecture"
+    ],
+    "exit_code": 0,
+    "stdout": "Your branch is up to date with 'origin/swarm/problem-OeisA308734.conjecture'.\n",
+    "stderr": "Already on 'swarm/problem-OeisA308734.conjecture'\n"
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/workspace/scratch/3f1898b75758/a639-packet-sync",
+      "pull",
+      "--rebase"
+    ],
+    "exit_code": 0,
+    "stdout": "Updating ce5a867..cffc6c2\nFast-forward\n SWARM_STATE.md | 9 +++++++++\n 1 file changed, 9 insertions(+)\n",
+    "stderr": "From https://github.com/tharunekam/math-work\n   ce5a867..cffc6c2  swarm/problem-OeisA308734.conjecture -> origin/swarm/problem-OeisA308734.conjecture\nUpdating files: 100% (1/1)\rUpdating files: 100% (1/1), done.\n"
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/workspace/scratch/3f1898b75758/a639-packet-sync",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout": "cffc6c2989104a3fb0f8796ccf607630d57adecd\n",
+    "stderr": ""
+  }
+]
