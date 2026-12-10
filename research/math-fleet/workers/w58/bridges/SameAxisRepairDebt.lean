@@ -16,7 +16,7 @@ theorem telescope (b g w : ℕ → ℝ) (n : ℕ)
   | zero => simp
   | succ n ih =>
     rw [Finset.sum_range_succ, Finset.sum_range_succ]
-    rw [show n.succ = n + 1 by rfl, h n, ih]
+    rw [h n, ih]
     ring
 
 theorem debt_identity {E : Type*} [DecidableEq E] (D C : Finset E)
@@ -76,7 +76,7 @@ theorem zero_debt_capacities {E : Type*} [DecidableEq E] (D C : Finset E)
     by_contra hn
     have hx : e ∈ D \ C := Finset.mem_sdiff.mpr ⟨he, hn⟩
     rw [Finset.card_eq_zero.mp hzero] at hx
-    exact Finset.not_mem_empty e hx
+    simpa using hx
   refine ⟨by linarith, Finset.Subset.antisymm hCD hd, ?_⟩
   intro e he
   have hx : c e - c₀ e ≤ ∑ x ∈ D, (c x - c₀ x) :=
