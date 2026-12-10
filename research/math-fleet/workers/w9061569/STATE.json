@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 acquired after G22 expiry by guarded stock planner run 48590639897; registry revision 6000 readback confirms owner and expiry 2026-12-10T17:46:40.582928Z. Registry checkpoint still old until separate guarded heartbeat succeeds.",
+  "coordination": "G23 same designated owner confirmed at operations registry revision 6012, checkpoint 7caa425177dd36caf3ef710ef4c0fff76c00911d, expiry 2026-12-10T17:50:23.810806Z; guarded run 48591423734 succeeded and registry readback confirmed.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -804,6 +804,35 @@
       "path": "verification/g23/fourth-walk-rich-fan-and-original-receipts.json",
       "declarations": 25,
       "scope": "All ten original G16 declarations and fifteen rich-fan/fourth-walk declarations, actual compiler exit zero, permitted axioms, exact dependency pins, exact source immutable/current bytes."
+    },
+    "g23_fixed_excess_completion": {
+      "proof": "1c87eef2a8e664003c8f1b092d72b919766dc574",
+      "audit_source": "2c84e8c15680a7930e3cfe1dab2562d4b7455729",
+      "audit_result": "9cc15e34bfd85d49ea2182d0928493edc4e3dc41",
+      "lean": "50df1bd176df8fc1f647b97683bc4d3f29cf8c41",
+      "workflow": "b84dfe52c27325d26fa7b8888749df35f511b907",
+      "receipt": "508c1612f9bb51a5c606214ea9deda294cf2d9d7",
+      "run": 48596876251,
+      "job": 149331843741,
+      "scope": "All fixed positive excess histograms s=t^2+1+2k, fixed even t>=4, eventually complete to projective-plane polarity by restoring the t vertices and a matching of k edges. Extend earlier extraction to arbitrary fixed s using O(q) estimates, identify alpha=s-t^2-1, force exact T0-H exclusion via ALA and L^2, saturate H incidences; approximate completion has O(1) four-cycles and bounded codegree defect. New universal symmetric binary regular matrix theorem d<=2p unless E=0, for order d^2-d+1 and ordered positive defect p, forces exact completion. Thus all bounded excesses impossible along q=6(6m+1) by Bruck-Ryser. Not an actual H2 universal forbidden-order theorem; graph extraction mathematical.",
+      "audit": {
+        "matrix_checks": 35253,
+        "exact_matrices": 847,
+        "nonzero_matrices": 34406,
+        "supported_rows": 231902,
+        "leave_ledgers": 99,
+        "positive_high_high_leave": 96,
+        "matching_deletion_controls": 86,
+        "positive_excess": 64,
+        "restored_pairs": 160,
+        "unit_class_pairs": 65548,
+        "repeat_byte_identical": true,
+        "source_blob": "02f23a85ea895860eaeb83b1a33563a94e0c0a5c",
+        "result_blob": "d5366013eebcf01029d17002db336065be11a1e4",
+        "source_sha256": "f6ee9523be4cfee6073f022a416533ffddb715a6370dce08a244763006aab15a",
+        "result_sha256": "3543f4754ae094fb2d7c755bc04ddba8b6f91181115fb309b1e1be2acbbc8477",
+        "remote_source_and_result_match_local": true
+      }
     }
   },
   "results": [
@@ -1089,12 +1118,22 @@
       "source_blob": "530bb83c6a8676778593facf6611342b88457fe9",
       "source_sha256": "f8b00fea790cbd4de558f1c2278bdf500034a85f6d18f15ffa2785670212ad61",
       "receipt": "verification/g23/fourth-walk-rich-fan-and-original-receipts.json"
+    },
+    "g23_sparse_completion": {
+      "run": 48596876251,
+      "job": 149331843741,
+      "status": "success",
+      "declarations": 5,
+      "source_blob": "db1b2c04f46a3875b23bd99ba9a311f96e2e1538",
+      "source_sha256": "665b9a380c912e9d92b9f701b96602b67215018a2060b103cb8ab9b56163d2eb",
+      "receipt": "verification/g23/sparse-completion-and-original-receipts.json",
+      "original_ten_revalidated": true
     }
   },
   "next_action": [
-    "Recheck G23 registry checkpoint after guarded stock planner; no duplicate acquisition or checker.",
-    "All fixed s<t²+1 near-plane histograms now excluded by combined rich-fan and fourth-walk proof. The endpoint completes to a polarity and is attained for even prime powers. Move to s>t²+1 or actual H2 minimum-degree orders, and retain distinction from root.",
-    "Preserve W103 intake and W121 live ownership; signed endpoints inaccessible."
+    "Verify stock-planner G23 checkpoint renewal after this commit; do not duplicate jobs.",
+    "Extend sparse completion/stability to growing surplus or seek actual H2 min-degree forbidden orders, preserving the distinction between near-plane and H2.",
+    "Keep W103 dependent intake and W121 live-owner read-only; signed endpoints inaccessible; upstream current canonical read rate-limited."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1207,25 +1246,33 @@
       "result_blob": "e67d1d6f7896bc8d7f208f8b86fc390c160ff3af",
       "passed": true,
       "repeat_byte_identical": true
+    },
+    "g23_fixed_excess": {
+      "command": "OPENBLAS_NUM_THREADS=1 python fixed_excess_completion_audit.py | cmp - fixed_excess_completion_audit.json",
+      "source_blob": "02f23a85ea895860eaeb83b1a33563a94e0c0a5c",
+      "result_blob": "d5366013eebcf01029d17002db336065be11a1e4",
+      "passed": true,
+      "repeat_byte_identical": true
     }
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Fourth-walk common-leave separation and exact endpoint projective polarity completion; root open.",
+  "current_scope": "Fixed-excess polarity completion by restoring matching and new finite sparse commuting-error gap; root open.",
   "most_recent_pinned_check": {
-    "run": 48590120077,
-    "job": 149307389676,
+    "run": 48596876251,
+    "job": 149331843741,
     "status": "success",
-    "declarations": 6,
-    "source_commit": "804a84f2c2eed42b67250b91ca99850b69c2d2d5",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g23/fourth-walk-rich-fan-and-original-receipts.json"
+    "declarations": 5,
+    "source_commit": "b84dfe52c27325d26fa7b8888749df35f511b907",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g23/sparse-completion-and-original-receipts.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
     "canonical_h3_blob": "3aca2c41407c418682101be0be1ff638353659c2",
     "prior_attribution_preserved": "H2 tharunekam, H3 replacement Cameron-Lyons",
-    "root": "public open, canonical proof 404",
+    "root": "public open; latest canonical read rate-limited",
     "signed_api": "both URLs inaccessible",
-    "w121": "owner compile failure, independent compile success, read-only"
+    "w121": "47718911940 compile failure/archive success; independent 47718378237 compile success; read-only.",
+    "limitation": "Fresh canonical reads returned HTTP 429; immutable H2 receipt 36646 and H3 replacement receipt 50306 attribution reconfirmed by commit metadata. No duplicate submission."
   }
 }
