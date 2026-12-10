@@ -47,7 +47,11 @@ private theorem baseAtZero (d : I → ℕ) (small : ∀ i, d i ≤ 2) (bound : 1
   intro i
   change a i = _
   by_cases e : i = 0
-  · rw [e]; split <;> omega
+  · by_cases eleven : (∑ j, d j) = 11
+    · rw [if_pos (And.intro eleven e), e]
+      omega
+    · rw [if_neg (fun h => eleven h.1), e]
+      omega
   · rw [if_neg (fun h => e h.2)]
     have rest : a 1 = 2 ∧ a 2 = 2 ∧ a 3 = 2 ∧ a 4 = 2 ∧ a 5 = 2 := by omega
     fin_cases i
