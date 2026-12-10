@@ -1,0 +1,129 @@
+name: Record the G19 research checkpoint with the stock lease planner
+
+on:
+  push:
+    branches:
+      - research/math-fleet/w9061569
+    paths:
+      - .github/workflows/w9061569-g19-checkpoint.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: w9061569-g19-checkpoint
+  cancel-in-progress: false
+
+jobs:
+  checkpoint:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CHECKPOINT: 20e3146aebe5bb3d6ea486a547696ec1ffa5add8
+      WORKER_STATE: research/math-fleet/workers/w9061569/STATE.json
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+      - name: Plan and record only the live generation-19 checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/checkpoint"
+          mkdir -p "$D"
+          git cat-file -e "$CHECKPOINT:$WORKER_STATE"
+          git fetch --depth=1 origin refs/heads/agent-operations:refs/remotes/origin/agent-operations refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control
+          H=$(git rev-parse refs/remotes/origin/agent-operations)
+          L=$(git rev-parse refs/remotes/origin/math-fleet-control)
+          P=research/agent-operations/CONTROL.json
+          Q=research/math-fleet/CONTROL.json
+          B=$(git rev-parse "$H:$P")
+          C=$(git rev-parse "$L:$Q")
+          test "$(git rev-parse "$H:tools/agent_claims.py")" = 03eace2012e8420453fafd4702a0f93d5927b545
+          git show "$H:tools/agent_claims.py" > "$D/planner.py"
+          git show "$H:$P" > "$D/state.json"
+          git show "$L:$Q" > "$D/legacy.json"
+          test "$(git hash-object "$D/state.json")" = "$B"
+          test "$(git hash-object "$D/legacy.json")" = "$C"
+          python - "$D" <<'PY'
+          import datetime,json,os,pathlib,sys
+          d=pathlib.Path(sys.argv[1])
+          state=json.loads((d/"state.json").read_bytes())
+          key="lefttosolve:Erdos552.erdos_552.parts.ii"
+          rec=state["tasks"][key]
+          now=datetime.datetime.now(datetime.timezone.utc)
+          expiry=rec.get("expires_at")
+          owner="w9061569-erdos552-lattice-20261207t0101z"
+          if (rec["generation"]!=19 or rec["run_id"]!=owner or rec["phase"]!="work"
+              or not expiry or datetime.datetime.fromisoformat(expiry.replace("Z","+00:00"))<=now):
+              (d/"skip").write_text("No live generation-19 ownership; no mutation.\n")
+          else:
+              action={"op":"heartbeat","track":"lefttosolve","task":key.split(":",1)[1],
+                      "run_id":owner,"generation":19,"now":now.isoformat(),
+                      "checkpoint":{"commit":os.environ["CHECKPOINT"],"path":os.environ["WORKER_STATE"]}}
+              (d/"action.json").write_text(json.dumps(action)+"\n")
+          print(json.dumps({"revision":state["revision"],"record":rec},indent=2))
+          PY
+          if test -f "$D/skip"; then cat "$D/skip"; exit 0; fi
+          python "$D/planner.py" --state "$D/state.json" --action "$D/action.json" --head "$H" --blob "$B" --legacy-state "$D/legacy.json" --legacy-head "$L" --legacy-blob "$C" > "$D/plan.json"
+          python - "$D" <<'PY'
+          import json,pathlib,sys,os
+          d=pathlib.Path(sys.argv[1])
+          plan=json.loads((d/"plan.json").read_bytes())
+          summary={k:v for k,v in plan.items() if k!="content"}
+          (d/"plan-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          print(json.dumps(summary,indent=2))
+          if not plan["changed"]:
+              (d/"skip").write_text("Planner declined heartbeat; no mutation.\n")
+          else:
+              assert plan["status"]=="heartbeat" and plan["generation"]==19
+              assert plan["run_id"]=="w9061569-erdos552-lattice-20261207t0101z"
+              assert plan["task"]=="lefttosolve:Erdos552.erdos_552.parts.ii"
+              assert plan["checkpoint"]=={"commit":os.environ["CHECKPOINT"],"path":os.environ["WORKER_STATE"]}
+              (d/"new-state.json").write_bytes(plan["content"].encode())
+          PY
+          if test -f "$D/skip"; then cat "$D/skip"; exit 0; fi
+          test "$(git ls-remote origin refs/heads/agent-operations | cut -f1)" = "$H"
+          test "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" = "$L"
+          git checkout --detach "$H"
+          cp "$D/new-state.json" "$P"
+          EXPECTED=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["new_blob"])' "$D/plan.json")
+          test "$(git hash-object "$P")" = "$EXPECTED"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$P"
+          test "$(git diff --cached --name-only)" = "$P"
+          git commit -m "W9061569 G19: record residual-propagation checkpoint"
+          NEW=$(git rev-parse HEAD)
+          test "$(git rev-parse HEAD^)" = "$H"
+          test "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" = "$L"
+          git push origin HEAD:refs/heads/agent-operations
+          git fetch --depth=1 origin refs/heads/agent-operations:refs/remotes/origin/agent-operations
+          ACTUAL=$(git rev-parse refs/remotes/origin/agent-operations)
+          git show "$ACTUAL:$P" > "$D/readback.json"
+          python - "$D" "$NEW" "$ACTUAL" "$EXPECTED" <<'PY'
+          import json,pathlib,sys
+          d=pathlib.Path(sys.argv[1])
+          plan=json.loads((d/"plan.json").read_bytes())
+          actual=json.loads((d/"readback.json").read_bytes())
+          rec=actual["tasks"][plan["task"]]
+          assert rec["generation"]==19 and rec["run_id"]==plan["run_id"]
+          assert rec["checkpoint"]==plan["checkpoint"] and rec["expires_at"]==plan["expires_at"]
+          out={"checkpoint_commit":sys.argv[2],"readback_head":sys.argv[3],"planned_blob":sys.argv[4],"record":rec}
+          (d/"checkpoint-receipt.json").write_text(json.dumps(out,indent=2)+"\n")
+          print(json.dumps(out,indent=2))
+          PY
+      - name: Preserve planner receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061569-g19-checkpoint-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/checkpoint/action.json
+            ${{ runner.temp }}/checkpoint/plan-summary.json
+            ${{ runner.temp }}/checkpoint/checkpoint-receipt.json
+            ${{ runner.temp }}/checkpoint/skip
+          if-no-files-found: warn
+          retention-days: 30
