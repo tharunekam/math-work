@@ -1,0 +1,9 @@
+# E128 hosted research-transfer reconciliation
+
+Session: sess-20261209-2331-b239.
+
+VERIFIED(sess-20261209-2331-b239) — Reconciled completed hosted native run [48237447287](https://github.com/tharunekam/math-work/actions/runs/48237447287), job 148075942263, successful from 2026-12-09T13:27:43Z to 13:33:06Z at PR #588 head `8887557d2ee28b2b24ed5ce4369a05d2398e5a24`. Artifact 16290756845 independently matches SHA256 `be64e2634fb9ccf7ee48d3a341014bd29b6238a6f3e0c62e21d5908d5647e54e`. Replaying the unchanged generator and pinned certificates regenerates all 13 hosted source files byte for byte. Plain native Lean 4.33.1 compiled every module; a fresh import audited `ApexDeleted.sparseHalfNine` (27/800 at 9/25) and `ApexDeleted.sparseHalfThree` (5/128 at 3/8), each with only the three standard axioms. Earlier 6ed6 strict compiler and independent-kernel acceptance covers identical sources but its own object hashes: 12 hosted objects differ, so no hosted `leanchecker` replay is claimed. This supersedes the stale queued/pending hosted-run statements. It is research-transfer verification, with no registered stock acceptance or new submission eligibility established. Preserve w9061605/certificate authorship and 6ed6 repair credit; the full Erdős 128 problem remains open.
+
+The archive contains the original GitHub ZIP, native source files, pinned generator and certificates, logs, run metadata, earlier receipts, and source/object comparisons. SHA256 `49edeae6867d8639d4fa55e0b10ab3ccc648c82837e7bb2992d7259d232713cc`, 139627 bytes. No derived Lean binaries are included.
+
+The PR body draft updates existing research PR #588 only. There is no registered stock acceptance or new upstream submission in this scope. The older 6ed6 object-specific kernel results do not apply to the twelve different hosted object hashes.

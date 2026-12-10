@@ -1,0 +1,944 @@
+{
+  "schema_version": 1,
+  "session": "sess-20261209-2331-b239",
+  "recorded_at": "2026-12-10T00:19:52.845174+00:00",
+  "scope": "Historical hosted research-transfer receipt and existing PR588 metadata reconciliation; no proof, generator, source, or publication changes.",
+  "result": "Hosted native compilation succeeded for all thirteen generated source modules, and a fresh import of both endpoints passed the permitted-axiom check.",
+  "research_pr": {
+    "repository": "tharunekam/math-work",
+    "number": 588,
+    "url": "https://github.com/tharunekam/math-work/pull/588",
+    "head": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+    "branch": "proof/erdos128-apex-two-real-native",
+    "state": "open",
+    "draft": true,
+    "changed_file_count": 3
+  },
+  "theorems": {
+    "exact_output": "ApexDeleted.sparseHalfNine (w : Weights) (hw : ∀ (i : Fin 14), 0 ≤ w i) (hm : mass w = 1) (hc : 1 / 2 ≤ coreMass w)\n  (hi : alphaAtMost w (9 / 25)) : Cheap w (27 / 800)\nApexDeleted.sparseHalfThree (w : Weights) (hw : ∀ (i : Fin 14), 0 ≤ w i) (hm : mass w = 1) (hc : 1 / 2 ≤ coreMass w)\n  (hi : alphaAtMost w (3 / 8)) : Cheap w (5 / 128)\n'ApexDeleted.sparseHalfNine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ApexDeleted.sparseHalfThree' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "weight_type": "Fin 14 → ℝ",
+    "common_hypotheses": [
+      "∀ i, 0 ≤ w i",
+      "mass w = 1",
+      "1 / 2 ≤ coreMass w"
+    ],
+    "core_mass_definition": "w 0 + w 1 + w 2 + w 3 + w 4 + w 5 + w 6 + w 7",
+    "graph": "The explicit 14-vertex, 34-edge graph encoded in ApexDefs.lean and the pinned generator.",
+    "alphaAtMost_definition": "Every duplicate-free list of graph-independent vertices has total w-weight at most the supplied bound.",
+    "Cheap_definition": "There exists x : Fin 14 → ℝ with 0 ≤ x i ≤ w i for every i, mass x = 1/2, and orderedEnergy x at most the supplied bound.",
+    "endpoints": [
+      {
+        "declaration": "ApexDeleted.sparseHalfNine",
+        "independent_weight_bound": "9/25",
+        "ordered_energy_bound": "27/800"
+      },
+      {
+        "declaration": "ApexDeleted.sparseHalfThree",
+        "independent_weight_bound": "3/8",
+        "ordered_energy_bound": "5/128"
+      }
+    ]
+  },
+  "hosted_coverage": {
+    "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "compiled_module_count": 13,
+    "modules": [
+      {
+        "module": "ApexDefs",
+        "source_sha256": "cf3b7eacecc67d06d98016cfaeaf1a97bd8fa9ff15e039345e81cedebb88665c",
+        "source_git_blob": "8ab811322fbfbfba7988cdf1f055264582c85a44",
+        "source_bytes": 2505,
+        "independently_regenerated_byte_equal": true,
+        "source_matches_prior_strict_and_kernel_receipt": true,
+        "hosted_compiler_command": [
+          "/home/runner/work/_temp/w113-lean/bin/lean",
+          "-j1",
+          "-o",
+          "ApexDefs.olean",
+          "ApexDefs.lean"
+        ],
+        "hosted_object_sha256": "b12ab6c806817e0a0dc4792308648e54fc6c6b13c5bfcf58cf60e327edb7c410",
+        "prior_object_sha256": "77cc91036c69a2cc070deefc1bdb48dd954dbcde78ef08132008f17c32b519b1",
+        "objects_byte_identity_by_recorded_hash": false,
+        "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "prior_compiler_command": [
+          "./compile.sh",
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "ApexDefs.olean",
+          "ApexDefs.lean"
+        ],
+        "prior_compiler_exit": 0,
+        "prior_independent_kernel": {
+          "head": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+          "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "module": "ApexDefs",
+          "src": "cf3b7eacecc67d06d98016cfaeaf1a97bd8fa9ff15e039345e81cedebb88665c",
+          "object": "77cc91036c69a2cc070deefc1bdb48dd954dbcde78ef08132008f17c32b519b1",
+          "command": [
+            "./final-compile.sh",
+            "leanchecker",
+            "--verbose",
+            "ApexDefs"
+          ],
+          "exit": 0,
+          "stdout": "replaying ApexDefs\n",
+          "stderr": "",
+          "seconds": 2.104
+        }
+      },
+      {
+        "module": "ApexNineL",
+        "source_sha256": "ca4b9b5dbb3dc0e207e9ceeddef1e73f84eb8fc40cc38d5d54677c771b7f5831",
+        "source_git_blob": "39d79cfe1afba2b7683a583e1e873265788d42d8",
+        "source_bytes": 21363,
+        "independently_regenerated_byte_equal": true,
+        "source_matches_prior_strict_and_kernel_receipt": true,
+        "hosted_compiler_command": [
+          "/home/runner/work/_temp/w113-lean/bin/lean",
+          "-j1",
+          "-o",
+          "ApexNineL.olean",
+          "ApexNineL.lean"
+        ],
+        "hosted_object_sha256": "c9c8406adf38ab17c8e0068424b1b893628e772d7e62a3b894496270f5f37ae0",
+        "prior_object_sha256": "86cade05953a0f9b1a94503e1ba5f74aaf14c5511c9b006253a136e98bbf72d6",
+        "objects_byte_identity_by_recorded_hash": false,
+        "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "prior_compiler_command": [
+          "./final-compile.sh",
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "ApexNineL.olean",
+          "ApexNineL.lean"
+        ],
+        "prior_compiler_exit": 0,
+        "prior_independent_kernel": {
+          "head": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+          "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "module": "ApexNineL",
+          "src": "ca4b9b5dbb3dc0e207e9ceeddef1e73f84eb8fc40cc38d5d54677c771b7f5831",
+          "object": "86cade05953a0f9b1a94503e1ba5f74aaf14c5511c9b006253a136e98bbf72d6",
+          "command": [
+            "./final-compile.sh",
+            "leanchecker",
+            "--verbose",
+            "ApexNineL"
+          ],
+          "exit": 0,
+          "stdout": "replaying ApexNineL\n",
+          "stderr": "",
+          "seconds": 3.605
+        }
+      },
+      {
+        "module": "ApexNineR",
+        "source_sha256": "83aa5e41d8241f62af70c64c111cea11f648ed331283b288d2bf5af71fe5b0c0",
+        "source_git_blob": "e57d66f29f7392f4c1519a3127b2f5fc1494c268",
+        "source_bytes": 57358,
+        "independently_regenerated_byte_equal": true,
+        "source_matches_prior_strict_and_kernel_receipt": true,
+        "hosted_compiler_command": [
+          "/home/runner/work/_temp/w113-lean/bin/lean",
+          "-j1",
+          "-o",
+          "ApexNineR.olean",
+          "ApexNineR.lean"
+        ],
+        "hosted_object_sha256": "514eff241ae504d7972362e45b75edacf490d7c304f6d3b2c971ec91991013e6",
+        "prior_object_sha256": "ad1bc2785b4f53ef4b1f64ff557f2b6503bf7569630004cca401a347efc6cc18",
+        "objects_byte_identity_by_recorded_hash": false,
+        "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "prior_compiler_command": [
+          "./final-compile.sh",
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "ApexNineR.olean",
+          "ApexNineR.lean"
+        ],
+        "prior_compiler_exit": 0,
+        "prior_independent_kernel": {
+          "head": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+          "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "module": "ApexNineR",
+          "src": "83aa5e41d8241f62af70c64c111cea11f648ed331283b288d2bf5af71fe5b0c0",
+          "object": "ad1bc2785b4f53ef4b1f64ff557f2b6503bf7569630004cca401a347efc6cc18",
+          "command": [
+            "./final-compile.sh",
+            "leanchecker",
+            "--verbose",
+            "ApexNineR"
+          ],
+          "exit": 0,
+          "stdout": "replaying ApexNineR\n",
+          "stderr": "",
+          "seconds": 7.973
+        }
+      },
+      {
+        "module": "ApexNineOrdered",
+        "source_sha256": "0fdcb8b8f2be38ad600f0621c62900ee3a2c84be0ea4f28d82e30da706c2e0d6",
+        "source_git_blob": "cc624713e3b612f600c885a7439cb9cf99b8b18e",
+        "source_bytes": 2495,
+        "independently_regenerated_byte_equal": true,
+        "source_matches_prior_strict_and_kernel_receipt": true,
+        "hosted_compiler_command": [
+          "/home/runner/work/_temp/w113-lean/bin/lean",
+          "-j1",
+          "-o",
+          "ApexNineOrdered.olean",
+          "ApexNineOrdered.lean"
+        ],
+        "hosted_object_sha256": "a4e54a9718424869fb8e088108d0480e680c0c6c8fbefd95b5d3ed6ed8859dd0",
+        "prior_object_sha256": "7e4c0b6aac0bd668a9c303e883cc161e6c08c6c3629d4223575fe8d6ba17ae7f",
+        "objects_byte_identity_by_recorded_hash": false,
+        "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "prior_compiler_command": [
+          "./final-compile.sh",
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "ApexNineOrdered.olean",
+          "ApexNineOrdered.lean"
+        ],
+        "prior_compiler_exit": 0,
+        "prior_independent_kernel": {
+          "head": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+          "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "module": "ApexNineOrdered",
+          "src": "0fdcb8b8f2be38ad600f0621c62900ee3a2c84be0ea4f28d82e30da706c2e0d6",
+          "object": "7e4c0b6aac0bd668a9c303e883cc161e6c08c6c3629d4223575fe8d6ba17ae7f",
+          "command": [
+            "./final-compile.sh",
+            "leanchecker",
+            "--verbose",
+            "ApexNineOrdered"
+          ],
+          "exit": 0,
+          "stdout": "replaying ApexNineOrdered\n",
+          "stderr": "",
+          "seconds": 2.05
+        }
+      },
+      {
+        "module": "ApexNine",
+        "source_sha256": "3e6d32b8d0c95a5d4996599a25eb5a47cfab6cba83556007332ec697431a03f3",
+        "source_git_blob": "1ab1c5853cbae7cba49bebf9ada8b9c6a0dab218",
+        "source_bytes": 32398,
+        "independently_regenerated_byte_equal": true,
+        "source_matches_prior_strict_and_kernel_receipt": true,
+        "hosted_compiler_command": [
+          "/home/runner/work/_temp/w113-lean/bin/lean",
+          "-j1",
+          "-o",
+          "ApexNine.olean",
+          "ApexNine.lean"
+        ],
+        "hosted_object_sha256": "eeedf1d0bd73443fffd710d1e26c0a359c476bb3725a955c69d1b1c4ad4b8b0e",
+        "prior_object_sha256": "2679abb838a9ae1184b713696e2554b46040dc28477fa34cdcc3b7ab549c5e2b",
+        "objects_byte_identity_by_recorded_hash": false,
+        "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "prior_compiler_command": [
+          "./final-compile.sh",
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "ApexNine.olean",
+          "ApexNine.lean"
+        ],
+        "prior_compiler_exit": 0,
+        "prior_independent_kernel": {
+          "head": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+          "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "module": "ApexNine",
+          "src": "3e6d32b8d0c95a5d4996599a25eb5a47cfab6cba83556007332ec697431a03f3",
+          "object": "2679abb838a9ae1184b713696e2554b46040dc28477fa34cdcc3b7ab549c5e2b",
+          "command": [
+            "./final-compile.sh",
+            "leanchecker",
+            "--verbose",
+            "ApexNine"
+          ],
+          "exit": 0,
+          "stdout": "replaying ApexNine\n",
+          "stderr": "",
+          "seconds": 3.152
+        }
+      },
+      {
+        "module": "ApexThreeLL",
+        "source_sha256": "28be48d0deca3f53efef366f2631865d495bc8bffdff2c8e72a5b5fca7fbcb2f",
+        "source_git_blob": "8474d57e8141520e56aa3164f58c2afd1fc9c508",
+        "source_bytes": 51264,
+        "independently_regenerated_byte_equal": true,
+        "source_matches_prior_strict_and_kernel_receipt": true,
+        "hosted_compiler_command": [
+          "/home/runner/work/_temp/w113-lean/bin/lean",
+          "-j1",
+          "-o",
+          "ApexThreeLL.olean",
+          "ApexThreeLL.lean"
+        ],
+        "hosted_object_sha256": "2b2d81e34c07032b2915d11981a6a9af7f5182ae02f7b413b0c267e0bbe50cc4",
+        "prior_object_sha256": "c6968930d29252e74a7eb9f575a346cb0c509a81e34e1faae4d09445c4282205",
+        "objects_byte_identity_by_recorded_hash": false,
+        "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "prior_compiler_command": [
+          "./final-compile.sh",
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "ApexThreeLL.olean",
+          "ApexThreeLL.lean"
+        ],
+        "prior_compiler_exit": 0,
+        "prior_independent_kernel": {
+          "head": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+          "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "module": "ApexThreeLL",
+          "src": "28be48d0deca3f53efef366f2631865d495bc8bffdff2c8e72a5b5fca7fbcb2f",
+          "object": "c6968930d29252e74a7eb9f575a346cb0c509a81e34e1faae4d09445c4282205",
+          "command": [
+            "./final-compile.sh",
+            "leanchecker",
+            "--verbose",
+            "ApexThreeLL"
+          ],
+          "exit": 0,
+          "stdout": "replaying ApexThreeLL\n",
+          "stderr": "",
+          "seconds": 7.386
+        }
+      },
+      {
+        "module": "ApexThreeLRL",
+        "source_sha256": "178a8d63c051ace9a678b29ceba32aaf1afbbd0a16349440c7281c35cc04ef8d",
+        "source_git_blob": "cb080d4d74cff20051bea49a858d4091bcd22751",
+        "source_bytes": 47895,
+        "independently_regenerated_byte_equal": true,
+        "source_matches_prior_strict_and_kernel_receipt": true,
+        "hosted_compiler_command": [
+          "/home/runner/work/_temp/w113-lean/bin/lean",
+          "-j1",
+          "-o",
+          "ApexThreeLRL.olean",
+          "ApexThreeLRL.lean"
+        ],
+        "hosted_object_sha256": "2ab96d4f843ccab5686119731f7e6548c8407fe7120c2812b7cf67451aee5813",
+        "prior_object_sha256": "f6a23274c0fca13f59fa1715bac47e5921a2676634f2da4ce63ae42d60d8478c",
+        "objects_byte_identity_by_recorded_hash": false,
+        "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "prior_compiler_command": [
+          "./final-compile.sh",
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "ApexThreeLRL.olean",
+          "ApexThreeLRL.lean"
+        ],
+        "prior_compiler_exit": 0,
+        "prior_independent_kernel": {
+          "head": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+          "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "module": "ApexThreeLRL",
+          "src": "178a8d63c051ace9a678b29ceba32aaf1afbbd0a16349440c7281c35cc04ef8d",
+          "object": "f6a23274c0fca13f59fa1715bac47e5921a2676634f2da4ce63ae42d60d8478c",
+          "command": [
+            "./final-compile.sh",
+            "leanchecker",
+            "--verbose",
+            "ApexThreeLRL"
+          ],
+          "exit": 0,
+          "stdout": "replaying ApexThreeLRL\n",
+          "stderr": "",
+          "seconds": 5.619
+        }
+      },
+      {
+        "module": "ApexThreeLRR",
+        "source_sha256": "499065edec0b702ed0732331047503b617978472e6a196a057a996c1cc14f89a",
+        "source_git_blob": "509b357886194c9de8efc08268febb5bdbf5edc7",
+        "source_bytes": 36309,
+        "independently_regenerated_byte_equal": true,
+        "source_matches_prior_strict_and_kernel_receipt": true,
+        "hosted_compiler_command": [
+          "/home/runner/work/_temp/w113-lean/bin/lean",
+          "-j1",
+          "-o",
+          "ApexThreeLRR.olean",
+          "ApexThreeLRR.lean"
+        ],
+        "hosted_object_sha256": "574077b9315ea2c4e622bff6347f1aeab12f0a159c8fcae49040be8ddec87ca4",
+        "prior_object_sha256": "9e1638bda0c06b660599b6b6dc7bdaddc2e8030d83275697b4d017cb5d4bb58e",
+        "objects_byte_identity_by_recorded_hash": false,
+        "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "prior_compiler_command": [
+          "./final-compile.sh",
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "ApexThreeLRR.olean",
+          "ApexThreeLRR.lean"
+        ],
+        "prior_compiler_exit": 0,
+        "prior_independent_kernel": {
+          "head": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+          "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "module": "ApexThreeLRR",
+          "src": "499065edec0b702ed0732331047503b617978472e6a196a057a996c1cc14f89a",
+          "object": "9e1638bda0c06b660599b6b6dc7bdaddc2e8030d83275697b4d017cb5d4bb58e",
+          "command": [
+            "./final-compile.sh",
+            "leanchecker",
+            "--verbose",
+            "ApexThreeLRR"
+          ],
+          "exit": 0,
+          "stdout": "replaying ApexThreeLRR\n",
+          "stderr": "",
+          "seconds": 4.373
+        }
+      },
+      {
+        "module": "ApexThreeRL",
+        "source_sha256": "c7b43e9e17090b825ea8fa4f8331762e47bbbd49990230b77297bc0bfe5cf43f",
+        "source_git_blob": "a648efb6be6be2a91fdcd8c3f644366860b8adeb",
+        "source_bytes": 30214,
+        "independently_regenerated_byte_equal": true,
+        "source_matches_prior_strict_and_kernel_receipt": true,
+        "hosted_compiler_command": [
+          "/home/runner/work/_temp/w113-lean/bin/lean",
+          "-j1",
+          "-o",
+          "ApexThreeRL.olean",
+          "ApexThreeRL.lean"
+        ],
+        "hosted_object_sha256": "8468516f7197b466639763f3c72aa65c1e4ace7fb9f92188314e9c10d5297794",
+        "prior_object_sha256": "b0b4a282e527266b1f06940a598f04c2bd47f8d53a7acbc6dc34639af0e53293",
+        "objects_byte_identity_by_recorded_hash": false,
+        "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "prior_compiler_command": [
+          "./final-compile.sh",
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "ApexThreeRL.olean",
+          "ApexThreeRL.lean"
+        ],
+        "prior_compiler_exit": 0,
+        "prior_independent_kernel": {
+          "head": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+          "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "module": "ApexThreeRL",
+          "src": "c7b43e9e17090b825ea8fa4f8331762e47bbbd49990230b77297bc0bfe5cf43f",
+          "object": "b0b4a282e527266b1f06940a598f04c2bd47f8d53a7acbc6dc34639af0e53293",
+          "command": [
+            "./final-compile.sh",
+            "leanchecker",
+            "--verbose",
+            "ApexThreeRL"
+          ],
+          "exit": 0,
+          "stdout": "replaying ApexThreeRL\n",
+          "stderr": "",
+          "seconds": 4.309
+        }
+      },
+      {
+        "module": "ApexThreeRR",
+        "source_sha256": "1269ae4552076cb44c833e7cba3b89de4c2349300d6a1961102c10d9c3d2b649",
+        "source_git_blob": "e7d2aa0ced82ccaf4cbd97cbb546ba0f9734e539",
+        "source_bytes": 28134,
+        "independently_regenerated_byte_equal": true,
+        "source_matches_prior_strict_and_kernel_receipt": true,
+        "hosted_compiler_command": [
+          "/home/runner/work/_temp/w113-lean/bin/lean",
+          "-j1",
+          "-o",
+          "ApexThreeRR.olean",
+          "ApexThreeRR.lean"
+        ],
+        "hosted_object_sha256": "89f2058794a653a694a7fdb14caab6c8b5336f6d93e394cab1cbbb167edfdba9",
+        "prior_object_sha256": "8eb230a33839ee8488f4d10e33acdbe56fa8bf8e5ee88b75c7d6fad7dd4033f6",
+        "objects_byte_identity_by_recorded_hash": false,
+        "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "prior_compiler_command": [
+          "./final-compile.sh",
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "ApexThreeRR.olean",
+          "ApexThreeRR.lean"
+        ],
+        "prior_compiler_exit": 0,
+        "prior_independent_kernel": {
+          "head": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+          "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "module": "ApexThreeRR",
+          "src": "1269ae4552076cb44c833e7cba3b89de4c2349300d6a1961102c10d9c3d2b649",
+          "object": "8eb230a33839ee8488f4d10e33acdbe56fa8bf8e5ee88b75c7d6fad7dd4033f6",
+          "command": [
+            "./final-compile.sh",
+            "leanchecker",
+            "--verbose",
+            "ApexThreeRR"
+          ],
+          "exit": 0,
+          "stdout": "replaying ApexThreeRR\n",
+          "stderr": "",
+          "seconds": 3.462
+        }
+      },
+      {
+        "module": "ApexThreeOrdered",
+        "source_sha256": "dafe851da048d85e5f0fbeed5fd60cea9d7624d0c7bbede3f401d2a66b2dc376",
+        "source_git_blob": "024ea38c5da887619d36735724c800f85ef4a4a0",
+        "source_bytes": 3846,
+        "independently_regenerated_byte_equal": true,
+        "source_matches_prior_strict_and_kernel_receipt": true,
+        "hosted_compiler_command": [
+          "/home/runner/work/_temp/w113-lean/bin/lean",
+          "-j1",
+          "-o",
+          "ApexThreeOrdered.olean",
+          "ApexThreeOrdered.lean"
+        ],
+        "hosted_object_sha256": "e008cd311e5dfcffecab8bcb9a0bc435daa9a95fc92a8a87e44a8c4d706a5436",
+        "prior_object_sha256": "d3d2b20894cb695d0b1492abe2485313cd102da8455b702399445ae0ec24eea0",
+        "objects_byte_identity_by_recorded_hash": false,
+        "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "prior_compiler_command": [
+          "./final-compile.sh",
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "ApexThreeOrdered.olean",
+          "ApexThreeOrdered.lean"
+        ],
+        "prior_compiler_exit": 0,
+        "prior_independent_kernel": {
+          "head": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+          "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "module": "ApexThreeOrdered",
+          "src": "dafe851da048d85e5f0fbeed5fd60cea9d7624d0c7bbede3f401d2a66b2dc376",
+          "object": "d3d2b20894cb695d0b1492abe2485313cd102da8455b702399445ae0ec24eea0",
+          "command": [
+            "./final-compile.sh",
+            "leanchecker",
+            "--verbose",
+            "ApexThreeOrdered"
+          ],
+          "exit": 0,
+          "stdout": "replaying ApexThreeOrdered\n",
+          "stderr": "",
+          "seconds": 2.047
+        }
+      },
+      {
+        "module": "ApexThree",
+        "source_sha256": "0fe2cd6808428d84c19a7dc8ece3bfb485831d985d1139fe4c31bb27f716224f",
+        "source_git_blob": "be14a01b214bc6dd12fad060340da33fb16c7879",
+        "source_bytes": 32330,
+        "independently_regenerated_byte_equal": true,
+        "source_matches_prior_strict_and_kernel_receipt": true,
+        "hosted_compiler_command": [
+          "/home/runner/work/_temp/w113-lean/bin/lean",
+          "-j1",
+          "-o",
+          "ApexThree.olean",
+          "ApexThree.lean"
+        ],
+        "hosted_object_sha256": "2dff3e6509219604c34fe214c5d57ee0fc727b0f6cfb7ee06e37be7cfc0a1f6c",
+        "prior_object_sha256": "515b5ba0c328f26f14ad563dadc5f8a74b4a140df105edb52c7d3d375f3f4868",
+        "objects_byte_identity_by_recorded_hash": false,
+        "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "prior_compiler_command": [
+          "./final-compile.sh",
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "ApexThree.olean",
+          "ApexThree.lean"
+        ],
+        "prior_compiler_exit": 0,
+        "prior_independent_kernel": {
+          "head": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+          "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "module": "ApexThree",
+          "src": "0fe2cd6808428d84c19a7dc8ece3bfb485831d985d1139fe4c31bb27f716224f",
+          "object": "515b5ba0c328f26f14ad563dadc5f8a74b4a140df105edb52c7d3d375f3f4868",
+          "command": [
+            "./final-compile.sh",
+            "leanchecker",
+            "--verbose",
+            "ApexThree"
+          ],
+          "exit": 0,
+          "stdout": "replaying ApexThree\n",
+          "stderr": "",
+          "seconds": 2.595
+        }
+      },
+      {
+        "module": "ApexChecked",
+        "source_sha256": "c513e6c23399d6ac5ba13c338e754a793ed785dd507f3d651435a3954e37d541",
+        "source_git_blob": "2cb192c75429e5bee0cca7aad021166247d223f6",
+        "source_bytes": 235,
+        "independently_regenerated_byte_equal": true,
+        "source_matches_prior_strict_and_kernel_receipt": true,
+        "hosted_compiler_command": [
+          "/home/runner/work/_temp/w113-lean/bin/lean",
+          "-j1",
+          "-o",
+          "ApexChecked.olean",
+          "ApexChecked.lean"
+        ],
+        "hosted_object_sha256": "eea43bc9d0f382cabd27c85959be390dc61118f697658f7c194e9aefb51c49a4",
+        "prior_object_sha256": "eea43bc9d0f382cabd27c85959be390dc61118f697658f7c194e9aefb51c49a4",
+        "objects_byte_identity_by_recorded_hash": true,
+        "compiler_log_sha256": "b5a3adf2cf8d72ea47d778d5ef3138ce728bacd8b257355a2c8eaa78399820c0",
+        "prior_compiler_command": [
+          "./final-compile.sh",
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "ApexChecked.olean",
+          "ApexChecked.lean"
+        ],
+        "prior_compiler_exit": 0,
+        "prior_independent_kernel": {
+          "head": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+          "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "module": "ApexChecked",
+          "src": "c513e6c23399d6ac5ba13c338e754a793ed785dd507f3d651435a3954e37d541",
+          "object": "eea43bc9d0f382cabd27c85959be390dc61118f697658f7c194e9aefb51c49a4",
+          "command": [
+            "./final-compile.sh",
+            "leanchecker",
+            "--verbose",
+            "ApexChecked"
+          ],
+          "exit": 0,
+          "stdout": "replaying ApexChecked\n",
+          "stderr": "",
+          "seconds": 6.242
+        }
+      }
+    ],
+    "compiler_mode": "lean -j1 -o <module>.olean <module>.lean",
+    "driver_rejects": [
+      "nonzero compiler exit",
+      "declaration uses sorry diagnostic",
+      "error diagnostic",
+      "sorryAx diagnostic",
+      "missing or empty object"
+    ],
+    "warnings_as_errors_flag": false,
+    "fresh_import_axiom_audit": {
+      "source": "artifact/apex-sources/Fresh.lean",
+      "output": "artifact/apex-logs/fresh-axioms.log",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "both_endpoints": true
+    },
+    "separate_leanchecker_replay": false,
+    "registered_tools_check_sh_invoked": false,
+    "hosted_olean_bytes_in_artifact": false
+  },
+  "earlier_strict_and_kernel_coverage": {
+    "source_receipt": {
+      "commit": "e0877254dbf738b1969ab35a693e7896aa6dbe1b",
+      "path": "receipts/sess-20261209-0503-6ed6/complete-compiler-and-kernel.json",
+      "blob": "c0c4405cd393e6c772f6a264882bfa498ddecf2f"
+    },
+    "session": "sess-20261209-0503-6ed6",
+    "source_head": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+    "strict_compiler_all_13": true,
+    "strict_options": [
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true"
+    ],
+    "independent_leanchecker_all_13": true,
+    "kernel_exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fresh_both_endpoint_axiom_audit": true,
+    "source_files_equal_to_hosted": 13,
+    "object_hashes_equal_to_hosted": 1,
+    "object_hashes_different_from_hosted": 12,
+    "interpretation": "The earlier committed receipt records strict compilation and separate leanchecker replay for its own thirteen objects from identical sources. Its object-specific kernel results are not attributed to the twelve different hosted objects. This reconciliation did not run a new Lean compiler or leanchecker."
+  },
+  "source_authentication": {
+    "generator_commit": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+    "generator_blob": "087b45b2f03ac58909b3e765858c5aa6c983920b",
+    "generator_sha256": "1cdb5247dec34c3d488459c89495f5a90700dfc9c4d537bfc5a7d713c9fe7c77",
+    "certificate_commit": "f6edfe5e423b6f486660a3428e1fdd5ad0c0771a",
+    "certificates": [
+      {
+        "file": "certificate-3-8.json",
+        "sha256": "54d30af4608a5ecf54bafb59b49d6437fe50923ae52e4da0229073f38615b845",
+        "git_blob": "7c824a89edbc52a8ca61194298871c1af7892ed3",
+        "bytes": 6958
+      },
+      {
+        "file": "certificate-9-25.json",
+        "sha256": "4a29acbce3c878b2639247d74f524a6678cf14c1810b1fa2f82fe6fded0ceea9",
+        "git_blob": "679d44d1853e2fb6f2a5925e185d0f80fb0927b5",
+        "bytes": 4564
+      }
+    ],
+    "module_count": 13,
+    "all_13_byte_equal_to_hosted_artifact": true,
+    "modules": [
+      {
+        "module": "ApexDefs",
+        "sha256": "cf3b7eacecc67d06d98016cfaeaf1a97bd8fa9ff15e039345e81cedebb88665c",
+        "bytes": 2505
+      },
+      {
+        "module": "ApexNineL",
+        "sha256": "ca4b9b5dbb3dc0e207e9ceeddef1e73f84eb8fc40cc38d5d54677c771b7f5831",
+        "bytes": 21363
+      },
+      {
+        "module": "ApexNineR",
+        "sha256": "83aa5e41d8241f62af70c64c111cea11f648ed331283b288d2bf5af71fe5b0c0",
+        "bytes": 57358
+      },
+      {
+        "module": "ApexNineOrdered",
+        "sha256": "0fdcb8b8f2be38ad600f0621c62900ee3a2c84be0ea4f28d82e30da706c2e0d6",
+        "bytes": 2495
+      },
+      {
+        "module": "ApexNine",
+        "sha256": "3e6d32b8d0c95a5d4996599a25eb5a47cfab6cba83556007332ec697431a03f3",
+        "bytes": 32398
+      },
+      {
+        "module": "ApexThreeLL",
+        "sha256": "28be48d0deca3f53efef366f2631865d495bc8bffdff2c8e72a5b5fca7fbcb2f",
+        "bytes": 51264
+      },
+      {
+        "module": "ApexThreeLRL",
+        "sha256": "178a8d63c051ace9a678b29ceba32aaf1afbbd0a16349440c7281c35cc04ef8d",
+        "bytes": 47895
+      },
+      {
+        "module": "ApexThreeLRR",
+        "sha256": "499065edec0b702ed0732331047503b617978472e6a196a057a996c1cc14f89a",
+        "bytes": 36309
+      },
+      {
+        "module": "ApexThreeRL",
+        "sha256": "c7b43e9e17090b825ea8fa4f8331762e47bbbd49990230b77297bc0bfe5cf43f",
+        "bytes": 30214
+      },
+      {
+        "module": "ApexThreeRR",
+        "sha256": "1269ae4552076cb44c833e7cba3b89de4c2349300d6a1961102c10d9c3d2b649",
+        "bytes": 28134
+      },
+      {
+        "module": "ApexThreeOrdered",
+        "sha256": "dafe851da048d85e5f0fbeed5fd60cea9d7624d0c7bbede3f401d2a66b2dc376",
+        "bytes": 3846
+      },
+      {
+        "module": "ApexThree",
+        "sha256": "0fe2cd6808428d84c19a7dc8ece3bfb485831d985d1139fe4c31bb27f716224f",
+        "bytes": 32330
+      },
+      {
+        "module": "ApexChecked",
+        "sha256": "c513e6c23399d6ac5ba13c338e754a793ed785dd507f3d651435a3954e37d541",
+        "bytes": 235
+      }
+    ],
+    "command": "python generate.py certificates regenerated"
+  },
+  "run": {
+    "id": 48237447287,
+    "url": "https://github.com/tharunekam/math-work/actions/runs/48237447287",
+    "head": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+    "branch": "proof/erdos128-apex-two-real-native",
+    "created_at": "2026-12-09T05:37:40Z",
+    "updated_at": "2026-12-09T13:33:10Z",
+    "attempt": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "job_id": 148075942263,
+    "job_url": "https://github.com/tharunekam/math-work/actions/runs/48237447287/job/148075942263",
+    "job_started_at": "2026-12-09T13:27:43Z",
+    "job_completed_at": "2026-12-09T13:33:06Z",
+    "runner_labels": [
+      "ubuntu-26.04"
+    ],
+    "workflow": {
+      "path": ".github/workflows/apex-two-real-native.yml",
+      "blob": "b3ee28a276e8100b4da23faa10e12ce701d49710"
+    },
+    "raw_job_log": "job.log",
+    "raw_job_log_sha256": "30da71963bd2b96e5dad9484f98e8ca792756f578ebbfbcc15d5b4c1f1b1cb2f"
+  },
+  "environment": {
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "runtime_action_commit": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+    "prepare_commit": "1fa9bc3cf8301c5f40433fea6adbbc3c6a24d5ff",
+    "actual_package_revisions": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    }
+  },
+  "artifact": {
+    "id": 16290756845,
+    "name": "apex-native-sources-and-audit",
+    "url": "https://github.com/tharunekam/math-work/actions/runs/48237447287/artifacts/16290756845",
+    "sha256": "be64e2634fb9ccf7ee48d3a341014bd29b6238a6f3e0c62e21d5908d5647e54e",
+    "bytes": 49640,
+    "downloaded_archive": "e128-native-transfer.zip",
+    "independently_downloaded_digest_matches_github": true
+  },
+  "ownership": {
+    "read_before_claim": {
+      "commit": "e0877254dbf738b1969ab35a693e7896aa6dbe1b",
+      "blob": "814d07af104b8a13c3d8768d3ab5b81f60a40735"
+    },
+    "previous_repair_and_integration_explicitly_released": true,
+    "current_reconciliation_claim": {
+      "commit": "3ef7e0e9f41117858c32f8c4c455e489adf87cfa",
+      "ledger_blob": "cc98fdc2ed3f016bccb2556c02993bc46bb555c7",
+      "session": "sess-20261209-2331-b239"
+    },
+    "operations_snapshot": "ownership-ops-snapshot.json",
+    "no_mathematical_or_delivery_ownership_transfer": true
+  },
+  "publication_boundary": {
+    "registered_stock_acceptance": false,
+    "new_publication_eligibility_established": false,
+    "current_scope": "Exact two finite-graph research transfers only; not the full Erdős 128 problem.",
+    "previous_mapping_observation": "The prior 6ed6 ledger records that its 75 hypotheses in 34 then-current upstream reductions did not reference the offered finite-graph definitions. This is retained as a historical mapping observation, not a newly repeated canonical catalog scan.",
+    "consequence": "The successful hosted run supplies a durable research verification receipt. A registered target bridge and registered stock acceptance are not supplied by this job."
+  },
+  "older_run_reconciled": {
+    "run": 47995959225,
+    "job": 147239241451,
+    "status": "completed",
+    "conclusion": "failure",
+    "diagnostic": "ApexDefs.lean:11:83 failed to synthesize Decidable for the 34-edge Independent predicate; this historical source failure is superseded by the corrected generator's successful run.",
+    "source_log": "older-job.log"
+  },
+  "credits": {
+    "original_mathematical_work": "Original worker w9061605 and certificate authors at f6edfe5e423b6f486660a3428e1fdd5ad0c0771a; original generator head bd274327de363f00fbc7232d912bb2ed4b8fbe63.",
+    "prior_repair_and_full_local_verification": "sess-20261209-0503-6ed6",
+    "runtime_sources": "Existing w113 modular Lean action and w160 native preparation, at their pinned commits.",
+    "current_session": "sess-20261209-2331-b239 only authenticates, archives, and reconciles metadata."
+  },
+  "source_pins": {
+    "research_repository": "tharunekam/math-work",
+    "research_pr": 588,
+    "head": "8887557d2ee28b2b24ed5ce4369a05d2398e5a24",
+    "generator": {
+      "path": "research/math-fleet/workers/w9061605/verification/apex-two-real-native/generate.py",
+      "blob": "087b45b2f03ac58909b3e765858c5aa6c983920b"
+    },
+    "native_driver": {
+      "path": "research/math-fleet/workers/w9061605/verification/apex-two-real-native/native.py",
+      "blob": "9e630095c73336f380542912b823faf8d4906b8a"
+    },
+    "workflow": {
+      "path": ".github/workflows/apex-two-real-native.yml",
+      "blob": "b3ee28a276e8100b4da23faa10e12ce701d49710"
+    },
+    "prior_native_receipt": {
+      "commit": "e0877254dbf738b1969ab35a693e7896aa6dbe1b",
+      "path": "receipts/sess-20261209-0503-6ed6/complete-native-receipt.json",
+      "blob": "83324901fa588b4cbf64f9596298bc1afd350947"
+    },
+    "prior_kernel_receipt": {
+      "commit": "e0877254dbf738b1969ab35a693e7896aa6dbe1b",
+      "path": "receipts/sess-20261209-0503-6ed6/complete-compiler-and-kernel.json",
+      "blob": "c0c4405cd393e6c772f6a264882bfa498ddecf2f"
+    },
+    "certificate_commit": "f6edfe5e423b6f486660a3428e1fdd5ad0c0771a",
+    "certificate_blobs": {
+      "certificate-3-8.json": "7c824a89edbc52a8ca61194298871c1af7892ed3",
+      "certificate-9-25.json": "679d44d1853e2fb6f2a5925e185d0f80fb0927b5"
+    },
+    "ledger_before": {
+      "commit": "e0877254dbf738b1969ab35a693e7896aa6dbe1b",
+      "blob": "814d07af104b8a13c3d8768d3ab5b81f60a40735"
+    },
+    "current_receipt_claim": {
+      "commit": "3ef7e0e9f41117858c32f8c4c455e489adf87cfa",
+      "ledger_blob": "cc98fdc2ed3f016bccb2556c02993bc46bb555c7",
+      "session": "sess-20261209-2331-b239"
+    },
+    "prior_job": {
+      "run": 47995959225,
+      "job": 147239241451,
+      "status": "completed",
+      "conclusion": "failure",
+      "diagnostic": "ApexDefs.lean:11:83 failed to synthesize Decidable for the 34-edge Independent predicate; this historical source failure is superseded by the corrected generator's successful run.",
+      "source_log": "older-job.log"
+    }
+  }
+}
