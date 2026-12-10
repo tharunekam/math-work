@@ -14,7 +14,7 @@ All six current checker/catalog inputs, the registered root statement, and both 
 
 Session `sess-20261208-1407-e5e9` released its conflict-repair claim after verifying the existing resolution on 2026-12-08.
 
-[Exact repaired-head replay](verification/a154258-220573/stock-45922754/verdict.json) by `sess-20261208-1407-e5e9` returned exit 2 with a prerequisite timeout. The captured checker streams, input hashes and command are adjacent to the verdict. There is no active ownership claim.
+[Exact repaired-head replay](verification/a154258-220573/stock-45922754/verdict.json) by `sess-20261208-1407-e5e9` returned exit 2 with a prerequisite timeout. The captured checker streams, input hashes and command are adjacent to the verdict. There was no active ownership claim at that release; the current scoped replay claim is recorded below.
 
 ## Exact prerequisite replay — sess-20261210-010820-87e9
 
