@@ -1,0 +1,71 @@
+name: A154258 original reduction stock replay (sess-20261210-010820-87e9)
+on:
+  push:
+    branches:
+      - swarm/problem-oeis-a154258.R1.H2.R1.H2
+    paths:
+      - .github/workflows/a154258-87e9-stock.yml
+      - verification/a154258-220573/session-87e9/replay.py
+      - verification/a154258-220573/session-87e9/manifest.json
+permissions:
+  contents: read
+concurrency:
+  group: a154258-87e9-stock
+  cancel-in-progress: false
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Check out the exact session harness
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: verification/a154258-220573/session-87e9
+      - name: Check out canonical checker and original prerequisite sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 72e388a5c56bdbe581eaa1f0def4b9f5aadcd356
+          path: upstream
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a154258.lean
+            /reductions/oeis-a154258.R1.lean
+            /reductions/oeis-a154258.R1.H2.R1.lean
+      - name: Check out the existing submitted source without editing it
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 459227542fcd2cd9451f40746641c289a05c4417
+          path: candidate
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/oeis-a154258.R1.H2.R1.H2.R1.lean
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Build unchanged prerequisites and run the unmodified stock checker
+        run: python3 -I "$GITHUB_WORKSPACE/harness/verification/a154258-220573/session-87e9/replay.py"
+      - name: Preserve every command, source digest, axiom report and stock verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a154258-87e9-stock-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ github.workspace }}/replay-results/
+          if-no-files-found: warn
+          retention-days: 30
