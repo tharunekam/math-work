@@ -40,3 +40,7 @@ lean -DwarningAsError=true -R <math-work-root> \
 ```
 
 Order: `EndpointGapInvolution3727`, `WeightedFiberCauchyC022`, `WeightedMixedDegreeC022`, `WeightedSumsetLowerC022`, `WeightedSidonBridgeC022`, `WeightedSidonCollisionC022`. Under the same environment run `leanchecker --verbose lemmas.WeightedSidonCollisionC022`. The receipts preserve the exact local commands and compiler pins. Compiled objects are not committed; their hashes identify the objects actually checked.
+
+## Recovered original receipts
+
+After the execution host reconnected, the original bridge compilation receipt, final source-review JSON and final kernel-replay JSON were recovered unchanged. They are archived as `bridge-compile.original.json`, `collision-independent-review.original.json`, and `collision-kernel.original.json`, with byte hashes in `milestone.json`. The original kernel command, timing, exit, complete streams, source hash and object hash match the previously archived observed result exactly; the original review binds the same six source hashes. This is receipt recovery, not an additional verifier execution. The transcript-reconstructed records remain preserved for provenance.
