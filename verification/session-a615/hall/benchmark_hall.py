@@ -4,12 +4,13 @@ from pathlib import Path
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument("--capsule", type=Path, required=True)
+p.add_argument("--search", type=Path, required=True)
 args = p.parse_args()
 raw = args.capsule.read_bytes()
 assert hashlib.sha256(raw).hexdigest() == "841c82930c10503ba1382dc451166365e4c3ea46f23e045b257bec6902ea9136"
 cap = json.loads(raw)["files"]
-src = gzip.decompress(base64.b64decode(cap["sym_search.cpp"]["gzip_base64"], validate=True))
-assert hashlib.sha256(src).hexdigest() == cap["sym_search.cpp"]["sha256"]
+src = args.search.read_bytes()
+assert hashlib.sha1(b"blob " + str(len(src)).encode() + b"\0" + src).hexdigest() == "4e530b65bfdc4de5aced0f8caf78fe4ca8c9e857"
 text = src.decode()
 for old, new in [
     ("if(pop(layer)==6)", "if(0 < pop(layer) && pop(layer) <= 6)"),
@@ -31,7 +32,8 @@ report = {
     "status": "NUMERICAL_DIAGNOSTIC",
     "scope": "The search is not trusted. Hall and radius pruning require independent Lean replay.",
     "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
-    "original_source_sha256": cap["sym_search.cpp"]["sha256"],
+    "original_source_sha256": hashlib.sha256(src).hexdigest(),
+    "original_git_blob": "4e530b65bfdc4de5aced0f8caf78fe4ca8c9e857",
     "compile_command": command,
     "cases": [],
 }

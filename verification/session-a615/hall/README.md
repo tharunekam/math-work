@@ -1,6 +1,6 @@
 # E64 Hall checker extension — session sess-20261210-0059-a615
 
-Status: implementation checkpoint; Lean compilation pending. No classification completion is claimed.
+Status: the original partial-Hall and radius-four geometry passed pinned Lean 4.33.1 in run48449371804 at commitdbb0e0327623358ce09bf0d4888ab45311927326. The optimized bitwise geometry/checker and strict example below are pending pinned recheck. No classification completion is claimed.
 
 The existing partial-Hall argument is copied from W878's
 research/math-fleet/workers/w878/search/partial-hall/PartialHall.lean.
@@ -34,3 +34,23 @@ The C++ diagnostic patch uses token
 for Hall failures; subsets index the known layer in ascending label order.
 Radius tokens remain 28500 + 35 * side + center. Do not treat these tokens
 as proved facts until the independent Lean checker accepts them.
+
+## Pinned diagnostics and optimization
+
+Run48447681817 found the obsolete Finset insertion-lemma spelling; this was
+corrected to card_insert_of_notMem. Run48449371804 then accepted both generic
+geometric bounds. Its separate checker-module compile exposed private structure
+projection access and a let-expression preventing split_ifs; the next revision
+opens each required projection explicitly and zeta-reduces the upper-row body.
+
+The next checker materializes all35 upper rows in a Vector. A nonzero bitwise
+intersection overestimates common-line adjacency, even if the row has extra
+high bits. The old bounds imply partial_hall_rows and rowFourBall_card by
+inclusion. This removes the innermost common-line quantifier from every
+executable front/ball test. ClassifierHallExample reconstructs the independently
+replayed strict partial-Hall state for mask4397 and kernel-checks its rejection.
+
+The diagnostic benchmark reads the experimental W878 C++ source at git blob
+4e530b65bfdc4de5aced0f8caf78fe4ca8c9e857. This differs from the older C++
+inside the checked-program capsule, which predates Hall pruning. The script
+checks the exact blob before applying its three literal edits.

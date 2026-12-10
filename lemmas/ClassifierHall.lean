@@ -15,7 +15,9 @@ open Finset Erdos64Cage35
 open private rowMask rowMask_lt popLe3 popLe3_eq_min buildCand buildCand_testBit
   actVert distForb distForb_sound setBit2 checkSym applyForbOrbit StateInv
   stateInv_addEdge stateInv_addForb orbit_forbidden checkDeadSide
-  checkDeadSide_sound addEdgeList treeEdgesList mkStateInv from ClassifierSym
+  checkDeadSide_sound addEdgeList treeEdgesList mkStateInv
+  StateInv.adj_sub StateInv.adj_sym StateInv.tree_sub
+  StateInv.forb_disj StateInv.forb_sym from ClassifierSym
 
 private theorem marked_degree_lt {n : ℕ} {R : Fin n → Fin n → Bool}
     (rows : ∀ x, (univ.filter (fun z => R x z = true)).card = 3)
@@ -66,7 +68,7 @@ theorem upperRelation_contains {R : Lab → Lab → Bool} (h : ValidInc 35 R)
     (p l : Lab) (edge : R p l = true) : upperRelation ap al fp p l = true := by
   cases old : (rowMask 35 ap p.val).testBit l.val with
   | true =>
-    unfold upperRelation upperRow
+    dsimp only [upperRelation, upperRow]
     split_ifs <;> simp [Nat.testBit_or, old]
   | false =>
     have degreeP := marked_degree_lt h.rows ap sub p l edge old
@@ -108,7 +110,7 @@ theorem upperRelation_contains {R : Lab → Lab → Bool} (h : ValidInc 35 R)
           20 (l.val - 15) (by have := l.isLt; omega)
           (by simpa only [a] using bad) (by simpa only [a] using degreeL)
         simpa only [a] using hc
-    unfold upperRelation upperRow
+    dsimp only [upperRelation, upperRow]
     rw [if_pos degreeP, Nat.testBit_or, old, Bool.false_or]
     exact candidate
 
@@ -120,11 +122,22 @@ def hallSelection (ap : ℕ) (x : Lab) (choice : ℕ) : Finset Lab :=
   ((((hallLayer ap x).sort (· ≤ ·)).zipIdx.filter
     (fun yi => choice.testBit yi.2)).map Prod.fst).toFinset
 
+/-- Materialize candidate rows once before running the finite Hall test. -/
+def upperRowTable (ap al fp : ℕ) : Vector ℕ 35 :=
+  Vector.ofFn (fun p : Lab => upperRow ap al fp p.val)
+
+def upperRowAt (rows : Vector ℕ 35) (p : Lab) : ℕ := rows[p.val]'p.isLt
+
+private theorem upperRowAt_table (ap al fp : ℕ) (p : Lab) :
+    upperRowAt (upperRowTable ap al fp) p = upperRow ap al fp p.val := by
+  simp only [upperRowAt, upperRowTable, Vector.getElem_ofFn]
+
 def checkHallSide (ap al fp : ℕ) (x : Lab) (choice : ℕ) : Bool :=
+  let rows := upperRowTable ap al fp
   let K := hallLayer ap x
   let T := hallSelection ap x choice
   decide (T ⊆ K ∧
-    (T.biUnion (PartialHall.upperFront (upperRelation ap al fp) x K)).card < 4 * T.card)
+    (T.biUnion (PartialHall.rowFront (upperRowAt rows) x K)).card < 4 * T.card)
 
 theorem checkHallSide_sound {R : Lab → Lab → Bool} (h : ValidInc 35 R)
     {ap al fp : ℕ}
@@ -141,13 +154,19 @@ theorem checkHallSide_sound {R : Lab → Lab → Bool} (h : ValidInc 35 R)
     intro y hy
     obtain ⟨hne, l, hx, hy⟩ := (mem_filter.mp hy).2
     exact ⟨hne, l, sub x l hx, sub y l hy⟩
-  have bound := PartialHall.partial_hall h
-    (upperRelation_contains h full sub sym forbidden) x
+  have contains : ∀ p l, R p l = true →
+      (upperRowAt (upperRowTable ap al fp) p).testBit l.val = true := by
+    intro p l he
+    rw [upperRowAt_table]
+    exact upperRelation_contains h full sub sym forbidden p l he
+  have bound := PartialHall.partial_hall_rows h
+    (upperRowAt (upperRowTable ap al fp)) contains x
     (hallLayer ap x) (hallSelection ap x choice) tested.1 knownLayer
   exact Nat.not_lt_of_ge bound tested.2
 
 def checkRadiusSide (ap al fp : ℕ) (x : Lab) : Bool :=
-  decide ((PartialHall.fourBall (upperRelation ap al fp) x).card < 31)
+  let rows := upperRowTable ap al fp
+  decide ((PartialHall.rowFourBall (upperRowAt rows) x).card < 31)
 
 theorem checkRadiusSide_sound {R : Lab → Lab → Bool} (h : ValidInc 35 R)
     {ap al fp : ℕ}
@@ -159,8 +178,13 @@ theorem checkRadiusSide_sound {R : Lab → Lab → Bool} (h : ValidInc 35 R)
     (forbidden : ∀ x z : Lab,
       (rowMask 35 fp x.val).testBit z.val = true → R x z = false)
     (x : Lab) (bad : checkRadiusSide ap al fp x = true) : False := by
-  have bound := PartialHall.fourBall_card h
-    (upperRelation_contains h full sub sym forbidden) x
+  have contains : ∀ p l, R p l = true →
+      (upperRowAt (upperRowTable ap al fp) p).testBit l.val = true := by
+    intro p l he
+    rw [upperRowAt_table]
+    exact upperRelation_contains h full sub sym forbidden p l he
+  have bound := PartialHall.rowFourBall_card h
+    (upperRowAt (upperRowTable ap al fp)) contains x
   exact Nat.not_lt_of_ge bound (of_decide_eq_true bad)
 
 inductive HallCert where
@@ -203,50 +227,50 @@ private theorem checkHall_sound {b c : Models} (cert : HallCert) :
   | hallPoint x choice =>
     intro ap al fp fl R hv ht inv ok
     exact (checkHallSide_sound hv
-      (fun p l hl1 hl2 hinc => inv.tree_sub p l (internal_line_full (by decide) hv ht hl1 hl2 hinc))
-      inv.adj_sub inv.adj_sym inv.forb_disj x choice ok).elim
+      (fun p l hl1 hl2 hinc => (StateInv.tree_sub inv) p l (internal_line_full (by decide) hv ht hl1 hl2 hinc))
+      (StateInv.adj_sub inv) (StateInv.adj_sym inv) (StateInv.forb_disj inv) x choice ok).elim
   | hallLine x choice =>
     intro ap al fp fl R hv ht inv ok
     exact (checkHallSide_sound hv.transpose
-      (fun l p hp1 hp2 he => (inv.adj_sym p l).symm.trans
-        (inv.tree_sub p l (internal_point_full (by decide) hv ht hp1 hp2 he)))
-      (fun z x he => inv.adj_sub x z ((inv.adj_sym x z).trans he))
-      (fun z x => (inv.adj_sym x z).symm)
-      (fun z x he => inv.forb_disj x z ((inv.forb_sym x z).trans he)) x choice ok).elim
+      (fun l p hp1 hp2 he => ((StateInv.adj_sym inv) p l).symm.trans
+        ((StateInv.tree_sub inv) p l (internal_point_full (by decide) hv ht hp1 hp2 he)))
+      (fun z x he => (StateInv.adj_sub inv) x z (((StateInv.adj_sym inv) x z).trans he))
+      (fun z x => ((StateInv.adj_sym inv) x z).symm)
+      (fun z x he => (StateInv.forb_disj inv) x z (((StateInv.forb_sym inv) x z).trans he)) x choice ok).elim
   | radiusPoint x =>
     intro ap al fp fl R hv ht inv ok
     exact (checkRadiusSide_sound hv
-      (fun p l hl1 hl2 hinc => inv.tree_sub p l (internal_line_full (by decide) hv ht hl1 hl2 hinc))
-      inv.adj_sub inv.adj_sym inv.forb_disj x ok).elim
+      (fun p l hl1 hl2 hinc => (StateInv.tree_sub inv) p l (internal_line_full (by decide) hv ht hl1 hl2 hinc))
+      (StateInv.adj_sub inv) (StateInv.adj_sym inv) (StateInv.forb_disj inv) x ok).elim
   | radiusLine x =>
     intro ap al fp fl R hv ht inv ok
     exact (checkRadiusSide_sound hv.transpose
-      (fun l p hp1 hp2 he => (inv.adj_sym p l).symm.trans
-        (inv.tree_sub p l (internal_point_full (by decide) hv ht hp1 hp2 he)))
-      (fun z x he => inv.adj_sub x z ((inv.adj_sym x z).trans he))
-      (fun z x => (inv.adj_sym x z).symm)
-      (fun z x he => inv.forb_disj x z ((inv.forb_sym x z).trans he)) x ok).elim
+      (fun l p hp1 hp2 he => ((StateInv.adj_sym inv) p l).symm.trans
+        ((StateInv.tree_sub inv) p l (internal_point_full (by decide) hv ht hp1 hp2 he)))
+      (fun z x he => (StateInv.adj_sub inv) x z (((StateInv.adj_sym inv) x z).trans he))
+      (fun z x => ((StateInv.adj_sym inv) x z).symm)
+      (fun z x he => (StateInv.forb_disj inv) x z (((StateInv.forb_sym inv) x z).trans he)) x ok).elim
   | deadPoint x =>
     intro ap al fp fl R hv ht inv ok
     exact (checkDeadSide_sound (by decide) (by decide) hv
-      (fun p l hl1 hl2 hinc => inv.tree_sub p l (internal_line_full (by decide) hv ht hl1 hl2 hinc))
+      (fun p l hl1 hl2 hinc => (StateInv.tree_sub inv) p l (internal_line_full (by decide) hv ht hl1 hl2 hinc))
       (fun p l1 l2 hp hl1 hl2 hs h1 h2 => half_bound_L (by decide) hv ht hp hl1 hl2 hs h1 h2)
-      inv.adj_sub inv.adj_sym inv.forb_disj ok).elim
+      (StateInv.adj_sub inv) (StateInv.adj_sym inv) (StateInv.forb_disj inv) ok).elim
   | deadLine x =>
     intro ap al fp fl R hv ht inv ok
     exact (checkDeadSide_sound (by decide) (by decide) hv.transpose
-      (fun l p hp1 hp2 he => (inv.adj_sym p l).symm.trans
-        (inv.tree_sub p l (internal_point_full (by decide) hv ht hp1 hp2 he)))
+      (fun l p hp1 hp2 he => ((StateInv.adj_sym inv) p l).symm.trans
+        ((StateInv.tree_sub inv) p l (internal_point_full (by decide) hv ht hp1 hp2 he)))
       (fun l p1 p2 hl hp1 hp2 hs h1 h2 => half_bound_P (by decide) hv ht hl hp1 hp2 hs h1 h2)
-      (fun z x he => inv.adj_sub x z ((inv.adj_sym x z).trans he))
-      (fun z x => (inv.adj_sym x z).symm)
-      (fun z x he => inv.forb_disj x z ((inv.forb_sym x z).trans he)) ok).elim
+      (fun z x he => (StateInv.adj_sub inv) x z (((StateInv.adj_sym inv) x z).trans he))
+      (fun z x => ((StateInv.adj_sym inv) x z).symm)
+      (fun z x he => (StateInv.forb_disj inv) x z (((StateInv.forb_sym inv) x z).trans he)) ok).elim
   | model w =>
     intro ap al fp fl R hv ht inv ok
     change decide (CageWitness.Checks b c (known ap) w.model w.flip w.p w.invP w.l w.invL) = true at ok
     have positive : CageWitness.Checks b c (known ap) w.model w.flip w.p w.invP w.l w.invL :=
       of_decide_eq_true ok
-    exact supports_mono (S := known ap) inv.adj_sub
+    exact supports_mono (S := known ap) (StateInv.adj_sub inv)
       (CageWitness.sound b c (known ap) w.model w.flip w.p w.invP w.l w.invL positive)
   | split p l yes no ihy ihn =>
     intro ap al fp fl R hv ht inv ok

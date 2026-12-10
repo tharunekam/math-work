@@ -40,9 +40,11 @@ parser = argparse.ArgumentParser(description="Compile the E64 Hall and radius-fo
 parser.add_argument("--capsule", required=True, type=Path)
 parser.add_argument("--geometry", required=True, type=Path)
 parser.add_argument("--helper", required=True, type=Path)
+parser.add_argument("--example", required=True, type=Path)
 args = parser.parse_args()
 args.geometry = args.geometry.resolve()
 args.helper = args.helper.resolve()
+args.example = args.example.resolve()
 assert digest(args.capsule) == CAPSULE_SHA256
 capsule = json.loads(args.capsule.read_text())
 sources = Path("hall-inputs").resolve()
@@ -69,6 +71,7 @@ for module in ["Normal35", "PositiveCases", "ClassifierSym"]:
 targets = [
     ("ClassifierHallGeometry", args.geometry),
     ("ClassifierHall", args.helper),
+    ("ClassifierHallExample", args.example),
 ]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
@@ -87,7 +90,13 @@ started = time.monotonic()
 try:
     for module, source in targets:
         shutil.copy2(source, results / source.name)
-        pinned_programs.compile_module(module, source, results, timeout=900)
+        try:
+            pinned_programs.compile_module(module, source, results, timeout=900)
+        finally:
+            for suffix in [".stdout", ".json"]:
+                path = results / (module + suffix)
+                if path.exists():
+                    print(json.dumps({"file": path.name, "content": path.read_text()}), flush=True)
     receipt["status"] = "KERNEL_VERIFIED_HELPERS"
 except Exception as exc:
     receipt["status"] = "FAILED"

@@ -186,6 +186,70 @@ theorem fourBall_card {n : ℕ} {R U : Fin n → Fin n → Bool}
   rw [card_union_of_disjoint disj, nc] at card
   omega
 
+/-- Two rows that share a marked bit can be linked in a completion. This is
+an overestimate if the rows contain bits outside the finite incidence type. -/
+abbrev rowNear {n : ℕ} (rows : Fin n → ℕ) (y z : Fin n) : Prop :=
+  rows y &&& rows z ≠ 0
+
+private lemma rowNear_of_linked {n : ℕ} {R : Fin n → Fin n → Bool}
+    {rows : Fin n → ℕ}
+    (contains : ∀ p l, R p l = true → (rows p).testBit l.val = true)
+    {y z : Fin n} (link : linked R y z) : rowNear rows y z := by
+  obtain ⟨_, l, hy, hz⟩ := link
+  have bits : (rows y &&& rows z).testBit l.val = true := by
+    rw [Nat.testBit_and, contains y l hy, contains z l hz]
+    rfl
+  intro zero
+  simp [zero] at bits
+
+def rowFront {n : ℕ} (rows : Fin n → ℕ) (x : Fin n)
+    (K : Finset (Fin n)) (y : Fin n) : Finset (Fin n) :=
+  univ.filter (fun z => (z = y ∨ rowNear rows y z) ∧ z ≠ x ∧ z ∉ K)
+
+/-- Bitwise intersections suffice; no search over possible common lines is
+performed by the executable Hall predicate. -/
+theorem partial_hall_rows {n : ℕ} {R : Fin n → Fin n → Bool}
+    (h : ValidInc n R) (rows : Fin n → ℕ)
+    (contains : ∀ p l, R p l = true → (rows p).testBit l.val = true)
+    (x : Fin n) (K T : Finset (Fin n)) (sub : T ⊆ K)
+    (known : ∀ y ∈ K, linked R x y) :
+    4 * T.card ≤ (T.biUnion (rowFront rows x K)).card := by
+  have lower := partial_hall (U := R) h (fun _ _ he => he) x K T sub known
+  apply le_trans lower
+  apply card_le_card
+  intro z hz
+  obtain ⟨y, hy, hzy⟩ := mem_biUnion.mp hz
+  have hz' := (mem_filter.mp hzy).2
+  apply mem_biUnion.mpr
+  refine ⟨y, hy, mem_filter.mpr ⟨mem_univ _, ?_, hz'.2⟩⟩
+  rcases hz'.1 with he | hl
+  · exact Or.inl he
+  · exact Or.inr (rowNear_of_linked contains hl)
+
+def rowFourBall {n : ℕ} (rows : Fin n → ℕ) (x : Fin n) : Finset (Fin n) :=
+  univ.filter (fun z => z = x ∨ rowNear rows x z ∨
+    ∃ y : Fin n, rowNear rows x y ∧ rowNear rows y z)
+
+/-- The bitwise four-ball overestimate also has at least 31 vertices. -/
+theorem rowFourBall_card {n : ℕ} {R : Fin n → Fin n → Bool}
+    (h : ValidInc n R) (rows : Fin n → ℕ)
+    (contains : ∀ p l, R p l = true → (rows p).testBit l.val = true)
+    (x : Fin n) : 31 ≤ (rowFourBall rows x).card := by
+  have lower := fourBall_card (U := R) h (fun _ _ he => he) x
+  apply le_trans lower
+  apply card_le_card
+  intro z hz
+  apply mem_filter.mpr
+  refine ⟨mem_univ _, ?_⟩
+  rcases (mem_filter.mp hz).2 with hx | hxz | ⟨y, hxy, hyz⟩
+  · exact Or.inl hx
+  · exact Or.inr (Or.inl (rowNear_of_linked contains hxz))
+  · exact Or.inr (Or.inr ⟨y, rowNear_of_linked contains hxy,
+      rowNear_of_linked contains hyz⟩)
+
 end Cage70.PartialHall
 #print axioms Cage70.PartialHall.partial_hall
 #print axioms Cage70.PartialHall.fourBall_card
+
+#print axioms Cage70.PartialHall.partial_hall_rows
+#print axioms Cage70.PartialHall.rowFourBall_card

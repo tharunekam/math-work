@@ -61,7 +61,8 @@ jobs:
           lake env python3 "$support/verify_hall.py" \
             --capsule ../evidence/research/math-fleet/workers/w878/search/pinned-programs-capsule.json \
             --geometry ../evidence/lemmas/ClassifierHallGeometry.lean \
-            --helper ../evidence/lemmas/ClassifierHall.lean 2>&1 | tee results/compiler.log
+            --helper ../evidence/lemmas/ClassifierHall.lean \
+            --example ../evidence/lemmas/ClassifierHallExample.lean 2>&1 | tee results/compiler.log
       - name: Measure the exact diagnostic partial-Hall search
         if: always()
         working-directory: formal
@@ -70,6 +71,7 @@ jobs:
           set -euo pipefail
           python3 ../evidence/verification/session-a615/hall/benchmark_hall.py \
             --capsule ../evidence/research/math-fleet/workers/w878/search/pinned-programs-capsule.json \
+            --search ../evidence/research/math-fleet/workers/w878/search/sym_search.cpp \
             2>&1 | tee results/hall-benchmark.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
