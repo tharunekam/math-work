@@ -126,6 +126,7 @@ v = json.loads(Path(path).read_bytes())
 assert v["ok"] is True and v["verdict"] == "accepted" and v["errors"] == [], v
 assert (v["file"], v["theorem"], v["imports"]) == (filename, theorem, imports), v
 assert v["target"] == target, v
+assert "OMA guard: ok" in v["log"].splitlines(), v
 if filename.startswith("reductions/"):
     assert v["type"] == "reduction" and len(v["hypotheses"]) == 2, v
 else:
