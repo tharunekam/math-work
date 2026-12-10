@@ -1,0 +1,7 @@
+# Combining the two cells with the earlier 65-cell interface
+
+[H3AfterTwo](H3AfterTwo.lean) removes 11621 from the 784-pair ordinary remainder and 14449 from the 73-pair six-hole table. The reductions are equivalences on exact (base, cell) pairs. Lean proves that the resulting lists have lengths **783 and 72** with no axioms. This is a cardinality proof, not an evaluation of the remaining 855 tests.
+
+This [receipt](receipt.json) covers 4 strict builds, 4 independent kernel replays and a 4-name audit against the [prior two-cell packet](../). The three support object hashes match the historical closure. The [archive](native.tar.gz) includes the five sources and four actual objects. To reproduce, unpack into a clean directory with the preceding PureNumericDefault, Packed11621 and Packed14449 inputs, set LEAN_PATH to that directory and run the recorded commands with Lean 4.33.1.
+
+The first argument of H3AfterTwo.finishWith65 is exactly [WitegClosedUnion65.ordinary_iff_784](https://github.com/tharunekam/math-work/blob/81a0dca47a6be941ae65ebf304b5ade24d9c2352/lemmas/stream-transport-324f/StreamClosedUnion65.lean#L7-L11). The proof is parameterized by that equivalence. The earlier archive contains 653 sources and recorded hashes but no compiled objects. This packet alone does not replay that closure or prove RowsClosed unconditionally. Preserve 324f, be24, 58f9, d425, 53e6 and witeg4 attribution.
