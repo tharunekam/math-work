@@ -1,3 +1,9 @@
+## 2026-12-10T00:49:25Z — many-prime summands arithmetic repair
+
+The prior native Windows run 48229690008 failed in the final `ManyPrimeSummands` module for two concrete elaboration reasons: `nlinarith` attempted to evaluate an exponent of 16040 beyond Lean's default exponentiation threshold at line 34, and the generic fiber proof then hit the default 200000-heartbeat limit at line 49. The repaired source is committed at df721db4c9f72e467c789710d64c9b316f4503a1; Git blob `243ba6b1185f093f92756d6239f1405cb6ff4ba7`. It replaces the nonlinear exponential step with a direct `calc` chain: multiply the dyadic prime-supply inequality by four, add `1 ≤ primes.card`, and normalize the final coefficient. It also sets `maxHeartbeats 0` for the module.
+
+The unchanged native Windows workflow now pins that exact source commit and blob. Run [48443115510](https://github.com/tharunekam/math-work/actions/runs/48443115510) was queued at 2026-12-10 00:49:25 UTC. The previous failure artifact is preserved as artifact 16292230214 (SHA-256 `4f902e85e9f77e5db298936e1de3d5a47ee4dc467b03a5a0de7bcf3779c924e`). Do not report acceptance until all three modules, including `many_distinct_prime_summands`, pass the unchanged native checker with the approved axioms.
+
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
 ## Native mask memory recovery and complete ten-factor replay
