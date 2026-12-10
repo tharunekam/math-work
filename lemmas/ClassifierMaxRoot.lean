@@ -22,8 +22,20 @@ def IsMaximal (score : Rel → ℕ) (R : Rel) : Prop :=
   ∀ p l : Equiv.Perm Label, HasTree 35 (relabel R p l) →
     score (relabel R p l) ≤ score R
 
+/-- Keep finite enumeration abstract so elaboration never unfolds a
+concrete universe of pairs of permutations of 35 coordinates. -/
+private theorem finite_max {α : Type} [Finite α] (P : α → Prop)
+    (f : α → ℕ) (ne : ∃ a, P a) : ∃ a, P a ∧ ∀ t, P t → f t ≤ f a := by
+  classical
+  letI := Fintype.ofFinite α
+  let S : Finset α := univ.filter P
+  have hn : S.Nonempty := by
+    obtain ⟨a, ha⟩ := ne
+    exact ⟨a, mem_filter.mpr ⟨mem_univ _, ha⟩⟩
+  obtain ⟨a, ha, hmax⟩ := S.exists_max_image f hn
+  exact ⟨a, (mem_filter.mp ha).2, fun t ht => hmax t (mem_filter.mpr ⟨mem_univ _, ht⟩)⟩
+
 /-- Any score has a maximum on the nonempty finite set of normalized roots. -/
-set_option maxRecDepth 10000 in
 theorem exists_maximal_relabel (score : Rel → ℕ) {R : Rel}
     (h : ValidInc 35 R) :
     ∃ p l : Equiv.Perm Label,
@@ -31,18 +43,16 @@ theorem exists_maximal_relabel (score : Rel → ℕ) {R : Rel}
       HasTree 35 (relabel R p l) ∧
       IsMaximal score (relabel R p l) := by
   classical
-  letI : Fintype (Equiv.Perm Label × Equiv.Perm Label) := Fintype.ofFinite _
-  let eligible : Finset (Equiv.Perm Label × Equiv.Perm Label) :=
-    univ.filter (fun q => HasTree 35 (relabel R q.1 q.2))
-  have nonempty : eligible.Nonempty := by
+  let eligible : Equiv.Perm Label × Equiv.Perm Label → Prop :=
+    fun q => HasTree 35 (relabel R q.1 q.2)
+  have ne : ∃ q, eligible q := by
     obtain ⟨p, l, _, ht, _, _⟩ := normalize35 h
-    exact ⟨(p, l), mem_filter.mpr ⟨mem_univ _, ht⟩⟩
-  obtain ⟨q, hq, greatest⟩ := eligible.exists_max_image
-    (fun q => score (relabel R q.1 q.2)) nonempty
-  refine ⟨q.1, q.2, h.perm q.1 q.2, (mem_filter.mp hq).2, ?_⟩
+    exact ⟨(p, l), ht⟩
+  obtain ⟨q, hq, greatest⟩ := finite_max eligible
+    (fun q => score (relabel R q.1 q.2)) ne
+  refine ⟨q.1, q.2, h.perm q.1 q.2, hq, ?_⟩
   intro p l ht
-  exact greatest (p.trans q.1, l.trans q.2)
-    (mem_filter.mpr ⟨mem_univ _, ht⟩)
+  exact greatest (p.trans q.1, l.trans q.2) ht
 
 /-- It suffices to classify the normalized roots maximizing any fixed score. -/
 theorem supports_of_maximal {b c : Fin 3 → Vector Label 35}
