@@ -84,12 +84,18 @@ Thus neither active line through x_i is distant from t_{i+1}. But E[x_i,
 t_{i+1}] is positive because x_{i+1} is distant from x_i. Using E=B D'
 forces t_i to be distant from t_{i+1}.
 
-Also x_i and l_i have distance exactly five. A path of length one or
-three would place a neighbor of x_i within four of both lines through
-x_i that are distant from l_i, which is impossible: for a length-three
-path from x_i to l_i each other line through x_i has a length-four
-path to l_i. The remaining line t_i is not distant from l_i, and
+Also x_i and l_i have distance exactly five. If there were a path
+of length one or three, every line through x_i would be within four
+of l_i. This contradicts the two distant lines through x_i. The remaining line t_i is not distant from l_i, and
 therefore supplies a length-five path. Every such path begins with t_i
 and ends via s_i because the other neighbors are distant. Its middle
 length-three segment is unique by girth. These constraints require no
 assumption about whether the vertices t_i or s_i are active elsewhere.
+
+In fact t_{i-1} and t_{i+1} are distinct, since otherwise x_{i-1}
+and x_{i+1} would share both l_i and a second line. They also have no
+common point, since such a point would close a cycle of length at most
+six through x_{i-1}, l_i, x_{i+1}. Dually s_{i-1}, s_{i+1} have
+no common line. Thus if three consecutive third lines are active, they
+cannot trace two consecutive edges of the transported Y relation: the
+outer labels of such a triple would necessarily have a common point.
