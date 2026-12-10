@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "session": "sess-20261210-0111-c022",
+  "reviewer": "/root/swarm_audit",
+  "observed_at_utc": "2026-12-10 02:06:02 UTC",
+  "claim_commit": "3f263aac85ab7b878e535820a9b316de8efcd3d3",
+  "verdict": "PASS",
+  "review_kind": "Independent exact-source and mathematical interface review",
+  "scope": "Exact finite transport of actual tagged mixed edges and their natural endpoint-product weights. No registered H2, normalized output-horizon mass, asymptotic isolation, or root closure is asserted.",
+  "sources": [
+    {
+      "path": "lemmas/LongMixedTransportC022.lean",
+      "sha256": "b240aa3e6cb3116a3f99ca5a1ad09eedacbcb6895535a6ef361b9180c13e01a2"
+    },
+    {
+      "path": "lemmas/LongMixedWeightC022.lean",
+      "sha256": "9be0917949570e8793932d57590594832a33452ae20db332bb5d0b6c6b915af6"
+    },
+    {
+      "path": "lemmas/WeightedSidonCollisionC022.lean",
+      "sha256": "8c4428b280c5d9dadd0c4fe86e6e4b768329f4df1dd0d693eaab31f650848c46"
+    },
+    {
+      "path": "lemmas/WeightedSidonBridgeC022.lean",
+      "sha256": "da879e5b18b1da3e2a54878c164897e1dbcb7244b2de03cd25c0cb1f98c204a3"
+    },
+    {
+      "path": "lemmas/WeightedMixedDegreeC022.lean",
+      "sha256": "caa7a8ee562192562066586fad61f4ba142fd3e10814fd9ea7973da9f3916d04"
+    },
+    {
+      "path": "lemmas/WeightedSumsetLowerC022.lean",
+      "sha256": "7427b6510e5a466353d737055d40284886439b7ecd5e16d030b02329e1cd8c40"
+    },
+    {
+      "path": "lemmas/WeightedFiberCauchyC022.lean",
+      "sha256": "c0b06193834ad8b8cab9f548ed1ad3ff723e3952065bada87ea2c70009e90653"
+    },
+    {
+      "path": "lemmas/EndpointGapInvolution3727.lean",
+      "sha256": "0f48e553e4c1a00df87992baa2d13d3cf232cd2769f83ab2105f0e2429e87c7c"
+    }
+  ],
+  "provenance": {
+    "source_reads": "Both final new files read directly from the shared workspace; SHA256 of both and all six prior dependencies independently read in the same review.",
+    "source_edits_by_reviewer": false,
+    "extra_compiler_runs_by_reviewer": false,
+    "exact_weight_source_stability": "Root confirmed no source changes after this review read.",
+    "source_attribution": [
+      "W96",
+      "EndpointGapInvolution session3727",
+      "sess-20261209-1316-sumset-e7c4 section3",
+      "sess-20261209-1418-polarized-9c42 section4"
+    ]
+  },
+  "definitions": {
+    "weight_domain": "Nat -> Nat",
+    "original_mixed_weight": "WeightedSidonCollisionC022.mixedWeight, unchanged from the proved equations (38)-(39).",
+    "edge": "Pair × RemotePair, retaining low endpoints a<c, remote tag j, and remote endpoints z<t.",
+    "mixed_edges": "Filter incPairs(P) × remotePairs(J,R) by 0 < Nat.dist(c-a,t-z) <= K.",
+    "transport": "(min(z-a,t-c), max(z-a,t-c))",
+    "output_family": "The Finset image of all actual mixed edges under edgeTransport.",
+    "output_weight": "pairWeight (fun d => w (b d)) q = w(b(q.1))*w(b(q.2))."
+  },
+  "actual_hypotheses": {
+    "geometry": "Consistent b, four actual Mark b endpoints and a<c<z<t.",
+    "weighted_identity": "Consistent b, actual marks for all finite low/remote members, every low mark below every relevant remote mark, and disjoint remote blocks.",
+    "generic_interface": "The internal generic identity assumes Set.InjOn gap on tagged remote pairs. marked_mixedWeight_eq_longPairs derives that premise using the existing Sidon bridge.",
+    "physical_bounds": "Low marks <=H, both remote endpoints in (B,C], and H<=B.",
+    "offset": "K is any natural number; K=0 gives no mixed edges.",
+    "absent_hypotheses": "No Remote predicate, global cutoff, asymptotic distribution, target degree bound, or assumed transport injectivity."
+  },
+  "checks": [
+    {
+      "name": "Exact distance and positive outputs",
+      "status": "PASS",
+      "detail": "Separated increasing endpoints make both natural cross-differences positive. Sorting preserves their Nat.dist, which equals the distance of the two original positive gaps."
+    },
+    {
+      "name": "Original endpoint recovery",
+      "status": "PASS",
+      "detail": "Consistent.difference supplies b(z-a)=a and b(t-c)=c. The two possible sorted orientations retain exact lower and upper endpoint pairs. Equality of long labels would force a=c and is excluded."
+    },
+    {
+      "name": "Explicit inverse and geometry injectivity",
+      "status": "PASS",
+      "detail": "transport_recover recovers a,c as min/max of b(output labels), and z,t as min/max of their upper endpoints. transport_injective compares those four recovered values; it does not assume a multiplicity bound."
+    },
+    {
+      "name": "Pointwise weight",
+      "status": "PASS",
+      "detail": "transport_weight preserves w(a)*w(c) exactly in either sorted orientation; the reversed orientation uses multiplication commutativity. It adds no factors or diagonals."
+    },
+    {
+      "name": "Actual mixed-edge domain",
+      "status": "PASS",
+      "detail": "mem_mixedEdges includes every low/remote endpoint, strict pair order, remote tag membership, and the exact strictly positive distance filter. There is one low orientation and one remote orientation per tagged pair."
+    },
+    {
+      "name": "Original M to edge sum",
+      "status": "PASS",
+      "detail": "mixedWeight_eq_edges invokes the previously proved mixedWeight_eq_tagged_pairs under the same tagged-gap injectivity. Finset.sum_filter and sum_product merely reindex the nested sum into the explicit product/filter edge domain."
+    },
+    {
+      "name": "Tag recovery",
+      "status": "PASS",
+      "detail": "edgeTransport_injOn first recovers all four endpoints using geometry, then applies tagged remote-gap injectivity to recover the complete Sigma remote object, including j. No block tag is discarded silently."
+    },
+    {
+      "name": "Exact image sum",
+      "status": "PASS",
+      "detail": "mixedWeight_eq_longPairs uses genuine Set.InjOn edgeTransport with Finset.sum_image and pointwise endpoint-weight equality. Although longPairs is a Finset image, there is no hidden loss from deduplication."
+    },
+    {
+      "name": "Actual Sidon wrapper",
+      "status": "PASS",
+      "detail": "marked_mixedWeight_eq_longPairs derives tagged gap uniqueness from Consistent b, actual remote marks and explicit block disjointness using WeightedSidonBridgeC022.tagged_remote_gap_injOn. The final identity does not assume the desired injectivity."
+    },
+    {
+      "name": "Output specification",
+      "status": "PASS",
+      "detail": "mem_longPairs_spec gives 0<q.1<q.2, both b(q.i)>0, and 0<Nat.dist(q.1,q.2)<=K. It does not incorrectly order the lower endpoint codes by numerical label order."
+    },
+    {
+      "name": "Physical and lower-mark bounds",
+      "status": "PASS",
+      "detail": "Both output labels lie in (B-H,C] under the explicit natural-number hypotheses. Both represented lower marks retain the original <=H bound. No conclusion q.i>H is drawn merely from H<=B."
+    },
+    {
+      "name": "No added global cutoff",
+      "status": "PASS",
+      "detail": "The proof uses actual separated endpoint differences directly. It never invokes or claims the registered Remote condition."
+    },
+    {
+      "name": "Dependency identities",
+      "status": "PASS",
+      "detail": "All six earlier source SHA256 hashes match the final finite weighted-collision packet reviewed previously."
+    },
+    {
+      "name": "Finite scope and remaining obstruction",
+      "status": "PASS",
+      "detail": "The theorem preserves pair-product weight for a fixed w. It does not inject edges into individual vertices, transfer S(N)/N to a larger output horizon, remove the offset threshold gap, or establish H2."
+    }
+  ],
+  "public_theorem_counts": {
+    "LongMixedTransportC022": 11,
+    "LongMixedWeightC022": 8,
+    "total": 19
+  },
+  "assumption_checks": [
+    {
+      "name": "Separation cannot be dropped",
+      "sidon_marks": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "low_pair": [
+        4,
+        8
+      ],
+      "remote_pair": [
+        1,
+        2
+      ],
+      "K": 3,
+      "result": "The original gaps differ by3 but both natural transported differences are0. With b(0)=0 and w(n)=n, low product weight32 is not preserved."
+    },
+    {
+      "name": "Repeated remote tags carry real multiplicity",
+      "sidon_marks": [
+        5,
+        6,
+        9,
+        11
+      ],
+      "low_pair": [
+        5,
+        6
+      ],
+      "H": 6,
+      "B": 7,
+      "remote_blocks": {
+        "0": [
+          9,
+          11
+        ],
+        "1": [
+          9,
+          11
+        ]
+      },
+      "K": 1,
+      "weights": "unit",
+      "result": "All geometric and interval conditions hold, but overlapping tags give two actual edges, one distinct remote gap and one image pair(4,5). mixedWeight=1 while the actual edge sum=2; block disjointness/derived tagged-gap injectivity prevents this."
+    },
+    {
+      "name": "H<=B does not mean output labels exceed H",
+      "sidon_marks": [
+        5,
+        6,
+        9,
+        11
+      ],
+      "low_pair": [
+        5,
+        6
+      ],
+      "remote_pair": [
+        9,
+        11
+      ],
+      "H": 6,
+      "B": 7,
+      "C": 13,
+      "K": 1,
+      "result": "The valid outputs are4 and5, below H=6. The proved bound B-H<outputs<=C is correct; a stronger >H conclusion would need an extra assumption such as2H<=B."
+    }
+  ],
+  "execution_evidence": {
+    "review_only": "No new Lean execution was performed by this reviewer.",
+    "geometry": "Author reported exact strict compile exit0 and11 standard-only named axiom reports; retain the separate original receipt.",
+    "weight": "Root reported exact final strict compile exit0 in3.392seconds and standalone leanchecker exit0 in5.472seconds, with8 standard-only named reports and empty stderr; retain the separate raw receipts.",
+    "approved_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "registered_acceptance_claimed": false
+  }
+}
