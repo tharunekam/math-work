@@ -1,0 +1,192 @@
+{
+  "schema": "independent-lean-source-review-v1",
+  "session": "sess-20261210-0111-c022",
+  "reviewer": "/root/swarm_audit",
+  "reviewed_at_utc": "2026-12-10 01:42:28 UTC",
+  "scope": "Finite natural-weight collision equations (38)-(39), their Sidon interface, and exact tagged-pair multiplicity. No registered H2 or root theorem closure.",
+  "verdict": "PASS: independent source and mathematical review",
+  "provenance": {
+    "document_status": "Reconstructed archive after the local workspace became unavailable; this is not claimed to be byte-identical to the original local review JSON.",
+    "original_local_path": "/workspace/scratch/be1be249ffd4/collision-review-c022.json",
+    "original_recorded_sha256": "82b3874914480522d5d115e31eb58ba5f8825eddc665c3b84a1d6404b110b4c1",
+    "original_hash_status": "Historical value retained from the prior observed local review; not a hash of this reconstructed document.",
+    "reconstruction_inputs": [
+      "Exact final WeightedSidonCollisionC022.lean source retained in functions tool storage final-0",
+      "Exact final WeightedSidonBridgeC022.lean source retained in functions tool storage final-1",
+      "Exact six-file source SHA-256 and UTF-8 byte manifest retained in functions tool storage final-2",
+      "Prior completed independent mathematical review and review conclusions preserved in this agent's conversation"
+    ],
+    "source_edits_during_reconstruction": false,
+    "remote_refs_modified": false
+  },
+  "source_files": [
+    {
+      "path": "lemmas/EndpointGapInvolution3727.lean",
+      "sha256": "0f48e553e4c1a00df87992baa2d13d3cf232cd2769f83ab2105f0e2429e87c7c",
+      "bytes": 10869
+    },
+    {
+      "path": "lemmas/WeightedFiberCauchyC022.lean",
+      "sha256": "c0b06193834ad8b8cab9f548ed1ad3ff723e3952065bada87ea2c70009e90653",
+      "bytes": 4369
+    },
+    {
+      "path": "lemmas/WeightedMixedDegreeC022.lean",
+      "sha256": "caa7a8ee562192562066586fad61f4ba142fd3e10814fd9ea7973da9f3916d04",
+      "bytes": 6259
+    },
+    {
+      "path": "lemmas/WeightedSumsetLowerC022.lean",
+      "sha256": "7427b6510e5a466353d737055d40284886439b7ecd5e16d030b02329e1cd8c40",
+      "bytes": 6600
+    },
+    {
+      "path": "lemmas/WeightedSidonBridgeC022.lean",
+      "sha256": "da879e5b18b1da3e2a54878c164897e1dbcb7244b2de03cd25c0cb1f98c204a3",
+      "bytes": 4589
+    },
+    {
+      "path": "lemmas/WeightedSidonCollisionC022.lean",
+      "sha256": "8c4428b280c5d9dadd0c4fe86e6e4b768329f4df1dd0d693eaab31f650848c46",
+      "bytes": 18102
+    }
+  ],
+  "attribution": [
+    "Original W96 endpoint criterion",
+    "Session 3727 consistent endpoint-code and marked-pair interfaces",
+    "Released sess-20261209-1316-sumset-e7c4 mixed sumset derivation",
+    "Released sess-20261209-1418-polarized-9c42 weighted equations (38)-(39)",
+    "Formalization sess-20261210-0111-c022"
+  ],
+  "mathematical_reference": {
+    "path": "verification/erdos1191/endpoint-gap-involution/sess-20261209-1418-polarized-9c42/polarized.md",
+    "git_blob": "8b01385612a3b2f2c7fe9aa51c23486c80192356",
+    "sections": [
+      "1. Exact finite weighted collision inequality",
+      "4. Exact long transport and why H2 is still open"
+    ]
+  },
+  "actual_hypotheses": {
+    "weight_domain": "w : Nat -> Nat",
+    "consistency": "EndpointGapInvolution.Consistent b",
+    "low_marks": "Every a in P is an actual Mark b a and 1 <= a <= H.",
+    "remote_marks": "Every r in R j for j in J is an actual Mark b r and B j < r <= B j + H.",
+    "separation": "H <= B j for every j in J.",
+    "disjointness": "If an element occurs in R j and R k for j,k in J, then j=k.",
+    "horizon": "0 < H",
+    "offset": "K : Nat; K=0 is allowed by the formal result.",
+    "remote_injectivity": "Derived from consistency, actual marks and block disjointness; not assumed in the final Sidon theorem."
+  },
+  "formulas": {
+    "q": "WeightedSumsetLowerC022.binCount (2*H-1) K = ((2*H-1)+K)/(K+1)",
+    "W": "sum a in P, w a",
+    "V": "sum a in P, (w a)^2",
+    "n": "sum j in J, card (R j)",
+    "L": "sum (a,c) in incPairs P with c-a <= K, w a * w c",
+    "M": "sum (a,c) in incPairs P, (w a*w c) * card {e in remoteGaps J R | 0 < Nat.dist (c-a) e and Nat.dist (c-a) e <= K}",
+    "equation_38_add": "W^2 * sum_j n_j^2 <= 2*q*(M + K*V + (n+K)*L) + q*V*n",
+    "equation_38_sub": "W^2 * sum_j n_j^2 - q*V*n <= 2*q*(M + K*V + (n+K)*L), with Nat subtraction",
+    "equation_39": "M <= 2*K * sum over participating increasing low pairs (a,c) of w a*w c"
+  },
+  "checks": [
+    {
+      "name": "Actual Sidon bridge",
+      "result": "PASS",
+      "detail": "marked_gap_endpoints uses Consistent.difference to recover both endpoints from each positive gap. product_sum_injective uses marked_outer_pair_eq_of_sum_eq with low < remote; no desired sum-injectivity conclusion is taken as a final hypothesis."
+    },
+    {
+      "name": "Tagged remote uniqueness",
+      "result": "PASS",
+      "detail": "tagged_remote_gap_injOn first recovers both actual endpoints from the gap, then uses block disjointness to recover the tag. Tags introduce no multiplicity."
+    },
+    {
+      "name": "Collision orientation and diagonal",
+      "result": "PASS",
+      "detail": "closeEvents selects exactly one lexicographic orientation for distinct coordinate pairs and requires strictly positive sum distance at most K. Sum injectivity for each block excludes a hidden equal-sum case."
+    },
+    {
+      "name": "Same-low-coordinate category",
+      "result": "PASS",
+      "detail": "Encoding records the low mark and positive remote gap. Remote gap injectivity recovers the remote pair and tag. Target weight is w(a)^2, giving at most K*V."
+    },
+    {
+      "name": "Same-remote-coordinate category",
+      "result": "PASS",
+      "detail": "Encoding retains the increasing low pair and the tagged remote mark, yielding n*L without dropping block or remote-mark multiplicity."
+    },
+    {
+      "name": "Parallel category",
+      "result": "PASS",
+      "detail": "Positive low and remote gaps sum to at most K. Encoding retains the increasing low pair and positive remote gap at most K; remote injectivity recovers the event. The target budget is K*L."
+    },
+    {
+      "name": "Opposite-direction category",
+      "result": "PASS",
+      "detail": "Encoding retains the increasing low pair and remote positive gap. Nat.dist of the two gaps equals the positive sum distance. The target family is exactly the mixed-neighbor key set. Cross-category keys are disjoint."
+    },
+    {
+      "name": "Weight preservation",
+      "result": "PASS",
+      "detail": "encode_weight preserves w(a)*w(c) in every category, including the square when a=c. encode_injective plus nonnegative natural weights bounds the event sum by the four target families."
+    },
+    {
+      "name": "Budget and Cauchy factors",
+      "result": "PASS",
+      "detail": "budgetKeys_weight sums K*V + (n+K)*L + M. The lower bound has W^2*sum_j n_j^2 and diagonal q*V*n, with unordered-pair factor 2. No factor or diagonal term is lost when combining the lower and upper inequalities."
+    },
+    {
+      "name": "Window width",
+      "result": "PASS",
+      "detail": "For a in [1,H] and r in (B j,B j+H], the integer sum a+r lies in [B j+2,B j+2+(2H-1)); this has 2H-1 positions. The resulting q matches the reference."
+    },
+    {
+      "name": "Natural subtraction",
+      "result": "PASS",
+      "detail": "The addition form is proved first; weighted_collision_38 follows by Nat.sub_le_iff_le_add. The more informative addition form is retained publicly."
+    },
+    {
+      "name": "Degree bound",
+      "result": "PASS",
+      "detail": "The neighbor labels lie in Ico(d-K,d) union Ioc(d,d+K), giving card <= 2*K directly. Truncation at zero only shortens the lower interval. K=0 produces no positive-distance neighbors."
+    },
+    {
+      "name": "Active restriction",
+      "result": "PASS",
+      "detail": "Equation (39) removes exactly low pairs with empty neighbor sets; weights of all remaining low pairs are retained. No degree bound is assumed."
+    },
+    {
+      "name": "Exact original tagged-pair mixed sum",
+      "result": "PASS",
+      "detail": "mixedWeight_eq_tagged_pairs uses exact image cardinality under remote gap injectivity and rewrites M as a nested sum over tagged increasing remote pairs. The same M occurs in both equations (38) and (39). No multiplicity is discarded."
+    },
+    {
+      "name": "Scope",
+      "result": "PASS",
+      "detail": "The formal statements are finite natural-weight support results. They do not prove the reciprocal-square-root analytic specialization, asymptotic critical-profile estimates, multiscale amplification, or the bounded-positive-means H2."
+    }
+  ],
+  "main_public_theorems": [
+    "WeightedSidonCollisionC022.encode_mem",
+    "WeightedSidonCollisionC022.encode_weight",
+    "WeightedSidonCollisionC022.encode_injective",
+    "WeightedSidonCollisionC022.budgetKeys_weight",
+    "WeightedSidonCollisionC022.weighted_collision_upper",
+    "WeightedSidonCollisionC022.weighted_collision_lower",
+    "WeightedSidonCollisionC022.weighted_collision_38_add",
+    "WeightedSidonCollisionC022.weighted_collision_38",
+    "WeightedSidonCollisionC022.weighted_collision_39",
+    "WeightedSidonCollisionC022.mixedWeight_eq_tagged_pairs"
+  ],
+  "execution_evidence_policy": {
+    "this_document_is": "Independent exact-source and mathematical review, not a replacement compiler or kernel receipt.",
+    "final_main_strict_compile": "Reported by /root/audit_prs for the exact SHA-256 manifest main; keep the separate raw receipt.",
+    "final_main_kernel_check": "Root reported observed standalone checker exit 0 in 6.564939915 seconds; preserve the root's exact command/stdout/source receipt separately.",
+    "no_new_execution_during_archive_reconstruction": true,
+    "root_theorem_acceptance_claimed": false
+  },
+  "limitations": [
+    "Weights are natural numbers. Rational weights require denominator scaling; real reciprocal-root weights require a separate extension or comparable rational weights.",
+    "No conclusion is drawn from weighted incidence about a contradiction: polarized section 4 states that guaranteed offsets exceed the existing polynomial-isolation range.",
+    "Existing authorship, registered signatures, publication claims and other sessions' ownership are unchanged."
+  ]
+}
