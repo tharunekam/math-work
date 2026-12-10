@@ -79,9 +79,9 @@ theorem catalogue_of_sixteen {b c : Models}
   · exact h4699
   · exact h4700
   · exact h4702
-  · exact classifiesMask_of_dual (m := 4732) (n := 4970) (by decide) h4732
-  · exact classifiesMask_of_dual (m := 4702) (n := 4954) (by decide) h4702
   · exact h4732
+  · exact classifiesMask_of_dual (m := 4702) (n := 4954) (by decide) h4702
+  · exact classifiesMask_of_dual (m := 4732) (n := 4970) (by decide) h4732
   · exact h4972
 
 end Cage70.Checker
