@@ -8,6 +8,9 @@ on:
       - lemmas/ClassifierDistantDomains.lean
       - lemmas/ClassifierPetersen.lean
       - lemmas/ClassifierLift.lean
+      - lemmas/ClassifierPetersenParity.lean
+      - lemmas/ClassifierPetersenMates.lean
+      - lemmas/ClassifierPetersenSheets.lean
       - verification/session-a615/maxroot/**
       - .github/workflows/swarm-e64-a615-maxroot.yml
 permissions:
@@ -67,6 +70,9 @@ jobs:
             --domains ../evidence/lemmas/ClassifierDistantDomains.lean \
             --petersen ../evidence/lemmas/ClassifierPetersen.lean \
             --lift ../evidence/lemmas/ClassifierLift.lean \
+            --parity ../evidence/lemmas/ClassifierPetersenParity.lean \
+            --mates ../evidence/lemmas/ClassifierPetersenMates.lean \
+            --sheets ../evidence/lemmas/ClassifierPetersenSheets.lean \
             --helper ../evidence/lemmas/ClassifierMaxRoot.lean 2>&1 | tee results/compiler.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
