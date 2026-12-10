@@ -1,0 +1,109 @@
+{
+  "session_id": "sess-20261210-0027-b95b",
+  "status": "RECOVERED_UNTRUSTED_TABLE_GENERATOR_PYTHON_VALIDATED",
+  "generator": {
+    "path": "verification/e107-reduced-9538/session-b95b/optimizer/pack_choice_tables.py",
+    "bytes": 6316,
+    "sha256": "f7c6e8f914d08687bc5bba27ba36e845da5769d897553e8c3044e7011ce34da8",
+    "usage": "python3 pack_choice_tables.py INPUT.lean OUTPUT.lean [--manifest OUTPUT.choices.json]"
+  },
+  "validation_input": {
+    "kind": "GitHub line excerpt containing the entire original choices namespace",
+    "repository": "tharunekam/math-work",
+    "ref": "97ab9cb1578a82ab0987f82b2eae372d1b473fc3",
+    "path": "verification/e107-reduced-9538/one-split/sess-20261209-0333-bdd2/registered/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.lean",
+    "start_line": 1710,
+    "end_line": 2740,
+    "git_blob_sha": "e846137a754b69cb4dfec5e82ffae9845a6d5c78",
+    "note": "The validation source/rendered hashes below describe this exact line excerpt, not a full candidate. Namespace hashes separately bind all transformed data and decoder code."
+  },
+  "validation": {
+    "decoded_cases": 990,
+    "decoded_choices": 71287,
+    "decoded_lists_sha256": "19fcc5a97c6150e5c4db6c8e70b3386117a8377ce233742309c2fbf5ab7dacf1",
+    "generator_bytes": 6316,
+    "generator_sha256": "f7c6e8f914d08687bc5bba27ba36e845da5769d897553e8c3044e7011ce34da8",
+    "hard_case": 373,
+    "hard_case_length": 1694,
+    "lean_kernel_status": "NOT_RUN_BY_THIS_GENERATOR",
+    "original_namespace_bytes": 177553,
+    "original_namespace_sha256": "252a0515f43364e78c706259c88744fff32cdfad158013837f18061b5ffefcf3",
+    "packed_namespace_bytes": 174726,
+    "packed_namespace_sha256": "ae2ad2b1ebafbc8bb4ce01452640e839f060602aa344db629da926069fc47106",
+    "rendered_bytes": 174995,
+    "rendered_sha256": "6d48660243cd14960201a8a47c652f1f63873b962ed488553a5d8e614cd6b07a",
+    "saved_source_bytes": 2827,
+    "source_bytes": 177822,
+    "source_sha256": "29014d3e8721a5a231dcdfbc6b2db09af90516df2007b2008b1607dcd6966237",
+    "status": "UNTRUSTED_CHOICES_TABLE_PYTHON_ROUNDTRIP_ACCEPTED",
+    "tables": [
+      {
+        "count": 18,
+        "name": "first",
+        "original_bytes": 102,
+        "packed_bytes": 148,
+        "width": 18
+      },
+      {
+        "count": 18,
+        "name": "after",
+        "original_bytes": 104,
+        "packed_bytes": 148,
+        "width": 18
+      },
+      {
+        "count": 18,
+        "name": "offset",
+        "original_bytes": 94,
+        "packed_bytes": 116,
+        "width": 11
+      },
+      {
+        "count": 1708,
+        "name": "symbols",
+        "original_bytes": 7946,
+        "packed_bytes": 5191,
+        "width": 12
+      },
+      {
+        "count": 990,
+        "name": "lengths",
+        "original_bytes": 2930,
+        "packed_bytes": 2789,
+        "width": 11
+      }
+    ],
+    "word_definition_sha256": "07180fdaff2701116835147c76f181f8464f986cb1ba199d9340d0c5ef3b0cc3",
+    "word_definition_unchanged": true
+  },
+  "transformation": {
+    "tables": [
+      "first",
+      "after",
+      "offset",
+      "symbols",
+      "lengths"
+    ],
+    "encoding": "Little-endian fixed-width Nat fields read by shift and mask; original table sizes and all entries validated.",
+    "preserved": "The entire 990-entry compressed words declaration and its lookup expression remain unchanged.",
+    "lookahead": false,
+    "trust_boundary": "Only untrusted choice decoding changes. This generator does not introduce a theorem or assumption. The downstream sound trace checker and full target gates remain required."
+  },
+  "expected_full_candidate_size": {
+    "parent_reported_input_bytes": 520019,
+    "calculated_output_bytes": 517192,
+    "source_limit_bytes": 524288,
+    "calculated_headroom_bytes": 7096,
+    "status": "ARITHMETIC_PROJECTION_ONLY; parent will render and hash its exact full candidate"
+  },
+  "checks": {
+    "fresh_python_module_execution": "PASS",
+    "table_roundtrip": "PASS including four out-of-bounds zero reads per packed table",
+    "all_990_decoded_lists": "EXACT_MATCH",
+    "total_choices": 71287,
+    "lean_compilation": "NOT_RUN",
+    "independent_lean_kernel": "NOT_RUN",
+    "full_target": "UNVERIFIED"
+  },
+  "publication_scope": "Generator and data validation manifest only."
+}
