@@ -1,0 +1,29 @@
+prelude
+import SunDigitArithmeticGuardsA62e
+
+#check @_root_.SunDigitArithmeticDataA62e.stepGuard_sound
+#print axioms _root_.SunDigitArithmeticDataA62e.stepGuard_sound
+#check @_root_.SunDigitArithmeticDataA62e.charged_row_guards
+#print axioms _root_.SunDigitArithmeticDataA62e.charged_row_guards
+#check @_root_.SunDigitArithmeticDataA62e.uncharged_row_divides
+#print axioms _root_.SunDigitArithmeticDataA62e.uncharged_row_divides
+#check @_root_.SunDigitArithmeticDataA62e.checkArithmetic_sound
+#print axioms _root_.SunDigitArithmeticDataA62e.checkArithmetic_sound
+#check @_root_.SunDigitArithmeticDataA62e.checkArithmeticSegment_then
+#print axioms _root_.SunDigitArithmeticDataA62e.checkArithmeticSegment_then
+#check @_root_.SunDigitArithmeticDataA62e.StepArithmetic
+#print axioms _root_.SunDigitArithmeticDataA62e.StepArithmetic
+#check @_root_.SunDigitArithmeticDataA62e.RowArithmetic
+#print axioms _root_.SunDigitArithmeticDataA62e.RowArithmetic
+#check @_root_.SunDigitArithmeticDataA62e.stepGuard
+#print axioms _root_.SunDigitArithmeticDataA62e.stepGuard
+#check @_root_.SunDigitArithmeticDataA62e.checkArithmetic
+#print axioms _root_.SunDigitArithmeticDataA62e.checkArithmetic
+#check @_root_.SunDigitArithmeticDataA62e.Eligible
+#print axioms _root_.SunDigitArithmeticDataA62e.Eligible
+#check @_root_.SunDigitArithmeticDataA62e.checkArithmeticSegment
+#print axioms _root_.SunDigitArithmeticDataA62e.checkArithmeticSegment
+#check @_root_.SunDigitArithmeticDataA62e.instDecidableStepArithmetic
+#print axioms _root_.SunDigitArithmeticDataA62e.instDecidableStepArithmetic
+#check @_root_.SunDigitArithmeticDataA62e.instDecidableRowArithmetic
+#print axioms _root_.SunDigitArithmeticDataA62e.instDecidableRowArithmetic

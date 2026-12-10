@@ -1,0 +1,7 @@
+prelude
+import SunDigitArithmeticDataA62e
+
+#check @_root_.SunDigitArithmeticDataA62e.arithmetic_verified
+#print axioms _root_.SunDigitArithmeticDataA62e.arithmetic_verified
+#check @_root_.SunDigitArithmeticDataA62e.original_schedule_eligible
+#print axioms _root_.SunDigitArithmeticDataA62e.original_schedule_eligible

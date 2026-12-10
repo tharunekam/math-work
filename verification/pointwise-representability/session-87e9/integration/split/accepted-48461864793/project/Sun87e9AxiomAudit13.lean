@@ -1,0 +1,13 @@
+prelude
+import SunDigitArithmeticBlock10A62e
+
+#check @_root_.SunDigitArithmeticDataA62e.arithmetic_chunk10_verified
+#print axioms _root_.SunDigitArithmeticDataA62e.arithmetic_chunk10_verified
+#check @_root_.SunDigitArithmeticDataA62e.arithmetic_chunk11_verified
+#print axioms _root_.SunDigitArithmeticDataA62e.arithmetic_chunk11_verified
+#check @_root_.SunDigitArithmeticDataA62e.arithmetic_chunk12_verified
+#print axioms _root_.SunDigitArithmeticDataA62e.arithmetic_chunk12_verified
+#check @_root_.SunDigitArithmeticDataA62e.arithmetic_chunk13_verified
+#print axioms _root_.SunDigitArithmeticDataA62e.arithmetic_chunk13_verified
+#check @_root_.SunDigitArithmeticDataA62e.arithmetic_chunk14_verified
+#print axioms _root_.SunDigitArithmeticDataA62e.arithmetic_chunk14_verified

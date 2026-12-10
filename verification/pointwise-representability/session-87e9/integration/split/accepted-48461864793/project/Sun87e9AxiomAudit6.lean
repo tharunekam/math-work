@@ -1,0 +1,5 @@
+prelude
+import SunPeelingCertificateA639
+
+#check @_root_.SunPeelingCertificateA639.peeling_verified
+#print axioms _root_.SunPeelingCertificateA639.peeling_verified

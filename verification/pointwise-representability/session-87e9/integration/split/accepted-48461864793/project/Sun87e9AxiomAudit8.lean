@@ -1,0 +1,19 @@
+prelude
+import SunDigitDecoderConcreteA62e
+
+#check @_root_.SunDigitDecoderConcreteA62e.lift_remainder
+#print axioms _root_.SunDigitDecoderConcreteA62e.lift_remainder
+#check @_root_.SunDigitDecoderConcreteA62e.lift_quotient
+#print axioms _root_.SunDigitDecoderConcreteA62e.lift_quotient
+#check @_root_.SunDigitDecoderConcreteA62e.lift_bound
+#print axioms _root_.SunDigitDecoderConcreteA62e.lift_bound
+#check @_root_.SunDigitDecoderConcreteA62e.lift_eq
+#print axioms _root_.SunDigitDecoderConcreteA62e.lift_eq
+#check @_root_.SunDigitDecoderConcreteA62e.valid_decode_lt
+#print axioms _root_.SunDigitDecoderConcreteA62e.valid_decode_lt
+#check @_root_.SunDigitDecoderConcreteA62e.valid_decode_injective
+#print axioms _root_.SunDigitDecoderConcreteA62e.valid_decode_injective
+#check @_root_.SunDigitDecoderConcreteA62e.recover_digit_and_tail
+#print axioms _root_.SunDigitDecoderConcreteA62e.recover_digit_and_tail
+#check @_root_.SunDigitDecoderConcreteA62e.numeric_list_spec
+#print axioms _root_.SunDigitDecoderConcreteA62e.numeric_list_spec

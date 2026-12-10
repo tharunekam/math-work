@@ -1,0 +1,51 @@
+prelude
+import lemmas.SunPeelingSchedule87e9
+
+#check @_root_.SunPeelingSchedule87e9.charged_remaining_count
+#print axioms _root_.SunPeelingSchedule87e9.charged_remaining_count
+#check @_root_.SunPeelingSchedule87e9.mem_charged_or_remaining
+#print axioms _root_.SunPeelingSchedule87e9.mem_charged_or_remaining
+#check @_root_.SunPeelingSchedule87e9.chargedSchedule_steps
+#print axioms _root_.SunPeelingSchedule87e9.chargedSchedule_steps
+#check @_root_.SunPeelingSchedule87e9.schedule_countP
+#print axioms _root_.SunPeelingSchedule87e9.schedule_countP
+#check @_root_.SunPeelingSchedule87e9.schedule_mem
+#print axioms _root_.SunPeelingSchedule87e9.schedule_mem
+#check @_root_.SunPeelingSchedule87e9.checkPeeling_head
+#print axioms _root_.SunPeelingSchedule87e9.checkPeeling_head
+#check @_root_.SunPeelingSchedule87e9.checkPeeling_finalRows
+#print axioms _root_.SunPeelingSchedule87e9.checkPeeling_finalRows
+#check @_root_.SunPeelingSchedule87e9.checkPeeling_entry
+#print axioms _root_.SunPeelingSchedule87e9.checkPeeling_entry
+#check @_root_.SunPeelingSchedule87e9.restorationStages_length
+#print axioms _root_.SunPeelingSchedule87e9.restorationStages_length
+#check @_root_.SunPeelingSchedule87e9.restoration_charges_countP
+#print axioms _root_.SunPeelingSchedule87e9.restoration_charges_countP
+#check @_root_.SunPeelingSchedule87e9.restoration_charges_mem
+#print axioms _root_.SunPeelingSchedule87e9.restoration_charges_mem
+#check @_root_.SunPeelingSchedule87e9.accepted_countP
+#print axioms _root_.SunPeelingSchedule87e9.accepted_countP
+#check @_root_.SunPeelingSchedule87e9.accepted_coverage
+#print axioms _root_.SunPeelingSchedule87e9.accepted_coverage
+#check @_root_.SunPeelingSchedule87e9.accepted_stage_budgets
+#print axioms _root_.SunPeelingSchedule87e9.accepted_stage_budgets
+#check @_root_.SunPeelingSchedule87e9.accepted_factor
+#print axioms _root_.SunPeelingSchedule87e9.accepted_factor
+#check @_root_.SunPeelingSchedule87e9.concrete_stage_count
+#print axioms _root_.SunPeelingSchedule87e9.concrete_stage_count
+#check @_root_.SunPeelingSchedule87e9.concrete_factor
+#print axioms _root_.SunPeelingSchedule87e9.concrete_factor
+#check @_root_.SunPeelingSchedule87e9.concrete_count_bound_of_uniqueAlong
+#print axioms _root_.SunPeelingSchedule87e9.concrete_count_bound_of_uniqueAlong
+#check @_root_.SunPeelingSchedule87e9.concrete_count_bound
+#print axioms _root_.SunPeelingSchedule87e9.concrete_count_bound
+#check @_root_.SunPeelingSchedule87e9.concrete_constraints
+#print axioms _root_.SunPeelingSchedule87e9.concrete_constraints
+#check @_root_.SunPeelingSchedule87e9.certified_restoration
+#print axioms _root_.SunPeelingSchedule87e9.certified_restoration
+#check @_root_.SunPeelingSchedule87e9.certified_restoration_of_uniqueAlong
+#print axioms _root_.SunPeelingSchedule87e9.certified_restoration_of_uniqueAlong
+#check @_root_.SunPeelingSchedule87e9.concrete_constraints_of_compatibleAlong
+#print axioms _root_.SunPeelingSchedule87e9.concrete_constraints_of_compatibleAlong
+#check @_root_.SunPeelingSchedule87e9.certified_restoration_of_reached
+#print axioms _root_.SunPeelingSchedule87e9.certified_restoration_of_reached
