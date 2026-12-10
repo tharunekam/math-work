@@ -1,0 +1,71 @@
+{
+  "source_commit": "536994b74b97e81db8b102fe9384bad99d4284c3",
+  "source_tree": "dab91acef8273d5871f07737da5b414745388d78",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "contract": {
+    "module": "E107MaskSampleA639Contract",
+    "source_sha256": "c9454109ce57357cb2e7eecb03fc9fbb11545fb4dc2fe8b8e7712e8df41b9c16",
+    "olean_sha256": "09a1d0a601c1aae1eb01cf08945e99e1a86caf31b4fca13a6f4533d42ab3c69b",
+    "statement": "\u2200 i \u2208 ([13, 21, 22, 25, 26] : List Nat), E107Copy91.Refuted i",
+    "state": "accepted"
+  },
+  "archive_sha256": "be47c47d7e76db6a077e9c23e9f27abe894eef0e18ae52c5128a8ff781bdcc9f",
+  "archive_bytes": 1731086,
+  "archive_git_blob": "08ba029a2448ce0c92fd9171aab2300b9982e62e",
+  "members_checked": 361,
+  "source_modules": 56,
+  "compiled_objects": 58,
+  "command_count": 119,
+  "all_exit_zero": true,
+  "raw_stream_digests_checked": 238,
+  "ordinary_replays": 54,
+  "inline_reports": 52,
+  "named_audits": {
+    "E107MaskCutA639.finalize": {
+      "type": "@E107MaskCutA639.finalize : \u2200 {i k : Nat} {chunks : E107MaskCutA639.Chunks},\n  E107MaskCutA639.Certified i chunks (k + 1) \u2192 E107MaskCutA639.atId i chunks k = Fleet107.empty \u2192 E107Copy91.Refuted i",
+      "report": "'E107MaskCutA639.finalize' depends on axioms: [propext, Quot.sound]",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "E107MaskSampleA639.refuted": {
+      "type": "E107MaskSampleA639.refuted : \u2200 (i : Nat), i \u2208 [13, 21, 22, 25, 26] \u2192 E107Copy91.Refuted i",
+      "report": "'E107MaskSampleA639.refuted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "E107MaskSampleA639Contract.refuted": {
+      "type": "E107MaskSampleA639Contract.refuted : \u2200 (i : Nat), i \u2208 [13, 21, 22, 25, 26] \u2192 E107Copy91.Refuted i",
+      "report": "'E107MaskSampleA639Contract.refuted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "fresh": {
+    "label": "complete-fresh-kernel",
+    "command": [
+      "/home/runner/work/_temp/lean-4.33.1-linux/bin/leanchecker",
+      "--fresh",
+      "--verbose",
+      "E107MaskSampleA639Contract"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/results/project",
+    "exit_code": 0,
+    "seconds": 86.874,
+    "stdout": "streams/complete-fresh-kernel.stdout",
+    "stdout_sha256": "6563adaadfaefadd365f3ae3b647ca2eccc107c2b3d703e69e84399a9112ca1b",
+    "stderr": "streams/complete-fresh-kernel.stderr",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "zip_crcs_checked": true,
+  "receipt_sha256": "42b3f104e6fc11cc767abef0d144af0df4f17aea9196ad317dedc3c084790b12",
+  "registered_problem_solved": false,
+  "official_checker_run": false
+}
