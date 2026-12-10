@@ -95,7 +95,7 @@ def check(g,cnt):
         assert rep<=R+M*comb(len(X),2)
         cnt['weighted_overlap_checks']+=1
         assert sum(len(L[y]&O) for y in X)<=len(X)*(M*M+max(0,t*t+1-s))+R+M*comb(len(X),2)
-        if all(len(A[x]&E)+len(A[y]&E)>=2*q/3 for y in U for x in L[y]&W):
+        if all(3*(len(A[x]&E)+len(A[y]&E))>=2*q for y in U for x in L[y]&W):
             assert L_UO<=ell+R+len(T)*(M*M+max(0,t*t+1-s)+M+1)+M*comb(len(T),2)
             cnt['observed_concentration_checks']+=1
         for u in range(t+1):
