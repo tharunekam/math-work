@@ -8,7 +8,7 @@ obligations, not proved here. Candidate source; requires native replay.
 
 namespace W57.DifferenceBodyBudget
 
-def cosineLower : ℝ :=
+noncomputable def cosineLower : ℝ :=
   1 - (737 / 1000 : ℝ)^2 / 2 + (737 / 1000 : ℝ)^4 / 24 -
     (737 / 1000 : ℝ)^6 / 720
 
