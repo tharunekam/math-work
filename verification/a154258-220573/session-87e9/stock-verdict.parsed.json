@@ -1,0 +1,22 @@
+{
+  "file": "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean",
+  "type": "reduction",
+  "problem": "oeis-a154258.R1.H2.R1.H2.R1",
+  "hypotheses": [
+    "∀ n : ℕ, 450 < n → ∃ m r s t : ℕ,\n    m^2 ≤ n ∧ n < (m+1)^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n    (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n    ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d",
+    "∀ n m i j : ℕ, 450 < n → m.Prime → n < (m+1)^2 → 1 < i → 1 < j →\n    (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) → m^2 + Nat.fib i + Nat.fib j^2 = n →\n    ∃ r s t : ℕ, r ≠ m^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n      (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n      ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d"
+  ],
+  "module": "OMAReductions.R_oeis_a154258_R1_H2_R1_H2_R1",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main",
+  "imports": "OMAReductions.R_oeis_a154258_R1_H2_R1",
+  "errors": [],
+  "target": "OMA.R_oeis_a154258_R1_H2_R1.H2",
+  "prerequisite": "reductions/oeis-a154258.R1.H2.R1.lean",
+  "needsReduction": "oeis-a154258.R1.H2.R1",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "log": "OMA guard: ok\nOMA_AUDIT_9f1698fd164bc6d3563192044dd7a7bf\n'OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}
