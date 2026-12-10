@@ -3,7 +3,7 @@ import W57FreeFamily
 
 /-! Integer intervals of unit-contact counts among triangle-free global minimizers. -/
 
-open Set Metric
+open Set Metric EuclideanGeometry
 open E99.ContactMinimal E99.Skeleton Erdos99
 open scoped Classical
 

@@ -3,7 +3,7 @@ import Mathlib.Algebra.Module.ZLattice.Basic
 import Mathlib.MeasureTheory.Group.FundamentalDomain
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
-open Set MeasureTheory Metric EuclideanGeometry EstablishedExternalResults
+open Set MeasureTheory Metric EuclideanGeometry
 open scoped Classical BigOperators ENNReal
 
 namespace W57.UnusedMeasure

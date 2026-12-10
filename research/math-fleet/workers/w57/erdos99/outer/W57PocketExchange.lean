@@ -2,7 +2,7 @@ import SkeletonChain.SkeletonEHyp
 
 /-! Exact-cardinality exchanges for the planar diameter minimization in Erdős 99. -/
 
-open Set Metric EuclideanGeometry EstablishedExternalResults
+open Set Metric EuclideanGeometry
 open scoped Classical BigOperators
 
 namespace W57.PocketExchange
