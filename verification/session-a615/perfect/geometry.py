@@ -1,4 +1,4 @@
-"""Verify the distance-component arithmetic and 14+21 impossibility."""
+"""Check seven consecutive rungs, their local projection and numerical tags."""
 import base64
 import gzip
 import hashlib
@@ -111,7 +111,8 @@ started = time.monotonic()
 try:
     failures = []
     requires = {"ClassifierStripGirth":["ClassifierStripGeometry","ClassifierStripNode"],
-                "ClassifierStripRoutes":["ClassifierStripGeometry"]}
+                "ClassifierStripRoutes":["ClassifierStripGeometry"],
+                "ClassifierPerfectStrip":["ClassifierStripGeometry","ClassifierStripNode"]}
     for module, source in targets:
         if any(not (results/(dep+".olean")).is_file() for dep in requires.get(module, [])):
             print("Blocked by an earlier failed dependency:",module,flush=True)
