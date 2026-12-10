@@ -7,7 +7,7 @@ The actual axes, CRT, fiber and gcd interfaces are a62e's work.
 ## Source status
 
 The current complete assembly candidate is Git blob
-8aceefd210573b1c47b9ee3a2e70cde27707e2be. It has three public theorem
+ff34714f10366d619a70e8034de4ef64ca12eb01. It has three public theorem
 contracts and five private supporting proofs. This document records the
 candidate construction, not a compiler or kernel acceptance. The exact
 dependency closure must pass its pinned native gates before this scope is
@@ -73,3 +73,7 @@ These theorems supply the genuine safe core seeds needed by the separate
 reverse-peeling construction. They do not prove the arithmetic realization
 of restored digit histories, prime/order semantics, large-prime control,
 the registered H2, or the universal Sun conjecture.
+
+## Compiler history
+
+The initial run [48455704285](https://github.com/tharunekam/math-work/actions/runs/48455704285) passed the first ten strict source compilations. A single rewrite in the assembly needed the explicit natural-number predicate for predicate inference. The [failure log and exact repair](failed-48455704285/) preserve that result. The repaired source changes no theorem statement or dependency; native acceptance remains pending.

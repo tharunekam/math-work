@@ -56,7 +56,8 @@ private theorem axis_fiber_bound (Q : ℕ) (S : Finset ℕ)
     ((liftToFin Q S).filter
       (fun a => a.val % Nat.gcd m Q = r % Nat.gcd m Q)).card ≤
         Q / Nat.gcd m Q := by
-  rw [card_filter_liftToFin Q S hS]
+  rw [card_filter_liftToFin Q S hS
+    (fun z : ℕ => z % Nat.gcd m Q = r % Nat.gcd m Q)]
   exact residueFiber_card_le_of_subset Q (Nat.gcd m Q) r S hS
     (Nat.gcd_pos_of_pos_right m hQ) (Nat.gcd_dvd_right m Q)
 
