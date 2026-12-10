@@ -1,0 +1,83 @@
+{
+  "schema": "sun-prime-order-062e-independent-association-repair-v1",
+  "reviewer": "sess-20261210-0106-062e/prime_certificate",
+  "status": "PASS_EXACT_SOURCE_AND_GENERATOR_DIFF_PENDING_NATIVE_CHECK",
+  "observed_run": 48452869057,
+  "observed_job": 148833283848,
+  "observed_source_commit": "f719e8ad6b5e79e4dbc04e80f9966cb6731fdb50",
+  "diagnostics": [
+    {
+      "caption": "",
+      "data": "Tactic `rcases` failed: `(8819, 4409)` is not a free variable",
+      "endPos": {
+        "column": 142,
+        "line": 7205
+      },
+      "fileName": "lemmas/SunPrimeOrderData062e.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 17,
+        "line": 7205
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information",
+      "endPos": {
+        "column": 25,
+        "line": 7237
+      },
+      "fileName": "lemmas/SunPrimeOrderData062e.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 12,
+        "line": 7237
+      },
+      "severity": "error"
+    }
+  ],
+  "prior_source_blob": "b769f6edfad3f3efb00c0e595f5cdc9d4e81ea0f",
+  "prior_generator_blob": "0618a47d08b761277770a45cfd5685caa08028fb",
+  "new_source_blob": "dcd4e5f6c2aaace4c4afd55d47598cde20c3def4",
+  "new_generator_blob": "c15834ee16208866812b854ac34ae3997543bea2",
+  "source": {
+    "bytes": 338721,
+    "sha256": "39801510988009b783563504f6fd55b802d3bd82c9a2f711edcdf4662e989f74"
+  },
+  "generator": {
+    "bytes": 7531,
+    "sha256": "3c98226605118df60e8c11159fbcaa994790580e2971b235b36f0f3be6991a73"
+  },
+  "pinned_notation": {
+    "repository": "leanprover/lean4",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "path": "src/Init/Notation.lean",
+    "operator": "++",
+    "confirmed_associativity": "infixl:65"
+  },
+  "repairs": [
+    "Right-parenthesize all 23 block appends in the rows_sound change to match the right-nested rcases alternatives after List.mem_append simplification.",
+    "Apply the existing local maxRecDepth 16384 and maxHeartbeats 10000000 settings to the 2309-entry coverageSieve definition."
+  ],
+  "checks": {
+    "exact_full_source_equals_independent_patch": true,
+    "exact_generator_equals_expected_two_template_edits": true,
+    "all575_rows_and_order_proofs_unchanged": true,
+    "all2309_sieve_entries_unchanged": true,
+    "all_theorem_statements_unchanged": true,
+    "no_linter_suppression_added": true,
+    "no_axioms_or_admitted_proofs_added": true,
+    "strict_verifier_unchanged_by_source_patch": true
+  },
+  "author_reproduction_report_blob": "2733d329f85761d48df082afa5441603c23b3137",
+  "native_verification_performed": false,
+  "limitations": [
+    "The two diagnosed failures are addressed at source level. Compilation, explicit axiom audits and fresh kernel replay still need to run on the new exact source.",
+    "No root-problem acceptance is claimed."
+  ]
+}
