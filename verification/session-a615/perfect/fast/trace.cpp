@@ -144,10 +144,85 @@ struct Bounds {
         return true;
     }
 };
+void step(Bounds& b, Hint h){
+    int x=h.x,y=h.y,z=h.z;
+    auto low=[&](){return b.A[x]&b.G[z];};
+    auto high=[&](){return b.U[x]&b.P[z];};
+    auto blocked=[&](){return !high()||(low()&~bit(y));};
+    switch(h.op){
+        case 0: {
+            if(x==y)break;
+            W a=b.U[x],d=b.U[y];
+            bool ok=true;
+            for(int i=same(x);i<same(x)+35;i++)
+                if((a&b.U[i])&&(d&b.U[i])){ok=false;break;}
+            if(ok)set(b.A,x,y);
+            break;
+        }
+        case 1: if(count(b.P[x])<=4 && (b.P[x]&bit(y)))set(b.A,x,y);break;
+        case 2:
+            if(count(b.A[x])>=4 && !(b.A[x]&bit(y))){clear(b.P,x,y);set(b.cut,x,y);}
+            break;
+        case 3:
+            if((b.G[y]&bit(z))&&blocked()){clear(b.P,x,y);set(b.cut,x,y);}
+            break;
+        case 4:
+            if((b.A[x]&bit(y))&&blocked()){
+                if(!(b.G[y]&bit(z)))clear(b.U,y,z);
+                set(b.ban,y,z);
+            }
+            break;
+        case 5:
+            if(low() && !(high()&~bit(y))){
+                set(b.A,z,y);
+                if(!(b.G[x]&bit(y))){set(b.G,x,y);b.refresh();}
+            }
+            break;
+        default:std::abort();
+    }
+}
+bool dead(const Bounds& b,Hint h){
+    int x=h.x,z=h.z;
+    switch(h.op){
+        case 0:return count(b.G[x])>3;
+        case 1:return count(b.U[x])<3;
+        case 2:return count(b.A[x])>4;
+        case 3:return count(b.P[x])<4;
+        case 4:return b.A[x]&~b.P[x];
+        case 5:return count(b.A[x]&b.G[z])>1;
+        case 6:return (b.A[x]&b.G[z]) && !(b.U[x]&b.P[z]);
+        default:std::abort();
+    }
+}
+void trim(const Graph& g,Bounds& b,int x,W choices,int fresh){
+    auto accepted=[&](const Bounds& q){
+        if(x<0)return dead(q,b.dead);
+        W cover=choices;
+        if(fresh<35 && (choices&bit(fresh)))cover|=all&~((W(1)<<fresh)-1);
+        return !(q.U[x]&~g.adj[x]&~cover);
+    };
+    Bounds init;init.G=g.adj;init.A=rail;init.refresh();
+    if(accepted(init)){b.work.clear();return;}
+    std::vector<Bounds> prefix;
+    prefix.reserve(b.work.size()+1);
+    prefix.push_back(init);
+    for(auto a:b.work){prefix.push_back(prefix.back());step(prefix.back(),a);}
+    assert(accepted(prefix.back()));
+    std::vector<Hint> keep;
+    for(int j=(int)b.work.size()-1;j>=0;--j){
+        Bounds q=prefix[j];
+        for(auto it=keep.rbegin();it!=keep.rend();it++)step(q,*it);
+        if(!accepted(q))keep.push_back(b.work[j]);
+    }
+    std::reverse(keep.begin(),keep.end());
+    for(auto a:keep)step(init,a);
+    assert(accepted(init));b.work=keep;
+}
 long long actions[6]{},terminal[7]{};
 std::ofstream trace;
 int biggest=0;
-void emit(const Bounds& b,int x=-1,W choices=0,int fresh=0){
+void emit(const Graph& g, Bounds& b,int x=-1,W choices=0,int fresh=0){
+    trim(g,b,x,choices,fresh);
     if(x<0)terminal[b.dead.op]++;
     biggest=std::max(biggest,(int)b.work.size());
     if(trace)trace<<x<<' '<<fresh<<' '<<choices<<' '<<b.dead.code();
@@ -161,7 +236,7 @@ int states=0,leaves=0,maxDepth=0;
 void search(const Graph& g,int depth){
     states++;maxDepth=std::max(maxDepth,depth);
     Bounds b;
-    if(!b.propagate(g)){emit(b);leaves++;return;}
+    if(!b.propagate(g)){emit(g,b);leaves++;return;}
     W best=0;int pick=-1,score=1000000;
     for(int t=0;t<2;t++)for(int i=0;i<g.used[t];i++){
         int x=35*t+i,left=3-count(g.adj[x]);
@@ -177,7 +252,7 @@ void search(const Graph& g,int depth){
         if(rank<score){score=rank;pick=x;best=distinct;}
     }
     if(pick<0||best==0){std::fprintf(stderr,"unclosed branch\n");std::exit(1);}
-    emit(b,pick,best,g.used[opp(pick)/35]);
+    emit(g,b,pick,best,g.used[opp(pick)/35]);
     while(best){
         Graph child=g;int y=opp(pick)+take(best);
         if(y%35>=g.used[y/35]){

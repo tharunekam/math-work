@@ -81,20 +81,32 @@ with TemporaryDirectory() as temp:
     reuse = {}
     for label, asset, sha, names in [
         ("distance",16360568175,"e35a13add1634428e9e60aafdbfb9cf8eb0b923c021a8b1b268eff987214db8f",
-         ["Normal35","Excess","Geometry","RootCounts","RootMoments","ClassifierDistanceBalance","ClassifierDistanceBudget","ClassifierRootDistance","ClassifierMaxRoot","ClassifierGlobalRoot"])]:
+         ["Normal35","Excess","Geometry","RootCounts","RootMoments","ClassifierDistanceBalance","ClassifierDistanceBudget","ClassifierRootDistance","ClassifierMaxRoot","ClassifierGlobalRoot"]),
+        ("projection",16363223843,"fac6d2663cb9d9b44a34bf31b9b146130b11df03a6ced3692f494239c07a665c",
+          ["ClassifierStripGeometry","ClassifierStripNode","ClassifierSevenOverlap","ClassifierStripTags"]),
+        ("seeds",16364481669,"f43acbc8b71816b53449c0b1abb6c87f87923af85b8fcb8901116cb48e09c54d",
+          ["ClassifierStripRename","SparseBits","SparseTable","SparseFresh","SparseSeed"])]:
         dest = Path(temp) / label
         unpack(fetch(asset),sha,dest)
         for module in names:
             src = dest / (module + ".lean")
+            if module in ["SparseBits","SparseTable"]:
+                assert digest(src) == digest(root/"verification/session-a615/perfect/fast"/src.name)
             reuse[module] = restore_checked_module(dest,module,digest(src))
             assert digest(dest/(module+".stdout")) == reuse[module]["stdout_sha256"]
 del os.environ["GH_TOKEN"]
 (results/"reused.json").write_text(json.dumps(reuse,indent=2)+"\n")
 work = root / "verification/session-a615/perfect/fast"
-targets = [("ClassifierStripNode", root/"lemmas/ClassifierStripNode.lean")]
-for module in ["SparseBits", "SparseTable", "SparseBounds", "SparseRules", "SparsePropagation", "SparseTree", "SparsePilot"]:
-    if (work / (module + ".lean")).exists():
-        targets.append((module,work/(module+".lean")))
+targets = []
+for module in ["SparseBounds","SparseRules","SparsePropagation","SparseTree"]:
+    targets.append((module,work/(module+".lean")))
+subprocess.run(["g++","-std=c++17","-O3",str(work/"trace.cpp"),"-o","seven"],check=True)
+subprocess.run(["./seven",str(results/"seven")],check=True)
+for key in ["10","01","11"]:
+    module="SparsePilot"+key
+    source=Path(module+".lean")
+    subprocess.run([sys.executable,str(work/"emit.py"),str(results),str(source),key],check=True)
+    targets.append((module,source))
 receipt = {
     "session_id": "sess-20261210-0059-a615",
     "status": "IN_PROGRESS",
@@ -111,7 +123,7 @@ receipt = {
 started = time.monotonic()
 try:
     failures = []
-    requires = {targets[i][0]:[targets[i-1][0]] for i in range(1,len(targets))}
+    requires = {targets[i][0]:[targets[min(i-1,3)][0]] for i in range(1,len(targets))}
     for module, source in targets:
         if any(not (results/(dep+".olean")).is_file() for dep in requires.get(module, [])):
             print("Blocked by an earlier failed dependency:",module,flush=True)

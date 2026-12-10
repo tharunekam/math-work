@@ -46,16 +46,16 @@ theorem Ok.noExtra (h : Ok R q)
   rcases blocked with none | another
   · have sub := h.high s x z
     rw [none] at sub
-    have le := card_le_card sub
     have p := card_pos.mpr (show (Balance.P (side R s) x z).Nonempty from ⟨y,mem⟩)
     rw [Balance.balance (side_valid h.valid s)] at p
-    simp [bits] at le
-    omega
+    obtain ⟨l,hl⟩ := card_pos.mp p
+    have zero := sub hl
+    simp [bits] at zero
   · have lt : bitDiff (q.low s x z) (mask y) < 2^35 :=
       lt_of_le_of_lt Nat.and_le_left (low_lt _ _ _ _)
     obtain ⟨u,hu⟩ := bits_nonempty lt another
     obtain ⟨low,miss⟩ := hit_diff.mp hu
-    exact miss (mem_mask.mpr (card_le_one.mp (h.binary s x z) (h.low s x z low) mem))
+    exact miss (mem_mask.mpr (card_le_one.mp (h.binary s x z) u (h.low s x z low) y mem))
 
 theorem Ok.forceWitness (h : Ok R q)
     (lower : q.low s x z ≠ 0) (single : bitDiff (q.high s x z) (mask b) = 0) :
