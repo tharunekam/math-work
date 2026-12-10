@@ -212,9 +212,161 @@ theorem rung_exists (h : ValidInc 35 R) (perfect : Perfect R) (s : Window R) :
     (fun _ ha hb => not_far ha hb s.ya s.za s.left)
   exact ⟨⟨l,u,r,xl,ul,ur,yr,xu,lr,uy⟩⟩
 
+def draw {s : Window R} (d : Rung s) : Fin 5 → Node :=
+  ![s.x,d.l,d.u,d.r,s.y]
+
+variable {s t u : Window R}
+
+private theorem vertical (d : Rung s) {p q : Fin 5} (e : p.val + 1 = q.val) :
+    Adj R (draw d p) (draw d q) := by
+  have cases : (p = 0 ∧ q = 1) ∨ (p = 1 ∧ q = 2) ∨
+      (p = 2 ∧ q = 3) ∨ (p = 3 ∧ q = 4) := by omega
+  rcases cases with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+  · exact d.xl
+  · exact adj_symm d.ul
+  · exact d.ur
+  · exact adj_symm d.yr
+
+private theorem vertical_ne (d : Rung s) {p q : Fin 5} (e : p.val + 2 = q.val) :
+    draw d p ≠ draw d q := by
+  have cases : (p = 0 ∧ q = 2) ∨ (p = 1 ∧ q = 3) ∨ (p = 2 ∧ q = 4) := by omega
+  rcases cases with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+  · exact d.xu
+  · exact d.lr
+  · exact d.uy
+
+private theorem horizontal (d : Rung s) (e : Rung t) (f : Shift s t)
+    {p : Fin 5} (ep : p = 0 ∨ p = 4) :
+    Adj R (draw d p) (draw e p) := by
+  rcases ep with rfl | rfl
+  · exact f.edge
+  · change Adj R s.y t.y
+    rw [f.y]
+    exact s.yb
+
+private theorem horizontal_ne (h : ValidInc 35 R) (perfect : Perfect R)
+    (d : Rung s) (e : Rung u) (f : Shift s t) (g : Shift t u)
+    {p : Fin 5} (ep : p = 0 ∨ p = 4) : draw d p ≠ draw e p := by
+  rcases ep with rfl | rfl
+  · change s.x ≠ u.x
+    intro sameX
+    have left : Far R s.x t.a := by rw [sameX, ← g.z]; exact u.left
+    have right : Far R s.x t.b := by rw [f.b]; exact s.right
+    exact t.ab (independent h perfect left right (adj_symm t.ya) (adj_symm t.yb))
+  · change s.y ≠ u.y
+    rw [← f.a, g.y]
+    exact t.ab
+
+private theorem avoid_first (d : Rung s) {l v : Node} (lv : Far R l v)
+    (yv : Adj R s.y v) : d.l ≠ l := by
+  intro eq
+  have far : Far R d.l v := eq.symm ▸ lv
+  exact not_far (adj_symm d.ul) (adj_symm d.ur)
+    (adj_symm d.yr) (adj_symm yv) far
+
+private theorem avoid_last (d : Rung s) {l v : Node} (xv : Far R s.x v)
+    (vl : Adj R v l) : d.r ≠ l := by
+  intro eq
+  exact not_far d.xl d.ul d.ur (eq.symm ▸ vl : Adj R v d.r) xv
+
+private theorem corner_ne (d : Rung s) (e : Rung t) (f : Shift s t ∨ Shift t s)
+    {p q : Fin 5} (vert : p.val + 1 = q.val ∨ q.val + 1 = p.val)
+    (ep : q = 0 ∨ q = 4) : draw d p ≠ draw e q := by
+  rcases ep with rfl | rfl
+  · have one : p = 1 := by omega
+    subst p
+    change d.l ≠ t.x
+    rcases f with f | f
+    · exact avoid_first d t.left (by rw [f.z]; exact s.ya)
+    · exact avoid_first d t.right (by rw [← f.b]; exact s.yb)
+  · have three : p = 3 := by omega
+    subst p
+    change d.r ≠ t.y
+    rcases f with f | f
+    · exact avoid_last d s.right (by rw [f.y]; exact s.wb)
+    · exact avoid_last d s.left (by rw [← f.a]; exact s.za)
+
+theorem shift_marks (f : Shift s t) (g : Shift t u) :
+    Far R s.x u.y ∧ Far R u.x s.y := by
+  constructor
+  · rw [g.y, f.b]
+    exact s.right
+  · rw [← f.a, ← g.z]
+    exact u.left
+
+private theorem step_cases {i j : Fin 7} {p q : Fin 5} (e : Strip.Step (i,p) (j,q)) :
+    (i = j ∧ (p.val + 1 = q.val ∨ q.val + 1 = p.val)) ∨
+    (p = q ∧ (p = 0 ∨ p = 4) ∧ (i.val + 1 = j.val ∨ j.val + 1 = i.val)) := e
+
+theorem project (h : ValidInc 35 R) (perfect : Perfect R)
+    (S : Fin 7 → Window R) (D : ∀ i, Rung (S i))
+    (step : ∀ i j : Fin 7, i.val + 1 = j.val → Shift (S i) (S j)) :
+    Projection (Adj R) (Far R) (fun i => draw (D i)) := by
+  have rail (i j : Fin 7) (e : i.val + 1 = j.val ∨ j.val + 1 = i.val) :
+      Shift (S i) (S j) ∨ Shift (S j) (S i) :=
+    e.imp (step i j) (step j i)
+  have marks (i j : Fin 7) (e : i.val + 2 = j.val) :
+      Far R (S i).x (S j).y ∧ Far R (S j).x (S i).y := by
+    let m : Fin 7 := ⟨i.val + 1, by omega⟩
+    exact shift_marks (step i m rfl) (step m j e)
+  constructor
+  · intro i p j q edge
+    rcases step_cases edge with ⟨rfl,v⟩ | ⟨rfl,ep,r⟩
+    · rcases v with v | v
+      · exact vertical (D i) v
+      · exact adj_symm (vertical (D i) v)
+    · rcases rail i j r with f | f
+      · exact horizontal (D i) (D j) f ep
+      · exact adj_symm (horizontal (D j) (D i) f ep)
+  · intro i p j q k r first second ne
+    rcases step_cases first with ⟨rfl,v⟩ | ⟨rfl,ep,horiz⟩
+    · rcases step_cases second with ⟨rfl,w⟩ | ⟨rfl,eq,horiz⟩
+      · have diff : p ≠ r := fun he => ne (congrArg (fun n => (i,n)) he)
+        have jump : p.val + 2 = r.val ∨ r.val + 2 = p.val := by omega
+        rcases jump with a | a
+        · exact vertical_ne (D i) a
+        · exact (vertical_ne (D i) a).symm
+      · exact corner_ne (D i) (D k) (rail i k horiz) v eq
+    · rcases step_cases second with ⟨rfl,v⟩ | ⟨rfl,_,horiz'⟩
+      · exact (corner_ne (D j) (D i) (rail i j horiz).symm v.symm ep).symm
+      · have diff : i ≠ k := fun he => ne (congrArg (fun n => (n,p)) he)
+        have jump : (i.val + 1 = j.val ∧ j.val + 1 = k.val) ∨
+            (k.val + 1 = j.val ∧ j.val + 1 = i.val) := by omega
+        rcases jump with ⟨a,b⟩ | ⟨a,b⟩
+        · exact horizontal_ne h perfect (D i) (D k) (step i j a) (step j k b) ep
+        · exact (horizontal_ne h perfect (D k) (D i) (step k j a) (step j i b) ep).symm
+  · intro i j e
+    rcases e with e | e
+    · exact (marks i j e).1
+    · exact (marks j i e).2
+
+theorem seven (h : ValidInc 35 R) (perfect : Perfect R) (noFive : NoFive R) :
+    ∃ F : Fin 7 → Fin 5 → Node, Projection (Adj R) (Far R) F ∧ (F 0 0).1 = false := by
+  obtain ⟨seed, color⟩ := window_exists h perfect noFive
+  let advance (v : Window R) := Classical.choose (shift_exists h perfect v)
+  let chain (n : ℕ) := Nat.rec (motive := fun _ => Window R) seed
+    (fun _ v => advance v) n
+  let S (i : Fin 7) := chain i.val
+  let D (i : Fin 7) := Classical.choice (rung_exists h perfect (S i))
+  have step (i j : Fin 7) (e : i.val + 1 = j.val) : Shift (S i) (S j) := by
+    change Shift (chain i.val) (chain j.val)
+    rw [← e]
+    exact Classical.choose_spec (shift_exists h perfect (chain i.val))
+  exact ⟨fun i => draw (D i), project h perfect S D step, color⟩
+
+theorem seven_of_maximal (h : ValidInc 35 R) (hm : IsMaximal tailEdges R)
+    (four : tailEdges R ≤ 4) (noFive : NoFive R) :
+    ∃ F : Fin 7 → Fin 5 → Node, Projection (Adj R) (Far R) F ∧ (F 0 0).1 = false :=
+  seven h (perfect_of_maximal h hm four) noFive
+
 end Cage70.PerfectStrip
 #print axioms Cage70.PerfectStrip.perfect_of_maximal
 #print axioms Cage70.PerfectStrip.independent
 #print axioms Cage70.PerfectStrip.window_exists
 #print axioms Cage70.PerfectStrip.rung_exists
 #print axioms Cage70.PerfectStrip.shift_exists
+#print axioms Cage70.PerfectStrip.Projection.immersed
+#print axioms Cage70.PerfectStrip.shift_marks
+#print axioms Cage70.PerfectStrip.project
+#print axioms Cage70.PerfectStrip.seven
+#print axioms Cage70.PerfectStrip.seven_of_maximal
