@@ -1,0 +1,130 @@
+{
+  "status": "UNVERIFIED",
+  "scope": "Independent Init-only projection with visibility-only changes and separate modules. No full H2 or stock acceptance.",
+  "checks": [
+    {
+      "module": "ChunkCore",
+      "source_sha256": "edef395c3fa7e836cccd08afd4e32136c432bd4cafb6a8a6d216cf6d33617ebb",
+      "bytes": 109004,
+      "checks": [
+        {
+          "command": [
+            "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+            "--root=.",
+            "-j1",
+            "-M1800",
+            "-DwarningAsError=true",
+            "-o",
+            "ChunkCore.olean",
+            "ChunkCore.lean"
+          ],
+          "exit_code": 0,
+          "seconds": 7.36445003100016,
+          "stdout": "",
+          "stderr": "",
+          "cumulative_child_peak_rss_kib": 521080
+        },
+        {
+          "command": [
+            "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/leanchecker",
+            "-v",
+            "ChunkCore"
+          ],
+          "exit_code": 0,
+          "seconds": 0.45756819200050813,
+          "stdout": "replaying ChunkCore\n",
+          "stderr": "",
+          "cumulative_child_peak_rss_kib": 521080
+        }
+      ],
+      "accepted": true,
+      "object": {
+        "bytes": 1918088,
+        "sha256": "147fe9eda98c7d84e963b6cd8ec65c9a67767c92fecdf64b402048a4065fd78b"
+      }
+    },
+    {
+      "module": "Block48",
+      "source_sha256": "99c6757f2834f508ba5424f2242a84a12ae034835d30ffcd08f0833a56ddb7d6",
+      "bytes": 263,
+      "checks": [
+        {
+          "command": [
+            "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+            "--root=.",
+            "-j1",
+            "-M1800",
+            "-DwarningAsError=true",
+            "-o",
+            "Block48.olean",
+            "Block48.lean"
+          ],
+          "exit_code": 0,
+          "seconds": 0.3471592169998985,
+          "stdout": "'OMA.E107CompactProof.b48' depends on axioms: [propext, Quot.sound]\n",
+          "stderr": "",
+          "cumulative_child_peak_rss_kib": 521080
+        },
+        {
+          "command": [
+            "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/leanchecker",
+            "-v",
+            "Block48"
+          ],
+          "exit_code": 0,
+          "seconds": 0.332755800999621,
+          "stdout": "replaying Block48\n",
+          "stderr": "",
+          "cumulative_child_peak_rss_kib": 521080
+        }
+      ],
+      "accepted": true,
+      "object": {
+        "bytes": 7528,
+        "sha256": "8cc0f09cad0d1b666fa72341851be14978e4f5abab62cdfcb7e8db67052d7d92"
+      }
+    },
+    {
+      "module": "Block0",
+      "source_sha256": "3d9f42a2c4d796e88731848dbacf2bf3d2315f3cfefc96ba0800055d8414a684",
+      "bytes": 263,
+      "checks": [
+        {
+          "command": [
+            "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+            "--root=.",
+            "-j1",
+            "-M1800",
+            "-DwarningAsError=true",
+            "-o",
+            "Block0.olean",
+            "Block0.lean"
+          ],
+          "exit_code": 0,
+          "seconds": 5.4551021509996644,
+          "stdout": "'OMA.E107CompactProof.b0' depends on axioms: [propext, Quot.sound]\n",
+          "stderr": "",
+          "cumulative_child_peak_rss_kib": 1078256
+        },
+        {
+          "command": [
+            "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/leanchecker",
+            "-v",
+            "Block0"
+          ],
+          "exit_code": 0,
+          "seconds": 4.848421345000133,
+          "stdout": "replaying Block0\n",
+          "stderr": "",
+          "cumulative_child_peak_rss_kib": 1078256
+        }
+      ],
+      "accepted": true,
+      "object": {
+        "bytes": 8520,
+        "sha256": "9fd0a040176027067bc83365fc5d77ae6c195a1e968f9da06d4762bd51c1ff75"
+      }
+    }
+  ],
+  "all_requested_modules_accepted": true
+}

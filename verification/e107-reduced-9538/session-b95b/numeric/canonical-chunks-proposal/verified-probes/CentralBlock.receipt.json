@@ -1,0 +1,39 @@
+{
+  "source_sha256": "ce4b0e98ee6bce45d92a9f730a246e4de3708332cac4858be14db2552ef95a5c",
+  "source_bytes": 109445,
+  "checks": [
+    {
+      "command": [
+        "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+        "--root=.",
+        "-j1",
+        "-M1800",
+        "-DwarningAsError=true",
+        "-o",
+        "CentralBlock.olean",
+        "CentralBlock.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 9.387254336000296,
+      "stdout": "'_private.CentralBlock.0.OMA.E107CompactProof.b48' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/leanchecker",
+        "-v",
+        "CentralBlock"
+      ],
+      "exit_code": 0,
+      "seconds": 0.6491964140000164,
+      "stdout": "replaying CentralBlock\n",
+      "stderr": ""
+    }
+  ],
+  "full_target_status": "UNVERIFIED",
+  "accepted_central_block": true,
+  "object": {
+    "bytes": 1916536,
+    "sha256": "e6d71a5f964739cabb1872959d8ceb9ed5282860cf568743685cbedbef918837"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "source_sha256": "eb5ed23426586d1ec5d1003e0f3fecea9d5f2ca04e96eeecadf16e7e6bf7521b",
+  "source_bytes": 3834,
+  "checks": [
+    {
+      "command": [
+        "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+        "--root=.",
+        "-j1",
+        "-M1000",
+        "-DwarningAsError=true",
+        "-o",
+        "GenericLemmas.olean",
+        "GenericLemmas.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.2724317140000494,
+      "stdout": "'E107B95bChunkProposal.chooseFrom_map' depends on axioms: [propext]\n'E107B95bChunkProposal.chooseFrom_append' depends on axioms: [propext]\n'E107B95bChunkProposal.certify' depends on axioms: [propext, Quot.sound]\n'E107B95bChunkProposal.packed_append' depends on axioms: [propext]\n'E107B95bChunkProposal.selected_append' depends on axioms: [propext]\n'E107B95bChunkProposal.join' depends on axioms: [propext]\n'E107B95bChunkProposal.arraySelect_map_toList' depends on axioms: [propext]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/leanchecker",
+        "-v",
+        "GenericLemmas"
+      ],
+      "exit_code": 0,
+      "seconds": 0.6503475510003227,
+      "stdout": "replaying GenericLemmas\n",
+      "stderr": ""
+    }
+  ],
+  "full_target_status": "UNVERIFIED",
+  "accepted_generic_lemmas": true,
+  "object": {
+    "bytes": 177888,
+    "sha256": "e9425444e472d6e04023c932fa2b8ac3bb3de206c1f09c80d1dc268b9c7a0759"
+  }
+}
