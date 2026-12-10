@@ -1,0 +1,145 @@
+{
+  "schema": "runtime-observed-status/v1",
+  "session": "sess-20261209-2356-bee2",
+  "author": "runtime agent",
+  "document_kind": "Retrospective status summary of observed tool results; not a reconstructed raw receipt",
+  "scope": "Pinned local Lean/Mathlib runtime and resource history before executor replacement",
+  "pins": {
+    "lean_version": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_archive_url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+    "lean_archive_bytes": 570405234,
+    "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "canonical_formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "published_773_manifest_url": "https://raw.githubusercontent.com/tharunekam/math-work/d4907304353f6007cf563a1d6558c9dee1cc25fb/verification/erdos1052/residual-cardinality/session-4d7f/uniform-finset/published-cache.json.gz",
+    "published_773_manifest_sha256": "73150f059a8f3254567c536be028003912a162e59d9e13f130dc6defcce257bd"
+  },
+  "observed_acceptances": {
+    "stock_minimal_lake_build": {
+      "command": "lake build Mathlib.Data.Nat.Prime.Basic:olean",
+      "working_directory_as_observed": "run5/runtime/mathlib",
+      "exit": 0,
+      "elapsed_seconds": 18.314,
+      "output": "Build completed successfully (608 jobs).",
+      "stderr_empty": true,
+      "raw_receipt_as_observed": "run5/runtime/subset-lake-build-receipt.json"
+    },
+    "minimal_smoke": {
+      "module": "MathlibRuntimeSmoke",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Data.Finset.Sort",
+        "Mathlib.Data.Nat.Prime.Basic"
+      ],
+      "theorem": "pinned_runtime_prime_seven : Nat.Prime 7",
+      "compiler_flags_observed": [
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true"
+      ],
+      "compiler_exit": 0,
+      "compiler_elapsed_seconds": 151.237,
+      "kernel_command": "leanchecker MathlibRuntimeSmoke",
+      "kernel_exit": 0,
+      "kernel_elapsed_seconds": 94.73,
+      "kernel_output_empty": true,
+      "axioms_within": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "raw_receipt_as_observed": "run5/runtime/mathlib-smoke-receipt.json"
+    },
+    "six_prime_interface": {
+      "runner_exit": 0,
+      "elapsed_seconds": 303.329,
+      "total_bound_modules": 22,
+      "newly_compiled_and_replayed_modules": 11,
+      "new_core_modules": 7,
+      "new_mathlib_modules": 4,
+      "previously_checked_common_modules_reused_with_hash_binding": 11,
+      "audited_theorem": "six_prime_residual_mem",
+      "audited_statement_scope": "Exact standard Nat.Prime/Finset membership interface; no complete numerical classification claim in this mode",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "child_peak_rss_kib": 1653732,
+      "runner_sha256_at_launch": "ec2e2a1f4a9efdb3d30bc154fb22e8bf1ca4158fb2f2ce01d28eee2b95d86ecb",
+      "raw_receipt_as_observed": "run5/six/finset-interface-receipt.json",
+      "raw_receipt_sha256_reported_by_index": "fc85032be2207d9aca648374103f3a6eee03c18928830d5720eb5ca37c369fa5"
+    }
+  },
+  "checker_scope": "leanchecker was a separate process using the pinned Lean kernel implementation, not an independently implemented verifier. Ordinary invocation checks the target module's new constants; relevant modules were individually replayed or reused from prior hash-bound acceptance.",
+  "cache_measurements": {
+    "minimal_modules": 773,
+    "minimal_all_facet_files": 11595,
+    "minimal_all_facet_logical_bytes": 788847070,
+    "preserved_facets": [
+      ".olean",
+      ".olean.private",
+      ".olean.server",
+      ".ir",
+      ".ir.sig",
+      ".ilean",
+      ".c",
+      ".trace",
+      ".hash metadata"
+    ],
+    "metadata_note": "The stock minimal Lake build recomputed one Mathlib.Tactic.FastInstance .olean.hash metadata file; native compiler objects remained byte-bound. Build metadata stayed writable.",
+    "full_modules_measured": 8690,
+    "full_artifact_files": 130350,
+    "full_compressed_bytes": 443418400,
+    "full_native_logical_bytes": 6758490177,
+    "full_native_bytes_rounded_to_4k": 7180136448,
+    "full_measurement_elapsed_seconds": 125.062,
+    "full_manifest_sha256_as_observed": "34bf7bebf4fd5d4106b09b76d5e4ead419ad30b65501b2ba6947b4e07ec6cc71",
+    "measurement_limit": "Archive authentication, extraction and byte measurement did not constitute a full Mathlib or stock-problem acceptance."
+  },
+  "sealed_cache_observations": {
+    "original_holder": {
+      "ram_bytes": 268678404,
+      "files": 184,
+      "disk_bytes_released": 269082624,
+      "namespace_pid": 7
+    },
+    "additional_holder": {
+      "ram_bytes": 402725502,
+      "files": 1093,
+      "disk_bytes_released": 404926464,
+      "namespace_pid": 163,
+      "activation_elapsed_seconds": 18.715,
+      "launcher_exit": 0,
+      "launcher_elapsed_seconds": 26.299
+    },
+    "combined_ram_bytes": 671403906,
+    "combined_files": 1277,
+    "seals": 15,
+    "all_moved_file_hashes_checked_before_and_through_live_paths": true,
+    "same_namespace_broker_preserved": true,
+    "additional_holder_script_sha256": "38150943b13ae506372f0bb5b667099b0ea7a70fd4371b897da376b06dc734f3",
+    "disk_free_immediately_after_additional_holder": 334704640,
+    "current_availability": "Lost with executor replacement; former /proc/.../fd paths are not reusable."
+  },
+  "resource_and_loss_episode": [
+    "Repeated shared-filesystem ENOSPC occurred while runtime disk usage was not growing from full-cache downloads.",
+    "The first RAM-only refetch authenticated 3584 archives / 180153083 bytes, then exited on ENOSPC while saving a small progress JSON. No live native-cache paths were mutated by that refetch.",
+    "Progress reporting was made ENOSPC-tolerant and a 1.5 GiB memory gate added. The restarted refetch did not produce a completed receipt before executor replacement.",
+    "The old broker reported 'executor key changed during session recovery'; the old workspace and sealed holders became unavailable.",
+    "A subsequent shell exposed only an ephemeral per-command tmpfs root, with no persistent workspace mount. Its apparent free capacity was not independent persistent disk. No local runtime rebuild was completed.",
+    "No final classification or original four-target stock acceptance is claimed by this document. Hosted-job progress is outside this local observation summary."
+  ],
+  "lost_or_unrecovered_material": {
+    "raw_local_receipts_and_artifacts": "No bytes are reproduced here. Former scratch paths identify historical records, not currently available files.",
+    "curated_bundle_last_observed": {
+      "files": 24,
+      "content_bytes_excluding_manifest": 88401,
+      "manifest_sha256": "2b396e4226da09a282cc7eb32ac39c761d76e08c13deebd6e17812a0c179ed4f"
+    },
+    "curated_bundle_store_check": "No full bundle text was recovered from the known function-store keys checked. No store key for the actual 24-file bundle is available in the runtime agent's retained context.",
+    "preservation_warning": "Reported hashes alone do not recover missing receipt/source bytes. Any independently persisted copies must be recovered and rehashed before being treated as archived evidence."
+  }
+}
