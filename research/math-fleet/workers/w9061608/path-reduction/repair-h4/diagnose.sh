@@ -9,7 +9,7 @@ receipt="$root/result/h4-diagnostic"
 mkdir -p "$receipt"
 source_path=research/math-fleet/workers/w9061608/path-reduction/repair-h4/Candidate.lean
 git -C "$root/harness" show HEAD:"$source_path" > "$receipt/Candidate.lean"
-printf '%s  %s\n' 6d5ee3f0718d861b0792be121db43e80d5b1b612601521964e7da4cdac3395e6 "$receipt/Candidate.lean" | sha256sum -c
+printf '%s  %s\n' 5012c89105e5a68726981349496645ba3187a335b6cc4fe43dac8c4b1fe049b8 "$receipt/Candidate.lean" | sha256sum -c
 git -C "$root/harness" rev-parse HEAD > "$receipt/harness-commit.txt"
 git -C "$canonical" rev-parse HEAD > "$receipt/staged-canonical-commit.txt"
 git -C "$formal" rev-parse HEAD > "$receipt/formal-commit.txt"
@@ -20,8 +20,8 @@ from hashlib import sha256
 import sys, re, json
 r = Path(sys.argv[1])
 raw = (r / "Candidate.lean").read_bytes()
-assert len(raw) == 385626
-assert sha256(raw).hexdigest() == "6d5ee3f0718d861b0792be121db43e80d5b1b612601521964e7da4cdac3395e6"
+assert len(raw) == 385632
+assert sha256(raw).hexdigest() == "5012c89105e5a68726981349496645ba3187a335b6cc4fe43dac8c4b1fe049b8"
 matches = list(re.finditer(rb"(?m)^namespace W402\.LongestPath\.Fixed\.P(1[3-9]|20)\r?$", raw))
 assert [int(m.group(1)) for m in matches] == list(range(13,21))
 end = re.search(rb"(?m)^namespace W9061608\.PathCases\r?$", raw)
