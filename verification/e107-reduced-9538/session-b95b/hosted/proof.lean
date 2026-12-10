@@ -3421,6 +3421,40 @@ def raw : Array (Array Nat) := Array.ofFn (fun i : Fin 9538 => rawRow i.val)
 
 end E107PackedRawB95b
 
+namespace E107Optimized
+open Fleet107
+
+def clauseListEq : List Clause → List Clause → Bool
+  | [], [] => true
+  | a :: as, b :: bs => ((a.pos == b.pos) && (a.neg == b.neg)) && clauseListEq as bs
+  | _, _ => false
+
+theorem clauseListEq_sound {xs ys : List Clause}
+    (h : clauseListEq xs ys = true) : xs = ys := by
+  induction xs generalizing ys with
+  | nil =>
+      cases ys with
+      | nil => rfl
+      | cons y ys => simp [clauseListEq] at h
+  | cons x xs ih =>
+      cases ys with
+      | nil => simp [clauseListEq] at h
+      | cons y ys =>
+          cases x with
+          | mk xp xn =>
+              cases y with
+              | mk yp yn =>
+                  simp only [clauseListEq, Bool.and_eq_true] at h
+                  have hp : xp = yp := by simpa using h.1.1
+                  have hn : xn = yn := by simpa using h.1.2
+                  have hx : (⟨xp, xn⟩ : Clause) = ⟨yp, yn⟩ := by
+                    cases hp
+                    cases hn
+                    rfl
+                  rw [hx, ih h.2]
+
+end E107Optimized
+
 namespace OMA.E107CompactProof
 open OMA.E107ReachBridge OMA.E107ReachCNF OMA.E107TraceSolver Fleet107
 
@@ -3788,6 +3822,7 @@ private def packedClause (i : Nat) : Clause :=
 set_option maxRecDepth 131072 in
 set_option maxHeartbeats 0 in
 private theorem packedRows_eq : (List.range 9538).map packedClause = selectedBase.toList := by
+  apply E107Optimized.clauseListEq_sound
   decide +kernel
 
 private def selectedTree := E107Optimized.LazyResolution.ofReader 9538 packedClause

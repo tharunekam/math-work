@@ -1,0 +1,49 @@
+{
+  "session": "sess-20261210-0027-b95b",
+  "full_target_status": "UNVERIFIED",
+  "source_sha256": "d06c3b909b107a91632c85f0ead72a246dbf3e1a95999df66a49c641429dc9de",
+  "source_bytes": 28314,
+  "checks": [
+    {
+      "command": [
+        "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+        "--root=.",
+        "-j1",
+        "-M1000",
+        "-DwarningAsError=true",
+        "-o",
+        "ReflectionCore.olean",
+        "ReflectionCore.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.7569134979999035,
+      "stdout": "'E107Optimized.LazyResolution.traceChecks_sound' depends on axioms: [propext, Quot.sound]\n'E107Optimized.LazyResolution.valid_of_array_case' depends on axioms: [propext, Quot.sound]\n'E107Optimized.LazyResolution.valid_more' depends on axioms: [propext, Quot.sound]\n'E107Optimized.LazyResolution.valid_ofReader' depends on axioms: [propext]\n'E107Optimized.LazyResolution.valid_of_reader_case' depends on axioms: [propext, Quot.sound]\n'Fleet107.Clause.holds_resolve' depends on axioms: [propext, Quot.sound]\n'E107Optimized.clauseListEq_sound' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/leanchecker",
+        "-v",
+        "ReflectionCore"
+      ],
+      "exit_code": 0,
+      "seconds": 0.5814118139999209,
+      "stdout": "replaying ReflectionCore\n",
+      "stderr": ""
+    }
+  ],
+  "runtime_install": {
+    "exit_code": 0,
+    "seconds": 27.583742580000035,
+    "stdout": "{\"archive_sha256\": \"890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235\", \"archive_bytes\": 570405234, \"selected_bytes\": 615967489, \"init_files\": 1893, \"init_bytes\": 370455688, \"init_manifest_sha256\": \"549a1696a8bc03edeea8ebde5cd270de423c1ffcad28ce79c7364c98010ba03c\", \"version\": \"Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\"}\n",
+    "stderr": ""
+  },
+  "object": {
+    "bytes": 1835912,
+    "sha256": "94c91abbe71c282a81f06533871d01b391a40061f360b5292114e33b2b7c03f8"
+  },
+  "accepted_component": true,
+  "recorded_utc": "2026-12-10 01:41:14 UTC",
+  "source_path": "verification/e107-reduced-9538/session-b95b/optimizer/reflection/ReflectionCore.lean",
+  "scope": "Generic clause-list Boolean equality reflection added to the independently verified fast arithmetic core. No canonical packed equality, numerical case, or full target acceptance is claimed."
+}

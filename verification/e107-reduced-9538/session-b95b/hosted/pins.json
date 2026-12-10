@@ -1,16 +1,16 @@
 {
   "session": "sess-20261210-0027-b95b",
-  "ready": false,
-  "status": "TRUSTED_PINS_REFRESHED_NOT_READY_FOR_SOURCE",
-  "canonical_commit": "fdafb07828e9002f5db19c3c8ac9486b0e45d3c6",
+  "ready": true,
+  "status": "ARMED_FOR_FULL_STOCK_VERIFICATION_NOT_ACCEPTED",
+  "canonical_commit": "3bc901fa14a2f0b16ad917ca4010988d06019ad8",
   "proof": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.lean",
   "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2",
   "source": {
-    "path": "verification/e107-reduced-9538/session-b95b/optimizer/trie_candidate.lean",
+    "path": "verification/e107-reduced-9538/session-b95b/hosted/proof.lean",
     "revision": "same committed workflow event SHA as the driver",
-    "bytes": 424738,
-    "sha256": "a115957fb53b6d40cc554b89eb5a0046853e49fefb6b64050da958e2acedb97e",
-    "blob": "8f055b3ce96e5221fccd86d06ef321ccd28ea6c5"
+    "bytes": 521109,
+    "sha256": "19b2e597fd1218a13de26c5414e6a6bebcc30d0552c229e07403411889816335",
+    "blob": "72c76732a8ca4425c3a714d7e4bf1a58173b2833"
   },
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean_toolchain": "leanprover/lean4:v4.33.1",
@@ -45,9 +45,10 @@
     "tools/proof_checkout.py": "a76434322d636a059bee6892d474ebcd23d03242"
   },
   "notes": [
-    "Final source and current official main must be rebound before ready=true.",
-    "Recovered workflow is intentionally outside .github/workflows, so this recovery does not activate it.",
-    "No proof claim, full-stock run, or dispatch is implied by preparing these files."
+    "Armed for verification only; this is not proof acceptance.",
+    "Candidate, driver, and pins are bound to the same workflow event commit.",
+    "All 990 cases and the packed/canonical equality must be accepted by the unchanged official checker.",
+    "Before publication, recheck current upstream and the same candidate blob on a clean submission branch."
   ],
   "pin_refresh": {
     "verified_utc": "2026-12-10 01:35:57 UTC",
@@ -78,5 +79,18 @@
       "single_proof_job_minutes": 60
     },
     "note": "This is the fully verified immutable official snapshot observed for this refresh. Recheck main when binding the final candidate; source remains provisional and ready=false."
+  },
+  "activation_refresh": {
+    "observed_utc": "2026-12-10 01:41:14 UTC",
+    "previous_canonical_commit": "fdafb07828e9002f5db19c3c8ac9486b0e45d3c6",
+    "canonical_commit": "3bc901fa14a2f0b16ad917ca4010988d06019ad8",
+    "compare_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/compare/fdafb07828e9002f5db19c3c8ac9486b0e45d3c6...3bc901fa14a2f0b16ad917ca4010988d06019ad8?per_page=1",
+    "status": "ahead",
+    "total_commits": 181,
+    "changed_files": 98,
+    "complete_file_list_below_300": true,
+    "changed_trusted_paths": [],
+    "target_proof_still_absent": "Previous exact404 plus complete comparison with no addition or change at the proof path.",
+    "nineteen_expected_blob_bindings_preserved": true
   }
 }
