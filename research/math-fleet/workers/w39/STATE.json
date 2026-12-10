@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261210t2107z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-10T21:18:00Z",
+  "updated_at": "2026-12-10T21:25:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Seek full pointwise proof/counterexample; exploit the six-witness minimizers and new exact search directions. Do not repeat completed classes or ECPP resource envelopes.",
+  "next_action": "Pursue full pointwise proof/counterexample; use certified minima and new disjoint ranges, or exploit likelihood envelopes for larger coupled supports. Do not repeat completed numerical ranges or ECPP resource envelopes.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation53 exact census of 405043 selected lifts and elementary recursive Lucas/Fermat/divisor certificates for two six-triple minimizers. Full conjecture unresolved.",
+  "research_checkpoint": "Generation 53: 405043 selected lifts, two exact six-triple minima certified by recursive Lucas/Fermat/divisor checks; safe-prefix likelihood envelopes, exact nonredundant 19-prime wheel. Full conjecture unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -217,10 +217,7 @@
     "cause": "unresolved; no usable complete log",
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/cancelled-47423765409.json"
   },
-  "operations_last_heartbeat": {
-    "commit": "b11b174478eb8ae937e7b64aaa60e339ef192464",
-    "generation": 51
-  },
+  "operations_last_heartbeat": "7dc73a5b7e7eeb2664cf9ef6c9ad1bcdbac36a6d",
   "finite_progression_union": {
     "distinct_integers": 3149727524,
     "recorded_minimum_distinct_prime_shifts": 3,
@@ -4288,5 +4285,59 @@
     "lean_verified": false,
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation53-complete-wheel2039/LUCAS-RECEIPT.json",
     "receipt_blob": "689bade2cda7a71c4ead3faa722b49e5e48ca278"
+  },
+  "generation53_safe_prefix_likelihood": {
+    "generation": 53,
+    "scope": "Safe-prefix likelihood envelope, restricted progression admissibility; written proof not independently reviewed or Lean checked",
+    "parent": "6e9ee588dad54953fc0d02d353ad58265aa5bc6e",
+    "execution": "python3 verify-wheel.py",
+    "exit_status": 0,
+    "exact_result": {
+      "M": "4252435903654246865267640279896422077916638824667830760364382",
+      "R": "2264634397982695109496485009259417931981468859958678584797059",
+      "assignments": 288,
+      "certified": "7/288",
+      "distorted_success": "1/4",
+      "exclusive_counts": [
+        7,
+        7,
+        7,
+        7,
+        14,
+        14,
+        7,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "first_failure": "3/4",
+      "predicate_checks": 5472,
+      "primes": 19,
+      "success_density_cap": "72/7",
+      "successes": 7,
+      "u": 97
+    },
+    "git_blobs": {
+      "verify-wheel.py": "dbbfbaaaa7a13e8f1ade3fc73ef84979ab014222",
+      "wheel.log": "da7fda9fb06656161157a02a7f81cc5089200e65",
+      "README.md": "5d12efeadc2ad5caa7750a142265f2d306ef012b"
+    },
+    "sha256": {
+      "verify-wheel.py": "42f81bcd0c4d9746ba7425bf8ea03d1e8af37f98dbb79982e07cde81b92d3526",
+      "wheel.log": "15a9ad494e33438dad0577d74a7c778c76e08a1c040f7038142a2e82cad68225"
+    },
+    "root_proved": false,
+    "lean_verified": false,
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation53-safe-prefix-likelihood/RECEIPT.json",
+    "receipt_blob": "a06d7805c19067876780713d21b7d3175797d4bc"
   }
 }
