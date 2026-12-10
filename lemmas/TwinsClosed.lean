@@ -7,6 +7,8 @@ import TwinScript
 import TwinsBuild
 import OMAReductions.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2_H1_R1
 
+/-! The 174 starts force a distant five-clique on one side. The Petersen
+classification of the corresponding cover gives the registered three models. -/
 namespace Cage70.Twins
 open Finset Erdos64Cage35 Cage70.Geometry Cage70.Geometry.RootDistance Cage70.PerfectStrip
 open Cage70.Petersen Cage70.Strip.Search
