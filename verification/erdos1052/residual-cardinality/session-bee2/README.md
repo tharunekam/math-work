@@ -9,3 +9,9 @@ The repair generator applies explicit adjacent-interval joins to the aggregation
 The prior session's independently checked uniform proof classifies the same four Euler balances at every admissible exponent. Its successful receipts are recorded under `../session-4d7f/uniform-finset/`. This work repairs the separate exhaustive-enumeration replay; the complete derived replay is still pending.
 
 The portable generator reproduces exactly the 71 corrected source byte strings in `source-repair.json`. The 154-module derived import plan is in `derived-module-plan.json`. All 19 pinned donor modules and all 242 private numerical declarations remain unchanged. The new `e1052-six-slot-repair-bee2.yml` workflow validates the original archive and plan, applies only these hash-bound source changes, and uses the original unmodified verifier for strict compilation, independent kernel replay and the axiom audit. It does not reuse the failed attempt to repair the driver by increasing only a budget.
+
+## Completed N7 range
+
+`ResidualEffectiveBound.six_range_7 : ResidualEffectiveBound.sixRange4d7f 7 3 = [(6, [3, 5, 13])]` has now passed the complete 407-slice replay, strict exact-type audit, axiom audit and a separate kernel replay. Its only reported axiom is `propext`. The immutable `milestones/n7/receipt.json` binds all 34 dependency modules; `n7-milestone.tar.gz` preserves all source/object bytes and the audit. The archive has SHA256 `0319acae6c59add806d925a514602d2170d61956ae663af396807f46d02a7c67`.
+
+The remaining N31, N41 and N53 closures are independent outside 11 already checked generic modules, so they are being replayed in separate stages. The four closures together contain exactly the original 142 Core modules. Their completion, the remaining 12 modules of the full packet, and the final classification audits are still pending.
