@@ -31,7 +31,7 @@ version = pinned_programs.verify_environment()
 results = Path("results").resolve()
 results.mkdir(exist_ok=True)
 targets = [(m,root/"lemmas"/(m+".lean")) for m in [
-    "ClassifierComponentObstruction","ClassifierSplit","ClassifierSmallComponent"]]
+    "ClassifierComponentObstruction","ClassifierSplit","ClassifierSmallComponent","ClassifierFibers","ClassifierFiberMoments","ClassifierFiberLevels","ClassifierExterior","ClassifierForceSizes"]]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
     "status": "IN_PROGRESS",
@@ -43,7 +43,7 @@ receipt = {
     "workflow_run": os.environ.get("GITHUB_RUN_ID"),
     "capsule_sha256": CAPSULE_SHA256,
     "source_sha256": {name: digest(path) for name, path in targets},
-    "scope": "Trace obstruction, 14+21 incidence contradiction and arithmetic for a smallest component. No claim of complete classification.",
+    "scope": "Trace obstruction, 14+21 incidence contradiction and the full two-frame force_sizes theorem for a smallest component. No claim of complete classification.",
 }
 started = time.monotonic()
 try:
