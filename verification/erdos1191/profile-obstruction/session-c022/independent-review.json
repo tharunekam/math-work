@@ -1,0 +1,377 @@
+{
+  "session_id": "sess-20261210-0111-c022",
+  "reviewer": "audit_prs",
+  "reviewed_utc": "2026-12-10T02:50:51.189330+00:00",
+  "result": "PASS",
+  "scope": "Independent review of three finite capacity and obstruction proofs for Erdos 1191. I read the source and existing final compiler and kernel receipts without rerunning Lean or changing the repository.",
+  "validation": {
+    "primary_modules": 3,
+    "strict_compiles": 3,
+    "successful_leanchecker_replays": 3,
+    "public_theorems_audited": 12,
+    "axioms_seen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "identity_check": "Recomputed source and object digests. Each matched both final receipts and each source matched the independently reviewed snapshot. Verified session, version fields, paths, commands, exit status, output and exact theorem names. The three target sources contain no proof placeholders, custom axioms, unsafe declarations or option overrides. The three earlier finite horizon bridge sources and objects still match their preceding review.",
+    "pins_from_receipts": {
+      "lean": "4.33.1",
+      "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+    }
+  },
+  "modules": [
+    {
+      "module": "lemmas.HorizonPairCapacityC022",
+      "source": {
+        "file": "coord-sep/lemmas/HorizonPairCapacityC022.lean",
+        "sha256": "63c2b6a65f1ed6a8af5f150ea099c8c6e0ef1a8d78683b2047826dacdf26aae1",
+        "git_blob_sha1": "314b253263376c5b602b4acf8fbdd9db1628b187",
+        "bytes": 4434
+      },
+      "object": {
+        "file": "coord-sep/lemmas/HorizonPairCapacityC022.olean",
+        "sha256": "b57f90e27d64cfeb0f16072b5553afff40b9ead4beb64f3068c6dd4ca29003e6",
+        "git_blob_sha1": "a38ef87a545d442b8a51645cbf9292e4abe16ed3",
+        "bytes": 148728
+      },
+      "imports": [
+        "lemmas.SeparatedHorizonCountC022"
+      ],
+      "axiom_reports": {
+        "HorizonPairCapacityC022.sum_square_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HorizonPairCapacityC022.proxy_diagonal_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HorizonPairCapacityC022.proxy_pair_capacity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HorizonPairCapacityC022.proxy_square_capacity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "receipt": {
+          "file": "joint-log/HorizonPairCapacityC022-compile.json",
+          "sha256": "4e2e56e476446112cdfb78acd96f18410d9b2af9a6296b31a7d03068d274bfb7",
+          "git_blob_sha1": "a7d12f80896f2d8838030ce77d98184b0eec81f7",
+          "bytes": 1540
+        },
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/lean-local",
+          "-DwarningAsError=true",
+          "-R",
+          "/workspace/scratch/be1be249ffd4/coord-sep",
+          "-o",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/HorizonPairCapacityC022.olean",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/HorizonPairCapacityC022.lean"
+        ],
+        "exit_code": 0,
+        "started_utc": "2026-12-10T02:47:28.162712+00:00",
+        "stderr_empty": true,
+        "source_and_object_matched": true
+      },
+      "kernel": {
+        "receipt": {
+          "file": "joint-log/HorizonPairCapacityC022-kernel.json",
+          "sha256": "1cd6691412d5f1e72e74fdd63fb6b2ef538b7088ecc0f80b8cf4f4829b8dc352",
+          "git_blob_sha1": "ac14cf7326d189edd64c27b62b88a1055bf71310",
+          "bytes": 2119
+        },
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+          "--verbose",
+          "lemmas.HorizonPairCapacityC022"
+        ],
+        "exit_code": 0,
+        "started_utc": "2026-12-10T02:47:39.075671+00:00",
+        "stderr_empty": true,
+        "source_and_object_matched": true
+      }
+    },
+    {
+      "module": "lemmas.HorizonBlockCapacityC022",
+      "source": {
+        "file": "coord-sep/lemmas/HorizonBlockCapacityC022.lean",
+        "sha256": "d8ec05d6664b109e09ff843666ae8cda3475a4f66ddc202afec4080d93deb269",
+        "git_blob_sha1": "ce61b9120c918b917cac3e9d6c404b3444261f62",
+        "bytes": 3942
+      },
+      "object": {
+        "file": "coord-sep/lemmas/HorizonBlockCapacityC022.olean",
+        "sha256": "05b6e3457c3ff292562eede556327904dad8ea0f2acca49a2c8f3c813bee6890",
+        "git_blob_sha1": "fc243563f19bb43c54f182fd8cd1f77b66a3e087",
+        "bytes": 137936
+      },
+      "imports": [
+        "lemmas.ShortGapBudgetC022",
+        "lemmas.AssignedHorizonMassCCA8"
+      ],
+      "axiom_reports": {
+        "HorizonBlockCapacityC022.remote_pair_card_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HorizonBlockCapacityC022.block_second_moment_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HorizonBlockCapacityC022.low_pair_mass_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "receipt": {
+          "file": "joint-log/HorizonBlockCapacityC022-compile.json",
+          "sha256": "3636adbd74beb132b949c243cef2c0fc081dc4c6ec36afa8de08f57af6f67253",
+          "git_blob_sha1": "63d3b79574e0e14113bcce36b5d7e81eafd09a89",
+          "bytes": 1445
+        },
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/lean-local",
+          "-DwarningAsError=true",
+          "-R",
+          "/workspace/scratch/be1be249ffd4/coord-sep",
+          "-o",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/HorizonBlockCapacityC022.olean",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/HorizonBlockCapacityC022.lean"
+        ],
+        "exit_code": 0,
+        "started_utc": "2026-12-10T02:47:47.826181+00:00",
+        "stderr_empty": true,
+        "source_and_object_matched": true
+      },
+      "kernel": {
+        "receipt": {
+          "file": "joint-log/HorizonBlockCapacityC022-kernel.json",
+          "sha256": "b32f52515fb72bd0c92eb6fbe64257a72124cbf7535b92f7a1b2ea2669447206",
+          "git_blob_sha1": "5ff2401195e2fc968a491930d589c95efccb65b6",
+          "bytes": 2122
+        },
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+          "--verbose",
+          "lemmas.HorizonBlockCapacityC022"
+        ],
+        "exit_code": 0,
+        "started_utc": "2026-12-10T02:47:50.089156+00:00",
+        "stderr_empty": true,
+        "source_and_object_matched": true
+      }
+    },
+    {
+      "module": "lemmas.CoarseHorizonObstructionC022",
+      "source": {
+        "file": "coord-sep/lemmas/CoarseHorizonObstructionC022.lean",
+        "sha256": "aa34ada2d4c30a3b73795d4b4f13cf0fc3dabaa77ff4e545ecb9ae483a1d7154",
+        "git_blob_sha1": "b841efdd13ddae46a1c68679dbfb3721a748ce72",
+        "bytes": 6400
+      },
+      "object": {
+        "file": "coord-sep/lemmas/CoarseHorizonObstructionC022.olean",
+        "sha256": "3b620764ea2ae15fe9f6d5c0a6bad2c2c1a0b37f76bafaed7a45c135914e56c5",
+        "git_blob_sha1": "ea0b1edaa12d88f4074d05c0273f0dc5c2b64581",
+        "bytes": 324104
+      },
+      "imports": [
+        "lemmas.ProfileHorizonBridgeC022",
+        "lemmas.HorizonPairCapacityC022",
+        "lemmas.HorizonBlockCapacityC022"
+      ],
+      "axiom_reports": {
+        "CoarseHorizonObstructionC022.bin_covers": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CoarseHorizonObstructionC022.necessary_slack": [
+          "propext"
+        ],
+        "CoarseHorizonObstructionC022.remove_scale": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CoarseHorizonObstructionC022.test_requires_weight": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CoarseHorizonObstructionC022.coarse_test_obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "receipt": {
+          "file": "joint-log/CoarseHorizonObstructionC022-compile.json",
+          "sha256": "624f2b5d9a9b10c6fd343d29052e79aee212e18af68132945031d921d9ce1990",
+          "git_blob_sha1": "48f702b0115207252323195f37634bec9dca2538",
+          "bytes": 1629
+        },
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/lean-local",
+          "-DwarningAsError=true",
+          "-R",
+          "/workspace/scratch/be1be249ffd4/coord-sep",
+          "-o",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/CoarseHorizonObstructionC022.olean",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/CoarseHorizonObstructionC022.lean"
+        ],
+        "exit_code": 0,
+        "started_utc": "2026-12-10T02:48:59.177375+00:00",
+        "stderr_empty": true,
+        "source_and_object_matched": true
+      },
+      "kernel": {
+        "receipt": {
+          "file": "joint-log/CoarseHorizonObstructionC022-kernel.json",
+          "sha256": "8307ecf72f6afcfa25ea88438512b070b32dc8ded431caceab8b10aa7cc7c4e2",
+          "git_blob_sha1": "3834ed5b9327bf85d7aa067f5b5cb635e979c7eb",
+          "bytes": 2135
+        },
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+          "--verbose",
+          "lemmas.CoarseHorizonObstructionC022"
+        ],
+        "exit_code": 0,
+        "started_utc": "2026-12-10T02:49:23.000061+00:00",
+        "stderr_empty": true,
+        "source_and_object_matched": true
+      }
+    }
+  ],
+  "preceding_bridge_review": {
+    "file": "joint-review-c022.json",
+    "sha256": "2a568d25deea0bc6189ad5d4ac16aeac0ece8697349f2dfcfe531e76405e0f02",
+    "git_blob_sha1": "2b5157dea4a16a1472f43a7e592aab11694ad526",
+    "bytes": 24179
+  },
+  "supporting_sources": [
+    {
+      "file": "coord-sep/lemmas/ProfileHorizonBridgeC022.lean",
+      "sha256": "dfe7719a604570020d1390fb3ed994f3f3c4419a717b2db0f58a06aa7a50a8d3",
+      "git_blob_sha1": "834fd4eae1419a31c1910f8ad950076e360f0353",
+      "bytes": 8483
+    },
+    {
+      "file": "coord-sep/lemmas/SeparatedHorizonCountC022.lean",
+      "sha256": "d99a901bd978bbb2b3edb9b2c45345e6ee09cd48f407aff152ef46ef8db6f2e7",
+      "git_blob_sha1": "3df3b9af7aaf8ffe2cba66003cef6968ca988ef8",
+      "bytes": 5996
+    },
+    {
+      "file": "coord-sep/lemmas/AssignedHorizonConcentrationCCA8.lean",
+      "sha256": "9192f865f6e160b453c67914f327d889b79deb0667a5d68c316ee6628a2404cb",
+      "git_blob_sha1": "b52868d64da192d31393c219de6fb6fef1645bd4",
+      "bytes": 7830
+    },
+    {
+      "file": "coord-sep/lemmas/AssignedHorizonMassCCA8.lean",
+      "sha256": "63d84beac948f808e7380d962ec9014636e473e612bf42fa2f013e9d36d6f2b8",
+      "git_blob_sha1": "23f24e2e6e169517b462188520be11643e705e47",
+      "bytes": 10180
+    },
+    {
+      "file": "coord-sep/lemmas/AssignedProxyWeightCCA8.lean",
+      "sha256": "daeb8c970ea177c3f83486f98f84be3cf777e3f9f1a055179590a9c46f94458b",
+      "git_blob_sha1": "84103cfe33436ee9bbdfd8517f51c08d936a1d96",
+      "bytes": 7355
+    },
+    {
+      "file": "coord-sep/lemmas/WeightedSidonBridgeC022.lean",
+      "sha256": "da879e5b18b1da3e2a54878c164897e1dbcb7244b2de03cd25c0cb1f98c204a3",
+      "git_blob_sha1": "a5f454838edd0c0b383b06fd2a8bb6820ad6d3f5",
+      "bytes": 4589
+    },
+    {
+      "file": "coord-sep/lemmas/ShortGapBudgetC022.lean",
+      "sha256": "9fc8440b2ee09a107ac6b20caf17f97facb92b4fc44564cf453447f0186f2999",
+      "git_blob_sha1": "321f31feaf99d0bdf028b395dcfdf0023881761f",
+      "bytes": 2692
+    },
+    {
+      "file": "coord-sep/lemmas/WeightedSumsetLowerC022.lean",
+      "sha256": "7427b6510e5a466353d737055d40284886439b7ecd5e16d030b02329e1cd8c40",
+      "git_blob_sha1": "1b76eaf9d91b8d34a2c98353c0adb7edc0d48028",
+      "bytes": 6600
+    },
+    {
+      "file": "coord-sep/lemmas/WeightedFiberCauchyC022.lean",
+      "sha256": "c0b06193834ad8b8cab9f548ed1ad3ff723e3952065bada87ea2c70009e90653",
+      "git_blob_sha1": "fb3fb5ed6b6b823cf0b63c86bd20920ba89986fc",
+      "bytes": 4369
+    }
+  ],
+  "superseded_diagnostics": [
+    {
+      "receipt": {
+        "file": "joint-log/CoarseHorizonObstructionC022-compile-diagnostic-1796870859.json",
+        "sha256": "cad39b27687e7d49ece6298da994936849a56dc4740dc10d396b1ec4db05d870",
+        "git_blob_sha1": "05f594aa266590ab0785f3f8bf43e5a536df8f83",
+        "bytes": 1575
+      },
+      "exit_code": 1,
+      "source_sha256": "8feafb5479c110e1d36a6f5ed1bcfc52e6db11516473fe97cc75371f53b234ab",
+      "sample": "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/CoarseHorizonObstructionC022.lean:26:4: error: omega could not prove the goal:",
+      "superseded": true
+    },
+    {
+      "receipt": {
+        "file": "joint-log/HorizonBlockCapacityC022-compile-diagnostic-1796870861.json",
+        "sha256": "89eeea05499cda01b38db9f45d29fbfb640edb9059743450a973e4ed84499280",
+        "git_blob_sha1": "d3f3a7eb70aebbb73d4dbb1b664bf1c04c898ea6",
+        "bytes": 1885
+      },
+      "exit_code": 1,
+      "source_sha256": "5e834f771fc663a81539007b83edd139bea8e5700dfa4e1fbd0f99c084f877f7",
+      "sample": "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/HorizonBlockCapacityC022.lean:46:34: error: unsolved goals",
+      "superseded": true
+    }
+  ],
+  "diagnostic_note": "Earlier drafts of HorizonBlockCapacityC022 and CoarseHorizonObstructionC022 failed compilation on different source digests. All final strict compilation and kernel receipt pairs match the reviewed digests.",
+  "formula_review": {
+    "notation": "All values are natural. Write w(a)=Nat.sqrt(D²/a), W=Σ_P w, V=Σ_P w², M=w(m), n=Σ_i |R_i|, Z=Σ_i |R_i|², Q=binCount(2H−1,K). The endpoint sum at N is Σ_(1≤d≤N) Nat.sqrt(N/b(d)).",
+    "HorizonPairCapacityC022": [
+      "A constant color in the fiber identity gives W²=V+2·pairMass(incPairs P,w). Every increasing pair is counted once in pairMass. The sum uses all low pairs, without remote labels or separation filtering.",
+      "Positive marks satisfy w(a)≤D by a·w(a)²≤D². Thus V≤DW. For a≤4^J the assigned horizon is among the J+1 powers from 1 through 4^J.",
+      "Use assigned_four_power_concentration with internal threshold U and denominator 1. The correction coefficient is 1·U−U=0. The cap endpointMass b (4^j)≤U4^j for all j≤J therefore yields pairMass≤4D²U(J+1), hence W²≤DW+8D²U(J+1). The internal threshold here does not constrain the p and q used by the strict test."
+    ],
+    "HorizonBlockCapacityC022": [
+      "All increasing pairs within remote blocks have positive gaps ≤H. Consistency supplies uniqueness of marked gaps, while disjoint mark membership recovers the tag even if windows overlap. Thus the total number of tagged increasing pairs is ≤H.",
+      "Summing d²=d+2·choose(d,2) over the blocks gives Z≤n+2H. The diagonal n must be retained, including for singleton blocks.",
+      "The short-gap bound applies to every increasing low pair since the upper endpoint is ≤H. With w≤M this gives 2·pairMass≤2HM² and hence W²≤V+2HM². This second square bound has a different role from the mean-dependent bound above."
+    ],
+    "CoarseHorizonObstructionC022": [
+      "Q=⌈(2H−1)/(K+1)⌉ with natural subtraction. For K≥1, 2H−1≤Q(K+1)≤2QK gives H≤QK by integrality. Positive H ensures Q≥1.",
+      "For W≤2F, use Z≤n+2H. The term nW² is bounded by Q(nV+2nKM²), using the low-pair estimate. The term 2HW² is bounded by 4QKWF. Their sum is at most Q[(n+2K)V+2(n+K)KM²+4KWF]. Multiplication by q and addition of the nonnegative horizon cost contradict the strict test. Thus 2F<W.",
+      "For T≥1, TD<W implies (T−1)D<W−D and W>0. Multiplying gives T(T−1)D²<W(W−D)≤8D²U(J+1). Strict multiplication reflection yields T(T−1)<8U(J+1). There is no assumption of division by positive D. D=0 cannot satisfy the premises together.",
+      "At F=4(s+1)D, set T=8(s+1). The exact conclusion is 8(s+1)(8(s+1)−1)<8U(J+1), equivalently (s+1)(8(s+1)−1)<U(J+1). The strict inequality and both factors of 8 are preserved."
+    ]
+  },
+  "assumptions_and_limits": {
+    "test": "Q[q((n+2K)V+2(n+K)KM²+4KWF)+16KD²(p(J+1)+(qU−p)(r−1))]<qW²Z",
+    "arbitrary_allowance": "The necessary inequality 2F<W assumes Consistent b, H,K,m>0, marked P in [m,H], disjoint tagged marked R_i in (B_i,B_i+H] and the strict test. It requires neither a bound on endpoint means nor a prefix estimate, H≤B_i, p≤qU or a forward cap proof. The discarded correction is nonnegative under natural arithmetic.",
+    "coarse_specialization": "The quadratic obstruction further assumes H≤4^J, the endpoint cap through J, and the specific coarse allowance 4(s+1)D. Positive K is explicit. The three modules make no claim for K=0.",
+    "interpretation": "With bounded U, the numerical inequality restricts s+1 to order at most the square root of J+1. Linear growth in J cannot meet this coarse test along an unbounded sequence under those assumptions. This is a consequence of the finite inequality. The modules do not formalize a limit theorem.",
+    "remaining_scope": "This is a necessary condition for one sufficient test. It does not show that smaller separations work or fail, exclude a stronger profile with smaller allowance, bound actual good-horizon counts from above, establish the endpoint cap, or resolve the registered Erdos problem."
+  },
+  "issues": []
+}
