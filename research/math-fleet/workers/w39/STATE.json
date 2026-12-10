@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261210t1106z",
+  "run_id": "w39-recovery-20261210t1207z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-10T11:23:05.180Z",
+  "updated_at": "2026-12-10T12:13:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 44,
-  "operations_claim_commit": "39f26383b5945c72e3b23b16dcb4f3e4a238a899",
+  "operations_generation": 45,
+  "operations_claim_commit": "1f0d30fb6f56b3254277388f53f8a8cc6ba5c922",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Review generation44 symbolic proofs independently; investigate unrestricted graph structure or a genuinely different full-target approach. Do not repeat completed numerical ranges or ECPP.",
+  "next_action": "Independently review hub–tail argument and investigate unrestricted obstruction or full-target approach. Do not repeat completed numerical ranges or ECPP.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 44: D=6 arbitrary exact extra parts q (unbounded powers and support cardinalities), max intersection degree four; D=12 arbitrary exact q powers, max degree two, charged q=5/25 family. All support primes >=5. 1815+290+89 rows independently cross-checked. Full conjecture unresolved.",
+  "research_checkpoint": "Generation 45: hub–tail progression admissibility for cores 6 and 12 with unrestricted full graph degree, arbitrary exact powers, explicit uniform log capacity, residual local cavity criteria. Full conjecture unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -2666,5 +2666,39 @@
     "limitations": "Exact q graph degree <=2; no full proof, independent analytical review, or Lean verification.",
     "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation44-core12-powers/README.md",
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation44-core12-powers/RECEIPT.json"
+  },
+  "generation45_hub_tail": {
+    "generation": 45,
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation45-hub-tail-admissibility/README.md",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation45-hub-tail-admissibility/RECEIPT.json",
+    "claim_commit": "1f0d30fb6f56b3254277388f53f8a8cc6ba5c922",
+    "scope": "Hub-tail progression admissibility for cores 6 and 12, arbitrary full intersection degree, arbitrary powers",
+    "root_proved": false,
+    "lean_verified": false,
+    "independent_analytical_review": false,
+    "git_blobs": {
+      "README.md": "161477b578f734daca0ac8641805519a67844fa4",
+      "verify.mjs": "857c9be0c528ec2517b32f5fb3c2ab7fb2f52dd9",
+      "cross.mjs": "91ecd4d43cd19e5bcc493877c2cabeeb1ed57701",
+      "verify.log": "6ccd1a4afe8eac08e181c64d2c3b6f41d9b39db6",
+      "cross.log": "9355fc55ce4391fb81138ca7416fdfb2a5a86dc6",
+      "RECEIPT.json": "caacaf9a6a37a087275c01c440715afe1424ce1f"
+    },
+    "arithmetic_checks": [
+      {
+        "status": "PASS",
+        "logarithm_rows": 240,
+        "degree_rows": 127,
+        "threshold_rows": 72,
+        "examples": 2
+      },
+      {
+        "status": "PASS",
+        "logarithm_rows": 240,
+        "degree_rows": 127,
+        "threshold_rows": 72,
+        "examples": 2
+      }
+    ]
   }
 }
