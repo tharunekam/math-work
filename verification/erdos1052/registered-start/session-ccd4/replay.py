@@ -15,7 +15,7 @@ MODULES = ["WitegFiniteAbundance", "TagCancellation", "WitegRefinedTagMass",
            "WitegStripSupport", "WitegOrdinaryCapacity", "WitegDonorFilter",
            "WitegPrimeFilter", "WitegSaturatedLedger", "RegisteredBridge",
            "WitegRegisteredStart"]
-EXPECTED = "9bf3864126d69d4942c2ccd8b4cb5fd5f448b10ba61581705bfa00acee487f55"
+EXPECTED = "a60038efb4d5b3830b4c9cc253bd4e6269d1562f2b4cdaac36ffa42bfcdac6f4"
 ORIGINAL = "f371fa4ed8feea9b429555ae350a7f569f2f0531cb239898925fe47974feed9c"
 LEAN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 THEOREM = "WitegRegisteredStart.initial_state"
@@ -47,7 +47,7 @@ def main():
     def statement(data):
         return data.split(b"theorem initial_state", 1)[1].split(b" := by", 1)[0]
     assert statement(original) == statement(repaired), "initial_state signature changed"
-    assert git(candidate, "hash-object", "lemmas/WitegRegisteredStart.lean") == "cbc5a869b65a0188265c3b43689a6e82c40279f1"
+    assert git(candidate, "hash-object", "lemmas/WitegRegisteredStart.lean") == "a65cc05dbfa12512e6a66ff37c9c9033453b9730"
     assert git(candidate, "rev-parse", "HEAD") == os.environ["GITHUB_SHA"], "candidate differs from triggering commit"
     version = subprocess.check_output(["lean", "--version"], cwd=formal, text=True).strip()
     assert LEAN in version, version

@@ -104,8 +104,9 @@ theorem initial_state {n w z : ℕ} (unit : Erdos1052.IsUnitaryPerfect n)
     · exact (Nat.dvd_prime hz).mp
   · exact fun q hq => (pool q hq).2
   · exact fun q hq t => (Nat.dvd_prime (pool q hq).1).mp
-  · simpa only [d,OrdinaryProduct.strip,MonoidHom.comp_apply,
-      OrdinaryProduct.removePrime,WitegStripSupport.residual,Nat.mul_assoc] using form
+  · have hd : d p = WitegStripSupport.residual w z (p+1) := rfl
+    rw [hd]
+    simpa only [Nat.mul_assoc] using form
 
 #print axioms initial_state
 end WitegRegisteredStart
