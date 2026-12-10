@@ -1,0 +1,60 @@
+{
+  "session": "sess-20261210-0037-a639",
+  "scope": "Native strict compilation of the unchanged inherited Lift module plus isolated Finset/List diagnostics. No proof of the full CRT-dependent candidate is claimed.",
+  "full_candidate_compiled": false,
+  "environment_receipt_blob": "352eea03eed1c59935eeb890e8004976c56e3dda",
+  "strict_lift": {
+    "module": "SunCoreLiftA62e",
+    "git_blob": "174d25b2e6d0d5ed0aa4d2fe65cd6b38250d72ae",
+    "source_sha256": "9bdb8692e9a5e31dd08dc7bea781b559da25f63b5e60e45b0c0a304484e8be3e",
+    "command": [
+      "/workspace/scratch/3f1898b75758/mathlib-runtime/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-DElab.async=false",
+      "-DmaxHeartbeats=4000000",
+      "-DmaxRecDepth=4096",
+      "--json",
+      "--root=.",
+      "-o",
+      "/workspace/scratch/3f1898b75758/core-seed/SunCoreLiftA62e.olean",
+      "SunCoreLiftA62e.lean"
+    ],
+    "cwd": "/workspace/scratch/3f1898b75758/core-seed",
+    "lean_path": "/workspace/scratch/3f1898b75758/core-seed:/workspace/scratch/3f1898b75758/mathlib-project/.lake/build/lib/lean:/workspace/scratch/3f1898b75758/mathlib-project/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/3f1898b75758/mathlib-project/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/3f1898b75758/mathlib-project/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/3f1898b75758/mathlib-project/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/3f1898b75758/mathlib-project/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/3f1898b75758/mathlib-project/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/3f1898b75758/mathlib-project/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/3f1898b75758/mathlib-project/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 3.071,
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "cache_module_count": 619,
+    "cache_manifest_sha256": "a46aa1dadf5b07bd32012a6a3411131722f0f9141f8e6b03460101987cc228bb",
+    "object_sha256": "56228c270339ce372eaa88c7598179a4f781ba4481ff2f6bf8ece412016d5784"
+  },
+  "finset_probe": {
+    "source": "import SunCoreLiftA62e\nimport SunCoreDataBridgeA62e\nimport lemmas.SunCoreCapacityA639\n\n/-! Isolated Finset/List bridge diagnostics; no claims about an actual CRT domain. -/\nnamespace SunCoreSurvivorsA639FinsetProbe\n\nopen SunCoreLiftA62e SunPeelingCertificateA639\n\nprivate def mixedRows : List Row :=\n  coreRows.filter (fun row => !(isPure row))\n\nprivate def badCore (forbidden : ℕ → ℕ) (row : Row) (b : Fin 2027025) : Bool :=\n  decide (b.val % row.2 = forbidden row.1 % row.2)\n\nprivate noncomputable def safeCore (forbidden : ℕ → ℕ)\n    (S : Finset (Fin 2027025)) : List (Fin 2027025) :=\n  SunDigitPeelingA639.surviving S.toList mixedRows (badCore forbidden)\n\nnoncomputable def coreSeeds (forbidden : ℕ → ℕ) (S : Finset (Fin 2027025)) : List ℕ :=\n  (safeCore forbidden S).map Fin.val\n\ntheorem countP_transfer (forbidden : ℕ → ℕ) (S : Finset (Fin 2027025)) (row : Row) :\n    494208 * S.toList.countP (badCore forbidden row) ≤\n      SunCoreDataBridgeA62e.gcdWeight row * S.toList.length ↔\n    494208 * (S.filter (fun b => b.val % row.2 = forbidden row.1 % row.2)).card ≤\n      SunCoreDataBridgeA62e.gcdWeight row * S.card := by\n  change 494208 * S.toList.countP\n    (fun b => decide (b.val % row.2 = forbidden row.1 % row.2)) ≤ _ ↔ _\n  rw [countP_toList_eq_card_filter, Finset.length_toList]\n\ntheorem nodup_probe (forbidden : ℕ → ℕ) (S : Finset (Fin 2027025)) :\n    (coreSeeds forbidden S).Nodup := by\n  unfold coreSeeds\n  apply List.Pairwise.map (fun b : Fin 2027025 => b.val)\n    (fun x y (different : x ≠ y) same => different (Fin.ext same))\n  exact SunDigitPeelingA639.surviving_nodup S.toList mixedRows\n    (badCore forbidden) S.nodup_toList\n\ntheorem count_probe (forbidden : ℕ → ℕ) (S : Finset (Fin 2027025))\n    (lower : 494208 ≤ S.card)\n    (capacities : ∀ row ∈ mixedRows,\n      494208 * S.toList.countP (badCore forbidden row) ≤\n        SunCoreDataBridgeA62e.gcdWeight row * S.toList.length) :\n    735 ≤ (coreSeeds forbidden S).length := by\n  have size_lower : 494208 ≤ S.toList.length := by\n    simpa only [Finset.length_toList] using lower\n  have sum_weight : (mixedRows.map SunCoreDataBridgeA62e.gcdWeight).sum = 493473 :=\n    SunCoreDataBridgeA62e.gcd_mixed_budget\n  have budget : (mixedRows.map SunCoreDataBridgeA62e.gcdWeight).sum ≤ 494208 := by\n    rw [sum_weight]\n    decide\n  have count : 494208 - (mixedRows.map SunCoreDataBridgeA62e.gcdWeight).sum ≤\n      (safeCore forbidden S).length :=\n    SunCoreCapacityA639.normalized_survivor_count S.toList mixedRows\n      (badCore forbidden) SunCoreDataBridgeA62e.gcdWeight 494208\n      (by decide) size_lower capacities budget\n  rw [sum_weight] at count\n  simpa only [coreSeeds, List.length_map] using count\n\ntheorem mixed_safe_probe (forbidden : ℕ → ℕ) (S : Finset (Fin 2027025))\n    (b : ℕ) (hb : b ∈ coreSeeds forbidden S) :\n    b < 2027025 ∧\n      ∀ row ∈ coreRows, isPure row = false → b % row.2 ≠ forbidden row.1 % row.2 := by\n  obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hb\n  have surviving := (SunDigitPeelingA639.mem_surviving\n    S.toList mixedRows (badCore forbidden) x).mp hx\n  refine ⟨x.isLt, ?_⟩\n  intro row hr hp\n  have hrow : row ∈ mixedRows := List.mem_filter.mpr ⟨hr, by simp only [hp, Bool.not_false]⟩\n  have avoided := surviving.2 row hrow\n  exact of_decide_eq_false avoided\n\nend SunCoreSurvivorsA639FinsetProbe\n",
+    "result": {
+      "source_sha256": "88257316bd8a9f7c09f3c0db07074b2ca68bc915fdf6d9769d5a45d7879dd92a",
+      "command": [
+        "/workspace/scratch/3f1898b75758/mathlib-runtime/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--json",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "--root=.",
+        "-o",
+        "/workspace/scratch/3f1898b75758/core-seed/GenericFinsetDiagnostics.olean",
+        "GenericFinsetDiagnostics.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.962,
+      "stdout": "",
+      "stderr": "",
+      "object_sha256": "ba2ab38d681d4dc8539a90f73068dffbead0e6cbfa29025db5b6157ef5d6c560"
+    }
+  }
+}
