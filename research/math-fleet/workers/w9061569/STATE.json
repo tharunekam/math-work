@@ -9,9 +9,9 @@
   "target": "For each positive real c, infinitely many n have R(C4,K1,n) ≤ n + sqrt(n) − c.",
   "prize_usd": 100,
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
-  "previous_generation": 21,
-  "previous_checkpoint": "11f3328ef1c8770a549cfd7b1690904121b27fa0",
-  "coordination": "G22 same designated owner confirmed at revision 5999, expiry 2026-12-10T16:14:58.322317Z. No additional lease renewal confirmed.",
+  "previous_generation": 22,
+  "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
+  "coordination": "G23 acquired after G22 expiry by guarded stock planner run 48590639897; registry revision 6000 readback confirms owner and expiry 2026-12-10T17:46:40.582928Z. Registry checkpoint still old until separate guarded heartbeat succeeds.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -769,7 +769,7 @@
       "lean": "1a3072dfcd1bc9ac49a14cb7da50967dcf948748",
       "workflow": "804a84f2c2eed42b67250b91ca99850b69c2d2d5",
       "source_blob": "530bb83c6a8676778593facf6611342b88457fe9",
-      "status": "new checker requested by push; run not yet visible, do not duplicate",
+      "status": "success; exact compiler output and immutable/current bytes compared",
       "scope": "Exact fourth-walk common-leave bound rules out growing ell by two-bad-neighbor injection; together with rich fan, all s<t²+1 excluded at fixed even t>=4. Endpoint exactifies and completes to polarity by adding an absolute point and t-1 neighbors. Endpoint attained for even prime powers. Root open.",
       "audit": {
         "graphs": 194,
@@ -780,8 +780,30 @@
         "endpoint_controls": 22,
         "repeat_byte_identical": true,
         "source_sha256": "41699752effeb90f1e685a57b2c2b0c00fd630a52238efd37255ca5d9c9ad7f6",
-        "result_sha256": "06cbcfb9e7a8d73ce483e8f8f894ce22c08abdb864d0f5ca0f6b9b0a3864ed05"
-      }
+        "result_sha256": "06cbcfb9e7a8d73ce483e8f8f894ce22c08abdb864d0f5ca0f6b9b0a3864ed05",
+        "source_blob": "4d737e498afd6470b0b66f4555dbb30600d20f24",
+        "result_blob": "e67d1d6f7896bc8d7f208f8b86fc390c160ff3af",
+        "remote_source_and_result_match_local": true
+      },
+      "run": 48590120077,
+      "job": 149307389676,
+      "source_sha256": "f8b00fea790cbd4de558f1c2278bdf500034a85f6d18f15ffa2785670212ad61",
+      "receipt": "verification/g23/fourth-walk-rich-fan-and-original-receipts.json",
+      "declarations": 6
+    },
+    "g23_acquisition": {
+      "run": 48590639897,
+      "job": 149309254663,
+      "request": "f374c6ad8cf7d742d0e20de4bd642d9bb3f07d5f",
+      "status": "success; actual registry readback verified",
+      "revision": 6000,
+      "expires_at": "2026-12-10T17:46:40.582928Z"
+    },
+    "g23_verified_receipts": {
+      "commit": "ff7e44433d0e2b610bc0e2d70847b89a3d684384",
+      "path": "verification/g23/fourth-walk-rich-fan-and-original-receipts.json",
+      "declarations": 25,
+      "scope": "All ten original G16 declarations and fifteen rich-fan/fourth-walk declarations, actual compiler exit zero, permitted axioms, exact dependency pins, exact source immutable/current bytes."
     }
   },
   "results": [
@@ -1050,12 +1072,29 @@
       "receipt": "verification/g22/paired-surplus-budget-and-original-receipts.json",
       "original_ten_revalidated": true,
       "independent_sha256": true
+    },
+    "g22_rich_fan": {
+      "run": 48586328085,
+      "job": 149293687108,
+      "status": "success",
+      "declarations": 9,
+      "source_blob": "8d60a8f7a72b6b1d4c42ca17d5e01b460e0c6c85",
+      "receipt": "verification/g23/fourth-walk-rich-fan-and-original-receipts.json"
+    },
+    "g23_fourth_walk": {
+      "run": 48590120077,
+      "job": 149307389676,
+      "status": "success",
+      "declarations": 6,
+      "source_blob": "530bb83c6a8676778593facf6611342b88457fe9",
+      "source_sha256": "f8b00fea790cbd4de558f1c2278bdf500034a85f6d18f15ffa2785670212ad61",
+      "receipt": "verification/g23/fourth-walk-rich-fan-and-original-receipts.json"
     }
   },
   "next_action": [
-    "Recheck ownership and stock planner; G22 recorded expiry 2026-12-10T16:14:58.322317Z, no new extension confirmed.",
-    "Inspect actual fourth-walk checker and archive receipt, synchronize local audit source/results if authorized.",
-    "Move beyond s=t²+1 and near-projective histograms toward actual H2 scale; endpoint attained, do not seek to exclude it universally."
+    "Recheck G23 registry checkpoint after guarded stock planner; no duplicate acquisition or checker.",
+    "All fixed s<t²+1 near-plane histograms now excluded by combined rich-fan and fourth-walk proof. The endpoint completes to a polarity and is attained for even prime powers. Move to s>t²+1 or actual H2 minimum-degree orders, and retain distinction from root.",
+    "Preserve W103 intake and W121 live ownership; signed endpoints inaccessible."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1161,18 +1200,25 @@
       "result_blob": "72d4e6988b32be12be1de442d5b3478fc9e6061d",
       "execution": "exact JS audit executed twice byte-identically; 8598 genuine C4-free controls incl 8490 irregular; 50896 fan capacities, 38211 commutators, one positive reciprocal graph control (shared hub), 4166 directed supports, 53508 quotient shifts",
       "passed": true
+    },
+    "g23_fourth_walk": {
+      "command": "OPENBLAS_NUM_THREADS=1 python fourth_walk_completion_audit.py | cmp - fourth_walk_completion_audit.json",
+      "source_blob": "4d737e498afd6470b0b66f4555dbb30600d20f24",
+      "result_blob": "e67d1d6f7896bc8d7f208f8b86fc390c160ff3af",
+      "passed": true,
+      "repeat_byte_identical": true
     }
   },
-  "successor": "G22 same designated label w9061569-erdos552-lattice-20261207t0101z; respect expiry and any intervening owner.",
-  "generation": 22,
+  "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
+  "generation": 23,
   "current_scope": "Fourth-walk common-leave separation and exact endpoint projective polarity completion; root open.",
   "most_recent_pinned_check": {
-    "run": 48570729564,
-    "job": 149237710346,
+    "run": 48590120077,
+    "job": 149307389676,
     "status": "success",
-    "declarations": 7,
-    "source_commit": "9766c460b627397d88491a6bc697bb7041e65c1d",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g22/paired-surplus-budget-and-original-receipts.json"
+    "declarations": 6,
+    "source_commit": "804a84f2c2eed42b67250b91ca99850b69c2d2d5",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g23/fourth-walk-rich-fan-and-original-receipts.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
