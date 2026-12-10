@@ -1,7 +1,7 @@
-name: Replay exact Erdős 64 longest-path R2 and four branches against the current guarded stock checker
+name: Erdős 64 packed capacity H3 exact stock replay
 on:
   push:
-    branches: [verification/e64-longest-path-r2-current-stock-20261209t2147z]
+    branches: [verification/e64-h3-packed-stock-20261210]
     paths:
       - '.github/workflows/w9061608-path-split-stock.yml'
       - 'research/math-fleet/workers/w9061608/path-reduction/**'
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [short, spanning, intermediate]
+        group: [spanning]
     runs-on: windows-2025-vs2026
     timeout-minutes: 150
     env:
@@ -28,7 +28,9 @@ jobs:
         with:
           path: harness
           persist-credentials: false
-          sparse-checkout: research/math-fleet/workers/w9061608
+          sparse-checkout: |
+            research/math-fleet/workers/w9061608
+            cleanup/e64-h3-packed-capacity
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
@@ -53,6 +55,26 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Stage only the prefix-accepted H3 candidate and authenticate it
+        shell: pwsh
+        run: |
+          @'
+          from pathlib import Path
+          from hashlib import sha256
+          import json
+          source = Path("harness/cleanup/e64-h3-packed-capacity/Candidate.lean").read_bytes()
+          assert len(source) == 357451
+          assert sha256(source).hexdigest() == "650ecd83f0998d553dd55e851955b0e270a394711f6bf166b02dd85669aa3ab8"
+          root = Path("harness/research/math-fleet/workers/w9061608/path-reduction")
+          manifest = root / "manifest.json"
+          data = json.loads(manifest.read_bytes())
+          item = data["files"][3]
+          assert item["path"] == "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H3.lean"
+          (root / item["path"]).write_bytes(source)
+          item.update(bytes=len(source), sha256=sha256(source).hexdigest())
+          manifest.write_text(json.dumps(data, indent=2)+"\n", encoding="utf-8")
+          '@ | python -X utf8 -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Verify the clean tree and restore the exact toolchain
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/path-stock/prepare.py platform
       - name: Install the POSIX tools used by the unchanged checker
