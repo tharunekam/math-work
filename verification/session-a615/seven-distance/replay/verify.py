@@ -99,7 +99,7 @@ del os.environ["GH_TOKEN"]
 work = root / "verification/session-a615/perfect/fast"
 twins = root / "verification/session-a615/seven-distance/replay"
 targets = [(m, work/(m+".lean")) for m in ("SparseBounds","SparseRules")]
-for module in ["TwinStarts","TwinSemantics","TwinSwap"]:
+for module in ["TwinStarts","TwinSemantics","TwinSwap","TwinScript"]:
     targets.append((module,twins/(module+".lean")))
 receipt = {
     "session_id": "sess-20261210-0059-a615",
@@ -118,7 +118,7 @@ started = time.monotonic()
 try:
     failures = []
     requires = {"SparseRules":["SparseBounds"],"TwinSemantics":["SparseRules"],
-                "TwinSwap":["TwinSemantics"]}
+                "TwinSwap":["TwinSemantics"],"TwinScript":["TwinSwap"]}
     for module, source in targets:
         if any(not (results/(dep+".olean")).is_file() for dep in requires.get(module, [])):
             print("Blocked by an earlier failed dependency:",module,flush=True)
