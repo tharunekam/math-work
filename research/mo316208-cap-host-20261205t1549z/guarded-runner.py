@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="eb9a3da8633dfb65aa62a1b4ed245127bca34df0"
+BASE="08654f1a0cde9c0661d66c54de447808fce94b20"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261210-pole-relax-repair-34/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261210-local-pole-repair-35/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261210-local-pole-repair-35"
+RUN="mo316208-cap-auto-20261210-core-guided-repair-36"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -77,12 +77,12 @@ def guard(ops,legacy,now,claim):
         own_runs=api("actions/runs?branch="+urllib.parse.quote(support_this.removeprefix("refs/heads/"),safe="")+"&per_page=30")["workflow_runs"]
         if any(w["status"]!="completed" and str(w["id"])!=os.environ["GITHUB_RUN_ID"] for w in own_runs):
             raise RuntimeError("Overlapping same-host continuation")
-        if not any(w["id"]==48626150638 and w["head_sha"]=="a6b728e5795bdfcc97c1ea13d96dc439cec81713" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
+        if not any(w["id"]==48638016144 and w["head_sha"]=="f8cdbe9ead4931a0d0285d78217297f865c78818" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=34 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=35 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -394,13 +394,27 @@ with tempfile.TemporaryDirectory() as work:
         assert sha((latest34/"guarded-runner.py").read_bytes())==r["source_sha256"]=="95c1d069e57a41094161cbc92efce426bb9bb88953e9601b61d8c5ae31f1818f"
         assert r["model_sha256"]==diverse_by_width[r["C"]]["model_sha256"]
         assert r["relaxed_bad_poles"]==({106:10,110:9}[r["C"]])
+    # Reconcile both actual restricted generation 35 receipts before any new claim.
+    latest35=root/"cap-search"/"successor-20261210-local-pole-repair-35"
+    last35=json.loads((latest35/"results.json").read_text())
+    assert len(last35)==2 and {r["C"] for r in last35}=={106,110}
+    prior_local={r["C"]:r for r in last35}
+    for r in last35:
+        stem=latest35/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]==r["local_status"]=="INFEASIBLE" and not r["formal_exclusion"]
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".local.pb","local_repair_model_sha256"),(".local-neighborhood.json","local_neighborhood_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest35/"guarded-runner.py").read_bytes())==r["source_sha256"]=="f429f75e1cae81fed1f819c59f8501dda09a3d9229bdaa0041920f4a3020bbee"
+        assert r["model_sha256"]==local_by_width[r["C"]]["model_sha256"]
     binary=tmp/"row_dlx"
     subprocess.run([sys.executable,"-c","import numpy, scipy; print(numpy.__version__,scipy.__version__)"],check=True,env=env)
     subprocess.run([sys.executable,"-m","pip","install","ortools==9.15.6755"],check=True,env=env,timeout=150)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261210-local-pole-repair-35"
+        out=root/"cap-search"/"successor-20261210-core-guided-repair-36"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -543,6 +557,43 @@ with tempfile.TemporaryDirectory() as work:
             return dict(neighborhoods=checks,enumerated_feasible_covers=covers)
         local_controls=test_local_slots()
         (out/"local-repair-controls.json").write_text(json.dumps(local_controls,indent=2)+"\n")
+        def release_choice(arcs,incumbent,locked,choices):
+            # Score a lock by the additional supported arcs between currently
+            # unlocked tail/head pairs when this lock is removed. The score is
+            # a deterministic heuristic, never a mathematical exclusion.
+            inv={b:a for a,b in incumbent}
+            free={a for a,b in incumbent}-{a for a,b in locked}
+            scores=collections.Counter()
+            for a,b in arcs:
+                t=inv[b]
+                if a!=t:
+                    if a in free: scores[t]+=1
+                    if t in free: scores[a]+=1
+            assert choices and set(choices)<=set(locked)
+            return min(choices,key=lambda e:(-scores[e[0]],e))
+        def test_assumptions():
+            # The exact constraints force a conflict only under the locks.
+            # Exhaustively verify the diagnostic core on a tiny fixture.
+            m=cp.CpModel()
+            x=[m.new_bool_var(f"assumption_test_{i}") for i in range(3)]
+            m.add(x[0]+x[1]<=1);m.add(x[1]+x[2]<=1)
+            m.add_assumptions(x)
+            sol=cp.CpSolver();sol.parameters.num_search_workers=1
+            assert sol.solve(m)==cp.INFEASIBLE
+            core=list(sol.sufficient_assumptions_for_infeasibility())
+            assert core and set(core)<={v.index for v in x}
+            assert not any(all(a[i] for i in core) and a[0]+a[1]<=1 and a[1]+a[2]<=1 for a in itertools.product((0,1),repeat=3))
+            m.clear_assumptions()
+            m.add_assumptions([x[0],x[2]])
+            assert sol.solve(m) in (cp.OPTIMAL,cp.FEASIBLE)
+            assert sol.value(x[0])==sol.value(x[2])==1 and sol.value(x[1])==0
+            aa=list(itertools.product(range(3),range(10,13)))
+            inc=list(zip(range(3),range(10,13)))
+            locks=inc[1:]
+            assert release_choice(aa,inc,locks,locks) in locks
+            return dict(core=core,exhaustive_fixture_assignments=8,assumption_reset=True,heuristic_fixture=True)
+        core_controls=test_assumptions()
+        (out/"assumption-controls.json").write_text(json.dumps(core_controls,indent=2)+"\n")
         def replay(rows):
             parent=list(range(nc))
             def find(u):
@@ -1968,7 +2019,7 @@ with tempfile.TemporaryDirectory() as work:
         (out/"conditional-propagation-controls.json").write_text(json.dumps(propagation_controls,indent=2)+"\n")
         chosen=[dict(C=106,shift=20,sink=30,core_id=5),
                 dict(C=110,shift=20,sink=30,core_id=5)]
-        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in latest_results],chosen=chosen,unfixed=True,new_constraints="freeze incumbent matching edges outside exact bad-pole seed plus sixteen ranked slots; all generation 34 exact constraints retained"),indent=2)+"\n")
+        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in latest_results],chosen=chosen,unfixed=True,new_constraints="unlock a strict superset of the generation 35 neighborhood using diagnostic assumption cores; all generation 34 exact constraints retained"),indent=2)+"\n")
         results=[];begin=monotonic()
         for x in chosen:
             renew_if_due()
@@ -1977,7 +2028,7 @@ with tempfile.TemporaryDirectory() as work:
             if monotonic()-begin>850:break
             C,s,z,core=(x[k] for k in ("C","shift","sink","core_id"))
             mask=0;dest=out/f"unfixed-C{C}-core{core}"
-            info=dict(**x,mask=mask,solver="CP-SAT exact bad-pole local matching repair",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
+            info=dict(**x,mask=mask,solver="CP-SAT assumption-core-guided exact repair",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
             t0=monotonic();stage="build"
             try:
                 comp,nc,starts,ends,outs,ins=native.phys.free_chains(C,s,z,core)
@@ -2342,7 +2393,7 @@ with tempfile.TemporaryDirectory() as work:
                 assert info["model_description_sha256"]==diverse_by_width[C]["model_description_sha256"]
                 assert info["diverse_row_support_sha256"]==diverse_by_width[C]["diverse_row_support_sha256"]
                 assert len(fallback_constraint_groups)==info["fallback_poles"]
-                stage="exact_local_repair"
+                stage="exact_core_guided_repair"
                 oldstem=latest34/f"unfixed-C{C}-core{core}"
                 oldraw=oldstem.with_suffix(".relaxed.selected.json").read_bytes()
                 prev=local_by_width[C]
@@ -2360,28 +2411,76 @@ with tempfile.TemporaryDirectory() as work:
                 assert {str(S):v for S,v in bad.items()}==incumbent["bad_exact_poles"]
                 assert set(bad)==set(incumbent["flagged_poles"])
                 seed,unlocked,locked,rank=local_slots(arcs,selected0,set(bad),16)
-                assert 0<len(locked)<len(selected0)
-                audit=dict(incumbent_sha256=sha(oldraw),bad_exact_poles=bad,seed=sorted(seed),unlocked=sorted(unlocked),locked=locked,rank=rank,extra=16)
-                aud=dest.with_suffix(".local-neighborhood.json")
-                aud.write_text(json.dumps(audit,indent=2)+"\n")
-                info.update(local_neighborhood_sha256=sha(aud.read_bytes()),local_seed_slots=len(seed),local_unlocked_slots=len(unlocked),local_locked_slots=len(locked),local_incumbent_sha256=sha(oldraw))
-                lock_incumbent(model,vs,arcs,locked)
-                # Feasibility only, not the previously attempted global Hamming objective.
+                before=json.loads((latest35/f"unfixed-C{C}-core{core}.local-neighborhood.json").read_text())
+                assert [list(e) for e in locked]==before["locked"] and sorted(unlocked)==before["unlocked"]
+                assert len(locked)==prior_local[C]["local_locked_slots"]
+                original_locked=list(locked)
+                # Begin with a strictly larger neighborhood than the failed
+                # generation 35 model. Core extraction uses only candidate
+                # search diagnostics; never promote an infeasibility result.
+                locked.remove(release_choice(arcs,selected0,locked,locked))
+                index={tuple(e):i for i,e in enumerate(arcs)}
                 prevset=set(selected0)
-                for v,e in zip(vs,arcs):model.add_hint(v,int(tuple(e) in prevset))
-                assert not model.validate(),model.validate()
-                localpb=dest.with_suffix(".local.pb")
-                assert model.export_to_file(str(localpb))
-                info["local_repair_model_sha256"]=sha(localpb.read_bytes())
-                assert info["local_repair_model_sha256"] not in prior_model_hashes
-                renew_if_due()
-                solver=cp.CpSolver()
-                solver.parameters.max_time_in_seconds=150
-                solver.parameters.num_search_workers=4
-                solver.parameters.random_seed=316208+C*10+core
-                status=solver.solve(model)
-                info.update(status=solver.status_name(status),local_status=solver.status_name(status),solver_seconds=solver.wall_time,branches=solver.num_branches,conflicts=solver.num_conflicts,solver_response=solver.response_stats())
-                assert status!=cp.MODEL_INVALID,solver.solution_info()
+                attempts=[]
+                used=set()
+                for attempt in range(6):
+                    renew_if_due()
+                    trial=model.clone()
+                    trial.add_assumptions([trial.get_bool_var_from_proto_index(vs[index[e]].index) for e in locked])
+                    for v,e in zip(vs,arcs):trial.add_hint(trial.get_bool_var_from_proto_index(v.index),int(tuple(e) in prevset))
+                    assert not trial.validate(),trial.validate()
+                    trialpb=dest.with_suffix(f".core-{attempt}.pb")
+                    assert trial.export_to_file(str(trialpb))
+                    h=sha(trialpb.read_bytes())
+                    assert h not in prior_model_hashes and h not in used
+                    used.add(h)
+                    solver=cp.CpSolver()
+                    solver.parameters.max_time_in_seconds=5
+                    solver.parameters.num_search_workers=1
+                    solver.parameters.random_seed=316208+C*10+core
+                    status=solver.solve(trial)
+                    assert status!=cp.MODEL_INVALID,solver.solution_info()
+                    entry=dict(attempt=attempt,locked=locked.copy(),model_sha256=h,status=solver.status_name(status),solver_seconds=solver.wall_time,solver_response=solver.response_stats())
+                    attempts.append(entry)
+                    if status in (cp.OPTIMAL,cp.FEASIBLE):break
+                    if not locked:break
+                    if status==cp.INFEASIBLE:
+                        rawcore=list(solver.sufficient_assumptions_for_infeasibility())
+                        byindex={vs[index[e]].index:e for e in locked}
+                        assert set(rawcore)<=set(byindex)
+                        entry["diagnostic_core"]=rawcore
+                        if not rawcore:break
+                        choices=[byindex[i] for i in rawcore]
+                    else:
+                        choices=locked.copy()
+                    drop=release_choice(arcs,selected0,locked,choices)
+                    entry["released_lock"]=drop
+                    locked.remove(drop)
+                if status not in (cp.OPTIMAL,cp.FEASIBLE) and locked and not (status==cp.INFEASIBLE and attempts[-1].get("diagnostic_core")==[]):
+                    # Final solve uses a strictly larger domain than its last
+                    # attempted neighborhood and restores hard locks only.
+                    if "released_lock" not in attempts[-1]:
+                        locked.remove(release_choice(arcs,selected0,locked,locked))
+                    assert set(locked)<set(map(tuple,attempts[-1]["locked"]))
+                    lock_incumbent(model,vs,arcs,locked)
+                    for v,e in zip(vs,arcs):model.add_hint(v,int(tuple(e) in prevset))
+                    assert not model.validate(),model.validate()
+                    localpb=dest.with_suffix(".local.pb")
+                    assert model.export_to_file(str(localpb))
+                    h=sha(localpb.read_bytes())
+                    assert h not in prior_model_hashes and h not in used
+                    renew_if_due()
+                    solver=cp.CpSolver()
+                    solver.parameters.max_time_in_seconds=100
+                    solver.parameters.num_search_workers=4
+                    solver.parameters.random_seed=316208+C*10+core
+                    status=solver.solve(model)
+                    assert status!=cp.MODEL_INVALID,solver.solution_info()
+                    attempts.append(dict(attempt="final",locked=locked.copy(),model_sha256=h,status=solver.status_name(status),solver_seconds=solver.wall_time,solver_response=solver.response_stats()))
+                audit=dict(incumbent_sha256=sha(oldraw),bad_exact_poles=bad,initial_locked=original_locked,attempts=attempts)
+                aud=dest.with_suffix(".core-repair.json")
+                aud.write_text(json.dumps(audit,indent=2)+"\n")
+                info.update(core_repair_sha256=sha(aud.read_bytes()),core_attempts=len(attempts),initial_locked_slots=len(original_locked),final_locked_slots=len(attempts[-1]["locked"]),local_repair_model_sha256=attempts[-1]["model_sha256"],status=solver.status_name(status),local_status=solver.status_name(status),solver_seconds=solver.wall_time,branches=solver.num_branches,conflicts=solver.num_conflicts,solver_response=solver.response_stats())
                 if True: # Retain unchanged independent verification/promotion path.
                     renew_if_due()
                     if status in (cp.OPTIMAL,cp.FEASIBLE):
@@ -2421,11 +2520,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_local_pole_repair_results"]="cap-search/successor-20261210-local-pole-repair-35/results.json"
+        state["latest_core_guided_repair_results"]="cap-search/successor-20261210-core-guided-repair-36/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="Inspect exact local repair receipts. If both restricted neighborhoods fail, rank alternate bad-pole neighborhoods by exact residual support or test a degree-relaxed neutral forest with no duplicate model. No solver outcome is a formal exclusion."
+        state["next"]="Inspect all assumption-core repair receipts and exact candidate data. If no full cap, use the diagnosed lock sets to select a disjoint neighborhood or test a degree-relaxed neutral forest. No solver outcome is a formal exclusion."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Exact local repair of relaxed physical covers\n\nPinned generation 34 "+BASE+" produced degree-complete relaxed covers with 10 and 9 nonzero rational poles; global exact Hamming repair was UNKNOWN. Independently replay the exact bad residues. The seed unlocks all incumbent tails on bad poles. Add sixteen tails ranked by bad-pole incident arcs linking to the seed, total bad-pole incidence, then good-pole seed links and tail label. Lock all remaining incumbent arcs, which locks both degree slots. Each original exact equation, catalogue, degree and physical circuit constraint remains hard. Search the two disjoint width domains for 150 seconds each. A restricted model failure is diagnostic only, not a formal exclusion. Positive candidates use the unchanged independent rational and 48-path replay/export. No independent external review is claimed.\n\n"+json.dumps(dict(chosen=chosen,local_controls=local_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Assumption-core-guided exact matching repair\n\nPinned generation 35 "+BASE+" returned diagnostic INFEASIBLE for both hard local neighborhoods. Starting with one additional unlocked slot, solve a succession of strictly enlarged exact domains under incumbent-arc assumptions. Use a sufficient assumption core only as a heuristic for selecting another lock to release; rank its locks by support-filtered connections to currently free slots. UNKNOWN may also trigger a release, never an exclusion. Up to six five-second single-worker diagnostics and a distinct 100-second four-worker hard-lock search per width. Every exact pole equation, catalogue, degree and physical circuit constraint remains hard. Save every attempted model and diagnostic response. Positive candidates use unchanged independent rational and 48-path replay/export. No independent external review is claimed.\n\n"+json.dumps(dict(chosen=chosen,local_controls=local_controls,core_controls=core_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -2447,7 +2546,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Attempt exact bad-pole local matching repair")
+        git(research,"commit","-q","-m","Attempt assumption-core-guided exact matching repair")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
