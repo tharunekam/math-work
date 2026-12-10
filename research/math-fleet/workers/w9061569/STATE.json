@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 same designated owner confirmed at operations registry revision 6014, checkpoint 8b25e7a3277386a9dfb9c73b63b6b448fed97111, expiry 2026-12-10T18:21:58.192212Z; guarded run 48598053631 succeeded and actual registry readback verified.",
+  "coordination": "G23 designated owner observed in operations registry revision 6019, lease expiry 2026-12-10T18:21:58.192212Z, checkpoint 8b25e7a3277386a9dfb9c73b63b6b448fed97111. Latest milestone not yet registered. Legacy control revision 1792 does not list this worker.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -850,6 +850,25 @@
         "source_sha256": "b8bb3bc63178cdc46fb6194503f93bec296ee4932a137c003a338664311010d5",
         "result_sha256": "6c34383a68320c737e5896596fd05029b1ba2bb686edd2635004c150ef68480d"
       }
+    },
+    "g23_opposite_row_gap": {
+      "proof": "research/math-fleet/workers/w9061569/opposite_row_gap.md",
+      "audit_source": "research/math-fleet/workers/w9061569/opposite_row_gap_audit.py",
+      "audit_result": "research/math-fleet/workers/w9061569/opposite_row_gap_audit.json",
+      "lean_source": "research/math-fleet/workers/w9061569/regular/OppositeRowGap.lean",
+      "workflow": ".github/workflows/check-opposite-row-gap.yml",
+      "scope": "Finite binary completion support 4d<=3m, p>=2d for d>=4, 3p>=8d-16 for d>=54; conditional exact completion four-cycle bound 15 C4(F)>=2(q-1) at non-plane orders. No full H2 root proof.",
+      "audit": {
+        "nonzero_controls": 34410,
+        "opposite_class_checks": 219555,
+        "external_two_rows": 11592,
+        "unit_row_checks": 128582,
+        "equality_cases": 2520,
+        "large_controls": 4,
+        "first_run": "passed",
+        "repeat": "timed out after first successful full execution"
+      },
+      "checker": "new strict workflow requested by source push; verdict not yet observed"
     }
   },
   "results": [
@@ -1152,14 +1171,18 @@
       "repair_commit": "5ce50a5a60e36bea375ba2a743251b43a2062e5f",
       "repair_blob": "f70db2831e6ab2e7eafec6c251a022fb17e22094",
       "run": 48599208684,
-      "status": "queued at last inspection; no kernel acceptance yet",
-      "scope": "Full earlier weaker d<=2p theorem under matrix identity hypotheses. Repair sum rewriting and commutation. Distinct from stronger strict support gap proof."
+      "status": "success",
+      "scope": "Full earlier weaker d<=2p theorem under matrix identity hypotheses. Repair sum rewriting and commutation. Distinct from stronger strict support gap proof.",
+      "job": 149340377594,
+      "declarations": 1,
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/sparse-gap-and-original-receipts.json",
+      "source_sha256": "a0db1ff1b2ae8a48e22e88be70b3ce8452c85a10eeb8d82a2aa4d9cccb1a8f80"
     }
   },
   "next_action": [
-    "Inspect existing repaired full sparse-gap run 48599208684 before any new dispatch; archive success or repair remaining errors.",
-    "Formalize stronger support moment identity and investigate whether completion/stability extends to growing excess; prioritize actual H2 min-degree forbidden orders. Fixed-excess near-plane theorem is not root proof.",
-    "Keep W103 dependent intake and W121 live owner read-only; signed endpoints inaccessible and upstream current canonical reads rate-limited."
+    "Inspect exact OppositeRowGap checker verdict and archive source-pinned receipt; no duplicate dispatch.",
+    "Quantify earlier unit-class extraction for growing excess and work on actual H2 forbidden orders. New completion geometry bound does not settle root.",
+    "Respect existing W103 dependent intake, W121 live owner and prior H2/H3 landings; signed endpoints inaccessible."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1290,22 +1313,22 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Fixed-excess polarity completion and strict finite support-degree defect gap; root open.",
+  "current_scope": "Opposite-row mass, unit-neighbor energy gap, and conditional growing completion defect. Root open.",
   "most_recent_pinned_check": {
-    "run": 48596876251,
-    "job": 149331843741,
+    "run": 48599208684,
+    "job": 149340377594,
     "status": "success",
-    "declarations": 5,
-    "source_commit": "b84dfe52c27325d26fa7b8888749df35f511b907",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g23/sparse-completion-and-original-receipts.json"
+    "declarations": 1,
+    "source_commit": "5ce50a5a60e36bea375ba2a743251b43a2062e5f",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g23/sparse-gap-and-original-receipts.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
     "canonical_h3_blob": "3aca2c41407c418682101be0be1ff638353659c2",
     "prior_attribution_preserved": "H2 tharunekam, H3 replacement Cameron-Lyons",
-    "root": "public open; latest canonical read rate-limited",
+    "root": "public open, canonical exact file read returned 404",
     "signed_api": "both URLs inaccessible",
-    "w121": "47718911940 compile failure/archive success; independent 47718378237 compile success; read-only.",
-    "limitation": "Fresh canonical reads returned HTTP 429; immutable H2 receipt 36646 and H3 replacement receipt 50306 attribution reconfirmed by commit metadata. No duplicate submission."
+    "w121": "47718911940 compile failure/archive success; 47718378237 compile success; read-only",
+    "limitation": "Fresh H2 requested canonical path returned 404 (path not independently re-established); H3 request rate-limited. No change in signed attribution claimed or duplicate submission."
   }
 }
