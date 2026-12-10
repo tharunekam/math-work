@@ -94,7 +94,7 @@ with TemporaryDirectory() as temp:
 del os.environ["GH_TOKEN"]
 (results/"reused.json").write_text(json.dumps(reuse,indent=2)+"\n")
 targets = [(m,root/"lemmas"/(m+".lean")) for m in [
-    "ClassifierValidFrame","ClassifierCoordinates","ClassifierIncidenceMatching"]]
+    "ClassifierValidFrame","ClassifierCoordinates","ClassifierIncidenceMatching","ClassifierNoMiddle","ClassifierFiveOfCut"]]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
     "status": "IN_PROGRESS",
@@ -106,7 +106,7 @@ receipt = {
     "workflow_run": os.environ.get("GITHUB_RUN_ID"),
     "capsule_sha256": CAPSULE_SHA256,
     "source_sha256": {name: digest(path) for name, path in targets},
-    "scope": "ValidInc input, matching and coordinate obstruction. Intermediate results only.",
+    "scope": "ValidInc input through matching coordinates and the disconnected case of the five-clique implication.",
 }
 started = time.monotonic()
 try:
