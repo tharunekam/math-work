@@ -23,6 +23,23 @@ theorem rootOrder_up {p : P6} (hp : Respects p) (j : Fin 6) :
   apply (hp (evenSlot (up j)) j).mp
   exact congrArg Fin.val (up_slot (up j))
 
+theorem sibling_iff (p : P6)
+    (hp : ∀ i j : Fin 6, i.val / 2 = j.val / 2 → (p i).val / 2 = (p j).val / 2) :
+    Respects p := by
+  have lift (j : Fin 6) : rootOrder p (up j) = up (p j) :=
+    Fin.ext (hp (evenSlot (up j)) j (congrArg Fin.val (up_slot (up j))))
+  have sur : Function.Surjective (rootOrder p) := by
+    intro i
+    refine ⟨up (p.symm (evenSlot i)), ?_⟩
+    rw [lift, p.apply_symm_apply, up_slot]
+  have inj := (Finite.surjective_iff_bijective.mp sur).1
+  intro i j
+  refine ⟨hp i j, ?_⟩
+  intro eq
+  have e : up (p i) = up (p j) := Fin.ext eq
+  rw [← lift, ← lift] at e
+  exact congrArg Fin.val (inj e)
+
 theorem rootOrder_inj {p : P6} (hp : Respects p) : Function.Injective (rootOrder p) := by
   intro i j eq
   have uv : up (evenSlot i) = up (evenSlot j) :=
