@@ -1,6 +1,6 @@
 import W57PocketExchange
 
-open Set Metric
+open Set Metric EuclideanGeometry EstablishedExternalResults
 open scoped Classical BigOperators
 
 namespace W57.UnusedArea
