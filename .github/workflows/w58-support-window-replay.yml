@@ -1,11 +1,11 @@
-name: W58 minimum first-touch endpoint compression replay
+name: W58 paired endpoint precedence replay
 on:
   push:
     branches: [verify/w58-support-window-20261208]
     paths:
       - .github/workflows/w58-support-window-replay.yml
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/minimum_first_touch_endpoint.js
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/minimum_first_touch_endpoint.json
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/paired_endpoint_precedence.js
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/paired_endpoint_precedence.json
 permissions:
   contents: read
 jobs:
@@ -26,12 +26,12 @@ jobs:
       - name: Check pins and replay exact integer arithmetic
         shell: pwsh
         run: |
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/minimum_first_touch_endpoint.js') -ne 'f4b97d9e8ef794ded08a92a33fe2721429a9977c') { throw 'source pin mismatch' }
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/minimum_first_touch_endpoint.json') -ne 'c5507ff78cbeb7345f8658f83494c15a7db68b3e') { throw 'expected pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/paired_endpoint_precedence.js') -ne 'b8193084f05ee44d1f46a4fe69ec2899d585caa2') { throw 'source pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/paired_endpoint_precedence.json') -ne 'd543d9703e01e4bfcf64c8a90876d853dc89ac40') { throw 'expected pin mismatch' }
           node --version
           $receipt = Join-Path $env:RUNNER_TEMP 'w58-conflict-degree'
           New-Item -Type Directory $receipt | Out-Null
-          $names = @('minimum_first_touch_endpoint')
+          $names = @('paired_endpoint_precedence')
           foreach ($name in $names) {
             $source = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.js'
             $expected = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.json'
