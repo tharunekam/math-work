@@ -1,0 +1,82 @@
+2026-12-08T11:49:02.7915739Z   PYTHONIOENCODING: utf-8
+2026-12-08T11:49:02.7916176Z   GRAPH_LEAN_BIN: D:\a\_temp\w843-lean-48020330515\toolchain\lean-4.33.1-windows\bin
+2026-12-08T11:49:02.7916655Z ##[endgroup]
+2026-12-08T11:49:39.2054412Z D:\a\math-work\math-work\result\GuardedPathHelpers.lean:118:20: error: unsolved goals
+2026-12-08T11:49:39.2057363Z x : ℕ
+2026-12-08T11:49:39.2058108Z entries : ∀ (k : Fin 256), byteWeight ↑k = ones 8 ↑k
+2026-12-08T11:49:39.2058895Z k : Fin 256 := ⟨x % 256, ⋯⟩
+2026-12-08T11:49:39.2059372Z i : Fin 8
+2026-12-08T11:49:39.2060134Z ⊢ (x % 256).testBit ↑i = x.testBit ↑i
+2026-12-08T11:49:39.2061026Z D:\a\math-work\math-work\result\GuardedPathHelpers.lean:122:41: error: This simp argument is unused:
+2026-12-08T11:49:39.2062008Z   Nat.testBit_mod_two_pow
+2026-12-08T11:49:39.2062274Z 
+2026-12-08T11:49:39.2062508Z Hint: Omit it from the simp argument list.
+2026-12-08T11:49:39.2063116Z   [apply] simp [k, show 256 = 2 ^ 8 by decide, i.isLt]
+2026-12-08T11:49:39.2063994Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-08T11:49:39.2065441Z D:\a\math-work\math-work\result\GuardedPathHelpers.lean:122:66: error: This simp argument is unused:
+2026-12-08T11:49:39.2066382Z   i.isLt
+2026-12-08T11:49:39.2066603Z 
+2026-12-08T11:49:39.2066834Z Hint: Omit it from the simp argument list.
+2026-12-08T11:49:39.2067484Z   [apply] simp [k, show 256 = 2 ^ 8 by decide, Nat.testBit_mod_two_pow]
+2026-12-08T11:49:39.2068447Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-08T11:49:39.2070767Z D:\a\math-work\math-work\result\GuardedPathHelpers.lean:2776:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-08T11:49:39.2071977Z   if i < b.size then ?m.54 else ?m.55
+2026-12-08T11:49:39.2072500Z in the target expression
+2026-12-08T11:49:39.2073317Z   (if i < b.diagram.size then List.filter (fun v => b.diagram.edge i v) (List.range b.diagram.size) else []).SortedLT
+2026-12-08T11:49:39.2074099Z 
+2026-12-08T11:49:39.2076780Z ⊢ (if i < b.diagram.size then List.filter (fun v => b.diagram.edge i v) (List.range b.diagram.size) else []).SortedLT
+2026-12-08T11:49:39.2078097Z D:\a\math-work\math-work\result\GuardedPathHelpers.lean:2797:14: error: Type mismatch
+2026-12-08T11:49:39.2078891Z   h.right.right
+2026-12-08T11:49:39.2079336Z has type
+2026-12-08T11:49:39.2079857Z   b.diagram.edge ↑v ↑j = true
+2026-12-08T11:49:39.2080303Z but is expected to have type
+2026-12-08T11:49:39.2080788Z   j ∈ {i | b.diagram.edge ↑v ↑i = true}
+2026-12-08T11:49:39.2081650Z D:\a\math-work\math-work\result\GuardedPathHelpers.lean:2797:47: error: Application type mismatch: The argument
+2026-12-08T11:49:39.2082200Z   h
+2026-12-08T11:49:39.2082414Z has type
+2026-12-08T11:49:39.2082712Z   j ∈ {i | b.diagram.edge ↑v ↑i = true}
+2026-12-08T11:49:39.2083030Z but is expected to have type
+2026-12-08T11:49:39.2083937Z   ⟨j.isLt, h⟩
+2026-12-08T11:49:39.2084331Z D:\a\math-work\math-work\result\GuardedPathHelpers.lean:2849:44: error: unsolved goals
+2026-12-08T11:49:39.2084793Z b : PackedBoard
+2026-12-08T11:49:39.2085415Z u : Fin b.size
+2026-12-08T11:49:39.2085754Z ⊢ decide
+2026-12-08T11:49:39.2088334Z       ((b.diagram.knownRow u).card = 2 ∧
+2026-12-08T11:49:39.2100422Z             b.diagram.edge ↑u ↑v = true → b.diagram.marked ↑v = false ∧ (b.diagram.knownRow v).card < 4)
+2026-12-08T11:49:39.2101577Z D:\a\math-work\math-work\result\GuardedPathHelpers.lean:2858:105: error: unsolved goals
+2026-12-08T11:49:39.2102357Z b : PackedBoard
+2026-12-08T11:49:39.2102742Z u v : Fin b.size
+2026-12-08T11:49:39.2103232Z ⊢ b.diagram.edge ↑v ↑u = false ∧
+2026-12-08T11:49:39.2104018Z       (b.diagram.marked ↑v = true ∧ 2 ≤ (b.diagram.knownRow v).card ∨
+2026-12-08T11:49:39.2110330Z           ∃ w, b.diagram.edge ↑v ↑w = true ∧ (b.diagram.marked ↑w = true ∨ 4 ≤ (b.diagram.knownRow w).card))
+2026-12-08T11:49:39.2111442Z 'W402.SparseRows.labels_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T11:49:39.2112405Z 'W402.LongestPath.Fixed.fromBoard_row' depends on axioms: [propext]
+2026-12-08T11:49:39.2113462Z 'W402.ByteDegree.weight_eq_card' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-08T11:49:39.2114547Z 'W402.PathChecks.scan_iff' depends on axioms: [propext, Quot.sound]
+2026-12-08T11:49:39.2115420Z 'W402.PathChecks.scan_empty_mask' depends on axioms: [propext, Quot.sound]
+2026-12-08T11:49:39.2116420Z 'W402.LongestPath.PackedBoard.rowBits_mem' depends on axioms: [propext, Quot.sound]
+2026-12-08T11:49:39.2117737Z 'W402.LongestPath.PackedBoard.embedding_of_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T11:49:39.2119025Z 'W402.LongestPath.PackedBoard.real_included' depends on axioms: [propext, Quot.sound]
+2026-12-08T11:49:39.2120198Z 'W402.EndpointMasks.sweepRowsAll_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T11:49:39.2121552Z 'W402.LongestPath.PackedBoard.fastChildren_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-08T11:49:39.2123481Z 'W402.LongestPath.Fixed.not_real_of_visit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-08T11:49:39.2125498Z 'W402.LongestPath.Fixed.bounded_two_defects_of_wire' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-08T11:49:39.2126424Z  
+2026-12-08T11:49:39.2924005Z {"command": ["D:\\a\\_temp\\w843-lean-48020330515\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe", "env", "D:\\a\\_temp\\w843-lean-48020330515\\toolchain\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-DwarningAsError=true", "D:\\a\\math-work\\math-work\\result\\GuardedPathHelpers.lean"], "cwd": "D:\\a\\math-work\\math-work\\formal", "worker_commit": "5ea2ce90813e0e75acd82cf7af5318713df425dd", "source_sha256": "84b4afcc16b1a4b51d1390777199bdc6feda35569d21007636e4638256f6f0fb", "module_sha256": "b96ca14deaac7195f5e4ad299f027c348d2340c44917eec00f7fe6298c9cd4b9", "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474", "exit_code": 1, "seconds": 35.04699999999991, "passed": false}
+2026-12-08T11:49:39.4102175Z ##[error]Process completed with exit code 1.
+2026-12-08T11:49:39.4618733Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-08T11:49:39.4619293Z with:
+2026-12-08T11:49:39.4619578Z   name: sparse-rows-mathematics-48020330515
+2026-12-08T11:49:39.4620172Z   path: result/GuardedPathHelpers.*
+2026-12-08T11:49:39.4622603Z   PYTHONIOENCODING: utf-8
+2026-12-08T11:49:39.4623004Z   GRAPH_LEAN_BIN: D:\a\_temp\w843-lean-48020330515\toolchain\lean-4.33.1-windows\bin
+2026-12-08T11:49:39.4623712Z ##[endgroup]
+2026-12-08T11:49:40.0840266Z (node:2316) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T11:49:40.0841258Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T11:49:40.0963261Z With the provided path, there will be 7 files uploaded
+2026-12-08T11:49:41.2273668Z   PYTHONIOENCODING: utf-8
+2026-12-08T11:49:41.2274014Z   GRAPH_LEAN_BIN: D:\a\_temp\w843-lean-48020330515\toolchain\lean-4.33.1-windows\bin
+2026-12-08T11:49:41.2274389Z ##[endgroup]
+2026-12-08T11:49:41.4384548Z (node:8156) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T11:49:41.4386915Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T11:49:41.4493390Z With the provided path, there will be 8 files uploaded
