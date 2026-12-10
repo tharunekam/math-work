@@ -75,6 +75,18 @@ jobs:
             result/setup-authentication.json
             result/omitted-final-proof.txt
           if-no-files-found: error
+      - name: Build the whole import closure including the underlying FormalConjectures problem
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mod="$(head -n 1 H3Bridge.lean | cut -d ' ' -f 2)"
+          test "$mod" = 'OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R2_H1_R1_H1_R1'
+          timeout --kill-after=30s 1800s lake build "$mod" > ../result/warm.log 2>&1 || { tail -80 ../result/warm.log; exit 1; }
+          test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/1052.olean
+          timeout --kill-after=30s 300s lake --no-build --no-cache build "$mod" > ../result/no-build.log 2>&1 || { tail -80 ../result/no-build.log; exit 1; }
+          tail -2 ../result/no-build.log
+          sha256sum .lake/build/lib/lean/FormalConjectures/ErdosProblems/1052.olean .lake/build/lib/lean/OMAReductions/*.olean > ../result/native-imports.sha256
       - name: Compile the prefix, audit five names and run the independent kernel
         run: python3 -I -u harness/verification/erdos1052/session-e6b4/h3/split-48455811204/bridge/check.py check
       - name: Keep diagnostic outputs
