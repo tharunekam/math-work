@@ -1,0 +1,403 @@
++ set -uo pipefail
++ [[ 0 != 0 ]]
++ FILE=reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.lean
++++ dirname tools/check.sh
+++ cd tools/..
+++ pwd
++ ROOT=/home/runner/work/math-work/math-work/candidate
++ '[' -n /home/runner/work/math-work/math-work/results/stock/02-parent2/verdict.json ']'
++++ dirname /home/runner/work/math-work/math-work/results/stock/02-parent2/verdict.json
+++ cd /home/runner/work/math-work/math-work/results/stock/02-parent2
+++ pwd
+++ basename /home/runner/work/math-work/math-work/results/stock/02-parent2/verdict.json
++ OUT=/home/runner/work/math-work/math-work/results/stock/02-parent2/verdict.json
++ FC=/home/runner/work/math-work/math-work/formal
++ T0=1796866149.518160
++ T0=1796866149518160
++ T_AT=1796866149518160
++ T_PHASE=lint
++ T_DONE=
++ trap '[ -z "$T0" ] || { lap; T_PHASE=total T_AT=$T0; lap; printf "check times:%s\n" "$T_DONE" >&2; }' EXIT
++ [[ '' == --batch-lint-result ]]
+++ python3 -I /home/runner/work/math-work/math-work/candidate/tools/lint.py reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.lean /home/runner/work/math-work/math-work/candidate/data/catalog.json
++ LINT='{"file": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.lean", "type": "reduction", "problem": "arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1", "hypotheses": ["∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n  let E := Space d\n  let jets (p h : E) :=\n    let C:=B p; let j:=fderiv ℝ B p\n    2 • C h (j h h h)+5 • j (C h h) h h-4 • j h h (C h h)=0 ∧\n    let X (s:List (E)):=(Fintype.card (Equiv.Perm (Fin s.length)):ℝ)⁻¹ •\n      ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)\n    let K:=X []; let J a:=X [a]; let H a b:=X [a,b]; let T a b c:=X [a,b,c]\n    let k:=K h h; let l:=K h k; let m:=K h l; let n:=K k k; let L:=K h\n    let U:=J h k h; let V:=J k h h; let t:=J h h h; let v:=H h h h h; let w:=T h h h h h\n    let sum (r:List (ℚ × E)):=(r.map fun i ↦ (i.1:ℝ) • i.2).sum\n    ((1/180:ℚ):ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),(2,L (K k t)),\n      (4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),(12,K k (L t)),\n      (-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),(-4,J h l k),\n      (-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +\n    sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),\n      (1/60,H h t h h),(-1/45,T h h h h k),(1/40,T h h k h h)]=0\n  (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set E) (e : E → E) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : E => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : E, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : E, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ p ∈ Ω, ∀ h, jets p h) ∧ (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0)", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n  let E := Space d\n  let jets (p h : E) :=\n    let C:=B p; let j:=fderiv ℝ B p\n    2 • C h (j h h h)+5 • j (C h h) h h-4 • j h h (C h h)=0 ∧\n    let X (s:List (E)):=(Fintype.card (Equiv.Perm (Fin s.length)):ℝ)⁻¹ •\n      ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)\n    let K:=X []; let J a:=X [a]; let H a b:=X [a,b]; let T a b c:=X [a,b,c]\n    let k:=K h h; let l:=K h k; let m:=K h l; let n:=K k k; let L:=K h\n    let U:=J h k h; let V:=J k h h; let t:=J h h h; let v:=H h h h h; let w:=T h h h h h\n    let sum (r:List (ℚ × E)):=(r.map fun i ↦ (i.1:ℝ) • i.2).sum\n    ((1/180:ℚ):ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),(2,L (K k t)),\n      (4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),(12,K k (L t)),\n      (-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),(-4,J h l k),\n      (-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +\n    sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),\n      (1/60,H h t h h),(-1/45,T h h h h k),(1/40,T h h k h h)]=0\n  (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B → (∀ p ∈ Ω, ∀ h, jets p h) →\n    ∀ (V : Set E) (e : E → E) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : E => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : E, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : E, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0) →\n    ∀ w v q, q ∈ V → fderiv ℝ B q (fderiv ℝ (fun p => fderiv ℝ e p v) q w) = 0", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n    (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set (Space d)) (e : Space d → Space d) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : Space d => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : Space d, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : Space d, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0) →\n    (∀ w v q, q ∈ V → fderiv ℝ B q (fderiv ℝ (fun p => fderiv ℝ e p v) q w) = 0) →\n    ∃ p ∈ V, ∃ r : ℝ, 0 < r ∧ ball p r ⊆ V ∧\n    ∀ y ∈ ball p r, fderiv ℝ B y (a⁻¹ • e p) = 0", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n    (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set (Space d)) (e : Space d → Space d) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : Space d => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : Space d, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : Space d, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∃ p ∈ V, ∃ r : ℝ, 0 < r ∧ ball p r ⊆ V ∧\n    ∀ y ∈ ball p r, fderiv ℝ B y (a⁻¹ • e p) = 0) →\n    ∃ p ∈ V, ∃ s : ℝ, 0 < s ∧ ball p s ⊆ V ∧\n    ∃ z : Space d, z ≠ 0 ∧ ∀ y ∈ ball p s, fderiv ℝ B y z = 0 ∧\n      ∀ l v : Space d, (fderiv ℝ B y l) z v = 0"], "module": "OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main", "imports": "OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1", "errors": [], "target": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1.H4", "prerequisite": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean", "needsReduction": "arxiv-2609.07551.R1.H2.R1.H1.R1"}'
++ LINT_OK=0
++ '[' 0 -ne 0 ']'
++ [[ '' == --batch-lint-only ]]
++ lap prepare
++ '[' -n 1796866149518160 ']'
++ local now=1796866149882776 c
++ c=36
++ printf -v c %s=%d.%02d lint 0 36
++ T_DONE+=' lint=0.36'
++ T_PHASE=prepare
++ T_AT=1796866149882776
++ '[' -n '' ']'
+++ field imports
+++ python3 -I -c 'import json,sys;print(json.loads(sys.argv[1])[sys.argv[2]])' '{"file": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.lean", "type": "reduction", "problem": "arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1", "hypotheses": ["∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n  let E := Space d\n  let jets (p h : E) :=\n    let C:=B p; let j:=fderiv ℝ B p\n    2 • C h (j h h h)+5 • j (C h h) h h-4 • j h h (C h h)=0 ∧\n    let X (s:List (E)):=(Fintype.card (Equiv.Perm (Fin s.length)):ℝ)⁻¹ •\n      ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)\n    let K:=X []; let J a:=X [a]; let H a b:=X [a,b]; let T a b c:=X [a,b,c]\n    let k:=K h h; let l:=K h k; let m:=K h l; let n:=K k k; let L:=K h\n    let U:=J h k h; let V:=J k h h; let t:=J h h h; let v:=H h h h h; let w:=T h h h h h\n    let sum (r:List (ℚ × E)):=(r.map fun i ↦ (i.1:ℝ) • i.2).sum\n    ((1/180:ℚ):ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),(2,L (K k t)),\n      (4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),(12,K k (L t)),\n      (-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),(-4,J h l k),\n      (-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +\n    sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),\n      (1/60,H h t h h),(-1/45,T h h h h k),(1/40,T h h k h h)]=0\n  (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set E) (e : E → E) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : E => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : E, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : E, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ p ∈ Ω, ∀ h, jets p h) ∧ (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0)", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n  let E := Space d\n  let jets (p h : E) :=\n    let C:=B p; let j:=fderiv ℝ B p\n    2 • C h (j h h h)+5 • j (C h h) h h-4 • j h h (C h h)=0 ∧\n    let X (s:List (E)):=(Fintype.card (Equiv.Perm (Fin s.length)):ℝ)⁻¹ •\n      ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)\n    let K:=X []; let J a:=X [a]; let H a b:=X [a,b]; let T a b c:=X [a,b,c]\n    let k:=K h h; let l:=K h k; let m:=K h l; let n:=K k k; let L:=K h\n    let U:=J h k h; let V:=J k h h; let t:=J h h h; let v:=H h h h h; let w:=T h h h h h\n    let sum (r:List (ℚ × E)):=(r.map fun i ↦ (i.1:ℝ) • i.2).sum\n    ((1/180:ℚ):ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),(2,L (K k t)),\n      (4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),(12,K k (L t)),\n      (-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),(-4,J h l k),\n      (-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +\n    sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),\n      (1/60,H h t h h),(-1/45,T h h h h k),(1/40,T h h k h h)]=0\n  (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B → (∀ p ∈ Ω, ∀ h, jets p h) →\n    ∀ (V : Set E) (e : E → E) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : E => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : E, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : E, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0) →\n    ∀ w v q, q ∈ V → fderiv ℝ B q (fderiv ℝ (fun p => fderiv ℝ e p v) q w) = 0", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n    (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set (Space d)) (e : Space d → Space d) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : Space d => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : Space d, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : Space d, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0) →\n    (∀ w v q, q ∈ V → fderiv ℝ B q (fderiv ℝ (fun p => fderiv ℝ e p v) q w) = 0) →\n    ∃ p ∈ V, ∃ r : ℝ, 0 < r ∧ ball p r ⊆ V ∧\n    ∀ y ∈ ball p r, fderiv ℝ B y (a⁻¹ • e p) = 0", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n    (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set (Space d)) (e : Space d → Space d) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : Space d => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : Space d, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : Space d, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∃ p ∈ V, ∃ r : ℝ, 0 < r ∧ ball p r ⊆ V ∧\n    ∀ y ∈ ball p r, fderiv ℝ B y (a⁻¹ • e p) = 0) →\n    ∃ p ∈ V, ∃ s : ℝ, 0 < s ∧ ball p s ⊆ V ∧\n    ∃ z : Space d, z ≠ 0 ∧ ∀ y ∈ ball p s, fderiv ℝ B y z = 0 ∧\n      ∀ l v : Space d, (fderiv ℝ B y l) z v = 0"], "module": "OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main", "imports": "OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1", "errors": [], "target": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1.H4", "prerequisite": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean", "needsReduction": "arxiv-2609.07551.R1.H2.R1.H1.R1"}' imports
++ MODULE=OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1
+++ field theorem
+++ python3 -I -c 'import json,sys;print(json.loads(sys.argv[1])[sys.argv[2]])' '{"file": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.lean", "type": "reduction", "problem": "arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1", "hypotheses": ["∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n  let E := Space d\n  let jets (p h : E) :=\n    let C:=B p; let j:=fderiv ℝ B p\n    2 • C h (j h h h)+5 • j (C h h) h h-4 • j h h (C h h)=0 ∧\n    let X (s:List (E)):=(Fintype.card (Equiv.Perm (Fin s.length)):ℝ)⁻¹ •\n      ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)\n    let K:=X []; let J a:=X [a]; let H a b:=X [a,b]; let T a b c:=X [a,b,c]\n    let k:=K h h; let l:=K h k; let m:=K h l; let n:=K k k; let L:=K h\n    let U:=J h k h; let V:=J k h h; let t:=J h h h; let v:=H h h h h; let w:=T h h h h h\n    let sum (r:List (ℚ × E)):=(r.map fun i ↦ (i.1:ℝ) • i.2).sum\n    ((1/180:ℚ):ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),(2,L (K k t)),\n      (4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),(12,K k (L t)),\n      (-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),(-4,J h l k),\n      (-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +\n    sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),\n      (1/60,H h t h h),(-1/45,T h h h h k),(1/40,T h h k h h)]=0\n  (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set E) (e : E → E) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : E => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : E, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : E, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ p ∈ Ω, ∀ h, jets p h) ∧ (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0)", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n  let E := Space d\n  let jets (p h : E) :=\n    let C:=B p; let j:=fderiv ℝ B p\n    2 • C h (j h h h)+5 • j (C h h) h h-4 • j h h (C h h)=0 ∧\n    let X (s:List (E)):=(Fintype.card (Equiv.Perm (Fin s.length)):ℝ)⁻¹ •\n      ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)\n    let K:=X []; let J a:=X [a]; let H a b:=X [a,b]; let T a b c:=X [a,b,c]\n    let k:=K h h; let l:=K h k; let m:=K h l; let n:=K k k; let L:=K h\n    let U:=J h k h; let V:=J k h h; let t:=J h h h; let v:=H h h h h; let w:=T h h h h h\n    let sum (r:List (ℚ × E)):=(r.map fun i ↦ (i.1:ℝ) • i.2).sum\n    ((1/180:ℚ):ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),(2,L (K k t)),\n      (4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),(12,K k (L t)),\n      (-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),(-4,J h l k),\n      (-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +\n    sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),\n      (1/60,H h t h h),(-1/45,T h h h h k),(1/40,T h h k h h)]=0\n  (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B → (∀ p ∈ Ω, ∀ h, jets p h) →\n    ∀ (V : Set E) (e : E → E) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : E => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : E, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : E, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0) →\n    ∀ w v q, q ∈ V → fderiv ℝ B q (fderiv ℝ (fun p => fderiv ℝ e p v) q w) = 0", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n    (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set (Space d)) (e : Space d → Space d) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : Space d => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : Space d, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : Space d, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0) →\n    (∀ w v q, q ∈ V → fderiv ℝ B q (fderiv ℝ (fun p => fderiv ℝ e p v) q w) = 0) →\n    ∃ p ∈ V, ∃ r : ℝ, 0 < r ∧ ball p r ⊆ V ∧\n    ∀ y ∈ ball p r, fderiv ℝ B y (a⁻¹ • e p) = 0", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n    (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set (Space d)) (e : Space d → Space d) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : Space d => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : Space d, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : Space d, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∃ p ∈ V, ∃ r : ℝ, 0 < r ∧ ball p r ⊆ V ∧\n    ∀ y ∈ ball p r, fderiv ℝ B y (a⁻¹ • e p) = 0) →\n    ∃ p ∈ V, ∃ s : ℝ, 0 < s ∧ ball p s ⊆ V ∧\n    ∃ z : Space d, z ≠ 0 ∧ ∀ y ∈ ball p s, fderiv ℝ B y z = 0 ∧\n      ∀ l v : Space d, (fderiv ℝ B y l) z v = 0"], "module": "OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main", "imports": "OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1", "errors": [], "target": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1.H4", "prerequisite": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean", "needsReduction": "arxiv-2609.07551.R1.H2.R1.H1.R1"}' theorem
++ THM=OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main
+++ python3 -I -c 'import json;print(json.load(open("/home/runner/work/math-work/math-work/candidate/data/catalog.json"))["meta"]["upstreamCommit"])'
++ WANT=9097e2f90e66d2f6244209cb1c07f7120d17ec53
+++ git -C /home/runner/work/math-work/math-work/formal rev-parse HEAD
++ HAVE=9097e2f90e66d2f6244209cb1c07f7120d17ec53
++ '[' 9097e2f90e66d2f6244209cb1c07f7120d17ec53 = 9097e2f90e66d2f6244209cb1c07f7120d17ec53 ']'
++ cd /home/runner/work/math-work/math-work/formal
++ configure_library reductions OMAReductions
++ local source=/home/runner/work/math-work/math-work/candidate/reductions library=OMAReductions
++ [[ -d /home/runner/work/math-work/math-work/candidate/reductions ]]
++ mkdir -p OMAReductions
++ python3 -I -c '
+import sys
+lib = sys.argv[1]
+opts = "leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }"
+globs = "globs = [\"%s.+\"]" % lib
+text = open("lakefile.toml", encoding="utf-8").read()
+if "name = \"%s\"" % lib not in text:
+    text += "\n[[lean_lib]]\nname = \"%s\"\n%s\n%s\n" % (lib, globs, opts)
+elif globs + "\n" + opts not in text:
+    text = text.replace(globs + "\n", globs + "\n" + opts + "\n", 1)
+else:
+    sys.exit(0)
+open("lakefile.toml", "w", encoding="utf-8").write(text)
+' OMAReductions
++ configure_library statements OMAStatements
++ local source=/home/runner/work/math-work/math-work/candidate/statements library=OMAStatements
++ [[ -d /home/runner/work/math-work/math-work/candidate/statements ]]
++ mkdir -p OMAStatements
++ python3 -I -c '
+import sys
+lib = sys.argv[1]
+opts = "leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }"
+globs = "globs = [\"%s.+\"]" % lib
+text = open("lakefile.toml", encoding="utf-8").read()
+if "name = \"%s\"" % lib not in text:
+    text += "\n[[lean_lib]]\nname = \"%s\"\n%s\n%s\n" % (lib, globs, opts)
+elif globs + "\n" + opts not in text:
+    text = text.replace(globs + "\n", globs + "\n" + opts + "\n", 1)
+else:
+    sys.exit(0)
+open("lakefile.toml", "w", encoding="utf-8").write(text)
+' OMAStatements
++ [[ OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1 != Mathlib ]]
++ [[ OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1 != FormalConjectures.* ]]
++ lap stage
++ '[' -n 1796866149518160 ']'
++ local now=1796866150033272 c
++ c=15
++ printf -v c %s=%d.%02d prepare 0 15
++ T_DONE+=' prepare=0.15'
++ T_PHASE=stage
++ T_AT=1796866150033272
++ STAGING_ARGS=()
++ [[ '' == 1 ]]
+++ timeout 60 lean --run /home/runner/work/math-work/math-work/candidate/tools/oma_stage.lean /home/runner/work/math-work/math-work/candidate OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1
++ STAGING_LOG=
+++ field type
+++ python3 -I -c 'import json,sys;print(json.loads(sys.argv[1])[sys.argv[2]])' '{"file": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.lean", "type": "reduction", "problem": "arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1", "hypotheses": ["∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n  let E := Space d\n  let jets (p h : E) :=\n    let C:=B p; let j:=fderiv ℝ B p\n    2 • C h (j h h h)+5 • j (C h h) h h-4 • j h h (C h h)=0 ∧\n    let X (s:List (E)):=(Fintype.card (Equiv.Perm (Fin s.length)):ℝ)⁻¹ •\n      ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)\n    let K:=X []; let J a:=X [a]; let H a b:=X [a,b]; let T a b c:=X [a,b,c]\n    let k:=K h h; let l:=K h k; let m:=K h l; let n:=K k k; let L:=K h\n    let U:=J h k h; let V:=J k h h; let t:=J h h h; let v:=H h h h h; let w:=T h h h h h\n    let sum (r:List (ℚ × E)):=(r.map fun i ↦ (i.1:ℝ) • i.2).sum\n    ((1/180:ℚ):ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),(2,L (K k t)),\n      (4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),(12,K k (L t)),\n      (-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),(-4,J h l k),\n      (-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +\n    sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),\n      (1/60,H h t h h),(-1/45,T h h h h k),(1/40,T h h k h h)]=0\n  (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set E) (e : E → E) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : E => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : E, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : E, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ p ∈ Ω, ∀ h, jets p h) ∧ (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0)", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n  let E := Space d\n  let jets (p h : E) :=\n    let C:=B p; let j:=fderiv ℝ B p\n    2 • C h (j h h h)+5 • j (C h h) h h-4 • j h h (C h h)=0 ∧\n    let X (s:List (E)):=(Fintype.card (Equiv.Perm (Fin s.length)):ℝ)⁻¹ •\n      ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)\n    let K:=X []; let J a:=X [a]; let H a b:=X [a,b]; let T a b c:=X [a,b,c]\n    let k:=K h h; let l:=K h k; let m:=K h l; let n:=K k k; let L:=K h\n    let U:=J h k h; let V:=J k h h; let t:=J h h h; let v:=H h h h h; let w:=T h h h h h\n    let sum (r:List (ℚ × E)):=(r.map fun i ↦ (i.1:ℝ) • i.2).sum\n    ((1/180:ℚ):ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),(2,L (K k t)),\n      (4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),(12,K k (L t)),\n      (-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),(-4,J h l k),\n      (-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +\n    sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),\n      (1/60,H h t h h),(-1/45,T h h h h k),(1/40,T h h k h h)]=0\n  (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B → (∀ p ∈ Ω, ∀ h, jets p h) →\n    ∀ (V : Set E) (e : E → E) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : E => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : E, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : E, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0) →\n    ∀ w v q, q ∈ V → fderiv ℝ B q (fderiv ℝ (fun p => fderiv ℝ e p v) q w) = 0", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n    (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set (Space d)) (e : Space d → Space d) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : Space d => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : Space d, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : Space d, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0) →\n    (∀ w v q, q ∈ V → fderiv ℝ B q (fderiv ℝ (fun p => fderiv ℝ e p v) q w) = 0) →\n    ∃ p ∈ V, ∃ r : ℝ, 0 < r ∧ ball p r ⊆ V ∧\n    ∀ y ∈ ball p r, fderiv ℝ B y (a⁻¹ • e p) = 0", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n    (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set (Space d)) (e : Space d → Space d) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : Space d => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : Space d, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : Space d, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∃ p ∈ V, ∃ r : ℝ, 0 < r ∧ ball p r ⊆ V ∧\n    ∀ y ∈ ball p r, fderiv ℝ B y (a⁻¹ • e p) = 0) →\n    ∃ p ∈ V, ∃ s : ℝ, 0 < s ∧ ball p s ⊆ V ∧\n    ∃ z : Space d, z ≠ 0 ∧ ∀ y ∈ ball p s, fderiv ℝ B y z = 0 ∧\n      ∀ l v : Space d, (fderiv ℝ B y l) z v = 0"], "module": "OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main", "imports": "OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1", "errors": [], "target": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1.H4", "prerequisite": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean", "needsReduction": "arxiv-2609.07551.R1.H2.R1.H1.R1"}' type
++ TYPE=reduction
++ '[' OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1 '!=' Mathlib ']'
++ lap build
++ '[' -n 1796866149518160 ']'
++ local now=1796866150563004 c
++ c=53
++ printf -v c %s=%d.%02d stage 0 53
++ T_DONE+=' stage=0.53'
++ T_PHASE=build
++ T_AT=1796866150563004
+++ timeout 1200 lake build OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1
++ LOG='⚠ [8706/8709] Replayed OMAStatements.S_arxiv_2609_07551
+warning: OMAStatements/S_arxiv_2609_07551.lean:42:8: declaration uses `sorry`
+⚠ [8707/8709] Replayed OMAReductions.R_arxiv_2609_07551_R1
+warning: OMAReductions/R_arxiv_2609_07551_R1.lean:99:18: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: OMAReductions/R_arxiv_2609_07551_R1.lean:100:18: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: OMAReductions/R_arxiv_2609_07551_R1.lean:99:18: Unused tactic linter: `exact_mod_cast (le_top : (_ : ENat) ≤ ⊤)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: OMAReductions/R_arxiv_2609_07551_R1.lean:100:18: Unused tactic linter: `simp` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8708/8709] Replayed OMAReductions.R_arxiv_2609_07551_R1_H2_R1
+warning: OMAReductions/R_arxiv_2609_07551_R1_H2_R1.lean:50:30: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+warning: OMAReductions/R_arxiv_2609_07551_R1_H2_R1.lean:53:23: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: OMAReductions/R_arxiv_2609_07551_R1_H2_R1.lean:62:26: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+warning: OMAReductions/R_arxiv_2609_07551_R1_H2_R1.lean:65:24: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+✔ [8709/8709] Built OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1 (9.8s)
+Build completed successfully (8709 jobs).'
++ lap lean
++ '[' -n 1796866149518160 ']'
++ local now=1796866164555429 c
++ c=1399
++ printf -v c %s=%d.%02d build 13 99
++ T_DONE+=' build=13.99'
++ T_PHASE=lean
++ T_AT=1796866164555429
++ SUB=OMASubmission_3703.lean
+++ python3 -I -c 'import json,sys;print(" ".join(json.loads(sys.argv[1]).get("skipAxiomsOf") or []))' '{"file": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.lean", "type": "reduction", "problem": "arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1", "hypotheses": ["∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n  let E := Space d\n  let jets (p h : E) :=\n    let C:=B p; let j:=fderiv ℝ B p\n    2 • C h (j h h h)+5 • j (C h h) h h-4 • j h h (C h h)=0 ∧\n    let X (s:List (E)):=(Fintype.card (Equiv.Perm (Fin s.length)):ℝ)⁻¹ •\n      ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)\n    let K:=X []; let J a:=X [a]; let H a b:=X [a,b]; let T a b c:=X [a,b,c]\n    let k:=K h h; let l:=K h k; let m:=K h l; let n:=K k k; let L:=K h\n    let U:=J h k h; let V:=J k h h; let t:=J h h h; let v:=H h h h h; let w:=T h h h h h\n    let sum (r:List (ℚ × E)):=(r.map fun i ↦ (i.1:ℝ) • i.2).sum\n    ((1/180:ℚ):ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),(2,L (K k t)),\n      (4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),(12,K k (L t)),\n      (-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),(-4,J h l k),\n      (-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +\n    sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),\n      (1/60,H h t h h),(-1/45,T h h h h k),(1/40,T h h k h h)]=0\n  (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set E) (e : E → E) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : E => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : E, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : E, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ p ∈ Ω, ∀ h, jets p h) ∧ (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0)", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n  let E := Space d\n  let jets (p h : E) :=\n    let C:=B p; let j:=fderiv ℝ B p\n    2 • C h (j h h h)+5 • j (C h h) h h-4 • j h h (C h h)=0 ∧\n    let X (s:List (E)):=(Fintype.card (Equiv.Perm (Fin s.length)):ℝ)⁻¹ •\n      ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)\n    let K:=X []; let J a:=X [a]; let H a b:=X [a,b]; let T a b c:=X [a,b,c]\n    let k:=K h h; let l:=K h k; let m:=K h l; let n:=K k k; let L:=K h\n    let U:=J h k h; let V:=J k h h; let t:=J h h h; let v:=H h h h h; let w:=T h h h h h\n    let sum (r:List (ℚ × E)):=(r.map fun i ↦ (i.1:ℝ) • i.2).sum\n    ((1/180:ℚ):ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),(2,L (K k t)),\n      (4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),(12,K k (L t)),\n      (-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),(-4,J h l k),\n      (-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +\n    sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),\n      (1/60,H h t h h),(-1/45,T h h h h k),(1/40,T h h k h h)]=0\n  (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B → (∀ p ∈ Ω, ∀ h, jets p h) →\n    ∀ (V : Set E) (e : E → E) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : E => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : E, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : E, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0) →\n    ∀ w v q, q ∈ V → fderiv ℝ B q (fderiv ℝ (fun p => fderiv ℝ e p v) q w) = 0", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n    (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set (Space d)) (e : Space d → Space d) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : Space d => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : Space d, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : Space d, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0) →\n    (∀ w v q, q ∈ V → fderiv ℝ B q (fderiv ℝ (fun p => fderiv ℝ e p v) q w) = 0) →\n    ∃ p ∈ V, ∃ r : ℝ, 0 < r ∧ ball p r ⊆ V ∧\n    ∀ y ∈ ball p r, fderiv ℝ B y (a⁻¹ • e p) = 0", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n    (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set (Space d)) (e : Space d → Space d) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : Space d => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : Space d, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : Space d, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∃ p ∈ V, ∃ r : ℝ, 0 < r ∧ ball p r ⊆ V ∧\n    ∀ y ∈ ball p r, fderiv ℝ B y (a⁻¹ • e p) = 0) →\n    ∃ p ∈ V, ∃ s : ℝ, 0 < s ∧ ball p s ⊆ V ∧\n    ∃ z : Space d, z ≠ 0 ∧ ∀ y ∈ ball p s, fderiv ℝ B y z = 0 ∧\n      ∀ l v : Space d, (fderiv ℝ B y l) z v = 0"], "module": "OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main", "imports": "OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1", "errors": [], "target": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1.H4", "prerequisite": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean", "needsReduction": "arxiv-2609.07551.R1.H2.R1.H1.R1"}'
++ SKIP=
+++ python3 -I -c '
+import json, re, sys
+d = json.loads(sys.argv[1]); t = d.get("target") or ""; th = d.get("theorem") or ""; ty = d.get("type")
+if not t or not th or ty == "statement":
+    sys.exit()
+# Lean names as lint prints them, one component at a time: an identifier (a letter of any script or _, then letters,
+# digits, subscripts, _ \x27 ! ?) or a «escaped» component on one line. Nothing Lean would read as syntax (comments,
+# operators, spaces outside «», numeric components) passes.
+part = r"(?:«[^«»\n\r]+»|(?!\d)[\w\u2080-\u209c\u1d62-\u1d6a\u2c7c][\w\x27!?\u2080-\u209c\u1d62-\u1d6a\u2c7c]*)"
+name = re.compile(r"%s(?:\.%s)*" % (part, part))
+def absolute(n):
+    n = n[len("_root_."):] if n.startswith("_root_.") else n
+    if not name.fullmatch(n):
+        sys.exit("bad name %r" % n)
+    return n
+target = ("@" + absolute(t[len("type_of% @"):])) if t.startswith("type_of% @") else absolute(t)
+th = absolute(th)
+if ty == "reduction":
+    ns = th[: -len(".main")]
+    spec = ["reduction", th, target] + ["%s.H%d" % (ns, i) for i in range(1, len(d.get("hypotheses") or []) + 1)]
+elif d.get("skipAxiomsOf"):
+    spec = ["value", th, target, absolute(d["skipAxiomsOf"][0])]
+elif th.endswith(".disproof"):
+    spec = ["disproof", th, target]
+else:
+    spec = ["proof", th, target]
+print("#oma_guard %s" % " ".join(spec))
+' '{"file": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.lean", "type": "reduction", "problem": "arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1", "hypotheses": ["∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n  let E := Space d\n  let jets (p h : E) :=\n    let C:=B p; let j:=fderiv ℝ B p\n    2 • C h (j h h h)+5 • j (C h h) h h-4 • j h h (C h h)=0 ∧\n    let X (s:List (E)):=(Fintype.card (Equiv.Perm (Fin s.length)):ℝ)⁻¹ •\n      ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)\n    let K:=X []; let J a:=X [a]; let H a b:=X [a,b]; let T a b c:=X [a,b,c]\n    let k:=K h h; let l:=K h k; let m:=K h l; let n:=K k k; let L:=K h\n    let U:=J h k h; let V:=J k h h; let t:=J h h h; let v:=H h h h h; let w:=T h h h h h\n    let sum (r:List (ℚ × E)):=(r.map fun i ↦ (i.1:ℝ) • i.2).sum\n    ((1/180:ℚ):ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),(2,L (K k t)),\n      (4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),(12,K k (L t)),\n      (-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),(-4,J h l k),\n      (-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +\n    sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),\n      (1/60,H h t h h),(-1/45,T h h h h k),(1/40,T h h k h h)]=0\n  (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set E) (e : E → E) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : E => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : E, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : E, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ p ∈ Ω, ∀ h, jets p h) ∧ (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0)", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n  let E := Space d\n  let jets (p h : E) :=\n    let C:=B p; let j:=fderiv ℝ B p\n    2 • C h (j h h h)+5 • j (C h h) h h-4 • j h h (C h h)=0 ∧\n    let X (s:List (E)):=(Fintype.card (Equiv.Perm (Fin s.length)):ℝ)⁻¹ •\n      ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)\n    let K:=X []; let J a:=X [a]; let H a b:=X [a,b]; let T a b c:=X [a,b,c]\n    let k:=K h h; let l:=K h k; let m:=K h l; let n:=K k k; let L:=K h\n    let U:=J h k h; let V:=J k h h; let t:=J h h h; let v:=H h h h h; let w:=T h h h h h\n    let sum (r:List (ℚ × E)):=(r.map fun i ↦ (i.1:ℝ) • i.2).sum\n    ((1/180:ℚ):ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),(2,L (K k t)),\n      (4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),(12,K k (L t)),\n      (-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),(-4,J h l k),\n      (-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +\n    sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),\n      (1/60,H h t h h),(-1/45,T h h h h k),(1/40,T h h k h h)]=0\n  (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B → (∀ p ∈ Ω, ∀ h, jets p h) →\n    ∀ (V : Set E) (e : E → E) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : E => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : E, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : E, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0) →\n    ∀ w v q, q ∈ V → fderiv ℝ B q (fderiv ℝ (fun p => fderiv ℝ e p v) q w) = 0", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n    (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set (Space d)) (e : Space d → Space d) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : Space d => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : Space d, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : Space d, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0) →\n    (∀ w v q, q ∈ V → fderiv ℝ B q (fderiv ℝ (fun p => fderiv ℝ e p v) q w) = 0) →\n    ∃ p ∈ V, ∃ r : ℝ, 0 < r ∧ ball p r ⊆ V ∧\n    ∀ y ∈ ball p r, fderiv ℝ B y (a⁻¹ • e p) = 0", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n    (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set (Space d)) (e : Space d → Space d) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : Space d => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : Space d, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : Space d, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∃ p ∈ V, ∃ r : ℝ, 0 < r ∧ ball p r ⊆ V ∧\n    ∀ y ∈ ball p r, fderiv ℝ B y (a⁻¹ • e p) = 0) →\n    ∃ p ∈ V, ∃ s : ℝ, 0 < s ∧ ball p s ⊆ V ∧\n    ∃ z : Space d, z ≠ 0 ∧ ∀ y ∈ ball p s, fderiv ℝ B y z = 0 ∧\n      ∀ l v : Space d, (fderiv ℝ B y l) z v = 0"], "module": "OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main", "imports": "OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1", "errors": [], "target": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1.H4", "prerequisite": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean", "needsReduction": "arxiv-2609.07551.R1.H2.R1.H1.R1"}'
++ GUARD='#oma_guard reduction OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1.H4 OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H1 OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H2 OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H3 OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H4'
+++ head -c 16 /dev/urandom
+++ od -An -tx1
+++ tr -d ' \n'
++ NONCE=OMA_AUDIT_b9910edd945d4d2f63249f4743028031
++ ROOT_SKIP=
++ INSERT=
++ '[' -n '#oma_guard reduction OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1.H4 OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H1 OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H2 OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H3 OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H4' ']'
++ INSERT=/home/runner/work/math-work/math-work/candidate/tools/oma_guard.lean
++ '[' -n '' ']'
++ '[' -n /home/runner/work/math-work/math-work/candidate/tools/oma_guard.lean ']'
++ cat /home/runner/work/math-work/math-work/candidate/reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.lean
++ python3 -I -c '
+import re, sys
+src = sys.stdin.buffer.read().decode("utf-8", "surrogateescape")
+# (the `import Lean` of oma_guard.lean is dropped: Lean is imported already, with Mathlib or formal-conjectures)
+audit = "".join(open(f, encoding="utf-8").read() for f in sys.argv[1].split(":") if f)
+audit = re.sub(r"\Aimport Lean\n", "", audit)
+i, end, n = 0, 0, len(src)
+module = re.compile(r"(?:«[^»]*»|[^\s«/-])+")
+while i < n:
+    if src[i] in " \t\r\n":
+        i += 1
+    elif src.startswith("--", i):
+        j = src.find("\n", i)
+        i = n if j < 0 else j + 1
+    elif src.startswith("/-", i):
+        depth, i = 1, i + 2
+        while i < n and depth:
+            if src.startswith("-/", i):
+                depth, i = depth - 1, i + 2
+            elif src.startswith("/-", i):
+                depth, i = depth + 1, i + 2
+            else:
+                i += 1
+        if depth:
+            break
+    elif re.match(r"import(?![\w.\x27!?«])", src[i:i + 7]) and src.startswith("import", i):
+        # `import`, then whitespace and comments (as Lean reads them), then the module name
+        i += 6
+        while i < n:
+            if src[i] in " \t\r\n":
+                i += 1
+            elif src.startswith("--", i):
+                j = src.find("\n", i)
+                i = n if j < 0 else j + 1
+            elif src.startswith("/-", i):
+                depth, i = 1, i + 2
+                while i < n and depth:
+                    if src.startswith("-/", i):
+                        depth, i = depth - 1, i + 2
+                    elif src.startswith("/-", i):
+                        depth, i = depth + 1, i + 2
+                    else:
+                        i += 1
+            else:
+                break
+        m = module.match(src, i)
+        if not m:
+            break
+        i = end = m.end()
+    else:
+        break
+out = src[:end] + "\n" + audit + "\n" + src[end:]
+sys.stdout.buffer.write(out.encode("utf-8", "surrogateescape"))
+# The line the audit goes after, and how many lines it adds: the log shows the line numbers of the submitted file.
+open(sys.argv[2], "w").write("%d %d" % (src[:end].count("\n") + 1, audit.count("\n") + 2))
+' /home/runner/work/math-work/math-work/candidate/tools/oma_guard.lean OMASubmission_3703.lean.lines
++ '[' -n '' ']'
++ printf '\n%s\n#print "%s"\n#print axioms _root_.%s\n' '#oma_guard reduction OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1.H4 OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H1 OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H2 OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H3 OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H4' OMA_AUDIT_b9910edd945d4d2f63249f4743028031 OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main
++ '[' -z /home/runner/work/math-work/math-work/candidate/tools/oma_guard.lean ']'
++ '[' -s OMASubmission_3703.lean.lines ']'
++ OPTS=()
++ case "$TYPE" in
++ OPTS=(-DautoImplicit=false -DrelaxedAutoImplicit=false)
+++ wc -l
++ AUDIT_LINE=259
+++ cat OMASubmission_3703.lean.lines
++ INSERTED='2 127'
++ rm -f OMASubmission_3703.lean.lines
++ ERR=OMASubmission_3703.stderr
+++ timeout 1800 lake env lean --json -DautoImplicit=false -DrelaxedAutoImplicit=false OMASubmission_3703.lean
++ MSGS='{"caption":"","data":"OMA guard: ok","endPos":{"column":298,"line":257},"fileName":"OMASubmission_3703.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":257},"severity":"information"}
+{"caption":"","data":"OMA_AUDIT_b9910edd945d4d2f63249f4743028031","endPos":{"column":6,"line":258},"fileName":"OMASubmission_3703.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":258},"severity":"information"}
+{"caption":"","data":"'\''OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main'\'' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":259},"fileName":"OMASubmission_3703.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":259},"severity":"information"}'
++ RC=0
++ lap audit
++ '[' -n 1796866149518160 ']'
++ local now=1796866174069895 c
++ c=951
++ printf -v c %s=%d.%02d lean 9 51
++ T_DONE+=' lean=9.51'
++ T_PHASE=audit
++ T_AT=1796866174069895
+++ printf '%s\n' '{"caption":"","data":"OMA guard: ok","endPos":{"column":298,"line":257},"fileName":"OMASubmission_3703.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":257},"severity":"information"}
+{"caption":"","data":"OMA_AUDIT_b9910edd945d4d2f63249f4743028031","endPos":{"column":6,"line":258},"fileName":"OMASubmission_3703.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":258},"severity":"information"}
+{"caption":"","data":"'\''OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main'\'' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":259},"fileName":"OMASubmission_3703.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":259},"severity":"information"}'
+++ python3 -I -c '
+import json, os, sys
+sub, (after, added) = sys.argv[2], map(int, sys.argv[3].split())
+out = []
+for line in os.fsdecode(sys.stdin.buffer.read()).split("\n"):
+    try:
+        m = json.loads(line)
+        text, sev = m["data"], m["severity"]
+        if m.get("caption"):
+            text = m["caption"] + ":\n" + text
+        if sev != "information":
+            line = m["pos"]["line"]
+            if added and m["fileName"] == sub and line >= after + added:
+                line -= added
+            text = "%s:%d:%d: %s: %s" % (m["fileName"], line, m["pos"]["column"], sev, text)
+    except (ValueError, KeyError, TypeError):
+        text = line
+    out.append(text[:-1] if text.endswith("\n") else text)
+while out and not out[-1]:
+    out.pop()
+try:
+    err = open(sys.argv[1], "rb").read()
+except OSError:
+    err = b""
+if err:
+    out.append(os.fsdecode(err))
+sys.stdout.buffer.write(os.fsencode("\n".join(out)))
+' OMASubmission_3703.stderr OMASubmission_3703.lean '2 127'
++ LOG='OMA guard: ok
+OMA_AUDIT_b9910edd945d4d2f63249f4743028031
+'\''OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main'\'' depends on axioms: [propext, Classical.choice, Quot.sound]'
++ INFRA=
++ '[' 0 -eq 1 ']'
++ rm -f OMASubmission_3703.lean OMASubmission_3703.stderr
++ '[' -n '' ']'
++ '[' 0 -eq 124 ']'
++ '[' 0 -eq 1 ']'
++ '[' 0 -gt 128 ']'
++ '[' 0 -ne 0 ']'
++ SCAN_RC=0
++ printf '%s\n' 'OMA guard: ok
+OMA_AUDIT_b9910edd945d4d2f63249f4743028031
+'\''OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main'\'' depends on axioms: [propext, Classical.choice, Quot.sound]'
++ grep -aE '(^|:)[0-9]+:[0-9]+: error'
++ SCAN_RC=1
++ case "$SCAN_RC" in
++ '[' reduction = statement ']'
+++ printf %s '{"caption":"","data":"OMA guard: ok","endPos":{"column":298,"line":257},"fileName":"OMASubmission_3703.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":257},"severity":"information"}
+{"caption":"","data":"OMA_AUDIT_b9910edd945d4d2f63249f4743028031","endPos":{"column":6,"line":258},"fileName":"OMASubmission_3703.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":258},"severity":"information"}
+{"caption":"","data":"'\''OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main'\'' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":259},"fileName":"OMASubmission_3703.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":259},"severity":"information"}'
++++ '[' -n '#oma_guard reduction OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1.H4 OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H1 OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H2 OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H3 OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H4' ']'
++++ echo 1
+++ python3 -I -c '
+import json, os, re, sys
+lines, thm, nonce, sub = os.fsdecode(sys.stdin.buffer.read()).split("\n"), sys.argv[1], sys.argv[2], sys.argv[3]
+audit_line, guarded = int(sys.argv[4]), sys.argv[5] == "1"
+def message(line):
+    try:
+        m = json.loads(line)
+    except ValueError:
+        return None
+    return m if isinstance(m, dict) and isinstance(m.get("data"), str) else None
+def at(m, line):
+    # an information message of the given line of the compiled file, from the command that starts there
+    pos = m.get("pos")
+    return (m.get("fileName") == sub and m.get("severity") == "information" and not m.get("caption")
+            and isinstance(pos, dict) and pos.get("line") == line and pos.get("column") == 0)
+marks = [i for i, line in enumerate(lines)
+         if (m := message(line)) and m["data"] == nonce and at(m, audit_line - 1)]
+if len(marks) != 1:
+    print("NOAX"); sys.exit()
+# the statement guard (the line before the marker) said ok, in a message of its own line
+if guarded and not any((m := message(line)) and m["data"] == "OMA guard: ok" and at(m, audit_line - 2) for line in lines):
+    print("NOGUARD"); sys.exit()
+# Exactly one report-shaped line after the marker (other messages, such as linter warnings, may come in between),
+# and it is a message of the audit command.
+shaped = re.compile(r"depends? on (any )?axioms")
+reports = [line for line in lines[marks[0] + 1:] if shaped.search((message(line) or {}).get("data", line))]
+if len(reports) != 1:
+    print("NOAX"); sys.exit()
+m = message(reports[0])
+if not m or not at(m, audit_line):
+    print("NOAX"); sys.exit()
+quoted_thm = re.escape("\x27" + thm + "\x27")
+report = m["data"].rstrip()
+if re.fullmatch(quoted_thm + r" does not depend on any axioms", report):
+    print("OK"); sys.exit()
+r = re.fullmatch(quoted_thm + r" depends on axioms: \[([^\]]*)\]", report)
+if not r:
+    print("NOAX"); sys.exit()
+ax = {a.strip() for a in r.group(1).replace("\n", " ").split(",") if a.strip()}
+bad = ax - {"propext", "Classical.choice", "Quot.sound"}
+print("OK" if not bad else "BAD " + ", ".join(sorted(bad)))
+' OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main OMA_AUDIT_b9910edd945d4d2f63249f4743028031 OMASubmission_3703.lean 259 1
++ AX=OK
++ case "$AX" in
++ emit accepted 'kernel accepted; axioms within propext, Classical.choice, Quot.sound' 'OMA guard: ok
+OMA_AUDIT_b9910edd945d4d2f63249f4743028031
+'\''OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main'\'' depends on axioms: [propext, Classical.choice, Quot.sound]'
++ local 'L=OMA guard: ok
+OMA_AUDIT_b9910edd945d4d2f63249f4743028031
+'\''OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main'\'' depends on axioms: [propext, Classical.choice, Quot.sound]'
++ '[' 166 -le 6000 ']'
++ python3 -I -c 'import json,sys; d=json.loads(sys.argv[1]); d.update(verdict=sys.argv[2], reason=sys.argv[3], log=sys.argv[4][-6000:]); print(json.dumps(d, ensure_ascii=False))' '{"file": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.lean", "type": "reduction", "problem": "arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1", "hypotheses": ["∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n  let E := Space d\n  let jets (p h : E) :=\n    let C:=B p; let j:=fderiv ℝ B p\n    2 • C h (j h h h)+5 • j (C h h) h h-4 • j h h (C h h)=0 ∧\n    let X (s:List (E)):=(Fintype.card (Equiv.Perm (Fin s.length)):ℝ)⁻¹ •\n      ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)\n    let K:=X []; let J a:=X [a]; let H a b:=X [a,b]; let T a b c:=X [a,b,c]\n    let k:=K h h; let l:=K h k; let m:=K h l; let n:=K k k; let L:=K h\n    let U:=J h k h; let V:=J k h h; let t:=J h h h; let v:=H h h h h; let w:=T h h h h h\n    let sum (r:List (ℚ × E)):=(r.map fun i ↦ (i.1:ℝ) • i.2).sum\n    ((1/180:ℚ):ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),(2,L (K k t)),\n      (4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),(12,K k (L t)),\n      (-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),(-4,J h l k),\n      (-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +\n    sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),\n      (1/60,H h t h h),(-1/45,T h h h h k),(1/40,T h h k h h)]=0\n  (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set E) (e : E → E) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : E => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : E, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : E, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ p ∈ Ω, ∀ h, jets p h) ∧ (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0)", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n  let E := Space d\n  let jets (p h : E) :=\n    let C:=B p; let j:=fderiv ℝ B p\n    2 • C h (j h h h)+5 • j (C h h) h h-4 • j h h (C h h)=0 ∧\n    let X (s:List (E)):=(Fintype.card (Equiv.Perm (Fin s.length)):ℝ)⁻¹ •\n      ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)\n    let K:=X []; let J a:=X [a]; let H a b:=X [a,b]; let T a b c:=X [a,b,c]\n    let k:=K h h; let l:=K h k; let m:=K h l; let n:=K k k; let L:=K h\n    let U:=J h k h; let V:=J k h h; let t:=J h h h; let v:=H h h h h; let w:=T h h h h h\n    let sum (r:List (ℚ × E)):=(r.map fun i ↦ (i.1:ℝ) • i.2).sum\n    ((1/180:ℚ):ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),(2,L (K k t)),\n      (4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),(12,K k (L t)),\n      (-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),(-4,J h l k),\n      (-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +\n    sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),\n      (1/60,H h t h h),(-1/45,T h h h h k),(1/40,T h h k h h)]=0\n  (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B → (∀ p ∈ Ω, ∀ h, jets p h) →\n    ∀ (V : Set E) (e : E → E) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : E => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : E, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : E, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0) →\n    ∀ w v q, q ∈ V → fderiv ℝ B q (fderiv ℝ (fun p => fderiv ℝ e p v) q w) = 0", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n    (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set (Space d)) (e : Space d → Space d) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : Space d => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : Space d, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : Space d, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∀ q ∈ V, fderiv ℝ B q (e q) = 0) →\n    (∀ v q, q ∈ V → fderiv ℝ B q (fderiv ℝ e q v) = 0) →\n    (∀ w v q, q ∈ V → fderiv ℝ B q (fderiv ℝ (fun p => fderiv ℝ e p v) q w) = 0) →\n    ∃ p ∈ V, ∃ r : ℝ, 0 < r ∧ ball p r ⊆ V ∧\n    ∀ y ∈ ball p r, fderiv ℝ B y (a⁻¹ • e p) = 0", "∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n    (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) →\n    MidpointInvariant Ω B →\n    ∀ (V : Set (Space d)) (e : Space d → Space d) (a : ℝ),\n    IsOpen V → V.Nonempty → V ⊆ Ω → ContDiffOn ℝ ∞ e V → 0 < a →\n    (∀ q ∈ V, sSup ((fun z : Space d => inner ℝ (B q z z) z) '\'''\'' closedBall 0 1) = a) →\n    (∀ q ∈ V, let v := e q\n      ‖v‖ = 1 ∧ B q v v = a • v ∧\n      fderiv ℝ e q v = (2*a)⁻¹ • (fderiv ℝ B q v) v v ∧\n      (∀ z : Space d, ‖z‖ = 1 → inner ℝ (B q z z) z ≤ a) ∧\n      ∀ l : Space d, let h := 2 • B q v l + a • l\n        fderiv ℝ e q (10 • B q v h - (2*a) • h) = 0) →\n    (∃ p ∈ V, ∃ r : ℝ, 0 < r ∧ ball p r ⊆ V ∧\n    ∀ y ∈ ball p r, fderiv ℝ B y (a⁻¹ • e p) = 0) →\n    ∃ p ∈ V, ∃ s : ℝ, 0 < s ∧ ball p s ⊆ V ∧\n    ∃ z : Space d, z ≠ 0 ∧ ∀ y ∈ ball p s, fderiv ℝ B y z = 0 ∧\n      ∀ l v : Space d, (fderiv ℝ B y l) z v = 0"], "module": "OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main", "imports": "OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1", "errors": [], "target": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1.H4", "prerequisite": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean", "needsReduction": "arxiv-2609.07551.R1.H2.R1.H1.R1"}' accepted 'kernel accepted; axioms within propext, Classical.choice, Quot.sound' 'OMA guard: ok
+OMA_AUDIT_b9910edd945d4d2f63249f4743028031
+'\''OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main'\'' depends on axioms: [propext, Classical.choice, Quot.sound]'
++ exit 0
++ '[' -z 1796866149518160 ']'
++ lap
++ '[' -n 1796866149518160 ']'
++ local now=1796866174141434 c
++ c=7
++ printf -v c %s=%d.%02d audit 0 7
++ T_DONE+=' audit=0.07'
++ T_PHASE=
++ T_AT=1796866174141434
++ T_PHASE=total
++ T_AT=1796866149518160
++ lap
++ '[' -n 1796866149518160 ']'
++ local now=1796866174141509 c
++ c=2462
++ printf -v c %s=%d.%02d total 24 62
++ T_DONE+=' total=24.62'
++ T_PHASE=
++ T_AT=1796866174141509
++ printf 'check times:%s\n' ' lint=0.36 prepare=0.15 stage=0.53 build=13.99 lean=9.51 audit=0.07 total=24.62'
