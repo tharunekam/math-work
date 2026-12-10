@@ -37,8 +37,8 @@ theorem rectangular_determinant (w h c a b d z : ℝ)
   have h2 := mul_le_mul hb hd (abs_nonneg d) hc
   calc
     |a*z-b*d| = |a*z+ -(b*d)| := by rw [sub_eq_add_neg]
-    _ ≤ |a*z|+|-(b*d)| := abs_add_le _ _
-    _ = |a|*|z|+|b|*|d| := by rw [abs_neg, abs_mul, abs_mul]
+    _ ≤ |a * z| + |-(b * d)| := abs_add_le _ _
+    _ = |a| * |z| + |b| * |d| := by rw [abs_neg, abs_mul, abs_mul]
     _ ≤ (w+3*c+4)*(h+3*c+4)+c^2 := by nlinarith only [h1,h2]
 
 /-- The rectangular density bound cannot pay for a positive integer
