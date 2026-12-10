@@ -25,7 +25,7 @@ theorem finite_submodule_tests {V ι : Type*} [AddCommGroup V] [Module ℚ V]
     intro P hdim
     by_cases all : ∀ x ∈ P, ∀ i, x ∈ K i
     · exact ⟨∅, by simp, fun x hx => ⟨fun _ => all x hx, fun _ i hi => by simp at hi⟩⟩
-    · push_neg at all
+    · push Not at all
       obtain ⟨x, hx, i, hxi⟩ := all
       have drop : Module.finrank ℚ (P ⊓ K i : Submodule ℚ V) < m := by
         rw [← hdim]

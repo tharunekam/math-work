@@ -62,7 +62,7 @@ noncomputable def rowForm {a : ℕ} (l : Coordinates a) : MvPolynomial (Fin (a+1
   ∑ i, MvPolynomial.C (l i) * MvPolynomial.X i
 
 theorem homogeneous_rowForm {a : ℕ} (l : Coordinates a) : (rowForm l).IsHomogeneous 1 :=
-  MvPolynomial.IsHomogeneous.sum _ _ _ fun i _ => MvPolynomial.isHomogeneous_C_mul_X _ _
+  MvPolynomial.IsHomogeneous.sum _ _ _ fun _i _ => MvPolynomial.isHomogeneous_C_mul_X _ _
 
 theorem eval_rowForm {a : ℕ} (l z : Coordinates a) : MvPolynomial.eval z (rowForm l) = dot l z := by
   simp only [rowForm, map_sum, map_mul, MvPolynomial.eval_C, MvPolynomial.eval_X, dot]

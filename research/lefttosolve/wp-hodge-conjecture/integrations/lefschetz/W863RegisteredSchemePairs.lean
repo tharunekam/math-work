@@ -44,9 +44,13 @@ set_option maxHeartbeats 1000000 in
 theorem matrixPoint_natural {P Q : Set (MvPolynomial (Fin (n+1)) ℂ)} (h : P ⊆ Q)
     (z : ComplexPoint (closedScheme Q)) :
     matrixPoint P (Point.map (equationsInclusion h) z) = matrixPoint Q z := by
-  exact congrArg (fun f : closedScheme Q ⟶ ambient n =>
-    (W863SchemeProjectors.homeomorph n (Point.map f z)).val)
-    (ClosedComplexLocus.mapOfLE_comp (polynomialLocus_antimono h))
+  have point_eq :
+      Point.map (ClosedComplexLocus.inclusion (ambient n) (polynomialLocus P))
+        (Point.map (equationsInclusion h) z) =
+      Point.map (ClosedComplexLocus.inclusion (ambient n) (polynomialLocus Q)) z := by
+    rw [← Point.map_comp_apply, ClosedComplexLocus.mapOfLE_comp]
+  unfold matrixPoint
+  exact congrArg (fun x : ComplexPoint (ambient n) => (W863SchemeProjectors.homeomorph n x).val) point_eq
 
 theorem exists_closed_immersion {X Y : Set (HSpace n)} (hX : ProjAlg n X)
     (hY : ProjAlg n Y) (incl : Y ⊆ X) :

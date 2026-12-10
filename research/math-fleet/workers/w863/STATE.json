@@ -250,7 +250,9 @@
       "W863FrameAction",
       "W863ProjectiveTransform",
       "W863ProductDeformation",
-      "W863FramedCutoff"
+      "W863FramedCutoff",
+      "W863ProductTransport",
+      "W863FramePaths"
     ],
     "remaining": "Construct one small algebraic support for every diagonal rational class in an arbitrary smooth projective variety, and obtain kernel confirmations of the pending helper modules.",
     "manifest": "research/lefttosolve/wp-hodge-conjecture/modules.json",
@@ -1306,7 +1308,24 @@
       "W863ProductDeformation.mem_good_iff",
       "W863ProductDeformation.deformation",
       "W863FramedCutoff.transformed_good_iff",
-      "W863FramedCutoff.transformed_good_first"
+      "W863FramedCutoff.transformed_good_first",
+      "W863ProductTransport.ambientImage",
+      "W863ProductTransport.image_subset",
+      "W863ProductTransport.mem_ambientImage_iff",
+      "W863ProductTransport.toParameter",
+      "W863ProductTransport.fromParameter",
+      "W863ProductTransport.transport",
+      "W863ProductTransport.product_homotopy",
+      "W863ProductTransport.product_representative",
+      "W863FramePaths.pencil",
+      "W863FramePaths.pencil_zero",
+      "W863FramePaths.pencil_one",
+      "W863FramePaths.continuous_pencil",
+      "W863FramePaths.symbolic",
+      "W863FramePaths.eval_det",
+      "W863FramePaths.frame_path",
+      "W863FramePaths.identity_action",
+      "W863FramePaths.continuous_varying_action"
     ],
     "baseline_evidence": "research/lefttosolve/wp-hodge-conjecture/receipts/47657338348/evidence.json",
     "small_cycle_class": "The iterates preserve support and cyclehood; a telescoping chain in the same space bounds the difference. Small simplices have strictly controlled diameter. Independent finite arithmetic checks accompany the source; Lean kernel verdict pending.",
@@ -5113,6 +5132,70 @@
       "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48540690754/native-receipt.json",
       "run": 48540690754,
       "checked_source": "86ff677f3def3d69baec04d7252910305c41832e",
+      "blob": "9831cb8d80bdf16b753c43f948796d0502a3d813",
+      "verdict": "accepted",
+      "new_registered_theorems": 0
+    },
+    "native_helpers_48552708608": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48552708608/native-receipt.json",
+      "run": 48552708608,
+      "checked_source": "20e801765d71630baf0b0e2285d2e5e8b67c68e3",
+      "strict_passes": 156,
+      "additional_distinct_theorems": 12,
+      "theorems": [
+        "W863ProductTransport.image_subset",
+        "W863ProductTransport.mem_ambientImage_iff",
+        "W863ProductTransport.transport",
+        "W863ProductTransport.product_homotopy",
+        "W863ProductTransport.product_representative",
+        "W863FramePaths.pencil_zero",
+        "W863FramePaths.pencil_one",
+        "W863FramePaths.continuous_pencil",
+        "W863FramePaths.eval_det",
+        "W863FramePaths.frame_path",
+        "W863FramePaths.identity_action",
+        "W863FramePaths.continuous_varying_action"
+      ],
+      "repairs": [
+        {
+          "path": "research/lefttosolve/wp-hodge-conjecture/W863JointFlags.lean",
+          "old_blob": "849cbb33503c76c9dea97512c05cda0ca3377da8",
+          "why": "Use explicit coordinate function space rather than matrix type for normed-space instances; avoid rewriting an expanded dependent domain with the unexpanded alias; expose strict dimension gap separately.",
+          "status": "proposed; native verification pending"
+        },
+        {
+          "path": "research/lefttosolve/wp-hodge-conjecture/W863SegreAntidiagonal.lean",
+          "old_blob": "c148d59686d9c988df2c23831898516930a71f92",
+          "why": "Remove unused binder warning without changing proof.",
+          "status": "proposed; native verification pending"
+        },
+        {
+          "path": "research/lefttosolve/wp-hodge-conjecture/W863FinitePeriods.lean",
+          "old_blob": "bc99007c5cc759f552eb7ef3a1875a5007f543b9",
+          "why": "Use native compiler's recommended replacement for deprecated push_neg.",
+          "status": "proposed; native verification pending"
+        }
+      ]
+    },
+    "native_scheme_48552708885": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48552708885/native-receipt.json",
+      "run": 48552708885,
+      "checked_source": "20e801765d71630baf0b0e2285d2e5e8b67c68e3",
+      "strict_passes": 105,
+      "additional_distinct_theorems": 0,
+      "repairs": [
+        {
+          "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863RegisteredSchemePairs.lean",
+          "old_blob": "09d3ba6236c2fb2b0ef8f41c15475edc683d052d",
+          "why": "Replace large dependent morphism congruence with the native-verified scheme point map-composition identity, then apply the ambient homeomorphism to point equality.",
+          "status": "proposed; native verification pending"
+        }
+      ]
+    },
+    "native_stock_replay_48552708845": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48552708845/native-receipt.json",
+      "run": 48552708845,
+      "checked_source": "20e801765d71630baf0b0e2285d2e5e8b67c68e3",
       "blob": "9831cb8d80bdf16b753c43f948796d0502a3d813",
       "verdict": "accepted",
       "new_registered_theorems": 0

@@ -17,6 +17,9 @@ abbrev Tag {n m k : ℕ} (c : Chain (2*k) (HSpace (dim n m))) :=
 
 abbrev Domain (n m k r s : ℕ) := Param (2*k) × Block r n × Block s m
 
+-- Use the actual coordinate function spaces for normed-space calculus.
+abbrev FrameCoordinates (n m : ℕ) := Rows (Fin (n+1)) n × Rows (Fin (m+1)) m
+
 theorem block_dimension (r n : ℕ) (hr : r ≤ n+1) :
     finrank ℝ (Block r n) + 2*r = finrank ℝ (Frame n) := by
   change finrank ℝ ((Fin r → Fin n → ℂ) × (Fin (n+1-r) → Fin (n+1) → ℂ)) + 2*r =
@@ -35,14 +38,16 @@ theorem joint_dimension {n m k : ℕ} (q : Split n m k) :
       2*k + (finrank ℝ (Block q.val.1.val n) + finrank ℝ (Block q.val.2.val m)) := by
     change finrank ℝ ((Fin (2*k) → ℝ) × (Block q.val.1.val n × Block q.val.2.val m)) = _
     rw [Module.finrank_prod, Module.finrank_fin_fun, Module.finrank_prod]
-  change _ = finrank ℝ (Frame n × Frame m)
-  rw [Module.finrank_prod, dom]
-  omega
+  calc
+    _ = (2*k + (finrank ℝ (Block q.val.1.val n) + finrank ℝ (Block q.val.2.val m))) + 2 :=
+      congrArg (fun a : ℕ => a + 2) dom
+    _ = finrank ℝ (Frame n) + finrank ℝ (Frame m) := by omega
+    _ = _ := (Module.finrank_prod ℝ (Frame n) (Frame m)).symm
 
 /-- Bad flag pairs at a fixed split, simplex and pair of nonzero-coordinate charts.
 Both row blocks depend on the same point in the real parameter simplex. -/
 noncomputable def chart {n m k : ℕ} {c : Chain (2*k) (HSpace (dim n m))}
-    (i : Tag c) (v : Domain n m k i.1.val.1.val i.1.val.2.val) : Frames n m :=
+    (i : Tag c) (v : Domain n m k i.1.val.1.val i.1.val.2.val) : FrameCoordinates n m :=
   (squareBlock i.1.val.1.val i.2.2.1 (leftColumn i.2.1.val i.2.2.1) (v.1,v.2.1),
    squareBlock i.1.val.2.val i.2.2.2 (rightColumn i.2.1.val i.2.2.2) (v.1,v.2.2))
 
@@ -63,15 +68,16 @@ theorem frames_avoiding_charts {n m k : ℕ} (c : Chain (2*k) (HSpace (dim n m))
     ∃ A ∈ openFrames n m, ∀ (i : Tag c) v, chart i v ≠ A := by
   classical
   let P := fun i : Tag c => Domain n m k i.1.val.1.val i.1.val.2.val
-  let d := finrank ℝ (Frames n m)
+  let d := finrank ℝ (FrameCoordinates n m)
   have pos : 0 < d := by
-    change 0 < finrank ℝ (Frame n × Frame m)
+    change 0 < finrank ℝ ((Fin (n+1) → Fin (n+1) → ℂ) × (Fin (m+1) → Fin (m+1) → ℂ))
     rw [Module.finrank_prod, rows_finrank, rows_finrank]
     positivity
   have bound (i : Tag c) : finrank ℝ (P i) ≤ d-1 := by
     have h : finrank ℝ (P i) + 2 = d := joint_dimension i.1
     omega
-  exact choose_in_open P chart (smooth_chart smooth) (d-1) bound (by omega)
+  have strict : d - 1 < d := by omega
+  exact choose_in_open P (V := FrameCoordinates n m) chart (smooth_chart smooth) (d-1) bound strict
     (openFrames n m) (isOpen_frames n m) (frames_nonempty n m)
 
 /-- The first r rows of a flag vanish on a given vector. -/
