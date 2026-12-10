@@ -1,0 +1,54 @@
+# Nongeneric parameter coupling: primitive, balanced, subperiod, actual common labels across all groups
+
+Research only; the Erdos661 root is not proved. This is a new family inside the prior shared-bisector geometry but outside its fixed-scalar generic polynomial theorem and its common-gap obstruction. All distance labels below are squared distances.
+
+## 1. Unconditional common-gap obstruction (review of generation 120)
+
+Retain the earlier same-group identity K(x,y)/(Qq)=(x+y)^2+T^2(x-y)^2, Q odd and squarefree, S=Q^2. For each group h its x and y lists lie in the same nonzero scalar root class L_h mod Q (distinct sign words give distinct roots). For a fixed integer gap d, consider all local pairs x-y=d, counting only one of the two target signs. Given their squared label, (x+y)^2 is fixed, hence the pair is determined up to (x,y)->(-y,-x). Each ordered pair belongs to at most one group, because x mod Q specifies h. Thus K >= ceil(H_d/2) where H_d is the actual number of pairs with that gap. In particular the previous nested lists have H_0=ms and K >= (n-1)/4 **for every parameter T**, even at exceptional roots and even if the lists vary with T. More generally K >= (sum_h |X_h||Y_h|)/(2*number of attained local gaps). A route using these lists must change the lists, not merely tune the buffer.
+
+## 2. A new CRT seed with equal local norms and unrelated gaps
+
+Fix distinct split primes p_j>=5, Gaussian factors alpha_j, Q=prod p_j, S=Q^2, m=2^r. Let U_h be the binary Gaussian products of norm Q, default conjugate alpha_j and bit 1 choosing alpha_j. Choose L0 with L0+i divisible by U_0 and exact selected valuation one at every p_j by scalar CRT and lifting modulo p_j^2. The corresponding root for word h is L0 with the signs flipped at the bit-1 primes. Let T0=34 S, q0=1+T0^2, M=2 T0 S q0. For each j let E_j be the CRT idempotent at the full p_j-power in M, zero modulo its complementary factor. Set f_j=(1-E_j)+i E_j (integer representatives). Set Z congruent to -2i L0 at each full p_j-power, and to 2 at the complementary modulus (including the 2-part). Write
+    w_h= Z prod_j f_j^(h), where f_j^(0)=f_j, f_j^(1)=conjugate(f_j).
+Their Gaussian norms are one common positive integer C. Each w_h=u_h+i v_h has v_h divisible by 2 T0 S and u_h even; modulo p_j^2 its real component is 2 L0 or -2 L0, as specified by h. This follows by multiplying the local i or -i by the local -2i L0; all other factors are 1 there. At the complementary part of 2 T0 S all factors and Z are real, hence the imaginary part vanishes. Choose a lift of Z avoiding the finitely many lines Im(Z prod f)=0; each product is nonzero (units at the CRT moduli). An explicit polynomial sequence Z+M(k+i(k^2+1)) avoids every such line for sufficiently large k. Then d_h=v_h/T0 is nonzero, even, divisible by 2S; u_h nonzero by its root residue. We have
+    u_h^2+T0^2 d_h^2=C.
+The scalar pairs (u_h+d_h)/2,(u_h-d_h)/2 have exactly the required p-adic root classes. The first experiment uses T=T0 and dilation quotas, and checks all mixed labels. It does produce shared labels across all m groups with no repeated local integer gap, but its physical radii exceed the CRT period: this initial variant is NOT a subperiod construction.
+
+## 3. Variable-buffer coupling repairs physical scale
+
+Choose s>=3, distinct positive integers k_j=1 mod S for j=0,...,s-1. Choose s fixed additional A scalars e_{h,j}=L_h+j S with L_h a representative of the exact root class modulo S, all nonzero. For t positive, t=1 mod 2S, set
+    T=T0*t, q=1+T^2, W=Qq,
+    x_{h,j}=k_j (t u_h+d_h)/2,
+    y_{h,j}=k_j (t u_h-d_h)/2.
+Both scalars are integral and remain in the exact root class modulo S. Let X_h consist of these s x values and the s extra scalars e; Y_h consists of the s y values. The actual points are the generation 120 formulas
+    A(h,x)=q U_h (x+i q)
+    B(h,y,sigma)=U_h ((q-2)y+i(q^2+sigma 2 T y)).
+Adjoin A*=prod conjugate(alpha_j)^2 * conjugate(1+iT)^2, B*=-conjugate(A*).
+
+**Existence of arbitrarily large admissible t.** Every prime l|q is odd split, coprime to 2T0. Exclude the finitely many prime factors of C, all k_j, and all nonzero extras. For y^2+16 also exclude the prime factors of the positive integer
+    J(U,D)=[T0^2(D^2+64)-U^2]^2+4 T0^2 U^2 D^2
+where U=k_j u_h,D=k_j d_h (both nonzero). Indeed if l|q and l|y^2+16, multiply (tU-D)^2+64=0 mod l by T0^2 and use T0^2 t^2=-1 mod l; then T0^2(D^2+64)-U^2=2T0^2 t U D mod l, giving l|J. If l|x or y and l does not divide k_j, squaring t u_h=±d_h gives l|C. To exclude all these primes choose t divisible by the product of their prime-to-2S parts, and t=1 mod 2S by CRT. Primes dividing 2S already cannot divide q. This yields infinitely many arbitrarily large t. The same argument excludes every prescribed finite set of primes from q.
+
+For sufficiently large admissible t, the x's in each group are distinct because their nonzero linear leading terms are distinct, and differ from the fixed extras; y's are distinct and nonzero. Across groups the leading vector of each core point is i q^2 U_h, distinct since U_h have distinct split-prime valuations. All residuals are O(q t+T t) for the fixed seed and quotas, hence o(q^2). Within groups A is injective, B's real component distinguishes y, and the signs differ. A and B are disjoint by the exact initial split-prime valuations. Corner distinctness and all core mixed valuations follow the generation 120 computation: each A at selected alpha has valuation 2 and at the conjugate 0; each B has both 1. At each prime power l^e||q, A has e at both beta components, B has zero and 2e, as the base quotients are units (the conditions gcd(x,q)=gcd(y,q)=gcd(y^2+16,q)=1 ensure this). Thus every core squared label has exactly the rational prime valuations of W. Corners have respective opposite all-orientation initial valuations and extreme buffer valuation, separating them from the core and each other. The core gcd is exactly W: the second difference of distances from three consecutive extra pins of step S to a fixed B is 2q^2 Q S^2, whose only prime factors outside W could be 2; consecutive squared labels have opposite parity (the Gaussian step has odd norm). The corner-corner label is coprime to W by opposite ideal orientations. Hence the complete spectrum is primitive.
+
+The cardinalities are n=2sm+1 in each color. For fixed Q and seed, as admissible t grows, maximum physical radius R/W^2 tends to Q^(-3/2): the core leading vector has norm q^2 sqrt(Q), all linear-scalar residuals are smaller order, and the corners have radius W. Thus taking Q large from separated split-prime macroblocks makes the ratio arbitrarily small. Divergence of sum_{p=1 mod 4} log(p)/p (already follows from the split-prime harmonic divergence) allows each finite block beyond any threshold to have arbitrarily large prescribed weighted mass. No claim that finite tests have large mass or that radius ratio tends to zero at fixed Q.
+
+**Actual reuse:** for every h,j, the two target signs and the matched x have squared label Qq k_j^2 t^2 C. These are s distinct attained labels, each shared by 2m ordered mixed edges, across ALL groups. All 2s pins in each group also share each of its s reflected pairs. This is a genuinely nongeneric cross-group collision, beyond the previous generic local polynomial count; scalar pairs vary with t. The exact construction does not promise that the local gaps are all distinct asymptotically (the finite examples have this property), nor arbitrary pair-dependent divisors beyond the actual core/corner categories.
+
+## 4. New linear obstruction in the large-t family even after removing common gaps
+
+Fix one extra e_h from each group, independent of t. For each of the s opposite scalar lists, write y=a t+b with a=k_j u_h/2 nonzero and b=-k_j d_h/2. Its actual normalized local squared label is the polynomial
+    (e_h+a t+b)^2+T0^2 t^2(e_h-a t-b)^2.
+Coefficients of t^4,t^3,t are T0^2 a^2, -2T0^2 a(e_h-b), 2a(e_h+b). Equality of these three coefficients between two such polynomials forces a'=±a; the other two coefficients then force (e',b')=(e,b) with + sign or (-e,-b) with - sign. Since e_h mod Q specifies h, the group is h or its complement, and given a and that group there is at most one k_j. Thus there are at least ceil(ms/2) distinct polynomial classes. For fixed seed, extras and multipliers, all sufficiently large t avoid the finitely many roots of differences of nonidentical polynomials. Consequently the actual complete palette satisfies
+    K >= ceil(ms/2) >= (n-1)/4
+in this regime. It does not rule out exceptional t or parameter choices varying the seed and lists before t reaches the threshold. It establishes no uniform onset in Q or s. The finite experiments attain the stronger complete core count 4m(m-1)s^2+2ms^2-(m-1)s; this is an observed exact count, NOT claimed as a theorem for the entire family.
+
+## 5. Exact prime-power cost of cross-group local reuse
+
+For two local pairs in groups h,g with equal labels, set u=x+y,u'=x'+y' and write x-y=S k,x'-y'=S l. Then (TS)^2 divides (u-u')(u+u'), by subtracting their squared-distance identity. At unchanged root primes p, p does not divide u+u' (the roots are nonzero and p>=5), so the entire p-power of (TS)^2 divides u-u'. At flipped primes the reverse holds. Since T is divisible by S, let C_same and E_flip be the products of unchanged and changed primes. We have C_same^8 | u-u', E_flip^8 | u+u'. If both products exceed 1 the two differences are nonzero by distinct residue signs. If M0 bounds the four absolute scalars, max(C_same,E_flip)^8 <=4M0. Under subperiod R<W^2 and q>=4, A radii bound |x| <= R/(sqrt(Q)q) and B radii bound |y| <= R/(sqrt(Q)(q-2)), so M0 < 2 Q^(3/2)q. In particular common label across every word implies (choosing two differing at smallest p)
+    (Q/p)^8 < 8 Q^(3/2) q.
+This excludes bounded T/S at large Q with fixed smallest prime, but the variable coupling intentionally allows large T/S; it is not a general obstruction. This explains why large buffer cofactors are necessary for this all-word mechanism.
+
+## 6. Evidence and review
+
+nongeneric-local.js/json: exact initial seed constructions (nine cases, all primitive, not subperiod). subperiod-coupling.js/json: actual subperiod points reconstructed deterministically from saved exact seed coordinates and t, all mixed labels counted, exact core gap tested, primitive gcd and disjointness checked, each shared label checked. Separate subperiod-replay.js rederives coordinates in real components and replays the full cross-group polynomial identity, including the corner pairs by direct norm. The same worker executed both implementations, not an independent external reviewer. We explicitly distinguish observed actual palettes, the ordinary mathematical argument, and the new elementary Lean interfaces. No root proof, official checker or upstream filing.
