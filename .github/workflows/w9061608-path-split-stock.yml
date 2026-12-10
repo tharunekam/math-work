@@ -1,7 +1,7 @@
-name: Replay exact Erdős 64 longest-path R2 and four branches against the current guarded stock checker
+name: Erdős 64 repaired spanning H3 guarded stock replay
 on:
   push:
-    branches: [verification/e64-longest-path-r2-current-stock-20261209t2147z]
+    branches: [verification/e64-spanning-h3-elaboration-repair-20261210t0034z]
     paths:
       - '.github/workflows/w9061608-path-split-stock.yml'
       - 'research/math-fleet/workers/w9061608/path-reduction/**'
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [short, spanning, intermediate]
+        group: [spanning]
     runs-on: windows-2025-vs2026
     timeout-minutes: 150
     env:

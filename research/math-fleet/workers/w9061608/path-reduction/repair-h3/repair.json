@@ -1,0 +1,68 @@
+{
+  "original_commit": "947355c2f5c78d15c2e98559d8972dc4a15cf180",
+  "original_source": "research/math-fleet/workers/w9061608/path-reduction/proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H3.lean",
+  "original_blob": "cd6711e74ba77503a5077a193b6cbc0bad335316",
+  "original_sha256": "724daa8378958eeef3dfbfdeab14c99863075f59e97694f6c2f793ce78441ef9",
+  "original_bytes": 353462,
+  "source_sha256": "94e1bd7201fbf4d8c0a9144ba80d6b65ae4fb5dc86caa2555fbfa6c50d24500e",
+  "source_bytes": 353673,
+  "target": "theorem OMA.solution : OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R2.H3 := by",
+  "diagnostic_job": "148694943440",
+  "diagnostic_run": "48413430430",
+  "canonical_base": "3a8dd931a0a69d24259f169da4a17439b0322a72",
+  "status": "UNVERIFIED_REPAIR_CANDIDATE",
+  "edits": [
+    {
+      "before": "fun i mem => real.two i (Finset.mem_filter.mp mem).2\n\ntheorem minimum_le",
+      "after": "fun i mem => real.two i (Finset.mem_filter.mp mem).2\n\ninclude rules\n\ntheorem minimum_le",
+      "count": 1
+    },
+    {
+      "before": "let a : Fin b.size := ⟨u,uv.1⟩\n        let c : Fin b.size := ⟨v,uv.2⟩\n        let available := upperRow b.diagram b.diagram.markSet a",
+      "after": "let a : Fin b.diagram.size := ⟨u,uv.1⟩\n        let c : Fin b.diagram.size := ⟨v,uv.2⟩\n        let available : Finset (Fin b.diagram.size) := upperRow b.diagram b.diagram.markSet a",
+      "count": 1
+    },
+    {
+      "before": "let a : Fin b.size := ⟨u,inside.1⟩\n        let c : Fin b.size := ⟨v,inside.2⟩\n        if bad :",
+      "after": "let a : Fin b.diagram.size := ⟨u,inside.1⟩\n        let c : Fin b.diagram.size := ⟨v,inside.2⟩\n        if bad :",
+      "count": 2
+    },
+    {
+      "before": "spanning_named_excluded n b span []",
+      "after": "spanning_named_excluded n b span.ge []",
+      "count": 3
+    },
+    {
+      "before": "exact Classical.byContradiction (fun notClosed => impossible ⟨x,same ▸ hx,notClosed⟩)",
+      "after": "by_cases closed : Excluded n x\n        · exact closed\n        · exact False.elim (impossible ⟨x,same ▸ hx,show live x from closed⟩)",
+      "count": 1
+    },
+    {
+      "before": "exact Classical.byContradiction ((p.visit_sound live cover transport fuel b ⟨0,0,.empty⟩ out (by trivial) success).2)",
+      "after": "by_cases closed : Excluded n b\n  · exact closed\n  · exact False.elim ((p.visit_sound live cover transport fuel b ⟨0,0,.empty⟩ out (by trivial) success).2 (show live b from closed))",
+      "count": 1
+    }
+  ],
+  "documentation_comments_normalized": 4,
+  "accepted_originals": [
+    {
+      "path": "reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.lean",
+      "sha256": "c2b8a9f755e451100d69ec0dab0321a6ac5ecb11f55541a6ac39388526070ce3",
+      "blob": "4517ce7cf85bec9ee10ba2a594e9609630df2a74",
+      "bytes": 4850
+    },
+    {
+      "path": "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H1.lean",
+      "sha256": "f0c7faeda52afe7947adbcef5bf15e46fa6105330c095cf31a55bcb437604fa7",
+      "blob": "c6c3a6c3947122e755391e847b64d1b4f83dd59f",
+      "bytes": 133837
+    },
+    {
+      "path": "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H2.lean",
+      "sha256": "a072d6e67334e7f6373c3e9dfaf3573e657d3d29d8cc91654c2115ef136393e0",
+      "blob": "b5cf6ad6fbbf58454fb17a09805305be91e458f6",
+      "bytes": 150489
+    }
+  ],
+  "notes": "Explicit inclusion of proof-only restrictions, exact dependent finite-index types for computable membership, inequality conversion, and explicit cases on the entire Excluded proposition. No use of classical decidability in the computation, no change to the certificate numerals, signature, or checker. Candidate still requires actual Lean and stock verification."
+}
