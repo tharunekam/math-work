@@ -1,4 +1,4 @@
-/-! A one-sided certified endpoint search.  The interval/chord generator is
+/- A one-sided certified endpoint search.  The interval/chord generator is
 only a heuristic: every removed endpoint must pass an explicit route check. -/
 namespace W402.EndpointMasks
 
@@ -72,7 +72,7 @@ private theorem clearChecked_hit (neighbors : Nat → List Nat) (start active ta
         simpa [clearChecked, valid] using gone
       have absent : (2^witness.1 : Nat).testBit target = false := by
         rw [Nat.testBit_two_pow]
-        simp [different, Ne.symm different]
+        simp [Ne.symm different]
       rw [Nat.testBit_xor, present, absent] at removed
       contradiction
     rw [same]

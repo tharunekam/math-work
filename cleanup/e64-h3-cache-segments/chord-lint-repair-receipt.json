@@ -1,0 +1,42 @@
+{
+  "scope": "Lint-only proof repair; new Lean acceptance not established",
+  "previous": {
+    "run": 48632487698,
+    "job": 149459862260,
+    "artifact": 16452376806,
+    "artifact_sha256": "4da4a59368e1acc554ed2bb218e8e629b6ed22722e1047b83fd6d89d62aadb5e",
+    "exit": 1,
+    "seconds": 45,
+    "diagnostics": [
+      "1095:0 duplicate module docstring",
+      "1169:14 unused simp argument different"
+    ],
+    "audits": [
+      "W402.EndpointMasks.jumpSweepAll_hit",
+      "W402.LongestPath.Diagram.expansion_covers",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.actual_in_upper",
+      "W402.LongestPath.Fixed.LocalCertificate.ForcedWire.Tape.excludes",
+      "W402.LongestPath.Fixed.LocalCertificate.ForcedWire.three_marks_check"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "repair": {
+    "fragment_sha256": "6719e0a9957a136ed1337585f9cd27015407594f8feffe5309655ca9853a3bec",
+    "candidate_sha256": "aabe766c8b71edcff7410828b18953ea89fe1502035f01cf3b8f96acea5f3cc7",
+    "prefix_sha256": "7ab011d59d28c08f1955044248156338cd65aa3d6b3c054df7756283dba4647b",
+    "suffix_sha256": "2871c240f462aaf138d3fd293429f7c78cf7c83c09dc9d3f6bc447a78bb8c60b",
+    "bytes": 367333,
+    "generation_exit": 0
+  },
+  "pins": {
+    "lean": "4.33.1",
+    "kernel": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "canonical": "3a8dd931a0a69d24259f169da4a17439b0322a72"
+  },
+  "command": "timeout 900 lake env lean -j1 -DElab.async=false -DwarningAsError=true JumpPrefixDiagnostic.lean"
+}

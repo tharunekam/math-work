@@ -7,7 +7,7 @@ receipt="$root/result/chord-jump"; mkdir -p "$receipt"
 cp "$review/../e64-h3-packed-capacity/Candidate.lean" "$receipt/OriginalCandidate.lean"
 python3 -I "$review/jump_materialize.py" "$receipt/OriginalCandidate.lean" "$review/ChordJump.lean" "$receipt" | tee "$receipt/generation.json"
 python3 -I "$review/chord_checked.py" "$receipt/OriginalCandidate.lean" | tee "$receipt/numerical-replay.json"
-(cd "$receipt"; printf '%s\n' '4d6e8701c4f5570af535a92e5fc897d5c1de618c0a894393c61b6249d65fc76c *JumpCandidate.lean' '5d2a74294fa64592ad180037962fbc0f5d02ec8f8288e4d86d9b5742e474d5a6 *JumpPrefixDiagnostic.lean' | sha256sum -c -)
+(cd "$receipt"; printf '%s\n' 'aabe766c8b71edcff7410828b18953ea89fe1502035f01cf3b8f96acea5f3cc7 *JumpCandidate.lean' '7ab011d59d28c08f1955044248156338cd65aa3d6b3c054df7756283dba4647b *JumpPrefixDiagnostic.lean' | sha256sum -c -)
 git -C "$root/harness" rev-parse HEAD > "$receipt/harness-commit.txt"
 git -C "$canonical" rev-parse HEAD > "$receipt/staged-canonical-commit.txt"
 git -C "$formal" rev-parse HEAD > "$receipt/formal-commit.txt"
