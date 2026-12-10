@@ -95,7 +95,7 @@ with TemporaryDirectory() as temp:
 del os.environ["GH_TOKEN"]
 (results/"reused.json").write_text(json.dumps(reuse,indent=2)+"\n")
 folder = root/"verification/session-a615/perfect"
-targets = [(m,root/"lemmas"/(m+".lean")) for m in ["ClassifierStripRename","TwinsTree","TwinsDown","TwinsMatching","TwinsBounds"]]
+targets = [(m,root/"lemmas"/(m+".lean")) for m in ["ClassifierStripRename","TwinsTree","TwinsDown","TwinsMatching","TwinsBounds","ClassifierTwinsMatrix","TwinsCrossMatrix"]]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
     "status": "IN_PROGRESS",
@@ -107,7 +107,7 @@ receipt = {
     "workflow_run": os.environ.get("GITHUB_RUN_ID"),
     "capsule_sha256": CAPSULE_SHA256,
     "source_sha256": {name: digest(path) for name, path in targets},
-    "scope": "Two rooted trees, fourth-level uniqueness, outer matching and matched vertex bounds.",
+    "scope": "From the two trees to the matrix constraints, including the exceptional central edge.",
 }
 started = time.monotonic()
 try:
