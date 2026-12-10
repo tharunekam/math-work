@@ -29,7 +29,7 @@ import pinned_programs
 version = pinned_programs.verify_environment()
 results = Path("results").resolve()
 results.mkdir(exist_ok=True)
-modules = ["ClassifierTwinsMatrix", "ClassifierTwinsRows"]
+modules = ["ClassifierTwinsMatrix", "ClassifierTwinsRows", "ClassifierTwinsFinite"]
 targets = {m: root / "lemmas" / (m + ".lean") for m in modules}
 receipt = {
     "session_id": "sess-20261210-0059-a615",
