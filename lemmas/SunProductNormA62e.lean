@@ -25,7 +25,7 @@ theorem charge_prime {h r T p : ℕ} (hh : 0 < h) (hr : 0 < r) (ht : 0 < T)
   · exact Or.inl (Nat.dvd_gcd pr shared)
   refine Or.inr ⟨?_, pp.coprime_iff_not_dvd.mpr shared⟩
   by_contra miss
-  haveI : Fact p.Prime := ⟨pp⟩
+  have : Fact p.Prime := ⟨pp⟩
   have rt : r * T ≠ 0 := mul_ne_zero hr.ne' ht.ne'
   have mem : p ∈ (h * (r * T)).primeFactors :=
     Nat.mem_primeFactors.mpr ⟨pp, dvd_mul_of_dvd_right (dvd_mul_of_dvd_left pr T) h,

@@ -94,7 +94,7 @@ jobs:
           assert len(r["sources"]) == len(q["sources"]) == 3
           assert sum(len(s["public_theorems"]) for s in q["sources"]) == 9
           assert sum(len(s["private_theorems"]) for s in q["sources"]) == 6
-          assert r["source_checkpoint"] == q["source_checkpoint"] == "81652bd7e610ca3d599c4333ecd6a3abb50b4401"
+          assert r["source_checkpoint"] == q["source_checkpoint"] == "8edd3f97806448baf9731d22ea497cb7c5ec4560"
           assert r["reachable_source_modules"] == sorted(s["module"] for s in q["sources"])
           assert r["request_sha256"] == hashlib.sha256((root / "request.json").read_bytes()).hexdigest()
           assert r["contract"]["state"] == "accepted"
@@ -110,7 +110,7 @@ jobs:
           assert "-DwarningAsError=true" in r["compiler_flags"]
           assert all(c["exit_code"] == 0 for c in r["commands"])
           assert not r.get("inline_reports")
-          assert [s["git_blob"] for s in q["sources"]] == ["bbef6f6f9396bf0daa1b6ef6e955a0c2b0590586", "49552de269844efd2668a9a0b9ee0bae6e12ba30", "708beb5290b2b2115808217ac3694006f1478338"]
+          assert [s["git_blob"] for s in q["sources"]] == ["bbef6f6f9396bf0daa1b6ef6e955a0c2b0590586", "49552de269844efd2668a9a0b9ee0bae6e12ba30", "4fa84e84cb68b970631234b141f66b9043819218"]
           assert [s["module"] for s in q["sources"]] == ["lemmas.SunPrimitiveObstructions", "lemmas.SunSharpResidualA639", "lemmas.SunProductNormA62e"]
           assert r["commands"][-1]["command"][1:] == ["--fresh", "--verbose", "SunProductNormA62eContract"]
           assert all(s["state"] == "accepted_in_fresh_contract_closure" for s in r["sources"])
