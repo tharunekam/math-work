@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 registry revision 6021 confirmed same designated owner and checkpoint a79ec43b2ea2f0a4e748d68cde50ac20a206b841; expiry 2026-12-10T19:23:35.374838Z; stock heartbeat 48609588980 success.",
+  "coordination": "G23 registry revision 6023 confirmed same designated owner and checkpoint a79ec43b2ea2f0a4e748d68cde50ac20a206b841; expiry 2026-12-10T19:23:35.374838Z; prior stock heartbeat 48609588980 success.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -891,7 +891,7 @@
         "scalar_threshold_checks": 98401,
         "repeat_byte_identical": true
       },
-      "checker": "new source push requests exact checker; inspect actual verdict"
+      "checker": "7 declarations success after repair, archived actual output"
     },
     "g23_trade_rigidity": {
       "proof": "research/math-fleet/workers/w9061569/trade_rigidity.md",
@@ -909,7 +909,42 @@
         "rank_two_support_checks": 1000,
         "scalar_threshold_checks": 100000
       },
-      "repeat_byte_identical": true
+      "repeat_byte_identical": true,
+      "checker": "13 declarations success, archived actual output"
+    },
+    "g23_five_trade_gap": {
+      "proof": "research/math-fleet/workers/w9061569/five_trade_gap.md",
+      "proof_commit": "7f51813e1d5571e5d13737df85b176e4fddd46f3",
+      "lean": "research/math-fleet/workers/w9061569/regular/FiveTradeGap.lean",
+      "lean_commit": "99fc8e2752f3cc53f41ad4c5acc6ed7dc133fa4b",
+      "workflow_commit": "bd49134220278e885f2320be377014e2cf3b8ed2",
+      "run": 48612648630,
+      "job": 149388889849,
+      "scope": "Nonzero E and p<=5d-100 ceil(d^(2/3)) force exact reversible single loop trade, for d>=4096 ceil(sqrt(d)); non-plane order has p>threshold. Improves 33d/8 leading to 5d-o(d). Uses light-row binary difference and anomaly internal/external capacity, conditional on regular plane-order completion. No root or growing-excess extraction proof.",
+      "audit_source": "26b44faa022587e2387b0c0669e2f1d1c9e0d026",
+      "audit_result": "7b6f1781bc67c56938135db097085c81484224d0",
+      "audit": {
+        "matrices": 2756,
+        "nonzero": 2683,
+        "light_pairs": 8814,
+        "zero_branch": 3048,
+        "nonzero_branch": 5766,
+        "anomaly_rows": 19592,
+        "positive_exterior": 3190,
+        "positive_internal": 12776,
+        "exact_trade_pairs": 452,
+        "thresholds": 5000,
+        "strict_improvement": 5000,
+        "enumerated_order7": 35150,
+        "repeat_byte_identical": true
+      },
+      "checker": "in progress at inspection; do not claim acceptance"
+    },
+    "g23_latest_receipts": {
+      "commit": "03a9dc384148909d246a10d5a06767fa5300e414",
+      "path": "verification/g23/trade-rigidity-asymptotic-and-original-receipts.json",
+      "declarations": 30,
+      "scope": "Actual compiler outputs, source hashes, pins, commands, zero exit, immutable/current blobs match for seven asymptotic, thirteen trade-rigidity and ten original G16 declarations"
     }
   },
   "results": [
@@ -1231,13 +1266,33 @@
     "g23_asymptotic_defect_gap": {
       "failed_run": 48609516989,
       "repair_commit": "6d64c261d33185105df90d40f57ab5de7420a8b0",
-      "status": "repair pushed; inspect actual run"
+      "status": "success",
+      "run": 48610467572,
+      "job": 149381137270,
+      "declarations": 7,
+      "source_sha256": "3ec2efef35cd2a747cf3fe81103b239333a25e15d1559440f3f87911f5575099",
+      "source_blob": "d785f6d7ed000c95d1aa4d28b9468661661df8a5",
+      "receipt": "verification/g23/trade-rigidity-asymptotic-and-original-receipts.json"
+    },
+    "g23_trade_rigidity": {
+      "run": 48611124072,
+      "job": 149383460246,
+      "status": "success",
+      "declarations": 13,
+      "source_sha256": "c5cbe76a35104f71c935d7116a33a6d63cccd3948729015d11c366f4267ffa16",
+      "source_blob": "65fa928d58a796a4fd6acfd04525835a9b4ff98b",
+      "receipt": "verification/g23/trade-rigidity-asymptotic-and-original-receipts.json"
+    },
+    "g23_five_trade_gap": {
+      "run": 48612648630,
+      "job": 149388889849,
+      "status": "in progress; 9 declarations submitted"
     }
   },
   "next_action": [
-    "Inspect existing repaired AsymptoticDefectGap and new TradeRigidity strict jobs, archive actual receipts or repair diagnostics.",
-    "Quantify growing-excess extraction or develop independent obstruction at actual H2 Ramsey orders; fixed-excess completion is not universal forbidden-order proof.",
-    "Preserve existing W103 dependent intake and prior attribution, W121 read-only."
+    "Inspect existing FiveTradeGap strict checker run 48612648630 and preserve output or repair diagnostics; do not duplicate.",
+    "Investigate quantitative growing-excess extraction or actual H2 regular/minimum-degree obstruction; sparse completion geometry is conditional.",
+    "Preserve W103 signed dependent intake and W121 live ownership."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1368,22 +1423,22 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Exact binary completion defect gap and single-trade rigidity; actual H2 root open.",
+  "current_scope": "Five-leading-coefficient trade separation in conditional plane-order completion; actual H2 root open.",
   "most_recent_pinned_check": {
-    "run": 48608410129,
-    "job": 149373693464,
+    "run": 48611124072,
+    "job": 149383460246,
     "status": "success",
-    "declarations": 9,
-    "source_commit": "24ec8541e9a36f8f053c3051333635ed95e47bc7",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g23/opposite-row-gap-compiler-receipt.json"
+    "declarations": 13,
+    "source_commit": "660cececfbb1267053c431d36714e6f9601c8d60",
+    "receipt": "verification/g23/trade-rigidity-asymptotic-and-original-receipts.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
     "canonical_h3_blob": "3aca2c41407c418682101be0be1ff638353659c2",
     "prior_attribution_preserved": "H2 tharunekam, H3 replacement Cameron-Lyons",
-    "root": "public open, canonical exact file read returned 404",
+    "root": "Public exact root remains open on fresh 2026-12-10 check",
     "signed_api": "both URLs inaccessible",
     "w121": "47718911940 compile failure/archive success; 47718378237 compile success; read-only",
-    "limitation": "Fresh H2 requested canonical path returned 404 (path not independently re-established); H3 request rate-limited. No change in signed attribution claimed or duplicate submission."
+    "limitation": "H3 replacement canonical bytes match immutable blob and receipt 50306 Cameron-Lyons; H2 landing commit 1d177c38 receipt 36646 tharunekam revalidated, fresh canonical read 429. Both signed API URLs inaccessible. W121 owner compile failure/archive success, independent compile success. No duplicate filing."
   }
 }
