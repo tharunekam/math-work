@@ -85,7 +85,6 @@ theorem follow_mem {l : List V} {r : ℕ} (inl : z ∈ l) (first : z ∈ bits r)
   | cons u us ih =>
     rw [List.mem_cons] at inl
     rw [Data.followUpper]
-    dsimp only
     rcases inl with eq | tail
     · subst u
       rw [if_pos (mem_bits.mp first)]
