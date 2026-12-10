@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="08654f1a0cde9c0661d66c54de447808fce94b20"
+BASE="6e4eb6eb745bd5df6b334a03676b7beb4b08f3ad"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261210-local-pole-repair-35/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261210-core-guided-repair-36/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261210-core-guided-repair-36"
+RUN="mo316208-cap-auto-20261210-neutral-forest-repair-37"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -77,12 +77,12 @@ def guard(ops,legacy,now,claim):
         own_runs=api("actions/runs?branch="+urllib.parse.quote(support_this.removeprefix("refs/heads/"),safe="")+"&per_page=30")["workflow_runs"]
         if any(w["status"]!="completed" and str(w["id"])!=os.environ["GITHUB_RUN_ID"] for w in own_runs):
             raise RuntimeError("Overlapping same-host continuation")
-        if not any(w["id"]==48638016144 and w["head_sha"]=="f8cdbe9ead4931a0d0285d78217297f865c78818" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
+        if not any(w["id"]==48649349143 and w["head_sha"]=="8e177285a484f95c8fb4396e76035fb0ee1fc5e0" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=35 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=36 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -177,7 +177,7 @@ with tempfile.TemporaryDirectory() as work:
                 v=json.loads(raw)
                 for rec in objects(v):
                     assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-                    for key in ("model_sha256","model_proto_sha256","relaxed_model_sha256","repair_model_sha256","local_repair_model_sha256"):
+                    for key in ("model_sha256","model_proto_sha256","relaxed_model_sha256","repair_model_sha256","local_repair_model_sha256","forest_model_sha256"):
                         h=rec.get(key)
                         if isinstance(h,str):prior_model_hashes.add(h)
     print("FROZEN_INPUTS="+str(len(deps)),flush=True)
@@ -408,13 +408,33 @@ with tempfile.TemporaryDirectory() as work:
             assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
         assert sha((latest35/"guarded-runner.py").read_bytes())==r["source_sha256"]=="f429f75e1cae81fed1f819c59f8501dda09a3d9229bdaa0041920f4a3020bbee"
         assert r["model_sha256"]==local_by_width[r["C"]]["model_sha256"]
+    # Reconcile every diagnostic and final generation 36 model before claiming.
+    latest36=root/"cap-search"/"successor-20261210-core-guided-repair-36"
+    last36=json.loads((latest36/"results.json").read_text())
+    assert len(last36)==2 and {r["C"] for r in last36}=={106,110}
+    prior_core={r["C"]:r for r in last36}
+    for r in last36:
+        stem=latest36/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]==r["local_status"]=="INFEASIBLE" and not r["formal_exclusion"]
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".local.pb","local_repair_model_sha256"),(".core-repair.json","core_repair_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest36/"guarded-runner.py").read_bytes())==r["source_sha256"]=="6c9fd21f85283733e1fbb3c1e767c53e9e5cdeadd8b078c1ec740323a48b5f94"
+        assert r["model_sha256"]==prior_local[r["C"]]["model_sha256"]
+        attempts=json.loads(stem.with_suffix(".core-repair.json").read_text())["attempts"]
+        assert len(attempts)==7 and all(a["status"]=="UNKNOWN" for a in attempts[:-1])
+        for a in attempts[:-1]:
+            assert sha(stem.with_suffix(f'.core-{a["attempt"]}.pb').read_bytes())==a["model_sha256"]
+            prior_model_hashes.add(a["model_sha256"])
+        assert attempts[-1]["model_sha256"]==r["local_repair_model_sha256"]
     binary=tmp/"row_dlx"
     subprocess.run([sys.executable,"-c","import numpy, scipy; print(numpy.__version__,scipy.__version__)"],check=True,env=env)
     subprocess.run([sys.executable,"-m","pip","install","ortools==9.15.6755"],check=True,env=env,timeout=150)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261210-core-guided-repair-36"
+        out=root/"cap-search"/"successor-20261210-neutral-forest-repair-37"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -594,6 +614,43 @@ with tempfile.TemporaryDirectory() as work:
             return dict(core=core,exhaustive_fixture_assignments=8,assumption_reset=True,heuristic_fixture=True)
         core_controls=test_assumptions()
         (out/"assumption-controls.json").write_text(json.dumps(core_controls,indent=2)+"\n")
+        def add_rank_forest(m, variables, endpoints, count):
+            # For selected directed edges enforce a strict topological order.
+            # With at most one incoming/outgoing edge this is precisely a union
+            # of paths on the contracted neutral fixed components.
+            ranks=[m.new_int_var(0,count-1,f"forest_rank_{i}") for i in range(count)]
+            for v,(a,b) in zip(variables,endpoints):
+                m.add(ranks[a]+1<=ranks[b]).only_enforce_if(v)
+        def test_rank_forest():
+            # All subsets of the six directed arcs on three vertices: compare
+            # fixed Boolean model feasibility with independent union-find and degrees.
+            es=[(a,b) for a in range(3) for b in range(3) if a!=b]
+            feasible=0
+            for bits in itertools.product((0,1),repeat=len(es)):
+                m=cp.CpModel(); vv=[m.new_bool_var(f"test{i}") for i in range(len(es))]
+                for v,x in zip(vv,bits):m.add(v==x)
+                for j in range(3):
+                    m.add(sum(v for v,(a,b) in zip(vv,es) if a==j)<=1)
+                    m.add(sum(v for v,(a,b) in zip(vv,es) if b==j)<=1)
+                add_rank_forest(m,vv,es,3)
+                chosen=[e for e,x in zip(es,bits) if x]
+                parent=list(range(3))
+                def root(u):
+                    while parent[u]!=u:u=parent[u]
+                    return u
+                want=len({a for a,b in chosen})==len(chosen)==len({b for a,b in chosen})
+                for a,b in chosen:
+                    u,v=root(a),root(b)
+                    if u==v:want=False
+                    else:parent[u]=v
+                sol=cp.CpSolver();sol.parameters.num_search_workers=1
+                status=sol.solve(m)
+                assert status in (cp.OPTIMAL,cp.FEASIBLE,cp.INFEASIBLE)
+                assert (status in (cp.OPTIMAL,cp.FEASIBLE))==want
+                feasible+=want
+            return dict(exhaustive_subsets=64,feasible_forests=feasible)
+        forest_controls=test_rank_forest()
+        (out/"forest-controls.json").write_text(json.dumps(forest_controls,indent=2)+"\n")
         def replay(rows):
             parent=list(range(nc))
             def find(u):
@@ -2019,7 +2076,7 @@ with tempfile.TemporaryDirectory() as work:
         (out/"conditional-propagation-controls.json").write_text(json.dumps(propagation_controls,indent=2)+"\n")
         chosen=[dict(C=106,shift=20,sink=30,core_id=5),
                 dict(C=110,shift=20,sink=30,core_id=5)]
-        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in latest_results],chosen=chosen,unfixed=True,new_constraints="unlock a strict superset of the generation 35 neighborhood using diagnostic assumption cores; all generation 34 exact constraints retained"),indent=2)+"\n")
+        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in latest_results],chosen=chosen,unfixed=True,new_constraints="maximize an exact neutral degree-at-most-one acyclic partial forest, then restore all exact baseline constraints and maximize overlap with the verified partial forest"),indent=2)+"\n")
         results=[];begin=monotonic()
         for x in chosen:
             renew_if_due()
@@ -2028,7 +2085,7 @@ with tempfile.TemporaryDirectory() as work:
             if monotonic()-begin>850:break
             C,s,z,core=(x[k] for k in ("C","shift","sink","core_id"))
             mask=0;dest=out/f"unfixed-C{C}-core{core}"
-            info=dict(**x,mask=mask,solver="CP-SAT assumption-core-guided exact repair",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
+            info=dict(**x,mask=mask,solver="CP-SAT neutral partial forest and exact overlap repair",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
             t0=monotonic();stage="build"
             try:
                 comp,nc,starts,ends,outs,ins=native.phys.free_chains(C,s,z,core)
@@ -2393,94 +2450,87 @@ with tempfile.TemporaryDirectory() as work:
                 assert info["model_description_sha256"]==diverse_by_width[C]["model_description_sha256"]
                 assert info["diverse_row_support_sha256"]==diverse_by_width[C]["diverse_row_support_sha256"]
                 assert len(fallback_constraint_groups)==info["fallback_poles"]
-                stage="exact_core_guided_repair"
-                oldstem=latest34/f"unfixed-C{C}-core{core}"
-                oldraw=oldstem.with_suffix(".relaxed.selected.json").read_bytes()
-                prev=local_by_width[C]
-                assert sha(oldraw)==prev["relaxed_selected_sha256"]
-                assert info["model_sha256"]==prev["model_sha256"]
-                assert info["model_description_sha256"]==prev["model_description_sha256"]
-                incumbent=json.loads(oldraw)
-                selected0=list(map(tuple,incumbent["selected"]))
-                assert incumbent["fixed"]==fixed
-                assert collections.Counter(a for a,b in selected0)==collections.Counter(rt)
-                assert collections.Counter(b for a,b in selected0)==collections.Counter(rh)
-                residue=collections.defaultdict(fractions.Fraction)
-                for a,b in selected0:residue[a+b]+=fractions.Fraction(1,b-a)
-                bad={S:str(v) for S,v in sorted(residue.items()) if v}
-                assert {str(S):v for S,v in bad.items()}==incumbent["bad_exact_poles"]
-                assert set(bad)==set(incumbent["flagged_poles"])
-                seed,unlocked,locked,rank=local_slots(arcs,selected0,set(bad),16)
-                before=json.loads((latest35/f"unfixed-C{C}-core{core}.local-neighborhood.json").read_text())
-                assert [list(e) for e in locked]==before["locked"] and sorted(unlocked)==before["unlocked"]
-                assert len(locked)==prior_local[C]["local_locked_slots"]
-                original_locked=list(locked)
-                # Begin with a strictly larger neighborhood than the failed
-                # generation 35 model. Core extraction uses only candidate
-                # search diagnostics; never promote an infeasibility result.
-                locked.remove(release_choice(arcs,selected0,locked,locked))
-                index={tuple(e):i for i,e in enumerate(arcs)}
-                prevset=set(selected0)
-                attempts=[]
-                used=set()
-                for attempt in range(6):
-                    renew_if_due()
-                    trial=model.clone()
-                    trial.add_assumptions([trial.get_bool_var_from_proto_index(vs[index[e]].index) for e in locked])
-                    for v,e in zip(vs,arcs):trial.add_hint(trial.get_bool_var_from_proto_index(v.index),int(tuple(e) in prevset))
-                    assert not trial.validate(),trial.validate()
-                    trialpb=dest.with_suffix(f".core-{attempt}.pb")
-                    assert trial.export_to_file(str(trialpb))
-                    h=sha(trialpb.read_bytes())
-                    assert h not in prior_model_hashes and h not in used
-                    used.add(h)
-                    solver=cp.CpSolver()
-                    solver.parameters.max_time_in_seconds=5
-                    solver.parameters.num_search_workers=1
-                    solver.parameters.random_seed=316208+C*10+core
-                    status=solver.solve(trial)
-                    assert status!=cp.MODEL_INVALID,solver.solution_info()
-                    entry=dict(attempt=attempt,locked=locked.copy(),model_sha256=h,status=solver.status_name(status),solver_seconds=solver.wall_time,solver_response=solver.response_stats())
-                    attempts.append(entry)
-                    if status in (cp.OPTIMAL,cp.FEASIBLE):break
-                    if not locked:break
-                    if status==cp.INFEASIBLE:
-                        rawcore=list(solver.sufficient_assumptions_for_infeasibility())
-                        byindex={vs[index[e]].index:e for e in locked}
-                        assert set(rawcore)<=set(byindex)
-                        entry["diagnostic_core"]=rawcore
-                        if not rawcore:break
-                        choices=[byindex[i] for i in rawcore]
+                stage="neutral_partial_forest"
+                assert info["model_sha256"]==prior_core[C]["model_sha256"]
+                forest=cp.CpModel()
+                fv=[forest.new_bool_var(f"partial_arc_{i}") for i in range(len(arcs))]
+                # Keep exact pole neutrality, using the already frozen admissible
+                # row catalogue where available, or exact integer digits otherwise.
+                # Drop full-cover-dependent implications in the partial model only;
+                # all are restored in the original exact model for repair.
+                for S,ix in sorted(poles.items()):
+                    L=math.lcm(*(abs(arcs[i][1]-arcs[i][0]) for i in ix))
+                    weights=[L//(arcs[i][1]-arcs[i][0]) for i in ix]
+                    rows=catalogues[S]
+                    if rows is not None:
+                        rr=list(rows)
+                        if () not in rr and [] not in rr:rr.append(())
+                        y=[forest.new_bool_var(f"partial_row_{S}_{j}") for j in range(len(rr))]
+                        forest.add_exactly_one(y)
+                        support=collections.defaultdict(list)
+                        for row,v in zip(rr,y):
+                            for i in row:support[i].append(v)
+                        for i in ix:forest.add(fv[i]==sum(support[i]))
+                    elif sum(map(abs,weights))<=2**50:
+                        forest.add(sum(fv[i]*q for i,q in zip(ix,weights))==0)
                     else:
-                        choices=locked.copy()
-                    drop=release_choice(arcs,selected0,locked,choices)
-                    entry["released_lock"]=drop
-                    locked.remove(drop)
-                if status not in (cp.OPTIMAL,cp.FEASIBLE) and locked and not (status==cp.INFEASIBLE and attempts[-1].get("diagnostic_core")==[]):
-                    # Final solve uses a strictly larger domain than its last
-                    # attempted neighborhood and restores hard locks only.
-                    if "released_lock" not in attempts[-1]:
-                        locked.remove(release_choice(arcs,selected0,locked,locked))
-                    assert set(locked)<set(map(tuple,attempts[-1]["locked"]))
-                    lock_incumbent(model,vs,arcs,locked)
-                    for v,e in zip(vs,arcs):model.add_hint(v,int(tuple(e) in prevset))
+                        k=n_digits(weights);ds=[digits(q,k) for q in weights]
+                        carry=[0]+[forest.new_int_var(-len(rt),len(rt),f"partial_c_{S}_{j}") for j in range(1,k)]+[0]
+                        for j in range(k):
+                            forest.add(sum(ds[h][j]*fv[i] for h,i in enumerate(ix))+carry[j]==base_digit*carry[j+1])
+                oo=collections.defaultdict(list);ii=collections.defaultdict(list)
+                for v,(a,b) in zip(fv,arcs):oo[a].append(v);ii[b].append(v)
+                for a in rt:forest.add(sum(oo[a])<=1)
+                for b in rh:forest.add(sum(ii[b])<=1)
+                add_rank_forest(forest,fv,[(label[contracted[a]],label[contracted[b]]) for a,b in arcs],len(unique))
+                forest.maximize(sum(fv))
+                assert not forest.validate(),forest.validate()
+                forestpb=dest.with_suffix(".forest.pb")
+                assert forest.export_to_file(str(forestpb))
+                info["forest_model_sha256"]=sha(forestpb.read_bytes())
+                assert info["forest_model_sha256"] not in prior_model_hashes
+                renew_if_due()
+                partial_solver=cp.CpSolver()
+                partial_solver.parameters.max_time_in_seconds=65
+                partial_solver.parameters.num_search_workers=4
+                partial_solver.parameters.random_seed=316208+C*10+core
+                status=partial_solver.solve(forest)
+                assert status!=cp.MODEL_INVALID,partial_solver.solution_info()
+                info.update(forest_status=partial_solver.status_name(status),forest_response=partial_solver.response_stats(),forest_seconds=partial_solver.wall_time,status=partial_solver.status_name(status))
+                if status in (cp.FEASIBLE,cp.OPTIMAL):
+                    partial=[tuple(e) for e,v in zip(arcs,fv) if partial_solver.value(v)]
+                    assert len(partial)==len({a for a,b in partial})==len({b for a,b in partial})
+                    assert {a for a,b in partial}<=set(rt) and {b for a,b in partial}<=set(rh)
+                    by=collections.defaultdict(list)
+                    for a,b in partial:by[a+b].append((a,b))
+                    all_partial,_,_=replay(fixed+sorted(by.items()))
+                    assert len(all_partial)==sum(len(row) for S,row in fixed)+len(partial)
+                    missing_out=sorted(set(rt)-{a for a,b in partial})
+                    missing_in=sorted(set(rh)-{b for a,b in partial})
+                    assert len(missing_out)==len(missing_in)==len(rt)-len(partial)
+                    raw=dest.with_suffix(".forest.selected.json")
+                    raw.write_text(json.dumps(dict(fixed=fixed,selected=partial,missing_out=missing_out,missing_in=missing_in),indent=2)+"\n")
+                    info.update(forest_selected_sha256=sha(raw.read_bytes()),forest_exact_verified=True,forest_selected=len(partial),forest_deficit=len(missing_out),forest_objective_bound=partial_solver.best_objective_bound)
+                    # The verified neutral partial is a hint, not a hard freeze.
+                    # Restore the entire baseline model, maximize overlap only.
+                    stage="exact_overlap_repair"
+                    ps=set(partial)
+                    for v,e in zip(vs,arcs):
+                        if tuple(e) in ps:model.add_hint(v,1)
+                    model.maximize(sum(v for v,e in zip(vs,arcs) if tuple(e) in ps))
                     assert not model.validate(),model.validate()
-                    localpb=dest.with_suffix(".local.pb")
-                    assert model.export_to_file(str(localpb))
-                    h=sha(localpb.read_bytes())
-                    assert h not in prior_model_hashes and h not in used
+                    repairpb=dest.with_suffix(".repair.pb")
+                    assert model.export_to_file(str(repairpb))
+                    info["repair_model_sha256"]=sha(repairpb.read_bytes())
+                    assert info["repair_model_sha256"] not in prior_model_hashes and info["repair_model_sha256"]!=info["forest_model_sha256"]
                     renew_if_due()
                     solver=cp.CpSolver()
-                    solver.parameters.max_time_in_seconds=100
+                    solver.parameters.max_time_in_seconds=75
                     solver.parameters.num_search_workers=4
                     solver.parameters.random_seed=316208+C*10+core
                     status=solver.solve(model)
                     assert status!=cp.MODEL_INVALID,solver.solution_info()
-                    attempts.append(dict(attempt="final",locked=locked.copy(),model_sha256=h,status=solver.status_name(status),solver_seconds=solver.wall_time,solver_response=solver.response_stats()))
-                audit=dict(incumbent_sha256=sha(oldraw),bad_exact_poles=bad,initial_locked=original_locked,attempts=attempts)
-                aud=dest.with_suffix(".core-repair.json")
-                aud.write_text(json.dumps(audit,indent=2)+"\n")
-                info.update(core_repair_sha256=sha(aud.read_bytes()),core_attempts=len(attempts),initial_locked_slots=len(original_locked),final_locked_slots=len(attempts[-1]["locked"]),local_repair_model_sha256=attempts[-1]["model_sha256"],status=solver.status_name(status),local_status=solver.status_name(status),solver_seconds=solver.wall_time,branches=solver.num_branches,conflicts=solver.num_conflicts,solver_response=solver.response_stats())
+                    info.update(status=solver.status_name(status),repair_status=solver.status_name(status),solver_seconds=solver.wall_time,branches=solver.num_branches,conflicts=solver.num_conflicts,solver_response=solver.response_stats())
                 if True: # Retain unchanged independent verification/promotion path.
                     renew_if_due()
                     if status in (cp.OPTIMAL,cp.FEASIBLE):
@@ -2520,11 +2570,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_core_guided_repair_results"]="cap-search/successor-20261210-core-guided-repair-36/results.json"
+        state["latest_neutral_forest_repair_results"]="cap-search/successor-20261210-neutral-forest-repair-37/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="Inspect all assumption-core repair receipts and exact candidate data. If no full cap, use the diagnosed lock sets to select a disjoint neighborhood or test a degree-relaxed neutral forest. No solver outcome is a formal exclusion."
+        state["next"]="Inspect exact neutral partial forests, hole sets and full-overlap repair receipts. If incomplete, derive pole-balanced augmenting exchanges against the verified neutral incumbent; never treat a diagnostic solver result as a formal exclusion."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Assumption-core-guided exact matching repair\n\nPinned generation 35 "+BASE+" returned diagnostic INFEASIBLE for both hard local neighborhoods. Starting with one additional unlocked slot, solve a succession of strictly enlarged exact domains under incumbent-arc assumptions. Use a sufficient assumption core only as a heuristic for selecting another lock to release; rank its locks by support-filtered connections to currently free slots. UNKNOWN may also trigger a release, never an exclusion. Up to six five-second single-worker diagnostics and a distinct 100-second four-worker hard-lock search per width. Every exact pole equation, catalogue, degree and physical circuit constraint remains hard. Save every attempted model and diagnostic response. Positive candidates use unchanged independent rational and 48-path replay/export. No independent external review is claimed.\n\n"+json.dumps(dict(chosen=chosen,local_controls=local_controls,core_controls=core_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Degree-relaxed exact neutral forest and overlap repair\n\nGeneration 36 produced twelve UNKNOWN assumption diagnostics and two diagnostic INFEASIBLE restricted solves, without a usable core. This distinct construction keeps exact pole neutrality and at-most-one degree constraints, and uses strict topological ranks on contracted fixed components to enforce a forest. A selected edge advances its rank; conversely any acyclic set admits such ranks. Complete pole catalogues remain frozen, with the empty row permitted; exact integer or signed-digit equations are retained for fallback poles. Full-cover-specific cuts are omitted only from the partial model. Maximize selected residual arcs for 65 seconds per width; independently replay all selected rows and fixed edges using Fraction arithmetic and union-find, retaining the missing tail/head slots. Then restore the exact baseline model with every prior cut and circuit condition, maximizing overlap with the verified partial incumbent for 75 seconds. A partial model or diagnostic result is not a complete cap or formal exclusion. No independent external review is claimed.\n\n"+json.dumps(dict(chosen=chosen,forest_controls=forest_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -2546,7 +2596,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Attempt assumption-core-guided exact matching repair")
+        git(research,"commit","-q","-m","Search exact neutral partial forest and full overlap repair")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
