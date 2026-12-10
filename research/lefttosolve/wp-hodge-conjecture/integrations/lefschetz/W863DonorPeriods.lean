@@ -6,6 +6,13 @@ namespace W863DonorPeriods
 
 open AlgebraicTopology.Singular
 
+-- Match the local restriction-of-scalars instances in the pinned donor module.
+local instance (X : TopCat) (j : ℕ) : Module ℚ ((CChains X).homology j) :=
+  Module.compHom _ (algebraMap ℚ ℂ)
+
+local instance (X : TopCat) (j : ℕ) : IsScalarTower ℚ ℂ ((CChains X).homology j) :=
+  IsScalarTower.of_compHom ℚ ℂ _
+
 /-- The unique complex cohomology class representing a complex-valued rational
 functional. The singular homology coefficient map is a base change in every degree. -/
 noncomputable def ofFunctional (X : TopCat) (j : ℕ)

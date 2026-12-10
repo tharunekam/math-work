@@ -38,8 +38,8 @@ theorem chartEval_mk {n : ℕ} (v : CoordinateSpace n) (i : Fin (n + 1)) (hi : v
     isUnit_iff_ne_zero.mpr (by simpa using hi)
   change Localization.awayLift (eval₂Hom (RingHom.id ℂ) v) (X i) hunit
     (Localization.mk f ⟨X i ^ d, ⟨d, rfl⟩⟩) = _
-  rw [Localization.awayLift_mk (eval₂Hom (RingHom.id ℂ) v) (X i) f (v i)⁻¹]
-  simpa using mul_inv_cancel₀ hi
+  rw [Localization.awayLift_mk (eval₂Hom (RingHom.id ℂ) v) (X i) f (v i)⁻¹] <;>
+    simp [hi]
 
 theorem chartPoint_preimage_basicOpen {n d : ℕ}
     (v : CoordinateSpace n) (i : Fin (n + 1)) (hi : v i ≠ 0)

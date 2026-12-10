@@ -72,7 +72,7 @@ theorem subset_cycle {Y X : Set E} (h : Y ⊆ X) (j : ℕ) (u : Chain j Y) (hu :
   rw [include_subsetChains]
   exact (isCycle_includeChains j Y u).mpr hu
 
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 10000000 in
 theorem registeredClass_inclusion {Y X : Set E} (h : Y ⊆ X) (j : ℕ) (u : Chain j Y)
     (hu : IsCycle u) :
     HomologicalComplex.homologyMap (registeredInclusion h) j (registeredClass j u hu) =
