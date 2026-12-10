@@ -5,7 +5,11 @@ function axisReplay(data){
  for(let c of data.results){let U=[[1n,0n]];for(let f of c.factors.map(f=>f.map(BigInt)))U=U.flatMap(z=>[mul(z,f),mul(z,conj(f))]);
   let T=BigInt(c.T),Q=BigInt(c.Q),q=1n+T*T,W=Q*q,m=U.length;
   const A=(h,x)=>mul(U[h],[q*x,q*q]),B=(g,y,sg)=>mul(U[g],[(q-2n)*y,q*q+BigInt(sg)*2n*T*y]);
-  const profiles=c.witness.map(([h,p,r])=>{
+  // Canonical unordered coordinate pair at its pin axis: reflected duplicates
+  // can arrive from either the initial triple or its conjugate companion.
+  const canonical=new Map();
+  for(const [h,p,r] of c.witness){let u=B(p[0],BigInt(p[1]),p[2]),v=B(r[0],BigInt(r[1]),r[2]);canonical.set(h+"/"+[u.toString(),v.toString()].sort().join("/"),[h,p,r]);}
+  const profiles=[...canonical.values()].map(([h,p,r])=>{
    let u=B(p[0],BigInt(p[1]),p[2]),v=B(r[0],BigInt(r[1]),r[2]),Z=mul(u,conj(U[h])),Z2=mul(v,conj(U[h]));
    let a=Z[0],d=Z[1]-Q*q*q,ds=d*d, xs=c.scalarsA[h].map(BigInt);
    ck(Z2[0]===a&&(Z2[1]-Q*q*q)**2n===ds,"same reflected profile");
