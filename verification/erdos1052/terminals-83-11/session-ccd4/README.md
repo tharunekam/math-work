@@ -1,7 +1,11 @@
-# Erdős 1052 registered terminal proofs for 83 and 11
+# Erdős 1052 — registered terminals 83 and 11
 
-Session `sess-20261210-0109-ccd4` is recovering the two exact a091 proofs and d425's successful named-fork verification. Both proof files remain byte-for-byte unchanged. Original arithmetic comes from OjusSinghal and lettucrisp, as documented in the independent source review.
+**Submitted:** [upstream PR #243045](https://github.com/lefttosolve2/open-math-agents/pull/243045). GitHub readback at 2026-12-10T02:19:48Z confirmed it is open and non-draft, with two original Lean additions totalling 60 lines and no deletions. Publication ownership is released. Monitor this PR; do not make a second filing. There is no merge or credit claim.
 
-`request.json` binds the clean two-commit submission branch based on canonical main `72e388a5c56bdbe581eaa1f0def4b9f5aadcd356`. `check-clean-fork.sh` runs the unchanged current checker and its statement guard for both files on their clean commits. It binds all 15 registered ancestor blobs and trusted checker inputs. `audit-historical.py` authenticates the exact prior accepted ZIP by its recorded digest and checks its sources, original command/exit, provenance, raw verdicts and final nonce-bound axiom reports without executing archive contents. The reviewed active workflow is `.github/workflows/erdos1052-terminals-ccd4.yml`.
+[Accepted stock verdicts, exact source files, full log and independent review](accepted/) · [Posted PR text](publication/pr-body.md) · [GitHub readback](publication/pr-243045.json) · [Priority observations](publication/priority-before-filing.json) · [Last canonical comparison](publication/canonical-final-delta.json)
 
-The source-only submission branch has no research artifacts. Before filing, repeat canonical-main and all-author signed/pending priority checks and require both accepted current stock verdicts with exact signatures, no errors and only standard axioms. Preserve all raw receipts and actual warnings. The root conjecture remains open. The initial dispatch checkpoint does not claim acceptance or an upstream submission.
+The historical verifier d425 and original wrapper author a091 retain their credits. The merged arithmetic comes from OjusSinghal and lettucrisp. The submission is based on `72e388a5c56bdbe581eaa1f0def4b9f5aadcd356`, with exact source-only head `6b5649efce144d36a0c3e71e37a4a5a80da58910`.
+
+The generated guarded files each had one duplicate module-docstring style warning. Both unchanged checker calls accepted the exact targets with no errors, trusted guard success and only the three standard axioms.
+
+The request and checker scripts here reproduce the hosted verifier. The earlier pending draft and launch snapshots are historical records; the actual submitted body and precise filing evidence are in `publication/`.
