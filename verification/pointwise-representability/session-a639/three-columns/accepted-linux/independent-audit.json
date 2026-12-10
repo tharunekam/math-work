@@ -1,0 +1,95 @@
+{
+  "state": "independently_audited_accepted",
+  "session": "sess-20261210-0037-a639",
+  "scope": "Uniform prime-three column helper for every feasible first exponent; no simultaneous-survivor or registered-problem claim.",
+  "run_id": 48456995145,
+  "job_id": 148847492761,
+  "artifact_id": 16359642739,
+  "archive_sha256": "d0b58b868fdb9e50a9ab5650fad064f24913634b9dd580497a0ad818ccfb5674",
+  "archive_bytes": 83073,
+  "archive_git_blob": "cbe0a83aa9516b40e948cc9f19845c5dcda1d517",
+  "raw_receipt_sha256": "5ddbcfa0f6945b21e16f58d56d9dd299e043823947d05c46e8e56d828b6aac7e",
+  "raw_receipt_git_blob": "2e90e9bf286c5aed02930003e3f72ef614156c3a",
+  "original_archive_members": 24,
+  "source_commit": "8f779d609c3be23064ef2a0b8ef692114f394dd1",
+  "harness_git_blob": "03a5f9f01f6b19900eb891e63b1fcdb1375746b1",
+  "source": {
+    "path": "lemmas/SunThreeColumnsA639.lean",
+    "module": "lemmas.SunThreeColumnsA639",
+    "git_blob": "94583576b3ab80f5ae834238effc0b4e64af036f",
+    "sha256": "53b2acee44b4902e67b00e21a0c8034e8e9f13d6cab8dee38d17f001a88aae91",
+    "bytes": 4481,
+    "imports": [
+      "Init"
+    ],
+    "public_theorems": [
+      "SunThreeColumnsA639.column_lt",
+      "SunThreeColumnsA639.columns_nodup",
+      "SunThreeColumnsA639.columns_length",
+      "SunThreeColumnsA639.residual_mod",
+      "SunThreeColumnsA639.column_safe",
+      "SunThreeColumnsA639.uniform_columns"
+    ],
+    "olean_sha256": "0ec4233800a3d59a2f28d2144ffb90196bebab0df0e07effb83f27a059210a0a",
+    "fresh_kernel_replay": "passed"
+  },
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "all_eight_exact_argument_vectors_and_working_directories_verified": true,
+  "all_command_exit_codes_zero": true,
+  "all_command_raw_log_hashes_match": true,
+  "all_compiled_objects_match": true,
+  "compile_stdout_stderr_empty": true,
+  "named_audit_exact_generated_source_verified": true,
+  "required_public_theorem_count": 6,
+  "raw_informational_messages": 12,
+  "reparsed_named_types_and_axioms": {
+    "SunThreeColumnsA639.column_lt": {
+      "type": "@SunThreeColumnsA639.column_lt : ∀ {n β d : Nat}, d ∈ SunThreeColumnsA639.columns n β → d < 9",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SunThreeColumnsA639.columns_nodup": {
+      "type": "SunThreeColumnsA639.columns_nodup : ∀ (n β : Nat), (SunThreeColumnsA639.columns n β).Nodup",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SunThreeColumnsA639.columns_length": {
+      "type": "SunThreeColumnsA639.columns_length : ∀ (n β : Nat),\n  β = 1 ∨ β = 4 → (SunThreeColumnsA639.columns n β).length = if n % 3 = 1 then 2 else 9",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "SunThreeColumnsA639.residual_mod": {
+      "type": "SunThreeColumnsA639.residual_mod : ∀ (n α β b d : Nat),\n  2 ≤ b → α * 9 ^ b + β * 25 ^ d ≤ n → (n - (α * 9 ^ b + β * 25 ^ d)) % 27 = SunThreeColumnsA639.residue (n % 27) β d",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SunThreeColumnsA639.column_safe": {
+      "type": "@SunThreeColumnsA639.column_safe : ∀ {n β d : Nat},\n  d ∈ SunThreeColumnsA639.columns n β →\n    ∀ (α b : Nat),\n      2 ≤ b →\n        α * 9 ^ b + β * 25 ^ d ≤ n →\n          have r := n - (α * 9 ^ b + β * 25 ^ d);\n          ¬3 ∣ r ∨ 9 ∣ r ∧ ¬27 ∣ r",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SunThreeColumnsA639.uniform_columns": {
+      "type": "SunThreeColumnsA639.uniform_columns : ∀ (n β : Nat),\n  β = 1 ∨ β = 4 →\n    ∃ ds,\n      ds.Nodup ∧\n        (ds.length = if n % 3 = 1 then 2 else 9) ∧\n          ∀ (d : Nat),\n            d ∈ ds →\n              d < 9 ∧\n                ∀ (α b : Nat),\n                  2 ≤ b →\n                    α * 9 ^ b + β * 25 ^ d ≤ n →\n                      have r := n - (α * 9 ^ b + β * 25 ^ d);\n                      ¬3 ∣ r ∨ 9 ∣ r ∧ ¬27 ∣ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "fresh_kernel_marker": "replaying lemmas.SunThreeColumnsA639 with --fresh",
+  "registered_problem_solved": false,
+  "official_checker_run": false,
+  "external_verifier": false
+}
