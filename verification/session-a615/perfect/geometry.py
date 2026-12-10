@@ -81,20 +81,24 @@ with TemporaryDirectory() as temp:
     reuse = {}
     for label, asset, sha, names in [
         ("distance",16360568175,"e35a13add1634428e9e60aafdbfb9cf8eb0b923c021a8b1b268eff987214db8f",
-         ["Normal35","Excess","Geometry","RootCounts","RootMoments","ClassifierDistanceBalance","ClassifierDistanceBudget","ClassifierRootDistance","ClassifierMaxRoot","ClassifierGlobalRoot"])]:
+         ["Normal35","Excess","Geometry","RootCounts","RootMoments","ClassifierDistanceBalance","ClassifierDistanceBudget","ClassifierRootDistance","ClassifierMaxRoot","ClassifierGlobalRoot"]),
+        ("projection",16363223843,"fac6d2663cb9d9b44a34bf31b9b146130b11df03a6ced3692f494239c07a665c",
+          ["ClassifierStripGeometry","ClassifierStripNode","ClassifierStripGirth","ClassifierFirstUse","ClassifierSevenOverlap","ClassifierStripRoutes","ClassifierStripTags","ClassifierPerfectStrip"])]:
         dest = Path(temp) / label
         unpack(fetch(asset),sha,dest)
         for module in names:
             src = dest / (module + ".lean")
+            if label == "projection":
+                assert digest(root/"lemmas"/src.name) == digest(src)
             reuse[module] = restore_checked_module(dest,module,digest(src))
             assert digest(dest/(module+".stdout")) == reuse[module]["stdout_sha256"]
 del os.environ["GH_TOKEN"]
 (results/"reused.json").write_text(json.dumps(reuse,indent=2)+"\n")
+folder = root/"verification/session-a615/perfect"
 targets = [(m,root/"lemmas"/(m+".lean")) for m in [
-    "ClassifierStripGeometry","ClassifierStripNode","ClassifierStripGirth",
-    "ClassifierFirstUse","ClassifierSevenOverlap","ClassifierStripRoutes",
-    "ClassifierStripTags","ClassifierPerfectStrip",
     "ClassifierStripRename","ClassifierStripShape","ClassifierStripStarts"]]
+targets += [(m,folder/"fast"/(m+".lean")) for m in ["SparseBits","SparseTable"]]
+targets += [(m,folder/"seeds"/(m+".lean")) for m in ["SparseFresh","SparseSeed"]]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
     "status": "IN_PROGRESS",
@@ -111,10 +115,9 @@ receipt = {
 started = time.monotonic()
 try:
     failures = []
-    requires = {"ClassifierStripGirth":["ClassifierStripGeometry","ClassifierStripNode"],
-                "ClassifierStripRoutes":["ClassifierStripGeometry"],
-                "ClassifierPerfectStrip":["ClassifierStripGeometry","ClassifierStripNode"],
-                "ClassifierStripStarts":["ClassifierStripRename","ClassifierStripShape"]}
+    requires = {"ClassifierStripStarts":["ClassifierStripRename","ClassifierStripShape"],
+                "SparseTable":["SparseBits"],"SparseFresh":["SparseTable","ClassifierStripRename"],
+                "SparseSeed":["SparseFresh"]}
     for module, source in targets:
         if any(not (results/(dep+".olean")).is_file() for dep in requires.get(module, [])):
             print("Blocked by an earlier failed dependency:",module,flush=True)
