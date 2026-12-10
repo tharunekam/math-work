@@ -83,19 +83,20 @@ with TemporaryDirectory() as temp:
         ("distance",16360568175,"e35a13add1634428e9e60aafdbfb9cf8eb0b923c021a8b1b268eff987214db8f",
          ["Normal35","Excess","Geometry","RootCounts","RootMoments","ClassifierDistanceBalance","ClassifierDistanceBudget","ClassifierRootDistance","ClassifierMaxRoot","ClassifierGlobalRoot"]),
         ("projection",16363223843,"fac6d2663cb9d9b44a34bf31b9b146130b11df03a6ced3692f494239c07a665c",
-          ["ClassifierStripGeometry","ClassifierStripNode","ClassifierStripGirth","ClassifierFirstUse","ClassifierSevenOverlap","ClassifierStripRoutes","ClassifierStripTags","ClassifierPerfectStrip"])]:
+          ["ClassifierStripGeometry","ClassifierStripNode","ClassifierStripGirth","ClassifierFirstUse","ClassifierSevenOverlap","ClassifierStripRoutes","ClassifierStripTags","ClassifierPerfectStrip"]),
+        ("matrix",16365438661,"0cca4b17da9af429338f123b1b35faafe9c594a971f2db1c51537ca12656511f",["ClassifierStripRename","TwinsTree","TwinsDown","TwinsMatching","TwinsBounds","ClassifierTwinsMatrix","TwinsCrossMatrix","TwinsWing"])]:
         dest = Path(temp) / label
         unpack(fetch(asset),sha,dest)
         for module in names:
             src = dest / (module + ".lean")
-            if label == "projection":
+            if label in ("projection","matrix"):
                 assert digest(root/"lemmas"/src.name) == digest(src)
             reuse[module] = restore_checked_module(dest,module,digest(src))
             assert digest(dest/(module+".stdout")) == reuse[module]["stdout_sha256"]
 del os.environ["GH_TOKEN"]
 (results/"reused.json").write_text(json.dumps(reuse,indent=2)+"\n")
 folder = root/"verification/session-a615/perfect"
-targets = [(m,root/"lemmas"/(m+".lean")) for m in ["ClassifierStripRename","TwinsTree","TwinsDown","TwinsMatching","TwinsBounds","ClassifierTwinsMatrix","TwinsCrossMatrix","TwinsWing"]]
+targets = [(m,root/"lemmas"/(m+".lean")) for m in ["TwinsAlign","TwinsAllot"]]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
     "status": "IN_PROGRESS",
@@ -107,7 +108,7 @@ receipt = {
     "workflow_run": os.environ.get("GITHUB_RUN_ID"),
     "capsule_sha256": CAPSULE_SHA256,
     "source_sha256": {name: digest(path) for name, path in targets},
-    "scope": "Unbased parent matrix and the realization of the two child ranks by permutations.",
+    "scope": "Ordered children and the allocation of the fourth-level labels.",
 }
 started = time.monotonic()
 try:
