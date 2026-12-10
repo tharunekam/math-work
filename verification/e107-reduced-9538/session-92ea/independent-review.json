@@ -1,6 +1,6 @@
 {
   "format": "e107-independent-static-review-v1",
-  "reviewed_at_utc": "2026-12-10T00:46:14.391994+00:00",
+  "reviewed_at_utc": "2026-12-10T00:47:59.641487+00:00",
   "reviewer": "site_audit",
   "scope": "Static source, packet, and verification-harness review only; no Lean compilation or runtime acceptance claimed.",
   "verdict": "no_concrete_launch_blocker_found",
@@ -143,9 +143,9 @@
       "git_blob": "036223a8ac9eaa4e155152f4242844331470ca6a"
     },
     "harness/workflow.yml": {
-      "bytes": 3861,
-      "sha256": "6678aa20df13d8be0e9dcb4e43180c6c403c8761bf8a98f9a8de284a797beff3",
-      "git_blob": "24889b263acc56f76255826be882002deb52da0c"
+      "bytes": 3999,
+      "sha256": "b5b6963f762fb0a117f0cd9a686e31fb47530ed36ef3f67370b1abced35d95f6",
+      "git_blob": "6cef7e7565145f1fad038b56ce8d349e6bccfdc0"
     }
   },
   "harness_review": {
@@ -164,14 +164,39 @@
       4
     ],
     "all_five_groups_must_pass": true,
-    "nonblocking_findings": [
-      {
-        "code": "axiom_metadata_field_absent",
-        "detail": "Pinned stock verdict has no top-level axioms key; verdict.get(\"axioms\",[]) is not an additional audit. Actual allowed-axiom enforcement is performed by the unchanged stock checker and recorded in its log."
-      }
-    ],
+    "nonblocking_findings": [],
     "runtime_risks": [
       "Compilation, private import resolution, source-dependent memory/runtime, and standalone kernel replay remain to be established by the hosted matrix."
-    ]
+    ],
+    "resolved_findings": [
+      {
+        "code": "axiom_metadata_field_absent",
+        "resolution": "Corrected: parser matches the exact verdict theorem name, requires one complete axiom or no-axioms report from the stock verdict log, rejects axioms outside the allowed set, and records parsed axioms in accepted.json. Official accepted verdict and exact registered target are required first."
+      }
+    ],
+    "named_axiom_log_parser_reviewed": true,
+    "workflow_trigger_paths": [
+      ".github/workflows/e107-four-ranges-92ea.yml",
+      "verification/e107-reduced-9538/session-92ea/check.py",
+      "verification/e107-reduced-9538/session-92ea/delivery.json",
+      "verification/e107-reduced-9538/session-92ea/packet.tar.gz"
+    ],
+    "records_only_changes_do_not_retrigger": true,
+    "update_scope": "Read current files and publication objects, update source hashes and static findings only; no Lean or proof tests run."
+  },
+  "publication_commit": "e9704ef17f36951597d636d04532795f58305993",
+  "publication_harness_binding": {
+    "verification/e107-reduced-9538/session-92ea/check.py": {
+      "matches_local_bytes": true,
+      "bytes": 8130,
+      "sha256": "8a69cc8e422ad4922322c81b4556699f03a56e7ebddba51581d9e8e715de79de",
+      "git_blob": "036223a8ac9eaa4e155152f4242844331470ca6a"
+    },
+    ".github/workflows/e107-four-ranges-92ea.yml": {
+      "matches_local_bytes": true,
+      "bytes": 3999,
+      "sha256": "b5b6963f762fb0a117f0cd9a686e31fb47530ed36ef3f67370b1abced35d95f6",
+      "git_blob": "6cef7e7565145f1fad038b56ce8d349e6bccfdc0"
+    }
   }
 }
