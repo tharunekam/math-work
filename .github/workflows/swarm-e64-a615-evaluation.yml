@@ -51,6 +51,31 @@ jobs:
           run-id: 47716471019
           github-token: ${{ github.token }}
           path: formal/base-oleans
+      - name: Recover the original complete diagnostic for durable readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/16356380979/zip > "$RUNNER_TEMP/first-pilot.zip"
+          echo "23e3b8fa429ef0b3e4bb371dbcd78732551f1959776e95c30e9b08bb9a5dfccc  $RUNNER_TEMP/first-pilot.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP/first-pilot.zip" <<'PY'
+          import base64,hashlib,io,json,sys,zipfile
+          raw=open(sys.argv[1],"rb").read()
+          archive=zipfile.ZipFile(io.BytesIO(raw))
+          data={name:archive.read(name).decode() for name in archive.namelist() if name.endswith((".json",".stdout"))}
+          for name,value in data.items():
+              if name.endswith(".json"):
+                  receipt=json.loads(value)
+                  for obj,digest in receipt.get("objects",{}).items():
+                      assert hashlib.sha256(archive.read(obj)).hexdigest()==digest
+                  if "stdout_sha256" in receipt:
+                      assert hashlib.sha256(archive.read(name.replace(".json",".stdout"))).hexdigest()==receipt["stdout_sha256"]
+          payload=json.dumps({"sha256":hashlib.sha256(raw).hexdigest(),"zip_base64":base64.b64encode(raw).decode(),"receipts":data})
+          for i in range(0,len(payload),6000):
+              print("PRIOR_ARTIFACT_PART "+str(i//6000)+" "+payload[i:i+6000])
+          print("PRIOR_ARTIFACT_BYTES "+str(len(payload)))
+          PY
       - name: Compare one recorded subtree using safe proof-producing strategies
         working-directory: formal
         shell: bash

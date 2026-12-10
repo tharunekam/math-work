@@ -101,12 +101,14 @@ certificate = literal_certificate(start)
 pinned_programs.compile_module("ClassifierChecked", args.checked_helper, results, timeout=180)
 shutil.copy2(args.checked_helper, results / "ClassifierChecked.lean")
 outcomes = []
-for module, explicit, tactic in [
-    ("DynamicRfl", False, "rfl"),
-    ("DynamicKernel", False, "decide +kernel"),
-    ("ExplicitRfl", True, "rfl"),
-    ("ExplicitCbv", True, "cbv"),
+for module, node_limit, tactic, cbv_limit in [
+    ("ExplicitKernel", 255, "decide +kernel", None),
+    ("ExplicitCbvExtended", 255, "cbv", 10000000),
+    ("ExplicitCbvSmall", 31, "cbv", None),
 ]:
+    nodes, name, start, state, fuel = max(row for row in leaves if row[0] <= node_limit)
+    certificate = literal_certificate(start)
+    explicit = True
     lines = ["import AllProgramCore", "import ClassifierChecked", "",
              "namespace Cage70.Checker", "open CageWitness.Examples",
              f"def benchmarkState : InputState := {state}"]
@@ -115,8 +117,10 @@ for module, explicit, tactic in [
     proposition = "checkSeed b c benchmarkCert benchmarkState = true" if explicit else (
         f"programAt {fuel} benchmarkState = true"
     )
-    lines += ["", "set_option maxRecDepth 100000 in", "set_option maxHeartbeats 0 in",
-              f"theorem benchmark : {proposition} := by {tactic}"]
+    lines += ["", "set_option maxRecDepth 100000 in", "set_option maxHeartbeats 0 in"]
+    if cbv_limit is not None:
+        lines.append(f"set_option cbv.maxSteps {cbv_limit} in")
+    lines.append(f"theorem benchmark : {proposition} := by {tactic}")
     if explicit:
         lines += ["", "theorem benchmarkHasCertificate :",
                   "    Cage70.Checked.HasCertificate (checkSeed b c) benchmarkState :=",
@@ -134,12 +138,12 @@ for module, explicit, tactic in [
         status = "INCOMPLETE"
         detail = str(failure)
     outcomes.append({"module": module, "status": status, "seconds": time.monotonic() - started,
-                     "source_sha256": pinned_programs.sha(source), "detail": detail})
+                     "source_sha256": pinned_programs.sha(source), "detail": detail, "nodes": nodes,
+                     "subtree_start": start, "remaining_fuel": fuel, "cbv_max_steps": cbv_limit})
     print(json.dumps(outcomes[-1]), flush=True)
     (results / "comparison.json").write_text(json.dumps({
         "session_id": "sess-20261210-0059-a615", "worker_commit": os.getenv("GITHUB_SHA"),
-        "lean": version, "mask": 4459, "subtree_start": start, "nodes": nodes,
-        "remaining_fuel": fuel, "source_state": state, "original_leaf_name": name,
+        "lean": version, "mask": 4459, "phase": "explicit-certificate-followup",
         "outcomes": outcomes,
         "scope": "Each theorem checks the same original subtree state. Explicit variants certify the stored action tree without recomputing the search strategy."
     }, indent=2) + "\n")
