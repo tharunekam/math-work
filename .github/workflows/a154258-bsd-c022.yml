@@ -1,0 +1,83 @@
+name: BSD quartic shortening current stock check c022
+
+on:
+  push:
+    branches:
+      - swarm/problem-oeis-a154258.R1.H2.R1.H2
+    paths:
+      - .github/workflows/a154258-bsd-c022.yml
+
+permissions:
+  contents: read
+
+jobs:
+  current-stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Check out the session-owned verification harness
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: verification/a154258-220573/session-c022
+      - name: Authenticate the pinned upstream base, incumbent and W47 candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          python3 -m py_compile verification/a154258-220573/session-c022/driver.py
+          python3 verification/a154258-220573/session-c022/driver.py prepare \
+            --workspace "$RUNNER_TEMP/bsd-c022" \
+            --results "$GITHUB_WORKSPACE/receipts"
+      - name: Install the exact official Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee receipts/lean-install.stdout) 2> >(tee receipts/lean-install.stderr >&2)
+          curl --fail --location --retry 4 --max-time 600 \
+            --output "$RUNNER_TEMP/lean-c022.tar.zst" \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 \
+            "$RUNNER_TEMP/lean-c022.tar.zst" | sha256sum --check - | tee receipts/lean-release-checksum.log
+          tar --zstd -xf "$RUNNER_TEMP/lean-c022.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean-c022.tar.zst"
+          printf '%s\n' "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Build exact dependencies and run the BSD stock checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 verification/a154258-220573/session-c022/driver.py check \
+            --workspace "$RUNNER_TEMP/bsd-c022" \
+            --results "$GITHUB_WORKSPACE/receipts"
+      - name: Preserve source bindings and complete checker receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a154258-bsd-current-stock-c022
+          path: receipts
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Report the source-bound BSD verdict and exact receipt
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64,hashlib,json
+          r=Path('receipts')
+          for f in ('receipt.json','verdict-1.json','stock-proof-length.stdout','stock-1.stderr','failure.txt','staged-library-inputs.json'):
+              if not (r/f).is_file():
+                  continue
+              raw=(r/f).read_bytes()
+              print('C022-SHA256',f,len(raw),hashlib.sha256(raw).hexdigest())
+              for i in range(0,len(raw),2250):
+                  print('C022-DATA',f,i,base64.b64encode(raw[i:i+2250]).decode())
+          d=json.loads((r/'receipt.json').read_text())
+          assert d['state']=='accepted' and d['session_id']=='sess-20261210-0111-c022'
+          assert len(d['files'])==1 and d['harness_sha256']=='ad64af9a45b71becb187f76db0709b6823324114c4211c1811427b71caafa0e9'
+          a=d['files'][0]
+          assert a['state']=='accepted' and a['checker_exit_code']==0 and a['verdict']['verdict']=='accepted'
+          assert len(a['staged_imports'])==3 and 'OMA guard: ok' in a['verdict']['log']
+          c=d['stock_length_comparison']
+          assert (c['verdict'],c['new_length'],c['old_length'])==('shorter',12613,31581)
+          PY
