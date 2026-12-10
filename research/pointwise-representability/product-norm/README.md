@@ -39,6 +39,14 @@ Here is a separate mathematical consequence of the local argument. Let U count t
 
 The product is 1 for an empty index set. In particular, for h = 1 every row with c(r) < B must itself be a norm. More generally if b is the largest integer for which the product over 0 ≤ j < b does not exceed h, at least max(0,ceil((2U+V−b)/2)) members are norms. Indeed a successful row removes at most two units of the required count. The general product comparison and the exclusive-prime count can be applied separately.
 
+## Application to the numerical windows
+
+The [47-module check](https://github.com/tharunekam/math-work/actions/runs/48465095361) verified [the numerical supply and obstruction theorems](../../../lemmas/SunSuppliedWindowsA639.lean) separately from the product criterion. In particular, the public theorem SunSuppliedWindowsA639.wide needs no row-supply assumption. Its threshold uses the original full period. The shorter arithmetic windows require the separate proofs given [here](../short-projected-windows/spare-digits.md).
+
+There are two ways to apply the criterion. Given a particular set of valid witnesses, take any subset for which a product certificate is available. The first four properties of Witness imply Screened. The norm supplied by product_norm gives two free roots x,y. The equation in the witness becomes the desired representation by expanding (2^a · 3^b)² and (2^c · 5^d)² and reordering the summands. The existing norm_gives_representation proof is private to the numerical module.
+
+Alternatively, start with the public theorem SunSuppliedWindowsA639.many_obstructions under failure of representation. It supplies a finite set with a recorded odd inert valuation at each member. This contradicts the norm criterion on any subset that meets its hypotheses, since the two-square theorem makes every such valuation even for a norm. Thus every subset of that obstruction set has h · ∏ c(r) ≥ B^|S| for each positive multiplier h making its product a norm. The products and gcds here must be taken within that subset. This implication is a mathematical combination of the two runs. Neither run establishes that a successful multiplier must exist.
+
 ## An example beyond the individual cutoff
 
 Take n = 2160851055 and the two feasible offsets 730 = 9³+1 and 82 = 9²+1. Both residuals pass all the tests, both exceed B, and they are coprime.
