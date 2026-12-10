@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 21,
   "previous_checkpoint": "11f3328ef1c8770a549cfd7b1690904121b27fa0",
-  "coordination": "G22 confirmed at operations revision 5907, expiry 2026-12-10T10:26:44.619155Z; current registry checkpoint 3c6a6d0a99fa748ec8f97682efeca5aaaa043cda. Only stock planner for renewal.",
+  "coordination": "G22 confirmed at operations revision 5912, expiry 2026-12-10T11:15:59.712427Z; registry checkpoint 570c873649d786cd6325d3ae969503ccae0b5eb3. Stock planner only.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -504,6 +504,51 @@
         "receipt": "verification/g22/g16-original-revalidated.json"
       },
       "publication": "Root public open and canonical root 404. H2 current blob a9b833d2dde820346c5342fe3ddcbb6f699deafc matches receipt 36646 landing @tharunekam; H3 current 3aca2c41407c418682101be0be1ff638353659c2 matches receipt 50306 replacement @Cameron-Lyons. W103 PR 328 merged; PR 802 open and not integrated. Signed endpoints unavailable. W121 owner compile failure and independent compile success, read-only."
+    },
+    "g22_optimized_defect": {
+      "proof": "cb3591d5e0e799667225d6c48ad5868f59f3a591",
+      "proof_path": "research/math-fleet/workers/w9061569/optimized_defect.md",
+      "proof_blob": "e2f5c4da9851a2e1a80a6ef200a055bf21a676a0",
+      "scope": "Actual shifted two-degree C4-free witnesses: generalized integer defect recycling proves Q>=2p(t-2u-p+1) for positive integer p, fixed even t, u>=2 and sufficiently large even q with explicit threshold. Optimal p yields Q>=(t-2u)(t-2u+2)/2; optimized u gives s>=t^2+t/2-t sqrt((t-2)/2)-O(sqrt(t)). Square shifts r divisible by four, r>=8: r^3/8-r^2/2+r/4+1 additional histograms beyond all prior positive-fan and half-defect coefficient choices. Not a universal H2 forbidden order or full graph-level Lean proof.",
+      "audit": {
+        "source": "optimized_defect_audit.py",
+        "result": "optimized_defect_audit.json",
+        "source_blob": "109d42c89ba43b754b158742041f87a6080ec4c2",
+        "result_blob": "03002c3f57a6274ec6d36d2be5edebb5d59c0855",
+        "source_sha256": "4055e4bb213fe9fe071a14e17e1b40e38a579cad0f4026624d20732cbb86c866",
+        "result_sha256": "2f77d54e9a0da21071fe5e4823fcd79aab2737cb7f39fd6f0b903926ec9c7812",
+        "graphs": 57,
+        "irregular": 45,
+        "base_ledgers": 236,
+        "generalized_ledgers": 1888,
+        "strict_supporting_defect": 1763,
+        "scalar_checks": 200200,
+        "scalar_equalities": 400,
+        "coefficient_nonnegative": 1000,
+        "optimizer_checks": 1600,
+        "finite_certificates_both_types": 81184,
+        "additional_histograms_t_le_80": 952,
+        "polynomial_checks": 21398,
+        "large_square_parameters": 499,
+        "separation_checks": 7485,
+        "repeat_byte_identical": true
+      },
+      "lean": {
+        "source_commit": "cb3591d5e0e799667225d6c48ad5868f59f3a591",
+        "source_blob": "b3b241225de06cca049f82ba23444ed9cc559bcc",
+        "source_sha256": "8f10eb658ebcb5aa69ef590de66b2f5011d387a64ce1b300f1cc36f458e1c815",
+        "run": 48519111037,
+        "job": 149056864561,
+        "status": "success",
+        "declarations": 8,
+        "receipt_path": "research/math-fleet/workers/w9061569/verification/g22/optimized-defect-compiler-receipt.json"
+      },
+      "prior_heartbeat": {
+        "run": 48517902939,
+        "job": 149052676402,
+        "registry_commit": "bb3beab22eb9690b0c1a868c88c7191e99b90956",
+        "expiry": "2026-12-10T11:15:59.712427Z"
+      }
     }
   },
   "results": [
@@ -530,7 +575,8 @@
     "G21: exact heavy-neighborhood split ledger improves the shifted-order degree-histogram bound by an unbounded number of edges (even square t=r^2, floor((r-2)/4) extra histograms) and gives a q-independent defect budget at the unresolved boundary. Four auxiliary declarations accepted; actual original ten revalidated.",
     "G21: exact fan-block leave matchings imply outside O-leave concentration and exclude the former Q=0 boundary for each fixed r divisible by 4 and all sufficiently large even q. All heavy types and matching branches; one further conditional edge improvement. No exact root.",
     "G22: all light O-U leave edges (not just zero-surplus edges) concentrate on a bounded exceptional set; weighted reciprocity without two-valued light surpluses proves Q>=t-2u under explicit finite threshold. For square shifts divisible-by-four r, excludes r/4-1 new positive-Q histograms beyond G21 boundary. Six Lean declarations accepted; full graph theorem remains mathematical.",
-    "G22: Actual shifted two-degree witnesses: internal O-leave edge concentration e_O<=D(M+1)+ell, and weighted reciprocity retains Delta/2 using the integer half-defect inequality. Substitution of the previous split ledger gives [2t-2(1+I)u-Q]q+2uR+(4u-2I-4)ell+2u(m-a)<=2(E0-C0+D(M+1))-w_I. For 2<=u<=t, explicit finite threshold excludes Q<2(t-2u). At t=r^2 for r divisible by four, j=r/4,...,r/2-2 are r/4-1 new odd histograms beyond ALL earlier positive-fan coefficient choices. No regular case or universal H2 exclusion; full graph-level proof mathematical, six auxiliary declarations kernel-accepted."
+    "G22: Actual shifted two-degree witnesses: internal O-leave edge concentration e_O<=D(M+1)+ell, and weighted reciprocity retains Delta/2 using the integer half-defect inequality. Substitution of the previous split ledger gives [2t-2(1+I)u-Q]q+2uR+(4u-2I-4)ell+2u(m-a)<=2(E0-C0+D(M+1))-w_I. For 2<=u<=t, explicit finite threshold excludes Q<2(t-2u). At t=r^2 for r divisible by four, j=r/4,...,r/2-2 are r/4-1 new odd histograms beyond ALL earlier positive-fan coefficient choices. No regular case or universal H2 exclusion; full graph-level proof mathematical, six auxiliary declarations kernel-accepted.",
+    "G22 optimized defect: 8 pinned auxiliary declarations accepted, 952 additional histograms at even t<=80 beyond all old coefficients; root open."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -684,12 +730,22 @@
       "declarations": 6,
       "source_blob": "51f12ddabc459cae098884dc40cb43bb81cdf4bd",
       "receipt": "verification/g22/defect-recycling-compiler-receipt.json"
+    },
+    "g22_optimized_defect": {
+      "source_commit": "cb3591d5e0e799667225d6c48ad5868f59f3a591",
+      "source_blob": "b3b241225de06cca049f82ba23444ed9cc559bcc",
+      "source_sha256": "8f10eb658ebcb5aa69ef590de66b2f5011d387a64ce1b300f1cc36f458e1c815",
+      "run": 48519111037,
+      "job": 149056864561,
+      "status": "success",
+      "declarations": 8,
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g22/optimized-defect-compiler-receipt.json"
     }
   },
   "next_action": [
-    "At equality or near equality of the recycled budget, exploit bounded or linear remaining defect; seek lower bounds on R, ell, unmatched count, or stricter than half-defect recycling. Investigate regular H2 missing orders independently of W68 attainable ranges.",
-    "Retain actual-graph theorem vs universal forbidden H2 orders distinction; no canonical proof submission until full exact Lean root succeeds.",
-    "Use stock planner only; confirm live G22 or new successor generation before writes. No duplicate checkers or signed filings; reconcile previous publication changes."
+    "Exploit equality and near-equality of the optimized integer supporting line, especially vacancy endpoint restrictions and residual budget. Seek a graph-level lower bound on unmatched count, ordinary surplus, or leave concentration stronger than the optimized ledger.",
+    "Investigate arbitrary regular and irregular H2 missing orders independently of existing attainable ranges; do not identify histogram exclusion with universal forbidden orders.",
+    "Confirm G22 ownership or stock-planner successor before writes. No duplicate checker or publisher dispatch. Preserve W103 and W121 attribution/ownership."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -754,10 +810,23 @@
       "source_sha256": "69bb5c4e0c112acefa1c2bd7b15413b32cc68f2b881b1826e38816bc7b140449",
       "result_sha256": "cb46e38251d6617bc7f717bce4c4c8272bc20e8c9c60597a3e39dc458d9c9c3c",
       "passed": true
+    },
+    "g22_optimized_defect": {
+      "command": "python optimized_defect_audit.py | cmp - optimized_defect_audit.json",
+      "source_sha256": "4055e4bb213fe9fe071a14e17e1b40e38a579cad0f4026624d20732cbb86c866",
+      "result_sha256": "2f77d54e9a0da21071fe5e4823fcd79aab2737cb7f39fd6f0b903926ec9c7812",
+      "passed": true
     }
   },
   "successor": "G22 same designated label w9061569-erdos552-lattice-20261207t0101z; respect expiry and any intervening owner.",
   "generation": 22,
-  "current_scope": "Internal ordinary-leave concentration and recycled split defect; new uniform conditional histograms beyond all earlier coefficient choices. Exact H2 root open.",
-  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/48517223294"
+  "current_scope": "Optimized integer defect recycling for actual two-degree shifted witnesses; stronger t^(3/2) coefficient, explicit finite exclusions. Exact H2 root remains open.",
+  "most_recent_pinned_check": {
+    "run": 48519111037,
+    "job": 149056864561,
+    "source_commit": "cb3591d5e0e799667225d6c48ad5868f59f3a591",
+    "status": "success",
+    "declarations": 8,
+    "receipt": "research/math-fleet/workers/w9061569/verification/g22/optimized-defect-compiler-receipt.json"
+  }
 }
