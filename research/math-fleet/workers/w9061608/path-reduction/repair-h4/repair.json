@@ -1,0 +1,49 @@
+{
+  "status": "UNVERIFIED_REPAIR_CANDIDATE",
+  "original_commit": "947355c2f5c78d15c2e98559d8972dc4a15cf180",
+  "original_path": "research/math-fleet/workers/w9061608/path-reduction/proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H4.lean",
+  "original_blob": "ca4809c548e6dacefcd6ebf9e5a28aa2ac091a10",
+  "original_sha256": "09cd02e04b0197c97b8b994314d2eb776efc4964cf50ad11eb22c6b4485e9cc0",
+  "original_bytes": 385136,
+  "source_sha256": "5f4953319d1dc23c0cb946a7735f03ae1a8c75576e7a80f194cd9225adfc517e",
+  "source_bytes": 385403,
+  "canonical_verification_base": "3a8dd931a0a69d24259f169da4a17439b0322a72",
+  "historical_run": 48413430430,
+  "artifact": 16348876229,
+  "artifact_sha256": "78ae7e4d0882d28b962c9f4da13043deff7b63eba4e792016bc58a1e78a9818b",
+  "actual_historical_exit": 1,
+  "actual_historical_reason": "timeout: over 30 minutes; five elaboration errors in prefix",
+  "historical_lean_seconds": 1820.84,
+  "lean": "4.33.1",
+  "kernel": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "certificate_and_final_proof_suffix_unchanged": true,
+  "edits": [
+    {
+      "before": "      simp [k, show 256 = 2^8 by decide, Nat.testBit_mod_two_pow, i.isLt]",
+      "after": "      change (x % 2^8).testBit i.val = x.testBit i.val\n      rw [Nat.testBit_mod_two_pow]\n      simp [i.isLt]",
+      "count": 1
+    },
+    {
+      "before": "      · rw [Diagram.neighbors, if_pos inside]",
+      "after": "      · have hin : i < b.diagram.size := inside\n        rw [Diagram.neighbors, if_pos hin]",
+      "count": 1
+    },
+    {
+      "before": "  ext j\n  simp only [Diagram.knownRow, Finset.mem_filter, Finset.mem_univ, true_and]\n  exact ((b.rowBits_mem v j).trans Diagram.mem_neighbors).trans\n    ⟨fun h => h.2.2, fun h => ⟨v.isLt, j.isLt, h⟩⟩",
+      "after": "  ext j\n  change j ∈ (Finset.univ.filter (fun t : Fin b.size => (b.rowBits v).testBit t.val = true)) ↔\n    j ∈ (Finset.univ.filter (fun t : Fin b.size => b.diagram.edge v.val t.val = true))\n  simp only [Finset.mem_filter, Finset.mem_univ, true_and]\n  exact ((b.rowBits_mem v j).trans Diagram.mem_neighbors).trans\n    ⟨fun h => h.2.2, fun h => ⟨v.isLt, j.isLt, h⟩⟩",
+      "count": 1
+    },
+    {
+      "before": "  simp only [PackedBoard.quickMark, degreeTable_eq, PackedBoard.weight_eq, Diagram.markTest]",
+      "after": "  simp only [PackedBoard.quickMark, degreeTable_eq, PackedBoard.weight_eq, Diagram.markTest] <;> rfl",
+      "count": 1
+    },
+    {
+      "before": "    PackedBoard.weight_eq, Diagram.quotaRejects, decide_eq_true_eq]",
+      "after": "    PackedBoard.weight_eq, Diagram.quotaRejects, decide_eq_true_eq] <;> rfl",
+      "count": 1
+    }
+  ],
+  "note": "Repairs only the five observed prefix diagnostics; no Lean run, axiom audit, or runtime improvement claimed. Test the prefix and individual order packets before another full stock attempt."
+}
