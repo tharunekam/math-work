@@ -40,6 +40,7 @@ private theorem union_presents {P Q : Set (Poly n)} (hP : ∀ f ∈ P, ∃ d, f.
   · rintro ⟨v, hv, hM, h⟩
     exact (pY M).mpr ⟨v, hv, hM, fun f hf => h f (Or.inr hf)⟩
 
+set_option maxHeartbeats 1000000 in
 theorem matrixPoint_natural {P Q : Set (MvPolynomial (Fin (n+1)) ℂ)} (h : P ⊆ Q)
     (z : ComplexPoint (closedScheme Q)) :
     matrixPoint P (Point.map (equationsInclusion h) z) = matrixPoint Q z := by

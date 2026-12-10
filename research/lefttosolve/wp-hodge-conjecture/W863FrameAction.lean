@@ -78,14 +78,14 @@ theorem frameAction_symm_repr (A : Frame n) (hA : A.det ≠ 0) (x : Full n)
 
 theorem prefix_frame_iff (A : Frame n) (hA : A.det ≠ 0) (x : Full n)
     (z : Coordinates n) (hz : z ≠ 0) (he : projPt z = x.val) (i : Fin (n+2)) :
-    0 < prefix (frameAction A hA x).val i ↔ ∃ j : Fin (n+1), j.val < i.val ∧ A.mulVec z j ≠ 0 := by
+    0 < «prefix» (frameAction A hA x).val i ↔ ∃ j : Fin (n+1), j.val < i.val ∧ A.mulVec z j ≠ 0 := by
   rw [frameAction_repr A hA x z hz he]
   exact prefix_pos_iff _ _
 
 theorem prefix_first_iff (A : Frame n) (hA : A.det ≠ 0) (x : Full n)
     (z : Coordinates n) (hz : z ≠ 0) (he : projPt z = x.val)
     (r : Fin (n+1)) (hn : A.mulVec z r ≠ 0) (first : ∀ j, j < r → A.mulVec z j = 0)
-    (i : Fin (n+2)) : 0 < prefix (frameAction A hA x).val i ↔ r.val < i.val := by
+    (i : Fin (n+2)) : 0 < «prefix» (frameAction A hA x).val i ↔ r.val < i.val := by
   rw [prefix_frame_iff A hA x z hz he i]
   constructor
   · rintro ⟨j, hj, hne⟩

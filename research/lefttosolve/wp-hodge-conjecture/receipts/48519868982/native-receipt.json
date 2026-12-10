@@ -1,0 +1,188 @@
+{
+  "run": 48519868982,
+  "job": 149059493820,
+  "checked_source": "ac4d3bf3dca71a88771eba0723e8a9de8305569d",
+  "artifact": {
+    "id": 16391914304,
+    "name": "w863-scheme-points-48519868982-1",
+    "size_in_bytes": 35207,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16391914304",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16391914304/zip",
+    "expired": false,
+    "created_at": "2026-12-10T10:13:22Z",
+    "expires_at": "2026-12-24T10:13:21Z",
+    "updated_at": "2026-12-10T10:13:22Z",
+    "digest": "sha256:b64cd2ddf92dc7a6f265e8ea49b30aad1b6411db6205f04f2f54cc0c5d0d3173",
+    "workflow_run": {
+      "id": 48519868982,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w863",
+      "head_sha": "ac4d3bf3dca71a88771eba0723e8a9de8305569d"
+    }
+  },
+  "archive_bytes_independently_replayed": false,
+  "strict_passes": 105,
+  "new_or_changed_pass_records": [
+    {
+      "module": "W863RegisteredScheme",
+      "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863RegisteredScheme.lean",
+      "blob": "befce8f48703b276b6d62f92f0f617563fd5bef1",
+      "theorems": [
+        "W863RegisteredScheme.projective",
+        "W863RegisteredScheme.isEmbedding_matrixPoint",
+        "W863RegisteredScheme.range_matrixPoint",
+        "W863RegisteredScheme.pointsHomeomorph_apply",
+        "W863RegisteredScheme.exists_projective_scheme"
+      ],
+      "native": [
+        {
+          "module": "W863RegisteredScheme",
+          "args": [
+            "lake",
+            "env",
+            "lean",
+            "-DautoImplicit=false",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/W863RegisteredScheme.olean",
+            "W863RegisteredScheme.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "module": "W863RegisteredScheme",
+          "args": [
+            "lake",
+            "env",
+            "lean",
+            "-DwarningAsError=true",
+            "W863SchemeAudit.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "W863RegisteredScheme.projective: [propext, Classical.choice, Quot.sound]\nW863RegisteredScheme.matrixPoint: [propext, Classical.choice, Quot.sound]\nW863RegisteredScheme.isEmbedding_matrixPoint: [propext, Classical.choice, Quot.sound]\nW863RegisteredScheme.range_matrixPoint: [propext, Classical.choice, Quot.sound]\nW863RegisteredScheme.pointsHomeomorph: [propext, Classical.choice, Quot.sound]\nW863RegisteredScheme.pointsHomeomorph_apply: [propext, Classical.choice, Quot.sound]\nW863RegisteredScheme.exists_projective_scheme: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        }
+      ],
+      "pass_marker": "2026-12-10T10:00:54.9331894Z W863_SCHEME_PASSED W863RegisteredScheme befce8f48703b276b6d62f92f0f617563fd5bef1 7"
+    },
+    {
+      "module": "W863ConnectedScheme",
+      "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863ConnectedScheme.lean",
+      "blob": "2047f1cd13778503022f530b555161fa54884a65",
+      "theorems": [
+        "W863ConnectedScheme.continuous_underlying",
+        "W863ConnectedScheme.range_underlying",
+        "W863ConnectedScheme.denseRange_underlying",
+        "W863ConnectedScheme.connected_of_points",
+        "W863ConnectedScheme.exists_connected_projective_scheme"
+      ],
+      "native": [
+        {
+          "module": "W863ConnectedScheme",
+          "args": [
+            "lake",
+            "build",
+            "Other.AlgebraicGeometry.ComplexPointClosedPointEquiv",
+            "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.Basic",
+            "Mathlib.Topology.Connected.Basic"
+          ],
+          "exit_code": 0,
+          "stdout": "✔ [3497/3497] Built Other.AlgebraicGeometry.ComplexPointClosedPointEquiv (1.1s)\nBuild completed successfully (3497 jobs).\n",
+          "stderr": ""
+        },
+        {
+          "module": "W863ConnectedScheme",
+          "args": [
+            "lake",
+            "env",
+            "lean",
+            "-DautoImplicit=false",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/W863ConnectedScheme.olean",
+            "W863ConnectedScheme.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "module": "W863ConnectedScheme",
+          "args": [
+            "lake",
+            "env",
+            "lean",
+            "-DwarningAsError=true",
+            "W863SchemeAudit.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "W863ConnectedScheme.continuous_underlying: [propext, Classical.choice, Quot.sound]\nW863ConnectedScheme.range_underlying: [propext, Classical.choice, Quot.sound]\nW863ConnectedScheme.denseRange_underlying: [propext, Classical.choice, Quot.sound]\nW863ConnectedScheme.connected_of_points: [propext, Classical.choice, Quot.sound]\nW863ConnectedScheme.exists_connected_projective_scheme: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        }
+      ],
+      "pass_marker": "2026-12-10T10:01:06.9420281Z W863_SCHEME_PASSED W863ConnectedScheme 2047f1cd13778503022f530b555161fa54884a65 5"
+    }
+  ],
+  "additional_distinct_theorems": 10,
+  "failed_compile_records": [
+    {
+      "module": "W863RegisteredSchemePairs",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863RegisteredSchemePairs.olean",
+        "W863RegisteredSchemePairs.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863RegisteredSchemePairs.lean:46:8: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n",
+      "stderr": ""
+    },
+    {
+      "module": "W863ProjectiveDimension",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863ProjectiveDimension.olean",
+        "W863ProjectiveDimension.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863ProjectiveDimension.lean:66:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ↑(polynomialLocus P)\nin the target expression\n  (Over.Hom.left (ClosedComplexLocus.inclusion (ambient n) (polynomialLocus P))) (OrderDual.ofDual x) ∈\n    polynomialLocus P\n\nn : ℕ\nP : Set (Poly n)\nx : (↥(closedScheme P).left)ᵒᵈ\nz : ProjectiveSpectrum (Grading n) := (inclusionToProj P) (OrderDual.ofDual x)\n⊢ (Over.Hom.left (ClosedComplexLocus.inclusion (ambient n) (polynomialLocus P))) (OrderDual.ofDual x) ∈\n    polynomialLocus P\nW863ProjectiveDimension.lean:74:4: error: 'change' tactic failed, pattern\n  (inclusionToProj P) (OrderDual.ofDual x) ≤ (inclusionToProj P) (OrderDual.ofDual y) ↔\n    OrderDual.ofDual y ≤ OrderDual.ofDual x\nis not definitionally equal to target\n  affinePoint x ≤ affinePoint y ↔ x ≤ y\nW863ProjectiveDimension.lean:134:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  constantCoeff\nin the target expression\n  (eval 0) (W863Macaulay.linearForm (L i)) = 0\n\ncase q0\nn k : ℕ\nP : Set (Poly n)\nY : Set (HSpace n)\npres : Presents P Y\norigin : ∀ f ∈ Ideal.span P, (eval 0) f = 0\nleft✝ : ProjAlg n Y\nL : Fin (k + 1) → Fin (n + 1) → ℂ\navoids : ∀ (z : Fin (n + 1) → ℂ), z ≠ 0 → projPt z ∈ Y → ∃ j, ∑ i, L j i * z i ≠ 0\ni : Fin (k + 1)\n⊢ (eval 0) (W863Macaulay.linearForm (L i)) = 0\n",
+      "stderr": ""
+    },
+    {
+      "module": "W863BernsteinChains",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863BernsteinChains.olean",
+        "W863BernsteinChains.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863BernsteinChains.lean:20:0: error: automatically included section variable(s) unused in theorem `W863BernsteinChains.image_single`:\n  [NormedSpace ℝ F]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [NormedSpace ℝ F] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW863BernsteinChains.lean:36:0: error: automatically included section variable(s) unused in theorem `W863BernsteinChains.image_preimage`:\n  [NormedSpace ℝ F]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [NormedSpace ℝ F] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n",
+      "stderr": ""
+    }
+  ],
+  "repairs": [
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863RegisteredSchemePairs.lean",
+      "old_blob": "d865ccccc46818a24232581b9fba2c3230ff18d2",
+      "why": "Deterministic isDefEq heartbeat timeout at the exact naturality proof. Increase budget locally; no new assumptions.",
+      "status": "proposed; native verification pending"
+    }
+  ],
+  "note": "New strict passes compared against 48510230668. Exact checked source blobs match native scheme markers. No repeated declarations counted."
+}

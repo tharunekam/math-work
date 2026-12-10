@@ -62,7 +62,7 @@ theorem normalized_ratio {n : ℕ} (z : Coordinates n) (p h : Fin (n + 1)) (hp :
   let N := ∑ i, z i * star (z i)
   have hN : N ≠ 0 := sum_mul_star_ne_zero hn
   change (z h * star (z p) / N) / (z p * star (z p) / N) = z h
-  simp [hp, div_eq_mul_inv, mul_assoc, hN]
+  simp [hp, div_eq_mul_inv, hN]
 
 noncomputable def read (i : Fin (a + 1)) (j : Fin (b + 1)) (M : HSpace (dim a b)) :
     HChartSpace (a + b) :=
