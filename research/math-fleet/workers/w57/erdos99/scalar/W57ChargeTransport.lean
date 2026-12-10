@@ -34,7 +34,7 @@ theorem centered_face_test (a b c x y z m R : ℝ)
     _ ≤ |a*(x-m)+b*(y-m)|+|c*(z-m)| := abs_add_le _ _
     _ ≤ |a*(x-m)|+|b*(y-m)|+|c*(z-m)| :=
       add_le_add_right (abs_add_le _ _) _
-    _ = |a|*|x-m|+|b|*|y-m|+|c|*|z-m| := by simp only [abs_mul]
+    _ = |a| * |x-m| + |b| * |y-m| + |c| * |z-m| := by simp only [abs_mul]
     _ ≤ R*(|a|+|b|+|c|) := by
       have h1 := mul_le_mul_of_nonneg_left hx (abs_nonneg a)
       have h2 := mul_le_mul_of_nonneg_left hy (abs_nonneg b)
