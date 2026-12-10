@@ -1,0 +1,71 @@
+{
+  "status": "UNVERIFIED_SOURCE_REPAIR",
+  "source_commit": "a3deb5bfec6e413b5a89c5c70c4e6a6c3df3a070",
+  "source_path": "research/math-fleet/workers/w9061608/path-reduction/proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H3.lean",
+  "source_blob": "ae5d36274dcff582787fe99e0e03b8cf8c5a3517",
+  "source_sha256": "94e1bd7201fbf4d8c0a9144ba80d6b65ae4fb5dc86caa2555fbfa6c50d24500e",
+  "source_bytes": 353673,
+  "candidate_sha256": "b4a7c0df7a4fd086c740fe8f10321dd604b63bc26e2b8e10c767baa2a36404a4",
+  "candidate_bytes": 354278,
+  "diagnostic_sha256": "bad258ed67b45e74e253bed13df327409279e1ba3eeab58ac06af04065c19411",
+  "diagnostic_bytes": 169609,
+  "certificate_suffix_sha256": "2871c240f462aaf138d3fd293429f7c78cf7c83c09dc9d3f6bc447a78bb8c60b",
+  "certificate_suffix_unchanged": true,
+  "edits": [
+    {
+      "count": 1,
+      "old": "theorem actual_in_upper (forced : Finset (Fin d.size))",
+      "new": "include rules\n\ntheorem actual_in_upper (forced : Finset (Fin d.size))"
+    },
+    {
+      "count": 1,
+      "old": "def insertBound (d : Diagram) (active forced : Finset (Fin d.size))",
+      "new": "omit rules\n\ndef insertBound (d : Diagram) (active forced : Finset (Fin d.size))"
+    },
+    {
+      "count": 1,
+      "old": "theorem inserted_two (active : Finset (Fin d.size))",
+      "new": "include rules\n\ntheorem inserted_two (active : Finset (Fin d.size))"
+    },
+    {
+      "count": 2,
+      "old": "  have full : (Finset.univ : Finset (Fin board.size)).map real.name = Finset.univ := by\n    apply Finset.eq_of_subset_of_card_le (Finset.subset_univ _)\n    simpa only [Finset.card_univ, Finset.card_map, Fintype.card_fin] using size",
+      "new": "  have full : (Finset.univ : Finset (Fin board.diagram.size)).map real.name = Finset.univ := by\n    apply Finset.eq_of_subset_of_card_le (Finset.subset_univ _)\n    calc\n      (Finset.univ : Finset V).card = Fintype.card V := Finset.card_univ\n      _ ≤ board.diagram.size := size\n      _ = ((Finset.univ : Finset (Fin board.diagram.size)).map real.name).card := by\n        rw [Finset.card_map, Finset.card_univ, Fintype.card_fin]"
+    },
+    {
+      "count": 1,
+      "old": "  by_cases closed : Excluded n b\n  · exact closed\n  · exact False.elim ((p.visit_sound live cover transport fuel b ⟨0,0,.empty⟩ out (by trivial) success).2 (show live b from closed))",
+      "new": "  have safe : SlotMemo.Cache.Safe live (SlotMemo.Cache.empty : SlotMemo.Cache PackedBoard) := by trivial\n  have noLive : ¬ live b :=\n    (SlotMemo.Program.visit_sound p live cover transport fuel b\n      (⟨0,0,.empty⟩ : SlotMemo.State PackedBoard) out safe success).2\n  exact Classical.byContradiction (fun closed : ¬ Excluded n b => noLive closed)"
+    }
+  ],
+  "previous_run": 48441873532,
+  "previous_job": 148795396735,
+  "previous_artifact": 16355424084,
+  "previous_artifact_sha256": "d16f05df27d2a722dee0ce47b67f01ce0cdd6d59e3ef3f82fcacce17673d2cbf",
+  "previous_stock_exit_status": 1,
+  "previous_stock_verdict": {
+    "file": "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H3.lean",
+    "type": "step",
+    "problem": "Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H3",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R2",
+    "errors": [],
+    "target": "OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R2.H3",
+    "prerequisite": "reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.lean",
+    "needsReduction": "Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2",
+    "verdict": "rejected",
+    "reason": "timeout: over 30 minutes",
+    "log": "OMASubmission_840.lean:17:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_840.lean:3167:26: error: Unknown identifier `rules.near`\nOMASubmission_840.lean:3171:30: error: Unknown identifier `rules.independent`\nOMASubmission_840.lean:3175:72: error: Unknown identifier `rules.free`\nOMASubmission_840.lean:3185:53: error: Unknown identifier `rules`\nOMASubmission_840.lean:3201:41: error: Unknown identifier `rules`\nOMASubmission_840.lean:3225:43: error: Unknown identifier `rules`\nOMASubmission_840.lean:3234:20: error: Unknown identifier `rules`\nOMASubmission_840.lean:3241:39: error: Unknown identifier `rules`\nOMASubmission_840.lean:3243:48: error: Unknown identifier `a`\nOMASubmission_840.lean:3243:65: error: Unknown identifier `rules.exceptions`\nOMASubmission_840.lean:3245:10: error: Unknown identifier `rules.separated`\nOMASubmission_840.lean:3246:18: error: Unknown identifier `rules.near`\nOMASubmission_840.lean:3253:31: error: Unknown identifier `rules`\nOMASubmission_840.lean:3253:72: error: Unknown identifier `rules`\nOMASubmission_840.lean:3264:4: error: Type mismatch: After simplification, term\n  size\n has type\n  Fintype.card V ≤ board.size\nbut is expected to have type\n  Fintype.card V ≤ (Finset.map real.name Finset.univ).card\nOMASubmission_840.lean:3265:36: error: Application type mismatch: The argument\n  rules\nhas type\n  Restrictions G a b\nof sort `Prop` but is expected to have type\n  Finset (Fin board.diagram.size)\nof sort `Type` in the application\n  contradiction_of_dead real rules\nOMASubmission_840.lean:3266:8: error: No goals to be solved\nOMASubmission_840.lean:3282:4: error: Type mismatch: After simplification, term\n  size\n has type\n  Fintype.card V ≤ board.size\nbut is expected to have type\n  Fintype.card V ≤ (Finset.map real.name Finset.univ).card\nOMASubmission_840.lean:3290:37: error: Application type mismatch: The argument\n  rules\nhas type\n  Restrictions G a b\nof sort `Prop` but is expected to have type\n  Finset (Fin board.diagram.size)\nof sort `Type` in the application\n  dead_of_real_impossible real rules\nOMASubmission_840.lean:3290:80: error: Application type mismatch: The argument\n  rules\nhas type\n  Restrictions G a b\nof sort `Prop` but is expected to have type\n  Finset (Fin board.diagram.size)\nof sort `Type` in the application\n  named_two real rules\nOMASubmission_840.lean:3360:53: error: Application type mismatch: The argument\n  rules\nhas type\n  Restrictions G a b\nof sort `Prop` but is expected to have type\n  Finset (Fin d.size)\nof sort `Type` in the application\n  actual_in_upper real rules\nOMASubmission_840.lean:3384:37: error: Application type mismatch: The argument\n  rules\nhas type\n  Restrictions G a b\nof sort `Prop` but is expected to have type\n  Finset (Fin board.diagram.size)\nof sort `Type` in the application\n  degree_le_upper real rules\nOMASubmission_840.lean:3381:75: error: unsolved goals\norder : ℕ\nboard : PackedBoard\nspan : board.size = 21\nu : Fin board.size\nupper : (upperRow board.diagram board.diagram.markSet u).card ≤ 2\nnext : Excluded order (board.confirmTwo ↑u)\nV : Type\ninst✝¹ : Fintype V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\na b : V\nrules : Restrictions G a b\nmaximal : ∀ (ys : List V), ys.Nodup → List.IsChain G.Adj ys → ys.length ≤ order\nreal : board.diagram.Real G.Adj fun v => G.degree v\n⊢ False\nOMASubmission_840.lean:3394:37: error: Application type mismatch: The argument\n  rules\nhas type\n  Restrictions G a b\nof sort `Prop` but is expected to have type\n  Finset (Fin board.diagram.size)\nof sort `Type` in the application\n  degree_le_upper real rules\nOMASubmission_840.lean:3391:28: error: unsolved goals\norder : ℕ\nboard : PackedBoard\nspan : board.size = 21\nu : Fin board.size\nshort : (upperRow board.diagram board.diagram.markSet u).card < minimum board.diagram u\nV : Type\ninst✝¹ : Fintype V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\na b : V\nrules : Restrictions G a b\na✝ : ∀ (ys : List V), ys.Nodup → List.IsChain G.Adj ys → ys.length ≤ order\nreal : board.diagram.Real G.Adj fun v => G.degree v\n⊢ False\nOMASubmission_840.lean:3536:2: error: typeclass instance problem is stuck\n  Fintype ?m.290\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Fintype` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.\n\nHint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck."
+  },
+  "canonical_base": "3a8dd931a0a69d24259f169da4a17439b0322a72",
+  "lean": "4.33.1",
+  "kernel": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "new_lean_exit_status": null,
+  "new_axioms": null,
+  "operations_revision": 5830,
+  "legacy_revision": 1792
+}
