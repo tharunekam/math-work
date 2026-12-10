@@ -1,6 +1,6 @@
-# Counting across parent fibers: a gain greater than 3.32406861
+# Counting across parent fibers gives a gain greater than 3.32406861
 
-Session **sess-20261210-010820-87e9**. This is a mathematical argument with an exact integer certificate, not a Lean acceptance. It strengthens the bound in the finite sieve of 91c7b2 using a639's original schedule and the a62e lift interpretation. It does not prove a registered target.
+Session **sess-20261210-010820-87e9**. This mathematical argument has an exact integer certificate. The Lean check covers the original bound. It strengthens the bound in the finite sieve of 91c7b2 using a639's original schedule and the a62e lift interpretation. It does not prove a registered target.
 
 ## Statement
 
@@ -12,15 +12,15 @@ $$
 L > 3.32143338\,B,\qquad 8\,202\,111\,171\, L \ge P .
 $$
 
-The grouped refinement below strengthens the multiplier to **3.32406861** and the reciprocal bound to **8,195,608,768**. The [integer output](weighted.json) gives a stronger explicit bound and the exact factors. The hypothesis is on the core seeds for this same assignment. The claim uses no probability model for $f$, primality heuristic, asymptotic independence, or large-prime conclusion.
+The grouped refinement below strengthens the multiplier to **3.32406861** and the reciprocal bound to **8,195,608,768**. The [integer output](weighted.json) gives a stronger explicit bound and the exact factors. The [separate seed and lift proofs](../five-inputs.json) provide the corresponding core seed hypotheses for every assignment. The claim uses no probability model for $f$, primality heuristic, asymptotic independence, or large-prime conclusion.
 
 ## Why one-parent bounds cannot deliver this gain
 
-At a restoration stage let $M$ be the smaller period, $q$ the radix, $k$ the number of charged occurrences and $a=q-k>0$. The children of a reduced parent $x$ are $x+tM$ for $0\le t<q$. A charged row has modulus $m=qd$ with $d\mid M$ and $\gcd(q,M/d)=1$. Two distinct digits cannot hit its class: equality of the residues forces $q\mid (t-u)(M/d)$, hence $q\mid t-u$. Thus at least $a$ children survive. Rows already present have moduli dividing $M$, so every lift preserves them. Quotient and remainder by $M$ recover the digit and the parent, giving injectivity from one stage to the next and between descendants of distinct core seeds.
+At a restoration stage let $M$ be the smaller period, $q$ the radix, $k$ the number of charged occurrences and $a=q-k>0$. The children of a reduced parent $x$ are $x+tM$ for $0\le t<q$. A charged row has modulus $m=qd$ with $d\mid M$ and $\gcd(q,M/d)=1$. Two distinct digits cannot hit its class. Equality of the residues forces $q\mid (t-u)(M/d)$, hence $q\mid t-u$. Thus at least $a$ children survive. Rows already present have moduli dividing $M$, so every lift preserves them. Quotient and remainder by $M$ recover the digit and the parent, giving injectivity from one stage to the next and between descendants of distinct core seeds.
 
-A single assignment can attain the minimum at the zero parent simultaneously at every stage. Assign the $j$-th charged occurrence, with $1\le j\le k$, the class $jM\bmod m$. It blocks exactly digit $j$ at zero, and never zero. Set the class of each core row to one. The key coordinates $p$ are all distinct, so this specifies a consistent $f$ even where moduli repeat. The all-zero history survives; at every step it has exactly $a$ children. [Exhaustive test](tight.json): 272,369 digit choices and 310,405 row/digit comparisons. This establishes sharpness along one history, not sharpness of the total count.
+A single assignment can attain the minimum at the zero parent simultaneously at every stage. Assign the $j$-th charged occurrence, with $1\le j\le k$, the class $jM\bmod m$. It blocks exactly digit $j$ at zero, and never zero. Set the class of each core row to one. The key coordinates $p$ are all distinct, so this specifies a consistent $f$ even where moduli repeat. The all-zero history survives. At every step it has exactly $a$ children. The [exhaustive test](tight.json) covered 272,369 digit choices and 310,405 row/digit comparisons. This establishes sharpness for one history. The total count can still improve.
 
-For example, two consecutive radix-11 restorations first charge moduli $121,121,605$ and then $1331$. At least eight first digits survive. The next row can exclude at most one pair among their 88 possible lifts: the period before both lifts has 11-adic valuation one, so the 121 pair indices are distinct modulo 1331 after multiplication by that period. This yields at least 87 children rather than $8\cdot10=80$. The calculation below works across widely separated digits as well. It uses a geometric mean, so it need not recover the sharpest two-step estimate.
+For example, two consecutive radix-11 restorations first charge moduli $121,121,605$ and then $1331$. At least eight first digits survive. The next row can exclude at most one pair among their 88 possible lifts. The period before both lifts has 11-adic valuation one, so the 121 pair indices are distinct modulo 1331 after multiplication by that period. This yields at least 87 children rather than $8\cdot10=80$. The calculation below works across widely separated digits as well. It uses a geometric mean, so it need not recover the sharpest two-step estimate.
 
 ## A uniform random path through the actual tree
 
@@ -42,7 +42,7 @@ $$
 
 Conditional on the entire path before $h$, at most one digit at $h$ gives the required residue modulo $Q_h$. Every subsequent increment is a multiple of $Q_h$ because the post-step period $q_h M_h$ divides each later period. Consequently the probability that this row blocks any digit at step $i$ is at most $1/a_h$. We did not condition on subsequent choices. The argument covers $q_h=q_i$ because the divisibility test uses $d=m/q_i$, not just $m$.
 
-The script checks all earlier powers for every occurrence. Here there is at most one such earlier coordinate per occurrence. Set $r=a_h$ when one exists, otherwise $r=1$. Exactly 81 occurrences have a forced coordinate; 54 have $r>1$. For the indicator $I$ that the row blocks **no** digit, $\mathbf E[I]\ge 1-1/r$.
+The script checks all earlier powers for every occurrence. Here there is at most one such earlier coordinate per occurrence. Set $r=a_h$ when one exists, otherwise $r=1$. Exactly 81 occurrences have a forced coordinate. Of these, 54 have $r>1$. For the indicator $I$ that the row blocks **no** digit, $\mathbf E[I]\ge 1-1/r$.
 
 ### Combine the savings without assuming independence
 
@@ -74,63 +74,33 @@ The script checks the inequality at $z$ and its strict failure at $z+1$. Multipl
 
 For a weaker check that avoids fractional powers, geometric mean dominates harmonic mean. Each factor has harmonic mean at least $r(b+1)/(rb+1)$, since the chance of inactivity is at least $1-1/r$. The separate rational product exceeds 3.303. Its numerator and denominator are recorded in the output.
 
-The proof uses only three facts about the fixed table: valid lifting and retention at every step; the tested earlier-coordinate divisibilities; and the given bound on safe seeds. The script checks the first two using exact integer arithmetic and compares the original row order, all multiplicities, period and product. It does **not** construct the general core seed set or identify any forbidden function with actual representability constraints.
+The proof uses valid lifting and retention at every step, the tested earlier-coordinate divisibilities and the given bound on safe seeds. The script checks the first two using exact integer arithmetic and compares the original row order, all multiplicities, period and product. It does **not** construct the general core seed set or identify any forbidden function with actual representability constraints.
 
-
-## Refinement: charge the gain to the earlier digit
+## Grouping gains by the earlier digit
 
 The 54 informative occurrences depend on just 12 earlier coordinates. For each one put $c=(b+1)/b$. At its earlier stage $h$, call a surviving digit a match if it gives the needed class modulo $Q_h$. A nonmatch already guarantees the later row is inactive. Even the set of **potential** matches has size at most one, given the history before $h$.
 
-Group the occurrences with that same $h$. Let $G_h$ be the product of their $c
+Group the occurrences with that same $h$. Write $G_h$ for the product of their factors $c$. For the selected digit let $F_h$ be the product over the nonmatches only. Each factor in $F_h$ certifies one of the earlier pointwise gains, so the full path satisfies
 
-Run from the repository root with Node. Both scripts require Git blob `31e34dbb582fbcb5bdc3c6e7d263b9905ffbdc1f` for the original certificate. Results were obtained with Node 24.22.3.
-
-```sh
-node verification/pointwise-representability/session-87e9/integration/weighted/weighted.mjs
-node verification/pointwise-representability/session-87e9/integration/weighted/tight.mjs
-```
-
-- [Weighted count program](weighted.mjs) · [54 exact factors and full integers](weighted.json)
-- [Sharpness program](tight.mjs) · [All-zero path and the four single-choice stages](tight.json)
-- [Conditional integration and remaining obligations](../README.md)
-
-The formal five-module result retains its original bound. Neither these scripts nor this argument silently upgrade any Lean receipt, solve a large-prime obstruction, or claim an upstream submission.
-s. For the selected digit let $F_h$ be the product over the nonmatches only. Each factor in $F_h$ certifies one of the earlier pointwise gains, so the full path satisfies
-
-$
+$$
 \prod_i A_i \ge \left(\prod_i a_i\right)\prod_h F_h .
-$
+$$
 
-Fix any history just before $h$, and write $r=a_h$. For matching rows multiply $G_h$ by $1/c=1-1/(b+1)$ to get $F_h$. The product of $1-u$ over terms in $[0,1]$ is at least one minus the sum of the $u
+Fix any history just before $h$, and write $r=a_h$. For matching rows multiply $G_h$ by $1/c=1-1/(b+1)$ to get $F_h$. Induction gives $\prod_j (1-u_j)\ge 1-\sum_j u_j$ for $0\le u_j\le 1$. Each row matches with conditional probability at most $1/r$. Thus
 
-Run from the repository root with Node. Both scripts require Git blob `31e34dbb582fbcb5bdc3c6e7d263b9905ffbdc1f` for the original certificate. Results were obtained with Node 24.22.3.
+$$
+\mathbf E[F_h\mid\text{past}] \ge G_h\left(1-\frac1r\sum_{\text{group}}\frac1{b+1}\right).
+$$
 
-```sh
-node verification/pointwise-representability/session-87e9/integration/weighted/weighted.mjs
-node verification/pointwise-representability/session-87e9/integration/weighted/tight.mjs
-```
-
-- [Weighted count program](weighted.mjs) · [54 exact factors and full integers](weighted.json)
-- [Sharpness program](tight.mjs) · [All-zero path and the four single-choice stages](tight.json)
-- [Conditional integration and remaining obligations](../README.md)
-
-The formal five-module result retains its original bound. Neither these scripts nor this argument silently upgrade any Lean receipt, solve a large-prime obstruction, or claim an upstream submission.
-s, by induction. Each row matches with conditional probability at most $1/r$. Thus
-
-$
-\mathbf E[F_h\mid\text{past}]\ \ge\
-G_h\left(1-\frac1r\sum_{\text{group}}\frac1{b+1}\right).
-$
-
-AM–GM on the available children of this same parent also gives a lower bound $G_h^{(r-1)/r}$, since each factor is present with probability at least $1-1/r$. Use the larger of the two lower bounds, rounded down if necessary. It depends only on the group, not the reached parent. Average out the latest group first: all earlier factors are already determined. Repeat in reverse chronological order. This gives a lower bound on $\mathbf E[\prod_h F_h]$ equal to the product of these group bounds; there is no independence step.
+AM–GM on the available children of this same parent also gives a lower bound $G_h^{(r-1)/r}$, since each factor is present with probability at least $1-1/r$. Use the larger of the two lower bounds, rounded down if necessary. It depends only on the group, not the reached parent. Average out the latest group first, since all earlier factors are already determined. Repeat in reverse chronological order. This gives a lower bound on $\mathbf E[\prod_h F_h]$ equal to the product of these group bounds. This argument needs no independence assumption.
 
 The linear estimate wins in ten groups. At radices 19 and 23 the geometric estimate wins, with $r=5$ for both. The program compares the two rational fifth powers exactly and rounds each root down to a multiple of $10^{-15}$, checking the adjacent upper rational too. The product has floor 3,324,068,610,226,701 after scaling by $10^{15}$. Hence the same hypotheses give the stronger bounds
 
-$
+$$
 L > 3.32406861\,B,\qquad 8\,195\,608\,768\,L\ge P .
-$
+$$
 
-The JSON keys `grouped_lower` and `grouped_reciprocal_ceiling` give the final integer count and reciprocal bound; `new_bound` is the simpler ungrouped result. This is a lower bound and makes no claim of optimality.
+The JSON keys `grouped_lower` and `grouped_reciprocal_ceiling` give the final integer count and reciprocal bound. The key `new_bound` is the simpler ungrouped result. This is a lower bound and makes no claim of optimality.
 
 ## Reproduction
 
@@ -143,6 +113,6 @@ node verification/pointwise-representability/session-87e9/integration/weighted/t
 
 - [Weighted count program](weighted.mjs) · [54 exact factors and full integers](weighted.json)
 - [Sharpness program](tight.mjs) · [All-zero path and the four single-choice stages](tight.json)
-- [Conditional integration and remaining obligations](../README.md)
+- [Verified numeric integration and remaining obligations](../README.md)
 
-The formal five-module result retains its original bound. Neither these scripts nor this argument silently upgrade any Lean receipt, solve a large-prime obstruction, or claim an upstream submission.
+The [18-module Lean check](../split/completion.json) proves the original product bound from five inputs. The stronger weighted estimate above still needs formalization. Controlling larger primes and proving the registered conjecture remain open.
