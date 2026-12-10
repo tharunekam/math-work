@@ -45,10 +45,22 @@ def clean(src):
     src = "\n".join(s.rstrip() for s in src.splitlines())
     return re.sub(r"\n{3,}", "\n\n", src).strip() + "\n"
 
+sections = {
+    "ClassifierPetersen": "/-! ## Five mutually distant vertices\nThe five centers leave thirty other points. Label these by the two lifts\nof each of the fifteen edges of the Petersen graph. The missing color and\na rank in that color index a base edge. -/",
+    "ClassifierPetersenGauge": "/-! Choose sheet origins on a spanning tree. Six shift bits remain.\nTo rule out different ranks as mates, it suffices to exhibit a forbidden\nlength-three transport. The next finite test covers the six bits using\nseven pairs of adjacent edges. -/",
+    "ClassifierPetersenModels": "/-! Each of the eighteen surviving systems comes with a map from a canonical\nmodel. Check injectivity on points and lines, and all three incidences in\neach row. This gives relabeling by permutations of the two sets of 35. -/",
+    "ClassifierPerfectStrip": "/-! ## The case of binary counts\nAssume both colors lack a distant five-clique. When every count is at most\none, six shifts of a five-vertex rail window give a strip with seven rungs.\nThe strip labels reduce the possible completions to four initial tables. -/",
+    "SparseBits": "/-! ## Replay for the strip\nPacked natural numbers represent finite neighborhoods. Justify the pruning\nrules on sets before running the four finite refutations in the kernel. -/",
+    "TwinsTree": "/-! ## A count of at least two\nChoose opposite roots and label both radius-three trees. In the short case\nthe first leaf in each tree coincides with the first depth-two vertex of the\nother. Extend all remaining distinct labels to permutations. -/",
+    "ClassifierTwinsMatrix": "/-! Contract the six sibling pairs on each side of the matching to form a\nsix-by-six Boolean matrix. Row i occupies bits 6i through 6i+5. The following\norbit calculation gives 174 representatives under the allowed relabelings\nand interchange of the colors. -/",
+    "TwinsBuild": "/-! The fourth-level labels, the chosen matching and the edges of both\ntrees determine a pair of tables. The construction only records edges\nwhose existence follows from the incidence geometry. -/",
+    "TwinSemantics": "/-! ## Completion certificates\nA state keeps required and forbidden edges. Prove that the test for each\nleaf excludes a valid completion, and that every internal node covers all\nremaining possibilities. This proves soundness before any traces are read. -/",
+    "TwinReplay": "/-! Run the certificates on the inputs calculated directly from the 174\nrepresentatives. Only successful Boolean evaluations yield refutations. -/"
+}
+
 def trim(name, raw):
     src = clean(raw)
     spans = {
-        "RootCounts": ("theorem root_with_distant_line", "Cage70.Geometry"),
         "ClassifierRootDistance": ("private def path0 ", "Cage70.Geometry.RootDistance"),
         "ClassifierHallGeometry": ("abbrev rowNear ", "Cage70.PartialHall"),
         "ClassifierDistantDomains": ("private theorem ball_swap ", "Cage70.PartialHall"),
@@ -77,6 +89,8 @@ def trim(name, raw):
             src = src.replace("theorem six_bits ", prefix + "theorem six_bits ")
         else:
             src = re.sub(r"^theorem ",prefix + "theorem ",src,flags=re.M)
+    if name in sections:
+        src = sections[name] + "\n" + src
     return src
 
 def assemble():
