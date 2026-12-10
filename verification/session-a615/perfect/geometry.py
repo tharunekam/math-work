@@ -84,7 +84,9 @@ with TemporaryDirectory() as temp:
          ["Normal35","Excess","Geometry","RootCounts","RootMoments","ClassifierDistanceBalance","ClassifierDistanceBudget","ClassifierRootDistance","ClassifierMaxRoot","ClassifierGlobalRoot"]),
         ("projection",16363223843,"fac6d2663cb9d9b44a34bf31b9b146130b11df03a6ced3692f494239c07a665c",
           ["ClassifierStripGeometry","ClassifierStripNode","ClassifierStripGirth","ClassifierFirstUse","ClassifierSevenOverlap","ClassifierStripRoutes","ClassifierStripTags","ClassifierPerfectStrip"]),
-        ("matrix",16365438661,"0cca4b17da9af429338f123b1b35faafe9c594a971f2db1c51537ca12656511f",["ClassifierStripRename","TwinsTree","TwinsDown","TwinsMatching","TwinsBounds","ClassifierTwinsMatrix","TwinsCrossMatrix","TwinsWing"])]:
+        ("matrix",16365438661,"0cca4b17da9af429338f123b1b35faafe9c594a971f2db1c51537ca12656511f",["ClassifierStripRename","TwinsTree","TwinsDown","TwinsMatching","TwinsBounds","ClassifierTwinsMatrix","TwinsCrossMatrix","TwinsWing"]),
+        ("starts",16364481669,"f43acbc8b71816b53449c0b1abb6c87f87923af85b8fcb8901116cb48e09c54d",["ClassifierStripShape","ClassifierStripStarts","SparseBits","SparseTable","SparseFresh","SparseSeed"]),
+        ("binary",16365107290,"13c3e8d91e5fd744a60983d534ecc7a7eed80528bc5f3a3368ad4a4b53e79323",["SparseBounds","SparseRules","SparsePropagation","SparseTree","SparsePacked","SparsePilot10","SparsePilot01","SparsePilot11","SparsePilot00","SparseSeven"])]:
         dest = Path(temp) / label
         unpack(fetch(asset),sha,dest)
         for module in names:
@@ -96,7 +98,7 @@ with TemporaryDirectory() as temp:
 del os.environ["GH_TOKEN"]
 (results/"reused.json").write_text(json.dumps(reuse,indent=2)+"\n")
 folder = root/"verification/session-a615/perfect"
-targets = [(m,root/"lemmas"/(m+".lean")) for m in ["TwinsAlign","TwinsAllot"]]
+targets = [(m,root/"lemmas"/(m+".lean")) for m in ["TwinsBinary","TwinsAlign","TwinsAllot","TwinsBuild"]]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
     "status": "IN_PROGRESS",
@@ -108,7 +110,7 @@ receipt = {
     "workflow_run": os.environ.get("GITHUB_RUN_ID"),
     "capsule_sha256": CAPSULE_SHA256,
     "source_sha256": {name: digest(path) for name, path in targets},
-    "scope": "Ordered children and the allocation of the fourth-level labels.",
+    "scope": "The unconditional binary case, child-label transport, and packing normalized tree starts.",
 }
 started = time.monotonic()
 try:
