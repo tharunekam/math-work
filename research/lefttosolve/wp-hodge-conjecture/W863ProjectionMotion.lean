@@ -113,13 +113,12 @@ theorem deformation (W : Submodule ℂ (Coordinates n)) (p : Module.End ℂ (Coo
   let r : C(U, projectivize p.range) :=
     ⟨fun u => ⟨(M (1, u)).val, e1 u⟩,
       (continuous_subtype_val.comp (hM.comp (continuous_const.prodMk continuous_id))).subtype_mk e1⟩
-  let H : ContinuousMap.Homotopy (ContinuousMap.inclusion (locus_subset W p))
-      ((ContinuousMap.inclusion (projectivize_mono inside)).comp r) where
-    toFun := M
-    continuous_toFun := hM
-    map_zero_left := e0
-    map_one_left := fun _ => rfl
-  exact ⟨r, ⟨H⟩⟩
+  refine ⟨r, ⟨{ toFun := ?_, continuous_toFun := ?_, map_zero_left := ?_, map_one_left := ?_ }⟩⟩
+  · exact M
+  · exact hM
+  · exact e0
+  · intro u
+    rfl
 
 /-- A cycle carried by this complement has a representative on the image plane, in every degree. -/
 theorem support_on_image (j : ℕ) (W : Submodule ℂ (Coordinates n)) (p : Module.End ℂ (Coordinates n))

@@ -1,0 +1,92 @@
+{
+  "run": 48510230668,
+  "job": 149026294843,
+  "checked_source": "251deaa0e107b00d2af16b4690d9aedd48abfe37",
+  "artifact": {
+    "id": 16386412632,
+    "name": "w863-scheme-points-48510230668-1",
+    "size_in_bytes": 34916,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16386412632",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16386412632/zip",
+    "expired": false,
+    "created_at": "2026-12-10T09:20:33Z",
+    "expires_at": "2026-12-24T09:20:32Z",
+    "updated_at": "2026-12-10T09:20:33Z",
+    "digest": "sha256:0a638388e2044c687bdda49851dfb5d088053b231740a680a4e2e7c0bb1c330a",
+    "workflow_run": {
+      "id": 48510230668,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w863",
+      "head_sha": "251deaa0e107b00d2af16b4690d9aedd48abfe37"
+    }
+  },
+  "archive_bytes_independently_replayed": false,
+  "strict_passes": 103,
+  "new_or_changed_pass_records": [],
+  "additional_distinct_theorems": 0,
+  "failed_compile_records": [
+    {
+      "module": "W863RegisteredScheme",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863RegisteredScheme.olean",
+        "W863RegisteredScheme.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863RegisteredScheme.lean:54:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (fun v => vectorToComplexPoint ↑v ⋯) v\nin the target expression\n  Point.underlying (vectorToComplexPoint ↑v ⋯) ∈ polynomialLocus P\n\ncase mp\nn : ℕ\nP : Set (MvPolynomial (Fin (n + 1)) ℂ)\nhP : ∀ f ∈ P, ∃ d, f.IsHomogeneous d\nY : Set (HSpace n)\nhY : ∀ (M : HSpace n), M ∈ Y ↔ ∃ v, v ≠ 0 ∧ projPt v = M ∧ ∀ f ∈ P, (MvPolynomial.eval v) f = 0\nz : ComplexPoint (closedScheme P)\nx : Point ℂ (ambient n) := Point.map (closedInclusion P) z\nv : { v // v ≠ 0 }\nhv : (fun v => vectorToComplexPoint ↑v ⋯) v = x\nhx : x.underlying ∈ polynomialLocus P\n⊢ Point.underlying (vectorToComplexPoint ↑v ⋯) ∈ polynomialLocus P\n",
+      "stderr": ""
+    },
+    {
+      "module": "W863ProjectiveDimension",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863ProjectiveDimension.olean",
+        "W863ProjectiveDimension.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863ProjectiveDimension.lean:66:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ↑(polynomialLocus P)\nin the target expression\n  (Over.Hom.left (ClosedComplexLocus.inclusion (ambient n) (polynomialLocus P))) (OrderDual.ofDual x) ∈\n    polynomialLocus P\n\nn : ℕ\nP : Set (Poly n)\nx : (↥(closedScheme P).left)ᵒᵈ\nz : ProjectiveSpectrum (Grading n) := (inclusionToProj P) (OrderDual.ofDual x)\n⊢ (Over.Hom.left (ClosedComplexLocus.inclusion (ambient n) (polynomialLocus P))) (OrderDual.ofDual x) ∈\n    polynomialLocus P\nW863ProjectiveDimension.lean:74:4: error: 'change' tactic failed, pattern\n  (inclusionToProj P) (OrderDual.ofDual x) ≤ (inclusionToProj P) (OrderDual.ofDual y) ↔\n    OrderDual.ofDual y ≤ OrderDual.ofDual x\nis not definitionally equal to target\n  affinePoint x ≤ affinePoint y ↔ x ≤ y\nW863ProjectiveDimension.lean:133:2: error: unsolved goals\ncase q0\nn k : ℕ\nP : Set (Poly n)\nY : Set (HSpace n)\npres : Presents P Y\norigin : ∀ f ∈ Ideal.span P, (eval 0) f = 0\nleft✝ : ProjAlg n Y\nL : Fin (k + 1) → Fin (n + 1) → ℂ\navoids : ∀ (z : Fin (n + 1) → ℂ), z ≠ 0 → projPt z ∈ Y → ∃ j, ∑ i, L j i * z i ≠ 0\ni : Fin (k + 1)\n⊢ constantCoeff (W863Macaulay.linearForm (L i)) = 0\nW863ProjectiveDimension.lean:134:10: error: This simp argument is unused:\n  W863Macaulay.eval_linearForm\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+      "stderr": ""
+    },
+    {
+      "module": "W863BernsteinChains",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863BernsteinChains.olean",
+        "W863BernsteinChains.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863BernsteinChains.lean:20:0: error: automatically included section variable(s) unused in theorem `W863BernsteinChains.image_single`:\n  [NormedSpace ℝ F]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [NormedSpace ℝ F] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW863BernsteinChains.lean:36:0: error: automatically included section variable(s) unused in theorem `W863BernsteinChains.image_preimage`:\n  [NormedSpace ℝ F]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [NormedSpace ℝ F] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n",
+      "stderr": ""
+    }
+  ],
+  "repairs": [
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863RegisteredScheme.lean",
+      "old_blob": "46a6c63e887d60aa78fcd36e65be2ba580b5b18e",
+      "why": "Beta-reduce the surjectivity witness equality before transporting underlying-point membership.",
+      "status": "proposed; not kernel verified"
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863ProjectiveDimension.lean",
+      "old_blob": "7e760930101887fbe58a4bb08cb978c4452b13ab",
+      "why": "Convert constant coefficient to evaluation at zero before applying the linear-form evaluation formula; remaining two dimension diagnostics still open.",
+      "status": "proposed; not kernel verified"
+    }
+  ],
+  "note": "No count increase; dimension order and membership issues still open; accepted Bernstein source unchanged."
+}

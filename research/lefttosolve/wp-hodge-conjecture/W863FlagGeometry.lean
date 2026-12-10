@@ -95,8 +95,8 @@ theorem weight_positive (t : unitInterval) {τ : ℝ} (hτ : 0 < τ) : 0 < radia
 noncomputable def weighted {n : ℕ} (x : HSpace n) (t : unitInterval) (τ : ℝ) :
     Module.End ℂ (Coordinates n) where
   toFun z i := (radialWeight t τ («prefix» x i.castSucc) : ℂ) * z i
-  map_add' z w := funext fun i => mul_add _ _ _
-  map_smul' r z := funext fun i => mul_left_comm _ _ _
+  map_add' _z _w := funext fun _i => mul_add _ _ _
+  map_smul' _r _z := funext fun _i => mul_left_comm _ _ _
 
 theorem weighted_zero {n : ℕ} (x : HSpace n) (τ : ℝ) (z : Coordinates n) :
     weighted x 0 τ z = z := by
