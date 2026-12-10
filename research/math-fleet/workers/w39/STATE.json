@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Explore small-prime cyclic group obstructions and mixed repeated exponents, or a new full-target proof/counterexample direction. Do not repeat ECPP and finite intervals.",
+  "next_action": "Review the symbolic generation 41 proofs independently; seek small-prime cycles, arbitrary period families, or a new full-target direction. No duplicate finite searches or ECPP.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 41: triangular high-power rule and genuinely cyclic bounded-dependency hypergraphs via local lemma; two exact arithmetic replays per packet. Full target unresolved.",
+  "research_checkpoint": "Generation 41: triangular and cyclic prime-power criteria with exponent allowance increasing with fresh prime sizes; weighted local lemma. Three packets, each with two exact arithmetic replays. Full target unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "Written triangular power and cyclic group admissibility theorems; no independent analytical review or Lean.",
+  "theory_checkpoint": "Written structural progression admissibility theorems, not independently analytically reviewed or Lean-checked.",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -2175,5 +2175,39 @@
     "limitations": "No arbitrary small-prime cycles, repeated support powers or unrestricted dependency-degree guarantee at fixed prime sizes. Written deduction and independent arithmetic replay only.",
     "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation41-cyclic-local-lemma/README.md",
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation41-cyclic-local-lemma/RECEIPT.json"
+  },
+  "generation41_cyclic_prime_powers": {
+    "generation": 41,
+    "run_id": "w39-recovery-20261210t0809z",
+    "parent": "09de14c11aecdba8cd87310de046a2a4d1446be9",
+    "claim_commit": "5eea05dfc3f2bbf88a4ab98c4030127c5f8cae2d",
+    "heartbeat_commit": "5a116a22570d6ff36b1ca6d0b90779b2a7c94ecb",
+    "scope": "Weighted local lemma for cyclic prime-power supports; arbitrary cycle length and exponent increasing with prime size; structural progression admissibility",
+    "root_proved": false,
+    "lean_verified": false,
+    "independent_analytical_review": false,
+    "commands": [
+      "python verify.py > verify.log",
+      "python cross.py > cross.log"
+    ],
+    "exit_codes": [
+      0,
+      0
+    ],
+    "git_blobs": {
+      "verify.py": "d00e8e0758d439d44f420dffc8c787528b3ae7bd",
+      "cross.py": "72bed6e9ed5b895c9425adbef1a4fbf487ef1cf2",
+      "verify.log": "3db487ea38919e8071a718c89e5e32ce7b54a22d",
+      "cross.log": "42f43e5f67efafaaeafc4019b188f29d9dfd5b43"
+    },
+    "sha256": {
+      "verify.py": "1dc4fbcde6f17f283f489d0133b9bcbdc756260794fa508244a6f6b296251970",
+      "cross.py": "104a1a69549616a11a599bfa7ccf186dc91bf761070ea8690705ddc6cd49743a",
+      "verify.log": "6bfff02e459dce674f35329688e632ed557981e6b7eb84ca3cce3d053bc77b38",
+      "cross.log": "054e40d2b862a87625785e41b3d182fd7d3a6b5a17f2455f9fb98de688ed3c63"
+    },
+    "limitations": "Sufficient large-prime conditions only. No full conjecture proof or counterexample.",
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation41-cyclic-prime-powers/README.md",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation41-cyclic-prime-powers/RECEIPT.json"
   }
 }
