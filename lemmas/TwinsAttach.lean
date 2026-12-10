@@ -93,7 +93,34 @@ theorem Trees.fix (t : Trees b R) (r : Perms)
     rw [renamed_distant, root, first]
     exact t.remote s i hi
 
+theorem meet_fix {s : Bool} {i j : Fin 12} (r : Perms)
+    (fix : ∀ s x, ¬ fresh b x → r s x = x) :
+    Meet b (renamed R r) s i j ↔ Meet b R s i j := by
+  have old : ∀ c i, ¬ fresh c (leaf c i) := by decide
+  unfold Meet
+  rw [renamed_side]
+  change (active b i ∧ active b j ∧ side R s (r s (leaf b j)) (r (!s) (leaf b i)) = true) ↔ _
+  rw [fix _ _ (old b j), fix _ _ (old b i)]
+
+theorem down_fix {s : Bool} {i : Fin 12} {x : V} (r : Perms)
+    (fix : ∀ s x, ¬ fresh b x → r s x = x) :
+    Down b (renamed R r) s i x ↔ Down b R s i (r s x) := by
+  have first : ∀ c i, ¬ fresh c (parent i) := by decide
+  have last : ∀ c i, ¬ fresh c (leaf c i) := by decide
+  unfold Down
+  rw [renamed_side]
+  change (parent i ≠ x ∧ side R s (r s x) (r (!s) (leaf b i)) = true) ↔ _
+  rw [fix _ _ (last b i)]
+  have eq : parent i = r s x ↔ parent i = x := by
+    calc
+      _ ↔ r s (parent i) = r s x := by rw [fix _ _ (first b i)]
+      _ ↔ _ := (r s).injective.eq_iff
+  exact and_congr (not_congr eq.symm) Iff.rfl
+
 end Cage70.Twins
 
 #print axioms Cage70.Twins.attach
 #print axioms Cage70.Twins.Trees.fix
+
+#print axioms Cage70.Twins.meet_fix
+#print axioms Cage70.Twins.down_fix
