@@ -1,0 +1,54 @@
+name: Verify sharp direct-return prime bounds
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/swarm-direct-return-primes.yml
+      - lemmas/DirectReturnBounds.lean
+      - verification/erdos1052/direct-return-bounds/session-2237/DirectReturnPrimeEndpoints.lean
+      - verification/erdos1052/direct-return-bounds/session-2237/DirectReturnLeast.lean
+      - verification/erdos1052/direct-return-bounds/session-2237/check-mathlib.py
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 75
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve exact checked-in bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/DirectReturnBounds.lean
+            /verification/erdos1052/direct-return-bounds/session-2237/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Verify the two endpoint primes and both least-element theorems
+        run: python -I evidence/verification/erdos1052/direct-return-bounds/session-2237/check-mathlib.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: direct-return-primes-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: warn
