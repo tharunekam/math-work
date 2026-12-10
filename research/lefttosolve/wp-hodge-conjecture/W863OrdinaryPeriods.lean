@@ -37,7 +37,7 @@ theorem ordinaryPeriod_supportedClass (hX : SmoothProj n d X) (ht : OffDiagonalT
 infinite-dimensional. -/
 theorem ordinaryPeriod_unique (hX : SmoothProj n d X) (ht : OffDiagonalTest X d k ω)
     (P : rationalHomology (2*k) X →ₗ[ℚ] ℂ)
-    (eval : ∀ (c : Chain (2*k) (HSpace n)) (hx : ChainIn X c) (hs : IsSmoothChain c)
+    (eval : ∀ (c : Chain (2*k) (HSpace n)) (hx : ChainIn X c) (_hs : IsSmoothChain c)
       (hc : IsCycle c), P (supportedClass (2*k) X c hx hc) = period ω c) :
     P = ordinaryPeriod hX ht := by
   apply LinearMap.ext

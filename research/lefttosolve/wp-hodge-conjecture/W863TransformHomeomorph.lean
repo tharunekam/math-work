@@ -64,7 +64,7 @@ theorem continuous_ambient_restrict (e : Coordinates n ≃ₗ[ℂ] Coordinates n
 
 theorem continuousOn_ambient (e : Coordinates n ≃ₗ[ℂ] Coordinates n) :
     ContinuousOn (ambient e) (Full n) :=
-  continuousOn_iff_continuous_restrict.mpr (continuous_ambient_restrict e Subset.rfl)
+  continuousOn_iff_continuous_domRestrict.mpr (continuous_ambient_restrict e Subset.rfl)
 
 noncomputable def imageHomeo (e : Coordinates n ≃ₗ[ℂ] Coordinates n)
     {X : Set (HSpace n)} (hX : ProjAlg n X) : X ≃ₜ image e X where

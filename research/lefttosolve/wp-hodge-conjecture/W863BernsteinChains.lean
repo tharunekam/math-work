@@ -22,6 +22,7 @@ theorem image_single (j : ℕ) (hm : 0 < m) (R : C(E, F)) (s : Simplex j E) (q :
     image j hm R (Finsupp.single s q) = Finsupp.single (R.comp (approxSimplex hm s)) q :=
   Finsupp.mapDomain_single
 
+omit [NormedSpace ℝ F] in
 theorem image_boundary (j : ℕ) (hm : 0 < m) (R : C(E, F)) (b : Chain (j+1) E) :
     boundary j (image (j+1) hm R b) = image j hm R (boundary j b) := by
   have faces (s : Simplex (j+1) E) (i : Fin (j+2)) :
@@ -51,6 +52,7 @@ theorem image_smooth {j : ℕ} (hm : 0 < m) (R : C(E, F)) (hr : ContDiff ℝ ∞
   obtain ⟨g, hg, he⟩ := approxSimplex_smooth hm s
   exact ⟨R ∘ g, fun r => (contDiff_infty.mp hr r).comp (hg r), fun x => congrArg R (he x)⟩
 
+omit [NormedSpace ℝ F] in
 theorem image_supported {j : ℕ} (hm : 0 < m) (R : C(E, F)) {U : Set E} {X : Set F}
     (hr : Set.MapsTo R U X) (b : Chain j E)
     (inside : ∀ s, b s ≠ 0 → ∀ x, approxSimplex hm s x ∈ U) :

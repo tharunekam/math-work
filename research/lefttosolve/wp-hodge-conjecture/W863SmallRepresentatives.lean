@@ -14,6 +14,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {X : Set E} {j : 
 
 /-- A boundary supported in X identifies ordinary homology classes of ambient
 cycles. Both sides of the equality are taken in the subspace X. -/
+omit [NormedSpace ℝ E] in
 theorem class_eq_of_boundary {c a : Chain j E} (hx : ChainIn X c) (ha : ChainIn X a)
     (hz : IsCycle c) (hza : IsCycle a) (P : Chain (j+1) E) (hp : ChainIn X P)
     (eqn : boundary j P = c - a) :
