@@ -1,0 +1,76 @@
+name: Sun split arithmetic verification a62e
+'on':
+  push:
+    branches: [swarm/problem-OeisA308734.conjecture]
+    paths:
+      - .github/workflows/sun-arithmetic-split-a62e.yml
+      - verification/pointwise-representability/session-a62e/arithmetic-split/verify-hosted.py
+      - verification/pointwise-representability/session-a62e/arithmetic-split/arithmetic-plan.json
+      - verification/pointwise-representability/session-a62e/arithmetic-split/source-index.json
+      - 'verification/pointwise-representability/session-a62e/arithmetic-split/SunDigitArithmetic*A62e.lean'
+permissions:
+  contents: read
+concurrency:
+  group: sun-arithmetic-split-a62e
+  cancel-in-progress: false
+jobs:
+  init-verifier:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PACKET: verification/pointwise-representability/session-a62e/arithmetic-split
+    steps:
+      - name: Read the exact arithmetic request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/pointwise-representability/session-a62e/arithmetic-split/
+      - name: Read the unchanged frozen dependency from its owner
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: db79ccd269d3ebb8cf1eff2d3e2710ad52728ea1
+          path: frozen-dependency
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/SunPeelingCertificateA639.lean
+      - name: Verify the release, compile, replay and audit each arithmetic module
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "evidence/$PACKET/verify-hosted.py" \
+            --evidence evidence --dependency frozen-dependency \
+            --request "evidence/$PACKET/source-index.json" --results results
+      - name: Digest the exact sources, objects and receipts
+        if: always()
+        run: |
+          mkdir -p results
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root = Path('results')
+          rows = [hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.relative_to(root).as_posix()
+                  for p in sorted(root.rglob('*')) if p.is_file() and p.name != 'SHA256SUMS']
+          (root / 'SHA256SUMS').write_text('\n'.join(rows) + '\n')
+          PY
+      - name: Upload the arithmetic receipt, logs and objects
+        id: artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sun-arithmetic-split-a62e-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Record artifact identity
+        if: always() && steps.artifact.outcome == 'success'
+        env:
+          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+          ARTIFACT_DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+        run: |
+          printf 'Research helper receipt: %s\nSHA256: %s\nRegistered root solved: false\n' "$ARTIFACT_URL" "$ARTIFACT_DIGEST" >> "$GITHUB_STEP_SUMMARY"

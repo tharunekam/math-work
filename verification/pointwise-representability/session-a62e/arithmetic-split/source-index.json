@@ -1,0 +1,357 @@
+{
+  "status": "Reversible source split only. No compilation, axiom or kernel verdict.",
+  "source_root": "verification/pointwise-representability/session-a62e/arithmetic-split/",
+  "original": {
+    "source": "lemmas/SunDigitArithmeticDataA62e.lean",
+    "blob": "09101aa13e5d37848fab19cbea9d0891da3985f8",
+    "sha256": "83ecec5a42e9cb427129037266aae3db8a3a0e3c43fe53e83e9220d6d78c0de6",
+    "utf8_bytes": 195987
+  },
+  "external_certificate": {
+    "source": "lemmas/SunPeelingCertificateA639.lean",
+    "stage_as": "SunPeelingCertificateA639.lean",
+    "blob": "31e34dbb582fbcb5bdc3c6e7d263b9905ffbdc1f",
+    "sha256": "681e6d4466e6f95a64dd4d72385cd639d5ccdef83c27c7461e306244f8440686",
+    "module": "SunPeelingCertificateA639",
+    "utf8_bytes": 228664
+  },
+  "generator": {
+    "source": "verification/pointwise-representability/session-a62e/arithmetic-split/split-arithmetic.cjs",
+    "blob": "b4e5d7a7f85bc161f3968340e12f0a7803b7cb40",
+    "sha256": "b678de7a92e5fdc3b3e1c960ee0632726f3effa4953d94b2a70efcc35e75a09a",
+    "utf8_bytes": 6636
+  },
+  "plan": {
+    "source": "verification/pointwise-representability/session-a62e/arithmetic-split/arithmetic-plan.json",
+    "blob": "8ce65712665bb68add63b3e7927f045e6363d1db",
+    "sha256": "e2735c515aa8a0cf4031d229d61e74a9c50a842c321de237bfd9aa7a47ca6491",
+    "utf8_bytes": 7223
+  },
+  "blocks_per_module": 5,
+  "public_theorem_count": 36,
+  "private_theorem_count": 1,
+  "original_source_reconstructed_sha256": "83ecec5a42e9cb427129037266aae3db8a3a0e3c43fe53e83e9220d6d78c0de6",
+  "terminal_payload_sha256": "ed563ffba7d72bc1590d992e483ef73f63effbfe076fc225d94d57578047207e",
+  "terminal_module": "SunDigitArithmeticDataA62e",
+  "modules": [
+    {
+      "source": "verification/pointwise-representability/session-a62e/arithmetic-split/SunDigitArithmeticGuardsA62e.lean",
+      "stage_as": "SunDigitArithmeticGuardsA62e.lean",
+      "module": "SunDigitArithmeticGuardsA62e",
+      "namespace": "SunDigitArithmeticDataA62e",
+      "blob": "d18dd9a3d23f3f0017f758c53963eab769462e5b",
+      "sha256": "79f5cca71033b5609967ce1abbdfbd40b73d8b6827b380301bfd74a956660d1a",
+      "utf8_bytes": 6837,
+      "imports": [
+        "SunPeelingCertificateA639",
+        "Init.Data.Nat.Gcd"
+      ],
+      "public_theorems": [
+        "SunDigitArithmeticDataA62e.stepGuard_sound",
+        "SunDigitArithmeticDataA62e.charged_row_guards",
+        "SunDigitArithmeticDataA62e.uncharged_row_divides",
+        "SunDigitArithmeticDataA62e.checkArithmetic_sound",
+        "SunDigitArithmeticDataA62e.checkArithmeticSegment_then"
+      ],
+      "private_theorems": [],
+      "definitions": [
+        "SunDigitArithmeticDataA62e.StepArithmetic",
+        "SunDigitArithmeticDataA62e.RowArithmetic",
+        "SunDigitArithmeticDataA62e.stepGuard",
+        "SunDigitArithmeticDataA62e.checkArithmetic",
+        "SunDigitArithmeticDataA62e.Eligible",
+        "SunDigitArithmeticDataA62e.checkArithmeticSegment"
+      ],
+      "instances": [
+        "SunDigitArithmeticDataA62e.instDecidableStepArithmetic",
+        "SunDigitArithmeticDataA62e.instDecidableRowArithmetic"
+      ],
+      "chunk_interval_inclusive": null
+    },
+    {
+      "source": "verification/pointwise-representability/session-a62e/arithmetic-split/SunDigitArithmeticStatesA62e.lean",
+      "stage_as": "SunDigitArithmeticStatesA62e.lean",
+      "module": "SunDigitArithmeticStatesA62e",
+      "namespace": "SunDigitArithmeticDataA62e",
+      "blob": "fc6bd90d69a6cff0c8fc9f38393f8abea41606bf",
+      "sha256": "659e302cf4bf5870a8ac5d5301d5fa4947492d3535aefccc8fa1af2ff8089988",
+      "utf8_bytes": 170207,
+      "imports": [
+        "SunDigitArithmeticGuardsA62e"
+      ],
+      "public_theorems": [],
+      "private_theorems": [],
+      "definitions": [
+        "SunDigitArithmeticDataA62e.arithPeriod1",
+        "SunDigitArithmeticDataA62e.arithRows1",
+        "SunDigitArithmeticDataA62e.arithPeriod2",
+        "SunDigitArithmeticDataA62e.arithRows2",
+        "SunDigitArithmeticDataA62e.arithPeriod3",
+        "SunDigitArithmeticDataA62e.arithRows3",
+        "SunDigitArithmeticDataA62e.arithPeriod4",
+        "SunDigitArithmeticDataA62e.arithRows4",
+        "SunDigitArithmeticDataA62e.arithPeriod5",
+        "SunDigitArithmeticDataA62e.arithRows5",
+        "SunDigitArithmeticDataA62e.arithPeriod6",
+        "SunDigitArithmeticDataA62e.arithRows6",
+        "SunDigitArithmeticDataA62e.arithPeriod7",
+        "SunDigitArithmeticDataA62e.arithRows7",
+        "SunDigitArithmeticDataA62e.arithPeriod8",
+        "SunDigitArithmeticDataA62e.arithRows8",
+        "SunDigitArithmeticDataA62e.arithPeriod9",
+        "SunDigitArithmeticDataA62e.arithRows9",
+        "SunDigitArithmeticDataA62e.arithPeriod10",
+        "SunDigitArithmeticDataA62e.arithRows10",
+        "SunDigitArithmeticDataA62e.arithPeriod11",
+        "SunDigitArithmeticDataA62e.arithRows11",
+        "SunDigitArithmeticDataA62e.arithPeriod12",
+        "SunDigitArithmeticDataA62e.arithRows12",
+        "SunDigitArithmeticDataA62e.arithPeriod13",
+        "SunDigitArithmeticDataA62e.arithRows13",
+        "SunDigitArithmeticDataA62e.arithPeriod14",
+        "SunDigitArithmeticDataA62e.arithRows14",
+        "SunDigitArithmeticDataA62e.arithPeriod15",
+        "SunDigitArithmeticDataA62e.arithRows15",
+        "SunDigitArithmeticDataA62e.arithPeriod16",
+        "SunDigitArithmeticDataA62e.arithRows16",
+        "SunDigitArithmeticDataA62e.arithPeriod17",
+        "SunDigitArithmeticDataA62e.arithRows17",
+        "SunDigitArithmeticDataA62e.arithPeriod18",
+        "SunDigitArithmeticDataA62e.arithRows18",
+        "SunDigitArithmeticDataA62e.arithPeriod19",
+        "SunDigitArithmeticDataA62e.arithRows19",
+        "SunDigitArithmeticDataA62e.arithPeriod20",
+        "SunDigitArithmeticDataA62e.arithRows20",
+        "SunDigitArithmeticDataA62e.arithPeriod21",
+        "SunDigitArithmeticDataA62e.arithRows21",
+        "SunDigitArithmeticDataA62e.arithPeriod22",
+        "SunDigitArithmeticDataA62e.arithRows22",
+        "SunDigitArithmeticDataA62e.arithPeriod23",
+        "SunDigitArithmeticDataA62e.arithRows23",
+        "SunDigitArithmeticDataA62e.arithPeriod24",
+        "SunDigitArithmeticDataA62e.arithRows24",
+        "SunDigitArithmeticDataA62e.arithPeriod25",
+        "SunDigitArithmeticDataA62e.arithRows25",
+        "SunDigitArithmeticDataA62e.arithPeriod26",
+        "SunDigitArithmeticDataA62e.arithRows26",
+        "SunDigitArithmeticDataA62e.arithPeriod27",
+        "SunDigitArithmeticDataA62e.arithRows27",
+        "SunDigitArithmeticDataA62e.arithPeriod28",
+        "SunDigitArithmeticDataA62e.arithRows28",
+        "SunDigitArithmeticDataA62e.arithSteps0",
+        "SunDigitArithmeticDataA62e.arithSteps1",
+        "SunDigitArithmeticDataA62e.arithSteps2",
+        "SunDigitArithmeticDataA62e.arithSteps3",
+        "SunDigitArithmeticDataA62e.arithSteps4",
+        "SunDigitArithmeticDataA62e.arithSteps5",
+        "SunDigitArithmeticDataA62e.arithSteps6",
+        "SunDigitArithmeticDataA62e.arithSteps7",
+        "SunDigitArithmeticDataA62e.arithSteps8",
+        "SunDigitArithmeticDataA62e.arithSteps9",
+        "SunDigitArithmeticDataA62e.arithSteps10",
+        "SunDigitArithmeticDataA62e.arithSteps11",
+        "SunDigitArithmeticDataA62e.arithSteps12",
+        "SunDigitArithmeticDataA62e.arithSteps13",
+        "SunDigitArithmeticDataA62e.arithSteps14",
+        "SunDigitArithmeticDataA62e.arithSteps15",
+        "SunDigitArithmeticDataA62e.arithSteps16",
+        "SunDigitArithmeticDataA62e.arithSteps17",
+        "SunDigitArithmeticDataA62e.arithSteps18",
+        "SunDigitArithmeticDataA62e.arithSteps19",
+        "SunDigitArithmeticDataA62e.arithSteps20",
+        "SunDigitArithmeticDataA62e.arithSteps21",
+        "SunDigitArithmeticDataA62e.arithSteps22",
+        "SunDigitArithmeticDataA62e.arithSteps23",
+        "SunDigitArithmeticDataA62e.arithSteps24",
+        "SunDigitArithmeticDataA62e.arithSteps25",
+        "SunDigitArithmeticDataA62e.arithSteps26",
+        "SunDigitArithmeticDataA62e.arithSteps27",
+        "SunDigitArithmeticDataA62e.arithSteps28"
+      ],
+      "instances": [],
+      "chunk_interval_inclusive": null
+    },
+    {
+      "source": "verification/pointwise-representability/session-a62e/arithmetic-split/SunDigitArithmeticBlock00A62e.lean",
+      "stage_as": "SunDigitArithmeticBlock00A62e.lean",
+      "module": "SunDigitArithmeticBlock00A62e",
+      "namespace": "SunDigitArithmeticDataA62e",
+      "blob": "0d92651fd7538a943ac3ad0595f2bffa4aec811c",
+      "sha256": "ff15cec37fc425fb98c1818c4aa589e029647c800adf104c3c72bc4d1ff4e173",
+      "utf8_bytes": 1281,
+      "imports": [
+        "SunDigitArithmeticStatesA62e"
+      ],
+      "public_theorems": [
+        "SunDigitArithmeticDataA62e.arithmetic_chunk0_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk1_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk2_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk3_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk4_verified"
+      ],
+      "private_theorems": [],
+      "definitions": [],
+      "instances": [],
+      "chunk_interval_inclusive": [
+        0,
+        4
+      ]
+    },
+    {
+      "source": "verification/pointwise-representability/session-a62e/arithmetic-split/SunDigitArithmeticBlock05A62e.lean",
+      "stage_as": "SunDigitArithmeticBlock05A62e.lean",
+      "module": "SunDigitArithmeticBlock05A62e",
+      "namespace": "SunDigitArithmeticDataA62e",
+      "blob": "7dcf11eaddc999c4b26b79ef905b2de6754313c4",
+      "sha256": "0a570266a23901bfb1c5bdee2b8e3e645b58eeaf3c4b1b98a26c909f052d6f7f",
+      "utf8_bytes": 1295,
+      "imports": [
+        "SunDigitArithmeticStatesA62e"
+      ],
+      "public_theorems": [
+        "SunDigitArithmeticDataA62e.arithmetic_chunk5_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk6_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk7_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk8_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk9_verified"
+      ],
+      "private_theorems": [],
+      "definitions": [],
+      "instances": [],
+      "chunk_interval_inclusive": [
+        5,
+        9
+      ]
+    },
+    {
+      "source": "verification/pointwise-representability/session-a62e/arithmetic-split/SunDigitArithmeticBlock10A62e.lean",
+      "stage_as": "SunDigitArithmeticBlock10A62e.lean",
+      "module": "SunDigitArithmeticBlock10A62e",
+      "namespace": "SunDigitArithmeticDataA62e",
+      "blob": "28a2c60f59e8aa8e8ca457c3f14e04f240ef521a",
+      "sha256": "d2bed675636ed82d55fd1ecdd604fe557d9b207fb5cacee73b816f83c74cf90c",
+      "utf8_bytes": 1323,
+      "imports": [
+        "SunDigitArithmeticStatesA62e"
+      ],
+      "public_theorems": [
+        "SunDigitArithmeticDataA62e.arithmetic_chunk10_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk11_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk12_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk13_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk14_verified"
+      ],
+      "private_theorems": [],
+      "definitions": [],
+      "instances": [],
+      "chunk_interval_inclusive": [
+        10,
+        14
+      ]
+    },
+    {
+      "source": "verification/pointwise-representability/session-a62e/arithmetic-split/SunDigitArithmeticBlock15A62e.lean",
+      "stage_as": "SunDigitArithmeticBlock15A62e.lean",
+      "module": "SunDigitArithmeticBlock15A62e",
+      "namespace": "SunDigitArithmeticDataA62e",
+      "blob": "6fab888cd1e782a8bdc4a3cdcbe3e49e5e8d580f",
+      "sha256": "1618dead3113b6aee5a067e7e6086c3cc9a98e58ebdbc98c29357ede5db6f784",
+      "utf8_bytes": 1323,
+      "imports": [
+        "SunDigitArithmeticStatesA62e"
+      ],
+      "public_theorems": [
+        "SunDigitArithmeticDataA62e.arithmetic_chunk15_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk16_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk17_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk18_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk19_verified"
+      ],
+      "private_theorems": [],
+      "definitions": [],
+      "instances": [],
+      "chunk_interval_inclusive": [
+        15,
+        19
+      ]
+    },
+    {
+      "source": "verification/pointwise-representability/session-a62e/arithmetic-split/SunDigitArithmeticBlock20A62e.lean",
+      "stage_as": "SunDigitArithmeticBlock20A62e.lean",
+      "module": "SunDigitArithmeticBlock20A62e",
+      "namespace": "SunDigitArithmeticDataA62e",
+      "blob": "a26337873d2583e9189c28fe69bbd5ea44979b11",
+      "sha256": "320c75ce14ad4dd81545d8e317fe828d69e1befa91ae40011f75fcfd5332398a",
+      "utf8_bytes": 1323,
+      "imports": [
+        "SunDigitArithmeticStatesA62e"
+      ],
+      "public_theorems": [
+        "SunDigitArithmeticDataA62e.arithmetic_chunk20_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk21_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk22_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk23_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk24_verified"
+      ],
+      "private_theorems": [],
+      "definitions": [],
+      "instances": [],
+      "chunk_interval_inclusive": [
+        20,
+        24
+      ]
+    },
+    {
+      "source": "verification/pointwise-representability/session-a62e/arithmetic-split/SunDigitArithmeticBlock25A62e.lean",
+      "stage_as": "SunDigitArithmeticBlock25A62e.lean",
+      "module": "SunDigitArithmeticBlock25A62e",
+      "namespace": "SunDigitArithmeticDataA62e",
+      "blob": "89f92561f3f18e72de14a8f5f45f0be431f93186",
+      "sha256": "2b1aaca41c1ed1e9c60a64f7305c92b0527592ebae6e7cbad66436c00057bc9b",
+      "utf8_bytes": 1077,
+      "imports": [
+        "SunDigitArithmeticStatesA62e"
+      ],
+      "public_theorems": [
+        "SunDigitArithmeticDataA62e.arithmetic_chunk25_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk26_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk27_verified",
+        "SunDigitArithmeticDataA62e.arithmetic_chunk28_verified"
+      ],
+      "private_theorems": [],
+      "definitions": [],
+      "instances": [],
+      "chunk_interval_inclusive": [
+        25,
+        28
+      ]
+    },
+    {
+      "source": "verification/pointwise-representability/session-a62e/arithmetic-split/SunDigitArithmeticDataA62e.lean",
+      "stage_as": "SunDigitArithmeticDataA62e.lean",
+      "module": "SunDigitArithmeticDataA62e",
+      "namespace": "SunDigitArithmeticDataA62e",
+      "blob": "b16e318a729a3f02e72d4877d00f363a6b803742",
+      "sha256": "6ea53583fd336a38d9911dbe08090778552a9b53e0bd45082f525a784f2e0966",
+      "utf8_bytes": 11699,
+      "imports": [
+        "SunDigitArithmeticBlock00A62e",
+        "SunDigitArithmeticBlock05A62e",
+        "SunDigitArithmeticBlock10A62e",
+        "SunDigitArithmeticBlock15A62e",
+        "SunDigitArithmeticBlock20A62e",
+        "SunDigitArithmeticBlock25A62e"
+      ],
+      "public_theorems": [
+        "SunDigitArithmeticDataA62e.arithmetic_verified",
+        "SunDigitArithmeticDataA62e.original_schedule_eligible"
+      ],
+      "private_theorems": [
+        "SunDigitArithmeticDataA62e.arithmetic_terminal_verified"
+      ],
+      "definitions": [],
+      "instances": [],
+      "chunk_interval_inclusive": null
+    }
+  ]
+}
