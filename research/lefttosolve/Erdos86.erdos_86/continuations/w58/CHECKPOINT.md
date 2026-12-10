@@ -1,3 +1,7 @@
+## 2026-12-10 recovery — accepted nonneutral replay and native flow-debt candidate
+
+[Pinned replay 48517414998](https://github.com/tharunekam/math-work/actions/runs/48517414998) passed; actual [receipt](receipts/48517414998-recovered-20261210.json) and job log archived. Logged output byte-for-byte matches expected. Runner hashes agree; no independent SHA-256 recomputation or ZIP download. New `PricedFlowDebt.lean` formalizes the midpoint inequalities, L1 divergence estimate and residual-debt comparison on finite arc lists. This candidate has not yet been kernel checked; the lattice/flow existence application remains written mathematics. Root remains open.
+
 ## 2026-12-10 recovery — nonneutral component circulation debt
 
 [Written theorem](priced_nonneutral_component_debt.md): exact implication-lattice restriction for matching-support families and quantitative circulation approximation for arbitrary signed component phases via the average of two constrained maximum flows. Finite replay {"schema":1,"graphs":{"2":15,"3":2902,"4":96},"rows":9120,"stationary":2674,"families":10696,"matching_families":9882,"closure_checks":507072,"phase_networks":25302,"phase_failures":0,"flow_checks":50604,"cut_identities":120678,"arc_debts":530282,"quotient_bounds":25302,"nonzero_signed_supports":3123,"positive_divergence":3123,"neutral_bounds":8552}. Q4 sampled; no new kernel theorem or root proof. Pinned replay pending.
