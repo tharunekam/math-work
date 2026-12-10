@@ -12,7 +12,7 @@ theorem three_class_expand (D r h l m N delta R Q Ahi Alo Amid U Ehm Emm Ehh Ecc
     (hr : R = U-4*Alo-2*Amid+4*l+m)
     (hq : Q = 4*Ehm+2*Emm+8*Ehh) :
     R+Q = delta^2+(r-2*D)*delta+2*h*r-3*h+l+m*(D+r) := by
-  linear_combination hr + hq + hu + 3*hh - hl + hm - 3*hs - (D+r)*hd
+  linear_combination hr + hq + hu - 3*hh + hl - hm - 3*hs - (D+r)*hd
 
 theorem three_class_centered (D m delta R Q : ℤ)
     (hD : 0 ≤ D) (hQ : 0 ≤ Q)
