@@ -1,0 +1,61 @@
+name: E107 exact singleton 92ea
+
+on:
+  push:
+    paths:
+      - '.github/workflows/e107-singleton-92ea.yml'
+      - 'verification/e107-reduced-9538/session-92ea/native-singleton.py'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-case-zero:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - name: Check out the owned diagnostic
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Verify and install the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          {
+            e107_archive="$RUNNER_TEMP/e107-lean-4.33.1-linux.tar.zst"
+            e107_install="$RUNNER_TEMP/e107-lean-4.33.1"
+            curl --disable --fail --show-error --location --retry 3 \
+              https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst \
+              --output "$e107_archive"
+            test "$(stat --format=%s "$e107_archive")" = '570405234'
+            printf '%s  %s\n' \
+              '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235' \
+              "$e107_archive" | sha256sum --check --strict -
+            mkdir -p "$e107_install"
+            tar --zstd -xf "$e107_archive" -C "$e107_install"
+            printf 'LEAN_SINGLETON_TOOLCHAIN=%s\n' \
+              "$e107_install/lean-4.33.1-linux" >> "$GITHUB_ENV"
+          } 2>&1 | tee results/runtime-setup.log
+
+      - name: Check the exact core and singleton zero
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -u verification/e107-reduced-9538/session-92ea/native-singleton.py \
+            --toolchain "$LEAN_SINGLETON_TOOLCHAIN" --results results
+
+      - name: Preserve sources, objects, raw logs, and measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-singleton-92ea-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
