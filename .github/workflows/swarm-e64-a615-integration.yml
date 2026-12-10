@@ -1,0 +1,96 @@
+name: E64 a615 exact H2 integration and distance budgets
+on:
+  push:
+    branches:
+      - swarm/problem-Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2
+    paths:
+      - lemmas/ClassifierDistanceBudget.lean
+      - lemmas/ClassifierRemainingTarget.lean
+      - verification/session-a615/integration/verify.py
+      - .github/workflows/swarm-e64-a615-integration.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            lemmas
+            verification/session-a615/integration
+            research/math-fleet/workers/w878/excess
+            verification/session-a615/verified
+            research/math-fleet/workers/w878/search
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 429658331daccea06b9dd313aeff7900bbfc092d
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos64.erdos_64.R1.lean
+            /reductions/Erdos64.erdos_64.R1.H1.R1.lean
+            /reductions/Erdos64.erdos_64.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.lean
+            /reductions/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.lean
+            /reductions/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.lean
+      - name: Install the original exact Lean and Mathlib release
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee results/version
+          lake exe cache get > results/cache.stdout 2> results/cache.stderr
+      - name: Build the registered dependency chain without editing any reduction
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          git -C ../upstream rev-parse HEAD | tee results/upstream-commit
+          git -C ../upstream hash-object reductions/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.lean | tee results/prerequisite-blob
+          grep -Fx c8d6e2b17edd334aca4e02370ba035aa93f27e95 results/prerequisite-blob
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          Path('OMAReductions').mkdir(exist_ok=True)
+          for src in Path('../upstream/reductions').glob('*.lean'):
+              dest = 'R_'+src.stem.replace('.', '_')+'.lean'
+              shutil.copyfile(src,Path('OMAReductions')/dest)
+          with Path('lakefile.toml').open('a') as f:
+              f.write('\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+          PY
+          timeout 1200 lake build OMAReductions.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2_H1_R1 > results/reductions.log 2>&1
+      - name: Typecheck the conditional integration and count bounds
+        working-directory: formal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          lake env python3 ../evidence/verification/session-a615/integration/verify.py 2>&1 | tee results/integration.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e64-a615-integration-${{ github.sha }}
+          path: formal/results
+          retention-days: 45
