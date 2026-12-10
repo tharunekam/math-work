@@ -37,7 +37,7 @@ PINNED = {
     "research/math-fleet/workers/w58/bridges/HorizontalConflictRepair.lean": "b779c5e69d93d700f3ef0afc9c9cb831a51a16a7",
     "research/math-fleet/workers/w58/bridges/PricedFlowDebt.lean": "00067162efda0b3ffa89eca4100f8fa872d4a0b6",
     "research/math-fleet/workers/w58/bridges/CrossNetworkEnvelope.lean": "628abe5d997ffa3da7b2dcd18741432d572f5be4",
-    "research/math-fleet/workers/w58/bridges/SameAxisRepairDebt.lean": "1257b5a907b7d361f9c4860001ccecbc8092a00b",
+    "research/math-fleet/workers/w58/bridges/SameAxisRepairDebt.lean": "6029bec45cf842dbb482bc5e477c4511d76e1f55",
 }
 
 REPLAY_PINS = {
