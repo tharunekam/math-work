@@ -41,7 +41,7 @@ theorem cross_siblings (h : ValidInc 35 R) (t : Trees b R) (s : Bool)
     (e : cross b R s i j = true) : cross b R s i k = false := by
   by_contra! a
   obtain ⟨u,v,m,hu,hv⟩ := cross_iff.mp e
-  obtain ⟨x,y,n,hx,hy⟩ := cross_iff.mp a
+  obtain ⟨x,y,n,hx,hy⟩ := cross_iff.mp ((show ∀ z : Bool, z ≠ false → z = true by decide) _ a)
   subst j k
   exact ne (congrArg slot (same_slot h t m n (hu.trans hx.symm) eq).2)
 
@@ -101,14 +101,14 @@ theorem cross_path (h : ValidInc 35 R) (t : Trees true R) (s : Bool) :
   refine ⟨?_,?_,?_⟩
   · intro j
     by_contra! q
-    obtain ⟨k,l,m,hk,_⟩ := cross_iff.mp q
+    obtain ⟨k,l,m,hk,_⟩ := cross_iff.mp ((show ∀ z : Bool, z ≠ false → z = true by decide) _ q)
     exact e _ m.1 hk
   · intro i
     by_contra! q
-    obtain ⟨k,l,m,_,hl⟩ := cross_iff.mp q
+    obtain ⟨k,l,m,_,hl⟩ := cross_iff.mp ((show ∀ z : Bool, z ≠ false → z = true by decide) _ q)
     exact e _ m.2.1 hl
   · by_contra! q
-    obtain ⟨k,l,m,hk,hl⟩ := cross_iff.mp q
+    obtain ⟨k,l,m,hk,hl⟩ := cross_iff.mp ((show ∀ z : Bool, z ≠ false → z = true by decide) _ q)
     exact m.short_edge h t (congrArg Fin.val hk) (congrArg Fin.val hl)
 
 end Cage70.Twins
