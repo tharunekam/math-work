@@ -1,0 +1,15 @@
+# Exact generic complete palette formula for multiplicative buffers
+
+The previous lower bound follows from pinned injectivity and exact fingerprints. There is a stronger EXACT generic formula, in terms of one attained finite invariant set of the base A:
+    J = card{(N(a)+N(b), b*conj(a)): a,b in A}.
+This is a set of real norm sums and actual complex products, not a necessary congruence count.
+
+For c buffer split primes and M=2^c copies as in MULTIBUFFER-OBSTRUCTION.md, put r_j=conj(delta_j)/delta_j. Every normalized cross-copy squared norm (divide by S=prod s_j) is
+    C + U*r^e + conj(U)*r^-e
+where C=N(a)+N(b), U=b*conj(a), and e in {-1,0,1}^c records which relative conjugation was used. For e=0 this gives the actual base palette K0. If e nonzero, the three Laurent coefficients at 0,e,-e are unique. Because a,b nonzero, U is nonzero, so two formal labels with different nonzero supports {e,-e} cannot agree. For fixed e, equality of formal labels is equivalent to equality of (C,U); for -e, swapping a,b conjugates U and preserves C, so the resulting entire palette is the same. Thus each sign class modulo global negation has exactly J distinct formal labels. There are (3^c-1)/2 nonzero sign classes, or 2^(d-1) at a fixed XOR support of size d.
+
+For fixed actual base A, choose the buffer primes and their ratios from infinite sets of distinct split-prime ratios, with all primes as large as required. Each pair of distinct formal Laurent labels gives a nonzero polynomial after clearing monomials. By successive selection keeping one nonzero coefficient in the remaining variables (finite exclusions at each step), all finitely many such inequalities hold, while the primes remain distinct and avoid the target period. Therefore for generic allowed buffers the complete ACTUAL palette is exactly
+    K(C,D) = K0 + J*(3^c-1)/2.
+For arbitrary allowed buffers this is an upper bound, not a lower bound; accidental extra equalities may occur. Exact prime fingerprints still separate distinct XOR supports. Generic choices have J>=|A| by fixing one nonzero a, since U then distinguishes all b. Therefore generic replication grows at least as 3^c in label count against 2^c in point count, even for an exceptionally efficient base. This sharpens the previous linear obstruction and identifies that nongeneric angle coincidences are essential for any buffer-amplification strategy.
+
+invariant-count.js reconstructs each base from recorded scalar factors, computes J by exact integer norm sums and complex products, and compares the formula to the COMPLETE actual attained palettes already enumerated by multiplicative-buffer.js for all seven finite cases. J=12,128,1434,16928 for n0=4,16,64,256; all seven attain the exact formula and per-support counts. For n0=4, c=3 gives 7+12*(27-1)/2=163, actual 32 points per color. For n0=16,c=2 gives 58+128*(9-1)/2=570, actual 64 points. This is a same-worker independent invariant computation, not a new full-pair replay or external independent review. Root remains open.
