@@ -71,3 +71,31 @@ unaltered stock verdicts, trusted-input hashes, local parent commits, and staged
 library source bytes remain in the same packet. A failed or interrupted run is
 kept as failed or incomplete and is never rewritten as accepted. No remote ref
 is changed by this driver, and no hosted workflow is used.
+
+
+## Completed result · sess-20261210-0111-c022
+
+**Accepted locally by the unchanged current stock checker: 4 of 4.** The
+[full native receipt](native-current/receipt.json) binds the original source
+blobs and current upstream snapshot. Its SHA-256 is
+`555d75882c92f5f280994d8ef18b72c7e84cd798e493ff76f4225295b7d37dac`.
+All 111 recorded commands exited zero. Every captured command stream was
+rehashed and matched; all four stock stdout streams are empty. The official
+verdict logs each retain one nonfatal duplicate-module-docstring warning in
+the generated submission, an authenticated guard success, and only the
+three standard axioms. These diagnostics are not suppressed.
+
+| Original source | Current verdict | Total checker time |
+|---|---|---:|
+| Reduction, four hypotheses | [accepted](native-current/verdict-1.json) | 343.70 s |
+| H1, three-term case | [accepted](native-current/verdict-2.json) | 236.75 s |
+| H3, iteration schedule | [accepted](native-current/verdict-3.json) | 152.53 s |
+| H4, four- and five-term increments | [accepted](native-current/verdict-4.json) | 241.55 s |
+
+See [compact summary](accepted-summary.json), [all 236 recorded file
+hashes](native-files.sha256), and [head reconciliation](head-refresh-independent-review.json).
+The reduction retains the higher-order H2 hypothesis. This packet does not
+claim the full conjecture, an upstream batch verdict, or an upstream merge.
+The unchanged input tree was synchronized to the existing PR by one empty
+descendant; live-main merge-base comparison contains exactly these four
+files. The raw PR view's stale-base discrepancy is recorded separately.
