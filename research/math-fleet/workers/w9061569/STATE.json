@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 confirmed live at operations registry revision 6055, owner w9061569-erdos552-lattice-20261207t0101z, registered checkpoint 1f8427f183384a53f7e70766feb088c36782a699, expiry 2026-12-10T20:51:22.082960Z; guarded stock heartbeat follows.",
+  "coordination": "G23 confirmed live at operations registry revision 6070, owner w9061569-erdos552-lattice-20261207t0101z, checkpoint 5f15466ee51449533abc8119f57c715472546feb, expiry 2026-12-10T21:30:59.905072Z; guarded stock heartbeat follows.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1056,6 +1056,68 @@
         "square_histogram_controls": 499,
         "repeat_byte_identical": true
       }
+    },
+    "g23_three_class_ledger": {
+      "proof": "16d3b57ca2c145f538fd7ec403b1497c31635717",
+      "path": "three_class_ledger.md",
+      "scope": "Exact graph ledger for degrees D-1,D,D+1, N=D²+r, delta=h-l: R+4e_HM+2e_MM+8e_HH=delta²+(r-2D)delta+2hr-3h+l+m(D+r), sum residual=(D+1)delta-m. At square order mean>=D implies m>=D, strict for positive surplus. Equality m=D forces balanced classes and residual {-1,0}, no H-M,M-M,H-H leave edges; D=2 triangle-pendant positive control. Actual H2 square-order profiles excluded, not universal forbidden orders.",
+      "lean_source": "be8cbe4c8f478524f12919ad01277bbfee02dd4c",
+      "workflow": "1c12490cb668505024b9e6ecb4ac2e81167bd59f",
+      "checker_run": 48643949321,
+      "job": 149500770124,
+      "declarations": 5,
+      "source_blob": "884dd13c0223ee101e12c6f0dbb18d898e803c72",
+      "source_sha256": "ccf8ba8864539feab40c327e6f70c2ca36213071fc7aaa06f60cee5408dfc626",
+      "receipt_commit": "11bc04cab17ab936fabda59c8f51d1d1989f8d07",
+      "receipt": "verification/g23/three-class-ledger-and-original-receipts.json",
+      "audit_source": "cfe21bb93c9ad82544671eb2eb4d2b959ddc4fa1",
+      "audit_result": "2c229e508b8338355d2b83b478ac504d5972df7d",
+      "audit_source_blob": "f5af1f0b3d87e8e0417d5cf978859c49a828a0e7",
+      "audit_result_blob": "70533e97db7b0a23e70f91def760579461767dbd",
+      "audit_source_sha256": "dcbf0e246038941ff181fd1e4de1a94257c4bdf2dd1d9473400946a0c7eec419",
+      "audit_result_sha256": "bdafa51a43aadf12dc53e77d6ee293b73a7d955c1060dea364fc125aee03f0cd",
+      "audit": {
+        "graphs": 199,
+        "profiles": 164,
+        "three_nonempty": 56,
+        "positive_penalty": 117,
+        "positive_delta": 52,
+        "parameter_exclusions": 6462124,
+        "square_high_average": 1,
+        "equality": 1,
+        "repeat_byte_identical": true
+      }
+    },
+    "g23_three_class_parity": {
+      "proof": "8f9d744e82b83f40419fb160908c71377b5a6350",
+      "path": "three_class_parity.md",
+      "scope": "At even D>=4,N=D²,degrees D-1,D,D+1, mean>=D: m(D+3)>=2D²+(3D+4)delta-delta² via odd original neighborhood matching. If m<=2D, centered Cauchy gives delta<=D, then m(D+3)>=2D²+(2D+4)delta; handshake and sharper quadratic force delta=0. Uniform m>=ceil(2D²/(D+3)), so m=D impossible; for even D>=16 and m<=2D only m=2D-4,2D-2,2D survive. All fixed odd H2 offsets, not root or universal nonexistence. Six scalar auxiliaries accepted; final parity/count corollary mathematical.",
+      "lean_source": "b090a1f511f6bce3fdd94dd9fb5e5c8ba1822484",
+      "workflow": "1af4187bbbe27edb1388012b917bed363fd95059",
+      "checker_run": 48644953669,
+      "job": 149504382855,
+      "declarations": 6,
+      "source_blob": "bda5d32404ac51a69e33b78a17b93e6d54fbf3aa",
+      "source_sha256": "24cfcb481a487ba71e172e1881ea03a651cd2c0c34175cdbf8aae38344b8c1ef",
+      "receipt_commit": "b53cfec6583284a66423095cef7476cd02b1b0ea",
+      "receipt": "verification/g23/three-class-parity-receipt.json",
+      "audit_source": "c1807a5182d1a8d83d393c7f80f865bf8992c56a",
+      "audit_result": "e0e0b3eb6f1b24309a95e50d0a20aa886daaa52a",
+      "audit_source_blob": "3ff2004949de39298bf8e6ff14d9b8d8bbdf8281",
+      "audit_result_blob": "70e0821d5d673a0e8f2f9bd24cfb102f884c0541",
+      "audit_source_sha256": "c4151bdc5207986394a00a3156af855396fe78d6a863731e4701bd3fad9a569a",
+      "audit_result_sha256": "28a584c4d0e7290079a8107235178acd9d6a759daf84afee46f8bdda16c795d5",
+      "audit": {
+        "graphs": 194,
+        "odd_vertices": 580,
+        "even_center_profiles": 73,
+        "high_residual_checks": 87,
+        "square_controls": 1,
+        "parameter_checks": 10573619,
+        "excluded_beyond_base": 1344951,
+        "surviving_arithmetic_profiles": 746,
+        "repeat_byte_identical": true
+      }
     }
   },
   "results": [
@@ -1405,8 +1467,8 @@
     }
   },
   "next_action": [
-    "Extend the exact centered degree/leave residual method to three or more classes, especially no-central-degree profiles with bounded spread. Seek robust structural restrictions on actual witnesses and remove degree/mean hypotheses.",
-    "Retain square-band equality controls, prior signed cut attribution, and all canonical publication ownership. Recheck stock lease and latest branch."
+    "At even square orders inspect balanced D-1,D,D+1 profiles with central class m=2D-4,2D-2,2D. Use exact retained residual and odd-neighborhood matching to force concentration of the middle incidence or derive a further graph-level obstruction. Also extend exact signed ledger to bounded larger spread and mean below D, and regular case; distinguish every family from universal nonexistence.",
+    "Recheck current registry and latest worker HEAD, preserve all existing source hashes and publication attribution; no duplicate proof dispatch or root claim."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1569,21 +1631,22 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Direct exact square-band two-degree obstruction and parity rigidity at actual H2 orders; root open.",
+  "current_scope": "Exact actual-graph degree ledger and odd-degree strengthening at H2 square orders. Eleven new scalar declarations kernel-accepted, seventeen prior declarations revalidated. Full graph-level extraction and final count corollary mathematical only.",
   "most_recent_pinned_check": {
-    "run": 48633986567,
-    "job": 149465209820,
+    "run": 48644953669,
+    "job": 149504382855,
     "status": "success",
-    "declarations": 7,
-    "source_commit": "1efec3db76adaa8276a30ffb7f32d1ea6a0cee39",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g23/square-band-ledger-and-original-receipts.json"
+    "declarations": 6,
+    "source_commit": "1af4187bbbe27edb1388012b917bed363fd95059",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g23/three-class-parity-receipt.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+    "canonical_h2_fresh_match": true,
     "canonical_h3_blob": "3aca2c41407c418682101be0be1ff638353659c2",
-    "fresh_immutable_and_canonical_match": true,
+    "canonical_h3_fresh_match": "429, immutable landing receipt 50306 Cameron-Lyons read",
     "prior_attribution_preserved": "H2 tharunekam receipt 36646, H3 replacement Cameron-Lyons receipt 50306",
-    "root": "Public exact root open on 2026-12-10; current canonical main exact proof path read returned 429, not asserted absent from this read.",
+    "root": "Open on current public record and canonical exact proof path 404",
     "w121": "47718911940 compile failure/archive success; 47718378237 compile success, read-only rechecked.",
     "w103": "Preserve existing PR 328/dependent intake; no duplicate submission."
   },
