@@ -47,7 +47,7 @@ example : SunPrimeOrderApplication062e.Counted
   exact avoids row ((SunPrimeTableTransportA639.mem_rows_iff row).mpr hr)
 ```
 
-The application still needs its size premise. The table covers only the stated finite range. Even a successful joint check of this adapter would not rule out larger prime obstructions, cover all smaller inputs, or settle the registered H2 or conjecture.
+The application still needs α = 1 or α = 4 and its strict size premise. Its prime conclusion covers only 7 ≤ p ≤ 9239 with p ≡ 3 modulo 4; the prime 3 has a separate obligation. Even a successful joint check of this adapter would not rule out larger prime obstructions, cover all smaller inputs, or settle the registered H2 or conjecture.
 
 ## Module identity and compatibility
 
