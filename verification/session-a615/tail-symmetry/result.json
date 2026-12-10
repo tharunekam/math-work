@@ -1,0 +1,87 @@
+{
+  "session": "sess-20261210-0059-a615",
+  "method": "Exact state stabilizers acting only on four tail vertices, combined with existing empty-leaf symmetries",
+  "formal_status": "NUMERICAL_ONLY",
+  "compiler": "g++ -O3 -std=c++17",
+  "source_commit": "1e5b664db849540d7c2c05d1ba65d218e9c06971",
+  "results": [
+    {
+      "mask": 4458,
+      "mode": "baseline",
+      "nodes": 69995,
+      "models": 8,
+      "seconds": 0.155591647
+    },
+    {
+      "mask": 4458,
+      "mode": "tail-stabilizer",
+      "nodes": 69995,
+      "models": 8,
+      "seconds": 0.122330914,
+      "extra_symmetry_nodes": 2
+    },
+    {
+      "mask": 4698,
+      "mode": "baseline",
+      "nodes": 779417,
+      "models": 8,
+      "seconds": 1.238925388
+    },
+    {
+      "mask": 4698,
+      "mode": "tail-stabilizer",
+      "nodes": 779417,
+      "models": 8,
+      "seconds": 1.192060761,
+      "extra_symmetry_nodes": 1
+    },
+    {
+      "mask": 4681,
+      "mode": "hall",
+      "timeout_seconds": 45,
+      "complete": false
+    },
+    {
+      "mask": 4681,
+      "mode": "hall+tail-stabilizer",
+      "timeout_seconds": 45,
+      "complete": false
+    },
+    {
+      "mask": 4680,
+      "prefix": "YYYYYY",
+      "mode": "hall",
+      "nodes": 1898867,
+      "models": 36,
+      "seconds": 27.568288223
+    },
+    {
+      "mask": 4680,
+      "prefix": "YYYYYY",
+      "mode": "hall+tail-stabilizer",
+      "nodes": 1898867,
+      "models": 36,
+      "seconds": 23.282664124,
+      "extra_symmetry_nodes": 3
+    },
+    {
+      "mask": 4680,
+      "prefix": "YYYYYY",
+      "mode": "propagate",
+      "nodes": 175969,
+      "models": 0,
+      "seconds": 0.276227851
+    },
+    {
+      "mask": 4680,
+      "prefix": "YYYYYY",
+      "mode": "propagate+tail-stabilizer",
+      "nodes": 175969,
+      "models": 0,
+      "seconds": 0.287899968,
+      "extra_symmetry_nodes": 3
+    }
+  ],
+  "conclusion": "No node reduction in any completed comparison. Do not add this prune to the formal checker solely for speed. Timing differences are unreplicated and should not be treated as a reliable speedup.",
+  "next": "Investigate canonical representatives under the full rooted-tree automorphism generators, using a generic finite lexicographic extremum theorem."
+}
