@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 designated owner observed in operations registry revision 6019, lease expiry 2026-12-10T18:21:58.192212Z, checkpoint 8b25e7a3277386a9dfb9c73b63b6b448fed97111. Latest milestone not yet registered. Legacy control revision 1792 does not list this worker.",
+  "coordination": "G23 same designated owner observed at registry revision 6020, expiry 2026-12-10T18:21:58.192212Z; previous guarded heartbeat write attempt failed with action error and branch head unchanged; no renewal claimed.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -868,7 +868,30 @@
         "first_run": "passed",
         "repeat": "timed out after first successful full execution"
       },
-      "checker": "new strict workflow requested by source push; verdict not yet observed"
+      "checker": "success",
+      "proof_commit": "24ec8541e9a36f8f053c3051333635ed95e47bc7",
+      "checker_run": 48608410129,
+      "source_blob": "b407d2ab12088f6a1597ed7948a9c308753d89f9",
+      "source_sha256": "9b4259a483a72ac8a5621e74c0e934ff061d7fcdfd66b4ae0b71bd8f6982751f",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/opposite-row-gap-compiler-receipt.json"
+    },
+    "g23_asymptotic_gap": {
+      "proof": "research/math-fleet/workers/w9061569/asymptotic_defect_gap.md",
+      "audit_source": "research/math-fleet/workers/w9061569/asymptotic_defect_gap_audit.py",
+      "audit_result": "research/math-fleet/workers/w9061569/asymptotic_defect_gap_audit.json",
+      "lean_source": "research/math-fleet/workers/w9061569/regular/AsymptoticDefectGap.lean",
+      "workflow": ".github/workflows/check-asymptotic-defect-gap.yml",
+      "scope": "Asymptotically sharp coefficient 4: p>=4d-32 ceil sqrt(d)-2 for d>=1600; actual rank-one loop trade gives p=4d-8. Conditional exact completion geometry lower cycle count ~q/5. No full root proof.",
+      "audit": {
+        "matrix_controls": 27,
+        "opposite_set_checks": 13514,
+        "exterior_witness_checks": 26032,
+        "dense_loop_trades": 3,
+        "prime_line_trades": 3,
+        "scalar_threshold_checks": 98401,
+        "repeat_byte_identical": true
+      },
+      "checker": "new source push requests exact checker; inspect actual verdict"
     }
   },
   "results": [
@@ -1177,12 +1200,21 @@
       "declarations": 1,
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/sparse-gap-and-original-receipts.json",
       "source_sha256": "a0db1ff1b2ae8a48e22e88be70b3ce8452c85a10eeb8d82a2aa4d9cccb1a8f80"
+    },
+    "g23_opposite_row_gap": {
+      "run": 48608410129,
+      "job": 149373693464,
+      "status": "success",
+      "declarations": 9,
+      "source_blob": "b407d2ab12088f6a1597ed7948a9c308753d89f9",
+      "source_sha256": "9b4259a483a72ac8a5621e74c0e934ff061d7fcdfd66b4ae0b71bd8f6982751f",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/opposite-row-gap-compiler-receipt.json"
     }
   },
   "next_action": [
-    "Inspect exact OppositeRowGap checker verdict and archive source-pinned receipt; no duplicate dispatch.",
-    "Quantify earlier unit-class extraction for growing excess and work on actual H2 forbidden orders. New completion geometry bound does not settle root.",
-    "Respect existing W103 dependent intake, W121 live owner and prior H2/H3 landings; signed endpoints inaccessible."
+    "Inspect strict AsymptoticDefectGap run, archive or repair exact source; do not duplicate.",
+    "Quantify growing-excess structural extraction; seek universal actual H2 forbidden orders. Sharp leading matrix coefficient 4 established, additive constant still open.",
+    "Keep W103 dependency, prior 1052 landings and W121 owner read-only."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1313,14 +1345,14 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Opposite-row mass, unit-neighbor energy gap, and conditional growing completion defect. Root open.",
+  "current_scope": "Asymptotically sharp finite binary completion defect gap and conditional growing-cycle threshold. Root open.",
   "most_recent_pinned_check": {
-    "run": 48599208684,
-    "job": 149340377594,
+    "run": 48608410129,
+    "job": 149373693464,
     "status": "success",
-    "declarations": 1,
-    "source_commit": "5ce50a5a60e36bea375ba2a743251b43a2062e5f",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g23/sparse-gap-and-original-receipts.json"
+    "declarations": 9,
+    "source_commit": "24ec8541e9a36f8f053c3051333635ed95e47bc7",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g23/opposite-row-gap-compiler-receipt.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
