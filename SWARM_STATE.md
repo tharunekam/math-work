@@ -1,6 +1,6 @@
 # Erdős 64 order-35 incidence classification
 
-Status IN_PROGRESS. Session sess-20261210-0059-a615 resumed the saved W878 proof at 2026-12-10T01:04:33Z. Latest substantive checkpoint: 2026-12-10T01:25:00Z.
+Status IN_PROGRESS. Session sess-20261210-0059-a615 resumed the saved W878 proof at 2026-12-10T01:04:33Z. Latest substantive checkpoint: 2026-12-10T01:40:00Z.
 
 The exact target is `Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2`. The [registered statement](https://www.lefttosolve.com/p/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2) asks for the three-model classification. Source work is inherited from `research/math-fleet/w878` at `4e8d20d0acfc319b1aa3751fd4e814f578beea88`. Existing author credits are in the inherited source. This session owns the remaining computational verification and integration.
 
@@ -8,9 +8,9 @@ The exact target is `Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2`. The 
 
 | Obligation | Status | Deliverable |
 | --- | --- | --- |
-| Recover and complete remaining mask certificates | CLAIMED(sess-20261210-0059-a615, 2026-12-10T01:25:00Z) | Resume the immutable bundle sources from run 47716471019 using archived checked objects and additional disjoint lanes. Record exact native compiler and independent kernel results. |
-| Integrate proved Hall pruning if needed for final checker resources | CLAIMED(sess-20261210-0059-a615, 2026-12-10T01:25:00Z) | Preserve the classifier soundness and source credits. Use the existing checked partial-layer Hall theorem from run 47902975051. Keep reusable original mask certificates. |
-| Assemble and run the exact registered stock checker | CLAIMED(sess-20261210-0059-a615, 2026-12-10T01:25:00Z) | Clean source under the upstream size limit, verbatim registered signature, unchanged tools/check.sh accepted verdict, axiom audit and independent review. |
+| Recover and complete remaining mask certificates | CLAIMED(sess-20261210-0059-a615, 2026-12-10T01:40:00Z) | Resume the immutable bundle sources from run 47716471019 using archived checked objects and additional disjoint lanes. Record exact native compiler and independent kernel results. |
+| Integrate proved Hall pruning if needed for final checker resources | CLAIMED(sess-20261210-0059-a615, 2026-12-10T01:40:00Z) | Preserve the classifier soundness and source credits. Use the existing checked partial-layer Hall theorem from run 47902975051. Keep reusable original mask certificates. |
+| Assemble and run the exact registered stock checker | CLAIMED(sess-20261210-0059-a615, 2026-12-10T01:40:00Z) | Clean source under the upstream size limit, verbatim registered signature, unchanged tools/check.sh accepted verdict, axiom audit and independent review. |
 | Publication and canonical merge | OPEN | Claim publishing after the full stock verdict passes and after a fresh exact-file priority check. |
 
 ## Verified inputs
@@ -28,6 +28,13 @@ The same pilot compares dynamic evaluation against an explicit selected-action c
 Candidate Hall extensions are saved in `lemmas/ClassifierHallGeometry.lean` and `lemmas/ClassifierHall.lean`, with a dedicated pinned verifier. These source files have no placeholders but still require actual compiler acceptance. The existing partial-layer Hall theorem remains independently accepted; the new radius-four count and extended certificate soundness are pending.
 
 The canonical model computation refutes a universal root-edge lower bound of seven: the first two models have maximum six. Retain the six-edge cases. A structural shortcut for the largest four- and five-edge cases remains an open research question.
+
+
+## Verified assembly milestone (2026-12-10T01:34Z)
+
+Mask 4459 is now fully assembled under exact Lean 4.33.1. Job 148809358086 in run 48445910956 succeeded, using the original three authenticated leaf bundles and 154 new parametric joins. The new joins and final theorem took 85.88 seconds, and `verifiedProgram4459` depends only on `propext`. Complete receipts and the lossless original artifact are under `verification/session-a615/verified/mask4459{,-artifact}.json`, commit `70a6403125cb40dd6441fb2b38ff21781972d628`. Thus five full mask assemblies are accepted; mask 4702 remains queued.
+
+The Hall geometry passed a separate Lean 4.36 browser diagnostic after correcting `card_insert_of_not_mem` to `card_insert_of_notMem`. The complete checker diagnostic then identified one zeta-reduction issue in the upper-relation proof; this is being corrected. A materialized-row bitwise implementation and strict partial-Hall example are under validation. Their pinned native verdict must be obtained before adding them to final certificate generation.
 
 ## Dead ends and restart details
 
