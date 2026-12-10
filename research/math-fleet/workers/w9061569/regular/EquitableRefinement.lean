@@ -1,5 +1,7 @@
 import Mathlib
 
+set_option maxHeartbeats 2000000
+
 namespace Erdos552
 
 theorem equitable_refine_consecutive (x : ℤ) : 0 ≤ x*(x-1) := by
@@ -22,9 +24,8 @@ theorem equitable_refine_variance {V : Type*} (S : Finset V) (a : ℤ) (x : V �
         ring
       _ = _ := by
         rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
-        simp
-        ring
-  omega
+        simp <;> ring
+  linarith only [h, he]
 
 theorem equitable_refine_variance_gap (m a s T r : ℤ)
     (hm : 0 ≤ m) (hs : s=m*a+r)
