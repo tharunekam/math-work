@@ -1319,3 +1319,11 @@ CLOSED / RELEASED(sess-20261209-2356-bee2) for the independent six-slot replay r
 All four exact source commits ending64de28ebf57ee08756dce307bd98346ad2ce4722 passed unchanged CURRENT stock run48444155862/job148803273369:four accepted verdicts,zero exits,warning-free submitted logs,one trusted-guard/nonce audit each,onlypropext/Classical.choice/Quot.sound. Receipt SHA2564401247c9ed36bebd741f895a855ab1597800085241c5df50f06b5dfa6981140. The original76921-byte ZIP is now archived without recompression, blob a31decb0e55d1e5ca22682229608657bd063fdea / SHA2565baac47020d4e13adb7c414713f0a2630d902990b6a9cb1203110602f145108a. The historical temporary ZIP-archival limitation is resolved; the earlier manifest is preserved with an appended complete manifest. This helper changes only owned metadata and keeps every peer's work. Fresh native source/canonical/priority checks and exactly one full four-file PR are next. PUBLISHING remains exclusively with b239; no overlapping prefix submission.
 
 Original 6070 proof credits and the b239 binder/comment repairs are preserved. The remaining H2 and Erdős 1052 remain OPEN.
+
+<!-- native-publication:sess-20261209-2331-b239:48453809045-1:growth_preflight -->
+### sess-20261209-2331-b239 — growth4 native preflight passed / PUBLISHING
+Canonical snapshot 5c8e543698dac4a9b99ae888597bfa4a4db323d1 passed scoped path, ancestor, tool/catalog and public-priority checks. Native source-chain receipt: verification/erdos1052/session-b239/growth-r2/publication/native-48453809045-1/growth-native-preflight.json. Await exact fork ref and one upstream PR; claim remains active.
+
+The pending endpoint's asOf timestamp and all-author queue's live/enabled flags are retained in the report; unavailable/error views do not clear priority. This is a complete four-file dependency packet.
+
+Original 6070 proof credits and the b239 binder/comment repairs are preserved. The remaining H2 and Erdős 1052 remain OPEN.
