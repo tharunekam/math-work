@@ -71,11 +71,14 @@ theorem sparse_completion_gap_full {ι : Type*} [Fintype ι] [DecidableEq ι]
     have hnn : 0 ≤ ∑ k ∈ S.erase i, B x i * B x k :=
       Finset.sum_nonneg (fun k _ => mul_nonneg (hB0 x i) (hB0 x k))
     rcases hbin x i with hx0 | hx1
-    · rw [hx0]
-      exact add_nonneg (hp0 x) hnn
+    · calc
+        B x i = 0 := hx0
+        _ ≤ p x + ∑ k ∈ S.erase i, B x i * B x k := add_nonneg (hp0 x) hnn
     · by_cases hx : x ∈ S
-      · rw [hx1]
-        linarith [hp1 x hx]
+      · calc
+          B x i = 1 := hx1
+          _ ≤ p x := hp1 x hx
+          _ ≤ p x + ∑ k ∈ S.erase i, B x i * B x k := le_add_of_nonneg_right hnn
       · obtain ⟨k, hk, hk1⟩ := hpriv x hx hx1
         have hsingle : B x i * B x k ≤ ∑ l ∈ S.erase i, B x i * B x l :=
           Finset.single_le_sum (fun l _ => mul_nonneg (hB0 x i) (hB0 x l)) hk
@@ -112,7 +115,9 @@ theorem sparse_completion_gap_full {ι : Type*} [Fintype ι] [DecidableEq ι]
     _ ≤ ∑ x, (p x + ∑ k ∈ S.erase i, B x i * B x k) :=
       Finset.sum_le_sum (fun x _ => hpoint x)
     _ = (∑ x, p x) + ∑ k ∈ S.erase i, ∑ x, B x i * B x k := by
-      rw [Finset.sum_add_distrib, Finset.sum_comm]
+      rw [Finset.sum_add_distrib]
+      congr 1
+      exact Finset.sum_comm
     _ ≤ 2 * ∑ x, p x := by linarith
     _ = 2 * ∑ x, ∑ y, max (E x y) 0 := rfl
 
