@@ -61,9 +61,12 @@ structure Branches (R : Inc) (x : V) where
 def Begins (R : Inc) (x u v w : V) : Prop :=
   R x u = true ∧ R v u = true ∧ v ≠ x ∧ R v w = true ∧ w ≠ u
 
+def PrefixRule (t : Branches R x) (u v w : V) (keep : Prop) : Prop :=
+  keep → t.a 0 = u ∧ t.b 0 = v ∧ t.c 0 = w
+
 theorem grow (h : ValidInc 35 R) (x u v w : V) (keep : Prop)
     (data : keep → Begins R x u v w) :
-    ∃ t : Branches R x, keep → t.a 0 = u ∧ t.b 0 = v ∧ t.c 0 = w := by
+    ∃ t : Branches R x, PrefixRule t u v w keep := by
   obtain ⟨a, ai, ha, a0⟩ := ordered (n := 2)
     (univ.filter fun j => R x j = true) (h.rows x) u keep
     (fun hk => mem_filter.mpr ⟨mem_univ _, (data hk).1⟩)
