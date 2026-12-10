@@ -1,0 +1,65 @@
+prelude
+import lemmas.SunPeelingIteration87e9
+
+#check @_root_.SunPeelingIteration87e9.positionBad_all_false
+#print axioms _root_.SunPeelingIteration87e9.positionBad_all_false
+#check @_root_.SunPeelingIteration87e9.positionBad_unique
+#print axioms _root_.SunPeelingIteration87e9.positionBad_unique
+#check @_root_.SunPeelingIteration87e9.asStage_avoids
+#print axioms _root_.SunPeelingIteration87e9.asStage_avoids
+#check @_root_.SunPeelingIteration87e9.iterate_nil
+#print axioms _root_.SunPeelingIteration87e9.iterate_nil
+#check @_root_.SunPeelingIteration87e9.iterate_cons
+#print axioms _root_.SunPeelingIteration87e9.iterate_cons
+#check @_root_.SunPeelingIteration87e9.restorationFactor_nil
+#print axioms _root_.SunPeelingIteration87e9.restorationFactor_nil
+#check @_root_.SunPeelingIteration87e9.restorationFactor_cons
+#print axioms _root_.SunPeelingIteration87e9.restorationFactor_cons
+#check @_root_.SunPeelingIteration87e9.chargedRows_nil
+#print axioms _root_.SunPeelingIteration87e9.chargedRows_nil
+#check @_root_.SunPeelingIteration87e9.chargedRows_cons
+#print axioms _root_.SunPeelingIteration87e9.chargedRows_cons
+#check @_root_.SunPeelingIteration87e9.asStage_valid
+#print axioms _root_.SunPeelingIteration87e9.asStage_valid
+#check @_root_.SunPeelingIteration87e9.mem_extend
+#print axioms _root_.SunPeelingIteration87e9.mem_extend
+#check @_root_.SunPeelingIteration87e9.extend_nodup
+#print axioms _root_.SunPeelingIteration87e9.extend_nodup
+#check @_root_.SunPeelingIteration87e9.extend_count
+#print axioms _root_.SunPeelingIteration87e9.extend_count
+#check @_root_.SunPeelingIteration87e9.iterate_nodup
+#print axioms _root_.SunPeelingIteration87e9.iterate_nodup
+#check @_root_.SunPeelingIteration87e9.iterate_count_of_uniqueAlong
+#print axioms _root_.SunPeelingIteration87e9.iterate_count_of_uniqueAlong
+#check @_root_.SunPeelingIteration87e9.uniqueAlong_of_uniform
+#print axioms _root_.SunPeelingIteration87e9.uniqueAlong_of_uniform
+#check @_root_.SunPeelingIteration87e9.iterate_count
+#print axioms _root_.SunPeelingIteration87e9.iterate_count
+#check @_root_.SunPeelingIteration87e9.iterate_append
+#print axioms _root_.SunPeelingIteration87e9.iterate_append
+#check @_root_.SunPeelingIteration87e9.restorationFactor_append
+#print axioms _root_.SunPeelingIteration87e9.restorationFactor_append
+#check @_root_.SunPeelingIteration87e9.restorationFactor_reverse
+#print axioms _root_.SunPeelingIteration87e9.restorationFactor_reverse
+#check @_root_.SunPeelingIteration87e9.chargedRows_append
+#print axioms _root_.SunPeelingIteration87e9.chargedRows_append
+#check @_root_.SunPeelingIteration87e9.mem_chargedRows_iff
+#print axioms _root_.SunPeelingIteration87e9.mem_chargedRows_iff
+#check @_root_.SunPeelingIteration87e9.countP_chargedRows_reverse
+#print axioms _root_.SunPeelingIteration87e9.countP_chargedRows_reverse
+#check @_root_.SunPeelingIteration87e9.asStage_trace_iff
+#print axioms _root_.SunPeelingIteration87e9.asStage_trace_iff
+#check @_root_.SunPeelingIteration87e9.mem_iterate
+#print axioms _root_.SunPeelingIteration87e9.mem_iterate
+#check @_root_.SunPeelingIteration87e9.trace_length
+#print axioms _root_.SunPeelingIteration87e9.trace_length
+#check @_root_.SunPeelingIteration87e9.safeRows_append
+#print axioms _root_.SunPeelingIteration87e9.safeRows_append
+#check @_root_.SunPeelingIteration87e9.iterate_preserves_constraints
+#print axioms _root_.SunPeelingIteration87e9.iterate_preserves_constraints
+#check @_root_.SunPeelingIteration87e9.restorationFactor_pos
+#print axioms _root_.SunPeelingIteration87e9.restorationFactor_pos
+#check @_root_.SunPeelingIteration87e9.iterate_has_member
+#print axioms _root_.SunPeelingIteration87e9.iterate_has_member
+#check @_root_.SunPeelingIteration87e9.iterate_preserves_constraints_of_compatibleAlong
+#print axioms _root_.SunPeelingIteration87e9.iterate_preserves_constraints_of_compatibleAlong
