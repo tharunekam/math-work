@@ -1,0 +1,67 @@
+name: E1191 unchanged current stock endpoint check a639
+
+on:
+  push:
+    branches:
+      - swarm/problem-Erdos1191.erdos_1191.parts.i
+    paths:
+      - .github/workflows/erdos1191-endpoint-a639.yml
+      - verification/erdos1191/session-a639/config.json
+      - verification/erdos1191/session-a639/driver.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  current-stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Check out the session-owned verification harness
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: verification/erdos1191/session-a639
+      - name: Freeze current upstream main and immutable candidate source bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          python3 -m py_compile verification/erdos1191/session-a639/driver.py
+          python3 verification/erdos1191/session-a639/driver.py prepare \
+            --workspace "$RUNNER_TEMP/endpoint-a639" \
+            --results "$GITHUB_WORKSPACE/receipts"
+      - name: Install the exact official Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee receipts/lean-install.stdout) 2> >(tee receipts/lean-install.stderr >&2)
+          curl --fail --location --retry 4 --max-time 600 \
+            --output "$RUNNER_TEMP/lean-a639.tar.zst" \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 \
+            "$RUNNER_TEMP/lean-a639.tar.zst" | sha256sum --check - | tee receipts/lean-release-checksum.log
+          tar --zstd -xf "$RUNNER_TEMP/lean-a639.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean-a639.tar.zst"
+          printf '%s\n' "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Build exact dependencies and run both original stock checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 verification/erdos1191/session-a639/driver.py check \
+            --workspace "$RUNNER_TEMP/endpoint-a639" \
+            --results "$GITHUB_WORKSPACE/receipts"
+      - name: Preserve source bindings and complete checker receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos1191-endpoint-current-stock-a639
+          path: receipts
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Require acceptance of the two exact files
+        if: always()
+        shell: bash
+        run: |
+          python3 -c 'import json; d=json.load(open("receipts/receipt.json")); assert d["state"] == "accepted"; assert len(d["files"]) == 2; assert all(x["checker_exit_code"] == 0 and x["verdict"]["verdict"] == "accepted" for x in d["files"])'
