@@ -4,6 +4,9 @@ on:
     branches: [cleanup/e64-h3-cache-segments-20261210]
     paths:
       - '.github/workflows/e64-h3-chord-jump.yml'
+      - 'cleanup/e64-h3-cache-segments/jump_materialize.py'
+      - 'cleanup/e64-h3-cache-segments/ChordJump.lean'
+      - 'cleanup/e64-h3-cache-segments/stage-chord-stock.py'
 permissions:
   contents: read
 jobs:
@@ -54,6 +57,12 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Check source generation with isolated Python and UTF-8 mode disabled
+        run: |
+          python -I -X utf8=0 harness/cleanup/e64-h3-cache-segments/jump_materialize.py harness/cleanup/e64-h3-packed-capacity/Candidate.lean harness/cleanup/e64-h3-cache-segments/ChordJump.lean result/encoding-preflight
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash result/encoding-preflight/JumpCandidate.lean -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'aabe766c8b71edcff7410828b18953ea89fe1502035f01cf3b8f96acea5f3cc7') { throw 'Complete proof hash mismatch' }
+          if ((Get-FileHash result/encoding-preflight/JumpPrefixDiagnostic.lean -Algorithm SHA256).Hash.ToLowerInvariant() -ne '7ab011d59d28c08f1955044248156338cd65aa3d6b3c054df7756283dba4647b') { throw 'Accepted prefix hash mismatch' }
       - name: Verify the clean tree and restore the exact toolchain
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/path-stock/prepare.py platform
       - name: Stage and lint the exact chord-run H3 candidate
