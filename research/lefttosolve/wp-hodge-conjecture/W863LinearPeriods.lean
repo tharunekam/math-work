@@ -31,7 +31,8 @@ theorem smooth_pull (L : HSpace m →L[ℝ] HSpace n) (form : AmbientForm (HSpac
     simp only [W863FormCoordinates.pull, pull, L.fderiv]
   rw [← he]
   exact W863FormCoordinates.contDiff_pull L form hω L.contDiff (by
-    simp only [L.fderiv]
+    rw [show (fderiv ℝ (L : HSpace m → HSpace n)) = (fun _ : HSpace m => L) from
+      funext fun y => L.fderiv]
     exact contDiff_const)
 
 theorem exterior_pull (L : HSpace m →L[ℝ] HSpace n) (form : AmbientForm (HSpace n) j)
