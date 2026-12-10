@@ -26,14 +26,14 @@ theorem mem_flagPlane {n : ℕ} (a : Fin (n + 1)) (z : Coordinates n) :
     z ∈ flagPlane a ↔ ∀ i : Fin (n + 1), a < i → z i = 0 := Iff.rfl
 
 /-- Norms of the nonnegative diagonal entries avoid a choice of homogeneous representative. -/
-noncomputable def prefix {n : ℕ} (x : HSpace n) (i : Fin (n + 2)) : ℝ :=
+noncomputable def «prefix» {n : ℕ} (x : HSpace n) (i : Fin (n + 2)) : ℝ :=
   ∑ j ∈ (Finset.univ.filter (fun j : Fin (n + 1) => j.val < i.val)), ‖x (j, j)‖
 
 theorem continuous_prefix {n : ℕ} (i : Fin (n + 2)) :
-    Continuous (fun x : HSpace n => prefix x i) :=
+    Continuous (fun x : HSpace n => «prefix» x i) :=
   continuous_finsetSum _ fun j _ => (continuous_apply (j, j)).norm
 
-theorem prefix_monotone {n : ℕ} (x : HSpace n) : Monotone (prefix x) := by
+theorem prefix_monotone {n : ℕ} (x : HSpace n) : Monotone («prefix» x) := by
   intro i j hij
   apply Finset.sum_le_sum_of_subset_of_nonneg
   · intro l hl
@@ -42,13 +42,13 @@ theorem prefix_monotone {n : ℕ} (x : HSpace n) : Monotone (prefix x) := by
     exact norm_nonneg _
 
 theorem prefix_eq_zero {n : ℕ} (z : Coordinates n) (i : Fin (n + 2))
-    (h : ∀ j : Fin (n + 1), j.val < i.val → z j = 0) : prefix (projPt z) i = 0 := by
+    (h : ∀ j : Fin (n + 1), j.val < i.val → z j = 0) : «prefix» (projPt z) i = 0 := by
   apply Finset.sum_eq_zero
   intro j hj
   simp [projPt, h j (Finset.mem_filter.mp hj).2]
 
 theorem prefix_pos_iff {n : ℕ} (z : Coordinates n) (i : Fin (n + 2)) :
-    0 < prefix (projPt z) i ↔ ∃ j : Fin (n + 1), j.val < i.val ∧ z j ≠ 0 := by
+    0 < «prefix» (projPt z) i ↔ ∃ j : Fin (n + 1), j.val < i.val ∧ z j ≠ 0 := by
   constructor
   · intro h
     by_contra! zero
@@ -77,7 +77,7 @@ theorem first_nonzero {n : ℕ} (z : Coordinates n) (hne : z ≠ 0) :
   have inside : j ∈ s := Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩
   exact (not_le_of_gt hj) (Finset.min'_le s j inside)
 
-/-- At time zero each coordinate has weight one. At time one only prefix masses below
+/-- At time zero each coordinate has weight one. At time one only «prefix» masses below
 the cutoff retain positive weights. -/
 def radialWeight (t : unitInterval) (τ e : ℝ) : ℝ :=
   (1 - t.val) + t.val * max (τ - e) 0
@@ -94,31 +94,31 @@ theorem weight_positive (t : unitInterval) {τ : ℝ} (hτ : 0 < τ) : 0 < radia
 
 noncomputable def weighted {n : ℕ} (x : HSpace n) (t : unitInterval) (τ : ℝ) :
     Module.End ℂ (Coordinates n) where
-  toFun z i := (radialWeight t τ (prefix x i.castSucc) : ℂ) * z i
+  toFun z i := (radialWeight t τ («prefix» x i.castSucc) : ℂ) * z i
   map_add' z w := funext fun i => mul_add _ _ _
   map_smul' r z := funext fun i => mul_left_comm _ _ _
 
 theorem weighted_zero {n : ℕ} (x : HSpace n) (τ : ℝ) (z : Coordinates n) :
     weighted x 0 τ z = z := by
   funext i
-  change (radialWeight 0 τ (prefix x i.castSucc) : ℂ) * z i = z i
+  change (radialWeight 0 τ («prefix» x i.castSucc) : ℂ) * z i = z i
   rw [radialWeight_zero, Complex.ofReal_one, one_mul]
 
 theorem weighted_ne_zero {n : ℕ} (z : Coordinates n) (hne : z ≠ 0)
     (t : unitInterval) {τ : ℝ} (hτ : 0 < τ) : weighted (projPt z) t τ z ≠ 0 := by
   obtain ⟨i, hi, before⟩ := first_nonzero z hne
   have hz := prefix_eq_zero z i.castSucc before
-  have hr : (radialWeight t τ (prefix (projPt z) i.castSucc) : ℂ) ≠ 0 := by
+  have hr : (radialWeight t τ («prefix» (projPt z) i.castSucc) : ℂ) ≠ 0 := by
     rw [hz, Complex.ofReal_ne_zero]
     exact (weight_positive t hτ).ne'
   intro eq
   exact (mul_ne_zero hr hi) (congrFun eq i)
 
 theorem weighted_one_mem {n : ℕ} (x : HSpace n) (τ : ℝ) (z : Coordinates n)
-    (a : Fin (n + 1)) (past : ∀ i : Fin (n + 1), a < i → τ ≤ prefix x i.castSucc) :
+    (a : Fin (n + 1)) (past : ∀ i : Fin (n + 1), a < i → τ ≤ «prefix» x i.castSucc) :
     weighted x 1 τ z ∈ flagPlane a := by
   intro i hi
-  change (radialWeight 1 τ (prefix x i.castSucc) : ℂ) * z i = 0
+  change (radialWeight 1 τ («prefix» x i.castSucc) : ℂ) * z i = 0
   rw [radialWeight_one, max_eq_right (sub_nonpos.mpr (past i hi)), Complex.ofReal_zero, zero_mul]
 
 /-- The weighted path varies continuously both in the underlying projector and the cutoff. -/

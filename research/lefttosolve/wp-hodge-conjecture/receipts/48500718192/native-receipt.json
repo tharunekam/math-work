@@ -1,0 +1,184 @@
+{
+  "run": 48500718192,
+  "job": 148994047736,
+  "checked_source": "32d12082d863692d7216fe5e8e9bb1b3607d0d87",
+  "artifact": {
+    "id": 16379739464,
+    "name": "w863-scheme-points-48500718192-1",
+    "size_in_bytes": 35126,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16379739464",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16379739464/zip",
+    "expired": false,
+    "created_at": "2026-12-10T08:17:05Z",
+    "expires_at": "2026-12-24T08:17:04Z",
+    "updated_at": "2026-12-10T08:17:05Z",
+    "digest": "sha256:dc0861e7fd3992854a543fdb5461f073002b00c04990defeb1cc758870065376",
+    "workflow_run": {
+      "id": 48500718192,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w863",
+      "head_sha": "32d12082d863692d7216fe5e8e9bb1b3607d0d87"
+    }
+  },
+  "archive_bytes_independently_replayed": false,
+  "strict_passes": 103,
+  "accepted": [
+    {
+      "module": "W863SchemeZeroLocus",
+      "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863SchemeZeroLocus.lean",
+      "blob": "7841d40e1e8099675251293b9b70fb6a4e8e7ba4",
+      "theorems": [
+        "AlgebraicGeometry.ComplexSchemeLocus.coordinateLocus_iff",
+        "AlgebraicGeometry.ComplexSchemeLocus.zeroLocusHomeomorph_inclusion",
+        "AlgebraicGeometry.ComplexSchemeLocus.span_homogeneousEquations",
+        "AlgebraicGeometry.ComplexSchemeLocus.vector_mem_idealLocus"
+      ],
+      "native": [
+        {
+          "module": "W863SchemeZeroLocus",
+          "args": [
+            "lake",
+            "build",
+            "Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal"
+          ],
+          "exit_code": 0,
+          "stdout": "Build completed successfully (1372 jobs).\n",
+          "stderr": ""
+        },
+        {
+          "module": "W863SchemeZeroLocus",
+          "args": [
+            "lake",
+            "env",
+            "lean",
+            "-DautoImplicit=false",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/W863SchemeZeroLocus.olean",
+            "W863SchemeZeroLocus.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "module": "W863SchemeZeroLocus",
+          "args": [
+            "lake",
+            "env",
+            "lean",
+            "-DwarningAsError=true",
+            "W863SchemeAudit.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "AlgebraicGeometry.ComplexSchemeLocus.coordinateLocus: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.coordinateLocus_iff: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.closedScheme: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.zeroLocusHomeomorph: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.zeroLocusHomeomorph_inclusion: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.homogeneousEquations: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.span_homogeneousEquations: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.vector_mem_idealLocus: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "module": "W863SchemePairs",
+      "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863SchemePairs.lean",
+      "blob": "179919413a061bf5fec175cd216095921daea527",
+      "theorems": [
+        "AlgebraicGeometry.ClosedComplexLocus.mapOfLE_comp",
+        "AlgebraicGeometry.ComplexSchemeLocus.polynomialLocus_antimono",
+        "AlgebraicGeometry.ComplexSchemeLocus.zeroLocusHomeomorph_natural",
+        "AlgebraicGeometry.ComplexSchemeLocus.mk_mem_coordinateLocus",
+        "AlgebraicGeometry.ComplexSchemeLocus.coordinateLocus_union",
+        "AlgebraicGeometry.ComplexSchemeLocus.coordinateLocus_union_of_subset"
+      ],
+      "native": [
+        {
+          "module": "W863SchemePairs",
+          "args": [
+            "lake",
+            "env",
+            "lean",
+            "-DautoImplicit=false",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/W863SchemePairs.olean",
+            "W863SchemePairs.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "module": "W863SchemePairs",
+          "args": [
+            "lake",
+            "env",
+            "lean",
+            "-DwarningAsError=true",
+            "W863SchemeAudit.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "AlgebraicGeometry.ClosedComplexLocus.mapOfLE: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ClosedComplexLocus.mapOfLE_comp: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ClosedComplexLocus.mapOfLE_isClosedImmersion: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.polynomialLocus_antimono: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.equationsInclusion: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.zeroLocusHomeomorph_natural: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.mk_mem_coordinateLocus: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.coordinateLocus_union: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.coordinateLocus_union_of_subset: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "additional_distinct_theorems": 10,
+  "failures": [
+    {
+      "module": "W863RegisteredScheme",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863RegisteredScheme.olean",
+        "W863RegisteredScheme.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863RegisteredScheme.lean:53:4: error: Type mismatch: After simplification, term\n  hx\n has type\n  x ∈ ClosedComplexLocus.locus (ambient n) (polynomialLocus P)\nbut is expected to have type\n  x.underlying ∈ polynomialLocus P\n",
+      "stderr": ""
+    },
+    {
+      "module": "W863ProjectiveDimension",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863ProjectiveDimension.olean",
+        "W863ProjectiveDimension.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863ProjectiveDimension.lean:66:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ↑(polynomialLocus P)\nin the target expression\n  (Over.Hom.left (ClosedComplexLocus.inclusion (ambient n) (polynomialLocus P))) (OrderDual.ofDual x) ∈\n    polynomialLocus P\n\nn : ℕ\nP : Set (Poly n)\nx : (↥(closedScheme P).left)ᵒᵈ\nz : ProjectiveSpectrum (Grading n) := (inclusionToProj P) (OrderDual.ofDual x)\n⊢ (Over.Hom.left (ClosedComplexLocus.inclusion (ambient n) (polynomialLocus P))) (OrderDual.ofDual x) ∈\n    polynomialLocus P\nW863ProjectiveDimension.lean:74:4: error: 'change' tactic failed, pattern\n  (inclusionToProj P) (OrderDual.ofDual x) ≤ (inclusionToProj P) (OrderDual.ofDual y) ↔\n    OrderDual.ofDual y ≤ OrderDual.ofDual x\nis not definitionally equal to target\n  affinePoint x ≤ affinePoint y ↔ x ≤ y\nW863ProjectiveDimension.lean:133:2: error: unsolved goals\ncase q0\nn k : ℕ\nP : Set (Poly n)\nY : Set (HSpace n)\npres : Presents P Y\norigin : ∀ f ∈ Ideal.span P, (eval 0) f = 0\nleft✝ : ProjAlg n Y\nL : Fin (k + 1) → Fin (n + 1) → ℂ\navoids : ∀ (z : Fin (n + 1) → ℂ), z ≠ 0 → projPt z ∈ Y → ∃ j, ∑ i, L j i * z i ≠ 0\ni : Fin (k + 1)\n⊢ constantCoeff (W863Macaulay.linearForm (L i)) = 0\nW863ProjectiveDimension.lean:134:10: error: This simp argument is unused:\n  W863Macaulay.eval_linearForm\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+      "stderr": ""
+    },
+    {
+      "module": "W863BernsteinChains",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863BernsteinChains.olean",
+        "W863BernsteinChains.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863BernsteinChains.lean:20:0: error: automatically included section variable(s) unused in theorem `W863BernsteinChains.image_single`:\n  [NormedSpace ℝ F]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [NormedSpace ℝ F] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW863BernsteinChains.lean:36:0: error: automatically included section variable(s) unused in theorem `W863BernsteinChains.image_preimage`:\n  [NormedSpace ℝ F]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [NormedSpace ℝ F] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n",
+      "stderr": ""
+    }
+  ],
+  "repairs": [
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863RegisteredScheme.lean",
+      "old_blob": "e65164eb06a1f37c712791a71e514a54bf77fac4",
+      "why": "Expose ClosedComplexLocus.locus membership as underlying point membership before substitution.",
+      "status": "proposed, native unverified"
+    }
+  ],
+  "canonical_H2": "HTTP 404; site pending and receipt inaccessible; existing intake retained"
+}

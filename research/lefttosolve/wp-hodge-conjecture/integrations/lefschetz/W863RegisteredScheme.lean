@@ -50,7 +50,9 @@ theorem range_matrixPoint (P : Set (MvPolynomial (Fin (n + 1)) ℂ))
     obtain ⟨v, hv⟩ := surjective_vectorToComplexPoint x
     apply (W863SchemeProjectors.mem_iff_zero_coordinates P hY x).mpr
     refine ⟨v.val, v.property, hv, (vector_mem_polynomialLocus v.val v.property P hP).mp ?_⟩
-    simpa only [hv] using hx
+    change x.underlying ∈ polynomialLocus P at hx
+    rw [hv]
+    exact hx
   · intro hM
     obtain ⟨v, hv, hproj, eqs⟩ := (hY M).mp hM
     have hx : vectorToComplexPoint v hv ∈ ClosedComplexLocus.locus (ambient n) (polynomialLocus P) :=
