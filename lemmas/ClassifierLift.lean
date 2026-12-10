@@ -135,13 +135,14 @@ theorem hits_inter_card (h : ValidInc 35 R) (hs : Five R S)
   let f := fun x => through R S x ∩ hits R S b
   have eq : hits R S a ∩ hits R S b = (groupAt R a).biUnion f := by
     ext z
-    rw [mem_inter, mem_biUnion]
     constructor
-    · rintro ⟨hza, hzb⟩
+    · intro hz
+      obtain ⟨hza, hzb⟩ := mem_inter.mp hz
       obtain ⟨x, hx, hxz⟩ := mem_biUnion.mp hza
-      exact ⟨x, hx, mem_inter.mpr ⟨hxz, hzb⟩⟩
-    · rintro ⟨x, hx, hxz⟩
-      exact ⟨mem_biUnion.mpr ⟨x, hx, (mem_inter.mp hxz).1⟩, (mem_inter.mp hxz).2⟩
+      exact mem_biUnion.mpr ⟨x, hx, mem_inter.mpr ⟨hxz, hzb⟩⟩
+    · intro hz
+      obtain ⟨x, hx, hxz⟩ := mem_biUnion.mp hz
+      exact mem_inter.mpr ⟨mem_biUnion.mpr ⟨x, hx, (mem_inter.mp hxz).1⟩, (mem_inter.mp hxz).2⟩
   have dj : (groupAt R a : Set Vertex35).PairwiseDisjoint f := by
     intro x hx y hy hxy
     apply Finset.disjoint_left.mpr
@@ -245,8 +246,93 @@ theorem fiber_card (h : ValidInc 35 R) (hs : Five R S)
         · have hx' := mem_singleton.mp hx
           subst x
           exact mem_sdiff.mpr ⟨hb, fun hm => hn (Or.inr (mem_filter.mp hm).2)⟩
-      · rw [label_card h hs hz, Finset.card_pair hab]
+      · exact le_of_eq (by rw [label_card h hs hz, Finset.card_pair hab])
   rw [eq, omitting_card h hs ha hb hab]
+
+/-- Projected labels of lines through one noncentral point are disjoint:
+the partner's label is precisely the original three colors minus the
+color of that point. -/
+theorem partner_label (h : ValidInc 35 R) (hs : Five R S)
+    {a x z w : Vertex35} (ha : a ∈ S) (hx : x ∈ groupAt R a)
+    (hz : z ∈ through R S x) (hw : w ∈ through R S x) (hne : z ≠ w) :
+    label R S w = (colors R S z).erase a := by
+  symm
+  apply Finset.eq_of_subset_of_card_le
+  · intro b hb
+    obtain ⟨hba, hbc⟩ := mem_erase.mp hb
+    have hbs := (mem_filter.mp hbc).1
+    apply mem_sdiff.mpr
+    refine ⟨hbs, ?_⟩
+    intro hb'
+    obtain ⟨l, hl⟩ := card_eq_one.mp (cross_through_singleton h hs ha hbs hba.symm hx)
+    have hzl : z ∈ through R S x ∩ hits R S b :=
+      mem_inter.mpr ⟨hz, (mem_filter.mp hbc).2⟩
+    have hwl : w ∈ through R S x ∩ hits R S b :=
+      mem_inter.mpr ⟨hw, (mem_filter.mp hb').2⟩
+    rw [hl, mem_singleton] at hzl hwl
+    exact hne (hzl.trans hwl.symm)
+  · apply le_of_eq
+    rw [label_card h hs (through_iff.mp hw).2, card_erase_of_mem (color_of_incident ha hx hz),
+      colors_card h hs (through_iff.mp hz).2]
+
+theorem projected_disjoint (h : ValidInc 35 R) (hs : Five R S)
+    {z w : Vertex35} (hz : z ∈ transversals R S) (hw : w ∈ transversals R S)
+    (hedge : linked (fun l p => R p l) z w) :
+    Disjoint (label R S z) (label R S w) := by
+  obtain ⟨hne, x, hxz, hxw⟩ := hedge
+  obtain ⟨a, ha, hx⟩ := incident_group h hs hz hxz
+  rw [partner_label h hs ha hx (through_iff.mpr ⟨hxz, hz⟩)
+    (through_iff.mpr ⟨hxw, hw⟩) hne]
+  apply Finset.disjoint_left.mpr
+  intro b hb hb'
+  exact (mem_sdiff.mp hb).2 (mem_erase.mp hb').2
+
+/-- The local covering property: for each neighboring Petersen label
+there is exactly one incident neighbor in the corresponding fiber. -/
+theorem unique_lift (h : ValidInc 35 R) (hs : Five R S) {z : Vertex35}
+    (hz : z ∈ transversals R S) {Q : Finset Vertex35} (hq : Q ⊆ S)
+    (hsize : Q.card = 2) (hd : Disjoint (label R S z) Q) :
+    ∃! w, w ∈ fiber R S Q ∧ linked (fun l p => R p l) z w := by
+  have sub : Q ⊆ colors R S z := by
+    intro b hb
+    by_contra miss
+    exact Finset.disjoint_left.mp hd (mem_sdiff.mpr ⟨hq hb, miss⟩) hb
+  have one : (colors R S z \ Q).card = 1 := by
+    rw [card_sdiff_of_subset sub, colors_card h hs hz, hsize]
+  obtain ⟨a, ha⟩ := card_eq_one.mp one
+  have hm : a ∈ colors R S z \ Q := by rw [ha, mem_singleton]
+  obtain ⟨hac, han⟩ := mem_sdiff.mp hm
+  have hsa := (mem_filter.mp hac).1
+  have eq : Q = (colors R S z).erase a := by
+    apply Finset.eq_of_subset_of_card_le
+    · intro b hb
+      exact mem_erase.mpr ⟨fun he => han (he ▸ hb), sub hb⟩
+    · exact le_of_eq (by rw [card_erase_of_mem hac, colors_card h hs hz, hsize])
+  obtain ⟨x, hx, hxz⟩ := mem_biUnion.mp (mem_filter.mp hac).2
+  have one' : ((through R S x).erase z).card = 1 := by
+    rw [card_erase_of_mem hxz, through_card h hs hsa hx]
+  obtain ⟨w, hw⟩ := card_eq_one.mp one'
+  have hmw : w ∈ (through R S x).erase z := by rw [hw, mem_singleton]
+  obtain ⟨hwz, hxw⟩ := mem_erase.mp hmw
+  have hwq := (partner_label h hs hsa hx hxz hxw hwz.symm).trans eq.symm
+  refine ⟨w, ⟨mem_filter.mpr ⟨(through_iff.mp hxw).2, hwq⟩, hwz.symm,
+    x, (through_iff.mp hxz).1, (through_iff.mp hxw).1⟩, ?_⟩
+  rintro u ⟨hu, hzu, y, hyz, hyu⟩
+  obtain ⟨hut, huq⟩ := mem_filter.mp hu
+  obtain ⟨b, hb, hy⟩ := incident_group h hs hz hyz
+  have hbc := color_of_incident hb hy (through_iff.mpr ⟨hyz, hz⟩)
+  have hbq : b ∉ Q := by
+    rw [← huq]
+    intro hmem
+    exact (mem_sdiff.mp hmem).2 (color_of_incident hb hy (through_iff.mpr ⟨hyu, hut⟩))
+  have hba : b ∈ colors R S z \ Q := mem_sdiff.mpr ⟨hbc, hbq⟩
+  rw [ha, mem_singleton] at hba
+  subst b
+  have hyx := transversal_group_unique h hsa hz hy hx hyz (through_iff.mp hxz).1
+  subst y
+  have umem : u ∈ (through R S x).erase z :=
+    mem_erase.mpr ⟨hzu.symm, through_iff.mpr ⟨hyu, hut⟩⟩
+  rwa [hw, mem_singleton] at umem
 
 end Cage70.Petersen
 
@@ -256,3 +342,6 @@ end Cage70.Petersen
 #print axioms Cage70.Petersen.omitting_card
 #print axioms Cage70.Petersen.colors_card
 #print axioms Cage70.Petersen.fiber_card
+#print axioms Cage70.Petersen.partner_label
+#print axioms Cage70.Petersen.projected_disjoint
+#print axioms Cage70.Petersen.unique_lift
