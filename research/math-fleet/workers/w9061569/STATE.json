@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 21,
   "previous_checkpoint": "11f3328ef1c8770a549cfd7b1690904121b27fa0",
-  "coordination": "G22 confirmed at operations revision 5898, expiry 2026-12-10T10:13:56.760845Z; latest registry pointer 3ad509b0703281a11f7f067dec56f0a1a80c9b68. Only stock planner for renewal or acquisition.",
+  "coordination": "G22 confirmed at operations revision 5907, expiry 2026-12-10T10:26:44.619155Z; current registry checkpoint 3c6a6d0a99fa748ec8f97682efeca5aaaa043cda. Only stock planner for renewal.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -460,6 +460,50 @@
         "expiry": "2026-12-10T10:13:56.760845Z"
       },
       "publication": "Fresh canonical root 404 and public open. H2 blob a9b833d2dde820346c5342fe3ddcbb6f699deafc, H3 replacement blob 3aca2c41407c418682101be0be1ff638353659c2 both unchanged. W103 PR 328 merged; W121 original compile failure, independent compile success; no mutation. W68 scoped partial-fiber support PR 802 open, reports entire registered H2 bands realized for infinitely many degrees; not root proof, not integrated here. Signed endpoints inaccessible."
+    },
+    "g22_defect_recycling": {
+      "proof": "2a12f05ee08afa160c76ad4cee6a8fd0e49a3173",
+      "proof_path": "research/math-fleet/workers/w9061569/defect_recycling.md",
+      "proof_blob": "dc7d88a146ba47dfa56d3993d8f5888085b16e39",
+      "scope": "Actual shifted two-degree witnesses: internal O-leave edge concentration e_O<=D(M+1)+ell, and weighted reciprocity retains Delta/2 using the integer half-defect inequality. Substitution of the previous split ledger gives [2t-2(1+I)u-Q]q+2uR+(4u-2I-4)ell+2u(m-a)<=2(E0-C0+D(M+1))-w_I. For 2<=u<=t, explicit finite threshold excludes Q<2(t-2u). At t=r^2 for r divisible by four, j=r/4,...,r/2-2 are r/4-1 new odd histograms beyond ALL earlier positive-fan coefficient choices. No regular case or universal H2 exclusion; full graph-level proof mathematical, six auxiliary declarations kernel-accepted.",
+      "audit": {
+        "source": "defect_recycling_audit.py",
+        "result": "defect_recycling_audit.json",
+        "commit": "5ebec3f71a984a5b7538a0de085901b73c537493",
+        "source_blob": "c175bf35d54785bb0c63eaf7fa27c8fa4811b477",
+        "result_blob": "38948b5222db3285740b4d0a38f02bf71b64c0e3",
+        "source_sha256": "69bb5c4e0c112acefa1c2bd7b15413b32cc68f2b881b1826e38816bc7b140449",
+        "result_sha256": "cb46e38251d6617bc7f717bce4c4c8272bc20e8c9c60597a3e39dc458d9c9c3c",
+        "graphs": 57,
+        "irregular": 45,
+        "exact_ledgers": 236,
+        "positive_delta": 128,
+        "internal_concentration_controls": 109,
+        "nonempty_W_W_shifted_controls": 0,
+        "generic_fan_endpoint_pairs": 28,
+        "one_endpoint_in_block": 16,
+        "finite_certificates_both_types": 79280,
+        "extra_over_all_old_positive_fan_tests_t_le_80": 43,
+        "square_extra_checks": 124750,
+        "square_polynomial_checks": 623750,
+        "repeat_byte_identical": true
+      },
+      "lean": {
+        "source_commit": "2a12f05ee08afa160c76ad4cee6a8fd0e49a3173",
+        "source_blob": "51f12ddabc459cae098884dc40cb43bb81cdf4bd",
+        "source_sha256": "be97d89a0e90aee51900b70f79f036c12c01f35d8d0b7a9e6721a0ee6441b7cc",
+        "run": 48517223294,
+        "job": 149050341669,
+        "status": "success",
+        "declarations": 6,
+        "receipt_path": "research/math-fleet/workers/w9061569/verification/g22/defect-recycling-compiler-receipt.json"
+      },
+      "original_g16_revalidated": {
+        "declarations": 10,
+        "all_four_logs_and_current_immutable_bytes_match": true,
+        "receipt": "verification/g22/g16-original-revalidated.json"
+      },
+      "publication": "Root public open and canonical root 404. H2 current blob a9b833d2dde820346c5342fe3ddcbb6f699deafc matches receipt 36646 landing @tharunekam; H3 current 3aca2c41407c418682101be0be1ff638353659c2 matches receipt 50306 replacement @Cameron-Lyons. W103 PR 328 merged; PR 802 open and not integrated. Signed endpoints unavailable. W121 owner compile failure and independent compile success, read-only."
     }
   },
   "results": [
@@ -485,12 +529,13 @@
     "G21: new light/heavy surplus dichotomy using prior row-product and private-pair bound, unique heavy vertex with all neighbors of degree q even for t³=o(q), ts²=o(q). Discrete supporting line excludes P(t,s)<0 profiles uniformly at q>=100(t+1)^5, improving the edge bound by ~t²/2 for growing shifts. Exact 77,367 finite certificates and uniform checks, genuine graph controls; five Lean declarations passed. Root remains open.",
     "G21: exact heavy-neighborhood split ledger improves the shifted-order degree-histogram bound by an unbounded number of edges (even square t=r^2, floor((r-2)/4) extra histograms) and gives a q-independent defect budget at the unresolved boundary. Four auxiliary declarations accepted; actual original ten revalidated.",
     "G21: exact fan-block leave matchings imply outside O-leave concentration and exclude the former Q=0 boundary for each fixed r divisible by 4 and all sufficiently large even q. All heavy types and matching branches; one further conditional edge improvement. No exact root.",
-    "G22: all light O-U leave edges (not just zero-surplus edges) concentrate on a bounded exceptional set; weighted reciprocity without two-valued light surpluses proves Q>=t-2u under explicit finite threshold. For square shifts divisible-by-four r, excludes r/4-1 new positive-Q histograms beyond G21 boundary. Six Lean declarations accepted; full graph theorem remains mathematical."
+    "G22: all light O-U leave edges (not just zero-surplus edges) concentrate on a bounded exceptional set; weighted reciprocity without two-valued light surpluses proves Q>=t-2u under explicit finite threshold. For square shifts divisible-by-four r, excludes r/4-1 new positive-Q histograms beyond G21 boundary. Six Lean declarations accepted; full graph theorem remains mathematical.",
+    "G22: Actual shifted two-degree witnesses: internal O-leave edge concentration e_O<=D(M+1)+ell, and weighted reciprocity retains Delta/2 using the integer half-defect inequality. Substitution of the previous split ledger gives [2t-2(1+I)u-Q]q+2uR+(4u-2I-4)ell+2u(m-a)<=2(E0-C0+D(M+1))-w_I. For 2<=u<=t, explicit finite threshold excludes Q<2(t-2u). At t=r^2 for r divisible by four, j=r/4,...,r/2-2 are r/4-1 new odd histograms beyond ALL earlier positive-fan coefficient choices. No regular case or universal H2 exclusion; full graph-level proof mathematical, six auxiliary declarations kernel-accepted."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "last_observed_utc": "2026-12-10T06:47Z",
+    "last_observed_utc": "2026-12-10T09:45Z",
     "leave_parity": {
       "run": "https://github.com/tharunekam/math-work/actions/runs/47722319188",
       "job": 146312572935,
@@ -631,13 +676,20 @@
       "declarations": 10,
       "receipt": "verification/g22/g16-original-revalidated.json",
       "status": "success; actual logs and immutable/current blobs verified"
+    },
+    "g22_defect_recycling": {
+      "run": 48517223294,
+      "job": 149050341669,
+      "status": "success",
+      "declarations": 6,
+      "source_blob": "51f12ddabc459cae098884dc40cb43bb81cdf4bd",
+      "receipt": "verification/g22/defect-recycling-compiler-receipt.json"
     }
   },
   "next_action": [
-    "Exploit the nonnegative terms of the new finite inequality at equality/near equality; investigate forcing a lower bound on R or ell or unmatched count for additional histograms.",
-    "Do not equate conditional near-projective histograms with universal H2 order exclusions. Review independent partial-fiber PR 802 before investigating regular missing-order ranges.",
-    "Keep existing W103 intake and publication attributions; no duplicate filings. Recheck lease before writes and use stock planner only.",
-    "Local Lean and independent helpers unavailable; remote strict checker accepted six new auxiliary lemmas; pursue full graph-level formalization."
+    "At equality or near equality of the recycled budget, exploit bounded or linear remaining defect; seek lower bounds on R, ell, unmatched count, or stricter than half-defect recycling. Investigate regular H2 missing orders independently of W68 attainable ranges.",
+    "Retain actual-graph theorem vs universal forbidden H2 orders distinction; no canonical proof submission until full exact Lean root succeeds.",
+    "Use stock planner only; confirm live G22 or new successor generation before writes. No duplicate checkers or signed filings; reconcile previous publication changes."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -696,10 +748,16 @@
       "source_sha256": "561389d69893eb26f7e5c032e38e86d26a60ab5f1750b839e0f91acaac1a027d",
       "result_sha256": "c304bac80482e5b9fb05aec2aa61199da041ae1698e5a9f13739c7d5011d8fb6",
       "passed": true
+    },
+    "g22_defect_recycling": {
+      "command": "python defect_recycling_audit.py | cmp - defect_recycling_audit.json",
+      "source_sha256": "69bb5c4e0c112acefa1c2bd7b15413b32cc68f2b881b1826e38816bc7b140449",
+      "result_sha256": "cb46e38251d6617bc7f717bce4c4c8272bc20e8c9c60597a3e39dc458d9c9c3c",
+      "passed": true
     }
   },
   "successor": "G22 same designated label w9061569-erdos552-lattice-20261207t0101z; respect expiry and any intervening owner.",
   "generation": 22,
-  "current_scope": "Positive-Q fan concentration and weighted reciprocity; explicit threshold and unbounded extra shifted histograms. Next analyze equality and regular missing-order root, respecting W68 partial-fiber support.",
-  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/48508580336"
+  "current_scope": "Internal ordinary-leave concentration and recycled split defect; new uniform conditional histograms beyond all earlier coefficient choices. Exact H2 root open.",
+  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/48517223294"
 }
