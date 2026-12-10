@@ -9,6 +9,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: erdos1052-full-registered-h3
+  cancel-in-progress: false
 jobs:
   stock:
     if: github.repository == 'tharunekam/math-work'
@@ -16,7 +19,8 @@ jobs:
     timeout-minutes: 240
     env:
       PARENT: Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1
-      PIN: 42528211a260008d77f34ba3f93b0ca4f8bc0bbb
+      PIN: 679604ac18d66967a381c1e89c5b0d2c67712bf9
+      GIT_OPTIONAL_LOCKS: '0'
     steps:
       - name: Read the candidate at the triggering commit
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -79,7 +83,13 @@ jobs:
           grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../result/lean-version.txt
           lake exe cache get > ../result/cache.log 2>&1 || { tail -50 ../result/cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-      - name: Verify the prime subproofs and the full registered target
+      - name: Record runner resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          { nproc; free -b; df -B1 "$GITHUB_WORKSPACE"; } | tee result/runner-resources.txt
+      - name: Warm exact ancestors and run the unchanged checker
+        timeout-minutes: 210
         run: bash candidate/verification/erdos1052/witeg-forest/numeric-primes-58f9/stock.sh
       - name: Preserve checker logs and verdict
         if: always()
