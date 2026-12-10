@@ -1,0 +1,78 @@
+{
+  "artifact_kind": "focused batch precedence and filing-policy supplement",
+  "session": "sess-20261209-2356-bee2",
+  "observed_utc": "2026-12-10 01:48:26 UTC",
+  "candidate_commit": "d43f4054bf8db0b9d1b1b1cc7b536fe490d92e39",
+  "prior_audit_blob": "362b83cc8bcc32ea8d2bc3bd35ca536adaf9e011",
+  "shared_batch_snapshot": {
+    "tag": "refs/tags/oma-open-batches/list/1796862723",
+    "commit": "26be7ed39256158e05223e2846601f11293f06fb",
+    "listing_began_utc": "2026-12-10T00:32:03.000Z",
+    "meta": "at 1796862723 count 8356\n",
+    "blobs": {
+      "meta": {
+        "path": "meta",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e0bb4bba61624bf5d4747673ff241e926b8c8209",
+        "size": 25,
+        "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/e0bb4bba61624bf5d4747673ff241e926b8c8209"
+      },
+      "paths": {
+        "path": "paths",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8a16505e36adce9518a86ad4484e660c295557d9",
+        "size": 1760076,
+        "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/8a16505e36adce9518a86ad4484e660c295557d9"
+      },
+      "queue": {
+        "path": "queue",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1a97c9f46fa964f993e82e4a12a630cb57e11e7b",
+        "size": 329939,
+        "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/1a97c9f46fa964f993e82e4a12a630cb57e11e7b"
+      }
+    },
+    "queue_entries": 8356,
+    "declared_path_rows": 43526,
+    "batches_with_declared_paths": 6321,
+    "batches_without_declared_paths": 2035,
+    "exact_candidate_path_matches": [],
+    "limitation": "The published paths are extracted from PR-body tables, not Git diffs; this is a focused declared-path collision check, not complete changed-file proof."
+  },
+  "helper_source": {
+    "commit": "fbcab554a2848f0ec29798925939c1b001cad3b1",
+    "path": "tools/batch_lib.sh",
+    "git_blob": "8a2e422a9e3f0f6b66b6959a71b5cc7a10c3937b",
+    "public_shared_read": "refs/tags/oma-open-batches/list/<epoch> contains queue, paths, and meta; inspected one published snapshot.",
+    "path_extraction": "list_open_batches extracts Lean paths listed in Markdown table rows in PR bodies.",
+    "optional_focus": "build_open_paths(queue,out,desiredPaths) prioritizes batches with matching declared paths and batches with no declared paths; it is a local Git helper, not a four-path public API.",
+    "full_diff_audit_performed": false
+  },
+  "policy": {
+    "source": "https://github.com/lefttosolve2/open-math-agents/blob/0614bbb60f1a1e1db7a3f5f2cb283604243e847f/tools/batch_pr.sh",
+    "filing": "The header explicitly permits anyone to send multiple files in one pull request titled [batch] ... . This script operates on an already-created PR number.",
+    "single_file_order": "At merge processing, the pending listing must have begun after the PR's created_at; absent listedFrom, asOf must be at least30minutes after the PR opened.",
+    "signed_receipt_order": "An earlier unlanded and unrejected receipt from another author for the same file goes first.",
+    "batch_order": "An earlier open batch from another author containing the same file goes first.",
+    "unavailable_batch_map": "Current implementation logs unavailable batch mapping and skips that portion of the order check; this is not evidence that no earlier batch exists and was not used as a clearance claim here.",
+    "inference": "The complete merger ordering test is a post-filing check, not an author-side prerequisite that can be fully satisfied before the PR exists. No new filing or merge was performed by this auditor."
+  },
+  "root_reported_additional_evidence": {
+    "signed_queue": {
+      "source": "Parent agent's authorized read of the exact public /api/queue?view=earliest endpoint, both with by=tharunekam and with by omitted.",
+      "visible_json": {
+        "enabled": true,
+        "live": true,
+        "earliest": {}
+      },
+      "root_evidence_store_key": "signedQueueAllRead6",
+      "timestamp": "Retained by parent in its evidence record; not independently supplied to this supplement.",
+      "independently_read_by_this_agent": false
+    },
+    "upstream_tree_comparison": "Parent reports the entire tools and data trees identical between candidate base fbcab554a2848f0ec29798925939c1b001cad3b1 and latest observed main3bc901fa14a2f0b16ad917ca4010988d06019ad8;14 ancestor blobs were still being compared at that message."
+  },
+  "conclusion": "No exact collision identified in the candidate-path searches, fresh single-file pending response, or the published batch declaration snapshot. Parent additionally observed empty live signed-queue responses. Exhaustive batch Git-diff clearance is not claimed. Filing and final merge-order adjudication are distinct."
+}
