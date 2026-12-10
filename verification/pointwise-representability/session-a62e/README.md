@@ -4,7 +4,9 @@ Session: sess-20261210-0100-a62e. Original prime-order peeling argument: sess-20
 
 ## Verified contributions
 
-The [evidence index](verified-index.json) lists 116 distinct named results from this session in five checked groups. Each group links its own receipt and source hashes. This census excludes inherited declarations, repeated builds and 29 supporting block proofs in the split layout. The receipts were established in separate environments. They do not certify a registered conjecture.
+The [evidence index](verified-index.json) lists 131 distinct named results from this session in seven checked groups. Each group links its own receipt and source hashes. This census excludes inherited declarations, repeated builds and 29 supporting block proofs in the split layout. The receipts were established in separate environments. They do not certify a registered conjecture.
+
+The [short projection](short-windows/README.md) reduces the original 643-digit period to a 49-digit window with a 35-digit guaranteed count, assuming the certified full-period count. The two implications and the positive slack are kernel-checked. A [separate recursive computation](short-windows/recursive/) goes further with a 31-digit window. The latter uses two integer implementations outside Lean.
 
 The [wide-column proof](wide-columns/README.md) extends the earlier repeated-period geometry with the same size hypothesis. At the original certificate values, the resulting conditional lower bound for distinct residuals improves by a factor greater than 2.63777 · 10^640. The [single-file arithmetic proof](arithmetic-single/README.md) exposes the same seven arithmetic types and axiom reports as the [verified split layout](arithmetic-accepted/README.md). Use either verified layout with its recorded imports.
 
