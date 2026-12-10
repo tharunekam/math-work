@@ -62,9 +62,11 @@ theorem edges_of_names {p q : Equiv.Perm V} (hp : Names short t u p)
     rw [hp.root, hq.one i]
     exact t.first i
   · intro j
+    change R (p (Fin.ofNat 35 (4+j.val))) (q (Fin.ofNat 35 (1+(up j).val))) = true
     rw [hp.two j, hq.one (up j)]
     exact t.second j
   · intro k
+    change R (p (Fin.ofNat 35 (4+(down k).val))) (q (leaf short k)) = true
     rw [hp.two (down k), hq.three k]
     exact t.third k
 
