@@ -1,6 +1,6 @@
 """Produce exactly the submitted H2 file, ready for the stock tools/check.sh."""
 from pathlib import Path
-import json, re, sys
+import hashlib, json, re, sys
 
 BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE/"monolith"))
@@ -28,6 +28,9 @@ def proof():
         inputs[name] = hash_bytes(src.encode())
         body += "\n" + trim(name,src)
     body += solution
+    for theorem in ("root_with_distant_line", "nonmatching_root_of_collision", "classify_five",
+                    "classify_unbased", "has_start", "exhaustive", "OMA.solution"):
+        assert re.search(r"^theorem " + re.escape(theorem) + r"\b", body, re.M), theorem
     assert len(body.encode()) <= 512 * 1024, len(body.encode())
     assert not re.search(r"\b(sorry|admit|axiom|native_decide|unsafe|sorryAx)\b",body)
     return body,inputs
@@ -42,6 +45,7 @@ if __name__=="__main__":
         path="proofs/"+name,
         bytes=len(body.encode()),
         source_sha256=hash_bytes(body.encode()),
+        git_blob=hashlib.sha1(b"blob " + str(len(body.encode())).encode() + b"\0" + body.encode()).hexdigest(),
         inputs=inputs
     )
     print(name, report["bytes"],report["source_sha256"])
