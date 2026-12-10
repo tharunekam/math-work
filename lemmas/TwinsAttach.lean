@@ -81,7 +81,7 @@ theorem Trees.fix (t : Trees b R) (r : Perms)
     exact t.one s i
   · intro s j
     rw [renamed_side, Bool.not_not]
-    change side R (!s) (r (!s) (Fin.ofNat 35 (1+(up j).val))) (r s (Fin.ofNat 35 (4+j.val))) = true
+    change side R (!s) (r (!s) (Fin.ofNat 35 (1+(Cage70.Twins.up j).val))) (r s (Fin.ofNat 35 (4+j.val))) = true
     rw [first, second]
     exact t.two s j
   · intro s i
