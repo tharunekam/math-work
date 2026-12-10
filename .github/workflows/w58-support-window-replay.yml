@@ -1,11 +1,11 @@
-name: W58 exact same-axis priced repair closure replay
+name: W58 exact cross-axis first-touch deletion budget replay
 on:
   push:
     branches: [verify/w58-support-window-20261208]
     paths:
       - .github/workflows/w58-support-window-replay.yml
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_same_axis_closure.js
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_same_axis_closure.json
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_cross_axis_first_touch.js
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_cross_axis_first_touch.json
 permissions:
   contents: read
 jobs:
@@ -26,12 +26,12 @@ jobs:
       - name: Check pins and replay exact integer arithmetic
         shell: pwsh
         run: |
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_same_axis_closure.js') -ne '6509bfa5f845a53a4f201789c795b800baf0fec1') { throw 'source pin mismatch' }
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_same_axis_closure.json') -ne '683320342935e0bf8faf99d6a02d40482ecf0c22') { throw 'expected pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_cross_axis_first_touch.js') -ne '1b97f58f3e70dd41db6a1ca8e7d8a3a097c2d457') { throw 'source pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_cross_axis_first_touch.json') -ne 'eec128c8b4ae07ae605b755513c075c08bc6c63b') { throw 'expected pin mismatch' }
           node --version
           $receipt = Join-Path $env:RUNNER_TEMP 'w58-conflict-degree'
           New-Item -Type Directory $receipt | Out-Null
-          $names = @('priced_same_axis_closure')
+          $names = @('priced_cross_axis_first_touch')
           foreach ($name in $names) {
             $source = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.js'
             $expected = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.json'
