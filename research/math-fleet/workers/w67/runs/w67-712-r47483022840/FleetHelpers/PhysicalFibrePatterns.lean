@@ -56,10 +56,11 @@ theorem mem_iff_full_fibres (f : V → W) (H : Finset (Finset W))
     have out := hall i (show 2 ≤ (e.filter (fun x => f x = i)).card by rwa [hA])
     rwa [hA,hT] at out
 
-/-- For distinct multiplicities, the cardinalities of the recovered
+/- For distinct multiplicities, the cardinalities of the recovered
 fibres determine the orientation, even when both ordered colour pairs
 are present. Thus no artificial orientation restriction is necessary
 for a pure (a,b) contribution with a≠b. -/
+omit [Fintype V] in
 theorem pairEncode_injective_of_ne_sizes (f : V → W)
     (J : Finset (W × W)) (P Q : W × W → Finset (Finset V))
     {a b : ℕ} (different : a ≠ b) (pa : 0 < a) (pb : 0 < b)
@@ -131,6 +132,7 @@ theorem pairEncode_injective_of_ne_sizes (f : V → W)
   subst U
   rfl
 
+omit [Fintype V] in
 theorem pairFamily_card_of_ne_sizes (f : V → W)
     (J : Finset (W × W)) (P Q : W × W → Finset (Finset V))
     {a b : ℕ} (different : a ≠ b) (pa : 0 < a) (pb : 0 < b)
