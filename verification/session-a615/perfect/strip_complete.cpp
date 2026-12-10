@@ -450,7 +450,7 @@ void extend(const G& g,int d,int stage){
    if(pop(b.n[y])==3||pop(b.n[v])==3||(b.within(v,7)&one(y)))continue;
    b.add(v,y);
   }
-  if(mode>=3&&!canon(d+1))continue;
+  if((mode==3||mode==4)&&!canon(d+1))continue;
   attempts[d+1]++;
   if(!viable(b,d+1)){prune[d+1]++;continue;}
   advance(b,d+1);
