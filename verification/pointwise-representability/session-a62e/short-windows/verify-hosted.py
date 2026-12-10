@@ -14,7 +14,7 @@ MAX_SELECTED=850*1024*1024
 BINARIES={"lean":"e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
           "leanchecker":"84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"}
 DEPS=[["SunPeelingCertificateA639","31e34dbb582fbcb5bdc3c6e7d263b9905ffbdc1f"]]
-CANDIDATE="5bf7bba1263da8ed9eb9302ff9b6b168765baee4"
+CANDIDATE="f381773ac2b2fd9e6a8167acf7205de95cc4686c"
 FLAGS=["-j1","-DautoImplicit=false","-DrelaxedAutoImplicit=false","-DwarningAsError=true","-DElab.async=false","-DmaxHeartbeats=4000000","-DmaxRecDepth=4096","--json"]
 now=time.monotonic()
 def emit(label,obj): print(label,json.dumps(obj,ensure_ascii=True,separators=(",",":")),flush=True)

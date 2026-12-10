@@ -178,7 +178,8 @@ theorem project {N L x : Nat} {f : Nat → Nat} (rs : List Row)
     · have safe : ∀ r ∈ rs, (x % N + t * N) % r.2 ≠ f r.1 % r.2 := by
         have h := ht'.2
         simp [test, denied, hit] at h
-        exact h
+        rintro ⟨p, m⟩ hr
+        exact h p m hr
       exact safe
 
 def stride : Nat := 573171395685885557165269008507645730451077875
