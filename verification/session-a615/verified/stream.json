@@ -1,0 +1,87 @@
+{
+  "session_id": "sess-20261210-0059-a615",
+  "worker_commit": "445fcef40a474555e9654170877e1741051b80f6",
+  "status": "KERNEL_VERIFIED_STREAMING_SUBTREE",
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "scope": "The exact producer and all 632 compact entries compile. A 191-node subtree has one model and an independent kernel check. The 32769-token boundary probe verifies the packed block count and trailing word. The entire candidate is emitted, not claimed verified.",
+  "source_bytes": 439393,
+  "candidate_sha256": "13a9aa47e106397c606cc5d60d9cae0a88987ab78375878129f2423afc37c2b7",
+  "fixture": {
+    "session_id": "sess-20261210-0059-a615",
+    "mask": 4458,
+    "nodes": 191,
+    "models": 1,
+    "subtree_start": 61169,
+    "source_state": "⟨0x20000404040000080b00000400a0000008010003000020001800020000c000400006000400003000800001800800000c0100000061900000000e000000007000000005800000008c000000086000000103000000100000000200000000200000400400000000400000000800000000800002001000000001000000002000000002000010004000000004000100008000000008000200010000, 0x20000401080000080980000010c000000001810000000c200000006200000003400000001c00000000e000000013000000011800000020c000000206000000403000000401800000800c00000800600001000308000000010000000010000000420000000020000000440000000040000002080000000080000002100000000100000040200000000200000000400000000400000200800000, 0x1c000000038000000048000030f50000007e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 0x1c000030034000000060000000030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000010000000000000000000000000040000000080000000300000000600000000c0000000180000000⟩",
+    "remaining_fuel": 74
+  },
+  "workflow_run": 48457903405,
+  "job": 148850580975,
+  "conclusion": "success",
+  "artifact": {
+    "id": 16361271092,
+    "name": "e64-a615-stream-445fcef40a474555e9654170877e1741051b80f6",
+    "sha256": "1552de8159a80169fad84dfa7a9c991d3c38a56f86f05ab19c5b55fa838c10d9",
+    "bytes": 1150733,
+    "encoding": "concatenate files in order, then decode standard Base64 to obtain the authenticated ZIP",
+    "parts": [
+      "verification/session-a615/verified/stream-archive/part00.b64",
+      "verification/session-a615/verified/stream-archive/part01.b64",
+      "verification/session-a615/verified/stream-archive/part02.b64"
+    ]
+  },
+  "modules": {
+    "CompactStreamCore": {
+      "status": "VERIFIED",
+      "command": [
+        "lean",
+        "-o",
+        "CompactStreamCore.olean",
+        "CompactStreamCore.lean"
+      ],
+      "source_sha256": "9b92605ad83282ad8e6278b3c715ab9dd2ad15aac90e2a61d62746703df932a6",
+      "seconds": 6.03,
+      "objects": {
+        "CompactStreamCore.olean": "b777dd01eb5ad112caeab20aaf0282ee0d3de5bae3fa06958e5cba1c5815e8aa"
+      },
+      "axioms": {},
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "exit_status": 0,
+      "stdout": ""
+    },
+    "StreamPositive": {
+      "status": "VERIFIED",
+      "command": [
+        "lean",
+        "-o",
+        "StreamPositive.olean",
+        "StreamPositive.lean"
+      ],
+      "source_sha256": "3166fa89131a880d6dd854ac0811b552c13ab444ca1a01f3095858e4759b9f59",
+      "seconds": 6.23,
+      "objects": {
+        "StreamPositive.olean": "e2554d8a9a015946f2e406476197031aa60cb76befd1a1a5f732c72eeadbd772"
+      },
+      "axioms": {
+        "crossedBoundary": [
+          "propext"
+        ],
+        "streamContainsOneModel": [],
+        "checkedStream": [
+          "propext"
+        ]
+      },
+      "stdout_sha256": "08825f8d0308a9c700014816ecb0b0f486163718745539539b8a553a35f29dab",
+      "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "exit_status": 0,
+      "stdout": "'Cage70.Checker.crossedBoundary' depends on axioms: [propext]\n'Cage70.Checker.streamContainsOneModel' does not depend on any axioms\n'Cage70.Checker.checkedStream' depends on axioms: [propext]\n"
+    }
+  },
+  "static_gate_commit": "1f8a211ea403de04007feb65845519053e379379",
+  "authenticated": "Whole archive, both Lean object digests and both stdout digests independently checked. The static-gate emission digest agrees with CandidateStream.lean reported by the runner."
+}
