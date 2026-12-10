@@ -1,0 +1,115 @@
+prelude
+import SunFinitePrimeResidualsA639Contract
+
+/-!
+# Named type and axiom reports for the one-period finite-prime assembly
+-/
+
+#check @_root_.SunPeelingCertificateA639.checkSegment_append
+#print axioms _root_.SunPeelingCertificateA639.checkSegment_append
+#check @_root_.SunPeelingCertificateA639.peeling_verified
+#print axioms _root_.SunPeelingCertificateA639.peeling_verified
+#check @_root_.SunPeelingCertificateA639.table_sizes
+#print axioms _root_.SunPeelingCertificateA639.table_sizes
+#check @_root_.SunPeelingCertificateA639.digit_budgets
+#print axioms _root_.SunPeelingCertificateA639.digit_budgets
+#check @_root_.SunPeelingCertificateA639.every_digit_has_spare
+#print axioms _root_.SunPeelingCertificateA639.every_digit_has_spare
+#check @_root_.SunPeelingCertificateA639.exact_charge_total
+#print axioms _root_.SunPeelingCertificateA639.exact_charge_total
+#check @_root_.SunPeelingCertificateA639.exact_period
+#print axioms _root_.SunPeelingCertificateA639.exact_period
+#check @_root_.SunPeelingCertificateA639.core_period
+#print axioms _root_.SunPeelingCertificateA639.core_period
+#check @_root_.SunPeelingCertificateA639.all_table_moduli_divide
+#print axioms _root_.SunPeelingCertificateA639.all_table_moduli_divide
+#check @_root_.SunPeelingCertificateA639.core_moduli_divide
+#print axioms _root_.SunPeelingCertificateA639.core_moduli_divide
+#check @_root_.SunPeelingCertificateA639.exact_axis_lower_bounds
+#print axioms _root_.SunPeelingCertificateA639.exact_axis_lower_bounds
+#check @_root_.SunPeelingCertificateA639.core_budget_identity
+#print axioms _root_.SunPeelingCertificateA639.core_budget_identity
+#check @_root_.SunPeelingCertificateA639.core_budget_strict
+#print axioms _root_.SunPeelingCertificateA639.core_budget_strict
+#check @_root_.SunPeelingCertificateA639.exact_restoration_factor
+#print axioms _root_.SunPeelingCertificateA639.exact_restoration_factor
+#check @_root_.SunPeelingCertificateA639.positive_bound
+#print axioms _root_.SunPeelingCertificateA639.positive_bound
+#check @_root_.SunPrimeOrderData062e.rows_sound
+#print axioms _root_.SunPrimeOrderData062e.rows_sound
+#check @_root_.SunPrimeOrderData062e.rows_length
+#print axioms _root_.SunPrimeOrderData062e.rows_length
+#check @_root_.SunPrimeOrderData062e.rows_complete
+#print axioms _root_.SunPrimeOrderData062e.rows_complete
+#check @_root_.SunPrimeOrderData062e.prime_order_table
+#print axioms _root_.SunPrimeOrderData062e.prime_order_table
+#check @_root_.SunPrimeTableTransportA639.rows_eq
+#print axioms _root_.SunPrimeTableTransportA639.rows_eq
+#check @_root_.SunPrimeTableTransportA639.mem_rows_iff
+#print axioms _root_.SunPrimeTableTransportA639.mem_rows_iff
+#check @_root_.SunPrimeTableTransportA639.avoids_rows_iff
+#print axioms _root_.SunPrimeTableTransportA639.avoids_rows_iff
+#check @_root_.SunPrimeOrder062e.mul_pow_eq_mul_pow_iff_mod
+#print axioms _root_.SunPrimeOrder062e.mul_pow_eq_mul_pow_iff_mod
+#check @_root_.SunPrimeOrder062e.mul_pow_eq_iff_residue
+#print axioms _root_.SunPrimeOrder062e.mul_pow_eq_iff_residue
+#check @_root_.SunPrimeOrder062e.mul_pow_eq_empty_or_unique_residue
+#print axioms _root_.SunPrimeOrder062e.mul_pow_eq_empty_or_unique_residue
+#check @_root_.SunPrimeOrder062e.natCast_isUnit_of_prime_not_dvd
+#print axioms _root_.SunPrimeOrder062e.natCast_isUnit_of_prime_not_dvd
+#check @_root_.SunPrimeOrder062e.orderOf_pos_of_prime_not_dvd
+#print axioms _root_.SunPrimeOrder062e.orderOf_pos_of_prime_not_dvd
+#check @_root_.SunPrimeOrder062e.prime_badExponent_iff_residue
+#print axioms _root_.SunPrimeOrder062e.prime_badExponent_iff_residue
+#check @_root_.SunPrimeOrder062e.prime_badExponent_empty_or_unique_residue
+#print axioms _root_.SunPrimeOrder062e.prime_badExponent_empty_or_unique_residue
+#check @_root_.SunPrimeOrderBridge062e.row_not_dvd_nine
+#print axioms _root_.SunPrimeOrderBridge062e.row_not_dvd_nine
+#check @_root_.SunPrimeOrderBridge062e.row_not_dvd_coefficient
+#print axioms _root_.SunPrimeOrderBridge062e.row_not_dvd_coefficient
+#check @_root_.SunPrimeOrderBridge062e.row_order_positive
+#print axioms _root_.SunPrimeOrderBridge062e.row_order_positive
+#check @_root_.SunPrimeOrderBridge062e.row_bad_empty_or_unique_residue
+#print axioms _root_.SunPrimeOrderBridge062e.row_bad_empty_or_unique_residue
+#check @_root_.SunPrimeOrderBridge062e.exists_forbidden_family
+#print axioms _root_.SunPrimeOrderBridge062e.exists_forbidden_family
+#check @_root_.SunPrimeOrderBridge062e.exists_total_forbidden_family
+#print axioms _root_.SunPrimeOrderBridge062e.exists_total_forbidden_family
+#check @_root_.SunPrimeOrderBridge062e.exists_total_safe_family
+#print axioms _root_.SunPrimeOrderBridge062e.exists_total_safe_family
+#check @_root_.SunPrimeOrderApplication062e.dvd_residual_iff_bad
+#print axioms _root_.SunPrimeOrderApplication062e.dvd_residual_iff_bad
+#check @_root_.SunPrimeOrderApplication062e.unshift_class
+#print axioms _root_.SunPrimeOrderApplication062e.unshift_class
+#check @_root_.SunPrimeOrderApplication062e.exists_residual_sieve
+#print axioms _root_.SunPrimeOrderApplication062e.exists_residual_sieve
+#check @_root_.SunPrimeOrderApplication062e.counted_positive_residuals
+#print axioms _root_.SunPrimeOrderApplication062e.counted_positive_residuals
+#check @_root_.SunThreeColumnsA639.column_lt
+#print axioms _root_.SunThreeColumnsA639.column_lt
+#check @_root_.SunThreeColumnsA639.columns_nodup
+#print axioms _root_.SunThreeColumnsA639.columns_nodup
+#check @_root_.SunThreeColumnsA639.columns_length
+#print axioms _root_.SunThreeColumnsA639.columns_length
+#check @_root_.SunThreeColumnsA639.residual_mod
+#print axioms _root_.SunThreeColumnsA639.residual_mod
+#check @_root_.SunThreeColumnsA639.column_safe
+#print axioms _root_.SunThreeColumnsA639.column_safe
+#check @_root_.SunThreeColumnsA639.uniform_columns
+#print axioms _root_.SunThreeColumnsA639.uniform_columns
+#check @_root_.SunColumnResidualsA639.combine_columns
+#print axioms _root_.SunColumnResidualsA639.combine_columns
+#check @_root_.SunColumnResidualsA639.residual_injective
+#print axioms _root_.SunColumnResidualsA639.residual_injective
+#check @_root_.SunColumnResidualsA639.distinct_residuals
+#print axioms _root_.SunColumnResidualsA639.distinct_residuals
+#check @_root_.SunColumnResidualsA639.parity_residuals
+#print axioms _root_.SunColumnResidualsA639.parity_residuals
+#check @_root_.SunFinitePrimeResidualsA639.counted
+#print axioms _root_.SunFinitePrimeResidualsA639.counted
+#check @_root_.SunFinitePrimeResidualsA639.finite_prime_residuals
+#print axioms _root_.SunFinitePrimeResidualsA639.finite_prime_residuals
+#check @_root_.SunFinitePrimeResidualsA639Contract.counted
+#print axioms _root_.SunFinitePrimeResidualsA639Contract.counted
+#check @_root_.SunFinitePrimeResidualsA639Contract.finite_prime_residuals
+#print axioms _root_.SunFinitePrimeResidualsA639Contract.finite_prime_residuals

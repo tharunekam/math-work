@@ -6,12 +6,7 @@ The actual axes, CRT, fiber and gcd interfaces are a62e's work.
 
 ## Source status
 
-The current complete assembly candidate is Git blob
-ff34714f10366d619a70e8034de4ef64ca12eb01. It has three public theorem
-contracts and five private supporting proofs. This document records the
-candidate construction, not a compiler or kernel acceptance. The exact
-dependency closure must pass its pinned native gates before this scope is
-marked PROVED.
+Verified at source blob ff34714f10366d619a70e8034de4ef64ca12eb01 in [run 48457366384](https://github.com/tharunekam/math-work/actions/runs/48457366384/job/148848754471). Eleven strict builds, three independent fixed contracts, 106 named type and axiom reports, and a full fresh kernel replay passed. All 40 commands exited 0. [Original ZIP and audited logs](accepted-linux/) · [Job receipt](printed-receipt.json).
 
 ## Contracts
 
@@ -76,4 +71,4 @@ the registered H2, or the universal Sun conjecture.
 
 ## Compiler history
 
-The initial run [48455704285](https://github.com/tharunekam/math-work/actions/runs/48455704285) passed the first ten strict source compilations. A single rewrite in the assembly needed the explicit natural-number predicate for predicate inference. The [failure log and exact repair](failed-48455704285/) preserve that result. The repaired source changes no theorem statement or dependency; native acceptance remains pending.
+The initial run [48455704285](https://github.com/tharunekam/math-work/actions/runs/48455704285) passed the first ten strict source compilations. A single rewrite in the assembly needed the explicit natural-number predicate for predicate inference. The [failure log and exact repair](failed-48455704285/) preserve that result. The repaired source changes no theorem statement or dependency. The second run passed.
