@@ -33,6 +33,7 @@ jobs:
           set -euo pipefail
           D="$RUNNER_TEMP/checkpoint"
           mkdir -p "$D"
+          git fetch --depth=1 origin "$CHECKPOINT"
           git cat-file -e "$CHECKPOINT:$WORKER_STATE"
           git fetch --depth=1 origin refs/heads/agent-operations:refs/remotes/origin/agent-operations refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control
           H=$(git rev-parse refs/remotes/origin/agent-operations)
