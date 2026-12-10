@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="ff3b4453043c320b92eab0f5be49d5fba88a12db"
+BASE="eb9a3da8633dfb65aa62a1b4ed245127bca34df0"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261210-diverse-row-support-33/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261210-pole-relax-repair-34/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261210-pole-relax-repair-34"
+RUN="mo316208-cap-auto-20261210-local-pole-repair-35"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -77,12 +77,12 @@ def guard(ops,legacy,now,claim):
         own_runs=api("actions/runs?branch="+urllib.parse.quote(support_this.removeprefix("refs/heads/"),safe="")+"&per_page=30")["workflow_runs"]
         if any(w["status"]!="completed" and str(w["id"])!=os.environ["GITHUB_RUN_ID"] for w in own_runs):
             raise RuntimeError("Overlapping same-host continuation")
-        if not any(w["id"]==48613573737 and w["head_sha"]=="1d0fd01dc04ddbf9351df5e4db12498122d01bc8" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
+        if not any(w["id"]==48626150638 and w["head_sha"]=="a6b728e5795bdfcc97c1ea13d96dc439cec81713" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=33 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=34 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -177,7 +177,7 @@ with tempfile.TemporaryDirectory() as work:
                 v=json.loads(raw)
                 for rec in objects(v):
                     assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-                    for key in ("model_sha256","model_proto_sha256","relaxed_model_sha256","repair_model_sha256"):
+                    for key in ("model_sha256","model_proto_sha256","relaxed_model_sha256","repair_model_sha256","local_repair_model_sha256"):
                         h=rec.get(key)
                         if isinstance(h,str):prior_model_hashes.add(h)
     print("FROZEN_INPUTS="+str(len(deps)),flush=True)
@@ -379,13 +379,28 @@ with tempfile.TemporaryDirectory() as work:
             assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
         assert sha((latest33/"guarded-runner.py").read_bytes())==r["source_sha256"]=="e5b1d40310f61cb472e8dfea92150a04e34ffe31004d84904b8b28b47ca3e8e8"
         assert r["model_sha256"] in prior_model_hashes
+    # Pin actual generation 34 receipts and both relaxed incumbent vectors before work.
+    latest34=root/"cap-search"/"successor-20261210-pole-relax-repair-34"
+    last34=json.loads((latest34/"results.json").read_text())
+    assert len(last34)==2 and {r["C"] for r in last34}=={106,110}
+    local_by_width={r["C"]:r for r in last34}
+    for r in last34:
+        stem=latest34/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]==r["repair_status"]=="UNKNOWN" and r["relaxed_status"]=="FEASIBLE"
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".relaxed.pb","relaxed_model_sha256"),(".repair.pb","repair_model_sha256"),(".relaxed.selected.json","relaxed_selected_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest34/"guarded-runner.py").read_bytes())==r["source_sha256"]=="95c1d069e57a41094161cbc92efce426bb9bb88953e9601b61d8c5ae31f1818f"
+        assert r["model_sha256"]==diverse_by_width[r["C"]]["model_sha256"]
+        assert r["relaxed_bad_poles"]==({106:10,110:9}[r["C"]])
     binary=tmp/"row_dlx"
     subprocess.run([sys.executable,"-c","import numpy, scipy; print(numpy.__version__,scipy.__version__)"],check=True,env=env)
     subprocess.run([sys.executable,"-m","pip","install","ortools==9.15.6755"],check=True,env=env,timeout=150)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261210-pole-relax-repair-34"
+        out=root/"cap-search"/"successor-20261210-local-pole-repair-35"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -460,6 +475,74 @@ with tempfile.TemporaryDirectory() as work:
             return dict(assignments=8,hard_feasible=total,exact_clone_unchanged=True,grouped_objective=True)
         relaxation_controls=test_softening()
         (out/"pole-relax-controls.json").write_text(json.dumps(relaxation_controls,indent=2)+"\n")
+        def local_slots(arcs,selected,bad,extra):
+            # A perfect matching identifies every head with its incumbent tail.
+            # Locking an incumbent edge locks both of its degree slots.
+            arcs=set(map(tuple,arcs)); selected=list(map(tuple,selected))
+            tails={a for a,b in selected}; inv={b:a for a,b in selected}
+            assert len(tails)==len(inv)==len(selected) and set(selected)<=arcs
+            assert {a for a,b in arcs}==tails and {b for a,b in arcs}==set(inv)
+            seed={a for a,b in selected if a+b in bad}
+            assert seed and 0<=extra<len(tails)
+            touch=collections.Counter(); incident=collections.Counter()
+            good=collections.Counter()
+            for a,b in arcs:
+                t=inv[b]
+                if a+b in bad:
+                    if a not in seed:
+                        incident[a]+=1
+                        touch[a]+=int(t in seed)
+                    if t not in seed:
+                        incident[t]+=1
+                        touch[t]+=int(a in seed)
+                elif a in seed and t not in seed:
+                    good[t]+=1
+                elif t in seed and a not in seed:
+                    good[a]+=1
+            rank=sorted(tails-seed,key=lambda a:(-touch[a],-incident[a],-good[a],a))
+            unlocked=seed|set(rank[:extra])
+            locked=sorted((a,b) for a,b in selected if a not in unlocked)
+            assert len(locked)+len(unlocked)==len(selected)
+            return seed,unlocked,locked,rank
+        def lock_incumbent(model,vs,arcs,locked):
+            index={tuple(e):i for i,e in enumerate(arcs)}
+            assert len(index)==len(vs) and set(locked)<=set(index)
+            prior=len(model.proto.constraints)
+            for e in locked:model.add(vs[index[e]]==1)
+            assert len(model.proto.constraints)==prior+len(locked)
+        def test_local_slots():
+            # Independent exhaustive permutation comparison of locked-slot models.
+            tails=list(range(1,5));heads=list(range(10,14))
+            arcs=list(itertools.product(tails,heads));inc=list(zip(tails,heads))
+            class Collect(cp.CpSolverSolutionCallback):
+                def __init__(self,vs):
+                    super().__init__();self.vs=vs;self.rows=set()
+                def on_solution_callback(self):
+                    self.rows.add(tuple(e for e,v in zip(arcs,self.vs) if self.value(v)))
+            checks=0;covers=0
+            for bad in ({11},{13,15},{17}):
+                for extra in (0,1,2):
+                    seed,unlocked,locked,rank=local_slots(arcs,inc,bad,extra)
+                    m=cp.CpModel();vs=[m.new_bool_var(f"x{i}") for i in range(len(arcs))]
+                    for a in tails:m.add(sum(v for (x,y),v in zip(arcs,vs) if x==a)==1)
+                    for b in heads:m.add(sum(v for (x,y),v in zip(arcs,vs) if y==b)==1)
+                    # A hard non-degree restriction must survive the local model.
+                    m.add(vs[0]+vs[5]<=1)
+                    lock_incumbent(m,vs,arcs,locked)
+                    expected=set()
+                    for q in itertools.permutations(heads):
+                        row=tuple(zip(tails,q))
+                        if (1,10) in row and (2,11) in row:continue
+                        if all((a,b) in row for a,b in locked):expected.add(row)
+                    sol=cp.CpSolver();sol.parameters.enumerate_all_solutions=True
+                    sol.parameters.num_search_workers=1
+                    cb=Collect(vs);status=sol.solve(m,cb)
+                    assert status in (cp.OPTIMAL,cp.INFEASIBLE) and cb.rows==expected
+                    assert all(a in unlocked for a,b in inc if a+b in bad)
+                    checks+=1;covers+=len(expected)
+            return dict(neighborhoods=checks,enumerated_feasible_covers=covers)
+        local_controls=test_local_slots()
+        (out/"local-repair-controls.json").write_text(json.dumps(local_controls,indent=2)+"\n")
         def replay(rows):
             parent=list(range(nc))
             def find(u):
@@ -1885,7 +1968,7 @@ with tempfile.TemporaryDirectory() as work:
         (out/"conditional-propagation-controls.json").write_text(json.dumps(propagation_controls,indent=2)+"\n")
         chosen=[dict(C=106,shift=20,sink=30,core_id=5),
                 dict(C=110,shift=20,sink=30,core_id=5)]
-        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in latest_results],chosen=chosen,unfixed=True,new_constraints="fallback-pole soft equality groups with exact repair by Hamming objective; complete generation 33 hard model retained"),indent=2)+"\n")
+        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in latest_results],chosen=chosen,unfixed=True,new_constraints="freeze incumbent matching edges outside exact bad-pole seed plus sixteen ranked slots; all generation 34 exact constraints retained"),indent=2)+"\n")
         results=[];begin=monotonic()
         for x in chosen:
             renew_if_due()
@@ -1894,7 +1977,7 @@ with tempfile.TemporaryDirectory() as work:
             if monotonic()-begin>850:break
             C,s,z,core=(x[k] for k in ("C","shift","sink","core_id"))
             mask=0;dest=out/f"unfixed-C{C}-core{core}"
-            info=dict(**x,mask=mask,solver="CP-SAT fallback-pole relaxation and exact Hamming repair",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
+            info=dict(**x,mask=mask,solver="CP-SAT exact bad-pole local matching repair",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
             t0=monotonic();stage="build"
             try:
                 comp,nc,starts,ends,outs,ins=native.phys.free_chains(C,s,z,core)
@@ -2259,66 +2342,47 @@ with tempfile.TemporaryDirectory() as work:
                 assert info["model_description_sha256"]==diverse_by_width[C]["model_description_sha256"]
                 assert info["diverse_row_support_sha256"]==diverse_by_width[C]["diverse_row_support_sha256"]
                 assert len(fallback_constraint_groups)==info["fallback_poles"]
-                stage="pole_relaxation"
-                relaxed,flags=soften_poles(model,fallback_constraint_groups)
-                relax_pb=dest.with_suffix(".relaxed.pb")
-                assert relaxed.export_to_file(str(relax_pb))
-                info["relaxed_model_sha256"]=sha(relax_pb.read_bytes())
-                assert info["relaxed_model_sha256"] not in prior_model_hashes
-                # All exact catalogue rows, degrees, circuit and prior necessary cuts
-                # remain hard; relax precisely all arithmetic rows at a fallback pole.
+                stage="exact_local_repair"
+                oldstem=latest34/f"unfixed-C{C}-core{core}"
+                oldraw=oldstem.with_suffix(".relaxed.selected.json").read_bytes()
+                prev=local_by_width[C]
+                assert sha(oldraw)==prev["relaxed_selected_sha256"]
+                assert info["model_sha256"]==prev["model_sha256"]
+                assert info["model_description_sha256"]==prev["model_description_sha256"]
+                incumbent=json.loads(oldraw)
+                selected0=list(map(tuple,incumbent["selected"]))
+                assert incumbent["fixed"]==fixed
+                assert collections.Counter(a for a,b in selected0)==collections.Counter(rt)
+                assert collections.Counter(b for a,b in selected0)==collections.Counter(rh)
+                residue=collections.defaultdict(fractions.Fraction)
+                for a,b in selected0:residue[a+b]+=fractions.Fraction(1,b-a)
+                bad={S:str(v) for S,v in sorted(residue.items()) if v}
+                assert {str(S):v for S,v in bad.items()}==incumbent["bad_exact_poles"]
+                assert set(bad)==set(incumbent["flagged_poles"])
+                seed,unlocked,locked,rank=local_slots(arcs,selected0,set(bad),16)
+                assert 0<len(locked)<len(selected0)
+                audit=dict(incumbent_sha256=sha(oldraw),bad_exact_poles=bad,seed=sorted(seed),unlocked=sorted(unlocked),locked=locked,rank=rank,extra=16)
+                aud=dest.with_suffix(".local-neighborhood.json")
+                aud.write_text(json.dumps(audit,indent=2)+"\n")
+                info.update(local_neighborhood_sha256=sha(aud.read_bytes()),local_seed_slots=len(seed),local_unlocked_slots=len(unlocked),local_locked_slots=len(locked),local_incumbent_sha256=sha(oldraw))
+                lock_incumbent(model,vs,arcs,locked)
+                # Feasibility only, not the previously attempted global Hamming objective.
+                prevset=set(selected0)
+                for v,e in zip(vs,arcs):model.add_hint(v,int(tuple(e) in prevset))
+                assert not model.validate(),model.validate()
+                localpb=dest.with_suffix(".local.pb")
+                assert model.export_to_file(str(localpb))
+                info["local_repair_model_sha256"]=sha(localpb.read_bytes())
+                assert info["local_repair_model_sha256"] not in prior_model_hashes
                 renew_if_due()
-                rs=cp.CpSolver();rs.parameters.max_time_in_seconds=120
-                rs.parameters.num_search_workers=4
-                rs.parameters.random_seed=316208+C*10+core
-                rstatus=rs.solve(relaxed)
-                info.update(relaxed_status=rs.status_name(rstatus),relaxed_solver_seconds=rs.wall_time,relaxed_response=rs.response_stats())
-                assert rstatus!=cp.MODEL_INVALID,rs.solution_info()
-                info["status"]="RELAXATION_"+rs.status_name(rstatus)
-                renew_if_due()
-                if rstatus in (cp.OPTIMAL,cp.FEASIBLE):
-                    vals=[int(rs.value(relaxed.get_bool_var_from_proto_index(v.index))) for v in vs]
-                    relax_selected=[e for e,v in zip(arcs,vals) if v]
-                    relax_closure=[(a,b) for a,b,v in closure if rs.value(relaxed.get_bool_var_from_proto_index(v.index))]
-                    assert collections.Counter(a for a,b in relax_selected)==collections.Counter(rt)
-                    assert collections.Counter(b for a,b in relax_selected)==collections.Counter(rh)
-                    # Exact Fraction residuals are reported, not floating objective residuals.
-                    residues=collections.defaultdict(fractions.Fraction)
-                    for a,b in relax_selected:residues[a+b]+=fractions.Fraction(1,b-a)
-                    bad={S:str(v) for S,v in sorted(residues.items()) if v}
-                    flagged={S for S,v in flags.items() if rs.value(v)}
-                    assert set(bad)<=flagged<=set(fallback_constraint_groups)
-                    relax_raw=dest.with_suffix(".relaxed.selected.json")
-                    relax_raw.write_text(json.dumps(dict(fixed=fixed,selected=relax_selected,closure=relax_closure,bad_exact_poles=bad,flagged_poles=sorted(flagged)),indent=2)+"\n")
-                    info.update(relaxed_selected_sha256=sha(relax_raw.read_bytes()),relaxed_bad_poles=len(bad),relaxed_flagged_poles=len(flagged),relaxed_objective=int(rs.objective_value))
-                    assert info["relaxed_objective"]==len(flagged)
-                    if not bad:
-                        # The independent rational replay below is still required.
-                        solver=rs;status=rstatus
-                        info["status"]="RELAXATION_ZERO_EXACT_RESIDUAL"
-                    else:
-                        stage="exact_hamming_repair"
-                        # The baseline is untouched, so every exact constraint is
-                        # restored. Hint the whole arc vector; equal cardinality
-                        # makes this objective half the Hamming distance.
-                        for v,a in zip(vs,vals):model.add_hint(v,a)
-                        model.minimize(sum(v for v,a in zip(vs,vals) if not a))
-                        assert not model.validate(),model.validate()
-                        repair_pb=dest.with_suffix(".repair.pb")
-                        assert model.export_to_file(str(repair_pb))
-                        info["repair_model_sha256"]=sha(repair_pb.read_bytes())
-                        assert info["repair_model_sha256"] not in prior_model_hashes
-                        renew_if_due()
-                        solver=cp.CpSolver()
-                        solver.parameters.max_time_in_seconds=100
-                        solver.parameters.num_search_workers=4
-                        solver.parameters.random_seed=316208+C*10+core
-                        solver.parameters.stop_after_first_solution=True
-                        status=solver.solve(model)
-                        info.update(status=solver.status_name(status),repair_status=solver.status_name(status),solver_seconds=solver.wall_time,branches=solver.num_branches,conflicts=solver.num_conflicts,solver_response=solver.response_stats())
-                        assert status!=cp.MODEL_INVALID,solver.solution_info()
-                        if status in (cp.OPTIMAL,cp.FEASIBLE):
-                            info["repair_replaced_arcs"]=int(solver.objective_value)
+                solver=cp.CpSolver()
+                solver.parameters.max_time_in_seconds=150
+                solver.parameters.num_search_workers=4
+                solver.parameters.random_seed=316208+C*10+core
+                status=solver.solve(model)
+                info.update(status=solver.status_name(status),local_status=solver.status_name(status),solver_seconds=solver.wall_time,branches=solver.num_branches,conflicts=solver.num_conflicts,solver_response=solver.response_stats())
+                assert status!=cp.MODEL_INVALID,solver.solution_info()
+                if True: # Retain unchanged independent verification/promotion path.
                     renew_if_due()
                     if status in (cp.OPTIMAL,cp.FEASIBLE):
                         stage="save_raw"
@@ -2357,11 +2421,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_pole_relax_repair_results"]="cap-search/successor-20261210-pole-relax-repair-34/results.json"
+        state["latest_local_pole_repair_results"]="cap-search/successor-20261210-local-pole-repair-35/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="Review exact fallback-pole residuals and Hamming repair outcomes. If a relaxed cover exists but repair fails, use the exact bad-pole and affected-slot sets to design disjoint local repair neighborhoods; otherwise assess a degree-relaxed neutral forest. No solver status establishes nonexistence."
+        state["next"]="Inspect exact local repair receipts. If both restricted neighborhoods fail, rank alternate bad-pole neighborhoods by exact residual support or test a degree-relaxed neutral forest with no duplicate model. No solver outcome is a formal exclusion."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Fallback-pole relaxation with exact Hamming repair\n\nPinned generation 33 "+BASE+" has two UNKNOWN actual receipts, adding 57104 and 62284 diverse conditional exclusions. Rebuild and byte-verify both unchanged exact baseline models without solving them. Copy each model and permit a Boolean defect at each fallback pole, disabling its entire direct/carry and modular equation group only. Keep every neutral catalogue channel, degree equation, physical circuit, and earlier safe cut hard. Minimize the number of enabled defects for 120 seconds. Independently compute all exact Fraction residuals of every incumbent. When a nonzero residual remains, restore the complete exact model and minimize new selected arcs relative to the relaxed cover, with an arc hint and a 100-second candidate budget. Equal degree cardinalities make this half the Hamming distance. A relaxed candidate is never an upper cap unless independently exact replay succeeds. No solver outcome is a formal exclusion. No independent external review is claimed.\n\n"+json.dumps(dict(chosen=chosen,relaxation_controls=relaxation_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Exact local repair of relaxed physical covers\n\nPinned generation 34 "+BASE+" produced degree-complete relaxed covers with 10 and 9 nonzero rational poles; global exact Hamming repair was UNKNOWN. Independently replay the exact bad residues. The seed unlocks all incumbent tails on bad poles. Add sixteen tails ranked by bad-pole incident arcs linking to the seed, total bad-pole incidence, then good-pole seed links and tail label. Lock all remaining incumbent arcs, which locks both degree slots. Each original exact equation, catalogue, degree and physical circuit constraint remains hard. Search the two disjoint width domains for 150 seconds each. A restricted model failure is diagnostic only, not a formal exclusion. Positive candidates use the unchanged independent rational and 48-path replay/export. No independent external review is claimed.\n\n"+json.dumps(dict(chosen=chosen,local_controls=local_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -2383,7 +2447,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Relax fallback pole equations and attempt exact Hamming repair")
+        git(research,"commit","-q","-m","Attempt exact bad-pole local matching repair")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
