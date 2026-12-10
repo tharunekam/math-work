@@ -71,7 +71,8 @@ theorem vector_mem_idealLocus {n : ℕ} (v : CoordinateSpace n) (hv : v ≠ 0)
       ∀ f ∈ I, eval v f = 0 := by
   have locusEq : polynomialLocus (I.toIdeal : Set _) = polynomialLocus (homogeneousEquations I) := by
     apply SetLike.coe_injective
-    change (comparison n) ⁻¹' ProjectiveSpectrum.zeroLocus _ (I.toIdeal : Set _) = _
+    change (comparison n) ⁻¹' ProjectiveSpectrum.zeroLocus (Grading n) (I.toIdeal : Set _) =
+      (comparison n) ⁻¹' ProjectiveSpectrum.zeroLocus (Grading n) (homogeneousEquations I)
     rw [← span_homogeneousEquations I, ProjectiveSpectrum.zeroLocus_span]
   rw [locusEq, vector_mem_polynomialLocus v hv _ (fun _ h => h.2)]
   constructor

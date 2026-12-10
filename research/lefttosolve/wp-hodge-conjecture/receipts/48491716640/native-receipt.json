@@ -1,0 +1,103 @@
+{
+  "run": 48491716640,
+  "job": 148963970872,
+  "checked_source": "5caf2d64d869de4b281fa806150bbeca0ae8ec01",
+  "artifact": {
+    "id": 16374869046,
+    "name": "w863-scheme-points-48491716640-1",
+    "size_in_bytes": 33589,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16374869046",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16374869046/zip",
+    "expired": false,
+    "created_at": "2026-12-10T07:14:36Z",
+    "expires_at": "2026-12-24T07:14:35Z",
+    "updated_at": "2026-12-10T07:14:36Z",
+    "digest": "sha256:672b9864d7b842476952e3991bdbc44518209d093bfcc193bac385bb57fb1866",
+    "workflow_run": {
+      "id": 48491716640,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w863",
+      "head_sha": "5caf2d64d869de4b281fa806150bbeca0ae8ec01"
+    }
+  },
+  "archive_bytes_independently_replayed": false,
+  "strict_passes": 101,
+  "accepted": {
+    "source_path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863ComplexSchemeLocus.lean",
+    "source_blob": "1b61a11b3fe735214a4d381b90e2be3862d229e3",
+    "compile": {
+      "module": "W863ComplexSchemeLocus",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863ComplexSchemeLocus.olean",
+        "W863ComplexSchemeLocus.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "audit": {
+      "module": "W863ComplexSchemeLocus",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "W863SchemeAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "AlgebraicGeometry.ComplexSchemeLocus.ambient: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.comparison: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.comparisonIso: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.vector_comp_comparison: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.polynomialLocus: [propext, Classical.choice, Quot.sound]\nAlgebraicGeometry.ComplexSchemeLocus.vector_mem_polynomialLocus: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "additional_distinct_theorems": [
+      "AlgebraicGeometry.ComplexSchemeLocus.vector_comp_comparison",
+      "AlgebraicGeometry.ComplexSchemeLocus.vector_mem_polynomialLocus"
+    ],
+    "other_audited_declarations": 4
+  },
+  "failed": [
+    {
+      "module": "W863SchemeZeroLocus",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863SchemeZeroLocus.olean",
+        "W863SchemeZeroLocus.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863SchemeZeroLocus.lean:72:99: error: unsolved goals\nn : ℕ\nv : CoordinateSpace n\nhv : v ≠ 0\nI : HomogeneousIdeal (Grading n)\n⊢ ⇑(comparison n) ⁻¹' ProjectiveSpectrum.zeroLocus (homogeneousSubmodule (Fin (n + 1)) ℂ) (homogeneousEquations I) =\n    ↑(polynomialLocus (homogeneousEquations I))\n",
+      "stderr": ""
+    },
+    {
+      "module": "W863BernsteinChains",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863BernsteinChains.olean",
+        "W863BernsteinChains.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863BernsteinChains.lean:20:0: error: automatically included section variable(s) unused in theorem `W863BernsteinChains.image_single`:\n  [NormedSpace ℝ F]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [NormedSpace ℝ F] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW863BernsteinChains.lean:36:0: error: automatically included section variable(s) unused in theorem `W863BernsteinChains.image_preimage`:\n  [NormedSpace ℝ F]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [NormedSpace ℝ F] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n",
+      "stderr": ""
+    }
+  ],
+  "repair": {
+    "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863SchemeZeroLocus.lean",
+    "old_blob": "8671a866cffb28b1fc1982549d63eea43b08d6da",
+    "status": "proposed; native unverified"
+  },
+  "canonical_H2": "HTTP 404; pending/receipt web inaccessible; no duplicate filing"
+}

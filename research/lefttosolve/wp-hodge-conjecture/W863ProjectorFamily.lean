@@ -67,7 +67,8 @@ theorem continuous_project [TopologicalSpace T] (x : T → projectivize W)
     hne t (g t) (column_ne_zero W (x t) j hj) (projPt_column W (x t) j hj)
   have hp : ContinuousAt projPt (F t (g t)) := continuousAt_projector hn
   have hlocal : ContinuousAt (fun s => projPt (F s (g s))) t :=
-    hp.comp hmap.continuousAt
+    show ContinuousAt (projPt ∘ (fun s : T => F s (g s))) t from
+      hp.comp (f := fun s : T => F s (g s)) hmap.continuousAt
   apply hlocal.congr
   have near : ∀ᶠ s in 𝓝 t, x s ∈ chart W j :=
     hx.continuousAt ((isOpen_chart W j).mem_nhds hj)

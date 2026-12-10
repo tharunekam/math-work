@@ -1,0 +1,176 @@
+{
+  "run": 48491716712,
+  "job": 148963971623,
+  "checked_source": "5caf2d64d869de4b281fa806150bbeca0ae8ec01",
+  "artifact": {
+    "id": 16376771036,
+    "name": "w863-hodge-5caf2d64d869de4b281fa806150bbeca0ae8ec01-1-39d9e71ef74907770ba27eca2c5542dc44a5a6ea",
+    "size_in_bytes": 95997,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16376771036",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16376771036/zip",
+    "expired": false,
+    "created_at": "2026-12-10T07:24:27Z",
+    "expires_at": "2026-12-24T07:24:27Z",
+    "updated_at": "2026-12-10T07:24:27Z",
+    "digest": "sha256:beb7a84bf7fe03906bf5e71f099b1e2cacbde95ffd57aabde1b9b64af1febf99",
+    "workflow_run": {
+      "id": 48491716712,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w863",
+      "head_sha": "5caf2d64d869de4b281fa806150bbeca0ae8ec01"
+    }
+  },
+  "archive_bytes_independently_replayed": false,
+  "strict_passes": 145,
+  "modules": 201,
+  "additional_distinct_theorems": 0,
+  "failed_compile_records": [
+    {
+      "worker": "5caf2d64d869de4b281fa806150bbeca0ae8ec01",
+      "module": "W863ProjectorFamily",
+      "sha256": "85655ab594685e2d602c1362c67b306242bca8d55b42b53e734ddf581cef6155",
+      "declarations": [
+        "W863ProjectorFamily.lift",
+        "W863ProjectorFamily.lift_spec",
+        "W863ProjectorFamily.projector_smul",
+        "W863ProjectorFamily.continuousAt_projector",
+        "W863ProjectorFamily.project",
+        "W863ProjectorFamily.project_eq",
+        "W863ProjectorFamily.continuous_project"
+      ],
+      "imports": [
+        "W863PlaneTopology"
+      ],
+      "axioms": {},
+      "object_ready": false,
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863ProjectorFamily.olean",
+          "W863ProjectorFamily.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863ProjectorFamily.lean:70:12: error: Application type mismatch: The argument\n  Continuous.continuousAt hmap\nhas type\n  ContinuousAt.{u_1, 0} (fun s => (F s) (g s)) ?m.170\nbut is expected to have type\n  ContinuousAt.{0, 0} (⇑(F t)) (g t)\nin the application\n  ContinuousAt.comp hp (Continuous.continuousAt hmap)\n",
+        "stderr": ""
+      }
+    },
+    {
+      "worker": "5caf2d64d869de4b281fa806150bbeca0ae8ec01",
+      "module": "W863JointFlags",
+      "sha256": "bd1d8eeef1896495fc0bf42e3949e9cadef32cf2704ad125d7cb4a2b4a0050f2",
+      "declarations": [
+        "W863JointFlags.Split",
+        "W863JointFlags.Tag",
+        "W863JointFlags.Domain",
+        "W863JointFlags.block_dimension",
+        "W863JointFlags.joint_dimension",
+        "W863JointFlags.chart",
+        "W863JointFlags.smooth_chart",
+        "W863JointFlags.frames_avoiding_charts",
+        "W863JointFlags.killsPrefix",
+        "W863JointFlags.no_simultaneous_zero"
+      ],
+      "imports": [
+        "W863IncidenceRows",
+        "W863FlagData"
+      ],
+      "axioms": {},
+      "object_ready": false,
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863JointFlags.olean",
+          "W863JointFlags.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863JointFlags.lean:39:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  finrank ℝ (Domain n m k ↑(↑q).1 ↑(↑q).2)\nin the target expression\n  finrank ℝ (Param (2 * k)) + finrank ℝ (Block (↑(↑q).1) n × Block (↑(↑q).2) m) + 2 = finrank ℝ (Frame n × Frame m)\n\nn m k : ℕ\nq : Split n m k\nleft : finrank ℝ (Block (↑(↑q).1) n) + 2 * ↑(↑q).1 = finrank ℝ (Frame n)\nright : finrank ℝ (Block (↑(↑q).2) m) + 2 * ↑(↑q).2 = finrank ℝ (Frame m)\nsize : ↑(↑q).1 + ↑(↑q).2 = k + 1\ndom : finrank ℝ (Domain n m k ↑(↑q).1 ↑(↑q).2) = 2 * k + (finrank ℝ (Block (↑(↑q).1) n) + finrank ℝ (Block (↑(↑q).2) m))\n⊢ finrank ℝ (Param (2 * k)) + finrank ℝ (Block (↑(↑q).1) n × Block (↑(↑q).2) m) + 2 = finrank ℝ (Frame n × Frame m)\nW863JointFlags.lean:50:45: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  NormedAddCommGroup (Frames n m)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nW863JointFlags.lean:69:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  finrank ℝ (Fin ?a → Fin ?b → ℂ)\nin the target expression\n  0 < finrank ℝ (Frame n) + finrank ℝ (Frame m)\n\nn m k : ℕ\nc : Chain (2 * k) (HSpace (dim n m))\nsmooth : IsSmoothChain c\nP : Tag c → Type := fun i => Domain n m k ↑(↑i.1).1 ↑(↑i.1).2\nd : ℕ := finrank ℝ (Frames n m)\n⊢ 0 < finrank ℝ (Frame n) + finrank ℝ (Frame m)\nW863JointFlags.lean:74:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  NormedAddCommGroup (Frames n m)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nW863JointFlags.lean:74:69: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 0\nwhere\n a := ↑(d - 1)\n b := ↑(finrank ℝ (Frames n m))\n",
+        "stderr": ""
+      }
+    },
+    {
+      "worker": "5caf2d64d869de4b281fa806150bbeca0ae8ec01",
+      "module": "W863ComplexAtlas",
+      "sha256": "c5dd1ff6af8793abd7a3c89baeb5fa9a22e7d5f5f2aac777e106184bb06b0d62",
+      "declarations": [
+        "W863ComplexAtlas.normalized",
+        "W863ComplexAtlas.normalized_ne_zero",
+        "W863ComplexAtlas.normalized_eq",
+        "W863ComplexAtlas.projector_normalized",
+        "W863ComplexAtlas.affineMap",
+        "W863ComplexAtlas.affineMap_diff",
+        "W863ComplexAtlas.affineMap_injective",
+        "W863ComplexAtlas.transition",
+        "W863ComplexAtlas.transition_smooth",
+        "W863ComplexAtlas.manifold"
+      ],
+      "imports": [
+        "W863ProjectiveAtlas"
+      ],
+      "axioms": {},
+      "object_ready": false,
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863ComplexAtlas.olean",
+          "W863ComplexAtlas.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863ComplexAtlas.lean:52:4: error: Type mismatch\n  DifferentiableAt.comp p ?m.104 dz\nhas type\n  DifferentiableAt ℂ (?m.103 ∘ c.z) p\nbut is expected to have type\n  DifferentiableAt ℂ (fun t => c.z t i) p\nW863ComplexAtlas.lean:53:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  NontriviallyNormedField (Fin (n + 1))\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nW863ComplexAtlas.lean:53:55: error: Application type mismatch: The argument\n  coord j\nhas type\n  DifferentiableAt ℂ (fun t => c.z t j) p\nbut is expected to have type\n  DifferentiableAt (Fin (n + 1)) (c.z p) j\nin the application\n  DifferentiableAt.div ?m.129 (coord j)\nW863ComplexAtlas.lean:120:2: error: Type mismatch: After simplification, term\n  transition_smooth c b\n has type\n  @ContDiffOn ℂ DenselyNormedField.toNontriviallyNormedField (HChartSpace d) Pi.normedAddCommGroup Pi.normedSpace\n    (HChartSpace d) Pi.normedAddCommGroup Pi.normedSpace ∞ (↑(c.chart.symm ≫ₕ b.chart)) (c.chart.symm ≫ₕ b.chart).source\nbut is expected to have type\n  @ContDiffOn ℂ DenselyNormedField.toNontriviallyNormedField (HChartSpace d) Pi.normedAddCommGroup Pi.normedSpace\n    (HChartSpace d) Pi.normedAddCommGroup Pi.normedSpace ∞ (↑(c.chart.symm ≫ₕ b.chart))\n    (id (c.chart.symm ≫ₕ b.chart).source)\n",
+        "stderr": ""
+      }
+    },
+    {
+      "worker": "5caf2d64d869de4b281fa806150bbeca0ae8ec01",
+      "module": "W863LinearPeriods",
+      "sha256": "6dc1759c59c0be4cd738bab3fd7ecc393bd06196fbcb8f5de75451d542a3a890",
+      "declarations": [
+        "W863LinearPeriods.pull",
+        "W863LinearPeriods.smooth_pull",
+        "W863LinearPeriods.exterior_pull",
+        "W863LinearPeriods.smooth_simplex",
+        "W863LinearPeriods.simplex_period",
+        "W863LinearPeriods.period_push"
+      ],
+      "imports": [
+        "W863SmoothFacePeriod",
+        "W863Periods",
+        "W863ChartTransport",
+        "W863PrismSupport"
+      ],
+      "axioms": {},
+      "object_ready": false,
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863LinearPeriods.olean",
+          "W863LinearPeriods.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863LinearPeriods.lean:25:2: error: Type mismatch\n  ContDiff.comp (ContinuousLinearMap.contDiff ?m.57) (ContDiff.comp hω (ContinuousLinearMap.contDiff L))\nhas type\n  ContDiff ℝ r (⇑?m.57 ∘ form ∘ ⇑L)\nbut is expected to have type\n  ContDiff ℝ r (pull L form)\nW863LinearPeriods.lean:31:2: error: Type mismatch: After simplification, term\n  extDeriv_pullback hω smooth le_rfl\n has type\n  @Eq (HSpace m [⋀^Fin (j + 1)]→L[ℝ] ℂ) (extDeriv (fun x => (form (L x)).compContinuousLinearMap L) x)\n    ((extDeriv form (L x)).compContinuousLinearMap L)\nbut is expected to have type\n  @Eq (HSpace m [⋀^Fin (j + 1)]→L[ℝ] ℂ) (extDeriv (pull L form) x) ((extDeriv form (L x)).compContinuousLinearMap L)\nW863LinearPeriods.lean:35:23: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `ContinuousLinearMap.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression\n  L\nof type `HSpace m →L[ℝ] HSpace n`\nW863LinearPeriods.lean:37:25: error: Type mismatch\n  ContDiff.comp (ContinuousLinearMap.contDiff L) (hg r)\nhas type\n  ContDiff.{0, 0, 0} ℝ (↑r) (⇑L ∘ g)\nbut is expected to have type\n  ContDiff.{0, 0, u_1} ℝ (↑r) (?m.47 ∘ g)\nW863LinearPeriods.lean:41:26: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `ContinuousLinearMap.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression\n  L\nof type `HSpace m →L[ℝ] HSpace n`\nW863LinearPeriods.lean:44:71: error: Type mismatch\n  congrArg (⇑L) (agree t)\nhas type\n  L (g fun i => ↑t i.succ) = L (s t)\nbut is expected to have type\n  (⇑L ∘ g) (affine t) = ?m.55 t\nW863LinearPeriods.lean:41:85: error: unsolved goals\nm n j : ℕ\nL : HSpace m →L[ℝ] HSpace n\nform : AmbientForm (HSpace n) j\ns : Simplex j (HSpace m)\ng : Param j → HSpace m\nhg : ∀ (r : ℕ), ContDiff ℝ (↑r) g\nagree : ∀ (t : BarySimplex j), (g fun i => ↑t i.succ) = s t\nold : IsSmoothSimplex s\n⊢ simplexPeriod form sorry = simplexPeriod (pull L form) s\nW863LinearPeriods.lean:54:26: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `ContinuousLinearMap.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression\n  L\nof type `HSpace m →L[ℝ] HSpace n`\nW863LinearPeriods.lean:56:49: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `ContinuousLinearMap.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression\n  L\nof type `HSpace m →L[ℝ] HSpace n`\nW863LinearPeriods.lean:54:73: error: unsolved goals\nm n j : ℕ\nL : HSpace m →L[ℝ] HSpace n\nform : AmbientForm (HSpace n) j\nc : Chain j (HSpace m)\nhc : IsSmoothChain c\ns : Simplex j (HSpace m)\nhs : s ∈ c.support\n⊢ c s • simplexPeriod form (sorry.comp s) = c s • simplexPeriod (pull L form) s\nW863LinearPeriods.lean:61:4: warning: This simp argument is unused:\n  simplex_period L form s (hc s (Finsupp.mem_support_iff.mp hs))\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [periodFunctional, Finsupp.linearCombination_single]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "repair": {
+    "path": "research/lefttosolve/wp-hodge-conjecture/W863ProjectorFamily.lean",
+    "old_blob": "0cdf8169d40c1cccd8c4f7bae04d1f5dea49b44a",
+    "status": "proposed; native unverified"
+  }
+}
