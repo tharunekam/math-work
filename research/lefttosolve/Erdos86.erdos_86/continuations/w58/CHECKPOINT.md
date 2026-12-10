@@ -1,3 +1,7 @@
+## 2026-12-10 recovery — same-axis finite debt Lean candidate
+
+`bridges/SameAxisRepairDebt.lean` states the telescoping, weighted deletion debt identity, quantitative waste and charge bounds and zero-debt capacity equalities. This is an abstract finite-set candidate, not the graph or flow identification; no kernel acceptance yet. Pinned verifier to follow. Root remains open.
+
 ## 2026-12-10 recovery — accepted exact same-axis closure replay
 
 [Pinned run 48549059694](https://github.com/tharunekam/math-work/actions/runs/48549059694) succeeded; [actual receipt](receipts/48549059694-recovered-20261210.json), raw log and independently verified source, expected and logged-output SHA-256 values archived. Logged output exactly matches expected bytes. Artifact ZIP not independently downloaded. The same-axis theorem is written mathematics, not kernel-certified. Root remains open.
