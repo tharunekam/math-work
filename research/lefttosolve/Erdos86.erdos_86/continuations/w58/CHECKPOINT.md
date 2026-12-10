@@ -1,3 +1,7 @@
+## 2026-12-10 recovery — residual-union stability without family-size loss
+
+[Written theorem](priced_residual_union_debt.md): common bounded-degree support for arbitrary near-optimal families in a fixed additive network after deleting at most twice the residual-union capacity divided by the local trimming gap. At small price the support is a matching, removing the previous factor q from the aggregate-deficit bound. Exact replay {"schema":1,"graphs":{"2":15,"3":2902,"4":32},"networks":44320,"cut_residual_identities":860920,"families":265280,"local_debt_checks":26152,"matching_checks":264640,"degree_checks":265280,"strict_union_debt":217801,"positive_trim":23250,"max_family":45}. Q4 sampled. New replay not yet pinned. Root remains open.
+
 ## 2026-12-10 recovery — exact lattice replay accepted
 
 [Pinned run 48489894254](https://github.com/tharunekam/math-work/actions/runs/48489894254) succeeded on stage 1aec2633e087504042ff24c2e9e171c8d3f1600f. Actual job log and [receipt](receipts/48489894254-recovered-20261210.json) archived; runner source and actual/expected SHA-256 values reported, actual and expected hashes agree. Independent hash recomputation and ZIP download not performed. This certifies the finite replay, not the general written theorem or the root. Exclusive handoff remains available.
