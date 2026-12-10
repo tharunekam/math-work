@@ -1,0 +1,101 @@
+/-- Output is built in reverse preorder, with bounded-size words and blocks.
+The producer never builds the entire tree as an intermediate value. -/
+structure PacketWriter where
+  word : Nat := 0
+  used : Nat := 0
+  block : List Nat := []
+  words : Nat := 0
+  blocks : List (List Nat) := []
+  models : List Nat := []
+
+def PacketWriter.emit (out : PacketWriter) (tok : Nat) : PacketWriter :=
+  let word := out.word + (tok <<< (16 * out.used))
+  if out.used + 1 < 128 then
+    { out with word := word, used := out.used + 1 }
+  else
+    let block := word :: out.block
+    if out.words + 1 < 256 then
+      { out with word := 0, used := 0, block := block, words := out.words + 1 }
+    else
+      { out with word := 0, used := 0, block := [], words := 0,
+          blocks := block.reverse :: out.blocks }
+
+def PacketWriter.finish (out : PacketWriter) : List (List Nat) × List Nat :=
+  let block := if out.used = 0 then out.block else out.word :: out.block
+  let blocks := if block.isEmpty then out.blocks else block.reverse :: out.blocks
+  (blocks.reverse, out.models.reverse)
+
+/-- The compact strategy is a data producer only. A result is useful only when
+the ordinary semantic checker independently accepts its decoded certificate. -/
+def streamProgram (modelAt : Nat → ModelWitness) :
+    Nat → Nat → Nat → Nat → Nat → PacketWriter → PacketWriter
+  | 0, _, _, _, _, out => out.emit 0
+  | fuel + 1, ap, al, fp, fl, out =>
+    match choose ap al fp fl with
+    | .dead side v => out.emit (if side then 35 + v else v)
+    | .model =>
+      let next := out.emit 32768
+      { next with models := _root_.Cage70.Checker.Composition.packModel (modelAt ap) :: next.models }
+    | .edge _ p l =>
+      let sym := chooseSym ap al fp fl p l
+      let next := out.emit (70 + 35 * (35 * sym + p) + l)
+      let yes := streamProgram modelAt fuel (setBit2 35 ap p l) (setBit2 35 al l p) fp fl next
+      let f := applyForbOrbit 35 fp fl p l sym
+      streamProgram modelAt fuel ap al f.1 f.2 yes
+
+def streamFromSeed (modelAt : Nat → ModelWitness) (fuel : Nat)
+    (edges absent : List (Nat × Nat)) : List (List Nat) × List Nat :=
+  let a := addEdgeList 35 (treeEdgesList ++ edges) 0 0
+  let f := addEdgeList 35 absent 0 0
+  (streamProgram modelAt fuel a.1 a.2 f.1 f.2 {}).finish
+
+end Cage70.Checker.Program
+
+namespace Cage70.Checker.Composition
+
+structure PacketReader where
+  word : Nat
+  remaining : Nat
+  block : List Nat
+  blocks : List (List Nat)
+  models : List Nat
+
+def PacketReader.take (reader : PacketReader) : Nat × PacketReader :=
+  if reader.remaining = 0 then
+    let next := match reader.block, reader.blocks with
+      | [], block :: blocks => { reader with block := block, blocks := blocks }
+      | _, _ => reader
+    match next.block with
+    | [] => (0, next)
+    | word :: tail =>
+      (word % 65536, { next with word := word >>> 16, remaining := 127, block := tail })
+  else
+    (reader.word % 65536,
+      { reader with word := reader.word >>> 16, remaining := reader.remaining - 1 })
+
+def readPacket : Nat → PacketReader → Cert × PacketReader
+  | 0, reader => (.deadPoint 0, reader)
+  | depth + 1, reader =>
+      let (tok, rest) := reader.take
+      if tok < 35 then
+        (.deadPoint (Fin.ofNat 35 tok), rest)
+      else if tok < 70 then
+        (.deadLine (Fin.ofNat 35 (tok - 35)), rest)
+      else if 32768 ≤ tok then
+        match rest.models with
+        | [] => (.model defaultWitness, rest)
+        | model :: tail => (.model (unpackModel model), { rest with models := tail })
+      else
+        let value := tok - 70
+        let p := Fin.ofNat 35 (value / 35 % 35)
+        let l := Fin.ofNat 35 (value % 35)
+        let sym := value / 1225
+        let (yes, tail) := readPacket depth rest
+        let (no, done_) := readPacket depth tail
+        (if sym = 0 then .split p l yes no
+         else .symSplit p l (Fin.ofNat 9 sym) yes no, done_)
+
+def fromPacket (fuel : Nat) (data : List (List Nat) × List Nat) : Cert :=
+  (readPacket fuel ⟨0, 0, [], data.1, data.2⟩).1
+
+end Cage70.Checker.Composition
