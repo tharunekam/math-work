@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 20,
   "previous_checkpoint": "70329664e95bf45e67e49f0945fd51f04a3388ee",
-  "coordination": "G21 confirmed live at operations revision 5877; expiry 2026-12-10T07:13:57.174102Z; current registry checkpoint 6785981220c447071e27f13f4643b9c5d0833891. Request guarded heartbeat after this STATE update; do not assume extension.",
+  "coordination": "G21 confirmed at operations revision 5888; lease expires 2026-12-10T08:16:49.154542Z. Recheck registry before any further mutation; stock planner only.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -385,6 +385,35 @@
         "scope": "Full local executable source/result attached to conversation; repository proof includes audit summary/hashes."
       },
       "publication": "Fresh main canonical H2 blob a9b833d2dde820346c5342fe3ddcbb6f699deafc (receipt 36646 @tharunekam) and H3 blob 3aca2c41407c418682101be0be1ff638353659c2 (replacement receipt 50306 @Cameron-Lyons) match. Root path 404 and public problem open. W103 PR 328 merged, W121 owner failed independent passed, read-only. Signed endpoints inaccessible. No duplicate or new root submission."
+    },
+    "g21_fan_block_boundary": {
+      "proof": "fb0b66bcf428e2b3118740bb467215ce68d542ae",
+      "scope": "Exact cross-block leave demand B+1-d(u) for fans sharing one odd degree-one leave hub. At fixed r divisible by 4, t=r², b=t-r, s=t+tb+b/2+1, Q=0 boundary excluded for all sufficiently large even q: outside U-O leave incidence O(1), cross-class reciprocity contradiction with gap (t-2r)q-O(1). All heavy types and matching branches. No uniform threshold, no root.",
+      "audit": {
+        "result": "c2174ca718e5a87fd0d73162fb448f5a3481c2e5",
+        "result_blob": "5899a58b59d196cf7a8d0e81fd4dc6a4009c47e2",
+        "source_sha256": "5eaf3e19465082ea606e5b139b89b54c7b320f7e4f3a79ee8748cd9ed8204b09",
+        "result_sha256": "1a4ba8dfb06f1fefcf28241bbaa517bb4faa6b5219b253b46bf2c5a5bf3607ff",
+        "graphs": 406,
+        "nontrivial_fans": 92,
+        "cross_leave_checks": 1156,
+        "positive_cross_leave_checks": 825,
+        "full_degree_exclusion_checks": 331,
+        "leave_endpoint_checks": 6605,
+        "boundary_checks": 2000,
+        "matching_branch_checks": 2000,
+        "repeat_byte_identical": true,
+        "source_location": "conversation artifact"
+      },
+      "lean": {
+        "source": "1decd03cfd4719378fd0f1c3db545a8044144e44",
+        "blob": "de160f79ed17535b2bd2089d21ad78f164b53584",
+        "workflow": "8310c965e90475457779c2e621628349d9cba387",
+        "run": 48502570007,
+        "job": 149000257705,
+        "status": "in_progress, not accepted yet"
+      },
+      "hub_fan_receipts": "94bb941de7ab6da535f339ebc4bd3c4e3d7c7053"
     }
   },
   "results": [
@@ -408,7 +437,8 @@
     "G20: exact near-saturated partition pairing and stability. B=0 enforces paired mandatory cells, B>0 bounds unpaired count by 2B and positive mass by B(B+2)/4. Infinite prescribed cycle/star leaves at every H2 offset pass all rounded cuts and parity but violate pairing. No root proof.",
     "G21: Trace-compatible forced Krylov restriction determines rational partial root and exact free trace set. N=18 example independently admits a trace-zero rational root with correct row sum and integral characteristic polynomial and admits all integral residual moment constraints, but joint feasibility fails. N=20 irregular degree-only walk reconstruction uniquely forces trace 2, without sparse weights. Energy-four affine trade at N=28 excludes a prescribed regular leave despite all signed rounded and prior numerical incidence constraints. Exact local collision clique decomposition and bounded-energy coefficients apply to arbitrary graphs. No universal forbidden-order proof.",
     "G21: new light/heavy surplus dichotomy using prior row-product and private-pair bound, unique heavy vertex with all neighbors of degree q even for t³=o(q), ts²=o(q). Discrete supporting line excludes P(t,s)<0 profiles uniformly at q>=100(t+1)^5, improving the edge bound by ~t²/2 for growing shifts. Exact 77,367 finite certificates and uniform checks, genuine graph controls; five Lean declarations passed. Root remains open.",
-    "G21: exact heavy-neighborhood split ledger improves the shifted-order degree-histogram bound by an unbounded number of edges (even square t=r^2, floor((r-2)/4) extra histograms) and gives a q-independent defect budget at the unresolved boundary. Four auxiliary declarations accepted; actual original ten revalidated."
+    "G21: exact heavy-neighborhood split ledger improves the shifted-order degree-histogram bound by an unbounded number of edges (even square t=r^2, floor((r-2)/4) extra histograms) and gives a q-independent defect budget at the unresolved boundary. Four auxiliary declarations accepted; actual original ten revalidated.",
+    "G21: exact fan-block leave matchings imply outside O-leave concentration and exclude the former Q=0 boundary for each fixed r divisible by 4 and all sufficiently large even q. All heavy types and matching branches; one further conditional edge improvement. No exact root."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -526,12 +556,20 @@
       "declarations": 4,
       "source_blob": "72f6440baaef78d2dd4c154ca90181675ec1e945",
       "receipt": "verification/g21/heavy-neighborhood-and-original-receipts.json"
+    },
+    "g21_hub_fan": {
+      "run": 48500362230,
+      "job": 148992893326,
+      "status": "success",
+      "declarations": 7,
+      "blob": "da26cbeb9fec8676f2c01a99642de5beb7c3193a",
+      "receipt": "verification/g21/hub-fan-compiler-receipts.json"
     }
   },
   "next_action": [
-    "Verify actual guarded G21 heartbeat and registry ownership before further changes; acquire only via stock planner if expired and allowed.",
-    "Exploit q-independent boundary defect budget to force sharper restrictions, or develop arbitrary-minimum-degree Ramsey-scale theorem; do not confuse near-projective edge-profile exclusions with the root.",
-    "Reconcile existing ModularWalk and ShiftedSurplus checker jobs if their run IDs can be recovered; do not duplicate. Preserve W103/H2/H3/W121 dispositions."
+    "Inspect FanBlockBoundary checker 48502570007, preserve actual kernel receipt or repair if needed; do not duplicate.",
+    "Extend fan-block concentration to positive Q; do not claim universal H2 orders from conditional histograms.",
+    "Recheck live ownership before further writes; only stock planner after expiry. Preserve existing publication dispositions."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -586,8 +624,8 @@
       "passed": true
     }
   },
-  "successor": "G21 confirmed at operations revision 5860; same designated run label. Current lease expires 2026-12-10T06:07:25.241485Z unless heartbeat succeeds.",
+  "successor": "G21 same designated label w9061569-erdos552-lattice-20261207t0101z; do not assume ownership after expiration.",
   "generation": 21,
-  "current_scope": "Heavy-neighborhood split ledger for actual irregular near-projective minimum-degree witnesses, strict growing improvement over surplus dichotomy and boundary stability. Full Ramsey root open.",
+  "current_scope": "Fan-block leave matching and cross-class reciprocity exclusion of square-shift boundary; next broaden to Q>0 or arbitrary fixed-offset root.",
   "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/48489603725"
 }
