@@ -1,0 +1,32 @@
+name: Assemble exact-source stock-accepted Erdős 64 handoff
+on:
+  push:
+    branches: [verification/e64-r2-packet-20261210]
+    paths:
+      - '.github/workflows/e64-r2-packet.yml'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            cleanup/e64-r2-stock-handoff
+            research/math-fleet/workers/w9061608/path-reduction
+      - name: Authenticate each accepted file and assemble without submitting
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          python3 -I cleanup/e64-r2-stock-handoff/assemble.py result/stock-verified-handoff.zip | tee result/assemble.log
+          sha256sum result/stock-verified-handoff.zip | tee result/packet.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e64-r2-stock-verified-handoff
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
