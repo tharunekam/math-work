@@ -1,0 +1,11 @@
+/-- The native certificate producer reconstructs inverse label maps from
+the two forward maps. The semantic checker still validates all four maps. -/
+private def inverseWord (word : Nat) : Nat :=
+  (List.range 35).foldl
+    (fun acc i => acc ||| (i <<< (6 * ((word >>> (6 * i)) % 64)))) 0
+
+private def unpackSmallModel (word : Nat) : ModelWitness :=
+  let p := word >>> 3
+  let l := word >>> 213
+  indexedWitness (Fin.ofNat 3 (word % 4)) (word.testBit 2)
+    p (inverseWord p) l (inverseWord l)
