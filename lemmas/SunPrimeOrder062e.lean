@@ -73,7 +73,7 @@ theorem natCast_isUnit_of_prime_not_dvd {p a : ℕ}
 multiplicative order. -/
 theorem orderOf_pos_of_prime_not_dvd {p a : ℕ}
     (hp : p.Prime) (ha : ¬ p ∣ a) : 0 < orderOf (a : ZMod p) := by
-  letI : NeZero p := ⟨hp.ne_zero⟩
+  let : NeZero p := ⟨hp.ne_zero⟩
   exact (natCast_isUnit_of_prime_not_dvd hp ha).isOfFinOrder.orderOf_pos
 
 /-- The fixed-input, fixed-offset obstruction for the original sieve,
@@ -86,7 +86,7 @@ theorem prime_badExponent_iff_residue {p α n β d b₀ : ℕ}
     (α : ZMod p) * (9 : ZMod p) ^ b =
         (n : ZMod p) - (β : ZMod p) * (25 : ZMod p) ^ d ↔
       b % orderOf (9 : ZMod p) = b₀ % orderOf (9 : ZMod p) := by
-  letI : NeZero p := ⟨hp.ne_zero⟩
+  let : NeZero p := ⟨hp.ne_zero⟩
   exact mul_pow_eq_iff_residue
     (natCast_isUnit_of_prime_not_dvd hp hα)
     (natCast_isUnit_of_prime_not_dvd hp h9).isOfFinOrder hb₀ b
@@ -106,7 +106,7 @@ theorem prime_badExponent_empty_or_unique_residue {p α : ℕ}
           (α : ZMod p) * (9 : ZMod p) ^ b =
               (n : ZMod p) - (β : ZMod p) * (25 : ZMod p) ^ d ↔
             b % orderOf (9 : ZMod p) = r.val := by
-  letI : NeZero p := ⟨hp.ne_zero⟩
+  let : NeZero p := ⟨hp.ne_zero⟩
   exact mul_pow_eq_empty_or_unique_residue
     (natCast_isUnit_of_prime_not_dvd hp hα)
     (natCast_isUnit_of_prime_not_dvd hp h9).isOfFinOrder
