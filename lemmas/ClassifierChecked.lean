@@ -28,8 +28,7 @@ theorem combine {Certificate : Type u} {State : Type v}
   obtain ⟨yesCertificate, yesChecked⟩ := yes
   obtain ⟨noCertificate, noChecked⟩ := no
   refine ⟨construct yesCertificate noCertificate, ?_⟩
-  rw [step, yesChecked, noChecked]
-  rfl
+  simpa only [yesChecked, noChecked, Bool.and_self] using step yesCertificate noCertificate
 
 end Cage70.Checked
 
