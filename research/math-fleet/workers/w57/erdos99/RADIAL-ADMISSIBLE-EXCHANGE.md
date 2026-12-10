@@ -4,7 +4,7 @@ Written mathematical lemma, w57 generation 3, 2026-12-10. Not Lean-checked or in
 
 ## Proposition
 
-Let A be any finite one-separated global diameter optimizer of diameter D, C a vertex cover of its diameter graph, c=|C|, and S=A minus C. Fix o in conv(A). For R>1 let F_R consist of original labels p in A satisfying a=|p-o|>=R and, with u=(p-o)/a,
+Let A be any finite one-separated global diameter optimizer of diameter D>0, C a vertex cover of its diameter graph, c=|C|, and S=A minus C. Fix o in conv(A). For R>1 let F_R consist of original labels p in A satisfying a=|p-o|>=R and, with u=(p-o)/a,
 
     2 <u,p-x> <= |p-x|^2     for every x in S.
 
