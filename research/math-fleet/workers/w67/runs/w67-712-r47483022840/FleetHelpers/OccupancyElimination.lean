@@ -67,6 +67,6 @@ theorem horner_mono_argument (x y : ℚ) (xs : List ℚ) (hx : 0 ≤ x)
       have htail := ih ht
       have hnon := horner_nonneg x xs hx ht
       simp only [evalHorner]
-      exact add_le_add_left (mul_le_mul hxy htail hnon (hx.trans hxy)) a
+      exact add_le_add (le_refl a) (mul_le_mul hxy htail hnon (hx.trans hxy))
 
 end FleetHelpers.OccupancyElimination
