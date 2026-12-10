@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "session": "sess-20261210-0111-c022",
+  "reviewer": "/root/swarm_audit",
+  "reviewed_at_utc": "2026-12-10 02:33:29 UTC",
+  "claim_commit": "6f2d6e122a8e4c266a70b7da3a4b7783016be4bc",
+  "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220573",
+  "verdict": "PASS",
+  "scope": "Independent review of the existing BSD shortening verifier and continued applicability of the previously guarded A154258 reduction. No proof or PR ref change by this reviewer.",
+  "driver": {
+    "path": "verification/a154258-220573/session-c022/driver.py",
+    "blob": "c5f6873dcbd3a093e0e9138ecbba5b70c726f611",
+    "sha256": "ad64af9a45b71becb187f76db0709b6823324114c4211c1811427b71caafa0e9"
+  },
+  "config": {
+    "path": "verification/a154258-220573/session-c022/config.json",
+    "blob": "19e1d653794d74cca7890a2a66958b38e9c70293",
+    "sha256": "5a9f7ea4f59e7335c7e159826e59fbce84e6fe1f8df432d8c777835f191fa783"
+  },
+  "source_verification": {
+    "method": "Read immutable Git objects, independently recompute UTF-8 byte counts and SHA256, and compare with the proposed verifier configuration.",
+    "matches": [
+      {
+        "name": "driver.py",
+        "bytes": 25279,
+        "sha256": "ad64af9a45b71becb187f76db0709b6823324114c4211c1811427b71caafa0e9",
+        "match": true
+      },
+      {
+        "name": "config.json",
+        "bytes": 3533,
+        "sha256": "5a9f7ea4f59e7335c7e159826e59fbce84e6fe1f8df432d8c777835f191fa783",
+        "match": true
+      },
+      {
+        "name": "incumbent",
+        "bytes": 51659,
+        "sha256": "0678300fd5aacc69d80b94c9b2dd7c2d233a52765de6b8a111d90e6212a88306",
+        "match": true
+      },
+      {
+        "name": "candidate",
+        "bytes": 19385,
+        "sha256": "e6e7cf3ec19e17d0bd5e21f6afac1ceb34bf8cc45fbf163fe4443aa91d866918",
+        "match": true
+      },
+      {
+        "name": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R3.lean",
+        "bytes": 2946,
+        "sha256": "b770de70c5d68d913381ebf43e2d7cf0cda1b16f5c5c9f1a107601baf8f000e8",
+        "match": true
+      },
+      {
+        "name": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.lean",
+        "bytes": 30060,
+        "sha256": "4f054a1a143dc243732988aa3bcce5a279faef8765f2838e882f83462a79ad1c",
+        "match": true
+      },
+      {
+        "name": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.lean",
+        "bytes": 2300,
+        "sha256": "602b76a943ca0d1f18b54ae8060a81d845e5315e071753dfcabe9316b6f19b25",
+        "match": true
+      }
+    ]
+  },
+  "canonical_base": "429658331daccea06b9dd313aeff7900bbfc092d",
+  "candidate_head": "c2c39a1985391f8a7cec0d171f45335efc4c9e0a",
+  "candidate_tree": "2eb3346867c448b3ceb796c6c708e1a189d7ee22",
+  "incumbent": {
+    "path": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean",
+    "blob": "063e48924a3f241d5891c1a92fdded2b2efef077",
+    "bytes": 51659,
+    "sha256": "0678300fd5aacc69d80b94c9b2dd7c2d233a52765de6b8a111d90e6212a88306"
+  },
+  "challenger": {
+    "path": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean",
+    "blob": "986a25b34bac686eb721ba8d58cfa74c86b5d770",
+    "bytes": 19385,
+    "sha256": "e6e7cf3ec19e17d0bd5e21f6afac1ceb34bf8cc45fbf163fe4443aa91d866918",
+    "type": "step",
+    "theorem": "OMA.solution",
+    "target": "OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H2_R2_H2_R2.H2",
+    "imports": "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H2_R2_H2_R2",
+    "prerequisite": {
+      "path": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.lean",
+      "blob": "435790825047c77a99d4b1b522365f95e9d72a14",
+      "bytes": 2300,
+      "sha256": "602b76a943ca0d1f18b54ae8060a81d845e5315e071753dfcabe9316b6f19b25",
+      "module": "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H2_R2_H2_R2"
+    }
+  },
+  "prerequisites": [
+    {
+      "path": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R3.lean",
+      "blob": "e8ec883f34c9daa37f6414ef1690e14896ac0463",
+      "bytes": 2946,
+      "sha256": "b770de70c5d68d913381ebf43e2d7cf0cda1b16f5c5c9f1a107601baf8f000e8",
+      "module": "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3"
+    },
+    {
+      "path": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.lean",
+      "blob": "bfde284f7ef762c1b13e82d03483289a868d1cc6",
+      "bytes": 30060,
+      "sha256": "4f054a1a143dc243732988aa3bcce5a279faef8765f2838e882f83462a79ad1c",
+      "module": "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H2_R2"
+    },
+    {
+      "path": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.lean",
+      "blob": "435790825047c77a99d4b1b522365f95e9d72a14",
+      "bytes": 2300,
+      "sha256": "602b76a943ca0d1f18b54ae8060a81d845e5315e071753dfcabe9316b6f19b25",
+      "module": "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H2_R2_H2_R2"
+    }
+  ],
+  "trusted_blobs": {
+    "tools/check.sh": "84414348e06261a37e47ac0973cc387e8e8ec182",
+    "tools/proof_checkout.py": "a76434322d636a059bee6892d474ebcd23d03242",
+    "tools/oma_guard.lean": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+    "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+    "data/catalog.json": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+    "tools/prooflen.py": "989a33b2cd9cbda33b76a0ce6d33d7b39129a264"
+  },
+  "credit": "The existing BSD solution is credited to PhantasticUniverse. The W47 shortening retains the source attribution to @theopavlove and the earlier constructions. This is a candidate shortening of an already solved step.",
+  "findings": [
+    {
+      "name": "Exact registered target",
+      "status": "PASS",
+      "detail": "Both BSD proof versions import the same parent reduction and prove the same registered H2 step by OMA.solution. The current linter reports the child file kind as step."
+    },
+    {
+      "name": "Single modified file",
+      "status": "PASS",
+      "detail": "The driver materializes the canonical incumbent first, checks its exact bytes, writes the challenger to the same path, and requires the detached child of pinned main to differ by exactly one M entry. The parent incumbent and resulting challenger blobs are rechecked. There is no A154258 overlay."
+    },
+    {
+      "name": "Proof length",
+      "status": "PASS",
+      "detail": "The original pinned tools/prooflen.py is called with the incumbent first and the replacement second. The driver requires the shorter verdict and archives both lengths. Independent counting reproduces the expected comparison. The official invocation remains part of the executable check."
+    },
+    {
+      "name": "Reduction chain",
+      "status": "PASS",
+      "detail": "All three BSD reductions match the canonical base and candidate, including their Git blobs and byte counts. The verifier checks each parent blob before the unchanged stock checkout, each materialized source and the staged module sources after the checker succeeds."
+    },
+    {
+      "name": "Trusted tools",
+      "status": "PASS",
+      "detail": "All seven configured tool and catalog blobs agree with the observed base. The driver snapshots tools and data, checks that snapshot before and after stock execution, and uses the standard proof_checkout.py and check.sh interfaces. The current checker supplies its original guard and nonce-authenticated axiom report."
+    },
+    {
+      "name": "Acceptance",
+      "status": "PASS",
+      "detail": "The checker must exit zero and return accepted, ok true, errors [], the exact file, step kind, theorem, target, import, prerequisite path, original approved-axiom reason and guard confirmation. Failures leave the overall state failed. Original command arguments, streams, timings, verdict and source bindings are archived."
+    },
+    {
+      "name": "Compiler and cache",
+      "status": "PASS",
+      "detail": "Lean and Lake must resolve the pinned compiler commit. The project source and staged OMA libraries live in an isolated FormalConjectures checkout. Fresh mode fetches the exact revision and official package cache. The optional local mode checks source pins and only copies FormalConjectures build entries, excluding OMA libraries. Package revisions and tracked sources are checked before and after."
+    },
+    {
+      "name": "No duplicate A154 verification",
+      "status": "PASS",
+      "detail": "The existing A154258 result was checked against current pinned inputs and the W47 candidate. The successful original job, manifest, archived raw receipt and verdict agree. The current BSD verifier contains exactly one candidate file, excluding the A154258 reduction."
+    }
+  ],
+  "comparison_crosscheck": {
+    "incumbent_length": 31581,
+    "candidate_length": 12613,
+    "reduction": 18968,
+    "percent_shorter": 60.06142934042621,
+    "meets_current_rule": true,
+    "method": "Independent JavaScript transcription of the observed tools/prooflen.py strip function, including nested comments, line comments, quoted strings and Unicode codepoint counts. Original prooflen.py invocation remains part of the reviewed verifier."
+  },
+  "prior_a154258": {
+    "candidate": "c2c39a1985391f8a7cec0d171f45335efc4c9e0a",
+    "base": "429658331daccea06b9dd313aeff7900bbfc092d",
+    "source_run": 48447680568,
+    "source_job": 148815519473,
+    "harness_commit": "aba867b04e320ed1031b8c0406976c06255abaa6",
+    "run_conclusion": "success",
+    "job_conclusion": "success",
+    "all_job_steps_succeeded": true,
+    "archived_manifest_blob": "6ab8757ba22cc36690ca7f458e31a64d6257e1f9",
+    "archived_receipt_blob": "ad89c00936fc9d508d78fd58df6acadd0473d3eb",
+    "archived_verdict_blob": "818fc5d6ad8f1c0fa4169acae41127af0fa29217",
+    "archived_manifest_matches_receipt": true,
+    "archived_raw_verdict_matches_receipt": true,
+    "input_comparisons": [
+      {
+        "path": "tools/check.sh",
+        "receipt_blob": "84414348e06261a37e47ac0973cc387e8e8ec182",
+        "current_blob": "84414348e06261a37e47ac0973cc387e8e8ec182",
+        "match": true
+      },
+      {
+        "path": "tools/oma_stage.lean",
+        "receipt_blob": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+        "current_blob": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+        "match": true
+      },
+      {
+        "path": "tools/lint.py",
+        "receipt_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+        "current_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+        "match": true
+      },
+      {
+        "path": "tools/oma_guard.lean",
+        "receipt_blob": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+        "current_blob": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+        "match": true
+      },
+      {
+        "path": "tools/oma_audit.lean",
+        "receipt_blob": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+        "current_blob": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+        "match": true
+      },
+      {
+        "path": "data/catalog.json",
+        "receipt_blob": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+        "current_blob": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+        "match": true
+      },
+      {
+        "path": "statements/oeis-a154258.lean",
+        "receipt_blob": "33fca29d443114e8d288877b7fe346463c0fdd16",
+        "current_blob": "33fca29d443114e8d288877b7fe346463c0fdd16",
+        "match": true
+      },
+      {
+        "path": "reductions/oeis-a154258.R1.lean",
+        "receipt_blob": "c6ed467828846eb4c11b545727d906cee9c581f5",
+        "current_blob": "c6ed467828846eb4c11b545727d906cee9c581f5",
+        "match": true
+      },
+      {
+        "path": "reductions/oeis-a154258.R1.H2.R1.lean",
+        "receipt_blob": "58daf040185775983d8819a83e361e19bf17a72e",
+        "current_blob": "58daf040185775983d8819a83e361e19bf17a72e",
+        "match": true
+      },
+      {
+        "path": "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean",
+        "receipt_blob": "477cf6600da046c1543d55c1a7f18badc7afef40",
+        "current_blob": "477cf6600da046c1543d55c1a7f18badc7afef40",
+        "match": true
+      }
+    ],
+    "all_inputs_match": true,
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal_manifest_git_blob": "fae5d498d3f9dc3f6d1efd7c2adc03dd5bb6c8d6",
+    "package_comparisons": [
+      {
+        "name": "mathlib",
+        "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "matches": true
+      },
+      {
+        "name": "plausible",
+        "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "matches": true
+      },
+      {
+        "name": "LeanSearchClient",
+        "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "matches": true
+      },
+      {
+        "name": "importGraph",
+        "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "matches": true
+      },
+      {
+        "name": "proofwidgets",
+        "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        "matches": true
+      },
+      {
+        "name": "aesop",
+        "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "matches": true
+      },
+      {
+        "name": "Qq",
+        "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "matches": true
+      },
+      {
+        "name": "batteries",
+        "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "matches": true
+      },
+      {
+        "name": "Cli",
+        "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "matches": true
+      }
+    ],
+    "prerequisite_build_exit": 0,
+    "stock_exit": 0,
+    "stock_result": "accepted",
+    "stock_errors": [],
+    "stock_theorem": "OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main",
+    "stock_target": "OMA.R_oeis_a154258_R1_H2_R1.H2",
+    "stock_hypotheses": 2,
+    "stock_guard_and_axioms": "OMA guard: ok\nOMA_AUDIT_9f1698fd164bc6d3563192044dd7a7bf\n'OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "remaining_problem": "Two sieve hypotheses remain open. This is an accepted reduction and does not establish the root conjecture.",
+    "rerun_recommended": false,
+    "verified_digests": [
+      {
+        "path": "a154-receipt",
+        "match": true,
+        "bytes": 27089,
+        "sha256": "06ad17fb677d1e4ca6e4b0f7619dce886a0d946e3e5f97d1323c0bb21955c92d"
+      },
+      {
+        "path": "a154-candidate",
+        "match": true,
+        "bytes": 4966,
+        "sha256": "985262b36e28fca4247196a9ef1f365f2840ceaff3a9e23557f34eef190c6884"
+      }
+    ]
+  },
+  "limits": [
+    "This review covers verifier source and pinned inputs. The BSD checker's own raw verdict is required for a current proof acceptance claim.",
+    "Current A154258 applicability is supported by matching recorded inputs and dependency pins. No A154258 checker was rerun during this review.",
+    "The two A154258 sieve hypotheses remain open. An accepted reduction does not close the root problem. The BSD candidate concerns shortening only.",
+    "No claim of upstream batch acceptance or merge is made."
+  ]
+}

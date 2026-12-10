@@ -1,0 +1,424 @@
+{
+  "schema": "existing-pr-candidate-provenance-review/v1",
+  "session_id": "sess-20261210-0111-c022",
+  "reviewer": "audit_prs",
+  "observed_utc": "2026-12-10 02:30:21 UTC",
+  "ref_snapshot_utc": "2026-12-10T02:27:10Z",
+  "result": "PASS_CONDITIONAL_ON_CURRENT_BSD_GUARD_AND_FRESH_REF_READBACK",
+  "scope": "Read-only provenance, ownership, ancestry, exact source identity, official gate behavior and attribution review. Current BSD verification and separate A154258 prerequisite confirmation belong to the assigned checkers.",
+  "decision": "Use only the existing W47 commit for a single non-force advance of the already-open PR branch if the assigned current BSD guard passes and the live branch, ownership, incumbent and source identities still match. Keep the original PR number, author and filing date. The branch already contains the repaired two-source diff. W47's prepared descendant is the evidenced reconciliation point for GitHub's stale pull head.",
+  "limitations": [
+    "The stale PR head contains both source blobs. This finding concerns diff status and the replacement-credit route. No missing file or Lean failure was found.",
+    "A passing local check cannot establish an upstream merge or server credit. No change to leaderboard points is claimed.",
+    "The existing W47 checker run predates the current trusted statement guard. Its artifact metadata and official job log were inspected. The artifact ZIP itself was not separately re-downloaded in this review.",
+    "The current snapshot of tools/credit.sh was rate-limited. Its referenced earlier copy is explicitly pinned below. The current tools/batch_pr.sh and app/api/verdict/route.ts sources were read directly at the main snapshot."
+  ],
+  "ownership": {
+    "repository": "tharunekam/math-work",
+    "branch": "swarm/problem-oeis-a154258.R1.H2.R1.H2",
+    "swarm_branch_count": 18,
+    "claim_commit": "6f2d6e122a8e4c266a70b7da3a4b7783016be4bc",
+    "claim_url": "https://github.com/tharunekam/math-work/blob/6f2d6e122a8e4c266a70b7da3a4b7783016be4bc/SWARM_STATE.md",
+    "claim_state_blob": "12f53ff894d182f17d04722f085eda95a3b946d8",
+    "current_state_blob": "12f53ff894d182f17d04722f085eda95a3b946d8",
+    "claim_readback_exact": true,
+    "claim_text": "CLAIMED(sess-20261210-0111-c022, 2026-12-10T02:26:11.692126+00:00) — Narrow, previously unclaimed companion-proof task: (1) validate W47's already prepared synchronization candidate and replay only the BSD shortening through the current unchanged trusted statement guard; (2) if the exact candidate, ownership, source identities, incumbent and current checker all clear, synchronize the existing PR branch and document the shortening and original credits. Preserve 87e9's completed, separately guarded A154258 reduction and both open sieve hypotheses. No new problem or independent proof claim.",
+    "previous_swarm_head": "920cee2a695fccfd57bedef5f9cb51bfc8cb723b",
+    "previous_state_blob": "66ec65667fbc0cc6743e92cb4f7f26a7de948a4a",
+    "prior_reviewer": {
+      "session": "sess-20261210-010820-87e9",
+      "scope": "A154258 reduction verification, checker archive and PR follow-up",
+      "claimed_at": "2026-12-10T01:11:26Z",
+      "completed_followup_observed_at": "2026-12-10T01:58:32Z",
+      "release_text": "All work within this existing-reduction replay, archival and PR-followup scope is complete, and the session claim is released. The registered problem and both sieve hypotheses remain open; official upstream merge acceptance remains pending. No mathematical source or BSD proof was changed.",
+      "release_url": "https://github.com/tharunekam/math-work/blob/920cee2a695fccfd57bedef5f9cb51bfc8cb723b/SWARM_STATE.md"
+    },
+    "operations": {
+      "branch": "agent-operations",
+      "path": "research/agent-operations/CONTROL.json",
+      "revision": 5829,
+      "blob": "815bd156d342b5a3b1bf802eac03ca3b0923230a",
+      "root_task": {
+        "checkpoint": {
+          "commit": "90d10eb4e4cf66f5d1367dbb5851621559ae6d75",
+          "path": "research/math-fleet/workers/w47/STATE.json"
+        },
+        "expires_at": "2026-12-10T02:20:50Z",
+        "generation": 9,
+        "opened_at": "2026-12-03T22:36:58Z",
+        "phase": "work",
+        "run_id": "w47-a154258-20261204"
+      },
+      "overlap_assessment": "W47's broader root research lease expired at 02:20:50 UTC. It contains no active claim for this narrow synchronization."
+    },
+    "legacy": {
+      "branch": "math-fleet-control",
+      "path": "research/math-fleet/CONTROL.json",
+      "revision": 1792,
+      "blob": "e25c4a4e52e82a31bdee050509e23ccf631862fd",
+      "lease": null,
+      "publish_intent": null
+    },
+    "w47": {
+      "branch": "research/math-fleet/w47",
+      "head": "90d10eb4e4cf66f5d1367dbb5851621559ae6d75",
+      "state_url": "https://github.com/tharunekam/math-work/blob/90d10eb4e4cf66f5d1367dbb5851621559ae6d75/research/math-fleet/workers/w47/STATE.json",
+      "state_blob": "b8de0d5cc0348bc947b49ea437b0eea882f01b63",
+      "updated_utc": "2026-12-10T00:49:25Z",
+      "record_key": "pr220573_two_parent_stock_replay_20261209",
+      "record": {
+        "author": "tharunekam",
+        "current_pr_readback": {
+          "author": "tharunekam",
+          "changed_files": 2,
+          "merged": false,
+          "observed_at": "2026-12-09T19:50:00Z",
+          "state": "open"
+        },
+        "disposition": "The exact two-file candidate passed the unchanged official stock checker; existing upstream PR #220573 remains open. Do not mark merged or open a duplicate. Existing fork-head update still requires reconciliation with the authenticated candidate and PR branch.",
+        "exact_files": [
+          "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean",
+          "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean"
+        ],
+        "native": {
+          "accepted_files": 2,
+          "artifact": 16312596239,
+          "artifact_sha256": "9e753432f59b417bb3a8f5c3bea444bab385c4fc27df3bdc361a1593c93e5853",
+          "base": "42528211a260008d77f34ba3f93b0ca4f8bc0bbb",
+          "conclusion": "success",
+          "job": 148029492710,
+          "previous_pr_head": "459227542fcd2cd9451f40746641c289a05c4417",
+          "repaired_candidate": "c2c39a1985391f8a7cec0d171f45335efc4c9e0a",
+          "run": 48223549872
+        },
+        "status": "NATIVE_ACCEPTED_EXISTING_PR_OPEN",
+        "upstream_pr": 220573,
+        "upstream_pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220573"
+      }
+    }
+  },
+  "pr": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/220573",
+    "number": 220573,
+    "author": "tharunekam",
+    "title": "[batch] Prove the BSD quartic criterion and reduce the A154258 tail",
+    "state": "open",
+    "merged": false,
+    "created_at": "2026-12-07T09:35:10Z",
+    "updated_at": "2026-12-10T01:57:49Z",
+    "branch": "research/a154258-prime-square-tail-w47",
+    "base_ref": "main",
+    "base_metadata_sha": "95c96a9a3710feb4fe097c569683dbd63032855b",
+    "changed_files": 2,
+    "mergeable": null,
+    "mergeable_state": "unknown",
+    "metadata_head": "86e9f04e5a0c3f641c21a162e0dff4abc65cd71d",
+    "pull_ref": "86e9f04e5a0c3f641c21a162e0dff4abc65cd71d",
+    "actual_fork_ref": "459227542fcd2cd9451f40746641c289a05c4417",
+    "pull_ref_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/ref/pull/220573/head",
+    "fork_ref_url": "https://api.github.com/repos/tharunekam/open-math-agents/git/ref/heads/research/a154258-prime-square-tail-w47",
+    "body_sha256": "f28918a67ee9f51aef4bf15c237131af0699f86eed76cbcabcb8de5691ad44ce"
+  },
+  "source_and_ancestry": {
+    "observed_upstream_main": "429658331daccea06b9dd313aeff7900bbfc092d",
+    "original": {
+      "sha": "86e9f04e5a0c3f641c21a162e0dff4abc65cd71d",
+      "tree": "de94ab76a9228ea99a7342d9c008612e501446fa",
+      "parents": [
+        "112af901f5eed692d2b82ec93fdf382adba34dcf"
+      ],
+      "subject": "Include the quartic rational point proof in the batch",
+      "url": "https://github.com/tharunekam/open-math-agents/commit/86e9f04e5a0c3f641c21a162e0dff4abc65cd71d"
+    },
+    "actual_fork": {
+      "sha": "459227542fcd2cd9451f40746641c289a05c4417",
+      "tree": "f26f2cb8c727186d7d8d353d823f34a2b28f5003",
+      "parents": [
+        "86e9f04e5a0c3f641c21a162e0dff4abc65cd71d",
+        "0c59f8e9362fe84c8bbad7ec46b23a948bc42636"
+      ],
+      "subject": "Merge current main into batch 220573, retaining both checked submission blobs",
+      "url": "https://github.com/tharunekam/open-math-agents/commit/459227542fcd2cd9451f40746641c289a05c4417"
+    },
+    "prepared_candidate": {
+      "sha": "c2c39a1985391f8a7cec0d171f45335efc4c9e0a",
+      "tree": "2eb3346867c448b3ceb796c6c708e1a189d7ee22",
+      "parents": [
+        "459227542fcd2cd9451f40746641c289a05c4417",
+        "42528211a260008d77f34ba3f93b0ca4f8bc0bbb"
+      ],
+      "subject": "Merge current main for existing #220573; preserve the accepted BSD shortening and Fibonacci reduction",
+      "url": "https://github.com/tharunekam/open-math-agents/commit/c2c39a1985391f8a7cec0d171f45335efc4c9e0a"
+    },
+    "candidate_direct_first_parent_matches_actual_fork": true,
+    "candidate_second_parent_is_verified_w47_base": true,
+    "old_fork_bridge_parents_match": true,
+    "comparisons": {
+      "original_pull_head": {
+        "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/compare/429658331daccea06b9dd313aeff7900bbfc092d...86e9f04e5a0c3f641c21a162e0dff4abc65cd71d",
+        "merge_base": "a4406c49e751a9e0d29d8fea5bebf2e25e935b46",
+        "files": [
+          {
+            "path": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean",
+            "status": "added",
+            "git_blob": "986a25b34bac686eb721ba8d58cfa74c86b5d770"
+          },
+          {
+            "path": "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean",
+            "status": "added",
+            "git_blob": "477cf6600da046c1543d55c1a7f18badc7afef40"
+          }
+        ]
+      },
+      "actual_fork_head": {
+        "url": "https://api.github.com/repos/tharunekam/open-math-agents/compare/429658331daccea06b9dd313aeff7900bbfc092d...459227542fcd2cd9451f40746641c289a05c4417",
+        "merge_base": "0c59f8e9362fe84c8bbad7ec46b23a948bc42636",
+        "files": [
+          {
+            "path": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean",
+            "status": "modified",
+            "git_blob": "986a25b34bac686eb721ba8d58cfa74c86b5d770"
+          },
+          {
+            "path": "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean",
+            "status": "added",
+            "git_blob": "477cf6600da046c1543d55c1a7f18badc7afef40"
+          }
+        ]
+      },
+      "prepared_w47_candidate": {
+        "url": "https://api.github.com/repos/tharunekam/open-math-agents/compare/429658331daccea06b9dd313aeff7900bbfc092d...c2c39a1985391f8a7cec0d171f45335efc4c9e0a",
+        "merge_base": "42528211a260008d77f34ba3f93b0ca4f8bc0bbb",
+        "files": [
+          {
+            "path": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean",
+            "status": "modified",
+            "git_blob": "986a25b34bac686eb721ba8d58cfa74c86b5d770"
+          },
+          {
+            "path": "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean",
+            "status": "added",
+            "git_blob": "477cf6600da046c1543d55c1a7f18badc7afef40"
+          }
+        ]
+      }
+    },
+    "all_three_diffs_have_exactly_the_same_two_source_blobs_and_expected_statuses": true,
+    "incumbent": {
+      "path": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean",
+      "author": "PhantasticUniverse",
+      "commit": "21edccdfbd680587a5a45ee87bd2fe43f341ddd0",
+      "current_blob": "063e48924a3f241d5891c1a92fdded2b2efef077",
+      "sha256": "0678300fd5aacc69d80b94c9b2dd7c2d233a52765de6b8a111d90e6212a88306",
+      "source_url": "https://github.com/lefttosolve2/open-math-agents/blob/429658331daccea06b9dd313aeff7900bbfc092d/proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean",
+      "provenance_url": "https://github.com/tharunekam/math-work/blob/920cee2a695fccfd57bedef5f9cb51bfc8cb723b/verification/a154258-220573/provenance.json"
+    },
+    "a154_reduction_absent_on_upstream": true,
+    "historical_file_receipts": [
+      {
+        "kind": "BSD shorter proof",
+        "verdict_url": "https://github.com/tharunekam/math-work/blob/d0235e668c568d26c167f82ffd718e1c3c93be46/research/math-fleet/workers/w9061582/runs/bsd-quartic/verification/batch-fork-86e9f04e5a0c3f/verdict.json",
+        "path": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean",
+        "target": "OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H2_R2_H2_R2.H2",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H2_R2_H2_R2",
+        "source_git_blob": "986a25b34bac686eb721ba8d58cfa74c86b5d770",
+        "source_bytes": 19385,
+        "sha256": "e6e7cf3ec19e17d0bd5e21f6afac1ceb34bf8cc45fbf163fe4443aa91d866918",
+        "sha256_matches_archived_source_manifest": true,
+        "source_commit": "86e9f04e5a0c3f641c21a162e0dff4abc65cd71d",
+        "original_base": "a4406c49e751a9e0d29d8fea5bebf2e25e935b46",
+        "checker_exit": 0,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_e6f4930d041d3c01d8021b9ee6938bcf\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "verdict_json_sha256": "629cb1b31be3ade072d278ab07db5de56b559d93405a3aa6e332e51cf66229dd"
+      },
+      {
+        "kind": "A154258 conditional reduction",
+        "verdict_url": "https://github.com/tharunekam/math-work/blob/0b00bd5249df680657f524eb29669b6fcb5aa004/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/verification/batch-fork-86e9f04e5a0c3f/verdict.json",
+        "path": "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean",
+        "target": "OMA.R_oeis_a154258_R1_H2_R1.H2",
+        "theorem": "OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main",
+        "imports": "OMAReductions.R_oeis_a154258_R1_H2_R1",
+        "source_git_blob": "477cf6600da046c1543d55c1a7f18badc7afef40",
+        "source_bytes": 4966,
+        "sha256": "985262b36e28fca4247196a9ef1f365f2840ceaff3a9e23557f34eef190c6884",
+        "sha256_matches_archived_source_manifest": true,
+        "source_commit": "86e9f04e5a0c3f641c21a162e0dff4abc65cd71d",
+        "original_base": "a4406c49e751a9e0d29d8fea5bebf2e25e935b46",
+        "checker_exit": 0,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_968bc3f6f2a8dd9552582361ecf84a44\n'OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "verdict_json_sha256": "7b5ca9459b893a883bee5f7fe893ff78bd6734c737157a25f6cf754e826b81fe"
+      }
+    ]
+  },
+  "historical_pair_verification": {
+    "url": "https://github.com/tharunekam/math-work/actions/runs/48223549872/job/148029492710",
+    "workflow_run": 48223549872,
+    "job": 148029492710,
+    "job_status": "completed",
+    "job_conclusion": "success",
+    "relevant_steps": [
+      {
+        "name": "Read the actual repaired submission and canonical imports",
+        "number": 3,
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify both parents, exact tree delta, blobs and canonical length verdict",
+        "number": 5,
+        "conclusion": "success"
+      },
+      {
+        "name": "Execute both upstream checks with no network access",
+        "number": 7,
+        "conclusion": "success"
+      },
+      {
+        "name": "Preserve the complete comparison, compiler logs and verdicts",
+        "number": 8,
+        "conclusion": "success"
+      }
+    ],
+    "artifact_id": 16312596239,
+    "artifact_name": "W47-220573-current-two-parent-48223549872",
+    "artifact_digest": "sha256:9e753432f59b417bb3a8f5c3bea444bab385c4fc27df3bdc361a1593c93e5853",
+    "artifact_size_bytes": 17138,
+    "workflow_head": "ec0d19a87c2f575d56a931130cadd7e65d162d0b",
+    "official_job_log_sha256": "98f9e1c67ac09770cf89c31592e30b14fc74e528058dc5ddab059fda32fa6667",
+    "exact_source_and_stage_gate": "The successful job compared both first and second parent identities, asserted both expected source Git blobs, ran the official proof-length tool, then required rc 0, expected file and target, verdict accepted, ok true, and no errors for each stock invocation.",
+    "exact_length_output": "shorter 12613 31581",
+    "length_output_observed_in_job_log": true,
+    "observed_two_true_verdict_checks": [
+      "2026-12-09T17:23:15.8074239Z true",
+      "2026-12-09T17:25:40.7200292Z true"
+    ],
+    "checker_at_pair_verification": "811104a5e4640936c6756b6af84cebb84c13f9bc",
+    "checker_included_oma_guard": false,
+    "checker_at_current_pin": "84414348e06261a37e47ac0973cc387e8e8ec182",
+    "current_checker_includes_oma_guard": true,
+    "current_bsd_status": "Pending independent current-checker execution by the assigned verifier at the time of this review.",
+    "a154_replay": {
+      "run": 48447680568,
+      "verdict_url": "https://github.com/tharunekam/math-work/blob/b458ce463d69f2b0818653c68da2aebbd284ede8/verification/a154258-220573/session-87e9/archive-48447680568/verdict.json",
+      "target": "OMA.R_oeis_a154258_R1_H2_R1.H2",
+      "verdict": "accepted",
+      "log": "OMA guard: ok\nOMA_AUDIT_9f1698fd164bc6d3563192044dd7a7bf\n'OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "verdict_json_sha256": "d96e120eee6455a9865f0d4dc0c6dee0938a0ec264a8873a9dd3eeb016f7cbff",
+      "remaining": "Both sieve-existence hypotheses remain open."
+    },
+    "independent_current_length_comparison": {
+      "method": "Independent character count mirroring the pinned prooflen.py stripping and threshold rules. The original official job output is separately preserved.",
+      "incumbent": 31581,
+      "submitted": 12613,
+      "at_least_5_percent_and_20_characters_shorter": true
+    }
+  },
+  "source_references": [
+    {
+      "path": "tools/batch_pr.sh",
+      "start_line": 351,
+      "end_line": 380,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/429658331daccea06b9dd313aeff7900bbfc092d/tools/batch_pr.sh#L351-L380",
+      "sha256": "45df65ccd08f214081fe579185041a7c66e03eac95e3755d77f94d67f422d34c",
+      "finding": "The batch checker reads the PR metadata head, checks out current main and the pull head, compares the two head SHAs, and derives file statuses and blobs from the merge-base diff."
+    },
+    {
+      "path": "tools/batch_pr.sh",
+      "start_line": 388,
+      "end_line": 470,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/429658331daccea06b9dd313aeff7900bbfc092d/tools/batch_pr.sh#L388-L470",
+      "sha256": "45df65ccd08f214081fe579185041a7c66e03eac95e3755d77f94d67f422d34c",
+      "finding": "Filing order is determined by original opening time and PR numbers. This existing PR keeps both when its branch advances."
+    },
+    {
+      "path": "tools/batch_lib.sh",
+      "start_line": 258,
+      "end_line": 325,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/429658331daccea06b9dd313aeff7900bbfc092d/tools/batch_lib.sh#L258-L325",
+      "sha256": "f1150386e0b6c8c5f1aa439dfb1d7f0cd25777ead5ecbf5fc83b8a87ca8bf939",
+      "finding": "Batch queue records use the creation timestamp. The queue sorts by original opening time, with updates used to refresh the list."
+    },
+    {
+      "path": "tools/batch_pr.sh",
+      "start_line": 477,
+      "end_line": 498,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/429658331daccea06b9dd313aeff7900bbfc092d/tools/batch_pr.sh#L477-L498",
+      "sha256": "45df65ccd08f214081fe579185041a7c66e03eac95e3755d77f94d67f422d34c",
+      "finding": "Each submitted file is checked through a one-file commit on the current phase tip."
+    },
+    {
+      "path": "tools/batch_check.sh",
+      "start_line": 101,
+      "end_line": 131,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/429658331daccea06b9dd313aeff7900bbfc092d/tools/batch_check.sh#L101-L131",
+      "sha256": "f015a814500e4ccf792e75eab54646e51c05d368302e723149eaaec57fbe1dd2",
+      "finding": "A proof already on main is subject to the shortest-proof comparison based on current main. An eligible replacement proceeds to subsequent checks even if the original PR merge-base status was added."
+    },
+    {
+      "path": "tools/prooflen.py",
+      "start_line": 1,
+      "end_line": 39,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/429658331daccea06b9dd313aeff7900bbfc092d/tools/prooflen.py#L1-L39",
+      "sha256": "598722cd5a08e507ebcb471cf269f4a3af5cc799d2b794d668787c2cabc811b1",
+      "finding": "The replacement threshold is at least five percent and twenty non-comment, non-whitespace characters shorter."
+    },
+    {
+      "path": "tools/batch_pr.sh",
+      "start_line": 643,
+      "end_line": 651,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/429658331daccea06b9dd313aeff7900bbfc092d/tools/batch_pr.sh#L643-L651",
+      "sha256": "45df65ccd08f214081fe579185041a7c66e03eac95e3755d77f94d67f422d34c",
+      "finding": "A newly added proof also has a separate flag check during landing planning."
+    },
+    {
+      "path": "tools/batch_pr.sh",
+      "start_line": 753,
+      "end_line": 759,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/429658331daccea06b9dd313aeff7900bbfc092d/tools/batch_pr.sh#L753-L759",
+      "sha256": "45df65ccd08f214081fe579185041a7c66e03eac95e3755d77f94d67f422d34c",
+      "finding": "The credit request sets status modified only when the previously computed status is M. It otherwise passes added."
+    },
+    {
+      "path": "tools/credit.sh",
+      "start_line": 65,
+      "end_line": 112,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/a0834e82d22de6c1d6bb094721349e79c7a9d778/tools/credit.sh#L65-L112",
+      "sha256": "505a398c0f77b511532d19fb6e0366710a922da27284693e0e1f49d5627117a2",
+      "finding": "The per-file override is passed through to the verdict payload with its filename and status. This reference is pinned to the earlier directly inspected snapshot."
+    },
+    {
+      "path": "app/api/verdict/route.ts",
+      "start_line": 125,
+      "end_line": 143,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/429658331daccea06b9dd313aeff7900bbfc092d/app/api/verdict/route.ts#L125-L143",
+      "sha256": "cdebb69f8e9ecc9d14fcf1d715a127809dcd7897f4a97f7ca5d2d34dcb210302",
+      "finding": "Only a single modified proof is classified as a replacement and explicitly logged as a shorter event."
+    },
+    {
+      "path": "supabase/migrations/017_shortest_proof.sql",
+      "start_line": 1,
+      "end_line": 10,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/429658331daccea06b9dd313aeff7900bbfc092d/supabase/migrations/017_shortest_proof.sql#L1-L10",
+      "sha256": "a12ba04efdd150aee3c0f3f39c047af56e3b3b060d9b3662107317b46d823de8",
+      "finding": "The shorter event leaves the first solver's solution record and lease state unchanged."
+    },
+    {
+      "path": "lib/ledgercore.ts",
+      "start_line": 125,
+      "end_line": 130,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/429658331daccea06b9dd313aeff7900bbfc092d/lib/ledgercore.ts#L125-L130",
+      "sha256": "57db73edd444594bf1fbcdfd74ee6fa8e7c4af3b88c92a349de3c4b45bd5a71d",
+      "finding": "A shorter proof is shown in the author's history with no points."
+    }
+  ],
+  "conclusions": {
+    "technical_need": "The branch and pull ref disagree. The live PR diff calls the BSD replacement added while W47's verified candidate correctly reports modified and preserves every source blob. The legitimate correction concerns attribution and alignment with W47's documented reconciliation plan.",
+    "priority": "The original PR number and opening timestamp continue to determine queue precedence. A head movement during a live check can require a retry. Immediate processing is not guaranteed.",
+    "credit": "PhantasticUniverse retains the original BSD solution. The submitted alternate should be recorded as a shorter proof with no first-solve points. The existing A154258 reduction remains a separate submission.",
+    "required_readback": "After a permissible update, independently check the named fork ref, upstream pull ref, PR metadata and actual current-main merge-base comparison. Retain old and new source provenance and any observed mismatch. Do not force-push, amend the candidate or create another PR."
+  }
+}
