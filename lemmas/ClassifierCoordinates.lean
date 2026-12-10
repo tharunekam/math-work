@@ -22,10 +22,10 @@ lemma coord_col (p l : Label) (B : Mat) : ComponentObstruction.col (coord p l B)
   rw [ComponentObstruction.col, t, coord_mul]
   ext i j
   simp only [coord, adj, Matrix.of_apply, Matrix.sub_apply, Matrix.smul_apply,
-    Matrix.one_apply, Int.cast_sub, smul_eq_mul, nsmul_eq_mul]
+    Matrix.one_apply, Int.cast_sub]
   by_cases e : i = j
   · subst j
-    norm_num
+    norm_num [nsmul_eq_mul]
   · simp [e, p.injective.ne e]
 
 theorem cross_coord {B D E : Mat} (h : Frame B D E) (p l : Label)
@@ -33,7 +33,9 @@ theorem cross_coord {B D E : Mat} (h : Frame B D E) (p l : Label)
     (ComponentObstruction.col (coord p l B) ^ 2) (.inl i) (.inr j) = 1 := by
   rw [coord_col, pow_two, coord_mul, ← pow_two, h.square]
   have neq : p (.inl i) ≠ p (.inr j) := p.injective.ne (by simp)
-  simp [coord, allOne, Matrix.one_apply, sep, neq]
+  simp only [coord, allOne, Matrix.of_apply, Matrix.sub_apply, Matrix.add_apply,
+    Matrix.smul_apply, Matrix.one_apply, sep, if_neg neq]
+  norm_num
 
 def upper (p l : Label) (B : Mat) : R :=
   of fun i j => (B (p (.inl i)) (l (.inr j)) : ZMod 5)
@@ -64,7 +66,10 @@ theorem coordinates_impossible {B D E : Mat} (h : Frame B D E) (ht : Frame Bᵀ 
     (sepL : ∀ i j, E (l (.inl i)) (l (.inr j)) = 0) : False := by
   have hz (i j : Fin 14) : Bᵀ (l (.inl i)) (p (.inl j)) = 0 := zero j i
   have he (i j : Fin 21) : Bᵀ (l (.inr i)) (p (.inr j)) = if i = j then 1 else 0 := by
-    rw [Matrix.transpose_apply, ident, show (j = i) = (i = j) from propext eq_comm]
+    rw [Matrix.transpose_apply, ident]
+    by_cases e : i = j
+    · subst j; simp
+    · rw [if_neg e, if_neg (Ne.symm e)]
   have e : inc (upper p l B) (upper l p Bᵀ) = coord p l B := by
     ext (i | i) (j | j) <;> simp [inc, upper, coord, Matrix.one_apply, zero, ident]
   apply split_impossible (upper_regular h p l zero ident) (upper_regular ht l p hz he)
