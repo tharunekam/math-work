@@ -49,7 +49,7 @@ lemma eight_leg (h : ValidInc 35 R) {u v w : Node} (p : Adj R x a) (q : Adj R a 
     (r : Adj R y b) (s : Adj R b z) (t : Adj R z u) (f : Adj R u v)
     (g : Adj R v w) (k : Adj R w x)
     (xy : x ≠ y) (ab : a ≠ b) (yz : y ≠ z) (bu : b ≠ u)
-    (zv : z ≠ v) (uw : u ≠ w) (vx : v ≠ x) : False := by
+    (zv : z ≠ v) (_uw : u ≠ w) (vx : v ≠ x) : False := by
   have xz := (four_leg h p q r s xy ab yz).1
   have yv := (four_leg h r s t f yz bu zv).1
   have e := two_link p q xy
