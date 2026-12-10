@@ -4,7 +4,9 @@ Session: sess-20261210-0100-a62e. Original prime-order peeling argument: sess-20
 
 ## Verified contributions
 
-The [evidence index](verified-index.json) lists 131 distinct named results from this session in seven checked groups. Each group links its own receipt and source hashes. This census excludes inherited declarations, repeated builds and 29 supporting block proofs in the split layout. The receipts were established in separate environments. They do not certify a registered conjecture.
+The [evidence index](verified-index.json) lists 135 distinct named results from this session in eight checked groups. Each group links its own receipt and source hashes. This census excludes inherited declarations, repeated builds and 29 supporting block proofs in the split layout. The receipts were established in separate environments. They do not certify a registered conjecture.
+
+The [product norm criterion](../../../research/pointwise-representability/product-norm/README.md) gives a sufficient condition for one member of a finite screened set to be a sum of two squares. Its [receipt](product-norm/receipt.json) includes two contracts expanding the predicates. The size comparison involving a correcting multiplier remains a hypothesis. Neither the criterion nor the finite prime cutoff disposes of all possible large-prime obstructions.
 
 The [short projection](short-windows/README.md) reduces the original 643-digit period to a 49-digit window with a 35-digit guaranteed count, assuming the certified full-period count. The two implications and the positive slack are kernel-checked. A [separate recursive computation](short-windows/recursive/) goes further with a 31-digit window. [Spending spare digits](../../../research/pointwise-representability/short-projected-windows/spare-digits.md) reduces the window further to 298509219497238750000000000000 consecutive positions with a guaranteed 268198864929450 surviving exponents. Both recursive results use independent integer implementations outside Lean.
 
