@@ -2,7 +2,7 @@
   "schema_version": 1,
   "problem_id": "Green14.W_3_17.R1.H1.R1.H4",
   "url": "https://www.lefttosolve.com/p/Green14.W_3_17.R1.H1.R1.H4",
-  "timestamp": "2026-12-09T18:12:00Z",
+  "timestamp": "2026-12-09T18:23:19Z",
   "status": "IN_PROGRESS",
   "worker": "w117",
   "worker_branch": "research/math-fleet/w117",
@@ -2760,29 +2760,25 @@
     "note": "Fresh committed-byte strict ordered-RUP replay of V34-V42 succeeded against exact original CNF and cached V33 premises. V33 underlying proof tapes were not freshly replayed."
   },
   "latest_automation_audit": {
-    "observed_at": "2026-12-09T18:12:00Z",
-    "branch_head_before_audit": "3fe4d1785fbfa1dab297fe078f4b2d405a157883",
-    "audit_commit": "f1d8937ea7656f2a8bf8c6855aa63c164a58f2fe",
-    "audit_path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/automation-20261209-ownership-and-multipath-recovery.json",
-    "ownership": {
-      "workflow": 48243745719,
-      "job": 148096967251,
-      "generation": 11,
-      "status": "success",
-      "expires_at": "2026-12-09T19:40:40.634062Z"
+    "observed_at": "2026-12-09T18:23:19-06:00",
+    "audit_path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/automation-20261209-multipath-retry-outcome.json",
+    "parent_commit": "709dda081fe1f600511d290998bc39e175372f22",
+    "workflow": 47503304015,
+    "retry_job": 148553683800,
+    "retry_status": "completed",
+    "retry_conclusion": "failure",
+    "steps": {
+      "setup": "success",
+      "checkout_worker": "success",
+      "checkout_formal_conjectures": "success",
+      "install_pinned_lean_mathlib": "success",
+      "verify_raw_inputs_and_emit_34_modules": "success",
+      "check_each_group_and_combined_reduction": "failure",
+      "upload_artifact": "skipped"
     },
-    "multipath_170": {
-      "original_workflow": 47503304015,
-      "original_job": 145621928726,
-      "original_conclusion": "failure",
-      "rerun_job": 148553683800,
-      "rerun_status": "queued",
-      "rerun_only_failed_job": true,
-      "accepted": false,
-      "artifacts": [],
-      "diagnostic": "Prior logs unavailable (BlobNotFound); exact underlying cause remains unknown."
-    },
+    "artifacts": 0,
+    "logs": "BlobNotFound",
     "root_proved": false,
-    "next_action": "Wait for the one-job multipath retry to complete; inspect its actual steps, logs, artifacts and signed receipts before counting any of the 170 groups."
+    "note": "Retry independently passed pinned setup and raw input/emission; Lean group/combined proof checkpoint failed. Exact diagnostic unavailable; no multipath groups counted."
   }
 }

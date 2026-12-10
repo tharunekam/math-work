@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-09T18:23:19-06:00",
+  "branch": "research/math-fleet/w117",
+  "parent_commit": "709dda081fe1f600511d290998bc39e175372f22",
+  "workflow_run": 47503304015,
+  "workflow_job_original": 145621928726,
+  "retry_job": 148553683800,
+  "retry_observation": {
+    "steps": {
+      "setup": "success",
+      "checkout_worker": "success",
+      "checkout_formal_conjectures": "success",
+      "install_pinned_lean_mathlib": "success",
+      "verify_raw_inputs_and_emit_34_modules": "success",
+      "check_each_group_and_combined_reduction": "failure",
+      "upload_artifact": "skipped"
+    },
+    "conclusion": "failure",
+    "logs": "BlobNotFound (GitHub Actions job-log download endpoint returned HTTP 404)",
+    "artifact_count": 0
+  },
+  "verified_source": {
+    "workflow_path": ".github/workflows/w117-historical-multipath.yml",
+    "emitter_path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/frontier/historical-cover/emit_multipath.py",
+    "emitter_blob": "5022d75712081e017cfd2a6527eca99b69117a1e",
+    "core_path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/frontier/historical-cover/HistoricalMultiCore.lean",
+    "core_blob": "e486e674b3e05cbf685ed86c2d63b214cbc967e7",
+    "axiom_checker_path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/sparse/check_axioms.py",
+    "axiom_checker_blob": "be304e6057b6c38320da06114851a297188de90d"
+  },
+  "interpretation": "The retry independently confirms setup, pinned toolchain installation, raw certificate replay, and generation of 34 group modules. Failure is confined to the subsequent Lean group/combined-checkpoint step. Because the job log is unavailable and no artifact was uploaded, no specific Lean error or group verdict can be asserted. No multipath theorem is counted as kernel accepted.",
+  "prior_independent_successes": {
+    "original_432_workflow": 47501434515,
+    "exact_partition_workflow": 47503778393,
+    "whole_h4_proved": false
+  },
+  "next_action": "Recover an accessible job log or reproduce the Lean stage locally from the exact generated sources; isolate the first failing module before changing proof code."
+}
