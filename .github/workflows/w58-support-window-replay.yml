@@ -1,11 +1,11 @@
-name: W58 guard fiber cover radius replay
+name: W58 adaptive guard query capacity replay
 on:
   push:
     branches: [verify/w58-support-window-20261208]
     paths:
       - .github/workflows/w58-support-window-replay.yml
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/guard_fiber_cover_radius.js
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/guard_fiber_cover_radius.json
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/guard_adaptive_query_capacity.js
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/guard_adaptive_query_capacity.json
 permissions:
   contents: read
 jobs:
@@ -26,12 +26,12 @@ jobs:
       - name: Check pins and replay exact integer arithmetic
         shell: pwsh
         run: |
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/guard_fiber_cover_radius.js') -ne 'f6c813ad4a7fd9ae64391a2546bdc3d902e68bbb') { throw 'source pin mismatch' }
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/guard_fiber_cover_radius.json') -ne '959976449e43071bdfbf423c81e8f8848f1f9b29') { throw 'expected pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/guard_adaptive_query_capacity.js') -ne 'f7a1354b34912f8638fb916d85bd1f3e8ed74246') { throw 'source pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/guard_adaptive_query_capacity.json') -ne '88b5ce46004c211e0bd8179956c9df97ddebd6eb') { throw 'expected pin mismatch' }
           node --version
           $receipt = Join-Path $env:RUNNER_TEMP 'w58-conflict-degree'
           New-Item -Type Directory $receipt | Out-Null
-          $names = @('guard_fiber_cover_radius')
+          $names = @('guard_adaptive_query_capacity')
           foreach ($name in $names) {
             $source = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.js'
             $expected = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.json'
