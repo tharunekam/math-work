@@ -40,7 +40,7 @@ theorem eventually_discount {C : ℝ} (hC : 2*Real.sqrt 3 < C) :
     nlinarith only [hslack,mul_nonneg hδ (show 0 ≤ 1-C/D by linarith)]
   have hbnd := (mul_le_mul_of_nonneg_right hc hδ).trans (lensDrop_lower hδ)
   have hmul := mul_le_mul_of_nonneg_right hbnd (sq_nonneg D)
-  have heq : b*(C/D)*D^2 = b*C*D := by field_simp; ring
+  have heq : b*(C/D)*D^2 = b*C*D := by field_simp <;> ring
   rw [heq] at hmul
   have hfrac : 2*radius/(b*C-2) < D := by linarith only [h3]
   have hend := (div_lt_iff₀ hgain).mp hfrac
