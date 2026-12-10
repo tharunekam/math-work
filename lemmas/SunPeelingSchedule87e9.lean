@@ -1,9 +1,6 @@
-module
 prelude
-public import lemmas.SunPeelingCertificateA639
-public import lemmas.SunPeelingIteration87e9
-import all lemmas.SunPeelingCertificateA639
-import all lemmas.SunPeelingIteration87e9
+import lemmas.SunPeelingCertificateA639
+import lemmas.SunPeelingIteration87e9
 import Init.Data.Nat.Lemmas
 import Init.Omega
 
@@ -27,25 +24,21 @@ Finite certificate and abstract composition: sess-20261210-0037-a639.
 Reverse schedule bridge: sess-20261210-010820-87e9.
 -/
 
-public section
 namespace SunPeelingSchedule87e9
 
 open SunPeelingCertificateA639
 
 /-- All occurrences of rows charged to this deletion, in their original order. -/
-@[expose]
 def charged (r : List Row) (s : Step) : List Row :=
   r.filter (containsDigit s)
 
 /-- The original step and its actual charged list, before the next deletion. -/
-@[expose]
 def chargedSchedule (r : List Row) : List Step → List (Step × List Row)
   | [] => []
   | s :: tail =>
       (s, charged r s) :: chargedSchedule (remainingRows r s) tail
 
 /-- Rows remaining after the entire forward deletion schedule. -/
-@[expose]
 def finalRows (r : List Row) : List Step → List Row
   | [] => r
   | s :: tail => finalRows (remainingRows r s) tail
@@ -148,7 +141,6 @@ theorem checkPeeling_entry (r : List Row) (levels : List Level)
           facts.2.2.2.2.2 later
 
 /-- Interpret a recorded charge list as a semantic restoration stage. -/
-@[expose]
 def stageOf (bad : Step → List Nat → Row → Nat → Bool)
     (entry : Step × List Row) : SunPeelingIteration87e9.Step Row where
   q := entry.1.1
@@ -156,7 +148,6 @@ def stageOf (bad : Step → List Nat → Row → Nat → Bool)
   bad := bad entry.1
 
 /-- The execution order is the reverse of the checked deletion order. -/
-@[expose]
 def restorationStages (r : List Row) (ss : List Step)
     (bad : Step → List Nat → Row → Nat → Bool) :
     List (SunPeelingIteration87e9.Step Row) :=
@@ -246,7 +237,9 @@ private theorem forward_factor (r : List Row) (levels : List Level)
       ((chargedSchedule r ss).map (stageOf bad)) =
       (ss.map (fun s => s.1 - s.2.2)).prod := by
   induction ss generalizing r levels with
-  | nil => rfl
+  | nil =>
+      simpa only [chargedSchedule, List.map_nil, List.prod_nil] using
+        (SunPeelingIteration87e9.restorationFactor_nil (ρ := Row))
   | cons s tail ih =>
       have facts := checkPeeling_head r levels s tail checked
       have rest := ih (remainingRows r s) (remainingLevels levels s)
@@ -280,6 +273,21 @@ theorem concrete_factor (bad : Step → List Nat → Row → Nat → Bool) :
       (restorationStages rows steps bad) = survivorLowerBound := by
   rw [accepted_factor rows initialLevels steps bad peeling_verified]
   exact exact_restoration_factor
+
+/-- Count on the actual reached fibers; no uniqueness is required on unreachable parents. -/
+theorem concrete_count_bound_of_uniqueAlong
+    (bad : Step → List Nat → Row → Nat → Bool)
+    (seeds : List (List Nat)) (core_count : 735 ≤ seeds.length)
+    (unique : SunPeelingIteration87e9.UniqueAlong
+      (restorationStages rows steps bad) seeds) :
+    survivorLowerBound ≤
+      (SunPeelingIteration87e9.iterate (restorationStages rows steps bad) seeds).length := by
+  have bound := SunPeelingIteration87e9.iterate_count_of_uniqueAlong
+    (restorationStages rows steps bad) seeds unique
+  have scale := Nat.mul_le_mul_right
+    (SunPeelingIteration87e9.restorationFactor (restorationStages rows steps bad)) core_count
+  rw [← concrete_factor bad]
+  exact Nat.le_trans scale bound
 
 /-- Conditional finite count, with the real core lower bound left explicit. -/
 theorem concrete_count_bound (bad : Step → List Nat → Row → Nat → Bool)
@@ -328,6 +336,26 @@ theorem certified_restoration
       (restorationStages rows steps bad) seeds,
       ∀ row ∈ rows, safe row assignment) := by
   exact ⟨concrete_count_bound bad seeds core_count unique,
+    SunPeelingIteration87e9.iterate_nodup (restorationStages rows steps bad) seeds distinct,
+    concrete_constraints bad safe seeds compatible initial⟩
+
+/-- The same complete assembly with uniqueness confined to reached parent fibers. -/
+theorem certified_restoration_of_uniqueAlong
+    (bad : Step → List Nat → Row → Nat → Bool)
+    (safe : Row → List Nat → Prop) (seeds : List (List Nat))
+    (distinct : seeds.Nodup) (core_count : 735 ≤ seeds.length)
+    (unique : SunPeelingIteration87e9.UniqueAlong
+      (restorationStages rows steps bad) seeds)
+    (compatible : SunPeelingIteration87e9.Compatible safe coreRows
+      (restorationStages rows steps bad))
+    (initial : ∀ seed ∈ seeds, SunPeelingIteration87e9.SafeRows safe coreRows seed) :
+    survivorLowerBound ≤
+      (SunPeelingIteration87e9.iterate (restorationStages rows steps bad) seeds).length ∧
+    (SunPeelingIteration87e9.iterate (restorationStages rows steps bad) seeds).Nodup ∧
+    (∀ assignment ∈ SunPeelingIteration87e9.iterate
+      (restorationStages rows steps bad) seeds,
+      ∀ row ∈ rows, safe row assignment) := by
+  exact ⟨concrete_count_bound_of_uniqueAlong bad seeds core_count unique,
     SunPeelingIteration87e9.iterate_nodup (restorationStages rows steps bad) seeds distinct,
     concrete_constraints bad safe seeds compatible initial⟩
 
