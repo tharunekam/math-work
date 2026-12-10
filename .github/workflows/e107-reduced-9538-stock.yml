@@ -1,0 +1,123 @@
+name: Stock checker for the 9,538-clause Erdős 107 H2 certificate
+on:
+  push:
+    branches: [verify/e107-h2-reduced-9538-windows-2415242]
+    paths:
+      - .github/workflows/e107-reduced-9538-stock.yml
+      - verification/e107-reduced-9538/verify.py
+permissions:
+  contents: read
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/verify/e107-h2-reduced-9538-windows-2415242'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_COMMIT: 4bad743801321f5359f9486352567862126fe4e4
+      DRIVER_COMMIT: ${{ github.sha }}
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - name: Preserve input bytes and runner identity
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          mkdir -p results
+          printf '%s\n' "$DRIVER_COMMIT" > results/driver-commit.txt
+          printf '%s\n' "$GITHUB_SHA" > results/event-commit.txt
+          uname -a > results/host.txt
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.DRIVER_COMMIT }}
+          path: harness
+          persist-credentials: false
+          sparse-checkout: verification/e107-reduced-9538
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_COMMIT }}
+          path: author
+          persist-credentials: false
+          sparse-checkout: verification/e107-reduced-9538/final-candidate
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Bind the exact proof, six ancestors, checkout and checker
+        run: python -I harness/verification/e107-reduced-9538/verify.py bind
+      - name: Load the official Lean 4.33.1 release for this platform
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            platform=windows
+            install_dir=$(cygpath -au "$RUNNER_TEMP")
+            expected=f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a
+          else
+            platform=linux
+            install_dir="$RUNNER_TEMP"
+            expected=890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+          fi
+          base="lean-4.33.1-$platform"
+          archive="$install_dir/$base.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors "https://github.com/leanprover/lean4/releases/download/v4.33.1/$base.tar.zst" -o "$archive"
+          echo "$expected  $archive" | sha256sum --check | tee results/release-check.txt
+          zstd -dc "$archive" | tar -xf - -C "$install_dir"
+          rm "$archive"
+          bin="$install_dir/$base/bin"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          if [[ "$RUNNER_OS" == Windows ]]; then bin=$(cygpath -aw "$bin"); fi
+          printf '%s\n' "$bin" >> "$GITHUB_PATH"
+          printf 'E107_LEAN_BIN=%s\n' "$bin" >> "$GITHUB_ENV"
+      - name: Restore Mathlib and the problem's import closure
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          lake exe cache get Mathlib > ../results/cache.log 2>&1 || {
+            tail -40 ../results/cache.log
+            lake exe cache get Mathlib >> ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          }
+          tail -12 ../results/cache.log
+          python -I ../harness/verification/e107-reduced-9538/verify.py deps
+      - name: Install POSIX tools for the unmodified Bash checker on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          & 'C:\msys64\usr\bin\bash.exe' --login -c 'set -e; /usr/bin/pacman -Sy --noconfirm --needed python git coreutils diffutils; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run stock checker and retain full output
+        run: python -I harness/verification/e107-reduced-9538/verify.py check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e107-reduced-9538-stock-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
