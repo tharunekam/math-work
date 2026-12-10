@@ -14,7 +14,7 @@ open Matrix Finset
 theorem constant_of_no_cut {D : Mat} (hc : ¬ Cut D)
     {v : Vec} (hv : Flat D v) (i j : V) : v i = v j := by
   by_contra ne
-  exact hc ⟨_, level_closed hv (v i), ⟨i, by simp⟩, ⟨j, by simp [ne.symm]⟩⟩
+  exact hc ⟨_, level_closed hv (v i), ⟨i, by simp⟩, ⟨j, by simp [Ne.symm ne]⟩⟩
 
 theorem opposite_of_neg_four {D : Mat} (h : Regular D) {v : Vec}
     (hv : D *ᵥ v = (-4 : ℤ) • v) (i j : V) (dij : D i j ≠ 0) :
@@ -60,16 +60,16 @@ theorem endpoints {D : Mat} (h : Regular D) (hc : ¬ Cut D)
     have point (j : V) : v j = ind A j * (2 * v i) - v i := by
       have e : (v j)^2 = (v i)^2 := constant_of_no_cut hc flat j i
       by_cases eq : v j = v i
-      · simp [ind, A, eq] <;> ring
+      · simp [ind, A, eq]; ring
       · have prod : (v j - v i) * (v j + v i) = 0 := by nlinarith
         have opp := (mul_eq_zero.mp prod).resolve_left (sub_ne_zero.mpr eq)
-        simp [ind, A, eq] <;> omega
+        simp [ind, A, eq]; omega
     have total : ((2 : ℤ) * A.card - 35) * v i = 0 := by
       calc
         _ = ∑ j, (ind A j * (2 * v i) - v i) := by
           rw [sum_sub_distrib, ← Finset.sum_mul, sum_ind, sum_const, card_univ,
             Fintype.card_fin, nsmul_eq_mul]
-          norm_num <;> ring
+          norm_num; ring
         _ = ∑ j, v j := sum_congr rfl fun j _ => (point j).symm
         _ = 0 := zero
     exact (mul_eq_zero.mp total).resolve_left (by omega)
