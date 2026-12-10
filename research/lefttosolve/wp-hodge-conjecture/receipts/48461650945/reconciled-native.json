@@ -1,0 +1,593 @@
+{
+  "run": 48461650945,
+  "job": 148863224096,
+  "checked_source": "ca13563388547528aa77c2d1d54acfb2ab18d792",
+  "strict_passed_modules": 144,
+  "total_modules": 201,
+  "additional_distinct_theorems": 23,
+  "theorems": [
+    "W863DeformedSupport.chainIn_mono",
+    "W863DeformedSupport.lift_subset",
+    "W863DeformedSupport.supportedClass_subset",
+    "W863DeformedSupport.inclusion_factors",
+    "W863DeformedSupport.representative_of_homotopy",
+    "W863DeformedSupport.linear_plane_conclusion",
+    "W863LocalFilling.on_chart",
+    "W863LocalFilling.basis",
+    "W863LocalFilling.comparison_basis",
+    "W863HomologyDomination.leftInverse",
+    "W863HomologyDomination.finite_of_domination",
+    "W863FiniteRepresentatives.coordinates_injective",
+    "W863FiniteRepresentatives.classMap_apply",
+    "W863FiniteRepresentatives.surjective_of_representatives",
+    "W863FiniteRepresentatives.finite",
+    "W863PushSupport.preimage",
+    "W863PushSupport.inside",
+    "W863PushSupport.retraction_on",
+    "W863PushSupport.smooth",
+    "W863SmoothMapPeriods.smooth_simplex",
+    "W863SmoothMapPeriods.simplex_period",
+    "W863SmoothMapPeriods.period_push_of_agreement",
+    "W863SmoothMapPeriods.period_push"
+  ],
+  "modules": [
+    {
+      "module": "W863DeformedSupport",
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863DeformedSupport.lean",
+      "blob": "ab5e35bd744f01597e0385758b49aa79a88ae4a6",
+      "theorems": [
+        "W863DeformedSupport.chainIn_mono",
+        "W863DeformedSupport.lift_subset",
+        "W863DeformedSupport.supportedClass_subset",
+        "W863DeformedSupport.inclusion_factors",
+        "W863DeformedSupport.representative_of_homotopy",
+        "W863DeformedSupport.linear_plane_conclusion"
+      ],
+      "source_readback": "8a4c2efee2fc4197660f004048d5e6031e334f31",
+      "native": {
+        "worker": "ca13563388547528aa77c2d1d54acfb2ab18d792",
+        "module": "W863DeformedSupport",
+        "sha256": "d63bf05404b0ed3506821e8823032e68a6e164024552b90c22c4f50d5f3c5cb8",
+        "declarations": [
+          "W863DeformedSupport.chainIn_mono",
+          "W863DeformedSupport.lift_subset",
+          "W863DeformedSupport.supportedClass_subset",
+          "W863DeformedSupport.inclusion_factors",
+          "W863DeformedSupport.representative_of_homotopy",
+          "W863DeformedSupport.linear_plane_conclusion"
+        ],
+        "imports": [
+          "W863HomologyImage",
+          "W863LinearPlanes"
+        ],
+        "axioms": {
+          "W863DeformedSupport.chainIn_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863DeformedSupport.lift_subset": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863DeformedSupport.supportedClass_subset": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863DeformedSupport.inclusion_factors": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863DeformedSupport.representative_of_homotopy": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863DeformedSupport.linear_plane_conclusion": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "object_ready": true,
+        "passed": true,
+        "compile": {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-o",
+            ".lake/build/lib/lean/W863DeformedSupport.olean",
+            "W863DeformedSupport.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "audit": {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "W863Audit.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "'W863DeformedSupport.chainIn_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863DeformedSupport.lift_subset' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863DeformedSupport.supportedClass_subset' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863DeformedSupport.inclusion_factors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863DeformedSupport.representative_of_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863DeformedSupport.linear_plane_conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "module": "W863LocalFilling",
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863LocalFilling.lean",
+      "blob": "fd8c663a6c4f1e4e985795e008091f9632019d12",
+      "theorems": [
+        "W863LocalFilling.on_chart",
+        "W863LocalFilling.basis",
+        "W863LocalFilling.comparison_basis"
+      ],
+      "source_readback": "8a4c2efee2fc4197660f004048d5e6031e334f31",
+      "native": {
+        "worker": "ca13563388547528aa77c2d1d54acfb2ab18d792",
+        "module": "W863LocalFilling",
+        "sha256": "414a97736b42c5a8d2c89ddef68f0f4dc0e8aadec8afcac10bce62a506ae6f89",
+        "declarations": [
+          "W863LocalFilling.on_chart",
+          "W863LocalFilling.basis",
+          "W863LocalFilling.comparison_basis"
+        ],
+        "imports": [
+          "W863ChartBall",
+          "W863ChartTransport",
+          "W863HolomorphicCharts",
+          "W863ChartInverse"
+        ],
+        "axioms": {
+          "W863LocalFilling.on_chart": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863LocalFilling.basis": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863LocalFilling.comparison_basis": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "object_ready": true,
+        "passed": true,
+        "compile": {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-o",
+            ".lake/build/lib/lean/W863LocalFilling.olean",
+            "W863LocalFilling.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "audit": {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "W863Audit.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "'W863LocalFilling.on_chart' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863LocalFilling.basis' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863LocalFilling.comparison_basis' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "module": "W863HomologyDomination",
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863HomologyDomination.lean",
+      "blob": "9f6dc8323b82311212fb11546172dc4f67a88631",
+      "theorems": [
+        "W863HomologyDomination.leftInverse",
+        "W863HomologyDomination.finite_of_domination"
+      ],
+      "source_readback": "8a4c2efee2fc4197660f004048d5e6031e334f31",
+      "native": {
+        "worker": "ca13563388547528aa77c2d1d54acfb2ab18d792",
+        "module": "W863HomologyDomination",
+        "sha256": "4252e86763ea42a4d64a2cb4c718a2e7b0826607a7bd465f8bc0cfde8689b52c",
+        "declarations": [
+          "W863HomologyDomination.induced",
+          "W863HomologyDomination.leftInverse",
+          "W863HomologyDomination.finite_of_domination"
+        ],
+        "imports": [
+          "W863DeformedSupport"
+        ],
+        "axioms": {
+          "W863HomologyDomination.induced": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863HomologyDomination.leftInverse": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863HomologyDomination.finite_of_domination": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "object_ready": true,
+        "passed": true,
+        "compile": {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-o",
+            ".lake/build/lib/lean/W863HomologyDomination.olean",
+            "W863HomologyDomination.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "audit": {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "W863Audit.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "'W863HomologyDomination.induced' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863HomologyDomination.leftInverse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863HomologyDomination.finite_of_domination' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "module": "W863FiniteRepresentatives",
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863FiniteRepresentatives.lean",
+      "blob": "c0b2614ccdef5d3d7c32ceb89ca8b529d3e9ed87",
+      "theorems": [
+        "W863FiniteRepresentatives.coordinates_injective",
+        "W863FiniteRepresentatives.classMap_apply",
+        "W863FiniteRepresentatives.surjective_of_representatives",
+        "W863FiniteRepresentatives.finite"
+      ],
+      "source_readback": "8a4c2efee2fc4197660f004048d5e6031e334f31",
+      "native": {
+        "worker": "ca13563388547528aa77c2d1d54acfb2ab18d792",
+        "module": "W863FiniteRepresentatives",
+        "sha256": "40b4bbf57156e022192e8d434efca1cc205bf3db852ca45e7bdbc15369cb3e2a",
+        "declarations": [
+          "W863FiniteRepresentatives.modelCycles",
+          "W863FiniteRepresentatives.coordinates",
+          "W863FiniteRepresentatives.coordinates_injective",
+          "W863FiniteRepresentatives.classMap",
+          "W863FiniteRepresentatives.classMap_apply",
+          "W863FiniteRepresentatives.surjective_of_representatives",
+          "W863FiniteRepresentatives.finite"
+        ],
+        "imports": [
+          "W863HomologyImage"
+        ],
+        "axioms": {
+          "W863FiniteRepresentatives.modelCycles": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863FiniteRepresentatives.coordinates": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863FiniteRepresentatives.coordinates_injective": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863FiniteRepresentatives.classMap": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863FiniteRepresentatives.classMap_apply": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863FiniteRepresentatives.surjective_of_representatives": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863FiniteRepresentatives.finite": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "object_ready": true,
+        "passed": true,
+        "compile": {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-o",
+            ".lake/build/lib/lean/W863FiniteRepresentatives.olean",
+            "W863FiniteRepresentatives.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "audit": {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "W863Audit.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "'W863FiniteRepresentatives.modelCycles' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863FiniteRepresentatives.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863FiniteRepresentatives.coordinates_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863FiniteRepresentatives.classMap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863FiniteRepresentatives.classMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863FiniteRepresentatives.surjective_of_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863FiniteRepresentatives.finite' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "module": "W863PushSupport",
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863PushSupport.lean",
+      "blob": "244de44f9c631d2d18c431aa100a0703616f38a2",
+      "theorems": [
+        "W863PushSupport.preimage",
+        "W863PushSupport.inside",
+        "W863PushSupport.retraction_on",
+        "W863PushSupport.smooth"
+      ],
+      "source_readback": "8a4c2efee2fc4197660f004048d5e6031e334f31",
+      "native": {
+        "worker": "ca13563388547528aa77c2d1d54acfb2ab18d792",
+        "module": "W863PushSupport",
+        "sha256": "80e4cfbb1b532552b681fc4d4a03e7af37488955d715bcdc06762461bb8f0573",
+        "declarations": [
+          "W863PushSupport.preimage",
+          "W863PushSupport.inside",
+          "W863PushSupport.retraction_on",
+          "W863PushSupport.smooth"
+        ],
+        "imports": [
+          "W863ChartTransport",
+          "W863PrismSupport"
+        ],
+        "axioms": {
+          "W863PushSupport.preimage": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863PushSupport.inside": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863PushSupport.retraction_on": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863PushSupport.smooth": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "object_ready": true,
+        "passed": true,
+        "compile": {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-o",
+            ".lake/build/lib/lean/W863PushSupport.olean",
+            "W863PushSupport.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "audit": {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "W863Audit.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "'W863PushSupport.preimage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PushSupport.inside' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PushSupport.retraction_on' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PushSupport.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "module": "W863SmoothMapPeriods",
+      "path": "research/lefttosolve/wp-hodge-conjecture/W863SmoothMapPeriods.lean",
+      "blob": "d187a6cca54f753d949835a3b5af3cb9ae59bc23",
+      "theorems": [
+        "W863SmoothMapPeriods.smooth_simplex",
+        "W863SmoothMapPeriods.simplex_period",
+        "W863SmoothMapPeriods.period_push_of_agreement",
+        "W863SmoothMapPeriods.period_push"
+      ],
+      "source_readback": "ca13563388547528aa77c2d1d54acfb2ab18d792",
+      "native": {
+        "worker": "ca13563388547528aa77c2d1d54acfb2ab18d792",
+        "module": "W863SmoothMapPeriods",
+        "sha256": "4f9cdc772a15d03be2071428251663cc2f0e11fbe6e86d98262c705308197c94",
+        "declarations": [
+          "W863SmoothMapPeriods.smooth_simplex",
+          "W863SmoothMapPeriods.simplex_period",
+          "W863SmoothMapPeriods.period_push_of_agreement",
+          "W863SmoothMapPeriods.period_push"
+        ],
+        "imports": [
+          "W863FormCoordinates",
+          "W863SmoothFacePeriod",
+          "W863Periods",
+          "W863ChartTransport",
+          "W863PrismSupport"
+        ],
+        "axioms": {
+          "W863SmoothMapPeriods.smooth_simplex": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863SmoothMapPeriods.simplex_period": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863SmoothMapPeriods.period_push_of_agreement": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W863SmoothMapPeriods.period_push": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "object_ready": true,
+        "passed": true,
+        "compile": {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-o",
+            ".lake/build/lib/lean/W863SmoothMapPeriods.olean",
+            "W863SmoothMapPeriods.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "audit": {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "W863Audit.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "'W863SmoothMapPeriods.smooth_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SmoothMapPeriods.simplex_period' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SmoothMapPeriods.period_push_of_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SmoothMapPeriods.period_push' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        }
+      }
+    }
+  ],
+  "prior_helper_run": 48319578719,
+  "scope": "19 deferred names reconciled by immutable historical source blob readback and matching repeated native SHA-256, four newly accepted smooth-map period theorems. Prior helper log had no strict passes for these modules; no overlap with previously recorded scheme additions. FinitePeriodTests compiled and audited but strict dependency gate failed; not counted.",
+  "finite_period_tests": {
+    "worker": "ca13563388547528aa77c2d1d54acfb2ab18d792",
+    "module": "W863FinitePeriodTests",
+    "sha256": "26af8734f05d1f88d5a9a17eba4c1aec2da0c24587cd8472ccbf76c5a0facda9",
+    "declarations": [
+      "W863FinitePeriodTests.select_kernels",
+      "W863FinitePeriodTests.Test",
+      "W863FinitePeriodTests.finite_tests",
+      "W863FinitePeriodTests.finite_forms"
+    ],
+    "imports": [
+      "W863OrdinaryHodge",
+      "W863ProjectiveBetti"
+    ],
+    "axioms": {
+      "W863FinitePeriodTests.select_kernels": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W863FinitePeriodTests.Test": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W863FinitePeriodTests.finite_tests": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W863FinitePeriodTests.finite_forms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "object_ready": true,
+    "passed": false,
+    "unverified_imports": [
+      "W863OrdinaryHodge",
+      "W863ProjectiveBetti"
+    ],
+    "compile": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/W863FinitePeriodTests.olean",
+        "W863FinitePeriodTests.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "audit": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "W863Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'W863FinitePeriodTests.select_kernels' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863FinitePeriodTests.Test' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863FinitePeriodTests.finite_tests' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863FinitePeriodTests.finite_forms' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  },
+  "repair": {
+    "module": "W863FiniteDomination",
+    "old_blob": "a0c333d9c368c9a01d148c7cd224f332fa3fac15",
+    "diagnostic": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/W863FiniteDomination.olean",
+        "W863FiniteDomination.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863FiniteDomination.lean:48:71: error: unexpected identifier; expected '}'\nW863FiniteDomination.lean:47:14: error: Fields missing: `map_zero_left`, `map_one_left`\nW863FiniteDomination.lean:47:14: error: could not synthesize default value for field 'continuous_toFun' of 'ContinuousMap.Homotopy' using tactics\nW863FiniteDomination.lean:47:14: error: `fun_prop` was unable to prove `Continuous fun tx => ⟨R (blend (↑tx.1) (↑tx.2) (b tx.2)), ⋯⟩`\n\nIssues:\n  No theorems found for `W863PrismCoordinates.blend` in order to prove `Continuous fun x3x4x5 => blend x3x4x5.1 x3x4x5.2.1 x3x4x5.2.2`\n  No theorems found for `W863PrismCoordinates.blend` in order to prove `Continuous fun x => blend (↑x.1) (↑x.2) (b x.2)`\n",
+      "stderr": ""
+    },
+    "status": "candidate_native_pending",
+    "change": "Separate homotopy toFun proof from structure fields to avoid parsing ambiguity; retain explicit continuous blend argument."
+  }
+}

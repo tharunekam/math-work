@@ -44,9 +44,9 @@ theorem domination (P : Net X (δ / 2)) (hδ : 0 < δ) (R : C(E,E))
     (continuous_barycenter c).comp (continuous_subtype_val.comp (encode P hδ).continuous)
   have close (x : X) : dist (b x) x.val < δ :=
     (center_close P hδ x).trans (half_lt_self hδ)
-  refine ⟨g, ⟨{ toFun := fun tx => ⟨R (blend tx.1.val tx.2.val (b tx.2)),
-    tube tx.2.val tx.2.property _ (close tx.2) tx.1.val tx.1.property⟩,
-    continuous_toFun := ?_, map_zero_left := ?_, map_one_left := ?_ }⟩⟩
+  refine ⟨g, ⟨{ toFun := ?_, continuous_toFun := ?_, map_zero_left := ?_, map_one_left := ?_ }⟩⟩
+  · exact fun tx => ⟨R (blend tx.1.val tx.2.val (b tx.2)),
+      tube tx.2.val tx.2.property _ (close tx.2) tx.1.val tx.1.property⟩
   · apply Continuous.subtype_mk
     exact R.continuous.comp ((continuous_subtype_val.comp continuous_snd).add
       ((continuous_subtype_val.comp continuous_fst).smul
