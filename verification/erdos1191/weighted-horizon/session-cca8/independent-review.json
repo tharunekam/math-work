@@ -1,0 +1,146 @@
+{
+  "schema": "assigned-horizon-independent-source-review/v1",
+  "session": "sess-20261210-0036-cca8",
+  "reviewed_at_utc": "2026-12-10T02:18:15Z",
+  "repository": "tharunekam/math-work",
+  "scope": "Erdos1191.erdos_1191.parts.i: finite natural proxy weights and assigned-horizon mass of original gaps only.",
+  "status": "INDEPENDENT_FINITE_MATH_AND_SOURCE_REVIEW_COMPLETE_NATIVE_VERDICT_SEPARATE",
+  "evidence_boundary": "Review of exact source bytes, mathematics and pinned API signatures. This is not a Lean elaboration, kernel receipt, CI result, upstream filing or proof of bounded-positive-means H2. Native verification is separate and must bind the exact checked bytes.",
+  "claim_base": "be3d19970335c06c8972f487c278832ce81dbc25",
+  "scalar_candidate": {
+    "original_commit": "c5fd2238b66eb23c4ca73b958428552fa746902d",
+    "original_parent": "de36d3795486fc49e6e3f9831b1af3d4c20ab948",
+    "original_tree": "2ead6eab3ac8b66cbfeb665ab44f745e4f9f6182",
+    "original_scalar_blob": "fa4574a57df6dc035807a148dae9ee895b5ebeef",
+    "original_status": "Superseded after a first native run reported three elaboration/lint issues. The earlier mathematical review was not a compile verdict.",
+    "corrected_scalar_blob": "84103cfe33436ee9bbdfd8517f51c08d936a1d96",
+    "correction_review": [
+      "Qualify the square rewrite as Nat.pow_two (proxyWeight D a), then use Nat.sqrt_le (D^2/a) directly; do not rewrite D^2 inside the root.",
+      "Remove the reported unused Nat.mul_assoc simp argument in the first pair-square rearrangement (the checker treats warnings as errors).",
+      "Use Nat.le_of_lt hay explicitly rather than hay.le in the core-only module."
+    ],
+    "result": "The candidate's three corrections were inspected in exact Git blob readbacks and matched the local content hash. No theorem statement, horizon-index helper, or original assigned-horizon proof body changed. Subsequent compiler success, if any, must be evidenced independently."
+  },
+  "mass_candidate": {
+    "source_commit": "46d9a2b088e98bdcdf31d80ea64263f265862be7",
+    "sole_parent": "c5fd2238b66eb23c4ca73b958428552fa746902d",
+    "source_tree": "9f02995c8b0ef946655096f044f3c9c31ec2f10d",
+    "result": "This commit adds only the mass module; its scalar ancestor predates the three corrections. Review binds the mass file below to the corrected scalar blob separately, not to that obsolete ancestor as a complete candidate. Removing the appended canonical specialization and restoring the namespace end exactly reproduces the earlier A+B draft."
+  },
+  "files": {
+    "lemmas/AssignedHorizonMassCCA8.lean": {
+      "bytes": 10180,
+      "git_blob": "23f24e2e6e169517b462188520be11643e705e47",
+      "sha256": "63d84beac948f808e7380d962ec9014636e473e612bf42fa2f013e9d36d6f2b8",
+      "public_theorems": [
+        "gap_injective",
+        "gapLabels_spec",
+        "gapMass_eq_pair_sum",
+        "gapMass_le_endpointMass",
+        "assigned_proxy_gap_sum",
+        "assigned_proxy_endpoint_sum",
+        "pairMass_fiberwise",
+        "assigned_proxy_horizon_sum",
+        "assigned_sqrt_proxy_horizon_sum",
+        "assigned_four_power_mass"
+      ]
+    },
+    "lemmas/AssignedHorizonWeightCCA8.lean": {
+      "bytes": 2732,
+      "git_blob": "9f89a1deca008a93842784388a1fd9c37f3503fd",
+      "sha256": "fa497dac4f1d3fa0be4c0a907db9287aad03dc1d2ad549768215c1475249be4d",
+      "public_theorems": [
+        "assigned_horizon_weight",
+        "consistent_gap_weight"
+      ]
+    },
+    "lemmas/AssignedProxyWeightCCA8.lean": {
+      "bytes": 7355,
+      "git_blob": "84103cfe33436ee9bbdfd8517f51c08d936a1d96",
+      "sha256": "daeb8c970ea177c3f83486f98f84be3cf777e3f9f1a055179590a9c46f94458b",
+      "public_theorems": [
+        "proxy_weight_upper",
+        "proxy_weight_lower",
+        "assigned_proxy_weight",
+        "consistent_gap_proxy_weight",
+        "consistent_gap_sqrt_proxy",
+        "horizon_index_bounds",
+        "horizon_index_le_and_dvd",
+        "horizon_index_unique"
+      ]
+    },
+    "lemmas/EndpointGapInvolution3727.lean": {
+      "bytes": 10869,
+      "git_blob": "cf537c7e3fbb31cda12da4b3aa2acfbdeccd1041",
+      "sha256": "0f48e553e4c1a00df87992baa2d13d3cf232cd2769f83ab2105f0e2429e87c7c"
+    },
+    "lemmas/WeightedSidonBridgeC022.lean": {
+      "bytes": 4589,
+      "git_blob": "a5f454838edd0c0b383b06fd2a8bb6820ad6d3f5",
+      "sha256": "da879e5b18b1da3e2a54878c164897e1dbcb7244b2de03cd25c0cb1f98c204a3"
+    }
+  },
+  "import_compatibility": {
+    "old_git_blob": "b3326590bf223b5cb70e10ef3ab497549c163ffb",
+    "old_sha256": "53c965047bc0aeca3e697f211688a61399de8daa44a32bf780bc603c6a74d09e",
+    "old_first_line": "import EndpointGapInvolution3727",
+    "new_first_line": "import lemmas.EndpointGapInvolution3727",
+    "post_first_LF_identical": true,
+    "post_first_LF_sha256": "865c9c3593b051859884180267a4f6dea194d91a8a30d202ba2af84a0ccddfc6",
+    "result": "Direct Git blob readbacks and local comparison confirm that every byte after the first LF is identical, including both prior proof bodies. The scalar and c022 modules now use the same qualified endpoint module identity."
+  },
+  "source_basis": {
+    "weighted_mixed_gap_note_blob": "8b01385612a3b2f2c7fe9aa51c23486c80192356",
+    "attribution": "Original W96 and endpoint-code session 3727; endpoint-weight framework 6b31; incidence e7c4, polarized-9c42 equations (41)-(43), and c022 marked-gap bridge. Current session supplies the finite proxy and original-gap assignment formalization.",
+    "excluded": "No work on active LongMixed scopes, no analytic lower-mass theorem, no long-output transport consequence and no solution of the offset-scale obstruction."
+  },
+  "math_review": [
+    "With q=D^2/a and w=isqrt(q), w^2<=q and q*a<=D^2 imply a*w^2<=D^2, even at a=0. If 0<a<=D^2 then q>=1 and w>=1, so D^2<a*(w+1)^2<=4*a*w^2. The lower comparison is not claimed for a>D^2.",
+    "The earlier N^2<=16*a*y*s^2, s=isqrt(N/a), multiplied by u^2*v^2 and the two proxy normalizations, gives (N*u*v)^2<=(4*D^2*s)^2. Square reflection on naturals yields the stated factor 4 without dividing by a possibly zero weight.",
+    "An increasing marked pair has 1<=y-a<=N and b(y-a)=a>0. Consistency recovers both endpoints from the original gap; c022.marked_gap_endpoints therefore gives injectivity, not a multiplicity assumption. Every image label contributes exactly once. Absent labels contribute zero to the full endpoint sum under natural division.",
+    "For y>0 the recursive horizon index gives y<=4^j<4*y. At y=1 the index is zero. At a successor, retain j if the old power suffices, otherwise multiply by four. Any smaller covering index contradicts the strict upper bound; any larger index violates that same half-open bound. Hence the index is unique and 4^j divides each covering power 4^J.",
+    "The fibers of the upper-mark assignment partition E exactly. No monotonicity or injectivity of the assignment is required. Multiplying each fiber inequality by C/N is exact when N divides C. The natural inequality remains true at zero parameters; a rational normalization by 4*D^2*C requires D,C and the relevant horizons positive.",
+    "The final specialization needs only Consistent b, marked increasing pairs and y<=4^J. The occupied image covers every assigned horizon, and its divisibility by 4^J follows from the canonical index bound. An empty E contributes zero on both sides.",
+    "Sharpness note, mathematical rather than kernel-checked: m=2^k>=2, a=(m+1)^2, y=(m+2)^2, D=(m+1)(m+2), N=4*m^2=4^(k+1). Then N/4<y<=N, isqrt(N/a)=1 and proxies m+2,m+1. The code b(y-a)=a and zero elsewhere is consistent on its two marks. For the single pair and C=N the ratio N*w(a)*w(y)/(D^2*isqrt(N/a))=4*m^2/((m+1)(m+2)) tends to 4, so the coefficient is sharp even for canonical powers of four."
+  ],
+  "api_review": {
+    "lean_version": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "primitive_nat": [
+      "Init/Data/Nat/Sqrt/Lemmas.lean:97,99: Nat.sqrt_le n and Nat.lt_succ_sqrt n use the square and successor square products.",
+      "Init/Data/Nat/Div/Basic.lean:302,306: Nat.div_mul_le_self and Nat.div_lt_iff_lt_mul (h:0<k). Init/Data/Nat/Div/Lemmas.lean:96: Nat.div_pos (hba:b<=a) (hb:0<b).",
+      "Init/Data/Nat/Lemmas.lean:1251: Nat.pow_le_pow_iff_left (hn:n!=0). Init/Data/Nat/Basic.lean:808: Nat.pow_le_pow_right (hx:n>0) takes i<=j; the source supplies positive base 4 and the successor bound.",
+      "Init/Data/Nat/Lemmas.lean:1392: Nat.pow_dvd_pow (a:Nat) (h:m<=n). Init/Data/Nat/Dvd.lean:110: Nat.div_mul_cancel (H:n divides m) gives m/n*n=m."
+    ],
+    "finite_sums": [
+      "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean:95-97,256-257: additive sum_image takes Set.InjOn; sum_fiberwise_of_maps_to takes coverage and summand.",
+      "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean:446-449 supplies sum_le_sum_of_subset for natural-valued sums. Mathlib/Algebra/BigOperators/Ring/Finset.lean:59-60 supplies mul_sum.",
+      "The c022 marked_gap_endpoints signature matches the four marks, two order inequalities and equal gap. The .2.2.2 projection of consistent_gap_proxy_weight selects the actual scalar bound."
+    ]
+  },
+  "limitations": "The reviewed mathematical statements and imported lemma signatures are consistent. This independent review does not certify tactic elaboration or warning cleanliness. Use the separate native receipt for the actual final sources; subsequent edits require updated byte bindings.",
+  "integrated_candidate": {
+    "commit": "9fd92ea9749fcda925d9edad5d18fcd5d2c6808a",
+    "tree": "c8fb7c66251add5c4d98d168588f5de608a98820",
+    "sole_parent": "be3d19970335c06c8972f487c278832ce81dbc25",
+    "verified_changes": [
+      {
+        "path": "lemmas/AssignedHorizonMassCCA8.lean",
+        "status": "added",
+        "git_blob": "23f24e2e6e169517b462188520be11643e705e47"
+      },
+      {
+        "path": "lemmas/AssignedHorizonWeightCCA8.lean",
+        "status": "modified",
+        "git_blob": "9f89a1deca008a93842784388a1fd9c37f3503fd"
+      },
+      {
+        "path": "lemmas/AssignedProxyWeightCCA8.lean",
+        "status": "added",
+        "git_blob": "84103cfe33436ee9bbdfd8517f51c08d936a1d96"
+      }
+    ],
+    "scope": "Direct immutable Git commit and parent-to-head comparison confirms only these three source changes. Both borrowed dependencies are unchanged. The separate native evidence controls elaboration, warnings, axiom and kernel replay results."
+  }
+}

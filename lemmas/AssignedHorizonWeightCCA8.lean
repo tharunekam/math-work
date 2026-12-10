@@ -1,4 +1,4 @@
-import EndpointGapInvolution3727
+import lemmas.EndpointGapInvolution3727
 import Init.Data.Nat.Sqrt
 import Init.Data.Nat.Div.Lemmas
 
