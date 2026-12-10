@@ -6,7 +6,7 @@ RESEARCH = ROOT / 'inputs'
 RESULT = ROOT / 'result'
 P = RESEARCH / 'verification/erdos1052/session-e6b4/h3/split-48455811204'
 F = ROOT / 'formal'
-EXPECTED = 'a429e4e7f2e1d64dedf6df09b281157a50d35f9aaeca57477d77196e0ba0988b'
+EXPECTED = '119cbb488a5b96036990c672f413a67c45573a058fbda9e5c357f11b5f1edd14'
 NAMES = ["WitegRegisteredStart.initial_state","WitegRegisteredBalance.from_registered","WitegRegisteredLive.initial","WitegNumericInstructions.finish","WitegRejectedCover.registered_of_rows"]
 
 def check(condition, message):
@@ -18,6 +18,24 @@ def sha(path):
 
 def git(repo,*args):
     return subprocess.check_output(['git','-C',str(repo),*args],text=True).strip()
+
+def repair(body):
+    text=body.decode()
+    rewrites=[
+        ('  · rw [zero,Rat.mkRat_zero]; exact Rat.le_refl',
+         '  · rw [zero,Rat.mkRat_zero]'),
+        ('  have dist : actual.Nodup := slab_fresh.map (fun p => (p,cost p))\n    (fun _ _ ne he => ne (congrArg Prod.fst he))',
+         '  have inject : Function.Injective (fun p : Nat => (p,cost p)) := by\n    intro a b h\n    exact congrArg Prod.fst h\n  have dist : actual.Nodup := slab_fresh.map inject')]
+    for before,after in rewrites:
+        if text.count(before)!=1:raise ValueError('nonunique proof edit')
+        text=text.replace(before,after,1)
+    parts=text.splitlines(keepends=True)
+    hits=0
+    for i in range(4402,len(parts)):
+        parts[i],n=re.subn(r'([≤<])(?=[ims])',r'\1 ',parts[i])
+        hits+=n
+    if hits!=25:raise ValueError('wrong notation count')
+    return ''.join(parts).encode()
 
 def prepare():
     RESULT.mkdir(exist_ok=True)
@@ -61,6 +79,9 @@ def prepare():
                     str(RESEARCH/'lemmas/WitegRegisteredStart.lean'),str(RESEARCH/'lemmas/WitegRegisteredBalance.lean'),str(revised)],check=True)
     body=revised.read_bytes()
     check(sha(revised)=='5a0756e999e364534980e1d66aa747ef00af51e20a9c833b3d95a3c5b66e9289','exact derivative')
+    body=repair(body)
+    check(hashlib.sha256(body).hexdigest()=='2341eac2bff3d81eec8fec4cf2a36c0db10587ab0d8f7150f56b510bb6ff9ea8','exact integrated repair')
+    revised.write_bytes(body)
     marker=b'\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 30000000 in\ntheorem OMA.solution : '
     check(body.count(marker)==1,'unexpected proof boundary')
     prefix=body.split(marker)[0]+b'\n'+b''.join(('#print axioms '+n+'\n').encode() for n in NAMES)
