@@ -1,3 +1,7 @@
+## 2026-12-10 recovery — native cross-network envelope accepted
+
+[Run 48538759014](https://github.com/tharunekam/math-work/actions/runs/48538759014) passed on 3204eb75f21fb535785cd5c165e668132d60d70f. Actual [embedded receipt](receipts/48538759014-recovered-20261210.json) and raw log archived; 68 embedded members and 27 authorized axiom reports (five CrossNetworkEnvelope declarations), stage and worker source blob matched earlier. No independent SHA-256 verification or artifact ZIP download yet. Root remains open.
+
 ## 2026-12-10 recovery — same-axis priced repair closure
 
 [Written theorem](priced_same_axis_closure.md): literal compression at every nonnegative price, exact fixed-phase debt identity, and nested original matching support for arbitrary neutral fair-optimal same-axis deletion trajectories with changing phases. Exact replay {"schema":1,"graphs":{"2":15,"3":2902,"4":20},"fixed_networks":26448,"fixed_first_repairs":56017,"fixed_second_cuts":138299,"fixed_compressions":138299,"positive_first_gains":22956,"positive_second_deletions":43722,"literal_candidates":252183,"row_optimal_networks":3333,"fair_first_repairs":40008,"fair_second_cuts":128424,"fair_compressions":128424,"nonempty_initial_support":1728,"strict_capacity_increases":1538,"retained_capacity_equalities":47610}. Q4 sampled; no kernel theorem or root proof. Pinned replay to follow.
