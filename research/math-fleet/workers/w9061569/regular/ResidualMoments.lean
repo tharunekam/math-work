@@ -87,6 +87,7 @@ theorem residual_moment_energy_two {ι : Type*} [Fintype ι] [DecidableEq ι]
     have hs : -z i ≤ ∑ j, -z j :=
       Finset.single_le_sum (fun j _ => neg_nonneg.mpr (h j)) (Finset.mem_univ i)
     rw [Finset.sum_neg_distrib, hz, neg_zero] at hs
+    have hnpos : z i ≤ 0 := h i
     exact hi (by omega)
   have hm : ∃ i, z i < 0 := by
     by_contra! h
@@ -94,6 +95,7 @@ theorem residual_moment_energy_two {ι : Type*} [Fintype ι] [DecidableEq ι]
     have hs : z i ≤ ∑ j, z j :=
       Finset.single_le_sum (fun j _ => h j) (Finset.mem_univ i)
     rw [hz] at hs
+    have hnneg : 0 ≤ z i := h i
     exact hi (by omega)
   obtain ⟨a, ha⟩ := hp
   obtain ⟨b, hb⟩ := hm
@@ -115,11 +117,11 @@ theorem residual_moment_energy_two {ι : Type*} [Fintype ι] [DecidableEq ι]
     nlinarith only [h3, hbound b]
   have hsumA : (∑ j ∈ Finset.univ.erase a, (z j)^2) + (z a)^2 = 2 := by
     calc
-      _ = ∑ j, (z j)^2 := Finset.sum_erase_add _ (Finset.mem_univ a)
+      _ = ∑ j, (z j)^2 := Finset.sum_erase_add Finset.univ (fun j => (z j)^2) (Finset.mem_univ a)
       _ = 2 := hE
   have hsumB : (∑ j ∈ (Finset.univ.erase a).erase b, (z j)^2) + (z b)^2 =
       ∑ j ∈ Finset.univ.erase a, (z j)^2 :=
-    Finset.sum_erase_add _ (by simp [Ne.symm hab])
+    Finset.sum_erase_add (Finset.univ.erase a) (fun j => (z j)^2) (by simp [Ne.symm hab])
   rw [ha1] at hsumA
   rw [hb1] at hsumB
   have hzero : (∑ j ∈ (Finset.univ.erase a).erase b, (z j)^2) = 0 := by
