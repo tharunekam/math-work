@@ -1,0 +1,212 @@
+name: E107 bounded check at 373 a639
+'on':
+  push:
+    branches: [swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2]
+    paths:
+      - .github/workflows/e107-bounded-373-a639.yml
+      - lemmas/E107Bounded373A639.lean
+      - verification/e107-reduced-9538/session-a639/runner.py
+      - verification/e107-reduced-9538/session-a639/request.json
+permissions:
+  contents: read
+concurrency:
+  group: e107-bounded-373-a639
+  cancel-in-progress: false
+jobs:
+  bounded-373:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 105
+    env:
+      PACKET: verification/e107-reduced-9538/session-a639
+    steps:
+      - name: Read the exact projection, copy foundations and proof of case 373
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/ChunkCore.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block0.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block1.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block2.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block3.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block4.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block5.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block6.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block7.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block8.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block9.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block10.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block11.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block12.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block13.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block14.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block15.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block16.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block17.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block18.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block19.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block20.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block21.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block22.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block23.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block24.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block25.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block26.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block27.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block28.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block29.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block30.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block31.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block32.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block33.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block34.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block35.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block36.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block37.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block38.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block39.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block40.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block41.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block42.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block43.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block44.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block45.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block46.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block47.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block48.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Symbolic.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Bridge.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/bound-case10/BoundCore.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/CopyCore.lean
+            /lemmas/E107Bounded373A639.lean
+            /verification/e107-reduced-9538/session-a639/runner.py
+            /verification/e107-reduced-9538/session-a639/request.json
+      - name: Install the hash-pinned native Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 --max-time 600 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check | tee results/toolchain-archive-check.log
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          lean_bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$lean_bin" >> "$GITHUB_PATH"
+          export PATH="$lean_bin:$PATH"
+          lean --version | tee results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' results/lean-version.txt
+          sha256sum "$lean_bin/lean" "$lean_bin/lake" "$lean_bin/leanchecker" > results/native-binaries.sha256
+      - name: Compile the exact 55 modules and replay the original-signature contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          ulimit -s 262144
+          python3 -I "$PACKET/runner.py" --results results --lean-root "$RUNNER_TEMP/lean-4.33.1-linux"
+      - name: Require exact raw receipt and completed fresh replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path("results")
+          r = json.loads((root / "receipt.json").read_bytes())
+          q = json.loads((root / "request.json").read_bytes())
+          assert r["state"] == "accepted" and r["source_commit"] == os.environ["GITHUB_SHA"]
+          assert r["registered_problem_solved"] is False and r["official_checker_run"] is False
+          assert r["kind"] == "e107_bounded_373" and r["index"] == 373
+          assert r["new_flags"] == ["-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
+          assert len(r["sources"]) == len(q["sources"]) == 55
+          assert r["foundation_checkpoint"] == q["foundation_checkpoint"] == "ddec13d33805301c9c8eb07ee3b8b56e9f60dc1f"
+          assert r["source_checkpoint"] == q["source_checkpoint"] == "96507dd9e800626cf7950a2bfe23185f2ffe3b61"
+          assert r["reachable_source_modules"] == sorted(s["module"] for s in q["sources"])
+          assert hashlib.sha256((root / "request.json").read_bytes()).hexdigest() == r["request_sha256"]
+          assert hashlib.sha256((root / "runner.py").read_bytes()).hexdigest() == r["harness_sha256"]
+          assert [s["module"] for s in q["sources"]] == ["ChunkCore"] + ["Block" + str(i) for i in range(49)] + [
+              "Symbolic", "Bridge", "BoundCore", "CopyCore", "E107Bounded373A639"]
+          assert all(s["ordinary_replay"] == "passed" for s in r["sources"][:-1])
+          assert len(r["inline_reports"]) == 52 and "E107Copy91.certified" in r["inline_reports"]
+          assert "OMA.E107CompactProof.packedRows_eq" in r["inline_reports"]
+          assert r["contract"]["state"] == "accepted" and r["contract"]["statement"] == "E107Copy91.Refuted 373"
+          contract = root / "project" / "E107Bounded373A639Contract.lean"
+          assert hashlib.sha256(contract.read_bytes()).hexdigest() == q["contract_sha256"]
+          assert hashlib.sha256(contract.with_suffix(".olean").read_bytes()).hexdigest() == r["contract"]["olean_sha256"]
+          assert q["audit_names"] == r["audit_names"] == list(r["named_axioms"]) == [
+              "E107Bounded373A639.refuted", "E107Bounded373A639Contract.refuted"]
+          for entry in list(r["named_axioms"].values()) + list(r["inline_reports"].values()):
+              assert set(entry["axioms"]) <= {"propext", "Classical.choice", "Quot.sound"}
+          for name, entry in r["named_axioms"].items():
+              assert " ".join(entry["type"].lstrip("@").split()) == name + " : E107Copy91.Refuted 373"
+          assert len(r["commands"]) == 118 and all(c["exit_code"] == 0 for c in r["commands"])
+          assert r["commands"][-1]["command"][1:] == ["--fresh", "--verbose", "E107Bounded373A639Contract"]
+          assert all(s["state"] == "accepted_in_fresh_contract_closure" for s in r["sources"])
+          for c in r["commands"]:
+              for key in ("stdout", "stderr"):
+                  assert hashlib.sha256((root / c[key]).read_bytes()).hexdigest() == c[key + "_sha256"]
+          for s, expected in zip(r["sources"], q["sources"]):
+              assert all(s[k] == v for k, v in expected.items())
+              assert hashlib.sha256((root / "project" / s["staged_path"]).read_bytes()).hexdigest() == s["sha256"]
+          for path, digest in r["compiled_objects"].items():
+              assert hashlib.sha256((root / "project" / path).read_bytes()).hexdigest() == digest
+          print("The exact refutation at 373 passed. This covers one reconstruction index and leaves the registered theorem open.")
+          PY
+      - name: Expose exact receipt and diagnostics for offline recovery
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import base64, hashlib, json, zlib
+          from pathlib import Path
+          root = Path("results")
+          root.mkdir(exist_ok=True)
+          receipt = root / "receipt.json"
+          if not receipt.exists():
+              (root / "startup-failure.json").write_text(json.dumps({
+                  "state": "incomplete", "reason": "No verifier receipt was produced.",
+                  "official_checker_run": False, "registered_problem_solved": False,
+              }, indent=2) + "\n")
+          for path in sorted(root.iterdir()):
+              if not path.is_file() or path.suffix not in {".json", ".txt", ".stdout", ".stderr", ".exit", ".log"}:
+                  continue
+              if path.name.startswith("committed-") and path.suffix == ".stdout":
+                  continue
+              raw = path.read_bytes()
+              enc = base64.b64encode(zlib.compress(raw, 9)).decode("ascii")
+              print("E107_BOUNDED_373_BEGIN", path.name, len(raw), hashlib.sha256(raw).hexdigest(), len(enc))
+              for i in range(0, len(enc), 3000):
+                  print("E107_BOUNDED_373_DATA", path.name, i, enc[i:i+3000])
+              print("E107_BOUNDED_373_END", path.name)
+          PY
+      - name: Digest the exact sources, objects and receipts
+        if: always()
+        run: |
+          mkdir -p results
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root = Path('results')
+          rows = [hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.relative_to(root).as_posix()
+                  for p in sorted(root.rglob('*')) if p.is_file() and p.name != 'SHA256SUMS']
+          (root / 'SHA256SUMS').write_text('\n'.join(rows) + '\n')
+          PY
+      - name: Upload the research helper receipt
+        id: artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-bounded-373-a639-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Record artifact identity
+        if: always() && steps.artifact.outcome == 'success'
+        env:
+          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+          ARTIFACT_DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+        run: |
+          printf 'Research helper receipt: %s\nSHA256: %s\nRegistered root solved: false\n' "$ARTIFACT_URL" "$ARTIFACT_DIGEST" >> "$GITHUB_STEP_SUMMARY"
