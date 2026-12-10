@@ -27,7 +27,7 @@ jobs:
       - name: Read the three counting and Fibonacci proofs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 68d31aa972142c7115005cbb065fc9293ba04ec0
+          ref: df721db4c9f72e467c789710d64c9b316f4503a1
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -87,7 +87,7 @@ jobs:
           import hashlib, json, os, pathlib, subprocess, time
           base = pathlib.Path.cwd()
           results, formal = base / "results", base / "formal"
-          pins = {"DyadicPrimeSupply":"572059f5df4ac51cb1a18458e2f50d343c4c0b30","FibonacciShiftGrid":"8a7bdda391f841ce0e72c6e4095df1326cdc7347","ManyPrimeSummands":"bafacbfe1e31a4fa132688379d2c3ca34189eee5"}
+          pins = {"DyadicPrimeSupply":"572059f5df4ac51cb1a18458e2f50d343c4c0b30","FibonacciShiftGrid":"8a7bdda391f841ce0e72c6e4095df1326cdc7347","ManyPrimeSummands":"243ba6b1185f093f92756d6239f1405cb6ff4ba7"}
           receipts = []
           for mod, blob in pins.items():
               source = base / "proof" / os.environ["SOURCE_DIR"] / (mod + ".lean")
@@ -105,7 +105,7 @@ jobs:
               (results / (mod+".log")).write_bytes(run.stdout)
               print(mod, run.returncode, log, flush=True)
               receipt = {"module":mod,"git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),
-                         "source_commit":"68d31aa972142c7115005cbb065fc9293ba04ec0","command":cmd,"exit":run.returncode,
+                         "source_commit":"df721db4c9f72e467c789710d64c9b316f4503a1","command":cmd,"exit":run.returncode,
                          "seconds":round(time.monotonic()-started,3),"stdout":log}
               receipts.append(receipt)
               (results/"receipts.json").write_text(json.dumps(receipts,indent=2),encoding="utf-8")
