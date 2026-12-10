@@ -1,0 +1,197 @@
+{
+  "scope": "even-regular-forbidden-orders, generation 20, parent W9061569",
+  "proof": {
+    "commit": "21ee66296be5bfe10ba6f96c8fd4bb6959038531",
+    "path": "cleanup/erdos552-three-direction-leave-20261210/CYCLIC-MERSENNE.md",
+    "blob": "bbaf22fd46a3b529a9e226aa845f130e8a6d7172",
+    "status": "written proof of uniform cyclic Mersenne construction adapted from Golomb; no official graph-level kernel acceptance or independent review"
+  },
+  "search": {
+    "commit": "8c651c9a14c80d6dcc6ecf33e1e41d17648219e8",
+    "path": "cleanup/erdos552-three-direction-leave-20261210/directional_search.cpp",
+    "blob": "912f0abeec81b0fb0e83a7e7b6c4d64149e45108",
+    "sha256": "1f042ce7478f4ac7d61c206fea9f46f58c5f6972660c54ee8533e226eac1f48b",
+    "command": "g++ -O3 -std=c++17 directional_search.cpp -o directional_search; for q in 3 7 11 19 23 31; do ./directional_search \"$q\"; done",
+    "results": [
+      [
+        3,
+        1,
+        0,
+        1
+      ],
+      [
+        7,
+        3,
+        11,
+        1
+      ],
+      [
+        11,
+        7,
+        149,
+        0
+      ],
+      [
+        19,
+        548,
+        23266,
+        0
+      ],
+      [
+        23,
+        5011,
+        289743,
+        0
+      ],
+      [
+        31,
+        466465,
+        45055788,
+        3
+      ]
+    ],
+    "columns": [
+      "q",
+      "nodes",
+      "trials",
+      "solutions_up_to_sign"
+    ],
+    "remote_git_blob_matches_local": true
+  },
+  "audit": {
+    "commit": "224242a43b8b83c49aa59d5e4c21c3a2f151d906",
+    "path": "cleanup/erdos552-three-direction-leave-20261210/mersenne_audit.py",
+    "blob": "6111a89d7df65cb9a82e5dc604d3e1324bf6d471",
+    "sha256": "fcfa5de05053539e3123a448e7f16308fb80945375814ea8cbb940cd90294fb9",
+    "command": "python3 mersenne_audit.py",
+    "stdout_sha256": "398bc0d86a6d6565288b4e2d1c24f951535e32b2fe4326e34fdf139708d6ecb2",
+    "columns": [
+      "m",
+      "q",
+      "primitive_polynomial",
+      "primitive_generators",
+      "distinct_functions",
+      "tested_functions",
+      "ordered_differences",
+      "graph_pairs"
+    ],
+    "results": [
+      [
+        2,
+        3,
+        7,
+        2,
+        1,
+        1,
+        2,
+        36
+      ],
+      [
+        3,
+        7,
+        11,
+        6,
+        2,
+        2,
+        60,
+        2352
+      ],
+      [
+        4,
+        15,
+        19,
+        8,
+        2,
+        2,
+        364,
+        50400
+      ],
+      [
+        5,
+        31,
+        37,
+        30,
+        6,
+        6,
+        5220,
+        2767680
+      ],
+      [
+        6,
+        63,
+        67,
+        36,
+        6,
+        6,
+        22692,
+        0
+      ],
+      [
+        7,
+        127,
+        131,
+        126,
+        18,
+        1,
+        15750,
+        0
+      ],
+      [
+        8,
+        255,
+        285,
+        128,
+        16,
+        1,
+        64262,
+        0
+      ],
+      [
+        9,
+        511,
+        529,
+        432,
+        48,
+        1,
+        259590,
+        0
+      ],
+      [
+        10,
+        1023,
+        1033,
+        600,
+        60,
+        1,
+        1043462,
+        0
+      ]
+    ],
+    "remote_git_blob_matches_local": true,
+    "all_assertions_passed": true
+  },
+  "lean": {
+    "source_commit": "e614563c7eac1275c2dab557f94ca3e7f5d3693c",
+    "source_blob": "324046f3d0f9ba2d0cffa36d92f46f3069e05d52",
+    "workflow_commit": "3ec8c5f94ef256cb61b08512fb2bbd033950cf83",
+    "workflow_blob": "aa05f0c532131e6cbb4ff69fd2e59a76abdc21b4",
+    "run": 48654020070,
+    "status": "in_progress at inspection; no native acceptance or axiom claim"
+  },
+  "publication": {
+    "upstream_prs": [
+      222373,
+      222421,
+      193210
+    ],
+    "all_closed_unmerged": true,
+    "W135_H2_H3_H4_and_MO489584": "404 on canonical receiver read",
+    "W135_H1_and_W842_parent_H1_H2": "429, canonical read inconclusive",
+    "W842_H2_receipt": 66962,
+    "duplicate_filing": false,
+    "public_root": "open",
+    "public_profile": "unavailable; stale search result not used",
+    "official_root_solve": false
+  },
+  "limitations": "Stock planner not executed; guarded registry blob update. Current W160 STATE.json lookup returned 404. Local Lean and git network unavailable. No other worker edits or independent own root review."
+}
