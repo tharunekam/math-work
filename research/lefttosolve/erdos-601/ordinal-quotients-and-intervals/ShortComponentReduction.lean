@@ -1,5 +1,6 @@
 import RaylessComponentInduction
 import DisjointChromaticObstructions
+import LocallyCountableOrdinals
 
 /-! # Reduction to components of smaller order type -/
 

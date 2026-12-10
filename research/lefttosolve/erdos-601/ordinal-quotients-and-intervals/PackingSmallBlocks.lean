@@ -20,7 +20,7 @@ theorem pack_robust_small_blocks {I V : Type} {κ : Cardinal.{0}} (infinite : �
   classical
   obtain ⟨key,inj,prior⟩ := schedule_small_blocks_at_infinite_cardinal infinite indices B small
   let _ : LinearOrder I := LinearOrder.lift' key inj
-  let _ : WellFoundedLT I := InvImage.wf key wellFounded_lt
+  let _ : WellFoundedLT I := ⟨InvImage.wf key wellFounded_lt⟩
   have available (i : I) (prev : ∀ j, j < i → B j → V) :
       ∃ f : B i → V, Function.Injective f ∧ P i f ∧ (∀ x, f x ∉ D) ∧
         ∀ x j (h : j < i) y, f x ≠ prev j h y := by

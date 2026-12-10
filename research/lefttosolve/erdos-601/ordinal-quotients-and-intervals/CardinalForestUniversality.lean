@@ -27,7 +27,7 @@ theorem embed_forest_below_cardinal {X V : Type} {κ : Cardinal.{0}} (inf : ℵ�
   obtain ⟨code⟩ := (Cardinal.le_def X K).mp (by simpa only [K,Cardinal.mk_toType,Cardinal.card_ord] using small)
   obtain ⟨key,inj,precedes,short⟩ := cardinal_forest_order_key (mk_Iic_initial_lt κ inf) code parent level lower
   let _ : LinearOrder X := LinearOrder.lift' key inj
-  let _ : WellFoundedLT X := InvImage.wf key wellFounded_lt
+  let _ : WellFoundedLT X := ⟨InvImage.wf key wellFounded_lt⟩
   exact embed_scheduled_forest_cardinal_layers inf short G parent remaining precedes height roots D forbid
 
 /-- Every regular κ up to the carrier size is a forest universality

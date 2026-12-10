@@ -30,7 +30,7 @@ theorem embed_bounded_forest_in_degree_layers {X V : Type} (small : #X ≤ ℵ�
     omega
   obtain ⟨key,inj,precedes,short⟩ := forest_order_key OMA.Erdos601EHM.countable_Iic_omega1 code parent level lower
   let _ : LinearOrder X := LinearOrder.lift' key inj
-  let _ : WellFoundedLT X := InvImage.wf key wellFounded_lt
+  let _ : WellFoundedLT X := ⟨InvImage.wf key wellFounded_lt⟩
   exact embed_scheduled_forest_in_degree_layers short G parent remaining precedes height roots D forbid
 
 /-- Each rayless graph missing a full independent copy on an

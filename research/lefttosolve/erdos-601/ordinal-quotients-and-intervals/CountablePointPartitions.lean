@@ -1,5 +1,6 @@
 import RaylessNatColoring
 import PrincipalChromaticObstructions
+import LocallyCountableOrdinals
 
 /-! # Countable point colorings of well-orders -/
 
