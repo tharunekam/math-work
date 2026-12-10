@@ -1,11 +1,11 @@
-name: W58 adaptive guard query capacity replay
+name: W58 uniform marked-row Fourier capacity replay
 on:
   push:
     branches: [verify/w58-support-window-20261208]
     paths:
       - .github/workflows/w58-support-window-replay.yml
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/guard_adaptive_query_capacity.js
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/guard_adaptive_query_capacity.json
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/marked_row_fourier_capacity.js
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/marked_row_fourier_capacity.json
 permissions:
   contents: read
 jobs:
@@ -26,12 +26,12 @@ jobs:
       - name: Check pins and replay exact integer arithmetic
         shell: pwsh
         run: |
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/guard_adaptive_query_capacity.js') -ne 'f7a1354b34912f8638fb916d85bd1f3e8ed74246') { throw 'source pin mismatch' }
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/guard_adaptive_query_capacity.json') -ne '88b5ce46004c211e0bd8179956c9df97ddebd6eb') { throw 'expected pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/marked_row_fourier_capacity.js') -ne 'bf145b58612304957f6c607ef18b719f289517f9') { throw 'source pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/marked_row_fourier_capacity.json') -ne '59b5fc9a776bf4378d80eaab9a2f72e318088fd8') { throw 'expected pin mismatch' }
           node --version
           $receipt = Join-Path $env:RUNNER_TEMP 'w58-conflict-degree'
           New-Item -Type Directory $receipt | Out-Null
-          $names = @('guard_adaptive_query_capacity')
+          $names = @('marked_row_fourier_capacity')
           foreach ($name in $names) {
             $source = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.js'
             $expected = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.json'
