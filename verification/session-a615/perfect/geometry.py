@@ -110,7 +110,7 @@ receipt = {
     "workflow_run": os.environ.get("GITHUB_RUN_ID"),
     "capsule_sha256": CAPSULE_SHA256,
     "source_sha256": {name: digest(path) for name, path in targets},
-    "scope": "Seven-rung projection lemmas, girth, finite routes, exact tags and local propagation. No numerical completion assumed.",
+    "scope": "Checked projection to finite labels, fresh-label swap and packed seed tables. No numerical rejection assumed.",
 }
 started = time.monotonic()
 try:
