@@ -1,0 +1,7 @@
+# Finite domination and smooth support period follow-up
+
+Native helper run 48469138520 now strictly verifies W863FiniteDomination (three named theorems; two other declarations). For a compact registered smooth projective set X, one finite Rips carrier K, continuous encoder e and retracted realization g satisfy g ∘ e ≃ id_X. For each homological degree j, H_j(g) H_j(e) = id. Thus, once finite-dimensionality of H_j(K;Q) is established in the donor model, H_j(X;Q) is finite-dimensional, as a retract of it. This is not yet an unconditional finite Betti number theorem for the registered model.
+
+Smooth support period repair: expose affine coordinates in the smooth extension agreement, expose the coefficient multiplication before the simplex vanishing rewrite, and transport a detecting row along the finite-index embedding. The mathematical aim is unchanged: a smooth support Y of dimension h ≤ k contributes only diagonal classes in degree 2k, because a pure off-diagonal form in that degree restricts to zero on the tangent space of Y. Smooth representatives and naturality then imply the period vanishes. Padding the detecting linear forms with repeated rows produces SmallSupport n k Y from SmallSupport n h Y. This does not extend the conclusion to singular supports; no registered H1 proof is claimed.
+
+All edits remain in math-work; no stock-checker input or accepted proof source was changed. The repair needs native verification.

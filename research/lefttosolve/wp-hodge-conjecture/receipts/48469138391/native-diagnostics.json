@@ -1,0 +1,81 @@
+{
+  "run": 48469138391,
+  "job": 148888629133,
+  "source": "f05bb5b6adc611de2e851c4dcfd78cd9f08597a2",
+  "failures": [
+    {
+      "module": "W863ComplexSchemeLocus",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863ComplexSchemeLocus.olean",
+        "W863ComplexSchemeLocus.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863ComplexSchemeLocus.lean:70:8: error: invalid 'calc' step, failed to synthesize `Trans` instance\n  Trans Eq Eq ?m.199\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nW863ComplexSchemeLocus.lean:119:58: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  Proj.awayι ?𝒜 ?f ?f_deg ?hm ≫ Proj.toSpecZero ?𝒜 ≫ ?h\nin the target expression\n  Spec.map (CommRingCat.ofHom (chartEval v i hi)) ≫\n      Proj.awayι (Grading n) (X i) ⋯ Nat.one_pos ≫\n        Proj.toSpecZero (homogeneousSubmodule (Fin (n + 1)) ℂ) ≫\n          Spec.map (CommRingCat.ofHom (algebraMap ℂ ↥(homogeneousSubmodule (Fin (n + 1)) ℂ 0))) =\n    𝟙 (Spec (CommRingCat.of ℂ))\n\nn : ℕ\nv : CoordinateSpace n\ni : Fin (n + 1)\nhi : v i ≠ 0\nconstants : (chartEval v i hi).comp (awayXBase ℂ i) = RingHom.id ℂ\n⊢ Spec.map (CommRingCat.ofHom (chartEval v i hi)) ≫\n      Proj.awayι (Grading n) (X i) ⋯ Nat.one_pos ≫\n        Proj.toSpecZero (homogeneousSubmodule (Fin (n + 1)) ℂ) ≫\n          Spec.map (CommRingCat.ofHom (algebraMap ℂ ↥(homogeneousSubmodule (Fin (n + 1)) ℂ 0))) =\n    𝟙 (Spec (CommRingCat.of ℂ))\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  Application type mismatch: The argument\n    chartPoint._proof_3 i\n  has type\n    (X i).IsHomogeneous 1\n  but is expected to have type\n    X i ∈ Grading n 1\n  in the application\n    Proj.awayι (Grading n) (X i) ⋯\nW863ComplexSchemeLocus.lean:132:52: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n",
+      "stderr": ""
+    },
+    {
+      "module": "W863BernsteinChains",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863BernsteinChains.olean",
+        "W863BernsteinChains.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863BernsteinChains.lean:20:0: error: automatically included section variable(s) unused in theorem `W863BernsteinChains.image_single`:\n  [NormedSpace ℝ F]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [NormedSpace ℝ F] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW863BernsteinChains.lean:36:0: error: automatically included section variable(s) unused in theorem `W863BernsteinChains.image_preimage`:\n  [NormedSpace ℝ F]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [NormedSpace ℝ F] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n",
+      "stderr": ""
+    }
+  ],
+  "helper_failure": {
+    "worker": "f05bb5b6adc611de2e851c4dcfd78cd9f08597a2",
+    "module": "W863SmoothSupportPeriods",
+    "sha256": "07aa2a2ed8d839182440342f3f26ed44de7fd64c0b8221b305cb11134d4b47c2",
+    "declarations": [
+      "W863SmoothSupportPeriods.on_param",
+      "W863SmoothSupportPeriods.simplex_zero",
+      "W863SmoothSupportPeriods.period_zero",
+      "W863SmoothSupportPeriods.inclusion_le_diagonal",
+      "W863SmoothSupportPeriods.support_mono",
+      "W863SmoothSupportPeriods.inclusion_le"
+    ],
+    "imports": [
+      "W863TopWeight",
+      "W863TestRestriction",
+      "W863OrdinaryHodge",
+      "W863DeformedSupport"
+    ],
+    "axioms": {},
+    "object_ready": false,
+    "passed": false,
+    "unverified_imports": [
+      "W863OrdinaryHodge"
+    ],
+    "compile": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/W863SmoothSupportPeriods.olean",
+        "W863SmoothSupportPeriods.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863SmoothSupportPeriods.lean:50:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  affine (bary ?u ?hu)\nin the target expression\n  (g fun i => ↑(bary y hy) i.succ) = s (bary y hy)\n\nn h k : ℕ\nY : Set (HSpace n)\nω : AmbientForm (HSpace n) (2 * k)\nhY : SmoothProj n h Y\ndim : h ≤ k\nht : OffDiagonalTest Y h k ω\ns : Simplex (2 * k) (HSpace n)\ninside : ∀ (t : BarySimplex (2 * k)), s t ∈ Y\ng : Param (2 * k) → HSpace n\nhg : ∀ (r : ℕ), ContDiff ℝ (↑r) g\nagree : ∀ (t : BarySimplex (2 * k)), (g fun i => ↑t i.succ) = s t\nS : Set (Param (2 * k)) := OMA.S_wp_hodge_conjecture.stdSimplex (2 * k)\nf : Param (2 * k) → ℂ := fun u => (ω (g u)) fun i => (fderiv ℝ g u) (axis i)\nae : interior S =ᵐ[volume] S\nu : Param (2 * k)\nhu : u ∈ interior S\ny : Param (2 * k)\nhy : y ∈ S\ne : (g fun i => ↑(bary y hy) i.succ) = s (bary y hy)\n⊢ g y ∈ Y\nW863SmoothSupportPeriods.lean:63:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  simplexPeriod ω s\nin the target expression\n  (fun s q => ↑q * simplexPeriod ω s) s (c s) = 0\n\nn h k : ℕ\nY : Set (HSpace n)\nω : AmbientForm (HSpace n) (2 * k)\nhY : SmoothProj n h Y\ndim : h ≤ k\nht : OffDiagonalTest Y h k ω\nc : Chain (2 * k) (HSpace n)\ninside : ChainIn Y c\nsmooth : IsSmoothChain c\ns : Simplex (2 * k) (HSpace n)\nhs : s ∈ c.support\nne : c s ≠ 0\n⊢ (fun s q => ↑q * simplexPeriod ω s) s (c s) = 0\nW863SmoothSupportPeriods.lean:84:26: error: unsolved goals\nn h k : ℕ\nY : Set (HSpace n)\ndim : h ≤ k\nalg : ProjAlg n Y\nL : Fin (h + 1) → Fin (n + 1) → ℂ\ndetect : ∀ (z : Fin (n + 1) → ℂ), z ≠ 0 → projPt z ∈ Y → ∃ j, ∑ i, L j i * z i ≠ 0\nindex : Fin (k + 1) → Fin (h + 1) := fun i => if hi : ↑i < h + 1 then ⟨↑i, hi⟩ else 0\nz : Fin (n + 1) → ℂ\nnz : z ≠ 0\nhz : projPt z ∈ Y\ni : Fin (h + 1)\nhi : ∑ i_1, L i i_1 * z i_1 ≠ 0\nj : Fin (k + 1) := Fin.castLE ⋯ i\n⊢ ↑(if ↑i ≤ h then i else 0) = ↑i\nW863SmoothSupportPeriods.lean:85:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  index j\nin the target expression\n  ∑ i, (fun i => L (index i)) j i * z i ≠ 0\n\nn h k : ℕ\nY : Set (HSpace n)\ndim : h ≤ k\nalg : ProjAlg n Y\nL : Fin (h + 1) → Fin (n + 1) → ℂ\ndetect : ∀ (z : Fin (n + 1) → ℂ), z ≠ 0 → projPt z ∈ Y → ∃ j, ∑ i, L j i * z i ≠ 0\nindex : Fin (k + 1) → Fin (h + 1) := fun i => if hi : ↑i < h + 1 then ⟨↑i, hi⟩ else 0\nz : Fin (n + 1) → ℂ\nnz : z ≠ 0\nhz : projPt z ∈ Y\ni : Fin (h + 1)\nhi : ∑ i_1, L i i_1 * z i_1 ≠ 0\nj : Fin (k + 1) := Fin.castLE ⋯ i\ne : index j = i\n⊢ ∑ i, (fun i => L (index i)) j i * z i ≠ 0\nW863SmoothSupportPeriods.lean:84:60: warning: This simp argument is unused:\n  i.isLt\n\nHint: Omit it from the simp argument list.\n  [apply] simp [index, j]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+      "stderr": ""
+    }
+  },
+  "proposed_repair": {
+    "path": "research/lefttosolve/wp-hodge-conjecture/W863SmoothSupportPeriods.lean",
+    "original_blob": "20cd93b1ba0222ea0318bbf2469629eddea9afd1",
+    "status": "candidate_native_pending"
+  }
+}

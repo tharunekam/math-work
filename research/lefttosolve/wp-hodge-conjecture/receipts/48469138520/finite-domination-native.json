@@ -1,0 +1,119 @@
+{
+  "run": 48469138520,
+  "job": 148888629210,
+  "source": "f05bb5b6adc611de2e851c4dcfd78cd9f08597a2",
+  "source_blob": "c6b7d4406fcdcfa467509d8e0f167064cb4e3f8a",
+  "current_blob": "c6b7d4406fcdcfa467509d8e0f167064cb4e3f8a",
+  "strict_passed_modules": 145,
+  "prior_strict_passed_modules": 144,
+  "additional_distinct_theorems": 3,
+  "theorems": [
+    "W863FiniteDomination.center_close",
+    "W863FiniteDomination.domination",
+    "W863FiniteDomination.projective"
+  ],
+  "prior_module": {
+    "worker": "ca13563388547528aa77c2d1d54acfb2ab18d792",
+    "module": "W863FiniteDomination",
+    "sha256": "7ba74f1d60de71b7dae131a33e1cc720fcc14a219699cfc5f16283a8ff58c7aa",
+    "declarations": [
+      "W863FiniteDomination.model",
+      "W863FiniteDomination.encode",
+      "W863FiniteDomination.center_close",
+      "W863FiniteDomination.domination",
+      "W863FiniteDomination.projective"
+    ],
+    "imports": [
+      "W863FiniteNet",
+      "W863RipsRealization",
+      "W863HomologyDomination"
+    ],
+    "axioms": {},
+    "object_ready": false,
+    "passed": false,
+    "compile": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/W863FiniteDomination.olean",
+        "W863FiniteDomination.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863FiniteDomination.lean:48:71: error: unexpected identifier; expected '}'\nW863FiniteDomination.lean:47:14: error: Fields missing: `map_zero_left`, `map_one_left`\nW863FiniteDomination.lean:47:14: error: could not synthesize default value for field 'continuous_toFun' of 'ContinuousMap.Homotopy' using tactics\nW863FiniteDomination.lean:47:14: error: `fun_prop` was unable to prove `Continuous fun tx => ⟨R (blend (↑tx.1) (↑tx.2) (b tx.2)), ⋯⟩`\n\nIssues:\n  No theorems found for `W863PrismCoordinates.blend` in order to prove `Continuous fun x3x4x5 => blend x3x4x5.1 x3x4x5.2.1 x3x4x5.2.2`\n  No theorems found for `W863PrismCoordinates.blend` in order to prove `Continuous fun x => blend (↑x.1) (↑x.2) (b x.2)`\n",
+      "stderr": ""
+    }
+  },
+  "native": {
+    "worker": "f05bb5b6adc611de2e851c4dcfd78cd9f08597a2",
+    "module": "W863FiniteDomination",
+    "sha256": "3db55e20d2244d343d07ddcbfbba8c3275e94f285885d5f2412817672be56ebd",
+    "declarations": [
+      "W863FiniteDomination.model",
+      "W863FiniteDomination.encode",
+      "W863FiniteDomination.center_close",
+      "W863FiniteDomination.domination",
+      "W863FiniteDomination.projective"
+    ],
+    "imports": [
+      "W863FiniteNet",
+      "W863RipsRealization",
+      "W863HomologyDomination"
+    ],
+    "axioms": {
+      "W863FiniteDomination.model": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W863FiniteDomination.encode": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W863FiniteDomination.center_close": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W863FiniteDomination.domination": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W863FiniteDomination.projective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "object_ready": true,
+    "passed": true,
+    "compile": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/W863FiniteDomination.olean",
+        "W863FiniteDomination.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "audit": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "W863Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'W863FiniteDomination.model' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863FiniteDomination.encode' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863FiniteDomination.center_close' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863FiniteDomination.domination' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863FiniteDomination.projective' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  },
+  "scope": "Only new strictly passed module relative to prior complete helper receipt; theorem names absent from preceding passed module inventory and 48319578719 new-name inventory. No registered theorem counted."
+}

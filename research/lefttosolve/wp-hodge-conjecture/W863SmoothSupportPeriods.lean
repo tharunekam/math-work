@@ -47,6 +47,7 @@ theorem simplex_zero (hY : SmoothProj n h Y) (dim : h ≤ k) (ht : OffDiagonalTe
       refine on_param hY dim ht ((hg 1).differentiable one_ne_zero u) ?_ axis
       filter_upwards [mem_interior_iff_mem_nhds.mp hu] with y hy
       have e := agree (bary y hy)
+      change g (affine (bary y hy)) = s (bary y hy) at e
       rw [affine_bary] at e
       rw [e]
       apply inside
@@ -60,6 +61,7 @@ theorem period_zero (hY : SmoothProj n h Y) (dim : h ≤ k) (ht : OffDiagonalTes
   apply Finset.sum_eq_zero
   intro s hs
   have ne := Finsupp.mem_support_iff.mp hs
+  change (c s : ℂ) * simplexPeriod ω s = 0
   rw [simplex_zero hY dim ht s (inside s ne) (smooth s ne), mul_zero]
 
 theorem inclusion_le_diagonal (hX : SmoothProj n d X) (hY : SmoothProj n h Y)
@@ -81,8 +83,15 @@ theorem support_mono {Y : Set (HSpace n)} (dim : h ≤ k) (small : SmallSupport 
   refine ⟨alg, fun i => L (index i), fun z nz hz => ?_⟩
   obtain ⟨i, hi⟩ := detect z nz hz
   let j : Fin (k+1) := i.castLE (Nat.succ_le_succ dim)
-  have e : index j = i := by apply Fin.ext; simp [index, j, i.isLt]
-  exact ⟨j, by rwa [e]⟩
+  have hj : j.val < h+1 := i.isLt
+  have e : index j = i := by
+    dsimp only [index]
+    rw [dif_pos hj]
+    rfl
+  refine ⟨j, ?_⟩
+  change ∑ l, L (index j) l * z l ≠ 0
+  rw [e]
+  exact hi
 
 /-- Such a support supplies genuine algebraic classes satisfying all the period
 tests. This construction applies to each smooth support separately. -/
