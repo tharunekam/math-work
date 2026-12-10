@@ -36,39 +36,50 @@ theorem distant_relabel {n : ℕ} (R : Fin n → Fin n → Bool) (p l : Equiv.Pe
       fun w hw => hnw (p w) ⟨(linked_relabel _ _ _ _ _).mp hw.1, (linked_relabel _ _ _ _ _).mp hw.2⟩⟩
 
 
+private theorem filter_map_perm (p : Equiv.Perm V) {P Q : V → Prop}
+    [DecidablePred P] [DecidablePred Q] (f : ∀ u, P u ↔ Q (p u)) :
+    (univ.filter P).map p.toEmbedding = univ.filter Q := by
+  ext u
+  constructor
+  · intro hu
+    obtain ⟨v, hv, rfl⟩ := mem_map.mp hu
+    exact mem_filter.mpr ⟨mem_univ _, (f v).mp (mem_filter.mp hv).2⟩
+  · intro hu
+    refine mem_map.mpr ⟨p.symm u, mem_filter.mpr ⟨mem_univ _, (f _).mpr ?_⟩,
+      p.apply_symm_apply u⟩
+    rw [p.apply_symm_apply]
+    exact (mem_filter.mp hu).2
+
 theorem pointCount_relabel (R : Inc) (p q : Equiv.Perm V) (x z : V) :
     pointCount (relabel R p q) x z = pointCount R (p x) (q z) := by
-  simp only [pointCount, Finset.card_filter, relabel, distant_relabel]
-  exact Equiv.sum_comp p (fun u =>
-    if distant R (p x) u ∧ R u (q z) = true then (1 : ℕ) else 0)
+  have eq := filter_map_perm p
+    (P := fun u => distant (relabel R p q) x u ∧ relabel R p q u z = true)
+    (Q := fun u => distant R (p x) u ∧ R u (q z) = true)
+    (fun u => and_congr (distant_relabel R p q x u) Iff.rfl)
+  have he := congrArg Finset.card eq
+  rw [Finset.card_map] at he
+  exact he
 
 theorem rootEdges_relabel (R : Inc) (p q : Equiv.Perm V) (x l : V) :
     rootEdges (relabel R p q) x l = rootEdges R (p x) (q l) := by
-  have dist (z : V) : distant (fun a b => relabel R p q b a) l z ↔
-      distant (fun a b => R b a) (q l) (q z) :=
-    distant_relabel (fun a b => R b a) q p l z
-  simp only [rootEdges, Finset.sum_filter, dist, pointCount_relabel]
-  exact Equiv.sum_comp q (fun z =>
-    if distant (fun a b => R b a) (q l) z then pointCount R (p x) z else 0)
+  have eq := filter_map_perm q
+    (P := fun z => distant (fun a b => relabel R p q b a) l z)
+    (Q := fun z => distant (fun a b => R b a) (q l) z)
+    (fun z => distant_relabel (fun a b => R b a) q p l z)
+  unfold rootEdges
+  rw [← eq, Finset.sum_map]
+  exact Finset.sum_congr rfl (fun z _ => pointCount_relabel R p q x z)
 
 theorem rootEdges_dual (R : Inc) (x l : V) :
     rootEdges (fun a b => R b a) l x = rootEdges R x l := by
-  have form (S : Inc) (y k : V) :
-      rootEdges S y k = ∑ z, ∑ u,
-        if distant S y u ∧ distant (fun a b => S b a) k z ∧ S u z = true
-        then (1 : ℕ) else 0 := by
-    rw [rootEdges, Finset.sum_filter]
-    apply Finset.sum_congr rfl
-    intro z _
-    by_cases hz : distant (fun a b => S b a) k z
-    · simp [hz, pointCount, Finset.card_filter]
-    · simp [hz]
-  rw [form, form, Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro z _
-  apply Finset.sum_congr rfl
-  intro u _
-  rw [and_left_comm]
+  have form (S : Inc) (y z : V) :
+      pointCount S y z = ∑ u ∈ univ.filter (fun u => distant S y u),
+        if S u z = true then (1 : ℕ) else 0 := by
+    unfold pointCount
+    rw [← Finset.filter_filter, Finset.card_filter]
+  unfold rootEdges
+  simp only [form]
+  exact Finset.sum_comm
 
 theorem global_bound {R : Inc} (h : ValidInc 35 R)
     (hm : IsMaximal tailEdges R) (x l : V) (edge : R x l = true) :
@@ -113,3 +124,6 @@ end Cage70.Geometry.GlobalRoot
 #print axioms Cage70.Geometry.GlobalRoot.max_support_dual
 #print axioms Cage70.Geometry.GlobalRoot.maximal_four
 #print axioms Cage70.Geometry.GlobalRoot.maximal_five
+
+#print axioms Cage70.Geometry.GlobalRoot.pointCount_relabel
+#print axioms Cage70.Geometry.GlobalRoot.rootEdges_relabel
