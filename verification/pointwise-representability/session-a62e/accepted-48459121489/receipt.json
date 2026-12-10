@@ -1,0 +1,1456 @@
+{
+  "kind": "research_helper_compile",
+  "registered_root": false,
+  "official_checker_run": false,
+  "external_verifier": false,
+  "independent_process": true,
+  "replay_scope": "All new safe declarations in each exact module; pinned imported environments remain trusted.",
+  "session_id": "sess-20261210-0100-a62e",
+  "state": "accepted",
+  "started_at": "2026-12-10T02:50:24.493520+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "exit_code": 0,
+      "seconds": 0.035,
+      "stdout": "lean-version.stdout",
+      "stderr": "lean-version.stderr",
+      "stdout_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/evidence",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "source-commit.stdout",
+      "stderr": "source-commit.stderr",
+      "stdout_sha256": "33859ab0b5817d0afb249034ba0fd8bae8ec30094a4798e5e7cae86b1fc9bd80",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/frozen-dependency",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "frozen-dependency-commit.stdout",
+      "stderr": "frozen-dependency-commit.stderr",
+      "stdout_sha256": "00e1a8dbc1885e318dd5b576157a362503391307a117b42a3fc7ce7a5dec795f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "formal-commit.stdout",
+      "stderr": "formal-commit.stderr",
+      "stdout_sha256": "31d861ac0546d4b0c8cea53e88586dab28a48f466d6b658741e95822f5757b16",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--root=.",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/results/project/SunCoreA62eBaseline.olean",
+        "SunCoreA62eBaseline.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 4.48,
+      "stdout": "baseline-compile.stdout",
+      "stderr": "baseline-compile.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SunCoreA62eBaseline"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 8.216,
+      "stdout": "baseline-replay.stdout",
+      "stderr": "baseline-replay.stderr",
+      "stdout_sha256": "61b8c184088d61e2f549309d61aa2c4096d42ae9dafa98299fb601e605c56ecb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "d3316410dde073a2d15ec145479361853eeb99e3:lemmas/SunCoreAxesA62e.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/evidence",
+      "exit_code": 0,
+      "seconds": 0.003,
+      "stdout": "committed-source-1.stdout",
+      "stderr": "committed-source-1.stderr",
+      "stdout_sha256": "c0fc23675f9bff6bd15fe45f9a945897f8581a0e361770fce396cc2e3a080239",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--root=.",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/results/project/SunCoreAxesA62e.olean",
+        "SunCoreAxesA62e.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 5.254,
+      "stdout": "module-1-compile.stdout",
+      "stderr": "module-1-compile.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SunCoreAxesA62e"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 8.411,
+      "stdout": "module-1-replay.stdout",
+      "stderr": "module-1-replay.stderr",
+      "stdout_sha256": "7095cfb9dafeda36cdd06fe86b3d6730750693ccdc3193eeb1fd58522d72559c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "d3316410dde073a2d15ec145479361853eeb99e3:lemmas/SunCoreCRTA62e.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/evidence",
+      "exit_code": 0,
+      "seconds": 0.003,
+      "stdout": "committed-source-2.stdout",
+      "stderr": "committed-source-2.stderr",
+      "stdout_sha256": "338b14d9396e2e0a831045833b607d9f982366c60a8e925a2c5cbff685afe794",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--root=.",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/results/project/SunCoreCRTA62e.olean",
+        "SunCoreCRTA62e.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 4.545,
+      "stdout": "module-2-compile.stdout",
+      "stderr": "module-2-compile.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SunCoreCRTA62e"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 8.378,
+      "stdout": "module-2-replay.stdout",
+      "stderr": "module-2-replay.stderr",
+      "stdout_sha256": "771addb8e3c85b73ca28a07fee24135766b44fb65b9a9487549a3f8d26ed9297",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "d3316410dde073a2d15ec145479361853eeb99e3:lemmas/SunCoreMixedCRTA62e.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/evidence",
+      "exit_code": 0,
+      "seconds": 0.003,
+      "stdout": "committed-source-3.stdout",
+      "stderr": "committed-source-3.stderr",
+      "stdout_sha256": "0ce4186e1b2320fb24a0f9abff3ef671901a4a4a1453a9dabdb6a505bcff605f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--root=.",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/results/project/SunCoreMixedCRTA62e.olean",
+        "SunCoreMixedCRTA62e.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 4.366,
+      "stdout": "module-3-compile.stdout",
+      "stderr": "module-3-compile.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SunCoreMixedCRTA62e"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 8.211,
+      "stdout": "module-3-replay.stdout",
+      "stderr": "module-3-replay.stderr",
+      "stdout_sha256": "e79bcefe379fca40ed4993cd582c5821ed3a7c09d5cd1ba211ba695c0c8c350c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "d3316410dde073a2d15ec145479361853eeb99e3:lemmas/SunCoreLiftA62e.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/evidence",
+      "exit_code": 0,
+      "seconds": 0.003,
+      "stdout": "committed-source-4.stdout",
+      "stderr": "committed-source-4.stderr",
+      "stdout_sha256": "9bdb8692e9a5e31dd08dc7bea781b559da25f63b5e60e45b0c0a304484e8be3e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--root=.",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/results/project/SunCoreLiftA62e.olean",
+        "SunCoreLiftA62e.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 1.1,
+      "stdout": "module-4-compile.stdout",
+      "stderr": "module-4-compile.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SunCoreLiftA62e"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 5.875,
+      "stdout": "module-4-replay.stdout",
+      "stderr": "module-4-replay.stderr",
+      "stdout_sha256": "bad22e6a933dda9d94fe93ce99cce722be6af7f20c7345c4188abe7a9990ef77",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "d3316410dde073a2d15ec145479361853eeb99e3:lemmas/SunDigitArithmeticA62e.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/evidence",
+      "exit_code": 0,
+      "seconds": 0.003,
+      "stdout": "committed-source-5.stdout",
+      "stderr": "committed-source-5.stderr",
+      "stdout_sha256": "d35ab258d81e7fb5102bf48338be2f492db6a3d49b48b63965b9dfa45d556a7f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--root=.",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/results/project/SunDigitArithmeticA62e.olean",
+        "SunDigitArithmeticA62e.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 4.277,
+      "stdout": "module-5-compile.stdout",
+      "stderr": "module-5-compile.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SunDigitArithmeticA62e"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 8.355,
+      "stdout": "module-5-replay.stdout",
+      "stderr": "module-5-replay.stderr",
+      "stdout_sha256": "24635a4cf16fcad7956cbffbb8dbf8d882b0340989da97d261e51feb4a434686",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "db79ccd269d3ebb8cf1eff2d3e2710ad52728ea1:lemmas/SunPeelingCertificateA639.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/frozen-dependency",
+      "exit_code": 0,
+      "seconds": 0.003,
+      "stdout": "committed-source-6.stdout",
+      "stderr": "committed-source-6.stderr",
+      "stdout_sha256": "681e6d4466e6f95a64dd4d72385cd639d5ccdef83c27c7461e306244f8440686",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--root=.",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/results/project/SunPeelingCertificateA639.olean",
+        "SunPeelingCertificateA639.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 38.116,
+      "stdout": "module-6-compile.stdout",
+      "stderr": "module-6-compile.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SunPeelingCertificateA639"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 21.931,
+      "stdout": "module-6-replay.stdout",
+      "stderr": "module-6-replay.stderr",
+      "stdout_sha256": "86654ea8e2d835b5a711e4a903aaa52d84d1911617fc1bba14048f9d320c84a7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "d3316410dde073a2d15ec145479361853eeb99e3:lemmas/SunCoreDataBridgeA62e.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/evidence",
+      "exit_code": 0,
+      "seconds": 0.003,
+      "stdout": "committed-source-7.stdout",
+      "stderr": "committed-source-7.stderr",
+      "stdout_sha256": "42b0e585d3f3578ed52edaae06b61184190e7cdf83f88ff3ce85e71311e3124e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--root=.",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/results/project/SunCoreDataBridgeA62e.olean",
+        "SunCoreDataBridgeA62e.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 0.309,
+      "stdout": "module-7-compile.stdout",
+      "stderr": "module-7-compile.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SunCoreDataBridgeA62e"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 5.41,
+      "stdout": "module-7-replay.stdout",
+      "stderr": "module-7-replay.stderr",
+      "stdout_sha256": "d59d6578c27396088736e96b9d517191b41355faebf01168b511ab009d961a6c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--root=.",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/results/project/SunCoreA62eAxiomAudit.olean",
+        "SunCoreA62eAxiomAudit.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 4.213,
+      "stdout": "named-audit-compile.stdout",
+      "stderr": "named-audit-compile.stderr",
+      "stdout_sha256": "e42205bb0d605d8d47d929ca89dc95b0d659f8acc8caa46ad0baf39894717675",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SunCoreA62eAxiomAudit"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/results/project",
+      "exit_code": 0,
+      "seconds": 8.331,
+      "stdout": "named-audit-replay.stdout",
+      "stderr": "named-audit-replay.stderr",
+      "stdout_sha256": "53a75bd89d49cd495872b151ccbd5a56e16136b8b58b8fae9ef6cfdf17ac8cb0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "modules": [
+    {
+      "source": "lemmas/SunCoreAxesA62e.lean",
+      "module": "SunCoreAxesA62e",
+      "namespace": "SunCoreAxesA62e",
+      "sha256": "c0fc23675f9bff6bd15fe45f9a945897f8581a0e361770fce396cc2e3a080239",
+      "theorems": [
+        "SunCoreAxesA62e.residueFiber_card",
+        "SunCoreAxesA62e.residueFiber_card_le_of_subset",
+        "SunCoreAxesA62e.mem_axisSurvivors",
+        "SunCoreAxesA62e.axisSurvivors_subset_range",
+        "SunCoreAxesA62e.axisSurvivors_card_lower",
+        "SunCoreAxesA62e.axisSurvivors_fiber_card_le",
+        "SunCoreAxesA62e.coreAxis81_card_lower",
+        "SunCoreAxesA62e.coreAxis25_card_lower",
+        "SunCoreAxesA62e.coreAxis7_card_lower",
+        "SunCoreAxesA62e.coreAxis11_card_lower",
+        "SunCoreAxesA62e.coreAxis13_card",
+        "SunCoreAxesA62e.mem_coreAxis81",
+        "SunCoreAxesA62e.mem_coreAxis25",
+        "SunCoreAxesA62e.mem_coreAxis7",
+        "SunCoreAxesA62e.mem_coreAxis11",
+        "SunCoreAxesA62e.mem_coreAxis13",
+        "SunCoreAxesA62e.all_core_axis_bounds"
+      ],
+      "git_blob": "f7682e81dbb7d63da868da1e4e123f845f0818cf",
+      "role": "session_helper",
+      "private_theorems": [],
+      "source_bytes": 11145,
+      "imports": [
+        "Mathlib"
+      ],
+      "source_commit": "d3316410dde073a2d15ec145479361853eeb99e3",
+      "objects": {
+        "SunCoreAxesA62e.olean": "d626f568b5055167a73e26cfc940ac1b8db80d8578cb4da01de5b0b6742aa08b"
+      },
+      "compile": "passed",
+      "kernel_replay": "passed",
+      "state": "accepted"
+    },
+    {
+      "source": "lemmas/SunCoreCRTA62e.lean",
+      "module": "SunCoreCRTA62e",
+      "namespace": "SunCoreCRTA62e",
+      "sha256": "338b14d9396e2e0a831045833b607d9f982366c60a8e925a2c5cbff685afe794",
+      "theorems": [
+        "SunCoreCRTA62e.residues_injective",
+        "SunCoreCRTA62e.residues_surjective",
+        "SunCoreCRTA62e.crtEquiv_apply",
+        "SunCoreCRTA62e.residues_realize",
+        "SunCoreCRTA62e.realize_residues",
+        "SunCoreCRTA62e.realize_injective",
+        "SunCoreCRTA62e.crtEquiv_eq_iff",
+        "SunCoreCRTA62e.realize_mods",
+        "SunCoreCRTA62e.exists_unique_representative",
+        "SunCoreCRTA62e.mem_survivingRepresentatives",
+        "SunCoreCRTA62e.survivingRepresentatives_eq_filter",
+        "SunCoreCRTA62e.card_survivingRepresentatives",
+        "SunCoreCRTA62e.card_filter_residues"
+      ],
+      "git_blob": "ad336c70851a004727a4dbad749517d72187e16f",
+      "role": "session_helper",
+      "private_theorems": [],
+      "source_bytes": 8055,
+      "imports": [
+        "Mathlib"
+      ],
+      "source_commit": "d3316410dde073a2d15ec145479361853eeb99e3",
+      "objects": {
+        "SunCoreCRTA62e.olean": "aa34614136aa6ed77a5cbc978dddffc3515fb2c52ba644f1e6872b7de62f14ec"
+      },
+      "compile": "passed",
+      "kernel_replay": "passed",
+      "state": "accepted"
+    },
+    {
+      "source": "lemmas/SunCoreMixedCRTA62e.lean",
+      "module": "SunCoreMixedCRTA62e",
+      "namespace": "SunCoreCRTA62e",
+      "sha256": "0ce4186e1b2320fb24a0f9abff3ef671901a4a4a1453a9dabdb6a505bcff605f",
+      "theorems": [
+        "SunCoreCRTA62e.gcd_gcd_of_dvd",
+        "SunCoreCRTA62e.modEq_gcd_split",
+        "SunCoreCRTA62e.core_modEq_iff",
+        "SunCoreCRTA62e.core_mod_eq_iff",
+        "SunCoreCRTA62e.mod_mod_gcd",
+        "SunCoreCRTA62e.representative_mod_eq_iff",
+        "SunCoreCRTA62e.filter_survivingRepresentatives_mod_eq",
+        "SunCoreCRTA62e.card_filter_survivingRepresentatives_mod_eq"
+      ],
+      "git_blob": "ffad615fb150539138ec6bfd53eee0de1759b74b",
+      "role": "session_helper",
+      "private_theorems": [],
+      "source_bytes": 5845,
+      "imports": [
+        "SunCoreCRTA62e"
+      ],
+      "source_commit": "d3316410dde073a2d15ec145479361853eeb99e3",
+      "objects": {
+        "SunCoreMixedCRTA62e.olean": "e2a5bdbd9671099a1e26e934d84f6809c997a4ed977c5273f3ecf805a76ad9ea"
+      },
+      "compile": "passed",
+      "kernel_replay": "passed",
+      "state": "accepted"
+    },
+    {
+      "source": "lemmas/SunCoreLiftA62e.lean",
+      "module": "SunCoreLiftA62e",
+      "namespace": "SunCoreLiftA62e",
+      "role": "session_helper",
+      "git_blob": "174d25b2e6d0d5ed0aa4d2fe65cd6b38250d72ae",
+      "sha256": "9bdb8692e9a5e31dd08dc7bea781b559da25f63b5e60e45b0c0a304484e8be3e",
+      "theorems": [
+        "SunCoreLiftA62e.mem_liftToFin",
+        "SunCoreLiftA62e.card_liftToFin",
+        "SunCoreLiftA62e.filter_liftToFin",
+        "SunCoreLiftA62e.card_filter_liftToFin",
+        "SunCoreLiftA62e.card_filter_liftToFin_le_min",
+        "SunCoreLiftA62e.image_val_liftToFin",
+        "SunCoreLiftA62e.card_image_val",
+        "SunCoreLiftA62e.countP_toList_eq_card_filter"
+      ],
+      "private_theorems": [],
+      "source_bytes": 4013,
+      "imports": [
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Fintype.Basic"
+      ],
+      "source_commit": "d3316410dde073a2d15ec145479361853eeb99e3",
+      "objects": {
+        "SunCoreLiftA62e.olean": "56228c270339ce372eaa88c7598179a4f781ba4481ff2f6bf8ece412016d5784"
+      },
+      "compile": "passed",
+      "kernel_replay": "passed",
+      "state": "accepted"
+    },
+    {
+      "source": "lemmas/SunDigitArithmeticA62e.lean",
+      "module": "SunDigitArithmeticA62e",
+      "namespace": "SunDigitArithmeticA62e",
+      "role": "session_helper",
+      "git_blob": "310faee71e2fbc7cc520513837dfb358edee5799",
+      "sha256": "d35ab258d81e7fb5102bf48338be2f492db6a3d49b48b63965b9dfa45d556a7f",
+      "theorems": [
+        "SunDigitArithmeticA62e.lift_mod_eq",
+        "SunDigitArithmeticA62e.lift_avoids_of_avoids",
+        "SunDigitArithmeticA62e.bounded_lift",
+        "SunDigitArithmeticA62e.lift_eq_iff",
+        "SunDigitArithmeticA62e.joint_lift_injective",
+        "SunDigitArithmeticA62e.finLift_val",
+        "SunDigitArithmeticA62e.finLift_injective",
+        "SunDigitArithmeticA62e.digit_eq_of_lift_mod_eq",
+        "SunDigitArithmeticA62e.digit_residue_injective",
+        "SunDigitArithmeticA62e.at_most_one_bad_digit",
+        "SunDigitArithmeticA62e.bad_digit_unique_on_range"
+      ],
+      "private_theorems": [],
+      "source_bytes": 5211,
+      "imports": [
+        "Mathlib"
+      ],
+      "source_commit": "d3316410dde073a2d15ec145479361853eeb99e3",
+      "objects": {
+        "SunDigitArithmeticA62e.olean": "1825b8dfa42d52dd52b581b072e9a6890c6dc55bcb18247cb93dee85a1656a26"
+      },
+      "compile": "passed",
+      "kernel_replay": "passed",
+      "state": "accepted"
+    },
+    {
+      "source": "lemmas/SunPeelingCertificateA639.lean",
+      "module": "SunPeelingCertificateA639",
+      "namespace": "SunPeelingCertificateA639",
+      "role": "frozen_dependency",
+      "git_blob": "31e34dbb582fbcb5bdc3c6e7d263b9905ffbdc1f",
+      "sha256": "681e6d4466e6f95a64dd4d72385cd639d5ccdef83c27c7461e306244f8440686",
+      "theorems": [
+        "SunPeelingCertificateA639.checkSegment_append",
+        "SunPeelingCertificateA639.peeling_verified",
+        "SunPeelingCertificateA639.table_sizes",
+        "SunPeelingCertificateA639.digit_budgets",
+        "SunPeelingCertificateA639.every_digit_has_spare",
+        "SunPeelingCertificateA639.exact_charge_total",
+        "SunPeelingCertificateA639.exact_period",
+        "SunPeelingCertificateA639.core_period",
+        "SunPeelingCertificateA639.all_table_moduli_divide",
+        "SunPeelingCertificateA639.core_moduli_divide",
+        "SunPeelingCertificateA639.exact_axis_lower_bounds",
+        "SunPeelingCertificateA639.core_budget_identity",
+        "SunPeelingCertificateA639.core_budget_strict",
+        "SunPeelingCertificateA639.exact_restoration_factor",
+        "SunPeelingCertificateA639.positive_bound"
+      ],
+      "private_theorems": [
+        "SunPeelingCertificateA639.chunk0_verified",
+        "SunPeelingCertificateA639.chunk1_verified",
+        "SunPeelingCertificateA639.chunk2_verified",
+        "SunPeelingCertificateA639.chunk3_verified",
+        "SunPeelingCertificateA639.chunk4_verified",
+        "SunPeelingCertificateA639.chunk5_verified",
+        "SunPeelingCertificateA639.chunk6_verified",
+        "SunPeelingCertificateA639.chunk7_verified",
+        "SunPeelingCertificateA639.chunk8_verified",
+        "SunPeelingCertificateA639.chunk9_verified",
+        "SunPeelingCertificateA639.chunk10_verified",
+        "SunPeelingCertificateA639.chunk11_verified",
+        "SunPeelingCertificateA639.chunk12_verified",
+        "SunPeelingCertificateA639.chunk13_verified",
+        "SunPeelingCertificateA639.chunk14_verified",
+        "SunPeelingCertificateA639.chunk15_verified",
+        "SunPeelingCertificateA639.chunk16_verified",
+        "SunPeelingCertificateA639.chunk17_verified",
+        "SunPeelingCertificateA639.chunk18_verified",
+        "SunPeelingCertificateA639.chunk19_verified",
+        "SunPeelingCertificateA639.chunk20_verified",
+        "SunPeelingCertificateA639.chunk21_verified",
+        "SunPeelingCertificateA639.chunk22_verified",
+        "SunPeelingCertificateA639.chunk23_verified",
+        "SunPeelingCertificateA639.chunk24_verified",
+        "SunPeelingCertificateA639.chunk25_verified",
+        "SunPeelingCertificateA639.chunk26_verified",
+        "SunPeelingCertificateA639.chunk27_verified",
+        "SunPeelingCertificateA639.chunk28_verified"
+      ],
+      "owner_session": "sess-20261210-0037-a639",
+      "source_commit": "db79ccd269d3ebb8cf1eff2d3e2710ad52728ea1",
+      "source_bytes": 228664,
+      "imports": [
+        "Init.Classical",
+        "Init.Omega",
+        "Init.Data.List.Count",
+        "Init.Data.List.Range",
+        "Init.Data.List.Nat",
+        "Init.Data.Nat.Mod"
+      ],
+      "objects": {
+        "SunPeelingCertificateA639.olean": "9ea3a8e1f8740104edb4fe817d75c0fa925cbf807651301e9c8fe022c1ecb45e"
+      },
+      "compile": "passed",
+      "kernel_replay": "passed",
+      "state": "accepted"
+    },
+    {
+      "source": "lemmas/SunCoreDataBridgeA62e.lean",
+      "module": "SunCoreDataBridgeA62e",
+      "namespace": "SunCoreDataBridgeA62e",
+      "role": "session_helper",
+      "git_blob": "bca362e59235e537ee3ebda3cacdbd055290b382",
+      "sha256": "42b0e585d3f3578ed52edaae06b61184190e7cdf83f88ff3ce85e71311e3124e",
+      "theorems": [
+        "SunCoreDataBridgeA62e.gcd_axis_weights_checked",
+        "SunCoreDataBridgeA62e.gcdAxisWeight_eq_axisWeight",
+        "SunCoreDataBridgeA62e.gcd_weights_checked",
+        "SunCoreDataBridgeA62e.gcdWeight_eq_mixedWeight",
+        "SunCoreDataBridgeA62e.pure_coreRows",
+        "SunCoreDataBridgeA62e.gcd_mixed_budget",
+        "SunCoreDataBridgeA62e.gcd_mixed_budget_eq_mixedBudget"
+      ],
+      "private_theorems": [],
+      "source_bytes": 3467,
+      "imports": [
+        "SunPeelingCertificateA639",
+        "Init.Data.Nat.Gcd"
+      ],
+      "source_commit": "d3316410dde073a2d15ec145479361853eeb99e3",
+      "objects": {
+        "SunCoreDataBridgeA62e.olean": "dd261f60338110231713b5e3dcc67b9749bd8a2622a510bd5b5e7b6e459dc9ee"
+      },
+      "compile": "passed",
+      "kernel_replay": "passed",
+      "state": "accepted"
+    }
+  ],
+  "named_axioms": {
+    "SunCoreAxesA62e.residueFiber_card": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreAxesA62e.residueFiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreAxesA62e.residueFiber_card : ∀ (Q m r : ℕ), 0 < m → m ∣ Q → (SunCoreAxesA62e.residueFiber Q m r).card = Q / m"
+    },
+    "SunCoreAxesA62e.residueFiber_card_le_of_subset": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreAxesA62e.residueFiber_card_le_of_subset' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreAxesA62e.residueFiber_card_le_of_subset : ∀ (Q m r : ℕ),\n  ∀ S ⊆ Finset.range Q, 0 < m → m ∣ Q → {x ∈ S | x % m = r % m}.card ≤ Q / m"
+    },
+    "SunCoreAxesA62e.mem_axisSurvivors": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreAxesA62e.mem_axisSurvivors' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreAxesA62e.mem_axisSurvivors : ∀ (Q : ℕ) (rows : Finset (ℕ × ℕ)) (forbidden : ℕ → ℕ) (x : ℕ),\n  x ∈ SunCoreAxesA62e.axisSurvivors Q rows forbidden ↔ x < Q ∧ ∀ row ∈ rows, x % row.2 ≠ forbidden row.1 % row.2"
+    },
+    "SunCoreAxesA62e.axisSurvivors_subset_range": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreAxesA62e.axisSurvivors_subset_range' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreAxesA62e.axisSurvivors_subset_range : ∀ (Q : ℕ) (rows : Finset (ℕ × ℕ)) (forbidden : ℕ → ℕ),\n  SunCoreAxesA62e.axisSurvivors Q rows forbidden ⊆ Finset.range Q"
+    },
+    "SunCoreAxesA62e.axisSurvivors_card_lower": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreAxesA62e.axisSurvivors_card_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreAxesA62e.axisSurvivors_card_lower : ∀ (Q : ℕ) (rows : Finset (ℕ × ℕ)) (forbidden : ℕ → ℕ),\n  (∀ row ∈ rows, 0 < row.2 ∧ row.2 ∣ Q) →\n    Q - ∑ row ∈ rows, Q / row.2 ≤ (SunCoreAxesA62e.axisSurvivors Q rows forbidden).card"
+    },
+    "SunCoreAxesA62e.axisSurvivors_fiber_card_le": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreAxesA62e.axisSurvivors_fiber_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreAxesA62e.axisSurvivors_fiber_card_le : ∀ (Q : ℕ) (rows : Finset (ℕ × ℕ)) (forbidden : ℕ → ℕ) (m r : ℕ),\n  0 < m → m ∣ Q → {x ∈ SunCoreAxesA62e.axisSurvivors Q rows forbidden | x % m = r % m}.card ≤ Q / m"
+    },
+    "SunCoreAxesA62e.coreAxis81_card_lower": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreAxesA62e.coreAxis81_card_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreAxesA62e.coreAxis81_card_lower : ∀ (forbidden : ℕ → ℕ), 44 ≤ (SunCoreAxesA62e.coreAxis81 forbidden).card"
+    },
+    "SunCoreAxesA62e.coreAxis25_card_lower": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreAxesA62e.coreAxis25_card_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreAxesA62e.coreAxis25_card_lower : ∀ (forbidden : ℕ → ℕ), 18 ≤ (SunCoreAxesA62e.coreAxis25 forbidden).card"
+    },
+    "SunCoreAxesA62e.coreAxis7_card_lower": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreAxesA62e.coreAxis7_card_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreAxesA62e.coreAxis7_card_lower : ∀ (forbidden : ℕ → ℕ), 6 ≤ (SunCoreAxesA62e.coreAxis7 forbidden).card"
+    },
+    "SunCoreAxesA62e.coreAxis11_card_lower": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreAxesA62e.coreAxis11_card_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreAxesA62e.coreAxis11_card_lower : ∀ (forbidden : ℕ → ℕ), 8 ≤ (SunCoreAxesA62e.coreAxis11 forbidden).card"
+    },
+    "SunCoreAxesA62e.coreAxis13_card": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreAxesA62e.coreAxis13_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreAxesA62e.coreAxis13_card : ∀ (forbidden : ℕ → ℕ), (SunCoreAxesA62e.coreAxis13 forbidden).card = 13"
+    },
+    "SunCoreAxesA62e.mem_coreAxis81": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreAxesA62e.mem_coreAxis81' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreAxesA62e.mem_coreAxis81 : ∀ (forbidden : ℕ → ℕ) (x : ℕ),\n  x ∈ SunCoreAxesA62e.coreAxis81 forbidden ↔\n    x < 81 ∧ x % 3 ≠ forbidden 7 % 3 ∧ x % 9 ≠ forbidden 19 % 9 ∧ x % 81 ≠ forbidden 163 % 81"
+    },
+    "SunCoreAxesA62e.mem_coreAxis25": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreAxesA62e.mem_coreAxis25' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreAxesA62e.mem_coreAxis25 : ∀ (forbidden : ℕ → ℕ) (x : ℕ),\n  x ∈ SunCoreAxesA62e.coreAxis25 forbidden ↔\n    x < 25 ∧ x % 5 ≠ forbidden 11 % 5 ∧ x % 25 ≠ forbidden 151 % 25 ∧ x % 25 ≠ forbidden 8951 % 25"
+    },
+    "SunCoreAxesA62e.mem_coreAxis7": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreAxesA62e.mem_coreAxis7' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreAxesA62e.mem_coreAxis7 : ∀ (forbidden : ℕ → ℕ) (x : ℕ),\n  x ∈ SunCoreAxesA62e.coreAxis7 forbidden ↔ x < 7 ∧ x % 7 ≠ forbidden 547 % 7"
+    },
+    "SunCoreAxesA62e.mem_coreAxis11": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreAxesA62e.mem_coreAxis11' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreAxesA62e.mem_coreAxis11 : ∀ (forbidden : ℕ → ℕ) (x : ℕ),\n  x ∈ SunCoreAxesA62e.coreAxis11 forbidden ↔\n    x < 11 ∧ x % 11 ≠ forbidden 23 % 11 ∧ x % 11 ≠ forbidden 67 % 11 ∧ x % 11 ≠ forbidden 3851 % 11"
+    },
+    "SunCoreAxesA62e.mem_coreAxis13": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreAxesA62e.mem_coreAxis13' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreAxesA62e.mem_coreAxis13 : ∀ (forbidden : ℕ → ℕ) (x : ℕ), x ∈ SunCoreAxesA62e.coreAxis13 forbidden ↔ x < 13"
+    },
+    "SunCoreAxesA62e.all_core_axis_bounds": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreAxesA62e.all_core_axis_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreAxesA62e.all_core_axis_bounds : ∀ (forbidden : ℕ → ℕ),\n  44 ≤ (SunCoreAxesA62e.coreAxis81 forbidden).card ∧\n    18 ≤ (SunCoreAxesA62e.coreAxis25 forbidden).card ∧\n      6 ≤ (SunCoreAxesA62e.coreAxis7 forbidden).card ∧\n        8 ≤ (SunCoreAxesA62e.coreAxis11 forbidden).card ∧ (SunCoreAxesA62e.coreAxis13 forbidden).card = 13"
+    },
+    "SunCoreCRTA62e.residues_injective": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.residues_injective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreCRTA62e.residues_injective : Function.Injective SunCoreCRTA62e.residues"
+    },
+    "SunCoreCRTA62e.residues_surjective": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.residues_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreCRTA62e.residues_surjective : Function.Surjective SunCoreCRTA62e.residues"
+    },
+    "SunCoreCRTA62e.crtEquiv_apply": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.crtEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreCRTA62e.crtEquiv_apply : ∀ (r : Fin 2027025), SunCoreCRTA62e.crtEquiv r = SunCoreCRTA62e.residues r"
+    },
+    "SunCoreCRTA62e.residues_realize": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.residues_realize' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreCRTA62e.residues_realize : ∀ (a : SunCoreCRTA62e.AxisTuple),\n  SunCoreCRTA62e.residues (SunCoreCRTA62e.realize a) = a"
+    },
+    "SunCoreCRTA62e.realize_residues": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.realize_residues' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreCRTA62e.realize_residues : ∀ (r : Fin 2027025), SunCoreCRTA62e.realize (SunCoreCRTA62e.residues r) = r"
+    },
+    "SunCoreCRTA62e.realize_injective": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.realize_injective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreCRTA62e.realize_injective : Function.Injective SunCoreCRTA62e.realize"
+    },
+    "SunCoreCRTA62e.crtEquiv_eq_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.crtEquiv_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreCRTA62e.crtEquiv_eq_iff : ∀ (r : Fin 2027025) (a : SunCoreCRTA62e.AxisTuple),\n  SunCoreCRTA62e.crtEquiv r = a ↔\n    ↑r % 81 = ↑a.1 ∧ ↑r % 25 = ↑a.2.1 ∧ ↑r % 7 = ↑a.2.2.1 ∧ ↑r % 11 = ↑a.2.2.2.1 ∧ ↑r % 13 = ↑a.2.2.2.2"
+    },
+    "SunCoreCRTA62e.realize_mods": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.realize_mods' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreCRTA62e.realize_mods : ∀ (a : SunCoreCRTA62e.AxisTuple),\n  ↑(SunCoreCRTA62e.realize a) % 81 = ↑a.1 ∧\n    ↑(SunCoreCRTA62e.realize a) % 25 = ↑a.2.1 ∧\n      ↑(SunCoreCRTA62e.realize a) % 7 = ↑a.2.2.1 ∧\n        ↑(SunCoreCRTA62e.realize a) % 11 = ↑a.2.2.2.1 ∧ ↑(SunCoreCRTA62e.realize a) % 13 = ↑a.2.2.2.2"
+    },
+    "SunCoreCRTA62e.exists_unique_representative": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.exists_unique_representative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreCRTA62e.exists_unique_representative : ∀ (a : SunCoreCRTA62e.AxisTuple),\n  ∃! r, ↑r % 81 = ↑a.1 ∧ ↑r % 25 = ↑a.2.1 ∧ ↑r % 7 = ↑a.2.2.1 ∧ ↑r % 11 = ↑a.2.2.2.1 ∧ ↑r % 13 = ↑a.2.2.2.2"
+    },
+    "SunCoreCRTA62e.mem_survivingRepresentatives": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.mem_survivingRepresentatives' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreCRTA62e.mem_survivingRepresentatives : ∀ (s81 : Finset (Fin 81)) (s25 : Finset (Fin 25)) (s7 : Finset (Fin 7))\n  (s11 : Finset (Fin 11)) (s13 : Finset (Fin 13)) (r : Fin 2027025),\n  r ∈ SunCoreCRTA62e.survivingRepresentatives s81 s25 s7 s11 s13 ↔\n    (SunCoreCRTA62e.residues r).1 ∈ s81 ∧\n      (SunCoreCRTA62e.residues r).2.1 ∈ s25 ∧\n        (SunCoreCRTA62e.residues r).2.2.1 ∈ s7 ∧\n          (SunCoreCRTA62e.residues r).2.2.2.1 ∈ s11 ∧ (SunCoreCRTA62e.residues r).2.2.2.2 ∈ s13"
+    },
+    "SunCoreCRTA62e.survivingRepresentatives_eq_filter": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.survivingRepresentatives_eq_filter' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreCRTA62e.survivingRepresentatives_eq_filter : ∀ (s81 : Finset (Fin 81)) (s25 : Finset (Fin 25))\n  (s7 : Finset (Fin 7)) (s11 : Finset (Fin 11)) (s13 : Finset (Fin 13)),\n  SunCoreCRTA62e.survivingRepresentatives s81 s25 s7 s11 s13 =\n    {r |\n      (SunCoreCRTA62e.residues r).1 ∈ s81 ∧\n        (SunCoreCRTA62e.residues r).2.1 ∈ s25 ∧\n          (SunCoreCRTA62e.residues r).2.2.1 ∈ s7 ∧\n            (SunCoreCRTA62e.residues r).2.2.2.1 ∈ s11 ∧ (SunCoreCRTA62e.residues r).2.2.2.2 ∈ s13}"
+    },
+    "SunCoreCRTA62e.card_survivingRepresentatives": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.card_survivingRepresentatives' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreCRTA62e.card_survivingRepresentatives : ∀ (s81 : Finset (Fin 81)) (s25 : Finset (Fin 25)) (s7 : Finset (Fin 7))\n  (s11 : Finset (Fin 11)) (s13 : Finset (Fin 13)),\n  (SunCoreCRTA62e.survivingRepresentatives s81 s25 s7 s11 s13).card =\n    s81.card * s25.card * s7.card * s11.card * s13.card"
+    },
+    "SunCoreCRTA62e.card_filter_residues": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.card_filter_residues' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreCRTA62e.card_filter_residues : ∀ (s81 : Finset (Fin 81)) (s25 : Finset (Fin 25)) (s7 : Finset (Fin 7))\n  (s11 : Finset (Fin 11)) (s13 : Finset (Fin 13)),\n  {r |\n        (SunCoreCRTA62e.residues r).1 ∈ s81 ∧\n          (SunCoreCRTA62e.residues r).2.1 ∈ s25 ∧\n            (SunCoreCRTA62e.residues r).2.2.1 ∈ s7 ∧\n              (SunCoreCRTA62e.residues r).2.2.2.1 ∈ s11 ∧ (SunCoreCRTA62e.residues r).2.2.2.2 ∈ s13}.card =\n    s81.card * s25.card * s7.card * s11.card * s13.card"
+    },
+    "SunCoreCRTA62e.gcd_gcd_of_dvd": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.gcd_gcd_of_dvd' depends on axioms: [propext, Quot.sound]",
+      "type": "SunCoreCRTA62e.gcd_gcd_of_dvd : ∀ (a n m : ℕ), n ∣ m → (a.gcd m).gcd n = a.gcd n"
+    },
+    "SunCoreCRTA62e.modEq_gcd_split": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.modEq_gcd_split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "@SunCoreCRTA62e.modEq_gcd_split : ∀ {a b m x y : ℕ},\n  a.Coprime b → m ∣ a * b → (x ≡ y [MOD m] ↔ x ≡ y [MOD m.gcd a] ∧ x ≡ y [MOD m.gcd b])"
+    },
+    "SunCoreCRTA62e.core_modEq_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.core_modEq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "@SunCoreCRTA62e.core_modEq_iff : ∀ {m x y : ℕ},\n  m ∣ 2027025 →\n    (x ≡ y [MOD m] ↔\n      x ≡ y [MOD m.gcd 81] ∧ x ≡ y [MOD m.gcd 25] ∧ x ≡ y [MOD m.gcd 7] ∧ x ≡ y [MOD m.gcd 11] ∧ x ≡ y [MOD m.gcd 13])"
+    },
+    "SunCoreCRTA62e.core_mod_eq_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.core_mod_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "@SunCoreCRTA62e.core_mod_eq_iff : ∀ {m x y : ℕ},\n  m ∣ 2027025 →\n    (x % m = y % m ↔\n      x % m.gcd 81 = y % m.gcd 81 ∧\n        x % m.gcd 25 = y % m.gcd 25 ∧\n          x % m.gcd 7 = y % m.gcd 7 ∧ x % m.gcd 11 = y % m.gcd 11 ∧ x % m.gcd 13 = y % m.gcd 13)"
+    },
+    "SunCoreCRTA62e.mod_mod_gcd": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.mod_mod_gcd' depends on axioms: [propext, Quot.sound]",
+      "type": "SunCoreCRTA62e.mod_mod_gcd : ∀ (x m q : ℕ), x % q % m.gcd q = x % m.gcd q"
+    },
+    "SunCoreCRTA62e.representative_mod_eq_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.representative_mod_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "@SunCoreCRTA62e.representative_mod_eq_iff : ∀ {m : ℕ},\n  m ∣ 2027025 →\n    ∀ (b : Fin 2027025) (r : ℕ),\n      ↑b % m = r % m ↔\n        ↑(SunCoreCRTA62e.residues b).1 % m.gcd 81 = r % m.gcd 81 ∧\n          ↑(SunCoreCRTA62e.residues b).2.1 % m.gcd 25 = r % m.gcd 25 ∧\n            ↑(SunCoreCRTA62e.residues b).2.2.1 % m.gcd 7 = r % m.gcd 7 ∧\n              ↑(SunCoreCRTA62e.residues b).2.2.2.1 % m.gcd 11 = r % m.gcd 11 ∧\n                ↑(SunCoreCRTA62e.residues b).2.2.2.2 % m.gcd 13 = r % m.gcd 13"
+    },
+    "SunCoreCRTA62e.filter_survivingRepresentatives_mod_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.filter_survivingRepresentatives_mod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreCRTA62e.filter_survivingRepresentatives_mod_eq : ∀ (s81 : Finset (Fin 81)) (s25 : Finset (Fin 25))\n  (s7 : Finset (Fin 7)) (s11 : Finset (Fin 11)) (s13 : Finset (Fin 13)) {m : ℕ},\n  m ∣ 2027025 →\n    ∀ (r : ℕ),\n      {b ∈ SunCoreCRTA62e.survivingRepresentatives s81 s25 s7 s11 s13 | ↑b % m = r % m} =\n        SunCoreCRTA62e.survivingRepresentatives ({a ∈ s81 | ↑a % m.gcd 81 = r % m.gcd 81})\n          ({a ∈ s25 | ↑a % m.gcd 25 = r % m.gcd 25}) ({a ∈ s7 | ↑a % m.gcd 7 = r % m.gcd 7})\n          ({a ∈ s11 | ↑a % m.gcd 11 = r % m.gcd 11}) ({a ∈ s13 | ↑a % m.gcd 13 = r % m.gcd 13})"
+    },
+    "SunCoreCRTA62e.card_filter_survivingRepresentatives_mod_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCRTA62e.card_filter_survivingRepresentatives_mod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreCRTA62e.card_filter_survivingRepresentatives_mod_eq : ∀ (s81 : Finset (Fin 81)) (s25 : Finset (Fin 25))\n  (s7 : Finset (Fin 7)) (s11 : Finset (Fin 11)) (s13 : Finset (Fin 13)) {m : ℕ},\n  m ∣ 2027025 →\n    ∀ (r : ℕ),\n      {b ∈ SunCoreCRTA62e.survivingRepresentatives s81 s25 s7 s11 s13 | ↑b % m = r % m}.card =\n        {a ∈ s81 | ↑a % m.gcd 81 = r % m.gcd 81}.card * {a ∈ s25 | ↑a % m.gcd 25 = r % m.gcd 25}.card *\n              {a ∈ s7 | ↑a % m.gcd 7 = r % m.gcd 7}.card *\n            {a ∈ s11 | ↑a % m.gcd 11 = r % m.gcd 11}.card *\n          {a ∈ s13 | ↑a % m.gcd 13 = r % m.gcd 13}.card"
+    },
+    "SunCoreLiftA62e.mem_liftToFin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreLiftA62e.mem_liftToFin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreLiftA62e.mem_liftToFin : ∀ (Q : ℕ) (S : Finset ℕ) (x : Fin Q), x ∈ SunCoreLiftA62e.liftToFin Q S ↔ ↑x ∈ S"
+    },
+    "SunCoreLiftA62e.card_liftToFin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreLiftA62e.card_liftToFin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreLiftA62e.card_liftToFin : ∀ (Q : ℕ), ∀ S ⊆ Finset.range Q, (SunCoreLiftA62e.liftToFin Q S).card = S.card"
+    },
+    "SunCoreLiftA62e.filter_liftToFin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreLiftA62e.filter_liftToFin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreLiftA62e.filter_liftToFin : ∀ (Q : ℕ) (S : Finset ℕ) (p : ℕ → Prop) [inst : DecidablePred p],\n  {x ∈ SunCoreLiftA62e.liftToFin Q S | p ↑x} = SunCoreLiftA62e.liftToFin Q (Finset.filter p S)"
+    },
+    "SunCoreLiftA62e.card_filter_liftToFin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreLiftA62e.card_filter_liftToFin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreLiftA62e.card_filter_liftToFin : ∀ (Q : ℕ),\n  ∀ S ⊆ Finset.range Q,\n    ∀ (p : ℕ → Prop) [inst : DecidablePred p],\n      {x ∈ SunCoreLiftA62e.liftToFin Q S | p ↑x}.card = (Finset.filter p S).card"
+    },
+    "SunCoreLiftA62e.card_filter_liftToFin_le_min": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreLiftA62e.card_filter_liftToFin_le_min' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreLiftA62e.card_filter_liftToFin_le_min : ∀ (Q : ℕ),\n  ∀ S ⊆ Finset.range Q,\n    ∀ (p : ℕ → Prop) [inst : DecidablePred p] (cap : ℕ),\n      (Finset.filter p S).card ≤ cap → {x ∈ SunCoreLiftA62e.liftToFin Q S | p ↑x}.card ≤ min S.card cap"
+    },
+    "SunCoreLiftA62e.image_val_liftToFin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreLiftA62e.image_val_liftToFin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreLiftA62e.image_val_liftToFin : ∀ (Q : ℕ),\n  ∀ S ⊆ Finset.range Q, Finset.image Fin.val (SunCoreLiftA62e.liftToFin Q S) = S"
+    },
+    "SunCoreLiftA62e.card_image_val": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreLiftA62e.card_image_val' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "SunCoreLiftA62e.card_image_val : ∀ (Q : ℕ) (S : Finset (Fin Q)), (Finset.image Fin.val S).card = S.card"
+    },
+    "SunCoreLiftA62e.countP_toList_eq_card_filter": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreLiftA62e.countP_toList_eq_card_filter' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "@SunCoreLiftA62e.countP_toList_eq_card_filter : ∀ {α : Type u_1} [DecidableEq α] (S : Finset α) (p : α → Prop)\n  [inst : DecidablePred p], List.countP (fun x => decide (p x)) S.toList = (Finset.filter p S).card"
+    },
+    "SunDigitArithmeticA62e.lift_mod_eq": {
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunDigitArithmeticA62e.lift_mod_eq' depends on axioms: [propext]",
+      "type": "@SunDigitArithmeticA62e.lift_mod_eq : ∀ {m N b t : ℕ}, m ∣ N → (b + t * N) % m = b % m"
+    },
+    "SunDigitArithmeticA62e.lift_avoids_of_avoids": {
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunDigitArithmeticA62e.lift_avoids_of_avoids' depends on axioms: [propext]",
+      "type": "@SunDigitArithmeticA62e.lift_avoids_of_avoids : ∀ {m N b t r : ℕ}, m ∣ N → b % m ≠ r % m → (b + t * N) % m ≠ r % m"
+    },
+    "SunDigitArithmeticA62e.bounded_lift": {
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunDigitArithmeticA62e.bounded_lift' depends on axioms: [propext]",
+      "type": "@SunDigitArithmeticA62e.bounded_lift : ∀ {N q b t : ℕ}, b < N → t < q → b + t * N < q * N"
+    },
+    "SunDigitArithmeticA62e.lift_eq_iff": {
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunDigitArithmeticA62e.lift_eq_iff' depends on axioms: [propext]",
+      "type": "@SunDigitArithmeticA62e.lift_eq_iff : ∀ {N b c t u : ℕ}, 0 < N → b < N → c < N → (b + t * N = c + u * N ↔ b = c ∧ t = u)"
+    },
+    "SunDigitArithmeticA62e.joint_lift_injective": {
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunDigitArithmeticA62e.joint_lift_injective' depends on axioms: [propext]",
+      "type": "@SunDigitArithmeticA62e.joint_lift_injective : ∀ {N q : ℕ}, 0 < N → Function.Injective fun p => ↑p.1 + ↑p.2 * N"
+    },
+    "SunDigitArithmeticA62e.finLift_val": {
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunDigitArithmeticA62e.finLift_val' depends on axioms: [propext]",
+      "type": "SunDigitArithmeticA62e.finLift_val : ∀ (N q : ℕ) (p : Fin N × Fin q),\n  ↑(SunDigitArithmeticA62e.finLift N q p) = ↑p.1 + ↑p.2 * N"
+    },
+    "SunDigitArithmeticA62e.finLift_injective": {
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunDigitArithmeticA62e.finLift_injective' depends on axioms: [propext]",
+      "type": "@SunDigitArithmeticA62e.finLift_injective : ∀ {N q : ℕ}, 0 < N → Function.Injective (SunDigitArithmeticA62e.finLift N q)"
+    },
+    "SunDigitArithmeticA62e.digit_eq_of_lift_mod_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitArithmeticA62e.digit_eq_of_lift_mod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "@SunDigitArithmeticA62e.digit_eq_of_lift_mod_eq : ∀ {N q d b t u : ℕ},\n  0 < d → d ∣ N → q.Coprime (N / d) → t < q → u < q → (b + t * N) % (q * d) = (b + u * N) % (q * d) → t = u"
+    },
+    "SunDigitArithmeticA62e.digit_residue_injective": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitArithmeticA62e.digit_residue_injective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "@SunDigitArithmeticA62e.digit_residue_injective : ∀ {N q d : ℕ},\n  0 < d → d ∣ N → q.Coprime (N / d) → ∀ (b : ℕ), Function.Injective fun t => (b + ↑t * N) % (q * d)"
+    },
+    "SunDigitArithmeticA62e.at_most_one_bad_digit": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitArithmeticA62e.at_most_one_bad_digit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "@SunDigitArithmeticA62e.at_most_one_bad_digit : ∀ {N q d b r t u : ℕ},\n  0 < d →\n    d ∣ N →\n      q.Coprime (N / d) →\n        t < q → u < q → (b + t * N) % (q * d) = r % (q * d) → (b + u * N) % (q * d) = r % (q * d) → t = u"
+    },
+    "SunDigitArithmeticA62e.bad_digit_unique_on_range": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitArithmeticA62e.bad_digit_unique_on_range' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type": "@SunDigitArithmeticA62e.bad_digit_unique_on_range : ∀ {N q d : ℕ},\n  0 < d →\n    d ∣ N →\n      q.Coprime (N / d) →\n        ∀ (b r t : ℕ),\n          t ∈ Finset.range q →\n            ∀ u ∈ Finset.range q, (b + t * N) % (q * d) = r % (q * d) → (b + u * N) % (q * d) = r % (q * d) → t = u"
+    },
+    "SunPeelingCertificateA639.checkSegment_append": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunPeelingCertificateA639.checkSegment_append' depends on axioms: [propext, Quot.sound]",
+      "type": "SunPeelingCertificateA639.checkSegment_append : ∀ (xs ys : List SunPeelingCertificateA639.Step)\n  (r midRows endRows : List SunPeelingCertificateA639.Row)\n  (levels midLevels endLevels : List SunPeelingCertificateA639.Level),\n  SunPeelingCertificateA639.checkSegment midRows midLevels r levels xs = true →\n    SunPeelingCertificateA639.checkSegment endRows endLevels midRows midLevels ys = true →\n      SunPeelingCertificateA639.checkSegment endRows endLevels r levels (xs ++ ys) = true"
+    },
+    "SunPeelingCertificateA639.peeling_verified": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunPeelingCertificateA639.peeling_verified' depends on axioms: [propext, Quot.sound]",
+      "type": "SunPeelingCertificateA639.peeling_verified : SunPeelingCertificateA639.checkPeeling SunPeelingCertificateA639.rows\n    SunPeelingCertificateA639.initialLevels SunPeelingCertificateA639.steps =\n  true"
+    },
+    "SunPeelingCertificateA639.table_sizes": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.table_sizes' does not depend on any axioms",
+      "type": "SunPeelingCertificateA639.table_sizes : SunPeelingCertificateA639.rows.length = 575 ∧\n  SunPeelingCertificateA639.steps.length = 231 ∧ SunPeelingCertificateA639.coreRows.length = 48"
+    },
+    "SunPeelingCertificateA639.digit_budgets": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.digit_budgets' does not depend on any axioms",
+      "type": "SunPeelingCertificateA639.digit_budgets : (SunPeelingCertificateA639.steps.all fun s =>\n    decide (1 < s.1) && decide (0 < s.2.1) && decide (s.2.2 < s.1)) =\n  true"
+    },
+    "SunPeelingCertificateA639.every_digit_has_spare": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunPeelingCertificateA639.every_digit_has_spare' depends on axioms: [propext, Quot.sound]",
+      "type": "SunPeelingCertificateA639.every_digit_has_spare : ∀ s ∈ SunPeelingCertificateA639.steps,\n  1 < s.1 ∧ 0 < s.2.1 ∧ s.2.2 < s.1"
+    },
+    "SunPeelingCertificateA639.exact_charge_total": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.exact_charge_total' does not depend on any axioms",
+      "type": "SunPeelingCertificateA639.exact_charge_total : (List.map (fun s => s.2.2) SunPeelingCertificateA639.steps).sum +\n    SunPeelingCertificateA639.coreRows.length =\n  SunPeelingCertificateA639.rows.length"
+    },
+    "SunPeelingCertificateA639.exact_period": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.exact_period' does not depend on any axioms",
+      "type": "SunPeelingCertificateA639.exact_period : SunPeelingCertificateA639.levelProduct\n    SunPeelingCertificateA639.initialLevels =\n  SunPeelingCertificateA639.period"
+    },
+    "SunPeelingCertificateA639.core_period": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.core_period' does not depend on any axioms",
+      "type": "SunPeelingCertificateA639.core_period : SunPeelingCertificateA639.levelProduct SunPeelingCertificateA639.coreLevels =\n  2027025"
+    },
+    "SunPeelingCertificateA639.all_table_moduli_divide": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.all_table_moduli_divide' does not depend on any axioms",
+      "type": "SunPeelingCertificateA639.all_table_moduli_divide : (SunPeelingCertificateA639.rows.all fun row =>\n    decide (1 < row.2) && SunPeelingCertificateA639.period % row.2 == 0) =\n  true"
+    },
+    "SunPeelingCertificateA639.core_moduli_divide": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.core_moduli_divide' does not depend on any axioms",
+      "type": "SunPeelingCertificateA639.core_moduli_divide : (SunPeelingCertificateA639.coreRows.all fun row =>\n    decide (1 < row.2) && 2027025 % row.2 == 0) =\n  true"
+    },
+    "SunPeelingCertificateA639.exact_axis_lower_bounds": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.exact_axis_lower_bounds' does not depend on any axioms",
+      "type": "SunPeelingCertificateA639.exact_axis_lower_bounds : (SunPeelingCertificateA639.axes.all fun a =>\n    decide (0 < a.2.2) && a.2.2 + SunPeelingCertificateA639.axisLoss a == a.1 ^ a.2.1) =\n  true"
+    },
+    "SunPeelingCertificateA639.core_budget_identity": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.core_budget_identity' does not depend on any axioms",
+      "type": "SunPeelingCertificateA639.core_budget_identity : SunPeelingCertificateA639.mixedBudget + 735 =\n    SunPeelingCertificateA639.coreProduct ∧\n  SunPeelingCertificateA639.coreProduct = 494208"
+    },
+    "SunPeelingCertificateA639.core_budget_strict": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunPeelingCertificateA639.core_budget_strict' depends on axioms: [propext, Quot.sound]",
+      "type": "SunPeelingCertificateA639.core_budget_strict : SunPeelingCertificateA639.mixedBudget <\n  SunPeelingCertificateA639.coreProduct"
+    },
+    "SunPeelingCertificateA639.exact_restoration_factor": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.exact_restoration_factor' does not depend on any axioms",
+      "type": "SunPeelingCertificateA639.exact_restoration_factor : 735 *\n    (List.map (fun s => s.1 - s.2.2) SunPeelingCertificateA639.steps).prod =\n  SunPeelingCertificateA639.survivorLowerBound"
+    },
+    "SunPeelingCertificateA639.positive_bound": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.positive_bound' does not depend on any axioms",
+      "type": "SunPeelingCertificateA639.positive_bound : 0 < SunPeelingCertificateA639.survivorLowerBound ∧\n  SunPeelingCertificateA639.survivorLowerBound ≤ SunPeelingCertificateA639.period"
+    },
+    "SunCoreDataBridgeA62e.gcd_axis_weights_checked": {
+      "axioms": [],
+      "report": "'SunCoreDataBridgeA62e.gcd_axis_weights_checked' does not depend on any axioms",
+      "type": "SunCoreDataBridgeA62e.gcd_axis_weights_checked : (SunPeelingCertificateA639.coreRows.all fun row =>\n    SunPeelingCertificateA639.axes.all fun axis =>\n      decide (SunCoreDataBridgeA62e.gcdAxisWeight row.2 axis = SunPeelingCertificateA639.axisWeight row.2 axis)) =\n  true"
+    },
+    "SunCoreDataBridgeA62e.gcdAxisWeight_eq_axisWeight": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreDataBridgeA62e.gcdAxisWeight_eq_axisWeight' depends on axioms: [propext, Quot.sound]",
+      "type": "SunCoreDataBridgeA62e.gcdAxisWeight_eq_axisWeight : ∀ row ∈ SunPeelingCertificateA639.coreRows,\n  ∀ axis ∈ SunPeelingCertificateA639.axes,\n    SunCoreDataBridgeA62e.gcdAxisWeight row.2 axis = SunPeelingCertificateA639.axisWeight row.2 axis"
+    },
+    "SunCoreDataBridgeA62e.gcd_weights_checked": {
+      "axioms": [],
+      "report": "'SunCoreDataBridgeA62e.gcd_weights_checked' does not depend on any axioms",
+      "type": "SunCoreDataBridgeA62e.gcd_weights_checked : (SunPeelingCertificateA639.coreRows.all fun row =>\n    decide (SunCoreDataBridgeA62e.gcdWeight row = SunPeelingCertificateA639.mixedWeight row)) =\n  true"
+    },
+    "SunCoreDataBridgeA62e.gcdWeight_eq_mixedWeight": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreDataBridgeA62e.gcdWeight_eq_mixedWeight' depends on axioms: [propext, Quot.sound]",
+      "type": "SunCoreDataBridgeA62e.gcdWeight_eq_mixedWeight : ∀ row ∈ SunPeelingCertificateA639.coreRows,\n  SunCoreDataBridgeA62e.gcdWeight row = SunPeelingCertificateA639.mixedWeight row"
+    },
+    "SunCoreDataBridgeA62e.pure_coreRows": {
+      "axioms": [],
+      "report": "'SunCoreDataBridgeA62e.pure_coreRows' does not depend on any axioms",
+      "type": "SunCoreDataBridgeA62e.pure_coreRows : List.filter SunPeelingCertificateA639.isPure SunPeelingCertificateA639.coreRows =\n  [(7, 3), (11, 5), (19, 9), (23, 11), (67, 11), (151, 25), (163, 81), (547, 7), (3851, 11), (8951, 25)]"
+    },
+    "SunCoreDataBridgeA62e.gcd_mixed_budget": {
+      "axioms": [],
+      "report": "'SunCoreDataBridgeA62e.gcd_mixed_budget' does not depend on any axioms",
+      "type": "SunCoreDataBridgeA62e.gcd_mixed_budget : (List.map SunCoreDataBridgeA62e.gcdWeight\n      (List.filter (fun row => !SunPeelingCertificateA639.isPure row) SunPeelingCertificateA639.coreRows)).sum =\n  493473"
+    },
+    "SunCoreDataBridgeA62e.gcd_mixed_budget_eq_mixedBudget": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreDataBridgeA62e.gcd_mixed_budget_eq_mixedBudget' depends on axioms: [propext, Quot.sound]",
+      "type": "SunCoreDataBridgeA62e.gcd_mixed_budget_eq_mixedBudget : (List.map SunCoreDataBridgeA62e.gcdWeight\n      (List.filter (fun row => !SunPeelingCertificateA639.isPure row) SunPeelingCertificateA639.coreRows)).sum =\n  SunPeelingCertificateA639.mixedBudget"
+    }
+  },
+  "private_audit_scope": "Exact private source census plus kernel replay of all new safe declarations; public axioms reports recursively include private dependencies.",
+  "harness_sha256": "9c8ae5db4a8a40624326607fdb8fcc19df625ceb79824cb971c602e181759192",
+  "run_id": "48459121489",
+  "run_attempt": "1",
+  "runtime": {
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "leanchecker_binary_sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0",
+    "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "package_pins": {
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+    }
+  },
+  "source_commit": "d3316410dde073a2d15ec145479361853eeb99e3",
+  "lean_path": "/home/runner/work/math-work/math-work/results/project:/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+  "compiler_flags": [
+    "-j1",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DmaxHeartbeats=4000000",
+    "-DmaxRecDepth=4096"
+  ],
+  "baseline": {
+    "source_sha256": "ad7483f20feb4111215f80a5c38f7a2d38ecbf376ba09d0deb6fe0f3adc57e4d",
+    "objects": {
+      "SunCoreA62eBaseline.olean": "b5aa99d825df0ef3c12c4000a5255734fd3313d58e68c5a6a75bb74cc13697e4"
+    },
+    "state": "accepted"
+  },
+  "audit_objects": {
+    "SunCoreA62eAxiomAudit.olean": "ef0d81e324a0174b61acf4f92d74dbc6734d9c3352b657027c698fc9a6f482c3"
+  },
+  "finished_at": "2026-12-10T02:52:54.585843+00:00"
+}

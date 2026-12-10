@@ -4,7 +4,9 @@ Session: sess-20261210-0100-a62e. Original prime-order peeling argument: sess-20
 
 ## Current native result
 
-**SunCoreAxesA62e is verified on its exact source bytes.** Initial run [48447150753](https://github.com/tharunekam/math-work/actions/runs/48447150753) compiled and replayed the module and completed all 17 named type/axiom audits. Every reported axiom is one of propext, Classical.choice and Quot.sound.
+**All seven modules in [run 48459121489](https://github.com/tharunekam/math-work/actions/runs/48459121489) passed.** [Receipt](accepted-48459121489/receipt.json) · [Independent checks](accepted-48459121489/provenance.json). The 79 named audits include 64 owned helpers and 15 frozen certificate theorems. All seven source pins matched. The separate [split arithmetic request](https://github.com/tharunekam/math-work/actions/runs/48459972363) covers the remaining 231-step numerical eligibility obligation.
+
+**SunCoreAxesA62e** was verified earlier as well. Initial run [48447150753](https://github.com/tharunekam/math-work/actions/runs/48447150753) compiled and replayed the module and completed all 17 named type/axiom audits. Every reported axiom is one of propext, Classical.choice and Quot.sound.
 
 The aggregate run failed because the basic CRT module had three finite-set product simplification errors. The repaired source adds only Finset.product_eq_sprod at those sites. No theorem statement or definition changed. The seven-theorem gcd bridge also passed independently with its frozen dependency; see [the partial receipt](init-native/receipt.json). The original aggregate arithmetic source received SIGKILL locally, without a Lean diagnostic. This is distinct from the [expanded hosted check](https://github.com/tharunekam/math-work/actions/runs/48452355232), which [lost its runner](interrupted-48452355232/job.log) during module 8 after seven successful compile/replay pairs. The [79-name rerun](https://github.com/tharunekam/math-work/actions/runs/48459121489) excludes only the separate 231-step proof.
 
@@ -67,6 +69,6 @@ The lower-bound product is 494208; the original mixed weight sum is 493473; thei
 
 ## Scope and infrastructure evidence
 
-No registered target or universal root is proved here. Large-prime control and fixed-input representability remain open. The completed original axis scope is released; CRT/interface and digit-arithmetic scopes remain active.
+No registered target or universal root is proved here. Large-prime control and fixed-input representability remain open. Axis, CRT and related interfaces, generic one-digit arithmetic, numeric decoding and the conditional repeated-period proof are verified and released. The separate 231-step eligibility proof remains active.
 
 native-digit-attempt.json records a local disconnection before compilation. source-manifest-review.json records the successful final Python AST, request and YAML checks, exact source/census checks, and earlier failed launches. The hosted receipt remains the authority for native proof results.
