@@ -82,9 +82,9 @@ theorem many_obstructions {n t : ℕ} (ht : 1 ≤ t) (h4 : ¬ 4 ∣ n)
   have w := good r hr
   have screen : SunSharpResidualA639.Screened r :=
     ⟨w.1, w.2.1, w.2.2.1, w.2.2.2.1⟩
-  have fail : ¬ SunPrimitiveObstructions.Norm r := fun hn => bad (norm_gives_representation w hn)
+  have noNorm : ¬ SunPrimitiveObstructions.Norm r := fun hn => bad (norm_gives_representation w hn)
   have bound : 86434013 ≤ r := Nat.le_of_not_gt
-    (fun low => fail (SunSharpResidualA639.norm_below screen low))
-  exact ⟨w, bound, SunSharpResidualA639.large_pair screen fail⟩
+    (fun low => noNorm (SunSharpResidualA639.norm_below screen low))
+  exact ⟨w, bound, SunSharpResidualA639.large_pair screen noNorm⟩
 
 end SunSuppliedWindowsA639
