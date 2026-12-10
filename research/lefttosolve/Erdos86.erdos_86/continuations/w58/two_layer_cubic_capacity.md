@@ -66,3 +66,15 @@ This theorem controls the mean layer density, not the density of their common gr
 ## 4. Finite replay
 
 The companion JS enumerates all 4096 Q3 edge masks (2902 square-free), computes for each of the 256 omitted sets the exact maximum simultaneous edge count using an exhaustive first layer and a subset-DP optimum second layer subject to forbidden common edges on S. It independently checks (1) for each exact optimum, and compares it against the two-face cap. Larger examples are sampled. The analytic proof and the finite replay are distinct from kernel verification.
+
+## 5. Localization of the strict three-face correction
+
+Written refinement; no new kernel certificate. Let E be the event that the intersection of T with a uniformly sampled data three-face is (i) exactly two same-parity vertices, (ii) exactly three same-parity vertices, or (iii) a closed radius-one star (one vertex and all three of its neighbors). In the first case exactly one of the six squares avoids T, and (1) gives total at most 16, strictly below the two-face bound of 17. In the second case no square avoids T, and (1) gives total at most 17 instead of 18. In the third case no square avoids T either. Its complement is the closed star at the antipodal vertex. The three edges of this complementary star can each occur at most once across the two layers, so one layer omits at least two incident edges. As above it cannot have nine edges, and total is at most 17. These disjoint types contain respectively 12, 8, and 8 omitted masks. The pinned exact replay counts precisely 28 strict masks; hence together with these written arguments this identifies all the strict masks in that replay, without claiming a new independent classification run.
+
+On every three-face the two-face bound on total edges is 18 minus the number of squares avoiding T (each edge lies in two of the six squares). The above arguments subtract an additional 1 on E. Averaging over three-faces therefore gives the unconditional local improvement
+
+```
+P <= 3/4 - F0/4 - Pr(E)/24.
+```
+
+This is a structural correction independent of the cubic moment bound (3); no positive lower bound on Pr(E) sufficient for the unrestricted root is proved. The localization is written mathematics, with its finite mask count corroborated by the preceding pinned replay.
