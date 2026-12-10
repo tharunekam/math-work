@@ -487,7 +487,7 @@
     "commits_in_fast_forward": 1,
     "checked_fast_forward": true
   },
-  "updated_at": "2026-12-10T16:52:35Z",
+  "updated_at": "2026-12-10T17:45:57Z",
   "worker": "w67",
   "new_problem_cleanup": {
     "installed_prior_receipts": 3,
@@ -6128,9 +6128,9 @@
   },
   "independent_lease": {
     "generation": 7,
-    "expires_at": "2026-12-10T18:16:50Z",
-    "registry_commit": "9e91dd71b275576e3d772a8c8fdd032979bac5c9",
-    "revision": 6013,
+    "expires_at": "2026-12-10T19:16:50Z",
+    "registry_commit": "2a42ffb526e3718163049bb8e8ad16684b1dd9bb",
+    "revision": 6020,
     "foreground_checkpoint": {
       "commit": "b9ce96e8c886f96542e75cea5cd9b7544a37d93b",
       "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/clique-boundary-residues/EVEN-RANK-PAIR-COVER.md"
@@ -12288,5 +12288,118 @@
       "unchanged_prior_record": true
     },
     "local": "No Lean, Lake or Elan on PATH; no Git checkout."
+  },
+  "independent_bernstein_tail_third_moment_and_256": {
+    "root_status": "IN_PROGRESS",
+    "lease": {
+      "generation": 7,
+      "expires_at": "2026-12-10T19:16:50Z",
+      "registry_commit": "2a42ffb526e3718163049bb8e8ad16684b1dd9bb",
+      "revision": 6020,
+      "foreground_checkpoint": {
+        "commit": "b9ce96e8c886f96542e75cea5cd9b7544a37d93b",
+        "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/clique-boundary-residues/EVEN-RANK-PAIR-COVER.md"
+      }
+    },
+    "new_theorem": {
+      "commit": "5e8e02ac29b60a8278df90fe9ac731a4961a406a",
+      "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-bernstein-tail-third-moment.md",
+      "blob": "7195a8ab28e4233c83c2db98387fa16c88f9d6c7",
+      "scope": "Sharp relaxed third-moment bounds by endpoint-plus-adjacent and two-adjacent-pair cubic quadratures. No direct density gain or Lean proof of full theorem.",
+      "regression": {
+        "tails": 9832,
+        "weighted": 39328,
+        "strictLower": 37584,
+        "strictUpper": 37584,
+        "exactLower": 3904,
+        "exactUpper": 6784,
+        "degenerateLower": 68
+      }
+    },
+    "numeric": {
+      "commit": "aa3801e7f4cc74422c708c15edef879d5c56e88c",
+      "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-gap-two-remaining-termwise-256.md",
+      "blob": "174d95e1f1602a7d7a27d7ca433838bd29046da9",
+      "prior_entire_128_receipt_reproduced": true,
+      "rows": [
+        {
+          "r": 14,
+          "q": 48,
+          "states": 2288268,
+          "pairedTerms": 2270838,
+          "strict": 27,
+          "types": 28,
+          "saving": "4452479168040306501685535413351397490819840",
+          "numerator": "316766425913239059061356401504571885266414221640522592",
+          "denominator": "344649238497994142121984000000000000000000000000000000",
+          "lower12": "919098000313"
+        },
+        {
+          "r": 20,
+          "q": 88,
+          "states": 7095732,
+          "pairedTerms": 7002059,
+          "strict": 28,
+          "types": 28,
+          "saving": "108336664411671379272914028584756255249066283215982268416000",
+          "numerator": "739287313848070528308884777539801914045532291493743467124017313869600",
+          "denominator": "775627936381895764407110123826159026176000000000000000000000000000000",
+          "lower12": "953146836480"
+        }
+      ],
+      "scope": "256-bin refinement of remaining 56 types; older U and whole baseline pinned, same q,p, not from new moment theorem."
+    },
+    "native_success": {
+      "commit": "943b354a6567ee900fe897492a150fb4da0b9bef",
+      "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/receipts/hosted-48598234018-tail-moment-success-20261210.json",
+      "blob": "af5a4936dca99adf12714f6f71282bebc17ca6a5",
+      "run": 48598234018,
+      "job": 149336796751,
+      "artifact": 16428739088,
+      "compiler": "4.33.1",
+      "compiled_modules": [
+        "FleetHelpers.OccupancyTailMoment"
+      ],
+      "verified_exports": [
+        "FleetHelpers.OccupancyTailMoment.adjacent_gap_nonneg",
+        "FleetHelpers.OccupancyTailMoment.weighted_gap_nonneg",
+        "FleetHelpers.OccupancyTailMoment.anchor_gap",
+        "FleetHelpers.OccupancyTailMoment.anchor_mass_nonneg",
+        "FleetHelpers.OccupancyTailMoment.interpolation_signs"
+      ],
+      "zip_sha256": "47f7e812176c015af83ad16bd4b999289d4c886b84a9727d758e456c8fcf4b26",
+      "compile_exit": 0,
+      "audit_exit": 0,
+      "scope": "Rational helper inequalities only, not full density theorem; separate from core roster."
+    },
+    "other_successes_reconfirmed": [
+      48572582773,
+      48549754890,
+      48529597991,
+      48507382369,
+      48490936537,
+      48482445147,
+      48190559482
+    ],
+    "historical_failures_reconfirmed": [
+      47834728075,
+      47947415448,
+      47736836721,
+      47817529454,
+      47947948533
+    ],
+    "foreground_failures_untouched": [
+      47945458140,
+      47945459538,
+      47949270415
+    ],
+    "core_coverage": {
+      "modules": 85,
+      "total_modules": 93,
+      "named_audits": 522,
+      "total_named_audits": 624,
+      "unchanged_prior_record": true
+    },
+    "local": "No Lean, Lake or Elan on PATH, no Git checkout, github.com DNS lookup unresolved."
   }
 }
