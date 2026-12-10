@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261210t1907z",
+  "run_id": "w39-recovery-20261210t2006z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-10T19:23:53.154Z",
+  "updated_at": "2026-12-10T20:14:19.398Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 51,
-  "operations_claim_commit": "683ae67cbf482faedf3067a25267fd391bacb263",
+  "operations_generation": 52,
+  "operations_claim_commit": "784d52211b03ab03373aa7737fd4ff695cf3660e",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Pursue full pointwise proof or counterexample, explore local distortion bounds on larger effective periods and genuinely new numerical ranges; do not repeat completed ECPP or selected classes.",
+  "next_action": "Continue full pointwise proof or counterexample-directed searches in new disjoint ranges. Investigate local distortion bounds, not repeat completed ECPP or selected classes.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation51 exact 156513 selected feasible lifts plus sequential distortion 20-prime wheel with no all-prefix greedy order; full conjecture unresolved.",
+  "research_checkpoint": "Generation52 exact 169257 selected feasible lifts in new 7e18–8e18 band; wheel1021, 4096 classes, minimum seven; root unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -3841,5 +3841,132 @@
     "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation51-sequential-distortion/README.md",
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation51-sequential-distortion/RECEIPT.json",
     "receipt_blob": "e28cc1a4be8a8b92a0c999b08de7fa71dbc84d54"
+  },
+  "generation52_complete_wheel1021": {
+    "generation": 52,
+    "run_id": "w39-recovery-20261210t2006z",
+    "claim_commit": "784d52211b03ab03373aa7737fd4ff695cf3660e",
+    "parent": "e755a0434bdeccd6a12e96023d86c115bb4ba920",
+    "scope": "All feasible lifts of selected classes only; not entire interval or universal",
+    "interval": [
+      "7000000000000001025",
+      "7540113804746346432"
+    ],
+    "modulus": "13082761331670030",
+    "classes": 4096,
+    "classes_per_parity": 2048,
+    "shifts": 3140,
+    "targets": 169257,
+    "tests_per_implementation": 20199437,
+    "distinct_prime_witness_occurrences": 5775221,
+    "indexed_triples": 5790377,
+    "min_distinct": 7,
+    "min_indexed": 7,
+    "counterexamples": 0,
+    "minimizer": "7528787201427172099",
+    "minimizer_witnesses": [
+      [
+        8,
+        7,
+        "7528787201427171649"
+      ],
+      [
+        12,
+        4,
+        "7528787201427171941"
+      ],
+      [
+        23,
+        1,
+        "7528787201427143441"
+      ],
+      [
+        27,
+        5,
+        "7528787201426975639"
+      ],
+      [
+        33,
+        9,
+        "7528787201423642659"
+      ],
+      [
+        62,
+        1,
+        "7528783148687634217"
+      ],
+      [
+        84,
+        26,
+        "7368268190257732859"
+      ]
+    ],
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "commands": [
+      "g++ -O3 -std=c++20 -pthread -Wall -Wextra primary.cpp -o primary",
+      "g++ -O3 -std=c++20 -pthread -Wall -Wextra audit.cpp -o audit",
+      "/usr/bin/time -p -o primary.time ./primary > primary.log",
+      "/usr/bin/time -p -o audit.time ./audit > audit.log",
+      "cmp primary.tsv audit.tsv"
+    ],
+    "exit_status": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "wall_seconds": [
+      10.69,
+      14.45
+    ],
+    "raw_stream_bytes": 81379910,
+    "raw_classes_bytes": 70101,
+    "raw_stream_uploaded": false,
+    "sha256": {
+      "primary.cpp": "26185ba1205cf27d517cc8afd21aca334b85426e959664435246d62d3d2ae0a8",
+      "audit.cpp": "e01db05f6d33237c84dc6c30007e2fdcd4faf5beedcc5d70451ad38a49a2b186",
+      "classes.tsv": "e89ecb235512b5d28390e7359782e6710d43afff2051cdb441bf6ef2e4472a6f",
+      "primary.tsv": "b196543cc8c9b7dc13ea841238b16b4c98ac03446a8e670d89cfd1787365ec20",
+      "audit.tsv": "b196543cc8c9b7dc13ea841238b16b4c98ac03446a8e670d89cfd1787365ec20",
+      "primary.log": "74c02746fe37b2001c237326b277a53d281a90f305c8ac1ea0e2eb6d42ee554f",
+      "audit.log": "a93812d7174cc4490953d95c8a49bd15465396bad7ee2b71261dfecc53b7451f",
+      "primary.time": "10cdc6684bc7117375c90e024a540b9afbd7fbc80a00f382a99383af597d31be",
+      "audit.time": "8294e59f947a586484ac56f5286d246cb633112cb471cd83467ca12c4fa47372"
+    },
+    "git_blobs": {
+      "primary.cpp": "59219c8f291b2c4efc9c41c69c53a887237f6552",
+      "audit.cpp": "690fecea9f52056210f7d0289c62e4995bc3d88a",
+      "primary.log": "81de37bd5617815069bbac4098287c2996060049",
+      "audit.log": "6e8080c11bba1bd41fc6649a39e11ea0743612fa",
+      "primary.time": "ca9bd2f518a4ce1af94fc3c7d0086d2acb1c9fff",
+      "audit.time": "d620fc4e391ebee156df76d575056c17e9e1c8fa",
+      "README.md": "dbc848768f03ddf0d8a712e27309639144e2fee4",
+      "RECEIPT.json": "88fb3c05909851b2de27741820a7e090f1f5623d"
+    },
+    "root_proved": false,
+    "lean_verified": false,
+    "registered_statement_blob": "0272067ceb5dbe22f40398c65439db9d639994f3",
+    "ecpp_reconciled": {
+      "run": 47459347080,
+      "all_ten_jobs_success": true,
+      "artifact": 15907222993,
+      "digest": "68e67f6cf371cb70e4816e0aa987419ca45166565800587f90a83313a00d4f39",
+      "registered_kernel_log": "W39Chain.actual_registered_positive",
+      "scope": "one concrete target; artifact metadata verified, bytes not redownloaded"
+    },
+    "prior_art": "Adapted generation51 d2d90932de3cc5a23bbc16fbe8708f5047cfdc63; audit first twelve prime bases Sorenson–Webster Math. Comp. 86 (2017), 985–1003",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation52-complete-wheel1021/RECEIPT.json",
+    "receipt_blob": "88fb3c05909851b2de27741820a7e090f1f5623d"
+  },
+  "recovery_generation52": {
+    "claim_commit": "784d52211b03ab03373aa7737fd4ff695cf3660e",
+    "planner_run": 48636415762,
+    "planner_job": 149473886123,
+    "original_planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+    "expected_head": "622b424776f49421ffa5e69202e19aedebed491f",
+    "expected_blob": "f783356ec7dd5aa0ec8c96b7eaaf71572c67c2a8",
+    "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+    "proposal_blob": "85505f63b9fcf59049a9d6152dbee195885011bb"
   }
 }
