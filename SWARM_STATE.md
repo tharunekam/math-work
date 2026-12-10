@@ -1,6 +1,6 @@
 # Erdős 64 order-35 incidence classification
 
-Status IN_PROGRESS. Session sess-20261210-0059-a615 resumed the saved W878 proof at 2026-12-10T01:04:33Z. Latest substantive checkpoint: 2026-12-10T02:10:00Z.
+Status IN_PROGRESS. Session sess-20261210-0059-a615 resumed the saved W878 proof at 2026-12-10T01:04:33Z. Latest substantive checkpoint: 2026-12-10T02:22:37Z.
 
 The exact target is `Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2`. The [registered statement](https://www.lefttosolve.com/p/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2) asks for the three-model classification. Source work is inherited from `research/math-fleet/w878` at `4e8d20d0acfc319b1aa3751fd4e814f578beea88`. Existing author credits are in the inherited source. This session owns the remaining computational verification and integration.
 
@@ -8,9 +8,9 @@ The exact target is `Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2`. The 
 
 | Obligation | Status | Deliverable |
 | --- | --- | --- |
-| Recover and complete remaining mask certificates | CLAIMED(sess-20261210-0059-a615, 2026-12-10T02:10:00Z) | Resume the immutable bundle sources from run 47716471019 using archived checked objects and additional disjoint lanes. Record exact native compiler and independent kernel results. |
-| Integrate proved Hall pruning if needed for final checker resources | CLAIMED(sess-20261210-0059-a615, 2026-12-10T02:10:00Z) | Preserve the classifier soundness and source credits. Use the existing checked partial-layer Hall theorem from run 47902975051. Keep reusable original mask certificates. |
-| Assemble and run the exact registered stock checker | CLAIMED(sess-20261210-0059-a615, 2026-12-10T02:10:00Z) | Clean source under the upstream size limit, verbatim registered signature, unchanged tools/check.sh accepted verdict, axiom audit and independent review. |
+| Recover and complete remaining mask certificates | CLAIMED(sess-20261210-0059-a615, 2026-12-10T02:22:37Z) | Resume the immutable bundle sources from run 47716471019 using archived checked objects and additional disjoint lanes. Record exact native compiler and independent kernel results. |
+| Integrate proved Hall pruning if needed for final checker resources | CLAIMED(sess-20261210-0059-a615, 2026-12-10T02:22:37Z) | Preserve the classifier soundness and source credits. Use the existing checked partial-layer Hall theorem from run 47902975051. Keep reusable original mask certificates. |
+| Assemble and run the exact registered stock checker | CLAIMED(sess-20261210-0059-a615, 2026-12-10T02:22:37Z) | Clean source under the upstream size limit, verbatim registered signature, unchanged tools/check.sh accepted verdict, axiom audit and independent review. |
 | Publication and canonical merge | OPEN | Claim publishing after the full stock verdict passes and after a fresh exact-file priority check. |
 
 ## Verified inputs
@@ -23,9 +23,9 @@ The 504,810-byte single-file candidate at `research/math-fleet/workers/w878/subm
 
 The certificate-combination theorem in `lemmas/ClassifierChecked.lean` passed the exact Lean 4.33.1 browser kernel. Its axiom report is empty. Source and readout are captured in `verification/session-a615/checked-combine.json`. The pinned native evaluator pilot (run 48447472487) also imports this source.
 
-The exact pinned evaluator comparison completed on the same 255-node negative subtree: dynamic rfl 170.951 s, dynamic decide +kernel 59.749 s, explicit rfl 10.181 s, explicit decide +kernel 5.203 s. The winning object was 281,872 bytes. Extended CBV required 23.729 s and a 57 MB object and uses an option not permitted by the stock gate, so it is not the submission route. Compact pure-data quotation and bounded Bool-conjunction composition are being tested in run 48453379648. The resulting proposition must still be independently kernel checked; custom metaprogramming is not permitted by the stock lexical gate.
+The exact pinned evaluator comparison completed on the same 255-node negative subtree: dynamic rfl 170.951 s, dynamic decide +kernel 59.749 s, explicit rfl 10.181 s, explicit decide +kernel 5.203 s. The winning object was 281,872 bytes. Extended CBV required 23.729 s and a 57 MB object and uses an option not permitted by the stock gate, so it is not the submission route. Compact pure-data quotation and bounded Bool-conjunction composition passed in run 48454654189. Chunks of 32 tokens with decide +kernel took 5.411 s; a single packed Nat took 5.512 s. The unchanged static gate also accepted a 507,442-byte syntax probe. This does not establish a full checker verdict. The resulting proposition must still be independently kernel checked; custom metaprogramming is not permitted by the stock lexical gate.
 
-Hall extensions are saved in `lemmas/ClassifierHallGeometry.lean` and `lemmas/ClassifierHall.lean`, with a dedicated pinned verifier. The geometry passed exact native Lean 4.33.1 in run 48449371804. The optimized full checker, strict partial-Hall example, and conservative legacy-certificate bridge all passed the Lean 4.36 browser diagnostic with only propext, Classical.choice and Quot.sound; their exact native Lean 4.33.1 verification is pending. Browser acceptance is diagnostic, not the final stock verdict.
+Hall extensions are saved in `lemmas/ClassifierHallGeometry.lean` and `lemmas/ClassifierHall.lean`, with a dedicated pinned verifier. The geometry passed exact native Lean 4.33.1 in run 48449371804. The optimized full checker, strict partial-Hall example, and conservative legacy-certificate bridge passed native Lean 4.33.1 in run 48452573768. All ten audits use only propext, Classical.choice and Quot.sound. Browser acceptance is diagnostic, not the final stock verdict.
 
 The canonical model computation refutes a universal root-edge lower bound of seven: the first two models have maximum six. Retain the six-edge cases. A structural shortcut for the largest four- and five-edge cases remains an open research question.
 
@@ -59,3 +59,15 @@ Session `sess-20261210-0059-a615` remains active. Accepted full masks are 4382, 
 Numerical research is explicitly separate from accepted proofs. Additional distant-set domain propagation reduced a complete 4681 search from 3,774,583 to 1,763,325 nodes but increased C++ runtime; a fixed 4680 prefix improved from 175,969 to 30,351 nodes. A state-stabilizing tail-automorphism prototype is checkpointed at `verification/session-a615/tail-symmetry/search.cpp`; it is being measured and has no formal acceptance yet. These experiments must not be used to claim coverage until their pruning rules are proved.
 
 The precise next steps are: obtain native Hall/helper/example/bridge and MaxRoot receipts; finish the compact explicit-certificate pilot; generate and check a complete missing Hall mask; measure only bounded structural-pruning experiments; then assemble every case into the exact registered single-file statement and run unchanged upstream gates. The full classification is still IN_PROGRESS, not solved or ready for publication.
+
+## Eight closed classifications (2026-12-10T02:22:37Z)
+
+Native exact Lean 4.33.1 run [48455135997](https://github.com/tharunekam/math-work/actions/runs/48455135997), job 148841113122, source 8822b388f5f45c862ce1e08e9df664d6f33fb19a, succeeded. The generic tree duality theorem and catalogue_of_sixteen took 5.43 s; eight closed ClassifiesMask propositions took 4.23 s from their checked dependencies. All eleven audits use only the three standard axioms. The full independently authenticated archive (SHA256 0dfa0667516c5ba044c90d28f7795f594d0eccd70a9794b24be61af0a5e3a229) and readable receipt are stored at verification/session-a615/verified/dual-eight{,-artifact}.json.
+
+- Direct accepted masks: 4382, 4398, 4412, 4414, 4459, 4702.
+- Two additional closed classifications: 4669 via 4459 and 4954 via 4702, by exact transpose transport.
+- Independent remaining masks: **4396, 4397, 4458, 4680, 4681, 4697, 4698, 4699, 4700, 4732, 4972**. The other three, 4668, 4683 and 4970, follow respectively from 4458, 4697 and 4732. The other dual pair, 4398 and 4412, already has both direct proofs.
+- Running pilots: 4732 complete Hall replay (48455131512); 4396 compact quoted certificate (f53672d695d2fbcf8618222a1a02c5ab4b5c9f2f). Do not duplicate these.
+- Upper/lower distance-balance propagation is promising: exact same six decisions, 4680 Y^6 175,969 → 5,659 nodes, 4681 Y^6 63,715 → 1,645. These are numerical diagnostics only. The generic capped balance proof is in lemmas/ClassifierDistanceBalance.lean; pinned native gate 48455801860. The cap must itself follow from an actual proved collision bound. The simple extra-tail automorphism check gave no reduction on controlled cases and is archived as a dead end.
+
+The exact target is **still open**. Keep all three session claims while actively integrating; there has been no upstream submission.
