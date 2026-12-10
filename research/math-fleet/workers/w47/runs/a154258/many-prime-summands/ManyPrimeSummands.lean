@@ -5,6 +5,8 @@ import Mathlib.Combinatorics.Pigeonhole
 namespace SunMultiplicity
 open Finset
 
+set_option maxHeartbeats 0
+
 /-- Arbitrarily large inputs of each parity have arbitrarily many distinct odd
 prime summands, with both Fibonacci indices exceeding the prescribed threshold. -/
 theorem many_distinct_prime_summands (B N e : ℕ) (he : e ≤ 1) :
@@ -31,7 +33,13 @@ theorem many_distinct_prime_summands (B N e : ℕ) (he : e ≤ 1) :
     omega
   have space : 2*X+1 ≤ (160*k+5)*primes.card := by
     rw [twopow]
-    nlinarith
+    have scaled : 4 * 2^(40*k) ≤ 4 * ((40*k+1)*primes.card) :=
+      Nat.mul_le_mul_left 4 supply
+    have one : 1 ≤ primes.card := by omega
+    calc
+      2 * (2^(40*k)*2) + 1 = 4 * 2^(40*k) + 1 := by ring
+      _ ≤ 4 * ((40*k+1)*primes.card) + primes.card := Nat.add_le_add scaled one
+      _ = (160*k+5)*primes.card := by ring
   have weight : (160*k+5)*(B+1) < k*k := by
     have product_bound := Nat.mul_le_mul_left k hk
     have positive_k : 0 < k := by omega
