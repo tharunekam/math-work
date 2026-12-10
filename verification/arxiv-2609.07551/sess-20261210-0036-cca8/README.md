@@ -1,14 +1,24 @@
-# Current-stock axial chain reproduction
+# Current-stock axial chain: accepted, publication waiting on ancestry
 
 Session: `sess-20261210-0036-cca8`.
 
+## Completed result
+
+All three exact targets passed the unchanged current checker in [run48444371635/job148804025289](https://github.com/tharunekam/math-work/actions/runs/48444371635/job/148804025289). Reducers A and B have zero warnings; the axial proof has **115 preserved nonfatal warnings**. The actual guard acknowledgments, random nonces and exact named axiom reports were independently checked. Only `propext`, `Classical.choice` and `Quot.sound` occur.
+
+The [independent audit](hosted-48444371635/independent-audit-summary.json) is supplemented by the complete [verbatim raw receipt archive](hosted-48444371635/raw/), preserved in commit `9da232547891893fd93a561223de8ab041e2ceb6`. Its [manifest](hosted-48444371635/raw-manifest.json) records all 56 retained original files and exactly five omitted duplicate catalogs, with original hashes. All three original verdicts, complete warnings/messages/xtrace/commands/exits, all four candidate sources and trusted tools are retained. No additional proof run or archive workflow was launched.
+
+**Publication remains OPEN, blocked on exact prerequisite landing.** The three verification/receipt leases are released. Read [publication-readiness.md](publication-readiness.md) before filing: GitHub reductions must be staged as 64510 lands → A alone → A lands → B plus leaf. A signed all-three continuation after64510 lands depends on confirmed dependency-aware remote land processing; it must not splice or duplicate the old receipt. All three targets already occur exactly once in the publisher intake with their correct bytes and original credits.
+
+The older `pending-run.json` path now records completion and restart conditions, so it must not trigger another run for former queue delay.
+
 This harness checks clean fork commit `ab18c6139a20451832801422709a60f1020eafab`, whose sole parent is upstream `2121a16b77048972ce4e09fdd425d14532a0b735`. Its four additions are the signed prerequisite, two conditional reductions, and corrected axial H2. Native readback matched every historical SHA-256 and Git blob identity and the local copies; see `candidate-native-readback.json`.
 
-The prerequisite `reductions/arxiv-2609.07551.R1.H2.R1.lean` is checking-only. Original signed receipt **64510** remains queued. This harness files nothing. Publication stays blocked until that parent lands or the original publication process supplies a valid dependency-complete continuation.
+The prerequisite `reductions/arxiv-2609.07551.R1.H2.R1.lean` is checking-only. Original signed receipt **64510** was last observed queued at 2026-12-10T00:58:19Z; the latest immutable-main audit still finds its exact source absent. This harness files nothing. Publication stays blocked until that parent lands or the original publication process supplies a valid dependency-complete continuation.
 
-## Run
+## Reproduce when needed
 
-Publish `suggested-workflow.yml` as `.github/workflows/arxiv-axial-stock-cca8.yml`, with `config.json`, `driver.py` and `stock-check.sh` at their current paths on the shared branch. The workflow pins the candidate and installs the official Linux Lean 4.33.1 package (matching original Linux workflow pins), including archive SHA-256 `890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235`. Every dependency is checked against the original Formal Conjectures manifest and Mathlib pin.
+The published `.github/workflows/arxiv-axial-stock-cca8.yml` has already completed successfully. Reuse this acceptance when exact source and trusted-input bindings remain unchanged; a concrete change or required official submission gate can require another check. The workflow pins the candidate and installs the official Linux Lean 4.33.1 package (matching original Linux workflow pins), including archive SHA-256 `890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235`. Every dependency is checked against the original Formal Conjectures manifest and Mathlib pin.
 
 For a prepared exact-ancestry checkout and identical native dependencies:
 

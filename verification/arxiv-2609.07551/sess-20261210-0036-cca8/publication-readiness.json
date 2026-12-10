@@ -1,0 +1,261 @@
+{
+  "schema": "axial-publication-readiness/v1",
+  "session": "sess-20261210-0036-cca8",
+  "prepared_at_utc": "2026-12-10T02:05:00Z",
+  "evidence_repository": "tharunekam/math-work",
+  "evidence_commit": "5a0a0bde5f38bbb96f205567818257942faf8ccd",
+  "state": "THREE_STOCK_CHECKS_ACCEPTED_AWAITING_PREREQUISITE_LANDING",
+  "scope": "Delivery handoff for the two claimed reductions and corrected axial H2 proof; no new theorem claim, upstream filing, intake append or merge.",
+  "supersedes": {
+    "candidate_manifest": "Its CURRENT_STOCK_CHECK_PENDING status is historical. The existing publication_condition is not sufficient for the present GitHub batch checker: A and B cannot be checked in the same reductions phase.",
+    "old_receipts": "Retained as historical evidence, not replaced, resubmitted or spliced into another signed submission."
+  },
+  "candidate": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "ab18c6139a20451832801422709a60f1020eafab",
+    "parent": "2121a16b77048972ce4e09fdd425d14532a0b735",
+    "sources": [
+      {
+        "role": "existing_signed_prerequisite_checking_only",
+        "path": "reductions/arxiv-2609.07551.R1.H2.R1.lean",
+        "git_blob": "c3cb7c45c37d50244c7482179b74dcf9e8eb192f",
+        "sha256": "ef93662d5494b358051353b19773403ec5f11e1a094f9df0fa548f8a4d67f8df"
+      },
+      {
+        "role": "reducer_A",
+        "path": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean",
+        "git_blob": "4be7256b0682cdaeefbea0d88b8a2f8d428781d6",
+        "sha256": "f1a489757f969b2d1f0caa70382fca4e2051b1f2d0fb72060123e8733fddc12f"
+      },
+      {
+        "role": "reducer_B",
+        "path": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.lean",
+        "git_blob": "bef3b5e8825e5a797b9b6bceebbd7dc32ba37bba",
+        "sha256": "ebb0618979ee7dd23ee6634957a992a41c0dc67d1388ac0fc2d219811967627b"
+      },
+      {
+        "role": "corrected_axial_leaf",
+        "path": "proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean",
+        "git_blob": "eddb87063e0222b6f499cd3bf6ee2d21150ec1c3",
+        "sha256": "0c5b0347f98bd2115aee69dc7de65fdb425e778d5ab04401174614555f35ac9a"
+      }
+    ]
+  },
+  "verification": {
+    "evidence_path": "verification/arxiv-2609.07551/sess-20261210-0036-cca8/hosted-48444371635/independent-audit-summary.json",
+    "evidence_git_blob": "5089853691d0381587e96d4afa67f9537802cc9d",
+    "run": 48444371635,
+    "job": 148804025289,
+    "conclusion": "success",
+    "harness_commit": "e0a565d961edba44edb4b468c148a103daf29673",
+    "source_bound_checks": [
+      {
+        "role": "parent1",
+        "path": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean",
+        "target": "OMA.R_arxiv_2609_07551_R1_H2_R1.H1",
+        "theorem": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1.main",
+        "verdict": "accepted",
+        "exit_code": 0,
+        "guard": "OMA guard: ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "warnings": 0,
+        "finished_utc": "2026-12-10T01:29:09.092680+00:00"
+      },
+      {
+        "role": "parent2",
+        "path": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.lean",
+        "target": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1.H4",
+        "theorem": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.main",
+        "verdict": "accepted",
+        "exit_code": 0,
+        "guard": "OMA guard: ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "warnings": 0,
+        "finished_utc": "2026-12-10T01:29:34.142243+00:00"
+      },
+      {
+        "role": "axial",
+        "path": "proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean",
+        "target": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H2",
+        "theorem": "OMA.solution",
+        "verdict": "accepted",
+        "exit_code": 0,
+        "guard": "OMA guard: ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "warnings": 115,
+        "finished_utc": "2026-12-10T01:34:38.796133+00:00"
+      }
+    ],
+    "checker": {
+      "git_blob": "84414348e06261a37e47ac0973cc387e8e8ec182",
+      "sha256": "8ef391e77a1382cbb5089ff726b5632add236bfc97e76b48f471bd4329cffa98",
+      "bytes": 23768
+    },
+    "guard": {
+      "git_blob": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+      "sha256": "026b6e1bdd86b2653ee7ab580fd74037478e3eadae20ccc4942900ce3b9e2d8f",
+      "bytes": 7009
+    },
+    "lean_version": "4.33.1",
+    "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "artifact": {
+      "id": 16354689873,
+      "bytes": 18242617,
+      "sha256": "804992c6f47556e6b0cf085341532150f6fcdb74ebaa29dbf86ffe5e76bc0f3a",
+      "members": 61,
+      "url": "https://github.com/tharunekam/math-work/actions/runs/48444371635/artifacts/16354689873"
+    },
+    "raw_evidence_note": "The base commit archives the independent summary and original authenticated artifact reference. A separate compact raw-byte archive may be added; this document does not claim it is present in the base commit.",
+    "limits": "All four sources, thirteen trusted inputs and original dependency pins matched in the independent artifact audit. The original stock limits and warning policy were preserved; the axial proof has 115 warnings. This success is not an upstream merge or submission receipt.",
+    "reuse_policy": "Reuse the exact source-bound acceptance when all four source blobs, all thirteen trusted inputs and the original compiler/dependency pins remain unchanged. A new unrelated main commit alone does not justify a duplicate owned CI run. Recheck affected targets only if a bound input changes, or to satisfy the actual official submission gate."
+  },
+  "canonical_snapshot": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "eeb59ac9c26dcf9255a3eaee01be0225cf0a01d5",
+    "parent_path_read_at_utc": "2026-12-10T01:56:59Z",
+    "parent_path": "reductions/arxiv-2609.07551.R1.H2.R1.lean",
+    "parent_path_result": "404_absent",
+    "policy_comparison_commit": "37ab88f7aa44965623981091ad5807d312b07cba",
+    "unchanged_policy_trees": {
+      ".github": "5e1eda2e936bf24872b7502223e9cc384e6174ea",
+      "docs": "f8c8da236a4dcfef86385f39015a305a7e7334c4",
+      "lib": "b14b9f676309aabdcc3fdef7e83d904a176e4d42",
+      "tools": "3362a5b662e67fbbd16e04fb5e4f03c285c79c24"
+    },
+    "relevant_policy_blobs": {
+      "tools/batch_pr.sh": "68ebeb3dddba2c727e86f57cd2c439641569a9f0",
+      "tools/site_batch.sh": "717b72a7ff6cb9b1d7cec18e5efef62d851bfb11",
+      "tools/oma.sh": "b6dd5645fd746b0a8a99e0c365ecf4a5ed95d667",
+      "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+      ".github/workflows/batch-pr.yml": "7e0d1c3654353c6162e011157e9a530640ea7a4e",
+      "docs/site-submissions.md": "a49e6105323719ffab03b86a7157d2f4c3e75028",
+      "lib/submitcore.ts": "34d57867dfb7c54dbfa86fa25d82c8419031bf33",
+      "lib/submitstore.ts": "e5083d936def989d5285971ea3ffd325ddd4cf09",
+      "tools/site_batch_remote.sh": "4eb7cb3593eb501c05cab4224636bd74c5a25cd1"
+    },
+    "limitation": "This immutable snapshot confirms parent absence and unchanged reviewed policy. It is not a fresh observation of the site queue, all target paths, all catalog data or competing filings."
+  },
+  "existing_signed_parent": {
+    "submission": "7558e92d470026211b4e4ef5",
+    "url": "https://lefttosolve.com/api/submissions/7558e92d470026211b4e4ef5",
+    "receipt": 64510,
+    "handle": "tharunekam",
+    "received_at": "2026-12-08T07:39:37.515Z",
+    "path": "reductions/arxiv-2609.07551.R1.H2.R1.lean",
+    "git_blob": "c3cb7c45c37d50244c7482179b74dcf9e8eb192f",
+    "sha256": "ef93662d5494b358051353b19773403ec5f11e1a094f9df0fa548f8a4d67f8df",
+    "last_observed_at_utc": "2026-12-10T00:58:19Z",
+    "last_observed_state": "queued",
+    "observation_source_commit": "5a0a0bde5f38bbb96f205567818257942faf8ccd",
+    "observation_source_path": "verification/arxiv-2609.07551/sess-20261210-0036-cca8/current-upstream-status.json",
+    "freshness": "Historical observation; the site queue was not re-read for this handoff.",
+    "role": "Preserve original receipt 64510 and its priority. Included in candidate ab18 only as a checking prerequisite."
+  },
+  "publisher_intake": {
+    "repository": "tharunekam/math-work",
+    "snapshot_commit": "9feee4f025dfb8a4086ac7cb85f970675091bc53",
+    "path": "verification/oma-publication/ready.json",
+    "git_blob": "4b25672ab59a8689fac203108db78d43948d8818",
+    "exact_entries": [
+      {
+        "path": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean",
+        "count": 1,
+        "git_blob": "4be7256b0682cdaeefbea0d88b8a2f8d428781d6",
+        "sha256": "f1a489757f969b2d1f0caa70382fca4e2051b1f2d0fb72060123e8733fddc12f"
+      },
+      {
+        "path": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.lean",
+        "count": 1,
+        "git_blob": "bef3b5e8825e5a797b9b6bceebbd7dc32ba37bba",
+        "sha256": "ebb0618979ee7dd23ee6634957a992a41c0dc67d1388ac0fc2d219811967627b"
+      },
+      {
+        "path": "proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean",
+        "count": 1,
+        "git_blob": "eddb87063e0222b6f499cd3bf6ee2d21150ec1c3",
+        "sha256": "0c5b0347f98bd2115aee69dc7de65fdb425e778d5ab04401174614555f35ac9a"
+      }
+    ],
+    "corrected_leaf_source_commit": "b1778facdf3442423ff64e217f59b6a3b0a7b514",
+    "corrected_leaf_receipt_source_commit": "85a71615a9017133397fe98b5623aaae451c10aa",
+    "action": "No append: the corrected leaf and both reducers are already present exactly once with the exact checked bytes. Attach current-check evidence to this handoff; preserve all existing entries, groups and attribution."
+  },
+  "publication_rules": {
+    "github_batch": "batch_pr.sh checks every reduction on one unchanged pre-phase TIP (lines 490-498, 533-550); only after all reductions are checked does it add accepted reductions before proofs (574-584).",
+    "no_four_file_batch": "The queued parent plus A plus B plus leaf is not dependency-complete for that reductions phase. Earlier site receipts from the same handle are excluded from the cross-author priority guard (460-463), so that route also does not preserve receipt 64510's existing queue priority by itself.",
+    "signed_route": "The signed manifest has no external receipt-reference field (submitcore.ts 85-116). Repeated identical own bytes are already_received, not a new receipt (694-747), and a claim group contains receipts of one submission ID (submitstore.ts 980-989). An old queued receipt is not spliced into a new child-only batch.",
+    "proof_early_gate_scope": "The permanent filed-early gate is proof-specific; no blanket claim is made that all three descendants would be permanently rejected. The outstanding issue is missing prerequisite context and preserving the existing filing.",
+    "supported_route": "The current GitHub batch workflow and docs still support PR fallback; this handoff schedules it only after required ancestors land.",
+    "signed_unsent_chain": "After exact 64510 is on main, oma.sh 633-680 and 1082-1084 permit the original publisher to queue still-unsent A, B and leaf together. In SITE_REMOTE_ACCEPT=land, site_batch_remote.sh 163-189 and 976-989 checks A, lands its wave, then checks B, lands its wave, then checks the leaf. The original 64510 is omitted from this new signed envelope.",
+    "signed_processor_caveat": "This is distinct from GitHub staging. The local/check-mode fallback in site_batch.sh 1594-1603 and 1720-1791 still checks all reductions on one pre-phase TIP. Current workflow routing depends on repository variables (SITE_REMOTE_WAVES and SITE_REMOTE_ACCEPT); public code alone does not establish their live values. Reconfirm the dependency-aware signed processor before choosing the all-three signed route; do not assume A must already land before B may be filed through that processor."
+  },
+  "staged_github_route": [
+    {
+      "stage": 0,
+      "condition": "Canonical reductions/arxiv-2609.07551.R1.H2.R1.lean has exact blob c3cb7c45c37d50244c7482179b74dcf9e8eb192f",
+      "action": "Wait for the existing receipt-64510 filing to land. Do not duplicate it."
+    },
+    {
+      "stage": 1,
+      "condition": "Stage 0 confirmed on fresh main; perform all freshness checks below.",
+      "files": [
+        "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean"
+      ],
+      "action": "Prepare reducer A alone on fresh main. Reuse the bound acceptance if inputs/pins are unchanged; run any check required by the official submission gate, then file only A through the authorized publisher. Await its upstream landing."
+    },
+    {
+      "stage": 2,
+      "condition": "Canonical reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean has exact blob 4be7256b0682cdaeefbea0d88b8a2f8d428781d6; perform all freshness checks again.",
+      "files": [
+        "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.lean",
+        "proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean"
+      ],
+      "action": "Prepare B plus the leaf. Reuse bound acceptances if inputs/pins are unchanged; satisfy the official submission gate. A is available before the reductions phase and accepted B before the proof phase. Preserve other intake siblings."
+    }
+  ],
+  "future_freshness_checks": [
+    "Read current canonical main and exact ancestor/target Git blobs. If a target is already landed, record it and do not submit again; if an ancestor differs from the verified bytes, reassess the statement and dependencies.",
+    "Read live submission 7558e92d470026211b4e4ef5 and the earliest-receipt API for each exact proposed target, preserving all earlier receipts and authors. The stored 00:58:19 queue observation and 00:49:47.024 earliest snapshot are not current authorization.",
+    "Inspect existing exact-target upstream PRs, review comments, current head checks and active shared-ledger claims before any filing; avoid duplicate publisher work.",
+    "Re-read current batch/site/client policy, live routing, and compare all four source blobs, all thirteen trusted inputs and original compiler/dependency pins with the archived acceptance. Reuse it when they are unchanged; an unrelated main advance needs no duplicate owned CI. Recheck affected targets only for changed bound inputs or the actual official submission gate, preserving guard/nonce/axiom evidence.",
+    "Read publisher ready.json again and preserve the existing exact-once entries, source receipts, sibling groups and original attribution. Do not append the corrected leaf again.",
+    "Keep any source changes separate: old acceptances do not certify edited bytes. Confirm fresh repository permissions and root-owned filing authority; upstream merge requires an authorized upstream maintainer or queue.",
+    "Root owns final ledger state and lease release. This artifact creates no PR, signed receipt, intake mutation, branch-ref move or upstream merge claim."
+  ],
+  "attribution": {
+    "original_mathematics": "JD Jones",
+    "original_catalog_adaptation": "W100",
+    "corrected_leaf_repair_workers": [
+      "w9061603",
+      "w9061634"
+    ],
+    "compiler_repair_session": "sess-20261208-1409-788f",
+    "current_session_role": "Independent current-stock verification, dependency/policy audit and publication handoff; preserve original contribution credit."
+  },
+  "staged_signed_route": {
+    "eligibility": "Exact receipt-64510 parent has landed on canonical main; A, B and leaf are all still unsent after fresh de-duplication, and the original publisher retains this filing.",
+    "files": [
+      "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean",
+      "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.lean",
+      "proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean"
+    ],
+    "processor": "Dependency-aware remote land mode: A is checked and lands, then B, then the leaf, within the new receipt group.",
+    "condition": "Freshly confirm the live signed lane follows that processor, including its deferral/fallback behavior; do not infer routing from workflow variable defaults.",
+    "old_receipt": "Do not include or re-sign 64510, and do not try to reference its old receipt in the new envelope. It is already on main at this stage.",
+    "fallback": "The current GitHub route remains 64510 lands -> A alone -> A lands -> B plus leaf."
+  }
+}
