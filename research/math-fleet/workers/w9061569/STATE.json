@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 owner confirmed at registry revision 6087; checkpoint 47383fda34246112824f64decf3ccba27ba34e15, expiry 2026-12-10T23:21:37.069444Z. Final geometry receipt integrated; guarded stock heartbeat follows.",
+  "coordination": "G23 same designated owner confirmed at operations revision 6105; prior registered checkpoint 0b896f4436e4cf97bd14a2fb55d8162a394eb327, expiry 2026-12-10T23:22:50.245930Z. Four-class receipt integrated; guarded stock heartbeat follows.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1216,6 +1216,16 @@
       "sha256": "0b54f9528bd26204a621afa65dbdb388b34251d84f8be30aee2e989d03cfd16a",
       "receipt": "917cd8e22a8fdc6d0542cd7780edc05290ed343c",
       "immutable_current_match": true
+    },
+    "g23_four_class_square": {
+      "proof": "30975127c0699c8585715b55b5d4b18f56b945b4",
+      "proof_blob": "67d8715612f4ef358ca8f6258bba553c4b9732a3",
+      "proof_sha256": "443026c55c32e8237df2ba3c6755d4425c91b72ed94ee8e84daa3ab25ef75379",
+      "audit_source_blob": "f6b5ccfa9d6c3f0e283b2446dbad16f1a61378f3",
+      "audit_sha256": "84a89439022d39ad64a251367099fd60d18bc8f0374d7741a69282507ed1d60c",
+      "audit_result_blob": "113210dfbcd29609b4192e8689259501d5393c6d",
+      "audit_result_sha256": "45cdcb641c1eb465114bec15a3fb96952b76857bb72043ee3537cb1f19a09e74",
+      "scope": "Minimum degree D-1 at even square D² forces four classes; exact top-vertex cost (D²-1)j in parity budget. If m<=3D and mean>=D, top vertex implies m>=3D-8. Top class absent for D>=10000, m<=2.96D and delta>=-0.012D. New integer Young norm and Cauchy on nonclean rows. At D>=10^6, min degree>=D-1, mean>=D-1/(1000D) forces m>2.04D, and mean>=D-0.012/D forces m>2D. Actual graphs, not universal H2 nonexistence. Audit passed twice byte-identically, 21145 genuine graphs, 1929 eligible profiles, 1533 clean-hub cases, 9635 norm checks, 786600 hypothetical profiles and 30685 extra top exclusions, two actual top-class controls incl D=6. Graph-level proof mathematical."
     }
   },
   "results": [
@@ -1565,8 +1575,8 @@
     }
   },
   "next_action": [
-    "Investigate larger negative total surplus and wider degree classes; exploit the new kernel-checked hub geometry and exceptional incidence estimates toward direct constraints for regular and all minimum-degree graphs at actual H2 orders. Full root remains open.",
-    "Recheck registry and branch before each scope; honor live owners and existing publication attribution. No duplicate submissions."
+    "Investigate high-class counts near the joint rounded-cut saturation h=(D²-D)/2 for all fixed minimum-degree offsets, using averaged subsets and pair coverage. Work on unrestricted actual H2 graphs; root remains open.",
+    "Recheck lease and branch before shared writes. Respect other workers and existing publication attribution."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1741,29 +1751,38 @@
       "command": "node square_hub_negative_mean_audit.js | cmp - square_hub_negative_mean_audit.json",
       "passed": true,
       "repeat_byte_identical": true
+    },
+    "g23_four_class_square": {
+      "command": "OPENBLAS_NUM_THREADS=1 python four_class_square_audit.py | cmp - four_class_square_audit.json",
+      "dependencies": [
+        "numpy",
+        "networkx"
+      ],
+      "passed": true,
+      "repeat_byte_identical": true
     }
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "At even square orders, linear middle-class gap m>101D/50 for D>=10000 and mean>=D-1/(1000D), and m>2D for D>=600 when mean>=D. Nineteen new auxiliary declarations (17 scalar, 2 finite matrix geometry) kernel-accepted, ten original G16 declarations revalidated. Complete graph theorem still mathematical; no root proof.",
+  "current_scope": "Four-class square theorem, refined norm bound, and stronger middle-class gaps without max-degree hypothesis for min D-1; eleven new auxiliary declarations kernel-accepted, ten G16 original declarations revalidated. Root open.",
   "most_recent_pinned_check": {
-    "run": 48655757522,
-    "job": 149542990748,
+    "run": 48666914169,
+    "job": 149582380381,
     "status": "success",
-    "declarations": 2,
-    "source_commit": "c42054b9c2955c33ace2ad17b38bbf87316c0a7d",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g23/square-hub-geometry-compiler-receipt.json"
+    "declarations": 11,
+    "source_commit": "34dee35dea7f372c3c4eda5a0e0e25f1d3196d67",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g23/four-class-and-original-compiler-receipts.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
-    "canonical_h2_fresh_match": "429; immutable landing file path reconfirmed",
+    "canonical_h2_fresh_match": true,
     "canonical_h3_blob": "3aca2c41407c418682101be0be1ff638353659c2",
-    "canonical_h3_fresh_match": "429; immutable replacement landing file path reconfirmed",
-    "prior_attribution_preserved": "H2 tharunekam receipt 36646, H3 replacement Cameron-Lyons receipt 50306",
-    "root": "Public problem freshly open; canonical file read 429, not independently confirmed absent",
-    "w121": "Owner 47718911940 compile failed, archive success; independent 47718378237 compile success; read-only",
-    "w103": "PR 328 merged, merge 782b736876a7225e42bebd727248993e8b4a4c8a, preserve dependent intake and signed 36648",
-    "signed_api": "Both original submission URLs inaccessible; no new filing"
+    "canonical_h3_fresh_match": true,
+    "prior_attribution_preserved": "H2 tharunekam receipt 36646; H3 replacement Cameron-Lyons receipt 50306",
+    "root": "Fresh public status open; canonical root path 404",
+    "w121": "Owner 47718911940 compile failure, archive success; independent 47718378237 compile success; read-only",
+    "w103": "PR 328 merged, merge 782b736876a7225e42bebd727248993e8b4a4c8a; preserve signed 36648",
+    "signed_api": "Both original URLs inaccessible; no duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -1789,6 +1808,19 @@
       "status": "success",
       "declarations": 7,
       "receipt": "verification/g23/square-band-ledger-and-original-receipts.json",
+      "original_ten_revalidated": true
+    },
+    "g23_four_class_square": {
+      "failed_run": 48666474639,
+      "repair_commit": "34dee35dea7f372c3c4eda5a0e0e25f1d3196d67",
+      "run": 48666914169,
+      "job": 149582380381,
+      "status": "success",
+      "declarations": 11,
+      "source_blob": "0f41e2537107a4d8ab9e8ee0abbf4a163c1b57ce",
+      "source_sha256": "16f225a13a9ae0fcdf433c84716943a3b5f2a3fad2e2b766c5006dea91138891",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/four-class-and-original-compiler-receipts.json",
+      "receipt_commit": "84a719b7e506737d5fce1fb84e28468639f6f9c4",
       "original_ten_revalidated": true
     }
   },
