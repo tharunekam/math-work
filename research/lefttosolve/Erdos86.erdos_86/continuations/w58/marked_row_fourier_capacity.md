@@ -80,3 +80,28 @@ The conclusion is necessary under hypothetical positive priced surplus; it does 
 ## Replay
 
 Companion JS exhausts all Q3 square-free graphs and all 16 Boolean predictors for each marked Q3 row. It samples 48 deterministic greedy graphs each in Q4 and Q5, and sixteen predictors (including the actual row and constants) per marked row there. For every m>=2 it checks all m-subsets and fixed assignments, direct layer counts against the full data-facet average, the exact Walsh conditional second moment, the cap (2)-(3) using L=3/4 as a valid upper bound rather than asserting this is the exact priced maximum, and the covariance, resampling and prediction inequalities at three prices. The test beta=1/5 satisfies the tangent hypothesis for all tested dimensions. All counts are exact integers; price comparisons use BigInt rational arithmetic. The nonlinear refinement and asymptotic conclusions are written proofs, not replayed all-dimensional statements.
+
+
+## Unpriced refinement: every linear-size transverse pool must carry influence (written only)
+
+For the unpriced extremal problem one can localize the new capacity to an arbitrarily selected large pool of transverse coordinates. Write P_d=L_d(0), p_*=lim P_d, and suppose hypothetically p_*>1/2. Let H_n be any square-free sequence with p_n->p_*. Fix a marked direction i_n with row mean g_n>=g0>0. Choose any pool S of k transverse axes not containing i, with k>=theta*n for a fixed theta>0. Instead of sampling J from all transverse directions, sample the m free directions uniformly from S, 2<=m<=k, and freeze all other transverse bits uniformly. The two resulting data layers again give the same finite cover-capacity posterior cap (2).
+
+The average data density is exactly the directional mean p_S=(sum_{j in S}p_j)/k. The complement T, of size ell=n-k>=1, has directional mean <=P_ell by averaging actual T-faces (set P_1=1). Thus its deficit obeys the exact bound
+\[
+ A=P_m-p_S
+ \le P_m-p_*+\frac{n(p_*-p_n)}{k}
+             +\frac{\ell(P_\ell-p_*)}{k}.                   \tag{8}
+\]
+The two final terms tend uniformly to zero when k>=theta*n: for the last term split ell at a fixed large cutoff R, use ell/k<=R/(theta*n) for the small case and P_ell-p_*<=P_R-p_* in the large case, then let R increase. This uses unpriced linear edge accounting and does not assert the analogous claim for positive prices, whose cross-pool vacancy term is not additive.
+
+All the resampling formulas above apply with the multiplier binom(k-|U intersect S|,m)/binom(k,m) for the full Walsh character U, and with E_Z and I(Z) summed only over j in S. In particular
+\[
+ \sum_{|U\cap S|>d}\widehat f(U)^2
+ \ge \beta g_n-A/c-\frac{md}{k}g_n,\qquad
+ \frac{1}{k}\sum_{j\in S} I_j(f)\ge\frac4m(\beta g_n-A/c).  \tag{9}
+\]
+For any fixed gamma<p_*-1/2 choose beta as before and take a fixed sufficiently large m with (P_m-p_*)/c<beta*g0/4; then the right-hand side of the influence inequality is bounded below by 2*beta*g0/m for all sufficiently large n, uniformly in i and S. For d<=beta*k/(4m), the spectral tail is at least beta*g0/2. For Boolean predictors Z, equation (7) similarly holds with the restricted influence divided by k. If their restricted mean influence tends to zero, take m tending slowly to infinity to recover the same positive error bound beta*g_n/(1-beta)-o(1).
+
+Consequently, for each fixed theta and g0 there is a positive threshold tau (depending on the finite convergence scale P_m-p_*) such that fewer than theta*n transverse coordinates of ANY selected row of mean at least g0 can have I_j(f)<tau along this unpriced extremizing sequence. Otherwise choose a pool of ceil(theta*n) such coordinates, contradicting (9). Exact unpriced optimizers have g_n>=1/2 for every row by parity replacement. Thus any hypothetical unpriced superhalf optimum forces each of its dense rows to remain genuinely sensitive throughout every positive-fraction pool of axes, even when the pool is chosen adversarially for that row. This is stronger than a lower bound on total influence alone: dependence cannot be concentrated in a proper fixed-fraction set with asymptotically negligible sensitivity elsewhere.
+
+This additional localization is written mathematics only, not part of replay 48664965703 or a Lean certificate. The unrestricted density is still open; high-influence patterns are not excluded.
