@@ -1,0 +1,11 @@
+# Small-prime unit masks and a threshold palette obstruction
+
+Drop the assumption N(a)<p_j, retaining only p_j coprime to N(a) for every base point. The exact gap valuation partition, disjoint copies, and combined ideal congruence from COMBINED-GAP.md still hold. Put W(d)=prod p_j^d_j, for the nonnegative gap vector d in the full index box, and X=max N(a). Let L be the count of d with W(d)>4X, T the count with X<W(d)<=4X, and U the count of nonzero d with W(d)<=X. Then the actual complete palette satisfies
+
+    K >= K0 + n0 L + ceil(n0/2) T + U.
+
+For each gap select the pair of copies 0,d and one fixed nonzero base pin. The combined modulus lemma gives injectivity for L gaps, at most two points per label for T gaps, and at least one actual label for the U gaps. Distinct gap vectors have disjoint actual labels, so summing is legitimate. In particular a necessary condition for root-scale compression is (L+T)/M=o(1/sqrt(log(n0*M))). Merely arranging a small number of exceptional gaps cannot help. The map d -> W(d) is injective by unique factorization; hence U<=floor(X)-1 and if M>=2X, at least roughly half the gaps are in L or T, giving a linear obstruction. These are lower bounds on actual labels, not upper-envelope counts.
+
+Even in the small W range, an equal-label fiber lies in a Gaussian lattice coset of spacing sqrt(W). After rescaling, each horizontal integer row meets the circle in at most two points and the disk has diameter 2sqrt(X/W). Thus the fiber is at most 2(floor(2sqrt(X/W))+1), giving the corresponding additional ceiling bound per gap. This argument does not need the half-integral circumcenter step.
+
+The small-prime.js diagnostics explicitly take all antipodal representatives in disks of squared radius 16,36,64 with norm prime to 5 and/or 13. This is outside the prior large-prime hypothesis. Every mixed edge, gap valuation, and actual collision congruence is checked; the general lattice-row bound and threshold bound are tested. The same computation stores a witness when actual fibers exceed two (if any). These are diagnostic small-prime masks, not an asymptotic balanced construction, and do not realize growing weighted target mass. The objective is to locate what is left by the uniform obstruction, not to assert a root solution.
