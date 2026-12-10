@@ -9,9 +9,9 @@
   "target": "For each positive real c, infinitely many n have R(C4,K1,n) ≤ n + sqrt(n) − c.",
   "prize_usd": 100,
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
-  "previous_generation": 19,
-  "previous_checkpoint": "20e3146aebe5bb3d6ea486a547696ec1ffa5add8",
-  "coordination": "G19 heartbeat run 48451546625 completed after expiry and explicitly skipped mutation. G20 acquired by actual stock planner run 48458093771, registry commit b46587173296d70f666af213f886b0bb3fa85a8d, acquisition revision 5832; live registry revision 5834 confirms designated run_id, work phase, expiry 2026-12-10T04:10:01.183784Z. Registry checkpoint still references W9061622. Legacy control revision 1792. Do not assume heartbeat extension without actual registry readback.",
+  "previous_generation": 20,
+  "previous_checkpoint": "70329664e95bf45e67e49f0945fd51f04a3388ee",
+  "coordination": "G20 lease expired at 2026-12-10T04:27:24.813160Z. Actual stock planner run 48473305648 acquired G21 (registry commit 6e2c11358acecf5e35ee663b72eee8de3bf05268); live registry revision 5860 confirmed designated run_id, work phase and expiry 2026-12-10T06:07:25.241485Z. Legacy control revision 1792. Heartbeat must use stock planner with exact generation guard.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -250,12 +250,79 @@
       "source_sha256": "b977238d60c57998d77d41ff887212f429183738c4762813db360472cea33870",
       "workflow": "058fbdbb6a939264ad48cc2128e4c4680fd87575",
       "checker_run": 48460016194,
-      "scope": "For arbitrary integer weights, four energy-two residuals cannot form an orthogonal star. For regular graph partitions with integral means q_i, r odd q_i*h_i cells, B=tr F-2r>=0 even; B=0 forces exact mutual pair Laplacian blocks [[2,-2],[-2,2]], r even. At most 2B mandatory cells outside good pairs; remaining row energy <=5B, 4 sum positive offdiagonal F entries <=B(B+2). Infinite four-cycle and six-cell star prescribed regular leaves at every fixed H2 offset pass PSD, all W103 rounded cuts, prior parity gap, fail pairing. Four-cycle passes abstract norm-two Gram representation. Localized switches still fail earlier single residual propagation, no strict separation claimed. Not universal forbidden orders. Audit exact 193 atlas graphs, 2886 residuals, 220328 neighbor pair checks, 85992 sharp stars, 6398 regular partitions, 4866 integer means, 1328 B=0, 166 nontrivial, 2060 pure block cases, 10346 minority checks, 10 placements, 101 exact large parameters. Repeat byte-identical. Seven auxiliary theorems queued."
+      "scope": "For arbitrary integer weights, four energy-two residuals cannot form an orthogonal star. For regular graph partitions with integral means q_i, r odd q_i*h_i cells, B=tr F-2r>=0 even; B=0 forces exact mutual pair Laplacian blocks [[2,-2],[-2,2]], r even. At most 2B mandatory cells outside good pairs; remaining row energy <=5B, 4 sum positive offdiagonal F entries <=B(B+2). Infinite four-cycle and six-cell star prescribed regular leaves at every fixed H2 offset pass PSD, all W103 rounded cuts, prior parity gap, fail pairing. Four-cycle passes abstract norm-two Gram representation. Localized switches still fail earlier single residual propagation, no strict separation claimed. Not universal forbidden orders. Audit exact 193 atlas graphs, 2886 residuals, 220328 neighbor pair checks, 85992 sharp stars, 6398 regular partitions, 4866 integer means, 1328 B=0, 166 nontrivial, 2060 pure block cases, 10346 minority checks, 10 placements, 101 exact large parameters. Repeat byte-identical. Seven auxiliary theorems kernel-accepted."
     },
     "g20_receipts": {
       "commit": "9fe0ef46316d693976fc3059fc8cb86765c932c6",
       "path": "verification/g20/residual-and-original-receipts.json",
       "scope": "Actual 4 new ResidualPropagation declarations + 10 historical originals, exact command/pins/allowed axioms/zero exit and immutable/current source bytes match. ResidualPropagation SHA256 independently matched local source."
+    },
+    "g20_residual_moments": {
+      "failed_run": 48467587402,
+      "repair_commit": "7f8e24ac8cb81f30a22393317557343d93de9b9f",
+      "successful_verifier": 48473350591,
+      "verified_source_commit": "6a448358445934a9a53640244a202a9c6690534b",
+      "worker_integration": "21f747bd907809d4fc6ec18887cd48d47f8fcb08",
+      "worker_recheck": 48473673963,
+      "source_blob": "1d316ec71143c72cfc61a870fc3776cf14540ccc",
+      "source_sha256": "64e2096078d9d5c0606a2156220c6abcb42bb88ef71d8f96f52d02da20829cac",
+      "scope": "Six auxiliary declarations, repaired explicit pointwise sign hypotheses and pinned Finset.sum_erase_add API; all theorem signatures unchanged, verified compiler receipt. Previous mathematical proof and full audit remain in conversation attachments; this run supersedes the moment argument with new trace-compatible results."
+    },
+    "g21_krylov_trace": {
+      "proof": "4ed9c5fd6cd291129db8f40cfb1ce27c6cc04ff9",
+      "proof_blob": "0dcad7c2b5ea52bf997d9b5d47b839027d932bb5",
+      "proof_sha256": "56212bdf27a46583b1ca06052e41f4232d21ed53cb855993b0d9e3d7f82c284a",
+      "audit_source": "3bae8d8f97d27febf7420864bb88aef786b752f8",
+      "audit_source_blob": "8ac6667e3c2d69a28b16c6fe9b1b708dfba05ff9",
+      "audit_source_sha256": "cc1445a3ac1b0b268eaf3a870630576d1fa3c1d50d8327a7f824fc752fffa256",
+      "audit_result": "74309a9cb94562845784019a1e77f676fbee3f1b",
+      "audit_result_blob": "43e691d6c7ae953df6cda3a67cbdb4673fdaec76",
+      "audit_result_sha256": "4fc9b6e2c2be3f3d3642c8a96c345566f472489a38157a5182208be49d0a70dc",
+      "lean_source": "4e35eff68a3125f9197d4203559a261ce09e6aa2",
+      "checker_workflow": "fd1cb9e692c5815ca39a33f85b3a4537cffdd3eb",
+      "checker_run": 48474317243,
+      "source_blob": "1ca47c864df629022d0212c7dd4db858beb58dd7",
+      "source_sha256": "fd72fa802365d1143b216d030a348bdb738679a546518e14543d189ca64d237e",
+      "receipt_commit": "f771609ff39adb0a8f57e66a73486f5470174e89",
+      "audit": {
+        "actual_graphs": 211,
+        "irregular_graphs": 180,
+        "full_degree_krylov_controls": 8,
+        "degree_krylov_checks": 211,
+        "diagonal_bounds": 1424,
+        "coordinate_budget_vectors": 49731,
+        "collision_ledgers": 30997,
+        "energy_4_vectors": 11511,
+        "energy_6_vectors": 7979,
+        "heavy_energy_six_vectors": 5465,
+        "repeat_byte_identical": true
+      },
+      "scope": "Universal mathematical forced partial root on span of P^j X,P^j Z; exact free trace completion and rational hollow diagonal bound. Irregular degree-only reconstruction from 1,g,P1,Pg,... if full rank. N=20 histogram 18 degree 3 and 2 degree 4, exact degree Krylov det 242830064051, unique root trace 2. N=18 k=3 example: independent rational trace-zero root with row sum k and integer characteristic polynomial exists, all moment constraints pass via symmetric binary factor, but energy-four moment enumeration leaves one sign pair, full Krylov span forces only traces 2 and 4; odd degree, not even-degree H2. N=28 k=4 affine trade: all 4 fibers energy 4, det B=11760, all W103 rounded and signed incidence tests and numerical propagation pass, energy-four enumeration 61425 -> 15037 -> 104 -> 2 -> 0. Prior energy-two tests on other weights not claimed. General coefficient budget E>=sum_S z_i²+|sum_S z_i|, energy 4 and 6 classifications, exact local column-block clique decomposition. Three finite separating cases, no universal forbidden orders. Full proof and complete audit source/result match local Git blobs. Six auxiliary theorems kernel-accepted."
+    },
+    "g21_receipts": {
+      "prior_receipt_commit": "fce98508aa469bfbcdc9ca92e001dcb920abbb98",
+      "prior_path": "verification/g21/residual-trace-prior-receipts.json",
+      "new_receipt_commit": "f771609ff39adb0a8f57e66a73486f5470174e89",
+      "new_path": "verification/g21/residual-trace-receipt.json",
+      "scope": "Actual strict compiler logs, exact source commit/paths and blobs, source SHA256, pinned dependencies, command, axioms and zero exit code verified for 10 original + 7 previous + 6 repaired + 6 new declarations. Current and immutable source blobs match. No duplicate queued jobs."
+    },
+    "g21_publication": {
+      "h2": {
+        "receipt": 36646,
+        "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
+        "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "credit": "tharunekam",
+        "current_matches": true
+      },
+      "h3": {
+        "original_receipt": 36280,
+        "replacement_receipt": 50306,
+        "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
+        "blob": "3aca2c41407c418682101be0be1ff638353659c2",
+        "credit": "Cameron-Lyons",
+        "current_matches": true
+      },
+      "root": "Public site open; canonical exact root path on main returns 404. No new proof-only submission. W103 existing dependency preserved. Signed API endpoints inaccessible; W121 owner compile failure and independent compile success confirmed read-only."
     }
   },
   "results": [
@@ -276,12 +343,13 @@
     "G18 all-offset strengthening: exact 1/10,1/2,2/5 histogram with degree gaps 2 and 4 violates signed capacity at N=t²+28t/5+r (multiple of 10). Covers every H2 offset including c=0,1,2 with even k=t-c and all t>=328000 divisible by 5. The old waterfill dual slack is strictly positive. Actual graph exclusions are only for this histogram family.",
     "G19: hollow parity gap E>=2 for integer mean q odd and odd sum of weights; excludes odd saturated affine cells, but not all leaves.",
     "G19: residual propagation lower and upper bounds on second Gram image; deterministic switched regular leaves pass all rounded indicator cuts and previous parity gap while failing near-saturation energy. All fixed H2 offsets; no universal nonexistence.",
-    "G20: exact near-saturated partition pairing and stability. B=0 enforces paired mandatory cells, B>0 bounds unpaired count by 2B and positive mass by B(B+2)/4. Infinite prescribed cycle/star leaves at every H2 offset pass all rounded cuts and parity but violate pairing. No root proof."
+    "G20: exact near-saturated partition pairing and stability. B=0 enforces paired mandatory cells, B>0 bounds unpaired count by 2B and positive mass by B(B+2)/4. Infinite prescribed cycle/star leaves at every H2 offset pass all rounded cuts and parity but violate pairing. No root proof.",
+    "G21: Trace-compatible forced Krylov restriction determines rational partial root and exact free trace set. N=18 example independently admits a trace-zero rational root with correct row sum and integral characteristic polynomial and admits all integral residual moment constraints, but joint feasibility fails. N=20 irregular degree-only walk reconstruction uniquely forces trace 2, without sparse weights. Energy-four affine trade at N=28 excludes a prescribed regular leave despite all signed rounded and prior numerical incidence constraints. Exact local collision clique decomposition and bounded-energy coefficients apply to arbitrary graphs. No universal forbidden-order proof."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "last_observed_utc": "2026-12-10T02:55Z",
+    "last_observed_utc": "2026-12-10T04:53Z",
     "leave_parity": {
       "run": "https://github.com/tharunekam/math-work/actions/runs/47722319188",
       "job": 146312572935,
@@ -360,16 +428,30 @@
     },
     "g20_simultaneous_residual": {
       "run": 48460016194,
-      "status": "queued",
+      "status": "success",
       "declarations": 7,
       "source_blob": "3d554edb8ec3102fcbefaacdbeaf4320fc7d24c6"
+    },
+    "g20_residual_moments": {
+      "run": 48473350591,
+      "status": "success",
+      "declarations": 6,
+      "source_blob": "1d316ec71143c72cfc61a870fc3776cf14540ccc",
+      "receipt": "verification/g21/residual-trace-prior-receipts.json"
+    },
+    "g21_residual_trace": {
+      "run": 48474317243,
+      "status": "success",
+      "declarations": 6,
+      "source_blob": "1ca47c864df629022d0212c7dd4db858beb58dd7",
+      "receipt": "verification/g21/residual-trace-receipt.json"
     }
   },
   "next_action": [
-    "Inspect actual run 48460016194; repair if necessary, never duplicate queued checkers.",
-    "Confirm current G20 ownership, use stock planner to heartbeat checkpoint or acquire after expiry.",
-    "Investigate forcing near-saturated partitions or small excess in actual witnesses, and seek separation from earlier individual residual propagation; no universal forbidden-order result yet.",
-    "No duplicate canonical filing; both Erdős 1052 current blobs matched recorded landings on fresh read, follow existing attribution."
+    "Confirm actual G21 registry checkpoint heartbeat or acquire after expiry with stock planner; respect intervening ownership.",
+    "Use degree-only forced Krylov subspace and trace/diagonal bounds to constrain arbitrary irregular minimum-degree profiles, not just prescribed Gram candidates.",
+    "Seek low-energy signed incidence vectors at selected Ramsey orders and even-degree joint trace-compatible separating examples; distinguish universal nonexistence from prescribed leaf exclusion.",
+    "Keep all verified kernel receipts, no duplicate checker or publisher dispatch; follow existing W103 intake and genuine H2/H3/W121 disposition changes only."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -411,10 +493,21 @@
       "evenParameterChecks": 171699,
       "oddDmax": 10001,
       "passed": true
+    },
+    "g21": {
+      "command": "OPENBLAS_NUM_THREADS=1 python krylov_trace_audit.py | cmp - krylov_trace_audit.json",
+      "python_requirements": [
+        "numpy",
+        "networkx",
+        "sympy"
+      ],
+      "source_sha256": "cc1445a3ac1b0b268eaf3a870630576d1fa3c1d50d8327a7f824fc752fffa256",
+      "result_sha256": "4fc9b6e2c2be3f3d3642c8a96c345566f472489a38157a5182208be49d0a70dc",
+      "passed": true
     }
   },
-  "successor": "G20 confirmed at registry revision 5834; respect expiry and intervening owners. Same designated run label.",
-  "generation": 20,
-  "current_scope": "Simultaneous residual rigidity, actual regular near-saturated partitions, arbitrary irregular energy-two residual star condition.",
-  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/48460016194"
+  "successor": "G21 confirmed at operations revision 5860; same designated run label. Current lease expires 2026-12-10T06:07:25.241485Z unless heartbeat succeeds.",
+  "generation": 21,
+  "current_scope": "Joint trace-compatible Krylov reconstruction for arbitrary irregular degree vectors, exact bounded-energy coefficient/collision conditions, energy-four moment elimination and prescribed trace completion. Root remains open.",
+  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/48474317243"
 }
