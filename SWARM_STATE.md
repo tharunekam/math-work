@@ -1,6 +1,6 @@
 # Erdős 64 order-35 incidence classification
 
-Status IN_PROGRESS. Session sess-20261210-0059-a615 resumed the saved W878 proof at 2026-12-10T01:04:33Z.
+Status IN_PROGRESS. Session sess-20261210-0059-a615 resumed the saved W878 proof at 2026-12-10T01:04:33Z. Latest substantive checkpoint: 2026-12-10T01:25:00Z.
 
 The exact target is `Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2`. The [registered statement](https://www.lefttosolve.com/p/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2) asks for the three-model classification. Source work is inherited from `research/math-fleet/w878` at `4e8d20d0acfc319b1aa3751fd4e814f578beea88`. Existing author credits are in the inherited source. This session owns the remaining computational verification and integration.
 
@@ -8,18 +8,30 @@ The exact target is `Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2`. The 
 
 | Obligation | Status | Deliverable |
 | --- | --- | --- |
-| Recover and complete remaining mask certificates | CLAIMED(sess-20261210-0059-a615, 2026-12-10T01:04:33Z) | Resume the immutable bundle sources from run 47716471019 using archived checked objects and additional disjoint lanes. Record exact native compiler and independent kernel results. |
-| Integrate proved Hall pruning if needed for final checker resources | CLAIMED(sess-20261210-0059-a615, 2026-12-10T01:04:33Z) | Preserve the classifier soundness and source credits. Use the existing checked partial-layer Hall theorem from run 47902975051. Keep reusable original mask certificates. |
-| Assemble and run the exact registered stock checker | CLAIMED(sess-20261210-0059-a615, 2026-12-10T01:04:33Z) | Clean source under the upstream size limit, verbatim registered signature, unchanged tools/check.sh accepted verdict, axiom audit and independent review. |
+| Recover and complete remaining mask certificates | CLAIMED(sess-20261210-0059-a615, 2026-12-10T01:25:00Z) | Resume the immutable bundle sources from run 47716471019 using archived checked objects and additional disjoint lanes. Record exact native compiler and independent kernel results. |
+| Integrate proved Hall pruning if needed for final checker resources | CLAIMED(sess-20261210-0059-a615, 2026-12-10T01:25:00Z) | Preserve the classifier soundness and source credits. Use the existing checked partial-layer Hall theorem from run 47902975051. Keep reusable original mask certificates. |
+| Assemble and run the exact registered stock checker | CLAIMED(sess-20261210-0059-a615, 2026-12-10T01:25:00Z) | Clean source under the upstream size limit, verbatim registered signature, unchanged tools/check.sh accepted verdict, axiom audit and independent review. |
 | Publication and canonical merge | OPEN | Claim publishing after the full stock verdict passes and after a fresh exact-file priority check. |
 
 ## Verified inputs
 
-The normalization and semantic checker passed pinned Lean 4.33.1 in run 47713506593. All 1,532 explicit isomorphism witnesses passed in run 47713843880. The four-mask check 47715651433 passed. Original 22-mask run 47716471019 has accepted individual masks 4382, 4398, 4412, 4414, 4459 and 4702, plus many preserved partial objects. Four mask assemblies passed. Per-job records must resolve the remaining assembly states.
+The normalization and semantic checker passed pinned Lean 4.33.1 in run 47713506593. All 1,532 explicit isomorphism witnesses passed in run 47713843880. The four-mask check 47715651433 passed. The exact artifact audit of run 47716471019 authenticated all 37 artifact digests and 109 accepted Lean modules: seven common base modules, 98 search bundles and four full mask assemblies (4382, 4398, 4412, 4414). All leaves for 4459 and 4702 are accepted; their joins are not yet accepted. Two fresh assembly jobs in run 48445910956 use fuel-parametric one-step equations to avoid reducing child subtrees. Resume receipts and scripts are under `verification/session-a615/resume/`.
 
 The 504,810-byte single-file candidate at `research/math-fleet/workers/w878/submission` passed upstream static lint. Its full stock run 47716655604 received a runner shutdown signal before a conclusive verdict. The textual remaining sorry count is 0. Final coverage and accepted full-stock verification remain outstanding.
 
+## New session proof work
+
+The certificate-combination theorem in `lemmas/ClassifierChecked.lean` passed the exact Lean 4.33.1 browser kernel. Its axiom report is empty. Source and readout are captured in `verification/session-a615/checked-combine.json`. The pinned native evaluator pilot (run 48447472487) also imports this source.
+
+The same pilot compares dynamic evaluation against an explicit selected-action certificate on a <=255-node subtree. It measures `rfl`, `decide +kernel`, and builtin `cbv` with isolated time limits. Custom metaprogramming cannot be submitted under the current upstream lexical gate.
+
+Candidate Hall extensions are saved in `lemmas/ClassifierHallGeometry.lean` and `lemmas/ClassifierHall.lean`, with a dedicated pinned verifier. These source files have no placeholders but still require actual compiler acceptance. The existing partial-layer Hall theorem remains independently accepted; the new radius-four count and extended certificate soundness are pending.
+
+The canonical model computation refutes a universal root-edge lower bound of seven: the first two models have maximum six. Retain the six-edge cases. A structural shortcut for the largest four- and five-edge cases remains an open research question.
+
 ## Dead ends and restart details
+
+The local executor lost the workspace mount during this session; all substantive recovery, sources and receipts have been committed remotely. Current work uses the GitHub connector and pinned hosted Lean jobs. No local compiler success is claimed.
 
 The original compute lanes exhausted their roughly 4h45 time budget after completing multiple large bundles. The driver archives exact object files on failure. Resume from those verified checkpoints with smaller disjoint lane assignments. The 22-case source, exact 4096-node bundles, joins and resume-aware driver are preserved in `research/math-fleet/workers/w878/search/pinned-programs-capsule.json` and related files. Validate actual inherited paths before launching.
 
