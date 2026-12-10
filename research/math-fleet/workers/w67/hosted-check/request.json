@@ -3,8 +3,7 @@
   "upstream": "ee010c7d335240813dfaa6c3e119b8412298f536",
   "source_dir": "runs/w67-712-r47483022840",
   "imports": [
-    "Mathlib",
-    "FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite"
+    "Mathlib"
   ],
   "expected_environment": {
     "upstream": "ee010c7d335240813dfaa6c3e119b8412298f536",
@@ -13,107 +12,20 @@
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Repair confirmed unused DecidableEq V in companion_pair_matching and companion_of_pair_matching from run 48475498001; remove unused section instance throughout module, preserving proof bodies and warnings.",
+  "purpose": "New all-rank positive-excess incidence, deficit encoding, equal-rank mass balance and unique maximal-excess bridge; candidate source, no kernel verdict yet.",
   "helpers": [
     {
-      "module": "FleetHelpers.Blowup",
-      "git_blob": "e20876a0800f7d797e62a7e361572462cc7ce255",
+      "module": "FleetHelpers.OccupancyExcess",
+      "git_blob": "bdba3fa2b9e2013fb84832fa40a9c104ec7cec91",
       "exports": [
-        "FleetHelpers.Blowup.injOn_clique_of_injOn_edges",
-        "FleetHelpers.Blowup.clique_projects",
-        "FleetHelpers.Blowup.liftFamily_clique_free"
-      ]
-    },
-    {
-      "module": "FleetHelpers.BlowupCount",
-      "git_blob": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
-      "exports": [
-        "FleetHelpers.Blowup.mem_sectionEdge",
-        "FleetHelpers.Blowup.card_sectionEdge",
-        "FleetHelpers.Blowup.image_sectionEdge",
-        "FleetHelpers.Blowup.sectionEdge_mem_liftFamily",
-        "FleetHelpers.Blowup.card_mul_pow_le_liftFamily",
-        "FleetHelpers.Blowup.card_le_extremal_of_equiv",
-        "FleetHelpers.Blowup.balanced_count_le_extremal"
-      ]
-    },
-    {
-      "module": "FleetHelpers.MultiplicityLink",
-      "git_blob": "8e382550c26dc4d8ba7e96f15d2107f56b6a7d18",
-      "exports": [
-        "FleetHelpers.MultiplicityLink.uniform",
-        "FleetHelpers.MultiplicityLink.clique_free",
-        "FleetHelpers.MultiplicityLink.lift_subset",
-        "FleetHelpers.MultiplicityLink.internal_mem",
-        "FleetHelpers.MultiplicityLink.mixed_mem"
-      ]
-    },
-    {
-      "module": "FleetHelpers.PhysicalMultiplicityLink",
-      "git_blob": "e3417505d2850dd4977e783b633d1c763a138b97",
-      "exports": [
-        "FleetHelpers.PhysicalMultiplicityLink.uniform",
-        "FleetHelpers.PhysicalMultiplicityLink.clique_free",
-        "FleetHelpers.PhysicalMultiplicityLink.type_link_free",
-        "FleetHelpers.PhysicalMultiplicityLink.two_fibre_mem",
-        "FleetHelpers.PhysicalMultiplicityLink.ordinary_eq"
-      ]
-    },
-    {
-      "module": "FleetHelpers.PhysicalPairCount",
-      "git_blob": "b4c2195912dee2778aadc8f1abff149613f2f8b4",
-      "exports": [
-        "FleetHelpers.PhysicalMultiplicityLink.recover_union_fibre",
-        "FleetHelpers.PhysicalMultiplicityLink.image_two_fibres",
-        "FleetHelpers.PhysicalMultiplicityLink.pairEncode_injective",
-        "FleetHelpers.PhysicalMultiplicityLink.pairFamily_card",
-        "FleetHelpers.PhysicalMultiplicityLink.two_fibres_repeat",
-        "FleetHelpers.PhysicalMultiplicityLink.add_pair_bound"
-      ]
-    },
-    {
-      "module": "FleetHelpers.PhysicalFibrePatterns",
-      "git_blob": "5b216cc976ae1038a0465cf82edacf41a0087c3b",
-      "exports": [
-        "FleetHelpers.PhysicalMultiplicityLink.mem_iff_full_fibres",
-        "FleetHelpers.PhysicalMultiplicityLink.pairEncode_injective_of_ne_sizes",
-        "FleetHelpers.PhysicalMultiplicityLink.pairFamily_card_of_ne_sizes"
-      ]
-    },
-    {
-      "module": "FleetHelpers.PhysicalTypePatternCount",
-      "git_blob": "6f225c2ddabf9de3224815750c147c2acec9bf9d",
-      "exports": [
-        "FleetHelpers.PhysicalMultiplicityLink.type_transversal_mem",
-        "FleetHelpers.PhysicalMultiplicityLink.mixed_type_mem",
-        "FleetHelpers.PhysicalMultiplicityLink.add_encoded_bound"
-      ]
-    },
-    {
-      "module": "FleetHelpers.PhysicalSingletonCount",
-      "git_blob": "7e369e46d40442d5bb326ae9c8f32e322c52096b",
-      "exports": [
-        "FleetHelpers.PhysicalMultiplicityLink.singleton_choice_balance",
-        "FleetHelpers.PhysicalMultiplicityLink.singleton_codes_balance",
-        "FleetHelpers.PhysicalMultiplicityLink.recover_insert_left",
-        "FleetHelpers.PhysicalMultiplicityLink.recover_insert_singleton"
-      ]
-    },
-    {
-      "module": "FleetHelpers.PhysicalPoolUncrossing",
-      "git_blob": "5c2f6a6c9e42332a8b4eeafa8abba07069e049af",
-      "exports": [
-        "FleetHelpers.PhysicalMultiplicityLink.reciprocal_pool_uncrossing",
-        "FleetHelpers.PhysicalMultiplicityLink.tail_choices_mono"
-      ]
-    },
-    {
-      "module": "FleetHelpers.PhysicalCompanionMatching",
-      "git_blob": "3214f5ef15fe717f560945651160a6fe270d2990",
-      "exports": [
-        "FleetHelpers.PhysicalMultiplicityLink.companion_pair_matching",
-        "FleetHelpers.PhysicalMultiplicityLink.companion_of_pair_matching",
-        "FleetHelpers.PhysicalMultiplicityLink.companion_pair_card"
+        "FleetHelpers.OccupancyExcess.coordinate_incidence",
+        "FleetHelpers.OccupancyExcess.parent_incidence",
+        "FleetHelpers.OccupancyExcess.parent_incidence_congr",
+        "FleetHelpers.OccupancyExcess.balance_at",
+        "FleetHelpers.OccupancyExcess.reconstruct_at",
+        "FleetHelpers.OccupancyExcess.decode_at",
+        "FleetHelpers.OccupancyExcess.balanced_mass",
+        "FleetHelpers.OccupancyExcess.maximal_excess_unique"
       ]
     }
   ]
