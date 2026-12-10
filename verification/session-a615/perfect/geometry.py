@@ -92,7 +92,8 @@ del os.environ["GH_TOKEN"]
 (results/"reused.json").write_text(json.dumps(reuse,indent=2)+"\n")
 targets = [(m,root/"lemmas"/(m+".lean")) for m in [
     "ClassifierStripGeometry","ClassifierStripNode","ClassifierStripGirth",
-    "ClassifierFirstUse","ClassifierSevenOverlap","ClassifierStripRoutes"]]
+    "ClassifierFirstUse","ClassifierSevenOverlap","ClassifierStripRoutes",
+    "ClassifierStripTags","ClassifierPerfectStrip"]]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
     "status": "IN_PROGRESS",
@@ -104,7 +105,7 @@ receipt = {
     "workflow_run": os.environ.get("GITHUB_RUN_ID"),
     "capsule_sha256": CAPSULE_SHA256,
     "source_sha256": {name: digest(path) for name, path in targets},
-    "scope": "Seven-rung projection lemmas, girth and the finite route table. No numerical completion assumed.",
+    "scope": "Seven-rung projection lemmas, girth, finite routes, exact tags and local propagation. No numerical completion assumed.",
 }
 started = time.monotonic()
 try:
