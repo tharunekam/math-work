@@ -1,0 +1,235 @@
+name: Sun supplied windows a639
+'on':
+  push:
+    branches: [swarm/problem-OeisA308734.conjecture]
+    paths:
+      - .github/workflows/sun-supplied-windows-a639.yml
+      - lemmas/SunSuppliedWindowsA639.lean
+      - verification/pointwise-representability/session-a639/shifted-supply/numerical/runner.py
+      - verification/pointwise-representability/session-a639/shifted-supply/numerical/request.json
+permissions:
+  contents: read
+concurrency:
+  group: sun-supplied-windows-a639
+  cancel-in-progress: false
+jobs:
+  supplied-windows:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 105
+    env:
+      PACKET: verification/pointwise-representability/session-a639/shifted-supply/numerical
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    steps:
+      - name: Read the exact numerical window sources and verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/SunDigitPeelingA639.lean
+            /lemmas/SunDigitPeelingCompositionA639.lean
+            /lemmas/SunCoreCapacityA639.lean
+            /lemmas/SunPeelingCertificateA639.lean
+            /verification/pointwise-representability/session-a639/core-survivors/wrappers/SunPeelingCertificateA639.lean
+            /lemmas/SunCoreAxesA62e.lean
+            /lemmas/SunCoreCRTA62e.lean
+            /lemmas/SunCoreMixedCRTA62e.lean
+            /lemmas/SunCoreLiftA62e.lean
+            /lemmas/SunCoreDataBridgeA62e.lean
+            /lemmas/SunCoreSurvivorsA639.lean
+            /lemmas/SunPeelingIteration87e9.lean
+            /lemmas/SunPeelingSchedule87e9.lean
+            /lemmas/SunDigitDecoderA62e.lean
+            /lemmas/SunDigitDecoderConcreteA62e.lean
+            /verification/pointwise-representability/session-a62e/arithmetic-accepted/SunDigitArithmeticGuardsA62e.lean
+            /verification/pointwise-representability/session-a62e/arithmetic-accepted/SunDigitArithmeticStatesA62e.lean
+            /verification/pointwise-representability/session-a62e/arithmetic-accepted/SunDigitArithmeticBlock00A62e.lean
+            /verification/pointwise-representability/session-a62e/arithmetic-accepted/SunDigitArithmeticBlock05A62e.lean
+            /verification/pointwise-representability/session-a62e/arithmetic-accepted/SunDigitArithmeticBlock10A62e.lean
+            /verification/pointwise-representability/session-a62e/arithmetic-accepted/SunDigitArithmeticBlock15A62e.lean
+            /verification/pointwise-representability/session-a62e/arithmetic-accepted/SunDigitArithmeticBlock20A62e.lean
+            /verification/pointwise-representability/session-a62e/arithmetic-accepted/SunDigitArithmeticBlock25A62e.lean
+            /verification/pointwise-representability/session-a62e/arithmetic-accepted/SunDigitArithmeticDataA62e.lean
+            /lemmas/SunPeelingIntegration87e9.lean
+            /lemmas/SunDigitArithmeticA62e.lean
+            /lemmas/SunPrimeOrderData062e.lean
+            /lemmas/SunPrimeTableTransportA639.lean
+            /lemmas/SunPrimeOrder062e.lean
+            /lemmas/SunPrimeOrderBridge062e.lean
+            /lemmas/SunPrimeOrderApplication062e.lean
+            /lemmas/SunThreeColumnsA639.lean
+            /lemmas/SunColumnResidualsA639.lean
+            /lemmas/SunFinitePrimeResidualsA639.lean
+            /lemmas/SunFullPeriodA639.lean
+            /lemmas/SunSieveCapacity.lean
+            /lemmas/SunSieveWindows.lean
+            /lemmas/SunParitySieveCell.lean
+            /lemmas/PrimitiveOrderStep.lean
+            /lemmas/SunGlobalOffsetInjection.lean
+            /lemmas/SunParitySieveCount.lean
+            /lemmas/SunRepeatedPeriodsA62e.lean
+            /lemmas/SunWideColumnsA62e.lean
+            /lemmas/SunShiftedSupplyA639.lean
+            /lemmas/SunPrimitiveObstructions.lean
+            /lemmas/SunSharpResidualA639.lean
+            /lemmas/SunSuppliedWindowsA639.lean
+            /verification/pointwise-representability/session-a639/shifted-supply/numerical/runner.py
+            /verification/pointwise-representability/session-a639/shifted-supply/numerical/request.json
+      - name: Read the source-pinned Mathlib runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install the hash-pinned native Lean release and Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../results
+          test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 --max-time 600 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check | tee ../results/toolchain-archive-check.log
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          lean_bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$lean_bin" >> "$GITHUB_PATH"
+          export PATH="$lean_bin:$PATH"
+          lean --version | tee ../results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version.txt
+          sha256sum "$lean_bin/lean" "$lean_bin/lake" "$lean_bin/leanchecker" > ../results/native-binaries.sha256
+          cache_status=0
+          lake exe cache get > ../results/mathlib-cache.stdout 2> ../results/mathlib-cache.stderr || cache_status=$?
+          echo "$cache_status" > ../results/mathlib-cache.exit
+          if [ "$cache_status" != 0 ]; then
+            tail -n 80 ../results/mathlib-cache.stdout ../results/mathlib-cache.stderr
+            exit "$cache_status"
+          fi
+      - name: Strictly compile all sources and fixed contracts, audit every theorem, replay full kernel closure
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env python3 -I "../evidence/$PACKET/runner.py" \
+            --checkout ../evidence --formal . --results ../results \
+            --lean-root "$RUNNER_TEMP/lean-4.33.1-linux"
+      - name: Require exact raw receipt and completed fresh replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path("results")
+          r = json.loads((root / "receipt.json").read_bytes())
+          q = json.loads((root / "request.json").read_bytes())
+          assert r["state"] == "accepted" and r["source_commit"] == os.environ["GITHUB_SHA"]
+          assert r["registered_problem_solved"] is False and r["official_checker_run"] is False
+          assert r["kind"] == "sun_supplied_windows"
+          assert r["windows_additional_flags"] == ["-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
+          assert len(r["sources"]) == len(q["sources"]) == 47
+          assert sum(len(s["public_theorems"]) for s in q["sources"]) == 318
+          assert sum(len(s["private_theorems"]) for s in q["sources"]) == 690
+          assert r["source_checkpoint"] == q["source_checkpoint"] == "3df21a1730dba373967872766b35877221d475f0"
+          assert r["reachable_source_modules"] == sorted(s["module"] for s in q["sources"])
+          assert len(set(s["module"] for s in q["sources"])) == 47
+          assert q["sources"][23]["git_blob"] == "b9affbbd9bbd01a2739cfd0fcf2a12fb88455247"
+          assert q["sources"][24]["git_blob"] == "5ee70c1dec61a618da41c01d2226855bed9776fd"
+          assert q["sources"][34]["git_blob"] == "c89c72c6e8a88aabac0194c6d80fcd1fcda37838"
+          assert q["sources"][43]["git_blob"] == "337dd3ef24e37f7b796b89123ca944fdfae81733"
+          assert q["sources"][45]["git_blob"] == "49552de269844efd2668a9a0b9ee0bae6e12ba30"
+          assert q["sources"][46]["git_blob"] == "1e71e1f9fbe6f941353d7b9a3ec7b6e0a70b70cd"
+          inline = r["inline_reports"]
+          assert len(inline) == 24 and len({v["name"] for v in inline.values()}) == 23
+          assert all(v["report"] == " ".join(r["named_axioms"][v["name"]]["report"].split()) for v in inline.values())
+          assert sum(v["name"] == "SunSieveWindows.escape_window" for v in inline.values()) == 2
+          assert r["request_sha256"] == hashlib.sha256((root / "request.json").read_bytes()).hexdigest()
+          assert r["contract"]["state"] == "accepted"
+          contract = root / "project" / "SunSuppliedWindowsA639Contract.lean"
+          assert hashlib.sha256(contract.read_bytes()).hexdigest() == q["contract_sha256"]
+          assert hashlib.sha256(contract.with_suffix(".olean").read_bytes()).hexdigest() == r["contract"]["olean_sha256"]
+          contracts = ["SunSuppliedWindowsA639Contract.counted",
+                       "SunSuppliedWindowsA639Contract.triple",
+                       "SunSuppliedWindowsA639Contract.wide",
+                       "SunSuppliedWindowsA639Contract.many_obstructions"]
+          assert r["contract"]["theorems"] == contracts
+          assert len(q["audit_names"]) == len(set(q["audit_names"])) == 322
+          assert q["audit_names"] == [name for s in q["sources"] for name in s["public_theorems"]] + contracts
+          assert list(r["named_axioms"]) == q["audit_names"]
+          assert all(set(x["axioms"]) <= {"propext", "Classical.choice", "Quot.sound"} for x in r["named_axioms"].values())
+          assert all(c["exit_code"] == 0 for c in r["commands"])
+          assert r["commands"][-1]["command"][1:] == ["--fresh", "--verbose", "SunSuppliedWindowsA639Contract"]
+          assert all(s["state"] == "accepted_in_fresh_contract_closure" for s in r["sources"])
+          for c in r["commands"]:
+              for key in ("stdout", "stderr"):
+                  assert hashlib.sha256((root / c[key]).read_bytes()).hexdigest() == c[key + "_sha256"]
+          for s, expected in zip(r["sources"], q["sources"]):
+              assert all(s[k] == v for k, v in expected.items())
+              assert hashlib.sha256((root / "project" / s["staged_path"]).read_bytes()).hexdigest() == s["sha256"]
+          for path, digest in r["compiled_objects"].items():
+              assert hashlib.sha256((root / "project" / path).read_bytes()).hexdigest() == digest
+          print("Verified both cardinality bounds and the large-prime obstruction implication. The registered conjecture remains open.")
+          PY
+      - name: Expose exact receipt and diagnostics for offline recovery
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import base64, hashlib, json, zlib
+          from pathlib import Path
+          root = Path("results")
+          root.mkdir(exist_ok=True)
+          receipt = root / "receipt.json"
+          if not receipt.exists():
+              (root / "startup-failure.json").write_text(json.dumps({
+                  "state": "incomplete", "reason": "No verifier receipt was produced.",
+                  "official_checker_run": False, "registered_problem_solved": False,
+              }, indent=2) + "\n")
+          for path in sorted(root.iterdir()):
+              if not path.is_file() or path.suffix not in {".json", ".txt", ".stdout", ".stderr", ".exit", ".log"}:
+                  continue
+              if path.name.startswith("committed-") and path.suffix == ".stdout":
+                  continue
+              raw = path.read_bytes()
+              enc = base64.b64encode(zlib.compress(raw, 9)).decode("ascii")
+              print("SUN_SUPPLIED_WINDOWS_BEGIN", path.name, len(raw), hashlib.sha256(raw).hexdigest(), len(enc))
+              for i in range(0, len(enc), 3000):
+                  print("SUN_SUPPLIED_WINDOWS_DATA", path.name, i, enc[i:i+3000])
+              print("SUN_SUPPLIED_WINDOWS_END", path.name)
+          PY
+      - name: Digest the exact sources, objects and receipts
+        if: always()
+        run: |
+          mkdir -p results
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root = Path('results')
+          rows = [hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.relative_to(root).as_posix()
+                  for p in sorted(root.rglob('*')) if p.is_file() and p.name != 'SHA256SUMS']
+          (root / 'SHA256SUMS').write_text('\n'.join(rows) + '\n')
+          PY
+      - name: Upload the research helper receipt
+        id: artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sun-supplied-windows-a639-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Record artifact identity
+        if: always() && steps.artifact.outcome == 'success'
+        env:
+          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+          ARTIFACT_DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+        run: |
+          printf 'Research helper receipt: %s\nSHA256: %s\nRegistered root solved: false\n' "$ARTIFACT_URL" "$ARTIFACT_DIGEST" >> "$GITHUB_STEP_SUMMARY"
