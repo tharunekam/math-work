@@ -1,6 +1,6 @@
 # Numeric restoration from the original eligible schedule
 
-Session `sess-20261210-010820-87e9`. Source candidate; [ten-module run 48456956025](https://github.com/tharunekam/math-work/actions/runs/48456956025) at `32dc3e2a0d3b883d4eb7bb97bb05b547e2b8f596` started and remains pending. No native acceptance is inferred from review or queue position.
+Session `sess-20261210-010820-87e9`. Source candidate; [ten-module run 48456956025](https://github.com/tharunekam/math-work/actions/runs/48456956025) at `32dc3e2a0d3b883d4eb7bb97bb05b547e2b8f596` ended with a runner shutdown during the arithmetic-data compilation. No result was reached for the final integration module. [Log and evidence](failed-48456956025/). See the [arithmetic handoff](eligibility-handoff.md) and [candidate consumer](consumer.md). No native acceptance is inferred from review or queue position.
 
 ## Exact result and remaining inputs
 

@@ -1,0 +1,132 @@
+name: Sun eligible schedule integration kernel checks 87e9
+
+on:
+  push:
+    branches:
+      - swarm/problem-OeisA308734.conjecture
+    paths:
+      - lemmas/SunPeelingIntegration87e9.lean
+      - verification/pointwise-representability/session-87e9/integration/verify.py
+      - verification/pointwise-representability/session-87e9/integration/manifest.json
+      - .github/workflows/sun-integration-87e9.yml
+  workflow_dispatch:
+
+concurrency:
+  group: sun-integration-87e9
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  exact-closure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out the exact proof closure and verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            lemmas/SunDigitPeelingA639.lean
+            lemmas/SunDigitPeelingCompositionA639.lean
+            lemmas/SunPeelingIteration87e9.lean
+            lemmas/SunPeelingCertificateA639.lean
+            lemmas/SunPeelingSchedule87e9.lean
+            verification/pointwise-representability/session-a639/core-survivors/wrappers/SunPeelingCertificateA639.lean
+            lemmas/SunDigitDecoderA62e.lean
+            lemmas/SunDigitDecoderConcreteA62e.lean
+            lemmas/SunDigitArithmeticDataA62e.lean
+            lemmas/SunPeelingIntegration87e9.lean
+            verification/pointwise-representability/session-87e9/integration/verify.py
+            verification/pointwise-representability/session-87e9/integration/manifest.json
+            .github/workflows/sun-integration-87e9.yml
+          sparse-checkout-cone-mode: false
+      - name: Validate Python syntax and retain exact source identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p sun-integration-87e9-receipts
+          exec > >(tee sun-integration-87e9-receipts/prepare.stdout) 2> >(tee sun-integration-87e9-receipts/prepare.stderr >&2)
+          python3 -m py_compile verification/pointwise-representability/session-87e9/integration/verify.py
+          git rev-parse HEAD > sun-integration-87e9-receipts/harness-commit.txt
+          sha256sum \
+            lemmas/SunDigitPeelingA639.lean \
+            lemmas/SunDigitPeelingCompositionA639.lean \
+            lemmas/SunPeelingIteration87e9.lean \
+            lemmas/SunPeelingCertificateA639.lean \
+            lemmas/SunPeelingSchedule87e9.lean \
+            verification/pointwise-representability/session-a639/core-survivors/wrappers/SunPeelingCertificateA639.lean \
+            lemmas/SunDigitDecoderA62e.lean \
+            lemmas/SunDigitDecoderConcreteA62e.lean \
+            lemmas/SunDigitArithmeticDataA62e.lean \
+            lemmas/SunPeelingIntegration87e9.lean \
+            verification/pointwise-representability/session-87e9/integration/verify.py \
+            verification/pointwise-representability/session-87e9/integration/manifest.json \
+            .github/workflows/sun-integration-87e9.yml > sun-integration-87e9-receipts/source-sha256.txt
+      - name: Install the complete SHA256-pinned Lean 4.33.1 release
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee sun-integration-87e9-receipts/install.stdout) 2> >(tee sun-integration-87e9-receipts/install.stderr >&2)
+          curl --fail --location --retry 4 --max-time 600 \
+            --output "$RUNNER_TEMP/sun-lean-87e9.tar.zst" \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 \
+            "$RUNNER_TEMP/sun-lean-87e9.tar.zst" | sha256sum --check -
+          tar --zstd -xf "$RUNNER_TEMP/sun-lean-87e9.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/sun-lean-87e9.tar.zst"
+          test -x "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          test -x "$RUNNER_TEMP/lean-4.33.1-linux/bin/leanchecker"
+      - name: Compile, audit and fresh-replay each exact module in dependency order
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 verification/pointwise-representability/session-87e9/integration/verify.py \
+            --lean-root "$RUNNER_TEMP/lean-4.33.1-linux" \
+            --checkout "$GITHUB_WORKSPACE" \
+            --results "$GITHUB_WORKSPACE/sun-integration-87e9-receipts"
+      - name: Preserve every source, object, compiler diagnostic, axiom report and replay log
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sun-integration-87e9-source-bound-kernel
+          path: sun-integration-87e9-receipts
+          if-no-files-found: error
+          retention-days: 30
+      - name: Require every module and all 130 exact theorem audits
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          receipt = json.loads(Path("sun-integration-87e9-receipts/receipt.json").read_text())
+          manifest = json.loads(Path("verification/pointwise-representability/session-87e9/integration/manifest.json").read_text())
+          expected = [entry["module"] for entry in manifest["sources"]]
+          assert receipt["state"] == "accepted"
+          assert len(receipt["sources"]) == 10
+          assert receipt["source_order"] == expected
+          assert all(s["destination"] == s["module"].replace(".", "/") + ".lean" for s in receipt["sources"])
+          wrapper = receipt["sources"][5]
+          assert wrapper["module"] == "SunPeelingCertificateA639"
+          assert wrapper["public_theorems"] == []
+          assert wrapper["forwarded_theorem"] == "SunPeelingCertificateA639.peeling_verified"
+          assert wrapper["forwarded_declaration_audit"] == receipt["named_axioms"][wrapper["forwarded_theorem"]]
+          assert receipt["sources"][6]["module"] == "SunDigitDecoderA62e"
+          assert len(receipt["sources"][6]["public_theorems"]) == 12
+          assert receipt["sources"][7]["module"] == "SunDigitDecoderConcreteA62e"
+          assert len(receipt["sources"][7]["public_theorems"]) == 8
+          assert receipt["sources"][8]["module"] == "SunDigitArithmeticDataA62e"
+          assert len(receipt["sources"][8]["public_theorems"]) == 7
+          assert [entry["module"] for entry in receipt["sources"]] == expected
+          assert all(entry["fresh_kernel_replay"] == "passed" for entry in receipt["sources"])
+          assert all(entry["named_axiom_audit"] == "passed" for entry in receipt["sources"])
+          assert receipt["expected_public_theorem_count"] == 130
+          assert len(receipt["audit_names"]) == 130
+          assert set(receipt["named_axioms"]) == set(receipt["audit_names"])
+          assert receipt["source_manifest_expected"] == manifest["sources"]
+          assert receipt["registered_problem_solved"] is False
+          assert receipt["official_checker_run"] is False
+          assert receipt["upstream_checker_acceptance"] is False
+          PY
