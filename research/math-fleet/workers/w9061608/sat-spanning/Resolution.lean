@@ -57,7 +57,7 @@ theorem consume_sound (db : Nat → Clause) (σ : Nat → Bool) (hints : List Na
     cases shape : residual trail (db j) with
     | nil =>
       rw [shape] at current
-      simpa [Satisfies] using current
+      simp [Satisfies] at current
     | cons l ls =>
       cases ls with
       | nil =>
@@ -108,6 +108,6 @@ theorem refutation (db : Nat → Clause) (hints : Nat → List Nat) (base stop :
         exact row_sound σ i (hints i) (fun j lower => ih j lower (by omega)) chk
   have last := rows stop (Nat.le_refl _)
   rw [empty] at last
-  simpa [Satisfies] using last
+  simp [Satisfies] at last
 
 end W9061608.GraphResolution
