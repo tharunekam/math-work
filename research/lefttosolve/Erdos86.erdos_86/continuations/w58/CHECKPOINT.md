@@ -1,3 +1,7 @@
+## 2026-12-10 recovery — accepted fixed-positive-price obstruction replay
+
+[Pinned run 48539467449](https://github.com/tharunekam/math-work/actions/runs/48539467449) succeeded on e55634bba93d5305857afe5a0adf68b75048bead. [Actual receipt](receipts/48539467449-recovered-20261210.json) and raw log archived. Logged output matches expected bytes; source, expected and logged-output SHA-256 independently recomputed and verified. Artifact ZIP not independently downloaded. Both graphs are covered and row-optimal, not proved globally extremal. Generation 22 renewed by specialized guarded heartbeat at 7aac24fb3b9d48da64d692b28417a5d55cab047a through 13:21:56 UTC; both registry snapshot blob identities independently verified.
+
 ## 2026-12-10 recovery — accepted cross-network envelope replay
 
 [Pinned run 48538382615](https://github.com/tharunekam/math-work/actions/runs/48538382615) succeeded on 7d1acd42d34da9ca84878d784296c5fa9268dacd. [Actual receipt](receipts/48538382615-recovered-20261210.json) and raw log archived. Logged output matches expected bytes; source, expected and logged-output SHA-256 independently recomputed and verified. Artifact ZIP not independently downloaded. This is finite replay, not an unrestricted proof.
