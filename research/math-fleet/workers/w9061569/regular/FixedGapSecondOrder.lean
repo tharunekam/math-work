@@ -57,8 +57,7 @@ theorem fixed_gap_positive_square_defect (x : ℤ) :
     (max x 0)^2 ≤ max x 0+x*(x-1) := by
   by_cases hx : 0 ≤ x
   · rw [max_eq_left hx]
-    ring_nf
-    rfl
+    nlinarith only []
   · rw [max_eq_right (show x ≤ 0 by omega)]
     have h := mul_nonneg_of_nonpos_of_nonpos (show x ≤ 0 by omega) (show x-1 ≤ 0 by omega)
     nlinarith only [h]
