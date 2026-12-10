@@ -1,0 +1,957 @@
+{
+  "kind": "core_research_module_kernel_replay",
+  "session": "sess-20261210-0037-a639",
+  "started_utc": "2026-12-10T01:37:53.806111+00:00",
+  "state": "accepted",
+  "official_checker_run": false,
+  "registered_problem_solved": false,
+  "replay_scope": "Each full module and all of its imported constants are replayed in a fresh environment by the official Lean leanchecker executable.",
+  "external_verifier": false,
+  "harness_sha256": "d7c8678133321e36e3bcaca0d930fe023b9522f6341e61622af82a4a0203a03d",
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/48448446477",
+  "audit_names": [
+    "SunDigitPeelingA639.mem_surviving",
+    "SunDigitPeelingA639.countP_le_one_of_unique",
+    "SunDigitPeelingA639.blocked_count_le",
+    "SunDigitPeelingA639.surviving_length_lower",
+    "SunDigitPeelingA639.surviving_nodup",
+    "SunDigitPeelingA639.digit_survivors_bound",
+    "SunDigitPeelingA639.digit_survivor_exists",
+    "SunDigitPeelingA639.extensions_count",
+    "SunDigitPeelingA639.extensions_nodup",
+    "SunDigitPeelingCompositionA639.blocked_count_le_sum",
+    "SunDigitPeelingCompositionA639.surviving_length_lower_sum",
+    "SunDigitPeelingCompositionA639.survivor_exists_of_sum_lt",
+    "SunDigitPeelingCompositionA639.advance_count",
+    "SunDigitPeelingCompositionA639.advance_nodup",
+    "SunDigitPeelingCompositionA639.mem_advance",
+    "SunDigitPeelingCompositionA639.complete_count",
+    "SunDigitPeelingCompositionA639.complete_nodup",
+    "SunDigitPeelingCompositionA639.mem_complete",
+    "SunCoreCapacityA639.coordinate_ratio",
+    "SunCoreCapacityA639.product_mono",
+    "SunCoreCapacityA639.product_positive",
+    "SunCoreCapacityA639.product_ratio",
+    "SunCoreCapacityA639.grid_length",
+    "SunCoreCapacityA639.grid_vector_length",
+    "SunCoreCapacityA639.grid_nodup",
+    "SunCoreCapacityA639.rectangle_count",
+    "SunCoreCapacityA639.rectangle_ratio",
+    "SunCoreCapacityA639.scaled_sum_bound",
+    "SunCoreCapacityA639.normalized_survivor_exists",
+    "SunCoreCapacityA639.normalized_survivor_count",
+    "SunCoreCapacityA639.cartesian_survivor_count",
+    "SunCoreCapacityA639.cartesian_survivor_exists",
+    "SunPeelingCertificateA639.checkSegment_append",
+    "SunPeelingCertificateA639.peeling_verified",
+    "SunPeelingCertificateA639.table_sizes",
+    "SunPeelingCertificateA639.digit_budgets",
+    "SunPeelingCertificateA639.every_digit_has_spare",
+    "SunPeelingCertificateA639.exact_charge_total",
+    "SunPeelingCertificateA639.exact_period",
+    "SunPeelingCertificateA639.core_period",
+    "SunPeelingCertificateA639.all_table_moduli_divide",
+    "SunPeelingCertificateA639.core_moduli_divide",
+    "SunPeelingCertificateA639.exact_axis_lower_bounds",
+    "SunPeelingCertificateA639.core_budget_identity",
+    "SunPeelingCertificateA639.core_budget_strict",
+    "SunPeelingCertificateA639.exact_restoration_factor",
+    "SunPeelingCertificateA639.positive_bound"
+  ],
+  "expected_public_theorem_count": 47,
+  "source_order": [
+    "lemmas.SunDigitPeelingA639",
+    "lemmas.SunDigitPeelingCompositionA639",
+    "lemmas.SunCoreCapacityA639",
+    "lemmas.SunPeelingCertificateA639"
+  ],
+  "allowed_local_imports": {
+    "lemmas.SunDigitPeelingA639": [],
+    "lemmas.SunDigitPeelingCompositionA639": [
+      "lemmas.SunDigitPeelingA639"
+    ],
+    "lemmas.SunCoreCapacityA639": [
+      "lemmas.SunDigitPeelingA639",
+      "lemmas.SunDigitPeelingCompositionA639"
+    ],
+    "lemmas.SunPeelingCertificateA639": [
+      "lemmas.SunCoreCapacityA639",
+      "lemmas.SunDigitPeelingA639",
+      "lemmas.SunDigitPeelingCompositionA639"
+    ]
+  },
+  "commands": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "source-commit.stdout",
+      "stderr": "source-commit.stderr",
+      "stdout_sha256": "933ed435d099e18f53e2ea52477e1fa7a4c2a115ffa0f39dddfab77896ceafc0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "2882236bd19b53a7b6a36465e176a75ef3558218:verification/pointwise-representability/session-a639/runner.py"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "committed-harness.stdout",
+      "stderr": "committed-harness.stderr",
+      "stdout_sha256": "d7c8678133321e36e3bcaca0d930fe023b9522f6341e61622af82a4a0203a03d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "source-tree.stdout",
+      "stderr": "source-tree.stderr",
+      "stdout_sha256": "649bd1f908346fb9ffa35ac7fdd7963bfaa98ea6ae396b558dcae6da6a1f21c8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/sun-receipts/project",
+      "exit_code": 0,
+      "seconds": 0.03,
+      "stdout": "lean-version.stdout",
+      "stderr": "lean-version.stderr",
+      "stdout_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "2882236bd19b53a7b6a36465e176a75ef3558218:lemmas/SunDigitPeelingA639.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "committed-source-1.stdout",
+      "stderr": "committed-source-1.stderr",
+      "stdout_sha256": "e9b77e57a6546612e72a126b33c51908e2dc4c206b9edc635c321ea5c15aac53",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/sun-receipts/project/lemmas/SunDigitPeelingA639.olean",
+        "lemmas/SunDigitPeelingA639.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/sun-receipts/project",
+      "exit_code": 0,
+      "seconds": 0.287,
+      "stdout": "compile-1.stdout",
+      "stderr": "compile-1.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "2882236bd19b53a7b6a36465e176a75ef3558218:lemmas/SunDigitPeelingCompositionA639.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "committed-source-2.stdout",
+      "stderr": "committed-source-2.stderr",
+      "stdout_sha256": "23ce629ddb6cb91ead081c5ec20b9d5c58a7e2a5162fb087f7e83ade43be4c73",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/sun-receipts/project/lemmas/SunDigitPeelingCompositionA639.olean",
+        "lemmas/SunDigitPeelingCompositionA639.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/sun-receipts/project",
+      "exit_code": 0,
+      "seconds": 0.305,
+      "stdout": "compile-2.stdout",
+      "stderr": "compile-2.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "2882236bd19b53a7b6a36465e176a75ef3558218:lemmas/SunCoreCapacityA639.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "committed-source-3.stdout",
+      "stderr": "committed-source-3.stderr",
+      "stdout_sha256": "91236a1bf8c75ee7966929b0d0f09746956825b5168632af9d835c3c0afb9906",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/sun-receipts/project/lemmas/SunCoreCapacityA639.olean",
+        "lemmas/SunCoreCapacityA639.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/sun-receipts/project",
+      "exit_code": 0,
+      "seconds": 0.384,
+      "stdout": "compile-3.stdout",
+      "stderr": "compile-3.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "2882236bd19b53a7b6a36465e176a75ef3558218:lemmas/SunPeelingCertificateA639.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "committed-source-4.stdout",
+      "stderr": "committed-source-4.stderr",
+      "stdout_sha256": "681e6d4466e6f95a64dd4d72385cd639d5ccdef83c27c7461e306244f8440686",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/sun-receipts/project/lemmas/SunPeelingCertificateA639.olean",
+        "lemmas/SunPeelingCertificateA639.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/sun-receipts/project",
+      "exit_code": 0,
+      "seconds": 24.007,
+      "stdout": "compile-4.stdout",
+      "stderr": "compile-4.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--json",
+        "SunA639AxiomAudit.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/sun-receipts/project",
+      "exit_code": 0,
+      "seconds": 0.114,
+      "stdout": "named-axiom-audit.stdout",
+      "stderr": "named-axiom-audit.stderr",
+      "stdout_sha256": "07a247a23e5c7f62dca6d63b45241133a23a276c15ef52cf27269402514d0c55",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/leanchecker",
+        "--fresh",
+        "--verbose",
+        "lemmas.SunDigitPeelingA639"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/sun-receipts/project",
+      "exit_code": 0,
+      "seconds": 5.541,
+      "stdout": "fresh-kernel-replay-1.stdout",
+      "stderr": "fresh-kernel-replay-1.stderr",
+      "stdout_sha256": "43ca8ad4b3bfb440953e1794b2a1dd2b6ae429b5ced789b6e955cc6a88e4de32",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/leanchecker",
+        "--fresh",
+        "--verbose",
+        "lemmas.SunDigitPeelingCompositionA639"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/sun-receipts/project",
+      "exit_code": 0,
+      "seconds": 5.586,
+      "stdout": "fresh-kernel-replay-2.stdout",
+      "stderr": "fresh-kernel-replay-2.stderr",
+      "stdout_sha256": "617828f6eb1fcf030b19c84359209dc8850fedb741975146357a447f7ecf67fe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/leanchecker",
+        "--fresh",
+        "--verbose",
+        "lemmas.SunCoreCapacityA639"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/sun-receipts/project",
+      "exit_code": 0,
+      "seconds": 5.664,
+      "stdout": "fresh-kernel-replay-3.stdout",
+      "stderr": "fresh-kernel-replay-3.stderr",
+      "stdout_sha256": "89324c1f401b25e999d75d4ac077c2278739da3ebe56b02282a03018bb3cf8fc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/leanchecker",
+        "--fresh",
+        "--verbose",
+        "lemmas.SunPeelingCertificateA639"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/sun-receipts/project",
+      "exit_code": 0,
+      "seconds": 18.838,
+      "stdout": "fresh-kernel-replay-4.stdout",
+      "stderr": "fresh-kernel-replay-4.stderr",
+      "stdout_sha256": "de85761d1717f9eb85d53c0712ab0f51e067b8b6672839855666588fda79c0ca",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "sources": [
+    {
+      "path": "lemmas/SunDigitPeelingA639.lean",
+      "module": "lemmas.SunDigitPeelingA639",
+      "git_blob": "925148f7370baccb6462eda6c03a0ba145653bdd",
+      "sha256": "e9b77e57a6546612e72a126b33c51908e2dc4c206b9edc635c321ea5c15aac53",
+      "bytes": 9931,
+      "imports": [
+        "Init.Data.List.Count",
+        "Init.Data.List.Pairwise",
+        "Init.Data.List.Range",
+        "Init.Data.List.Nat.Range",
+        "Init.Data.List.Nat.Sum",
+        "Init.Data.Nat.Lemmas",
+        "Init.Omega"
+      ],
+      "public_theorems": [
+        "SunDigitPeelingA639.mem_surviving",
+        "SunDigitPeelingA639.countP_le_one_of_unique",
+        "SunDigitPeelingA639.blocked_count_le",
+        "SunDigitPeelingA639.surviving_length_lower",
+        "SunDigitPeelingA639.surviving_nodup",
+        "SunDigitPeelingA639.digit_survivors_bound",
+        "SunDigitPeelingA639.digit_survivor_exists",
+        "SunDigitPeelingA639.extensions_count",
+        "SunDigitPeelingA639.extensions_nodup"
+      ],
+      "olean_sha256": "cd5dec58dc8a1e32ac27a65c49dc268b27df245bf93f1dd3b38b04fab5dd36a1",
+      "fresh_kernel_replay": "passed"
+    },
+    {
+      "path": "lemmas/SunDigitPeelingCompositionA639.lean",
+      "module": "lemmas.SunDigitPeelingCompositionA639",
+      "git_blob": "2a8d5644bc89394222f6fc45bf3abfc38eca7f77",
+      "sha256": "23ce629ddb6cb91ead081c5ec20b9d5c58a7e2a5162fb087f7e83ade43be4c73",
+      "bytes": 10797,
+      "imports": [
+        "lemmas.SunDigitPeelingA639",
+        "Init.Omega"
+      ],
+      "public_theorems": [
+        "SunDigitPeelingCompositionA639.blocked_count_le_sum",
+        "SunDigitPeelingCompositionA639.surviving_length_lower_sum",
+        "SunDigitPeelingCompositionA639.survivor_exists_of_sum_lt",
+        "SunDigitPeelingCompositionA639.advance_count",
+        "SunDigitPeelingCompositionA639.advance_nodup",
+        "SunDigitPeelingCompositionA639.mem_advance",
+        "SunDigitPeelingCompositionA639.complete_count",
+        "SunDigitPeelingCompositionA639.complete_nodup",
+        "SunDigitPeelingCompositionA639.mem_complete"
+      ],
+      "olean_sha256": "aeeacb02e74d594851ba6ac28b40f5a056dc1d39e77627425193024b007b8c18",
+      "fresh_kernel_replay": "passed"
+    },
+    {
+      "path": "lemmas/SunCoreCapacityA639.lean",
+      "module": "lemmas.SunCoreCapacityA639",
+      "git_blob": "6051b4aaed6da6dff3dc43c63834c9f6b0984c54",
+      "sha256": "91236a1bf8c75ee7966929b0d0f09746956825b5168632af9d835c3c0afb9906",
+      "bytes": 15714,
+      "imports": [
+        "lemmas.SunDigitPeelingCompositionA639",
+        "Init.Data.List.Nat.Prod",
+        "Init.Data.Nat.Lemmas",
+        "Init.Data.Nat.MinMax",
+        "Init.ByCases",
+        "Init.Omega"
+      ],
+      "public_theorems": [
+        "SunCoreCapacityA639.coordinate_ratio",
+        "SunCoreCapacityA639.product_mono",
+        "SunCoreCapacityA639.product_positive",
+        "SunCoreCapacityA639.product_ratio",
+        "SunCoreCapacityA639.grid_length",
+        "SunCoreCapacityA639.grid_vector_length",
+        "SunCoreCapacityA639.grid_nodup",
+        "SunCoreCapacityA639.rectangle_count",
+        "SunCoreCapacityA639.rectangle_ratio",
+        "SunCoreCapacityA639.scaled_sum_bound",
+        "SunCoreCapacityA639.normalized_survivor_exists",
+        "SunCoreCapacityA639.normalized_survivor_count",
+        "SunCoreCapacityA639.cartesian_survivor_count",
+        "SunCoreCapacityA639.cartesian_survivor_exists"
+      ],
+      "olean_sha256": "e40e106446d990497cf698c8b9a29b9b27d6980198777911e13e9d346bb7f571",
+      "fresh_kernel_replay": "passed"
+    },
+    {
+      "path": "lemmas/SunPeelingCertificateA639.lean",
+      "module": "lemmas.SunPeelingCertificateA639",
+      "git_blob": "31e34dbb582fbcb5bdc3c6e7d263b9905ffbdc1f",
+      "sha256": "681e6d4466e6f95a64dd4d72385cd639d5ccdef83c27c7461e306244f8440686",
+      "bytes": 228664,
+      "imports": [
+        "Init.Classical",
+        "Init.Omega",
+        "Init.Data.List.Count",
+        "Init.Data.List.Range",
+        "Init.Data.List.Nat",
+        "Init.Data.Nat.Mod"
+      ],
+      "public_theorems": [
+        "SunPeelingCertificateA639.checkSegment_append",
+        "SunPeelingCertificateA639.peeling_verified",
+        "SunPeelingCertificateA639.table_sizes",
+        "SunPeelingCertificateA639.digit_budgets",
+        "SunPeelingCertificateA639.every_digit_has_spare",
+        "SunPeelingCertificateA639.exact_charge_total",
+        "SunPeelingCertificateA639.exact_period",
+        "SunPeelingCertificateA639.core_period",
+        "SunPeelingCertificateA639.all_table_moduli_divide",
+        "SunPeelingCertificateA639.core_moduli_divide",
+        "SunPeelingCertificateA639.exact_axis_lower_bounds",
+        "SunPeelingCertificateA639.core_budget_identity",
+        "SunPeelingCertificateA639.core_budget_strict",
+        "SunPeelingCertificateA639.exact_restoration_factor",
+        "SunPeelingCertificateA639.positive_bound"
+      ],
+      "olean_sha256": "51b7546e40a36e9715dabfbb39ed57b678e0053feed5c0af19b41334a517e38d",
+      "fresh_kernel_replay": "passed"
+    }
+  ],
+  "named_axioms": {
+    "SunDigitPeelingA639.mem_surviving": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitPeelingA639.mem_surviving' depends on axioms: [propext, Quot.sound]",
+      "type_messages": [
+        "@SunDigitPeelingA639.mem_surviving : \u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} (choices : List \u03b1) (rows : List \u03b2)\n  (bad : \u03b2 \u2192 \u03b1 \u2192 Bool) (x : \u03b1),\n  x \u2208 SunDigitPeelingA639.surviving choices rows bad \u2194 x \u2208 choices \u2227 \u2200 (row : \u03b2), row \u2208 rows \u2192 bad row x = false"
+      ]
+    },
+    "SunDigitPeelingA639.countP_le_one_of_unique": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitPeelingA639.countP_le_one_of_unique' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunDigitPeelingA639.countP_le_one_of_unique : \u2200 {\u03b1 : Type u_1} (choices : List \u03b1) (test : \u03b1 \u2192 Bool),\n  choices.Nodup \u2192\n    (\u2200 (x : \u03b1), x \u2208 choices \u2192 \u2200 (y : \u03b1), y \u2208 choices \u2192 test x = true \u2192 test y = true \u2192 x = y) \u2192\n      List.countP test choices \u2264 1"
+      ]
+    },
+    "SunDigitPeelingA639.blocked_count_le": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitPeelingA639.blocked_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunDigitPeelingA639.blocked_count_le : \u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} (choices : List \u03b1) (rows : List \u03b2)\n  (bad : \u03b2 \u2192 \u03b1 \u2192 Bool),\n  (\u2200 (row : \u03b2), row \u2208 rows \u2192 List.countP (bad row) choices \u2264 1) \u2192\n    List.countP (SunDigitPeelingA639.blocked rows bad) choices \u2264 rows.length"
+      ]
+    },
+    "SunDigitPeelingA639.surviving_length_lower": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitPeelingA639.surviving_length_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunDigitPeelingA639.surviving_length_lower : \u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} (choices : List \u03b1) (rows : List \u03b2)\n  (bad : \u03b2 \u2192 \u03b1 \u2192 Bool),\n  (\u2200 (row : \u03b2), row \u2208 rows \u2192 List.countP (bad row) choices \u2264 1) \u2192\n    choices.length - rows.length \u2264 (SunDigitPeelingA639.surviving choices rows bad).length"
+      ]
+    },
+    "SunDigitPeelingA639.surviving_nodup": {
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunDigitPeelingA639.surviving_nodup' depends on axioms: [propext]",
+      "type_messages": [
+        "@SunDigitPeelingA639.surviving_nodup : \u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} (choices : List \u03b1) (rows : List \u03b2)\n  (bad : \u03b2 \u2192 \u03b1 \u2192 Bool), choices.Nodup \u2192 (SunDigitPeelingA639.surviving choices rows bad).Nodup"
+      ]
+    },
+    "SunDigitPeelingA639.digit_survivors_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitPeelingA639.digit_survivors_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunDigitPeelingA639.digit_survivors_bound : \u2200 {\u03b2 : Type u_1} (q : Nat) (rows : List \u03b2) (bad : \u03b2 \u2192 Nat \u2192 Bool),\n  (\u2200 (row : \u03b2), row \u2208 rows \u2192 \u2200 (x : Nat), x < q \u2192 \u2200 (y : Nat), y < q \u2192 bad row x = true \u2192 bad row y = true \u2192 x = y) \u2192\n    q - rows.length \u2264 (SunDigitPeelingA639.surviving (List.range q) rows bad).length"
+      ]
+    },
+    "SunDigitPeelingA639.digit_survivor_exists": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitPeelingA639.digit_survivor_exists' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunDigitPeelingA639.digit_survivor_exists : \u2200 {\u03b2 : Type u_1} (q : Nat) (rows : List \u03b2) (bad : \u03b2 \u2192 Nat \u2192 Bool),\n  rows.length < q \u2192\n    (\u2200 (row : \u03b2), row \u2208 rows \u2192 \u2200 (x : Nat), x < q \u2192 \u2200 (y : Nat), y < q \u2192 bad row x = true \u2192 bad row y = true \u2192 x = y) \u2192\n      \u2203 x, x < q \u2227 \u2200 (row : \u03b2), row \u2208 rows \u2192 bad row x = false"
+      ]
+    },
+    "SunDigitPeelingA639.extensions_count": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitPeelingA639.extensions_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunDigitPeelingA639.extensions_count : \u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} {\u03b3 : Type u_3} (prefixes : List \u03b3)\n  (choices : \u03b3 \u2192 List \u03b1) (rows : \u03b3 \u2192 List \u03b2) (bad : \u03b3 \u2192 \u03b2 \u2192 \u03b1 \u2192 Bool) (q k : Nat),\n  (\u2200 (parent : \u03b3), parent \u2208 prefixes \u2192 (choices parent).length = q) \u2192\n    (\u2200 (parent : \u03b3), parent \u2208 prefixes \u2192 (rows parent).length \u2264 k) \u2192\n      (\u2200 (parent : \u03b3),\n          parent \u2208 prefixes \u2192 \u2200 (row : \u03b2), row \u2208 rows parent \u2192 List.countP (bad parent row) (choices parent) \u2264 1) \u2192\n        prefixes.length * (q - k) \u2264 (SunDigitPeelingA639.extensions prefixes choices rows bad).length"
+      ]
+    },
+    "SunDigitPeelingA639.extensions_nodup": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitPeelingA639.extensions_nodup' depends on axioms: [propext, Quot.sound]",
+      "type_messages": [
+        "@SunDigitPeelingA639.extensions_nodup : \u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} {\u03b3 : Type u_3} (prefixes : List \u03b3)\n  (choices : \u03b3 \u2192 List \u03b1) (rows : \u03b3 \u2192 List \u03b2) (bad : \u03b3 \u2192 \u03b2 \u2192 \u03b1 \u2192 Bool),\n  prefixes.Nodup \u2192\n    (\u2200 (parent : \u03b3), parent \u2208 prefixes \u2192 (choices parent).Nodup) \u2192\n      (SunDigitPeelingA639.extensions prefixes choices rows bad).Nodup"
+      ]
+    },
+    "SunDigitPeelingCompositionA639.blocked_count_le_sum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitPeelingCompositionA639.blocked_count_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunDigitPeelingCompositionA639.blocked_count_le_sum : \u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} (choices : List \u03b1)\n  (rows : List \u03b2) (bad : \u03b2 \u2192 \u03b1 \u2192 Bool) (cap : \u03b2 \u2192 Nat),\n  (\u2200 (row : \u03b2), row \u2208 rows \u2192 List.countP (bad row) choices \u2264 cap row) \u2192\n    List.countP (SunDigitPeelingA639.blocked rows bad) choices \u2264 (List.map cap rows).sum"
+      ]
+    },
+    "SunDigitPeelingCompositionA639.surviving_length_lower_sum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitPeelingCompositionA639.surviving_length_lower_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunDigitPeelingCompositionA639.surviving_length_lower_sum : \u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} (choices : List \u03b1)\n  (rows : List \u03b2) (bad : \u03b2 \u2192 \u03b1 \u2192 Bool) (cap : \u03b2 \u2192 Nat),\n  (\u2200 (row : \u03b2), row \u2208 rows \u2192 List.countP (bad row) choices \u2264 cap row) \u2192\n    choices.length - (List.map cap rows).sum \u2264 (SunDigitPeelingA639.surviving choices rows bad).length"
+      ]
+    },
+    "SunDigitPeelingCompositionA639.survivor_exists_of_sum_lt": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitPeelingCompositionA639.survivor_exists_of_sum_lt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunDigitPeelingCompositionA639.survivor_exists_of_sum_lt : \u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} (choices : List \u03b1)\n  (rows : List \u03b2) (bad : \u03b2 \u2192 \u03b1 \u2192 Bool) (cap : \u03b2 \u2192 Nat),\n  (\u2200 (row : \u03b2), row \u2208 rows \u2192 List.countP (bad row) choices \u2264 cap row) \u2192\n    (List.map cap rows).sum < choices.length \u2192 \u2203 x, x \u2208 choices \u2227 \u2200 (row : \u03b2), row \u2208 rows \u2192 bad row x = false"
+      ]
+    },
+    "SunDigitPeelingCompositionA639.advance_count": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitPeelingCompositionA639.advance_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "SunDigitPeelingCompositionA639.advance_count : \u2200 (stage : SunDigitPeelingCompositionA639.Stage)\n  (parents : List (List Nat)),\n  SunDigitPeelingCompositionA639.ValidOn stage parents \u2192\n    parents.length * (stage.radix - stage.budget) \u2264 (SunDigitPeelingCompositionA639.advance stage parents).length"
+      ]
+    },
+    "SunDigitPeelingCompositionA639.advance_nodup": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitPeelingCompositionA639.advance_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "SunDigitPeelingCompositionA639.advance_nodup : \u2200 (stage : SunDigitPeelingCompositionA639.Stage)\n  (parents : List (List Nat)), parents.Nodup \u2192 (SunDigitPeelingCompositionA639.advance stage parents).Nodup"
+      ]
+    },
+    "SunDigitPeelingCompositionA639.mem_advance": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitPeelingCompositionA639.mem_advance' depends on axioms: [propext, Quot.sound]",
+      "type_messages": [
+        "SunDigitPeelingCompositionA639.mem_advance : \u2200 (stage : SunDigitPeelingCompositionA639.Stage)\n  (parents : List (List Nat)) (result : List Nat),\n  result \u2208 SunDigitPeelingCompositionA639.advance stage parents \u2194\n    \u2203 parent,\n      parent \u2208 parents \u2227\n        \u2203 digit,\n          digit < stage.radix \u2227\n            (\u2200 (row : Nat), row \u2208 stage.rows parent \u2192 stage.bad parent row digit = false) \u2227 result = digit :: parent"
+      ]
+    },
+    "SunDigitPeelingCompositionA639.complete_count": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitPeelingCompositionA639.complete_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "SunDigitPeelingCompositionA639.complete_count : \u2200 (stages : List SunDigitPeelingCompositionA639.Stage)\n  (parents : List (List Nat)),\n  SunDigitPeelingCompositionA639.ValidSchedule stages parents \u2192\n    parents.length * SunDigitPeelingCompositionA639.factor stages \u2264\n      (SunDigitPeelingCompositionA639.complete stages parents).length"
+      ]
+    },
+    "SunDigitPeelingCompositionA639.complete_nodup": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitPeelingCompositionA639.complete_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "SunDigitPeelingCompositionA639.complete_nodup : \u2200 (stages : List SunDigitPeelingCompositionA639.Stage)\n  (parents : List (List Nat)), parents.Nodup \u2192 (SunDigitPeelingCompositionA639.complete stages parents).Nodup"
+      ]
+    },
+    "SunDigitPeelingCompositionA639.mem_complete": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunDigitPeelingCompositionA639.mem_complete' depends on axioms: [propext, Quot.sound]",
+      "type_messages": [
+        "SunDigitPeelingCompositionA639.mem_complete : \u2200 (stages : List SunDigitPeelingCompositionA639.Stage)\n  (parents : List (List Nat)) (result : List Nat),\n  result \u2208 SunDigitPeelingCompositionA639.complete stages parents \u2194\n    \u2203 parent, parent \u2208 parents \u2227 SunDigitPeelingCompositionA639.Trace stages parent result"
+      ]
+    },
+    "SunCoreCapacityA639.coordinate_ratio": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCapacityA639.coordinate_ratio' depends on axioms: [propext, Quot.sound]",
+      "type_messages": [
+        "SunCoreCapacityA639.coordinate_ratio : \u2200 (L A B cap : Nat), L \u2264 A \u2192 B \u2264 A \u2192 B \u2264 cap \u2192 L * B \u2264 min L cap * A"
+      ]
+    },
+    "SunCoreCapacityA639.product_mono": {
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunCoreCapacityA639.product_mono' depends on axioms: [propext]",
+      "type_messages": [
+        "@SunCoreCapacityA639.product_mono : \u2200 {\u03b9 : Type u_1} (indices : List \u03b9) (f g : \u03b9 \u2192 Nat),\n  (\u2200 (i : \u03b9), i \u2208 indices \u2192 f i \u2264 g i) \u2192 (List.map f indices).prod \u2264 (List.map g indices).prod"
+      ]
+    },
+    "SunCoreCapacityA639.product_positive": {
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunCoreCapacityA639.product_positive' depends on axioms: [propext]",
+      "type_messages": [
+        "@SunCoreCapacityA639.product_positive : \u2200 {\u03b9 : Type u_1} (indices : List \u03b9) (f : \u03b9 \u2192 Nat),\n  (\u2200 (i : \u03b9), i \u2208 indices \u2192 0 < f i) \u2192 0 < (List.map f indices).prod"
+      ]
+    },
+    "SunCoreCapacityA639.product_ratio": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCapacityA639.product_ratio' depends on axioms: [propext, Quot.sound]",
+      "type_messages": [
+        "@SunCoreCapacityA639.product_ratio : \u2200 {\u03b9 : Type u_1} (indices : List \u03b9) (lower size hits cap : \u03b9 \u2192 Nat),\n  (\u2200 (i : \u03b9), i \u2208 indices \u2192 lower i \u2264 size i) \u2192\n    (\u2200 (i : \u03b9), i \u2208 indices \u2192 hits i \u2264 size i) \u2192\n      (\u2200 (i : \u03b9), i \u2208 indices \u2192 hits i \u2264 cap i) \u2192\n        (List.map lower indices).prod * (List.map hits indices).prod \u2264\n          (List.map (fun i => min (lower i) (cap i)) indices).prod * (List.map size indices).prod"
+      ]
+    },
+    "SunCoreCapacityA639.grid_length": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCapacityA639.grid_length' depends on axioms: [propext, Quot.sound]",
+      "type_messages": [
+        "@SunCoreCapacityA639.grid_length : \u2200 {\u03b9 : Type u_1} {\u03b1 : Type u_2} (choices : \u03b9 \u2192 List \u03b1) (indices : List \u03b9),\n  (SunCoreCapacityA639.grid choices indices).length = (List.map (fun i => (choices i).length) indices).prod"
+      ]
+    },
+    "SunCoreCapacityA639.grid_vector_length": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCapacityA639.grid_vector_length' depends on axioms: [propext, Quot.sound]",
+      "type_messages": [
+        "@SunCoreCapacityA639.grid_vector_length : \u2200 {\u03b9 : Type u_1} {\u03b1 : Type u_2} (choices : \u03b9 \u2192 List \u03b1) (indices : List \u03b9)\n  (xs : List \u03b1), xs \u2208 SunCoreCapacityA639.grid choices indices \u2192 xs.length = indices.length"
+      ]
+    },
+    "SunCoreCapacityA639.grid_nodup": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCapacityA639.grid_nodup' depends on axioms: [propext, Quot.sound]",
+      "type_messages": [
+        "@SunCoreCapacityA639.grid_nodup : \u2200 {\u03b9 : Type u_1} {\u03b1 : Type u_2} (choices : \u03b9 \u2192 List \u03b1) (indices : List \u03b9),\n  (\u2200 (i : \u03b9), i \u2208 indices \u2192 (choices i).Nodup) \u2192 (SunCoreCapacityA639.grid choices indices).Nodup"
+      ]
+    },
+    "SunCoreCapacityA639.rectangle_count": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCapacityA639.rectangle_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunCoreCapacityA639.rectangle_count : \u2200 {\u03b9 : Type u_1} {\u03b1 : Type u_2} (choices : \u03b9 \u2192 List \u03b1) (indices : List \u03b9)\n  (test : \u03b9 \u2192 \u03b1 \u2192 Bool),\n  List.countP (SunCoreCapacityA639.rectangle test indices) (SunCoreCapacityA639.grid choices indices) =\n    (List.map (fun i => List.countP (test i) (choices i)) indices).prod"
+      ]
+    },
+    "SunCoreCapacityA639.rectangle_ratio": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCapacityA639.rectangle_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunCoreCapacityA639.rectangle_ratio : \u2200 {\u03b9 : Type u_1} {\u03b1 : Type u_2} (choices : \u03b9 \u2192 List \u03b1) (indices : List \u03b9)\n  (test : \u03b9 \u2192 \u03b1 \u2192 Bool) (lower cap : \u03b9 \u2192 Nat),\n  (\u2200 (i : \u03b9), i \u2208 indices \u2192 lower i \u2264 (choices i).length) \u2192\n    (\u2200 (i : \u03b9), i \u2208 indices \u2192 List.countP (test i) (choices i) \u2264 cap i) \u2192\n      (List.map lower indices).prod *\n          List.countP (SunCoreCapacityA639.rectangle test indices) (SunCoreCapacityA639.grid choices indices) \u2264\n        SunCoreCapacityA639.normalizedWeight indices lower cap * (SunCoreCapacityA639.grid choices indices).length"
+      ]
+    },
+    "SunCoreCapacityA639.scaled_sum_bound": {
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunCoreCapacityA639.scaled_sum_bound' depends on axioms: [propext]",
+      "type_messages": [
+        "@SunCoreCapacityA639.scaled_sum_bound : \u2200 {\u03b2 : Type u_1} (rows : List \u03b2) (hits weight : \u03b2 \u2192 Nat)\n  (denominator total : Nat),\n  (\u2200 (row : \u03b2), row \u2208 rows \u2192 denominator * hits row \u2264 weight row * total) \u2192\n    denominator * (List.map hits rows).sum \u2264 (List.map weight rows).sum * total"
+      ]
+    },
+    "SunCoreCapacityA639.normalized_survivor_exists": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCapacityA639.normalized_survivor_exists' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunCoreCapacityA639.normalized_survivor_exists : \u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} (choices : List \u03b1) (rows : List \u03b2)\n  (bad : \u03b2 \u2192 \u03b1 \u2192 Bool) (weight : \u03b2 \u2192 Nat) (denominator : Nat),\n  0 < choices.length \u2192\n    (\u2200 (row : \u03b2), row \u2208 rows \u2192 denominator * List.countP (bad row) choices \u2264 weight row * choices.length) \u2192\n      (List.map weight rows).sum < denominator \u2192 \u2203 x, x \u2208 choices \u2227 \u2200 (row : \u03b2), row \u2208 rows \u2192 bad row x = false"
+      ]
+    },
+    "SunCoreCapacityA639.normalized_survivor_count": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCapacityA639.normalized_survivor_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunCoreCapacityA639.normalized_survivor_count : \u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} (choices : List \u03b1) (rows : List \u03b2)\n  (bad : \u03b2 \u2192 \u03b1 \u2192 Bool) (weight : \u03b2 \u2192 Nat) (denominator : Nat),\n  0 < denominator \u2192\n    denominator \u2264 choices.length \u2192\n      (\u2200 (row : \u03b2), row \u2208 rows \u2192 denominator * List.countP (bad row) choices \u2264 weight row * choices.length) \u2192\n        (List.map weight rows).sum \u2264 denominator \u2192\n          denominator - (List.map weight rows).sum \u2264 (SunDigitPeelingA639.surviving choices rows bad).length"
+      ]
+    },
+    "SunCoreCapacityA639.cartesian_survivor_count": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCapacityA639.cartesian_survivor_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunCoreCapacityA639.cartesian_survivor_count : \u2200 {\u03b9 : Type u_1} {\u03b1 : Type u_2} {\u03b2 : Type u_3} (choices : \u03b9 \u2192 List \u03b1)\n  (indices : List \u03b9) (rows : List \u03b2) (test : \u03b2 \u2192 \u03b9 \u2192 \u03b1 \u2192 Bool) (lower : \u03b9 \u2192 Nat) (cap : \u03b2 \u2192 \u03b9 \u2192 Nat),\n  (\u2200 (i : \u03b9), i \u2208 indices \u2192 0 < lower i) \u2192\n    (\u2200 (i : \u03b9), i \u2208 indices \u2192 lower i \u2264 (choices i).length) \u2192\n      (\u2200 (row : \u03b2), row \u2208 rows \u2192 \u2200 (i : \u03b9), i \u2208 indices \u2192 List.countP (test row i) (choices i) \u2264 cap row i) \u2192\n        (List.map (fun row => SunCoreCapacityA639.normalizedWeight indices lower (cap row)) rows).sum \u2264\n            (List.map lower indices).prod \u2192\n          (List.map lower indices).prod -\n              (List.map (fun row => SunCoreCapacityA639.normalizedWeight indices lower (cap row)) rows).sum \u2264\n            (SunDigitPeelingA639.surviving (SunCoreCapacityA639.grid choices indices) rows fun row =>\n                SunCoreCapacityA639.rectangle (test row) indices).length"
+      ]
+    },
+    "SunCoreCapacityA639.cartesian_survivor_exists": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunCoreCapacityA639.cartesian_survivor_exists' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunCoreCapacityA639.cartesian_survivor_exists : \u2200 {\u03b9 : Type u_1} {\u03b1 : Type u_2} {\u03b2 : Type u_3} (choices : \u03b9 \u2192 List \u03b1)\n  (indices : List \u03b9) (rows : List \u03b2) (test : \u03b2 \u2192 \u03b9 \u2192 \u03b1 \u2192 Bool) (lower : \u03b9 \u2192 Nat) (cap : \u03b2 \u2192 \u03b9 \u2192 Nat),\n  (\u2200 (i : \u03b9), i \u2208 indices \u2192 0 < lower i) \u2192\n    (\u2200 (i : \u03b9), i \u2208 indices \u2192 lower i \u2264 (choices i).length) \u2192\n      (\u2200 (row : \u03b2), row \u2208 rows \u2192 \u2200 (i : \u03b9), i \u2208 indices \u2192 List.countP (test row i) (choices i) \u2264 cap row i) \u2192\n        (List.map (fun row => SunCoreCapacityA639.normalizedWeight indices lower (cap row)) rows).sum <\n            (List.map lower indices).prod \u2192\n          \u2203 xs,\n            xs \u2208 SunCoreCapacityA639.grid choices indices \u2227\n              \u2200 (row : \u03b2), row \u2208 rows \u2192 SunCoreCapacityA639.rectangle (test row) indices xs = false"
+      ]
+    },
+    "SunPeelingCertificateA639.checkSegment_append": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunPeelingCertificateA639.checkSegment_append' depends on axioms: [propext, Quot.sound]",
+      "type_messages": [
+        "SunPeelingCertificateA639.checkSegment_append : \u2200 (xs ys : List SunPeelingCertificateA639.Step)\n  (r midRows endRows : List SunPeelingCertificateA639.Row)\n  (levels midLevels endLevels : List SunPeelingCertificateA639.Level),\n  SunPeelingCertificateA639.checkSegment midRows midLevels r levels xs = true \u2192\n    SunPeelingCertificateA639.checkSegment endRows endLevels midRows midLevels ys = true \u2192\n      SunPeelingCertificateA639.checkSegment endRows endLevels r levels (xs ++ ys) = true"
+      ]
+    },
+    "SunPeelingCertificateA639.peeling_verified": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunPeelingCertificateA639.peeling_verified' depends on axioms: [propext, Quot.sound]",
+      "type_messages": [
+        "SunPeelingCertificateA639.peeling_verified : SunPeelingCertificateA639.checkPeeling SunPeelingCertificateA639.rows\n    SunPeelingCertificateA639.initialLevels SunPeelingCertificateA639.steps =\n  true"
+      ]
+    },
+    "SunPeelingCertificateA639.table_sizes": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.table_sizes' does not depend on any axioms",
+      "type_messages": [
+        "SunPeelingCertificateA639.table_sizes : SunPeelingCertificateA639.rows.length = 575 \u2227\n  SunPeelingCertificateA639.steps.length = 231 \u2227 SunPeelingCertificateA639.coreRows.length = 48"
+      ]
+    },
+    "SunPeelingCertificateA639.digit_budgets": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.digit_budgets' does not depend on any axioms",
+      "type_messages": [
+        "SunPeelingCertificateA639.digit_budgets : (SunPeelingCertificateA639.steps.all fun s =>\n    decide (1 < s.fst) && decide (0 < s.snd.fst) && decide (s.snd.snd < s.fst)) =\n  true"
+      ]
+    },
+    "SunPeelingCertificateA639.every_digit_has_spare": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunPeelingCertificateA639.every_digit_has_spare' depends on axioms: [propext, Quot.sound]",
+      "type_messages": [
+        "SunPeelingCertificateA639.every_digit_has_spare : \u2200 (s : SunPeelingCertificateA639.Step),\n  s \u2208 SunPeelingCertificateA639.steps \u2192 1 < s.fst \u2227 0 < s.snd.fst \u2227 s.snd.snd < s.fst"
+      ]
+    },
+    "SunPeelingCertificateA639.exact_charge_total": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.exact_charge_total' does not depend on any axioms",
+      "type_messages": [
+        "SunPeelingCertificateA639.exact_charge_total : (List.map (fun s => s.snd.snd) SunPeelingCertificateA639.steps).sum +\n    SunPeelingCertificateA639.coreRows.length =\n  SunPeelingCertificateA639.rows.length"
+      ]
+    },
+    "SunPeelingCertificateA639.exact_period": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.exact_period' does not depend on any axioms",
+      "type_messages": [
+        "SunPeelingCertificateA639.exact_period : SunPeelingCertificateA639.levelProduct\n    SunPeelingCertificateA639.initialLevels =\n  SunPeelingCertificateA639.period"
+      ]
+    },
+    "SunPeelingCertificateA639.core_period": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.core_period' does not depend on any axioms",
+      "type_messages": [
+        "SunPeelingCertificateA639.core_period : SunPeelingCertificateA639.levelProduct SunPeelingCertificateA639.coreLevels =\n  2027025"
+      ]
+    },
+    "SunPeelingCertificateA639.all_table_moduli_divide": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.all_table_moduli_divide' does not depend on any axioms",
+      "type_messages": [
+        "SunPeelingCertificateA639.all_table_moduli_divide : (SunPeelingCertificateA639.rows.all fun row =>\n    decide (1 < row.snd) && SunPeelingCertificateA639.period % row.snd == 0) =\n  true"
+      ]
+    },
+    "SunPeelingCertificateA639.core_moduli_divide": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.core_moduli_divide' does not depend on any axioms",
+      "type_messages": [
+        "SunPeelingCertificateA639.core_moduli_divide : (SunPeelingCertificateA639.coreRows.all fun row =>\n    decide (1 < row.snd) && 2027025 % row.snd == 0) =\n  true"
+      ]
+    },
+    "SunPeelingCertificateA639.exact_axis_lower_bounds": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.exact_axis_lower_bounds' does not depend on any axioms",
+      "type_messages": [
+        "SunPeelingCertificateA639.exact_axis_lower_bounds : (SunPeelingCertificateA639.axes.all fun a =>\n    decide (0 < a.snd.snd) && a.snd.snd + SunPeelingCertificateA639.axisLoss a == a.fst ^ a.snd.fst) =\n  true"
+      ]
+    },
+    "SunPeelingCertificateA639.core_budget_identity": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.core_budget_identity' does not depend on any axioms",
+      "type_messages": [
+        "SunPeelingCertificateA639.core_budget_identity : SunPeelingCertificateA639.mixedBudget + 735 =\n    SunPeelingCertificateA639.coreProduct \u2227\n  SunPeelingCertificateA639.coreProduct = 494208"
+      ]
+    },
+    "SunPeelingCertificateA639.core_budget_strict": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunPeelingCertificateA639.core_budget_strict' depends on axioms: [propext, Quot.sound]",
+      "type_messages": [
+        "SunPeelingCertificateA639.core_budget_strict : SunPeelingCertificateA639.mixedBudget <\n  SunPeelingCertificateA639.coreProduct"
+      ]
+    },
+    "SunPeelingCertificateA639.exact_restoration_factor": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.exact_restoration_factor' does not depend on any axioms",
+      "type_messages": [
+        "SunPeelingCertificateA639.exact_restoration_factor : 735 *\n    (List.map (fun s => s.fst - s.snd.snd) SunPeelingCertificateA639.steps).prod =\n  SunPeelingCertificateA639.survivorLowerBound"
+      ]
+    },
+    "SunPeelingCertificateA639.positive_bound": {
+      "axioms": [],
+      "report": "'SunPeelingCertificateA639.positive_bound' does not depend on any axioms",
+      "type_messages": [
+        "SunPeelingCertificateA639.positive_bound : 0 < SunPeelingCertificateA639.survivorLowerBound \u2227\n  SunPeelingCertificateA639.survivorLowerBound \u2264 SunPeelingCertificateA639.period"
+      ]
+    }
+  },
+  "source_commit": "2882236bd19b53a7b6a36465e176a75ef3558218",
+  "harness_git_blob": "5f7f78b1a376445d10c4678bf241b831f91e4910",
+  "source_tree": "5abf8e6127bc66b703a9fdd67824906f5b6c4212",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "leanchecker_binary_sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0",
+  "lean_release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "compiler_flags": [
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-DmaxHeartbeats=4000000",
+    "-DmaxRecDepth=4096"
+  ],
+  "lean_path": "/home/runner/work/math-work/math-work/sun-receipts/project",
+  "compiled_objects": {
+    "lemmas/SunCoreCapacityA639.olean": "e40e106446d990497cf698c8b9a29b9b27d6980198777911e13e9d346bb7f571",
+    "lemmas/SunCoreCapacityA639.olean.private": "c3336b79942c1b4a757ad679ee6f880849d01add084d96b07218f971875a239d",
+    "lemmas/SunCoreCapacityA639.olean.server": "6354e5d97f24434c816c25a0ec46acd0c6f37ba0a73755d323fe5efb803b16ad",
+    "lemmas/SunDigitPeelingA639.olean": "cd5dec58dc8a1e32ac27a65c49dc268b27df245bf93f1dd3b38b04fab5dd36a1",
+    "lemmas/SunDigitPeelingA639.olean.private": "71ddd550213457f5fcee2405d789efcda277db262285e672cabb8236ae370ae6",
+    "lemmas/SunDigitPeelingA639.olean.server": "60852d2ab0b722b0785b03ace25e12f029f2dcc56a7533f680220f97fefbfc22",
+    "lemmas/SunDigitPeelingCompositionA639.olean": "aeeacb02e74d594851ba6ac28b40f5a056dc1d39e77627425193024b007b8c18",
+    "lemmas/SunDigitPeelingCompositionA639.olean.private": "0d2c555f6815559525a7b640058aec81685c67b06b72616f165a0626c15b4458",
+    "lemmas/SunDigitPeelingCompositionA639.olean.server": "f8a260c3d3cec0eec49943f5b5938b1e825cbf4d4e715e653583fb772c2d3683",
+    "lemmas/SunPeelingCertificateA639.olean": "51b7546e40a36e9715dabfbb39ed57b678e0053feed5c0af19b41334a517e38d"
+  },
+  "finished_utc": "2026-12-10T01:38:55.068437+00:00"
+}
