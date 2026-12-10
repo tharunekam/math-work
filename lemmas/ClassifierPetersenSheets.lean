@@ -40,8 +40,9 @@ theorem adjacent_swap (ha : Adjacent S P Q) : Adjacent S Q P :=
 theorem choose_sections (h : ValidInc 35 R) (hs : Five R S) :
     ∃ l, Sections R S l := by
   classical
-  have one (P : GroupLabel) : ∃ f : Sheet → Vertex35, IsLabel S P →
-      Function.Injective f ∧ ∀ z, z ∈ fiber R S P ↔ ∃ i, z = f i := by
+  let valid (P : GroupLabel) (f : Sheet → Vertex35) : Prop :=
+    IsLabel S P → Function.Injective f ∧ ∀ z, z ∈ fiber R S P ↔ ∃ i, z = f i
+  have one (P : GroupLabel) : ∃ f, valid P f := by
     by_cases hp : IsLabel S P
     · obtain ⟨a, b, hab, he⟩ := card_eq_two.mp (fiber_card h hs hp.1 hp.2)
       refine ⟨fun i => if i = 0 then a else b, fun _ => ⟨?_, ?_⟩⟩
@@ -101,8 +102,9 @@ theorem translation_of_injective (f : Sheet → Sheet) (hf : Function.Injective 
 theorem choose_voltages (h : ValidInc 35 R) (hs : Five R S)
     (hl : Sections R S l) : ∃ v, Voltages R S l v := by
   classical
-  have one (P Q : GroupLabel) : ∃ b : Sheet, Adjacent S P Q → ∀ i j,
-      linked (fun z x => R x z) (l P i) (l Q j) ↔ j = i + b := by
+  let valid (P Q : GroupLabel) (b : Sheet) : Prop :=
+    Adjacent S P Q → ∀ i j, linked (fun z x => R x z) (l P i) (l Q j) ↔ j = i + b
+  have one (P Q : GroupLabel) : ∃ b, valid P Q b := by
     by_cases ha : Adjacent S P Q
     · have nb (i : Sheet) := sheet_neighbor h hs hl ha i
       have ex (i : Sheet) := (nb i).exists
