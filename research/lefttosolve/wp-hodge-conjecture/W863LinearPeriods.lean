@@ -2,6 +2,7 @@ import W863SmoothFacePeriod
 import W863Periods
 import W863ChartTransport
 import W863PrismSupport
+import W863FormCoordinates
 
 /-! For a real continuous linear map of the registered ambient spaces,
 pulling a form back and pushing a smooth rational singular chain forward
@@ -16,7 +17,7 @@ open scoped ContDiff
 
 variable {m n j : ℕ}
 
-private def continuousMap (L : HSpace m →L[ℝ] HSpace n) : C(HSpace m,HSpace n) :=
+private noncomputable def continuousMap (L : HSpace m →L[ℝ] HSpace n) : C(HSpace m,HSpace n) :=
   ⟨L, L.continuous⟩
 
 noncomputable def pull (L : HSpace m →L[ℝ] HSpace n) (form : AmbientForm (HSpace n) j) :
@@ -24,14 +25,21 @@ noncomputable def pull (L : HSpace m →L[ℝ] HSpace n) (form : AmbientForm (HS
   fun x => (form (L x)).compContinuousLinearMap L
 
 theorem smooth_pull (L : HSpace m →L[ℝ] HSpace n) (form : AmbientForm (HSpace n) j)
-    {r : ℕ∞ω} (hω : ContDiff ℝ r form) : ContDiff ℝ r (pull L form) :=
-  (ContinuousAlternatingMap.compContinuousLinearMapCLM L).contDiff.comp (hω.comp L.contDiff)
+    {r : ℕ∞ω} (hω : ContDiff ℝ r form) : ContDiff ℝ r (pull L form) := by
+  have he : W863FormCoordinates.pull L form = pull L form := by
+    funext x
+    simp only [W863FormCoordinates.pull, pull, L.fderiv]
+  rw [← he]
+  exact W863FormCoordinates.contDiff_pull L form hω L.contDiff (by
+    simp only [L.fderiv]
+    exact contDiff_const)
 
 theorem exterior_pull (L : HSpace m →L[ℝ] HSpace n) (form : AmbientForm (HSpace n) j)
     (x : HSpace m) (hω : DifferentiableAt ℝ form (L x)) :
     extDeriv (pull L form) x = (extDeriv form (L x)).compContinuousLinearMap L := by
   have smooth : ContDiffAt ℝ (minSmoothness ℝ 2) L x := L.contDiff.contDiffAt
-  simpa only [pull, L.fderiv] using (extDeriv_pullback hω smooth le_rfl)
+  change extDeriv (fun y => (form (L y)).compContinuousLinearMap L) x = _
+  simpa only [L.fderiv] using (extDeriv_pullback hω smooth le_rfl)
 
 theorem smooth_simplex (L : HSpace m →L[ℝ] HSpace n)
     (s : Simplex j (HSpace m)) (hs : IsSmoothSimplex s) :
@@ -49,6 +57,8 @@ theorem simplex_period (L : HSpace m →L[ℝ] HSpace n) (form : AmbientForm (HS
   apply setIntegral_congr_fun (W863SimplexSlice.closed_domain j).measurableSet
   intro x _
   have dg := (hg 1).differentiable one_ne_zero x
+  change form (L (g x)) (fun i => fderiv ℝ (L ∘ g) x (axis i)) =
+    pull L form (g x) (fun i => fderiv ℝ g x (axis i))
   rw [fderiv_comp x L.differentiableAt dg, L.fderiv]
   rfl
 
