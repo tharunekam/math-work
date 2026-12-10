@@ -2495,6 +2495,48 @@
         }
       ],
       "scope": "The prior FullSchurCellPalette failure blocked FullSchurCellCounts and OriginalFullSchurCellCounts. The December 9 successful TripleResidueCapacity check verifies only the local zero-residue capacity lemma; it does not certify these full Schur packing modules. No root theorem or publication claim."
+    },
+    "dec9_disjoint_pair_price_import_repair": {
+      "source_commit": "12fb5b8d314fde1e53a23089a74d706e76573c58",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/DisjointPairPrice.lean",
+      "source_blob": "9edcb292d4755ba4dc6cfd14d28ab6a537de17c9",
+      "prior_failure": {
+        "workflow_run": 48419011432,
+        "job": 148714858334,
+        "diagnosis": "DisjointPairPrice failed at line 14 with unknown tactic; OriginalDisjointPairWidth was blocked by that dependency. The source imported Init.Omega/Init.Data.Nat.Lemmas, which did not provide the tactic in the pinned closure."
+      },
+      "repair": "Replaced the narrow Init imports with public import Mathlib; no theorem statement or proof body changed.",
+      "verification": "Source write committed and branch readback pending. No pinned compiler success is claimed; workflow_dispatch is not exposed by the available GitHub connector, and the push event has not created a run.",
+      "adjacent_audit": {
+        "zero_cell_schur": {
+          "workflow_run": 48281063700,
+          "job": 148461047576,
+          "status": "SUCCESS",
+          "source_commit": "64fcfc6049dc918efdf9f50035d82ea6fe895b59",
+          "receipt": "research/lefttosolve/Erdos41.erdos_41/receipts/dec9-zero-cell-schur-pinned.txt",
+          "scope": "Local TripleResidueCapacity zero_lower/unit_upper only; not full Schur palette or root."
+        },
+        "full_schur_palette": {
+          "source_commit": "51f9eb9d6df61bf073e23e4af11476ba1a357879",
+          "prior_run": 48419011432,
+          "job": 148714858334,
+          "status": "FAILED",
+          "blocking_dependency": "DisjointPairPrice"
+        },
+        "rank17": {
+          "workflow_run": 47744252024,
+          "status": "SUCCESS",
+          "jobs": [
+            146382306814,
+            146382307057,
+            146382307070,
+            146382307109,
+            147206051930
+          ],
+          "scope": "Four exhaustive shards and tally; no new search rerun."
+        }
+      },
+      "root_status": "Unresolved; no full zero-hole proof, no genuine infinite counterexample, no upstream root PR."
     }
   }
 }
