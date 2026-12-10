@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261210t0907z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-10T09:13:00Z",
+  "updated_at": "2026-12-10T09:23:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Independently audit primitive quotient and path/cycle proof; investigate small-prime or unrestricted period families and pointwise full-target directions. Do not repeat existing ECPP or finite ranges.",
+  "next_action": "Independently review both new packets; try arbitrary small nonsplit cycles, higher intersection degree, unbounded exponent at fixed support prime, or a new full-target direction. No duplicate numerical ranges or ECPP.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 42: primitive Lucas cyclotomic capacity bounds replace full Lucas estimates, eliminate support-cardinality restriction, improve max-degree-two cycle avoidance to strict 1/4 and minimum squarefree two-support prime 1812. Written and exact arithmetic replay; full conjecture unresolved.",
+  "research_checkpoint": "Generation 42: primitive all-core cyclotomic capacity; degree-two squarefree support families at D=6 with all primes >=5 (two charged singleton groups); nonsplit cycles at D=12 with minimum support prime 719; arbitrary even cores under core and weighted group criteria. Two packets, exact arithmetic replays. Full conjecture unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "Structural progression admissibility, written deduction and exact arithmetic replay; no independent analytical review or Lean verification of generation 42.",
+  "theory_checkpoint": "Written structural progression admissibility, independently replayed arithmetic; no independent analytical review or Lean verification of generation 42.",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -217,7 +217,7 @@
     "cause": "unresolved; no usable complete log",
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/cancelled-47423765409.json"
   },
-  "operations_last_heartbeat": "66e26593bd29fa9f29371885d7f3c302e9fd17c4",
+  "operations_last_heartbeat": "88e99fb5deade6104c9a10cacbbdb44447fca50a",
   "finite_progression_union": {
     "distinct_integers": 3149727524,
     "recorded_minimum_distinct_prime_shifts": 3,
@@ -2278,5 +2278,78 @@
     "limitations": "General support-size restriction removed but nonzero periods still divide 30 times powers of primes >=7; local lemma budget or path/cycle condition required. No universal proof. No independent analytical review or Lean verification.",
     "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation42-primitive-cycles/README.md",
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation42-primitive-cycles/RECEIPT.json"
+  },
+  "generation42_small_cycles_all_cores": {
+    "generation": 42,
+    "run_id": "w39-recovery-20261210t0907z",
+    "parent": "c248da3915cad0e03c6ad99dbd7d9c085aed7b1a",
+    "claim_commit": "66e26593bd29fa9f29371885d7f3c302e9fd17c4",
+    "heartbeat_commit": "88e99fb5deade6104c9a10cacbbdb44447fca50a",
+    "heartbeat_planner": {
+      "run": 48512921853,
+      "artifact": 16386164359,
+      "artifact_sha256": "5fd369781043ca8a0c2b5fba07e69c1d2341294137ff337abcb1a0df067fa415",
+      "original_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+      "operations_base": "2fbced64719eb46f14e80ff5e35d0c0bb1270a06",
+      "operations_blob": "4ff28880d6085a65a22242e7ccd9068aa63a892a",
+      "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+      "legacy_blob": "e25c4a4e52e82a31bdee050509e23ccf631862fd",
+      "new_blob": "7492c641e9d19b2b177a8a22320b16228e08e3fb",
+      "expires_at": "2026-12-10T10:47:03.880570Z"
+    },
+    "scope": "Structural progression admissibility, not pointwise positivity",
+    "root_proved": false,
+    "lean_verified": false,
+    "independent_analytical_review": false,
+    "commands": [
+      "python verify.py > verify.log",
+      "python cross.py > cross.log"
+    ],
+    "exit_codes": [
+      0,
+      0
+    ],
+    "primitive_rows": 66,
+    "quotient_digest": "d7d9fd339a37afc1cc09931685383f10b1f0ba1107f316a161ba8cb459952e19",
+    "small_quotient_factorizations": 11,
+    "core_factorizations_and_histograms": 16,
+    "both_parity_cores": [
+      6,
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      84,
+      96,
+      120,
+      180
+    ],
+    "even_only_cores": [
+      144,
+      240,
+      360
+    ],
+    "D6_squarefree_support_minimum_prime": 5,
+    "D12_squarefree_two_support_threshold": 719,
+    "git_blobs": {
+      "verify.py": "93fa6027ea5ebac5d2a0561fb77b074282b0edc5",
+      "cross.py": "0e94d42ee04c06ff8d6a0661909561ba2c1477b1",
+      "verify.log": "c739588ca0b8f13655eafd42a327a1c80214d24c",
+      "cross.log": "a8b3640504ad6e160883abc62584cf935c61917f",
+      "README.md": "69203c09e24b31a95365227b3a75b9ab28928285"
+    },
+    "sha256": {
+      "verify.py": "404964164385c2d9fecbb3d7ca2e03fc768ea80601a6c97a1e432cef1cde90e7",
+      "cross.py": "16cdfd12a6a987268952a26502d5f2ec705d6de9747e470231bf744664cb4d59",
+      "verify.log": "21cbfdbeaf30ce528e8f7d48e2850bbd927bd2be413cd94693edc5f07ace4aa3",
+      "cross.log": "d45b1d1b141861ef3b40b21c035ea4c8a7fa105997a6759a2b8e79cacea66c3b"
+    },
+    "limitations": "D6 small-prime theorem squarefree with maximum intersection degree two; nonsplit arbitrary core theorem subject to core and quantitative group conditions. No independent analytical review or Lean check. No universal proof.",
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation42-small-cycles-all-cores/README.md",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation42-small-cycles-all-cores/RECEIPT.json"
   }
 }
