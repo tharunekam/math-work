@@ -1,4 +1,5 @@
 import FleetHelpers.PhysicalTypePatternCount
+import Mathlib.Tactic.Ring
 
 /-! Exact inclusion-exclusion for two repeated fibres with a singleton.
 The forbidden choices at each root depend on the chosen singleton.
@@ -39,13 +40,14 @@ theorem singleton_codes_balance (S : Finset Z) (P : Finset A) (Q : Finset B)
       (∑ z ∈ S, P.card * (Y z).card) =
       S.card * (P.card * Q.card) + ∑ z ∈ S, (X z).card * (Y z).card := by
   classical
-  have h := sum_congr (s := S) rfl
+  have h := sum_congr (s₁ := S) (s₂ := S) rfl
     (fun z hz => singleton_choice_balance P (X z) Q (Y z) (hx z hz) (hy z hz))
   simp only [sum_add_distrib, sum_const, nsmul_eq_mul] at h
   simpa only [singletonCodes, card_sigma] using h
 
 variable {V W : Type*} [Fintype V] [DecidableEq V] [DecidableEq W]
 
+omit [Fintype V] in
 /-- For a fixed repeated pair and a unique singleton colour different
 from both roots, a physical union recovers its first fibre. -/
 theorem recover_insert_left (f : V → W) (i j : W) (z : V)
@@ -65,6 +67,7 @@ theorem recover_insert_left (f : V → W) (i j : W) (z : V)
   · intro h
     exact ij (h.symm.trans (hq v hv))
 
+omit [Fintype V] in
 /-- The companion singleton is also recovered once both fibres are known. -/
 theorem recover_insert_singleton (f : V → W) (i j : W) (z : V)
     (P Q : Finset V) (zi : f z ≠ i) (zj : f z ≠ j)
