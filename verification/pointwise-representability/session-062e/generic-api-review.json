@@ -1,0 +1,94 @@
+{
+  "session_id": "sess-20261210-0106-062e",
+  "module": "lemmas/SunPrimeOrder062e.lean",
+  "source_git_blob": "f06e0d2b139dfcf0413512397dc9773011c443b0",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "imports": [
+    "Mathlib.Data.ZMod.Basic"
+  ],
+  "verification_status": "UNVERIFIED_CANDIDATE_AWAITING_HOSTED_COMPILER",
+  "api_review_status": "primary pinned source inspected; no compiler run is asserted",
+  "audit_theorems": [
+    "SunPrimeOrder062e.mul_pow_eq_mul_pow_iff_mod",
+    "SunPrimeOrder062e.mul_pow_eq_iff_residue",
+    "SunPrimeOrder062e.mul_pow_eq_empty_or_unique_residue",
+    "SunPrimeOrder062e.natCast_isUnit_of_prime_not_dvd",
+    "SunPrimeOrder062e.orderOf_pos_of_prime_not_dvd",
+    "SunPrimeOrder062e.prime_badExponent_iff_residue",
+    "SunPrimeOrder062e.prime_badExponent_empty_or_unique_residue"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "primary_api_references": [
+    {
+      "name": "IsUnit.mul_right_inj",
+      "path": "Mathlib/Algebra/Group/Units/Basic.lean",
+      "line": 299,
+      "blob": "1be6d4bfc6cae154060b80660e56ac8b0d483ef4",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/Units/Basic.lean#L299",
+      "excerpt": "theorem mul_right_inj (h : IsUnit a) : a * b = a * c ↔ b = c :=\n  let ⟨u, hu⟩ := h\n  hu ▸ u.mul_right_inj"
+    },
+    {
+      "name": "IsOfFinOrder.orderOf_pos",
+      "path": "Mathlib/GroupTheory/OrderOfElement.lean",
+      "line": 196,
+      "blob": "7cd8b8787e1b1cf69e75a35ec4c0bfc18c980786",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/GroupTheory/OrderOfElement.lean#L196",
+      "excerpt": "protected lemma IsOfFinOrder.orderOf_pos (h : IsOfFinOrder x) : 0 < orderOf x :=\n  minimalPeriod_pos_of_mem_periodicPts h\n"
+    },
+    {
+      "name": "IsOfFinOrder.pow_inj_mod",
+      "path": "Mathlib/GroupTheory/OrderOfElement.lean",
+      "line": 600,
+      "blob": "7cd8b8787e1b1cf69e75a35ec4c0bfc18c980786",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/GroupTheory/OrderOfElement.lean#L600",
+      "excerpt": "lemma IsOfFinOrder.pow_inj_mod {n m : ℕ} : x ^ n = x ^ m ↔ n % orderOf x = m % orderOf x :=\n  hx.pow_eq_pow_iff_modEq\n"
+    },
+    {
+      "name": "IsUnit.isOfFinOrder",
+      "path": "Mathlib/GroupTheory/OrderOfElement.lean",
+      "line": 1037,
+      "blob": "7cd8b8787e1b1cf69e75a35ec4c0bfc18c980786",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/GroupTheory/OrderOfElement.lean#L1037",
+      "excerpt": "alias ⟨_, IsUnit.isOfFinOrder⟩ := isOfFinOrder_iff_isUnit\n\nlemma orderOf_eq_zero_iff_eq_zero {G₀ : Type*} [GroupWithZero G₀] [Finite G₀] {a : G₀} :"
+    },
+    {
+      "name": "ZMod.isUnit_iff_coprime",
+      "path": "Mathlib/Data/ZMod/Basic.lean",
+      "line": 809,
+      "blob": "9049c491aa452af92b1833707270bc914c7d0d4e",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/ZMod/Basic.lean#L809",
+      "excerpt": "lemma isUnit_iff_coprime (m n : ℕ) : IsUnit (m : ZMod n) ↔ m.Coprime n := by\n  refine ⟨fun H ↦ ?_, fun H ↦ (unitOfCoprime m H).isUnit⟩\n  have H' := val_coe_unit_coprime H.unit"
+    },
+    {
+      "name": "ZMod.fintype",
+      "path": "Mathlib/Data/ZMod/Defs.lean",
+      "line": 158,
+      "blob": "00e5d929d5bce71597e83ab248cf874af18d7818",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/ZMod/Defs.lean#L158",
+      "excerpt": "instance fintype : ∀ (n : ℕ) [NeZero n], Fintype (ZMod n)\n  | 0, h => (h.ne _ rfl).elim\n  | n + 1, _ => Fin.fintype (n + 1)"
+    },
+    {
+      "name": "Nat.Prime.ne_zero",
+      "path": "Mathlib/Data/Nat/Prime/Defs.lean",
+      "line": 66,
+      "blob": "5a4bb9cd22784d65a0ade53b88c3641f38c19f85",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Prime/Defs.lean#L66",
+      "excerpt": "theorem Prime.ne_zero {n : ℕ} (h : Prime n) : n ≠ 0 :=\n  Irreducible.ne_zero h\n"
+    },
+    {
+      "name": "Nat.Prime.coprime_iff_not_dvd",
+      "path": "Mathlib/Data/Nat/Prime/Defs.lean",
+      "line": 418,
+      "blob": "5a4bb9cd22784d65a0ade53b88c3641f38c19f85",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Prime/Defs.lean#L418",
+      "excerpt": "theorem Prime.coprime_iff_not_dvd {p n : ℕ} (pp : Prime p) : Coprime p n ↔ ¬p ∣ n :=\n  ⟨fun co d => pp.not_dvd_one <| co.dvd_of_dvd_mul_left (by simp [d]), fun nd =>\n    coprime_of_dvd fun _ m2 mp => ((prime_dvd_prime_iff_eq m2 pp).1 mp).symm ▸ nd⟩"
+    }
+  ],
+  "attribution": "Formalizes the fixed-prime residue-class step of sess-20261208-1450-91c7b2's original prime-order peeling argument. Does not solve registered H2 or the root conjecture.",
+  "host_note": "Local source write completed, then executor recovery disabled process creation. The immutable GitHub blob preserves exact submitted candidate bytes."
+}
