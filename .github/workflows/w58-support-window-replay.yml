@@ -1,11 +1,11 @@
-name: W58 temporal cut and recycled deletion localization replay
+name: W58 minimum first-touch endpoint compression replay
 on:
   push:
     branches: [verify/w58-support-window-20261208]
     paths:
       - .github/workflows/w58-support-window-replay.yml
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/temporal_recycled_deletion_localization.js
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/temporal_recycled_deletion_localization.json
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/minimum_first_touch_endpoint.js
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/minimum_first_touch_endpoint.json
 permissions:
   contents: read
 jobs:
@@ -26,12 +26,12 @@ jobs:
       - name: Check pins and replay exact integer arithmetic
         shell: pwsh
         run: |
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/temporal_recycled_deletion_localization.js') -ne '111ba93f4c5da75b2fa7b388c2877cde9dd74bfd') { throw 'source pin mismatch' }
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/temporal_recycled_deletion_localization.json') -ne '7c480c52f08b114b6cfe88e1c6a712f5f75d8e31') { throw 'expected pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/minimum_first_touch_endpoint.js') -ne 'f4b97d9e8ef794ded08a92a33fe2721429a9977c') { throw 'source pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/minimum_first_touch_endpoint.json') -ne 'c5507ff78cbeb7345f8658f83494c15a7db68b3e') { throw 'expected pin mismatch' }
           node --version
           $receipt = Join-Path $env:RUNNER_TEMP 'w58-conflict-degree'
           New-Item -Type Directory $receipt | Out-Null
-          $names = @('temporal_recycled_deletion_localization')
+          $names = @('minimum_first_touch_endpoint')
           foreach ($name in $names) {
             $source = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.js'
             $expected = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.json'
