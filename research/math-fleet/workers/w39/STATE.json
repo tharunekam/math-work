@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261210t2006z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-10T20:14:19.398Z",
+  "updated_at": "2026-12-10T20:20:53.634Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Continue full pointwise proof or counterexample-directed searches in new disjoint ranges. Investigate local distortion bounds, not repeat completed ECPP or selected classes.",
+  "next_action": "Pursue complete pointwise proof or counterexample. Explore projected first-failure guards in nonredundant coupled-period families and genuinely new numerical ranges; do not repeat ECPP or completed classes.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation52 exact 169257 selected feasible lifts in new 7e18–8e18 band; wheel1021, 4096 classes, minimum seven; root unresolved.",
+  "research_checkpoint": "Generation52 exact 169257 selected lifts plus guarded first-failure theorem and exact 20-prime wheel; full conjecture unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "Written local union-fiber distortion certificate with exact independent arithmetic replay; not independent analytical review or Lean.",
+  "theory_checkpoint": "Generation52 guarded first-failure sequential distortion with projected prefix guards; strict fixed-order comparison on exact 20-prime wheel; not Lean or full proof.",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -3968,5 +3968,76 @@
     "expected_blob": "f783356ec7dd5aa0ec8c96b7eaaf71572c67c2a8",
     "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
     "proposal_blob": "85505f63b9fcf59049a9d6152dbee195885011bb"
+  },
+  "generation52_guarded_first_failure": {
+    "generation": 52,
+    "run_id": "w39-recovery-20261210t2006z",
+    "claim_commit": "784d52211b03ab03373aa7737fd4ff695cf3660e",
+    "parent": "b60b9fcf266bc10857e080e315346bfb17753f1c",
+    "scope": "Written guarded first-failure restricted progression criterion and exact 20-prime wheel",
+    "execution": "Primary and independent audit functions both executed twice after correcting initial count assertion; exact executable function source archived",
+    "git_blobs": {
+      "verify.mjs": "44d6d83e464f72c8a17d7c7a850cb54c73c991f5",
+      "result.json": "31af4e3f21018fe6f46cf07f0c364074b4960615",
+      "README.md": "51fa5fc43db1f30e2e760a8afaf3aea6b9050f32"
+    },
+    "primary": {
+      "checks": 476,
+      "total": 288,
+      "avoid": 14,
+      "union": 522,
+      "first": {
+        "5": 144,
+        "7": 120,
+        "13": 10
+      }
+    },
+    "audit": {
+      "status": "PASS",
+      "checks": 5760,
+      "total": 288,
+      "avoid": 14,
+      "union": 522,
+      "first": {
+        "5": 144,
+        "7": 120,
+        "13": 10
+      },
+      "exclusive": [
+        14,
+        14,
+        7,
+        7,
+        7,
+        7,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "guard13": [
+        2
+      ],
+      "earliest_full_fiber_assignments": 72,
+      "certified": "7/144",
+      "original_fixed_order": "raw distorted hard-event sum >= 1 for every delta"
+    },
+    "root_proved": false,
+    "lean_verified": false,
+    "independent_analytical_review": false,
+    "limitations": "Fixed-order strict comparison for original raw probability sum, not arbitrary regrouping or redundant-event removal; example contains redundant pair atoms",
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation52-guarded-first-failure/README.md",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation52-guarded-first-failure/RECEIPT.json",
+    "receipt_blob": "d3773234cb6bba08a949bb745eeba87ebf510df9"
   }
 }
