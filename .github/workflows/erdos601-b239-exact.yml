@@ -1,0 +1,147 @@
+name: E601 b239 exact full graph repair
+on:
+  push:
+    branches: [swarm/problem-Erdos601.erdos_601]
+    paths:
+      - '.github/workflows/erdos601-b239-exact.yml'
+permissions:
+  contents: read
+concurrency:
+  group: erdos601-b239-exact-full-graph
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 140
+    env:
+      PROOF_SHA: df01ae97c719bb50a537574cd864fbdf64811937
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      CANONICAL: 52009956837f8ded82f9617c63135d1970e70f92
+      SOURCE: research/lefttosolve/erdos-601/ordinal-quotients-and-intervals
+    steps:
+      - name: Check out the exact proposed head
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.PROOF_SHA }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/erdos-601/ordinal-quotients-and-intervals/
+            /research/lefttosolve/erdos-601/verified-ordinal-families/Ray.lean
+            /research/lefttosolve/erdos-601/verified-ordinal-families/HomogeneousPairs.lean
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+            /.github/workflows/erdos601-ordinal-quotients-and-intervals.yml
+      - name: Check out the exact homogeneous order-copy lemmas
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 281be261ec496f71e689f062e69a2961deef9ca5
+          path: point-evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/erdos-601/point-partitions/
+      - name: Check out the pinned Hajnal free-set proof
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5bfa86972206d6a3ac46e065ae04dbdabf09b300
+          path: hajnal-evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/erdos-601/ordinal-sums-and-set-mappings/
+      - name: Check out the pinned indexed set-mapping prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 12e4992bdd671bbcabd7e56ae7d11708edd78d48
+          path: ranked-evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w852/ranked/
+      - name: Check out the accepted EHM donor and catalogue
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/catalog.json
+            /proofs/Erdos601.erdos_601.variants.erdos_hajnal_milner_1970.lean
+      - name: Check out the registered Formal Conjectures version
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Restore the pinned Lean compiler and mathlib cache
+        run: |
+          set -euo pipefail
+          mkdir -p result stage
+          test "$(git -C evidence rev-parse HEAD)" = "$PROOF_SHA"
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1 || { tail -80 result/cache.log; exit 1; }
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          (cd formal && lake env printenv LEAN_PATH) >result/lean-path.txt
+          (cd formal && elan which lean) >result/lean-exe.txt
+          echo "$PROOF_SHA" >result/worker-source-commit.txt
+      - name: Rebuild the registered statement and the immutable donor proof
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          donor=canonical/proofs/Erdos601.erdos_601.variants.erdos_hajnal_milner_1970.lean
+          echo "e8deff443595e3d23dc152b2392bfc0adcd11ea39ecbf42e931457ce908c3865  $donor" | sha256sum --check
+          cp "$donor" formal/CanonicalEHM.lean
+          (
+            cd formal
+            lake build +FormalConjecturesUtil
+            mkdir -p .lake/build/lib/lean/FormalConjectures/ErdosProblems
+            lake env lean -o .lake/build/lib/lean/FormalConjectures/ErdosProblems/601.olean FormalConjectures/ErdosProblems/601.lean
+            lake env lean -j1 -DElab.async=false -o ../stage/CanonicalEHM.olean CanonicalEHM.lean
+          ) >result/canonical.log 2>&1 || { tail -100 result/canonical.log; exit 1; }
+          test -s stage/CanonicalEHM.olean
+          sha256sum "$donor" stage/CanonicalEHM.olean >result/donor-hashes.txt
+      - name: Check the source manifest and all proof dependencies
+        run: |
+          set -euo pipefail
+          cp evidence/"$SOURCE"/*.lean stage/
+          cp evidence/research/lefttosolve/erdos-601/verified-ordinal-families/{Ray,HomogeneousPairs}.lean stage/
+          cp point-evidence/research/lefttosolve/erdos-601/point-partitions/{FiberwiseLex,ConstantOrderCopy,HomogeneousOrdinalProducts}.lean stage/
+          test "$(git -C hajnal-evidence rev-parse HEAD)" = 5bfa86972206d6a3ac46e065ae04dbdabf09b300
+          cp hajnal-evidence/research/lefttosolve/erdos-601/ordinal-sums-and-set-mappings/{BoundedFreeReservoir.lean,BoundedFreeUnion.lean,BoundedMapFreeSet.lean,CountableForwardHull.lean,CountableMapColoring.lean,CountableMapFreeSet.lean,HajnalBoundedFreeSet.lean,IndexedMapColoring.lean,FinitelyEnumeratedColoring.lean,SingularFreeReservoir.lean,SingularFreeRows.lean,SingularMappingCardinals.lean} stage/
+          test "$(git -C ranked-evidence rev-parse HEAD)" = 12e4992bdd671bbcabd7e56ae7d11708edd78d48
+          cp ranked-evidence/research/math-fleet/workers/w852/ranked/{IndexedMapPresentation.lean,SingularMappingBounds.lean,SingularMappingDiagonal.lean,SingularMappingTransport.lean,WellFoundedColoring.lean} stage/
+          (cd stage && sha256sum --check ../evidence/"$SOURCE"/sources.sha256)
+          # Preserve the exact inputs as evidence; the original checker remains unchanged.
+          mkdir -p result/sources
+          cp stage/*.lean result/sources/
+          cp evidence/"$SOURCE"/check.py result/original-check.py
+          cp evidence/"$SOURCE"/sources.sha256 result/sources.sha256
+          cp evidence/.github/workflows/erdos601-ordinal-quotients-and-intervals.yml result/source-workflow.yml
+          cp canonical/proofs/Erdos601.erdos_601.variants.erdos_hajnal_milner_1970.lean result/CanonicalEHM.lean
+          git -C evidence cat-file commit "$PROOF_SHA" >result/source-commit-object.txt
+          git -C evidence rev-parse "$PROOF_SHA:$SOURCE/check.py" >result/checker-blob.txt
+          echo "ef5bbf10d80944c0fbdf52650cf9ac39577d6e62c23d03fc2779e9c06d5475d8  result/original-check.py" | sha256sum --check
+          # check.py scans every staged source before building its import graph.
+          python3 -I -u evidence/"$SOURCE"/check.py CanonicalDonorAudit OrdinalClassificationReduction PrincipalIntervalReflection EHMBoundaryInterval IndependentSpectrum UncountableDegreeCore CardinalRemainderClassification SingularNeighborhoodUnions CardinalThresholdContinuity TerminalDegreeThreshold FiniteDegreeClassification DisjointChromaticObstructions CompleteBranchingTrees RegularCardinalDegreeCore MixedCardinalProducts RaylessInductionCriterion RaylessListColoring PackingPrincipalForests FirstPrincipalDegreeLoss FixedPrefixPartition FiniteOrdinalLabelPartition RaylessUniversalityCardinals CanonicalPointCofinality FiniteReservoirClassification MartinOrdinalRows MartinMixedOrdinalSums FiniteOrdinalSumsZFC SeparatedRaylessReservoirs EHMInteractionCliques ExceptionalNeighbors EHMInteractionPacking ConnectedPortRows EHMPortComponents AlephOneStarRows RowGraphRepresentation InteractionGraphColoring PrescribedRowThreshold RowWidthClasses FiniteWidthUniversality OrderedIndependentRowSections FiniteCoverOrdinalClassification InfiniteInducedMatchingDuality CountablePatternObstruction ConnectedFinitePatternPacking VertexCriticalObstructions
+      - name: Preserve commands, exact source hashes, compiler output, axiom lists and exit codes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos601-b239-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 45

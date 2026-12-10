@@ -1,0 +1,51 @@
+--- a/research/lefttosolve/erdos-601/ordinal-quotients-and-intervals/BoundedForestUniversality.lean
++++ b/research/lefttosolve/erdos-601/ordinal-quotients-and-intervals/BoundedForestUniversality.lean
+@@ -30,7 +30,7 @@
+     omega
+   obtain ⟨key,inj,precedes,short⟩ := forest_order_key OMA.Erdos601EHM.countable_Iic_omega1 code parent level lower
+   let _ : LinearOrder X := LinearOrder.lift' key inj
+-  let _ : WellFoundedLT X := InvImage.wf key wellFounded_lt
++  let _ : WellFoundedLT X := ⟨InvImage.wf key wellFounded_lt⟩
+   exact embed_scheduled_forest_in_degree_layers short G parent remaining precedes height roots D forbid
+ 
+ /-- Each rayless graph missing a full independent copy on an
+--- a/research/lefttosolve/erdos-601/ordinal-quotients-and-intervals/PackingSmallBlocks.lean
++++ b/research/lefttosolve/erdos-601/ordinal-quotients-and-intervals/PackingSmallBlocks.lean
+@@ -20,7 +20,7 @@
+   classical
+   obtain ⟨key,inj,prior⟩ := schedule_small_blocks_at_infinite_cardinal infinite indices B small
+   let _ : LinearOrder I := LinearOrder.lift' key inj
+-  let _ : WellFoundedLT I := InvImage.wf key wellFounded_lt
++  let _ : WellFoundedLT I := ⟨InvImage.wf key wellFounded_lt⟩
+   have available (i : I) (prev : ∀ j, j < i → B j → V) :
+       ∃ f : B i → V, Function.Injective f ∧ P i f ∧ (∀ x, f x ∉ D) ∧
+         ∀ x j (h : j < i) y, f x ≠ prev j h y := by
+--- a/research/lefttosolve/erdos-601/ordinal-quotients-and-intervals/ShortComponentReduction.lean
++++ b/research/lefttosolve/erdos-601/ordinal-quotients-and-intervals/ShortComponentReduction.lean
+@@ -1,5 +1,6 @@
+ import RaylessComponentInduction
+ import DisjointChromaticObstructions
++import LocallyCountableOrdinals
+ 
+ /-! # Reduction to components of smaller order type -/
+ 
+--- a/research/lefttosolve/erdos-601/ordinal-quotients-and-intervals/CountablePointPartitions.lean
++++ b/research/lefttosolve/erdos-601/ordinal-quotients-and-intervals/CountablePointPartitions.lean
+@@ -1,5 +1,6 @@
+ import RaylessNatColoring
+ import PrincipalChromaticObstructions
++import LocallyCountableOrdinals
+ 
+ /-! # Countable point colorings of well-orders -/
+ 
+--- a/research/lefttosolve/erdos-601/ordinal-quotients-and-intervals/CardinalForestUniversality.lean
++++ b/research/lefttosolve/erdos-601/ordinal-quotients-and-intervals/CardinalForestUniversality.lean
+@@ -27,7 +27,7 @@
+   obtain ⟨code⟩ := (Cardinal.le_def X K).mp (by simpa only [K,Cardinal.mk_toType,Cardinal.card_ord] using small)
+   obtain ⟨key,inj,precedes,short⟩ := cardinal_forest_order_key (mk_Iic_initial_lt κ inf) code parent level lower
+   let _ : LinearOrder X := LinearOrder.lift' key inj
+-  let _ : WellFoundedLT X := InvImage.wf key wellFounded_lt
++  let _ : WellFoundedLT X := ⟨InvImage.wf key wellFounded_lt⟩
+   exact embed_scheduled_forest_cardinal_layers inf short G parent remaining precedes height roots D forbid
+ 
+ /-- Every regular κ up to the carrier size is a forest universality
