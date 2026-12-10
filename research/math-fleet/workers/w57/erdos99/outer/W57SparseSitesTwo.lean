@@ -1,7 +1,7 @@
 import W57PocketExchange
 import Mathlib.Analysis.Convex.StrictConvexSpace
 
-open Set Metric
+open Set Metric EuclideanGeometry
 open scoped Classical BigOperators
 
 namespace W57.SparseSitesTwo
