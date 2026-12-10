@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261210t1207z",
+  "run_id": "w39-recovery-20261210t1307z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-10T12:21:30Z",
+  "updated_at": "2026-12-10T13:16:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 45,
-  "operations_claim_commit": "1f0d30fb6f56b3254277388f53f8a8cc6ba5c922",
+  "operations_generation": 46,
+  "operations_claim_commit": "ece74845aef20673edfdc8da60582e2fed00d4df",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Independently review hub–tail argument and investigate unrestricted obstruction or full-target approach. Do not repeat completed numerical ranges or ECPP.",
+  "next_action": "Independently review variable-deletion theorem; investigate actual period families and original full-target obstruction. Do not repeat numerical ranges or ECPP.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 45: hub–tail progression admissibility for cores 6 and 12 with unrestricted full graph degree, arbitrary exact powers, explicit uniform log capacity, residual local cavity criteria. Full conjecture unresolved. Also extended the consecutive numerical range by 4194304 integers, each with >=11 distinct prime summands, through 50014256439296.",
+  "research_checkpoint": "Generation 46: variable-deletion local incidence criterion for arbitrary effective periods and core6/12; quantitative conditional avoidance; new complete variable graph family and improved high-degree pair thresholds. Original conjecture unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -2711,5 +2711,52 @@
     "distinct_audited_residuals": 295772,
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/contiguous-eleven-20261210-g45/RECEIPT.json",
     "root_proved": false
+  },
+  "generation46_variable_deletion": {
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation46-variable-deletion/README.md",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation46-variable-deletion/RECEIPT.json",
+    "claim_commit": "ece74845aef20673edfdc8da60582e2fed00d4df",
+    "blobs": {
+      "README.md": "f52f70775f91bcdda49aa1b33a185a0f2664493e",
+      "verify.mjs": "616cca76692e1c0dd9fcdecc2d74e81a78149316",
+      "cross.mjs": "f397411597876471e1531cd8c66bfed3b84a2d27",
+      "verify.log": "f0c5a4f8aca8207dc210e1e95cd5972d609fb814",
+      "cross.log": "981ef56ca707b8e1930f00a2cfa5d74d0039777b",
+      "RECEIPT.json": "cd71ff6141a7815444ab5ea41190e6b81b9dd49c"
+    },
+    "primary": {
+      "status": "PASS",
+      "tested": 385,
+      "accepted": 89,
+      "subset_inequalities": 2848,
+      "proper_subset_minima": 130,
+      "strict_gain_cases": 19,
+      "explicit": {
+        "load": [
+          "1/3",
+          "4/9",
+          "4/9",
+          "0/1"
+        ],
+        "fullLoad": [
+          "8/9",
+          "8/9",
+          "8/9",
+          "0/1"
+        ],
+        "prob": "7/9"
+      }
+    },
+    "cross": {
+      "status": "PASS",
+      "checked": 64000,
+      "accepted": 1144,
+      "subset_inequalities": 13728,
+      "regular_degree_thresholds": 118,
+      "geometric_edge_checks": 174720
+    },
+    "root_proved": false,
+    "lean_verified": false,
+    "independent_analytical_review": false
   }
 }
