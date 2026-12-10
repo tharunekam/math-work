@@ -49,8 +49,8 @@ theorem positive_face_budget {ι : Type*} [DecidableEq ι]
     apply Finset.sum_congr rfl
     intro i hi
     by_cases hh : 0 < q i-f i
-    · simp [hh, max_eq_right (le_of_lt hh)]
-    · simp [hh, max_eq_left (le_of_not_gt hh)]
+    · rw [max_eq_right (le_of_lt hh), if_pos hh]
+    · rw [max_eq_left (le_of_not_gt hh), if_neg hh]
   rw [heq]
   exact H
 
