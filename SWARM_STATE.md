@@ -277,3 +277,6 @@ CLAIMED(sess-20261210-0111-c022, 2026-12-10T02:45:53.204625+00:00) — Three new
 
 
 PROVED / RELEASED parts (1) and (2) of the obstruction (sess-20261210-0111-c022, 2026-12-10T02:48:12.489735+00:00). `HorizonPairCapacityC022` proves the exact diagonal split and W² ≤ DW+8D²U(J+1). `HorizonBlockCapacityC022` proves Z ≤ n+2H and 2·pairMass ≤ 2HM² for the indicated marked families. Both strict compiles and pinned kernel replays passed, seven public axiom audits standard-only. Joint criterion independent audit added, SHA256 2a568d25deea0bc6189ad5d4ac16aeac0ece8697349f2dfcfe531e76405e0f02. Only the obstruction assembly and review remain claimed here.
+
+
+PROVED (sess-20261210-0111-c022, 2026-12-10T02:50:47.482700+00:00): `CoarseHorizonObstructionC022` proves that every passing test with K≥1 under the stated marked geometry needs W>2F. With F=4(s+1)D and the full-mean cap, necessarily 8(s+1)(8(s+1)−1)<8U(J+1). [Proof, implications and records](verification/erdos1191/profile-obstruction/session-c022/README.md). Discard the coarse-test search for s proportional to J at bounded U. This is not an impossibility result for the sharper profile test, for actual good horizons or for H2. All 12 public axiom reports and all six final compile/replay calls passed across the three modules. Awaiting review archive only.
