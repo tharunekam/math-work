@@ -1,0 +1,100 @@
+name: Sun peeling core Lean and full fresh kernel checks a639
+
+on:
+  push:
+    branches:
+      - swarm/problem-OeisA308734.conjecture
+    paths:
+      - lemmas/SunDigitPeelingA639.lean
+      - lemmas/SunPeelingCertificateA639.lean
+      - verification/pointwise-representability/session-a639/runner.py
+      - .github/workflows/sun-peeling-a639.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core-kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      SUN_AUDIT_NAMES: >-
+        SunDigitPeelingA639.mem_surviving
+        SunDigitPeelingA639.countP_le_one_of_unique
+        SunDigitPeelingA639.blocked_count_le
+        SunDigitPeelingA639.surviving_length_lower
+        SunDigitPeelingA639.surviving_nodup
+        SunDigitPeelingA639.digit_survivors_bound
+        SunDigitPeelingA639.digit_survivor_exists
+        SunDigitPeelingA639.extensions_count
+        SunDigitPeelingA639.extensions_nodup
+        SunPeelingCertificateA639.peeling_verified
+        SunPeelingCertificateA639.table_sizes
+        SunPeelingCertificateA639.digit_budgets
+        SunPeelingCertificateA639.every_digit_has_spare
+        SunPeelingCertificateA639.exact_charge_total
+        SunPeelingCertificateA639.exact_period
+        SunPeelingCertificateA639.core_period
+        SunPeelingCertificateA639.all_table_moduli_divide
+        SunPeelingCertificateA639.core_moduli_divide
+        SunPeelingCertificateA639.exact_axis_lower_bounds
+        SunPeelingCertificateA639.core_budget_identity
+        SunPeelingCertificateA639.core_budget_strict
+        SunPeelingCertificateA639.exact_restoration_factor
+        SunPeelingCertificateA639.positive_bound
+    steps:
+      - name: Check out the exact session proof and verifier files
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            lemmas/SunDigitPeelingA639.lean
+            lemmas/SunPeelingCertificateA639.lean
+            verification/pointwise-representability/session-a639
+          sparse-checkout-cone-mode: false
+      - name: Validate the runner and bind the exact source commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p sun-receipts
+          python3 -m py_compile verification/pointwise-representability/session-a639/runner.py
+          git rev-parse HEAD > sun-receipts/harness-commit.txt
+          sha256sum lemmas/SunDigitPeelingA639.lean lemmas/SunPeelingCertificateA639.lean \
+            verification/pointwise-representability/session-a639/runner.py > sun-receipts/source-sha256.txt
+      - name: Install SHA256-pinned Lean 4.33.1 and leanchecker
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee sun-receipts/install.stdout) 2> >(tee sun-receipts/install.stderr >&2)
+          curl --fail --location --retry 4 --max-time 600 \
+            --output "$RUNNER_TEMP/sun-lean.tar.zst" \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 \
+            "$RUNNER_TEMP/sun-lean.tar.zst" | sha256sum --check -
+          tar --zstd -xf "$RUNNER_TEMP/sun-lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/sun-lean.tar.zst"
+          test -x "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          test -x "$RUNNER_TEMP/lean-4.33.1-linux/bin/leanchecker"
+      - name: Compile with fatal warnings then replay every declaration from a fresh kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 verification/pointwise-representability/session-a639/runner.py \
+            --lean-root "$RUNNER_TEMP/lean-4.33.1-linux" \
+            --checkout "$GITHUB_WORKSPACE" \
+            --results "$GITHUB_WORKSPACE/sun-receipts"
+      - name: Preserve full source, objects, axiom audits and replay logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sun-peeling-core-kernel-a639
+          path: sun-receipts
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Require all complete core checks
+        if: always()
+        shell: bash
+        run: |
+          python3 -c 'import json; d=json.load(open("sun-receipts/receipt.json")); assert d["state"] == "accepted"; assert len(d["sources"]) == 2; assert all(x["fresh_kernel_replay"] == "passed" for x in d["sources"]); assert set(d["named_axioms"]) == set(d["audit_names"])'
+
