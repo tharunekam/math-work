@@ -101,6 +101,10 @@ twins = root / "verification/session-a615/seven-distance/replay"
 targets = [(m, work/(m+".lean")) for m in ("SparseBounds","SparseRules")]
 for module in ["TwinStarts","TwinSemantics","TwinSwap","TwinScript"]:
     targets.append((module,twins/(module+".lean")))
+from packed import build
+groups = build(twins.parent/"twins.cpp",twins,results)
+assert len(groups)==13
+generated = [(k,Path(k+".lean")) for k in groups+["TwinReplay"]]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
     "status": "IN_PROGRESS",
@@ -111,7 +115,7 @@ receipt = {
     "worker_commit": os.environ.get("GITHUB_SHA"),
     "workflow_run": os.environ.get("GITHUB_RUN_ID"),
     "capsule_sha256": CAPSULE_SHA256,
-    "source_sha256": {name: digest(path) for name, path in targets},
+    "source_sha256": {name: digest(path) for name, path in targets+generated},
     "scope": "Nonbinary twin-tree search. Only the named declarations are checked.",
 }
 started = time.monotonic()
@@ -136,7 +140,25 @@ try:
                     print(json.dumps({"file": path.name, "content": path.read_text()}), flush=True)
     if failures:
         raise RuntimeError(str(failures))
-    receipt["status"] = "KERNEL_VERIFIED_HELPERS"
+    from concurrent.futures import ThreadPoolExecutor
+    def check(name):
+        source=Path(name+".lean")
+        shutil.copy2(source,results/source.name)
+        try:
+            pinned_programs.compile_module(name,source,results,timeout=4000)
+        finally:
+            p=results/(name+".stdout")
+            if p.exists():
+                print(json.dumps({"file":p.name,"content":p.read_text()}),flush=True)
+    # Check short traces first. Serialize the two largest jobs to keep
+    # the proof term cache within the runner memory allowance.
+    check(groups[-1])
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        list(workers.map(check, [g for g in groups[:-1] if g not in groups[1:3]]))
+    check(groups[1])
+    check(groups[2])
+    check("TwinReplay")
+    receipt["status"] = "KERNEL_VERIFIED_TWIN"
 except Exception as exc:
     receipt["status"] = "FAILED"
     receipt["error"] = str(exc)
