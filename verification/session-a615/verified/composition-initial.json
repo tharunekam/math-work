@@ -1,0 +1,48 @@
+{
+  "session_id": "sess-20261210-0059-a615",
+  "source_commit": "fc3d936d128020af854991adb0aa038b897ac8f0",
+  "run_id": 48453379648,
+  "job_id": 148834988428,
+  "artifact_id": 16357238658,
+  "artifact_sha256": "965ea46042d0400bce61f2f805de04fc228f10a49d953cd0423152efdaed34f2",
+  "status": "REJECTED_WARNINGS",
+  "outcomes": [
+    {
+      "module": "QuotedPackedKernel",
+      "status": "INCOMPLETE",
+      "seconds": 6.027673585999992,
+      "source_sha256": "48f308040e242b51253448ece84c7f166e616a365289dffdd92888b86ecb3fc0",
+      "source_bytes": 2020,
+      "nodes": 255,
+      "subtree_start": 7521,
+      "representation": "packed",
+      "split_depth": 0,
+      "detail": "QuotedPackedKernel: QuotedPackedKernel.lean:5:26: warning: Ambiguous namespace `Composition`: it is interpreted as `_root_.Cage70.Checker.Composition` because this `open` occurs inside `namespace Cage70.Checker`, while `_root_.Composition` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.Cage70.Checker.Composition`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.\n\nNote: This linter can be disabled with `set_option linter.ambiguousOpen false`\n'Cage70.Checker.benchmark' depends on axioms: [propext]\n'Cage70.Checker.benchmarkHasCertificate' depends on axioms: [propext]\n"
+    },
+    {
+      "module": "QuotedChunksKernel",
+      "status": "INCOMPLETE",
+      "seconds": 6.078567657000008,
+      "source_sha256": "9ce5fbe3f92f38f6354168e9b440b60e58df43afa80ae79b30dfd8fed5219bf9",
+      "source_bytes": 1989,
+      "nodes": 255,
+      "subtree_start": 7521,
+      "representation": "chunks",
+      "split_depth": 0,
+      "detail": "QuotedChunksKernel: QuotedChunksKernel.lean:5:26: warning: Ambiguous namespace `Composition`: it is interpreted as `_root_.Cage70.Checker.Composition` because this `open` occurs inside `namespace Cage70.Checker`, while `_root_.Composition` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.Cage70.Checker.Composition`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.\n\nNote: This linter can be disabled with `set_option linter.ambiguousOpen false`\n'Cage70.Checker.benchmark' depends on axioms: [propext]\n'Cage70.Checker.benchmarkHasCertificate' depends on axioms: [propext]\n"
+    },
+    {
+      "module": "QuotedChunksAux4",
+      "status": "INCOMPLETE",
+      "seconds": 9.036024974000014,
+      "source_sha256": "8ad240b37005e4fa641f33fc03489d96107c671438c43b9b02c03033c13ab213",
+      "source_bytes": 2100,
+      "nodes": 255,
+      "subtree_start": 7521,
+      "representation": "chunks",
+      "split_depth": 4,
+      "detail": "QuotedChunksAux4: QuotedChunksAux4.lean:5:26: warning: Ambiguous namespace `Composition`: it is interpreted as `_root_.Cage70.Checker.Composition` because this `open` occurs inside `namespace Cage70.Checker`, while `_root_.Composition` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.Cage70.Checker.Composition`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.\n\nNote: This linter can be disabled with `set_option linter.ambiguousOpen false`\nQuotedChunksAux4.lean:14:2: warning: Unused tactic linter: `iterate 4\n  all_goals\n    first\n    | apply Composition.andTrue\n    | skip` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n'Cage70.Checker.benchmark' depends on axioms: [propext]\n'Cage70.Checker.benchmarkHasCertificate' depends on axioms: [propext]\n"
+    }
+  ],
+  "analysis": "Quoted Nat and 32-token List Nat data both reached kernel proofs with only propext. The strict verifier rejected an ambiguous namespace warning. The bounded apply-only splitter made no progress and also produced an unused-tactic warning. These results are diagnostic, not accepted verification receipts. The follow-up qualifies the namespace and explicitly unfolds the outer checker before splitting, without weakening warning checks."
+}

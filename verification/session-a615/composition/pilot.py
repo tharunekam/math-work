@@ -65,7 +65,7 @@ for module, representation, split_depth in [
     ("QuotedChunksAux4", "chunks", 4),
 ]:
     lines = ["import CertificateEncoding", "import ClassifierChecked", "",
-             "namespace Cage70.Checker", "open CageWitness.Examples Composition", "",
+             "namespace Cage70.Checker", "open CageWitness.Examples _root_.Cage70.Checker.Composition", "",
              f"def benchmarkState : InputState := {state}"]
     if representation == "packed":
         lines += [f"def benchmarkData : Nat := eval% (packed ({build}))",
@@ -76,11 +76,13 @@ for module, representation, split_depth in [
     lines += ["", "set_option maxRecDepth 100000 in", "set_option maxHeartbeats 0 in",
               "theorem benchmark : checkSeed b c benchmarkCert benchmarkState = true := by"]
     if split_depth:
-        lines += [f"  iterate {split_depth}",
+        lines += ["  unfold checkSeed", f"  iterate {split_depth}",
                   "    all_goals",
                   "      first",
                   "      | apply Composition.andTrue",
+                  "      | (unfold check; apply Composition.andTrue)",
                   "      | skip",
+                  "  fail_if_success guard_goal_nums 1",
                   "  all_goals as_aux_lemma => decide +kernel"]
     else:
         lines += ["  decide +kernel"]

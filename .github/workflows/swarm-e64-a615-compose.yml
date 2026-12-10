@@ -23,12 +23,23 @@ jobs:
             lemmas
             verification/session-a615/composition
             research/math-fleet/workers/w878/search
+            research/math-fleet/workers/w878/proofs
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 5c8e543698dac4a9b99ae888597bfa4a4db323d1
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+            reductions
       - name: Install the original exact Lean and Mathlib release
         working-directory: formal
         shell: bash
@@ -64,6 +75,17 @@ jobs:
             --encoding-helper ../evidence/verification/session-a615/composition/CertificateEncoding.lean \
             --fixture ../evidence/verification/session-a615/composition/fixture.json \
             2>&1 | tee results/compiler.log
+      - name: Run the unchanged upstream static gate for native data quotation
+        if: always()
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 ../evidence/verification/session-a615/composition/static_gate.py \
+            --upstream ../upstream \
+            --baseline ../evidence/research/math-fleet/workers/w878/proofs/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2.lean \
+            --helper ../evidence/verification/session-a615/composition/CertificateEncoding.lean \
+            --results results 2>&1 | tee results/static-gate.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
