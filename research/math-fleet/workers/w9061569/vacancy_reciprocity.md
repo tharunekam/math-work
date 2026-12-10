@@ -44,3 +44,25 @@ For a clean V0 row the same equations imply p*n=p+u-1-n0-l0; since p>u-1 this gi
 The upper bound follows from the clean V0 row restriction and bounded degree of unclean V0. Since u>=5, (u-1)(u-3)>u-1. Contradiction for all sufficiently large q.
 
 The conclusion excludes one new boundary histogram at each of infinitely many shifts t=2u(u-1) (odd u>=5). It also improves the contiguous conditional edge bound by one at these shifts since the optimized bound at w=u excludes all smaller allowed s. No claim of an explicit uniform q threshold, general growing u, external novelty, or universal H2 forbidden orders. Full graph-level proof mathematical; auxiliary Lean statements check the exact local arithmetic and reciprocity budget.
+
+## The small equality shift u=3
+
+The same equality reduction and clean-row construction apply at u=3: t=12, p=4, b=9, s=123, K=5. The ell coefficient is positive; all old scalar tests pass by the same root factorization. The previous coarse reciprocity discrepancy is not positive here. Instead there are exactly twelve integral clean row profiles. In order T0,T1,V0,V1, each profile gives the following vector of neighbor counts:
+    T0: (2,0,2,1), (1,1,3,0), (0,3,0,2)
+    T1: (1,0,5,0), (2,0,0,4), (1,1,1,3), (0,2,2,2)
+    V0: (0,0,6,2), (1,0,1,6), (0,1,2,5)
+    V1: (0,0,4,5), (0,1,0,8).
+These are exactly the nonnegative integer solutions of degree equations d=5,6,8,9 respectively and weighted row equations -4n0-3n1+l1=-7,-4,2,5 respectively.
+
+Use the exact dual coefficients
+    (33,99,-123,-93,20,123,69,-24,-6).
+The first three multiply the total T count, total V count, and total type-1 count. The remaining six multiply signed row-incidence imbalances for unordered type pairs 01,02,03,12,13,23, where the first type's outgoing count is positive. For each of the twelve profiles the resulting value is nonnegative, in displayed order:
+    196,0,0; 348,0,0,0; 87,43,0; 0,0.
+For clarity the per-row weights are
+    T0: 33-93n1+20l0+123l1
+    T1: -90+93n0+69l0-24l1
+    V0: 99-20n0-69n1-6l1
+    V1: -24-123n0+24n1+6l0.
+Summing over clean rows, all six imbalances are O(1) because G[U] has bounded degree and only O(1) rows are unclean. The first three counts are 2q+O(1), 10q+O(1), 10q+O(1) by the type-count equations above. The total dual weight is therefore -174q+O(1), contradicting its nonnegativity. More explicitly, if every count and imbalance has absolute error at most E, then 174q<=590E, so the contradiction is finite once q>590E/174.
+
+Thus the theorem also holds for odd u=3. The twelve-row certificate is exact integer arithmetic; no numerical LP result is needed. Together with the infinite family this excludes the previously unresolved optimized equality at every odd u>=3.
