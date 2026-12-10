@@ -15,6 +15,7 @@ private theorem toOrigin : ∀ i : I, fwd (Fin.ofNat 48 (8 * i.val)) 0 = i := by
 
 /- Send a minimum to 0. Since the other five terms contribute at most ten,
 only the zeroth position can be below two. -/
+set_option maxHeartbeats 0 in
 private theorem baseAtZero (d : I → ℕ) (small : ∀ i, d i ≤ 2) (bound : 11 ≤ ∑ i, d i) :
     ((∑ i, d i) = 12 ∨ (∑ i, d i) = 11) ∧
     ∃ p : Equiv.Perm I, Allowed false p ∧
@@ -57,6 +58,7 @@ private theorem baseAtZero (d : I → ℕ) (small : ∀ i, d i ≤ 2) (bound : 1
     · exact rest.2.2.2.1
     · exact rest.2.2.2.2
 
+set_option maxHeartbeats 0 in
 theorem classify_unbased (b : Bool) {M : Mat}
     (row : ∀ i, degree (M i) ≤ 2)
     (col : ∀ j, degree (fun i => M i j) ≤ 2)
@@ -93,7 +95,7 @@ theorem classify_unbased (b : Bool) {M : Mat}
         rw [degree_perm]
         exact hu' i
       · intro e
-        rw [degree_perm (fun k => M k (v 0)), hv' 0, if_pos ⟨e,rfl⟩]
+        rw [degree_perm (fun k => M k (v 0)), hv' 0, if_pos (show (∑ i, degree (M i)) = 11 ∧ (0 : I) = 0 from ⟨e,rfl⟩)]
     obtain ⟨k,p,q,t,hk,hp,hq,eq⟩ := classify h
     have hp' : Allowed false p := hp.weaken (by simp)
     have hq' : Allowed false q := hq.weaken (by simp)

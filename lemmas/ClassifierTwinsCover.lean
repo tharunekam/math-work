@@ -152,6 +152,8 @@ private theorem witness {n : ℕ} {a b c : Tile} {ts : List (Tile × Tile)}
       exact ⟨_,ok.1⟩
     · exact ih mem ok.2
 
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
 theorem packed {M : Mat} {n : ℕ} (h : Laws n M) (ord : Ordered M)
     (m : ab M ∈ (pages n).map Prod.fst) : ∃ w, inspect n M w = true := by
   have ok : pagesOK n = true := by
@@ -162,7 +164,9 @@ theorem packed {M : Mat} {n : ℕ} (h : Laws n M) (ord : Ordered M)
   obtain ⟨⟨a,w⟩,ha,he⟩ := List.mem_map.mp m
   change a = ab M at he
   subst a
-  obtain ⟨v,hv⟩ := witness (candidate h ord) (List.all_eq_true.mp ok _ ha)
+  have checked : check n (ab M) (candidates n (ab M)) w = true :=
+    List.all_eq_true.mp ok (ab M,w) ha
+  obtain ⟨v,hv⟩ := witness (a := ab M) (w := w) (candidate h ord) checked
   rw [recover] at hv
   exact ⟨v,hv⟩
 
@@ -170,6 +174,7 @@ end Orbit
 
 open Orbit
 
+set_option maxHeartbeats 0 in
 theorem classify {n : ℕ} {M : Mat} (h : Laws n M) :
     ∃ (k : Fin 174) (p q : Equiv.Perm I) (t : Bool),
     kind k = n ∧ Allowed (n != 12) p ∧ Allowed (n != 12) q ∧
