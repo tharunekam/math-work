@@ -11,6 +11,9 @@ on:
       - lemmas/ClassifierPetersenParity.lean
       - lemmas/ClassifierPetersenMates.lean
       - lemmas/ClassifierPetersenSheets.lean
+      - lemmas/ClassifierPetersenChart.lean
+      - lemmas/ClassifierPetersenSplit.lean
+      - lemmas/ClassifierPetersenRoutes.lean
       - verification/session-a615/maxroot/**
       - .github/workflows/swarm-e64-a615-maxroot.yml
 permissions:
@@ -73,6 +76,9 @@ jobs:
             --parity ../evidence/lemmas/ClassifierPetersenParity.lean \
             --mates ../evidence/lemmas/ClassifierPetersenMates.lean \
             --sheets ../evidence/lemmas/ClassifierPetersenSheets.lean \
+            --chart ../evidence/lemmas/ClassifierPetersenChart.lean \
+            --split ../evidence/lemmas/ClassifierPetersenSplit.lean \
+            --routes ../evidence/lemmas/ClassifierPetersenRoutes.lean \
             --helper ../evidence/lemmas/ClassifierMaxRoot.lean 2>&1 | tee results/compiler.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
