@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261210t0907z",
+  "run_id": "w39-recovery-20261210t1006z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-10T09:23:00Z",
+  "updated_at": "2026-12-10T10:15:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 42,
-  "operations_claim_commit": "66e26593bd29fa9f29371885d7f3c302e9fd17c4",
+  "operations_generation": 43,
+  "operations_claim_commit": "30de797225f438102b8e067fc91699627447e698",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Independently review both new packets; try arbitrary small nonsplit cycles, higher intersection degree, unbounded exponent at fixed support prime, or a new full-target direction. No duplicate numerical ranges or ECPP.",
+  "next_action": "Review the new D=12 one-hit and endpoint/cycle deductions; use one-hit for further arbitrary cores, repeated prime powers, or a distinct full-target direction. No repeated numerical range or ECPP.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 42: primitive all-core cyclotomic capacity; degree-two squarefree support families at D=6 with all primes >=5 (two charged singleton groups); nonsplit cycles at D=12 with minimum support prime 719; arbitrary even cores under core and weighted group criteria. Two packets, exact arithmetic replays. Full conjecture unresolved.",
+  "research_checkpoint": "Generation 43: arbitrary squarefree support cardinality at D=12, minimum prime 5, degree-two graph including singleton endpoints; one-hit lemma extends to all even periods except possible v2(P)=3. 910 capacity rows agree, two additional q=65 factors certified. Full conjecture unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "Written structural progression admissibility, independently replayed arithmetic; no independent analytical review or Lean verification of generation 42.",
+  "theory_checkpoint": "Written structural progression admissibility; two independently implemented exact arithmetic replays, not an independent analytical review or Lean verification.",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -2351,5 +2351,73 @@
     "limitations": "D6 small-prime theorem squarefree with maximum intersection degree two; nonsplit arbitrary core theorem subject to core and quantitative group conditions. No independent analytical review or Lean check. No universal proof.",
     "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation42-small-cycles-all-cores/README.md",
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation42-small-cycles-all-cores/RECEIPT.json"
+  },
+  "generation43_small_nonsplit_cycles": {
+    "generation": 43,
+    "run_id": "w39-recovery-20261210t1006z",
+    "parent": "b8373a321f1f6802aa6f9bb252e5c30905d7d4b7",
+    "claim_commit": "30de797225f438102b8e067fc91699627447e698",
+    "claim_planner": {
+      "run": 48521824539,
+      "job": 149066244422,
+      "artifact": 16392248166,
+      "artifact_sha256": "71a15096f3c1ff9df4c859b3d3288e5d3f0bbc8f580fb8e2d9f9acb6ac2b4088",
+      "proposal_sha256": "b7eb941ae30757777846eaa2d9257902c54f13012dea4dfe6b970e97b30a0a47",
+      "original_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+      "operations_base": "6dbdd1bba8156e346f77db29d1614221821de8bd",
+      "operations_blob": "949d11aa5c1a290306fa1bd0e720f74361a74d2f",
+      "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+      "legacy_blob": "e25c4a4e52e82a31bdee050509e23ccf631862fd",
+      "new_blob": "43f2c5ea15e1b01250d5df4b8088cf194b6a47eb",
+      "expires_at": "2026-12-10T11:38:24.476624Z"
+    },
+    "scope": "D=12 all squarefree support families, support primes >=5, max intersection degree 2; arbitrary support cardinality; one-hit lemma for all periods with v2 != 3 when fixing the full 2-part",
+    "root_proved": false,
+    "lean_verified": false,
+    "independent_analytical_review": false,
+    "commands": [
+      "python verify.py > verify.log",
+      "python cross.py > cross.log",
+      "cmp verify.log cross.log"
+    ],
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "finite_rows": 910,
+    "rows_sha256": "bae4ccdefc12d7f17b18d656d28fc8ea21725b8ed55505fb94de7f6ed88a7a9b",
+    "factor_cutoff": 1048576,
+    "support_cutoff": 3000,
+    "quarter_equal": [
+      35,
+      37
+    ],
+    "additional_trial_division_factors": [
+      37928281,
+      14736206161
+    ],
+    "exploratory_failure": "Initial finite bound for q=65 was exactly 1/4; extracting two explicitly certified prime factors tightened it. No full factorization of remaining quotients asserted.",
+    "git_blobs": {
+      "verify.py": "b0a6ea904c527da9c03d0fd1bfbff05283b44c36",
+      "cross.py": "8279c95d1bcdb4c604a403b165a145a65f798b0e",
+      "verify.log": "0f4278839a94b62c4dfd74375fc2fc963491eaf4",
+      "cross.log": "0f4278839a94b62c4dfd74375fc2fc963491eaf4"
+    },
+    "sha256": {
+      "verify.py": "551139a7660bdc6a251eae4aba476e11555581321f66f5a141bf17d6ae873da9",
+      "cross.py": "83896514a49db089c43a5de9da2cac0803566e595364ff168a56354164ba3b0e",
+      "verify.log": "d8b0ab00767a976ea20b4128aa45c6548e380b2726a998bccd5935fc53f49f24",
+      "cross.log": "d8b0ab00767a976ea20b4128aa45c6548e380b2726a998bccd5935fc53f49f24"
+    },
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation43-small-nonsplit-cycles/README.md",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation43-small-nonsplit-cycles/RECEIPT.json",
+    "prior_ecpp_reconciled": {
+      "run": 47459347080,
+      "jobs_success": 10,
+      "registered_job": 145491690891,
+      "artifact_bytes_not_redownloaded": true
+    },
+    "limitations": "Progression theorem only; no pointwise theorem. Higher powers and arbitrary graph degrees unresolved. Arithmetic cross-check only."
   }
 }
