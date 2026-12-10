@@ -108,5 +108,4 @@ def main():
         if r in (6,10,20,100,500): square_rows.append(dict(t=t,old_max=A+1,new_max=A+1+2*((r-2)//4),extra=(r-2)//4))
     print(json.dumps(dict(actual_controls=len(controls),irregular_controls=sum(x[4]>0 for x in controls),ledgers=sum(x[5] for x in controls),heavy_C=sum(x[6] for x in controls),heavy_O=sum(x[7] for x in controls),positive_l_ledgers=sum(x[8] for x in controls),positive_defect_ledgers=sum(x[9] for x in controls),coefficient_checks=coefficient_checks,uniform_checks=uniform_checks,new_exclusions=new_exclusions,square_checks=square_checks,boundary_checks=boundary_checks,rows=rows,square_rows=square_rows),sort_keys=True,indent=2))
 
-
 if __name__=='__main__': main()
