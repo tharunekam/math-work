@@ -31,8 +31,8 @@ FLAGS = ["-j1", "-DwarningAsError=true", "-DElab.async=false",
          "-DmaxHeartbeats=4000000", "-DmaxRecDepth=4096", "--json"]
 STRICT_BINDERS = ["-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
 IDENT = r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*"
-SOURCE_CHECKPOINT = "250ada25d25b44394b2035475ca74a8d22633e8c"
-REQUEST_SHA256 = "01c1c9e4820d7b285b3a87817cc922570cee38e28502322f10b21e880c5a5ad2"
+SOURCE_CHECKPOINT = "7a9ef402187701630c4ad88a5b7998f6467c402f"
+REQUEST_SHA256 = "350db7871ea38241e8017f296d3ad7012affd8cbd22ebbb00b24e96b8a50ac6f"
 MODULES = [
     ("lemmas/SunPeelingCertificateA639.lean", "lemmas.SunPeelingCertificateA639", "SunPeelingCertificateA639"),
     ("lemmas/SunPrimeOrderData062e.lean", "lemmas.SunPrimeOrderData062e", "SunPrimeOrderData062e"),

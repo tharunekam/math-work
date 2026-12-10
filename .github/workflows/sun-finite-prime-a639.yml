@@ -99,8 +99,8 @@ jobs:
           assert r["finite_additional_flags"] == ["-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
           assert len(r["sources"]) == len(q["sources"]) == 9
           assert sum(len(s["public_theorems"]) for s in q["sources"]) == 52
-          assert sum(len(s["private_theorems"]) for s in q["sources"]) == 637
-          assert r["source_checkpoint"] == q["source_checkpoint"] == "250ada25d25b44394b2035475ca74a8d22633e8c"
+          assert sum(len(s["private_theorems"]) for s in q["sources"]) == 638
+          assert r["source_checkpoint"] == q["source_checkpoint"] == "7a9ef402187701630c4ad88a5b7998f6467c402f"
           assert r["reachable_source_modules"] == sorted(s["module"] for s in q["sources"])
           assert r["request_sha256"] == hashlib.sha256((root / "request.json").read_bytes()).hexdigest()
           assert r["contract"]["state"] == "accepted"
