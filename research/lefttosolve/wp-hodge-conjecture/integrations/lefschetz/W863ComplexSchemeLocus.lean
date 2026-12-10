@@ -34,21 +34,61 @@ private theorem comparison_base (n : ℕ) :
     comparison n ≫ ProjectiveSpace.toSpec n ℂ = (ambient n).hom :=
   (ProjectiveSpace.isPullback_map (n := n) coefficients).lift_snd _ _ _
 
+private noncomputable def comparisonInverse (n : ℕ) :
+    OkaProjectiveSpace n ℂ ⟶ (ambient n).left :=
+  pullback.lift (ProjectiveSpace.toSpec n ℂ) (ProjectiveSpace.map coefficients)
+    (Subsingleton.elim _ _)
+
+private theorem inverse_integral (n : ℕ) :
+    comparisonInverse n ≫ integralProjection n = ProjectiveSpace.map coefficients :=
+  pullback.lift_snd _ _ _
+
+private theorem inverse_base (n : ℕ) :
+    comparisonInverse n ≫ (ambient n).hom = ProjectiveSpace.toSpec n ℂ :=
+  pullback.lift_fst _ _ _
+
 /-- These two projective spaces have inverse comparison morphisms as schemes. -/
 noncomputable def comparisonIso (n : ℕ) : (ambient n).left ≅ OkaProjectiveSpace n ℂ where
   hom := comparison n
-  inv := pullback.lift (ProjectiveSpace.toSpec n ℂ) (ProjectiveSpace.map coefficients)
-    (Subsingleton.elim _ _)
+  inv := comparisonInverse n
   hom_inv_id := by
     apply pullback.hom_ext
-    · simpa only [Category.assoc, pullback.lift_fst, Category.id_comp] using comparison_base n
-    · simpa only [Category.assoc, pullback.lift_snd, Category.id_comp] using comparison_integral n
+    · change (comparison n ≫ comparisonInverse n) ≫ (ambient n).hom =
+        𝟙 (ambient n).left ≫ (ambient n).hom
+      calc
+        _ = comparison n ≫ (comparisonInverse n ≫ (ambient n).hom) := Category.assoc _ _ _
+        _ = comparison n ≫ ProjectiveSpace.toSpec n ℂ :=
+          congrArg (fun f => comparison n ≫ f) (inverse_base n)
+        _ = (ambient n).hom := comparison_base n
+        _ = _ := (Category.id_comp _).symm
+    · change (comparison n ≫ comparisonInverse n) ≫ integralProjection n =
+        𝟙 (ambient n).left ≫ integralProjection n
+      calc
+        _ = comparison n ≫ (comparisonInverse n ≫ integralProjection n) := Category.assoc _ _ _
+        _ = comparison n ≫ ProjectiveSpace.map coefficients :=
+          congrArg (fun f => comparison n ≫ f) (inverse_integral n)
+        _ = integralProjection n := comparison_integral n
+        _ = _ := (Category.id_comp _).symm
   inv_hom_id := by
     apply (ProjectiveSpace.isPullback_map (n := n) coefficients).hom_ext
-    · rw [Category.assoc, comparison_integral, Category.id_comp]
-      exact pullback.lift_snd _ _ _
-    · rw [Category.assoc, comparison_base, Category.id_comp]
-      exact pullback.lift_fst _ _ _
+    · change (comparisonInverse n ≫ comparison n) ≫ ProjectiveSpace.map coefficients =
+        𝟙 (OkaProjectiveSpace n ℂ) ≫ ProjectiveSpace.map coefficients
+      calc
+        _ = comparisonInverse n ≫ (comparison n ≫ ProjectiveSpace.map coefficients) :=
+          Category.assoc _ _ _
+        _ = comparisonInverse n ≫ integralProjection n :=
+          congrArg (fun f => comparisonInverse n ≫ f) (comparison_integral n)
+        _ = ProjectiveSpace.map coefficients := inverse_integral n
+        _ = _ := (Category.id_comp _).symm
+    · change (comparisonInverse n ≫ comparison n) ≫ ProjectiveSpace.toSpec n ℂ =
+        𝟙 (OkaProjectiveSpace n ℂ) ≫ ProjectiveSpace.toSpec n ℂ
+      calc
+        _ = comparisonInverse n ≫ (comparison n ≫ ProjectiveSpace.toSpec n ℂ) :=
+          Category.assoc _ _ _
+        _ = comparisonInverse n ≫ (ambient n).hom :=
+          congrArg (fun f => comparisonInverse n ≫ f) (comparison_base n)
+        _ = ProjectiveSpace.toSpec n ℂ := inverse_base n
+        _ = _ := (Category.id_comp _).symm
 
 private theorem chartEval_restrict {n : ℕ}
     (v : CoordinateSpace n) (i : Fin (n + 1)) (hi : v i ≠ 0) :
@@ -75,7 +115,7 @@ private theorem chartPoint_toBase {n : ℕ}
     (v : CoordinateSpace n) (i : Fin (n + 1)) (hi : v i ≠ 0) :
     chartPoint v i hi ≫ ProjectiveSpace.toSpec n ℂ = 𝟙 _ := by
   have constants : (chartEval v i hi).comp (awayXBase ℂ i) = RingHom.id ℂ :=
-    RingHom.ext fun r => ProjectiveSpace.awayEval_awayXBase (RingHom.id ℂ) v i _ r
+    RingHom.ext fun r => ProjectiveSpace.awayEval_awayXBase (RingHom.id ℂ) v i (by simpa using hi) r
   rw [chartPoint, ProjectiveSpace.toSpec, Category.assoc, Proj.awayι_toSpecZero_assoc,
     ← Spec.map_comp, ← Spec.map_comp]
   change Spec.map (CommRingCat.ofHom ((chartEval v i hi).comp (awayXBase ℂ i))) = 𝟙 _
@@ -89,7 +129,7 @@ theorem vector_comp_comparison {n : ℕ} (v : CoordinateSpace n) (hv : v ≠ 0)
   · rw [Category.assoc, comparison_integral, vectorToProjectiveSpace_toProj,
       chartIntegralProj_eq_chartIntegralProjAt v hv i hi, chartPoint, Category.assoc,
       ProjectiveSpace.awayι_comp_map, ← Category.assoc, ← Spec.map_comp,
-      ← CommRingCat.ofHom_comp, chartEval_restrict]
+      ← CommRingCat.ofHom_comp, chartEval_restrict] <;> rfl
   · rw [Category.assoc, comparison_base, chartPoint_toBase]
     exact vectorToProjectiveSpace_toBase v hv
 

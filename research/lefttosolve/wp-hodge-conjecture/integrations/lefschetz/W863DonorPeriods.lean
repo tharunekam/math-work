@@ -2,6 +2,8 @@ import Other.AlgebraicTopology.Singular.CoefficientBaseChange
 
 /-! Complex singular cohomology representing complex-valued rational periods. -/
 
+noncomputable section
+
 namespace W863DonorPeriods
 
 open AlgebraicTopology.Singular
@@ -24,9 +26,13 @@ noncomputable def ofFunctional (X : TopCat) (j : ℕ)
 theorem ofFunctional_apply (X : TopCat) (j : ℕ) (f : Homology ℚ X j →ₗ[ℚ] ℂ)
     (c : Homology ℚ X j) :
     cohomologyEquivDualHomology ℂ X j (ofFunctional X j f) (qToCHomology X j c) = f c := by
-  unfold ofFunctional
-  rw [LinearEquiv.apply_symm_apply]
-  exact (qToCHomology_isBaseChange X j).lift_eq f c
+  let e := cohomologyEquivDualHomology ℂ X j
+  let g := (qToCHomology_isBaseChange X j).lift f
+  change e (e.symm g) (qToCHomology X j c) = f c
+  calc
+    e (e.symm g) (qToCHomology X j c) = g (qToCHomology X j c) :=
+      congrArg (fun h => h (qToCHomology X j c)) (e.apply_symm_apply g)
+    _ = f c := (qToCHomology_isBaseChange X j).lift_eq f c
 
 /-- Rational homology detects equality of complex singular cohomology classes. -/
 theorem eq_of_eval_eq (X : TopCat) (j : ℕ) {a b : Cohomology ℂ X j}
