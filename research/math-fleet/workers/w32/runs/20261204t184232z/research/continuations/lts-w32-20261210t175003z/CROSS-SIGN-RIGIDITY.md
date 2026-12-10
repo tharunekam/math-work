@@ -1,0 +1,15 @@
+# Cross-sign paired-endpoint rigidity (research only)
+ 
+Use the notation and unit base hypotheses of CROSS-SIGN.md. Write u=U_h^2 a for the designated pin before the common factor q, and v=U_{h'}^2 a' for any core pin. The half-angle equation gives beta(Qb'-u)=bar(beta)(Qb-u). Coprimality therefore supplies z in Z[i] with Qb=u+beta z and Qb'=u+bar(beta) z. In particular z=-u modulo Q. Put w=2u+qz; w is nonzero since it is a unit at the opposite component of any initial prime.
+
+The vectors from the actual negative B endpoints to the pin qv are respectively
+ q(v-u)+bar(beta)w and q(v-u)+beta w.
+ Their squared norm difference is exactly 4 q T det(v-u,w). Equal labels thus require v-u=lambda w for rational lambda.
+
+At any initial split prime, denote the factor selected by h by alpha and its conjugate by alpha*. Then ord_alpha(u)=2 and ord_alpha*(u)=0. The congruence w=u modulo Q makes w a unit at alpha*, so lambda is p-integral (use the valuation of the rational lambda at alpha*). As w is divisible by alpha, v is divisible by alpha. Unit base norms then force h'=h at this coordinate. Repeating over the initial primes forces h'=h. This is a signed, actual-pair obstruction, not a comparison of possible fingerprints.
+
+More precisely, Qb=u+beta z and the unit property of b force ord_alpha(z)=1, hence ord_alpha(w)=1. Now v-u is divisible by alpha^2, so ord_p(lambda)>=1. At alpha*, v-u is therefore divisible by alpha*. After division by U_h^2 (a unit there), a'-a is divisible by alpha*. The entire set of base pins sharing these endpoints lies on one line and in one coset of the product of the opposite factors, of norm Q. If X_A bounds their base squared norms, their cardinality is at most floor(2 sqrt(X_A/Q))+1.
+
+There is a stronger singleton result in the separated range q>2 Q^2 X_A. Collinearity with w implies q divides 2 det(v,u), but |2 det(v,u)|<=2 Q^2 X_A. Thus det(v,u)=0. If v != u, the same collinearity forces z parallel to u, i.e. z=mu u for rational mu. The opposite factor valuation of u is zero, so mu is p-integral. Then Qb=u(1+beta mu) has valuation at least two at the selected factor, contradicting ord_alpha(Qb)=1. Consequently v=u. Each engineered pair yields a repeated distance at exactly one core pin in this range. No claim is made about augmented pins or pairs not engineered by this equation.
+
+Independent arithmetic path: replay.js uses dot-product-expanded norms rather than the generating program's squared sums. It reconstructs all original sets, tests disjointness, actual complete palette cardinalities, gcds, signed gap categories and all designated cross-radius witnesses. For each witness it checks the identity at every core pin. This is same-worker independent implementation, not external peer review. It gives 62,867 complete mixed edges across 35 configurations (including the repeated optimization records), 296,808 prime valuation checks, 120 witnesses, 5,440 core-pin identity checks, zero second core pins, and 60 witnesses in the proved separated range. The finite check is corroboration, not proof of the asymptotic assertions.
