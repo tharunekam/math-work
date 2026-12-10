@@ -34,10 +34,7 @@ PINNED = {
     "research/math-fleet/workers/w58/bridges/EmptySquare.lean": "67d86a8587ae324c9c27cb26c3ad6b111e5ba5eb",
     "research/math-fleet/workers/w58/bridges/AlternatingLayers.lean": "e206231c370da726418e5169363300e783fc5347",
     "research/math-fleet/workers/w58/bridges/RowReplacement.lean": "337038544bccea1c173294cef1eaf6f1e6645520",
-    "research/math-fleet/workers/w58/bridges/HorizontalConflictRepair.lean": "b779c5e69d93d700f3ef0afc9c9cb831a51a16a7",
-    "research/math-fleet/workers/w58/bridges/PricedFlowDebt.lean": "00067162efda0b3ffa89eca4100f8fa872d4a0b6",
-    "research/math-fleet/workers/w58/bridges/CrossNetworkEnvelope.lean": "628abe5d997ffa3da7b2dcd18741432d572f5be4",
-    "research/math-fleet/workers/w58/bridges/SameAxisRepairDebt.lean": "6029bec45cf842dbb482bc5e477c4511d76e1f55",
+    "research/math-fleet/workers/w58/bridges/EndpointHybrid.lean": "43434fd7f99ceb8f83dd4c4d216b2bbeb5857264",
 }
 
 REPLAY_PINS = {
@@ -51,7 +48,10 @@ BOOTSTRAP = {
     "research/math-fleet/workers/w58/verification_inputs/CubeFaceBridge.lean":
         ("a6d1d1ed5ead2f66f7dc0d11310a0a0c587d3ede", "CubeFaceBridge.lean"),
 }
-PRIOR_ARTIFACTS = []
+PRIOR_ARTIFACTS = [
+    (48570162967, 16420011048, "843dd61cdc6665a38da91c6c68f01155e3ffa068", "97a58e75c2f49737f6194cc6a90961bf72ba022040dde2153ab0b5c33a93c858"),
+    (48583967218, 16421134502, "0bee1b215fb61957dc2b359510f48b8e7be33b5b", "9326427ce71331fe026b34f3de889cdaa8774d39a498222db24f35043a19cf52"),
+]
 
 
 def save_json(name, value):
