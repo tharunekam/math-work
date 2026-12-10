@@ -11,6 +11,7 @@ open Finset FleetHelpers.Blowup
 variable {V W Q C : Type*} [Fintype V] [DecidableEq V] [DecidableEq W]
   [Fintype Q] [DecidableEq Q]
 
+omit [DecidableEq V] in
 /-- A physical type link accepts every correctly sized type transversal. -/
 theorem type_transversal_mem (g : V → Q) {T : Finset V} {p : ℕ}
     (sz : T.card = p) (inj : Set.InjOn g (T : Set V)) :
@@ -45,6 +46,7 @@ theorem mixed_type_mem (f : V → W) (H : Finset (Finset W))
 
 variable [DecidableEq C]
 
+omit [DecidableEq C] in
 /-- Any injective enumeration of extra physical edges having at least two
 repeated colours adds its exact code cardinality to a single-repeat family.
 The codes may have singleton companions and arbitrary admissible patterns. -/
