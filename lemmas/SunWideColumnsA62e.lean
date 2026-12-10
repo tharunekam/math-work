@@ -107,7 +107,8 @@ theorem trim {N start loss : Nat} {Q : Nat → Prop}
       have ne : f (embedIndex i) ≠ start + loss :=
         fun he => (bound i.val).2 (avoids (embedIndex i) he)
       have lo := (good (embedIndex i)).1
-      exact ⟨by omega, (good (embedIndex i)).2⟩
+      have lower : start + loss.succ ≤ f (embedIndex i) := by omega
+      exact ⟨lower, (good (embedIndex i)).2⟩
 
 /-- The original period from SunPeelingCertificateA639, given literally so
 this geometric estimate does not require the numerical certificate as an import. -/

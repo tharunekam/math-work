@@ -14,7 +14,7 @@ MAX_SELECTED=850*1024*1024
 BINARIES={"lean":"e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
           "leanchecker":"84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"}
 DEPS=[["PrimitiveOrderStep","fe959b326443952305311bcb8e18db9ff9e98589"],["SunGlobalOffsetInjection","6ed20806de1fd8fb9180163f104589c9045148ea"],["SunSieveCapacity","d5a2a454b078aca56f7edc769b929923babef51f"],["SunSieveWindows","d4e0c251e8e6bee833b93343e5ede42f9a966523"],["SunParitySieveCell","f7424bccfea611ed001d7f9fcb81f791bae848fd"],["SunParitySieveCount","cfd74f3439ee47f6d2251f5c50b3e8ff667cfd6f"],["SunThreeColumnsA639","94583576b3ab80f5ae834238effc0b4e64af036f"],["SunRepeatedPeriodsA62e","49451bf928f983fbb6e5105267e46049ac5a09b5"]]
-CANDIDATE="7413753ee3438cd2549115c6ecb4e41907917e52"
+CANDIDATE="c563b82ec0b7e38328ecfa90ca81ab0a71834cd2"
 FLAGS=["-j1","-DautoImplicit=false","-DrelaxedAutoImplicit=false","-DwarningAsError=true","-DElab.async=false","-DmaxHeartbeats=4000000","-DmaxRecDepth=4096","--json"]
 now=time.monotonic()
 def emit(label,obj): print(label,json.dumps(obj,ensure_ascii=True,separators=(",",":")),flush=True)
