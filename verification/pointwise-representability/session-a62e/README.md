@@ -6,7 +6,11 @@ Session: sess-20261210-0100-a62e. Original prime-order peeling argument: sess-20
 
 **SunCoreAxesA62e is verified on its exact source bytes.** Initial run [48447150753](https://github.com/tharunekam/math-work/actions/runs/48447150753) compiled and replayed the module and completed all 17 named type/axiom audits. Every reported axiom is one of propext, Classical.choice and Quot.sound.
 
-The aggregate run failed because the basic CRT module had three finite-set product simplification errors. The repaired source adds only Finset.product_eq_sprod at those sites. No theorem statement or definition changed. The seven-theorem gcd bridge also passed independently with its frozen dependency; see [the partial receipt](init-native/receipt.json). The original aggregate arithmetic source received SIGKILL locally, without a Lean diagnostic. This is distinct from the [expanded hosted check](https://github.com/tharunekam/math-work/actions/runs/48452355232), pending at this checkpoint.
+The aggregate run failed because the basic CRT module had three finite-set product simplification errors. The repaired source adds only Finset.product_eq_sprod at those sites. No theorem statement or definition changed. The seven-theorem gcd bridge also passed independently with its frozen dependency; see [the partial receipt](init-native/receipt.json). The original aggregate arithmetic source received SIGKILL locally, without a Lean diagnostic. This is distinct from the [expanded hosted check](https://github.com/tharunekam/math-work/actions/runs/48452355232), which [lost its runner](interrupted-48452355232/job.log) during module 8 after seven successful compile/replay pairs. The [79-name rerun](https://github.com/tharunekam/math-work/actions/runs/48459121489) excludes only the separate 231-step proof.
+
+## Repeated-period extension
+
+[Eight verified theorems](repeated-periods/README.md) prove a conditional quadratic lower bound at the same fixed input. At M ≥ 39, each set of R rows per translated window gives 6Rt² or 27Rt² distinct positive residuals passing the prime-three condition and whatever additional predicate the rows satisfy.
 
 ## Numeric decoder
 
@@ -18,7 +22,7 @@ The original artifact ZIP was downloaded and its SHA256 verified. first-run-4844
 
 ## Expanded request
 
-Eight modules are requested: seven owned helpers and one unchanged dependency pinned to commit db79ccd269d3ebb8cf1eff2d3e2710ad52728ea1. The request includes **86 public theorem types/axiom reports**, an exact census of **59 private theorems**, and kernel replay of all new safe declarations.
+The original eight modules were: seven owned helpers and one unchanged dependency pinned to commit db79ccd269d3ebb8cf1eff2d3e2710ad52728ea1. The request includes **86 public theorem types/axiom reports**, an exact census of **59 private theorems**, and kernel replay of all new safe declarations.
 
 | Module | Public theorems | Interface |
 | --- | ---: | --- |

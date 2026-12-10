@@ -1,0 +1,286 @@
+{
+  "status": "PASS finite arithmetic checks only",
+  "scope": "Conditional translated t-by-t family. No Lean verdict or general uniform row count follows.",
+  "claim": "393eb249cab8ef28e6d0aa4a20774e0e749eb6c2",
+  "endpoint": "t>=1, M>=13, n>8*9^((M+1)*t), 4 does not divide n",
+  "indexing": "b=t+1+i*M+u, d=9*j+d0, 0<=i,j<t, 0<=u<M, 0<=d0<9, k=t+1",
+  "mod27": {
+    "residue_classes": 27,
+    "coefficients": [
+      1,
+      4
+    ],
+    "column_blocks": 64,
+    "first_exponents": [
+      2,
+      3,
+      11,
+      88
+    ],
+    "checks": 248832,
+    "admitted": 184320,
+    "rejected": 64512
+  },
+  "boundaries": {
+    "M": [
+      13,
+      512
+    ],
+    "t": [
+      1,
+      1024
+    ],
+    "pairs": 512000,
+    "power_25_9": "3814697265625",
+    "power_9_14": "22876792454961",
+    "negative_controls": [
+      "M=12,t=10,delta=5 last offset infeasible",
+      "b=1 can lose the column property",
+      "4|n leaves no admissible shape for remainder 1 mod 4"
+    ]
+  },
+  "complete_grids": {
+    "M": [
+      13,
+      15,
+      42
+    ],
+    "t": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "shapes": [
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "grids": 36,
+    "distinct_pair_checks": 56700
+  },
+  "examples": {
+    "inputs": "n=8*9^((M+1)*t)+delta, delta=1,...,108 excluding multiples of four",
+    "toy_models": "Union uses per-prime ceiling bounds. Coprime uses the full 3-by-5 period.",
+    "sample_limit": "The 9239 examples use the actual finite windows only. No Counted 42 R is asserted.",
+    "cases": [
+      {
+        "M": 13,
+        "limit": 11,
+        "prime_count": 2,
+        "R": 5,
+        "mode": "union",
+        "selection": "insert residue 0 for impossible classes",
+        "samples": [
+          {
+            "t": 1,
+            "direct_gcd_checks": 7020,
+            "admissible_inputs": 81,
+            "inputs_two": 27,
+            "inputs_nine": 54,
+            "windows": 540,
+            "min_rows": 6,
+            "max_rows": 8,
+            "available_rows": 3837,
+            "selected_distinct_residuals_by_input_sum": 2700,
+            "absent_classes_before_padding": 599,
+            "translated_classes": 1080
+          },
+          {
+            "t": 2,
+            "direct_gcd_checks": 28080,
+            "admissible_inputs": 81,
+            "inputs_two": 27,
+            "inputs_nine": 54,
+            "windows": 2160,
+            "min_rows": 6,
+            "max_rows": 8,
+            "available_rows": 14637,
+            "selected_distinct_residuals_by_input_sum": 10800,
+            "absent_classes_before_padding": 2430,
+            "translated_classes": 4320
+          },
+          {
+            "t": 3,
+            "direct_gcd_checks": 63180,
+            "admissible_inputs": 81,
+            "inputs_two": 27,
+            "inputs_nine": 54,
+            "windows": 4860,
+            "min_rows": 6,
+            "max_rows": 8,
+            "available_rows": 33216,
+            "selected_distinct_residuals_by_input_sum": 24300,
+            "absent_classes_before_padding": 5379,
+            "translated_classes": 9720
+          }
+        ]
+      },
+      {
+        "M": 15,
+        "limit": 11,
+        "prime_count": 2,
+        "R": 8,
+        "mode": "coprime",
+        "selection": "insert residue 0 for impossible classes",
+        "samples": [
+          {
+            "t": 1,
+            "direct_gcd_checks": 8100,
+            "admissible_inputs": 81,
+            "inputs_two": 27,
+            "inputs_nine": 54,
+            "windows": 540,
+            "min_rows": 8,
+            "max_rows": 8,
+            "available_rows": 4320,
+            "selected_distinct_residuals_by_input_sum": 4320,
+            "absent_classes_before_padding": 608,
+            "translated_classes": 1080
+          },
+          {
+            "t": 2,
+            "direct_gcd_checks": 32400,
+            "admissible_inputs": 81,
+            "inputs_two": 27,
+            "inputs_nine": 54,
+            "windows": 2160,
+            "min_rows": 8,
+            "max_rows": 8,
+            "available_rows": 17280,
+            "selected_distinct_residuals_by_input_sum": 17280,
+            "absent_classes_before_padding": 2404,
+            "translated_classes": 4320
+          },
+          {
+            "t": 3,
+            "direct_gcd_checks": 72900,
+            "admissible_inputs": 81,
+            "inputs_two": 27,
+            "inputs_nine": 54,
+            "windows": 4860,
+            "min_rows": 8,
+            "max_rows": 8,
+            "available_rows": 38880,
+            "selected_distinct_residuals_by_input_sum": 38880,
+            "absent_classes_before_padding": 5403,
+            "translated_classes": 9720
+          }
+        ]
+      },
+      {
+        "M": 42,
+        "limit": 59,
+        "prime_count": 8,
+        "R": 1,
+        "mode": "union",
+        "selection": "insert residue 0 for impossible classes",
+        "samples": [
+          {
+            "t": 1,
+            "direct_gcd_checks": 22680,
+            "admissible_inputs": 81,
+            "inputs_two": 27,
+            "inputs_nine": 54,
+            "windows": 540,
+            "min_rows": 10,
+            "max_rows": 21,
+            "available_rows": 8727,
+            "selected_distinct_residuals_by_input_sum": 540,
+            "absent_classes_before_padding": 2276,
+            "translated_classes": 4320
+          },
+          {
+            "t": 2,
+            "direct_gcd_checks": 90720,
+            "admissible_inputs": 81,
+            "inputs_two": 27,
+            "inputs_nine": 54,
+            "windows": 2160,
+            "min_rows": 10,
+            "max_rows": 21,
+            "available_rows": 34320,
+            "selected_distinct_residuals_by_input_sum": 2160,
+            "absent_classes_before_padding": 9166,
+            "translated_classes": 17280
+          },
+          {
+            "t": 3,
+            "direct_gcd_checks": 204120,
+            "admissible_inputs": 81,
+            "inputs_two": 27,
+            "inputs_nine": 54,
+            "windows": 4860,
+            "min_rows": 9,
+            "max_rows": 21,
+            "available_rows": 77285,
+            "selected_distinct_residuals_by_input_sum": 4860,
+            "absent_classes_before_padding": 20469,
+            "translated_classes": 38880
+          }
+        ]
+      },
+      {
+        "M": 42,
+        "limit": 9239,
+        "prime_count": 575,
+        "R": 4,
+        "mode": "sample",
+        "selection": "omit impossible classes",
+        "samples": [
+          {
+            "t": 1,
+            "direct_gcd_checks": 22680,
+            "admissible_inputs": 81,
+            "inputs_two": 27,
+            "inputs_nine": 54,
+            "windows": 540,
+            "min_rows": 6,
+            "max_rows": 31,
+            "available_rows": 9942,
+            "selected_distinct_residuals_by_input_sum": 2160,
+            "absent_classes_before_padding": 185410,
+            "translated_classes": 125090
+          },
+          {
+            "t": 2,
+            "direct_gcd_checks": 90720,
+            "admissible_inputs": 81,
+            "inputs_two": 27,
+            "inputs_nine": 54,
+            "windows": 2160,
+            "min_rows": 5,
+            "max_rows": 34,
+            "available_rows": 39395,
+            "selected_distinct_residuals_by_input_sum": 8640,
+            "absent_classes_before_padding": 740672,
+            "translated_classes": 501328
+          },
+          {
+            "t": 3,
+            "direct_gcd_checks": 204120,
+            "admissible_inputs": 81,
+            "inputs_two": 27,
+            "inputs_nine": 54,
+            "windows": 4860,
+            "min_rows": 5,
+            "max_rows": 35,
+            "available_rows": 87045,
+            "selected_distinct_residuals_by_input_sum": 19440,
+            "absent_classes_before_padding": 1667040,
+            "translated_classes": 1127460
+          }
+        ]
+      }
+    ]
+  }
+}
