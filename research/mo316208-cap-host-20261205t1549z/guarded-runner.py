@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="8af1d5d004909fa21b0b266fa4f7196eb2207a45"
+BASE="536fa4d5cab21f4fe615ddef1735896dd949a043"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261209t1812z/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261209t2319z/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261209t2319z-pair-support"
+RUN="mo316208-cap-auto-20261210-pair-support-repair-21"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -81,7 +81,7 @@ def guard(ops,legacy,now,claim):
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=19 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=20 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -195,13 +195,24 @@ with tempfile.TemporaryDirectory() as work:
         assert sha(stem.with_suffix(".conditional-hall.json").read_bytes())==r["conditional_hall_sha256"]
         assert sha((failed/"guarded-runner.py").read_bytes())==r["source_sha256"]
         assert not r["exact_upper_verified"] and not r["cap_full_replay"]
+    # Reconcile generation 20 actual build-failure receipts, not solver outcomes.
+    failed_pair=root/"cap-search/successor-20261209t2319z"
+    failed_results=json.loads((failed_pair/"results.json").read_text())
+    assert len(failed_results)==2
+    for r in failed_results:
+        stem=failed_pair/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["failure_stage"]=="build" and r["error"]=="TypeError: \'set\' object is not callable"
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        assert sha((failed_pair/"guarded-runner.py").read_bytes())==r["source_sha256"]=="842260aebf799073b76749d128ce0959861ed8b99f79619dfadf183b5da8405d"
+        assert "support=supported(list(by.values()),m)" in stem.with_suffix(".exception.txt").read_text()
     binary=tmp/"row_dlx"
     subprocess.run([sys.executable,"-c","import numpy, scipy; print(numpy.__version__,scipy.__version__)"],check=True,env=env)
     subprocess.run([sys.executable,"-m","pip","install","ortools==9.15.6755"],check=True,env=env,timeout=150)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261209t2319z"
+        out=root/"cap-search"/"successor-20261210-pair-support-repair-21"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -319,7 +330,7 @@ with tempfile.TemporaryDirectory() as work:
             q=0
             for r in rs:q|=rotate(bits,r,m)
             return q
-        def supported(groups,m):
+        def modular_supported(groups,m):
             # groups: lists of (unique arc ID, signed exact weight).
             choices=[{0}|{w%m for _,w in group} for group in groups]
             pref=[1]
@@ -349,7 +360,7 @@ with tempfile.TemporaryDirectory() as work:
                 if sum(w for _,w in choice)%m==0:
                     brute.update(e for e,w in choice if e is not None)
                 checks+=1
-            assert supported(gs,m)==brute
+            assert modular_supported(gs,m)==brute
         def prime_powers(spans):
             powers={}
             for d in spans:
@@ -377,7 +388,7 @@ with tempfile.TemporaryDirectory() as work:
                     changed=False
                     for m in moduli(by):
                         assert L%m==0
-                        support=supported(list(by.values()),m)
+                        support=modular_supported(list(by.values()),m)
                         bad=sorted(set(es)-support)
                         if bad:
                             removed.append(dict(S=S,modulus=m,lcm=str(L),removed=bad,domain_size=len(es)))
@@ -600,9 +611,9 @@ with tempfile.TemporaryDirectory() as work:
                         want=set()
                         for T,other in test_cats.items():
                             if S==T or other is None:continue
-                            supported={i for q in other for i in q}
+                            supported_arcs={i for q in other for i in q}
                             compatible={i for q in other if all(test_arcs[j][0] not in tails and test_arcs[j][1] not in heads for j in q) for i in q}
-                            want.update(i for i in supported-compatible if test_arcs[i][0] not in tails and test_arcs[i][1] not in heads)
+                            want.update(i for i in supported_arcs-compatible if test_arcs[i][0] not in tails and test_arcs[i][1] not in heads)
                         got=set(f(S,row));assert got==want
                         pair_checks+=1;nonempty_cuts+=bool(got)
                 for perm in itertools.permutations(range(n)):
@@ -614,6 +625,17 @@ with tempfile.TemporaryDirectory() as work:
                     cover_checks+=1
         assert nonempty_cuts>0 and cover_checks>0
         (out/"pair-support-controls.json").write_text(json.dumps(dict(row_comparisons=pair_checks,nonempty_cut_rows=nonempty_cuts,feasible_covers=cover_checks,seed=316208),indent=2)+"\n")
+
+        # Integration regression after ALL synthetic controls: the modular helper
+        # must remain callable and execute real pruning. A same-pole triple
+        # with spans 4,-6,-12 is neutral; a nonneutral pair cannot survive.
+        assert callable(modular_supported)
+        smoke_pair=[(1,5),(4,2)]
+        smoke_triple=[(8,12),(13,7),(16,4)]
+        assert sum(fractions.Fraction(1,b-a) for a,b in smoke_triple)==0
+        assert modular_prune(smoke_pair)[0]==[]
+        assert modular_prune(smoke_triple)[0]==sorted(smoke_triple)
+        (out/"modular-integration-controls.json").write_text(json.dumps(dict(non_neutral_pair_pruned=True,neutral_triple_preserved=True,checked_after_pair_controls=True),indent=2)+"\n")
 
         def pair_screen(cats,arcs,poles,rt,rh):
             ti={a:j for j,a in enumerate(rt)};hi={b:j for j,b in enumerate(rh)}
@@ -864,11 +886,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_pair_support_results"]="cap-search/successor-20261209t2319z/results.json"
+        state["latest_pair_support_repair_results"]="cap-search/successor-20261210-pair-support-repair-21/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
         state["next"]="Review actual compatible-row support cuts and model digests, including unrestricted fallback. If a physical cap exists, replay all 48 paths and Q orbit predicates, obtain the stock original checker and independent review. Otherwise choose a genuinely different construction; no diagnostic solver status proves nonexistence."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Compatible complete-pole row support and conditional Hall\n\nPinned predecessor "+BASE+" has two UNKNOWN instances identical to the preceding models. Select a complete row R. At another enumerated pole T, a chosen arc e must occur in some row of T disjoint from the occupied degree slots of R. If all rows containing e intersect those slots, R implies e is off. Exact bitset support computes this necessary condition without excluding fallback poles. Remove those arcs from the residual bipartite graph, reject R only if its residual graph has no perfect matching, and repeat twice. Add a bounded set of redundant explicit row-to-arc implications; unchanged serialized model hashes are never solved again. Exhaustive small catalogue and cover controls run before the construction. The original exact pole constraints and physical circuit cuts remain unchanged. No formal exclusion is asserted.\n\n"+json.dumps(dict(chosen=chosen,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Compatible complete-pole row support and conditional Hall\n\nPinned predecessor "+BASE+" records two build failures before solver execution: the pair-support synthetic test rebound the module-level modular helper name to a set. Rename the helper and the synthetic local set separately, and execute a real modular-prune regression after all controls. The earlier generation 19 UNKNOWN instances remain unchanged and are not rerun.  Select a complete row R. At another enumerated pole T, a chosen arc e must occur in some row of T disjoint from the occupied degree slots of R. If all rows containing e intersect those slots, R implies e is off. Exact bitset support computes this necessary condition without excluding fallback poles. Remove those arcs from the residual bipartite graph, reject R only if its residual graph has no perfect matching, and repeat twice. Add a bounded set of redundant explicit row-to-arc implications; unchanged serialized model hashes are never solved again. Exhaustive small catalogue and cover controls run before the construction. The original exact pole constraints and physical circuit cuts remain unchanged. No formal exclusion is asserted.\n\n"+json.dumps(dict(chosen=chosen,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -890,7 +912,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Compatible pole row support with conditional Hall cuts")
+        git(research,"commit","-q","-m","Repair compatible-row integration and run changed model only")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
