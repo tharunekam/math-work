@@ -95,10 +95,7 @@ with TemporaryDirectory() as temp:
 del os.environ["GH_TOKEN"]
 (results/"reused.json").write_text(json.dumps(reuse,indent=2)+"\n")
 folder = root/"verification/session-a615/perfect"
-targets = [(m,root/"lemmas"/(m+".lean")) for m in [
-    "ClassifierStripRename","ClassifierStripShape","ClassifierStripStarts"]]
-targets += [(m,folder/"fast"/(m+".lean")) for m in ["SparseBits","SparseTable"]]
-targets += [(m,folder/"seeds"/(m+".lean")) for m in ["SparseFresh","SparseSeed"]]
+targets = [(m,root/"lemmas"/(m+".lean")) for m in ["ClassifierStripRename","TwinsTree","TwinsDown"]]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
     "status": "IN_PROGRESS",
@@ -110,14 +107,12 @@ receipt = {
     "workflow_run": os.environ.get("GITHUB_RUN_ID"),
     "capsule_sha256": CAPSULE_SHA256,
     "source_sha256": {name: digest(path) for name, path in targets},
-    "scope": "Checked projection to finite labels, fresh-label swap and packed seed tables. No numerical rejection assumed.",
+    "scope": "Two radius-three trees, exact child counts and unique fourth-level labels.",
 }
 started = time.monotonic()
 try:
     failures = []
-    requires = {"ClassifierStripStarts":["ClassifierStripRename","ClassifierStripShape"],
-                "SparseTable":["SparseBits"],"SparseFresh":["SparseTable","ClassifierStripRename"],
-                "SparseSeed":["SparseFresh"]}
+    requires = {}
     for module, source in targets:
         if any(not (results/(dep+".olean")).is_file() for dep in requires.get(module, [])):
             print("Blocked by an earlier failed dependency:",module,flush=True)
