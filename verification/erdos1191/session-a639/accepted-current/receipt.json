@@ -1,0 +1,1035 @@
+{
+  "kind": "current_stock_checker_revalidation",
+  "session": "sess-20261210-0037-a639",
+  "problem": "Erdos1191.erdos_1191.parts.i",
+  "candidate": "a67c39dfbb1c1c106afd0db17b4436b79155c866",
+  "pins": {
+    "session": "sess-20261210-0037-a639",
+    "problem": "Erdos1191.erdos_1191.parts.i",
+    "candidate": "a67c39dfbb1c1c106afd0db17b4436b79155c866",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "lean_release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "files": [
+      {
+        "path": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+        "blob": "29828f3ec6d5b1f61ec23e292d7789cc0b8d5a7f",
+        "canonical_prerequisite": true
+      },
+      {
+        "path": "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean",
+        "blob": "cdee8a947b5807285b0800bb85ff051c98c31737",
+        "canonical_prerequisite": false
+      }
+    ]
+  },
+  "started_utc": "2026-12-10T01:01:47.593150+00:00",
+  "harness_commit": "56a0d72e337e338c0939d99eaef4bd86ccb4022c",
+  "harness_sha256": "092b303dbbe123e7b4cb3b1d3d978ad0dbf676acb03d4a99263eb39e06f5eb65",
+  "config_sha256": "4be89e9437a87bb241f8e1cc08113b5bd37c7d1da8c15fe37562141c8656723e",
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/48442714743",
+  "state": "accepted",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "init",
+        "/home/runner/work/_temp/endpoint-a639/canonical"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "canonical-init.stdout",
+      "stderr": "canonical-init.stderr",
+      "stdout_sha256": "06a501b8e4117c458f35a9dba87bab16e08bbceab1bf8bd90fec2c049b8d7e89",
+      "stderr_sha256": "3e70934f1909b0f5a846d62237fcc1509d733b9fb0321187024723dfc67176d3"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/lefttosolve2/open-math-agents.git"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "canonical-origin.stdout",
+      "stderr": "canonical-origin.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "config",
+        "remote.origin.promisor",
+        "true"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "origin-promisor.stdout",
+      "stderr": "origin-promisor.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "config",
+        "remote.origin.partialclonefilter",
+        "blob:none"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "origin-filter.stdout",
+      "stderr": "origin-filter.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "sparse-checkout",
+        "init",
+        "--no-cone"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "canonical-sparse-init.stdout",
+      "stderr": "canonical-sparse-init.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "/tools/",
+        "/data/"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "canonical-sparse-paths.stdout",
+      "stderr": "canonical-sparse-paths.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "fetch",
+        "--no-tags",
+        "--filter=blob:none",
+        "--depth=1",
+        "origin",
+        "refs/heads/main"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.799,
+      "stdout": "fetch-current-main.stdout",
+      "stderr": "fetch-current-main.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "2229779fdf7f6c2cd068e4f73a6f781533f1b9ae4b358f47e07e6dbca0a0af30"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "rev-parse",
+        "FETCH_HEAD"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "base-sha.stdout",
+      "stderr": "base-sha.stderr",
+      "stdout_sha256": "53a59928282273e0124cd469c21fb209c1bf82caf5acb5c25eaac6c1b3da717c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "checkout",
+        "--detach",
+        "47ee99a050ab186e2c9359db9a48337e3f2725e5"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 5.19,
+      "stdout": "checkout-current-main.stdout",
+      "stderr": "checkout-current-main.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "96eb9e10eab1d1693d223866e3aa6934264fe2ee9d8da0469a104f0fa83bf79a"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "base-tree.stdout",
+      "stderr": "base-tree.stderr",
+      "stdout_sha256": "705b960d14f496591c94c09795b0af5fac8931b5b8494fe0da4182f4b989829a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "ls-tree",
+        "-r",
+        "47ee99a050ab186e2c9359db9a48337e3f2725e5",
+        "--",
+        "tools",
+        "data"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "canonical-checker-tree.stdout",
+      "stderr": "canonical-checker-tree.stderr",
+      "stdout_sha256": "3b94245878bf76803d9d6e7e05d0e7887932c40f42b5fc62fee43a73ac22fa86",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "remote",
+        "add",
+        "candidate",
+        "https://github.com/tharunekam/open-math-agents.git"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "candidate-remote.stdout",
+      "stderr": "candidate-remote.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "config",
+        "remote.candidate.promisor",
+        "true"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "candidate-promisor.stdout",
+      "stderr": "candidate-promisor.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "config",
+        "remote.candidate.partialclonefilter",
+        "blob:none"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "candidate-filter.stdout",
+      "stderr": "candidate-filter.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "fetch",
+        "--no-tags",
+        "--filter=blob:none",
+        "--depth=1",
+        "candidate",
+        "a67c39dfbb1c1c106afd0db17b4436b79155c866"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 1.756,
+      "stdout": "fetch-immutable-candidate.stdout",
+      "stderr": "fetch-immutable-candidate.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8c56eebeea66ddf797ac5296198ad33b3146251e54d31d1de4cc54383b02a3fe"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "show",
+        "a67c39dfbb1c1c106afd0db17b4436b79155c866:reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 49.307,
+      "stdout": "candidate-source-1.stdout",
+      "stderr": "candidate-source-1.stderr",
+      "stdout_sha256": "ff371c011501904ee8c92efa96714c3bbf061ff84ac401d5a74716f8f02170a7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "show",
+        "47ee99a050ab186e2c9359db9a48337e3f2725e5:reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.007,
+      "stdout": "canonical-prerequisite.stdout",
+      "stderr": "canonical-prerequisite.stderr",
+      "stdout_sha256": "ff371c011501904ee8c92efa96714c3bbf061ff84ac401d5a74716f8f02170a7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "show",
+        "a67c39dfbb1c1c106afd0db17b4436b79155c866:proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 8.33,
+      "stdout": "candidate-source-2.stdout",
+      "stderr": "candidate-source-2.stderr",
+      "stdout_sha256": "c19239dad954f005c0fcd7de814af62475f8909b0801e26a06ddc6978526e193",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "add",
+        "--sparse",
+        "--",
+        "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.488,
+      "stdout": "stage-exact-proof.stdout",
+      "stderr": "stage-exact-proof.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "-c",
+        "user.name=Swarm verification",
+        "-c",
+        "user.email=87104995+tharunekam@users.noreply.github.com",
+        "commit",
+        "--allow-empty",
+        "-m",
+        "[problem-Erdos1191.erdos_1191.parts.i][sess-20261210-0037-a639] checkpoint: local current-base checker overlay | remaining sorrys: 0"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.194,
+      "stdout": "local-checker-overlay.stdout",
+      "stderr": "local-checker-overlay.stderr",
+      "stdout_sha256": "8b9ba717e7c796ba774e469b6d43e9ffffed15ea64b59635a6f32032dad04c24",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "check-commit.stdout",
+      "stderr": "check-commit.stderr",
+      "stdout_sha256": "d118899f245285f401b50d338d655fa83acff25f9adf98f8d87fbaf72e5689d1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "diff",
+        "--name-only",
+        "47ee99a050ab186e2c9359db9a48337e3f2725e5",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.024,
+      "stdout": "overlay-diff.stdout",
+      "stderr": "overlay-diff.stderr",
+      "stdout_sha256": "0a253c70c8c95d1e53a1790b22ad6aa02ae816b58216108bfe77995d275822e6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/canonical",
+        "rev-parse",
+        "HEAD^1"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "overlay-parent.stdout",
+      "stderr": "overlay-parent.stderr",
+      "stdout_sha256": "53a59928282273e0124cd469c21fb209c1bf82caf5acb5c25eaac6c1b3da717c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "init",
+        "/home/runner/work/_temp/endpoint-a639/formal"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "formal-init.stdout",
+      "stderr": "formal-init.stderr",
+      "stdout_sha256": "38f09ebcba187b77d5c574e19f84cc4a63e2150dbbe75f5a6f15fd45618c2855",
+      "stderr_sha256": "3e70934f1909b0f5a846d62237fcc1509d733b9fb0321187024723dfc67176d3"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/google-deepmind/formal-conjectures.git"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "formal-origin.stdout",
+      "stderr": "formal-origin.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal",
+        "fetch",
+        "--no-tags",
+        "--depth=1",
+        "origin",
+        "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.412,
+      "stdout": "fetch-formal.stdout",
+      "stderr": "fetch-formal.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c4d8a5f15d31712b3441a94aa83d4aa279af16f05712fcf761deeaa78cbc1efa"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal",
+        "checkout",
+        "--detach",
+        "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.081,
+      "stdout": "checkout-formal.stdout",
+      "stderr": "checkout-formal.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "d7fed0b1587d2b579a6f864781312e5afeb5a6bf189fe42ef10c113b2083e50e"
+    },
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639/formal",
+      "exit_code": 0,
+      "seconds": 0.03,
+      "stdout": "lean-version.stdout",
+      "stderr": "lean-version.stderr",
+      "stdout_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "formal-pin.stdout",
+      "stderr": "formal-pin.stderr",
+      "stdout_sha256": "31d861ac0546d4b0c8cea53e88586dab28a48f466d6b658741e95822f5757b16",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "exe",
+        "cache",
+        "get"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639/formal",
+      "exit_code": 0,
+      "seconds": 69.625,
+      "stdout": "mathlib-cache.stdout",
+      "stderr": "mathlib-cache.stderr",
+      "stdout_sha256": "23360fe51dda249f7af8b31531e716ff6abcd02f5716d2e761f571bbc4bc4579",
+      "stderr_sha256": "130d2af49b3be6cc7b67d8996a55359ab7b68e6610548d2467c03030ac0467e0"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/mathlib",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "package-1.stdout",
+      "stderr": "package-1.stderr",
+      "stdout_sha256": "7cf32a824e26133738b30903ed97bc24def8e93db8039483d6bdf7fce7a0efee",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/mathlib",
+        "diff",
+        "--name-only",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.247,
+      "stdout": "package-integrity-1.stdout",
+      "stderr": "package-integrity-1.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/plausible",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "package-2.stdout",
+      "stderr": "package-2.stderr",
+      "stdout_sha256": "805ea619fc405904b6e9ac21504fad9d1b144b97838b0ea93a6c5bacf0f9d917",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/plausible",
+        "diff",
+        "--name-only",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "package-integrity-2.stdout",
+      "stderr": "package-integrity-2.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/LeanSearchClient",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "package-3.stdout",
+      "stderr": "package-3.stderr",
+      "stdout_sha256": "4d0336c7ba0fcd5eb2f72acfcbc62d27a785c823fdd5e7e21a77ed3f529ba9b8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/LeanSearchClient",
+        "diff",
+        "--name-only",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "package-integrity-3.stdout",
+      "stderr": "package-integrity-3.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/importGraph",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "package-4.stdout",
+      "stderr": "package-4.stderr",
+      "stdout_sha256": "1c21dc61032d91e32449c4295a2a30bf8c68c4b8d984bf0f46a73d53d180ce2e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/importGraph",
+        "diff",
+        "--name-only",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.003,
+      "stdout": "package-integrity-4.stdout",
+      "stderr": "package-integrity-4.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/proofwidgets",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "package-5.stdout",
+      "stderr": "package-5.stderr",
+      "stdout_sha256": "d9c675d1d0b71316cbd8bced943dd9983f09a32dc9a229039acc3afdfe2375b6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/proofwidgets",
+        "diff",
+        "--name-only",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.021,
+      "stdout": "package-integrity-5.stdout",
+      "stderr": "package-integrity-5.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/aesop",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "package-6.stdout",
+      "stderr": "package-6.stderr",
+      "stdout_sha256": "4c072408d27377ff5b35ed2858b23f6f83466a241898fe2c4c4a215ba2128652",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/aesop",
+        "diff",
+        "--name-only",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.004,
+      "stdout": "package-integrity-6.stdout",
+      "stderr": "package-integrity-6.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/Qq",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "package-7.stdout",
+      "stderr": "package-7.stderr",
+      "stdout_sha256": "2d7411c117d0e100d30993222f71939f4200b1982179b5c8651c332382e48655",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/Qq",
+        "diff",
+        "--name-only",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "package-integrity-7.stdout",
+      "stderr": "package-integrity-7.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/batteries",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "package-8.stdout",
+      "stderr": "package-8.stderr",
+      "stdout_sha256": "f11675294ae9a5b8bd697f96d60b337c9aa0ffa5ed7cc89b8acfd5103044b82d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/batteries",
+        "diff",
+        "--name-only",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.005,
+      "stdout": "package-integrity-8.stdout",
+      "stderr": "package-integrity-8.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/Cli",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.001,
+      "stdout": "package-9.stdout",
+      "stderr": "package-9.stderr",
+      "stdout_sha256": "300616b42565e3af8371bcac27ec8e33232d8bd511b3abc74ce438ace7a7ed4b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal/.lake/packages/Cli",
+        "diff",
+        "--name-only",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "package-integrity-9.stdout",
+      "stderr": "package-integrity-9.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python3",
+        "-I",
+        "tools/proof_checkout.py",
+        "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639/canonical",
+      "exit_code": 0,
+      "seconds": 1.209,
+      "stdout": "stage-prerequisites-1.stdout",
+      "stderr": "stage-prerequisites-1.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "bash",
+        "tools/check.sh",
+        "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+        "/home/runner/work/math-work/math-work/receipts/verdict-1.json"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639/canonical",
+      "exit_code": 0,
+      "seconds": 129.368,
+      "stdout": "stock-1.stdout",
+      "stderr": "stock-1.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "9d0b3d3cc6a319426abed282febdfc2174f23739a0eece265f1329ada82f0c09"
+    },
+    {
+      "command": [
+        "python3",
+        "-I",
+        "tools/proof_checkout.py",
+        "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639/canonical",
+      "exit_code": 0,
+      "seconds": 0.11,
+      "stdout": "stage-prerequisites-2.stdout",
+      "stderr": "stage-prerequisites-2.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "bash",
+        "tools/check.sh",
+        "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean",
+        "/home/runner/work/math-work/math-work/receipts/verdict-2.json"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639/canonical",
+      "exit_code": 0,
+      "seconds": 15.669,
+      "stdout": "stock-2.stdout",
+      "stderr": "stock-2.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "487a469753126bd56b4e34571933bb7683ea23a0af5f2de3bb78d2e82aefd1c8"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/endpoint-a639/formal",
+        "diff",
+        "--name-only",
+        "HEAD",
+        "--",
+        ".",
+        ":(exclude)lakefile.toml"
+      ],
+      "cwd": "/home/runner/work/_temp/endpoint-a639",
+      "exit_code": 0,
+      "seconds": 0.087,
+      "stdout": "formal-source-integrity.stdout",
+      "stderr": "formal-source-integrity.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "files": [
+    {
+      "path": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+      "blob": "29828f3ec6d5b1f61ec23e292d7789cc0b8d5a7f",
+      "canonical_prerequisite": true,
+      "bytes": 8956,
+      "sha256": "ff371c011501904ee8c92efa96714c3bbf061ff84ac401d5a74716f8f02170a7",
+      "checker_exit_code": 0,
+      "verdict": {
+        "file": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+        "type": "reduction",
+        "problem": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1",
+        "hypotheses": [
+          "\u2200 (A : Set \u2115), (\u2200 a \u2208 A, 1 \u2264 a) \u2192 IsSidon A \u2192 \u2200 d C J : \u2115,\n    (\u2200 j \u2265 J, 2 ^ j < d * (A \u2229 Set.Icc 1 (2 ^ j)).ncard ^ 2 * j) \u2192\n    (\u2200 j \u2265 J, (A \u2229 Set.Icc 1 (2 ^ j)).ncard ^ 2 * j \u2264 C * 2 ^ j) \u2192\n    \u2203 (b : \u2115 \u2192 \u2115) (m M U : \u2115),\n      (\u2200 i, 0 < i \u2192 \u2200 x, b i = x + 1 \u2194 x \u2208 A \u2227 x + i \u2208 A) \u2227\n      \u2200 N \u2265 U,\n        let S := \u2211 i \u2208 Finset.Icc 1 N, Nat.sqrt (N / b i)\n        N \u2264 m * S \u2227 S \u2264 M * N",
+          "\u2200 b : \u2115 \u2192 \u2115,\n    (\u2200 i j x y : \u2115, 0 < i \u2192 0 < j \u2192 0 < b i \u2192 0 < b j \u2192\n      (x = b i \u2228 x = b i + i) \u2192 (y = b j \u2228 y = b j + j) \u2192\n      x < y \u2192 b (y - x) = x) \u2192\n    \u2200 m M U : \u2115, \u2203 N \u2265 U,\n      let S := \u2211 i \u2208 Finset.Icc 1 N, Nat.sqrt (N / b i)\n      m * S < N \u2228 M * N < S"
+        ],
+        "module": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1.main",
+        "imports": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3",
+        "errors": [],
+        "target": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3.H1",
+        "prerequisite": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.lean",
+        "needsReduction": "Erdos1191.erdos_1191.parts.i.R2.H1.R3",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMASubmission_3035.lean:7:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMA guard: ok\nOMA_AUDIT_40e24d3d3b92b2cc7f61e3a518bcbc01\n'OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "path": "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean",
+      "blob": "cdee8a947b5807285b0800bb85ff051c98c31737",
+      "canonical_prerequisite": false,
+      "bytes": 49777,
+      "sha256": "c19239dad954f005c0fcd7de814af62475f8909b0801e26a06ddc6978526e193",
+      "checker_exit_code": 0,
+      "verdict": {
+        "file": "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean",
+        "type": "step",
+        "problem": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1.H1",
+        "prerequisite": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+        "needsReduction": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMASubmission_5872.lean:7:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMA guard: ok\nOMA_AUDIT_1e31b6ca62d2e008abf259dc157426f4\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    }
+  ],
+  "upstream_base": "47ee99a050ab186e2c9359db9a48337e3f2725e5",
+  "upstream_tree": "f24a3249f6e2796205b80fd9d5f558debbd13751",
+  "check_commit": "00aec04a4be3607b371bbba7d475406826feeee3",
+  "trusted_inputs_sha256": "f166caf4824988fc5f32e3af38a0bd900d5d9768a138a9d904fe5b029e82917c",
+  "updated_utc": "2026-12-10T01:06:41.593502+00:00",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "packages": [
+    {
+      "name": "mathlib",
+      "revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+    },
+    {
+      "name": "plausible",
+      "revision": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb"
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "5f4d51b81cbd3f6b32b156bfad9056621a040404"
+    },
+    {
+      "name": "importGraph",
+      "revision": "16f02aa7642864af59f1ff0e384a015994db9118"
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    },
+    {
+      "name": "aesop",
+      "revision": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e"
+    },
+    {
+      "name": "Qq",
+      "revision": "92c15be17b7caf78c2ad767ec40f89052d908d81"
+    },
+    {
+      "name": "batteries",
+      "revision": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d"
+    },
+    {
+      "name": "Cli",
+      "revision": "6130a47896ce867c6a4a55373441e59e565bad0f"
+    }
+  ]
+}
