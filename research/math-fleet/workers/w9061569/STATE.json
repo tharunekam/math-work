@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 21,
   "previous_checkpoint": "11f3328ef1c8770a549cfd7b1690904121b27fa0",
-  "coordination": "G22 same designated owner confirmed at operations revision 5949, expiry 2026-12-10T14:12:48.444314Z, registered checkpoint 7e68fefdd57a4880192cbd383ecc8751da1f756d. Stock planner run 48548408685 succeeded, readback commit 8ce58af7f8c6799df8d4ebcaeb648af1135d9f9e. New fixed-gap second-order milestone; guarded renewal requested after synchronization.",
+  "coordination": "G22 same designated owner confirmed at operations revision 5966, expiry 2026-12-10T14:22:40.876278Z; prior guarded stock planner run 48550141642 succeeded with registry readback 981896e8c18272bc15906682692e7595d7ce8a0b and registered checkpoint 2c33f1c6db3367aed5f8f69e9c83f6326711ce75. New first-quantized-budget milestone; guarded renewal requested after synchronization.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -701,6 +701,31 @@
         "tight": 48
       },
       "scope": "For every positive integer d and u>=100(d+1)^4 with (d-1)(u-1) even, t=2u(u-1)+2d, s=1+t+t(t-u)-(d-1)(u-1) is impossible for sufficiently large even q actual shifted minimum-degree witnesses. All previous scalar tests pass with min gap 2d^2. Unit budgets lock; vacancy row n>=u; integral diagonal second moment yields signed occupied row lower bound exceeding off-diagonal capacity by at least r(u-d^2-5d-6). Handles arbitrary bounded anomaly pattern and all fixed positive d>=2 (d=1 already excluded). Ten actual accepted auxiliary lemmas, graph-level proof mathematical. No root or regular-scale proof."
+    },
+    "g22_first_quantized_budget": {
+      "proof": "995774fc67db84c4eec43b4d28402f0c4344daaf",
+      "lean_source": "145008b840c99cff26986b02c4e56dd586321d1c",
+      "checker_request": "66d21c6db7d823b6d51cfd022abb74f4283e562b",
+      "checker_run": 48560850688,
+      "job": 149202464437,
+      "source_blob": "a3d1db5374ef54a94e81525d6b442fca580ee1bf",
+      "source_sha256": "53dbc213180884f2b74bc0423ea9c3fae7ac7f645f93e4cbddef70a29dd501dd",
+      "receipt": "verification/g22/first-quantized-budget-and-original-receipts.json",
+      "audit_source": "6127c74d57567d7684e648403e49877bfbde03fb",
+      "audit_result": "d1294fe1f49f9545e0505630660079d33b9c6c9f",
+      "audit_source_blob": "4498d63b86c099d92c7146bfc63eb53a88e36a03",
+      "audit_result_blob": "264311f5e7685ffe5b5dd29d7d0f370a992611b5",
+      "audit_source_sha256": "50e87f0dcac3ad2b14baba6d63673aee85e0456cdeaa6c22587e571665440cf9",
+      "audit_result_sha256": "e4b6501b8d00c4c1b2b827bb53d9b4f62f84a84ea63f5eefc22a96bdb2715050",
+      "scope": "New family a even >=100, u=a², t=2u(u-1), s=1+t+t(t-u)+u; optimized scalar minimum slack 2u, actual graph histogram excluded for sufficiently large even q. First nonzero quantized R coefficient 1 excluded by augmented fan geometry and original/leave incidence disjointness, zero budget excluded by joint signed defect. 13 Lean auxiliary declarations accepted; 234 genuine graph controls, 375284 augmented leave identities, 13657 overlap checks, 204 parameter certificates, 10000 weighted tests. Local audit repeated byte-identically; exact remote audit blobs match. No root or universal H2 forbidden orders."
+    },
+    "g22_first_quantized_publication_recheck": {
+      "root": "main path 404; public open",
+      "h2_1052": "canonical a9b833d2dde820346c5342fe3ddcbb6f699deafc matches prior landing 1d177c38",
+      "h3_1052": "canonical 3aca2c41407c418682101be0be1ff638353659c2 matches replacement landing 5a671ca3",
+      "signed_endpoints": "not accessible on fresh read",
+      "w103_pr328": "merged 782b736876a7225e42bebd727248993e8b4a4c8a",
+      "w121": "owner compile failed; independent equivalent compile success; read only"
     }
   },
   "results": [
@@ -950,11 +975,21 @@
       "declarations": 10,
       "source_blob": "3efd8d00c2748af1ef8b627f7790696bed4c2ef0",
       "receipt": "research/math-fleet/workers/w9061569/verification/g22/fixed-gap-second-order-compiler-receipt.json"
+    },
+    "g22_first_quantized_budget": {
+      "run": 48560850688,
+      "job": 149202464437,
+      "status": "success",
+      "declarations": 13,
+      "source_blob": "a3d1db5374ef54a94e81525d6b442fca580ee1bf",
+      "receipt": "verification/g22/first-quantized-budget-and-original-receipts.json",
+      "original_ten_revalidated": true,
+      "prior_fixed_gap_ten_revalidated": true
     }
   },
   "next_action": [
-    "Extend weighted second-order quotient tests to genuinely nonzero quantized R/ell/unmatched budgets and general positive gaps; avoid replaying fixed-gap families or gap-two/equality results.",
-    "Pursue actual H2 regular and irregular forbidden-order witnesses; distinguish shifted histogram exclusions from universal missing orders.",
+    "Investigate budgets alpha>=2, especially where concentrated exceptional vertices may support a directed incidence/leave permutation; extend augmented fans or use new weighted constraints beyond first nonzero budget.",
+    "Continue actual H2 regular and irregular forbidden-order witnesses, distinguishing near-projective histogram exclusions from universal missing orders.",
     "Recheck ownership before any write; use stock planner, preserve W103 dependent intake and W121 ownership."
   ],
   "replay": {
@@ -1047,17 +1082,24 @@
       "result_blob": "adfbf907d5f239bb05e3a5c75603607785262ce5",
       "passed": true,
       "repeat_byte_identical": true
+    },
+    "g22_first_quantized_budget": {
+      "command": "python first_quantized_budget_audit.py | cmp - first_quantized_budget_audit.json",
+      "source_blob": "4498d63b86c099d92c7146bfc63eb53a88e36a03",
+      "result_blob": "264311f5e7685ffe5b5dd29d7d0f370a992611b5",
+      "passed": true,
+      "repeat_byte_identical": true
     }
   },
   "successor": "G22 same designated label w9061569-erdos552-lattice-20261207t0101z; respect expiry and any intervening owner.",
   "generation": 22,
-  "current_scope": "All optimized equality histograms closed. Both positive-gap-two families and arbitrary fixed positive optimized square gap 2d^2 families excluded for sufficiently large fixed shift. General unit-class quantization and weighted second-order quotient obstruction. Exact H2 root open.",
+  "current_scope": "All optimized equality histograms closed; both gap-two families, arbitrary fixed square gaps, and first nonzero quantized budget slack 2u family excluded. Augmented-fan overlap and shared-defect second-order quotient. Exact H2 root open.",
   "most_recent_pinned_check": {
-    "run": 48549408963,
-    "job": 149162077354,
+    "run": 48560850688,
+    "job": 149202464437,
     "status": "success",
-    "declarations": 10,
-    "source_commit": "d1aea45d661e27097c6142f4c242c71ab935eed8",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g22/fixed-gap-second-order-compiler-receipt.json"
+    "declarations": 13,
+    "source_commit": "66d21c6db7d823b6d51cfd022abb74f4283e562b",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g22/first-quantized-budget-and-original-receipts.json"
   }
 }
