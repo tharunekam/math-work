@@ -1,0 +1,756 @@
+{
+  "status": "Data-only JavaScript analysis; no registered proof, activation, decoder theorem, or all-case Lean acceptance.",
+  "source": {
+    "commit": "faac925786c21ad2c677c98ba980833204c4a055",
+    "proof": "verification/e107-reduced-9538/session-b95b/hosted/proof.lean",
+    "proof_bytes": 521109,
+    "proof_sha256": "19b2e597fd1218a13de26c5414e6a6bebcc30d0552c229e07403411889816335",
+    "formula_sha256": "59a135f176e1498f1d793a299c5fdc1d484b0b3516537674c8cd81388df8ec8c"
+  },
+  "validation": {
+    "selected_rows": 9538,
+    "units_per_case": 14,
+    "cases": 990,
+    "decisions": 71287,
+    "conflicts": 68810,
+    "resolution_steps": 3379584,
+    "restarts": 463,
+    "checks": "All candidate choice lists replayed, including hybrid shortcut indices. Checked packed rows against formula, unique pivots, zero extra weakening, unused-step pruning, dense renumbering, exact base91 roundtrip and final empty clauses after decoding.",
+    "packet_digest_definition": "SHA256(JSON.stringify([[case_index,packet_bytes,sha256_of_ascii_packet],...])) in increasing order",
+    "packet_digest": "dc82b106e81161703f65034002f769851943c8a2bf7deece6d9634f6a0ff4393"
+  },
+  "case10": {
+    "word": 1106,
+    "units": [
+      3,
+      212,
+      395,
+      551,
+      682,
+      793,
+      882,
+      955,
+      1011,
+      1053,
+      1082,
+      1103,
+      1115,
+      1121
+    ],
+    "first_learned": 9552,
+    "final_id": 9559,
+    "steps": 8,
+    "references": 479,
+    "all_weaken_zero": true,
+    "canonical_json_bytes": 2653,
+    "canonical_json_sha256": "9dec2bf0b2b64cc102e6f3bfec8fe48e4b2660e7fa161f9e129b67fdeacf6d45",
+    "reproduce": "node analyze.mjs --case10 > /tmp/case10.json"
+  },
+  "full": {
+    "totals": {
+      "events": 68810,
+      "references": 3448394,
+      "extraLiterals": 0,
+      "literalListStepBytes": 18048917,
+      "fixed14HexDigits": 12262937,
+      "absoluteUlebHexDigits": 13757586,
+      "deltaUlebHexDigits": 12878370
+    },
+    "maxima": {
+      "events": {
+        "index": 373,
+        "value": 1604
+      },
+      "references": {
+        "index": 373,
+        "value": 65850
+      },
+      "maxParent": {
+        "index": 373,
+        "value": 11154
+      },
+      "maxParents": {
+        "index": 373,
+        "value": 273
+      },
+      "literalListStepBytes": {
+        "index": 373,
+        "value": 352179
+      },
+      "fixed14HexDigits": {
+        "index": 373,
+        "value": 234890
+      }
+    }
+  },
+  "pruned": {
+    "totals": {
+      "events": 64325,
+      "references": 3305000,
+      "extraLiterals": 0,
+      "literalListStepBytes": 17268124,
+      "fixed14HexDigits": 11748734,
+      "absoluteUlebHexDigits": 13182098,
+      "deltaUlebHexDigits": 12341722
+    },
+    "maxima": {
+      "events": {
+        "index": 373,
+        "value": 1499
+      },
+      "references": {
+        "index": 373,
+        "value": 62687
+      },
+      "maxParent": {
+        "index": 373,
+        "value": 11049
+      },
+      "maxParents": {
+        "index": 373,
+        "value": 273
+      },
+      "literalListStepBytes": {
+        "index": 373,
+        "value": 334702
+      },
+      "fixed14HexDigits": {
+        "index": 373,
+        "value": 223531
+      }
+    }
+  },
+  "worst_case_373": {
+    "word": 5461,
+    "decisions": 1694,
+    "restarts": 12,
+    "full": {
+      "events": 1604,
+      "references": 65850,
+      "maxParent": 11154,
+      "maxParents": 273,
+      "extraLiterals": 0,
+      "literalListStepBytes": 352179,
+      "fixed14HexDigits": 234890,
+      "absoluteUlebHexDigits": 263528,
+      "deltaUlebHexDigits": 251986
+    },
+    "pruned": {
+      "events": 1499,
+      "references": 62687,
+      "maxParent": 11049,
+      "maxParents": 273,
+      "extraLiterals": 0,
+      "literalListStepBytes": 334702,
+      "fixed14HexDigits": 223531,
+      "absoluteUlebHexDigits": 250806,
+      "deltaUlebHexDigits": 239864
+    },
+    "base91_bytes": 137096,
+    "packet_sha256": "34fc87f6457663e36cec72e3fac063ad2182f9752be943f960c9f615447ca4d2"
+  },
+  "size_models": {
+    "range_format": "[start inclusive, end exclusive, payload bytes]. Greedy plus binary search minimizes maximum over 32 ordered contiguous ranges. Null means an individual case exceeds the cap.",
+    "literal": "UTF-8 bytes of [⟨first,[rest],⟨0,0⟩⟩,...] without declarations.",
+    "fixed14": "Hex digits only, independently padded per case: event count 16 bits, each parent count 11 bits, each ID 14 bits.",
+    "uleb": "Hex digits for unsigned LEB128 case count, per-event count and parent IDs. Delta variant zigzags ID differences from previous ID, initially zero per case.",
+    "base91": "11-bit event count; each step uses 9-bit parent count and 14-bit parent IDs. Pair of printable chars for each 13-bit little-endian group, zero-padded only at case end. Digits use ASCII 35..126 excluding backslash. Decoder is proposed, not kernel-tested.",
+    "branch": "Exact text for one Lean match branch per case including spaces, string delimiters and newline; excludes outer definition and default branch."
+  },
+  "partitions": {
+    "full_literal": {
+      "total": 18048917,
+      "worst_case": [
+        373,
+        352179
+      ],
+      "optimal_max_32": 588495,
+      "equal_count_worst": [
+        371,
+        402,
+        1653097
+      ],
+      "min_ranges_at_229270": null,
+      "min_ranges_at_224000": null
+    },
+    "pruned_literal": {
+      "total": 17268124,
+      "worst_case": [
+        373,
+        334702
+      ],
+      "optimal_max_32": 566506,
+      "equal_count_worst": [
+        371,
+        402,
+        1578374
+      ],
+      "min_ranges_at_229270": null,
+      "min_ranges_at_224000": null
+    },
+    "full_fixed14_hex": {
+      "total": 12262937,
+      "worst_case": [
+        373,
+        234890
+      ],
+      "optimal_max_32": 399139,
+      "equal_count_worst": [
+        371,
+        402,
+        1115593
+      ],
+      "min_ranges_at_229270": null,
+      "min_ranges_at_224000": null
+    },
+    "pruned_fixed14_hex": {
+      "total": 11748734,
+      "worst_case": [
+        373,
+        223531
+      ],
+      "optimal_max_32": 384387,
+      "equal_count_worst": [
+        371,
+        402,
+        1066550
+      ],
+      "min_ranges_at_229270": 58,
+      "min_ranges_at_224000": 58,
+      "optimal_ranges": [
+        [
+          0,
+          102,
+          371863
+        ],
+        [
+          102,
+          133,
+          361915
+        ],
+        [
+          133,
+          163,
+          366417
+        ],
+        [
+          163,
+          223,
+          379871
+        ],
+        [
+          223,
+          270,
+          380780
+        ],
+        [
+          270,
+          293,
+          373712
+        ],
+        [
+          293,
+          313,
+          354557
+        ],
+        [
+          313,
+          362,
+          376294
+        ],
+        [
+          362,
+          368,
+          369530
+        ],
+        [
+          368,
+          372,
+          277462
+        ],
+        [
+          372,
+          374,
+          345174
+        ],
+        [
+          374,
+          385,
+          376465
+        ],
+        [
+          385,
+          407,
+          377499
+        ],
+        [
+          407,
+          432,
+          371314
+        ],
+        [
+          432,
+          463,
+          360517
+        ],
+        [
+          463,
+          493,
+          374288
+        ],
+        [
+          493,
+          555,
+          383705
+        ],
+        [
+          555,
+          608,
+          364710
+        ],
+        [
+          608,
+          615,
+          380686
+        ],
+        [
+          615,
+          644,
+          378670
+        ],
+        [
+          644,
+          668,
+          382850
+        ],
+        [
+          668,
+          676,
+          357681
+        ],
+        [
+          676,
+          700,
+          384212
+        ],
+        [
+          700,
+          713,
+          384387
+        ],
+        [
+          713,
+          727,
+          364107
+        ],
+        [
+          727,
+          737,
+          357990
+        ],
+        [
+          737,
+          788,
+          371646
+        ],
+        [
+          788,
+          802,
+          377395
+        ],
+        [
+          802,
+          867,
+          379407
+        ],
+        [
+          867,
+          935,
+          355775
+        ],
+        [
+          935,
+          946,
+          364832
+        ],
+        [
+          946,
+          990,
+          343023
+        ]
+      ]
+    },
+    "pruned_base91": {
+      "total": 7210116,
+      "worst_case": [
+        373,
+        137096
+      ],
+      "optimal_max_32": 235868,
+      "equal_count_worst": [
+        371,
+        402,
+        654338
+      ],
+      "min_ranges_at_229270": 34,
+      "min_ranges_at_224000": 34,
+      "optimal_ranges": [
+        [
+          0,
+          102,
+          228228
+        ],
+        [
+          102,
+          133,
+          222114
+        ],
+        [
+          133,
+          163,
+          224860
+        ],
+        [
+          163,
+          223,
+          233112
+        ],
+        [
+          223,
+          270,
+          233746
+        ],
+        [
+          270,
+          293,
+          229352
+        ],
+        [
+          293,
+          313,
+          217574
+        ],
+        [
+          313,
+          362,
+          230948
+        ],
+        [
+          362,
+          368,
+          226704
+        ],
+        [
+          368,
+          372,
+          170226
+        ],
+        [
+          372,
+          374,
+          211708
+        ],
+        [
+          374,
+          385,
+          230974
+        ],
+        [
+          385,
+          407,
+          231652
+        ],
+        [
+          407,
+          432,
+          227894
+        ],
+        [
+          432,
+          463,
+          221280
+        ],
+        [
+          463,
+          493,
+          229698
+        ],
+        [
+          493,
+          555,
+          235566
+        ],
+        [
+          555,
+          608,
+          223854
+        ],
+        [
+          608,
+          615,
+          233546
+        ],
+        [
+          615,
+          644,
+          232418
+        ],
+        [
+          644,
+          668,
+          234970
+        ],
+        [
+          668,
+          676,
+          219462
+        ],
+        [
+          676,
+          700,
+          235826
+        ],
+        [
+          700,
+          713,
+          235868
+        ],
+        [
+          713,
+          727,
+          223436
+        ],
+        [
+          727,
+          737,
+          219666
+        ],
+        [
+          737,
+          788,
+          228120
+        ],
+        [
+          788,
+          802,
+          231606
+        ],
+        [
+          802,
+          867,
+          232924
+        ],
+        [
+          867,
+          935,
+          218388
+        ],
+        [
+          935,
+          946,
+          223848
+        ],
+        [
+          946,
+          990,
+          210548
+        ]
+      ]
+    },
+    "pruned_base91_with_branches": {
+      "total": 7223866,
+      "worst_case": [
+        373,
+        137110
+      ],
+      "optimal_max_32": 236162,
+      "equal_count_worst": [
+        371,
+        402,
+        654772
+      ],
+      "min_ranges_at_229270": 34,
+      "min_ranges_at_224000": 34,
+      "optimal_ranges": [
+        [
+          0,
+          102,
+          229546
+        ],
+        [
+          102,
+          133,
+          222548
+        ],
+        [
+          133,
+          163,
+          225280
+        ],
+        [
+          163,
+          223,
+          233952
+        ],
+        [
+          223,
+          270,
+          234404
+        ],
+        [
+          270,
+          293,
+          229674
+        ],
+        [
+          293,
+          313,
+          217854
+        ],
+        [
+          313,
+          362,
+          231634
+        ],
+        [
+          362,
+          368,
+          226788
+        ],
+        [
+          368,
+          372,
+          170282
+        ],
+        [
+          372,
+          374,
+          211736
+        ],
+        [
+          374,
+          385,
+          231128
+        ],
+        [
+          385,
+          407,
+          231960
+        ],
+        [
+          407,
+          432,
+          228244
+        ],
+        [
+          432,
+          463,
+          221714
+        ],
+        [
+          463,
+          493,
+          230118
+        ],
+        [
+          493,
+          554,
+          231752
+        ],
+        [
+          554,
+          608,
+          229278
+        ],
+        [
+          608,
+          615,
+          233644
+        ],
+        [
+          615,
+          644,
+          232824
+        ],
+        [
+          644,
+          668,
+          235306
+        ],
+        [
+          668,
+          676,
+          219574
+        ],
+        [
+          676,
+          700,
+          236162
+        ],
+        [
+          700,
+          713,
+          236050
+        ],
+        [
+          713,
+          727,
+          223632
+        ],
+        [
+          727,
+          737,
+          219806
+        ],
+        [
+          737,
+          788,
+          228834
+        ],
+        [
+          788,
+          802,
+          231802
+        ],
+        [
+          802,
+          867,
+          233834
+        ],
+        [
+          867,
+          935,
+          219340
+        ],
+        [
+          935,
+          946,
+          224002
+        ],
+        [
+          946,
+          990,
+          211164
+        ]
+      ]
+    }
+  },
+  "budget": {
+    "file_cap": 524288,
+    "stripped_source_estimate": {
+      "removed": {
+        "choices": 177553,
+        "raw_solver": 7486,
+        "obsolete_case_result": 608,
+        "hybrid_and_split": 40444
+      },
+      "common": 295018,
+      "tail": 11273,
+      "after_tail_removal": 283745
+    },
+    "max_common_before_wrappers": 288420,
+    "remaining_after_estimated_common": 4675,
+    "remaining_with_match_branches": 4381,
+    "caveat": "Source subtraction is a sizing model, not a compiling refactor. It must restore maskClause/varId and replace complete, trace decoder, dispatch and range theorem. It proves neither a 512KiB final fit nor kernel performance. Any new range registration requires owner coordination."
+  }
+}
