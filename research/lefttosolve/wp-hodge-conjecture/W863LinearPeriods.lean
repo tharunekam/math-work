@@ -16,6 +16,9 @@ open scoped ContDiff
 
 variable {m n j : ℕ}
 
+private def continuousMap (L : HSpace m →L[ℝ] HSpace n) : C(HSpace m,HSpace n) :=
+  ⟨L, L.continuous⟩
+
 noncomputable def pull (L : HSpace m →L[ℝ] HSpace n) (form : AmbientForm (HSpace n) j) :
     AmbientForm (HSpace m) j :=
   fun x => (form (L x)).compContinuousLinearMap L
@@ -32,13 +35,13 @@ theorem exterior_pull (L : HSpace m →L[ℝ] HSpace n) (form : AmbientForm (HSp
 
 theorem smooth_simplex (L : HSpace m →L[ℝ] HSpace n)
     (s : Simplex j (HSpace m)) (hs : IsSmoothSimplex s) :
-    IsSmoothSimplex (L.toContinuousMap.comp s) := by
+    IsSmoothSimplex ((continuousMap L).comp s) := by
   obtain ⟨g, hg, agree⟩ := hs
   exact ⟨L ∘ g, fun r => L.contDiff.comp (hg r), fun t => congrArg L (agree t)⟩
 
 theorem simplex_period (L : HSpace m →L[ℝ] HSpace n) (form : AmbientForm (HSpace n) j)
     (s : Simplex j (HSpace m)) (hs : IsSmoothSimplex s) :
-    simplexPeriod form (L.toContinuousMap.comp s) = simplexPeriod (pull L form) s := by
+    simplexPeriod form ((continuousMap L).comp s) = simplexPeriod (pull L form) s := by
   obtain ⟨g, hg, agree⟩ := hs
   have old : IsSmoothSimplex s := ⟨g, hg, agree⟩
   rw [eval_extension form _ (smooth_simplex L s old) (L ∘ g) (fun t => congrArg L (agree t)),
@@ -51,9 +54,9 @@ theorem simplex_period (L : HSpace m →L[ℝ] HSpace n) (form : AmbientForm (HS
 
 theorem period_push (L : HSpace m →L[ℝ] HSpace n) (form : AmbientForm (HSpace n) j)
     (c : Chain j (HSpace m)) (hc : IsSmoothChain c) :
-    period form (push j L.toContinuousMap c) = period (pull L form) c := by
+    period form (push j (continuousMap L) c) = period (pull L form) c := by
   rw [← periodFunctional_apply, ← periodFunctional_apply]
-  change ((periodFunctional form).comp (push j L.toContinuousMap)) c = periodFunctional (pull L form) c
+  change ((periodFunctional form).comp (push j (continuousMap L))) c = periodFunctional (pull L form) c
   apply W863PrismSupport.agree_on_support
   intro s hs
   rw [LinearMap.comp_apply, push_single]
