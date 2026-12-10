@@ -13,7 +13,8 @@ def grow(stride, word, levels):
 
 
 def scatter(bits):
-    heads = grow(35, 1, 6) % (1 << 1190)
+    heads = grow(35, 1, 5) | (grow(35, 1, 1) << 1120)
+    assert heads == grow(35, 1, 6) % (1 << 1190)
     first = grow(34, bits % (1 << 34), 6) & heads
     return first | (((bits >> 34) % 2) << 1190)
 

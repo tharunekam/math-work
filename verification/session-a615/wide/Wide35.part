@@ -28,8 +28,22 @@ private theorem grow_sound {stride x k i : Nat}
       obtain ⟨j,hj,u,hu,bit⟩ := ih h.2
       exact ⟨2^k + j, by rw [Nat.pow_succ]; omega, u, by rw [Nat.mul_add]; omega, bit⟩
 
+private def heads : Nat :=
+  grow 35 1 5 ||| (grow 35 1 1 <<< 1120)
+
+private theorem heads_sound {i : Nat} (h : heads.testBit i = true) :
+    ∃ k < 34, i = 35 * k := by
+  rw [heads, Nat.testBit_or, Bool.or_eq_true] at h
+  rcases h with h | h
+  · obtain ⟨k,hk,u,hu,bit⟩ := grow_sound h
+    rw [Nat.testBit_one_eq_true_iff_self_eq_zero] at bit
+    exact ⟨k, by omega, by omega⟩
+  · rw [Nat.testBit_shiftLeft, Bool.and_eq_true, decide_eq_true_eq] at h
+    obtain ⟨k,hk,u,hu,bit⟩ := grow_sound h.2
+    rw [Nat.testBit_one_eq_true_iff_self_eq_zero] at bit
+    exact ⟨32 + k, by omega, by omega⟩
+
 private def scatter (bits : Nat) : Nat :=
-  let heads := grow 35 1 6 % 2^1190
   let first := grow 34 (bits % 2^34) 6 &&& heads
   let last := ((bits >>> 34) % 2^1) <<< 1190
   first ||| last
@@ -39,14 +53,11 @@ private theorem scatter_sound {bits i : Nat} (h : (scatter bits).testBit i = tru
   simp only [scatter, Nat.testBit_or, Bool.or_eq_true] at h
   rcases h with h | h
   · rw [Nat.testBit_and, Bool.and_eq_true] at h
-    have hh := h.2
-    rw [Nat.testBit_mod_two_pow, Bool.and_eq_true, decide_eq_true_eq] at hh
-    obtain ⟨k,_,u,hu,bit⟩ := grow_sound hh.2
-    rw [Nat.testBit_one_eq_true_iff_self_eq_zero] at bit
+    obtain ⟨k,hk,hu⟩ := heads_sound h.2
     obtain ⟨j,_,t,ht,bt⟩ := grow_sound h.1
     rw [Nat.testBit_mod_two_pow, Bool.and_eq_true, decide_eq_true_eq] at bt
     have eq : k = t := by omega
-    exact ⟨k, by omega, by omega, by rw [eq]; exact bt.2⟩
+    exact ⟨k, by omega, hu, by rw [eq]; exact bt.2⟩
   · rw [Nat.testBit_shiftLeft, Bool.and_eq_true, decide_eq_true_eq,
         Nat.testBit_mod_two_pow, Bool.and_eq_true, decide_eq_true_eq,
         Nat.testBit_shiftRight] at h
