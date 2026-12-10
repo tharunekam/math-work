@@ -1,0 +1,547 @@
+{
+  "session_id": "sess-20261210-0111-c022",
+  "reviewer": "audit_prs",
+  "reviewed_utc": "2026-12-10T02:47:43.142775+00:00",
+  "result": "PASS",
+  "scope": "Independent review of the finite Erdos 1191 separated-pair and assigned-horizon composition. Reviewed exact sources and existing local receipts. No compiler or kernel rerun. No repository mutation.",
+  "validation": {
+    "primary_modules": 3,
+    "strict_compiles": 3,
+    "successful_leanchecker_replays": 3,
+    "public_theorems_audited": 14,
+    "axioms_seen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "identity_check": "Recomputed source and object digests, matched each to both final receipts, compared source text to independently reviewed snapshot, checked session, path, version fields, strict commands, return codes, output and all named axiom lines. No placeholder, custom axiom, unsafe or option override found in primary sources.",
+    "pins_from_receipts": {
+      "lean": "4.33.1",
+      "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+    }
+  },
+  "modules": [
+    {
+      "module": "lemmas.SeparatedHorizonCountC022",
+      "source": {
+        "file": "coord-sep/lemmas/SeparatedHorizonCountC022.lean",
+        "sha256": "d99a901bd978bbb2b3edb9b2c45345e6ee09cd48f407aff152ef46ef8db6f2e7",
+        "git_blob_sha1": "3df3b9af7aaf8ffe2cba66003cef6968ca988ef8",
+        "bytes": 5996
+      },
+      "object": {
+        "file": "coord-sep/lemmas/SeparatedHorizonCountC022.olean",
+        "sha256": "56b53fa78cc2b1009b7b2827000faae688e2fbaaf0c2f57be1c254744cdca132",
+        "git_blob_sha1": "2c47542039ad6d7ad23c6d4fa8905b22f3ec03d7",
+        "bytes": 210544
+      },
+      "imports": [
+        "lemmas.SeparatedMixingC022",
+        "lemmas.AssignedHorizonConcentrationCCA8"
+      ],
+      "axiom_reports": {
+        "SeparatedHorizonCountC022.pairMass_separated": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeparatedHorizonCountC022.occupied_card_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeparatedHorizonCountC022.separated_concentration": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeparatedHorizonCountC022.scaled_budget_le": [
+          "propext"
+        ],
+        "SeparatedHorizonCountC022.force_good_horizons": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "receipt": {
+          "file": "joint-log/SeparatedHorizonCountC022-compile.json",
+          "sha256": "a9f7a43583eddf20524139fc02b2d111af9cd3b35fda7aef6ee988d19d823670",
+          "git_blob_sha1": "6e01221b0ed5f82fe45a27f85def14eff560111c",
+          "bytes": 1635
+        },
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/lean-local",
+          "-DwarningAsError=true",
+          "-R",
+          "/workspace/scratch/be1be249ffd4/coord-sep",
+          "-o",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/SeparatedHorizonCountC022.olean",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/SeparatedHorizonCountC022.lean"
+        ],
+        "exit_code": 0,
+        "started_utc": "2026-12-10T02:41:09.422128+00:00",
+        "stderr_empty": true,
+        "source_and_object_matched": true
+      },
+      "kernel": {
+        "receipt": {
+          "file": "joint-log/SeparatedHorizonCountC022-kernel.json",
+          "sha256": "2044e7372097e2743de295b4a646f2a175b03c460b2d2db0ecf0047fef5a3c2a",
+          "git_blob_sha1": "5161199719472ad54eeb6ce4186f4292d6fb3e77",
+          "bytes": 2125
+        },
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+          "--verbose",
+          "lemmas.SeparatedHorizonCountC022"
+        ],
+        "exit_code": 0,
+        "started_utc": "2026-12-10T02:41:21.626173+00:00",
+        "stderr_empty": true,
+        "source_and_object_matched": true
+      }
+    },
+    {
+      "module": "lemmas.ProxyShellBudgetC022",
+      "source": {
+        "file": "coord-sep/lemmas/ProxyShellBudgetC022.lean",
+        "sha256": "caec5aaeef5b6112a8a242b897103502de477617fd523363146d511adbfb93a3",
+        "git_blob_sha1": "dca02db6df31bac14ec43b0f07aeff22b7bf6370",
+        "bytes": 5608
+      },
+      "object": {
+        "file": "coord-sep/lemmas/ProxyShellBudgetC022.olean",
+        "sha256": "866cf90ea96b9dd12081e1d42f30c67a550aa4479181758eeb9f881e12395420",
+        "git_blob_sha1": "3f08cd89c8458230fcb09b7fc3a4fcee89b8357e",
+        "bytes": 148152
+      },
+      "imports": [
+        "lemmas.AssignedProxyWeightCCA8",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Order.Interval.Finset.Nat"
+      ],
+      "axiom_reports": {
+        "ProxyShellBudgetC022.shell_proxy_point": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ProxyShellBudgetC022.shell_proxy_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ProxyShellBudgetC022.forward_proxy_scaled": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ProxyShellBudgetC022.forward_proxy_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "receipt": {
+          "file": "joint-log/ProxyShellBudgetC022-compile.json",
+          "sha256": "0b425c9a26e7eda6658ea3e0e9ae98a209e02e031107168d0bd4efa2fe91eb04",
+          "git_blob_sha1": "a8e6239bbbe29272cfae763ded4c0ab87c2e9708",
+          "bytes": 1520
+        },
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/lean-local",
+          "-DwarningAsError=true",
+          "-R",
+          "/workspace/scratch/be1be249ffd4/coord-sep",
+          "-o",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/ProxyShellBudgetC022.olean",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/ProxyShellBudgetC022.lean"
+        ],
+        "exit_code": 0,
+        "started_utc": "2026-12-10T02:40:54.902820+00:00",
+        "stderr_empty": true,
+        "source_and_object_matched": true
+      },
+      "kernel": {
+        "receipt": {
+          "file": "joint-log/ProxyShellBudgetC022-kernel.json",
+          "sha256": "b802efb3d7b0090869312b9e06a2224be7c69c953301cf4874d9cf6126a126c0",
+          "git_blob_sha1": "9ff860ddcbdecfb69432b5ab434d90fe33d8515d",
+          "bytes": 2111
+        },
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+          "--verbose",
+          "lemmas.ProxyShellBudgetC022"
+        ],
+        "exit_code": 0,
+        "started_utc": "2026-12-10T02:41:14.948087+00:00",
+        "stderr_empty": true,
+        "source_and_object_matched": true
+      }
+    },
+    {
+      "module": "lemmas.ProfileHorizonBridgeC022",
+      "source": {
+        "file": "coord-sep/lemmas/ProfileHorizonBridgeC022.lean",
+        "sha256": "dfe7719a604570020d1390fb3ed994f3f3c4419a717b2db0f58a06aa7a50a8d3",
+        "git_blob_sha1": "834fd4eae1419a31c1910f8ad950076e360f0353",
+        "bytes": 8483
+      },
+      "object": {
+        "file": "coord-sep/lemmas/ProfileHorizonBridgeC022.olean",
+        "sha256": "2ed512fc7bd16f527da44a556c7929567f4354db3fc158a712b062bb0b902a44",
+        "git_blob_sha1": "906964097a0890aa8696af7d2483c886c8e3782b",
+        "bytes": 215256
+      },
+      "imports": [
+        "lemmas.SeparatedHorizonCountC022",
+        "lemmas.ProxyShellBudgetC022"
+      ],
+      "axiom_reports": {
+        "ProfileHorizonBridgeC022.proxy_cap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ProfileHorizonBridgeC022.sidon_profile": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ProfileHorizonBridgeC022.restricted_to_full": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ProfileHorizonBridgeC022.profile_horizons": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ProfileHorizonBridgeC022.sidon_horizons": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "receipt": {
+          "file": "joint-log/ProfileHorizonBridgeC022-compile.json",
+          "sha256": "d2216d9c8cae9640f13afd704ce8eba30458d33ee34ab4bcce350aa535e308e0",
+          "git_blob_sha1": "7f4775bc6690bf0bb1c11af406c1ada95752aabf",
+          "bytes": 1634
+        },
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/lean-local",
+          "-DwarningAsError=true",
+          "-R",
+          "/workspace/scratch/be1be249ffd4/coord-sep",
+          "-o",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/ProfileHorizonBridgeC022.olean",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/ProfileHorizonBridgeC022.lean"
+        ],
+        "exit_code": 0,
+        "started_utc": "2026-12-10T02:43:32.797479+00:00",
+        "stderr_empty": true,
+        "source_and_object_matched": true
+      },
+      "kernel": {
+        "receipt": {
+          "file": "joint-log/ProfileHorizonBridgeC022-kernel.json",
+          "sha256": "e2875e025ed3c3f6f94e80b2d5dc7d32294358d938f150be8a0f812281cfd81e",
+          "git_blob_sha1": "c4ed836e765e117591c946a3e13561e29233a1a0",
+          "bytes": 2123
+        },
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+          "--verbose",
+          "lemmas.ProfileHorizonBridgeC022"
+        ],
+        "exit_code": 0,
+        "started_utc": "2026-12-10T02:44:01.103209+00:00",
+        "stderr_empty": true,
+        "source_and_object_matched": true
+      }
+    }
+  ],
+  "supporting_compiles": [
+    {
+      "module": "lemmas.AssignedHorizonWeightCCA8",
+      "source": {
+        "file": "coord-sep/lemmas/AssignedHorizonWeightCCA8.lean",
+        "sha256": "fa497dac4f1d3fa0be4c0a907db9287aad03dc1d2ad549768215c1475249be4d",
+        "git_blob_sha1": "9f89a1deca008a93842784388a1fd9c37f3503fd",
+        "bytes": 2732
+      },
+      "object": {
+        "file": "coord-sep/lemmas/AssignedHorizonWeightCCA8.olean",
+        "sha256": "f5d45f3d38de55365caf84e09cd829ed940095707b1ed6ba4312cdfc04bcc516",
+        "git_blob_sha1": "91a5ae5ee0040b7e39c1476c1fd361027098eb4f",
+        "bytes": 141584
+      },
+      "imports": [
+        "lemmas.EndpointGapInvolution3727",
+        "Init.Data.Nat.Sqrt",
+        "Init.Data.Nat.Div.Lemmas"
+      ],
+      "compile": {
+        "receipt": {
+          "file": "joint-log/AssignedHorizonWeightCCA8-compile.json",
+          "sha256": "faaec6e218a76aaec0038f5f403e04b416a560f303a74ffb35bbb48af53654cf",
+          "git_blob_sha1": "b5ba5b86b30fb18b672705671a1a878c788c09b7",
+          "bytes": 1128
+        },
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/lean-local",
+          "-DwarningAsError=true",
+          "-R",
+          "/workspace/scratch/be1be249ffd4/coord-sep",
+          "-o",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/AssignedHorizonWeightCCA8.olean",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/AssignedHorizonWeightCCA8.lean"
+        ],
+        "exit_code": 0,
+        "started_utc": "2026-12-10T02:38:09.140169+00:00",
+        "stderr_empty": true,
+        "source_and_object_matched": true
+      }
+    },
+    {
+      "module": "lemmas.AssignedProxyWeightCCA8",
+      "source": {
+        "file": "coord-sep/lemmas/AssignedProxyWeightCCA8.lean",
+        "sha256": "daeb8c970ea177c3f83486f98f84be3cf777e3f9f1a055179590a9c46f94458b",
+        "git_blob_sha1": "84103cfe33436ee9bbdfd8517f51c08d936a1d96",
+        "bytes": 7355
+      },
+      "object": {
+        "file": "coord-sep/lemmas/AssignedProxyWeightCCA8.olean",
+        "sha256": "98bb09c1d7bcfcc7e85337a095b121733b2d48bff71066c97bdd7d84b60aec8e",
+        "git_blob_sha1": "1e86ebbc7a733932b529226545c294802b40a39e",
+        "bytes": 325904
+      },
+      "imports": [
+        "lemmas.AssignedHorizonWeightCCA8"
+      ],
+      "compile": {
+        "receipt": {
+          "file": "joint-log/AssignedProxyWeightCCA8-compile.json",
+          "sha256": "4d2c0709fb70a91dfbbd3c5fc825b6d276bc5d552e027e0a92ca877b2cce1bcd",
+          "git_blob_sha1": "c953479564ab5bc6a1ce4c7e235e5cef26f30abe",
+          "bytes": 1121
+        },
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/lean-local",
+          "-DwarningAsError=true",
+          "-R",
+          "/workspace/scratch/be1be249ffd4/coord-sep",
+          "-o",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/AssignedProxyWeightCCA8.olean",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/AssignedProxyWeightCCA8.lean"
+        ],
+        "exit_code": 0,
+        "started_utc": "2026-12-10T02:38:10.450150+00:00",
+        "stderr_empty": true,
+        "source_and_object_matched": true
+      }
+    },
+    {
+      "module": "lemmas.AssignedHorizonMassCCA8",
+      "source": {
+        "file": "coord-sep/lemmas/AssignedHorizonMassCCA8.lean",
+        "sha256": "63d84beac948f808e7380d962ec9014636e473e612bf42fa2f013e9d36d6f2b8",
+        "git_blob_sha1": "23f24e2e6e169517b462188520be11643e705e47",
+        "bytes": 10180
+      },
+      "object": {
+        "file": "coord-sep/lemmas/AssignedHorizonMassCCA8.olean",
+        "sha256": "50af8604cc0d51930ff49ef17b870914fe313b7fcfb31a74f4a770208653ffb2",
+        "git_blob_sha1": "54492608104689a71d6f9367d254b022d2eb4749",
+        "bytes": 225816
+      },
+      "imports": [
+        "lemmas.AssignedProxyWeightCCA8",
+        "lemmas.WeightedSidonBridgeC022",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Order.Interval.Finset.Nat"
+      ],
+      "compile": {
+        "receipt": {
+          "file": "joint-log/AssignedHorizonMassCCA8-compile.json",
+          "sha256": "242fd6f51c327bf363005098e615c0952972686c665e294a33d6276b1308bb7b",
+          "git_blob_sha1": "a0e11b1dbfcc1a154280bc89b02befabac691ac5",
+          "bytes": 1120
+        },
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/lean-local",
+          "-DwarningAsError=true",
+          "-R",
+          "/workspace/scratch/be1be249ffd4/coord-sep",
+          "-o",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/AssignedHorizonMassCCA8.olean",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/AssignedHorizonMassCCA8.lean"
+        ],
+        "exit_code": 0,
+        "started_utc": "2026-12-10T02:38:12.666047+00:00",
+        "stderr_empty": true,
+        "source_and_object_matched": true
+      }
+    },
+    {
+      "module": "lemmas.AssignedHorizonConcentrationCCA8",
+      "source": {
+        "file": "coord-sep/lemmas/AssignedHorizonConcentrationCCA8.lean",
+        "sha256": "9192f865f6e160b453c67914f327d889b79deb0667a5d68c316ee6628a2404cb",
+        "git_blob_sha1": "b52868d64da192d31393c219de6fb6fef1645bd4",
+        "bytes": 7830
+      },
+      "object": {
+        "file": "coord-sep/lemmas/AssignedHorizonConcentrationCCA8.olean",
+        "sha256": "7927fcb82deeb4b212618f4f8ac01fe97fe42599e86d7418ed4dea5ddf589e07",
+        "git_blob_sha1": "f10fff7bd39cdf8af20e5a64bfd071284f583f3f",
+        "bytes": 140840
+      },
+      "imports": [
+        "lemmas.AssignedHorizonMassCCA8"
+      ],
+      "compile": {
+        "receipt": {
+          "file": "joint-log/AssignedHorizonConcentrationCCA8-compile.json",
+          "sha256": "dd1abc80f03fe70b7bd744b02d8224e4de8ef332a36e097c79b0d343c86c4c2e",
+          "git_blob_sha1": "35fea868539fb576860a682c147b54e9a7f221fd",
+          "bytes": 1149
+        },
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/lean-local",
+          "-DwarningAsError=true",
+          "-R",
+          "/workspace/scratch/be1be249ffd4/coord-sep",
+          "-o",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/AssignedHorizonConcentrationCCA8.olean",
+          "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/AssignedHorizonConcentrationCCA8.lean"
+        ],
+        "exit_code": 0,
+        "started_utc": "2026-12-10T02:38:19.377623+00:00",
+        "stderr_empty": true,
+        "source_and_object_matched": true
+      }
+    }
+  ],
+  "additional_source_review": {
+    "file": "coord-sep/lemmas/SeparatedMixingC022.lean",
+    "sha256": "b4d431e3fb485f9b7d30fede4c32c505dfbceccd2fabb6d2bb7cb0096bf15dc8",
+    "git_blob_sha1": "d5f8c7d0d34e46609fe84cd701daba43cecacf4d",
+    "bytes": 7370
+  },
+  "superseded_diagnostics": [
+    {
+      "receipt": {
+        "file": "joint-log/CoarseHorizonObstructionC022-compile-diagnostic-1796870859.json",
+        "sha256": "cad39b27687e7d49ece6298da994936849a56dc4740dc10d396b1ec4db05d870",
+        "git_blob_sha1": "05f594aa266590ab0785f3f8bf43e5a536df8f83",
+        "bytes": 1575
+      },
+      "exit_code": 1,
+      "source_sha256": "8feafb5479c110e1d36a6f5ed1bcfc52e6db11516473fe97cc75371f53b234ab",
+      "sample": "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/CoarseHorizonObstructionC022.lean:26:4: error: omega could not prove the goal:",
+      "superseded": true
+    },
+    {
+      "receipt": {
+        "file": "joint-log/HorizonBlockCapacityC022-compile-diagnostic-1796870861.json",
+        "sha256": "89eeea05499cda01b38db9f45d29fbfb640edb9059743450a973e4ed84499280",
+        "git_blob_sha1": "d3f3a7eb70aebbb73d4dbb1b664bf1c04c898ea6",
+        "bytes": 1885
+      },
+      "exit_code": 1,
+      "source_sha256": "5e834f771fc663a81539007b83edd139bea8e5700dfa4e1fbd0f99c084f877f7",
+      "sample": "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/HorizonBlockCapacityC022.lean:46:34: error: unsolved goals",
+      "superseded": true
+    },
+    {
+      "receipt": {
+        "file": "joint-log/ProfileHorizonBridgeC022-compile-diagnostic-1796870463.json",
+        "sha256": "dd0b883310165785d418d08d7cf6de2547981912ce183895af17631f40e2d6ce",
+        "git_blob_sha1": "5cd0735cb3f356d63f61ef7e207a2b4f7358c357",
+        "bytes": 1623
+      },
+      "exit_code": 1,
+      "source_sha256": "72950d7beaaab484f934d59280d85db34c135f4cdcea94d3f11639d44b95240b",
+      "sample": "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/ProfileHorizonBridgeC022.lean:53:8: error: unsolved goals",
+      "superseded": true
+    },
+    {
+      "receipt": {
+        "file": "joint-log/ProfileHorizonBridgeC022-compile-diagnostic-1796870488.json",
+        "sha256": "96145d8e33e39278d6e22d606be1fbe191f73f13811de234a7f0845208b08e9e",
+        "git_blob_sha1": "e3c861db8ccd8f62ed81e7036f9eddf0f89dfc50",
+        "bytes": 1308
+      },
+      "exit_code": 1,
+      "source_sha256": "05173fab4e9288c96c1b3460d41f16fab1d295ae40642b62391b6bd8319a2e6e",
+      "sample": "/workspace/scratch/be1be249ffd4/coord-sep/lemmas/ProfileHorizonBridgeC022.lean:85:4: error: Unused tactic linter: `change z.2 ≤ assignedHorizon e.2` does nothing",
+      "superseded": true
+    },
+    {
+      "receipt": {
+        "file": "joint-log/ProxyShellBudgetC022-kernel-diagnostic-1796870464.json",
+        "sha256": "d8504c4a5ea3d7d877a59b7f99d6244801f350f9e78683db47948dd97a64d4c8",
+        "git_blob_sha1": "d09ccb95ced987c189f2162241e847182d2ec159",
+        "bytes": 2122
+      },
+      "exit_code": 1,
+      "source_sha256": "caec5aaeef5b6112a8a242b897103502de477617fd523363146d511adbfb93a3",
+      "sample": "could not execute external process 'lean'",
+      "superseded": true
+    },
+    {
+      "receipt": {
+        "file": "joint-log/SeparatedHorizonCountC022-kernel-diagnostic-1796870473.json",
+        "sha256": "ec0951d026d18020fb4ac96793836aa84c3221dc49192b74ba468df50ae27e94",
+        "git_blob_sha1": "51a8dd2d77aca97f78d00c3bcaa3970d85cd17bf",
+        "bytes": 2132
+      },
+      "exit_code": 1,
+      "source_sha256": "d99a901bd978bbb2b3edb9b2c45345e6ee09cd48f407aff152ef46ef8db6f2e7",
+      "sample": "could not execute external process 'lean'",
+      "superseded": true
+    }
+  ],
+  "diagnostic_note": "Two earlier ProfileHorizonBridge drafts had compile errors. Two earlier leanchecker invocations could not execute lean. The final receipts above contain successful strict compilation and replay for each matching source and object.",
+  "formula_review": {
+    "notation": "All scalars use natural arithmetic. Set w(a)=Nat.sqrt(D²/a), E=separated I P R K (4^s), X=Σ_(a,c)∈E w(a)w(c), M=w(m), W=Σ_P w, V=Σ_P w², n=Σ_i |R_i|, Z=Σ_i |R_i|² and Q=binCount(2H−1,K). The endpoint mass at N sums Nat.sqrt(N/b(d)) over 1≤d≤N. Absent labels with b(d)=0 contribute zero.",
+    "SeparatedHorizonCountC022": [
+      "The separated finite set retains each increasing low pair with a remote witness once. Its pair mass equals the sum of product weights by definition. Neither remote multiplicity nor transported labels enter this identity.",
+      "Assign the larger endpoint c to the least covering power of four. Positivity and c≤4^J place its exponent in 0 through J. At most J+1 horizons are occupied.",
+      "Let G count occupied horizons whose restricted original-gap mass B(N) satisfies pN≤qB(N). Assigned concentration, p≤qU and the endpoint upper bound give qX≤4D²[p(J+1)+(qU−p)G].",
+      "The exact separated budget is Q[(n+2K)V+2(n+K)KM²+4K(WF+X)]. Scaling by q and substituting the concentration bound gives coefficient 16KD² inside Q. Assuming G<r bounds G by r−1, contradicting the strict numerical test. There is no cancellation of q or qU−p."
+    ],
+    "ProxyShellBudgetC022": [
+      "For c>0, c w(c)²≤D² and 4^j<4c at the assigned exponent j give 2^j w(c)≤2D. This is a valid inequality for integer square roots.",
+      "The scaled prefix profile L|P∩[1,4^j]|≤C2^j bounds any single-shell subset S by LΣ_S w≤2CD. The empty case does not need a prefix bound past J.",
+      "For a<c≤4^s a, the assigned exponents lie from j(a) through j(a)+s inclusive. Partitioning the forward set into s+1 shells gives 2(s+1)CD. Cancelling L only uses L>0 and the explicit allowance 2(s+1)CD≤LF."
+    ],
+    "ProfileHorizonBridgeC022": [
+      "Monotonicity gives w(a)≤w(m) for a≥m>0. Injectivity of increasing marked-pair gaps in each capped prefix gives choose(|S|,2)≤4^j and hence |S|≤2·2^j, including j=0.",
+      "Every occupied good power belongs to the power image of a full good exponent. Original positive gap labels from the fiber are included in [1,N] and code consistency ensures uniqueness. Fiber restriction can only lower endpoint mass. Image cardinality bounds give the correct direction for distinct exponents.",
+      "The profile theorem instantiates the marked separated budget with A=4^s, cap M=w(m), the derived forward bound F and the actual block moments. No estimate for mixed edges is assumed independently. The Sidon specialization takes L=1, C=2 and F=4(s+1)D."
+    ]
+  },
+  "assumptions_and_conclusion": {
+    "geometry": "Consistent b, marked low set P in [m,H], 0<m, 0<H≤4^J, marked remote blocks R_i inside (B_i,B_i+H] with H≤B_i. Membership in different tagged remote blocks is disjoint.",
+    "profile": "The general form assumes the scaled prefix bound for all j≤J, L>0 and 2(s+1)CD≤LF. The Sidon specialization derives these conditions.",
+    "mean": "For every j≤J, endpointMass b (4^j)≤U4^j and p≤qU.",
+    "strict_test": "Q[q((n+2K)V+2(n+K)KM²+4K(WF))+16KD²(p(J+1)+(qU−p)(r−1))] < q W² Z",
+    "conclusion": "At least r distinct exponents 0≤j≤J satisfy p4^j≤q·endpointMass b (4^j). Threshold equality counts as good.",
+    "limits": "The strict test and upper bound on endpoint mass remain hypotheses. The argument does not exhibit parameter ranges or configurations with positive slack, prove asymptotic growth or solve the registered root. For q=0 the strict test is impossible. For r=0 the conclusion is trivial."
+  },
+  "issues": []
+}
