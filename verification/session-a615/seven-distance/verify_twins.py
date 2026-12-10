@@ -107,12 +107,22 @@ receipt = {
     "workflow_run": os.environ.get("GITHUB_RUN_ID"),
     "capsule_sha256": CAPSULE_SHA256,
     "source_sha256": {name: digest(path) for name, path in targets},
-    "scope": "Two ordered radius-three trees and normalization in the incidence graph.",
+    "scope": "Two ordered radius-three trees, independent sibling-preserving reindexing, and fresh fourth-level labels.",
 }
 started = time.monotonic()
 try:
     failures = []
-    requires = {}
+    requires = {
+        "TwinsTree": ["ClassifierStripRename"],
+        "TwinsBranches": ["TwinsTree"],
+        "TwinsPath": ["TwinsBranches"],
+        "TwinsCross": ["TwinsPath"],
+        "TwinsNormalize": ["TwinsCross"],
+        "TwinsReorder": ["TwinsNormalize"],
+        "TwinsDown": ["TwinsTree"],
+        "TwinsMatching": ["TwinsDown"],
+        "TwinsAttach": ["TwinsNormalize", "TwinsMatching"],
+    }
     for module, source in targets:
         if any(not (results/(dep+".olean")).is_file() for dep in requires.get(module, [])):
             print("Blocked by an earlier failed dependency:",module,flush=True)
