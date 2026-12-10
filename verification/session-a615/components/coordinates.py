@@ -94,7 +94,8 @@ with TemporaryDirectory() as temp:
 del os.environ["GH_TOKEN"]
 (results/"reused.json").write_text(json.dumps(reuse,indent=2)+"\n")
 targets = [(m,root/"lemmas"/(m+".lean")) for m in [
-    "ClassifierValidFrame","ClassifierCoordinates","ClassifierIncidenceMatching","ClassifierNoMiddle","ClassifierFiveOfCut"]]
+    "ClassifierValidFrame","ClassifierCoordinates","ClassifierIncidenceMatching","ClassifierNoMiddle","ClassifierFiveOfCut",
+    "ClassifierHallGeometry","ClassifierDistantDomains","ClassifierPetersen","ClassifierCutPetersen"]]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
     "status": "IN_PROGRESS",
@@ -106,13 +107,16 @@ receipt = {
     "workflow_run": os.environ.get("GITHUB_RUN_ID"),
     "capsule_sha256": CAPSULE_SHA256,
     "source_sha256": {name: digest(path) for name, path in targets},
-    "scope": "ValidInc input through matching coordinates and the disconnected case of the five-clique implication.",
+    "scope": "ValidInc input through matching coordinates and the disconnected case of the five-clique implication, including the actual Petersen geometry input.",
 }
 started = time.monotonic()
 try:
     failures = []
     requires = {"ClassifierNoMiddle":["ClassifierCoordinates","ClassifierIncidenceMatching"],
-                "ClassifierFiveOfCut":["ClassifierNoMiddle","ClassifierValidFrame"]}
+                "ClassifierFiveOfCut":["ClassifierNoMiddle","ClassifierValidFrame"],
+                "ClassifierDistantDomains":["ClassifierHallGeometry"],
+                "ClassifierPetersen":["ClassifierDistantDomains"],
+                "ClassifierCutPetersen":["ClassifierFiveOfCut","ClassifierPetersen"]}
     for module, source in targets:
         if any(not (results/(dep+".olean")).is_file() for dep in requires.get(module, [])):
             print("Blocked by an earlier failed dependency:",module,flush=True)
