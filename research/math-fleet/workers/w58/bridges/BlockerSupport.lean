@@ -25,8 +25,9 @@ def witness (v : Cube n) (i j : Fin n) (b : Bool) : Cube n :=
 theorem witness_apply (v : Cube n) (i j : Fin n) (b : Bool) (a : Fin n)
     (ha : a ≠ i) :
     witness v i j b a = if a = j then !v a else v a := by
-  cases b <;> by_cases h : a = j <;>
-    simp [witness, AlternatingLayers.flip, ha, h]
+  cases b
+  · by_cases h : a = j <;> simp [witness, AlternatingLayers.flip, h]
+  · by_cases h : a = j <;> simp [witness, AlternatingLayers.flip, ha, h]
 
 theorem witness_injective (v : Cube n) (i : Fin n) (b : Fin n → Bool) :
     Function.Injective (fun j => witness v i j (b j)) := by
@@ -37,11 +38,11 @@ theorem witness_injective (v : Cube n) (i : Fin n) (b : Fin n → Bool) :
     have hh := congrFun he k
     rw [witness_apply v i j (b j) k hki, witness_apply v i k (b k) k hki,
       if_neg hjk.symm, if_pos rfl] at hh
-    cases h : v k <;> simp [h] at hh
+    cases h : v k <;> simp_all
   · have hh := congrFun he j
     rw [witness_apply v i j (b j) j hji, witness_apply v i k (b k) j hji,
       if_pos rfl, if_neg hjk] at hh
-    cases h : v j <;> simp [h] at hh
+    cases h : v j <;> simp_all
 
 theorem blocker_hit (G H : SimpleGraph (Cube n)) (v : Cube n) (i j : Fin n)
     (hb : Blocker G v i j) (hf : ¬ cycleGraph 4 ⊑ H)
@@ -83,8 +84,9 @@ theorem blocker_support_card (G H : SimpleGraph (Cube n)) (v : Cube n)
     obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hx
     have hh := blocker_hit G H v i j (hS j hj) hf ha
     by_cases hl : ∃ y, G.Adj (flip v j) y ∧ ¬ H.Adj (flip v j) y
-    · obtain ⟨y, hg, hn⟩ := hl
-      have hm := hD (flip v j) y hg hn
+    · have hm : flip v j ∈ D := by
+        obtain ⟨y, hg, hn⟩ := hl
+        exact hD (flip v j) y hg hn
       simpa [f, b, hl, witness] using hm
     · obtain ⟨y, hg, hn⟩ := hh.resolve_left hl
       have hm := hD (flip (flip v j) i) y hg hn
