@@ -1,0 +1,107 @@
+{
+  "session": "sess-20261210-0106-062e",
+  "kind": "exact_numeric_append_association_and_scoped_sieve_depth_repair",
+  "authenticated_diagnostic": {
+    "run": 48452869057,
+    "job": 148833283848,
+    "commit": "f719e8ad6b5e79e4dbc04e80f9966cb6731fdb50",
+    "compile_exit_code": 1,
+    "compile_stdout_sha256": "7b02d472541e6ab184973d5c683911caba64fb8ae01320dd61e04dbc9c89745f",
+    "compile_stdout_extracted_and_hash_verified": true,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "Tactic `rcases` failed: `(8819, 4409)` is not a free variable",
+        "endPos": {
+          "column": 142,
+          "line": 7205
+        },
+        "fileName": "lemmas/SunPrimeOrderData062e.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 17,
+          "line": 7205
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information",
+        "endPos": {
+          "column": 25,
+          "line": 7237
+        },
+        "fileName": "lemmas/SunPrimeOrderData062e.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 12,
+          "line": 7237
+        },
+        "severity": "error"
+      }
+    ]
+  },
+  "original_input_git_blob": "3e67bacbc0da6ef5c2b9d0697bfe3b4f288696d0",
+  "old_source": {
+    "git_blob": "b769f6edfad3f3efb00c0e595f5cdc9d4e81ea0f",
+    "sha256": "4a6f98aac9fcbb17ea3a756f5a2b98343597c699d0f38e202f31120a15c022a2",
+    "utf8_bytes": 338610
+  },
+  "old_generator": {
+    "git_blob": "0618a47d08b761277770a45cfd5685caa08028fb",
+    "sha256": "7980e262a4a7974c74b345ed846f629dc7bd1a87247836aa7bc6acafee16b128",
+    "utf8_bytes": 7452
+  },
+  "new_source": {
+    "git_blob": "dcd4e5f6c2aaace4c4afd55d47598cde20c3def4",
+    "sha256": "39801510988009b783563504f6fd55b802d3bd82c9a2f711edcdf4662e989f74",
+    "utf8_bytes": 338721
+  },
+  "new_generator": {
+    "git_blob": "c15834ee16208866812b854ac34ae3997543bea2",
+    "sha256": "3c98226605118df60e8c11159fbcaa994790580e2971b235b36f0f3be6991a73",
+    "utf8_bytes": 7531
+  },
+  "generator_template_replacements": [
+    {
+      "from": "${blocks.join(\" ++ \")}",
+      "to": "${blocks.reduceRight((rest,b,i)=>i===0?b+\" ++ \"+rest:\"(\"+b+\" ++ \"+rest+\")\")}"
+    },
+    {
+      "from": "  lines.push(\"private def coverageSieve",
+      "to": "  lines.push(declOptions().trimEnd(),\n\"private def coverageSieve"
+    }
+  ],
+  "source_line_edits": [
+    {
+      "old_line": 7203,
+      "new_text": "  change r ∈ block00 ++ (block01 ++ (block02 ++ (block03 ++ (block04 ++ (block05 ++ (block06 ++ (block07 ++ (block08 ++ (block09 ++ (block10 ++ (block11 ++ (block12 ++ (block13 ++ (block14 ++ (block15 ++ (block16 ++ (block17 ++ (block18 ++ (block19 ++ (block20 ++ (block21 ++ block22))))))))))))))))))))) at hr"
+    },
+    {
+      "insert_before_old_line": 7237,
+      "new_lines": [
+        "set_option maxRecDepth 16384 in",
+        "set_option maxHeartbeats 10000000 in"
+      ]
+    }
+  ],
+  "original_rows": 575,
+  "unique_primes": 575,
+  "unique_orders": 534,
+  "blocks": 23,
+  "unchanged_private_row_proofs": 575,
+  "unchanged_coverage_entries": 2309,
+  "exact_old_reproduction": true,
+  "exact_new_reproduction": true,
+  "independent_full_source_patch_equality": true,
+  "all_other_source_bytes_unchanged": true,
+  "public_theorem_statements_unchanged": true,
+  "strict_verifier_unchanged": true,
+  "no_linter_suppression_added": true,
+  "computation": "Authenticated Git blob identities; executed inspected pure generate(rows) body in JavaScript on the original literal row list. Compared the entire output with an independently specified source-line patch. Read and SHA-256-verified compile-2.stdout from the actual failed hosted job.",
+  "limitations": "Source reproduction and diagnostic review only. No native compilation, axiom acceptance, or kernel replay of this proposed repair is claimed."
+}

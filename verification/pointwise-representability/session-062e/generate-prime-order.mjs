@@ -56,7 +56,7 @@ function generate(rows){
   }
   lines.push(declOptions().trimEnd(),
 "theorem rows_sound (r : Nat × Nat) (hr : r ∈ rows) : GoodRow r := by",
-`  change r ∈ ${blocks.join(" ++ ")} at hr`,
+`  change r ∈ ${blocks.reduceRight((rest,b,i)=>i===0?b+" ++ "+rest:"("+b+" ++ "+rest+")")} at hr`,
 "  simp only [List.mem_append] at hr",
 `  rcases hr with ${blocks.map((_,i)=>"h"+i).join(" | ")}`);
   blocks.forEach((b,i)=>lines.push(`  · exact ${b}_sound r h${i}`));
@@ -68,7 +68,8 @@ function generate(rows){
 "   0 ≤ k < 2309, without assuming their primality. -/");
   const pset=new Set(rows.map(r=>r[0]));
   const sieve=Array.from({length:2309},(_,k)=>{const p=4*k+7;return [p,pset.has(p)?0:factors(p)[0]];});
-  lines.push("private def coverageSieve : List (Nat × Nat) := "+listText(sieve),"",
+  lines.push(declOptions().trimEnd(),
+"private def coverageSieve : List (Nat × Nat) := "+listText(sieve),"",
 "private def validSieveEntry (r : Nat × Nat) : Bool :=",
 "  decide (r.2 = 0) || decide (1 < r.2 ∧ r.2 < r.1 ∧ r.1 % r.2 = 0)",
 "",

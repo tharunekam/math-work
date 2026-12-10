@@ -1,0 +1,212 @@
+{
+  "schema": "sun-prime-order-062e-hosted-evidence-v1",
+  "session": "sess-20261210-0106-062e",
+  "recorded_utc": "2026-12-10 02:15:27 UTC",
+  "status": "FAILED_WITH_ONE_ACCEPTED_SUPPORT_MODULE",
+  "repository": "tharunekam/math-work",
+  "workflow": ".github/workflows/sun-prime-order-062e.yml",
+  "run_id": 48452869057,
+  "job_id": 148833283848,
+  "run_attempt": 1,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/48452869057",
+  "source_commit": "f719e8ad6b5e79e4dbc04e80f9966cb6731fdb50",
+  "source_tree": "945a10b3e841f55a4a20fa9bc38c819744626de2",
+  "official_checker_run": false,
+  "registered_problem_solved": false,
+  "complete_three_module_acceptance": false,
+  "accepted_modules": [
+    {
+      "module": "lemmas.SunPrimeOrder062e",
+      "path": "lemmas/SunPrimeOrder062e.lean",
+      "sha256": "db3e37eaef6eb2acf50bebfda192f2812a372b732dd6720caf9277ecd99e2f10",
+      "bytes": 5277,
+      "compile_exit_code": 0,
+      "fresh_kernel_replay": "passed",
+      "kernel_exit_code": 0,
+      "olean_sha256": "7f6933dd30679235c930325989cf84e7d90460a9ae6b3948e82033cb7bbf507a",
+      "named_axioms": {
+        "SunPrimeOrder062e.mul_pow_eq_mul_pow_iff_mod": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "report": "'SunPrimeOrder062e.mul_pow_eq_mul_pow_iff_mod' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "type_messages": [
+            "@SunPrimeOrder062e.mul_pow_eq_mul_pow_iff_mod : ∀ {M : Type u_1} [inst : Monoid M] {a g : M},\n  IsUnit a → IsOfFinOrder g → ∀ (b c : ℕ), a * g ^ b = a * g ^ c ↔ b % orderOf g = c % orderOf g"
+          ]
+        },
+        "SunPrimeOrder062e.mul_pow_eq_iff_residue": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "report": "'SunPrimeOrder062e.mul_pow_eq_iff_residue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "type_messages": [
+            "@SunPrimeOrder062e.mul_pow_eq_iff_residue : ∀ {M : Type u_1} [inst : Monoid M] {a g rhs : M},\n  IsUnit a → IsOfFinOrder g → ∀ {b₀ : ℕ}, a * g ^ b₀ = rhs → ∀ (b : ℕ), a * g ^ b = rhs ↔ b % orderOf g = b₀ % orderOf g"
+          ]
+        },
+        "SunPrimeOrder062e.mul_pow_eq_empty_or_unique_residue": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "report": "'SunPrimeOrder062e.mul_pow_eq_empty_or_unique_residue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "type_messages": [
+            "@SunPrimeOrder062e.mul_pow_eq_empty_or_unique_residue : ∀ {M : Type u_1} [inst : Monoid M] {a g : M},\n  IsUnit a →\n    IsOfFinOrder g → ∀ (rhs : M), (∀ (b : ℕ), a * g ^ b ≠ rhs) ∨ ∃! r, ∀ (b : ℕ), a * g ^ b = rhs ↔ b % orderOf g = ↑r"
+          ]
+        },
+        "SunPrimeOrder062e.natCast_isUnit_of_prime_not_dvd": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "report": "'SunPrimeOrder062e.natCast_isUnit_of_prime_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "type_messages": [
+            "@SunPrimeOrder062e.natCast_isUnit_of_prime_not_dvd : ∀ {p a : ℕ}, Nat.Prime p → ¬p ∣ a → IsUnit ↑a"
+          ]
+        },
+        "SunPrimeOrder062e.orderOf_pos_of_prime_not_dvd": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "report": "'SunPrimeOrder062e.orderOf_pos_of_prime_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "type_messages": [
+            "@SunPrimeOrder062e.orderOf_pos_of_prime_not_dvd : ∀ {p a : ℕ}, Nat.Prime p → ¬p ∣ a → 0 < orderOf ↑a"
+          ]
+        },
+        "SunPrimeOrder062e.prime_badExponent_iff_residue": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "report": "'SunPrimeOrder062e.prime_badExponent_iff_residue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "type_messages": [
+            "@SunPrimeOrder062e.prime_badExponent_iff_residue : ∀ {p α n β d b₀ : ℕ},\n  Nat.Prime p →\n    ¬p ∣ 9 →\n      ¬p ∣ α →\n        ↑α * 9 ^ b₀ = ↑n - ↑β * 25 ^ d → ∀ (b : ℕ), ↑α * 9 ^ b = ↑n - ↑β * 25 ^ d ↔ b % orderOf 9 = b₀ % orderOf 9"
+          ]
+        },
+        "SunPrimeOrder062e.prime_badExponent_empty_or_unique_residue": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "report": "'SunPrimeOrder062e.prime_badExponent_empty_or_unique_residue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "type_messages": [
+            "@SunPrimeOrder062e.prime_badExponent_empty_or_unique_residue : ∀ {p α : ℕ},\n  Nat.Prime p →\n    ¬p ∣ 9 →\n      ¬p ∣ α →\n        ∀ (n β d : ℕ),\n          (∀ (b : ℕ), ↑α * 9 ^ b ≠ ↑n - ↑β * 25 ^ d) ∨\n            ∃! r, ∀ (b : ℕ), ↑α * 9 ^ b = ↑n - ↑β * 25 ^ d ↔ b % orderOf 9 = ↑r"
+          ]
+        }
+      }
+    }
+  ],
+  "failed_modules": [
+    {
+      "module": "lemmas.SunPrimeOrderData062e",
+      "path": "lemmas/SunPrimeOrderData062e.lean",
+      "git_blob": "b769f6edfad3f3efb00c0e595f5cdc9d4e81ea0f",
+      "sha256": "4a6f98aac9fcbb17ea3a756f5a2b98343597c699d0f38e202f31120a15c022a2",
+      "compile_exit_code": 1,
+      "compile_seconds": 32.58,
+      "compile_stdout_sha256": "7b02d472541e6ab184973d5c683911caba64fb8ae01320dd61e04dbc9c89745f",
+      "fresh_kernel_replay": "not attempted",
+      "named_axiom_audit": "not attempted",
+      "failure": "rows_sound rcases failure at line 7205 and coverageSieve recursion-depth limit at line 7237",
+      "diagnostics": [
+        {
+          "caption": "",
+          "data": "Tactic `rcases` failed: `(8819, 4409)` is not a free variable",
+          "endPos": {
+            "column": 142,
+            "line": 7205
+          },
+          "fileName": "lemmas/SunPrimeOrderData062e.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 17,
+            "line": 7205
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information",
+          "endPos": {
+            "column": 25,
+            "line": 7237
+          },
+          "fileName": "lemmas/SunPrimeOrderData062e.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 12,
+            "line": 7237
+          },
+          "severity": "error"
+        }
+      ]
+    }
+  ],
+  "unattempted_modules": [
+    "lemmas.SunPrimeOrderBridge062e"
+  ],
+  "pins": {
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "leanchecker_binary_sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+  },
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-DmaxHeartbeats=4000000",
+    "-DmaxRecDepth=4096"
+  ],
+  "evidence": {
+    "job.log": {
+      "git_blob": "bf86334e1cfe3a8e5de490e36cee18cf08374de8",
+      "bytes": 719368,
+      "sha256": "fa284d4b2f63a53ac5b0a8f93e3f6ae4855d3c09dcdca9456d3d767c69a39182",
+      "provenance": "Complete decoded logs returned by GitHub workflow-job log connector after job completed. Original GitHub timestamps retained. Hash computed over UTF-8 text."
+    },
+    "receipt-from-log.json": {
+      "git_blob": "8b26a29f98b411c8ea6bd1d33e3c4689dc0656ea",
+      "bytes": 23134,
+      "sha256": "70193c2263f317812f87f5763b7d3ebe77c5e35cea8463d3af37615b1b03a6a2",
+      "provenance": "Extracted between exact complete-line SOURCE_BOUND_RECEIPT_BEGIN and SOURCE_BOUND_RECEIPT_END markers after stripping only GitHub timestamp prefixes; final newline retained."
+    },
+    "artifact-metadata.json": {
+      "git_blob": "0f6ca809a6abe9974e30db86ab76b22d9eb1060f",
+      "provenance": "GitHub REST artifact, run, and completed-job metadata fetched read-only."
+    }
+  },
+  "artifact": {
+    "id": 16358249358,
+    "name": "sun-prime-order-062e-48452869057-1",
+    "size_in_bytes": 155446,
+    "github_reported_digest": "sha256:88794e31457db8929e6cf67e387ab65f1b98e0b69663c47d7c81315ccf9b9238",
+    "archive_downloaded": false,
+    "digest_independently_verified": false
+  },
+  "diagnostic_counts": {
+    "rcases_failure": 1,
+    "maximum_recursion_depth": 1
+  },
+  "changes_made_by_preserver": "Immutable Git blobs only; no source, tree, ref, ledger, claim, or submission changes.",
+  "limitations": [
+    "The run failed overall; the 575-row numerical certificate and bridge are not accepted by this result.",
+    "The generic support module passed strict native compilation, explicit named-axiom audit, and fresh native leanchecker replay. This is a support result, not an official root-problem acceptance.",
+    "The artifact ZIP SHA256 is GitHub-reported, not independently hashed locally."
+  ]
+}

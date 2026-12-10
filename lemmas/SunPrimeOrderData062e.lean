@@ -7200,7 +7200,7 @@ private theorem block22_sound (r : Nat × Nat) (hr : r ∈ block22) : GoodRow r 
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 10000000 in
 theorem rows_sound (r : Nat × Nat) (hr : r ∈ rows) : GoodRow r := by
-  change r ∈ block00 ++ block01 ++ block02 ++ block03 ++ block04 ++ block05 ++ block06 ++ block07 ++ block08 ++ block09 ++ block10 ++ block11 ++ block12 ++ block13 ++ block14 ++ block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 at hr
+  change r ∈ block00 ++ (block01 ++ (block02 ++ (block03 ++ (block04 ++ (block05 ++ (block06 ++ (block07 ++ (block08 ++ (block09 ++ (block10 ++ (block11 ++ (block12 ++ (block13 ++ (block14 ++ (block15 ++ (block16 ++ (block17 ++ (block18 ++ (block19 ++ (block20 ++ (block21 ++ block22))))))))))))))))))))) at hr
   simp only [List.mem_append] at hr
   rcases hr with h0 | h1 | h2 | h3 | h4 | h5 | h6 | h7 | h8 | h9 | h10 | h11 | h12 | h13 | h14 | h15 | h16 | h17 | h18 | h19 | h20 | h21 | h22
   · exact block00_sound r h0
@@ -7234,6 +7234,8 @@ theorem rows_length : rows.length = 575 := by decide
 /- A zero marker records a prime in rows; a nonzero marker is a proper
    divisor of the corresponding number. This includes all 4*k+7,
    0 ≤ k < 2309, without assuming their primality. -/
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 10000000 in
 private def coverageSieve : List (Nat × Nat) := [(7, 0), (11, 0), (15, 3), (19, 0), (23, 0), (27, 3),
     (31, 0), (35, 5), (39, 3), (43, 0), (47, 0), (51, 3),
     (55, 5), (59, 0), (63, 3), (67, 0), (71, 0), (75, 3),
