@@ -10005,22 +10005,22 @@ namespace Fleet661
 
 /-- A pair equidistant at the base point with perpendicular difference is equidistant
 at every point on the affine pin line. -/
-theorem crossAngle_line_witness (ax ay ux uy bx by cx cy t : ℤ)
-    (hd : ux*(bx-cx)+uy*(by-cy)=0)
-    (h : (ax-bx)^2+(ay-by)^2=(ax-cx)^2+(ay-cy)^2) :
-    (ax+t*ux-bx)^2+(ay+t*uy-by)^2=
+theorem crossAngle_line_witness (ax ay ux uy bx bY cx cy t : ℤ)
+    (hd : ux*(bx-cx)+uy*(bY-cy)=0)
+    (h : (ax-bx)^2+(ay-bY)^2=(ax-cx)^2+(ay-cy)^2) :
+    (ax+t*ux-bx)^2+(ay+t*uy-bY)^2=
       (ax+t*ux-cx)^2+(ay+t*uy-cy)^2 := by
   linear_combination h-2*t*hd
 
 /-- Conversely two distinct pins force the perpendicular-difference condition. -/
-theorem crossAngle_two_pins_force_axis (ax ay ux uy bx by cx cy t s : ℤ)
+theorem crossAngle_two_pins_force_axis (ax ay ux uy bx bY cx cy t s : ℤ)
     (hne : s ≠ t)
-    (ht : (ax+t*ux-bx)^2+(ay+t*uy-by)^2=
+    (ht : (ax+t*ux-bx)^2+(ay+t*uy-bY)^2=
       (ax+t*ux-cx)^2+(ay+t*uy-cy)^2)
-    (hs : (ax+s*ux-bx)^2+(ay+s*uy-by)^2=
+    (hs : (ax+s*ux-bx)^2+(ay+s*uy-bY)^2=
       (ax+s*ux-cx)^2+(ay+s*uy-cy)^2) :
-    ux*(bx-cx)+uy*(by-cy)=0 := by
-  have h : (2*(s-t))*(ux*(bx-cx)+uy*(by-cy))=0 := by
+    ux*(bx-cx)+uy*(bY-cy)=0 := by
+  have h : (2*(s-t))*(ux*(bx-cx)+uy*(bY-cy))=0 := by
     linear_combination ht-hs
   have h2 : 2*(s-t) ≠ 0 := mul_ne_zero (by norm_num) (sub_ne_zero.mpr hne)
   exact (mul_eq_zero.mp h).resolve_left h2
