@@ -17,8 +17,7 @@ def PacketWriter.emit (out : PacketWriter) (tok : Nat) : PacketWriter :=
     if out.words + 1 < 256 then
       { out with word := 0, used := 0, block := block, words := out.words + 1 }
     else
-      { out with word := 0, used := 0, block := [], words := 0,
-          blocks := block.reverse :: out.blocks }
+      { out with word := 0, used := 0, block := [], words := 0, blocks := block.reverse :: out.blocks }
 
 def PacketWriter.finish (out : PacketWriter) : List (List Nat) × List Nat :=
   let block := if out.used = 0 then out.block else out.word :: out.block
