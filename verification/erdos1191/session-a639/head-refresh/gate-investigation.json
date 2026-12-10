@@ -1,0 +1,474 @@
+{
+  "session": "sess-20261210-0037-a639",
+  "observed_utc": "2026-12-10T01:31:21Z",
+  "pull_request": "https://github.com/lefttosolve2/open-math-agents/pull/226118",
+  "scope": "Read-only gate investigation. No source, branch, PR, comment, or commit mutations by this agent.",
+  "finding": "The skipped check-proof job is intentional for a [batch] title. The separate batch-pr gate reads the stale PR metadata head and refs/pull head, so a synthesized merge containing the current fork head does not establish that the batch checker can see the H1 proof.",
+  "refs": {
+    "fork_branch": "tharunekam/open-math-agents:batch/erdos1191-bounded-endpoint-w9061602",
+    "fork_head": "a67c39dfbb1c1c106afd0db17b4436b79155c866",
+    "fork_tree": "66edfd1482bcf6915c7949b3ce17698ec59c22ef",
+    "fork_head_parent": "8afef55b0ace2769886d542934cc06bd4feaa49a",
+    "upstream_pull_head": "8afef55b0ace2769886d542934cc06bd4feaa49a",
+    "pr_metadata_head": "8afef55b0ace2769886d542934cc06bd4feaa49a",
+    "generated_merge": "b8cf3b697af16f54553ccabd727be9e93304196c",
+    "generated_merge_parents": [
+      "fdafb07828e9002f5db19c3c8ac9486b0e45d3c6",
+      "a67c39dfbb1c1c106afd0db17b4436b79155c866"
+    ]
+  },
+  "code": {
+    "skipped_workflow": {
+      "commit": "8bde40409aeb892d50fd8e83bbc9b64067f7de02",
+      "path": ".github/workflows/check-proof.yml",
+      "git_blob": "ecfa9a71455394a4d1863a36d2a20d61f6fd97f5",
+      "snippet": [
+        {
+          "line": 15,
+          "text": "  check:"
+        },
+        {
+          "line": 16,
+          "text": "    # Off switch for when the batch checker (batch-check.yml) answers every pull request: the repository variable"
+        },
+        {
+          "line": 17,
+          "text": "    # OMA_CHECK_PROOF set to \"off\" skips this job, so it takes no runner (the merger ignores skipped runs). Unset, or"
+        },
+        {
+          "line": 18,
+          "text": "    # not visible to a run, it runs as before. An infrastructure proposal (title \"[infra] ...\", any case) is not a"
+        },
+        {
+          "line": 19,
+          "text": "    # submission: no check (the merger ignores skipped runs, and tools/verdict_one.sh never acts on such a title)."
+        },
+        {
+          "line": 20,
+          "text": "    # A batch (title \"[batch] ...\", .github/workflows/batch-pr.yml) is checked file by file by its own job."
+        },
+        {
+          "line": 21,
+          "text": "    if: vars.OMA_CHECK_PROOF != 'off' && !startsWith(github.event.pull_request.title, '[infra]') && !startsWith(github.event.pull_request.title, '[batch]')"
+        }
+      ]
+    },
+    "running_batch_script": {
+      "commit": "24cc08011d4dafac643c4cfd621f99201815309b",
+      "path": "tools/batch_pr.sh",
+      "git_blob": "68ebeb3dddba2c727e86f57cd2c439641569a9f0",
+      "metadata_and_ref_gate": [
+        {
+          "line": 348,
+          "text": "if (( SAVED )); then"
+        },
+        {
+          "line": 349,
+          "text": "  source \"$BC/state.sh\" || die \"no saved checks for #$PR\""
+        },
+        {
+          "line": 350,
+          "text": "else"
+        },
+        {
+          "line": 351,
+          "text": "gh_get \"repos/$REPO/pulls/$PR\" \"$BC/pr.json\" '"
+        },
+        {
+          "line": 352,
+          "text": "  type == \"object\" and (.state | type == \"string\") and (.title | type == \"string\") and"
+        },
+        {
+          "line": 353,
+          "text": "  (.user.login | type == \"string\") and (.base.ref | type == \"string\") and"
+        },
+        {
+          "line": 354,
+          "text": "  (.head.sha | type == \"string\" and test(\"^[0-9a-f]{40}$\"))' || die \"cannot read pull request #$PR\""
+        },
+        {
+          "line": 355,
+          "text": "STATE=$(jq -r .state \"$BC/pr.json\"); BASE=$(jq -r .base.ref \"$BC/pr.json\"); HEAD_SHA=$(jq -r .head.sha \"$BC/pr.json\")"
+        },
+        {
+          "line": 356,
+          "text": "AUTHOR=$(jq -r .user.login \"$BC/pr.json\"); TITLE=$(jq -r .title \"$BC/pr.json\")"
+        },
+        {
+          "line": 357,
+          "text": "[[ $BASE == main && ( $STATE == open || $CREDIT_ONLY == 1 ) ]] || die \"#$PR is not an open pull request into main\" 3"
+        },
+        {
+          "line": 358,
+          "text": "[[ $TITLE =~ ^[[:space:]]*\\[[Bb][Aa][Tt][Cc][Hh]\\] ]] || die \"#$PR is not titled [batch] ...\" 3"
+        },
+        {
+          "line": 359,
+          "text": ""
+        },
+        {
+          "line": 360,
+          "text": "# --- the files -------------------------------------------------------------------------------------------------------"
+        },
+        {
+          "line": 361,
+          "text": "\"${G[@]}\" fetch -q --no-tags origin \"+refs/heads/main:refs/batch/main\" \"+refs/pull/$PR/head:refs/batch/head\" ||"
+        },
+        {
+          "line": 362,
+          "text": "  die \"cannot fetch main and the pull request's head\""
+        },
+        {
+          "line": 363,
+          "text": "[[ $(\"${G[@]}\" rev-parse refs/batch/head) == \"$HEAD_SHA\" ]] || die \"the pull request's head moved while it was read\" 3"
+        },
+        {
+          "line": 364,
+          "text": "START=$(\"${G[@]}\" rev-parse refs/batch/main)"
+        },
+        {
+          "line": 365,
+          "text": "MB=$(\"${G[@]}\" merge-base \"$START\" \"$HEAD_SHA\") || die \"the pull request shares no history with main\""
+        },
+        {
+          "line": 366,
+          "text": "declare -a PATHS=() STATUS=() KIND=() VERDICT=() REASON=() BLOB=()"
+        },
+        {
+          "line": 367,
+          "text": "while IFS= read -r -d '' st && IFS= read -r -d '' path; do"
+        },
+        {
+          "line": 368,
+          "text": "  PATHS+=(\"$path\"); STATUS+=(\"$st\"); BLOB+=(\"\"); KIND+=(\"\"); VERDICT+=(\"\"); REASON+=(\"\")"
+        },
+        {
+          "line": 369,
+          "text": "done < <(\"${G[@]}\" diff --name-status --no-renames -z \"$MB\" \"$HEAD_SHA\")"
+        },
+        {
+          "line": 370,
+          "text": "N=${#PATHS[@]}"
+        }
+      ],
+      "pre_push_head_check": [
+        {
+          "line": 701,
+          "text": "  head_still_checked; hs=$?"
+        },
+        {
+          "line": 702,
+          "text": "  for (( try = 1; try <= 20 && hs == 0; try++ )); do"
+        },
+        {
+          "line": 703,
+          "text": "    if (( try == 11 )); then head_still_checked || break; fi"
+        },
+        {
+          "line": 704,
+          "text": "    # The head again before every attempt, through git (fast here, unlike the API): a pull request updated meanwhile"
+        },
+        {
+          "line": 705,
+          "text": "    # is neither landed nor closed on the old verdicts."
+        },
+        {
+          "line": 706,
+          "text": "    cur=$(timeout 20 \"${G[@]}\" ls-remote origin \"refs/pull/$PR/head\" 2>/dev/null | cut -f1)"
+        },
+        {
+          "line": 707,
+          "text": "    if [[ -z $cur ]]; then sleep 5; continue; fi"
+        },
+        {
+          "line": 708,
+          "text": "    if [[ $cur != \"$HEAD_SHA\" ]]; then HEAD_MOVED=1; break; fi"
+        },
+        {
+          "line": 709,
+          "text": "    merger_t0=$(date +%s); \"${G[@]}\" fetch -q --no-tags origin \"+refs/heads/main:refs/batch/main\" || { sleep 5; continue; }"
+        },
+        {
+          "line": 710,
+          "text": "    LIVE=$(\"${G[@]}\" rev-parse refs/batch/main)"
+        }
+      ]
+    },
+    "current_batch_script": {
+      "commit": "8bde40409aeb892d50fd8e83bbc9b64067f7de02",
+      "path": "tools/batch_pr.sh",
+      "metadata_and_ref_gate": [
+        {
+          "line": 254,
+          "text": "source \"$ROOT/tools/gh_get.sh\" || die \"cannot load gh_get.sh\""
+        },
+        {
+          "line": 255,
+          "text": "if (( SAVED )); then"
+        },
+        {
+          "line": 256,
+          "text": "  source \"$BC/state.sh\" || die \"no saved checks for #$PR\""
+        },
+        {
+          "line": 257,
+          "text": "else"
+        },
+        {
+          "line": 258,
+          "text": "gh_get \"repos/$REPO/pulls/$PR\" \"$BC/pr.json\" '"
+        },
+        {
+          "line": 259,
+          "text": "  type == \"object\" and (.state | type == \"string\") and (.title | type == \"string\") and"
+        },
+        {
+          "line": 260,
+          "text": "  (.user.login | type == \"string\") and (.base.ref | type == \"string\") and"
+        },
+        {
+          "line": 261,
+          "text": "  (.head.sha | type == \"string\" and test(\"^[0-9a-f]{40}$\"))' || die \"cannot read pull request #$PR\""
+        },
+        {
+          "line": 262,
+          "text": "STATE=$(jq -r .state \"$BC/pr.json\"); BASE=$(jq -r .base.ref \"$BC/pr.json\"); HEAD_SHA=$(jq -r .head.sha \"$BC/pr.json\")"
+        },
+        {
+          "line": 263,
+          "text": "AUTHOR=$(jq -r .user.login \"$BC/pr.json\"); TITLE=$(jq -r .title \"$BC/pr.json\")"
+        },
+        {
+          "line": 264,
+          "text": "[[ $BASE == main && ( $STATE == open || $CREDIT_ONLY == 1 ) ]] || die \"#$PR is not an open pull request into main\" 3"
+        },
+        {
+          "line": 265,
+          "text": "[[ $TITLE =~ ^[[:space:]]*\\[[Bb][Aa][Tt][Cc][Hh]\\] ]] || die \"#$PR is not titled [batch] ...\" 3"
+        },
+        {
+          "line": 266,
+          "text": ""
+        },
+        {
+          "line": 267,
+          "text": "# --- the files -------------------------------------------------------------------------------------------------------"
+        },
+        {
+          "line": 268,
+          "text": "\"${G[@]}\" fetch -q --no-tags origin \"+refs/heads/main:refs/batch/main\" \"+refs/pull/$PR/head:refs/batch/head\" ||"
+        },
+        {
+          "line": 269,
+          "text": "  die \"cannot fetch main and the pull request's head\""
+        },
+        {
+          "line": 270,
+          "text": "[[ $(\"${G[@]}\" rev-parse refs/batch/head) == \"$HEAD_SHA\" ]] || die \"the pull request's head moved while it was read\" 3"
+        },
+        {
+          "line": 271,
+          "text": "START=$(\"${G[@]}\" rev-parse refs/batch/main)"
+        },
+        {
+          "line": 272,
+          "text": "MB=$(\"${G[@]}\" merge-base \"$START\" \"$HEAD_SHA\") || die \"the pull request shares no history with main\""
+        },
+        {
+          "line": 273,
+          "text": "declare -a PATHS=() STATUS=() KIND=() VERDICT=() REASON=() BLOB=()"
+        },
+        {
+          "line": 274,
+          "text": "while IFS= read -r -d '' st && IFS= read -r -d '' path; do"
+        },
+        {
+          "line": 275,
+          "text": "  PATHS+=(\"$path\"); STATUS+=(\"$st\"); BLOB+=(\"\"); KIND+=(\"\"); VERDICT+=(\"\"); REASON+=(\"\")"
+        },
+        {
+          "line": 276,
+          "text": "done < <(\"${G[@]}\" diff --name-status --no-renames -z \"$MB\" \"$HEAD_SHA\")"
+        },
+        {
+          "line": 277,
+          "text": "N=${#PATHS[@]}"
+        }
+      ],
+      "pre_push_head_check": [
+        {
+          "line": 607,
+          "text": "if (( accepted_any && ! DRY_RUN && ! CREDIT_ONLY && ! SAVED )); then"
+        },
+        {
+          "line": 608,
+          "text": "  head_still_checked; hs=$?"
+        },
+        {
+          "line": 609,
+          "text": "  for (( try = 1; try <= 20 && hs == 0; try++ )); do"
+        },
+        {
+          "line": 610,
+          "text": "    if (( try == 11 )); then head_still_checked || break; fi"
+        },
+        {
+          "line": 611,
+          "text": "    # The head again before every attempt, through git (fast here, unlike the API): a pull request updated meanwhile"
+        },
+        {
+          "line": 612,
+          "text": "    # is neither landed nor closed on the old verdicts."
+        },
+        {
+          "line": 613,
+          "text": "    cur=$(timeout 20 \"${G[@]}\" ls-remote origin \"refs/pull/$PR/head\" 2>/dev/null | cut -f1)"
+        },
+        {
+          "line": 614,
+          "text": "    if [[ -z $cur ]]; then sleep 5; continue; fi"
+        },
+        {
+          "line": 615,
+          "text": "    if [[ $cur != \"$HEAD_SHA\" ]]; then HEAD_MOVED=1; break; fi"
+        }
+      ],
+      "repeated_head_move_limit": [
+        {
+          "line": 797,
+          "text": "# In the loop a batch whose head moved is tried again quietly; the third time it is closed (BATCH_MOVED_DIR counts)."
+        },
+        {
+          "line": 798,
+          "text": "CLOSE_MOVED=0"
+        },
+        {
+          "line": 799,
+          "text": "if (( HEAD_MOVED )) && [[ -n ${BATCH_MOVED_DIR:-} ]]; then"
+        },
+        {
+          "line": 800,
+          "text": "  mkdir -p \"$BATCH_MOVED_DIR\""
+        },
+        {
+          "line": 801,
+          "text": "  moved=$(( $(cat \"$BATCH_MOVED_DIR/$PR\" 2>/dev/null || echo 0) + 1 )); echo \"$moved\" > \"$BATCH_MOVED_DIR/$PR\""
+        },
+        {
+          "line": 802,
+          "text": "  if (( moved < 3 )); then log \"#$PR changed while it was checked ($moved): tried again later, no comment\"; exit 1; fi"
+        },
+        {
+          "line": 803,
+          "text": "  CLOSE_MOVED=1"
+        },
+        {
+          "line": 804,
+          "text": "  printf '\\nThis batch changed three times while it waited, so it is closed: please send a new batch and do not push to it while it waits.\\n' >> \"$BC/report.md\""
+        },
+        {
+          "line": 805,
+          "text": "fi"
+        }
+      ]
+    }
+  },
+  "checks": {
+    "old_head_check": {
+      "run_id": 47983933870,
+      "job_id": 147199696358,
+      "name": "check",
+      "conclusion": "skipped",
+      "annotations_count": 0
+    },
+    "new_head_upstream_check_runs_count": 0,
+    "old_head_combined_status": {
+      "state": "pending",
+      "statuses_count": 0
+    },
+    "accepted_stock_receipt_is_separate_from_upstream_gate": true
+  },
+  "batch_execution": {
+    "workflow_id": 437039466,
+    "workflow_state": "active",
+    "current_loop_run": 48408708633,
+    "run_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/48408708633",
+    "event": "schedule",
+    "created_at": "2026-12-09T21:24:13Z",
+    "status": "in_progress",
+    "shard_for_pr": 2,
+    "shard_job": 148786609665,
+    "shard_job_status": "in_progress",
+    "current_step": "Check and land the batch",
+    "running_job_log_fetch": "404 BlobNotFound; exact PR processing inside the active shard is not established",
+    "other_active_site_lanes": [
+      48441522612,
+      48432095542
+    ]
+  },
+  "permissions": {
+    "upstream": {
+      "pull": true,
+      "push": false,
+      "maintain": false,
+      "admin": false,
+      "triage": false
+    },
+    "fork": {
+      "pull": true,
+      "push": true,
+      "maintain": true,
+      "admin": true,
+      "triage": true
+    },
+    "main_protected": false,
+    "main_required_checks": [],
+    "repository_rulesets": [],
+    "old_commit_verification": {
+      "verified": false,
+      "reason": "unsigned"
+    },
+    "new_commit_verification": {
+      "verified": false,
+      "reason": "unsigned"
+    },
+    "signature_gate_found": false
+  },
+  "source_presence": {
+    "checked_main": "fdafb07828e9002f5db19c3c8ac9486b0e45d3c6",
+    "reducer": {
+      "path": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+      "git_blob": "29828f3ec6d5b1f61ec23e292d7789cc0b8d5a7f",
+      "present": true
+    },
+    "h1": {
+      "path": "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean",
+      "git_blob": "cdee8a947b5807285b0800bb85ff051c98c31737",
+      "present_on_checked_main": false
+    }
+  },
+  "ownership": {
+    "branch": "swarm/problem-Erdos1191.erdos_1191.parts.i",
+    "read_head": "7a2318e60e3d162224a0177ce77b83870f91b749",
+    "ledger_blob": "33d4cf49d2e738dc2d251fda2a601f28acbf95e8",
+    "h1_scope": "COMPLETED / RELEASED by sess-20261210-0037-a639 at2026-12-10 01:19:33 UTC",
+    "newer_scopes": "cca8 verification/assigned-horizon and c022 finite weighted-incidence research explicitly exclude the H1/publication work",
+    "competing_head_refresh_claim_found": false
+  },
+  "recommendation": {
+    "acquire_narrow_new_claim_before_write": true,
+    "action": "One source-identical empty descendant commit on the existing fork branch, then non-force expected-head CAS.",
+    "parent": "a67c39dfbb1c1c106afd0db17b4436b79155c866",
+    "tree": "66edfd1482bcf6915c7949b3ce17698ec59c22ef",
+    "expected_old_ref": "a67c39dfbb1c1c106afd0db17b4436b79155c866",
+    "preserve": [
+      "Original authorship",
+      "All proof and reduction bytes",
+      "Existing PR number",
+      "[batch] title",
+      "Upstream validation gates"
+    ],
+    "success_condition": "Re-fetch and require fork ref, PR metadata head, and upstream refs/pull/226118/head to converge to the new commit. Then await the normal batch checker.",
+    "limitation": "A synchronization attempt, not a guaranteed repair or proof acceptance. Do not repeat refresh commits while the batch runs: three observed head movements can cause closure. Do not rename the title, weaken gates, or open a duplicate PR."
+  }
+}
