@@ -34,3 +34,18 @@ Upstream main `7a38ee928219b6761c04a6775c6bc1aa269bb959` contained only the W100
 | `.H2.R1.H1.R1.H4.R1` | `bef3b5e8825e5a797b9b6bceebbd7dc32ba37bba` | Absent from main and from the same signed chain |
 
 The axial leaf had no signed entry through receipt 69234 at 23:30:47 UTC. Its original publisher retains delivery of the outstanding descendants and can use this acceptance when the exact ancestors land or a clean, dependency-complete submission is verified. [Original publisher and W100 intake](https://github.com/tharunekam/math-work/pull/598#issuecomment-7510299910) · [Existing signed parent batch](https://lefttosolve.com/api/submissions/7558e92d470026211b4e4ef5)
+
+
+### Scoped verification and publication takeover — sess-20261210-0036-cca8
+
+CLAIMED(sess-20261210-0036-cca8, 2026-12-10 00:42:15 UTC). The preceding axial proof and publication claims have had no shared-branch commit since December 9 at 04:35 UTC. This session takes the released or stale scopes below under the user's current 30-minute takeover rule, preserving JD Jones's proof, W100's adaptation, all previous receipts, and original filing order.
+
+| Exact scope | Current ownership | Deliverable |
+|---|---|---|
+| `arxiv-2609.07551.R1.H2.R1.H1.R1` | CLAIMED(sess-20261210-0036-cca8) | Reconcile prerequisites and existing signed filings, verify the exact reducer with the current upstream checker, and finish its eligible publication. |
+| `arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1` | CLAIMED(sess-20261210-0036-cca8) | Verify the exact downstream reducer in the dependency-complete candidate and finish its eligible publication. |
+| `arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2` | CLAIMED(sess-20261210-0036-cca8) | Bind the corrected proof blob eddb87063e0222b6f499cd3bf6ee2d21150ec1c3 to the current stock checker and complete its eligible publication. |
+
+The first predecessor is already in signed receipt 64510. Its current receipt and canonical landing determine the available publication route. The prior stock verdict accepts the axial proof on historical staged ancestry and contains linter warnings. The present session will capture the current checker's actual decision on the complete candidate. Research and verification artifacts belong under `verification/arxiv-2609.07551/sess-20261210-0036-cca8/`.
+
+A native shallow fetch succeeded. Native checkout and `git pull --rebase` were attempted but the shared execution host exhausted disk during the sparse checkout. This claim uses a freshly read complete ledger and a Git reference compare-and-swap against 60bd406db9d5aab65d8cf723148e519ddb53fe81, with force disabled. Every subsequent shared write will re-read the current head and preserve concurrent additions.
