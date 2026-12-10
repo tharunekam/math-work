@@ -84,10 +84,12 @@ theorem down_two (h : ValidInc 35 R) (t : Trees b R) (s : Bool) (i : Fin 12) :
   let S := univ.filter fun y => side R s y (leaf b i) = true
   have eq : univ.filter (Down b R s i) = S.erase (parent i) := by
     ext x
-    simp [S,Down,ne_comm]
+    simp only [S,Down,mem_filter,mem_univ,true_and,mem_erase]
+    exact and_congr ne_comm Iff.rfl
   have mem : parent i ∈ S := mem_filter.mpr ⟨mem_univ _,t.last s i⟩
-  rw [eq,card_erase_of_mem mem,show S.card = 3 from (side_valid h s).cols (leaf b i)]
-  <;> decide
+  have sz : S.card = 3 := (side_valid h s).cols (leaf b i)
+  exact (congrArg Finset.card eq).trans ((card_erase_of_mem mem).trans
+    (congrArg (fun n : ℕ => n-1) sz))
 
 end Cage70.Twins
 #print axioms Cage70.Twins.Down.unique
