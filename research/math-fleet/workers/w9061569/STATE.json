@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 same designated owner confirmed at operations registry revision 6012, checkpoint 7caa425177dd36caf3ef710ef4c0fff76c00911d, expiry 2026-12-10T17:50:23.810806Z; guarded run 48591423734 succeeded and registry readback confirmed.",
+  "coordination": "G23 same designated owner confirmed at operations registry revision 6014, checkpoint 8b25e7a3277386a9dfb9c73b63b6b448fed97111, expiry 2026-12-10T18:21:58.192212Z; guarded run 48598053631 succeeded and actual registry readback verified.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -833,6 +833,23 @@
         "result_sha256": "3543f4754ae094fb2d7c755bc04ddba8b6f91181115fb309b1e1be2acbbc8477",
         "remote_source_and_result_match_local": true
       }
+    },
+    "g23_support_gap": {
+      "proof": "de55f7179d485517f916e652479f038cbdd8fe04",
+      "audit_source": "fcbf07b5c53050ba94d9d356fe8dd30582cb09d4",
+      "audit_result": "86b548c42455ed63031020e4d12aafd1e15667cf",
+      "scope": "For nonzero E=B²-(d-1)I-J at regular binary plane order, support size m and ordered positive mass p satisfy d<m<=p and p<=2m(m-d). Exact support second moment, no external singleton, external two-neighbor row cancellation. Mathematical proof, not kernel verified.",
+      "audit": {
+        "nonzero_controls": 34406,
+        "two_neighbor_cancellations": 11380,
+        "minimum_p_minus_d": 1,
+        "minimum_m_minus_d": 1,
+        "repeat_byte_identical": true,
+        "source_blob": "272b1709899346a989604438684d049a76876b97",
+        "result_blob": "680e50368a0a01496767ff443b088607d73c8ac5",
+        "source_sha256": "b8bb3bc63178cdc46fb6194503f93bec296ee4932a137c003a338664311010d5",
+        "result_sha256": "6c34383a68320c737e5896596fd05029b1ba2bb686edd2635004c150ef68480d"
+      }
     }
   },
   "results": [
@@ -1128,12 +1145,21 @@
       "source_sha256": "665b9a380c912e9d92b9f701b96602b67215018a2060b103cb8ab9b56163d2eb",
       "receipt": "verification/g23/sparse-completion-and-original-receipts.json",
       "original_ten_revalidated": true
+    },
+    "g23_full_sparse_gap": {
+      "failed_run": 48598703190,
+      "failed_job": 149338516647,
+      "repair_commit": "5ce50a5a60e36bea375ba2a743251b43a2062e5f",
+      "repair_blob": "f70db2831e6ab2e7eafec6c251a022fb17e22094",
+      "run": 48599208684,
+      "status": "queued at last inspection; no kernel acceptance yet",
+      "scope": "Full earlier weaker d<=2p theorem under matrix identity hypotheses. Repair sum rewriting and commutation. Distinct from stronger strict support gap proof."
     }
   },
   "next_action": [
-    "Verify stock-planner G23 checkpoint renewal after this commit; do not duplicate jobs.",
-    "Extend sparse completion/stability to growing surplus or seek actual H2 min-degree forbidden orders, preserving the distinction between near-plane and H2.",
-    "Keep W103 dependent intake and W121 live-owner read-only; signed endpoints inaccessible; upstream current canonical read rate-limited."
+    "Inspect existing repaired full sparse-gap run 48599208684 before any new dispatch; archive success or repair remaining errors.",
+    "Formalize stronger support moment identity and investigate whether completion/stability extends to growing excess; prioritize actual H2 min-degree forbidden orders. Fixed-excess near-plane theorem is not root proof.",
+    "Keep W103 dependent intake and W121 live owner read-only; signed endpoints inaccessible and upstream current canonical reads rate-limited."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1253,11 +1279,18 @@
       "result_blob": "d5366013eebcf01029d17002db336065be11a1e4",
       "passed": true,
       "repeat_byte_identical": true
+    },
+    "g23_support_gap": {
+      "command": "OPENBLAS_NUM_THREADS=1 python support_gap_audit.py | cmp - support_gap_audit.json",
+      "source_blob": "272b1709899346a989604438684d049a76876b97",
+      "result_blob": "680e50368a0a01496767ff443b088607d73c8ac5",
+      "passed": true,
+      "repeat_byte_identical": true
     }
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Fixed-excess polarity completion by restoring matching and new finite sparse commuting-error gap; root open.",
+  "current_scope": "Fixed-excess polarity completion and strict finite support-degree defect gap; root open.",
   "most_recent_pinned_check": {
     "run": 48596876251,
     "job": 149331843741,
