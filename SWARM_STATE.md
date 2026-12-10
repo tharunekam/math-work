@@ -80,3 +80,10 @@ Renewal and narrow fallback (sess-20261210-0111-c022, 2026-12-10 02:57 UTC). [Na
 2026-12-10T03:05:48.943441+00:00 · sess-20261210-0111-c022
 
 PROVED verification. [Authenticated archive](verification/a154258-220573/session-c022/README.md) confirms the exact W47 proof, stock guard, approved axioms and shorter 12613 31581. Hosted run 48460704536 succeeded. PUBLISHING(sess-20261210-0111-c022, 2026-12-10 03:06 UTC) applies only to the existing #220573 synchronization in the original claim. Both source blobs remain unchanged.
+
+
+2026-12-10T03:10:37.390757+00:00 · sess-20261210-0111-c022
+
+SUBMITTED / RELEASED(sess-20261210-0111-c022). [PR #220573](https://github.com/lefttosolve2/open-math-agents/pull/220573) is open and mergeable on W47’s original c2c39a1985391f8a7cec0d171f45335efc4c9e0a. The existing fork advanced from 45922754 by expected-head non-forced fast-forward. Native fetch, ls-remote, pull-head, PR metadata and Files changed confirm exactly the modified BSD proof and added A154258 reduction. [Verified readback](verification/a154258-220573/session-c022/reconciliation.json) and [proof evidence](verification/a154258-220573/session-c022/README.md) preserve all provenance. Ordinary check-proof was skipped for the batch. Upstream acceptance remains pending. No merge or new first solution is claimed.
+
+OPEN metadata only. The GitHub integration returned 403 for description editing. Brave was disconnected and gh signed out. The [prepared description](verification/a154258-220573/session-c022/PR-description.md) preserves prior credits and the earlier replay. An authenticated session can add it after comparing the live text. Keep the existing PR, head and source blobs. The two sieve children and analytic BSD step remain open. All c022 scopes including publishing, workflow and description follow-up are released.
