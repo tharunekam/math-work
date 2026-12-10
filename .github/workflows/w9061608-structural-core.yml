@@ -1,7 +1,7 @@
-name: Check embedded core extraction and the unrestricted nine-vertex longest-path theorem
+name: Check unrestricted longest paths through fourteen with exact certificate blobs
 on:
   push:
-    branches: [verification/e64-geometry-degree-transport-20261210]
+    branches: [verification/e64-cap-free-through-fourteen-20261210]
     paths:
       - '.github/workflows/w9061608-structural-core.yml'
       - 'research/math-fleet/workers/w9061608/core-kernel/**'
@@ -11,7 +11,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -43,7 +43,30 @@ jobs:
           test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
           lean --version
           lake exe cache get Mathlib.Tactic Mathlib.Data.List.Basic Mathlib.Combinatorics.SimpleGraph.CycleGraph Mathlib.Combinatorics.SimpleGraph.Copy Mathlib.Data.List.Chain Mathlib.Data.List.Nodup Mathlib.Data.Fintype.Card Mathlib.Data.Nat.Find Mathlib.Data.Finset.Card Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Combinatorics.SimpleGraph.DeleteEdges Mathlib.Data.Set.Card Mathlib.Order.Minimal Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected Mathlib.Tactic.Push
-      - name: Compile structural strong induction, the embedded copy, and seven checked path lengths
+      - name: Authenticate and enroll the five additional path obstructions and exact transfer
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          root=Path("harness/research/math-fleet/workers/w9061608")
+          manifest=root/"core-kernel/modules.json"
+          specs=json.loads(manifest.read_bytes())
+          def pin(path,blob):
+              actual=subprocess.check_output(["git","hash-object",str(root/path)],text=True).strip()
+              assert actual==blob,(path,actual,blob)
+              return hashlib.sha256((root/path).read_bytes()).hexdigest()
+          pins={10:"d7fb6448a58aa9659334b7c343f871bae5bc5c89",11:"cde04436a2f65c06bb6b5c93c25540916f7bb94b",12:"87777ed10aafeb98676c0ffddc32ada8445ee4fa",13:"8223440bcf9584dd9bb37567313471bbeb2302c4",14:"bf9d961fec34ced146270baaf098b29e6b6340ff"}
+          for n,blob in pins.items():
+              path=f"sat-exposed/Order{n}.lean"
+              specs[f"Order{n}"]={"path":path,"sha":pin(path,blob),"needs":["LongestGeometry"],"decls":[f"W9061608.GraphResolution.Exposed{n}.graph_obstruction"],"seconds":1200}
+          path="sat-exposed/Join.lean"
+          specs["Join"]={"path":path,"sha":pin(path,"e5332a3098cd27f074086fc2373255c2fe7557a0"),"needs":[f"Order{n}" for n in range(3,15)],"decls":["W9061608.GraphResolution.ExposedRange.obstruction","W9061608.GraphResolution.ExposedRange.dyadic_of_longest_through_fourteen"]}
+          path="structural-core/ThroughFourteen.lean"
+          specs["ThroughFourteen"]={"path":path,"sha":pin(path,"538615432989fa323d4e56f0c7f940c9700a3491"),"needs":["CoreTransfer","Join"],"decls":["W9061608.StructuralCore.dyadic_if_every_simple_path_has_at_most_fourteen_vertices"]}
+          manifest.write_text(json.dumps(specs,indent=2)+"\n",encoding="utf8")
+          PY
+      - name: Compile structural transfer and all twelve path-order obstructions
         run: python3 -I harness/research/math-fleet/workers/w9061608/core-kernel/check.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
