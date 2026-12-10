@@ -9,7 +9,7 @@ namespace FleetHelpers.PhysicalMultiplicityLink
 
 open Finset
 
-variable {V A B : Type*} [DecidableEq V] [DecidableEq A] [DecidableEq B]
+variable {V A B : Type*} [DecidableEq A] [DecidableEq B]
 
 /-- A pair of different type maps, on a finite physical companion. -/
 def companionPairMap (f : V → A) (g : V → B) (v : V) : A × B := (f v, g v)
