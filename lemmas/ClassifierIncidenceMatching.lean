@@ -10,7 +10,7 @@ theorem single_partner (S : Finset V) (f : V → ℤ)
     ∃! x : {i // i ∈ S}, f x = 1 := by
   have e : (S.filter fun i => f i = 1).card = 1 := by
     have z : ∑ i ∈ S, (if f i = 1 then (1:ℤ) else 0) = 1 := by
-      rw [← count]
+      apply Eq.trans _ count
       apply sum_congr rfl
       intro i _
       rcases bin i with h|h <;> simp [h]
@@ -36,7 +36,9 @@ theorem matching {B D E : Mat} (h : Frame B D E) {A L : Finset V}
       (col j j.property)
     refine ⟨⟨k,mem_compl.mp k.property⟩, hk, ?_⟩
     intro y hy
-    exact Subtype.ext (congrArg Subtype.val (huniq ⟨y,mem_compl.mpr y.property⟩ hy))
+    have e := huniq ⟨y,mem_compl.mpr y.property⟩ hy
+    have z := congrArg (fun u : {x // x ∈ Aᶜ} => (u : V)) e
+    exact Subtype.ext z
   choose f hf using fun i => (r i).exists
   choose g hg using fun j => (c j).exists
   let e : {i // i ∉ A} ≃ {j // j ∈ L} :=
