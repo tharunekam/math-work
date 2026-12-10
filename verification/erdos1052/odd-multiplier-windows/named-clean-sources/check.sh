@@ -16,11 +16,45 @@ cd "$canonical"
 test "$(git rev-parse HEAD)" = "$PROOF_COMMIT"
 test "$(git rev-parse "$PROOF_COMMIT^")" = "$REDUCTION_COMMIT"
 test "$(git rev-parse "$REDUCTION_COMMIT^")" = "$BASE"
+# The Windows bootstrap and MSYS Git can read different global configurations.
+# Set the byte policy in this checkout before a commit switch writes the sources.
+test -z "$(git status --porcelain)"
+git config --local core.autocrlf false
+git config --local core.eol lf
+git checkout-index --force --all --index
 git checkout --quiet --detach "$BASE"
-test "$(git hash-object tools/check.sh)" = 811104a5e4640936c6756b6af84cebb84c13f9bc
-test "$(git hash-object tools/oma_stage.lean)" = e0e6064c6c70e6e184a9186571a4a4131bfc128b
-test "$(git hash-object tools/lint.py)" = 1de1860775096b64aa201a05483e73a5b8309d61
-test "$(git hash-object tools/proof_checkout.py)" = a76434322d636a059bee6892d474ebcd23d03242
+python3 -I - "$request_dir/request.json" "$result/checker-pins.json" <<'PY'
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+request_path, receipt_path = map(Path, sys.argv[1:])
+request = json.loads(request_path.read_bytes())
+pins = request["checker_blobs"]
+required = {
+    "tools/check.sh",
+    "tools/oma_stage.lean",
+    "tools/lint.py",
+    "tools/proof_checkout.py",
+    "tools/oma_guard.lean",
+}
+assert set(pins) == required, "Incomplete or unexpected checker pins"
+rows = []
+for filename, expected in sorted(pins.items()):
+    assert re.fullmatch(r"[0-9a-f]{40}", expected), filename
+    data = Path(filename).read_bytes()
+    stored = subprocess.check_output(["git", "rev-parse", "HEAD:" + filename], text=True).strip()
+    actual = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+    rows.append({"path": filename, "expected_blob": expected, "git_blob": stored,
+                 "raw_blob": actual, "sha256": hashlib.sha256(data).hexdigest()})
+receipt = {"base": request["base"], "files": rows,
+           "passed": all(row["expected_blob"] == row["git_blob"] == row["raw_blob"] for row in rows)}
+receipt_path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+assert receipt["passed"], receipt
+PY
 python3 -I -c 'import json; assert json.load(open("data/catalog.json"))["meta"]["upstreamCommit"]=="9097e2f90e66d2f6244209cb1c07f7120d17ec53"'
 git ls-tree -r HEAD -- tools > "$result/checker-tree.txt"
 cp "$request_dir/request.json" "$result/request.json"
@@ -54,7 +88,7 @@ verify() {
   test "$(git rev-parse HEAD)" = "$commit"
   test "$(git diff --name-status "$parent" HEAD)" = "$(printf 'A\t%s' "$file")"
   test "$(git rev-parse "HEAD:$file")" = "$blob"
-  test "$(git hash-object "$file")" = "$blob"
+  test "$(git hash-object --no-filters "$file")" = "$blob"
   printf '%s  %s\n' "$sha" "$file" | sha256sum -c -
   test -z "$(git status --porcelain)"
   printf '%s\n' "$file" > "$folder/source-path.txt"
