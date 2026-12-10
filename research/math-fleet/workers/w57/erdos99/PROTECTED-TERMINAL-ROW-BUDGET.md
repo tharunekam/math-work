@@ -35,6 +35,31 @@ The published Eppstein triangle-free penny graph bound (Theorem 2, JGAA 22 (2018
 
 In fact for ANY distinct x,y in K, both complementary outer walks between exposed x,y have length at least |x-y|; the row budget therefore controls perimeter as well: perimeter(conv K) <= b_K <= 2(|T|-L). The first inequality follows because projection variation of a closed polygonal walk containing the convex hull vertices is at least twice the width in each direction; integrate over half a circle, or shortcut to the convex hull order. Every original terminal of B lies within distance one of K, so conv(T) is contained in conv(K)+ closed unit disk. By monotonicity of convex perimeter and the parallel-body perimeter formula, perimeter(conv T) <= 2(|T|-L)+2pi. These are perimeter estimates on B only, not on the original coordinates.
 
+## Bootstrapped width and perimeter: a linear improvement above D
+
+In fact for D>=160 the original protected-terminal count is at least ceil(1.14 D - pi), and the selected B has t>=1.14 D diameter edges.
+
+Use T, t, S and K from the main theorem. The proof of the width bound in DIAMETER-COUNT.md applies to the t chords of B (all internal to S). In every direction the width of conv(T) is at least D sin(a), where a=(t-1)/(2D), with 0<=a<=pi/2. Indeed the 2t distinct oriented diameter vectors are one-separated and occur in antipodal pairs on the radius-D circle. If the projection width is W<D, one of the two allowed antipodal arcs contains t chosen vectors, so 2D arcsin(W/D)>=t-1. The upper bound a<=pi/2 holds also when W=D by the one-separated circle arc count on any half-circle. No assumption on the directions of non-diameter pairs is needed.
+
+Orient projection coordinates so that theta=0 is the direction of one diameter of B. In that direction and every rotated direction, the width W_T(theta) is at least D|cos(theta)| from this pair, in addition to the uniform lower bound D sin(a). Thus
+
+    integral_0^pi W_T(theta) dtheta
+        >= D integral_0^pi max(|cos(theta)|, sin(a)) dtheta
+        = 2D (cos(a)+a sin(a)).
+
+The last identity follows by splitting the first quadrant at pi/2-a and using symmetry. Define F(a)=cos(a)+a sin(a). For a in [0,pi/2], F is nondecreasing, since F'(a)=a cos(a)>=0.
+
+For any closed polygonal walk of total length b that contains all convex hull vertices of a finite set, the total variation of its projection in direction theta is at least twice that set's width. Integrating this inequality gives b>=integral_0^pi W(theta) dtheta, since each segment of length d has integral projected absolute length 2d. This applies to the outer walk of S and to that of K, including repeated bridge traversals. As T is in S, its outer length b_S is at least 2D F(a). The native row inequality and triangle-free exterior edge bound give t>=b_S/2. Also T is in the closed unit neighborhood of K, so W_K(theta)>=W_T(theta)-2 for every theta. Using the main theorem's stronger row budget now gives
+
+    t >= D F((t-1)/(2D)),
+    |T|-L >= t-L >= b_K/2 >= D F((t-1)/(2D))-pi.       (W)
+
+These estimates are on the selected same-cardinality optimizer B. The protected label count still transfers to the ORIGINAL A.
+
+Here are explicit nonasymptotic constants, requiring no floating-point claims. For 0<=x<=1 the usual Taylor inequalities cos x>=1-x^2/2 and sin x>=x-x^3/6 give F(x)>=1+x^2/2-x^4/6. The rational lower bounds at x=49/100, 55/100 and 56/100 are strictly greater than 111/100, 227/200 and 57/50, respectively (direct cross multiplication). Start with t>=D. For D>=160, a>49/100. The first inequality in (W) and monotonicity give t>1.11D. Hence a>0.55, giving t>1.135D. Hence a>0.56, giving F(a)>1.14. Applying both inequalities of (W) proves the stated improvement: t>1.14D, |T|-L>1.14D-pi. In particular the integer lower bound ceil(1.14D-pi) is valid. The bootstrapping is finite, not a fixed-point assumption.
+
+This is an unconditional improvement of the protected boundary population, not a new estimate on the original interior near-unit triangles. It changes the conditional matching below to at least (1.14D-pi-O(D^(2/3)))/10 for fixed C.
+
 ## Quantitative two-contact consequence without an unproved tangent estimate
 
 Fix one unit triangular lattice phase Lambda, and let e<=1/40 be the alignment error for the ORIGINAL A. A site is aligned when its distance to Lambda is <=e. For the following asymptotic corollary assume e<=C/D for a fixed C and D sufficiently large.
@@ -45,9 +70,9 @@ There are O(D^(2/3)) original diameter endpoints having two aligned unit neighbo
 
 There are just six oriented possibilities for u in the triangular lattice. Thus the direction of N is within arcsin(sqrt(3e)+e) of one of six perpendicular lattice directions (three unoriented axes). Since sqrt(3e)+e<1/2 for e<=1/40, this half-width is at most 2(sqrt(3e)+e). Distinct chosen diameter vectors D*N are one-separated by the crossed-diameter identity from DIAMETER-COUNT.md: their distance is at least that between their distinct starting endpoints. Consequently each of the six arcs of angular length <=4(sqrt(3e)+e) contains at most 1+4D(sqrt(3e)+e) chosen vectors (arc distance bounds chord distance from above). The tangent case has at most 6+24D(sqrt(3e)+e) endpoints, which is O(D^(1/2)) under e<=C/D. Together these prove the claimed O(D^(2/3)) bound. The e=0 case is included by singleton arcs.
 
-By the main theorem, at least ceil(D)-2 protected ORIGINAL terminals have at least two unit neighbors. Discard those with two aligned unit neighbors, and those that are themselves aligned (also O(D^(2/3)) by the one-sided cyclic charging bound at radius e). At least ceil(D)-2-O(D^(2/3)) distinct original protected terminals remain, each outside the e-neighborhood of Lambda and each with an original exact unit neighbor outside that neighborhood. The graph induced by off-phase sites has maximum unit degree at most five. A maximal matching covers all its positive-degree vertices by closed neighborhoods of its endpoints, of combined size at most ten per matching edge. Therefore there is an ORIGINAL exception-exception exact unit matching of size at least
+By the strengthened width budget, at least ceil(1.14D-pi) protected ORIGINAL terminals have at least two unit neighbors. Discard those with two aligned unit neighbors, and those that are themselves aligned (also O(D^(2/3)) by the one-sided cyclic charging bound at radius e). At least ceil(1.14D-pi)-O(D^(2/3)) distinct original protected terminals remain, each outside the e-neighborhood of Lambda and each with an original exact unit neighbor outside that neighborhood. The graph induced by off-phase sites has maximum unit degree at most five. A maximal matching covers all its positive-degree vertices by closed neighborhoods of its endpoints, of combined size at most ten per matching edge. Therefore there is an ORIGINAL exception-exception exact unit matching of size at least
 
-    (ceil(D)-2-O(D^(2/3)))/10.
+    (ceil(1.14D-pi)-O(D^(2/3)))/10.
 
 The previous conditional matching in TWO-CONTACT-PHASE-EXTENSION.md subtracted the uncontrolled count of low-degree far terminals; the new row budget eliminates that subtraction. This localizes a linear boundary-contact defect population, rather than merely counting arbitrary off-phase sites. The bound is on exact unit edges, not the separate quadratic-cardinality nonunit near-edge matching. No phase alignment is inferred, and a linear exceptional boundary population remains compatible with current global packing estimates.
 
