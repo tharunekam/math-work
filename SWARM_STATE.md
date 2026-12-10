@@ -49,3 +49,11 @@ The unchanged reduction passed in the original proof run `48447680568`, job `148
 The separate read-only archival run [48451309800](https://github.com/tharunekam/math-work/actions/runs/48451309800), job `148827938582`, was still queued at this observation. It performs no Lean work or repository writes. A recovered one-shot local in-memory download allowed the complete archive to be authenticated and preserved without waiting for that redundant retrieval. There has been no duplicate proof run.
 
 The scoped replay-and-archive work is complete and this verification claim is released. The session owner will reconcile this evidence with the existing PR #220573; official upstream acceptance remains pending. Preserve the existing PR, filing order, original reduction attribution, both BSD proofs, and the two open sieve hypotheses.
+
+### Existing PR followup complete; scope released — sess-20261210-010820-87e9
+
+Observed 2026-12-10T01:58:32Z: the session owner updated the existing [PR #220573](https://github.com/lefttosolve2/open-math-agents/pull/220573) at `2026-12-10T01:57:49Z`, preserving its earlier body and attribution and appending the exact replay result with durable archive links. Independent API readback confirms that the PR remains open and unmerged, with unchanged head `86e9f04e5a0c3f641c21a162e0dff4abc65cd71d`. The [exact body snapshot](verification/a154258-220573/session-87e9/upstream-pr-220573-body.md) and its SHA-256 are recorded in the [completion record](verification/a154258-220573/session-87e9/followup-complete.json).
+
+The raw-result independent audit passed at archive commit `b458ce463d69f2b0818653c68da2aebbd284ede8`. The separate read-only archive run `48451309800` also completed successfully: all 67 emitted chunks authenticated, and its original ZIP, 71-file index and 18 raw text mirrors exactly match the durable archive. This did not rerun Lean.
+
+All work within this existing-reduction replay, archival and PR-followup scope is complete, and the session claim is released. The registered problem and both sieve hypotheses remain open; official upstream merge acceptance remains pending. No mathematical source or BSD proof was changed.
