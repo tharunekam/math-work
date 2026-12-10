@@ -1,0 +1,52 @@
+{
+  "run": 48476989887,
+  "job": 148914877785,
+  "source": "515a38b73acece75401cdd98440a82bf78589461",
+  "upstream": "1ad9f72985a34a31eeafcfe81c668e81f76f6c14",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": ""
+  },
+  "strict_passes": 145,
+  "projector_family": {
+    "sha256": "1bd1e5184c3402a284ea96894e5e439f9c04611f6296664dd4d506d83c96aede",
+    "declarations": [
+      "W863ProjectorFamily.lift",
+      "W863ProjectorFamily.lift_spec",
+      "W863ProjectorFamily.projector_smul",
+      "W863ProjectorFamily.continuousAt_projector",
+      "W863ProjectorFamily.project",
+      "W863ProjectorFamily.project_eq",
+      "W863ProjectorFamily.continuous_project"
+    ],
+    "imports": [
+      "W863PlaneTopology"
+    ],
+    "axioms": {},
+    "object_ready": false,
+    "passed": false,
+    "compile": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/W863ProjectorFamily.olean",
+        "W863ProjectorFamily.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863ProjectorFamily.lean:67:6: error: Application type mismatch: The argument\n  Continuous.continuousAt (Continuous.comp hF (Continuous.prodMk continuous_id hg))\nhas type\n  ContinuousAt.{u_1, 0} ((fun s => (F s.1) s.2) ∘ fun x => (id x, g x)) ?m.150\nbut is expected to have type\n  ContinuousAt.{0, 0} (⇑(F t)) (column (↑(x t)) j)\nin the application\n  ContinuousAt.comp\n    (continuousAt_projector (hne t (column (↑(x t)) j) (column_ne_zero W (x t) j hj) (projPt_column W (x t) j hj)))\n    (Continuous.continuousAt (Continuous.comp hF (Continuous.prodMk continuous_id hg)))\n",
+      "stderr": ""
+    }
+  },
+  "source_blob": "b9bb159001b9d176df5988f7d3fb5a1a0b53ccc1",
+  "new_counted_theorems": 0,
+  "scope": "Current-source embedded native receipt. Proposed typed composition repair remains unverified."
+}

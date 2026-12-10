@@ -61,10 +61,13 @@ theorem continuous_project [TopologicalSpace T] (x : T → projectivize W)
   let g (s : T) := column (x s).val j
   have hg : Continuous g := continuous_pi fun i =>
     (continuous_apply (i, j)).comp (continuous_subtype_val.comp hx)
+  have hmap : Continuous (fun s : T => F s (g s)) :=
+    hF.comp (continuous_id.prodMk hg)
+  have hn : F t (g t) ≠ 0 :=
+    hne t (g t) (column_ne_zero W (x t) j hj) (projPt_column W (x t) j hj)
+  have hp : ContinuousAt projPt (F t (g t)) := continuousAt_projector hn
   have hlocal : ContinuousAt (fun s => projPt (F s (g s))) t :=
-    (continuousAt_projector (hne t _ (column_ne_zero W (x t) j hj)
-      (projPt_column W (x t) j hj))).comp
-      (hF.comp (continuous_id.prodMk hg)).continuousAt
+    hp.comp hmap.continuousAt
   apply hlocal.congr
   have near : ∀ᶠ s in 𝓝 t, x s ∈ chart W j :=
     hx.continuousAt ((isOpen_chart W j).mem_nhds hj)

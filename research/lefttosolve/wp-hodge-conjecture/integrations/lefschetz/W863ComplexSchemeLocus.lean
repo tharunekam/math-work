@@ -47,8 +47,8 @@ private theorem inverse_base (n : ℕ) :
     comparisonInverse n ≫ (ambient n).hom = ProjectiveSpace.toSpec n ℂ :=
   pullback.lift_fst _ _ _
 
-/-- These two projective spaces have inverse comparison morphisms as schemes. -/
 set_option backward.isDefEq.respectTransparency.types false in
+/-- These two projective spaces have inverse comparison morphisms as schemes. -/
 noncomputable def comparisonIso (n : ℕ) : (ambient n).left ≅ OkaProjectiveSpace n ℂ where
   hom := comparison n
   inv := comparisonInverse n
@@ -70,18 +70,14 @@ noncomputable def comparisonIso (n : ℕ) : (ambient n).left ≅ OkaProjectiveSp
       exact h₁.trans (h₂.trans (h₃.trans (Category.id_comp _).symm))
   inv_hom_id := by
     apply (ProjectiveSpace.isPullback_map (n := n) coefficients).hom_ext
-    · change (comparisonInverse n ≫ comparison n) ≫ ProjectiveSpace.map coefficients =
-        𝟙 (OkaProjectiveSpace n ℂ) ≫ ProjectiveSpace.map coefficients
-      calc
+    · calc
         _ = comparisonInverse n ≫ (comparison n ≫ ProjectiveSpace.map coefficients) :=
           Category.assoc _ _ _
         _ = comparisonInverse n ≫ integralProjection n :=
           congrArg (fun f => comparisonInverse n ≫ f) (comparison_integral n)
         _ = ProjectiveSpace.map coefficients := inverse_integral n
         _ = _ := (Category.id_comp _).symm
-    · change (comparisonInverse n ≫ comparison n) ≫ ProjectiveSpace.toSpec n ℂ =
-        𝟙 (OkaProjectiveSpace n ℂ) ≫ ProjectiveSpace.toSpec n ℂ
-      calc
+    · calc
         _ = comparisonInverse n ≫ (comparison n ≫ ProjectiveSpace.toSpec n ℂ) :=
           Category.assoc _ _ _
         _ = comparisonInverse n ≫ (ambient n).hom :=
