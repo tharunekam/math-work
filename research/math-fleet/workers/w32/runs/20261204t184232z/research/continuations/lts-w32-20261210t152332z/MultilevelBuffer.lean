@@ -19,6 +19,12 @@ theorem multilevel_three_corner_center (x y : ℝ)
 /-- A distinct prime-power gap is recovered by truncating the valuation. -/
 theorem multilevel_gap_decode (c d v : ℕ) (hd : d ≤ c)
     (h : if d = 0 then c ≤ v else v = c-d) : c - min c v = d := by
-  split at h <;> omega
+  by_cases hz : d = 0
+  · subst d
+    simp only [if_pos rfl] at h
+    rw [min_eq_left h, Nat.sub_self]
+  · rw [if_neg hz] at h
+    rw [h, min_eq_right (Nat.sub_le _ _)]
+    omega
 
 end Fleet661
