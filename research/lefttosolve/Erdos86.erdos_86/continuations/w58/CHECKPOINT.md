@@ -1,3 +1,7 @@
+## 2026-12-10 recovery — native signed-flow candidate and exclusive handoff
+
+Native [run 48517878801](https://github.com/tharunekam/math-work/actions/runs/48517878801) in progress on 62dc00e084a6310d1c25f03036bb019147ecd6f3; source and harness pins read back. No kernel result yet. [Handoff receipt](receipts/20261210-nonneutral-component-debt-handoff.json). Generation 22 renewed through 11:16:30 UTC at 610e9a2a1d05b3f37dc783c4cc7046f5eacb032f using guarded specialized heartbeat with both registry blob identities verified. First heartbeat safely aborted on concurrent head movement; second succeeded. Root remains open.
+
 ## 2026-12-10 recovery — accepted nonneutral replay and native flow-debt candidate
 
 [Pinned replay 48517414998](https://github.com/tharunekam/math-work/actions/runs/48517414998) passed; actual [receipt](receipts/48517414998-recovered-20261210.json) and job log archived. Logged output byte-for-byte matches expected. Runner hashes agree; no independent SHA-256 recomputation or ZIP download. New `PricedFlowDebt.lean` formalizes the midpoint inequalities, L1 divergence estimate and residual-debt comparison on finite arc lists. This candidate has not yet been kernel checked; the lattice/flow existence application remains written mathematics. Root remains open.
