@@ -118,6 +118,12 @@ def main():
         expected_diff = {"A\t" + path for path in expected_paths}
         if set(diff.splitlines()) != expected_diff:
             raise ValueError("The candidate diff differs from the four recorded additions")
+        receipt["checkout_initial_head"] = observed_head
+        if observed_head != args.candidate:
+            git(["checkout", "--detach", args.candidate], "checkout-candidate")
+            observed_head = git(["rev-parse", "HEAD"], "candidate-head")
+        if observed_head != args.candidate:
+            raise ValueError("The checker checkout is not at the exact candidate commit")
         receipt["checkout_head"] = observed_head
         for index, binding in enumerate(PINS["files"], 1):
             path = binding["path"]
