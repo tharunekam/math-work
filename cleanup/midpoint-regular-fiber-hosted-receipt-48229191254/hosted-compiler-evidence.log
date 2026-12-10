@@ -1,0 +1,82 @@
+2026-12-09T17:28:47.0023846Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T17:28:47.0055197Z http.https://github.com/.extraheader
+2026-12-09T17:28:47.0063560Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T17:28:47.0101288Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T17:28:47.0366632Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T17:28:47.0405325Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T17:28:47.0668787Z ##[endgroup]
+2026-12-09T17:28:47.0857987Z ##[group]Run set -euo pipefail
+2026-12-09T17:28:47.0858440Z [36;1mset -euo pipefail[0m
+2026-12-09T17:28:47.0858744Z [36;1mmkdir -p results[0m
+2026-12-09T17:28:47.0859061Z [36;1mexec > >(tee results/check.log) 2>&1[0m
+2026-12-09T17:28:47.0859489Z [36;1mtrap 'echo "$?" > "$GITHUB_WORKSPACE/results/exit"' EXIT[0m
+2026-12-09T17:28:47.0859942Z [36;1mtest "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-09T17:28:47.0860387Z [36;1mgit -C evidence rev-parse HEAD[0m
+2026-12-09T17:28:47.0860718Z [36;1mgit -C formal rev-parse HEAD[0m
+2026-12-09T17:28:47.0861230Z [36;1minstaller=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh[0m
+2026-12-09T17:28:47.0862008Z [36;1mecho "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c[0m
+2026-12-09T17:28:47.0862648Z [36;1mbash "$installer" -y --no-modify-path --default-toolchain none[0m
+2026-12-09T17:28:47.0863117Z [36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-09T17:28:47.0863461Z [36;1mresult="$GITHUB_WORKSPACE/results"[0m
+2026-12-09T17:28:47.0863769Z [36;1mcd formal[0m
+2026-12-09T17:28:47.0864087Z [36;1mtest "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-09T17:28:47.0864459Z [36;1mlean --version[0m
+2026-12-09T17:28:47.0864801Z [36;1mlake exe cache get Mathlib.Analysis.Calculus.MeanValue[0m
+2026-12-09T17:28:47.0865392Z [36;1mtest "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474[0m
+2026-12-09T17:28:47.0866314Z [36;1mcp ../evidence/research/midpoint-rigidity/quartic-regularity/RegularFiberRigidity.lean .[0m
+2026-12-09T17:28:47.0866895Z [36;1mcat > AuditRegularFiberRigidity.lean <<'LEAN'[0m
+2026-12-09T17:28:47.0867261Z [36;1mimport RegularFiberRigidity[0m
+2026-12-09T17:28:47.0867551Z [36;1m[0m
+2026-12-09T17:28:47.0867895Z [36;1m/-! Named axiom audit of the two regular-fiber constancy criteria. -/[0m
+2026-12-09T17:28:47.0868305Z [36;1m[0m
+2026-12-09T17:28:47.0868643Z [36;1m#print axioms MidpointRegularFiber.constant_of_regular_value[0m
+2026-12-09T17:28:47.0869153Z [36;1m#print axioms MidpointRegularFiber.constant_of_injective_symbol[0m
+2026-12-09T17:28:47.0869557Z [36;1mLEAN[0m
+2026-12-09T17:28:47.0870043Z [36;1msha256sum RegularFiberRigidity.lean AuditRegularFiberRigidity.lean | tee "$result/sources.sha256"[0m
+2026-12-09T17:28:47.0870725Z [36;1mcp {RegularFiberRigidity,AuditRegularFiberRigidity}.lean "$result"[0m
+2026-12-09T17:28:47.0871240Z [36;1mexport LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"[0m
+2026-12-09T17:28:47.0871603Z [36;1mset -x[0m
+2026-12-09T17:28:47.0872113Z [36;1mlean -j1 -DElab.async=false -DwarningAsError=true -o RegularFiberRigidity.olean RegularFiberRigidity.lean[0m
+2026-12-09T17:28:47.0873144Z [36;1mlean -j1 -DElab.async=false -DwarningAsError=true AuditRegularFiberRigidity.lean | tee "$result/axiom.log"[0m
+2026-12-09T17:28:47.0873741Z [36;1mpython3 - "$result/axiom.log" <<'PY'[0m
+2026-12-09T17:28:47.0874098Z [36;1mimport pathlib, re, sys[0m
+2026-12-09T17:28:47.0874454Z [36;1mreport = pathlib.Path(sys.argv[1]).read_text()[0m
+2026-12-09T17:28:47.0874963Z [36;1mfor theorem in ("constant_of_regular_value", "constant_of_injective_symbol"):[0m
+2026-12-09T17:28:47.0875541Z [36;1m    tag = "'MidpointRegularFiber." + theorem + "' depends on axioms: "[0m
+2026-12-09T17:28:47.0876156Z [36;1m    hit = re.search(re.escape(tag) + r"\[([^\]]*)\]", report)[0m
+2026-12-09T17:28:47.0876723Z [36;1m    assert hit and set(hit[1].split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}, report[0m
+2026-12-09T17:28:47.0877209Z [36;1mPY[0m
+2026-12-09T17:28:47.0877495Z [36;1mleanchecker -v RegularFiberRigidity[0m
+2026-12-09T17:28:47.0929312Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T17:28:47.0929712Z ##[endgroup]
+2026-12-09T17:28:47.1071528Z 1661de2110feb7921847fe1e465adcd903e1844c
+2026-12-09T17:28:47.1087944Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T17:28:47.1111553Z evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK
+2026-12-09T17:28:47.1249817Z info: downloading installer
+2026-12-09T17:28:47.7852525Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-09T17:28:58.0318081Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-09T17:29:28.7736868Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-09T17:30:00.6717216Z Decompressed 2048 file(s)
+2026-12-09T17:30:00.6717750Z Already decompressed 2048 file(s)
+2026-12-09T17:30:00.7516086Z a05ec920f25796f3d18ba2680489a7f2f789fdc11de37a8201e3543edf0dc593  RegularFiberRigidity.lean
+2026-12-09T17:30:00.7516902Z c5f31105d87b7893b12a554f4f846efef8c2ebaf0cb3288d8fa6dbbf66a15afc  AuditRegularFiberRigidity.lean
+2026-12-09T17:30:01.4065422Z + lean -j1 -DElab.async=false -DwarningAsError=true -o RegularFiberRigidity.olean RegularFiberRigidity.lean
+2026-12-09T17:30:03.2958358Z + lean -j1 -DElab.async=false -DwarningAsError=true AuditRegularFiberRigidity.lean
+2026-12-09T17:30:03.2959650Z + tee /home/runner/work/math-work/math-work/results/axiom.log
+2026-12-09T17:30:04.9714585Z 'MidpointRegularFiber.constant_of_regular_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T17:30:04.9715997Z 'MidpointRegularFiber.constant_of_injective_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T17:30:05.0759724Z + python3 - /home/runner/work/math-work/math-work/results/axiom.log
+2026-12-09T17:30:05.1033065Z + leanchecker -v RegularFiberRigidity
+2026-12-09T17:30:08.8794727Z replaying RegularFiberRigidity
+2026-12-09T17:30:08.8846676Z + echo 0
+2026-12-09T17:30:08.8943536Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T17:30:08.8943953Z with:
+2026-12-09T17:30:08.8944295Z   name: midpoint-regular-fiber-1661de2110feb7921847fe1e465adcd903e1844c-1
+2026-12-09T17:30:08.8944701Z   path: results/
+2026-12-09T17:30:08.8944934Z   if-no-files-found: error
+2026-12-09T17:30:08.8945190Z   compression-level: 6
+2026-12-09T17:30:08.8945430Z   overwrite: false
+2026-12-09T17:30:08.8945874Z   include-hidden-files: false
+2026-12-09T17:30:08.8946135Z ##[endgroup]
+2026-12-09T17:30:09.7209889Z SHA256 digest of uploaded artifact zip is aa9686525b44bf552e9eb444c367aa09126fb2cabea7d68d9db85ad783348aa5
+2026-12-09T17:30:10.1433968Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48229191254/artifacts/16313905841
