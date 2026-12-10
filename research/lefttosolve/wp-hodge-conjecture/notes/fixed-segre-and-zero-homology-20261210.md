@@ -1,0 +1,7 @@
+# Fixed Segre support and degree-zero smooth homology
+
+Native run 48586574531 at fe027f6eb35c9fc76834a6707e859fd9f133b8b4 accepts W863StandardSegre.fixed_support. For every smooth rational 2k-cycle on the registered Segre variety, the same standard coordinate skeleton support(n,m,k) suffices, independent of the input cycle. The two generic frames can be connected to the identities through invertible complex matrix paths; transport the resulting skeleton cycle along the alignment homotopy and add its bounding chain to the original deformation chain. The verified support_small and support_subset provide the required algebraicity/dimension condition. This does not yet verify the general Hodge root or the full Segre root (including any separate registration smoothness/period obligations).
+
+W863AugmentedCone, W863LocalAugmentation and W863ConnectedVertices also passed. The degree-zero augmentation identifies locally convex smooth fillings and gives the connected smooth-projective degree-zero class as its augmentation times a fixed vertex class. See the source-bound receipt for the exact declarations. This is distinct from a general comparison of smooth and ordinary homology in all degrees.
+
+Next: remove the two compiler-confirmed unused section variables in BernsteinChains to unblock smooth approximation; then establish the general relative smoothing/comparison, including all chain boundary compatibilities. No new upstream filing is warranted by these helper results.

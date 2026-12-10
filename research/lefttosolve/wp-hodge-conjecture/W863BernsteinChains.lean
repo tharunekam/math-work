@@ -17,6 +17,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 noncomputable def image (j : ℕ) (hm : 0 < m) (R : C(E, F)) : Chain j E →ₗ[ℚ] Chain j F :=
   Finsupp.lmapDomain ℚ ℚ (fun s : Simplex j E => R.comp (approxSimplex hm s))
 
+omit [NormedSpace ℝ F] in
 theorem image_single (j : ℕ) (hm : 0 < m) (R : C(E, F)) (s : Simplex j E) (q : ℚ) :
     image j hm R (Finsupp.single s q) = Finsupp.single (R.comp (approxSimplex hm s)) q :=
   Finsupp.mapDomain_single
@@ -33,6 +34,7 @@ theorem image_boundary (j : ℕ) (hm : 0 < m) (R : C(E, F)) (b : Chain (j+1) E) 
       map_smul, map_sum, faces]
   exact DFunLike.congr_fun eqn b
 
+omit [NormedSpace ℝ F] in
 theorem image_preimage {j : ℕ} (hm : 0 < m) (R : C(E, F)) (b : Chain j E)
     (t : Simplex j F) (ht : image j hm R b t ≠ 0) :
     ∃ s, b s ≠ 0 ∧ R.comp (approxSimplex hm s) = t := by
