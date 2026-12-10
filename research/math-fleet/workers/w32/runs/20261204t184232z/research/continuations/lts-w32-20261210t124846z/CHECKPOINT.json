@@ -1,0 +1,82 @@
+{
+  "kind": "research-only continuation checkpoint",
+  "target": "Erdos661.erdos_661",
+  "run_id": "lts-w32-20261210t124846z",
+  "generation": 115,
+  "acquisition": "42ba71da7a99d375fa60c6d35016cc0e6cf97c14",
+  "previous_worker_head": "f3a22032464c4da92c899bef7dac0603122da80b",
+  "previous_registry_checkpoint": {
+    "commit": "f0d5e2921b8f68ab67297f6a79b46aaaad713ca2",
+    "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t095000z/CHECKPOINT.json"
+  },
+  "source_commits": [
+    "c13046562e6d76a54cdf429db8549b84a73e626c",
+    "07513f743da083e1014f916e106705141b91e0eb",
+    "3d254eacab7047e9632552552f62986c15565b27",
+    "11f5a79c049af4f54a7a3168e98f03db290945e1",
+    "cc5cdbd85014c6134543f151d4b6b65392551129",
+    "102a5114b76862ebb213d4e5766d9c0e43f5cd99"
+  ],
+  "root_accepted": false,
+  "official_checker_run": false,
+  "submission_eligible": false,
+  "results": {
+    "configurations": 16,
+    "mixed_pairs": 103424,
+    "target_prime_edges": 1906688,
+    "point_residue_checks": 18176,
+    "omitted_erasures": 645504,
+    "witness_edges": 240,
+    "proth_checks": 8,
+    "distinct_certificates": 4,
+    "eligible_shifts": 154,
+    "accepted_shifts": 2,
+    "primitive_rotated_cases": [
+      {
+        "n": 24,
+        "K": 227,
+        "max_fiber": 2,
+        "control_K": 209
+      },
+      {
+        "n": 40,
+        "K": 615,
+        "max_fiber": 4,
+        "control_K": 593
+      },
+      {
+        "n": 72,
+        "K": 1967,
+        "max_fiber": 8,
+        "control_K": 1895
+      },
+      {
+        "n": 136,
+        "K": 6975,
+        "max_fiber": 16,
+        "control_K": 6467
+      }
+    ],
+    "theorems": [
+      "Four rotated groups of width-four variable and fixed target blocks, n=8(1+2^b), give primitive complete spectra with full target projection, unbounded weighted mass via added fixed macroblocks, exact erasure, arbitrarily small R/q and four pins in each color with fiber 2^b.",
+      "Independent product scheme with scalar CRT factors has necessary buffer size s > M^(2b-2)/(4E^2), where E is product of variable slot primes.",
+      "A circle fiber of m targets gives K >= ceil(m/2) at another pin; fixed four-group family has K >= (n-8)/16. For t groups with m growing, t/sqrt(log n) must diverge for root compression."
+    ]
+  },
+  "checker": {
+    "verified_run": 48530698138,
+    "verified_declarations": 561,
+    "verified_commit": "f3a22032464c4da92c899bef7dac0603122da80b",
+    "verified_sha256": "c7472abb2ab02baa204b8f57a31467e09f20f168eb28172c01b9181f4808c2ed",
+    "verified_receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t124846z/research-receipt-48530698138.json",
+    "artifact": 16398324789,
+    "artifact_digest": "sha256:b3953f9c776d039e9223be9fb90d612d31fdc7eaf02cbbf4e2d44555324f3150",
+    "candidate_run": 48551700781,
+    "candidate_commit": "102a5114b76862ebb213d4e5766d9c0e43f5cd99",
+    "candidate_declarations": 566,
+    "candidate_sha256": "0938769049e7916d7090631a05c6abfc53e47a8a7c30bcef2f5bda0a3c56c145",
+    "candidate_status": "in_progress at observation"
+  },
+  "limitations": "Ordinary construction proof; five Lean interfaces pending. Separate implementation same worker, not external reviewer. Direct guarded CAS rather than offline planner. First prime list rejected; fixed-slot controls nonprimitive; corrected rotated group cases primitive. Chose block widths, four groups, shifts, CRT representatives, reused buffer certificates. Smaller-radius controls have lower K; only two strict same-cap gains over own rotated initial baselines. Artifact ZIP not downloaded; receipt parsed from job logs. No local Lean, authenticated site filing or official submission. Growing mass theorem via fixed macroblocks, finite cases do not have growing mass.",
+  "next_step": "Reconcile 566 research checker. Explore growing number of moderate-sized pin stars (t >> sqrt(log n)) with reused actual norms across different groups and lower buffer cost; avoid macroscopic circle fibers. Preserve epsilon/H criterion."
+}
