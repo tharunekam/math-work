@@ -1,6 +1,6 @@
 import W57SparseSitesTwo
 
-open Set Metric
+open Set Metric EuclideanGeometry
 open scoped Classical BigOperators
 
 namespace W57.WeightedSparse
