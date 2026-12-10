@@ -54,7 +54,8 @@ theorem sparseIndices_eq (n bits : Nat) (bound : bits < 2^n) :
         apply trimRange _ _ _ (by omega)
         intro j hj
         exact Nat.testBit_lt_two_pow (top.trans_le (Nat.pow_le_pow_right Nat.zero_lt_two hj))
-      rw [sparseIndices, if_neg empty, ih _ low, trimLow, same, trimHigh,
+      simp only [sparseIndices, if_neg empty]
+      rw [ih _ low, trimLow, same, trimHigh,
         List.range_succ, List.filter_append]
       simp [Nat.testBit_log2 empty]
 
@@ -72,11 +73,12 @@ theorem PackedBoard.sparseNeighbors_eq (b : PackedBoard) :
     · exact Nat.two_pow_pos _
   rw [PackedBoard.sparseNeighbors, sparseIndices_eq _ _ bound, b.diagram.cachedNeighbors_eq]
   by_cases inside : i < b.size
-  · rw [Diagram.neighbors, if_pos inside]
+  · have inside' : i < b.diagram.size := inside
+    rw [Diagram.neighbors, if_pos inside']
     apply List.filter_congr
     intro j hj
     have h := List.mem_range.mp hj
     simp only [PackedBoard.rowBits, if_pos inside, Nat.testBit_mod_two_pow,
       decide_eq_true h, Bool.true_and, Nat.testBit_shiftRight, PackedBoard.diagram]
-  · simp [PackedBoard.rowBits, inside, Diagram.neighbors]
+  · simp [PackedBoard.rowBits, inside, Diagram.neighbors, PackedBoard.diagram]
 

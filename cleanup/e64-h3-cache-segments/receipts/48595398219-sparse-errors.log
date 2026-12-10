@@ -1,0 +1,58 @@
+SparsePrefixDiagnostic.lean:2680:39: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-10T16:57:02.7041809Z   sparseIndices n (bits % 2 ^ bits.log2)
+2026-12-10T16:57:02.7042149Z in the target expression
+2026-12-10T16:57:02.7042421Z   (have i := bits.log2;
+2026-12-10T16:57:02.7042760Z     sparseIndices n (bits % 2 ^ i) ++ [i]) =
+2026-12-10T16:57:02.7043113Z     List.filter bits.testBit (List.range (n + 1))
+2026-12-10T16:57:02.7043562Z 
+2026-12-10T16:57:02.7043676Z case neg
+2026-12-10T16:57:02.7045184Z n : ℕ
+2026-12-10T16:57:02.7045675Z ih : ∀ bits < 2 ^ n, sparseIndices n bits = List.filter bits.testBit (List.range n)
+2026-12-10T16:57:02.7046162Z bits : ℕ
+2026-12-10T16:57:02.7046432Z bound : bits < 2 ^ (n + 1)
+2026-12-10T16:57:02.7047767Z empty : ¬bits = 0
+2026-12-10T16:57:02.7048073Z hi : bits.log2 < n + 1
+2026-12-10T16:57:02.7048353Z top : bits < 2 ^ (bits.log2 + 1)
+2026-12-10T16:57:02.7048680Z low : bits % 2 ^ bits.log2 < 2 ^ n
+2026-12-10T16:57:02.7049212Z trimLow :
+2026-12-10T16:57:02.7049536Z   List.filter (bits % 2 ^ bits.log2).testBit (List.range n) =
+2026-12-10T16:57:02.7050377Z     List.filter (bits % 2 ^ bits.log2).testBit (List.range bits.log2)
+2026-12-10T16:57:02.7050989Z same :
+2026-12-10T16:57:02.7051717Z   List.filter (bits % 2 ^ bits.log2).testBit (List.range bits.log2) = List.filter bits.testBit (List.range bits.log2)
+2026-12-10T16:57:02.7052432Z trimHigh : List.filter bits.testBit (List.range (n + 1)) = List.filter bits.testBit (List.range (bits.log2 + 1))
+2026-12-10T16:57:02.7053050Z ⊢ (have i := bits.log2;
+2026-12-10T16:57:02.7053371Z     sparseIndices n (bits % 2 ^ i) ++ [i]) =
+2026-12-10T16:57:02.7053727Z     List.filter bits.testBit (List.range (n + 1))
+2026-12-10T16:57:02.7054280Z SparsePrefixDiagnostic.lean:2698:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-10T16:57:02.7054806Z   if i < b.size then ?m.66 else ?m.67
+2026-12-10T16:57:02.7055137Z in the target expression
+2026-12-10T16:57:02.7055457Z   List.filter (b.rowBits i).testBit (List.range b.size) =
+2026-12-10T16:57:02.7055994Z     if i < b.diagram.size then List.filter (fun v => b.diagram.edge i v) (List.range b.diagram.size) else []
+2026-12-10T16:57:02.7056390Z 
+2026-12-10T16:57:02.7056474Z case pos
+2026-12-10T16:57:02.7056763Z b : PackedBoard
+2026-12-10T16:57:02.7057007Z i : ℕ
+2026-12-10T16:57:02.7057227Z bound : b.rowBits i < 2 ^ b.size
+2026-12-10T16:57:02.7057800Z inside : i < b.size
+2026-12-10T16:57:02.7058164Z ⊢ List.filter (b.rowBits i).testBit (List.range b.size) =
+2026-12-10T16:57:02.7058690Z     if i < b.diagram.size then List.filter (fun v => b.diagram.edge i v) (List.range b.diagram.size) else []
+2026-12-10T16:57:02.7059220Z SparsePrefixDiagnostic.lean:2704:2: error: unsolved goals
+2026-12-10T16:57:02.7059584Z case neg
+2026-12-10T16:57:02.7059798Z b : PackedBoard
+2026-12-10T16:57:02.7060028Z i : ℕ
+2026-12-10T16:57:02.7060255Z bound : b.rowBits i < 2 ^ b.size
+2026-12-10T16:57:02.7060591Z inside : ¬i < b.size
+2026-12-10T16:57:02.7060917Z ⊢ List.filter (Nat.testBit 0) (List.range b.size) =
+2026-12-10T16:57:02.7061433Z     if i < b.diagram.size then List.filter (fun v => b.diagram.edge i v) (List.range b.diagram.size) else []
+2026-12-10T16:57:02.7062133Z 'W402.LongestPath.sparseIndices_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-10T16:57:02.7062814Z 'W402.LongestPath.PackedBoard.sparseNeighbors_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-10T16:57:02.7063296Z 'W402.LongestPath.PackedBoard.bitSurvivors_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-10T16:57:02.7064065Z 'W402.LongestPath.Fixed.LocalCertificate.ForcedWire.segmentSound' depends on axioms: [propext,
+2026-12-10T16:57:02.7064545Z  sorryAx,
+2026-12-10T16:57:02.7064742Z  Classical.choice,
+2026-12-10T16:57:02.7082965Z  Quot.sound]
+2026-12-10T16:57:02.7083328Z 'W402.LongestPath.Fixed.LocalCertificate.ForcedWire.skeletonSound' depends on axioms: [propext,
+2026-12-10T16:57:02.7083729Z  sorryAx,
+2026-12-10T16:57:02.7083889Z  Classical.choice,
+2026-12-10T16:57:02.7084065Z  Quot.sound]
+2026-12-10T16:57:02.7376621Z ##[error]Process completed with exit code 1.

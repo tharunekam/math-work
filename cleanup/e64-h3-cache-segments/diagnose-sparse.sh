@@ -15,11 +15,11 @@ from pathlib import Path
 import sys,hashlib
 d=Path(sys.argv[1])
 raw=(d/"SparseCandidate.lean").read_bytes()
-assert hashlib.sha256(raw).hexdigest()=="e4fa9e5cbcbb94aa263946bf93dc773ebf0c3efe00066e020c1d1c903477a6ac"
+assert hashlib.sha256(raw).hexdigest()=="de252a90021ec87bac7c3c5e96824c966f51091979cd9d70b3fee5dae76fd5a5"
 marker=b"namespace W402.LongestPath.Fixed.LocalCertificate.ForcedWire.Spanning21"
 assert raw.count(marker)==1
 prefix=raw.split(marker,1)[0]+b"\n#print axioms W402.LongestPath.sparseIndices_eq\n#print axioms W402.LongestPath.PackedBoard.sparseNeighbors_eq\n#print axioms W402.LongestPath.PackedBoard.bitSurvivors_eq\n#print axioms W402.LongestPath.Fixed.LocalCertificate.ForcedWire.segmentSound\n#print axioms W402.LongestPath.Fixed.LocalCertificate.ForcedWire.skeletonSound\n"
-assert hashlib.sha256(prefix).hexdigest()=="7e463fa4fd832486f079439b988df1b3673db111bd4cb2ba4735cd265edfa1b5"
+assert hashlib.sha256(prefix).hexdigest()=="dfbcadbd699a461f2b65dcb40f8e22e7d51197b415fb1a91d254dd6b6f322193"
 (d/"SparsePrefixDiagnostic.lean").write_bytes(prefix)
 PY
 sha256sum -b "$receipt/"*.lean | tee "$receipt/proof.sha256"
