@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "session": "sess-20261210-0036-cca8",
+  "reviewer": "upstream",
+  "reviewed_at_utc": "2026-12-10T01:12:44Z",
+  "conclusion": "PASS independent mathematical and exact-source/API review; pinned kernel elaboration and axioms audit pending",
+  "scope": "Finite assigned-horizon weight under canonical Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2; H2 remains OPEN",
+  "claim_commit": "c439bb1973dbb3dc5f28f1f278825429b981ae07",
+  "source": {
+    "path": "lemmas/AssignedHorizonWeightCCA8.lean",
+    "bytes": 2725,
+    "git_blob": "b3326590bf223b5cb70e10ef3ab497549c163ffb",
+    "sha256": "53c965047bc0aeca3e697f211688a61399de8daa44a32bf780bc603c6a74d09e",
+    "hashes_independently_recomputed": true,
+    "declarations": [
+      "AssignedHorizonWeightCCA8.assigned_horizon_weight",
+      "AssignedHorizonWeightCCA8.consistent_gap_weight"
+    ]
+  },
+  "dependency": {
+    "path": "lemmas/EndpointGapInvolution3727.lean",
+    "source_commit": "1040fe858cabcb464069b17650d03070cb7121ec",
+    "git_blob": "cf537c7e3fbb31cda12da4b3aa2acfbdeccd1041",
+    "sha256": "0f48e553e4c1a00df87992baa2d13d3cf232cd2769f83ab2105f0e2429e87c7c",
+    "bytes": 10869,
+    "unchanged": true
+  },
+  "provenance": {
+    "equation42_blob": "8b01385612a3b2f2c7fe9aa51c23486c80192356",
+    "equation42_session": "9c42",
+    "framework_session": "6b31",
+    "framework_blob": "339182926e6cd1d38c4933830a39a8bc26e754ed",
+    "code_session": "3727",
+    "W96_attribution": "preserved",
+    "canonical_parent_blob": "29828f3ec6d5b1f61ec23e292d7789cc0b8d5a7f",
+    "nested_PR234766_H2": "unlanded and unused"
+  },
+  "proof_review": {
+    "statement": "0<a<=y<=N<4*y implies N^2<=16*a*y*(Nat.sqrt(N/a))^2",
+    "argument": [
+      "s=Nat.sqrt(N/a)>=1 because N>=a>0",
+      "N/a<(s+1)^2 gives N<a*(s+1)^2<=4*a*s^2",
+      "N<4*y then gives even strict N^2<16*a*y*s^2"
+    ],
+    "constant16": "Optimal uniform real constant, also for strictly ordered endpoints and least power-of-four assigned horizons",
+    "sharp_families": [
+      "a=y=m,N=4*m-1",
+      "a=m,y=m+1,N=4*m-1",
+      "N=4^j,a=N/4+1,y=a+1 (j>=1); N is least power of4 at least y"
+    ],
+    "constant15_counterexamples": [
+      [
+        8,
+        8,
+        31
+      ],
+      [
+        23,
+        24,
+        91
+      ]
+    ],
+    "weight_transfer": "Mark implies a>0. Consistent and marked a<y give b(y-a)=a; corollary includes 0<y-a<=N, so this is an actual summand in the canonical endpoint mean.",
+    "normalized_consequence": "The natural-sqrt weight divided by N is at least 1/(4*sqrt(a*y)) over the reals; this normalization is not itself a declaration in the module.",
+    "edge_cases": [
+      "Algebraic lemma permits a=y; actual gap corollary correctly requires a<y",
+      "a>0 is essential",
+      "a<=y<=N ensures positive quotient and sqrt"
+    ],
+    "optional_unformalized_refinement": "If y>=4*a, then s>=2 and square constant9 suffices; outside current scope."
+  },
+  "API_review": {
+    "lean_version": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "official_pinned_sources_read": true,
+    "declarations_verified": [
+      "Nat.div_pos",
+      "Nat.lt_succ_sqrt",
+      "Nat.div_lt_iff_lt_mul",
+      "Nat.mul_le_mul_right",
+      "Nat.mul_le_mul",
+      "Nat.pow_two"
+    ],
+    "findings": [
+      "Signatures and argument orders match",
+      "Square-estimate omega is linear after expansion, treating s*s as one atom",
+      "Final product identity is AC rearrangement",
+      "Dependency difference theorem exactly matches the required witness substitution",
+      "New source contains no sorry, custom axioms or native_decide"
+    ],
+    "requested_edits": []
+  },
+  "finite_sanity": {
+    "files": [
+      "integer-sanity.json",
+      "integer-sanity.py"
+    ],
+    "directory": "verification/erdos1191/assigned-horizon/session-cca8",
+    "domain": "All triples 0<a<=y<=N<=256 and N<4*y",
+    "triples": 2652256,
+    "counterexamples": 0,
+    "strict_all_cases": true,
+    "minimum_slack": 7,
+    "maximum_exact_ratio": "65025/4096",
+    "maximum_a_y_N_s": [
+      64,
+      64,
+      255,
+      1
+    ],
+    "status": "Sanity audit, not universal proof",
+    "archive_note": "The local workspace became unavailable after the completed enumeration. Full result is reproduced here; standalone script and raw JSON will be restored if available."
+  },
+  "limitations": {
+    "kernel_status": "PENDING",
+    "H2_status": "OPEN",
+    "remote_writes": false,
+    "local_outage": "exec_command failed before dispatch at01:12:44UTC; apply_patch subsequently could not write review JSON. Prior file reads, hash recomputation and enumeration completed.",
+    "harness_review": "Awaiting exact check.py/workflow.yml transport; no local readback available"
+  }
+}
