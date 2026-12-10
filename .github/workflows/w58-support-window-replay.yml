@@ -1,11 +1,11 @@
-name: W58 exact residual-union debt replay
+name: W58 exact neutral singleton circulation replay
 on:
   push:
     branches: [verify/w58-support-window-20261208]
     paths:
       - .github/workflows/w58-support-window-replay.yml
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_residual_union_debt.js
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_residual_union_debt.json
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_neutral_circulation.js
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_neutral_circulation.json
 permissions:
   contents: read
 jobs:
@@ -26,12 +26,12 @@ jobs:
       - name: Check pins and replay exact integer arithmetic
         shell: pwsh
         run: |
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_residual_union_debt.js') -ne '1c21d897a5f62347e2b1995927f57ddaf5777484') { throw 'source pin mismatch' }
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_residual_union_debt.json') -ne '4127751002033aea0e0fc256bff6fd1475527634') { throw 'expected pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_neutral_circulation.js') -ne '386eb0acc5d202075b93e95e1cc2d89184a441d8') { throw 'source pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_neutral_circulation.json') -ne '3a5c6221ba969a44ae1f5d2bcaf08f0da17d34a1') { throw 'expected pin mismatch' }
           node --version
           $receipt = Join-Path $env:RUNNER_TEMP 'w58-conflict-degree'
           New-Item -Type Directory $receipt | Out-Null
-          $names = @('priced_residual_union_debt')
+          $names = @('priced_neutral_circulation')
           foreach ($name in $names) {
             $source = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.js'
             $expected = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.json'
