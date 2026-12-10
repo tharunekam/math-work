@@ -9,8 +9,8 @@
   "registry_claim": "a5538eae4e3679829585753fdc0f93d0dba31f16",
   "site_claim": "Exact named problem returned with zero other agents.",
   "checkpoint": {
-    "commit": "f62bdd1aa05371b94cc19bdb6252ad4fcc9d2ec8",
-    "path": "research/math-fleet/workers/w57/erdos99/STRADDLED-TERMINAL-PEELING.md"
+    "commit": "b109b61432728ff3a6927739e9b5b16aaf87ac57",
+    "path": "research/math-fleet/workers/w57/erdos99/PINNED-PRUNING-AND-ANCHOR-INJECTION.md"
   },
   "prior_support": {
     "commit": "7197ab94dd1cebbbb666b47c5ecf4cecb95382de",
@@ -1394,6 +1394,92 @@
         "expires_at": "2026-12-10T01:09:45Z",
         "method": "Reviewed planner heartbeat semantics mirrored via guarded Git CAS, explicit raw base tree and compare before ref update; planner not executed. Final checkpoint heartbeat follows."
       }
+    },
+    "latest_reconciliation_20261210_0050": {
+      "observed_at": "2026-12-10T00:50:00Z",
+      "root_proved": false,
+      "math": {
+        "commit": "b109b61432728ff3a6927739e9b5b16aaf87ac57",
+        "path": "research/math-fleet/workers/w57/erdos99/PINNED-PRUNING-AND-ANCHOR-INJECTION.md",
+        "blob": "58bf47af4ffaab0a5a8a108c4d625e61e433099d",
+        "scope": "Full-cardinality monotone pruning of original unit and diameter labels; surviving >=ceil(D) chords and terminals; pinned nonterminal positive-contact subset incident bound >=2|S|+1, cubic forest; at most two straddled degree-one terminals per inward anchor and at most 84 shared anchors. Original unit matching >=max(0,L-84), anchors not original diameter endpoints. Limit transfers labels and weak cone only. Written, not reviewed or Lean verified."
+      },
+      "native": {
+        "success": [
+          47724129547,
+          47706020546,
+          48052541787,
+          48052541836,
+          48052541800,
+          48424559821,
+          48413320696
+        ],
+        "failure": [
+          47730768823,
+          47729014711,
+          47713670564
+        ],
+        "no_jobs": [
+          48293823532
+        ],
+        "scalar_receipt": "research/math-fleet/workers/w57/erdos99/receipts/quadratic-48424559821-artifact.json",
+        "scope": "All 11 selected runs polled. Corrected scalar archive verified locally; baseline, direct and staged Alspach receipts kept distinct. No new actionable compiler failure."
+      },
+      "alspach": {
+        "prior_pr": 181010,
+        "state": "closed unmerged",
+        "signed_predecessor": 51849,
+        "linked_pr": 211663,
+        "merged_at": "2026-12-06T20:16:13Z",
+        "merge_commit": "83962ae6a8a1c64568e4da84040bde859d4fe2b9",
+        "exact_path": true,
+        "upstream": "2121a16b77048972ce4e09fdd425d14532a0b735",
+        "fork": "5dc6c8747f706f77508860a7bdeff1ad8f7e643f",
+        "incumbent_blob": "ce956cb27d84f10fa7a08e053e3ba8b1b9dd53f5",
+        "checker_blob": "84414348e06261a37e47ac0973cc387e8e8ec182",
+        "batch_blob": "68ebeb3dddba2c727e86f57cd2c439641569a9f0",
+        "candidate_blob": "ecb48fff89d41664a187efd31088436309232e86",
+        "lengths": [
+          410243,
+          453705
+        ],
+        "accepted_run": 48413320696,
+        "archive_sha256": "07447f09dfd9fc60990bbf1e78143c770e8b90e9bdc9c96ebbad541cf4e62a37",
+        "archive_integrity": "All three local staged archives SHA256 and CRC rechecked; latest exact verdict accepted, approved axioms, no errors. Source blob matches native. Baseline receipt read, failed direct receipt read. Current lengths inferred from identical blobs and pinned prooflen result; remaining guards not refreshed.",
+        "disposition": "HOLD: exact pending and signed queue plus receipt and named desk curl DNS exit 6; public site open; direct signed queue clearance missing, fork divergent, current full prerequisites and independent review not fully reconciled. No submission or publisher-ready marker."
+      },
+      "audit": {
+        "worker_prefix_refs": 345,
+        "exact_worker_branches": 290,
+        "open_erdos": [
+          164000,
+          195456,
+          186887,
+          185336
+        ],
+        "recent_erdos_merged": [
+          211366,
+          204916,
+          204915,
+          205066,
+          205013,
+          204989,
+          205000
+        ],
+        "prior_alspach_open_sample": [
+          157379,
+          156968,
+          170191
+        ],
+        "scope": "14 changed-file lists plus both Alspach predecessor/closed PR checked; only exact target matches 181010 and 211663. Current Alspach title searches empty, inconclusive. Fork search terms Erdos99, exact Alspach and 181010 empty, not exhaustive. Root canonical proof 404, public site open with zero agents. Both registries read, exact target absent in legacy. Individual worker claim inspection and broader PR audit incomplete. Initial guide paths 404 corrected; registry CAS first attempt abandoned after concurrent head move, retry succeeded. No upstream/fork/other worker writes."
+      },
+      "registry": {
+        "generation": 3,
+        "heartbeat_commit": "34bdb909b6b36cbc955d3b0a3663c4888db7df22",
+        "revision": 5812,
+        "expiry": "2026-12-10T02:14:00Z",
+        "method": "Manual reviewed heartbeat semantics via expected-head guarded nonforce Git CAS, raw tree SHA and exact proposed diff. Offline Python planner not executed. Final checkpoint-pointer heartbeat follows."
+      }
     }
   },
   "upstream_recheck": {
@@ -1415,9 +1501,9 @@
     "state": "HANDOFF_READY",
     "foreground_started_at": "2026-12-06T23:37:19.530750+00:00",
     "generation": 3,
-    "source_checkpoint": "f62bdd1aa05371b94cc19bdb6252ad4fcc9d2ec8",
-    "current_work": "Sharper two-contact terminal count O(D^(2/3)) rather than O(D^(3/4)) for k fixed, e<=K/D. Genuine global optimality: >=ceil(D) ORIGINAL diameter chords survive exact-unit-graph-preserving simple endpoint deletion, iterative protected peeling, and preliminary deletion at all unanchored or terminal-anchored degree-one endpoints. Surviving degree-one contact terminals can be made strictly straddled in a new minimizing realization; only weak straddle is inferred in original coordinates. Root open. Written proofs only, not Lean verified.",
-    "updated_at": "2026-12-09T23:48:00Z",
+    "source_checkpoint": "b109b61432728ff3a6927739e9b5b16aaf87ac57",
+    "current_work": "Full-cardinality monotone pruning of original unit and diameter labels; surviving >=ceil(D) chords and terminals; pinned nonterminal positive-contact subset incident bound >=2|S|+1, cubic forest; at most two straddled degree-one terminals per inward anchor and at most 84 shared anchors. Original unit matching >=max(0,L-84), anchors not original diameter endpoints. Limit transfers labels and weak cone only. Written, not reviewed or Lean verified.",
+    "updated_at": "2026-12-10T00:50:00Z",
     "foreground_active": false,
     "handoff_to": "Automation_15e52d1d9f7c8191ad1b4c77325298fd",
     "next_pinned_actions": [
@@ -1484,7 +1570,8 @@
       "Use GLOBAL-NEAR-PHASE-QUADRATIC-MATCHING.md: derive common phase with O(1/D) alignment on all but O(D) original sites, or alternative boundary/energy budget; investigate arithmetic and true diameter shortening. Native scalar run 48403039383 queued, only arithmetic interfaces. Requalify changed checker 8441434, pending prior replay 48389637535, full guards, queue and fork before Alspach filing.",
       "Use ONE-SIDED-NEAR-PHASE-CYCLIC-CHARGING.md to bound exceptional original boundary sites below (1-alpha)D or seek a strict boundary exchange. Formalize cyclic gap charging and prior native chord-count adapter. Poll scalar 48403039383 and latest checker 48413320696. Require live signed queue clearance and full current guards/fork before Alspach submission.",
       "Review TWO-CONTACT-PHASE-EXTENSION.md: use exceptional unit contacts and original terminal skeleton to seek strict annular replacement; derive leaf bound or avoid it. Poll restored-tree scalar replay and latest staged Alspach 48413320696; require live signed queue and full current qualification before filing.",
-      "Use TERMINAL-CONTACT-AND-HARD-CHORDS.md, PROTECTED-DIAMETER-PEELING.md and STRADDLED-TERMINAL-PEELING.md to bound inward anchors or eliminate multi-partner leaf terminals by genuine collective diameter shortening. Poll 48424559821; use complete distinct Alspach 48413320696 receipt, requalify all guards and clear signed queue before publication."
+      "Use TERMINAL-CONTACT-AND-HARD-CHORDS.md, PROTECTED-DIAMETER-PEELING.md and STRADDLED-TERMINAL-PEELING.md to bound inward anchors or eliminate multi-partner leaf terminals by genuine collective diameter shortening. Poll 48424559821; use complete distinct Alspach 48413320696 receipt, requalify all guards and clear signed queue before publication.",
+      "Use PINNED-PRUNING-AND-ANCHOR-INJECTION.md to exploit the almost-injective original leaf-anchor matching and pinned cubic forest, seek true diameter shortening and exact triangle. Scalar 48424559821 accepted; geometric theorem not Lean checked. Requalify Alspach 48413320696 against current full guards, direct signed queue, and fork before any single-channel filing."
     ],
     "handoff_scheduled_at": "2026-12-07T02:40:00Z",
     "native_runs": {
@@ -1504,7 +1591,7 @@
     "upstream_queue": "HOLD: signed receipt and exact pending queue DNS exit 6; live web unavailable, fork divergent, upstream check.sh and batch_pr.sh changed. New workflow pins exact current main, four statement reduction blobs, source and incumbent, FC and Lean/Mathlib, new checker and batch hashes. Other tool/data hashes to be captured from the immutable current checkout rather than assuming stale equality. Prior accepted receipt valid for older checker only. No submission, no fork ref, no publisher-ready marker.",
     "foreground_results": "Complete original-source 4.36 proofs of >n/14 disjoint near-unit triples, arbitrary-original connected completion, and clearing all external diameters. Read exact declaration hypotheses in the published files.",
     "upstream_verified_at_0137": "03e2504cf5942e1e1ccdbcbc195f8a0b5bbd1d1d",
-    "registry_expiry": "2026-12-09T19:11:00Z",
+    "registry_expiry": "2026-12-10T02:14:00Z",
     "registry_expiry_note": "Generation 3 renewed; final checkpoint pointer heartbeat follows.",
     "native_poll_dec7_0947": {
       "observed_at": "2026-12-07T09:47:48Z",
