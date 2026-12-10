@@ -131,7 +131,7 @@ theorem shift_exists (h : ValidInc 35 R) (perfect : Perfect R) (s : Window R) :
   exact ⟨⟨l,s.a,s.y,s.b,s.w,c,adj_symm s.ya,adj_symm s.yb,adj_symm s.wb,adj_symm wc,
     s.ab,s.yw,bc,ac,la,lc⟩, xl,rfl,rfl,rfl,rfl⟩
 
-private theorem two_link (eq : x.1 = y.1) (l : linked (side R x.1) x.2 y.2) :
+private theorem split_link_witness (eq : x.1 = y.1) (l : linked (side R x.1) x.2 y.2) :
     x ≠ y ∧ ∃ a, Adj R x a ∧ Adj R y a := by
   obtain ⟨ne,i,ha,hb⟩ := l
   refine ⟨fun he => ne (congrArg Prod.snd he), (!x.1,i), ⟨by simp, ha⟩, ?_, ?_⟩
@@ -151,11 +151,11 @@ private theorem four_path (eq : x.1 = z.1) (ne : x ≠ z) (nf : ¬ Far R x z)
     apply nf
     refine ⟨eq, fun e => ne (Prod.ext eq e), ?_, fun m hm => none ⟨m,hm⟩⟩
     intro link
-    obtain ⟨_,a,xa,za⟩ := two_link eq link
+    obtain ⟨_,a,xa,za⟩ := split_link_witness eq link
     exact not_two a xa za
   obtain ⟨m,first,second⟩ := via
-  obtain ⟨xy,a,xa,ya⟩ := two_link (x := x) (y := (x.1,m)) rfl first
-  obtain ⟨yz,b,yb,zb⟩ := two_link (x := (x.1,m)) (y := z) eq second
+  obtain ⟨xy,a,xa,ya⟩ := split_link_witness (x := x) (y := (x.1,m)) rfl first
+  obtain ⟨yz,b,yb,zb⟩ := split_link_witness (x := (x.1,m)) (y := z) eq second
   exact ⟨a,(x.1,m),b,xa,ya,yb,zb,xy,fun he => not_two b (he ▸ xa) zb,yz⟩
 
 private theorem initial_gap (h : ValidInc 35 R) (noFive : NoFive R) :
