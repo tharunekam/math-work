@@ -1,0 +1,15 @@
+{
+  "session_id": "sess-20261210-0059-a615",
+  "status": "KERNEL_ACCEPTED",
+  "lean": "4.33.1",
+  "service": "https://live.lean-lang.org/#project=lean-v4.33.1",
+  "source_commit": "3f9cf8b2fe1b5a7b15bfe27acc9a400c6816347b",
+  "source_path": "lemmas/ClassifierChecked.lean",
+  "source_git_blob": "d414541d6d4b2a60417038b6ff9fbdc422d2fec2",
+  "input": "import Std\n\n/-!\nExistential certificates let a search tactic select its next action during\nelaboration. The kernel verifies the selected transition and both successor\nproofs. The tactic's search strategy is absent from the theorem assumptions.\n-/\n\nnamespace Cage70.Checked\n\nuniverse u v\n\ndef HasCertificate {Certificate : Type u} {State : Type v}\n    (checker : Certificate → State → Bool) (state : State) : Prop :=\n  ∃ certificate, checker certificate state = true\n\n/-- A checked binary transition combines two existential certificates. -/\ntheorem combine {Certificate : Type u} {State : Type v}\n    {checker : Certificate → State → Bool}\n    {state yesState noState : State}\n    (construct : Certificate → Certificate → Certificate)\n    (step : ∀ yes no,\n      checker (construct yes no) state =\n        (checker yes yesState && checker no noState))\n    (yes : HasCertificate checker yesState)\n    (no : HasCertificate checker noState) :\n    HasCertificate checker state := by\n  obtain ⟨yesCertificate, yesChecked⟩ := yes\n  obtain ⟨noCertificate, noChecked⟩ := no\n  refine ⟨construct yesCertificate noCertificate, ?_⟩\n  simpa only [yesChecked, noChecked, Bool.and_self] using step yesCertificate noCertificate\n\nend Cage70.Checked\n\n#print axioms Cage70.Checked.combine\n",
+  "declaration": "Cage70.Checked.combine",
+  "errors": 0,
+  "warnings": 0,
+  "message": "'Cage70.Checked.combine' does not depend on any axioms",
+  "scope": "Combines any two existential Boolean certificates using a universally checked transition. The search heuristic is absent from the proposition. Native CLI replay remains in the forthcoming pinned pilot."
+}
