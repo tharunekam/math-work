@@ -2806,6 +2806,7 @@ private theorem PackedBoard.weight_eq (b : PackedBoard) (v : Fin b.size) :
     ((b.rowBits_mem v j).trans Diagram.mem_neighbors).trans
       ⟨fun h => h.2.2, fun h => ⟨v.isLt, j.isLt, h⟩⟩
   simp only [Finset.mem_filter, bitEdge]
+  rfl
 
 private def degreeTable {n : Nat} (f : Fin n → Nat) : Fin n → Nat :=
   let values := Array.ofFn f
