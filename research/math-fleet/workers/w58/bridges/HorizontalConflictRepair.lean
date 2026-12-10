@@ -34,7 +34,8 @@ theorem keep_flip (H : SimpleGraph (Cube n)) (T : Cube n → Prop) (i : Fin n)
     simpa [keep] using hT v
   · have hc : AlternatingLayers.flip (AlternatingLayers.flip v j) i = AlternatingLayers.flip (AlternatingLayers.flip v i) j := flip_comm v hji
     have hbit : (AlternatingLayers.flip v j) i = v i := by
-      simp [AlternatingLayers.flip, (fun h : i = j => hji h.symm)]
+      change Function.update v j (!v j) i = v i
+      rw [Function.update_of_ne (Ne.symm hji)]
     have hr : H.Adj (AlternatingLayers.flip v j) v ↔ H.Adj v (AlternatingLayers.flip v j) :=
       ⟨fun h => h.symm, fun h => h.symm⟩
     have hr' : H.Adj (AlternatingLayers.flip (AlternatingLayers.flip v i) j) (AlternatingLayers.flip v i) ↔
@@ -143,6 +144,7 @@ theorem graph_free (H : SimpleGraph (Cube n)) (T : Cube n → Prop) (i : Fin n)
       apply no_square_of_c4_free H hfree v hjk
       refine ⟨h1, h2, ?_, h4.symm⟩
       have hcomm : AlternatingLayers.flip (AlternatingLayers.flip v j) k = AlternatingLayers.flip (AlternatingLayers.flip v k) j := flip_comm v hjk
+      change H.Adj (AlternatingLayers.flip (AlternatingLayers.flip v j) k) (AlternatingLayers.flip v k)
       rw [hcomm]
       exact h3.symm
 
@@ -159,7 +161,7 @@ theorem mixed_empty_iff (H : SimpleGraph (Cube n)) (T : Cube n → Prop) (i : Fi
      ¬ (graph H T i labels hT hJ).Adj (AlternatingLayers.flip v i) (AlternatingLayers.flip (AlternatingLayers.flip v i) j)) ↔
     (¬ T v ∧ ¬ T (AlternatingLayers.flip v j) ∧ ¬ H.Adj v (AlternatingLayers.flip v j) ∧
      ¬ H.Adj (AlternatingLayers.flip v i) (AlternatingLayers.flip (AlternatingLayers.flip v i) j)) := by
-  simp [graph_adj, keep, hji, flip_invol] <;> tauto
+  simp [graph_adj, keep, hji] <;> tauto
 
 #print axioms keep_flip
 #print axioms graph_le
