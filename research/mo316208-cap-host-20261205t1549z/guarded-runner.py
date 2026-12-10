@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="9d065bd2da7b0c384dc15b31ba7addd64dec0353"
+BASE="f69c24ee107809352995850fd68d0eff2016f525"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261210-arc-incompatibility-22/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261210-conditional-modular-23/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261210-conditional-modular-23"
+RUN="mo316208-cap-auto-20261210-conditional-degree-24"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -77,12 +77,12 @@ def guard(ops,legacy,now,claim):
         own_runs=api("actions/runs?branch="+urllib.parse.quote(support_this.removeprefix("refs/heads/"),safe="")+"&per_page=30")["workflow_runs"]
         if any(w["status"]!="completed" and str(w["id"])!=os.environ["GITHUB_RUN_ID"] for w in own_runs):
             raise RuntimeError("Overlapping same-host continuation")
-        if not any(w["id"]==48447281085 and w["head_sha"]=="b77d67001808b1a5e8bb5f9e3e7bebe71557f5f9" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
+        if not any(w["id"]==48455544147 and w["head_sha"]=="709d6ff4f818fc51477b9402f96bdc78c6879709" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=22 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=23 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -151,7 +151,7 @@ with tempfile.TemporaryDirectory() as work:
     planner,_=read("tools/agent_claims.py","2bd5b4f97d2ec08313cbf3068dcb6abc0bd26133","542477b7681c3b2c082689038e4fd6d59bc5a66b")
     (tmp/"agent_claims.py").write_bytes(planner)
     print("PLANNER_SHA256="+sha(planner),flush=True)
-    git(research,"fetch","--no-tags","--depth=30","origin","refs/heads/"+OLD_BRANCH)
+    git(research,"fetch","--no-tags","--depth=64","origin","refs/heads/"+OLD_BRANCH)
     assert git(research,"rev-parse","FETCH_HEAD").stdout.strip()==BASE
     git(research,"checkout","--detach",BASE)
     git(research,"merge-base","--is-ancestor","f17518687fe76be12f8fdac5279572f541abf5ce",BASE)
@@ -231,13 +231,26 @@ with tempfile.TemporaryDirectory() as work:
             assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
         assert sha((latest/"guarded-runner.py").read_bytes())==r["source_sha256"]=="fc2145ae9948cd0f9998787a87362fb4fec4430965134ded75d88231863cdb05"
         assert r["model_sha256"] in prior_model_hashes
+    # Actual generation 23 receipts, pinned before any new claim or solve.
+    latest23=root/"cap-search"/"successor-20261210-conditional-modular-23"
+    latest_results=json.loads((latest23/"results.json").read_text())
+    assert len(latest_results)==2
+    for r in latest_results:
+        stem=latest23/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["mask"]==0
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256"),(".conditional-hall.json","conditional_hall_sha256"),(".pair-support.json","pair_support_sha256"),(".arc-pair-cuts.json","arc_pair_cuts_sha256"),(".conditional-modular.json","conditional_modular_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest23/"guarded-runner.py").read_bytes())==r["source_sha256"]=="d291f0334a16090a9f9f430d6864d10927ce9371caacc07ae37bb1390c37f691"
+        assert r["model_sha256"] in prior_model_hashes
     binary=tmp/"row_dlx"
     subprocess.run([sys.executable,"-c","import numpy, scipy; print(numpy.__version__,scipy.__version__)"],check=True,env=env)
     subprocess.run([sys.executable,"-m","pip","install","ortools==9.15.6755"],check=True,env=env,timeout=150)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261210-conditional-modular-23"
+        out=root/"cap-search"/"successor-20261210-conditional-degree-24"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -874,9 +887,92 @@ with tempfile.TemporaryDirectory() as work:
         assert cm_controls==dict(cases=800,enumerated_tuples=98539,nonzero_targets=735,impossible=358)
         assert cm_integration==dict(pairs=4,unary=0,valid_exact_covers=3)
         (out/"conditional-modular-controls.json").write_text(json.dumps(dict(residue_dp=cm_controls,integration=cm_integration),indent=2)+"\n")
+        def conditional_degree_support(arcs,rt,rh,active,pairs,unary,tick=lambda:None):
+            # Relaxation after selecting i: keep only compatible residual degree arcs.
+            # A matched edge is supported; every other supported edge must lie on an
+            # alternating cycle. Contract matching edges and test strong components.
+            from scipy.sparse.csgraph import connected_components
+            n=len(rt);assert n==len(rh) and n>=1
+            ti={a:k for k,a in enumerate(rt)};hi={b:k for k,b in enumerate(rh)}
+            xy=[(ti[a],hi[b]) for a,b in arcs]
+            assert len(xy)==len(set(xy))
+            lookup={e:i for i,e in enumerate(arcs)}
+            active=set(active)-set(unary)
+            old={tuple(sorted((i,j))) for i,j in pairs}
+            conflicts=collections.defaultdict(set)
+            for i,j in old:
+                conflicts[i].add(j);conflicts[j].add(i)
+            graph=np.zeros((n,n),dtype=bool)
+            ids=np.full((n,n),-1,dtype=int)
+            for i in active:graph[xy[i]]=True;ids[xy[i]]=i
+            new=set();bad=[];tested=0;unsupported=0
+            for i in sorted(active):
+                t,h=xy[i];a,b=arcs[i]
+                ts=[k for k in range(n) if k!=t];hs=[k for k in range(n) if k!=h]
+                residual=graph.copy()
+                blocked=conflicts[i]&active
+                rev=lookup.get((b,a))
+                if rev is not None and rev!=i:blocked=blocked|{rev}
+                for j in blocked:residual[xy[j]]=False
+                sub=residual[np.ix_(ts,hs)]
+                tested+=1
+                if ts:
+                    match=maximum_bipartite_matching(csr_matrix(sub),perm_type="column")
+                    if np.any(match<0):bad.append(i)
+                    else:
+                        inverse=np.empty(len(match),dtype=int);inverse[match]=np.arange(len(match))
+                        _,labels=connected_components(csr_matrix(sub[:,match]),directed=True,connection="strong")
+                        # Column k in sub[:,match] is matched to row k.
+                        mask=sub & (labels[:,None]!=labels[inverse][None,:])
+                        for j in ids[np.ix_(ts,hs)][mask]:
+                            j=int(j);assert j in active and j!=i
+                            p=tuple(sorted((i,j)))
+                            assert p not in old
+                            new.add(p);unsupported+=1
+                if tested%50==0:tick()
+            tick()
+            return sorted(new),bad,dict(tested_conditions=tested,unsupported_directed=unsupported)
+
+        def conditional_degree_controls():
+            rng=random.Random(31620824);cases=0;checks=0;feasible=0;unary_count=0;cut_count=0
+            for n in range(1,7):
+                for _ in range(80):
+                    rt=list(range(n));rh=list(range(n))
+                    arcs=[(a,b) for a in rt for b in rh if rng.randrange(4)!=0]
+                    active={i for i in range(len(arcs)) if rng.randrange(8)!=0}
+                    unary={i for i in active if rng.randrange(12)==0}
+                    old={(i,j) for i,j in itertools.combinations(sorted(active),2) if rng.randrange(40)==0}
+                    live=active-unary;loc={e:i for i,e in enumerate(arcs)}
+                    matchings=[]
+                    for p in itertools.permutations(rh):
+                        if all((a,b) in loc and loc[a,b] in live for a,b in zip(rt,p)):
+                            matchings.append({loc[a,b] for a,b in zip(rt,p)})
+                    want_bad=[];want_pairs=set()
+                    for i in sorted(live):
+                        a,b=arcs[i];blocked={j for j in live if tuple(sorted((i,j))) in old or (j!=i and arcs[j]==(b,a))}
+                        conditional=[m for m in matchings if i in m and not m&blocked]
+                        if not conditional:want_bad.append(i)
+                        else:
+                            support=set.union(*conditional)
+                            for j in live-blocked-support:
+                                c,d=arcs[j]
+                                if c!=a and d!=b:want_pairs.add(tuple(sorted((i,j))))
+                        checks+=1
+                    got,gb,_=conditional_degree_support(arcs,rt,rh,active,old,unary)
+                    assert got==sorted(want_pairs) and gb==want_bad,(n,arcs,got,want_pairs,gb,want_bad)
+                    for m in matchings:
+                        if any(i in m and j in m for i,j in old):continue
+                        if any(i!=j and arcs[i]==arcs[j][::-1] for i,j in itertools.combinations(m,2)):continue
+                        assert not m&set(gb) and all(not(i in m and j in m) for i,j in got)
+                        feasible+=1
+                    cases+=1;unary_count+=len(gb);cut_count+=len(got)
+            return dict(cases=cases,conditional_comparisons=checks,valid_exact_degree_covers=feasible,unary=unary_count,pair_cuts=cut_count)
+        cd_controls=conditional_degree_controls()
+        assert cd_controls==dict(cases=480,conditional_comparisons=4417,valid_exact_degree_covers=1757,unary=1342,pair_cuts=4988)
+        (out/"conditional-degree-controls.json").write_text(json.dumps(cd_controls,indent=2)+"\n")
         chosen=[dict(C=106,shift=20,sink=30,core_id=5),
                 dict(C=110,shift=20,sink=30,core_id=5)]
-        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in latest_results],chosen=chosen,unfixed=True,new_constraints="conditional modular support at fallback poles with all exact equations and previous cuts retained"),indent=2)+"\n")
+        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in latest_results],chosen=chosen,unfixed=True,new_constraints="conditional residual perfect matching and alternating-cycle SCC support with all exact equations and previous cuts retained"),indent=2)+"\n")
         results=[];begin=monotonic()
         for x in chosen:
             renew_if_due()
@@ -885,7 +981,7 @@ with tempfile.TemporaryDirectory() as work:
             if monotonic()-begin>850:break
             C,s,z,core=(x[k] for k in ("C","shift","sink","core_id"))
             mask=0;dest=out/f"unfixed-C{C}-core{core}"
-            info=dict(**x,mask=mask,solver="CP-SAT conditional modular support at fallback poles",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
+            info=dict(**x,mask=mask,solver="CP-SAT conditional residual degree support",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
             t0=monotonic();stage="build"
             try:
                 comp,nc,starts,ends,outs,ins=native.phys.free_chains(C,s,z,core)
@@ -942,6 +1038,28 @@ with tempfile.TemporaryDirectory() as work:
                 cm_file=dest.with_suffix(".conditional-modular.json")
                 cm_file.write_text(json.dumps(dict(**cm_audit,all_pairs=cm_pairs,added_pairs=cm_added,unary=cm_unary),separators=(",",":"))+"\n")
                 info.update(conditional_modular_sha256=sha(cm_file.read_bytes()),conditional_modular_conditions=cm_audit["tested_conditions"],conditional_modular_candidates=len(cm_pairs),conditional_modular_added=len(cm_added),conditional_modular_unary=len(cm_unary))
+                # Every actual cap containing i gives a perfect matching after removing
+                # the slots occupied by i and all previously certified conflicts of i.
+                # In a bipartite graph with a perfect matching M, a non-M edge belongs
+                # to some perfect matching iff it lies on an M-alternating cycle.
+                # The SCC test on matched-pair vertices checks exactly this condition.
+                active_cd={i for S,ix in poles.items() if catalogues[S] is None for i in ix}
+                active_cd.update(i for rows in catalogues.values() if rows is not None for row in rows for i in row)
+                old_cd=set(incompatible)|set(cm_pairs)
+                cd_pairs,cd_unary,cd_audit=conditional_degree_support(arcs,rt,rh,active_cd,old_cd,cm_unary,renew_if_due)
+                cd_by=collections.defaultdict(list)
+                for i,j in cd_pairs:cd_by[i].append(j)
+                cd_added=[]
+                for i,js in sorted(cd_by.items(),key=lambda x:(-len(x[1]),x[0])):
+                    js=js[:max(0,100000-len(cd_added))]
+                    if not js:break
+                    model.add_bool_and([vs[j].Not() for j in js]).only_enforce_if(vs[i])
+                    cd_added.extend((i,j) for j in js)
+                for i in cd_unary:model.add(vs[i]==0)
+                assert set(cd_added)<=set(cd_pairs) and not set(cd_pairs)&old_cd
+                cd_file=dest.with_suffix(".conditional-degree.json")
+                cd_file.write_text(json.dumps(dict(**cd_audit,active_indices=sorted(active_cd),all_pairs=cd_pairs,added_pairs=cd_added,unary=cd_unary),separators=(",",":"))+"\n")
+                info.update(conditional_degree_sha256=sha(cd_file.read_bytes()),conditional_degree_conditions=cd_audit["tested_conditions"],conditional_degree_candidates=len(cd_pairs),conditional_degree_added=len(cd_added),conditional_degree_unary=len(cd_unary))
                 degree_out=collections.defaultdict(list);degree_in=collections.defaultdict(list)
                 lookup={e:i for i,e in enumerate(arcs)}
                 for i,(a,b) in enumerate(arcs):
@@ -1055,8 +1173,8 @@ with tempfile.TemporaryDirectory() as work:
                 dest.with_suffix(".model.json").write_text(model_text)
                 info["component_label_roundtrip"]=True
                 info["model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
-                if not cm_added and not cm_unary:
-                    info["status"]="NO_NEW_CONDITIONAL_MODULAR_CUTS_NOT_SOLVED"
+                if not cd_added and not cd_unary:
+                    info["status"]="NO_NEW_CONDITIONAL_DEGREE_CUTS_NOT_SOLVED"
                 elif info["model_sha256"] in prior_model_hashes:
                     info["status"]="UNCHANGED_MODEL_NOT_SOLVED"
                 else:
@@ -1106,11 +1224,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_conditional_modular_results"]="cap-search/successor-20261210-conditional-modular-23/results.json"
+        state["latest_conditional_degree_results"]="cap-search/successor-20261210-conditional-degree-24/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="Review conditional modular cut receipts and exact model digests. If a physical cap exists, replay all 48 paths and Q orbit predicates, obtain the stock original checker and independent review. Otherwise consider stronger conditional residual propagation or a distinct exact construction; no diagnostic solver status proves nonexistence."
+        state["next"]="Review conditional residual degree support receipts and exact model digests. If a physical cap exists, replay all 48 paths and Q orbit predicates, obtain the stock original checker and independent review. Otherwise consider iterated compatibility propagation or a distinct exact construction; no diagnostic solver status proves nonexistence."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Conditional modular support at fallback poles\n\nPinned predecessor "+BASE+" produced two UNKNOWN receipts and no cap. Given selected arc i, remove incompatible degree-slot, reversal and complete-row-conflict arcs at a fallback pole. If i is in that pole, remove its unsigned span group and subtract its exact signed weight from the zero target. Otherwise the target is zero. Each unsigned span group permits at most one orientation, so optional group choices are a relaxation. Prefix/suffix bitsets compute exact conditional residue support. Unreachable target forbids i; unsupported j forbids their joint selection. Sequential removals across moduli are valid by induction. Keep every original exact equality, degree condition and circuit constraint. Test all internal triggers and at most 60 ranked external triggers per pole; the 100000 pair budget only omits cuts. No new cuts or repeated model means no solve. The controls and actual receipts preserve provenance. No diagnostic solver status establishes formal exclusion.\n\n"+json.dumps(dict(chosen=chosen,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Conditional residual degree support\n\nPinned predecessor "+BASE+" produced two UNKNOWN receipts and no cap. For selected arc i, a valid cap induces a perfect matching of residual tail and head slots after deleting i's endpoints and every certified incompatibility of i, including reversal, complete-row and modular conflicts. Failure of the residual matching implies x_i=0. When a matching M exists, symmetric difference with any other perfect matching decomposes into alternating cycles. Contract M edges into matched-pair vertices; an available nonmatching edge lies in some perfect matching exactly when its endpoints lie in the same strongly connected component, since a directed cycle gives an alternating exchange. Thus every unsupported residual arc j implies x_i+x_j<=1. All exact pole, row-channel and circuit equations are retained; all previous certified cuts remain valid, even if not all were added to the solver. The residual matching ignores other pair conflicts, so it is a relaxation, not a sufficient feasibility test. Test every active trigger, retain all unary cuts, and bound additional pair cuts at 100000 (omitting cuts only). Independent exhaustive small matching enumeration controls the SCC characterization. No new cuts or repeated model digest means no solve. No diagnostic solver result establishes formal exclusion.\n\n"+json.dumps(dict(chosen=chosen,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -1132,7 +1250,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Add conditional modular support at fallback poles")
+        git(research,"commit","-q","-m","Add conditional residual degree support for physical cap search")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
