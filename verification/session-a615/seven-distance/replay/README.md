@@ -86,6 +86,22 @@ receipt is in `../compact/checked.json`. Use the compact or the literal
 version of the theorem in a given build. The two alternatives intentionally
 use the same top-level names.
 
+## Replay cost
+
+The binary job compiled its ten new modules in 197.78 seconds. The
+largest single tree took 134.49 seconds. The literal nonbinary job
+compiled its modules in 456.81 seconds of wall time using two workers
+for most independent blocks. The thirteen block compiler timings sum
+to 696.40 seconds and the final assembly took 10.49 seconds. These
+figures exclude runner setup and restoration of pinned dependencies.
+
+Choosing branch rankings per seed reduced the nonbinary payload from
+464,203 bits to 325,847 bits. It also reduced the largest tree from
+1,698 to 1,197 search states. The compact 85,738-byte version computes
+the initial tables and checks nine groups of certificates in one module,
+so its 692.68-second timing includes the computed starts. These modular
+timings do not measure a complete upstream submission.
+
 ## Verification
 
 The recorded Lean version is 4.33.1, formal-conjectures commit
