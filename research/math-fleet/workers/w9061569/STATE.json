@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 21,
   "previous_checkpoint": "11f3328ef1c8770a549cfd7b1690904121b27fa0",
-  "coordination": "G22 same designated owner confirmed at operations revision 5946, expiry 2026-12-10T13:57:51.067823Z, registered checkpoint f10ee00e2b43e2ba26ede3b9cdbab9efc655b0f7. New double-gap-two milestone; guarded stock-planner renewal requested after synchronization.",
+  "coordination": "G22 same designated owner confirmed at operations revision 5949, expiry 2026-12-10T14:12:48.444314Z, registered checkpoint 7e68fefdd57a4880192cbd383ecc8751da1f756d. Stock planner run 48548408685 succeeded, readback commit 8ce58af7f8c6799df8d4ebcaeb648af1135d9f9e. New fixed-gap second-order milestone; guarded renewal requested after synchronization.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -585,11 +585,11 @@
       "scope": "At t=28,s=697 any unbounded actual witness sequence has finite quotient on U with 5..28 positive integer masses summing 28, each part size a_i q+O(1), integral equitable row counts outside O(1) vertices, cross leave O(q), W rows see a_i of each part outside O(q) rows, H rows see eta_i*a_i outside O(1). Five-part case three possible subdivisions; consistent abstract quotient, not actual graph. No root or final histogram exclusion."
     },
     "g22_latest_publication_reconciliation": {
-      "h2_1052": "Immutable receipt 36646 at 1d177c38 confirmed attribution tharunekam; current canonical read 429",
-      "h3_1052": "Immutable replacement receipt 50306 at 5a671ca3 confirmed attribution Cameron-Lyons; current canonical read 429",
+      "h2_1052": "Fresh canonical main blob a9b833d2dde820346c5342fe3ddcbb6f699deafc equals receipt 36646 landing; attribution per prior immutable receipt tharunekam.",
+      "h3_1052": "Fresh canonical main blob 3aca2c41407c418682101be0be1ff638353659c2 equals replacement receipt 50306 landing; attribution per prior immutable receipt Cameron-Lyons.",
       "w103": "PR 328 confirmed merged 782b736876a7225e42bebd727248993e8b4a4c8a",
       "w121": "47718911940 compile failure, archive success; 47718378237 independent compile success. Read-only.",
-      "root": "Public problem open, zero active site agents, root main file read 429; signed endpoints not accessible. No duplicate publication."
+      "root": "Public problem open and root main file 404. Signed endpoints not accessible; no duplicate filing."
     },
     "g22_fan_clique_boundary": {
       "proof": "01222b00dd4c58cd2acbbfe89b1c3dd8180d31a4",
@@ -669,6 +669,38 @@
         "zero_vacancy": 2666681
       },
       "scope": "For fixed integer u>=8, t=2u(u-1)-2, s=1+t+t(t-u)+2(u-1) is impossible for large even q actual shifted minimum-degree witnesses. Strict optimized gap two at adjacent optimizers u-1,u; every previous scalar test passes. Quantization locks R,ell,m-a=O(1); exact unit quotient yields vacancy deviations summing -2r, occupied sum t-2. One anomalous pair requires >3 zero incidences versus cap 3; opposite-shift vacancies have no integral upper row. Disjoint from previous +2 shift family. Six accepted auxiliary lemmas, actual graph theorem mathematical, no root or regular-scale proof."
+    },
+    "g22_fixed_gap_second_order": {
+      "proof": "00f6a3acb5e14337cbf64a361bf32a8cd499fd96",
+      "path": "research/math-fleet/workers/w9061569/fixed_gap_second_order.md",
+      "source_commit": "a7f9a11c2455440d4a98c4d310739bcc8231371e",
+      "checker_commit": "d1aea45d661e27097c6142f4c242c71ab935eed8",
+      "checker_run": 48549408963,
+      "job": 149162077354,
+      "source_blob": "3efd8d00c2748af1ef8b627f7790696bed4c2ef0",
+      "source_sha256": "a4914c8a2fdad8be21d48315ce50da2cc565b16984c1b1091985dbfe3a2ae25b",
+      "receipt_commit": "cf947a3c6c47fbbc87772c44b3755e85f45977c6",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g22/fixed-gap-second-order-compiler-receipt.json",
+      "audit_source": "a08715d9e90782be30e2867feb99cc9e05f63315",
+      "audit_result": "f118e35ae8ff345b57fc3c0de65b2d5706915ebe",
+      "audit_source_blob": "021b405546af8ee282f483815e0acdb6b3aea108",
+      "audit_result_blob": "adfbf907d5f239bb05e3a5c75603607785262ce5",
+      "audit_source_sha256": "d9485c64ad7d7f34e7baa3ffc1e8623b4b5f1119b03a30a4c45f340063288d7b",
+      "audit_result_sha256": "364a985787eb5317ba92409e1ee6ea74c81ff4e8023f2a2f8f469a50b06a582b",
+      "audit": {
+        "comparison": 40880,
+        "defect": 40002,
+        "diagonal": 122640,
+        "gap": 3744,
+        "graphs": 193,
+        "irregular": 179,
+        "lower": 367920,
+        "negative_terms": 9495,
+        "parameters": 416,
+        "signed_paths": 7326,
+        "tight": 48
+      },
+      "scope": "For every positive integer d and u>=100(d+1)^4 with (d-1)(u-1) even, t=2u(u-1)+2d, s=1+t+t(t-u)-(d-1)(u-1) is impossible for sufficiently large even q actual shifted minimum-degree witnesses. All previous scalar tests pass with min gap 2d^2. Unit budgets lock; vacancy row n>=u; integral diagonal second moment yields signed occupied row lower bound exceeding off-diagonal capacity by at least r(u-d^2-5d-6). Handles arbitrary bounded anomaly pattern and all fixed positive d>=2 (d=1 already excluded). Ten actual accepted auxiliary lemmas, graph-level proof mathematical. No root or regular-scale proof."
     }
   },
   "results": [
@@ -910,12 +942,20 @@
       "source_blob": "9afaa4b13abdb92a0bd8593c192e1b0f8b2b638c",
       "receipt": "research/math-fleet/workers/w9061569/verification/g22/double-gap-two-compiler-receipt.json",
       "prior_revalidation": "research/math-fleet/workers/w9061569/verification/g22/double-gap-two-prior-revalidation.json"
+    },
+    "g22_fixed_gap_second_order": {
+      "run": 48549408963,
+      "job": 149162077354,
+      "status": "success",
+      "declarations": 10,
+      "source_blob": "3efd8d00c2748af1ef8b627f7790696bed4c2ef0",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g22/fixed-gap-second-order-compiler-receipt.json"
     }
   },
   "next_action": [
-    "Investigate positive slack beyond two and nonzero quantized budgets; use second-order quotient constraints without repeating either gap-two family or the t=28 equality case.",
-    "Return to actual H2 forbidden-order analysis (regular and irregular), rather than mistake near-projective histogram exclusions for universal missing orders.",
-    "Confirm live ownership and stock planner before writes; preserve W103 dependent intake and W121 ownership."
+    "Extend weighted second-order quotient tests to genuinely nonzero quantized R/ell/unmatched budgets and general positive gaps; avoid replaying fixed-gap families or gap-two/equality results.",
+    "Pursue actual H2 regular and irregular forbidden-order witnesses; distinguish shifted histogram exclusions from universal missing orders.",
+    "Recheck ownership before any write; use stock planner, preserve W103 dependent intake and W121 ownership."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1000,17 +1040,24 @@
       "result_blob": "67ae52b2d62973402d0add60b9f4eb623712a498",
       "passed": true,
       "repeat_byte_identical": true
+    },
+    "g22_fixed_gap_second_order": {
+      "command": "python fixed_gap_second_order_audit.py | cmp - fixed_gap_second_order_audit.json",
+      "source_blob": "021b405546af8ee282f483815e0acdb6b3aea108",
+      "result_blob": "adfbf907d5f239bb05e3a5c75603607785262ce5",
+      "passed": true,
+      "repeat_byte_identical": true
     }
   },
   "successor": "G22 same designated label w9061569-erdos552-lattice-20261207t0101z; respect expiry and any intervening owner.",
   "generation": 22,
-  "current_scope": "All optimized equality histograms closed. Distinct +2 and -2 shift families at positive optimized gap two excluded. General unit-class quantization established. Exact H2 root open.",
+  "current_scope": "All optimized equality histograms closed. Both positive-gap-two families and arbitrary fixed positive optimized square gap 2d^2 families excluded for sufficiently large fixed shift. General unit-class quantization and weighted second-order quotient obstruction. Exact H2 root open.",
   "most_recent_pinned_check": {
-    "run": 48547723583,
-    "job": 149156205839,
+    "run": 48549408963,
+    "job": 149162077354,
     "status": "success",
-    "declarations": 6,
-    "source_commit": "e8ad02097d7a9f3a816779f158243cb3f6c6f93d",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g22/double-gap-two-compiler-receipt.json"
+    "declarations": 10,
+    "source_commit": "d1aea45d661e27097c6142f4c242c71ab935eed8",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g22/fixed-gap-second-order-compiler-receipt.json"
   }
 }
