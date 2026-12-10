@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 live readback at registry revision 6041, designated owner w9061569-erdos552-lattice-20261207t0101z, current registered checkpoint 06c592ec63db98190d4920cc36f83f476bde213a, expiry 2026-12-10T20:25:40.262725Z. New guarded stock heartbeat to follow this state commit.",
+  "coordination": "G23 confirmed live at operations registry revision 6055, owner w9061569-erdos552-lattice-20261207t0101z, registered checkpoint 1f8427f183384a53f7e70766feb088c36782a699, expiry 2026-12-10T20:51:22.082960Z; guarded stock heartbeat follows.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1022,6 +1022,40 @@
         "arithmetic_checks": 10201,
         "repeat_byte_identical": true
       }
+    },
+    "g23_square_band_ledger": {
+      "proof": "7299227a505af3f770b0666189d2dcd7a70cd491",
+      "path": "square_band_ledger.md",
+      "scope": "Exact two-class centered residual/leave-variance ledger. For order D²+r and exactly two nonempty degree classes D-a,D+b, a,b>=1, average>=D: r>=1; if a+b>=3 then 3(r-1)>D. At r=1 forced balanced D±1, equitable quotient, high leave matching, D=3 mod4. At r=2 and even D>=4 forced mean D and parity row constraints. All actual H2 offsets; no universal forbidden order or canonical root proof. Positive D=3 N=10 H2 graph and D=2 N=6 radius-two control.",
+      "lean_source": "06778934952b34c898574639257d7942f793d82e",
+      "workflow": "1efec3db76adaa8276a30ffb7f32d1ea6a0cee39",
+      "checker_run": 48633986567,
+      "job": 149465209820,
+      "declarations": 7,
+      "source_blob": "ede511ad634424ac09a76a79f8b00f6c84b624cb",
+      "source_sha256": "1919d4e503851af236c208b9c1ab3df12919a835acc89480b935bc06ce0edfdd",
+      "receipt_commit": "2d743e2eb1b80867620adcd4286dab2a59eb2e52",
+      "receipt": "verification/g23/square-band-ledger-and-original-receipts.json",
+      "audit_source": "2a9b904e2e3590ae6636379b1a93a6a6641977e5",
+      "audit_result": "ac3199d719529a519eda6dd6388982732fcec322",
+      "audit_source_blob": "6507d408814cf8a6d4ff4dffe8e41aa98046e6b8",
+      "audit_result_blob": "0155d4fdd513baf67f3096bfe65c46f05831e023",
+      "audit_source_sha256": "6651459fbc1e186109724916a0535b353ea0f0500aa8a24abc51ab3ece4734cb",
+      "audit_result_sha256": "b5c000b0bead071818660cb6290134f026d86555a8c5f1105f0f7e2ab3bbf414",
+      "audit": {
+        "graphs": 234,
+        "two_degree_graphs": 84,
+        "exact_ledgers": 117,
+        "nonnegative_mean_controls": 32,
+        "positive_variance": 5,
+        "positive_high_internal_leave_ledgers": 36,
+        "odd_degree_parity_ledgers": 12,
+        "radius_one_controls": 1,
+        "radius_two_controls": 2,
+        "symbolic_parameter_checks": 16848,
+        "square_histogram_controls": 499,
+        "repeat_byte_identical": true
+      }
     }
   },
   "results": [
@@ -1371,8 +1405,8 @@
     }
   },
   "next_action": [
-    "Seek direct conditions on actual regular and irregular H2 witnesses beyond isolated prescribed-leave exclusions, including quantitative structure from large-scale near-extremal leave constraints; examine exact root relaxation and actual affine construction bands before choosing orders.",
-    "Preserve W103 dependent intake and W121 ownership; recheck stock lease and latest branch."
+    "Extend the exact centered degree/leave residual method to three or more classes, especially no-central-degree profiles with bounded spread. Seek robust structural restrictions on actual witnesses and remove degree/mean hypotheses.",
+    "Retain square-band equality controls, prior signed cut attribution, and all canonical publication ownership. Recheck stock lease and latest branch."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1521,28 +1555,37 @@
       ],
       "passed": true,
       "repeat_byte_identical": true
+    },
+    "g23_square_band_ledger": {
+      "command": "python square_band_ledger_audit.py | cmp - square_band_ledger_audit.json",
+      "dependencies": [
+        "networkx"
+      ],
+      "source_sha256": "6651459fbc1e186109724916a0535b353ea0f0500aa8a24abc51ab3ece4734cb",
+      "result_sha256": "b5c000b0bead071818660cb6290134f026d86555a8c5f1105f0f7e2ab3bbf414",
+      "passed": true,
+      "repeat_byte_identical": true
     }
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Scalable direct H2 circulant rank gap and general sufficient signed integer norm condition; root open.",
+  "current_scope": "Direct exact square-band two-degree obstruction and parity rigidity at actual H2 orders; root open.",
   "most_recent_pinned_check": {
-    "run": 48625807231,
-    "job": 149436074479,
+    "run": 48633986567,
+    "job": 149465209820,
     "status": "success",
-    "declarations": 5,
-    "source_commit": "ed2cb1e975aa3be9f47d28db3da6f2b576b1b055",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g23/circulant-rank-gap-and-original-receipts.json"
+    "declarations": 7,
+    "source_commit": "1efec3db76adaa8276a30ffb7f32d1ea6a0cee39",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g23/square-band-ledger-and-original-receipts.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
     "canonical_h3_blob": "3aca2c41407c418682101be0be1ff638353659c2",
-    "prior_attribution_preserved": "H2 tharunekam receipt 36646, H3 replacement Cameron-Lyons receipt 50306",
     "fresh_immutable_and_canonical_match": true,
-    "root": "Public exact root open, canonical main proof path 404 on fresh 2026-12-10 check.",
-    "signed_api": "Both exact original receipt URLs inaccessible; immutable landing metadata and canonical byte comparisons verified.",
+    "prior_attribution_preserved": "H2 tharunekam receipt 36646, H3 replacement Cameron-Lyons receipt 50306",
+    "root": "Public exact root open on 2026-12-10; current canonical main exact proof path read returned 429, not asserted absent from this read.",
     "w121": "47718911940 compile failure/archive success; 47718378237 compile success, read-only rechecked.",
-    "w103": "Existing PR 328 and signed intake preserved; no duplicate publication."
+    "w103": "Preserve existing PR 328/dependent intake; no duplicate submission."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -1561,6 +1604,14 @@
       "receipt": "verification/g23/circulant-rank-gap-and-original-receipts.json",
       "original_ten_revalidated": true,
       "binary_rank_profile_five_revalidated": true
+    },
+    "g23_square_band_ledger": {
+      "run": 48633986567,
+      "job": 149465209820,
+      "status": "success",
+      "declarations": 7,
+      "receipt": "verification/g23/square-band-ledger-and-original-receipts.json",
+      "original_ten_revalidated": true
     }
   },
   "lean": {}
