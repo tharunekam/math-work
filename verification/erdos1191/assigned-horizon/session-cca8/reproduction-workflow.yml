@@ -1,0 +1,62 @@
+name: Finite assigned-horizon endpoint weight (cca8)
+on:
+  push:
+    branches: ['swarm/problem-Erdos1191.erdos_1191.parts.i']
+    paths:
+      - '.github/workflows/erdos1191-assigned-horizon-cca8.yml'
+      - 'lemmas/AssignedHorizonWeightCCA8.lean'
+      - 'verification/erdos1191/assigned-horizon/session-cca8/check.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: erdos1191-assigned-horizon-cca8-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  core-proof:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+      LEAN_NUM_THREADS: '2'
+      DRIVER: verification/erdos1191/assigned-horizon/session-cca8
+    steps:
+      - name: Read exact proof sources and verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/AssignedHorizonWeightCCA8.lean
+            /lemmas/EndpointGapInvolution3727.lean
+            /verification/erdos1191/assigned-horizon/session-cca8/
+      - name: Install the original native compiler and its core library
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results/setup
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c - | tee results/setup/archive-check.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version | tee results/setup/compiler-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/setup/compiler-version.txt
+          rm "$archive"
+      - name: Compile exact sources and audit both native theorem reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "source/$DRIVER/check.py" --repo source \
+            --lean "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --output results/proof
+      - name: Preserve source bindings, full diagnostics and actual exits
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos1191-assigned-horizon-cca8-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
