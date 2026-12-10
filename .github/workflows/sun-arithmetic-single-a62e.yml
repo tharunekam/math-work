@@ -1,0 +1,39 @@
+name: Sun single-file arithmetic certificate a62e
+'on':
+  push:
+    branches: [swarm/problem-OeisA308734.conjecture]
+    paths:
+      - .github/workflows/sun-arithmetic-single-a62e.yml
+      - verification/pointwise-representability/session-a62e/arithmetic-single/SunDigitArithmeticDataA62e.lean
+      - verification/pointwise-representability/session-a62e/arithmetic-single/verify-hosted.py
+permissions:
+  contents: read
+concurrency:
+  group: sun-arithmetic-single-a62e
+  cancel-in-progress: false
+jobs:
+  arithmetic-single:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out the exact two-module arithmetic closure
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/SunPeelingCertificateA639.lean
+            /verification/pointwise-representability/session-a62e/arithmetic-single/SunDigitArithmeticDataA62e.lean
+            /verification/pointwise-representability/session-a62e/arithmetic-single/verify-hosted.py
+      - name: Authenticate Lean, compile strictly, audit 22 theorems and replay both modules
+        run: python3 -I -u verification/pointwise-representability/session-a62e/arithmetic-single/verify-hosted.py
+      - name: Preserve exact compiler outputs, replay logs, source bindings and objects
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sun-arithmetic-single-a62e-${{ github.run_id }}-${{ github.run_attempt }}
+          path: single-results/
+          retention-days: 30
+          if-no-files-found: error
