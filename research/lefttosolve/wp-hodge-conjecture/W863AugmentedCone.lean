@@ -57,7 +57,6 @@ theorem face_one (p : E) (s : Simplex 0 E) :
   intro t
   change cone p s (_root_.stdSimplex.map (0 : Fin 1).succ.succAbove t) = p
   apply cone_low
-  change mass (affine (_root_.stdSimplex.map (0 : Fin 1).succ.succAbove t)) ≤ 1/2
   rw [affine_face_succ, mass_insert]
   norm_num
 

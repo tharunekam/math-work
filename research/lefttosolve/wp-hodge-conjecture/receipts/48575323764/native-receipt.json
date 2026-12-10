@@ -1,0 +1,125 @@
+{
+  "run": 48575323764,
+  "job": 149254143587,
+  "checked_source": "c5cb4015ec0d680212a66cd2879c85ce0897cbf9",
+  "artifact": {
+    "id": 16420093354,
+    "name": "w863-scheme-points-48575323764-1",
+    "size_in_bytes": 34408,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16420093354",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16420093354/zip",
+    "expired": false,
+    "created_at": "2026-12-10T15:19:28Z",
+    "expires_at": "2026-12-24T15:19:28Z",
+    "updated_at": "2026-12-10T15:19:28Z",
+    "digest": "sha256:06826caeb83fcdd16fc1dbee19cb46f4bc492d522010c43e975f3b1210fa100e",
+    "workflow_run": {
+      "id": 48575323764,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w863",
+      "head_sha": "c5cb4015ec0d680212a66cd2879c85ce0897cbf9"
+    }
+  },
+  "archive_bytes_independently_replayed": false,
+  "strict_passes": 105,
+  "previous_strict_passes": 104,
+  "successful_named_audits": 105,
+  "verified_modules": [
+    {
+      "module": "W863RegisteredSchemeHomology",
+      "source_blob": "8073b93314fd6c116a74a7bd2ff7ef99e772c4b6",
+      "new_distinct_declarations": [
+        "W863RegisteredSchemeHomology.transport",
+        "W863RegisteredSchemeHomology.schemeMap",
+        "W863RegisteredSchemeHomology.schemeMap_hom",
+        "W863RegisteredSchemeHomology.square",
+        "W863RegisteredSchemeHomology.image_iff",
+        "W863RegisteredSchemeHomology.registered_support_image"
+      ],
+      "new_distinct_theorems": [
+        "W863RegisteredSchemeHomology.schemeMap_hom",
+        "W863RegisteredSchemeHomology.square",
+        "W863RegisteredSchemeHomology.image_iff",
+        "W863RegisteredSchemeHomology.registered_support_image"
+      ],
+      "native": [
+        {
+          "module": "W863RegisteredSchemeHomology",
+          "args": [
+            "lake",
+            "build",
+            "HodgeConjecture.Definitions.AlgebraicTopology.Singular.Cohomology"
+          ],
+          "exit_code": 0,
+          "stdout": "✔ [2286/2291] Built HodgeConjecture.Mathlib.LinearAlgebra.Quotient.Basic (820ms)\n✔ [2287/2291] Built HodgeConjecture.Mathlib.LinearAlgebra.Dual.Defs (822ms)\n✔ [2288/2291] Built HodgeConjecture.Definitions.Algebra.Homology.LinearDual (2.2s)\n✔ [2289/2291] Built HodgeConjecture.Lemmas.Algebra.Homology.LinearDual (1.6s)\n✔ [2290/2291] Built HodgeConjecture.Lemmas.Algebra.Homology.LinearDualNaturality (1.9s)\n✔ [2291/2291] Built HodgeConjecture.Definitions.AlgebraicTopology.Singular.Cohomology (1.6s)\nBuild completed successfully (2291 jobs).\n",
+          "stderr": ""
+        },
+        {
+          "module": "W863RegisteredSchemeHomology",
+          "args": [
+            "lake",
+            "env",
+            "lean",
+            "-DautoImplicit=false",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/W863RegisteredSchemeHomology.olean",
+            "W863RegisteredSchemeHomology.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "module": "W863RegisteredSchemeHomology",
+          "args": [
+            "lake",
+            "env",
+            "lean",
+            "-DwarningAsError=true",
+            "W863SchemeAudit.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "W863RegisteredSchemeHomology.transport: [propext, Classical.choice, Quot.sound]\nW863RegisteredSchemeHomology.schemeMap: [propext, Classical.choice, Quot.sound]\nW863RegisteredSchemeHomology.schemeMap_hom: [propext, Classical.choice, Quot.sound]\nW863RegisteredSchemeHomology.square: [propext, Classical.choice, Quot.sound]\nW863RegisteredSchemeHomology.image_iff: [propext, Classical.choice, Quot.sound]\nW863RegisteredSchemeHomology.registered_support_image: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "additional_distinct_theorems": 4,
+  "diagnostics": [
+    {
+      "module": "W863ProjectiveDimension",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863ProjectiveDimension.olean",
+        "W863ProjectiveDimension.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863ProjectiveDimension.lean:66:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ↑(polynomialLocus P)\nin the target expression\n  (Over.Hom.left (ClosedComplexLocus.inclusion (ambient n) (polynomialLocus P))) (OrderDual.ofDual x) ∈\n    polynomialLocus P\n\nn : ℕ\nP : Set (Poly n)\nx : (↥(closedScheme P).left)ᵒᵈ\nz : ProjectiveSpectrum (Grading n) := (inclusionToProj P) (OrderDual.ofDual x)\n⊢ (Over.Hom.left (ClosedComplexLocus.inclusion (ambient n) (polynomialLocus P))) (OrderDual.ofDual x) ∈\n    polynomialLocus P\nW863ProjectiveDimension.lean:74:4: error: 'change' tactic failed, pattern\n  (inclusionToProj P) (OrderDual.ofDual x) ≤ (inclusionToProj P) (OrderDual.ofDual y) ↔\n    OrderDual.ofDual y ≤ OrderDual.ofDual x\nis not definitionally equal to target\n  affinePoint x ≤ affinePoint y ↔ x ≤ y\n",
+      "stderr": ""
+    },
+    {
+      "module": "W863BernsteinChains",
+      "args": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/W863BernsteinChains.olean",
+        "W863BernsteinChains.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "W863BernsteinChains.lean:20:0: error: automatically included section variable(s) unused in theorem `W863BernsteinChains.image_single`:\n  [NormedSpace ℝ F]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [NormedSpace ℝ F] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW863BernsteinChains.lean:36:0: error: automatically included section variable(s) unused in theorem `W863BernsteinChains.image_preimage`:\n  [NormedSpace ℝ F]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [NormedSpace ℝ F] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n",
+      "stderr": ""
+    }
+  ],
+  "repairs": []
+}

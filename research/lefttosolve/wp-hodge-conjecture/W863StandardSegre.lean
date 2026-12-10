@@ -85,8 +85,8 @@ theorem align {n m : ℕ} (k : ℕ) (A : Frames n m) (hA : A ∈ openFrames n m)
     ((action_congr R0 (hR 0) (by simp) (x u).2).trans (identity_action _ _))
   have finish (u : U) : pair (1,u) = P (x u) := Prod.ext
     (action_congr L1 (hL 1) hA.1 (x u).1) (action_congr R1 (hR 1) hA.2 (x u).2)
-  refine ⟨r, ⟨{ toFun := fun tu => S (pair tu), continuous_toFun := S.continuous.comp cp,
-    map_zero_left := ?_, map_one_left := ?_ }⟩⟩
+  let M : C(unitInterval × U, variety n m) := ⟨fun tu => S (pair tu), S.continuous.comp cp⟩
+  refine ⟨r, ⟨⟨M, ?_, ?_⟩⟩⟩
   · intro u
     exact (congrArg S (start u)).trans (S.apply_symm_apply (inc u))
   · intro u
