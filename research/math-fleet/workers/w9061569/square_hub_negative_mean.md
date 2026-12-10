@@ -34,3 +34,7 @@ Cauchy using p(D+p) now forces
 contradicting the squared lower bound.
 
 Since mean=D+delta/D^2, delta>=-D/1000 is precisely mean>=D-1/(1000D). This extends the linear exclusion to a genuine range of negative total degree surplus. It does not apply to deficits of order D^2 (a fixed negative mean shift), arbitrary degree spreads, or all regular witnesses. Constants and thresholds deliberately conservative, no external novelty claim. The graph-level derivation is mathematical; six additional scalar certificates are submitted to the pinned Lean checker.
+
+## Independent positive incidence control
+
+In the symmetric orthogonal polarity graph over GF(4), list projective points (1,a,b) in lexicographic order on a,b=0,1,2,3, followed by (0,1,b), then (0,0,1), using x^2+x+1 for field multiplication. Delete zero-based indices (0,2,3,6,16). The resulting square-order graph has D=4, N=16, h=4, l=8, m=4, delta=-4. Three high vertices are clean and have three distinct hubs (original point indices 1,11,14). The only bad high is point 5, which is originally adjacent to all three hubs: e=3. The exact signed quantities are W=20 and ||z||^2=74. Independently reproduced with Python integer matrix arithmetic. This exercises the new exceptional-incidence term and negative-mean propagation, not the large-D contradiction's numerical hypotheses.
