@@ -9,6 +9,7 @@ theorem hub_fan_pairwise_disjoint {V : Type*} [DecidableEq V]
     (h : V) (X T : Finset V) (hX : ∀ x ∈ X, A x h) (hhT : h ∉ T) :
     (↑X : Set V).PairwiseDisjoint (fun x => T.filter (A x)) := by
   intro x hx y hy hxy
+  change Disjoint (T.filter (A x)) (T.filter (A y))
   rw [Finset.disjoint_left]
   intro z hzx hzy
   have hz : z ∈ T := (Finset.mem_filter.mp hzx).1
