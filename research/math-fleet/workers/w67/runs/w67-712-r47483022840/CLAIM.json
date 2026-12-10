@@ -225,14 +225,14 @@
     "request_path": "research/math-fleet/workers/w67/atomic/request.json",
     "upstream_cutoff": "2026-12-05T11:30:02Z"
   },
-  "expires_at": "2026-12-10T17:16:50Z",
+  "expires_at": "2026-12-10T18:16:50Z",
   "generation": 7,
   "last_request_commit": "e23e2c36ed0de7a79737c02e05142354c21f40e7",
   "problem_id": "Erdos712.erdos_712",
   "run_id": "w67-712-r47483022840",
   "status": "IN_PROGRESS",
   "timestamp": "2026-12-05T12:09:53.872769Z",
-  "updated_at": "2026-12-10T15:46:19Z",
+  "updated_at": "2026-12-10T16:52:35Z",
   "url": "https://www.lefttosolve.com/p/Erdos712.erdos_712",
   "worker": "w67",
   "worker_branch": "research/math-fleet/w67",
@@ -509,7 +509,7 @@
       "remaining": "exact density for all k>r>2"
     }
   },
-  "registry_commit": "38dd7b5a91e593c122042ce25f70d5cbd3c80fdc",
+  "registry_commit": "9e91dd71b275576e3d772a8c8fdd032979bac5c9",
   "independent_pg_defect_research": {
     "n": 14,
     "r": 3,
@@ -4397,9 +4397,9 @@
   },
   "independent_lease": {
     "generation": 7,
-    "expires_at": "2026-12-10T17:16:50Z",
-    "registry_commit": "38dd7b5a91e593c122042ce25f70d5cbd3c80fdc",
-    "revision": 5996,
+    "expires_at": "2026-12-10T18:16:50Z",
+    "registry_commit": "9e91dd71b275576e3d772a8c8fdd032979bac5c9",
+    "revision": 6013,
     "foreground_checkpoint": {
       "commit": "b9ce96e8c886f96542e75cea5cd9b7544a37d93b",
       "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/clique-boundary-residues/EVEN-RANK-PAIR-COVER.md"
@@ -8475,5 +8475,117 @@
       }
     },
     "local": "No local Lean, Lake or Elan on PATH; no Git checkout; github.com DNS lookup no address."
+  },
+  "independent_bernstein_tail_second_moment_and_128": {
+    "root_status": "IN_PROGRESS",
+    "lease": {
+      "generation": 7,
+      "expires_at": "2026-12-10T18:16:50Z",
+      "registry_commit": "9e91dd71b275576e3d772a8c8fdd032979bac5c9",
+      "revision": 6013,
+      "foreground_checkpoint": {
+        "commit": "b9ce96e8c886f96542e75cea5cd9b7544a37d93b",
+        "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/clique-boundary-residues/EVEN-RANK-PAIR-COVER.md"
+      }
+    },
+    "new_theorem": {
+      "commit": "591e939cbe24b2ec53fd701957a2a38a075ca269",
+      "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-bernstein-tail-second-moment.md",
+      "blob": "eee9087184a4e9e800ed7522f1a89ee7612fa9ae",
+      "scope": "Sharp relaxed second raw moment tail bounds by anchor + adjacent nodes and quadratic interpolation remainder; O(1) moments per primitive, capped companion beta integration. No direct numerical density gain or native proof yet.",
+      "regression": {
+        "tails": 9832,
+        "weighted": 39328,
+        "strictLower": 39096,
+        "strictUpper": 38592,
+        "exactLower": 1744,
+        "exactUpper": 1744
+      }
+    },
+    "numeric": {
+      "commit": "d324aa185b0759d518add09801f215e0c026ab2d",
+      "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-gap-two-remaining-termwise-128.md",
+      "blob": "50fbd74d8ad6be39daae88cb7ecb210f625a182c",
+      "previous_full_64_receipt_exact": true,
+      "rows": [
+        {
+          "r": 14,
+          "k": 16,
+          "numerator": "316766425908786579893316095002886349853062824149702752",
+          "denominator": "344649238497994142121984000000000000000000000000000000",
+          "lower_12_decimal": "919098000301",
+          "previous_12_decimal": "919098000249",
+          "saving": "17803763386735749910271069449476814451389440",
+          "states": 1148451,
+          "pairedTerms": 1131021,
+          "strict": 27,
+          "types": 28
+        },
+        {
+          "r": 20,
+          "k": 22,
+          "numerator": "739287313739733863897213398266887885460776036244677183908035045453600",
+          "denominator": "775627936381895764407110123826159026176000000000000000000000000000000",
+          "lower_12_decimal": "953146836340",
+          "previous_12_decimal": "953146835781",
+          "saving": "433271303062564766028764276507928047268015379107467538432000",
+          "states": 3572172,
+          "pairedTerms": 3478499,
+          "strict": 28,
+          "types": 28
+        }
+      ],
+      "scope": "128-bin mesh refinement of remaining 56 types; earlier U and whole baseline pinned, same q,p, not from new moment theorem."
+    },
+    "native_candidate": {
+      "source_commit": "579d34111dc4f9791bdd7e2dc33e11aff4bbf357",
+      "source_path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/FleetHelpers/OccupancyTailMoment.lean",
+      "source_blob": "8582a9c7c45baf1411d3f05bb24fa430afca1bee",
+      "request_commit": "fdcc416dac2e090e9ca917be38fc8ee822f86af3",
+      "request_path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/requests/occupancy-tail-moment-bridge-20261210.json",
+      "request_blob": "fdbfddb437f0ccf70d61eb144ff2d1cc64c51964",
+      "run": 48598234018,
+      "status": "in_progress at last observation",
+      "candidate_exports": 5,
+      "new_kernel_credit": 0
+    },
+    "prior_native_reauthenticated": {
+      "run": 48572582773,
+      "job": 149244349159,
+      "artifact": 16418108790,
+      "api_upload_digest_match": true,
+      "source_and_request_current_match": true,
+      "compiler": "4.33.1",
+      "job_conclusion": "success",
+      "zip_redownloaded": false
+    },
+    "other_successes_reconfirmed": [
+      48549754890,
+      48529597991,
+      48507382369,
+      48490936537,
+      48482445147,
+      48190559482
+    ],
+    "historical_failures_reconfirmed": [
+      47834728075,
+      47947415448,
+      47736836721,
+      47817529454,
+      47947948533
+    ],
+    "foreground_failures_untouched": [
+      47945458140,
+      47945459538,
+      47949270415
+    ],
+    "core_coverage": {
+      "modules": 85,
+      "total_modules": 93,
+      "named_audits": 522,
+      "total_named_audits": 624,
+      "unchanged_prior_record": true
+    },
+    "local": "No Lean, Lake or Elan on PATH; no Git checkout."
   }
 }
