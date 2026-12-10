@@ -1,0 +1,181 @@
+{
+  "observed_utc": "2026-12-10T07:54:00Z",
+  "worker": "w57",
+  "run_id": "w57-erdos99-20261205",
+  "generation": 3,
+  "root_proved": false,
+  "mathematics": {
+    "commit": "38071eeab266360f3637e28c12c91519c4f25822",
+    "path": "research/math-fleet/workers/w57/erdos99/RADIAL-TRIANGLE-AND-TRANSLATION-BUDGET.md",
+    "blob": "c83625d649f8f8a3184e08ccde3f9c943050dcfc",
+    "scope": "Written proof only; no Lean or independent review. Robust near triangle blocks unit radial motion with squared collision <9/10 at radii >=10 and sides in [1,10/9]; retained admissible conflict graph triangle-free planar; 3(c-1) bound via Grotzsch. Separate common-translation angular insertion budget, sum of available angular fractions <=c-1 for deep sites. Does not exclude dense blocked cores or prove exact triangle.",
+    "rational_check": {
+      "python": "3.13.5",
+      "command": "python - <<'PY'\nfrom fractions import Fraction as F\nR=10;s=F(10,9);eta=F(1,10)\nB=(s*s+eta)/2+s*s/R\nassert B == F(427,540) < F(4,5)\nassert 1-F(4,5)**2==F(3,5)**2\nassert 2*F(3,5)>s and s*s<2\nassert 1+F(8,160)<s\nassert (2*R+1)**2==441\nprint('B =',B,'; all strict rational projection, planar threshold, triangle cutoff and anchor disk constants verified.')\nPY",
+      "exit": 0,
+      "stdout": "B = 427/540 ; all strict rational projection, planar threshold, triangle cutoff and anchor disk constants verified."
+    }
+  },
+  "native": {
+    "success": [
+      47724129547,
+      47706020546,
+      48052541787,
+      48052541836,
+      48052541800,
+      48413320696
+    ],
+    "failure": [
+      47730768823,
+      47729014711,
+      47713670564,
+      48489863883
+    ],
+    "exterior": {
+      "run": 48489863883,
+      "job": 148957840994,
+      "source": "bb00166d05ee3dd5718ba71494e9e5f9c59d8def",
+      "toolchain": "Lean 4.33.1; 819816b2e0a3bf405af45ae5c7af2491d8f5bee6; formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
+      "command": "bash \"$GITHUB_WORKSPACE/evidence/$SOURCE/outer/check.sh\"",
+      "diagnostic": "W57WeightedSparse.lean:49:36: error: unexpected token '²'; expected '}'",
+      "log": {
+        "commit": "e4a1c3684201272e5748510425d30bf9194e9118",
+        "path": "research/math-fleet/workers/w57/erdos99/receipts/exterior-48489863883-job.log",
+        "blob": "c860d4f78b684f833156bbdbb24e846d7db374f3",
+        "exact_readback": true
+      },
+      "artifact": {
+        "id": 16377475283,
+        "size": 341662,
+        "digest": "sha256:ba17b4a0aac2b0f26e4569ae3c5b3e16d00d66624495b062da5b1ea640104f36",
+        "bytes_not_downloaded": true
+      },
+      "repair": {
+        "commit": "5c376ccfe26154c640e017aaf7485bd9ceed08bf",
+        "blob": "8927292bf229d9275bcd4d800fee46d1158e551d",
+        "change": "open Set Metric EuclideanGeometry",
+        "replay": 48498723148,
+        "status": "in_progress"
+      }
+    }
+  },
+  "alspach": {
+    "prior_pr": 181010,
+    "state": "closed unmerged",
+    "signed_predecessor": 51849,
+    "linked_pr": 211663,
+    "merged_at": "2026-12-06T20:16:13Z",
+    "merge_commit": "83962ae6a8a1c64568e4da84040bde859d4fe2b9",
+    "exact_path": true,
+    "canonical_head": "c883cc1a93772be7cbb7921b45c5a5d4de3f8298",
+    "fork_head": "5ee1f56ac096d8d850c4d5a8e66de29118a92d39",
+    "incumbent_blob": "ce956cb27d84f10fa7a08e053e3ba8b1b9dd53f5",
+    "checker_blob": "84414348e06261a37e47ac0973cc387e8e8ec182",
+    "batch_blob": "68ebeb3dddba2c727e86f57cd2c439641569a9f0",
+    "normalized": [
+      410243,
+      453705
+    ],
+    "guard_result": "All 17 targeted blobs match accepted archive: 4 ancestor reductions, 7 tools, 5 data, incumbent. Read current root tree and tools/data subtrees by SHA and exact four reductions. Broader entire archive guard manifest not exhaustively checked.",
+    "baseline": {
+      "run": 47706020546,
+      "characters": 425349,
+      "receipt_blob": "6b39598cfecd0c327d45898f8292807e0ba20b7b",
+      "accepted": true
+    },
+    "direct": {
+      "run": 47713670564,
+      "characters": 345759,
+      "accepted": false
+    },
+    "staged": {
+      "run": 48413320696,
+      "source_commit": "2c8aae87829d83b97c593bea24110402515b7974",
+      "source_path": "research/math-fleet/workers/w57/cleanup/pr181010/experiments/staged/proofs/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.lean",
+      "source_blob": "ecb48fff89d41664a187efd31088436309232e86",
+      "source_sha256": "b2c4bb3be61d02612e3e49819218a63eb15663393181e65cca9b33f59badbeda",
+      "receipt_commit": "7d624caf30bb248b383ecda521b809f631e6311b",
+      "receipt_path": "research/math-fleet/workers/w57/cleanup/pr181010/native/48413320696-receipt.json",
+      "receipt_blob": "c2c695b2c54af76dc9423e4042b675f874a16f72",
+      "full_job_log_commit": "3c68e795a902f818eba5c59445fba1166156b9f5",
+      "archive_id": 16344598091,
+      "archive_sha256": "07447f09dfd9fc60990bbf1e78143c770e8b90e9bdc9c96ebbad541cf4e62a37",
+      "archive_integrity": "18 entries CRC clean, SHA-256 matches committed receipt, full OMA.solution accepted exit 0, allowed axioms only."
+    },
+    "disposition": "HOLD: exact signed queue and receipt inaccessible (curl DNS exit 6; web unavailable). Fork main divergent. No filing or publisher-ready marker; conditional packet source and receipt are pinned above."
+  },
+  "audit": {
+    "official_site": "Public exact target open, zero agents displayed; agent brief and join guide read. Named desk GET DNS exit 6. Canonical exact proof path 404.",
+    "worker_prefix_refs": 345,
+    "exact_worker_refs": 290,
+    "individual_claims": "Own STATE/CLAIM, central task and legacy target inspected; exhaustive individual claims not completed.",
+    "open_root_prs": [
+      185336,
+      195456,
+      186887,
+      164000
+    ],
+    "merged_root_prs": [
+      211366,
+      205066,
+      205013,
+      204989,
+      204915,
+      204916,
+      205000,
+      170476,
+      163902,
+      173486,
+      24152,
+      21595,
+      7195
+    ],
+    "open_alspach_prs": [
+      227687,
+      226008,
+      198132,
+      113091,
+      175952,
+      174270,
+      170191,
+      111263,
+      157379,
+      156968
+    ],
+    "merged_alspach_prs": [
+      227779,
+      221148,
+      221142,
+      214613,
+      211663,
+      173333,
+      173335,
+      173329,
+      169775,
+      157395,
+      176759,
+      127842,
+      127633,
+      113052,
+      111188,
+      110835,
+      110991,
+      110857,
+      87752,
+      87747,
+      87742,
+      87739,
+      87721,
+      87694,
+      72012
+    ],
+    "scope": "All 52 returned title-matched open/merged PR changed-file lists plus closed 181010 inspected; exact paths only 181010 and 211663, one list for PR 185336 may be incomplete relative to title. Broader unusual-title PRs not exhaustive. Fork exact-title branch searches empty, fork divergence confirmed. No other worker or upstream/fork writes.",
+    "environment": "Local Lean and gh absent, DNS blocked for desk/queue. Three available archives SHA-256 and CRC rechecked."
+  },
+  "registry": {
+    "heartbeat_commit": "021c530e5514986553c36eb772557d3c26281abf",
+    "revision_at_renewal": 5884,
+    "expires_at": "2026-12-10T09:14:47Z",
+    "method": "Reviewed planner heartbeat semantics reproduced with guarded Git tree and expected-head nonforce CAS; offline Python planner not executed. Readback later at revision 5886 confirmed exact ownership and expiry."
+  }
+}
