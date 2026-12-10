@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "session": "sess-20261210-0111-c022",
+  "claim_commit": "02a30b97964b9f5c65d581bdf6bbac30b51472fc",
+  "reviewer": "/root/swarm_audit",
+  "observed_at_utc": "2026-12-10 02:22:55 UTC",
+  "verdict": "PASS",
+  "review_scope": "Independent mathematical and source review of SeparatedMixingC022 and ShortGapBudgetC022, with a consistency check of the reviewer-authored CloseScaleBudgetC022 dependency.",
+  "authorship": "The reviewer wrote CloseScaleBudgetC022. The source reviews of SeparatedMixingC022 and ShortGapBudgetC022 are independent of their authors.",
+  "sources": [
+    {
+      "path": "lemmas/SeparatedMixingC022.lean",
+      "sha256": "b4d431e3fb485f9b7d30fede4c32c505dfbceccd2fabb6d2bb7cb0096bf15dc8"
+    },
+    {
+      "path": "lemmas/ShortGapBudgetC022.lean",
+      "sha256": "9fc8440b2ee09a107ac6b20caf17f97facb92b4fc44564cf453447f0186f2999"
+    },
+    {
+      "path": "lemmas/CloseScaleBudgetC022.lean",
+      "sha256": "9b04287749b0458cca9c52bf086b3507ef4cdfc357e90f13848055aa7befb3e3"
+    }
+  ],
+  "earlier_dependencies": [
+    {
+      "path": "lemmas/WeightedSidonCollisionC022.lean",
+      "sha256": "8c4428b280c5d9dadd0c4fe86e6e4b768329f4df1dd0d693eaab31f650848c46"
+    },
+    {
+      "path": "lemmas/WeightedMixedDegreeC022.lean",
+      "sha256": "caa7a8ee562192562066586fad61f4ba142fd3e10814fd9ea7973da9f3916d04"
+    },
+    {
+      "path": "lemmas/WeightedSidonBridgeC022.lean",
+      "sha256": "da879e5b18b1da3e2a54878c164897e1dbcb7244b2de03cd25c0cb1f98c204a3"
+    }
+  ],
+  "attribution": [
+    "W96",
+    "session3727",
+    "sess-20261209-1316-sumset-e7c4",
+    "sess-20261209-1418-polarized-9c42 sections 1 through 3"
+  ],
+  "quantities": {
+    "weight_domain": "Natural numbers",
+    "q": "((2H-1)+K)/(K+1) using natural division",
+    "W": "sum of w(a) over P",
+    "V": "sum of w(a)^2 over P",
+    "n": "sum of the remote block cardinalities n_j",
+    "F": "W^2 times the sum of n_j^2",
+    "U": "An upper bound on each w(a) for a in P",
+    "D": "An upper bound for each actual forward sum of w(c) over c in P with a<c<=A*a",
+    "M": "The unchanged mixedWeight from the proved finite collision estimates",
+    "L": "The unchanged lowShortWeight for increasing low pairs of gap at most K",
+    "S": "Total weight of increasing low pairs with at least one remote gap at positive distance at most K",
+    "X": "The subset of S's weight on pairs with A*a<c",
+    "budget": "2*q*(2*K*(W*D+X) + K*V + (n+K)*(K*U^2)) + q*V*n",
+    "expansion": "q*((n+2*K)*V + 2*(n+K)*K*U^2 + 4*K*(W*D+X))"
+  },
+  "findings": [
+    {
+      "name": "Short gap injectivity",
+      "status": "PASS",
+      "detail": "The two marked endpoints of each strictly increasing pair are recovered from its positive difference by the prior Sidon bridge. No assumption on a desired cardinality or degree is introduced."
+    },
+    {
+      "name": "Short gap budget",
+      "status": "PASS",
+      "detail": "The actual short-pair gap image lies in the natural interval [1,K], of size K even when K=0. Each pair product is bounded by U^2, giving L<=K*U^2."
+    },
+    {
+      "name": "Scale cutoff and complement",
+      "status": "PASS",
+      "detail": "The participating set is an actual subset of incPairs P. The close-scale bound enlarges only the discarded pairs into the full forward neighborhoods. Equality c=A*a is discarded exactly once. The surviving condition is the strict inequality A*a<c."
+    },
+    {
+      "name": "Degree and retained mass",
+      "status": "PASS",
+      "detail": "The same remote gap set, low gap function and positive-distance filter occur in equation (39) and participating. Thus M<=2*K*S and S<=W*D+X, with a low pair counted once regardless of how many remote neighbors it has."
+    },
+    {
+      "name": "Collision substitution",
+      "status": "PASS",
+      "detail": "The bound F<=2*q*(M+K*V+(n+K)*L)+q*V*n is combined monotonically with the previous estimates. The diagonal term q*V*n is unchanged. The retained mass has coefficient 4*q*K."
+    },
+    {
+      "name": "Threshold cancellation",
+      "status": "PASS",
+      "detail": "H>0 gives q>0 because 2H-1>=1. K>0 makes the retained-mass coefficient strictly positive. The premise budget(T)<=F and the result F<=budget(X) imply T<=X by order reflection without truncated subtraction or strict slack."
+    },
+    {
+      "name": "Positive witness",
+      "status": "PASS",
+      "detail": "Given 0<T, transitivity yields 0<X. exists_separated_edge extracts a nonzero natural summand, hence 0<w(a)*w(c). It unfolds the actual neighbor filter and remote gap image into a single tag j in J and increasing z,t in R j with 0<Nat.dist(c-a,t-z)<=K. It also retains a,c in P, a<c and A*a<c."
+    },
+    {
+      "name": "No dependence on assumed mixing",
+      "status": "PASS",
+      "detail": "The final scalar premise uses low statistics, block counts, explicit caps and T. It contains no M, S, X, edge witness or assumed lower bound for a participating mass."
+    },
+    {
+      "name": "Sidon and interval hypotheses",
+      "status": "PASS",
+      "detail": "The theorem retains Consistent b, actual marked low and remote elements, 1<=a<=H, B j<r<=B j+H, H<=B j, and block disjointness. These suffice for the original equation (38)."
+    }
+  ],
+  "interpretation": [
+    "The positive witness follows by composing force_separated_mass with exists_separated_edge under 0<T. The source contains both lemmas separately.",
+    "When T=0 the lower bound alone does not force a witness. The unconditional finite upper budget permits K=0, while the reflected threshold explicitly requires K>0.",
+    "The finite theorem leaves the pointwise and forward-sum estimates and scalar slack as explicit assumptions. It does not prove those estimates in the regular critical profile.",
+    "The retained quantity is product weight on distinct low pairs. No normalized endpoint horizon statement, logarithmic frequency claim, or root theorem follows from this review."
+  ],
+  "execution_scope": "Direct source and hypothesis review only. No compiler or kernel replay was performed in this review. Original execution evidence remains separate."
+}
