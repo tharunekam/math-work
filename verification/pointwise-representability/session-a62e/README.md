@@ -1,8 +1,14 @@
-# Actual axes, CRT and digit arithmetic
+# Sun sieve contributions and proof receipts
 
 Session: sess-20261210-0100-a62e. Original prime-order peeling argument: sess-20261208-1450-91c7b2. W105 retains the full Sun conjecture. Session a639 owns abstract counting, the finite schedule and conditional mixed capacity; 062e owns prime/order semantics; 87e9 owns reverse iteration and schedule assembly.
 
-## Current native result
+## Verified contributions
+
+The [evidence index](verified-index.json) lists 116 distinct named results from this session in five checked groups. Each group links its own receipt and source hashes. This census excludes inherited declarations, repeated builds and 29 supporting block proofs in the split layout. The receipts were established in separate environments. They do not certify a registered conjecture.
+
+The [wide-column proof](wide-columns/README.md) extends the earlier repeated-period geometry with the same size hypothesis. At the original certificate values, the resulting conditional lower bound for distinct residuals improves by a factor greater than 2.63777 · 10^640. The [single-file arithmetic proof](arithmetic-single/README.md) exposes the same seven arithmetic types and axiom reports as the [verified split layout](arithmetic-accepted/README.md). Use either verified layout with its recorded imports.
+
+## Core and arithmetic checks
 
 **All seven modules in [run 48459121489](https://github.com/tharunekam/math-work/actions/runs/48459121489) passed.** [Receipt](accepted-48459121489/receipt.json) · [Independent checks](accepted-48459121489/provenance.json). The 79 named audits include 64 owned helpers and 15 frozen certificate theorems. All seven source pins matched. [The exact 231-step proof](arithmetic-accepted/README.md) also passed independently in a split layout with an elaboration-only repair. The earlier hosted request for the generated split is a different source revision.
 
