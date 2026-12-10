@@ -40,7 +40,7 @@ theorem eval_det {n : ℕ} (A : Frame n) (z : ℂ) :
   ext i j
   change Polynomial.eval z ((1 - Polynomial.X) * Polynomial.C ((1 : Frame n) i j) +
     Polynomial.X * Polynomial.C (A i j)) = _
-  simp [pencil]
+  simp [pencil, mul_comm]
 
 /-- The parameter moves in the complex plane around the finitely many singular points
 of the matrix pencil. Its endpoints are the identity and the prescribed frame. -/
@@ -69,7 +69,8 @@ theorem frame_path {n : ℕ} (A : Frame n) (hA : A.det ≠ 0) :
   obtain ⟨γ, avoid⟩ := (Set.Countable.isPathConnected_compl_of_one_lt_rank hr
     bad.finite_toSet.countable).joinedIn 0 h0 1 h1
   exact ⟨fun t => pencil A (γ t), (continuous_pencil A).comp γ.continuous,
-    by rw [γ.source, pencil_zero], by rw [γ.target, pencil_one],
+    by change pencil A (γ 0) = 1; rw [γ.source, pencil_zero],
+    by change pencil A (γ 1) = A; rw [γ.target, pencil_one],
     fun t h => avoid t ((member _).mpr h)⟩
 
 theorem identity_action {n : ℕ} (h : (1 : Frame n).det ≠ 0) (x : Full n) :

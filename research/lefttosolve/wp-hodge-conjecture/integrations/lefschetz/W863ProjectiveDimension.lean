@@ -131,7 +131,7 @@ theorem smallSupport_scheme_dimension {n k : ℕ} {P : Set (W863ConeVertex.Poly 
   obtain ⟨_, L, avoids⟩ := small
   apply W863ConeVertex.height_le (Ideal.span P) (fun i => W863Macaulay.linearForm (L i)) origin
   · intro i
-    rw [← MvPolynomial.eval_zero, W863Macaulay.eval_linearForm]
+    rw [W863Macaulay.eval_linearForm]
     simp
   · intro z hz hL
     by_contra nz

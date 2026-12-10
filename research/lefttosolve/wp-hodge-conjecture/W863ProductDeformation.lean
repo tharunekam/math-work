@@ -12,7 +12,7 @@ open W863LinearPlanes W863ProjectorFamily
 abbrev Board (n m : ℕ) := Full n × Full m
 
 noncomputable def threshold {n m : ℕ} (k : ℕ) (x : Board n m) : ℝ :=
-  cutoff k (prefix x.1.val) (prefix x.2.val)
+  cutoff k («prefix» x.1.val) («prefix» x.2.val)
 
 theorem continuous_threshold {n m : ℕ} (k : ℕ) : Continuous (threshold (n := n) (m := m) k) :=
   continuous_cutoff k _ _ (fun i => (continuous_prefix i).comp (continuous_subtype_val.comp continuous_fst))
@@ -32,7 +32,7 @@ theorem mem_good_iff {n m : ℕ} (k : ℕ) (x : Board n m) (z : Coordinates n) (
     x ∈ good n m k ↔ ∃ p : Face n m k,
       (∃ i : Fin (n + 1), i.val ≤ p.val.1.val ∧ z i ≠ 0) ∧
       (∃ j : Fin (m + 1), j.val ≤ p.val.2.val ∧ w j ≠ 0) := by
-  change 0 < cutoff k (prefix x.1.val) (prefix x.2.val) ↔ _
+  change 0 < cutoff k («prefix» x.1.val) («prefix» x.2.val) ↔ _
   rw [positive_iff]
   simp only [← ez, ← ew, prefix_pos_iff, Fin.val_succ, Nat.lt_succ_iff]
 
@@ -64,7 +64,7 @@ theorem deformation (n m k : ℕ) :
       exact (hB 0 u w hs.2.1 hs.2.2).trans
         ((congrArg projPt (weighted_zero _ _ w)).trans hs.2.2)
   have finish (u : U) : M (1, u) ∈ skeleton n m k := by
-    obtain ⟨p, ha, hb⟩ := endpoint_bound k (prefix (x u).val) (prefix (y u).val)
+    obtain ⟨p, ha, hb⟩ := endpoint_bound k («prefix» (x u).val) («prefix» (y u).val)
       (prefix_monotone _) (prefix_monotone _)
     let z := lift _ (x u)
     let w := lift _ (y u)
@@ -80,7 +80,9 @@ theorem deformation (n m k : ℕ) :
       ⟨_, weighted_one_mem _ _ w _ hb, nw, (hB 1 u w ht.2.1 ht.2.2).symm⟩⟩
   let r : C(U, skeleton n m k) :=
     ⟨fun u => ⟨M (1, u), finish u⟩, (M.continuous.comp (continuous_const.prodMk continuous_id)).subtype_mk finish⟩
-  exact ⟨r, ⟨{ toFun := M, continuous_toFun := M.continuous, map_zero_left := start,
-    map_one_left := fun _ => rfl }⟩⟩
+  refine ⟨r, ⟨⟨M, ?_, ?_⟩⟩⟩
+  · exact start
+  · intro u
+    rfl
 
 end W863ProductDeformation

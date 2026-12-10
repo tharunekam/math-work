@@ -1,6 +1,7 @@
 import W863FlagGeometry
 import W863SegreProduct
 import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-! Path connectedness of the full projective factors and of their registered Segre image. -/
 
