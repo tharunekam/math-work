@@ -98,15 +98,16 @@ del os.environ["GH_TOKEN"]
 (results/"reused.json").write_text(json.dumps(reuse,indent=2)+"\n")
 work = root / "verification/session-a615/perfect/fast"
 targets = []
-for module in ["SparseBounds","SparseRules","SparsePropagation","SparseTree"]:
+for module in ["SparseBounds","SparseRules","SparsePropagation","SparseTree","SparsePacked"]:
     targets.append((module,work/(module+".lean")))
 subprocess.run(["g++","-std=c++17","-O3",str(work/"trace.cpp"),"-o","seven"],check=True)
 subprocess.run(["./seven",str(results/"seven")],check=True)
-for key in ["10","01","11"]:
+for key in ["10","01","11","00"]:
     module="SparsePilot"+key
     source=Path(module+".lean")
-    subprocess.run([sys.executable,str(work/"emit.py"),str(results),str(source),key],check=True)
+    subprocess.run([sys.executable,str(work/"packed.py"),str(results),str(source),key],check=True)
     targets.append((module,source))
+targets.append(("SparseSeven",work/"SparseSeven.lean"))
 receipt = {
     "session_id": "sess-20261210-0059-a615",
     "status": "IN_PROGRESS",
@@ -123,7 +124,8 @@ receipt = {
 started = time.monotonic()
 try:
     failures = []
-    requires = {targets[i][0]:[targets[min(i-1,3)][0]] for i in range(1,len(targets))}
+    requires = {targets[i][0]:[targets[min(i-1,4)][0]] for i in range(1,len(targets))}
+    requires["SparseSeven"]=["SparsePilot10","SparsePilot01","SparsePilot11","SparsePilot00"]
     for module, source in targets:
         if any(not (results/(dep+".olean")).is_file() for dep in requires.get(module, [])):
             print("Blocked by an earlier failed dependency:",module,flush=True)
@@ -131,7 +133,7 @@ try:
             continue
         shutil.copy2(source, results / source.name)
         try:
-            pinned_programs.compile_module(module, source, results, timeout=900)
+            pinned_programs.compile_module(module, source, results, timeout=10800 if module=='SparsePilot00' else 900)
         except Exception as err:
             failures.append((module,str(err)))
         finally:
@@ -141,7 +143,7 @@ try:
                     print(json.dumps({"file": path.name, "content": path.read_text()}), flush=True)
     if failures:
         raise RuntimeError(str(failures))
-    receipt["status"] = "KERNEL_VERIFIED_HELPERS"
+    receipt["status"] = "KERNEL_VERIFIED_SEVEN"
 except Exception as exc:
     receipt["status"] = "FAILED"
     receipt["error"] = str(exc)

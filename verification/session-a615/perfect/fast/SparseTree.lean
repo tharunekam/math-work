@@ -59,10 +59,13 @@ theorem choose_new {g a : Table} {q : Data} {s : Bool} {x : V} {f : Option V}
   rw [ready, Bool.and_eq_true] at ok
   have short : (bits (g.row s x)).card < 3 := by
     have lt : g.row s x < 2^35 := rowMask_lt _ _ _
+    by_contra! big
+    have full : g.full s x = true := by
+      rw [Table.full,popLe3_eq_min lt]
+      change decide (min 3 (bits (g.row s x)).card = 3) = true
+      exact decide_eq_true (by omega)
     have no := ok.1
-    rw [Bool.not_eq_true,Table.full,popLe3_eq_min lt,decide_eq_false_iff_not] at no
-    change min 3 (bits (g.row s x)).card ≠ 3 at no
-    omega
+    simp [full] at no
   have existsEdge : ∃ y ∈ neighbors R s x, y ∉ bits (g.row s x) := by
     by_contra! fail
     have sub : neighbors R s x ⊆ bits (g.row s x) := fun y hy => fail y hy
@@ -115,7 +118,7 @@ theorem Script.reject (p : Script) {goal : Goal} (good : p.check goal = true)
     | query => simp [Script.check] at good
     | choices g a s x left =>
       obtain ⟨y,hit,_⟩ := has
-      have eq : left = 0 := beq_iff_eq.mp good
+      have eq : left = 0 := by simpa [Script.check] using good
       simp [eq] at hit
   | close why =>
     cases goal with
