@@ -133,7 +133,7 @@ This file checks only [{lo}, {hi}); its original per-32 kernel decisions and
 local joins are copied verbatim from the frozen proof.
 -/
 
-open private OMA.E107CompactProof.E107Window OMA.E107CompactProof.e107DispatchCase OMA.E107CompactProof.e107WindowJoin from {MODULE}
+open private E107Window e107DispatchCase e107WindowJoin from {MODULE}
 
 namespace OMA.E107CompactProof
 

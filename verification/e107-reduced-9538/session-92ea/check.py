@@ -84,19 +84,40 @@ def stage(root):
     pins = json.loads((packet / "delivery.json").read_text())
     archive = packet / "packet.tar.gz"
     require(digest(archive) == pins["archive_sha256"], "Packet archive differs")
-    expected = pins["files"]
+    expected = dict(pins["files"])
+    source_inputs = dict(expected)
     require(len(expected) == 5, "Expected a reducer and four range proofs")
+    old_header = (b"open private OMA.E107CompactProof.E107Window "
+                  b"OMA.E107CompactProof.e107DispatchCase "
+                  b"OMA.E107CompactProof.e107WindowJoin from ")
+    new_header = b"open private E107Window e107DispatchCase e107WindowJoin from "
     with tarfile.open(archive) as bundle:
         files = [item for item in bundle if item.isfile()]
         require({item.name for item in files} == set(expected), "Archive entries differ")
         for item in files:
             require(re.fullmatch(r"(?:reductions|proofs)/[A-Za-z0-9_.-]+\.lean", item.name), "Unsafe packet path")
             data = bundle.extractfile(item).read()
-            require(sha256(data).hexdigest() == expected[item.name], "Source bytes differ")
+            require(sha256(data).hexdigest() == source_inputs[item.name], "Input source bytes differ")
+            if item.name.startswith("proofs/"):
+                require(data.count(old_header) == 1, "Expected one frozen private-alias header")
+                data = data.replace(old_header, new_header)
+            expected[item.name] = sha256(data).hexdigest()
             require(not git(canonical, "ls-tree", "HEAD", "--", item.name), "Canonical target already exists")
             path = canonical / item.name
             path.parent.mkdir(exist_ok=True)
             path.write_bytes(data)
+            evidence = result / "sources" / item.name
+            evidence.parent.mkdir(parents=True, exist_ok=True)
+            evidence.write_bytes(data)
+    # Static validation runs on the exact repaired bytes before committing them.
+    preflight = {}
+    for relative in sorted(expected):
+        lint = subprocess.run(["python3", "-I", "tools/lint.py", relative, "data/catalog.json"],
+                              cwd=canonical, capture_output=True, text=True, timeout=120)
+        preflight[relative] = {"exit": lint.returncode, "stdout": lint.stdout, "stderr": lint.stderr}
+        record(result / "static-preflight.json", preflight)
+        require(lint.returncode == 0 and json.loads(lint.stdout).get("ok") is True,
+                "Canonical static lint rejected " + relative)
     git(canonical, "add", "--sparse", "--", *sorted(expected))
     git(canonical, "-c", "user.name=Math proof verification", "-c",
         "user.email=math-agent@users.noreply.github.com", "-c", "commit.gpgsign=false",
@@ -107,7 +128,9 @@ def stage(root):
     record(result / "inputs.json", {"base": BASE, "candidate": git(canonical, "rev-parse", "HEAD"),
            "tree": git(canonical, "rev-parse", "HEAD^{tree}"), "formal": FORMAL,
            "harness": git(root / "harness", "rev-parse", "HEAD"), "checker": CHECKER,
-           "archive_sha256": pins["archive_sha256"], "files": expected})
+           "archive_sha256": pins["archive_sha256"], "archive_files": source_inputs,
+           "source_repair": "short-private-aliases-v2; four header replacements only",
+           "files": expected})
 
 
 def check(root, group):
@@ -137,6 +160,10 @@ def check(root, group):
     require(len(reports) == 1, "Missing unique final-theorem axiom report")
     axioms = sorted(x.strip() for x in reports[0][1].split(",") if x.strip())
     require(set(axioms) <= ALLOWED, "Unexpected axioms")
+    print(json.dumps({"event": "stock-accepted", "group": group, "source": relative,
+                      "source_sha256": digest(canonical / relative),
+                      "target": verdict["target"], "theorem": theorem, "axioms": axioms}),
+          flush=True)
     # A second process replays the produced module with the stock standalone kernel.
     module = "E107Session92eaRange" + str(group)
     source = formal / (module + ".lean")
@@ -145,11 +172,19 @@ def check(root, group):
     command(["lake", "env", "lean", "-j1", "-s", "65536", *options,
              "-o", module + ".olean", module + ".lean"], formal, folder, "native", environment)
     search_path = output(["lake", "env", "printenv", "LEAN_PATH"], formal)
-    kernel_environment = dict(environment, LEAN_PATH=str(formal) + os.pathsep + search_path)
+    kernel_environment = dict(environment, LEAN_PATH=search_path + os.pathsep + str(formal))
     command(["leanchecker", "-v", module], formal, folder, "kernel", kernel_environment)
     record(folder / "accepted.json", {"result": "accepted", "group": group, "source": relative,
            "source_sha256": digest(source), "object_sha256": digest(formal / (module + ".olean")),
            "version": version, "axioms": axioms, "official": verdict, "inputs": inputs})
+    print(json.dumps({"event": "independent-kernel-accepted", "group": group,
+                      "source": relative, "source_sha256": digest(source),
+                      "object_sha256": digest(formal / (module + ".olean")),
+                      "version": version, "axioms": axioms,
+                      "target": verdict["target"], "theorem": theorem,
+                      "canonical_base": BASE, "formal": FORMAL, "mathlib": MATHLIB,
+                      "checker": CHECKER, "candidate_tree": inputs["tree"]}),
+          flush=True)
 
 
 if __name__ == "__main__":

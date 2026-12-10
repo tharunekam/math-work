@@ -41,9 +41,9 @@ def module(rid: str) -> str:
 
 
 OPEN_PRIVATE = (
-    "open private OMA.E107CompactProof.E107Window "
-    "OMA.E107CompactProof.e107DispatchCase "
-    "OMA.E107CompactProof.e107WindowJoin from " + module(ROOT_ID))
+    "open private E107Window "
+    "e107DispatchCase "
+    "e107WindowJoin from " + module(ROOT_ID))
 
 
 def describe(raw: bytes) -> dict:
