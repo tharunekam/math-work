@@ -33,6 +33,7 @@ theorem singleton_choice_balance (P X : Finset A) (Q Y : Finset B)
   rw [card_product, ← hp, ← hq]
   ring
 
+omit [DecidableEq Z] in
 /-- Aggregate the correction for the overlap of both forbidden sets. -/
 theorem singleton_codes_balance (S : Finset Z) (P : Finset A) (Q : Finset B)
     (X : Z → Finset A) (Y : Z → Finset B)
