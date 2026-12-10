@@ -58,7 +58,8 @@ theorem free_of_no_pair (H : SimpleGraph (Cube n)) (hle : H ≤ hypercube n)
   refine ⟨⟨a, ?_⟩, d.symm, b⟩
   change H.Adj (flip v j) (flip (flip v j) i)
   have hc : H.Adj (flip (flip v i) j) (flip v j) := c
-  exact (flip_comm v hij) ▸ hc.symm
+  have hcomm : flip (flip v i) j = flip (flip v j) i := flip_comm v hij
+  exact (congrArg (fun z => H.Adj (flip v j) z) hcomm).mp hc.symm
 
 def hybrid (A B : SimpleGraph (Cube n)) (S : Finset (Fin n)) :
     SimpleGraph (Cube n) := rowGraph (fun i => if i ∈ S then B else A)
