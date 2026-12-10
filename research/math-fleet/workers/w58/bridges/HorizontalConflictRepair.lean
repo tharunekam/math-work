@@ -161,7 +161,7 @@ theorem mixed_empty_iff (H : SimpleGraph (Cube n)) (T : Cube n → Prop) (i : Fi
      ¬ (graph H T i labels hT hJ).Adj (AlternatingLayers.flip v i) (AlternatingLayers.flip (AlternatingLayers.flip v i) j)) ↔
     (¬ T v ∧ ¬ T (AlternatingLayers.flip v j) ∧ ¬ H.Adj v (AlternatingLayers.flip v j) ∧
      ¬ H.Adj (AlternatingLayers.flip v i) (AlternatingLayers.flip (AlternatingLayers.flip v i) j)) := by
-  simp [graph_adj, keep, hji] <;> tauto
+  simp [graph_adj, keep, hji]; tauto
 
 #print axioms keep_flip
 #print axioms graph_le
