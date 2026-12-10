@@ -1,74 +1,70 @@
-# E64 Hall checker extension — session sess-20261210-0059-a615
+# Hall and radius-four certificates for Erdős 64
 
-Status: the original partial-Hall and radius-four geometry passed pinned Lean 4.33.1 in run48449371804 at commitdbb0e0327623358ce09bf0d4888ab45311927326. The optimized bitwise geometry/checker and strict example below are pending pinned recheck. No classification completion is claimed.
+Session sess-20261210-0059-a615. The generic geometry, full extended
+checker soundness, original-certificate transport, and strict finite witness
+passed Lean 4.33.1 in [run 48452573768](https://github.com/tharunekam/math-work/actions/runs/48452573768).
+The four exact compiler records are under checked/. Each includes the source,
+object and stdout hashes, exact command, dependencies, version, and axiom list.
+The complete stdout files are preserved beside them. All ten printed
+declarations use only propext, Classical.choice, and Quot.sound.
 
-The existing partial-Hall argument is copied from W878's
-research/math-fleet/workers/w878/search/partial-hall/PartialHall.lean.
-ClassifierHallGeometry adds a radius-four bound: a valid incidence graph has
-six distinct neighbors in the point graph; Hall supplies at least 24 further
-points, disjoint from these six and the center. Therefore every containing
-relation has a radius-four ball of at least 31 points.
+These are helper conclusions. They do not on their own classify all masks.
 
-ClassifierHall proves that the original packed candidate generator contains
-every edge of any valid completion respecting the marked and forbidden
-incidences. HallCert then adds four negative leaf forms to the unchanged
-split, symmetry, degree, and model logic:
-hallPoint/hallLine select one subset of the sorted known layer;
-radiusPoint/radiusLine test one center. Every accepted negative leaf is
-contradictory under the same ValidInc and HasTree hypotheses used by W878.
+## Geometry and checker
 
-The dedicated workflow pins formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53,
-Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, and Lean 4.33.1.
-It verifies the source/object hashes and axiom receipts of the original
-Normal35, PositiveCases, and ClassifierSym dependencies. Both changed modules
-are compiled anew; the receipt records exact source hashes, Git commit, command,
-version, compiler output, and axiom lists. Errors are retained.
+The underlying W878 partial-Hall argument uses the incidence-tree normalization
+adapted from Sean McLellan (Oceanswave). A point has six first neighbors in the
+same-side point graph. For every subset T of already exposed neighbors, the
+four fresh second-generation points required by each member of T are pairwise
+disjoint. Thus their candidate fronts must cover at least 4|T| points. Taking
+the full first layer gives 24 fresh points, hence at least 31 points in the
+closed radius-four overgraph ball. Dual statements use transposition.
 
-Remaining work: obtain a successful helper receipt, adapt the certificate
-renderer to encoded Hall/radius leaves, kernel-check representative leaves,
-and integrate a complete certificate. Mathematical helpers alone do not
-establish the 70-vertex classification.
+ClassifierHallGeometry proves these facts, including bitwise overestimates.
+ClassifierHall proves that packed upper rows contain every possible completion
+edge. The executable tests materialize 35 upper-row masks and test nonzero
+bitwise intersections. Extra high bits can only enlarge these predicates.
+The subset selector filters List.finRange 35 in ascending order before zipIdx;
+a direct subset check remains part of the independently verified predicate.
 
-The C++ diagnostic patch uses token
-30000 + 64 * (35 * side + center) + subset
-for Hall failures; subsets index the known layer in ascending label order.
-Radius tokens remain 28500 + 35 * side + center. Do not treat these tokens
-as proved facts until the independent Lean checker accepts them.
+ClassifierCertificateBridge embeds original Cert/check proofs and transports
+the mask-seed interface. ClassifierHallExample checks the strict mask4397
+witness from W878: the subset {10,28} of {5,10,28,31} has only seven possible
+second-generation points rather than eight; all 70 radius and 1,197 previously
+available full-layer Hall checks had passed in the independent set/BFS replay.
 
-## Pinned diagnostics and optimization
+## Search and packet diagnostics
 
-Run48447681817 found the obsolete Finset insertion-lemma spelling; this was
-corrected to card_insert_of_notMem. Run48449371804 then accepted both generic
-geometric bounds. Its separate checker-module compile exposed private structure
-projection access and a let-expression preventing split_ifs; the next revision
-opens each required projection explicitly and zeta-reduces the upper-row body.
+Use patch_search.py on the experimental W878 sym_search.cpp at Git blob
+4e530b65bfdc4de5aced0f8caf78fe4ca8c9e857, not the older source inside the
+original program capsule. Optionally apply patch_degree_first.py next, only
+in extras hall mode. It tests cheap degree failures before geometric tests.
+On mask4732 this reduces expensive geometric leaves from 3,869 to 1,261
+without changing the 10,581-node search tree. On mask4396 all 11,317 leaves
+are degree contradictions. The numerical and packet round-trip measurements
+are preserved in degree-first-and-packet-replay.json.
 
-The next checker materializes all35 upper rows in a Vector. A nonzero bitwise
-intersection overestimates common-line adjacency, even if the row has extra
-high bits. The old bounds imply partial_hall_rows and rowFourBall_card by
-inclusion. This removes the innermost common-line quantifier from every
-executable front/ball test. ClassifierHallExample reconstructs the independently
-replayed strict partial-Hall state for mask4397 and kernel-checks its rejection.
+The full original-order benchmark in
+[run 48451087569](https://github.com/tharunekam/math-work/actions/runs/48451087569)
+records all five complete searches in complete-benchmark.json. Mask4680 drops
+from 70,478,523 to 41,987,605 nodes while retaining 588 models. Mask4681 drops
+from 8,023,215 to 3,943,315, with no models. These are search diagnostics,
+not a substitute for independent kernel checking.
 
-The diagnostic benchmark reads the experimental W878 C++ source at git blob
-4e530b65bfdc4de5aced0f8caf78fe4ca8c9e857. This differs from the older C++
-inside the checked-program capsule, which predates Hall pruning. The script
-checks the exact blob before applying its three literal edits.
+The raw little-endian u16 wire uses 0..69 for degree failures, 70..11094 for
+binary and orbit splits, 28500..28569 for radius failures, 30000 + 64 times
+(35 times side plus root) plus the six-bit subset for Hall failures, and
+65535 for raw model leaves. pack_hall.py maps models into 45056..49151
+before introducing references starting at 49152. This avoids overlap with
+Hall tokens above 32767. ClassifierHallPacked.lean decodes into HallCert;
+each resulting tree still has to pass checkFromHall. The independent byte
+replay reproduced the original transcripts for 4732, 4970, 4396, and 4397 at
+both 127 and 511 maximum words per shard.
 
-The strict witness initially exposed opaque proof transport through Finset.sort.
-Selection now filters List.finRange35 before zipIdx, retaining ascending
-known-label order without quotient sorting. The full optimized generic proof
-and strict witness passed browser Lean4.36 diagnostics with the three approved
-standard axioms. This is a diagnostic only; the pinned4.33 module run remains
-the authoritative gate.
+## Pinned inputs
 
-The pinned gate also compiles ClassifierCertificateBridge after restoring the
-hash-verified MaskSeed object. This proves that all legacy Cert/check proofs
-embed unchanged in HallCert/checkHall, and transports the residual-mask
-classification interface.
-
-Receipt and README changes no longer retrigger the gate. A new numerical
-benchmark is optional and runs only when a substantive commit explicitly
-contains the [benchmark-hall] marker; cancellation skips that diagnostic.
-Artifact upload still runs on failed or cancelled verification so errors
-remain inspectable. The already queued d2950 run retains its full benchmark.
+The verifier uses formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53,
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, and Lean 4.33.1. It
+validates all dependency source and object hashes against the pinned
+program capsule. The helper gate watches only the relevant source and
+verification files. Benchmarking is opt-in; receipt updates do not retrigger it.
