@@ -148,6 +148,12 @@ The native Lean checker replays declarations in a fresh kernel environment; it i
 
 The workflow always retains the receipt, exact sources, object hashes and complete command logs in an artifact. It also prints the full receipt between `SOURCE_BOUND_RECEIPT_BEGIN` and `SOURCE_BOUND_RECEIPT_END`, followed by all raw stdout/stderr files with named markers. This permits inspection through connector logs even when the local executor is unavailable. README, receipt-only and ledger updates do not trigger the owned workflow.
 
+## Registered-target and work-queue audits
+
+The [exact registered-target audit](registered-target-gap-audit.md) reads the actual canonical root, R1/H1 and norm criterion. It explains why primitive H2 remains the full pointwise representation problem, identifies the separate large-prime and input-range gaps, and distinguishes archived finite-range receipts from newly executed checks. Root independently reopened the R1 and norm sources and recomputed the 643-digit period from the 575 rows. This audit creates no new theorem acceptance or ownership claim.
+
+The [narrow fleet refresh](fleet-refresh.json) records the exact fourteen other inspected ledgers, the existing active owners, and later submissions that supersede old OPEN entries. Its closest conditional handoffs require a predecessor to land or an earlier filing to be reconciled. It found no unclaimed near-complete registered leaf ready for immediate proof or publication. Its individual observations are explicitly not an atomic repository-wide snapshot.
+
 ## Reproduce and continue
 
 The [input audit](input-audit.json), [data review](data-review.json), [generator reproduction](generator-reproduction.json), [generic API review](generic-api-review.json) and [bridge review](bridge-independent-review.json) are supporting source/arithmetic reviews. Their success does not replace any compiler or kernel gate.
