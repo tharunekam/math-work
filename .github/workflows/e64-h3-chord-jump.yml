@@ -1,4 +1,4 @@
-name: Erdős 64 certified chord-run endpoint search (strict lint repair)
+name: Erdős 64 chord-run H3 exact stock verification
 on:
   push:
     branches: [cleanup/e64-h3-cache-segments-20261210]
@@ -56,6 +56,8 @@ jobs:
           sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
       - name: Verify the clean tree and restore the exact toolchain
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/path-stock/prepare.py platform
+      - name: Stage and lint the exact chord-run H3 candidate
+        run: python -X utf8 -I harness/cleanup/e64-h3-cache-segments/stage-chord-stock.py
       - name: Install the POSIX tools used by the unchanged checker
         run: |
           $env:MSYSTEM = 'MSYS'
@@ -82,16 +84,16 @@ jobs:
         with:
           path: formal/.lake/build/lib/lean
           key: w9061608-canonical-windows-da083d3adcda56045cf016ff1e210796080f31e94db4cd2d6ef8cb6934ecdd50
-      - name: Check the one-sided witness soundness prefix
+      - name: Run the unchanged stock checker on the complete H3
         run: |
           $env:MSYSTEM = 'MSYS'
           $env:CHERE_INVOKING = '1'
-          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/cleanup/e64-h3-cache-segments/diagnose-chord-jump.sh
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w9061608/path-stock/check.sh 3
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: e64-h3-chord-jump-${{ github.run_id }}
+          name: e64-h3-chord-stock-${{ github.run_id }}
           path: result/
           if-no-files-found: error
           retention-days: 30
