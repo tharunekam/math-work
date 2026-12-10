@@ -33,6 +33,25 @@ theorem counted (restore : Restored) :
     (fun b hb => (okay b hb).2)
   exact ⟨xs, distinct, lower, fun b hb => ⟨(okay b hb).1, avoids b hb⟩⟩
 
+-- Compare the core and Mathlib arithmetic interfaces while the exponent is
+-- symbolic. No power of nine at the full certified period is evaluated.
+private theorem at_period {M R n : Nat}
+    (count : SunPrimeOrderApplication062e.Counted M R) (hM : 11 ≤ M)
+    (h4 : n % 4 ≠ 0) (hsize : 8 * 9 ^ (M + 1) < n) :
+    ∃ a c : Nat, a ≤ 1 ∧ c ≤ 1 ∧ ∃ rs : List Nat, rs.Nodup ∧
+      (if n % 3 = 1 then 2 else 9) * R ≤ rs.length ∧
+      ∀ r ∈ rs, 0 < r ∧ r % 4 = 1 ∧ (¬ 3 ∣ r ∨ (9 ∣ r ∧ ¬ 27 ∣ r)) ∧
+        (∀ p : Nat, p.Prime → 7 ≤ p → p ≤ 9239 → p % 4 = 3 → ¬ p ∣ r) ∧
+        ∃ b d : Nat, b < M ∧ d < 9 ∧
+          n = r + 4 ^ a * 9 ^ (b + 2) + 4 ^ c * 25 ^ d := by
+  refine SunColumnResidualsA639.parity_residuals
+    (n := n) (M := M) (R := R)
+    (fun r => ∀ p : Nat, p.Prime → 7 ≤ p → p ≤ 9239 → p % 4 = 3 → ¬ p ∣ r)
+    hM h4 hsize ?_
+  intro α β d hα _ _ hfit
+  exact SunPrimeOrderApplication062e.counted_positive_residuals
+    (α := α) (β := β) (d := d) (n := n) count hα hfit
+
 /-- One parity shape works simultaneously for the whole distinct list.
 The length factor is two for n = 1 mod 3 and nine otherwise. -/
 theorem finite_prime_residuals (restore : Restored) {n : Nat}
@@ -42,13 +61,8 @@ theorem finite_prime_residuals (restore : Restored) {n : Nat}
       ∀ r ∈ rs, 0 < r ∧ r % 4 = 1 ∧ (¬ 3 ∣ r ∨ (9 ∣ r ∧ ¬ 27 ∣ r)) ∧
         (∀ p : Nat, p.Prime → 7 ≤ p → p ≤ 9239 → p % 4 = 3 → ¬ p ∣ r) ∧
         ∃ b d : Nat, b < period ∧ d < 9 ∧
-          n = r + 4 ^ a * 9 ^ (b + 2) + 4 ^ c * 25 ^ d := by
-  refine SunColumnResidualsA639.parity_residuals
-    (n := n) (M := period) (R := survivorLowerBound)
-    (fun r => ∀ p : Nat, p.Prime → 7 ≤ p → p ≤ 9239 → p % 4 = 3 → ¬ p ∣ r)
-    (by decide) h4 hsize ?_
-  intro α β d hα _ _ hfit
-  exact SunPrimeOrderApplication062e.counted_positive_residuals
-    (α := α) (β := β) (d := d) (n := n) (counted restore) hα hfit
+          n = r + 4 ^ a * 9 ^ (b + 2) + 4 ^ c * 25 ^ d :=
+  at_period (M := period) (R := survivorLowerBound) (n := n)
+    (counted restore) (by decide) h4 hsize
 
 end SunFinitePrimeResidualsA639
