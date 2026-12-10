@@ -74,7 +74,8 @@ theorem Positioned.claim {s : Bool} {i j : I} (al : Positioned b R M)
     (e : orient M s i j = true) :
     Meet b R s (wing M s i j) (wing M (!s) j i) := by
   apply (al _ _ _).mpr
-  simp only [wing,slot_child]
+  have key (a : Bool) (x y : I) : slot (wing M a x y) = x := slot_child _ _
+  rw [key,key]
   exact ⟨e,rfl,rfl⟩
 
 end Cage70.Twins
