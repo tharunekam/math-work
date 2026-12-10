@@ -1,0 +1,74 @@
+name: E64 a615 bounded sized certificates
+on:
+  push:
+    branches:
+      - swarm/problem-Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2
+    paths:
+      - verification/session-a615/hall/packets/verify_packets.py
+      - .github/workflows/swarm-e64-a615-sized.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    strategy:
+      fail-fast: false
+      matrix:
+        mask: [4396, 4699]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            verification/session-a615/hall
+            research/math-fleet/workers/w878/search
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the original exact Lean and Mathlib release
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee results/version
+          lake exe cache get > results/cache.stdout 2> results/cache.stderr
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w878-program-base
+          run-id: 47716471019
+          github-token: ${{ github.token }}
+          path: formal/base-oleans
+      - name: Check bounded subtrees and all joining equations
+        working-directory: formal
+        shell: bash
+        env:
+          TARGET_MASK: ${{ matrix.mask }}
+        run: |
+          set -euo pipefail
+          hall=../evidence/verification/session-a615/hall
+          search=../evidence/research/math-fleet/workers/w878/search
+          lake env python3 "$hall/packets/verify_packets.py" \
+            --capsule "$search/pinned-programs-capsule.json" --hall "$hall" \
+            --search "$search/sym_search.cpp" 2>&1 | tee results/compiler.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e64-a615-sized-${{ matrix.mask }}-${{ github.sha }}
+          path: formal/results
+          retention-days: 45
