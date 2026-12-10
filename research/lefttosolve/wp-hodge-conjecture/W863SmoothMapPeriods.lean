@@ -30,6 +30,8 @@ theorem simplex_period (S : C(HSpace m,HSpace n)) (hS : ∀ r : ℕ, ContDiff �
     eval_extension (W863FormCoordinates.pull S ω) s original g agrees]
   apply setIntegral_congr_fun (W863SimplexSlice.closed_domain j).measurableSet
   intro x _
+  change ω (S (g x)) (fun i => fderiv ℝ (S ∘ g) x (axis i)) =
+    W863FormCoordinates.pull S ω (g x) (fun i => fderiv ℝ g x (axis i))
   rw [fderiv_comp x ((hS 1).differentiable one_ne_zero _) ((hg 1).differentiable one_ne_zero _)]
   rfl
 

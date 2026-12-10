@@ -1,0 +1,5 @@
+# Native donor period comparison
+
+The checked module W863DonorPeriods gives the unique complex singular cohomology class representing any rational-linear complex-valued homology functional, in any degree and without finite-dimensionality. Conditional naturality follows by evaluating both candidates on each rational class: if rational and complex homology pushforwards commute with coefficient change and complex cohomology pullback is adjoint to pushforward, the representing class of the precomposed functional is the pullback of the representing class. The accepted eq_of_eval_eq proves uniqueness. Actual geometric de Rham comparison still requires these interfaces and identification of the registered integrals.
+
+Two source repairs target real native errors: the finite-kernel cut proof uses explicit finrank congruence and transports membership via Q = P; the smooth-map period identity exposes the integrands before rewriting by the chain rule. Both require complete native recheck. No change to the accepted ordinary-support proof or stock checker.

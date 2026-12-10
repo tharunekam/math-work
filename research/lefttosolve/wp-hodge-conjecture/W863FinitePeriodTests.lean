@@ -30,7 +30,8 @@ theorem select_kernels {V W I : Type*} [AddCommGroup V] [Module ℚ V]
       by_cases terminal : P ≤ K
       · have eqn : K = P := le_antisymm inc terminal
         refine ⟨∅, ?_, fun z hz => ?_⟩
-        · simp [eqn, rank]
+        · simp only [Finset.card_empty, zero_add]
+          exact Nat.le_of_eq ((congrArg (fun L : Submodule ℚ V => finrank ℚ L) eqn).trans rank)
         · exact ⟨fun _ i hi => (Finset.notMem_empty i hi).elim, fun _ => terminal hz⟩
       · have witness : ∃ z ∈ P, z ∉ K := by
           by_contra! no
@@ -45,7 +46,10 @@ theorem select_kernels {V W I : Type*} [AddCommGroup V] [Module ℚ V]
         have proper : Q < P := by
           apply lt_of_le_of_ne inf_le_left
           intro eqn
-          have qv : v ∈ Q := eqn.symm ▸ hv
+          have qv : v ∈ Q := by
+            have same : Q = P := eqn
+            rw [same]
+            exact hv
           exact hi qv.2
         have drop : finrank ℚ Q < r := rank ▸ Submodule.finrank_lt_finrank_of_lt proper
         obtain ⟨S, count, tests⟩ := ih _ drop Q rfl stays
