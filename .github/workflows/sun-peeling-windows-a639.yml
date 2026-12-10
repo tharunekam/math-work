@@ -1,0 +1,154 @@
+name: Sun finite helpers Windows exact Lean and fresh kernel checks a639
+
+on:
+  push:
+    branches:
+      - swarm/problem-OeisA308734.conjecture
+    paths:
+      - lemmas/SunDigitPeelingA639.lean
+      - lemmas/SunDigitPeelingCompositionA639.lean
+      - lemmas/SunCoreCapacityA639.lean
+      - lemmas/SunPeelingCertificateA639.lean
+      - verification/pointwise-representability/session-a639/runner_windows.py
+      - verification/pointwise-representability/session-a639/install_windows.py
+      - .github/workflows/sun-peeling-windows-a639.yml
+  workflow_dispatch:
+
+concurrency:
+  group: sun-peeling-a639-windows
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  core-kernel-windows:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    env:
+      PYTHONUTF8: '1'
+      SUN_AUDIT_NAMES: >-
+        SunDigitPeelingA639.mem_surviving
+        SunDigitPeelingA639.countP_le_one_of_unique
+        SunDigitPeelingA639.blocked_count_le
+        SunDigitPeelingA639.surviving_length_lower
+        SunDigitPeelingA639.surviving_nodup
+        SunDigitPeelingA639.digit_survivors_bound
+        SunDigitPeelingA639.digit_survivor_exists
+        SunDigitPeelingA639.extensions_count
+        SunDigitPeelingA639.extensions_nodup
+        SunDigitPeelingCompositionA639.blocked_count_le_sum
+        SunDigitPeelingCompositionA639.surviving_length_lower_sum
+        SunDigitPeelingCompositionA639.survivor_exists_of_sum_lt
+        SunDigitPeelingCompositionA639.advance_count
+        SunDigitPeelingCompositionA639.advance_nodup
+        SunDigitPeelingCompositionA639.mem_advance
+        SunDigitPeelingCompositionA639.complete_count
+        SunDigitPeelingCompositionA639.complete_nodup
+        SunDigitPeelingCompositionA639.mem_complete
+        SunCoreCapacityA639.coordinate_ratio
+        SunCoreCapacityA639.product_mono
+        SunCoreCapacityA639.product_positive
+        SunCoreCapacityA639.product_ratio
+        SunCoreCapacityA639.grid_length
+        SunCoreCapacityA639.grid_vector_length
+        SunCoreCapacityA639.grid_nodup
+        SunCoreCapacityA639.rectangle_count
+        SunCoreCapacityA639.rectangle_ratio
+        SunCoreCapacityA639.scaled_sum_bound
+        SunCoreCapacityA639.normalized_survivor_exists
+        SunCoreCapacityA639.normalized_survivor_count
+        SunCoreCapacityA639.cartesian_survivor_count
+        SunCoreCapacityA639.cartesian_survivor_exists
+        SunPeelingCertificateA639.checkSegment_append
+        SunPeelingCertificateA639.peeling_verified
+        SunPeelingCertificateA639.table_sizes
+        SunPeelingCertificateA639.digit_budgets
+        SunPeelingCertificateA639.every_digit_has_spare
+        SunPeelingCertificateA639.exact_charge_total
+        SunPeelingCertificateA639.exact_period
+        SunPeelingCertificateA639.core_period
+        SunPeelingCertificateA639.all_table_moduli_divide
+        SunPeelingCertificateA639.core_moduli_divide
+        SunPeelingCertificateA639.exact_axis_lower_bounds
+        SunPeelingCertificateA639.core_budget_identity
+        SunPeelingCertificateA639.core_budget_strict
+        SunPeelingCertificateA639.exact_restoration_factor
+        SunPeelingCertificateA639.positive_bound
+    steps:
+      - name: Preserve exact LF source bytes on Windows
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check out the exact session proof and verifier files
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            lemmas/SunDigitPeelingA639.lean
+            lemmas/SunDigitPeelingCompositionA639.lean
+            lemmas/SunCoreCapacityA639.lean
+            lemmas/SunPeelingCertificateA639.lean
+            verification/pointwise-representability/session-a639
+          sparse-checkout-cone-mode: false
+      - name: Validate verifier syntax and record the exact source commit
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force sun-receipts | Out-Null
+          python -m py_compile verification/pointwise-representability/session-a639/runner_windows.py verification/pointwise-representability/session-a639/install_windows.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git rev-parse HEAD | Set-Content -Encoding utf8 sun-receipts/harness-commit.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install the SHA256-pinned official Windows Lean and leanchecker
+        shell: pwsh
+        run: |
+          python verification/pointwise-representability/session-a639/install_windows.py --destination "$env:RUNNER_TEMP/sun-a639-lean" --results "$env:GITHUB_WORKSPACE/sun-receipts"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Compile with fatal warnings then replay all declarations in fresh kernels
+        shell: pwsh
+        run: |
+          python verification/pointwise-representability/session-a639/runner_windows.py --lean-root "$env:SUN_LEAN_ROOT" --checkout "$env:GITHUB_WORKSPACE" --results "$env:GITHUB_WORKSPACE/sun-receipts"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve full source, objects, axiom audits and replay logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sun-peeling-core-kernel-windows-a639
+          path: sun-receipts
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Require all 47 complete core checks
+        if: always()
+        shell: pwsh
+        run: |
+          @'
+          import json
+          with open("sun-receipts/receipt.json", encoding="utf-8") as source:
+              receipt = json.load(source)
+          expected_sources = [
+              "lemmas.SunDigitPeelingA639",
+              "lemmas.SunDigitPeelingCompositionA639",
+              "lemmas.SunCoreCapacityA639",
+              "lemmas.SunPeelingCertificateA639",
+          ]
+          assert receipt["state"] == "accepted"
+          assert [entry["module"] for entry in receipt["sources"]] == expected_sources
+          assert receipt["source_order"] == expected_sources
+          assert all(entry["fresh_kernel_replay"] == "passed" for entry in receipt["sources"])
+          assert receipt["expected_public_theorem_count"] == 47
+          assert len(receipt["audit_names"]) == 47
+          assert set(receipt["named_axioms"]) == set(receipt["audit_names"])
+          assert receipt["runtime_platform"] == "win32"
+          assert receipt["lean_release_sha256"] == "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d"
+          assert receipt["registered_problem_solved"] is False
+          assert receipt["official_checker_run"] is False
+          with open("sun-receipts/install-receipt.json", encoding="utf-8") as source:
+              installation = json.load(source)
+          assert installation["state"] == "installed"
+          assert installation["sha256_verified_before_extraction"] is True
+          assert installation["actual_sha256"] == receipt["lean_release_sha256"]
+          assert installation["lean_binary_sha256"] == receipt["lean_binary_sha256"]
+          assert installation["leanchecker_binary_sha256"] == receipt["leanchecker_binary_sha256"]
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

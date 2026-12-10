@@ -4,7 +4,6 @@
   "evidence_origin": "Reconstructed from exact machine-readable COMPILE_RESULT, AUDIT_RESULT, RUNTIME_READY and PACKET_META outputs returned to the controller. This is not the original raw-log archive.",
   "execution_status": "All three full modules compiled with strict warnings, all32 explicitly named theorems passed axiom audits, and each complete module passed a separate leanchecker --fresh replay.",
   "durability_limitation": "The executor disconnected during the first archive-export call. The original raw logs, compiled objects and completed archive were not transferred to durable storage before disconnection. Their observed hashes are retained below. Raw logs must be reproduced by rerunning the committed sources to obtain a complete downloadable verification artifact.",
-  "source_commit": "2882236bd19b53a7b6a36465e176a75ef3558218",
   "official_checker_run": false,
   "registered_problem_solved": false,
   "external_verifier": false,
@@ -395,5 +394,7 @@
     ],
     "exit_code": 0,
     "stdout": "Already up to date.\n"
-  }
+  },
+  "matching_durable_source_commit": "2882236bd19b53a7b6a36465e176a75ef3558218",
+  "source_materialization": "Each of the three sources was restored from its exact immutable Git blob through the GitHub connector; its Git blob SHA1 and SHA256 were recomputed before native compilation in a separate local project. The matching durable source commit was checkpointed by root. These checks were not a whole-repository build."
 }

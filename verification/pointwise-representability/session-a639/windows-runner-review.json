@@ -1,0 +1,40 @@
+{
+  "kind": "standalone-windows-verifier-review",
+  "session": "sess-20261210-0037-a639",
+  "execution_status": "Not executed on Windows; native Python AST/YAML validation and two independent static reviews only.",
+  "files": {
+    "verification/pointwise-representability/session-a639/runner_windows.py": "1d3919f3e31fc0348c640ab241f3dea30842ec62",
+    "verification/pointwise-representability/session-a639/install_windows.py": "1015d25673e03d5d6b5589ebe1ec778d420a0ced",
+    ".github/workflows/sun-peeling-windows-a639.yml": "42d37fa0db1d66772f9241a84b00fd0d77541ea9"
+  },
+  "native_validation": {
+    "chunk_id": "1ec041",
+    "wall_time_seconds": 0.000034686,
+    "exit_code": 0,
+    "original_token_count": 72,
+    "output": "runner AST_SYNTAX_PASS 460146a19b9f8f0ee316eb9f48f464c1d8c65ae748aef78b592aa44e25430756\ninstaller AST_SYNTAX_PASS 6eedf98f0ac9fdfb62e593e882a36eefac8c0c0fc01a5afc8689537d24aa6ecf\nFINAL_YAML_MANIFEST_PASS 47 names 7 steps 6ced271b0d9cc371c5b21e342f7933e6f7945b401d2d106589af01109d076886\n"
+  },
+  "runner_review": {
+    "reviewer": "/root/swarm_audit",
+    "status": "passed_static_review",
+    "findings": [
+      "No concrete Python or Windows path/encoding blocker found.",
+      ".exe selection, sys.platform mapping, os.pathsep PATH prefix, LEAN_PATH directory, binary source copies, and Git-byte comparisons are consistent.",
+      "HARNESS_PATH matches runner_windows.py; generated axiom module remains prelude-only.",
+      "Same47 names, fatal warnings, approved-axiom allowlist, exact source/version binding, and separate fresh kernel replay gates remain."
+    ]
+  },
+  "workflow_installer_review": {
+    "reviewer": "/root/pr_audit",
+    "status": "passed_static_review",
+    "findings": [
+      "Final workflow differs from prior draft only in three intended runner_windows.py references.",
+      "All47 audit names match; LF checkout, quoted PowerShell paths, here-string acceptance gate, separate concurrency group and always-upload are consistent.",
+      "Installer checks full official ZIP size and SHA256 before extraction, preserves failure information, writes SUN_LEAN_ROOT via UTF8 GITHUB_ENV and deletes owned ZIP only after verified extraction.",
+      "Final acceptance cross-checks platform, archive SHA256 and both installed binary hashes.",
+      "Independently retrieved official asset523687460 confirms exact name,842456015 bytes and SHA256c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d."
+    ]
+  },
+  "linux_files_modified": false,
+  "proof_source_bytes_modified": false
+}
