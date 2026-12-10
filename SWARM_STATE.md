@@ -1,6 +1,6 @@
 # Erdős 64 order-35 incidence classification
 
-Status IN_PROGRESS. Session sess-20261210-0059-a615 resumed the saved W878 proof at 2026-12-10T01:04:33Z. Latest substantive checkpoint: 2026-12-10T03:56:37Z.
+Status IN_PROGRESS. Session sess-20261210-0059-a615 resumed the saved W878 proof at 2026-12-10T01:04:33Z. Latest substantive checkpoint: 2026-12-10T04:16:03Z.
 
 The exact target is `Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2`. The [registered statement](https://www.lefttosolve.com/p/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2) asks for the three-model classification. Source work is inherited from `research/math-fleet/w878` at `4e8d20d0acfc319b1aa3751fd4e814f578beea88`. Existing author credits are in the inherited source. This session owns the remaining computational verification and integration.
 
@@ -8,9 +8,9 @@ The exact target is `Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2`. The 
 
 | Obligation | Status | Deliverable |
 | --- | --- | --- |
-| Recover and complete remaining mask certificates | CLAIMED(sess-20261210-0059-a615, 2026-12-10T03:56:37Z) | Resume the immutable bundle sources from run 47716471019 using archived checked objects and additional disjoint lanes. Record exact native compiler and independent kernel results. |
-| Integrate proved Hall pruning if needed for final checker resources | CLAIMED(sess-20261210-0059-a615, 2026-12-10T03:56:37Z) | Preserve the classifier soundness and source credits. Use the existing checked partial-layer Hall theorem from run 47902975051. Keep reusable original mask certificates. |
-| Assemble and run the exact registered stock checker | CLAIMED(sess-20261210-0059-a615, 2026-12-10T03:56:37Z) | Clean source under the upstream size limit, verbatim registered signature, unchanged tools/check.sh accepted verdict, axiom audit and independent review. |
+| Recover and complete remaining mask certificates | CLAIMED(sess-20261210-0059-a615, 2026-12-10T04:16:03Z) | Resume the immutable bundle sources from run 47716471019 using archived checked objects and additional disjoint lanes. Record exact native compiler and independent kernel results. |
+| Integrate proved Hall pruning if needed for final checker resources | CLAIMED(sess-20261210-0059-a615, 2026-12-10T04:16:03Z) | Preserve the classifier soundness and source credits. Use the existing checked partial-layer Hall theorem from run 47902975051. Keep reusable original mask certificates. |
+| Assemble and run the exact registered stock checker | CLAIMED(sess-20261210-0059-a615, 2026-12-10T04:16:03Z) | Clean source under the upstream size limit, verbatim registered signature, unchanged tools/check.sh accepted verdict, axiom audit and independent review. |
 | Publication and canonical merge | OPEN | Claim publishing after the full stock verdict passes and after a fresh exact-file priority check. |
 
 ## Verified inputs
@@ -110,3 +110,9 @@ The exact target is **still open**. Keep all three session claims while actively
 - Full kernel verdicts [48466828001](https://github.com/tharunekam/math-work/actions/runs/48466828001) for 4396 and 4699. Authenticated in verification/session-a615/hall/packets/{4396,4699}/. Eight independent masks still pending on the arbitrary-root route are 4397, 4458, 4680, 4681, 4697, 4698, 4700 and 4972. Testing their exact conditional integration with ClassifierTwelveTarget in [48468058333](https://github.com/tharunekam/math-work/actions/runs/48468058333).
 - [48467151779](https://github.com/tharunekam/math-work/actions/runs/48467151779) passes projection normalization, safe fresh-label branching and packed seed initialization. Seven checked modules in verified/strip-starts.json. [48466329937](https://github.com/tharunekam/math-work/actions/runs/48466329937) passed the classification from a distance five-clique to the exact model vectors, including both orientations.
 - Alternative route avoids all masks. If E is binary use seven_of_maximal's underlying lemma seven and sparse replay. If E[x,z]≥2 use two trees rooted at x,z. For 3 they are disjoint. For 2 their only overlap is the central edge of the unique length-five path. The matching between depth-three leaves is classified up to sibling groups. All 44 + 130 starts explored in verification/session-a615/seven-distance/twins.cpp commit 4e457f8614b2e19181febd1b7ea1954cbfb8a119. 11,633 states, 480 positives, each explicitly matched to one of the three canonical models. **Numerical only**. Geometry, quotienting, search replay and stock assembly remain IN_PROGRESS.
+
+## Binary case and canonical input construction verified (2026-12-10T04:16:03Z)
+
+- Verified the exact twelve-mask reduction with eight remaining independent cases against the upstream declaration in [48468058333](https://github.com/tharunekam/math-work/actions/runs/48468058333). See verified/twelve-target.json. The new route below avoids all outstanding individual masks.
+- [48468825059](https://github.com/tharunekam/math-work/actions/runs/48468825059) passed Cage70.Strip.replay_seven for all four starts including the 1,599-state replay. [48469918767](https://github.com/tharunekam/math-work/actions/runs/48469918767) links it to the geometry via Cage70.Twins.binary_five and Avoid.pair, and checks the construction through fits_build. SHA and stdout independently checked in verified/twin-layout.json and verified/twin-matrix.json. At most one distant point per line forces a five-clique. This leaves only the nonbinary two-tree starts under the no-five assumption.
+- The 174 numeric tables in verification/session-a615/seven-distance/replay/TwinStarts.lean agree with recomputation from the ordered matrices. [48470410651](https://github.com/tharunekam/math-work/actions/runs/48470410651) runs a kernel equality audit. [48470206962](https://github.com/tharunekam/math-work/actions/runs/48470206962) checks all interfaces through has_start. Nonbinary replay, full assembly and stock checker verdict still pending. Live upstream 3f37fb8559b789192c15194e6450cfd89f7b775b retained parent blob c8d6e2b17edd334aca4e02370ba035aa93f27e95 at 04:13 UTC. No proof file or exact PR detected then. Recheck before any publication.
