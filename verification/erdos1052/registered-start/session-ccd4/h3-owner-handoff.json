@@ -1,0 +1,64 @@
+{
+  "session": "sess-20261210-0109-ccd4",
+  "observed_at": "2026-12-10T02:02:10Z",
+  "owner": "sess-20261209-2323-e6b4",
+  "scope": "Read-only evidence handoff; no ownership transfer, source edit, run cancellation or new full-H3 compilation.",
+  "full_h3": {
+    "blob": "9e292f19a977978d8dc4a9fc75222d7b44f4ad1a",
+    "sha256": "8e984a2af4d0084d948e0f84116ab1bfb4a1c58355e25a8b3e4fd8b9fa8b3399",
+    "bytes": 497371
+  },
+  "root_verified_correspondence": [
+    {
+      "namespace": "WitegRegisteredStart",
+      "theorem": "WitegRegisteredStart.initial_state",
+      "start_line": 4887,
+      "end_line": 4961,
+      "comparison": "byte-identical after removing blank lines only",
+      "matches_failed_standalone_source": true
+    },
+    {
+      "namespace": "WitegRegisteredBalance",
+      "theorem": "WitegRegisteredBalance.from_registered",
+      "start_line": 4996,
+      "end_line": 5066,
+      "comparison": "byte-identical after removing blank lines only",
+      "matches_failed_standalone_source": true
+    }
+  ],
+  "historical_failures": [
+    {
+      "module": "WitegRegisteredStart",
+      "run": 48233248576,
+      "job": 148062020195,
+      "old_blob": "6c74a2324317a3a0925fb97803a44c77cf05acbd",
+      "reviewed_repair_blob": "123937f6bc75b35100103a456c3fb77d023f870d",
+      "repair_commit": "b28086b09eed98535d1211382fd5245d7e8c686c",
+      "current_repair_run": 48451137045,
+      "status": "strict replay pending"
+    },
+    {
+      "module": "WitegRegisteredBalance",
+      "run": 48233248380,
+      "job": 148062019506,
+      "old_blob": "3b19ca22821ba21086cb87b5f1376f318d95c300",
+      "reviewed_repair_blob": "c6ac6554e2e0fe73520998f54e6bd7bde7a14ed9",
+      "repair_commit": "745600e3257a61a774fcb100b6346fb1bb96c5fe",
+      "current_repair_run": 48452142678,
+      "status": "strict replay pending"
+    }
+  ],
+  "excerpts": [
+    {
+      "first_line": 4930,
+      "last_line": 4961,
+      "source": "  have ledger : (Q.map d).prod ∣ tags.prod * Q.prod := by\n    have reg := OrdinaryProduct.from_registered unit rep wlo whi zlo forced binary\n    have own : (Q.map d).prod = ∏ p ∈ remaining n w z, d p := sorted_product _ _\n    have primes : Q.prod = ∏ p ∈ remaining n w z, p := by\n      simpa only [List.map_id_fun] using sorted_product (remaining n w z) id\n    rw [own,primes]\n    exact reg\n  refine ⟨(remaining n w z).sortedLT_sort,distinct,pool,ledger,?_⟩\n  intro p hp\n  obtain ⟨hprime,lower,pw,pz,even⟩ := actual hp\n  refine ⟨lower,even,pw,pz,WitegPrimeFilter.permitted_prime hprime lower pw ?_⟩\n  intro r hr\n  have rvals : r=3 ∨ r=5 ∨ r=7 ∨ r=19 := by simpa using hr\n  have rb : 1 < r ∧ r < 31 ∧ Nat.Coprime r 2 := by\n    rcases rvals with rfl|rfl|rfl|rfl <;> decide\n  obtain ⟨_,_,form⟩ := WitegStripSupport.split_successor hw2 hz2 hzw even\n  apply WitegSaturatedLedger.no_small_divisor rb.1 rb.2.1 rb.2.2\n    (w := w) (z := z) (tags := tags) (pending := Q) (d := d)\n    (k := (p+1).factorization 2) (i := (p+1).factorization w) (j := (p+1).factorization z)\n  · intro q hq\n    simp only [List.mem_cons,List.not_mem_nil,or_false] at hq\n    rcases hq with rfl|rfl <;> omega\n  · intro q hq t\n    simp only [List.mem_cons,List.not_mem_nil,or_false] at hq\n    rcases hq with rfl|rfl\n    · exact (Nat.dvd_prime hw).mp\n    · exact (Nat.dvd_prime hz).mp\n  · exact fun q hq => (pool q hq).2\n  · exact fun q hq t => (Nat.dvd_prime (pool q hq).1).mp\n  · exact ledger\n  · exact hp\n  · simpa only [Nat.mul_assoc] using form"
+    },
+    {
+      "first_line": 5045,
+      "last_line": 5066,
+      "source": "  have np : (∏ p ∈ P, p+1) = (Q.map Nat.succ).prod*(forced.map Nat.succ).prod := by\n    have first : (Q.map Nat.succ).prod = ∏ p ∈ P \\ OrdinaryProduct.known, p+1 := sorted_product _ _\n    have second : (forced.map Nat.succ).prod = ∏ p ∈ OrdinaryProduct.known, p+1 := by decide +kernel\n    rw [first, second, Finset.prod_sdiff includes]\n  have dp : (∏ p ∈ P, p) = Q.prod*forced.prod := by\n    have first : Q.prod = ∏ p ∈ P \\ OrdinaryProduct.known, p := by\n      simpa only [List.map_id_fun,id_eq] using sorted_product (P \\ OrdinaryProduct.known) id\n    have second : forced.prod = ∏ p ∈ OrdinaryProduct.known, p := by decide +kernel\n    rw [first, second, Finset.prod_sdiff includes]\n  have nn : (∏ q ∈ N, 1+q^n.factorization q) = (v+1)*(t+1) := by\n    rw [same]\n    simp [K,v,t,hzw,Nat.add_comm,Nat.mul_comm]\n  have nd : (∏ q ∈ N, q^n.factorization q) = v*t := by\n    rw [same]\n    simp [K,v,t,hzw,Nat.mul_comm]\n  have equation := OMA.R_Erdos1052_erdos_1052_R1_H2_R1.kernel_balance unit\n    (dvd_of_one_le_padicValNat (by omega : 1 ≤ padicValNat 2 n)) simple\n  change (u+1)*(∏ q ∈ N,1+q^n.factorization q)*(∏ p ∈ P,p+1) =\n    2^(n.factorization 2+1)*(∏ q ∈ N,q^n.factorization q)*(∏ p ∈ P,p) at equation\n  apply initial_of_unitary_kernel (pow_pos (by decide : 0 < (2 : ℕ)) _)\n    (pow_pos (by omega : 0 < w) _) (pow_pos (by omega : 0 < z) _) pos\n  simpa only [nn,nd,np,dp,Nat.pow_succ,u,Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using equation"
+    }
+  ],
+  "new_full_h3_compiler_verdict": null
+}
