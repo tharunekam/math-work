@@ -1,0 +1,63 @@
+{
+  "session": "sess-20261210-0109-ccd4",
+  "scope": "Reconcile an existing repair and its identical frozen copy using the independently downloaded Balance receipt. The earlier dedicated workflow is still a failure; this does not claim the entire 76-source packet.",
+  "source_commit": "dde33ef138a05ef2d58055648af44143a7438834",
+  "proof": "OrdinaryProduct.from_registered",
+  "source": {
+    "name": "RegisteredBridge",
+    "source_sha256": "7eb70a2ac523764c7b1af8a1998084fd6db15e2d80302e84d9b4f21767a1be67",
+    "source_git_blob": "119b1ca85d45e90904a7d3e85829d61b53ce174e",
+    "object_sha256": "e312d7b292d804fb22a1215b8fce5e67355659de911e00a4171fd484289ba53a"
+  },
+  "commands": [
+    {
+      "label": "RegisteredBridge.compile",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/RegisteredBridge.olean",
+        "RegisteredBridge.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "started_at": "2026-12-10T02:07:48.422253+00:00",
+      "ended_at": "2026-12-10T02:07:53.102488+00:00",
+      "elapsed_seconds": 4.6802503000000115,
+      "exit": 0,
+      "stdout_sha256": "e46ac6be9921652cd812f2edbe249e55a78ea687919c3308be232fa6be7c2c8b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "RegisteredBridge.kernel",
+      "command": [
+        "lake",
+        "env",
+        "leanchecker",
+        "-v",
+        "RegisteredBridge"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "started_at": "2026-12-10T02:07:53.103254+00:00",
+      "ended_at": "2026-12-10T02:08:01.082221+00:00",
+      "elapsed_seconds": 7.978972064999994,
+      "exit": 0,
+      "stdout_sha256": "4edc8c52da25e86c62baaebdcd81e793f48c623a7ca331704041ee0c9d36d6e6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "compiler_stdout": "'OrdinaryProduct.from_registered' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "kernel_stdout": "replaying RegisteredBridge\n",
+  "same_as_5849_source": true,
+  "independent_verdict": {
+    "job": 148830794200,
+    "run": 48452142678,
+    "candidate": "745600e3257a61a774fcb100b6346fb1bb96c5fe",
+    "archive": 16357089135,
+    "zip_sha256": "0f18b0093831285a1699af1c0120df780f638a5cf2733ee7848b3a05ab775d76"
+  },
+  "historical_dedicated_failure": 48223841347
+}
