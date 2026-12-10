@@ -1,3 +1,7 @@
+## 2026-12-10 recovery — accepted exact same-axis closure replay
+
+[Pinned run 48549059694](https://github.com/tharunekam/math-work/actions/runs/48549059694) succeeded; [actual receipt](receipts/48549059694-recovered-20261210.json), raw log and independently verified source, expected and logged-output SHA-256 values archived. Logged output exactly matches expected bytes. Artifact ZIP not independently downloaded. The same-axis theorem is written mathematics, not kernel-certified. Root remains open.
+
 ## 2026-12-10 recovery — native cross-network envelope accepted
 
 [Run 48538759014](https://github.com/tharunekam/math-work/actions/runs/48538759014) passed on 3204eb75f21fb535785cd5c165e668132d60d70f. Actual [embedded receipt](receipts/48538759014-recovered-20261210.json) and raw log archived; 68 embedded members and 27 authorized axiom reports (five CrossNetworkEnvelope declarations), stage and worker source blob matched earlier. No independent SHA-256 verification or artifact ZIP download yet. Root remains open.
