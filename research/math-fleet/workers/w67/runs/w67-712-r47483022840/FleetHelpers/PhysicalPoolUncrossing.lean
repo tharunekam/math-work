@@ -27,6 +27,7 @@ theorem reciprocal_pool_uncrossing (A B C : Finset Q) :
   have h₃ := card_union_add_card_inter (A ∪ C) (B ∪ C)
   omega
 
+omit [DecidableEq Q] in
 /-- A common available-type roster can be enlarged without losing
 any fixed-size singleton-tail choice. -/
 theorem tail_choices_mono (S T : Finset Q) (h : S ⊆ T) (b : ℕ) :
