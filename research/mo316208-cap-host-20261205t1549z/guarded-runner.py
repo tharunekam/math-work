@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="536fa4d5cab21f4fe615ddef1735896dd949a043"
+BASE="259a8a8a0963feec60224e9d2950fbce3410800f"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261209t2319z/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261210-pair-support-repair-21/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261210-pair-support-repair-21"
+RUN="mo316208-cap-auto-20261210-arc-incompatibility-22"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -77,11 +77,12 @@ def guard(ops,legacy,now,claim):
         own_runs=api("actions/runs?branch="+urllib.parse.quote(support_this.removeprefix("refs/heads/"),safe="")+"&per_page=30")["workflow_runs"]
         if any(w["status"]!="completed" and str(w["id"])!=os.environ["GITHUB_RUN_ID"] for w in own_runs):
             raise RuntimeError("Overlapping same-host continuation")
+        if not any(w["id"]==48437972752 and w["head_sha"]=="344933cf5e81ddb02b506acbef43380ddc91fdb4" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=20 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=21 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -206,13 +207,25 @@ with tempfile.TemporaryDirectory() as work:
         assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
         assert sha((failed_pair/"guarded-runner.py").read_bytes())==r["source_sha256"]=="842260aebf799073b76749d128ce0959861ed8b99f79619dfadf183b5da8405d"
         assert "support=supported(list(by.values()),m)" in stem.with_suffix(".exception.txt").read_text()
+    repaired=root/"cap-search/successor-20261210-pair-support-repair-21"
+    repaired_results=json.loads((repaired/"results.json").read_text())
+    assert len(repaired_results)==2
+    for r in repaired_results:
+        stem=repaired/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["mask"]==0
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256"),(".conditional-hall.json","conditional_hall_sha256"),(".pair-support.json","pair_support_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((repaired/"guarded-runner.py").read_bytes())==r["source_sha256"]=="9cb1369396ae9b833231fbf50da7288c706936554d33a09870d105af072a5c8b"
+        assert r["model_sha256"] in prior_model_hashes
     binary=tmp/"row_dlx"
     subprocess.run([sys.executable,"-c","import numpy, scipy; print(numpy.__version__,scipy.__version__)"],check=True,env=env)
     subprocess.run([sys.executable,"-m","pip","install","ortools==9.15.6755"],check=True,env=env,timeout=150)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261210-pair-support-repair-21"
+        out=root/"cap-search"/"successor-20261210-arc-incompatibility-22"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -685,9 +698,72 @@ with tempfile.TemporaryDirectory() as work:
                 if literals+len(bad)>200000:continue
                 cuts[S,row]=bad;literals+=len(bad)
             return cats,cuts,dict(rounds=audit,selected_cut_groups=len(cuts),selected_cut_literals=literals,selected_cuts=[[S,list(row),list(bad)] for (S,row),bad in sorted(cuts.items())])
+        def arc_pair_cuts(cats,arcs,poles,tick=lambda:None):
+            active={i for S,ix in poles.items() if cats[S] is None for i in ix}
+            active.update(i for rows in cats.values() if rows is not None for row in rows for i in row)
+            by_slot=collections.defaultdict(int)
+            pole_of={i:S for S,ix in poles.items() for i in ix}
+            for i in active:
+                a,b=arcs[i];by_slot[0,a]|=1<<i;by_slot[1,b]|=1<<i
+            forbidden=pair_conflicts(cats,arcs);intersection={};tested=0
+            for S,rows in sorted(cats.items()):
+                if rows is None:continue
+                for row in rows:
+                    bad=0
+                    for i in row:
+                        a,b=arcs[i];bad|=by_slot[0,a]|by_slot[1,b]
+                    for j in forbidden(S,row):bad|=1<<j
+                    for i in row:intersection[i]=intersection.get(i,bad)&bad
+                    tested+=1
+                    if tested%100==0:tick()
+            pairs=set()
+            for i,bits in intersection.items():
+                a,b=arcs[i];bits &= ~(by_slot[0,a]|by_slot[1,b])
+                while bits:
+                    bit=bits&-bits;bits-=bit;j=bit.bit_length()-1
+                    if pole_of[i]!=pole_of[j]:pairs.add((min(i,j),max(i,j)))
+            return sorted(pairs),tested
+
+        def arc_pair_controls():
+            rr=random.Random(31620822);checks=0;cover_checks=0;cuts=0;fallback_cuts=0
+            for n in range(2,6):
+                aa=list(itertools.product(range(n),repeat=2))
+                slots=lambda row:{(d,v) for i in row for d,v in enumerate(aa[i])}
+                for trial in range(40):
+                    pp={S:[] for S in range(4)}
+                    for i in range(len(aa)):pp[rr.randrange(4)].append(i)
+                    cc={}
+                    for S,ix in pp.items():
+                        if S==3 and trial%2==0:cc[S]=None;continue
+                        cc[S]=[()]
+                        for k in range(1,min(3,len(ix))+1):
+                            for row in itertools.combinations(ix,k):
+                                if len(slots(row))==2*k and rr.randrange(3)==0:cc[S].append(row)
+                    options={i:([q for q in cc[S] if i in q] if cc[S] is not None else [(i,)]) for S,ix in pp.items() for i in ix}
+                    pos={i:S for S,ix in pp.items() for i in ix}
+                    want=set()
+                    for i,j in itertools.combinations(range(len(aa)),2):
+                        S,T=pos[i],pos[j]
+                        if S==T or (cc[S] is None and cc[T] is None) or not options[i] or not options[j] or slots((i,))&slots((j,)):continue
+                        if all(slots(u)&slots(v) for u in options[i] for v in options[j]):want.add((i,j))
+                        checks+=1
+                    got=set(arc_pair_cuts(cc,aa,pp)[0]);assert got==want,(got-want,want-got)
+                    cuts+=len(got);fallback_cuts+=sum(cc[pos[i]] is None or cc[pos[j]] is None for i,j in got)
+                    for perm in itertools.permutations(range(n)):
+                        chosen={a*n+b for a,b in enumerate(perm)}
+                        if any(rows is not None and tuple(sorted(chosen.intersection(pp[S]))) not in rows for S,rows in cc.items()):continue
+                        assert all(not({i,j}<=chosen) for i,j in got);cover_checks+=1
+            assert cuts>0 and fallback_cuts>0 and cover_checks>0
+            return dict(exact_pair_comparisons=checks,nontrivial_incompatibilities=cuts,fallback_arc_incompatibilities=fallback_cuts,feasible_covers=cover_checks,seed=31620822)
+        ap_controls=arc_pair_controls()
+        assert ap_controls==dict(exact_pair_comparisons=6406,nontrivial_incompatibilities=2082,fallback_arc_incompatibilities=319,feasible_covers=487,seed=31620822)
+        (out/"arc-pair-controls.json").write_text(json.dumps(ap_controls,indent=2)+"\n")
+        assert callable(modular_supported)
+        assert modular_prune(smoke_pair)[0]==[]
+        assert modular_prune(smoke_triple)[0]==sorted(smoke_triple)
         chosen=[dict(C=106,shift=20,sink=30,core_id=5),
                 dict(C=110,shift=20,sink=30,core_id=5)]
-        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in previous_results],chosen=chosen,unfixed=True,new_constraints="conditional compatible-row support, residual Hall screening and explicit redundant row-to-arc implications; unchanged unrestricted fallback"),indent=2)+"\n")
+        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in repaired_results],chosen=chosen,unfixed=True,new_constraints="full arc-pair incompatibilities derived by intersecting complete-row forbidden arc bitsets; fallback poles retain exact equations"),indent=2)+"\n")
         results=[];begin=monotonic()
         for x in chosen:
             renew_if_due()
@@ -696,7 +772,7 @@ with tempfile.TemporaryDirectory() as work:
             if monotonic()-begin>850:break
             C,s,z,core=(x[k] for k in ("C","shift","sink","core_id"))
             mask=0;dest=out/f"unfixed-C{C}-core{core}"
-            info=dict(**x,mask=mask,solver="CP-SAT compatible-row support with conditional Hall and explicit row-to-arc implications",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
+            info=dict(**x,mask=mask,solver="CP-SAT conditional row support plus compressed arc-pair incompatibilities",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
             t0=monotonic();stage="build"
             try:
                 comp,nc,starts,ends,outs,ins=native.phys.free_chains(C,s,z,core)
@@ -724,6 +800,21 @@ with tempfile.TemporaryDirectory() as work:
                 pair_file=dest.with_suffix(".pair-support.json")
                 pair_file.write_text(json.dumps(pair_audit,separators=(",",":"))+"\n")
                 info.update(pair_support_sha256=sha(pair_file.read_bytes()),pair_cut_groups=len(pair_cuts),pair_cut_literals=pair_audit["selected_cut_literals"],pair_rounds=[{k:v for k,v in row.items() if k not in ("rejected_rows","removed_arc_indices")}|dict(rejected_rows=len(row["rejected_rows"]),removed_arcs=len(row["removed_arc_indices"])) for row in pair_audit["rounds"]])
+                incompatible,tested=arc_pair_cuts(catalogues,arcs,poles,renew_if_due)
+                # Keep all discovered pairs if within the bounded model size;
+                # otherwise the unadded pairs are merely omitted valid cuts.
+                by_arc=collections.defaultdict(list)
+                for i,j in incompatible:by_arc[i].append(j)
+                chosen_pairs=[];added=0
+                for i,js in sorted(by_arc.items(),key=lambda x:(-len(x[1]),x[0])):
+                    js=js[:max(0,200000-added)]
+                    if not js:break
+                    model.add_bool_and([vs[j].Not() for j in js]).only_enforce_if(vs[i])
+                    chosen_pairs.extend((i,j) for j in js);added+=len(js)
+                assert len(chosen_pairs)==len(set(chosen_pairs)) and set(chosen_pairs)<=set(incompatible)
+                arc_pair_file=dest.with_suffix(".arc-pair-cuts.json")
+                arc_pair_file.write_text(json.dumps(dict(tested_rows=tested,all_pairs=incompatible,added_pairs=chosen_pairs),separators=(",",":"))+"\n")
+                info.update(arc_pair_cuts_sha256=sha(arc_pair_file.read_bytes()),arc_pair_tested_rows=tested,arc_pair_candidates=len(incompatible),arc_pair_added=added)
                 degree_out=collections.defaultdict(list);degree_in=collections.defaultdict(list)
                 lookup={e:i for i,e in enumerate(arcs)}
                 for i,(a,b) in enumerate(arcs):
@@ -886,11 +977,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_pair_support_repair_results"]="cap-search/successor-20261210-pair-support-repair-21/results.json"
+        state["latest_arc_incompatibility_results"]="cap-search/successor-20261210-arc-incompatibility-22/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="Review actual compatible-row support cuts and model digests, including unrestricted fallback. If a physical cap exists, replay all 48 paths and Q orbit predicates, obtain the stock original checker and independent review. Otherwise choose a genuinely different construction; no diagnostic solver status proves nonexistence."
+        state["next"]="Review actual arc-pair incompatibilities and solver/model receipts. If a physical cap exists, replay all 48 paths and Q orbit predicates, obtain the stock original checker and independent review. Otherwise consider conditional modular support at fallback poles or a distinct construction; no diagnostic solver status proves nonexistence."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Compatible complete-pole row support and conditional Hall\n\nPinned predecessor "+BASE+" records two build failures before solver execution: the pair-support synthetic test rebound the module-level modular helper name to a set. Rename the helper and the synthetic local set separately, and execute a real modular-prune regression after all controls. The earlier generation 19 UNKNOWN instances remain unchanged and are not rerun.  Select a complete row R. At another enumerated pole T, a chosen arc e must occur in some row of T disjoint from the occupied degree slots of R. If all rows containing e intersect those slots, R implies e is off. Exact bitset support computes this necessary condition without excluding fallback poles. Remove those arcs from the residual bipartite graph, reject R only if its residual graph has no perfect matching, and repeat twice. Add a bounded set of redundant explicit row-to-arc implications; unchanged serialized model hashes are never solved again. Exhaustive small catalogue and cover controls run before the construction. The original exact pole constraints and physical circuit cuts remain unchanged. No formal exclusion is asserted.\n\n"+json.dumps(dict(chosen=chosen,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Compress complete-row compatibility into physical arc conflicts\n\nPinned predecessor "+BASE+" has two UNKNOWN solver receipts (C106 and C110), no positive cap. For an arc i in a fully enumerated pole S, every feasible cap selects some surviving complete row R containing i. Define B(R) as all arcs occupying a degree slot of R, together with any arc at another complete pole which occurs in no row disjoint from R. Thus any j at another pole in the intersection of B(R) over rows R containing i is incompatible with i. Retain only cross-pole pairs that do not already share a degree slot, deduplicate symmetric pairs, and emit grouped Boolean implications i => not j. A fallback pole contributes no catalogue-based restriction: only its arc degree slots can be incompatible with a complete row. All original exact pole and physical circuit constraints stay in place. Test the full untruncated pair relation against independent row-pair enumeration and feasible synthetic covers. Budgeting redundant cuts cannot eliminate a solution. Previous exact model hashes are not solved again. No formal exclusion is asserted.\n\n"+json.dumps(dict(chosen=chosen,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -912,7 +1003,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Repair compatible-row integration and run changed model only")
+        git(research,"commit","-q","-m","Compress compatible row supports into exact arc incompatibility cuts")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
