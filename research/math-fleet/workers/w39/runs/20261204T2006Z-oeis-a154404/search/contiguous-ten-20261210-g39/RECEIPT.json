@@ -1,0 +1,86 @@
+{
+  "generation": 39,
+  "run_id": "w39-recovery-20261210t0308z",
+  "claim_commit": "34ae5431fb8aa46f9545a74af5bfc89d13d861e6",
+  "parent": "510073c7cb168b7aa3f3ec6532b2d01e27363d1a",
+  "scope": "Finite exhaustive lower bound only; no full proof or Lean theorem",
+  "lower": 50014243856385,
+  "upper": 50014252244992,
+  "count": 8388608,
+  "previous_upper": 50014243856384,
+  "consecutive_beyond_published_50000000000000": 14252244992,
+  "minimum_distinct_prime_summands": 10,
+  "zero_below_ten": 0,
+  "shard_size": 1048576,
+  "shards_per_algorithm": 8,
+  "distinct_shifts": 1706,
+  "primary_fallbacks": 32892,
+  "independent_fallbacks": 26754,
+  "deterministic_bounded_mr_occurrences": 596460,
+  "distinct_audited_residuals": 285071,
+  "primary_shards": [
+    4188,
+    4111,
+    3964,
+    3990,
+    4208,
+    3999,
+    4310,
+    4122
+  ],
+  "independent_shards": [
+    3404,
+    3281,
+    3234,
+    3283,
+    3399,
+    3270,
+    3537,
+    3346
+  ],
+  "primality_audit": {
+    "bases": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17
+    ],
+    "exclusive_upper_bound": 341550071728321,
+    "citation": "G. Jaeschke, On Strong Pseudoprimes to Several Bases, Math. Comp. 61 (1993), 915–926",
+    "exact_sieves": "Two distinct segmented Eratosthenes implementations, all fallback prime residuals cross-audited by bounded deterministic MR."
+  },
+  "commands": [
+    "g++ -std=c++20 -O3 -Wall -Wextra -pthread independent.cpp -o independent",
+    "/usr/bin/time -p -o primary.time python primary.py >primary.log",
+    "/usr/bin/time -p -o independent.time ./independent >independent.log"
+  ],
+  "exit_status": [
+    0,
+    0,
+    0
+  ],
+  "git_blobs": {
+    "primary.py": "062683569e8586de2595be63e6cb5b86ee717b73",
+    "independent.cpp": "5acdec7d9fa8005de9a511866be92af0b130a5a3",
+    "primary.log": "6a88a8460f0e930261fede7cb38de21d2399e6ab",
+    "independent.log": "511a610b676d2a8e25c87cd5adcc3276aa290ff0",
+    "primary.time": "eadcb3cc65e8199b107812a4bf8efd9c1c474f64",
+    "independent.time": "eb20a894b3793c4b4f725cf273e816c3bb6b4018"
+  },
+  "sha256": {
+    "primary.py": "abc8d300268091ee7105ae59ed76aa310748304e3ade12efc5a2d6b8e7c4587c",
+    "independent.cpp": "98f22476c56c17e722d59e7960027dade4ae2abebb030f1d9d8b75a944f5d4f7",
+    "primary.log": "002dd08bc55e4c301994de25129e49781df62ae894163fc56b49e6e40af64c18",
+    "independent.log": "e5fa3488794cc50f73d0d842337897ca4dfe2697ec485fe33c93562e66472416",
+    "primary.time": "84f019a53cd7eee65ba76f5bf9cfd819066ef7c2c29f6511fbb09eac18adfa2e",
+    "independent.time": "1caa53ecd9e935e00b5e2a236a9a4f73a1c9cbac18653709c8a308424a3bdd81",
+    "independent-fallback.tsv": "4975bb25e8b9ae4f228271931b9e554e2b7333f4b38fb63e5d8aecaca86bb66d",
+    "primary-fallback.tsv": "1f56d65211dffd44a1dc13cc9a377c7714ea9510cbc658bb3108de3446c33bfd"
+  },
+  "prior_art": "Adapted both implementations from generation 33 commit 54438b35e0db1931c593df57db3c096434f452e3. Distinct shifts F_s+C_t with s>=2,t>=1 imply distinct odd prime summands.",
+  "fallback_streams": "Reconstructable, hashes recorded; not uploaded.",
+  "root_proved": false
+}
