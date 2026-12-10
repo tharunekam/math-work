@@ -4,7 +4,7 @@ on:
     branches:
       - swarm/problem-Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2
     paths:
-      - verification/session-a615/perfect/verify.py
+      - verification/session-a615/perfect/geometry.py
       - .github/workflows/swarm-e64-a615-strip-check.yml
 permissions:
   contents: read
@@ -45,11 +45,13 @@ jobs:
           echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
           lean --version | tee results/version
           lake exe cache get > results/cache.stdout 2> results/cache.stderr
-      - name: Check the first-use permutation and finite strip normalization
+      - name: Check girth, renaming, intersection types and all seven-rung routes
         working-directory: formal
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -eo pipefail
-          lake env python3 ../evidence/verification/session-a615/perfect/verify.py 2>&1 | tee results/strip.log
+          lake env python3 ../evidence/verification/session-a615/perfect/geometry.py 2>&1 | tee results/strip.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
