@@ -1,0 +1,94 @@
+{
+  "session": "sess-20261210-0037-a639",
+  "scope": "Static full-period source integration review. Not a Lean compile or a kernel replay.",
+  "registered_problem_solved": false,
+  "branch_base": "5f853529e872d561839d76ead45741d47ce958ba",
+  "consumer": {
+    "path": "lemmas/SunFullPeriodA639.lean",
+    "module": "lemmas.SunFullPeriodA639",
+    "namespace": "SunFullPeriodA639",
+    "git_blob": "c89c72c6e8a88aabac0194c6d80fcd1fcda37838",
+    "sha256": "181a7b0a75fdd742193e0e141797aaeadc748e7a0bd6b61feebb6ff8c90a585c",
+    "imports": [
+      "lemmas.SunPeelingIntegration87e9",
+      "SunDigitArithmeticA62e",
+      "lemmas.SunCoreSurvivorsA639",
+      "lemmas.SunFinitePrimeResidualsA639"
+    ],
+    "public_theorems": [
+      "SunFullPeriodA639.restored",
+      "SunFullPeriodA639.finite_sieve"
+    ],
+    "private_theorems": [
+      "SunFullPeriodA639.weighted_square"
+    ]
+  },
+  "prior_stage_consumer": "76adb7199a31e6a30c85dace8d315b99d2b84d35",
+  "source_order_manifest_pre_pin": "fe86bb9044d86989a84f4523f4a3050e6560665b",
+  "source_bytes": 960355,
+  "procedure": "All 35 byte streams read as Git objects. Recomputed Git SHA-1 and SHA-256 and ran the finite-prime Python runner's census and imports_of functions on each source. Compared all declared fields with their prior manifests. The source checkpoint and contract digest in the pre-pin manifest are null pending the publication transaction.",
+  "module_identity": {
+    "distinct_modules": 35,
+    "transitively_reachable": 35,
+    "ordered_imports": true,
+    "original_peeling_integration": "5ee70c1dec61a618da41c01d2226855bed9776fd",
+    "sole_accepted_terminal": "b9affbbd9bbd01a2739cfd0fcf2a12fb88455247",
+    "certificate": "31e34dbb582fbcb5bdc3c6e7d263b9905ffbdc1f",
+    "declaration_free_certificate_forwarder": "011223b1eb4f5e8d8f1953785924dd1857d566ed",
+    "no_conditional_diagnostic": true,
+    "no_dual_arithmetic_layout": true
+  },
+  "declarations": {
+    "source_public": 279,
+    "source_private": 657,
+    "contract_names": [
+      "SunFullPeriodA639Contract.restored",
+      "SunFullPeriodA639Contract.finite_sieve"
+    ],
+    "distinct_audit_names": 281,
+    "inline_reports": [
+      {
+        "module": "lemmas.SunPrimeOrder062e",
+        "ordinal": 29,
+        "reports": 7
+      },
+      {
+        "module": "lemmas.SunPrimeOrderBridge062e",
+        "ordinal": 30,
+        "reports": 7
+      },
+      {
+        "module": "lemmas.SunPrimeOrderApplication062e",
+        "ordinal": 31,
+        "reports": 4
+      }
+    ]
+  },
+  "interface_tests": {
+    "numeric_output_agrees_with_restored_after_alpha_renaming": true,
+    "finite_prime_output_unchanged_through_offset_binders": true,
+    "meanings": [
+      "The two lifting lemmas supply the quantified PreserveLift and UniqueLift inputs. Nat.Coprime reduces to the gcd equality.",
+      "The actual core supplies all three seed inputs. The survivor result requires no extra assumptions in the assembly.",
+      "Power multiplication and commutation replace 4^a * (p^2)^b with (2^a * p^b)^2. Associativity and commutation move the residual to the final summand.",
+      "The bound on n and the prime cutoff remain explicit. No conclusion about two-square representability beyond this cutoff follows."
+    ]
+  },
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "lean_apis": {
+    "src/Init/Data/Nat/Basic.lean": "Nat.mul_pow",
+    "src/Init/Data/Nat/Lemmas.lean": "Nat.pow_mul",
+    "src/Init/Data/Nat/Dvd.lean": "Nat.dvd_of_mod_eq_zero",
+    "src/Init/Data/Nat/Coprime.lean": "Nat.Coprime"
+  },
+  "batteries_commit": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+  "batteries_apis": {
+    "Batteries/Logic.lean": "congrArg₂"
+  },
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "requires_full_mathlib": [
+    "SunCoreAxesA62e",
+    "SunCoreCRTA62e",
+    "SunDigitArithmeticA62e"
+  ]
+}
