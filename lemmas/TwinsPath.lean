@@ -56,9 +56,10 @@ theorem other_remote (h : ValidInc 35 R) (e : 2 ≤ pointCount R x z)
     · intro u hu
       obtain ⟨du, uz⟩ := (mem_filter.mp hu).2
       exact mem_erase.mpr ⟨fun he => nd (he ▸ du), mem_filter.mpr ⟨mem_univ _, uz⟩⟩
-    · rw [card_erase_of_mem (mem_filter.mpr ⟨mem_univ _,hd⟩), h.cols]
+    · have dm : d ∈ univ.filter (fun u => R u z = true) := mem_filter.mpr ⟨mem_univ _,hd⟩
+      rw [card_erase_of_mem dm, h.cols]
       exact e
-  have mem := mem_erase.mpr (s := univ.filter (fun u => R u z = true))
+  have mem : y ∈ (univ.filter (fun u => R u z = true)).erase d := mem_erase.mpr
     ⟨ne, mem_filter.mpr ⟨mem_univ _,hy⟩⟩
   rw [← eq] at mem
   exact (mem_filter.mp mem).2.1
