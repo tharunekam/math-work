@@ -64,6 +64,8 @@ for i in range(122):
                 assert 1<w<p and p%w==0,(label,j,p,w)
                 counts["proper_divisors"]+=1
             else:
+                assert all(pow(a,p-1,p)==1 for a in (2,3,5,7,11)),p
+                counts["retained_fermat_tests"]+=5
                 retained.add(p)
                 slab.append((p,d))
                 counts["retained_occurrences"]+=1

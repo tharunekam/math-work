@@ -106,7 +106,12 @@ def main(path):
             check(nodes[j]==key, ("child definition",i,j))
             todo.append((j,d+1))
     check(seen==set(nodes),"disconnected")
-    print(json.dumps({"w":w,"z_min":z,"w_prime":True,"rank":len(before),"mask_bit":bit,
+    # Invert the historical generator's encoding and compare all ordered child keys.
+    k={"lower":0, "upper":1, "expand":3}
+    tree=[(nodes[i],k[kinds[i]],[key for _,key in arcs[i]]) for i in range(len(nodes))]
+    digest=sha256(json.dumps(tree,separators=(",",":")).encode()).hexdigest()
+    check(digest=="774370309180c903dca09cfea30f4e30898d339ccc73a5dba6d22dbec2b3d837", ("tree digest",digest))
+    print(json.dumps({"w":w,"ordered_tree_sha256":digest,"z_min":z,"w_prime":True,"rank":len(before),"mask_bit":bit,
         "possible_s":[s for s in range(1,w.bit_length()) if (w-1)%(2**(s+1))==0],
         "reachable":len(seen),"levels":price_count,"blocks":block_count,"terminal_factors":len(terminals),
         "edges":sum(map(len,arcs.values())),"max_depth":depth,"kinds":dict(Counter(kinds.values())),
