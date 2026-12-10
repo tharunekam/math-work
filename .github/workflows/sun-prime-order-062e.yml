@@ -1,0 +1,159 @@
+name: Sun prime and order semantics exact Mathlib check 062e
+
+on:
+  push:
+    branches: [swarm/problem-OeisA308734.conjecture]
+    paths:
+      - lemmas/SunPrimeOrder062e.lean
+      - lemmas/SunPrimeOrderData062e.lean
+      - verification/pointwise-representability/session-062e/check.py
+      - .github/workflows/sun-prime-order-062e.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sun-prime-order-062e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exact-mathlib:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - name: Check out the exact owned source and runner
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: sources
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/SunPrimeOrder062e.lean
+            /lemmas/SunPrimeOrderData062e.lean
+            /verification/pointwise-representability/session-062e/check.py
+            /.github/workflows/sun-prime-order-062e.yml
+      - name: Check out the exact Mathlib source and manifest
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Authenticate the catalogue's formal-conjectures dependency pin
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal-pin
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lean-toolchain
+            /lake-manifest.json
+      - name: Install SHA256 pinned Lean and native leanchecker
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          exec > >(tee receipts/install.stdout) 2> >(tee receipts/install.stderr >&2)
+          trap 'rc=$?; echo "$rc" > receipts/install.exit.txt' EXIT
+          python3 -m py_compile sources/verification/pointwise-representability/session-062e/check.py
+          git -C sources rev-parse HEAD | tee receipts/source-commit.txt
+          sha256sum sources/lemmas/SunPrimeOrder062e.lean sources/lemmas/SunPrimeOrderData062e.lean \
+            sources/verification/pointwise-representability/session-062e/check.py \
+            sources/.github/workflows/sun-prime-order-062e.yml > receipts/source-sha256.txt
+          curl --fail --location --retry 3 --max-time 450 \
+            --output "$RUNNER_TEMP/sun-lean-062e.tar.zst" \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 \
+            "$RUNNER_TEMP/sun-lean-062e.tar.zst" | sha256sum --check -
+          tar --zstd -xf "$RUNNER_TEMP/sun-lean-062e.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/sun-lean-062e.tar.zst"
+          test -x "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          test -x "$RUNNER_TEMP/lean-4.33.1-linux/bin/leanchecker"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch the required pinned Mathlib import closure
+        timeout-minutes: 12
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee receipts/cache.stdout) 2> >(tee receipts/cache.stderr >&2)
+          trap 'rc=$?; echo "$rc" > receipts/cache.exit.txt' EXIT
+          test "$(git -C mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          test "$(git -C formal-pin rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat mathlib/lean-toolchain)" = leanprover/lean4:v4.33.1
+          (cd mathlib && lake exe cache get \
+            Mathlib/Data/ZMod/Basic.lean \
+            Mathlib/Data/Finset/Card.lean \
+            Mathlib/Tactic/ReduceModChar.lean \
+            Mathlib/Tactic/NormNum/Prime.lean \
+            Mathlib/Tactic/NormNum.lean)
+      - name: Check the generic module completely before the numerical certificate
+        timeout-minutes: 46
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I sources/verification/pointwise-representability/session-062e/check.py \
+            --lean-root "$RUNNER_TEMP/lean-4.33.1-linux" \
+            --checkout "$GITHUB_WORKSPACE/sources" \
+            --mathlib "$GITHUB_WORKSPACE/mathlib" \
+            --formal-pin "$GITHUB_WORKSPACE/formal-pin" \
+            --results "$GITHUB_WORKSPACE/receipts"
+      - name: Expose the source-bound receipt and every raw command log
+        if: always()
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import sys
+          root = Path("receipts")
+          receipt = root / "receipt.json"
+          print("SOURCE_BOUND_RECEIPT_BEGIN", flush=True)
+          if receipt.is_file():
+              sys.stdout.buffer.write(receipt.read_bytes())
+              sys.stdout.buffer.flush()
+          else:
+              print("Receipt unavailable: setup failed before the verifier started.", flush=True)
+          print("SOURCE_BOUND_RECEIPT_END", flush=True)
+          for path in sorted(root.glob("*")):
+              if path.is_file() and path.suffix in {".stdout", ".stderr"}:
+                  print("RAW_COMMAND_LOG_BEGIN " + path.name, flush=True)
+                  with path.open("rb") as handle:
+                      for block in iter(lambda: handle.read(1048576), b""):
+                          sys.stdout.buffer.write(block)
+                  sys.stdout.buffer.flush()
+                  print("\nRAW_COMMAND_LOG_END " + path.name, flush=True)
+          PY
+      - name: Preserve partial successes and all raw compiler and kernel output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sun-prime-order-062e-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            receipts/
+            sources/lemmas/SunPrimeOrder062e.lean
+            sources/lemmas/SunPrimeOrderData062e.lean
+            sources/verification/pointwise-representability/session-062e/check.py
+            sources/.github/workflows/sun-prime-order-062e.yml
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Require full acceptance of both owned modules
+        if: always()
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("receipts/receipt.json").read_text())
+          assert data["state"] == "accepted" and data["exit_code"] == 0
+          assert len(data["sources"]) == 2
+          assert all(row["state"] == "accepted" and row["compile_exit_code"] == 0
+                     and row["fresh_kernel_replay"] == "passed" and row["kernel_exit_code"] == 0
+                     for row in data["sources"])
+          assert set(data["named_axioms"]) == set(data["audit_names"])
+          assert not data["registered_problem_solved"] and not data["official_checker_run"]
+          PY

@@ -1,0 +1,43 @@
+{
+  "session": "sess-20261210-0106-062e",
+  "status": "UNVERIFIED_CANDIDATE",
+  "module": "SunPrimeOrderData062e",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "original_rows_git_blob": "3e67bacbc0da6ef5c2b9d0697bfe3b4f288696d0",
+  "rows": 575,
+  "coverage_entries": 2309,
+  "public_axiom_audits": [
+    "SunPrimeOrderData062e.rows_sound",
+    "SunPrimeOrderData062e.rows_length",
+    "SunPrimeOrderData062e.rows_complete",
+    "SunPrimeOrderData062e.prime_order_table"
+  ],
+  "imports": [
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.Tactic.ReduceModChar",
+    "Mathlib.Tactic.NormNum.Prime",
+    "Init.Omega"
+  ],
+  "method": "575 per-row primality proofs using norm_num; minimal multiplicative order via orderOf_eq_of_pow_and_pow_div_prime, factorization of the proposed order into primes and reduce_mod_char for each modular power. 23 blocks aggregate every row. A proper-divisor coverage certificate excludes each omitted p = 4*k+7 in 0<=k<2309.",
+  "scope": "The finite original 9239 sieve rows are sound and complete if the candidate compiles. This is not the registered conjecture, a root proof, or a stock upstream acceptance.",
+  "source_primary_lemmas": [
+    {
+      "path": "Mathlib/GroupTheory/OrderOfElement.lean",
+      "git_blob": "7cd8b8787e1b1cf69e75a35ec4c0bfc18c980786",
+      "lemma": "orderOf_eq_of_pow_and_pow_div_prime"
+    },
+    {
+      "path": "Mathlib/Data/Nat/Prime/Defs.lean",
+      "lemma": "Nat.prime_dvd_prime_iff_eq"
+    },
+    {
+      "path": "Mathlib/Tactic/ReduceModChar.lean",
+      "git_blob": "115eed60892f8414f479d2c95310d2ba004cea26"
+    },
+    {
+      "path": "Mathlib/Tactic/NormNum/Prime.lean",
+      "git_blob": "adf338a09b55aa2e1b91e40736a6ac632d91b1c9"
+    }
+  ]
+}
