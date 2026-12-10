@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "session": "sess-20261210-0106-062e",
+  "observed_utc": "2026-12-10 02:25:26 UTC",
+  "original_argument": "sess-20261208-1450-91c7b2",
+  "application_claim": "12d00bb2139444e723160a65cc496b29d0e52010",
+  "repository": "tharunekam/math-work",
+  "git_blobs": {
+    "application": "19b46c56066f4934e7cd3e4648457f7eabf3978c",
+    "data": "dcd4e5f6c2aaace4c4afd55d47598cde20c3def4",
+    "bridge": "53e99759fc613acaf4f8ae2473e1c40cccc84613"
+  },
+  "status": "PASS independent static review and finite numerical sanity checks only. No Lean acceptance is inferred.",
+  "namespace": "SunPrimeOrderApplication062e",
+  "statements": {
+    "dvd_residual_iff_bad": "Nat.sub_sub and Nat.modEq_iff_dvd' with offset ≤ n give the correctly oriented congruence. ZMod cast equality and eq_sub_iff_add_eq yield Bad. Feasibility is essential.",
+    "unshift_class": "For 0 < m, m*s+f ≥ s. Adding s restores m*s+f, then Nat.mul_add_mod and Nat.ModEq.add_right_cancel' prove the translation without a normalization premise.",
+    "exists_residual_sieve": "A single prime-indexed assignment per α,n,β,d,s works for every b. rows_complete and row_order_positive identify m. A divisible feasible residual forces a shifted hit. Only avoidance implies safety when a dummy class is used.",
+    "counted_positive_residuals": "Counted M R remains a premise. For b < M, b+2 ≤ M+1. Strict feasibility at M+1 gives positivity at every such b. The same distinct indices and length survive. There is no assertion about distinct residuals, prime 3, split primes, p > 9239, H2 or the root."
+  },
+  "primary_api": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean": "v4.33.1",
+    "locations": [
+      "Mathlib/Data/Nat/ModEq.lean 118,194",
+      "Mathlib/Data/ZMod/Basic.lean 507",
+      "src/Init/Data/Nat/Lemmas.lean 605,1570",
+      "src/Init/Data/Nat/Basic.lean 808,1118"
+    ]
+  },
+  "method": [
+    "Parsed ordered pairs in the literal rows definition and compared against independent trial division for all p=7,11,...,9239. Iterated 9 modulo each p until first return to 1 and checked the period and distinct powers.",
+    "Per row used s in {0,2,m+3}, α in {1,4}, β=4 if α=1 and 1 otherwise, d=(p+s)%9. For raw f in {0,1,m−1,m+1,2m+floor(m/2)} set target t=α*9^f mod p. Also used t=0 and t=p−α with default f=0. The target cases are counted with multiplicity.",
+    "Set A=α*9^(m−1+s), B=β*25^d, n=A+B+((t+p−(A%p))%p)+p using BigInt. This fixes n for each case with strict endpoint feasibility and (n−B)%p=t.",
+    "For each b=0,...,m−1 compared the actual modular equation via successive powers with (b+s)%m=f%m and b=(m*s+f−s)%m. Every actual hit forced the shifted class. Each attainable case had one hit, each empty case had none and its single excluded index was harmless.",
+    "Checked exact positive BigInt residuals and divisibility iff Bad at distinct b in {0,m−1,r,(r+1)%m} with r=(m*s+f−s)%m. At n=A+B the endpoint residual is zero and Bad holds. At n=A+B−1 truncated subtraction gives zero while Bad fails, demonstrating the need for feasibility."
+  ],
+  "observed": {
+    "rows": 575,
+    "distinct_orders": 534,
+    "total_period": 999165,
+    "solvable_targets": 17250,
+    "empty_targets": 6900,
+    "b_tests": 41964930,
+    "hits": 17250,
+    "empty_target_b_tests": 11989980,
+    "dummy_exclusions": 6900,
+    "avoiding_b": 41940780,
+    "positive_integer_spot_checks": 80468,
+    "fit_equality_tests": 3450,
+    "infeasible_negative_controls": 3450
+  },
+  "failures": 0
+}

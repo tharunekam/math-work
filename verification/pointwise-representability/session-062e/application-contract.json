@@ -1,0 +1,73 @@
+{
+  "session": "sess-20261210-0106-062e",
+  "status": "STATIC_REVIEWED_CANDIDATE_NOT_LEAN_ACCEPTED",
+  "claim_commit": "12d00bb2139444e723160a65cc496b29d0e52010",
+  "scope": "Translate zero-based arbitrary forbidden-residue survivors to feasible natural residuals at exponents b+s. Specialize to b+2 and preserve the original list's Nodup and lower bound, conditional on Counted M R.",
+  "source": {
+    "path": "lemmas/SunPrimeOrderApplication062e.lean",
+    "blob": "19b46c56066f4934e7cd3e4648457f7eabf3978c",
+    "sha256": "67d36fab26cb5c3491f74c56467ebe24460b84bddc333c081f8982c554be2403",
+    "new_public_declarations": [
+      "SunPrimeOrderApplication062e.dvd_residual_iff_bad",
+      "SunPrimeOrderApplication062e.unshift_class",
+      "SunPrimeOrderApplication062e.exists_residual_sieve",
+      "SunPrimeOrderApplication062e.counted_positive_residuals"
+    ]
+  },
+  "pins": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "pinned_imports": {
+    "ZMod_Basic": "9049c491aa452af92b1833707270bc914c7d0d4e",
+    "Nat_ModEq": "1ffd68b0527a5bd6d04b77b323b024bc9c0aba83",
+    "Init_Nat_Basic": "88cfc9ace257e1d79efaf89815fd7df94f63e03b",
+    "Init_Nat_Lemmas": "6770eae442be8d7119e8fdc770727d87291da0eb"
+  },
+  "identity": "For m>0 use m*s+f-s. Then adding s restores the natural representative m*s+f without truncation; Nat.ModEq.add_right_cancel' gives the class. Nat.modEq_iff_dvd' requires the explicit feasibility hypothesis.",
+  "review": "Pinned declarations checked by lean_environment and audit_prs; cast and modulo orientations agree; application review found no demonstrated lean or lint defect. Exact elaboration remains untested at this checkpoint.",
+  "verifier": {
+    "proposed_runner_blob": "cc054358f294f89dc75cc60aadf7b85b37b82824",
+    "proposed_workflow_blob": "fd8e895a0f4cc834d24eeaf28ac7166180fe5795",
+    "python_ast": "parsed",
+    "workflow_yaml": "parsed",
+    "inline_python_ast": "parsed",
+    "per_module_names": [
+      7,
+      4,
+      7,
+      4
+    ],
+    "declared_audit_names": [
+      "SunPrimeOrder062e.mul_pow_eq_mul_pow_iff_mod",
+      "SunPrimeOrder062e.mul_pow_eq_iff_residue",
+      "SunPrimeOrder062e.mul_pow_eq_empty_or_unique_residue",
+      "SunPrimeOrder062e.natCast_isUnit_of_prime_not_dvd",
+      "SunPrimeOrder062e.orderOf_pos_of_prime_not_dvd",
+      "SunPrimeOrder062e.prime_badExponent_iff_residue",
+      "SunPrimeOrder062e.prime_badExponent_empty_or_unique_residue",
+      "SunPrimeOrderData062e.rows_sound",
+      "SunPrimeOrderData062e.rows_length",
+      "SunPrimeOrderData062e.rows_complete",
+      "SunPrimeOrderData062e.prime_order_table",
+      "SunPrimeOrderBridge062e.row_not_dvd_nine",
+      "SunPrimeOrderBridge062e.row_not_dvd_coefficient",
+      "SunPrimeOrderBridge062e.row_order_positive",
+      "SunPrimeOrderBridge062e.row_bad_empty_or_unique_residue",
+      "SunPrimeOrderBridge062e.exists_forbidden_family",
+      "SunPrimeOrderBridge062e.exists_total_forbidden_family",
+      "SunPrimeOrderBridge062e.exists_total_safe_family",
+      "SunPrimeOrderApplication062e.dvd_residual_iff_bad",
+      "SunPrimeOrderApplication062e.unshift_class",
+      "SunPrimeOrderApplication062e.exists_residual_sieve",
+      "SunPrimeOrderApplication062e.counted_positive_residuals"
+    ]
+  },
+  "exclusions": [
+    "Counting premise is explicit; no construction of Counted M R",
+    "No prime 3 or prime above 9239",
+    "No assertion of representation or registered H2",
+    "Separate imported-table equality not assumed"
+  ],
+  "native_check_claimed": false
+}
