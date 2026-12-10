@@ -19,7 +19,7 @@ theorem extend_symm (A : V → V → Prop) (I : V → W → Prop)
     (hA : ∀ u v, A u v → A v u) :
     ∀ u v, extendAdj A I u v → extendAdj A I v u := by
   intro u v h
-  cases u <;> cases v <;> simp only [extendAdj] at *
+  cases u <;> cases v
   · exact hA _ _ h
   · exact h
   · exact h
