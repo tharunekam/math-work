@@ -231,7 +231,6 @@ theorem ladder_of_trace (h : ValidInc 35 R) (bound : Bounded R) (c : Crossed R)
     · exact raw_vertical _ a
     · exact adj_symm (raw_vertical _ a)
   · intro i p ep
-    change Adj R (raw (t.col i) (orient i p)) (raw (t.col (i+1)) (orient (i+1) p))
     rw [oriented_reverse]
     exact raw_rail h bound c (t.step i) (oriented_outer i ep)
   · intro i p q e
@@ -241,7 +240,6 @@ theorem ladder_of_trace (h : ValidInc 35 R) (bound : Bounded R) (c : Crossed R)
     · exact (raw_vertical_ne (t.col i) (p := q.rev) (q := p.rev)
         (by simp only [Fin.val_rev]; omega)).symm
   · intro i p ep
-    change raw (t.col i) (orient i p) ≠ raw (t.col (i+2)) (orient (i+2) p)
     rw [oriented_reverse (i+1), oriented_reverse, Fin.rev_rev]
     have ep' := oriented_outer i ep
     intro eq
@@ -252,7 +250,6 @@ theorem ladder_of_trace (h : ValidInc 35 R) (bound : Bounded R) (c : Crossed R)
     · rw [right] at same
       exact t.lines i same
   · intro i p q ep pq
-    change raw (t.col i) (orient i q) ≠ raw (t.col (i+1)) (orient (i+1) p)
     rw [oriented_reverse]
     exact raw_corner h bound c (t.step i) (oriented_outer i ep) (oriented_step i pq)
   · intro i p q ep pq
@@ -261,7 +258,6 @@ theorem ladder_of_trace (h : ValidInc 35 R) (bound : Bounded R) (c : Crossed R)
     rw [oriented_reverse i p, Fin.rev_rev] at cut
     exact cut
   · intro i p ep
-    change Far R (raw (t.col i) (orient i p)) (raw (t.col (i+1)) (orient (i+1) p.rev))
     rw [oriented_reverse]
     have eq : (orient i p.rev).rev = orient i p := by
       unfold orient
