@@ -1,6 +1,6 @@
 # Erdős 64 order-35 incidence classification
 
-Status IN_PROGRESS. Session sess-20261210-0059-a615 resumed the saved W878 proof at 2026-12-10T01:04:33Z. Latest substantive checkpoint: 2026-12-10T02:45:34Z.
+Status IN_PROGRESS. Session sess-20261210-0059-a615 resumed the saved W878 proof at 2026-12-10T01:04:33Z. Latest substantive checkpoint: 2026-12-10T03:01:08Z.
 
 The exact target is `Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2`. The [registered statement](https://www.lefttosolve.com/p/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2) asks for the three-model classification. Source work is inherited from `research/math-fleet/w878` at `4e8d20d0acfc319b1aa3751fd4e814f578beea88`. Existing author credits are in the inherited source. This session owns the remaining computational verification and integration.
 
@@ -8,9 +8,9 @@ The exact target is `Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2`. The 
 
 | Obligation | Status | Deliverable |
 | --- | --- | --- |
-| Recover and complete remaining mask certificates | CLAIMED(sess-20261210-0059-a615, 2026-12-10T02:45:34Z) | Resume the immutable bundle sources from run 47716471019 using archived checked objects and additional disjoint lanes. Record exact native compiler and independent kernel results. |
-| Integrate proved Hall pruning if needed for final checker resources | CLAIMED(sess-20261210-0059-a615, 2026-12-10T02:45:34Z) | Preserve the classifier soundness and source credits. Use the existing checked partial-layer Hall theorem from run 47902975051. Keep reusable original mask certificates. |
-| Assemble and run the exact registered stock checker | CLAIMED(sess-20261210-0059-a615, 2026-12-10T02:45:34Z) | Clean source under the upstream size limit, verbatim registered signature, unchanged tools/check.sh accepted verdict, axiom audit and independent review. |
+| Recover and complete remaining mask certificates | CLAIMED(sess-20261210-0059-a615, 2026-12-10T03:01:08Z) | Resume the immutable bundle sources from run 47716471019 using archived checked objects and additional disjoint lanes. Record exact native compiler and independent kernel results. |
+| Integrate proved Hall pruning if needed for final checker resources | CLAIMED(sess-20261210-0059-a615, 2026-12-10T03:01:08Z) | Preserve the classifier soundness and source credits. Use the existing checked partial-layer Hall theorem from run 47902975051. Keep reusable original mask certificates. |
+| Assemble and run the exact registered stock checker | CLAIMED(sess-20261210-0059-a615, 2026-12-10T03:01:08Z) | Clean source under the upstream size limit, verbatim registered signature, unchanged tools/check.sh accepted verdict, axiom audit and independent review. |
 | Publication and canonical merge | OPEN | Claim publishing after the full stock verdict passes and after a fresh exact-file priority check. |
 
 ## Verified inputs
@@ -79,3 +79,9 @@ The exact target is **still open**. Keep all three session claims while actively
 - Search pilots for 4732 and 4396 are still running. In particular no new mask can be counted on the basis of an emitted certificate alone. The latest compact witness candidate is 439649 bytes and passed static lint only. V8 diagnostics on the specified prefixes reduced 4680 to 4469 and 4681 to 975 nodes, not full coverage.
 - Structural alternative: if a distance graph has a component of size five, its geometry reduces to a double cover of Petersen. The explicit finite scan and witnesses at aa8500412aa72eb2873117ab81b13a7088c28f46 are diagnostic. The geometry and parity proofs are under development. Absent such a clique, the component analysis in verification/session-a615/components/derivation.md and quotients.js leaves size 35 or 14+21. The trace obstruction for the latter is now browser-verified in lemmas/ClassifierComponentObstruction.lean at be6e159034ab982d713c976e195164ad248ef08d. Still required: the incidence-to-matrix bridge, the quotient reduction in Lean and the simultaneous-connected case.
 - Next: replay pending exact jobs, complete the incidence obstruction and investigate connected distance graphs while the remaining certificate pilots run. No final checker acceptance or upstream PR yet.
+
+## Geometric classification checkpoint (2026-12-10T03:01:08Z)
+
+- The global maximal-root and dual-bound gate [48458068770](https://github.com/tharunekam/math-work/actions/runs/48458068770) passed all ten rebuilt Lean 4.33.1 modules, including centered Normal35, with 34 axiom reports. Verified the complete archive e35a13add1634428e9e60aafdbfb9cf8eb0b923c021a8b1b268eff987214db8f. Authenticated receipts: verification/session-a615/verified/{global,balance-archive,components}.json.
+- The trace proof, actual binary incidence blocks and three arithmetic lemmas passed [48459751113](https://github.com/tharunekam/math-work/actions/runs/48459751113). The quotient enumeration is superseded by the argument in components/minimal.md. New proofs in Classifier{Fibers,FiberMoments,FiberLevels,Exterior,ForceSizes}.lean now formally force sizes 14+21 and all exterior point multiplicities solely from both incidence frames, closure, minimality and the size bounds. Browser Lean successful; [native replay 48461027183](https://github.com/tharunekam/math-work/actions/runs/48461027183) pending. Complete the actual matching, reindexing, and ValidInc interface; rule out simultaneous connectedness or finish the direct mask proofs.
+- Exact native runs 48457661663 and 48458671283 accepted the five-clique → double-cover geometry. The parity and mate classifications are under further verification. Cycle lemmas are additional conditional reductions, not unconditional masks. The full catalogue and stock run remain IN_PROGRESS.
