@@ -20,6 +20,8 @@ on:
       - 'lemmas/RegisteredBridge.lean'
       - 'lemmas/WitegRegisteredStart.lean'
       - '.github/workflows/erdos1052-h3-registered-start.yml'
+      - 'verification/erdos1052/registered-start/session-ccd4/replay.py'
+      - 'verification/erdos1052/registered-start/session-ccd4/original-WitegRegisteredStart.lean'
 permissions:
   contents: read
 jobs:
@@ -39,6 +41,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /lemmas/*.lean
+            /verification/erdos1052/registered-start/session-ccd4/
       - name: Read the unmodified checker and exact ancestral reductions
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -91,7 +94,7 @@ jobs:
           grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../result/lean-version.txt
           lake exe cache get > ../result/cache.log 2>&1 || { tail -50 ../result/cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-      - name: Stage the exact upstream parent closure and compile both research modules
+      - name: Stage the exact parent and strictly compile and independently replay all sixteen modules
         shell: bash
         run: |
           set -euo pipefail
@@ -110,18 +113,7 @@ jobs:
           lean --run ../official/tools/oma_stage.lean ../official "$mod" 2>&1 | tee "$result/stage.log"
           lake build "$mod" 2>&1 | tee "$result/parent-build.log"
           mkdir -p .lake/build/lib/lean
-          for module in WitegFiniteAbundance TagCancellation WitegRefinedTagMass WitegSixSlabFloor WitegResidualDonors WitegLeastDonor WitegAllocatedMass OrdinaryProduct WitegTerminalCoverage WitegStripSupport WitegOrdinaryCapacity WitegDonorFilter WitegPrimeFilter WitegSaturatedLedger RegisteredBridge WitegRegisteredStart; do
-            cp "../candidate/lemmas/$module.lean" "$module.lean"
-            lake env lean -j1 -DwarningAsError=true -o ".lake/build/lib/lean/$module.olean" "$module.lean" 2>&1 | tee "$result/$module.log"
-          done
-          python3 - "$result/WitegRegisteredStart.log" <<'PYTHON'
-          from pathlib import Path
-          import re,sys
-          found=re.search(r"'WitegRegisteredStart\.initial_state' depends on axioms: \[(.*?)\]",Path(sys.argv[1]).read_text(),re.S)
-          assert found
-          actual={x.strip() for x in found[1].split(',')}
-          assert actual <= {'propext','Classical.choice','Quot.sound'},actual
-          PYTHON
+          python3 ../candidate/verification/erdos1052/registered-start/session-ccd4/replay.py --candidate ../candidate --formal . --result "$result"
           echo 0 > "$result/research.exit"
       - name: Upload the compiler and checker receipts
         if: always()

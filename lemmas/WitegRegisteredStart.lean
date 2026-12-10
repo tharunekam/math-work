@@ -78,7 +78,7 @@ theorem initial_state {n w z : ℕ} (unit : Erdos1052.IsUnitaryPerfect n)
     have reg := OrdinaryProduct.from_registered unit rep wlo whi zlo forced binary
     have own : (Q.map d).prod = ∏ p ∈ remaining n w z, d p := sorted_product _ _
     have primes : Q.prod = ∏ p ∈ remaining n w z, p := by
-      simpa only [List.map_id_fun] using sorted_product (remaining n w z) id
+      simpa only [List.map_id_fun,id_eq] using sorted_product (remaining n w z) id
     rw [own,primes]
     exact reg
   refine ⟨(remaining n w z).sortedLT_sort,distinct,pool,ledger,?_⟩
@@ -90,9 +90,10 @@ theorem initial_state {n w z : ℕ} (unit : Erdos1052.IsUnitaryPerfect n)
   have rb : 1 < r ∧ r < 31 ∧ Nat.Coprime r 2 := by
     rcases rvals with rfl|rfl|rfl|rfl <;> decide
   obtain ⟨_,_,form⟩ := WitegStripSupport.split_successor hw2 hz2 hzw even
-  apply WitegSaturatedLedger.no_small_divisor rb.1 rb.2.1 rb.2.2
+  refine WitegSaturatedLedger.no_small_divisor rb.1 rb.2.1 rb.2.2
     (w := w) (z := z) (tags := tags) (pending := Q) (d := d)
     (k := (p+1).factorization 2) (i := (p+1).factorization w) (j := (p+1).factorization z)
+    ?_ ?_ ?_ ?_ ledger hp ?_
   · intro q hq
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hq
     rcases hq with rfl|rfl <;> omega
@@ -103,8 +104,6 @@ theorem initial_state {n w z : ℕ} (unit : Erdos1052.IsUnitaryPerfect n)
     · exact (Nat.dvd_prime hz).mp
   · exact fun q hq => (pool q hq).2
   · exact fun q hq t => (Nat.dvd_prime (pool q hq).1).mp
-  · exact ledger
-  · exact hp
   · simpa only [Nat.mul_assoc] using form
 
 #print axioms initial_state
