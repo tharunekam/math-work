@@ -29,7 +29,7 @@ theorem coupledChord_axis_sum_unit {F : Type*} [Field F]
     (a+c)*(b+d) ≠ 0 ↔ (a ≠ 0 ∧ d ≠ 0) ∨ (c ≠ 0 ∧ b ≠ 0) := by
   rcases mul_eq_zero.mp h₁ with ha | hb <;>
     rcases mul_eq_zero.mp h₂ with hc | hd <;>
-    simp_all [mul_ne_zero_iff]
+    simp_all
 
 /-- A first-component witness and a second-component witness suffice to
 find a mixed unit norm in an antipodal palette in odd characteristic. -/
