@@ -152,7 +152,7 @@ theorem fourBall_card {n : ℕ} {R U : Fin n → Fin n → Bool}
     intro hx
     exact (known x hx).1 rfl
   have nc : (insert x K).card = 7 := by
-    rw [card_insert_of_not_mem xx, kc]
+    rw [card_insert_of_notMem xx, kc]
   let F := K.biUnion (upperFront U x K)
   have fc : 24 ≤ F.card := by
     have hf := partial_hall h inc x K K (Subset.refl K) known
