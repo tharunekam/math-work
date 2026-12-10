@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "session": "sess-20261210-0111-c022",
+  "reviewer": "/root/swarm_audit",
+  "observed_at_utc": "2026-12-10T01:56:29Z",
+  "verdict": "PASS",
+  "scope": "Independent exact-source review of the native current-stock verification driver; this is not a new compiler verdict, root theorem proof, or upstream acceptance.",
+  "files": [
+    {
+      "path": "verification/erdos138/session-c022/driver.py",
+      "sha256": "43b33143134165f5031174914c68f5d154b13d86247986768440f637c7acfaf2"
+    },
+    {
+      "path": "verification/erdos138/session-c022/config.json",
+      "sha256": "8ed41b13b381048ef4c428b3a5c0e701d72a12e225be280a6f584b16541a0403"
+    }
+  ],
+  "base": "50e65bde601b00d271f09bd522eeb4759e00688f",
+  "candidate": "7def0ab427ac865bd3b0d20ca2334b6d915de985",
+  "candidate_tree": "a831b6e738c9a6c919e89599280ce75cb7fde356",
+  "refreshed_head": "e1d07d7c8ffe9bb4af9bde4b8741b6494f08f34e",
+  "trusted_blobs": {
+    "tools/check.sh": "84414348e06261a37e47ac0973cc387e8e8ec182",
+    "tools/proof_checkout.py": "a76434322d636a059bee6892d474ebcd23d03242",
+    "tools/oma_guard.lean": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+    "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+    "data/catalog.json": "9c9b1d20803851094031450fef9edfa7c1ff393a"
+  },
+  "source_bindings": [
+    {
+      "path": "reductions/Erdos138.erdos_138.variants.upper.R2.H2.R1.lean",
+      "blob": "8b86cfaada4250575c18bb502921ed79ab307858",
+      "sha256": "94c5caf87b3c6ae561ea381284f6f07e1064bceafbdfa9e8308b6619f8eb5f44",
+      "bytes": 8783,
+      "type": "reduction",
+      "theorem": "OMA.R_Erdos138_erdos_138_variants_upper_R2_H2_R1.main",
+      "target": "OMA.R_Erdos138_erdos_138_variants_upper_R2.H2",
+      "imports": "OMAReductions.R_Erdos138_erdos_138_variants_upper_R2",
+      "hypotheses": 4,
+      "prerequisite": {
+        "path": "reductions/Erdos138.erdos_138.variants.upper.R2.lean",
+        "blob": "f6d591ff53fe0549f56226298e4c16884b015b44"
+      }
+    },
+    {
+      "path": "proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H1.lean",
+      "blob": "50910431442fa47c2521a290a18c60cf9b357f02",
+      "sha256": "9e74db73bd8ccebacc415c8edc0cf19929658139874ea2352f85c9298178549e",
+      "bytes": 50941,
+      "type": "step",
+      "theorem": "OMA.solution",
+      "target": "OMA.R_Erdos138_erdos_138_variants_upper_R2_H2_R1.H1",
+      "imports": "OMAReductions.R_Erdos138_erdos_138_variants_upper_R2_H2_R1",
+      "prerequisite": {
+        "path": "reductions/Erdos138.erdos_138.variants.upper.R2.H2.R1.lean",
+        "blob": "8b86cfaada4250575c18bb502921ed79ab307858"
+      }
+    },
+    {
+      "path": "proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H3.lean",
+      "blob": "688b5a04ca3f326c258c66fd3fe7814b554d219e",
+      "sha256": "eaf48591d146ab65a0fde475b82d448797f73be99539cde97910088f372909d8",
+      "bytes": 8401,
+      "type": "step",
+      "theorem": "OMA.solution",
+      "target": "OMA.R_Erdos138_erdos_138_variants_upper_R2_H2_R1.H3",
+      "imports": "OMAReductions.R_Erdos138_erdos_138_variants_upper_R2_H2_R1",
+      "prerequisite": {
+        "path": "reductions/Erdos138.erdos_138.variants.upper.R2.H2.R1.lean",
+        "blob": "8b86cfaada4250575c18bb502921ed79ab307858"
+      }
+    },
+    {
+      "path": "proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H4.lean",
+      "blob": "3e532310b69a428921f6edeb9e2ce1abd1f505e2",
+      "sha256": "7bd81555992315500a700f779f592ff3e38225dbca1d0709b9e7d36dc866afaf",
+      "bytes": 422149,
+      "type": "step",
+      "theorem": "OMA.solution",
+      "target": "OMA.R_Erdos138_erdos_138_variants_upper_R2_H2_R1.H4",
+      "imports": "OMAReductions.R_Erdos138_erdos_138_variants_upper_R2_H2_R1",
+      "prerequisite": {
+        "path": "reductions/Erdos138.erdos_138.variants.upper.R2.H2.R1.lean",
+        "blob": "8b86cfaada4250575c18bb502921ed79ab307858"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "Immutable source and target bindings",
+      "status": "PASS",
+      "detail": "The four Git blobs were independently fetched from the immutable fork commit. Imports and final theorem/target declarations match config. Byte, SHA256 and Git blob identities are asserted before and after checking; original source attribution is preserved by exact byte identity."
+    },
+    {
+      "name": "Current trusted checker and statement guard",
+      "status": "PASS",
+      "detail": "Configured check.sh, proof_checkout.py, oma_guard.lean, lint.py, oma_stage.lean and catalog blobs match independent current-main reads. The unchanged stock checker inserts its original guard and authenticates the final axiom report by nonce and exact message position. Driver snapshots all tools/data and checks them unchanged before and after each stock call."
+    },
+    {
+      "name": "Dependency order",
+      "status": "PASS",
+      "detail": "The reducer is checked as the sole addition to pinned canonical base. Only its accepted local commit becomes parent for H1, H3 and H4. Each sibling gets a separate sole-file child of that accepted reducer; exact HEAD^1 and changed-file assertions are enforced."
+    },
+    {
+      "name": "Official staging",
+      "status": "PASS",
+      "detail": "The unmodified proof_checkout.py reads HEAD^1. Driver checks exact prerequisite blob in that parent, in the materialized canonical source and in the staged imported Lean source after checking. This agrees with the unmodified oma_stage.lean behavior, which indexes HEAD but may reuse materialized files."
+    },
+    {
+      "name": "Exact four-file acceptance",
+      "status": "PASS",
+      "detail": "Each file requires stock exit 0, verdict accepted, ok true, errors [], exact file/type/theorem/target/import, original standard-axiom acceptance reason and statement-guard confirmation. Reduction requires exactly four hypotheses. Overall acceptance is assigned only after all four files pass and package/source integrity checks finish."
+    },
+    {
+      "name": "Child file kind correction",
+      "status": "PASS",
+      "detail": "Before execution, the author corrected the three child config types and driver ordering from proof to step. Independent diff confirms only those four scalar changes. Current lint.py labels these registered child proofs step. The original draft expectation would reject valid results; the correction matches stock metadata without changing checker logic."
+    },
+    {
+      "name": "Toolchain and package integrity",
+      "status": "PASS",
+      "detail": "Native lean and lake-env lean versions must agree and contain Lean4.33.1 plus compiler commit819816b2e0a3bf405af45ae5c7af2491d8f5bee6. FormalConjectures and Mathlib pins are exact; every manifest package revision and tracked source integrity are checked before and after."
+    },
+    {
+      "name": "Native cache isolation",
+      "status": "PASS",
+      "detail": "FormalConjectures source and build are in a new private clone. Only pinned dependency package cache is shared by symlink. No submitted proofs are compiled into a shared source overlay. The shared template must have the exact pin and clean tracked sources before cloning."
+    },
+    {
+      "name": "Environment exclusions",
+      "status": "PASS",
+      "detail": "Driver refuses OMA_NO_LOCAL_CHECKS and unexpected inherited template/compiler path overrides. It uses the ordinary stock OMA_FC and OMA_CHECK_GIT_SOURCE interfaces without changing trusted tool source."
+    },
+    {
+      "name": "Failure preservation",
+      "status": "PASS",
+      "detail": "Original stdout/stderr, per-command exit codes, verdict JSON and hashes are retained. Failure sets a failed receipt. A reducer failure blocks all children; child failures prevent final accepted state."
+    },
+    {
+      "name": "Publication and launch scope",
+      "status": "PASS",
+      "detail": "Driver performs local Git overlays only, with no push, ref update, PR mutation or hosted dispatch. No hosted workflow was launched for this verification."
+    }
+  ],
+  "validation_limits": [
+    "This review inspected the executable source and configuration and checked their final SHA256 hashes locally; it did not run the stock checker.",
+    "Python syntax and JSON parsing were reported successful by the driver author; no broad optional test suite was added.",
+    "Any later edit to driver/config invalidates these exact source bindings until reviewed.",
+    "Expected warnings remain in raw stock logs. This review does not convert historical acceptance into current acceptance."
+  ]
+}
