@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 20,
   "previous_checkpoint": "70329664e95bf45e67e49f0945fd51f04a3388ee",
-  "coordination": "G20 lease expired at 2026-12-10T04:27:24.813160Z. Actual stock planner run 48473305648 acquired G21 (registry commit 6e2c11358acecf5e35ee663b72eee8de3bf05268); live registry revision 5860 confirmed designated run_id, work phase and expiry 2026-12-10T06:07:25.241485Z. Legacy control revision 1792. Heartbeat must use stock planner with exact generation guard.",
+  "coordination": "G21 confirmed live at operations revision 5862, legacy control 1792, lease expires 2026-12-10T06:26:38.078726Z. Prior checkpoint heartbeat readback 11761f14ecc2eaecaa88b56c161d7c7699e5662d. Guarded stock-planner renewal to be requested for this state; no extension assumed without actual readback.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -323,6 +323,36 @@
         "current_matches": true
       },
       "root": "Public site open; canonical exact root path on main returns 404. No new proof-only submission. W103 existing dependency preserved. Signed API endpoints inaccessible; W121 owner compile failure and independent compile success confirmed read-only."
+    },
+    "g21_surplus_dichotomy": {
+      "prior_shifted_surplus": "aa132e2655692eb3c7f6c5f60b154bbaf7a71e73",
+      "proof": "166129c6897d87ecbb51af2fed0a97b62d4a8f4a",
+      "proof_path": "research/math-fleet/workers/w9061569/surplus_dichotomy.md",
+      "source": "88a434abc117721d5db741aaa3118c9cde78897b",
+      "source_blob": "c23f73a013feea6b1d7d069420c7adf4206d07ba",
+      "source_sha256": "dd1e4b5846df42633f4db86d388a0a16dfc8d1bf92a49b2009767e642d7b4ebd",
+      "checker_workflow": "cf96ff9719b4d631c45f8043b2d78903381063c8",
+      "checker_run": 48480841070,
+      "job": 148927758594,
+      "receipt_commit": "94525ae161b7bd015be156d58f75ea20ad88df05",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g21/surplus-dichotomy-receipt.json",
+      "audit_source": "1588ccf6968e626b608acd744f87e2a453d41d28",
+      "audit_blob": "61370abbc6415c0477202af300929cd65fff05bb",
+      "audit_sha256": "199fce148c8770e8ed9c1fbc9a8ccf60805f6b36decbe3ea3d3ad46148a19c34",
+      "audit_result_sha256": "4a252df8e230e7d5b28770eb283d616d536ac88c7107fbff0020818eb7f348c1",
+      "audit": {
+        "actual_controls": 22,
+        "irregular_controls": 11,
+        "supporting_line_graph_checks": 164,
+        "coefficient_checks": 85900,
+        "finite_excluded_histograms": 77367,
+        "uniform_threshold_checks": 77367,
+        "integer_square_checks": 3131,
+        "dichotomy_checks": 28496,
+        "repeat_byte_identical": true
+      },
+      "scope": "For N=q²+q+1−t, C degree q, O degree q+1, c=(t+1)(q−t)+s, fixed even t>=2, odd s>=1, t³=o(q), ts²=o(q): one heavy z=h−(t+1)1_O, all its original neighbors in C, all others O(ts). For s<=t²+1, a=floor((s−1)/(t+1)), P=(t+1)(a(a+1)−t²)+2(t−a)(s−1)<0, no histogram at any even q>=100(t+1)^5. Excluded odd s reach t²−t^(3/2)+O(t); t=4 up to 13, t=100 up to 9141. For t>=4 min-degree assumption makes two-degree cap automatic. This is a conditional near-projective edge-count improvement; neither universal forbidden orders nor exact H2 scale. Full graph proof mathematical, five auxiliary declarations kernel accepted.",
+      "publication": "Immutable H2/H3 landing receipts reconfirmed; fresh canonical reads returned HTTP 429. Root canonical path on main returns 404, public site open. W121 owner failure and independent success unchanged. Signed API endpoints inaccessible. No duplicate or submission."
     }
   },
   "results": [
@@ -344,12 +374,13 @@
     "G19: hollow parity gap E>=2 for integer mean q odd and odd sum of weights; excludes odd saturated affine cells, but not all leaves.",
     "G19: residual propagation lower and upper bounds on second Gram image; deterministic switched regular leaves pass all rounded indicator cuts and previous parity gap while failing near-saturation energy. All fixed H2 offsets; no universal nonexistence.",
     "G20: exact near-saturated partition pairing and stability. B=0 enforces paired mandatory cells, B>0 bounds unpaired count by 2B and positive mass by B(B+2)/4. Infinite prescribed cycle/star leaves at every H2 offset pass all rounded cuts and parity but violate pairing. No root proof.",
-    "G21: Trace-compatible forced Krylov restriction determines rational partial root and exact free trace set. N=18 example independently admits a trace-zero rational root with correct row sum and integral characteristic polynomial and admits all integral residual moment constraints, but joint feasibility fails. N=20 irregular degree-only walk reconstruction uniquely forces trace 2, without sparse weights. Energy-four affine trade at N=28 excludes a prescribed regular leave despite all signed rounded and prior numerical incidence constraints. Exact local collision clique decomposition and bounded-energy coefficients apply to arbitrary graphs. No universal forbidden-order proof."
+    "G21: Trace-compatible forced Krylov restriction determines rational partial root and exact free trace set. N=18 example independently admits a trace-zero rational root with correct row sum and integral characteristic polynomial and admits all integral residual moment constraints, but joint feasibility fails. N=20 irregular degree-only walk reconstruction uniquely forces trace 2, without sparse weights. Energy-four affine trade at N=28 excludes a prescribed regular leave despite all signed rounded and prior numerical incidence constraints. Exact local collision clique decomposition and bounded-energy coefficients apply to arbitrary graphs. No universal forbidden-order proof.",
+    "G21: new light/heavy surplus dichotomy using prior row-product and private-pair bound, unique heavy vertex with all neighbors of degree q even for t³=o(q), ts²=o(q). Discrete supporting line excludes P(t,s)<0 profiles uniformly at q>=100(t+1)^5, improving the edge bound by ~t²/2 for growing shifts. Exact 77,367 finite certificates and uniform checks, genuine graph controls; five Lean declarations passed. Root remains open."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "last_observed_utc": "2026-12-10T04:53Z",
+    "last_observed_utc": "2026-12-10T05:44Z",
     "leave_parity": {
       "run": "https://github.com/tharunekam/math-work/actions/runs/47722319188",
       "job": 146312572935,
@@ -445,13 +476,21 @@
       "declarations": 6,
       "source_blob": "1ca47c864df629022d0212c7dd4db858beb58dd7",
       "receipt": "verification/g21/residual-trace-receipt.json"
-    }
+    },
+    "g21_surplus_dichotomy": {
+      "run": 48480841070,
+      "job": 148927758594,
+      "status": "success",
+      "declarations": 5,
+      "source_blob": "c23f73a013feea6b1d7d069420c7adf4206d07ba",
+      "receipt": "verification/g21/surplus-dichotomy-receipt.json"
+    },
+    "revalidated_original_and_g21": "Actual logs and immutable/current bytes compared for ten original and twelve repaired ResidualMoments/ResidualTrace declarations; all success. KrylovUnique earlier archive and job success confirmed; other recent ModularWalk and ShiftedSurplus checker verdicts not retrieved, do not duplicate."
   },
   "next_action": [
-    "Confirm actual G21 registry checkpoint heartbeat or acquire after expiry with stock planner; respect intervening ownership.",
-    "Use degree-only forced Krylov subspace and trace/diagonal bounds to constrain arbitrary irregular minimum-degree profiles, not just prescribed Gram candidates.",
-    "Seek low-energy signed incidence vectors at selected Ramsey orders and even-degree joint trace-compatible separating examples; distinguish universal nonexistence from prescribed leaf exclusion.",
-    "Keep all verified kernel receipts, no duplicate checker or publisher dispatch; follow existing W103 intake and genuine H2/H3/W121 disposition changes only."
+    "Verify actual guarded heartbeat and fresh registry ownership; use stock planner to acquire only if expired and allowed.",
+    "Extend unique-heavy argument to broader near-extremal profiles or force structural restrictions in general min-degree Ramsey-scale witnesses; handle regular witnesses separately. Current theorem at near-projective orders, not exact H2 universal forbidden orders.",
+    "Reconcile the existing ShiftedSurplus and ModularWalk checker jobs without duplicate dispatch; keep source bytes and receipts. Preserve W103 dependent intake and existing H2/H3/W121 dispositions."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -508,6 +547,6 @@
   },
   "successor": "G21 confirmed at operations revision 5860; same designated run label. Current lease expires 2026-12-10T06:07:25.241485Z unless heartbeat succeeds.",
   "generation": 21,
-  "current_scope": "Joint trace-compatible Krylov reconstruction for arbitrary irregular degree vectors, exact bounded-energy coefficient/collision conditions, energy-four moment elimination and prescribed trace completion. Root remains open.",
-  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/48474317243"
+  "current_scope": "Shifted-order surplus dichotomy for actual irregular two-degree minimum-degree witnesses: unique heavy vertex all of whose neighbors have degree q; discrete supporting-line histogram exclusion, explicit q>=100(t+1)^5 and growing-shift theorem. Root remains open.",
+  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/48480841070"
 }
