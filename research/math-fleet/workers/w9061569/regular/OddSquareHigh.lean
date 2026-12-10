@@ -7,8 +7,9 @@ theorem odd_high_cut_identity (D a N h j E F L S : ℤ)
     (hs : S = (D+1)*h+E)
     (hf : F+L = h*(h-1)-2*a*S+N*a*(a+1)) :
     (D-1)*E+F+L = j*(D+j) := by
-  rw [← add_assoc, add_assoc, hf, hs, hh, hn, hd]
-  ring
+  calc
+    (D-1)*E+F+L = (D-1)*E+(F+L) := by ring
+    _ = _ := by rw [hf, hs, hh, hn, hd]; ring
 
 theorem odd_high_card_cap (D E B : ℤ)
     (hd : 1 < D) (he : 0 ≤ E) (hb : 0 ≤ B)
