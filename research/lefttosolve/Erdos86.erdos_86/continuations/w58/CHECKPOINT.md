@@ -1,3 +1,7 @@
+## 2026-12-10 recovery — weighted signed repair exposure and deletion-mask removal
+
+[Written theorem](adaptive_repair_exposure.md) proves exact full and signed vacancy interactions for arbitrary disjoint repairs, a square-free correction and fractional weighted exposure bound. It removes deletion masks at fixed positive price for independently masked additions, and handles arbitrary bounded repairs with bounded weighted dangerous exposure. Connector-side exact replay {"schema":1,"graphs":{"2":15,"3":2902,"4":24},"repair_checks":687372,"disjoint_pairs":2934930,"face_interactions":2564427,"full_faces":147442,"positive_add_vacancy":219260,"positive_delete_vacancy":224989,"negative_mixed_vacancy":438630,"correction_checks":2934930,"priced_bounds":11739720,"thinning_checks":3789232,"independent_add_pairs":2110561,"independent_add_deletion_bound":2110561,"triple_families":296,"triple_subset_checks":2368}. Q4 and triple families sampled. Pinned replay pending; no new kernel certificate or root proof.
+
 ## 2026-12-10 recovery — EndpointHybrid pinned success
 
 Native run [48618661238](https://github.com/tharunekam/math-work/actions/runs/48618661238) completed successfully, job 149410581179, with four compiled modules and 23 axiom reports including 13 EndpointHybrid declarations. Actual logged receipt and raw job log recovered. Archive ID 16444461142; independent archive and member hash audit still pending. No root verification.
