@@ -95,7 +95,7 @@ with TemporaryDirectory() as temp:
 del os.environ["GH_TOKEN"]
 (results/"reused.json").write_text(json.dumps(reuse,indent=2)+"\n")
 targets = [(m,root/"lemmas"/(m+".lean")) for m in [
-    "ClassifierStripRename","TwinsTree","TwinsBranches","TwinsPath","TwinsCross","TwinsNormalize"]]
+    "ClassifierStripRename","TwinsTree","TwinsBranches","TwinsPath","TwinsCross","TwinsNormalize","TwinsReorder"]]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
     "status": "IN_PROGRESS",
