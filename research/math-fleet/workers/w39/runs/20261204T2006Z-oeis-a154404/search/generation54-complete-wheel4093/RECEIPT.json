@@ -1,0 +1,169 @@
+{
+  "generation": 54,
+  "run_id": "w39-recovery-20261210t2207z",
+  "claim_commit": "16208f49a71ee6e2b6b7ecf6c3e8484120fc0b75",
+  "parent": "b7d90a5c43e6ffaa9dae64ba6e8bdf4319558992",
+  "scope": "Every feasible lift of 1024 selected CRT classes; not entire enclosing interval, not Lean or full conjecture",
+  "interval": [
+    "9000000000000004095",
+    "9999999999999999999"
+  ],
+  "modulus": "13082761331670030",
+  "classes": 1024,
+  "classes_per_parity": 512,
+  "prime_wheel": 4093,
+  "shifts": 3175,
+  "targets": 78269,
+  "tests_per_implementation": 7762131,
+  "distinct_prime_witness_occurrences": 2637230,
+  "indexed_triples": 2643875,
+  "min_distinct": 7,
+  "min_indexed": 7,
+  "counterexamples": 0,
+  "minimizers": [
+    {
+      "n": "9027494391865833379",
+      "witnesses": [
+        [
+          6,
+          20,
+          "9027494385301712951"
+        ],
+        [
+          25,
+          1,
+          "9027494391865758353"
+        ],
+        [
+          37,
+          15,
+          "9027494391831980717"
+        ],
+        [
+          45,
+          22,
+          "9027494299248366569"
+        ],
+        [
+          48,
+          4,
+          "9027494387058306389"
+        ],
+        [
+          51,
+          24,
+          "9027493081596674981"
+        ],
+        [
+          83,
+          7,
+          "8928299538771077453"
+        ]
+      ]
+    },
+    {
+      "n": "9757971473439247435",
+      "witnesses": [
+        [
+          3,
+          5,
+          "9757971473439247391"
+        ],
+        [
+          24,
+          4,
+          "9757971473439201053"
+        ],
+        [
+          36,
+          6,
+          "9757971473424316951"
+        ],
+        [
+          45,
+          24,
+          "9757970182400196941"
+        ],
+        [
+          51,
+          23,
+          "9757971110014622711"
+        ],
+        [
+          51,
+          24,
+          "9757970163170089037"
+        ],
+        [
+          66,
+          10,
+          "9757943695549195351"
+        ]
+      ]
+    }
+  ],
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "commands": [
+    "g++ -O3 -std=c++20 -pthread -Wall -Wextra search.cpp -o search",
+    "/usr/bin/time -p -o search.time ./search > search.log",
+    "g++ -O3 -std=c++20 -pthread -Wall -Wextra audit.cpp -o audit",
+    "for i in 0 1; do /usr/bin/time -p -o audit-$i.time ./audit $i 2 > audit-$i.log; done",
+    "cat audit-{0,1}.tsv | cmp primary.tsv -"
+  ],
+  "exit_status": "all final commands 0; first 4096-class-per-parity run timed out before output, discarded; reduced width to 512 per parity and reran",
+  "wall_seconds": {
+    "primary": 4.72,
+    "audit": [
+      3.06,
+      3.19
+    ]
+  },
+  "audit_shards": [
+    {
+      "shard": 0,
+      "targets": 39315,
+      "tests": 3858003,
+      "witnesses": 1310864,
+      "triples": 1314092,
+      "min": 7
+    },
+    {
+      "shard": 1,
+      "targets": 38954,
+      "tests": 3904128,
+      "witnesses": 1326366,
+      "triples": 1329783,
+      "min": 7
+    }
+  ],
+  "raw_classes_bytes": 17564,
+  "raw_stream_bytes": 37238620,
+  "raw_stream_uploaded": false,
+  "sha256": {
+    "search.cpp": "873728603734e26d735feeff277161c3ee49dc1095180eacbffe707a11207353",
+    "audit.cpp": "10a719f483cd2665e274c51cefcecaa329d0d851156d6a6d4fca5cb1f8545ff1",
+    "classes.tsv": "b0cd862157d432dc72dc36738c96334115b9470e85fa29adfd4cee7c1716dee4",
+    "primary.tsv": "3cb104597890182c2cc18dd2a767acf2d62680c7aba4e007a5fb1dedff1c8234",
+    "concatenated_audit.tsv": "3cb104597890182c2cc18dd2a767acf2d62680c7aba4e007a5fb1dedff1c8234",
+    "audit-0.tsv": "2844385f9a2d3dd22ea83adc24017ae0a34ffbec215d372ab092d7012487e8b4",
+    "audit-1.tsv": "d5cc6a0a7184ebbbcc0802f965f927755909667bf192207976077b43597a0d0b",
+    "search.log": "5c897fc5806354305d3d93fa707cdafe5b5f73bc3bfd4c2bdbd79c70e4ee64c0",
+    "audit-0.log": "2e4dd78a2deb579bcd9b377de9cf23f969d8eb64cfae761dff0f5db8961d0e2b",
+    "audit-1.log": "d980975d70d018d10f71c0055d1cd6f1e50df23bc16b2f33cc0c6ad79a23c645"
+  },
+  "git_blobs": {
+    "search.cpp": "f557fda546b2a7ff3bcbf11636f80f10da5c57f0",
+    "audit.cpp": "8158a5b8f713cff2c7aa50cfe84216d1cf19e7bc"
+  },
+  "root_proved": false,
+  "lean_verified": false,
+  "prior_art": "Generation 53 5266699a03e94dbb9ac3053c937dc9ae86052f85; first twelve prime bases Sorenson–Webster Math. Comp. 86 (2017), 985–1003",
+  "ecpp_reconciled": {
+    "run": 47459347080,
+    "all_ten_jobs_success": true,
+    "artifact": 15907222993,
+    "digest": "68e67f6cf371cb70e4816e0aa987419ca45166565800587f90a83313a00d4f39",
+    "registered_kernel_log": "REGISTERED_TARGET_KERNEL_PASS W39Chain.actual_registered_positive; standard axioms",
+    "scope": "one concrete target; digest metadata and logged archive IDs checked, bytes not downloaded"
+  }
+}
