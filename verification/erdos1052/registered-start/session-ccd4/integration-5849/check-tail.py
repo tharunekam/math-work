@@ -84,11 +84,13 @@ def main():
         if p.returncode:
             print((p.stdout + p.stderr).decode("utf-8", errors="replace"), flush=True)
             raise RuntimeError("Independent kernel replay failed: " + name)
+        require(p.stdout.decode().splitlines() == ["replaying " + name],
+                "Missing exact module replay confirmation: " + name)
     final = {"session": "sess-20261210-0109-ccd4", "candidate_commit": bindings["candidate_commit"],
              "scope": "w = 5849 only", "source_archive_sha256": inputs["archive_sha256"],
              "original_archive_sha256": bindings["original_archive_sha256"],
              "unchanged_modules": 303, "strict_compilations": 305, "independent_kernel_replays": len(results),
-             "kernel_modules": suffix, "verified_object_hashes": 305, "verified_source_hashes": 305,
+             "kernel_modules": suffix, "named_kernel_markers": len(results), "verified_object_hashes": 305, "verified_source_hashes": 305,
              "named_audit_count": len(audits), "required_axioms": {n: audits[n] for n in sorted(REQUIRED)},
              "compiler": receipt["compiler"], "canonical": receipt["baseline"],
              "receipt_sha256": sha(receipt_path.read_bytes()), "accepted": True,

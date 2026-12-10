@@ -25,6 +25,9 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /verification/erdos1052/witeg-forest/registered-5849/
+            /lemmas/WitegRegisteredStart.lean
+            /lemmas/WitegRegisteredBalance.lean
+            /verification/erdos1052/registered-start/session-ccd4/
       - name: Read the unmodified checker and exact ancestral reductions
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -56,6 +59,17 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+      - name: Authenticate and derive the two-adapter source packet
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          builder="candidate/verification/erdos1052/registered-start/session-ccd4/derive-5849.py"
+          auditor="candidate/verification/erdos1052/registered-start/session-ccd4/integration-5849/check-tail.py"
+          python3 -m py_compile "$builder" "$auditor"
+          python3 -I "$builder" --candidate candidate --expected-commit "$GITHUB_SHA" --out "$RUNNER_TEMP/registered-5849-ccd4" | tee result/derivation.log
+          cp -r "$RUNNER_TEMP/registered-5849-ccd4" result/derived-packet
+          python3 -I "$RUNNER_TEMP/registered-5849-ccd4/replay_registered_5849.py" --work "$RUNNER_TEMP/preflight-5849" --official "$GITHUB_WORKSPACE/official" --validate-only | tee result/signature-preflight.log
       - name: Install and verify the exact compiler
         shell: bash
         run: |
@@ -93,16 +107,17 @@ jobs:
           printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n' >> lakefile.toml
           lean --run ../official/tools/oma_stage.lean ../official "$mod" 2>&1 | tee "$result/stage.log"
           lake build "$mod" 2>&1 | tee "$result/parent-build.log"
-      - name: Kernel-check all 305 sources against one environment and audit the exact specialization
+      - name: Strictly compile all 305 sources and independently replay the final twelve modules
         shell: bash
         run: |
           set -euo pipefail
-          packet="$GITHUB_WORKSPACE/candidate/verification/erdos1052/witeg-forest/registered-5849"
+          packet="$RUNNER_TEMP/registered-5849-ccd4"
           replay="$RUNNER_TEMP/registered-5849"
           cd formal
           paths="$(lake env printenv LEAN_PATH)"
           export LEAN_PATH="$(python -c 'import os,sys;print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep) if p))' "$paths")"
           python -u "$packet/replay_registered_5849.py" --work "$replay" --official "$GITHUB_WORKSPACE/official" | tee "$GITHUB_WORKSPACE/result/replay.log"
+          python3 -I "$GITHUB_WORKSPACE/candidate/verification/erdos1052/registered-start/session-ccd4/integration-5849/check-tail.py" --packet "$packet" --work "$replay" --out "$GITHUB_WORKSPACE/result/kernel-tail" | tee "$GITHUB_WORKSPACE/result/kernel-tail.log"
       - name: Collect per-module commands, axiom outputs and status
         if: always()
         shell: bash
@@ -111,7 +126,7 @@ jobs:
           if test -d "$RUNNER_TEMP/registered-5849/receipts"; then
             cp -r "$RUNNER_TEMP/registered-5849/receipts" result/
           fi
-      - name: Preserve the baseline and stock compiler receipts
+      - name: Preserve the full packet, compiler receipts and independent kernel checks
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

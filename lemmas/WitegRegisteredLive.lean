@@ -2,6 +2,8 @@ import WitegRegisteredStart
 import WitegRegisteredBalance
 import WitegGenuineDispatch
 
+/-! Construct the initial abundance-search state from the registered unitary-perfect hypotheses. -/
+
 namespace WitegRegisteredLive
 open WitegForest WitegGenuineDispatch
 

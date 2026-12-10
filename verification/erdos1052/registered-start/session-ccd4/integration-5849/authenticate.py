@@ -113,6 +113,8 @@ def check_research(files, candidate, label, count):
             require(c["exit"] == 0, c["label"])
             for stream in ["stdout", "stderr"]:
                 require(sha(files[c["label"] + "." + stream]) == c[stream + "_sha256"], c["label"])
+        require(files[name + ".kernel.stdout"].decode().splitlines() == ["replaying " + name],
+                "Missing named kernel confirmation: " + name)
     axioms = report["axioms"]
     if label == "balance":
         require(len(axioms) == 8 and axioms["WitegBalance.kernel_strict"] == [], "Named audits")
@@ -122,7 +124,7 @@ def check_research(files, candidate, label, count):
         require(report["theorem"] == "WitegRegisteredStart.initial_state" and set(axioms) == ALLOWED,
                 "Initial-state target")
     return {"theorem": report["theorem"], "commands": 2 * count, "source_hashes": count,
-            "streams_rehashed": 4 * count, "matches_archived_receipt": True,
+            "streams_rehashed": 4 * count, "named_kernel_markers": count, "matches_archived_receipt": True,
             "native_object_hashes": "Runner-reported only; native object files are not in the ZIP."}
 
 def main():
@@ -132,7 +134,7 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     specs = json.loads((Path(__file__).resolve().parent / "archive-bindings.json").read_bytes())
-    require(set(specs) == {"terminals", "balance"}, "Archive set")
+    require(set(specs) == {"terminals", "balance", "initial"}, "Archive set")
     result = {}
     for label, item in specs.items():
         files, report = authenticate(args.archives / (label + ".zip"), item)
