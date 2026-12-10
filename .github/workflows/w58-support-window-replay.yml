@@ -1,11 +1,11 @@
-name: W58 exact positive-price sparse-edit obstruction replay
+name: W58 exact same-axis priced repair closure replay
 on:
   push:
     branches: [verify/w58-support-window-20261208]
     paths:
       - .github/workflows/w58-support-window-replay.yml
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_positive_cross_network_obstruction.js
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_positive_cross_network_obstruction.json
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_same_axis_closure.js
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_same_axis_closure.json
 permissions:
   contents: read
 jobs:
@@ -26,12 +26,12 @@ jobs:
       - name: Check pins and replay exact integer arithmetic
         shell: pwsh
         run: |
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_positive_cross_network_obstruction.js') -ne 'a14baf7c3efedc71c14e12739333a455885ad567') { throw 'source pin mismatch' }
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_positive_cross_network_obstruction.json') -ne '3ea6f6f00dd936924500b52fb3d520762c3d3ca4') { throw 'expected pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_same_axis_closure.js') -ne '6509bfa5f845a53a4f201789c795b800baf0fec1') { throw 'source pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_same_axis_closure.json') -ne '683320342935e0bf8faf99d6a02d40482ecf0c22') { throw 'expected pin mismatch' }
           node --version
           $receipt = Join-Path $env:RUNNER_TEMP 'w58-conflict-degree'
           New-Item -Type Directory $receipt | Out-Null
-          $names = @('priced_positive_cross_network_obstruction')
+          $names = @('priced_same_axis_closure')
           foreach ($name in $names) {
             $source = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.js'
             $expected = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.json'
