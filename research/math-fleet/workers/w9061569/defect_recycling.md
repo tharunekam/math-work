@@ -1,0 +1,22 @@
+# Defect recycling and internal ordinary-leave concentration (G22)
+
+Continuation of positive_fan_reciprocity.md, heavy_neighborhood.md and paired_leave_bound.py. W103 attribution preserved. Actual graph theorem, not the Ramsey root.
+
+Fix even t>=2, odd 1<=s<=t^2+1, integer 2<=u<=t, b=t-u, Q=t(t+1)+tu^2+(2(s-1)-2t^2-3t)u. For all sufficiently large even q, a simple C4-free graph on N=q^2+q+1-t, degrees q,q+1, with |C|=(t+1)(q-t)+s vertices of degree q requires Q>=2(t-2u). For t>=4 the two-degree condition is automatic under minimum degree q.
+
+Use the established heavy vertex theorem at q>=100(t+1)^5. All notation I,m,a,R,ell,H,U,W,M,K0,C0,E0,J_h,J,E,B,D,X from positive_fan_reciprocity.md: W=O minus {v}; v is the heavy vertex, H=N(v) subset C, I=1_C(v), m=q+1-I, a=2e_G(H), U=C minus (H union {v}), z=A1_C-(t+1)1_O, R=sum_W z, ell=|L(v) intersect O|, M=t+s+4s(t+1), K0=t^2+t(1-I)+1-s. J_h={x in W:z_x=0,L(x)={h}}, J=union J_h, E=O minus J, B=2(t+t^2+1-s+tM+1)+2s+2, D=12B^2, X={w:3d_E(w)>=q}. The prior proof gives |X|<=D, L_UO<=R+ell+E0 at q>=max(12,6(t+1+M)+3), E0=D(M^2+t^2+1-s+M+1)+M binom(D,2).
+
+**New internal concentration.** For a leave edge xy with x,y in W, both have degree q+1. For each h in H each has at most one original neighbor in J_h, and neither equals h. If both have one, both belong to B(h)=union_{w in J_h}(N(w) minus {h}), prohibited by the earlier exact fan-block leave theorem for full-degree endpoints. Consequently d_J(x)+d_J(y)<=m. Since d_C(x),d_C(y)<=t+1+M, d_E(x)+d_E(y)>=2(q+1)-2(t+1+M)-m>=2q/3 at the stated threshold. One endpoint lies in X. Light ordinary leave degrees are at most M+1. Thus internal O leave edges satisfy e_O<=D(M+1)+ell, including any incident to heavy O.
+
+**Recycle the defect.** Let Delta_H=sum_H (z-t)(z-t-1), Delta_U=sum_U (z-b)(z-b-1), Delta_W=sum_W z(z-1), Delta=sum of these. The previous exact split ledger is 2e_O+Delta+2u(R+ell)=Qq+w_I with w_I=W'_I(0) from heavy_neighborhood.md. The weighted reciprocity identity includes D0=sum_U(f_y^2-f_y eta_y), CH=sum_H d_h d_U(h), CO=sum_W z_x d_U(x), where f=z-b, eta=d_H(y) in {0,1}, d_h=z_h-t, a_h=d_H(h) in {0,1}. For integer f and eta in {0,1}, 2(f^2-f eta)>=f(f-1), as their difference is f(f+1) or f(f-1), nonnegative. Hence 2D0>=Delta_U. Since d_U(h)=t+d_h-I-a_h, 2[CH-(t-I)(ell-K0)]>=Delta_H. Since d_U(x)>=t+z_x, CO-(t+1)R>=Delta_W. The three previously discarded defects thus sum to at least Delta/2.
+
+Retaining them in the prior weighted inequality gives
+    [t-(1+I)u-Q]q+2uR+(3u-I-1)ell+u(m-a)+Delta/2 <= E0-C0.
+Multiply by 2, substitute the split ledger and internal concentration:
+    [2t-2(1+I)u-Q]q+2uR+(4u-2I-4)ell+2u(m-a)
+      <= 2(E0-C0+D(M+1))-w_I.
+All extra terms nonnegative for u>=2. If Q<2(t-2u), leading coefficient at least 1. Explicit sufficient threshold q>=max(100(t+1)^5,12,6(t+1+M)+3,1+max_{I=0,1}(2(E0-C0+D(M+1))-w_I)), even q. This is conservative.
+
+**Strict separation from ALL earlier positive-fan coefficient choices.** Let r>=8 divisible by four, t=r^2, u=r, b=t-r, s0=t+tb+b/2+1. For s=s0+2j, Q(t,s,r)=4rj. New excludes j<=r/2-2. For any previous coefficient choice w>=1, Q(t,s,w)-t+2w=t(w-r)^2+(4j-r+2)w >=0 whenever j>=r/4. Thus j=r/4,...,r/2-2 yields r/4-1 newly excluded odd histograms (all s<=t^2+1), beyond every previous positive-fan test. No universal forbidden H2 order; no regular case solution.
+
+**Exact audit:** 57 genuine shifted-degree controls, 45 irregular, 236 exact recycled ledgers (128 positive Delta); 109 observed internal concentration controls, but zero with actual nonempty W-W leave edges. A separate generic fan endpoint audit on atlas graphs and the archived 22-vertex McKay control checked 28 genuine equal-degree leave pairs, 16 with an endpoint in a fan block. 2002 integer defect tests, 79280 finite certificates (both heavy types), 43 additional histograms at even t<=80, 124750 square-shift extra checks, 623750 square polynomial checks. Two executions byte-identical. Full standalone local executable and result attached to the conversation, not claimed to be remotely archived as executable bytes. Source SHA256 69bb5c4e0c112acefa1c2bd7b15413b32cc68f2b881b1826e38816bc7b140449; result SHA256 cb46e38251d6617bc7f717bce4c4c8272bc20e8c9c60597a3e39dc458d9c9c3c. Six new auxiliary Lean candidates; no verdict yet. Full graph theorem mathematical, no universal H2 conclusion and no comprehensive literature novelty claim.
