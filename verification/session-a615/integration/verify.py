@@ -117,8 +117,8 @@ with TemporaryDirectory() as temp:
         assert digest(root / "lemmas" / (module + ".lean")) == reused[module]["source_sha256"]
 (out / "reused.json").write_text(json.dumps(reused, indent=2) + "\n")
 excess = root / "research/math-fleet/workers/w878/excess"
-chosen = [(m, excess / (m+".lean")) for m in ["Excess","Geometry","RootCounts","RootMoments"]]
-chosen.extend((m, root / "lemmas" / (m+".lean")) for m in ["ClassifierDistanceBalance","ClassifierDistanceBudget","ClassifierRemainingTarget"])
+chosen = [(m, excess / (m+".lean")) for m in ["Excess","Geometry","RootCounts"]]
+chosen.extend((m, root / "lemmas" / (m+".lean")) for m in ["ClassifierRemainingTarget","RootMoments","ClassifierDistanceBalance","ClassifierDistanceBudget","ClassifierRootDistance"])
 for module,source in chosen:
     shutil.copy2(source, out / source.name)
     try:
