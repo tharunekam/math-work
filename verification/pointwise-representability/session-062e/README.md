@@ -1,8 +1,14 @@
 # Prime/order support for the A308734 finite sieve
 
-**Verified: generic semantics and the complete 575-row numerical certificate. Pending: the corrected bridge and shifted application.** [Run 48455356191](https://github.com/tharunekam/math-work/actions/runs/48455356191) accepted the first two modules at [b49295b5](https://github.com/tharunekam/math-work/commit/b49295b50b185331cd9daf56d81d08cae72fe780). [Numerical acceptance](table-acceptance.json) · [All 40 command hashes and actual diagnostics](failed-48455356191/independent-hash-audit.json) · [Raw evidence](failed-48455356191/) · [Current verification record](pending-run.json).
+**All four support modules passed and are released.** The [successful job](https://github.com/tharunekam/math-work/actions/runs/48458007446/job/148850937510) ran on [the exact four-source commit](https://github.com/tharunekam/math-work/commit/2b095be5f18603ee89db77b6b7f2cd3231d5b148). Strict compilation, 22 named type and axiom reports, and four fresh kernel replays passed. The allowed axiom set was limited to `propext`, `Classical.choice` and `Quot.sound`.
 
-That check failed only when compiling the bridge. The new proof substitutes the modulus equality before introducing dependently typed residues in three affected proofs. All seven bridge statements are unchanged. The updated verifier adds the four shifted application declarations. No acceptance of either new file is inferred until its own gates pass. The registered H2 and root remain open.
+[Verification summary](accepted-48458007446/verification.json) · [Machine receipt](accepted-48458007446/receipt.json) · [Complete job log](accepted-48458007446/job.log) · [Independent archive check](accepted-48458007446/archive-manifest.json)
+
+The original 9,236,082-byte ZIP matched SHA-256 `50e27ba0b1fa9e239f63b1b64c0fc3fb33f1d6c837a55a7da19560d5c569e352`. It passed integrity checks. The audit verified all 52 outputs of 26 successful commands, four Lean sources, four compiled objects and both verifier files. The receipt extracted from the job log matched the copy inside the archive.
+
+**What this establishes.** For each fixed input and column, the finite prime tests can be enforced by excluding one residue per prime. The shift by two preserves the count of distinct indices and gives positive residuals under the endpoint inequality, conditional on `Counted M R`. The four modules do not construct this count. The registered H2 and universal conjecture remain open.
+
+The earlier [partial run](failed-48455356191/) accepted the two dependencies and returned three bridge errors. [The repair](bridge-repair.json) substitutes the proven order before introducing the dependent residue values. It changed no theorem statements.
 
 Session: `sess-20261210-0106-062e`. Read [SWARM_STATE.md](../../../SWARM_STATE.md) for current claims, releases and subsequent verification results.
 
@@ -63,7 +69,7 @@ p.Prime ∧ 7 ≤ p ∧ p ≤ 9239 ∧ p % 4 = 3 ∧
 | `SunPrimeOrderData062e.rows_complete` | Every prime `p` in the stated interval with `p % 4 = 3` occurs in a row. |
 | `SunPrimeOrderData062e.prime_order_table` | Gives an equivalence between being such a prime and belonging to a row whose modulus is the actual order of `9` in `ZMod p`. |
 
-The source contains ordinary Lean primality proofs, modular-power certificates and order-minimality arguments. The generator and external arithmetic audits are supporting evidence; compiler and kernel acceptance remain required.
+The source contains ordinary Lean primality proofs, modular-power certificates and order-minimality arguments. The generator and external arithmetic audits are supporting evidence; the completed compiler and kernel checks are recorded above.
 
 The literal ordered input comes from `SunPeelingCertificateA639.rows` in Git blob `3e67bacbc0da6ef5c2b9d0697bfe3b4f288696d0`. The generator authenticates that blob before extracting the rows. Reproduction of the input list is a source-bound provenance check. The current bridge joins this session's two modules; it does not yet establish a Lean equality between independently named row definitions in the a639 and 062e modules.
 
@@ -193,6 +199,6 @@ node verification/pointwise-representability/session-062e/generate-prime-order.m
 
 [Native Node CLI reproduction](node-reproduction.json) obtained the exact 338,721-byte numerical file from that authenticated input. The generator verifies the input blob before parsing its list and emits ordinary Lean proof terms/tactics. Retain all rows and their order when comparing the regenerated output.
 
-For continuation, read the latest ledger and current run metadata, then inspect the exact source-bound receipt before changing any status. On a genuine diagnostic, repair only the owned source or verifier defect, retain the theorem contract and strict gates, and record the new exact source commit. On success, archive the actual per-module and aggregate receipts before releasing the relevant claims. Any unfinished claim must be released with the exact remaining diagnostic or goal and the immutable source/run references.
+For integration, use [the downstream contracts](application.md) and the exact accepted source hashes above. Preserve the count and feasibility hypotheses. The [registered-target audit](registered-target-gap-audit.md) describes the remaining pointwise obligations.
 
 The native workspace was repeatedly interrupted. A recovered sparse Git clone supported pulls and independent source regeneration. The Lean archive was authenticated locally but extraction was interrupted. Rely on the linked hosted receipts for formal verification.
