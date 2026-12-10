@@ -28,6 +28,8 @@ theorem singleton_choice_balance (P X : Finset A) (Q Y : Finset B)
     simpa only [inter_eq_right.mpr hx] using card_sdiff_add_card_inter P X
   have hq : (Q \ Y).card + Y.card = Q.card := by
     simpa only [inter_eq_right.mpr hy] using card_sdiff_add_card_inter Q Y
+  change ((P \ X) ×ˢ (Q \ Y)).card + X.card * Q.card + P.card * Y.card =
+    P.card * Q.card + X.card * Y.card
   rw [card_product, ← hp, ← hq]
   ring
 
@@ -43,7 +45,7 @@ theorem singleton_codes_balance (S : Finset Z) (P : Finset A) (Q : Finset B)
   have h := sum_congr (s₁ := S) (s₂ := S) rfl
     (fun z hz => singleton_choice_balance P (X z) Q (Y z) (hx z hz) (hy z hz))
   simp only [sum_add_distrib, sum_const, nsmul_eq_mul] at h
-  simpa only [singletonCodes, card_sigma] using h
+  simpa [singletonCodes, card_sigma] using h
 
 variable {V W : Type*} [Fintype V] [DecidableEq V] [DecidableEq W]
 
