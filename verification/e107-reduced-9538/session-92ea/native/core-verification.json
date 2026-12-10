@@ -1,0 +1,57 @@
+{
+  "session": "sess-20261210-0026-92ea",
+  "scope": "Compiler and independent kernel replay of the exact Init-only numerical dependency closure. No finite range or registered target proof is claimed.",
+  "source_sha256": "c2572f062095f526b796905d814412dc4bbe64bb05d8364a912a81daa799f7e0",
+  "object_sha256": "f1780ce76b1fbbd40a8c4d792c70323fb39d6d880189cff8f959e078ac54a275",
+  "source_binding_sha256": "be1c89935c12dc80b017d6c131cc7457ce45cb912df1d5d12a2481bba2b35e74",
+  "toolchain": {
+    "version": "Lean 4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "official_archive_url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+    "archive_bytes": 570405234,
+    "archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "release_manifest_sha256": "8f17fe9ee50e5901169e29d71ccdb155a74a856a7f5e92d186400ecf06e3c05a",
+    "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "leanchecker_binary_sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0",
+    "retained_runtime_pages_bytes": 788668416
+  },
+  "execution": {
+    "environment": "LEAN_PATH points to core-input; LEAN_SYSROOT/PATH/LD_LIBRARY_PATH point to the exact verified official runtime. Runtime .so and Init files are sealed memfd-backed identical release bytes.",
+    "compiler": {
+      "argv": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "-M1800",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "ExactCore.olean",
+        "ExactCore.lean"
+      ],
+      "exit_code": 0,
+      "observed_stdout": "EXACT CORE EXIT 0",
+      "log": "core-compiler.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent_kernel": {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "ExactCore"
+      ],
+      "exit_code": 0,
+      "observed_stdout": "EXACT CORE KERNEL EXIT 0",
+      "log": "core-kernel.log",
+      "log_sha256": "4b6cbcc34609ecc404108bba59ca959d699b008cd774ee5b1086fc8836df5435"
+    },
+    "timing": "Elapsed time and RSS were not captured for these first two commands; later range commands use an instrumented runner."
+  },
+  "remaining": [
+    "Four finite range compiler and independent kernel checks",
+    "Named finite theorem axiom reports",
+    "Canonical five-file stock acceptance on the exact registered targets",
+    "Fresh clean submission-branch check and duplicate audit before any upstream PR"
+  ]
+}
