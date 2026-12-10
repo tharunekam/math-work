@@ -37,8 +37,10 @@ theorem concurrent_affine (f g h : F → F)
     rw [addf x y]
     abel
   · intro x
+    change f x = (f x - f 0) + f 0
     abel
   · intro z
+    change h z = (f z - f 0) + f 0 + g 0
     rw [hf z]
     abel
 
