@@ -1,0 +1,19 @@
+{
+  "name": "sdk-extract",
+  "started": 1796868816.8485348,
+  "cmd": [
+    "python3",
+    "-u",
+    "-c",
+    "import urllib.request,hashlib,json,pathlib,subprocess,tarfile,threading,shutil,os,time\nurl=\"https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst\"\nsha=\"890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235\"\ndest=pathlib.Path(\"sdk\");dest.mkdir(exist_ok=True)\nout={\"url\":url,\"expected_sha256\":sha,\"bytes\":0,\"kept\":{},\"omitted\":{}}\nwith urllib.request.urlopen(url,timeout=120) as r:\n print(\"HTTP\",r.status,r.headers.get(\"Content-Length\"),flush=True)\n z=subprocess.Popen([\"zstd\",\"-dq\",\"-c\"],stdin=subprocess.PIPE,stdout=subprocess.PIPE)\n h=hashlib.sha256()\n def stream():\n  while True:\n   b=r.read(1024*1024)\n   if not b:break\n   h.update(b);z.stdin.write(b);out[\"bytes\"]+=len(b)\n   if out[\"bytes\"]%(64*1024*1024)==0:print(\"downloaded\",out[\"bytes\"],\"free\",shutil.disk_usage(\".\").free,flush=True)\n  z.stdin.close()\n th=threading.Thread(target=stream);th.start()\n with tarfile.open(fileobj=z.stdout,mode=\"r|\") as tar:\n  for m in tar:\n   n=m.name.split(\"/\",1)\n   if len(n)<2:continue\n   p=n[1];assert not p.startswith(\"/\") and \"..\" not in p.split(\"/\")\n   keep=not (p.startswith(\"src/\") and not p.startswith(\"src/lean/Init/Data/Nat/\") or p.endswith(\".a\"))\n   group=p.split(\"/\")[0]+\":\"+(\".\".join(p.split(\".\")[-2:]) if p.endswith((\".private\",\".server\")) else pathlib.Path(p).suffix)\n   rec=out[\"kept\" if keep else \"omitted\"];rec[group]=rec.get(group,0)+m.size\n   if keep:\n    m.name=p\n    if m.islnk():m.linkname=m.linkname.split(\"/\",1)[-1]\n    tar.extract(m,dest,filter=\"data\")\n z.stdout.read();th.join();assert z.wait()==0\n out[\"sha256\"]=h.hexdigest();assert h.hexdigest()==sha,h.hexdigest()\n out[\"extracted\"]=True\npathlib.Path(\"sdk-manifest.json\").write_text(json.dumps(out,indent=2))\nprint(\"verified\",sha,out[\"bytes\"],\"kept\",sum(out[\"kept\"].values()),\"omitted\",sum(out[\"omitted\"].values()),\"free\",shutil.disk_usage(\".\").free,flush=True)\n"
+  ],
+  "cwd": "",
+  "exit": 0,
+  "pid": 29,
+  "finished": 1796868848.2513344,
+  "stdout_bytes": 448,
+  "stdout_sha256": "edd45bb674a5fa8b6dc5aa25ac4055057b3eae285ba32f649fce4cabc49a3074",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "inherited host environment"
+}

@@ -1,0 +1,46 @@
+import lemmas.EndpointGapInvolution3727
+import lemmas.AssignedHorizonWeightCCA8
+import lemmas.WeightedSidonBridgeC022
+import lemmas.AssignedProxyWeightCCA8
+import lemmas.AssignedHorizonMassCCA8
+
+/-! Fresh named axiom census for the weighted-horizon research support modules. -/
+
+#print axioms EndpointGapInvolution.lowerMark
+#print axioms EndpointGapInvolution.upperMark
+#print axioms EndpointGapInvolution.difference
+#print axioms EndpointGapInvolution.le_cutoff
+#print axioms EndpointGapInvolution.separated
+#print axioms EndpointGapInvolution.exchange
+#print axioms EndpointGapInvolution.injective_on_remote
+#print axioms EndpointGapInvolution.rising_fixed_midpoint_inj
+#print axioms EndpointGapInvolution.falling_fixed_midpoint_inj
+#print axioms EndpointGapInvolution.fixed_iff
+#print axioms EndpointGapInvolution.fixedKey_injective
+#print axioms EndpointGapInvolution.marked_outer_pair_eq_of_sum_eq
+#print axioms EndpointGapInvolution.fixed_cross_midpoint_ne
+#print axioms AssignedHorizonWeightCCA8.assigned_horizon_weight
+#print axioms AssignedHorizonWeightCCA8.consistent_gap_weight
+#print axioms WeightedSidonBridgeC022.marked_gap_endpoints
+#print axioms WeightedSidonBridgeC022.product_sum_injective
+#print axioms WeightedSidonBridgeC022.product_sum_injOn
+#print axioms WeightedSidonBridgeC022.tagged_remote_gap_injOn
+#print axioms WeightedSidonBridgeC022.tagged_remote_gap_injective
+#print axioms AssignedProxyWeightCCA8.proxy_weight_upper
+#print axioms AssignedProxyWeightCCA8.proxy_weight_lower
+#print axioms AssignedProxyWeightCCA8.assigned_proxy_weight
+#print axioms AssignedProxyWeightCCA8.consistent_gap_proxy_weight
+#print axioms AssignedProxyWeightCCA8.consistent_gap_sqrt_proxy
+#print axioms AssignedProxyWeightCCA8.horizon_index_bounds
+#print axioms AssignedProxyWeightCCA8.horizon_index_le_and_dvd
+#print axioms AssignedProxyWeightCCA8.horizon_index_unique
+#print axioms AssignedHorizonMassCCA8.gap_injective
+#print axioms AssignedHorizonMassCCA8.gapLabels_spec
+#print axioms AssignedHorizonMassCCA8.gapMass_eq_pair_sum
+#print axioms AssignedHorizonMassCCA8.gapMass_le_endpointMass
+#print axioms AssignedHorizonMassCCA8.assigned_proxy_gap_sum
+#print axioms AssignedHorizonMassCCA8.assigned_proxy_endpoint_sum
+#print axioms AssignedHorizonMassCCA8.pairMass_fiberwise
+#print axioms AssignedHorizonMassCCA8.assigned_proxy_horizon_sum
+#print axioms AssignedHorizonMassCCA8.assigned_sqrt_proxy_horizon_sum
+#print axioms AssignedHorizonMassCCA8.assigned_four_power_mass

@@ -1,0 +1,18 @@
+{
+  "name": "mathlib-fetch",
+  "started": 1796868791.2227101,
+  "cmd": [
+    "python3",
+    "-c",
+    "import subprocess\ndef git(*args):subprocess.run([\"git\",*args],check=True)\ngit(\"init\",\"mathlib\")\ngit(\"-C\",\"mathlib\",\"remote\",\"add\",\"origin\",\"https://github.com/leanprover-community/mathlib4.git\")\ngit(\"-C\",\"mathlib\",\"fetch\",\"--depth=1\",\"origin\",\"0df444a360eaa60ab8c11dca51a86af692955474\")\ngit(\"-C\",\"mathlib\",\"checkout\",\"--detach\",\"FETCH_HEAD\")"
+  ],
+  "cwd": "",
+  "exit": 0,
+  "pid": 10,
+  "finished": 1796868806.3299916,
+  "stdout_bytes": 104,
+  "stdout_sha256": "5e6cf8c42b27dc6e3e687a609c89055971eb877ea2b40a27a6a84f7a66ff6cb9",
+  "stderr_bytes": 772,
+  "stderr_sha256": "fe9b98dec0d84826bfa0baa8658140025c7227b6509a7adb86f5e45fbef73d9e",
+  "environment": "inherited host environment"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "r2-kernel-replay",
+  "started": 1796869031.2454534,
+  "cmd": [
+    "python3",
+    "-u",
+    "-c",
+    "import json,os,subprocess,pathlib,time,sys\nroot=pathlib.Path.cwd().parents[1];ck=str(root/\"sdk/bin/leanchecker\")\nmods=[\"EndpointGapInvolution3727\",\"AssignedHorizonWeightCCA8\",\"WeightedSidonBridgeC022\",\"AssignedProxyWeightCCA8\",\"AssignedHorizonMassCCA8\"]\nfor m in mods:\n c=[ck,\"--verbose\",\"lemmas.\"+m]\n t=time.time();p=subprocess.run(c,stdout=subprocess.PIPE,stderr=subprocess.PIPE)\n record={\"command\":c,\"module\":\"lemmas.\"+m,\"started\":t,\"elapsed\":time.time()-t,\"exit\":p.returncode,\"stdout\":p.stdout.decode(),\"stderr\":p.stderr.decode()}\n print(json.dumps(record,separators=(\",\",\":\")),flush=True)\n if p.returncode:sys.exit(p.returncode)\n"
+  ],
+  "cwd": "work/r1",
+  "exit": 0,
+  "pid": 1052,
+  "finished": 1796869039.7779975,
+  "stdout_bytes": 1556,
+  "stdout_sha256": "db03f9042cbdc06417941192bc91fea154f916789486b98efae44125fc4e5716",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "mathlib"
+}
