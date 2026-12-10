@@ -1,0 +1,46 @@
+{
+  "schema": "finite-suffix-arithmetic-audit/v1",
+  "session": "sess-20261210-0100-a62e",
+  "sourceGitBlob": "abebcf23c614429cefad1044175507174d81f5c5",
+  "certificateGitBlob": "31e34dbb582fbcb5bdc3c6e7d263b9905ffbdc1f",
+  "radices": 231,
+  "historyLength": 232,
+  "seedCases": [
+    "0",
+    "1",
+    "1013512",
+    "2027024"
+  ],
+  "suffixDepthChecks": 924,
+  "oneDigitIdentityChecks": 4620,
+  "legalChildBounds": 2772,
+  "fullPeriodConfirmed": true,
+  "fullPeriodDigits": 643,
+  "fullEndpointChecks": 2,
+  "method": "Independent BigInt recurrence with the exact original 231 radix labels, four seed/history patterns, and five tested digits including two outside the legal range for the shape-only identity. Arithmetic evidence only, no Lean verification inferred.",
+  "inputs": {
+    "sourceModule": "SunDigitDecoderSuffixA62e",
+    "base": "2027025",
+    "radices": "The first component of each ordered Step in the original certificate",
+    "digitPatterns": [
+      "all zero",
+      "all one",
+      "(zero-based original step index + 1) modulo q",
+      "all q − 1"
+    ],
+    "testedAtEachParent": [
+      "0",
+      "1",
+      "q−1",
+      "q",
+      "2q+1"
+    ]
+  },
+  "observations": [
+    "For a history with the seed at the end, choosing full.drop(full.length+1−history.length) selected exactly the restored suffix at every tested depth.",
+    "Interpreting a newly prepended digit equaled the old interpreted value plus digit times the old suffix period for every tested digit.",
+    "Every tested legal digit produced a value strictly below the enlarged period.",
+    "The final all-zero and all-maximal histories had values zero and period−1."
+  ],
+  "scope": "This is an independent arithmetic check of the specified formulas. No Lean compiler, kernel, or axiom result for the suffix file is claimed."
+}

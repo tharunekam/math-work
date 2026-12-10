@@ -1,0 +1,3 @@
+# Local arithmetic alternative: no acceptance
+
+The generator and receipt describe an alternative that proves the uncharged divisibility conditions from the suffix. The independent regeneration matched the exact source, prefix, initial block and arithmetic receipt. The alternative full source (Git blob 57cb40bae77d0426559b48c6c60fff0d075fe8f5, SHA256 5759929acbd49b936deecc90e7927db3deeadb0560f6b514fb65cf37f3b5b750) did not complete local compilation: SIGKILL after 75.755 s without a Lean diagnostic. The ZIP SHA256 is 03637cfa25bf698de8f9cd6b6941131bb55754e5c4df9ff8976a6d95ae6012d5. The archived local runner expects its earlier runtime cache. This experiment does not change the main 29-block candidate or its hosted request.

@@ -6,7 +6,13 @@ Session: sess-20261210-0100-a62e. Original prime-order peeling argument: sess-20
 
 **SunCoreAxesA62e is verified on its exact source bytes.** Initial run [48447150753](https://github.com/tharunekam/math-work/actions/runs/48447150753) compiled and replayed the module and completed all 17 named type/axiom audits. Every reported axiom is one of propext, Classical.choice and Quot.sound.
 
-The aggregate run failed because the basic CRT module had three finite-set product simplification errors. The repaired source adds only Finset.product_eq_sprod at those sites. No theorem statement or definition changed. The remaining six owned modules, including that repaired CRT source, await their source-bound native results.
+The aggregate run failed because the basic CRT module had three finite-set product simplification errors. The repaired source adds only Finset.product_eq_sprod at those sites. No theorem statement or definition changed. The seven-theorem gcd bridge also passed independently with its frozen dependency; see [the partial receipt](init-native/receipt.json). The original aggregate arithmetic source received SIGKILL locally, without a Lean diagnostic. This is distinct from the [expanded hosted check](https://github.com/tharunekam/math-work/actions/runs/48452355232), pending at this checkpoint.
+
+## Numeric decoder
+
+[The joint native receipt](decoder/joint-receipt.json) records all 20 named audits, strict compilation and fresh replay of SunDigitDecoderA62e and SunDigitDecoderConcreteA62e. The resulting numeric_list_spec preserves length and distinctness of valid histories and bounds each decoded value by the full period. Only propext and Quot.sound occur. A history must consist of a reduced seed with in-range digits prepended in restoration order. Producing valid histories is a separate schedule obligation.
+
+The [suffix adapter](../../../lemmas/SunDigitDecoderSuffixA62e.lean) uses history length to choose the restored suffix. Its eleven names are pending the [three-module native check](decoder/verify-hosted.py). [4,620 arithmetic checks](decoder/suffix-arithmetic-audit.json) test the one-digit identity but do not constitute a Lean receipt.
 
 The original artifact ZIP was downloaded and its SHA256 verified. first-run-48447150753/ preserves the exact receipt, named audit output, compile/replay logs, original request, runtime identities and SHA256SUMS. Every recovered text file matched the artifact checksum manifest. axes-verified.json is a clearly identified extract of that actual receipt; it does not turn the overall failed run into a successful one.
 
