@@ -36,6 +36,8 @@ theorem square (i : C ⟶ B) (incl : Y ⊆ X)
   let ty : TopCat.of (ComplexPoint C) ≅ TopCat.of Y := TopCat.isoOfHomeo eY
   have h : TopCat.ofHom (Point.continuousMap i) ≫ tx.hom = ty.hom ≫ inclusion incl :=
     TopCat.ext fun z => Subtype.ext (comm z)
+  change (H j).map (TopCat.ofHom (Point.continuousMap i)) ≫ (H j).map tx.hom =
+    (H j).map ty.hom ≫ (H j).map (inclusion incl)
   simpa only [Functor.map_comp] using congrArg (fun f => (H j).map f) h
 
 theorem image_iff (i : C ⟶ B) (incl : Y ⊆ X)

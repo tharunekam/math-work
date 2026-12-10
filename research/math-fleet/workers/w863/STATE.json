@@ -252,7 +252,10 @@
       "W863ProductDeformation",
       "W863FramedCutoff",
       "W863ProductTransport",
-      "W863FramePaths"
+      "W863FramePaths",
+      "W863SegreAntidiagonal",
+      "W863FinitePeriods",
+      "W863SegreSkeleton"
     ],
     "remaining": "Construct one small algebraic support for every diagonal rational class in an arbitrary smooth projective variety, and obtain kernel confirmations of the pending helper modules.",
     "manifest": "research/lefttosolve/wp-hodge-conjecture/modules.json",
@@ -5196,6 +5199,69 @@
       "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48552708845/native-receipt.json",
       "run": 48552708845,
       "checked_source": "20e801765d71630baf0b0e2285d2e5e8b67c68e3",
+      "blob": "9831cb8d80bdf16b753c43f948796d0502a3d813",
+      "verdict": "accepted",
+      "new_registered_theorems": 0
+    },
+    "native_helpers_48563406808": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48563406808/native-receipt.json",
+      "run": 48563406808,
+      "checked_source": "1cc7c70b20900febd63e47a48ffe1ddcfe9ed642",
+      "strict_passes": 159,
+      "additional_distinct_theorems": 19,
+      "theorems": [
+        "W863SegreAntidiagonal.highZero_iff_face",
+        "W863SegreAntidiagonal.homogeneous_rowForm",
+        "W863SegreAntidiagonal.eval_rowForm",
+        "W863SegreAntidiagonal.eval_equations",
+        "W863SegreAntidiagonal.projAlg_locus",
+        "W863SegreAntidiagonal.locus_eq_faces",
+        "W863SegreAntidiagonal.locus_subset",
+        "W863SegreAntidiagonal.mem_locus_of_face",
+        "W863SegreAntidiagonal.detects",
+        "W863SegreAntidiagonal.locus_small",
+        "W863FinitePeriods.finite_submodule_tests",
+        "W863FinitePeriods.finite_period_tests",
+        "W863SegreSkeleton.smallSupport_mono_parameter",
+        "W863SegreSkeleton.family_small",
+        "W863SegreSkeleton.standard_skeleton_small",
+        "W863SegreSkeleton.image_skeleton_small",
+        "W863SegreSkeleton.image_skeleton_subset",
+        "W863SegreSkeleton.mem_image_skeleton",
+        "W863SegreSkeleton.locus_eq_imageSkeleton"
+      ],
+      "repairs": [
+        {
+          "path": "research/lefttosolve/wp-hodge-conjecture/W863JointFlags.lean",
+          "old_blob": "737e198f1c63275c3763f184762a02778d35914b",
+          "why": "Native compiler says finrank_prod is not a positional function. Use implicit named arguments.",
+          "status": "proposed; native verification pending"
+        }
+      ]
+    },
+    "native_scheme_48563406955": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48563406955/native-receipt.json",
+      "run": 48563406955,
+      "checked_source": "1cc7c70b20900febd63e47a48ffe1ddcfe9ed642",
+      "strict_passes": 106,
+      "additional_distinct_theorems": 2,
+      "theorems": [
+        "W863RegisteredSchemePairs.matrixPoint_natural",
+        "W863RegisteredSchemePairs.exists_closed_immersion"
+      ],
+      "repairs": [
+        {
+          "path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863RegisteredSchemeHomology.lean",
+          "old_blob": "f2457d21219db1119584f29aa4e7dd604c8032f7",
+          "why": "Expose the target's maps as the donor functor maps before applying functoriality; native diagnostic gives exactly this expanded equality.",
+          "status": "proposed; native verification pending"
+        }
+      ]
+    },
+    "native_stock_replay_48563406872": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48563406872/native-receipt.json",
+      "run": 48563406872,
+      "checked_source": "1cc7c70b20900febd63e47a48ffe1ddcfe9ed642",
       "blob": "9831cb8d80bdf16b753c43f948796d0502a3d813",
       "verdict": "accepted",
       "new_registered_theorems": 0

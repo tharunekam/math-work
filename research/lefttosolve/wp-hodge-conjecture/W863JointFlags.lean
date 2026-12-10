@@ -42,7 +42,7 @@ theorem joint_dimension {n m k : ℕ} (q : Split n m k) :
     _ = (2*k + (finrank ℝ (Block q.val.1.val n) + finrank ℝ (Block q.val.2.val m))) + 2 :=
       congrArg (fun a : ℕ => a + 2) dom
     _ = finrank ℝ (Frame n) + finrank ℝ (Frame m) := by omega
-    _ = _ := (Module.finrank_prod ℝ (Frame n) (Frame m)).symm
+    _ = _ := by rw [Module.finrank_prod]
 
 /-- Bad flag pairs at a fixed split, simplex and pair of nonzero-coordinate charts.
 Both row blocks depend on the same point in the real parameter simplex. -/
