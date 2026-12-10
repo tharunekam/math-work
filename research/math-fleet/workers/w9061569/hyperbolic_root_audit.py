@@ -8,7 +8,6 @@ from itertools import combinations
 def eye(n):return tuple(1<<i for i in range(n))
 def zero(n):return (0,)*n
 
-
 def mul(A,B):
     C=[]
     for a in A:
