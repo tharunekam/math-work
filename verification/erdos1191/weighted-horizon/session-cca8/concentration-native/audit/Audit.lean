@@ -1,0 +1,9 @@
+import lemmas.AssignedHorizonConcentrationCCA8
+
+/-! Named axiom census for the finite assigned-horizon concentration result. -/
+
+#print axioms AssignedHorizonConcentrationCCA8.cleared_mean_split
+#print axioms AssignedHorizonConcentrationCCA8.transfer_concentration
+#print axioms AssignedHorizonConcentrationCCA8.bad_good_rewrite
+#print axioms AssignedHorizonConcentrationCCA8.assigned_proxy_concentration
+#print axioms AssignedHorizonConcentrationCCA8.assigned_four_power_concentration
