@@ -1,0 +1,271 @@
+{
+  "reviewer": "pr_audit",
+  "reviewed_at_utc": "2026-12-10T00:02:48.998154+00:00",
+  "status": "source_review_no_static_blocker_found",
+  "stock_acceptance": {
+    "reviewed": false,
+    "verdict": null,
+    "owner": "fleet_audit",
+    "required_before_acceptance_claim": true,
+    "note": "Prospective source review only. No final stock verdict is inferred from source structure, previous partial checks, counts or logs."
+  },
+  "operations": {
+    "candidate_modified": false,
+    "new_lean_execution": false,
+    "new_numeric_leaf_execution": false,
+    "remote_writes": false
+  },
+  "identity": {
+    "source_path": "/workspace/scratch/dd202452f937/e6b4/h3/Registered.lean",
+    "bytes": 497371,
+    "sha256": "8e984a2af4d0084d948e0f84116ab1bfb4a1c58355e25a8b3e4fd8b9fa8b3399",
+    "git_blob": "9e292f19a977978d8dc4a9fc75222d7b44f4ad1a",
+    "checked_commit": "315678bc25db214915abf4dfe85d5440c4ffdcd9",
+    "base_commit": "679604ac18d66967a381c1e89c5b0d2c67712bf9",
+    "submitted_path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.H3.lean",
+    "source_equals_checked_working_file": true
+  },
+  "registered_target": {
+    "theorem": "OMA.solution",
+    "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R2_H1_R1_H1_R1.H3",
+    "first_import": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R2_H1_R1_H1_R1",
+    "other_imports": [
+      "Mathlib.Tactic.NormNum.Prime"
+    ],
+    "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.lean",
+    "prerequisite_blob": "462eef694d7f0a3cfb9cfe1665bcb5d54a38f66a",
+    "imported_H3_source_sha256": "df76810e8a759fa6882a2cfc6d844199b293d7ccf3e093434503d774b8918c26",
+    "registered_mask_literal_equal": true,
+    "registered_mask_literal_sha256": "058485ee14a5d3b2bba580d3815328919f2b17f5b8d64512d7e5ec46679b0d1c",
+    "scope": "Registered H3 under its full stated unitary-perfect/two-repeated-prime, size, residue, valuation and divisibility assumptions. It concludes the registered survivor mask and height restrictions. It does not by itself prove H1,H2,H4 or the full Erd\u0151s1052 parent."
+  },
+  "proof_chain": [
+    {
+      "declaration": "OMA.solution",
+      "line": 7243,
+      "interface": "Exactly the imported H3 proposition; the final body applies registered_of_rows, then finish, then kernel decision of both Boolean premises."
+    },
+    {
+      "declaration": "WitegNumericInstructions.finish",
+      "line": 4398,
+      "interface": "Requires verify .ordinary ordinaryRows ordinaryCells = true and verify .sixHoles sixHoleRows sixHolesCells = true; concludes RowsClosed."
+    },
+    {
+      "declaration": "WitegNumericInstructions.verify / rows",
+      "line": 3455,
+      "interface": "Pairwise test && recursive verify; only two empty lists return true, length mismatches return false. Induction turns each true test into its row semantic theorem."
+    },
+    {
+      "declaration": "WitegNumericInstructions.test / single",
+      "line": 3449,
+      "interface": "Uses the exact packed integer cell: cut = 2^(cell%128), code = expand(cell>>>7), cutoff53, fixed mode. single applies guarded_sound."
+    },
+    {
+      "declaration": "WitegDyadicSingle.run / sound / guarded_sound",
+      "line": 2984,
+      "interface": "Requires configuration validity, positive w, cut>4, positive tail denominator and full decode to some0 from the same initial root/depth as searchMode. The proved sound interface concludes searchMode(w,e,mode).unresolved=0."
+    },
+    {
+      "declaration": "WitegSingleExceptions.necessary",
+      "line": 2908,
+      "interface": "Proves every permitted donor passes the exception filter. This supplies sound\u2019s coverage hypothesis; it is not assumed in the final theorem."
+    },
+    {
+      "declaration": "WitegRejectedCover.covers / of_rows",
+      "line": 3394,
+      "interface": "Bit-encoding and recovery lemmas connect all rejected eligible bases to ordinaryRows or sixHoleRows; of_rows returns cutoff53 and the matching semantic closure."
+    },
+    {
+      "declaration": "WitegRejectedCover.registered_premise_of_rows",
+      "line": 4407,
+      "interface": "RowsClosed supplies all rejected-prime searches required by the analytic registered bridge."
+    },
+    {
+      "declaration": "WitegRegisteredH3Candidate.registered_of_rejected_searches",
+      "line": 7196,
+      "interface": "Introduces the exact H3 hypotheses. Surviving bases satisfy the registered mask/height conclusions; rejected bases contradict a genuine Live root via ordinary/six-hole elimination."
+    },
+    {
+      "declaration": "WitegRejectedCover.registered_of_rows",
+      "line": 7235,
+      "interface": "Composes the preceding propositions without adding assumptions."
+    }
+  ],
+  "finite_coverage": {
+    "ordinary_rows": 849,
+    "six_hole_rows": 73,
+    "distinct_bases": 922,
+    "ordinary_duplicates": 0,
+    "six_hole_duplicates": 0,
+    "mode_overlap": 0,
+    "all_literal_rows_within_2626_24989_and_1_mod4": true,
+    "ordinary_packed_cells": 849,
+    "six_hole_packed_cells": 73,
+    "ordinary_cell_chunks": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      9
+    ],
+    "six_hole_cell_chunks": [
+      40,
+      33
+    ],
+    "source_coverage_lemmas": [
+      "ordinary_bits",
+      "hole_bits",
+      "ordinary_recover",
+      "hole_recover",
+      "covers",
+      "of_rows",
+      "mask_eq_kept",
+      "WitegPrimeMask.at_registered_height",
+      "WitegSurvivorHeight.registered_survivor"
+    ],
+    "qualification": "Counts, list uniqueness, interval/residue shape and literal alignment were checked from source. Truth of all finite tests and the supplied theorem bodies remains the stock kernel gate; no certificate predicate was reevaluated here."
+  },
+  "assumptions_and_bypass_review": {
+    "current_linter_banned_patterns_checked": 49,
+    "raw_source_banned_matches": [],
+    "scoped_numeric_options_only": true,
+    "option_names": [
+      "maxHeartbeats",
+      "maxRecDepth"
+    ],
+    "explicit_new_axiom_or_admission_found": false,
+    "native_decide_or_compiler_evaluation_bypass_found": false,
+    "unsafe_elaboration_or_output_injection_found": false,
+    "only_named_formal_conjecture_symbol_used_in_source": [
+      "Erdos1052.IsUnitaryPerfect"
+    ],
+    "qualification": "No source-level new trusted assumption or bypass found. Actual transitive axiom whitelist certification of OMA.solution remains required from the stock checker."
+  },
+  "publication_shape": {
+    "single_added_file": true,
+    "added_path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.H3.lean",
+    "preexisting_path_on_base": false,
+    "file_bytes": 497371,
+    "cap_bytes": 524288,
+    "remaining_bytes": 26917,
+    "trusted_checker_and_catalog_modified_in_commit": false,
+    "critical_working_files_match_checked_Git_blobs": [
+      {
+        "path": "tools/check.sh",
+        "git_blob": "84414348e06261a37e47ac0973cc387e8e8ec182"
+      },
+      {
+        "path": "tools/lint.py",
+        "git_blob": "1de1860775096b64aa201a05483e73a5b8309d61"
+      },
+      {
+        "path": "tools/proof_checkout.py",
+        "git_blob": "a76434322d636a059bee6892d474ebcd23d03242"
+      },
+      {
+        "path": "reductions/Erdos1052.erdos_1052.R1.lean",
+        "git_blob": "10c01c7ff558c9e08596993653aaa0a764ad4189"
+      },
+      {
+        "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.lean",
+        "git_blob": "9a775dfe13dc1cb9b6a25ce9198272af8b55f882"
+      },
+      {
+        "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.lean",
+        "git_blob": "bdba04464ad637038212f8662c190f08cdf74077"
+      },
+      {
+        "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.lean",
+        "git_blob": "680f66c71e57ae14821569f8d404fff379496404"
+      },
+      {
+        "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean",
+        "git_blob": "45693c5e2406ee85567c60885f15dfabfb05308c"
+      },
+      {
+        "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean",
+        "git_blob": "6749b7d479104e1cb4ce76997a4b44c17f0fc9e1"
+      },
+      {
+        "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.lean",
+        "git_blob": "7557a36b223217b7e4f5e979d16827ab9dac20a4"
+      },
+      {
+        "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.lean",
+        "git_blob": "aa7d9c0cbbeb3fe7db2bcb7aa70a9763d624a7e9"
+      },
+      {
+        "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.lean",
+        "git_blob": "462eef694d7f0a3cfb9cfe1665bcb5d54a38f66a"
+      },
+      {
+        "path": "data/catalog.json",
+        "git_blob": "9c9b1d20803851094031450fef9edfa7c1ff393a"
+      },
+      {
+        "path": "tools/oma_guard.lean",
+        "git_blob": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2"
+      },
+      {
+        "path": "tools/oma_stage.lean",
+        "git_blob": "e0e6064c6c70e6e184a9186571a4a4131bfc128b"
+      }
+    ],
+    "existing_stock_lint": {
+      "sha256": "ebe448fb7dbcbd641fab6055449912ea14cb36c1235827e13a43ffb98199f4b9",
+      "ok": true,
+      "errors": [],
+      "type": "step",
+      "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R2_H1_R1_H1_R1.H3"
+    },
+    "publication_authorized_or_performed_by_this_reviewer": false
+  },
+  "checker_gate": {
+    "catalog_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "staging_timeout_seconds": 60,
+    "import_build_timeout_seconds": 1200,
+    "submission_timeout_seconds": 1800,
+    "guard_heartbeats": 200000,
+    "guard_max_rec_depth": 512,
+    "guard_requirement": "Current trusted oma_guard must confirm exact imported H3 against OMA.solution at the authenticated guard line.",
+    "axiom_whitelist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "final_candidate_local_max_heartbeats": 30000000,
+    "final_candidate_local_max_rec_depth": 100000,
+    "nine_ancestors_unchanged_from_original_base": true
+  },
+  "consolidated_prior_evidence": {
+    "h3_input_compatibility_sha256": "b849f054724c446daf82b7764fee8bf626e242b1dcc7603a47ae27b5f1fb6f1d",
+    "current_guard_diff_sha256": "7d44b16a9ba1a4f79a08ef4a830d6ada691f0cf1c26af3688a9d885109b90761",
+    "chunking_proposal_applied": false,
+    "direct_row_inventory_used_to_discharge_candidate": false,
+    "previous_packed_positive_count_used_as_full_proof": false
+  },
+  "remaining_gate": [
+    "Actual complete stock verdict on the exact checked commit and source blob.",
+    "Exit0, accepted verdict, correct file/theorem/target and no lint errors.",
+    "Authenticated statement-guard success and exact final OMA.solution axiom report within the allowed set."
+  ],
+  "findings": []
+}
