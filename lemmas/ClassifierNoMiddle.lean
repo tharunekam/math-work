@@ -44,7 +44,10 @@ theorem no_middle {B D E : Mat} (h : Frame B D E) (ht : Frame Bᵀ E D)
     exact no_entry h (a i).property (z _ (c j).property)
   · intro i j
     change B (b i) (e (b j)) = _
-    rw [idn, b.injective.eq_iff]
+    rw [idn]
+    by_cases eij : i = j
+    · subst j; simp
+    · rw [if_neg (b.injective.ne eij), if_neg eij]
   · intro i j
     exact separate ha (a i).property (b j).property
   · intro i j
