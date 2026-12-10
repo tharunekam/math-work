@@ -1,3 +1,7 @@
+## 2026-12-10 recovery — adaptive repair packing via universal independent masks
+
+[Written theorem](adaptive_repair_packing.md) gives a dimension-free mask inclusion probability for any bounded independent site pattern, superadditivity of simultaneous compatible vertex-disjoint priced repairs, and a bounded fractional vertex-load packing estimate even when repair axes are adaptive. At cofinal priced absolute-near-optimal facets it rules out positive normalized packings of such bounded repairs. Individual same-sign opposite pairs are excluded (only additions at zero price); bounded-load witness existence remains unresolved. Exact connector-side replay {"schema":1,"hash_walk_checks":496,"hash_literal_checks":28,"mark_pattern_checks":45,"graphs":{"2":15,"3":2902,"4":24},"repair_checks":687489,"disjoint_pairs":2949397,"unpriced_combinations":2123903,"priced_combinations":1431477,"strict_vacancy_superadditivity":242559,"positive_pair_gains":133069,"addition_only_vacancy_failures":169852,"unmasked_full_failures":144546}. Q4 sampled. No unrestricted proof or kernel certificate. Pinned replay to follow.
+
 ## 2026-12-10 recovery — direct EndpointHybrid lint diagnostic
 
 Native run [48606997722](https://github.com/tharunekam/math-work/actions/runs/48606997722) failed on the unused `change` tactic at line 59; the congruence transport itself has no reported elaboration error. The actual embedded receipt and raw job log are archived. Removed only the redundant tactic; fresh pinned verification required. No independent member or ZIP audit yet; root remains open.
