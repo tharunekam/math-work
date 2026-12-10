@@ -1,7 +1,6 @@
 module
 prelude
-public import Init.Omega
-public import Init.Data.Nat.Lemmas
+public import Mathlib
 
 @[expose] public section
 namespace Erdos41.DisjointPairPrice
