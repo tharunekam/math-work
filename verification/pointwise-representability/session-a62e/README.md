@@ -1,39 +1,62 @@
-# Actual core-axis, CRT and digit-arithmetic verification
+# Actual axes, CRT and digit arithmetic
 
-Session: sess-20261210-0100-a62e. Original prime-order peeling argument: sess-20261208-1450-91c7b2. W105 retains the full Sun conjecture. Session a639 owns abstract counting, finite schedule and conditional mixed capacity; 062e owns prime/order semantics; 87e9 owns actual reverse iteration and schedule assembly.
+Session: sess-20261210-0100-a62e. Original prime-order peeling argument: sess-20261208-1450-91c7b2. W105 retains the full Sun conjecture. Session a639 owns abstract counting, the finite schedule and conditional mixed capacity; 062e owns prime/order semantics; 87e9 owns reverse iteration and schedule assembly.
 
-## Source checkpoint
+## Current native result
 
-All a62e sources here remain **unverified candidates** pending native Lean execution. No registered target or root theorem has been solved by this checkpoint.
+**SunCoreAxesA62e is verified on its exact source bytes.** Initial run [48447150753](https://github.com/tharunekam/math-work/actions/runs/48447150753) compiled and replayed the module and completed all 17 named type/axiom audits. Every reported axiom is one of propext, Classical.choice and Quot.sound.
 
-| Module | Intended statement |
-| --- | --- |
-| SunCoreAxesA62e | Exact divisor-residue fiber count and arbitrary-residue survivor bounds 44,18,6,8,13 for the actual prime-labelled constraints; repeated moduli remain distinct. |
-| SunCoreCRTA62e | Five-axis CRT equivalence with residues modulo 2027025, exact survivor membership and Cartesian-product cardinality. |
-| SunCoreMixedCRTA62e | Exact gcd-coordinate characterization and coordinate-box cardinality for every divisor of 2027025. |
-| SunDigitArithmeticA62e | Eleven theorems for preservation, boundedness, joint injectivity and uniqueness of a forbidden digit under explicit divisibility/coprimality assumptions. |
-| SunDigitArithmeticDataA62e | Six theorems exposing and checking all arithmetic eligibility conditions for the original 231-step schedule. |
+The aggregate run failed because the basic CRT module had three finite-set product simplification errors. The repaired source adds only Finset.product_eq_sprod at those sites. No theorem statement or definition changed. The remaining six owned modules, including that repaired CRT source, await their source-bound native results.
 
-The data module imports the existing SunPeelingCertificateA639 without changing its original labelled rows, schedule or arithmetic constants. Its explicit computational Decidable instances are ordinary proofs of decidability, with no new axiom. The latest dependency owner has split the original certificate reduction into blocks after an observed SIGKILL; the expanded verifier will freeze the selected exact dependency bytes.
+The original artifact ZIP was downloaded and its SHA256 verified. first-run-48447150753/ preserves the exact receipt, named audit output, compile/replay logs, original request, runtime identities and SHA256SUMS. Every recovered text file matched the artifact checksum manifest. axes-verified.json is a clearly identified extract of that actual receipt; it does not turn the overall failed run into a successful one.
 
-## Arithmetic interface for assembly
+## Expanded request
 
-For a restoration from period N to q*N, each old modulus dividing N is preserved by b+t*N. If a charged modulus is q*d, d divides N and q is coprime to N/d, equality of charged residues forces any two digits t,u below q to be equal. Reduced bases and bounded digits lift below q*N and the joint parametrization is injective.
+Eight modules are requested: seven owned helpers and one unchanged dependency pinned to commit db79ccd269d3ebb8cf1eff2d3e2710ad52728ea1. The request includes **86 public theorem types/axiom reports**, an exact census of **59 private theorems**, and kernel replay of all new safe declarations.
 
-The data predicate Eligible records these conditions recursively using the original remainingRows filter. It exposes charged quotient/coprimality guards and uncharged divisibility, as well as the original charge count. It does not perform the full reverse-peeling induction or interpret prime orders.
+| Module | Public theorems | Interface |
+| --- | ---: | --- |
+| SunCoreAxesA62e | 17 | Verified divisor-fiber counts and pure-axis survivor bounds 44,18,6,8,13. |
+| SunCoreCRTA62e | 13 | Repaired five-axis CRT equivalence, membership and exact product cardinality. |
+| SunCoreMixedCRTA62e | 8 | Exact gcd-coordinate boxes and fiber cardinality for divisors of 2027025. |
+| SunCoreLiftA62e | 8 | Natural-axis to Fin conversion preserving cardinalities, fibers and List counts. |
+| SunDigitArithmeticA62e | 11 | Preserved congruences, bounded/injective lifts and at most one forbidden digit. |
+| SunPeelingCertificateA639 | 15 | Unchanged frozen original schedule/arithmetic dependency, owned by a639. |
+| SunCoreDataBridgeA62e | 7 | Original capacity weights equal gcd capacities; exact pure rows and mixed budget. |
+| SunDigitArithmeticDataA62e | 7 | Checker soundness and exact arithmetic eligibility for all 231 original steps. |
 
-## Reproduction
+## Runtime and acceptance gates
 
-The branch-specific workflow .github/workflows/sun-core-a62e.yml downloads the hash-pinned Lean 4.33.1 release and uses Formal Conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. It binds each source to the source commit and request SHA-256 before compiling with warnings as errors. It replays each requested module using stock leanchecker in a separate process against the authentic imported environment, then audits every named theorem for only propext, Classical.choice and Quot.sound. This is a research-helper check, not the registered upstream tools/check.sh gate.
+The workflow authenticates the full official Lean 4.33.1 release, compiler commit819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Formal Conjectures9097e2f90e66d2f6244209cb1c07f7120d17ec53 and Mathlib0df444a360eaa60ab8c11dca51a86af692955474. Every source is bound to its Git blob and SHA256.
 
-The initial request checks 30 named declarations in the axis and basic CRT modules. Run 48447150753 is queued at source e863cb8ebf115af25959f82676272e53edee61c8. No compiler or replay result has arrived. Mixed CRT and digit arithmetic are not included in that initial run; the expanded source-bound request is in preparation.
+Compilation treats warnings as errors, disables implicit binders and asynchronous elaboration, then invokes stock leanchecker in a separate process against authentic imported environments. Only the three standard axioms above are allowed in named reports. This uses Lean's own kernel and does not replay the full imported Mathlib environment. It is a research-helper check, not upstream tools/check.sh or a registered-root verdict.
 
-Artifacts include source files, object hashes, commands, exit codes, raw diagnostics and axiom reports. Do not mark a lemma PROVED without its actual successful result. Receipt and documentation updates do not retrigger the workflow.
+A module becomes accepted only after its compilation, replay and complete named audit succeed. Full JSON receipts are printed to the job log and uploaded with exact sources, object hashes and raw outputs. Receipt/documentation updates do not retrigger the workflow. Other sessions' workflows and proof files are preserved.
 
-## Independent arithmetic
+## Arithmetic eligibility and reproducibility
 
-axis-review.json records all 6651 normalized pure-residue assignments, sharpness witnesses and every divisor-fiber check.
+A restoration from period N to q*N preserves every modulus dividing N. For a charged modulus q*d, positivity of d, d dividing N and coprimality of q with N/d imply at most one bad digit below q. Reduced bases and bounded digits lift below q*N, and the joint parametrization is injective.
 
-digit-arithmetic-audit.py is a self-contained exact-integer audit with a frozen copy of the original certificate. Its full receipt digit-arithmetic-audit.json passes 231 period divisions, 527 charged-row quotient/coprimality checks and 97,230 uncharged divisibility checks. It ends at period 2027025 with the exact 48 original core rows in their original order, and independently reconstructs the initial period and successive prime-power levels.
+The concrete Eligible predicate records these conditions using the original remainingRows filter and exact charge counts. It does not perform reverse-peeling induction or interpret prime orders. Its closed check is split into 29 blocks (28 of eight steps and one of seven) and a terminal check. Generic checker composition reconstructs the unchanged target checkArithmetic period rows steps = true.
 
-These computations are separate numerical checks and do not replace Lean verification.
+Run the portable generator with:
+
+    node generate-arithmetic-segments.cjs output.lean audit.json frozen-a639.lean
+
+The optional final argument must match the frozen dependency SHA256681e6d4466e6f95a64dd4d72385cd639d5ccdef83c27c7461e306244f8440686. The executed audit matched 231 steps, 527 charged guards, 97,230 uncharged guards, 28 intermediate states and 29 chunks, ending at the exact 48 core rows and period 2027025. Root independently reproduced the generated source and full receipt.
+
+The original digit-arithmetic-audit.py/json remain preserved. arithmetic-segments-audit.json records actual JavaScript generation; core-data-bridge-audit.json records all 240 gcd-coordinate and 48 product identities; axis-review.json records 6651 normalized assignments and sharpness witnesses. These are numerical checks, separate from Lean acceptance.
+
+## Core-counting interface
+
+Apply a639's normalized_survivor_count to the actual CRT representatives. For actual domain size A and one row's hit count H, preserve:
+
+    494208 * H <= mixedWeight(row) * A.
+
+The lower-bound product is 494208; the original mixed weight sum is 493473; their difference is 735. Actual axes may exceed their minimum sizes, so the weights are normalized capacity numerators, not generally absolute hit bounds. The finite gcd bridge connects the original weights to the CRT fibers while preserving all repeated constraints.
+
+## Scope and infrastructure evidence
+
+No registered target or universal root is proved here. Large-prime control and fixed-input representability remain open. The completed original axis scope is released; CRT/interface and digit-arithmetic scopes remain active.
+
+native-digit-attempt.json records a local disconnection before compilation. source-manifest-review.json records the successful final Python AST, request and YAML checks, exact source/census checks, and earlier failed launches. The hosted receipt remains the authority for native proof results.

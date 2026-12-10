@@ -141,10 +141,11 @@ theorem mem_survivingRepresentatives
   rw [survivingRepresentatives, Finset.mem_image]
   constructor
   · rintro ⟨a, ha, rfl⟩
-    simpa only [residues_realize, survivingTuples, Finset.mem_product] using ha
+    simpa only [residues_realize, survivingTuples, Finset.product_eq_sprod,
+      Finset.mem_product] using ha
   · intro h
     refine ⟨residues r, ?_, realize_residues r⟩
-    simpa only [survivingTuples, Finset.mem_product] using h
+    simpa only [survivingTuples, Finset.product_eq_sprod, Finset.mem_product] using h
 
 /-- The image construction equals the direct residue filter. -/
 theorem survivingRepresentatives_eq_filter
@@ -167,7 +168,8 @@ theorem card_survivingRepresentatives
     (survivingRepresentatives s81 s25 s7 s11 s13).card =
       s81.card * s25.card * s7.card * s11.card * s13.card := by
   rw [survivingRepresentatives, Finset.card_image_of_injective _ realize_injective]
-  simp only [survivingTuples, Finset.card_product, Nat.mul_assoc]
+  simp only [survivingTuples, Finset.product_eq_sprod, Finset.card_product,
+    Nat.mul_assoc]
 
 /-- Exact counting bridge for directly filtered representatives. -/
 theorem card_filter_residues

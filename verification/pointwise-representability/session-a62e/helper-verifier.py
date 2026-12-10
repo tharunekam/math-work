@@ -22,7 +22,22 @@ FORMAL = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
 LEAN_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 OWNED = {"lemmas/SunCoreAxesA62e.lean": ("SunCoreAxesA62e", "SunCoreAxesA62e"),
-         "lemmas/SunCoreCRTA62e.lean": ("SunCoreCRTA62e", "SunCoreCRTA62e")}
+         "lemmas/SunCoreCRTA62e.lean": ("SunCoreCRTA62e", "SunCoreCRTA62e"),
+         "lemmas/SunCoreMixedCRTA62e.lean": ("SunCoreMixedCRTA62e", "SunCoreCRTA62e"),
+         "lemmas/SunCoreLiftA62e.lean": ("SunCoreLiftA62e", "SunCoreLiftA62e"),
+         "lemmas/SunCoreDataBridgeA62e.lean": ("SunCoreDataBridgeA62e", "SunCoreDataBridgeA62e"),
+         "lemmas/SunDigitArithmeticA62e.lean": ("SunDigitArithmeticA62e", "SunDigitArithmeticA62e"),
+         "lemmas/SunDigitArithmeticDataA62e.lean": ("SunDigitArithmeticDataA62e", "SunDigitArithmeticDataA62e")}
+FROZEN_PATH = "lemmas/SunPeelingCertificateA639.lean"
+FROZEN_MODULE = "SunPeelingCertificateA639"
+FROZEN_COMMIT = "db79ccd269d3ebb8cf1eff2d3e2710ad52728ea1"
+FROZEN_BLOB = "31e34dbb582fbcb5bdc3c6e7d263b9905ffbdc1f"
+FROZEN_SHA256 = "681e6d4466e6f95a64dd4d72385cd639d5ccdef83c27c7461e306244f8440686"
+FROZEN_PRIVATE = [FROZEN_MODULE + ".chunk" + str(i) + "_verified" for i in range(29)]
+FROZEN_OWNER = "sess-20261210-0037-a639"
+DATA_PATH = "lemmas/SunDigitArithmeticDataA62e.lean"
+DATA_SHA256 = "83ecec5a42e9cb427129037266aae3db8a3a0e3c43fe53e83e9220d6d78c0de6"
+DATA_PRIVATE = ["SunDigitArithmeticDataA62e.arithmetic_chunk" + str(i) + "_verified" for i in range(29)] + ["SunDigitArithmeticDataA62e.arithmetic_terminal_verified"]
 FLAGS = ["-j1", "-DElab.async=false", "-DwarningAsError=true", "-DautoImplicit=false",
          "-DrelaxedAutoImplicit=false", "-DmaxHeartbeats=4000000", "-DmaxRecDepth=4096"]
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -67,12 +82,12 @@ def strip_comments_strings(text):
     require(depth == 0, "unterminated comment")
     return "".join(out)
 
-def census(raw, namespace):
+def census(raw, namespace, allow_private=False):
     code = strip_comments_strings(raw.decode("utf-8"))
-    forbidden = r"\b(?:sorry|admit|axiom|unsafe|native_decide|run_tac|implemented_by|initialize|elab|macro|syntax|extern|skipKernelTC|trustCompiler)\b|#\s*(?:eval|exec)"
+    forbidden = r"\b(?:sorry|admit|axiom|unsafe|partial|native_decide|run_tac|implemented_by|initialize|elab|macro|syntax|extern|skipKernelTC|trustCompiler)\b|#\s*(?:eval|exec)"
     require(not re.search(forbidden, code), "prohibited declaration or proof bypass")
     require(not re.search(r"\bset_option\s+(?:warningAsError|Elab\.async|autoImplicit|relaxedAutoImplicit)\b", code), "source overrides strict compiler flags")
-    stack, names = [], []
+    stack, names, private_names = [], [], []
     for line in code.splitlines():
         text = line.strip()
         opening = re.fullmatch(r"namespace\s+(" + IDENT + r")", text)
@@ -87,30 +102,43 @@ def census(raw, namespace):
         else:
             declaration = re.match(r"(?:@\[[^\]]*\]\s*)*(?:(protected|private)\s+)?(?:theorem|lemma)\s+(" + IDENT + r")\b", text)
             if declaration:
-                require(declaration[1] != "private", "private theorem needs a public auditable wrapper")
+                require(declaration[1] != "private" or allow_private, "private theorem only allowed in the two exact pinned finite certificates")
                 prefix = ".".join(label for kind, label in stack if kind == "namespace")
                 name = prefix + "." + declaration[2] if prefix else declaration[2]
-                require(name.startswith(namespace + "."), "theorem outside owned namespace: " + name)
-                names.append(name)
+                require(name.startswith(namespace + "."), "theorem outside expected namespace: " + name)
+                (private_names if declaration[1] == "private" else names).append(name)
     require(not stack, "unclosed namespace/section")
     require(names and len(names) == len(set(names)), "theorem census must be nonempty and unique")
-    require(len(names) == len(re.findall(r"\b(?:theorem|lemma)\b", code)), "unsupported theorem declaration syntax")
-    return code, names
+    require(len(private_names) == len(set(private_names)), "duplicate private theorem")
+    require(len(names) + len(private_names) == len(re.findall(r"\b(?:theorem|lemma)\b", code)), "unsupported theorem declaration syntax")
+    return code, names, private_names
 
 def validate(request):
     require(request.get("session_id") == SESSION and request.get("kind") == "research_helper_compile", "wrong session or receipt kind")
     require(request.get("registered_root") is False, "research helper request cannot claim registered root")
     require(request.get("formal_conjectures") == FORMAL and request.get("mathlib") == MATHLIB, "runtime pin mismatch")
     modules = request.get("modules")
-    require(isinstance(modules, list) and 1 <= len(modules) <= 2, "supply one or two owned modules")
+    require(isinstance(modules, list) and 1 <= len(modules) <= 8, "supply one to eight approved modules")
     seen = set()
     for item in modules:
         path = item.get("source")
-        require(path in OWNED and path not in seen, "unowned or duplicate source")
+        require((path in OWNED or path == FROZEN_PATH) and path not in seen, "unapproved or duplicate source")
         seen.add(path)
-        module, namespace = OWNED[path]
+        if path == FROZEN_PATH:
+            module, namespace = FROZEN_MODULE, FROZEN_MODULE
+            require(item.get("role") == "frozen_dependency" and item.get("owner_session") == FROZEN_OWNER, "frozen dependency attribution mismatch")
+            require(item.get("source_commit") == FROZEN_COMMIT and item.get("git_blob") == FROZEN_BLOB and item.get("sha256") == FROZEN_SHA256, "frozen dependency source mismatch")
+            require(item.get("private_theorems") == FROZEN_PRIVATE, "frozen private census mismatch")
+        else:
+            module, namespace = OWNED[path]
+            require(item.get("role") == "session_helper", "helper role mismatch")
+            if path == DATA_PATH:
+                require(item.get("sha256") == DATA_SHA256 and item.get("private_theorems") == DATA_PRIVATE, "arithmetic private census/source mismatch")
+            else:
+                require(item.get("private_theorems", []) == [], "private helper theorem unsupported")
         require(item.get("module") == module and item.get("namespace") == namespace, "module/namespace mismatch")
         require(re.fullmatch(r"[0-9a-f]{64}", item.get("sha256", "")), "exact source SHA256 required")
+        require(re.fullmatch(r"[0-9a-f]{40}", item.get("git_blob", "")), "exact Git blob required")
         names = item.get("theorems")
         require(isinstance(names, list) and names and len(names) == len(set(names)), "empty/duplicate theorem audit")
         require(all(isinstance(n, str) and re.fullmatch(IDENT, n) and n.startswith(namespace + ".") for n in names), "invalid theorem name")
@@ -118,10 +146,10 @@ def validate(request):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for flag in ("evidence", "formal", "results", "request"):
+    for flag in ("evidence", "dependency", "formal", "results", "request"):
         parser.add_argument("--" + flag, type=Path, required=True)
     args = parser.parse_args()
-    for flag in ("evidence", "formal", "results", "request"):
+    for flag in ("evidence", "dependency", "formal", "results", "request"):
         setattr(args, flag, getattr(args, flag).resolve())
     out = args.results
     out.mkdir(parents=True, exist_ok=True)
@@ -129,6 +157,7 @@ def main():
         "external_verifier":False, "independent_process":True,
         "replay_scope":"All new safe declarations in each exact module; pinned imported environments remain trusted.",
         "session_id":SESSION, "state":"incomplete", "started_at":now(), "commands":[], "modules":[], "named_axioms":{},
+        "private_audit_scope":"Exact private source census plus kernel replay of all new safe declarations; public axioms reports recursively include private dependencies.",
         "harness_sha256":sha256(Path(__file__).read_bytes()), "run_id":os.environ.get("GITHUB_RUN_ID"), "run_attempt":os.environ.get("GITHUB_RUN_ATTEMPT")}
     def checkpoint():
         (out / "receipt.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n")
@@ -181,6 +210,8 @@ def main():
         commit = run(["git","rev-parse","HEAD"],args.evidence,"source-commit").decode().strip()
         require(commit == os.environ.get("GITHUB_SHA"), "checkout is not triggering commit")
         receipt["source_commit"] = commit
+        if any(item["source"] == FROZEN_PATH for item in modules):
+            require(run(["git","rev-parse","HEAD"],args.dependency,"frozen-dependency-commit").decode().strip() == FROZEN_COMMIT, "frozen dependency checkout differs")
         require(run(["git","rev-parse","HEAD"],args.formal,"formal-commit").decode().strip() == FORMAL,"Formal Conjectures differs")
         manifest = (args.formal/"lake-manifest.json").read_bytes()
         require(sha256(manifest)=="c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9","manifest differs")
@@ -198,26 +229,30 @@ def main():
         for number,item in enumerate(modules,1):
             binding = dict(item); receipt["modules"].append(binding)
             try:
-                raw = (args.evidence/item["source"]).read_bytes()
-                committed = run(["git","show",commit+":"+item["source"]],args.evidence,"committed-source-"+str(number))
+                frozen = item["source"] == FROZEN_PATH
+                source_root, source_commit = (args.dependency, FROZEN_COMMIT) if frozen else (args.evidence, commit)
+                raw = (source_root/item["source"]).read_bytes()
+                committed = run(["git","show",source_commit+":"+item["source"]],source_root,"committed-source-"+str(number))
                 require(raw==committed and sha256(raw)==item["sha256"],"source byte/hash mismatch")
                 staged_path = Path(item["source"]).name
                 path = project/staged_path; path.write_bytes(raw)
-                code,names = census(raw,item["namespace"])
-                require(names==item["theorems"],"manifest differs from exact theorem census")
+                code,names,private_names = census(raw,item["namespace"],allow_private=frozen or item["source"] == DATA_PATH)
+                require(names==item["theorems"] and private_names==item.get("private_theorems",[]),"manifest differs from exact theorem census")
                 imports = re.findall(r"(?m)^\s*(?:public\s+)?import\s+([^\s]+)",code)
-                require(imports and all(n=="Mathlib" or n.startswith("Mathlib.") or n in previous for n in imports),"unexpected/unbuilt import")
+                require(imports and all(n in ("Mathlib","Init") or n.startswith(("Mathlib.","Init.")) or n in previous for n in imports),"unexpected/unbuilt import")
                 require(len(imports)==len(re.findall(r"\bimport\b",code)),"unsupported import syntax")
-                binding.update(source_bytes=len(raw),git_blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest(),imports=imports)
+                actual_blob = hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+                require(actual_blob == item["git_blob"], "exact Git blob mismatch")
+                binding.update(source_bytes=len(raw),git_blob=actual_blob,imports=imports,source_commit=source_commit,private_theorems=private_names)
                 objects,_ = compile_module(staged_path,item["module"],"module-"+str(number))
-                binding.update(objects=objects,compile="passed",kernel_replay="passed")
+                binding.update(objects=objects,compile="passed",kernel_replay="passed",state="compiled_and_replayed_pending_axiom_audit")
                 passed.append(item); previous.add(item["module"])
             except Exception as error:
                 binding.update(state="failed",failure=str(error)); failures.append(item["source"])
                 print("MODULE_FAILURE "+item["source"]+": "+str(error),flush=True)
             checkpoint()
         require(passed,"no helper module passed compilation and kernel replay")
-        lines = ["import "+item["module"] for item in passed]+["", "/-!", "# Named theorem census for the owned Sun core helper modules", "-/", ""]
+        lines = ["import "+item["module"] for item in passed]+["", "/-!", "# Named public theorem census for Sun research helpers and the frozen dependency", "-/", ""]
         expected = {}
         for item in passed:
             for name in item["theorems"]:
@@ -240,6 +275,10 @@ def main():
                 axioms={x.strip() for x in match[1].split(",") if x.strip()}
             require(axioms<=ALLOWED_AXIOMS,"forbidden axiom: "+name)
             receipt["named_axioms"][name]={"axioms":sorted(axioms),"report":report,"type":infos[type_line][0]}
+        for binding in receipt["modules"]:
+            if binding.get("state") == "compiled_and_replayed_pending_axiom_audit":
+                require(all(name in receipt["named_axioms"] for name in binding["theorems"]), "module axioms audit incomplete")
+                binding["state"] = "accepted"
         receipt["audit_objects"]=objects
         require(not failures,"helper failures: "+", ".join(failures))
         require(set(receipt["named_axioms"])=={n for item in modules for n in item["theorems"]},"incomplete census")
@@ -250,5 +289,6 @@ def main():
         (out/"failure.txt").write_text(traceback.format_exc()); raise
     finally:
         receipt["finished_at"]=now(); checkpoint()
+        print("SUN_CORE_HELPER_RECEIPT "+json.dumps(receipt, ensure_ascii=True, separators=(",", ":")),flush=True)
 
 if __name__=="__main__": main()

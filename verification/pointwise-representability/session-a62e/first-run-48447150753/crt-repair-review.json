@@ -1,0 +1,68 @@
+{
+  "schema": "lean-source-repair-review/v1",
+  "module": "SunCoreCRTA62e",
+  "path": "lemmas/SunCoreCRTA62e.lean",
+  "oldSourceGitBlob": "1306d9a15a70109cb8f2612ad1888b6b3abacfe8",
+  "newSourceGitBlob": "ad336c70851a004727a4dbad749517d72187e16f",
+  "failedRun": {
+    "repository": "tharunekam/math-work",
+    "runId": 48447150753,
+    "jobId": 148813689065,
+    "commit": "e863cb8ebf115af25959f82676272e53edee61c8",
+    "fullLogGitBlob": "f98683514fbe0140ebd5590baac7080b7c521cbd",
+    "fullLogSha256": "dd2e804152c50bf0c970a1bd5b6cd6173a40f285c3a300082e7d604da4548f1c"
+  },
+  "pins": {
+    "lean": "4.33.1",
+    "leanCommit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "observedErrors": [
+    {
+      "line": 144,
+      "message": "Type mismatch after simplification: ha remains membership in explicit nested Finset.product; expected coordinate membership conjunction."
+    },
+    {
+      "line": 147,
+      "message": "Type mismatch after simplification: h is coordinate membership conjunction; expected membership in explicit nested Finset.product."
+    },
+    {
+      "line": 170,
+      "message": "Unsolved product-cardinality goal; Finset.card_product reported unusedSimpArgs."
+    }
+  ],
+  "primaryApi": {
+    "path": "Mathlib/Data/Finset/Prod.lean",
+    "normalization": "@[simp] theorem product_eq_sprod : Finset.product s t = s ×ˢ t := rfl",
+    "membership": "theorem mem_product {p : α × β} : p ∈ s ×ˢ t ↔ p.1 ∈ s ∧ p.2 ∈ t",
+    "cardinality": "theorem card_product (s : Finset α) (t : Finset β) : card (s ×ˢ t) = card s * card t"
+  },
+  "reason": "Each failing simp-only list omitted explicit-product to sprod normalization, preventing the standard membership/cardinality rules from matching.",
+  "patch": "diff --git a/lemmas/SunCoreCRTA62e.lean b/lemmas/SunCoreCRTA62e.lean\nindex 1306d9a..ad336c7 100644\n--- a/lemmas/SunCoreCRTA62e.lean\n+++ b/lemmas/SunCoreCRTA62e.lean\n@@ -141,7 +141,8 @@\n   rw [survivingRepresentatives, Finset.mem_image]\n   constructor\n   · rintro ⟨a, ha, rfl⟩\n-    simpa only [residues_realize, survivingTuples, Finset.mem_product] using ha\n+    simpa only [residues_realize, survivingTuples, Finset.product_eq_sprod,\n+      Finset.mem_product] using ha\n   · intro h\n     refine ⟨residues r, ?_, realize_residues r⟩\n-    simpa only [survivingTuples, Finset.mem_product] using h\n+    simpa only [survivingTuples, Finset.product_eq_sprod, Finset.mem_product] using h\n@@ -168,3 +169,4 @@\n       s81.card * s25.card * s7.card * s11.card * s13.card := by\n   rw [survivingRepresentatives, Finset.card_image_of_injective _ realize_injective]\n-  simp only [survivingTuples, Finset.card_product, Nat.mul_assoc]\n+  simp only [survivingTuples, Finset.product_eq_sprod, Finset.card_product,\n+    Nat.mul_assoc]\n",
+  "checks": {
+    "readbackIdentical": true,
+    "exactInverseReplacementsRestoreOriginal": true,
+    "allDeclarationHeadsUnchanged": true,
+    "importsUnchanged": true,
+    "definitionsUnchanged": true,
+    "axiomsOrPlaceholdersAdded": false,
+    "theoremCount": 13
+  },
+  "theoremCensus": [
+    "residues_injective",
+    "residues_surjective",
+    "crtEquiv_apply",
+    "residues_realize",
+    "realize_residues",
+    "realize_injective",
+    "crtEquiv_eq_iff",
+    "realize_mods",
+    "exists_unique_representative",
+    "mem_survivingRepresentatives",
+    "survivingRepresentatives_eq_filter",
+    "card_survivingRepresentatives",
+    "card_filter_residues"
+  ],
+  "independentReviewer": "/root/lean_environment confirmed exact three additions and two line wraps, unchanged census, and primary API match.",
+  "verificationStatus": "Source-level witnessed-error repair only. Repaired source has not yet been observed compiling or replaying."
+}

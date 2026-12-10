@@ -1,0 +1,57 @@
+{
+  "schema": "lean-native-attempt/v1",
+  "session": "sess-20261210-0100-a62e",
+  "agent": "audit_prs",
+  "status": "infrastructure_failure_before_compilation",
+  "target": {
+    "repository": "tharunekam/math-work",
+    "module": "SunDigitArithmeticA62e",
+    "source_git_blob": "6993e27659e49ee41293df3a083235fc989f1852",
+    "observed_local_source_sha256": "3a5767e385fb9a6fb31ce59585b2cdad3ce54bf9a9e377c573b3af59fcc8828e",
+    "source_hashes_observed_before_setup": true
+  },
+  "intended_pins": {
+    "lean": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+  },
+  "native_session": 61686,
+  "observed_setup": {
+    "shell": "/bin/bash --noprofile --norc",
+    "initial_workdir": "/",
+    "login": false,
+    "initial_root_filesystem": "tmpfs, 4.9G, 0 used",
+    "tools_available": [
+      "curl",
+      "git",
+      "python3",
+      "tar",
+      "zstd",
+      "unzip",
+      "sha256sum",
+      "df",
+      "timeout"
+    ],
+    "persistent_workdir": "/workspace/scratch/988119e5cd2e/native-digit-a62e"
+  },
+  "commanded_setup": [
+    "curl --fail --location --retry 0 --connect-timeout 20 --max-time 360 --output lean-4.33.1-linux.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+    "printf '%s  %s\\n' '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235' 'lean-4.33.1-linux.tar.zst' | sha256sum --check",
+    "tar --use-compress-program=unzstd --exclude='*.a' -xf lean-4.33.1-linux.tar.zst",
+    "./lean-4.33.1-linux/bin/lean --version",
+    "./lean-4.33.1-linux/bin/lake --version",
+    "df -h ."
+  ],
+  "setup_invocation": "bash setup-lean.sh > setup-lean.log 2>&1; printf 'A62E_LEAN_SETUP_EXIT=%s\\n' \"$?\"; tail -c 1600 setup-lean.log",
+  "last_observation": "Setup had been invoked. Polling yielded no output before environment disconnected. No setup exit status, hash-check output, or Lean/Lake version was observed.",
+  "collection_failure": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+  "post_failure_environment": "offline; command_sessions none",
+  "compilation": {
+    "invoked": false,
+    "exit_code": null,
+    "stdout": null,
+    "axiom_audit_invoked": false
+  },
+  "conclusion": "This receipt records a failed infrastructure attempt only. It provides no Lean elaboration, kernel checking, or axiom verification evidence. Neither the minimal-import candidate nor the original full-import source is verified by this attempt.",
+  "recovery": "No retry of the missing session and no second archive download was attempted."
+}

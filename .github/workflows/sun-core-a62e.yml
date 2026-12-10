@@ -6,6 +6,11 @@ name: Sun core helper verification a62e
       - .github/workflows/sun-core-a62e.yml
       - lemmas/SunCoreAxesA62e.lean
       - lemmas/SunCoreCRTA62e.lean
+      - lemmas/SunCoreMixedCRTA62e.lean
+      - lemmas/SunCoreLiftA62e.lean
+      - lemmas/SunCoreDataBridgeA62e.lean
+      - lemmas/SunDigitArithmeticA62e.lean
+      - lemmas/SunDigitArithmeticDataA62e.lean
       - verification/pointwise-representability/session-a62e/helper-verifier.py
       - verification/pointwise-representability/session-a62e/leanrequest.json
 permissions:
@@ -32,7 +37,21 @@ jobs:
           sparse-checkout: |
             /lemmas/SunCoreAxesA62e.lean
             /lemmas/SunCoreCRTA62e.lean
+            /lemmas/SunCoreMixedCRTA62e.lean
+            /lemmas/SunCoreLiftA62e.lean
+            /lemmas/SunCoreDataBridgeA62e.lean
+            /lemmas/SunDigitArithmeticA62e.lean
+            /lemmas/SunDigitArithmeticDataA62e.lean
             /verification/pointwise-representability/session-a62e/
+      - name: Read the unchanged frozen dependency from its owner
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: db79ccd269d3ebb8cf1eff2d3e2710ad52728ea1
+          path: frozen-dependency
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/SunPeelingCertificateA639.lean
       - name: Read the source-pinned Mathlib runtime
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -70,7 +89,7 @@ jobs:
         run: |
           set -euo pipefail
           lake env python3 -I "../evidence/$PACKET/helper-verifier.py" \
-            --evidence ../evidence --formal . --results ../results \
+            --evidence ../evidence --dependency ../frozen-dependency --formal . --results ../results \
             --request "../evidence/$PACKET/leanrequest.json"
       - name: Digest the exact sources, objects and receipts
         if: always()
