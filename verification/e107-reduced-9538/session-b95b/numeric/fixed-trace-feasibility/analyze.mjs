@@ -9,14 +9,15 @@ import { encode16, admissible } from "../../baseline/archive_base64/formula.mjs"
 // The watched solver and extraction below adapt numeric-replay/replay-frozen-cases.mjs
 // in verification/e107-reduced-9538, pinned Git blob fd7ddc016cceb8db6117e6d7fdbd6870720df3e1.
 // Original graph, candidate, formula, solver and proof credits remain with their authors.
-// No raw packet is written; both formats are measured after dependency pruning.
+// Pass --parents as the first argument for copy-batch/measure.mjs. The default summary is unchanged.
 const sha256 = data => createHash("sha256").update(data).digest("hex");
 const bytes = text => Buffer.byteLength(text, "utf8");
 const sourceSha = "19b2e597fd1218a13de26c5414e6a6bebcc30d0552c229e07403411889816335";
 const formulaSha = "59a135f176e1498f1d793a299c5fdc1d484b0b3516537674c8cd81388df8ec8c";
 const certificateSha = "9dec2bf0b2b64cc102e6f3bfec8fe48e4b2660e7fa161f9e129b67fdeacf6d45";
 const only10 = process.argv[2] === "--case10";
-const file = process.argv[only10 ? 3 : 2] ?? new URL("../../hosted/proof.lean", import.meta.url);
+const parentMode = process.argv[2] === "--parents";
+const file = process.argv[only10 || parentMode ? 3 : 2] ?? new URL("../../hosted/proof.lean", import.meta.url);
 const source = readFileSync(file, "utf8");
 const formula = readFileSync(new URL("../../baseline/archive_base64/formula.mjs", import.meta.url));
 if (sha256(source) !== sourceSha || sha256(formula) !== formulaSha)
@@ -394,6 +395,7 @@ function processCase(index, raw, inputs) {
   const branchBytes = bytes('  | ' + index + ' => "' + packet + '"\n');
   const r = {index, word, decisions, conflicts, resolutionSteps, restarts, full, pruned,
     packetBytes, branchBytes, packetSha256: sha256(packet)};
+  if (parentMode) return {index, word, units, parents:decoded.map(e => e.parents)};
   if (index === 10) {
     r.certificate = {
       source_sha256: sourceSha, case_index: index, word, base_rows: raw.length, units,
@@ -542,5 +544,5 @@ if (only10) {
   process.stdout.write(JSON.stringify(processCase(10, raw, inputs).certificate));
 } else {
   const reports = Array.from({length:990}, (_,i) => processCase(i, raw, inputs));
-  console.log(JSON.stringify(summarize(reports, source), null, 2));
+  console.log(parentMode ? JSON.stringify(reports) : JSON.stringify(summarize(reports, source), null, 2));
 }
