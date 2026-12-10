@@ -1,0 +1,171 @@
+{
+  "session_id": "sess-20261210-0027-b95b",
+  "status": "GENERIC_FAST_ARITH_CORE_ACCEPTED",
+  "full_target_status": "UNVERIFIED",
+  "provenance": {
+    "kind": "reconstructed_from_prior_recorded_tool_outputs_after_executor_workspace_loss",
+    "source_checkpoint": "97ab9cb1578a82ab0987f82b2eae372d1b473fc3",
+    "method": "The committed lazy core and optimized pivot source were fetched through GitHub, then the previously compiled deterministic pivot and shift-cut transformations were reapplied in tool memory. Recomputed source SHA256 exactly matches the prior accepted core hash. No fresh Lean compilation, olean readback, or full-target verification is claimed in this recovery receipt.",
+    "git_publication": "Git tree/commit update based on a fresh branch head, with expected_sha compare-and-swap and force=false, because the original native checkout no longer exists.",
+    "prior_original_candidate_sha256": "26ecbd332c473bb4bc3ac52147a44ca009ea9d33ae599e022a9a804675afb3cb"
+  },
+  "scope": "Persistent V3 arrays, lazy original-clause replay, packed-reader list equality bridge, bounded pivot search, and shift cut. Generic soundness only; all 990 complete target obligations still require the official checker.",
+  "sources": [
+    {
+      "path": "verification/e107-reduced-9538/session-b95b/optimizer/integrated_fastarith_core_test.lean",
+      "bytes": 27217,
+      "sha256": "6ab5e4966c767f4d12d230a0647c617f2cc2b1cf50e4a6b4f0e8c18d01eb52a6"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-b95b/optimizer/pivot_profiles/FastPivotBench.lean",
+      "bytes": 1352,
+      "sha256": "52cf9512b6bed5a8ef88c5a0c5bf52bcd22e9cbc1f63021568a7a28d6407d9fb"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-b95b/optimizer/pivot_profiles/PowBench.lean",
+      "bytes": 705,
+      "sha256": "c7702fdeb42551de12efb833b6e520bc57287088d3c8c9e6dc3134d3a5033f9a"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-b95b/optimizer/pivot_profiles/ShiftBench.lean",
+      "bytes": 707,
+      "sha256": "53e2679405d1b494b1694cb8c126c4adf7378ff981bbcff227ab561fbf8e3c83"
+    }
+  ],
+  "prior_accepted_core_object": {
+    "path": "verification/e107-reduced-9538/session-b95b/optimizer/integrated_fastarith_core_test.olean",
+    "bytes": 1709960,
+    "sha256": "58b6294305483cc4a07c160d5c11364d4253c78803bd956c12adfc492b66522f",
+    "availability": "lost with original executor; not republished"
+  },
+  "recorded_core_checks": [
+    {
+      "kind": "strict_compiler",
+      "command": [
+        "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+        "-j1",
+        "-M700",
+        "-DwarningAsError=true",
+        "--root=.",
+        "-o",
+        "integrated_fastarith_core_test.olean",
+        "integrated_fastarith_core_test.lean"
+      ],
+      "cwd": "/workspace/scratch/10f810228ce2/swarm-e107/verification/e107-reduced-9538/session-b95b/optimizer",
+      "seconds": 10.145202921000418,
+      "exit_code": 0,
+      "stdout": "'E107Optimized.LazyResolution.traceChecks_sound' depends on axioms: [propext, Quot.sound]\n'E107Optimized.LazyResolution.valid_of_array_case' depends on axioms: [propext, Quot.sound]\n'E107Optimized.LazyResolution.valid_more' depends on axioms: [propext, Quot.sound]\n'E107Optimized.LazyResolution.valid_ofReader' depends on axioms: [propext]\n'E107Optimized.LazyResolution.valid_of_reader_case' depends on axioms: [propext, Quot.sound]\n'Fleet107.Clause.holds_resolve' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "kind": "independent_kernel",
+      "command": [
+        "leanchecker",
+        "-v",
+        "integrated_fastarith_core_test"
+      ],
+      "cwd": "/workspace/scratch/10f810228ce2/swarm-e107/verification/e107-reduced-9538/session-b95b/optimizer",
+      "environment": {
+        "PATH_prefix": "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin",
+        "LEAN_PATH": "."
+      },
+      "seconds": 1.4405311059999804,
+      "exit_code": 0,
+      "stdout": "replaying integrated_fastarith_core_test\n",
+      "stderr": ""
+    }
+  ],
+  "recorded_microbenchmarks": {
+    "fast_pivot": {
+      "workload": "128 varying highest bits at1700 through1827, low800 bits also set; checksum225728. The file also checks zero,one,1925,dense1926,2047 and native all2048 powers.",
+      "strict_compiler": {
+        "command": [
+          "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+          "-j1",
+          "-M700",
+          "-DwarningAsError=true",
+          "--root=.",
+          "-o",
+          "FastPivotBench.olean",
+          "FastPivotBench.lean"
+        ],
+        "cwd": "/workspace/scratch/10f810228ce2/swarm-e107/verification/e107-reduced-9538/session-b95b/optimizer/pivot_profiles",
+        "seconds": 5.001448736999919,
+        "exit_code": 0,
+        "stdout": "'kernel_workload' depends on axioms: [propext]\n'kernel_edges' does not depend on any axioms\ntrue\n",
+        "stderr": ""
+      },
+      "independent_kernel": {
+        "command": [
+          "leanchecker",
+          "-v",
+          "FastPivotBench"
+        ],
+        "cwd": "/workspace/scratch/10f810228ce2/swarm-e107/verification/e107-reduced-9538/session-b95b/optimizer/pivot_profiles",
+        "environment": {
+          "PATH_prefix": "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin",
+          "LEAN_PATH": "."
+        },
+        "seconds": 1.8115376929999911,
+        "exit_code": 0,
+        "stdout": "replaying FastPivotBench\n",
+        "stderr": ""
+      }
+    },
+    "power_mask": {
+      "command": [
+        "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+        "-j1",
+        "-M700",
+        "-DwarningAsError=true",
+        "--root=.",
+        "-o",
+        "PowBench.olean",
+        "PowBench.lean"
+      ],
+      "cwd": "/workspace/scratch/10f810228ce2/swarm-e107/verification/e107-reduced-9538/session-b95b/optimizer/pivot_profiles",
+      "seconds": 2.604723176999869,
+      "exit_code": 0,
+      "stdout": "'all_bits' depends on axioms: [propext]\n",
+      "stderr": "",
+      "independent_replay": "not run"
+    },
+    "shift_mask": {
+      "command": [
+        "/workspace/scratch/10f810228ce2/lean-runtime/core-4.33.1/bin/lean",
+        "-j1",
+        "-M700",
+        "-DwarningAsError=true",
+        "--root=.",
+        "-o",
+        "ShiftBench.olean",
+        "ShiftBench.lean"
+      ],
+      "cwd": "/workspace/scratch/10f810228ce2/swarm-e107/verification/e107-reduced-9538/session-b95b/optimizer/pivot_profiles",
+      "seconds": 1.3381827799994426,
+      "exit_code": 0,
+      "stdout": "'all_bits' depends on axioms: [propext]\n",
+      "stderr": "",
+      "independent_replay": "not run"
+    }
+  },
+  "prior_unverified_full_candidate": {
+    "path": "verification/e107-reduced-9538/session-b95b/optimizer/fastarith_lazy_candidate.lean",
+    "bytes": 428351,
+    "sha256": "be750fb24b52485796bcf79ee09d9474e8b5c9ac9bb9c1e7526c3321be17c086",
+    "publication": "not included in this recovery commit",
+    "generator_options": [
+      "--lazy-checker",
+      "lemmas/E107SessionB95b/optimized_lazy_checker.lean.inc",
+      "--fast-pivot",
+      "lemmas/E107SessionB95b/optimized_pivot.lean",
+      "--shift-cut",
+      "--split-window-goals"
+    ]
+  },
+  "notes": [
+    "No admissions or new axioms were found by the recorded strict compiler and named axiom audits.",
+    "Earlier disk-full attempts produced truncated .olean files despite compiler exit0; those failed artifacts were not accepted. The final combined core independently replayed successfully.",
+    "The proposed Boolean clause-list equality helper was not compiled before executor loss and is not included in this recovery commit."
+  ]
+}
