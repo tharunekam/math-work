@@ -2,7 +2,7 @@
 from hashlib import sha256
 from pathlib import Path
 import json,re,sys
-root=Path(sys.argv[1]); raw=(root/'SegmentedCandidate.lean').read_bytes(); assert len(raw)==505107 and sha256(raw).hexdigest()=='bbf6c3b2cf05ff6a8b856ed572087727223c39b0dd3982f436116deae791d6fd'
+root=Path(sys.argv[1]); raw=(root/'SegmentedCandidate.lean').read_bytes(); assert len(raw)==505445 and sha256(raw).hexdigest()=='070bae44bbcd3e15158c8bfe004a85bbf9d343049fd816d697ebbcebf4923943'
 s=raw.decode(); namespace='W402.LongestPath.Fixed.LocalCertificate.ForcedWire'; marker='namespace '+namespace+'.Spanning21'; pre=s[:s.index(marker)]; assert s.count(marker)==1
 names=['packedUpperRow_eq','completedFrom','segmentSound','skeletonSound','three_marks_check']
 (root/'PrefixDiagnostic.lean').write_bytes((pre+'\n'.join('#print axioms '+namespace+'.'+n for n in names)+'\n').encode())

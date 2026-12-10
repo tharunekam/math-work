@@ -1,0 +1,43 @@
+2026-12-10T13:06:20.3643814Z PrefixDiagnostic.lean:19:0: error: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-10T13:06:20.3644350Z 
+2026-12-10T13:06:20.3646128Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-10T13:06:20.3646816Z PrefixDiagnostic.lean:3644:40: error: Application type mismatch: The argument
+2026-12-10T13:06:20.3647416Z   result.right
+2026-12-10T13:06:20.3647697Z has type
+2026-12-10T13:06:20.3648704Z   ¬live b
+2026-12-10T13:06:20.3648951Z but is expected to have type
+2026-12-10T13:06:20.3652792Z   ¬¬∀ (G : SimpleGraph V✝) [inst : DecidableRel G.Adj] {a b_1 : V✝},
+2026-12-10T13:06:20.3653325Z         Restrictions G a b_1 →
+2026-12-10T13:06:20.3653793Z           (∀ (ys : List V✝), ys.Nodup → List.IsChain G.Adj ys → ys.length ≤ n) →
+2026-12-10T13:06:20.3654327Z             ¬Nonempty (b.diagram.Real G.Adj fun v => G.degree v)
+2026-12-10T13:06:20.3654678Z in the application
+2026-12-10T13:06:20.3654945Z   not_not.mp result.right
+2026-12-10T13:06:20.3655324Z PrefixDiagnostic.lean:3726:32: error: Application type mismatch: The argument
+2026-12-10T13:06:20.3655923Z   SlotMemo.Cache.get_safe (fun d => ¬Excluded n d) depth x.1 c x.2 safe found
+2026-12-10T13:06:20.3656331Z has type
+2026-12-10T13:06:20.3656603Z   ¬¬Excluded n x.2
+2026-12-10T13:06:20.3657177Z but is expected to have type
+2026-12-10T13:06:20.3657592Z   ¬¬∀ (G : SimpleGraph V✝) [inst : DecidableRel G.Adj] {a b : V✝},
+2026-12-10T13:06:20.3658016Z         Restrictions G a b →
+2026-12-10T13:06:20.3680144Z           (∀ (ys : List V✝), ys.Nodup → List.IsChain G.Adj ys → ys.length ≤ n) →
+2026-12-10T13:06:20.3680646Z             ¬Nonempty (x.2.diagram.Real G.Adj fun v => G.degree v)
+2026-12-10T13:06:20.3682324Z in the application
+2026-12-10T13:06:20.3682773Z   not_not.mp (SlotMemo.Cache.get_safe (fun d => ¬Excluded n d) depth x.1 c x.2 safe found)
+2026-12-10T13:06:20.3683645Z '_private.PrefixDiagnostic.0.W402.LongestPath.Fixed.LocalCertificate.ForcedWire.packedUpperRow_eq' depends on axioms: [propext,
+2026-12-10T13:06:20.3684278Z  Classical.choice,
+2026-12-10T13:06:20.3684526Z  Quot.sound]
+2026-12-10T13:06:20.3684966Z 'W402.LongestPath.Fixed.LocalCertificate.ForcedWire.completedFrom' depends on axioms: [propext,
+2026-12-10T13:06:20.3685504Z  sorryAx,
+2026-12-10T13:06:20.3685748Z  Classical.choice,
+2026-12-10T13:06:20.3685991Z  Quot.sound]
+2026-12-10T13:06:20.3686429Z 'W402.LongestPath.Fixed.LocalCertificate.ForcedWire.segmentSound' depends on axioms: [propext,
+2026-12-10T13:06:20.3686955Z  sorryAx,
+2026-12-10T13:06:20.3687175Z  Classical.choice,
+2026-12-10T13:06:20.3687412Z  Quot.sound]
+2026-12-10T13:06:20.3687844Z 'W402.LongestPath.Fixed.LocalCertificate.ForcedWire.skeletonSound' depends on axioms: [propext,
+2026-12-10T13:06:20.3688346Z  Classical.choice,
+2026-12-10T13:06:20.3688610Z  Quot.sound]
+2026-12-10T13:06:20.3690370Z 'W402.LongestPath.Fixed.LocalCertificate.ForcedWire.three_marks_check' depends on axioms: [propext,
+2026-12-10T13:06:20.3690889Z  Classical.choice,
+2026-12-10T13:06:20.3691118Z  Quot.sound]
+2026-12-10T13:06:20.4005436Z ##[error]Process completed with exit code 1.

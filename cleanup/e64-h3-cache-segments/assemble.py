@@ -15,7 +15,12 @@ head=old[:old.index('  classical')]; body=old[old.index('  classical'):old.index
 head=head.replace('theorem completed','theorem completedFrom',1).replace('(out : SlotMemo.State PackedBoard)','(initial out : SlotMemo.State PackedBoard)').replace('    (success :','    (safe : SlotMemo.Cache.Safe (fun d => ¬ Excluded n d) initial.cache)\n    (success :').replace('b ⟨0,0,.empty⟩ = some out) : Excluded n b := by','b initial = some out) :\n    SlotMemo.Cache.Safe (fun d => ¬ Excluded n d) out.cache ∧ Excluded n b := by')
 assert 'initial = some out' in head
 new=head+body+'''  have result := SlotMemo.Program.visit_sound p live cover transport fuel b initial out safe success
-  exact ⟨result.1, Classical.not_not.mp result.2⟩
+  refine ⟨result.1, ?_⟩
+  have noLive : ¬ live b := result.2
+  intro V _ G _ a b rules maximal realization
+  apply noLive
+  intro excluded
+  exact excluded (V := V) G rules maximal realization
 '''
 s=s[:b]+'\n'+new+s[b:]
 # Generic segment checker. Every input fact is a previous proof; every export
@@ -50,7 +55,13 @@ private theorem exportsSafe (n depth : Nat) (c : SlotMemo.Cache PackedBoard)
   | cons x xs ih =>
     have both := Bool.and_eq_true_iff.mp ok
     have found : SlotMemo.Cache.get depth x.1 c = some x.2 := of_decide_eq_true both.1
-    exact ⟨Classical.not_not.mp (SlotMemo.Cache.get_safe _ depth x.1 c x.2 safe found), ih both.2⟩
+    refine ⟨?_, ih both.2⟩
+    have noLive : ¬ (¬ Excluded n x.2) :=
+      SlotMemo.Cache.get_safe (fun d => ¬ Excluded n d) depth x.1 c x.2 safe found
+    intro V _ G _ a b rules maximal realization
+    apply noLive
+    intro excluded
+    exact excluded (V := V) G rules maximal realization
 
 def segmentCheck (p : Tape) (n fuel : Nat) (b : PackedBoard) (pos off : Nat)
     (ins outs : List (Nat × PackedBoard)) : Bool :=
@@ -148,7 +159,7 @@ theorem root_excluded : Excluded 21 (PackedBoard.pack (pathDiagram 21)) :=
 '''
 a=s.index('set_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\nprivate theorem checked : (packet.run 21 128');b=s.index('\nend W402.LongestPath.Fixed.LocalCertificate.ForcedWire.Spanning21',a);s=s[:a]+newend+s[b:]
 # Correct existing extra docstring without suppressing a linter.
-s=s.replace('/-! A four- or eight-cycle in graphs of order three through twelve with at most two marked vertices. -/','/- A four- or eight-cycle in graphs of order three through twelve with at most two marked vertices. -/',1)
+s=s.replace('/-! A four- or eight-cycle in graphs of order three through twelve with at most two marked vertices. -/','/-! A segmented spanning-path obstruction on 21 vertices with certified cache inputs and exports. -/',1)
 assert s[s.index('theorem OMA.solution'):]==raw.decode()[raw.decode().index('theorem OMA.solution'):]
 out=s.encode();output.write_bytes(out)
 print(json.dumps({'source_bytes':len(out),'sha256':sha256(out).hexdigest(),'chunks':len(chunks),'skeleton':len(skel),'checkpoints':len(comp['node_to_board']),'generated_declarations_bytes':len(newend.encode()),'within_size_limit':len(out)<=524288,'exit_status':0,'scope':'candidate only, not Lean accepted'},indent=2))
