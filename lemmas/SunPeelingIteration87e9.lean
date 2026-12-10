@@ -1,7 +1,5 @@
-module
 prelude
-public import lemmas.SunDigitPeelingCompositionA639
-import all lemmas.SunDigitPeelingCompositionA639
+import lemmas.SunDigitPeelingCompositionA639
 import Init.Data.Nat.Lemmas
 import Init.Omega
 
@@ -17,13 +15,13 @@ Original sieve mathematics: sess-20261208-1450-91c7b2.
 Generic digit and composition APIs: sess-20261210-0037-a639.
 Row adapter and cumulative invariant: sess-20261210-010820-87e9.
 
-The explicit import of definition bodies supports unfolding the genuine
-composition recursion; no imported source is modified. This support does not
+Legacy import mode loads the genuine composition definition bodies, including
+its recursive equations; no imported source is modified. This mode avoids
+exporting definitional-equality proofs against hidden module bodies. This support does not
 prove the core bounds, arithmetic eligibility, CRT realization, large-prime
 control or the registered conjecture.
 -/
 
-public section
 universe u
 namespace SunPeelingIteration87e9
 
@@ -34,7 +32,6 @@ structure Step (ρ : Type u) where
   bad : List Nat → ρ → Nat → Bool
 
 /-- Read the test at a row position. Positions outside the list exclude nothing. -/
-@[expose]
 def positionBad {ρ : Type u} : List ρ → (ρ → Nat → Bool) → Nat → Nat → Bool
   | [], _, _, _ => false
   | row :: _, test, 0, digit => test row digit
@@ -85,7 +82,6 @@ theorem positionBad_unique {ρ : Type u} (rows : List ρ)
             index (by simp only [List.length_cons] at bound; omega) x hx y hy tx ty
 
 /-- Use a639's original Stage, indexing every charged row position separately. -/
-@[expose]
 def asStage {ρ : Type u} (s : Step ρ) : SunDigitPeelingCompositionA639.Stage where
   radix := s.q
   budget := s.rows.length
@@ -100,25 +96,21 @@ theorem asStage_avoids {ρ : Type u} (s : Step ρ) (parent : List Nat) (digit : 
   simpa only [List.mem_range] using positionBad_all_false s.rows (s.bad parent) digit
 
 /-- The actual one-step list is a639's constructed list, with the row adapter. -/
-@[expose]
 noncomputable def extend {ρ : Type u} (s : Step ρ) (prefixes : List (List Nat)) :
     List (List Nat) :=
   SunDigitPeelingCompositionA639.advance (asStage s) prefixes
 
 /-- The actual output is a639's iterated construction, not a separately counted set. -/
-@[expose]
 noncomputable def iterate {ρ : Type u} (stages : List (Step ρ))
     (prefixes : List (List Nat)) : List (List Nat) :=
   SunDigitPeelingCompositionA639.complete (stages.map asStage) prefixes
 
 /-- The charged row count is the exact budget supplied to the original API. -/
-@[expose]
 def restorationFactor {ρ : Type u} (stages : List (Step ρ)) : Nat :=
   SunDigitPeelingCompositionA639.factor (stages.map asStage)
 
 /-- All charged rows, retaining their positions and repetitions. -/
-@[expose]
-def chargedRows {ρ : Type u} (stages : List (Step ρ)) : List ρ :=
+noncomputable def chargedRows {ρ : Type u} (stages : List (Step ρ)) : List ρ :=
   stages.flatMap Step.rows
 
 /-- Capacity one is required only on the actual reached parent fibers. -/
@@ -131,7 +123,6 @@ def FiberUnique {ρ : Type u} (s : Step ρ) : Prop :=
     s.bad parent row x = true → s.bad parent row y = true → x = y
 
 /-- The original API's validity condition on the actually constructed fibers. -/
-@[expose]
 def UniqueAlong {ρ : Type u} (stages : List (Step ρ))
     (prefixes : List (List Nat)) : Prop :=
   SunDigitPeelingCompositionA639.ValidSchedule (stages.map asStage) prefixes
@@ -265,7 +256,6 @@ theorem countP_chargedRows_reverse {ρ : Type u} (stages : List (Step ρ))
       exact Nat.add_comm _ _
 
 /-- A history expressed in the original row identities. -/
-@[expose]
 def Trace {ρ : Type u} : List (Step ρ) → List Nat → List Nat → Prop
   | [], parent, assignment => assignment = parent
   | s :: stages, parent, assignment =>
@@ -321,7 +311,6 @@ theorem trace_length {ρ : Type u} (stages : List (Step ρ))
       simp only [List.length_cons] at length_eq ⊢
       omega
 
-@[expose]
 def SafeRows {ρ : Type u} (safe : ρ → List Nat → Prop)
     (rows : List ρ) (assignment : List Nat) : Prop :=
   ∀ row ∈ rows, safe row assignment
@@ -341,7 +330,6 @@ theorem safeRows_append {ρ : Type u} (safe : ρ → List Nat → Prop)
 
 /-- Earlier constraints must remain valid, and each newly charged row must be
 installed by its false exclusion test. No count or existence is assumed. -/
-@[expose]
 def Compatible {ρ : Type u} (safe : ρ → List Nat → Prop) :
     List ρ → List (Step ρ) → Prop
   | _, [] => True
@@ -404,5 +392,52 @@ theorem iterate_has_member {ρ : Type u} (stages : List (Step ρ))
   have output_positive : 0 < (iterate stages prefixes).length :=
     Nat.lt_of_lt_of_le (Nat.mul_pos positive factor_positive) lower
   exact List.exists_mem_of_length_pos output_positive
+
+
+/-- Semantic compatibility on the parent fibers actually reached by the iterator.
+The digit decoder may depend on the reached depth and shape. This definition
+requires preservation and installation only for parents in the current list;
+the next obligation uses the genuinely constructed extension list. -/
+def CompatibleAlong {ρ : Type u} (safe : ρ → List Nat → Prop) :
+    List ρ → List (Step ρ) → List (List Nat) → Prop
+  | _, [], _ => True
+  | old, s :: stages, prefixes =>
+      (∀ parent ∈ prefixes, SafeRows safe old parent → ∀ digit < s.q,
+        (∀ row ∈ s.rows, s.bad parent row digit = false) →
+        SafeRows safe old (digit :: parent)) ∧
+      (∀ parent ∈ prefixes, SafeRows safe old parent → ∀ digit < s.q,
+        ∀ row ∈ s.rows, s.bad parent row digit = false →
+        safe row (digit :: parent)) ∧
+      CompatibleAlong safe (old ++ s.rows) stages (extend s prefixes)
+
+/-- The same full constraint invariant needs semantic compatibility only on
+the actual reached parent fibers. No condition on other Nat lists is assumed. -/
+theorem iterate_preserves_constraints_of_compatibleAlong {ρ : Type u}
+    (safe : ρ → List Nat → Prop) (old : List ρ) (stages : List (Step ρ))
+    (prefixes : List (List Nat))
+    (compatible : CompatibleAlong safe old stages prefixes)
+    (initial : ∀ parent ∈ prefixes, SafeRows safe old parent) :
+    ∀ assignment ∈ iterate stages prefixes,
+      SafeRows safe (old ++ chargedRows stages) assignment := by
+  induction stages generalizing old prefixes with
+  | nil => simpa only [iterate_nil, chargedRows_nil, List.append_nil] using initial
+  | cons s stages ih =>
+      obtain ⟨preserve, install, tail_compatible⟩ := compatible
+      have next_safe : ∀ assignment ∈ extend s prefixes,
+          SafeRows safe (old ++ s.rows) assignment := by
+        intro assignment member
+        obtain ⟨parent, parent_mem, digit, digit_bound, avoids, equal⟩ :=
+          (mem_extend s prefixes assignment).mp member
+        subst assignment
+        apply (safeRows_append safe old s.rows (digit :: parent)).mpr
+        exact ⟨preserve parent parent_mem (initial parent parent_mem)
+            digit digit_bound avoids,
+          fun row row_mem =>
+            install parent parent_mem (initial parent parent_mem) digit digit_bound
+              row row_mem (avoids row row_mem)⟩
+      have rest := ih (old ++ s.rows) (extend s prefixes) tail_compatible next_safe
+      intro assignment member
+      have conclusion := rest assignment (by simpa only [iterate_cons] using member)
+      simpa only [chargedRows_cons, List.append_assoc] using conclusion
 
 end SunPeelingIteration87e9

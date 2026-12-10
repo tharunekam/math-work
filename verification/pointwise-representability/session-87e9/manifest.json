@@ -3,8 +3,8 @@
   "session": "sess-20261210-010820-87e9",
   "status": "source_candidate_awaiting_compiler_and_kernel_receipts",
   "scope": "Five-module conditional reverse-peeling research closure. No registered conjecture or upstream checker acceptance.",
-  "source_base": "e0dddf037351ea52171d50ed6ca25c75fa0b9769",
-  "intended_review_parent": "559f7ec1aca2b7195156ffb3160089931631c8a5",
+  "source_base": "34c855a4d02ee39e723cc761884d248b72f1ad5c",
+  "intended_review_parent": "94fe90ea18a619228e55e9d2f429155a2a21553e",
   "sources": [
     {
       "path": "lemmas/SunDigitPeelingA639.lean",
@@ -47,9 +47,9 @@
     {
       "path": "lemmas/SunPeelingIteration87e9.lean",
       "module": "lemmas.SunPeelingIteration87e9",
-      "git_blob": "919362438f47efcd196bead26fc52b855df2e898",
-      "sha256": "1b57188390bcf70be25fe51e791e7190f2937fbc8d5a96914290efdf31a2f78a",
-      "bytes": 19063,
+      "git_blob": "da99df8737351012fa712fe91e5dd9c8e77e5d38",
+      "sha256": "d16a8dcd52ab632d9d174c79695d6240dc78e285bc0e33b3e05ab3344a2cd28a",
+      "bytes": 21660,
       "public_theorems": [
         "SunPeelingIteration87e9.positionBad_all_false",
         "SunPeelingIteration87e9.positionBad_unique",
@@ -80,7 +80,8 @@
         "SunPeelingIteration87e9.safeRows_append",
         "SunPeelingIteration87e9.iterate_preserves_constraints",
         "SunPeelingIteration87e9.restorationFactor_pos",
-        "SunPeelingIteration87e9.iterate_has_member"
+        "SunPeelingIteration87e9.iterate_has_member",
+        "SunPeelingIteration87e9.iterate_preserves_constraints_of_compatibleAlong"
       ],
       "strict": true
     },
@@ -112,9 +113,9 @@
     {
       "path": "lemmas/SunPeelingSchedule87e9.lean",
       "module": "lemmas.SunPeelingSchedule87e9",
-      "git_blob": "32dbd3faecbaa6811801b13b6b9a7f54971e9dd3",
-      "sha256": "a49134e4c9e0a0341d7af09ddfa0d576b3a7024fa19293f21cdb7cbc0bf981f6",
-      "bytes": 18182,
+      "git_blob": "63044345309fc72e2baa016d9990a8a75eeafe13",
+      "sha256": "d33f0c052aa67db6da8e4556fc500bec137914429a9af2889aa622dd26b02b36",
+      "bytes": 20372,
       "public_theorems": [
         "SunPeelingSchedule87e9.charged_remaining_count",
         "SunPeelingSchedule87e9.mem_charged_or_remaining",
@@ -137,16 +138,18 @@
         "SunPeelingSchedule87e9.concrete_count_bound",
         "SunPeelingSchedule87e9.concrete_constraints",
         "SunPeelingSchedule87e9.certified_restoration",
-        "SunPeelingSchedule87e9.certified_restoration_of_uniqueAlong"
+        "SunPeelingSchedule87e9.certified_restoration_of_uniqueAlong",
+        "SunPeelingSchedule87e9.concrete_constraints_of_compatibleAlong",
+        "SunPeelingSchedule87e9.certified_restoration_of_reached"
       ],
       "strict": true
     }
   ],
-  "expected_public_theorem_count": 85,
+  "expected_public_theorem_count": 88,
   "verifier_path": "verification/pointwise-representability/session-87e9/verify.py",
-  "verifier_sha256": "194b163b232321a6df9bdf9dd11685a838a916121956136035951d8ed5c88eb1",
+  "verifier_sha256": "130a1f729cd64563b335f6b080eee6e99b9d3cb8dfdf2b67d40caa38a56d63a1",
   "workflow_path": ".github/workflows/sun-peeling-87e9.yml",
-  "workflow_sha256": "2402815e53f16f62ad8d6d5fcead31c74e7a8dbae011d716488ee6c8b632f84f",
+  "workflow_sha256": "c6d155953cd665de23de9bf2bfa5ab2c32f7eb00c1b5023191b674e4bd3c9e08",
   "runtime": {
     "version": "4.33.1",
     "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
@@ -179,7 +182,8 @@
   "owned_schedule_changes": [
     "Legacy prelude header and ordinary imports permit consuming the unchanged legacy certificate.",
     "Added concrete_count_bound_of_uniqueAlong and certified_restoration_of_uniqueAlong for uniqueness only on reached parent fibers.",
-    "Exact factor proof uses the exported restorationFactor_nil/cons API."
+    "Exact factor proof uses the exported restorationFactor_nil/cons API.",
+    "Add the reached-parent semantic wrappers without changing the already-pinned schedule proofs."
   ],
   "requirements": [
     "Source and verifier bytes must equal git-show bytes from GITHUB_SHA.",
@@ -199,6 +203,18 @@
     "python_syntax_executed_locally": false,
     "yaml_parse_executed_locally": false,
     "native_lean_acceptance": false,
-    "reason": "Local environment is offline. Syntax, compilation, axiom audits and fresh kernel replay are mandatory hosted gates."
-  }
+    "reason": "The original hosted run provided concrete Iteration diagnostics. Repaired Iteration and additive Schedule still require the exact next hosted gates; no Schedule proof diagnostic was observed."
+  },
+  "previous_run": {
+    "id": 48451602934,
+    "source_commit": "34c855a4d02ee39e723cc761884d248b72f1ad5c",
+    "failed_stage": "compile-3",
+    "observed_result": "Iteration compilation failed; Schedule was not reached. Helper and composition passed their separate compilation, named audits and fresh kernel replay."
+  },
+  "repair_notes": [
+    "Iteration repairs only the witnessed private-body/compilation issues by using legacy imports and declaring chargedRows noncomputable; no dependency source or earlier theorem statement changes.",
+    "Add CompatibleAlong and its preservation theorem to Iteration, plus concrete_constraints_of_compatibleAlong and certified_restoration_of_reached to Schedule; original APIs remain.",
+    "On nonzero command exit only, echo at most 32768 raw bytes from each output stream; full original output remains preserved in hashed receipt files.",
+    "Update exact source identities and all 88 public theorem names. Keep complete toolchain, fatal warnings, strict owned-module flags, named axiom checks and fresh kernel replay gates."
+  ]
 }

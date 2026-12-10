@@ -60,9 +60,9 @@ SOURCE_BINDINGS = json.loads(r'''[
   {
     "path": "lemmas/SunPeelingIteration87e9.lean",
     "module": "lemmas.SunPeelingIteration87e9",
-    "git_blob": "919362438f47efcd196bead26fc52b855df2e898",
-    "sha256": "1b57188390bcf70be25fe51e791e7190f2937fbc8d5a96914290efdf31a2f78a",
-    "bytes": 19063,
+    "git_blob": "da99df8737351012fa712fe91e5dd9c8e77e5d38",
+    "sha256": "d16a8dcd52ab632d9d174c79695d6240dc78e285bc0e33b3e05ab3344a2cd28a",
+    "bytes": 21660,
     "public_theorems": [
       "SunPeelingIteration87e9.positionBad_all_false",
       "SunPeelingIteration87e9.positionBad_unique",
@@ -93,7 +93,8 @@ SOURCE_BINDINGS = json.loads(r'''[
       "SunPeelingIteration87e9.safeRows_append",
       "SunPeelingIteration87e9.iterate_preserves_constraints",
       "SunPeelingIteration87e9.restorationFactor_pos",
-      "SunPeelingIteration87e9.iterate_has_member"
+      "SunPeelingIteration87e9.iterate_has_member",
+      "SunPeelingIteration87e9.iterate_preserves_constraints_of_compatibleAlong"
     ],
     "strict": true
   },
@@ -125,9 +126,9 @@ SOURCE_BINDINGS = json.loads(r'''[
   {
     "path": "lemmas/SunPeelingSchedule87e9.lean",
     "module": "lemmas.SunPeelingSchedule87e9",
-    "git_blob": "32dbd3faecbaa6811801b13b6b9a7f54971e9dd3",
-    "sha256": "a49134e4c9e0a0341d7af09ddfa0d576b3a7024fa19293f21cdb7cbc0bf981f6",
-    "bytes": 18182,
+    "git_blob": "63044345309fc72e2baa016d9990a8a75eeafe13",
+    "sha256": "d33f0c052aa67db6da8e4556fc500bec137914429a9af2889aa622dd26b02b36",
+    "bytes": 20372,
     "public_theorems": [
       "SunPeelingSchedule87e9.charged_remaining_count",
       "SunPeelingSchedule87e9.mem_charged_or_remaining",
@@ -150,7 +151,9 @@ SOURCE_BINDINGS = json.loads(r'''[
       "SunPeelingSchedule87e9.concrete_count_bound",
       "SunPeelingSchedule87e9.concrete_constraints",
       "SunPeelingSchedule87e9.certified_restoration",
-      "SunPeelingSchedule87e9.certified_restoration_of_uniqueAlong"
+      "SunPeelingSchedule87e9.certified_restoration_of_uniqueAlong",
+      "SunPeelingSchedule87e9.concrete_constraints_of_compatibleAlong",
+      "SunPeelingSchedule87e9.certified_restoration_of_reached"
     ],
     "strict": true
   }
@@ -314,6 +317,10 @@ def main():
         checkpoint()
         print(label, "exit", rc, flush=True)
         if rc:
+            for stream_name, stream_bytes in (("stdout", out), ("stderr", err)):
+                tail = stream_bytes[-32768:].decode("utf-8", errors="replace")
+                print(label + " " + stream_name + " tail (at most 32768 raw bytes):", flush=True)
+                print(tail, flush=True)
             raise RuntimeError(label + " failed with exit " + str(rc))
         return out
 

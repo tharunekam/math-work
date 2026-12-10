@@ -359,4 +359,40 @@ theorem certified_restoration_of_uniqueAlong
     SunPeelingIteration87e9.iterate_nodup (restorationStages rows steps bad) seeds distinct,
     concrete_constraints bad safe seeds compatible initial⟩
 
+/-- Semantic preservation is required only on the actual reached parent fibers. -/
+theorem concrete_constraints_of_compatibleAlong
+    (bad : Step → List Nat → Row → Nat → Bool)
+    (safe : Row → List Nat → Prop) (seeds : List (List Nat))
+    (compatible : SunPeelingIteration87e9.CompatibleAlong safe coreRows
+      (restorationStages rows steps bad) seeds)
+    (initial : ∀ seed ∈ seeds, SunPeelingIteration87e9.SafeRows safe coreRows seed) :
+    ∀ assignment ∈ SunPeelingIteration87e9.iterate
+      (restorationStages rows steps bad) seeds,
+      ∀ row ∈ rows, safe row assignment := by
+  have kept := SunPeelingIteration87e9.iterate_preserves_constraints_of_compatibleAlong
+    safe coreRows (restorationStages rows steps bad) seeds compatible initial
+  intro assignment assignment_mem row row_mem
+  exact kept assignment assignment_mem row
+    ((accepted_coverage rows initialLevels steps bad peeling_verified row).mp row_mem)
+
+/-- Complete conditional assembly using only hypotheses on reached parent fibers. -/
+theorem certified_restoration_of_reached
+    (bad : Step → List Nat → Row → Nat → Bool)
+    (safe : Row → List Nat → Prop) (seeds : List (List Nat))
+    (distinct : seeds.Nodup) (core_count : 735 ≤ seeds.length)
+    (unique : SunPeelingIteration87e9.UniqueAlong
+      (restorationStages rows steps bad) seeds)
+    (compatible : SunPeelingIteration87e9.CompatibleAlong safe coreRows
+      (restorationStages rows steps bad) seeds)
+    (initial : ∀ seed ∈ seeds, SunPeelingIteration87e9.SafeRows safe coreRows seed) :
+    survivorLowerBound ≤
+      (SunPeelingIteration87e9.iterate (restorationStages rows steps bad) seeds).length ∧
+    (SunPeelingIteration87e9.iterate (restorationStages rows steps bad) seeds).Nodup ∧
+    (∀ assignment ∈ SunPeelingIteration87e9.iterate
+      (restorationStages rows steps bad) seeds,
+      ∀ row ∈ rows, safe row assignment) := by
+  exact ⟨concrete_count_bound_of_uniqueAlong bad seeds core_count unique,
+    SunPeelingIteration87e9.iterate_nodup (restorationStages rows steps bad) seeds distinct,
+    concrete_constraints_of_compatibleAlong bad safe seeds compatible initial⟩
+
 end SunPeelingSchedule87e9

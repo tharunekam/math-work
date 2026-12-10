@@ -1,0 +1,21 @@
+prelude
+import lemmas.SunDigitPeelingCompositionA639
+
+#check @_root_.SunDigitPeelingCompositionA639.blocked_count_le_sum
+#print axioms _root_.SunDigitPeelingCompositionA639.blocked_count_le_sum
+#check @_root_.SunDigitPeelingCompositionA639.surviving_length_lower_sum
+#print axioms _root_.SunDigitPeelingCompositionA639.surviving_length_lower_sum
+#check @_root_.SunDigitPeelingCompositionA639.survivor_exists_of_sum_lt
+#print axioms _root_.SunDigitPeelingCompositionA639.survivor_exists_of_sum_lt
+#check @_root_.SunDigitPeelingCompositionA639.advance_count
+#print axioms _root_.SunDigitPeelingCompositionA639.advance_count
+#check @_root_.SunDigitPeelingCompositionA639.advance_nodup
+#print axioms _root_.SunDigitPeelingCompositionA639.advance_nodup
+#check @_root_.SunDigitPeelingCompositionA639.mem_advance
+#print axioms _root_.SunDigitPeelingCompositionA639.mem_advance
+#check @_root_.SunDigitPeelingCompositionA639.complete_count
+#print axioms _root_.SunDigitPeelingCompositionA639.complete_count
+#check @_root_.SunDigitPeelingCompositionA639.complete_nodup
+#print axioms _root_.SunDigitPeelingCompositionA639.complete_nodup
+#check @_root_.SunDigitPeelingCompositionA639.mem_complete
+#print axioms _root_.SunDigitPeelingCompositionA639.mem_complete

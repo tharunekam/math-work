@@ -4,9 +4,9 @@ Session: `sess-20261210-010820-87e9`.
 
 ## Verification status
 
-The two owned modules are source candidates pending the exact native gates in [run 48451602934](https://github.com/tharunekam/math-work/actions/runs/48451602934), launched at commit `34c855a4d02ee39e723cc761884d248b72f1ad5c`. The source, manifest, verifier and workflow have independent static/hash review. A queued or running job is not acceptance.
+The two owned modules remain source candidates pending native acceptance of the repaired 88-name manifest. The original [85-name run 48451602934](https://github.com/tharunekam/math-work/actions/runs/48451602934), source `34c855a4d02ee39e723cc761884d248b72f1ad5c`, passed both counting dependencies and stopped at Iteration compilation. Its complete original artifact, all 45 raw text files and full job log are retained in `failed-48451602934/`. The compiler reported a noncomputable list dependency and module-export visibility errors; the owned Iteration now uses legacy import mode and an explicit noncomputable declaration. Existing mathematical statements and proof bodies are unchanged. Three additional reached-parent interface theorems are included in the repaired manifest. A queued or running replacement is not acceptance.
 
-The three dependency sources are the same bytes accepted in the dependency owner's [four-module run 48448446477](https://github.com/tharunekam/math-work/actions/runs/48448446477). Our run still builds its complete five-module closure from source. It checks 85 named public theorems: 33 from dependencies and 52 from the two owned assembly modules.
+The three dependency sources are the same bytes accepted in the dependency owner's [four-module run 48448446477](https://github.com/tharunekam/math-work/actions/runs/48448446477). Our run still builds its complete five-module closure from source. It checks 88 named public theorems: 33 from dependencies and 55 from the two owned assembly modules.
 
 The local attempt authenticated the compiler and source hashes but failed before proof elaboration because a slim release extraction omitted required `.olean.server` metadata. The host then disconnected during installation repair. `local-attempt.json` preserves this setup result without calling it a source failure or successful proof check.
 
@@ -20,11 +20,11 @@ If every charged row excludes at most one digit in a radix-`q` fiber, a stage wi
 
 The `UniqueAlong` interface requires the condition only on reached parent fibers; `FiberUnique` is an optional uniform sufficient condition. Distinct seeds yield distinct output digit lists. `Trace`, `mem_iterate` and `trace_length` describe exactly which digit histories occur and how their lengths change.
 
-The cumulative constraint invariant `Compatible` records two stage obligations: existing constraints survive an extension, and each newly charged row is satisfied when its exclusion test is false. `iterate_preserves_constraints` carries the original core and every later installed row through all remaining stages.
+The cumulative constraint invariant `Compatible` records two stage obligations: existing constraints survive an extension, and each newly charged row is satisfied when its exclusion test is false. `iterate_preserves_constraints` carries the original core and every later installed row through all remaining stages. The additive `CompatibleAlong` and `iterate_preserves_constraints_of_compatibleAlong` restrict these assumptions to the actual reached parent lists, supporting decoders whose validity depends on reached depth and shape.
 
 `SunPeelingSchedule87e9` constructs the forward charged-row trace directly from the original Boolean deletion procedure and reverses it for restoration. Theorems preserve counts for every Boolean row predicate and give complete original-row coverage. These statements retain occurrence multiplicity throughout.
 
-For the actual certificate, the stage list has length 231 and the iterator's true budget product equals the certified product. With at least 735 distinct safe core seeds, reached-fiber uniqueness and semantic compatibility, `certified_restoration_of_uniqueAlong` gives at least `survivorLowerBound` distinct digit-list outputs satisfying all 575 original row constraints. The numeric lower bound is exactly `735 * ∏ (q-k)` from the unchanged certificate.
+For the actual certificate, the stage list has length 231 and the iterator's true budget product equals the certified product. With at least 735 distinct safe core seeds, reached-fiber uniqueness and semantic compatibility, `certified_restoration_of_reached` gives at least `survivorLowerBound` distinct digit-list outputs satisfying all 575 original row constraints. The numeric lower bound is exactly `735 * ∏ (q-k)` from the unchanged certificate.
 
 ## Main interfaces
 
@@ -37,7 +37,7 @@ For the actual certificate, the stage list has length 231 and the iterator's tru
 | `SunPeelingIteration87e9.iterate_preserves_constraints` | Preserve both old and newly charged constraints cumulatively. |
 | `SunPeelingSchedule87e9.accepted_countP` / `accepted_coverage` | Preserve row multiplicities and cover all original rows. |
 | `SunPeelingSchedule87e9.accepted_factor` / `concrete_factor` | Identify the constructed iterator's factor with the checked budget product. |
-| `SunPeelingSchedule87e9.certified_restoration_of_uniqueAlong` | Combine count, distinctness and all-row safety under explicit semantic inputs. |
+| `SunPeelingSchedule87e9.certified_restoration_of_reached` | Combine count, distinctness and all-row safety with both uniqueness and compatibility required only on reached parent fibers. |
 
 ## Remaining integration inputs
 
@@ -58,7 +58,7 @@ python3 verification/pointwise-representability/session-87e9/verify.py \
   --results /absolute/path/to/empty-receipts
 ```
 
-The verifier enforces the five immutable Git blobs and SHA-256 values, fatal warnings, additional explicit-variable settings for our two modules, exact named type/axiom reports and one full `leanchecker --fresh --verbose` replay per module. Only `propext`, `Classical.choice` and `Quot.sound` are allowed axioms. A failure retains the partial receipt and raw diagnostics. Aggregate acceptance requires all five modules and all 85 names.
+The verifier enforces the five immutable Git blobs and SHA-256 values, fatal warnings, additional explicit-variable settings for our two modules, exact named type/axiom reports and one full `leanchecker --fresh --verbose` replay per module. Only `propext`, `Classical.choice` and `Quot.sound` are allowed axioms. A failure retains the partial receipt and raw diagnostics. Aggregate acceptance requires all five modules and all 88 names.
 
 ## Attribution
 

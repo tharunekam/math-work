@@ -85,7 +85,7 @@ jobs:
           path: sun-peeling-87e9-receipts
           if-no-files-found: error
           retention-days: 30
-      - name: Require every module and all 85 exact theorem audits
+      - name: Require every module and all 88 exact theorem audits
         if: always()
         shell: bash
         run: |
@@ -101,8 +101,8 @@ jobs:
           assert [entry["module"] for entry in receipt["sources"]] == expected
           assert all(entry["fresh_kernel_replay"] == "passed" for entry in receipt["sources"])
           assert all(entry["named_axiom_audit"] == "passed" for entry in receipt["sources"])
-          assert receipt["expected_public_theorem_count"] == 85
-          assert len(receipt["audit_names"]) == 85
+          assert receipt["expected_public_theorem_count"] == 88
+          assert len(receipt["audit_names"]) == 88
           assert set(receipt["named_axioms"]) == set(receipt["audit_names"])
           assert receipt["source_manifest_expected"] == manifest["sources"]
           assert receipt["registered_problem_solved"] is False
