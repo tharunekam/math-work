@@ -1,0 +1,46 @@
+name: Sun wide-column count a62e
+'on':
+  push:
+    branches: [swarm/problem-OeisA308734.conjecture]
+    paths:
+      - .github/workflows/sun-wide-columns-a62e.yml
+      - lemmas/SunWideColumnsA62e.lean
+      - verification/pointwise-representability/session-a62e/wide-columns/verify-hosted.py
+permissions:
+  contents: read
+concurrency:
+  group: sun-wide-columns-a62e
+  cancel-in-progress: false
+jobs:
+  wide-columns:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out the nine exact sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/PrimitiveOrderStep.lean
+            /lemmas/SunGlobalOffsetInjection.lean
+            /lemmas/SunSieveCapacity.lean
+            /lemmas/SunSieveWindows.lean
+            /lemmas/SunParitySieveCell.lean
+            /lemmas/SunParitySieveCount.lean
+            /lemmas/SunThreeColumnsA639.lean
+            /lemmas/SunRepeatedPeriodsA62e.lean
+            /lemmas/SunWideColumnsA62e.lean
+            /verification/pointwise-representability/session-a62e/wide-columns/verify-hosted.py
+      - name: Authenticate Lean, compile strictly, audit six new theorems and replay all nine modules
+        run: python3 -I -u verification/pointwise-representability/session-a62e/wide-columns/verify-hosted.py
+      - name: Preserve exact compiler outputs, replay logs, source bindings and objects
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sun-wide-columns-a62e-${{ github.run_id }}-${{ github.run_attempt }}
+          path: wide-results/
+          retention-days: 30
+          if-no-files-found: error
