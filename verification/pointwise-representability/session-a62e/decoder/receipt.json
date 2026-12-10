@@ -1,0 +1,216 @@
+{
+  "status": "accepted",
+  "session": "sess-20261210-0100-a62e",
+  "method": "one-pass hash-authenticated official Lean release, binaries/shared libraries and Init-only facets",
+  "registered_problem_solved": false,
+  "official_checker_run": false,
+  "external_verifier": false,
+  "commands": [
+    {
+      "label": "lean-version",
+      "argv": [
+        "/workspace/scratch/988119e5cd2e/a62e-init-decoder/runtime/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/988119e5cd2e/a62e-init-decoder/project",
+      "exit_code": 0,
+      "seconds": 0.086,
+      "stdout_bytes": 106,
+      "stderr_bytes": 0,
+      "stdout_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "SunDigitDecoderA62e-compile",
+      "argv": [
+        "/workspace/scratch/988119e5cd2e/a62e-init-decoder/runtime/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--json",
+        "-o",
+        "/workspace/scratch/988119e5cd2e/a62e-init-decoder/project/SunDigitDecoderA62e.olean",
+        "SunDigitDecoderA62e.lean"
+      ],
+      "cwd": "/workspace/scratch/988119e5cd2e/a62e-init-decoder/project",
+      "exit_code": 0,
+      "seconds": 0.318,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "SunDigitDecoderA62e-axioms",
+      "argv": [
+        "/workspace/scratch/988119e5cd2e/a62e-init-decoder/runtime/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--json",
+        "AuditSunDigitDecoderA62e.lean"
+      ],
+      "cwd": "/workspace/scratch/988119e5cd2e/a62e-init-decoder/project",
+      "exit_code": 0,
+      "seconds": 0.197,
+      "stdout_bytes": 8733,
+      "stderr_bytes": 0,
+      "stdout_sha256": "d92174fbac5010c102bfd4559a770631fe5454796273871455625e8dc43cee5a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "SunDigitDecoderA62e-fresh-kernel",
+      "argv": [
+        "/workspace/scratch/988119e5cd2e/a62e-init-decoder/runtime/lean-4.33.1-linux/bin/leanchecker",
+        "--fresh",
+        "--verbose",
+        "SunDigitDecoderA62e"
+      ],
+      "cwd": "/workspace/scratch/988119e5cd2e/a62e-init-decoder/project",
+      "exit_code": 0,
+      "seconds": 7.96,
+      "stdout_bytes": 43,
+      "stderr_bytes": 0,
+      "stdout_sha256": "1d0b517946069cd2d7d287f7403983076a5789153f4795efd5ba466611c0075a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "sources": [
+    {
+      "module": "SunDigitDecoderA62e",
+      "git_blob": "dda9ae4a3d6255bca1f11571800087def906a071",
+      "sha256": "6bd4dc0ededd54e4cb12365c7899c3f5c812b849a7a5166088ed6ee7a37e0e69",
+      "bytes": 7203,
+      "theorems": [
+        "SunDigitDecoderA62e.period_eq_base_mul_prod",
+        "SunDigitDecoderA62e.valid_nil_iff",
+        "SunDigitDecoderA62e.valid_singleton",
+        "SunDigitDecoderA62e.valid_cons_iff",
+        "SunDigitDecoderA62e.decode_singleton",
+        "SunDigitDecoderA62e.decode_cons",
+        "SunDigitDecoderA62e.decode_cons_prod",
+        "SunDigitDecoderA62e.valid_length",
+        "SunDigitDecoderA62e.decode_lt",
+        "SunDigitDecoderA62e.decode_injective",
+        "SunDigitDecoderA62e.map_decode_nodup",
+        "SunDigitDecoderA62e.decoded_list_spec"
+      ],
+      "olean_sha256": "3acc9e9be65affd10f44eb0d39b4317503cc285b833f3498ea4b91b730aa8ca2",
+      "olean_bytes": 149576,
+      "status": "accepted"
+    }
+  ],
+  "named_axioms": {
+    "SunDigitDecoderA62e.period_eq_base_mul_prod": {
+      "type": "SunDigitDecoderA62e.period_eq_base_mul_prod : ∀ (base : Nat) (qs : List Nat),\n  SunDigitDecoderA62e.period base qs = base * qs.prod",
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunDigitDecoderA62e.period_eq_base_mul_prod' depends on axioms: [propext]"
+    },
+    "SunDigitDecoderA62e.valid_nil_iff": {
+      "type": "SunDigitDecoderA62e.valid_nil_iff : ∀ (base : Nat) (h : List Nat),\n  SunDigitDecoderA62e.Valid base [] h ↔ ∃ b, b < base ∧ h = [b]",
+      "axioms": [],
+      "report": "'SunDigitDecoderA62e.valid_nil_iff' does not depend on any axioms"
+    },
+    "SunDigitDecoderA62e.valid_singleton": {
+      "type": "@SunDigitDecoderA62e.valid_singleton : ∀ {base b : Nat}, b < base → SunDigitDecoderA62e.Valid base [] [b]",
+      "axioms": [],
+      "report": "'SunDigitDecoderA62e.valid_singleton' does not depend on any axioms"
+    },
+    "SunDigitDecoderA62e.valid_cons_iff": {
+      "type": "SunDigitDecoderA62e.valid_cons_iff : ∀ (base q : Nat) (qs : List Nat) (t : Nat) (h : List Nat),\n  SunDigitDecoderA62e.Valid base (q :: qs) (t :: h) ↔ t < q ∧ SunDigitDecoderA62e.Valid base qs h",
+      "axioms": [],
+      "report": "'SunDigitDecoderA62e.valid_cons_iff' does not depend on any axioms"
+    },
+    "SunDigitDecoderA62e.decode_singleton": {
+      "type": "SunDigitDecoderA62e.decode_singleton : ∀ (base b : Nat), SunDigitDecoderA62e.decode base [] [b] = b",
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunDigitDecoderA62e.decode_singleton' depends on axioms: [propext]"
+    },
+    "SunDigitDecoderA62e.decode_cons": {
+      "type": "SunDigitDecoderA62e.decode_cons : ∀ (base q : Nat) (qs : List Nat) (t : Nat) (h : List Nat),\n  SunDigitDecoderA62e.decode base (q :: qs) (t :: h) =\n    SunDigitDecoderA62e.decode base qs h + t * SunDigitDecoderA62e.period base qs",
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunDigitDecoderA62e.decode_cons' depends on axioms: [propext]"
+    },
+    "SunDigitDecoderA62e.decode_cons_prod": {
+      "type": "SunDigitDecoderA62e.decode_cons_prod : ∀ (base q : Nat) (qs : List Nat) (t : Nat) (h : List Nat),\n  SunDigitDecoderA62e.decode base (q :: qs) (t :: h) = SunDigitDecoderA62e.decode base qs h + t * (base * qs.prod)",
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunDigitDecoderA62e.decode_cons_prod' depends on axioms: [propext]"
+    },
+    "SunDigitDecoderA62e.valid_length": {
+      "type": "SunDigitDecoderA62e.valid_length : ∀ (base : Nat) (qs h : List Nat),\n  SunDigitDecoderA62e.Valid base qs h → h.length = qs.length + 1",
+      "axioms": [],
+      "report": "'SunDigitDecoderA62e.valid_length' does not depend on any axioms"
+    },
+    "SunDigitDecoderA62e.decode_lt": {
+      "type": "SunDigitDecoderA62e.decode_lt : SunDigitDecoderA62e.LiftBound →\n  ∀ (base : Nat) (qs h : List Nat),\n    SunDigitDecoderA62e.Valid base qs h → SunDigitDecoderA62e.decode base qs h < SunDigitDecoderA62e.period base qs",
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunDigitDecoderA62e.decode_lt' depends on axioms: [propext]"
+    },
+    "SunDigitDecoderA62e.decode_injective": {
+      "type": "SunDigitDecoderA62e.decode_injective : SunDigitDecoderA62e.LiftBound →\n  SunDigitDecoderA62e.LiftEq →\n    ∀ (base : Nat) (qs h k : List Nat),\n      SunDigitDecoderA62e.Valid base qs h →\n        SunDigitDecoderA62e.Valid base qs k →\n          SunDigitDecoderA62e.decode base qs h = SunDigitDecoderA62e.decode base qs k → h = k",
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunDigitDecoderA62e.decode_injective' depends on axioms: [propext]"
+    },
+    "SunDigitDecoderA62e.map_decode_nodup": {
+      "type": "SunDigitDecoderA62e.map_decode_nodup : SunDigitDecoderA62e.LiftBound →\n  SunDigitDecoderA62e.LiftEq →\n    ∀ (base : Nat) (qs : List Nat) (histories : List (List Nat)),\n      histories.Nodup →\n        (∀ (h : List Nat), h ∈ histories → SunDigitDecoderA62e.Valid base qs h) →\n          (List.map (SunDigitDecoderA62e.decode base qs) histories).Nodup",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "report": "'SunDigitDecoderA62e.map_decode_nodup' depends on axioms: [propext, Quot.sound]"
+    },
+    "SunDigitDecoderA62e.decoded_list_spec": {
+      "type": "SunDigitDecoderA62e.decoded_list_spec : SunDigitDecoderA62e.LiftBound →\n  SunDigitDecoderA62e.LiftEq →\n    ∀ (base : Nat) (qs : List Nat) (histories : List (List Nat)),\n      histories.Nodup →\n        (∀ (h : List Nat), h ∈ histories → SunDigitDecoderA62e.Valid base qs h) →\n          (List.map (SunDigitDecoderA62e.decode base qs) histories).length = histories.length ∧\n            (List.map (SunDigitDecoderA62e.decode base qs) histories).Nodup ∧\n              ∀ (n : Nat), n ∈ List.map (SunDigitDecoderA62e.decode base qs) histories → n < base * qs.prod",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "report": "'SunDigitDecoderA62e.decoded_list_spec' depends on axioms: [propext, Quot.sound]"
+    }
+  },
+  "runtime": {
+    "source_url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+    "release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "archive_bytes": 570405234,
+    "all_archive_bytes_hashed_before_execution": true,
+    "binary_sha256": {
+      "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "leanchecker": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+    },
+    "selected_bytes": 634305289,
+    "selected_files": 3179,
+    "facets": {
+      ".olean": 631,
+      ".olean.server": 631,
+      ".olean.private": 631,
+      ".ir.sig": 631,
+      ".ir": 631
+    },
+    "manifest_sha256": "6b12d3c22b6bf6cac1a95b51448153976dcada85e63332e4722835808cfa773e",
+    "seconds": 31.554,
+    "reused_same_authenticated_process_workspace": true,
+    "original_install_receipt_sha256": "c1d4343df92c88ac96330f8026bf275555f42b75aec48be97d6c827055269fe2"
+  },
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "elapsed_seconds": 13.204
+}

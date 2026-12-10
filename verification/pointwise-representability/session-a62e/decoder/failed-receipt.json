@@ -1,0 +1,95 @@
+{
+  "status": "partial_or_failed",
+  "session": "sess-20261210-0100-a62e",
+  "method": "one-pass hash-authenticated official Lean release, binaries/shared libraries and Init-only facets",
+  "registered_problem_solved": false,
+  "official_checker_run": false,
+  "external_verifier": false,
+  "commands": [
+    {
+      "label": "lean-version",
+      "argv": [
+        "/workspace/scratch/988119e5cd2e/a62e-init-decoder/runtime/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/988119e5cd2e/a62e-init-decoder/project",
+      "exit_code": 0,
+      "seconds": 0.074,
+      "stdout_bytes": 106,
+      "stderr_bytes": 0,
+      "stdout_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "SunDigitDecoderA62e-compile",
+      "argv": [
+        "/workspace/scratch/988119e5cd2e/a62e-init-decoder/runtime/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--json",
+        "-o",
+        "/workspace/scratch/988119e5cd2e/a62e-init-decoder/project/SunDigitDecoderA62e.olean",
+        "SunDigitDecoderA62e.lean"
+      ],
+      "cwd": "/workspace/scratch/988119e5cd2e/a62e-init-decoder/project",
+      "exit_code": 1,
+      "seconds": 0.743,
+      "stdout_bytes": 507,
+      "stderr_bytes": 0,
+      "stdout_sha256": "d1f92e12aab085b764006a59cefb0c31a358f547e255ad9f0e7d2683def73962",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "sources": [
+    {
+      "module": "SunDigitDecoderA62e",
+      "git_blob": "bb313ea15c161ee0abe77a4c502f4272479fe858",
+      "sha256": "c18036851c6f315025b878ca4c4f256a164d8e3d7be0785863258dd183fef659",
+      "bytes": 7203,
+      "theorems": [
+        "SunDigitDecoderA62e.period_eq_base_mul_prod",
+        "SunDigitDecoderA62e.valid_nil_iff",
+        "SunDigitDecoderA62e.valid_singleton",
+        "SunDigitDecoderA62e.valid_cons_iff",
+        "SunDigitDecoderA62e.decode_singleton",
+        "SunDigitDecoderA62e.decode_cons",
+        "SunDigitDecoderA62e.decode_cons_prod",
+        "SunDigitDecoderA62e.valid_length",
+        "SunDigitDecoderA62e.decode_lt",
+        "SunDigitDecoderA62e.decode_injective",
+        "SunDigitDecoderA62e.map_decode_nodup",
+        "SunDigitDecoderA62e.decoded_list_spec"
+      ],
+      "status": "compiler_failed_or_noisy"
+    }
+  ],
+  "named_axioms": {},
+  "runtime": {
+    "source_url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+    "release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "archive_bytes": 570405234,
+    "all_archive_bytes_hashed_before_execution": true,
+    "binary_sha256": {
+      "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "leanchecker": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+    },
+    "selected_bytes": 634305289,
+    "selected_files": 3179,
+    "facets": {
+      ".olean": 631,
+      ".olean.server": 631,
+      ".olean.private": 631,
+      ".ir.sig": 631,
+      ".ir": 631
+    },
+    "manifest_sha256": "6b12d3c22b6bf6cac1a95b51448153976dcada85e63332e4722835808cfa773e",
+    "seconds": 31.554
+  },
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "elapsed_seconds": 32.383
+}
