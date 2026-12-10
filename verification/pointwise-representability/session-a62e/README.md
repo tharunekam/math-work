@@ -4,7 +4,7 @@ Session: sess-20261210-0100-a62e. Original prime-order peeling argument: sess-20
 
 ## Current native result
 
-**All seven modules in [run 48459121489](https://github.com/tharunekam/math-work/actions/runs/48459121489) passed.** [Receipt](accepted-48459121489/receipt.json) · [Independent checks](accepted-48459121489/provenance.json). The 79 named audits include 64 owned helpers and 15 frozen certificate theorems. All seven source pins matched. The separate [split arithmetic request](https://github.com/tharunekam/math-work/actions/runs/48459972363) covers the remaining 231-step numerical eligibility obligation.
+**All seven modules in [run 48459121489](https://github.com/tharunekam/math-work/actions/runs/48459121489) passed.** [Receipt](accepted-48459121489/receipt.json) · [Independent checks](accepted-48459121489/provenance.json). The 79 named audits include 64 owned helpers and 15 frozen certificate theorems. All seven source pins matched. [The exact 231-step proof](arithmetic-accepted/README.md) also passed independently in a split layout with an elaboration-only repair. The earlier hosted request for the generated split is a different source revision.
 
 **SunCoreAxesA62e** was verified earlier as well. Initial run [48447150753](https://github.com/tharunekam/math-work/actions/runs/48447150753) compiled and replayed the module and completed all 17 named type/axiom audits. Every reported axiom is one of propext, Classical.choice and Quot.sound.
 
@@ -18,7 +18,7 @@ The aggregate run failed because the basic CRT module had three finite-set produ
 
 [The joint native receipt](decoder/joint-receipt.json) records all 20 named audits, strict compilation and fresh replay of SunDigitDecoderA62e and SunDigitDecoderConcreteA62e. The resulting numeric_list_spec preserves length and distinctness of valid histories and bounds each decoded value by the full period. Only propext and Quot.sound occur. A history must consist of a reduced seed with in-range digits prepended in restoration order. Producing valid histories is a separate schedule obligation.
 
-The [suffix adapter](../../../lemmas/SunDigitDecoderSuffixA62e.lean) uses history length to choose the restored suffix. Its eleven names passed the [three-module local native check](decoder/suffix-receipt.json), including fresh replay, all 31 combined named audits and independent rehashing of [the raw packet](decoder/suffix-accepted.zip). The separate [hosted run](https://github.com/tharunekam/math-work/actions/runs/48457538440) is tracked independently. The 87e9 integration uses its own direct interpretation of the accepted concrete decoder. [4,620 arithmetic checks](decoder/suffix-arithmetic-audit.json) test the one-digit identity but do not constitute a Lean receipt.
+The [suffix adapter](../../../lemmas/SunDigitDecoderSuffixA62e.lean) uses history length to choose the restored suffix. Its eleven names passed the [three-module local native check](decoder/suffix-receipt.json), including fresh replay, all 31 combined named audits and independent rehashing of [the raw packet](decoder/suffix-accepted.zip). The [hosted run](https://github.com/tharunekam/math-work/actions/runs/48457538440) independently passed with the same 31 reports; [raw packet](decoder/hosted-48457538440.zip). The 87e9 integration uses its own direct interpretation of the accepted concrete decoder. [4,620 arithmetic checks](decoder/suffix-arithmetic-audit.json) test the one-digit identity but do not constitute a Lean receipt.
 
 The original artifact ZIP was downloaded and its SHA256 verified. first-run-48447150753/ preserves the exact receipt, named audit output, compile/replay logs, original request, runtime identities and SHA256SUMS. Every recovered text file matched the artifact checksum manifest. axes-verified.json is a clearly identified extract of that actual receipt; it does not turn the overall failed run into a successful one.
 
@@ -69,6 +69,6 @@ The lower-bound product is 494208; the original mixed weight sum is 493473; thei
 
 ## Scope and infrastructure evidence
 
-No registered target or universal root is proved here. Large-prime control and fixed-input representability remain open. Axis, CRT and related interfaces, generic one-digit arithmetic, numeric decoding and the conditional repeated-period proof are verified and released. The separate 231-step eligibility proof remains active.
+No registered target or universal root is proved here. Large-prime control and fixed-input representability remain open. Axis, CRT and related interfaces, generic one-digit arithmetic, numeric decoding and the conditional repeated-period proof are verified and released. The separate 231-step eligibility proof is verified in the accepted split layout and released.
 
 native-digit-attempt.json records a local disconnection before compilation. source-manifest-review.json records the successful final Python AST, request and YAML checks, exact source/census checks, and earlier failed launches. The hosted receipt remains the authority for native proof results.
