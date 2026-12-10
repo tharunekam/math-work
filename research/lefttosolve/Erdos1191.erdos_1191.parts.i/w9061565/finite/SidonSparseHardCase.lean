@@ -1,6 +1,12 @@
 import SidonRepairDensityTransfer
 import SparseDifferenceCase
 
+/-!
+# Sparse hard insertions
+
+Transfers lower-density sparsity of insertions requiring many deletions to the Sidon liminf.
+-/
+
 namespace SidonSparseHardCase
 
 open Set Filter SidonRepairDensityTransfer

@@ -1,5 +1,11 @@
 import SidonRepairDensityTransfer
 
+/-!
+# Lower density of hard insertions
+
+Bounds the lower density of insertions requiring many deletions by the difference density.
+-/
+
 namespace SidonRepairLiminf
 
 open Filter SidonRepairDensityTransfer ConcreteSidonBlocks

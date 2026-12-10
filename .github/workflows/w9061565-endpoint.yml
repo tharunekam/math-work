@@ -1,7 +1,7 @@
 name: Verify Sidon early differences and repair density
 on:
   push:
-    branches: [research/math-fleet/w9061565, research/support-w9061565-audit-repair-20261207]
+    branches: [research/math-fleet/w9061565, research/support-w9061565-audit-repair-20261207, verification/w9061565-density-endpoint-cca8]
     paths:
       - .github/workflows/w9061565-endpoint.yml
       - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/EarlyDifferenceDensity.lean
@@ -155,23 +155,40 @@ jobs:
           done
           set +x
           printf '%s\n' 'import EarlyDifferenceCase' 'import ConcreteSidonBands' 'import SidonSparseHardCase' 'import SidonRepairLiminf' > Audit.lean
+          printf '%s\n' '' '/-! Pinned axiom audit for the declared Sidon research results. -/' >> Audit.lean
           for decl in $DECLARATIONS; do
             printf '#print axioms %s\n' "$decl" >> Audit.lean
           done
           cp Audit.lean "$out/Audit.lean"
-          run_lean Audit.lean | tee "$out/axioms.txt"
+          rc=0
+          run_lean -DwarningAsError=true Audit.lean > "$out/axioms.txt" 2>&1 || rc=$?
+          cat "$out/axioms.txt"
+          printf '%s\n' "$rc" > "$out/audit.exit"
+          if [[ $rc != 0 ]]; then exit "$rc"; fi
           python3 - <<'PY'
-          import os, re
+          import json, os, re
           from pathlib import Path
           expected = set(os.environ['DECLARATIONS'].split())
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          transcript = Path('../results/axioms.txt').read_text()
+          pattern = re.compile(r"'([^'\n]+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)")
           reports = {}
-          for line in Path('../results/axioms.txt').read_text().splitlines():
-              match = re.fullmatch(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", line.strip())
-              if match:
-                  reports[match[1]] = {a.strip() for a in (match[2] or '').split(',') if a.strip()}
-          if set(reports) != expected or any(axioms - allowed for axioms in reports.values()):
-              raise SystemExit(f'Unexpected axiom audit: {reports}, expected {expected}')
+          for match in pattern.finditer(transcript):
+              name = match[1]
+              if name in reports:
+                  raise SystemExit(f'Duplicate axiom report: {name}')
+              reports[name] = {a.strip() for a in (match[2] or '').split(',') if a.strip()}
+          unparsed = pattern.sub('', transcript).strip()
+          if unparsed or set(reports) != expected or any(axioms - allowed for axioms in reports.values()):
+              raise SystemExit(f'Unexpected axiom audit: {reports}, expected {expected}, unparsed {unparsed!r}')
+          Path('../results/axioms-checked.json').write_text(json.dumps({
+              'source_commit': os.environ['GITHUB_SHA'],
+              'expected_count': len(expected),
+              'checked_count': len(reports),
+              'allowed_axioms': sorted(allowed),
+              'reports': {name: sorted(axioms) for name, axioms in sorted(reports.items())},
+              'passed': True
+          }, indent=2) + '\n')
           PY
       - name: Save sources, compiler output and kernel axiom reports
         if: always()
