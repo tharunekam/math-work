@@ -9,9 +9,9 @@
   "target": "For each positive real c, infinitely many n have R(C4,K1,n) ≤ n + sqrt(n) − c.",
   "prize_usd": 100,
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
-  "previous_generation": 18,
-  "previous_checkpoint": "944c45742fb21b3c4ff39e62bb6f4df33ee33449",
-  "coordination": "G19 acquired by actual stock planner run 48434229890, registry commit 6a6065eaeef619000eb363c0a7382d9340ff5548. Registry revision 5824 confirms same run_id and G19 work phase, expiry 2026-12-10T01:52:52.887406Z. Registry checkpoint still stale (points to W9061622); submit guarded G19 heartbeat with this updated STATE. Do not assume renewal without readback. Legacy control revision 1792.",
+  "previous_generation": 19,
+  "previous_checkpoint": "20e3146aebe5bb3d6ea486a547696ec1ffa5add8",
+  "coordination": "G19 heartbeat run 48451546625 completed after expiry and explicitly skipped mutation. G20 acquired by actual stock planner run 48458093771, registry commit b46587173296d70f666af213f886b0bb3fa85a8d, acquisition revision 5832; live registry revision 5834 confirms designated run_id, work phase, expiry 2026-12-10T04:10:01.183784Z. Registry checkpoint still references W9061622. Legacy control revision 1792. Do not assume heartbeat extension without actual registry readback.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -238,6 +238,24 @@
       "source_blob": "281d3bac04cce92481b143d663502803dec78d8e",
       "status": "four declarations success",
       "receipt": "dfd06fc2c97ea106af49d47c2c0d23f6a0a5fa4d"
+    },
+    "g20_simultaneous_residual": {
+      "proof": "d5499767265ebb037b13704b395d2d9d248d68bf",
+      "audit": "98fc19b811f8ddb23721b9eda4a62d3738ca4f91",
+      "audit_blob": "8626a3f95eca506e3e1a61236bc72bce648c7679",
+      "audit_sha256": "7b4562cc492ea7668e19e7271e719c1bf066b830c3d37b608cecc44b1eeb879f",
+      "audit_json_sha256": "d8d73cc8a26b6daf3bce5c1ecbfb578ad963410752d632d5f86dea4ccc718e77",
+      "lean": "47878d00515352f3f94e6b20f27072a295c8a632",
+      "source_blob": "3d554edb8ec3102fcbefaacdbeaf4320fc7d24c6",
+      "source_sha256": "b977238d60c57998d77d41ff887212f429183738c4762813db360472cea33870",
+      "workflow": "058fbdbb6a939264ad48cc2128e4c4680fd87575",
+      "checker_run": 48460016194,
+      "scope": "For arbitrary integer weights, four energy-two residuals cannot form an orthogonal star. For regular graph partitions with integral means q_i, r odd q_i*h_i cells, B=tr F-2r>=0 even; B=0 forces exact mutual pair Laplacian blocks [[2,-2],[-2,2]], r even. At most 2B mandatory cells outside good pairs; remaining row energy <=5B, 4 sum positive offdiagonal F entries <=B(B+2). Infinite four-cycle and six-cell star prescribed regular leaves at every fixed H2 offset pass PSD, all W103 rounded cuts, prior parity gap, fail pairing. Four-cycle passes abstract norm-two Gram representation. Localized switches still fail earlier single residual propagation, no strict separation claimed. Not universal forbidden orders. Audit exact 193 atlas graphs, 2886 residuals, 220328 neighbor pair checks, 85992 sharp stars, 6398 regular partitions, 4866 integer means, 1328 B=0, 166 nontrivial, 2060 pure block cases, 10346 minority checks, 10 placements, 101 exact large parameters. Repeat byte-identical. Seven auxiliary theorems queued."
+    },
+    "g20_receipts": {
+      "commit": "9fe0ef46316d693976fc3059fc8cb86765c932c6",
+      "path": "verification/g20/residual-and-original-receipts.json",
+      "scope": "Actual 4 new ResidualPropagation declarations + 10 historical originals, exact command/pins/allowed axioms/zero exit and immutable/current source bytes match. ResidualPropagation SHA256 independently matched local source."
     }
   },
   "results": [
@@ -257,12 +275,13 @@
     "G18: signed degree-class capacity: bounds R_H by h(N-1-D(mu-1))-hV/N+sqrt(h(1-h/N)KV). An exact corrected signed cut excludes a three-degree histogram at every t>=450000, while the prior nonnegative waterfill tests strictly pass. The general regular and irregular root remains open.",
     "G18 all-offset strengthening: exact 1/10,1/2,2/5 histogram with degree gaps 2 and 4 violates signed capacity at N=t²+28t/5+r (multiple of 10). Covers every H2 offset including c=0,1,2 with even k=t-c and all t>=328000 divisible by 5. The old waterfill dual slack is strictly positive. Actual graph exclusions are only for this histogram family.",
     "G19: hollow parity gap E>=2 for integer mean q odd and odd sum of weights; excludes odd saturated affine cells, but not all leaves.",
-    "G19: residual propagation lower and upper bounds on second Gram image; deterministic switched regular leaves pass all rounded indicator cuts and previous parity gap while failing near-saturation energy. All fixed H2 offsets; no universal nonexistence."
+    "G19: residual propagation lower and upper bounds on second Gram image; deterministic switched regular leaves pass all rounded indicator cuts and previous parity gap while failing near-saturation energy. All fixed H2 offsets; no universal nonexistence.",
+    "G20: exact near-saturated partition pairing and stability. B=0 enforces paired mandatory cells, B>0 bounds unpaired count by 2B and positive mass by B(B+2)/4. Infinite prescribed cycle/star leaves at every H2 offset pass all rounded cuts and parity but violate pairing. No root proof."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "last_observed_utc": "2026-12-10T01:48Z",
+    "last_observed_utc": "2026-12-10T02:55Z",
     "leave_parity": {
       "run": "https://github.com/tharunekam/math-work/actions/runs/47722319188",
       "job": 146312572935,
@@ -334,15 +353,23 @@
     },
     "g19_residual_propagation": {
       "run": 48450823189,
-      "status": "queued",
+      "status": "success",
       "declarations": 4,
-      "source_blob": "c2c33cb71c77626b1055e6bfc532bd4395f0b3e6"
+      "source_blob": "c2c33cb71c77626b1055e6bfc532bd4395f0b3e6",
+      "receipt": "verification/g20/residual-and-original-receipts.json"
+    },
+    "g20_simultaneous_residual": {
+      "run": 48460016194,
+      "status": "queued",
+      "declarations": 7,
+      "source_blob": "3d554edb8ec3102fcbefaacdbeaf4320fc7d24c6"
     }
   },
   "next_action": [
-    "Confirm actual G19 heartbeat readback or obtain fresh generation via stock planner after expiry, preserving live ownership.",
-    "Inspect strict run 48450823189 and repair if necessary; never duplicate queued checkers.",
-    "Pursue residual propagation on arbitrary partitions or force small nonzero residuals without prescribed leaves; continue universal regular and irregular minimum-degree case. No complete proof, no duplicate canonical filings."
+    "Inspect actual run 48460016194; repair if necessary, never duplicate queued checkers.",
+    "Confirm current G20 ownership, use stock planner to heartbeat checkpoint or acquire after expiry.",
+    "Investigate forcing near-saturated partitions or small excess in actual witnesses, and seek separation from earlier individual residual propagation; no universal forbidden-order result yet.",
+    "No duplicate canonical filing; both Erdős 1052 current blobs matched recorded landings on fresh read, follow existing attribution."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -386,8 +413,8 @@
       "passed": true
     }
   },
-  "successor": "Use the latest live registry, same designated run label; G19 confirmed at revision 5824. Respect any intervening owner; only acquire expired/released assignment using stock planner.",
-  "generation": 19,
-  "current_scope": "Near-saturation residual propagation, arbitrary regular and irregular minimum-degree witnesses.",
-  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/48450823189"
+  "successor": "G20 confirmed at registry revision 5834; respect expiry and intervening owners. Same designated run label.",
+  "generation": 20,
+  "current_scope": "Simultaneous residual rigidity, actual regular near-saturated partitions, arbitrary irregular energy-two residual star condition.",
+  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/48460016194"
 }
