@@ -99,6 +99,7 @@ targets = [
     ("ClassifierPetersenRoutes", args.routes),
     ("ClassifierPetersenGauge", args.routes.parent / "ClassifierPetersenGauge.lean"),
     ("ClassifierPetersenObstruction", args.routes.parent / "ClassifierPetersenObstruction.lean"),
+    ("ClassifierPetersenCodes", args.routes.parent / "ClassifierPetersenCodes.lean"),
 ]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
@@ -111,7 +112,7 @@ receipt = {
     "workflow_run": os.environ.get("GITHUB_RUN_ID"),
     "capsule_sha256": CAPSULE_SHA256,
     "source_sha256": {name: digest(path) for name, path in targets},
-    "scope": "Finite selection of a globally maximal normalized root, reduction of Supports to those roots, and sound rejection by a marked larger-root witness. Also derive exact distant domains and sound symmetric pruning for any proved local filter. The conditional five-center reduction proves the partition, cross-group pairing, the two-element label fibers and the local bijection of the Petersen double cover. The sections module extracts lift coordinates and symmetric voltages. Two further modules isolate the four-pentagon parity obstruction and the eighteen possible mate-rank tuples assuming their displayed coordinate predicates. The chart covers the thirty noncentral vertices by five colors, three ranks and two sheets. Under the explicit split condition on the voltage, the split module derives the eighteen possible mate assignments. The route module proves that adjacent base edges cannot both have forced twin matches. The gauge and obstruction modules eliminate nonzero voltage classes using seven rank tests. These are helper proofs, not a completed classification.",
+    "scope": "Finite selection of a globally maximal normalized root, reduction of Supports to those roots, and sound rejection by a marked larger-root witness. Also derive exact distant domains and sound symmetric pruning for any proved local filter. The conditional five-center reduction proves the partition, cross-group pairing, the two-element label fibers and the local bijection of the Petersen double cover. The sections module extracts lift coordinates and symmetric voltages. Two further modules isolate the four-pentagon parity obstruction and the eighteen possible mate-rank tuples assuming their displayed coordinate predicates. The chart covers the thirty noncentral vertices by five colors, three ranks and two sheets. Under the explicit split condition on the voltage, the split module derives the eighteen possible mate assignments. The route module proves that adjacent base edges cannot both have forced twin matches. The gauge and obstruction modules eliminate nonzero voltage classes using seven rank tests. The codebook establishes point and line injections for split coordinates. These are helper proofs, not a completed classification.",
 }
 started = time.monotonic()
 failures = {}
