@@ -1,11 +1,11 @@
-name: W58 weighted repair exposure replay
+name: W58 syndrome-layer blocker replay
 on:
   push:
     branches: [verify/w58-support-window-20261208]
     paths:
       - .github/workflows/w58-support-window-replay.yml
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/adaptive_repair_exposure.js
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/adaptive_repair_exposure.json
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/syndrome_layer_blockers.js
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/syndrome_layer_blockers.json
 permissions:
   contents: read
 jobs:
@@ -26,12 +26,12 @@ jobs:
       - name: Check pins and replay exact integer arithmetic
         shell: pwsh
         run: |
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/adaptive_repair_exposure.js') -ne '10d83a062970053ec332337276ccdd56ab3b48a8') { throw 'source pin mismatch' }
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/adaptive_repair_exposure.json') -ne '8e38887c40764abbcfd7a96741fd74e6c5fbcfe7') { throw 'expected pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/syndrome_layer_blockers.js') -ne '54450c4957bbb86c83ea8aac5588bb715e6625c7') { throw 'source pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/syndrome_layer_blockers.json') -ne 'fee3a2ee3697b828b0aac05742cf91000eca49d7') { throw 'expected pin mismatch' }
           node --version
           $receipt = Join-Path $env:RUNNER_TEMP 'w58-conflict-degree'
           New-Item -Type Directory $receipt | Out-Null
-          $names = @('adaptive_repair_exposure')
+          $names = @('syndrome_layer_blockers')
           foreach ($name in $names) {
             $source = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.js'
             $expected = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.json'
