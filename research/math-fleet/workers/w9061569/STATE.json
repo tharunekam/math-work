@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 registry revision 6035; designated owner w9061569-erdos552-lattice-20261207t0101z, registered checkpoint 42af370340217aafc033cd358929f181610741b6, expiry 2026-12-10T19:41:50.502120Z. New stock heartbeat requested only after this state commit.",
+  "coordination": "G23 live readback at registry revision 6041, designated owner w9061569-erdos552-lattice-20261207t0101z, current registered checkpoint 06c592ec63db98190d4920cc36f83f476bde213a, expiry 2026-12-10T20:25:40.262725Z. New guarded stock heartbeat to follow this state commit.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -982,6 +982,46 @@
         "repeat_byte_identical": true,
         "all_passed": true
       }
+    },
+    "g23_inherited_even_row_root_classification": {
+      "commit": "87dbec172b428856eca066cebc0501393fcfe350",
+      "path": "even_row_root_classification.md",
+      "scope": "Inherited newer HEAD after last registered state; mathematical marked-vector lifting criterion and reported exhaustive audit through n=7, not independently kernel-verified in this run."
+    },
+    "g23_circulant_rank_gap": {
+      "proof": "37ef866fe6c2aec25793610340dac118f7849719",
+      "proof_path": "circulant_rank_gap.md",
+      "scope": "For every fixed nonnegative H2 offset c, unbounded k=4z²+2 and N=6 mod12 in exact H2 band: regular circulant prescribed leaves pass real positive definiteness, square integer determinant, every signed one-vector integer rounded-norm test and unconstrained F2 square-root existence, but ranks of (P+I)^j are N,N−2,N−4,N−4, prohibiting hollow symmetric even-row adjacency roots. Spectral existence via bounded-difference sampling of antipodal bundles; exact finite moment certificates at N=162414 and 336402. No actual Gram factor, universal forbidden-order or root claim.",
+      "lean_source_commit": "23f7e81c878232ef8e9301f803d467613c4d597d",
+      "checker_request": "ed2cb1e975aa3be9f47d28db3da6f2b576b1b055",
+      "checker_run": 48625807231,
+      "job": 149436074479,
+      "source_blob": "90e513e81fe81e1f0fd81408aa538e29bc81affd",
+      "source_sha256": "7b8c94662c10f689f9ea5c6641e1b382fa95503ec3480894bbed4904be3c2190",
+      "declarations": 5,
+      "compiler_receipt": "e01196d782708133094f470320f267dd55d6e435",
+      "receipt_path": "verification/g23/circulant-rank-gap-and-original-receipts.json",
+      "audit_source": "8cfde1190fabce5692d25684da96ed1912aa48b5",
+      "audit_result": "c85cfdc90658a11ab1ef100f6ef9c42b18650e8b",
+      "audit_source_blob": "75e33bf75eb6562106d176ca2e095ed37014f84c",
+      "audit_result_blob": "8ab60c8bbfaf187526cc78236749dbf5b7f1ec91",
+      "audit_source_sha256": "d399969b1d55bc97ac56ba277b54c6ad31e725c9b6468483b1ca9b0259bdd229",
+      "audit_result_sha256": "158cc1dbb2378c78c11d639e64d9c616e33efdf37ea134715873d474441b772e",
+      "audit": {
+        "actual_graph_controls": 32,
+        "actual_H2": 6,
+        "negative_direct_rank": 5,
+        "exact_spectral_orders": [
+          162414,
+          336402
+        ],
+        "signed_checks": 192,
+        "small_variance": 132,
+        "large_variance": 60,
+        "tight": 46,
+        "arithmetic_checks": 10201,
+        "repeat_byte_identical": true
+      }
     }
   },
   "results": [
@@ -1331,8 +1371,8 @@
     }
   },
   "next_action": [
-    "Use direct H2 quotient rank obstruction to search for scalable structural regular-leave exclusions and genuinely unbounded degree certificates; quantify growing-excess extraction when useful.",
-    "Preserve W103 signed dependent intake and W121 live ownership."
+    "Seek direct conditions on actual regular and irregular H2 witnesses beyond isolated prescribed-leave exclusions, including quantitative structure from large-scale near-extremal leave constraints; examine exact root relaxation and actual affine construction bands before choosing orders.",
+    "Preserve W103 dependent intake and W121 ownership; recheck stock lease and latest branch."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1470,27 +1510,39 @@
         "numpy",
         "networkx"
       ]
+    },
+    "g23_circulant_rank_gap": {
+      "command": "python circulant_rank_gap_audit.py | cmp - circulant_rank_gap_audit.json",
+      "source_sha256": "d399969b1d55bc97ac56ba277b54c6ad31e725c9b6468483b1ca9b0259bdd229",
+      "result_sha256": "158cc1dbb2378c78c11d639e64d9c616e33efdf37ea134715873d474441b772e",
+      "dependencies": [
+        "networkx",
+        "libgmp via ctypes"
+      ],
+      "passed": true,
+      "repeat_byte_identical": true
     }
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Direct H2 parity-Krylov quotient and irreducible rank-profile obstruction; root open.",
+  "current_scope": "Scalable direct H2 circulant rank gap and general sufficient signed integer norm condition; root open.",
   "most_recent_pinned_check": {
-    "run": 48620285261,
-    "job": 149416357780,
+    "run": 48625807231,
+    "job": 149436074479,
     "status": "success",
     "declarations": 5,
-    "source_commit": "338ef07f42c2170ff2e63b89897307c6b8aa27b5",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g23/binary-rank-profile-and-original-receipts.json"
+    "source_commit": "ed2cb1e975aa3be9f47d28db3da6f2b576b1b055",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g23/circulant-rank-gap-and-original-receipts.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
     "canonical_h3_blob": "3aca2c41407c418682101be0be1ff638353659c2",
-    "prior_attribution_preserved": "H2 tharunekam, H3 replacement Cameron-Lyons",
-    "root": "Public exact root open on fresh 2026-12-10 check, canonical main proof path 404",
-    "signed_api": "both exact URLs inaccessible on fresh read",
-    "w121": "47718911940 compile failure/archive success; 47718378237 compile success; read-only rechecked",
-    "limitation": "H2 immutable landing 1d177c38 and H3 replacement landing 5a671ca3 metadata rechecked; fresh source reads rate-limited (429), no fresh equality assertion. Preserve established H2 tharunekam and H3 Cameron-Lyons attribution; W103 PR 328 merged at 782b736876a7225e42bebd727248993e8b4a4c8a. No duplicate filing."
+    "prior_attribution_preserved": "H2 tharunekam receipt 36646, H3 replacement Cameron-Lyons receipt 50306",
+    "fresh_immutable_and_canonical_match": true,
+    "root": "Public exact root open, canonical main proof path 404 on fresh 2026-12-10 check.",
+    "signed_api": "Both exact original receipt URLs inaccessible; immutable landing metadata and canonical byte comparisons verified.",
+    "w121": "47718911940 compile failure/archive success; 47718378237 compile success, read-only rechecked.",
+    "w103": "Existing PR 328 and signed intake preserved; no duplicate publication."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -1500,6 +1552,16 @@
       "declarations": 5,
       "receipt": "verification/g23/binary-rank-profile-and-original-receipts.json",
       "original_ten_revalidated": true
+    },
+    "g23_circulant_rank_gap": {
+      "run": 48625807231,
+      "job": 149436074479,
+      "status": "success",
+      "declarations": 5,
+      "receipt": "verification/g23/circulant-rank-gap-and-original-receipts.json",
+      "original_ten_revalidated": true,
+      "binary_rank_profile_five_revalidated": true
     }
-  }
+  },
+  "lean": {}
 }
