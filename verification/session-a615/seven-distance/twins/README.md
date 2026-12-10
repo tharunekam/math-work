@@ -16,3 +16,7 @@ The Lean files import in this order.
 | Unique short path and 8 to 10 matches | 3 | 462 | 44–173 |
 
 `python3 witnesses.py` reproduces the numerical witnesses. The proof needs no trust in that script or a count of the orbits. It proves coverage of the permitted set and makes no minimality claim. Completion of the remaining incidence graph is a separate step.
+
+The independent action in `witnesses.py` visits 22,176 distinct labeled matrices with prescribed distinguished vertices. Matching sizes 12, 11, 10, 9 and 8 contribute 5,760, 3,072, 128, 2,432 and 10,784 matrices respectively. Running `python3 compare.py` extracts every six-by-six parent relation in both orientations from the 174 entries of `../replay/TwinStarts.lean`, checking the agreed bit order and the correspondence at every index. It also rebuilds every arc of the radius-three trees, ordered matches and assigned fourth-level leaves to compare both 1,225-bit tables in full. These numerical cross-checks are separate from the kernel proof.
+
+The pinned checker passed on worker commit `7fd79cf17b6e5e000aa62333307b7235199b0c8d` in [run 48470608692](https://github.com/tharunekam/math-work/actions/runs/48470608692). Total checking time for the five modules was 30.26 seconds. The checked directory includes the original ZIP, every full stdout and each module's command, hashes and axiom list.
