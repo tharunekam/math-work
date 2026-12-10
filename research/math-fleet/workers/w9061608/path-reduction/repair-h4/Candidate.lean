@@ -119,10 +119,13 @@ private theorem byteWeight_eq (x : Nat) : byteWeight x = ones 8 x := by
     _ = ones 8 x := by
       rw [← card_bits 8 k, ← card_bits 8 x]
       apply congrArg Finset.card
-      ext i
-      change (x % 2^8).testBit i.val = x.testBit i.val
-      rw [Nat.testBit_mod_two_pow]
-      simp [i.isLt]
+      apply Finset.ext
+      intro i
+      have hbit : k.val.testBit i.val = x.testBit i.val := by
+        change (x % 2^8).testBit i.val = x.testBit i.val
+        rw [Nat.testBit_mod_two_pow]
+        simp [i.isLt]
+      simp only [Finset.mem_filter, hbit]
 
 /-- Population count for a bounded incidence row, with a general-width fallback. -/
 def weight (width word : Nat) : Nat :=
@@ -2795,12 +2798,14 @@ private theorem PackedBoard.weight_eq (b : PackedBoard) (v : Fin b.size) :
     exact Nat.mod_lt _ (by positivity)
   rw [PackedBoard.weight, W402.ByteDegree.weight_eq_card _ _ cap]
   apply congrArg Finset.card
-  ext j
+  apply Finset.ext
+  intro j
   change j ∈ (Finset.univ.filter (fun t : Fin b.size => (b.rowBits v).testBit t.val = true)) ↔
     j ∈ (Finset.univ.filter (fun t : Fin b.size => b.diagram.edge v.val t.val = true))
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-  exact ((b.rowBits_mem v j).trans Diagram.mem_neighbors).trans
-    ⟨fun h => h.2.2, fun h => ⟨v.isLt, j.isLt, h⟩⟩
+  have bitEdge : (b.rowBits v).testBit j.val = true ↔ b.diagram.edge v.val j.val = true :=
+    ((b.rowBits_mem v j).trans Diagram.mem_neighbors).trans
+      ⟨fun h => h.2.2, fun h => ⟨v.isLt, j.isLt, h⟩⟩
+  simp only [Finset.mem_filter, bitEdge]
 
 private def degreeTable {n : Nat} (f : Fin n → Nat) : Fin n → Nat :=
   let values := Array.ofFn f
@@ -2853,7 +2858,7 @@ private def PackedBoard.quickMark (b : PackedBoard) (u : Fin b.size) : Bool :=
 
 private theorem PackedBoard.quickMark_eq (b : PackedBoard) (u : Fin b.size) :
     b.quickMark u = b.diagram.markTest u := by
-  simp only [PackedBoard.quickMark, degreeTable_eq, PackedBoard.weight_eq, Diagram.markTest] <;> rfl
+  simp only [PackedBoard.quickMark, degreeTable_eq, PackedBoard.weight_eq, Diagram.markTest]; rfl
 
 private def PackedBoard.quickReject (b : PackedBoard) : Fin b.size → Fin b.size → Bool :=
   let deg := degreeTable b.weight
@@ -2866,7 +2871,7 @@ private theorem PackedBoard.quickReject_eq (b : PackedBoard) : b.quickReject = b
   suffices both : b.quickReject u v = true ↔ b.diagram.quotaRejects u v = true by
     cases l : b.quickReject u v <;> cases r : b.diagram.quotaRejects u v <;> simp_all
   simp only [PackedBoard.quickReject, degreeTable_eq, PackedBoard.meets_hazard,
-    PackedBoard.weight_eq, Diagram.quotaRejects, decide_eq_true_eq] <;> rfl
+    PackedBoard.weight_eq, Diagram.quotaRejects, decide_eq_true_eq]; rfl
 
 /-- Test the side of the longest path before asking for an endpoint witness. -/
 private def Diagram.guardedPre (d : Diagram) (reject : Fin d.size → Fin d.size → Bool) (order : Nat) (u : Fin d.size)
