@@ -2,15 +2,15 @@
   "session": "sess-20261210-0027-b95b",
   "ready": true,
   "status": "ARMED_FOR_FULL_STOCK_VERIFICATION_NOT_ACCEPTED",
-  "canonical_commit": "3bc901fa14a2f0b16ad917ca4010988d06019ad8",
+  "canonical_commit": "e61321312a44e20dd82f05f0a8831a717dcf162b",
   "proof": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.lean",
   "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2",
   "source": {
     "path": "verification/e107-reduced-9538/session-b95b/hosted/proof.lean",
     "revision": "same committed workflow event SHA as the driver",
-    "bytes": 521109,
-    "sha256": "19b2e597fd1218a13de26c5414e6a6bebcc30d0552c229e07403411889816335",
-    "blob": "72c76732a8ca4425c3a714d7e4bf1a58173b2833"
+    "bytes": 522048,
+    "sha256": "42c34f6356c0989b77ba87806115912d0e6a72b42f1d64dd9ede702c7d32395c",
+    "blob": "7fc0efdf762b39c526d1d2990f161744b3d34108"
   },
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean_toolchain": "leanprover/lean4:v4.33.1",
@@ -45,10 +45,10 @@
     "tools/proof_checkout.py": "a76434322d636a059bee6892d474ebcd23d03242"
   },
   "notes": [
-    "Armed for verification only; this is not proof acceptance.",
-    "Candidate, driver, and pins are bound to the same workflow event commit.",
-    "All 990 cases and the packed/canonical equality must be accepted by the unchanged official checker.",
-    "Before publication, recheck current upstream and the same candidate blob on a clean submission branch."
+    "Armed for a materially changed source, not an acceptance claim.",
+    "The 49-block equality passed independent verification under an Init-only projection; this exact full file still requires unchanged official acceptance.",
+    "The first two checks used a different file with a monolithic equality. Both runners received shutdown signals without a verdict.",
+    "Every numeric case and the final registered target remain required. Preserve original credits and recheck the identical accepted blob on a clean submission branch before filing."
   ],
   "pin_refresh": {
     "verified_utc": "2026-12-10 01:35:57 UTC",
@@ -81,6 +81,53 @@
     "note": "This is the fully verified immutable official snapshot observed for this refresh. Recheck main when binding the final candidate; source remains provisional and ready=false."
   },
   "activation_refresh": {
+    "observed_utc": "2026-12-10 02:37:28 UTC",
+    "previous_canonical_commit": "3bc901fa14a2f0b16ad917ca4010988d06019ad8",
+    "canonical_commit": "e61321312a44e20dd82f05f0a8831a717dcf162b",
+    "local_official_lint_commit": "a6d343af9c0d32aa5637950da6c97ae1b88d4a1a",
+    "local_exact_checkout_verified_blobs": 19,
+    "changes_since_local_lint": {
+      "commits": 82,
+      "changed_files": 39,
+      "changed_trusted_paths": [],
+      "target_proof_added": false,
+      "direct_exact_target_lookup": "NOT_FOUND/404"
+    },
+    "segments": [
+      [
+        "3bc901fa14a2f0b16ad917ca4010988d06019ad8",
+        "01e11f819179817e830af1d418485889984ee81f",
+        147,
+        118
+      ],
+      [
+        "01e11f819179817e830af1d418485889984ee81f",
+        "a0834e82d22de6c1d6bb094721349e79c7a9d778",
+        316,
+        214
+      ],
+      [
+        "a0834e82d22de6c1d6bb094721349e79c7a9d778",
+        "a6d343af9c0d32aa5637950da6c97ae1b88d4a1a",
+        323,
+        159
+      ],
+      [
+        "a6d343af9c0d32aa5637950da6c97ae1b88d4a1a",
+        "e61321312a44e20dd82f05f0a8831a717dcf162b",
+        82,
+        39
+      ]
+    ],
+    "segments_format": [
+      "base",
+      "head",
+      "commits",
+      "changed_files"
+    ],
+    "all_19_unchanged": true
+  },
+  "initial_activation_refresh": {
     "observed_utc": "2026-12-10 01:41:14 UTC",
     "previous_canonical_commit": "fdafb07828e9002f5db19c3c8ac9486b0e45d3c6",
     "canonical_commit": "3bc901fa14a2f0b16ad917ca4010988d06019ad8",

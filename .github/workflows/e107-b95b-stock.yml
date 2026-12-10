@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: e107-b95b-stock-${{ github.ref }}
+  group: e107-b95b-block-stock-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   stock:
@@ -98,7 +98,20 @@ jobs:
           tail -12 ../results/cache.log
           python3 -I ../harness/verification/e107-reduced-9538/session-b95b/hosted/verify.py deps
       - name: Run unchanged stock checker and retain full output
-        run: python3 -I harness/verification/e107-reduced-9538/session-b95b/hosted/verify.py check
+        run: |
+          set -euo pipefail
+          observe() {
+            while true; do
+              date -u '+%Y-%m-%dT%H:%M:%SZ'
+              awk '/^MemAvailable:|^SwapFree:/{print}' /proc/meminfo
+              ps -eo comm=,rss=,etimes= --sort=-rss | awk 'NR<=8 {print}'
+              sleep 30
+            done
+          }
+          observe &
+          observer=$!
+          trap 'kill "$observer" 2>/dev/null || true' EXIT
+          python3 -I harness/verification/e107-reduced-9538/session-b95b/hosted/verify.py check
       - name: Finalize evidence after success or failure
         if: always()
         run: |
