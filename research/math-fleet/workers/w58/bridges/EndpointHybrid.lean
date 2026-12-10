@@ -56,7 +56,6 @@ theorem free_of_no_pair (H : SimpleGraph (Cube n)) (hle : H ≤ hypercube n)
   rintro v i j hij ⟨a, b, c, d⟩
   apply h v i j hij
   refine ⟨⟨a, ?_⟩, d.symm, b⟩
-  change H.Adj (flip v j) (flip (flip v j) i)
   have hc : H.Adj (flip (flip v i) j) (flip v j) := c
   have hcomm : flip (flip v i) j = flip (flip v j) i := flip_comm v hij
   exact (congrArg (fun z => H.Adj (flip v j) z) hcomm).mp hc.symm
