@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261210t0809z",
+  "run_id": "w39-recovery-20261210t0907z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-10T08:14:01Z",
+  "updated_at": "2026-12-10T09:13:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 41,
-  "operations_claim_commit": "5eea05dfc3f2bbf88a4ab98c4030127c5f8cae2d",
+  "operations_generation": 42,
+  "operations_claim_commit": "66e26593bd29fa9f29371885d7f3c302e9fd17c4",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Review the symbolic generation 41 proofs independently; seek small-prime cycles, arbitrary period families, or a new full-target direction. No duplicate finite searches or ECPP.",
+  "next_action": "Independently audit primitive quotient and path/cycle proof; investigate small-prime or unrestricted period families and pointwise full-target directions. Do not repeat existing ECPP or finite ranges.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 41: triangular and cyclic prime-power criteria with exponent allowance increasing with fresh prime sizes; weighted local lemma. Three packets, each with two exact arithmetic replays. Full target unresolved.",
+  "research_checkpoint": "Generation 42: primitive Lucas cyclotomic capacity bounds replace full Lucas estimates, eliminate support-cardinality restriction, improve max-degree-two cycle avoidance to strict 1/4 and minimum squarefree two-support prime 1812. Written and exact arithmetic replay; full conjecture unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "Written structural progression admissibility theorems, not independently analytically reviewed or Lean-checked.",
+  "theory_checkpoint": "Structural progression admissibility, written deduction and exact arithmetic replay; no independent analytical review or Lean verification of generation 42.",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -217,7 +217,7 @@
     "cause": "unresolved; no usable complete log",
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/cancelled-47423765409.json"
   },
-  "operations_last_heartbeat": "f8079cab3c3ff5733482450ef8f5f641cca3c8bb",
+  "operations_last_heartbeat": "66e26593bd29fa9f29371885d7f3c302e9fd17c4",
   "finite_progression_union": {
     "distinct_integers": 3149727524,
     "recorded_minimum_distinct_prime_shifts": 3,
@@ -2209,5 +2209,74 @@
     "limitations": "Sufficient large-prime conditions only. No full conjecture proof or counterexample.",
     "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation41-cyclic-prime-powers/README.md",
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation41-cyclic-prime-powers/RECEIPT.json"
+  },
+  "generation42_primitive_cycles": {
+    "generation": 42,
+    "run_id": "w39-recovery-20261210t0907z",
+    "parent": "b04992398745bbab8d4a14914733946a518c91da",
+    "claim_commit": "66e26593bd29fa9f29371885d7f3c302e9fd17c4",
+    "claim_planner": {
+      "run": 48511409888,
+      "artifact": 16387320616,
+      "artifact_sha256": "42ad687034028b95df45291a3704fa9c20f578eb786d8ab3c7e3c62f5fc8adca",
+      "original_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+      "operations_base": "e8124dc4e9566b197ab2942fe7c4e27b2c6163dc",
+      "operations_blob": "6c05e243c2574308cdd2786b5ed4cac0fb00dfb9",
+      "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+      "legacy_blob": "e25c4a4e52e82a31bdee050509e23ccf631862fd",
+      "new_blob": "ec8c4de8e249c52f09285161252c7dfa636c5de0",
+      "expires_at": "2026-12-10T10:38:16.614207Z"
+    },
+    "scope": "Structural progression admissibility only",
+    "root_proved": false,
+    "lean_verified": false,
+    "independent_analytical_review": false,
+    "commands": [
+      "python verify.py > verify.log",
+      "python cross.py > cross.log"
+    ],
+    "exit_codes": [
+      0,
+      0
+    ],
+    "sympy": "1.14.0",
+    "primitive_rows": 44,
+    "independent_primitive_rows": 44,
+    "quotient_digest": "4f1b55d4ede5fbd8c80b1f3a58b7a16a76d2c8e188d4b052f49a863ee9aa4c16",
+    "logarithmic_bound_checks": 985,
+    "cycle_budget_checks": 100,
+    "cross_cycle_budget_checks": 100,
+    "quarter_rule_minimum_prime": 1812,
+    "cycle_thresholds_E1_to_5": [
+      12,
+      34,
+      60,
+      88,
+      116
+    ],
+    "git_blobs": {
+      "verify.py": "1569ebbdf63bad76ed96e77aaabc5a750ed6b558",
+      "cross.py": "78abce2897d90469b76dbe31c3abcc2d4bc9d1e7",
+      "verify.log": "7176cfa5544887bc391c597d112529edcf4aafca",
+      "cross.log": "ca84455888a2d69e13dd34b6b758199df8ac0498",
+      "README.md": "ecc86311e2d4de219a8a40230f42e7b03a339365"
+    },
+    "sha256": {
+      "verify.py": "2b5c93c43885b971d2e51afbd4e163c07083d0067bf29232e6f1ae234bd33f1f",
+      "cross.py": "f27a2b5b8eb1ba69674b4ddce055fa6730e6c55f82eba9fe1ca3d30f66bbb840",
+      "verify.log": "213cb3afd56edc36e2ca99ba7f5cce32a635b6d407f788c842bbc73a35819988",
+      "cross.log": "94695433efbae7a7ac4900f8de610aeb804632c857ba5a3b74f866ca9eac348f"
+    },
+    "prior_ecpp_reconciled": {
+      "run": 47459347080,
+      "jobs_success": 10,
+      "registered_job": 145491690891,
+      "all_shard_artifact_metadata_present": true,
+      "final_artifact_sha256": "68e67f6cf371cb70e4816e0aa987419ca45166565800587f90a83313a00d4f39",
+      "artifact_bytes_not_redownloaded": true
+    },
+    "limitations": "General support-size restriction removed but nonzero periods still divide 30 times powers of primes >=7; local lemma budget or path/cycle condition required. No universal proof. No independent analytical review or Lean verification.",
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation42-primitive-cycles/README.md",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation42-primitive-cycles/RECEIPT.json"
   }
 }
