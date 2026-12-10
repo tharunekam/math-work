@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261210t0606z",
+  "run_id": "w39-recovery-20261210t0809z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-10T06:23:33Z",
+  "updated_at": "2026-12-10T08:14:01Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 40,
-  "operations_claim_commit": "f2d397dec5f6ca84e3504cabb2decc88e8e1258d",
+  "operations_generation": 41,
+  "operations_claim_commit": "5eea05dfc3f2bbf88a4ab98c4030127c5f8cae2d",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Try triangular/coupled period peeling beyond the shared-5 star, especially bounded powers on the shared factor; or seek a genuinely new full-target proof/counterexample direction. Do not repeat completed ECPP or finite ranges. Existing finite results are not universal.",
+  "next_action": "Strengthen the triangular/coupled criterion, address unpeelable cycles or pursue new full-target proof/counterexample. Avoid repeating completed ECPP or verified finite ranges.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 40: independent extra prime-power groups up to exponent 20 uniformly; nonuniform exponents up to 50, no cardinality cutoff. Even-index reflection, split-period capacity and 461 exact budgets, four Lucas primality certificates; both arithmetic replays passed. Full target unresolved.",
+  "research_checkpoint": "Generation 41: triangular prime-power zero-charge rule with fresh-prime-dependent unbounded exponent allowance; D|30 square groups l>=271 and selected small groups; two exact arithmetic replays. Full target unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "Written fixed-progression admissibility theorem for independent high prime-power groups; independent arithmetic replay, not Lean or independent analytical review.",
+  "theory_checkpoint": "Written triangular progression theorem, independent arithmetic replay, not Lean or independently analytically reviewed.",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -2090,5 +2090,57 @@
     "root_proved": false,
     "lean_verified": false,
     "independent_analytical_review": false
+  },
+  "generation41_triangular_powers": {
+    "generation": 41,
+    "run_id": "w39-recovery-20261210t0809z",
+    "parent": "7d20eab2ef30dae0f23e0ade739ca159f03e5464",
+    "claim_commit": "5eea05dfc3f2bbf88a4ab98c4030127c5f8cae2d",
+    "scope": "Triangular prime-power progression admissibility with exponent allowance tending to infinity as the fresh prime grows; D|30 squares at l>=271; selected small square groups",
+    "root_proved": false,
+    "lean_verified": false,
+    "independent_analytical_review": false,
+    "commands": [
+      "python verify.py > verify.log",
+      "python cross.py > cross.log"
+    ],
+    "exit_codes": [
+      0,
+      0
+    ],
+    "git_blobs": {
+      "verify.py": "5e5910f85a9235a29d50f5c29549887fcf7aa485",
+      "cross.py": "08fc69da848665a4361d2613e81525a0f36933d0",
+      "verify.log": "ad7867418ca0f9e8e9d14079e55e319f0c9f9c85",
+      "cross.log": "f9c611a83ff034ead0ee9fb7488eab9995f5d749"
+    },
+    "sha256": {
+      "verify.py": "01fa78633812c4fc9c3b04486de3486b62ccb77b06bbb0ea1b1cdd839eb25dce",
+      "cross.py": "943d1c5bd2e33662144d2672017e4c705ca757af0afdf08732c7297afd5dfb40",
+      "verify.log": "c889e3f7733a8f8343399b2a1b4193ccc91cf8c6a3b20e3e80f2a2e23f56739e",
+      "cross.log": "289434848998c87a0b8d86e5d782f7a67502bc0459d6ebd5b77dddeafbf3c5f9"
+    },
+    "claim_planner": {
+      "original_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+      "snapshot_artifact": 16372634050,
+      "artifact_sha256": "451a4cc681f1a210cad26bafbe17a2a1c205fba4208c0303f54c6e46f6ffd74c",
+      "operations_base": "10d91205927b23f890e0c58aa37a281b19c1df74",
+      "operations_blob": "36a8bec188936f17c5ce6fc21e87bd369835eac5",
+      "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+      "legacy_blob": "e25c4a4e52e82a31bdee050509e23ccf631862fd",
+      "new_blob": "c1911786b66544f81a152c7ef1cadb5f7c900ecc",
+      "expires_at": "2026-12-10T09:39:28Z",
+      "method": "Original planner executed locally on hash-matching reconstructed registry bytes and exact unchanged legacy archive. Exact proposed blob matched before guarded CAS and readback."
+    },
+    "prior_ecpp_reconciled": {
+      "run": 47459347080,
+      "jobs_success": 10,
+      "registered_job": 145491690891,
+      "recorded_final_artifact_sha256": "68e67f6cf371cb70e4816e0aa987419ca45166565800587f90a83313a00d4f39",
+      "artifact_bytes_not_redownloaded": true
+    },
+    "limitations": "Conditional structural result only; no arbitrary cycles or unbounded exponent at fixed l; no universal proof or counterexample.",
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation41-triangular-powers/README.md",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation41-triangular-powers/RECEIPT.json"
   }
 }
