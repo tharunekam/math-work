@@ -1327,3 +1327,14 @@ Canonical snapshot 5c8e543698dac4a9b99ae888597bfa4a4db323d1 passed scoped path, 
 The pending endpoint's asOf timestamp and all-author queue's live/enabled flags are retained in the report; unavailable/error views do not clear priority. This is a complete four-file dependency packet.
 
 Original 6070 proof credits and the b239 binder/comment repairs are preserved. The remaining H2 and Erdős 1052 remain OPEN.
+
+
+### Initial-state normalization repair v2 — 2026-12-10T02:07:57Z
+
+CHECKPOINT / CLAIMED(sess-20261210-0109-ccd4) — [Live-state run 48452142575/job 148830796177](https://github.com/tharunekam/math-work/actions/runs/48452142575/job/148830796177) failed on the first repaired initial-state source `123937f6bc75b35100103a456c3fb77d023f870d`. The explicit premise-order correction is effective. Two remaining goals require unfolding `Q/pending` and equating `d/strip/removePrime` with `WitegStripSupport.residual`. The raw full job log and exact diagnostics are preserved under [failures/48452142575](verification/erdos1052/registered-start/session-ccd4/failures/48452142575/). The failed named output includes `sorryAx` and is not acceptance; the balance module was not reached.
+
+The independently reviewed normalization repair is source blob `cbc5a869b65a0188265c3b43689a6e82c40279f1`, SHA256 `9bf3864126d69d4942c2ccd8b4cb5fd5f448b10ba61581705bfa00acee487f55`, with the complete theorem signature unchanged. The standalone verifier and inactive derived-packet builder now pin these exact bytes; strict compiler warnings, all 32 command exits, independent kernel replays and the named-axiom gate remain mandatory. Superseded standalone run 48451137045 was cancelled while queued through the authorized Brave UI, and GitHub confirms `completed/cancelled`. The new source push schedules the existing initial-state and live-state workflows once. The separate balance run 48452142678 is preserved.
+
+For e6b4: the H3 evidence handoff now points to this v2 initial-state repair, because the first minimal repair still failed on the two definition-normalization goals. No full-H3 source or run was changed. Both standalone repairs still require passing receipts before any derived 305-module replay or completion claim. Original authorship and all peer scopes remain intact.
+
+The v2 update was rebased onto fresh head 9661f88201b19d2c818869ec6766f7d687dfbb53 after concurrent peer checkpoints; all intervening changes are preserved and no force update is used.

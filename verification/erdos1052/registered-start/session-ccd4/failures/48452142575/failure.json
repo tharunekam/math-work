@@ -1,0 +1,24 @@
+{
+  "session": "sess-20261210-0109-ccd4",
+  "run": 48452142575,
+  "job": 148830796177,
+  "head": "745600e3257a61a774fcb100b6346fb1bb96c5fe",
+  "result": "failure",
+  "failed_source_blob": "123937f6bc75b35100103a456c3fb77d023f870d",
+  "artifact": {
+    "id": 16358610021,
+    "size_reported": 16750,
+    "sha256_reported": "31282491ec9e5bbfdcb8c3f5acea6a1fe68647faaf54a19b647c79fb0e27c367",
+    "archive_independently_downloaded": false
+  },
+  "observed_errors": [
+    "Line81: sorted remaining-list identity was not unfolded to local Q.prod.",
+    "Line107: WitegStripSupport.residual was not unfolded to local d p."
+  ],
+  "resolved_previous_errors": "No misordered no_small_divisor premise diagnostics remain.",
+  "balance_reached": false,
+  "named_axioms_include_sorryAx": true,
+  "accepted": false,
+  "raw_diagnostic_excerpt": "WitegRegisteredStart.lean:81:6: error: Type mismatch: After simplification, term\n2026-12-10T02:01:10.1094091Z   sorted_product (remaining n w z) id\n2026-12-10T02:01:10.1094462Z  has type\n2026-12-10T02:01:10.1095059Z   @Eq ℕ ((remaining n w z).sort fun a b => a ≤ b).prod (∏ x ∈ remaining n w z, x)\n2026-12-10T02:01:10.1095405Z but is expected to have type\n2026-12-10T02:01:10.1095681Z   @Eq ℕ Q.prod (∏ p ∈ remaining n w z, p)\n2026-12-10T02:01:10.1096035Z WitegRegisteredStart.lean:107:4: error: Type mismatch: After simplification, term\n2026-12-10T02:01:10.1096370Z   form\n2026-12-10T02:01:10.1096532Z  has type\n2026-12-10T02:01:10.1096724Z   @Eq ℕ (p + 1)\n2026-12-10T02:01:10.1096919Z     (2 ^ (p + 1).factorization 2 *\n2026-12-10T02:01:10.1097316Z       (w ^ (p + 1).factorization w * (z ^ (p + 1).factorization z * WitegStripSupport.residual w z (p + 1))))\n2026-12-10T02:01:10.1097709Z but is expected to have type\n2026-12-10T02:01:10.1098114Z   @Eq ℕ (p + 1) (2 ^ (p + 1).factorization 2 * (w ^ (p + 1).factorization w * (z ^ (p + 1).factorization z * d p)))\n2026-12-10T02:01:10.1098642Z 'WitegRegisteredStart.initial_state' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n2026-12-10T02:01:10.3816460Z ##[error]Process completed with exit code 1.\n2026-12-10T02:01:10.3911963Z ",
+  "full_log_format": "Decoded GitHub job-log content preserved verbatim in job.log."
+}

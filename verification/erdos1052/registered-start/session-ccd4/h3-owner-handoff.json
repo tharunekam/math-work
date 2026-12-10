@@ -32,10 +32,12 @@
       "run": 48233248576,
       "job": 148062020195,
       "old_blob": "6c74a2324317a3a0925fb97803a44c77cf05acbd",
-      "reviewed_repair_blob": "123937f6bc75b35100103a456c3fb77d023f870d",
-      "repair_commit": "b28086b09eed98535d1211382fd5245d7e8c686c",
-      "current_repair_run": 48451137045,
-      "status": "strict replay pending"
+      "reviewed_repair_blob": "cbc5a869b65a0188265c3b43689a6e82c40279f1",
+      "repair_commit": null,
+      "current_repair_run": null,
+      "status": "v1 reproduced two remaining normalization errors in48452142575; reviewed v2 is being dispatched; no acceptance",
+      "reviewed_repair_sha256": "9bf3864126d69d4942c2ccd8b4cb5fd5f448b10ba61581705bfa00acee487f55",
+      "previous_repair_commit": "b28086b09eed98535d1211382fd5245d7e8c686c"
     },
     {
       "module": "WitegRegisteredBalance",
@@ -60,5 +62,6 @@
       "source": "  have np : (∏ p ∈ P, p+1) = (Q.map Nat.succ).prod*(forced.map Nat.succ).prod := by\n    have first : (Q.map Nat.succ).prod = ∏ p ∈ P \\ OrdinaryProduct.known, p+1 := sorted_product _ _\n    have second : (forced.map Nat.succ).prod = ∏ p ∈ OrdinaryProduct.known, p+1 := by decide +kernel\n    rw [first, second, Finset.prod_sdiff includes]\n  have dp : (∏ p ∈ P, p) = Q.prod*forced.prod := by\n    have first : Q.prod = ∏ p ∈ P \\ OrdinaryProduct.known, p := by\n      simpa only [List.map_id_fun,id_eq] using sorted_product (P \\ OrdinaryProduct.known) id\n    have second : forced.prod = ∏ p ∈ OrdinaryProduct.known, p := by decide +kernel\n    rw [first, second, Finset.prod_sdiff includes]\n  have nn : (∏ q ∈ N, 1+q^n.factorization q) = (v+1)*(t+1) := by\n    rw [same]\n    simp [K,v,t,hzw,Nat.add_comm,Nat.mul_comm]\n  have nd : (∏ q ∈ N, q^n.factorization q) = v*t := by\n    rw [same]\n    simp [K,v,t,hzw,Nat.mul_comm]\n  have equation := OMA.R_Erdos1052_erdos_1052_R1_H2_R1.kernel_balance unit\n    (dvd_of_one_le_padicValNat (by omega : 1 ≤ padicValNat 2 n)) simple\n  change (u+1)*(∏ q ∈ N,1+q^n.factorization q)*(∏ p ∈ P,p+1) =\n    2^(n.factorization 2+1)*(∏ q ∈ N,q^n.factorization q)*(∏ p ∈ P,p) at equation\n  apply initial_of_unitary_kernel (pow_pos (by decide : 0 < (2 : ℕ)) _)\n    (pow_pos (by omega : 0 < w) _) (pow_pos (by omega : 0 < z) _) pos\n  simpa only [nn,nd,np,dp,Nat.pow_succ,u,Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using equation"
     }
   ],
-  "new_full_h3_compiler_verdict": null
+  "new_full_h3_compiler_verdict": null,
+  "updated_at": "2026-12-10T02:07:57Z"
 }

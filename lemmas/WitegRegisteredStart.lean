@@ -78,7 +78,7 @@ theorem initial_state {n w z : ℕ} (unit : Erdos1052.IsUnitaryPerfect n)
     have reg := OrdinaryProduct.from_registered unit rep wlo whi zlo forced binary
     have own : (Q.map d).prod = ∏ p ∈ remaining n w z, d p := sorted_product _ _
     have primes : Q.prod = ∏ p ∈ remaining n w z, p := by
-      simpa only [List.map_id_fun,id_eq] using sorted_product (remaining n w z) id
+      simpa only [Q,pending,List.map_id_fun,id_eq] using sorted_product (remaining n w z) id
     rw [own,primes]
     exact reg
   refine ⟨(remaining n w z).sortedLT_sort,distinct,pool,ledger,?_⟩
@@ -104,7 +104,8 @@ theorem initial_state {n w z : ℕ} (unit : Erdos1052.IsUnitaryPerfect n)
     · exact (Nat.dvd_prime hz).mp
   · exact fun q hq => (pool q hq).2
   · exact fun q hq t => (Nat.dvd_prime (pool q hq).1).mp
-  · simpa only [Nat.mul_assoc] using form
+  · simpa only [d,OrdinaryProduct.strip,MonoidHom.comp_apply,
+      OrdinaryProduct.removePrime,WitegStripSupport.residual,Nat.mul_assoc] using form
 
 #print axioms initial_state
 end WitegRegisteredStart

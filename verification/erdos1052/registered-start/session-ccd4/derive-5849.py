@@ -32,8 +32,8 @@ REPAIRS = {
     "WitegRegisteredStart": {
         "old_blob": "6c74a2324317a3a0925fb97803a44c77cf05acbd",
         "old_sha256": "f371fa4ed8feea9b429555ae350a7f569f2f0531cb239898925fe47974feed9c",
-        "new_blob": "123937f6bc75b35100103a456c3fb77d023f870d",
-        "new_sha256": "69d44d73acd4e6150b82c290d9ecee01e9d2b9d7ea52f2b02baa7551743ee145",
+        "new_blob": "cbc5a869b65a0188265c3b43689a6e82c40279f1",
+        "new_sha256": "9bf3864126d69d4942c2ccd8b4cb5fd5f448b10ba61581705bfa00acee487f55",
         "declaration": "theorem initial_state",
     },
     "WitegRegisteredBalance": {
