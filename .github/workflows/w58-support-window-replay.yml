@@ -1,15 +1,11 @@
-name: W58 exact charge envelope and bounded conflict degree replays
+name: W58 exact optimal-cut lattice replay
 on:
   push:
     branches: [verify/w58-support-window-20261208]
     paths:
       - .github/workflows/w58-support-window-replay.yml
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_charge_envelope_replay.js
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_charge_envelope_replay.json
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/paired_template_charge_obstruction.js
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/paired_template_charge_obstruction.json
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_bounded_conflict_degree.js
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_bounded_conflict_degree.json
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_optimal_cut_lattice.js
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_optimal_cut_lattice.json
 permissions:
   contents: read
 jobs:
@@ -30,16 +26,12 @@ jobs:
       - name: Check pins and replay exact integer arithmetic
         shell: pwsh
         run: |
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_charge_envelope_replay.js') -ne '393d1d48b0b339554ae631ed30f1f2ffc900a784') { throw 'pin mismatch: research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_charge_envelope_replay.js' }
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_charge_envelope_replay.json') -ne '2b7c1d0e2836a7f6c45a7b05713a2291f201551b') { throw 'pin mismatch: research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_charge_envelope_replay.json' }
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/paired_template_charge_obstruction.js') -ne '03737ef012793813a6950979aed98fff0fda86a7') { throw 'pin mismatch: research/lefttosolve/Erdos86.erdos_86/continuations/w58/paired_template_charge_obstruction.js' }
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/paired_template_charge_obstruction.json') -ne 'b6cd2b4759bb0c9a2fe65a368e0b7d4168e68124') { throw 'pin mismatch: research/lefttosolve/Erdos86.erdos_86/continuations/w58/paired_template_charge_obstruction.json' }
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_bounded_conflict_degree.js') -ne 'f41aba4ad34319c91cbe8de4060f88c667e41024') { throw 'pin mismatch: research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_bounded_conflict_degree.js' }
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_bounded_conflict_degree.json') -ne '750fb791f8c49e082f8b0e1425f7a628c02e6b07') { throw 'pin mismatch: research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_bounded_conflict_degree.json' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_optimal_cut_lattice.js') -ne '592611ac7adec8401a8aaed642be5fb782811f7b') { throw 'source pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/priced_optimal_cut_lattice.json') -ne 'd51e3b0c374aaf5b1616a55e8bd9de92e2367680') { throw 'expected pin mismatch' }
           node --version
           $receipt = Join-Path $env:RUNNER_TEMP 'w58-conflict-degree'
           New-Item -Type Directory $receipt | Out-Null
-          $names = @('priced_charge_envelope_replay', 'paired_template_charge_obstruction', 'priced_bounded_conflict_degree')
+          $names = @('priced_optimal_cut_lattice')
           foreach ($name in $names) {
             $source = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.js'
             $expected = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.json'
