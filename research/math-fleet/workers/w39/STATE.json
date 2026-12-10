@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261210t0308z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-10T03:10:00Z",
+  "updated_at": "2026-12-10T03:15:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Use weight-independent collision vectors to optimize odd conditional laws and prove stronger global admissibility or a genuine complete counterexample; do not file partial results.",
+  "next_action": "Seek automatic peeling with coupled extra primes or higher powers and sharpen residual core bounds; pursue full proof or complete counterexample; do not repeat completed intervals or ECPP chain.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 39: next 8,388,608 consecutive targets verified with at least ten distinct odd prime summands, using two independent exhaustive programs. Full target unresolved.",
+  "research_checkpoint": "Generation 39: 8,388,608 consecutive targets with >=10 distinct odd primes; new automatic separated-period peeling theorem via exact G(2k) identity, with arbitrary nonzero coordinate cardinality in the D=6 family. Full target unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "Written deductions with exact arithmetic and independent collision/fiber cross-replay, not Lean or independent analytical review.",
+  "theory_checkpoint": "Written separated-period deduction, exact finite arithmetic regression, no Lean or independent analytical review.",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -1955,5 +1955,44 @@
     "proposal_blob": "a1aa55e8526926e4474f3dcd11bb22875e22d0a1",
     "method": "Reconstructed exact fresh registry from previous successful hosted planner archive plus connector deltas; git hash-object matched both live snapshots; unmodified original planner executed locally; exact proposal blob checked before guarded CAS and verified by readback.",
     "claim_expires_at": "2026-12-10T04:38:09.473188Z"
+  },
+  "generation39_separated_periods": {
+    "generation": 39,
+    "run_id": "w39-recovery-20261210t0308z",
+    "parent": "990bd7851cd4aa4388195a9250a535edd63f7434",
+    "scope": "Fixed progression admissibility for separated-period families of unrestricted cardinality; not pointwise positivity.",
+    "root_proved": false,
+    "lean_verified": false,
+    "independent_analytical_review": false,
+    "command": "python automatic_peel.py > automatic_peel.log",
+    "exit_code": 0,
+    "identity_cases": 400,
+    "thresholds": [
+      [
+        6,
+        14
+      ],
+      [
+        12,
+        178
+      ],
+      [
+        24,
+        65536
+      ]
+    ],
+    "small_groups": 4,
+    "small_group_fiber_checks": 72,
+    "git_blobs": {
+      "automatic_peel.py": "3048989b959bde4f4e760d66cb0f4eb6ebee7540",
+      "automatic_peel.log": "97e5d4e50147d7e3617531672dff958cd5016bac"
+    },
+    "sha256": {
+      "automatic_peel.py": "b44499c534a6687fc365377676287a56965e8e197f69b0d666dbbd02e6882a4e",
+      "automatic_peel.log": "86cffdf2f21578ac8322602c3e3ac78e3db58a5a2e32af00cafc9ad981852241"
+    },
+    "limitations": "Structural condition only; multiple or repeated extra-prime factors and arbitrary cores remain unhandled.",
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation39-separated-periods/README.md",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation39-separated-periods/RECEIPT.json"
   }
 }
