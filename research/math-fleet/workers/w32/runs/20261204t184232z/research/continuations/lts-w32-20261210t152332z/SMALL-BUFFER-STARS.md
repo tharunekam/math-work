@@ -1,0 +1,15 @@
+# Positive small-buffer unbounded-fiber construction
+
+This is a concrete counterpart to the combined-gap obstruction. Retain the single fixed split buffer p=5, delta=2+i, bar_delta=2-i. Do NOT require all base points to lie in the radius sqrt(5) disk. The examples here are actual balanced primitive sets, but their complete palettes do not solve the root.
+
+Take b distinct odd split primes q_j!=5 and one Gaussian factor eta_j of each. Let V consist of the 2^b products choosing either eta_j or its conjugate. Unique Gaussian factorization makes the products distinct; all have one common norm L=prod q_j, a 5-unit. For a real integer a with 5 not dividing a, consider
+    z_v = (v-delta*a)/bar_delta.
+There are four nonzero residues for v modulo bar_delta. Varying a modulo 5, some nonzero class gives at least |V|/4 integral z_v. For that class, vary a over its five lifts modulo 25. Mod bar_delta, the z_v change by the nonzero step -delta^2 as a increases by 5. Thus each integral z_v is divisible by bar_delta for exactly one of the five lifts. Choose a lift retaining at least 4/5 of the integral targets. Also z_v is always a unit modulo delta, because v is a unit there and bar_delta is invertible. Consequently at least |V|/5 distinct integral z_v are 5-units.
+
+Choose a sufficiently large positive representative in this residue class modulo 25. Then all targets lie in the disk of radius sqrt(L/5) about -delta*a/bar_delta, a nonreal direction. For sufficiently large a they are distinct from their negatives, from +/-a and from fixed points +/-1 and +/-(1+i). So A={1,1+i,a} union retained targets is a nonzero antipodally separated 5-unit Gaussian mask. The base spectrum is primitive because self-cross norm 4 of 1 and cross norm 5 of 1 and 1+i are coprime.
+
+Let C=delta*A union bar_delta*A and D=-C. As before the two copies and their negatives are disjoint, same-copy norms are divisible by 5 and cross-copy norms are 5-units; primitive complete spectrum follows. Each opposite point -bar_delta*z_v has exactly the same squared distance L from the pin delta*a, because delta*a+bar_delta*z_v=v. Thus at least 2^b/5 actual opposite points share one distance from one pin. This explicitly demonstrates growing shared-endpoint multiplicities outside the large-prime buffer condition; it is not merely failure of the proof to give injectivity.
+
+However n=2(|T|+3) and the second-pin circle intersection bound yields K>=ceil(|T|/2)=(n-6)/4 up to integer rounding. The construction therefore cannot solve the balanced root. Its fixed small buffer and large absolute radius do not give a sparse subperiod mask or growing weighted target mass. Arbitrarily many distributed moderate fibers, rather than this macroscopic one, are needed.
+
+small-buffer-stars.js chooses the best of the 20 eligible real residue classes modulo 25, uses a=25(L+1)+r, and enumerates every mixed pair for b=3,...,8. The stored coordinates and label witnesses give exact attained palettes and primitive gcds. Same-worker ordinary review; no external review or official checker.
