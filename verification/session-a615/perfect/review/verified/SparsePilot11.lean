@@ -1,0 +1,21 @@
+import SparsePacked
+import SparseSeed
+
+namespace Cage70.Strip.Search
+open Cage70.Geometry.RootDistance
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+def proof11 : Script := unpack 91 0x75893056ae22a24d000fe1f516500675d000a9ef45683700f3b30a1d41e8f414079df43cdd198f3cac3714767caaff4459e53cf77347a253b271fd84d72bf8cc4768922df01159e68a8d945426a00e6b1bc46008e9dea77e805209bccd0ea0f47a0a031e795e894ec26b960ea622df01151b2801cec6e91803647370f401c6bdc2f20103e0f516500675d000a9ef45683700f3b30a1d41e8f414079df43cdd198f3cac3714767caaff4459e53cf77347a253b271fd84d72bf8cc4768922df01159e68a8d945426a00e6b1bc46008e9dea77e805209bccd0ea0f47a0a031e795e894ec26b960ea622df01151b2801cec6e91803647370f401c6c1c0f200ed9ee07901010ffd624c15ab88a8934003f83eb15e0cf8a45b772001fbbf7a2e359983acc99ea9dcf460160363afde4d0024dcdd3d0022af703c801977feb15e0cf8a45b772001fbbf7a2e359983acc99ea9dcf460160363afde4d0024dcdd3d0022afefbc8013e7b7de4018c39b87600d05ddf6101718ded8b80bb56b683405ef33b2060301dede5701860eeea680c597371bc064137b6de032adada6d019a8cecb680cfd6361ac06932faed60353d6d66901af0aeab480da163607406e52fae36037cd6d60901c38aea8380e45535084073727a63e03a5d2d20501d808e88080ee943404c07891f9e2203ced4d45d01ec89e9ad80f8d4b494c07db23a2a2
+
+theorem replay11 : rejects proof11 (seed true true) = true := by
+  decide +kernel
+#print axioms replay11
+
+theorem reject11 {R : Inc} (h : Ok R (seed true true)) : False :=
+  rejects_sound (p := proof11) (g := (seed true true).g)
+    (a := (seed true true).req) replay11 h
+#print axioms reject11
+
+end Cage70.Strip.Search
