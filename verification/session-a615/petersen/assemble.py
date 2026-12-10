@@ -47,6 +47,7 @@ PARTS = [
     "lemmas/ClassifierPetersenCodes.lean",
     "lemmas/ClassifierPetersenModels.lean",
     "lemmas/ClassifierPetersenClassification.lean",
+    "lemmas/ClassifierPetersenBoundary.lean",
 ]
 
 def hash_bytes(data):
@@ -92,6 +93,10 @@ def assemble():
     inputs[str(TARGET.relative_to(ROOT))] = hash_bytes(target.encode())
     header, tail = target[target.index("import OMAReductions."):].split("namespace Cage70.Petersen", 1)
     text = "import Mathlib\n" + header + "\n".join(parts) + "\nnamespace Cage70.Petersen" + tail
+    finale = ROOT / "lemmas/ClassifierPetersenBoundaryTarget.lean"
+    boundary = finale.read_text()
+    inputs[str(finale.relative_to(ROOT))] = hash_bytes(boundary.encode())
+    text += "\n" + boundary[boundary.index("namespace Cage70.Petersen"):]
     assert not re.search(r"\b(sorry|admit|axiom|native_decide|unsafe|sorryAx)\b", text)
     assert len(text.encode()) < 512_000
     return text, inputs
