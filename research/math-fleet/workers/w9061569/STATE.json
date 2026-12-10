@@ -9,9 +9,9 @@
   "target": "For each positive real c, infinitely many n have R(C4,K1,n) ≤ n + sqrt(n) − c.",
   "prize_usd": 100,
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
-  "previous_generation": 20,
-  "previous_checkpoint": "70329664e95bf45e67e49f0945fd51f04a3388ee",
-  "coordination": "G21 confirmed at operations revision 5888; lease expires 2026-12-10T08:16:49.154542Z. Recheck registry before any further mutation; stock planner only.",
+  "previous_generation": 21,
+  "previous_checkpoint": "11f3328ef1c8770a549cfd7b1690904121b27fa0",
+  "coordination": "G22 confirmed at operations revision 5898, expiry 2026-12-10T10:13:56.760845Z; latest registry pointer 3ad509b0703281a11f7f067dec56f0a1a80c9b68. Only stock planner for renewal or acquisition.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -417,6 +417,49 @@
         "receipt": "3344357347ec09e91065516c77ac05faeb2c2adf"
       },
       "hub_fan_receipts": "94bb941de7ab6da535f339ebc4bd3c4e3d7c7053"
+    },
+    "g22_positive_fan": {
+      "proof": "c7076c819fa01fc4d923589ab0a1ff2851fd4e9a",
+      "final_proof": "bfb51bca0eefc44fbedc5a2e0b28ac25b9223c1f",
+      "source": "a04af7ff87a31c192a0aa3341299a18d45415e7c",
+      "audit_result": "05ba1ff0840286908505bc49c480d7830bf28973",
+      "source_blob": "ce97049ae4c54f1b3f0c830a324d982137153f26",
+      "result_blob": "2112a055773c734ce41b6a6cba040c3911f95cde",
+      "source_sha256": "561389d69893eb26f7e5c032e38e86d26a60ab5f1750b839e0f91acaac1a027d",
+      "result_sha256": "c304bac80482e5b9fb05aec2aa61199da041ae1698e5a9f13739c7d5011d8fb6",
+      "scope": "New finite bound L_UO<=R+ell+E0 for all positive light O surpluses, and weighted exact integer reciprocity yields [t-(1+I)u-Q]q+2uR+(3u-I-1)ell+u(m-a)<=E0-C0. Excludes Q<t-2u for explicit conservative q threshold. Square t=r², r divisible by 4: excludes r/4-1 additional histograms beyond old Q=0 boundary. No root proof or universal H2 order exclusion.",
+      "audit": {
+        "graphs": 57,
+        "irregular": 45,
+        "ledgers": 236,
+        "positive_defects": 112,
+        "positive_endpoint_checks": 6,
+        "coefficient_checks": 177280,
+        "finite_certificates": 39597,
+        "square_extra_checks": 124750,
+        "repeat_byte_identical": true,
+        "cleared_denominator": true
+      },
+      "lean": {
+        "source": "4f721a3df1d199c659edecd543305d4eaf1b139e",
+        "workflow": "29383dab84757c1ba711e6312cebcdddd7f39af2",
+        "run": 48508580336,
+        "job": 149020684953,
+        "status": "success",
+        "declarations": 6,
+        "blob": "c1c421052b79655d5ab69aa06fccf74aa8e18b31",
+        "sha256": "c6cec00f97e93c77dc7e821889142e731565684dae90d5aca31452f5c9c6635a",
+        "receipt": "852c386d9e30ec2e2040732cf495a367e78a4384"
+      },
+      "original_receipt": "c55ded1bcb8c4cfa5a9dade9c2948d06f957253a",
+      "acquisition": {
+        "run": 48507374550,
+        "job": 149016581906,
+        "registry_commit": "270b15cc31d6b0820b0fc4a62af4f0255e672f20",
+        "revision": 5896,
+        "expiry": "2026-12-10T10:13:56.760845Z"
+      },
+      "publication": "Fresh canonical root 404 and public open. H2 blob a9b833d2dde820346c5342fe3ddcbb6f699deafc, H3 replacement blob 3aca2c41407c418682101be0be1ff638353659c2 both unchanged. W103 PR 328 merged; W121 original compile failure, independent compile success; no mutation. W68 scoped partial-fiber support PR 802 open, reports entire registered H2 bands realized for infinitely many degrees; not root proof, not integrated here. Signed endpoints inaccessible."
     }
   },
   "results": [
@@ -441,7 +484,8 @@
     "G21: Trace-compatible forced Krylov restriction determines rational partial root and exact free trace set. N=18 example independently admits a trace-zero rational root with correct row sum and integral characteristic polynomial and admits all integral residual moment constraints, but joint feasibility fails. N=20 irregular degree-only walk reconstruction uniquely forces trace 2, without sparse weights. Energy-four affine trade at N=28 excludes a prescribed regular leave despite all signed rounded and prior numerical incidence constraints. Exact local collision clique decomposition and bounded-energy coefficients apply to arbitrary graphs. No universal forbidden-order proof.",
     "G21: new light/heavy surplus dichotomy using prior row-product and private-pair bound, unique heavy vertex with all neighbors of degree q even for t³=o(q), ts²=o(q). Discrete supporting line excludes P(t,s)<0 profiles uniformly at q>=100(t+1)^5, improving the edge bound by ~t²/2 for growing shifts. Exact 77,367 finite certificates and uniform checks, genuine graph controls; five Lean declarations passed. Root remains open.",
     "G21: exact heavy-neighborhood split ledger improves the shifted-order degree-histogram bound by an unbounded number of edges (even square t=r^2, floor((r-2)/4) extra histograms) and gives a q-independent defect budget at the unresolved boundary. Four auxiliary declarations accepted; actual original ten revalidated.",
-    "G21: exact fan-block leave matchings imply outside O-leave concentration and exclude the former Q=0 boundary for each fixed r divisible by 4 and all sufficiently large even q. All heavy types and matching branches; one further conditional edge improvement. No exact root."
+    "G21: exact fan-block leave matchings imply outside O-leave concentration and exclude the former Q=0 boundary for each fixed r divisible by 4 and all sufficiently large even q. All heavy types and matching branches; one further conditional edge improvement. No exact root.",
+    "G22: all light O-U leave edges (not just zero-surplus edges) concentrate on a bounded exceptional set; weighted reciprocity without two-valued light surpluses proves Q>=t-2u under explicit finite threshold. For square shifts divisible-by-four r, excludes r/4-1 new positive-Q histograms beyond G21 boundary. Six Lean declarations accepted; full graph theorem remains mathematical."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -574,13 +618,26 @@
       "status": "success",
       "declarations": 5,
       "receipt": "verification/g21/fan-block-boundary-receipt.json"
+    },
+    "g22_positive_fan": {
+      "run": 48508580336,
+      "job": 149020684953,
+      "status": "success",
+      "declarations": 6,
+      "source_blob": "c1c421052b79655d5ab69aa06fccf74aa8e18b31",
+      "receipt": "verification/g22/positive-fan-reciprocity-receipt.json"
+    },
+    "g22_original_revalidation": {
+      "declarations": 10,
+      "receipt": "verification/g22/g16-original-revalidated.json",
+      "status": "success; actual logs and immutable/current blobs verified"
     }
   },
   "next_action": [
-    "FanBlockBoundary checker succeeded; receipt archived. Pursue graph-level formalization and more than one new histogram, preserving prior attribution.",
-    "Extend fan-block concentration to positive Q; do not claim universal H2 orders from conditional histograms.",
-    "Recheck live ownership before further writes; only stock planner after expiry. Preserve existing publication dispositions.",
-    "Live registry pointer still at 3ad509b0703281a11f7f067dec56f0a1a80c9b68; recheck expiry and use stock planner only. H2 canonical bytes matched, H3 fresh read 429, original landing attribution unchanged. W121 owner compile failed; independent compile passed. No duplicate filings."
+    "Exploit the nonnegative terms of the new finite inequality at equality/near equality; investigate forcing a lower bound on R or ell or unmatched count for additional histograms.",
+    "Do not equate conditional near-projective histograms with universal H2 order exclusions. Review independent partial-fiber PR 802 before investigating regular missing-order ranges.",
+    "Keep existing W103 intake and publication attributions; no duplicate filings. Recheck lease before writes and use stock planner only.",
+    "Local Lean and independent helpers unavailable; remote strict checker accepted six new auxiliary lemmas; pursue full graph-level formalization."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -633,10 +690,16 @@
       "source_sha256": "cc1445a3ac1b0b268eaf3a870630576d1fa3c1d50d8327a7f824fc752fffa256",
       "result_sha256": "4fc9b6e2c2be3f3d3642c8a96c345566f472489a38157a5182208be49d0a70dc",
       "passed": true
+    },
+    "g22": {
+      "command": "python positive_fan_reciprocity_audit.py | cmp - positive_fan_reciprocity_audit.json",
+      "source_sha256": "561389d69893eb26f7e5c032e38e86d26a60ab5f1750b839e0f91acaac1a027d",
+      "result_sha256": "c304bac80482e5b9fb05aec2aa61199da041ae1698e5a9f13739c7d5011d8fb6",
+      "passed": true
     }
   },
-  "successor": "G21 same designated label w9061569-erdos552-lattice-20261207t0101z; do not assume ownership after expiration.",
-  "generation": 21,
-  "current_scope": "Fan-block leave matching and cross-class reciprocity exclusion of square-shift boundary; next broaden to Q>0 or arbitrary fixed-offset root.",
-  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/48502570007"
+  "successor": "G22 same designated label w9061569-erdos552-lattice-20261207t0101z; respect expiry and any intervening owner.",
+  "generation": 22,
+  "current_scope": "Positive-Q fan concentration and weighted reciprocity; explicit threshold and unbounded extra shifted histograms. Next analyze equality and regular missing-order root, respecting W68 partial-fiber support.",
+  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/48508580336"
 }
