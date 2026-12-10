@@ -1,3 +1,7 @@
+## 2026-12-10 recovery — exact lattice replay accepted
+
+[Pinned run 48489894254](https://github.com/tharunekam/math-work/actions/runs/48489894254) succeeded on stage 1aec2633e087504042ff24c2e9e171c8d3f1600f. Actual job log and [receipt](receipts/48489894254-recovered-20261210.json) archived; runner source and actual/expected SHA-256 values reported, actual and expected hashes agree. Independent hash recomputation and ZIP download not performed. This certifies the finite replay, not the general written theorem or the root. Exclusive handoff remains available.
+
 ## 2026-12-10 recovery — archived accepted geometry and pinned lattice replay
 
 Native run [48473502534](https://github.com/tharunekam/math-work/actions/runs/48473502534) passed all four modules and 16 audited declarations. Actual [embedded receipt](receipts/48473502534-recovered-20261210.json) and job log archived. Earlier exact replay 48475650255 passed; [receipt](receipts/48475650255-recovered-20261210.json) includes 3 extracted reports and the raw log. Independent hash recomputation and ZIP downloads not performed. New lattice replay stage 1aec2633e087504042ff24c2e9e171c8d3f1600f, source/expected/workflow blob pins read back; observed runs [{"id":48489894254,"status":"completed","conclusion":"success"}]. [Exclusive handoff](receipts/20261210-optimal-cut-lattice-handoff.json) under generation 21. Root remains open.
