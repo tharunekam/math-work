@@ -22,7 +22,7 @@ jobs:
           head=$(git rev-parse refs/remotes/origin/agent-operations)
           legacy=$(git rev-parse refs/remotes/origin/math-fleet-control)
           worker=$(git rev-parse refs/remotes/origin/w39)
-          test "$worker" = c248da3915cad0e03c6ad99dbd7d9c085aed7b1a
+          test "$worker" = b8373a321f1f6802aa6f9bb252e5c30905d7d4b7
           git show "$head:research/agent-operations/CONTROL.json" > state.json
           git show "$legacy:research/math-fleet/CONTROL.json" > legacy.json
           git show b3d1c02df19ff611f09db16196e825ef6adc1072:tools/agent_claims.py > agent_claims.py
@@ -30,7 +30,7 @@ jobs:
           python3 - <<'PY'
           import datetime, json
           from pathlib import Path
-          action = {"op":"heartbeat","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261210t0907z","generation":42,"checkpoint":{"commit":"c248da3915cad0e03c6ad99dbd7d9c085aed7b1a","path":"research/math-fleet/workers/w39/STATE.json"},"now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          action = {"op":"release","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261210t0907z","generation":42,"checkpoint":{"commit":"b8373a321f1f6802aa6f9bb252e5c30905d7d4b7","path":"research/math-fleet/workers/w39/STATE.json"},"now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
           Path("action.json").write_text(json.dumps(action)+"\n")
           PY
           python3 agent_claims.py --state state.json --action action.json --head "$head" --blob "$(git hash-object state.json)" --legacy-state legacy.json --legacy-head "$legacy" --legacy-blob "$(git hash-object legacy.json)" > proposal.json
