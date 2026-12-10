@@ -47,3 +47,13 @@ This is a limitation on attempts to derive bounded profitable vacancy-filling re
 ## Replay
 
 The literal replay constructs actual graphs, checks endpoint symmetry and every geometric square, exact syndrome-neighbour counts, exact edge and protected vacancy formulas, all missing data-edge mixed blockers and dangerous exposures, and pairwise edge-disjointness of blocker triples. All Q2 and Q3 source graphs are exhaustive; Q4 sources are sampled. Larger guard parameters are tested on selected Q2 inputs. This replay tests the construction, not the asymptotic conclusion by extrapolation.
+
+## Quantitative limitation at absolute near-optimality
+
+The construction has guard directional density (2S-3)/(S(S-1)), strictly below one half for S>=4. Replacing ALL guard directions by alternating row parity, leaving every data edge unchanged, is square-free and clears all guard-involving vacancies by the exact row-replacement theorem. Its cardinality increase, divided by 2^(n-1), is exactly
+
+    k/2 - 2r(2S-3)/S = r(S-2)(S-3)/S.
+
+Thus at any fixed nonnegative vacancy price the absolute deficit of J is at least this quantity in crossing-site units. It tends to infinity in the stated asymptotic construction. The distinction from the absolute near-optimal facets is therefore essential, not merely an unproved stronger property of this example. New routes need to exploit the ability of global extremality to rule out such low-density guard directions, or develop a construction with much cheaper shielding.
+
+The canonical BlockerSupport.lean candidate formalizes a graph-level support lower bound using the actual cube flip and C4-free predicate. It proves that every transverse blocker of an edge inserted into a square-free output forces a distinct vertex of deletion support. The full syndrome construction and exact physical deletion bound above remain written mathematics and literal replay; the new Lean candidate requires a pinned compiler verdict.
