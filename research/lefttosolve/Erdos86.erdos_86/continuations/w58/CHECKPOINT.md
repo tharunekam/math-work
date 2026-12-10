@@ -1,3 +1,7 @@
+## 2026-12-10 recovery — pinned residual-union replay and verified receipt audit
+
+[Pinned run 48497641637](https://github.com/tharunekam/math-work/actions/runs/48497641637) passed on ffe9a95bce3278b955b2e39c459e1911d6c72905. Actual [receipt](receipts/48497641637-recovered-20261210.json) and raw log archived. Independently recomputed source/expected SHA-256 matches, logged actual SHA-256 match: true. Earlier [native receipt audit](receipts/48473502534-independent-audit-20261210.json) matched 58/58 embedded member hashes and lengths and 6/6 pinned source hashes, lengths and Git blobs. Artifact ZIPs were not independently downloaded. [Successor handoff](receipts/20261210-residual-union-debt-handoff.json) under generation 21 through 2026-12-10T08:06:11Z; no new Lean source or kernel theorem, unrestricted root remains open.
+
 ## 2026-12-10 recovery — residual-union stability without family-size loss
 
 [Written theorem](priced_residual_union_debt.md): common bounded-degree support for arbitrary near-optimal families in a fixed additive network after deleting at most twice the residual-union capacity divided by the local trimming gap. At small price the support is a matching, removing the previous factor q from the aggregate-deficit bound. Exact replay {"schema":1,"graphs":{"2":15,"3":2902,"4":32},"networks":44320,"cut_residual_identities":860920,"families":265280,"local_debt_checks":26152,"matching_checks":264640,"degree_checks":265280,"strict_union_debt":217801,"positive_trim":23250,"max_family":45}. Q4 sampled. New replay not yet pinned. Root remains open.
