@@ -18,8 +18,14 @@ def liftCertificate : Cert → HallCert
 
 theorem checkHall_liftCertificate (b c : Models) (cert : Cert) (ap al fp fl : ℕ) :
     checkHall b c (liftCertificate cert) ap al fp fl = check b c cert ap al fp fl := by
-  induction cert generalizing ap al fp fl <;>
-    simp only [liftCertificate, checkHall, check, *]
+  induction cert generalizing ap al fp fl with
+  | deadPoint x => rfl
+  | deadLine x => rfl
+  | model w => rfl
+  | split p l yes no ihy ihn =>
+      exact congrArg₂ Bool.and (congrArg (Bool.and _) (ihy _ _ _ _)) (ihn _ _ _ _)
+  | symSplit p l s yes no ihy ihn =>
+      exact congrArg₂ Bool.and (congrArg (Bool.and _) (ihy _ _ _ _)) (ihn _ _ _ _)
 
 theorem checkFromHall_liftCertificate (b c : Models) (cert : Cert)
     (edges absent : List (ℕ × ℕ)) :
