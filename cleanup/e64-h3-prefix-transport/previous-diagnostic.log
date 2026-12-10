@@ -1,0 +1,100 @@
+2026-12-10T03:06:15.7791563Z timeout 900 lake env lean -j1 -DElab.async=false PrefixDiagnostic.lean
+2026-12-10T03:06:59.2904886Z 1
+2026-12-10T03:06:59.3197107Z PrefixDiagnostic.lean:3278:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-10T03:06:59.3198630Z   Finset.map real.name Finset.univ
+2026-12-10T03:06:59.3199129Z in the target expression
+2026-12-10T03:06:59.3201316Z   w ∈ Finset.map real.name Finset.univ
+2026-12-10T03:06:59.3201685Z 
+2026-12-10T03:06:59.3201895Z order : ℕ
+2026-12-10T03:06:59.3202343Z board : PackedBoard
+2026-12-10T03:06:59.3203034Z spans : 21 ≤ board.size
+2026-12-10T03:06:59.3203498Z k : ℕ
+2026-12-10T03:06:59.3204121Z dead : Dead board.diagram Finset.univ (inferred board.diagram Finset.univ k)
+2026-12-10T03:06:59.3205656Z V : Type
+2026-12-10T03:06:59.3213514Z inst✝¹ : Fintype V
+2026-12-10T03:06:59.3213968Z G : SimpleGraph V
+2026-12-10T03:06:59.3244568Z inst✝ : DecidableRel G.Adj
+2026-12-10T03:06:59.3245173Z a b : V
+2026-12-10T03:06:59.3245571Z rules : Restrictions G a b
+2026-12-10T03:06:59.3246376Z a✝² : ∀ (ys : List V), ys.Nodup → List.IsChain G.Adj ys → ys.length ≤ order
+2026-12-10T03:06:59.3247238Z real : board.diagram.Real G.Adj fun v => G.degree v
+2026-12-10T03:06:59.3247723Z size : Fintype.card V ≤ board.size
+2026-12-10T03:06:59.3248111Z full : Finset.map real.name Finset.univ = Finset.univ
+2026-12-10T03:06:59.3248533Z u✝ : Fin board.diagram.size
+2026-12-10T03:06:59.3249110Z a✝¹ : u✝ ∈ Finset.univ
+2026-12-10T03:06:59.3249536Z w : V
+2026-12-10T03:06:59.3249944Z a✝ : G.Adj (real.name u✝) w
+2026-12-10T03:06:59.3250548Z ⊢ w ∈ Finset.map real.name Finset.univ
+2026-12-10T03:06:59.3250910Z 
+2026-12-10T03:06:59.3253019Z Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-10T03:06:59.3255256Z Full error:
+2026-12-10T03:06:59.3255697Z   Application type mismatch: The argument
+2026-12-10T03:06:59.3256338Z     Finset.univ
+2026-12-10T03:06:59.3256775Z   has type
+2026-12-10T03:06:59.3257210Z     Finset (Fin board.size)
+2026-12-10T03:06:59.3257595Z   but is expected to have type
+2026-12-10T03:06:59.3257910Z     Finset (Fin board.diagram.size)
+2026-12-10T03:06:59.3258228Z   in the application
+2026-12-10T03:06:59.3258530Z     Finset.map real.name Finset.univ
+2026-12-10T03:06:59.3259102Z PrefixDiagnostic.lean:3300:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-10T03:06:59.3259644Z   Finset.map real.name Finset.univ
+2026-12-10T03:06:59.3259958Z in the target expression
+2026-12-10T03:06:59.3260353Z   w ∈ Finset.map real.name Finset.univ
+2026-12-10T03:06:59.3263442Z 
+2026-12-10T03:06:59.3263697Z order : ℕ
+2026-12-10T03:06:59.3263973Z board : PackedBoard
+2026-12-10T03:06:59.3264317Z spans : 21 ≤ board.size
+2026-12-10T03:06:59.3264629Z vertices : List (Fin board.size)
+2026-12-10T03:06:59.3265104Z dead : Dead board.diagram Finset.univ (namedBounds board.diagram Finset.univ vertices)
+2026-12-10T03:06:59.3265615Z V : Type
+2026-12-10T03:06:59.3265936Z inst✝¹ : Fintype V
+2026-12-10T03:06:59.3266208Z G : SimpleGraph V
+2026-12-10T03:06:59.3266511Z inst✝ : DecidableRel G.Adj
+2026-12-10T03:06:59.3266836Z a b : V
+2026-12-10T03:06:59.3267083Z rules : Restrictions G a b
+2026-12-10T03:06:59.3267548Z a✝² : ∀ (ys : List V), ys.Nodup → List.IsChain G.Adj ys → ys.length ≤ order
+2026-12-10T03:06:59.3268037Z real : board.diagram.Real G.Adj fun v => G.degree v
+2026-12-10T03:06:59.3268501Z size : Fintype.card V ≤ board.size
+2026-12-10T03:06:59.3268868Z full : Finset.map real.name Finset.univ = Finset.univ
+2026-12-10T03:06:59.3269231Z u✝ : Fin board.size
+2026-12-10T03:06:59.3269540Z a✝¹ : u✝ ∈ Finset.univ
+2026-12-10T03:06:59.3269842Z w : V
+2026-12-10T03:06:59.3270108Z a✝ : G.Adj (real.name u✝) w
+2026-12-10T03:06:59.3270473Z ⊢ w ∈ Finset.map real.name Finset.univ
+2026-12-10T03:06:59.3270710Z 
+2026-12-10T03:06:59.3271738Z Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-10T03:06:59.3273694Z Full error:
+2026-12-10T03:06:59.3273983Z   Application type mismatch: The argument
+2026-12-10T03:06:59.3274314Z     Finset.univ
+2026-12-10T03:06:59.3274560Z   has type
+2026-12-10T03:06:59.3274832Z     Finset (Fin board.size)
+2026-12-10T03:06:59.3275138Z   but is expected to have type
+2026-12-10T03:06:59.3275448Z     Finset (Fin board.diagram.size)
+2026-12-10T03:06:59.3275733Z   in the application
+2026-12-10T03:06:59.3276024Z     Finset.map real.name Finset.univ
+2026-12-10T03:06:59.3276504Z PrefixDiagnostic.lean:3554:8: error: typeclass instance problem is stuck
+2026-12-10T03:06:59.3276942Z   Fintype ?m.299
+2026-12-10T03:06:59.3277106Z 
+2026-12-10T03:06:59.3277785Z Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Fintype` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+2026-12-10T03:06:59.3278598Z 
+2026-12-10T03:06:59.3279682Z Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+2026-12-10T03:06:59.3281189Z 'W402.LongestPath.Fixed.LocalCertificate.Capacity.actual_in_upper' depends on axioms: [propext,
+2026-12-10T03:06:59.3281733Z  Classical.choice,
+2026-12-10T03:06:59.3281992Z  Quot.sound]
+2026-12-10T03:06:59.3282468Z 'W402.LongestPath.Fixed.LocalCertificate.Capacity.spanning_excluded' depends on axioms: [propext,
+2026-12-10T03:06:59.3283004Z  sorryAx,
+2026-12-10T03:06:59.3283240Z  Classical.choice,
+2026-12-10T03:06:59.3283514Z  Quot.sound]
+2026-12-10T03:06:59.3284015Z 'W402.LongestPath.Fixed.LocalCertificate.Capacity.spanning_named_excluded' depends on axioms: [propext,
+2026-12-10T03:06:59.3284585Z  sorryAx,
+2026-12-10T03:06:59.3284818Z  Classical.choice,
+2026-12-10T03:06:59.3285068Z  Quot.sound]
+2026-12-10T03:06:59.3285545Z 'W402.LongestPath.Fixed.LocalCertificate.ForcedWire.completed' depends on axioms: [propext,
+2026-12-10T03:06:59.3286065Z  sorryAx,
+2026-12-10T03:06:59.3286296Z  Classical.choice,
+2026-12-10T03:06:59.3286552Z  Quot.sound]
+2026-12-10T03:06:59.3287055Z 'W402.LongestPath.Fixed.LocalCertificate.ForcedWire.three_marks_check' depends on axioms: [propext,
+2026-12-10T03:06:59.3287597Z  sorryAx,
+2026-12-10T03:06:59.3288477Z  Classical.choice,
+2026-12-10T03:06:59.3288789Z  Quot.sound]
+2026-12-10T03:06:59.3631265Z ##[error]Process completed with exit code 1.
