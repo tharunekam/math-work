@@ -291,7 +291,7 @@
         "native": "Pending"
       }
     },
-    "smooth_comparison": "Source assembles the supported prism and the bijective smooth homology comparison. Native Lean verdict pending.",
+    "smooth_comparison": "W863GlobalSmoothing.bijective and equivalence native accepted in 48612215945 and 48612216278 for all degrees on SmoothProj. Not a comparison for arbitrary singular supports.",
     "smooth_comparison_notes": "research/lefttosolve/wp-hodge-conjecture/notes/smooth-fillings.md",
     "homology_periods": "W863SmoothPeriods.smoothPeriod and image_period_iff give the intrinsic smooth-homology functional and its exact obstruction to descent. Native pending.",
     "chart_regularity": "Source reaches real C∞ for arbitrary chart dimension from the exact HolLiftInto hypothesis by induction using Cauchy integrals.",
@@ -322,8 +322,8 @@
     "chains_and_prism": "The Bernstein chain map sends every generator to a smooth simplex and commutes with the registered boundary. The prism of a smooth cycle is smooth and supported whenever its finitely many pieces are. Native checks pending.",
     "common_degree": "A common Bernstein degree approximates every simplex in both a boundary cycle and its filling. A supported prism with boundary c−T(c) then yields an actual smooth filling; an ordinary representative prism suffices for surjectivity. Native checks pending.",
     "cylinder": "Simplicial cylinder identified in source. Native Lean confirmation pending.",
-    "ordinary_periods": "Definition via inverse smooth comparison and uniqueness by evaluation; native pending.",
-    "ordinary_hodge": "Source gives an iff with diagonal hX k ≤ carried k X, retaining each original dimension bound and inclusion map. The general inclusion remains open. Native Lean verification pending.",
+    "ordinary_periods": "Native accepted in 48612215945 and 48612216278; functional via inverse smooth comparison.",
+    "ordinary_hodge": "Native accepted in 48612215945 and 48612216278; exact root equivalent to diagonal ≤ carried, still unproved.",
     "finite_domination": "Source constructs a homotopy domination of X by a compact finite clique-complex carrier and split homology maps. The finite simplicial homology result concerns the simplicial model. Comparison with its topological realization remains open in this development. Kernel verdict pending.",
     "finite_complex": "The finite abstract complex, compact union of faces and continuous return map to X are supplied in source. Native pending.",
     "small_chains": "A natural cylinder now serves Bernstein smoothing and finite vertex rounding. Source bounds the degree-j template count by |centers|^(j+1), and the barycentric contraction by j/(j+1). Kernel pending.",
@@ -1337,7 +1337,7 @@
     "finite_forms": "One set of actual registered forms detects all diagonal classes at once. The source gives #forms + dim(diagonal) ≤ b_(2k), using no geometric support assertion. Native pending.",
     "test_restriction": "The registered test restricts to every smaller-dimensional projective lift by extending it to the ambient dimension. A single unit scalar distinguishes all nontrivial characters in a fixed degree. Native pending.",
     "projective_transform": "Arbitrary invertible complex changes of all ambient homogeneous coordinates preserve projective algebraicity and SmallSupport in source. Native pending.",
-    "smooth_support_diagonal": "The source proves any class coming from a smooth projective Y of complex dimension h≤k≤d lies both in the algebraically carried subspace and in the kernel of every registered off-diagonal period on X. The arbitrary singular support case and the Hodge inclusion remain open. Native pending.",
+    "smooth_support_diagonal": "Native accepted in 48612215945; smooth supports of dimension at most k give classes in carried ∩ diagonal. Singular supports and converse remain.",
     "native_receipt_transport": "Full and repair artifacts name their verified raw Git blob when the checker has emitted a complete report. Tokens are scoped to publication steps and checkout does not persist credentials.",
     "transformed_segre": "An arbitrary invertible linear change of all homogeneous coordinates preserves the registered smooth atlas and carries the fixed Segre skeleton onto one algebraic support for all ordinary classes in each degree. The registered special-case source awaits native verification.",
     "coordinate_plane": "Source-level degree-2k ordinary classes on Full n carried on the first min(k,n)+1 coordinates via a split Segre projection. Native verification pending.",
@@ -5433,6 +5433,93 @@
       "scope": "W863DegreeZero",
       "status": "not accepted; native warnings include declarations using sorry, despite exit 0; no theorem credit",
       "next": "Inspect complete source and audit diagnostics; do not treat successful compilation exit code as theorem verdict."
+    },
+    "native_helpers_48612215945": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48612215945/native-receipt.json",
+      "run": 48612215945,
+      "checked_source": "4df6e65268b8868d69794749067ca7f23e73196b",
+      "strict_passes": 173,
+      "additional_distinct_theorems": 43,
+      "theorems": [
+        "W863BernsteinChains.image_single",
+        "W863BernsteinChains.image_boundary",
+        "W863BernsteinChains.image_preimage",
+        "W863BernsteinChains.image_smooth",
+        "W863BernsteinChains.image_supported",
+        "W863CommonDegree.eventually_close",
+        "W863CommonDegree.common_degree",
+        "W863CommonDegree.image_in_tube",
+        "W863CommonDegree.corrected_filling",
+        "W863CommonDegree.injective_of_prism",
+        "W863GlobalSmoothing.endpoint_zero",
+        "W863GlobalSmoothing.endpoint_one",
+        "W863GlobalSmoothing.supported_prism",
+        "W863GlobalSmoothing.image_cycle",
+        "W863GlobalSmoothing.bijective",
+        "W863GlobalSmoothing.equivalence_apply",
+        "W863OrdinaryPeriods.ordinaryPeriod_comparison",
+        "W863OrdinaryPeriods.ordinaryPeriod_supportedClass",
+        "W863OrdinaryPeriods.ordinaryPeriod_unique",
+        "W863OrdinaryHodge.exists_smooth_representative",
+        "W863OrdinaryHodge.mem_diagonal",
+        "W863OrdinaryHodge.supportedClass_mem_diagonal_iff",
+        "W863OrdinaryHodge.degree_iff",
+        "W863OrdinaryHodge.registered_iff",
+        "W863OrdinaryHodge.registered_iff_inclusion",
+        "W863SmoothSupportPeriods.on_param",
+        "W863SmoothSupportPeriods.simplex_zero",
+        "W863SmoothSupportPeriods.period_zero",
+        "W863SmoothSupportPeriods.inclusion_le_diagonal",
+        "W863SmoothSupportPeriods.support_mono",
+        "W863SmoothSupportPeriods.inclusion_le",
+        "W863ProjectiveTransform.projAlg_subset_full",
+        "W863ProjectiveTransform.image_subset_full",
+        "W863ProjectiveTransform.ambient_full",
+        "W863ProjectiveTransform.ambient_projPt",
+        "W863ProjectiveTransform.ambient_symm",
+        "W863ProjectiveTransform.ambient_mem_image",
+        "W863ProjectiveTransform.ambient_inv_mem",
+        "W863ProjectiveTransform.continuous_ambient_restrict",
+        "W863ProjectiveTransform.continuousOn_ambient",
+        "W863ProjectiveTransform.imageHomeo_apply_val",
+        "W863ProjectiveTransform.imageHomeo_natural",
+        "W863ProjectiveTransform.ambient_open"
+      ],
+      "repairs": [
+        {
+          "path": "research/lefttosolve/wp-hodge-conjecture/W863SmallRepresentatives.lean",
+          "old_blob": "a6d365faa2a3f372ea454513480b1d706451d453",
+          "why": "Native helper parser rejects doc comment immediately before omit; use ordinary block comment, retain scoped omit and theorem unchanged.",
+          "status": "proposed; native verification pending"
+        }
+      ]
+    },
+    "native_scheme_48612216278": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48612216278/native-receipt.json",
+      "run": 48612216278,
+      "checked_source": "4df6e65268b8868d69794749067ca7f23e73196b",
+      "strict_passes": 113,
+      "additional_distinct_theorems": 4,
+      "theorems": [
+        "W863RegisteredPeriodClass.evaluate",
+        "W863RegisteredPeriodClass.evaluate_chain",
+        "W863RegisteredPeriodClass.existsUnique_on_smooth_cycles",
+        "W863RegisteredPeriodClass.onScheme_evaluate"
+      ],
+      "repairs": []
+    },
+    "native_stock_replay_48612216139": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48612216139/native-receipt.json",
+      "run": 48612216139,
+      "checked_source": "4df6e65268b8868d69794749067ca7f23e73196b",
+      "blob": "9831cb8d80bdf16b753c43f948796d0502a3d813",
+      "verdict": "accepted",
+      "new_registered_theorems": 0
+    },
+    "native_degree_zero_blocker_48612215945": {
+      "scope": "W863DegreeZero",
+      "status": "not accepted; compile exit 0 with sorry warnings despite no literal sorry in fetched source; no theorem credit",
+      "next": "Run strict isolated module audit; use global smoothing equivalence for comparison rather than duplicate unsupported proof."
     }
   },
   "postclaim_race": {

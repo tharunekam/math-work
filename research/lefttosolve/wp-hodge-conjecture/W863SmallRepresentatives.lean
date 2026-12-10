@@ -12,7 +12,7 @@ open W863VertexRounding W863PrismCoordinates
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {X : Set E} {j : ℕ}
 
-/-- A boundary supported in X identifies ordinary homology classes of ambient
+/- A boundary supported in X identifies ordinary homology classes of ambient
 cycles. Both sides of the equality are taken in the subspace X. -/
 omit [NormedSpace ℝ E] in
 theorem class_eq_of_boundary {c a : Chain j E} (hx : ChainIn X c) (ha : ChainIn X a)
