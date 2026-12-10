@@ -5,7 +5,9 @@ on:
       - swarm/problem-Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2
     paths:
       - lemmas/ClassifierHall*.lean
-      - verification/session-a615/hall/**
+      - lemmas/ClassifierCertificateBridge.lean
+      - verification/session-a615/hall/verify_hall.py
+      - verification/session-a615/hall/benchmark_hall.py
       - .github/workflows/swarm-e64-a615-hall.yml
 permissions:
   contents: read
@@ -62,9 +64,10 @@ jobs:
             --capsule ../evidence/research/math-fleet/workers/w878/search/pinned-programs-capsule.json \
             --geometry ../evidence/lemmas/ClassifierHallGeometry.lean \
             --helper ../evidence/lemmas/ClassifierHall.lean \
-            --example ../evidence/lemmas/ClassifierHallExample.lean 2>&1 | tee results/compiler.log
+            --example ../evidence/lemmas/ClassifierHallExample.lean \
+            --bridge ../evidence/lemmas/ClassifierCertificateBridge.lean 2>&1 | tee results/compiler.log
       - name: Measure the exact diagnostic partial-Hall search
-        if: always()
+        if: ${{ !cancelled() && contains(github.event.head_commit.message, '[benchmark-hall]') }}
         working-directory: formal
         shell: bash
         run: |

@@ -41,10 +41,12 @@ parser.add_argument("--capsule", required=True, type=Path)
 parser.add_argument("--geometry", required=True, type=Path)
 parser.add_argument("--helper", required=True, type=Path)
 parser.add_argument("--example", required=True, type=Path)
+parser.add_argument("--bridge", required=True, type=Path)
 args = parser.parse_args()
 args.geometry = args.geometry.resolve()
 args.helper = args.helper.resolve()
 args.example = args.example.resolve()
+args.bridge = args.bridge.resolve()
 assert digest(args.capsule) == CAPSULE_SHA256
 capsule = json.loads(args.capsule.read_text())
 sources = Path("hall-inputs").resolve()
@@ -63,7 +65,7 @@ results.mkdir(exist_ok=True)
 (results / "version.txt").write_text(version + "\n")
 (results / "capsule.sha256").write_text(CAPSULE_SHA256 + "\n")
 reused = {}
-for module in ["Normal35", "PositiveCases", "ClassifierSym"]:
+for module in ["Normal35", "PositiveCases", "ClassifierSym", "MaskSeed"]:
     reused[module] = restore_checked_module(
         Path("base-oleans"), module, capsule["files"][module + ".lean"]["sha256"]
     )
@@ -71,6 +73,7 @@ for module in ["Normal35", "PositiveCases", "ClassifierSym"]:
 targets = [
     ("ClassifierHallGeometry", args.geometry),
     ("ClassifierHall", args.helper),
+    ("ClassifierCertificateBridge", args.bridge),
     ("ClassifierHallExample", args.example),
 ]
 receipt = {
@@ -84,7 +87,7 @@ receipt = {
     "workflow_run": os.environ.get("GITHUB_RUN_ID"),
     "capsule_sha256": CAPSULE_SHA256,
     "source_sha256": {name: digest(path) for name, path in targets},
-    "scope": "Generic partial Hall and radius-four obstructions, an upper-relation inclusion proof, and complete certificate-checker soundness. This does not assert that any full classification certificate is checked.",
+    "scope": "Generic partial Hall and radius-four obstructions, an upper-relation inclusion proof, complete certificate-checker soundness, legacy certificate transport, and a strict finite rejection witness. This does not assert that any full classification certificate is checked.",
 }
 started = time.monotonic()
 try:

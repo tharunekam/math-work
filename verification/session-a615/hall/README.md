@@ -61,3 +61,14 @@ known-label order without quotient sorting. The full optimized generic proof
 and strict witness passed browser Lean4.36 diagnostics with the three approved
 standard axioms. This is a diagnostic only; the pinned4.33 module run remains
 the authoritative gate.
+
+The pinned gate also compiles ClassifierCertificateBridge after restoring the
+hash-verified MaskSeed object. This proves that all legacy Cert/check proofs
+embed unchanged in HallCert/checkHall, and transports the residual-mask
+classification interface.
+
+Receipt and README changes no longer retrigger the gate. A new numerical
+benchmark is optional and runs only when a substantive commit explicitly
+contains the [benchmark-hall] marker; cancellation skips that diagnostic.
+Artifact upload still runs on failed or cancelled verification so errors
+remain inspectable. The already queued d2950 run retains its full benchmark.
