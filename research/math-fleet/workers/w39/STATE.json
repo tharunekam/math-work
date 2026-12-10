@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261210t2307z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-10T23:16:02.202Z",
+  "updated_at": "2026-12-10T23:19:42.218Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -29,7 +29,7 @@
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 54: 78,269 selected lifts in disjoint 9e18–10e18 band, exact dual-implementation witness census through wheel 4093, min 7. Full conjecture unresolved.",
+  "research_checkpoint": "Generation 55: 81,935 one-coordinate CRT-neighbor lifts in disjoint 16e18--17e18 band; dual-mode byte-identical census, min 8, no zero. Exact truncated-cost incidence-forest profiles improve restricted root capacities. Full conjecture unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -4765,5 +4765,146 @@
     "root_proved": false,
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation55-exact-profiles/RECEIPT.json",
     "receipt_blob": "e273f8327ce4a437eac7adc5aef16a380d723021"
+  },
+  "generation55_neighbor_lifts": {
+    "generation": 55,
+    "run_id": "w39-recovery-20261210t2307z",
+    "claim_commit": "7ab040ceb829fafd16b3c1dc960fa6646b6fb2f6",
+    "parent": "4f050a7cb7d0bc42623054090a68e6548bda2636",
+    "scope": "All feasible lifts of 1072 one-coordinate CRT-neighbor classes of four earlier low-count seeds, in a disjoint 16e18--17e18 band; not exhaustive on the enclosing interval",
+    "interval": [
+      "16000000000000000001",
+      "16999999999999999999"
+    ],
+    "modulus": "13082761331670030",
+    "seeds": [
+      "8469140055543993475",
+      "8592712445450368885",
+      "9027494391865833379",
+      "9757971473439247435"
+    ],
+    "classes": 1072,
+    "shifts_max": 3301,
+    "prime_wheel": 1021,
+    "targets": 81935,
+    "tests_per_mode": 7894466,
+    "distinct_prime_witness_occurrences": 2216613,
+    "indexed_triples": 2217080,
+    "min_indexed": 8,
+    "min_distinct": 8,
+    "counterexamples": 0,
+    "minimizers": [
+      {
+        "n": "16775041834132865779",
+        "witnesses": [
+          [
+            6,
+            24,
+            "16775040544228718447"
+          ],
+          [
+            27,
+            34,
+            "15962097791982938597"
+          ],
+          [
+            36,
+            4,
+            "16775041834117935413"
+          ],
+          [
+            45,
+            17,
+            "16775041832868317819"
+          ],
+          [
+            60,
+            19,
+            "16775040284356846669"
+          ],
+          [
+            66,
+            29,
+            "16774011814026179123"
+          ],
+          [
+            66,
+            30,
+            "16771199069740738187"
+          ],
+          [
+            72,
+            4,
+            "16774543380120986501"
+          ]
+        ]
+      }
+    ],
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "commands": [
+      "g++ -O3 -std=c++20 -Wall -Wextra neighborhood.cpp -o neighborhood",
+      "for mode in primary audit; do for i in 0 1 2 3; do ./neighborhood $mode $i >$mode-$i.log; done; done",
+      "for i in 0 1 2 3; do cmp primary-$i.tsv audit-$i.tsv; done"
+    ],
+    "source_blob": "3c295533abd9a6a21f9b82bf3c0c6596dc32921f",
+    "source_sha256": "e017dc22b221a232e088ba9aa910a771aee076681bb98cfa1d2b74faf885fcce",
+    "shards": [
+      {
+        "shard": 0,
+        "targets": 20636,
+        "tests": 1975712,
+        "witnesses": 554359,
+        "triples": 554497,
+        "minimum": 8,
+        "stream_sha256": "f590c79feeb2f0add724920ce0026642ef5bcbafa9776db71f88abb001213405"
+      },
+      {
+        "shard": 1,
+        "targets": 20547,
+        "tests": 1987317,
+        "witnesses": 558068,
+        "triples": 558198,
+        "minimum": 10,
+        "stream_sha256": "96eb758f5ace72e63ba31a9f6b215f238e10d42e9b4e9b08a5dbfd19f021d62d"
+      },
+      {
+        "shard": 2,
+        "targets": 20368,
+        "tests": 1963399,
+        "witnesses": 550979,
+        "triples": 551130,
+        "minimum": 11,
+        "stream_sha256": "a0d3a22859ad28657edad208c5c0f0ec217eef6f70b44dde781d01f1e1eab148"
+      },
+      {
+        "shard": 3,
+        "targets": 20384,
+        "tests": 1968038,
+        "witnesses": 553207,
+        "triples": 553255,
+        "minimum": 9,
+        "stream_sha256": "d30d5f261706e887195258dfc1ba35a812c82e66886f80828f70de96497f1376"
+      }
+    ],
+    "primary_wall_seconds": [
+      3.39,
+      3.29,
+      3.5,
+      3.19
+    ],
+    "audit_wall_seconds": [
+      5.27,
+      5.22,
+      5.24,
+      5.21
+    ],
+    "raw_bytes_per_mode": 31952980,
+    "raw_streams_uploaded": false,
+    "stream_comparison": "byte-identical for each of four shards; aggregate counters computed from raw streams",
+    "limitations": "Combined source with two separately implemented inventories, CRT construction, sieves, modular exponentiation schedules and deterministic 64-bit primality base sets, but shared driver and modular multiplication. Initial aggregate tool timed out during final audit shard; that incomplete shard was discarded and rerun, all four pairwise cmp returned success. Compilation warning for unbraced for-loop followed by output on same line; no semantics change or runtime assertion failure. Independent SymPy 1.14.0 direct indexed enumeration of unique minimizer agreed on all eight witnesses. No Lean check.",
+    "root_proved": false,
+    "lean_checked": false,
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation55-neighbor-lifts/RECEIPT.json",
+    "receipt_blob": "aae150579de7467d3c4cf25021ca551922efebf7"
   }
 }
