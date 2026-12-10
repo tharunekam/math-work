@@ -54,3 +54,16 @@ Zero heavy gives 2p>=U and contradicts the pair bound (the polynomial is increas
 Examples of excluded odd s ranges: t=2 up to 3, t=4 up to 13, t=6 up to 27, t=8 up to 51, t=10 up to 81, t=100 up to 9141. For t>=4 the elementary degree cap (N-1)/(q-1)<q+2 makes the two-degree assumption automatic if min degree>=q. The previous odd-neighborhood matching and handshaking already exclude c<(t+1)(q-t)+1. With s_max the last excluded odd s in the contiguous P<0 range, c>=(t+1)(q-t)+s_max+2, so the previous edge upper bound q(q+1)^2/2-tq+t^2/2 is reduced by (s_max+1)/2. For t=4 this is seven edges. Other histograms, regular graphs and universal forbidden orders remain open.
 
 Local exact audit (Python/networkx) passed on 22 actual graph controls, 11 irregular, 164 supporting-line graph checks, 85900 coefficient checks, 77367 finite exclusions, 3131 integer-square checks, and 28496 dichotomy checks. The complete local audit reproduced its output byte-for-byte; source SHA256 cec6686638171f386e2bd909a8137c769e8cac9ca1127dfdc8174ec3ecc3bc91, result SHA256 c3961b3226fce9d1dbac4d31d05e9272f842449c947ecfa5ee4f6e2675cb9380. These are regression and exact finite parameter tests, not a census of all graphs at large orders.
+
+## Uniform quantitative extension
+
+The exact finite certificate holds for every even q>=100(t+1)^5, odd 1<=s<=t^2+1 and P(t,s)<0. Write D=t+1>=3. Then 0<=S<=D^2 q, M<=5D^3, M+4<=6D^3. Expanding F gives
+
+    F=q^2+(s-t^3-t^2-2t-1)q
+        +s^2-(3t^2+2t+2)s+2t^4+2t^3+3t^2+2t+1.
+
+The linear coefficient has absolute value <=D^3; the constant has absolute value <=6D^4. Since q>=6D, |F-q^2|<=2D^3q. Hence F+2tS<=q^2+4D^3q<=1.04q^2 and U>=q^2-2D^3q-6D^5q>=0.92q^2. Also M<=q/20, hence 2(q-M)^2>=2(19q/20)^2>1.04q^2. The row gap follows from (D+1)M+s<=7D^4<q. As U>=q^2/2 and q>8, U(U-1)>=q^4/8>q^3>(q-2)N. Decimal constants are exact rational numbers. At q=0 in the polynomial definitions |c|<=D^2, |S|<=D^3 and |F|<=6D^4. Using a<=t gives W_O(0)<=6D^4+2D(D^3+D)+D^4<=10D^4. Since P is a negative integer, W_O(q)<=10D^4-q<0. All other finite conditions follow immediately. This proves uniformity along growing shifts t=o(q^(1/5)), giving an improvement ~t^2/2 in the previous conditional edge bound.
+
+More generally if even t>=2 and odd s>=1 vary with q, with t^3=o(q) and t*s^2=o(q), any two-degree witness has exactly one vertex all of whose neighbors are in C. Indeed S=O(sq), F=q^2+o(q^2), and the row-product inequality holds with 2s(t+1)q as upper bound since q>=t+1 eventually. Take M=t+s+8s(t+1)=O(ts). Then MS=o(q^2), F+2tS=q^2+o(q^2), e_O=O(S+q^(3/2))=o(q^2), forcing one heavy. Since (t^2s)^2=(t^3)(ts^2)=o(q^2), the O-neighbor contradiction is unchanged. All other surpluses are O(ts). This applies even beyond the exclusion range; no restriction on leave components. It does not establish forbidden orders.
+
+The final expanded local audit also passed 77,367 explicit uniform-threshold checks (t=2,4,...,100); source SHA256 199fce148c8770e8ed9c1fbc9a8ccf60805f6b36decbe3ea3d3ad46148a19c34 and result SHA256 4a252df8e230e7d5b28770eb283d616d536ac88c7107fbff0020818eb7f348c1. The final audit reproduced its result byte-for-byte. Five arithmetic declarations in SurplusDichotomy.lean have strict kernel acceptance (run 48480841070, job 148927758594, actual receipt archived in verification/g21/surplus-dichotomy-receipt.json).
