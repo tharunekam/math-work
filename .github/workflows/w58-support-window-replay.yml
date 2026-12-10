@@ -1,11 +1,11 @@
-name: W58 layered endpoint buffer barrier replay
+name: W58 adaptive repair packing replay
 on:
   push:
     branches: [verify/w58-support-window-20261208]
     paths:
       - .github/workflows/w58-support-window-replay.yml
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/layered_endpoint_buffer_barrier.js
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/layered_endpoint_buffer_barrier.json
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/adaptive_repair_packing.js
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/adaptive_repair_packing.json
 permissions:
   contents: read
 jobs:
@@ -26,12 +26,12 @@ jobs:
       - name: Check pins and replay exact integer arithmetic
         shell: pwsh
         run: |
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/layered_endpoint_buffer_barrier.js') -ne '25ec6ec138b5745062c771df7f8fc874aa3cdef8') { throw 'source pin mismatch' }
-          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/layered_endpoint_buffer_barrier.json') -ne '823c6938ffeb2c009ae1f3f438a3e66d8595fc4d') { throw 'expected pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/adaptive_repair_packing.js') -ne '238f71f87035470e3f1959bb95da60d532133126') { throw 'source pin mismatch' }
+          if ((git hash-object 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/adaptive_repair_packing.json') -ne '27df7ce6b08a3eab690e93e16545c8a09b53ee10') { throw 'expected pin mismatch' }
           node --version
           $receipt = Join-Path $env:RUNNER_TEMP 'w58-conflict-degree'
           New-Item -Type Directory $receipt | Out-Null
-          $names = @('layered_endpoint_buffer_barrier')
+          $names = @('adaptive_repair_packing')
           foreach ($name in $names) {
             $source = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.js'
             $expected = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/' + $name + '.json'
