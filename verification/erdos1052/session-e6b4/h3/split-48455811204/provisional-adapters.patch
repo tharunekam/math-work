@@ -1,0 +1,57 @@
+--- a/proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.H3.lean
++++ b/proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.H3.lean
+@@ -4932,5 +4932,5 @@
+     have own : (Q.map d).prod = ∏ p ∈ remaining n w z, d p := sorted_product _ _
+     have primes : Q.prod = ∏ p ∈ remaining n w z, p := by
+-      simpa only [List.map_id_fun] using sorted_product (remaining n w z) id
++      simpa only [Q,pending,List.map_id_fun,id_eq] using sorted_product (remaining n w z) id
+     rw [own,primes]
+     exact reg
+@@ -4944,7 +4944,8 @@
+     rcases rvals with rfl|rfl|rfl|rfl <;> decide
+   obtain ⟨_,_,form⟩ := WitegStripSupport.split_successor hw2 hz2 hzw even
+-  apply WitegSaturatedLedger.no_small_divisor rb.1 rb.2.1 rb.2.2
++  refine WitegSaturatedLedger.no_small_divisor rb.1 rb.2.1 rb.2.2
+     (w := w) (z := z) (tags := tags) (pending := Q) (d := d)
+     (k := (p+1).factorization 2) (i := (p+1).factorization w) (j := (p+1).factorization z)
++    ?_ ?_ ?_ ?_ ledger hp ?_
+   · intro q hq
+     simp only [List.mem_cons,List.not_mem_nil,or_false] at hq
+@@ -4957,7 +4958,7 @@
+   · exact fun q hq => (pool q hq).2
+   · exact fun q hq t => (Nat.dvd_prime (pool q hq).1).mp
+-  · exact ledger
+-  · exact hp
+-  · simpa only [Nat.mul_assoc] using form
++  · have hd : d p = WitegStripSupport.residual w z (p+1) := rfl
++    rw [hd]
++    simpa only [Nat.mul_assoc] using form
+ end WitegRegisteredStart
+ end
+@@ -5043,7 +5044,9 @@
+     have ordinary := (Finset.mem_sdiff.mp before).1
+     exact (Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_erase (Finset.mem_filter.mp ordinary).1)).pos
+-  have np : (∏ p ∈ P, p+1) = (Q.map Nat.succ).prod*(forced.map Nat.succ).prod := by
+-    have first : (Q.map Nat.succ).prod = ∏ p ∈ P \ OrdinaryProduct.known, p+1 := sorted_product _ _
+-    have second : (forced.map Nat.succ).prod = ∏ p ∈ OrdinaryProduct.known, p+1 := by decide +kernel
++  have np : (∏ p ∈ P, (p+1)) = (Q.map Nat.succ).prod*(forced.map Nat.succ).prod := by
++    have first : (Q.map Nat.succ).prod = ∏ p ∈ P \ OrdinaryProduct.known, (p+1) := by
++      simpa only [Nat.succ_eq_add_one] using
++        sorted_product (P \ OrdinaryProduct.known) Nat.succ
++    have second : (forced.map Nat.succ).prod = ∏ p ∈ OrdinaryProduct.known, (p+1) := by decide +kernel
+     rw [first, second, Finset.prod_sdiff includes]
+   have dp : (∏ p ∈ P, p) = Q.prod*forced.prod := by
+@@ -5052,5 +5055,5 @@
+     have second : forced.prod = ∏ p ∈ OrdinaryProduct.known, p := by decide +kernel
+     rw [first, second, Finset.prod_sdiff includes]
+-  have nn : (∏ q ∈ N, 1+q^n.factorization q) = (v+1)*(t+1) := by
++  have nn : (∏ q ∈ N, (1+q^n.factorization q)) = (v+1)*(t+1) := by
+     rw [same]
+     simp [K,v,t,hzw,Nat.add_comm,Nat.mul_comm]
+@@ -5060,5 +5063,5 @@
+   have equation := OMA.R_Erdos1052_erdos_1052_R1_H2_R1.kernel_balance unit
+     (dvd_of_one_le_padicValNat (by omega : 1 ≤ padicValNat 2 n)) simple
+-  change (u+1)*(∏ q ∈ N,1+q^n.factorization q)*(∏ p ∈ P,p+1) =
++  change (u+1)*(∏ q ∈ N,(1+q^n.factorization q))*(∏ p ∈ P,(p+1)) =
+     2^(n.factorization 2+1)*(∏ q ∈ N,q^n.factorization q)*(∏ p ∈ P,p) at equation
+   apply initial_of_unitary_kernel (pow_pos (by decide : 0 < (2 : ℕ)) _)
