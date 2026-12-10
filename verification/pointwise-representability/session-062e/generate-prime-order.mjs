@@ -40,7 +40,7 @@ function generate(rows){
 `  change q ∣ (${fac.join(" * ")} : Nat) at hd`,
 `  simp only [${simps.join(",\n    ")}] at hd`,
 `  rcases hd with ${fac.map(()=> "rfl").join(" | ")}`,
-"  all_goals reduce_mod_char <;> decide",
+"  all_goals (reduce_mod_char; decide)",
 "");
   }
   const blocks=[];

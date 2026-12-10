@@ -120,7 +120,7 @@ private theorem row_7 : GoodRow (7, 3) := by
   change q ∣ (3 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_11 : GoodRow (11, 5) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -129,7 +129,7 @@ private theorem row_11 : GoodRow (11, 5) := by
   change q ∣ (5 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_19 : GoodRow (19, 9) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -139,7 +139,7 @@ private theorem row_19 : GoodRow (19, 9) := by
   simp only [hq.dvd_mul,
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_23 : GoodRow (23, 11) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -148,7 +148,7 @@ private theorem row_23 : GoodRow (23, 11) := by
   change q ∣ (11 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_31 : GoodRow (31, 15) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -159,7 +159,7 @@ private theorem row_31 : GoodRow (31, 15) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_43 : GoodRow (43, 21) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -170,7 +170,7 @@ private theorem row_43 : GoodRow (43, 21) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_47 : GoodRow (47, 23) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -179,7 +179,7 @@ private theorem row_47 : GoodRow (47, 23) := by
   change q ∣ (23 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_59 : GoodRow (59, 29) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -188,7 +188,7 @@ private theorem row_59 : GoodRow (59, 29) := by
   change q ∣ (29 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_67 : GoodRow (67, 11) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -197,7 +197,7 @@ private theorem row_67 : GoodRow (67, 11) := by
   change q ∣ (11 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_71 : GoodRow (71, 35) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -208,7 +208,7 @@ private theorem row_71 : GoodRow (71, 35) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_79 : GoodRow (79, 39) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -219,7 +219,7 @@ private theorem row_79 : GoodRow (79, 39) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_83 : GoodRow (83, 41) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -228,7 +228,7 @@ private theorem row_83 : GoodRow (83, 41) := by
   change q ∣ (41 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 41)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_103 : GoodRow (103, 17) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -237,7 +237,7 @@ private theorem row_103 : GoodRow (103, 17) := by
   change q ∣ (17 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_107 : GoodRow (107, 53) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -246,7 +246,7 @@ private theorem row_107 : GoodRow (107, 53) := by
   change q ∣ (53 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 53)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_127 : GoodRow (127, 63) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -258,7 +258,7 @@ private theorem row_127 : GoodRow (127, 63) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_131 : GoodRow (131, 65) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -269,7 +269,7 @@ private theorem row_131 : GoodRow (131, 65) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_139 : GoodRow (139, 69) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -280,7 +280,7 @@ private theorem row_139 : GoodRow (139, 69) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_151 : GoodRow (151, 25) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -290,7 +290,7 @@ private theorem row_151 : GoodRow (151, 25) := by
   simp only [hq.dvd_mul,
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_163 : GoodRow (163, 81) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -301,7 +301,7 @@ private theorem row_163 : GoodRow (163, 81) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_167 : GoodRow (167, 83) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -310,7 +310,7 @@ private theorem row_167 : GoodRow (167, 83) := by
   change q ∣ (83 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 83)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_179 : GoodRow (179, 89) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -319,7 +319,7 @@ private theorem row_179 : GoodRow (179, 89) := by
   change q ∣ (89 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 89)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_191 : GoodRow (191, 95) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -330,7 +330,7 @@ private theorem row_191 : GoodRow (191, 95) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_199 : GoodRow (199, 99) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -342,7 +342,7 @@ private theorem row_199 : GoodRow (199, 99) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_211 : GoodRow (211, 105) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -355,7 +355,7 @@ private theorem row_211 : GoodRow (211, 105) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_223 : GoodRow (223, 111) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -366,7 +366,7 @@ private theorem row_223 : GoodRow (223, 111) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 37)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_227 : GoodRow (227, 113) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -375,7 +375,7 @@ private theorem row_227 : GoodRow (227, 113) := by
   change q ∣ (113 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 113)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_239 : GoodRow (239, 119) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -386,7 +386,7 @@ private theorem row_239 : GoodRow (239, 119) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_251 : GoodRow (251, 125) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -397,7 +397,7 @@ private theorem row_251 : GoodRow (251, 125) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_263 : GoodRow (263, 131) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -406,7 +406,7 @@ private theorem row_263 : GoodRow (263, 131) := by
   change q ∣ (131 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 131)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_271 : GoodRow (271, 15) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -417,7 +417,7 @@ private theorem row_271 : GoodRow (271, 15) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_283 : GoodRow (283, 141) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -428,7 +428,7 @@ private theorem row_283 : GoodRow (283, 141) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 47)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_307 : GoodRow (307, 17) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -437,7 +437,7 @@ private theorem row_307 : GoodRow (307, 17) := by
   change q ∣ (17 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_311 : GoodRow (311, 155) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -448,7 +448,7 @@ private theorem row_311 : GoodRow (311, 155) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_331 : GoodRow (331, 165) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -461,7 +461,7 @@ private theorem row_331 : GoodRow (331, 165) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_347 : GoodRow (347, 173) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -470,7 +470,7 @@ private theorem row_347 : GoodRow (347, 173) := by
   change q ∣ (173 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 173)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_359 : GoodRow (359, 179) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -479,7 +479,7 @@ private theorem row_359 : GoodRow (359, 179) := by
   change q ∣ (179 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 179)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_367 : GoodRow (367, 61) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -488,7 +488,7 @@ private theorem row_367 : GoodRow (367, 61) := by
   change q ∣ (61 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 61)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_379 : GoodRow (379, 189) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -500,7 +500,7 @@ private theorem row_379 : GoodRow (379, 189) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_383 : GoodRow (383, 191) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -509,7 +509,7 @@ private theorem row_383 : GoodRow (383, 191) := by
   change q ∣ (191 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 191)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_419 : GoodRow (419, 209) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -520,7 +520,7 @@ private theorem row_419 : GoodRow (419, 209) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_431 : GoodRow (431, 43) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -529,7 +529,7 @@ private theorem row_431 : GoodRow (431, 43) := by
   change q ∣ (43 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 43)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_439 : GoodRow (439, 73) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -538,7 +538,7 @@ private theorem row_439 : GoodRow (439, 73) := by
   change q ∣ (73 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 73)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_443 : GoodRow (443, 221) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -549,7 +549,7 @@ private theorem row_443 : GoodRow (443, 221) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_463 : GoodRow (463, 231) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -562,7 +562,7 @@ private theorem row_463 : GoodRow (463, 231) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_467 : GoodRow (467, 233) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -571,7 +571,7 @@ private theorem row_467 : GoodRow (467, 233) := by
   change q ∣ (233 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 233)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_479 : GoodRow (479, 239) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -580,7 +580,7 @@ private theorem row_479 : GoodRow (479, 239) := by
   change q ∣ (239 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 239)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_487 : GoodRow (487, 243) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -591,7 +591,7 @@ private theorem row_487 : GoodRow (487, 243) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_491 : GoodRow (491, 49) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -601,7 +601,7 @@ private theorem row_491 : GoodRow (491, 49) := by
   simp only [hq.dvd_mul,
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_499 : GoodRow (499, 83) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -610,7 +610,7 @@ private theorem row_499 : GoodRow (499, 83) := by
   change q ∣ (83 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 83)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_503 : GoodRow (503, 251) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -619,7 +619,7 @@ private theorem row_503 : GoodRow (503, 251) := by
   change q ∣ (251 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 251)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_523 : GoodRow (523, 29) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -628,7 +628,7 @@ private theorem row_523 : GoodRow (523, 29) := by
   change q ∣ (29 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_547 : GoodRow (547, 7) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -637,7 +637,7 @@ private theorem row_547 : GoodRow (547, 7) := by
   change q ∣ (7 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_563 : GoodRow (563, 281) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -646,7 +646,7 @@ private theorem row_563 : GoodRow (563, 281) := by
   change q ∣ (281 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 281)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_571 : GoodRow (571, 285) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -659,7 +659,7 @@ private theorem row_571 : GoodRow (571, 285) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_587 : GoodRow (587, 293) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -668,7 +668,7 @@ private theorem row_587 : GoodRow (587, 293) := by
   change q ∣ (293 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 293)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_599 : GoodRow (599, 299) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -679,7 +679,7 @@ private theorem row_599 : GoodRow (599, 299) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_607 : GoodRow (607, 303) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -690,7 +690,7 @@ private theorem row_607 : GoodRow (607, 303) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 101)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_619 : GoodRow (619, 103) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -699,7 +699,7 @@ private theorem row_619 : GoodRow (619, 103) := by
   change q ∣ (103 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 103)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_631 : GoodRow (631, 315) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -712,7 +712,7 @@ private theorem row_631 : GoodRow (631, 315) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_643 : GoodRow (643, 107) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -721,7 +721,7 @@ private theorem row_643 : GoodRow (643, 107) := by
   change q ∣ (107 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 107)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_647 : GoodRow (647, 323) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -732,7 +732,7 @@ private theorem row_647 : GoodRow (647, 323) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_659 : GoodRow (659, 329) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -743,7 +743,7 @@ private theorem row_659 : GoodRow (659, 329) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 47)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_683 : GoodRow (683, 31) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -752,7 +752,7 @@ private theorem row_683 : GoodRow (683, 31) := by
   change q ∣ (31 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_691 : GoodRow (691, 345) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -765,7 +765,7 @@ private theorem row_691 : GoodRow (691, 345) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_719 : GoodRow (719, 359) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -774,7 +774,7 @@ private theorem row_719 : GoodRow (719, 359) := by
   change q ∣ (359 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 359)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_727 : GoodRow (727, 121) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -784,7 +784,7 @@ private theorem row_727 : GoodRow (727, 121) := by
   simp only [hq.dvd_mul,
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_739 : GoodRow (739, 369) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -796,7 +796,7 @@ private theorem row_739 : GoodRow (739, 369) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 41),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_743 : GoodRow (743, 371) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -807,7 +807,7 @@ private theorem row_743 : GoodRow (743, 371) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 53)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_751 : GoodRow (751, 375) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -819,7 +819,7 @@ private theorem row_751 : GoodRow (751, 375) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_787 : GoodRow (787, 131) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -828,7 +828,7 @@ private theorem row_787 : GoodRow (787, 131) := by
   change q ∣ (131 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 131)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_811 : GoodRow (811, 405) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -840,7 +840,7 @@ private theorem row_811 : GoodRow (811, 405) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_823 : GoodRow (823, 411) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -851,7 +851,7 @@ private theorem row_823 : GoodRow (823, 411) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 137)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_827 : GoodRow (827, 413) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -862,7 +862,7 @@ private theorem row_827 : GoodRow (827, 413) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 59)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_839 : GoodRow (839, 419) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -871,7 +871,7 @@ private theorem row_839 : GoodRow (839, 419) := by
   change q ∣ (419 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 419)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_859 : GoodRow (859, 429) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -884,7 +884,7 @@ private theorem row_859 : GoodRow (859, 429) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_863 : GoodRow (863, 431) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -893,7 +893,7 @@ private theorem row_863 : GoodRow (863, 431) := by
   change q ∣ (431 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 431)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_883 : GoodRow (883, 63) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -905,7 +905,7 @@ private theorem row_883 : GoodRow (883, 63) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_887 : GoodRow (887, 443) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -914,7 +914,7 @@ private theorem row_887 : GoodRow (887, 443) := by
   change q ∣ (443 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 443)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_907 : GoodRow (907, 453) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -925,7 +925,7 @@ private theorem row_907 : GoodRow (907, 453) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 151)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_911 : GoodRow (911, 455) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -938,7 +938,7 @@ private theorem row_911 : GoodRow (911, 455) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_919 : GoodRow (919, 153) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -950,7 +950,7 @@ private theorem row_919 : GoodRow (919, 153) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_947 : GoodRow (947, 473) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -961,7 +961,7 @@ private theorem row_947 : GoodRow (947, 473) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 43)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_967 : GoodRow (967, 161) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -972,7 +972,7 @@ private theorem row_967 : GoodRow (967, 161) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_971 : GoodRow (971, 485) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -983,7 +983,7 @@ private theorem row_971 : GoodRow (971, 485) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 97)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_983 : GoodRow (983, 491) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -992,7 +992,7 @@ private theorem row_983 : GoodRow (983, 491) := by
   change q ∣ (491 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 491)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_991 : GoodRow (991, 165) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1005,7 +1005,7 @@ private theorem row_991 : GoodRow (991, 165) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1019 : GoodRow (1019, 509) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1014,7 +1014,7 @@ private theorem row_1019 : GoodRow (1019, 509) := by
   change q ∣ (509 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 509)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1031 : GoodRow (1031, 515) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1025,7 +1025,7 @@ private theorem row_1031 : GoodRow (1031, 515) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 103)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1039 : GoodRow (1039, 519) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1036,7 +1036,7 @@ private theorem row_1039 : GoodRow (1039, 519) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 173)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1051 : GoodRow (1051, 105) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1049,7 +1049,7 @@ private theorem row_1051 : GoodRow (1051, 105) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1063 : GoodRow (1063, 531) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1061,7 +1061,7 @@ private theorem row_1063 : GoodRow (1063, 531) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 59),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1087 : GoodRow (1087, 543) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1072,7 +1072,7 @@ private theorem row_1087 : GoodRow (1087, 543) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 181)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1091 : GoodRow (1091, 109) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1081,7 +1081,7 @@ private theorem row_1091 : GoodRow (1091, 109) := by
   change q ∣ (109 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 109)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1103 : GoodRow (1103, 551) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1092,7 +1092,7 @@ private theorem row_1103 : GoodRow (1103, 551) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1123 : GoodRow (1123, 561) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1105,7 +1105,7 @@ private theorem row_1123 : GoodRow (1123, 561) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1151 : GoodRow (1151, 575) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1117,7 +1117,7 @@ private theorem row_1151 : GoodRow (1151, 575) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1163 : GoodRow (1163, 581) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1128,7 +1128,7 @@ private theorem row_1163 : GoodRow (1163, 581) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 83)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1171 : GoodRow (1171, 117) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1140,7 +1140,7 @@ private theorem row_1171 : GoodRow (1171, 117) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1187 : GoodRow (1187, 593) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1149,7 +1149,7 @@ private theorem row_1187 : GoodRow (1187, 593) := by
   change q ∣ (593 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 593)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1223 : GoodRow (1223, 47) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1158,7 +1158,7 @@ private theorem row_1223 : GoodRow (1223, 47) := by
   change q ∣ (47 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 47)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1231 : GoodRow (1231, 615) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1171,7 +1171,7 @@ private theorem row_1231 : GoodRow (1231, 615) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 41),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1259 : GoodRow (1259, 629) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1182,7 +1182,7 @@ private theorem row_1259 : GoodRow (1259, 629) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 37)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1279 : GoodRow (1279, 639) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1194,7 +1194,7 @@ private theorem row_1279 : GoodRow (1279, 639) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 71),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1283 : GoodRow (1283, 641) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1203,7 +1203,7 @@ private theorem row_1283 : GoodRow (1283, 641) := by
   change q ∣ (641 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 641)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1291 : GoodRow (1291, 645) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1216,7 +1216,7 @@ private theorem row_1291 : GoodRow (1291, 645) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 43),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1303 : GoodRow (1303, 217) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1227,7 +1227,7 @@ private theorem row_1303 : GoodRow (1303, 217) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1307 : GoodRow (1307, 653) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1236,7 +1236,7 @@ private theorem row_1307 : GoodRow (1307, 653) := by
   change q ∣ (653 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 653)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1319 : GoodRow (1319, 659) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1245,7 +1245,7 @@ private theorem row_1319 : GoodRow (1319, 659) := by
   change q ∣ (659 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 659)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1327 : GoodRow (1327, 663) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1258,7 +1258,7 @@ private theorem row_1327 : GoodRow (1327, 663) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1367 : GoodRow (1367, 683) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1267,7 +1267,7 @@ private theorem row_1367 : GoodRow (1367, 683) := by
   change q ∣ (683 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 683)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1399 : GoodRow (1399, 233) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1276,7 +1276,7 @@ private theorem row_1399 : GoodRow (1399, 233) := by
   change q ∣ (233 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 233)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1423 : GoodRow (1423, 711) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1288,7 +1288,7 @@ private theorem row_1423 : GoodRow (1423, 711) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 79),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1427 : GoodRow (1427, 713) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1299,7 +1299,7 @@ private theorem row_1427 : GoodRow (1427, 713) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1439 : GoodRow (1439, 719) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1308,7 +1308,7 @@ private theorem row_1439 : GoodRow (1439, 719) := by
   change q ∣ (719 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 719)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1447 : GoodRow (1447, 723) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1319,7 +1319,7 @@ private theorem row_1447 : GoodRow (1447, 723) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 241)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1451 : GoodRow (1451, 725) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1331,7 +1331,7 @@ private theorem row_1451 : GoodRow (1451, 725) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1459 : GoodRow (1459, 729) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1342,7 +1342,7 @@ private theorem row_1459 : GoodRow (1459, 729) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1471 : GoodRow (1471, 147) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1354,7 +1354,7 @@ private theorem row_1471 : GoodRow (1471, 147) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1483 : GoodRow (1483, 741) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1367,7 +1367,7 @@ private theorem row_1483 : GoodRow (1483, 741) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1487 : GoodRow (1487, 743) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1376,7 +1376,7 @@ private theorem row_1487 : GoodRow (1487, 743) := by
   change q ∣ (743 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 743)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1499 : GoodRow (1499, 749) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1387,7 +1387,7 @@ private theorem row_1499 : GoodRow (1499, 749) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 107)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1511 : GoodRow (1511, 151) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1396,7 +1396,7 @@ private theorem row_1511 : GoodRow (1511, 151) := by
   change q ∣ (151 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 151)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1523 : GoodRow (1523, 761) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1405,7 +1405,7 @@ private theorem row_1523 : GoodRow (1523, 761) := by
   change q ∣ (761 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 761)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1531 : GoodRow (1531, 85) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1416,7 +1416,7 @@ private theorem row_1531 : GoodRow (1531, 85) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1543 : GoodRow (1543, 257) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1425,7 +1425,7 @@ private theorem row_1543 : GoodRow (1543, 257) := by
   change q ∣ (257 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 257)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1559 : GoodRow (1559, 779) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1436,7 +1436,7 @@ private theorem row_1559 : GoodRow (1559, 779) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 41)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1567 : GoodRow (1567, 783) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1448,7 +1448,7 @@ private theorem row_1567 : GoodRow (1567, 783) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1571 : GoodRow (1571, 785) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1459,7 +1459,7 @@ private theorem row_1571 : GoodRow (1571, 785) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 157)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1579 : GoodRow (1579, 789) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1470,7 +1470,7 @@ private theorem row_1579 : GoodRow (1579, 789) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 263)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1583 : GoodRow (1583, 113) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1479,7 +1479,7 @@ private theorem row_1583 : GoodRow (1583, 113) := by
   change q ∣ (113 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 113)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1607 : GoodRow (1607, 803) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1490,7 +1490,7 @@ private theorem row_1607 : GoodRow (1607, 803) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 73)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1619 : GoodRow (1619, 809) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1499,7 +1499,7 @@ private theorem row_1619 : GoodRow (1619, 809) := by
   change q ∣ (809 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 809)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1627 : GoodRow (1627, 813) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1510,7 +1510,7 @@ private theorem row_1627 : GoodRow (1627, 813) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 271)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1663 : GoodRow (1663, 831) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1521,7 +1521,7 @@ private theorem row_1663 : GoodRow (1663, 831) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 277)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1667 : GoodRow (1667, 833) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1533,7 +1533,7 @@ private theorem row_1667 : GoodRow (1667, 833) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1699 : GoodRow (1699, 849) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1544,7 +1544,7 @@ private theorem row_1699 : GoodRow (1699, 849) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 283)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1723 : GoodRow (1723, 861) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1557,7 +1557,7 @@ private theorem row_1723 : GoodRow (1723, 861) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 41),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1747 : GoodRow (1747, 873) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1569,7 +1569,7 @@ private theorem row_1747 : GoodRow (1747, 873) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 97),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1759 : GoodRow (1759, 293) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1578,7 +1578,7 @@ private theorem row_1759 : GoodRow (1759, 293) := by
   change q ∣ (293 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 293)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1783 : GoodRow (1783, 297) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1590,7 +1590,7 @@ private theorem row_1783 : GoodRow (1783, 297) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1787 : GoodRow (1787, 893) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1601,7 +1601,7 @@ private theorem row_1787 : GoodRow (1787, 893) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 47)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1811 : GoodRow (1811, 905) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1612,7 +1612,7 @@ private theorem row_1811 : GoodRow (1811, 905) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 181)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1823 : GoodRow (1823, 911) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1621,7 +1621,7 @@ private theorem row_1823 : GoodRow (1823, 911) := by
   change q ∣ (911 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 911)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1831 : GoodRow (1831, 915) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1634,7 +1634,7 @@ private theorem row_1831 : GoodRow (1831, 915) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 61),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1847 : GoodRow (1847, 923) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1645,7 +1645,7 @@ private theorem row_1847 : GoodRow (1847, 923) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 71)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1867 : GoodRow (1867, 311) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1654,7 +1654,7 @@ private theorem row_1867 : GoodRow (1867, 311) := by
   change q ∣ (311 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 311)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1871 : GoodRow (1871, 17) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1663,7 +1663,7 @@ private theorem row_1871 : GoodRow (1871, 17) := by
   change q ∣ (17 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1879 : GoodRow (1879, 313) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1672,7 +1672,7 @@ private theorem row_1879 : GoodRow (1879, 313) := by
   change q ∣ (313 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 313)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1907 : GoodRow (1907, 953) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1681,7 +1681,7 @@ private theorem row_1907 : GoodRow (1907, 953) := by
   change q ∣ (953 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 953)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1931 : GoodRow (1931, 965) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1692,7 +1692,7 @@ private theorem row_1931 : GoodRow (1931, 965) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 193)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1951 : GoodRow (1951, 975) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1705,7 +1705,7 @@ private theorem row_1951 : GoodRow (1951, 975) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1979 : GoodRow (1979, 989) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1716,7 +1716,7 @@ private theorem row_1979 : GoodRow (1979, 989) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 43)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1987 : GoodRow (1987, 993) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1727,7 +1727,7 @@ private theorem row_1987 : GoodRow (1987, 993) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 331)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_1999 : GoodRow (1999, 999) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1739,7 +1739,7 @@ private theorem row_1999 : GoodRow (1999, 999) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 37),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2003 : GoodRow (2003, 1001) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1752,7 +1752,7 @@ private theorem row_2003 : GoodRow (2003, 1001) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2011 : GoodRow (2011, 1005) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1765,7 +1765,7 @@ private theorem row_2011 : GoodRow (2011, 1005) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 67),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2027 : GoodRow (2027, 1013) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1774,7 +1774,7 @@ private theorem row_2027 : GoodRow (2027, 1013) := by
   change q ∣ (1013 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1013)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2039 : GoodRow (2039, 1019) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1783,7 +1783,7 @@ private theorem row_2039 : GoodRow (2039, 1019) := by
   change q ∣ (1019 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1019)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2063 : GoodRow (2063, 1031) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1792,7 +1792,7 @@ private theorem row_2063 : GoodRow (2063, 1031) := by
   change q ∣ (1031 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1031)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2083 : GoodRow (2083, 1041) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1803,7 +1803,7 @@ private theorem row_2083 : GoodRow (2083, 1041) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 347)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2087 : GoodRow (2087, 1043) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1814,7 +1814,7 @@ private theorem row_2087 : GoodRow (2087, 1043) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 149)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2099 : GoodRow (2099, 1049) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1823,7 +1823,7 @@ private theorem row_2099 : GoodRow (2099, 1049) := by
   change q ∣ (1049 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1049)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2111 : GoodRow (2111, 211) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1832,7 +1832,7 @@ private theorem row_2111 : GoodRow (2111, 211) := by
   change q ∣ (211 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 211)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2131 : GoodRow (2131, 71) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1841,7 +1841,7 @@ private theorem row_2131 : GoodRow (2131, 71) := by
   change q ∣ (71 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 71)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2143 : GoodRow (2143, 1071) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1854,7 +1854,7 @@ private theorem row_2143 : GoodRow (2143, 1071) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2179 : GoodRow (2179, 121) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1864,7 +1864,7 @@ private theorem row_2179 : GoodRow (2179, 121) := by
   simp only [hq.dvd_mul,
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2203 : GoodRow (2203, 367) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1873,7 +1873,7 @@ private theorem row_2203 : GoodRow (2203, 367) := by
   change q ∣ (367 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 367)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2207 : GoodRow (2207, 1103) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1882,7 +1882,7 @@ private theorem row_2207 : GoodRow (2207, 1103) := by
   change q ∣ (1103 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1103)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2239 : GoodRow (2239, 1119) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1893,7 +1893,7 @@ private theorem row_2239 : GoodRow (2239, 1119) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 373)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2243 : GoodRow (2243, 1121) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1904,7 +1904,7 @@ private theorem row_2243 : GoodRow (2243, 1121) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 59)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2251 : GoodRow (2251, 125) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1915,7 +1915,7 @@ private theorem row_2251 : GoodRow (2251, 125) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2267 : GoodRow (2267, 1133) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1926,7 +1926,7 @@ private theorem row_2267 : GoodRow (2267, 1133) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 103)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2287 : GoodRow (2287, 381) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1937,7 +1937,7 @@ private theorem row_2287 : GoodRow (2287, 381) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 127)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2311 : GoodRow (2311, 1155) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1951,7 +1951,7 @@ private theorem row_2311 : GoodRow (2311, 1155) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2339 : GoodRow (2339, 1169) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1962,7 +1962,7 @@ private theorem row_2339 : GoodRow (2339, 1169) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 167)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2347 : GoodRow (2347, 1173) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1975,7 +1975,7 @@ private theorem row_2347 : GoodRow (2347, 1173) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2351 : GoodRow (2351, 1175) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -1987,7 +1987,7 @@ private theorem row_2351 : GoodRow (2351, 1175) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 47),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2371 : GoodRow (2371, 1185) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2000,7 +2000,7 @@ private theorem row_2371 : GoodRow (2371, 1185) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 79),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2383 : GoodRow (2383, 397) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2009,7 +2009,7 @@ private theorem row_2383 : GoodRow (2383, 397) := by
   change q ∣ (397 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 397)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2399 : GoodRow (2399, 1199) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2020,7 +2020,7 @@ private theorem row_2399 : GoodRow (2399, 1199) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 109)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2411 : GoodRow (2411, 1205) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2031,7 +2031,7 @@ private theorem row_2411 : GoodRow (2411, 1205) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 241)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2423 : GoodRow (2423, 1211) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2042,7 +2042,7 @@ private theorem row_2423 : GoodRow (2423, 1211) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 173)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2447 : GoodRow (2447, 1223) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2051,7 +2051,7 @@ private theorem row_2447 : GoodRow (2447, 1223) := by
   change q ∣ (1223 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1223)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2459 : GoodRow (2459, 1229) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2060,7 +2060,7 @@ private theorem row_2459 : GoodRow (2459, 1229) := by
   change q ∣ (1229 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1229)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2467 : GoodRow (2467, 1233) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2072,7 +2072,7 @@ private theorem row_2467 : GoodRow (2467, 1233) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 137),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2503 : GoodRow (2503, 1251) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2084,7 +2084,7 @@ private theorem row_2503 : GoodRow (2503, 1251) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 139),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2531 : GoodRow (2531, 1265) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2097,7 +2097,7 @@ private theorem row_2531 : GoodRow (2531, 1265) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2539 : GoodRow (2539, 1269) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2109,7 +2109,7 @@ private theorem row_2539 : GoodRow (2539, 1269) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 47),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2543 : GoodRow (2543, 1271) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2120,7 +2120,7 @@ private theorem row_2543 : GoodRow (2543, 1271) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 41)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2551 : GoodRow (2551, 75) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2132,7 +2132,7 @@ private theorem row_2551 : GoodRow (2551, 75) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2579 : GoodRow (2579, 1289) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2141,7 +2141,7 @@ private theorem row_2579 : GoodRow (2579, 1289) := by
   change q ∣ (1289 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1289)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2591 : GoodRow (2591, 259) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2152,7 +2152,7 @@ private theorem row_2591 : GoodRow (2591, 259) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 37)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2647 : GoodRow (2647, 1323) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2164,7 +2164,7 @@ private theorem row_2647 : GoodRow (2647, 1323) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2659 : GoodRow (2659, 1329) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2175,7 +2175,7 @@ private theorem row_2659 : GoodRow (2659, 1329) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 443)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2663 : GoodRow (2663, 1331) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2186,7 +2186,7 @@ private theorem row_2663 : GoodRow (2663, 1331) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2671 : GoodRow (2671, 445) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2197,7 +2197,7 @@ private theorem row_2671 : GoodRow (2671, 445) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 89)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2683 : GoodRow (2683, 1341) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2209,7 +2209,7 @@ private theorem row_2683 : GoodRow (2683, 1341) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 149),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2687 : GoodRow (2687, 1343) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2220,7 +2220,7 @@ private theorem row_2687 : GoodRow (2687, 1343) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 79)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2699 : GoodRow (2699, 1349) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2231,7 +2231,7 @@ private theorem row_2699 : GoodRow (2699, 1349) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 71)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2707 : GoodRow (2707, 1353) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2244,7 +2244,7 @@ private theorem row_2707 : GoodRow (2707, 1353) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 41),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2711 : GoodRow (2711, 1355) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2255,7 +2255,7 @@ private theorem row_2711 : GoodRow (2711, 1355) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 271)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2719 : GoodRow (2719, 1359) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2267,7 +2267,7 @@ private theorem row_2719 : GoodRow (2719, 1359) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 151),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2731 : GoodRow (2731, 1365) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2281,7 +2281,7 @@ private theorem row_2731 : GoodRow (2731, 1365) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2767 : GoodRow (2767, 1383) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2292,7 +2292,7 @@ private theorem row_2767 : GoodRow (2767, 1383) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 461)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2791 : GoodRow (2791, 279) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2304,7 +2304,7 @@ private theorem row_2791 : GoodRow (2791, 279) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2803 : GoodRow (2803, 467) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2313,7 +2313,7 @@ private theorem row_2803 : GoodRow (2803, 467) := by
   change q ∣ (467 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 467)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2819 : GoodRow (2819, 1409) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2322,7 +2322,7 @@ private theorem row_2819 : GoodRow (2819, 1409) := by
   change q ∣ (1409 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1409)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2843 : GoodRow (2843, 203) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2333,7 +2333,7 @@ private theorem row_2843 : GoodRow (2843, 203) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2851 : GoodRow (2851, 19) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2342,7 +2342,7 @@ private theorem row_2851 : GoodRow (2851, 19) := by
   change q ∣ (19 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2879 : GoodRow (2879, 1439) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2351,7 +2351,7 @@ private theorem row_2879 : GoodRow (2879, 1439) := by
   change q ∣ (1439 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1439)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2887 : GoodRow (2887, 39) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2362,7 +2362,7 @@ private theorem row_2887 : GoodRow (2887, 39) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2903 : GoodRow (2903, 1451) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2371,7 +2371,7 @@ private theorem row_2903 : GoodRow (2903, 1451) := by
   change q ∣ (1451 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1451)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2927 : GoodRow (2927, 209) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2382,7 +2382,7 @@ private theorem row_2927 : GoodRow (2927, 209) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2939 : GoodRow (2939, 1469) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2393,7 +2393,7 @@ private theorem row_2939 : GoodRow (2939, 1469) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 113)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2963 : GoodRow (2963, 1481) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2402,7 +2402,7 @@ private theorem row_2963 : GoodRow (2963, 1481) := by
   change q ∣ (1481 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1481)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2971 : GoodRow (2971, 495) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2415,7 +2415,7 @@ private theorem row_2971 : GoodRow (2971, 495) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_2999 : GoodRow (2999, 1499) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2424,7 +2424,7 @@ private theorem row_2999 : GoodRow (2999, 1499) := by
   change q ∣ (1499 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1499)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3011 : GoodRow (3011, 1505) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2437,7 +2437,7 @@ private theorem row_3011 : GoodRow (3011, 1505) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 43),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3019 : GoodRow (3019, 503) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2446,7 +2446,7 @@ private theorem row_3019 : GoodRow (3019, 503) := by
   change q ∣ (503 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 503)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3023 : GoodRow (3023, 1511) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2455,7 +2455,7 @@ private theorem row_3023 : GoodRow (3023, 1511) := by
   change q ∣ (1511 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1511)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3067 : GoodRow (3067, 511) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2466,7 +2466,7 @@ private theorem row_3067 : GoodRow (3067, 511) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 73)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3079 : GoodRow (3079, 57) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2477,7 +2477,7 @@ private theorem row_3079 : GoodRow (3079, 57) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3083 : GoodRow (3083, 1541) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2488,7 +2488,7 @@ private theorem row_3083 : GoodRow (3083, 1541) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 67)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3119 : GoodRow (3119, 1559) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2497,7 +2497,7 @@ private theorem row_3119 : GoodRow (3119, 1559) := by
   change q ∣ (1559 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1559)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3163 : GoodRow (3163, 1581) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2510,7 +2510,7 @@ private theorem row_3163 : GoodRow (3163, 1581) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3167 : GoodRow (3167, 1583) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2519,7 +2519,7 @@ private theorem row_3167 : GoodRow (3167, 1583) := by
   change q ∣ (1583 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1583)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3187 : GoodRow (3187, 59) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2528,7 +2528,7 @@ private theorem row_3187 : GoodRow (3187, 59) := by
   change q ∣ (59 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 59)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3191 : GoodRow (3191, 319) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2539,7 +2539,7 @@ private theorem row_3191 : GoodRow (3191, 319) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3203 : GoodRow (3203, 1601) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2548,7 +2548,7 @@ private theorem row_3203 : GoodRow (3203, 1601) := by
   change q ∣ (1601 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1601)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3251 : GoodRow (3251, 1625) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2560,7 +2560,7 @@ private theorem row_3251 : GoodRow (3251, 1625) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3259 : GoodRow (3259, 1629) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2572,7 +2572,7 @@ private theorem row_3259 : GoodRow (3259, 1629) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 181),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3271 : GoodRow (3271, 1635) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2585,7 +2585,7 @@ private theorem row_3271 : GoodRow (3271, 1635) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 109),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3299 : GoodRow (3299, 1649) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2596,7 +2596,7 @@ private theorem row_3299 : GoodRow (3299, 1649) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 97)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3307 : GoodRow (3307, 1653) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2609,7 +2609,7 @@ private theorem row_3307 : GoodRow (3307, 1653) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3319 : GoodRow (3319, 553) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2620,7 +2620,7 @@ private theorem row_3319 : GoodRow (3319, 553) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 79)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3323 : GoodRow (3323, 1661) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2631,7 +2631,7 @@ private theorem row_3323 : GoodRow (3323, 1661) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 151)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3331 : GoodRow (3331, 1665) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2644,7 +2644,7 @@ private theorem row_3331 : GoodRow (3331, 1665) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 37),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3343 : GoodRow (3343, 557) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2653,7 +2653,7 @@ private theorem row_3343 : GoodRow (3343, 557) := by
   change q ∣ (557 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 557)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3347 : GoodRow (3347, 1673) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2664,7 +2664,7 @@ private theorem row_3347 : GoodRow (3347, 1673) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 239)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3359 : GoodRow (3359, 1679) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2675,7 +2675,7 @@ private theorem row_3359 : GoodRow (3359, 1679) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 73)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3371 : GoodRow (3371, 1685) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2686,7 +2686,7 @@ private theorem row_3371 : GoodRow (3371, 1685) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 337)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3391 : GoodRow (3391, 1695) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2699,7 +2699,7 @@ private theorem row_3391 : GoodRow (3391, 1695) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 113),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3407 : GoodRow (3407, 1703) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2710,7 +2710,7 @@ private theorem row_3407 : GoodRow (3407, 1703) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 131)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3463 : GoodRow (3463, 1731) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2721,7 +2721,7 @@ private theorem row_3463 : GoodRow (3463, 1731) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 577)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3467 : GoodRow (3467, 1733) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2730,7 +2730,7 @@ private theorem row_3467 : GoodRow (3467, 1733) := by
   change q ∣ (1733 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1733)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3491 : GoodRow (3491, 1745) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2741,7 +2741,7 @@ private theorem row_3491 : GoodRow (3491, 1745) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 349)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3499 : GoodRow (3499, 583) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2752,7 +2752,7 @@ private theorem row_3499 : GoodRow (3499, 583) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 53)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3511 : GoodRow (3511, 135) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2764,7 +2764,7 @@ private theorem row_3511 : GoodRow (3511, 135) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3527 : GoodRow (3527, 1763) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2775,7 +2775,7 @@ private theorem row_3527 : GoodRow (3527, 1763) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 41),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 43)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3539 : GoodRow (3539, 1769) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2786,7 +2786,7 @@ private theorem row_3539 : GoodRow (3539, 1769) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 61)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3547 : GoodRow (3547, 1773) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2798,7 +2798,7 @@ private theorem row_3547 : GoodRow (3547, 1773) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 197),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3559 : GoodRow (3559, 1779) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2809,7 +2809,7 @@ private theorem row_3559 : GoodRow (3559, 1779) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 593)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3571 : GoodRow (3571, 1785) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2823,7 +2823,7 @@ private theorem row_3571 : GoodRow (3571, 1785) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3583 : GoodRow (3583, 1791) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2835,7 +2835,7 @@ private theorem row_3583 : GoodRow (3583, 1791) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 199),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3607 : GoodRow (3607, 601) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2844,7 +2844,7 @@ private theorem row_3607 : GoodRow (3607, 601) := by
   change q ∣ (601 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 601)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3623 : GoodRow (3623, 1811) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2853,7 +2853,7 @@ private theorem row_3623 : GoodRow (3623, 1811) := by
   change q ∣ (1811 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1811)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3631 : GoodRow (3631, 605) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2865,7 +2865,7 @@ private theorem row_3631 : GoodRow (3631, 605) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3643 : GoodRow (3643, 1821) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2876,7 +2876,7 @@ private theorem row_3643 : GoodRow (3643, 1821) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 607)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3659 : GoodRow (3659, 1829) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2887,7 +2887,7 @@ private theorem row_3659 : GoodRow (3659, 1829) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 59)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3671 : GoodRow (3671, 1835) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2898,7 +2898,7 @@ private theorem row_3671 : GoodRow (3671, 1835) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 367)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3691 : GoodRow (3691, 369) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2910,7 +2910,7 @@ private theorem row_3691 : GoodRow (3691, 369) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 41),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3719 : GoodRow (3719, 1859) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2922,7 +2922,7 @@ private theorem row_3719 : GoodRow (3719, 1859) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3727 : GoodRow (3727, 1863) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2934,7 +2934,7 @@ private theorem row_3727 : GoodRow (3727, 1863) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3739 : GoodRow (3739, 623) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2945,7 +2945,7 @@ private theorem row_3739 : GoodRow (3739, 623) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 89)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3767 : GoodRow (3767, 1883) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2956,7 +2956,7 @@ private theorem row_3767 : GoodRow (3767, 1883) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 269)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3779 : GoodRow (3779, 1889) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2965,7 +2965,7 @@ private theorem row_3779 : GoodRow (3779, 1889) := by
   change q ∣ (1889 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1889)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3803 : GoodRow (3803, 1901) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2974,7 +2974,7 @@ private theorem row_3803 : GoodRow (3803, 1901) := by
   change q ∣ (1901 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1901)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3823 : GoodRow (3823, 1911) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2987,7 +2987,7 @@ private theorem row_3823 : GoodRow (3823, 1911) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3847 : GoodRow (3847, 641) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -2996,7 +2996,7 @@ private theorem row_3847 : GoodRow (3847, 641) := by
   change q ∣ (641 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 641)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3851 : GoodRow (3851, 11) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3005,7 +3005,7 @@ private theorem row_3851 : GoodRow (3851, 11) := by
   change q ∣ (11 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3863 : GoodRow (3863, 1931) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3014,7 +3014,7 @@ private theorem row_3863 : GoodRow (3863, 1931) := by
   change q ∣ (1931 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1931)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3907 : GoodRow (3907, 651) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3027,7 +3027,7 @@ private theorem row_3907 : GoodRow (3907, 651) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3911 : GoodRow (3911, 1955) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3040,7 +3040,7 @@ private theorem row_3911 : GoodRow (3911, 1955) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3919 : GoodRow (3919, 1959) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3051,7 +3051,7 @@ private theorem row_3919 : GoodRow (3919, 1959) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 653)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3923 : GoodRow (3923, 1961) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3062,7 +3062,7 @@ private theorem row_3923 : GoodRow (3923, 1961) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 37),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 53)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3931 : GoodRow (3931, 1965) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3075,7 +3075,7 @@ private theorem row_3931 : GoodRow (3931, 1965) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 131),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3943 : GoodRow (3943, 1971) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3087,7 +3087,7 @@ private theorem row_3943 : GoodRow (3943, 1971) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 73),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3947 : GoodRow (3947, 1973) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3096,7 +3096,7 @@ private theorem row_3947 : GoodRow (3947, 1973) := by
   change q ∣ (1973 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1973)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_3967 : GoodRow (3967, 661) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3105,7 +3105,7 @@ private theorem row_3967 : GoodRow (3967, 661) := by
   change q ∣ (661 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 661)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4003 : GoodRow (4003, 2001) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3118,7 +3118,7 @@ private theorem row_4003 : GoodRow (4003, 2001) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4007 : GoodRow (4007, 2003) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3127,7 +3127,7 @@ private theorem row_4007 : GoodRow (4007, 2003) := by
   change q ∣ (2003 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2003)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4019 : GoodRow (4019, 49) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3137,7 +3137,7 @@ private theorem row_4019 : GoodRow (4019, 49) := by
   simp only [hq.dvd_mul,
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4027 : GoodRow (4027, 2013) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3150,7 +3150,7 @@ private theorem row_4027 : GoodRow (4027, 2013) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 61),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4051 : GoodRow (4051, 405) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3162,7 +3162,7 @@ private theorem row_4051 : GoodRow (4051, 405) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4079 : GoodRow (4079, 2039) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3171,7 +3171,7 @@ private theorem row_4079 : GoodRow (4079, 2039) := by
   change q ∣ (2039 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2039)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4091 : GoodRow (4091, 2045) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3182,7 +3182,7 @@ private theorem row_4091 : GoodRow (4091, 2045) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 409)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4099 : GoodRow (4099, 683) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3191,7 +3191,7 @@ private theorem row_4099 : GoodRow (4099, 683) := by
   change q ∣ (683 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 683)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4111 : GoodRow (4111, 411) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3202,7 +3202,7 @@ private theorem row_4111 : GoodRow (4111, 411) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 137)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4127 : GoodRow (4127, 2063) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3211,7 +3211,7 @@ private theorem row_4127 : GoodRow (4127, 2063) := by
   change q ∣ (2063 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2063)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4139 : GoodRow (4139, 2069) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3220,7 +3220,7 @@ private theorem row_4139 : GoodRow (4139, 2069) := by
   change q ∣ (2069 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2069)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4159 : GoodRow (4159, 2079) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3233,7 +3233,7 @@ private theorem row_4159 : GoodRow (4159, 2079) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4211 : GoodRow (4211, 2105) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3244,7 +3244,7 @@ private theorem row_4211 : GoodRow (4211, 2105) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 421)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4219 : GoodRow (4219, 2109) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3257,7 +3257,7 @@ private theorem row_4219 : GoodRow (4219, 2109) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 37),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4231 : GoodRow (4231, 2115) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3270,7 +3270,7 @@ private theorem row_4231 : GoodRow (4231, 2115) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 47),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4243 : GoodRow (4243, 2121) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3283,7 +3283,7 @@ private theorem row_4243 : GoodRow (4243, 2121) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 101),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4259 : GoodRow (4259, 2129) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3292,7 +3292,7 @@ private theorem row_4259 : GoodRow (4259, 2129) := by
   change q ∣ (2129 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2129)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4271 : GoodRow (4271, 2135) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3305,7 +3305,7 @@ private theorem row_4271 : GoodRow (4271, 2135) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 61),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4283 : GoodRow (4283, 2141) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3314,7 +3314,7 @@ private theorem row_4283 : GoodRow (4283, 2141) := by
   change q ∣ (2141 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2141)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4327 : GoodRow (4327, 2163) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3327,7 +3327,7 @@ private theorem row_4327 : GoodRow (4327, 2163) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 103),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4339 : GoodRow (4339, 241) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3336,7 +3336,7 @@ private theorem row_4339 : GoodRow (4339, 241) := by
   change q ∣ (241 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 241)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4363 : GoodRow (4363, 2181) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3347,7 +3347,7 @@ private theorem row_4363 : GoodRow (4363, 2181) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 727)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4391 : GoodRow (4391, 2195) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3358,7 +3358,7 @@ private theorem row_4391 : GoodRow (4391, 2195) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 439)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4423 : GoodRow (4423, 2211) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3371,7 +3371,7 @@ private theorem row_4423 : GoodRow (4423, 2211) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 67),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4447 : GoodRow (4447, 2223) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3384,7 +3384,7 @@ private theorem row_4447 : GoodRow (4447, 2223) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4451 : GoodRow (4451, 2225) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3396,7 +3396,7 @@ private theorem row_4451 : GoodRow (4451, 2225) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 89),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4463 : GoodRow (4463, 2231) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3407,7 +3407,7 @@ private theorem row_4463 : GoodRow (4463, 2231) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 97)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4483 : GoodRow (4483, 747) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3419,7 +3419,7 @@ private theorem row_4483 : GoodRow (4483, 747) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 83),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4507 : GoodRow (4507, 2253) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3430,7 +3430,7 @@ private theorem row_4507 : GoodRow (4507, 2253) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 751)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4519 : GoodRow (4519, 2259) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3442,7 +3442,7 @@ private theorem row_4519 : GoodRow (4519, 2259) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 251),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4523 : GoodRow (4523, 2261) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3455,7 +3455,7 @@ private theorem row_4523 : GoodRow (4523, 2261) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4547 : GoodRow (4547, 2273) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3464,7 +3464,7 @@ private theorem row_4547 : GoodRow (4547, 2273) := by
   change q ∣ (2273 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2273)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4567 : GoodRow (4567, 2283) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3475,7 +3475,7 @@ private theorem row_4567 : GoodRow (4567, 2283) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 761)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4583 : GoodRow (4583, 2291) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3486,7 +3486,7 @@ private theorem row_4583 : GoodRow (4583, 2291) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 79)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4591 : GoodRow (4591, 135) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3498,7 +3498,7 @@ private theorem row_4591 : GoodRow (4591, 135) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4603 : GoodRow (4603, 2301) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3511,7 +3511,7 @@ private theorem row_4603 : GoodRow (4603, 2301) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 59),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4639 : GoodRow (4639, 2319) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3522,7 +3522,7 @@ private theorem row_4639 : GoodRow (4639, 2319) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 773)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4643 : GoodRow (4643, 2321) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3533,7 +3533,7 @@ private theorem row_4643 : GoodRow (4643, 2321) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 211)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4651 : GoodRow (4651, 2325) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3546,7 +3546,7 @@ private theorem row_4651 : GoodRow (4651, 2325) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4663 : GoodRow (4663, 2331) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3559,7 +3559,7 @@ private theorem row_4663 : GoodRow (4663, 2331) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 37),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4679 : GoodRow (4679, 2339) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3568,7 +3568,7 @@ private theorem row_4679 : GoodRow (4679, 2339) := by
   change q ∣ (2339 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2339)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4691 : GoodRow (4691, 2345) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3581,7 +3581,7 @@ private theorem row_4691 : GoodRow (4691, 2345) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 67),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4703 : GoodRow (4703, 2351) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3590,7 +3590,7 @@ private theorem row_4703 : GoodRow (4703, 2351) := by
   change q ∣ (2351 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2351)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4723 : GoodRow (4723, 2361) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3601,7 +3601,7 @@ private theorem row_4723 : GoodRow (4723, 2361) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 787)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4751 : GoodRow (4751, 2375) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3613,7 +3613,7 @@ private theorem row_4751 : GoodRow (4751, 2375) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4759 : GoodRow (4759, 2379) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3626,7 +3626,7 @@ private theorem row_4759 : GoodRow (4759, 2379) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 61),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4783 : GoodRow (4783, 797) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3635,7 +3635,7 @@ private theorem row_4783 : GoodRow (4783, 797) := by
   change q ∣ (797 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 797)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4787 : GoodRow (4787, 2393) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3644,7 +3644,7 @@ private theorem row_4787 : GoodRow (4787, 2393) := by
   change q ∣ (2393 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2393)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4799 : GoodRow (4799, 2399) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3653,7 +3653,7 @@ private theorem row_4799 : GoodRow (4799, 2399) := by
   change q ∣ (2399 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2399)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4831 : GoodRow (4831, 2415) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3667,7 +3667,7 @@ private theorem row_4831 : GoodRow (4831, 2415) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4871 : GoodRow (4871, 2435) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3678,7 +3678,7 @@ private theorem row_4871 : GoodRow (4871, 2435) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 487)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4903 : GoodRow (4903, 2451) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3691,7 +3691,7 @@ private theorem row_4903 : GoodRow (4903, 2451) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 43),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4919 : GoodRow (4919, 2459) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3700,7 +3700,7 @@ private theorem row_4919 : GoodRow (4919, 2459) := by
   change q ∣ (2459 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2459)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4931 : GoodRow (4931, 2465) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3713,7 +3713,7 @@ private theorem row_4931 : GoodRow (4931, 2465) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4943 : GoodRow (4943, 2471) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3724,7 +3724,7 @@ private theorem row_4943 : GoodRow (4943, 2471) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 353)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4951 : GoodRow (4951, 165) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3737,7 +3737,7 @@ private theorem row_4951 : GoodRow (4951, 165) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4967 : GoodRow (4967, 2483) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3748,7 +3748,7 @@ private theorem row_4967 : GoodRow (4967, 2483) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 191)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4987 : GoodRow (4987, 2493) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3760,7 +3760,7 @@ private theorem row_4987 : GoodRow (4987, 2493) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 277),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_4999 : GoodRow (4999, 2499) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3773,7 +3773,7 @@ private theorem row_4999 : GoodRow (4999, 2499) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5003 : GoodRow (5003, 2501) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3784,7 +3784,7 @@ private theorem row_5003 : GoodRow (5003, 2501) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 41),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 61)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5011 : GoodRow (5011, 835) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3795,7 +3795,7 @@ private theorem row_5011 : GoodRow (5011, 835) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 167)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5023 : GoodRow (5023, 2511) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3807,7 +3807,7 @@ private theorem row_5023 : GoodRow (5023, 2511) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5039 : GoodRow (5039, 2519) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3818,7 +3818,7 @@ private theorem row_5039 : GoodRow (5039, 2519) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 229)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5051 : GoodRow (5051, 2525) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3830,7 +3830,7 @@ private theorem row_5051 : GoodRow (5051, 2525) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 101),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5059 : GoodRow (5059, 843) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3841,7 +3841,7 @@ private theorem row_5059 : GoodRow (5059, 843) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 281)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5087 : GoodRow (5087, 2543) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3850,7 +3850,7 @@ private theorem row_5087 : GoodRow (5087, 2543) := by
   change q ∣ (2543 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2543)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5099 : GoodRow (5099, 2549) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3859,7 +3859,7 @@ private theorem row_5099 : GoodRow (5099, 2549) := by
   change q ∣ (2549 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2549)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5107 : GoodRow (5107, 69) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3870,7 +3870,7 @@ private theorem row_5107 : GoodRow (5107, 69) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5119 : GoodRow (5119, 2559) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3881,7 +3881,7 @@ private theorem row_5119 : GoodRow (5119, 2559) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 853)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5147 : GoodRow (5147, 2573) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3892,7 +3892,7 @@ private theorem row_5147 : GoodRow (5147, 2573) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 83)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5167 : GoodRow (5167, 369) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3904,7 +3904,7 @@ private theorem row_5167 : GoodRow (5167, 369) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 41),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5171 : GoodRow (5171, 235) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3915,7 +3915,7 @@ private theorem row_5171 : GoodRow (5171, 235) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 47)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5179 : GoodRow (5179, 863) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3924,7 +3924,7 @@ private theorem row_5179 : GoodRow (5179, 863) := by
   change q ∣ (863 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 863)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5227 : GoodRow (5227, 871) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3935,7 +3935,7 @@ private theorem row_5227 : GoodRow (5227, 871) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 67)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5231 : GoodRow (5231, 2615) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3946,7 +3946,7 @@ private theorem row_5231 : GoodRow (5231, 2615) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 523)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5279 : GoodRow (5279, 2639) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3959,7 +3959,7 @@ private theorem row_5279 : GoodRow (5279, 2639) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5303 : GoodRow (5303, 2651) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3970,7 +3970,7 @@ private theorem row_5303 : GoodRow (5303, 2651) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 241)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5323 : GoodRow (5323, 887) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3979,7 +3979,7 @@ private theorem row_5323 : GoodRow (5323, 887) := by
   change q ∣ (887 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 887)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5347 : GoodRow (5347, 2673) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -3991,7 +3991,7 @@ private theorem row_5347 : GoodRow (5347, 2673) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5351 : GoodRow (5351, 535) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4002,7 +4002,7 @@ private theorem row_5351 : GoodRow (5351, 535) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 107)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5387 : GoodRow (5387, 2693) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4011,7 +4011,7 @@ private theorem row_5387 : GoodRow (5387, 2693) := by
   change q ∣ (2693 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2693)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5399 : GoodRow (5399, 2699) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4020,7 +4020,7 @@ private theorem row_5399 : GoodRow (5399, 2699) := by
   change q ∣ (2699 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2699)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5407 : GoodRow (5407, 2703) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4033,7 +4033,7 @@ private theorem row_5407 : GoodRow (5407, 2703) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 53),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5419 : GoodRow (5419, 2709) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4046,7 +4046,7 @@ private theorem row_5419 : GoodRow (5419, 2709) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 43),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5431 : GoodRow (5431, 2715) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4059,7 +4059,7 @@ private theorem row_5431 : GoodRow (5431, 2715) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 181),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5443 : GoodRow (5443, 2721) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4070,7 +4070,7 @@ private theorem row_5443 : GoodRow (5443, 2721) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 907)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5471 : GoodRow (5471, 2735) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4081,7 +4081,7 @@ private theorem row_5471 : GoodRow (5471, 2735) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 547)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5479 : GoodRow (5479, 2739) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4094,7 +4094,7 @@ private theorem row_5479 : GoodRow (5479, 2739) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 83),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5483 : GoodRow (5483, 2741) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4103,7 +4103,7 @@ private theorem row_5483 : GoodRow (5483, 2741) := by
   change q ∣ (2741 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2741)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5503 : GoodRow (5503, 2751) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4116,7 +4116,7 @@ private theorem row_5503 : GoodRow (5503, 2751) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 131),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5507 : GoodRow (5507, 2753) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4125,7 +4125,7 @@ private theorem row_5507 : GoodRow (5507, 2753) := by
   change q ∣ (2753 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2753)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5519 : GoodRow (5519, 2759) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4136,7 +4136,7 @@ private theorem row_5519 : GoodRow (5519, 2759) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 89)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5527 : GoodRow (5527, 921) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4147,7 +4147,7 @@ private theorem row_5527 : GoodRow (5527, 921) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 307)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5531 : GoodRow (5531, 395) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4158,7 +4158,7 @@ private theorem row_5531 : GoodRow (5531, 395) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 79)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5563 : GoodRow (5563, 2781) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4170,7 +4170,7 @@ private theorem row_5563 : GoodRow (5563, 2781) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 103),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5591 : GoodRow (5591, 559) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4181,7 +4181,7 @@ private theorem row_5591 : GoodRow (5591, 559) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 43)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5623 : GoodRow (5623, 937) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4190,7 +4190,7 @@ private theorem row_5623 : GoodRow (5623, 937) := by
   change q ∣ (937 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 937)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5639 : GoodRow (5639, 2819) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4199,7 +4199,7 @@ private theorem row_5639 : GoodRow (5639, 2819) := by
   change q ∣ (2819 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2819)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5647 : GoodRow (5647, 2823) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4210,7 +4210,7 @@ private theorem row_5647 : GoodRow (5647, 2823) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 941)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5651 : GoodRow (5651, 2825) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4222,7 +4222,7 @@ private theorem row_5651 : GoodRow (5651, 2825) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 113),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5659 : GoodRow (5659, 943) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4233,7 +4233,7 @@ private theorem row_5659 : GoodRow (5659, 943) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 41)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5683 : GoodRow (5683, 2841) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4244,7 +4244,7 @@ private theorem row_5683 : GoodRow (5683, 2841) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 947)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5711 : GoodRow (5711, 2855) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4255,7 +4255,7 @@ private theorem row_5711 : GoodRow (5711, 2855) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 571)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5743 : GoodRow (5743, 261) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4267,7 +4267,7 @@ private theorem row_5743 : GoodRow (5743, 261) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5779 : GoodRow (5779, 2889) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4279,7 +4279,7 @@ private theorem row_5779 : GoodRow (5779, 2889) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 107),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5783 : GoodRow (5783, 2891) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4291,7 +4291,7 @@ private theorem row_5783 : GoodRow (5783, 2891) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 59),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5791 : GoodRow (5791, 965) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4302,7 +4302,7 @@ private theorem row_5791 : GoodRow (5791, 965) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 193)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5807 : GoodRow (5807, 2903) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4311,7 +4311,7 @@ private theorem row_5807 : GoodRow (5807, 2903) := by
   change q ∣ (2903 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2903)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5827 : GoodRow (5827, 2913) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4322,7 +4322,7 @@ private theorem row_5827 : GoodRow (5827, 2913) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 971)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5839 : GoodRow (5839, 973) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4333,7 +4333,7 @@ private theorem row_5839 : GoodRow (5839, 973) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 139)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5843 : GoodRow (5843, 127) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4342,7 +4342,7 @@ private theorem row_5843 : GoodRow (5843, 127) := by
   change q ∣ (127 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 127)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5851 : GoodRow (5851, 975) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4355,7 +4355,7 @@ private theorem row_5851 : GoodRow (5851, 975) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5867 : GoodRow (5867, 2933) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4366,7 +4366,7 @@ private theorem row_5867 : GoodRow (5867, 2933) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 419)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5879 : GoodRow (5879, 2939) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4375,7 +4375,7 @@ private theorem row_5879 : GoodRow (5879, 2939) := by
   change q ∣ (2939 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2939)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5903 : GoodRow (5903, 2951) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4386,7 +4386,7 @@ private theorem row_5903 : GoodRow (5903, 2951) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 227)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5923 : GoodRow (5923, 2961) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4399,7 +4399,7 @@ private theorem row_5923 : GoodRow (5923, 2961) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 47),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5927 : GoodRow (5927, 2963) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4408,7 +4408,7 @@ private theorem row_5927 : GoodRow (5927, 2963) := by
   change q ∣ (2963 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2963)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5939 : GoodRow (5939, 2969) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4417,7 +4417,7 @@ private theorem row_5939 : GoodRow (5939, 2969) := by
   change q ∣ (2969 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 2969)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_5987 : GoodRow (5987, 2993) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4428,7 +4428,7 @@ private theorem row_5987 : GoodRow (5987, 2993) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 41),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 73)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6007 : GoodRow (6007, 3003) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4442,7 +4442,7 @@ private theorem row_6007 : GoodRow (6007, 3003) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6011 : GoodRow (6011, 601) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4451,7 +4451,7 @@ private theorem row_6011 : GoodRow (6011, 601) := by
   change q ∣ (601 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 601)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6043 : GoodRow (6043, 1007) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4462,7 +4462,7 @@ private theorem row_6043 : GoodRow (6043, 1007) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 53)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6047 : GoodRow (6047, 3023) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4471,7 +4471,7 @@ private theorem row_6047 : GoodRow (6047, 3023) := by
   change q ∣ (3023 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3023)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6067 : GoodRow (6067, 337) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4480,7 +4480,7 @@ private theorem row_6067 : GoodRow (6067, 337) := by
   change q ∣ (337 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 337)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6079 : GoodRow (6079, 1013) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4489,7 +4489,7 @@ private theorem row_6079 : GoodRow (6079, 1013) := by
   change q ∣ (1013 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1013)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6091 : GoodRow (6091, 29) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4498,7 +4498,7 @@ private theorem row_6091 : GoodRow (6091, 29) := by
   change q ∣ (29 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6131 : GoodRow (6131, 3065) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4509,7 +4509,7 @@ private theorem row_6131 : GoodRow (6131, 3065) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 613)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6143 : GoodRow (6143, 3071) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4520,7 +4520,7 @@ private theorem row_6143 : GoodRow (6143, 3071) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 37),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 83)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6151 : GoodRow (6151, 3075) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4533,7 +4533,7 @@ private theorem row_6151 : GoodRow (6151, 3075) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 41),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6163 : GoodRow (6163, 3081) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4546,7 +4546,7 @@ private theorem row_6163 : GoodRow (6163, 3081) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 79),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6199 : GoodRow (6199, 3099) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4557,7 +4557,7 @@ private theorem row_6199 : GoodRow (6199, 3099) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1033)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6203 : GoodRow (6203, 3101) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4568,7 +4568,7 @@ private theorem row_6203 : GoodRow (6203, 3101) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 443)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6211 : GoodRow (6211, 115) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4579,7 +4579,7 @@ private theorem row_6211 : GoodRow (6211, 115) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6247 : GoodRow (6247, 347) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4588,7 +4588,7 @@ private theorem row_6247 : GoodRow (6247, 347) := by
   change q ∣ (347 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 347)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6263 : GoodRow (6263, 3131) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4599,7 +4599,7 @@ private theorem row_6263 : GoodRow (6263, 3131) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 101)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6271 : GoodRow (6271, 1045) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4612,7 +4612,7 @@ private theorem row_6271 : GoodRow (6271, 1045) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6287 : GoodRow (6287, 3143) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4623,7 +4623,7 @@ private theorem row_6287 : GoodRow (6287, 3143) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 449)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6299 : GoodRow (6299, 3149) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4634,7 +4634,7 @@ private theorem row_6299 : GoodRow (6299, 3149) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 47),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 67)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6311 : GoodRow (6311, 631) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4643,7 +4643,7 @@ private theorem row_6311 : GoodRow (6311, 631) := by
   change q ∣ (631 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 631)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6323 : GoodRow (6323, 3161) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4654,7 +4654,7 @@ private theorem row_6323 : GoodRow (6323, 3161) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 109)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6343 : GoodRow (6343, 3171) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4667,7 +4667,7 @@ private theorem row_6343 : GoodRow (6343, 3171) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 151),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6359 : GoodRow (6359, 187) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4678,7 +4678,7 @@ private theorem row_6359 : GoodRow (6359, 187) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6367 : GoodRow (6367, 3183) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4689,7 +4689,7 @@ private theorem row_6367 : GoodRow (6367, 3183) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1061)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6379 : GoodRow (6379, 3189) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4700,7 +4700,7 @@ private theorem row_6379 : GoodRow (6379, 3189) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1063)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6427 : GoodRow (6427, 3213) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4713,7 +4713,7 @@ private theorem row_6427 : GoodRow (6427, 3213) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6451 : GoodRow (6451, 3225) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4726,7 +4726,7 @@ private theorem row_6451 : GoodRow (6451, 3225) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 43),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6491 : GoodRow (6491, 3245) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4739,7 +4739,7 @@ private theorem row_6491 : GoodRow (6491, 3245) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 59),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6547 : GoodRow (6547, 3273) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4750,7 +4750,7 @@ private theorem row_6547 : GoodRow (6547, 3273) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1091)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6551 : GoodRow (6551, 3275) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4762,7 +4762,7 @@ private theorem row_6551 : GoodRow (6551, 3275) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 131),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6563 : GoodRow (6563, 193) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4771,7 +4771,7 @@ private theorem row_6563 : GoodRow (6563, 193) := by
   change q ∣ (193 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 193)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6571 : GoodRow (6571, 3285) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4784,7 +4784,7 @@ private theorem row_6571 : GoodRow (6571, 3285) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 73),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6599 : GoodRow (6599, 3299) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4793,7 +4793,7 @@ private theorem row_6599 : GoodRow (6599, 3299) := by
   change q ∣ (3299 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3299)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6607 : GoodRow (6607, 3303) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4805,7 +4805,7 @@ private theorem row_6607 : GoodRow (6607, 3303) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 367),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6619 : GoodRow (6619, 3309) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4816,7 +4816,7 @@ private theorem row_6619 : GoodRow (6619, 3309) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1103)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6659 : GoodRow (6659, 3329) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4825,7 +4825,7 @@ private theorem row_6659 : GoodRow (6659, 3329) := by
   change q ∣ (3329 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3329)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6679 : GoodRow (6679, 477) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4837,7 +4837,7 @@ private theorem row_6679 : GoodRow (6679, 477) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 53),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6691 : GoodRow (6691, 3345) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4850,7 +4850,7 @@ private theorem row_6691 : GoodRow (6691, 3345) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 223),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6703 : GoodRow (6703, 1117) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4859,7 +4859,7 @@ private theorem row_6703 : GoodRow (6703, 1117) := by
   change q ∣ (1117 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1117)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6719 : GoodRow (6719, 3359) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4868,7 +4868,7 @@ private theorem row_6719 : GoodRow (6719, 3359) := by
   change q ∣ (3359 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3359)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6763 : GoodRow (6763, 3381) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4881,7 +4881,7 @@ private theorem row_6763 : GoodRow (6763, 3381) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6779 : GoodRow (6779, 3389) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4890,7 +4890,7 @@ private theorem row_6779 : GoodRow (6779, 3389) := by
   change q ∣ (3389 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3389)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6791 : GoodRow (6791, 3395) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4903,7 +4903,7 @@ private theorem row_6791 : GoodRow (6791, 3395) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 97),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6803 : GoodRow (6803, 3401) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4914,7 +4914,7 @@ private theorem row_6803 : GoodRow (6803, 3401) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 179)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6823 : GoodRow (6823, 3411) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4926,7 +4926,7 @@ private theorem row_6823 : GoodRow (6823, 3411) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 379),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6827 : GoodRow (6827, 3413) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4935,7 +4935,7 @@ private theorem row_6827 : GoodRow (6827, 3413) := by
   change q ∣ (3413 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3413)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6863 : GoodRow (6863, 3431) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4946,7 +4946,7 @@ private theorem row_6863 : GoodRow (6863, 3431) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 47),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 73)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6871 : GoodRow (6871, 3435) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4959,7 +4959,7 @@ private theorem row_6871 : GoodRow (6871, 3435) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 229),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6883 : GoodRow (6883, 31) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4968,7 +4968,7 @@ private theorem row_6883 : GoodRow (6883, 31) := by
   change q ∣ (31 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6899 : GoodRow (6899, 3449) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4977,7 +4977,7 @@ private theorem row_6899 : GoodRow (6899, 3449) := by
   change q ∣ (3449 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3449)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6907 : GoodRow (6907, 3453) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4988,7 +4988,7 @@ private theorem row_6907 : GoodRow (6907, 3453) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1151)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6911 : GoodRow (6911, 3455) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -4999,7 +4999,7 @@ private theorem row_6911 : GoodRow (6911, 3455) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 691)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6947 : GoodRow (6947, 3473) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5010,7 +5010,7 @@ private theorem row_6947 : GoodRow (6947, 3473) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 151)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6959 : GoodRow (6959, 3479) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5022,7 +5022,7 @@ private theorem row_6959 : GoodRow (6959, 3479) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 71),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6967 : GoodRow (6967, 1161) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5034,7 +5034,7 @@ private theorem row_6967 : GoodRow (6967, 1161) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 43),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6971 : GoodRow (6971, 205) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5045,7 +5045,7 @@ private theorem row_6971 : GoodRow (6971, 205) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 41)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6983 : GoodRow (6983, 3491) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5054,7 +5054,7 @@ private theorem row_6983 : GoodRow (6983, 3491) := by
   change q ∣ (3491 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3491)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_6991 : GoodRow (6991, 233) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5063,7 +5063,7 @@ private theorem row_6991 : GoodRow (6991, 233) := by
   change q ∣ (233 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 233)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7019 : GoodRow (7019, 3509) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5075,7 +5075,7 @@ private theorem row_7019 : GoodRow (7019, 3509) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7027 : GoodRow (7027, 1171) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5084,7 +5084,7 @@ private theorem row_7027 : GoodRow (7027, 1171) := by
   change q ∣ (1171 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1171)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7039 : GoodRow (7039, 3519) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5097,7 +5097,7 @@ private theorem row_7039 : GoodRow (7039, 3519) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7043 : GoodRow (7043, 503) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5106,7 +5106,7 @@ private theorem row_7043 : GoodRow (7043, 503) := by
   change q ∣ (503 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 503)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7079 : GoodRow (7079, 3539) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5115,7 +5115,7 @@ private theorem row_7079 : GoodRow (7079, 3539) := by
   change q ∣ (3539 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3539)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7103 : GoodRow (7103, 3551) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5126,7 +5126,7 @@ private theorem row_7103 : GoodRow (7103, 3551) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 53),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 67)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7127 : GoodRow (7127, 509) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5135,7 +5135,7 @@ private theorem row_7127 : GoodRow (7127, 509) := by
   change q ∣ (509 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 509)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7151 : GoodRow (7151, 3575) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5148,7 +5148,7 @@ private theorem row_7151 : GoodRow (7151, 3575) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7159 : GoodRow (7159, 3579) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5159,7 +5159,7 @@ private theorem row_7159 : GoodRow (7159, 3579) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1193)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7187 : GoodRow (7187, 3593) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5168,7 +5168,7 @@ private theorem row_7187 : GoodRow (7187, 3593) := by
   change q ∣ (3593 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3593)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7207 : GoodRow (7207, 3603) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5179,7 +5179,7 @@ private theorem row_7207 : GoodRow (7207, 3603) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1201)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7211 : GoodRow (7211, 3605) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5192,7 +5192,7 @@ private theorem row_7211 : GoodRow (7211, 3605) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 103),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7219 : GoodRow (7219, 1203) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5203,7 +5203,7 @@ private theorem row_7219 : GoodRow (7219, 1203) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 401)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7243 : GoodRow (7243, 3621) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5216,7 +5216,7 @@ private theorem row_7243 : GoodRow (7243, 3621) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 71),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7247 : GoodRow (7247, 3623) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5225,7 +5225,7 @@ private theorem row_7247 : GoodRow (7247, 3623) := by
   change q ∣ (3623 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3623)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7283 : GoodRow (7283, 3641) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5236,7 +5236,7 @@ private theorem row_7283 : GoodRow (7283, 3641) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 331)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7307 : GoodRow (7307, 3653) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5247,7 +5247,7 @@ private theorem row_7307 : GoodRow (7307, 3653) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 281)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7331 : GoodRow (7331, 733) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5256,7 +5256,7 @@ private theorem row_7331 : GoodRow (7331, 733) := by
   change q ∣ (733 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 733)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7351 : GoodRow (7351, 1225) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5268,7 +5268,7 @@ private theorem row_7351 : GoodRow (7351, 1225) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7411 : GoodRow (7411, 3705) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5282,7 +5282,7 @@ private theorem row_7411 : GoodRow (7411, 3705) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7451 : GoodRow (7451, 149) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5291,7 +5291,7 @@ private theorem row_7451 : GoodRow (7451, 149) := by
   change q ∣ (149 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 149)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7459 : GoodRow (7459, 3729) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5304,7 +5304,7 @@ private theorem row_7459 : GoodRow (7459, 3729) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 113),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7487 : GoodRow (7487, 3743) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5315,7 +5315,7 @@ private theorem row_7487 : GoodRow (7487, 3743) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 197)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7499 : GoodRow (7499, 3749) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5326,7 +5326,7 @@ private theorem row_7499 : GoodRow (7499, 3749) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 163)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7507 : GoodRow (7507, 417) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5337,7 +5337,7 @@ private theorem row_7507 : GoodRow (7507, 417) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 139)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7523 : GoodRow (7523, 3761) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5346,7 +5346,7 @@ private theorem row_7523 : GoodRow (7523, 3761) := by
   change q ∣ (3761 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3761)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7547 : GoodRow (7547, 3773) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5358,7 +5358,7 @@ private theorem row_7547 : GoodRow (7547, 3773) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7559 : GoodRow (7559, 3779) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5367,7 +5367,7 @@ private theorem row_7559 : GoodRow (7559, 3779) := by
   change q ∣ (3779 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3779)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7583 : GoodRow (7583, 3791) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5378,7 +5378,7 @@ private theorem row_7583 : GoodRow (7583, 3791) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 223)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7591 : GoodRow (7591, 253) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5389,7 +5389,7 @@ private theorem row_7591 : GoodRow (7591, 253) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7603 : GoodRow (7603, 3801) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5402,7 +5402,7 @@ private theorem row_7603 : GoodRow (7603, 3801) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 181),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7607 : GoodRow (7607, 3803) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5411,7 +5411,7 @@ private theorem row_7607 : GoodRow (7607, 3803) := by
   change q ∣ (3803 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3803)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7639 : GoodRow (7639, 1273) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5422,7 +5422,7 @@ private theorem row_7639 : GoodRow (7639, 1273) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 67)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7643 : GoodRow (7643, 3821) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5431,7 +5431,7 @@ private theorem row_7643 : GoodRow (7643, 3821) := by
   change q ∣ (3821 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3821)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7687 : GoodRow (7687, 427) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5442,7 +5442,7 @@ private theorem row_7687 : GoodRow (7687, 427) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 61)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7691 : GoodRow (7691, 3845) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5453,7 +5453,7 @@ private theorem row_7691 : GoodRow (7691, 3845) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 769)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7699 : GoodRow (7699, 3849) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5464,7 +5464,7 @@ private theorem row_7699 : GoodRow (7699, 3849) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1283)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7703 : GoodRow (7703, 3851) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5473,7 +5473,7 @@ private theorem row_7703 : GoodRow (7703, 3851) := by
   change q ∣ (3851 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3851)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7723 : GoodRow (7723, 3861) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5486,7 +5486,7 @@ private theorem row_7723 : GoodRow (7723, 3861) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7727 : GoodRow (7727, 3863) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5495,7 +5495,7 @@ private theorem row_7727 : GoodRow (7727, 3863) := by
   change q ∣ (3863 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3863)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7759 : GoodRow (7759, 3879) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5507,7 +5507,7 @@ private theorem row_7759 : GoodRow (7759, 3879) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 431),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7823 : GoodRow (7823, 3911) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5516,7 +5516,7 @@ private theorem row_7823 : GoodRow (7823, 3911) := by
   change q ∣ (3911 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3911)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7867 : GoodRow (7867, 3933) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5529,7 +5529,7 @@ private theorem row_7867 : GoodRow (7867, 3933) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7879 : GoodRow (7879, 3939) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5542,7 +5542,7 @@ private theorem row_7879 : GoodRow (7879, 3939) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 101),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7883 : GoodRow (7883, 3941) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5553,7 +5553,7 @@ private theorem row_7883 : GoodRow (7883, 3941) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 563)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7907 : GoodRow (7907, 3953) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5564,7 +5564,7 @@ private theorem row_7907 : GoodRow (7907, 3953) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 59),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 67)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7919 : GoodRow (7919, 3959) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5575,7 +5575,7 @@ private theorem row_7919 : GoodRow (7919, 3959) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 37),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 107)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7927 : GoodRow (7927, 3963) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5586,7 +5586,7 @@ private theorem row_7927 : GoodRow (7927, 3963) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1321)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7951 : GoodRow (7951, 1325) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5598,7 +5598,7 @@ private theorem row_7951 : GoodRow (7951, 1325) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 53),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_7963 : GoodRow (7963, 1327) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5607,7 +5607,7 @@ private theorem row_7963 : GoodRow (7963, 1327) := by
   change q ∣ (1327 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1327)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8011 : GoodRow (8011, 1335) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5620,7 +5620,7 @@ private theorem row_8011 : GoodRow (8011, 1335) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 89),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8039 : GoodRow (8039, 4019) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5629,7 +5629,7 @@ private theorem row_8039 : GoodRow (8039, 4019) := by
   change q ∣ (4019 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 4019)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8059 : GoodRow (8059, 4029) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5642,7 +5642,7 @@ private theorem row_8059 : GoodRow (8059, 4029) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 79),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8087 : GoodRow (8087, 4043) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5653,7 +5653,7 @@ private theorem row_8087 : GoodRow (8087, 4043) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 311)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8111 : GoodRow (8111, 4055) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5664,7 +5664,7 @@ private theorem row_8111 : GoodRow (8111, 4055) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 811)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8123 : GoodRow (8123, 4061) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5675,7 +5675,7 @@ private theorem row_8123 : GoodRow (8123, 4061) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 131)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8147 : GoodRow (8147, 4073) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5684,7 +5684,7 @@ private theorem row_8147 : GoodRow (8147, 4073) := by
   change q ∣ (4073 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 4073)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8167 : GoodRow (8167, 4083) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5695,7 +5695,7 @@ private theorem row_8167 : GoodRow (8167, 4083) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1361)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8171 : GoodRow (8171, 4085) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5708,7 +5708,7 @@ private theorem row_8171 : GoodRow (8171, 4085) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 43),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8179 : GoodRow (8179, 4089) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5721,7 +5721,7 @@ private theorem row_8179 : GoodRow (8179, 4089) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 47),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8191 : GoodRow (8191, 455) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5734,7 +5734,7 @@ private theorem row_8191 : GoodRow (8191, 455) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8219 : GoodRow (8219, 4109) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5745,7 +5745,7 @@ private theorem row_8219 : GoodRow (8219, 4109) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 587)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8231 : GoodRow (8231, 4115) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5756,7 +5756,7 @@ private theorem row_8231 : GoodRow (8231, 4115) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 823)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8243 : GoodRow (8243, 4121) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5767,7 +5767,7 @@ private theorem row_8243 : GoodRow (8243, 4121) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 317)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8263 : GoodRow (8263, 4131) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5779,7 +5779,7 @@ private theorem row_8263 : GoodRow (8263, 4131) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8287 : GoodRow (8287, 4143) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5790,7 +5790,7 @@ private theorem row_8287 : GoodRow (8287, 4143) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1381)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8291 : GoodRow (8291, 4145) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5801,7 +5801,7 @@ private theorem row_8291 : GoodRow (8291, 4145) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 829)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8311 : GoodRow (8311, 4155) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5814,7 +5814,7 @@ private theorem row_8311 : GoodRow (8311, 4155) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 277),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8363 : GoodRow (8363, 4181) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5825,7 +5825,7 @@ private theorem row_8363 : GoodRow (8363, 4181) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 37),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 113)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8387 : GoodRow (8387, 4193) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5836,7 +5836,7 @@ private theorem row_8387 : GoodRow (8387, 4193) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 599)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8419 : GoodRow (8419, 4209) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5849,7 +5849,7 @@ private theorem row_8419 : GoodRow (8419, 4209) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 61),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8423 : GoodRow (8423, 4211) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5858,7 +5858,7 @@ private theorem row_8423 : GoodRow (8423, 4211) := by
   change q ∣ (4211 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 4211)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8431 : GoodRow (8431, 4215) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5871,7 +5871,7 @@ private theorem row_8431 : GoodRow (8431, 4215) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 281),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8443 : GoodRow (8443, 4221) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5884,7 +5884,7 @@ private theorem row_8443 : GoodRow (8443, 4221) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 67),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8447 : GoodRow (8447, 4223) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5895,7 +5895,7 @@ private theorem row_8447 : GoodRow (8447, 4223) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 41),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 103)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8467 : GoodRow (8467, 4233) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5908,7 +5908,7 @@ private theorem row_8467 : GoodRow (8467, 4233) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 83),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8527 : GoodRow (8527, 1421) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5920,7 +5920,7 @@ private theorem row_8527 : GoodRow (8527, 1421) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 29),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8539 : GoodRow (8539, 4269) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5931,7 +5931,7 @@ private theorem row_8539 : GoodRow (8539, 4269) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1423)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8543 : GoodRow (8543, 4271) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5940,7 +5940,7 @@ private theorem row_8543 : GoodRow (8543, 4271) := by
   change q ∣ (4271 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 4271)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8563 : GoodRow (8563, 4281) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5951,7 +5951,7 @@ private theorem row_8563 : GoodRow (8563, 4281) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1427)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8599 : GoodRow (8599, 4299) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5962,7 +5962,7 @@ private theorem row_8599 : GoodRow (8599, 4299) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1433)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8623 : GoodRow (8623, 4311) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5974,7 +5974,7 @@ private theorem row_8623 : GoodRow (8623, 4311) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 479),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8627 : GoodRow (8627, 4313) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5985,7 +5985,7 @@ private theorem row_8627 : GoodRow (8627, 4313) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 227)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8647 : GoodRow (8647, 4323) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -5998,7 +5998,7 @@ private theorem row_8647 : GoodRow (8647, 4323) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 131),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8663 : GoodRow (8663, 4331) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6009,7 +6009,7 @@ private theorem row_8663 : GoodRow (8663, 4331) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 61),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 71)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8699 : GoodRow (8699, 4349) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6018,7 +6018,7 @@ private theorem row_8699 : GoodRow (8699, 4349) := by
   change q ∣ (4349 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 4349)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8707 : GoodRow (8707, 1451) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6027,7 +6027,7 @@ private theorem row_8707 : GoodRow (8707, 1451) := by
   change q ∣ (1451 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1451)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8719 : GoodRow (8719, 4359) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6038,7 +6038,7 @@ private theorem row_8719 : GoodRow (8719, 4359) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1453)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8731 : GoodRow (8731, 4365) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6051,7 +6051,7 @@ private theorem row_8731 : GoodRow (8731, 4365) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 97),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8747 : GoodRow (8747, 4373) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6060,7 +6060,7 @@ private theorem row_8747 : GoodRow (8747, 4373) := by
   change q ∣ (4373 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 4373)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8779 : GoodRow (8779, 209) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6071,7 +6071,7 @@ private theorem row_8779 : GoodRow (8779, 209) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 19)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8783 : GoodRow (8783, 4391) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6080,7 +6080,7 @@ private theorem row_8783 : GoodRow (8783, 4391) := by
   change q ∣ (4391 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 4391)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8803 : GoodRow (8803, 1467) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6092,7 +6092,7 @@ private theorem row_8803 : GoodRow (8803, 1467) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 163),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8807 : GoodRow (8807, 4403) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6105,7 +6105,7 @@ private theorem row_8807 : GoodRow (8807, 4403) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 37),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8819 : GoodRow (8819, 4409) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6114,7 +6114,7 @@ private theorem row_8819 : GoodRow (8819, 4409) := by
   change q ∣ (4409 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 4409)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8831 : GoodRow (8831, 883) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6123,7 +6123,7 @@ private theorem row_8831 : GoodRow (8831, 883) := by
   change q ∣ (883 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 883)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8839 : GoodRow (8839, 4419) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6135,7 +6135,7 @@ private theorem row_8839 : GoodRow (8839, 4419) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 491),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8863 : GoodRow (8863, 4431) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6148,7 +6148,7 @@ private theorem row_8863 : GoodRow (8863, 4431) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 211),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8867 : GoodRow (8867, 4433) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6161,7 +6161,7 @@ private theorem row_8867 : GoodRow (8867, 4433) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8887 : GoodRow (8887, 4443) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6172,7 +6172,7 @@ private theorem row_8887 : GoodRow (8887, 4443) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1481)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8923 : GoodRow (8923, 4461) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6183,7 +6183,7 @@ private theorem row_8923 : GoodRow (8923, 4461) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1487)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8951 : GoodRow (8951, 25) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6193,7 +6193,7 @@ private theorem row_8951 : GoodRow (8951, 25) := by
   simp only [hq.dvd_mul,
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 5)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8963 : GoodRow (8963, 4481) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6202,7 +6202,7 @@ private theorem row_8963 : GoodRow (8963, 4481) := by
   change q ∣ (4481 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 4481)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8971 : GoodRow (8971, 4485) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6216,7 +6216,7 @@ private theorem row_8971 : GoodRow (8971, 4485) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 23),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_8999 : GoodRow (8999, 4499) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6227,7 +6227,7 @@ private theorem row_8999 : GoodRow (8999, 4499) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 11),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 409)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_9007 : GoodRow (9007, 4503) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6240,7 +6240,7 @@ private theorem row_9007 : GoodRow (9007, 4503) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 79),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_9011 : GoodRow (9011, 901) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6251,7 +6251,7 @@ private theorem row_9011 : GoodRow (9011, 901) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 17),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 53)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_9043 : GoodRow (9043, 4521) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6264,7 +6264,7 @@ private theorem row_9043 : GoodRow (9043, 4521) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 137),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_9059 : GoodRow (9059, 647) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6273,7 +6273,7 @@ private theorem row_9059 : GoodRow (9059, 647) := by
   change q ∣ (647 : Nat) at hd
   simp only [Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 647)] at hd
   rcases hd with rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_9067 : GoodRow (9067, 4533) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6284,7 +6284,7 @@ private theorem row_9067 : GoodRow (9067, 4533) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1511)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_9091 : GoodRow (9091, 4545) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6297,7 +6297,7 @@ private theorem row_9091 : GoodRow (9091, 4545) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 101),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_9103 : GoodRow (9103, 1517) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6308,7 +6308,7 @@ private theorem row_9103 : GoodRow (9103, 1517) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 37),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 41)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_9127 : GoodRow (9127, 4563) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6320,7 +6320,7 @@ private theorem row_9127 : GoodRow (9127, 4563) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 13),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_9151 : GoodRow (9151, 4575) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6333,7 +6333,7 @@ private theorem row_9151 : GoodRow (9151, 4575) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 61),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_9187 : GoodRow (9187, 4593) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6344,7 +6344,7 @@ private theorem row_9187 : GoodRow (9187, 4593) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 3),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 1531)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_9199 : GoodRow (9199, 4599) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6357,7 +6357,7 @@ private theorem row_9199 : GoodRow (9199, 4599) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 73),
     or_assoc] at hd
   rcases hd with rfl | rfl | rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_9203 : GoodRow (9203, 4601) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6368,7 +6368,7 @@ private theorem row_9203 : GoodRow (9203, 4601) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 43),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 107)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_9227 : GoodRow (9227, 4613) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6379,7 +6379,7 @@ private theorem row_9227 : GoodRow (9227, 4613) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 7),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 659)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private theorem row_9239 : GoodRow (9239, 4619) := by
   refine ⟨by norm_num, by decide, by decide, by decide, ?_⟩
@@ -6390,7 +6390,7 @@ private theorem row_9239 : GoodRow (9239, 4619) := by
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 31),
     Nat.prime_dvd_prime_iff_eq hq (by norm_num : Nat.Prime 149)] at hd
   rcases hd with rfl | rfl
-  all_goals reduce_mod_char <;> decide
+  all_goals (reduce_mod_char; decide)
 
 private def block00 : List (Nat × Nat) := [(7, 3), (11, 5), (19, 9), (23, 11), (31, 15), (43, 21),
     (47, 23), (59, 29), (67, 11), (71, 35), (79, 39), (83, 41),

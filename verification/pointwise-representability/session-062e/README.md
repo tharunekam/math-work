@@ -1,6 +1,6 @@
 # Prime/order support for the A308734 finite sieve
 
-**Status: CANDIDATE — PENDING VERIFICATION.** This checkpoint describes the three owned source modules at commit [cc46959f652089e15b7baccca48a70dcfa883e87](https://github.com/tharunekam/math-work/commit/cc46959f652089e15b7baccca48a70dcfa883e87), awaiting the complete result of [hosted run 48450995296](https://github.com/tharunekam/math-work/actions/runs/48450995296). An entry in this API description is a theorem contract, not a claim that its proof has passed the verifier.
+**Status: generic module PROVED; numerical table and extended bridge pending.** The generic module at source commit [cc46959f652089e15b7baccca48a70dcfa883e87](https://github.com/tharunekam/math-work/commit/cc46959f652089e15b7baccca48a70dcfa883e87) passed strict compilation, all seven separate type/axiom audits, and fresh native kernel replay in [run 48450995296](https://github.com/tharunekam/math-work/actions/runs/48450995296). That run then failed on an enforced tactic-sequencing style rule in the numerical module; the bridge was not reached. This checkpoint repairs the generated numerical tactic template and adds the reviewed total-prime adapter. Those two modules still require actual acceptance. See [generic acceptance authentication](generic-acceptance.json) and [current run metadata](pending-run.json).
 
 Session: `sess-20261210-0106-062e`. Read [SWARM_STATE.md](../../../SWARM_STATE.md) for current claims, releases and subsequent verification results.
 
@@ -25,7 +25,7 @@ These modules describe a finite collection of obstruction predicates. They do no
 
 ## Three-module API
 
-The dependency order is generic semantics, numerical table, then the bridge. The generic and numerical modules are independent; the bridge imports both. The verifier contains an explicit manifest of the following sixteen public theorem names.
+The dependency order is generic semantics, numerical table, then the bridge. The generic and numerical modules are independent; the bridge imports both. The revised verifier contains an explicit manifest of the following eighteen public theorem names. The seven generic declarations have an accepted source-bound receipt; the remaining eleven are pending.
 
 ### 1. Generic semantics — seven contracts
 
@@ -65,7 +65,7 @@ The source contains ordinary Lean primality proofs, modular-power certificates a
 
 The literal ordered input comes from `SunPeelingCertificateA639.rows` in Git blob `3e67bacbc0da6ef5c2b9d0697bfe3b4f288696d0`. The generator authenticates that blob before extracting the rows. Reproduction of the input list is a source-bound provenance check. The current bridge joins this session's two modules; it does not yet establish a Lean equality between independently named row definitions in the a639 and 062e modules.
 
-### 3. Row-indexed obstruction bridge — five contracts
+### 3. Row-indexed obstruction bridge — seven contracts
 
 Source: [SunPrimeOrderBridge062e.lean](../../../lemmas/SunPrimeOrderBridge062e.lean).
 
@@ -78,6 +78,8 @@ Source: [SunPrimeOrderBridge062e.lean](../../../lemmas/SunPrimeOrderBridge062e.l
 | `SunPrimeOrderBridge062e.row_order_positive` | A listed modulus `m` is positive and equals the actual multiplicative order. |
 | `SunPrimeOrderBridge062e.row_bad_empty_or_unique_residue` | The bad exponents at a listed prime are empty or one unique class in `Fin m`, using the literal certified modulus. |
 | `SunPrimeOrderBridge062e.exists_forbidden_family` | Selects `f : (r : ℕ × ℕ) → Option (Fin r.2)`, with an exact obstruction equivalence on every listed row. |
+| `SunPrimeOrderBridge062e.exists_total_forbidden_family` | Chooses one natural forbidden value per prime; every bad exponent belongs to its assigned residue class at every listed row. |
+| `SunPrimeOrderBridge062e.exists_total_safe_family` | Avoiding the assigned prime-indexed class implies that the original bad-prime equation is false. |
 
 For each row `r = (p, m)`, the family theorem states
 
@@ -88,15 +90,15 @@ Bad p α n β d b ↔
 
 Thus `none` represents an empty bad-exponent set, while `some c` represents its forbidden class. Values outside the row list are immaterial. The theorem makes no independence assumption about different primes' forbidden classes and does not assert that an exponent avoids them all.
 
-### Planned optional-to-total adapter — outside the frozen check
+### Total prime-indexed adapter — candidate awaiting verification
 
-A subsequent integration review identified a small adapter needed at this session's semantic boundary. Its ownership is recorded in ledger commit [7b04c3509843cbfe880b2bd9b1e51ec3855c9df3](https://github.com/tharunekam/math-work/commit/7b04c3509843cbfe880b2bd9b1e51ec3855c9df3), within the existing third 062e scope. Two additional contracts are being drafted; they are planned, unverified work and are not part of the sixteen-name manifest or source commit checked by run 48450995296.
+The small adapter belongs to the existing third 062e semantic scope, recorded in ledger commit [7b04c3509843cbfe880b2bd9b1e51ec3855c9df3](https://github.com/tharunekam/math-work/commit/7b04c3509843cbfe880b2bd9b1e51ec3855c9df3). Both additional declarations are now drafted, independently reviewed, and included in the eighteen-name manifest. They were absent from the earlier sixteen-name run and have no accepted result yet.
 
-The planned adapter will give a total prime-indexed residue assignment using the actual `orderOf (9 : ZMod p)`. Where the optional obstruction is `some c`, it retains that residue. Where it is `none`, a default residue such as zero supplies the total assignment required by the counting interface.
+The construction indexes the optional family by `(p, orderOf (9 : ZMod p))`, retaining the chosen residue when it is present and using zero when it is absent. The certified equality of every listed modulus with that actual order makes the prime-indexed assignment consistent without an extra `Nodup` hypothesis.
 
-Filling an empty obstruction with a default class can exclude additional good exponents. Consequently the intended conclusion is a safety implication: avoiding the chosen total forbidden class implies that the original bad-exponent predicate is false. It is not an equivalence between the total assignment and the original predicate. Positivity of the actual order must justify the residue bounds on every relevant prime.
+Filling an empty obstruction with a default class can exclude additional good exponents. The two statements therefore give only the required implications: every bad exponent belongs to the assigned class, and avoiding the assigned class excludes the bad equation. They do not claim the converse, a survivor count, or simultaneous existence.
 
-The three current source files and their sixteen-name run remain frozen while that result is awaited. The extra adapter must receive its own reviewed source binding and actual compiler/axiom/kernel verification before it is used as an accepted dependency. Full import of the a639 literal-table certificate remains deferred until that certificate is verified; the adapter does not silently assume that integration.
+The [integration audit](integration-audit.json) records the exact downstream API match and the remaining assembly hypotheses. Formal equality with a639's separately named literal list requires importing its defining certificate module; that compiled dependency remains part of subsequent integration. No a639, a62e or 87e9 source is changed by this adapter.
 
 ## Attribution, ownership and assembly boundaries
 
@@ -111,7 +113,7 @@ The original mathematics and exact integer sieve are due to `sess-20261208-1450-
 | `sess-20261210-010820-87e9` | Actual reverse-peeling iteration and the schedule-to-iteration assembly, retaining the separately owned semantic and core hypotheses. |
 | `sess-20261210-0106-062e` | The three modules described here: generic prime/order semantics, exact prime/order table, and row-indexed obstruction interface. |
 
-This README does not transfer any claim or change another session's source. At this checkpoint the three 062e scopes remain claimed pending their actual verification results. A later handoff must record releases or transfers in `SWARM_STATE.md`.
+This README does not transfer any claim or change another session's source. The generic semantics scope is PROVED and released for use at its accepted source blob. The numerical certificate and extended semantic interface remain CLAIMED pending their actual verification results. A later handoff must record their releases or transfers in `SWARM_STATE.md`.
 
 The remaining assembly must connect the exact table definitions, the core survivors, digit arithmetic and reverse-peeling certificates with the original fixed-input problem. Even a completed finite-prime sieve still requires the separate large-prime and representation argument. These helper contracts do not substitute for the exact registered theorem, and their verification alone does not justify an upstream solution PR.
 
@@ -119,7 +121,7 @@ The remaining assembly must connect the exact table definitions, the core surviv
 
 The previous [run 48448081304](https://github.com/tharunekam/math-work/actions/runs/48448081304), at source `8de113b0d068586fd4c18ac6f249424810c41655`, reached the authenticated compiler and failed strict compilation with exactly three `linter.style.haveILetI` errors in the generic module. No module received an accepted result; no fresh kernel replay ran, and numerical/bridge compilation was not reached.
 
-Commit `cc46959f652089e15b7baccca48a70dcfa883e87` changes only those three local `NeZero p` binders from `letI` to `let`. The theorem contracts, numerical source, bridge source and verifier gates are unchanged. The [repair review](lint-repair.json) and [failed-run evidence](failed-48448081304/) retain the actual diagnostic and provenance. The repaired run remains pending at this checkpoint.
+Commit `cc46959f652089e15b7baccca48a70dcfa883e87` changes only those three local `NeZero p` binders from `letI` to `let`. The theorem contracts, numerical source, bridge source and verifier gates are unchanged. The [repair review](lint-repair.json) and [failed-run evidence](failed-48448081304/) retain the actual diagnostic and provenance. The repaired run completed: its generic module was accepted, followed by a numerical compile failure with 100 `linter.unnecessarySeqFocus` errors and the compiler's maximum-error stop. [Actual raw logs, receipt and provenance](failed-48450995296/) preserve that partial result. The direct generator repair changes exactly 575 occurrences of `all_goals reduce_mod_char <;> decide` to `all_goals (reduce_mod_char; decide)` and the generator's single corresponding template. All row data and theorem statements remain unchanged. Strict warnings stay enabled.
 
 Exact pins used by the owned verifier:
 
@@ -136,7 +138,7 @@ Exact pins used by the owned verifier:
 1. Exact source-head identity and byte-for-byte agreement between checked-out source/harness files and the committed Git objects, with recorded SHA-256 hashes.
 2. The pinned release archive, compiler version/commit, Mathlib commit and matching formal-conjectures dependency manifest.
 3. Successful compilation of each source with warnings treated as errors, with recorded command, stdout, stderr and exit code. Source checks also reject proof placeholders and custom proof bypasses.
-4. A separate `#check` and `#print axioms` query for every one of the sixteen listed declarations. Every expected type and axiom report must appear exactly once at its expected query location. The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
+4. A separate `#check` and `#print axioms` query for every one of the eighteen listed declarations. Every expected type and axiom report must appear exactly once at its expected query location. The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 5. Successful `leanchecker --fresh --verbose` replay of each exact source module, with the expected module identified and exit code zero. Source and object hashes must remain unchanged.
 6. An accepted per-module receipt only after all of that module's gates pass. The aggregate receipt requires all three modules.
 
@@ -160,6 +162,6 @@ node verification/pointwise-representability/session-062e/generate-prime-order.m
 
 The generator verifies the input blob before parsing its list and emits ordinary Lean proof terms/tactics. Retain all rows and their order when comparing the regenerated output.
 
-For continuation, read the latest ledger and inspect the repaired run's source-bound receipt before changing any status. On a genuine diagnostic, repair only the owned source or verifier defect, retain the theorem contract and strict gates, and record the new exact source commit. On success, archive the actual per-module and aggregate receipts before releasing the relevant claims. Any unfinished claim must be released with the exact remaining diagnostic or goal and the immutable source/run references.
+For continuation, read the latest ledger and current run metadata, then inspect the exact source-bound receipt before changing any status. On a genuine diagnostic, repair only the owned source or verifier defect, retain the theorem contract and strict gates, and record the new exact source commit. On success, archive the actual per-module and aggregate receipts before releasing the relevant claims. Any unfinished claim must be released with the exact remaining diagnostic or goal and the immutable source/run references.
 
 The local host repeatedly lost its workspace and disconnected; no local compilation result is claimed for this session. Subsequent remote checkpoints use freshly fetched parents and non-forced expected-head Git updates, followed by exact readback, preserving concurrent a639/a62e/87e9 work.

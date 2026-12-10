@@ -111,6 +111,47 @@ theorem exists_forbidden_family {α : ℕ} (hα : α = 1 ∨ α = 4)
   intro r hr b
   exact Classical.choose_spec (hlocal r) hr b
 
+/-- Convert the optional row family into one natural forbidden value per prime,
+indexed through its actual order. If a row has no bad exponent, assigning zero
+may exclude an extra harmless class. Consequently this theorem asserts only
+that every bad exponent lies in the assigned class. -/
+theorem exists_total_forbidden_family {α : ℕ} (hα : α = 1 ∨ α = 4)
+    (n β d : ℕ) :
+    ∃ forbidden : ℕ → ℕ,
+      ∀ r ∈ SunPrimeOrderData062e.rows, ∀ b : ℕ,
+        Bad r.1 α n β d b →
+          b % r.2 = forbidden r.1 % r.2 := by
+  obtain ⟨f, hf⟩ := exists_forbidden_family hα n β d
+  let forbidden : ℕ → ℕ := fun p =>
+    match f (p, orderOf (9 : ZMod p)) with
+    | none => 0
+    | some c => c.val
+  refine ⟨forbidden, ?_⟩
+  rintro ⟨p, m⟩ hr b hb
+  obtain ⟨c, hc, hbmod⟩ := (hf (p, m) hr b).mp hb
+  have horder : orderOf (9 : ZMod p) = m :=
+    (SunPrimeOrderData062e.rows_sound (p, m) hr).2.2.2.2
+  have hvalue : forbidden p = c.val := by
+    dsimp only [forbidden]
+    rw [horder, hc]
+  calc
+    b % m = c.val := hbmod
+    _ = forbidden p % m := by rw [hvalue, Nat.mod_eq_of_lt c.isLt]
+
+/-- The total prime-indexed function required by the existing core-axis API:
+avoiding its assigned class guarantees avoidance of the original equation.
+No converse, survivor count, or simultaneous-existence claim is asserted. -/
+theorem exists_total_safe_family {α : ℕ} (hα : α = 1 ∨ α = 4)
+    (n β d : ℕ) :
+    ∃ forbidden : ℕ → ℕ,
+      ∀ r ∈ SunPrimeOrderData062e.rows, ∀ b : ℕ,
+        b % r.2 ≠ forbidden r.1 % r.2 →
+          ¬ Bad r.1 α n β d b := by
+  obtain ⟨forbidden, hforbidden⟩ := exists_total_forbidden_family hα n β d
+  refine ⟨forbidden, ?_⟩
+  intro r hr b hsafe hbad
+  exact hsafe (hforbidden r hr b hbad)
+
 end SunPrimeOrderBridge062e
 
 #print axioms SunPrimeOrderBridge062e.row_not_dvd_nine
@@ -118,3 +159,5 @@ end SunPrimeOrderBridge062e
 #print axioms SunPrimeOrderBridge062e.row_order_positive
 #print axioms SunPrimeOrderBridge062e.row_bad_empty_or_unique_residue
 #print axioms SunPrimeOrderBridge062e.exists_forbidden_family
+#print axioms SunPrimeOrderBridge062e.exists_total_forbidden_family
+#print axioms SunPrimeOrderBridge062e.exists_total_safe_family

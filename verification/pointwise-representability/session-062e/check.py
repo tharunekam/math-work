@@ -39,6 +39,8 @@ MODULES = [
         "SunPrimeOrderBridge062e.row_order_positive",
         "SunPrimeOrderBridge062e.row_bad_empty_or_unique_residue",
         "SunPrimeOrderBridge062e.exists_forbidden_family",
+        "SunPrimeOrderBridge062e.exists_total_forbidden_family",
+        "SunPrimeOrderBridge062e.exists_total_safe_family",
     ]),
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

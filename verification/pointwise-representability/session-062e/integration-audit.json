@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "session": "sess-20261210-0106-062e",
+  "kind": "read_only_integration_audit_and_uncompiled_interface_proposal",
+  "status": "UNVERIFIED_CANDIDATE",
+  "root_or_registered_H2_proved": false,
+  "source_repository": "tharunekam/math-work",
+  "audit_source_commit": "cc46959f652089e15b7baccca48a70dcfa883e87",
+  "scope_extension_claim_commit": "7b04c3509843cbfe880b2bd9b1e51ec3855c9df3",
+  "proposed_audit_path": "verification/pointwise-representability/session-062e/integration-audit.json",
+  "proposal": {
+    "path": "lemmas/SunPrimeOrderBridge062e.lean",
+    "baseline_blob": "cbc2b55220193e20f26744baeb5f0a49088e471c",
+    "proposed_blob": "53e99759fc613acaf4f8ae2473e1c40cccc84613",
+    "imports": [
+      "lemmas.SunPrimeOrder062e",
+      "lemmas.SunPrimeOrderData062e"
+    ],
+    "existing_five_declarations_preserved": true,
+    "existing_attribution_preserved": true,
+    "additional_audit_names": [
+      "SunPrimeOrderBridge062e.exists_total_forbidden_family",
+      "SunPrimeOrderBridge062e.exists_total_safe_family"
+    ],
+    "future_bridge_audit_count": 7,
+    "future_all_module_audit_count": 18,
+    "public_branch_or_ref_mutated": false,
+    "compiled": false,
+    "kernel_replayed": false,
+    "independent_static_review": {
+      "reviewer": "/root/prime_certificate",
+      "result": "PASS",
+      "scope": "The exact two added theorem drafts; mathematical and API review only.",
+      "note": "Dependent order rewrite and Option match remain subject to native elaboration."
+    }
+  },
+  "frozen_run": {
+    "id": 48450995296,
+    "source_commit": "cc46959f652089e15b7baccca48a70dcfa883e87",
+    "audited_theorem_count": 16,
+    "proposal_included": false,
+    "instruction": "Preserve the current run. Root may publish the proposed source only after its actual result."
+  },
+  "inspected_sources": [
+    {
+      "path": "lemmas/SunPeelingIteration87e9.lean",
+      "blob": "919362438f47efcd196bead26fc52b855df2e898"
+    },
+    {
+      "path": "lemmas/SunPeelingSchedule87e9.lean",
+      "blob": "66edad8e63f19d6c976c4bc3918529f40c180946"
+    },
+    {
+      "path": "lemmas/SunPeelingCertificateA639.lean",
+      "blob": "31e34dbb582fbcb5bdc3c6e7d263b9905ffbdc1f"
+    },
+    {
+      "path": "lemmas/SunPrimeOrderData062e.lean",
+      "blob": "b4b5e36f7595335d6b66c246e5c05bc93de96fdf"
+    },
+    {
+      "path": "lemmas/SunCoreAxesA62e.lean",
+      "blob": "f7682e81dbb7d63da868da1e4e123f845f0818cf"
+    },
+    {
+      "path": "lemmas/SunCoreCRTA62e.lean",
+      "blob": "1306d9a15a70109cb8f2612ad1888b6b3abacfe8"
+    },
+    {
+      "path": "lemmas/SunCoreMixedCRTA62e.lean",
+      "blob": "ffad615fb150539138ec6bfd53eee0de1759b74b"
+    },
+    {
+      "path": "lemmas/SunDigitArithmeticA62e.lean",
+      "blob": "310faee71e2fbc7cc520513837dfb358edee5799"
+    },
+    {
+      "path": "lemmas/SunDigitArithmeticDataA62e.lean",
+      "blob": "e2fe35c438ef49606c70fb552d4ac096616d7934"
+    }
+  ],
+  "integration": {
+    "row_type": "Nat × Nat",
+    "optional_family_type": "(r : Nat × Nat) → Option (Fin r.2)",
+    "axis_input_type": "Nat → Nat",
+    "totalization": "forbidden p := match f (p, orderOf (9 : ZMod p)) with | none => 0 | some c => c.val",
+    "implication": "For every listed row r and exponent b, Bad r.1 alpha n beta d b implies b % r.2 = forbidden r.1 % r.2.",
+    "safety": "Avoiding the assigned total class implies absence of the original bad-prime equation.",
+    "no_converse": "When f is none, default zero may exclude an extra harmless class. No equivalence is asserted.",
+    "consistency": "rows_sound equates each listed modulus to orderOf (9 : ZMod p), so the same prime fixes a unique modulus without a numeric Nodup premise.",
+    "repeated_moduli": "Different primes retain independent forbidden values even when their orders coincide.",
+    "a62e_conversion_already_present": false,
+    "a62e_search_scope": "All five listed a62e source modules; none contains Option, orderOf, or SunPrimeOrder references."
+  },
+  "literal_rows": {
+    "independent_ordered_pair_comparison": true,
+    "pair_count": 575,
+    "both_definitions_plain_literal_lists": true,
+    "expected_formal_equality": "SunPrimeOrderData062e.rows = SunPeelingCertificateA639.rows",
+    "expected_proof": "rfl after both actual declarations are imported",
+    "formally_compiled": false,
+    "dependency_note": "The canonical certificate constant cannot be bound without importing its defining compiled module directly or transitively. The proposal does not import it."
+  },
+  "remaining_assembly_assumptions": [
+    "A concrete List (List Nat) of core seeds with Nodup.",
+    "The actual core survivor bound 735 <= seeds.length.",
+    "A concrete decoder from digit lists to exponents, with the required boundedness and injectivity.",
+    "FiberUnique for every restoration stage, using a62e's actual lifted-residue arithmetic.",
+    "Compatible: preservation of old constraints and installation of each newly charged row.",
+    "Initial SafeRows for the original core constraints.",
+    "Actual compiler/kernel acceptance for the separately owned pending dependencies."
+  ],
+  "ownership": {
+    "original_sieve_mathematics": "sess-20261208-1450-91c7b2",
+    "universal_root_owner": "W105",
+    "counting_numeric_certificate_capacity": "sess-20261210-0037-a639",
+    "axes_CRT_lift_arithmetic": "sess-20261210-0100-a62e",
+    "iteration_schedule_assembly": "sess-20261210-010820-87e9",
+    "prime_order_semantic_interface": "sess-20261210-0106-062e",
+    "scope_note": "Only the existing third semantic-interface scope is extended; other owners and the frozen verifier are unchanged."
+  }
+}
