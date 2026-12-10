@@ -25,17 +25,17 @@
   },
   "remaining": "Prove MathFleet.W58.EmptySquare.CofinalSparseWitnesses. Its equivalence with type_of% @Erdos86.erdos_86 passed the canonical checker. The research draft has exactly one remaining sorry.",
   "execution": {
-    "status": "RUNNING",
-    "timestamp": "2026-12-10T15:36:11Z",
-    "active_writer": true,
+    "status": "HANDOFF",
+    "timestamp": "2026-12-10T15:53:51Z",
+    "active_writer": false,
     "worker_branch": "research/math-fleet/w58",
     "recovery_task_id": "Automation_8bb010764c4c8191aaf8f00053d2bae8",
     "recovery_schedule": "hourly, substantive research only",
-    "verified_checkpoint": "da33080b8e9e33598dfd9e3c8c30a47a725630c2",
-    "resume_from": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/20261210-temporal-recycled-localization-handoff.json",
+    "verified_checkpoint": "9083cc9dd16e50ebc6421a85076c336b5297d04f",
+    "resume_from": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/20261210-endpoint-hybrid-handoff.json",
     "next_obligation": "Prove unrestricted CofinalSparseWitnesses",
-    "next_research": "Construct a near-extremal low-vacancy endpoint with small precedence matching sum, or a hard coverage path; endpoint compression removes the need to separately bound recycled deletions when a suitable endpoint exists.",
-    "acquisition": "Expired generation 21 recovered by existing-task expected-head CAS; specialized transition, no full planner execution.",
+    "next_research": "Recover actual EndpointHybrid compiler receipt, repair first direct diagnostic if any. Construct a near-extremal low-vacancy endpoint with small precedence matching sum, or a hard coverage path; endpoint compression removes separate recycled-deletion cost conditional on existence of a suitable trajectory. The root remains unrestricted CofinalSparseWitnesses.",
+    "acquisition": "Consumed exclusive generation-22 handoff by expected-head CAS at 616d81158d91a6d7ebdd8f327f39683724010865; renewed via specialized guarded heartbeat.",
     "research_objective": "Prove CofinalSparseWitnesses or narrow an unrestricted construction. Check actual CI receipts, repair direct diagnostics, renew the live official assignment.",
     "latest_research": {
       "proof": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/minimum_first_touch_endpoint.md",
@@ -51,22 +51,26 @@
     },
     "pending_receipt": {
       "kind": "Lean",
-      "run_id": 48570162967,
-      "stage": "843dd61cdc6665a38da91c6c68f01155e3ffa068",
+      "run_id": 48585552701,
+      "job_id": 149290837847,
+      "stage": "68c9be6e9206d962336e4ad30367ef4520a20405",
       "branch": "verify/w58-portable-kernel-20261206",
-      "source": "research/math-fleet/workers/w58/bridges/SameAxisRepairDebt.lean",
-      "source_blob": "6029bec45cf842dbb482bc5e477c4511d76e1f55",
-      "status": "completed",
-      "conclusion": "success",
-      "job_id": 149235691890,
-      "observed_step": "Check source pins and recover the complete Mathlib cache",
+      "source": "research/math-fleet/workers/w58/bridges/EndpointHybrid.lean",
+      "source_blob": "43434fd7f99ceb8f83dd4c4d216b2bbeb5857264",
+      "harness_blob": "9598cc4c0c5fc4a397b9c943bb543ded1eba29a6",
+      "status": "in_progress",
+      "conclusion": null,
       "root_verified": false,
-      "receipt_pending": false,
-      "receipt": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/48570162967-recovered-20261210.json"
+      "receipt_pending": true,
+      "observed_step": "Check source pins and recover the complete Mathlib cache",
+      "archive_recovery_requested": [
+        48570162967,
+        48583967218
+      ]
     },
-    "registry_heartbeat": "6e8baf9366c9917066a07aa675811a77d01a71f8",
+    "registry_heartbeat": "5dbd1757f2091d4f7f6a5c871190f2f071f439",
     "prior_handoff_commit": "e5e365ddeca41127d44374c5ccc354bb1812785e",
-    "registry_expires_at": "2026-12-10T16:10:24Z",
+    "registry_expires_at": "2026-12-10T17:20:35Z",
     "latest_pinned_status": {
       "47688124800": {
         "run_id": 47688124800,
@@ -982,6 +986,25 @@
         "observed_step": "Check source pins and recover the complete Mathlib cache",
         "root_verified": false,
         "receipt_pending": true
+      },
+      "48585552701": {
+        "kind": "Lean",
+        "run_id": 48585552701,
+        "job_id": 149290837847,
+        "stage": "68c9be6e9206d962336e4ad30367ef4520a20405",
+        "branch": "verify/w58-portable-kernel-20261206",
+        "source": "research/math-fleet/workers/w58/bridges/EndpointHybrid.lean",
+        "source_blob": "43434fd7f99ceb8f83dd4c4d216b2bbeb5857264",
+        "harness_blob": "9598cc4c0c5fc4a397b9c943bb543ded1eba29a6",
+        "status": "in_progress",
+        "conclusion": null,
+        "root_verified": false,
+        "receipt_pending": true,
+        "observed_step": "Check source pins and recover the complete Mathlib cache",
+        "archive_recovery_requested": [
+          48570162967,
+          48583967218
+        ]
       }
     },
     "registry_planner": {
@@ -1340,7 +1363,8 @@
       "run_id": 48458259627,
       "status": "in_progress",
       "conclusion": null
-    }
+    },
+    "research_candidate_checkpoint": "df6d01ebae77e371df9ab97760fc96b79988bd32"
   },
   "canonical_conditional_check": {
     "run": 47473916226,
@@ -3722,20 +3746,24 @@
   },
   "latest_formal_candidate": {
     "kind": "Lean",
-    "run_id": 48550137937,
-    "job_id": 149164620074,
-    "stage": "8ef43a73276600ea3c4e445d691013cd73ca5de0",
+    "run_id": 48585552701,
+    "job_id": 149290837847,
+    "stage": "68c9be6e9206d962336e4ad30367ef4520a20405",
     "branch": "verify/w58-portable-kernel-20261206",
-    "source": "research/math-fleet/workers/w58/bridges/SameAxisRepairDebt.lean",
-    "source_blob": "6c51732c7490f21c910a13fee4de4f4a83825a8d",
-    "harness_blob": "fbda286a05042751127a803215d6b604b8959a58",
+    "source": "research/math-fleet/workers/w58/bridges/EndpointHybrid.lean",
+    "source_blob": "43434fd7f99ceb8f83dd4c4d216b2bbeb5857264",
+    "harness_blob": "9598cc4c0c5fc4a397b9c943bb543ded1eba29a6",
     "status": "in_progress",
     "conclusion": null,
     "root_verified": false,
     "receipt_pending": true,
-    "observed_step": "Check source pins and recover the complete Mathlib cache"
+    "observed_step": "Check source pins and recover the complete Mathlib cache",
+    "archive_recovery_requested": [
+      48570162967,
+      48583967218
+    ]
   },
-  "latest_verifier_schedule": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/20261210-same-axis-closure-handoff.json",
+  "latest_verifier_schedule": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/20261210-endpoint-hybrid-handoff.json",
   "recovered_kernel_and_handoff": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/20261208T1842Z-recovered-kernel-and-repair-handoff.json",
   "prospective_kernel_modules": [
     {
@@ -3772,6 +3800,6 @@
     "latest_registry_revision": 5190,
     "method": "Specialized exact pinned planner replay; verified canonical serialization, pre-CAS live ownership, legacy status and exact committed bytes. Local DNS unavailable."
   },
-  "registry_expires_at": "2026-12-10T14:23:00Z",
-  "registry_heartbeat": "d34a664bc77f5dba8754663f06428de7cb74a0f1"
+  "registry_expires_at": "2026-12-10T17:20:35Z",
+  "registry_heartbeat": "5dbd1757f2091d4f7f6a5c871190f2f071f439"
 }
