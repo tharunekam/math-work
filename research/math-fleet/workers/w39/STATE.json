@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261210t1006z",
+  "run_id": "w39-recovery-20261210t1106z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-10T10:26:35.913Z",
+  "updated_at": "2026-12-10T11:15:03.249Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 43,
-  "operations_claim_commit": "30de797225f438102b8e067fc91699627447e698",
+  "operations_generation": 44,
+  "operations_claim_commit": "39f26383b5945c72e3b23b16dcb4f3e4a238a899",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Independently review the two generation43 symbolic deductions; extend weighted capacities to higher-degree graphs and repeated support powers, or find a distinct full-target approach. No repeated numerical range or ECPP.",
+  "next_action": "Extend clustered exception method and higher support powers, or seek a distinct full-target approach. Do not repeat completed numerical ranges or ECPP.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 43: D=12 arbitrary squarefree supports with degree <=2, all primes >=5; D=6 arbitrary squarefree supports with degree <=3, all primes >=5. Both finite capacity censuses of 910 rows agree across two implementations each; one-hit criterion for v2(P)!=3 with fixed full 2-part; degree-aware conditioning and single q=35 exception. Full conjecture unresolved.",
+  "research_checkpoint": "Generation 44: D=6 squarefree arbitrary supports, min prime 5, intersection degree <=4; primitive capacity bound 27/256, four exceptional supports form a clique. Two exact independent censuses of 1815 rows match. Full conjecture unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -2477,5 +2477,93 @@
     "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation43-degree-three-core6/README.md",
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation43-degree-three-core6/RECEIPT.json",
     "limitations": "Progression theorem only. Higher support powers, higher degrees and full pointwise conjecture unresolved."
+  },
+  "generation44_degree_four_core6": {
+    "generation": 44,
+    "run_id": "w39-recovery-20261210t1106z",
+    "parent": "2e93b97ba7cc7800db265b761720ad98c6bd9ac2",
+    "claim_commit": "39f26383b5945c72e3b23b16dcb4f3e4a238a899",
+    "claim_planner": {
+      "run": 48532302321,
+      "job": 149102536759,
+      "artifact": 16400610246,
+      "artifact_sha256": "ec5f7454760d3d6b6c5c3330d285b2bd197f07ded4a0cd255af1e592c1241101",
+      "proposal_sha256": "6c558d97186b6453e884d0d6c1e9a937936b9d7f2b5a5a9ae45b88c605584c99",
+      "original_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+      "operations_base": "476f9c7ea894e28853368917b60be65555a6ac6b",
+      "operations_blob": "5e387c74ab6e95246905c7cb6d922b09d49ca6d2",
+      "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+      "legacy_blob": "e25c4a4e52e82a31bdee050509e23ccf631862fd",
+      "new_blob": "d50bd33b91f1947c3b2a0ae813ec0be1885c052e",
+      "expires_at": "2026-12-10T12:38:26.860178Z"
+    },
+    "scope": "Core 6 squarefree supports, all support primes >=5, arbitrary cardinality, max intersection degree four. Progression theorem only.",
+    "root_proved": false,
+    "lean_verified": false,
+    "independent_analytical_review": false,
+    "commands": [
+      "python verify.py > verify.log",
+      "python cross.py > cross.log",
+      "cmp verify.log cross.log"
+    ],
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "rows": 1815,
+    "rows_sha256": "c76dc7acfebfdf3e3d02b7133d145a165032fe4e2afef6e74deec2746d51b212",
+    "factor_cutoff": 16777216,
+    "support_cutoff": 10000,
+    "exceptions": [
+      [
+        35,
+        24,
+        4
+      ],
+      [
+        65,
+        48,
+        7
+      ],
+      [
+        95,
+        72,
+        8
+      ],
+      [
+        155,
+        120,
+        13
+      ]
+    ],
+    "conditional_union_bounds": [
+      "128/243",
+      "20/27",
+      "61/81",
+      "383/540"
+    ],
+    "git_blobs": {
+      "verify.py": "8dc403ff78b5fd7802ae5738cdf4753e5174cbd5",
+      "cross.py": "6367487b290b307148e8b9a0e5b95227018b4d69",
+      "verify.log": "952e09be14aada973bb0af6196694fdf34456f70",
+      "cross.log": "952e09be14aada973bb0af6196694fdf34456f70"
+    },
+    "sha256": {
+      "verify.py": "acc457de7829948e6b9527141b5ce082f245f23342ed33a4bfd769c686ac47bd",
+      "cross.py": "10b45e0af6c35bac8a5543e04b8ac0b77d3dc5306495722dd1aae839f9c85184",
+      "verify.log": "8b6344da9ef9c67c860b36c26431c9714b66d4c8c862df903e4cd253061a9c7b",
+      "cross.log": "8b6344da9ef9c67c860b36c26431c9714b66d4c8c862df903e4cd253061a9c7b"
+    },
+    "prior_ecpp_reconciled": {
+      "run": 47459347080,
+      "jobs_success": 10,
+      "registered_job": 145491690891,
+      "final_artifact_sha256": "68e67f6cf371cb70e4816e0aa987419ca45166565800587f90a83313a00d4f39",
+      "artifact_bytes_not_redownloaded": true
+    },
+    "limitations": "Written theorem, independent arithmetic replays, no independent analytical review or Lean verification. Full pointwise target not proved.",
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation44-degree-four-core6/README.md",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation44-degree-four-core6/RECEIPT.json"
   }
 }
