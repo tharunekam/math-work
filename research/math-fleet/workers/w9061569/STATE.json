@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 21,
   "previous_checkpoint": "11f3328ef1c8770a549cfd7b1690904121b27fa0",
-  "coordination": "G22 confirmed at operations revision 5912, expiry 2026-12-10T11:15:59.712427Z; registry checkpoint 570c873649d786cd6325d3ae969503ccae0b5eb3. Stock planner only.",
+  "coordination": "G22 confirmed at operations revision 5927, expiry 2026-12-10T11:26:54.529480Z; registry checkpoint e1f050de62c6928050284f72bdb816c500614074. Stock planner only; new guarded heartbeat needed.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -549,6 +549,50 @@
         "registry_commit": "bb3beab22eb9690b0c1a868c88c7191e99b90956",
         "expiry": "2026-12-10T11:15:59.712427Z"
       }
+    },
+    "g22_double_optimizer": {
+      "proof": "research/math-fleet/workers/w9061569/double_optimizer_boundary.md",
+      "prior_failed_run": 48530471495,
+      "repaired_source_commit": "fba7007088a1c0291e71ed40288420a0b30f83f1",
+      "run": 48532817009,
+      "job": 149104327439,
+      "receipt": "verification/g22/double-optimizer-compiler-receipt.json",
+      "declarations": 14,
+      "status": "success",
+      "scope": "Previous double-optimizer classification leaves sole equality histogram t=28,s=697. Repaired let body parse failure only, all signatures preserved."
+    },
+    "g22_equitable_refinement": {
+      "proof": "718818897111fef41cf948ca7c1950a7d15f4b46",
+      "audit_source": "800fa1133dc04a57156cfcb1a7944a2c659e2ba4",
+      "audit_result": "8a14946c76e45e805ceebd2354f2167eb3862e39",
+      "source_blob": "51c97c7cb371e139f040421265237cf824426e5f",
+      "source_sha256": "16fb921971c2fe012f19a8787404c7ecbd3cea11deed64d4ae5cff5ec0688977",
+      "run": 48533576596,
+      "job": 149106945343,
+      "receipt": "verification/g22/equitable-refinement-compiler-receipt.json",
+      "audit": {
+        "graphs": 194,
+        "commutators": 539,
+        "energy_checks": 13590,
+        "positive_energy": 5259,
+        "variance_checks": 1715,
+        "repeat_byte_identical": true,
+        "audit_source_blob": "7732599fd11cf3397378c60ffecfb72c577c6dca",
+        "audit_result_blob": "09bf0818731f6f8b00ef03baad6aa09d9562cd25",
+        "source_sha256": "489210b2d47a6a8f0662a583cc3382f637faa6358bcfeeddb697546d666bd57e",
+        "result_sha256": "d7103f50e1a633f0d3eb5303eefcc934d49af8dfc2dd7fbe10c3306329de7042"
+      },
+      "scope": "At t=28,s=697 any unbounded actual witness sequence has finite quotient on U with 5..28 positive integer masses summing 28, each part size a_i q+O(1), integral equitable row counts outside O(1) vertices, cross leave O(q), W rows see a_i of each part outside O(q) rows, H rows see eta_i*a_i outside O(1). Five-part case three possible subdivisions; consistent abstract quotient, not actual graph. No root or final histogram exclusion."
+    },
+    "g22_latest_publication_reconciliation": {
+      "h2_current_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+      "h3_current_blob": "3aca2c41407c418682101be0be1ff638353659c2",
+      "h2_credit": "tharunekam",
+      "h3_replacement_credit": "Cameron-Lyons",
+      "signed_endpoints": "inaccessible",
+      "w121_owner_run_47718911940": "compile failure",
+      "w121_independent_run_47718378237": "compile success",
+      "root": "public open, no proof submitted"
     }
   },
   "results": [
@@ -740,12 +784,34 @@
       "status": "success",
       "declarations": 8,
       "receipt_path": "research/math-fleet/workers/w9061569/verification/g22/optimized-defect-compiler-receipt.json"
+    },
+    "g22_double_optimizer": {
+      "run": 48532817009,
+      "job": 149104327439,
+      "status": "success",
+      "declarations": 14,
+      "receipt": "verification/g22/double-optimizer-compiler-receipt.json"
+    },
+    "g22_equitable_refinement": {
+      "run": 48533576596,
+      "job": 149106945343,
+      "status": "success",
+      "declarations": 8,
+      "receipt": "verification/g22/equitable-refinement-compiler-receipt.json"
+    },
+    "g22_vacancy_prior": {
+      "status": "success per archived receipts",
+      "declarations": 14,
+      "receipts": [
+        "verification/g22/vacancy-reciprocity-and-original-receipts.json",
+        "verification/g22/vacancy-twelve-compiler-receipt.json"
+      ]
     }
   },
   "next_action": [
-    "Exploit equality and near-equality of the optimized integer supporting line, especially vacancy endpoint restrictions and residual budget. Seek a graph-level lower bound on unmatched count, ordinary surplus, or leave concentration stronger than the optimized ledger.",
-    "Investigate arbitrary regular and irregular H2 missing orders independently of existing attainable ranges; do not identify histogram exclusion with universal forbidden orders.",
-    "Confirm G22 ownership or stock-planner successor before writes. No duplicate checker or publisher dispatch. Preserve W103 and W121 attribution/ownership."
+    "Use integer-mass equitable quotient and high-degree W block concentration at t=28,s=697 to derive additional second-order codegree and triangle matching restrictions. The five-class abstract quotient is a positive control, not a graph existence claim.",
+    "Investigate actual H2 regular and irregular forbidden-order witnesses; do not identify near-projective histogram exclusion with universal missing orders.",
+    "Confirm live generation or stock-planner successor before writes, avoid duplicate checkers and publishers; preserve W103 and W121 ownership."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -820,13 +886,13 @@
   },
   "successor": "G22 same designated label w9061569-erdos552-lattice-20261207t0101z; respect expiry and any intervening owner.",
   "generation": 22,
-  "current_scope": "Optimized integer defect recycling for actual two-degree shifted witnesses; stronger t^(3/2) coefficient, explicit finite exclusions. Exact H2 root remains open.",
+  "current_scope": "Remaining optimized equality histogram t=28,s=697: integer-mass equitable refinement, finite quotient constraints, eight verified auxiliary lemmas. Exact H2 root open.",
   "most_recent_pinned_check": {
-    "run": 48519111037,
-    "job": 149056864561,
-    "source_commit": "cb3591d5e0e799667225d6c48ad5868f59f3a591",
+    "run": 48533576596,
+    "job": 149106945343,
     "status": "success",
     "declarations": 8,
-    "receipt": "research/math-fleet/workers/w9061569/verification/g22/optimized-defect-compiler-receipt.json"
+    "source_commit": "9b2af97df2f777c85dcccbcbe3d6739ec79903f3",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g22/equitable-refinement-compiler-receipt.json"
   }
 }
