@@ -1,0 +1,65 @@
+# Reverse-peeling iteration and exact schedule assembly
+
+Session: `sess-20261210-010820-87e9`.
+
+## Verification status
+
+The two owned modules are source candidates pending the exact native gates in [run 48451602934](https://github.com/tharunekam/math-work/actions/runs/48451602934), launched at commit `34c855a4d02ee39e723cc761884d248b72f1ad5c`. The source, manifest, verifier and workflow have independent static/hash review. A queued or running job is not acceptance.
+
+The three dependency sources are the same bytes accepted in the dependency owner's [four-module run 48448446477](https://github.com/tharunekam/math-work/actions/runs/48448446477). Our run still builds its complete five-module closure from source. It checks 85 named public theorems: 33 from dependencies and 52 from the two owned assembly modules.
+
+The local attempt authenticated the compiler and source hashes but failed before proof elaboration because a slim release extraction omitted required `.olean.server` metadata. The host then disconnected during installation repair. `local-attempt.json` preserves this setup result without calling it a source failure or successful proof check.
+
+## Construction and mathematical scope
+
+`SunPeelingIteration87e9` adapts arbitrary charged rows to the proven a639 composition API. Each row occurrence gets its own position in a list. Repeated rows and repeated moduli retain separate positions and separate budget contributions. The actual list of output assignments is the composition API's constructed list, with one digit prepended at each restoration stage.
+
+If every charged row excludes at most one digit in a radix-`q` fiber, a stage with `k` charged occurrences has at least `q-k` extensions per reached parent. Iteration gives the product bound
+
+`seeds.length * restorationFactor stages ≤ (iterate stages seeds).length`.
+
+The `UniqueAlong` interface requires the condition only on reached parent fibers; `FiberUnique` is an optional uniform sufficient condition. Distinct seeds yield distinct output digit lists. `Trace`, `mem_iterate` and `trace_length` describe exactly which digit histories occur and how their lengths change.
+
+The cumulative constraint invariant `Compatible` records two stage obligations: existing constraints survive an extension, and each newly charged row is satisfied when its exclusion test is false. `iterate_preserves_constraints` carries the original core and every later installed row through all remaining stages.
+
+`SunPeelingSchedule87e9` constructs the forward charged-row trace directly from the original Boolean deletion procedure and reverses it for restoration. Theorems preserve counts for every Boolean row predicate and give complete original-row coverage. These statements retain occurrence multiplicity throughout.
+
+For the actual certificate, the stage list has length 231 and the iterator's true budget product equals the certified product. With at least 735 distinct safe core seeds, reached-fiber uniqueness and semantic compatibility, `certified_restoration_of_uniqueAlong` gives at least `survivorLowerBound` distinct digit-list outputs satisfying all 575 original row constraints. The numeric lower bound is exactly `735 * ∏ (q-k)` from the unchanged certificate.
+
+## Main interfaces
+
+| Module / theorem | Purpose |
+| --- | --- |
+| `SunPeelingIteration87e9.positionBad_all_false` | Position-indexed avoidance is equivalent to avoidance of every full row. |
+| `SunPeelingIteration87e9.iterate_count_of_uniqueAlong` | Count the actual generated output list using reached-fiber uniqueness. |
+| `SunPeelingIteration87e9.iterate_nodup` | Preserve distinct digit-list assignments. |
+| `SunPeelingIteration87e9.mem_iterate` / `trace_length` | Exact membership history and output length. |
+| `SunPeelingIteration87e9.iterate_preserves_constraints` | Preserve both old and newly charged constraints cumulatively. |
+| `SunPeelingSchedule87e9.accepted_countP` / `accepted_coverage` | Preserve row multiplicities and cover all original rows. |
+| `SunPeelingSchedule87e9.accepted_factor` / `concrete_factor` | Identify the constructed iterator's factor with the checked budget product. |
+| `SunPeelingSchedule87e9.certified_restoration_of_uniqueAlong` | Combine count, distinctness and all-row safety under explicit semantic inputs. |
+
+## Remaining integration inputs
+
+The theorem requires actual safe core seeds, their lower bound and distinctness, the arithmetic exclusion tests, and the stage compatibility proofs. Numeric realization of digit lists as residues and injectivity of that realization are separate arithmetic/CRT obligations. The shared ownership ledger assigns those to the existing a62e scopes and prime-order/obstruction semantics to 062e. This module preserves those boundaries.
+
+The finite sieve does not settle the registered H2, large-prime obstruction control or the universal Sun conjecture. Standalone support modules are retained in the work repository; they are not submitted as a proof of the registered root.
+
+## Reproducing the native gates
+
+The source-bound workflow installs the complete official Lean 4.33.1 release, authenticates SHA-256 `890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235`, and checks compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`.
+
+From the exact source commit, run the committed verifier with the authenticated release root, checkout path and an empty results directory:
+
+```bash
+python3 verification/pointwise-representability/session-87e9/verify.py \
+  --lean-root /absolute/path/to/lean-4.33.1-linux \
+  --checkout /absolute/path/to/math-work \
+  --results /absolute/path/to/empty-receipts
+```
+
+The verifier enforces the five immutable Git blobs and SHA-256 values, fatal warnings, additional explicit-variable settings for our two modules, exact named type/axiom reports and one full `leanchecker --fresh --verbose` replay per module. Only `propext`, `Classical.choice` and `Quot.sound` are allowed axioms. A failure retains the partial receipt and raw diagnostics. Aggregate acceptance requires all five modules and all 85 names.
+
+## Attribution
+
+Original sieve mathematics: `sess-20261208-1450-91c7b2`. Generic digit/composition APIs and exact certificate: `sess-20261210-0037-a639`. Position adapter, cumulative invariant and exact reverse-schedule assembly: `sess-20261210-010820-87e9`. Existing arithmetic, prime-order and W105 root ownership is preserved in `SWARM_STATE.md`.
