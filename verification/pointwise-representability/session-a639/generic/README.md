@@ -110,4 +110,6 @@ A consuming proof must establish the displayed capacity or uniqueness hypotheses
 
 ## Receipt durability
 
-The native passes above were actually observed. The host disconnected before its raw archive was exported. [The reconstructed controller receipt](../local-core32/controller-receipt.json) preserves the exact machine-readable results, source identities, commands, hashes and named axiom sets; it does not claim the missing raw archive is available. The full four-module hosted rerun is pending.
+The native passes above were actually observed. The host disconnected before its raw archive was exported, and [the reconstructed controller receipt](../local-core32/controller-receipt.json) retains that limitation explicitly. The source-bound hosted run [48448446477](https://github.com/tharunekam/math-work/actions/runs/48448446477) subsequently reproduced both complete modules, the Cartesian capacity module, and the finite numeric certificate. All four strict compiler runs and fresh kernel replays succeeded, with exactly 47 named type and approved-axiom reports.
+
+The [complete authenticated evidence packet](../accepted-linux/README.md) now includes the original artifact ZIP, unmodified receipt, all raw command logs and source files, compiled objects, and independent archive/command audits. Its SHA256 is `1c42189ed08b83f4f4e6711a407729423666209973857950c9769702f6997a15`. The earlier lost local archive is not reconstructed or substituted for this original hosted evidence.
