@@ -1,0 +1,77 @@
+name: Check the nine Erdős 1052 cofactor endpoints over the canonical R1 product formula
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - '.github/workflows/erdos1052-cofactor-r1-direct.yml'
+      - 'verification/erdos1052/coprime-cofactors/session-be95/compact/compact-sources.tar.gz'
+      - 'verification/erdos1052/coprime-cofactors/session-be95/compact/check-compact.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve compiler input bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          mkdir -p results
+          echo "$GITHUB_SHA" > results/source-commit.txt
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/coprime-cofactors/session-be95/compact
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the hash-pinned Windows Lean release
+        run: |
+          set -euo pipefail
+          install_dir=$(cygpath -au "$RUNNER_TEMP")
+          archive="$install_dir/lean-4.33.1-windows.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.tar.zst -o "$archive"
+          echo "f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a  $archive" | sha256sum --check
+          zstd -dc "$archive" | tar -xf - -C "$install_dir"
+          rm "$archive"
+          bin="$install_dir/lean-4.33.1-windows/bin"
+          test -f "$bin/leanchecker.exe"
+          cygpath -aw "$bin" >> "$GITHUB_PATH"
+          echo "NATIVE_LEAN=$(cygpath -aw "$bin/lean.exe")" >> "$GITHUB_ENV"
+          "$bin/lean.exe" --version | tee results/toolchain.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/toolchain.txt
+      - name: Restore source-pinned Mathlib
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Group.Nat.Even Mathlib.Algebra.Ring.Parity Mathlib.Data.Nat.Factorization.Basic Mathlib.Data.Nat.Factorization.Divisors Mathlib.Data.Nat.GCD.Basic Mathlib.NumberTheory.Divisors Mathlib.NumberTheory.LSeries.PrimesInAP Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity Mathlib.Order.Interval.Finset.Nat Mathlib.Tactic.Ring > ../results/mathlib-cache.log 2>&1 || { tail -80 ../results/mathlib-cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile both canonical endpoints, compare all nine literal original types, and replay every module
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake env python -I ../evidence/verification/erdos1052/coprime-cofactors/session-be95/compact/check-compact.py ../results/compact
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: canonical-r1-cofactors-${{ github.run_id }}
+          path: |
+            results/toolchain.txt
+            results/source-commit.txt
+            results/mathlib-cache.log
+            results/compact/compact-receipt.json
+          if-no-files-found: error

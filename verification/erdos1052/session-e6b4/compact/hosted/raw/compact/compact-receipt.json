@@ -1,0 +1,876 @@
+{
+  "source_commit": "fcf4232665c0d6646e3cfbb0eda6b23a510952f6",
+  "original_sources": {
+    "FormalConjectures/ErdosProblems/1052.lean": "871f6f8fda8a4dec36b0aa1bf984136a975d2fbc9b956daf16e54725e23f9f5a",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1.lean": "a35c0b2a62554cf142d824d07ef9b15047ad2356d50c003970b435203e9d931f",
+    "CofactorCRT.lean": "674cc798937a0c7252c7feb9a09b67006da2af934d4fc20306a1d63e9e31155b",
+    "UniversalSeedCore.lean": "f28d93aa749426db435376fa3e042148e9174a34b291b08b78a35187f9c365b8",
+    "UniversalSeedOdd.lean": "3f8f330d14d391743823ddc2aaaceb763c79a21823de0d64efc6d8e537b42c88",
+    "CofactorProgression.lean": "f62e9238b40c0d3b53b47eb7941b028d852eb0ca766196828649e83faf606f6a",
+    "CofactorCovering.lean": "124a20b94c0677513c063a1bca019cdd307676f99ed9f97bc76015840d94f1f9",
+    "GeneralSeedCovering.lean": "d436842ec8092387b64e6677d74da2da9e53983fb599c95e8a5e5952f2a4f6e3",
+    "PrimeSeedCovering.lean": "5f3b405e468624e2decd8de10bff28a3eb4259ec2be7e3498bbc987f0be7d7fc",
+    "OddPowerSeedLift.lean": "f8fd823351d7041c655470f845acc9163aca58d2b38429dc38fe67f7fb425d4b",
+    "CofactorResidueLift.lean": "6456e905bd1704a1514a89a3a6e147f54f3c67ff901189f0bb9aa8c4cc96da4d",
+    "CofactorEndpointCore.lean": "729f2ca9ff9b3ef530b84e214b62aa35989621a43856d7ccfb637fbb00936db1",
+    "UniversalValuationSeedLift.lean": "0eb6ccd563dfe7a3c01a4f128f25c4ad13a89a93f9bdd60def5f54a522133ab2",
+    "QRSpecialize.lean": "9243111a169c1a51a63f65a249945863888824ca16540a4ec5da1674a01846a1",
+    "QRSeedExponent.lean": "4730692c233a2ec50c1696895fbad795f7c6cdf10cc1b498b3ee23db7db6c255",
+    "QRSignDirect.lean": "e43195767a22a2ce60cfcf4e72dc760207c071def2cd20ec32701e1858533f68",
+    "QRPowerDivides.lean": "9eff47417debdfcab9c2b33e280905cfdf4520b298f78d3ec8bf67a2f91508b0",
+    "QRBinarySign.lean": "d8c1f7a97c243d4559cff5a60979d7468d3a26ca9ad6da6b8ca1437fe4bda08f",
+    "BaseTwoSeed.lean": "be67bea3649b4a7bd9afdd2079a38b236fae5ce1665b4a3624b0fc19f5f08cba",
+    "CofactorReciprocity.lean": "ed521fe8a0e71aadcc830146aefd4b81216e44ce3541ae536875686383b5fd43",
+    "CofactorCanonicalEndpoints.lean": "a5e51fb390583879e2a4e847a4f878cd82bdc2cc93177d07185ceb9cb9464f9f",
+    "OddDivisorResidue.lean": "f447b81daa0c570293890c11b230d17632e2a2d78027e78f3e22b4674ac7668c",
+    "BinaryForbiddenFromLevel.lean": "ff07037cf3122c4523243c0569bf74e4e8427b0ce5d51cf15c728c51b8255ca2",
+    "BinaryCanonicalEndpoints.lean": "a283f12b321539cab9431cd77fdc4c0b15b053dd2e72adf5e6ee992da03f8ef8",
+    "CofactorExactTypeAudit.lean": "aab651403a684131ba22a69a8b8fed0a793dc33a8d13082102e57aa3c0c50984"
+  },
+  "sources": {
+    "FormalConjectures/ErdosProblems/1052.lean": "871f6f8fda8a4dec36b0aa1bf984136a975d2fbc9b956daf16e54725e23f9f5a",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1.lean": "a35c0b2a62554cf142d824d07ef9b15047ad2356d50c003970b435203e9d931f",
+    "CofactorCRT.lean": "674cc798937a0c7252c7feb9a09b67006da2af934d4fc20306a1d63e9e31155b",
+    "UniversalSeedCore.lean": "f28d93aa749426db435376fa3e042148e9174a34b291b08b78a35187f9c365b8",
+    "UniversalSeedOdd.lean": "3f8f330d14d391743823ddc2aaaceb763c79a21823de0d64efc6d8e537b42c88",
+    "CofactorProgression.lean": "f62e9238b40c0d3b53b47eb7941b028d852eb0ca766196828649e83faf606f6a",
+    "CofactorCovering.lean": "124a20b94c0677513c063a1bca019cdd307676f99ed9f97bc76015840d94f1f9",
+    "GeneralSeedCovering.lean": "d436842ec8092387b64e6677d74da2da9e53983fb599c95e8a5e5952f2a4f6e3",
+    "PrimeSeedCovering.lean": "5f3b405e468624e2decd8de10bff28a3eb4259ec2be7e3498bbc987f0be7d7fc",
+    "OddPowerSeedLift.lean": "f8fd823351d7041c655470f845acc9163aca58d2b38429dc38fe67f7fb425d4b",
+    "CofactorResidueLift.lean": "6456e905bd1704a1514a89a3a6e147f54f3c67ff901189f0bb9aa8c4cc96da4d",
+    "CofactorEndpointCore.lean": "729f2ca9ff9b3ef530b84e214b62aa35989621a43856d7ccfb637fbb00936db1",
+    "UniversalValuationSeedLift.lean": "0eb6ccd563dfe7a3c01a4f128f25c4ad13a89a93f9bdd60def5f54a522133ab2",
+    "QRSpecialize.lean": "9243111a169c1a51a63f65a249945863888824ca16540a4ec5da1674a01846a1",
+    "QRSeedExponent.lean": "4730692c233a2ec50c1696895fbad795f7c6cdf10cc1b498b3ee23db7db6c255",
+    "QRSignDirect.lean": "e43195767a22a2ce60cfcf4e72dc760207c071def2cd20ec32701e1858533f68",
+    "QRPowerDivides.lean": "9eff47417debdfcab9c2b33e280905cfdf4520b298f78d3ec8bf67a2f91508b0",
+    "QRBinarySign.lean": "d8c1f7a97c243d4559cff5a60979d7468d3a26ca9ad6da6b8ca1437fe4bda08f",
+    "BaseTwoSeed.lean": "be67bea3649b4a7bd9afdd2079a38b236fae5ce1665b4a3624b0fc19f5f08cba",
+    "CofactorReciprocity.lean": "ed521fe8a0e71aadcc830146aefd4b81216e44ce3541ae536875686383b5fd43",
+    "CofactorCanonicalEndpoints.lean": "291d661ddf3d1abbaa1ee40906d970109cac896e22c032421952d0f6fd513556",
+    "OddDivisorResidue.lean": "f447b81daa0c570293890c11b230d17632e2a2d78027e78f3e22b4674ac7668c",
+    "BinaryForbiddenFromLevel.lean": "ff07037cf3122c4523243c0569bf74e4e8427b0ce5d51cf15c728c51b8255ca2",
+    "BinaryCanonicalEndpoints.lean": "58ad557fc07ce9cce535958f86fdb32e45b7469a4265e429a19ab64eb9344038",
+    "CofactorExactTypeAudit.lean": "4ad9f93682dc0277ddb65d0ebfe1154511938a1ca1c5dba13a2e8acf05789375"
+  },
+  "repair": {
+    "run": 48224873522,
+    "module": "CofactorCanonicalEndpoints.lean",
+    "original_sha256": "a5e51fb390583879e2a4e847a4f878cd82bdc2cc93177d07185ceb9cb9464f9f",
+    "derived_sha256": "291d661ddf3d1abbaa1ee40906d970109cac896e22c032421952d0f6fd513556"
+  },
+  "repair_binary": {
+    "run": 48308029856,
+    "harness_failure_run": 48374278048,
+    "module": "BinaryCanonicalEndpoints.lean",
+    "original_sha256": "a283f12b321539cab9431cd77fdc4c0b15b053dd2e72adf5e6ee992da03f8ef8",
+    "derived_sha256": "58ad557fc07ce9cce535958f86fdb32e45b7469a4265e429a19ab64eb9344038",
+    "patches": [
+      {
+        "scope": "forbidden_binary_divisor.q2",
+        "original_occurrences": 1,
+        "original_fragment_sha256": "960883f3d379729fda522ad052806ffcb3bd1a2d5af221fc976287d6caeeb977",
+        "derived_fragment_sha256": "62f686a6dbb97dd47f55420413bd710a95a8987ac98a5a8b3d2188e16eb2bdac"
+      },
+      {
+        "scope": "arbitrary_binary_gaps.ne53",
+        "original_occurrences": 1,
+        "original_fragment_sha256": "f8c2d68810de03d3230a35a3d55986f5043f7e1d993c22df1ff11c36793e6dd6",
+        "derived_fragment_sha256": "7f7215128b50c2f6461eafd084560c8ef3981faf3f0866cc291c6e48a893999b"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.047
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "9097e2f90e66d2f6244209cb1c07f7120d17ec53\n",
+      "stderr": "",
+      "seconds": 0.016
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "0df444a360eaa60ab8c11dca51a86af692955474\n",
+      "stderr": "",
+      "seconds": 0.015
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "FormalConjectures/ErdosProblems/1052.olean",
+        "FormalConjectures/ErdosProblems/1052.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 2.547
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "OMAReductions/R_Erdos1052_erdos_1052_R1.olean",
+        "OMAReductions/R_Erdos1052_erdos_1052_R1.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 2.985
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "CofactorCRT.olean",
+        "CofactorCRT.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.359
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "UniversalSeedCore.olean",
+        "UniversalSeedCore.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.938
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "UniversalSeedOdd.olean",
+        "UniversalSeedOdd.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.187
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "CofactorProgression.olean",
+        "CofactorProgression.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 4.672
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "CofactorCovering.olean",
+        "CofactorCovering.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.344
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "GeneralSeedCovering.olean",
+        "GeneralSeedCovering.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.188
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimeSeedCovering.olean",
+        "PrimeSeedCovering.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 4.609
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "OddPowerSeedLift.olean",
+        "OddPowerSeedLift.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.25
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "CofactorResidueLift.olean",
+        "CofactorResidueLift.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.219
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "CofactorEndpointCore.olean",
+        "CofactorEndpointCore.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.297
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "UniversalValuationSeedLift.olean",
+        "UniversalValuationSeedLift.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 2.734
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "QRSpecialize.olean",
+        "QRSpecialize.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.203
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "QRSeedExponent.olean",
+        "QRSeedExponent.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.172
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "QRSignDirect.olean",
+        "QRSignDirect.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 4.11
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "QRPowerDivides.olean",
+        "QRPowerDivides.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 4.046
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "QRBinarySign.olean",
+        "QRBinarySign.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 4.141
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "BaseTwoSeed.olean",
+        "BaseTwoSeed.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 4.094
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "CofactorReciprocity.olean",
+        "CofactorReciprocity.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 4.047
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "CofactorCanonicalEndpoints.olean",
+        "CofactorCanonicalEndpoints.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 4.984
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "OddDivisorResidue.olean",
+        "OddDivisorResidue.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.234
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "BinaryForbiddenFromLevel.olean",
+        "BinaryForbiddenFromLevel.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 2.672
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "BinaryCanonicalEndpoints.olean",
+        "BinaryCanonicalEndpoints.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 10.922
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "CofactorExactTypeAudit.olean",
+        "CofactorExactTypeAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'Uniform53.exists_seed_progression' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Level18Uniform.reciprocity_seed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Uniform53.excludes_class' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Uniform53.exists_coprime_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Uniform53.arbitrary_progression_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryCofactor53.forbidden_binary_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryCofactor53.fresh_binary_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryCofactor53.explicit_binary_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryCofactor53.arbitrary_binary_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 5.156
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "FormalConjectures.ErdosProblems.\u00ab1052\u00bb"
+      ],
+      "exit": 0,
+      "stdout": "replaying FormalConjectures.ErdosProblems.\u00ab1052\u00bb\n",
+      "stderr": "",
+      "seconds": 8.625
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "OMAReductions.R_Erdos1052_erdos_1052_R1"
+      ],
+      "exit": 0,
+      "stdout": "replaying OMAReductions.R_Erdos1052_erdos_1052_R1\n",
+      "stderr": "",
+      "seconds": 8.688
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "CofactorCRT"
+      ],
+      "exit": 0,
+      "stdout": "replaying CofactorCRT\n",
+      "stderr": "",
+      "seconds": 6.859
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "UniversalSeedCore"
+      ],
+      "exit": 0,
+      "stdout": "replaying UniversalSeedCore\n",
+      "stderr": "",
+      "seconds": 7.031
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "UniversalSeedOdd"
+      ],
+      "exit": 0,
+      "stdout": "replaying UniversalSeedOdd\n",
+      "stderr": "",
+      "seconds": 6.735
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "CofactorProgression"
+      ],
+      "exit": 0,
+      "stdout": "replaying CofactorProgression\n",
+      "stderr": "",
+      "seconds": 10.718
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "CofactorCovering"
+      ],
+      "exit": 0,
+      "stdout": "replaying CofactorCovering\n",
+      "stderr": "",
+      "seconds": 6.907
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "GeneralSeedCovering"
+      ],
+      "exit": 0,
+      "stdout": "replaying GeneralSeedCovering\n",
+      "stderr": "",
+      "seconds": 6.859
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimeSeedCovering"
+      ],
+      "exit": 0,
+      "stdout": "replaying PrimeSeedCovering\n",
+      "stderr": "",
+      "seconds": 11.453
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "OddPowerSeedLift"
+      ],
+      "exit": 0,
+      "stdout": "replaying OddPowerSeedLift\n",
+      "stderr": "",
+      "seconds": 7.063
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "CofactorResidueLift"
+      ],
+      "exit": 0,
+      "stdout": "replaying CofactorResidueLift\n",
+      "stderr": "",
+      "seconds": 6.937
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "CofactorEndpointCore"
+      ],
+      "exit": 0,
+      "stdout": "replaying CofactorEndpointCore\n",
+      "stderr": "",
+      "seconds": 6.781
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "UniversalValuationSeedLift"
+      ],
+      "exit": 0,
+      "stdout": "replaying UniversalValuationSeedLift\n",
+      "stderr": "",
+      "seconds": 8.625
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "QRSpecialize"
+      ],
+      "exit": 0,
+      "stdout": "replaying QRSpecialize\n",
+      "stderr": "",
+      "seconds": 6.782
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "QRSeedExponent"
+      ],
+      "exit": 0,
+      "stdout": "replaying QRSeedExponent\n",
+      "stderr": "",
+      "seconds": 6.703
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "QRSignDirect"
+      ],
+      "exit": 0,
+      "stdout": "replaying QRSignDirect\n",
+      "stderr": "",
+      "seconds": 10.031
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "QRPowerDivides"
+      ],
+      "exit": 0,
+      "stdout": "replaying QRPowerDivides\n",
+      "stderr": "",
+      "seconds": 10.094
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "QRBinarySign"
+      ],
+      "exit": 0,
+      "stdout": "replaying QRBinarySign\n",
+      "stderr": "",
+      "seconds": 10.313
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "BaseTwoSeed"
+      ],
+      "exit": 0,
+      "stdout": "replaying BaseTwoSeed\n",
+      "stderr": "",
+      "seconds": 10.25
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "CofactorReciprocity"
+      ],
+      "exit": 0,
+      "stdout": "replaying CofactorReciprocity\n",
+      "stderr": "",
+      "seconds": 10.062
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "CofactorCanonicalEndpoints"
+      ],
+      "exit": 0,
+      "stdout": "replaying CofactorCanonicalEndpoints\n",
+      "stderr": "",
+      "seconds": 10.938
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "OddDivisorResidue"
+      ],
+      "exit": 0,
+      "stdout": "replaying OddDivisorResidue\n",
+      "stderr": "",
+      "seconds": 6.781
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "BinaryForbiddenFromLevel"
+      ],
+      "exit": 0,
+      "stdout": "replaying BinaryForbiddenFromLevel\n",
+      "stderr": "",
+      "seconds": 8.609
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "BinaryCanonicalEndpoints"
+      ],
+      "exit": 0,
+      "stdout": "replaying BinaryCanonicalEndpoints\n",
+      "stderr": "",
+      "seconds": 16.688
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "CofactorExactTypeAudit"
+      ],
+      "exit": 0,
+      "stdout": "replaying CofactorExactTypeAudit\n",
+      "stderr": "",
+      "seconds": 10.859
+    }
+  ],
+  "repair_audit": {
+    "module": "CofactorExactTypeAudit.lean",
+    "original_sha256": "aab651403a684131ba22a69a8b8fed0a793dc33a8d13082102e57aa3c0c50984",
+    "derived_sha256": "4ad9f93682dc0277ddb65d0ebfe1154511938a1ca1c5dba13a2e8acf05789375",
+    "binder_renames": {
+      "binary": 1,
+      "h2": 2,
+      "h9": 1,
+      "hM": 3,
+      "ha": 2,
+      "hbin": 1,
+      "hq": 2,
+      "hq53": 1,
+      "hqshape": 1,
+      "hres": 1,
+      "hs": 2,
+      "hshape": 1,
+      "hu": 3,
+      "nine": 1,
+      "od": 1,
+      "om": 2,
+      "prime": 1,
+      "q53": 1,
+      "shape": 1,
+      "uniq": 3
+    },
+    "reason": "Rename unused bound proof names with an underscore; no type change or warning suppression."
+  },
+  "inputs": {
+    "archive_sha256": "94505b8d9a59d3c896d4d5579f95e179d22032173fbb1aefaff3d02128e3b671",
+    "manifest_sha256": "e93f9b4943eb28161056dcd19b071cde200b40fef5cdda7ce8a9f4d8263bf9e5",
+    "checker_sha256": "2bbafb787b2e383737c7068c0eecc1d9151a563a34d1315eb6a8ed0092549fab"
+  },
+  "complete": true,
+  "axioms": {
+    "Uniform53.exists_seed_progression": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Level18Uniform.reciprocity_seed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Uniform53.excludes_class": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Uniform53.exists_coprime_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Uniform53.arbitrary_progression_gaps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BinaryCofactor53.forbidden_binary_divisor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BinaryCofactor53.fresh_binary_divisor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BinaryCofactor53.explicit_binary_divisors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BinaryCofactor53.arbitrary_binary_gaps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "objects": {
+    "FormalConjectures/ErdosProblems/1052.olean": "e11d3c88839e37c0c0769e101221199f88fe4284e5c188d710597774b041bd69",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1.olean": "4bdd71b2b51578659b850a39f226b7172d39bf2b7e76eca687af074c5844cbf1",
+    "CofactorCRT.olean": "e173e94569aaf4b271dc21c754321b6ec9aeaa8909bf0ebeecaddeedb9fecc8c",
+    "UniversalSeedCore.olean": "bf67f45c0a2dc3ab71b5b3736ff05b04f02b60c43ba73de99b95c5c3857afac2",
+    "UniversalSeedOdd.olean": "e8b4fad7c1fc3597b2ddfa1d20b6c4d5b8f9f8970990fe7a5cc4894d5c9798fb",
+    "CofactorProgression.olean": "d21dc5ceb848030b8f99a3954344784e98937f574c0807589e5be872e822d8b5",
+    "CofactorCovering.olean": "d05d36689c98be988a0102d129cfa9b72df36758a6c4347eaaceedfbf6be979f",
+    "GeneralSeedCovering.olean": "94c0b332c21f0b4d35147c0ce3676575edfcdacf5d77ccb45aac35a86adde773",
+    "PrimeSeedCovering.olean": "78273ad252a2e06503cbdb9510a8649556815e98be57483263fd32d06b09e606",
+    "OddPowerSeedLift.olean": "a7b0f4ce13e4df711189936a1263fb372b9e745f73ad1f28c688ed221378993e",
+    "CofactorResidueLift.olean": "89d255d43f9bbdcf961a33325364006c200070fb54e5adec1cec9156809a553c",
+    "CofactorEndpointCore.olean": "3f65329a37529e74de38ee3f1c31856e0baa61b398a83370faf0f76be10bc06b",
+    "UniversalValuationSeedLift.olean": "c7c4cdb1831af0b7109292c3ed85642c7bce2bbfd24cd15ae7e3f451a7b00f61",
+    "QRSpecialize.olean": "0f62d8783beeeaf3ae3e967659b5b852f9d3a4586dc55604b717f66f70034937",
+    "QRSeedExponent.olean": "58c93e226ba559ac5521ddadc011380cfe9aa3381f850ebb36e72fefe7c150df",
+    "QRSignDirect.olean": "d3432fb2c51e3f3b917dad5f6a591701dfc9dea1b4974b5a42b9417f304946e2",
+    "QRPowerDivides.olean": "85474ffc40ffb1a4b9419bccecb53d40824ec6b09546454bb2316cc6107c31c2",
+    "QRBinarySign.olean": "d445f50457192c38efaa075a4a79b5c943942ec35baa83777c41b3d4865de22a",
+    "BaseTwoSeed.olean": "278d129837e231215c188ac73f9023c18970973ee3a206b67975b085dcf3219c",
+    "CofactorReciprocity.olean": "8bd4006eda15ae613a04a5eaf67a8e67d672fac89a42a52a675300fb57496012",
+    "CofactorCanonicalEndpoints.olean": "02537d376ba206eef674d5e8e031caf62e72b2d556cd8c7249a612f060d0c2b3",
+    "OddDivisorResidue.olean": "41e09d54548e2369042afe28a1c2a4838b83d13dbda5822eba7e535c6752eb16",
+    "BinaryForbiddenFromLevel.olean": "4f555fca12e54b9556c1177a6f0fccfe388391060d66c4baa15f25cf87ec0bef",
+    "BinaryCanonicalEndpoints.olean": "665cb14c839976ae7ac232c17100702437f669b036039170196b87a621f9b52b",
+    "CofactorExactTypeAudit.olean": "ded1e47b5fe07eb41649b8b427e8cceea9da1be939a848f6229908904da16323"
+  }
+}
