@@ -1,0 +1,5 @@
+# Checking single-bit overlaps
+
+sess-20261210-0037-a639 uses the 9,538 selected clauses, branch units and resolution semantics of CopyCore. Each cut reads only a 14-bit parent. If the overlap mask m is nonzero with m &&& (m − 1) = 0, its sole bit gives the pivot. The soundness argument reasons with log2. The executable term uses just bitwise operations, zero tests and subtraction. Failed singleton tests preserve a parent clause. No guesses about the solver enter the theorem.
+
+Use the temporary recovery directory described in [the data audit](../recovery/README.md), including the exact pinned source and the original analyze.mjs. Copy emit-mask.py and extract-mask.mjs there. Run `node extract-mask.mjs 13 21 22 25 26`, followed by `python3 emit-mask.py E107MaskSampleA639 13 21 22 25 26`. The raw inputs for the sample are also here. These five cases are outside the 33 previously replayed direct refutations and outside the 143 projected short cases. All original solver, formula and foundation credits apply.
