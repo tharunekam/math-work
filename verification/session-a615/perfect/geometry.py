@@ -87,7 +87,8 @@ with TemporaryDirectory() as temp:
         ("matrix",16365438661,"0cca4b17da9af429338f123b1b35faafe9c594a971f2db1c51537ca12656511f",["ClassifierStripRename","TwinsTree","TwinsDown","TwinsMatching","TwinsBounds","ClassifierTwinsMatrix","TwinsCrossMatrix","TwinsWing"]),
         ("starts",16364481669,"f43acbc8b71816b53449c0b1abb6c87f87923af85b8fcb8901116cb48e09c54d",["ClassifierStripShape","ClassifierStripStarts","SparseBits","SparseTable","SparseFresh","SparseSeed"]),
         ("binary",16365107290,"13c3e8d91e5fd744a60983d534ecc7a7eed80528bc5f3a3368ad4a4b53e79323",["SparseBounds","SparseRules","SparsePropagation","SparseTree","SparsePacked","SparsePilot10","SparsePilot01","SparsePilot11","SparsePilot00","SparseSeven"]),
-        ("construction",16363899234,"7123c28058d10144df49208411e8b19b963f6f700883b1746bf8be0397ccf05d",["TwinsBinary","TwinsAlign","TwinsAllot","TwinsBuild"])]:
+        ("construction",16363899234,"7123c28058d10144df49208411e8b19b963f6f700883b1746bf8be0397ccf05d",["TwinsBinary","TwinsAlign","TwinsAllot","TwinsBuild"]),
+        ("forest",16364608916,"e4999cf109c7d91f34031860912883681dfc9b18cdb5923bbcbb5fcad679813c",["TwinsBranches","TwinsPath","TwinsCross","TwinsNormalize","TwinsReorder","TwinsAttach","ClassifierTwinsRows","ClassifierTwinsFinite"])]:
         dest = Path(temp) / label
         unpack(fetch(asset),sha,dest)
         for module in names:
@@ -95,14 +96,14 @@ with TemporaryDirectory() as temp:
             if module == "ClassifierTwinsMatrix":
                 actual = (root/"lemmas"/src.name).read_text().strip()
                 assert actual in (src.read_text().strip(),src.read_text().strip()+"\n\n#print axioms Cage70.Twins.seed",src.read_text().strip()+"\n#print axioms Cage70.Twins.seed")
-            elif label in ("projection","matrix","construction"):
+            elif label in ("projection","matrix","construction","forest"):
                 assert digest(root/"lemmas"/src.name) == digest(src)
             reuse[module] = restore_checked_module(dest,module,digest(src))
             assert digest(dest/(module+".stdout")) == reuse[module]["stdout_sha256"]
 del os.environ["GH_TOKEN"]
 (results/"reused.json").write_text(json.dumps(reuse,indent=2)+"\n")
 folder = root/"verification/session-a615/perfect"
-targets = [(m,root/"lemmas"/(m+".lean")) for m in ["TwinsBranches","TwinsPath","TwinsCross","TwinsNormalize","TwinsReorder","TwinsAttach","ClassifierTwinsRows","ClassifierTwinsFinite","ClassifierTwinsCover","ClassifierTwins","TwinsFinal"]]
+targets = [(m,root/"lemmas"/(m+".lean")) for m in ["ClassifierTwinsCover","ClassifierTwins","TwinsFinal"]]
 receipt = {
     "session_id": "sess-20261210-0059-a615",
     "status": "IN_PROGRESS",
@@ -114,7 +115,7 @@ receipt = {
     "workflow_run": os.environ.get("GITHUB_RUN_ID"),
     "capsule_sha256": CAPSULE_SHA256,
     "source_sha256": {name: digest(path) for name, path in targets},
-    "scope": "Complete reduction via the verified binary case to 174 paired-tree starts. No conclusion about search assumed.",
+    "scope": "Prove has_start, placing every hypothetical counterexample in the 174 computed charts.",
 }
 started = time.monotonic()
 try:
