@@ -1,0 +1,36 @@
+# Shared-bisector groups beyond the singleton half-angle range (research only)
+
+## Construction
+
+Let distinct split primes p_j>=5 have Gaussian factors alpha_j. Set Q=prod p_j, m=2^r. Let U_h range over products choosing exactly one of alpha_j, conjugate(alpha_j) per j. Its norm is Q; distinct h give distinct U_h. Choose integer L_h with L_h+i divisible by U_h and exact valuation one at each selected factor. This is possible: CRT on scalar residues mod p_j gives the unique root, and exactly one of its p_j lifts mod p_j^2 is excluded. L_h mod Q distinguishes h. Set L_{h,j}=L_h+j Q^2 (0<=j<2s), s>=2. These nonzero integers retain all exact valuations. For a sign-symmetric version choose one half of h, and use L_{complement(h),j}=-L_{h,j}; the corresponding U is conjugate U_h. Avoid L=0, automatically excluded by divisibility.
+
+Let T be a positive multiple of 2Q^2 and of every prime <= max_{h,j}(L_{h,j}^2+16). Put beta=1+iT, q=1+T^2, W=Qq. All prime factors of q are odd split primes, coprime to Q; beta and conjugate(beta) are coprime. T can be arbitrarily large after all L are fixed. Define core points:
+ 
+    A_{h,j} = q U_h (L_{h,j}+i q),                  0<=j<2s
+    B_{h,k,±} = U_h ((q-2)L_{h,k}+i(q^2±2T L_{h,k})), 0<=k<s.
+
+Both colors have n0=2sm points. These are actual integer coordinates. In the notation of the previous half-angle construction, A has height two at selected initial factors, zero at their conjugates and height one (both factors) at beta; B has height one at all initial factors and height zero/two at beta. Indeed the A base is a=(L+iq)/U, and the two B bases are b=(L+2T+i(q-2))/conjugate(U) and b'=(L-2T+i(q-2))/conjugate(U). Direct multiplication gives A=q U^2 a, B_+=-Q conjugate(beta)^2 b, B_-=-Q beta^2 b'. At initial primes T=0 mod Q^2, q=1 mod Q^2, so the quotients are integral units by the exact valuation of L+i and its conjugate (opposite component is nonzero since p>=5). At primes dividing q, the numerator norms for b,b' reduce modulo p to L(L±4T), and for a to L^2. Neither L nor L^2+16 is divisible by any prime of q, so all are units. Thus all core mixed labels have **exact** rational prime valuations of W (including multiplicities in q), not just divisibility by W. Their norms b,b' differ by 8TL/Q, nonzero.
+
+All core points are distinct for sufficiently large T: different groups have distinct leading vector i q^2 U_h, and the O(q max|L|+T max|L|) residual is o(q^2) for the fixed finite L lists. Within a group the A real coordinate in the rotated frame is injective; B real coordinates distinguish k, and the signs differ because T L !=0. The exact valuations separate colors. The extra corner points A*=prod conjugate(alpha_j)^2 conjugate(beta)^2 and B*=-conjugate(A*) differ from all core points by exact valuations. Their mixed label is coprime to W (at each split ideal one summand is a unit and the other vanishes). The core gcd is W: three consecutive A pins in any group (s>=2) give second difference 2q^2 Q^5 of squared labels to a fixed B point; parity alternates since Q,q are odd and the Gaussian step q U Q^2 has odd norm. Thus the gcd has only primes dividing W, and the exact gap gives the claimed gcd. The sign-symmetric case uses a negative step in half the groups, which leaves its squared norm unchanged. The augmented balanced spectrum is primitive, n=2sm+1.
+
+As T grows, the maximum core radius divided by the full rational height-two CRT period W^2 tends to sqrt(Q)/Q^2 = Q^(-3/2); the corners have radius W. This is not a claim of arbitrarily small ratio for fixed Q. Take Q growing by choosing initial primes from the existing separated macroblocks with unbounded weighted sum log(p)/p; T is then chosen large for each finite list and s. This makes the ratio arbitrarily small. The final beta prime factors exceed every prescribed threshold by multiplying T by those primes. Core gap is constant; the augmented corner pairs break the common divisor. The construction does not assert arbitrary pair-dependent divisor coverage beyond the actual augmented gap categories.
+
+## Actual shared-pair property
+
+For each h the 2s A pins lie on one line in the rotated U_h frame. The s opposite pairs are reflections across that line. EVERY A pin in group h attains equal squared distance to both endpoints of EVERY one of these s pairs. The two opposite bases have different norms. This gives 2ms^2 designated (pin,unordered pair) equal-label witnesses, not 2ms^2 distinct distance labels. The previous singleton rigidity is escaped by large base-pin radius, not contradicted.
+
+In fact the pair is shared by no other core group when q>Q max|L|. Divide by U_h. For A_{g,j} to lie on the bisector requires Im(conjugate(U_h) U_g (L_{g,j}+iq))=Qq. If g!=h, Re(conjugate(U_h)U_g)<=Q-1 because the dot product is integral and equality would force U_h=U_g (same norms). The other term has absolute value <=Q max|L|, a contradiction. So exactly 2s core pins share each pair.
+
+## New exact local-palette obstruction
+
+A same-group label is Qq [ q(x-y)^2+4xy ], where x=L_{h,j}, y=L_{h,k}. This follows by expanding the real difference qx-(q-2)y and imaginary difference ±2Ty, using q=1+T^2. If q>8 M^2, M=max |L|, equality between any two such labels forces xy=uv: q divides 4(xy-uv) and the latter has magnitude <q. Then (x-y)^2=(u-v)^2 and (x+y)^2=(u+v)^2; hence (u,v) is (x,y),(y,x),(-x,-y), or (-y,-x). Conversely those four possibilities give the same label. This is classification of actual squared norms.
+
+Modulo Q the L lists belong to distinct sign words, and global negation takes a word to its complement. Each group has exactly 2s*s - binom(s,2) = (3s^2+s)/2 unordered pairs of an A scalar and one of its first s scalars. There is no negation within one list because its root mod Q is nonzero and Q is odd. Distinct groups can collide locally only when complementary, so the complete palette K obeys
+
+    K >= m(3s^2+s)/4 = (n-1)(3s+1)/8.
+
+In the sign-symmetric construction this is the exact number of local labels; all other mixed labels must still be counted. Thus increasing s, though it increases how many pins share each actual endpoint pair, worsens this necessary lower bound. No little-o solution in this separated scalar-root family. The condition q>8M^2 is a sufficient separation bound, not asserted necessary for all possible constructions. The argument also isolates a potential escape: nongeneric q comparable to scalar product differences, or different line families not admitting a common scalar-root decoding.
+
+## Exact experiment and review
+
+shared-lines.js builds both independent scalar-lift and sign-symmetric variants, checks exact Gaussian integral forms, all base unit conditions, complete mixed disjointness, primitive gcd, exact valuation categories, actual shared witnesses and no extra core group shares. It checks the classified local palette count and replays every full mixed label with the expanded dot-product formula. The JSON includes every coordinate and full palette cardinalities (not just envelopes). The two variants use the same q per size in these tests but not exactly the same actual radius. Separate arithmetic method by the same worker, not an independent external reviewer. No historical novelty claim, no root proof or official checker submission.
