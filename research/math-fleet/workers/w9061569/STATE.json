@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 registry revision 6023 confirmed same designated owner and checkpoint a79ec43b2ea2f0a4e748d68cde50ac20a206b841; expiry 2026-12-10T19:23:35.374838Z; prior stock heartbeat 48609588980 success.",
+  "coordination": "G23 registry revision 6035; designated owner w9061569-erdos552-lattice-20261207t0101z, registered checkpoint 42af370340217aafc033cd358929f181610741b6, expiry 2026-12-10T19:41:50.502120Z. New stock heartbeat requested only after this state commit.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -946,6 +946,42 @@
       "path": "verification/g23/trade-rigidity-asymptotic-and-original-receipts.json",
       "declarations": 30,
       "scope": "Actual compiler outputs, source hashes, pins, commands, zero exit, immutable/current blobs match for seven asymptotic, thirteen trade-rigidity and ten original G16 declarations"
+    },
+    "g23_binary_rank_profile": {
+      "proof": "6f7d514e8915c0c8e01ebbbba451b49cce2dc65f",
+      "proof_path": "binary_rank_profile.md",
+      "scope": "Characteristic-two parity-Krylov quotient for every degree distribution. For irreducible f of degree e, quotient rank drops b_j of f(P)^j are nonincreasing, divisible by 2e, and equal adjacent drops divisible by 4e. Conditions exactly characterize balanced even rank-drop lifts, not actual adjacency completion. All-even f(0)=1 full-space specialization; direct H2 regular test P+I=J+L. New positive definite order-44 candidate (k=4, c=0,1) and four additional new prescribed regular Gram candidates at orders 52,66,78,102. Old order-28 candidate credited G21. All rectangular integer Gram cuts and arbitrary mod2 square-root existence pass, new hollow symmetric root test fails. Actual paw graph shows mixed degree quotient essential. Mixed candidate order 46 has low minimum degree, not H2 witness. No universal missing order theorem.",
+      "lean_source_commit": "0a7fb2f2564b5790dd6faa3ca5fb3e6b74e56d47",
+      "checker_request": "338ef07f42c2170ff2e63b89897307c6b8aa27b5",
+      "checker_run": 48620285261,
+      "job": 149416357780,
+      "source_blob": "1f5afd0d53b7393c4fb908eb795aaf56dbc10457",
+      "source_sha256": "0aafda333d4fea2bf8186d5a94ccaa23e2c7dd525af7fd8efe44ea9905c5cbc0",
+      "declarations": 5,
+      "compiler_receipt": "84a63779cb55317633e824aa9de159ed40441218",
+      "receipt_path": "verification/g23/binary-rank-profile-and-original-receipts.json",
+      "audit_source": "3fcb83ffab7635957b7987b3a95d37d8bfa8ac48",
+      "audit_result": "59b985b2efd7707f3883c5ebe89fe13718351b59",
+      "audit_source_blob": "d2b9a774a87afb062461f1db1118c10c158c3ceb",
+      "audit_result_blob": "e88e236d5596c00e62388e7ae23283a65bcf30f6",
+      "audit_source_sha256": "148d297a6934e66de24003ac3332b6d29d331f45e5a69142b7bf07d53b07a0ce",
+      "audit_result_sha256": "1015ef372babb35cbf82db4925969654a37c2d097d908694393727a8f174d947",
+      "audit": {
+        "graph_controls": 218,
+        "irregular": 179,
+        "mixed_parity": 160,
+        "all_even": 50,
+        "polynomial_profiles": 1090,
+        "nontrivial_profiles": 164,
+        "positive_plateaus": 7,
+        "power_square_checks": 2362,
+        "split_checks": 20301,
+        "naive_full_space_false_rejections": 27,
+        "negative_regular": 6,
+        "negative_mixed": 1,
+        "repeat_byte_identical": true,
+        "all_passed": true
+      }
     }
   },
   "results": [
@@ -1295,7 +1331,7 @@
     }
   },
   "next_action": [
-    "Quantify growing-excess extraction; use five-gap support separation in conditional plane-order completion, seek direct H2 obstructions.",
+    "Use direct H2 quotient rank obstruction to search for scalable structural regular-leave exclusions and genuinely unbounded degree certificates; quantify growing-excess extraction when useful.",
     "Preserve W103 signed dependent intake and W121 live ownership."
   ],
   "replay": {
@@ -1423,26 +1459,47 @@
       "result_blob": "680e50368a0a01496767ff443b088607d73c8ac5",
       "passed": true,
       "repeat_byte_identical": true
+    },
+    "g23_binary_rank_profile": {
+      "command": "OPENBLAS_NUM_THREADS=1 python binary_rank_profile_audit.py | cmp - binary_rank_profile_audit.json",
+      "source_sha256": "148d297a6934e66de24003ac3332b6d29d331f45e5a69142b7bf07d53b07a0ce",
+      "result_sha256": "1015ef372babb35cbf82db4925969654a37c2d097d908694393727a8f174d947",
+      "passed": true,
+      "repeat_byte_identical": true,
+      "dependencies": [
+        "numpy",
+        "networkx"
+      ]
     }
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Five-leading-coefficient trade separation in conditional plane-order completion; actual H2 root open.",
+  "current_scope": "Direct H2 parity-Krylov quotient and irreducible rank-profile obstruction; root open.",
   "most_recent_pinned_check": {
-    "run": 48612648630,
-    "job": 149388889849,
+    "run": 48620285261,
+    "job": 149416357780,
     "status": "success",
-    "declarations": 9,
-    "source_commit": "bd49134220278e885f2320be377014e2cf3b8ed2",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g23/five-trade-gap-compiler-receipt.json"
+    "declarations": 5,
+    "source_commit": "338ef07f42c2170ff2e63b89897307c6b8aa27b5",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g23/binary-rank-profile-and-original-receipts.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
     "canonical_h3_blob": "3aca2c41407c418682101be0be1ff638353659c2",
     "prior_attribution_preserved": "H2 tharunekam, H3 replacement Cameron-Lyons",
-    "root": "Public exact root remains open on fresh 2026-12-10 check",
-    "signed_api": "both URLs inaccessible",
-    "w121": "47718911940 compile failure/archive success; 47718378237 compile success; read-only",
-    "limitation": "H3 replacement canonical bytes match immutable blob and receipt 50306 Cameron-Lyons; H2 landing commit 1d177c38 receipt 36646 tharunekam revalidated, fresh canonical read 429. Both signed API URLs inaccessible. W121 owner compile failure/archive success, independent compile success. No duplicate filing."
+    "root": "Public exact root open on fresh 2026-12-10 check, canonical main proof path 404",
+    "signed_api": "both exact URLs inaccessible on fresh read",
+    "w121": "47718911940 compile failure/archive success; 47718378237 compile success; read-only rechecked",
+    "limitation": "H2 immutable landing 1d177c38 and H3 replacement landing 5a671ca3 metadata rechecked; fresh source reads rate-limited (429), no fresh equality assertion. Preserve established H2 tharunekam and H3 Cameron-Lyons attribution; W103 PR 328 merged at 782b736876a7225e42bebd727248993e8b4a4c8a. No duplicate filing."
+  },
+  "formalization": {
+    "g23_binary_rank_profile": {
+      "run": 48620285261,
+      "job": 149416357780,
+      "status": "success",
+      "declarations": 5,
+      "receipt": "verification/g23/binary-rank-profile-and-original-receipts.json",
+      "original_ten_revalidated": true
+    }
   }
 }
