@@ -1,0 +1,86 @@
+name: Check the numerical H3 proof before the two packed computations
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - '.github/workflows/erdos1052-h3-e6b4-bridge.yml'
+      - 'verification/erdos1052/session-e6b4/h3/split-48455811204/bridge/check.py'
+permissions:
+  contents: read
+concurrency:
+  group: erdos1052-e6b4-conditional-bridge
+  cancel-in-progress: false
+jobs:
+  prefix:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - name: Read the diagnostic at its triggering commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-e6b4/h3/split-48455811204/bridge/check.py
+      - name: Read the exact archived source, adapter revisions and native setup
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4baee40c9254acf3be2b2acad5fee36bd3fe203f
+          path: inputs
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-e6b4/h3/split-48455811204/
+            /lemmas/numeric-primes-58f9/Registered.lean
+            /lemmas/WitegRegisteredStart.lean
+            /lemmas/WitegRegisteredBalance.lean
+      - name: Read pinned formal-conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install and verify the exact compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore the pinned Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lean --version | tee ../result/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../result/lean-version.txt
+          lake exe cache get > ../result/cache.log 2>&1 || { tail -50 ../result/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Authenticate native dependency payloads and generate the exact revised prefix
+        run: python3 -I -u harness/verification/erdos1052/session-e6b4/h3/split-48455811204/bridge/check.py prepare
+      - name: Retain the source before compilation
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-prefix-input-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            result/H3Bridge.lean
+            result/setup-authentication.json
+            result/omitted-final-proof.txt
+          if-no-files-found: error
+      - name: Compile the prefix, audit five names and run the independent kernel
+        run: python3 -I -u harness/verification/erdos1052/session-e6b4/h3/split-48455811204/bridge/check.py check
+      - name: Keep diagnostic outputs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: h3-prefix-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
