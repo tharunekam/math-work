@@ -87,7 +87,7 @@ theorem double_optimizer_K_range (u j h : ℤ)
     (hh0 : 1 ≤ h) (hh1 : h ≤ 4*u-7) :
     let r := u*u-2*u+j
     let K := u*u-u-1-(u-3)*j-h
-    -r < K ∧ K < r := by
+    (-r < K ∧ K < r) := by
   have h0 := mul_le_mul_of_nonneg_left hj0 (show 0 ≤ u-2 by omega)
   have h1 := mul_le_mul_of_nonpos_left hj1 (show 4-u ≤ 0 by omega)
   dsimp
