@@ -13,7 +13,7 @@ from pathlib import Path
 from hashlib import sha256
 import sys
 d=Path(sys.argv[1]); raw=(d/'Candidate.lean').read_bytes()
-assert len(raw)==356937 and sha256(raw).hexdigest()=='2c5f53995eea0f452cb05a87132613df4dbd139eb9ed8127326f711f5d69f3b2', ('candidate size or digest mismatch', len(raw), sha256(raw).hexdigest())
+assert len(raw)==357451 and sha256(raw).hexdigest()=='650ecd83f0998d553dd55e851955b0e270a394711f6bf166b02dd85669aa3ab8', ('candidate size or digest mismatch', len(raw), sha256(raw).hexdigest())
 marker=b'namespace W402.LongestPath.Fixed.LocalCertificate.ForcedWire.Spanning21'
 assert raw.count(marker)==1
 prefix,suffix=raw.split(marker)
