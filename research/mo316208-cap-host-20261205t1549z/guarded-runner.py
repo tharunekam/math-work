@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="e6cb57cab5256ba449d07afcf97f173e2ebb7810"
+BASE="c34e8cae81ed4edbb088957b7c1f87a902431620"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261210-whole-row-propagation-27/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261210-row-intersection-matching-28/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261210-row-intersection-matching-28"
+RUN="mo316208-cap-auto-20261210-fallback-row-modular-29"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -77,12 +77,12 @@ def guard(ops,legacy,now,claim):
         own_runs=api("actions/runs?branch="+urllib.parse.quote(support_this.removeprefix("refs/heads/"),safe="")+"&per_page=30")["workflow_runs"]
         if any(w["status"]!="completed" and str(w["id"])!=os.environ["GITHUB_RUN_ID"] for w in own_runs):
             raise RuntimeError("Overlapping same-host continuation")
-        if not any(w["id"]==48533640598 and w["head_sha"]=="ce5ae7aa292e15fe4c5b9dfdd457deb1e3eac3df" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
+        if not any(w["id"]==48544079052 and w["head_sha"]=="42c25c41c90b172672594a5e70a75a1d33e33b90" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=27 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=28 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -295,13 +295,27 @@ with tempfile.TemporaryDirectory() as work:
             assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
         assert sha((latest27/"guarded-runner.py").read_bytes())==r["source_sha256"]=="cbe5b6740f4256f9cc8fee86c328ee4e0f96d45109f67a13097b6a926e2880e1"
         assert r["model_sha256"] in prior_model_hashes
+    # Reconcile generation 28 receipts and exact source/model/cut bytes before claiming.
+    latest28=root/"cap-search"/"successor-20261210-row-intersection-matching-28"
+    last28=json.loads((latest28/"results.json").read_text())
+    assert len(last28)==2 and {r["C"] for r in last28}=={106,110}
+    matching_by_width={r["C"]:r for r in last28}
+    for r in last28:
+        stem=latest28/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["mask"]==0
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256"),(".conditional-hall.json","conditional_hall_sha256"),(".pair-support.json","pair_support_sha256"),(".arc-pair-cuts.json","arc_pair_cuts_sha256"),(".conditional-modular.json","conditional_modular_sha256"),(".conditional-degree.json","conditional_degree_sha256"),(".conditional-propagation.json","conditional_propagation_sha256"),(".bidirectional-propagation.json","bidirectional_propagation_sha256"),(".whole-row-propagation.json","whole_row_propagation_sha256"),(".row-intersection-matching.json","row_intersection_matching_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest28/"guarded-runner.py").read_bytes())==r["source_sha256"]=="35a04797a65b364f45e66c2e54efc439d4271115ff99b9ee1cf161a4b6e5e04f"
+        assert r["model_sha256"] in prior_model_hashes
     binary=tmp/"row_dlx"
     subprocess.run([sys.executable,"-c","import numpy, scipy; print(numpy.__version__,scipy.__version__)"],check=True,env=env)
     subprocess.run([sys.executable,"-m","pip","install","ortools==9.15.6755"],check=True,env=env,timeout=150)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261210-row-intersection-matching-28"
+        out=root/"cap-search"/"successor-20261210-fallback-row-modular-29"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -1155,7 +1169,74 @@ with tempfile.TemporaryDirectory() as work:
         matching_controls=residual_matching_refine_controls()
         (out/"row-matching-controls.json").write_text(json.dumps(matching_controls,indent=2)+"\n")
 
-        def whole_row_propagation(cats,arcs,poles,rt,rh,pairs,unary,positive,prior_row_cuts,tick=lambda:None,row_limit=1024,round_limit=6,cut_limit=100000,stronger=False,previous=None):
+        def fallback_refine(groups,ms,allowed,forced):
+            # A pole is a sum of integer weights L/(b-a) with at most one
+            # orientation per unordered pair. The forced arcs contribute
+            # their exact weight; each remaining pair contributes 0 or one
+            # surviving signed weight. For every modulus dividing L, a true
+            # zero row has a reachable target and all its arcs have support.
+            # No incomplete catalogue is assumed exhaustive.
+            if forced&~allowed:return False,allowed
+            target=0;free=[]
+            for group in groups:
+                required=[(i,w) for i,w in group if forced>>i&1]
+                if len(required)>1:return False,allowed
+                if required:
+                    i,w=required[0];target-=w
+                    for j,_ in group:
+                        if j!=i:allowed&=~(1<<j)
+                else:free.append(group)
+            for m in ms:
+                gs=[[(i,w) for i,w in g if allowed>>i&1] for g in free]
+                ok,support=conditional_support(gs,m,target)
+                if not ok:return False,allowed
+                keep=forced
+                for i in support:keep|=1<<i
+                allowed&=keep
+            return True,allowed
+
+        def fallback_controls():
+            # Independently enumerate every permitted orientation choice for
+            # small poles, compare single-modulus support exactly, and check
+            # that chained projections preserve every exact zero completion.
+            rng=random.Random(31620829);cases=tuples=exact_rows=impossible=0
+            for _ in range(600):
+                spans=rng.sample(list(range(1,25)),rng.randint(1,7))
+                L=math.lcm(*spans);groups=[];index=0
+                for d in spans:
+                    g=[]
+                    for eps in (-1,1):
+                        if rng.randrange(4):g.append((index,eps*(L//d)))
+                        index+=1
+                    groups.append(g)
+                allowed=sum(1<<i for g in groups for i,w in g if rng.randrange(4))
+                forced=sum(1<<i for g in groups for i,w in g if allowed>>i&1 and rng.randrange(9)==0)
+                choices=[]
+                for choice in itertools.product(*[[(None,0)]+g for g in groups]):
+                    selected=sum(1<<i for i,w in choice if i is not None)
+                    if selected&~allowed or forced&~selected:continue
+                    choices.append((selected,sum(w for i,w in choice)));tuples+=1
+                ms=sorted(moduli(spans),reverse=True)[:4]
+                assert all(L%m==0 for m in ms)
+                for m in ms:
+                    rows=[a for a,w in choices if w%m==0]
+                    ok,support=fallback_refine(groups,[m],allowed,forced)
+                    assert ok==bool(rows)
+                    if rows:
+                        union=0
+                        for a in rows:union|=a
+                        assert support==union
+                exact=[a for a,w in choices if w==0]
+                ok,support=fallback_refine(groups,ms,allowed,forced)
+                if exact:
+                    assert ok and all(not(a&~support) for a in exact)
+                exact_rows+=len(exact);impossible+=not ok;cases+=1
+            assert exact_rows and impossible
+            return dict(cases=cases,enumerated_tuples=tuples,exact_rows_preserved=exact_rows,contradictions=impossible)
+        fallback_tests=fallback_controls()
+        (out/"fallback-row-modular-controls.json").write_text(json.dumps(fallback_tests,indent=2)+"\n")
+
+        def whole_row_propagation(cats,arcs,poles,rt,rh,pairs,unary,positive,prior_row_cuts,tick=lambda:None,row_limit=1024,round_limit=6,cut_limit=100000,stronger=False,previous=None,fallback=False):
             # For a chosen COMPLETE pole row R, every feasible cap X extending R
             # has X intersect pole exactly R (including when R is empty).
             # Maintain forced subset X subset allowed. All cuts use the row
@@ -1184,6 +1265,19 @@ with tempfile.TemporaryDirectory() as work:
             for i,j in positive:fw[i]|=1<<j;bw[j]|=1<<i
             ant=mask(i for i,j in positive);con=mask(j for i,j in positive)
             cat=[(mask(ix),[mask(row) for row in cats[S]]) for S,ix in sorted(poles.items()) if cats[S] is not None]
+            fallback_specs=[];fallback_cache={};fallback_calls=0;fallback_removed=0
+            if fallback:
+                assert stronger
+                for S,ix in sorted(poles.items()):
+                    if cats[S] is not None:continue
+                    L=math.lcm(*(abs(arcs[i][1]-arcs[i][0]) for i in ix))
+                    by=collections.defaultdict(list)
+                    for i in ix:
+                        d=arcs[i][1]-arcs[i][0]
+                        by[abs(d)].append((i,L//d))
+                    ms=sorted(moduli(by),reverse=True)[:4]
+                    assert all(L%m==0 for m in ms)
+                    fallback_specs.append((S,mask(ix),list(by.values()),ms))
             # Finite deterministic budget chooses long rows first, then small catalogues.
             # Unexamined rows are retained, never excluded by the budget.
             candidates=sorted(((-len(row),len(rows),S,tuple(row)) for S,rows in cats.items() if rows is not None for row in rows))
@@ -1226,6 +1320,20 @@ with tempfile.TemporaryDirectory() as work:
                     if stronger:
                         ok,allowed,forced=residual_matching_refine(arcs,rt,rh,allowed,forced)
                         if not ok:break
+                    if fallback:
+                        for pole,pm,groups,ms in fallback_specs:
+                            aa=allowed&pm;ff=forced&pm
+                            if aa==universe&pm and not ff:continue
+                            key=(pole,aa,ff)
+                            if key not in fallback_cache:
+                                if len(fallback_cache)>=20000:fallback_cache.clear()
+                                fallback_cache[key]=fallback_refine(groups,ms,aa,ff)
+                                fallback_calls+=1
+                            possible,keep=fallback_cache[key]
+                            if not possible:ok=False;break
+                            fallback_removed+=(aa&~keep).bit_count()
+                            allowed&=~pm|keep
+                        if not ok:break
                     if before==(allowed,forced):break
                 tests+=1
                 if tests%16==0:tick()
@@ -1238,6 +1346,7 @@ with tempfile.TemporaryDirectory() as work:
                     neg+=len(nn);pos+=len(pp)
             audit=dict(candidate_rows=len(candidates),tested_rows=tests,passes=passes,negative=neg,positive=pos,dead=dead,row_limit=row_limit,round_limit=round_limit,cut_limit=cut_limit)
             if stronger:audit["row_intersection_and_residual_matching"]=True
+            if fallback:audit.update(fallback_poles=len(fallback_specs),fallback_modular_calls=fallback_calls,fallback_modular_removed=fallback_removed,modulus_budget_per_pole=4)
             return records,audit
         def conditional_propagation_controls():
             # Independently enumerate actual small degree covers satisfying
@@ -1464,6 +1573,24 @@ with tempfile.TemporaryDirectory() as work:
                 rm_file=dest.with_suffix(".row-intersection-matching.json")
                 rm_file.write_text(json.dumps(dict(**rm_audit,records=rm_records),separators=(",",":"))+"\n")
                 info.update(row_intersection_matching_sha256=sha(rm_file.read_bytes()),row_intersection_matching_audit=rm_audit)
+                assert info["row_intersection_matching_sha256"]==matching_by_width[C]["row_intersection_matching_sha256"]
+                # Preserve both prior row-conditioned cut sets and take only
+                # genuinely new deductions under full-row modular screening.
+                merged_rows={k:dict(v) for k,v in wr_by.items()}
+                for k,r in rm_by.items():
+                    old=merged_rows.get(k,{})
+                    merged_rows[k]=dict(S=r["S"],row=r["row"],dead=bool(old.get("dead") or r["dead"]),negative=sorted(set(old.get("negative",()))|set(r["negative"])),positive=sorted(set(old.get("positive",()))|set(r["positive"])))
+                fm_records,fm_audit=whole_row_propagation(catalogues,arcs,poles,rt,rh,old_cd|set(cd_pairs)|set(pr_pairs)|set(cl_pairs),set(cm_unary)|set(cd_unary)|set(pr_unary)|set(cl_unary),pr_positive+cl_positive,pair_cuts,renew_if_due,row_limit=512,round_limit=6,stronger=True,previous=merged_rows,fallback=True)
+                fm_by={(r["S"],tuple(r["row"])):r for r in fm_records}
+                assert len(fm_by)==len(fm_records)
+                for key,r in fm_by.items():
+                    old=merged_rows.get(key,{})
+                    assert not old.get("dead")
+                    assert not set(r["negative"])&set(old.get("negative",()))
+                    assert not set(r["positive"])&set(old.get("positive",()))
+                fm_file=dest.with_suffix(".fallback-row-modular.json")
+                fm_file.write_text(json.dumps(dict(**fm_audit,records=fm_records),separators=(",",":"))+"\n")
+                info.update(fallback_row_modular_sha256=sha(fm_file.read_bytes()),fallback_row_modular_audit=fm_audit)
                 degree_out=collections.defaultdict(list);degree_in=collections.defaultdict(list)
                 lookup={e:i for i,e in enumerate(arcs)}
                 for i,(a,b) in enumerate(arcs):
@@ -1494,6 +1621,12 @@ with tempfile.TemporaryDirectory() as work:
                                     if extra["negative"]:model.add_bool_and([vs[i].Not() for i in extra["negative"]]).only_enforce_if(y)
                                     if extra["positive"]:model.add_bool_and([vs[i] for i in extra["positive"]]).only_enforce_if(y)
                             extra=rm_by.get((S,tuple(row)))
+                            if extra is not None:
+                                if extra["dead"]:model.add(y==0)
+                                else:
+                                    if extra["negative"]:model.add_bool_and([vs[i].Not() for i in extra["negative"]]).only_enforce_if(y)
+                                    if extra["positive"]:model.add_bool_and([vs[i] for i in extra["positive"]]).only_enforce_if(y)
+                            extra=fm_by.get((S,tuple(row)))
                             if extra is not None:
                                 if extra["dead"]:model.add(y==0)
                                 else:
@@ -1589,9 +1722,9 @@ with tempfile.TemporaryDirectory() as work:
                 dest.with_suffix(".model.json").write_text(model_text)
                 info["component_label_roundtrip"]=True
                 info["model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
-                if not rm_records:
-                    assert info["model_sha256"]==previous_by_width[C]["model_sha256"]
-                    info["status"]="NO_NEW_ROW_INTERSECTION_MATCHING_CUTS_NOT_SOLVED"
+                if not fm_records:
+                    assert info["model_sha256"]==matching_by_width[C]["model_sha256"]
+                    info["status"]="NO_NEW_FALLBACK_ROW_MODULAR_CUTS_NOT_SOLVED"
                 elif info["model_sha256"] in prior_model_hashes:
                     info["status"]="UNCHANGED_MODEL_NOT_SOLVED"
                 else:
@@ -1641,11 +1774,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_row_intersection_matching_results"]="cap-search/successor-20261210-row-intersection-matching-28/results.json"
+        state["latest_fallback_row_modular_results"]="cap-search/successor-20261210-fallback-row-modular-29/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="Review row-intersection and residual-matching receipts, distinct model digests and exact cap replay. If no verified cap, inspect surviving row constraints and consider fallback-pole modular reachability under full-row conditioning. Diagnostic solver outcomes do not establish nonexistence."
+        state["next"]="Review fallback-row modular receipts and exact cap replay. If no verified cap, examine conditional support of the surviving fallback choices and consider a joint degree/pole objective or complete small residual catalogues. Diagnostic solver outcomes do not establish nonexistence."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Mandatory row intersections and conditional residual matching\n\nPinned predecessor "+BASE+" added 100000 negative whole-row literals per width, with both actual solves UNKNOWN. Reconstruct those cut bytes exactly. Under a chosen complete neutral pole row R, maintain forced subset X subset allowed. Every compatible row at each other complete pole must contain its mandatory intersection; hence force that intersection, while restricting allowed arcs to their support union. After removing forced degree slots, the remaining arcs of any feasible cap form a perfect matching. A fixed perfect matching's alternating graph contracts its matched pairs; unmatched arcs between distinct SCCs cannot lie in another matching, and a matched arc in a singleton SCC lies in every matching. Refine allowed and forced accordingly, iterating together with existing exact row, degree and implication propagation. Failure forbids only the conditioned row. Incomplete catalogues retain exact integer equations; no truncated catalogue is treated as complete. Test up to 1024 rows per width, six passes and separate 100000-new-literal budgets. All generation 27 constraints remain. Independent small exhaustive matching and cover enumeration checks every synthetic deduction. No new cuts or previously archived model digest means no repeated solve. Diagnostic solver statuses are not proofs of nonexistence.\n\n"+json.dumps(dict(chosen=chosen,matching_controls=matching_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Fallback-pole modular support under whole-row conditioning\n\nPinned predecessor "+BASE+" added 18593 and 16268 row-conditional exclusion literals, with both actual solves UNKNOWN. Reconstruct its cut bytes exactly. For each selected complete neutral row, propagate the previous forced/allowed state. At a fallback pole with no complete catalogue, multiply by the positive LCM of all original spans, subtract the exact forced weights, and group the remaining orientations by unsigned span. Each group contributes zero or one surviving weight; a forced orientation rules out its reverse. A genuine neutral cap must reach the residual target modulo every tested divisor of the LCM. Prefix/suffix residue reachability proves unsupported arcs impossible in the conditioned row; unreachable targets forbid only that row. Iterate this with existing catalogue support, mandatory intersections, degree and residual matching support. Screen up to 512 complete rows per width, six passes, four largest existing divisors per fallback pole, 100000 new negative and positive literals each. No budget excludes untested rows or choices. All prior constraints and exact integer equalities remain. Independent small exhaustive enumeration checks projected support and preservation of every exact zero row. Unchanged model digests are not solved. Diagnostic solver statuses do not establish nonexistence.\n\n"+json.dumps(dict(chosen=chosen,fallback_controls=fallback_tests,matching_controls=matching_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -1667,7 +1800,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Add mandatory neutral-row intersections and conditional matching support")
+        git(research,"commit","-q","-m","Add full-row conditional fallback-pole modular support")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
