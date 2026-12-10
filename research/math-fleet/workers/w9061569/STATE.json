@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 same designated owner observed at registry revision 6020, expiry 2026-12-10T18:21:58.192212Z; previous guarded heartbeat write attempt failed with action error and branch head unchanged; no renewal claimed.",
+  "coordination": "G23 registry revision 6021 confirmed same designated owner and checkpoint a79ec43b2ea2f0a4e748d68cde50ac20a206b841; expiry 2026-12-10T19:23:35.374838Z; stock heartbeat 48609588980 success.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -892,6 +892,24 @@
         "repeat_byte_identical": true
       },
       "checker": "new source push requests exact checker; inspect actual verdict"
+    },
+    "g23_trade_rigidity": {
+      "proof": "research/math-fleet/workers/w9061569/trade_rigidity.md",
+      "lean": "research/math-fleet/workers/w9061569/regular/TradeRigidity.lean",
+      "audit": "research/math-fleet/workers/w9061569/trade_rigidity_audit.py",
+      "result": "research/math-fleet/workers/w9061569/trade_rigidity_audit.json",
+      "scope": "Exact p>=4d-8 for d>=4096ceil(sqrt(d)); below 33d/8 all nonzero errors are a single reversible loop trade of an exact plane. Non-plane orders force 8p>33d. Mathematical proof, 13 auxiliary declarations pending strict kernel verdict.",
+      "audit_result": {
+        "exact_controls": 3,
+        "forward_trades": 30,
+        "full_matrices": 87,
+        "inverse_trades": 30,
+        "other_defect_controls": 24,
+        "rank_two_controls": 60,
+        "rank_two_support_checks": 1000,
+        "scalar_threshold_checks": 100000
+      },
+      "repeat_byte_identical": true
     }
   },
   "results": [
@@ -1209,12 +1227,17 @@
       "source_blob": "b407d2ab12088f6a1597ed7948a9c308753d89f9",
       "source_sha256": "9b4259a483a72ac8a5621e74c0e934ff061d7fcdfd66b4ae0b71bd8f6982751f",
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/opposite-row-gap-compiler-receipt.json"
+    },
+    "g23_asymptotic_defect_gap": {
+      "failed_run": 48609516989,
+      "repair_commit": "6d64c261d33185105df90d40f57ab5de7420a8b0",
+      "status": "repair pushed; inspect actual run"
     }
   },
   "next_action": [
-    "Inspect strict AsymptoticDefectGap run, archive or repair exact source; do not duplicate.",
-    "Quantify growing-excess structural extraction; seek universal actual H2 forbidden orders. Sharp leading matrix coefficient 4 established, additive constant still open.",
-    "Keep W103 dependency, prior 1052 landings and W121 owner read-only."
+    "Inspect existing repaired AsymptoticDefectGap and new TradeRigidity strict jobs, archive actual receipts or repair diagnostics.",
+    "Quantify growing-excess extraction or develop independent obstruction at actual H2 Ramsey orders; fixed-excess completion is not universal forbidden-order proof.",
+    "Preserve existing W103 dependent intake and prior attribution, W121 read-only."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1345,7 +1368,7 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Asymptotically sharp finite binary completion defect gap and conditional growing-cycle threshold. Root open.",
+  "current_scope": "Exact binary completion defect gap and single-trade rigidity; actual H2 root open.",
   "most_recent_pinned_check": {
     "run": 48608410129,
     "job": 149373693464,
