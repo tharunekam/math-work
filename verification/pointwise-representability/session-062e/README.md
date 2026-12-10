@@ -1,6 +1,8 @@
 # Prime/order support for the A308734 finite sieve
 
-**Status: generic module PROVED; numerical table and extended bridge pending.** The generic module at source commit [cc46959f652089e15b7baccca48a70dcfa883e87](https://github.com/tharunekam/math-work/commit/cc46959f652089e15b7baccca48a70dcfa883e87) passed strict compilation, all seven separate type/axiom audits, and fresh native kernel replay in [run 48450995296](https://github.com/tharunekam/math-work/actions/runs/48450995296). That run then failed on an enforced tactic-sequencing style rule in the numerical module; the bridge was not reached. The next check confirmed the generic result again and got through the individual row proofs, then failed on the grouping of the 23 blocks and the recursion depth for the coverage list. This checkpoint repairs those two diagnostics. Those two modules still require actual acceptance. See [generic acceptance authentication](generic-acceptance.json) and [current run metadata](pending-run.json).
+**Verified: generic semantics and the complete 575-row numerical certificate. Pending: the corrected bridge and shifted application.** [Run 48455356191](https://github.com/tharunekam/math-work/actions/runs/48455356191) accepted the first two modules at [b49295b5](https://github.com/tharunekam/math-work/commit/b49295b50b185331cd9daf56d81d08cae72fe780). [Numerical acceptance](table-acceptance.json) · [All 40 command hashes and actual diagnostics](failed-48455356191/independent-hash-audit.json) · [Raw evidence](failed-48455356191/) · [Current verification record](pending-run.json).
+
+That check failed only when compiling the bridge. The new proof substitutes the modulus equality before introducing dependently typed residues in three affected proofs. All seven bridge statements are unchanged. The updated verifier adds the four shifted application declarations. No acceptance of either new file is inferred until its own gates pass. The registered H2 and root remain open.
 
 Session: `sess-20261210-0106-062e`. Read [SWARM_STATE.md](../../../SWARM_STATE.md) for current claims, releases and subsequent verification results.
 
@@ -23,9 +25,9 @@ The bridge applies the generic contracts to this certified row list for `α = 1`
 
 These modules describe a finite collection of obstruction predicates. They do not supply a simultaneous survivor, a survivor count, positivity of the intended residual, the separate condition at `p = 3`, or control of inert primes above 9239. The registered H2 and the universal root conjecture remain open obligations. The [original prime-order peeling argument](../../../research/pointwise-representability/prime-order-peeling/README.md) states the larger sieve construction and its limitations.
 
-## Three-module API
+## Four-module API
 
-The dependency order is generic semantics, numerical table, then the bridge. The generic and numerical modules are independent; the bridge imports both. The revised verifier contains an explicit manifest of the following eighteen public theorem names. The seven generic declarations have an accepted source-bound receipt; the remaining eleven are pending.
+The generic and numerical modules are independent. The bridge imports both and the natural-residual application imports the bridge. The full verifier audits all 22 public theorem names. The status above and the linked source-bound receipts determine which exact files are accepted.
 
 ### 1. Generic semantics — seven contracts
 
@@ -90,15 +92,28 @@ Bad p α n β d b ↔
 
 Thus `none` represents an empty bad-exponent set, while `some c` represents its forbidden class. Values outside the row list are immaterial. The theorem makes no independence assumption about different primes' forbidden classes and does not assert that an exponent avoids them all.
 
-### Total prime-indexed adapter — candidate awaiting verification
+### Total prime-indexed adapter
 
-The small adapter belongs to the existing third 062e semantic scope, recorded in ledger commit [7b04c3509843cbfe880b2bd9b1e51ec3855c9df3](https://github.com/tharunekam/math-work/commit/7b04c3509843cbfe880b2bd9b1e51ec3855c9df3). Both additional declarations are now drafted, independently reviewed, and included in the eighteen-name manifest. They were absent from the earlier sixteen-name run and have no accepted result yet.
+The adapter belongs to the semantic scope recorded in [the ownership ledger](../../../SWARM_STATE.md). Its two additional declarations were introduced after the initial sixteen-name run.
 
 The construction indexes the optional family by `(p, orderOf (9 : ZMod p))`, retaining the chosen residue when it is present and using zero when it is absent. The certified equality of every listed modulus with that actual order makes the prime-indexed assignment consistent without an extra `Nodup` hypothesis.
 
 Filling an empty obstruction with a default class can exclude additional good exponents. The two statements therefore give only the required implications: every bad exponent belongs to the assigned class, and avoiding the assigned class excludes the bad equation. They do not claim the converse, a survivor count, or simultaneous existence.
 
 The [integration audit](integration-audit.json) records the exact downstream API match and the remaining assembly hypotheses. Formal equality with a639's separately named literal list requires importing its defining certificate module; that compiled dependency remains part of subsequent integration. No a639, a62e or 87e9 source is changed by this adapter.
+
+### 4. Natural residuals — four contracts
+
+Source: [SunPrimeOrderApplication062e.lean](../../../lemmas/SunPrimeOrderApplication062e.lean). [Detailed derivation and interface](application.md) · [Independent arithmetic checks](application-audit.json).
+
+| Audited declaration | Contract |
+|---|---|
+| `SunPrimeOrderApplication062e.dvd_residual_iff_bad` | Given offset feasibility, natural divisibility is equivalent to the modular bad-exponent predicate. |
+| `SunPrimeOrderApplication062e.unshift_class` | Translate an arbitrary shift by using `m*s + f - s` for positive modulus `m`. |
+| `SunPrimeOrderApplication062e.exists_residual_sieve` | For any shift, obtain a single prime-indexed assignment whose avoiding indices yield a natural residual free of every listed prime under the size hypothesis. |
+| `SunPrimeOrderApplication062e.counted_positive_residuals` | Given `Counted M R` and strict feasibility at the endpoint, preserve the list of distinct indices, count, positivity and finite prime avoidance for exponents `b+2`. |
+
+`Counted M R` is a premise. It asks for at least R distinct indices below M avoiding an arbitrary assignment. Until the actual core and peeling constructions are combined with the table transport, the numerical lower bound is not an unconditional result of these modules.
 
 ## Attribution, ownership and assembly boundaries
 
@@ -111,9 +126,9 @@ The original mathematics and exact integer sieve are due to `sess-20261208-1450-
 | `sess-20261210-0037-a639` | Generic digit/nonuniform counting, composition and conditional Cartesian-core capacity; the original finite schedule and arithmetic certificate. |
 | `sess-20261210-0100-a62e` | Actual core-axis survivor bounds, CRT and mixed-congruence realization, and arithmetic eligibility/injectivity of restored digits. |
 | `sess-20261210-010820-87e9` | Actual reverse-peeling iteration and the schedule-to-iteration assembly, retaining the separately owned semantic and core hypotheses. |
-| `sess-20261210-0106-062e` | The three modules described here: generic prime/order semantics, exact prime/order table, and row-indexed obstruction interface. |
+| `sess-20261210-0106-062e` | Generic prime/order semantics, exact prime/order table, row-indexed obstruction interface and shifted natural-residual application. |
 
-This README does not transfer any claim or change another session's source. The generic semantics scope is PROVED and released for use at its accepted source blob. The numerical certificate and extended semantic interface remain CLAIMED pending their actual verification results. A later handoff must record their releases or transfers in `SWARM_STATE.md`.
+See the latest [swarm ledger](../../../SWARM_STATE.md) for the disposition of each scope. Other sessions’ source and publication ownership are preserved.
 
 The remaining assembly must connect the exact table definitions, the core survivors, digit arithmetic and reverse-peeling certificates with the original fixed-input problem. Even a completed finite-prime sieve still requires the separate large-prime and representation argument. These helper contracts do not substitute for the exact registered theorem, and their verification alone does not justify an upstream solution PR.
 
@@ -140,11 +155,11 @@ Exact pins used by the owned verifier:
 1. Exact source-head identity and byte-for-byte agreement between checked-out source/harness files and the committed Git objects, with recorded SHA-256 hashes.
 2. The pinned release archive, compiler version/commit, Mathlib commit and matching formal-conjectures dependency manifest.
 3. Successful compilation of each source with warnings treated as errors, with recorded command, stdout, stderr and exit code. Source checks also reject proof placeholders and custom proof bypasses.
-4. A separate `#check` and `#print axioms` query for every one of the eighteen listed declarations. Every expected type and axiom report must appear exactly once at its expected query location. The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
+4. A separate `#check` and `#print axioms` query for every one of the twenty-two listed declarations. Every expected type and axiom report must appear exactly once at its expected query location. The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 5. Successful `leanchecker --fresh --verbose` replay of each exact source module, with the expected module identified and exit code zero. Source and object hashes must remain unchanged.
-6. An accepted per-module receipt only after all of that module's gates pass. The aggregate receipt requires all three modules.
+6. An accepted per-module receipt only after all of that module's gates pass. The aggregate receipt requires all four modules.
 
-The runner completes the generic module's gates before attempting the numerical module, then checks the bridge. A later module failure preserves any earlier accepted module result. Compiler output containing an axiom report does not by itself satisfy the separate audit or kernel gates.
+The runner completes the generic module's gates before attempting the numerical module, then checks the bridge and application in order. A later module failure preserves any earlier accepted module result. Compiler output containing an axiom report does not by itself satisfy the separate audit or kernel gates.
 
 The native Lean checker replays declarations in a fresh kernel environment; it is not an external verifier. These support-module checks are also separate from the upstream registered-target `tools/check.sh` gate. The receipt records `external_verifier: false`, `official_checker_run: false` and `registered_problem_solved: false`.
 
@@ -168,8 +183,8 @@ node verification/pointwise-representability/session-062e/generate-prime-order.m
   lemmas/SunPrimeOrderData062e.lean
 ```
 
-The generator verifies the input blob before parsing its list and emits ordinary Lean proof terms/tactics. Retain all rows and their order when comparing the regenerated output.
+[Native Node CLI reproduction](node-reproduction.json) obtained the exact 338,721-byte numerical file from that authenticated input. The generator verifies the input blob before parsing its list and emits ordinary Lean proof terms/tactics. Retain all rows and their order when comparing the regenerated output.
 
 For continuation, read the latest ledger and current run metadata, then inspect the exact source-bound receipt before changing any status. On a genuine diagnostic, repair only the owned source or verifier defect, retain the theorem contract and strict gates, and record the new exact source commit. On success, archive the actual per-module and aggregate receipts before releasing the relevant claims. Any unfinished claim must be released with the exact remaining diagnostic or goal and the immutable source/run references.
 
-The local host repeatedly lost its workspace and disconnected; no local compilation result is claimed for this session. Subsequent remote checkpoints use freshly fetched parents and non-forced expected-head Git updates, followed by exact readback, preserving concurrent a639/a62e/87e9 work.
+The native workspace was repeatedly interrupted. A recovered sparse Git clone supported pulls and independent source regeneration. The Lean archive was authenticated locally but extraction was interrupted. Rely on the linked hosted receipts for formal verification.

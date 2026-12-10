@@ -42,6 +42,12 @@ MODULES = [
         "SunPrimeOrderBridge062e.exists_total_forbidden_family",
         "SunPrimeOrderBridge062e.exists_total_safe_family",
     ]),
+    ("lemmas.SunPrimeOrderApplication062e", [
+        "SunPrimeOrderApplication062e.dvd_residual_iff_bad",
+        "SunPrimeOrderApplication062e.unshift_class",
+        "SunPrimeOrderApplication062e.exists_residual_sieve",
+        "SunPrimeOrderApplication062e.counted_positive_residuals",
+    ]),
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 FLAGS = ["-j1", "-DwarningAsError=true", "-DElab.async=false",

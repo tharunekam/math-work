@@ -1,0 +1,36 @@
+{
+  "old": "53e99759fc613acaf4f8ae2473e1c40cccc84613",
+  "new": "4e5e2ada5971eca9ea29414ef3f0b567a2e8720b",
+  "actual_diagnostics": [
+    {
+      "file": "lemmas/SunPrimeOrderBridge062e.lean",
+      "line": 55,
+      "kind": "[anonymous]",
+      "detail": "Type mismatch: After simplification, term\n  hpos\n has type\n  0 < orderOf ↑9\nbut is expected to have type\n  0 < m"
+    },
+    {
+      "file": "lemmas/SunPrimeOrderBridge062e.lean",
+      "line": 68,
+      "kind": "[anonymous]",
+      "detail": "Type mismatch: After simplification, term\n  h\n has type\n  (∀ (b : ℕ), ↑α * 9 ^ b ≠ ↑n - ↑β * 25 ^ d) ∨\n    ∃! r : Fin (orderOf 9), ∀ (b : ℕ), ↑α * 9 ^ b = ↑n - ↑β * 25 ^ d ↔ b % m = ↑r\nbut is expected to have type\n  (∀ (b : ℕ), ¬↑α * 9 ^ b = ↑n - ↑β * 25 ^ d) ∨ ∃! c : Fin m, ∀ (b : ℕ), ↑α * 9 ^ b = ↑n - ↑β * 25 ^ d ↔ b % m = ↑c"
+    },
+    {
+      "file": "lemmas/SunPrimeOrderBridge062e.lean",
+      "line": 136,
+      "kind": "[anonymous]",
+      "detail": "Tactic `rewrite` failed: motive is not type correct:\n  fun _a =>\n    (match f (p, _a) with\n      | none => 0\n      | some c => ↑c) =\n      ↑c\nError: Application type mismatch: The argument\n  fun x => ℕ\nhas type\n  Option (Fin _a) → Type\nbut is expected to have type\n  Option (Fin (p, orderOf 9).2) → Type\nin the application\n  exists_total_forbidden_family.match_1 p fun x => ℕ\n\nExplanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.\n\nPossible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).\n\nα : ℕ\nhα : α = 1 ∨ α = 4\nn β d : ℕ\nf : (r : ℕ × ℕ) → Option (Fin r.2)\nhf : ∀ r ∈ SunPrimeOrderData062e.rows, ∀ (b : ℕ), Bad r.1 α n β d b ↔ ∃ c, f r = some c ∧ b % r.2 = ↑c\nforbidden : ℕ → ℕ :=\n  fun p =>\n    match f (p, orderOf 9) with\n    | none => 0\n    | some c => ↑c\np m : ℕ\nhr : (p, m) ∈ SunPrimeOrderData062e.rows\nb : ℕ\nhb : Bad (p, m).1 α n β d b\nc : Fin (p, m).2\nhc : f (p, m) = some c\nhbmod : b % (p, m).2 = ↑c\nhorder : orderOf 9 = m\n⊢ (match f (p, orderOf 9) with\n    | none => 0\n    | some c => ↑c) =\n    ↑c"
+    }
+  ],
+  "correction": "Give the order equality an explicit type, then substitute m in all three affected proofs. Destructure the optional value only once its index is fixed.",
+  "review": "Independent review against exact raw diagnostics confirms all seven statements, definitions, imports and audit names unchanged; no linter or trust gate changes.",
+  "sources": {
+    "generic": "db3e37eaef6eb2acf50bebfda192f2812a372b732dd6720caf9277ecd99e2f10",
+    "data": "39801510988009b783563504f6fd55b802d3bd82c9a2f711edcdf4662e989f74",
+    "bridge": "a7ca746d4052d8c5b7debf0f135a3d8555f790d8faae5d7deb8ed24ea87a8f62",
+    "runner": "12b5ce9e5f6b42cbffad27776daf10b57b041012df3ae62c69b8f1467d1595f8",
+    "workflow": "91871edccdf31f8f3fd2f65ba80a22f05144ab225d8132590bcbd75d4504fcea",
+    "application": "67d36fab26cb5c3491f74c56467ebe24460b84bddc333c081f8982c554be2403"
+  },
+  "verifier": "Four modules; all 22 explicit names; Python AST, workflow YAML, and inline Python parsed",
+  "proof_status": "bridge and application candidates pending native verification"
+}

@@ -52,7 +52,9 @@ theorem row_order_positive {p m : ℕ}
   have hs := SunPrimeOrderData062e.rows_sound (p, m) hr
   have hpos := SunPrimeOrder062e.orderOf_pos_of_prime_not_dvd
     hs.1 (row_not_dvd_nine hr)
-  exact ⟨by simpa only [hs.2.2.2.2] using hpos, hs.2.2.2.2⟩
+  have horder : orderOf (9 : ZMod p) = m := hs.2.2.2.2
+  subst m
+  exact ⟨hpos, rfl⟩
 
 /-- At a listed prime, the original bad-exponent condition is empty
 or exactly one unique class modulo the literal certified row modulus. -/
@@ -65,7 +67,9 @@ theorem row_bad_empty_or_unique_residue {p m α : ℕ}
   have hs := SunPrimeOrderData062e.rows_sound (p, m) hr
   have h := SunPrimeOrder062e.prime_badExponent_empty_or_unique_residue
     hs.1 (row_not_dvd_nine hr) (row_not_dvd_coefficient hr hα) n β d
-  simpa only [Bad, hs.2.2.2.2] using h
+  have horder : orderOf (9 : ZMod p) = m := hs.2.2.2.2
+  subst m
+  exact h
 
 /-- Choose an optional forbidden class separately for each full prime/order
 row. Distinct primes with the same order keep distinct indices. Values at
@@ -128,15 +132,17 @@ theorem exists_total_forbidden_family {α : ℕ} (hα : α = 1 ∨ α = 4)
     | some c => c.val
   refine ⟨forbidden, ?_⟩
   rintro ⟨p, m⟩ hr b hb
-  obtain ⟨c, hc, hbmod⟩ := (hf (p, m) hr b).mp hb
   have horder : orderOf (9 : ZMod p) = m :=
     (SunPrimeOrderData062e.rows_sound (p, m) hr).2.2.2.2
+  subst m
+  obtain ⟨c, hc, hbmod⟩ := (hf (p, orderOf (9 : ZMod p)) hr b).mp hb
   have hvalue : forbidden p = c.val := by
     dsimp only [forbidden]
-    rw [horder, hc]
+    rw [hc]
   calc
-    b % m = c.val := hbmod
-    _ = forbidden p % m := by rw [hvalue, Nat.mod_eq_of_lt c.isLt]
+    b % orderOf (9 : ZMod p) = c.val := hbmod
+    _ = forbidden p % orderOf (9 : ZMod p) := by
+      rw [hvalue, Nat.mod_eq_of_lt c.isLt]
 
 /-- The total prime-indexed function required by the existing core-axis API:
 avoiding its assigned class guarantees avoidance of the original equation.

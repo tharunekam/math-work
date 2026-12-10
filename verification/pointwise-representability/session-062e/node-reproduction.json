@@ -1,0 +1,29 @@
+{
+  "session": "sess-20261210-0106-062e",
+  "verified_at": "2026-12-10 02:34:12 UTC",
+  "kind": "actual_Node_CLI_generator_reproduction",
+  "native_checkout": "7a2555fdb05b70f8bbed9b1d0d247fc45bd87d71",
+  "node_version": "v24.22.3",
+  "generator_git_blob": "c15834ee16208866812b854ac34ae3997543bea2",
+  "source_git_blob": "dcd4e5f6c2aaace4c4afd55d47598cde20c3def4",
+  "setup": [
+    "git -C sun062e-refresh show 3e67bacbc0da6ef5c2b9d0697bfe3b4f288696d0 > original-062e.lean",
+    "git -C sun062e-refresh show HEAD:verification/pointwise-representability/session-062e/generate-prime-order.mjs > generate-062e.mjs"
+  ],
+  "actual_command": "node generate-062e.mjs original-062e.lean regenerated-062e.lean",
+  "output": {
+    "original_git_blob": "3e67bacbc0da6ef5c2b9d0697bfe3b4f288696d0",
+    "rows": 575,
+    "output_bytes": 338721,
+    "output_sha256": "39801510988009b783563504f6fd55b802d3bd82c9a2f711edcdf4662e989f74"
+  },
+  "byte_for_byte_comparison_of_generated_and_checked_out_lean": true,
+  "source_sha256_independent_native_sha256sum": {
+    "generic": "db3e37eaef6eb2acf50bebfda192f2812a372b732dd6720caf9277ecd99e2f10",
+    "data": "39801510988009b783563504f6fd55b802d3bd82c9a2f711edcdf4662e989f74",
+    "bridge": "f9e00065ec55145c7c1cd1a610bccbb882ea34ea7ac2befd5cafd10b2823863d",
+    "application": "67d36fab26cb5c3491f74c56467ebe24460b84bddc333c081f8982c554be2403"
+  },
+  "observed_native_hashes_for_lean_only": true,
+  "limitation": "Generator and source identity only; no compiler or kernel claim."
+}

@@ -1,0 +1,69 @@
+{
+  "module": {
+    "module": "lemmas.SunPrimeOrderData062e",
+    "path": "lemmas/SunPrimeOrderData062e.lean",
+    "state": "accepted",
+    "audit_names": [
+      "SunPrimeOrderData062e.rows_sound",
+      "SunPrimeOrderData062e.rows_length",
+      "SunPrimeOrderData062e.rows_complete",
+      "SunPrimeOrderData062e.prime_order_table"
+    ],
+    "named_axioms": {
+      "SunPrimeOrderData062e.rows_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "report": "'SunPrimeOrderData062e.rows_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "type_messages": [
+          "SunPrimeOrderData062e.rows_sound : ∀ r ∈ SunPrimeOrderData062e.rows, SunPrimeOrderData062e.GoodRow r"
+        ]
+      },
+      "SunPrimeOrderData062e.rows_length": {
+        "axioms": [],
+        "report": "'SunPrimeOrderData062e.rows_length' does not depend on any axioms",
+        "type_messages": [
+          "SunPrimeOrderData062e.rows_length : SunPrimeOrderData062e.rows.length = 575"
+        ]
+      },
+      "SunPrimeOrderData062e.rows_complete": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "report": "'SunPrimeOrderData062e.rows_complete' depends on axioms: [propext, Quot.sound]",
+        "type_messages": [
+          "@SunPrimeOrderData062e.rows_complete : ∀ {p : ℕ},\n  Nat.Prime p → 7 ≤ p → p ≤ 9239 → p % 4 = 3 → ∃ m, (p, m) ∈ SunPrimeOrderData062e.rows"
+        ]
+      },
+      "SunPrimeOrderData062e.prime_order_table": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "report": "'SunPrimeOrderData062e.prime_order_table' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "type_messages": [
+          "SunPrimeOrderData062e.prime_order_table : ∀ (p : ℕ),\n  Nat.Prime p ∧ 7 ≤ p ∧ p ≤ 9239 ∧ p % 4 = 3 ↔ ∃ m, (p, m) ∈ SunPrimeOrderData062e.rows ∧ orderOf 9 = m"
+        ]
+      }
+    },
+    "sha256": "39801510988009b783563504f6fd55b802d3bd82c9a2f711edcdf4662e989f74",
+    "bytes": 338721,
+    "compile_exit_code": 0,
+    "olean_sha256": "1317240ecf42d8df68eb6d8dac8f809efa7dc8880c6e1de19d74e88e5547cdcf",
+    "fresh_kernel_replay": "passed",
+    "kernel_exit_code": 0
+  },
+  "source_commit": "b49295b50b185331cd9daf56d81d08cae72fe780",
+  "job": 148841875499,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/48455356191",
+  "verdict": "PROVED_RELEASED_NUMERICAL_SUPPORT",
+  "review": "failed-48455356191/independent-hash-audit.json",
+  "raw_command_count": 40,
+  "all_hashes_matched": true,
+  "registered_h2_or_root_claim": false,
+  "aggregate": "failed on bridge only"
+}
