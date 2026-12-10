@@ -23,6 +23,7 @@ def IsMaximal (score : Rel → ℕ) (R : Rel) : Prop :=
     score (relabel R p l) ≤ score R
 
 /-- Any score has a maximum on the nonempty finite set of normalized roots. -/
+set_option maxRecDepth 10000 in
 theorem exists_maximal_relabel (score : Rel → ℕ) {R : Rel}
     (h : ValidInc 35 R) :
     ∃ p l : Equiv.Perm Label,
@@ -30,6 +31,7 @@ theorem exists_maximal_relabel (score : Rel → ℕ) {R : Rel}
       HasTree 35 (relabel R p l) ∧
       IsMaximal score (relabel R p l) := by
   classical
+  letI : Fintype (Equiv.Perm Label × Equiv.Perm Label) := Fintype.ofFinite _
   let eligible : Finset (Equiv.Perm Label × Equiv.Perm Label) :=
     univ.filter (fun q => HasTree 35 (relabel R q.1 q.2))
   have nonempty : eligible.Nonempty := by
@@ -52,7 +54,7 @@ theorem supports_of_maximal {b c : Fin 3 → Vector Label 35}
   exact supports_of_relabel p l (classify _ hv ht hm)
 
 /-- A score-preserving change of labels preserves maximality. -/
-theorem IsMaximal.relabel {score : Rel → ℕ} {R : Rel}
+theorem maximal_relabel_of_score_eq {score : Rel → ℕ} {R : Rel}
     (hm : IsMaximal score R) (p l : Equiv.Perm Label)
     (same : score (relabel R p l) = score R) :
     IsMaximal score (relabel R p l) := by
@@ -63,6 +65,18 @@ theorem IsMaximal.relabel {score : Rel → ℕ} {R : Rel}
 
 def tailEdges (R : Rel) : ℕ :=
   (univ.filter (fun q : Fin 4 × Fin 4 => tailBlock R q.1 q.2 = true)).card
+
+/-- Reordering only the four tail coordinates preserves the score. -/
+theorem tailEdges_liftTail4 (R : Rel) (p l : Equiv.Perm (Fin 4)) :
+    tailEdges (relabel R (liftTail4 p) (liftTail4 l)) = tailEdges R := by
+  simp only [tailEdges, Finset.card_filter, relabel, tailBlock_relabel]
+  exact Equiv.sum_comp (Equiv.prodCongr p l)
+    (fun q : Fin 4 × Fin 4 => if tailBlock R q.1 q.2 = true then (1 : ℕ) else 0)
+
+theorem maximal_liftTail4 {R : Rel} (hm : IsMaximal tailEdges R)
+    (p l : Equiv.Perm (Fin 4)) :
+    IsMaximal tailEdges (relabel R (liftTail4 p) (liftTail4 l)) :=
+  maximal_relabel_of_score_eq hm _ _ (tailEdges_liftTail4 R p l)
 
 theorem tailEdges_mono {P R : Rel}
     (sub : ∀ x z, P x z = true → R x z = true) :
@@ -89,7 +103,8 @@ theorem larger_marked_root_impossible {P R : Rel} {bound : ℕ}
 
 /-- Finite test for a proposed larger-root witness. -/
 def checkLargerRoot (P : Rel) (bound : ℕ) (p l : Equiv.Perm Label) : Bool :=
-  decide (HasTree 35 (relabel P p l) ∧ bound < tailEdges (relabel P p l))
+  decide ((∀ x z : Label, treeEdge x.val z.val = true → P (p x) (l z) = true) ∧
+    bound < tailEdges (relabel P p l))
 
 theorem checkLargerRoot_sound {P R : Rel} {bound : ℕ}
     (sub : ∀ x z, P x z = true → R x z = true)

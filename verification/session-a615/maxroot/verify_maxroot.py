@@ -93,3 +93,14 @@ except Exception as exc:
 finally:
     receipt["seconds"] = time.monotonic() - started
     (results / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+
+for module, _ in targets:
+    for suffix in [".json", ".stdout"]:
+        file = results / (module + suffix)
+        if file.exists():
+            print("BEGIN " + file.name, flush=True)
+            print(file.read_text(), flush=True)
+            print("END " + file.name, flush=True)
+print("BEGIN receipt.json", flush=True)
+print((results / "receipt.json").read_text(), flush=True)
+print("END receipt.json", flush=True)
