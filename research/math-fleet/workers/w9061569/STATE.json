@@ -9,9 +9,9 @@
   "target": "For each positive real c, infinitely many n have R(C4,K1,n) ≤ n + sqrt(n) − c.",
   "prize_usd": 100,
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
-  "previous_generation": 17,
-  "previous_checkpoint": "495034ba8d857ec35a26df609e69891b1bee0721",
-  "coordination": "G18 stock-planner acquisition run 48403424251 succeeded and read back claim commit 055855e819e17f29263d4909d01b20eb68da4a99. Registry revision 5786 confirms same run ID, generation 18, expiry 2026-12-09T23:29:09.395477Z. G16 worker history retained; independent verification branches remain separate. Latest registry revision 5790 still records generation 18, expiry 2026-12-09T23:29:09.395477Z. Heartbeat requested via 48425639336, not yet confirmed.",
+  "previous_generation": 18,
+  "previous_checkpoint": "944c45742fb21b3c4ff39e62bb6f4df33ee33449",
+  "coordination": "G19 acquired by actual stock planner run 48434229890, registry commit 6a6065eaeef619000eb363c0a7382d9340ff5548. Registry revision 5824 confirms same run_id and G19 work phase, expiry 2026-12-10T01:52:52.887406Z. Registry checkpoint still stale (points to W9061622); submit guarded G19 heartbeat with this updated STATE. Do not assume renewal without readback. Legacy control revision 1792.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -211,6 +211,33 @@
         "replacement_credit": "Cameron-Lyons"
       },
       "limitation": "Current canonical H2/H3/W103 H1 file reads returned 429; immutable landing metadata rechecked. Signed API submissions not accessible. No duplicate filing. Root proof absent on canonical main and public problem open. W121 owner run 47718911940 compile failure, independent run 47718378237 compile success; read-only."
+    },
+    "g19_residual_propagation": {
+      "proof": "080d680e5f054c357584e3041db7231428b8eb6f",
+      "audit": "30eaf7aebb766a4f7ea1489c2f7bd3dc619926df",
+      "lean": "1d6510362522cf97095b8dab9d6fcd9ae127524b",
+      "workflow": "af925f40570247ec2b06d77e069c4b9e4126b885",
+      "checker_run": 48450823189,
+      "source_blob": "c2c33cb71c77626b1055e6bfc532bd4395f0b3e6",
+      "source_sha256": "8c0a85077c458776ba2c2bc0c43871273add138254cebe6a8d67c0c6198f32c3",
+      "audit_blob": "fd668a8556a2f414291a0357925c6d0381a91fdf",
+      "audit_sha256": "9681b2280f00d0bd86ed2a44333e7f0a1461fdd964a5edee436b6c7972e3597c",
+      "audit_json_sha256": "fa1bf6f77ebfd61917023434ccbcf6428d3ecaeb28dbec76744f8c3c7bbf514a",
+      "scope": "Universal residual propagation for integer w with g^T w=Nq: E=w^T P w-Nq², dE-E²/2<=||Pw-qg||²<=(D-1)E+E²/2, infinity norm <=E/2. E=2 forces second norm 2k or 2k-2 in regular graph. Deterministic cross-fiber Gauss-sum leave with paired switches has E=2 and second norm 4, passes PSD, all W103 rounded indicator cuts and all preceding parity gap inequalities. Infinite family for each fixed c in actual H2 band; not universal forbidden orders. Audit 198 graphs, 11706 energy checks, 4163 actual weight checks, 167 sharp lower, 1454 Gauss distributions, 338350 minority inequalities, 101 exact symbolic large parameters; repeat byte-identical. No binary Gram factor claimed. Four arithmetic lemmas queued."
+    },
+    "g19_parity_packing": {
+      "proof": "86cb353f9fccfbe931a7534a0d80fff9a6365580",
+      "audit": "0f709fc1555b3102ea6a84111e168758bedc1b05",
+      "checker_run": 48442770287,
+      "source_blob": "a950cf3e452eb6e147e14ba61230d11058d59b4f",
+      "status": "four declarations success",
+      "receipt": "9daf8d9029cbc99082795782e428c681db64efb6"
+    },
+    "g19_class_transport": {
+      "checker_run": 48434041398,
+      "source_blob": "281d3bac04cce92481b143d663502803dec78d8e",
+      "status": "four declarations success",
+      "receipt": "dfd06fc2c97ea106af49d47c2c0d23f6a0a5fa4d"
     }
   },
   "results": [
@@ -228,12 +255,14 @@
     "A nonempty family of odd C4 leave components with precisely one exterior G-neighbor per vertex is possible only at orders 10 and 11, necessarily p=2 and common cycle degree D=3. Both sharp actual graph controls are archived. The key even-order factor identities combined with h(h−1)≤2(k−1) force D=3,h=0,H=4; the odd-order case forces (H−D)(D−2)=2 and D=3,H=5. In particular at N>11 the permutation quotient is (D−3)-degenerate. This is an actual structural obstruction, not a proof of the root.",
     "Global degree/leave joint distribution at N=d²+(alpha-1)d+O(1): for limiting degree excess masses pi_j with mean beta, the normalized leave degree concentrates at alpha-j-beta, with only O_epsilon(d) exceptional vertices. beta<=alpha/2. For alpha=2k+1, at least 1/(k+1) fraction asymptotically have leave degree >eta*d (any eta in (0,1)); eliminates domination by bounded-degree leave components even in irregular hosts.",
     "G18: signed degree-class capacity: bounds R_H by h(N-1-D(mu-1))-hV/N+sqrt(h(1-h/N)KV). An exact corrected signed cut excludes a three-degree histogram at every t>=450000, while the prior nonnegative waterfill tests strictly pass. The general regular and irregular root remains open.",
-    "G18 all-offset strengthening: exact 1/10,1/2,2/5 histogram with degree gaps 2 and 4 violates signed capacity at N=t²+28t/5+r (multiple of 10). Covers every H2 offset including c=0,1,2 with even k=t-c and all t>=328000 divisible by 5. The old waterfill dual slack is strictly positive. Actual graph exclusions are only for this histogram family."
+    "G18 all-offset strengthening: exact 1/10,1/2,2/5 histogram with degree gaps 2 and 4 violates signed capacity at N=t²+28t/5+r (multiple of 10). Covers every H2 offset including c=0,1,2 with even k=t-c and all t>=328000 divisible by 5. The old waterfill dual slack is strictly positive. Actual graph exclusions are only for this histogram family.",
+    "G19: hollow parity gap E>=2 for integer mean q odd and odd sum of weights; excludes odd saturated affine cells, but not all leaves.",
+    "G19: residual propagation lower and upper bounds on second Gram image; deterministic switched regular leaves pass all rounded indicator cuts and previous parity gap while failing near-saturation energy. All fixed H2 offsets; no universal nonexistence."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "last_observed_utc": "2026-12-07T02:40Z run: six W9061569 jobs across five workflows queued, both W121 jobs queued; no duplicate replay.",
+    "last_observed_utc": "2026-12-10T01:48Z",
     "leave_parity": {
       "run": "https://github.com/tharunekam/math-work/actions/runs/47722319188",
       "job": 146312572935,
@@ -259,7 +288,7 @@
       "source_commit": "edae4325dfc42eca6d616119613cb5e0bd9df907",
       "blob": "fe57030a5ca6bbff4cf5559b05b3bc0bfc71083b",
       "declarations": 5,
-      "status": "queued",
+      "status": "success",
       "scope": "Five exact local commutator arithmetic lemmas; graph-level classification proved mathematically, not fully formalized."
     },
     "one_exterior_cycle": {
@@ -267,12 +296,12 @@
       "source_commit": "630fd6e866e1ebd05a68a2e6590e9d979a9473ec",
       "blob": "207647501da5e6fe2ba3a48827c2f273051c3376",
       "declarations": 3,
-      "status": "queued",
+      "status": "success",
       "scope": "Signed parity and sharp odd/even order parameter lemmas; no kernel verdict yet."
     },
     "g18_signed_class_capacity": {
       "run": 48424646970,
-      "status": "queued",
+      "status": "success",
       "declarations": 4
     },
     "local_lattice": {
@@ -283,19 +312,37 @@
     },
     "g18_signed_all_offsets": {
       "run": 48426339959,
-      "job_status": "queued",
-      "declarations": 3
+      "declarations": 3,
+      "status": "success"
     },
     "rational_norm_repair": {
       "run": 48414418201,
-      "job_status": "queued",
-      "declarations": 5
+      "declarations": 5,
+      "status": "success"
+    },
+    "g19_parity_packing": {
+      "run": 48442770287,
+      "status": "success",
+      "declarations": 4,
+      "receipt": "verification/g19/parity-packing-and-original-receipts.json"
+    },
+    "g19_class_transport": {
+      "run": 48434041398,
+      "status": "success",
+      "declarations": 4,
+      "receipt": "verification/g19/continuation-receipts.json"
+    },
+    "g19_residual_propagation": {
+      "run": 48450823189,
+      "status": "queued",
+      "declarations": 4,
+      "source_blob": "c2c33cb71c77626b1055e6bfc532bd4395f0b3e6"
     }
   },
   "next_action": [
-    "Inspect G18 all-offset checker and guarded heartbeat; use actual registry readback before assuming lease extension.",
-    "Inspect checker for SignedClassCapacity and the two pending local-lattice/rational-norm checkers; preserve actual receipts.",
-    "Continue arbitrary degree-class signed or matrix-valued capacity and universal regular forbidden-order work. Do not resubmit existing canonical proofs or claim another live target."
+    "Confirm actual G19 heartbeat readback or obtain fresh generation via stock planner after expiry, preserving live ownership.",
+    "Inspect strict run 48450823189 and repair if necessary; never duplicate queued checkers.",
+    "Pursue residual propagation on arbitrary partitions or force small nonzero residuals without prescribed leaves; continue universal regular and irregular minimum-degree case. No complete proof, no duplicate canonical filings."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -339,8 +386,8 @@
       "passed": true
     }
   },
-  "successor": "The existing scheduled worker may resume this exact run label and branch after the current session hands off. Read the live lease first. If generation 16 expires or is released, obtain a fresh generation through the stock planner; respect intervening owners.",
-  "generation": 16,
-  "current_scope": "Regular weighted integer-cut tests, isolated leave vertices, and mutual leave pairs with even or differing original degrees.",
-  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/47732360549"
+  "successor": "Use the latest live registry, same designated run label; G19 confirmed at revision 5824. Respect any intervening owner; only acquire expired/released assignment using stock planner.",
+  "generation": 19,
+  "current_scope": "Near-saturation residual propagation, arbitrary regular and irregular minimum-degree witnesses.",
+  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/48450823189"
 }
