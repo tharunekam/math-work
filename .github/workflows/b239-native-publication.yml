@@ -1,0 +1,67 @@
+name: b239 native publication and handoff
+on:
+  push:
+    branches: [verification/session-b239-publication-native]
+    paths:
+      - '.github/workflows/b239-native-publication.yml'
+permissions:
+  contents: write
+concurrency:
+  group: b239-native-publication-and-handoff
+  cancel-in-progress: false
+jobs:
+  publication:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 55
+    env:
+      PACKET_COMMIT: ${{ github.sha }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out the immutable evidence and helper
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: packet
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/session-b239/publication-native/
+            /verification/erdos1052/session-b239/growth-r2/current-run/
+            /verification/erdos1052/session-b239/growth-r2/publication/
+            /verification/erdos601/session-b239/publication/
+      - name: Check out the shared E1052 ledger
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: swarm/problem-Erdos1052.erdos_1052
+          path: work1052
+          fetch-depth: 1
+          persist-credentials: true
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /SWARM_STATE.md
+            /verification/erdos1052/session-b239/growth-r2/
+      - name: Check out the shared E601 ledger
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: swarm/problem-Erdos601.erdos_601
+          path: work601
+          fetch-depth: 1
+          persist-credentials: true
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /SWARM_STATE.md
+            /verification/erdos601/session-b239/
+      - name: Archive accepted evidence and release the completed E601 repair
+        run: python3 packet/verification/session-b239/publication-native/publish.py --config packet/verification/session-b239/publication-native/config.json archive
+      - name: Verify the current canonical snapshot and exact filing priority
+        run: python3 packet/verification/session-b239/publication-native/publish.py --config packet/verification/session-b239/publication-native/config.json preflight
+      - name: Wait for and natively verify the exact four-file fork branch
+        run: python3 packet/verification/session-b239/publication-native/publish.py --config packet/verification/session-b239/publication-native/config.json wait-branch
+      - name: Record the submitted PR and release publication ownership
+        run: python3 packet/verification/session-b239/publication-native/publish.py --config packet/verification/session-b239/publication-native/config.json wait-pr
+      - name: Preserve complete native publication receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: b239-native-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/native-publication/
+          if-no-files-found: error
