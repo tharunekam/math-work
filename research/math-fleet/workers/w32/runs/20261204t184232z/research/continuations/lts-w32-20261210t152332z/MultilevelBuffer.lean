@@ -21,7 +21,7 @@ theorem multilevel_gap_decode (c d v : ℕ) (hd : d ≤ c)
     (h : if d = 0 then c ≤ v else v = c-d) : c - min c v = d := by
   by_cases hz : d = 0
   · subst d
-    simp only [if_pos rfl] at h
+    simp only at h
     rw [min_eq_left h, Nat.sub_self]
   · rw [if_neg hz] at h
     rw [h, min_eq_right (Nat.sub_le _ _)]
