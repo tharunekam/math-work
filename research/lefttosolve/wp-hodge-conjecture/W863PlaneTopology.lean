@@ -15,7 +15,7 @@ open W863LinearPlanes W863PlanePresentation
 variable {n : ℕ} (W : Submodule ℂ (Coordinates n))
 
 /-- The quotient of the subspace of nonzero vectors by scalar equivalence. -/
-noncomputable def quotientTopology : TopologicalSpace (Projectivization ℂ W) :=
+@[instance_reducible] noncomputable def quotientTopology : TopologicalSpace (Projectivization ℂ W) :=
   inferInstanceAs (TopologicalSpace (Quotient (projectivizationSetoid ℂ W)))
 
 attribute [local instance] quotientTopology

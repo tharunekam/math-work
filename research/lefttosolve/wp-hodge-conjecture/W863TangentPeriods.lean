@@ -43,6 +43,7 @@ theorem exterior_period_zero {n d k : ℕ} {X : Set (HSpace n)} (hX : SmoothProj
   apply Finset.sum_eq_zero
   intro s hs
   have hn := Finsupp.mem_support_iff.mp hs
+  change (b s : ℂ) * simplexPeriod (extDeriv ω) s = 0
   rw [exterior_simplex_zero hX ht s (inside s hn) (smooth s hn), mul_zero]
 
 theorem smooth_boundary_zero {n d k : ℕ} {X : Set (HSpace n)} (hX : SmoothProj n d X)

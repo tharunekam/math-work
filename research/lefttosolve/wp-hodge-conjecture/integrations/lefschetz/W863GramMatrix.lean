@@ -25,7 +25,9 @@ theorem act_eq_mulVec {n m : ℕ} (A : Mat n m) (x : Vec m) : act A x = A *ᵥ x
       act A x i = A i 0 * x 0 + act B y i := rfl
       _ = A i 0 * x 0 + ∑ j, B i j * y j :=
         congrArg (fun t : ℚ => A i 0 * x 0 + t) (ih B y)
-      _ = ∑ j, A i j * x j := (Fin.sum_univ_succ _).symm
+      _ = ∑ j, A i j * x j := by
+        change A i 0 * x 0 + (∑ j : Fin m, A i j.succ * x j.succ) = _
+        exact (Fin.sum_univ_succ (fun j : Fin (m + 1) => A i j * x j)).symm
 
 theorem act_act {n m r : ℕ} (A : Mat n m) (B : Mat m r) (x : Vec r) :
     act A (act B x) = act (A * B) x := by

@@ -178,6 +178,9 @@ theorem squared_equation {n : ℕ} (p : MvPolynomial (Fin (n + 1)) ℂ) (z : Coo
       funext w
       rw [map_pow, pow_two]
     rw [same, fderiv_fun_mul (eval_diff p z) (eval_diff p z)]
-    simp only [hp, zero_smul, add_zero]
+    rw [hp]
+    exact (congrArg₂ (fun a b : Coord n →L[ℂ] ℂ => a + b)
+      (zero_smul ℂ (fderiv ℂ (fun w : Coord n => MvPolynomial.eval w p) z))
+      (zero_smul ℂ (fderiv ℂ (fun w : Coord n => MvPolynomial.eval w p) z))).trans (zero_add _)
 
 end W863LiftTangent

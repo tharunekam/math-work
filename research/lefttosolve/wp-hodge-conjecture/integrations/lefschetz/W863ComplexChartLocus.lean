@@ -34,7 +34,9 @@ theorem chartEval_mk {n : ℕ} (v : CoordinateSpace n) (i : Fin (n + 1)) (hi : v
     chartEval v i hi (HomogeneousLocalization.Away.mk (Grading n)
         (isHomogeneous_X ℂ i) d f (by simpa using hf)) =
       eval v f * (v i)⁻¹ ^ d := by
-  change Localization.awayLift (eval₂Hom (RingHom.id ℂ) v) (X i) _
+  have hunit : IsUnit ((eval₂Hom (RingHom.id ℂ) v) (X i)) :=
+    isUnit_iff_ne_zero.mpr (by simpa using hi)
+  change Localization.awayLift (eval₂Hom (RingHom.id ℂ) v) (X i) hunit
     (Localization.mk f ⟨X i ^ d, ⟨d, rfl⟩⟩) = _
   rw [Localization.awayLift_mk (eval₂Hom (RingHom.id ℂ) v) (X i) f (v i)⁻¹]
   simpa using mul_inv_cancel₀ hi
