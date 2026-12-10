@@ -48,6 +48,7 @@ private theorem inverse_base (n : ℕ) :
   pullback.lift_fst _ _ _
 
 /-- These two projective spaces have inverse comparison morphisms as schemes. -/
+set_option backward.isDefEq.respectTransparency.types false in
 noncomputable def comparisonIso (n : ℕ) : (ambient n).left ≅ OkaProjectiveSpace n ℂ where
   hom := comparison n
   inv := comparisonInverse n
@@ -63,12 +64,10 @@ noncomputable def comparisonIso (n : ℕ) : (ambient n).left ≅ OkaProjectiveSp
         _ = _ := (Category.id_comp _).symm
     · change (comparison n ≫ comparisonInverse n) ≫ integralProjection n =
         𝟙 (ambient n).left ≫ integralProjection n
-      calc
-        _ = comparison n ≫ (comparisonInverse n ≫ integralProjection n) := Category.assoc _ _ _
-        _ = comparison n ≫ ProjectiveSpace.map coefficients :=
-          congrArg (fun f => comparison n ≫ f) (inverse_integral n)
-        _ = integralProjection n := comparison_integral n
-        _ = _ := (Category.id_comp _).symm
+      have h₁ := Category.assoc (comparison n) (comparisonInverse n) (integralProjection n)
+      have h₂ := congrArg (fun f => comparison n ≫ f) (inverse_integral n)
+      have h₃ := comparison_integral n
+      exact h₁.trans (h₂.trans (h₃.trans (Category.id_comp _).symm))
   inv_hom_id := by
     apply (ProjectiveSpace.isPullback_map (n := n) coefficients).hom_ext
     · change (comparisonInverse n ≫ comparison n) ≫ ProjectiveSpace.map coefficients =
@@ -111,12 +110,17 @@ private theorem chartEval_restrict {n : ℕ}
     rw [awayCoordinateEvaluation_mk (hr := isHomogeneous_X (ULift ℤ) j),
       coordinateEvaluationHom_X, pow_one, div_eq_mul_inv]
 
+set_option backward.isDefEq.respectTransparency.types false in
 private theorem chartPoint_toBase {n : ℕ}
     (v : CoordinateSpace n) (i : Fin (n + 1)) (hi : v i ≠ 0) :
     chartPoint v i hi ≫ ProjectiveSpace.toSpec n ℂ = 𝟙 _ := by
   have constants : (chartEval v i hi).comp (awayXBase ℂ i) = RingHom.id ℂ :=
     RingHom.ext fun r => ProjectiveSpace.awayEval_awayXBase (RingHom.id ℂ) v i (by simpa using hi) r
-  rw [chartPoint, ProjectiveSpace.toSpec, Category.assoc, Proj.awayι_toSpecZero_assoc,
+  let hX : (X i : MvPolynomial (Fin (n + 1)) ℂ) ∈ Grading n 1 :=
+    isHomogeneous_X ℂ i
+  change (Spec.map (CommRingCat.ofHom (chartEval v i hi)) ≫
+    Proj.awayι (Grading n) (X i) hX Nat.one_pos) ≫ ProjectiveSpace.toSpec n ℂ = 𝟙 _
+  rw [Category.assoc, ProjectiveSpace.toSpec, Proj.awayι_toSpecZero_assoc,
     ← Spec.map_comp, ← Spec.map_comp]
   change Spec.map (CommRingCat.ofHom ((chartEval v i hi).comp (awayXBase ℂ i))) = 𝟙 _
   rw [constants, CommRingCat.ofHom_id, Spec.map_id]
@@ -129,7 +133,7 @@ theorem vector_comp_comparison {n : ℕ} (v : CoordinateSpace n) (hv : v ≠ 0)
   · rw [Category.assoc, comparison_integral, vectorToProjectiveSpace_toProj,
       chartIntegralProj_eq_chartIntegralProjAt v hv i hi, chartPoint, Category.assoc,
       ProjectiveSpace.awayι_comp_map, ← Category.assoc, ← Spec.map_comp,
-      ← CommRingCat.ofHom_comp, chartEval_restrict] <;> rfl
+      ← CommRingCat.ofHom_comp, chartEval_restrict]; rfl
   · rw [Category.assoc, comparison_base, chartPoint_toBase]
     exact vectorToProjectiveSpace_toBase v hv
 
