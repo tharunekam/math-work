@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      CHECKPOINT: 1cd1ac950bf868f8ecf4402f819f944872d22f40
+      CHECKPOINT: 139d86c475a3bc49ff4b62badf9f57ac3552693b
       WORKER_STATE: research/math-fleet/workers/w9061569/STATE.json
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -95,7 +95,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- "$P"
           test "$(git diff --cached --name-only)" = "$P"
-          git commit -m "W9061569 G22: record verified first-quantized-budget checkpoint"
+          git commit -m "W9061569 G22: record verified paired-surplus-budget checkpoint"
           NEW=$(git rev-parse HEAD)
           test "$(git rev-parse HEAD^)" = "$H"
           test "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" = "$L"
