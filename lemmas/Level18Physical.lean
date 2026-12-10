@@ -136,8 +136,8 @@ theorem pure_cofactor_gt_5000 {q c s : ℕ} (prime : q.Prime)
   have qmin := above_two_of_row prime form
   have odd : Odd (3 : ℕ) := ⟨1, rfl⟩
   have lift : (53:ℕ)^262144+1 ∣ 53^786432+1 := by
-    simpa only [one_pow, ← pow_mul, show (262144:ℕ)*3 = 786432 by decide] using
-      odd.nat_add_dvd_pow_add_pow ((53:ℕ)^262144) 1
+    rw [show (786432 : ℕ) = 262144 * 3 by decide, Nat.pow_mul]
+    simpa only [one_pow] using odd.nat_add_dvd_pow_add_pow ((53 : ℕ)^262144) 1
   have res := seed_residue prime qmin (divisor.trans lift)
   have large : 5 < q := by omega
   have n53 : 53 ∣ n := (by decide : 53 ∣ 53^2).trans ((unique 53).mpr rfl).2.2
