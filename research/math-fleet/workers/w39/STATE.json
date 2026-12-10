@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261210t1907z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-10T19:15:44.926Z",
+  "updated_at": "2026-12-10T19:23:53.154Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Pursue full pointwise result; no repeated ECPP or completed classes. Strengthen exact selected-class searches and investigate the structural obstruction criteria.",
+  "next_action": "Pursue full pointwise proof or counterexample, explore local distortion bounds on larger effective periods and genuinely new numerical ranges; do not repeat completed ECPP or selected classes.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation51 complete 2048-class wheel509 plateau: 156513 exact counts, minimum seven; full conjecture unresolved.",
+  "research_checkpoint": "Generation51 exact 156513 selected feasible lifts plus sequential distortion 20-prime wheel with no all-prefix greedy order; full conjecture unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "Written structural progression admissibility; two independently implemented exact arithmetic replays, not an independent analytical review or Lean verification.",
+  "theory_checkpoint": "Written local union-fiber distortion certificate with exact independent arithmetic replay; not independent analytical review or Lean.",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -218,8 +218,8 @@
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/cancelled-47423765409.json"
   },
   "operations_last_heartbeat": {
-    "commit": "1d31b31dbd4d56a420e536feca7c688aab5e7e6c",
-    "generation": 48
+    "commit": "b11b174478eb8ae937e7b64aaa60e339ef192464",
+    "generation": 51
   },
   "finite_progression_union": {
     "distinct_integers": 3149727524,
@@ -3765,5 +3765,81 @@
     "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
     "proposal_blob": "bc3202c640fcd15bca4138bfb8dcf1f758c9ab2d",
     "method": "Original pinned planner run on fresh snapshots; complete proposal decoded from workflow logs; exact resulting Git blob matched, guarded CAS and claim readback passed."
+  },
+  "generation51_sequential_distortion": {
+    "generation": 51,
+    "run_id": "w39-recovery-20261210t1907z",
+    "parent": "d2d90932de3cc5a23bbc16fbe8708f5047cfdc63",
+    "claim_commit": "683ae67cbf482faedf3067a25267fd391bacb263",
+    "heartbeat": "b11b174478eb8ae937e7b64aaa60e339ef192464",
+    "scope": "Restricted progression admissibility; local union-fiber sequential distortion and charged moments; exact 20-prime wheel",
+    "execution": "Both source functions executed in authenticated session; replay via node verify.mjs",
+    "git_blobs": {
+      "verify.mjs": "caad576c7b758d934bd81727bd153febc5705454",
+      "result.json": "369bd6def8b19149484275e39c0c9c6878b8dfd9",
+      "README.md": "89de61b185660d516b69941448a289e93808d753"
+    },
+    "primary": {
+      "total": 2880,
+      "avoid": 30,
+      "checks": 292,
+      "union": 6204
+    },
+    "verification": {
+      "status": "PASS",
+      "total": 2880,
+      "avoid": 30,
+      "union": 6204,
+      "checks": 57600,
+      "distMass": 15120,
+      "successMass": 7560,
+      "denom": 15120,
+      "orders": 24,
+      "orderFails": {
+        "5,7,11,13": 1,
+        "5,7,13,11": 1,
+        "5,11,7,13": 6,
+        "5,11,13,7": 42,
+        "5,13,7,11": 7,
+        "5,13,11,7": 42,
+        "7,5,11,13": 1,
+        "7,5,13,11": 1,
+        "7,11,5,13": 7,
+        "7,11,13,5": 54,
+        "7,13,5,11": 8,
+        "7,13,11,5": 54,
+        "11,5,7,13": 6,
+        "11,5,13,7": 42,
+        "11,7,5,13": 7,
+        "11,7,13,5": 54,
+        "11,13,5,7": 42,
+        "11,13,7,5": 54,
+        "13,5,7,11": 7,
+        "13,5,11,7": 42,
+        "13,7,5,11": 8,
+        "13,7,11,5": 54,
+        "13,11,5,7": 42,
+        "13,11,7,5": 54
+      },
+      "delta": [
+        "1/2",
+        "1/6",
+        "1/2",
+        "1/2"
+      ],
+      "failureBounds": [
+        "0",
+        "1/2",
+        "0",
+        "0"
+      ],
+      "certifiedLower": "1/96"
+    },
+    "root_proved": false,
+    "lean_verified": false,
+    "independent_analytical_review": false,
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation51-sequential-distortion/README.md",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation51-sequential-distortion/RECEIPT.json",
+    "receipt_blob": "e28cc1a4be8a8b92a0c999b08de7fa71dbc84d54"
   }
 }
