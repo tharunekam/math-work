@@ -1,0 +1,19 @@
+// Independent audit: fast doubling, central binomial Catalans, residue buckets,
+// first twelve prime bases (Sorenson--Webster 2017); replay every feasible lift.
+#include <algorithm>
+#include <cassert>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <map>
+#include <thread>
+#include <vector>
+#include <boost/multiprecision/cpp_int.hpp>
+using U=uint64_t; using B=__uint128_t; using Big=boost::multiprecision::cpp_int;
+constexpr unsigned P=2039;
+std::pair<Big,Big> fib(unsigned n){if(!n)return {0,1};auto[a,b]=fib(n/2);Big c=a*(2*b-a),d=a*a+b*b;return n%2?std::pair<Big,Big>{d,c+d}:std::pair<Big,Big>{c,d};}
+Big cat(unsigned t){Big v=1;for(unsigned j=1;j<=t;j++){v*=t+j;assert(v%j==0);v/=j;}assert(v%(t+1)==0);return v/(t+1);}
+bool prime(U n){assert(n>P&&n%2&&n<(1ULL<<63));U d=n-1;unsigned k=0;while(!(d%2)){d/=2;k++;}for(U a:{2,3,5,7,11,13,17,19,23,29,31,37}){U x=1;for(int j=63-__builtin_clzll(d);j>=0;j--){x=B(x)*x%n;if((d>>j)&1)x=B(x)*a%n;}if(x==1||x==n-1)continue;bool ok=false;for(unsigned j=1;j<k;j++){x=B(x)*x%n;if(x==n-1){ok=true;break;}}if(!ok)return false;}return true;}
+struct Row{U n;unsigned tests;std::vector<U> shifts;};
+int main(int argc,char**argv){assert(argc==3); unsigned shard=std::stoul(argv[1]),parts=std::stoul(argv[2]);assert(parts>0&&shard<parts);std::ifstream cl("classes.tsv");U lo,hi,M;unsigned C,H;cl>>lo>>hi>>M>>C>>H;assert(lo>=8000000000000000001ULL&&hi<=8999999999999999999ULL&&lo<=hi);std::vector<U>classes(C);for(U&r:classes){cl>>r;assert(r<M);}assert(cl&&std::is_sorted(classes.begin(),classes.end())&&std::adjacent_find(classes.begin(),classes.end())==classes.end());std::vector<U>f,c,h;for(unsigned s=2;;s++){Big v=fib(s).first;if(v>hi)break;f.push_back(v.convert_to<U>());}for(unsigned t=1;;t++){Big v=cat(t);if(v>hi)break;c.push_back(v.convert_to<U>());}std::map<U,unsigned> mult;for(U a:f)for(U b:c)if(B(a)+b+3<=hi){assert(B(a)+b+3<=lo);mult[a+b]++;}for(auto[d,k]:mult)h.push_back(d);assert(h.size()==H&&lo-h.back()>P);std::vector<bool>sieve(P+1,true);sieve[0]=sieve[1]=false;for(unsigned p=2;p*p<=P;p++)if(sieve[p])for(unsigned i=p*p;i<=P;i+=p)sieve[i]=false;std::vector<unsigned>ps;std::vector<std::vector<std::vector<unsigned>>>bucket;U mod=1;for(unsigned p=2;p<=P;p++)if(sieve[p]){ps.push_back(p);if(p<=43)mod*=p;std::vector<std::vector<unsigned>> b(p);for(unsigned i=0;i<h.size();i++)b[h[i]%p].push_back(i);bucket.push_back(std::move(b));}assert(M==mod);unsigned begin=C*shard/parts,end=C*(shard+1)/parts;std::vector<std::vector<Row>> rows(end-begin);std::thread ts[4];for(unsigned t=0;t<4;t++)ts[t]=std::thread([&,t]{for(unsigned k=begin+t;k<end;k+=4){U r=classes[k];U n=lo+((r+M-lo%M)%M);for(;n<=hi;n+=M){std::vector<uint8_t>blocked(H);for(unsigned j=0;j<ps.size();j++)for(unsigned i:bucket[j][n%ps[j]])blocked[i]=1;Row row{n,0,{}};for(unsigned i=0;i<H;i++)if(!blocked[i]){row.tests++;if(prime(n-h[i]))row.shifts.push_back(h[i]);}rows[k-begin].push_back(std::move(row));}}});for(auto&t:ts)t.join();std::ofstream out("audit-"+std::to_string(shard)+".tsv");U count=0,tests=0,witnesses=0,triples=0;unsigned mn=999,minidx=999;std::map<unsigned,U>hist;std::vector<U>mins;for(auto&v:rows)for(auto&row:v){U n=row.n;unsigned k=row.tests,j=row.shifts.size();out<<n<<'\t'<<k<<'\t'<<j;unsigned indexed=0;for(U x:row.shifts){indexed+=mult.at(x);out<<'\t'<<x;}out<<'\n';count++;tests+=k;witnesses+=j;triples+=indexed;minidx=std::min(minidx,indexed);hist[j]++;if(j<mn){mn=j;mins.clear();}if(j==mn)mins.push_back(n);}out.close();assert(out.good());std::cout<<"PASS shard="<<shard<<" targets="<<count<<" tests="<<tests<<" distinct_prime_witnesses="<<witnesses<<" indexed_triples="<<triples<<" min_distinct="<<mn<<" min_indexed="<<minidx<<" shifts="<<H<<" classes="<<C<<'\n';std::cout<<"histogram";for(auto[k,v]:hist)std::cout<<' '<<k<<':'<<v;std::cout<<"\nminimizers";for(U n:mins)std::cout<<' '<<n;std::cout<<'\n';
+}

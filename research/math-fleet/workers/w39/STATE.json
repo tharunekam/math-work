@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261210t2006z",
+  "run_id": "w39-recovery-20261210t2107z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-10T20:20:53.634Z",
+  "updated_at": "2026-12-10T21:14:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 52,
-  "operations_claim_commit": "784d52211b03ab03373aa7737fd4ff695cf3660e",
+  "operations_generation": 53,
+  "operations_claim_commit": "f9716eddc06338219bab93edc2562bb361e1955f",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Pursue complete pointwise proof or counterexample. Explore projected first-failure guards in nonredundant coupled-period families and genuinely new numerical ranges; do not repeat ECPP or completed classes.",
+  "next_action": "Seek full pointwise proof/counterexample; exploit the six-witness minimizers and new exact search directions. Do not repeat completed classes or ECPP resource envelopes.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation52 exact 169257 selected lifts plus guarded first-failure theorem and exact 20-prime wheel; full conjecture unresolved.",
+  "research_checkpoint": "Generation53 exact census of 405043 selected lifts; two six-triple minimizers; no counterexample, root unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -4039,5 +4039,204 @@
     "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation52-guarded-first-failure/README.md",
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation52-guarded-first-failure/RECEIPT.json",
     "receipt_blob": "d3773234cb6bba08a949bb745eeba87ebf510df9"
+  },
+  "generation53_complete_wheel2039": {
+    "generation": 53,
+    "run_id": "w39-recovery-20261210t2107z",
+    "claim_commit": "f9716eddc06338219bab93edc2562bb361e1955f",
+    "parent": "090b7ae38ea0201bc2f1489a245a14914458be2b",
+    "scope": "All feasible lifts of 8192 selected CRT classes; not entire enclosing interval and not the full conjecture",
+    "interval": [
+      "8353057846896079236",
+      "8999999999999999999"
+    ],
+    "modulus": "13082761331670030",
+    "beam_width_per_parity": 4096,
+    "classes": 8192,
+    "shifts": 3175,
+    "prime_wheel": 2039,
+    "targets": 405043,
+    "tests_per_implementation": 44581039,
+    "distinct_prime_witness_occurrences": 13935209,
+    "indexed_triples": 13970870,
+    "min_distinct": 6,
+    "min_indexed": 6,
+    "counterexamples": 0,
+    "minimizers": [
+      {
+        "n": "8469140055543993475",
+        "witnesses": [
+          [
+            7,
+            1,
+            "8469140055543993461"
+          ],
+          [
+            46,
+            7,
+            "8469140053707681143"
+          ],
+          [
+            52,
+            3,
+            "8469140022592713371"
+          ],
+          [
+            54,
+            6,
+            "8469139969276422071"
+          ],
+          [
+            75,
+            24,
+            "8467027280561868101"
+          ],
+          [
+            77,
+            31,
+            "8449067479803881809"
+          ]
+        ]
+      },
+      {
+        "n": "8592712445450368885",
+        "witnesses": [
+          [
+            6,
+            11,
+            "8592712445450310091"
+          ],
+          [
+            24,
+            17,
+            "8592712445320677727"
+          ],
+          [
+            38,
+            15,
+            "8592712445401585871"
+          ],
+          [
+            41,
+            3,
+            "8592712445284788739"
+          ],
+          [
+            60,
+            10,
+            "8592710897441596169"
+          ],
+          [
+            75,
+            5,
+            "8590600960372390793"
+          ]
+        ]
+      }
+    ],
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "commands": [
+      "g++ -O3 -std=c++20 -pthread -Wall -Wextra search.cpp -o search",
+      "/usr/bin/time -p -o search.time ./search > search.log",
+      "g++ -O3 -std=c++20 -pthread -Wall -Wextra audit.cpp -o audit",
+      "for i in 0 1 2 3; do /usr/bin/time -p -o audit-$i.time ./audit $i 4 > audit-$i.log; done",
+      "cat audit-{0,1,2,3}.tsv | cmp primary.tsv -"
+    ],
+    "exit_status": "all final commands successful; initial unsharded audit timed out during output; discarded and reran all four disjoint shards",
+    "wall_seconds": {
+      "primary": 22.91,
+      "audit": [
+        8.13,
+        8.56,
+        8.55,
+        8.25
+      ]
+    },
+    "audit_shards": [
+      {
+        "shard": 0,
+        "targets": 100352,
+        "tests": 11067691,
+        "witnesses": 3459156,
+        "triples": 3467981,
+        "min": 7
+      },
+      {
+        "shard": 1,
+        "targets": 100449,
+        "tests": 11072996,
+        "witnesses": 3462290,
+        "triples": 3471307,
+        "min": 6
+      },
+      {
+        "shard": 2,
+        "targets": 102400,
+        "tests": 11204503,
+        "witnesses": 3503775,
+        "triples": 3512691,
+        "min": 7
+      },
+      {
+        "shard": 3,
+        "targets": 101842,
+        "tests": 11235849,
+        "witnesses": 3509988,
+        "triples": 3518891,
+        "min": 6
+      }
+    ],
+    "raw_classes_bytes": 140347,
+    "raw_stream_bytes": 196511038,
+    "raw_stream_uploaded": false,
+    "sha256": {
+      "search.cpp": "8af03c3bb2db5fc1c4611dc400b2580e13ad15bb8e7235a614a8a07b0a9ae568",
+      "audit.cpp": "5721dbd8db4f2096d0efbcae2c8adaed64b4fe2bfb779998594bebfb892ca92b",
+      "search.log": "cea4a381fdb805f14be7420d0bf93f21fabe577e706df88d28db5978451943d1",
+      "search.time": "9dc95109b25a9fa6107a846e6a0774f8114671e1becfdfd7c017e8a00663acb8",
+      "classes.tsv": "93cf54d02504c7a7e04ea73a586db6118f9566e6cfe620117cdc9aa59dbd652a",
+      "primary.tsv": "666b2c9fcfb999484e133a2f9db3746767716ff13d17cde9e09e366d147f696e",
+      "concatenated_audit.tsv": "666b2c9fcfb999484e133a2f9db3746767716ff13d17cde9e09e366d147f696e",
+      "audit-0.tsv": "b7710a1c2cbb324c8e3e44868f6503d6e4c43d153c3501e1090568fe65830852",
+      "audit-1.tsv": "82c9bea53cfa73fe67bec48f9140007e8e10e630d22ed924c7390d41b82d48d8",
+      "audit-2.tsv": "783041012ec97e8a82a86c5e1be67633239f613fefff2eb22c96f8f28df8ee7e",
+      "audit-3.tsv": "9225042930c483dd38004c9dc9d1ad9eadf08b4af4356aeee9c8032b0c728ed6",
+      "audit-0.log": "1746b09e973863c689d7cae1a784e60d56337486f0bb52b3eb16e091c301d2e4",
+      "audit-1.log": "c2d880d5cbe9f434069b6fa9aacd1985a30395e462588625d4af9227f542058f",
+      "audit-2.log": "ac588cf672b53996e9e2662e430e6da47a2e6154f56ffd604a932f4100dff90d",
+      "audit-3.log": "47519ac69ad4675ee4481726600cdfe0eafc45c69433e218bbdab1ea61b8edd6",
+      "audit-0.time": "de3c5635ebc6f6e0d3933aba1cf73ffaf85bcb04166daecc34e3b3d76deae3b8",
+      "audit-1.time": "1f56b1b59389e88528f7ad5bb0d5e902575b99b67895fa1a68b5081574d695c6",
+      "audit-2.time": "e77907286781c1473ec9219c6c02ff213ba67b2d12f291f37494ca6d23bc0033",
+      "audit-3.time": "9297118196e627534e7a269c4ab9b8fe6c3436707875134f34a3a87ccacc752c"
+    },
+    "git_blobs": {
+      "search.cpp": "4c81da08bdccae8b4d2418a660748b160025dbae",
+      "audit.cpp": "79b800779982213d141ad05061a6e7ca0642886a"
+    },
+    "root_proved": false,
+    "lean_verified": false,
+    "registered_statement_blob": "0272067ceb5dbe22f40398c65439db9d639994f3",
+    "prior_art": "Adapted W39 g52 b60b9fcf266bc10857e080e315346bfb17753f1c; deterministic twelve-base audit Sorenson–Webster Math. Comp. 86 (2017) 985–1003",
+    "ecpp_reconciled": {
+      "run": 47459347080,
+      "all_ten_jobs_success": true,
+      "artifact": 15907222993,
+      "digest": "68e67f6cf371cb70e4816e0aa987419ca45166565800587f90a83313a00d4f39",
+      "registered_kernel_log": "W39Chain.actual_registered_positive",
+      "scope": "one concrete target; digest metadata checked, bytes not redownloaded"
+    },
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation53-complete-wheel2039/RECEIPT.json",
+    "receipt_blob": "46a68a5c58544dd4fa272eaebe42fa5627668b8d"
+  },
+  "recovery_generation53": {
+    "claim_commit": "f9716eddc06338219bab93edc2562bb361e1955f",
+    "planner_run": 48647842101,
+    "planner_job": 149514768700,
+    "original_planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+    "expected_head": "0bc40fa47387fbee6bbded7eabd80031fbdb27b0",
+    "expected_blob": "b327424c98d313125ac2af4e90ce7250dceb98a2",
+    "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+    "proposal_blob": "0a4a41643f5015b52eaec468123a66d465dc300d"
   }
 }
