@@ -1,7 +1,7 @@
 {
-  "schema": 1,
+  "schema": 2,
   "session_id": "sess-20261210-010820-87e9",
-  "observed_utc": "2026-12-10T01:24:25Z",
+  "observed_utc": "2026-12-10T01:54:51Z",
   "harness_commit": "aba867b04e320ed1031b8c0406976c06255abaa6",
   "parent_commit": "4bf62ac507cea4a0da19cb501f70f601bd290b6d",
   "branch": "swarm/problem-oeis-a154258.R1.H2.R1.H2",
@@ -9,8 +9,8 @@
   "run_url": "https://github.com/tharunekam/math-work/actions/runs/48447680568",
   "job_id": 148815519473,
   "job_name": "replay",
-  "status": "queued",
-  "conclusion": null,
+  "status": "completed",
+  "conclusion": "success",
   "run_attempt": 1,
   "expected_artifact": "a154258-87e9-stock-48447680568-1",
   "independent_harness_review": "PASS",
@@ -21,7 +21,7 @@
     "YAML parse",
     "single job and exact branch/path trigger"
   ],
-  "stock_checker_accepted": false,
+  "stock_checker_accepted": true,
   "canonical_acceptance": false,
   "original_candidate": {
     "repository": "tharunekam/open-math-agents",
@@ -81,5 +81,42 @@
     "formal_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
     "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
   },
-  "scope": "Verify the unchanged existing A154258 reduction only. The two sieve hypotheses and root conjecture remain open. No BSD source participates; no duplicate upstream PR or workflow run."
+  "scope": "Verify the unchanged existing A154258 reduction only. The two sieve hypotheses and root conjecture remain open. No BSD source participates; no duplicate upstream PR or workflow run.",
+  "initial_observation": {
+    "observed_utc": "2026-12-10T01:24:25Z",
+    "status": "queued",
+    "conclusion": null,
+    "stock_checker_accepted": false
+  },
+  "result": {
+    "raw_receipt": "verification/a154258-220573/session-87e9/archive-48447680568/receipt.json",
+    "raw_verdict": "verification/a154258-220573/session-87e9/archive-48447680568/verdict.json",
+    "archive_directory": "verification/a154258-220573/session-87e9/archive-48447680568",
+    "prerequisite_exit_code": 0,
+    "prerequisite_seconds": 16.812,
+    "stock_exit_code": 0,
+    "stock_seconds": 9.135,
+    "verdict": "accepted",
+    "type": "reduction",
+    "theorem": "OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main",
+    "target": "OMA.R_oeis_a154258_R1_H2_R1.H2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "warning": "Original canonical root statement declaration uses sorry; raw prebuild warning preserved. Candidate source unchanged."
+  },
+  "artifact": {
+    "id": 16356535346,
+    "url": "https://github.com/tharunekam/math-work/actions/runs/48447680568/artifacts/16356535346",
+    "bytes": 75242,
+    "zip_sha256": "fd1773ea5d845579a44c6d2b98e2fdd756545f4ddd758bf5b6bc2d316dc24e89",
+    "zip_git_blob": "3ca461c2bc126f84674f21fc204e3c96778bd229",
+    "raw_receipt_sha256": "06ad17fb677d1e4ca6e4b0f7619dce886a0d946e3e5f97d1323c0bb21955c92d",
+    "checksums_verified": 70,
+    "original_files": 71,
+    "exact_text_mirrors": 18
+  },
+  "verification_scope_status": "Replay and durable archive complete; existing upstream PR remains under official review."
 }

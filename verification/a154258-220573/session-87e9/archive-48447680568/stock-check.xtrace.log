@@ -1,0 +1,376 @@
++ set -uo pipefail
++ [[ 0 != 0 ]]
++ FILE=reductions/oeis-a154258.R1.H2.R1.H2.R1.lean
++++ dirname tools/check.sh
+++ cd tools/..
+++ pwd
++ ROOT=/home/runner/work/math-work/math-work/upstream
++ '[' -n /home/runner/work/math-work/math-work/replay-results/verdict.json ']'
++++ dirname /home/runner/work/math-work/math-work/replay-results/verdict.json
+++ cd /home/runner/work/math-work/math-work/replay-results
+++ pwd
+++ basename /home/runner/work/math-work/math-work/replay-results/verdict.json
++ OUT=/home/runner/work/math-work/math-work/replay-results/verdict.json
++ FC=/home/runner/work/math-work/math-work/formal
++ T0=1796866639.545144
++ T0=1796866639545144
++ T_AT=1796866639545144
++ T_PHASE=lint
++ T_DONE=
++ trap '[ -z "$T0" ] || { lap; T_PHASE=total T_AT=$T0; lap; printf "check times:%s\n" "$T_DONE" >&2; }' EXIT
++ [[ '' == --batch-lint-result ]]
+++ python3 -I /home/runner/work/math-work/math-work/upstream/tools/lint.py reductions/oeis-a154258.R1.H2.R1.H2.R1.lean /home/runner/work/math-work/math-work/upstream/data/catalog.json
++ LINT='{"file": "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean", "type": "reduction", "problem": "oeis-a154258.R1.H2.R1.H2.R1", "hypotheses": ["∀ n : ℕ, 450 < n → ∃ m r s t : ℕ,\n    m^2 ≤ n ∧ n < (m+1)^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n    (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n    ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d", "∀ n m i j : ℕ, 450 < n → m.Prime → n < (m+1)^2 → 1 < i → 1 < j →\n    (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) → m^2 + Nat.fib i + Nat.fib j^2 = n →\n    ∃ r s t : ℕ, r ≠ m^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n      (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n      ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d"], "module": "OMAReductions.R_oeis_a154258_R1_H2_R1_H2_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main", "imports": "OMAReductions.R_oeis_a154258_R1_H2_R1", "errors": [], "target": "OMA.R_oeis_a154258_R1_H2_R1.H2", "prerequisite": "reductions/oeis-a154258.R1.H2.R1.lean", "needsReduction": "oeis-a154258.R1.H2.R1"}'
++ LINT_OK=0
++ '[' 0 -ne 0 ']'
++ [[ '' == --batch-lint-only ]]
++ lap prepare
++ '[' -n 1796866639545144 ']'
++ local now=1796866639814729 c
++ c=27
++ printf -v c %s=%d.%02d lint 0 27
++ T_DONE+=' lint=0.27'
++ T_PHASE=prepare
++ T_AT=1796866639814729
++ '[' -n '' ']'
+++ field imports
+++ python3 -I -c 'import json,sys;print(json.loads(sys.argv[1])[sys.argv[2]])' '{"file": "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean", "type": "reduction", "problem": "oeis-a154258.R1.H2.R1.H2.R1", "hypotheses": ["∀ n : ℕ, 450 < n → ∃ m r s t : ℕ,\n    m^2 ≤ n ∧ n < (m+1)^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n    (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n    ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d", "∀ n m i j : ℕ, 450 < n → m.Prime → n < (m+1)^2 → 1 < i → 1 < j →\n    (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) → m^2 + Nat.fib i + Nat.fib j^2 = n →\n    ∃ r s t : ℕ, r ≠ m^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n      (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n      ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d"], "module": "OMAReductions.R_oeis_a154258_R1_H2_R1_H2_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main", "imports": "OMAReductions.R_oeis_a154258_R1_H2_R1", "errors": [], "target": "OMA.R_oeis_a154258_R1_H2_R1.H2", "prerequisite": "reductions/oeis-a154258.R1.H2.R1.lean", "needsReduction": "oeis-a154258.R1.H2.R1"}' imports
++ MODULE=OMAReductions.R_oeis_a154258_R1_H2_R1
+++ field theorem
+++ python3 -I -c 'import json,sys;print(json.loads(sys.argv[1])[sys.argv[2]])' '{"file": "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean", "type": "reduction", "problem": "oeis-a154258.R1.H2.R1.H2.R1", "hypotheses": ["∀ n : ℕ, 450 < n → ∃ m r s t : ℕ,\n    m^2 ≤ n ∧ n < (m+1)^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n    (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n    ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d", "∀ n m i j : ℕ, 450 < n → m.Prime → n < (m+1)^2 → 1 < i → 1 < j →\n    (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) → m^2 + Nat.fib i + Nat.fib j^2 = n →\n    ∃ r s t : ℕ, r ≠ m^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n      (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n      ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d"], "module": "OMAReductions.R_oeis_a154258_R1_H2_R1_H2_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main", "imports": "OMAReductions.R_oeis_a154258_R1_H2_R1", "errors": [], "target": "OMA.R_oeis_a154258_R1_H2_R1.H2", "prerequisite": "reductions/oeis-a154258.R1.H2.R1.lean", "needsReduction": "oeis-a154258.R1.H2.R1"}' theorem
++ THM=OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main
+++ python3 -I -c 'import json;print(json.load(open("/home/runner/work/math-work/math-work/upstream/data/catalog.json"))["meta"]["upstreamCommit"])'
++ WANT=9097e2f90e66d2f6244209cb1c07f7120d17ec53
+++ git -C /home/runner/work/math-work/math-work/formal rev-parse HEAD
++ HAVE=9097e2f90e66d2f6244209cb1c07f7120d17ec53
++ '[' 9097e2f90e66d2f6244209cb1c07f7120d17ec53 = 9097e2f90e66d2f6244209cb1c07f7120d17ec53 ']'
++ cd /home/runner/work/math-work/math-work/formal
++ configure_library reductions OMAReductions
++ local source=/home/runner/work/math-work/math-work/upstream/reductions library=OMAReductions
++ [[ -d /home/runner/work/math-work/math-work/upstream/reductions ]]
++ mkdir -p OMAReductions
++ python3 -I -c '
+import sys
+lib = sys.argv[1]
+opts = "leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }"
+globs = "globs = [\"%s.+\"]" % lib
+text = open("lakefile.toml", encoding="utf-8").read()
+if "name = \"%s\"" % lib not in text:
+    text += "\n[[lean_lib]]\nname = \"%s\"\n%s\n%s\n" % (lib, globs, opts)
+elif globs + "\n" + opts not in text:
+    text = text.replace(globs + "\n", globs + "\n" + opts + "\n", 1)
+else:
+    sys.exit(0)
+open("lakefile.toml", "w", encoding="utf-8").write(text)
+' OMAReductions
++ configure_library statements OMAStatements
++ local source=/home/runner/work/math-work/math-work/upstream/statements library=OMAStatements
++ [[ -d /home/runner/work/math-work/math-work/upstream/statements ]]
++ mkdir -p OMAStatements
++ python3 -I -c '
+import sys
+lib = sys.argv[1]
+opts = "leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }"
+globs = "globs = [\"%s.+\"]" % lib
+text = open("lakefile.toml", encoding="utf-8").read()
+if "name = \"%s\"" % lib not in text:
+    text += "\n[[lean_lib]]\nname = \"%s\"\n%s\n%s\n" % (lib, globs, opts)
+elif globs + "\n" + opts not in text:
+    text = text.replace(globs + "\n", globs + "\n" + opts + "\n", 1)
+else:
+    sys.exit(0)
+open("lakefile.toml", "w", encoding="utf-8").write(text)
+' OMAStatements
++ [[ OMAReductions.R_oeis_a154258_R1_H2_R1 != Mathlib ]]
++ [[ OMAReductions.R_oeis_a154258_R1_H2_R1 != FormalConjectures.* ]]
++ lap stage
++ '[' -n 1796866639545144 ']'
++ local now=1796866639945350 c
++ c=13
++ printf -v c %s=%d.%02d prepare 0 13
++ T_DONE+=' prepare=0.13'
++ T_PHASE=stage
++ T_AT=1796866639945350
++ STAGING_ARGS=()
++ [[ '' == 1 ]]
+++ timeout 60 lean --run /home/runner/work/math-work/math-work/upstream/tools/oma_stage.lean /home/runner/work/math-work/math-work/upstream OMAReductions.R_oeis_a154258_R1_H2_R1
++ STAGING_LOG=
+++ field type
+++ python3 -I -c 'import json,sys;print(json.loads(sys.argv[1])[sys.argv[2]])' '{"file": "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean", "type": "reduction", "problem": "oeis-a154258.R1.H2.R1.H2.R1", "hypotheses": ["∀ n : ℕ, 450 < n → ∃ m r s t : ℕ,\n    m^2 ≤ n ∧ n < (m+1)^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n    (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n    ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d", "∀ n m i j : ℕ, 450 < n → m.Prime → n < (m+1)^2 → 1 < i → 1 < j →\n    (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) → m^2 + Nat.fib i + Nat.fib j^2 = n →\n    ∃ r s t : ℕ, r ≠ m^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n      (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n      ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d"], "module": "OMAReductions.R_oeis_a154258_R1_H2_R1_H2_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main", "imports": "OMAReductions.R_oeis_a154258_R1_H2_R1", "errors": [], "target": "OMA.R_oeis_a154258_R1_H2_R1.H2", "prerequisite": "reductions/oeis-a154258.R1.H2.R1.lean", "needsReduction": "oeis-a154258.R1.H2.R1"}' type
++ TYPE=reduction
++ '[' OMAReductions.R_oeis_a154258_R1_H2_R1 '!=' Mathlib ']'
++ lap build
++ '[' -n 1796866639545144 ']'
++ local now=1796866640398711 c
++ c=45
++ printf -v c %s=%d.%02d stage 0 45
++ T_DONE+=' stage=0.45'
++ T_PHASE=build
++ T_AT=1796866640398711
+++ timeout 1200 lake build OMAReductions.R_oeis_a154258_R1_H2_R1
++ LOG='⚠ [8706/8708] Replayed OMAStatements.S_oeis_a154258
+warning: OMAStatements/S_oeis_a154258.lean:25:8: declaration uses `sorry`
+Build completed successfully (8708 jobs).'
++ lap lean
++ '[' -n 1796866639545144 ']'
++ local now=1796866643809701 c
++ c=341
++ printf -v c %s=%d.%02d build 3 41
++ T_DONE+=' build=3.41'
++ T_PHASE=lean
++ T_AT=1796866643809701
++ SUB=OMASubmission_3517.lean
+++ python3 -I -c 'import json,sys;print(" ".join(json.loads(sys.argv[1]).get("skipAxiomsOf") or []))' '{"file": "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean", "type": "reduction", "problem": "oeis-a154258.R1.H2.R1.H2.R1", "hypotheses": ["∀ n : ℕ, 450 < n → ∃ m r s t : ℕ,\n    m^2 ≤ n ∧ n < (m+1)^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n    (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n    ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d", "∀ n m i j : ℕ, 450 < n → m.Prime → n < (m+1)^2 → 1 < i → 1 < j →\n    (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) → m^2 + Nat.fib i + Nat.fib j^2 = n →\n    ∃ r s t : ℕ, r ≠ m^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n      (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n      ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d"], "module": "OMAReductions.R_oeis_a154258_R1_H2_R1_H2_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main", "imports": "OMAReductions.R_oeis_a154258_R1_H2_R1", "errors": [], "target": "OMA.R_oeis_a154258_R1_H2_R1.H2", "prerequisite": "reductions/oeis-a154258.R1.H2.R1.lean", "needsReduction": "oeis-a154258.R1.H2.R1"}'
++ SKIP=
+++ python3 -I -c '
+import json, re, sys
+d = json.loads(sys.argv[1]); t = d.get("target") or ""; th = d.get("theorem") or ""; ty = d.get("type")
+if not t or not th or ty == "statement":
+    sys.exit()
+# Lean names as lint prints them, one component at a time: an identifier (a letter of any script or _, then letters,
+# digits, subscripts, _ \x27 ! ?) or a «escaped» component on one line. Nothing Lean would read as syntax (comments,
+# operators, spaces outside «», numeric components) passes.
+part = r"(?:«[^«»\n\r]+»|(?!\d)[\w\u2080-\u209c\u1d62-\u1d6a\u2c7c][\w\x27!?\u2080-\u209c\u1d62-\u1d6a\u2c7c]*)"
+name = re.compile(r"%s(?:\.%s)*" % (part, part))
+def absolute(n):
+    n = n[len("_root_."):] if n.startswith("_root_.") else n
+    if not name.fullmatch(n):
+        sys.exit("bad name %r" % n)
+    return n
+target = ("@" + absolute(t[len("type_of% @"):])) if t.startswith("type_of% @") else absolute(t)
+th = absolute(th)
+if ty == "reduction":
+    ns = th[: -len(".main")]
+    spec = ["reduction", th, target] + ["%s.H%d" % (ns, i) for i in range(1, len(d.get("hypotheses") or []) + 1)]
+elif d.get("skipAxiomsOf"):
+    spec = ["value", th, target, absolute(d["skipAxiomsOf"][0])]
+elif th.endswith(".disproof"):
+    spec = ["disproof", th, target]
+else:
+    spec = ["proof", th, target]
+print("#oma_guard %s" % " ".join(spec))
+' '{"file": "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean", "type": "reduction", "problem": "oeis-a154258.R1.H2.R1.H2.R1", "hypotheses": ["∀ n : ℕ, 450 < n → ∃ m r s t : ℕ,\n    m^2 ≤ n ∧ n < (m+1)^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n    (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n    ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d", "∀ n m i j : ℕ, 450 < n → m.Prime → n < (m+1)^2 → 1 < i → 1 < j →\n    (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) → m^2 + Nat.fib i + Nat.fib j^2 = n →\n    ∃ r s t : ℕ, r ≠ m^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n      (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n      ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d"], "module": "OMAReductions.R_oeis_a154258_R1_H2_R1_H2_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main", "imports": "OMAReductions.R_oeis_a154258_R1_H2_R1", "errors": [], "target": "OMA.R_oeis_a154258_R1_H2_R1.H2", "prerequisite": "reductions/oeis-a154258.R1.H2.R1.lean", "needsReduction": "oeis-a154258.R1.H2.R1"}'
++ GUARD='#oma_guard reduction OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main OMA.R_oeis_a154258_R1_H2_R1.H2 OMA.R_oeis_a154258_R1_H2_R1_H2_R1.H1 OMA.R_oeis_a154258_R1_H2_R1_H2_R1.H2'
+++ head -c 16 /dev/urandom
+++ od -An -tx1
+++ tr -d ' \n'
++ NONCE=OMA_AUDIT_9f1698fd164bc6d3563192044dd7a7bf
++ ROOT_SKIP=
++ INSERT=
++ '[' -n '#oma_guard reduction OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main OMA.R_oeis_a154258_R1_H2_R1.H2 OMA.R_oeis_a154258_R1_H2_R1_H2_R1.H1 OMA.R_oeis_a154258_R1_H2_R1_H2_R1.H2' ']'
++ INSERT=/home/runner/work/math-work/math-work/upstream/tools/oma_guard.lean
++ '[' -n '' ']'
++ '[' -n /home/runner/work/math-work/math-work/upstream/tools/oma_guard.lean ']'
++ cat /home/runner/work/math-work/math-work/upstream/reductions/oeis-a154258.R1.H2.R1.H2.R1.lean
++ python3 -I -c '
+import re, sys
+src = sys.stdin.buffer.read().decode("utf-8", "surrogateescape")
+# (the `import Lean` of oma_guard.lean is dropped: Lean is imported already, with Mathlib or formal-conjectures)
+audit = "".join(open(f, encoding="utf-8").read() for f in sys.argv[1].split(":") if f)
+audit = re.sub(r"\Aimport Lean\n", "", audit)
+i, end, n = 0, 0, len(src)
+module = re.compile(r"(?:«[^»]*»|[^\s«/-])+")
+while i < n:
+    if src[i] in " \t\r\n":
+        i += 1
+    elif src.startswith("--", i):
+        j = src.find("\n", i)
+        i = n if j < 0 else j + 1
+    elif src.startswith("/-", i):
+        depth, i = 1, i + 2
+        while i < n and depth:
+            if src.startswith("-/", i):
+                depth, i = depth - 1, i + 2
+            elif src.startswith("/-", i):
+                depth, i = depth + 1, i + 2
+            else:
+                i += 1
+        if depth:
+            break
+    elif re.match(r"import(?![\w.\x27!?«])", src[i:i + 7]) and src.startswith("import", i):
+        # `import`, then whitespace and comments (as Lean reads them), then the module name
+        i += 6
+        while i < n:
+            if src[i] in " \t\r\n":
+                i += 1
+            elif src.startswith("--", i):
+                j = src.find("\n", i)
+                i = n if j < 0 else j + 1
+            elif src.startswith("/-", i):
+                depth, i = 1, i + 2
+                while i < n and depth:
+                    if src.startswith("-/", i):
+                        depth, i = depth - 1, i + 2
+                    elif src.startswith("/-", i):
+                        depth, i = depth + 1, i + 2
+                    else:
+                        i += 1
+            else:
+                break
+        m = module.match(src, i)
+        if not m:
+            break
+        i = end = m.end()
+    else:
+        break
+out = src[:end] + "\n" + audit + "\n" + src[end:]
+sys.stdout.buffer.write(out.encode("utf-8", "surrogateescape"))
+# The line the audit goes after, and how many lines it adds: the log shows the line numbers of the submitted file.
+open(sys.argv[2], "w").write("%d %d" % (src[:end].count("\n") + 1, audit.count("\n") + 2))
+' /home/runner/work/math-work/math-work/upstream/tools/oma_guard.lean OMASubmission_3517.lean.lines
++ '[' -n '' ']'
++ printf '\n%s\n#print "%s"\n#print axioms _root_.%s\n' '#oma_guard reduction OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main OMA.R_oeis_a154258_R1_H2_R1.H2 OMA.R_oeis_a154258_R1_H2_R1_H2_R1.H1 OMA.R_oeis_a154258_R1_H2_R1_H2_R1.H2' OMA_AUDIT_9f1698fd164bc6d3563192044dd7a7bf OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main
++ '[' -z /home/runner/work/math-work/math-work/upstream/tools/oma_guard.lean ']'
++ '[' -s OMASubmission_3517.lean.lines ']'
++ OPTS=()
++ case "$TYPE" in
++ OPTS=(-DautoImplicit=false -DrelaxedAutoImplicit=false)
+++ wc -l
++ AUDIT_LINE=248
+++ cat OMASubmission_3517.lean.lines
++ INSERTED='2 127'
++ rm -f OMASubmission_3517.lean.lines
++ ERR=OMASubmission_3517.stderr
+++ timeout 1800 lake env lean --json -DautoImplicit=false -DrelaxedAutoImplicit=false OMASubmission_3517.lean
++ MSGS='{"caption":"","data":"OMA guard: ok","endPos":{"column":164,"line":246},"fileName":"OMASubmission_3517.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":246},"severity":"information"}
+{"caption":"","data":"OMA_AUDIT_9f1698fd164bc6d3563192044dd7a7bf","endPos":{"column":6,"line":247},"fileName":"OMASubmission_3517.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":247},"severity":"information"}
+{"caption":"","data":"'\''OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main'\'' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":248},"fileName":"OMASubmission_3517.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":248},"severity":"information"}'
++ RC=0
++ lap audit
++ '[' -n 1796866639545144 ']'
++ local now=1796866648595904 c
++ c=479
++ printf -v c %s=%d.%02d lean 4 79
++ T_DONE+=' lean=4.79'
++ T_PHASE=audit
++ T_AT=1796866648595904
+++ printf '%s\n' '{"caption":"","data":"OMA guard: ok","endPos":{"column":164,"line":246},"fileName":"OMASubmission_3517.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":246},"severity":"information"}
+{"caption":"","data":"OMA_AUDIT_9f1698fd164bc6d3563192044dd7a7bf","endPos":{"column":6,"line":247},"fileName":"OMASubmission_3517.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":247},"severity":"information"}
+{"caption":"","data":"'\''OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main'\'' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":248},"fileName":"OMASubmission_3517.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":248},"severity":"information"}'
+++ python3 -I -c '
+import json, os, sys
+sub, (after, added) = sys.argv[2], map(int, sys.argv[3].split())
+out = []
+for line in os.fsdecode(sys.stdin.buffer.read()).split("\n"):
+    try:
+        m = json.loads(line)
+        text, sev = m["data"], m["severity"]
+        if m.get("caption"):
+            text = m["caption"] + ":\n" + text
+        if sev != "information":
+            line = m["pos"]["line"]
+            if added and m["fileName"] == sub and line >= after + added:
+                line -= added
+            text = "%s:%d:%d: %s: %s" % (m["fileName"], line, m["pos"]["column"], sev, text)
+    except (ValueError, KeyError, TypeError):
+        text = line
+    out.append(text[:-1] if text.endswith("\n") else text)
+while out and not out[-1]:
+    out.pop()
+try:
+    err = open(sys.argv[1], "rb").read()
+except OSError:
+    err = b""
+if err:
+    out.append(os.fsdecode(err))
+sys.stdout.buffer.write(os.fsencode("\n".join(out)))
+' OMASubmission_3517.stderr OMASubmission_3517.lean '2 127'
++ LOG='OMA guard: ok
+OMA_AUDIT_9f1698fd164bc6d3563192044dd7a7bf
+'\''OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main'\'' depends on axioms: [propext, Classical.choice, Quot.sound]'
++ INFRA=
++ '[' 0 -eq 1 ']'
++ rm -f OMASubmission_3517.lean OMASubmission_3517.stderr
++ '[' -n '' ']'
++ '[' 0 -eq 124 ']'
++ '[' 0 -eq 1 ']'
++ '[' 0 -gt 128 ']'
++ '[' 0 -ne 0 ']'
++ SCAN_RC=0
++ printf '%s\n' 'OMA guard: ok
+OMA_AUDIT_9f1698fd164bc6d3563192044dd7a7bf
+'\''OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main'\'' depends on axioms: [propext, Classical.choice, Quot.sound]'
++ grep -aE '(^|:)[0-9]+:[0-9]+: error'
++ SCAN_RC=1
++ case "$SCAN_RC" in
++ '[' reduction = statement ']'
+++ printf %s '{"caption":"","data":"OMA guard: ok","endPos":{"column":164,"line":246},"fileName":"OMASubmission_3517.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":246},"severity":"information"}
+{"caption":"","data":"OMA_AUDIT_9f1698fd164bc6d3563192044dd7a7bf","endPos":{"column":6,"line":247},"fileName":"OMASubmission_3517.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":247},"severity":"information"}
+{"caption":"","data":"'\''OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main'\'' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":248},"fileName":"OMASubmission_3517.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":248},"severity":"information"}'
++++ '[' -n '#oma_guard reduction OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main OMA.R_oeis_a154258_R1_H2_R1.H2 OMA.R_oeis_a154258_R1_H2_R1_H2_R1.H1 OMA.R_oeis_a154258_R1_H2_R1_H2_R1.H2' ']'
++++ echo 1
+++ python3 -I -c '
+import json, os, re, sys
+lines, thm, nonce, sub = os.fsdecode(sys.stdin.buffer.read()).split("\n"), sys.argv[1], sys.argv[2], sys.argv[3]
+audit_line, guarded = int(sys.argv[4]), sys.argv[5] == "1"
+def message(line):
+    try:
+        m = json.loads(line)
+    except ValueError:
+        return None
+    return m if isinstance(m, dict) and isinstance(m.get("data"), str) else None
+def at(m, line):
+    # an information message of the given line of the compiled file, from the command that starts there
+    pos = m.get("pos")
+    return (m.get("fileName") == sub and m.get("severity") == "information" and not m.get("caption")
+            and isinstance(pos, dict) and pos.get("line") == line and pos.get("column") == 0)
+marks = [i for i, line in enumerate(lines)
+         if (m := message(line)) and m["data"] == nonce and at(m, audit_line - 1)]
+if len(marks) != 1:
+    print("NOAX"); sys.exit()
+# the statement guard (the line before the marker) said ok, in a message of its own line
+if guarded and not any((m := message(line)) and m["data"] == "OMA guard: ok" and at(m, audit_line - 2) for line in lines):
+    print("NOGUARD"); sys.exit()
+# Exactly one report-shaped line after the marker (other messages, such as linter warnings, may come in between),
+# and it is a message of the audit command.
+shaped = re.compile(r"depends? on (any )?axioms")
+reports = [line for line in lines[marks[0] + 1:] if shaped.search((message(line) or {}).get("data", line))]
+if len(reports) != 1:
+    print("NOAX"); sys.exit()
+m = message(reports[0])
+if not m or not at(m, audit_line):
+    print("NOAX"); sys.exit()
+quoted_thm = re.escape("\x27" + thm + "\x27")
+report = m["data"].rstrip()
+if re.fullmatch(quoted_thm + r" does not depend on any axioms", report):
+    print("OK"); sys.exit()
+r = re.fullmatch(quoted_thm + r" depends on axioms: \[([^\]]*)\]", report)
+if not r:
+    print("NOAX"); sys.exit()
+ax = {a.strip() for a in r.group(1).replace("\n", " ").split(",") if a.strip()}
+bad = ax - {"propext", "Classical.choice", "Quot.sound"}
+print("OK" if not bad else "BAD " + ", ".join(sorted(bad)))
+' OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main OMA_AUDIT_9f1698fd164bc6d3563192044dd7a7bf OMASubmission_3517.lean 248 1
++ AX=OK
++ case "$AX" in
++ emit accepted 'kernel accepted; axioms within propext, Classical.choice, Quot.sound' 'OMA guard: ok
+OMA_AUDIT_9f1698fd164bc6d3563192044dd7a7bf
+'\''OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main'\'' depends on axioms: [propext, Classical.choice, Quot.sound]'
++ local 'L=OMA guard: ok
+OMA_AUDIT_9f1698fd164bc6d3563192044dd7a7bf
+'\''OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main'\'' depends on axioms: [propext, Classical.choice, Quot.sound]'
++ '[' 156 -le 6000 ']'
++ python3 -I -c 'import json,sys; d=json.loads(sys.argv[1]); d.update(verdict=sys.argv[2], reason=sys.argv[3], log=sys.argv[4][-6000:]); print(json.dumps(d, ensure_ascii=False))' '{"file": "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean", "type": "reduction", "problem": "oeis-a154258.R1.H2.R1.H2.R1", "hypotheses": ["∀ n : ℕ, 450 < n → ∃ m r s t : ℕ,\n    m^2 ≤ n ∧ n < (m+1)^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n    (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n    ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d", "∀ n m i j : ℕ, 450 < n → m.Prime → n < (m+1)^2 → 1 < i → 1 < j →\n    (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) → m^2 + Nat.fib i + Nat.fib j^2 = n →\n    ∃ r s t : ℕ, r ≠ m^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n      (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n      ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d"], "module": "OMAReductions.R_oeis_a154258_R1_H2_R1_H2_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main", "imports": "OMAReductions.R_oeis_a154258_R1_H2_R1", "errors": [], "target": "OMA.R_oeis_a154258_R1_H2_R1.H2", "prerequisite": "reductions/oeis-a154258.R1.H2.R1.lean", "needsReduction": "oeis-a154258.R1.H2.R1"}' accepted 'kernel accepted; axioms within propext, Classical.choice, Quot.sound' 'OMA guard: ok
+OMA_AUDIT_9f1698fd164bc6d3563192044dd7a7bf
+'\''OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main'\'' depends on axioms: [propext, Classical.choice, Quot.sound]'
++ exit 0
++ '[' -z 1796866639545144 ']'
++ lap
++ '[' -n 1796866639545144 ']'
++ local now=1796866648656984 c
++ c=6
++ printf -v c %s=%d.%02d audit 0 6
++ T_DONE+=' audit=0.06'
++ T_PHASE=
++ T_AT=1796866648656984
++ T_PHASE=total
++ T_AT=1796866639545144
++ lap
++ '[' -n 1796866639545144 ']'
++ local now=1796866648657049 c
++ c=911
++ printf -v c %s=%d.%02d total 9 11
++ T_DONE+=' total=9.11'
++ T_PHASE=
++ T_AT=1796866648657049
++ printf 'check times:%s\n' ' lint=0.27 prepare=0.13 stage=0.45 build=3.41 lean=4.79 audit=0.06 total=9.11'
