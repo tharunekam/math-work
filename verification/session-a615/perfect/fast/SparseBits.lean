@@ -405,7 +405,7 @@ theorem cap_eq (n : ℕ) {b : ℕ} (h : b < 2^35) :
       simp [bits]
     · rw [if_neg hb, ih (lt_of_le_of_lt Nat.and_le_left h)]
       have eq := card_bits_and_sub_one hb h
-      unfold bits
+      change (bits (b &&& (b-1))).card + 1 = (bits b).card at eq
       omega
 
 end Cage70.Strip.Search
