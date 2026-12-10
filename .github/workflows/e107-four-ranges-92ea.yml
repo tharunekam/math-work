@@ -1,0 +1,86 @@
+name: Check four finite ranges of the Erdos 107 certificate
+on:
+  push:
+    branches:
+      - swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2
+    paths:
+      - .github/workflows/e107-four-ranges-92ea.yml
+      - verification/e107-reduced-9538/session-92ea/check.py
+      - verification/e107-reduced-9538/session-92ea/delivery.json
+      - verification/e107-reduced-9538/session-92ea/packet.tar.gz
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4]
+    env:
+      LEAN_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout: verification/e107-reduced-9538/session-92ea
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c6e778012e2186c25834ce22e746123c19c5e7f2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Bind source files and create the clean verification commit
+        run: python3 -I harness/verification/e107-reduced-9538/session-92ea/check.py stage
+      - name: Install the exact official Lean release
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          df -h . > results/disk-before.txt
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check | tee results/release-check.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version | tee results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore the exact Mathlib cache
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          lake exe cache get Mathlib > ../results/cache.log 2>&1 || {
+            tail -40 ../results/cache.log
+            lake exe cache get Mathlib >> ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          }
+          tail -12 ../results/cache.log
+      - name: Run the unchanged checker and independent kernel replay
+        run: python3 -I harness/verification/e107-reduced-9538/session-92ea/check.py check --group ${{ matrix.group }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e107-four-ranges-92ea-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
