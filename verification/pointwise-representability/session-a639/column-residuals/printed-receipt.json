@@ -1,0 +1,381 @@
+{
+  "kind": "core_research_module_kernel_replay",
+  "session": "sess-20261210-0037-a639",
+  "started_utc": "2026-12-10T02:57:39.812358+00:00",
+  "state": "accepted",
+  "official_checker_run": false,
+  "registered_problem_solved": false,
+  "replay_scope": "The final SunColumnResidualsA639 module and all imported constants, including SunThreeColumnsA639, are replayed in one fresh environment by the official Lean leanchecker executable.",
+  "external_verifier": false,
+  "harness_sha256": "f5b8a93c8e906d82f41c9ea6e48732b5ec8f1b73c26d4cabb77ee8791394d3b1",
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/48458961421",
+  "audit_names": [
+    "SunThreeColumnsA639.column_lt",
+    "SunThreeColumnsA639.columns_nodup",
+    "SunThreeColumnsA639.columns_length",
+    "SunThreeColumnsA639.residual_mod",
+    "SunThreeColumnsA639.column_safe",
+    "SunThreeColumnsA639.uniform_columns",
+    "SunColumnResidualsA639.combine_columns",
+    "SunColumnResidualsA639.residual_injective",
+    "SunColumnResidualsA639.distinct_residuals",
+    "SunColumnResidualsA639.parity_residuals"
+  ],
+  "expected_public_theorem_count": 10,
+  "source_order": [
+    "lemmas.SunThreeColumnsA639",
+    "lemmas.SunColumnResidualsA639"
+  ],
+  "allowed_local_imports": {
+    "lemmas.SunThreeColumnsA639": [],
+    "lemmas.SunColumnResidualsA639": [
+      "lemmas.SunThreeColumnsA639"
+    ]
+  },
+  "commands": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "source-commit.stdout",
+      "stderr": "source-commit.stderr",
+      "stdout_sha256": "c22e150cbc6cf34a85c31673c6b892084784e7f6891342d8eef0a8acad8dcc3b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "8c92204ab8631359e9101c5a001fd2d0a2466802:verification/pointwise-representability/session-a639/column-residuals/runner.py"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work",
+      "exit_code": 0,
+      "seconds": 0.104,
+      "stdout": "committed-harness.stdout",
+      "stderr": "committed-harness.stderr",
+      "stdout_sha256": "f5b8a93c8e906d82f41c9ea6e48732b5ec8f1b73c26d4cabb77ee8791394d3b1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "source-tree.stdout",
+      "stderr": "source-tree.stderr",
+      "stdout_sha256": "7db250508f734998a44d1d521464347af93a3e4159517ec592e60d435654cc11",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/sun-receipts/project",
+      "exit_code": 0,
+      "seconds": 0.032,
+      "stdout": "lean-version.stdout",
+      "stderr": "lean-version.stderr",
+      "stdout_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "8c92204ab8631359e9101c5a001fd2d0a2466802:lemmas/SunThreeColumnsA639.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "committed-source-1.stdout",
+      "stderr": "committed-source-1.stderr",
+      "stdout_sha256": "53b2acee44b4902e67b00e21a0c8034e8e9f13d6cab8dee38d17f001a88aae91",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/sun-receipts/project/lemmas/SunThreeColumnsA639.olean",
+        "lemmas/SunThreeColumnsA639.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/sun-receipts/project",
+      "exit_code": 0,
+      "seconds": 0.437,
+      "stdout": "compile-1.stdout",
+      "stderr": "compile-1.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "8c92204ab8631359e9101c5a001fd2d0a2466802:lemmas/SunColumnResidualsA639.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "committed-source-2.stdout",
+      "stderr": "committed-source-2.stderr",
+      "stdout_sha256": "0a133815b802a3c1ed9a03d8692f0a8b605bd1d54c81b33bd1ac23596cf94a3d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/sun-receipts/project/lemmas/SunColumnResidualsA639.olean",
+        "lemmas/SunColumnResidualsA639.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/sun-receipts/project",
+      "exit_code": 0,
+      "seconds": 1.099,
+      "stdout": "compile-2.stdout",
+      "stderr": "compile-2.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-DmaxHeartbeats=4000000",
+        "-DmaxRecDepth=4096",
+        "--json",
+        "SunA639AxiomAudit.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/sun-receipts/project",
+      "exit_code": 0,
+      "seconds": 0.198,
+      "stdout": "named-axiom-audit.stdout",
+      "stderr": "named-axiom-audit.stderr",
+      "stdout_sha256": "3eed5a0817b95089867deab8ea2b82d180fd4447e3bab069a14136531e96838a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/lean-4.33.1-linux/bin/leanchecker",
+        "--fresh",
+        "--verbose",
+        "lemmas.SunColumnResidualsA639"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/sun-receipts/project",
+      "exit_code": 0,
+      "seconds": 44.22,
+      "stdout": "complete-closure-fresh-kernel.stdout",
+      "stderr": "complete-closure-fresh-kernel.stderr",
+      "stdout_sha256": "65682ec398908b3a3cc5127b239171cee08c8dfe1534b26efb84817f4e387488",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "sources": [
+    {
+      "path": "lemmas/SunThreeColumnsA639.lean",
+      "module": "lemmas.SunThreeColumnsA639",
+      "git_blob": "94583576b3ab80f5ae834238effc0b4e64af036f",
+      "sha256": "53b2acee44b4902e67b00e21a0c8034e8e9f13d6cab8dee38d17f001a88aae91",
+      "bytes": 4481,
+      "imports": [
+        "Init"
+      ],
+      "public_theorems": [
+        "SunThreeColumnsA639.column_lt",
+        "SunThreeColumnsA639.columns_nodup",
+        "SunThreeColumnsA639.columns_length",
+        "SunThreeColumnsA639.residual_mod",
+        "SunThreeColumnsA639.column_safe",
+        "SunThreeColumnsA639.uniform_columns"
+      ],
+      "private_theorems": [
+        "SunThreeColumnsA639.count_residues",
+        "SunThreeColumnsA639.subtract_mod"
+      ],
+      "olean_sha256": "0ec4233800a3d59a2f28d2144ffb90196bebab0df0e07effb83f27a059210a0a",
+      "fresh_kernel_replay": "passed_in_final_closure"
+    },
+    {
+      "path": "lemmas/SunColumnResidualsA639.lean",
+      "module": "lemmas.SunColumnResidualsA639",
+      "git_blob": "2c642b97fd8bc3b54511372d00d9cdff508f06dd",
+      "sha256": "0a133815b802a3c1ed9a03d8692f0a8b605bd1d54c81b33bd1ac23596cf94a3d",
+      "bytes": 10151,
+      "imports": [
+        "lemmas.SunThreeColumnsA639"
+      ],
+      "public_theorems": [
+        "SunColumnResidualsA639.combine_columns",
+        "SunColumnResidualsA639.residual_injective",
+        "SunColumnResidualsA639.distinct_residuals",
+        "SunColumnResidualsA639.parity_residuals"
+      ],
+      "private_theorems": [
+        "SunColumnResidualsA639.residue_separates",
+        "SunColumnResidualsA639.residual_class",
+        "SunColumnResidualsA639.offset_fits",
+        "SunColumnResidualsA639.residual_parity"
+      ],
+      "olean_sha256": "24672ad382aa95bab1c1fb614d71c741fb71ed2d622cc60c1e376f97a6aa5ad1",
+      "fresh_kernel_replay": "passed_in_final_closure"
+    }
+  ],
+  "named_axioms": {
+    "SunThreeColumnsA639.column_lt": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunThreeColumnsA639.column_lt' depends on axioms: [propext, Quot.sound]",
+      "type_messages": [
+        "@SunThreeColumnsA639.column_lt : ∀ {n β d : Nat}, d ∈ SunThreeColumnsA639.columns n β → d < 9"
+      ]
+    },
+    "SunThreeColumnsA639.columns_nodup": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunThreeColumnsA639.columns_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "SunThreeColumnsA639.columns_nodup : ∀ (n β : Nat), (SunThreeColumnsA639.columns n β).Nodup"
+      ]
+    },
+    "SunThreeColumnsA639.columns_length": {
+      "axioms": [
+        "propext"
+      ],
+      "report": "'SunThreeColumnsA639.columns_length' depends on axioms: [propext]",
+      "type_messages": [
+        "SunThreeColumnsA639.columns_length : ∀ (n β : Nat),\n  β = 1 ∨ β = 4 → (SunThreeColumnsA639.columns n β).length = if n % 3 = 1 then 2 else 9"
+      ]
+    },
+    "SunThreeColumnsA639.residual_mod": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunThreeColumnsA639.residual_mod' depends on axioms: [propext, Quot.sound]",
+      "type_messages": [
+        "SunThreeColumnsA639.residual_mod : ∀ (n α β b d : Nat),\n  2 ≤ b → α * 9 ^ b + β * 25 ^ d ≤ n → (n - (α * 9 ^ b + β * 25 ^ d)) % 27 = SunThreeColumnsA639.residue (n % 27) β d"
+      ]
+    },
+    "SunThreeColumnsA639.column_safe": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunThreeColumnsA639.column_safe' depends on axioms: [propext, Quot.sound]",
+      "type_messages": [
+        "@SunThreeColumnsA639.column_safe : ∀ {n β d : Nat},\n  d ∈ SunThreeColumnsA639.columns n β →\n    ∀ (α b : Nat),\n      2 ≤ b →\n        α * 9 ^ b + β * 25 ^ d ≤ n →\n          have r := n - (α * 9 ^ b + β * 25 ^ d);\n          ¬3 ∣ r ∨ 9 ∣ r ∧ ¬27 ∣ r"
+      ]
+    },
+    "SunThreeColumnsA639.uniform_columns": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunThreeColumnsA639.uniform_columns' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "SunThreeColumnsA639.uniform_columns : ∀ (n β : Nat),\n  β = 1 ∨ β = 4 →\n    ∃ ds,\n      ds.Nodup ∧\n        (ds.length = if n % 3 = 1 then 2 else 9) ∧\n          ∀ (d : Nat),\n            d ∈ ds →\n              d < 9 ∧\n                ∀ (α b : Nat),\n                  2 ≤ b →\n                    α * 9 ^ b + β * 25 ^ d ≤ n →\n                      have r := n - (α * 9 ^ b + β * 25 ^ d);\n                      ¬3 ∣ r ∨ 9 ∣ r ∧ ¬27 ∣ r"
+      ]
+    },
+    "SunColumnResidualsA639.combine_columns": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunColumnResidualsA639.combine_columns' depends on axioms: [propext, Quot.sound]",
+      "type_messages": [
+        "SunColumnResidualsA639.combine_columns : ∀ (ds : List Nat) (R : Nat) (Good : Nat → Nat → Prop)\n  (value : Nat → Nat → Nat),\n  ds.Nodup →\n    (∀ (d : Nat), d ∈ ds → ∃ bs, bs.Nodup ∧ R ≤ bs.length ∧ ∀ (b : Nat), b ∈ bs → Good d b) →\n      (∀ (d : Nat),\n          d ∈ ds →\n            ∀ (b : Nat),\n              Good d b → ∀ (e : Nat), e ∈ ds → ∀ (c : Nat), Good e c → value d b = value e c → d = e ∧ b = c) →\n        ∃ rs, rs.Nodup ∧ ds.length * R ≤ rs.length ∧ ∀ (r : Nat), r ∈ rs → ∃ d, d ∈ ds ∧ ∃ b, Good d b ∧ value d b = r"
+      ]
+    },
+    "SunColumnResidualsA639.residual_injective": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunColumnResidualsA639.residual_injective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunColumnResidualsA639.residual_injective : ∀ {n α β d e b c : Nat},\n  α = 1 ∨ α = 4 →\n    β = 1 ∨ β = 4 →\n      d < 9 →\n        e < 9 →\n          0 < SunColumnResidualsA639.residual n α β d b →\n            0 < SunColumnResidualsA639.residual n α β e c →\n              SunColumnResidualsA639.residual n α β d b = SunColumnResidualsA639.residual n α β e c → d = e ∧ b = c"
+      ]
+    },
+    "SunColumnResidualsA639.distinct_residuals": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunColumnResidualsA639.distinct_residuals' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunColumnResidualsA639.distinct_residuals : ∀ {n M R α β : Nat} (P : Nat → Prop),\n  α = 1 ∨ α = 4 →\n    β = 1 ∨ β = 4 →\n      (∀ (d : Nat), d ∈ SunThreeColumnsA639.columns n β → SunColumnResidualsA639.HasColumn P n M R α β d) →\n        ∃ rs,\n          rs.Nodup ∧\n            (if n % 3 = 1 then 2 else 9) * R ≤ rs.length ∧\n              ∀ (r : Nat),\n                r ∈ rs →\n                  0 < r ∧ (¬3 ∣ r ∨ 9 ∣ r ∧ ¬27 ∣ r) ∧ P r ∧ ∃ b d, b < M ∧ d < 9 ∧ n = r + α * 9 ^ (b + 2) + β * 25 ^ d"
+      ]
+    },
+    "SunColumnResidualsA639.parity_residuals": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "report": "'SunColumnResidualsA639.parity_residuals' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "type_messages": [
+        "@SunColumnResidualsA639.parity_residuals : ∀ {n M R : Nat} (P : Nat → Prop),\n  11 ≤ M →\n    n % 4 ≠ 0 →\n      8 * 9 ^ (M + 1) < n →\n        (∀ (α β d : Nat),\n            α = 1 ∨ α = 4 →\n              β = 1 ∨ β = 4 →\n                d < 9 → α * 9 ^ (M + 1) + β * 25 ^ d < n → SunColumnResidualsA639.HasColumn P n M R α β d) →\n          ∃ a c,\n            a ≤ 1 ∧\n              c ≤ 1 ∧\n                ∃ rs,\n                  rs.Nodup ∧\n                    (if n % 3 = 1 then 2 else 9) * R ≤ rs.length ∧\n                      ∀ (r : Nat),\n                        r ∈ rs →\n                          0 < r ∧\n                            r % 4 = 1 ∧\n                              (¬3 ∣ r ∨ 9 ∣ r ∧ ¬27 ∣ r) ∧\n                                P r ∧ ∃ b d, b < M ∧ d < 9 ∧ n = r + 4 ^ a * 9 ^ (b + 2) + 4 ^ c * 25 ^ d"
+      ]
+    }
+  },
+  "source_commit": "8c92204ab8631359e9101c5a001fd2d0a2466802",
+  "harness_git_blob": "39574d5d43de05ea60614531826502620e0982ae",
+  "source_tree": "393da4c9925672fa596bb3ac3afd6fcb4b69a15e",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "leanchecker_binary_sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0",
+  "lean_release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "compiler_flags": [
+    "-j1",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-DmaxHeartbeats=4000000",
+    "-DmaxRecDepth=4096"
+  ],
+  "lean_path": "/home/runner/work/math-work/math-work/sun-receipts/project",
+  "fresh_kernel_root": "lemmas.SunColumnResidualsA639",
+  "compiled_objects": {
+    "lemmas/SunColumnResidualsA639.olean": "24672ad382aa95bab1c1fb614d71c741fb71ed2d622cc60c1e376f97a6aa5ad1",
+    "lemmas/SunThreeColumnsA639.olean": "0ec4233800a3d59a2f28d2144ffb90196bebab0df0e07effb83f27a059210a0a"
+  },
+  "finished_utc": "2026-12-10T02:58:26.204090+00:00"
+}

@@ -1,0 +1,112 @@
+name: Sun column residual aggregation a639
+
+on:
+  push:
+    branches:
+      - swarm/problem-OeisA308734.conjecture
+    paths:
+      - lemmas/SunThreeColumnsA639.lean
+      - lemmas/SunColumnResidualsA639.lean
+      - verification/pointwise-representability/session-a639/column-residuals/runner.py
+      - .github/workflows/sun-column-residuals-a639.yml
+
+concurrency:
+  group: sun-column-residuals-a639
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  core-kernel:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SUN_AUDIT_NAMES: >-
+        SunThreeColumnsA639.column_lt
+        SunThreeColumnsA639.columns_nodup
+        SunThreeColumnsA639.columns_length
+        SunThreeColumnsA639.residual_mod
+        SunThreeColumnsA639.column_safe
+        SunThreeColumnsA639.uniform_columns
+        SunColumnResidualsA639.combine_columns
+        SunColumnResidualsA639.residual_injective
+        SunColumnResidualsA639.distinct_residuals
+        SunColumnResidualsA639.parity_residuals
+    steps:
+      - name: Check out the exact session proof and verifier files
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            /lemmas/SunThreeColumnsA639.lean
+            /lemmas/SunColumnResidualsA639.lean
+            /verification/pointwise-representability/session-a639/column-residuals/runner.py
+          sparse-checkout-cone-mode: false
+      - name: Validate the runner and bind the exact source commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p sun-receipts
+          python3 -m py_compile verification/pointwise-representability/session-a639/column-residuals/runner.py
+          git rev-parse HEAD > sun-receipts/harness-commit.txt
+          sha256sum lemmas/SunThreeColumnsA639.lean lemmas/SunColumnResidualsA639.lean verification/pointwise-representability/session-a639/column-residuals/runner.py > sun-receipts/source-sha256.txt
+      - name: Install SHA256-pinned Lean 4.33.1 and leanchecker
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee sun-receipts/install.stdout) 2> >(tee sun-receipts/install.stderr >&2)
+          curl --fail --location --retry 4 --max-time 600 \
+            --output "$RUNNER_TEMP/sun-lean.tar.zst" \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 \
+            "$RUNNER_TEMP/sun-lean.tar.zst" | sha256sum --check -
+          tar --zstd -xf "$RUNNER_TEMP/sun-lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/sun-lean.tar.zst"
+          test -x "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          test -x "$RUNNER_TEMP/lean-4.33.1-linux/bin/leanchecker"
+      - name: Compile with fatal warnings then replay every declaration from a fresh kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 verification/pointwise-representability/session-a639/column-residuals/runner.py \
+            --lean-root "$RUNNER_TEMP/lean-4.33.1-linux" \
+            --checkout "$GITHUB_WORKSPACE" \
+            --results "$GITHUB_WORKSPACE/sun-receipts"
+      - name: Preserve full source, objects, axiom audits and replay logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sun-column-residuals-a639
+          path: sun-receipts
+          if-no-files-found: error
+          retention-days: 30
+      - name: Require all complete core checks
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          with open("sun-receipts/receipt.json") as source:
+              receipt = json.load(source)
+          expected_sources = ["lemmas.SunThreeColumnsA639", "lemmas.SunColumnResidualsA639"]
+          assert receipt["state"] == "accepted"
+          assert [entry["module"] for entry in receipt["sources"]] == expected_sources
+          assert receipt["source_order"] == expected_sources
+          assert receipt["fresh_kernel_root"] == expected_sources[-1]
+          assert all(entry["fresh_kernel_replay"] == "passed_in_final_closure" for entry in receipt["sources"])
+          assert receipt["expected_public_theorem_count"] == 10
+          assert len(receipt["audit_names"]) == 10
+          assert set(receipt["named_axioms"]) == set(receipt["audit_names"])
+          assert all(c["exit_code"] == 0 for c in receipt["commands"])
+          assert receipt["sources"][0]["git_blob"] == "94583576b3ab80f5ae834238effc0b4e64af036f"
+          assert receipt["sources"][1]["git_blob"] == "2c642b97fd8bc3b54511372d00d9cdff508f06dd"
+          assert receipt["sources"][1]["sha256"] == "0a133815b802a3c1ed9a03d8692f0a8b605bd1d54c81b33bd1ac23596cf94a3d"
+          assert len(receipt["commands"]) == 10
+          assert receipt["external_verifier"] is False
+          assert receipt["registered_problem_solved"] is False
+          assert receipt["official_checker_run"] is False
+          PY
+
