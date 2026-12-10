@@ -1,6 +1,6 @@
 # Numeric restoration from the original eligible schedule
 
-Session `sess-20261210-010820-87e9`. Source candidate; the final ten-module check is pending. No native acceptance is inferred from review or queue position.
+Session `sess-20261210-010820-87e9`. Source candidate; [ten-module run 48456956025](https://github.com/tharunekam/math-work/actions/runs/48456956025) at `32dc3e2a0d3b883d4eb7bb97bb05b547e2b8f596` started and remains pending. No native acceptance is inferred from review or queue position.
 
 ## Exact result and remaining inputs
 
@@ -24,3 +24,9 @@ Review source commit `847743eecf5ab29391e4fbfb63a7a2ffc2a09091`, integration blo
 In the exact checkout, use the authenticated full Lean 4.33.1 archive pinned in the manifest. Run `python3 verification/pointwise-representability/session-87e9/integration/verify.py --lean-root /path/to/lean --checkout /path/to/checkout --results /path/to/empty-directory`. If a dependency fails or is killed, preserve the partial receipt and use its owner's verified revision when available. Do not replace the table, weaken gates or infer acceptance from an earlier partial run.
 
 Original 91c7b2 mathematics; counting, schedule certificate, forwarding import and seed interfaces a639; decoder, eligibility and one-step arithmetic a62e; reverse assembly and reached-parent integration 87e9. Prime/order semantics 062e and W105 root ownership preserved.
+
+## Independent numerical examples
+
+[Reproducible script](sample.mjs) and [exact output](sample-results.json) replay the original rows and full schedule for two assignments: zero and a nonconstant prime-indexed function whose values can exceed the row modulus. Each example selects 735 distinct bounded seeds, follows one varying allowed digit per reached seed and stage, checks the final numbers against all 575 rows, and recovers the digits and seeds in the original deletion order. The script also exhausts all digits for the first reached parent at every stage and checks the multiplicity-preserving charge budget.
+
+The two examples produced 1,470 outputs in total, with distinctness checked within each example. All 845,250 final comparisons and 339,570 recovered digits passed. They do not enumerate the enormous product family or prove the universal theorem. From the repository root run `node verification/pointwise-representability/session-87e9/integration/sample.mjs`.
