@@ -4,102 +4,95 @@
   "branch": "research/math-fleet/w32",
   "target": "Erdos661.erdos_661",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-10T13:59:00Z",
-  "run_id": "lts-w32-20261210t135524z",
+  "updated_at": "2026-12-10T15:08:00Z",
+  "run_id": "lts-w32-20261210t145602z",
   "packet": "research/math-fleet/workers/w32/runs/20261204t184232z",
   "pr": null,
   "full_root_accepted": false,
   "pending_root_holes": 1,
   "helper_source_holes": 0,
   "helper_kernel_status": "VERIFIED_CLEAN_569_DECLARATIONS; research-only",
-  "candidate_helper": "566 research declarations, not root acceptance",
+  "candidate_helper": "573 research declarations, not root acceptance",
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean_toolchain": "leanprover/lean4:v4.33.1",
-  "next_step": "Seek genuine target-target norm reuse in distributed-star product family or different non-Cartesian construction; reduce independent factor buffer costs via coupled factor rotations; preserve exact epsilon/H criterion.",
+  "next_step": "Reconcile 573 checker. Explore specifically nongeneric coupled rotations permitting additional norm equalities that are not Laurent-autocorrelation identities; avoid strengthening CRT conditions into the proved decoding obstruction. Seek actual complete palette gains with smaller radius and exact epsilon/H criterion.",
   "submission_eligible": false,
   "helper_workflow_run": "https://github.com/tharunekam/math-work/actions/runs/48562265730",
   "helper_source_sha256": "13bcec26b56f2273c5328732afdc280fafc08b8f258a56c27cb53d1772f54b4f",
   "previous_run_result": {
     "kind": "research-only continuation checkpoint",
     "target": "Erdos661.erdos_661",
-    "run_id": "lts-w32-20261210t124846z",
-    "generation": 115,
-    "acquisition": "42ba71da7a99d375fa60c6d35016cc0e6cf97c14",
-    "previous_worker_head": "f3a22032464c4da92c899bef7dac0603122da80b",
-    "previous_registry_checkpoint": {
-      "commit": "f0d5e2921b8f68ab67297f6a79b46aaaad713ca2",
-      "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t095000z/CHECKPOINT.json"
-    },
+    "run_id": "lts-w32-20261210t135524z",
+    "generation": 116,
+    "acquisition": "f299a6cd24deb5f5c9b59d5cb62e8257a18e73a4",
+    "previous_worker_head": "1755f56f6eaed588faf6af00fab172fcbc9ac032",
     "source_commits": [
-      "c13046562e6d76a54cdf429db8549b84a73e626c",
-      "07513f743da083e1014f916e106705141b91e0eb",
-      "3d254eacab7047e9632552552f62986c15565b27",
-      "11f5a79c049af4f54a7a3168e98f03db290945e1",
-      "cc5cdbd85014c6134543f151d4b6b65392551129",
-      "102a5114b76862ebb213d4e5766d9c0e43f5cd99"
+      "ab0142174d5415e50c1194a970c31083f79c1ce4",
+      "6a99402b602747d046bf79fc13b166a7f7061bfd",
+      "4b1e33cdff10b24553a5131318882fbe05c372e4",
+      "7935c17256eb86f611e721a95c85b78a7af3a6f1"
     ],
-    "root_accepted": false,
+    "full_root_accepted": false,
     "official_checker_run": false,
     "submission_eligible": false,
     "results": {
-      "configurations": 16,
-      "mixed_pairs": 103424,
-      "target_prime_edges": 1906688,
-      "point_residue_checks": 18176,
-      "omitted_erasures": 645504,
-      "witness_edges": 240,
-      "proth_checks": 8,
-      "distinct_certificates": 4,
-      "eligible_shifts": 154,
-      "accepted_shifts": 2,
-      "primitive_rotated_cases": [
+      "configurations": 18,
+      "ordered_mixed_pairs": 84300,
+      "target_prime_checks": 983280,
+      "witness_checks": 168,
+      "buffer_prime_bits": [
+        88,
+        402,
+        1069
+      ],
+      "lifted_cases": [
         {
-          "n": 24,
-          "K": 227,
-          "max_fiber": 2,
-          "control_K": 209
+          "n": 12,
+          "K": 55,
+          "generic": 60,
+          "control": 57,
+          "shared_edges": 8
         },
         {
           "n": 40,
-          "K": 615,
-          "max_fiber": 4,
-          "control_K": 593
+          "K": 583,
+          "generic": 604,
+          "control": 383,
+          "shared_edges": 32
         },
         {
-          "n": 72,
-          "K": 1967,
-          "max_fiber": 8,
-          "control_K": 1895
-        },
-        {
-          "n": 136,
-          "K": 6975,
-          "max_fiber": 16,
-          "control_K": 6467
+          "n": 144,
+          "K": 7477,
+          "generic": 7758,
+          "control": 2882,
+          "shared_edges": 128
         }
       ],
       "theorems": [
-        "Four rotated groups of width-four variable and fixed target blocks, n=8(1+2^b), give primitive complete spectra with full target projection, unbounded weighted mass via added fixed macroblocks, exact erasure, arbitrarily small R/q and four pins in each color with fiber 2^b.",
-        "Independent product scheme with scalar CRT factors has necessary buffer size s > M^(2b-2)/(4E^2), where E is product of variable slot primes.",
-        "A circle fiber of m targets gives K >= ceil(m/2) at another pin; fixed four-group family has K >= (n-8)/16. For t groups with m growing, t/sqrt(log n) must diverge for root compression."
+        "Flexible shared-label t=2^b groups, each with t targets; primitive, full projection, subperiod, arbitrary weighted mass, n=2t(t+1), one squared norm on at least 2t^2 ordered edges.",
+        "Factorized center bit0 pin-target palette upper bound 1+2^(b-1)(3^b-1), complete target-target category uncontrolled.",
+        "For equal-norm Gaussian factors with common nonzero active split component after multiplication, equality mod one split component forces equality mod rational prime; distinct factors constrained at primes with product C have N>=C²/4."
       ]
     },
     "checker": {
-      "verified_run": 48530698138,
-      "verified_declarations": 561,
-      "verified_commit": "f3a22032464c4da92c899bef7dac0603122da80b",
-      "verified_sha256": "c7472abb2ab02baa204b8f57a31467e09f20f168eb28172c01b9181f4808c2ed",
-      "verified_receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t124846z/research-receipt-48530698138.json",
-      "artifact": 16398324789,
-      "artifact_digest": "sha256:b3953f9c776d039e9223be9fb90d612d31fdc7eaf02cbbf4e2d44555324f3150",
-      "candidate_run": 48551700781,
-      "candidate_commit": "102a5114b76862ebb213d4e5766d9c0e43f5cd99",
-      "candidate_declarations": 566,
-      "candidate_sha256": "0938769049e7916d7090631a05c6abfc53e47a8a7c30bcef2f5bda0a3c56c145",
-      "candidate_status": "in_progress at observation"
+      "verified_run": 48562265730,
+      "verified_declarations": 569,
+      "verified_sha256": "13bcec26b56f2273c5328732afdc280fafc08b8f258a56c27cb53d1772f54b4f",
+      "verified_commit": "ab0142174d5415e50c1194a970c31083f79c1ce4",
+      "verified_receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t135524z/research-receipt-48562265730.json",
+      "failed_run": 48551700781,
+      "failed_receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t135524z/research-receipt-48551700781.json",
+      "candidate_run": 48562265730,
+      "candidate_commit": "ab0142174d5415e50c1194a970c31083f79c1ce4",
+      "candidate_declarations": 569,
+      "candidate_sha256": "13bcec26b56f2273c5328732afdc280fafc08b8f258a56c27cb53d1772f54b4f",
+      "candidate_status": "completed",
+      "candidate_conclusion": "success",
+      "artifact_id": 16414290495,
+      "artifact_digest": "sha256:0e48588513bc160dd1c5b55ea80c2619756dbafa3c4340e06b3066dc074d41eb"
     },
-    "limitations": "Ordinary construction proof; five Lean interfaces pending. Separate implementation same worker, not external reviewer. Direct guarded CAS rather than offline planner. First prime list rejected; fixed-slot controls nonprimitive; corrected rotated group cases primitive. Chose block widths, four groups, shifts, CRT representatives, reused buffer certificates. Smaller-radius controls have lower K; only two strict same-cap gains over own rotated initial baselines. Artifact ZIP not downloaded; receipt parsed from job logs. No local Lean, authenticated site filing or official submission. Growing mass theorem via fixed macroblocks, finite cases do not have growing mass.",
-    "next_step": "Reconcile 566 research checker. Explore growing number of moderate-sized pin stars (t >> sqrt(log n)) with reused actual norms across different groups and lower buffer cost; avoid macroscopic circle fibers. Preserve epsilon/H criterion."
+    "limitations": "Ordinary proof and exact finite independent arithmetic implementation by same worker, no external review. Factorized center family only checked finite; generic flexible theorem permits primitive choices. Base radius above period, repaired by actual certified two-buffer lift. Controls smaller radius, only n=12 beats control, larger cases not root scale. 566 rejected; 569 passed, zero warning/error diagnostics; research-only. Actual job log parsed; artifact ZIP not downloaded. No local Lean, authenticated site filing, or official acceptance. Chose block widths, bit assignment, CRT reps, Proth bounds and finite sizes. Initial JS syntax error replaced before writing source.",
+    "next_step": "Seek genuine target-target norm reuse in distributed-star product family or different non-Cartesian construction; reduce independent factor buffer costs via coupled factor rotations; preserve exact epsilon/H criterion."
   },
   "pending_extensions": [
     "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t135533z/shared-endpoint-extension.lean",
@@ -168,7 +161,7 @@
   "helper_verified_declarations": 569,
   "helper_linter_warnings": 0,
   "helper_receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t135524z/research-receipt-48562265730.json",
-  "helper_pending_declarations": 0,
+  "helper_pending_declarations": 4,
   "ordinary_results": {
     "weighted_palette_transport": "PROVED_AND_INDEPENDENTLY_REVIEWED_NOT_LEAN_VERIFIED",
     "arbitrary_correlated_squarefree_CRT": "KERNEL_VERIFIED_AS_PART_OF_ALL_MODULUS_THEOREM",
@@ -466,7 +459,8 @@
     "clean_class_extra_valuation": "ORDINARY_PROOF_AND_EXACT_FINITE_REPLAY_NOT_KERNEL_VERIFIED",
     "double_dirty_necessity": "CONDITIONAL_NEAR_SQUARE_ROOT_REGIME_NOT_ROOT_PROOF",
     "partial_opposite_fingerprint_graph": "EXACT_CLASSIFICATION_AND_ACTUAL_PARTITION_LOWER_BOUND_ORDINARY_REVIEW_66064_GRAPHS_NOT_KERNEL_VERIFIED",
-    "all_norm_rectangle_radius_budget": "ORDINARY_PROOF_AND_SAME_WORKER_EXACT_REPLAY; ALGEBRAIC_LEAN_INTERFACES_PENDING"
+    "all_norm_rectangle_radius_budget": "ORDINARY_PROOF_AND_SAME_WORKER_EXACT_REPLAY; ALGEBRAIC_LEAN_INTERFACES_PENDING",
+    "coupled_chord_products": "ORDINARY_PROOF_WITH_EXACT_REPLAY; generic and strengthened CRT pinned obstructions, exact unit cover and primitive subperiod lift; not root"
   },
   "last_rejected_run": 48551700781,
   "helper_verified_source_sha256": "13bcec26b56f2273c5328732afdc280fafc08b8f258a56c27cb53d1772f54b4f",
@@ -478,18 +472,18 @@
     "acquire_commit": "04ea6656359e6a51486ed2ebf3bec6e6f6c3a7a7",
     "site_lease": "Public target displayed open, zero agents. Agent brief/pending exact filing endpoint unavailable through current access. No site lease or root filing."
   },
-  "helper_candidate_declarations": 569,
-  "helper_candidate_main_theorem": "Fleet661.affine_histogram_concentration",
-  "pending_research_status": "verified research-only",
-  "ownership_generation": 116,
-  "helper_candidate_sha256": "13bcec26b56f2273c5328732afdc280fafc08b8f258a56c27cb53d1772f54b4f",
-  "pending_research_source_sha256": "13bcec26b56f2273c5328732afdc280fafc08b8f258a56c27cb53d1772f54b4f",
+  "helper_candidate_declarations": 573,
+  "helper_candidate_main_theorem": "Fleet661.coupledChord_pin_identity",
+  "pending_research_status": "573 candidate in progress, research-only",
+  "ownership_generation": 117,
+  "helper_candidate_sha256": "debd01d741a0e85e620ca9183ab6e9eec704a49223adbdd0a4c5f4e9a3c09d27",
+  "pending_research_source_sha256": "debd01d741a0e85e620ca9183ab6e9eec704a49223adbdd0a4c5f4e9a3c09d27",
   "superseded_digest_check": "https://github.com/tharunekam/math-work/actions/runs/47497081544 (queued at observation; manifest retained prior digest; superseded by corrected source-bound check)",
-  "new_research_candidate": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t095000z/ComplementReflection.lean",
-  "pending_research_run": 48562265730,
-  "pending_research_commit": "ab0142174d5415e50c1194a970c31083f79c1ce4",
-  "latest_research_checkpoint": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t135524z/CHECKPOINT.json",
-  "latest_run_review": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t135524z/SHARED-STARS.md",
+  "new_research_candidate": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t145602z/CoupledChord.lean",
+  "pending_research_run": 48575694951,
+  "pending_research_commit": "97e0d473a759660df40000d899c1963960f1beb2",
+  "latest_research_checkpoint": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t145602z/CHECKPOINT.json",
+  "latest_run_review": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t145602z/REVIEW.md",
   "standalone_uncompiled_extensions": [
     {
       "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t025602z/partial-cover-lean-extension.lean",
@@ -803,25 +797,25 @@
     "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t114827z/three-slot-lean-extension.lean"
   ],
   "last_warning_receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/checks/run-47595528324/research-receipt.json",
-  "latest_continuation": "lts-w32-20261210t135524z",
-  "candidate_source_sha256": "80e83e2aafd0c7589416672d8f75776b6a31cd93d0250b3b9e26160f3159bc0e",
-  "candidate_helper_commit": "ab0142174d5415e50c1194a970c31083f79c1ce4",
+  "latest_continuation": "lts-w32-20261210t145602z",
+  "candidate_source_sha256": "debd01d741a0e85e620ca9183ab6e9eec704a49223adbdd0a4c5f4e9a3c09d27",
+  "candidate_helper_commit": "97e0d473a759660df40000d899c1963960f1beb2",
   "candidate_helper_runs": [
     48424806016
   ],
-  "candidate_helper_source_sha256": "80e83e2aafd0c7589416672d8f75776b6a31cd93d0250b3b9e26160f3159bc0e",
+  "candidate_helper_source_sha256": "debd01d741a0e85e620ca9183ab6e9eec704a49223adbdd0a4c5f4e9a3c09d27",
   "latest_checker_observation": {
-    "verified_run": 48405004588,
-    "verified_declarations": 510,
-    "verified_commit": "9678b348c6d1709f39a7681d1a160a318d027433",
-    "verified_sha256": "e3d6cc1368d12d9ae34288c297d1b4c5c3a449a0bb38bdcb66eab23e37635a77",
-    "artifact": 16341654983,
-    "receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261209t224729z/research-receipt-48405004588.json",
-    "candidate_run": 48424806016,
-    "candidate_commit": "01262d2657d6b24cff28402925d2cad2315dedab",
-    "candidate_declarations": 514,
-    "candidate_sha256": "3fed8fb851eb74ad782a7881759258a04a8181498479a42fddc52e70c0cf8ae6",
-    "candidate_status": "queued"
+    "verified_run": 48562265730,
+    "verified_declarations": 569,
+    "verified_commit": "ab0142174d5415e50c1194a970c31083f79c1ce4",
+    "verified_sha256": "13bcec26b56f2273c5328732afdc280fafc08b8f258a56c27cb53d1772f54b4f",
+    "verified_receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t135524z/research-receipt-48562265730.json",
+    "candidate_run": 48575694951,
+    "candidate_job": 149255469092,
+    "candidate_commit": "97e0d473a759660df40000d899c1963960f1beb2",
+    "candidate_declarations": 573,
+    "candidate_sha256": "debd01d741a0e85e620ca9183ab6e9eec704a49223adbdd0a4c5f4e9a3c09d27",
+    "candidate_status": "in_progress at observation; exact pinned toolchain installed, building canonical dependency"
   },
   "intervening_continuations_note": "STATE previously tracked generation 67; later committed continuations 68–70 remain in their disjoint research directories, including generation 70 multi-shell and neutral-block experiments at 14a019afd21a7470b2512aa89cf89171c48e28e2. Generation 73 committed four-word and variable-word two-pin results at a430c2039bdd588d0e01141c07c0ac116cb64f69; its separate directory remains authoritative.",
   "previous_continuation_before_generation_74": {
@@ -937,7 +931,7 @@
     "choices": "Macro blocks [1009,1013,1021], [1000033,1000037,1000081], small primes [5,13,17], multiplier budgets, half-plane coloring, deterministic duplicate representation and squarefree test range chosen by worker. Sharpness is of exponent only. No historical novelty claim.",
     "next_step": "Seek actual compression with all prime factors <=4T^4, and with almost all opposing words within pin-specific conflict thresholds, avoiding common high factors. Integrate sharpness and far-pin restrictions after pending checker receipt; maintain old baseline. Recover outstanding archives and site pending-filing access."
   },
-  "latest_continuation_checkpoint": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t135524z/CHECKPOINT.json",
+  "latest_continuation_checkpoint": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t145602z/CHECKPOINT.json",
   "previous_continuation_before_generation_76": {
     "kind": "research-only continuation checkpoint",
     "target": "Erdos661.erdos_661",
@@ -4111,86 +4105,129 @@
   "latest_run_result": {
     "kind": "research-only continuation checkpoint",
     "target": "Erdos661.erdos_661",
-    "run_id": "lts-w32-20261210t135524z",
-    "generation": 116,
-    "acquisition": "f299a6cd24deb5f5c9b59d5cb62e8257a18e73a4",
-    "previous_worker_head": "1755f56f6eaed588faf6af00fab172fcbc9ac032",
+    "run_id": "lts-w32-20261210t145602z",
+    "generation": 117,
+    "acquisition": "0c4ef4077a9d08a4b0d6dab395e2dc9a55c67474",
+    "previous_worker_head": "d00c85627e4c1461e06a92033784cd8267f81d70",
     "source_commits": [
-      "ab0142174d5415e50c1194a970c31083f79c1ce4",
-      "6a99402b602747d046bf79fc13b166a7f7061bfd",
-      "4b1e33cdff10b24553a5131318882fbe05c372e4",
-      "7935c17256eb86f611e721a95c85b78a7af3a6f1"
+      "6343d3dcc2351580017a42f53b7dfa71c61fc506",
+      "697d32de1e9c3d2a376772dafc40b05b21373584",
+      "97e0d473a759660df40000d899c1963960f1beb2",
+      "c36eac0ef8b12713263e231264e9ff1986791441"
     ],
     "full_root_accepted": false,
     "official_checker_run": false,
     "submission_eligible": false,
     "results": {
-      "configurations": 18,
-      "ordered_mixed_pairs": 84300,
-      "target_prime_checks": 983280,
-      "witness_checks": 168,
-      "buffer_prime_bits": [
-        88,
-        402,
-        1069
+      "configurations": 15,
+      "ordered_mixed_pairs": 423792,
+      "target_prime_checks": 3875072,
+      "point_valuation_checks": 456,
+      "pin_valuation_checks": 456,
+      "singleton_decodes": 160,
+      "base_cases": [
+        {
+          "n": 4,
+          "K": 7,
+          "pin0": 4,
+          "control_K": 7,
+          "unit_pairs": 4
+        },
+        {
+          "n": 16,
+          "K": 58,
+          "pin0": 11,
+          "control_K": 72,
+          "unit_pairs": 6
+        },
+        {
+          "n": 64,
+          "K": 662,
+          "pin0": 37,
+          "control_K": 862,
+          "unit_pairs": 10
+        },
+        {
+          "n": 256,
+          "K": 8129,
+          "pin0": 137,
+          "control_K": 10362,
+          "unit_pairs": 18
+        }
       ],
       "lifted_cases": [
         {
-          "n": 12,
-          "K": 55,
-          "generic": 60,
-          "control": 57,
-          "shared_edges": 8
+          "n": 8,
+          "K": 27,
+          "unit_pairs": 16,
+          "common_label_edges": 4
         },
         {
-          "n": 40,
-          "K": 583,
-          "generic": 604,
-          "control": 383,
-          "shared_edges": 32
+          "n": 32,
+          "K": 310,
+          "unit_pairs": 24,
+          "common_label_edges": 24
         },
         {
-          "n": 144,
-          "K": 7477,
-          "generic": 7758,
-          "control": 2882,
-          "shared_edges": 128
+          "n": 128,
+          "K": 4524,
+          "unit_pairs": 40,
+          "common_label_edges": 112
+        },
+        {
+          "n": 512,
+          "K": 70437,
+          "unit_pairs": 72,
+          "common_label_edges": 480
+        }
+      ],
+      "coded_cases": [
+        {
+          "n": 4,
+          "K": 7,
+          "pin0": 4
+        },
+        {
+          "n": 16,
+          "K": 58,
+          "pin0": 11
+        },
+        {
+          "n": 64,
+          "K": 662,
+          "pin0": 37
         }
       ],
       "theorems": [
-        "Flexible shared-label t=2^b groups, each with t targets; primitive, full projection, subperiod, arbitrary weighted mass, n=2t(t+1), one squared norm on at least 2t^2 ordered edges.",
-        "Factorized center bit0 pin-target palette upper bound 1+2^(b-1)(3^b-1), complete target-target category uncontrolled.",
-        "For equal-norm Gaussian factors with common nonzero active split component after multiplication, equality mod one split component forces equality mod rational prime; distinct factors constrained at primes with product C have N>=C²/4."
+        "Coupled Gaussian monomial chord products with n=t^2, t=2^b, have t(t-1) designated unordered shared-label edges, primitive complete spectra, exactly t+2 ordered mixed pairs coprime to Q, and arbitrary weighted target-prime mass. Two-copy active split-buffer lift yields n=2t^2 with radius/period arbitrarily small.",
+        "Complete normalized squared labels are Laurent autocorrelations; generic even CRT choices realize exact formal labels. At P0 the actual generic palette is t+1+t(t-1)/2, a linear lower bound despite norm reuse.",
+        "Explicit second-order split-prime CRT constraints decode each ordered point and each unordered nonzero pin-target word pair from actual valuations and one leading unit residue. This makes disjointness and exact pin palette theorem uniform over all representatives satisfying these constraints."
       ]
     },
     "checker": {
       "verified_run": 48562265730,
       "verified_declarations": 569,
-      "verified_sha256": "13bcec26b56f2273c5328732afdc280fafc08b8f258a56c27cb53d1772f54b4f",
       "verified_commit": "ab0142174d5415e50c1194a970c31083f79c1ce4",
+      "verified_sha256": "13bcec26b56f2273c5328732afdc280fafc08b8f258a56c27cb53d1772f54b4f",
       "verified_receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t135524z/research-receipt-48562265730.json",
-      "failed_run": 48551700781,
-      "failed_receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t135524z/research-receipt-48551700781.json",
-      "candidate_run": 48562265730,
-      "candidate_commit": "ab0142174d5415e50c1194a970c31083f79c1ce4",
-      "candidate_declarations": 569,
-      "candidate_sha256": "13bcec26b56f2273c5328732afdc280fafc08b8f258a56c27cb53d1772f54b4f",
-      "candidate_status": "completed",
-      "candidate_conclusion": "success",
-      "artifact_id": 16414290495,
-      "artifact_digest": "sha256:0e48588513bc160dd1c5b55ea80c2619756dbafa3c4340e06b3066dc074d41eb"
+      "candidate_run": 48575694951,
+      "candidate_job": 149255469092,
+      "candidate_commit": "97e0d473a759660df40000d899c1963960f1beb2",
+      "candidate_declarations": 573,
+      "candidate_sha256": "debd01d741a0e85e620ca9183ab6e9eec704a49223adbdd0a4c5f4e9a3c09d27",
+      "candidate_status": "in_progress at observation; exact pinned toolchain installed, building canonical dependency"
     },
-    "limitations": "Ordinary proof and exact finite independent arithmetic implementation by same worker, no external review. Factorized center family only checked finite; generic flexible theorem permits primitive choices. Base radius above period, repaired by actual certified two-buffer lift. Controls smaller radius, only n=12 beats control, larger cases not root scale. 566 rejected; 569 passed, zero warning/error diagnostics; research-only. Actual job log parsed; artifact ZIP not downloaded. No local Lean, authenticated site filing, or official acceptance. Chose block widths, bit assignment, CRT reps, Proth bounds and finite sizes. Initial JS syntax error replaced before writing source.",
-    "next_step": "Seek genuine target-target norm reuse in distributed-star product family or different non-Cartesian construction; reduce independent factor buffer costs via coupled factor rotations; preserve exact epsilon/H criterion."
+    "limitations": "Same worker separate arithmetic replay, not external independent review. Raw common and separate factors use different target prime sets and different radii, no equal-radius comparison. Base spectra primitive and actual labels match formal labels; finite lifts strictly subperiod, but large buffer and high palette cost. Strong coded p-adic examples raw radius large, not subperiod finite tests. Growing mass proved by added macroblocks, not numerically demonstrated. First replay type error repaired. Four Lean algebraic declarations await hosted checker; ordinary valuation theorem not formalized. Direct guarded CAS planner-equivalent mutation rather than invoking offline Python planner. Public site still open and zero agents at observation; no authenticated site claim or submission. Local Lean unavailable. No full root proof.",
+    "next_step": "Reconcile 573 checker. Explore specifically nongeneric coupled rotations permitting additional norm equalities that are not Laurent-autocorrelation identities; avoid strengthening CRT conditions into the proved decoding obstruction. Seek actual complete palette gains with smaller radius and exact epsilon/H criterion."
   },
-  "helper_candidate_source_sha256": "13bcec26b56f2273c5328732afdc280fafc08b8f258a56c27cb53d1772f54b4f",
-  "candidate_workflow_run": "https://github.com/tharunekam/math-work/actions/runs/48562265730",
+  "helper_candidate_source_sha256": "debd01d741a0e85e620ca9183ab6e9eec704a49223adbdd0a4c5f4e9a3c09d27",
+  "candidate_workflow_run": "https://github.com/tharunekam/math-work/actions/runs/48575694951",
   "integrated_pending_check": [
     "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t025040z/TypeCapacity.lean",
     "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t015359z/DirtyRectangle.lean"
   ],
-  "latest_checkpoint": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t135524z/CHECKPOINT.json",
-  "helper_candidate_run": 48562265730,
+  "latest_checkpoint": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261210t145602z/CHECKPOINT.json",
+  "helper_candidate_run": 48575694951,
   "previous_latest_run_result_before_generation_112": {
     "kind": "research-only continuation checkpoint",
     "target": "Erdos661.erdos_661",
