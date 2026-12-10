@@ -63,16 +63,18 @@ theorem from_registered {n w z : ℕ} (unit : Erdos1052.IsUnitaryPerfect n)
     have before := (Finset.mem_sort (· ≤ ·)).mp hq
     have ordinary := (Finset.mem_sdiff.mp before).1
     exact (Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_erase (Finset.mem_filter.mp ordinary).1)).pos
-  have np : (∏ p ∈ P, p+1) = (Q.map Nat.succ).prod*(forced.map Nat.succ).prod := by
-    have first : (Q.map Nat.succ).prod = ∏ p ∈ P \ OrdinaryProduct.known, p+1 := sorted_product _ _
-    have second : (forced.map Nat.succ).prod = ∏ p ∈ OrdinaryProduct.known, p+1 := by decide +kernel
+  have np : (∏ p ∈ P, (p+1)) = (Q.map Nat.succ).prod*(forced.map Nat.succ).prod := by
+    have first : (Q.map Nat.succ).prod = ∏ p ∈ P \ OrdinaryProduct.known, (p+1) := by
+      simpa only [Nat.succ_eq_add_one] using
+        sorted_product (P \ OrdinaryProduct.known) Nat.succ
+    have second : (forced.map Nat.succ).prod = ∏ p ∈ OrdinaryProduct.known, (p+1) := by decide +kernel
     rw [first, second, Finset.prod_sdiff includes]
   have dp : (∏ p ∈ P, p) = Q.prod*forced.prod := by
     have first : Q.prod = ∏ p ∈ P \ OrdinaryProduct.known, p := by
       simpa only [List.map_id_fun,id_eq] using sorted_product (P \ OrdinaryProduct.known) id
     have second : forced.prod = ∏ p ∈ OrdinaryProduct.known, p := by decide +kernel
     rw [first, second, Finset.prod_sdiff includes]
-  have nn : (∏ q ∈ N, 1+q^n.factorization q) = (v+1)*(t+1) := by
+  have nn : (∏ q ∈ N, (1+q^n.factorization q)) = (v+1)*(t+1) := by
     rw [same]
     simp [K,v,t,hzw,Nat.add_comm,Nat.mul_comm]
   have nd : (∏ q ∈ N, q^n.factorization q) = v*t := by
@@ -80,7 +82,7 @@ theorem from_registered {n w z : ℕ} (unit : Erdos1052.IsUnitaryPerfect n)
     simp [K,v,t,hzw,Nat.mul_comm]
   have equation := OMA.R_Erdos1052_erdos_1052_R1_H2_R1.kernel_balance unit
     (dvd_of_one_le_padicValNat (by omega : 1 ≤ padicValNat 2 n)) simple
-  change (u+1)*(∏ q ∈ N,1+q^n.factorization q)*(∏ p ∈ P,p+1) =
+  change (u+1)*(∏ q ∈ N,(1+q^n.factorization q))*(∏ p ∈ P,(p+1)) =
     2^(n.factorization 2+1)*(∏ q ∈ N,q^n.factorization q)*(∏ p ∈ P,p) at equation
   apply initial_of_unitary_kernel (pow_pos (by decide : 0 < (2 : ℕ)) _)
     (pow_pos (by omega : 0 < w) _) (pow_pos (by omega : 0 < z) _) pos
