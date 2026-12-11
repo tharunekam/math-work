@@ -1,0 +1,19 @@
+# Generic exact palette for the unit-quotient transport family (research only)
+
+Use the notation of UNIT-QUOTIENT.md, with independent integer shifts k_h. Set x=r_h+Q(k_h+j), y=r_g+Q(k_g+l), and U_h conj(U_g)=R+iI. Direct expansion gives the actual raw squared distance
+ F_hg,jl = Q(x²+y²+2) - 2Rxy + 2R + 2I(x+y).
+The normalized label divides by Q, so equality is unchanged. The same-group labels are exactly L distinct constants.
+
+For h!=g the Gaussian axes are nonassociate and nonconjugation of the product to itself follows from distinct prime factor selection: I!=0 and |R|<Q (otherwise U_h conj(U_g) is real of norm Q², equal to ±Q, forcing U_h=±U_g). The polynomial depends genuinely on both k_h and k_g, with quadratic coefficients Q³ on each of those variables. Thus different unordered axis pairs give different polynomials. Within a fixed unordered pair choose the order h,g, and view polynomials in k_h,k_g. Define x0=r_h+Qj, y0=r_g+Ql. For either directed order the two linear coefficients (after dividing by 2Q) are
+   Q x0 - R y0 + sigma I,  Q y0 - R x0 + sigma I,
+where sigma=+1 for A_h to B_g and sigma=-1 for A_g to B_h (the offsets remain attached to their axes).
+For equal sigma, invertibility of the matrix [[Q,-R],[-R,Q]] implies identical offsets if the linear coefficients agree.
+For opposite sigma, subtract the two coefficient equations and conclude that the changes in x0 and y0 coincide, say Δx0=Δy0=Qd for an integer d, and (Q-R)Qd=±2I. If d=0 this contradicts I!=0. If d!=0, squaring implies Q² (Q-R)² <=4 I²=4(Q-R)(Q+R), hence Q²(Q-R)<=4(Q+R)<=8Q. For Q>8, since Q-R is a positive integer, impossible. Therefore all off-group polynomials are distinct (Q>8), and none is identically a same-group constant.
+
+For any finite sets S_h of admissible shifts, a nonzero multivariate polynomial of total degree <=2 over the rationals vanishes on at most 2/min_h |S_h| of the full product grid, by the usual elementary induction on variables (univariate root bound and split according to leading coefficient). There are at most (mL)^2+L polynomials to compare. In particular if min_h |S_h| > 2*((mL)^2+L choose 2), some admissible choices have NO exceptional equalities, attaining exactly
+ K = m(m-1)L² + L.
+This is an exact attained palette theorem for generic shifts, not an upper-envelope count. The proportion of exceptional choices is at most 2*((mL)^2+L choose 2)/min_h |S_h|. It is possible to have that proportion tend to zero while preserving all-unit quotient constraints, separated split-prime blocks and subperiod radius: for given L choose p_min sufficiently large that p_min^(1/4)(1-L/p_min) dominates both 1+L and 16 times a factor growing with L. The inclusion-exclusion bound in UNIT-QUOTIENT.md then grows faster than (2^r L)^4 as r increases, while H=ceil(Q^(1/4)); pick arbitrarily many primes from sufficiently far separated blocks. No conclusion about adversarial exceptional shifts beyond the earlier n/8 obstruction.
+
+Review: The sign comparison holds with x0,y0 attached to their axes, not to the color. For Q>8 the inequality Q²(Q-R)<=8Q gives Q<=8, since Q-R>=1. The constant polynomial comparison includes all L local labels, and the polynomial list is indexed by every off-group edge. Counting pairs with even more polynomials than necessary is harmless. In this model Q>=65 for r>=2, so the strict threshold holds. This proof is ordinary mathematics; the separate kernel interfaces do not formalize the full polynomial theorem.
+
+shifted-search.js enumerates complete palettes for single-axis replacements and deterministic joint shifts within each admissible H interval. The generic count is checked on the actual baseline and each accepted optimum. The search is finite, not a certificate of global optimum. Search seeds, prime sets, caps and proposal schedule are worker-selected.
