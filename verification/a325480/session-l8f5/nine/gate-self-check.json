@@ -1,0 +1,23 @@
+{
+  "gate_sha256": "873cc1681d14af69ee259fbc71f2ae4d9c4b0d883f4374e360e00b52332a71f9",
+  "positive": {
+    "argv": [
+      "python3",
+      "-I",
+      "/workspace/scratch/a74350aa6dc4/a325-nine-review/check_nine_inputs.py",
+      "/workspace/scratch/a74350aa6dc4/a325-nine-review/inputs",
+      "--inventory",
+      "/workspace/scratch/a74350aa6dc4/a325-nine-review/recovery.json"
+    ],
+    "exit_code": 0,
+    "byte_identical_to_input_gate": true,
+    "stdout_sha256": "8c92bc75c57daa0dc177de168f8fd976007affed94ca088c0206e4372dbf2624"
+  },
+  "negative": {
+    "mutation": "Append one newline to a temporary copy of the seed-26 manifest",
+    "exit_code": 1,
+    "expected_error": "Pinned recovery differs: seed-26/adaptive-seed-26.json",
+    "stdout_bytes": 0
+  },
+  "lean_executed": false
+}
