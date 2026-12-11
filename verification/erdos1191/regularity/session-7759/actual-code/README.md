@@ -1,9 +1,12 @@
 # Actual endpoint-code regularity certificate
 
-Session `sess-20261211-2243-7759`. This packet initially records complete
-**candidates awaiting the genuine Mathlib compile/kernel gate**. Candidate source
-inspection or a pure-Std partial check is not acceptance of the full assembly.
-Only a later exact-source native receipt with all zero exits can close the claims.
+Session `sess-20261211-2243-7759`. **Verified and released:** hosted run
+[48900531086](https://github.com/tharunekam/math-work/actions/runs/48900531086)
+at exact source commit `f12f9a289b66972424d615f2615b04e5851b3aaf` passed the full
+native gate. The independent offline authenticator accepted all 33 zero-exit
+commands, 13 strict compiles and target kernel replays, 12 exact source modules,
+33 object/companion files, and 23 standard-only reports (19 declarations plus
+four separately restated signatures). The full original artifact is retained.
 
 The three owned modules contain 19 named public declarations:
 
@@ -64,3 +67,40 @@ official registered-target submission.
 No original source is modified, no canonical theorem is sliced, and no placeholder
 or custom axiom stands in for an import. Any failure must remain recorded and be
 fixed against its actual diagnostic before a fresh native run can be accepted.
+
+
+## Final evidence and preserved attempts
+
+The complete original ZIP is `run-48900531086/original-artifact.zip`, SHA256
+`f6331d428554e6564815e3f5dc362e6c6c347388010b50c851addf55b6575c51`.
+The original receipt SHA256 is
+`c7d95dd2032b57a4bbb6f4dfcf566606828314db531df2c7c55f988914bf1a47`;
+the independent accepted review is `reviews/run-48900531086.json`, SHA256
+`90d8a61d5ee6e3a84219362e59ea08d259490f039c76e80665d3fcfa280259fc`.
+The three new modules and signature compile have empty diagnostics; genuine
+older dependencies retain their intentional printed audit output, with no
+warnings or errors in the strict compiles. Every recorded stderr is empty.
+
+`authenticate_hosted.py` independently checks immutable Git/source bindings,
+exact flags and command order, all raw streams, source/object inventories,
+precise replay messages and complete named axiom reports without running Lean
+or the archived driver. Nineteen rejection/parser controls are retained under
+`reviews/`. The accepted source, manifest and signatures are byte-identical to
+b88a43d7221b16a418e3092a1d6753304579b126; only the report parser was repaired.
+
+Two earlier original archives stay under `attempts/`: run48898327850 is an
+actual failed product compile; run48898948528 has all native exits zero but an
+original failed harness parser. Their failed classifications remain unchanged.
+The final successful run supplies the complete accepted receipt.
+
+All three exact owned scopes are released. The session's finite support work
+now totals 104 named public lemmas (47 foundation +38 finite bridges +19 actual
+code). The four signature wrappers are not extra mathematical results. This
+is not a leaderboard count or completion of the registered target. The
+critical-profile contradiction, analytic isolation and root remain open.
+
+Independent addendum `reviews/run-48900531086-addendum.json` (SHA256
+`2470ffda526280bebbd079ad816fb3af78043b7cbc8c4540314beb1ce8307b9f`)
+confirms all12 source snapshots, manifest, signature and generated audit bytes
+match both proof commits; all33 object members are byte-identical to the
+preceding native-success/parser-failed run. All118 archive members authenticate.

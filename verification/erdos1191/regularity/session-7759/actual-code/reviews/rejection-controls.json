@@ -1,0 +1,101 @@
+{
+  "scope": "Offline adversarial artifact/audit controls; no Lean or driver executed. Mutated temporary ZIPs removed.",
+  "authenticator_sha256": "72a792c719e718c5f79ae45605f59bd004b9a5f244b0f71054c8429eaba920bc",
+  "checks": [
+    {
+      "test": "wrong original archive digest",
+      "outcome": "REJECTED",
+      "reason": "Original archive SHA-256 mismatch"
+    },
+    {
+      "test": "failed run without explicit mode",
+      "outcome": "REJECTED",
+      "reason": "FAILED run requires --allow-failed; it is never an acceptance"
+    },
+    {
+      "test": "wrong expected source commit",
+      "outcome": "REJECTED",
+      "reason": "Pinned Git/archived metadata mismatch: inputs.json"
+    },
+    {
+      "test": "source snapshot substitution",
+      "outcome": "REJECTED",
+      "reason": "Original source snapshot differs from Git: lemmas/EndpointFinsetBridge7759.lean"
+    },
+    {
+      "test": "archived driver substitution",
+      "outcome": "REJECTED",
+      "reason": "Pinned Git/archived metadata mismatch: verify.py"
+    },
+    {
+      "test": "compiled object byte corruption",
+      "outcome": "REJECTED",
+      "reason": "object EndpointScale.olean: byte length or SHA-256 mismatch"
+    },
+    {
+      "test": "weakened compiler command",
+      "outcome": "REJECTED",
+      "reason": "Unexpected command/flags: compile-lemmas.EndpointGapInvolution3727"
+    },
+    {
+      "test": "missing kernel command",
+      "outcome": "REJECTED",
+      "reason": "Commands are not the exact required ordered inventory/prefix"
+    },
+    {
+      "test": "false passed status on incomplete failing run",
+      "outcome": "REJECTED",
+      "reason": "Passed claim lacks complete zero-exit command inventory"
+    },
+    {
+      "test": "unbound archive member",
+      "outcome": "REJECTED",
+      "reason": "Unbound archive members: actual-code-7759/extra-proof.olean"
+    },
+    {
+      "test": "all 23 wrapped standard-only reports",
+      "outcome": "ACCEPTED_EXACTLY_23"
+    },
+    {
+      "test": "missing report",
+      "outcome": "REJECTED",
+      "reason": "Missing, extra, or reordered named axiom report"
+    },
+    {
+      "test": "duplicate report",
+      "outcome": "REJECTED",
+      "reason": "Duplicate axiom report: EndpointFinsetBridge7759.consistent_eq"
+    },
+    {
+      "test": "unexpected extra report",
+      "outcome": "REJECTED",
+      "reason": "Missing, extra, or reordered named axiom report"
+    },
+    {
+      "test": "reordered reports",
+      "outcome": "REJECTED",
+      "reason": "Missing, extra, or reordered named axiom report"
+    },
+    {
+      "test": "nonstandard axiom",
+      "outcome": "REJECTED",
+      "reason": "Unapproved axiom report: EndpointFinsetBridge7759.consistent_eq"
+    },
+    {
+      "test": "unparsed trailing output",
+      "outcome": "REJECTED",
+      "reason": "Unexpected trailing axiom-audit output"
+    },
+    {
+      "test": "unparsed leading output",
+      "outcome": "REJECTED",
+      "reason": "Unexpected axiom-audit output"
+    },
+    {
+      "test": "duplicate axiom dependency",
+      "outcome": "REJECTED",
+      "reason": "Duplicate dependency in report: EndpointFinsetBridge7759.consistent_eq"
+    }
+  ],
+  "passed": true
+}

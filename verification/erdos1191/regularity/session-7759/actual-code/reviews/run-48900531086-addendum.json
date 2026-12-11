@@ -1,0 +1,137 @@
+{
+  "all_118_archive_members_rehashed_against_passed_report": true,
+  "all_12_proof_source_snapshots_manifest_and_signatures_identical_between_runs_and_both_git_commits": true,
+  "authenticator_report_sha256": "90d8a61d5ee6e3a84219362e59ea08d259490f039c76e80665d3fcfa280259fc",
+  "changed_archive_members": [
+    "actual-code-7759/git-evidence.stdout",
+    "actual-code-7759/receipt.json",
+    "actual-code-7759/verify.py",
+    "cache.log"
+  ],
+  "counts": {
+    "archive_members": 118,
+    "commands": 33,
+    "exact_named_axiom_reports": 23,
+    "independent_kernel_replays": 13,
+    "independent_signature_contracts": 4,
+    "new_public_theorems": 19,
+    "object_bytes": 4423752,
+    "object_members": 33,
+    "source_modules": 12,
+    "strict_compiles": 13
+  },
+  "driver_diff": "--- b88/verify.py\n+++ f12/verify.py\n@@ -25,6 +25,31 @@\n \n def now() -> str:\n     return datetime.now(timezone.utc).isoformat(timespec=\"seconds\")\n+\n+\n+def parse_axioms(output: str, names: list[str]) -> dict[str, list[str]]:\n+    \"\"\"Read complete Lean reports, including wrapped lists, without skipping text.\"\"\"\n+    pattern = re.compile(\n+        r\"'([^']+)' (?:does not depend on any axioms|depends on axioms: \\[([^\\]]*)\\])\",\n+        re.S,\n+    )\n+    found: dict[str, list[str]] = {}\n+    cursor = 0\n+    for match in pattern.finditer(output):\n+        if output[cursor:match.start()].strip():\n+            raise ValueError(\"Unparsed axiom audit text\")\n+        if match[1] in found:\n+            raise ValueError(\"Duplicate axiom audit name: \" + match[1])\n+        axioms = [item.strip() for item in match[2].split(\",\")] if match[2] else []\n+        if set(axioms) - ALLOWED or len(axioms) != len(set(axioms)):\n+            raise ValueError(\"Unapproved or duplicate axiom: \" + match[0])\n+        found[match[1]] = axioms\n+        cursor = match.end()\n+    if output[cursor:].strip():\n+        raise ValueError(\"Unparsed trailing axiom audit text\")\n+    if set(found) != set(names) or list(found) != names:\n+        raise ValueError(\"Missing, unexpected, or reordered named theorem report\")\n+    return found\n \n \n def main() -> None:\n@@ -146,17 +171,7 @@\n         (stage / \"Audit7759.lean\").write_text(audit)\n         (results / \"Audit7759.lean\").write_text(audit)\n         output = run(\"named-axioms\", [*lean, \"Audit7759.lean\"], stage, env)\n-        found = {}\n-        for line in output.splitlines():\n-            match = re.fullmatch(r\"'([^']+)' (?:does not depend on any axioms|depends on axioms: \\[([^\\]]*)\\])\", line)\n-            if not match or match[1] in found:\n-                raise ValueError(\"Unexpected audit output: \" + line)\n-            axioms = match[2].split(\", \") if match[2] else []\n-            if set(axioms) - ALLOWED:\n-                raise ValueError(\"Unapproved axiom: \" + line)\n-            found[match[1]] = axioms\n-        if set(found) != set(names):\n-            raise ValueError(\"Missing or unexpected named theorem report\")\n+        found = parse_axioms(output, names)\n         receipt[\"axioms\"] = found\n         receipt[\"status\"] = \"passed\"\n         receipt[\"finished_utc\"] = now()\n",
+  "generated_axiom_audit_source_unchanged": true,
+  "limits": [
+    "Command/source/object authenticity is inherited from the separately reproduced rigorous authenticator; every original ZIP member and both Git source bindings were independently compared here.",
+    "No compiler/kernel rerun. Dependency checkout/runtime contents absent from the artifact remain covered only by pinned setup and recorded version/Git evidence."
+  ],
+  "mathematical_boundary": "Finite actual endpoint-code transport, product band and integer interval certificate. No limiting Sidon-profile contradiction, registered H2/root completion, current upstream stock acceptance or leaderboard result.",
+  "object_byte_differences": [],
+  "passed_archive_sha256": "f6331d428554e6564815e3f5dc362e6c6c347388010b50c851addf55b6575c51",
+  "passed_run": 48900531086,
+  "passed_source_commit": "f12f9a289b66972424d615f2615b04e5851b3aaf",
+  "previous_archive_sha256": "c692e1b397cc0a34ed6741a1c23a4d6777e280019bdd3898221a7e02d1e87ec9",
+  "previous_run": 48898948528,
+  "previous_source_commit": "b88a43d7221b16a418e3092a1d6753304579b126",
+  "previous_status_retained": "FAILED_HARNESS_PARSE",
+  "receipt_sha256": "c7d95dd2032b57a4bbb6f4dfcf566606828314db531df2c7c55f988914bf1a47",
+  "registered_target_accepted": false,
+  "research_support_verified": true,
+  "reviewed_utc": "2026-12-11T23:52:41.254973+00:00",
+  "scope": "Offline second review of the passed authenticator report and original archives. No Lean, archived driver, workflow, source or Git mutation was executed.",
+  "session": "sess-20261211-2243-7759",
+  "status": "PASSED_INDEPENDENT_BYTE_DIFF_REVIEW",
+  "unchanged_inputs": [
+    {
+      "both_git_commits_checked": true,
+      "bytes": 7709,
+      "member": "actual-code-7759/sources/lemmas/DecreasingPairWeight7759.lean",
+      "sha256": "8a1b792590690a565545048ae5b2c1a4dd3367675829d26760943b8ba1dda573"
+    },
+    {
+      "both_git_commits_checked": true,
+      "bytes": 8904,
+      "member": "actual-code-7759/sources/lemmas/DyadicShellIdentity7759.lean",
+      "sha256": "f2dfae58cdc9171bd3ae6766e64e5438c44caf5098cfe68f3ebe394d685499a3"
+    },
+    {
+      "both_git_commits_checked": true,
+      "bytes": 8671,
+      "member": "actual-code-7759/sources/lemmas/DyadicSquareBridge7759.lean",
+      "sha256": "834cc1002a8f78b0894a863fde8de6b82865f94eb9cb42baed590025a5bd2c00"
+    },
+    {
+      "both_git_commits_checked": true,
+      "bytes": 7263,
+      "member": "actual-code-7759/sources/lemmas/EndpointFinsetBridge7759.lean",
+      "sha256": "a4e9b9ec480d559bd736ba2c8a0bcb6bea68872887576569bba27845a381e64b"
+    },
+    {
+      "both_git_commits_checked": true,
+      "bytes": 10869,
+      "member": "actual-code-7759/sources/lemmas/EndpointGapInvolution3727.lean",
+      "sha256": "0f48e553e4c1a00df87992baa2d13d3cf232cd2769f83ab2105f0e2429e87c7c"
+    },
+    {
+      "both_git_commits_checked": true,
+      "bytes": 5077,
+      "member": "actual-code-7759/sources/lemmas/EndpointProductBand7759.lean",
+      "sha256": "9ca105d3c721ffc9a041e794f31c6f56a88cced20ad300e68820ef4de7c8f8f5"
+    },
+    {
+      "both_git_commits_checked": true,
+      "bytes": 6330,
+      "member": "actual-code-7759/sources/lemmas/EndpointRegularityCertificate7759.lean",
+      "sha256": "69c3dd47d2e1a30610e804ede5ec18f1af9b96043156bcd61207d68a27a81316"
+    },
+    {
+      "both_git_commits_checked": true,
+      "bytes": 5756,
+      "member": "actual-code-7759/sources/lemmas/EndpointWeightCore7759.lean",
+      "sha256": "610c4c5511cef0c0b5b7b84c4cc8656624fd4545872b98934b4a2c9db266cae8"
+    },
+    {
+      "both_git_commits_checked": true,
+      "bytes": 5511,
+      "member": "actual-code-7759/sources/lemmas/FiniteSquareTelescoping7759.lean",
+      "sha256": "95823316366e007a80bdcd190cdb3d8d35cfad7f8ea17aa7170eb301001c3a2d"
+    },
+    {
+      "both_git_commits_checked": true,
+      "bytes": 3636,
+      "member": "actual-code-7759/sources/research/math-fleet/workers/w9061606/h2-dyadic/DyadicMass.lean",
+      "sha256": "7e2b2478e55fc455f0efba657f6956e31724a41c27849f4051586b4cc835c085"
+    },
+    {
+      "both_git_commits_checked": true,
+      "bytes": 2990,
+      "member": "actual-code-7759/sources/research/math-fleet/workers/w9061606/h2-dyadic/EndpointScale.lean",
+      "sha256": "988f1bc0eddab65f4a377cbf39c75c8222ef3284166cd722cd599171cd9d2ed5"
+    },
+    {
+      "both_git_commits_checked": true,
+      "bytes": 9340,
+      "member": "actual-code-7759/sources/research/math-fleet/workers/w9061606/h2-dyadic/EndpointTriangle.lean",
+      "sha256": "18fc7a701616e0dda65c2ca1f7e7e9af65d7d18d1ba824183d7617aa9fac0014"
+    },
+    {
+      "both_git_commits_checked": true,
+      "bytes": 4588,
+      "member": "actual-code-7759/inputs.json",
+      "sha256": "2e7eb1fb2986a82de82e457b7fb5419363fcd49c1bda2f9aca4cfae4cf546399"
+    },
+    {
+      "both_git_commits_checked": true,
+      "bytes": 2490,
+      "member": "actual-code-7759/Signatures7759.lean",
+      "sha256": "b8cb87443a76caf9e3e4e34244532802c8e31207b4e77b62686d39f8293ba238"
+    },
+    {
+      "both_git_commits_checked": false,
+      "bytes": 1477,
+      "member": "actual-code-7759/Audit7759.lean",
+      "sha256": "a45d25eb859b91630bedde34d490c70354d88b410efebe1e954df056a267f4ac"
+    }
+  ]
+}
