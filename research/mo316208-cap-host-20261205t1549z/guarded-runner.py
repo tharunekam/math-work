@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="d7143f4c4c11502732d61fd1257011f645f5e8bc"
+BASE="5de0b2c55c0312be88f8c6c482d988617e06f3b2"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261211-new-geometries-40/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261211-c122-41/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261211-c122-41"
+RUN="mo316208-cap-auto-20261211-c124-42"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -77,12 +77,12 @@ def guard(ops,legacy,now,claim):
         own_runs=api("actions/runs?branch="+urllib.parse.quote(support_this.removeprefix("refs/heads/"),safe="")+"&per_page=30")["workflow_runs"]
         if any(w["status"]!="completed" and str(w["id"])!=os.environ["GITHUB_RUN_ID"] for w in own_runs):
             raise RuntimeError("Overlapping same-host continuation")
-        if not any(w["id"]==48688867985 and w["head_sha"]=="1419eb22eef8d75e3268cbff234d34e23df77507" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
+        if not any(w["id"]==48696799639 and w["head_sha"]=="622bac535445647f96bd43d82cb205b47bbf14a9" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=40 or record["run_id"]!="mo316208-cap-auto-20261211-new-geometries-40" or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=41 or record["run_id"]!="mo316208-cap-auto-20261211-c122-41" or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -505,7 +505,25 @@ with tempfile.TemporaryDirectory() as work:
     planned=json.loads((latest40/"domains.json").read_text())["chosen"]
     assert planned==[dict(C=118,shift=20,sink=30,core_id=5),dict(C=122,shift=14,sink=24,core_id=3)]
     assert not list(latest40.glob("unfixed-C122-*"))
-    fresh_widths={122}
+    # Reconcile the completed generation 41, including all model/cut bytes.
+    latest41=root/"cap-search"/"successor-20261211-c122-41"
+    last41=json.loads((latest41/"results.json").read_text())
+    assert len(last41)==1 and last41[0]["C"]==122
+    prev41=last41[0]
+    assert prev41["status"]=="UNKNOWN" and prev41["mask"]==0
+    assert not prev41["exact_upper_verified"] and not prev41["cap_full_replay"] and not prev41["formal_exclusion"]
+    assert prev41["model_sha256"]=="ae5cde51d990e301cb3260b6ec72654e29db3d23c5ae77442da340353cb382c5"
+    assert prev41["source_sha256"]=="8547e463ee80cb3d340dcf815e6c36dcdb6f47deccc329210e3ca6bd5fe52e02"
+    assert json.loads((latest41/"unfixed-C122-core3.receipt.json").read_text())==prev41
+    assert sha((latest41/"unfixed-C122-core3.pb").read_bytes())==prev41["model_sha256"]
+    assert sha((latest41/"guarded-runner.py").read_bytes())==prev41["source_sha256"]
+    for rel,h in json.loads((latest41/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest41/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h, ("Previously reconciled frozen input changed",rel)
+    assert json.loads((latest41/"domains.json").read_text())["chosen"]==[dict(C=122,shift=14,sink=24,core_id=3)]
+    fresh_widths={124}
     actual_receipts=0
     for rel,hsh in deps.items():
         p=research/rel
@@ -516,7 +534,7 @@ with tempfile.TemporaryDirectory() as work:
             for rec in objects(json.loads(raw)):
                 assert not any(str(rec.get(k)) in {str(C) for C in fresh_widths} for k in ("C","width")), ("historical geometry overlap",rel,rec.get("C"),rec.get("width"))
                 assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-    assert actual_receipts==190, ("Receipt census changed",actual_receipts)
+    assert actual_receipts==192, ("Receipt census changed",actual_receipts)
     print("ACTUAL_RECEIPTS_RECONCILED="+str(actual_receipts),flush=True)
     binary=tmp/"row_dlx"
     subprocess.run([sys.executable,"-c","import numpy, scipy; print(numpy.__version__,scipy.__version__)"],check=True,env=env)
@@ -524,7 +542,7 @@ with tempfile.TemporaryDirectory() as work:
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261211-c122-41"
+        out=root/"cap-search"/"successor-20261211-c124-42"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -2164,8 +2182,8 @@ with tempfile.TemporaryDirectory() as work:
             return dict(diverse_window_tests=windowtests,diverse_window_feasible_covers=windowcovers,row_matching_tests=newtests,row_matching_negative=newneg,row_matching_positive=newpos,row_matching_dead=newdead,whole_row_tests=rowtests,whole_row_negative=rowneg,whole_row_positive=rowpos,whole_row_dead=rowdead,cases=cases,feasible_covers=covers,negative_cuts=neg,positive_implications=pos,unary=dead_count,closure_negative=clneg,closure_positive=clpos,closure_unary=cldead,implication_fixture_covers=fixture_covers,forward_chain_fixture=True,absent_consequent_fixture=True,forced_cycle_fixture=True,contradictory_slot_fixture=True)
         propagation_controls=conditional_propagation_controls()
         (out/"conditional-propagation-controls.json").write_text(json.dumps(propagation_controls,indent=2)+"\n")
-        chosen=[dict(C=122,shift=14,sink=24,core_id=3)]
-        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in last40],chosen=chosen,unfixed=True,new_constraints="previously unexecuted C122 core3; complete exact support-filtered pole and physical circuit model from immutable inputs"),indent=2)+"\n")
+        chosen=[dict(C=124,shift=20,sink=30,core_id=5)]
+        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in last41],chosen=chosen,unfixed=True,new_constraints="untried C124 core5, a new width residue mod 8; complete exact support-filtered pole and physical circuit model from immutable inputs"),indent=2)+"\n")
         results=[];begin=monotonic()
         for x in chosen:
             renew_if_due()
@@ -2580,11 +2598,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_new_geometry_results"]="cap-search/successor-20261211-c122-41/results.json"
+        state["latest_new_geometry_results"]="cap-search/successor-20261211-c124-42/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]=("Verify the actual exported proof with current unmodified lint and official checker; obtain independent same-bytes review, then hand off to the established publisher." if any(r["cap_full_replay"] for r in results) else "An exact upper cap requires actual lower witnesses, all48 complete replays and Q orbit checks." if state["upper_cap_found"] else "Review C122 actual receipts. If incomplete, select disjoint untested geometry or a distinct exact catalogue decomposition. Diagnostic solver statuses are not formal exclusions.")
+        state["next"]=("Verify the actual exported proof with current unmodified lint and official checker; obtain independent same-bytes review, then hand off to the established publisher." if any(r["cap_full_replay"] for r in results) else "An exact upper cap requires actual lower witnesses, all48 complete replays and Q orbit checks." if state["upper_cap_found"] else "Review C124 actual receipts. If incomplete, select disjoint untested geometry or a distinct exact catalogue decomposition. Diagnostic solver statuses are not formal exclusions.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Exact physical cap at C122 / core3\n\nGeneration 40 completed only C118/core5 and returned UNKNOWN after 120 solver seconds. Its intended second width C122 was never built or solved, due to the elapsed-time guard. This successor runs only the untried C122/core3, translation14/sink24, with a 180-second solver budget. All 190 historical candidate receipt files and the prior frozen inputs are reconciled before claiming or solving, and identical model digests are forbidden. All exact integer pole equations and reviewed circuit constraints are retained. Any positive candidate must pass the unchanged rational and 48-path replay; diagnostic solver statuses are not mathematical exclusions. No independent external review is claimed.\n\n"+json.dumps(dict(chosen=chosen,forest_controls=forest_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Exact physical cap at C124 / core5\n\nGeneration 41 completed C122/core3 with UNKNOWN after 180 solver seconds. All 192 historical candidate receipt and result files were parsed at its immutable checkpoint before staging this successor; none reported a complete exact cap or 48-path replay. This new geometry C124/core5, translation20/sink30, has a new width residue modulo 8 compared with C118 and C122. A separate fixed-chain check of the pinned Q slots and core5 found no occupied slots, duplicate incidence or fixed cycle. The successor rechecks the geometry using the original source, reconciles the 192 historical candidate receipt and result files and frozen inputs before claiming or solving, and rejects duplicate model digests. The 180-second solver budget is unchanged. All exact integer pole equations and reviewed circuit constraints are retained. Any positive candidate must pass the unchanged rational and 48-path replay; diagnostic solver statuses are not mathematical exclusions. No independent external review is claimed.\n\n"+json.dumps(dict(chosen=chosen,forest_controls=forest_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -2606,7 +2624,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Search previously unexecuted C122 core3 exact physical cap")
+        git(research,"commit","-q","-m","Search previously unexecuted C124 core5 exact physical cap")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
