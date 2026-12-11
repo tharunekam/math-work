@@ -10,7 +10,7 @@ W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
 OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261211-c88-50/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261211-c88-mitm-51"
+RUN="mo316208-cap-auto-20261211-c88-mitm-51-schema-repair"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -77,6 +77,7 @@ def guard(ops,legacy,now,claim):
         own_runs=api("actions/runs?branch="+urllib.parse.quote(support_this.removeprefix("refs/heads/"),safe="")+"&per_page=30")["workflow_runs"]
         if any(w["status"]!="completed" and str(w["id"])!=os.environ["GITHUB_RUN_ID"] for w in own_runs):
             raise RuntimeError("Overlapping same-host continuation")
+        if not any(w["id"]==48887260297 and w["head_sha"]=="2ec441866343ab0cf8c630960c1ac37d25a00d2a" and w["status"]=="completed" and w["conclusion"]=="failure" for w in own_runs):raise RuntimeError("Failed preflight terminal evidence changed")
         if not any(w["id"]==48877270397 and w["head_sha"]=="5991e8e166296dd137f5949f1b2901ab48d356f5" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
@@ -628,8 +629,10 @@ with tempfile.TemporaryDirectory() as work:
     assert sha((latest49/"complete-neutral-rows.json").read_bytes())==prev49["complete_catalogue_sha256"]
     stem50=latest50/"unfixed-C88-core5"
     last50=json.loads((latest50/"results.json").read_text())
-    assert len(last50["results"])==1
-    prev50=last50["results"][0]
+    # Run 48887260297 failed before ownership or computation: the archived
+    # results.json is a single-element list, not the REPORT.md wrapper.
+    assert isinstance(last50,list) and len(last50)==1
+    prev50=last50[0]
     assert prev50==json.loads(stem50.with_suffix(".receipt.json").read_text())
     assert (prev50["C"],prev50["shift"],prev50["sink"],prev50["core_id"],prev50["mask"])==(88,20,30,5,0)
     assert prev50["status"]=="UNKNOWN" and prev50["fallback_poles"]==3
