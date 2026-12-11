@@ -1,0 +1,5 @@
+# Degree-zero manifest dependency repair (2026-12-11)
+
+Native run 48864149671, job 150262776533, stopped with `ValueError: W863DegreeZero precedes its worker dependencies: ['W863GlobalSmoothing']`. The alternative proof has not yet been elaborated. Its source is unchanged (blob f7fe248d410bd88e17e4150efb78876237aa69e4). The preceding proof uses the independently verified all-degree comparison: injectivity of the comparison identifies its kernel on cycles with smooth boundaries. The new dependency must be built before DegreeZero.
+
+Move only the DegreeZero manifest entry immediately after GlobalSmoothing. The complete declaration arrays are unchanged, and every worker import edge recorded in the previous full native receipt (with the updated DegreeZero imports) is ordered correctly in the revised manifest. This is a build-order repair, not a change to the mathematical proof or acceptance gate. The native replay must still compile the entire suite and audit each declaration. No new theorem credit. The incomplete run contains 97 strict passes, 97 matching the previous source hashes.
