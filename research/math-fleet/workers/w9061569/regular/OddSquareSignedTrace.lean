@@ -89,7 +89,12 @@ theorem odd_signed_rank_growth (D p q w r a b : ℝ)
     have hpos : 0 ≤ r^3*D := by positivity
     nlinarith only [h1,h2,hpos,sq_nonneg (2*a-b)]
   have h4 : (a+b)^2 ≤ (10*r^2+74*w^2*(r-w))*D := by
-    rw [hprod.1] at hb
+    have hp' : 37*p*q*w*D = 37*w^2*(r-w)*D := by
+      calc
+        37*p*q*w*D = 37*(p*q*w)*D := by ring
+        _ = 37*(w^2*(r-w))*D := by rw [hprod.1]
+        _ = 37*w^2*(r-w)*D := by ring
+    rw [hp'] at hb
     nlinarith only [ha,hb,sq_nonneg (a-b)]
   exact ⟨odd_signed_trace_exclusion D (11*r^3) a b (by linarith) ht h3,
     odd_signed_trace_exclusion D (10*r^2+74*w^2*(r-w)) a b
