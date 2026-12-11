@@ -58,3 +58,19 @@ large level and the actual product divisibility from a unitary-perfect integer.
 The uniform exponent bounds, original problem, registered leaves, upstream
 submission and leaderboard credit remain unclaimed by this packet. None of
 those conditions is replaced by an axiom or an assumed root conclusion.
+
+## Completed independent check
+
+The complete eight-module packet at commit
+`ec733b818e3462483f90ef95aed78bc220675728` passed eight strict fresh compiles,
+eight native module kernel replays, 44 explicit type checks and standard-axiom
+audits, and a kernel replay of the type-audit module. All compiler output and
+all stderr streams are empty. The frozen full receipt is
+`run-20261211-f2f3/receipt.json`, SHA256
+`2781cab85fd0aeabd6f414a82752bd17f32f0f63f97521d1f1e92ad9254f62ba`.
+Independent review SHA256 is
+`706bd35650056166c990b2915e40ceb13ecd08b525020e166b77b187bb6776e5`.
+The root separately checked every recorded command stream hash and exit code.
+The original rank sources and all four original verification artifacts remain
+byte-identical. Generated native objects are hashed but reproducible; only
+source, verifier, plans, exact logs and receipts are tracked.
