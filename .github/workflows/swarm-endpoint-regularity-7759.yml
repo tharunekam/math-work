@@ -1,0 +1,80 @@
+name: Verify actual endpoint regularity 7759
+on:
+  push:
+    branches: [swarm/problem-Erdos1191.erdos_1191.parts.i]
+    paths:
+      - 'lemmas/EndpointFinsetBridge7759.lean'
+      - 'lemmas/EndpointProductBand7759.lean'
+      - 'lemmas/EndpointRegularityCertificate7759.lean'
+      - 'verification/erdos1191/regularity/session-7759/actual-code/verify.py'
+      - 'verification/erdos1191/regularity/session-7759/actual-code/inputs.json'
+      - 'verification/erdos1191/regularity/session-7759/actual-code/Signatures7759.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CANONICAL: 3d9431fe7cbe186d3e91a5db124e497763731411
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/*7759.lean
+            /lemmas/EndpointGapInvolution3727.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/EndpointTriangle.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/DyadicMass.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/EndpointScale.lean
+            /verification/erdos1191/regularity/session-7759/actual-code/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /data/catalog.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install authenticated Lean and exact Mathlib cache
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          mkdir -p ../results
+          test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C ../canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(jq -r .meta.upstreamCommit ../canonical/data/catalog.json)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          archive="$RUNNER_TEMP/endpoint-7759-lean.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Compile exact modules and independently replay each target
+        run: python3 -I -u evidence/verification/erdos1191/regularity/session-7759/actual-code/verify.py
+      - name: Preserve actual sources, objects and complete native receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: endpoint-regularity-7759-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30

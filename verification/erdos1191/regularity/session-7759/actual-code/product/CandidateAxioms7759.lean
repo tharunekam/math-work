@@ -1,0 +1,6 @@
+module
+public import lemmas.EndpointProductBand7759
+
+#print axioms EndpointProductBand7759.positive_cell_of_value_pos
+#print axioms EndpointProductBand7759.two_le_count_of_previous_value_pos
+#print axioms EndpointProductBand7759.product_band

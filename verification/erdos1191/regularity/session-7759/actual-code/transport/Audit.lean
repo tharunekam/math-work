@@ -1,0 +1,28 @@
+import lemmas.EndpointFinsetBridge7759
+
+#check EndpointFinsetBridge7759.consistent_eq
+#print axioms EndpointFinsetBridge7759.consistent_eq
+#check EndpointFinsetBridge7759.mark_eq
+#print axioms EndpointFinsetBridge7759.mark_eq
+#check EndpointFinsetBridge7759.positiveLabels_toFinset
+#print axioms EndpointFinsetBridge7759.positiveLabels_toFinset
+#check EndpointFinsetBridge7759.markPrefix_toFinset
+#print axioms EndpointFinsetBridge7759.markPrefix_toFinset
+#check EndpointFinsetBridge7759.toFinset_card_of_nodup
+#print axioms EndpointFinsetBridge7759.toFinset_card_of_nodup
+#check EndpointFinsetBridge7759.sum_toFinset_of_nodup
+#print axioms EndpointFinsetBridge7759.sum_toFinset_of_nodup
+#check EndpointFinsetBridge7759.population_eq_card
+#print axioms EndpointFinsetBridge7759.population_eq_card
+#check EndpointFinsetBridge7759.endpointMass_eq_value
+#print axioms EndpointFinsetBridge7759.endpointMass_eq_value
+#check EndpointFinsetBridge7759.markWeight_eq_sum
+#print axioms EndpointFinsetBridge7759.markWeight_eq_sum
+#check EndpointFinsetBridge7759.population_pow_eq_count
+#print axioms EndpointFinsetBridge7759.population_pow_eq_count
+#check EndpointFinsetBridge7759.cumulative_eq_aggregate
+#print axioms EndpointFinsetBridge7759.cumulative_eq_aggregate
+#check EndpointFinsetBridge7759.cumulative_population_eq_aggregate
+#print axioms EndpointFinsetBridge7759.cumulative_population_eq_aggregate
+#check EndpointFinsetBridge7759.weighted_population_sum_eq_aggregate
+#print axioms EndpointFinsetBridge7759.weighted_population_sum_eq_aggregate
