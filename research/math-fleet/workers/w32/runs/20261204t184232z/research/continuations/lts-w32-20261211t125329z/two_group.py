@@ -124,7 +124,7 @@ def run(R,S,k,bb):
   for l in range(m):
    delta=mul(scale(gs[l]['V'],Q0),changes.get(classkey(l),Z));AA.append([add(a,delta) for a in A[l]]);BB.append([add(a,delta) for a in B[l]])
   return AA,BB,changes
- checks=[];best.sort()
+ checks=[];best.sort();
  for score,h,g,xy,i,j,kind in best:
   AA,BB,changes=moved(h,g,xy);key=tuple(sorted(changes.items()))
   if key in seen:continue
