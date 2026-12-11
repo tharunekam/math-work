@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 designated owner rechecked agent-operations revision 6141; same label and phase work; confirmed existing expiry 2026-12-11T02:31:21.797872Z. Rank-four trace repair and arbitrary-rank polynomial growth theorem committed; both strict checks passed.",
+  "coordination": "G23 designated owner rechecked agent-operations revision 6150; same label and phase work; confirmed current expiry 2026-12-11T02:42:40.842360Z. Uniform overlap rank theorem, deterministic audit, eleven strict Lean declarations and historical ten receipts committed.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1356,6 +1356,21 @@
         "regular/OddSquareRankGrowth.lean": "27f320a2907fa71885f008e89becb699469c53e9"
       },
       "scope": "Exact arbitrary cutoff and projected trace inequality on extracted saturated odd-square graph; nonsquare rank parity and polynomial rank lower bound. No universal forbidden-order theorem."
+    },
+    "g23_odd_square_overlap_rank": {
+      "proof": "0ee6c1110c2b4815ceaee4bab18aecd3d7e8bec1",
+      "audit_source": "5cca7119b8e363cbcba7b3a4ffc30e333c626fe4",
+      "audit_result": "7a0e4a96072f6558a6d00d966695d7366e59d729",
+      "lean_source": "ec6eabf08ebc35df4d50b656555cc5862949b977",
+      "workflow": "2617b599899967df553af70a572044655738f2ae",
+      "receipt": "3b2843edeaef8e1172bbf365b967924f972c6f97",
+      "blobs": {
+        "odd_square_overlap_rank.md": "b98a6a8aa28e7ae60eba43b86cf9d5c6ec5c9d41",
+        "odd_square_overlap_rank_audit.js": "c13af2786d53c28e544bfb6510965e7900312d21",
+        "odd_square_overlap_rank_audit.json": "0d78a9dfcb05df123c1438c079765a5c32e5078a",
+        "regular/OddSquareOverlapRank.lean": "96df36f850b34c208edd1e18abe890364cfdb1e4"
+      },
+      "scope": "Every repeated overlap k_ib<=2r by common-label principal kernel grouping; no heavy coordinates. For nonsquare odd D, D<36r^3 and D<81r^2*w, r even, nullity(X)>=r. Saturated high-mean family only; no universal forbidden orders."
     }
   },
   "results": [
@@ -1978,32 +1993,53 @@
       "projection_checks": 784,
       "threshold_checks": 2000,
       "scope": "Partial genuine graph and signed polarity matrix controls, not full high-mean saturated witnesses."
+    },
+    "g23_overlap_rank": {
+      "partition_checks": 1310,
+      "groups_size_two_checks": 741,
+      "kernel_nonzero_controls": 404,
+      "largest_partition": 60,
+      "tight_rank_controls": 0,
+      "genuine_graphs": 160,
+      "partial_label_controls": 2654,
+      "common_neighbor_overlap_checks": 127539,
+      "repeated_overlaps": 2166,
+      "repeated_contributor_checks": 4569,
+      "largest_overlap": 4,
+      "overlap_diagonal_checks": 17209,
+      "global_overlap_mass_checks": 2654,
+      "scalar_checks": 20000,
+      "positive_light_mass_controls": 1592,
+      "passed": true,
+      "command": "node odd_square_overlap_rank_audit.js | cmp - odd_square_overlap_rank_audit.json",
+      "repeat_byte_identical": true,
+      "scope": "Integer partition kernel rank checks and actual C4-free graph partial label controls; no full saturated witness. Exact BigInt fraction-free rank, deterministic JS executed twice."
     }
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Actual saturated high-mean odd-square witnesses: both inertia indices>=2. Rank-four local geometry and partial models remain as in prior checkpoint. At odd nonsquare D>=5, defect rank r is even and r>D^(1/6)/12, so nullity(X)>=r and every fixed rank is eventually excluded. Earlier rank-four exclusion at D>=7396 now implies r>=6 by parity. No unrestricted root or nonsaturated conclusion.",
+  "current_scope": "Actual saturated high-mean odd-square witnesses: new common-label principal rank bound gives every overlap k_ib<=2r, removes heavy cutoff and strengthens nonsquare rank growth to r>(D/36)^(1/3) and r>sqrt(D/(81w)) for w=min inertia. r even, nullity(X)>=r. Growing-rank, square D, unsaturated and low-average witnesses and unrestricted root remain open.",
   "most_recent_pinned_check": {
-    "run": 48687745082,
-    "job": 149654849181,
+    "run": 48692553105,
+    "job": 149671406787,
     "status": "success",
-    "declarations": 7,
-    "source_commit": "5fa67064a0efcb91e1b493f85042c6caf1347f8e",
-    "source_blob": "27f320a2907fa71885f008e89becb699469c53e9",
-    "source_sha256": "c2c93d7c7e3fcd37f12755040f605936c164e1059e980d54d248d4e63aeaac39",
-    "receipt_commit": "a579515061f04f58df9e674653ad38c06d2aea4d",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g23/rank-growth-receipt.json"
+    "declarations": 11,
+    "source_commit": "2617b599899967df553af70a572044655738f2ae",
+    "source_blob": "96df36f850b34c208edd1e18abe890364cfdb1e4",
+    "source_sha256": "2fc7a8fa170abe91798760aab9195f4f060d4c53504c50d21a3c7bac9519ec9e",
+    "receipt_commit": "3b2843edeaef8e1172bbf365b967924f972c6f97",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g23/overlap-rank-and-original-receipts.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
-    "canonical_h2_fresh_match": null,
+    "canonical_h2_fresh_match": true,
     "canonical_h3_blob": "3aca2c41407c418682101be0be1ff638353659c2",
-    "canonical_h3_fresh_match": null,
+    "canonical_h3_fresh_match": true,
     "prior_attribution_preserved": "H2 tharunekam signed 36646 immutable landing 1d177c38be4fa5b9260a2c0238a9cff87f56b130; H3 Cameron-Lyons replacement signed 50306 immutable landing 5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
     "root": "Fresh public status open, canonical main proof path 404",
-    "w121": "Owner 47718911940 compile failure, archive success; independent 47718378237 compile success; read-only",
+    "w121": "Owner 47718911940 failure, archive success; independent 47718378237 success; read-only.",
     "w103": "PR 328 fresh read merged, merge 782b736876a7225e42bebd727248993e8b4a4c8a",
-    "signed_api": "Previous immutable landing commits rechecked; fresh canonical H2/H3 reads returned 429, byte equality not newly confirmed. No duplicate filing."
+    "signed_api": "Both canonical H2 and H3 bytes matched immutable landings; signed API not accessible; preserve H2 tharunekam receipt 36646 and H3 Cameron-Lyons replacement 50306, no duplicates."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -2138,6 +2174,19 @@
       "source_sha256": "c2c93d7c7e3fcd37f12755040f605936c164e1059e980d54d248d4e63aeaac39",
       "receipt_commit": "a579515061f04f58df9e674653ad38c06d2aea4d",
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/rank-growth-receipt.json"
+    },
+    "g23_odd_square_overlap_rank": {
+      "run": 48692553105,
+      "job": 149671406787,
+      "status": "success",
+      "declarations": 11,
+      "source_commit": "2617b599899967df553af70a572044655738f2ae",
+      "source_blob": "96df36f850b34c208edd1e18abe890364cfdb1e4",
+      "source_sha256": "2fc7a8fa170abe91798760aab9195f4f060d4c53504c50d21a3c7bac9519ec9e",
+      "receipt_commit": "3b2843edeaef8e1172bbf365b967924f972c6f97",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/overlap-rank-and-original-receipts.json",
+      "original_ten_revalidated": true,
+      "scope": "Finite-coordinate and scalar lemmas; graph-level rank extraction mathematical"
     }
   },
   "lean": {}
