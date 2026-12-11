@@ -23,7 +23,7 @@ theorem odd_rank_four_overlap_diagonal {ι κ : Type*}
     omega
   change k * (k - 1) = _
   calc
-    k*(k-1) = ∑ c, w b c * (k-1) := by rw [← Finset.sum_mul]; rfl
+    k*(k-1) = ∑ c, w b c * (k-1) := by rw [← Finset.sum_mul]
     _ = ∑ c, w b c * (k-w b c) := by
       apply Finset.sum_congr rfl
       intro c _
@@ -98,7 +98,7 @@ theorem odd_rank_four_block_budget (D A R Q : ℝ)
 to the trace outside the heavy coordinate subspace. -/
 theorem odd_rank_four_projected_trace (r lam t : ℝ)
     (hr : 0 ≤ r) (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
-    (h : |lam|*t ≤ 20*r) :
+    (h : |lam| * t ≤ 20*r) :
     -20*r ≤ lam*t^2 := by
   have hl := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
     (neg_abs_le lam) ht0) ht0
