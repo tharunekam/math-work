@@ -66,7 +66,7 @@ private noncomputable def affinePoint {n : ℕ} {P : Set (W863ConeVertex.Poly n)
     have h : (ClosedComplexLocus.inclusion (ambient n) (polynomialLocus P)).left
         (OrderDual.ofDual x) ∈ Set.range (ClosedComplexLocus.inclusion (ambient n) (polynomialLocus P)).left :=
       ⟨OrderDual.ofDual x, rfl⟩
-    exact (ClosedComplexLocus.scheme_range (ambient n) (polynomialLocus P)) ▸ h
+    exact (Set.ext_iff.mp (ClosedComplexLocus.scheme_range (ambient n) (polynomialLocus P)) _).mp h
   exact membership
 
 private theorem affinePoint_strictMono {n : ℕ} (P : Set (W863ConeVertex.Poly n)) :
@@ -79,8 +79,9 @@ private theorem affinePoint_strictMono {n : ℕ} (P : Set (W863ConeVertex.Poly n
       affinePoint x ≤ affinePoint y ↔ a.asHomogeneousIdeal.toIdeal ≤ b.asHomogeneousIdeal.toIdeal := by
         unfold affinePoint
         rfl
-      _ ↔ a ≤ b := HomogeneousIdeal.toIdeal_le_toIdeal_iff.trans
-        (ProjectiveSpectrum.as_ideal_le_as_ideal a b)
+      _ ↔ a ≤ b := by
+        rw [HomogeneousIdeal.toIdeal_le_toIdeal_iff]
+        exact ProjectiveSpectrum.as_ideal_le_as_ideal a b
       _ ↔ x ≤ y := by
         rw [ProjectiveSpectrum.le_iff_mem_closure, ← specializes_iff_mem_closure]
         change a ⤳ b ↔ OrderDual.ofDual x ⤳ OrderDual.ofDual y
