@@ -260,3 +260,55 @@ registered compactness/transport reductions make that restriction sufficient in
 this chain. The band hypothesis does not close it, and none of the primary
 references inspected here supplies the needed exclusion. Future work should
 preserve this distinction when reporting finite milestones or selecting claims.
+
+## 7. Correction: the original-code critical count band already exists
+
+A later read-only review by session `sess-20261211-2243-7759` at snapshot
+`b88a43d7221b16a418e3092a1d6753304579b126` found that the source inventory
+above omitted W9061606's `UniformCounts.lean`. The earlier discussion must not
+be read as saying that only the generic `ProfileGrowth.normalized_count`
+is available or that a new count-regularity proof is mathematically missing.
+
+All four files below are in
+`research/math-fleet/workers/w9061606/h2-dyadic/`. Write
+`C k := EndpointScale.count b k` and `S N := EndpointTriangle.value b N`,
+with the original `EndpointTriangle.Consistent b` hypothesis.
+
+- `CodeEnergy.count_lower` proves
+  `4^k ≤ 1042*m^2*(k+1)*(C (k+1))^2` from the single lower mean
+  `4^k ≤ m*S (4^k)`.
+- `UniformCounts.critical_upper` proves
+  `k*(C k)^2 ≤ (1067008*m^2*M^2+1)*4^k` when
+  `2*(J+1) ≤ k`, all lower means hold from index `J`, and
+  `S (4^k) ≤ M*4^k`.
+- These are actual-code estimates, not abstract profile hypotheses.
+  Applying the first at `k-1` gives the matching lower estimate
+  `4^k ≤ 4168*m^2*k*(C k)^2` on the same late range.
+  Thus the two-sided critical band is already formalized through the existing
+  estimates. A conjunction wrapper would only package their conclusions.
+- `UniformTail.all_cutoffs` and `SymmetricPopulation.all_cutoffs` already use
+  `UniformCounts.fixed_jumps`, `UniformCounts.critical_upper`, and
+  `CodeEnergy.count_lower` in their actual-code arguments.
+
+| Original file | Immutable Git blob |
+|---|---|
+| `CodeEnergy.lean` | `7deaab874052a9207b7889246c068af268102535` |
+| `UniformCounts.lean` | `10752232d95eedaa4e63abc858f74d49d60f8822` |
+| `UniformTail.lean` | `ef40962b10a1acf2e4d5d7d23d410d9671876824` |
+| `SymmetricPopulation.lean` | `05f90b83622f579424d30eff914a586cb479179a` |
+
+The historical `CodeEnergy.receipt.json` and `UniformCounts.receipt.json`
+record Lean 4.33.1 compilation on Mathlib `0df444a` and named standard-axiom
+reports; their recorded source hashes match the inspected immutable sources.
+This discovery is source/receipt inspection, not a fresh compiler or independent
+kernel replay and not an official upstream acceptance claim.
+
+The new session-7759 finite certificate preserves the exact initial-prefix
+square and provides a separate reusable integral interval interface. Its
+verification does not establish a missing contradiction. Do not spend another
+claim re-proving generic regularity or adding a count conjunction wrapper.
+The genuine remaining obstruction is excluding an actual consistent Sidon code
+with this persistent critical band, or supplying the currently unproved
+subcritical-tail/mixed-incidence hypothesis used by the existing conditional
+escape theorems. Preserve all W96 and W9061606 attribution.
+

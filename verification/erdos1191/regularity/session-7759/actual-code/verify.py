@@ -27,6 +27,31 @@ def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def parse_axioms(output: str, names: list[str]) -> dict[str, list[str]]:
+    """Read complete Lean reports, including wrapped lists, without skipping text."""
+    pattern = re.compile(
+        r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])",
+        re.S,
+    )
+    found: dict[str, list[str]] = {}
+    cursor = 0
+    for match in pattern.finditer(output):
+        if output[cursor:match.start()].strip():
+            raise ValueError("Unparsed axiom audit text")
+        if match[1] in found:
+            raise ValueError("Duplicate axiom audit name: " + match[1])
+        axioms = [item.strip() for item in match[2].split(",")] if match[2] else []
+        if set(axioms) - ALLOWED or len(axioms) != len(set(axioms)):
+            raise ValueError("Unapproved or duplicate axiom: " + match[0])
+        found[match[1]] = axioms
+        cursor = match.end()
+    if output[cursor:].strip():
+        raise ValueError("Unparsed trailing axiom audit text")
+    if set(found) != set(names) or list(found) != names:
+        raise ValueError("Missing, unexpected, or reordered named theorem report")
+    return found
+
+
 def main() -> None:
     root = Path.cwd()
     evidence, formal, canonical = (root / name for name in ("evidence", "formal", "canonical"))
@@ -146,17 +171,7 @@ def main() -> None:
         (stage / "Audit7759.lean").write_text(audit)
         (results / "Audit7759.lean").write_text(audit)
         output = run("named-axioms", [*lean, "Audit7759.lean"], stage, env)
-        found = {}
-        for line in output.splitlines():
-            match = re.fullmatch(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", line)
-            if not match or match[1] in found:
-                raise ValueError("Unexpected audit output: " + line)
-            axioms = match[2].split(", ") if match[2] else []
-            if set(axioms) - ALLOWED:
-                raise ValueError("Unapproved axiom: " + line)
-            found[match[1]] = axioms
-        if set(found) != set(names):
-            raise ValueError("Missing or unexpected named theorem report")
+        found = parse_axioms(output, names)
         receipt["axioms"] = found
         receipt["status"] = "passed"
         receipt["finished_utc"] = now()
