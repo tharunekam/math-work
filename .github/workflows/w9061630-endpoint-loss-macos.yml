@@ -1,0 +1,142 @@
+name: Verify the independent E358 endpoint-loss proof and recover both signed E39 manifests
+on:
+  push:
+    branches: [research/math-fleet/w9061630]
+    paths: [.github/workflows/w9061630-endpoint-loss-macos.yml]
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: macos-26
+    timeout-minutes: 150
+    env:
+      BASE: 8efada26c95746a7b8000cf1a1aaf6d04a1c5a26
+      LEAN_ARCHIVE: 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: signed-source
+          ref: a600f5147fb448d399377c45200425e885ee41a3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061618/verification/signed-window-envelope.py
+      - name: Authenticate the original signed E39 pair independently of the proof build
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I signed-source/research/math-fleet/workers/w9061618/verification/signed-window-envelope.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e39-original-signed-apple-${{ github.run_id }}
+          path: window-signed/
+          retention-days: 30
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          ref: a0b747a45cd4b4477d8980c801c82ceae879fdc0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061630/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos358.erdos_358.variants.prime_set_density_representation.R3.lean
+            /proofs/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Verify the registered parent and exact one-file candidate
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C canonical hash-object 'reductions/Erdos358.erdos_358.variants.prime_set_density_representation.R3.lean')" = ff0ff43790d2ba7dddd793f303b0252500042977
+          test "$(git hash-object 'worker/research/math-fleet/workers/w9061630/research/fallback/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean')" = 9b3262a60da2bbcd3b367027bfa3aa07e17504e3
+          shasum -a 256 'worker/research/math-fleet/workers/w9061630/research/fallback/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean' >result/candidate.sha256
+          git -C worker rev-parse HEAD >result/worker.commit
+          test ! -e 'canonical/proofs/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean'
+          mkdir -p canonical/proofs
+          cp 'worker/research/math-fleet/workers/w9061630/research/fallback/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean' 'canonical/proofs/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean'
+          git -C canonical add --sparse -- 'proofs/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean'
+          git -C canonical -c user.name='Formal proof verification' -c user.email='checker@localhost' commit -m 'Verify isolated Erdős 358 proof'
+          git -C canonical diff --name-status "$BASE" HEAD | tee result/files.txt
+          test "$(wc -l <result/files.txt)" -eq 1
+          git -C canonical rev-parse HEAD HEAD^ HEAD^{tree} >result/checker-commits.txt
+      - name: Install and authenticate the exact native Apple Silicon Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(uname -m)" = arm64
+          for formula in coreutils gnu-tar zstd bash; do
+            if ! brew list --versions "$formula" >/dev/null; then brew install "$formula"; fi
+          done
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          printf '%s  %s\n' "$LEAN_ARCHIVE" "$archive" | shasum -a 256 -c - | tee result/release-digest.txt
+          zstd -dq -c "$archive" | tar -x -C "$RUNNER_TEMP" -f -
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          "$native/lean" --version | tee result/native-toolchain.txt
+          grep -F "$LEAN_REV" result/native-toolchain.txt
+          printf '%s\n' "$(brew --prefix coreutils)/libexec/gnubin" "$(brew --prefix gnu-tar)/libexec/gnubin" "$(brew --prefix bash)/bin" "$native" >> "$GITHUB_PATH"
+      - name: Populate and check the pinned formal-conjectures Mathlib cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          success=0
+          for attempt in 1 2 3; do
+            if lake exe cache get; then success=1; break; fi
+            sleep 15
+          done
+          test "$success" = 1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Build the registered ancestor and run the original theorem and axiom checker
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          export OMA_CHECK_GIT_SOURCE=1 OMA_FC="$root/formal"
+          cd formal
+          python3 -I - <<'PY'
+          from pathlib import Path
+          p=Path("lakefile.toml")
+          text=p.read_text()
+          with p.open("a") as out:
+              for name in ("OMAStatements","OMAReductions"):
+                  Path(name).mkdir(exist_ok=True)
+                  if f'name = "{name}"' not in text:
+                      out.write(f'\n[[lean_lib]]\nname = "{name}"\nglobs = ["{name}.+"]\n')
+                      out.write('leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+          PY
+          lean --run "$root/canonical/tools/oma_stage.lean" "$root/canonical" 'OMAReductions.R_Erdos358_erdos_358_variants_prime_set_density_representation_R3' --git
+          lake build 'OMAReductions.R_Erdos358_erdos_358_variants_prime_set_density_representation_R3' 2>&1 | tee "$root/result/parent.log"
+          cd "$root/canonical"
+          echo 'OMA_CHECK_GIT_SOURCE=1 OMA_FC=<pinned formal checkout> bash tools/check.sh proofs/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean <result>/verdict.json' >"$root/result/command.txt"
+          rc=0
+          bash tools/check.sh 'proofs/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean' "$root/result/verdict.json" >"$root/result/stdout" 2>"$root/result/stderr" || rc=$?
+          echo "$rc" >"$root/result/exit"
+          cat "$root/result/stdout" "$root/result/stderr"
+          test -f "$root/result/verdict.json" && cat "$root/result/verdict.json"
+          test "$rc" -eq 0
+          python3 -I -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["ok"] and r["verdict"]=="accepted" and not r["errors"] and r["theorem"]=="OMA.solution",r' "$root/result/verdict.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos358-small-endpoint-stock-${{ github.run_id }}
+          path: result/
+          retention-days: 30
