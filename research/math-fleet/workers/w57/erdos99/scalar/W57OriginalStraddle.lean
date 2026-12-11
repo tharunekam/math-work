@@ -30,7 +30,7 @@ theorem incident_budget {ι : Type*} (I : Finset ι) (cnt len : ι → ℝ)
       Finset.sum_le_sum hlocal
     _ = D*(∑ i ∈ I, len i)+(I.card : ℝ)*(1+2*dmax) := by
       rw [Finset.sum_add_distrib, Finset.mul_sum]
-      simp [nsmul_eq_mul]
+      simp [nsmul_eq_mul] <;> ring
 
 /-- Original protected-protected edge lower bound, conditional on the
 pruned chord count and the proved incident-direction budget. -/
