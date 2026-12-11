@@ -31,3 +31,29 @@ The prior G23 circulant_rank_gap.md all-signed-integer rounded-norm criterion ap
 ## 5. Scope
 
 Exact dense finite-field controls at N=165, k=10 or 8, and a symmetric size-ten nilpotent positive control were computed separately. The asymptotic spectral existence proof does not rely on numerical Fourier estimates. No binary Gram factor or canonical solution is claimed; graph-level primitive-form and asymptotic construction arguments are mathematical. Lean auxiliary checks cover the key algebraic local identities, not the entire graph extraction.
+
+## 6. Every Jordan gap: tail-form obstruction (generalization)
+
+The top-index restriction is a specialization of a multi-level necessary condition. For a self-adjoint nilpotent B on a nondegenerate symmetric space over a field of odd characteristic, define the primitive space at each j>=1 as
+
+    W_j(B) = ker(B^j) / (ker(B^(j-1)) + B ker(B^(j+1))),
+
+with beta_j([u],[v])=<u,B^(j-1)v>. This is well-defined (both denominator summands pair to zero against ker B^j) and nondegenerate. Its dimension b_j equals the multiplicity of size-j Jordan blocks. To see this and avoid assuming a special classification theorem, construct an orthogonal Jordan decomposition for a self-adjoint nilpotent A: if its maximum index is m, the nonzero symmetric pairing <u,A^(m-1)v> has a nonzero diagonal value c at some v by polarization, since characteristic is odd. The cyclic span v,Av,...,A^(m-1)v has constant nonzero anti-diagonal c and entries zero above the nilpotent cutoff, hence nondegenerate. Its orthogonal complement is A-invariant; induction finishes the decomposition. Apply this also to B for the primitive form assertion: on a chain of length j the primitive pairing is the one-dimensional form <c>, and other chain lengths contribute zero.
+
+If B=A^2, an A chain of length 2m gives two B chains of length m with primitive Gram [[d,c],[c,0]], split. An A chain of length 2m-1 gives B chains of lengths m and m-1 (omit length zero), each having the same primitive coefficient c: evaluate on v and Av respectively. Distinct A chains are orthogonal. Write U_m for the orthogonal sum of primitive one-dimensional forms from A chains of length 2m-1, with dimension o_m; e_m counts A chains of length 2m. Thus exactly
+
+    b_m=2 e_m+o_m+o_(m+1)
+    [beta_m(B)]=[U_m]+[U_(m+1)]
+
+in the Witt group of the field; the even A chains contribute only hyperbolic planes. In particular
+
+    [U_m]=sum_(j>=m) (-1)^(j-m) [beta_j(B)]
+    o_m <= min(b_m,b_(m-1))     (m>=2)
+    o_m = sum_(j>=m) b_j mod 2.
+
+These yield rank-sensitive obstructions at every internal Jordan gap, not just the largest block size. Over F5, -1 is square, so hyperbolic planes have square determinant and taking determinant square classes in the displayed orthogonal sums gives the simpler necessary criterion:
+
+    if m>=2 and either b_m=0 or b_(m-1)=0,
+    then the product of det(beta_j) over j>=m has square class 1.
+
+More generally the same conclusion holds if min(b_m,b_(m-1))<=1 and the tail dimension sum is even (forcing o_m=0). A violation excludes any self-adjoint square root. For B not nilpotent, apply this on the generalized zero eigenspace, which is nondegenerate by Fitting orthogonality, as in Section 1. The construction in Sections 2-4 already violates the criterion at m=5. This more general theorem is a mathematical derivation; the full orthogonal-chain decomposition is not asserted to be Lean-formalized.
