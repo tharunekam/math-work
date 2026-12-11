@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "Fresh registry revision 6319 confirmed G23 same designated label and expiry 2026-12-11T17:23:28.640694Z; legacy revision 1792. Initial worker HEAD 2599262b645091ef5fd35a582cb29becdf077a42. Continue only designated lane; stock heartbeat requested for this verified checkpoint.",
+  "coordination": "Stock planner renewed G23 at revision 6320, expiry 2026-12-11T18:14:39.658485Z; fresh registry revision 6323, same owner. Wrong-gap checkpoint 8f979c93a6b8ad1f46dd5c28845b0a750061f5c7; now verified stronger hole-collision checkpoint, request synchronized stock planner update.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1760,6 +1760,49 @@
         "outside_pole_threshold_controls": 1,
         "core_boundary_threshold_controls": 4,
         "repeat_byte_identical": true
+      },
+      "heartbeat": {
+        "run": 48828365255,
+        "job": 150135707193,
+        "status": "success",
+        "registry_revision_readback": 6320,
+        "expires_at": "2026-12-11T18:14:39.658485Z",
+        "checkpoint": "8f979c93a6b8ad1f46dd5c28845b0a750061f5c7",
+        "registry_commit": "efa34ea190bac11cfd926d1f749d974f0eca05d1",
+        "receipt_commit": "4c56dc85dc7e67a7ec66e498a136c4617a0e5a3e"
+      }
+    },
+    "g23_hole_collision": {
+      "proof": "1a49b3b0d68693c590c9eae1f0cfb20f759242bc",
+      "proof_path": "research/math-fleet/workers/w9061569/hole_collision.md",
+      "source_commit": "0188c484c880238a3f930d7db41d28c469c38c1a",
+      "source_blob": "8560c9086bc2f1dadc4e4269bb39519260002eb1",
+      "source_sha256": "479f654401ce08ce210a67fe9bb0efc4bcd603e17869cd09e68900a48e1869ca",
+      "checker_run": 48828879460,
+      "job": 150137519766,
+      "status": "success",
+      "declarations": 4,
+      "receipt_commit": "0f2b871900556f7ac4b5c050e65f2a47095debdb",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g23/hole-collision-compiler-receipt.json",
+      "scope": "Strengthening under wrong-gap pole finite threshold (T). Local hole collision: if n_i>h then internal core degree a_i'<=u=t+1-k; if p_v>h then ordinary multi marked degree a_v<=u+1, since each hole can share at most one private neighbor with the relevant vertex. All cells and ordinary multis satisfy largeness under (T). At u=0 the core is independent and M' empty, E=0 without D0 threshold; any internal pole must meet all t core vertices (missing matching slots otherwise exceed h). Exact order N=t(g+1)+h without pole or N=t*g+1+h with full pole. h!=1, h even when t even; g even/no pole or odd/pole when t odd; omitted hole-to-cell incidences 2e(H)-h. Actual q=64 controls at h=0,2. Stronger than previous short order band; graph-level proof mathematical, four combinatorial and arithmetic declarations accepted. Not universal forbidden orders.",
+      "audit": {
+        "source_commit": "3dae2e9acddafaae549d0e7f277eadf4e7c56fab",
+        "result_commit": "665b381b66eb5009cc302c70c9b8eeff8cd8418a",
+        "source_blob": "33dbfe670aa68f6c2f49b850c5ad9394045a73e0",
+        "result_blob": "841a7f81ba5ee6b093c99170b84634206ca162ea",
+        "source_sha256": "e1b78bc6983db3ec39296a3804d77cf5a4898241f00081a39b0b49c579adc266",
+        "result_sha256": "09c5fcfb57e57cb6c8a3595a14195b6f1dd45b390b2718ceda57fdca7dc87c47",
+        "graphs": 221,
+        "uniform_outside_markings": 9092,
+        "private_ledgers": 32725,
+        "large_cell_cap_checks": 7889,
+        "large_multi_cap_checks": 4116,
+        "positive_core_collision_checks": 130,
+        "positive_multi_collision_checks": 24,
+        "full_core_caps": 5,
+        "exact_boundary_controls": 4,
+        "positive_hole_exact_orders": 2,
+        "repeat_byte_identical": true
       }
     }
   },
@@ -1792,7 +1835,8 @@
     "G22: actual latest fan-clique proof at 01222b00 excludes t=28,s=697 and closes all prior optimized equality histograms. New general positive-slack unit-class quantization gives t unit classes and integer R+ell,ell+m-a budgets; strict gap two family t=2u(u-1)+2, s=1+t+t(t-u), u>=8 excluded for fixed shift and sufficiently large even q. Every preceding scalar test passes strictly. Eleven accepted auxiliary declarations and deterministic exact audit; no root proof.",
     "G22 second positive gap-two family excluded by adjacent optimizers and exact integer vacancy row contradiction; no root proof.",
     "G23: sign-sensitive trace D<11r^3 and D<10r^2+74w^2(r-w) for saturated high-mean nonsquare odd-square actual witnesses. Exact multiplicities mult_T(±sqrt D)=ceil(nullity X/2) for T=A[H,H], with complementary constant-vector parity. Proof e12acf74; 12 new strict Lean auxiliaries and original ten revalidated, exact audit controls repeated byte-identically. No root proof.",
-    "G23: actual graph wrong-gap internal pole theorem and core boundary; six new strict Lean auxiliary declarations accepted, 219 graph controls and exact replay."
+    "G23: actual graph wrong-gap internal pole theorem and core boundary; six new strict Lean auxiliary declarations accepted, 219 graph controls and exact replay.",
+    "G23 hole-collision strengthening: exact bounded-hole orders, full internal pole and uniform core degree caps; four additional pinned Lean declarations, two exact audits in current run."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -2154,9 +2198,18 @@
       "source_sha256": "504cb49e579daa0032570cbd822013a434cbd221d4e61bc17ef4a458dba6bba3",
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/wrong-gap-pole-and-original-compiler-receipts.json",
       "original_ten_revalidated": true
+    },
+    "g23_hole_collision": {
+      "run": 48828879460,
+      "job": 150137519766,
+      "status": "success",
+      "declarations": 4,
+      "source_blob": "8560c9086bc2f1dadc4e4269bb39519260002eb1",
+      "source_sha256": "479f654401ce08ce210a67fe9bb0efc4bcd603e17869cd09e68900a48e1869ca",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/hole-collision-compiler-receipt.json"
     }
   },
-  "next_action": "For core t>=k, quantify internal core edges and missing cell matchings, combine pole degree parity and bounded ordinary nonprivate rows; pursue independent regular case. Do not replay proved wrong-gap elimination.",
+  "next_action": "Do not replay wrong-gap elimination or exact hole-collision boundary. At t>=k, use max core degree u=t+1-k and multi marked degree <=u+1, matching deficit identities and local incidence parity. Continue disjoint regular direction; root open.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2451,13 +2504,13 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Near-minimal leave-support cover: wrong-gap elimination to one internal pole, exact single-pole core reduction, sharp boundary t=k-1 with genuine three-degree controls. Unrestricted root remains open.",
+  "current_scope": "Near-minimal support: at most one wrong-gap vertex (internal pole); exact full-pole or no-pole boundary t=k-1 even with bounded holes; general local core and multi caps for t>=k.",
   "most_recent_pinned_check": {
-    "run": 48827633695,
-    "job": 150133097430,
+    "run": 48828879460,
+    "job": 150137519766,
     "status": "success",
-    "declarations": 6,
-    "receipt": "259d601121c46d32669fb7e7ee2834c37144eee2"
+    "declarations": 4,
+    "receipt": "0f2b871900556f7ac4b5c050e65f2a47095debdb"
   },
   "publication_reconciliation_latest": {
     "root": "Public site open, exact statement read; canonical root proof path HTTP 404.",
@@ -3067,6 +3120,25 @@
       "internal_pole_threshold_controls": 2,
       "outside_pole_threshold_controls": 1,
       "core_boundary_threshold_controls": 4,
+      "repeat_byte_identical": true
+    },
+    "g23_hole_collision": {
+      "source_commit": "3dae2e9acddafaae549d0e7f277eadf4e7c56fab",
+      "result_commit": "665b381b66eb5009cc302c70c9b8eeff8cd8418a",
+      "source_blob": "33dbfe670aa68f6c2f49b850c5ad9394045a73e0",
+      "result_blob": "841a7f81ba5ee6b093c99170b84634206ca162ea",
+      "source_sha256": "e1b78bc6983db3ec39296a3804d77cf5a4898241f00081a39b0b49c579adc266",
+      "result_sha256": "09c5fcfb57e57cb6c8a3595a14195b6f1dd45b390b2718ceda57fdca7dc87c47",
+      "graphs": 221,
+      "uniform_outside_markings": 9092,
+      "private_ledgers": 32725,
+      "large_cell_cap_checks": 7889,
+      "large_multi_cap_checks": 4116,
+      "positive_core_collision_checks": 130,
+      "positive_multi_collision_checks": 24,
+      "full_core_caps": 5,
+      "exact_boundary_controls": 4,
+      "positive_hole_exact_orders": 2,
       "repeat_byte_identical": true
     }
   }
