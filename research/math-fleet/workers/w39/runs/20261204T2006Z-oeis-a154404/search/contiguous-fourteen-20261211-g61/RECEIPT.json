@@ -1,0 +1,64 @@
+{
+  "generation": 61,
+  "run_id": "w39-recovery-20261211t0507z",
+  "claim_commit": "100754e79d7cb362492856fc10efae3ca9d663f0",
+  "heartbeat_commit": "f375d5a9a18cfe0ee6fac4cf92518c9e5bcc3a41",
+  "parent": "4d57ef450ac90f1154b185a33119b0a139c971ec",
+  "scope": "Full contiguous finite interval; fourteen distinct odd prime summands lower bound",
+  "lower": "50014261682177",
+  "upper": "50014262730752",
+  "count": 1048576,
+  "prior_endpoint": "50014261682176",
+  "cumulative_extension": 14262730752,
+  "minimum_distinct_prime_summands": 14,
+  "zero_below_fourteen": 0,
+  "distinct_shifts": 1706,
+  "fib": 66,
+  "cat": 26,
+  "base_primes": 481237,
+  "primary_fallbacks": 48318,
+  "independent_fallbacks": 41551,
+  "deterministic_bounded_mr_occurrences": 1258166,
+  "distinct_audited_residuals": 373344,
+  "prior_sources": {
+    "commit": "a10db6660f6f2d7aaa83ba8b11fba3096cdb7190",
+    "primary.py": "f65fffb23a94c1a844ed4b221dc5ab96de1d47cd",
+    "independent.cpp": "2c91da918612d3f3c0dd1f628a5243cba9e3dfd6"
+  },
+  "git_blobs": {
+    "primary.py": "d97f5d3ea721fce895b52f3d045b6329a85e219f",
+    "independent.cpp": "dee8489dc86af0eaba470c99ec1d6e43c44e8d6b",
+    "primary.log": "5634b1cef4569ac87297747e75f75707a9c8ba43",
+    "independent.log": "0ef8470b66a623ba4c9b01e261459f174e027458"
+  },
+  "sha256": {
+    "primary.py": "ecf227b6b0f41d99ece23c7e0e394c5baa6bd96cfe0a647808065100f66e0050",
+    "independent.cpp": "121fda7db6f06e2b6a35bf4e4d42e7d637e3fa497d37dfe63d0e0fd9e72b4e62",
+    "primary.log": "c8dea7fa99c9d1b3d50c8c579fff0ad48110fe248094333492394ffccd6cd44b",
+    "independent.log": "42064c1dc68d1333c47ca7f96dc90a5949596ab04d6dee38e6e5b282a8f9fa40",
+    "primary-fallback.tsv": "d7b4650f77d98c13fd87287f7a14f2aaffd04b840ecd07f610e7f6cebac2a7cd",
+    "independent-fallback.tsv": "8c3017ed7be139113ab4fc5627764c6fd8ff65683b47b2283034477e98d851c4"
+  },
+  "commands": [
+    "python3 primary.py > primary.log",
+    "g++ -O3 -std=c++17 -Wall -Wextra -pthread independent.cpp -o independent",
+    "./independent > independent.log"
+  ],
+  "exit_status": "all completed successfully",
+  "runtime_seconds": {
+    "primary": 16.58,
+    "independent": 2.25
+  },
+  "maxrss_kb": {
+    "primary": 371224,
+    "independent": 123048
+  },
+  "raw_streams_uploaded": false,
+  "limitations": [
+    "Lower bound, not exact minimum",
+    "Raw streams reproducible; not uploaded",
+    "Uses deterministic MR theorem below 341550071728321 for fallback audit; no Lean check or universal proof"
+  ],
+  "root_proved": false,
+  "lean_checked": false
+}
