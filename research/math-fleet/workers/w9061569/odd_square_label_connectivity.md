@@ -1,0 +1,46 @@
+# Connectivity and cut obstructions for the actual middle-label multigraph
+
+W9061569 G23, continuation of odd_square_completion_defect.md and odd_square_signed_trace.md; W103's rounded-cut attribution is retained. No root solution or external novelty claim.
+
+Let D=2a+1>=5 be odd. Assume the established actual saturated high-mean graph data: G is simple C4-free on D^2 vertices, mean >=D and exactly h=aD vertices of degree >=D+1. Its classes H,M,C have respective degrees D+1,D,D-1 and sizes h,m=2a+2,c=h-1. Write A for adjacency, L for zero-codegree leave, X=A[H,C], Y=A[H,M], S=A[M,C], R=L[M,C]. Write T={v:(A1_H)_v=a+1}, U=V\T. The exact extraction gives |T|=h, A1_M=2 1_U, L[H,*]=0, L[M,M]=0, R column sum 2 and row sum 2a-1, X column sum a or a+1, Y+XR^T=J, and A^2=J+diag(g-1)-L. (All these are inherited; the new results are below.)
+
+Regard R as the vertex-edge incidence of a loopless multigraph Rg on M, with one edge for every C vertex. Regard Y as the edge-vertex incidence of a simple graph Yg on M, with one edge for each H vertex in U; the other H rows of Y are zero. Simplicity follows because two distinct H vertices cannot share two M neighbors. The degree of b in Yg is a or a+1, namely (A1_H)_b. For each h in H, the low vertices adjacent to h form a matching in Rg, covering exactly the labels not used by its Y row. This follows entrywise from Y+XR^T=J.
+
+## 1. Every actual Rg is connected
+
+Suppose Rg is disconnected. Its regular degree 2a-1 is odd, so every component has even order by handshaking. For any such component the high-row matching covers an even number of labels there. Thus each nonzero Y row omits either two labels in that component or none; no Y edge crosses R components. Since Yg has minimum degree a, every R component has at least a+1 labels. There must be exactly two components M_+,M_- of size b=a+1 each. In particular a is odd, and since a>=2, a>=3. Yg is exactly two complete graphs K_b: its degree is a everywhere. All middle vertices therefore belong to U.
+
+Define f on the original vertex set to be +1 on M_+, -1 on M_-, and 0 elsewhere. Define z on H to be +1 if its Y pair is in M_+, -1 if in M_-, 0 if Y row zero; extend by zero. Define w on C to be +1 if its R edge is in M_+, -1 if in M_-, extended by zero. Then sum f=sum z=0, the latter because both cliques have equally many edges.
+
+For every C vertex with two M neighbors, those labels lie in opposite components: a within-component pair would already have a common H neighbor (the corresponding edge of Yg), contradicting C4-freeness. The same argument for each M vertex, which has two M neighbors, shows its M-neighbor pair also crosses. Thus S^T f_M=0 and A[M,M] f_M=0. Consequently Af=2z.
+
+Since f is centered and supported on M, the Gram identity gives A^2 f=(D-1)f-2w (R^T f_M=2w_C). Dividing by 2 gives Az=a f-w. Since z is centered and supported on H, whose leave rows vanish and original degree is D+1, A^2 z=D z. Applying A to Az therefore gives
+    D z=a Af-Aw=2a z-Aw,
+so Aw=-z. At each low vertex the difference between the numbers of C neighbors in the two components is zero, and hence the original degree within C is even.
+
+But there exists a low vertex in U. Indeed put t_H=|T intersect H| and t_C=|T intersect C|. At a high vertex its H and C neighbor counts both equal a or a+1 (subtract its Y row sum 2 or 0 from total degree D+1). Counting X incidences gives a h+t_H=a(h-1)+t_C, hence t_C=t_H+a. Since M subset U and |T|=h, 2t_H+a=h and t_H=a^2. Thus |C intersect U|=h-1-(a^2+a)=a^2-1>0. At such a low vertex the H count is a, the M count is 2, and the total is 2a, leaving a-2 original C neighbors. This is odd because a is odd. Contradiction.
+
+This is a direct graph obstruction, not a rounded-cut or determinant relaxation. It uses the actual original adjacency twice. It rules out all disconnected middle-label multigraphs in saturated high-mean odd-square witnesses, with no nonsquare restriction.
+
+## 2. Exact cut restrictions, including no bridges for D>=7
+
+For a cut B of M, put b=|B|, e=|delta_Rg(B)| counting multiplicity, y=|delta_Yg(B)|. A high matching covers b minus the number of omitted Y labels in B. The parity of its number of crossing R edges is this number modulo two. Thus exactly y high rows require odd crossing count if b is even, and h-y high rows if b is odd. Each crossing R edge belongs to at most a+1 high matchings (X column sum). Consequently
+    (a+1)e >= y                  (b even),
+    (a+1)e >= h-y                (b odd).
+Also e congruent b modulo 2 by handshaking in Rg.
+
+For odd b, y<=b(m-b)<=(a+1)^2, so (a+1)e>=a^2-a-1=(a+1)(a-2)+1. Hence e>=a-1, and the odd parity strengthens this to e>=a if a is odd. For even nontrivial b, connectivity and parity give e>=2. For b<=a+1 the simple Y degree bound gives y>=b(a+1-b). Combining the even-cut bounds, e>=max(2,ceil(b(a+1-b)/(a+1))). In particular Rg has no bridge for a>=3. For a+1>=11 any 2-edge cut has an even smaller side b with b=2 or b>=a-1: otherwise 4<=b<=a-2 implies b(a+1-b)>2(a+1) (check the endpoints of this concave quadratic).
+
+## 3. Parallel label capacity versus defect rank
+
+Let E=R^T R-2I-L[C,C], rank r over Q (equivalently R). A family of k parallel R edges gives a principal E block P of size k with diagonal zero and every offdiagonal entry 1 or 2. Hence entrywise
+    P circ P - 3P + 2J = 2I.
+For a real symmetric matrix P of rank t<=r, write P=U diag(lambda) U^T from the spectral theorem. Expanding entrywise squares gives a sum of at most t(t+1)/2 rank-one outer products (one for each unordered pair of columns of U, with real coefficients of either sign). Thus rank(P circ P)<=t(t+1)/2. Rank subadditivity applied to the displayed identity yields
+    k <= r(r+1)/2+r+1 = (r+1)(r+2)/2.
+In particular every cut with smaller side b satisfies
+    e >= b(2a-1) - b(b-1)(r+1)(r+2)/2.
+If e=2 and b=2, the two labels must have 2a-2=D-3 parallel edges, so (r+1)(r+2)>=2(D-3). A rank o(sqrt D) witness at D>=21 therefore cannot have a 2-edge cut except at the nearly balanced sizes in section 2. This is an additional conditional rank obstruction on actual witnesses.
+
+## Scope
+
+The connectivity proof is unconditional within the established saturated high-mean profile. It does not assume bounded rank, a simple Rg, an external polarity embedding, or nonsquare D. It excludes a genuine graph family rather than a prescribed Gram relaxation. The cut and parallel bounds are further necessary restrictions. Connected multigraphs (including large-rank witnesses), unsaturated profiles, lower average and regular cases remain open. No claim of full Ramsey nonexistence. The complete graph proof is mathematical, not yet fully formalized.
