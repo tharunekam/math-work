@@ -1,0 +1,7 @@
+# Segre special case: native acceptance and transport repairs
+
+Native run 48702306076, job 149704685503, checked worker `635f9dce6bfbfb62f062877d86311ea93e1d2794`. Four modules newly pass relative to 48694708134; all 183 prior pass records retain their source hashes. The exact registered special case `W863SegreCase.registered_case` and the complex atlas `W863ComplexAtlas.manifold` pass compilation and allowed-axiom audit. This is a special family, not the general Hodge theorem. These results were reported previously but not yet checkpointed. The source-bound receipt lists the accepted declarations and the deduplicated public theorem names.
+
+The retraction identity p ∘ s = id induces H(p) H(s) = id. If the supporting inclusion surjects on H(X), lift H(s)z through it and use the commuting support square to produce a preimage for z. The current failed transport theorem needs explicit continuous maps for the two directions of a homeomorphism; the mathematical hypotheses are unchanged. For transformed projective charts specify the projector composition and its base point explicitly before applying real differentiation. For Veronese descent disambiguate the registered image from Set.image. All three changes are candidates pending native verification. No checker or theorem statement weakened.
+
+No additional registered theorem claimed; do not publish these helpers as an upstream solution.

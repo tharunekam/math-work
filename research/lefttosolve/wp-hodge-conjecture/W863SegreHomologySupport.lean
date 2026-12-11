@@ -56,7 +56,7 @@ theorem transport {E E' : Type} [TopologicalSpace E] [TopologicalSpace E']
     (commutes : ∀ y : Y, (eX ⟨y.val, sub y.property⟩).val = (fY y).val)
     (j : ℕ) (covers : ∀ z : rationalHomology j X, z ∈ LinearMap.range (homologyInclusion j sub).hom)
     (z : rationalHomology j X') : z ∈ LinearMap.range (homologyInclusion j sub').hom :=
-  transport_retract sub sub' eX.toContinuousMap eX.symm.toContinuousMap eX.apply_symm_apply
+  transport_retract sub sub' ⟨eX, eX.continuous⟩ ⟨eX.symm, eX.symm.continuous⟩ eX.apply_symm_apply
     fY commutes j covers z
 
 end W863SegreHomologySupport

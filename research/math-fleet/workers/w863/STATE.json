@@ -264,7 +264,7 @@
     "native_status": "Run 48192545989 initial exact-source helper receipt: 98 strict passed modules, 918 distinct audited names, 561 names new versus preceding 357-name inventory. Full suite passed=false; no stock verdict.",
     "exact_root_proved": false,
     "latest_mathematical_milestone": "Registered R2.H2 ordinary support step accepted by the pinned stock checker; root remains open.",
-    "geometric_special_case": "W863SegreCase.registered_case gives both SmoothProj for the Segre embedding of P^n × P^m in complex dimension n+m and the precise support and bounding-chain conclusion at every permitted degree. Complete source, native kernel check pending.",
+    "geometric_special_case": "W863SegreCase.registered_case native accepted in 48702306076, checked 635f9dce6bfbfb62f062877d86311ea93e1d2794; general root open.",
     "special_case_notes": "research/lefttosolve/wp-hodge-conjecture/notes/product-projective-support.md",
     "prior_projective_space": "https://github.com/AscentSB/LeftToSolve/blob/1e79be8f4a9373432247a69fae3748a59f9046b6/findings/hodge/HodgeH8All.lean#L1999",
     "status": "IN_PROGRESS",
@@ -303,7 +303,7 @@
     "projective_atlas": "Source constructs a ChartedSpace on the given subtype topology and a real IsManifold instance for the smooth atlas, of model dimension 2d. Native checking outstanding.",
     "chart_inverse_extension": "Source constructs one smooth ambient neighborhood for the inverse and preserves the exact smooth simplex through a subspace chart, with equality on every face. Native verification outstanding.",
     "local_smooth_filling": "W863LocalFilling.basis produces one relative chart neighborhood inside any prescribed relative neighborhood, working for every positive-dimensional supported smooth cycle. Its filling stays in the same patch. Global comparison for cycles meeting multiple charts remains open; native verification pending.",
-    "complex_atlas": "Normalized projective coordinates yield complex Fréchet differentiable transitions and IsManifold over ℂ at C∞. The analytic regularity index ω and kernel verification are outstanding.",
+    "complex_atlas": "W863ComplexAtlas.manifold native accepted in 48702306076; analytic index ω not claimed.",
     "source_inventory_tree": "Inventory tree fields reconciled with the tree in each immutable Git commit. The previous Git tree endpoint queried by commit echoed the commit ID.",
     "zero_chain_filling": "For a nonempty convex set, a supported 0-chain bounds a smooth supported 1-chain exactly when the coefficient sum is zero. Includes both signs in the registered interval boundary. Native check pending.",
     "declaration_audit": "Manifest accepts fully scoped public declaration names, including nested Data. All 755 names checked structurally. Native receipts remain per declaration.",
@@ -5966,7 +5966,130 @@
       "note": "research/lefttosolve/wp-hodge-conjecture/notes/quotient-lambda-derivatives-20261211.md",
       "source": "42a2c5de95ea12767618ac2ddcfc47405f323779",
       "run": 48694708134,
-      "status": "proposed; native verification pending"
+      "status": "native accepted in 48702306076"
+    },
+    "native_helpers_48702306076": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48702306076/native-receipt.json",
+      "run": 48702306076,
+      "checked_source": "635f9dce6bfbfb62f062877d86311ea93e1d2794",
+      "strict_passes": 187,
+      "additional_distinct_theorems": 15,
+      "theorems": [
+        "W863SegreDifferential.differentiable_lift",
+        "W863SegreDifferential.differentiableAt_projector",
+        "W863SegreDifferential.differentiableAt_point",
+        "W863SegreDifferential.differentiableAt_read",
+        "W863SegreDifferential.injective_fderiv",
+        "W863SegreSmooth.smoothProj_product",
+        "W863SegreCase.registered_case",
+        "W863ComplexAtlas.normalized_ne_zero",
+        "W863ComplexAtlas.normalized_eq",
+        "W863ComplexAtlas.projector_normalized",
+        "W863ComplexAtlas.affineMap_diff",
+        "W863ComplexAtlas.affineMap_injective",
+        "W863ComplexAtlas.transition",
+        "W863ComplexAtlas.transition_smooth",
+        "W863ComplexAtlas.manifold"
+      ],
+      "source_bindings": [
+        {
+          "module": "W863SegreDifferential",
+          "blob": "f51dc3bc41f2315f2c12c36f52a5ee9e76b874db",
+          "sha256": "4902f7142a79bb8643c4d491fc7624acac52ba8d18d3e2c8d69b35a1f14f7541",
+          "declarations": [
+            "W863SegreDifferential.differentiable_lift",
+            "W863SegreDifferential.differentiableAt_projector",
+            "W863SegreDifferential.differentiableAt_point",
+            "W863SegreDifferential.differentiableAt_read",
+            "W863SegreDifferential.injective_fderiv"
+          ],
+          "theorems": [
+            "W863SegreDifferential.differentiable_lift",
+            "W863SegreDifferential.differentiableAt_projector",
+            "W863SegreDifferential.differentiableAt_point",
+            "W863SegreDifferential.differentiableAt_read",
+            "W863SegreDifferential.injective_fderiv"
+          ]
+        },
+        {
+          "module": "W863SegreSmooth",
+          "blob": "4307e1bb8b257494333b5bdf6cc103183d6ad89c",
+          "sha256": "71b7742c6ad370531ea4eff12c22143eff836e7376a8d774477fcd8d36d94fd6",
+          "declarations": [
+            "W863SegreSmooth.smoothProj_product"
+          ],
+          "theorems": [
+            "W863SegreSmooth.smoothProj_product"
+          ]
+        },
+        {
+          "module": "W863SegreCase",
+          "blob": "02b34e63457a0725bacd81d01dcecfb2892ca862",
+          "sha256": "3cfa22e08169ed4b3c8d46ee5afacadc3c6343bd40400cb955cb897a9cf0b19f",
+          "declarations": [
+            "W863SegreCase.registered_case"
+          ],
+          "theorems": [
+            "W863SegreCase.registered_case"
+          ]
+        },
+        {
+          "module": "W863ComplexAtlas",
+          "blob": "334f48e3b79f8bc972a443fc6f8a37c5eca24279",
+          "sha256": "74985365b5c1ad7cbd5080eb811a0571125af7a96618ba20bb0acb4349e05c53",
+          "declarations": [
+            "W863ComplexAtlas.normalized",
+            "W863ComplexAtlas.normalized_ne_zero",
+            "W863ComplexAtlas.normalized_eq",
+            "W863ComplexAtlas.projector_normalized",
+            "W863ComplexAtlas.affineMap",
+            "W863ComplexAtlas.affineMap_diff",
+            "W863ComplexAtlas.affineMap_injective",
+            "W863ComplexAtlas.transition",
+            "W863ComplexAtlas.transition_smooth",
+            "W863ComplexAtlas.manifold"
+          ],
+          "theorems": [
+            "W863ComplexAtlas.normalized_ne_zero",
+            "W863ComplexAtlas.normalized_eq",
+            "W863ComplexAtlas.projector_normalized",
+            "W863ComplexAtlas.affineMap_diff",
+            "W863ComplexAtlas.affineMap_injective",
+            "W863ComplexAtlas.transition",
+            "W863ComplexAtlas.transition_smooth",
+            "W863ComplexAtlas.manifold"
+          ]
+        }
+      ],
+      "repairs": [
+        {
+          "module": "W863SegreHomologySupport",
+          "old_blob": "53e4f2c58a726e417bfdcf61eadffd62ebdc5735",
+          "native_source_sha256": "60b3cc6c00b1096d4866ab18e03e6553db7a586625356bfefc8244613375fd26",
+          "diagnostic": "W863SegreHomologySupport.lean:59:32: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression\n  eX\nof type `↑X ≃ₜ ↑X'`\nW863SegreHomologySupport.lean:59:56: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression\n  eX.symm\nof type `↑X' ≃ₜ ↑X`\n",
+          "status": "proposed, native verification pending"
+        },
+        {
+          "module": "W863TransformedCharts",
+          "old_blob": "0c830cb6f546912f1680405d7b27a42baee2b1db",
+          "native_source_sha256": "9e2f8f9a715b8e489ad517f566a96f90118beb236a26c43fd775f73e72094291",
+          "diagnostic": "W863TransformedCharts.lean:62:38: error: Type mismatch\n  DifferentiableAt.comp u ?m.188 (DifferentiableAt.restrictScalars ℝ de)\nhas type\n  DifferentiableAt ℝ (?m.187 ∘ fun t => e (g t)) u\nbut is expected to have type\n  DifferentiableAt ℝ f u\n",
+          "status": "proposed, native verification pending"
+        },
+        {
+          "module": "W863VeroneseDescent",
+          "old_blob": "2057e75ac9eadb9e884a61626f3aab878b6d96bc",
+          "native_source_sha256": "44d1e17b041ac7b6ea3418090e05d0a8fb86e10f07f9b1877af9748fc0309443",
+          "diagnostic": "W863VeroneseDescent.lean:40:66: error: Ambiguous term\n  image\nPossible interpretations:\n  Set.image X : Set (HSpace n) → Set Prop\n  \n  W863Veronese.image X : Set (HSpace (dim n n))\nW863VeroneseDescent.lean:67:8: warning: declaration uses `sorry`\n",
+          "status": "proposed, native verification pending"
+        }
+      ]
+    },
+    "segre_native_transport_checkpoint_20261211": {
+      "note": "research/lefttosolve/wp-hodge-conjecture/notes/segre-native-and-transport-repairs-20261211.md",
+      "source": "635f9dce6bfbfb62f062877d86311ea93e1d2794",
+      "run": 48702306076,
+      "status": "Segre special case and complex atlas native accepted; three dependent repairs pending"
     }
   },
   "postclaim_race": {

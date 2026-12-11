@@ -37,7 +37,7 @@ noncomputable def leftTraceMap (n : ℕ) : HSpace (dim n n) →L[ℝ] HSpace n :
 /-- A nonzero tensor column is a homogeneous representative of the partial
 trace. The statement is independent of the chosen representative of u. -/
 theorem column_recovers {X : Set (HSpace n)} (hX : ProjAlg n X)
-    {u : Coordinates (dim n n)} (hu : u ≠ 0) (member : projPt u ∈ image X)
+    {u : Coordinates (dim n n)} (hu : u ≠ 0) (member : projPt u ∈ W863Veronese.image X)
     (j : Fin (n+1)) (columnNZ : col u j ≠ 0) :
     projPt (col u j) ∈ X ∧ projPt (col u j) = leftTrace n n (projPt u) ∧
       matrixTensor (projPt (col u j)) (projPt (col u j)) = projPt u := by
@@ -65,7 +65,7 @@ theorem column_recovers {X : Set (HSpace n)} (hX : ProjAlg n X)
 On that same V both projector identities and the real derivative identity
 hold at every point. -/
 theorem local_lift {X : Set (HSpace n)} (hX : ProjAlg n X) {U : Set (HChartSpace d)}
-    {g : HChartSpace d → Coordinates (dim n n)} (lift : HolLiftInto (image X) U g)
+    {g : HChartSpace d → Coordinates (dim n n)} (lift : HolLiftInto (W863Veronese.image X) U g)
     {u : HChartSpace d} (hu : u ∈ U) :
     ∃ j : Fin (n+1), ∃ V : Set (HChartSpace d), IsOpen V ∧ u ∈ V ∧ V ⊆ U ∧
       HolLiftInto X V (fun t => col (g t) j) ∧

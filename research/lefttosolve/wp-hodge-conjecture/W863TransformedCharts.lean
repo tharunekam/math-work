@@ -59,7 +59,9 @@ theorem injective_transformed_fderiv (e : Coordinates n ≃ₗ[ℂ] Coordinates 
     ⟨e (g t), by trivial, nz t ht, rfl⟩
   have dg : DifferentiableAt ℂ g u := (lift.2.1 u hu).differentiableAt (lift.1.mem_nhds hu)
   have de : DifferentiableAt ℂ (fun t => e (g t)) u := (continuousLinear e).differentiableAt.comp u dg
-  have df : DifferentiableAt ℝ f u := (differentiableAt_projector _ (nz u hu)).comp u (de.restrictScalars ℝ)
+  have df : DifferentiableAt ℝ f u := by
+    change DifferentiableAt ℝ (fun t => projPt (e (g t))) u
+    exact (differentiableAt_projector (e (g u)) (nz u hu)).comp u (de.restrictScalars ℝ)
   let y : Full n := ⟨f u, full u hu⟩
   obtain ⟨i, hi⟩ := exists_chart ⊤ y
   have ho : IsOpen {v : HSpace n | v (i,i) ≠ 0} :=
