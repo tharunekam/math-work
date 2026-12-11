@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "G23 same designated successor, registry revision 6374 inspected; current live lease expires 2026-12-11T23:17:58.663727Z; stock-planner renewal to be requested for this verified checkpoint.",
+  "coordination": "G23 same designated successor; registry revision 6386 inspected, live expiry 2026-12-12T00:21:09.166095Z. Request stock-planner renewal for this verified checkpoint.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1977,6 +1977,19 @@
       "source_sha256": "aaad8e499cfb3425dcd4c0dc0adbd8b8d549ea21dca6e005ca3a4cb4e6da53ca",
       "verified_declarations": 6,
       "original_ten_revalidated": true
+    },
+    "g23_two_hole_clean_run": {
+      "proof": "84b4f5457aa93b005132b50ddbc3f67f423a1241",
+      "lean": "3ab3e2eb16718a0d935f41d5b31b0e7cf42f1374",
+      "workflow": "83d3173ff9f9ef83df798441b43001dc070621af",
+      "checker_run": 48899832787,
+      "job": 150387713729,
+      "receipt_commit": "cf75ea777b14dd6f3ee96f74a528750f9d765e9f",
+      "source_blob": "24473becb1a26974d5432cd7b6b5b8cc31c2dbf9",
+      "source_sha256": "e75026531b96cfcf1b2643ecd12fba85dbdeeb1e0fe1f4ea117c0ff68a753974",
+      "verified_declarations": 5,
+      "original_ten_revalidated": true,
+      "scope": "Two-hole clean-run commutation obstruction, exact path deficit and concentration into clean cross-cell four-cycles, infinite even C6 separators passing previous odd-component parity, PSD and all W103 rounded cuts. Five auxiliary declarations kernel-verified; graph-level extraction mathematical; root open."
     }
   },
   "results": [
@@ -2016,7 +2029,7 @@
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "last_observed_utc": "2026-12-10T09:45Z",
+    "last_observed_utc": "2026-12-11T23:43Z",
     "leave_parity": {
       "run": "https://github.com/tharunekam/math-work/actions/runs/47722319188",
       "job": 146312572935,
@@ -2409,9 +2422,17 @@
       "declarations": 6,
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/bounded-hole-and-original-compiler-receipts.json",
       "original_ten_revalidated": true
+    },
+    "g23_two_hole_clean_run": {
+      "run": 48899832787,
+      "job": 150387713729,
+      "status": "success",
+      "declarations": 5,
+      "receipt": "verification/g23/two-hole-clean-run-and-original-receipts.json",
+      "original_ten_revalidated": true
     }
   },
-  "next_action": "Do not repeat saturated one-hole exclusion or bounded-hole odd-component budget. Explore even cross-cell path/cycle components and higher h parity obstructions; seek actual regular leaves without clique packings and universal forbidden orders. Preserve W103 attribution.",
+  "next_action": "Exploit the forced clean C4 components of F in saturated two-hole packings: twin label incidence, intercomponent commuting blocks and matching constraints. Do not replay bounded-hole parity or clean-run proof. Pursue regular leaves without saturated packing; no universal forbidden orders yet.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2706,8 +2727,8 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Bounded-hole parity, infinite two-hole regular-leave separators from PSD and every W103 rounded cut; six auxiliary statements kernel-verified, graph and PSD/cut proof mathematical. Root open.",
-  "most_recent_pinned_check": 48892197525,
+  "current_scope": "Two-hole clean-run commutation obstruction, exact path deficit and concentration into clean cross-cell four-cycles, infinite even C6 separators passing previous odd-component parity, PSD and all W103 rounded cuts. Five auxiliary declarations kernel-verified; graph-level extraction mathematical; root open.",
+  "most_recent_pinned_check": 48899832787,
   "publication_reconciliation_latest": {
     "root": "Fresh public problem record open, exact Lean signature read, canonical main root proof path 404.",
     "h2": {
@@ -2732,7 +2753,7 @@
     },
     "w121": "Actual owner 47718911940 compile failure/archive success, independent 47718378237 compile success. Read-only.",
     "signed_api": "Both submission endpoints remain inaccessible; both current canonical H2/H3 proof bytes match immutable landings and exact landing attribution. W103 PR328 still merged. W121 owner compile failure/archive success, independent compile success. No duplicate filing.",
-    "attempt_current": "Public exact root open and canonical root path 404. H2/H3 immutable landing metadata re-read; current canonical byte recheck blocked by HTTP429, prior matching receipts retained. Signed API inaccessible. Actual W121 owner compile failure/archive success and independent compile success. No duplicate submission."
+    "attempt_current": "2026-12-11: public root open, canonical root 404. Fresh H2 and H3 canonical main and immutable landing bytes match exactly, attribution remains tharunekam receipt 36646 and Cameron-Lyons replacement receipt 50306 respectively. Signed API endpoints inaccessible. W103 PR328 merged; W121 owner compile failed/archive succeeded, independent equivalent compile succeeded; read-only. No duplicate filings."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -3461,6 +3482,28 @@
       "local_source_blob": "407c466bedac9a59a66342f356c1601566d7efd6",
       "local_result_blob": "b96c6ab16ffd327ecf8e703149427f19ea33d708",
       "scope": "Local attached audit; graph parity on actual markings, small d=2 and larger known-regular controls. Prescribed separators algebraically PSD and all cuts proven by compression, not actual graphs."
+    },
+    "g23_two_hole_clean_run": {
+      "command": "python erdos552_two_hole_clean_run_audit.py | cmp - erdos552_two_hole_clean_run_audit.json",
+      "passed": true,
+      "repeat_byte_identical": true,
+      "graph_markings": 154,
+      "actual_two_hole_ledgers": 38,
+      "positive_hole_surplus": 4,
+      "local_C6_matching_restrictions": 1024,
+      "local_C6_commuting_restrictions": 0,
+      "local_C4_commuting_restrictions": 4,
+      "local_C4_C4_free_restrictions": 2,
+      "exact_schur_inverse_vectors": 43,
+      "packed_scalar_checks": 893547,
+      "singleton_scalar_checks": 672603,
+      "exhaustive_d8_occupancy_checks": 20087,
+      "candidate_indicator_samples": 300,
+      "source_sha256": "58a0c874c5f96d3db5d328d61ca21e9817dc91c5ea3c46e31cd3a45a561c8524",
+      "result_sha256": "7180b4a66b468b401734cd6fbaedf47eb3338a338440e30b8c05d901de040d4f",
+      "local_source_blob": "6b2841ccf5291853b842cea860f6ca54a29202e2",
+      "local_result_blob": "457ec40c9a36322869545dd3617ab001f696296e",
+      "scope": "Actual two-hole controls d=2; no clean degree-two pair or clean C4 actual control. Local matrix controls are not graph realizations. Prescribed C6 candidates not graph realizations. Local attached audit not Git archived."
     }
   }
 }
