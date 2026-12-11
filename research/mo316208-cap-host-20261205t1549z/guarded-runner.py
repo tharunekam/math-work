@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="f613a01af758077ef8caa438558289237c3ac272"
+BASE="a947036af42f2a03998d51974b2102314f241761"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261210-pole-exchange-38/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261210-multipole-exchange-39/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261210-multipole-exchange-39"
+RUN="mo316208-cap-auto-20261211-new-geometries-40"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -77,12 +77,12 @@ def guard(ops,legacy,now,claim):
         own_runs=api("actions/runs?branch="+urllib.parse.quote(support_this.removeprefix("refs/heads/"),safe="")+"&per_page=30")["workflow_runs"]
         if any(w["status"]!="completed" and str(w["id"])!=os.environ["GITHUB_RUN_ID"] for w in own_runs):
             raise RuntimeError("Overlapping same-host continuation")
-        if not any(w["id"]==48670854111 and w["head_sha"]=="9f21046139cf90afddecc980795c20e098a2ad82" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
+        if not any(w["id"]==48679821224 and w["head_sha"]=="fe77177949e7ca86a6f87a829b8e457b2fc6acbd" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=38 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=39 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -151,7 +151,7 @@ with tempfile.TemporaryDirectory() as work:
     planner,_=read("tools/agent_claims.py","2bd5b4f97d2ec08313cbf3068dcb6abc0bd26133","542477b7681c3b2c082689038e4fd6d59bc5a66b")
     (tmp/"agent_claims.py").write_bytes(planner)
     print("PLANNER_SHA256="+sha(planner),flush=True)
-    git(research,"fetch","--no-tags","--depth=64","origin","refs/heads/"+OLD_BRANCH)
+    git(research,"fetch","--no-tags","--depth=128","origin","refs/heads/"+OLD_BRANCH)
     assert git(research,"rev-parse","FETCH_HEAD").stdout.strip()==BASE
     git(research,"checkout","--detach",BASE)
     git(research,"merge-base","--is-ancestor","f17518687fe76be12f8fdac5279572f541abf5ce",BASE)
@@ -465,13 +465,42 @@ with tempfile.TemporaryDirectory() as work:
             assert sha(stem.with_suffix(f'.exchange-{a["round"]}.pb').read_bytes())==a["model_sha256"]
             prior_model_hashes.add(a["model_sha256"])
     prior_forest={r["C"]:r for r in last38}
+    latest39=root/"cap-search"/"successor-20261210-multipole-exchange-39"
+    last39=json.loads((latest39/"results.json").read_text())
+    assert len(last39)==2 and {r["C"] for r in last39}=={106,110}
+    for r in last39:
+        stem=latest39/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["repair_status"]=="SKIPPED_UNCHANGED_INCUMBENT"
+        assert r["forest_exact_verified"] and not r["exact_upper_verified"] and not r["formal_exclusion"]
+        assert r["forest_selected_sha256"]==prior_forest[r["C"]]["forest_selected_sha256"]
+        assert sha((latest39/"guarded-runner.py").read_bytes())==r["source_sha256"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".exchange.json","exchange_sha256"),(".forest.selected.json","forest_selected_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        audit=json.loads(stem.with_suffix(".exchange.json").read_text())
+        assert audit["original"]==audit["final"]==r["forest_selected"] and not audit["greedy"]
+    # Check every archived actual candidate receipt against immutable Git bytes
+    # BEFORE claiming or invoking a solver. Reject any previously tried width,
+    # or positive cap requiring integration, rather than merely changing seed.
+    fresh_widths={118,122}
+    actual_receipts=0
+    for rel,hsh in deps.items():
+        p=research/rel
+        if p.name.endswith(".receipt.json") or p.name in ("results.json","large-row-attempts.json"):
+            raw=p.read_bytes()
+            assert sha(raw)==hsh
+            actual_receipts+=1
+            for rec in objects(json.loads(raw)):
+                assert not any(str(rec.get(k)) in {"118","122"} for k in ("C","width")), ("historical geometry overlap",rel,rec.get("C"),rec.get("width"))
+                assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
+    print("ACTUAL_RECEIPTS_RECONCILED="+str(actual_receipts),flush=True)
     binary=tmp/"row_dlx"
     subprocess.run([sys.executable,"-c","import numpy, scipy; print(numpy.__version__,scipy.__version__)"],check=True,env=env)
     subprocess.run([sys.executable,"-m","pip","install","ortools==9.15.6755"],check=True,env=env,timeout=150)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261210-multipole-exchange-39"
+        out=root/"cap-search"/"successor-20261211-new-geometries-40"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -2111,18 +2140,19 @@ with tempfile.TemporaryDirectory() as work:
             return dict(diverse_window_tests=windowtests,diverse_window_feasible_covers=windowcovers,row_matching_tests=newtests,row_matching_negative=newneg,row_matching_positive=newpos,row_matching_dead=newdead,whole_row_tests=rowtests,whole_row_negative=rowneg,whole_row_positive=rowpos,whole_row_dead=rowdead,cases=cases,feasible_covers=covers,negative_cuts=neg,positive_implications=pos,unary=dead_count,closure_negative=clneg,closure_positive=clpos,closure_unary=cldead,implication_fixture_covers=fixture_covers,forward_chain_fixture=True,absent_consequent_fixture=True,forced_cycle_fixture=True,contradictory_slot_fixture=True)
         propagation_controls=conditional_propagation_controls()
         (out/"conditional-propagation-controls.json").write_text(json.dumps(propagation_controls,indent=2)+"\n")
-        chosen=[dict(C=106,shift=20,sink=30,core_id=5),
-                dict(C=110,shift=20,sink=30,core_id=5)]
-        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in latest_results],chosen=chosen,unfixed=True,new_constraints="maximize an exact neutral degree-at-most-one acyclic partial forest, then restore all exact baseline constraints and maximize overlap with the verified partial forest"),indent=2)+"\n")
+        chosen=[dict(C=118,shift=20,sink=30,core_id=5),
+                dict(C=122,shift=14,sink=24,core_id=3)]
+        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in latest_results],chosen=chosen,unfixed=True,new_constraints="fresh widths and alternate correction core; rebuild complete exact support-filtered pole and physical circuit models from immutable inputs"),indent=2)+"\n")
         results=[];begin=monotonic()
         for x in chosen:
             renew_if_due()
             oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
             assert head(BRANCH)==BASE
-            if monotonic()-begin>850:break
+            # Reserve ample wall-clock time for immutable checkpoint and release.
+            if results and monotonic()-begin>420:break
             C,s,z,core=(x[k] for k in ("C","shift","sink","core_id"))
             mask=0;dest=out/f"unfixed-C{C}-core{core}"
-            info=dict(**x,mask=mask,solver="Exact simultaneous two- and three-pole neutral-row exchanges",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
+            info=dict(**x,mask=mask,solver="Exact complete physical circuit at new geometries",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
             t0=monotonic();stage="build"
             try:
                 comp,nc,starts,ends,outs,ins=native.phys.free_chains(C,s,z,core)
@@ -2239,7 +2269,6 @@ with tempfile.TemporaryDirectory() as work:
                 info.update(whole_row_propagation_sha256=sha(wr_file.read_bytes()),whole_row_audit=wr_audit)
                 # The previous model's row cuts are reconstructed byte for
                 # byte before adding any new constraints.
-                assert info["whole_row_propagation_sha256"]==previous_by_width[C]["whole_row_propagation_sha256"]
                 rm_records,rm_audit=whole_row_propagation(catalogues,arcs,poles,rt,rh,old_cd|set(cd_pairs)|set(pr_pairs)|set(cl_pairs),set(cm_unary)|set(cd_unary)|set(pr_unary)|set(cl_unary),pr_positive+cl_positive,pair_cuts,renew_if_due,stronger=True,previous=wr_by)
                 rm_by={(r["S"],tuple(r["row"])):r for r in rm_records}
                 assert len(rm_by)==len(rm_records)
@@ -2251,7 +2280,6 @@ with tempfile.TemporaryDirectory() as work:
                 rm_file=dest.with_suffix(".row-intersection-matching.json")
                 rm_file.write_text(json.dumps(dict(**rm_audit,records=rm_records),separators=(",",":"))+"\n")
                 info.update(row_intersection_matching_sha256=sha(rm_file.read_bytes()),row_intersection_matching_audit=rm_audit)
-                assert info["row_intersection_matching_sha256"]==matching_by_width[C]["row_intersection_matching_sha256"]
                 # Preserve both prior row-conditioned cut sets and take only
                 # genuinely new deductions under full-row modular screening.
                 merged_rows={k:dict(v) for k,v in wr_by.items()}
@@ -2269,7 +2297,6 @@ with tempfile.TemporaryDirectory() as work:
                 fm_file=dest.with_suffix(".fallback-row-modular.json")
                 fm_file.write_text(json.dumps(dict(**fm_audit,records=fm_records),separators=(",",":"))+"\n")
                 info.update(fallback_row_modular_sha256=sha(fm_file.read_bytes()),fallback_row_modular_audit=fm_audit)
-                assert info["fallback_row_modular_sha256"]==modular_by_width[C]["fallback_row_modular_sha256"]
                 for k,r in fm_by.items():
                     old=merged_rows.get(k,{})
                     merged_rows[k]=dict(S=r["S"],row=r["row"],dead=bool(old.get("dead") or r["dead"]),negative=sorted(set(old.get("negative",()))|set(r["negative"])),positive=sorted(set(old.get("positive",()))|set(r["positive"])))
@@ -2284,7 +2311,6 @@ with tempfile.TemporaryDirectory() as work:
                 em_file=dest.with_suffix(".exact-residual-support.json")
                 em_file.write_text(json.dumps(dict(**em_audit,records=em_records),separators=(",",":"))+"\n")
                 info.update(exact_residual_support_sha256=sha(em_file.read_bytes()),exact_residual_support_audit=em_audit)
-                assert info["exact_residual_support_sha256"]==exact_by_width[C]["exact_residual_support_sha256"]
                 for k,r in em_by.items():
                     old=merged_rows.get(k,{})
                     merged_rows[k]=dict(S=r["S"],row=r["row"],dead=bool(old.get("dead") or r["dead"]),negative=sorted(set(old.get("negative",()))|set(r["negative"])),positive=sorted(set(old.get("positive",()))|set(r["positive"])))
@@ -2299,7 +2325,6 @@ with tempfile.TemporaryDirectory() as work:
                 coupled_file=dest.with_suffix(".coupled-fallback-support.json")
                 coupled_file.write_text(json.dumps(dict(**coupled_audit,records=coupled_records),separators=(",",":"))+"\n")
                 info.update(coupled_fallback_support_sha256=sha(coupled_file.read_bytes()),coupled_fallback_support_audit=coupled_audit)
-                assert info["coupled_fallback_support_sha256"]==coupled_by_width[C]["coupled_fallback_support_sha256"]
                 for k,r in coupled_by.items():
                     old=merged_rows.get(k,{})
                     merged_rows[k]=dict(S=r["S"],row=r["row"],dead=bool(old.get("dead") or r["dead"]),negative=sorted(set(old.get("negative",()))|set(r["negative"])),positive=sorted(set(old.get("positive",()))|set(r["positive"])))
@@ -2314,7 +2339,6 @@ with tempfile.TemporaryDirectory() as work:
                 wide_file=dest.with_suffix(".mitm-coupled-support.json")
                 wide_file.write_text(json.dumps(dict(**wide_audit,records=wide_records),separators=(",",":"))+"\n")
                 info.update(mitm_coupled_support_sha256=sha(wide_file.read_bytes()),mitm_coupled_support_audit=wide_audit)
-                assert info["mitm_coupled_support_sha256"]==wide_by_width[C]["mitm_coupled_support_sha256"]
                 for k,r in wide_by.items():
                     old=merged_rows.get(k,{})
                     merged_rows[k]=dict(S=r["S"],row=r["row"],dead=bool(old.get("dead") or r["dead"]),negative=sorted(set(old.get("negative",()))|set(r["negative"])),positive=sorted(set(old.get("positive",()))|set(r["positive"])))
@@ -2482,230 +2506,18 @@ with tempfile.TemporaryDirectory() as work:
                 dest.with_suffix(".model.json").write_text(model_text)
                 info["component_label_roundtrip"]=True
                 info["model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
-                # Exact baseline must be byte-identical to generation 33.
-                assert info["model_sha256"]==diverse_by_width[C]["model_sha256"]
-                assert info["model_description_sha256"]==diverse_by_width[C]["model_description_sha256"]
-                assert info["diverse_row_support_sha256"]==diverse_by_width[C]["diverse_row_support_sha256"]
+                # Distinct complete model, not a replay of an unchanged incumbent.
+                assert info["model_sha256"] not in prior_model_hashes
                 assert len(fallback_constraint_groups)==info["fallback_poles"]
-                stage="pole_balanced_augmentation"
-                assert info["model_sha256"]==prior_core[C]["model_sha256"]
-                forest=cp.CpModel()
-                fv=[forest.new_bool_var(f"partial_arc_{i}") for i in range(len(arcs))]
-                # Keep exact pole neutrality, using the already frozen admissible
-                # row catalogue where available, or exact integer digits otherwise.
-                # Drop full-cover-dependent implications in the partial model only;
-                # all are restored in the original exact model for repair.
-                for S,ix in sorted(poles.items()):
-                    L=math.lcm(*(abs(arcs[i][1]-arcs[i][0]) for i in ix))
-                    weights=[L//(arcs[i][1]-arcs[i][0]) for i in ix]
-                    rows=catalogues[S]
-                    if rows is not None:
-                        rr=list(rows)
-                        if () not in rr and [] not in rr:rr.append(())
-                        y=[forest.new_bool_var(f"partial_row_{S}_{j}") for j in range(len(rr))]
-                        forest.add_exactly_one(y)
-                        support=collections.defaultdict(list)
-                        for row,v in zip(rr,y):
-                            for i in row:support[i].append(v)
-                        for i in ix:forest.add(fv[i]==sum(support[i]))
-                    elif sum(map(abs,weights))<=2**50:
-                        forest.add(sum(fv[i]*q for i,q in zip(ix,weights))==0)
-                    else:
-                        k=n_digits(weights);ds=[digits(q,k) for q in weights]
-                        carry=[0]+[forest.new_int_var(-len(rt),len(rt),f"partial_c_{S}_{j}") for j in range(1,k)]+[0]
-                        for j in range(k):
-                            forest.add(sum(ds[h][j]*fv[i] for h,i in enumerate(ix))+carry[j]==base_digit*carry[j+1])
-                oo=collections.defaultdict(list);ii=collections.defaultdict(list)
-                for v,(a,b) in zip(fv,arcs):oo[a].append(v);ii[b].append(v)
-                for a in rt:forest.add(sum(oo[a])<=1)
-                for b in rh:forest.add(sum(ii[b])<=1)
-                add_rank_forest(forest,fv,[(label[contracted[a]],label[contracted[b]]) for a,b in arcs],len(unique))
-                # A selected neutral row at a pole can be removed in its entirety.
-                # Adding a complete neutral row at S and deleting every incumbent
-                # pole that shares an out/in slot with it preserves pole neutrality
-                # and degree <=1. Replay also checks the contracted forest.
-                prior=prior_forest[C]
-                priorstem=latest38/f'unfixed-C{C}-core{core}'
-                old=json.loads(priorstem.with_suffix(".forest.selected.json").read_text())
-                assert old["fixed"]==json.loads(json.dumps(fixed))
-                arc_index={tuple(e):i for i,e in enumerate(arcs)}
-                incumbent={arc_index[tuple(e)] for e in old["selected"]}
-                original=set(incumbent)
-                def verified_forest(indices):
-                    es=[arcs[i] for i in sorted(indices)]
-                    by=collections.defaultdict(list)
-                    for a,b in es:by[a+b].append((a,b))
-                    flat,_,_=replay(fixed+sorted(by.items()))
-                    assert len(flat)==sum(len(row) for _,row in fixed)+len(indices)
-                    return es
-                verified_forest(incumbent)
-                assert sorted(set(rt)-{arcs[i][0] for i in incumbent})==old["missing_out"]
-                assert sorted(set(rh)-{arcs[i][1] for i in incumbent})==old["missing_in"]
-                pole_of=[a+b for a,b in arcs]
-                def ranked_rows(cur):
-                    by=collections.defaultdict(set)
-                    tail={};headslot={}
-                    for i in cur:
-                        a,b=arcs[i];by[pole_of[i]].add(i);tail[a]=i;headslot[b]=i
-                    candidates=[]
-                    for S,rows in sorted(catalogues.items()):
-                        if rows is None:continue
-                        for row in rows:
-                            if not row:continue
-                            rr=frozenset(row)
-                            if rr<=cur:continue
-                            affected={S}
-                            hits=0
-                            for i in rr:
-                                a,b=arcs[i]
-                                if a in tail:affected.add(pole_of[tail[a]])
-                                else:hits+=1
-                                if b in headslot:affected.add(pole_of[headslot[b]])
-                                else:hits+=1
-                            removed=set().union(*(by[q] for q in affected))
-                            gain=len(rr)-len(removed)
-                            candidates.append((gain,hits,tuple(sorted(affected)),tuple(sorted(rr)),removed))
-                    candidates.sort(key=lambda x:(-x[0],-x[1],len(x[2]),x[2],x[3]))
-                    return candidates
-                # Two neutral rows can be profitable together even when
-                # neither single move is profitable: charge shared evictions once.
-                # Search bounded pole-diverse candidate pools. Every inserted row
-                # is complete and at a distinct pole; disjoint slots are mandatory.
-                def bits(ids):
-                    mask=0
-                    for i in ids:mask|=1<<i
-                    return mask
-                def mask_ids(mask):
-                    while mask:
-                        bit=mask&-mask
-                        yield bit.bit_length()-1
-                        mask^=bit
-                exchange_log=[]
-                attempts=[]
-                pool_limit=1024
-                beam_limit=192
-                out_slot={a:i for i,a in enumerate(rt)}
-                in_slot={b:i for i,b in enumerate(rh)}
-                def row_pool(cur):
-                    ranked=ranked_rows(cur)
-                    selected=ranked[:256]
-                    used={r[3] for r in selected}
-                    per=collections.defaultdict(collections.deque)
-                    for r in ranked[256:]:
-                        per[pole_of[r[3][0]]].append(r)
-                    while len(selected)<pool_limit and per:
-                        for S in sorted(tuple(per)):
-                            if len(selected)>=pool_limit:break
-                            r=per[S].popleft()
-                            if not per[S]:del per[S]
-                            if r[3] not in used:selected.append(r);used.add(r[3])
-                    pool=[]
-                    for gain,hits,affected,rr,removed in selected:
-                        tails=bits(out_slot[arcs[i][0]] for i in rr)
-                        heads=bits(in_slot[arcs[i][1]] for i in rr)
-                        assert tails.bit_count()==heads.bit_count()==len(rr)
-                        pool.append((pole_of[rr[0]],tails,heads,bits(rr),bits(removed),len(rr),hits))
-                    return pool
-                def try_move(cur,rows):
-                    if len({r[0] for r in rows})!=len(rows):return None
-                    tails=heads=add=remove=0
-                    count=0
-                    for S,T,H,A,R,n,hits in rows:
-                        if T&tails or H&heads:return None
-                        tails|=T;heads|=H;add|=A;remove|=R;count+=n
-                    gain=count-remove.bit_count()
-                    if gain<=0:return None
-                    candidate=(cur-set(mask_ids(remove)))|set(mask_ids(add))
-                    assert len(candidate)==len(cur)+gain
-                    try:verified_forest(candidate)
-                    except AssertionError:return None
-                    return candidate,gain,list(mask_ids(add)),list(mask_ids(remove))
-                # Exact small controls: a common eviction is charged once;
-                # conflicting slots or repeated poles cannot be combined.
-                assert (bits([0,1])|bits([1,2])).bit_count()==3
-                assert (bits([1,2])&bits([2,3]))==bits([2])
-                for iteration in range(12):
-                    renew_if_due()
-                    pool=row_pool(incumbent)
-                    before=len(incumbent)
-                    pairs=[]
-                    pair_checks=triple_checks=0
-                    best=None
-                    for i,r in enumerate(pool):
-                        if i%32==0:renew_if_due()
-                        S,T,H,A,R,n,hits=r
-                        for j in range(i+1,len(pool)):
-                            q=pool[j]
-                            if S==q[0] or T&q[1] or H&q[2]:continue
-                            pair_checks+=1
-                            gain=n+q[5]-(R|q[4]).bit_count()
-                            pairs.append((gain,hits+q[6],i,j))
-                    pairs.sort(key=lambda p:(-p[0],-p[1],p[2],p[3]))
-                    for gain,hits,i,j in pairs:
-                        if gain<=0:break
-                        best=try_move(incumbent,[pool[i],pool[j]])
-                        if best is not None:break
-                    arity=2
-                    if best is None:
-                        # Retain diverse intermediate pairs, including loss-making
-                        # pairs; a third row can share their eviction cost.
-                        beam=[];seen_evictions=set()
-                        for gain,hits,i,j in pairs:
-                            r,q=pool[i],pool[j]
-                            k=(r[4]|q[4],r[0],q[0])
-                            if k in seen_evictions:continue
-                            seen_evictions.add(k);beam.append((i,j))
-                            if len(beam)>=beam_limit:break
-                        arity=3
-                        for b,(i,j) in enumerate(beam):
-                            if b%16==0:renew_if_due()
-                            r,q=pool[i],pool[j]
-                            T=r[1]|q[1];H=r[2]|q[2];R=r[4]|q[4];n=r[5]+q[5]
-                            for k,z in enumerate(pool):
-                                if z[0] in (r[0],q[0]) or T&z[1] or H&z[2]:continue
-                                triple_checks+=1
-                                if n+z[5]<=(R|z[4]).bit_count():continue
-                                best=try_move(incumbent,[r,q,z])
-                                if best is not None:break
-                            if best is not None:break
-                    if best is not None:
-                        candidate,gain,added,removed=best
-                        exchange_log.append(dict(iteration=iteration,arity=arity,gain=gain,added=added,removed=removed,size=len(candidate)))
-                        incumbent=candidate
-                    attempts.append(dict(iteration=iteration,pool=len(pool),compatible_pairs=pair_checks,compatible_triples=triple_checks,before=before,after=len(incumbent),pool_limit=pool_limit,beam_limit=beam_limit))
-                    if best is None or len(incumbent)==len(rt):break
-                # All bounds are candidate-search budgets, not exclusions.
-                audit=dest.with_suffix(".exchange.json")
-                audit.write_text(json.dumps(dict(original=len(original),final=len(incumbent),greedy=exchange_log,attempts=attempts),indent=2)+"\n")
-                partial=verified_forest(incumbent)
-                missing_out=sorted(set(rt)-{a for a,b in partial})
-                missing_in=sorted(set(rh)-{b for a,b in partial})
-                assert len(missing_out)==len(missing_in)==len(rt)-len(partial)
-                raw=dest.with_suffix(".forest.selected.json")
-                raw.write_text(json.dumps(dict(fixed=fixed,selected=partial,missing_out=missing_out,missing_in=missing_in),indent=2)+"\n")
-                info.update(exchange_sha256=sha(audit.read_bytes()),forest_selected_sha256=sha(raw.read_bytes()),forest_exact_verified=True,forest_selected=len(partial),forest_deficit=len(missing_out),forest_start=len(original),greedy_exchanges=len(exchange_log),local_attempts=len(attempts),status="UNKNOWN")
-                status=cp.UNKNOWN
-                if len(incumbent)>len(original):
-                    # New incumbent makes the complete overlap objective distinct.
-                    # All original full-cover constraints are restored unchanged.
-                    stage="exact_overlap_repair"
-                    for i in sorted(incumbent):model.add_hint(vs[i],1)
-                    model.maximize(sum(vs[i] for i in sorted(incumbent)))
-                    assert not model.validate(),model.validate()
-                    repairpb=dest.with_suffix(".repair.pb")
-                    assert model.export_to_file(str(repairpb))
-                    info["repair_model_sha256"]=sha(repairpb.read_bytes())
-                    assert info["repair_model_sha256"] not in prior_model_hashes
-                    renew_if_due()
-                    solver=cp.CpSolver()
-                    solver.parameters.max_time_in_seconds=60
-                    solver.parameters.num_search_workers=4
-                    solver.parameters.random_seed=316208+C*10+core
-                    status=solver.solve(model)
-                    assert status!=cp.MODEL_INVALID,solver.solution_info()
-                    info.update(status=solver.status_name(status),repair_status=solver.status_name(status),solver_seconds=solver.wall_time,branches=solver.num_branches,conflicts=solver.num_conflicts,solver_response=solver.response_stats())
-                else:
-                    info["repair_status"]="SKIPPED_UNCHANGED_INCUMBENT"
+                stage="exact_new_geometry"
+                renew_if_due()
+                solver=cp.CpSolver()
+                solver.parameters.max_time_in_seconds=120
+                solver.parameters.num_search_workers=4
+                solver.parameters.random_seed=316208+C*10+core
+                status=solver.solve(model)
+                assert status!=cp.MODEL_INVALID,solver.solution_info()
+                info.update(status=solver.status_name(status),solver_seconds=solver.wall_time,branches=solver.num_branches,conflicts=solver.num_conflicts,solver_response=solver.response_stats())
                 if True: # Retain unchanged independent verification/promotion path.
                     renew_if_due()
                     if status in (cp.OPTIMAL,cp.FEASIBLE):
@@ -2745,11 +2557,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_multipole_exchange_results"]="cap-search/successor-20261210-multipole-exchange-39/results.json"
+        state["latest_new_geometry_results"]="cap-search/successor-20261211-new-geometries-40/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="Review simultaneous multipole exchanges and exact incumbent replay. If incomplete, investigate disjoint new geometries or a different catalogue decomposition rather than rerun unchanged models. Diagnostic results are not formal exclusions."
+        state["next"]="Review fresh geometry receipts and any physical cap replay. If incomplete, select disjoint untested geometry or a distinct exact catalogue decomposition. Diagnostic solver statuses are not formal exclusions."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Simultaneous multipole neutral-forest exchanges\n\nGeneration 38 left both exact partial forests unchanged at 67/87 and 72/91 arcs. Insert two or three complete neutral rows at distinct poles with disjoint incoming and outgoing slots, evicting each conflicting incumbent pole in its entirety once. The gain is total inserted arcs minus the cardinality of the union of evictions. Shared evictions can make a combination profitable even when its individual moves lose arcs. A bounded pole-diverse pool (1024 rows), a diverse beam (192 pairs), and at most twelve strict improvements per width are candidate-finding limits only. Every accepted move is replayed with exact rational and forest checks. No unchanged local solver model is repeated; only an improved incumbent triggers a distinct exact full overlap repair. No independent external review is claimed.\n\n"+json.dumps(dict(chosen=chosen,forest_controls=forest_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# New exact physical cap geometries\n\nGeneration 39 did not improve the neutral forests at C106 or C110. The new candidate search uses entirely untried widths 118 and 122, with core5 at translation20/sink30 and core3 at translation14/sink24 respectively. The full exact pole equations, row support and physical circuit symmetry constraints are regenerated for each geometry. Historical receipts and frozen inputs are reconciled before the fresh claim and solve; identical complete model digests are forbidden. Solver verdicts are diagnostic only, and any positive candidate must pass the unchanged exact rational and 48-path replay. No independent external review is claimed.\n\n"+json.dumps(dict(chosen=chosen,forest_controls=forest_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -2771,7 +2583,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Search simultaneous multipole neutral forest exchanges")
+        git(research,"commit","-q","-m","Search fresh exact physical cap geometries")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
