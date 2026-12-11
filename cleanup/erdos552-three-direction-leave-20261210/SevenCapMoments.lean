@@ -26,7 +26,7 @@ theorem spectrum (h d : ℤ) (hnorm : (7*h-114)^2 + 7*d^2 = 1376) :
     have hm : 0 ≤ (d-15)*(d+15) :=
       mul_nonneg (by omega) (by omega)
     nlinarith [sq_nonneg (7*h-114)]
-  interval_cases h <;> interval_cases d <;> norm_num at hnorm ⊢
+  interval_cases h <;> interval_cases d <;> (try norm_num at hnorm) <;> (try norm_num)
 
 /-- The polynomial is nonpositive on the forced spectrum. -/
 theorem polynomial_sign (h : ℤ) (hs : h = 11 ∨ h = 13 ∨ h = 16 ∨ h = 20) :
