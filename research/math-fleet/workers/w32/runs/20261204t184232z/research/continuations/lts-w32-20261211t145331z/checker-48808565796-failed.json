@@ -1,0 +1,16 @@
+{
+  "kind": "research-only failed checker",
+  "run": 48808565796,
+  "job": 150065536093,
+  "source_commit": "c8f15ac4a3f7b87fc88a667d6131ecb9be3944a4",
+  "source_sha256": "ba3d6e4d9ab4096ca8da6496c2012245aa83f4c966a196cba40c952b43beb1df",
+  "diagnostics": [
+    "2026-12-11T15:05:05.6372599Z {\"caption\":\"\",\"data\":\"this tactic is never executed\\n\\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\",\"endPos\":{\"column\":51,\"line\":10955},\"fileName\":\"Erdos661HelpersAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"linter.unreachableTactic\",\"pos\":{\"column\":46,\"line\":10955},\"severity\":\"warning\"}",
+    "2026-12-11T15:05:05.6373310Z {\"caption\":\"\",\"data\":\"Unused tactic linter: `omega` does nothing\\n\\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\",\"endPos\":{\"column\":51,\"line\":10955},\"fileName\":\"Erdos661HelpersAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"linter.unusedTactic\",\"pos\":{\"column\":46,\"line\":10955},\"severity\":\"warning\"}",
+    "2026-12-11T15:05:05.6373795Z {\"caption\":\"\",\"data\":\"unexpected token 'theorem'; expected term\",\"endPos\":{\"column\":7,\"line\":10976},\"fileName\":\"Erdos661HelpersAudit.lean\",\"isSilent\":false,\"keepFullRange\":true,\"kind\":\"[anonymous]\",\"pos\":{\"column\":34,\"line\":10974},\"severity\":\"error\"}",
+    "2026-12-11T15:05:05.6376100Z {\"caption\":\"\",\"data\":\"Tactic `decide` failed for proposition\\n  (parityBlockCounts 0).1 = (parityBlockCounts 0).2 + 1 ∧ (parityBlockCounts 0).1 + (parityBlockCounts 0).2 = 3 ^ 0\\nbecause its `Decidable` instance\\n  instDecidableAnd\\ndid not reduce to `isTrue` or `isFalse`.\\n\\nAfter unfolding the instances `instDecidableAnd`, `instDecidableEqNat`, and `Nat.decEq`, reduction got stuck at the `Decidable` instance\\n  match h : (parityBlockCounts 0).1.beq ((parityBlockCounts 0).2 + 1) with\\n  | true => isTrue ⋯\\n  | false => isFalse ⋯\",\"endPos\":{\"column\":18,\"line\":10980},\"fileName\":\"Erdos661HelpersAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":12,\"line\":10980},\"severity\":\"error\"}",
+    "2026-12-11T15:05:05.6376635Z {\"caption\":\"\",\"data\":\"declaration uses `sorry`\",\"endPos\":{\"column\":32,\"line\":10983},\"fileName\":\"Erdos661HelpersAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"hasSorry\",\"pos\":{\"column\":15,\"line\":10983},\"severity\":\"warning\"}"
+  ],
+  "repair": "Fix recursive definition let layout, use simp for base case, remove unreachable omega from recovered valuation interface. No checker changes.",
+  "full_root_accepted": false
+}

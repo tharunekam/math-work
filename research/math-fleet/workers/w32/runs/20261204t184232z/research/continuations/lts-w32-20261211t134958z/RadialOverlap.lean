@@ -6,7 +6,7 @@ namespace Fleet661
 theorem rooksFull_positive_even_iff (full agree : Bool) (v e : ℕ)
     (he : e = if full then 2 + 2*v else if agree then 1 + 2*v else 0) :
     (0 < e ∧ e % 2 = 0) ↔ full = true := by
-  cases full <;> cases agree <;> simp_all <;> omega
+  cases full <;> cases agree <;> simp_all
 
 theorem rooksFull_disjoint_of_decoder {T L : Type*} [DecidableEq L]
     (decode : L → T) (labels : T → Finset L)

@@ -5,14 +5,15 @@ namespace Fleet661
 /-- Counts of even and odd numbers of unequal rows, with two equal choices per row. -/
 def parityBlockCounts : ℕ → ℕ × ℕ
   | 0 => (1, 0)
-  | n+1 => let p := parityBlockCounts n
-            (2*p.1+p.2, p.1+2*p.2)
+  | n+1 =>
+      let p := parityBlockCounts n
+      (2*p.1+p.2, p.1+2*p.2)
 
 theorem parityBlock_counts (n : ℕ) :
     (parityBlockCounts n).1 = (parityBlockCounts n).2 + 1 ∧
     (parityBlockCounts n).1 + (parityBlockCounts n).2 = 3^n := by
   induction n with
-  | zero => decide
+  | zero => simp [parityBlockCounts]
   | succ n ih =>
     obtain ⟨h₁, h₂⟩ := ih
     simp only [parityBlockCounts, pow_succ]

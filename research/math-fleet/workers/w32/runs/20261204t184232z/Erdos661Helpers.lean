@@ -10952,7 +10952,7 @@ namespace Fleet661
 theorem rooksFull_positive_even_iff (full agree : Bool) (v e : ℕ)
     (he : e = if full then 2 + 2*v else if agree then 1 + 2*v else 0) :
     (0 < e ∧ e % 2 = 0) ↔ full = true := by
-  cases full <;> cases agree <;> simp_all <;> omega
+  cases full <;> cases agree <;> simp_all
 
 theorem rooksFull_disjoint_of_decoder {T L : Type*} [DecidableEq L]
     (decode : L → T) (labels : T → Finset L)
@@ -10970,14 +10970,15 @@ namespace Fleet661
 /-- Counts of even and odd numbers of unequal rows, with two equal choices per row. -/
 def parityBlockCounts : ℕ → ℕ × ℕ
   | 0 => (1, 0)
-  | n+1 => let p := parityBlockCounts n
-            (2*p.1+p.2, p.1+2*p.2)
+  | n+1 =>
+      let p := parityBlockCounts n
+      (2*p.1+p.2, p.1+2*p.2)
 
 theorem parityBlock_counts (n : ℕ) :
     (parityBlockCounts n).1 = (parityBlockCounts n).2 + 1 ∧
     (parityBlockCounts n).1 + (parityBlockCounts n).2 = 3^n := by
   induction n with
-  | zero => decide
+  | zero => simp [parityBlockCounts]
   | succ n ih =>
     obtain ⟨h₁, h₂⟩ := ih
     simp only [parityBlockCounts, pow_succ]
