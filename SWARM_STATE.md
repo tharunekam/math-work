@@ -26,3 +26,16 @@ VERIFIED(sess-20261209-2331-b239) — Reconciled the completed original hosted s
 
 
 COMPLETED and RELEASED(sess-20261209-2331-b239, 2026-12-10T00:13Z) — Existing research PR #619 now records the authenticated accepted historical stock result and reconciles both older failed runs. API readback confirms the exact revised body and unchanged source head 9c88f875ef355e82e9c1e8dc82bc2dc346c6ee79. [Published description](verification/erdos358/session-b239/published-pr-body.md). The independent one-file H1 has zero placeholders and its actual stock verdict is accepted; the separate surrogate-sum development remains unverified after its early PrimeBlockInjection failure. Preserve original w9061630 proof, 6ed6 cast repair, and the historically recorded seionwon filing 66091. No new upstream PR, source edit, fresh checker run, canonical landing, sibling H2 result or root solution is asserted. This exact receipt/metadata scope is closed and b239 holds no E358 claim.
+
+
+## Surrogate theorem completion — sess-20261211-2239-0366
+
+CLAIMED(sess-20261211-2239-0366, 2026-12-11T22:55:18.052846+00:00). This bounded scope completes verification of the existing first-moment surrogate development. It does not claim the registered collision H2, root theorem, original worker branch, or publication of the previously filed H1. The earlier failed Moser run 48123968843 stopped in an older PrimeBlockInjection; the current injector already contains the repair included in the accepted H1 assembly.
+
+| Scope | Status | Required result |
+| --- | --- | --- |
+| surrogate_upper_0366 | CLAIMED(sess-20261211-2239-0366, 2026-12-11T22:55:18.052846+00:00) | Strict pinned compilation and independent kernel replay of the current injector and PrimeBlockUpper; repair only observed elaboration failures in owned copies. |
+| surrogate_sandwich_0366 | CLAIMED(sess-20261211-2239-0366, 2026-12-11T22:55:18.052846+00:00) | Verify the existing length_upper, length_lower and moser_finite_sandwich theorem signatures without weakening assumptions or conclusions. |
+| surrogate_sublinear_0366 | CLAIMED(sess-20261211-2239-0366, 2026-12-11T22:55:18.052846+00:00) | Verify the existing prime-index growth, prefix_superquadratic and length_error_sublinear statements, plus source-bound named axiom audits for the complete four-module chain. |
+
+Owned paths: `lemmas/E358Surrogate0366/`, `verification/erdos358/session-0366/`, and `.github/workflows/e358-surrogate-0366.yml`. Preserve the original `research/math-fleet/workers/w9061630/` sources and all earlier authorship. Required runtime is Lean 4.33.1, Formal Conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53, and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. No new upstream filing is in this scope.
