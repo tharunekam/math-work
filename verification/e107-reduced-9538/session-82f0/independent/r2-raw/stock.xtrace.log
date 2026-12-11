@@ -1,0 +1,3056 @@
++ set -uo pipefail
++ [[ 0 != 0 ]]
++ FILE=reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean
++++ dirname tools/check.sh
+++ cd tools/..
+++ pwd
++ ROOT=/home/runner/work/math-work/math-work/candidate
++ '[' -n /home/runner/work/math-work/math-work/results/stock/01-semantic-r2/verdict.json ']'
++++ dirname /home/runner/work/math-work/math-work/results/stock/01-semantic-r2/verdict.json
+++ cd /home/runner/work/math-work/math-work/results/stock/01-semantic-r2
+++ pwd
+++ basename /home/runner/work/math-work/math-work/results/stock/01-semantic-r2/verdict.json
++ OUT=/home/runner/work/math-work/math-work/results/stock/01-semantic-r2/verdict.json
++ FC=/home/runner/work/math-work/math-work/formal
++ T0=1797025052.675407
++ T0=1797025052675407
++ T_AT=1797025052675407
++ T_PHASE=lint
++ T_DONE=
++ trap '[ -z "$T0" ] || { lap; T_PHASE=total T_AT=$T0; lap; printf "check times:%s\n" "$T_DONE" >&2; }' EXIT
++ [[ '' == --batch-lint-result ]]
+++ python3 -I /home/runner/work/math-work/math-work/candidate/tools/lint.py reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean /home/runner/work/math-work/math-work/candidate/data/catalog.json
++ LINT='{"file": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean", "type": "reduction", "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2", "hypotheses": ["∀ i : Nat, i < 256 → E107Copy91.Refuted i", "∀ i : Nat, 256 ≤ i → i < 512 → E107Copy91.Refuted i", "∀ i : Nat, 512 ≤ i → i < 768 → E107Copy91.Refuted i", "∀ i : Nat, 768 ≤ i → i < 990 → E107Copy91.Refuted i"], "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main", "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1", "errors": [], "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2", "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean", "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1"}'
++ LINT_OK=0
++ '[' 0 -ne 0 ']'
++ [[ '' == --batch-lint-only ]]
++ lap prepare
++ '[' -n 1797025052675407 ']'
++ local now=1797025053293302 c
++ c=62
++ printf -v c %s=%d.%02d lint 0 62
++ T_DONE+=' lint=0.62'
++ T_PHASE=prepare
++ T_AT=1797025053293302
++ '[' -n '' ']'
+++ field imports
+++ python3 -I -c 'import json,sys;print(json.loads(sys.argv[1])[sys.argv[2]])' '{"file": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean", "type": "reduction", "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2", "hypotheses": ["∀ i : Nat, i < 256 → E107Copy91.Refuted i", "∀ i : Nat, 256 ≤ i → i < 512 → E107Copy91.Refuted i", "∀ i : Nat, 512 ≤ i → i < 768 → E107Copy91.Refuted i", "∀ i : Nat, 768 ≤ i → i < 990 → E107Copy91.Refuted i"], "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main", "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1", "errors": [], "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2", "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean", "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1"}' imports
++ MODULE=OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1
+++ field theorem
+++ python3 -I -c 'import json,sys;print(json.loads(sys.argv[1])[sys.argv[2]])' '{"file": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean", "type": "reduction", "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2", "hypotheses": ["∀ i : Nat, i < 256 → E107Copy91.Refuted i", "∀ i : Nat, 256 ≤ i → i < 512 → E107Copy91.Refuted i", "∀ i : Nat, 512 ≤ i → i < 768 → E107Copy91.Refuted i", "∀ i : Nat, 768 ≤ i → i < 990 → E107Copy91.Refuted i"], "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main", "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1", "errors": [], "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2", "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean", "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1"}' theorem
++ THM=OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main
+++ python3 -I -c 'import json;print(json.load(open("/home/runner/work/math-work/math-work/candidate/data/catalog.json"))["meta"]["upstreamCommit"])'
++ WANT=9097e2f90e66d2f6244209cb1c07f7120d17ec53
+++ git -C /home/runner/work/math-work/math-work/formal rev-parse HEAD
++ HAVE=9097e2f90e66d2f6244209cb1c07f7120d17ec53
++ '[' 9097e2f90e66d2f6244209cb1c07f7120d17ec53 = 9097e2f90e66d2f6244209cb1c07f7120d17ec53 ']'
++ cd /home/runner/work/math-work/math-work/formal
++ configure_library reductions OMAReductions
++ local source=/home/runner/work/math-work/math-work/candidate/reductions library=OMAReductions
++ [[ -d /home/runner/work/math-work/math-work/candidate/reductions ]]
++ mkdir -p OMAReductions
++ python3 -I -c '
+import sys
+lib = sys.argv[1]
+opts = "leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }"
+globs = "globs = [\"%s.+\"]" % lib
+text = open("lakefile.toml", encoding="utf-8").read()
+if "name = \"%s\"" % lib not in text:
+    text += "\n[[lean_lib]]\nname = \"%s\"\n%s\n%s\n" % (lib, globs, opts)
+elif globs + "\n" + opts not in text:
+    text = text.replace(globs + "\n", globs + "\n" + opts + "\n", 1)
+else:
+    sys.exit(0)
+open("lakefile.toml", "w", encoding="utf-8").write(text)
+' OMAReductions
++ configure_library statements OMAStatements
++ local source=/home/runner/work/math-work/math-work/candidate/statements library=OMAStatements
++ [[ -d /home/runner/work/math-work/math-work/candidate/statements ]]
++ [[ '' == 1 ]]
++ return 0
++ [[ OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1 != Mathlib ]]
++ [[ OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1 != FormalConjectures.* ]]
++ lap stage
++ '[' -n 1797025052675407 ']'
++ local now=1797025053394594 c
++ c=10
++ printf -v c %s=%d.%02d prepare 0 10
++ T_DONE+=' prepare=0.10'
++ T_PHASE=stage
++ T_AT=1797025053394594
++ STAGING_ARGS=()
++ [[ '' == 1 ]]
+++ timeout 60 lean --run /home/runner/work/math-work/math-work/candidate/tools/oma_stage.lean /home/runner/work/math-work/math-work/candidate OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1
++ STAGING_LOG=
+++ field type
+++ python3 -I -c 'import json,sys;print(json.loads(sys.argv[1])[sys.argv[2]])' '{"file": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean", "type": "reduction", "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2", "hypotheses": ["∀ i : Nat, i < 256 → E107Copy91.Refuted i", "∀ i : Nat, 256 ≤ i → i < 512 → E107Copy91.Refuted i", "∀ i : Nat, 512 ≤ i → i < 768 → E107Copy91.Refuted i", "∀ i : Nat, 768 ≤ i → i < 990 → E107Copy91.Refuted i"], "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main", "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1", "errors": [], "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2", "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean", "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1"}' type
++ TYPE=reduction
++ '[' OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1 '!=' Mathlib ']'
++ lap build
++ '[' -n 1797025052675407 ']'
++ local now=1797025053796335 c
++ c=40
++ printf -v c %s=%d.%02d stage 0 40
++ T_DONE+=' stage=0.40'
++ T_PHASE=build
++ T_AT=1797025053796335
+++ timeout 1200 lake build OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1
++ LOG='✔ [8705/8708] Built FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset (648ms)
+✔ [8706/8711] Built FormalConjecturesForMathlib.Algebra.GradedMonoid (588ms)
+✔ [8707/8712] Built FormalConjecturesForMathlib.Algebra.Group.Action.Pointwise.Set.Basic (507ms)
+✔ [8708/8713] Built FormalConjecturesForMathlib.Order.Filter.atTopBot.Finset (588ms)
+✔ [8709/8713] Built FormalConjecturesForMathlib.Algebra.Group.Indicator (488ms)
+✔ [8710/8714] Built FormalConjecturesForMathlib.Algebra.Group.Pointwise.Finset.Basic (635ms)
+✔ [8711/8715] Built FormalConjecturesForMathlib.Algebra.Group.GrowthFunction (2.3s)
+✔ [8712/8716] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket (989ms)
+✔ [8713/8717] Built FormalConjecturesForMathlib.Algebra.Homology.DerivedCategory.Ext.GradedAlgebra (2.8s)
+✔ [8714/8718] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction (844ms)
+✔ [8715/8719] Built FormalConjecturesForMathlib.Algebra.Order.Group.Pointwise.Interval (1.7s)
+✔ [8716/8720] Built FormalConjecturesForMathlib.Algebra.Polynomial.Algebra (1.0s)
+✔ [8717/8721] Built FormalConjecturesForMathlib.Algebra.Polynomial.Basic (673ms)
+✔ [8718/8722] Built FormalConjecturesForMathlib.Algebra.Polynomial.HasseDeriv (746ms)
+✔ [8719/8724] Built FormalConjecturesForMathlib.Algebra.Polynomial.Irreducible (915ms)
+✔ [8720/8724] Built FormalConjecturesForMathlib.Algebra.Powerfree (763ms)
+✔ [8721/8724] Built FormalConjecturesForMathlib.Algebra.Ring.PythagorasNumber (707ms)
+✔ [8722/8727] Built FormalConjecturesForMathlib.Algebra.QuadraticAlgebra.Instances (1.2s)
+✔ [8723/8728] Built FormalConjecturesForMathlib.Algebra.WeylAlgebra (996ms)
+✔ [8724/8728] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.MinimalDiscriminant (1.3s)
+✔ [8725/8728] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Regulator (1.1s)
+✔ [8726/8732] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Tamagawa (1.2s)
+✔ [8727/8733] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.GlobalPeriod (1.2s)
+✔ [8728/8734] Built FormalConjecturesForMathlib.FieldTheory.AbsoluteGaloisGroup (1.4s)
+✔ [8729/8734] Built FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace (1.3s)
+✔ [8730/8735] Built FormalConjecturesForMathlib.AlgebraicGeometry.VectorBundle (1.3s)
+✔ [8731/8735] Built FormalConjecturesForMathlib.RepresentationTheory.Homological.ContCohomology.Sha (1.6s)
+✔ [8732/8736] Built FormalConjecturesForMathlib.Analysis.Asymptotics.Basic (1.1s)
+✔ [8733/8736] Built FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne (1.2s)
+✔ [8734/8739] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.TateShafarevich (1.7s)
+✔ [8735/8740] Built FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets (1.6s)
+✔ [8736/8741] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Group (940ms)
+✔ [8737/8742] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Order (888ms)
+✔ [8738/8742] Built FormalConjecturesForMathlib.Analysis.Matrix.Spectrum (1.0s)
+✔ [8739/8743] Built FormalConjecturesForMathlib.Analysis.MvPolynomial.MahlerMeasure (1.6s)
+✔ [8740/8744] Built FormalConjecturesForMathlib.Analysis.HasGaps (1.4s)
+✔ [8741/8745] Built FormalConjecturesForMathlib.Analysis.Real.Cardinality (823ms)
+✔ [8742/8746] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter (933ms)
+✔ [8743/8747] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic (1.7s)
+✔ [8744/8747] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.LogIntegral (1.7s)
+✔ [8745/8750] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot (1.3s)
+✔ [8746/8751] Built FormalConjecturesForMathlib.Combinatorics.AP.Basic (1.2s)
+✔ [8747/8752] Built FormalConjecturesForMathlib.Order.Filter.Cofinite (703ms)
+✔ [8748/8752] Built FormalConjecturesForMathlib.Combinatorics.Additive.Convolution (879ms)
+✔ [8749/8753] Built FormalConjecturesForMathlib.Combinatorics.Additive.Basis (1.5s)
+✔ [8750/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis (799ms)
+✔ [8751/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.Coset (3.1s)
+✔ [8752/8757] Built FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset (528ms)
+✔ [8753/8758] Built FormalConjecturesForMathlib.Combinatorics.Additive.GowersNorm (957ms)
+✔ [8754/8759] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim (694ms)
+✔ [8755/8759] Built FormalConjecturesForMathlib.Combinatorics.Digraph.Tournament (698ms)
+✔ [8756/8760] Built FormalConjecturesForMathlib.Combinatorics.Additive.VCDim (1.9s)
+✔ [8757/8761] Built FormalConjecturesForMathlib.Combinatorics.Basic (3.8s)
+✔ [8758/8761] Built FormalConjecturesForMathlib.Combinatorics.DistinctSubsetProducts (710ms)
+✔ [8759/8765] Built FormalConjecturesForMathlib.Combinatorics.Enumerative.Partition.Basic (656ms)
+✔ [8760/8767] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Basic (756ms)
+✔ [8761/8768] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB (539ms)
+✔ [8762/8768] Built FormalConjecturesForMathlib.Combinatorics.LatinSquare (682ms)
+✔ [8763/8769] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite (765ms)
+✔ [8764/8770] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon (1.2s)
+✔ [8765/8770] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Uniform (704ms)
+✔ [8766/8771] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Extremal (926ms)
+✔ [8767/8772] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (602ms)
+✔ [8768/8772] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton (1.1s)
+✔ [8769/8772] Built FormalConjecturesForMathlib.Combinatorics.Roommates (806ms)
+✔ [8770/8775] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.Sunflower (621ms)
+✔ [8771/8775] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (884ms)
+✔ [8772/8778] Built FormalConjecturesForMathlib.Data.Set.Triplewise (799ms)
+✔ [8773/8778] Built FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation (611ms)
+✔ [8774/8779] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree (569ms)
+✔ [8775/8780] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees (1.0s)
+✔ [8776/8780] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Balanced (593ms)
+✔ [8777/8781] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Boundary (585ms)
+✔ [8778/8782] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber (722ms)
+✔ [8779/8783] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference (590ms)
+✔ [8780/8784] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Chordal (840ms)
+✔ [8781/8786] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.List (579ms)
+✔ [8782/8787] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique (790ms)
+✔ [8783/8787] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CompleteGraphEdgeCount (595ms)
+✔ [8784/8788] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity (788ms)
+✔ [8785/8789] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic (913ms)
+✔ [8786/8790] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex (1.5s)
+✔ [8787/8791] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cycle (696ms)
+✔ [8788/8792] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CycleRank (586ms)
+✔ [8789/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition (556ms)
+✔ [8790/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy (568ms)
+✔ [8791/8796] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.DiamExtra (595ms)
+✔ [8792/8797] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination (747ms)
+✔ [8793/8798] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (596ms)
+✔ [8794/8799] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance (1.4s)
+✔ [8795/8799] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalAlpha (712ms)
+✔ [8796/8800] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalChromaticNumber (780ms)
+✔ [8797/8801] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity (956ms)
+✔ [8798/8802] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HarmonicIndex (599ms)
+✔ [8799/8803] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HomDensity (839ms)
+✔ [8800/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Homogeneous (916ms)
+✔ [8801/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube (593ms)
+✔ [8802/8806] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence (740ms)
+✔ [8803/8809] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced (783ms)
+✔ [8804/8810] Built FormalConjecturesForMathlib.Data.Finset.Card (605ms)
+✔ [8805/8811] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree (1.1s)
+✔ [8806/8811] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Johnson (676ms)
+✔ [8807/8812] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LovaszTheta (1.5s)
+✔ [8808/8812] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching (912ms)
+✔ [8809/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.InducedTreeNeighborhood (1.2s)
+✔ [8810/8814] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski (1.0s)
+✔ [8811/8815] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover (616ms)
+✔ [8812/8816] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Petersen (743ms)
+✔ [8813/8817] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Prod (596ms)
+✔ [8814/8818] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph (576ms)
+✔ [8815/8819] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (634ms)
+✔ [8816/8820] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue (680ms)
+✔ [8817/8821] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Saturation (813ms)
+✔ [8818/8822] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey (595ms)
+✔ [8819/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree (670ms)
+✔ [8820/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism (545ms)
+✔ [8821/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Temperature (557ms)
+✔ [8822/8827] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SzegedIndex (890ms)
+✔ [8823/8828] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.TotalColouring (613ms)
+✔ [8824/8829] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated (537ms)
+✔ [8825/8830] Built FormalConjecturesForMathlib.Geometry.Euclidean (983ms)
+✔ [8826/8830] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex (1.0s)
+✔ [8827/8831] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage (1.6s)
+✔ [8828/8832] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph (1.2s)
+✔ [8829/8833] Built FormalConjecturesForMathlib.Combinatorics.YoungDiagram (555ms)
+✔ [8830/8834] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage.Unbalanced (1.4s)
+✔ [8831/8836] Built FormalConjecturesForMathlib.Computability.AutomaticSequence (535ms)
+✔ [8832/8836] Built FormalConjecturesForMathlib.Computability.DFA (643ms)
+✔ [8833/8838] Built FormalConjecturesForMathlib.Computability.BitstringEncoding (889ms)
+✔ [8834/8839] Built FormalConjecturesForMathlib.Computability.Primrec (540ms)
+✔ [8835/8841] Built FormalConjecturesForMathlib.Computability.Complexity (633ms)
+✔ [8836/8842] Built FormalConjecturesForMathlib.Data.Bool.Basic (313ms)
+✔ [8837/8843] Built FormalConjecturesForMathlib.Computability.TuringMachine.PostTuringMachine (608ms)
+✔ [8838/8843] Built FormalConjecturesForMathlib.Data.Finset.Powerset (613ms)
+✔ [8839/8844] Built FormalConjecturesForMathlib.Data.Finset.Prod (689ms)
+✔ [8840/8846] Built FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers (901ms)
+✔ [8841/8846] Built FormalConjecturesForMathlib.Data.Finset.ReciprocalSum (609ms)
+✔ [8842/8847] Built FormalConjecturesForMathlib.Data.Int.IntermediateValue (398ms)
+✔ [8843/8847] Built FormalConjecturesForMathlib.Data.Int.Order.Basic (337ms)
+✔ [8844/8848] Built FormalConjecturesForMathlib.Data.Nat.Factorization.Basic (701ms)
+✔ [8845/8849] Built FormalConjecturesForMathlib.Computability.TuringMachine.Notation (1.5s)
+✔ [8846/8850] Built FormalConjecturesForMathlib.Data.Nat.Full (828ms)
+✔ [8847/8851] Built FormalConjecturesForMathlib.Data.Nat.Init (350ms)
+✔ [8848/8852] Built FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac (763ms)
+✔ [8849/8853] Built FormalConjecturesForMathlib.Data.Nat.Prime.Composite (469ms)
+✔ [8850/8855] Built FormalConjecturesForMathlib.Data.Nat.PerfectPower (1.4s)
+✔ [8851/8855] Built FormalConjecturesForMathlib.Data.Nat.Prime.Defs (477ms)
+✔ [8852/8857] Built FormalConjecturesForMathlib.Data.Nat.Prime.Finset (534ms)
+✔ [8853/8857] Built FormalConjecturesForMathlib.Data.Nat.Prime.Infinite (515ms)
+✔ [8854/8858] Built FormalConjecturesForMathlib.Data.Nat.Prime.Nth (1.1s)
+✔ [8855/8859] Built FormalConjecturesForMathlib.Data.Nat.Squarefree (1.4s)
+✔ [8856/8859] Built FormalConjecturesForMathlib.Data.Real.NearestInt (584ms)
+✔ [8857/8861] Built FormalConjecturesForMathlib.Data.Real.Constants (990ms)
+✔ [8858/8864] Built FormalConjecturesForMathlib.Data.Set.CountUpTo (636ms)
+✔ [8859/8864] Built FormalConjecturesForMathlib.Data.Set.Interval (550ms)
+✔ [8860/8866] Built FormalConjecturesForMathlib.Order.Interval.Finset.Basic (617ms)
+✔ [8861/8866] Built FormalConjecturesForMathlib.Order.Interval.Finset.Nat (566ms)
+✔ [8862/8866] Built FormalConjecturesForMathlib.Data.Sym.Sym2 (530ms)
+✔ [8863/8867] Built FormalConjecturesForMathlib.Data.ZMod.Fp (602ms)
+✔ [8864/8868] Built FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet (534ms)
+✔ [8865/8869] Built FormalConjecturesForMathlib.Data.Set.Density (1.9s)
+✔ [8866/8869] Built FormalConjecturesForMathlib.Dynamics.SymbolicDynamics.BlockComplexity (1.4s)
+✔ [8867/8871] Built FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs (801ms)
+✔ [8868/8875] Built FormalConjecturesForMathlib.FieldTheory.MilnorKTheory (1.7s)
+✔ [8869/8876] Built FormalConjecturesForMathlib.Geometry.Group.WordProd (785ms)
+✔ [8870/8876] Built FormalConjecturesForMathlib.Topology.MetricSpace.GromovProduct (933ms)
+✔ [8871/8877] Built FormalConjecturesForMathlib.Geometry.Manifold.LieGroupPresentation (1.3s)
+✔ [8872/8877] Built FormalConjecturesForMathlib.Geometry.Group.WordMetric (854ms)
+✔ [8873/8877] Built FormalConjecturesForMathlib.Geometry.Metric (865ms)
+✔ [8874/8879] Built FormalConjecturesForMathlib.Topology.MetricSpace.Hyperbolic (818ms)
+✔ [8875/8880] Built FormalConjecturesForMathlib.Geometry.Group.Hyperbolic (834ms)
+✔ [8876/8881] Built FormalConjecturesForMathlib.Logic.Equiv.Fin.Rotate (810ms)
+✔ [8877/8882] Built FormalConjecturesForMathlib.Geometry.«3d» (1.3s)
+✔ [8878/8882] Built FormalConjecturesForMathlib.Geometry.«2d» (2.6s)
+✔ [8879/8883] Built FormalConjecturesForMathlib.GroupTheory.DerivedLength (688ms)
+✔ [8880/8884] Built FormalConjecturesForMathlib.GroupTheory.ElementOrders (662ms)
+✔ [8881/8885] Built FormalConjecturesForMathlib.Geometry.OrdinaryLines (7.6s)
+✔ [8882/8886] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.InvolutionFixedPoints (660ms)
+✔ [8883/8887] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.MovedPoints (647ms)
+✔ [8884/8888] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.OrbitCounts (649ms)
+✔ [8885/8889] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.TransitivityDegree (727ms)
+✔ [8886/8890] Built FormalConjecturesForMathlib.GroupTheory.PrimeDivisors (689ms)
+✔ [8887/8891] Built FormalConjecturesForMathlib.GroupTheory.RationalClasses (642ms)
+✔ [8888/8892] Built FormalConjecturesForMathlib.GroupTheory.SubgroupCounts (631ms)
+✔ [8889/8893] Built FormalConjecturesForMathlib.GroupTheory.Torsion (730ms)
+✔ [8890/8894] Built FormalConjecturesForMathlib.Lean.Elab.InfoTree.Util (206ms)
+✔ [8891/8895] Built FormalConjecturesForMathlib.LinearAlgebra.AffineSpace.Simplex.Basic (733ms)
+✔ [8892/8896] Built FormalConjecturesForMathlib.InformationTheory.FiniteEntropy (1.5s)
+✔ [8893/8896] Built FormalConjecturesForMathlib.LinearAlgebra.GeneralLinearGroup (845ms)
+✔ [8894/8899] Built FormalConjecturesForMathlib.LinearAlgebra.QuadraticForm.UInvariant (1000ms)
+✔ [8895/8901] Built FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup (801ms)
+✔ [8896/8902] Built FormalConjecturesForMathlib.ModelTheory.Encoding (712ms)
+✔ [8897/8902] Built FormalConjecturesForMathlib.NumberTheory.AdditiveComplement (479ms)
+✔ [8898/8903] Built FormalConjecturesForMathlib.NumberTheory.AdditionChain (781ms)
+✔ [8899/8903] Built FormalConjecturesForMathlib.ModelTheory.Decidability (719ms)
+✔ [8900/8904] Built FormalConjecturesForMathlib.ModelTheory.Real (987ms)
+✔ [8901/8905] Built FormalConjecturesForMathlib.NumberTheory.AlmostPrime (701ms)
+✔ [8902/8906] Built FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete (1.1s)
+✔ [8903/8906] Built FormalConjecturesForMathlib.NumberTheory.Amicable (683ms)
+✔ [8904/8908] Built FormalConjecturesForMathlib.NumberTheory.AntichainPowers (983ms)
+✔ [8905/8912] Built FormalConjecturesForMathlib.NumberTheory.ArithmeticFunction.PrimeSeries (1.2s)
+✔ [8906/8913] Built FormalConjecturesForMathlib.NumberTheory.NormalNumber (864ms)
+✔ [8907/8913] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.Subgroups (3.4s)
+✔ [8908/8914] Built FormalConjecturesForMathlib.NumberTheory.AutomaticNumber (762ms)
+✔ [8909/8915] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.LieDeriv (4.6s)
+✔ [8910/8915] Built FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes (628ms)
+✔ [8911/8916] Built FormalConjecturesForMathlib.NumberTheory.Carmichael (2.1s)
+✔ [8912/8917] Built FormalConjecturesForMathlib.NumberTheory.CoveringSystem (609ms)
+✔ [8913/8918] Built FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber (565ms)
+✔ [8914/8919] Built FormalConjecturesForMathlib.NumberTheory.DirichletCharacter.Basic (658ms)
+✔ [8915/8920] Built FormalConjecturesForMathlib.NumberTheory.Divisors (605ms)
+✔ [8916/8921] Built FormalConjecturesForMathlib.NumberTheory.ExpansionEntropy (1.5s)
+✔ [8917/8922] Built FormalConjecturesForMathlib.NumberTheory.Harmonic (692ms)
+✔ [8918/8923] Built FormalConjecturesForMathlib.NumberTheory.Lacunary (825ms)
+✔ [8919/8924] Built FormalConjecturesForMathlib.NumberTheory.LegendreSymbol.Basic (806ms)
+✔ [8920/8925] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.CenterAction (8.0s)
+✔ [8921/8926] Built FormalConjecturesForMathlib.NumberTheory.MultiplicativelyIndependent (980ms)
+✔ [8922/8926] Built FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant (777ms)
+✔ [8923/8927] Built FormalConjecturesForMathlib.NumberTheory.NumberField.Quadratic (895ms)
+✔ [8924/8928] Built FormalConjecturesForMathlib.NumberTheory.NumericalSemigroup (923ms)
+✔ [8925/8929] Built FormalConjecturesForMathlib.NumberTheory.PerfectNumber (785ms)
+✔ [8926/8930] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet (3.1s)
+✔ [8927/8931] Built FormalConjecturesForMathlib.NumberTheory.PolygonalNumber (416ms)
+✔ [8928/8932] Built FormalConjecturesForMathlib.NumberTheory.PisotNumber (1.2s)
+✔ [8929/8933] Built FormalConjecturesForMathlib.NumberTheory.PracticalNumbers (553ms)
+✔ [8930/8934] Built FormalConjecturesForMathlib.NumberTheory.PrimeGap (706ms)
+✔ [8931/8935] Built FormalConjecturesForMathlib.NumberTheory.PrimesInAP (735ms)
+✔ [8932/8936] Built FormalConjecturesForMathlib.NumberTheory.PrimitivePrimeDivisor (504ms)
+✔ [8933/8937] Built FormalConjecturesForMathlib.NumberTheory.Primitive (697ms)
+✔ [8934/8938] Built FormalConjecturesForMathlib.NumberTheory.Refactorable (558ms)
+✔ [8935/8939] Built FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber (477ms)
+✔ [8936/8940] Built FormalConjecturesForMathlib.NumberTheory.RiemannZetaZeros (1.2s)
+✔ [8937/8941] Built FormalConjecturesForMathlib.NumberTheory.SmoothScale (872ms)
+✔ [8938/8942] Built FormalConjecturesForMathlib.NumberTheory.Untouchable (681ms)
+✔ [8939/8943] Built FormalConjecturesForMathlib.NumberTheory.WieferichPrime (548ms)
+✔ [8940/8944] Built FormalConjecturesForMathlib.Order.Bounds.Basic (438ms)
+✔ [8941/8945] Built FormalConjecturesForMathlib.NumberTheory.WallSunSunPrimes (1.2s)
+✔ [8942/8946] Built FormalConjecturesForMathlib.Order.Nat (398ms)
+✔ [8943/8946] Built FormalConjecturesForMathlib.Order.Unimodular (529ms)
+✔ [8944/8948] Built FormalConjecturesForMathlib.Probability.FiniteMethod (610ms)
+✔ [8945/8950] Built FormalConjecturesForMathlib.RepresentationTheory.CharacterDegree (910ms)
+✔ [8946/8952] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.TrivialModule (871ms)
+✔ [8947/8953] Built FormalConjecturesForMathlib.RingTheory.SystemOfParameters (901ms)
+✔ [8948/8953] Built FormalConjecturesForMathlib.RingTheory.Ideal.Defs (635ms)
+✔ [8949/8954] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.Cohomology (1.7s)
+✔ [8950/8955] Built FormalConjecturesForMathlib.RingTheory.CohenMacaulayModule (1.0s)
+✔ [8951/8955] Built FormalConjecturesForMathlib.RingTheory.Ideal.Basic (630ms)
+✔ [8952/8956] Built FormalConjecturesForMathlib.RingTheory.Ideal.Maximal (647ms)
+✔ [8953/8957] Built FormalConjecturesForMathlib.RingTheory.IntersectionMultiplicity (1.0s)
+✔ [8954/8958] Built FormalConjecturesForMathlib.RingTheory.MvPolynomial.LexPlusPowers (899ms)
+✔ [8955/8959] Built FormalConjecturesForMathlib.RingTheory.Noetherian.Defs (656ms)
+✔ [8956/8960] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Arithmetic (632ms)
+✔ [8957/8961] Built FormalConjecturesForMathlib.RingTheory.Valuation.LocalUniformization (1.1s)
+✔ [8958/8962] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Continuum (585ms)
+✔ [8959/8964] Built FormalConjecturesForMathlib.SetTheory.Cardinal.ContinuumHypothesis (622ms)
+✔ [8960/8965] Built FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph (598ms)
+✔ [8961/8965] Built FormalConjecturesForMathlib.Tactic.Linter.Term (338ms)
+✔ [8962/8966] Built FormalConjecturesForMathlib.Topology.AbsoluteNeighborhoodRetract (581ms)
+✔ [8963/8967] Built FormalConjecturesForMathlib.SetTheory.Ordinal.PartitionRelation (710ms)
+✔ [8964/8968] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Real (767ms)
+✔ [8965/8969] Built FormalConjecturesForMathlib.Topology.CardinalInvariants (726ms)
+✔ [8966/8970] Built FormalConjecturesForMathlib.Topology.Discrete (626ms)
+✔ [8967/8972] Built FormalConjecturesForMathlib.Topology.GDelta (568ms)
+✔ [8968/8972] Built FormalConjecturesForMathlib.Topology.Homogeneous (531ms)
+✔ [8969/8976] Built FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension (564ms)
+✔ [8970/8978] Built FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated (652ms)
+✔ [8971/8979] Built FormalConjecturesUtil.Attributes.AMS (714ms)
+✔ [8972/8979] Built FormalConjecturesUtil.Linters.CopyrightLinter (297ms)
+✔ [8973/8981] Built FormalConjecturesForMathlib (2.3s)
+✔ [8974/8981] Built FormalConjecturesUtil.Attributes.Basic (1.7s)
+✔ [8975/8982] Built FormalConjecturesUtil.Linters.ExistsImplicationLinter (334ms)
+✔ [8976/8982] Built FormalConjecturesUtil.Linters.FormalProofLinter (769ms)
+✔ [8977/8982] Built FormalConjecturesUtil.Linters.CategoryLinter (831ms)
+✔ [8978/8982] Built FormalConjecturesUtil.Linters.CategoryDocstringLinter (619ms)
+✔ [8979/8983] Built FormalConjecturesUtil.Linters.ImportLinter (516ms)
+✔ [8980/8984] Built FormalConjecturesUtil.Linters.AMSLinter (893ms)
+✔ [8982/8993] Built FormalConjecturesUtil.Linters.LatexDocstringLinter (440ms)
+✔ [8983/8993] Built FormalConjecturesUtil.Linters.ModuleDocstringLinter (429ms)
+✔ [8984/8993] Built FormalConjecturesUtil.Linters.NamespaceLinter (304ms)
+✔ [8985/8993] Built FormalConjecturesUtil.Linters.StubLinter (327ms)
+✔ [8986/8993] Built FormalConjecturesUtil (2.2s)
+✔ [8987/8993] Built FormalConjectures.ErdosProblems.«107» (3.4s)
+⚠ [8988/8993] Built OMAReductions.R_Erdos107_erdos_107_R1 (2.9s)
+warning: OMAReductions/R_Erdos107_erdos_107_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+⚠ [8989/8993] Built OMAReductions.R_Erdos107_erdos_107_R1_H1_R1 (5.9s)
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:30:12: please avoid '\''open (scoped) Classical'\'' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:302:4: Try `simp at inHull` instead of `simpa using inHull`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:536:12: please avoid '\''open (scoped) Classical'\'' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+⚠ [8990/8993] Built OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1 (5.6s)
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1.lean:31:13: This simp argument is unused:
+  Bool.xor_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.xor_left_comm, Bool.xor_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+⚠ [8991/8993] Built OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1 (10s)
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:50:57: Variable name `h3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:60:19: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:207:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'\''d rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+⚠ [8992/8993] Built OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1 (3.3s)
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+⚠ [8993/8993] Built OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1 (3.5s)
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+Build completed successfully (8993 jobs).'
++ lap lean
++ '[' -n 1797025052675407 ']'
++ local now=1797025227928462 c
++ c=17413
++ printf -v c %s=%d.%02d build 174 13
++ T_DONE+=' build=174.13'
++ T_PHASE=lean
++ T_AT=1797025227928462
++ SUB=OMASubmission_3390.lean
+++ python3 -I -c 'import json,sys;print(" ".join(json.loads(sys.argv[1]).get("skipAxiomsOf") or []))' '{"file": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean", "type": "reduction", "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2", "hypotheses": ["∀ i : Nat, i < 256 → E107Copy91.Refuted i", "∀ i : Nat, 256 ≤ i → i < 512 → E107Copy91.Refuted i", "∀ i : Nat, 512 ≤ i → i < 768 → E107Copy91.Refuted i", "∀ i : Nat, 768 ≤ i → i < 990 → E107Copy91.Refuted i"], "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main", "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1", "errors": [], "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2", "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean", "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1"}'
++ SKIP=
+++ python3 -I -c '
+import json, re, sys
+d = json.loads(sys.argv[1]); t = d.get("target") or ""; th = d.get("theorem") or ""; ty = d.get("type")
+if not t or not th or ty == "statement":
+    sys.exit()
+# Lean names as lint prints them, one component at a time: an identifier (a letter of any script or _, then letters,
+# digits, subscripts, _ \x27 ! ?) or a «escaped» component on one line. Nothing Lean would read as syntax (comments,
+# operators, spaces outside «», numeric components) passes.
+part = r"(?:«[^«»\n\r]+»|(?!\d)[\w\u2080-\u209c\u1d62-\u1d6a\u2c7c][\w\x27!?\u2080-\u209c\u1d62-\u1d6a\u2c7c]*)"
+name = re.compile(r"%s(?:\.%s)*" % (part, part))
+def absolute(n):
+    n = n[len("_root_."):] if n.startswith("_root_.") else n
+    if not name.fullmatch(n):
+        sys.exit("bad name %r" % n)
+    return n
+target = ("@" + absolute(t[len("type_of% @"):])) if t.startswith("type_of% @") else absolute(t)
+th = absolute(th)
+if ty == "reduction":
+    ns = th[: -len(".main")]
+    spec = ["reduction", th, target] + ["%s.H%d" % (ns, i) for i in range(1, len(d.get("hypotheses") or []) + 1)]
+elif d.get("skipAxiomsOf"):
+    spec = ["value", th, target, absolute(d["skipAxiomsOf"][0])]
+elif th.endswith(".disproof"):
+    spec = ["disproof", th, target]
+else:
+    spec = ["proof", th, target]
+print("#oma_guard %s" % " ".join(spec))
+' '{"file": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean", "type": "reduction", "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2", "hypotheses": ["∀ i : Nat, i < 256 → E107Copy91.Refuted i", "∀ i : Nat, 256 ≤ i → i < 512 → E107Copy91.Refuted i", "∀ i : Nat, 512 ≤ i → i < 768 → E107Copy91.Refuted i", "∀ i : Nat, 768 ≤ i → i < 990 → E107Copy91.Refuted i"], "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main", "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1", "errors": [], "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2", "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean", "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1"}'
++ GUARD='#oma_guard reduction OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2 OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1 OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2 OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3 OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H4'
+++ head -c 16 /dev/urandom
+++ od -An -tx1
+++ tr -d ' \n'
++ NONCE=OMA_AUDIT_bcb12ec68e25eefb2c5c5140da5ace9d
++ ROOT_SKIP=
++ INSERT=
++ '[' -n '#oma_guard reduction OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2 OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1 OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2 OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3 OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H4' ']'
++ INSERT=/home/runner/work/math-work/math-work/candidate/tools/oma_guard.lean
++ '[' -n '' ']'
++ '[' -n /home/runner/work/math-work/math-work/candidate/tools/oma_guard.lean ']'
++ cat /home/runner/work/math-work/math-work/candidate/reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean
++ python3 -I -c '
+import re, sys
+src = sys.stdin.buffer.read().decode("utf-8", "surrogateescape")
+# (the `import Lean` of oma_guard.lean is dropped: Lean is imported already, with Mathlib or formal-conjectures)
+audit = "".join(open(f, encoding="utf-8").read() for f in sys.argv[1].split(":") if f)
+audit = re.sub(r"\Aimport Lean\n", "", audit)
+i, end, n = 0, 0, len(src)
+module = re.compile(r"(?:«[^»]*»|[^\s«/-])+")
+while i < n:
+    if src[i] in " \t\r\n":
+        i += 1
+    elif src.startswith("--", i):
+        j = src.find("\n", i)
+        i = n if j < 0 else j + 1
+    elif src.startswith("/-", i):
+        depth, i = 1, i + 2
+        while i < n and depth:
+            if src.startswith("-/", i):
+                depth, i = depth - 1, i + 2
+            elif src.startswith("/-", i):
+                depth, i = depth + 1, i + 2
+            else:
+                i += 1
+        if depth:
+            break
+    elif re.match(r"import(?![\w.\x27!?«])", src[i:i + 7]) and src.startswith("import", i):
+        # `import`, then whitespace and comments (as Lean reads them), then the module name
+        i += 6
+        while i < n:
+            if src[i] in " \t\r\n":
+                i += 1
+            elif src.startswith("--", i):
+                j = src.find("\n", i)
+                i = n if j < 0 else j + 1
+            elif src.startswith("/-", i):
+                depth, i = 1, i + 2
+                while i < n and depth:
+                    if src.startswith("-/", i):
+                        depth, i = depth - 1, i + 2
+                    elif src.startswith("/-", i):
+                        depth, i = depth + 1, i + 2
+                    else:
+                        i += 1
+            else:
+                break
+        m = module.match(src, i)
+        if not m:
+            break
+        i = end = m.end()
+    else:
+        break
+out = src[:end] + "\n" + audit + "\n" + src[end:]
+sys.stdout.buffer.write(out.encode("utf-8", "surrogateescape"))
+# The line the audit goes after, and how many lines it adds: the log shows the line numbers of the submitted file.
+open(sys.argv[2], "w").write("%d %d" % (src[:end].count("\n") + 1, audit.count("\n") + 2))
+' /home/runner/work/math-work/math-work/candidate/tools/oma_guard.lean OMASubmission_3390.lean.lines
++ '[' -n '' ']'
++ printf '\n%s\n#print "%s"\n#print axioms _root_.%s\n' '#oma_guard reduction OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2 OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1 OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2 OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3 OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H4' OMA_AUDIT_bcb12ec68e25eefb2c5c5140da5ace9d OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main
++ '[' -z /home/runner/work/math-work/math-work/candidate/tools/oma_guard.lean ']'
++ '[' -s OMASubmission_3390.lean.lines ']'
++ OPTS=()
++ case "$TYPE" in
++ OPTS=(-DautoImplicit=false -DrelaxedAutoImplicit=false)
+++ wc -l
++ AUDIT_LINE=3622
+++ cat OMASubmission_3390.lean.lines
++ INSERTED='1 127'
++ rm -f OMASubmission_3390.lean.lines
++ ERR=OMASubmission_3390.stderr
+++ timeout 1800 lake env lean --json -DautoImplicit=false -DrelaxedAutoImplicit=false OMASubmission_3390.lean
++ MSGS='{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":145},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":130},"severity":"warning"}
+{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":155},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":151},"severity":"warning"}
+{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":1904},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":1893},"severity":"warning"}
+{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":2896},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":2885},"severity":"warning"}
+{"caption":"","data":"Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`","endPos":{"column":85,"line":2944},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unnecessarySeqFocus","pos":{"column":82,"line":2944},"severity":"warning"}
+{"caption":"","data":"Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`","endPos":{"column":53,"line":2990},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unnecessarySeqFocus","pos":{"column":50,"line":2990},"severity":"warning"}
+{"caption":"","data":"Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`","endPos":{"column":85,"line":2990},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unnecessarySeqFocus","pos":{"column":82,"line":2990},"severity":"warning"}
+{"caption":"","data":"Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`","endPos":{"column":53,"line":2993},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unnecessarySeqFocus","pos":{"column":50,"line":2993},"severity":"warning"}
+{"caption":"","data":"Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`","endPos":{"column":85,"line":2993},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unnecessarySeqFocus","pos":{"column":82,"line":2993},"severity":"warning"}
+{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":3100},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":3089},"severity":"warning"}
+{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":3175},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":3164},"severity":"warning"}
+{"caption":"","data":"OMA guard: ok","endPos":{"column":418,"line":3620},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":3620},"severity":"information"}
+{"caption":"","data":"OMA_AUDIT_bcb12ec68e25eefb2c5c5140da5ace9d","endPos":{"column":6,"line":3621},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":3621},"severity":"information"}
+{"caption":"","data":"'\''OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main'\'' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]","endPos":{"column":6,"line":3622},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":3622},"severity":"information"}'
++ RC=0
++ lap audit
++ '[' -n 1797025052675407 ']'
++ local now=1797025273984102 c
++ c=4606
++ printf -v c %s=%d.%02d lean 46 6
++ T_DONE+=' lean=46.06'
++ T_PHASE=audit
++ T_AT=1797025273984102
+++ printf '%s\n' '{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":145},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":130},"severity":"warning"}
+{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":155},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":151},"severity":"warning"}
+{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":1904},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":1893},"severity":"warning"}
+{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":2896},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":2885},"severity":"warning"}
+{"caption":"","data":"Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`","endPos":{"column":85,"line":2944},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unnecessarySeqFocus","pos":{"column":82,"line":2944},"severity":"warning"}
+{"caption":"","data":"Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`","endPos":{"column":53,"line":2990},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unnecessarySeqFocus","pos":{"column":50,"line":2990},"severity":"warning"}
+{"caption":"","data":"Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`","endPos":{"column":85,"line":2990},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unnecessarySeqFocus","pos":{"column":82,"line":2990},"severity":"warning"}
+{"caption":"","data":"Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`","endPos":{"column":53,"line":2993},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unnecessarySeqFocus","pos":{"column":50,"line":2993},"severity":"warning"}
+{"caption":"","data":"Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`","endPos":{"column":85,"line":2993},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unnecessarySeqFocus","pos":{"column":82,"line":2993},"severity":"warning"}
+{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":3100},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":3089},"severity":"warning"}
+{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":3175},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":3164},"severity":"warning"}
+{"caption":"","data":"OMA guard: ok","endPos":{"column":418,"line":3620},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":3620},"severity":"information"}
+{"caption":"","data":"OMA_AUDIT_bcb12ec68e25eefb2c5c5140da5ace9d","endPos":{"column":6,"line":3621},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":3621},"severity":"information"}
+{"caption":"","data":"'\''OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main'\'' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]","endPos":{"column":6,"line":3622},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":3622},"severity":"information"}'
+++ python3 -I -c '
+import json, os, sys
+sub, (after, added) = sys.argv[2], map(int, sys.argv[3].split())
+out = []
+for line in os.fsdecode(sys.stdin.buffer.read()).split("\n"):
+    try:
+        m = json.loads(line)
+        text, sev = m["data"], m["severity"]
+        if m.get("caption"):
+            text = m["caption"] + ":\n" + text
+        if sev != "information":
+            line = m["pos"]["line"]
+            if added and m["fileName"] == sub and line >= after + added:
+                line -= added
+            text = "%s:%d:%d: %s: %s" % (m["fileName"], line, m["pos"]["column"], sev, text)
+    except (ValueError, KeyError, TypeError):
+        text = line
+    out.append(text[:-1] if text.endswith("\n") else text)
+while out and not out[-1]:
+    out.pop()
+try:
+    err = open(sys.argv[1], "rb").read()
+except OSError:
+    err = b""
+if err:
+    out.append(os.fsdecode(err))
+sys.stdout.buffer.write(os.fsencode("\n".join(out)))
+' OMASubmission_3390.stderr OMASubmission_3390.lean '1 127'
++ LOG='OMASubmission_3390.lean:3:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:24:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:1766:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:2758:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:2817:82: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2863:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2863:82: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2866:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2866:82: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2962:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:3037:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMA guard: ok
+OMA_AUDIT_bcb12ec68e25eefb2c5c5140da5ace9d
+'\''OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main'\'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]'
++ INFRA=
++ '[' 0 -eq 1 ']'
++ rm -f OMASubmission_3390.lean OMASubmission_3390.stderr
++ '[' -n '' ']'
++ '[' 0 -eq 124 ']'
++ '[' 0 -eq 1 ']'
++ '[' 0 -gt 128 ']'
++ '[' 0 -ne 0 ']'
++ SCAN_RC=0
++ printf '%s\n' 'OMASubmission_3390.lean:3:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:24:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:1766:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:2758:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:2817:82: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2863:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2863:82: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2866:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2866:82: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2962:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:3037:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMA guard: ok
+OMA_AUDIT_bcb12ec68e25eefb2c5c5140da5ace9d
+'\''OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main'\'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]'
++ grep -aE '(^|:)[0-9]+:[0-9]+: error'
++ SCAN_RC=1
++ case "$SCAN_RC" in
++ '[' reduction = statement ']'
+++ printf %s '{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":145},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":130},"severity":"warning"}
+{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":155},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":151},"severity":"warning"}
+{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":1904},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":1893},"severity":"warning"}
+{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":2896},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":2885},"severity":"warning"}
+{"caption":"","data":"Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`","endPos":{"column":85,"line":2944},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unnecessarySeqFocus","pos":{"column":82,"line":2944},"severity":"warning"}
+{"caption":"","data":"Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`","endPos":{"column":53,"line":2990},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unnecessarySeqFocus","pos":{"column":50,"line":2990},"severity":"warning"}
+{"caption":"","data":"Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`","endPos":{"column":85,"line":2990},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unnecessarySeqFocus","pos":{"column":82,"line":2990},"severity":"warning"}
+{"caption":"","data":"Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`","endPos":{"column":53,"line":2993},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unnecessarySeqFocus","pos":{"column":50,"line":2993},"severity":"warning"}
+{"caption":"","data":"Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`","endPos":{"column":85,"line":2993},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unnecessarySeqFocus","pos":{"column":82,"line":2993},"severity":"warning"}
+{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":3100},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":3089},"severity":"warning"}
+{"caption":"","data":"This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`","endPos":{"column":2,"line":3175},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"linter.style.moduleDocstring","pos":{"column":0,"line":3164},"severity":"warning"}
+{"caption":"","data":"OMA guard: ok","endPos":{"column":418,"line":3620},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":3620},"severity":"information"}
+{"caption":"","data":"OMA_AUDIT_bcb12ec68e25eefb2c5c5140da5ace9d","endPos":{"column":6,"line":3621},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":3621},"severity":"information"}
+{"caption":"","data":"'\''OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main'\'' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]","endPos":{"column":6,"line":3622},"fileName":"OMASubmission_3390.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":3622},"severity":"information"}'
++++ '[' -n '#oma_guard reduction OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2 OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1 OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2 OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3 OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H4' ']'
++++ echo 1
+++ python3 -I -c '
+import json, os, re, sys
+lines, thm, nonce, sub = os.fsdecode(sys.stdin.buffer.read()).split("\n"), sys.argv[1], sys.argv[2], sys.argv[3]
+audit_line, guarded = int(sys.argv[4]), sys.argv[5] == "1"
+def message(line):
+    try:
+        m = json.loads(line)
+    except ValueError:
+        return None
+    return m if isinstance(m, dict) and isinstance(m.get("data"), str) else None
+def at(m, line):
+    # an information message of the given line of the compiled file, from the command that starts there
+    pos = m.get("pos")
+    return (m.get("fileName") == sub and m.get("severity") == "information" and not m.get("caption")
+            and isinstance(pos, dict) and pos.get("line") == line and pos.get("column") == 0)
+marks = [i for i, line in enumerate(lines)
+         if (m := message(line)) and m["data"] == nonce and at(m, audit_line - 1)]
+if len(marks) != 1:
+    print("NOAX"); sys.exit()
+# the statement guard (the line before the marker) said ok, in a message of its own line
+if guarded and not any((m := message(line)) and m["data"] == "OMA guard: ok" and at(m, audit_line - 2) for line in lines):
+    print("NOGUARD"); sys.exit()
+# Exactly one report-shaped line after the marker (other messages, such as linter warnings, may come in between),
+# and it is a message of the audit command.
+shaped = re.compile(r"depends? on (any )?axioms")
+reports = [line for line in lines[marks[0] + 1:] if shaped.search((message(line) or {}).get("data", line))]
+if len(reports) != 1:
+    print("NOAX"); sys.exit()
+m = message(reports[0])
+if not m or not at(m, audit_line):
+    print("NOAX"); sys.exit()
+quoted_thm = re.escape("\x27" + thm + "\x27")
+report = m["data"].rstrip()
+if re.fullmatch(quoted_thm + r" does not depend on any axioms", report):
+    print("OK"); sys.exit()
+r = re.fullmatch(quoted_thm + r" depends on axioms: \[([^\]]*)\]", report)
+if not r:
+    print("NOAX"); sys.exit()
+ax = {a.strip() for a in r.group(1).replace("\n", " ").split(",") if a.strip()}
+bad = ax - {"propext", "Classical.choice", "Quot.sound"}
+print("OK" if not bad else "BAD " + ", ".join(sorted(bad)))
+' OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main OMA_AUDIT_bcb12ec68e25eefb2c5c5140da5ace9d OMASubmission_3390.lean 3622 1
++ AX=OK
++ case "$AX" in
++ emit accepted 'kernel accepted; axioms within propext, Classical.choice, Quot.sound' 'OMASubmission_3390.lean:3:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:24:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:1766:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:2758:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:2817:82: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2863:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2863:82: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2866:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2866:82: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2962:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:3037:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMA guard: ok
+OMA_AUDIT_bcb12ec68e25eefb2c5c5140da5ace9d
+'\''OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main'\'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]'
++ local 'L=OMASubmission_3390.lean:3:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:24:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:1766:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:2758:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:2817:82: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2863:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2863:82: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2866:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2866:82: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2962:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:3037:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMA guard: ok
+OMA_AUDIT_bcb12ec68e25eefb2c5c5140da5ace9d
+'\''OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main'\'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]'
++ '[' 2927 -le 6000 ']'
++ python3 -I -c 'import json,sys; d=json.loads(sys.argv[1]); d.update(verdict=sys.argv[2], reason=sys.argv[3], log=sys.argv[4][-6000:]); print(json.dumps(d, ensure_ascii=False))' '{"file": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean", "type": "reduction", "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2", "hypotheses": ["∀ i : Nat, i < 256 → E107Copy91.Refuted i", "∀ i : Nat, 256 ≤ i → i < 512 → E107Copy91.Refuted i", "∀ i : Nat, 512 ≤ i → i < 768 → E107Copy91.Refuted i", "∀ i : Nat, 768 ≤ i → i < 990 → E107Copy91.Refuted i"], "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main", "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1", "errors": [], "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2", "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean", "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1"}' accepted 'kernel accepted; axioms within propext, Classical.choice, Quot.sound' 'OMASubmission_3390.lean:3:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:24:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:1766:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:2758:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:2817:82: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2863:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2863:82: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2866:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2866:82: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMASubmission_3390.lean:2962:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_3390.lean:3037:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMA guard: ok
+OMA_AUDIT_bcb12ec68e25eefb2c5c5140da5ace9d
+'\''OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main'\'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]'
++ exit 0
++ '[' -z 1797025052675407 ']'
++ lap
++ '[' -n 1797025052675407 ']'
++ local now=1797025274038573 c
++ c=5
++ printf -v c %s=%d.%02d audit 0 5
++ T_DONE+=' audit=0.05'
++ T_PHASE=
++ T_AT=1797025274038573
++ T_PHASE=total
++ T_AT=1797025052675407
++ lap
++ '[' -n 1797025052675407 ']'
++ local now=1797025274038627 c
++ c=22136
++ printf -v c %s=%d.%02d total 221 36
++ T_DONE+=' total=221.36'
++ T_PHASE=
++ T_AT=1797025274038627
++ printf 'check times:%s\n' ' lint=0.62 prepare=0.10 stage=0.40 build=174.13 lean=46.06 audit=0.05 total=221.36'
