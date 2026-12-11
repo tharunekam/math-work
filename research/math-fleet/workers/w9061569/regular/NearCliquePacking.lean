@@ -25,12 +25,12 @@ theorem near_clique_union_budget {ι : Type*} [Fintype ι]
 
 theorem near_clique_overlap (d h E q : ℤ)
     (hd : 2 ≤ d) (hq : 1 ≤ q)
-    (h : q*(d-q) ≤ h+2*E) (hh : h+2*E < d-1) :
+    (hprod : q*(d-q) ≤ h+2*E) (hh : h+2*E < d-1) :
     d ≤ q := by
   by_contra! hn
   have hp := mul_nonneg (show 0 ≤ q-1 by omega)
     (show 0 ≤ d-1-q by omega)
-  nlinarith only [hp, h, hh]
+  nlinarith only [hp, hprod, hh]
 
 theorem near_clique_degree_cap (d a h s ell : ℤ)
     (hd : 2 ≤ d) (hell : 0 ≤ ell)
