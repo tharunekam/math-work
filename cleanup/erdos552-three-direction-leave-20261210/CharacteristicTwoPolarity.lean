@@ -106,7 +106,7 @@ theorem common_iff (htwo : (2 : K) = 0) {a b : Vertex K} (hab : a ≠ b) :
     have hw : w ≠ 0 := div_ne_zero (sub_ne_zero.mpr hx) (sub_ne_zero.mpr hu)
     have e : (a.2.val - b.2.val) * w = a.1.val - b.1.val := by
       dsimp [w]
-      field_simp [sub_ne_zero.mpr hu]
+      field_simp [sub_ne_zero.mpr hu] <;> ring
     have cross : (a.2.val - b.2.val) * z =
         a.1.val * b.2.val - b.1.val * a.2.val := by
       dsimp [z]
@@ -140,7 +140,7 @@ theorem fiber (htwo : (2 : K) = 0) (a : Vertex K) (y : NZ K) :
     let v : NZ K := ⟨(a.1.val + y.val) / a.2.val, div_ne_zero hsum a.2.property⟩
     refine ⟨v, ?_, ?_⟩
     · change a.1.val + y.val = a.2.val * ((a.1.val + y.val) / a.2.val)
-      field_simp [a.2.property]
+      field_simp [a.2.property] <;> ring
     · intro w hw
       change a.1.val + y.val = a.2.val * w.val at hw
       apply Subtype.ext
