@@ -51,7 +51,7 @@ theorem exceptional_prime_square_not_dvd
     Nat.dvd_of_mod_eq_zero (hQmodq.symm.trans (Nat.mod_eq_zero_of_dvd hqQ))
   have hqp_eq : q = p := (Nat.prime_dvd_prime_iff_eq hq hp).mp hqp
   have hpp : p ∣ 2 ^ p + 1 := hqp_eq ▸ hqcomponent
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   have hzero : (2 : ZMod p) ^ p + 1 = 0 := by
     simpa only [Nat.cast_add, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_one] using
       (ZMod.natCast_eq_zero_iff (2 ^ p + 1) p).mpr hpp

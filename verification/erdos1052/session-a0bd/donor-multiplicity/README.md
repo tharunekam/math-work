@@ -4,6 +4,8 @@ Session: `sess-20261211-2244-a0bd`.
 
 Status: complete proof terms prepared; exact hosted compilation and independent receipt authentication are pending. The earlier divisor and uniqueness results remain proved by run 48894464274 and their immutable archived request and logs.
 
+The first multiplicity run, [48896732076](https://github.com/tharunekam/math-work/actions/runs/48896732076), successfully compiled the first four modules with empty diagnostics. The fifth module stopped only on `linter.style.haveILetI` at line 54, requiring `let` instead of `letI` for the proof-local `Fact p.Prime`. The repair deletes that one character and changes no theorem type or mathematical argument. The warnings-as-errors gate remains enabled. The failed run's original archive, all 23 original members, exact sources, command records and log are preserved under `first-run/`; its archive SHA-256 is `087da8146315f9d90f8646582bb23d1559d7006689ab95556c1f99ac99b69ee3`. No success is inferred from that failed run.
+
 ## Exact result
 
 `DonorMultiplicityA0bd.exceptional_prime_square_not_dvd` retains precisely the existing donor-balance hypotheses: odd natural exponent `a`, prime `q ≠ 3`, finite prime support `S`, and

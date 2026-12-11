@@ -1,0 +1,91 @@
+{
+  "schema": "e1052-donor-multiplicity-a0bd-independent-preflight-v1",
+  "session": "sess-20261211-2244-a0bd",
+  "reviewer": "/root/audit_swarm",
+  "reviewed_at_utc": "2026-12-11T23:18:41.500154+00:00",
+  "status": "STATIC_PREFLIGHT_PASS_COMPILE_PENDING",
+  "compile_pending": true,
+  "concrete_blockers": [],
+  "source_bindings": [
+    {
+      "path": "lemmas/DonorBalance5f75.lean",
+      "sha256": "0c57695c323b035c7d08a3870b2ce3df4af3e52233613ca280c9a67fbd219a1d",
+      "bytes": 4389,
+      "matches_request": true,
+      "git_blob": "ee1acefd542cbc931e620d0a33ed9c2e6cc1e8eb"
+    },
+    {
+      "path": "lemmas/DonorDivisorA0bd.lean",
+      "sha256": "4cfbd9fc1b93c152f9a4a7bd8a53175a86b648986dd948f869244d160cdc5819",
+      "bytes": 3465,
+      "matches_request": true,
+      "git_blob": "30facaafe8f006ac6c924e9d9d2384c53b752086"
+    },
+    {
+      "path": "lemmas/DonorPrimeUniquenessA0bd.lean",
+      "sha256": "4f8c68bd1fa9238a76b644f393d883858f1cc2dfd9ee48669e800417bd999621",
+      "bytes": 3569,
+      "matches_request": true,
+      "git_blob": "92a904e1a0b45c9f0c5dd87ec4accf0f5c16ae1e"
+    },
+    {
+      "path": "lemmas/OddPowerQuotientA0bd.lean",
+      "sha256": "edb4be73958b76cf9b2bfd8e6a2460c616eb5a9f9449a9f6a0eb65de06055861",
+      "bytes": 4505,
+      "matches_request": true,
+      "git_blob": "6e878a8569fd088a78685b475a6d94b6925165a9"
+    },
+    {
+      "path": "lemmas/DonorMultiplicityA0bd.lean",
+      "sha256": "7d5b14f67fb49332ed77cc432cec10d8d220b77545857c42d3a0ade21b0a1067",
+      "bytes": 3011,
+      "matches_request": true,
+      "git_blob": "0812700cdf7b76540b5e77c6711008570b61e997"
+    },
+    {
+      "path": "verification/erdos1052/session-a0bd/donor-multiplicity/type-audit.lean",
+      "sha256": "d728f1232295758cc1a74a91e0b801f5e92c76d4b343850fda05c7c936ca6ad4",
+      "bytes": 4012,
+      "matches_request": true
+    },
+    {
+      "path": "verification/erdos1052/session-a0bd/donor/request.json",
+      "sha256": "16ef3dc8ed4695c49be446c7d2df7dd9b8ab85bc2d032c728549f2853a3b1682",
+      "bytes": 2406
+    },
+    {
+      "path": "verification/erdos1052/session-a0bd/donor/check.py",
+      "sha256": "8eaf89d4b973782113f1b631c98a79e187fae945900c93514ac751ea8401855b",
+      "bytes": 5666
+    },
+    {
+      "path": ".github/workflows/erdos1052-donor-a0bd.yml",
+      "sha256": "ba8c728ad7d5be21e7aa937134b57f5c5e8dd2653fac6c9e087063f8fa83f842",
+      "bytes": 4056
+    }
+  ],
+  "mathematics": {
+    "quotient_factorization": "For every natural x and odd n, the alternating integer sum Q satisfies (x+1)Q=x^n+1; positivity makes Q natural. No condition x>0 needed.",
+    "quotient_congruences": "For q dividing x+1, the natural quotient is identified by cancellation in Nat with positive multiplier x+1, then the polynomial is evaluated at x=-1 in ZMod q. Both cast equality and residue equality have exactly the advertised assumptions; no cancellation modulo q is used.",
+    "zero_and_small_cases": "q=0 has impossible premise0|x+1, so no hidden nonzero-modulus requirement; q=1 is valid. x=0,n=1 are handled. Odd n excludes0 and hQ excludesQ=0 automatically.",
+    "multiplicity": "Prime p=5 mod6 forces q to divide both2^p+1 and its odd-p quotient in2^(p²)+1. Quotient congruence forcesq|p, so q=p; ZMod.pow_card yieldsp|3, contradicting residue5.",
+    "exact_hypotheses": "Same original balance: Odd a; q.Prime; q!=3; arbitrary finite support of primes; exact natural Euler identity. No j>0, q odd, q outside support, support size, or positivity assumptions added.",
+    "registered_scope": "Applies to odd-a,q!=3 portion of actual R4 donor support withb=a+1-k₀. Original outerH2 permitsq=3 at largerk; that case and full support-growth remain open."
+  },
+  "source_review": {
+    "forbidden_declarations_or_tactics": [],
+    "attribution": "New quotient header preserves canonicalR4 blobf7e1afa1db209db34aa8dbc480226de513d3d223 and creditslettucrisp,saientropy,adammcarter,Dugongue; prime-factor helper credits6070. Main balance foundation credits5f75.",
+    "sequencing": "Potential push_cast followed by standalone rfl concern resolved by root preserving canonicalsemicolon form before final hash was bound.",
+    "api_and_imports": "Pinned ZMod.natCast_eq_natCast_iff',Q n q argument order verified. ZMod.pow_card is supplied by importedMathlib.FieldTheory.Finite.Basic with locally installedFact p.Prime. Source has targetedimports and ordinary proof tactics. Full elaboration/linter resolution remains hosted."
+  },
+  "checker_review": {
+    "prior_driver": "Byte-identical to previously successful original driver except truthful extended receipt scope text.",
+    "expected_run": "Five source compilations in dependencyorder plus onefresh import audit; zeroexit and warningAsError gates retained.",
+    "type_audit": "Eleven independentexample types and elevencheck commands cover all publichelpers. Twelve namedaxiom commands exactly match unique requestaudit set; missing/unparsed/unapproved axioms failclosed.",
+    "workflow": "Newfiles and auditdirectory included in sparsecheckout; source/request/workflow changes trigger checker. Pinned toolchain/dependency assertions and read-onlypermissions preserved.",
+    "receipt_scope": "Supportlemmas only. No officialstock verdict or independentkernel replay is asserted."
+  },
+  "recommended_independent_type": "example {a q j b : ℕ} (S : Finset ℕ) (ha : Odd a) (hq : q.Prime) (hne : q ≠ 3) (pr : ∀ s ∈ S, s.Prime) (bal : (2^a+1)*(∏ s ∈ S, (1+s)) = 2^b*q^j*(∏ s ∈ S, s)) : ∀ p : ℕ, p.Prime → p%6=5 → ¬ p^2 ∣ a := DonorMultiplicityA0bd.exceptional_prime_square_not_dvd S ha hq hne pr bal",
+  "remaining_gate": "Hosted exact pinned Lean compilation and original source-bound diagnostics/receipt must pass before PROVED.",
+  "writes": "Only this requested review JSON; no proofs, checker, workflow or ledger edits by reviewer."
+}
