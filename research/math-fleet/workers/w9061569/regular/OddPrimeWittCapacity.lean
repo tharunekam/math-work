@@ -47,6 +47,7 @@ theorem witt_adjacent_remainder (b p p' d d' : ℕ)
     ∃ e : ℕ, b = 2 * e + wittCapacityMin p d + wittCapacityMin p' d' := by
   have h := wittCapacityMin_parity p d
   have h' := wittCapacityMin_parity p' d'
+  refine ⟨(b - (wittCapacityMin p d + wittCapacityMin p' d')) / 2, ?_⟩
   omega
 
 /-- No internal gap is needed for a capacity contradiction. -/
