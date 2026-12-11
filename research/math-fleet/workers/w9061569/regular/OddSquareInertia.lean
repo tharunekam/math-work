@@ -33,7 +33,7 @@ theorem odd_inertia_proportional {ι : Type*} (u v : ι → ℝ) (k : ι)
     ∀ j, v j = (v k / u k) * u j := by
   intro j
   calc
-    v j = (u k * v j) / u k := by field_simp
+    v j = (u k * v j) / u k := by field_simp [hu] <;> ring
     _ = (u j * v k) / u k := by rw [h j]
     _ = (v k / u k) * u j := by ring
 
