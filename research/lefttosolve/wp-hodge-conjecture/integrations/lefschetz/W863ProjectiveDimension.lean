@@ -63,19 +63,28 @@ private noncomputable def affinePoint {n : ℕ} {P : Set (W863ConeVertex.Poly n)
   refine ⟨⟨z.asHomogeneousIdeal.toIdeal, z.isPrime⟩, Ideal.span_le.mpr ?_⟩
   have membership : (ClosedComplexLocus.inclusion (ambient n) (polynomialLocus P)).left
       (OrderDual.ofDual x) ∈ polynomialLocus P := by
-    rw [← ClosedComplexLocus.scheme_range (ambient n) (polynomialLocus P)]
-    exact ⟨OrderDual.ofDual x, rfl⟩
+    have h : (ClosedComplexLocus.inclusion (ambient n) (polynomialLocus P)).left
+        (OrderDual.ofDual x) ∈ Set.range (ClosedComplexLocus.inclusion (ambient n) (polynomialLocus P)).left :=
+      ⟨OrderDual.ofDual x, rfl⟩
+    exact (ClosedComplexLocus.scheme_range (ambient n) (polynomialLocus P)) ▸ h
   exact membership
 
 private theorem affinePoint_strictMono {n : ℕ} (P : Set (W863ConeVertex.Poly n)) :
     StrictMono (affinePoint (P := P)) := by
   have iff_le (x y : ((closedScheme P).left)ᵒᵈ) :
       affinePoint x ≤ affinePoint y ↔ x ≤ y := by
-    change ((inclusionToProj P (OrderDual.ofDual x) : ProjectiveSpectrum (Grading n)) ≤
-      inclusionToProj P (OrderDual.ofDual y)) ↔
-      (OrderDual.ofDual y : (closedScheme P).left) ≤ OrderDual.ofDual x
-    rw [ProjectiveSpectrum.le_iff_mem_closure, ← specializes_iff_mem_closure, Scheme.le_iff_specializes]
-    exact (inclusionToProj_closed P).isInducing.specializes_iff
+    let a : ProjectiveSpectrum (Grading n) := inclusionToProj P (OrderDual.ofDual x)
+    let b : ProjectiveSpectrum (Grading n) := inclusionToProj P (OrderDual.ofDual y)
+    calc
+      affinePoint x ≤ affinePoint y ↔ a.asHomogeneousIdeal.toIdeal ≤ b.asHomogeneousIdeal.toIdeal := by
+        unfold affinePoint
+        rfl
+      _ ↔ a ≤ b := HomogeneousIdeal.toIdeal_le_toIdeal_iff.trans
+        (ProjectiveSpectrum.as_ideal_le_as_ideal a b)
+      _ ↔ x ≤ y := by
+        rw [ProjectiveSpectrum.le_iff_mem_closure, ← specializes_iff_mem_closure]
+        change a ⤳ b ↔ OrderDual.ofDual x ⤳ OrderDual.ofDual y
+        exact (inclusionToProj_closed P).isInducing.specializes_iff
   intro x y h
   exact lt_of_le_not_ge ((iff_le x y).mpr h.le) (fun e => h.not_ge ((iff_le y x).mp e))
 
