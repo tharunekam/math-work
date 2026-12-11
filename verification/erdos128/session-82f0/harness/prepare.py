@@ -101,14 +101,20 @@ def main():
         lean_paths = [str(formal)] + [
             str((formal / x).resolve()) for x in path_value.split(os.pathsep) if x
         ]
-        for p in lean_paths:
-            if not Path(p).is_dir():
-                raise ValueError("Missing Lean import directory: " + p)
+        # Lake lists every package's build directory, including optional libraries
+        # (such as Cli) that the Mathlib cache need not build. Preserve that genuine
+        # search path exactly; source compilation checks every actual import.
+        missing_optional_paths = [p for p in lean_paths if not Path(p).is_dir()]
+        mathlib_object = formal / ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean"
+        if not mathlib_object.is_file():
+            raise ValueError("The required genuine Mathlib.olean is missing")
         runtime = {
             "schema_version": 1, "status": "prepared", "pins": binding(HERE / "pins.json"),
             "compiler": str(compiler), "checker": str(checker), "lake": str(lake),
             "formal_directory": str(formal), "compiler_version": version.decode().strip(),
             "package_revisions": actual,
+            "unbuilt_optional_search_paths": missing_optional_paths,
+            "mathlib_root_object": binding(mathlib_object),
             "vars": {"PATH": env["PATH"], "LEAN_PATH": os.pathsep.join(lean_paths)},
             "binaries": {x.name: binding(x) for x in (compiler, checker, lake)},
         }
