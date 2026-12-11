@@ -237,6 +237,29 @@ class Cases(unittest.TestCase):
         self.assertFalse(ans["scan_complete"])
         self.assertIn("immutable", ans["partial_error"]["message"])
 
+    def test_transient_chronology_inversion_retries_same_page(self):
+        older = {**node(commit(), 41), "state": "MERGED",
+                 "updatedAt": "2099-01-01T00:00:00Z", "mergedAt": "2099-01-01T00:00:00Z"}
+        newer = {**node(commit(hodge=entry("hodge")), 42), "state": "MERGED",
+                 "headRefOid": BASE, "updatedAt": "2099-01-02T00:00:00Z",
+                 "mergedAt": "2099-01-02T00:00:00Z"}
+        newer["commits"] = {"nodes": [{"commit": commit(BASE, hodge=entry("hodge"))}]}
+        answer = self.replay([page(), page(older, newer), page(newer, older), page(), page()])
+        self.assertTrue(answer["scan_complete"])
+        self.assertEqual(answer["phases"]["recent_merged"]["pages"], 1)
+        self.assertEqual(answer["versions_with_all_paths"], 2)
+        self.assertEqual([h["path"] for h in answer["hits"]], [FILES["hodge"]])
+
+    def test_persistent_chronology_inversion_remains_incomplete(self):
+        older = {**node(commit(), 41), "state": "MERGED",
+                 "updatedAt": "2099-01-01T00:00:00Z", "mergedAt": "2099-01-01T00:00:00Z"}
+        newer = {**older, "number": 42, "updatedAt": "2099-01-02T00:00:00Z"}
+        answer = self.replay([page(), page(older, newer), page(older, newer), page(older, newer)])
+        self.assertFalse(answer["scan_complete"])
+        self.assertEqual(answer["versions_with_all_paths"], 0)
+        self.assertEqual(answer["phases"]["recent_merged"]["pages"], 0)
+        self.assertIn("chronological order", answer["partial_error"]["message"])
+
     def test_paging_limits_are_explicit(self):
         for seq, budget_n in (([page(more=True), page(more=True)], 5),
                               ([page(more=True)], 1)):

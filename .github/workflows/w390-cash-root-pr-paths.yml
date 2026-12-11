@@ -51,8 +51,8 @@ jobs:
           done | tee results/source-blobs.txt
           test "$(git hash-object "$SOURCE/pr_head_paths.py")" = 6c5581274b616b0f85610ffb1176ed9c9d9ae045
           test "$(git hash-object "$SOURCE/check_pr_head_paths.py")" = d051bccf6acde0690b4493dc38e9e3940fd2dbbf
-          test "$(git hash-object "$SOURCE/cash_root_pr_paths.py")" = bde1a4dc3f0b9b63abe2f1492c179ae07eca0697
-          test "$(git hash-object "$SOURCE/check_cash_root_pr_paths.py")" = b335cf3583a8c9c1746628fd8771cdd516a4b660
+          test "$(git hash-object "$SOURCE/cash_root_pr_paths.py")" = ac49d483b267e8527c7e3c64cd2ba907c68fb981
+          test "$(git hash-object "$SOURCE/check_cash_root_pr_paths.py")" = 86f3b2756b2abc3c49a282d54285cf83837156b4
           python3 -I "$SOURCE/check_pr_head_paths.py" "$SOURCE/pr_head_paths.py" | tee results/original-fixtures.log
           python3 -I "$SOURCE/check_cash_root_pr_paths.py" "$SOURCE/cash_root_pr_paths.py" "$SOURCE/pr_head_paths.py" 2>&1 | tee results/multi-fixtures.log
       - name: Read all five exact paths across all titles and record each immutable version
@@ -64,8 +64,8 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == push && -z "$ARCHIVE_ID" && -z "$ARCHIVE_SHA256" ]]; then
-            ARCHIVE_ID=16499424880
-            ARCHIVE_SHA256=c74db27d5211b5d76266c00c7f10714dec234eb7c3b249ee72bb5b5fc975230b
+            ARCHIVE_ID=16501773932
+            ARCHIVE_SHA256=775d4818b5dbfe124932248c5ea980c13348817efc2efae999858eb872d36c94
           fi
           restore=()
           if [[ -n "$ARCHIVE_ID" || -n "$ARCHIVE_SHA256" ]]; then

@@ -296,8 +296,16 @@ def load_archive(archive, meta, run, artifact_id, sha256):
             and sha256 == "b0866a2bfdff0902693610e2e738606dc5095741fe53a95ec9e8db7df6fe75a3"
             and report["schema"] == 3
         )
+        chronological_predecessor = (
+            artifact_id == 16501773932
+            and run["id"] == 48750283785
+            and run["head_sha"] == "e76f5752f0d8dc04241b231b49c70e7d82080931"
+            and sha256 == "775d4818b5dbfe124932248c5ea980c13348817efc2efae999858eb872d36c94"
+            and report["schema"] == 3
+        )
         producer = (LEGACY_FIVE if old_scope else
-                    "d236805ba220dee752b382c820a944370ec75eef" if known_predecessor
+                    "d236805ba220dee752b382c820a944370ec75eef" if known_predecessor else
+                    "bde1a4dc3f0b9b63abe2f1492c179ae07eca0697" if chronological_predecessor
                     else source_oid(__file__))
         sources = {}
         for line in bundle.read("source-blobs.txt").decode().splitlines():
@@ -428,15 +436,34 @@ def census(r, dest, budget, max_pages=1800, seed=None):
                 # The new full roster supersedes observations from the historical suffix.
                 latest_metadata.clear()
             while True:
-                budget.check()
-                require(pages < max_pages, "finite page budget exhausted")
-                d = r.get(r.page, state=state, order=order, direction=direction,
-                          cursor=cursor, limit=100)
-                pages += 1
-                con = d["repository"]["pullRequests"]
-                nodes, page = con["nodes"], con["pageInfo"]
-                require(isinstance(nodes, list) and len(nodes) <= 100 and type(page["hasNextPage"]) is bool,
-                        "malformed PR connection")
+                # Validate chronological ordering before spending any immutable-head
+                # requests. Retry the same cursor, never advance past an inverted
+                # page, and never infer absence from an inconsistent roster.
+                for attempt in range(3):
+                    budget.check()
+                    require(pages < max_pages, "finite page budget exhausted")
+                    d = r.get(r.page, state=state, order=order, direction=direction,
+                              cursor=cursor, limit=100)
+                    pages += 1
+                    con = d["repository"]["pullRequests"]
+                    nodes, page = con["nodes"], con["pageInfo"]
+                    require(isinstance(nodes, list) and len(nodes) <= 100 and type(page["hasNextPage"]) is bool,
+                            "malformed PR connection")
+                    inversion = None
+                    if cutoff:
+                        previous = last_stamp
+                        for pr in nodes:
+                            updated = stamp(pr["updatedAt"])
+                            require(pr["state"] == state, "unexpected PR state")
+                            if previous is not None and updated > previous:
+                                inversion = (pr["number"], previous, updated)
+                                break
+                            previous = updated
+                    if inversion is None:
+                        break
+                    print("CASH_CENSUS_ORDER_RETRY", name, attempt + 1, *inversion, flush=True)
+                    require(attempt < 2, "moving cursor changed chronological order; incomplete")
+                    budget.sleep(1 + attempt)
                 past = False
                 page_rows = []
                 for pr, tip in cached_heads(r, nodes, known):
