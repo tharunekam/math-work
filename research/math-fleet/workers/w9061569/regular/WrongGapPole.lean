@@ -35,7 +35,7 @@ theorem wrong_gap_high_row_count {ι : Type*} (U : Finset ι)
       12 * (∑ v ∈ U, a v * (a v - 1)) := by
     simpa only [Finset.sum_const, nsmul_eq_mul, Finset.mul_sum] using hsum
   by_contra! hcontra
-  have hn : (12 : ℤ) ≤ (U.card : ℤ) := by exact_mod_cast hcontra
+  have hn : (12 : ℤ) ≤ (U.card : ℤ) := by omega
   have hm := mul_le_mul_of_nonneg_right hn (mul_nonneg (show 0 ≤ s by omega) (show 0 ≤ s by omega))
   have hc := mul_le_mul_of_nonneg_left hcap (show (0 : ℤ) ≤ 12 by norm_num)
   nlinarith only [hm, hsum', hc, hs]
