@@ -13,33 +13,33 @@ theorem odd_separator_barrier (k o matched omitted : ℤ)
 
 /-- An even component at an articulation requires at least a+1 labels. -/
 theorem odd_articulation_component_size (a s e : ℤ)
-    (he : 0 < e) (h : a*e+e≤s*e) :
-    a+1≤s := by
+    (he : 0 < e) (h : a*e+e ≤ s*e) :
+    a+1 ≤ s := by
   by_contra hn
-  have hs : s≤a := by omega
+  have hs : s ≤ a := by omega
   nlinarith [mul_nonneg (sub_nonneg.mpr hs) (le_of_lt he)]
 
 /-- The sole odd component and any even component exhaust all labels. -/
 theorem odd_articulation_sizes (a o s : ℤ)
-    (ho : a≤o) (hs : a+1≤s) (ht : o+s≤2*a+1)
+    (ho : a ≤ o) (hs : a+1 ≤ s) (ht : o+s ≤ 2*a+1)
     (hp : o%2=1) :
     o=a ∧ s=a+1 ∧ a%2=1 := by omega
 
 /-- Every crossing low vertex has all high neighbors in U and no
 non-high U neighbors. -/
 theorem odd_articulation_low_budget (a d q j : ℤ)
-    (hd : a≤d) (hq : q=d) (hj : 0≤j) (h : q+j=a) :
+    (hd : a ≤ d) (hq : q=d) (hj : 0 ≤ j) (h : q+j=a) :
     d=a ∧ q=a ∧ j=0 := by omega
 
 /-- The saturated balanced cut has the restricted even crossing degree. -/
 theorem odd_articulation_crossing_budget (a e t : ℤ)
     (ha : a%2=1) (he : e%2=0) (hp : 0<e)
-    (ht : t≤a+1) (hy : e+1≤t) :
-    2≤e ∧ e≤a-1 := by omega
+    (ht : t ≤ a+1) (hy : e+1 ≤ t) :
+    2 ≤ e ∧ e ≤ a-1 := by omega
 
 /-- Exact summed capacity forces pointwise equality on every label. -/
 theorem odd_articulation_tight_sum {ι : Type*} [Fintype ι]
-    (x y : ι → ℤ) (hp : ∀ i, x i≤y i)
+    (x y : ι → ℤ) (hp : ∀ i, x i ≤ y i)
     (hs : (∑ i, x i)=(∑ i, y i)) (i : ι) :
     x i=y i := by
   classical
