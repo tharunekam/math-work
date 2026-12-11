@@ -33,6 +33,7 @@ def local_map(mask):
         s=local_sig(a,b)
         if s is not None:d.setdefault(s,(a,b))
     return d
+
 def global_map(words):
     d={}
     for i,a in enumerate(words):
