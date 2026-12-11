@@ -1,0 +1,90 @@
+{
+  "generation": 64,
+  "run_id": "w39-recovery-20261211t0807z",
+  "claim_commit": "ef49539824ca3ae96d59d05c37844676313fa346",
+  "parent": "86efecfb43bf3cea07c7e50f6e180e29d5061a74",
+  "scope": "Complete exact indexed and distinct-prime counts for every integer in the next contiguous interval; no universal proof.",
+  "lower": "50014273216513",
+  "upper": "50014277410816",
+  "count": 4194304,
+  "prior_endpoint": "50014273216512",
+  "cumulative_extension": 14277410816,
+  "minimum_distinct_prime_summands": 13,
+  "exact_min_indexed": 13,
+  "unique_minimizer": "50014274701119",
+  "distinct_shifts": 1706,
+  "indexed_shifts": 1715,
+  "base_primes": 481237,
+  "merged_groups": 415,
+  "merged_odd_cells": 978631322,
+  "direct_odd_cells": 3577741312,
+  "packed_blocks": 55902208,
+  "distinct_prime_occurrences": 227641793,
+  "indexed_triples": 228840585,
+  "trial_divisions": 10089505,
+  "independent_streams": "full concatenation of four direct shards compared byte for byte against packed.tsv, cmp exit 0",
+  "git_blobs": {
+    "packed.cpp": "9e18880f80314a4e92e1e83491ebc600fffc3311",
+    "direct.cpp": "f06d5191bc6515f4cd9ca58f66910a86e83e32c5",
+    "minimizer.py": "af037b5ad806d93866115119a3b86b5a0808d71f",
+    "packed.log": "95ef908e2803a5867a1731e668f727e6b862d476",
+    "shard0.log": "a92dd541f0b40ef1e141b45dd61dc75e48a202a7",
+    "shard1.log": "2c4e81bc3aa314f0620639f73fe5ba4a76aff634",
+    "shard2.log": "ec06102c13c57b99be20d03fbfaec3b7cb4bea73",
+    "shard3.log": "4fa99c4e7ae35c1cc89c12ee14fe5b5641b45b93",
+    "minimizer.log": "a985f8ee111197486869d6c974641149a18f9d8a"
+  },
+  "sha256": {
+    "packed.cpp": "4394a27f8daf1aff03bbc92030009a1abd5287323cdcf44b26fbf10cf3664145",
+    "direct.cpp": "19c592394dc5f2d0950d6f4a5a7afe24a13da720bd2bfc5ea73bc992419152c4",
+    "minimizer.py": "e78204d00789f4cd4e506ff4c8860959f8689e3b30a5a9c17f1877e6cc725bff",
+    "packed.tsv": "80f1023c782bcc09dba32b972eb5fabae9c9c23de7c6bfbb383c435f069eeb74",
+    "packed.log": "98a0881acafe816c1c9e757f1b909cd694a626f407e91648036188bc1b17081e",
+    "shard0/direct.tsv": "324df5d50bb60d4d7961aa6fd8a4c676f21c3bd234e4a07ffaa509495485b580",
+    "shard1/direct.tsv": "a4199c2f14f14cccb647ae0bf2ac5c1e06042f7a69f85cfe5c8b1a140207a7a6",
+    "shard2/direct.tsv": "83db91947770cf7fa1dd2580e394c7d53c8a21b658341ed2eb08ad8a4e31f524",
+    "shard3/direct.tsv": "27410c517d3c6428edeba0397b76fc53a791ecf0e4e923750ebcbf66f5798cc9",
+    "minimizer.log": "5fdb91f846c0da4cd5e8dcfbcb9b02730cdb9d4a0a77b9dee1a9f0b9eef6bc09"
+  },
+  "runtime_seconds": {
+    "packed": 11.84,
+    "direct_shards": [
+      15.6,
+      19.73,
+      16.49,
+      19.69
+    ],
+    "minimizer": 3.03
+  },
+  "maxrss_kb": {
+    "packed": 18392,
+    "direct_shards": [
+      39408,
+      39404,
+      39408,
+      39400
+    ],
+    "minimizer": 121896
+  },
+  "regressions": [
+    {
+      "lo": 5,
+      "count": 1025,
+      "stream_equal": true
+    },
+    {
+      "lo": 50014273216513,
+      "count": 2049,
+      "stream_equal": true
+    }
+  ],
+  "limitations": [
+    "Finite numerical certificate, not Lean checked. Raw streams not uploaded; replay reconstructs their bytes.",
+    "The primary and direct algorithms have distinct Catalan/Fibonacci inventories and base sieves. Both rely on exact odd residual sieve logic. Runtime comparison is concurrent, not a controlled benchmark.",
+    "A proposed 2^24 run never executed because streaming tool invocation was unavailable. Completed 2^22 run instead; no larger-range claim.",
+    "The first 2049 targets of the new interval were used in a small boundary regression before the complete 2^22 census.",
+    "Initial reconstructed direct.cpp blob mismatch corrected before creating any checkpoint."
+  ],
+  "root_proved": false,
+  "lean_checked": false
+}
