@@ -1,0 +1,605 @@
+# All-rank hybrid shared within-type priority clocks and fibre-count reoptimization
+
+Keep the preceding pure-orbit repairs, independent Bernoulli selections, and parent-type-specific priority orders. For each child type choose either independent uniform parent permutations as before or one common independent continuous uniform clock per labelled child of that type, shared by all parents. Within each type choose the selected child of smallest clock. For a fixed selected child of type c, condition on its clock t. In a parent b, the earlier-type selection bits must all be absent, and the N_bc-1 other children of its own type must not be simultaneously selected and have clock less than t. Those earlier-type bits and same-type competing bits are independent across labelled children conditional on t. The conditional probability of choosing the fixed child is exactly A_bc (1-p_c t)^(N_bc-1), with A_bc the previous earlier-type absence prefix. The non-choice events are increasing in the competing bits, so finite-family Harris yields a conditional lower survival bound
+    f_c(t) = product_b (1-A_bc (1-p_c t)^(N_bc-1))^L_bc.
+Integrate from 0 to 1 and multiply by M_c p_c to obtain a lower bound on the unused selected mass. All factors are nonnegative nondecreasing in t. The elementary common-variable association identity
+    integral(fg)-integral(f)integral(g) = (1/2) double_integral((f(t)-f(s))(g(t)-g(s)))
+is nonnegative for increasing f,g. Induction over the finite list of factors (including each of the L_bc repeats) gives integral(f_c) >= product_b (1-A_bc G_bc)^L_bc because integral_0^1 (1-p_c t)^(N-1) dt = G_bc, the geometric average from the previous theorem, for N>=1 and including p=0. Thus shared clocks weakly improve the real Harris saving bound. Tie clocks for different types can be chosen independently as shared or independent-parent clocks: whether a fixed child is chosen depends on earlier-type selection presence, not on their clocks. Therefore a per-child-type maximum of independently certified savings is valid, even when directed quadrature is too coarse to beat the preceding bound. Uncovered parents' repair mechanism remains unchanged. This applies to every k>r>2, all admissible q and endpoint probabilities; no new independence of overlapping parent events is asserted.
+
+The monotone integrand admits exact directed left-endpoint quadrature, no unverified floating point. Grid t_j=1-2^(-j), j=0..20, followed by 1. The implementation uses scale 10^30, upper-rounds absence prefixes, base 1-p_c t and conditional request factors, lower-rounds survival products and each left rectangle. A preliminary lower-bound evaluation at t=1 is used only to skip optional shared-clock certificates (never to assert an upper bound). The per-type max is taken on directed lower bounds. Candidate q offsets 0,-24,-18,-12,-6,+6,+12; fixed p, repair assignment and priority orders. Shared-clock certificates are tested at offsets -24,-18,-12. Recompute exact orbit masses and incidence counts. Reproduce all four prior repair, union, denominator and pruning numerators at offset zero. Select by exact rational cross multiplication. Search is finite and not an optimality claim. No Lean formalization, exact root or literature-priority claim. Inputs pinned at f65c4e3d9c63cf233579c040d487df718614ceaf using the four predecessor files below; their blob identities are a39bfdf5c5526a11da8ddc557794c999e80f710e, 9c0c4b89d31f5c28bec0ab0954d48aff368f6416, 2b0c45dab1b5123f2fc8994b5cab35adccc0e7ed, e5b64d9b9cd424712d61fd3133e3463d4849cb73. Extract the last JSON blocks of the first two Markdown files as prior and prev, the full third file as local. Execute replay(prior,prev,local,[0,-24,-18,-12,-6,6,12]). The source reuses the predecessor grouped deletion enumeration verbatim with q variation and fixed stored orders.
+
+Inputs: occupancy-alternating-orbit-probability-20261211.md; occupancy-independent-selected-pruning-20261211.md; occupancy-parent-specific-pruning-20261211.json; occupancy-parent-specific-pruning-20261211.md.
+
+## Executable replay
+
+```js
+function replay(prior,prev,local,offsets){
+const S=10n**30n,P=10n**12n,T=10n**18n,ceil=(a,b)=>(a+b-1n)/b,fac=[1n];for(let i=1;i<=60;i++)fac.push(fac[i-1]*BigInt(i));
+function parts(k,fn){function rec(n,a,v){if(!n){fn(v);return}for(let b=a;b<=n;b++)rec(n-b,b,[...v,b])}rec(k,1,[])}
+function groups(a){let out=[];for(let b of a){let x=out.at(-1);if(x&&x[0]===b)x[1]++;else out.push([b,1])}return out}
+const sym=a=>groups(a).reduce((d,[b,n])=>d*fac[n],1n),words=(a,k)=>fac[k]/a.reduce((v,b)=>v*fac[b],1n),choose=(a,b)=>fac[a]/fac[a-b]/fac[b];
+function greedy(a,g){let c=[];for(let b of a){let d=Math.min(b,g);g-=d;if(b>d)c.push(b-d)}return c.sort((a,b)=>a-b)}
+function power(a,e,up){let v=S;while(e){if(e&1n)v=up?ceil(v*a,S):v*a/S;e>>=1n;if(e)a=up?ceil(a*a,S):a*a/S}return v}
+let regressions=0;
+for(let n=1;n<=12;n++)for(let d=1;d<=9;d++)for(let u=1;u<=d;u++){
+let a=0n;for(let t=1;t<=n;t++)a+=choose(n,t)*BigInt(u)**BigInt(t)*BigInt(d-u)**BigInt(n-t);
+if(a!==BigInt(d)**BigInt(n)-BigInt(d-u)**BigInt(n))throw Error("binomial identity");
+let b=0n;for(let t=0;t<n;t++)b+=BigInt(d-u)**BigInt(t)*BigInt(d)**BigInt(n-1-t);
+if(BigInt(u)*b!==a)throw Error("geometric identity");regressions++}
+let results=[];
+for(const row of prior.results)for(const off of offsets){
+let {r,g}=row,q=row.q+off,k=r+g,cs=[],map=new Map(),ps=[],ff=[1n],dr=BigInt(q)**BigInt(r),F=fac[k]/fac[r],D=F*dr,p=row.p.map(BigInt),z=p.map(v=>S*(P-v)/P);
+for(let i=0;i<k;i++)ff.push(ff[i]*BigInt(q-i));
+parts(r,a=>{let o=ff[a.length]/sym(a),w=words(a,r);map.set(a.join(","),cs.length);cs.push({a,o,w,m:o*w})});
+let profiles=0,incidences=0,delCount=0n,pm=0n,changed=new Map(row.changedOrbits.map(x=>[x.parent.join(","),x.child.join(",")]));
+parts(k,a=>{
+let o=ff[a.length]/sym(a),w=words(a,k),gg=groups(a),nn=new Map(),child=[],j0=map.get(changed.get(a.join(","))||greedy(a,g).join(","));pm+=o*w;
+function group(i,left,weight){if(i===gg.length){if(!left){let j=map.get([...child].sort((a,b)=>a-b).join(","));if(j===undefined)throw Error("child");nn.set(j,(nn.get(j)||0n)+weight);profiles++}return}
+const [b,num]=gg[i];function alloc(x,remain,rest,mul){if(!x){let len=child.length;for(let z=0;z<remain;z++)child.push(b);group(i+1,rest,mul);child.length=len;return}
+for(let z=0;z<=Math.min(remain,Math.floor(rest/x));z++){let len=child.length;if(b>x)for(let u=0;u<z;u++)child.push(b-x);alloc(x-1,remain-z,rest-z*x,mul*choose(remain,z));child.length=len}}
+alloc(Math.min(b,left),num,left,weight)}
+group(0,g,1n);
+let terms=[...nn].map(([j,n])=>{if(o*n%cs[j].o)throw Error("incidence");return {j,n:Number(n),L:o*n/cs[j].o}});incidences+=terms.length;for(let n of nn.values())delCount+=n;
+let t=terms.findIndex(x=>x.j===j0);if(t<0)throw Error("assigned");ps.push({a,o,w,terms,t});
+});
+if(pm!==BigInt(q)**BigInt(k)||cs.reduce((a,b)=>a+b.m,0n)!==dr)throw Error("mass");
+let cache=z.map(()=>new Map()),low=z.map(()=>new Map()),prods=cs.map(()=>S),unions=cs.map(()=>0n),initial=0n;
+function powZ(j,n,up){let m=(up?cache:low)[j];if(!m.has(n))m.set(n,power(z[j],BigInt(n),up));return m.get(n)}
+for(let j=0;j<cs.length;j++)initial+=F*cs[j].m*(S-z[j]);
+for(let a of ps){let v=S;for(let {j,n} of a.terms){v=ceil(v*powZ(j,n,true),S);if(v===0n)break}if(!v)continue;
+let {j,n,L}=a.terms[a.t],m=BigInt(n);if(!z[j])throw Error("zero child");let cond=ceil(v*S,z[j]*m);if(cond>S)cond=S;
+unions[j]+=F*a.o*cs[j].w*v;prods[j]=prods[j]*power(S-cond,L,false)/S}
+let total=initial;for(let j=0;j<cs.length;j++){let repair=F*cs[j].m*(z[j]-z[j]*prods[j]/S);total+=repair<unions[j]?repair:unions[j]}
+let union=initial+unions.reduce((a,b)=>a+b,0n),den=D*S;
+if(!off&&(total!==BigInt(row.upperNumerator)||union!==BigInt(row.unionNumerator)||den!==BigInt(row.upperDenominator)))throw Error("baseline "+r+","+g);
+let previous=prev.results.find(x=>x.r===r&&x.g===g),loc=local.results.find(x=>x.r===r&&x.g===g),rr=cs.map(()=>0);previous.selectedOrder.forEach((j,i)=>rr[j]=i);
+let changes=new Map(loc.changes.map(x=>[x.parent.join(","),x.order]));
+let surv=cs.map(()=>S),inc=cs.map(()=>[]);
+for(let b of ps){let order=changes.get(b.a.join(","));let terms=order?order.map(j=>b.terms.find(t=>t.j===j)):b.terms.slice().sort((a,b)=>rr[a.j]-rr[b.j]);let pref=S;
+for(let {j,n,L} of terms){
+if(p[j]&&pref){inc[j].push({n,L,pref});if(surv[j]){let tie=ceil((S-powZ(j,n,false))*P,BigInt(n)*p[j]);if(tie>S)tie=S;let request=ceil(pref*tie,S);if(request>S)request=S;surv[j]=surv[j]*power(S-request,L,false)/S}}
+pref=ceil(pref*powZ(j,n,true),S)
+}}
+let saving=surv.reduce((v,x,j)=>v+F*cs[j].m*((S-z[j])*x/S),0n),bound=total-saving;
+if(!off&&(saving!==BigInt(loc.savingNumerator)||bound!==BigInt(loc.upperNumerator)))throw Error("pruning baseline");
+let sharedSaving=saving,sharedTypes=0,gridEvaluations=0;
+// Shared tie clocks only at q candidates with off=-12,-18,-24; all others remain exact independent.
+if([-12,-18,-24].includes(off)){
+let grid=[];for(let j=0;j<=20;j++)grid.push(S-S/(2n**BigInt(j)));grid.push(S);
+for(let j=0;j<cs.length;j++){
+if(!p[j])continue;
+function survival(t){let u=S-(S-z[j])*t/S,product=S;let cache=new Map();
+for(let {n,L,pref} of inc[j]){if(!cache.has(n))cache.set(n,power(u,BigInt(n-1),true));let req=ceil(pref*cache.get(n),S);if(req>S)req=S;product=product*power(S-req,L,false)/S;gridEvaluations++;if(!product)break}return product}
+if(survival(S)<=surv[j])continue;
+let integral=0n;for(let i=0;i+1<grid.length;i++){integral+=(grid[i+1]-grid[i])*survival(grid[i])/S}
+if(integral>surv[j]){let old=F*cs[j].m*((S-z[j])*surv[j]/S),neu=F*cs[j].m*((S-z[j])*integral/S);sharedSaving+=neu-old;sharedTypes++}
+}}
+let best=total-sharedSaving;
+results.push({r,g,q,off,upperNumerator:String(best),upperDenominator:String(den),savingNumerator:String(saving),sharedSavingNumerator:String(sharedSaving),sharedTypes,gridEvaluations,repairNumerator:String(total),unionNumerator:String(union),lower30:String((den-best)*S/den),independentLower30:String((den-bound)*S/den)});
+}
+return results;
+}
+```
+
+## Executed receipt
+
+```json
+{
+  "best": [
+    {
+      "r": 14,
+      "g": 5,
+      "q": 233,
+      "off": -18,
+      "upperNumerator": "4519070249537718533300837467742925743854487499901002802128177619200",
+      "upperDenominator": "1939407914173301164194248314791507169440000000000000000000000000000000",
+      "savingNumerator": "146710939525778295789151300099316173499250282279602091724800",
+      "sharedSavingNumerator": "240970560702191786363338661381558742826445812630029433105920",
+      "sharedTypes": 15,
+      "gridEvaluations": 32506,
+      "repairNumerator": "4519070490508279235492623831081587125413230326346815432157610725120",
+      "unionNumerator": "4519076699324741617825922330128856788505385881638528482872141496960",
+      "lower30": "997669871192897532695998153577",
+      "independentLower30": "997669871144295265742481606707"
+    },
+    {
+      "r": 14,
+      "g": 6,
+      "q": 260,
+      "off": -18,
+      "upperNumerator": "150849470478128557256408572202731714988734559555197633916422101504000",
+      "upperDenominator": "180029276603985425171742720000000000000000000000000000000000000000000000",
+      "savingNumerator": "5795769572102880150548654969788767862535746902617163300864000",
+      "sharedSavingNumerator": "33849789274491765915874935128169446159604333320905873447680000",
+      "sharedTypes": 14,
+      "gridEvaluations": 47890,
+      "repairNumerator": "150849504327917831748174488077666843158180719159530954822295549184000",
+      "unionNumerator": "150849561334721071848478090803491802444965379996714349768311447552000",
+      "lower30": "999162083671479969139481002620",
+      "independentLower30": "999162083515649649584845655675"
+    },
+    {
+      "r": 20,
+      "g": 5,
+      "q": 327,
+      "off": -18,
+      "upperNumerator": "683112899130935716886363777007162758437750891888554368314529016063969231643356662400",
+      "upperDenominator": "1245879715902469901500972011680325018065244995089933095600000000000000000000000000000000",
+      "savingNumerator": "71848479637697921346653221254005691681639515607022988137723264592311200000",
+      "sharedSavingNumerator": "278695916118300461042107164214139746135567747128899462187547591279770228000",
+      "sharedTypes": 28,
+      "gridEvaluations": 78051,
+      "repairNumerator": "683112899409631633004664238049269922651890638024122115443428478251516822923126890400",
+      "unionNumerator": "683113110520425455771740292401957124447888013066412059970512492777726162758025835200",
+      "lower30": "999451702367081148274323680154",
+      "independentLower30": "999451702366915123068326350157"
+    },
+    {
+      "r": 20,
+      "g": 6,
+      "q": 361,
+      "off": -18,
+      "upperNumerator": "35532125767009150462089643473708875304590843915192884608505671663486908095075090848000",
+      "upperDenominator": "234227804722571656188599085653427002263502763919535476485600000000000000000000000000000000",
+      "savingNumerator": "5119381563752104354887612030556617095616980503667942890622273181522782880000",
+      "sharedSavingNumerator": "10981628516402722796382193068692176565895496129365361298540505829978449120000",
+      "sharedTypes": 60,
+      "gridEvaluations": 643803,
+      "repairNumerator": "35532125777990778978492366270091068373283020481088380737871032962027413925053539968000",
+      "unionNumerator": "35532128010447415664531050435740067175320487968331387371357966188843999995010160972800",
+      "lower30": "999848300991382749135267672484",
+      "independentLower30": "999848300991357721163206054577"
+    }
+  ],
+  "results": [
+    {
+      "r": 14,
+      "g": 5,
+      "q": 251,
+      "off": 0,
+      "upperNumerator": "12846621753293489992144375736850458431901471830678200840092877720000",
+      "upperDenominator": "5496906753308062268150025269675995155360000000000000000000000000000000",
+      "savingNumerator": "131917573882288452527040878279623629683900340170215429440000",
+      "sharedSavingNumerator": "131917573882288452527040878279623629683900340170215429440000",
+      "sharedTypes": 0,
+      "gridEvaluations": 0,
+      "repairNumerator": "12846621885211063874432828263891336711525101514578541010308307160000",
+      "unionNumerator": "12846657994435582993865376051019921800653385468664059659794296000000",
+      "lower30": "997662936205792041599347579803",
+      "independentLower30": "997662936205792041599347579803"
+    },
+    {
+      "r": 14,
+      "g": 5,
+      "q": 227,
+      "off": -24,
+      "upperNumerator": "3137017881248813589471110195705589492270185078849783620834295767680",
+      "upperDenominator": "1346009948605604077350458507789843406240000000000000000000000000000000",
+      "savingNumerator": "148872238902958217656379014564560859501185456364467681024000",
+      "sharedSavingNumerator": "226402000317211668679036327409403327822791325314451201840000",
+      "sharedTypes": 15,
+      "gridEvaluations": 32552,
+      "repairNumerator": "3137018107650813906682778874741916901673512901641108935285497607680",
+      "unionNumerator": "3137021458843700716709113099675566659675893610035848364723191064320",
+      "lower30": "997669394728843869187685612538",
+      "independentLower30": "997669394671244174999265809442"
+    },
+    {
+      "r": 14,
+      "g": 5,
+      "q": 233,
+      "off": -18,
+      "upperNumerator": "4519070249537718533300837467742925743854487499901002802128177619200",
+      "upperDenominator": "1939407914173301164194248314791507169440000000000000000000000000000000",
+      "savingNumerator": "146710939525778295789151300099316173499250282279602091724800",
+      "sharedSavingNumerator": "240970560702191786363338661381558742826445812630029433105920",
+      "sharedTypes": 15,
+      "gridEvaluations": 32506,
+      "repairNumerator": "4519070490508279235492623831081587125413230326346815432157610725120",
+      "unionNumerator": "4519076699324741617825922330128856788505385881638528482872141496960",
+      "lower30": "997669871192897532695998153577",
+      "independentLower30": "997669871144295265742481606707"
+    },
+    {
+      "r": 14,
+      "g": 5,
+      "q": 239,
+      "off": -12,
+      "upperNumerator": "6453617076884786963940616731542427280831787952277510675798909094400",
+      "upperDenominator": "2768578757894673712302068134454560601760000000000000000000000000000000",
+      "savingNumerator": "142896184402513344782895466972305204099227692727609129203200",
+      "sharedSavingNumerator": "252057604706604371304053641491044247101308277266662905173440",
+      "sharedTypes": 15,
+      "gridEvaluations": 32490,
+      "repairNumerator": "6453617328942391670544988035596068771876035053585787942461814267840",
+      "unionNumerator": "6453628656504315321318251110729322070454619052435530888518222890240",
+      "lower30": "997668978331036409395554573141",
+      "independentLower30": "997668978291607724192789644768"
+    },
+    {
+      "r": 14,
+      "g": 5,
+      "q": 245,
+      "off": -6,
+      "upperNumerator": "9140829247522079779245802790593805885314830352501408075211651500800",
+      "upperDenominator": "3917522055865895702811212422851562500000000000000000000000000000000000",
+      "savingNumerator": "137849005019419583524594554298892653485480693036161732774400",
+      "sharedSavingNumerator": "137849005019419583524594554298892653485480693036161732774400",
+      "sharedTypes": 0,
+      "gridEvaluations": 0,
+      "repairNumerator": "9140829385371084798665386315188360184207483837982101111373384275200",
+      "unionNumerator": "9140849751380933325919087881424037471433671075085063712422760795200",
+      "lower30": "997666680846420488435291219227",
+      "independentLower30": "997666680846420488435291219227"
+    },
+    {
+      "r": 14,
+      "g": 5,
+      "q": 257,
+      "off": 6,
+      "upperNumerator": "17922289188718722032130456850921564289376814516959813077936930979840",
+      "upperDenominator": "7651560134730299436919168027895330900640000000000000000000000000000000",
+      "savingNumerator": "125324232964509191202110575910015993195184332374257390796800",
+      "sharedSavingNumerator": "125324232964509191202110575910015993195184332374257390796800",
+      "sharedTypes": 0,
+      "gridEvaluations": 0,
+      "repairNumerator": "17922289314042954996639648053032140199392807712144145452194321776640",
+      "unionNumerator": "17922352490193888187512048574862867765643335029482404603220914442240",
+      "lower30": "997657694787319286608874359563",
+      "independentLower30": "997657694787319286608874359563"
+    },
+    {
+      "r": 14,
+      "g": 5,
+      "q": 263,
+      "off": 12,
+      "upperNumerator": "24829512537758751691051923447295870159573463147407617115088440924800",
+      "upperDenominator": "10569799471028842220624085513914781179040000000000000000000000000000000",
+      "savingNumerator": "118153285598739053049484509836394438274828020209201998406400",
+      "sharedSavingNumerator": "118153285598739053049484509836394438274828020209201998406400",
+      "sharedTypes": 0,
+      "gridEvaluations": 0,
+      "repairNumerator": "24829512655912037289790976496780379995967901422235637324290439331200",
+      "unionNumerator": "24829621792944474739351313916875223643536012728074512943606655784960",
+      "lower30": "997650900321636669729411879780",
+      "independentLower30": "997650900321636669729411879780"
+    },
+    {
+      "r": 14,
+      "g": 6,
+      "q": 278,
+      "off": 0,
+      "upperNumerator": "385805347189535453063438113398299100942035384091566303086121697177600",
+      "upperDenominator": "459561255947383958127129151401631993036800000000000000000000000000000000",
+      "savingNumerator": "4449697956697564271855929709207923791144589828423725223680000",
+      "sharedSavingNumerator": "4449697956697564271855929709207923791144589828423725223680000",
+      "sharedTypes": 0,
+      "gridEvaluations": 0,
+      "repairNumerator": "385805351639233409761002385254228810149959175236156131509846920857600",
+      "unionNumerator": "385805666076898778392455296486237289700570078903668225696460214150400",
+      "lower30": "999160492007982267676794640748",
+      "independentLower30": "999160492007982267676794640748"
+    },
+    {
+      "r": 14,
+      "g": 6,
+      "q": 254,
+      "off": -24,
+      "upperNumerator": "108846088457551966864933945598957659406931541971164184480138098745600",
+      "upperDenominator": "129833958204992366536084128545190130483200000000000000000000000000000000",
+      "savingNumerator": "6126729291501934158332791698896345289558353067720304012800000",
+      "sharedSavingNumerator": "34365080533038356593824006426625286614825856791411273592371200",
+      "sharedTypes": 13,
+      "gridEvaluations": 48002,
+      "repairNumerator": "108846122822632499903290539422964086032218156797020975891411691116800",
+      "unionNumerator": "108846154268767163307721036790670821260005399869550697929476503488000",
+      "lower30": "999161651620559107128339611288",
+      "independentLower30": "999161651403063225219298319555"
+    },
+    {
+      "r": 14,
+      "g": 6,
+      "q": 260,
+      "off": -18,
+      "upperNumerator": "150849470478128557256408572202731714988734559555197633916422101504000",
+      "upperDenominator": "180029276603985425171742720000000000000000000000000000000000000000000000",
+      "savingNumerator": "5795769572102880150548654969788767862535746902617163300864000",
+      "sharedSavingNumerator": "33849789274491765915874935128169446159604333320905873447680000",
+      "sharedTypes": 14,
+      "gridEvaluations": 47890,
+      "repairNumerator": "150849504327917831748174488077666843158180719159530954822295549184000",
+      "unionNumerator": "150849561334721071848478090803491802444965379996714349768311447552000",
+      "lower30": "999162083671479969139481002620",
+      "independentLower30": "999162083515649649584845655675"
+    },
+    {
+      "r": 14,
+      "g": 6,
+      "q": 266,
+      "off": -12,
+      "upperNumerator": "207624238310887661042349026922494130371625409680555548342990388192000",
+      "upperDenominator": "247775965803568354121543212192896594739200000000000000000000000000000000",
+      "savingNumerator": "5401173850680570438749533323659029092307059541898685485568000",
+      "sharedSavingNumerator": "32668264821948284230795424468147816848471798725254581562880000",
+      "sharedTypes": 14,
+      "gridEvaluations": 47547,
+      "repairNumerator": "207624270979152482990633257717918598519442258152354273597571951072000",
+      "unionNumerator": "207624372966278908996074880437411497003287595083353043904204461660800",
+      "lower30": "999162048515732603983619261056",
+      "independentLower30": "999162048405685243728813522991"
+    },
+    {
+      "r": 14,
+      "g": 6,
+      "q": 272,
+      "off": -6,
+      "upperNumerator": "283903448476858704977221201515985541260486783814650398128531006668800",
+      "upperDenominator": "338595296774358756342935497242686835916800000000000000000000000000000000",
+      "savingNumerator": "4946516444796830916648192873146318486086241963686596335616000",
+      "sharedSavingNumerator": "4946516444796830916648192873146318486086241963686596335616000",
+      "sharedTypes": 0,
+      "gridEvaluations": 0,
+      "repairNumerator": "283903453423375149774052118164178414406805269900892361815127342284800",
+      "unionNumerator": "283903633588479155044852282282736677253965789840378335696301306060800",
+      "lower30": "999161525717629642431726589052",
+      "independentLower30": "999161525717629642431726589052"
+    },
+    {
+      "r": 14,
+      "g": 6,
+      "q": 284,
+      "off": 6,
+      "upperNumerator": "521206643872671543105732714891230734813657838667751912978779993945600",
+      "upperDenominator": "619687913201436556067914346307370824499200000000000000000000000000000000",
+      "savingNumerator": "3935408862769679075036320363731762687739555175440140358656000",
+      "sharedSavingNumerator": "3935408862769679075036320363731762687739555175440140358656000",
+      "sharedTypes": 0,
+      "gridEvaluations": 0,
+      "repairNumerator": "521206647808080405875411789927551098545420526407307088418920352601600",
+      "unionNumerator": "521207190251798542949151009643454581301332138595907913795200183168000",
+      "lower30": "999158920752254131127357307711",
+      "independentLower30": "999158920752254131127357307711"
+    },
+    {
+      "r": 14,
+      "g": 6,
+      "q": 290,
+      "off": 12,
+      "upperNumerator": "700209390895094775349490601481083758824983417275742689815122531360000",
+      "upperDenominator": "830401711093007078725696320000000000000000000000000000000000000000000000",
+      "savingNumerator": "3427908000071496173167414930936218331856860490608407367680000",
+      "sharedSavingNumerator": "3427908000071496173167414930936218331856860490608407367680000",
+      "sharedTypes": 0,
+      "gridEvaluations": 0,
+      "repairNumerator": "700209394323002775420986774648498689761201749132603180423529899040000",
+      "unionNumerator": "700210319736006860121862535243309532259652994379824866808572828400000",
+      "lower30": "999156782336137708700236827019",
+      "independentLower30": "999156782336137708700236827019"
+    },
+    {
+      "r": 20,
+      "g": 5,
+      "q": 345,
+      "off": 0,
+      "upperNumerator": "1998389244871614616842010864343666043161800231706894706553171653909647475214378608000",
+      "upperDenominator": "3638337338630547438572113690435471133435783386230468750000000000000000000000000000000000",
+      "savingNumerator": "84269766320198827681577638898469173933897973727443540561445708092681600000",
+      "sharedSavingNumerator": "84269766320198827681577638898469173933897973727443540561445708092681600000",
+      "sharedTypes": 0,
+      "gridEvaluations": 0,
+      "repairNumerator": "1998389244955884383162209692025243682060269405640792680280615194471093183307060208000",
+      "unionNumerator": "1998390286874604614473355018259455777134958824153070093785738407425402365382279889600",
+      "lower30": "999450741077894718070698136779",
+      "independentLower30": "999450741077894718070698136779"
+    },
+    {
+      "r": 20,
+      "g": 5,
+      "q": 321,
+      "off": -24,
+      "upperNumerator": "471688990379100095367916260359277514533939462397647250377806990810014670306501760000",
+      "upperDenominator": "860244114595064563500438276566540421469041327169795815600000000000000000000000000000000",
+      "savingNumerator": "66529806940237012281296454305857053209456595983425233673501843929792000000",
+      "sharedSavingNumerator": "252906821557296913952277515002249399935175784058433679508552371430556800000",
+      "sharedTypes": 28,
+      "gridEvaluations": 79767,
+      "repairNumerator": "471688990632006916925213174311555029536188862332823034436240670318567041737058560000",
+      "unionNumerator": "471689112240791119035841225338698392267166683530001282577273958831903139739537318400",
+      "lower30": "999451680072695255503756080998",
+      "independentLower30": "999451680072478599543599013748"
+    },
+    {
+      "r": 20,
+      "g": 5,
+      "q": 327,
+      "off": -18,
+      "upperNumerator": "683112899130935716886363777007162758437750891888554368314529016063969231643356662400",
+      "upperDenominator": "1245879715902469901500972011680325018065244995089933095600000000000000000000000000000000",
+      "savingNumerator": "71848479637697921346653221254005691681639515607022988137723264592311200000",
+      "sharedSavingNumerator": "278695916118300461042107164214139746135567747128899462187547591279770228000",
+      "sharedTypes": 28,
+      "gridEvaluations": 78051,
+      "repairNumerator": "683112899409631633004664238049269922651890638024122115443428478251516822923126890400",
+      "unionNumerator": "683113110520425455771740292401957124447888013066412059970512492777726162758025835200",
+      "lower30": "999451702367081148274323680154",
+      "independentLower30": "999451702366915123068326350157"
+    },
+    {
+      "r": 20,
+      "g": 5,
+      "q": 333,
+      "off": -12,
+      "upperNumerator": "982965965105041935932812231349578186517095312008155440352227904815687654544063332800",
+      "upperDenominator": "1792279478138912702569920859034011281371023731266289735600000000000000000000000000000000",
+      "savingNumerator": "76726580236473744237447255228749475479938480234592343073740072934158720000",
+      "sharedSavingNumerator": "303676819134001706381299819440035664013017414549314297964591697342235280000",
+      "sharedTypes": 28,
+      "gridEvaluations": 77868,
+      "repairNumerator": "982965965408718755066813937730878005957130976021172854901542202780279351886298612800",
+      "unionNumerator": "982966328266585414117992653550777309916933439748621523100550113906909645192314336800",
+      "lower30": "999451555420293187100167246083",
+      "independentLower30": "999451555420166560510025628716"
+    },
+    {
+      "r": 20,
+      "g": 5,
+      "q": 339,
+      "off": -6,
+      "upperNumerator": "1405725445418155180931414975547258727974900129885049601605108787588363576724533172000",
+      "upperDenominator": "2561621891309719407879211027745120885955961028868154695600000000000000000000000000000000",
+      "savingNumerator": "80940405262517879878620482608382121540268641697677896362939696877846400000",
+      "sharedSavingNumerator": "80940405262517879878620482608382121540268641697677896362939696877846400000",
+      "sharedTypes": 0,
+      "gridEvaluations": 0,
+      "repairNumerator": "1405725445499095586193932855425879210583282251425318243302786683951303273602379572000",
+      "unionNumerator": "1405726063225352067387107121751595004143614171277061256076161665338681026352733984000",
+      "lower30": "999451236167918822500493026161",
+      "independentLower30": "999451236167918822500493026161"
+    },
+    {
+      "r": 20,
+      "g": 5,
+      "q": 351,
+      "off": 6,
+      "upperNumerator": "2824709758776464056746692452735432176144712361067328569566916687834808785801342000000",
+      "upperDenominator": "5136453860104167594617124504593141603528901136963225575600000000000000000000000000000000",
+      "savingNumerator": "86515212046307674747700784210340842130321443176041610514960354012307200000",
+      "sharedSavingNumerator": "86515212046307674747700784210340842130321443176041610514960354012307200000",
+      "sharedTypes": 0,
+      "gridEvaluations": 0,
+      "repairNumerator": "2824709758862979268793000127483132960355053203197650012742958298349769139813649200000",
+      "unionNumerator": "2824711500618977442849258156032315359980743247797559720196521252081631654166866152000",
+      "lower30": "999450066167104793428013889900",
+      "independentLower30": "999450066167104793428013889900"
+    },
+    {
+      "r": 20,
+      "g": 5,
+      "q": 357,
+      "off": 12,
+      "upperNumerator": "3970761324133083304426947742844993595954484626185608292512234457554350035418710928000",
+      "upperDenominator": "7209171949221017072186468320242067205927041199737559175600000000000000000000000000000000",
+      "savingNumerator": "87515260548067697034979802496308616846633097023777724090375362388600800000",
+      "sharedSavingNumerator": "87515260548067697034979802496308616846633097023777724090375362388600800000",
+      "sharedTypes": 0,
+      "gridEvaluations": 0,
+      "repairNumerator": "3970761324220598564975015439879973398450793243032241389536012181644725397807311728000",
+      "unionNumerator": "3970764210823197821334487450555126210988538287727476431266652857129223616376065676000",
+      "lower30": "999449207016824984784129088446",
+      "independentLower30": "999449207016824984784129088446"
+    },
+    {
+      "r": 20,
+      "g": 6,
+      "q": 379,
+      "off": 0,
+      "upperNumerator": "94119499291745096871052699482641638555711100934638161092112628841526764141102834158400",
+      "upperDenominator": "619838587397288296528215970798221037358906031368948900805600000000000000000000000000000000",
+      "savingNumerator": "3950813647110996198168175683109051620590758241115774033093967861644119827200",
+      "sharedSavingNumerator": "3950813647110996198168175683109051620590758241115774033093967861644119827200",
+      "sharedTypes": 0,
+      "gridEvaluations": 0,
+      "repairNumerator": "94119499295695910518163695680809814238820152555228919333228402874620732002746953985600",
+      "unionNumerator": "94119509741043030821357800504835271287853792743965966786331000726031243527299031738400",
+      "lower30": "999848154824166474834797395309",
+      "independentLower30": "999848154824166474834797395309"
+    },
+    {
+      "r": 20,
+      "g": 6,
+      "q": 355,
+      "off": -24,
+      "upperNumerator": "25419807653624505048196655695830867192547847082127002613826226979968901139086144488000",
+      "upperDenominator": "167517996803462003930280663414427220909424362182617187500000000000000000000000000000000000",
+      "savingNumerator": "5334590447830032928998754579529383264876497856334877845797659490741459152000",
+      "sharedSavingNumerator": "10144590671163158767045673451527421219032265184934075530976714979848614512000",
+      "sharedTypes": 60,
+      "gridEvaluations": 644489,
+      "repairNumerator": "25419807663769095719359814462876540644075268301159267798760302510945616118934759000000",
+      "unionNumerator": "25419808976082742993496052077960051286667261066992468769563657725561983526814038964000",
+      "lower30": "999848256258201034268709132855",
+      "independentLower30": "999848256258172320934529424468"
+    },
+    {
+      "r": 20,
+      "g": 6,
+      "q": 361,
+      "off": -18,
+      "upperNumerator": "35532125767009150462089643473708875304590843915192884608505671663486908095075090848000",
+      "upperDenominator": "234227804722571656188599085653427002263502763919535476485600000000000000000000000000000000",
+      "savingNumerator": "5119381563752104354887612030556617095616980503667942890622273181522782880000",
+      "sharedSavingNumerator": "10981628516402722796382193068692176565895496129365361298540505829978449120000",
+      "sharedTypes": 60,
+      "gridEvaluations": 643803,
+      "repairNumerator": "35532125777990778978492366270091068373283020481088380737871032962027413925053539968000",
+      "unionNumerator": "35532128010447415664531050435740067175320487968331387371357966188843999995010160972800",
+      "lower30": "999848300991382749135267672484",
+      "independentLower30": "999848300991357721163206054577"
+    },
+    {
+      "r": 20,
+      "g": 6,
+      "q": 367,
+      "off": -12,
+      "upperNumerator": "49408466599637417174237823082639601508650744050247062670552444129067415122624419582400",
+      "upperDenominator": "325698452406622211183106435030990695646720809506434248325600000000000000000000000000000000",
+      "savingNumerator": "4806281177561404527555168248946337283235825569662892493893733304227466176000",
+      "sharedSavingNumerator": "11742606999234006311852068451304986483506202634870540371211253607869866816000",
+      "sharedTypes": 61,
+      "gridEvaluations": 640873,
+      "repairNumerator": "49408466611380024173471829394491669959955730533753265305422984500278668730494286398400",
+      "unionNumerator": "49408470376391751477999284535268119357364818864985060938730886038474559530676733180000",
+      "lower30": "999848299965091781235904358935",
+      "independentLower30": "999848299965070484463474464607"
+    },
+    {
+      "r": 20,
+      "g": 6,
+      "q": 373,
+      "off": -6,
+      "upperNumerator": "68358841042699369599156768071877383247595302660067207454577436579475627192259411552000",
+      "upperDenominator": "450475365268408115701108984346426214213801670972719321285600000000000000000000000000000000",
+      "savingNumerator": "4410105460779393890512993958642677305832768688147937284768412712308231139200",
+      "sharedSavingNumerator": "4410105460779393890512993958642677305832768688147937284768412712308231139200",
+      "sharedTypes": 0,
+      "gridEvaluations": 0,
+      "repairNumerator": "68358841047109475059936161962390377206237979965899976142725373864244039904567642691200",
+      "unionNumerator": "68358847343737228965079013101587463849286038286979152862761418483124309482468985233600",
+      "lower30": "999848251766215964080281699045",
+      "independentLower30": "999848251766215964080281699045"
+    },
+    {
+      "r": 20,
+      "g": 6,
+      "q": 385,
+      "off": 6,
+      "upperNumerator": "128982684609390704746534005957272381147795170001404909926373410859629739706160384000000",
+      "upperDenominator": "848611670515711134755789057078109451980255661010742187500000000000000000000000000000000000",
+      "savingNumerator": "3451817676966271573443192915571832870650465318448788312577084441614794240000",
+      "sharedSavingNumerator": "3451817676966271573443192915571832870650465318448788312577084441614794240000",
+      "sharedTypes": 0,
+      "gridEvaluations": 0,
+      "repairNumerator": "128982684612842522423500277530715574063367002872055375244822199172206824147775178240000",
+      "unionNumerator": "128982701804603401231100916207659135589769483276671660983432467712220907186162174464000",
+      "lower30": "999848007411292132673181916274",
+      "independentLower30": "999848007411292132673181916274"
+    },
+    {
+      "r": 20,
+      "g": 6,
+      "q": 391,
+      "off": 12,
+      "upperNumerator": "175963422622518831630915821493374712174690120024144415430359177619361065891735332128000",
+      "upperDenominator": "1156190929238272779354333083499620910097904866390809187845600000000000000000000000000000000",
+      "savingNumerator": "2937884343626570691399196481096718970578944991684166201106390855834173800000",
+      "sharedSavingNumerator": "2937884343626570691399196481096718970578944991684166201106390855834173800000",
+      "sharedTypes": 0,
+      "gridEvaluations": 0,
+      "repairNumerator": "175963422625456715974542392184773908655786838994723360422043343820467456747569505928000",
+      "unionNumerator": "175963450705962227197933073405971198499738993932445924410394893419129245838010505647200",
+      "lower30": "999847807643034833448567612145",
+      "independentLower30": "999847807643034833448567612145"
+    }
+  ]
+}
+```
