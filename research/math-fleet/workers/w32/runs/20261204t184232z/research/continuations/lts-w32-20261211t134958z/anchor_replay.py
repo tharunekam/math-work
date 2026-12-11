@@ -7,6 +7,7 @@ from math import prod,isqrt
 def times(a,b):
     x,y=a;u,v=b
     return x*u-y*v,x*v+y*u
+
 def fac(p):
     for y in range(2,isqrt(p)+1,2):
         x=isqrt(p-y*y)
