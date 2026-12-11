@@ -14,6 +14,7 @@ theorem odd_prime_gap (a : ℕ) :
     Nat.nth Nat.Prime (a+1) + 2 ≤ Nat.nth Nat.Prime (a+1+1) := by
   have hs := Nat.nth_strictMono Nat.infinite_setOfPred_prime
     (show a+1 < a+1+1 by omega)
+  change Nat.nth Nat.Prime (a+1) < Nat.nth Nat.Prime (a+1+1) at hs
   have hp := Nat.add_two_le_nth_prime (a+1)
   have hq := Nat.add_two_le_nth_prime (a+1+1)
   obtain ⟨u,hu⟩ := (Nat.prime_nth_prime (a+1)).odd_of_ne_two (by omega)
@@ -79,8 +80,11 @@ theorem card_le_odd_prime_counting_sum (x : ℕ) :
           (Nat.le_div_iff_mul_le hj).mpr (by simpa only [Nat.mul_comm j] using hmul)
         change (⟨j, Nat.nth Nat.Prime (a+1)⟩ : Σ _j : ℕ, ℕ) ∈ targets
         have hodd := Nat.add_two_le_nth_prime (a+1)
-        exact mem_sigma.mpr ⟨mem_Icc.mpr ⟨hj,hlen⟩,
-          mem_erase.mpr ⟨by omega,Nat.mem_primesLE.mpr ⟨by omega,hp⟩⟩⟩
+        apply mem_sigma.mpr
+        refine ⟨mem_Icc.mpr ⟨hj,hlen⟩, ?_⟩
+        change Nat.nth Nat.Prime (a+1) ∈
+          (Nat.primesLE ((x-1)/j - (j-1))).erase 2
+        exact mem_erase.mpr ⟨by omega,Nat.mem_primesLE.mpr ⟨by omega,hp⟩⟩
       · rintro ⟨a,b⟩ hab ⟨c,d⟩ hcd hk
         have hl : b-a=d-c := congrArg Sigma.fst hk
         have hp : Nat.nth Nat.Prime (a+1) = Nat.nth Nat.Prime (c+1) :=
