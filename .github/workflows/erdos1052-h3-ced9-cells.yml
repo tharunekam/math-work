@@ -1,0 +1,122 @@
+name: Verify bounded Erdős 1052 H3 cells (ced9)
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - '.github/workflows/erdos1052-h3-ced9-cells.yml'
+      - 'verification/erdos1052/session-ced9/hosted/request.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: erdos1052-h3-ced9-cells
+  cancel-in-progress: false
+env:
+  PACK: harness/verification/erdos1052/session-ced9/hosted
+jobs:
+  plan:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      enabled: ${{ steps.configure.outputs.enabled }}
+      source_commit: ${{ steps.configure.outputs.source_commit }}
+      source_directory: ${{ steps.configure.outputs.source_directory }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/session-ced9/hosted
+      - id: configure
+        run: python3 -I "$PACK/check.py" configure --request "$PACK/request.json"
+      - if: steps.configure.outputs.enabled == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: inputs
+          ref: ${{ steps.configure.outputs.source_commit }}
+          persist-credentials: false
+          sparse-checkout: ${{ steps.configure.outputs.source_directory }}
+      - id: plan
+        if: steps.configure.outputs.enabled == 'true'
+        run: python3 -I "$PACK/check.py" plan --request "$PACK/request.json" --input inputs
+  cells:
+    needs: plan
+    if: needs.plan.outputs.enabled == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/session-ced9/hosted
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: inputs
+          ref: ${{ needs.plan.outputs.source_commit }}
+          persist-credentials: false
+          sparse-checkout: ${{ needs.plan.outputs.source_directory }}
+      - name: Install the authenticated Lean 4.33.1 release
+        run: bash "$PACK/install-lean.sh"
+      - name: Check first ten cells serially
+        run: python3 -I -u "$PACK/check.py" block --request "$PACK/request.json" --input inputs --shard "$SHARD" --block 0
+      - name: Preserve checkpoint zero
+        if: always() && hashFiles('result/block-0.tar.gz') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ced9-cells-${{ github.run_id }}-${{ github.run_attempt }}-s${{ matrix.shard }}-b0
+          path: result/block-0.tar.gz
+          retention-days: 14
+          if-no-files-found: error
+      - name: Check next ten cells serially
+        run: python3 -I -u "$PACK/check.py" block --request "$PACK/request.json" --input inputs --shard "$SHARD" --block 1
+      - name: Preserve checkpoint one
+        if: always() && hashFiles('result/block-1.tar.gz') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ced9-cells-${{ github.run_id }}-${{ github.run_attempt }}-s${{ matrix.shard }}-b1
+          path: result/block-1.tar.gz
+          retention-days: 14
+          if-no-files-found: error
+      - name: Check next ten cells serially
+        run: python3 -I -u "$PACK/check.py" block --request "$PACK/request.json" --input inputs --shard "$SHARD" --block 2
+      - name: Preserve checkpoint two
+        if: always() && hashFiles('result/block-2.tar.gz') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ced9-cells-${{ github.run_id }}-${{ github.run_attempt }}-s${{ matrix.shard }}-b2
+          path: result/block-2.tar.gz
+          retention-days: 14
+          if-no-files-found: error
+      - name: Check final bounded block
+        run: python3 -I -u "$PACK/check.py" block --request "$PACK/request.json" --input inputs --shard "$SHARD" --block 3
+      - name: Preserve checkpoint three
+        if: always() && hashFiles('result/block-3.tar.gz') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ced9-cells-${{ github.run_id }}-${{ github.run_attempt }}-s${{ matrix.shard }}-b3
+          path: result/block-3.tar.gz
+          retention-days: 14
+          if-no-files-found: error
+      - name: Require every assigned exact cell to have compiled and replayed
+        run: python3 -I -u "$PACK/check.py" finish --request "$PACK/request.json" --input inputs --shard "$SHARD"
+      - name: Preserve final diagnostics even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ced9-cells-${{ github.run_id }}-${{ github.run_attempt }}-s${{ matrix.shard }}-diagnostics
+          path: |
+            result/*.json
+            result/logs/
+            result/modules/
+            result/rows/
+          retention-days: 14
+          if-no-files-found: warn

@@ -4,9 +4,10 @@ Session: `sess-20261211-2240-ced9`.
 
 This directory prepares a pure Lean verifier for exact packed cells of
 `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.H3`.
-It does not itself prove the registered H3. `request.json` is disabled, and the
-workflow is a template in this owned directory. No active workflow is created by
-these files.
+It does not itself prove the registered H3. The four-row pilot is activated by
+`request.json`, pinned to the immutable source commit and manifest recorded there.
+The active workflow is `.github/workflows/erdos1052-h3-ced9-cells.yml`; the template
+here preserves its reviewed source. A full-table run has not been requested.
 
 ## Packet contract
 
