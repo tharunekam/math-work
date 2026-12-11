@@ -27,10 +27,10 @@ lean --run "$canonical/tools/oma_stage.lean" "$canonical" "$module" > "$receipt/
 lake build "$module" > "$receipt/build-r2.log" 2>&1
 python3 -I "$review/materialize_packed_chords.py" "$receipt" "$review/packed-chord-fragment.txt" "$receipt/packed-chords" | tee "$receipt/packed-generation.log"
 (cd "$receipt/packed-chords"; printf '%s\n' \
- 'd64725a1aa7d2d6a9cf212edf86e64e0541c61edf91f2ebd98ccd07972a7d56b *PackedChordSegmentCandidate.lean' \
- '328524a2e8bd16ee879d4fb1e80dab3f86d7b814454531a963d008eca56f7278 *PackedChordSegmentPrefix.lean' \
- 'ac1784868d920e18d8711cc34c6e9369356f15f28e122d6c91794f04bde61c8f *FirstPackedChordSegment.lean' \
- '5a8b7bb4f2976ff0c449d4825ab5fed8c28cb54334735c9b88fd50480dbb38d6 *GlobalWorstPackedChordSegment.lean' | sha256sum -c -)
+ '50ca9127cd29e52bd9472e5cbc044d89b7e2eed7e05b29b832bfee1db03d79ce *PackedChordSegmentCandidate.lean' \
+ 'f13397c3cdfa24f18df34d73946ce1d2a5abf5c3da0155da5980cd9eccd9b5e5 *PackedChordSegmentPrefix.lean' \
+ 'bf5483c0fd4f1f406073228c384a87daca27bb38f3c8dd6d277dd8c6f24f7a9f *FirstPackedChordSegment.lean' \
+ 'ed7b01cceda696ae1e521819a40c9041da138d07fc9a0e8b3ebfea552bd0c1bd *GlobalWorstPackedChordSegment.lean' | sha256sum -c -)
 receipt="$receipt/packed-chords"
 for pair in PackedChordSegmentPrefix:900 FirstPackedChordSegment:600; do
     label="$(echo "$pair" | cut -d: -f1)"
