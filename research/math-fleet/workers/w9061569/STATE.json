@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "Stock planner successfully renewed G23 at registry readback revision 6314, expiry 2026-12-11T17:23:28.640694Z; synchronized checkpoint dc51e59b32a146cc7579049cfe99e2b92f996421. Later mathematical pole addendum and receipt archived on worker branch. Same designated owner label.",
+  "coordination": "Fresh registry revision 6319 confirmed G23 same designated label and expiry 2026-12-11T17:23:28.640694Z; legacy revision 1792. Initial worker HEAD 2599262b645091ef5fd35a582cb29becdf077a42. Continue only designated lane; stock heartbeat requested for this verified checkpoint.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1728,6 +1728,39 @@
         "audit_source_sha256": "86b546994c0636405ffd23e2a8b0b4ac2f08dc5b6f238c3bb08495322f285e34",
         "audit_result_sha256": "e0dd700a7ee6a63cf3bcf334abf9a688bc6cc2405f7b715647574729b66c7a70"
       }
+    },
+    "g23_wrong_gap_pole": {
+      "proof": "bd58de5f5e726b5946600560ef8d125218654f99",
+      "proof_path": "research/math-fleet/workers/w9061569/wrong_gap_pole.md",
+      "source_commit": "9e387ce0f35f01dfb029e6a61a056aa794e22600",
+      "source_blob": "35e8f0ec236abc11678ece8da387be586708b452",
+      "source_sha256": "504cb49e579daa0032570cbd822013a434cbd221d4e61bc17ef4a458dba6bba3",
+      "checker_run": 48827633695,
+      "job": 150133097430,
+      "status": "success",
+      "declarations": 6,
+      "receipt_commit": "259d601121c46d32669fb7e7ee2834c37144eee2",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g23/wrong-gap-pole-and-original-compiler-receipts.json",
+      "original_ten_revalidated": true,
+      "scope": "Actual C4-free near-minimal leave-support cover branch. With S non-k vertices, s=|S|, nonzero target gap Hgap, w wrong gaps and b outside bad leave rows, C bounds w,b,|deg-s| and s>=max(30C,4C+24,12). Then w<=1 and any wrong gap has its entire neighborhood in S; h+r=b. At most one internal pole without private neighbors or exterior heavy pole, never both. Remove pole: core size t>=k-1, all core degree g=k+Hgap, pole degree p, N=t(g+1)+h-E-epsilon(p-1). At t=k-1 and t>(h+1)D0, E<=h, sharp short order band. External pole impossible at boundary; internal pole necessarily wrong gap, g>=t+2 and p<=t<k. If h=0, p=t, g odd, N=t*g+1. Genuine C4-free three-degree controls q=64 orders 4031,4033 attain endpoints. Full graph-level proof mathematical; six auxiliary scalar/finite-sum lemmas kernel accepted. No universal forbidden orders or root proof.",
+      "audit": {
+        "source_commit": "f144c98ea9479bb0d327e687d72c000cf5a761e5",
+        "result_commit": "e31ef51a1fd384c2c491a3693aa1ec7b1e5076d5",
+        "source_blob": "3a7dc3739c09049564c1c1c8ff91bbe2726cba53",
+        "result_blob": "f97a43506927d69f612eed569a1ce4fd491614a3",
+        "source_sha256": "9e7b1c305641aef8b42adc25254446c96606eaa8c17c588280dd791e5ff842b1",
+        "result_sha256": "6c9e0755727ba22f95da64cdde837516a2ad6882c05f4356ef1711b00413ffbc",
+        "graphs": 219,
+        "irregular_min2": 37,
+        "cover_profiles": 95,
+        "wrong_incidence_checks": 33036,
+        "outside_transfer_checks": 45086,
+        "finite_threshold_profiles": 5,
+        "internal_pole_threshold_controls": 2,
+        "outside_pole_threshold_controls": 1,
+        "core_boundary_threshold_controls": 4,
+        "repeat_byte_identical": true
+      }
     }
   },
   "results": [
@@ -1758,7 +1791,8 @@
     "G22 optimized defect: 8 pinned auxiliary declarations accepted, 952 additional histograms at even t<=80 beyond all old coefficients; root open.",
     "G22: actual latest fan-clique proof at 01222b00 excludes t=28,s=697 and closes all prior optimized equality histograms. New general positive-slack unit-class quantization gives t unit classes and integer R+ell,ell+m-a budgets; strict gap two family t=2u(u-1)+2, s=1+t+t(t-u), u>=8 excluded for fixed shift and sufficiently large even q. Every preceding scalar test passes strictly. Eleven accepted auxiliary declarations and deterministic exact audit; no root proof.",
     "G22 second positive gap-two family excluded by adjacent optimizers and exact integer vacancy row contradiction; no root proof.",
-    "G23: sign-sensitive trace D<11r^3 and D<10r^2+74w^2(r-w) for saturated high-mean nonsquare odd-square actual witnesses. Exact multiplicities mult_T(±sqrt D)=ceil(nullity X/2) for T=A[H,H], with complementary constant-vector parity. Proof e12acf74; 12 new strict Lean auxiliaries and original ten revalidated, exact audit controls repeated byte-identically. No root proof."
+    "G23: sign-sensitive trace D<11r^3 and D<10r^2+74w^2(r-w) for saturated high-mean nonsquare odd-square actual witnesses. Exact multiplicities mult_T(±sqrt D)=ceil(nullity X/2) for T=A[H,H], with complementary constant-vector parity. Proof e12acf74; 12 new strict Lean auxiliaries and original ten revalidated, exact audit controls repeated byte-identically. No root proof.",
+    "G23: actual graph wrong-gap internal pole theorem and core boundary; six new strict Lean auxiliary declarations accepted, 219 graph controls and exact replay."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -2110,9 +2144,19 @@
       "source_sha256": "78c32b04b6dffdcf9b901d89cf1bf79427b8a5f6e62d2195e5f6e41b344370a9",
       "receipt": "0560b352c2af3f79e60b0fc4bb04d1e6d2df38b9",
       "original_ten_revalidated": true
+    },
+    "g23_wrong_gap_pole": {
+      "run": 48827633695,
+      "job": 150133097430,
+      "status": "success",
+      "declarations": 6,
+      "source_blob": "35e8f0ec236abc11678ece8da387be586708b452",
+      "source_sha256": "504cb49e579daa0032570cbd822013a434cbd221d4e61bc17ef4a458dba6bba3",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/wrong-gap-pole-and-original-compiler-receipts.json",
+      "original_ten_revalidated": true
     }
   },
-  "next_action": "At near-minimal support m=d+O(1), bridge exact two-degree covers to h+r=O(1) using the new identity; extend to u>=1 internal marked edges and wrong-gap vertices without assuming a true two-degree distribution. Independent regular obstruction remains open.",
+  "next_action": "For core t>=k, quantify internal core edges and missing cell matchings, combine pole degree parity and bounded ordinary nonprivate rows; pursue independent regular case. Do not replay proved wrong-gap elimination.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2407,16 +2451,16 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Two-degree private-cover boundary s=majority degree minus one: exact and bounded-hole rigidity, sharp actual constructions. Unrestricted root remains open.",
+  "current_scope": "Near-minimal leave-support cover: wrong-gap elimination to one internal pole, exact single-pole core reduction, sharp boundary t=k-1 with genuine three-degree controls. Unrestricted root remains open.",
   "most_recent_pinned_check": {
-    "run": 48817935557,
-    "job": 150098612940,
+    "run": 48827633695,
+    "job": 150133097430,
     "status": "success",
-    "declarations": 5,
-    "receipt": "bccf7ee3e6c4c658e25a0222b21ddf0bdf7fe28d"
+    "declarations": 6,
+    "receipt": "259d601121c46d32669fb7e7ee2834c37144eee2"
   },
   "publication_reconciliation_latest": {
-    "root": "Public site open, exact signature read; canonical root proof path HTTP 404.",
+    "root": "Public site open, exact statement read; canonical root proof path HTTP 404.",
     "h2": {
       "current_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "immutable_landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
@@ -2432,8 +2476,8 @@
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
     },
-    "w121": "Owner compile failed; archive job success; independent compile success; read-only.",
-    "signed_api": "Inaccessible; existing H2/H3 proof bytes revalidated against immutable landings. No duplicate filings."
+    "w121": "Owner compile failed, archival job success, independent compile success; no competing lease.",
+    "signed_api": "Inaccessible; canonical H2/H3 bytes revalidated, preserve earlier attribution. No duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -3005,6 +3049,24 @@
       "positive_multi_regular_markings": 132,
       "heavy_neighbor_exclusions": 745360,
       "light_scalar_band_checks": 27951,
+      "repeat_byte_identical": true
+    },
+    "g23_wrong_gap_pole": {
+      "source_commit": "f144c98ea9479bb0d327e687d72c000cf5a761e5",
+      "result_commit": "e31ef51a1fd384c2c491a3693aa1ec7b1e5076d5",
+      "source_blob": "3a7dc3739c09049564c1c1c8ff91bbe2726cba53",
+      "result_blob": "f97a43506927d69f612eed569a1ce4fd491614a3",
+      "source_sha256": "9e7b1c305641aef8b42adc25254446c96606eaa8c17c588280dd791e5ff842b1",
+      "result_sha256": "6c9e0755727ba22f95da64cdde837516a2ad6882c05f4356ef1711b00413ffbc",
+      "graphs": 219,
+      "irregular_min2": 37,
+      "cover_profiles": 95,
+      "wrong_incidence_checks": 33036,
+      "outside_transfer_checks": 45086,
+      "finite_threshold_profiles": 5,
+      "internal_pole_threshold_controls": 2,
+      "outside_pole_threshold_controls": 1,
+      "core_boundary_threshold_controls": 4,
       "repeat_byte_identical": true
     }
   }
