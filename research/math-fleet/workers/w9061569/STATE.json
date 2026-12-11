@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 same designated owner confirmed at operations revision 6110; prior registered checkpoint cad4cef7893cea2c29f01fafc7bfd3beb795f038, expiry 2026-12-11T00:30:39.307589Z. New odd-square theorem, polarity embedding obstruction and strict receipt integrated; guarded stock heartbeat follows.",
+  "coordination": "G23 designated owner rechecked operations revision 6121 and legacy revision 1792, prior registered checkpoint e16c4169020a15226d5a2c43bc0810ecf60151a5, live expiry 2026-12-11T00:58:38.301215Z. Completion defect and rank-two graph arguments committed; stock heartbeat follows.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1282,6 +1282,21 @@
         "tight_bound": 13,
         "repeat_byte_identical": true
       }
+    },
+    "g23_odd_square_completion_defect": {
+      "proof": "f2df15f5be342fe8f1fbc06bf226ca618ad56e11",
+      "source": "c39abba6f336721d47c25e60393a819a6689fcf6",
+      "audit_source": "3dc2f7b1cbb65a1af98aa11eec41d50a396798e1",
+      "audit_result": "139eeb516741a14023daf8e550f814ceaf2f4912",
+      "receipt": "1081233c62eb9f9814a4f9effbe2c862d901d686",
+      "scope": "Actual graph defect and support, not conditional embedding."
+    },
+    "g23_odd_square_rank_two": {
+      "proof": "2ddc3ebe4fa1348b1540f30081cb3b788e0158b6",
+      "small_proof": "11b5c5facbc29d33093ad422fcb455163e033ad2",
+      "audit_source": "a65c214755010f8fe90dff8e902058118014200c",
+      "audit_result": "32838243874f6b1973754122a0be73ecd654fbdb",
+      "receipt": "456478147e61756ebf7fecab03ae3fe1581cd8bb"
     }
   },
   "results": [
@@ -1631,8 +1646,9 @@
     }
   },
   "next_action": [
-    "Investigate unsaturated E<=j-1 budgets and broader h deficits at odd-square order, or derive structural constraints on the actual saturated high-mean candidate m=D+1, delta=1 without assuming polarity completion. In particular, do not treat the conditional embedding obstruction as actual graph nonexistence. Recheck exact H2 minimum-degree orders and pursue unrestricted witnesses, including lower mean and regular cases.",
-    "Recheck both registries and branch head before shared writes; honor ownership and existing attribution."
+    "Inspect actual strict small-rank checker run 48678090504, repair if needed and archive exact receipt before claiming acceptance.",
+    "Investigate rank-three and higher signed defects, using the exact kernel and completion trace identities and label capacities; extend beyond saturated high mean to unsaturated and lower-average minimum-degree witnesses. Full H2 root remains open.",
+    "Recheck both registries and current branch before writes; preserve W103 rounded-cut attribution and other owners."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1832,18 +1848,33 @@
       "dependencies": [
         "numpy"
       ]
+    },
+    "g23_odd_square_completion_defect": {
+      "command": "node odd_square_completion_defect_audit.js | cmp - odd_square_completion_defect_audit.json",
+      "passed": true,
+      "repeat_byte_identical": true,
+      "genuine_graph_controls": 30,
+      "matrix_controls": 96,
+      "scope": "Constructed graph controls exercise signed support lemma; no full saturated witness."
+    },
+    "g23_odd_square_rank_two": {
+      "command": "node odd_square_rank_two_audit.js | cmp - odd_square_rank_two_audit.json",
+      "passed": true,
+      "repeat_byte_identical": true,
+      "nonstar_pairs": 1637,
+      "orientation_splits": 4900
     }
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Odd square high-class cap, near-saturation weighted deficit packing, and conditional polarity-embedding obstruction. Ten new auxiliary declarations kernel accepted, 21 historical declarations revalidated. Actual graph root remains open.",
+  "current_scope": "Actual odd-square high-mean saturation forces nonzero signed rectangular completion defect E_C, support >= D+ceil((D-1)/8), rank >=3 at every possible odd D, and nullity(X)>=3. D=3 excluded entirely. Rank two excluded by label intersection for D>=9, incidence count for D=5, trace and negative-square contradiction for D=7. Root open.",
   "most_recent_pinned_check": {
-    "run": 48671473372,
-    "job": 149598353033,
+    "run": 48677000262,
+    "job": 149617578253,
     "status": "success",
-    "declarations": 10,
-    "source_commit": "660d0fb3aa9f92cc19627f7a1991c55a4f950424",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g23/odd-square-high-and-prior-compiler-receipts.json"
+    "declarations": 5,
+    "source_commit": "fcb944c1ea14541fd249fc36122b09305c4daa9c",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g23/odd-square-rank-two-receipt.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
@@ -1851,10 +1882,10 @@
     "canonical_h3_blob": "3aca2c41407c418682101be0be1ff638353659c2",
     "canonical_h3_fresh_match": true,
     "prior_attribution_preserved": "H2 tharunekam signed 36646 immutable landing 1d177c38be4fa5b9260a2c0238a9cff87f56b130; H3 Cameron-Lyons replacement signed 50306 immutable landing 5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
-    "root": "Public root open, canonical proof path 404",
+    "root": "Public root open, canonical main proof path 404 on fresh read.",
     "w121": "Owner 47718911940 compile failure, archive success; independent 47718378237 compile success; read-only",
     "w103": "Preserve previously merged PR 328 and signed 36648; no new disposition observed",
-    "signed_api": "Both original submission URLs inaccessible; no duplicate filing."
+    "signed_api": "Original submission URLs inaccessible on fresh read; no duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -1907,6 +1938,32 @@
       "receipt_commit": "6a6695805ab1634dde0c9dc3060e694f3683f5c2",
       "receipt_path": "verification/g23/odd-square-high-and-prior-compiler-receipts.json",
       "original_ten_and_four_class_eleven_revalidated": true
+    },
+    "g23_odd_square_completion_defect": {
+      "run": 48675965507,
+      "job": 149613941172,
+      "status": "success",
+      "declarations": 7,
+      "source_blob": "c8ead335cfb47a42e1aad385d0f4e68239212495",
+      "source_sha256": "a79a88fb873afdc06b9e0feba7e4f1a9f2aa59d87f1b2383d0272cb4528fa34e",
+      "receipt_commit": "1081233c62eb9f9814a4f9effbe2c862d901d686",
+      "original_ten_revalidated": true
+    },
+    "g23_odd_square_rank_two": {
+      "run": 48677000262,
+      "job": 149617578253,
+      "status": "success",
+      "declarations": 5,
+      "source_blob": "f0ed54ca4288a849c5b3183a92d7cdfce102b07d",
+      "source_sha256": "9cbf467a9462431780ab438bbd187c4f23d0dbaaaa7b8e643d4b2c2fd7f5ed7b",
+      "receipt_commit": "456478147e61756ebf7fecab03ae3fe1581cd8bb"
+    },
+    "g23_odd_square_rank_two_small": {
+      "run": 48678090504,
+      "job": 149621344427,
+      "status": "in_progress",
+      "requested_declarations": 6,
+      "workflow_commit": "9fa88532722d5d2e8560ead1b58566d2858a871a"
     }
   },
   "lean": {}
