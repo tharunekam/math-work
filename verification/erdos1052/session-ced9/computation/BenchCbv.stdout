@@ -1,0 +1,144 @@
+BenchCbv.lean:10:101: error: failed to generate equational theorem for `makeConfig`
+w zExp : Nat
+⊢ { w := w, Z := 2 ^ zExp, residue := false,
+      base := Fraction.product [factor (2 ^ 128), factor (w ^ 32), factor ((2 ^ zExp) ^ 2)],
+      terminals :=
+        List.flatMap
+          (fun j =>
+            List.filterMap
+              (fun wi =>
+                if WitegDonorFilter.permitted w (2 ^ (j + 1) * wi - 1) = true then some (2 ^ (j + 1) * wi - 1)
+                else none)
+              (List.map (fun x => w ^ x) (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1))))
+          (List.range (max 100 ((2 ^ zExp).log2 + 13))),
+      tailCap :=
+        {
+          num :=
+            ((({ num := 2 * w, den := (w - 1) * (2 ^ zExp - 1) }.add
+                        ({ num := 2, den := 1 }.mul
+                          ({ num := w, den := w - 1 }.sub
+                            (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                              (List.map (fun x => w ^ x)
+                                (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1))))))).add
+                    ({ num := 2, den := 2 ^ max 100 ((2 ^ zExp).log2 + 13) }.mul
+                      (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                        (List.map (fun x => w ^ x) (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1)))))).sub
+                { num := 0, den := 1 }).den,
+          den :=
+            ((({ num := 2 * w, den := (w - 1) * (2 ^ zExp - 1) }.add
+                          ({ num := 2, den := 1 }.mul
+                            ({ num := w, den := w - 1 }.sub
+                              (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                                (List.map (fun x => w ^ x)
+                                  (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1))))))).add
+                      ({ num := 2, den := 2 ^ max 100 ((2 ^ zExp).log2 + 13) }.mul
+                        (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                          (List.map (fun x => w ^ x) (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1)))))).sub
+                  { num := 0, den := 1 }).den -
+              ((({ num := 2 * w, den := (w - 1) * (2 ^ zExp - 1) }.add
+                          ({ num := 2, den := 1 }.mul
+                            ({ num := w, den := w - 1 }.sub
+                              (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                                (List.map (fun x => w ^ x)
+                                  (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1))))))).add
+                      ({ num := 2, den := 2 ^ max 100 ((2 ^ zExp).log2 + 13) }.mul
+                        (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                          (List.map (fun x => w ^ x) (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1)))))).sub
+                  { num := 0, den := 1 }).num },
+      valid :=
+        decide (w > 1) && decide (2 ^ zExp > 1) &&
+              !{ num := w, den := w - 1 }.lt
+                  (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                    (List.map (fun x => w ^ x) (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1)))) &&
+            { num := 0, den := 1 }.lt
+              (({ num := 2 * w, den := (w - 1) * (2 ^ zExp - 1) }.add
+                    ({ num := 2, den := 1 }.mul
+                      ({ num := w, den := w - 1 }.sub
+                        (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                          (List.map (fun x => w ^ x) (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1))))))).add
+                ({ num := 2, den := 2 ^ max 100 ((2 ^ zExp).log2 + 13) }.mul
+                  (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                    (List.map (fun x => w ^ x) (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1)))))) &&
+          ((({ num := 2 * w, den := (w - 1) * (2 ^ zExp - 1) }.add
+                        ({ num := 2, den := 1 }.mul
+                          ({ num := w, den := w - 1 }.sub
+                            (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                              (List.map (fun x => w ^ x)
+                                (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1))))))).add
+                    ({ num := 2, den := 2 ^ max 100 ((2 ^ zExp).log2 + 13) }.mul
+                      (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                        (List.map (fun x => w ^ x) (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1)))))).sub
+                { num := 0, den := 1 }).lt
+            Fraction.one } =
+    { w := w, Z := 2 ^ zExp, residue := true,
+      base := Fraction.product [factor (2 ^ 128), factor (w ^ 32), factor ((2 ^ zExp) ^ 2)],
+      terminals :=
+        List.flatMap
+          (fun j =>
+            List.filterMap
+              (fun wi =>
+                if WitegDonorFilter.permitted w (2 ^ (j + 1) * wi - 1) = true then some (2 ^ (j + 1) * wi - 1)
+                else none)
+              (List.map (fun x => w ^ x) (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1))))
+          (List.range (max 100 ((2 ^ zExp).log2 + 13))),
+      tailCap :=
+        {
+          num :=
+            ((({ num := 2 * w, den := (w - 1) * (2 ^ zExp - 1) }.add
+                        ({ num := 2, den := 1 }.mul
+                          ({ num := w, den := w - 1 }.sub
+                            (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                              (List.map (fun x => w ^ x)
+                                (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1))))))).add
+                    ({ num := 2, den := 2 ^ max 100 ((2 ^ zExp).log2 + 13) }.mul
+                      (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                        (List.map (fun x => w ^ x) (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1)))))).sub
+                { num := 0, den := 1 }).den,
+          den :=
+            ((({ num := 2 * w, den := (w - 1) * (2 ^ zExp - 1) }.add
+                          ({ num := 2, den := 1 }.mul
+                            ({ num := w, den := w - 1 }.sub
+                              (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                                (List.map (fun x => w ^ x)
+                                  (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1))))))).add
+                      ({ num := 2, den := 2 ^ max 100 ((2 ^ zExp).log2 + 13) }.mul
+                        (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                          (List.map (fun x => w ^ x) (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1)))))).sub
+                  { num := 0, den := 1 }).den -
+              ((({ num := 2 * w, den := (w - 1) * (2 ^ zExp - 1) }.add
+                          ({ num := 2, den := 1 }.mul
+                            ({ num := w, den := w - 1 }.sub
+                              (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                                (List.map (fun x => w ^ x)
+                                  (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1))))))).add
+                      ({ num := 2, den := 2 ^ max 100 ((2 ^ zExp).log2 + 13) }.mul
+                        (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                          (List.map (fun x => w ^ x) (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1)))))).sub
+                  { num := 0, den := 1 }).num },
+      valid :=
+        decide (w > 1) && decide (2 ^ zExp > 1) &&
+              !{ num := w, den := w - 1 }.lt
+                  (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                    (List.map (fun x => w ^ x) (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1)))) &&
+            { num := 0, den := 1 }.lt
+              (({ num := 2 * w, den := (w - 1) * (2 ^ zExp - 1) }.add
+                    ({ num := 2, den := 1 }.mul
+                      ({ num := w, den := w - 1 }.sub
+                        (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                          (List.map (fun x => w ^ x) (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1))))))).add
+                ({ num := 2, den := 2 ^ max 100 ((2 ^ zExp).log2 + 13) }.mul
+                  (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                    (List.map (fun x => w ^ x) (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1)))))) &&
+          ((({ num := 2 * w, den := (w - 1) * (2 ^ zExp - 1) }.add
+                        ({ num := 2, den := 1 }.mul
+                          ({ num := w, den := w - 1 }.sub
+                            (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                              (List.map (fun x => w ^ x)
+                                (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1))))))).add
+                    ({ num := 2, den := 2 ^ max 100 ((2 ^ zExp).log2 + 13) }.mul
+                      (List.foldl (fun acc wi => acc.add { num := 1, den := wi }) { num := 0, den := 1 }
+                        (List.map (fun x => w ^ x) (List.range (max 5 (((2 ^ zExp).log2 + 13) / w.log2) + 1)))))).sub
+                { num := 0, den := 1 }).lt
+            Fraction.one }
+'H3Cbv11621.accepted' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'H3Cbv11621.closed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
