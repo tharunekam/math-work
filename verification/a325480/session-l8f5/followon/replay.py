@@ -92,6 +92,8 @@ def main():
     write_json(work / "summary.json", summary)
     try:
         summary["driver_checkout_commit"] = git(args.request.resolve().parent, "rev-parse", "HEAD")
+        roots["owned"] = Path(git(args.request.resolve().parent, "rev-parse", "--show-toplevel")).resolve()
+        need(Path(__file__).resolve().is_relative_to(roots["owned"]), "Driver and request are in different checkouts")
         if os.environ.get("GITHUB_SHA"):
             need(summary["driver_checkout_commit"] == os.environ["GITHUB_SHA"], "Driver checkout differs from hosted head")
         for name, commit in request["revisions"].items():
@@ -136,6 +138,20 @@ def main():
                 data = member_bytes(file, row["member"])
             else:
                 data = file.read_bytes()
+            if row["checkout"] == "owned":
+                need(row["module"] == "Owner36LookupBlocks" and row["path"] == "lemmas/A325480L8f5/Owner36LookupBlocks.lean",
+                     "Unexpected owned support module")
+                need(not git(roots["owned"], "diff", "--name-only", "HEAD", "--", row["path"]), "Modified owned support source")
+                need(git(roots["owned"], "rev-parse", "HEAD:" + row["path"]) == row["git_blob"], "Owned source is not in the driver commit")
+                original = row["original_source"]
+                need(original["checkout"] == "worker" and original["module"] == row["module"], "Unexpected original support identity")
+                before = (roots["worker"] / relative(original["path"])).read_bytes()
+                need(hashlib.sha256(before).hexdigest() == original["sha256"], "Original support provenance changed")
+                need(hashlib.sha1(b"blob " + str(len(before)).encode() + b"\0" + before).hexdigest() == original["git_blob"],
+                     "Original support Git blob differs")
+                # Validate a committed derivative; never rewrite source from an external patch.
+                need(before.count(b"j<mid") == 1 and data == before.replace(b"j<mid", b"j < mid"),
+                     "Owned source differs beyond the reviewed two-space notation repair")
             if "git_blob" in row:
                 actual = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
                 need(actual == row["git_blob"], "Canonical blob mismatch")
@@ -288,7 +304,7 @@ def main():
         axioms = {n: [a.strip() for a in value.split(",") if a.strip()] for n, value in reports}
         need(all(set(a) <= ALLOWED for a in axioms.values()), "Unapproved axiom in final result")
         summary.update(complete=True, claims=[{"declaration": c, "expected_type": t, "axioms": axioms[c]} for c, t in claims],
-                       assembly_checked=summary["all_groups"], source_identity="original immutable sources")
+                       assembly_checked=summary["all_groups"], source_identity="original immutable seed inputs with the explicitly pinned owned Lookup notation repair")
     except Exception as exc:
         summary["failure"] = str(exc)
         raise

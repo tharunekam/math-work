@@ -15,7 +15,9 @@ import zipfile
 
 
 PINS = {
-    "request": "74ca8927473695984ea1e54637a3097dc71b437431f92cd4ae56d84fc292ef9a",
+    "request": "4f9ba930811c0401241b508cbcca1cb1f9c2c39f1e4ff5bad690410dfea0edaa",
+    "partial_pins": "836c38b527121d3988ceaa4d0d3f1d1f0a0e8208b9f91bd623e7900a9a0d9b40",
+    "partial_authenticator": "b14d441656ff1e74e3f0f3bdbfc3af34b00f44e051e6225b8512fe9ac1dda093",
     "seed_manifest": "3f3535a04d5eac1a5ba5bad7892cf12195b2eeeda50ce6c815500c4bf113849e",
     "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
     "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
@@ -110,7 +112,9 @@ def main():
         for name in sorted(files.names):
             if PurePosixPath(name).name == "summary.json":
                 item = json.loads(files.read(name))
-                if item.get("session") == request["session"] and "records" in item:
+                if (item.get("session") == request["session"] and "records" in item
+                        and item.get("driver_checkout_commit") == pins["commit"]
+                        and str(item.get("github_run_id")) == pins["run_id"]):
                     candidates.append((name, item))
         check(len(candidates) == 1, "Exactly one final replay summary exists")
         summary_name, summary = candidates[0]
@@ -220,6 +224,43 @@ def main():
         check(all(set(names) <= ALLOWED for names in axioms.values()), "Every requested declaration uses only approved axioms")
         expected_claims = [{"declaration": name, "expected_type": typ, "axioms": axioms[name]} for name, typ in claims]
         check(summary["claims"] == expected_claims, "Summary claims match exact source types and raw axiom output")
+        partial_files = [n for n in files.names if n.endswith("verification/a325480/session-l8f5/partial-reuse.json")]
+        check(len(partial_files) == 1 and files.digest(partial_files[0]) == pins["partial_pins"], "Exact reviewed failed-prefix origin pins uploaded")
+        partial_pins = json.loads(files.read(partial_files[0]))
+        auth_files = [n for n in files.names if n.endswith("verification/a325480/session-l8f5/prepare_partial_reuse.py")]
+        check(len(auth_files) == 1 and files.digest(auth_files[0]) == pins["partial_authenticator"], "Exact reviewed failed-prefix authenticator uploaded")
+        cert = json.loads(read("partial-reuse-certificate.json"))
+        check(digest("partial-reuse-certificate.json") == summary["partial_reuse_certificate_sha256"], "Final summary binds unchanged partial-reuse certificate")
+        check(cert["schema"] == "a325480-authenticated-failed-prefix-v1" and cert["prefix_authenticated"] is True
+              and cert["source_run_complete"] is False and cert["source_run_conclusion"] == "failure"
+              and cert["complete_seed"] is False and cert["official_checked"] is False,
+              "Dependency reuse preserves the original failed/incomplete source status")
+        check(cert["origin"] == partial_pins["origin"] and cert["partial_pins_sha256"] == pins["partial_pins"]
+              and cert["authenticator_sha256"] == pins["partial_authenticator"]
+              and cert["request_sha256"] == pins["request"] and cert["driver_checkout_commit"] == pins["commit"]
+              and cert["fresh_runtime"] == runtime, "Reuse certificate binds reviewed provenance/current source/runtime")
+        copied = partial_pins["expected_complete_modules"]
+        check(len(copied) == 13 and cert["copied_modules"] == copied and set(cert["module_inventory"]) == set(copied)
+              and cert["excluded_failed_module"] == "Owner36LookupBlocks" and "Owner36LookupBlocks" not in copied,
+              "Only the thirteen explicitly complete modules are reused")
+        check(set(copied) <= set(summary["reused_modules"]), "All thirteen authenticated dependencies were resumed")
+        for module in copied:
+            row = summary["records"][module]
+            check(cert["module_inventory"][module] == {"source_sha256": row["source_sha256"], "objects": row["objects"],
+                  "receipt_sha256": digest("raw/" + module + ".json")}, "Original reused receipt and objects preserved: " + module)
+        provenance = "provenance/failed-seed25-prefix/"
+        old_summary = json.loads(read(provenance + "failed-summary.json"))
+        check(sha(read(provenance + "failed-summary.json")) == cert["source_summary_sha256"]
+              and old_summary["complete"] is False and old_summary["github_sha"] == partial_pins["origin"]["head_sha"]
+              and str(old_summary["github_run_id"]) == str(partial_pins["origin"]["run_id"]), "Original failure summary is preserved verbatim")
+        failure_log = read(provenance + "Owner36LookupBlocks.compiler.log")
+        check(sha(failure_log) == partial_pins["failed_compiler_log_sha256"] == cert["failed_compiler_log_sha256"]
+              and b"Matroid.IsStrictMinor j" in failure_log, "Exact original notation failure remains in provenance")
+        lookup_row = next(row for row in request["dependencies"] if row["module"] == "Owner36LookupBlocks")
+        patched_lookup = read("build/Owner36LookupBlocks.lean")
+        check(lookup_row["checkout"] == "owned" and patched_lookup.count(b"j < mid") == 1
+              and sha(patched_lookup.replace(b"j < mid", b"j<mid")) == lookup_row["original_source"]["sha256"],
+              "Owned Lookup differs from the original only by the two reviewed spaces")
         for label in ["replay.py", "request.json"]:
             wanted = pins["driver" if label == "replay.py" else "request"]
             found = [n for n in files.names if n.endswith("verification/a325480/session-l8f5/" + label)]

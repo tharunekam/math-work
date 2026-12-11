@@ -147,3 +147,9 @@ expired artifact, or absent GitHub artifact digest stops the relevant
 gate and preserves the available raw diagnostics. A failed result is
 never promoted to acceptance. The prepared workflow currently has no
 authenticated successful seed-25 artifact to reuse.
+
+## Explicit Lookup notation repair
+
+The common `Owner36LookupBlocks` source is now the owned, tracked derivative at `lemmas/A325480L8f5/Owner36LookupBlocks.lean`, SHA-256 `aec741e083d0c6ffdd9e1f85c905dc0a7a2013e2c4d542950f322fde9982dc87`. Both replay drivers verify the committed source differs from its immutable original only by changing the single `j<mid` to `j < mid`; source authorship and every theorem signature are preserved. This fixes the observed full-Mathlib Matroid notation parse failure.
+
+The follow-on origin must be a later complete successful seed25 artifact containing this repaired support source and the changed pilot request. The failed original run `48896755961` is eligible only for the separate pilot dependency-prefix gate, never this full-seed gate. Do not fill `reuse.json` from that failed run. Original Result/Data/assembly archives and the complete-seed authentication code are unchanged.

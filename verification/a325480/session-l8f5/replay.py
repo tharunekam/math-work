@@ -67,6 +67,7 @@ def main():
     cli.add_argument("--seed", type=int, help="Override the requested seed for a reviewed follow-on")
     cli.add_argument("--all-groups", action="store_true")
     cli.add_argument("--resume", action="store_true", help="Validate and reuse this driver's completed local objects")
+    cli.add_argument("--require-partial-reuse", action="store_true", help="Require the 13 authenticated completed modules from the explicitly failed original run")
     args = cli.parse_args()
     request = json.loads(args.request.read_bytes())
     work = args.output.resolve()
@@ -80,9 +81,25 @@ def main():
                "github_sha": os.environ.get("GITHUB_SHA"), "github_run_id": os.environ.get("GITHUB_RUN_ID"),
                "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
                "source_revisions": request["revisions"], "records": {}, "failure": None}
+    summary["reused_modules"] = []
+    partial_required = set()
+    if args.require_partial_reuse:
+        need(args.resume, "Partial reuse requires normal resume validation")
+        certificate = work / "partial-reuse-certificate.json"
+        need(certificate.is_file(), "Authenticated failed-prefix certificate is missing")
+        reuse = json.loads(certificate.read_bytes())
+        partial_required = {row["module"] for row in request["dependencies"] if row["module"] != "Owner36LookupBlocks"}
+        partial_required.add("Owner36Adaptive25G00Data")
+        need(reuse.get("schema") == "a325480-authenticated-failed-prefix-v1" and reuse.get("prefix_authenticated") is True
+             and reuse.get("complete_seed") is False and reuse.get("source_run_conclusion") == "failure"
+             and set(reuse["copied_modules"]) == partial_required and reuse["request_sha256"] == digest(args.request),
+             "Incomplete or wrongly scoped failed-prefix certificate")
+        summary["partial_reuse_certificate_sha256"] = digest(certificate)
     write_json(work / "summary.json", summary)
     try:
         summary["driver_checkout_commit"] = git(args.request.resolve().parent, "rev-parse", "HEAD")
+        roots["owned"] = Path(git(args.request.resolve().parent, "rev-parse", "--show-toplevel")).resolve()
+        need(Path(__file__).resolve().is_relative_to(roots["owned"]), "Driver and request are in different checkouts")
         if os.environ.get("GITHUB_SHA"):
             need(summary["driver_checkout_commit"] == os.environ["GITHUB_SHA"], "Driver checkout differs from hosted head")
         for name, commit in request["revisions"].items():
@@ -127,6 +144,20 @@ def main():
                 data = member_bytes(file, row["member"])
             else:
                 data = file.read_bytes()
+            if row["checkout"] == "owned":
+                need(row["module"] == "Owner36LookupBlocks" and row["path"] == "lemmas/A325480L8f5/Owner36LookupBlocks.lean",
+                     "Unexpected owned support module")
+                need(not git(roots["owned"], "diff", "--name-only", "HEAD", "--", row["path"]), "Modified owned support source")
+                need(git(roots["owned"], "rev-parse", "HEAD:" + row["path"]) == row["git_blob"], "Owned source is not in the driver commit")
+                original = row["original_source"]
+                need(original["checkout"] == "worker" and original["module"] == row["module"], "Unexpected original support identity")
+                before = (roots["worker"] / relative(original["path"])).read_bytes()
+                need(hashlib.sha256(before).hexdigest() == original["sha256"], "Original support provenance changed")
+                need(hashlib.sha1(b"blob " + str(len(before)).encode() + b"\0" + before).hexdigest() == original["git_blob"],
+                     "Original support Git blob differs")
+                # Validate a committed derivative; never rewrite source from an external patch.
+                need(before.count(b"j<mid") == 1 and data == before.replace(b"j<mid", b"j < mid"),
+                     "Owned source differs beyond the reviewed two-space notation repair")
             if "git_blob" in row:
                 actual = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
                 need(actual == row["git_blob"], "Canonical blob mismatch")
@@ -207,7 +238,10 @@ def main():
                 valid_logs = len(old.get("stages", [])) == len(commands)
                 for previous, (label, command) in zip(old.get("stages", []), commands):
                     log = raw / (module + "." + label + ".log")
-                    valid_logs = (valid_logs and previous.get("stage") == label and previous.get("argv") == command
+                    previous_argv = previous.get("argv", [])
+                    portable_command = (len(previous_argv) == len(command) and Path(previous_argv[0]).name == Path(command[0]).name
+                                        and previous_argv[1:] == command[1:])
+                    valid_logs = (valid_logs and previous.get("stage") == label and portable_command
                                   and previous.get("exit_code") == 0 and log.is_file()
                                   and previous.get("combined_output_sha256") == digest(log))
                     if valid_logs and module not in canonical:
@@ -215,8 +249,11 @@ def main():
                         valid_logs = "sorryAx" not in prior_text and (label != "kernel" or prior_text.strip() == "replaying " + module)
                 if valid_logs and old.get("complete") and all(old.get(k) == record[k] for k in ("module", "source_sha256", "runtime", "direct_imports", "canonical_ancestor")) and old.get("objects") == objects(obj):
                     summary["records"][module] = old
+                    summary["reused_modules"].append(module)
+                    write_json(work / "summary.json", summary)
                     running.remove(module)
                     return
+            need(module not in partial_required, "Authenticated partial object does not match current runtime/imports/logs: " + module)
             for label, command in commands:
                 log = raw / (module + "." + label + ".log")
                 start, stamp = time.monotonic(), datetime.now(timezone.utc).isoformat()
@@ -272,7 +309,7 @@ def main():
         axioms = {n: [a.strip() for a in value.split(",") if a.strip()] for n, value in reports}
         need(all(set(a) <= ALLOWED for a in axioms.values()), "Unapproved axiom in final result")
         summary.update(complete=True, claims=[{"declaration": c, "expected_type": t, "axioms": axioms[c]} for c, t in claims],
-                       assembly_checked=summary["all_groups"], source_identity="original immutable sources")
+                       assembly_checked=summary["all_groups"], source_identity="original immutable seed inputs with the explicitly pinned owned Lookup notation repair")
     except Exception as exc:
         summary["failure"] = str(exc)
         raise

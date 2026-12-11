@@ -5,10 +5,14 @@ on:
     paths:
       - 'verification/a325480/session-l8f5/request.json'
       - 'verification/a325480/session-l8f5/replay.py'
+      - 'verification/a325480/session-l8f5/prepare_partial_reuse.py'
+      - 'verification/a325480/session-l8f5/partial-reuse.json'
       - '.github/workflows/a325480-offsets-l8f5.yml'
+      - 'lemmas/A325480L8f5/Owner36LookupBlocks.lean'
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   pilot:
     runs-on: ubuntu-24.04
@@ -40,7 +44,9 @@ jobs:
           path: driver
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /verification/a325480/session-l8f5/
+          sparse-checkout: |
+            /verification/a325480/session-l8f5/
+            /lemmas/A325480L8f5/Owner36LookupBlocks.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
@@ -97,13 +103,22 @@ jobs:
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lean --version | tee "$RUNNER_TEMP/result/setup/lean-version.txt"
           lake exe cache get > "$RUNNER_TEMP/result/setup/mathlib-cache.log" 2>&1 || { tail -80 "$RUNNER_TEMP/result/setup/mathlib-cache.log"; exit 1; }
-      - name: Compile genuine ancestors and replay the first original offset group
+      - name: Authenticate the completed prefix of the pinned failed original run
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I "driver/$DRIVER/prepare_partial_reuse.py" "driver/$DRIVER/partial-reuse.json" "driver/$DRIVER/request.json" \
+            --worker worker --seeds seeds --formal formal \
+            --origin-work "$RUNNER_TEMP/failed-prefix-origin" --output "$RUNNER_TEMP/result"
+      - name: Replay repaired Lookup and the first original offset group
         shell: bash
         run: |
           set -euo pipefail
           python3 -I "driver/$DRIVER/replay.py" "driver/$DRIVER/request.json" \
             --canonical canonical --worker worker --seeds seeds --formal formal \
-            --output "$RUNNER_TEMP/result"
+            --output "$RUNNER_TEMP/result" --resume --require-partial-reuse
       - name: Extend the passed pilot to all original seed-25 offsets and its assembly
         shell: bash
         run: |
@@ -111,7 +126,7 @@ jobs:
           cp "$RUNNER_TEMP/result/summary.json" "$RUNNER_TEMP/result/pilot-summary.json"
           python3 -I "driver/$DRIVER/replay.py" "driver/$DRIVER/request.json" \
             --canonical canonical --worker worker --seeds seeds --formal formal \
-            --output "$RUNNER_TEMP/result" --all-groups --resume
+            --output "$RUNNER_TEMP/result" --all-groups --resume --require-partial-reuse
       - name: Retain all sources, object sidecars, exact types, and raw receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
