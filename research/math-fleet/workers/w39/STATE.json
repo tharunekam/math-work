@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261211t0607z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-11T06:21:12.623Z",
+  "updated_at": "2026-12-11T06:30:06.945Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Seek further growth of moving-prefix theorem and independent analytical review, pursue full positivity or a complete counterexample; extend disjoint verified ranges.",
+  "next_action": "Independently review weighted dyadic moving-prefix proof and pursue full registered positivity or exact counterexample, without redoing certified numerical intervals.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/contiguous-exact-eleven-20261211-g62/RECEIPT.json",
+  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation62-weighted-index-tail/RECEIPT.json",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation62-odd-index-union/README.md",
+  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation62-weighted-index-tail/README.md",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -218,9 +218,9 @@
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/cancelled-47423765409.json"
   },
   "operations_last_heartbeat": {
-    "commit": "102e558a025dfb770a5deee7fdd1fc230e1ceb78",
+    "commit": "4d1041da68d3a5205cf658c58407774822cd6213",
     "generation": 62,
-    "expires_at": "2026-12-11T07:46:22.605394Z"
+    "expires_at": "2026-12-11T07:55:16.438955Z"
   },
   "finite_progression_union": {
     "distinct_integers": 3149727524,
@@ -7262,5 +7262,50 @@
     "lean_checked": false,
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/contiguous-exact-eleven-20261211-g62/RECEIPT.json",
     "receipt_blob": "fb63329bff2b82dc6bc17ff18b12ccbd21d334e5"
+  },
+  "generation62_weighted_index_tail": {
+    "generation": 62,
+    "run_id": "w39-recovery-20261211t0607z",
+    "claim_commit": "463bcbc358af80f04106ac377e6f12ad6141b9b2",
+    "heartbeat_commit": "4d1041da68d3a5205cf658c58407774822cd6213",
+    "parent": "bfe8e4d77d0862c035e7d107375149aac515fea9",
+    "scope": "written weighted dyadic splitting-index theorem; moving Catalan prefix T <= c L4^2/L5",
+    "result": {
+      "H": 40000,
+      "Tmax": 10,
+      "L": 4,
+      "Y": 220,
+      "inventory": {
+        "rows": 1623,
+        "scaleChecks": 28800,
+        "supportChecks": 4581342,
+        "weighted": 13322,
+        "splitCount": 576,
+        "maxJ": 189
+      },
+      "crt": {
+        "scenarios": 110,
+        "steps": 1320,
+        "skips": 0,
+        "checks": 2022240,
+        "stronger": 1320,
+        "maxRatio": 63
+      },
+      "status": "PASS"
+    },
+    "blobs": {
+      "README.md": "593eecd7baa23e563a1102a6b47fd3ce4049df49",
+      "verify.mjs": "e9a7915515c7979ef20d7748222686fb4a172ca0",
+      "result.json": "34553bddff7c8aa064e37d4bfcc94261fce0978a",
+      "RECEIPT.json": "3e52f426b0c3b7113e77c3b3741b6e1ea3cbdaab"
+    },
+    "limitations": [
+      "No full conjecture proof or disproof",
+      "Not Lean checked or independently analytically reviewed",
+      "Ineffective asymptotic threshold",
+      "Finite regressions do not validate analytic prime distribution estimates"
+    ],
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation62-weighted-index-tail/RECEIPT.json",
+    "receipt_blob": "3e52f426b0c3b7113e77c3b3741b6e1ea3cbdaab"
   }
 }
