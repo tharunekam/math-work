@@ -1,0 +1,15 @@
+# Capacity-saturated arbitrarily near-triangular rhombic grids
+
+2026-12-11 UTC; w57 generation 3. Written obstruction to a patch-only packing exchange, not a counterexample to Erdős 99. Uses Oler's packing inequality, as stated in Folkman and Graham, A packing inequality for compact convex subsets of the plane, Canad. Math. Bull. 12 (1969), 745–752, DOI 10.4153/CMB-1969-096-7: for compact convex K, maximum one-separated population <=2 area(K)/sqrt(3)+perimeter(K)/2+1.
+
+Let L>=160 be an integer, theta=pi/3+1/(10 L^2), u=(1,0), v=(cos theta,sin theta), and A_L={i u+j v: integers 0<=i,j<=L}. Set K_L=conv(A_L), n_L=(L+1)^2, D_L=diam(A_L)=L sqrt(2+2 cos theta). The last equality follows from convexity of the squared norm on the difference parallelogram, with cos theta positive. In particular L<=D_L<=2L.
+
+Every nonzero difference a u+b v with integer a,b has squared norm a^2+b^2+2ab cos theta >=a^2+b^2-|ab|. When both a,b are nonzero this lower bound is >=1 and the actual squared norm is strictly greater than it, since |cos theta|<1/2. Otherwise the squared norm is an integer square and equals one exactly for the four vectors +/-u,+/-v. The unit-contact graph is therefore a bipartite grid, so no exact unit triangle occurs. Each elementary rhombus has shorter diagonal |u-v|=2 sin(theta/2), strictly above one and at most 1+(theta-pi/3) by the mean-value theorem. Since theta-pi/3=1/(10L^2)<8/D_L, each 2 by 2 block of vertices gives a near-unit triangle with two exact unit sides. Take disjoint blocks with both lower indices even and <=L-1. The count floor((L+1)/2)^2 exceeds n_L/19 (indeed >=L^2/4 and L>=160). This also gives the same disjoint near-nonunit matching and rational denominator exclusion as the quantitative target, without global optimality.
+
+The stronger fact is that even removing ALL boundary constraints and ALL old sites, no one-separated packing in the entire closed patch K_L can have more than n_L points. Its area is L^2 sin theta, its perimeter is 4L, and Oler gives
+    q(K_L) <= L^2 sin theta / delta + 2L+1
+             = n_L + (L^2/delta)(sin theta-delta)
+             <= n_L+1/(10 delta)<n_L+1,
+where delta=sqrt(3)/2, using the mean-value theorem and delta>1/2. Integrality gives q(K_L)<=n_L, and A_L attains n_L. The excess can be taken arbitrarily smaller, retaining all conclusions. This obstruction holds even before the boundary cap penalty or any diameter-cover deletion cost is imposed.
+
+In fact A_L is explicitly NOT a global diameter minimizer: the square unit grid {0,...,L}^2 has exactly n_L sites and diameter sqrt(2)*L<D_L, since cos theta>0. It has minimum distance one. Thus the obstruction is to deducing a strict global competitor from mere existence of a large, clean, almost triangular patch by inserting strictly more points into that same patch. It does not refute a deformation involving exterior sites or an exchange changing the patch shape. In particular a positive lower bound on angular excess from genuine global optimality, or a compatible change in the hull, is still needed. No unrestricted theorem or native Lean result claimed.
