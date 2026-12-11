@@ -105,8 +105,9 @@ theorem jordan_even_finrank_ker_pow_of_square_shift {K V : Type*} [Field K]
   exact jordan_even_finrank_of_nilpotent_shift tr nr ha hn ht
 
 theorem jordan_five_nonsquare_two : ¬ IsSquare (2 : ZMod 5) := by
+  have h : ∀ x : ZMod 5, (2 : ZMod 5) ≠ x * x := by decide
   rintro ⟨x, hx⟩
-  fin_cases x <;> norm_num at hx
+  exact h x hx
 
 theorem jordan_five_block_obstruction (u v : ℕ) (hu : Even u) (hv : Even v) :
     Even (2 + 4 + u) ∧ ¬ Even (4 + 5 + v) := by
