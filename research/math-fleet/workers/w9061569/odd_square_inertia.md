@@ -33,3 +33,27 @@ If one family contains disjoint pairs ab and cd, each member of the second famil
 Otherwise each family is internally intersecting. The first is either a triangle (three pairs) or a star (>=3 distinct leaves). In the triangle case every pair hitting all three is one of those three, so the other two families coincide with the triangle, giving six occurrences of each label. In the star case any pair hitting all the first family's >=3 pairs must contain its center, giving at least nine occurrences of the center across the families. Both violate label capacity D-2=5. Hence rank three is impossible also at D=7.
 
 D=3 was excluded by the earlier support theorem. The earlier rank-two arguments handle D=5,7. Consequently at every possible D the saturated candidate needs rank(E)>=4 and nullity(X)>=4; at D>=9 its defect has at least two positive and two negative eigenvalues. At D=5 or 7 the new result excludes rank three, but does not claim the stronger inertia conclusion for rank >=4. No full saturated witness is known. No universal forbidden-order or comprehensive novelty claim.
+
+## 5. Stronger local certificate and a rank-dependent upper support bound
+
+Let w=min(n_+(E),n_-(E)), counting strictly positive and negative eigenvalues. For any high h, put T_h=N(h) intersect C and r_h=rank E[T_h,:]. The argument in section 2 generalizes: choose r_h independent rows of E[T_h,:], and r_h columns giving a nonsingular cross block U. These columns lie outside T_h since E[T_h,T_h]=0. The resulting principal 2r_h block [[0,U],[U^T,V]] has r_h eigenvalues of each sign by the same quadratic-form substitution. Thus r_h<=w.
+
+In fact some high h must have r_h>=2, at EVERY possible odd D. Suppose instead all r_h<=1. Each high neighbor of a supported i then contains only supported rows proportional to E_i, and their sum vanishes. The same distinct-opposite-neighbor argument forces every proportionality class to have at least a vertices of each sign, without requiring that all globally zero-adjacent pairs be proportional. For D>=9 choose any two classes having a nonzero mutual entry (some exist as E!=0), orient signs so positive groups cross positively, and the two-family label contradiction from section 3 applies. At D=5 or 7, the cardinality bound floor(|C|/(2a)) is respectively 2 or 3, so E would have rank at most 2 or 3, contradicting the previous rank-two and new rank-three exclusions. Hence an actual high vertex contains two independent zero-adjacent defect rows. The inertia conclusion n_+,n_- >=2 consequently holds at ALL remaining D, not only D>=9. Its high neighborhood has at least three supported C vertices because its nonzero rows sum to zero.
+
+There is also an exact complementary upper support bound. Each high-neighborhood T_h has pairwise disjoint label sets: any distinct i,j in T_h have L_ij=0 (shared high neighbor) and E_ij=0 by section 1, so R-column inner product is zero. For every column j of E[T_h,:], the sum of its positive entries is therefore at most the two labels of j, hence at most 2. The sum of the negative entries is the opposite by XE=0, and every negative entry is -1. The column has at most four nonzero coordinates (at most two positive and at most two negative). Choose r_h columns forming a basis of E[T_h,:]. Their union of supports includes every nonzero row, giving
+
+    |T_h intersect Z| <= 4 r_h <= 4w.
+
+Sum over all high h. Every supported C vertex has at least a high neighbors, and |H|=aD. Consequently
+
+    a |Z| <= sum_h |T_h intersect Z| <= 4w aD,
+    |Z| <= 4wD.
+
+This is complementary to the prior lower bound |Z|>=D+ceil(a/4), and restricts bounded-inertia witnesses to linear support. In particular w=2 forces at most 8 supported low neighbors per high vertex and at most 8D supported low vertices globally.
+
+Call a middle label heavy if it occurs on at least ceil((a+2)/2) supported vertices. Each supported vertex i has >=a distinct positive neighbors by the earlier high-cover argument, and every such neighbor shares one of its two labels. If the two supported label counts are z_b,z_c, then z_b+z_c-2>=a, so at least one label of i is heavy. Since the total of the supported label counts is 2|Z|, the number b of heavy labels satisfies
+
+    b ceil((a+2)/2) <= 2|Z| <= 8wD,
+    b <= 16wD/(a+2) < 32w.
+
+Thus all supported rows meet a set of at most 32w-1 middle labels. For w=2, at most 63 middle labels cover the entire defect support. This conclusion is necessary for actual saturated graphs; it neither excludes all rank-four patterns nor proves the root.
