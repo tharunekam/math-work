@@ -49,8 +49,11 @@ theorem odd_rank_small_negative_square {ι : Type*} [Fintype ι]
     (huv : (∑ i : ι,u i*v i)=16)
     (hz : (∑ i : ι,u i-v i)=0)
     (hsym : ∀ i j, B i j=B j i)
-    (hact : ∀ i, (∑ j : ι, B i j*(∑ k : ι, B j k*(u k-v k))) =
-      7*(u i-v i)+(∑ k : ι,u k-v k)+u i*(∑ k : ι,v k*(u k-v k))+v i*(∑ k : ι,u k*(u k-v k))) : False := by
+    (hact : ∀ i : ι,
+      Finset.univ.sum (fun j : ι => B i j * Finset.univ.sum (fun k : ι => B j k * (u k - v k))) =
+      7 * (u i - v i) + Finset.univ.sum (fun k : ι => u k - v k) +
+      u i * Finset.univ.sum (fun k : ι => v k * (u k - v k)) +
+      v i * Finset.univ.sum (fun k : ι => u k * (u k - v k))) : False := by
   classical
   have hU : (∑ i : ι,u i*(u i-v i))=10 := by
     calc
