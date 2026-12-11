@@ -11155,3 +11155,305 @@ theorem coupledTransversal_transport (Q F p r d₁ d₂ : ℕ)
   ring
 
 end Fleet661
+
+
+namespace Fleet661
+
+theorem context_mixed_target_forces_norm_eq (p q p' q' c l : ℝ)
+    (hl : l ≠ 0) (hdisc : p' = l^2*q)
+    (hconstant : p' = l*(p-c)) (hleading : q'-c = l*q) :
+    q'=p := by
+  have h : l*(l*q-(p-c)) = 0 := by
+    linear_combination hconstant - hdisc
+  rcases mul_eq_zero.mp h with h0 | h0
+  · exact (hl h0).elim
+  · linarith
+
+theorem context_mixed_varying_target_ratio (p q p' q' c c' l : ℝ)
+    (hl : l ≠ 0) (hdisc : p'*c' = l^2*c*q)
+    (hconstant : p' = l*(p-c)) (hleading : q'-c' = l*q) :
+    q'*c=p*c' := by
+  have h : l*((p-c)*c'-l*c*q)=0 := by
+    linear_combination hdisc - c'*hconstant
+  rcases mul_eq_zero.mp h with h0 | h0
+  · exact (hl h0).elim
+  · linear_combination -h0 + c*hleading
+
+end Fleet661
+
+
+namespace Fleet661
+theorem context_circle_eliminate (a b c d A B C D x y : ℝ)
+    (h : a * (x^2+y^2) + b*x + c*y + d = 0)
+    (h' : A * (x^2+y^2) + B*x + C*y + D = 0) :
+    (a*B-A*b)*x + (a*C-A*c)*y + (a*D-A*d) = 0 := by
+  linear_combination a*h' - A*h
+
+theorem context_mixed_target_square (p q r l : ℝ)
+    (hl : l ≠ 0) (hdisc : r = l^2*q) (hconstant : r = l*(p-4)) :
+    r*q = (p-4)^2 := by
+  have h : l * (l*q-(p-4)) = 0 := by
+    linear_combination hconstant - hdisc
+  have h' : l*q = p-4 := by
+    rcases mul_eq_zero.mp h with h0 | h0
+    · exact (hl h0).elim
+    · linarith
+  calc
+    r*q = (l*q)^2 := by rw [hdisc]; ring
+    _ = (p-4)^2 := by rw [h']
+end Fleet661
+
+
+namespace Fleet661
+theorem context_product_component_dvd (p a b c d : ℤ)
+    (hR : p ∣ a*c+b*d) (hI : p ∣ a*d-b*c) :
+    p ∣ a*(c^2+d^2) ∧ p ∣ b*(c^2+d^2) ∧
+    p ∣ c*(a^2+b^2) ∧ p ∣ d*(a^2+b^2) := by
+  obtain ⟨u,hu⟩ := hR
+  obtain ⟨v,hv⟩ := hI
+  refine ⟨⟨c*u+d*v,?_⟩,⟨d*u-c*v,?_⟩,⟨a*u-b*v,?_⟩,⟨b*u+a*v,?_⟩⟩
+  · linear_combination c*hu+d*hv
+  · linear_combination d*hu-c*hv
+  · linear_combination a*hu-b*hv
+  · linear_combination b*hu+a*hv
+
+theorem repeated_context_mixed_norm (a b c d : ℝ) :
+    ((3*a-2*b+c-2*d)^2+(2*a+3*b+2*c+d)^2 - 8*(a^2+b^2)) =
+    ((2*a-b+2*c-3*d)^2+(a+2*b+3*c+2*d)^2 - 8*(c^2+d^2)) := by
+  ring
+end Fleet661
+
+
+namespace Fleet661
+
+theorem fixedContextRank_circle_expansion (a b x y R : ℝ) :
+    (x-a)^2+(y-b)^2=R ↔ x^2+y^2-2*(a*x+b*y)=R-a^2-b^2 := by
+  constructor <;> intro h <;> nlinarith only [h]
+
+theorem fixedContextRank_cancel_norm (a b x y : ℝ)
+    (hn : x^2+y^2 ≠ 0)
+    (hr : x^2+y^2=a*x+b*y) (hi : b*x=a*y) :
+    x=a ∧ y=b := by
+  have h₁ : x*(x-a)+y*(y-b)=0 := by nlinarith only [hr]
+  have h₂ : x*(y-b)-y*(x-a)=0 := by nlinarith only [hi]
+  have hx : (x^2+y^2)*(x-a)=0 := by
+    linear_combination x*h₁-y*h₂
+  have hy : (x^2+y^2)*(y-b)=0 := by
+    linear_combination y*h₁+x*h₂
+  exact ⟨sub_eq_zero.mp ((mul_eq_zero.mp hx).resolve_left hn),
+    sub_eq_zero.mp ((mul_eq_zero.mp hy).resolve_left hn)⟩
+
+theorem fixedContextRank_first_diagonal (m e : ℕ)
+    (hm : 0<m) (he : e<2*m) :
+    ∃ k l : ℕ, k<m ∧ l≤m ∧ e+k=m-1+l := by
+  by_cases h : e≤m-1
+  · exact ⟨m-1-e,0,by omega,by omega,by omega⟩
+  · exact ⟨0,e-(m-1),by omega,by omega,by omega⟩
+
+theorem fixedContextRank_second_diagonal (m e : ℕ)
+    (hm : 0<m) (he : e<2*m) :
+    ∃ k l : ℕ, k≤m ∧ l<m ∧ e+k=m+l := by
+  by_cases h : e≤m
+  · exact ⟨m-e,0,by omega,by omega,by omega⟩
+  · exact ⟨0,e-m,by omega,by omega,by omega⟩
+
+end Fleet661
+
+
+namespace Fleet661
+
+theorem fixedContextRank_residual_product (x y a b : ℤ) :
+    (x*a-y*b)^2+(x*b+y*a)^2=(x^2+y^2)*(a^2+b^2) := by
+  ring
+
+theorem fixedContextRank_changed_row_dvd (p F G R S : ℕ)
+    (hp : Nat.Prime p) (hEq : F*R=G*S) (hG : p∣G) (hF : ¬p∣F) :
+    p∣R := by
+  have hd : p ∣ G*S := dvd_mul_of_dvd_left hG S
+  rw [← hEq] at hd
+  exact (hp.dvd_mul.mp hd).resolve_left hF
+
+theorem fixedContextRank_norm_sum_bound (x y a b : ℝ) :
+    (x+a)^2+(y+b)^2 ≤ 2*(x^2+y^2)+2*(a^2+b^2) := by
+  nlinarith [sq_nonneg (x-a),sq_nonneg (y-b)]
+
+theorem fixedContextRank_two_term_square (x y : ℝ) :
+    (x+y)^2 ≤ 2*x^2+2*y^2 := by
+  nlinarith [sq_nonneg (x-y)]
+
+end Fleet661
+
+
+namespace Fleet661
+
+theorem independentContexts_norm_product (x y a b : ℤ) :
+    (x*a-y*b)^2+(x*b+y*a)^2=(x^2+y^2)*(a^2+b^2) := by ring
+
+theorem independentContexts_corner_exponents (m k l : ℕ)
+    (hk : k ≤ 2*m) (hl : l ≤ 2*m) :
+    min m (m+l) + min (2*m) (2*m-k) = 3*m-k ∧
+    min (2*m) (2*m-l) + min m (m+k) = 3*m-l := by
+  omega
+
+theorem independentContexts_corner_decode (m k l k' l' : ℕ)
+    (hk : k ≤ m) (hl : l ≤ m) (hk' : k' ≤ m) (hl' : l' ≤ m)
+    (h₁ : 3*m-k = 3*m-k') (h₂ : 3*m-l = 3*m-l') :
+    k=k' ∧ l=l' := by omega
+
+theorem independentContexts_cancel_residual (a b r : ℕ)
+    (hr : 0 < r) (h : a*r=b*r) : a=b := by
+  exact (Nat.mul_right_cancel_iff_of_pos hr).mp h
+
+end Fleet661
+
+
+namespace Fleet661
+
+theorem diagonalContext_min_sum (m k l : ℤ) :
+    min k l + min (m-k) (m-l) = m - |k-l| := by
+  rcases le_total k l with h | h
+  · rw [min_eq_left h, min_eq_right (by omega : m-l ≤ m-k),
+        abs_of_nonpos (sub_nonpos.mpr h)]
+    ring
+  · rw [min_eq_right h, min_eq_left (by omega : m-k ≤ m-l),
+        abs_of_nonneg (sub_nonneg.mpr h)]
+    ring
+
+theorem shiftedDifference_skim (x y t X Y : ℝ)
+    (hx : x < X) (hy : y < Y) :
+    |x-y-t| < |X-y-t| ∨ |x-y-t| < |x-Y-t| := by
+  by_cases h : 0 ≤ x-y-t
+  · left
+    rw [abs_of_nonneg h, abs_of_nonneg (by linarith : 0 ≤ X-y-t)]
+    linarith
+  · right
+    rw [abs_of_nonpos (by linarith : x-y-t ≤ 0),
+        abs_of_nonpos (by linarith : x-Y-t ≤ 0)]
+    linarith
+
+theorem diagonalContext_circle_real_fiber (x y y' r : ℝ)
+    (h : x^2+y^2=r) (h' : x^2+y'^2=r) :
+    y=y' ∨ y= -y' := by
+  have hm : (y-y')*(y+y')=0 := by nlinarith
+  rcases mul_eq_zero.mp hm with hm | hm
+  · left
+    linarith
+  · right
+    linarith
+
+theorem diagonalContext_norm_scale (Q R : ℝ) (m : ℕ)
+    (hQ : 0 < Q) :
+    Real.sqrt (Q^m*R) = Real.sqrt (Q^m)*Real.sqrt R := by
+  exact Real.sqrt_mul (pow_nonneg hQ.le m) R
+
+end Fleet661
+
+
+namespace Fleet661
+
+theorem maskSignature_sum (k l K L : ℤ) :
+    (min l L - max k K) + (min k K - max l L) =
+      -(|k-K| + |l-L|) := by
+  rcases le_total k K with hk | hk <;> rcases le_total l L with hl | hl
+  · rw [min_eq_left hl, max_eq_right hk, min_eq_left hk, max_eq_right hl,
+        abs_of_nonpos (sub_nonpos.mpr hk), abs_of_nonpos (sub_nonpos.mpr hl)]
+    ring
+  · rw [min_eq_right hl, max_eq_right hk, min_eq_left hk, max_eq_left hl,
+        abs_of_nonpos (sub_nonpos.mpr hk), abs_of_nonneg (sub_nonneg.mpr hl)]
+    ring
+  · rw [min_eq_left hl, max_eq_left hk, min_eq_right hk, max_eq_right hl,
+        abs_of_nonneg (sub_nonneg.mpr hk), abs_of_nonpos (sub_nonpos.mpr hl)]
+    ring
+  · rw [min_eq_right hl, max_eq_left hk, min_eq_right hk, max_eq_left hl,
+        abs_of_nonneg (sub_nonneg.mpr hk), abs_of_nonneg (sub_nonneg.mpr hl)]
+    ring
+
+theorem maskSignature_diff (k l K L : ℤ) :
+    (min l L - max k K) - (min k K - max l L) = (l-k)+(L-K) := by
+  rcases le_total k K with hk | hk <;> rcases le_total l L with hl | hl
+  · rw [min_eq_left hl, max_eq_right hk, min_eq_left hk, max_eq_right hl]
+    ring
+  · rw [min_eq_right hl, max_eq_right hk, min_eq_left hk, max_eq_left hl]
+    ring
+  · rw [min_eq_left hl, max_eq_left hk, min_eq_right hk, max_eq_right hl]
+    ring
+  · rw [min_eq_right hl, max_eq_left hk, min_eq_right hk, max_eq_left hl]
+    ring
+
+theorem maskSignature_strict_ne_equal (x y e f : ℤ)
+    (h : x+y ≤ -2) (he : 0 ≤ e+f) : (x,y) ≠ (e,f) := by
+  intro hEq
+  have h₁ := congrArg Prod.fst hEq
+  have h₂ := congrArg Prod.snd hEq
+  change x = e at h₁
+  change y = f at h₂
+  omega
+
+theorem maskSignature_triangle (a b X Y : ℤ)
+    (ha : 1 ≤ a) (hb : 1 ≤ b) (hx : 0 ≤ X) (hy : 0 ≤ Y)
+    (hs : X+Y ≤ a+b-2) :
+    ∃ k K l L : ℤ, 0 ≤ k ∧ k < K ∧ K ≤ a ∧ 0 ≤ l ∧ l < L ∧ L ≤ b ∧
+      l-K = X-a ∧ k-L = Y-b := by
+  refine ⟨min Y (a-1), a-X+min X (b-1), min X (b-1), b-Y+min Y (a-1), ?_⟩
+  rcases le_total X (b-1) with hX | hX <;> rcases le_total Y (a-1) with hY | hY
+  · simp only [min_eq_left hX, min_eq_left hY]
+    omega
+  · simp only [min_eq_left hX, min_eq_right hY]
+    omega
+  · simp only [min_eq_right hX, min_eq_left hY]
+    omega
+  · simp only [min_eq_right hX, min_eq_right hY]
+    omega
+
+end Fleet661
+
+
+namespace Fleet661
+
+/-- Actual Cartesian mixed squared norm in opposite Gaussian ideals. -/
+theorem productResidue_norm_expansion (a b x y u v : ℤ) :
+    ((a*x-b*y)-(a*u+b*v))^2+((a*y+b*x)-(a*v-b*u))^2 =
+      (a^2+b^2)*(x^2+y^2+u^2+v^2)-
+      2*((a^2-b^2)*(x*u+y*v)-2*a*b*(y*u-x*v)) := by
+  ring
+
+/-- Coordinates of the explicit conjugate-ideal divisibility witness. -/
+theorem productResidue_congruence_coordinates (a b t x y : ℤ) :
+    (a^2+b^2)*t-((a^2-b^2)*x-2*a*b*y) =
+      a*(a*t-a*x+b*y)+b*(b*t+a*y+b*x) ∧
+    (a^2-b^2)*y+2*a*b*x =
+      a*(b*t+a*y+b*x)-b*(a*t-a*x+b*y) := by
+  constructor <;> ring
+
+/-- A sum and product recover an unordered integer norm pair. -/
+theorem productResidue_sum_product (r s r' s' : ℤ)
+    (hs : r+s=r'+s') (hp : r*s=r'*s') :
+    (r=r' ∧ s=s') ∨ (r=s' ∧ s=r') := by
+  have hz : (r-r')*(r-s')=0 := by
+    linear_combination r*hs-hp
+  rcases mul_eq_zero.mp hz with hz | hz
+  · left
+    constructor <;> omega
+  · right
+    constructor <;> omega
+
+/-- Nonzero quotient norm gives the ideal's Euclidean spacing. -/
+theorem productResidue_spacing (a b u v : ℤ) (h : 1≤u^2+v^2) :
+    a^2+b^2 ≤ (a*u+b*v)^2+(a*v-b*u)^2 := by
+  calc
+    a^2+b^2 = (a^2+b^2)*1 := by ring
+    _ ≤ (a^2+b^2)*(u^2+v^2) := mul_le_mul_of_nonneg_left h (by positivity)
+    _ = _ := by ring
+
+/-- Equality of the three homogeneous quadratic coefficients recovers the cell data. -/
+theorem productResidue_coeff_decode (L L' x x' y y' : ℤ)
+    (ha : L+2*x=L'+2*x') (hb : L-2*x=L'-2*x')
+    (hc : -4*y= -4*y') : L=L' ∧ x=x' ∧ y=y' := by
+  omega
+
+/-- The real-product branch scales the whole attained label. -/
+theorem productResidue_central_scale (L x a b : ℤ) :
+    L*(a^2+b^2)+2*x*(a^2+b^2)=(L+2*x)*(a^2+b^2) := by
+  ring
+
+end Fleet661
