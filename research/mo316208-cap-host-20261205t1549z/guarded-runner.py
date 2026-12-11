@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="e9b1121c865719696c093bc6d56de0b765143fa0"
+BASE="f613a01af758077ef8caa438558289237c3ac272"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261210-neutral-forest-repair-37/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261210-pole-exchange-38/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261210-pole-exchange-38"
+RUN="mo316208-cap-auto-20261210-multipole-exchange-39"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -77,12 +77,12 @@ def guard(ops,legacy,now,claim):
         own_runs=api("actions/runs?branch="+urllib.parse.quote(support_this.removeprefix("refs/heads/"),safe="")+"&per_page=30")["workflow_runs"]
         if any(w["status"]!="completed" and str(w["id"])!=os.environ["GITHUB_RUN_ID"] for w in own_runs):
             raise RuntimeError("Overlapping same-host continuation")
-        if not any(w["id"]==48660344187 and w["head_sha"]=="f933262d2ff6d8ec452c5bc4da60e9afa0ab62e6" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
+        if not any(w["id"]==48670854111 and w["head_sha"]=="9f21046139cf90afddecc980795c20e098a2ad82" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=37 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=38 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -443,13 +443,35 @@ with tempfile.TemporaryDirectory() as work:
         assert sha((latest37/"guarded-runner.py").read_bytes())==r["source_sha256"]=="33774814c2d9215f3eecb8274797748d7f195b878bc5430f441b7c7aaed1e9b8"
         assert r["model_sha256"]==prior_core[r["C"]]["model_sha256"]
         assert r["forest_selected"]=={106:67,110:72}[r["C"]]
+    # Bind the exact last candidate receipts and every attempted local model.
+    latest38=root/"cap-search"/"successor-20261210-pole-exchange-38"
+    last38=json.loads((latest38/"results.json").read_text())
+    assert len(last38)==2 and {r["C"] for r in last38}=={106,110}
+    for r in last38:
+        stem=latest38/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["repair_status"]=="SKIPPED_UNCHANGED_INCUMBENT"
+        assert r["forest_exact_verified"] and not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        assert r["forest_selected"]==prior_forest[r["C"]]["forest_selected"]=={106:67,110:72}[r["C"]]
+        assert r["forest_selected_sha256"]==prior_forest[r["C"]]["forest_selected_sha256"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".exchange.json","exchange_sha256"),(".forest.selected.json","forest_selected_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest38/"guarded-runner.py").read_bytes())==r["source_sha256"]=="0783de9bd2c86429c1298cf7fe82c64d79bf8d81628cebea5243e0968d580a80"
+        assert r["model_sha256"]==prior_forest[r["C"]]["model_sha256"]
+        audit=json.loads(stem.with_suffix(".exchange.json").read_text())
+        assert audit["original"]==audit["final"]==r["forest_selected"] and not audit["greedy"] and len(audit["attempts"])==5
+        for a in audit["attempts"]:
+            assert a["status"] in ("UNKNOWN","INFEASIBLE") and a["before"]==a["after"]==r["forest_selected"]
+            assert sha(stem.with_suffix(f'.exchange-{a["round"]}.pb').read_bytes())==a["model_sha256"]
+            prior_model_hashes.add(a["model_sha256"])
+    prior_forest={r["C"]:r for r in last38}
     binary=tmp/"row_dlx"
     subprocess.run([sys.executable,"-c","import numpy, scipy; print(numpy.__version__,scipy.__version__)"],check=True,env=env)
     subprocess.run([sys.executable,"-m","pip","install","ortools==9.15.6755"],check=True,env=env,timeout=150)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261210-pole-exchange-38"
+        out=root/"cap-search"/"successor-20261210-multipole-exchange-39"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -2100,7 +2122,7 @@ with tempfile.TemporaryDirectory() as work:
             if monotonic()-begin>850:break
             C,s,z,core=(x[k] for k in ("C","shift","sink","core_id"))
             mask=0;dest=out/f"unfixed-C{C}-core{core}"
-            info=dict(**x,mask=mask,solver="Exact pole-balanced exchanges and localized forest augmentation",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
+            info=dict(**x,mask=mask,solver="Exact simultaneous two- and three-pole neutral-row exchanges",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
             t0=monotonic();stage="build"
             try:
                 comp,nc,starts,ends,outs,ins=native.phys.free_chains(C,s,z,core)
@@ -2503,7 +2525,7 @@ with tempfile.TemporaryDirectory() as work:
                 # pole that shares an out/in slot with it preserves pole neutrality
                 # and degree <=1. Replay also checks the contracted forest.
                 prior=prior_forest[C]
-                priorstem=latest37/f'unfixed-C{C}-core{core}'
+                priorstem=latest38/f'unfixed-C{C}-core{core}'
                 old=json.loads(priorstem.with_suffix(".forest.selected.json").read_text())
                 assert old["fixed"]==json.loads(json.dumps(fixed))
                 arc_index={tuple(e):i for i,e in enumerate(arcs)}
@@ -2545,79 +2567,114 @@ with tempfile.TemporaryDirectory() as work:
                             candidates.append((gain,hits,tuple(sorted(affected)),tuple(sorted(rr)),removed))
                     candidates.sort(key=lambda x:(-x[0],-x[1],len(x[2]),x[2],x[3]))
                     return candidates
+                # Two neutral rows can be profitable together even when
+                # neither single move is profitable: charge shared evictions once.
+                # Search bounded pole-diverse candidate pools. Every inserted row
+                # is complete and at a distinct pole; disjoint slots are mandatory.
+                def bits(ids):
+                    mask=0
+                    for i in ids:mask|=1<<i
+                    return mask
+                def mask_ids(mask):
+                    while mask:
+                        bit=mask&-mask
+                        yield bit.bit_length()-1
+                        mask^=bit
                 exchange_log=[]
-                # Strictly increasing cardinality means termination, without any
-                # claim about all possible exchanges or a global optimum.
-                for iteration in range(20):
-                    renew_if_due()
-                    improved=False
-                    for gain,hits,affected,rr,removed in ranked_rows(incumbent):
-                        if gain<=0:break
-                        candidate=(incumbent-removed)|set(rr)
-                        assert len(candidate)==len(incumbent)+gain
-                        try:verified_forest(candidate)
-                        except AssertionError:continue
-                        exchange_log.append(dict(iteration=iteration,gain=gain,affected_poles=affected,added=rr,removed=sorted(removed),size=len(candidate)))
-                        incumbent=candidate;improved=True;break
-                    if not improved:break
-                # Local exact augmentation: release all choices at selected
-                # poles, freeze entire neutral rows elsewhere. Each model
-                # demands strictly greater cardinality; it may delete, replace,
-                # or add rows at any unlocked pole. Budget failure is diagnostic.
                 attempts=[]
-                seen=set()
-                for round_id in range(5):
-                    if len(incumbent)==len(rt):break
+                pool_limit=1024
+                beam_limit=192
+                out_slot={a:i for i,a in enumerate(rt)}
+                in_slot={b:i for i,b in enumerate(rh)}
+                def row_pool(cur):
+                    ranked=ranked_rows(cur)
+                    selected=ranked[:256]
+                    used={r[3] for r in selected}
+                    per=collections.defaultdict(collections.deque)
+                    for r in ranked[256:]:
+                        per[pole_of[r[3][0]]].append(r)
+                    while len(selected)<pool_limit and per:
+                        for S in sorted(tuple(per)):
+                            if len(selected)>=pool_limit:break
+                            r=per[S].popleft()
+                            if not per[S]:del per[S]
+                            if r[3] not in used:selected.append(r);used.add(r[3])
+                    pool=[]
+                    for gain,hits,affected,rr,removed in selected:
+                        tails=bits(out_slot[arcs[i][0]] for i in rr)
+                        heads=bits(in_slot[arcs[i][1]] for i in rr)
+                        assert tails.bit_count()==heads.bit_count()==len(rr)
+                        pool.append((pole_of[rr[0]],tails,heads,bits(rr),bits(removed),len(rr),hits))
+                    return pool
+                def try_move(cur,rows):
+                    if len({r[0] for r in rows})!=len(rows):return None
+                    tails=heads=add=remove=0
+                    count=0
+                    for S,T,H,A,R,n,hits in rows:
+                        if T&tails or H&heads:return None
+                        tails|=T;heads|=H;add|=A;remove|=R;count+=n
+                    gain=count-remove.bit_count()
+                    if gain<=0:return None
+                    candidate=(cur-set(mask_ids(remove)))|set(mask_ids(add))
+                    assert len(candidate)==len(cur)+gain
+                    try:verified_forest(candidate)
+                    except AssertionError:return None
+                    return candidate,gain,list(mask_ids(add)),list(mask_ids(remove))
+                # Exact small controls: a common eviction is charged once;
+                # conflicting slots or repeated poles cannot be combined.
+                assert (bits([0,1])|bits([1,2])).bit_count()==3
+                assert (bits([1,2])&bits([2,3]))==bits([2])
+                for iteration in range(12):
                     renew_if_due()
-                    ranked=ranked_rows(incumbent)
-                    used_out={arcs[i][0] for i in incumbent}
-                    used_in={arcs[i][1] for i in incumbent}
-                    # Start from high-gain catalogue moves; diversify the window.
-                    # Include fallback poles with direct incidence on holes.
-                    hole_scores=collections.Counter()
-                    for i,(a,b) in enumerate(arcs):
-                        if a not in used_out or b not in used_in:
-                            hole_scores[pole_of[i]]+=(a not in used_out)+(b not in used_in)
-                    limit=18+6*round_id
-                    unlocked=set()
-                    for gain,hits,affected,rr,removed in ranked[round_id*25:]:
-                        if len(unlocked|set(affected))>limit:continue
-                        unlocked.update(affected)
-                        if len(unlocked)>=limit:break
-                    for q,n_hit in sorted(hole_scores.items(),key=lambda x:(-x[1],x[0])):
-                        if catalogues[q] is None and q not in unlocked:unlocked.add(q)
-                        if len(unlocked)>=limit+8:break
-                    key=(tuple(sorted(incumbent)),tuple(sorted(unlocked)))
-                    if key in seen:continue
-                    seen.add(key)
-                    local=forest.clone()
-                    lv=[local.get_bool_var_from_proto_index(v.index) for v in fv]
-                    for i,v in enumerate(lv):
-                        if pole_of[i] not in unlocked:local.add(v==int(i in incumbent))
-                        local.add_hint(v,int(i in incumbent))
-                    local.add(sum(lv)>=len(incumbent)+1)
-                    local.maximize(sum(lv))
-                    assert not local.validate(),local.validate()
-                    lp=dest.with_suffix(f".exchange-{round_id}.pb")
-                    assert local.export_to_file(str(lp))
-                    model_hash=sha(lp.read_bytes())
-                    assert model_hash not in prior_model_hashes
-                    prior_model_hashes.add(model_hash)
-                    partial_solver=cp.CpSolver()
-                    partial_solver.parameters.max_time_in_seconds=16
-                    partial_solver.parameters.num_search_workers=4
-                    partial_solver.parameters.random_seed=316208+C*10+core+round_id
-                    local_status=partial_solver.solve(local)
-                    assert local_status!=cp.MODEL_INVALID,partial_solver.solution_info()
-                    attempt=dict(round=round_id,unlocked_poles=sorted(unlocked),before=len(incumbent),model_sha256=model_hash,status=partial_solver.status_name(local_status),response=partial_solver.response_stats())
-                    if local_status in (cp.FEASIBLE,cp.OPTIMAL):
-                        candidate={i for i,v in enumerate(lv) if partial_solver.value(v)}
-                        verified_forest(candidate)
-                        assert len(candidate)>len(incumbent)
-                        assert all((i in candidate)==(i in incumbent) for i in range(len(arcs)) if pole_of[i] not in unlocked)
+                    pool=row_pool(incumbent)
+                    before=len(incumbent)
+                    pairs=[]
+                    pair_checks=triple_checks=0
+                    best=None
+                    for i,r in enumerate(pool):
+                        if i%32==0:renew_if_due()
+                        S,T,H,A,R,n,hits=r
+                        for j in range(i+1,len(pool)):
+                            q=pool[j]
+                            if S==q[0] or T&q[1] or H&q[2]:continue
+                            pair_checks+=1
+                            gain=n+q[5]-(R|q[4]).bit_count()
+                            pairs.append((gain,hits+q[6],i,j))
+                    pairs.sort(key=lambda p:(-p[0],-p[1],p[2],p[3]))
+                    for gain,hits,i,j in pairs:
+                        if gain<=0:break
+                        best=try_move(incumbent,[pool[i],pool[j]])
+                        if best is not None:break
+                    arity=2
+                    if best is None:
+                        # Retain diverse intermediate pairs, including loss-making
+                        # pairs; a third row can share their eviction cost.
+                        beam=[];seen_evictions=set()
+                        for gain,hits,i,j in pairs:
+                            r,q=pool[i],pool[j]
+                            k=(r[4]|q[4],r[0],q[0])
+                            if k in seen_evictions:continue
+                            seen_evictions.add(k);beam.append((i,j))
+                            if len(beam)>=beam_limit:break
+                        arity=3
+                        for b,(i,j) in enumerate(beam):
+                            if b%16==0:renew_if_due()
+                            r,q=pool[i],pool[j]
+                            T=r[1]|q[1];H=r[2]|q[2];R=r[4]|q[4];n=r[5]+q[5]
+                            for k,z in enumerate(pool):
+                                if z[0] in (r[0],q[0]) or T&z[1] or H&z[2]:continue
+                                triple_checks+=1
+                                if n+z[5]<=(R|z[4]).bit_count():continue
+                                best=try_move(incumbent,[r,q,z])
+                                if best is not None:break
+                            if best is not None:break
+                    if best is not None:
+                        candidate,gain,added,removed=best
+                        exchange_log.append(dict(iteration=iteration,arity=arity,gain=gain,added=added,removed=removed,size=len(candidate)))
                         incumbent=candidate
-                    attempt["after"]=len(incumbent)
-                    attempts.append(attempt)
+                    attempts.append(dict(iteration=iteration,pool=len(pool),compatible_pairs=pair_checks,compatible_triples=triple_checks,before=before,after=len(incumbent),pool_limit=pool_limit,beam_limit=beam_limit))
+                    if best is None or len(incumbent)==len(rt):break
+                # All bounds are candidate-search budgets, not exclusions.
                 audit=dest.with_suffix(".exchange.json")
                 audit.write_text(json.dumps(dict(original=len(original),final=len(incumbent),greedy=exchange_log,attempts=attempts),indent=2)+"\n")
                 partial=verified_forest(incumbent)
@@ -2688,11 +2745,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_pole_exchange_results"]="cap-search/successor-20261210-pole-exchange-38/results.json"
+        state["latest_multipole_exchange_results"]="cap-search/successor-20261210-multipole-exchange-39/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="Review the exact pole-exchange receipts, improved neutral forests and hole sets. If incomplete, examine multi-pole alternating exchanges or disjoint new cap geometries rather than repeat a model. Diagnostic results are not formal exclusions."
+        state["next"]="Review simultaneous multipole exchanges and exact incumbent replay. If incomplete, investigate disjoint new geometries or a different catalogue decomposition rather than rerun unchanged models. Diagnostic results are not formal exclusions."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Pole-balanced augmentation of verified neutral forests\n\nGeneration 37 supplied 67/87 and 72/91 exact neutral arcs with exact full-overlap repairs UNKNOWN. Whole-pole replacement deletes the incumbent row at the inserted pole and all incumbent pole rows with a competing tail or head. This preserves exact neutrality and degree bounds; every accepted exchange is independently checked by Fraction arithmetic and union-find. Strictly positive gain is required. Five distinct localized exact partial-forest searches release whole poles and require cardinality improvement; each model is hashed, and no duplicate model is solved. Only a changed incumbent triggers a complete overlap repair with all original exact constraints. Diagnostic outcomes are not formal exclusions. No independent external review is claimed.\n\n"+json.dumps(dict(chosen=chosen,forest_controls=forest_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Simultaneous multipole neutral-forest exchanges\n\nGeneration 38 left both exact partial forests unchanged at 67/87 and 72/91 arcs. Insert two or three complete neutral rows at distinct poles with disjoint incoming and outgoing slots, evicting each conflicting incumbent pole in its entirety once. The gain is total inserted arcs minus the cardinality of the union of evictions. Shared evictions can make a combination profitable even when its individual moves lose arcs. A bounded pole-diverse pool (1024 rows), a diverse beam (192 pairs), and at most twelve strict improvements per width are candidate-finding limits only. Every accepted move is replayed with exact rational and forest checks. No unchanged local solver model is repeated; only an improved incumbent triggers a distinct exact full overlap repair. No independent external review is claimed.\n\n"+json.dumps(dict(chosen=chosen,forest_controls=forest_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -2714,7 +2771,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Search pole-balanced neutral forest augmenting exchanges")
+        git(research,"commit","-q","-m","Search simultaneous multipole neutral forest exchanges")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
