@@ -42,12 +42,67 @@ def negative_cuts(Y):
             sorted(out.items(), key=lambda kv: (-kv[1], max(abs(x) for x in kv[0])))[:12]]
 
 
+def priced_capacity_split(e, Y, bound):
+    """Expose a cheap lifted half even when it is not cheapest at the mean.
+
+    A missing single capacity is preferred, since one child immediately admits
+    that new half. These numerical scores select only an exhaustive halfspace
+    split; the final exact verifier still authenticates every closed leaf.
+    """
+    mean = Y.sum(axis=1)
+    sums = B @ mean
+    prices = (((B @ (A*Y))*B).sum(axis=1)[:, None]
+              - 2*(B*(B @ Y)) @ A + (B*mean) @ A)
+    eligible = ((B == 0) & (sums[:, None] <= .5+1e-7)
+                & (sums[:, None]+mean[None, :] >= .5-1e-7)
+                & (prices < bound-1e-6))
+    flat = np.flatnonzero(eligible)
+    flat = flat[np.argsort(prices.ravel()[flat])][:160]
+    eye = np.eye(n, dtype=int)
+    ranges, choices = {}, []
+    for k in flat:
+        mask, p = np.unravel_index(k, prices.shape)
+        missing = []
+        impossible = False
+        for row, need_upper in ((B[mask], True), (B[mask]+eye[p], False)):
+            key = tuple(map(int, row))
+            if key not in ranges:
+                ranges[key] = (e.opt(row)[0], -e.opt(-row)[0])
+            low, high = ranges[key]
+            if (need_upper and high <= .5+1e-8) or (not need_upper and low >= .5-1e-8):
+                continue
+            if not (low < .5-1e-7 and high > .5+1e-7):
+                impossible = True
+                break
+            balance = min(.5-low, high-.5)/(high-low)
+            missing.append((balance, row))
+        if impossible or not missing:
+            continue
+        balance, row = max(missing, key=lambda z: z[0])
+        choices.append(((len(missing), float(prices[mask, p]), -balance), row))
+    if not choices:
+        return None
+    _, row = min(choices, key=lambda z: z[0])
+    return row, F(1, 2)
+
+
 def main():
     e = c.Engine(args.alpha)
     if args.order:
         raise SystemExit('Extra ordering assumptions are outside this claim.')
     eye = np.eye(n, dtype=int)
     stats = {'nodes': 0, 'leaves': 0, 'max_depth': 0, 'square_splits': 0}
+    depth_limit = int(os.environ.get('E128_MAX_DEPTH', '40'))
+    if not 1 <= depth_limit <= 128:
+        raise ValueError('invalid explicit depth limit')
+    cache = {}
+    for cache_dir in filter(None, os.environ.get('E128_RESUME', '').split(':')):
+        for filename in Path(cache_dir).glob('*.json'):
+            old = json.loads(filename.read_text())
+            if old.get('alpha') != str(args.alpha):
+                raise ValueError('cached alpha mismatch')
+            key = tuple((tuple(a), b) for a, b in old['path'])
+            cache[key] = old
     start = time.perf_counter()
     logdir = args.output.parent / (args.output.stem + '-nodes')
     logdir.mkdir(parents=True, exist_ok=True)
@@ -56,8 +111,26 @@ def main():
     def rec(depth):
         stats['nodes'] += 1
         stats['max_depth'] = max(depth, stats['max_depth'])
-        if stats['nodes'] > args.node_limit or depth > 40:
+        if stats['nodes'] > args.node_limit or depth > depth_limit:
             raise RuntimeError('bounded_search_limit')
+        old = cache.get(tuple((tuple(a), b) for a, b in path))
+        if old is not None:
+            if 'tree' in old:
+                stats['leaves'] += 1
+                return old['tree']
+            a = np.asarray(old['split'][0], dtype=int)
+            b = F(old['split'][1])
+            e.add(a, b)
+            path.append([list(map(int, a)), str(b)])
+            left = rec(depth+1)
+            path.pop()
+            e.pop()
+            e.add(-a, -b)
+            path.append([list(map(int, -a)), str(-b)])
+            right = rec(depth+1)
+            path.pop()
+            e.pop()
+            return ['b', list(map(int, a)), str(b), left, right]
         lo = [e.opt(row) for row in eye]
         hi = [e.opt(-row) for row in eye]
         if any(z is None for z in lo + hi):
@@ -71,10 +144,10 @@ def main():
             cert = c.exact_rlt(e, t)
             if cert is not None:
                 stats['leaves'] += 1
-                record['tree'] = ['r', cert]
+                record['tree'] = [c.engine.get('certificate_tag', 'r'), cert]
                 (logdir / f'leaf-{nodeid:05}.json').write_text(json.dumps(record, separators=(',', ':')))
                 print(json.dumps(dict(stats, event='leaf', bound=t[0], elapsed=time.perf_counter()-start)), flush=True)
-                return ['r', cert]
+                return [c.engine.get('certificate_tag', 'r'), cert]
         l = np.asarray([z[0] for z in lo])
         u = -np.asarray([z[0] for z in hi])
         split = None
@@ -91,6 +164,8 @@ def main():
                     split = (a, b)
                     stats['square_splits'] += 1
                     break
+            if split is None and os.environ.get('E128_SPLIT_MODE') == 'dual-capacity':
+                split = priced_capacity_split(e, Y, t[0])
             if split is None:
                 mean = Y.sum(axis=1)
                 vals = B * mean

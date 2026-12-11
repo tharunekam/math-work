@@ -186,14 +186,14 @@ def generate(packet, out):
             for label, expression, decomposed in [('lo', rem, lower), ('hi', f'w {pivot} - ({rem})', upper)]:
                 lines += [f'  have {label}{k} : 0 ≤ {expression} := by',
                           '    calc', f'      0 ≤ {decomposed} := by positivity',
-                          '      _ = _ := by', '        norm_num [' + ', '.join(unfold) + '] <;> ring']
+                          '      _ = _ := by', '        norm_num [' + ', '.join(unfold) + '] ; ring']
             lines += [f'  have cap{k} : ∀ i, 0 ≤ {takes[k]} w i ∧ {takes[k]} w i ≤ w i := by',
                       '    intro i', '    fin_cases i']
             for i in range(N):
                 lines.append('    · exact ' + (f'⟨lo{k}, sub_nonneg.mp hi{k}⟩' if i == pivot
                              else '⟨hw _, le_rfl⟩' if bits[i] else '⟨le_rfl, hw _⟩'))
             lines += [f'  have mass{k} : mass ({takes[k]} w) = mass w / 2 := by',
-                      f'    norm_num [mass, {takes[k]}] <;> ring']
+                      f'    norm_num [mass, {takes[k]}] ; ring']
         normals = list(IDENTITY) + [tuple(x - b for x in a) for a, b in rows]
         remain = [q / 25 for q in product(ONES, ONES)]
         positive = []
@@ -210,7 +210,7 @@ def generate(packet, out):
         mixture = balanced(scaled(F(h[2]), f'energy ({name} w)') for h, name in zip(halves, takes))
         lines += [f'  have average : 0 ≤ (mass w)^2 / 25 - {mixture} := by',
                   '    calc', f'      0 ≤ {balanced(x for x in positive if x)} := by positivity',
-                  '      _ = _ := by', '        norm_num [' + ', '.join(unfold + takes) + '] <;> ring',
+                  '      _ = _ := by', '        norm_num [' + ', '.join(unfold + takes) + '] ; ring',
                   '  by_contra fail']
         for k, name in enumerate(takes):
             lines += [f'  have bad{k} : (mass w)^2 / 25 < energy ({name} w) :=',
@@ -286,15 +286,15 @@ def binding(alpha):
               'private theorem seleq : ∀ j : X, selected (3 : Fin 4) j = origHeavy j := by decide +kernel',
               f'private theorem heavy_mass (w : X → ℝ) : (∑ j, if selected (3 : Fin 4) j then w j else 0) = {heavy_sum} := by',
               '  simp_rw [seleq]',
-              '  norm_num [Fin.sum_univ_succ, origHeavy, Nat.testBit] <;> ring',
+              '  norm_num [Fin.sum_univ_succ, origHeavy, Nat.testBit] ; ring',
               'private theorem mass_pick (w : X → ℝ) (hn : (∑ j, w j) = 1)',
               '    (hz : ∀ j : X, occupied (3 : Fin 4) j = false → w j = 0) : mass (pick w) = 1 := by',
               '  have z0 : w 0 = 0 := hz _ (by decide +kernel)',
               '  have h : (∑ j, w j) = w 0 + mass (pick w) := by',
-              '    norm_num [Fin.sum_univ_succ, mass, pick] <;> ring',
+              '    norm_num [Fin.sum_univ_succ, mass, pick] ; ring',
               '  linarith only [hn, z0, h]',
               'private theorem mass_insert (t : W) : (∑ j, insert t j) = mass t := by',
-              '  norm_num [Fin.sum_univ_succ, insert, mass] <;> ring',
+              '  norm_num [Fin.sum_univ_succ, insert, mass] ; ring',
               'private theorem cap_insert (w : X → ℝ) (hw : ∀ j, 0 ≤ w j) (t : W)',
               '    (ht : ∀ i, 0 ≤ t i ∧ t i ≤ pick w i) : ∀ j, 0 ≤ insert t j ∧ insert t j ≤ w j := by',
               '  intro j', '  fin_cases j', '  · exact ⟨le_rfl, hw _⟩']
@@ -305,10 +305,10 @@ def binding(alpha):
               'private theorem energy14 (t : X → ℝ) : W160Interpolation.edge (donorRel true) t t =',
               '    2 * ' + balanced(f't {i} * t {j}' for i, j in donor_edges) + ' := by',
               '  unfold W160Interpolation.edge', '  simp_rw [adj_iff]',
-              '  norm_num [Fin.sum_univ_succ, adjB, Nat.testBit] <;> ring',
+              '  norm_num [Fin.sum_univ_succ, adjB, Nat.testBit] ; ring',
               'private theorem energy_insert (t : W) :',
               '    W160Interpolation.edge (donorRel true) (insert t) (insert t) = energy t := by',
-              '  rw [energy14]', '  norm_num [insert, energy] <;> ring',
+              '  rw [energy14]', '  norm_num [insert, energy] ; ring',
               '/-- A new conditional donor interval. The unrestricted 2/5 obligation remains open. -/',
               'theorem alternateHeavySparse : SparseOn true alternateHeavyDomain := by',
               '  intro w hw hn _ dom',

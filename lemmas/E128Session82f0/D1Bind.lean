@@ -67,15 +67,15 @@ private def origHeavy (j : X) : Bool := (766 : Nat).testBit j.val
 private theorem seleq : ∀ j : X, selected (3 : Fin 4) j = origHeavy j := by decide +kernel
 private theorem heavy_mass (w : X → ℝ) : (∑ j, if selected (3 : Fin 4) j then w j else 0) = (((w 1 + w 2) + (w 3 + w 4)) + ((w 5 + w 6) + (w 7 + w 9))) := by
   simp_rw [seleq]
-  norm_num [Fin.sum_univ_succ, origHeavy, Nat.testBit] <;> ring
+  norm_num [Fin.sum_univ_succ, origHeavy, Nat.testBit] ; ring
 private theorem mass_pick (w : X → ℝ) (hn : (∑ j, w j) = 1)
     (hz : ∀ j : X, occupied (3 : Fin 4) j = false → w j = 0) : mass (pick w) = 1 := by
   have z0 : w 0 = 0 := hz _ (by decide +kernel)
   have h : (∑ j, w j) = w 0 + mass (pick w) := by
-    norm_num [Fin.sum_univ_succ, mass, pick] <;> ring
+    norm_num [Fin.sum_univ_succ, mass, pick] ; ring
   linarith only [hn, z0, h]
 private theorem mass_insert (t : W) : (∑ j, insert t j) = mass t := by
-  norm_num [Fin.sum_univ_succ, insert, mass] <;> ring
+  norm_num [Fin.sum_univ_succ, insert, mass] ; ring
 private theorem cap_insert (w : X → ℝ) (hw : ∀ j, 0 ≤ w j) (t : W)
     (ht : ∀ i, 0 ≤ t i ∧ t i ≤ pick w i) : ∀ j, 0 ≤ insert t j ∧ insert t j ≤ w j := by
   intro j
@@ -101,11 +101,11 @@ private theorem energy14 (t : X → ℝ) : W160Interpolation.edge (donorRel true
     2 * (((((t 0 * t 3 + t 0 * t 4) + (t 0 * t 5 + t 0 * t 8)) + ((t 0 * t 11 + t 1 * t 4) + (t 1 * t 5 + t 1 * t 6))) + (((t 1 * t 8 + t 1 * t 11) + (t 2 * t 5 + t 2 * t 6)) + ((t 2 * t 7 + t 2 * t 8) + (t 2 * t 11 + t 3 * t 6)))) + ((((t 3 * t 7 + t 3 * t 9) + (t 3 * t 12 + t 4 * t 7)) + ((t 4 * t 9 + t 4 * t 12) + (t 5 * t 9 + t 5 * t 12))) + (((t 6 * t 10 + t 7 * t 10) + (t 8 * t 9 + t 8 * t 13)) + ((t 9 * t 10 + t 10 * t 11) + (t 10 * t 13 + (t 11 * t 12 + t 12 * t 13)))))) := by
   unfold W160Interpolation.edge
   simp_rw [adj_iff]
-  norm_num [Fin.sum_univ_succ, adjB, Nat.testBit] <;> ring
+  norm_num [Fin.sum_univ_succ, adjB, Nat.testBit] ; ring
 private theorem energy_insert (t : W) :
     W160Interpolation.edge (donorRel true) (insert t) (insert t) = energy t := by
   rw [energy14]
-  norm_num [insert, energy] <;> ring
+  norm_num [insert, energy] ; ring
 /-- A new conditional donor interval. The unrestricted 2/5 obligation remains open. -/
 theorem alternateHeavySparse : SparseOn true alternateHeavyDomain := by
   intro w hw hn _ dom
