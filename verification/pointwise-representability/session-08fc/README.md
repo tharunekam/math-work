@@ -1,6 +1,6 @@
 # Product certificates on the actual Sun sieve windows
 
-Session `sess-20261211-2258-08fc`. This packet completes the application explicitly left open in the a62e/a639 handoff. The original conjecture and its registered H2 remain open. No upstream proof submission is made by this packet.
+Session `sess-20261211-2258-08fc`. This packet formalizes the application explicitly left open in the a62e/a639 handoff; its completed native replay is still pending. The original conjecture and its registered H2 remain open. No upstream proof submission is made by this packet.
 
 ## Exact result
 
@@ -45,3 +45,10 @@ Inputs start from shared commit `ba0bc57d7f63045b87440e15dc172c01d4f70695`; the 
 Required toolchain: Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Every new named theorem and the independent contracts must compile under strict warnings and report only `propext`, `Classical.choice`, and `Quot.sound` as possible axioms. A fresh independent kernel traversal must finish successfully before this packet is marked accepted.
 
 Current status: source and independent mathematical review complete; actual full native compilation and kernel verification pending. This is a research-component gate, not a stock-checker acceptance or an upstream merge.
+
+
+## Accepted strengthening component
+
+The separate [strengthening packet](strengthening/accepted-48898037191/README.md) is accepted and independently authenticated. Its fourteen new primary theorems consist of six progression-product lemmas, four row-specific norm lemmas and four actual exclusive-prime-set/count/product lemmas. All six dependencies and source modules, sixteen contracts and thirty-nine named audits passed the pinned strict compiler; the full fresh kernel replay exited zero in232.95seconds. This includes the arithmetic component already accepted locally and counts it only once.
+
+The two strengthening ownership scopes are released. The five application declarations above remain pending their original49-module run48895375679; neither that pending run nor the accepted strengthening establishes the registered root. The [remaining-gap assessment](root-gap.md) explains why a correcting certificate still needs an independent construction and why common large primes defeat simpler shortcuts.
