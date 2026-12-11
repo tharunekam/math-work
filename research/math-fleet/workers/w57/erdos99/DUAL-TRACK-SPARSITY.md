@@ -44,3 +44,19 @@ In particular a bounded cage of perimeter ell has at most one track to each othe
 ## 4. Scope
 
 The essential new ingredient is the pinned positive-spanning property of the full-cardinality slack-realization core. It prohibits a nonzero vector circulation on internal tracks with every first-order unit length nondecreasing, even though a generic rhombus tiling need not be rigid. The dual sparsity result is separate from the earlier triangle-free track CROSSING graph. The macroscopic cage alternative and the original positive-density near-unit matching are still possible under these bounds; no general exact original unit triangle, new minimizer, or upstream proof is asserted. The proof is written mathematics only. A natural next step is to include exterior tracks with diameter-component closure constraints, and test whether the resulting circulation cone can be contradicted using terminal geometry.
+
+## 5. Sharper original matching interface and positive reciprocal realization
+
+With p_face=b+p=b+4f+E, the earlier estimate p<=5E gives p_face<=b+5E. By Section 3, E<=2k-2 when f>0. Therefore
+    p_face <= (b+E)+4E <= 12k-8      (f>0),
+and p_face=b<=4k when f=0. In either case p_face<=12k<=12 pi D. This reduces the linear original-coordinate interface loss from 20 pi D to 12 pi D in the previous full-cardinality face budget. In particular, applying the accepted original n/12 nonunit matching and the previous localization lemma at D>=160,
+    |M_rhombus|+|M_off| > n/12-12 pi D.
+It remains possible that all surviving matched pairs are off-core. The track count 2M=p_face now gives M<=6 pi D on the actual original-coordinate harmonic core.
+
+There is also a directional strengthening of (1). On the space of vector-valued circulations of G_i, the linear functionals z -> u_j dot z_j positively span the dual space, by (1) and finite-dimensional separation. In particular there exist strictly positive weights lambda_j on ALL internal tracks such that
+    sum_j lambda_j u_j dot z_j = 0
+for every circulation z. For dimension zero take arbitrary positive weights; otherwise use a small equal positive coefficient on every functional and a convex combination to cancel their sum, as in PINNED-CONTACT-STRESS-AND-BENDING. For each connected component choose a base face and integrate the edge vectors lambda_j u_j on the oriented incidence graph. This is path-independent since the signed edge coefficients of any closed walk are a scalar circulation; taking z_j equal to that signed coefficient times each coordinate basis vector makes the corresponding vector sum zero. Consequently there are reciprocal face positions X_F (not necessarily distinct on nonadjacent faces) such that for every internal track oriented from F to G,
+    X_G-X_F = lambda_j u_j
+after choosing incidence signs so that u_j is the CCW direction of the edge at F (one may reverse both orientations simultaneously). For the rotated positions Y_F=-J X_F, their edge vectors are positive multiples of the outward normal of the starting convex cage side; these normals point along the increasing transverse coordinate of the actual track. A simple cycle of internal tracks must therefore have a strictly positive weighted vector sum of its traversal normals equal to zero. In particular its oriented normals cannot all lie in a closed semicircle with at least one strictly interior, a directional obstruction beyond the pure sparsity count. No injectivity or planarity of this reciprocal realization is claimed.
+
+The reciprocal realization concerns the exact directions of original core contacts, not the approximate directions of a replacement. Whether the exterior diameter constraints can be included to force a contradiction remains open.
