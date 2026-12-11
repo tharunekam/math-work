@@ -1,0 +1,9 @@
+# Degree-zero comparison reuse (2026-12-11)
+
+Run 48853942059 at e4607de1da356f136c93878e2d52f389b891d4a0 reproduced seven sorry warnings after the term-elimination repair. The five preceding declarations still have only allowed axioms; the seven downstream declarations retain sorryAx. All 200 strict-pass module source hashes are identical to run 48842293867. The polling repair round did not find a changed source and skipped compilation.
+
+Rather than another proof of comparison injectivity from the local augmentation criterion, use the already native-accepted all-degree comparison W863GlobalSmoothing.bijective at degree zero. The equality of the smooth boundaries with the kernel follows by mapping the quotient representative to zero and using that injectivity. This avoids the previous filling-existential elaboration entirely. W863GlobalSmoothing.equivalence is reused for comparisonEquiv. Normalize descends the accepted class_eq_augmentation_smul identity via quotient surjectivity. All seven downstream declarations bind their ambient parameters explicitly, following the successful global smooth_filling_iff. The candidate imports W863GlobalSmoothing, which is already strictly accepted independently of this failed module. The original hypotheses and conclusions are unchanged (binder renaming only).
+
+Candidate source blob f7fe248d410bd88e17e4150efb78876237aa69e4. Native acceptance pending; no new theorem credit. The reason for the silent sorry recovery is still unresolved. Neither the strict helper verifier nor the stock checker was changed.
+
+W390 canonical source matched its archived landing; H2 canonical path still returned 404 and the publisher intake already binds the accepted proof. Site receipt/pending endpoints inaccessible; no duplicate filing. Independent artifact ZIP replay and complete cash-prize clearance remain open.

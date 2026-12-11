@@ -1,4 +1,5 @@
 import W863ConnectedVertices
+import W863GlobalSmoothing
 
 /-! The ordinary comparison in degree zero is surjective for every subset:
 all vertices are smooth. For a connected registered variety it is an
@@ -49,8 +50,6 @@ theorem comparison_surjective (X : Set E) : Function.Surjective (comparison 0 X)
     _ = singularClass 0 a ha := by simp only [he]
     _ = _ := hq
 
-variable {d : ℕ} {X : Set E}
-
 /-- The full global smooth filling criterion on a connected registered X. -/
 theorem smooth_filling_iff {m e : ℕ} {Y : Set (HSpace m)}
     (hX : SmoothProj m e Y) (c : Chain 0 (HSpace m)) (inside : ChainIn Y c) :
@@ -71,59 +70,60 @@ theorem smooth_filling_iff {m e : ℕ} {Y : Set (HSpace m)}
     have hz : z ∈ smoothBoundaries 0 Y := (Submodule.Quotient.mk_eq_zero _).mp zero
     exact (mem_smoothBoundaries 0 Y z).mp hz
 
-theorem comparison_injective (hX : SmoothProj n d X) : Function.Injective (comparison 0 X) :=
-  (comparison_injective_iff 0 X).mpr (fun c inside _ _ fill =>
-    Exists.elim fill (fun b hb =>
-      (W863DegreeZero.smooth_filling_iff hX c inside).mpr
-        ((congrArg (augmentation E) hb.2).symm.trans (augmentation_boundary E b))))
+theorem comparison_injective {m e : ℕ} {Y : Set (HSpace m)}
+    (hX : SmoothProj m e Y) : Function.Injective (comparison 0 Y) :=
+  (W863GlobalSmoothing.bijective hX 0).1
 
-theorem smoothBoundaries_eq_ker (hX : SmoothProj n d X) :
-    smoothBoundaries 0 X = LinearMap.ker (cycleToHomology 0 X) :=
-  le_antisymm (smoothBoundaries_le_ker 0 X) (fun z hz =>
-    Exists.elim ((cycleToHomology_zero_iff 0 X z).mp hz) (fun b hb =>
-      (mem_smoothBoundaries 0 X z).mpr ((W863DegreeZero.smooth_filling_iff hX z.val
-        ((mem_smoothCycles 0 X z.val).mp z.property).1.1).mpr
-          ((congrArg (augmentation E) hb.2).symm.trans (augmentation_boundary E b)))))
+theorem smoothBoundaries_eq_ker {m e : ℕ} {Y : Set (HSpace m)}
+    (hX : SmoothProj m e Y) :
+    smoothBoundaries 0 Y = LinearMap.ker (cycleToHomology 0 Y) := by
+  apply le_antisymm (smoothBoundaries_le_ker 0 Y)
+  intro z hz
+  have hzero : cycleToHomology 0 Y z = 0 := hz
+  have hq : (smoothBoundaries 0 Y).mkQ z = 0 :=
+    (W863GlobalSmoothing.bijective hX 0).1
+      ((comparison_mk 0 Y z).trans (hzero.trans (map_zero (comparison 0 Y)).symm))
+  exact (Submodule.Quotient.mk_eq_zero _).mp hq
 
 /-- Every smooth homology class in degree zero equals its augmentation times
 the class of any chosen vertex. -/
-theorem normalize (hX : SmoothProj n d X) (p : X) (q : SmoothHomology 0 X) :
-    q = augmentationMap X q • vertexClass X p :=
-  Exists.elim ((smoothBoundaries 0 X).mkQ_surjective q) (fun z hz =>
-    calc
-      q = (smoothBoundaries 0 X).mkQ z := hz.symm
-      _ = augmentation E z.val • vertexClass X p := class_eq_augmentation_smul hX p z
-      _ = augmentationMap X ((smoothBoundaries 0 X).mkQ z) • vertexClass X p :=
-        congrArg (fun a : ℚ => a • vertexClass X p) (augmentationMap_mk X z).symm
-      _ = augmentationMap X q • vertexClass X p :=
-        congrArg (fun a => augmentationMap X a • vertexClass X p) hz)
+theorem normalize {m e : ℕ} {Y : Set (HSpace m)}
+    (hX : SmoothProj m e Y) (p : Y) (q : SmoothHomology 0 Y) :
+    q = augmentationMap Y q • vertexClass Y p := by
+  obtain ⟨z, rfl⟩ := (smoothBoundaries 0 Y).mkQ_surjective q
+  exact (class_eq_augmentation_smul hX p z).trans
+    (congrArg (fun a : ℚ => a • vertexClass Y p) (augmentationMap_mk Y z).symm)
 
-noncomputable def augmentationEquiv (hX : SmoothProj n d X) : SmoothHomology 0 X ≃ₗ[ℚ] ℚ :=
-  LinearEquiv.ofBijective (augmentationMap X) (by
+noncomputable def augmentationEquiv {m e : ℕ} {Y : Set (HSpace m)}
+    (hX : SmoothProj m e Y) : SmoothHomology 0 Y ≃ₗ[ℚ] ℚ :=
+  LinearEquiv.ofBijective (augmentationMap Y) (by
     obtain ⟨x, hx⟩ := hX.2.1.nonempty
-    let p : X := ⟨x, hx⟩
+    let p : Y := ⟨x, hx⟩
     constructor
     · intro q r h
-      exact (normalize hX p q).trans ((congrArg (fun c : ℚ => c • vertexClass X p) h).trans
+      exact (normalize hX p q).trans ((congrArg (fun c : ℚ => c • vertexClass Y p) h).trans
         (normalize hX p r).symm)
     · intro a
-      refine ⟨a • vertexClass X p, ?_⟩
+      refine ⟨a • vertexClass Y p, ?_⟩
       rw [map_smul, augmentationMap_vertex, smul_eq_mul, mul_one])
 
-noncomputable def comparisonEquiv (hX : SmoothProj n d X) :
-    SmoothHomology 0 X ≃ₗ[ℚ] rationalHomology 0 X :=
-  LinearEquiv.ofBijective (comparison 0 X) ⟨comparison_injective hX, comparison_surjective X⟩
+noncomputable def comparisonEquiv {m e : ℕ} {Y : Set (HSpace m)}
+    (hX : SmoothProj m e Y) :
+    SmoothHomology 0 Y ≃ₗ[ℚ] rationalHomology 0 Y :=
+  W863GlobalSmoothing.equivalence hX 0
 
-noncomputable def ordinaryAugmentationEquiv (hX : SmoothProj n d X) :
-    rationalHomology 0 X ≃ₗ[ℚ] ℚ :=
+noncomputable def ordinaryAugmentationEquiv {m e : ℕ} {Y : Set (HSpace m)}
+    (hX : SmoothProj m e Y) :
+    rationalHomology 0 Y ≃ₗ[ℚ] ℚ :=
   (comparisonEquiv hX).symm.trans (augmentationEquiv hX)
 
-theorem ordinaryAugmentation_class (hX : SmoothProj n d X) (z : smoothCycles 0 X) :
-    ordinaryAugmentationEquiv hX (cycleToHomology 0 X z) = augmentation E z.val := by
-  change augmentationEquiv hX ((comparisonEquiv hX).symm (cycleToHomology 0 X z)) = _
-  have he : (comparisonEquiv hX) ((smoothBoundaries 0 X).mkQ z) = cycleToHomology 0 X z := rfl
+theorem ordinaryAugmentation_class {m e : ℕ} {Y : Set (HSpace m)}
+    (hX : SmoothProj m e Y) (z : smoothCycles 0 Y) :
+    ordinaryAugmentationEquiv hX (cycleToHomology 0 Y z) = augmentation (HSpace m) z.val := by
+  change augmentationEquiv hX ((comparisonEquiv hX).symm (cycleToHomology 0 Y z)) = _
+  have he : (comparisonEquiv hX) ((smoothBoundaries 0 Y).mkQ z) = cycleToHomology 0 Y z := rfl
   exact (congrArg (fun q => augmentationEquiv hX ((comparisonEquiv hX).symm q)) he.symm).trans
     ((congrArg (augmentationEquiv hX) ((comparisonEquiv hX).symm_apply_apply _)).trans
-      (augmentationMap_mk X z))
+      (augmentationMap_mk Y z))
 
 end W863DegreeZero
