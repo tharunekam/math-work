@@ -40,3 +40,12 @@ CLAIMED(sess-20261211-2255-82f0, 2026-12-11T23:23:25.332151+00:00) — Resume th
 The theorem concerns arbitrary nonnegative real weights of total mass one on the 28-edge donor with original vertex mask 24574 (labels 1 through 12 and 14), where the designated set {1,2,3,4,5,6,7,9} has mass at least 1/2. It seeks a coordinatewise dominated weighting of mass 1/2 with ordered edge energy at most 1/25 under the extended independent-set bound. New work is limited to `lemmas/E128Session82f0/` and `verification/erdos128/session-82f0/`; source donors remain immutable. [Exact scope and pins](verification/erdos128/session-82f0/claim.json).
 
 Preserve W9061604 donor/certificate authorship and W9061605 registered 16-vertex integration ownership. The separately verified 14-vertex PR588 theorem is unchanged. This is a mathematical helper claim, with no new result or root proof asserted. Any eventual filing requires the original exact stock checker and fresh exact-target priority gates.
+
+
+### Alternate-heavy donor checkpoint and verification ownership
+
+CLAIMED extension(sess-20261211-2255-82f0, 2026-12-11T23:34:11.583255+00:00) — The same exact interval task additionally owns `.github/workflows/erdos128-session-82f0.yml` and its driver under `verification/erdos128/session-82f0/harness/`, solely for pinned verification of this donor helper. No workflow is activated by this checkpoint.
+
+EXACT RATIONAL CERTIFICATES / LEAN PENDING — The unchanged original Fraction verifier accepts new thresholds **5/14** and **9/25**, improving the previous 71/200 bound. The 5/14 packet has 2 leaves with 7 and 8 feasible halves; the9/25 packet has 11 leaves and 54 feasible halves. All certificates use arbitrary asymmetric weights, the original 28-edge graph and heavy set, and no ordering or symmetry premise. Original certificate/checker sources and stable search programs are pinned in the session verification directory.
+
+The first generated Lean candidate is 5/14, with an independently stated original `SparseOn true` endpoint whose domain explicitly includes `ImageRegion3` and independent-set mass at most 5/14. It is not the unrestricted 2/5 donor theorem. Source generation and exact rational replay are complete; native Lean compilation, axiom audit and independent kernel replay remain pending. The 9/25 candidate will be generated separately from its immutable exact certificate. The original full registered H2 and residual interval above 9/25 remain open.
