@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="f9170ba68c9ea133bb4bafa21da6082b1b9cc9bc"
+BASE="d463d81bef111a2a9bfb0416603807e369ad73f3"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261211-c76-45/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261211-c76-dlx-46/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261211-c76-dlx-46"
+RUN="mo316208-cap-auto-20261211-c76-degree-review-47"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -77,12 +77,12 @@ def guard(ops,legacy,now,claim):
         own_runs=api("actions/runs?branch="+urllib.parse.quote(support_this.removeprefix("refs/heads/"),safe="")+"&per_page=30")["workflow_runs"]
         if any(w["status"]!="completed" and str(w["id"])!=os.environ["GITHUB_RUN_ID"] for w in own_runs):
             raise RuntimeError("Overlapping same-host continuation")
-        if not any(w["id"]==48772140388 and w["head_sha"]=="92791f33c99fd9271d3db6bd7e0539dd5cf624ae" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
+        if not any(w["id"]==48790772027 and w["head_sha"]=="85192457ed3c0be8d89df84f5de6091b336b3c3e" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=45 or record["run_id"]!="mo316208-cap-auto-20261211-c76-45" or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=46 or record["run_id"]!="mo316208-cap-auto-20261211-c76-dlx-46" or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -597,6 +597,20 @@ with tempfile.TemporaryDirectory() as work:
     for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256")):
         assert sha(stem45.with_suffix(suffix).read_bytes())==prev45[key]
     assert sha((latest45/"guarded-runner.py").read_bytes())==prev45["source_sha256"]
+    latest46=root/"cap-search"/"successor-20261211-c76-dlx-46"
+    prev46=json.loads((latest46/"results.json").read_text())[0]
+    assert json.loads((latest46/"unfixed-C76-core5-exact-cover.receipt.json").read_text())==prev46
+    assert (prev46["C"],prev46["shift"],prev46["sink"],prev46["core_id"],prev46["mask"])==(76,20,30,5,0)
+    assert prev46["status"]=="EXHAUSTED" and prev46["nodes"]==2218 and prev46["nonempty_rows"]==3292
+    assert not prev46["formal_exclusion"] and not prev46["exact_upper_verified"] and not prev46["cap_full_replay"]
+    assert prev46["complete_catalogue_sha256"]=="3b88ed5fb046e8a0bbd58e5cf7624365930bf65a6fb2eab1b82cc21acff3d590"
+    assert sha((latest46/"complete-neutral-rows.json").read_bytes())==prev46["complete_catalogue_sha256"]
+    assert sha((latest46/"guarded-runner.py").read_bytes())==prev46["source_sha256"]
+    for rel,h in json.loads((latest46/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest46/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h, ("Previously reconciled frozen input changed",rel)
     actual_receipts=0
     for rel,hsh in deps.items():
         p=research/rel
@@ -605,20 +619,18 @@ with tempfile.TemporaryDirectory() as work:
             actual_receipts+=1
             for rec in objects(json.loads(raw)):
                 assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-    assert actual_receipts==200, ("Receipt census changed",actual_receipts)
+    assert actual_receipts==202, ("Receipt census changed",actual_receipts)
     print("ACTUAL_RECEIPTS_RECONCILED="+str(actual_receipts),flush=True)
-    # A distinct algorithm: independently verify every raw-domain pruning step
-    # by divisibility and explicit residue sets. Rebuild ALL complete neutral
-    # rows on that domain, not the CP-SAT Hall/pair-screened channels. Then
-    # exact-cover the two shores with at most one nonempty row per pole,
-    # maintaining a directed acyclic contracted physical graph.
+    # Direct signed-integer enumeration and cycle-relaxed degree cover.
+    # Retain the independently replayed necessary arithmetic pruning.
+    # Compare the reconstructed forest-row subcatalogue to generation 46.
     import collections, fractions, itertools, math, random
     sys.path.insert(0,str(root/"cap-search"))
     import any_circuit_search as phys
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261211-c76-dlx-46"
+        out=root/"cap-search"/"successor-20261211-c76-degree-review-47"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -646,95 +658,81 @@ with tempfile.TemporaryDirectory() as work:
                     cur=q[cur]
                 if cur==a:return None
             return q
-        def all_rows(es,comp):
-            # Distinct groups are the disjoint unordered offset pairs at
-            # a fixed midpoint. At most one orientation is physical.
-            groups=collections.defaultdict(list)
-            L=math.lcm(*(abs(b-a) for a,b in es))
-            for a,b in sorted(es):groups[abs(b-a)].append((a,b))
-            gs=sorted(groups.values(),key=lambda g:(-len(g),g))
-            opts=[[(0,None)]+[(L//(b-a),(a,b)) for a,b in g] for g in gs]
-            halves=(opts[::2],opts[1::2])
-            sizes=[math.prod(map(len,h)) for h in halves]
-            if max(sizes)>1000000:raise RuntimeError("Complete neutral catalogue budget exceeded; no exclusion")
-            def enumerate_half(h):
-                for choice in itertools.product(*h):
-                    yield sum(w for w,e in choice),tuple(e for w,e in choice if e is not None)
-            table=collections.defaultdict(list)
-            for w,r in enumerate_half(halves[0]):table[w].append(r)
-            rows=set();rawcount=0
-            for w,r in enumerate_half(halves[1]):
-                for u in table.get(-w,()):
-                    row=tuple(sorted(u+r));rawcount+=1
-                    assert row not in rows or not row
-                    if extend({},[(comp[a],comp[b]) for a,b in row]) is not None:
-                        rows.add(row)
-            assert () in rows
-            assert all(sum(fractions.Fraction(1,b-a) for a,b in row)==0 for row in rows)
-            return sorted(rows),sizes,rawcount
         class Budget(Exception):pass
-        def cover(rows,tails,heads,comp,seconds,heartbeat):
-            # Primary columns: all residual outgoing and incoming slots.
-            # Secondary: a doubled midpoint. Empty rows are implicit, so a
-            # pole is used zero or one time. Whole rows, not primitive tiles,
-            # exhaust every zero-charge assignment. Distinct poles cannot
-            # share directed slots. Dynamic directed-cycle rejection is safe
-            # because later rows only add edges.
-            keys=[(0,a) for a in tails]+[(1,b) for b in heads]
-            col={v:i for i,v in enumerate(keys)}
-            inc=collections.defaultdict(int);masks=[];rowlinks=[];rowkeys=[]
+        def all_rows(es,comp,heartbeat=lambda:None):
+            # Direct integer enumeration, not meet-in-the-middle.
+            # At most one orientation of an unordered pair is necessary for
+            # a physical cap (antiparallel arcs are a two-cycle). Other
+            # physical cycle constraints are deliberately omitted.
+            byspan=collections.defaultdict(list)
+            L=math.lcm(*(abs(b-a) for a,b in es))
+            for a,b in sorted(es):byspan[abs(b-a)].append((a,b))
+            opts=[[(0,None)]+[(L//(b-a),(a,b)) for a,b in g] for d,g in sorted(byspan.items())]
+            n=len(opts);lo=[0]*(n+1);hi=lo.copy();gd=lo.copy()
+            for k in range(n-1,-1,-1):
+                weights=[w for w,e in opts[k]]
+                lo[k]=lo[k+1]+min(weights);hi[k]=hi[k+1]+max(weights)
+                gd[k]=math.gcd(gd[k+1],*weights)
+            outrows=[];nodes=0;pruned=0;deadline=monotonic()+240
+            def rec(k,total,path):
+                nonlocal nodes,pruned
+                nodes+=1
+                if nodes%4096==0:
+                    if monotonic()>=deadline:raise Budget("catalogue budget")
+                    heartbeat()
+                target=-total
+                if not lo[k]<=target<=hi[k] or (gd[k] and target%gd[k]):
+                    pruned+=1;return
+                if k==n:
+                    assert total==0
+                    outrows.append(tuple(sorted(path)));return
+                for w,e in opts[k]:
+                    rec(k+1,total+w,path if e is None else path+[e])
+            rec(0,0,[])
+            assert len(outrows)==len(set(outrows)) and () in outrows
+            assert all(sum(fractions.Fraction(1,b-a) for a,b in row)==0 for row in outrows)
+            return sorted(outrows),nodes,pruned
+        def cover(rows,tails,heads,comp,seconds,heartbeat,forest=False):
+            # Separate set-based exact-cover traversal, no bitset machinery.
+            # Midpoint is secondary; directed slots are primary.
+            keys={(0,a) for a in tails}|{(1,b) for b in heads}
+            rowkeys=[];slots=[];inc=collections.defaultdict(set)
             for i,(S,es) in enumerate(rows):
-                k=[(0,a) for a,b in es]+[(1,b) for a,b in es]
-                assert es and len(k)==len(set(k)) and set(k)<=set(keys)
-                mask=sum(1<<col[c] for c in k)
-                links=[(comp[a],comp[b]) for a,b in es]
-                assert extend({},links) is not None
-                k.append((2,S))
-                for c in k:inc[c]|=1<<i
-                masks.append(mask);rowlinks.append(links);rowkeys.append(k)
-            conflict=[]
-            for k in rowkeys:
-                mask=0
-                for c in k:mask|=inc[c]
-                conflict.append(mask)
-            primary=[inc[k] for k in keys]
-            deadline=monotonic()+seconds
+                k={(0,a) for a,b in es}|{(1,b) for a,b in es}
+                assert es and len(k)==2*len(es) and k<=keys
+                slots.append(k);k=k|{(2,S)};rowkeys.append(k)
+                for c in k:inc[c].add(i)
+            conflicts=[set().union(*(inc[c] for c in k)) for k in rowkeys]
             count=collections.Counter(nodes=0,zero_columns=0,cycle_rejections=0,leaves=0,max_depth=0)
-            trace=hashlib.sha256()
+            trace=hashlib.sha256();start=monotonic();deadline=start+seconds
             def visit(todo,available,nxt,path):
                 count["nodes"]+=1;count["max_depth"]=max(count["max_depth"],len(path))
                 if count["nodes"]%256==0:
-                    if monotonic()>=deadline:raise Budget()
+                    if monotonic()>=deadline:raise Budget("cover budget")
                     heartbeat()
                 if not todo:
                     count["leaves"]+=1;trace.update(b"F\n");return path
-                rem=todo;best=None;bestsize=len(rows)+1;which=-1
-                while rem:
-                    bit=rem&-rem;c=bit.bit_length()-1;rem^=bit
-                    options=primary[c]&available;n=options.bit_count()
-                    if n<bestsize:
-                        best,bestsize,which=options,n,c
-                        if not n:break
-                trace.update(("%x:%d:%d\n"%(todo,which,bestsize)).encode())
-                if not best:
+                c=min(todo,key=lambda c:(len(inc[c]&available),c))
+                options=sorted(inc[c]&available)
+                trace.update((repr(sorted(todo))+":"+repr(c)+":"+repr(options)+"\n").encode())
+                if not options:
                     count["zero_columns"]+=1;return None
-                while best:
-                    bit=best&-best;i=bit.bit_length()-1;best^=bit
-                    trace.update(("R%d\n"%i).encode())
-                    q=extend(nxt,rowlinks[i])
-                    if q is None:
-                        count["cycle_rejections"]+=1;trace.update(b"C\n");continue
-                    assert masks[i]&todo==masks[i]
-                    got=visit(todo^masks[i],available&~conflict[i],q,path+[i])
-                    if got is not None:return got
+                for i in options:
+                    q=nxt
+                    if forest:
+                        q=extend(nxt,[(comp[a],comp[b]) for a,b in rows[i][1]])
+                        if q is None:
+                            count["cycle_rejections"]+=1;trace.update(b"C\n");continue
+                    assert slots[i]<=todo
+                    r=visit(todo-slots[i],available-conflicts[i],q,path+[i])
+                    if r is not None:return r
                 trace.update(b"B\n");return None
-            t=monotonic()
             try:
-                result=visit((1<<len(keys))-1,(1<<len(rows))-1,{},[])
+                result=visit(keys,set(range(len(rows))),{},[])
                 status="FOUND" if result is not None else "EXHAUSTED"
             except Budget:
                 result=None;status="BUDGET"
-            return dict(status=status,row_ids=result,search_seconds=monotonic()-t,trace_sha256=trace.hexdigest(),**count)
+            return dict(status=status,row_ids=result,search_seconds=monotonic()-start,trace_sha256=trace.hexdigest(),**count)
         # Independent exhaustive small controls for the catalogue and cover.
         controls={"catalogues":0,"cover_instances":0}
         for S in range(3,14):
@@ -745,7 +743,7 @@ with tempfile.TemporaryDirectory() as work:
             want=[]
             for bits in range(1<<len(es)):
                 row=tuple(sorted(e for i,e in enumerate(es) if bits>>i&1))
-                if sum(fractions.Fraction(1,b-a) for a,b in row)==0 and extend({},row) is not None:want.append(row)
+                if len({abs(b-a) for a,b in row})==len(row) and sum(fractions.Fraction(1,b-a) for a,b in row)==0:want.append(row)
             assert got==sorted(want)
             controls["catalogues"]+=1
         rng=random.Random(316208)
@@ -756,30 +754,23 @@ with tempfile.TemporaryDirectory() as work:
             for i in range(rng.randint(3,9)):
                 es=tuple(sorted(rng.sample(arcs,rng.randint(1,2))))
                 row=(rng.randrange(4),es)
-                if row not in rows and extend({},es) is not None:rows.append(row)
+                if row not in rows and len({a for a,b in es})==len(es)==len({b for a,b in es}):rows.append(row)
             got=cover(rows,tails,heads,comp,10,lambda:None)
             assert got["status"]!="BUDGET"
-            # Brute enumeration, using an independent successor walk over
-            # complete selections for comparison.
+            # Brute subset enumeration, independently check both slot multisets.
             want=False
             for bits in range(1<<len(rows)):
                 selection=[r for i,r in enumerate(rows) if bits>>i&1]
                 if len({S for S,es in selection})!=len(selection):continue
                 es=[e for S,r in selection for e in r]
                 if collections.Counter(a for a,b in es)!=collections.Counter(tails) or collections.Counter(b for a,b in es)!=collections.Counter(heads):continue
-                q=dict(es);ok=True
-                for a in q:
-                    seen=set();cur=a
-                    while cur in q:
-                        if cur in seen:ok=False;break
-                        seen.add(cur);cur=q[cur]
-                if ok:want=True;break
+                want=True;break
             assert (got["status"]=="FOUND")==want
             controls["cover_instances"]+=1
         write(out/"controls.json",controls)
         renew_if_due()
-        dest=out/"unfixed-C76-core5-exact-cover"
-        info=dict(C=76,shift=20,sink=30,core_id=5,mask=0,solver="Independent full neutral-row exact cover; no CP-SAT",source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,prior_diagnostic_model_sha256=prev45["model_sha256"])
+        dest=out/"unfixed-C76-core5-relaxed-degree-cover"
+        info=dict(C=76,shift=20,sink=30,core_id=5,mask=0,solver="Direct integer enumeration and independent set-based degree-only cover; cyclic rows allowed; no CP-SAT",source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,prior_diagnostic_model_sha256=prev45["model_sha256"])
         t0=monotonic();stage="geometry"
         try:
             comp,nc,starts,ends,outs,ins=phys.free_chains(76,20,30,5)
@@ -829,31 +820,39 @@ with tempfile.TemporaryDirectory() as work:
             assert len(arcs)==907 and span_checks==981 and modular_checks==887
             audit=dict(raw_arcs=len(raw_arcs),retained_arcs=len(arcs),span_checks=span_checks,modular_orientation_checks=modular_checks,prior_pruning_sha256=prev45["pruning_sha256"],model_description_sha256=prev45["model_description_sha256"],component_map_checked=True)
             write(out/"pruning-replay.json",audit);info.update(audit)
-            stage="complete_catalogue"
+            stage="direct_relaxed_catalogue"
             cats={};stats=[]
             for S,es in sorted(groups.items()):
                 if not es:continue
-                rows,sizes,rawcount=all_rows(es,comp)
-                cats[S]=rows
-                stats.append(dict(S=S,arcs=len(es),left_product=sizes[0],right_product=sizes[1],neutral_before_forest=rawcount,neutral_after_forest=len(rows)))
+                rs,nodes,pruned=all_rows(es,comp,renew_if_due)
+                cats[S]=rs
+                stats.append(dict(S=S,arcs=len(es),enumeration_nodes=nodes,arithmetic_prunes=pruned,neutral_rows=len(rs)))
                 renew_if_due()
-            # The old channel catalogue was filtered by conditional Hall and
-            # pair support. Check that it is a subset of the independently
-            # rebuilt exact rows; do not assume that it is complete.
-            old_channels=json.loads(stem45.with_suffix(".row-channels.json").read_text())
-            assert {r["S"] for r in old_channels}==set(cats)
-            for r in old_channels:
-                actual=set(cats[r["S"]])
-                assert all(tuple(sorted(arcs[i] for i in ix)) in actual for ix in r["rows"])
             rows=[(S,es) for S in sorted(cats) for es in cats[S] if es]
-            catalogue=out/"complete-neutral-rows.json"
-            write(catalogue,dict(rows=rows,per_pole=stats,residual_tails=rt,residual_heads=rh,component_pairs=[[a,comp[a]] for a in sorted(outs|ins)],scope="all nonempty full neutral rows after independently replayed p-adic and modular deletions; no Hall/pair/circuit symmetry cuts"))
-            info.update(channel_poles=len(cats),nonempty_rows=len(rows),complete_catalogue_sha256=sha(catalogue.read_bytes()),old_channel_subset_checked=True,prior_channel_rows=prev45["channel_rows"],total_neutral_rows_including_empty=sum(map(len,cats.values())))
-            print("CATALOGUE="+json.dumps({k:info[k] for k in ("channel_poles","nonempty_rows","total_neutral_rows_including_empty")}),flush=True)
-            stage="independent_exact_cover"
+            forest_rows=[(S,es) for S,es in rows if extend({},[(comp[a],comp[b]) for a,b in es]) is not None]
+            old=json.loads((latest46/"complete-neutral-rows.json").read_text())
+            archived=[(S,tuple(map(tuple,es))) for S,es in old["rows"]]
+            assert old["residual_tails"]==rt and old["residual_heads"]==rh
+            assert forest_rows==archived and len(forest_rows)==3292
+            catalogue=out/"relaxed-neutral-rows.json"
+            write(catalogue,dict(rows=rows,per_pole=stats,residual_tails=rt,residual_heads=rh,component_pairs=[[a,comp[a]] for a in sorted(outs|ins)],scope="all nonempty neutral rows after independently replayed necessary arithmetic filtering; includes individual physical cycles except antiparallel pairs"))
+            info.update(channel_poles=len(cats),nonempty_rows=len(rows),complete_catalogue_sha256=sha(catalogue.read_bytes()),archived_forest_rows_exact_match=True,archived_forest_rows=len(forest_rows),additional_cyclic_rows=len(rows)-len(forest_rows),total_neutral_rows_including_empty=sum(map(len,cats.values())),catalogue_nodes=sum(x["enumeration_nodes"] for x in stats))
+            stage="degree_only_cover"
+            old_outcome=cover(forest_rows,rt,rh,comp,240,renew_if_due)
+            write(out/"archived-degree-only-traversal.json",old_outcome)
+            info["archived_degree_only"]=old_outcome
             renew_if_due()
             outcome=cover(rows,rt,rh,comp,240,renew_if_due)
+            write(out/"relaxed-degree-only-traversal.json",outcome)
+            info["relaxed_degree_only"]=outcome
             info.update(outcome)
+            if outcome["status"]=="FOUND":
+                # Relaxed cover is not a physical cap. Run physical checks before
+                # treating any result as a candidate; do not publish a relaxation.
+                stage="physical_cover"
+                outcome=cover(rows,rt,rh,comp,120,renew_if_due,forest=True)
+                info["physical_cover"]=outcome
+                info.update(outcome)
             if outcome["status"]=="FOUND":
                 stage="exact_positive_replay"
                 selected=[e for i in outcome["row_ids"] for e in rows[i][1]]
@@ -877,11 +876,11 @@ with tempfile.TemporaryDirectory() as work:
         write(dest.with_suffix(".receipt.json"),info)
         write(out/"results.json",[info])
         print("RESULT="+json.dumps(info),flush=True)
-        state["latest_independent_full_row_cover_results"]="cap-search/successor-20261211-c76-dlx-46/results.json"
+        state["latest_relaxed_degree_cover_results"]="cap-search/successor-20261211-c76-degree-review-47/results.json"
         state["upper_cap_found"]=info["exact_upper_verified"]
-        state["next"]=("Verify actual exported proof using current unmodified lint and official checker; obtain independent same-bytes review, then established publisher." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Independently review the exact C76 catalogue and completed search traversal before claiming any finite exclusion; pursue distinct geometry for construction." if info["status"]=="EXHAUSTED" else "Review the independent C76 full-row cover receipt and pursue distinct geometry or strengthen the exact search. No formal exclusion from a budget or error.")
+        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Review direct C76 enumeration and relaxed degree traversal; no formal exclusion until independent external review. Pursue distinct geometry for construction.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# C76 independent full neutral-row cover\n\nGeneration45's CP-SAT INFEASIBLE is diagnostic only. This successor reuses its raw geometry, not its CP-SAT model or screened catalogue. The 198 previously reconciled receipt blobs were unchanged at the released checkpoint; the two new actual C76 receipts were read and their tree blob identifiers matched. The runner re-reads all 200 actual receipts and verifies frozen dependencies, then acquires a fresh scoped generation via the unchanged planner. It independently checks each recorded p-adic span deletion and modular orientation deletion with exact arithmetic and explicit residue sets. It constructs complete whole-pole rows by a separate integer meet-in-the-middle enumeration, independently checks each row by Fraction arithmetic and directed traversal, and covers primary directed slots with one optional secondary pole column and exact physical cycle checks. No Hall or pair cuts, virtual circuit symmetry cuts, OR-Tools, or floating arithmetic are used. The 240-second search budget is bounded; a completed deterministic traversal is a source-bound finite computational result requiring separate review before a formal exclusion. No independent external review or canonical proof is claimed.\n\n"+json.dumps(dict(controls=controls,result=info),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# C76 direct integer catalogue and relaxed degree-cover review\n\nReconciles all 202 actual receipts against the frozen source tree, replays necessary arithmetic deletions, independently reconstructs all signed neutral rows by direct recursion with exact suffix bounds and gcd, compares the acyclic subcatalogue to generation46, then separately traverses the archived and enlarged catalogues with no physical cycle guard. Antiparallel pairs remain prohibited as necessary for every physical cap. An exhausted enlarged relaxation is a source-bound finite obstruction, not a canonical theorem or independent external review. A budget or error proves nothing. Any relaxed cover requires physical verification before candidate status.\n\n"+json.dumps(dict(controls=controls,result=info),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -903,7 +902,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Independently replay C76 pruning and exhaust full neutral-row physical cover")
+        git(research,"commit","-q","-m","Independently reconstruct C76 neutral catalogue and test relaxed degree cover")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
