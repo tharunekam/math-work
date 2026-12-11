@@ -41,6 +41,32 @@ In particular every cut with smaller side b satisfies
     e >= b(2a-1) - b(b-1)(r+1)(r+2)/2.
 If e=2 and b=2, the two labels must have 2a-2=D-3 parallel edges, so (r+1)(r+2)>=2(D-3). A rank o(sqrt D) witness at D>=21 therefore cannot have a 2-edge cut except at the nearly balanced sizes in section 2. This is an additional conditional rank obstruction on actual witnesses.
 
+## 4. Stronger balanced-cut signed norm ledger (and a shorter connectivity proof)
+
+For any balanced partition of M into a+1 labels on each side, let f on the old vertices be +1 and -1 on the two middle sides, zero elsewhere. Write
+    z=(Af)_H/2,  v=(Af)_{M union C}/2,  w=R^T f_M/2 on C,
+all extended by zero. These vectors have entries in {-1,0,1} by the exact middle-neighbor counts and the two R labels per C vertex. Let e and y be the crossing edge counts in Rg and Yg. Put V=||v||^2, V_C=||v_C||^2, and t_M=|T intersect M|.
+
+The identities are
+    A(z+v)=a f-w,
+    Aw=-z+v_C+Lv,
+    ||z||^2+V=a(a+1),
+    ||w||^2=c-e,
+    V=y-t_M/2.
+The first follows by applying A to Af=2(z+v) and using A^2 f=2a f-2w. For the second, apply A to the first and use A^2=J+diag(g-1)-L; the J term vanishes since sum(z+v)=D sum(f)/2=0; H leave rows vanish, and D-g equals -1,0,1 on H,M,C. The norm sum follows from ||Af||^2=f^T A^2 f=2a||f||^2. The w norm counts noncrossing R edges. For the last equality, write t_H=|T intersect H|, t_C=|T intersect C|. The two X incidence sums give t_C=t_H+a, and 2t_H+a+t_M=h. Thus the number of nonzero Y rows is h-t_H=a(a+1)+t_M/2, and ||z||^2 counts its noncrossing edges.
+
+Taking the inner product of Aw with z and using symmetry, we get
+    -||z||^2 = <w,Az> = -||w||^2-<w,Av>
+              = -||w||^2 - V_C - v^T L v.
+(The equality <Aw,z>=-||z||^2 uses support disjointness and L[H,*]=0.)
+Hence the exact new ledger is
+    a^2-1-e+V+V_C = -v^T L v.                     (B)
+In particular, v has V nonzero signed coordinates, so if P,N count its positive and negative coordinates then -v^T L v<=2PN<=V^2/2. This gives
+    2(a^2-1-e+V+V_C)<=V^2.
+It is a simultaneous original-adjacency and leave restriction, not just the matching cut bound. For a balanced cut with y=0, V=0 and necessarily e=a^2-1. Therefore if Yg is disconnected (necessarily two K_{a+1}), the Rg cut between its two components has exactly a^2-1 crossing edges. This yields a much shorter independent completion of section 1: if Rg is disconnected, the forced two-clique Yg has y=e=0, contradicting a>=2 directly, without the parity propagation at individual C vertices.
+
+For an even balanced cut, the capacity inequality y<=(a+1)e combines with V<=y and (B); for e>0 this imposes a stronger coupled constraint on the original and leave signed neighborhood configurations. For example an even balanced cut with e=2 must have V^2>=2(a^2-3+V), and hence V>=1+sqrt(2a^2-5) for a>=3. No claim that this eliminates all balanced two-edge cuts.
+
 ## Scope
 
 The connectivity proof is unconditional within the established saturated high-mean profile. It does not assume bounded rank, a simple Rg, an external polarity embedding, or nonsquare D. It excludes a genuine graph family rather than a prescribed Gram relaxation. The cut and parallel bounds are further necessary restrictions. Connected multigraphs (including large-rank witnesses), unsaturated profiles, lower average and regular cases remain open. No claim of full Ramsey nonexistence. The complete graph proof is mathematical, not yet fully formalized.
