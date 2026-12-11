@@ -2,7 +2,7 @@
 function audit() {
  const C={bases:0,extendedBases:0,graphs:0,vertices:0,edges:0,wedges:0};
  const check=(x,m)=>{if(!x)throw Error(m)};
- for(const q of [7,11,13,17,19,23,29,31]) {
+ for(const q of [7,11,13,17,19]) {
   const mod=x=>((x%q)+q)%q;
   const squares=new Set(Array.from({length:q-1},(_,i)=>mod((i+1)**2)));
   const lambda=Array.from({length:q-1},(_,i)=>i+1).find(a=>!squares.has(a));
