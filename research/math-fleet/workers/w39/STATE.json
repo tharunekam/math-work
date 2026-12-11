@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261211t0807z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-11T08:11:45Z",
+  "updated_at": "2026-12-11T08:19:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Pursue the complete Hou–Zeng proof or certified counterexample; audit the generation-63 third-log argument. Next consecutive interval starts at 50014277410817. Do not repeat the generation 64 packed-count interval.",
+  "next_action": "Independently review the simultaneous protected-prefix deduction and prior Chebotarev/sieve inputs; pursue complete proof or certified counterexample. Next consecutive interval starts at 50014277410817; do not repeat generation 64 interval.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation63-exceptional-conductor/README.md",
+  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation64-simultaneous-protection/README.md",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -218,9 +218,9 @@
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/cancelled-47423765409.json"
   },
   "operations_last_heartbeat": {
-    "commit": "d26b029b56cf812b1ae26edb6c362965f2dc9c9b",
-    "generation": 63,
-    "expires_at": "2026-12-11T08:48:27.037507Z"
+    "commit": "b8bbad9a902093cc603e3c64e1fd5df5be36eddf",
+    "generation": 64,
+    "expires_at": "2026-12-11T09:46:32.747545Z"
   },
   "finite_progression_union": {
     "distinct_integers": 3149727524,
@@ -7790,5 +7790,48 @@
     "root_proved": false,
     "lean_checked": false,
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation64-packed-count/RECEIPT.json"
+  },
+  "generation64_simultaneous_protection": {
+    "generation": 64,
+    "run_id": "w39-recovery-20261211t0807z",
+    "claim_commit": "ef49539824ca3ae96d59d05c37844676313fa346",
+    "heartbeat_commit": "b8bbad9a902093cc603e3c64e1fd5df5be36eddf",
+    "parent": "3e90a36aceff0c68d71cebe0b35910c860aae1ef",
+    "scope": "Written simultaneous moving-prefix uniqueness on common odd progression; T log(2rT)<=c L3^2, log(2r)<=c L3. Each prescribed shift separately unique for many targets, not several at the same n.",
+    "prior_dependencies": [
+      "4d57ef450ac90f1154b185a33119b0a139c971ec",
+      "fef8aca00a0ab16f4b160afbc6fa0b9628482e15",
+      "8018ee623592ef9d0e2e542a78578a81a716e56f"
+    ],
+    "reference": "Drappeau–Fiorilli (2021), DOI 10.1112/tlm3.12030, Theorem 1.2 and (1.4); HTML formula checked",
+    "regression": {
+      "scenarios": 192,
+      "max_family": 24,
+      "primes": 13,
+      "contractions": 1869,
+      "guard_skips": 8,
+      "survivor_checks": 769952,
+      "parity_checks": 934942,
+      "mock_conductor_checks": 4158,
+      "min_nonempty_survivor_count": 49,
+      "status": "PASS"
+    },
+    "git_blobs": {
+      "simultaneous.py": "db036fa7c8953c4e788c7b237093e4aa251a99ae",
+      "simultaneous.log": "30776b9bf03d0f77986ce964bc8a248dafd55c7a"
+    },
+    "sha256": {
+      "simultaneous.py": "bc01768305f8a971d78b84bd87be281eec441776c8079c5cdecdc69ffacf18a6",
+      "simultaneous.log": "8ea2671438cb73daacd85e31e92b1c3de9fed970172c1c8d55cc75aa20f4ea3f"
+    },
+    "limitations": [
+      "Written analytic deduction relying on earlier W39 weighted splitting and uniform sieve estimates, not independently reviewed or Lean checked.",
+      "No new single-shift asymptotic prefix scale; common progression and simultaneous prescription are the new result.",
+      "Finite regression uses mock conductors and truncated weights only; no validation of prime-distribution estimates.",
+      "No full proof or counterexample."
+    ],
+    "root_proved": false,
+    "lean_checked": false,
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation64-simultaneous-protection/RECEIPT.json"
   }
 }
