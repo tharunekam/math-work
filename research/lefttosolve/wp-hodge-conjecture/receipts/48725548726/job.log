@@ -1,0 +1,645 @@
+﻿2026-12-11T06:05:24.9033424Z Current runner version: '2.338.2'
+2026-12-11T06:05:24.9052035Z ##[group]Runner Image Provisioner
+2026-12-11T06:05:24.9052907Z Hosted Compute Agent
+2026-12-11T06:05:24.9053382Z Version: 20261111.635
+2026-12-11T06:05:24.9053843Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T06:05:24.9054449Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T06:05:24.9054990Z Worker ID: {4a56bf5f-c06a-4f86-9d73-1f5e883654e6}
+2026-12-11T06:05:24.9055582Z Region: us-west-2
+2026-12-11T06:05:24.9055995Z Cloud: AWS
+2026-12-11T06:05:24.9056423Z ##[endgroup]
+2026-12-11T06:05:24.9057419Z ##[group]Operating System
+2026-12-11T06:05:24.9057875Z Ubuntu
+2026-12-11T06:05:24.9058248Z 24.04.5
+2026-12-11T06:05:24.9058622Z LTS
+2026-12-11T06:05:24.9058993Z ##[endgroup]
+2026-12-11T06:05:24.9059404Z ##[group]Runner Image
+2026-12-11T06:05:24.9059854Z Image: ubuntu-24.04
+2026-12-11T06:05:24.9060303Z Version: 20261129.29.1
+2026-12-11T06:05:24.9061516Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-11T06:05:24.9062804Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-11T06:05:24.9063592Z ##[endgroup]
+2026-12-11T06:05:24.9064433Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T06:05:24.9066168Z Contents: read
+2026-12-11T06:05:24.9066596Z Metadata: read
+2026-12-11T06:05:24.9067072Z ##[endgroup]
+2026-12-11T06:05:24.9068608Z Secret source: Actions
+2026-12-11T06:05:24.9069307Z Cache mode: write
+2026-12-11T06:05:24.9069928Z Prepare workflow directory
+2026-12-11T06:05:24.9337819Z Prepare all required actions
+2026-12-11T06:05:24.9389340Z Getting action download info
+2026-12-11T06:05:25.4210348Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T06:05:26.5614732Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T06:05:26.8978104Z Complete job name: check
+2026-12-11T06:05:26.9607302Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-11T06:05:26.9608308Z with:
+2026-12-11T06:05:26.9608754Z   persist-credentials: false
+2026-12-11T06:05:26.9609223Z   path: worker
+2026-12-11T06:05:26.9609780Z   sparse-checkout: research/lefttosolve/wp-hodge-conjecture
+2026-12-11T06:05:26.9610437Z   repository: tharunekam/math-work
+2026-12-11T06:05:26.9614683Z   token: ***
+2026-12-11T06:05:26.9615099Z   ssh-strict: true
+2026-12-11T06:05:26.9615645Z   ssh-user: git
+2026-12-11T06:05:26.9616107Z   clean: true
+2026-12-11T06:05:26.9616549Z   sparse-checkout-cone-mode: true
+2026-12-11T06:05:26.9617087Z   fetch-depth: 1
+2026-12-11T06:05:26.9617568Z   fetch-tags: false
+2026-12-11T06:05:26.9618018Z   show-progress: true
+2026-12-11T06:05:26.9618474Z   lfs: false
+2026-12-11T06:05:26.9618931Z   submodules: false
+2026-12-11T06:05:26.9619392Z   set-safe-directory: true
+2026-12-11T06:05:26.9619890Z   allow-unsafe-pr-checkout: false
+2026-12-11T06:05:26.9620734Z env:
+2026-12-11T06:05:26.9621295Z   BASE: 4cc9f8ec0aa65558a50cafca7d553beac4cbff4f
+2026-12-11T06:05:26.9621933Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-11T06:05:26.9622565Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-11T06:05:26.9623185Z   ITEM: proofs/wp-hodge-conjecture.R2.H2.lean
+2026-12-11T06:05:26.9623835Z   SOURCE: research/lefttosolve/wp-hodge-conjecture
+2026-12-11T06:05:26.9624433Z ##[endgroup]
+2026-12-11T06:05:29.6497160Z Syncing repository: tharunekam/math-work
+2026-12-11T06:05:29.6498403Z ##[group]Getting Git version info
+2026-12-11T06:05:29.6498943Z Working directory is '/home/runner/work/math-work/math-work/worker'
+2026-12-11T06:05:29.6499659Z [command]/usr/bin/git version
+2026-12-11T06:05:29.8585362Z git version 2.56.1
+2026-12-11T06:05:29.8599236Z ##[endgroup]
+2026-12-11T06:05:29.8608052Z Temporarily overriding HOME='/home/runner/work/_temp/397022c2-4baa-409c-99ae-f775df2b7a7e' before making global git config changes
+2026-12-11T06:05:29.8608779Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T06:05:29.8612483Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/worker
+2026-12-11T06:05:29.8926796Z ##[group]Initializing the repository
+2026-12-11T06:05:29.8930272Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/worker
+2026-12-11T06:05:29.9074936Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T06:05:29.9075536Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T06:05:29.9076014Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T06:05:29.9076594Z hint: call:
+2026-12-11T06:05:29.9076888Z hint:
+2026-12-11T06:05:29.9077277Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T06:05:29.9077612Z hint:
+2026-12-11T06:05:29.9077943Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T06:05:29.9078490Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T06:05:29.9079072Z hint:
+2026-12-11T06:05:29.9079395Z hint: 	git branch -m <name>
+2026-12-11T06:05:29.9079674Z hint:
+2026-12-11T06:05:29.9080032Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T06:05:29.9083931Z Initialized empty Git repository in /home/runner/work/math-work/math-work/worker/.git/
+2026-12-11T06:05:29.9090438Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-11T06:05:29.9139774Z ##[endgroup]
+2026-12-11T06:05:29.9140334Z ##[group]Disabling automatic garbage collection
+2026-12-11T06:05:29.9142454Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T06:05:29.9161845Z ##[endgroup]
+2026-12-11T06:05:29.9162381Z ##[group]Setting up auth
+2026-12-11T06:05:29.9166544Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:05:29.9193297Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:05:30.2038204Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:05:30.2063972Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:05:30.2211861Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:05:30.2242929Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:05:30.2398886Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T06:05:30.2413523Z ##[endgroup]
+2026-12-11T06:05:30.2414063Z ##[group]Fetching the repository
+2026-12-11T06:05:30.2426365Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +7e1a7ab3bfd07d30b45f446d7756881fc18f9cb6:refs/remotes/origin/research/math-fleet/w863
+2026-12-11T06:05:30.6228632Z From https://github.com/tharunekam/math-work
+2026-12-11T06:05:30.6229336Z  * [new ref]         7e1a7ab3bfd07d30b45f446d7756881fc18f9cb6 -> origin/research/math-fleet/w863
+2026-12-11T06:05:30.6232961Z ##[endgroup]
+2026-12-11T06:05:30.6233788Z ##[group]Determining the checkout info
+2026-12-11T06:05:30.6261833Z ##[endgroup]
+2026-12-11T06:05:30.6262458Z ##[group]Setting up sparse checkout
+2026-12-11T06:05:30.6262940Z [command]/usr/bin/git sparse-checkout set research/lefttosolve/wp-hodge-conjecture
+2026-12-11T06:05:30.6313251Z ##[endgroup]
+2026-12-11T06:05:30.6313884Z ##[group]Checking out the ref
+2026-12-11T06:05:30.6315636Z [command]/usr/bin/git checkout --progress --force -B research/math-fleet/w863 refs/remotes/origin/research/math-fleet/w863
+2026-12-11T06:05:31.5624283Z Switched to a new branch 'research/math-fleet/w863'
+2026-12-11T06:05:31.5631211Z branch 'research/math-fleet/w863' set up to track 'origin/research/math-fleet/w863'.
+2026-12-11T06:05:31.5641237Z ##[endgroup]
+2026-12-11T06:05:31.5677504Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T06:05:31.5697675Z 7e1a7ab3bfd07d30b45f446d7756881fc18f9cb6
+2026-12-11T06:05:31.5704092Z ##[group]Removing auth
+2026-12-11T06:05:31.5706955Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:05:31.5728855Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:05:31.5891775Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:05:31.5911454Z http.https://github.com/.extraheader
+2026-12-11T06:05:31.5916912Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T06:05:31.5937209Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:05:31.6087866Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:05:31.6107404Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:05:31.6256751Z ##[endgroup]
+2026-12-11T06:05:31.6478296Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-11T06:05:31.6478627Z with:
+2026-12-11T06:05:31.6478851Z   repository: lefttosolve2/open-math-agents
+2026-12-11T06:05:31.6479175Z   ref: 4cc9f8ec0aa65558a50cafca7d553beac4cbff4f
+2026-12-11T06:05:31.6479466Z   persist-credentials: false
+2026-12-11T06:05:31.6479760Z   path: checker
+2026-12-11T06:05:31.6479989Z   sparse-checkout-cone-mode: false
+2026-12-11T06:05:31.6481125Z   sparse-checkout: /tools/
+/data/catalog.json
+/data/extra.json
+/data/extra2.json
+/data/extra3.json.gz
+/data/placeholders.json
+/reductions/wp-hodge-conjecture.R1.lean
+/reductions/wp-hodge-conjecture.R2.lean
+/statements/wp-hodge-conjecture.lean
+/proofs/wp-hodge-conjecture.R2.H2.lean
+
+2026-12-11T06:05:31.6483803Z   token: ***
+2026-12-11T06:05:31.6484014Z   ssh-strict: true
+2026-12-11T06:05:31.6484251Z   ssh-user: git
+2026-12-11T06:05:31.6484457Z   clean: true
+2026-12-11T06:05:31.6484652Z   fetch-depth: 1
+2026-12-11T06:05:31.6484972Z   fetch-tags: false
+2026-12-11T06:05:31.6485195Z   show-progress: true
+2026-12-11T06:05:31.6485434Z   lfs: false
+2026-12-11T06:05:31.6485638Z   submodules: false
+2026-12-11T06:05:31.6485859Z   set-safe-directory: true
+2026-12-11T06:05:31.6486209Z   allow-unsafe-pr-checkout: false
+2026-12-11T06:05:31.6486512Z env:
+2026-12-11T06:05:31.6486812Z   BASE: 4cc9f8ec0aa65558a50cafca7d553beac4cbff4f
+2026-12-11T06:05:31.6487117Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-11T06:05:31.6487425Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-11T06:05:31.6487744Z   ITEM: proofs/wp-hodge-conjecture.R2.H2.lean
+2026-12-11T06:05:31.6488062Z   SOURCE: research/lefttosolve/wp-hodge-conjecture
+2026-12-11T06:05:31.6488343Z ##[endgroup]
+2026-12-11T06:05:31.7104465Z Syncing repository: lefttosolve2/open-math-agents
+2026-12-11T06:05:31.7108125Z ##[group]Getting Git version info
+2026-12-11T06:05:31.7108954Z Working directory is '/home/runner/work/math-work/math-work/checker'
+2026-12-11T06:05:31.7128845Z [command]/usr/bin/git version
+2026-12-11T06:05:31.7155862Z git version 2.56.1
+2026-12-11T06:05:31.7168769Z ##[endgroup]
+2026-12-11T06:05:31.7178750Z Temporarily overriding HOME='/home/runner/work/_temp/5efbf5b8-7205-4c61-a327-c6c6a274e8c7' before making global git config changes
+2026-12-11T06:05:31.7180174Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T06:05:31.7183084Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/checker
+2026-12-11T06:05:31.7207724Z ##[group]Initializing the repository
+2026-12-11T06:05:31.7210800Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/checker
+2026-12-11T06:05:31.7235069Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T06:05:31.7235654Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T06:05:31.7236196Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T06:05:31.7236661Z hint: call:
+2026-12-11T06:05:31.7236949Z hint:
+2026-12-11T06:05:31.7237368Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T06:05:31.7237778Z hint:
+2026-12-11T06:05:31.7238141Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T06:05:31.7238620Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T06:05:31.7238976Z hint:
+2026-12-11T06:05:31.7239280Z hint: 	git branch -m <name>
+2026-12-11T06:05:31.7239587Z hint:
+2026-12-11T06:05:31.7239999Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T06:05:31.7240527Z Initialized empty Git repository in /home/runner/work/math-work/math-work/checker/.git/
+2026-12-11T06:05:31.7241832Z [command]/usr/bin/git remote add origin https://github.com/lefttosolve2/open-math-agents
+2026-12-11T06:05:31.7265121Z ##[endgroup]
+2026-12-11T06:05:31.7265730Z ##[group]Disabling automatic garbage collection
+2026-12-11T06:05:31.7268397Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T06:05:31.7288555Z ##[endgroup]
+2026-12-11T06:05:31.7289103Z ##[group]Setting up auth
+2026-12-11T06:05:31.7293285Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:05:31.7314265Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:05:31.7463202Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:05:31.7483805Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:05:31.7628659Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:05:31.7649869Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:05:31.7797557Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T06:05:31.7821236Z ##[endgroup]
+2026-12-11T06:05:31.7821743Z ##[group]Fetching the repository
+2026-12-11T06:05:31.7826860Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 4cc9f8ec0aa65558a50cafca7d553beac4cbff4f
+2026-12-11T06:05:32.7810211Z From https://github.com/lefttosolve2/open-math-agents
+2026-12-11T06:05:32.7811189Z  * branch            4cc9f8ec0aa65558a50cafca7d553beac4cbff4f -> FETCH_HEAD
+2026-12-11T06:05:32.7815281Z ##[endgroup]
+2026-12-11T06:05:32.7815893Z ##[group]Determining the checkout info
+2026-12-11T06:05:32.7817478Z ##[endgroup]
+2026-12-11T06:05:32.7818050Z ##[group]Setting up sparse checkout
+2026-12-11T06:05:32.7822396Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-11T06:05:32.7848122Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-11T06:05:32.7867620Z .git/info/sparse-checkout
+2026-12-11T06:05:32.7873369Z ##[endgroup]
+2026-12-11T06:05:32.7873984Z ##[group]Checking out the ref
+2026-12-11T06:05:32.7876838Z [command]/usr/bin/git checkout --progress --force 4cc9f8ec0aa65558a50cafca7d553beac4cbff4f
+2026-12-11T06:05:34.9785208Z Updating files:   1% (1/91)
+2026-12-11T06:05:35.0215734Z Updating files:   2% (2/91)
+2026-12-11T06:05:35.0360861Z Updating files:   3% (3/91)
+2026-12-11T06:05:35.0361429Z Updating files:   4% (4/91)
+2026-12-11T06:05:35.0371114Z Updating files:   5% (5/91)
+2026-12-11T06:05:35.0371539Z Updating files:   6% (6/91)
+2026-12-11T06:05:35.0374542Z Updating files:   7% (7/91)
+2026-12-11T06:05:35.0374837Z Updating files:   8% (8/91)
+2026-12-11T06:05:35.0376248Z Updating files:   9% (9/91)
+2026-12-11T06:05:35.0376718Z Updating files:  10% (10/91)
+2026-12-11T06:05:35.0377035Z Updating files:  12% (11/91)
+2026-12-11T06:05:35.0380393Z Updating files:  13% (12/91)
+2026-12-11T06:05:35.0381470Z Updating files:  14% (13/91)
+2026-12-11T06:05:35.0381840Z Updating files:  15% (14/91)
+2026-12-11T06:05:35.0382567Z Updating files:  16% (15/91)
+2026-12-11T06:05:35.0383833Z Updating files:  17% (16/91)
+2026-12-11T06:05:35.0385961Z Updating files:  18% (17/91)
+2026-12-11T06:05:35.0386663Z Updating files:  19% (18/91)
+2026-12-11T06:05:35.0387622Z Updating files:  20% (19/91)
+2026-12-11T06:05:35.0388293Z Updating files:  21% (20/91)
+2026-12-11T06:05:35.0390549Z Updating files:  23% (21/91)
+2026-12-11T06:05:35.0391523Z Updating files:  24% (22/91)
+2026-12-11T06:05:35.0392168Z Updating files:  25% (23/91)
+2026-12-11T06:05:35.0393269Z Updating files:  26% (24/91)
+2026-12-11T06:05:35.0394248Z Updating files:  27% (25/91)
+2026-12-11T06:05:35.0394643Z Updating files:  28% (26/91)
+2026-12-11T06:05:35.0395189Z Updating files:  29% (27/91)
+2026-12-11T06:05:35.0395546Z Updating files:  30% (28/91)
+2026-12-11T06:05:35.0395918Z Updating files:  31% (29/91)
+2026-12-11T06:05:35.0398315Z Updating files:  32% (30/91)
+2026-12-11T06:05:35.0398732Z Updating files:  34% (31/91)
+2026-12-11T06:05:35.0401765Z Updating files:  35% (32/91)
+2026-12-11T06:05:35.0402147Z Updating files:  36% (33/91)
+2026-12-11T06:05:35.0402527Z Updating files:  37% (34/91)
+2026-12-11T06:05:35.0402913Z Updating files:  38% (35/91)
+2026-12-11T06:05:35.0403566Z Updating files:  39% (36/91)
+2026-12-11T06:05:35.0403910Z Updating files:  40% (37/91)
+2026-12-11T06:05:35.0404293Z Updating files:  41% (38/91)
+2026-12-11T06:05:35.0405232Z Updating files:  42% (39/91)
+2026-12-11T06:05:35.0405648Z Updating files:  43% (40/91)
+2026-12-11T06:05:35.0405962Z Updating files:  45% (41/91)
+2026-12-11T06:05:35.0406321Z Updating files:  46% (42/91)
+2026-12-11T06:05:35.0406686Z Updating files:  47% (43/91)
+2026-12-11T06:05:35.0407021Z Updating files:  48% (44/91)
+2026-12-11T06:05:35.0407362Z Updating files:  49% (45/91)
+2026-12-11T06:05:35.0407677Z Updating files:  50% (46/91)
+2026-12-11T06:05:35.0411641Z Updating files:  51% (47/91)
+2026-12-11T06:05:35.0412069Z Updating files:  52% (48/91)
+2026-12-11T06:05:35.0412711Z Updating files:  53% (49/91)
+2026-12-11T06:05:35.0413030Z Updating files:  54% (50/91)
+2026-12-11T06:05:35.0413405Z Updating files:  56% (51/91)
+2026-12-11T06:05:35.0413688Z Updating files:  57% (52/91)
+2026-12-11T06:05:35.0414151Z Updating files:  58% (53/91)
+2026-12-11T06:05:35.0414520Z Updating files:  59% (54/91)
+2026-12-11T06:05:35.0414865Z Updating files:  60% (55/91)
+2026-12-11T06:05:35.0415389Z Updating files:  61% (56/91)
+2026-12-11T06:05:35.0416247Z Updating files:  62% (57/91)
+2026-12-11T06:05:35.0420342Z Updating files:  63% (58/91)
+2026-12-11T06:05:35.0421409Z Updating files:  64% (59/91)
+2026-12-11T06:05:35.0421673Z Updating files:  65% (60/91)
+2026-12-11T06:05:35.0422022Z Updating files:  67% (61/91)
+2026-12-11T06:05:35.0422385Z Updating files:  68% (62/91)
+2026-12-11T06:05:35.0422932Z Updating files:  69% (63/91)
+2026-12-11T06:05:35.0423417Z Updating files:  70% (64/91)
+2026-12-11T06:05:35.0424185Z Updating files:  71% (65/91)
+2026-12-11T06:05:35.0424760Z Updating files:  72% (66/91)
+2026-12-11T06:05:35.0425687Z Updating files:  73% (67/91)
+2026-12-11T06:05:35.0426103Z Updating files:  74% (68/91)
+2026-12-11T06:05:35.0431786Z Updating files:  75% (69/91)
+2026-12-11T06:05:35.0432156Z Updating files:  76% (70/91)
+2026-12-11T06:05:35.0432467Z Updating files:  78% (71/91)
+2026-12-11T06:05:35.0432803Z Updating files:  79% (72/91)
+2026-12-11T06:05:35.0433243Z Updating files:  80% (73/91)
+2026-12-11T06:05:35.0433533Z Updating files:  81% (74/91)
+2026-12-11T06:05:35.0433844Z Updating files:  82% (75/91)
+2026-12-11T06:05:35.0434074Z Updating files:  83% (76/91)
+2026-12-11T06:05:35.0435166Z Updating files:  84% (77/91)
+2026-12-11T06:05:35.0435591Z Updating files:  85% (78/91)
+2026-12-11T06:05:35.0436054Z Updating files:  86% (79/91)
+2026-12-11T06:05:35.0441061Z Updating files:  87% (80/91)
+2026-12-11T06:05:35.0441454Z Updating files:  89% (81/91)
+2026-12-11T06:05:35.0442680Z Updating files:  90% (82/91)
+2026-12-11T06:05:35.0445248Z Updating files:  91% (83/91)
+2026-12-11T06:05:35.0447217Z Updating files:  92% (84/91)
+2026-12-11T06:05:35.0447807Z Updating files:  93% (85/91)
+2026-12-11T06:05:35.0448211Z Updating files:  94% (86/91)
+2026-12-11T06:05:35.0448542Z Updating files:  95% (87/91)
+2026-12-11T06:05:35.0449142Z Updating files:  96% (88/91)
+2026-12-11T06:05:35.0450525Z Updating files:  97% (89/91)
+2026-12-11T06:05:35.0451351Z Updating files:  98% (90/91)
+2026-12-11T06:05:35.0451918Z Updating files: 100% (91/91)
+2026-12-11T06:05:35.0452657Z Updating files: 100% (91/91), done.
+2026-12-11T06:05:35.1039224Z Note: switching to '4cc9f8ec0aa65558a50cafca7d553beac4cbff4f'.
+2026-12-11T06:05:35.1039934Z 
+2026-12-11T06:05:35.1040236Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-11T06:05:35.1041233Z changes and commit them, and you can discard any commits you make in this
+2026-12-11T06:05:35.1041785Z state without impacting any branches by switching back to a branch.
+2026-12-11T06:05:35.1042070Z 
+2026-12-11T06:05:35.1042543Z If you want to create a new branch to retain commits you create, you may
+2026-12-11T06:05:35.1043036Z do so (now or later) by using -c with the switch command. Example:
+2026-12-11T06:05:35.1043318Z 
+2026-12-11T06:05:35.1043429Z   git switch -c <new-branch-name>
+2026-12-11T06:05:35.1043696Z 
+2026-12-11T06:05:35.1043811Z Or undo this operation with:
+2026-12-11T06:05:35.1044014Z 
+2026-12-11T06:05:35.1044159Z   git switch -
+2026-12-11T06:05:35.1044290Z 
+2026-12-11T06:05:35.1044572Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-11T06:05:35.1044893Z 
+2026-12-11T06:05:35.1045150Z HEAD is now at 4cc9f8e [ops] End dedicated admission after the production comparison
+2026-12-11T06:05:35.1058176Z ##[endgroup]
+2026-12-11T06:05:35.1091333Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T06:05:35.1109493Z 4cc9f8ec0aa65558a50cafca7d553beac4cbff4f
+2026-12-11T06:05:35.1115644Z ##[group]Removing auth
+2026-12-11T06:05:35.1118604Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:05:35.1139389Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:05:35.1392780Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:05:35.1409754Z http.https://github.com/.extraheader
+2026-12-11T06:05:35.1414923Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T06:05:35.1438091Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:05:35.1681571Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:05:35.1702080Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:05:35.1942823Z ##[endgroup]
+2026-12-11T06:05:35.2073387Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-11T06:05:35.2073719Z with:
+2026-12-11T06:05:35.2073965Z   repository: google-deepmind/formal-conjectures
+2026-12-11T06:05:35.2074322Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-11T06:05:35.2074583Z   path: formal
+2026-12-11T06:05:35.2074923Z   persist-credentials: false
+2026-12-11T06:05:35.2077014Z   token: ***
+2026-12-11T06:05:35.2077228Z   ssh-strict: true
+2026-12-11T06:05:35.2077471Z   ssh-user: git
+2026-12-11T06:05:35.2077692Z   clean: true
+2026-12-11T06:05:35.2077937Z   sparse-checkout-cone-mode: true
+2026-12-11T06:05:35.2078195Z   fetch-depth: 1
+2026-12-11T06:05:35.2078428Z   fetch-tags: false
+2026-12-11T06:05:35.2078659Z   show-progress: true
+2026-12-11T06:05:35.2078881Z   lfs: false
+2026-12-11T06:05:35.2079096Z   submodules: false
+2026-12-11T06:05:35.2079315Z   set-safe-directory: true
+2026-12-11T06:05:35.2079554Z   allow-unsafe-pr-checkout: false
+2026-12-11T06:05:35.2079839Z env:
+2026-12-11T06:05:35.2080140Z   BASE: 4cc9f8ec0aa65558a50cafca7d553beac4cbff4f
+2026-12-11T06:05:35.2080467Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-11T06:05:35.2081011Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-11T06:05:35.2081371Z   ITEM: proofs/wp-hodge-conjecture.R2.H2.lean
+2026-12-11T06:05:35.2081683Z   SOURCE: research/lefttosolve/wp-hodge-conjecture
+2026-12-11T06:05:35.2081947Z ##[endgroup]
+2026-12-11T06:05:35.2726947Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-11T06:05:35.2731439Z ##[group]Getting Git version info
+2026-12-11T06:05:35.2732048Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-11T06:05:35.2755697Z [command]/usr/bin/git version
+2026-12-11T06:05:35.2783324Z git version 2.56.1
+2026-12-11T06:05:35.2795837Z ##[endgroup]
+2026-12-11T06:05:35.2805379Z Temporarily overriding HOME='/home/runner/work/_temp/f7d6487a-a569-496f-8a0e-89fe83821ad4' before making global git config changes
+2026-12-11T06:05:35.2806301Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T06:05:35.2809326Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-11T06:05:35.2833111Z ##[group]Initializing the repository
+2026-12-11T06:05:35.2835908Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-11T06:05:35.2862565Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T06:05:35.2863361Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T06:05:35.2863854Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T06:05:35.2864346Z hint: call:
+2026-12-11T06:05:35.2864662Z hint:
+2026-12-11T06:05:35.2865056Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T06:05:35.2865457Z hint:
+2026-12-11T06:05:35.2865802Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T06:05:35.2866319Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T06:05:35.2866727Z hint:
+2026-12-11T06:05:35.2866948Z hint: 	git branch -m <name>
+2026-12-11T06:05:35.2867195Z hint:
+2026-12-11T06:05:35.2867508Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T06:05:35.2867992Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-11T06:05:35.2869056Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-11T06:05:35.2891800Z ##[endgroup]
+2026-12-11T06:05:35.2892257Z ##[group]Disabling automatic garbage collection
+2026-12-11T06:05:35.2894473Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T06:05:35.2916150Z ##[endgroup]
+2026-12-11T06:05:35.2916740Z ##[group]Setting up auth
+2026-12-11T06:05:35.2921143Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:05:35.2942925Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:05:35.3096869Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:05:35.3117478Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:05:35.3264528Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:05:35.3285832Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:05:35.3433541Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T06:05:35.3457392Z ##[endgroup]
+2026-12-11T06:05:35.3458056Z ##[group]Fetching the repository
+2026-12-11T06:05:35.3463759Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-11T06:05:35.8716944Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-11T06:05:35.8717439Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-11T06:05:35.8721128Z ##[endgroup]
+2026-12-11T06:05:35.8721561Z ##[group]Determining the checkout info
+2026-12-11T06:05:35.8722890Z ##[endgroup]
+2026-12-11T06:05:35.8726989Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T06:05:35.8755861Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T06:05:35.8778099Z ##[group]Checking out the ref
+2026-12-11T06:05:35.8781260Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-11T06:05:35.9587723Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-11T06:05:35.9588190Z 
+2026-12-11T06:05:35.9588407Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-11T06:05:35.9588830Z changes and commit them, and you can discard any commits you make in this
+2026-12-11T06:05:35.9589347Z state without impacting any branches by switching back to a branch.
+2026-12-11T06:05:35.9589653Z 
+2026-12-11T06:05:35.9589912Z If you want to create a new branch to retain commits you create, you may
+2026-12-11T06:05:35.9590416Z do so (now or later) by using -c with the switch command. Example:
+2026-12-11T06:05:35.9591302Z 
+2026-12-11T06:05:35.9591490Z   git switch -c <new-branch-name>
+2026-12-11T06:05:35.9591772Z 
+2026-12-11T06:05:35.9591907Z Or undo this operation with:
+2026-12-11T06:05:35.9592128Z 
+2026-12-11T06:05:35.9592247Z   git switch -
+2026-12-11T06:05:35.9592426Z 
+2026-12-11T06:05:35.9592667Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-11T06:05:35.9592994Z 
+2026-12-11T06:05:35.9593372Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-11T06:05:35.9594682Z ##[endgroup]
+2026-12-11T06:05:35.9628854Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T06:05:35.9646238Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-11T06:05:35.9653271Z ##[group]Removing auth
+2026-12-11T06:05:35.9656132Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:05:35.9677867Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:05:35.9827453Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:05:35.9843600Z http.https://github.com/.extraheader
+2026-12-11T06:05:35.9847288Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T06:05:35.9868345Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:05:36.0015183Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:05:36.0036641Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:05:36.0179926Z ##[endgroup]
+2026-12-11T06:05:36.0271611Z ##[group]Run set -euo pipefail
+2026-12-11T06:05:36.0272031Z [36;1mset -euo pipefail[0m
+2026-12-11T06:05:36.0272334Z [36;1mmkdir ../results[0m
+2026-12-11T06:05:36.0272663Z [36;1mtest "$(git -C ../worker rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-11T06:05:36.0273008Z [36;1mtest "$(git rev-parse HEAD)" = "$BASE"[0m
+2026-12-11T06:05:36.0273342Z [36;1mtest -z "$(git ls-tree "$BASE" -- "$ITEM")"[0m
+2026-12-11T06:05:36.0273641Z [36;1mwhile read -r sha path; do[0m
+2026-12-11T06:05:36.0273988Z [36;1m  test "$(git rev-parse "$BASE:$path")" = "$sha"[0m
+2026-12-11T06:05:36.0274299Z [36;1mdone <<'INPUTS'[0m
+2026-12-11T06:05:36.0274592Z [36;1m6098833f653126b3398d5827a352e3c171291b22 tools/check.sh[0m
+2026-12-11T06:05:36.0275015Z [36;1m6b81caa744f8df65222a8262aace22bb90e7dd09 tools/large_proofs.txt[0m
+2026-12-11T06:05:36.0275401Z [36;1m1de1860775096b64aa201a05483e73a5b8309d61 tools/lint.py[0m
+2026-12-11T06:05:36.0275909Z [36;1m9015b86e89b0de2725b18088f46a3bdc330b3a7b tools/oma_audit.lean[0m
+2026-12-11T06:05:36.0276303Z [36;1me0e6064c6c70e6e184a9186571a4a4131bfc128b tools/oma_stage.lean[0m
+2026-12-11T06:05:36.0276695Z [36;1ma13369755aaf056681e56e446673c55d7fbd145d tools/proof_checkout.py[0m
+2026-12-11T06:05:36.0277106Z [36;1m9c9b1d20803851094031450fef9edfa7c1ff393a data/catalog.json[0m
+2026-12-11T06:05:36.0277488Z [36;1m59b2553869490d189666e27e2829ef474745ade8 data/extra.json[0m
+2026-12-11T06:05:36.0277858Z [36;1mf1023327246b38c6ee483d1b18d4270071dc0b2d data/extra2.json[0m
+2026-12-11T06:05:36.0278269Z [36;1m7668ef6da2e272c866a4a99fba4a81da7de9c635 data/extra3.json.gz[0m
+2026-12-11T06:05:36.0278656Z [36;1mc7e3a90b0b2fa2534c58799709dbd2416c98ab3a data/placeholders.json[0m
+2026-12-11T06:05:36.0279132Z [36;1mcb32d038145b3bdac3941eebfd41887b6c2a8c2d reductions/wp-hodge-conjecture.R1.lean[0m
+2026-12-11T06:05:36.0279641Z [36;1m7b0280e074290122934c65030e3b17cc2b8d0f0d reductions/wp-hodge-conjecture.R2.lean[0m
+2026-12-11T06:05:36.0280123Z [36;1m3a83d9fa72d8630839eee225f00391912cac7dac statements/wp-hodge-conjecture.lean[0m
+2026-12-11T06:05:36.0280499Z [36;1mINPUTS[0m
+2026-12-11T06:05:36.0281277Z [36;1mset +e[0m
+2026-12-11T06:05:36.0281835Z [36;1mpython3 -I "../worker/$SOURCE/verification/assemble_hodge_r2h2.py" ../worker "$GITHUB_SHA" . "$BASE" "$ITEM" --receipt ../results/assembly.json --stock-lint[0m
+2026-12-11T06:05:36.0282372Z [36;1massembly_status=$?[0m
+2026-12-11T06:05:36.0282608Z [36;1mset -e[0m
+2026-12-11T06:05:36.0283021Z [36;1mif [[ -f ../results/assembly.json ]]; then jq -c '{target,bytes,git_blob,sha256,stock_lint}' ../results/assembly.json; fi[0m
+2026-12-11T06:05:36.0283474Z [36;1mtest "$assembly_status" -eq 0[0m
+2026-12-11T06:05:36.0283750Z [36;1mgit add --sparse -- "$ITEM"[0m
+2026-12-11T06:05:36.0284344Z [36;1mgit -c user.name="Math fleet verifier" -c user.email="verifier@users.noreply.github.com" commit -qm "Check the W863 ordinary support proof"[0m
+2026-12-11T06:05:36.0284895Z [36;1mtest "$(git show -s --format=%P HEAD)" = "$BASE"[0m
+2026-12-11T06:05:36.0285296Z [36;1mtest "$(git rev-parse "HEAD:$ITEM")" = "$(jq -r .git_blob ../results/assembly.json)"[0m
+2026-12-11T06:05:36.0285757Z [36;1mgit diff --no-renames --name-status "$BASE" HEAD > ../results/source-diff.tsv[0m
+2026-12-11T06:05:36.0286186Z [36;1mprintf 'A\t%s\n' "$ITEM" | cmp - ../results/source-diff.tsv[0m
+2026-12-11T06:05:36.0286520Z [36;1mgit diff --check "$BASE" HEAD[0m
+2026-12-11T06:05:36.0286837Z [36;1mtest "$(jq -r .meta.upstreamCommit data/catalog.json)" = "$FORMAL"[0m
+2026-12-11T06:05:36.0287261Z [36;1mgit rev-parse HEAD > ../results/checked-commit.txt[0m
+2026-12-11T06:05:36.0287615Z [36;1mgit rev-parse 'HEAD^{tree}' > ../results/checked-tree.txt[0m
+2026-12-11T06:05:36.3796440Z shell: /usr/bin/bash -e {0}
+2026-12-11T06:05:36.3796931Z env:
+2026-12-11T06:05:36.3797200Z   BASE: 4cc9f8ec0aa65558a50cafca7d553beac4cbff4f
+2026-12-11T06:05:36.3797677Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-11T06:05:36.3798157Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-11T06:05:36.3798511Z   ITEM: proofs/wp-hodge-conjecture.R2.H2.lean
+2026-12-11T06:05:36.3798862Z   SOURCE: research/lefttosolve/wp-hodge-conjecture
+2026-12-11T06:05:36.3799162Z ##[endgroup]
+2026-12-11T06:05:37.7462541Z {"target":"wp-hodge-conjecture.R2.H2","bytes":456488,"git_blob":"9831cb8d80bdf16b753c43f948796d0502a3d813","sha256":"3a83eaef1e1e8a13ec18e09e73a9f2308a0e7f335693b673a4cb2370108982ca","stock_lint":{"file":"proofs/wp-hodge-conjecture.R2.H2.lean","type":"step","problem":"wp-hodge-conjecture.R2.H2","ok":true,"kind":"open","polarity":"proof","theorem":"OMA.solution","imports":"OMAReductions.R_wp_hodge_conjecture_R2","errors":[],"target":"OMA.R_wp_hodge_conjecture_R2.H2","prerequisite":"reductions/wp-hodge-conjecture.R2.lean","needsReduction":"wp-hodge-conjecture.R2"}}
+2026-12-11T06:05:38.1811308Z ##[group]Run set -euo pipefail
+2026-12-11T06:05:38.1811742Z [36;1mset -euo pipefail[0m
+2026-12-11T06:05:38.1812043Z [36;1mtest "$(git rev-parse HEAD)" = "$FORMAL"[0m
+2026-12-11T06:05:38.1812384Z [36;1mtest "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-11T06:05:38.1812929Z [36;1mecho 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check[0m
+2026-12-11T06:05:38.1813635Z [36;1marchive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"[0m
+2026-12-11T06:05:38.1814172Z [36;1mcurl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst[0m
+2026-12-11T06:05:38.1814820Z [36;1mecho "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check[0m
+2026-12-11T06:05:38.1815282Z [36;1mtar --zstd -xf "$archive" -C "$RUNNER_TEMP"[0m
+2026-12-11T06:05:38.1815604Z [36;1mrm -- "$archive"[0m
+2026-12-11T06:05:38.1815989Z [36;1mbin="$RUNNER_TEMP/lean-4.33.1-linux/bin"[0m
+2026-12-11T06:05:38.1816308Z [36;1mecho "$bin" >> "$GITHUB_PATH"[0m
+2026-12-11T06:05:38.1816579Z [36;1mexport PATH="$bin:$PATH"[0m
+2026-12-11T06:05:38.1816833Z [36;1mmkdir -p ../results[0m
+2026-12-11T06:05:38.1817145Z [36;1mlean --version | tee ../results/lean-version.txt[0m
+2026-12-11T06:05:38.1817544Z [36;1mgrep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt[0m
+2026-12-11T06:05:38.1817938Z [36;1mlake exe cache get > ../results/cache.log 2>&1[0m
+2026-12-11T06:05:38.1818319Z [36;1mtest "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"[0m
+2026-12-11T06:05:38.1818765Z [36;1mjq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv[0m
+2026-12-11T06:05:38.1819200Z [36;1mwhile read -r name revision; do[0m
+2026-12-11T06:05:38.1819532Z [36;1m  test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"[0m
+2026-12-11T06:05:38.1819864Z [36;1mdone < ../results/packages.tsv[0m
+2026-12-11T06:05:38.1850414Z shell: /usr/bin/bash -e {0}
+2026-12-11T06:05:38.1850886Z env:
+2026-12-11T06:05:38.1851136Z   BASE: 4cc9f8ec0aa65558a50cafca7d553beac4cbff4f
+2026-12-11T06:05:38.1851430Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-11T06:05:38.1851750Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-11T06:05:38.1852070Z   ITEM: proofs/wp-hodge-conjecture.R2.H2.lean
+2026-12-11T06:05:38.1852405Z   SOURCE: research/lefttosolve/wp-hodge-conjecture
+2026-12-11T06:05:38.1852677Z ##[endgroup]
+2026-12-11T06:05:38.1936535Z lake-manifest.json: OK
+2026-12-11T06:05:41.8733147Z /home/runner/work/_temp/lean-4.33.1-linux.tar.zst: OK
+2026-12-11T06:05:47.6981792Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-11T06:05:47.7006295Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-11T06:07:02.4576992Z ##[group]Run set -euo pipefail
+2026-12-11T06:07:02.4577402Z [36;1mset -euo pipefail[0m
+2026-12-11T06:07:02.4577628Z [36;1mset +e[0m
+2026-12-11T06:07:02.4578241Z [36;1mLEAN_NUM_THREADS=2 bash tools/check.sh "$ITEM" "$GITHUB_WORKSPACE/results/verdict.json" > ../results/check.stdout 2> ../results/check.stderr[0m
+2026-12-11T06:07:02.4578742Z [36;1mstatus=$?[0m
+2026-12-11T06:07:02.4578962Z [36;1mset -e[0m
+2026-12-11T06:07:02.4579215Z [36;1mecho "$status" > ../results/exit-code.txt[0m
+2026-12-11T06:07:02.4579529Z [36;1mcat ../results/check.stdout[0m
+2026-12-11T06:07:02.4579806Z [36;1mcat ../results/check.stderr >&2[0m
+2026-12-11T06:07:02.4580105Z [36;1mgit diff --exit-code HEAD --[0m
+2026-12-11T06:07:02.4580369Z [36;1mpython3 - <<'PY'[0m
+2026-12-11T06:07:02.4580846Z [36;1mimport hashlib, json, os, re[0m
+2026-12-11T06:07:02.4581143Z [36;1mfrom pathlib import Path[0m
+2026-12-11T06:07:02.4581417Z [36;1mout = Path("../results")[0m
+2026-12-11T06:07:02.4581775Z [36;1mresult_path = out / "verdict.json"[0m
+2026-12-11T06:07:02.4582166Z [36;1mverdict = json.loads(result_path.read_text()) if result_path.is_file() else {}[0m
+2026-12-11T06:07:02.4582545Z [36;1mitem = os.environ["ITEM"][0m
+2026-12-11T06:07:02.4582803Z [36;1mresult = {[0m
+2026-12-11T06:07:02.4583159Z [36;1m    "event_commit": os.environ["GITHUB_SHA"], "upstream_base": os.environ["BASE"],[0m
+2026-12-11T06:07:02.4583557Z [36;1m    "proof_path": item,[0m
+2026-12-11T06:07:02.4584063Z [36;1m    "proof_git_blob": json.loads((out / "assembly.json").read_text())["git_blob"], "proof_sha256": hashlib.sha256(Path(item).read_bytes()).hexdigest(),[0m
+2026-12-11T06:07:02.4584647Z [36;1m    "checked_commit": (out / "checked-commit.txt").read_text().strip(),[0m
+2026-12-11T06:07:02.4585059Z [36;1m    "checked_tree": (out / "checked-tree.txt").read_text().strip(),[0m
+2026-12-11T06:07:02.4585510Z [36;1m    "formal_conjectures": os.environ["FORMAL"], "mathlib": os.environ["MATHLIB"],[0m
+2026-12-11T06:07:02.4585919Z [36;1m    "lean": (out / "lean-version.txt").read_text().strip(),[0m
+2026-12-11T06:07:02.4586345Z [36;1m    "package_revisions": (out / "packages.tsv").read_text().splitlines(),[0m
+2026-12-11T06:07:02.4586894Z [36;1m    "command": ["bash","tools/check.sh",item,os.environ["GITHUB_WORKSPACE"]+"/results/verdict.json"],[0m
+2026-12-11T06:07:02.4587330Z [36;1m    "exit_code": int((out / "exit-code.txt").read_text()),[0m
+2026-12-11T06:07:02.4587780Z [36;1m    "stdout": (out / "check.stdout").read_text(), "stderr": (out / "check.stderr").read_text(),[0m
+2026-12-11T06:07:02.4588204Z [36;1m    "verdict": verdict, "run": os.environ["GITHUB_RUN_ID"],[0m
+2026-12-11T06:07:02.4588506Z [36;1m}[0m
+2026-12-11T06:07:02.4588888Z [36;1m(out / "receipt.json").write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n")[0m
+2026-12-11T06:07:02.4589384Z [36;1mprint("W863_ORDINARY_STOCK "+json.dumps(result, ensure_ascii=True, separators=(",",":")))[0m
+2026-12-11T06:07:02.4589972Z [36;1massert result["exit_code"] == 0 and result["proof_sha256"] == json.loads((out / "assembly.json").read_text())["sha256"][0m
+2026-12-11T06:07:02.4590551Z [36;1massert verdict.get("ok") and verdict.get("verdict") == "accepted" and verdict.get("errors") == [][0m
+2026-12-11T06:07:02.4591169Z [36;1massert verdict.get("target") == "OMA.R_wp_hodge_conjecture_R2.H2"[0m
+2026-12-11T06:07:02.4591568Z [36;1massert verdict.get("theorem") == "OMA.solution"[0m
+2026-12-11T06:07:02.4591995Z [36;1max = re.search(r"'OMA\.solution' depends on axioms: \[([^\]]*)\]", verdict.get("log", ""))[0m
+2026-12-11T06:07:02.4592523Z [36;1massert ax and set(a.strip() for a in ax[1].split(",")) <= {"propext","Classical.choice","Quot.sound"}[0m
+2026-12-11T06:07:02.4593025Z [36;1massert "warning:" not in (result["stdout"]+result["stderr"]+verdict.get("log","")).lower()[0m
+2026-12-11T06:07:02.4593399Z [36;1mPY[0m
+2026-12-11T06:07:02.4623674Z shell: /usr/bin/bash -e {0}
+2026-12-11T06:07:02.4624025Z env:
+2026-12-11T06:07:02.4624467Z   BASE: 4cc9f8ec0aa65558a50cafca7d553beac4cbff4f
+2026-12-11T06:07:02.4624864Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-11T06:07:02.4625183Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-11T06:07:02.4625577Z   ITEM: proofs/wp-hodge-conjecture.R2.H2.lean
+2026-12-11T06:07:02.4625911Z   SOURCE: research/lefttosolve/wp-hodge-conjecture
+2026-12-11T06:07:02.4626233Z   OMA_FC: /home/runner/work/math-work/math-work/formal
+2026-12-11T06:07:02.4626530Z ##[endgroup]
+2026-12-11T06:07:28.7473522Z check times: lint=0.63 prepare=0.14 stage=0.39 build=5.44 lean=19.63 audit=0.05 total=26.27
+2026-12-11T06:07:28.8462937Z W863_ORDINARY_STOCK {"event_commit":"7e1a7ab3bfd07d30b45f446d7756881fc18f9cb6","upstream_base":"4cc9f8ec0aa65558a50cafca7d553beac4cbff4f","proof_path":"proofs/wp-hodge-conjecture.R2.H2.lean","proof_git_blob":"9831cb8d80bdf16b753c43f948796d0502a3d813","proof_sha256":"3a83eaef1e1e8a13ec18e09e73a9f2308a0e7f335693b673a4cb2370108982ca","checked_commit":"caf8271ca362e56104b02eac2dfe96cd82288947","checked_tree":"4e134eb34852bfef51079b5d2db9d3303243f5e6","formal_conjectures":"9097e2f90e66d2f6244209cb1c07f7120d17ec53","mathlib":"0df444a360eaa60ab8c11dca51a86af692955474","lean":"Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)","package_revisions":["mathlib\t0df444a360eaa60ab8c11dca51a86af692955474","plausible\tb7eb3304aeae834b12dda98993a37f6a41f6f0bb","LeanSearchClient\t5f4d51b81cbd3f6b32b156bfad9056621a040404","importGraph\t16f02aa7642864af59f1ff0e384a015994db9118","proofwidgets\t4be2e3d5087eeb272cf5a8853b8f9dd025ef5957","aesop\t3448c0bcc5ce01b2d1546e483ec3620e32df3d0e","Qq\t92c15be17b7caf78c2ad767ec40f89052d908d81","batteries\t4488d40d070b9700d4d5a6aa342f0d40c31b2a2d","Cli\t6130a47896ce867c6a4a55373441e59e565bad0f"],"command":["bash","tools/check.sh","proofs/wp-hodge-conjecture.R2.H2.lean","/home/runner/work/math-work/math-work/results/verdict.json"],"exit_code":0,"stdout":"","stderr":"check times: lint=0.63 prepare=0.14 stage=0.39 build=5.44 lean=19.63 audit=0.05 total=26.27\n","verdict":{"file":"proofs/wp-hodge-conjecture.R2.H2.lean","type":"step","problem":"wp-hodge-conjecture.R2.H2","ok":true,"kind":"open","polarity":"proof","theorem":"OMA.solution","imports":"OMAReductions.R_wp_hodge_conjecture_R2","errors":[],"target":"OMA.R_wp_hodge_conjecture_R2.H2","prerequisite":"reductions/wp-hodge-conjecture.R2.lean","needsReduction":"wp-hodge-conjecture.R2","verdict":"accepted","reason":"kernel accepted; axioms within propext, Classical.choice, Quot.sound","log":"OMA_AUDIT_358df3dcf00b13e89dcf8774c25b51e0\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"},"run":"48725548726"}
+2026-12-11T06:07:28.8553027Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-11T06:07:28.8553404Z with:
+2026-12-11T06:07:28.8553651Z   name: w863-ordinary-stock-48725548726-1
+2026-12-11T06:07:28.8553935Z   path: results/
+2026-12-11T06:07:28.8554170Z   retention-days: 14
+2026-12-11T06:07:28.8554401Z   if-no-files-found: warn
+2026-12-11T06:07:28.8554646Z   compression-level: 6
+2026-12-11T06:07:28.8554875Z   overwrite: false
+2026-12-11T06:07:28.8555112Z   include-hidden-files: false
+2026-12-11T06:07:28.8555375Z env:
+2026-12-11T06:07:28.8555591Z   BASE: 4cc9f8ec0aa65558a50cafca7d553beac4cbff4f
+2026-12-11T06:07:28.8555951Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-11T06:07:28.8556256Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-11T06:07:28.8556582Z   ITEM: proofs/wp-hodge-conjecture.R2.H2.lean
+2026-12-11T06:07:28.8556901Z   SOURCE: research/lefttosolve/wp-hodge-conjecture
+2026-12-11T06:07:28.8557166Z ##[endgroup]
+2026-12-11T06:07:28.9824613Z (node:3672) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T06:07:28.9825184Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T06:07:28.9871990Z With the provided path, there will be 12 files uploaded
+2026-12-11T06:07:28.9875163Z Artifact name is valid!
+2026-12-11T06:07:28.9876376Z Root directory input is valid!
+2026-12-11T06:07:29.5819949Z Beginning upload of artifact content to blob storage
+2026-12-11T06:07:29.6879558Z (node:3672) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T06:07:30.1071726Z Uploaded bytes 15077
+2026-12-11T06:07:30.1981990Z Finished uploading artifact content to blob storage!
+2026-12-11T06:07:30.1982996Z SHA256 digest of uploaded artifact zip is 59b172f36b1a6b4fcea65cb4d2111bb2a8255789de3d10a947cace3e1c694efe
+2026-12-11T06:07:30.1984797Z Finalizing artifact upload
+2026-12-11T06:07:30.6142490Z Artifact w863-ordinary-stock-48725548726-1.zip successfully finalized. Artifact ID 16492701170
+2026-12-11T06:07:30.6143704Z Artifact w863-ordinary-stock-48725548726-1 has been successfully uploaded! Final size is 15077 bytes. Artifact ID is 16492701170
+2026-12-11T06:07:30.6147480Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48725548726/artifacts/16492701170
+2026-12-11T06:07:30.6295433Z Post job cleanup.
+2026-12-11T06:07:30.6942756Z [command]/usr/bin/git version
+2026-12-11T06:07:30.6969035Z git version 2.56.1
+2026-12-11T06:07:30.7663635Z Temporarily overriding HOME='/home/runner/work/_temp/793df6db-eab9-4e42-9b48-e561ab56dd3a' before making global git config changes
+2026-12-11T06:07:30.7664666Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T06:07:30.7667330Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-11T06:07:30.7993968Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:07:30.8018905Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:07:30.8176486Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:07:30.8199382Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:07:30.8353981Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:07:30.8374619Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:07:30.8646169Z Post job cleanup.
+2026-12-11T06:07:30.9283803Z [command]/usr/bin/git version
+2026-12-11T06:07:30.9308013Z git version 2.56.1
+2026-12-11T06:07:30.9330202Z Temporarily overriding HOME='/home/runner/work/_temp/456900ac-5fde-4344-b080-2103d32c7aab' before making global git config changes
+2026-12-11T06:07:30.9330984Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T06:07:30.9333898Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/checker
+2026-12-11T06:07:30.9359107Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:07:30.9381324Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:07:30.9635315Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:07:30.9656937Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:07:30.9907963Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:07:30.9929079Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:07:31.0272659Z Post job cleanup.
+2026-12-11T06:07:31.0895097Z [command]/usr/bin/git version
+2026-12-11T06:07:31.0919494Z git version 2.56.1
+2026-12-11T06:07:31.0943663Z Temporarily overriding HOME='/home/runner/work/_temp/f3381d77-f617-4818-aff7-f0a48d506601' before making global git config changes
+2026-12-11T06:07:31.0944579Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T06:07:31.0947534Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/worker
+2026-12-11T06:07:31.0973618Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:07:31.0995613Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:07:31.1150920Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:07:31.1172724Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:07:31.1328579Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:07:31.1351341Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:07:31.1598541Z Cleaning up orphan processes
+2026-12-11T06:07:31.1827117Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
