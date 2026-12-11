@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261211t0207z",
+  "run_id": "w39-recovery-20261211t0307z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-11T02:20:00Z",
+  "updated_at": "2026-12-11T03:13:10Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 58,
-  "operations_claim_commit": "c0f405e7ce1f3d3f495b6eb015e7cc011b756a63",
+  "operations_generation": 59,
+  "operations_claim_commit": "b46b398d78a09c820ea316de3ed61af626ea8ee4",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Continue full Hou–Zeng proof or counterexample; examine higher-arity projected support and new disjoint searches; no universal proof.",
+  "next_action": "Continue exact full target; investigate new disjoint counterexample search and larger projected supports; no universal proof.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation58-cyclic-exact/README.md",
+  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation59-cylinder-capacity/README.md",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -6539,5 +6539,89 @@
     "lean_checked": false,
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation58-ranked-three-neighbors/RECEIPT.json",
     "receipt_blob": "da3ca8f7e8edee3ebe14795510a29d101b0dee48"
+  },
+  "generation59_cylinder_capacity": {
+    "generation": 59,
+    "run_id": "w39-recovery-20261211t0307z",
+    "claim_commit": "b46b398d78a09c820ea316de3ed61af626ea8ee4",
+    "parent": "903b1844eda5802126193d97bc25e96048c2d143",
+    "scope": "Sharp three-coordinate projected cylinder capacity, finite 40-prime wheel only",
+    "theorem": {
+      "dimensions": [
+        6,
+        10,
+        12
+      ],
+      "threshold": 3,
+      "base_minimum": 280,
+      "crude_expanded_bound": 220,
+      "sharp_capacity": 250,
+      "sharp_both_multipliers": true
+    },
+    "profiles": [
+      683,
+      1152,
+      1210
+    ],
+    "maximal_profiles": [
+      103,
+      197,
+      183
+    ],
+    "histograms": 20232,
+    "comparisons_per_method": 3702456,
+    "predicate_checks": 230400,
+    "stream_sha256": {
+      "sets.tsv": "5a8f1240809d611e3fdba5e9fa68ca105974b1b09ccebc272dc8f5e1db538e51",
+      "capacity.bin": "d6d5c82d3cc8c070bf713915688a2f5c076c372f23717d507ba0b98b604a0e83"
+    },
+    "stream_bytes": {
+      "sets.tsv": 644659,
+      "capacity.bin": 14809824
+    },
+    "both_streams_byte_identical": true,
+    "git_blobs": {
+      "cap.cpp": "61a18e39566e31534bb27d95f8798e71b3fa5c7d",
+      "audit.cpp": "41c7e6f83bf970e8ce2096ea6f1a78dc0d00ec24",
+      "wheel.py": "a662592e357059daed1657e40bacebe0aab6125d",
+      "wheel.json": "78cc3db67b42696baa4cf764aa55eadae45adcca",
+      "README.md": "36f010449666b8127cd62850c981e3b254d5ce36"
+    },
+    "commands": [
+      "g++ -std=c++20 -Wall -Wextra -O3 cap.cpp -o cap",
+      "g++ -std=c++20 -Wall -Wextra -O3 audit.cpp -o audit",
+      "./cap",
+      "./audit",
+      "cmp primary-sets.tsv audit-sets.tsv",
+      "cmp primary-capacity.bin audit-capacity.bin",
+      "python3 wheel.py"
+    ],
+    "limitations": [
+      "Written mathematical argument; not independently analytically reviewed or Lean checked",
+      "Initial raw truncation was invalid; discarded, corrected and independently rerun",
+      "Both C++ programs share the compiler and the mathematical aggregate-weight relaxation; enumeration and optimization algorithms differ",
+      "Generated streams not committed; source and checksums retained"
+    ],
+    "root_proved": false,
+    "lean_checked": false,
+    "independent_analytical_review": false,
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation59-cylinder-capacity/RECEIPT.json",
+    "receipt_blob": "fa6b14bd5df1483acf00f014ccaf2a6c2663821b",
+    "planner": {
+      "run": 48703508420,
+      "job": 149708714279,
+      "original_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+      "proposal_blob": "363a816ec084fd195803215af871ec3964d35b4b",
+      "expected_head": "06f441240a20c1ddc2b0df5d2b833328096a7bae",
+      "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c"
+    },
+    "ecpp_reconciled": {
+      "run": 47459347080,
+      "jobs_success": 10,
+      "registered_job": 145491690891,
+      "artifact": 15907222993,
+      "digest": "68e67f6cf371cb70e4816e0aa987419ca45166565800587f90a83313a00d4f39",
+      "scope": "concrete positivity only; actual log and artifact metadata; not downloaded again"
+    }
   }
 }

@@ -1,0 +1,66 @@
+{
+  "generation": 59,
+  "run_id": "w39-recovery-20261211t0307z",
+  "claim_commit": "b46b398d78a09c820ea316de3ed61af626ea8ee4",
+  "parent": "903b1844eda5802126193d97bc25e96048c2d143",
+  "scope": "Sharp three-coordinate projected cylinder capacity, finite 40-prime wheel only",
+  "theorem": {
+    "dimensions": [
+      6,
+      10,
+      12
+    ],
+    "threshold": 3,
+    "base_minimum": 280,
+    "crude_expanded_bound": 220,
+    "sharp_capacity": 250,
+    "sharp_both_multipliers": true
+  },
+  "profiles": [
+    683,
+    1152,
+    1210
+  ],
+  "maximal_profiles": [
+    103,
+    197,
+    183
+  ],
+  "histograms": 20232,
+  "comparisons_per_method": 3702456,
+  "predicate_checks": 230400,
+  "stream_sha256": {
+    "sets.tsv": "5a8f1240809d611e3fdba5e9fa68ca105974b1b09ccebc272dc8f5e1db538e51",
+    "capacity.bin": "d6d5c82d3cc8c070bf713915688a2f5c076c372f23717d507ba0b98b604a0e83"
+  },
+  "stream_bytes": {
+    "sets.tsv": 644659,
+    "capacity.bin": 14809824
+  },
+  "both_streams_byte_identical": true,
+  "git_blobs": {
+    "cap.cpp": "61a18e39566e31534bb27d95f8798e71b3fa5c7d",
+    "audit.cpp": "41c7e6f83bf970e8ce2096ea6f1a78dc0d00ec24",
+    "wheel.py": "a662592e357059daed1657e40bacebe0aab6125d",
+    "wheel.json": "78cc3db67b42696baa4cf764aa55eadae45adcca",
+    "README.md": "36f010449666b8127cd62850c981e3b254d5ce36"
+  },
+  "commands": [
+    "g++ -std=c++20 -Wall -Wextra -O3 cap.cpp -o cap",
+    "g++ -std=c++20 -Wall -Wextra -O3 audit.cpp -o audit",
+    "./cap",
+    "./audit",
+    "cmp primary-sets.tsv audit-sets.tsv",
+    "cmp primary-capacity.bin audit-capacity.bin",
+    "python3 wheel.py"
+  ],
+  "limitations": [
+    "Written mathematical argument; not independently analytically reviewed or Lean checked",
+    "Initial raw truncation was invalid; discarded, corrected and independently rerun",
+    "Both C++ programs share the compiler and the mathematical aggregate-weight relaxation; enumeration and optimization algorithms differ",
+    "Generated streams not committed; source and checksums retained"
+  ],
+  "root_proved": false,
+  "lean_checked": false,
+  "independent_analytical_review": false
+}
