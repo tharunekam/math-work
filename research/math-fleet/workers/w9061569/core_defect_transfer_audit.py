@@ -192,12 +192,12 @@ def main():
     for x,(i,j) in enumerate(ports):
         for y,(k,l) in enumerate(ports):
             if x<y and (i==k or (i==l and j==k)): G.add_edge(x,y)
-    for G in [G,nx.petersen_graph(),nx.heawood_graph()]:
+    for G,label in [(G,'triangle_expansion_K4'),(nx.petersen_graph(),'petersen'),(nx.heawood_graph(),'heawood')]:
         rows=rows_of(G); assert check_graph(rows)
         k=G.degree(0); n=len(G)
         for t in (k-1,k,k+1):
             for core in combinations(range(n),t):
-                check(rows,list(core),[i for i in range(n) if i not in core])
+                check(rows,list(core),[i for i in range(n) if i not in core],label=label)
         counts['cubic_controls']+=1
     for q,poly in [(4,7),(8,11),(16,19),(32,37),(64,67)]:
         t=q-2
