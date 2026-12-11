@@ -5709,6 +5709,47 @@
       "run": 48668448683,
       "source_blob": "dce6e0379e37eea75cae153cee65c8023d2d11c1",
       "status": "native accepted; test compatibility and intrinsic Hodge comparison remain open"
+    },
+    "segre_complex_atlas_repairs_20261211": {
+      "note": "research/lefttosolve/wp-hodge-conjecture/notes/segre-complex-atlas-repairs-20261211.md",
+      "native_receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48668448683/native-receipt.json",
+      "run": 48668448683,
+      "job": 149587749826,
+      "source_parent": "1ebe0d0ad0f265867ac12703197205a5f2346814",
+      "additional_distinct_theorems": 0,
+      "repairs": [
+        {
+          "path": "research/lefttosolve/wp-hodge-conjecture/W863SegreConnected.lean",
+          "old_blob": "6dad40ebd02c09905b79c6390e3b5841dec6edf2",
+          "native_source_sha256": "3416bae9b6044b977046a0120c27a646c15db20e88fcf9c2f63f0832399f895e",
+          "native_run": 48668448683,
+          "native_job": 149587749826,
+          "native_diagnostic": "W863SegreConnected.lean:29:4: error: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.\n",
+          "why": "Prove the exact finite-rank equality using the already accepted W863ProjectiveAtlas.model_finrank proof pattern before invoking omega on natural arithmetic.",
+          "status": "proposed; native verification pending"
+        },
+        {
+          "path": "research/lefttosolve/wp-hodge-conjecture/W863ComplexAtlas.lean",
+          "old_blob": "dc3754104e8f8b691d0beef0862edf19b73047c6",
+          "native_source_sha256": "c5dd1ff6af8793abd7a3c89baeb5fa9a22e7d5f5f2aac777e106184bb06b0d62",
+          "native_run": 48668448683,
+          "native_job": 149587749826,
+          "native_diagnostic": "W863ComplexAtlas.lean:52:4: error: Type mismatch\n  DifferentiableAt.comp p ?m.104 dz\nhas type\n  DifferentiableAt ℂ (?m.103 ∘ c.z) p\nbut is expected to have type\n  DifferentiableAt ℂ (fun t => c.z t i) p\nW863ComplexAtlas.lean:53:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  NontriviallyNormedField (Fin (n + 1))\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nW863ComplexAtlas.lean:53:55: error: Application type mismatch: The argument\n  coord j\nhas type\n  DifferentiableAt ℂ (fun t => c.z t j) p\nbut is expected to have type\n  DifferentiableAt (Fin (n + 1)) (c.z p) j\nin the application\n  DifferentiableAt.div ?m.129 (coord j)\nW863ComplexAtlas.lean:120:2: error: Type mismatch: After simplification, term\n  transition_smooth c b\n has type\n  @ContDiffOn ℂ DenselyNormedField.toNontriviallyNormedField (HChartSpace d) Pi.normedAddCommGroup Pi.normedSpace\n    (HChartSpace d) Pi.normedAddCommGroup Pi.normedSpace ∞ (↑(c.chart.symm ≫ₕ b.chart)) (c.chart.symm ≫ₕ b.chart).source\nbut is expected to have type\n  @ContDiffOn ℂ DenselyNormedField.toNontriviallyNormedField (HChartSpace d) Pi.normedAddCommGroup Pi.normedSpace\n    (HChartSpace d) Pi.normedAddCommGroup Pi.normedSpace ∞ (↑(c.chart.symm ≫ₕ b.chart))\n    (id (c.chart.symm ≫ₕ b.chart).source)\n",
+          "why": "Specify the complex evaluation map and its base point before composition, expose the scalar ratio in the pi proof, and use id_eq as in the accepted real atlas proof.",
+          "status": "proposed; native verification pending"
+        },
+        {
+          "path": "research/lefttosolve/wp-hodge-conjecture/W863SegreDifferential.lean",
+          "old_blob": "b81c335e8cf6bc20ec7ab7d2bc03329f88af91c6",
+          "native_source_sha256": "42cbca6fceebce20364c35a86730f7ca26b5ee91bd08f865e336ad038d228d52",
+          "native_run": 48668448683,
+          "native_job": 149587749826,
+          "native_diagnostic": "W863SegreDifferential.lean:24:2: error: Type mismatch: After simplification, term\n  DifferentiableAt.mul hf (DifferentiableAt.inv hg h)\n has type\n  @DifferentiableAt ℝ DenselyNormedField.toNontriviallyNormedField F inst✝¹.toAddCommGroup inst✝.toModule\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ NormedField.toNormedCommRing.toAddCommGroup\n    (NormedAlgebra.toNormedSpace ℂ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace (f * g⁻¹) x\nbut is expected to have type\n  @DifferentiableAt ℝ DenselyNormedField.toNontriviallyNormedField F inst✝¹.toAddCommGroup inst✝.toModule\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ Complex.addCommGroup instInnerProductSpaceRealComplex.toModule\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun y => f y * (g y)⁻¹) x\n",
+          "why": "Avoid the incompatible real scalar-space instance in pointwise inverse/multiplication by differentiating division over the complex field on a pair and restricting scalars before composing with the real-differentiable pair map.",
+          "status": "proposed; native verification pending"
+        }
+      ],
+      "status": "candidates; full native replay required"
     }
   },
   "postclaim_race": {

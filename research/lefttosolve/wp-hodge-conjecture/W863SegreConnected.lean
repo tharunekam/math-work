@@ -24,8 +24,10 @@ theorem full_eq_projector_image (n : ℕ) :
 theorem isPathConnected_full (n : ℕ) : IsPathConnected (Full n) := by
   have dim : 1 < Module.finrank ℝ (Coordinates n) := by
     change 1 < Module.finrank ℝ (Fin (n+1) → ℂ)
-    simp only [Module.finrank_pi_fintype, Complex.finrank_real_complex, Finset.sum_const,
-      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    have hdim : Module.finrank ℝ (Fin (n+1) → ℂ) = (n+1) * 2 := by
+      rw [Module.finrank_pi_fintype]
+      simp [Complex.finrank_real_complex, smul_eq_mul]
+    rw [hdim]
     omega
   have connected := isPathConnected_compl_singleton_of_one_lt_rank
     (Module.one_lt_rank_of_one_lt_finrank dim) (0 : Coordinates n)

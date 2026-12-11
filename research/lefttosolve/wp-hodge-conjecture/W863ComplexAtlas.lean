@@ -48,9 +48,14 @@ noncomputable def affineMap (c : Data d X) (j : Fin (n+1)) :
 theorem affineMap_diff (c : Data d X) (j : Fin (n+1)) {p : HChartSpace d}
     (hp : p ∈ c.U) (hj : c.z p j ≠ 0) : DifferentiableAt ℂ (affineMap c j) p := by
   have dz := c.lift.2.1.differentiableAt (c.lift.1.mem_nhds hp)
-  have coord (i : Fin (n+1)) : DifferentiableAt ℂ (fun t => c.z t i) p :=
-    (differentiableAt_apply i _).comp p dz
-  exact differentiableAt_pi.mpr fun i => (coord i).div (coord j) hj
+  have coord (i : Fin (n+1)) : DifferentiableAt ℂ (fun t => c.z t i) p := by
+    have hi : DifferentiableAt ℂ (fun v : Fin (n+1) → ℂ => v i) (c.z p) :=
+      differentiableAt_apply (𝕜 := ℂ) i (c.z p)
+    exact hi.comp p dz
+  apply differentiableAt_pi.mpr
+  intro i
+  change DifferentiableAt ℂ (fun t : HChartSpace d => c.z t i / c.z t j) p
+  exact (coord i).div (coord j) hj
 
 /-- Real projector injectivity forces complex-rank injectivity of the ratio
 map. The real derivative of the original projector map factors through the
@@ -118,6 +123,6 @@ theorem manifold (hX : SmoothProj n d X) :
   obtain ⟨c,rfl⟩ := hc
   obtain ⟨b,rfl⟩ := hb
   simpa only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm, Function.id_comp,
-    Function.comp_id, preimage_id_eq, Set.range_id, inter_univ] using transition_smooth c b
+    Function.comp_id, preimage_id_eq, Set.range_id, inter_univ, id_eq] using transition_smooth c b
 
 end W863ComplexAtlas

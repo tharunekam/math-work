@@ -21,7 +21,13 @@ variable {a b : ℕ}
 private theorem diff_ratio {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f g : F → ℂ} {x : F} (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x)
     (h : g x ≠ 0) : DifferentiableAt ℝ (fun y => f y / g y) x := by
-  simpa only [div_eq_mul_inv] using hf.mul (hg.inv h)
+  have hpair : DifferentiableAt ℝ (fun y => (f y, g y)) x := by
+    fun_prop
+  have hratio : DifferentiableAt ℂ (fun z : ℂ × ℂ => z.1 / z.2) (f x, g x) := by
+    have h₁ : DifferentiableAt ℂ (fun z : ℂ × ℂ => z.1) (f x, g x) := by fun_prop
+    have h₂ : DifferentiableAt ℂ (fun z : ℂ × ℂ => z.2) (f x, g x) := by fun_prop
+    exact h₁.div h₂ h
+  exact (hratio.restrictScalars ℝ).comp x hpair
 
 theorem differentiable_lift (i : Fin (a + 1)) (j : Fin (b + 1)) :
     Differentiable ℂ (W863SegreAffine.lift i j) := by
