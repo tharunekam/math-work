@@ -1,0 +1,40 @@
+{
+  "session_id": "sess-20261211-2240-ced9",
+  "utc": "2026-12-11T22:47:17.633536+00:00",
+  "upstream_head": "0e68ae68658537abd03319e41e496b4639f23fda",
+  "upstream_path": "/workspace/scratch/ad4b91591725/upstream",
+  "upstream_status": "clean sparse checkout: root files, tools, data; reductions are not yet staged",
+  "formal_conjectures_head": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "formal_conjectures_path": "/workspace/scratch/ad4b91591725/lean-runtime/formal-conjectures",
+  "mathlib_head": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "env": "/workspace/scratch/ad4b91591725/lean-runtime/env.sh",
+  "smoke": [
+    {
+      "command": "lean -o Smoke.olean Smoke.lean",
+      "cwd": "/workspace/scratch/ad4b91591725/lean-runtime",
+      "exit_code": 0,
+      "stdout": "'setup_smoke' does not depend on any axioms\n"
+    },
+    {
+      "command": "LEAN_PATH=. timeout 20 leanchecker Smoke",
+      "cwd": "/workspace/scratch/ad4b91591725/lean-runtime",
+      "exit_code": 0,
+      "stdout": ""
+    }
+  ],
+  "mathlib_cache_status": "PAUSED after 1 file downloaded; full Mathlib cache not available",
+  "limitations": [
+    "Volume is shared and reached no-space during concurrent lazy Git blob fetching. All cache downloads stopped; root confirmed its accidental ls-tree -rl subprocess had caused bulk lazy fetching.",
+    "The attempted canonical reduction restore failed with index-pack no-space. Its sole zero-byte partial file was removed and sparse index reset; upstream is clean.",
+    "The four large static link archives libLean.a, libStd.a, libInit.a, libLake.a were removed after cache executable had built. Lean compilation and independent leanchecker smoke both still pass. Native C executable linking would need those archives restored.",
+    "Disposable installer tarball, installer executable, bundled Lean source, and IDE .ilean metadata were removed to reclaim disk. All .olean, .olean.private, .olean.server, .ir and shared runtime libraries retained.",
+    "leanchecker --version is not a useful version test and was killed; proper module replay LEAN_PATH=. leanchecker Smoke passed."
+  ],
+  "next_steps": [
+    "Use source lean-runtime/env.sh; pure Lean computation and leanchecker are ready.",
+    "Finish finite computational subgoals without further cache downloads.",
+    "For final stock tools/check.sh gate, use an exact canonical reduction-chain + full Mathlib environment on a host with adequate free disk or replay the exact verified official archived setup. Do not claim stock acceptance from the pure smoke."
+  ],
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/vdb         20G   18G  1.6G  92% /workspace/scratch/ad4b91591725\n"
+}
