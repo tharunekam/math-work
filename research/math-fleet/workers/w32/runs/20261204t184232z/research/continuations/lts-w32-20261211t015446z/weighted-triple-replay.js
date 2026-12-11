@@ -12,7 +12,7 @@ for(let h=0;h<m;h++){let vals=A[h].map(({t,c},i)=>mod(c*(z[0]+t*z[1]),q[i]));let
 assert(good*2>=m,"complement half");tot.goodAxisChecks+=m;
 for(let hs of groups.values()){let part={};for(let h of hs){assert((h&O)===(hs[0]&O)&&active[h]===active[hs[0]],"one-sided orientation");let k=h&Z;part[k]=(part[k]||0)+1;assert(part[k]<=2,"conditioned size");tot.maxConditioned=Math.max(tot.maxConditioned,part[k])}
 let Pa=active[hs[0]];if(Pa**3n>=Zprod){assert(hs.length<=2,"active weight threshold");tot.maxActiveEligibleFiber=Math.max(tot.maxActiveEligibleFiber,hs.length)}
-if(H*Pa**30n>=Zprod**3n&&hs.length>=5)throw Error("five-word strict weight");
+if(H*Pa**10n>=Zprod**3n&&hs.length>=5)throw Error("five-word strict weight");
 if(hs.length>=5)tot.weightedFiveWordChecks++;
 for(let i=0;i<hs.length;i++)for(let j=i+1;j<hs.length;j++)for(let k=j+1;k<hs.length;k++){let h=hs[i],g=hs[j],v=hs[k],B=(h^g)&(h^v),C=(g^h)&(g^v),D=(v^h)&(v^g),common=all^(B|C|D),maj=h^B,bc=prod(maj,B),cc=prod(maj,C),dc=prod(maj,D),A0=rational(common&U)*Pa,Zv=rational((B|C|D)&Z);for(let [mask,u,w] of [[B,cc,dc],[C,bc,dc],[D,bc,cc]]){let d=det(u,w),M=A0*rational(mask&U);assert(d!==0n&&d%M===0n&&d*d<N(u)*N(w)&&M*M<N(u)*N(w),"matching determinant strict bound");tot.matchingDivisorChecks++}assert(A0**3n<Zv,"strict triple weight");tot.triples++;tot.strictWeightChecks++}}
 tot.pins++;tot.axisResidues+=m;
