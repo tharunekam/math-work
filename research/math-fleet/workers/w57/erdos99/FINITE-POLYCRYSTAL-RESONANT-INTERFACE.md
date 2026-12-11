@@ -47,7 +47,7 @@ Now sum (2) again, drop the nonnegative deficits, and use (1),(4):
 
     n <= kappa D^2 + G_k/2 + o(D).
 
-Comparing with the genuine global lower bound proves liminf G_k/D_k>=2gamma. Each fixed unoriented cut direction corresponds to at most two oriented primitive vectors in any fixed lattice. Therefore the number of resonant sides across all cosets is at most 2mN (if m=0, the contradiction is immediate). Some g is >=gamma D/(2mN) for all sufficiently large k, so its side length is at least this large. The proof actually shows any convergent subsequence of such normalized long resonant sides lies on a limiting cut line of its assigned cell.
+Comparing with the genuine global lower bound proves liminf G_k/D_k>=2gamma. Each fixed unoriented cut direction corresponds to at most two oriented primitive vectors in any fixed lattice. Therefore the number of resonant sides across all cosets is at most 2bN, where b is the size of the fixed direction family (if b=0, the contradiction is immediate). Some g is >=gamma D/(2bN) for all sufficiently large k, so its side length is at least this large. The proof actually shows any convergent subsequence of such normalized long resonant sides lies on a limiting cut line of its assigned cell.
 
 ## Scope and next obligation
 
