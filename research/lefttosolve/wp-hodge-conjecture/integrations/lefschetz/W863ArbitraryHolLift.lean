@@ -40,9 +40,11 @@ theorem chart_coordinates (c : Data d X) (hg : HolLiftInto X U g)
   have hG : ContinuousAt G u :=
     ((W863HolomorphicCharts.projected hg u hu).contDiffAt
       (hg.1.mem_nhds hu)).continuousAt
-  have here : ∀ᶠ t in 𝓝 u, G t ∈ X ∩ c.V :=
-    ((hg.1.mem_nhds hu).mono fun t ht => (hg.2.2 t ht).2).and
-      (hG (c.openV.mem_nhds hV))
+  have hU : ∀ᶠ t in 𝓝 u, t ∈ U := hg.1.mem_nhds hu
+  have hGV : ∀ᶠ t in 𝓝 u, G t ∈ c.V := hG (c.openV.mem_nhds hV)
+  have here : ∀ᶠ t in 𝓝 u, G t ∈ X ∩ c.V := by
+    filter_upwards [hU, hGV] with t htU htV
+    exact ⟨(hg.2.2 t htU).2, htV⟩
   have cv : ContinuousAt v u :=
     (c.continuousCoord _ here.self_of_nhds).tendsto.comp
       (tendsto_nhdsWithin_iff.mpr ⟨hG, here⟩)
@@ -80,8 +82,10 @@ theorem chart_tangent_factor (c : Data d X) (hg : HolLiftInto X U g)
   obtain ⟨hp,germ,hd⟩ := chart_coordinates c hg hu hV
   have hf := ((W863HolomorphicCharts.projected c.lift (v u) hp).contDiffAt
     (c.lift.1.mem_nhds hp)).differentiableAt (by simp : (∞ : ℕ∞ω) ≠ 0)
-  have hD := ((hf.hasFDerivAt.comp u (hd.hasFDerivAt.restrictScalars ℝ))
-    .congr_of_eventuallyEq germ.symm).fderiv
+  have hcomp : HasFDerivAt (c.geom ∘ v)
+      ((fderiv ℝ c.geom (v u)).comp ((fderiv ℂ v u).restrictScalars ℝ)) u :=
+    hf.hasFDerivAt.comp u (hd.hasFDerivAt.restrictScalars ℝ)
+  have hD := (hcomp.congr_of_eventuallyEq germ.symm).fderiv
   exact ⟨hp,germ.self_of_nhds,fderiv ℂ v u,hD⟩
 
 end W863ArbitraryHolLift

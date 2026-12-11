@@ -1,0 +1,7 @@
+# Arbitrary holomorphic lift native repair — 2026-12-11
+
+Run 48894685966, job 150369996084, checked e1f82c9a20e98056392a1cc1d80e65322150a0c0. Native compiler returned exit 1 on W863ArbitraryHolLift, with strict autoImplicit=false and warningAsError=true. Lines 44 and 83: a neighborhood membership proof is not syntactically an Eventually object for field notation, and the line-broken derivative congruence application was parsed as applying a proof as a function; the final unsolved goal follows the latter. W863ChartTest did not receive a compiler invocation. 117 native pass records are retained in the receipt. No new theorem credit.
+
+The repair replaces membership-proof field notation by two explicitly typed eventual predicates and filter_upwards, and splits the chain rule and germ transport into separate statements with an explicit HasFDerivAt type. Mathematically the derivative still factors through the restriction of a complex-linear map, preserving multiplication by unit complex scalars. No theorem statement or checker is changed. Old blob 7863c8495dfca1750faa48a8785acc1ac727eb9c; repaired candidate d33f2536d6dbccec62dfb3b54fc56e17e68e59ab. Strict native compilation and declaration audit remain necessary.
+
+W390 canonical source freshly matches f0a656fca1fac385d3a55379097b06f532c0a804; archived signed landing 51395 binds eed28a068149dc11b98e6a2eeb587de8f01b4ca1. H2 canonical path returned 404; existing publisher intake binds 9831cb8d80bdf16b753c43f948796d0502a3d813. No duplicate filing. W390 unchanged; no new prize target selected.
