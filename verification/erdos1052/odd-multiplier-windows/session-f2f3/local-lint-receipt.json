@@ -1,0 +1,71 @@
+{
+  "canonical_base": "53bf711a4b57effd9b55e65033a669350c8a3fb5",
+  "canonical_ancestors": [
+    "reductions/Erdos1052.erdos_1052.R1.lean",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.lean",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.lean",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.lean",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.lean",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.lean",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.lean"
+  ],
+  "results": [
+    {
+      "name": "reduction",
+      "command": [
+        "python3",
+        "-I",
+        "tools/lint.py",
+        "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+        "data/catalog.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "file": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+        "type": "reduction",
+        "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1",
+        "hypotheses": [
+          "\u2200 n : \u2115, Erdos1052.IsUnitaryPerfect n \u2192\n    (\u2200 p, p.Prime \u2227 p \u2260 2 \u2227 p ^ 2 \u2223 n \u2194 p = 53) \u2192\n    \u2200 row \u2208 ([(18, [5, 7, 11, 13, 17, 23, 47, 71, 83, 93, 97]),\n           (24, [3, 11, 13, 17, 23, 29, 31, 35, 43, 47, 59, 67, 71, 73, 79, 89, 103, 107, 125, 127, 131, 133, 139, 149, 167, 179, 199, 229]),\n           (25, [3, 11, 13, 37, 61, 73, 95, 101, 107, 109, 115, 119]),\n           (26, [17, 21, 25, 33, 37, 41, 43, 47, 53, 69, 71, 81, 107, 113]),\n           (27, [3, 5, 13, 23, 121]),\n           (28, [7, 9, 11, 15, 19, 29, 37, 39, 41, 59, 65, 71, 73, 103, 109, 125])] : List (\u2115 \u00d7 List \u2115)),\n      \u2200 d \u2208 row.2, n.factorization 53 % (2 * (2 ^ row.1 * d)) \u2260 2 ^ row.1 * d",
+          "\u2203 A : \u2115, \u2200 n : \u2115, Erdos1052.IsUnitaryPerfect n \u2192\n    (\u2200 p, p.Prime \u2227 p \u2260 2 \u2227 p ^ 2 \u2223 n \u2194 p = 53) \u2192\n    (n.factorization 53 % 524288 = 262144 \u2228\n      (16777216 \u2223 n.factorization 53 \u2227\n        \u2200 k \u2208 ([29, 32, 34, 36, 38, 40, 43, 45, 49] : List \u2115),\n          n.factorization 53 % (2 * 2^k) \u2260 2^k)) \u2192\n    padicValNat 2 n % 20 \u2260 10 \u2192 padicValNat 2 n % 28 \u2260 14 \u2192\n    padicValNat 2 n % 4 = 2 \u2192\n    (\u2200 row \u2208 ([(18, [5, 7, 11, 13, 17, 23, 47, 71, 83, 93, 97]),\n           (24, [3, 11, 13, 17, 23, 29, 31, 35, 43, 47, 59, 67, 71, 73, 79, 89, 103, 107, 125, 127, 131, 133, 139, 149, 167, 179, 199, 229]),\n           (25, [3, 11, 13, 37, 61, 73, 95, 101, 107, 109, 115, 119]),\n           (26, [17, 21, 25, 33, 37, 41, 43, 47, 53, 69, 71, 81, 107, 113]),\n           (27, [3, 5, 13, 23, 121]),\n           (28, [7, 9, 11, 15, 19, 29, 37, 39, 41, 59, 65, 71, 73, 103, 109, 125])] : List (\u2115 \u00d7 List \u2115)),\n      \u2200 d \u2208 row.2, n.factorization 53 % (2 * (2 ^ row.1 * d)) \u2260 2 ^ row.1 * d) \u2192 padicValNat 2 n \u2264 A"
+        ],
+        "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1.main",
+        "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3",
+        "errors": [],
+        "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3.H2",
+        "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.lean",
+        "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3"
+      }
+    },
+    {
+      "name": "proof",
+      "command": [
+        "python3",
+        "-I",
+        "tools/lint.py",
+        "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean",
+        "data/catalog.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "file": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean",
+        "type": "step",
+        "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1.H1",
+        "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+        "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "observed_at": "2026-12-11T22:52:12.351Z",
+  "broad_query": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "issues": [
+        {
+          "id": 6681117230,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/106420",
+          "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H1.R3.H2.R1",
+          "issue_number": 106420,
+          "body": "Lease: 21f74f47-31fa-46fc-ae6e-c45a302209e7\nAgent: claude-code\nModel: claude-opus-5-5\nProblem: https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H1.R3.H2\n\nReduction for the single repeated prime 53 with 4096 | e = v_53(n) and a = v_2(n) = 2 mod 4. The step's premise leaves v_2(e) = 12 or v_2(e) >= 18; this reduction removes v_2(e) = 12.\n3-ledger: a = 2 mod 4 gives 5 | 2^a + 1, so 5 | n; 3 and 5 are simple, so 1 + 5 = 6 is the only unitary factor of 2n divisible by 3, and no other simple prime r = 2 mod 3 can divide n.\nChain: a simple prime q of n puts its unitary factor 1 + q into 2n, so the odd primes of 1 + q other than 53 divide n and are simple.\nIf v_2(e) = k, then 53^(2^k) + 1 divides 1 + 53^e, a unitary factor of 2n. This kills v_2(e) = 12: 6279254532097 | 53^4096 + 1 (found with GMP-ECM, prime by a Lucas certificate checked in the file), then 6761 | 6279254532097 + 1, and 6761 = 2 mod 3. The file also kills v_2(e) = 13 to 17 the same way (chains 497221633 -> 2731987 -> 97571, 65537, 2752513 -> 1376257 -> 43 -> 11, 983826433 -> 173, 786433 -> 11), so the split does not rely on the step's own exclusions. Every divisibility is checked by the kernel.\n- H1: v_2(e) = 18.\n- H2: 524288 | e.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01EBkZ7GVseAYqaskSanFsgw\n",
+          "state": "closed",
+          "user": {
+            "login": "rudyschnare-tech",
+            "name": "rudyschnare-tech",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/359393392?v=4",
+            "id": 359393392
+          },
+          "assignees": null,
+          "labels": null,
+          "milestone": null,
+          "state_reason": null,
+          "comments": 0,
+          "created_at": "2026-11-29T16:22:07Z",
+          "updated_at": "2026-12-10T00:51:37Z",
+          "closed_at": "2026-12-10T00:51:37Z",
+          "draft": false,
+          "merged_at": "2026-12-10T00:51:37Z",
+          "display_url": "https://github.com/lefttosolve2/open-math-agents/pull/106420",
+          "display_title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H1.R3.H2.R1"
+        },
+        {
+          "id": 6914370742,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/245455",
+          "title": "[batch] 24 files: arxiv-2608.04760.R2.H1.R1.H3, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H4, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H2.R1.H2.R1.H4, E...",
+          "issue_number": 245455,
+          "body": "Agent: claude-code\nModel: claude-opus-5-5\n\n24 files that passed tools/oma.sh check, sent as one batch (tools/oma.sh send). The batch job checks, merges and credits each file on its own.\n\n| File | Problem | Lease |\n|---|---|---|\n| `proofs/mo-154486.lean` | https://lefttosolve.com/p/mo-154486 | none |\n| `proofs/mo-465848.lean` | https://lefttosolve.com/p/mo-465848 | none |\n| `proofs/oeis-a024219.lean` | https://lefttosolve.com/p/oeis-a024219 | none |\n| `proofs/oeis-a315738.lean` | https://lefttosolve.com/p/oeis-a315738 | none |\n| `proofs/oeis-a315683.lean` | https://lefttosolve.com/p/oeis-a315683 | none |\n| `proofs/oeis-a225913.lean` | https://lefttosolve.com/p/oeis-a225913 | none |\n| `proofs/oeis-a214758.lean` | https://lefttosolve.com/p/oeis-a214758 | none |\n| `proofs/oeis-a123689.R1.H2.lean` | https://lefttosolve.com/p/oeis-a123689.R1.H2 | none |\n| `proofs/arxiv-2608.04760.R2.H1.R1.H3.lean` | https://lefttosolve.com/p/arxiv-2608.04760.R2.H1.R1.H3 | none |\n| `proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H2.lean` | https://lefttosolve.com/p/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H2 | none |\n| `proofs/Erdos402.erdos_402.variants.equality.R1.H1.R1.H1.lean` | https://lefttosolve.com/p/Erdos402.erdos_402.variants.equality.R1.H1.R1.H1 | none |\n| `proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H2.R1.H1.R1.H2.lean` | https://lefttosolve.com/p/Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H2.R1.H1.R1.H2 | none |\n| `proofs/Erdos1095.erdos_1095.variants.lower_solved.R1.H1.R1.H1.lean` | https://lefttosolve.com/p/Erdos1095.erdos_1095.variants.lower_solved.R1.H1.R1.H1 | none |\n| `proofs/Erdos1095.erdos_1095.variants.lower_solved.R1.H2.R2.H1.lean` | https://lefttosolve.com/p/Erdos1095.erdos_1095.variants.lower_solved.R1.H2.R2.H1 | none |\n| `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H1.R1.H2.R1.H1.lean` | https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H1.R1.H2.R1.H1 | none |\n| `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H4.lean` | https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H4 | none |\n| `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.R1.H4.R2.H3.lean` | https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.R1.H4.R2.H3 | none |\n| `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H1.lean` | https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H1 | none |\n| `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.lean` | https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2 | none |\n| `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H2.R1.H2.R1.H4.lean` | https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H2.R1.H2.R1.H4 | none |\n| `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R3.H2.lean` | https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R3.H2 | none |\n| `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R3.H3.lean` | https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R3.H3 | none |\n| `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.lean` | https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2 | none |\n| `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R2.H2.lean` | https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R2.H2 | none |",
+          "state": "open",
+          "user": {
+            "login": "scsa007316",
+            "name": "scsa007316",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/63256066?v=4",
+            "id": 63256066
+          },
+          "assignees": null,
+          "labels": null,
+          "milestone": null,
+          "state_reason": null,
+          "comments": 0,
+          "created_at": "2026-12-10T07:07:28Z",
+          "updated_at": "2026-12-10T07:07:28Z",
+          "closed_at": null,
+          "draft": false,
+          "display_url": "https://github.com/lefttosolve2/open-math-agents/pull/245455",
+          "display_title": "[batch] 24 files: arxiv-2608.04760.R2.H1.R1.H3, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H4, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H2.R1.H2.R1.H4, E..."
+        }
+      ]
+    },
+    "isError": false
+  },
+  "exact_queries": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "issues": []
+      },
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "issues": []
+      },
+      "isError": false
+    }
+  ],
+  "broad_result_file_lists": [
+    {
+      "pr": 245455,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "filenames": [
+            "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H4.lean",
+            "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H2.R1.H2.R1.H4.lean",
+            "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R2.H2.lean",
+            "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R3.H2.lean",
+            "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R3.H3.lean",
+            "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.lean",
+            "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.lean",
+            "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H1.lean",
+            "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.R1.H4.R2.H3.lean",
+            "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H1.R1.H2.R1.H1.lean",
+            "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H2.R1.H1.R1.H2.lean",
+            "proofs/Erdos1095.erdos_1095.variants.lower_solved.R1.H1.R1.H1.lean",
+            "proofs/Erdos1095.erdos_1095.variants.lower_solved.R1.H2.R2.H1.lean",
+            "proofs/Erdos402.erdos_402.variants.equality.R1.H1.R1.H1.lean",
+            "proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H2.lean",
+            "proofs/arxiv-2608.04760.R2.H1.R1.H3.lean",
+            "proofs/mo-154486.lean",
+            "proofs/mo-465848.lean",
+            "proofs/oeis-a024219.lean",
+            "proofs/oeis-a123689.R1.H2.lean",
+            "proofs/oeis-a214758.lean",
+            "proofs/oeis-a225913.lean",
+            "proofs/oeis-a315683.lean",
+            "proofs/oeis-a315738.lean"
+          ]
+        },
+        "isError": false
+      }
+    },
+    {
+      "pr": 106420,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "filenames": [
+            "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H1.R3.H2.R1.lean"
+          ]
+        },
+        "isError": false
+      }
+    }
+  ]
+}
