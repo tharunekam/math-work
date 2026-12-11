@@ -71,27 +71,32 @@ theorem smooth_filling_iff {m e : ℕ} {Y : Set (HSpace m)}
     have hz : z ∈ smoothBoundaries 0 Y := (Submodule.Quotient.mk_eq_zero _).mp zero
     exact (mem_smoothBoundaries 0 Y z).mp hz
 
-theorem comparison_injective (hX : SmoothProj n d X) : Function.Injective (comparison 0 X) := by
-  apply (comparison_injective_iff 0 X).mpr
-  rintro c inside _ _ ⟨b, _, hb⟩
-  exact (W863DegreeZero.smooth_filling_iff hX c inside).mpr
-    ((congrArg (augmentation E) hb).symm.trans (augmentation_boundary E b))
+theorem comparison_injective (hX : SmoothProj n d X) : Function.Injective (comparison 0 X) :=
+  (comparison_injective_iff 0 X).mpr (fun c inside _ _ fill =>
+    Exists.elim fill (fun b hb =>
+      (W863DegreeZero.smooth_filling_iff hX c inside).mpr
+        ((congrArg (augmentation E) hb.2).symm.trans (augmentation_boundary E b))))
 
 theorem smoothBoundaries_eq_ker (hX : SmoothProj n d X) :
-    smoothBoundaries 0 X = LinearMap.ker (cycleToHomology 0 X) := by
-  apply le_antisymm (smoothBoundaries_le_ker 0 X)
-  intro z hz
-  obtain ⟨b, _, hb⟩ := (cycleToHomology_zero_iff 0 X z).mp hz
-  exact (mem_smoothBoundaries 0 X z).mpr ((W863DegreeZero.smooth_filling_iff hX z.val
-    ((mem_smoothCycles 0 X z.val).mp z.property).1.1).mpr
-      ((congrArg (augmentation E) hb).symm.trans (augmentation_boundary E b)))
+    smoothBoundaries 0 X = LinearMap.ker (cycleToHomology 0 X) :=
+  le_antisymm (smoothBoundaries_le_ker 0 X) (fun z hz =>
+    Exists.elim ((cycleToHomology_zero_iff 0 X z).mp hz) (fun b hb =>
+      (mem_smoothBoundaries 0 X z).mpr ((W863DegreeZero.smooth_filling_iff hX z.val
+        ((mem_smoothCycles 0 X z.val).mp z.property).1.1).mpr
+          ((congrArg (augmentation E) hb.2).symm.trans (augmentation_boundary E b)))))
 
 /-- Every smooth homology class in degree zero equals its augmentation times
 the class of any chosen vertex. -/
 theorem normalize (hX : SmoothProj n d X) (p : X) (q : SmoothHomology 0 X) :
-    q = augmentationMap X q • vertexClass X p := by
-  obtain ⟨z, rfl⟩ := (smoothBoundaries 0 X).mkQ_surjective q
-  simpa only [augmentationMap_mk] using (class_eq_augmentation_smul hX p z)
+    q = augmentationMap X q • vertexClass X p :=
+  Exists.elim ((smoothBoundaries 0 X).mkQ_surjective q) (fun z hz =>
+    calc
+      q = (smoothBoundaries 0 X).mkQ z := hz.symm
+      _ = augmentation E z.val • vertexClass X p := class_eq_augmentation_smul hX p z
+      _ = augmentationMap X ((smoothBoundaries 0 X).mkQ z) • vertexClass X p :=
+        congrArg (fun a : ℚ => a • vertexClass X p) (augmentationMap_mk X z).symm
+      _ = augmentationMap X q • vertexClass X p :=
+        congrArg (fun a => augmentationMap X a • vertexClass X p) hz)
 
 noncomputable def augmentationEquiv (hX : SmoothProj n d X) : SmoothHomology 0 X ≃ₗ[ℚ] ℚ :=
   LinearEquiv.ofBijective (augmentationMap X) (by
