@@ -1,0 +1,56 @@
+IntegrationSignatures7759.consistent_definition (b : Nat → Nat) :
+  EndpointGapInvolution.Consistent b =
+    ∀ (i j x y : Nat),
+      0 < i → 0 < j → 0 < b i → 0 < b j → x = b i ∨ x = b i + i → y = b j ∨ y = b j + j → x < y → b (y - x) = x
+IntegrationSignatures7759.mark_definition (b : Nat → Nat) (x : Nat) :
+  EndpointGapInvolution.Mark b x = ∃ i, 0 < i ∧ 0 < b i ∧ (x = b i ∨ x = b i + i)
+IntegrationSignatures7759.lower_contract (b : Nat → Nat) (N : Nat) (code : EndpointGapInvolution.Consistent b) :
+  (EndpointWeightCore7759.population b N - 1) * EndpointWeightCore7759.markWeight b N ≤
+    2 * EndpointWeightCore7759.endpointMass b N
+IntegrationSignatures7759.upper_contract (b : Nat → Nat) (N : Nat) :
+  EndpointWeightCore7759.endpointMass b N ≤
+    EndpointWeightCore7759.population b (2 * N) * EndpointWeightCore7759.markWeight b N
+IntegrationSignatures7759.upper_consistent_contract (b : Nat → Nat) (N : Nat)
+  (code : EndpointGapInvolution.Consistent b) :
+  EndpointWeightCore7759.endpointMass b N ≤
+    EndpointWeightCore7759.population b (2 * N) * EndpointWeightCore7759.markWeight b N
+IntegrationSignatures7759.before_definition (F : Nat → Nat) (K n : Nat) :
+  DyadicSquareBridge7759.before F K n =
+    match n with
+    | 0 => 0
+    | k.succ => 2 ^ (K - k) * DyadicShellIdentity7759.cumulative F k
+IntegrationSignatures7759.interval_contract (F : Nat → Nat) (K start len L U : Nat) (hrange : start + len ≤ K + 1)
+  (h :
+    ∀ (i : Nat),
+      i < len →
+        L ≤ (2 ^ (K - (start + i))) ^ 2 * (F (start + i) * DyadicShellIdentity7759.cumulative F (start + i)) ∧
+          (2 ^ (K - (start + i))) ^ 2 * (F (start + i) * DyadicShellIdentity7759.cumulative F (start + i)) ≤ U) :
+  DyadicSquareBridge7759.before F K start ^ 2 + L * len ≤ DyadicSquareBridge7759.before F K (start + len) ^ 2 ∧
+    DyadicSquareBridge7759.before F K (start + len) ^ 2 ≤ DyadicSquareBridge7759.before F K start ^ 2 + 2 * U * len
+IntegrationSignatures7759.interval_difference_contract (F : Nat → Nat) (K start len L U : Nat)
+  (hrange : start + len ≤ K + 1)
+  (h :
+    ∀ (i : Nat),
+      i < len →
+        L ≤ (2 ^ (K - (start + i))) ^ 2 * (F (start + i) * DyadicShellIdentity7759.cumulative F (start + i)) ∧
+          (2 ^ (K - (start + i))) ^ 2 * (F (start + i) * DyadicShellIdentity7759.cumulative F (start + i)) ≤ U) :
+  L * len ≤ DyadicSquareBridge7759.before F K (start + len) ^ 2 - DyadicSquareBridge7759.before F K start ^ 2 ∧
+    DyadicSquareBridge7759.before F K (start + len) ^ 2 - DyadicSquareBridge7759.before F K start ^ 2 ≤ 2 * U * len
+IntegrationSignatures7759.horizon_contract (F : Nat → Nat) (K start L U : Nat) (hstart : start ≤ K + 1)
+  (h :
+    ∀ (j : Nat),
+      start ≤ j →
+        j ≤ K →
+          L ≤ (2 ^ (K - j)) ^ 2 * (F j * DyadicShellIdentity7759.cumulative F j) ∧
+            (2 ^ (K - j)) ^ 2 * (F j * DyadicShellIdentity7759.cumulative F j) ≤ U) :
+  L * (K + 1 - start) ≤ DyadicShellIdentity7759.cumulative F K ^ 2 - DyadicSquareBridge7759.before F K start ^ 2 ∧
+    DyadicShellIdentity7759.cumulative F K ^ 2 - DyadicSquareBridge7759.before F K start ^ 2 ≤ 2 * U * (K + 1 - start)
+'IntegrationSignatures7759.consistent_definition' does not depend on any axioms
+'IntegrationSignatures7759.mark_definition' does not depend on any axioms
+'IntegrationSignatures7759.lower_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegrationSignatures7759.upper_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegrationSignatures7759.upper_consistent_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegrationSignatures7759.before_definition' does not depend on any axioms
+'IntegrationSignatures7759.interval_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegrationSignatures7759.interval_difference_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegrationSignatures7759.horizon_contract' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -71,8 +71,8 @@ The three bridge packets are `bridges/lower/`, `bridges/upper/`, and
 command, exit, and original raw stream. The two endpoint packets preserve the
 unchanged 3727 dependency and the same Core SHA-256. Explanatory proof guides are
 included in each packet. Any original diagnostic is distinguished from the
-final passed receipt. Additional joint signatures live under `bridges/integration/`
-when that archival check is committed.
+final passed receipt. The additional joint signatures under `bridges/integration/` passed strict compilation
+and independent native target replay, checking nine exact contracts.
 
 For the foundation objects, decompress each `*.olean.gz` beside its archive.
 For a bridge, check its `objects.json` hash and extract `objects.zip` into that
