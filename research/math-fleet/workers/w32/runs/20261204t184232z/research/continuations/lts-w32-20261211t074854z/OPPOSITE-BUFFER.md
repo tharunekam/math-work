@@ -1,0 +1,23 @@
+# Opposing-prime rigidity of the new partial-modulus family
+
+Research only. Generation 131. This review identifies an additional obstruction to the actual construction in TRIANGLE-AREA.md; its fourfold witnesses are genuine but all of the opposite-buffer targets are pinned-injective.
+
+## 1. Pair and triangle rigidity for opposite Gaussian ideals
+
+Let p be an odd split prime, pi a chosen Gaussian factor, and e>=1. Suppose B0,B1 belong to pi^e Z[i], while the integral pin A is not divisible by pi. If N(A-B0)=N(A-B1), set D=B1-B0. The expanded equality is
+  A conj(D)+conj(A) D = N(B1)-N(B0).
+The RHS is divisible by rational p^e and hence by pi^e. The second term is divisible by pi^e; A is a unit at pi. It follows that pi^e|conj(D), or conj(pi)^e|D. As pi^e|D already, rational p^e|D. This conclusion uses actual norm equality, not just a necessary residue signature.
+
+For any set B in the same pi^e ideal, a fixed A unit at pi therefore has equal-label fibers contained in individual cosets of rational p^e Z[i]. If diam(B)<p^e the pinned palette is injective. If three distinct points in a fiber are written B_j=B0+p^e w_j, their circumcenter in w coordinates is (A-B0)/p^e. The numerator is a unit at pi, and Cramer's identity gives 2 det(w1,w2)(A-B0)/p^e integral. Thus p^e|det(w1,w2); the raw triangle determinant is a nonzero multiple of p^(3e). The same reasoning combines multiplicatively over any set of distinct odd split primes.
+
+## 2. Combined rational-support and opposite-orientation constraint
+
+In the partial-modulus family, fix A with orientation h and B type q=R or S. Partition B of this type by its actual outside-q orientation (equivalently its actual norm support at the pin), and write M for the product of primes outside q where the orientations disagree. All points in such a class are rational multiples of q and in the opposing square Gaussian ideal at every p|M. For any equal-distance pair in that class, the common rational-q argument gives difference in q U_h Z[i], where U_h uses A's selected factors over q; the opposing ideal argument gives difference in M² Z[i]. Since q and M are coprime, the difference belongs to q U_h M² Z[i], of norm q³ M⁴. For any actual equal-distance triple, write B_j=B0+q U_h M² w_j. The center in lattice coordinates is (A-B0)/(q U_h M²). At every complementary split factor over p|q its numerator is a unit and denominator has valuation 1; at the opposing factor over p|M its numerator is a unit and denominator has valuation 2. By Cramer's rule 2 det(w1,w2) times the center is integral. Hence q M² divides det(w1,w2), and the raw triangle determinant is a nonzero multiple of q⁴ M⁶. In particular raw radius Y<q² M³/2 excludes triples in that class, and Y<q^(3/2) M²/2 excludes any pair collision. The exact fiber bound is the minimum of the square lattice packing bound (1+floor(2Y/(q^(3/2)M²)))² and the polygon bound 2+floor(2*pi*Y²/(q⁴ M⁶)). Sum the corresponding ceilings of class cardinalities divided by these bounds over M within a fixed q, because their ACTUAL supports are disjoint. Across the two types take the maximum (not their sum, as supports can overlap). No sufficiency of the divisibility inequalities is asserted.
+
+## 3. The large-buffer construction is still excluded
+
+In TRIANGLE-AREA.md every B group has selected square factor over T, and every A pin with the opposite bit is a unit at this selected factor. The entire opposite-buffer half of B lies in the same ideal pi_T² Z[i], even across all other orientation bits. Thus if the total B diameter is <T², all n/2 such points have distinct distances at each A pin. The construction's radius is O_{R,S,L}(Q)=O_{R,S,L}(T) for fixed seed, so the separated choice of sufficiently large T always yields
+  K >= n/2.
+The full fourfold local transport mechanism is real, yet cannot establish the root in that parameter regime. This is an actual mixed-pair lower bound, not a count of possible fingerprints. A future escape must avoid concentrating half the opposite endpoints in a single large opposing square ideal relative to the physical diameter (e.g. distribute the buffer mass over many moderately sized primes or use genuinely different partial ideal masks). Merely increasing L or moving the existing centers while keeping diameter<T² cannot solve it.
+
+opposite-buffer-replay.js reconstructs every coordinate from the stored groups and checks all opposite-buffer distances at every A pin, all actual within-type support-class equal-pair divisibilities, and all actual same-class triple determinants. The complete construction was already replayed separately. No new root proof or external independent review is claimed.
