@@ -10620,3 +10620,68 @@ theorem partial_moduli_fourfold {R : Type*} [CommRing R] (q : R) :
   · ring
 
 end Fleet661
+
+namespace Fleet661.IncidenceMasks
+
+-- Exact common-label identity for consecutive Boolean layers.
+theorem incidence_norm (q a b x y u v : ℤ)
+    (hx : q * u = x + 1) (hy : q * v = y) :
+    (1 + q * (a - (a + u))) ^ 2 + (q * (b - (b + v))) ^ 2 =
+      x ^ 2 + y ^ 2 := by
+  calc
+    _ = (1 - q * u) ^ 2 + (-(q * v)) ^ 2 := by ring
+    _ = _ := by rw [hx, hy]; ring
+
+-- The selected split component of the exceptional factor is -1,
+-- that of the remaining factors is zero; the complementary sum is -1-c.
+theorem private_component_product (c : ℤ) :
+    (-c) * (-(-1 - c)) = -c * (1 + c) := by ring
+
+theorem private_component_decode (c : ℤ)
+    (hc : c = -1 ∨ c = 0 ∨ c = 1) :
+    -c * (1 + c) = if c = 1 then -2 else 0 := by
+  rcases hc with h | h | h <;> subst c <;> norm_num
+
+-- Coordinate expansion used to count all actual labels in the independent replay.
+theorem squared_norm_expanded (x y u v : ℤ) :
+    (x-u)^2 + (y-v)^2 = x^2 + y^2 + u^2 + v^2 - 2*(x*u+y*v) := by ring
+
+end Fleet661.IncidenceMasks
+
+namespace Fleet661
+
+/-- Mixed dot product of two opposite Gaussian rotations. -/
+theorem orbit_cross_dot {R : Type*} [CommRing R]
+    (a b x y u v : R) :
+    (a*x-b*y)*(a*u+b*v)+(a*y+b*x)*(a*v-b*u) =
+      (a^2-b^2)*(x*u+y*v)+2*a*b*(x*v-y*u) := by
+  ring
+
+/-- The real trace of a Gaussian square. -/
+theorem orbit_square_trace {R : Type*} [CommRing R] (a b : R) :
+    (a^2-b^2)^2+(2*a*b)^2=(a^2+b^2)^2 := by
+  ring
+
+/-- Reduction of the largest differing autocorrelation digit. -/
+theorem orbit_top_dvd (p q t a b u v : ℤ)
+    (hq : q=p*u) (ht : t=1+p*v) (h : t*a+q*b=0) : p ∣ a := by
+  refine ⟨-(v*a+u*b), ?_⟩
+  linear_combination h-a*ht-b*hq
+
+/-- An integer digit in the open interval between opposite moduli is unique. -/
+theorem orbit_top_unique (p q t a b u v : ℤ)
+    (hp : 0<p) (hq : q=p*u) (ht : t=1+p*v) (h : t*a+q*b=0)
+    (hl : -p<a) (hu : a<p) : a=0 := by
+  obtain ⟨j,hj⟩ := orbit_top_dvd p q t a b u v hq ht h
+  rcases lt_trichotomy j 0 with hn | hz | hs
+  · have hh : j ≤ -1 := by omega
+    have hm := mul_le_mul_of_nonneg_left hh (le_of_lt hp)
+    rw [mul_neg_one] at hm
+    omega
+  · simpa [hz] using hj
+  · have hh : 1 ≤ j := by omega
+    have hm := mul_le_mul_of_nonneg_left hh (le_of_lt hp)
+    rw [mul_one] at hm
+    omega
+
+end Fleet661
