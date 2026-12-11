@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261211t0107z",
+  "run_id": "w39-recovery-20261211t0207z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-11T01:26:38.181Z",
+  "updated_at": "2026-12-11T02:12:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 57,
-  "operations_claim_commit": "5570510ef144d9ac5c9e774dcc5d12348d7ed38b",
+  "operations_generation": 58,
+  "operations_claim_commit": "c0f405e7ce1f3d3f495b6eb015e7cc011b756a63",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Continue full Hou–Zeng proof/counterexample; extend projection rectangle certificates to larger separators and explore new disjoint search bands; no universal claim.",
+  "next_action": "Continue full Hou–Zeng; extend hub-summed weighted profiles to larger separators and pursue disjoint counterexample searches; no universal proof.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation57-projection-rectangles/RECEIPT.json",
+  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation58-hub-sum/RECEIPT.json",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation57-projection-rectangles/README.md",
+  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation58-hub-sum/README.md",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -6197,5 +6197,52 @@
     "uncharged_lower_bound": 4,
     "checks": 230400,
     "scope": "restricted progression admissibility only"
+  },
+  "generation58_hub_sum": {
+    "generation": 58,
+    "run_id": "w39-recovery-20261211t0207z",
+    "claim_commit": "c0f405e7ce1f3d3f495b6eb015e7cc011b756a63",
+    "parent": "f039c242e7a6d02117d2f02597a74c692fa5b25f",
+    "scope": "sharp uniform 35-prime base projection and 40-prime uncharged extension bounds; restricted progression only",
+    "command": "node verify.js",
+    "execution": "exact serialized verify function executed in JavaScript runtime",
+    "git_blobs": {
+      "README.md": "3b671f307816cbdb125376da1a1c039e8ef6ef78",
+      "verify.js": "9590fc431c2433a8a18f73e16ce33effca0ab4f5",
+      "result.json": "37bf882dcae7e5c69635dd433b7d37f9ca25582c"
+    },
+    "raw_profiles": [
+      1084,
+      1817
+    ],
+    "truncated_profiles": [
+      683,
+      1152
+    ],
+    "profile_pair_comparisons_per_method": 786816,
+    "minimum_good": 31,
+    "guaranteed_uncharged": 26,
+    "predicate_checks": 230400,
+    "root_proved": false,
+    "lean_checked": false,
+    "independent_analytical_review": false,
+    "planner": {
+      "run": 48695743983,
+      "job": 149682298083,
+      "original_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+      "proposal_blob": "a8b8d57921b6ffee8ead95e40a63d439c37682e1",
+      "expected_head": "ec71c27a9f064b01dabd82f364ed1c8bb0542337",
+      "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c"
+    },
+    "ecpp_reconciled": {
+      "run": 47459347080,
+      "jobs_success": 10,
+      "registered_job": 145491690891,
+      "artifact": 15907222993,
+      "digest": "68e67f6cf371cb70e4816e0aa987419ca45166565800587f90a83313a00d4f39",
+      "scope": "one concrete target only; actual log and artifact metadata, not redownloaded"
+    },
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation58-hub-sum/RECEIPT.json",
+    "receipt_blob": "25c753ba08f3fd63afb374d6e9f92ec42a9ceca8"
   }
 }
