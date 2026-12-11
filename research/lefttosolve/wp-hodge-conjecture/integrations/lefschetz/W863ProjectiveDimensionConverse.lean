@@ -6,7 +6,7 @@ import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 /-! Characterize the registered hyperplane detector condition by the dimension
 of the reduced projective scheme belonging to any homogeneous presentation. -/
 
-open CategoryTheory MvPolynomial
+open CategoryTheory MvPolynomial TopologicalSpace
 open OMA.S_wp_hodge_conjecture
 open W863LinearPlanes W863Macaulay W863HomogeneousDetectors
 
@@ -59,7 +59,7 @@ theorem smallSupport_of_scheme_dimension {n k : ℕ} {P : Set (W863Macaulay.Poly
       v ∈ B x ↔ incl x ∈ polynomialLocus ({linearForm v} : Set (W863Macaulay.Poly n)) := by
     change rows n v ∈ (point x).asHomogeneousIdeal ↔
       ({linearForm v} : Set (W863Macaulay.Poly n)) ⊆ (point x).asHomogeneousIdeal
-    rw [rows_apply, Set.singleton_subset_iff]
+    rw [rows_apply, Set.singleton_subset_iff] <;> rfl
   have closed (v : Coordinates n) : IsClosed {x | v ∈ B x} := by
     have eq : {x | v ∈ B x} =
         incl ⁻¹' (polynomialLocus ({linearForm v} : Set (W863Macaulay.Poly n)) :
