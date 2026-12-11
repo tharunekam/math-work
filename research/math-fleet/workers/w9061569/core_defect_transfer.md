@@ -203,6 +203,9 @@ hole collisions, 177 tight transfers, 6533 aggregate bounds,
 12340 mid-band integer arithmetic checks. The profile count is
 not a count of distinct graphs. Two completed runs reproduce
 bytes exactly. Audit source SHA256
-acfcd7c10a9b5dff72713e529d8215fb8452b4613e86104f15ff72e22bab408b,
+16ba9fc251ddc37dc7bf1177b262efcd25ad193a3d2d04a86291d985610a4b31,
 result SHA256
-1db7f9d8fabe6022b90720f85e05914bfca9db94d17e968bfa25a5442ef1334e.
+d4eafbd0fff41874c28cb757b17a75bfcd13023e73503f7ca2dfc3aac24d1c36.
+The example label for the cubic triangle expansion was corrected from
+atlas in the first archived audit; all assertion counts are unchanged,
+and both corrected audit runs reproduce the same output bytes.
