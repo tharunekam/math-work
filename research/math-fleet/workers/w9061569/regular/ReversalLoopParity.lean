@@ -19,8 +19,7 @@ theorem reversal_diagonal_sum {ι : Type*} [DecidableEq ι]
       exact hs i a
     rw [hc, ih]
     have hz : (∑ i ∈ s, f a i) + (∑ i ∈ s, f a i) = 0 := by
-      rw [← two_mul]
-      norm_num
+      rw [← two_mul, show (2 : ZMod 2) = 0 by decide, zero_mul]
     linear_combination hz
 
 /-- The diagonal of the cube of a symmetric binary matrix is the
