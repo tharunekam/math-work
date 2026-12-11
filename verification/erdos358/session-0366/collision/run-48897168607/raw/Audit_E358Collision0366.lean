@@ -1,0 +1,6 @@
+import E358Collision0366
+
+#print axioms Erdos358PrimeBlocks.separated_length_lt
+#print axioms Erdos358PrimeBlocks.total_mod_two
+#print axioms Erdos358PrimeBlocks.block_weight_mod_two
+#print axioms Erdos358PrimeBlocks.separated_length_gap

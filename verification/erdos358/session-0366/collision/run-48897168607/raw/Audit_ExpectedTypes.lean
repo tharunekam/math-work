@@ -1,0 +1,6 @@
+import ExpectedTypes
+
+#print axioms E358Collision0366Expected.separated_length_lt
+#print axioms E358Collision0366Expected.total_mod_two
+#print axioms E358Collision0366Expected.block_weight_mod_two
+#print axioms E358Collision0366Expected.separated_length_gap
