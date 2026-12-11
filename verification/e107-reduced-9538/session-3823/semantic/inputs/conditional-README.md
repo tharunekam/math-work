@@ -1,0 +1,5 @@
+# The registered implication conditional on all 990 cases
+
+The original `target_from_checks` proof from the 512,665-byte frozen candidate was accepted in pinned Lean 4.33.1 against the literal registered H2 definition. The eight modules in verified-conditional.zip each compiled with warnings as errors and passed independent standalone kernel replay. The original compact-proof namespace, case solver, units, masked selection, rows and atom semantics are bound by SHA-256. The archive records every source extraction and the two core-level expansions used in the geometric layer, `Nat.lt_trans` and `Classical.byContradiction`. The final theorem uses only propext, Classical.choice and Quot.sound.
+
+[The source-exact hosted prefix diagnostic](https://github.com/tharunekam/math-work/actions/runs/48206480627) is separate. It stages the genuine canonical parent and checks the unchanged source up to target_from_checks. Neither form of this conditional proof discharges every_case. Full-file verdicts are maintained in the shared ledger.

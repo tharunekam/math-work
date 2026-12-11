@@ -1,0 +1,229 @@
+{
+  "schema": "e107-independent-semantic-projection-review-v1",
+  "session": "sess-20261211-2010-3823",
+  "reviewer": "audit_prs",
+  "reviewed_at_utc": "2026-12-11T20:47:44.240408+00:00",
+  "source_review_status": "PASS",
+  "scope": "RegisteredH2 and RowsBridge projections only. Later semantic atoms/rows/units/assembly modules are drafts and are excluded from this checkpoint.",
+  "checked_sources": [
+    {
+      "module": "SemanticRegisteredH2",
+      "source": {
+        "path": "lemmas/E107SemanticAssembly3823/SemanticRegisteredH2.lean",
+        "bytes": 1989,
+        "sha256": "3a59b978be9367b5a14e1c3d5eac59fe187d08b079943d5e8b6e5a031b447268",
+        "git_blob": "d841c174046e4880aee38834dab34511abd6cc0f"
+      },
+      "original_projection": {
+        "path": "verification/e107-reduced-9538/session-3823/semantic/inputs/conditional/generated/CoreRegisteredH2.lean",
+        "bytes": 1547,
+        "sha256": "7b1009bae263e13747ff054d892350d4d6140a4e048d591d6f22a8521eacf2d1",
+        "git_blob": "329a733d6ac5fb447f18a978dea0fdc52f5a55b3"
+      },
+      "same_mathematical_declarations_and_proofs_after_disclosed_import_header_audit_changes": true
+    },
+    {
+      "module": "SemanticRowsBridge",
+      "source": {
+        "path": "lemmas/E107SemanticAssembly3823/SemanticRowsBridge.lean",
+        "bytes": 14017,
+        "sha256": "ebee0451135ca443455ce5ef21702d092b8ad668d877db42015b69f9847f0a25",
+        "git_blob": "2aa8156504251785d92c6861d84efab4c751869c"
+      },
+      "original_projection": {
+        "path": "verification/e107-reduced-9538/session-3823/semantic/inputs/conditional/generated/CoreSharedBridge.lean",
+        "bytes": 13582,
+        "sha256": "dd03a643a64466192a02cd676c3d181ac26bb030e10ed2cc442af8dbbb89c364",
+        "git_blob": "f2c3932518d2950e4b9d2ceb121e491a1386403c"
+      },
+      "same_mathematical_declarations_and_proofs_after_disclosed_import_header_audit_changes": true
+    }
+  ],
+  "canonical_registered_H2_literal_bytes_match": true,
+  "registered_parent": {
+    "path": "verification/e107-reduced-9538/session-3823/semantic/inputs/conditional/inputs/RegisteredParent.lean",
+    "bytes": 9449,
+    "sha256": "b2ffad0e13cbdfc0b702642ce567ec787e6d714599d1b3fcb9b9a642f313adb1",
+    "git_blob": "d059dd3b395b1106ce8620566f0614a5247c4f27"
+  },
+  "relation_source": {
+    "path": "verification/e107-reduced-9538/session-3823/semantic/inputs/conditional/inputs/Relation.lean",
+    "bytes": 36557,
+    "sha256": "416ac951b788dc348378bf04980237f0439d952c8a29aeebc85fc0009ba30e30",
+    "git_blob": "4b990aaa2e420f329785fad2ab7c3f7b0ab73ef5"
+  },
+  "relation_constructor_bytes_exact": true,
+  "relation_constructor_sha256": "c94a847bd398236e103b399664defb141b791364a084c2de74819c3e1e273715",
+  "adaptation_manifest": {
+    "path": "verification/e107-reduced-9538/session-3823/semantic/geometry-adaptation.json",
+    "bytes": 1196,
+    "sha256": "33f5a47d80c4ef32132067b66465b89d27b420f8afbe1d09b2e9c4dc4fdc9d09",
+    "git_blob": "3844c5e665c172c6686fe429521cd856a74ad135"
+  },
+  "driver": {
+    "path": "verification/e107-reduced-9538/session-3823/semantic/verify-module.py",
+    "bytes": 3456,
+    "sha256": "19e7e04488e8772f97f464ed26c02081adfc8801816b3c82bebf5545800e4567",
+    "git_blob": "8e1202a8ce405077e2a00073a5fb68bec82806b6"
+  },
+  "mathematical_review": [
+    "The registered H2 is copied literally from canonical parent d059dd3b; the original three-line ReflTransGen inductive body is retained. Local Nat notation replaces only the unavailable umbrella notation.",
+    "Point remains Fin 16 via the existing ChunkCore; Prefix and Small are Fin 15. For ordered triples below 15, old preserves indices and order; only the new terminal point uses reachability marking.",
+    "The marking set consists exactly of pairs reached from a seed with a negative chain of length 5 by the original Edge relation. Edge propagation proves packet laws at the added top point.",
+    "The no-positive5 and no-negative6 arguments split correctly between old indices and the added top point; a positive terminal mark yields the desired target, while a negative seed forces a true mark.",
+    "The apart44 and apart35 arguments use precisely the corresponding original mixed Edge constructors; no new disjointness or extra geometric premise is introduced.",
+    "Laws.toRows derives every row law from the original geometric laws. target_of_rows retains the explicit premise forall h, RowLaws h -> False. This does not itself establish that premise or all 990 semantic cases."
+  ],
+  "observed_receipt_review": [
+    {
+      "module": "SemanticRegisteredH2",
+      "status": "PASS_OBSERVED_STRICT_COMPILE_AND_SEPARATE_KERNEL",
+      "receipt": {
+        "path": "verification/e107-reduced-9538/session-3823/semantic/logs/SemanticRegisteredH2-002/receipt.json",
+        "bytes": 2534,
+        "sha256": "6ff1809ebdeb552d67bcf690341070370269dbed45a1fd84139b40ee23ebabb8",
+        "git_blob": "dcf87f328e5c1588d8688157dde80fd331fd9603"
+      },
+      "source": {
+        "path": "lemmas/E107SemanticAssembly3823/SemanticRegisteredH2.lean",
+        "bytes": 1989,
+        "sha256": "3a59b978be9367b5a14e1c3d5eac59fe187d08b079943d5e8b6e5a031b447268",
+        "git_blob": "d841c174046e4880aee38834dab34511abd6cc0f"
+      },
+      "object": {
+        "path": "lemmas/E107SemanticAssembly3823/SemanticRegisteredH2.olean",
+        "bytes": 119784,
+        "sha256": "51904cd9077ea67aa5cbbd65d5db8ec81d9e7e69c3be051a2b6b7f02f765e621",
+        "git_blob": "82b633ec6975f044aaa8f61689dd72891360f492"
+      },
+      "streams": [
+        {
+          "path": "verification/e107-reduced-9538/session-3823/semantic/logs/SemanticRegisteredH2-002/compile.stdout",
+          "bytes": 92,
+          "sha256": "e58e9f4328e1d1e0b6fb2979a2c37358a0010115e4f04ebe4e57bc3f2d15eb3d",
+          "git_blob": "062300a99864ea74441d2ec76b4f4431753d8e6f"
+        },
+        {
+          "path": "verification/e107-reduced-9538/session-3823/semantic/logs/SemanticRegisteredH2-002/compile.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        {
+          "path": "verification/e107-reduced-9538/session-3823/semantic/logs/SemanticRegisteredH2-002/kernel.stdout",
+          "bytes": 63,
+          "sha256": "69c2eafdd45b48dce158deaa3ee1ea58b69afad5f3239e8ed8e00a9cca7f8625",
+          "git_blob": "93df0bc350111fa5b24bfda8f757fc0e1e22c7e2"
+        },
+        {
+          "path": "verification/e107-reduced-9538/session-3823/semantic/logs/SemanticRegisteredH2-002/kernel.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      ],
+      "named_axioms": {
+        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2": [
+          "propext"
+        ]
+      },
+      "compiler_exit": 0,
+      "kernel_exit": 0
+    },
+    {
+      "module": "SemanticRowsBridge",
+      "status": "PASS_OBSERVED_STRICT_COMPILE_AND_SEPARATE_KERNEL",
+      "receipt": {
+        "path": "verification/e107-reduced-9538/session-3823/semantic/logs/SemanticRowsBridge-001/receipt.json",
+        "bytes": 2660,
+        "sha256": "bceae47c9e3a13e7b862f627ae65d665587d84a07944ea8d0d5dffabadae6b6f",
+        "git_blob": "ab88374b61409b41b03a4615418b08d1b6457eab"
+      },
+      "source": {
+        "path": "lemmas/E107SemanticAssembly3823/SemanticRowsBridge.lean",
+        "bytes": 14017,
+        "sha256": "ebee0451135ca443455ce5ef21702d092b8ad668d877db42015b69f9847f0a25",
+        "git_blob": "2aa8156504251785d92c6861d84efab4c751869c"
+      },
+      "object": {
+        "path": "lemmas/E107SemanticAssembly3823/SemanticRowsBridge.olean",
+        "bytes": 667968,
+        "sha256": "7b606ad1f550e35e41423aaf960ea6416c4ec54d00078d944d1b39c161742353",
+        "git_blob": "b5b3f958de62add1ca97dee6c8af2ec9240bd45b"
+      },
+      "streams": [
+        {
+          "path": "verification/e107-reduced-9538/session-3823/semantic/logs/SemanticRowsBridge-001/compile.stdout",
+          "bytes": 159,
+          "sha256": "e33ac086520d350e5cb1e083d56b68d7ea15a1f76cbe4d8bf3899d5d3db53f58",
+          "git_blob": "7a653e5379fe53f48418abe742c5dd7b425d42e0"
+        },
+        {
+          "path": "verification/e107-reduced-9538/session-3823/semantic/logs/SemanticRowsBridge-001/compile.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        {
+          "path": "verification/e107-reduced-9538/session-3823/semantic/logs/SemanticRowsBridge-001/kernel.stdout",
+          "bytes": 61,
+          "sha256": "4f117ffeb9b800a90dff6af28d912d0251f9fdf56d0b153a3db382e88848bdd2",
+          "git_blob": "d9e8cc650efb2d2f12496e2a4895a9f5eb4a306b"
+        },
+        {
+          "path": "verification/e107-reduced-9538/session-3823/semantic/logs/SemanticRowsBridge-001/kernel.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      ],
+      "named_axioms": {
+        "OMA.E107ReachBridge.target_of_rows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.E107ReachBridge.Laws.toRows": [
+          "propext"
+        ]
+      },
+      "compiler_exit": 0,
+      "kernel_exit": 0
+    }
+  ],
+  "initial_failed_attempt": {
+    "receipt": {
+      "path": "verification/e107-reduced-9538/session-3823/semantic/logs/SemanticRegisteredH2-001/receipt.json",
+      "bytes": 2411,
+      "sha256": "921d4d881fea5715c6a8719a3b24ae3736c7e981e61ad20e1774e5620f8342ad",
+      "git_blob": "936ae405cd6b0494f31d5537fc6d1f3fb7a19f4f"
+    },
+    "status": "failed; not counted as acceptance",
+    "reason_exact": "uncaught exception: process 'lean' exited with code 255\nstderr:\ncould not execute external process 'lean'\n\n",
+    "replacement_receipt": {
+      "path": "verification/e107-reduced-9538/session-3823/semantic/logs/SemanticRegisteredH2-002/receipt.json",
+      "bytes": 2534,
+      "sha256": "6ff1809ebdeb552d67bcf690341070370269dbed45a1fd84139b40ee23ebabb8",
+      "git_blob": "dcf87f328e5c1588d8688157dde80fd331fd9603"
+    }
+  },
+  "driver_review": [
+    "The driver uses the pinned compiler and separate leanchecker, strict warnings, isolated Lean path, exact source/object hashes and actual stdout/stderr digests. It stops on nonzero compiler or kernel exit.",
+    "The generic axiom parser requires at least one allowed named report but does not enforce a predefined declaration set. This independent review checked the exact expected report sets and uniqueness for both observed successful receipts.",
+    "The first RegisteredH2 kernel attempt failed because leanchecker could not find its lean child executable. The unchanged source and object passed after the driver prepended the pinned compiler directory to PATH. The failed attempt is preserved and not relabeled."
+  ],
+  "no_admissions_or_custom_axioms_in_reviewed_sources": true,
+  "receipt_axioms_within_standard_three": true,
+  "canonical_identity_correction": {
+    "path": "verification/e107-reduced-9538/session-3823/independent/canonical-identity-correction.json",
+    "bytes": 1952,
+    "sha256": "b88e17f9b2c59c9e480f30a81f44f86a6a88980b859ca5d43fb4baffd697deb9",
+    "git_blob": "07b025f51a4eea0e51897db123cbff7c14839505"
+  },
+  "limitations": [
+    "These are source-preserving core-only research projections. A literal copy of the registered statement and the reconstructed standard relation is not an official tools/check.sh result against the complete canonical import environment.",
+    "No proof of the unconditional registered target, no numeric-bank completion and no old Boolean-dispatch success is asserted.",
+    "No compiler or kernel rerun was performed by the independent reviewer.",
+    "Original registered-parent, geometry, certificate, solver, projection and all recorded source-owner attributions remain intact."
+  ]
+}
