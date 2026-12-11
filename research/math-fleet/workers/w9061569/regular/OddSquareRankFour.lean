@@ -92,6 +92,7 @@ theorem odd_rank_four_private_budget (a p bad : ℕ)
     bad < p := by omega
 
 -- The exact classification of a balanced triple of restricted entries.
+set_option maxHeartbeats 2000000 in
 theorem odd_rank_four_triple_pattern (x y z : ℤ)
     (hx : -1 ≤ x ∧ x ≤ 2) (hy : -1 ≤ y ∧ y ≤ 2)
     (hz : -1 ≤ z ∧ z ≤ 2) (hs : x+y+z=0) :
@@ -104,7 +105,11 @@ theorem odd_rank_four_triple_pattern (x y z : ℤ)
     (x=0 ∧ y= -1 ∧ z=1) ∨
     (x=2 ∧ y= -1 ∧ z= -1) ∨
     (x= -1 ∧ y=2 ∧ z= -1) ∨
-    (x= -1 ∧ y= -1 ∧ z=2) := by omega
+    (x= -1 ∧ y= -1 ∧ z=2) := by
+  obtain ⟨hx₁,hx₂⟩ := hx
+  obtain ⟨hy₁,hy₂⟩ := hy
+  obtain ⟨hz₁,hz₂⟩ := hz
+  interval_cases x <;> interval_cases y <;> interval_cases z <;> norm_num at *
 
 -- Lower bound on the number of triple neighborhoods, from the two
 -- opposite row types' disjoint incidence contributions.
