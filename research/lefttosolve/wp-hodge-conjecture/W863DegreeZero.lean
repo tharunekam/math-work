@@ -9,7 +9,7 @@ assume any higher-degree comparison or a singular subdivision theorem. -/
 namespace W863DegreeZero
 
 open OMA.S_wp_hodge_conjecture
-open W863AugmentedCone (augmentation augmentation_boundary)
+open W863AugmentedCone (augmentation augmentation_boundary smooth_vertex)
 open W863ConnectedVertices W863SmoothSupport W863SmoothComparison
 open W863SubtypeChains W863SingularClasses W863SupportClasses
 
@@ -52,24 +52,24 @@ theorem comparison_surjective (X : Set E) : Function.Surjective (comparison 0 X)
 variable {d : ℕ} {X : Set E}
 
 /-- The full global smooth filling criterion on a connected registered X. -/
-theorem smooth_filling_iff {n d : ℕ} {X : Set (HSpace n)}
-    (hX : SmoothProj n d X) (c : Chain 0 (HSpace n)) (inside : ChainIn X c) :
-    (∃ b : Chain 1 E, ChainIn X b ∧ IsSmoothChain b ∧ boundary 0 b = c) ↔
-      augmentation E c = 0 := by
+theorem smooth_filling_iff {m e : ℕ} {Y : Set (HSpace m)}
+    (hX : SmoothProj m e Y) (c : Chain 0 (HSpace m)) (inside : ChainIn Y c) :
+    (∃ b : Chain 1 (HSpace m), ChainIn Y b ∧ IsSmoothChain b ∧ boundary 0 b = c) ↔
+      augmentation (HSpace m) c = 0 := by
   refine Iff.intro ?_ ?_
   · rintro ⟨b, _, _, hb⟩
-    exact (congrArg (augmentation E) hb).symm.trans (augmentation_boundary E b)
+    exact (congrArg (augmentation (HSpace m)) hb).symm.trans (augmentation_boundary (HSpace m) b)
   · intro h
     obtain ⟨x, hx⟩ := hX.2.1.nonempty
-    let p : X := ⟨x, hx⟩
-    let z : smoothCycles 0 X := ⟨c, (mem_smoothCycles 0 X c).mpr
+    let p : Y := ⟨x, hx⟩
+    let z : smoothCycles 0 Y := ⟨c, (mem_smoothCycles 0 Y c).mpr
       ⟨⟨inside, fun s _ => smooth_vertex s⟩, trivial⟩⟩
-    have zero : (smoothBoundaries 0 X).mkQ z = 0 :=
+    have zero : (smoothBoundaries 0 Y).mkQ z = 0 :=
       (class_eq_augmentation_smul hX p z).trans (by
-        change augmentation E c • vertexClass X p = 0
+        change augmentation (HSpace m) c • vertexClass Y p = 0
         rw [h, zero_smul])
-    have hz : z ∈ smoothBoundaries 0 X := (Submodule.Quotient.mk_eq_zero _).mp zero
-    exact (mem_smoothBoundaries 0 X z).mp hz
+    have hz : z ∈ smoothBoundaries 0 Y := (Submodule.Quotient.mk_eq_zero _).mp zero
+    exact (mem_smoothBoundaries 0 Y z).mp hz
 
 theorem comparison_injective (hX : SmoothProj n d X) : Function.Injective (comparison 0 X) := by
   apply (comparison_injective_iff 0 X).mpr
@@ -91,8 +91,7 @@ the class of any chosen vertex. -/
 theorem normalize (hX : SmoothProj n d X) (p : X) (q : SmoothHomology 0 X) :
     q = augmentationMap X q • vertexClass X p := by
   obtain ⟨z, rfl⟩ := (smoothBoundaries 0 X).mkQ_surjective q
-  rw [augmentationMap_mk]
-  exact class_eq_augmentation_smul hX p z
+  simpa only [augmentationMap_mk] using (class_eq_augmentation_smul hX p z)
 
 noncomputable def augmentationEquiv (hX : SmoothProj n d X) : SmoothHomology 0 X ≃ₗ[ℚ] ℚ :=
   LinearEquiv.ofBijective (augmentationMap X) (by
