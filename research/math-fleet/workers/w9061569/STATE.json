@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 same designated label verified live in agent-operations revision 6194, expiry 2026-12-11T05:28:38.661065Z; legacy math-fleet-control revision 1792 contains no competing assignment for target. Original ten and ten new declarations verified. Stock-planner checkpoint renewal follows.",
+  "coordination": "G23 same designated label verified live in agent-operations revision 6203, expiry 2026-12-11T06:46:45.786112Z; legacy math-fleet-control revision 1792. Seven new and ten historical declarations verified. Stock-planner checkpoint renewal follows.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1422,6 +1422,26 @@
       "audit_source_sha256": "72db2d8d523397624623c8b84fb3a449ccb2796857a23febfd4763bb1d120044",
       "audit_result_sha256": "3a23d66e443f00899d4cc25c6198e22c2ea32388936b4deee1b4d7d5d281b4d8",
       "repeat_byte_identical": true
+    },
+    "g23_odd_square_label_injection": {
+      "proof": "f41a324324c4b31b2124352836e558568029e689",
+      "proof_blob": "a106ba244383355dc2958f8830f59eaef92c5da7",
+      "scope": "Saturated high-mean odd-square actual graphs: per-label injection y_i+e_i<=e, even cut y<=(b-1)e and b+e>=a+2 without thresholds; all two-label two-edge cuts excluded for a>=3, parallel multiplicity <=a. Almost-balanced two-edge cut forces y=2a-2, e_T=0, unique shared high neighbor, exact smaller-side Y complement matching and tau<=a-4 for a>=4. No unrestricted root proof or universal forbidden orders.",
+      "lean_source": "0abff260956d40c5422e199d182344be119bfd8a",
+      "checker_workflow": "144ac6b8fa95c9fb9591c29492f550402f2a8e8d",
+      "checker_run": 48722653075,
+      "job": 149772573367,
+      "declarations": 7,
+      "source_blob": "4d8a81e7e5f976f451754b0a8b800b95308440c7",
+      "source_sha256": "4f4f6984ef670a8c668810533f870b3dcdb0b1c86faf9f54e2d5fa760a090f75",
+      "receipt_commit": "6f3dfd63affcf4628a2cef2c4d5fc13fa90d9f0f",
+      "audit_source": "360850d8b2030703d0f3a1ed25e7ce74a3dda1a5",
+      "audit_result": "20a30745bb255f0cdf7998903eb31c70e013aa58",
+      "audit_source_blob": "a62e19555500deda25075a31467fb83a8f48a313",
+      "audit_result_blob": "82bb46837ba0dd301c63dae1e03d71eb953a6815",
+      "audit_source_sha256": "34401530874bb74961f814f018b51197afba2ce85f2eac9e3b11b5f64d5af3d7",
+      "audit_result_sha256": "e2a6ed9369128d5a4b58a29ceb9f51f17bb7239005c56775248e5012e6725e18",
+      "repeat_byte_identical": true
     }
   },
   "results": [
@@ -1769,9 +1789,22 @@
       "source_blob": "aa3eabaa1a506278e48fb60f033cec23958771d4",
       "source_sha256": "45c5b9a8454b69a969f6910bc66c8eb7574c38afdd656e6aaeb731a4ba4208c8",
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/five-trade-gap-compiler-receipt.json"
+    },
+    "g23_odd_square_label_injection": {
+      "run": 48722653075,
+      "job": 149772573367,
+      "status": "success",
+      "declarations": 7,
+      "source_commit": "144ac6b8fa95c9fb9591c29492f550402f2a8e8d",
+      "source_blob": "4d8a81e7e5f976f451754b0a8b800b95308440c7",
+      "source_sha256": "4f4f6984ef670a8c668810533f870b3dcdb0b1c86faf9f54e2d5fa760a090f75",
+      "receipt_commit": "6f3dfd63affcf4628a2cef2c4d5fc13fa90d9f0f",
+      "receipt": "verification/g23/label-injection-and-original-compiler-receipts.json",
+      "original_ten_revalidated": true,
+      "scope": "Finite natural sums and exact scalar arithmetic. Complete graph-level extraction mathematical."
     }
   },
-  "next_action": "Use the exact colour-resolved E kernel and sign imbalance to further constrain surviving two-label and balanced/near-balanced small cuts, and continue to genuinely unrestricted minimum-degree/regular or unsaturated graphs. The full Ramsey statement remains open. Respect the live lease and do not duplicate checker or publisher submissions.",
+  "next_action": "Investigate surviving balanced/near-balanced two-edge cuts using the exact local injection saturation and dual matching on the original U label pairs; extend to unrestricted minimum-degree, regular or unsaturated graphs. Do not duplicate checker/publication. Root remains unproved.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2066,17 +2099,15 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Actual saturated high-mean odd-square graph. Exact T_C/U_C label-degree split and E kernel in both colours; reverse matching bound. Unbalanced signed ledger a²−1−e+V+VC−(2a−1)ell²=−v^T L v, capacity retains V²−S². For even e and a>=e³+2e² cut smaller side b<=e or b>=a+2−e; e=2 sharper a>=16, b=2 or a+(a mod 2), removes b=a−1 at odd a>=17. a-even b=a two-edge cuts force tau<=a+9. No root proof, no universal forbidden orders.",
+  "current_scope": "Saturated high-mean odd-square actual graphs: per-label injection y_i+e_i<=e, even cut y<=(b-1)e and b+e>=a+2 without thresholds; all two-label two-edge cuts excluded for a>=3, parallel multiplicity <=a. Almost-balanced two-edge cut forces y=2a-2, e_T=0, unique shared high neighbor, exact smaller-side Y complement matching and tau<=a-4 for a>=4. No unrestricted root proof or universal forbidden orders.",
   "most_recent_pinned_check": {
-    "run": 48718900241,
-    "job": 149760157098,
+    "run": 48722653075,
+    "job": 149772573367,
     "status": "success",
-    "declarations": 10,
-    "source_commit": "9457db01174e950f0562987f6cdba62e55ffe3b0",
-    "source_blob": "a9187b0a858b59311e70920ea9fc269b201a3070",
-    "source_sha256": "fd5b752d06a130c9491b3870001f78e11d8c4404d4bd93861c864f6fb0939e4d",
-    "receipt_commit": "eeea6cbde48d48f75b429bef39cd9edf3f189feb",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g23/unbalanced-cut-compiler-receipt.json"
+    "declarations": 7,
+    "source": "regular/OddSquareLabelInjection.lean",
+    "sha256": "4f4f6984ef670a8c668810533f870b3dcdb0b1c86faf9f54e2d5fa760a090f75",
+    "receipt": "verification/g23/label-injection-and-original-compiler-receipts.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
@@ -2084,10 +2115,10 @@
     "canonical_h3_blob": "3aca2c41407c418682101be0be1ff638353659c2",
     "canonical_h3_fresh_match": true,
     "prior_attribution_preserved": "H2 tharunekam signed 36646 immutable landing 1d177c38be4fa5b9260a2c0238a9cff87f56b130; H3 Cameron-Lyons replacement signed 50306 immutable landing 5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
-    "root": "Fresh public status open and canonical root file HTTP 404",
-    "w121": "Owner 47718911940 compile failure; independent 47718378237 compile success; read-only.",
+    "root": "Canonical root file returned HTTP 404; public problem page inaccessible in this run; no root proof.",
+    "w121": "Owner compile job 146301660860 failed; archive job succeeded only. Independent compile 146299955681 succeeded. No ownership change or reintegration.",
     "w103": "PR 328 merged, merge 782b736876a7225e42bebd727248993e8b4a4c8a",
-    "signed_api": "Both original signed endpoints inaccessible through available web tool; canonical H2/H3 bytes freshly match immutable landings. No duplicate filing."
+    "signed_api": "Both original signed endpoints inaccessible via available web tool; H2/H3 canonical bytes freshly match immutable landings. No duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -2381,6 +2412,25 @@
       "result_blob": "6c7f2d2a639a9f3bca28f3f0084e8479126a44ae",
       "source_sha256": "72db2d8d523397624623c8b84fb3a449ccb2796857a23febfd4763bb1d120044",
       "result_sha256": "3a23d66e443f00899d4cc25c6198e22c2ea32388936b4deee1b4d7d5d281b4d8"
+    },
+    "g23_odd_square_label_injection": {
+      "command": "OPENBLAS_NUM_THREADS=1 python odd_square_label_injection_audit.py | cmp - odd_square_label_injection_audit.json",
+      "passed": true,
+      "repeat_byte_identical": true,
+      "hollow_graph_controls": 187,
+      "hollow_partial_controls": 11983,
+      "polarity_controls": 40,
+      "local_injections": 220356,
+      "tight_local_injections": 102444,
+      "positive_local_injections": 126117,
+      "even_cut_checks": 11112,
+      "full_side_checks": 4860,
+      "parallel_checks": 1030,
+      "positive_parallel_checks": 785,
+      "positive_tight_cut_checks": 4040,
+      "scalar_colour_exclusions": 64232,
+      "scalar_two_cut_checks": 250,
+      "scope": "Exact graph-derived partial controls and polarity matrices with old loops; no full hollow saturated witness and no full almost-balanced two-edge control."
     }
   }
 }
