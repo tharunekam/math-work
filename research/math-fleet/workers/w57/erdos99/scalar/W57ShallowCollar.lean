@@ -2,10 +2,10 @@ import Mathlib
 
 namespace W57.ShallowCollar
 
-theorem interpolation_identity (ax ay bx by x y t : ℝ) :
-    (x - ((1-t)*ax+t*bx))^2 + (y - ((1-t)*ay+t*by))^2 =
-      (1-t)*((x-ax)^2+(y-ay)^2) + t*((x-bx)^2+(y-by)^2) -
-        t*(1-t)*((ax-bx)^2+(ay-by)^2) := by
+theorem interpolation_identity (ax ay bx byy x y t : ℝ) :
+    (x - ((1-t)*ax+t*bx))^2 + (y - ((1-t)*ay+t*byy))^2 =
+      (1-t)*((x-ax)^2+(y-ay)^2) + t*((x-bx)^2+(y-byy)^2) -
+        t*(1-t)*((ax-bx)^2+(ay-byy)^2) := by
   ring
 
 theorem unit_segment_clearance (a b c t : ℝ)
@@ -31,7 +31,7 @@ theorem unit_segment_clearance_strict (a b c t : ℝ)
     nlinarith
 
 theorem replacement_budget (area eroded delta pop tau coeff perim : ℝ)
-    (hd : 0 < delta)
+    (_hd : 0 < delta)
     (harea : area ≤ eroded + coeff * perim)
     (hcount : eroded ≤ delta * (pop + tau - 1)) :
     area ≤ delta * (pop + tau - 1) + coeff * perim := by
