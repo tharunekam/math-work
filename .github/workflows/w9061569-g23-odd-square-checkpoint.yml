@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      CHECKPOINT: c781d082c4f9a05ceec9881e449f29bbda0bf221
+      CHECKPOINT: d9320603edfb402ab16d6643a4df2e37793bfc10
       WORKER_STATE: research/math-fleet/workers/w9061569/STATE.json
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -96,7 +96,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- "$P"
           test "$(git diff --cached --name-only)" = "$P"
-          git commit -m "W9061569 G23: record leave-range mathematical checkpoint; strict check pending"
+          git commit -m "W9061569 G23: record verified leave-support rigidity checkpoint"
           NEW=$(git rev-parse HEAD)
           test "$(git rev-parse HEAD^)" = "$H"
           test "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" = "$L"
