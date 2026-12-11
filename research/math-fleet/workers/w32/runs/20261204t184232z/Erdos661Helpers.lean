@@ -11244,18 +11244,18 @@ theorem fixedContextRank_cancel_norm (a b x y : ℝ)
     sub_eq_zero.mp ((mul_eq_zero.mp hy).resolve_left hn)⟩
 
 theorem fixedContextRank_first_diagonal (m e : ℕ)
-    (hm : 0<m) (he : e<2*m) :
-    ∃ k l : ℕ, k<m ∧ l≤m ∧ e+k=m-1+l := by
-  by_cases h : e≤m-1
-  · exact ⟨m-1-e,0,by omega,by omega,by omega⟩
-  · exact ⟨0,e-(m-1),by omega,by omega,by omega⟩
+    (hm : 0 < m) (he : e < 2 * m) :
+    ∃ k l : ℕ, k < m ∧ l ≤ m ∧ e + k = m - 1 + l := by
+  by_cases h : e ≤ m - 1
+  · refine ⟨m - 1 - e, 0, ?_, ?_, ?_⟩ <;> omega
+  · refine ⟨0, e - (m - 1), ?_, ?_, ?_⟩ <;> omega
 
 theorem fixedContextRank_second_diagonal (m e : ℕ)
-    (hm : 0<m) (he : e<2*m) :
-    ∃ k l : ℕ, k≤m ∧ l<m ∧ e+k=m+l := by
-  by_cases h : e≤m
-  · exact ⟨m-e,0,by omega,by omega,by omega⟩
-  · exact ⟨0,e-m,by omega,by omega,by omega⟩
+    (hm : 0 < m) (he : e < 2 * m) :
+    ∃ k l : ℕ, k ≤ m ∧ l < m ∧ e + k = m + l := by
+  by_cases h : e ≤ m
+  · refine ⟨m - e, 0, ?_, ?_, ?_⟩ <;> omega
+  · refine ⟨0, e - m, ?_, ?_, ?_⟩ <;> omega
 
 end Fleet661
 
@@ -11302,7 +11302,7 @@ theorem independentContexts_corner_decode (m k l k' l' : ℕ)
 
 theorem independentContexts_cancel_residual (a b r : ℕ)
     (hr : 0 < r) (h : a*r=b*r) : a=b := by
-  exact (Nat.mul_right_cancel_iff_of_pos hr).mp h
+  exact mul_right_cancel₀ (Nat.ne_of_gt hr) h
 
 end Fleet661
 
