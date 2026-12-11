@@ -123,6 +123,24 @@ def verify():
             row["object_ready"] = compiled["exit_code"] == 0 and output_object.is_file()
             if not row["object_ready"] or has_warning(compiled):
                 good = False
+                # Diagnostic evidence only: never override the strict verdict or
+                # replace the original object. Compare exact default options
+                # under serial JSON elaboration, then expose implicit binders.
+                if name == "W863DegreeZero":
+                    row["diagnostic_serial"] = run(
+                        ["lake", "env", "lean", "-j1", "--json", str(module)])
+                    row["diagnostic_serial_no_auto_implicit"] = run(
+                        ["lake", "env", "lean", "-j1", "-DautoImplicit=false",
+                         "--json", str(module)])
+                    if row["object_ready"]:
+                        diagnostic_audit = Path("W863DegreeZeroDiagnosticAudit.lean")
+                        diagnostic_audit.write_text(
+                            "import " + name + "\n" + "".join(
+                                "#print axioms " + d + "\n" for d in decls),
+                            encoding="utf-8")
+                        row["diagnostic_original_object_axioms"] = run(
+                            ["lake", "env", "lean", "-j1", "--json",
+                             str(diagnostic_audit)])
                 report_module(output, result, worker, name, row)
                 continue
             audit = Path("W863Audit.lean")
