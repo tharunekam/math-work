@@ -30,7 +30,7 @@ jobs:
           python3 - <<'PY'
           import datetime, json
           from pathlib import Path
-          action = {"op":"release","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261211t0607z","generation":62,"now":datetime.datetime.now(datetime.timezone.utc).isoformat(),"checkpoint":{"commit":"fef8aca00a0ab16f4b160afbc6fa0b9628482e15","path":"research/math-fleet/workers/w39/STATE.json"}}
+          action = {"op":"claim","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261211t0707z","now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
           Path("action.json").write_text(json.dumps(action)+"\n")
           PY
           python3 agent_claims.py --state state.json --action action.json --head "$head" --blob "$(git hash-object state.json)" --legacy-state legacy.json --legacy-head "$legacy" --legacy-blob "$(git hash-object legacy.json)" > proposal.json
