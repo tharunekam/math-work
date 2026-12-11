@@ -6360,6 +6360,82 @@
           "status": "proposed, native pending"
         }
       ]
+    },
+    "native_helpers_48741277526": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48741277526/native-receipt.json",
+      "run": 48741277526,
+      "checked_source": "ec8e4ebd5d266e811a8d734cb3690527f12ff4bf",
+      "strict_passes": 196,
+      "additional_distinct_theorems": 10,
+      "theorems": [
+        "W863Veronese.chartRead_fill",
+        "W863Veronese.differentiable_fill",
+        "W863Veronese.differentiableAt_chartRead",
+        "W863Veronese.injective_fill_fderiv",
+        "W863Veronese.full_chart_image",
+        "W863Veronese.smoothProj_full",
+        "W863Veronese.smoothProj_variety",
+        "W863VeronesePullback.contDiff_square",
+        "W863VeronesePullback.contDiff_pull",
+        "W863VeronesePullback.test"
+      ],
+      "source_bindings": [
+        {
+          "module": "W863VeroneseFull",
+          "blob": "93657b5b3b27020dc32b1c1a01af1b493f40e32a",
+          "sha256": "61d4298e2898ab860579adc0b05eeb59f966f1e85aa8af7ca0bf003b67055b31",
+          "declarations": [
+            "W863Veronese.chartRead",
+            "W863Veronese.chartRead_fill",
+            "W863Veronese.differentiable_fill",
+            "W863Veronese.differentiableAt_chartRead",
+            "W863Veronese.injective_fill_fderiv",
+            "W863Veronese.full_chart_image",
+            "W863Veronese.smoothProj_full",
+            "W863Veronese.smoothProj_variety"
+          ],
+          "theorems": [
+            "W863Veronese.chartRead_fill",
+            "W863Veronese.differentiable_fill",
+            "W863Veronese.differentiableAt_chartRead",
+            "W863Veronese.injective_fill_fderiv",
+            "W863Veronese.full_chart_image",
+            "W863Veronese.smoothProj_full",
+            "W863Veronese.smoothProj_variety"
+          ]
+        },
+        {
+          "module": "W863VeronesePullback",
+          "blob": "7f4fc765bb702215a34bcd138a850d70740431a4",
+          "sha256": "f218aa4260dfc3bd6df09ec675fb943d80e7fbc2b797c6614d1af8f5e677c73d",
+          "declarations": [
+            "W863VeronesePullback.square",
+            "W863VeronesePullback.contDiff_square",
+            "W863VeronesePullback.pull",
+            "W863VeronesePullback.contDiff_pull",
+            "W863VeronesePullback.test"
+          ],
+          "theorems": [
+            "W863VeronesePullback.contDiff_square",
+            "W863VeronesePullback.contDiff_pull",
+            "W863VeronesePullback.test"
+          ]
+        }
+      ],
+      "repairs": [
+        {
+          "module": "W863VeroneseTransport",
+          "old_blob": "1936613d88dd7f5ffcf15fbcb35d7e69f08d2c9f",
+          "diagnostic": "W863VeroneseTransport.lean:41:58: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined\nW863VeroneseTransport.lean:42:60: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined\n",
+          "status": "proposed, native pending"
+        },
+        {
+          "module": "W863VeroneseDiagonal",
+          "old_blob": "fb18ff8b06b0b7994928f1894b5c3b74755aab62",
+          "diagnostic": "W863VeroneseDiagonal.lean:31:13: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `ContinuousLinearMap.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression\n  L\nof type\n  HSpace (dim n n) →L[ℝ] HSpace n\nW863VeroneseDiagonal.lean:28:74: error: unsolved goals\nn d k : ℕ\nX : Set (HSpace n)\nhX : ProjAlg n X\nc : Chain (2 * k) (HSpace n)\ninside : ChainIn X c\nsmooth : IsSmoothChain c\nQ : C(HSpace n, HSpace (dim n n)) := squareMap n\nL : HSpace (dim n n) →L[ℝ] HSpace n := leftTraceMap n\n⊢ Passes X d k c ↔ Passes (image X) d k ((push (2 * k) (squareMap n)) c)\nW863VeroneseDiagonal.lean:51:71: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `ContinuousLinearMap.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression\n  leftTraceMap n\nof type\n  HSpace (dim n n) →L[ℝ] HSpace n\nW863VeroneseDiagonal.lean:53:13: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `ContinuousLinearMap.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression\n  L\nof type\n  HSpace (dim n n) →L[ℝ] HSpace n\nW863VeroneseDiagonal.lean:51:93: error: unsolved goals\nn d k : ℕ\nX : Set (HSpace n)\nhX : ProjAlg n X\nc : Chain (2 * k) (HSpace (dim n n))\ninside : ChainIn (image X) c\nsmooth : IsSmoothChain c\nL : HSpace (dim n n) →L[ℝ] HSpace n := leftTraceMap n\n⊢ Passes (image X) d k c ↔ Passes X d k ((push (2 * k) sorry) c)\n",
+          "status": "proposed, native pending"
+        }
+      ]
     }
   },
   "postclaim_race": {

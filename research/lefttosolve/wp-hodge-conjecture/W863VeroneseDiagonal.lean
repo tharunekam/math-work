@@ -28,7 +28,7 @@ theorem source_iff_image {X : Set (HSpace n)} (hX : ProjAlg n X)
     Passes X d k c ↔ Passes (image X) d k (push (2*k) (squareMap n) c) := by
   let Q := squareMap n
   let L := leftTraceMap n
-  let P := L.toContinuousMap
+  let P : C(HSpace (dim n n), HSpace n) := ⟨L, L.continuous⟩
   have squared : IsSmoothChain (push (2*k) Q c) :=
     W863PushSupport.smooth Q (W863SmoothMapPeriods.smooth_simplex Q (smooth_squareMap n)) c smooth
   have inverse : ∀ x ∈ X, P (Q x) = x := fun x hx =>
@@ -48,9 +48,9 @@ theorem source_iff_image {X : Set (HSpace n)} (hX : ProjAlg n X)
 smooth chain in the image rather than a specified pushforward. -/
 theorem image_iff_trace {X : Set (HSpace n)} (hX : ProjAlg n X)
     (c : Chain (2*k) (HSpace (dim n n))) (inside : ChainIn (image X) c) (smooth : IsSmoothChain c) :
-    Passes (image X) d k c ↔ Passes X d k (push (2*k) (leftTraceMap n).toContinuousMap c) := by
+    Passes (image X) d k c ↔ Passes X d k (push (2*k) (⟨leftTraceMap n, (leftTraceMap n).continuous⟩ : C(HSpace (dim n n), HSpace n)) c) := by
   let L := leftTraceMap n
-  let P := L.toContinuousMap
+  let P : C(HSpace (dim n n), HSpace n) := ⟨L, L.continuous⟩
   let Q := squareMap n
   have maps : Set.MapsTo P (image X) X := fun _ hx => (trace_mem X (trace_of_projAlg hX) hx).1
   have inverse : ∀ M ∈ image X, Q (P M) = M := fun _ hx =>

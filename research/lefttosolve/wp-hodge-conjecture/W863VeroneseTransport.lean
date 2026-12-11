@@ -37,9 +37,13 @@ theorem degree_image {X : Set (HSpace n)} (hX : ProjAlg n X) (old : Degree X d k
     intro ω test
     exact (period_push L ω c hs).trans (vanish _ (W863VeroneseTests.pull_test hX test))
   obtain ⟨Y, sub, small, a, ha, hza, b, hb, fill⟩ := old u hu hsu (push_cycle P c hz) zero
+  have mapImage (Z : Set (HSpace n)) : Set.MapsTo Q Z (image Z) := by
+    intro x hx
+    change matrixTensor x x ∈ image Z
+    exact ⟨x,hx,rfl⟩
   refine ⟨image Y, image_mono sub, smallSupport_image small,
-    push (2*k) Q a, W863PushSupport.inside Q (fun x hx => ⟨x,hx,rfl⟩) a ha, push_cycle Q a hza,
-    push (2*k+1) Q b, W863PushSupport.inside Q (fun x hx => ⟨x,hx,rfl⟩) b hb, ?_⟩
+    push (2*k) Q a, W863PushSupport.inside Q (mapImage Y) a ha, push_cycle Q a hza,
+    push (2*k+1) Q b, W863PushSupport.inside Q (mapImage X) b hb, ?_⟩
   rw [push_boundary, fill, map_sub]
   exact congrArg (fun z => z - push (2*k) Q a) (W863PushSupport.retraction_on P Q inverse c hc)
 
