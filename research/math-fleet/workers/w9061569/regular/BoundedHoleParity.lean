@@ -38,9 +38,9 @@ theorem bounded_hole_component_parity {ι : Type*} [Fintype ι]
     (hr : ∀ i, (∑ j, F i j) = 1 + bad i) :
     (∑ i, bad i) = (Fintype.card ι : ZMod 2) := by
   classical
-  have hz : (∑ i, (1 : ZMod 2) + bad i) = 0 := by
+  have hz : (∑ i, ((1 : ZMod 2) + bad i)) = 0 := by
     simpa [hr, hd] using bounded_hole_diagonal_sum F hs (Finset.univ : Finset ι)
-  have hsum : (Fintype.card ι : ZMod 2) + ∑ i, bad i = 0 := by
+  have hsum : (Fintype.card ι : ZMod 2) + (∑ i, bad i) = 0 := by
     simpa [Finset.sum_add_distrib] using hz
   have htwo : (Fintype.card ι : ZMod 2) + (Fintype.card ι : ZMod 2) = 0 := by
     rw [← two_mul, show (2 : ZMod 2) = 0 by decide, zero_mul]
