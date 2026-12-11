@@ -1,0 +1,380 @@
+{
+  "schema": "e107-independent-complement-coverage-revision-review-v1",
+  "session": "sess-20261211-2010-3823",
+  "reviewer": "audit_prs",
+  "reviewed_at_utc": "2026-12-11T21:07:33.803161+00:00",
+  "status": "PASS_PROOF_ONLY_REVISION_AND_COVERAGE_MODULE_RECEIPTS",
+  "previous_review": {
+    "path": "verification/e107-reduced-9538/session-3823/independent/complement-preexecution-review-20261211.json",
+    "bytes": 53457,
+    "sha256": "61ed9e7d93b9119b77fa4a0bd69d64045cae1587051a7620c4ab1aa450b650b2",
+    "git_blob": "c7b83fcc6f034d9eda9e068537df51b33f26f514"
+  },
+  "config": {
+    "path": "verification/e107-reduced-9538/session-3823/completion/config.json",
+    "bytes": 55439,
+    "sha256": "23655028a962498c2e051eef39b82cdbcc56e1dbd8d5d89c1976a13d4afff461",
+    "git_blob": "3c4dee36db056e1ba24e16eabcbb7dac386f3215"
+  },
+  "unchanged_driver": {
+    "path": "verification/e107-reduced-9538/session-3823/completion/verify.py",
+    "bytes": 14042,
+    "sha256": "69533455360c228d4b4a4b070adea5324174028b37402088a0d28a084b643e59",
+    "git_blob": "21db89a04b562ced9210e1a6798d776df96f2227"
+  },
+  "old_source": {
+    "path": "verification/e107-reduced-9538/session-3823/completion/native-work/lemmas/E107SemanticAssembly3823/ComplementCoverage.lean",
+    "bytes": 7409,
+    "sha256": "2fc55f24c03ba37fb06f868710fbf731bb7fb395cd8d3d5a9624c79d3e93fc6a",
+    "git_blob": "d6c678c70cac737305d9682f7a5c6eca994f726d"
+  },
+  "new_source": {
+    "path": "lemmas/E107SemanticAssembly3823/ComplementCoverage.lean",
+    "bytes": 7893,
+    "sha256": "3714cd8a7b2f8e450477c3ab50d57a773b3e853819216e6d4ca640cbbc5f8b6b",
+    "git_blob": "17eb5fc6895b1fd725a338c2e2752a464e9e4620"
+  },
+  "configuration_delta_only": [
+    "sources/55/sha256",
+    "sources/55/git_blob",
+    "sources/55/bytes",
+    "sources/55/inline_reports adds remaining_filter"
+  ],
+  "exact_source_diff": "--- verification/e107-reduced-9538/session-3823/completion/native-work/lemmas/E107SemanticAssembly3823/ComplementCoverage.lean\n+++ lemmas/E107SemanticAssembly3823/ComplementCoverage.lean\n@@ -77,21 +77,37 @@\n theorem prior_length : priorIndices.length = 182 := by decide +kernel\n theorem prior_nodup : priorIndices.Nodup := by decide +kernel\n theorem remaining_length : remainingIndices.length = 808 := by decide +kernel\n-theorem remaining_nodup : remainingIndices.Nodup := by decide +kernel\n+\n+theorem remaining_filter :\n+    remainingIndices = (List.range 990).filter (fun i => !priorIndices.contains i) := by\n+  decide +kernel\n+\n+theorem remaining_nodup : remainingIndices.Nodup := by\n+  rw [remaining_filter]\n+  exact List.Pairwise.filter _ List.nodup_range\n \n theorem prior_components : \u2200 i \u2208 priorIndices,\n     i \u2208 copyIndices \u2228 i = 373 \u2228 i \u2208 maskIndices \u2228 i \u2208 supportIndices := by\n   decide +kernel\n \n theorem prior_remaining_disjoint : \u2200 i \u2208 priorIndices, i \u2209 remainingIndices := by\n-  decide +kernel\n+  intro i hi hr\n+  rw [remaining_filter] at hr\n+  have hn := (List.mem_filter.mp hr).2\n+  simp [hi] at hn\n \n theorem covers_990 : \u2200 i : Fin 990, i.val \u2208 priorIndices \u2228 i.val \u2208 remainingIndices := by\n-  decide +kernel\n+  intro i\n+  by_cases hp : i.val \u2208 priorIndices\n+  \u00b7 exact Or.inl hp\n+  \u00b7 apply Or.inr\n+    rw [remaining_filter, List.mem_filter]\n+    exact \u27e8List.mem_range.mpr i.isLt, by simpa using hp\u27e9\n \n #print axioms prior_length\n #print axioms prior_nodup\n #print axioms remaining_length\n+#print axioms remaining_filter\n #print axioms remaining_nodup\n #print axioms prior_components\n #print axioms prior_remaining_disjoint\n",
+  "independently_checked_source_assertions": [
+    "All five literal index lists are byte-identical to the prior reviewed version. Independent recomputation confirms remainingIndices equals range990 minus priorIndices, with182/808 distinct disjoint indices covering990.",
+    "remaining_filter is a kernel-decided literal-list equality. Filtering a duplicate-free range yields remaining_nodup; filter membership contradicts prior membership, yielding disjointness.",
+    "For every Fin990 value, split on prior membership; the negative branch has range membership and the false prior-contains test, yielding remaining membership. The original covers_990 conclusion is unchanged and has no added premise.",
+    "ComplementCases and the independent literal182 ComplementContract remain byte-identical. All original prior proofs, SAT clauses, semantic Refuted definition, limits and verifier gates remain unchanged.",
+    "The config delta is only Coverage source bytes/hash/blob and the additional exact remaining_filter report. The verifier remains identical to the reviewed69533455 hash.",
+    "The attempt002-to003 correction replaces unnecessary simpa with simp at the contradiction hypothesis. No linter suppression, source admission or extra axiom was introduced."
+  ],
+  "failed_attempts": [
+    {
+      "attempt": "native-results",
+      "status": "FAILED",
+      "accepted": false,
+      "receipt": {
+        "path": "verification/e107-reduced-9538/session-3823/completion/native-results/receipt.json",
+        "bytes": 29315,
+        "sha256": "ec09a243bd4fd7034bd166a09e4d4ed5ed7cd2321328fad420725d118c3534d0",
+        "git_blob": "20397919a087b847c416f40086a76cc8f2451e1f"
+      },
+      "config": {
+        "path": "verification/e107-reduced-9538/session-3823/completion/native-results/config.json",
+        "bytes": 55411,
+        "sha256": "7536ae74f257c8962b918a85b65ef1f5ba7af08823795114246ff7981720f104",
+        "git_blob": "cb9e03d595b637230d630cadc9bd66f679044bc3"
+      },
+      "driver": {
+        "path": "verification/e107-reduced-9538/session-3823/completion/native-results/verify.py",
+        "bytes": 14042,
+        "sha256": "69533455360c228d4b4a4b070adea5324174028b37402088a0d28a084b643e59",
+        "git_blob": "21db89a04b562ced9210e1a6798d776df96f2227"
+      },
+      "failed_source": {
+        "path": "verification/e107-reduced-9538/session-3823/completion/native-results/failed-ComplementCoverage.lean",
+        "bytes": 7409,
+        "sha256": "2fc55f24c03ba37fb06f868710fbf731bb7fb395cd8d3d5a9624c79d3e93fc6a",
+        "git_blob": "d6c678c70cac737305d9682f7a5c6eca994f726d"
+      },
+      "command": {
+        "label": "compile-lemmas.E107SemanticAssembly3823.ComplementCoverage",
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-R",
+          "/workspace/scratch/be1be249ffd4/mw-e107/verification/e107-reduced-9538/session-3823/completion/native-work",
+          "-j1",
+          "-s65536",
+          "-M3500",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-DautoImplicit=false",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "lemmas/E107SemanticAssembly3823/ComplementCoverage.olean",
+          "lemmas/E107SemanticAssembly3823/ComplementCoverage.lean"
+        ],
+        "cwd": "/workspace/scratch/be1be249ffd4/mw-e107/verification/e107-reduced-9538/session-3823/completion/native-work",
+        "started_utc": "2026-12-11T21:01:27.027748+00:00",
+        "timeout_seconds": 1800,
+        "status": "finished",
+        "exit_code": 1,
+        "timed_out": false,
+        "finished_utc": "2026-12-11T21:02:38.106294+00:00",
+        "elapsed_seconds": 71.0781469880003,
+        "max_rss_kib": 3679256,
+        "stdout": "streams/compile-lemmas.E107SemanticAssembly3823.ComplementCoverage.stdout",
+        "stdout_sha256": "6020fc09c0eb3b74973484467da7e06fda8997d2779d6fad9069fcf08f091e97",
+        "stderr": "streams/compile-lemmas.E107SemanticAssembly3823.ComplementCoverage.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "streams": {
+        "stdout": {
+          "binding": {
+            "path": "verification/e107-reduced-9538/session-3823/completion/native-results/streams/compile-lemmas.E107SemanticAssembly3823.ComplementCoverage.stdout",
+            "bytes": 763,
+            "sha256": "6020fc09c0eb3b74973484467da7e06fda8997d2779d6fad9069fcf08f091e97",
+            "git_blob": "5de77c6ae5b569df3e487cf554bf0700b3ecdbda"
+          },
+          "exact_text": "lemmas/E107SemanticAssembly3823/ComplementCoverage.lean:80:55: error: (kernel) excessive memory consumption detected\nlemmas/E107SemanticAssembly3823/ComplementCoverage.lean:90:2: error: (kernel) excessive memory consumption detected\n'E107SemanticAssembly3823.prior_length' does not depend on any axioms\n'E107SemanticAssembly3823.prior_nodup' does not depend on any axioms\n'E107SemanticAssembly3823.remaining_length' does not depend on any axioms\n'E107SemanticAssembly3823.remaining_nodup' depends on axioms: [sorryAx]\n'E107SemanticAssembly3823.prior_components' depends on axioms: [propext, Quot.sound]\n'E107SemanticAssembly3823.prior_remaining_disjoint' depends on axioms: [propext, Quot.sound]\n'E107SemanticAssembly3823.covers_990' depends on axioms: [sorryAx]\n"
+        },
+        "stderr": {
+          "binding": {
+            "path": "verification/e107-reduced-9538/session-3823/completion/native-results/streams/compile-lemmas.E107SemanticAssembly3823.ComplementCoverage.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "exact_text": ""
+        }
+      }
+    },
+    {
+      "attempt": "native-results-002",
+      "status": "FAILED",
+      "accepted": false,
+      "receipt": {
+        "path": "verification/e107-reduced-9538/session-3823/completion/native-results-002/receipt.json",
+        "bytes": 29341,
+        "sha256": "6f9bac7da27542a0c79fbdaa64aa72863d3981c9bb0dfa1a7741e292f0a4c078",
+        "git_blob": "b81426b0fe3a5a00fe2b58ca05bdf79c781ce7b2"
+      },
+      "config": {
+        "path": "verification/e107-reduced-9538/session-3823/completion/native-results-002/config.json",
+        "bytes": 55439,
+        "sha256": "1b0c08b4b87e33e97a2be865cd567249ec461efb9b1c8a2945a693db294d49d4",
+        "git_blob": "e3528d05353082e0b117df9b67cfd189647d5c28"
+      },
+      "driver": {
+        "path": "verification/e107-reduced-9538/session-3823/completion/native-results-002/verify.py",
+        "bytes": 14042,
+        "sha256": "69533455360c228d4b4a4b070adea5324174028b37402088a0d28a084b643e59",
+        "git_blob": "21db89a04b562ced9210e1a6798d776df96f2227"
+      },
+      "failed_source": {
+        "path": "verification/e107-reduced-9538/session-3823/completion/native-results-002/failed-ComplementCoverage.lean",
+        "bytes": 7897,
+        "sha256": "c65e74aefb6ceaf648029dfcb5b051b72051935d12ca3e7c737b3b9ee86214c5",
+        "git_blob": "2d72c5c3c9b9f46313da24b708c3fbec32c4a801"
+      },
+      "command": {
+        "label": "compile-lemmas.E107SemanticAssembly3823.ComplementCoverage",
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-R",
+          "/workspace/scratch/be1be249ffd4/mw-e107/verification/e107-reduced-9538/session-3823/completion/native-work-002",
+          "-j1",
+          "-s65536",
+          "-M3500",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-DautoImplicit=false",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "lemmas/E107SemanticAssembly3823/ComplementCoverage.olean",
+          "lemmas/E107SemanticAssembly3823/ComplementCoverage.lean"
+        ],
+        "cwd": "/workspace/scratch/be1be249ffd4/mw-e107/verification/e107-reduced-9538/session-3823/completion/native-work-002",
+        "started_utc": "2026-12-11T21:03:59.253617+00:00",
+        "timeout_seconds": 1800,
+        "status": "finished",
+        "exit_code": 1,
+        "timed_out": false,
+        "finished_utc": "2026-12-11T21:04:18.003419+00:00",
+        "elapsed_seconds": 18.74944547699988,
+        "max_rss_kib": 2679592,
+        "stdout": "streams/compile-lemmas.E107SemanticAssembly3823.ComplementCoverage.stdout",
+        "stdout_sha256": "a213ad88a9735860fa3da4a707525559a4b04319baf889d59f9b379d4180748d",
+        "stderr": "streams/compile-lemmas.E107SemanticAssembly3823.ComplementCoverage.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "streams": {
+        "stdout": {
+          "binding": {
+            "path": "verification/e107-reduced-9538/session-3823/completion/native-results-002/streams/compile-lemmas.E107SemanticAssembly3823.ComplementCoverage.stdout",
+            "bytes": 843,
+            "sha256": "a213ad88a9735860fa3da4a707525559a4b04319baf889d59f9b379d4180748d",
+            "git_blob": "d5b447c6c5570354d8795e93b8b5412df03d0af8"
+          },
+          "exact_text": "lemmas/E107SemanticAssembly3823/ComplementCoverage.lean:97:2: error: Try `simp at hn` instead of `simpa using hn`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n'E107SemanticAssembly3823.prior_length' does not depend on any axioms\n'E107SemanticAssembly3823.prior_nodup' does not depend on any axioms\n'E107SemanticAssembly3823.remaining_length' does not depend on any axioms\n'E107SemanticAssembly3823.remaining_filter' does not depend on any axioms\n'E107SemanticAssembly3823.remaining_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]\n'E107SemanticAssembly3823.prior_components' depends on axioms: [propext, Quot.sound]\n'E107SemanticAssembly3823.prior_remaining_disjoint' depends on axioms: [propext, Quot.sound]\n'E107SemanticAssembly3823.covers_990' depends on axioms: [propext, Quot.sound]\n"
+        },
+        "stderr": {
+          "binding": {
+            "path": "verification/e107-reduced-9538/session-3823/completion/native-results-002/streams/compile-lemmas.E107SemanticAssembly3823.ComplementCoverage.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "exact_text": ""
+        }
+      }
+    }
+  ],
+  "coverage_module_pass": {
+    "attempt": "native-results-003",
+    "scope": "Completed coverage module only. Enclosing41-module rebuild was still running at observation.",
+    "module_snapshot": {
+      "module": "lemmas.E107SemanticAssembly3823.ComplementCoverage",
+      "status": "PASS",
+      "source_sha256": "3714cd8a7b2f8e450477c3ab50d57a773b3e853819216e6d4ca640cbbc5f8b6b",
+      "object_sha256": "d2719dc19261acaf415cf7459dbcf53e9fcb6b93cd9c9b89637213248cbed841",
+      "object_bytes": 1925496,
+      "exact_named_axiom_reports": [
+        {
+          "declaration": "E107SemanticAssembly3823.prior_length",
+          "axioms": []
+        },
+        {
+          "declaration": "E107SemanticAssembly3823.prior_nodup",
+          "axioms": []
+        },
+        {
+          "declaration": "E107SemanticAssembly3823.remaining_length",
+          "axioms": []
+        },
+        {
+          "declaration": "E107SemanticAssembly3823.remaining_filter",
+          "axioms": []
+        },
+        {
+          "declaration": "E107SemanticAssembly3823.remaining_nodup",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "E107SemanticAssembly3823.prior_components",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "E107SemanticAssembly3823.prior_remaining_disjoint",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "E107SemanticAssembly3823.covers_990",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    "commands_snapshot": [
+      {
+        "label": "compile-lemmas.E107SemanticAssembly3823.ComplementCoverage",
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-R",
+          "/workspace/scratch/be1be249ffd4/mw-e107/verification/e107-reduced-9538/session-3823/completion/native-work-003",
+          "-j1",
+          "-s65536",
+          "-M3500",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-DautoImplicit=false",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "lemmas/E107SemanticAssembly3823/ComplementCoverage.olean",
+          "lemmas/E107SemanticAssembly3823/ComplementCoverage.lean"
+        ],
+        "cwd": "/workspace/scratch/be1be249ffd4/mw-e107/verification/e107-reduced-9538/session-3823/completion/native-work-003",
+        "started_utc": "2026-12-11T21:04:36.065564+00:00",
+        "timeout_seconds": 1800,
+        "status": "finished",
+        "exit_code": 0,
+        "timed_out": false,
+        "finished_utc": "2026-12-11T21:04:54.810965+00:00",
+        "elapsed_seconds": 18.745095906999723,
+        "max_rss_kib": 2679588,
+        "stdout": "streams/compile-lemmas.E107SemanticAssembly3823.ComplementCoverage.stdout",
+        "stdout_sha256": "cea2a70c89a26eb07468fdda42691c5ea84f660a3f0ee5324bfe9b070ad7defb",
+        "stderr": "streams/compile-lemmas.E107SemanticAssembly3823.ComplementCoverage.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "kernel-lemmas.E107SemanticAssembly3823.ComplementCoverage",
+        "command": [
+          "/workspace/scratch/be1be249ffd4/runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+          "--verbose",
+          "lemmas.E107SemanticAssembly3823.ComplementCoverage"
+        ],
+        "cwd": "/workspace/scratch/be1be249ffd4/mw-e107/verification/e107-reduced-9538/session-3823/completion/native-work-003",
+        "started_utc": "2026-12-11T21:04:54.812965+00:00",
+        "timeout_seconds": 1800,
+        "status": "finished",
+        "exit_code": 0,
+        "timed_out": false,
+        "finished_utc": "2026-12-11T21:05:13.664067+00:00",
+        "elapsed_seconds": 18.8507017930001,
+        "max_rss_kib": 2632512,
+        "stdout": "streams/kernel-lemmas.E107SemanticAssembly3823.ComplementCoverage.stdout",
+        "stdout_sha256": "755fd69cee39bc36189b9fe7efe1fb3a638564a71bfc195a160d61475589f501",
+        "stderr": "streams/kernel-lemmas.E107SemanticAssembly3823.ComplementCoverage.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "streams": [
+      {
+        "path": "verification/e107-reduced-9538/session-3823/completion/native-results-003/streams/compile-lemmas.E107SemanticAssembly3823.ComplementCoverage.stdout",
+        "bytes": 646,
+        "sha256": "cea2a70c89a26eb07468fdda42691c5ea84f660a3f0ee5324bfe9b070ad7defb",
+        "git_blob": "d28331fde13227f259a999b0f3fa87cfb9386bd6"
+      },
+      {
+        "path": "verification/e107-reduced-9538/session-3823/completion/native-results-003/streams/compile-lemmas.E107SemanticAssembly3823.ComplementCoverage.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "verification/e107-reduced-9538/session-3823/completion/native-results-003/streams/kernel-lemmas.E107SemanticAssembly3823.ComplementCoverage.stdout",
+        "bytes": 61,
+        "sha256": "755fd69cee39bc36189b9fe7efe1fb3a638564a71bfc195a160d61475589f501",
+        "git_blob": "b799a9d9efd21a9223716df5a6e3d205bab577d2"
+      },
+      {
+        "path": "verification/e107-reduced-9538/session-3823/completion/native-results-003/streams/kernel-lemmas.E107SemanticAssembly3823.ComplementCoverage.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    ],
+    "object": {
+      "path": "verification/e107-reduced-9538/session-3823/completion/native-work-003/lemmas/E107SemanticAssembly3823/ComplementCoverage.olean",
+      "bytes": 1925496,
+      "sha256": "d2719dc19261acaf415cf7459dbcf53e9fcb6b93cd9c9b89637213248cbed841",
+      "git_blob": "c2855d5fe2e38fd1f9be97c3f2477594ab382a6f"
+    },
+    "expected_names": [
+      "prior_length",
+      "prior_nodup",
+      "remaining_length",
+      "remaining_filter",
+      "remaining_nodup",
+      "prior_components",
+      "prior_remaining_disjoint",
+      "covers_990"
+    ],
+    "named_reports_independently_parsed_equal_to_snapshot": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "limitations": [
+    "Attempt001 emitted compiler-generated sorryAx placeholders following memory errors, exited1 and was rejected. These are diagnostic placeholders, not source admissions or accepted proof evidence.",
+    "Attempt002 exited1 for unnecessarySimpa and was also rejected despite standard-only axiom output.",
+    "Attempt003 Coverage completed strict compilation and separate kernel replay with8 exact standard-only named reports. No final41-module, complete990 or official stock acceptance is asserted.",
+    "No Lean or kernel process was launched by this independent reviewer."
+  ]
+}
