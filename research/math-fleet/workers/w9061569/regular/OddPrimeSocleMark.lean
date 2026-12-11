@@ -55,7 +55,7 @@ theorem socle_trace_zero_forces_sign (t2 t3 : ℕ)
     (ht : (4 : ZMod 5) + 4 * (2 * (t2 : ZMod 5) - 2) +
       6 * (2 * (t3 : ZMod 5) - 2) = 0) :
     t2 = 2 ∧ t3 = 0 := by
-  interval_cases t2 <;> interval_cases t3 <;> norm_num at ht ⊢
+  interval_cases t2 <;> interval_cases t3 <;> revert ht <;> decide
 
 theorem socle_trace_exclusion_five (t2 t3 : ℕ)
     (h2 : t2 ≤ 2) (hl : 1 ≤ t3) (h3 : t3 ≤ 2) :
