@@ -1,0 +1,22 @@
+"use strict";
+function audit(){
+  function assert(x){if(!x)throw Error("audit assertion");}
+  function gcd(a,b){if(a<0n)a=-a;if(b<0n)b=-b;while(b){let t=a%b;a=b;b=t;}return a;}
+  function rank(A){let M=A.map(row=>row.map(BigInt)),m=M.length,n=m?M[0].length:0,p=0;for(let j=0;j<n&&p<m;j++){let t=p;while(t<m&&M[t][j]===0n)t++;if(t===m)continue;[M[p],M[t]]=[M[t],M[p]];let pv=M[p][j];for(let i=p+1;i<m;i++){let v=M[i][j];if(!v)continue;let g=0n;for(let l=j;l<n;l++){M[i][l]=pv*M[i][l]-v*M[p][l];g=gcd(g,M[i][l]);}if(g>1n)for(let l=j+1;l<n;l++)M[i][l]/=g;}p++;}return p;}
+  let rng=72813401;function rnd(n){rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng%n;}
+  let out={partition_checks:0,groups_size_two_checks:0,kernel_nonzero_controls:0,largest_partition:0,tight_rank_controls:0,genuine_graphs:0,partial_label_controls:0,common_neighbor_overlap_checks:0,repeated_overlaps:0,repeated_contributor_checks:0,largest_overlap:0,overlap_diagonal_checks:0,global_overlap_mass_checks:0,scalar_checks:0,positive_light_mass_controls:0};
+  function part(ds){let g=[];ds.forEach((d,i)=>{for(let j=0;j<d;j++)g.push(i);});let k=g.length;if(k<2)return;let E=g.map((x,i)=>g.map((y,j)=>i===j?0:1+Number(x===y))),r=rank(E),z=ds.filter(d=>d===2).length;assert(2*r>=k);if(z){assert(k-r===z-1);out.groups_size_two_checks++;}else assert(k-r<=1);if(r<k)out.kernel_nonzero_controls++;if(2*r===k)out.tight_rank_controls++;out.partition_checks++;out.largest_partition=Math.max(out.largest_partition,k);}
+  function parts(n,min,ds){if(!n){part(ds);return;}for(let d=min;d<=n;d++)parts(n-d,d,[...ds,d]);}
+  for(let n=2;n<=17;n++)parts(n,1,[]);
+  for(let j=0;j<100;j++){let ds=Array.from({length:2+rnd(12)},()=>1+rnd(7));part(ds);}
+  function check(A,M){let n=A.length,L=A.map((row,i)=>row.map((_,j)=>{let c=row.reduce((v,a,k)=>v+a*A[k][j],0);if(i!==j)assert(c<=1);return i!==j&&c===0?1:0;}));let C=Array.from({length:n},(_,i)=>i).filter(i=>!M.includes(i)&&M.reduce((a,m)=>a+L[m][i],0)===2&&M.reduce((a,m)=>a+A[m][i],0)<=2);if(!C.length)return;out.partial_label_controls++;let R=M.map(m=>C.map(c=>L[m][c])),S=M.map(m=>C.map(c=>A[m][c])),E=C.map((c,i)=>C.map((d,j)=>R.reduce((v,row)=>v+row[i]*row[j],0)-2*Number(i===j)-L[c][d]));let rr=rank(E),Z=E.map(row=>row.some(Boolean));let s=Z.filter(Boolean).length,rep=0;
+    for(let i=0;i<M.length;i++){let gi=0;for(let u=0;u<C.length;u++)for(let v=0;v<C.length;v++)gi+=S[i][u]*E[u][v]*S[i][v];let rhs=0;for(let b=0;b<M.length;b++){let V=C.map((_,j)=>j).filter(j=>S[i][j]&&R[b][j]),k=V.length;rhs+=k*(k-1);if(k>=2){out.repeated_overlaps++;out.largest_overlap=Math.max(out.largest_overlap,k);let e=V.map(u=>V.map(v=>E[u][v]));assert(2*rank(e)>=k&&2*rr>=k);rep+=k;for(let u of V){assert(Z[u]);out.repeated_contributor_checks++;}}out.common_neighbor_overlap_checks++;}assert(rhs===gi);out.overlap_diagonal_checks++;if(gi>0)out.positive_light_mass_controls++;}
+    assert(rep<=4*s);out.global_overlap_mass_checks++;
+  }
+  function graph(A){out.genuine_graphs++;let n=A.length;for(let t=0;t<20;t++){let ids=Array.from({length:n},(_,i)=>i);for(let j=n-1;j>0;j--){let k=rnd(j+1);[ids[j],ids[k]]=[ids[k],ids[j]];}check(A,ids.slice(0,Math.min(n-1,3+rnd(Math.min(n-3,9)))));}}
+  for(let t=0;t<130;t++){let n=9+rnd(24),A=Array.from({length:n},()=>Array(n).fill(0)),edges=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)edges.push([i,j]);for(let j=edges.length-1;j>0;j--){let k=rnd(j+1);[edges[j],edges[k]]=[edges[k],edges[j]];}for(let [i,j] of edges){let ok=true;for(let a=0;a<n&&ok;a++)if(A[i][a]&&a!==j)for(let b=0;b<n;b++)if(b!==i&&A[a][b]&&A[b][j]){ok=false;break;}if(ok&&rnd(5)!==0)A[i][j]=A[j][i]=1;}graph(A);}
+  for(let q of [3,5,7]){let P=[];for(let i=0;i<q;i++)for(let j=0;j<q;j++)P.push([1,i,j]);for(let j=0;j<q;j++)P.push([0,1,j]);P.push([0,0,1]);let A=P.map((p,i)=>P.map((v,j)=>Number(i!==j&&(p[0]*v[2]+p[2]*v[0]-2*p[1]*v[1])%q===0)));graph(A);for(let t=0;t<10;t++){let keep=P.map((_,i)=>i).filter(()=>rnd(5)!==0);if(keep.length>=9)graph(keep.map(i=>keep.map(j=>A[i][j])));}}
+  for(let j=0;j<20000;j++){let D=BigInt(5+rnd(100000000)),r=BigInt(2+rnd(1000)),w=BigInt(1+rnd(Number(r/2n))),s=4n*w*D;let a2=r*r*(s+3n*D),b2=r*((8n*r-2n)*s+2n*(D+1n));assert(a2<=4n*r*r*r*D&&b2<=16n*r*r*r*D);assert(a2<=9n*r*r*w*D&&b2<=36n*r*r*w*D);out.scalar_checks++;}
+  assert(out.repeated_overlaps>0&&out.kernel_nonzero_controls>0);out.passed=true;return out;
+}
+console.log(JSON.stringify(audit(),null,2));
