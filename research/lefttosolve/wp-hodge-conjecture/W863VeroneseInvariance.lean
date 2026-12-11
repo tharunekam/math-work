@@ -39,7 +39,7 @@ theorem degree_iff {X : Set (HSpace n)} (alg : ProjAlg n X) :
     Degree X d k ↔ Degree (image X) d k := by
   refine ⟨degree_image alg, ?_⟩
   intro big c inside smooth cycle tests
-  let P := (leftTraceMap n).toContinuousMap
+  let P : C(HSpace (dim n n), HSpace n) := ⟨leftTraceMap n, (leftTraceMap n).continuous⟩
   let Q := squareMap n
   have lifts : Set.MapsTo Q X (image X) := fun x hx => ⟨x,hx,rfl⟩
   have projects : Set.MapsTo P (image X) X := fun M hM => (trace_mem X (trace_of_projAlg alg) hM).1

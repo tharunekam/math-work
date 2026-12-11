@@ -23,7 +23,7 @@ theorem all_classes (n k : ℕ) (z : rationalHomology (2*k) (variety n)) :
     z ∈ LinearMap.range (homologyInclusion (2*k) (support_subset n k)).hom :=
   W863SegreHomologySupport.transport (W863CoordinateSupport.support_subset n k)
     (support_subset n k) (fullHomeomorph n)
-    (projectiveHomeomorph (W863CoordinateSupport.plane n k)).toContinuousMap
+    ⟨projectiveHomeomorph (W863CoordinateSupport.plane n k), (projectiveHomeomorph (W863CoordinateSupport.plane n k)).continuous⟩
     (fun _ => rfl) (2*k) (W863CoordinateSupport.all_classes n k) z
 
 theorem fixed_support (n k : ℕ) (c : Chain (2*k) (HSpace (dim n n)))

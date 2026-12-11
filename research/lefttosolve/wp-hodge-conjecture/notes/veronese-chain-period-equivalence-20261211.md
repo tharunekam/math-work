@@ -1,0 +1,5 @@
+# Native quadratic Veronese chain transport
+
+Run 48750573581, job 149865005554, checked cc6d76f05d8f927f1f90df368cae65464afe4025. Strict accepted 198/201; all 196 previous passes retain the same source SHA256. New public theorems: W863VeroneseTransport.degree_image, W863VeroneseTransport.image_case, W863VeroneseDiagonal.smooth_squareMap, W863VeroneseDiagonal.source_iff_image, W863VeroneseDiagonal.image_iff_trace.
+
+For Q the tensor-square map and P partial trace, P Q is identity on X and Q P on image X. Pushforward and pullback naturality plus the two test-preservation results identify vanishing of all registered off-diagonal periods for a smooth supported chain and its image, and for arbitrary smooth image chains and their traces. Forward support transport is accepted. Reverse degree implication and fixed-support Veronese case still fail on missing toContinuousMap fields; replace them with explicitly bundled continuous maps, retaining statements. These are unverified repairs. Degree zero warnings are not accepted. No root proof or new registered target credit.
