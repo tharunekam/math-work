@@ -59,7 +59,7 @@ theorem prefix_superquadratic (M : ℕ) :
   have entries : (j-m)*p ≤ ∑ i ∈ range (j-m), Nat.nth Nat.Prime (m+i+1) := by
     calc
       (j-m)*p = ∑ _i ∈ range (j-m), p := by simp
-      _ ≤ _ := sum_le_sum (fun i _ => Nat.nth_monotone Nat.infinite_setOfPred_prime (by omega : m≤m+i+1))
+      _ ≤ _ := sum_le_sum (fun i _ => Nat.nth_monotone Nat.infinite_setOfPred_prime (by omega : m ≤ m+i+1))
   omega
 
 private theorem prefix_ge_index (k : ℕ) : k≤total k := by
