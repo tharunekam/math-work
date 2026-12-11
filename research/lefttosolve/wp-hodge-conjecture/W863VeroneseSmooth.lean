@@ -25,8 +25,12 @@ theorem differentiableAt_squareLift {g : HChartSpace d → Coordinates n}
     DifferentiableAt ℂ (fun t => tensor (g t) (g t)) u := by
   apply differentiableAt_pi.mpr
   intro q
-  exact ((differentiableAt_apply ((index n n).symm q).1 (g u)).comp u hg).mul
-    ((differentiableAt_apply ((index n n).symm q).2 (g u)).comp u hg)
+  have h₁ : DifferentiableAt ℂ (fun t => g t ((index n n).symm q).1) u :=
+    (differentiableAt_apply ((index n n).symm q).1 (g u)).comp u hg
+  have h₂ : DifferentiableAt ℂ (fun t => g t ((index n n).symm q).2) u :=
+    (differentiableAt_apply ((index n n).symm q).2 (g u)).comp u hg
+  change DifferentiableAt ℂ (fun t => g t ((index n n).symm q).1 * g t ((index n n).symm q).2) u
+  exact h₁.fun_mul h₂
 
 theorem trace_of_projAlg {X : Set (HSpace n)} (halg : ProjAlg n X) :
     ∀ x ∈ X, trace x = 1 := by
@@ -44,8 +48,9 @@ theorem injective_square_fderiv {X : Set (HSpace n)} {U : Set (HChartSpace d)}
   let p : HChartSpace d → HSpace n := fun t => projPt (g t)
   have hg := (lift.2.1 u hu).differentiableAt (lift.1.mem_nhds hu)
   have hn := (lift.2.2 u hu).1
-  have hf : DifferentiableAt ℝ f u :=
-    (W863SegreDifferential.differentiableAt_projector _ (tensor_ne_zero hn hn)).comp u
+  have hf : DifferentiableAt ℝ f u := by
+    change DifferentiableAt ℝ (fun t => projPt (tensor (g t) (g t))) u
+    exact (W863SegreDifferential.differentiableAt_projector (tensor (g u) (g u)) (tensor_ne_zero hn hn)).comp u
       ((differentiableAt_squareLift hg).restrictScalars ℝ)
   have near : (leftTrace n n ∘ f) =ᶠ[𝓝 u] p := by
     filter_upwards [lift.1.mem_nhds hu] with t ht
@@ -96,6 +101,8 @@ theorem smoothProj_image {X : Set (HSpace n)} (hX : SmoothProj n d X) :
         exact ⟨(trace_mem X ht hM).1, hV'⟩
       obtain ⟨t,tU,eqn⟩ := good
       refine ⟨t,tU,?_⟩
+      change projPt (tensor (g t) (g t)) = M
+      change projPt (g t) = leftTrace n n M at eqn
       rw [projPt_tensor, eqn]
       exact (trace_mem X ht hM).2
   · apply hc.comp W863SegreProduct.continuous_leftTrace.continuousOn

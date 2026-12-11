@@ -19,7 +19,7 @@ theorem all_classes (a b k : ℕ)
   let hY := (W863StandardSegre.support_small a b k).1
   let sub := W863StandardSegre.support_subset a b k
   exact W863SegreHomologySupport.transport sub (image_mono e sub)
-    (imageHomeo e hX) (imageHomeo e hY).toContinuousMap
+    (imageHomeo e hX) ⟨imageHomeo e hY, (imageHomeo e hY).continuous⟩
     (fun y => imageHomeo_natural e hY hX sub y) (2*k)
     (W863SegreHomologySupport.standard_range a b k) z
 
