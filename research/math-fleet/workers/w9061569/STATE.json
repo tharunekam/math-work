@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 same designated label verified live in agent-operations revision 6203, expiry 2026-12-11T06:46:45.786112Z; legacy math-fleet-control revision 1792. Seven new and ten historical declarations verified. Stock-planner checkpoint renewal follows.",
+  "coordination": "G23 same designated label confirmed in agent-operations revision 6220, expiry 2026-12-11T07:16:26.824593Z; legacy registry revision 1792. Seven new and ten historical declarations verified. Stock planner checkpoint renewal follows.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1442,6 +1442,23 @@
       "audit_source_sha256": "34401530874bb74961f814f018b51197afba2ce85f2eac9e3b11b5f64d5af3d7",
       "audit_result_sha256": "e2a6ed9369128d5a4b58a29ceb9f51f17bb7239005c56775248e5012e6725e18",
       "repeat_byte_identical": true
+    },
+    "g23_odd_square_low_split": {
+      "proof": "8c9c228bc035186b33a44dd20bc5e26424a2ef39",
+      "lean_source": "1a0a952f05e0a7a76e7cc7bd1632b77237a6c12d",
+      "workflow": "7f563acd5577622cae9d6d4c14e59835b4b8ebe3",
+      "audit_source": "79431dab5edefd603e2941ca835f3a87d651b67a",
+      "audit_result": "dcf84491c889249163d1c615a6440a17d2a8b283",
+      "receipt_commit": "2afbb3ec9fc935e813ffb6f9bf47486f7d4e4a94",
+      "checker_run": 48731527545,
+      "job": 149801756757,
+      "status": "success",
+      "declarations": 7,
+      "source_blob": "1b3a3b030cf24f3939d65f818abd2ce91aeaf3c7",
+      "source_sha256": "51ddcb5ec8d309be3e6a5bd04f5e5efb07ebbe49e76937fcac2a7f6e618324ab",
+      "audit_source_sha256": "682873b01bb5c4ea82e7a5007d59e5f405897fc1c6f9c152e4679a1aa92c4cd6",
+      "audit_result_sha256": "8697dfd92a99b686dd23f520e3409566919211cc1274cb1f9efd86b182624b1b",
+      "scope": "Every cut: split signed middle and low coordinate sums, VC >= |SC|, low-only leave capacity. Almost-balanced two-edge cuts force tau<a-6 and 0<=4a^2+32a+4-(8a+4)tau+tau^2, giving asymptotic tau/a <=4-2sqrt(3). Dual matching forces tau>=4 when any crossing low is U; excludes two-edge cuts at D=5,9,13,17,21. Balanced odd-a double selection forces shared high in T; at tau=0 both crossing lows T. Graph-level derivations mathematical; seven scalar lemmas verified. No root proof."
     }
   },
   "results": [
@@ -2099,15 +2116,15 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Saturated high-mean odd-square actual graphs: per-label injection y_i+e_i<=e, even cut y<=(b-1)e and b+e>=a+2 without thresholds; all two-label two-edge cuts excluded for a>=3, parallel multiplicity <=a. Almost-balanced two-edge cut forces y=2a-2, e_T=0, unique shared high neighbor, exact smaller-side Y complement matching and tau<=a-4 for a>=4. No unrestricted root proof or universal forbidden orders.",
+  "current_scope": "Every cut: split signed middle and low coordinate sums, VC >= |SC|, low-only leave capacity. Almost-balanced two-edge cuts force tau<a-6 and 0<=4a^2+32a+4-(8a+4)tau+tau^2, giving asymptotic tau/a <=4-2sqrt(3). Dual matching forces tau>=4 when any crossing low is U; excludes two-edge cuts at D=5,9,13,17,21. Balanced odd-a double selection forces shared high in T; at tau=0 both crossing lows T. Graph-level derivations mathematical; seven scalar lemmas verified. No root proof.",
   "most_recent_pinned_check": {
-    "run": 48722653075,
-    "job": 149772573367,
+    "run": 48731527545,
+    "job": 149801756757,
     "status": "success",
     "declarations": 7,
-    "source": "regular/OddSquareLabelInjection.lean",
-    "sha256": "4f4f6984ef670a8c668810533f870b3dcdb0b1c86faf9f54e2d5fa760a090f75",
-    "receipt": "verification/g23/label-injection-and-original-compiler-receipts.json"
+    "source": "regular/OddSquareLowSplit.lean",
+    "sha256": "51ddcb5ec8d309be3e6a5bd04f5e5efb07ebbe49e76937fcac2a7f6e618324ab",
+    "receipt": "verification/g23/low-split-and-original-compiler-receipts.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
@@ -2115,10 +2132,10 @@
     "canonical_h3_blob": "3aca2c41407c418682101be0be1ff638353659c2",
     "canonical_h3_fresh_match": true,
     "prior_attribution_preserved": "H2 tharunekam signed 36646 immutable landing 1d177c38be4fa5b9260a2c0238a9cff87f56b130; H3 Cameron-Lyons replacement signed 50306 immutable landing 5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
-    "root": "Canonical root file returned HTTP 404; public problem page inaccessible in this run; no root proof.",
-    "w121": "Owner compile job 146301660860 failed; archive job succeeded only. Independent compile 146299955681 succeeded. No ownership change or reintegration.",
-    "w103": "PR 328 merged, merge 782b736876a7225e42bebd727248993e8b4a4c8a",
-    "signed_api": "Both original signed endpoints inaccessible via available web tool; H2/H3 canonical bytes freshly match immutable landings. No duplicate filing."
+    "root": "Public exact target open with zero site agents; canonical proof path 404.",
+    "w121": "Owner compile job 146301660860 failure; archive only success. Independent compile job 146299955681 success; read-only.",
+    "w103": "PR 328 previously merged, no duplicate filing.",
+    "signed_api": "Both original endpoints inaccessible via web; canonical blobs freshly match immutable landing records."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -2336,6 +2353,25 @@
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/unbalanced-cut-compiler-receipt.json",
       "original_ten_revalidated": true,
       "scope": "Three finite-coordinate matrix lemmas and seven exact scalar arithmetic lemmas; complete graph-level extraction remains mathematical."
+    },
+    "g23_odd_square_low_split": {
+      "proof": "8c9c228bc035186b33a44dd20bc5e26424a2ef39",
+      "lean_source": "1a0a952f05e0a7a76e7cc7bd1632b77237a6c12d",
+      "workflow": "7f563acd5577622cae9d6d4c14e59835b4b8ebe3",
+      "audit_source": "79431dab5edefd603e2941ca835f3a87d651b67a",
+      "audit_result": "dcf84491c889249163d1c615a6440a17d2a8b283",
+      "receipt_commit": "2afbb3ec9fc935e813ffb6f9bf47486f7d4e4a94",
+      "checker_run": 48731527545,
+      "job": 149801756757,
+      "status": "success",
+      "declarations": 7,
+      "source_blob": "1b3a3b030cf24f3939d65f818abd2ce91aeaf3c7",
+      "source_sha256": "51ddcb5ec8d309be3e6a5bd04f5e5efb07ebbe49e76937fcac2a7f6e618324ab",
+      "audit_source_sha256": "682873b01bb5c4ea82e7a5007d59e5f405897fc1c6f9c152e4679a1aa92c4cd6",
+      "audit_result_sha256": "8697dfd92a99b686dd23f520e3409566919211cc1274cb1f9efd86b182624b1b",
+      "scope": "Every cut: split signed middle and low coordinate sums, VC >= |SC|, low-only leave capacity. Almost-balanced two-edge cuts force tau<a-6 and 0<=4a^2+32a+4-(8a+4)tau+tau^2, giving asymptotic tau/a <=4-2sqrt(3). Dual matching forces tau>=4 when any crossing low is U; excludes two-edge cuts at D=5,9,13,17,21. Balanced odd-a double selection forces shared high in T; at tau=0 both crossing lows T. Graph-level derivations mathematical; seven scalar lemmas verified. No root proof.",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/low-split-and-original-compiler-receipts.json",
+      "original_ten_revalidated": true
     }
   },
   "lean": {},
@@ -2431,6 +2467,20 @@
       "scalar_colour_exclusions": 64232,
       "scalar_two_cut_checks": 250,
       "scope": "Exact graph-derived partial controls and polarity matrices with old loops; no full hollow saturated witness and no full almost-balanced two-edge control."
+    },
+    "g23_odd_square_low_split": {
+      "passed": true,
+      "repeat_byte_identical": true,
+      "command": "OPENBLAS_NUM_THREADS=1 python odd_square_low_split_audit.py | cmp - odd_square_low_split_audit.json",
+      "dual_matching_parities": 305032,
+      "hollow_dual_parities": 41892,
+      "polarity_controls": 32,
+      "hollow_graphs": 187,
+      "split_ledger_checks": 5784,
+      "scalar_split_controls": 31280,
+      "source_blob": "e3dbdc9a0d4cbde6247dcfeafde772d5dedddb23",
+      "result_blob": "99eef19a137690aaf7705ad8efe95f615bb100e5",
+      "scope": "Full polarity controls retain old loops; hollow partial dual matching controls; no full hollow saturation witness."
     }
   }
 }
