@@ -72,6 +72,17 @@ Two such neighborhoods would intersect in at least s-4h>1 marked
 vertices. Therefore there is at most one heavy row. If it exists, its
 outside degree b=s+1-a_v satisfies 1<=b<=2h.
 
+In fact the single heavy row is also impossible. Every hole has at
+least s+1-[(h-1)+(h+1)]=s+1-2h private neighbors, since all its
+s+1 neighbors are outside S. If it neighbored the heavy row, its
+two-walk sum would be at least 2*(s+1-2h)>s. Every light row
+has at least s-4h private neighbors; if it neighbored the heavy row,
+its two-walk sum would be at least (s-4h)+(s+1-2h)>s. Thus the heavy
+row cannot neighbor a hole or a light row. It has no private neighbor
+and no other heavy row. All its neighbors would belong to S, impossible
+because its degree is s+1. Therefore M consists entirely of at most h
+light rows. Retain the weaker count h+1 for the next estimates.
+
 There are at most h+1 multi rows. A marked vertex without a private
 neighbor has at least g-(h+1)>=s-B-h-1 marked neighbors. Two such
 vertices would share more than one marked neighbor by the threshold.
@@ -95,17 +106,20 @@ This also gives e(G[S])<=floor(h/2).
 
 Counting the cut between S and its complement gives the exact order
 identity
-    N=s*(g+1)+h-E0-(a_v-1 if a heavy v exists, else 0).
+    N=s*(g+1)+h-E0.
 Consequently
-    NO HEAVY: s*(g+1) <= N <= s*(g+1)+h.
-    ONE HEAVY: s*g+1 <= N <= s*g+3h,
-where in the latter branch N=s*g+h+b-E0, 1<=b<=2h.
-These are two one-sided short order bands, not merely an O(s) estimate.
+    s*(g+1) <= N <= s*(g+1)+h.
+This is a single one-sided short order band, not merely an O(s) estimate.
 
-A private vertex has leave degree
-    ell=(s-1)*(g-s)+h-E0-(a_v-1 if heavy exists, else 0).
-Since h<s-1 and ell>=0, g>=s. If g=s, the heavy case is impossible
-(a_v-1>=s-2h>h). In the remaining case N=s*(s+1)+r with 0<=r<=h,
+A further exact observation holds even without the largeness threshold:
+for z in H the two-walk sum equals
+    s+1-deg_H(z)+sum_{v~z,v in M}(a_v-1) <= s.
+Hence deg_H(z)>=1+sum_{v~z,v in M}(a_v-1). In particular the
+uncovered induced graph has minimum degree at least one if nonempty;
+exactly one hole is impossible for any s.
+
+A private vertex has leave degree ell=(s-1)*(g-s)+h-E0.
+Since h<s-1 and ell>=0, g>=s. If g=s, N=s*(s+1)+r with 0<=r<=h,
 and ell=r. The total original degree N*(s+1)-s must be even, so s is
 even and then N and r are even. Since the private original degree
 s+1 is odd, ell cannot be zero. Hence 2<=r<=h. In particular a
@@ -127,7 +141,20 @@ cells, and a marked vertex and any private vertex have at most one
 common neighbor because each label is met at most once. Thus the
 construction is genuinely C4-free. It has s=q-2, g=q, outside degree
 s+1=q-1, N=(q-2)(q+1), h=0. This attains the exact product bound and
-shows the higher-degree exception branch is nonvacuous.
+shows the higher-degree exception branch is nonvacuous. A two-hole
+extension attains the other endpoint. Choose labels GF(q)^* minus
+{t0} for t0 != 0, and set r=t0^2. The inversion x -> r/x permutes the
+labels. Add two vertices z0,zr, join them, and join z0 to every (x,0)
+and zr to every (x,r). Delete the matching (x,0)--(r/x,r).
+Each old private vertex keeps its degree. Both new vertices have
+degree s+1 and no marked neighbors. Within either selected set,
+distinct vertices have no common old neighbor (the required slope is
+zero, not a label). Every old edge between the two selected sets was
+deleted, so no four-cycle contains the new edge. The two new
+neighborhoods in the old graph are disjoint, so no other four-cycle
+uses both new vertices. Thus the extension is C4-free, with h=2,
+M empty, S independent and N=s*(g+1)+2. This supplies genuine
+positive-hole controls and proves the upper endpoint is sharp.
 
 The result requires exactly s=d0-1 exceptional vertices of one common
 degree, with bounded uncovered rows. It does not assert this profile
