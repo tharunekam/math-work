@@ -11095,7 +11095,7 @@ theorem transversal_zero_forces_mismatch {I : Type*} (j i : I) (p q v : ℕ)
   by_contra h
   rcases hcommon h with hp' | hq'
   · exact hp hp'
-  · exact hq h'
+  · exact hq hq'
 
 /-- Fixed bits outside the double rows and the mismatch row give a finite capacity. -/
 theorem transversal_group_capacity {X I : Type*} [DecidableEq I]
@@ -11128,6 +11128,30 @@ theorem transversal_group_capacity {X I : Type*} [DecidableEq I]
             simpa [mask, hd, hi, hiy] using hm
           cases h₁ : bit x i <;> cases h₂ : bit y i <;> simp_all
         · exact (hfixed x hx i hi hd).trans (hfixed y hy i hiy hd).symm
-    _ = _ := by rw [Finset.card_product, Finset.card_powerset]
+    _ = C.card * D.powerset.card := Finset.card_product _ _
+    _ = _ := by rw [Finset.card_powerset]
+
+end Fleet661
+
+
+namespace Fleet661
+
+/-- One-group cross-transversal coupling is an exact norm identity. -/
+theorem coupledTransversal_one_group (a b : ℤ) :
+    (a+a)^2+(b-3*b)^2=4*(a^2+b^2) := by
+  ring
+
+/-- A fixed second mismatch pair preserves the variable-row norm identity. -/
+theorem coupledTransversal_two_groups (t b : ℤ) :
+    ((13*t-2*b)+(3*(-t)-2*(-8*t-b)))^2+
+      ((26*t+b)+(2*(-t)+3*(-8*t-b)))^2=4*((13*t)^2+b^2) := by
+  ring
+
+/-- Moving the mismatch row between two equal normalized residual ratios
+preserves the actual product label. -/
+theorem coupledTransversal_transport (Q F p r d₁ d₂ : ℕ)
+    (h₁ : d₁=Q*(F*r)*p) (h₂ : d₂=Q*(F*p)*r) : d₁=d₂ := by
+  rw [h₁,h₂]
+  ring
 
 end Fleet661

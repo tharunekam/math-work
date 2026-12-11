@@ -20,7 +20,7 @@ theorem transversal_zero_forces_mismatch {I : Type*} (j i : I) (p q v : ℕ)
   by_contra h
   rcases hcommon h with hp' | hq'
   · exact hp hp'
-  · exact hq h'
+  · exact hq hq'
 
 /-- Fixed bits outside the double rows and the mismatch row give a finite capacity. -/
 theorem transversal_group_capacity {X I : Type*} [DecidableEq I]
@@ -53,6 +53,7 @@ theorem transversal_group_capacity {X I : Type*} [DecidableEq I]
             simpa [mask, hd, hi, hiy] using hm
           cases h₁ : bit x i <;> cases h₂ : bit y i <;> simp_all
         · exact (hfixed x hx i hi hd).trans (hfixed y hy i hiy hd).symm
-    _ = _ := by rw [Finset.card_product, Finset.card_powerset]
+    _ = C.card * D.powerset.card := Finset.card_product _ _
+    _ = _ := by rw [Finset.card_powerset]
 
 end Fleet661

@@ -14,9 +14,9 @@ In the fixed-L full simplex construction n=(m+1)M, g=binom(m,2), sqrt(log n)/(m+
 
 ## New unconditional comparable-prime obstruction
 
-Every nonzero mismatch row consumes at least one designated prime factor of R_J (none of its primes appear in F). Every double common row consumes its unchosen designated prime factor of R_J (distinct from F). All these primes are distinct, so
+Every nonzero mismatch row consumes at least one designated prime factor of R_J (none of its primes appear in F). Every double common row consumes its unchosen designated prime factor of R_J (distinct from F). All these primes are distinct, giving the preliminary weighted cost
  product_{nonzero mismatch or double common rows} min(p_i,q_i) <= R_J <= product_{i in J} max(p_i,q_i).
-This is the actual-label weighted cost, with d+g-z distinct rows (a double mismatch is NOT counted twice: d here in the budget must exclude double mismatch rows).
+For the sharper factor count below, double mismatch rows consume two prime factors, not two distinct rows.
 
 Careful distinction: write d_c for double COMMON rows of the representative, d_m for double mismatch rows, d=d_c+d_m. A double mismatch needs BOTH primes in R_J, not just one. Thus it consumes two distinct prime factors, and the total count is at least d_c+(g-z)+d_m=d+g-z. This justifies using d for all double rows in the preceding bound. For weighted form multiply BOTH primes on double mismatch rows, and at least min(p,q) on every other charged row. No assumption on coprimality of R_J and selected primes is used.
 

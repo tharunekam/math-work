@@ -1,0 +1,45 @@
+{
+  "kind": "actual failed research compiler diagnostics",
+  "run": 48830678052,
+  "job": 150143936540,
+  "source_commit": "8256cbf4cea5dd17292ffa2d03cce1819b36340b",
+  "source_sha256": "220a73050d77165066c4b725ac784c96b7c6890094949fbb7ec3905d5e258fb6",
+  "compiler_rc": 1,
+  "errors": [
+    {
+      "caption": "",
+      "data": "Unknown identifier `h'`",
+      "endPos": {
+        "column": 15,
+        "line": 11098
+      },
+      "fileName": "Erdos661HelpersAudit.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "lean.unknownIdentifier._namedError",
+      "pos": {
+        "column": 13,
+        "line": 11098
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  #(?s ×ˢ ?t)\nin the target expression\n  #(C.product D.powerset) = #C * 2 ^ #D\n\nX : Type u_1\nI : Type u_2\ninst✝ : DecidableEq I\nS : Finset X\nj : X → I\nbit : X → I → Bool\nC D : Finset I\nbase : I → Bool\nhj : ∀ x ∈ S, j x ∈ C\nhfixed : ∀ x ∈ S, ∀ (i : I), i ≠ j x → i ∉ D → bit x i = base i\nhinj : ∀ x ∈ S, ∀ y ∈ S, j x = j y → (∀ (i : I), i ≠ j x → bit x i = bit y i) → x = y\nmask : X → Finset I := fun x => {i ∈ D | i ≠ j x ∧ bit x i = true}\n⊢ #(C.product D.powerset) = #C * 2 ^ #D",
+      "endPos": {
+        "column": 39,
+        "line": 11131
+      },
+      "fileName": "Erdos661HelpersAudit.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 20,
+        "line": 11131
+      },
+      "severity": "error"
+    }
+  ],
+  "repair": "Correct hq' typo and use exact Finset.card_product rather than rewrite against explicit product. Add three coupled identity interfaces."
+}
