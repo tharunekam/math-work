@@ -23,7 +23,7 @@ theorem nonassoc_split_projection {K : Type*} [Field K]
     calc
       b*((x-y-2*b*be)*(x+y-2*a*al)) =
           (b*(x-y)-2*b^2*be)*(x+y-2*a*al) := by ring
-      _ = _ := by rw [hd,hs,zero_sub]
+      _ = _ := by rw [hd,hs,zero_sub] <;> ring
   have hz : (8*b^2)*al=0 := by
     linear_combination b*hf-hc+4*al*hN
   exact (mul_eq_zero.mp hz).resolve_left (mul_ne_zero h8 (pow_ne_zero 2 hb))
@@ -50,7 +50,7 @@ theorem nonassoc_dot_det {K : Type*} [CommRing K] (u v u' v' x y : K)
 
 /-- A nonzero integral projection multiple has an explicit radial cost. -/
 theorem nonassoc_projection_cost (u v x y M T ell : ℝ)
-    (hM : 0<M) (hn : u^2+v^2=M) (ha : u*x+v*y=T*ell)
+    (hn : u^2+v^2=M) (ha : u*x+v*y=T*ell)
     (hl : 1≤ell^2) : T^2≤M*(x^2+y^2) := by
   have h : (u*x+v*y)^2+(u*y-v*x)^2=(u^2+v^2)*(x^2+y^2) := by ring
   rw [ha,hn] at h
