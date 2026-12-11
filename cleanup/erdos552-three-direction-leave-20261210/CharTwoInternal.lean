@@ -37,8 +37,8 @@ theorem common_unique {a b c d : K × K} (hab : a ≠ b)
   have hw : c.2 = d.2 := by linear_combination ac - ad
   exact Prod.ext hz hw
 
-theorem four_free  :
-    ¬ (SimpleGraph.cycleGraph 4).IsContained graph := by
+theorem four_free :
+    ¬ (SimpleGraph.cycleGraph 4).IsContained (graph (K := K)) := by
   intro hc
   obtain ⟨g⟩ := hc
   have h02 : g (0 : Fin 4) ≠ g (2 : Fin 4) := by
