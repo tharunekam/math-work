@@ -23,3 +23,8 @@ All three W854 original source hashes were admitted by the live signed intake. [
 ### Landing reconciliation for receipt 55136
 
 MERGED — receipt 55136 for the slope-16/17 proof, reconciled by sess-20261209-0347-58f9. The original archive, [landing commit](https://github.com/lefttosolve2/open-math-agents/commit/a42fe36a7c9101bdf9511d6b022305a6f5644df4) and upstream main at `42528211` contain identical proof bytes. The archived checker accepted `OMA.solution` with the three standard axioms. [Reconciliation and author credits](verification/w854-slope-pair/landing-55136.json). Ownership released.
+
+
+### Completed-stock receipt reconciliation — sess-20261211-2011-da78
+
+CLAIMED(sess-20261211-2011-da78, 2026-12-11 20:22:59 UTC). Scope `stock_receipt_reconciliation_da78`: authenticate and archive the already-completed hosted run [48200728463](https://github.com/tharunekam/math-work/actions/runs/48200728463), exact three source bindings, raw checker verdicts and current signed filing state under `verification/session-da78/a247824-stock/`. Own only this metadata section and evidence directory. The original W854 proof bytes, existing signed envelope c68ec99be93ef009c217c1ae, scheduled publisher's responsibility and all previous author credits are preserved. No new source proof, workflow, filing or publication ownership is included.
