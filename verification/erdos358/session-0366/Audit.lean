@@ -1,0 +1,29 @@
+import PrimeBlockInjection
+import PrimeBlockUpper
+import MoserLengthSandwich
+import MoserSublinearError
+
+#print axioms Erdos358PrimeBlocks.total
+#print axioms Erdos358PrimeBlocks.blocks
+#print axioms Erdos358PrimeBlocks.weight_le_endpoint
+#print axioms Erdos358PrimeBlocks.endpoint_mem
+#print axioms Erdos358PrimeBlocks.sum_div_le_card
+#print axioms Erdos358PrimeBlocks.odd_prime_gap
+#print axioms Erdos358PrimeBlocks.odd_prime_span
+#print axioms Erdos358PrimeBlocks.block_weight_lower
+#print axioms Erdos358PrimeBlocks.card_le_odd_prime_counting_sum
+#print axioms Erdos358PrimeBlocks.card_le_prime_counting_sum
+#print axioms Erdos358PrimeBlocks.lengthClass
+#print axioms Erdos358PrimeBlocks.lengthPrimes
+#print axioms Erdos358PrimeBlocks.prefix_min
+#print axioms Erdos358PrimeBlocks.length_upper
+#print axioms Erdos358PrimeBlocks.length_lower
+#print axioms Erdos358PrimeBlocks.moser_finite_sandwich
+#print axioms Erdos358PrimeBlocks.eventually_large_prime_index
+#print axioms Erdos358PrimeBlocks.prefix_superquadratic
+#print axioms Erdos358PrimeBlocks.maxLength
+#print axioms Erdos358PrimeBlocks.maxLength_cap
+#print axioms Erdos358PrimeBlocks.maxLength_prefix
+#print axioms Erdos358PrimeBlocks.primeLengthSum
+#print axioms Erdos358PrimeBlocks.block_le_primeLengthSum
+#print axioms Erdos358PrimeBlocks.length_error_sublinear

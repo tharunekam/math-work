@@ -1,0 +1,79 @@
+name: Verify the existing Erdős 358 first-moment surrogate chain
+on:
+  push:
+    branches: [swarm/problem-Erdos358.erdos_358]
+    paths:
+      - '.github/workflows/e358-surrogate-0366.yml'
+      - 'lemmas/E358Surrogate0366/*.lean'
+      - 'verification/erdos358/session-0366/check.py'
+      - 'verification/erdos358/session-0366/source-bindings.json'
+permissions:
+  contents: read
+concurrency:
+  group: e358-surrogate-0366
+  cancel-in-progress: false
+jobs:
+  surrogate:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - name: Read the owned copies and verification driver
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/E358Surrogate0366/
+            /verification/erdos358/session-0366/
+      - name: Read the original immutable research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: effe35af06ac2e01ac83f4a57ce2153e4d4f18fa
+          path: baseline
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061630/research/PrimeBlockInjection.lean
+            /research/math-fleet/workers/w9061630/research/PrimeBlockUpper.lean
+            /research/math-fleet/workers/w9061630/research/MoserLengthSandwich.lean
+            /research/math-fleet/workers/w9061630/research/MoserSublinearError.lean
+      - name: Authenticate all source bytes and preserved declaration signatures
+        run: python3 -I -u harness/verification/erdos358/session-0366/check.py source
+      - name: Read the exact pinned Formal Conjectures environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install and authenticate Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore the pinned Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lean --version | tee ../result/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../result/lean-version.txt
+          lake exe cache get > ../result/cache.log 2>&1 || { tail -50 ../result/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check all four modules, named axioms, and independent kernel replay
+        run: python3 -I -u harness/verification/erdos358/session-0366/check.py check
+      - name: Preserve every source, command, diagnostic, receipt, and object
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e358-surrogate-0366-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
