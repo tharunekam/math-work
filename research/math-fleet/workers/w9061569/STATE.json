@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 designated owner rechecked agent-operations revision 6126, legacy revision 1792; live owner and label unchanged, registered checkpoint ceda26035dfe4a4950c42b031d771da629b4f40c and expiry 2026-12-11T01:35:50.450240Z before current heartbeat. Latest rank-three exclusion, local inertia and support bounds committed; both strict checkers successful.",
+  "coordination": "G23 designated owner rechecked registry rev 6137; unchanged label and phase work; existing expiry 2026-12-11T01:49:38.734997Z. Rank-four local structure and nonsquare trace obstruction committed; seven local lemmas accepted, nine trace lemmas checker in progress.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1316,6 +1316,31 @@
       "workflow": "aa81f4d856b946676d6792d80f1841e30d773e4b",
       "receipt": "f8ea057a4373d3674f5923ca3fc4012f2a31176d",
       "scope": "Actual graph necessary conditions, no unrestricted forbidden orders. Small-rank cases use exact two-label capacity; high-block rank and sparse column support bound. Six Lean auxiliaries only, not complete graph theorem."
+    },
+    "g23_odd_square_rank_four": {
+      "proof": "1ada0fa892b3fa8fb97d351e66a777f39ef07816",
+      "audit_source": "3508a96c4a803bc7f00c5bbca7ae189bf4d945cf",
+      "audit_result": "8654bebbebdce7f062c526f8e603d19021dcf455",
+      "source": "4597b92486c43edbeeebe84b86873ca8f46c4603",
+      "receipt": "3d2f2e67f999e3db930a11523239a0c51b9d3843",
+      "scope": "Conditional local geometry and partial controls only; not a full graph realization."
+    },
+    "g23_odd_square_rank_four_trace": {
+      "proof": "15864264f918e9f735908f295622d03f3c655765",
+      "audit_source": "dc2db637c82beab51cdd9539e6f40f9ccea0d7b3",
+      "audit_result": "66ed0d556988d5515ac5560ffe5c29fb0d1028f7",
+      "source": "f97bce567e541ecbf35bbf204bb6a06ce7263e61",
+      "workflow": "cbb41e2e5324af3fd0b3f50bdae79de79b9721e9",
+      "blobs": {
+        "odd_square_rank_four.md": "1b906afb33e0ca0fed93831eeed8eb1226070848",
+        "odd_square_rank_four_audit.js": "d902e25a31255c35164281f73a8f4b87d77e6399",
+        "odd_square_rank_four_audit.json": "e69d40ad0919d92fc0e1407db2b0f545c304fdcc",
+        "odd_square_rank_four_trace.md": "2a5a8b4a21cbf8b0f43687bce73575c5cad3655e",
+        "odd_square_rank_four_trace_audit.js": "4ffec961a14f39479ab5cd2e3829167f0e73a5d7",
+        "odd_square_rank_four_trace_audit.json": "1b89af04d98a9c06006f3d03c49f68c6b8d4a2b1",
+        "regular/OddSquareRankFourTrace.lean": "fd54fb0db1cbb3113b181df789be7cb7462df054"
+      },
+      "scope": "Mathematical rank-four exclusion under exact high-mean saturation, odd nonsquare D>=7396."
     }
   },
   "results": [
@@ -1665,8 +1690,9 @@
     }
   },
   "next_action": [
-    "Investigate rank-four split signature (2,2), using the new high-neighborhood rank>=2, linear support upper bound and <=63-label heavy cover when w=2, or pursue more general inertia bounds via completion trace. Extend beyond saturation to unrestricted minimum-degree cases; full H2 root remains open.",
-    "Use current owner registry and branch; preserve W103 attribution, no competing leases or duplicate publication."
+    "Inspect existing trace checker run 48686233305 before any dispatch; repair only demonstrated failures and preserve exact receipt.",
+    "Extend heavy-cover and projected trace method beyond rank four and to square D, then seek actual Ramsey minimum-degree obstruction beyond high-mean saturation.",
+    "Keep sole current owner lease and W103 attribution; no duplicate publication."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1907,18 +1933,33 @@
       "zero_block_pair_checks": 193,
       "heavy_cover_checks": 10000,
       "scope": "Partial incidence/label hypotheses on genuine C4-free bipartite controls, not full saturated witnesses."
+    },
+    "g23_rank_four": {
+      "command": "node odd_square_rank_four_audit.js | cmp - odd_square_rank_four_audit.json",
+      "passed": true,
+      "repeat_byte_identical": true
+    },
+    "g23_rank_four_trace": {
+      "command": "node odd_square_rank_four_trace_audit.js | cmp - odd_square_rank_four_trace_audit.json",
+      "passed": true,
+      "repeat_byte_identical": true,
+      "genuine_graphs": 8586,
+      "partitions": 410484,
+      "symmetric_exact_S": 4936,
+      "trace_controls": 27960,
+      "threshold_checks": 42605
     }
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Actual saturated high-mean odd-square witnesses have rank(E_C)>=4, nullity(X)>=4, and a high vertex whose C-neighbor defect rows span at least two dimensions (hence both inertia indices >=2). For w=min(inertia indices), each high h meets at most 4w supported low vertices; total support <=4wD; at most 32w-1 heavy M labels cover all support. D=3 previously excluded; rank-four and higher cases remain open.",
+  "current_scope": "For actual saturated high-mean odd-square witnesses, rank(E_C)>=4 and both inertia indices>=2. Rank four: D>=41 forces at most four supported vertices per high neighborhood, support<=4D, at least (D-1)/2 high triples; D>=95 forces common heavy label cover of size 3..6. Exact partial rank-four models satisfy R and C-C leave degrees but not full A. Full signed completion and nonheavy trace force rank(E_C)>=5 and nullity(X)>=5 for nonsquare odd D>=7396. No unrestricted root or non-saturated conclusion.",
   "most_recent_pinned_check": {
-    "run": 48679703532,
-    "job": 149627001551,
+    "run": 48685198418,
+    "job": 149646002138,
     "status": "success",
-    "declarations": 6,
-    "source_commit": "aa81f4d856b946676d6792d80f1841e30d773e4b",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g23/odd-square-inertia-and-original-receipts.json"
+    "declarations": 7,
+    "source_commit": "4597b92486c43edbeeebe84b86873ca8f46c4603",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g23/odd-square-rank-four-and-original-receipts.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
@@ -2028,6 +2069,26 @@
       "source_sha256": "2701ddb2725abd8fee9e8a5afa247451a6201812cdcb1296fa2f70107c589eff",
       "receipt_commit": "f8ea057a4373d3674f5923ca3fc4012f2a31176d",
       "original_ten_revalidated": true
+    },
+    "g23_odd_square_rank_four": {
+      "run": 48685198418,
+      "job": 149646002138,
+      "status": "success",
+      "declarations": 7,
+      "source_commit": "4597b92486c43edbeeebe84b86873ca8f46c4603",
+      "source_blob": "4bb4a5d8e85b7d9665cffc290ba59f2b4d92e313",
+      "source_sha256": "85945bf52bff5870979c50308576a633eb9457ad7e3695d720b8d7d986941d1f",
+      "receipt_commit": "3d2f2e67f999e3db930a11523239a0c51b9d3843",
+      "original_ten_revalidated": true,
+      "initial_failure": "48684659218 deterministic timeout; explicit interval_cases repair passed"
+    },
+    "g23_odd_square_rank_four_trace": {
+      "run": 48686233305,
+      "job": 149649637729,
+      "status": "in_progress",
+      "declarations_requested": 9,
+      "source_commit": "cbb41e2e5324af3fd0b3f50bdae79de79b9721e9",
+      "source_blob": "fd54fb0db1cbb3113b181df789be7cb7462df054"
     }
   },
   "lean": {}
