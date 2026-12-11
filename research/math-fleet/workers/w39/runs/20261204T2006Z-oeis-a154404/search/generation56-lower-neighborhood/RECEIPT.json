@@ -1,0 +1,222 @@
+{
+  "generation": 56,
+  "run_id": "w39-recovery-20261211t0007z",
+  "claim_commit": "7d06474596a0bd650653cfc0910213d42df8ff34",
+  "heartbeat_commit": "86499b0272b2551317f745fa94f6d11c8a77b5c5",
+  "parent": "bb52a829fe6e0d7c6f93bb8c414eefbf9de5b292",
+  "scope": "Every lift in 707 unique one-coordinate CRT-neighbor classes of the four earlier generation-6 exact-six minimizers, not entire interval or full conjecture",
+  "interval": [
+    "20000000000000001",
+    "20999999999999999"
+  ],
+  "modulus": "7420738134810",
+  "seeds": [
+    "7488854309006335",
+    "8929377103416265",
+    "7670762673554245",
+    "8734329295769155"
+  ],
+  "seed_receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/exact-plateau-20261206-g6/RECOVERY.json",
+  "classes": 707,
+  "shifts_max": 2407,
+  "prime_wheel": 1021,
+  "targets": 95273,
+  "tests_per_mode": 8044854,
+  "distinct_prime_witness_occurrences": 2666830,
+  "indexed_triples": 2671938,
+  "min_indexed": 9,
+  "min_distinct": 9,
+  "counterexamples": 0,
+  "minimizers": [
+    {
+      "n": "20862926826641395",
+      "witnesses": [
+        [
+          13,
+          1,
+          "20862926826641161"
+        ],
+        [
+          21,
+          25,
+          "20858064880228997"
+        ],
+        [
+          41,
+          3,
+          "20862926661061249"
+        ],
+        [
+          48,
+          26,
+          "20844554666042267"
+        ],
+        [
+          48,
+          28,
+          "20599174067364059"
+        ],
+        [
+          57,
+          9,
+          "20862561391340371"
+        ],
+        [
+          58,
+          3,
+          "20862335539911511"
+        ],
+        [
+          60,
+          4,
+          "20861378817885461"
+        ],
+        [
+          65,
+          31,
+          "6301123107236921"
+        ]
+      ]
+    }
+  ],
+  "histogram": {
+    "9": 1,
+    "10": 5,
+    "11": 13,
+    "12": 26,
+    "13": 67,
+    "14": 159,
+    "15": 251,
+    "16": 445,
+    "17": 740,
+    "18": 1149,
+    "19": 1672,
+    "20": 2407,
+    "21": 3147,
+    "22": 4229,
+    "23": 5116,
+    "24": 5914,
+    "25": 6617,
+    "26": 7009,
+    "27": 7262,
+    "28": 7190,
+    "29": 6848,
+    "30": 6393,
+    "31": 5739,
+    "32": 4955,
+    "33": 4118,
+    "34": 3481,
+    "35": 2629,
+    "36": 2011,
+    "37": 1559,
+    "38": 1098,
+    "39": 839,
+    "40": 577,
+    "41": 377,
+    "42": 271,
+    "43": 158,
+    "44": 100,
+    "45": 73,
+    "46": 40,
+    "47": 30,
+    "48": 14,
+    "49": 10,
+    "50": 5,
+    "51": 9,
+    "52": 13,
+    "53": 8,
+    "54": 11,
+    "55": 17,
+    "56": 21,
+    "57": 18,
+    "58": 22,
+    "59": 27,
+    "60": 32,
+    "61": 37,
+    "62": 28,
+    "63": 27,
+    "64": 28,
+    "65": 21,
+    "66": 25,
+    "67": 16,
+    "68": 25,
+    "69": 21,
+    "70": 26,
+    "71": 15,
+    "72": 23,
+    "73": 17,
+    "74": 9,
+    "75": 8,
+    "76": 10,
+    "77": 3,
+    "78": 6,
+    "79": 4,
+    "80": 1,
+    "88": 1
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "commands": [
+    "g++ -O3 -std=c++20 -Wall -Wextra lower.cpp -o lower",
+    "for mode in primary audit; do for i in 0 1 2 3; do /usr/bin/time -p -o $mode-$i.time ./lower $mode $i >$mode-$i.log; done; done",
+    "for i in 0 1 2 3; do cmp primary-$i.tsv audit-$i.tsv; done"
+  ],
+  "source_blob": "0700a246a8d50f662cda6ceed1441d91486e97a1",
+  "source_sha256": "fd2ada82b2bf0d88780c84f3628c93fbe726bf75bffd66f0ae1dced2672f23e7",
+  "source_parent_blob": "3c295533abd9a6a21f9b82bf3c0c6596dc32921f",
+  "shards": [
+    {
+      "shard": 0,
+      "targets": 23655,
+      "tests": 1998805,
+      "witnesses": 661897,
+      "triples": 663121,
+      "minimum": 10,
+      "stream_sha256": "a952d7fc07f3bfa741aa0d2813216fe7ac6155de77c5b4020eace56ebc93ba81",
+      "bytes": 8670398,
+      "primary_seconds": 2.91,
+      "audit_seconds": 4.73
+    },
+    {
+      "shard": 1,
+      "targets": 23895,
+      "tests": 2000032,
+      "witnesses": 662893,
+      "triples": 664223,
+      "minimum": 9,
+      "stream_sha256": "b44a324ebba484ffb07239762ca7e2f81a5f9e8227530b69927da8e0b53c1d51",
+      "bytes": 8693976,
+      "primary_seconds": 2.93,
+      "audit_seconds": 4.67
+    },
+    {
+      "shard": 2,
+      "targets": 23895,
+      "tests": 2031218,
+      "witnesses": 674039,
+      "triples": 675371,
+      "minimum": 10,
+      "stream_sha256": "a3a7830f88b1a4853b2aa5f763623dd25d55bdc7653125a02912c8dc71b6956e",
+      "bytes": 8818668,
+      "primary_seconds": 2.99,
+      "audit_seconds": 4.7
+    },
+    {
+      "shard": 3,
+      "targets": 23828,
+      "tests": 2014799,
+      "witnesses": 668001,
+      "triples": 669223,
+      "minimum": 10,
+      "stream_sha256": "c4a4bfc4af9aed74da163231c8b3a725bbafbf4f809cef5bf93813a372d9234e",
+      "bytes": 8747962,
+      "primary_seconds": 2.99,
+      "audit_seconds": 4.61
+    }
+  ],
+  "raw_bytes_per_mode": 34931004,
+  "raw_streams_uploaded": false,
+  "stream_comparison": "all four primary/audit streams byte-identical; all final commands completed successfully",
+  "limitations": "Both modes derive from generation55 program and share driver and modular multiplication; independently generate shifts (recurrence vs doubling/binomial), classes (step vs CRT), sieve (lists vs bit masks), and Miller–Rabin (different exponentiation direction and deterministic base sets). SymPy direct indexed enumeration of unique minimizer matched all nine witnesses. Raw streams reproducible, not uploaded. No Lean proof or counterexample.",
+  "root_proved": false,
+  "lean_checked": false
+}
