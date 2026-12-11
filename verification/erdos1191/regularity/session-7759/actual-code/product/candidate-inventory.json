@@ -5,8 +5,8 @@
   "created_at_utc": "2026-12-11T23:27:01.832051+00:00",
   "candidate": {
     "path": "lemmas/EndpointProductBand7759.lean",
-    "sha256": "afb79102dadea3c52dd1863dd70657b90fc54eb3f3500a2f2884ad78e8d249fe",
-    "bytes": 5063,
+    "sha256": "9ca105d3c721ffc9a041e794f31c6f56a88cced20ad300e68820ef4de7c8f8f5",
+    "bytes": 5077,
     "import": "EndpointScale",
     "declarations": [
       "EndpointProductBand7759.positive_cell_of_value_pos",
@@ -34,11 +34,25 @@
       "bytes": 2990
     }
   ],
-  "status": "CANDIDATE_NOT_COMPILED",
+  "status": "CANDIDATE_REPAIRED_AWAITING_HOSTED_REPLAY",
   "compiler_result": null,
   "independent_kernel_result": null,
   "named_axiom_audit_result": null,
   "mathematical_contract": "The exact requested product band from Consistent b, j > 0, and only the two specified bounds on actual EndpointTriangle.value. The lower value bound produces an active label d; its two distinct endpoints lie in markPrefix b (4^j), establishing count >= 2 internally.",
   "verification_boundary": "No local Mathlib exists. This packet makes no Lean compilation or acceptance claim. Requires strict pinned genuine-import hosted compilation, exact named axiom audit, and independent kernel replay.",
-  "scope": "Only EndpointProductBand7759.lean and this evidence directory; no original files, Git refs, ownership ledgers, or other scopes modified."
+  "scope": "Only EndpointProductBand7759.lean and this evidence directory; no original files, Git refs, ownership ledgers, or other scopes modified.",
+  "updated_at_utc": "2026-12-11T23:32:55.449415+00:00",
+  "prior_hosted_attempt": {
+    "run_id": 48898327850,
+    "artifact_id": 16580957846,
+    "source_sha256": "afb79102dadea3c52dd1863dd70657b90fc54eb3f3500a2f2884ad78e8d249fe",
+    "result": "Product strict compilation failed at line 60:49 with sole reported diagnostic: error: simp made no progress",
+    "diagnostic_source": "Parent task message; root retains complete hosted artifact",
+    "repair": "Replace the pair-cardinality simp with explicit (Finset.card_pair different).symm. No theorem statement or other proof step changed."
+  },
+  "repair_api_evidence": {
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Finset/Card.lean",
+    "statement": "card_pair_eq_two_iff : #{a, b} = 2 \u2194 a \u2260 b; alias \u27e8_, card_pair\u27e9 := card_pair_eq_two_iff",
+    "qualification": "Pinned primary-source API checked; revised product compilation still pending."
+  }
 }

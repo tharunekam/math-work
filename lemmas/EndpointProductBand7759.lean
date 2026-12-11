@@ -57,7 +57,7 @@ theorem two_le_count_of_previous_value_pos (b : Nat → Nat) (j : Nat)
     · exact upper_mem
   change 2 ≤ (markPrefix b (4 ^ j)).card
   calc
-    2 = ({b d, b d + d} : Finset Nat).card := by simp [different]
+    2 = ({b d, b d + d} : Finset Nat).card := (Finset.card_pair different).symm
     _ ≤ (markPrefix b (4 ^ j)).card := Finset.card_le_card pair_subset
 
 /-- The actual endpoint code has a dyadic count-times-aggregate band whenever
