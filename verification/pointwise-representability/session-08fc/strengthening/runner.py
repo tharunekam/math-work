@@ -31,8 +31,8 @@ FLAGS = ["-j1", "-DwarningAsError=true", "-DElab.async=false",
          "-DmaxHeartbeats=4000000", "-DmaxRecDepth=4096", "--json"]
 STRICT_BINDERS = ["-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
 IDENT = r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*"
-SOURCE_CHECKPOINT = "33b789fdd43ddfe880e28c27ec792960b0f93c24"
-REQUEST_SHA256 = "6a6db91f3f755ff6ec6983c8c221e90c37faefc276cf78aa0f33c49857589688"
+SOURCE_CHECKPOINT = "78b54fd2a244cc89a74e805faf07a28163507b0e"
+REQUEST_SHA256 = "6643745a4ccf9b2f19889718f6236130c4be71f19276a304caa6e6abff43b50d"
 MODULES = [
     ("lemmas/SunPrimitiveObstructions.lean", "lemmas.SunPrimitiveObstructions", "SunPrimitiveObstructions"),
     ("lemmas/SunSharpResidualA639.lean", "lemmas.SunSharpResidualA639", "SunSharpResidualA639"),
