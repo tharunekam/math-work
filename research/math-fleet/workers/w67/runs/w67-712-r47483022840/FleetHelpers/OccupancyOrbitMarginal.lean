@@ -61,7 +61,7 @@ theorem derivative_mono {ι : Type*} (s : Finset ι) (a : ι → ℝ) (n : ι �
     (m x y : ℝ) (ha : ∀ i ∈ s, 0 ≤ a i) (hx : 0 ≤ x) (hxy : x ≤ y) :
     -m + s.sum (fun i => a i * x ^ n i) ≤
       -m + s.sum (fun i => a i * y ^ n i) := by
-  apply add_le_add_left
+  apply add_le_add le_rfl
   apply Finset.sum_le_sum
   intro i hi
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hx hxy (n i)) (ha i hi)
