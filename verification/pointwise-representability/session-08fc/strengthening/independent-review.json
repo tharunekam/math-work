@@ -1,0 +1,83 @@
+{
+  "session": "sess-20261211-2258-08fc",
+  "reviewer": "audit_prs independent-review subagent",
+  "utc": "2026-12-11T23:16:41.594406+00:00",
+  "status": "mathematics_and_exact_source_contracts_passed_actual_lean_joint_gate_pending",
+  "registered_problem_solved": false,
+  "official_checker_run": false,
+  "sources": [
+    {
+      "path": "lemmas/SunRowNorm08fc.lean",
+      "bytes": 2910,
+      "sha256": "1a260b19b4b0118c5119b8d8b7de6636ec197365506f81bcb16d77999a0a815f",
+      "git_blob": "12d1e071fff95fd3a3f5e5ba273307767f4e8d5f"
+    },
+    {
+      "path": "lemmas/SunExclusivePrimes08fc.lean",
+      "bytes": 10146,
+      "sha256": "576645f7e326540f357e951ab03785481699468bd815d82078c254ffd994bf57",
+      "git_blob": "2ffc2ce0dfe96f75233050ccc0b77b52eb8d312d"
+    },
+    {
+      "path": "lemmas/SunSpacedProduct08fc.lean",
+      "bytes": 3620,
+      "sha256": "1e60960fdbb1d16e231ce512a5f629df19ea5a98c018eb05a6a78a605282d4db",
+      "git_blob": "9b5d7aadc0dc6ef2f392c126227c0d9ec667457d"
+    },
+    {
+      "path": "verification/pointwise-representability/session-08fc/strengthening/row-contract.lean",
+      "bytes": 2075,
+      "sha256": "329cc731d1b3dd54147d5a7c33a31db39845e98f2463fd4e061debd0fb98e1c1",
+      "git_blob": "ad9d1557b7007afeb9f1e0b71ee0c7c68a466fb9"
+    },
+    {
+      "path": "verification/pointwise-representability/session-08fc/strengthening/exclusive-contract.lean",
+      "bytes": 3013,
+      "sha256": "6c4c086269dd429d922c19b1ebfed8cdeb53addbf2403d8f65aa9effcdfb7021",
+      "git_blob": "967f6b59382472f963d30cc6c6008fe8f9876234"
+    },
+    {
+      "path": "verification/pointwise-representability/session-08fc/strengthening/spaced-contract.lean",
+      "bytes": 1721,
+      "sha256": "e935259973c1545f37b3280a25832fa686431cbe9f407b3dbea737b9839c5d51",
+      "git_blob": "5e53247ac261c2514f4e7540e1d06750c9e12c3e"
+    }
+  ],
+  "public_theorems": {
+    "SunRowNorm08fc": 4,
+    "SunExclusivePrimes08fc": 4,
+    "SunSpacedProduct08fc": 6
+  },
+  "contract_theorems": 14,
+  "checks": {
+    "row_norm": "The actual charged e divides positive h, so e<=h; B<=e*gcd gives B<=h*gcd. This proves the specified row, not merely existence of some norm. h=1 specialization preserves strict bound; the other factor only needs positivity.",
+    "exclusive_selection": "E is exactly the filtered two-prime set absent from T. Both selected primes are genuine odd-valuation inert obstructions. Their membership in h.primeFactors comes from charge_prime and positive h.",
+    "low_gcd": "gcd<9283 excludes either selected prime from T, so cardinality is two. gcd<B excludes both selected primes being shared, because distinct primes multiply into the gcd.",
+    "cross_row_disjointness": "A prime selected for row r divides r. For r!=s, r is a factor of T(s). It therefore cannot also be selected for row s, whose selected primes do not divide T(s).",
+    "weighted_count": "U counts gcd<9283; V counts 9283<=gcd<B. These classes are disjoint. Sum of cardinalities of pairwise disjoint selected sets is the biUnion cardinality, at least2U+V.",
+    "actual_multiplier_divisibility": "The selected prime set is a subset of h.primeFactors, so its squarefree product divides product(h.primeFactors), which divides h. No illegitimate inference from arbitrary individual divisibility is used.",
+    "sorted_product": "Sorting a Finset retains its product and length and produces strict order. Equal residue3 modulo4 and strict order imply separation by at least4.",
+    "progression_definition": "progressionProduct start step k is recursively the product of k terms start,start+step,...,start+(k-1)*step. Empty product is1. The recurrence is used with natural step4 and positive start9283.",
+    "progression_monotonicity": "Every added progression factor is positive, hence at least1; induction correctly permits step0. Prefix count k<=length allows the shorter product bound.",
+    "exact_contracts": "All14 contracts preserve parameters, hypotheses and conclusions. Row/exclusive contracts expand Screened and Norm fully. Arithmetic contracts retain only the explicitly reviewed progressionProduct function.",
+    "authorship": "a62e counting/charging argument and91c7b2/062e/a639 predecessors are credited. No inherited source or theorem signature is weakened."
+  },
+  "edge_cases": [
+    "Empty S has U=V=0, selected P can be empty, and the product bound is1<=h from h>0.",
+    "h=0 and T=0 are explicitly excluded where division-to-order or norm parity needs them.",
+    "At gcd=9283 the row contributes only the intermediate one-prime weight, not two.",
+    "At gcd=86434013 neither strict class contributes; equality is not mistakenly excluded.",
+    "If S is a singleton, the other-row product is1, and a failing row requires two distinct multiplier primes.",
+    "All actual rows and all other-row products are positive from Screened.",
+    "Repeated prime appearances in different residuals are counted only when exclusive; the disjointness proof rules out duplicate charges.",
+    "Progression lemmas correctly include zero-length lists and step0, while monotonicity assumes positive start."
+  ],
+  "nontriviality": "This formalizes actual exclusive-prime selection and the progression lower bound for the correcting multiplier, not just an assumed list-to-bound implication. It remains a necessary certificate bound; it does not construct a multiplier or solve the registered conjecture.",
+  "blocking_findings": [],
+  "runtime_observation": "The arithmetic source, its6 contracts and12 named type/axiom reports previously compiled successfully on exact Lean4.33.1. A subsequent fresh-kernel invocation failed only because lean was missing from subprocess PATH; parent preserved that receipt and is rerunning with the exact runtime/bin PATH. No kernel acceptance is inferred here.",
+  "pending": [
+    "Actual strict hosted compilation of the row and exclusive-prime modules against pinned dependencies.",
+    "Fresh replay and authenticated receipt for the complete6-module strengthening closure.",
+    "Review final hosted strengthening harness when signalled ready."
+  ]
+}

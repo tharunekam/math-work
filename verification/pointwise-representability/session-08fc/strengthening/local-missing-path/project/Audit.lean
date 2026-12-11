@@ -1,0 +1,28 @@
+import SunSpacedProduct08fcContract
+
+/-! # Exact named type and axiom audit -/
+
+#check @SunSpacedProduct08fc.progression_pos
+#print axioms SunSpacedProduct08fc.progression_pos
+#check @SunSpacedProduct08fc.progression_mono_count
+#print axioms SunSpacedProduct08fc.progression_mono_count
+#check @SunSpacedProduct08fc.progression_le_prod
+#print axioms SunSpacedProduct08fc.progression_le_prod
+#check @SunSpacedProduct08fc.gap_four
+#print axioms SunSpacedProduct08fc.gap_four
+#check @SunSpacedProduct08fc.inert_progression_le_prod
+#print axioms SunSpacedProduct08fc.inert_progression_le_prod
+#check @SunSpacedProduct08fc.multiplier_lower_bound
+#print axioms SunSpacedProduct08fc.multiplier_lower_bound
+#check @SunSpacedProduct08fcContract.progression_pos
+#print axioms SunSpacedProduct08fcContract.progression_pos
+#check @SunSpacedProduct08fcContract.progression_mono_count
+#print axioms SunSpacedProduct08fcContract.progression_mono_count
+#check @SunSpacedProduct08fcContract.progression_le_prod
+#print axioms SunSpacedProduct08fcContract.progression_le_prod
+#check @SunSpacedProduct08fcContract.gap_four
+#print axioms SunSpacedProduct08fcContract.gap_four
+#check @SunSpacedProduct08fcContract.inert_progression_le_prod
+#print axioms SunSpacedProduct08fcContract.inert_progression_le_prod
+#check @SunSpacedProduct08fcContract.multiplier_lower_bound
+#print axioms SunSpacedProduct08fcContract.multiplier_lower_bound
