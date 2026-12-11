@@ -25,7 +25,7 @@ theorem degree_image {X : Set (HSpace n)} (hX : ProjAlg n X) (old : Degree X d k
     Degree (image X) d k := by
   intro c hc hs hz vanish
   let L := leftTraceMap n
-  let P := L.toContinuousMap
+  let P : C(HSpace (dim n n), HSpace n) := ⟨L, L.continuous⟩
   let Q : C(HSpace n,HSpace (dim n n)) := ⟨fun x => matrixTensor x x, continuous_square⟩
   have traces := trace_of_projAlg hX
   have maps : Set.MapsTo P (image X) X := fun _ hx => (trace_mem X traces hx).1

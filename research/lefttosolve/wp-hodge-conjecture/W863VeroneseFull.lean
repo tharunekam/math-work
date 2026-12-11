@@ -39,7 +39,14 @@ theorem differentiableAt_chartRead (i : Fin (n+1)) (M : HSpace n) (hi : M (i,i) 
     differentiableAt_apply _ M
   have denominator : DifferentiableAt ℝ (fun T : HSpace n => T (i,i)) M :=
     differentiableAt_apply _ M
-  simpa only [chartRead, div_eq_mul_inv] using numerator.mul (denominator.inv hi)
+  have pair : DifferentiableAt ℝ (fun T : HSpace n => (T (i.succAbove j,i), T (i,i))) M := by
+    fun_prop
+  have ratio : DifferentiableAt ℂ (fun z : ℂ × ℂ => z.1 / z.2)
+      (M (i.succAbove j,i), M (i,i)) := by
+    have h₁ : DifferentiableAt ℂ (fun z : ℂ × ℂ => z.1) (M (i.succAbove j,i), M (i,i)) := by fun_prop
+    have h₂ : DifferentiableAt ℂ (fun z : ℂ × ℂ => z.2) (M (i.succAbove j,i), M (i,i)) := by fun_prop
+    simpa only [div_eq_mul_inv] using h₁.fun_mul (h₂.fun_inv hi)
+  exact (ratio.restrictScalars ℝ).comp M pair
 
 theorem injective_fill_fderiv (i : Fin (n+1)) (u : HChartSpace n) :
     Function.Injective (fderiv ℝ (fun v => projPt (fill i v)) u) := by

@@ -18,7 +18,10 @@ theorem contDiff_square (n : ℕ) (r : ℕ∞ω) : ContDiff ℝ r (square n) := 
   intro q
   let i := (index n n).symm q.1
   let j := (index n n).symm q.2
-  exact (contDiff_apply (𝕜 := ℝ) (i.1,j.1)).mul (contDiff_apply (𝕜 := ℝ) (i.2,j.2))
+  have hc (a : Fin (n+1) × Fin (n+1)) :
+      ContDiff ℝ r (fun M : HSpace n => M a) :=
+    (contDiff_pi.mp (contDiff_id : ContDiff ℝ r (id : HSpace n → HSpace n))) a
+  exact (hc (i.1,j.1)).mul (hc (i.2,j.2))
 
 noncomputable abbrev pull {n j : ℕ} (form : AmbientForm (HSpace (dim n n)) j) :
     AmbientForm (HSpace n) j := W863FormCoordinates.pull (square n) form
@@ -67,6 +70,7 @@ theorem test {n d k : ℕ} {X : Set (HSpace n)} {form : AmbientForm (HSpace (dim
       extDeriv_pullback ((smooth 1).differentiable one_ne_zero _) (contDiff_square n 2).contDiffAt (by simp)
     change extDeriv (pull form) (f u) (fun i => D (v i)) = 0
     rw [ext]
+    change extDeriv form (S (f u)) (fun i => L (D (v i))) = 0
     simpa only [point, factor] using atTarget
   · intro z hz v
     have atTarget := weight z hz v

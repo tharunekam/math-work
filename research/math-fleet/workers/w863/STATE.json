@@ -6305,6 +6305,61 @@
       "blob": "9831cb8d80bdf16b753c43f948796d0502a3d813",
       "verdict": "accepted",
       "new_registered_theorems": 0
+    },
+    "native_helpers_48732566761": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48732566761/native-receipt.json",
+      "run": 48732566761,
+      "checked_source": "de20ebc7cd5566bbeda6b2c22930c1066a7560aa",
+      "strict_passes": 194,
+      "additional_distinct_theorems": 5,
+      "theorems": [
+        "W863Veronese.differentiableAt_leftTrace",
+        "W863Veronese.differentiableAt_squareLift",
+        "W863Veronese.trace_of_projAlg",
+        "W863Veronese.injective_square_fderiv",
+        "W863Veronese.smoothProj_image"
+      ],
+      "source_bindings": [
+        {
+          "module": "W863VeroneseSmooth",
+          "blob": "21c635662133c15984ae04676c9f1043b6170df2",
+          "sha256": "ec6cea038e6e218c2dd5dfadb697fe73bd8ce6522e57bd3e1a3c45a632dff21a",
+          "declarations": [
+            "W863Veronese.differentiableAt_leftTrace",
+            "W863Veronese.differentiableAt_squareLift",
+            "W863Veronese.trace_of_projAlg",
+            "W863Veronese.injective_square_fderiv",
+            "W863Veronese.smoothProj_image"
+          ],
+          "theorems": [
+            "W863Veronese.differentiableAt_leftTrace",
+            "W863Veronese.differentiableAt_squareLift",
+            "W863Veronese.trace_of_projAlg",
+            "W863Veronese.injective_square_fderiv",
+            "W863Veronese.smoothProj_image"
+          ]
+        }
+      ],
+      "repairs": [
+        {
+          "module": "W863VeroneseFull",
+          "old_blob": "90b9418853f666dfb460e9a18cf715bb04c2b9bf",
+          "diagnostic": "W863VeroneseFull.lean:42:2: error: Type mismatch: After simplification, term\n  DifferentiableAt.mul numerator (DifferentiableAt.inv denominator hi)\n has type\n  @DifferentiableAt ℝ DenselyNormedField.toNontriviallyNormedField (HSpace n) Pi.normedAddCommGroup.toAddCommGroup\n    Pi.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ\n    NormedField.toNormedCommRing.toAddCommGroup (NormedAlgebra.toNormedSpace ℂ).toModule\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ((fun T => T (i.succAbove j, i)) * (fun T => T (i, i))⁻¹) M\nbut is expected to have type\n  @DifferentiableAt ℝ DenselyNormedField.toNontriviallyNormedField (HSpace n) Pi.normedAddCommGroup.toAddCommGroup\n    Pi.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ\n    Complex.instNormedAddCommGroup.toAddCommGroup instInnerProductSpaceRealComplex.toModule\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun x => x (i.succAbove j, i) * (x (i, i))⁻¹) M\n",
+          "status": "proposed, native pending"
+        },
+        {
+          "module": "W863VeroneseTransport",
+          "old_blob": "774d34008487f3acf4530c8e83cf520817f30159",
+          "diagnostic": "W863VeroneseTransport.lean:28:13: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `ContinuousLinearMap.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression\n  L\nof type\n  HSpace (dim n n) →L[ℝ] HSpace n\nW863VeroneseTransport.lean:25:28: error: unsolved goals\nn d k : ℕ\nX : Set (HSpace n)\nhX : ProjAlg n X\nold : Degree X d k\nc : Chain (2 * k) (HSpace (dim n n))\nhc : ChainIn (image X) c\nhs : IsSmoothChain c\nhz : IsCycle c\nvanish : ∀ (ω : AmbientForm (HSpace (dim n n)) (2 * k)), OffDiagonalTest (image X) d k ω → period ω c = 0\nL : HSpace (dim n n) →L[ℝ] HSpace n := leftTraceMap n\n⊢ ∃ Y ⊆ image X,\n    SmallSupport (dim n n) k Y ∧ ∃ a, ChainIn Y a ∧ IsCycle a ∧ ∃ b, ChainIn (image X) b ∧ (boundary (2 * k)) b = c - a\n",
+          "status": "proposed, native pending"
+        },
+        {
+          "module": "W863VeronesePullback",
+          "old_blob": "0882ddccb865bab8ef2149e54101386516675f0b",
+          "diagnostic": "W863VeronesePullback.lean:21:33: error: Application type mismatch: The argument\n  (i.1, j.1)\nhas type\n  Fin (n + 1) × Fin (n + 1)\nof sort `Type` but is expected to have type\n  Type ?u.30\nof sort `Type (?u.30 + 1)` in the application\n  @contDiff_apply ℝ ?m.43 (i.1, j.1)\nW863VeronesePullback.lean:70:4: error: Type mismatch: After simplification, term\n  atTarget\n has type\n  @Eq ℂ ((extDeriv form (S (f u))) fun i => L (D (v i))) 0\nbut is expected to have type\n  @Eq ℂ (((extDeriv form (S (f u))).compContinuousLinearMap L) fun i => D (v i)) 0\n",
+          "status": "proposed, native pending"
+        }
+      ]
     }
   },
   "postclaim_race": {
