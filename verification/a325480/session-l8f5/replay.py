@@ -197,7 +197,7 @@ def main():
                       "direct_imports": direct, "canonical_ancestor": module in canonical, "stages": [], "complete": False}
             receipt = raw / (module + ".json")
             obj = source.with_suffix(".olean")
-            commands = [("compiler", [lean, "--root=.", "-j1", "-M5200", "-DElab.async=false",
+            commands = [("compiler", [lean, "--root=.", "-j1", "-M12000", "-DElab.async=false",
                                       *([] if module in canonical else ["-DwarningAsError=true"]),
                                       "-o", str(obj.relative_to(build)), str(source.relative_to(build))])]
             if module not in canonical:

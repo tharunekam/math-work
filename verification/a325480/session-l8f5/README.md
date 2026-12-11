@@ -77,3 +77,21 @@ Credit remains with w9061626 and the original proof authors; d20f94 recovered
 the adaptive source packets and 92ea authenticated the nine-seed dictionary
 results. This session integrates the missing offset/assembly replay and
 preserves their original mathematics.
+
+## Resource failure and unchanged-source rerun
+
+The first hosted run, `48894698213` at commit
+`2d37958ec6d7a14ac504325b7316c20fb732cef2`, failed while compiling the
+unchanged canonical statement's full Mathlib import. Lean returned `-6`
+with `lean::memory_exception` under `-M5200`; no offset result was executed.
+The six cofactor support modules and first dictionary had already passed
+their compiler and independent kernel commands. These partial receipts
+do not constitute a successful seed or H2 verdict.
+
+The next run raises the compiler resource allowance to `-M12000` for all
+roles. It retains every original source byte, theorem type, strict flag,
+independent kernel command and axiom check. The disposable hosted runner
+reports memory and creates an 8 GB swap file only if physical memory is
+below 12 GiB. The failed artifact cannot satisfy the successful full-seed
+reuse gate. A fresh run must establish all 23 offset groups and the seed
+assembly before follow-on seeds reuse its common dependency objects.

@@ -1,0 +1,116 @@
+{
+  "session": "sess-20261211-2248-l8f5",
+  "reviewed_at_utc": "2026-12-11T23:17:07.204129+00:00",
+  "status": "AUTHENTICATED_PARTIAL_BUILD_WITH_ANCESTOR_MEMORY_FAILURE",
+  "complete_proof": false,
+  "official_checked": false,
+  "run_id": 48894698213,
+  "job_id": 150370038454,
+  "head_sha": "2d37958ec6d7a14ac504325b7316c20fb732cef2",
+  "artifact": {
+    "id": 16580600203,
+    "name": "a325480-adaptive-pilot-l8f5-48894698213-1",
+    "size_in_bytes": 1766087,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16580600203",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16580600203/zip",
+    "expired": false,
+    "created_at": "2026-12-11T23:12:35Z",
+    "expires_at": "2027-01-10T23:12:34Z",
+    "updated_at": "2026-12-11T23:12:35Z",
+    "digest": "sha256:0e79e1518b3b52796184ec348983a6a4bb1063aec8754e71eeeba5c8ffcb716d",
+    "workflow_run": {
+      "id": 48894698213,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "swarm/problem-oeis-a325480",
+      "head_sha": "2d37958ec6d7a14ac504325b7316c20fb732cef2"
+    }
+  },
+  "driver_sha256": "ef1bed8091a7da49986517eae7677770e5d7b2ae13f4a23bf8246f301a47458f",
+  "request_sha256": "74ca8927473695984ea1e54637a3097dc71b437431f92cd4ae56d84fc292ef9a",
+  "exact_staged_source_count": 60,
+  "completed_modules": [
+    {
+      "module": "Owner36Adaptive25G00Data",
+      "source_sha256": "b2f1728c857c7c1b34ff63e95d65c755e6b06e0dc2ca7e1c7f733f007e9dfc57",
+      "compiler_exit_code": 0,
+      "kernel_exit_code": 0,
+      "compiler_seconds": 7.341,
+      "kernel_seconds": 11.211
+    },
+    {
+      "module": "Owner36CofactorCertificates",
+      "source_sha256": "574ed027b11d5c4649c5796923265eff6874aa906f9fa9404f28ebc8b408df2d",
+      "compiler_exit_code": 0,
+      "kernel_exit_code": 0,
+      "compiler_seconds": 0.261,
+      "kernel_seconds": 5.844
+    },
+    {
+      "module": "Owner36CofactorEvaluation",
+      "source_sha256": "ade067507724214d353be003cd9dfbdd5ebba37ae49deda27f68e1afff2f1789",
+      "compiler_exit_code": 0,
+      "kernel_exit_code": 0,
+      "compiler_seconds": 0.342,
+      "kernel_seconds": 5.834
+    },
+    {
+      "module": "Owner36CofactorOracle",
+      "source_sha256": "7a7580c1ff22cf5938565fdada908c3f5bfa5eb072c4d88659f1ce4970aac5bc",
+      "compiler_exit_code": 0,
+      "kernel_exit_code": 0,
+      "compiler_seconds": 0.329,
+      "kernel_seconds": 5.616
+    },
+    {
+      "module": "Owner36CofactorPhase",
+      "source_sha256": "8a7213fb236a576ab74af41cda0efeded275b1c7856edfb015d45f5d6de0d052",
+      "compiler_exit_code": 0,
+      "kernel_exit_code": 0,
+      "compiler_seconds": 0.321,
+      "kernel_seconds": 5.545
+    },
+    {
+      "module": "Owner36CofactorRows",
+      "source_sha256": "1946168def4a1f3dd8d807aa1b9c23c725c6c4a99146b961e01f784b127a9f28",
+      "compiler_exit_code": 0,
+      "kernel_exit_code": 0,
+      "compiler_seconds": 0.324,
+      "kernel_seconds": 5.586
+    },
+    {
+      "module": "Owner36CofactorSound",
+      "source_sha256": "0b1d06ebcb4787f9c8c5a85e5162004cd1d4c1a0bc5feee5786f5ee5c016f01d",
+      "compiler_exit_code": 0,
+      "kernel_exit_code": 0,
+      "compiler_seconds": 0.403,
+      "kernel_seconds": 5.626
+    }
+  ],
+  "failed_module": "OMAStatements.S_oeis_a325480",
+  "failed_stage": {
+    "argv": [
+      "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+      "--root=.",
+      "-j1",
+      "-M5200",
+      "-DElab.async=false",
+      "-o",
+      "OMAStatements/S_oeis_a325480.olean",
+      "OMAStatements/S_oeis_a325480.lean"
+    ],
+    "combined_output": "OMAStatements.S_oeis_a325480.compiler.log",
+    "combined_output_sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a",
+    "exit_code": -6,
+    "seconds": 21.893,
+    "stage": "compiler",
+    "utc": "2026-12-11T23:12:11.961809+00:00"
+  },
+  "failure_text": "libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n",
+  "next_step": "Increase compiler memory allowance while preserving exact canonical source bytes, imports, strict new-module diagnostics, and proof signatures.",
+  "limits": [
+    "No offset Result, original seed assembly, or final registered H2 helper was compiled successfully in this run.",
+    "Seven successful modules have compiler and independent kernel exit0; no final theorem axiom/type audit ran.",
+    "Source/job binding and exact original source hashes were independently verified; this is not an OMA acceptance receipt."
+  ]
+}

@@ -1,0 +1,46 @@
+2026-12-11T23:11:16.1429059Z ##[group]Run set -euo pipefail
+2026-12-11T23:11:16.1429273Z [36;1mset -euo pipefail[0m
+2026-12-11T23:11:16.1429493Z [36;1mpython3 -I "driver/$DRIVER/replay.py" "driver/$DRIVER/request.json" \[0m
+2026-12-11T23:11:16.1429796Z [36;1m  --canonical canonical --worker worker --seeds seeds --formal formal \[0m
+2026-12-11T23:11:16.1430028Z [36;1m  --output "$RUNNER_TEMP/result"[0m
+2026-12-11T23:11:16.1467242Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T23:11:16.1467538Z env:
+2026-12-11T23:11:16.1467738Z   DRIVER: verification/a325480/session-l8f5
+2026-12-11T23:11:16.1467992Z   LEAN_NUM_THREADS: 1
+2026-12-11T23:11:16.1468189Z   MALLOC_ARENA_MAX: 1
+2026-12-11T23:11:16.1468383Z ##[endgroup]
+2026-12-11T23:11:17.7040855Z Owner36CofactorSound compiler 0 0.403
+2026-12-11T23:11:23.3307145Z Owner36CofactorSound kernel 0 5.626
+2026-12-11T23:11:23.6584959Z Owner36CofactorPhase compiler 0 0.321
+2026-12-11T23:11:29.2220104Z Owner36CofactorPhase kernel 0 5.545
+2026-12-11T23:11:29.5760356Z Owner36CofactorRows compiler 0 0.324
+2026-12-11T23:11:35.1625813Z Owner36CofactorRows kernel 0 5.586
+2026-12-11T23:11:35.5062325Z Owner36CofactorEvaluation compiler 0 0.342
+2026-12-11T23:11:41.3407732Z Owner36CofactorEvaluation kernel 0 5.834
+2026-12-11T23:11:41.6044091Z Owner36CofactorCertificates compiler 0 0.261
+2026-12-11T23:11:47.4486206Z Owner36CofactorCertificates kernel 0 5.844
+2026-12-11T23:11:47.7795489Z Owner36CofactorOracle compiler 0 0.329
+2026-12-11T23:11:53.3963240Z Owner36CofactorOracle kernel 0 5.616
+2026-12-11T23:12:00.7400096Z Owner36Adaptive25G00Data compiler 0 7.341
+2026-12-11T23:12:11.9513447Z Owner36Adaptive25G00Data kernel 0 11.211
+2026-12-11T23:12:33.8556335Z OMAStatements.S_oeis_a325480 compiler -6 21.893
+2026-12-11T23:12:34.0297716Z Traceback (most recent call last):
+2026-12-11T23:12:34.0298216Z   File "/home/runner/work/math-work/math-work/driver/verification/a325480/session-l8f5/replay.py", line 287, in <module>
+2026-12-11T23:12:34.0302229Z     raise SystemExit(main())
+2026-12-11T23:12:34.0302670Z                      ^^^^^^
+2026-12-11T23:12:34.0303610Z   File "/home/runner/work/math-work/math-work/driver/verification/a325480/session-l8f5/replay.py", line 246, in main
+2026-12-11T23:12:34.0304430Z     compile_module(groups[i]["result"])
+2026-12-11T23:12:34.0305310Z   File "/home/runner/work/math-work/math-work/driver/verification/a325480/session-l8f5/replay.py", line 194, in compile_module
+2026-12-11T23:12:34.0306011Z     compile_module(dep)
+2026-12-11T23:12:34.0306628Z   File "/home/runner/work/math-work/math-work/driver/verification/a325480/session-l8f5/replay.py", line 194, in compile_module
+2026-12-11T23:12:34.0307294Z     compile_module(dep)
+2026-12-11T23:12:34.0307911Z   File "/home/runner/work/math-work/math-work/driver/verification/a325480/session-l8f5/replay.py", line 194, in compile_module
+2026-12-11T23:12:34.0308589Z     compile_module(dep)
+2026-12-11T23:12:34.0308944Z   [Previous line repeated 2 more times]
+2026-12-11T23:12:34.0309623Z   File "/home/runner/work/math-work/math-work/driver/verification/a325480/session-l8f5/replay.py", line 230, in compile_module
+2026-12-11T23:12:34.0315044Z     need(proc.returncode == 0, module + " " + label + " failed: " + text[-2000:])
+2026-12-11T23:12:34.0315464Z   File "/home/runner/work/math-work/math-work/driver/verification/a325480/session-l8f5/replay.py", line 28, in need
+2026-12-11T23:12:34.0315774Z     raise ValueError(message)
+2026-12-11T23:12:34.0330720Z ValueError: OMAStatements.S_oeis_a325480 compiler failed: libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+2026-12-11T23:12:34.0331283Z 
+2026-12-11T23:12:34.0508689Z ##[error]Process completed with exit code 1.

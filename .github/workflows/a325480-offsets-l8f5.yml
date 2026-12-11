@@ -25,6 +25,16 @@ jobs:
           # Only unused preinstalled SDKs on this disposable hosted runner.
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
           df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE"
+          free -h
+          # The unchanged full-Mathlib ancestors exceed the old 5.2GB Lean limit.
+          # Only small hosted machines need additional disposable swap.
+          if [ "$(awk '/MemTotal:/ {print $2}' /proc/meminfo)" -lt 12582912 ]; then
+            sudo fallocate -l 8G "$RUNNER_TEMP/a325480-l8f5.swap"
+            sudo chmod 600 "$RUNNER_TEMP/a325480-l8f5.swap"
+            sudo mkswap "$RUNNER_TEMP/a325480-l8f5.swap"
+            sudo swapon "$RUNNER_TEMP/a325480-l8f5.swap"
+          fi
+          free -h
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: driver
