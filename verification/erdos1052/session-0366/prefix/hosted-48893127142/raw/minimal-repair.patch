@@ -1,0 +1,105 @@
+--- archived/H3Bridge.lean
++++ lemmas/H3Prefix0366.lean
+@@ -1,5 +1,14 @@
+ import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R2_H1_R1_H1_R1
+ import Mathlib.Tactic.NormNum.Prime
++
++/-!
++# Conditional bridge for the registered Erdős 1052 H3 target
++
++The ordinary and six-hole verification obligations remain explicit assumptions.
++This copy preserves the original mathematics and removes documented style warnings.
++Original proof and repairs: witeg4, d425, 58f9, 53e6, ccd4, e6b4 and contributors;
++archive authentication: da78. Warning repair: sess-20261211-2239-0366.
++-/
+ 
+ section
+ namespace WitegFiniteAbundance
+@@ -441,7 +450,7 @@
+   simp
+ private theorem doubling {x : Nat} (hx : 4 < x) :
+     Fraction.value (bound (2*x)) ≤ Fraction.value (bound x) := by
+-  apply value_le (by change 0 < 2*x-4; omega) (by change 0 < x-4; omega)
++  apply value_le (by omega) (by omega)
+   let t := x-4
+   have eq : x = t+4 := by dsimp [t]; omega
+   have b : 2*x-4 = 2*t+4 := by omega
+@@ -484,7 +493,7 @@
+     let out := ps.foldl (fun acc p => if L ≤ p then acc.mul (ceiling p) else acc) start
+     0 < out.den ∧ Fraction.value out = Fraction.value start * Fraction.ratProduct (priced L ps) := by
+   induction ps generalizing start with
+-  | nil => simp [priced,Fraction.ratProduct,pos,Rat.mul_one]
++  | nil => simp [priced,Fraction.ratProduct,pos]
+   | cons p ps ih =>
+     by_cases hp : L ≤ p
+     · have pd : 0 < (ceiling p).den := by change 0 < p-1; omega
+@@ -1725,13 +1734,13 @@
+   induction xs with
+   | nil => rfl
+   | cons x xs ih =>
+-    rw [List.filter_cons]; split <;> simp_all [prodBy,Rat.one_mul]
++    rw [List.filter_cons]; split <;> simp_all [prodBy]
+ private theorem maybes {α β : Type} (f : β → Rat) (g : α → Option β) (xs : List α) :
+     prodBy f (xs.filterMap g) = prodBy (fun x => (g x).elim 1 f) xs := by
+   induction xs with
+   | nil => rfl
+   | cons x xs ih =>
+-    simp only [List.filterMap_cons,prodBy]; cases g x <;> simp [prodBy,ih,Rat.one_mul]
++    simp only [List.filterMap_cons,prodBy]; cases g x <;> simp [prodBy,ih]
+ private theorem positives {α : Type} (f : α → Rat) (xs : List α)
+     (h : ∀ x ∈ xs, 0 ≤ f x) : 0 ≤ prodBy f xs := by
+   induction xs with
+@@ -1770,7 +1779,7 @@
+       rw [← Nat.mul_assoc,← Nat.pow_succ]
+       have unit : ceiling (2^(j+1)*wi-1) = cost (2^(j+1)*wi) := by
+         unfold ceiling cost
+-        congr 1 <;> omega
++        congr 1; omega
+       simp only [selected,keep]
+       split <;> simp_all
+   simp only [rewriteRow]
+@@ -2366,7 +2375,7 @@
+     funext v
+     change (if L ≤ v ∧ 0 < w then _ else match trial L d v P with
+       | none => walk L w d P n (v*w) | some pair => pair :: walk L w d P n (v*w)) = _
+-    rw [ih,scan] <;> (split <;> cases trial L d v P <;> rfl)
++    rw [ih,scan]
+ end WitegPrimitive
+ namespace WitegComputedConfig
+ open WitegForest WitegStrictPools
+@@ -5658,7 +5667,7 @@
+     let out := xs.foldl (fun x p => x.add ⟨1,p⟩) acc
+     0 < out.den ∧ value out = value acc + reciprocalSum xs := by
+   induction xs generalizing acc with
+-  | nil => simp [reciprocalSum,init,Rat.add_zero]
++  | nil => simp [reciprocalSum,init]
+   | cons p ps ih =>
+     have hp : 0 < p := positive p (by simp)
+     have h := ih (acc.add ⟨1,p⟩) (fun q hq => positive q (List.mem_cons_of_mem _ hq))
+@@ -5756,7 +5765,7 @@
+   have b : 0 < (⟨2,1⟩ : Fraction).den := by decide
+   have c : 0 < (⟨2,2^(kLimit Z)⟩ : Fraction).den := Nat.two_pow_pos _
+   have rawPos : 0 < (raw w Z).den := pos_add (pos_add a (pos_mul b diffPos)) (pos_mul c hs)
+-  have corPos : 0 < (correction Z mode).den := by cases mode <;> simp [correction,Z,Nat.two_pow_pos]
++  have corPos : 0 < (correction Z mode).den := by cases mode <;> simp [correction,Z]
+   have o : (inverseSum w Z).num*(infinite w).den ≤ (infinite w).num*(inverseSum w Z).den := by
+     simpa only [Fraction.lt,decide_eq_false_iff_not,Nat.not_lt] using order
+   have oc : (correction Z mode).num*(raw w Z).den ≤ (raw w Z).num*(correction Z mode).den :=
+@@ -6022,7 +6031,7 @@
+     have vt (q) (hq : q∈ps) := valid q (List.mem_cons_of_mem _ hq)
+     by_cases h : stripped p=1
+     · simp [product,h,Nat.max_eq_right (valid p (by simp)),ih vt]
+-    · simp [product,h,ih vt,Rat.one_mul]
++    · simp [product,h,ih vt]
+ theorem endpoint_bound (stripped : Nat → Nat) (pending possible : List Nat)
+     (w e : Nat) (mode : WitegForest.Mode) (ok : (WitegForest.makeConfig w e mode).valid=true)
+     (distinct : pending.Nodup) (valid : ∀ p∈pending, 2≤p) (vc : ∀ p∈possible, 1<p)
+@@ -6475,7 +6484,7 @@
+         have eq := ih (min a p)
+         rw [same] at eq
+         rw [eq]
+-        simp [Nat.le_min, List.mem_cons, hd, and_assoc]
++        simp [List.mem_cons, hd, and_assoc]
+       · simp only [fastFloor, List.filterMap_cons, charge, hd, if_true, List.foldl_cons,
+           beq_eq_false_iff_ne.mpr same]
+         change b ≤ fastFloor tags q a xs ↔ _

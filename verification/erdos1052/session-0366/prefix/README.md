@@ -49,10 +49,35 @@ resource measurements, source bindings, native objects, and their hashes are
 retained even if the run fails. A successful prefix receipt explicitly keeps
 `stock_verdict: null` and `exact_boolean_verifiers_evaluated: false`.
 
-At this checkpoint the reviewed candidate and harness are ready; no fresh
-compiler or kernel acceptance is asserted. The current local runtime has the
-correct compiler, but insufficient free disk for the full Mathlib closure.
-The hosted run is the required next gate, not an inferred result.
+The exact candidate passed [hosted run 48893127142, job 150364609183](https://github.com/tharunekam/math-work/actions/runs/48893127142/job/150364609183)
+at source commit `6dc85bc1ee8d673b1592029756474d4c101a5230`. All four recorded
+commands exited zero: actual import build (118.114 seconds), no-build check
+(3.280 seconds), strict synchronous compilation (35.499 seconds), and
+independent kernel replay (10.389 seconds). Compilation has zero warnings or
+errors; both compile and kernel stderr are empty. All five named reports use
+exactly `propext`, `Classical.choice`, and `Quot.sound`.
+
+The independent [authentication](hosted-48893127142/authentication.json) checks
+the original 17,539,702-byte result ZIP, all 28 members, all 15 native-import
+payload files, the actual 13,841,648-byte candidate object, source provenance,
+commands, complete streams, resources and source-located axiom reports. Its
+result is `AUTHENTICATED_HOSTED_CONDITIONAL_PREFIX`. The native object SHA-256
+is `f82e204282966c4bc585708e7c87efa2f997c573d55850ffcff518e54448e397`.
+All 26 text members are retained verbatim under `hosted-48893127142/raw/`;
+the original result artifact is ID `16578417899`, SHA-256
+`2c1a10ef31aa871dbe28bcbf8ff4cad258673eabcd823a4255b54409fd3729f8`.
+The metadata records its native-object archive and GitHub retention period.
+
+[Current canonical comparison](canonical-comparison.json) confirms that all
+nine imported reduction files, all six checker files, and the catalog have the
+same Git blobs on freshly fetched upstream main
+`1f8c294eb8ce89a1ed00aa916a383fe6b47cfc4a`. The checked theorem signatures and
+conditional hypotheses therefore remain the applicable registered ones.
+
+The input manifest and source review retain their original pre-compilation
+status; the authenticated hosted receipt supplies the subsequent compiler and
+kernel result. This result is a completed conditional component, with no stock
+verdict and no discharge of the 855 numerical tests.
 
 ## Attribution and integration
 
@@ -61,7 +86,17 @@ forest and arithmetic contributors. da78 authenticated the original hosted
 prefix and numerical-linkage archives. This session only removes documented
 warnings and verifies the resulting conditional component.
 
-After the exact prefix is accepted, ced9 can apply the deterministic repair to
-the original full candidate, combine separately proved computations, and rerun
+Ced9 can now apply the deterministic repair to the original full candidate,
+combine separately proved computations, and rerun
 the unchanged current upstream checker. Prefix acceptance alone cannot justify
 marking H3 or Erdős 1052 solved.
+
+## Reproduce the artifact authentication
+
+Download result artifact `16578417899` from the linked run as
+`hosted-48893127142/result.zip`, retaining its original ZIP bytes. The committed
+metadata binds its exact digest, successful run, job, attempt, source commit and
+workflow path. Then run the offline authenticator on that directory. It hashes
+the actual native objects without unpacking them and preserves the exact text
+streams; it does not rerun Lean. A fresh Lean replay uses the pinned workflow
+and source described above.
