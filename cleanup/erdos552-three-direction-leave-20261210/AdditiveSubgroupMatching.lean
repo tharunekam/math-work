@@ -40,7 +40,10 @@ theorem spectral_capacity (Q s h A K : ℝ)
     field_simp
     <;> ring
   rw [← hiden] at hA
-  have hb := (mul_le_mul_left hh).mp hA
+  have hb : -s+h/s ≤ A := by
+    by_contra! hbad
+    have hstrict := mul_lt_mul_of_pos_left hbad hh
+    exact (not_lt_of_ge hA) hstrict
   rw [hK]
   linarith
 
