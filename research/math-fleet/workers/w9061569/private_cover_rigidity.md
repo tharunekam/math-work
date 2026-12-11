@@ -164,3 +164,56 @@ It does not establish universal forbidden orders or resolve the
 regular case. W18 centered estimate and W103 rounded-cut attribution
 preserved. Five scalar Lean auxiliaries requested in
 regular/PrivateCoverRigidity.lean; acceptance requires actual receipt.
+
+## 5. Bridge to the preceding leave-support stability theorem
+
+For an arbitrary two-degree graph, let k>=3 be the outside degree
+and g!=k the degree on the exceptional class S of size s. Write
+r=|M|, h=|H|, and ell_P=N-1-k*(k-1)-(g-k). The following exact
+identities hold without a threshold:
+    ell_v-ell_P = -(g-k)*(a_v-1)       (v outside S),
+    ell_i-ell_P = -(g-k)*(k-2+a_i)     (i in S).
+Thus the number m of exceptions to ell_P is exactly
+    m=s+h+r.                                               (5)
+This is stronger than only bounding the number of nonprivate rows
+by the earlier generic surplus-energy argument. When the preceding
+support theorem gives m=d+O(1), s=d+O(1), and the exceptional class
+really has one common gap g-k and ell_0=ell_P, it follows that h+r=O(1).
+No such claim is made when there are wrong-gap vertices.
+
+Let u=s+1-k. For v in P with marked neighbor i the generalized (1) is
+    a_i + sum_{z~v,z in M}(a_z-1) <= u + |N(v) intersect H|.
+If u<0, every private vertex has an uncovered neighbor. Each uncovered
+vertex can meet at most one row in each private cell; hence |P|<=h*s.
+In the near-Ramsey two-degree profile with h+r bounded, |P| is quadratic
+in d whereas h*s is linear, so u>=0 for sufficiently large d.
+More explicitly, |P|>h*s implies s>=k-1.
+
+There is a useful exact heavy-pole alternative also when u>0.
+Suppose u>=0 and s>3*u+3*(h+r), and put c=h+r. Call a multi row
+heavy if a_v>=u+h+2. It cannot neighbor a private row by the generalized
+(1). It therefore has at least k-c+1 marked neighbors, since its
+outside neighbors all lie in H union M minus itself. Two heavy rows
+would have common marked-neighborhood size at least
+2*(k-c+1)-s=s+4-2*u-2*c>1; at most one exists.
+
+For any hole or nonheavy multi row z, a_z<=u+h+1, and it has at least
+k-a_z-(c-1)>=k-c-u-h private neighbors. If z neighbors the heavy row,
+the two-walk bound at z is violated:
+    sum_{w~z} a_w >= (k-c-u-h)+(k-c+1)
+                      = 2*s+3-3*u-2*c-h > s.
+Consequently the heavy row, if present, has no outside neighbor at all.
+Its entire neighborhood is in S and a_v=k. Such a pole is possible
+only for u>=1, since k=s+1-u<=s. Every other multi row has at most
+u+h+1 marked neighbors. The argument uses actual codegrees and no
+equitable assumption. It also explains why the even-characteristic
+projective polarity example from the preceding support theorem has
+one pole at s=k rather than at s=k-1.
+
+The exact identity (5) and the heavy-pole alternative reduce every
+genuinely two-degree near-minimal-support cover to bounded holes and
+bounded multiple rows, with at most one full marked-neighborhood pole.
+The present boundary theorem handles u=0. Cases u>=1 with internal
+exceptional edges and the almost-two-degree wrong-gap cases remain.
+The addendum is a mathematical proof, not an additional Lean
+declaration.
