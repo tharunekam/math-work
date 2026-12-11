@@ -30,7 +30,7 @@ jobs:
           python3 - <<'PY'
           import datetime, json
           from pathlib import Path
-          action = {"op":"release","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261211t0307z","generation":59,"now":datetime.datetime.now(datetime.timezone.utc).isoformat(),"checkpoint":{"commit":"5195ae22c5407ff505be591607a643ba1ea7e5b9","path":"research/math-fleet/workers/w39/STATE.json"}}
+          action = {"op":"claim","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261211t0407z","now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
           Path("action.json").write_text(json.dumps(action)+"\n")
           PY
           python3 agent_claims.py --state state.json --action action.json --head "$head" --blob "$(git hash-object state.json)" --legacy-state legacy.json --legacy-head "$legacy" --legacy-blob "$(git hash-object legacy.json)" > proposal.json
@@ -61,3 +61,5 @@ jobs:
 # Replan heartbeat after concurrent unrelated registry advance.
 
 # Retry generation 58 heartbeat after unrelated registry advance.
+
+# Claim generation 60 after released generation 59.
