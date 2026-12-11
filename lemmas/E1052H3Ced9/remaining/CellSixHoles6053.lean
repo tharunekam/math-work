@@ -1,0 +1,18 @@
+import PureNumericDefault
+
+namespace E1052H3Ced9.Remaining.SixHoles6053
+open WitegForest WitegNumericInstructions WitegRejectedCover
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 30000000 in
+theorem position : sixHoleRows[17]? = some 6053 ∧
+    sixHolesCells[17]? = some 0x9ef5ae003ac007d71d5fafd41d6bd77bf5bd5afd7efbfeb5f57ab680031bb5f7dd580dff1faf7fd5b6ebaed013d75b76f7b5d440f56d1d77b5af57f7fb680ffbfeaef7d5beffbaa1e8ed75affffbfffeabeaeb76800000000c000701c6e0003013b003b5a7f800000008001027babfffffffd5ffff7fffdbd5d6ef51b7b7bd777803feaffffadb5d6fb5beb7b57aded5bed1ed6f5eb7dbbef7d5a31f7df51dbd5beb741daf5d75bb1db76dafabfadd77b476bbd5d7db1edb5d5b3a := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 30000000 in
+theorem accepted : test .sixHoles 6053 0x9ef5ae003ac007d71d5fafd41d6bd77bf5bd5afd7efbfeb5f57ab680031bb5f7dd580dff1faf7fd5b6ebaed013d75b76f7b5d440f56d1d77b5af57f7fb680ffbfeaef7d5beffbaa1e8ed75affffbfffeabeaeb76800000000c000701c6e0003013b003b5a7f800000008001027babfffffffd5ffff7fffdbd5d6ef51b7b7bd777803feaffffadb5d6fb5beb7b57aded5bed1ed6f5eb7dbbef7d5a31f7df51dbd5beb741daf5d75bb1db76dafabfadd77b476bbd5d7db1edb5d5b3a = true := by decide +kernel
+
+theorem closed : (searchMode 6053 53 .sixHoles).unresolved = 0 :=
+  single _ _ _ accepted
+
+end E1052H3Ced9.Remaining.SixHoles6053

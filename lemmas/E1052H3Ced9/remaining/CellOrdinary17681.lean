@@ -1,0 +1,18 @@
+import PureNumericDefault
+
+namespace E1052H3Ced9.Remaining.Ordinary17681
+open WitegForest WitegNumericInstructions WitegRejectedCover
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 30000000 in
+theorem position : ordinaryRows[552]? = some 17681 ∧
+    ordinaryCells[552]? = some 0x7800fad1befb41aebb747631bbaeedf77fb7d56b5b7df7d7d5ea0f57a3b580e8e8c7faffbfeeaebadda027ff5013dff7fdbfef7df57f7ab751b7b7bd777bef7d5a37db6b5b34 := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 30000000 in
+theorem accepted : test .ordinary 17681 0x7800fad1befb41aebb747631bbaeedf77fb7d56b5b7df7d7d5ea0f57a3b580e8e8c7faffbfeeaebadda027ff5013dff7fdbfef7df57f7ab751b7b7bd777bef7d5a37db6b5b34 = true := by decide +kernel
+
+theorem closed : (searchMode 17681 53 .ordinary).unresolved = 0 :=
+  single _ _ _ accepted
+
+end E1052H3Ced9.Remaining.Ordinary17681

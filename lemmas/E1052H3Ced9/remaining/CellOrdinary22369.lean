@@ -1,0 +1,18 @@
+import PureNumericDefault
+
+namespace E1052H3Ced9.Remaining.Ordinary22369
+open WitegForest WitegNumericInstructions WitegRejectedCover
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 30000000 in
+theorem position : ordinaryRows[747]? = some 22369 ∧
+    ordinaryCells[747]? = some 0x1ec06eaebd7efdfa83dfa9dedeaeeb776b7d5add001faf7d5a6f68fbedeae89fbead269bda0f7ed7f56243b5bd53d3dfb5ffff56bbda0093d7f7f575e83efabadbf5ff6adbfeaeda03efb5ea3ada375776003bd41df6efabafabafa3ebb5da000febb5ed7aeea003fbfaebbaee8ff1fb75d7f7ffddd75fdeefabfaf5ff575f47d76bb5f5bdf6b77bea0f6faebfeb7fd6fdf56ff5a3dc7beebfeaef7f5fff6bfbfaeefbd777beffabdb77bdef7f6f7fab407475f6fb6fab5b2a := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 30000000 in
+theorem accepted : test .ordinary 22369 0x1ec06eaebd7efdfa83dfa9dedeaeeb776b7d5add001faf7d5a6f68fbedeae89fbead269bda0f7ed7f56243b5bd53d3dfb5ffff56bbda0093d7f7f575e83efabadbf5ff6adbfeaeda03efb5ea3ada375776003bd41df6efabafabafa3ebb5da000febb5ed7aeea003fbfaebbaee8ff1fb75d7f7ffddd75fdeefabfaf5ff575f47d76bb5f5bdf6b77bea0f6faebfeb7fd6fdf56ff5a3dc7beebfeaef7f5fff6bfbfaeefbd777beffabdb77bdef7f6f7fab407475f6fb6fab5b2a = true := by decide +kernel
+
+theorem closed : (searchMode 22369 53 .ordinary).unresolved = 0 :=
+  single _ _ _ accepted
+
+end E1052H3Ced9.Remaining.Ordinary22369
