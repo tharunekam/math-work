@@ -35,8 +35,8 @@ theorem diagonalContext_circle_real_fiber (x y y' r : ℝ)
     linarith
 
 theorem diagonalContext_norm_scale (Q R : ℝ) (m : ℕ)
-    (hQ : 0 < Q) (hR : 0 ≤ R) :
+    (hQ : 0 < Q) :
     Real.sqrt (Q^m*R) = Real.sqrt (Q^m)*Real.sqrt R := by
-  exact Real.sqrt_mul (by positivity) R
+  exact Real.sqrt_mul (pow_nonneg hQ.le m) R
 
 end Fleet661
