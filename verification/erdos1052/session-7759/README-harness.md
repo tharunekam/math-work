@@ -64,3 +64,10 @@ and full source/kernel replay can take tens of minutes, potentially longer on
 a busy runner; the workflow allows 300 minutes. Individual commands have a
 two-hour timeout so failed or timed-out commands preserve a receipt. These are
 planning allowances, not a claim that this new replay has run or passed.
+
+
+## Targeted replay follow-up
+
+The original run 48893323491 remains identified by immutable commit ba54292c6043dcd67f23aa06c160e574b5659ba9. Its live job log showed the full canonical build and all six strict source compiles reaching completion by 2026-12-11T23:11:43Z, then beginning a fresh replay of every imported declaration. This observation is not a completed native receipt or acceptance.
+
+The follow-up driver independently replays all six exact target modules and the signature module over their genuine compiled imports. This avoids four repeated fresh scans of the entire Mathlib dependency graph. All original source, compiler, FormalConjectures, Mathlib and canonical pins stay identical. Every output object is copied into the artifact as soon as it is compiled, even if a later stage fails. The receipt explicitly records `kernel_mode`. Passing `--fresh-imports` retains the optional full-import replay behavior. No replacement theorem, stub, custom axiom or change to a proof body is involved. A new source-bound receipt is required for the follow-up; the earlier live observation is not substituted for it.

@@ -40,6 +40,8 @@ def main() -> int:
     parser.add_argument("--workspace", type=Path, default=Path.cwd())
     parser.add_argument("--manifest", type=Path, default=HERE / "inputs.json")
     parser.add_argument("--preflight-only", action="store_true")
+    parser.add_argument("--fresh-imports", action="store_true",
+                        help="Also replay every imported declaration; much slower than target-module checks")
     args = parser.parse_args()
     manifest = json.loads(args.manifest.read_text())
     root = args.workspace.resolve()
@@ -53,6 +55,7 @@ def main() -> int:
     receipt = {
         "session": manifest["session"],
         "status": "running",
+        "kernel_mode": "fresh_all_imports" if args.fresh_imports else "all_six_target_modules_over_genuine_imports",
         "stock_verdict": None,
         "scope": "Research-support theorem; no registered-target acceptance is asserted",
         "started_utc": utc(),
@@ -200,16 +203,18 @@ def main() -> int:
             name = module["name"]
             run("compile-" + name, [*lean, "-o", name + ".olean", name + ".lean"], stage, env)
             receipt["objects"][name] = digest(stage / (name + ".olean"))
+            shutil.copyfile(stage / (name + ".olean"), results / (name + ".olean"))
             save()
         # Independent kernel replay includes the exact new arithmetic, existing
         # cross-seed theorem and final application. An old object's receipt is
         # never used as evidence for a newly produced object.
+        checker_flags = ["--fresh"] if args.fresh_imports else []
         for name in manifest["kernel_modules"]:
-            run("kernel-" + name, ["leanchecker", "--fresh", "-v", name], stage, env)
+            run("kernel-" + name, ["leanchecker", *checker_flags, "-v", name], stage, env)
 
         run("compile-signatures", [*lean, "-o", "Signatures7759.olean", "Signatures7759.lean"], stage, env)
         receipt["objects"]["Signatures7759"] = digest(stage / "Signatures7759.olean")
-        run("kernel-signatures", ["leanchecker", "--fresh", "-v", "Signatures7759"], stage, env)
+        run("kernel-signatures", ["leanchecker", *checker_flags, "-v", "Signatures7759"], stage, env)
         expected_names = [name for module in manifest["modules"] for name in module.get("theorems", [])]
         if len(expected_names) != len(set(expected_names)):
             raise ValueError("Duplicate requested axiom audit name")
