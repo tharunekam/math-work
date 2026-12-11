@@ -44,71 +44,71 @@ theorem odd_rank_small_trace_equality (x y : ℤ) (hx : -12 ≤ x)
 
 theorem odd_rank_small_negative_square {ι : Type*} [Fintype ι]
     (B : ι → ι → ℝ) (u v : ι → ℝ)
-    (hu : (∑ i, u i^2)=26)
-    (hv : (∑ i, v i^2)=26)
-    (huv : (∑ i,u i*v i)=16)
-    (hz : (∑ i,u i-v i)=0)
+    (hu : (∑ i : ι, u i^2)=26)
+    (hv : (∑ i : ι, v i^2)=26)
+    (huv : (∑ i : ι,u i*v i)=16)
+    (hz : (∑ i : ι,u i-v i)=0)
     (hsym : ∀ i j, B i j=B j i)
-    (hact : ∀ i, (∑ j, B i j*(∑ k, B j k*(u k-v k))) =
-      7*(u i-v i)+(∑ k,u k-v k)+u i*(∑ k,v k*(u k-v k))+v i*(∑ k,u k*(u k-v k))) : False := by
+    (hact : ∀ i, (∑ j : ι, B i j*(∑ k : ι, B j k*(u k-v k))) =
+      7*(u i-v i)+(∑ k : ι,u k-v k)+u i*(∑ k : ι,v k*(u k-v k))+v i*(∑ k : ι,u k*(u k-v k))) : False := by
   classical
-  have hU : (∑ i,u i*(u i-v i))=10 := by
+  have hU : (∑ i : ι,u i*(u i-v i))=10 := by
     calc
-      _ = ∑ i,(u i^2-u i*v i) := by
+      _ = ∑ i : ι,(u i^2-u i*v i) := by
         apply Finset.sum_congr rfl
         intro i _
         ring
       _ = _ := by rw [Finset.sum_sub_distrib,hu,huv]; norm_num
-  have hV : (∑ i,v i*(u i-v i))= -10 := by
+  have hV : (∑ i : ι,v i*(u i-v i))= -10 := by
     calc
-      _ = ∑ i,(u i*v i-v i^2) := by
+      _ = ∑ i : ι,(u i*v i-v i^2) := by
         apply Finset.sum_congr rfl
         intro i _
         ring
       _ = _ := by rw [Finset.sum_sub_distrib,huv,hv]; norm_num
-  have hnorm : (∑ i,(u i-v i)^2)=20 := by
+  have hnorm : (∑ i : ι,(u i-v i)^2)=20 := by
     calc
-      _ = ∑ i,(u i*(u i-v i)-v i*(u i-v i)) := by
+      _ = ∑ i : ι,(u i*(u i-v i)-v i*(u i-v i)) := by
         apply Finset.sum_congr rfl
         intro i _
         ring
       _ = _ := by rw [Finset.sum_sub_distrib,hU,hV]; norm_num
-  let w : ι→ℝ := fun j=>∑ k,B j k*(u k-v k)
-  have ha : ∀ i, (∑ j,B i j*w j)= -3*(u i-v i) := by
+  let w : ι→ℝ := fun j=>∑ k : ι,B j k*(u k-v k)
+  have ha : ∀ i, (∑ j : ι,B i j*w j)= -3*(u i-v i) := by
     intro i
-    change (∑ j, B i j*(∑ k, B j k*(u k-v k)))=_
+    change (∑ j : ι, B i j*(∑ k : ι, B j k*(u k-v k)))=_
     rw [hact i,hz,hU,hV]
     ring
-  have henergy : (∑ i,(u i-v i)*(∑ j,B i j*w j)) = ∑ j,w j^2 := by
+  have henergy : (∑ i : ι,(u i-v i)*(∑ j : ι,B i j*w j)) = ∑ j : ι,w j^2 := by
     calc
-      _ = ∑ i,∑ j,(u i-v i)*B i j*w j := by
+      _ = ∑ i : ι,∑ j : ι,(u i-v i)*B i j*w j := by
         apply Finset.sum_congr rfl
         intro i _
         rw [Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro j _
         ring
-      _ = ∑ j,∑ i,(u i-v i)*B i j*w j := by rw [Finset.sum_comm]
-      _ = ∑ j,w j^2 := by
+      _ = ∑ j : ι,∑ i : ι,(u i-v i)*B i j*w j := by rw [Finset.sum_comm]
+      _ = ∑ j : ι,w j^2 := by
         apply Finset.sum_congr rfl
         intro j _
         calc
-          _ = (∑ i,B j i*(u i-v i))*w j := by
+          _ = (∑ i : ι,B j i*(u i-v i))*w j := by
             rw [Finset.sum_mul]
             apply Finset.sum_congr rfl
             intro i _
             rw [hsym i j]
             ring
           _ = _ := by change w j*w j = w j^2; ring
-  have hnegative : (∑ i,(u i-v i)*(∑ j,B i j*w j)) = -60 := by
+  have hnegative : (∑ i : ι,(u i-v i)*(∑ j : ι,B i j*w j)) = -60 := by
     calc
-      _ = ∑ i, (-3)*(u i-v i)^2 := by
+      _ = ∑ i : ι, (-3)*(u i-v i)^2 := by
         apply Finset.sum_congr rfl
         intro i _
         rw [ha i]
         ring
       _ = _ := by rw [←Finset.mul_sum,hnorm]; norm_num
-  have hpos : 0≤∑ j,w j^2 := Finset.sum_nonneg (fun _ _=>sq_nonneg _)
+  have hpos : 0≤∑ j : ι,w j^2 := Finset.sum_nonneg (fun _ _=>sq_nonneg _)
   linarith only [henergy,hnegative,hpos]
 
 end Erdos552
