@@ -108,8 +108,12 @@ theorem odd_label_balanced_capacity (a e V VC ell p n : ℤ)
     (hp : -ell ≤ 2*p*n)
     (hV : V=p+n) :
     2*(a^2-1-e+V+VC) ≤ V^2 := by
-  rw [hV] at *
-  nlinarith only [h,hp,sq_nonneg (p-n)]
+  calc
+    2*(a^2-1-e+V+VC) = -2*ell := by linarith only [h]
+    _ ≤ 4*p*n := by linarith only [hp]
+    _ ≤ V^2 := by
+      rw [hV]
+      nlinarith only [sq_nonneg (p-n)]
 
 /-- If the original high-label cut vanishes, the leave cut has exactly
     the specified quadratic crossing mass. -/
