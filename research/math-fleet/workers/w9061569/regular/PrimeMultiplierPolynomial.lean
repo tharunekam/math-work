@@ -40,10 +40,6 @@ theorem multiplier_large_divisor (p k h : ℤ)
     (hk : 2≤k) (hp : k*k≤p) (hb : p≤(h-2)*(2*k+1)) :
     k<3*h := by
   by_contra! hh
-  have hle : (h-2)*(2*k+1)≤(k-6)*(2*k+1)/3 + 1 := by
-    have hnon : 0≤2*k+1 := by linarith
-    have hm := mul_le_mul_of_nonneg_right (show 3*(h-2)≤k-6 by linarith) hnon
-    omega
   have hmul : p*3≤(k-6)*(2*k+1) := by
     have hnon : 0≤2*k+1 := by linarith
     have hm := mul_le_mul_of_nonneg_right (show 3*(h-2)≤k-6 by linarith) hnon
