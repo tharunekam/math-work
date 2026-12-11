@@ -1,0 +1,42 @@
+{
+  "run_id": 48805840517,
+  "job_id": 150055806373,
+  "source_commit": "c4b011f7bb5bdd54248a6e6f4d85e77be08bebb5",
+  "source_path": "research/math-fleet/workers/w57/erdos99/scalar/W57PureCut.lean",
+  "source_blob": "e8977af217cb35797ff6996032eb90dfda5a57ad",
+  "source_sha256": "d02db46222989e5775a6a55fe8ba6ad10499f8e36cbdadddf2d99eae89e0ed63",
+  "workflow": ".github/workflows/w57-pure-cut.yml",
+  "lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "commands": [
+    "lean --root=. -o W57PureCut.olean W57PureCut.lean",
+    "leanchecker W57PureCut",
+    "lean --root=. Audit.lean"
+  ],
+  "theorems": [
+    "W57.PureCut.squared_variation",
+    "W57.PureCut.acceleration_exists",
+    "W57.PureCut.neutral_contact_lengthens",
+    "W57.PureCut.neutral_diameter_shortens",
+    "W57.PureCut.strict_first_order_shortens"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "conclusion": "success",
+  "exit_code": 0,
+  "artifact": {
+    "id": 16534383213,
+    "sha256": "e77f597cc159e44bba8a1db1ca623d585140cd2938e8db4ed4a22c2e0345c9d4",
+    "entries": 10,
+    "crc_clean": true,
+    "downloaded_and_verified": true,
+    "source_hash_and_blob_recomputed": true
+  },
+  "job_log_chars": 52883,
+  "scope": "Five scalar algebra interfaces only, not the geometric core extraction, cone separation, or full target."
+}
