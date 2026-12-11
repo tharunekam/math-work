@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "G23 same designated successor, registry revision 6368 confirms stock planner renewal and synchronized checkpoint 6980c7a31f17061853dc8429cad0a08030c70438; expiry 2026-12-11T23:17:58.663727Z. Successful run 48882770415, planner commit dc89a82266273b1022f80ccaec44fae0ba4ef3ea. No competing generation claimed.",
+  "coordination": "G23 same designated successor, registry revision 6374 inspected; current live lease expires 2026-12-11T23:17:58.663727Z; stock-planner renewal to be requested for this verified checkpoint.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1963,6 +1963,20 @@
         "renewal_run": 48882770415,
         "renewal_job": 150328416417
       }
+    },
+    "g23_bounded_hole_parity": {
+      "proof": "97d41ac1743847826cb9f68a054ca41ebd38c024",
+      "lean": "a2d273cb83876ade1b7bd8918951d44818e06028",
+      "workflow": "1135827a42d377d9fa69163f2ee013b9d53e368f",
+      "failed_run": 48891745356,
+      "checker_run": 48892197525,
+      "job": 150361356739,
+      "scope": "For even d with d disjoint d-cliques in the leave on d²+h, h<d-1, every covered vertex has degree d; every odd cross-cell leave component contains an original neighbor of a hole. At most hd odd components; for h=2 a matching misses at most 2d vertices. Infinite d=3^m-1,m>=3 prescribed regular leaves at N=d²+2 pass PSD and every W103 rounded cut, but have d(d-2)/3 odd cross components, so cannot be realized. Singular Gram matrices; not separation from all other tests or universal Ramsey orders.",
+      "receipt_commit": "c8aa3062b894d3efa185f59bbf0db1a68dc0d3b2",
+      "source_blob": "19ac0412940b51aaded3613a058dc6c3c45f0554",
+      "source_sha256": "aaad8e499cfb3425dcd4c0dc0adbd8b8d549ea21dca6e005ca3a4cb4e6da53ca",
+      "verified_declarations": 6,
+      "original_ten_revalidated": true
     }
   },
   "results": [
@@ -2387,9 +2401,17 @@
       "audit_source": "704ba96ba4faeb855eb43be27ba020fe00b5ca8f",
       "audit_result": "ec9f2372f89fb8dab2cf1cb0a5e72041a5dbeaad",
       "scope": "Every d>=4 saturated one-hole profile excluded. Direct tail commutation HR=RH, rational tail trace forces d even and one reversal edge; binary quotient C and pair-label incidence M satisfy C²=(d-1)I+2J-MM^T, CM=2J-MP with hollow symmetric P. F2 diagonal cube identities give C ell=ell, isolated unique loop contradiction with row sum d-1. No universal Ramsey forbidden orders or external novelty claim."
+    },
+    "g23_bounded_hole_parity": {
+      "run": 48892197525,
+      "job": 150361356739,
+      "status": "success",
+      "declarations": 6,
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/bounded-hole-and-original-compiler-receipts.json",
+      "original_ten_revalidated": true
     }
   },
-  "next_action": "The saturated one-hole family is fully excluded; do not repeat its degree-square or reversal-edge tests as discoveries. Extend to positive bounded holes and imperfect cell cliques, or develop independent restrictions on graphs without such packings. Root remains open.",
+  "next_action": "Do not repeat saturated one-hole exclusion or bounded-hole odd-component budget. Explore even cross-cell path/cycle components and higher h parity obstructions; seek actual regular leaves without clique packings and universal forbidden orders. Preserve W103 attribution.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2684,8 +2706,8 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Complete mathematical exclusion of all saturated one-hole leave clique packings at N=d^2+1 and d>=4. Short rational tail trace plus mod-two quotient cube diagonal and isolated unique reversal loop. Four finite-sum modular auxiliaries strictly kernel-verified, entire graph extraction mathematical. Not unrestricted forbidden orders.",
-  "most_recent_pinned_check": 48882189916,
+  "current_scope": "Bounded-hole parity, infinite two-hole regular-leave separators from PSD and every W103 rounded cut; six auxiliary statements kernel-verified, graph and PSD/cut proof mathematical. Root open.",
+  "most_recent_pinned_check": 48892197525,
   "publication_reconciliation_latest": {
     "root": "Fresh public problem record open, exact Lean signature read, canonical main root proof path 404.",
     "h2": {
@@ -2710,7 +2732,7 @@
     },
     "w121": "Actual owner 47718911940 compile failure/archive success, independent 47718378237 compile success. Read-only.",
     "signed_api": "Both submission endpoints remain inaccessible; both current canonical H2/H3 proof bytes match immutable landings and exact landing attribution. W103 PR328 still merged. W121 owner compile failure/archive success, independent compile success. No duplicate filing.",
-    "attempt_current": "Current canonical H2/H3 bytes freshly checked, both match immutable landing blobs. Existing attribution preserved from prior landing records; signed submission API endpoints inaccessible. W103 PR328 merged. W121 owner compile failure/archive success and independent compile success. Root path 404 and public exact theorem open. No duplicate filing."
+    "attempt_current": "Public exact root open and canonical root path 404. H2/H3 immutable landing metadata re-read; current canonical byte recheck blocked by HTTP429, prior matching receipts retained. Signed API inaccessible. Actual W121 owner compile failure/archive success and independent compile success. No duplicate submission."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -3417,6 +3439,28 @@
       "result_blob": "94f540cb21d4f47dea882773e457182bd36f58ce",
       "source_sha256": "8f9bf35ca9efa91e70f2b0d0cd463fda9a7903bf0fbdb94837a74d27dd02f0e8",
       "result_sha256": "b3120f572fd2967feb873756eff1e8c2b76a812dc3e74596067595206a10c078"
+    },
+    "g23_bounded_hole_parity": {
+      "command": "python erdos552_bounded_hole_parity_audit.py | cmp - erdos552_bounded_hole_parity_audit.json",
+      "passed": true,
+      "repeat_byte_identical": true,
+      "graph_markings": 154,
+      "vertex_parity_checks": 12928,
+      "clean_vertices": 1219,
+      "component_checks": 274,
+      "positive_odd_components": 84,
+      "two_hole_matching_checks": 38,
+      "field_graphs": 7,
+      "exact_schur_inverse_vectors": 43,
+      "exhaustive_d8_occupancy_checks": 20087,
+      "packed_scalar_checks": 893547,
+      "singleton_scalar_checks": 672603,
+      "candidate_indicator_samples": 300,
+      "source_sha256": "11502411e73610619d059af42fce6bab84bdc5ba2a914c2e9452bf1427ae7a44",
+      "result_sha256": "2c1473dfee3ac834b375200f07c9bbae5f2cedc512f2e921f5a40624100f2477",
+      "local_source_blob": "407c466bedac9a59a66342f356c1601566d7efd6",
+      "local_result_blob": "b96c6ab16ffd327ecf8e703149427f19ea33d708",
+      "scope": "Local attached audit; graph parity on actual markings, small d=2 and larger known-regular controls. Prescribed separators algebraically PSD and all cuts proven by compression, not actual graphs."
     }
   }
 }
