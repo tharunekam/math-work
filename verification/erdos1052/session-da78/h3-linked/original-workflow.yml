@@ -1,0 +1,94 @@
+name: Replay the exact H3 65-cell proof and extend by two cases
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - '.github/workflows/erdos1052-h3-e6b4-linked.yml'
+      - 'verification/erdos1052/session-e6b4/h3/split-48455811204/two-cells/extension/linked/check.py'
+      - 'verification/erdos1052/session-e6b4/h3/split-48455811204/two-cells/extension/linked/H3Linked.lean'
+permissions:
+  contents: read
+concurrency:
+  group: erdos1052-e6b4-linked
+  cancel-in-progress: false
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    steps:
+      - name: Read the exact earlier closure and two cell proofs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/witeg-forest/stream-transport-324f/union65-native.tar.gz
+            /verification/erdos1052/session-e6b4/h3/split-48455811204/two-cells/
+      - name: Authenticate source files and dependency order
+        run: python3 -I -u verification/erdos1052/session-e6b4/h3/split-48455811204/two-cells/extension/linked/check.py inputs
+      - name: Install and verify the exact compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Thirty guarded cases and transport
+        run: python3 -I -u verification/erdos1052/session-e6b4/h3/split-48455811204/two-cells/extension/linked/check.py 0
+      - name: Preserve stage 0
+        if: always() && hashFiles('evidence/0/*') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-linked-0-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/0/
+          if-no-files-found: error
+      - name: Exact case 10949
+        run: python3 -I -u verification/erdos1052/session-e6b4/h3/split-48455811204/two-cells/extension/linked/check.py 1
+      - name: Preserve stage 1
+        if: always() && hashFiles('evidence/1/*') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-linked-1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/1/
+          if-no-files-found: error
+      - name: Exact case 15373
+        run: python3 -I -u verification/erdos1052/session-e6b4/h3/split-48455811204/two-cells/extension/linked/check.py 2
+      - name: Preserve stage 2
+        if: always() && hashFiles('evidence/2/*') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-linked-2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/2/
+          if-no-files-found: error
+      - name: Exact case 15629 and 33-cell assembly
+        run: python3 -I -u verification/erdos1052/session-e6b4/h3/split-48455811204/two-cells/extension/linked/check.py 3
+      - name: Preserve stage 3
+        if: always() && hashFiles('evidence/3/*') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-linked-3-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/3/
+          if-no-files-found: error
+      - name: Original 32-case batch and 65-cell theorem
+        run: python3 -I -u verification/erdos1052/session-e6b4/h3/split-48455811204/two-cells/extension/linked/check.py 4
+      - name: Preserve stage 4
+        if: always() && hashFiles('evidence/4/*') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-linked-4-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/4/
+          if-no-files-found: error
+      - name: Two new cells, linked theorem and fresh named audit
+        run: python3 -I -u verification/erdos1052/session-e6b4/h3/split-48455811204/two-cells/extension/linked/check.py 5
+      - name: Preserve stage 5
+        if: always() && hashFiles('evidence/5/*') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-linked-5-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/5/
+          if-no-files-found: error
