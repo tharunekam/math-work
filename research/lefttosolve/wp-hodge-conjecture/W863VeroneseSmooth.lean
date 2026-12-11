@@ -26,9 +26,9 @@ theorem differentiableAt_squareLift {g : HChartSpace d → Coordinates n}
   apply differentiableAt_pi.mpr
   intro q
   have h₁ : DifferentiableAt ℂ (fun t => g t ((index n n).symm q).1) u :=
-    (differentiableAt_apply ((index n n).symm q).1 (g u)).comp u hg
+    (differentiableAt_pi.mp hg) ((index n n).symm q).1
   have h₂ : DifferentiableAt ℂ (fun t => g t ((index n n).symm q).2) u :=
-    (differentiableAt_apply ((index n n).symm q).2 (g u)).comp u hg
+    (differentiableAt_pi.mp hg) ((index n n).symm q).2
   change DifferentiableAt ℂ (fun t => g t ((index n n).symm q).1 * g t ((index n n).symm q).2) u
   exact h₁.fun_mul h₂
 

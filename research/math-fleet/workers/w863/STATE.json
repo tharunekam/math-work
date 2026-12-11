@@ -6251,6 +6251,44 @@
       "blob": "9831cb8d80bdf16b753c43f948796d0502a3d813",
       "verdict": "accepted",
       "new_registered_theorems": 0
+    },
+    "native_helpers_48725548339": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48725548339/native-receipt.json",
+      "run": 48725548339,
+      "checked_source": "7e1a7ab3bfd07d30b45f446d7756881fc18f9cb6",
+      "strict_passes": 193,
+      "additional_distinct_theorems": 3,
+      "theorems": [
+        "W863TransformedSegre.all_classes",
+        "W863TransformedSegre.fixed_support",
+        "W863TransformedSegre.registered_case"
+      ],
+      "source_bindings": [
+        {
+          "module": "W863TransformedSegre",
+          "blob": "afd3fa09bbc5ce6fecefae7784fe4582e42b616c",
+          "sha256": "bf0d9e976cb0093cf735922fa4ca76c2a78e960b80cbec5a04678c086a5dd01a",
+          "declarations": [
+            "W863TransformedSegre.all_classes",
+            "W863TransformedSegre.fixed_support",
+            "W863TransformedSegre.registered_case"
+          ],
+          "theorems": [
+            "W863TransformedSegre.all_classes",
+            "W863TransformedSegre.fixed_support",
+            "W863TransformedSegre.registered_case"
+          ]
+        }
+      ],
+      "repairs": [
+        {
+          "module": "W863VeroneseSmooth",
+          "old_blob": "87405ea6c776e003dfb918f16571c683a8e5087b",
+          "diagnostic": "W863VeroneseSmooth.lean:29:4: error: Type mismatch\n  DifferentiableAt.comp u ?m.80 hg\nhas type\n  DifferentiableAt ℂ (?m.79 ∘ g) u\nbut is expected to have type\n  DifferentiableAt ℂ (fun t => g t ((index n n).symm q).1) u\nW863VeroneseSmooth.lean:31:4: error: Type mismatch\n  DifferentiableAt.comp u ?m.122 hg\nhas type\n  DifferentiableAt ℂ (?m.121 ∘ g) u\nbut is expected to have type\n  DifferentiableAt ℂ (fun t => g t ((index n n).symm q).2) u\n",
+          "status": "proposed, native pending",
+          "method": "Use differentiableAt_pi.mp hg to obtain both coordinate derivatives directly."
+        }
+      ]
     }
   },
   "postclaim_race": {
