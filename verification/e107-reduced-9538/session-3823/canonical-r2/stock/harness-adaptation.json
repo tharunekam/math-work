@@ -1,0 +1,30 @@
+{
+  "session": "sess-20261211-2010-3823",
+  "method": "Reuse reviewed single-candidate construction and unmodified stock logging wrapper; change only exact target binding and corresponding error labels. Official tools remain unchanged.",
+  "source_packet_commit": "d902f599d527dd840dc3be3e90a4c1c740e22496",
+  "accepted_harness_original_commit": "e0a565d961edba44edb4b468c148a103daf29673",
+  "changes": [
+    {
+      "file": "driver.py",
+      "original_sha256": "dededa7d546f5dfc5b02aba012fbf12f8c33a303dafcd1228248d6477e4c0e39",
+      "adapted_sha256": "03a4881a3bdccb669c87c599a6f446362064516d3162a9607b68723b97ed55d6",
+      "bytes": 15320,
+      "diff": "--- midpoint/driver.py\n+++ semantic-r2/driver.py\n@@ -59,8 +59,8 @@\n     require(len(cfg[\"sources\"]) == len(cfg[\"checks\"]) == 1,\n             \"this harness permits exactly one candidate and one stock gate\")\n     require(cfg[\"sources\"][0][\"path\"] == cfg[\"checks\"][0][\"path\"] ==\n-            \"reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean\",\n-            \"only the declared reducer A may be checked\")\n+            \"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean\",\n+            \"only the declared semantic R2 may be checked\")\n     require(candidate.is_dir(), \"candidate checkout missing\")\n     head = git(candidate, \"rev-parse\", \"HEAD\").decode().strip()\n     require(head == cfg[\"candidate_commit\"], f\"candidate HEAD is {head}\")\n"
+    },
+    {
+      "file": "prepare-candidate.py",
+      "original_sha256": "6c9ed23c0af94c9b78ec9158999cd0922e0be53e32058d7149bfb455290ac424",
+      "adapted_sha256": "d567bb8396153ad69e227d614f204dc6a882afb7bcca024532e830a8c32925b5",
+      "bytes": 8258,
+      "diff": "--- midpoint/prepare-candidate.py\n+++ semantic-r2/prepare-candidate.py\n@@ -11,7 +11,7 @@\n import time\n \n SESSION = \"sess-20261211-2010-3823\"\n-TARGET = \"reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean\"\n+TARGET = \"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean\"\n \n \n def now():\n@@ -76,7 +76,7 @@\n         require(manifest[\"tree\"] == cfg[\"candidate_tree\"], \"candidate tree binding differs\")\n         require(manifest[\"target\"] == TARGET, \"unexpected target\")\n         require(len(cfg[\"sources\"]) == 1 and cfg[\"sources\"][0][\"path\"] == TARGET,\n-                \"exactly reducer A must be supplied\")\n+                \"exactly semantic R2 must be supplied\")\n         expected = cfg[\"sources\"][0]\n         require(len(source) == expected[\"bytes\"] and sha256(source) == expected[\"sha256\"]\n                 == manifest[\"source_sha256\"], \"candidate source length or SHA256 differs\")\n@@ -106,7 +106,7 @@\n             stream.write(source)\n         git(\"add\", \"--sparse\", \"--\", TARGET)\n         require(git(\"diff\", \"--cached\", \"--name-status\", \"HEAD\").decode().splitlines()\n-                == [\"A\\t\" + TARGET], \"index must contain only reducer A addition\")\n+                == [\"A\\t\" + TARGET], \"index must contain only semantic R2 addition\")\n         require(git(\"write-tree\").decode().strip() == manifest[\"tree\"], \"constructed index tree differs\")\n         head = git(\"hash-object\", \"-t\", \"commit\", \"-w\", \"--stdin\", stdin=raw).decode().strip()\n         require(head == manifest[\"head\"], \"stored commit object differs\")\n"
+    },
+    {
+      "file": "stock-check.sh",
+      "original_sha256": "629062dbd833362a4469d5383dda8ac0cd0e1c738a23d2c1332ccef92188af97",
+      "adapted_sha256": "629062dbd833362a4469d5383dda8ac0cd0e1c738a23d2c1332ccef92188af97",
+      "bytes": 653,
+      "diff": ""
+    }
+  ],
+  "executed_stock_gate": false
+}
