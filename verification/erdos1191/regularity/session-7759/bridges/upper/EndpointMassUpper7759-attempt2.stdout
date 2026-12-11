@@ -1,0 +1,37 @@
+lemmas/EndpointMassUpper7759.lean:37:4: error: unsolved goals
+case pos
+b : Nat → Nat
+N d : Nat
+ds : List Nat
+ih :
+  (List.map (fun d => weight N (b d)) (List.filter (fun d => decide (0 < b d ∧ b d ≤ N)) ds)).sum =
+    (List.map (fun d => weight N (b d)) ds).sum
+hd : 0 < b d ∧ b d ≤ N
+⊢ (List.map (fun d => weight N (b d)) (List.filter (fun d => decide (0 < b d) && decide (b d ≤ N)) ds)).sum =
+    (List.map (fun d => weight N (b d)) ds).sum
+lemmas/EndpointMassUpper7759.lean:38:4: error: unsolved goals
+case neg
+b : Nat → Nat
+N d : Nat
+ds : List Nat
+ih :
+  (List.map (fun d => weight N (b d)) (List.filter (fun d => decide (0 < b d ∧ b d ≤ N)) ds)).sum =
+    (List.map (fun d => weight N (b d)) ds).sum
+hd : ¬(0 < b d ∧ b d ≤ N)
+hz : weight N (b d) = 0
+⊢ (List.map (fun d => weight N (b d)) (List.filter (fun d => decide (0 < b d) && decide (b d ≤ N)) ds)).sum =
+    (List.map (fun d => weight N (b d)) ds).sum
+lemmas/EndpointMassUpper7759.lean:37:16: error: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+lemmas/EndpointMassUpper7759.lean:39:20: error: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hd, hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

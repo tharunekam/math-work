@@ -1,0 +1,29 @@
+List.pairwise_map.{u_1, u_2} {α : Type u_1} {α✝ : Type u_2} {f : α → α✝} {R : α✝ → α✝ → Prop} {l : List α} :
+  List.Pairwise R (List.map f l) ↔ List.Pairwise (fun a b => R (f a) (f b)) l
+List.pairwise_filter.{u_1} {α : Type u_1} {R : α → α → Prop} {p : α → Bool} {l : List α} :
+  List.Pairwise R (List.filter p l) ↔ List.Pairwise (fun x y => p x = true → p y = true → R x y) l
+List.Pairwise.imp.{u_1} {α : Type u_1} {R S : α → α → Prop} (H : ∀ {a b : α}, R a b → S a b) {l : List α} :
+  List.Pairwise R l → List.Pairwise S l
+List.Pairwise.filter.{u_1} {α : Type u_1} {R : α → α → Prop} {l : List α} (p : α → Bool) :
+  List.Pairwise R l → List.Pairwise R (List.filter p l)
+List.nodup_cons.{u_1} {α : Type u_1} {a : α} {l : List α} : (a :: l).Nodup ↔ ¬a ∈ l ∧ l.Nodup
+List.pairwise_cons.{u} {α : Type u} {R : α → α → Prop} {a : α} {l : List α} :
+  List.Pairwise R (a :: l) ↔ (∀ (a' : α), a' ∈ l → R a a') ∧ List.Pairwise R l
+List.sum_cons.{u} {α : Type u} [Add α] [Zero α] {a : α} {l : List α} : (a :: l).sum = a + l.sum
+List.sum_append.{u_1} {α : Type u_1} [Add α] [Zero α] [Std.LawfulLeftIdentity (fun x1 x2 => x1 + x2) 0]
+  [Std.Associative fun x1 x2 => x1 + x2] {l₁ l₂ : List α} : (l₁ ++ l₂).sum = l₁.sum + l₂.sum
+List.map_append.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} {l₁ l₂ : List α} :
+  List.map f (l₁ ++ l₂) = List.map f l₁ ++ List.map f l₂
+List.flatMap_cons.{u, v} {α : Type u} {β : Type v} {x : α} {xs : List α} {f : α → List β} :
+  List.flatMap f (x :: xs) = f x ++ List.flatMap f xs
+List.filter_cons.{u_1} {α : Type u_1} {x : α} {xs : List α} {p : α → Bool} :
+  List.filter p (x :: xs) = if p x = true then x :: List.filter p xs else List.filter p xs
+List.mem_filter.{u_1} {α✝ : Type u_1} {p : α✝ → Bool} {as : List α✝} {x : α✝} :
+  x ∈ List.filter p as ↔ x ∈ as ∧ p x = true
+List.mem_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} {b : β} {f : α → β} {l : List α} :
+  b ∈ List.map f l ↔ ∃ a, a ∈ l ∧ f a = b
+List.Pairwise.imp_of_mem.{u_1} {α : Type u_1} {l : List α} {R S : α → α → Prop}
+  (H : ∀ {a b : α}, a ∈ l → b ∈ l → R a b → S a b) (p : List.Pairwise R l) : List.Pairwise S l
+/workspace/scratch/1ed1e22d0b24/e1191/verification/erdos1191/regularity/session-7759/bridges/upper/Probe.lean:18:7: error(lean.unknownIdentifier): Unknown constant `List.nodup_map`
+/workspace/scratch/1ed1e22d0b24/e1191/verification/erdos1191/regularity/session-7759/bridges/upper/Probe.lean:19:7: error(lean.unknownIdentifier): Unknown constant `List.nodup_filter`
+List.nodup_range {n : Nat} : (List.range n).Nodup

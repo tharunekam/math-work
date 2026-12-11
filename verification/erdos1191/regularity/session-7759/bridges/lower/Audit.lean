@@ -1,0 +1,54 @@
+import lemmas.EndpointMassLower7759
+
+/-! Exact definitions, public theorem types and allowed-axiom audit. -/
+
+#print EndpointWeightCore7759.positiveLabels
+#print EndpointWeightCore7759.weight
+#print EndpointWeightCore7759.endpointMass
+#print EndpointWeightCore7759.markPrefix
+#print EndpointWeightCore7759.population
+#print EndpointWeightCore7759.markWeight
+#check EndpointWeightCore7759.mem_positiveLabels
+#print axioms EndpointWeightCore7759.mem_positiveLabels
+#check EndpointWeightCore7759.nodup_map_of_injective_on
+#print axioms EndpointWeightCore7759.nodup_map_of_injective_on
+#check EndpointWeightCore7759.positiveLabels_nodup
+#print axioms EndpointWeightCore7759.positiveLabels_nodup
+#check EndpointWeightCore7759.mem_markPrefix
+#print axioms EndpointWeightCore7759.mem_markPrefix
+#check EndpointWeightCore7759.range_increasing
+#print axioms EndpointWeightCore7759.range_increasing
+#check EndpointWeightCore7759.markPrefix_increasing
+#print axioms EndpointWeightCore7759.markPrefix_increasing
+#check EndpointWeightCore7759.markPrefix_nodup
+#print axioms EndpointWeightCore7759.markPrefix_nodup
+#check EndpointWeightCore7759.weight_zero_denominator
+#print axioms EndpointWeightCore7759.weight_zero_denominator
+#check EndpointWeightCore7759.sum_map_erase_of_mem
+#print axioms EndpointWeightCore7759.sum_map_erase_of_mem
+#check EndpointWeightCore7759.sum_map_le_of_nodup_subset
+#print axioms EndpointWeightCore7759.sum_map_le_of_nodup_subset
+#check EndpointMassLower7759.orderedPairs_members
+#print axioms EndpointMassLower7759.orderedPairs_members
+#check EndpointMassLower7759.orderedPairs_lt
+#print axioms EndpointMassLower7759.orderedPairs_lt
+#check EndpointMassLower7759.orderedPairs_nodup
+#print axioms EndpointMassLower7759.orderedPairs_nodup
+#check EndpointMassLower7759.orderedPairs_map
+#print axioms EndpointMassLower7759.orderedPairs_map
+#check EndpointMassLower7759.leftPairSum_map_eq
+#print axioms EndpointMassLower7759.leftPairSum_map_eq
+#check EndpointMassLower7759.gapLabels_subset
+#print axioms EndpointMassLower7759.gapLabels_subset
+#check EndpointMassLower7759.pair_gap_code
+#print axioms EndpointMassLower7759.pair_gap_code
+#check EndpointMassLower7759.pair_gap_injective
+#print axioms EndpointMassLower7759.pair_gap_injective
+#check EndpointMassLower7759.gapLabels_nodup
+#print axioms EndpointMassLower7759.gapLabels_nodup
+#check EndpointMassLower7759.gap_weight_sum
+#print axioms EndpointMassLower7759.gap_weight_sum
+#check EndpointMassLower7759.leftPairSum_le_endpointMass
+#print axioms EndpointMassLower7759.leftPairSum_le_endpointMass
+#check EndpointMassLower7759.endpointMass_lower
+#print axioms EndpointMassLower7759.endpointMass_lower

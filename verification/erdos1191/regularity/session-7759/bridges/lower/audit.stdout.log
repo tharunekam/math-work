@@ -1,0 +1,85 @@
+def EndpointWeightCore7759.positiveLabels : Nat → List Nat :=
+fun N => List.map Nat.succ (List.range N)
+def EndpointWeightCore7759.weight : Nat → Nat → Nat :=
+fun N a => (N / a).sqrt
+def EndpointWeightCore7759.endpointMass : (Nat → Nat) → Nat → Nat :=
+fun b N => (List.map (fun d => EndpointWeightCore7759.weight N (b d)) (EndpointWeightCore7759.positiveLabels N)).sum
+def EndpointWeightCore7759.markPrefix : (Nat → Nat) → Nat → List Nat :=
+fun b N => List.filter (fun x => decide (0 < x ∧ EndpointGapInvolution.Mark b x)) (List.range (N + 1))
+def EndpointWeightCore7759.population : (Nat → Nat) → Nat → Nat :=
+fun b N => (EndpointWeightCore7759.markPrefix b N).length
+def EndpointWeightCore7759.markWeight : (Nat → Nat) → Nat → Nat :=
+fun b N => (List.map (EndpointWeightCore7759.weight N) (EndpointWeightCore7759.markPrefix b N)).sum
+EndpointWeightCore7759.mem_positiveLabels {N d : Nat} : d ∈ EndpointWeightCore7759.positiveLabels N ↔ 0 < d ∧ d ≤ N
+'EndpointWeightCore7759.mem_positiveLabels' depends on axioms: [propext, Quot.sound]
+EndpointWeightCore7759.nodup_map_of_injective_on {α β : Type} (f : α → β) (xs : List α) (hx : xs.Nodup)
+  (hf : ∀ (a : α), a ∈ xs → ∀ (b : α), b ∈ xs → f a = f b → a = b) : (List.map f xs).Nodup
+'EndpointWeightCore7759.nodup_map_of_injective_on' depends on axioms: [propext, Quot.sound]
+EndpointWeightCore7759.positiveLabels_nodup (N : Nat) : (EndpointWeightCore7759.positiveLabels N).Nodup
+'EndpointWeightCore7759.positiveLabels_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+EndpointWeightCore7759.mem_markPrefix {b : Nat → Nat} {N x : Nat} :
+  x ∈ EndpointWeightCore7759.markPrefix b N ↔ 0 < x ∧ x ≤ N ∧ EndpointGapInvolution.Mark b x
+'EndpointWeightCore7759.mem_markPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+EndpointWeightCore7759.range_increasing (N : Nat) : List.Pairwise (fun x y => x < y) (List.range N)
+'EndpointWeightCore7759.range_increasing' depends on axioms: [propext, Quot.sound]
+EndpointWeightCore7759.markPrefix_increasing (b : Nat → Nat) (N : Nat) :
+  List.Pairwise (fun x y => x < y) (EndpointWeightCore7759.markPrefix b N)
+'EndpointWeightCore7759.markPrefix_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+EndpointWeightCore7759.markPrefix_nodup (b : Nat → Nat) (N : Nat) : (EndpointWeightCore7759.markPrefix b N).Nodup
+'EndpointWeightCore7759.markPrefix_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+EndpointWeightCore7759.weight_zero_denominator (N : Nat) : EndpointWeightCore7759.weight N 0 = 0
+'EndpointWeightCore7759.weight_zero_denominator' depends on axioms: [propext]
+EndpointWeightCore7759.sum_map_erase_of_mem {α : Type} [BEq α] [LawfulBEq α] (w : α → Nat) (a : α) (ys : List α) :
+  a ∈ ys → (List.map w ys).sum = w a + (List.map w (ys.erase a)).sum
+'EndpointWeightCore7759.sum_map_erase_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+EndpointWeightCore7759.sum_map_le_of_nodup_subset {α : Type} [BEq α] [LawfulBEq α] (w : α → Nat) (xs ys : List α) :
+  xs.Nodup → (∀ (a : α), a ∈ xs → a ∈ ys) → (List.map w xs).sum ≤ (List.map w ys).sum
+'EndpointWeightCore7759.sum_map_le_of_nodup_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+EndpointMassLower7759.orderedPairs_members (xs : List Nat) (p : Nat × Nat) :
+  p ∈ DecreasingPairWeight7759.orderedPairs xs → p.fst ∈ xs ∧ p.snd ∈ xs
+'EndpointMassLower7759.orderedPairs_members' depends on axioms: [propext, Quot.sound]
+EndpointMassLower7759.orderedPairs_lt (xs : List Nat) :
+  List.Pairwise (fun x y => x < y) xs → ∀ (p : Nat × Nat), p ∈ DecreasingPairWeight7759.orderedPairs xs → p.fst < p.snd
+'EndpointMassLower7759.orderedPairs_lt' depends on axioms: [propext, Quot.sound]
+EndpointMassLower7759.orderedPairs_nodup (xs : List Nat) : xs.Nodup → (DecreasingPairWeight7759.orderedPairs xs).Nodup
+'EndpointMassLower7759.orderedPairs_nodup' depends on axioms: [propext, Quot.sound]
+EndpointMassLower7759.orderedPairs_map (w : Nat → Nat) (xs : List Nat) :
+  DecreasingPairWeight7759.orderedPairs (List.map w xs) =
+    List.map (fun p => (w p.fst, w p.snd)) (DecreasingPairWeight7759.orderedPairs xs)
+'EndpointMassLower7759.orderedPairs_map' depends on axioms: [propext]
+EndpointMassLower7759.leftPairSum_map_eq (w : Nat → Nat) (xs : List Nat) :
+  DecreasingPairWeight7759.leftPairSum (List.map w xs) =
+    (List.map (fun p => w p.fst) (DecreasingPairWeight7759.orderedPairs xs)).sum
+'EndpointMassLower7759.leftPairSum_map_eq' depends on axioms: [propext, Quot.sound]
+EndpointMassLower7759.gapLabels_subset (b : Nat → Nat) (N d : Nat) :
+  d ∈ EndpointMassLower7759.gapLabels b N → d ∈ EndpointWeightCore7759.positiveLabels N
+'EndpointMassLower7759.gapLabels_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+EndpointMassLower7759.pair_gap_code (b : Nat → Nat) (N : Nat) (code : EndpointGapInvolution.Consistent b)
+  (p : Nat × Nat) (hp : p ∈ DecreasingPairWeight7759.orderedPairs (EndpointWeightCore7759.markPrefix b N)) :
+  b (p.snd - p.fst) = p.fst
+'EndpointMassLower7759.pair_gap_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+EndpointMassLower7759.pair_gap_injective (b : Nat → Nat) (N : Nat) (code : EndpointGapInvolution.Consistent b)
+  (p : Nat × Nat) :
+  p ∈ DecreasingPairWeight7759.orderedPairs (EndpointWeightCore7759.markPrefix b N) →
+    ∀ (q : Nat × Nat),
+      q ∈ DecreasingPairWeight7759.orderedPairs (EndpointWeightCore7759.markPrefix b N) →
+        p.snd - p.fst = q.snd - q.fst → p = q
+'EndpointMassLower7759.pair_gap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+EndpointMassLower7759.gapLabels_nodup (b : Nat → Nat) (N : Nat) (code : EndpointGapInvolution.Consistent b) :
+  (EndpointMassLower7759.gapLabels b N).Nodup
+'EndpointMassLower7759.gapLabels_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+EndpointMassLower7759.gap_weight_sum (b : Nat → Nat) (N : Nat) (code : EndpointGapInvolution.Consistent b) :
+  (List.map (fun d => EndpointWeightCore7759.weight N (b d)) (EndpointMassLower7759.gapLabels b N)).sum =
+    DecreasingPairWeight7759.leftPairSum
+      (List.map (EndpointWeightCore7759.weight N) (EndpointWeightCore7759.markPrefix b N))
+'EndpointMassLower7759.gap_weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+EndpointMassLower7759.leftPairSum_le_endpointMass (b : Nat → Nat) (N : Nat)
+  (code : EndpointGapInvolution.Consistent b) :
+  DecreasingPairWeight7759.leftPairSum
+      (List.map (EndpointWeightCore7759.weight N) (EndpointWeightCore7759.markPrefix b N)) ≤
+    EndpointWeightCore7759.endpointMass b N
+'EndpointMassLower7759.leftPairSum_le_endpointMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+EndpointMassLower7759.endpointMass_lower (b : Nat → Nat) (N : Nat) (code : EndpointGapInvolution.Consistent b) :
+  (EndpointWeightCore7759.population b N - 1) * EndpointWeightCore7759.markWeight b N ≤
+    2 * EndpointWeightCore7759.endpointMass b N
+'EndpointMassLower7759.endpointMass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

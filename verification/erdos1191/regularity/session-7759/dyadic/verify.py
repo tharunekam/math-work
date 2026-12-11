@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 SOURCE = ROOT / 'lemmas/DyadicShellIdentity7759.lean'
-BIN = Path('/workspace/scratch/1ed1e22d0b24/lean-runtime/lean-4.33.1-linux/bin')
+BIN = Path(os.environ.get('DYADIC_LEAN_BIN', str(ROOT.parent / 'lean-runtime/lean-4.33.1-linux/bin')))
 EXPECTED_COMMIT = '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 EXPECTED = {
