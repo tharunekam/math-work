@@ -69,3 +69,26 @@ unchanged. The source-level obligations still open after this bridge are the
 finite topological mass telescope, the exact free-component Euler normalization,
 and the actual unitary-perfect instantiation. This packet does not establish
 those hypotheses, a registered leaf, the original root, or leaderboard credit.
+
+## Completed independent check
+
+The final frozen receipt is
+`run-20261211-f2f3-final/receipt.json`, SHA256
+`23dc18c26e089c8c4d03eb029bbfb5041a4af2328f733f04fb704c49d2fc087a`.
+It binds published input35940d380583531d448428c8a8883469763b6f9f. All nine
+fresh strict compiles, nine separate module kernel replays, 21 explicit new
+interfaces, 39 standard-axiom audits, and the audit-module replay passed.
+The independent review digest is
+`f23bc8ddc3ccc30fe5a18b5cb5d26666694bbdf3b46a6944d19b2abfd2ba3cf3`.
+Root independently rehashed every command stream and confirmed all exit codes
+and permitted axiom sets. Seven original modules match both input and claim
+commits exactly; the previous rank/product receipts remain unchanged.
+
+The first evidence run correctly rejected a computable example that referenced
+the noncomputable subtree. That audit-only failure and prior plan are preserved
+in `run-20261211-f2f3`. Adding a noncomputable section to the audit did not change
+any proof source or expected type. The final full replay passed cleanly.
+
+Session08fc owns normalization, mass and supplier application. Our completed
+interfaces and MASS-HANDOFF.md are available to that session; no overlapping
+claim is taken. Both f2f3 bridge claims are released after durable final readback.

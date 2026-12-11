@@ -1,0 +1,74 @@
+{
+  "session": "sess-20261211-2242-f2f3",
+  "reviewer": "/root/audit_prs",
+  "reviewed_utc": "2026-12-11T23:47:28.703707+00:00",
+  "status": "PASS_ACTUAL_ORDINARY_FOREST_BRIDGE",
+  "published_input_commit": "35940d380583531d448428c8a8883469763b6f9f",
+  "original_dependency_commit": "ecb46f80b722ea2af2e1fceeb1e2f876ef22bc51",
+  "receipt_path": "run-20261211-f2f3-final/receipt.json",
+  "receipt_sha256": "23dc18c26e089c8c4d03eb029bbfb5041a4af2328f733f04fb704c49d2fc087a",
+  "source_identity": {
+    "original_modules": 7,
+    "all_original_modules_byte_identical_to_claim_and_published_commit": true,
+    "new_modules": 2,
+    "all_sources_rechecked_unchanged_at_end": true,
+    "uses_original_types": [
+      "Erdos1052.SplitForestDyadic.OrdinaryForest",
+      "Erdos1052.SplitForestDyadic.Reached"
+    ],
+    "no_replacement_forest_structure": true
+  },
+  "subtree_review": [
+    "forest_child_mem derives child membership directly from the original supplied permutation; reached_mem stays within the original vertices.",
+    "The subtree constructor filters original vertices by original Reached from [v], preserves the original children function and every local factorization, and proves exact root/child supplier coverage using Nodup. It does not assume the desired cancellation identity.",
+    "The constructor explicitly requires strict edge descent. This excludes a possible original-definition self-cycle at vertex 1: vertices=[1], roots=[], children 1=[1], b 1=1 and s 1=0 satisfy the original positive/evenFactor fields.",
+    "forest_children_lt correctly derives strict descent when all vertices exceed one, using positive child products and a binary factor of at least two. The constructor and all 12 public helper theorem interfaces match their independently stated expected types."
+  ],
+  "forest_rank_review": [
+    "The filter Euler comparison is proved multiplicatively and remains valid even if a generic list contains zero. The strict cap transfer separately assumes positive vertices, which supplies a positive filtered product.",
+    "The global strict cap and original memberEuler imply every vertex exceeds the scale. For scale 2^L this excludes vertex 1 even when L=0, so forest_descends_of_cap derives descent internally.",
+    "subtree_cancellation instantiates the original forestCancellation on the constructed subtree. For the exact free-forest type OrdinaryForest b (fun _ => 0), the valuation sum is proved zero by membership in the mapped zero list; the root product simplifies to v.",
+    "For the nonempty subtree, the strict Euler lower bound and cancellation give v < 2^K. The global cap gives 2^L < v, hence L < K. The inherited strict cap then gives 2^(2*L+(K-L)) < v*(2^L+1).",
+    "capped_forest_rank requires only the original free OrdinaryForest, original-vertex Nodup, L, the explicit global strict Euler cap, and v membership. No independent acyclicity, large-vertex, rank-positivity or cancellation hypothesis is added."
+  ],
+  "verification_summary": {
+    "fresh_strict_module_compiles": 9,
+    "separate_native_module_kernel_replays": 9,
+    "independent_new_expected_type_examples": 21,
+    "public_axiom_reports": 39,
+    "original_public_axiom_reports": 18,
+    "new_public_axiom_reports": 21,
+    "type_audit_kernel_replays": 1,
+    "all_final_commands_exit_zero": true,
+    "all_nine_compile_streams_empty": true,
+    "forbidden_source_tokens_detected": []
+  },
+  "axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "trusted_standard_imports": [
+    "Init",
+    "Std"
+  ],
+  "kernel_method": "Each selected module replayed in a fresh leanchecker process; imported Init/Std is trusted. This is Lean kernel replay, not an external independent kernel.",
+  "earlier_attempt": {
+    "receipt": "run-20261211-f2f3/receipt.json",
+    "sha256": "fb9002449e65a9e5c9c57ff36a35c3c850dec770eb9e7750ea6c8f304f44c556",
+    "result": "Nine module compiles and replays passed; the verification constructor example needed a noncomputable section. Only the TypeAudit context and its manifest hash were adjusted; all proof sources were unchanged. Failed receipt, raw output, exact source snapshots and previous plan remain preserved."
+  },
+  "attribution": "All seven original forest modules and their existing authorship are preserved unchanged. New Subtree and ForestRanks formalization is attributed to sess-20261211-2242-f2f3; review claims no original forest proof authorship.",
+  "remaining_scope": "This supplies genuine per-vertex rank inequalities for the actual original forest. Normalization, mass telescoping and final registered-target application are separate work; no upstream leaf or Erdos1052 root completion is claimed.",
+  "limitations": [
+    "This verifies the research forest bridge and its original dependency modules, not Erdos 1052 or a registered upstream leaf.",
+    "The unchanged upstream stock checker was not run; no Mathlib is imported by these modules.",
+    "Standard shipped Init/Std declarations are trusted; each owned/reused module is freshly compiled and kernel-replayed separately."
+  ],
+  "proof_source_mutations_by_reviewer": false,
+  "remote_mutations_by_reviewer": false,
+  "previous_packet_receipts_unchanged": {
+    "dyadic-rank/run-20261211-f2f3/receipt.json": "4e6e3d4a38d816ca4be01bfed5e00fac36f4862ae8cb9f76f726c3b92ab43422",
+    "dyadic-product/run-20261211-f2f3/receipt.json": "2781cab85fd0aeabd6f414a82752bd17f32f0f63f97521d1f1e92ad9254f62ba"
+  }
+}
