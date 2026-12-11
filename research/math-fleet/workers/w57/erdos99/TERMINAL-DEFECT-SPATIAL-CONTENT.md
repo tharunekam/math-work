@@ -18,6 +18,12 @@ The formula follows by differentiating x=|x|(cos theta,sin theta) on each edge; 
 
     N(U) <= j + (R_+^2/R_-) a.                           (1)
 
+For an explicit finite constant, R_+^2/R_- <= D/2+30 sqrt(D) for D>=1600. Put s=sqrt(D)>=40. Then R_->=D/3>0 by the prior estimate, and
+
+    (D/2+30s) R_- - R_+^2 = 6s^3-(433/2)s^2-30s >= 0,
+
+since s^3>=40s^2 and s^2>=40s. This verifies the displayed bound without an asymptotic estimate.
+
 An arc crossing the seam is counted by lifting it; a full circle is also covered by the bound. Every original diameter endpoint is a strict hull vertex by the exposing inequality in DIAMETER-COUNT.md, so (1) applies to ANY subset of original diameter endpoints. Unlike counting chosen diameter-vector directions, this is a statement on spatial positions about a common original center, and its asymptotic angular density constant is 1/2, not 1.
 
 ## 2. Period-independent necessary spread of exceptional terminals
@@ -55,7 +61,7 @@ There is a sharper bound for mesoscopic disk covers: assume max_j r_j=o(D). Two 
     N_j <= 1 + (2 R_+^2/R_-) arcsin(r_j/R_-)
         <= 1 + (2+o(1)) r_j,                            (5)
 
-where the o(1) is uniform over the disks by max r_j=o(D) and R_+/R_- tending to 1, and arcsin(t)/t tends to 1 at zero. Hence for covers with number of disks m=o(D) as well,
+where the o(1) is uniform over the disks because max r_j=o(D), R_+/R_- tends to 1, and arcsin(t)/t tends to 1 at zero. Hence for covers with number of disks m=o(D) as well,
 
     sum_j r_j >= (1/2-o(1))D.                           (6)
 

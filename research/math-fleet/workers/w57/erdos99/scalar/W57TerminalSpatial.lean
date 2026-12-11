@@ -32,15 +32,15 @@ theorem cover_content {ι : Type*} (I : Finset ι) (r N : ι → ℝ)
   calc
     E-q ≤ ∑ i ∈ I, N i := hcover
     _ ≤ ∑ i ∈ I, c*r i := Finset.sum_le_sum hlocal
-    _ = (∑ i ∈ I, r i)*c := by rw [Finset.mul_sum, mul_comm]
+    _ = (∑ i ∈ I, r i)*c := by rw [mul_comm (∑ i ∈ I, r i) c, Finset.mul_sum]
 
 /-- Finite angular budget, conditional on the established original terminal
 count and the geometric bound for the exceptional sites. -/
 theorem angular_budget (D g q j c a : ℝ)
-    (hT : D ≤ g+q+j+c*a) (hgj : g+q+j < D) (hc : 0 < c) :
+    (hT : D ≤ g+q+j+c*a) (_hgj : g+q+j < D) (hc : 0 < c) :
     (D-g-q-j)/c ≤ a := by
   apply (div_le_iff₀ hc).mpr
-  linarith only [hT]
+  nlinarith only [hT]
 
 #print axioms inner_radius
 #print axioms radial_coefficient
