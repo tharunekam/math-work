@@ -1,0 +1,56 @@
+{
+  "session": "sess-20261211-2242-f2f3",
+  "reviewer": "/root/audit_prs",
+  "reviewed_utc": "2026-12-11T23:19:23.608179+00:00",
+  "published_input_commit": "4cab107219fc231f7ebd5b175d31a496b772ce85",
+  "status": "PASS_STANDALONE_RESEARCH_COMPONENT",
+  "proof_source_mutations_by_reviewer": false,
+  "remote_mutations_by_reviewer": false,
+  "receipt_path": "run-20261211-f2f3/receipt.json",
+  "receipt_sha256": "4e6e3d4a38d816ca4be01bfed5e00fac36f4862ae8cb9f76f726c3b92ab43422",
+  "declarations_audited": 24,
+  "review_findings": [
+    {
+      "module": "Gap",
+      "finding": "Exact byte-for-byte reuse of W154 DyadicSubtreeCount.lean at claimed commit fd5ec3792f22dfb1c1270d30b7b6ba5de94d5513. Divisibility and strictly positive remaining budget justify the half-gap induction. No original authorship is reassigned."
+    },
+    {
+      "module": "Count",
+      "finding": "Coarse/fine filters form a disjoint exhaustive mass partition. The coarse common dyadic divisor divides the remaining budget. Sorted ranks give reversed divisibility of dyadic coins even when Nat subtraction truncates, so the original gap theorem applies. Both weak and strict exponent inequalities follow by monotonicity of powers of 2. Private helper is replayed with the complete module."
+    },
+    {
+      "module": "Layers",
+      "finding": "Decrementing every positive natural rank shifts the tail cutoff exactly. The first positive layer and induction give triangle L <= sum ranks, then twice_triangle yields the division-free quadratic bound. The strict count premise supplies the extra layer."
+    },
+    {
+      "module": "Order",
+      "finding": "mergeSort constructs an increasing permutation, and permutation preserves the rank sum. No sortedness is added to the final hypotheses."
+    },
+    {
+      "module": "Rank",
+      "finding": "Mass and tail counts are invariant under the constructed permutation. The final weak theorem requires only mass H ranks < 2^H, L <= H, and 2^H - 2^(H-L) <= mass H ranks; it concludes L <= length and L*(L+1) <= 2*sum. The strict variant replaces the threshold comparison by < and concludes L+1 <= length and (L+1)*(L+2) <= 2*sum. No ordering, positivity, distinctness, bounded-rank, supplier-forest, or root-theorem assumption was inserted."
+    }
+  ],
+  "explicit_type_audit": "TypeAudit.lean independently states all 24 public theorem signatures and applies each exact exported theorem; its fresh strict compile and kernel replay passed.",
+  "kernel_method": "Each selected module replayed in a fresh leanchecker process; imported Init is trusted. This is Lean kernel replay, not an external independent kernel.",
+  "axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "forbidden_source_tokens_detected": [],
+  "verification_summary": {
+    "fresh_strict_module_compiles": 5,
+    "separate_native_module_kernel_replays": 5,
+    "explicit_expected_types": 24,
+    "public_theorem_axiom_reports": 24,
+    "type_audit_kernel_replays": 1,
+    "all_exit_codes_zero": true,
+    "source_identity_rechecked_at_end": true
+  },
+  "limitations": [
+    "This verifies the finite numerical research component, not Erdos 1052 or a registered upstream leaf.",
+    "The unchanged upstream stock checker was not run; no Mathlib is imported by these modules.",
+    "Standard shipped Init declarations are trusted; each owned/reused module is freshly compiled and kernel-replayed separately."
+  ]
+}

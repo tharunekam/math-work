@@ -82,3 +82,19 @@ product estimate. These are separate obligations; no supplier theorem,
 uniform exponent bound, registered proof, merge or leaderboard credit is
 claimed here. Existing active H3, prefix, donor and cross-seed scopes remain
 untouched.
+
+## Completed independent check
+
+The frozen receipt is `run-20261211-f2f3/receipt.json` with SHA256
+`4e6e3d4a38d816ca4be01bfed5e00fac36f4862ae8cb9f76f726c3b92ab43422`.
+All five strict compiles, five fresh-process module kernel replays, 24 explicit
+expected-type checks, 24 standard-axiom reports, and the type-audit kernel replay
+passed. The original input is commit `4cab107219fc231f7ebd5b175d31a496b772ce85`.
+The independent review is `independent-review.json`. The root separately checked
+every raw stdout/stderr hash against the receipt and confirmed every exit code.
+Native object hashes are recorded; generated .olean objects are reproducible
+from the pinned sources and are not required as Git-tracked artifacts.
+
+Re-run with `python3 verification/erdos1052/session-f2f3/dyadic-rank/verify.py --help`
+for the documented command-line arguments. Existing receipt directories should
+remain immutable; use a new output directory for a new run.
