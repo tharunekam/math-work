@@ -26,7 +26,7 @@ private theorem diff_ratio {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F
   have hratio : DifferentiableAt ℂ (fun z : ℂ × ℂ => z.1 / z.2) (f x, g x) := by
     have h₁ : DifferentiableAt ℂ (fun z : ℂ × ℂ => z.1) (f x, g x) := by fun_prop
     have h₂ : DifferentiableAt ℂ (fun z : ℂ × ℂ => z.2) (f x, g x) := by fun_prop
-    simpa only [div_eq_mul_inv] using h₁.mul (h₂.inv h)
+    simpa only [div_eq_mul_inv] using h₁.fun_mul (h₂.fun_inv h)
   exact (hratio.restrictScalars ℝ).comp x hpair
 
 theorem differentiable_lift (i : Fin (a + 1)) (j : Fin (b + 1)) :

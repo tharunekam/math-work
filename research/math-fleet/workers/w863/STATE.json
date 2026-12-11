@@ -5918,6 +5918,55 @@
       "run": 48687116814,
       "source": "fd41d4034b04a95c23851d210bf562a5cd4824c2",
       "status": "native accepted components; inverse support size and period compatibility remain open"
+    },
+    "native_helpers_48694708134": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48694708134/native-receipt.json",
+      "run": 48694708134,
+      "checked_source": "42a2c5de95ea12767618ac2ddcfc47405f323779",
+      "strict_passes": 183,
+      "additional_distinct_theorems": 0,
+      "theorems": [],
+      "source_bindings": [],
+      "repairs": [
+        {
+          "path": "research/lefttosolve/wp-hodge-conjecture/W863ComplexAtlas.lean",
+          "old_blob": "203cb720c266f7e4b54773a93cac0ab18b9b615e",
+          "native_source_sha256": "3465a5e9cabbb90e7a68d07eaaba1672cbfb56e296637dc0eac1ee1a5d6b1078",
+          "native_diagnostic": "W863ComplexAtlas.lean:58:2: error: Type mismatch: After simplification, term\n  DifferentiableAt.mul (coord i) (DifferentiableAt.inv (coord j) hj)\n has type\n  @DifferentiableAt ℂ DenselyNormedField.toNontriviallyNormedField (HChartSpace d) Pi.normedAddCommGroup.toAddCommGroup\n    Pi.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ\n    NormedField.toNormedCommRing.toAddCommGroup (NormedAlgebra.toNormedSpace ℂ).toModule\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ((fun t => c.z t i) * (fun t => c.z t j)⁻¹) p\nbut is expected to have type\n  @DifferentiableAt ℂ DenselyNormedField.toNontriviallyNormedField (HChartSpace d) Pi.addCommGroup\n    (Pi.Function.module (Fin d) ℂ ℂ) Pi.topologicalSpace ℂ Complex.addCommGroup Semiring.toModule\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun t => c.z t i * (c.z t j)⁻¹) p\n",
+          "why": "Use generated lambda-form DifferentiableAt.fun_mul and fun_inv, from pinned Mathlib FDeriv/Mul.lean to_fun annotations. Preserve all statements and hypotheses.",
+          "status": "proposed; native verification pending"
+        },
+        {
+          "path": "research/lefttosolve/wp-hodge-conjecture/W863SegreDifferential.lean",
+          "old_blob": "c5c6eaa210921edf0ddf4a7dedf995edd6681039",
+          "native_source_sha256": "0c94c24a83d223b524148a612293467f495a5851274d66519d7df4f2d294aca0",
+          "native_diagnostic": "W863SegreDifferential.lean:29:4: error: Type mismatch: After simplification, term\n  DifferentiableAt.mul h₁ (DifferentiableAt.inv h₂ h)\n has type\n  @DifferentiableAt ℂ DenselyNormedField.toNontriviallyNormedField (ℂ × ℂ) Prod.normedAddCommGroup.toAddCommGroup\n    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ\n    NormedField.toNormedCommRing.toAddCommGroup (NormedAlgebra.toNormedSpace ℂ).toModule\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ((fun z => z.1) * (fun z => z.2)⁻¹) (f x, g x)\nbut is expected to have type\n  @DifferentiableAt ℂ DenselyNormedField.toNontriviallyNormedField (ℂ × ℂ) Prod.instAddCommGroup Prod.instModule\n    instTopologicalSpaceProd ℂ Complex.addCommGroup Semiring.toModule\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun z => z.1 * z.2⁻¹) (f x, g x)\n",
+          "why": "Use generated lambda-form DifferentiableAt.fun_mul and fun_inv, from pinned Mathlib FDeriv/Mul.lean to_fun annotations. Preserve all statements and hypotheses.",
+          "status": "proposed; native verification pending"
+        }
+      ]
+    },
+    "native_scheme_48694708107": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48694708107/native-receipt.json",
+      "run": 48694708107,
+      "checked_source": "42a2c5de95ea12767618ac2ddcfc47405f323779",
+      "strict_passes": 113,
+      "additional_distinct_theorems": 0,
+      "new_pass_records": []
+    },
+    "native_stock_replay_48694708163": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48694708163/native-receipt.json",
+      "run": 48694708163,
+      "checked_source": "42a2c5de95ea12767618ac2ddcfc47405f323779",
+      "blob": "9831cb8d80bdf16b753c43f948796d0502a3d813",
+      "verdict": "accepted",
+      "new_registered_theorems": 0
+    },
+    "quotient_lambda_derivative_repairs_20261211": {
+      "note": "research/lefttosolve/wp-hodge-conjecture/notes/quotient-lambda-derivatives-20261211.md",
+      "source": "42a2c5de95ea12767618ac2ddcfc47405f323779",
+      "run": 48694708134,
+      "status": "proposed; native verification pending"
     }
   },
   "postclaim_race": {
