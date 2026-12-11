@@ -1,0 +1,220 @@
+{
+  "session": "sess-20261211-2258-08fc",
+  "registered_problem_solved": false,
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_checkpoint": "33b789fdd43ddfe880e28c27ec792960b0f93c24",
+  "contract_sha256": "c13a9abc96e858e2df750f81e43ae24981be8bf57f639303ca486c99184236ea",
+  "contract_names": [
+    "SunProductNormA62eContract.charge",
+    "SunProductNormA62eContract.product_norm",
+    "SunSpacedProduct08fcContract.progression_pos",
+    "SunSpacedProduct08fcContract.progression_mono_count",
+    "SunSpacedProduct08fcContract.progression_le_prod",
+    "SunSpacedProduct08fcContract.gap_four",
+    "SunSpacedProduct08fcContract.inert_progression_le_prod",
+    "SunSpacedProduct08fcContract.multiplier_lower_bound",
+    "SunRowNorm08fcContract.norm_of_small_shared_factor",
+    "SunRowNorm08fcContract.norm_of_product_norm",
+    "SunRowNorm08fcContract.member_norm_of_small_shared_factor",
+    "SunRowNorm08fcContract.all_norm_of_small_shared_factors",
+    "SunExclusivePrimes08fcContract.exclusive_primes",
+    "SunExclusivePrimes08fcContract.exclusive_obstruction_set",
+    "SunExclusivePrimes08fcContract.prime_factor_count",
+    "SunExclusivePrimes08fcContract.multiplier_progression_bound"
+  ],
+  "inputs": {
+    ".github/workflows/sun-product-strengthening-08fc.yml": {
+      "sha256": "5ab45e59bd8b5ff0daaee1533aeefb26d59ed3ab33b1f09b1347961bee944333",
+      "git_blob": "4deba746034166d03ab6a92e8506b2bcdbd65d8b"
+    },
+    "verification/pointwise-representability/session-08fc/strengthening/exclusive-contract.lean": {
+      "sha256": "6c4c086269dd429d922c19b1ebfed8cdeb53addbf2403d8f65aa9effcdfb7021",
+      "git_blob": "967f6b59382472f963d30cc6c6008fe8f9876234"
+    },
+    "verification/pointwise-representability/session-08fc/strengthening/make_request.py": {
+      "sha256": "8cbc3a5e10b6cdec19cf07838341958135faff02f6db64c3eedda5324c691ae4",
+      "git_blob": "7ebd84101858377fac2552b8f4813a758c169fa4"
+    },
+    "verification/pointwise-representability/session-08fc/strengthening/row-contract.lean": {
+      "sha256": "329cc731d1b3dd54147d5a7c33a31db39845e98f2463fd4e061debd0fb98e1c1",
+      "git_blob": "ad9d1557b7007afeb9f1e0b71ee0c7c68a466fb9"
+    },
+    "verification/pointwise-representability/session-08fc/strengthening/spaced-contract.lean": {
+      "sha256": "e935259973c1545f37b3280a25832fa686431cbe9f407b3dbea737b9839c5d51",
+      "git_blob": "5e53247ac261c2514f4e7540e1d06750c9e12c3e"
+    },
+    "verification/pointwise-representability/session-a62e/product-norm/request.json": {
+      "sha256": "2337c9013324647d99c6a79bf70f631f8dcc32a0387b17882dab8d121281cc46",
+      "git_blob": "6c50cb533f2c299ec4ab953c3fca98869ad14d73"
+    },
+    "verification/pointwise-representability/session-a62e/product-norm/runner.py": {
+      "sha256": "fb7b09f92d6a9cfccbd47ad38b2868be9746a82be0ea3fb819e25cbee2ade657",
+      "git_blob": "3621f9ccdb7280faaed42eb0e132e764300985ee"
+    }
+  },
+  "sources": [
+    {
+      "path": "lemmas/SunPrimitiveObstructions.lean",
+      "module": "lemmas.SunPrimitiveObstructions",
+      "namespace": "SunPrimitiveObstructions",
+      "git_blob": "bbef6f6f9396bf0daa1b6ef6e955a0c2b0590586",
+      "sha256": "e6a9ff5b17172f126594072e2d364fb8e48957a5c41f164ed8ca011bf439cb40",
+      "public_theorems": [
+        "SunPrimitiveObstructions.companion",
+        "SunPrimitiveObstructions.norm_iff_small"
+      ],
+      "private_theorems": [
+        "SunPrimitiveObstructions.bad_prime",
+        "SunPrimitiveObstructions.not_norm_three"
+      ],
+      "imports": [
+        "Mathlib.NumberTheory.SumTwoSquares"
+      ]
+    },
+    {
+      "path": "lemmas/SunSharpResidualA639.lean",
+      "module": "lemmas.SunSharpResidualA639",
+      "namespace": "SunSharpResidualA639",
+      "git_blob": "49552de269844efd2668a9a0b9ee0bae6e12ba30",
+      "sha256": "95752fb563ddef428c9fac5302123344e88575a759daf1c78c96a9acfe0e0d02",
+      "public_theorems": [
+        "SunSharpResidualA639.large_pair",
+        "SunSharpResidualA639.norm_below",
+        "SunSharpResidualA639.sharp"
+      ],
+      "private_theorems": [
+        "SunSharpResidualA639.three_even",
+        "SunSharpResidualA639.small_cert",
+        "SunSharpResidualA639.next_inert",
+        "SunSharpResidualA639.escapes"
+      ],
+      "imports": [
+        "lemmas.SunPrimitiveObstructions",
+        "Mathlib.NumberTheory.Padics.PadicVal.Basic",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.NormNum.Prime"
+      ]
+    },
+    {
+      "path": "lemmas/SunProductNormA62e.lean",
+      "module": "lemmas.SunProductNormA62e",
+      "namespace": "SunProductNormA62e",
+      "git_blob": "4fa84e84cb68b970631234b141f66b9043819218",
+      "sha256": "3410e2fedbf24201d80d04f6e03ebaa5c9ec2286ef0b257e5f50ce124339d13e",
+      "public_theorems": [
+        "SunProductNormA62e.charge_prime",
+        "SunProductNormA62e.charge",
+        "SunProductNormA62e.charge_product",
+        "SunProductNormA62e.product_norm"
+      ],
+      "private_theorems": [],
+      "imports": [
+        "lemmas.SunSharpResidualA639",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ]
+    },
+    {
+      "path": "lemmas/SunSpacedProduct08fc.lean",
+      "module": "lemmas.SunSpacedProduct08fc",
+      "namespace": "SunSpacedProduct08fc",
+      "git_blob": "9b5d7aadc0dc6ef2f392c126227c0d9ec667457d",
+      "sha256": "1e60960fdbb1d16e231ce512a5f629df19ea5a98c018eb05a6a78a605282d4db",
+      "public_theorems": [
+        "SunSpacedProduct08fc.progression_pos",
+        "SunSpacedProduct08fc.progression_mono_count",
+        "SunSpacedProduct08fc.progression_le_prod",
+        "SunSpacedProduct08fc.gap_four",
+        "SunSpacedProduct08fc.inert_progression_le_prod",
+        "SunSpacedProduct08fc.multiplier_lower_bound"
+      ],
+      "private_theorems": [],
+      "imports": [
+        "Init"
+      ]
+    },
+    {
+      "path": "lemmas/SunRowNorm08fc.lean",
+      "module": "lemmas.SunRowNorm08fc",
+      "namespace": "SunRowNorm08fc",
+      "git_blob": "12d1e071fff95fd3a3f5e5ba273307767f4e8d5f",
+      "sha256": "1a260b19b4b0118c5119b8d8b7de6636ec197365506f81bcb16d77999a0a815f",
+      "public_theorems": [
+        "SunRowNorm08fc.norm_of_small_shared_factor",
+        "SunRowNorm08fc.norm_of_product_norm",
+        "SunRowNorm08fc.member_norm_of_small_shared_factor",
+        "SunRowNorm08fc.all_norm_of_small_shared_factors"
+      ],
+      "private_theorems": [
+        "SunRowNorm08fc.positive_product"
+      ],
+      "imports": [
+        "lemmas.SunProductNormA62e"
+      ]
+    },
+    {
+      "path": "lemmas/SunExclusivePrimes08fc.lean",
+      "module": "lemmas.SunExclusivePrimes08fc",
+      "namespace": "SunExclusivePrimes08fc",
+      "git_blob": "2ffc2ce0dfe96f75233050ccc0b77b52eb8d312d",
+      "sha256": "576645f7e326540f357e951ab03785481699468bd815d82078c254ffd994bf57",
+      "public_theorems": [
+        "SunExclusivePrimes08fc.exclusive_primes",
+        "SunExclusivePrimes08fc.exclusive_obstruction_set",
+        "SunExclusivePrimes08fc.prime_factor_count",
+        "SunExclusivePrimes08fc.multiplier_progression_bound"
+      ],
+      "private_theorems": [
+        "SunExclusivePrimes08fc.positive_product"
+      ],
+      "imports": [
+        "lemmas.SunProductNormA62e",
+        "lemmas.SunSpacedProduct08fc",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Sort",
+        "Mathlib.Data.Nat.Factorization.Basic"
+      ]
+    }
+  ],
+  "audit_names": [
+    "SunPrimitiveObstructions.companion",
+    "SunPrimitiveObstructions.norm_iff_small",
+    "SunSharpResidualA639.large_pair",
+    "SunSharpResidualA639.norm_below",
+    "SunSharpResidualA639.sharp",
+    "SunProductNormA62e.charge_prime",
+    "SunProductNormA62e.charge",
+    "SunProductNormA62e.charge_product",
+    "SunProductNormA62e.product_norm",
+    "SunSpacedProduct08fc.progression_pos",
+    "SunSpacedProduct08fc.progression_mono_count",
+    "SunSpacedProduct08fc.progression_le_prod",
+    "SunSpacedProduct08fc.gap_four",
+    "SunSpacedProduct08fc.inert_progression_le_prod",
+    "SunSpacedProduct08fc.multiplier_lower_bound",
+    "SunRowNorm08fc.norm_of_small_shared_factor",
+    "SunRowNorm08fc.norm_of_product_norm",
+    "SunRowNorm08fc.member_norm_of_small_shared_factor",
+    "SunRowNorm08fc.all_norm_of_small_shared_factors",
+    "SunExclusivePrimes08fc.exclusive_primes",
+    "SunExclusivePrimes08fc.exclusive_obstruction_set",
+    "SunExclusivePrimes08fc.prime_factor_count",
+    "SunExclusivePrimes08fc.multiplier_progression_bound",
+    "SunProductNormA62eContract.charge",
+    "SunProductNormA62eContract.product_norm",
+    "SunSpacedProduct08fcContract.progression_pos",
+    "SunSpacedProduct08fcContract.progression_mono_count",
+    "SunSpacedProduct08fcContract.progression_le_prod",
+    "SunSpacedProduct08fcContract.gap_four",
+    "SunSpacedProduct08fcContract.inert_progression_le_prod",
+    "SunSpacedProduct08fcContract.multiplier_lower_bound",
+    "SunRowNorm08fcContract.norm_of_small_shared_factor",
+    "SunRowNorm08fcContract.norm_of_product_norm",
+    "SunRowNorm08fcContract.member_norm_of_small_shared_factor",
+    "SunRowNorm08fcContract.all_norm_of_small_shared_factors",
+    "SunExclusivePrimes08fcContract.exclusive_primes",
+    "SunExclusivePrimes08fcContract.exclusive_obstruction_set",
+    "SunExclusivePrimes08fcContract.prime_factor_count",
+    "SunExclusivePrimes08fcContract.multiplier_progression_bound"
+  ]
+}

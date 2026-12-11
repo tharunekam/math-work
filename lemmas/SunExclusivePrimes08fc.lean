@@ -66,7 +66,22 @@ theorem exclusive_primes {h r T : ℕ} (hh : 0 < h) (ht : 0 < T)
       intro shared
       have bound := Nat.le_of_dvd gp (Nat.dvd_gcd (Nat.dvd_of_mem_primeFactors oq.1) shared)
       omega
-    simp [E, absentp, absentq, ne]
+    have kept : E = ({p, q} : Finset ℕ) := by
+      apply Finset.ext
+      intro l
+      constructor
+      · intro hl
+        exact (Finset.mem_filter.mp hl).1
+      · intro hl
+        apply Finset.mem_filter.mpr
+        refine ⟨hl, ?_⟩
+        rcases Finset.mem_insert.mp hl with rfl | singleton
+        · exact absentp
+        · have eq : l = q := Finset.mem_singleton.mp singleton
+          subst l
+          exact absentq
+    rw [kept]
+    simp [ne]
   · intro small
     have someAbsent : ¬ p ∣ T ∨ ¬ q ∣ T := by
       by_cases sharedp : p ∣ T
