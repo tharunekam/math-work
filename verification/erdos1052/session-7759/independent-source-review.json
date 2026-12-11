@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "session": "sess-20261211-2243-7759",
+  "reviewer": "/root/audit_swarm",
+  "review_kind": "Source and harness review independent of the pending hosted native execution",
+  "reviewed_utc": "2026-12-11T23:38:23.120195+00:00",
+  "worktree_head_at_review": "b7ee425f46f3ff10c699c081183c3e87652aad0e",
+  "status": "SOURCE_REVIEW_COMPLETE_NATIVE_VERDICT_PENDING",
+  "native_verdict": null,
+  "stock_verdict": null,
+  "hosted_runs": {
+    "bounded_target_module_run": 48897102643,
+    "original_full_import_run": 48893323491,
+    "separate_runs": true,
+    "run_ids_provided_by_parent": true,
+    "completed_artifacts_reviewed": false,
+    "status_independently_queried": false
+  },
+  "reviewed_files": [
+    {
+      "path": "lemmas/Level18CrossSeed.lean",
+      "read_from": "worktree",
+      "bytes": 52777,
+      "sha256": "c812c10ed985bc7f9e15bee0747b990983b4cd74862dd19e6db49fd642251486"
+    },
+    {
+      "path": "lemmas/Level18OddCofactorArithmetic.lean",
+      "read_from": "worktree",
+      "bytes": 866,
+      "sha256": "545dbcceb43935e503adb2cc722fbe37e16ed9611f016ffc2092a86e0e97dc3c"
+    },
+    {
+      "path": "lemmas/Level18CrossSeedDivisors.lean",
+      "read_from": "worktree",
+      "bytes": 1777,
+      "sha256": "27b4af796c0249b270aa425f28fe48539aac3445b15496f56c9b575facd81fcd"
+    },
+    {
+      "path": "verification/erdos1052/session-7759/inputs.json",
+      "read_from": "worktree",
+      "bytes": 2388,
+      "sha256": "034705cf08f5b9f8b06cefa720862dca61727b8058e653a0ab03cc97ed96807e"
+    },
+    {
+      "path": "verification/erdos1052/session-7759/Signatures7759.lean",
+      "read_from": "worktree",
+      "bytes": 1040,
+      "sha256": "e90d1ae722cc9ed258929fbf56a980f0d67d9d2c1160d1745af21c71b466b3af"
+    },
+    {
+      "path": "verification/erdos1052/session-7759/check-cross-seed-divisors.py",
+      "read_from": "worktree",
+      "bytes": 13443,
+      "sha256": "d63a2509954a99bc5a49f80b17e29444db273021104d9c805bab2994b1325e40"
+    }
+  ],
+  "module_identity_checks": [
+    {
+      "path": "research/math-fleet/workers/w154/valuation53/Repeated53Levels.lean",
+      "read_from": "git:b7ee425f46f3ff10c699c081183c3e87652aad0e",
+      "bytes": 13969,
+      "sha256": "48051836f75e85b0688e983db26d51cee3e24d705ee440a70062e482b93d48b5",
+      "module": "Repeated53Levels",
+      "manifest_sha256_match": true,
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "path": "research/math-fleet/workers/w154/valuation53/UnitaryOrdinaryPaths.lean",
+      "read_from": "git:b7ee425f46f3ff10c699c081183c3e87652aad0e",
+      "bytes": 4222,
+      "sha256": "240e13a05ca3823f1951a4aba758e0fa7d8601b39d53655bc3123c904fb47b30",
+      "module": "UnitaryOrdinaryPaths",
+      "manifest_sha256_match": true,
+      "imports": [
+        "Repeated53Levels",
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1"
+      ]
+    },
+    {
+      "path": "research/math-fleet/workers/w154/valuation53/Unitary53OddPaths.lean",
+      "read_from": "git:b7ee425f46f3ff10c699c081183c3e87652aad0e",
+      "bytes": 2075,
+      "sha256": "074e27bbb48e0c41e716af6574b634b4c22d840b7d356b06bfd596049b28dbae",
+      "module": "Unitary53OddPaths",
+      "manifest_sha256_match": true,
+      "imports": [
+        "UnitaryOrdinaryPaths"
+      ]
+    },
+    {
+      "path": "lemmas/Level18CrossSeed.lean",
+      "read_from": "worktree",
+      "bytes": 52777,
+      "sha256": "c812c10ed985bc7f9e15bee0747b990983b4cd74862dd19e6db49fd642251486",
+      "module": "Level18CrossSeed",
+      "manifest_sha256_match": true,
+      "imports": [
+        "Unitary53OddPaths"
+      ],
+      "public_inventory_matches": true,
+      "public_theorems": [
+        "Level18CrossSeed.meeting_paths",
+        "Level18CrossSeed.exclusions"
+      ]
+    },
+    {
+      "path": "lemmas/Level18OddCofactorArithmetic.lean",
+      "read_from": "worktree",
+      "bytes": 866,
+      "sha256": "545dbcceb43935e503adb2cc722fbe37e16ed9611f016ffc2092a86e0e97dc3c",
+      "module": "Level18OddCofactorArithmetic",
+      "manifest_sha256_match": true,
+      "imports": [
+        "Std"
+      ],
+      "public_inventory_matches": true,
+      "public_theorems": [
+        "Level18CrossSeed.middle_residue_iff_dvd"
+      ]
+    },
+    {
+      "path": "lemmas/Level18CrossSeedDivisors.lean",
+      "read_from": "worktree",
+      "bytes": 1777,
+      "sha256": "27b4af796c0249b270aa425f28fe48539aac3445b15496f56c9b575facd81fcd",
+      "module": "Level18CrossSeedDivisors",
+      "manifest_sha256_match": true,
+      "imports": [
+        "Level18CrossSeed",
+        "Level18OddCofactorArithmetic"
+      ],
+      "public_inventory_matches": true,
+      "public_theorems": [
+        "Level18CrossSeed.exclusions_iff_not_dvd",
+        "Level18CrossSeed.forbidden_not_dvd"
+      ]
+    }
+  ],
+  "mathematical_scope": {
+    "dyadic_exponent": 18,
+    "scale": 262144,
+    "scale_equals_two_to_level": true,
+    "forbidden_divisors": [
+      9,
+      19,
+      37,
+      73,
+      107,
+      109,
+      113,
+      197,
+      281,
+      467,
+      827,
+      853,
+      1033,
+      1129,
+      1597,
+      1613,
+      1873,
+      2141,
+      2307,
+      2571,
+      3153,
+      3651,
+      3821
+    ],
+    "list_length": 23,
+    "distinct_count": 23,
+    "all_odd": true,
+    "original_exclusion_case_count": 23,
+    "case_routes": [
+      {
+        "divisor": 9,
+        "certificate_theorem": "Unitary53OddPaths.square_path",
+        "modular_certificate_cofactors": [
+          9
+        ]
+      },
+      {
+        "divisor": 19,
+        "certificate_theorem": "Unitary53OddPaths.square_path",
+        "modular_certificate_cofactors": [
+          19
+        ]
+      },
+      {
+        "divisor": 37,
+        "certificate_theorem": "Unitary53OddPaths.square_path",
+        "modular_certificate_cofactors": [
+          37
+        ]
+      },
+      {
+        "divisor": 73,
+        "certificate_theorem": "Unitary53OddPaths.meeting_paths",
+        "modular_certificate_cofactors": [
+          73
+        ]
+      },
+      {
+        "divisor": 107,
+        "certificate_theorem": "Unitary53OddPaths.meeting_paths",
+        "modular_certificate_cofactors": [
+          107
+        ]
+      },
+      {
+        "divisor": 109,
+        "certificate_theorem": "Unitary53OddPaths.square_path",
+        "modular_certificate_cofactors": [
+          109
+        ]
+      },
+      {
+        "divisor": 113,
+        "certificate_theorem": "Unitary53OddPaths.square_path",
+        "modular_certificate_cofactors": [
+          113
+        ]
+      },
+      {
+        "divisor": 197,
+        "certificate_theorem": "Level18CrossSeed.meeting_paths",
+        "modular_certificate_cofactors": [
+          197,
+          197
+        ]
+      },
+      {
+        "divisor": 281,
+        "certificate_theorem": "Level18CrossSeed.meeting_paths",
+        "modular_certificate_cofactors": [
+          281,
+          281
+        ]
+      },
+      {
+        "divisor": 467,
+        "certificate_theorem": "Level18CrossSeed.meeting_paths",
+        "modular_certificate_cofactors": [
+          467,
+          467
+        ]
+      },
+      {
+        "divisor": 827,
+        "certificate_theorem": "Level18CrossSeed.meeting_paths",
+        "modular_certificate_cofactors": [
+          827,
+          827
+        ]
+      },
+      {
+        "divisor": 853,
+        "certificate_theorem": "Level18CrossSeed.meeting_paths",
+        "modular_certificate_cofactors": [
+          853,
+          853
+        ]
+      },
+      {
+        "divisor": 1033,
+        "certificate_theorem": "Level18CrossSeed.meeting_paths",
+        "modular_certificate_cofactors": [
+          1033,
+          1033
+        ]
+      },
+      {
+        "divisor": 1129,
+        "certificate_theorem": "Level18CrossSeed.meeting_paths",
+        "modular_certificate_cofactors": [
+          1129,
+          1129
+        ]
+      },
+      {
+        "divisor": 1597,
+        "certificate_theorem": "Level18CrossSeed.meeting_paths",
+        "modular_certificate_cofactors": [
+          1597,
+          1597
+        ]
+      },
+      {
+        "divisor": 1613,
+        "certificate_theorem": "Level18CrossSeed.meeting_paths",
+        "modular_certificate_cofactors": [
+          1613,
+          1613
+        ]
+      },
+      {
+        "divisor": 1873,
+        "certificate_theorem": "Level18CrossSeed.meeting_paths",
+        "modular_certificate_cofactors": [
+          1873,
+          1873
+        ]
+      },
+      {
+        "divisor": 2141,
+        "certificate_theorem": "Level18CrossSeed.meeting_paths",
+        "modular_certificate_cofactors": [
+          2141,
+          2141
+        ]
+      },
+      {
+        "divisor": 2307,
+        "certificate_theorem": "Level18CrossSeed.meeting_paths",
+        "modular_certificate_cofactors": [
+          2307,
+          2307
+        ]
+      },
+      {
+        "divisor": 2571,
+        "certificate_theorem": "Level18CrossSeed.meeting_paths",
+        "modular_certificate_cofactors": [
+          2571,
+          2571
+        ]
+      },
+      {
+        "divisor": 3153,
+        "certificate_theorem": "Level18CrossSeed.meeting_paths",
+        "modular_certificate_cofactors": [
+          3153,
+          3153
+        ]
+      },
+      {
+        "divisor": 3651,
+        "certificate_theorem": "Level18CrossSeed.meeting_paths",
+        "modular_certificate_cofactors": [
+          3651,
+          3651
+        ]
+      },
+      {
+        "divisor": 3821,
+        "certificate_theorem": "Level18CrossSeed.meeting_paths",
+        "modular_certificate_cofactors": [
+          3821,
+          3821
+        ]
+      }
+    ],
+    "route_counts": {
+      "Level18CrossSeed.meeting_paths": 16,
+      "Unitary53OddPaths.meeting_paths": 2,
+      "Unitary53OddPaths.square_path": 5
+    },
+    "final_theorem": "Level18CrossSeed.forbidden_not_dvd",
+    "final_hypotheses": [
+      "hu : Erdos1052.IsUnitaryPerfect n",
+      "uniq : forall p, p.Prime and p != 2 and p^2 divides n iff p = 53",
+      "ht : t % 2 = 1",
+      "he : n.factorization 53 = 262144 * t"
+    ],
+    "final_conclusion": "forall d in Level18CrossSeed.forbiddenDivisors, not (d divides t)",
+    "original_unitary_and_uniqueness_hypotheses_preserved": true,
+    "odd_cofactor_and_exact_exponent_equality_preserved": true,
+    "added_hidden_arithmetic_assumptions": false,
+    "divisor_primality_assumed": false,
+    "cofactor_case_scope_expanded": false,
+    "application_term": "(exclusions_iff_not_dvd ht he).mp (exclusions hu uniq)",
+    "original_theorems_reused": [
+      "Level18CrossSeed.exclusions",
+      "Level18CrossSeed.middle_residue_iff_dvd"
+    ],
+    "equivalence_reason": "Substitute the exact exponent equality, then use the existing scaled middle-residue iff divisibility in each direction. Apply the original residue exclusions unchanged.",
+    "arithmetic_edge_scope": "middle_residue_iff_dvd quantifies over every Nat d, including zero; it requires positive scaling and odd t, with no omitted positivity or primality condition on d.",
+    "auxiliary_equivalence_scope": "exclusions_iff_not_dvd itself needs only ht and he because it is an arithmetic equivalence; the final nondivisibility theorem additionally retains hu and uniq.",
+    "numeric_certificates_independently_recomputed": false
+  },
+  "signature_review": {
+    "signature_sha256_match": true,
+    "example_count": 3,
+    "covered_types": [
+      "generic middle_residue_iff_dvd with positive scale and odd t",
+      "full exclusions_iff_not_dvd under exact ht and he",
+      "full forbidden_not_dvd under hu, uniq, ht, he"
+    ],
+    "hypotheses_match_application": true
+  },
+  "harness_review": {
+    "all_six_source_hashes_match_manifest": true,
+    "fresh_empty_stage_required": true,
+    "canonical_commit": "53bf711a4b57effd9b55e65033a669350c8a3fb5",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "canonical_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1",
+    "genuine_import_route": "Pinned canonical oma_stage.lean stages the original canonical module into the genuine pinned FormalConjectures checkout; lake build compiles it; a fresh custom module stage is prepended to Lake LEAN_PATH.",
+    "source_slicing_or_theorem_replacement_observed": false,
+    "strict_compile_flags": [
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true"
+    ],
+    "compiled_custom_modules": [
+      "Repeated53Levels",
+      "UnitaryOrdinaryPaths",
+      "Unitary53OddPaths",
+      "Level18CrossSeed",
+      "Level18OddCofactorArithmetic",
+      "Level18CrossSeedDivisors"
+    ],
+    "target_kernel_modules": [
+      "Repeated53Levels",
+      "UnitaryOrdinaryPaths",
+      "Unitary53OddPaths",
+      "Level18CrossSeed",
+      "Level18OddCofactorArithmetic",
+      "Level18CrossSeedDivisors"
+    ],
+    "kernel_list_covers_exact_six_compiled_modules": true,
+    "separate_signature_compile_and_replay": true,
+    "total_custom_and_signature_compile_count": 7,
+    "total_target_and_signature_replay_count": 7,
+    "kernel_execution_observed": false,
+    "bounded_mode": "all_six_target_modules_over_genuine_imports",
+    "full_import_mode": "fresh_all_imports",
+    "full_import_flag": "--fresh-imports invokes leanchecker --fresh",
+    "preflight_only_status": "source_preflight_passed_only; must not be interpreted as native acceptance",
+    "named_axiom_inventory": [
+      "Level18CrossSeed.meeting_paths",
+      "Level18CrossSeed.exclusions",
+      "Level18CrossSeed.middle_residue_iff_dvd",
+      "Level18CrossSeed.exclusions_iff_not_dvd",
+      "Level18CrossSeed.forbidden_not_dvd"
+    ],
+    "named_axiom_inventory_count": 5,
+    "source_public_inventory_exact_for_three_target_modules": true,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rejects_extra_or_missing_names": true,
+    "rejects_duplicate_names": true,
+    "rejects_unrecognized_audit_lines": true,
+    "rejects_nonstandard_axioms": true,
+    "native_command_failure_or_timeout_prevents_passed_status": true,
+    "fresh_seven_public_objects_preserved_in_results": true,
+    "raw_stdout_stderr_and_exit_receipts_retained": true,
+    "actual_axiom_reports_observed": null,
+    "no_current_source_level_blocker_found": true
+  },
+  "lexical_source_scans": [
+    {
+      "path": "lemmas/Level18CrossSeed.lean",
+      "placeholder_tokens": [],
+      "custom_axiom_declarations": [],
+      "kind": "lexical inspection; not a kernel verdict"
+    },
+    {
+      "path": "lemmas/Level18OddCofactorArithmetic.lean",
+      "placeholder_tokens": [],
+      "custom_axiom_declarations": [],
+      "kind": "lexical inspection; not a kernel verdict"
+    },
+    {
+      "path": "lemmas/Level18CrossSeedDivisors.lean",
+      "placeholder_tokens": [],
+      "custom_axiom_declarations": [],
+      "kind": "lexical inspection; not a kernel verdict"
+    }
+  ],
+  "limits": [
+    "This JSON is a source review, not compilation, kernel replay, a completed hosted artifact audit, or an upstream registered-target verdict.",
+    "The 23 numeric seed/primality/modular certificates have not been independently evaluated in this review.",
+    "The five-name axiom gate covers the generic cross-seed result, exclusions, arithmetic equivalence, and two application theorems transitively; it does not separately list every private certificate or unused historical helper.",
+    "The current manifest lists all six target modules exactly; the driver relies on that manifest list for replay coverage.",
+    "Run 48893323491 remains separate from bounded run 48897102643; this review merges neither their receipts nor their verification scopes."
+  ],
+  "writes_authorized_and_performed": [
+    "verification/erdos1052/session-7759/independent-source-review.json"
+  ],
+  "source_ledger_or_git_mutations_performed": false
+}
