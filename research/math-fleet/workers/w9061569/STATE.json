@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 designated owner rechecked operations revision 6121 and legacy revision 1792, prior registered checkpoint e16c4169020a15226d5a2c43bc0810ecf60151a5, live expiry 2026-12-11T00:58:38.301215Z. Completion defect and rank-two graph arguments committed; stock heartbeat follows.",
+  "coordination": "G23 designated owner rechecked agent-operations revision 6126, legacy revision 1792; live owner and label unchanged, registered checkpoint ceda26035dfe4a4950c42b031d771da629b4f40c and expiry 2026-12-11T01:35:50.450240Z before current heartbeat. Latest rank-three exclusion, local inertia and support bounds committed; both strict checkers successful.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1297,6 +1297,25 @@
       "audit_source": "a65c214755010f8fe90dff8e902058118014200c",
       "audit_result": "32838243874f6b1973754122a0be73ecd654fbdb",
       "receipt": "456478147e61756ebf7fecab03ae3fe1581cd8bb"
+    },
+    "g23_odd_square_inertia": {
+      "proof": "e330cebb1a19969d4e634655d37cc016d6fb5bd7",
+      "initial_proof": "e9e34565491530fde7697e4c4b51c317b4a8d545",
+      "path": "odd_square_inertia.md",
+      "audit_source": "f0535c51e6e293305c44ccb6703e48b0400efb94",
+      "audit_result": "21958bb971d757720453081654bc96c81a3c78b3",
+      "local_audit_source": "ae5879c0eaae27ef09d1e169bbe19154e43af0d3",
+      "local_audit_result": "e16ecad04c2f000577d0c350b2788e2659ac0fdd",
+      "audit_blobs": [
+        "e49ff67e2ba7015f6ebe37ef61bf36a2ed2833ae",
+        "b9c188717df92dbec6819b3270b1e6463c67cdf2",
+        "9977ce33d0ee07598e06c133fdc3afe355e516a9",
+        "bef1e1ea239bc64337f8e7a8641bb8ee2ae6d495"
+      ],
+      "lean_source": "a062aa46dd9cb96e793191311b5fe99e6ccbabdf",
+      "workflow": "aa81f4d856b946676d6792d80f1841e30d773e4b",
+      "receipt": "f8ea057a4373d3674f5923ca3fc4012f2a31176d",
+      "scope": "Actual graph necessary conditions, no unrestricted forbidden orders. Small-rank cases use exact two-label capacity; high-block rank and sparse column support bound. Six Lean auxiliaries only, not complete graph theorem."
     }
   },
   "results": [
@@ -1646,9 +1665,8 @@
     }
   },
   "next_action": [
-    "Inspect actual strict small-rank checker run 48678090504, repair if needed and archive exact receipt before claiming acceptance.",
-    "Investigate rank-three and higher signed defects, using the exact kernel and completion trace identities and label capacities; extend beyond saturated high mean to unsaturated and lower-average minimum-degree witnesses. Full H2 root remains open.",
-    "Recheck both registries and current branch before writes; preserve W103 rounded-cut attribution and other owners."
+    "Investigate rank-four split signature (2,2), using the new high-neighborhood rank>=2, linear support upper bound and <=63-label heavy cover when w=2, or pursue more general inertia bounds via completion trace. Extend beyond saturation to unrestricted minimum-degree cases; full H2 root remains open.",
+    "Use current owner registry and branch; preserve W103 attribution, no competing leases or duplicate publication."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -1863,18 +1881,44 @@
       "repeat_byte_identical": true,
       "nonstar_pairs": 1637,
       "orientation_splits": 4900
+    },
+    "g23_odd_square_inertia": {
+      "command": "node odd_square_inertia_audit.js | cmp - odd_square_inertia_audit.json",
+      "passed": true,
+      "repeat_byte_identical": true,
+      "determinant_checks": 1024,
+      "nonzero_minors": 760,
+      "three_family_checks": 1226,
+      "negative_union_checks": 273420,
+      "bipartite_graph_controls": 60,
+      "rank_three_controls": 48,
+      "rank_four_controls": 6,
+      "high_zero_block_checks": 2754,
+      "opposite_row_cover_checks": 1260
+    },
+    "g23_odd_square_local_support": {
+      "command": "node odd_square_local_support_audit.js | cmp - odd_square_local_support_audit.json",
+      "passed": true,
+      "repeat_byte_identical": true,
+      "column_vector_checks": 1310,
+      "incidence_controls": 8,
+      "local_column_checks": 3570,
+      "four_nonzero_columns": 4,
+      "zero_block_pair_checks": 193,
+      "heavy_cover_checks": 10000,
+      "scope": "Partial incidence/label hypotheses on genuine C4-free bipartite controls, not full saturated witnesses."
     }
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Actual odd-square high-mean saturation forces nonzero signed rectangular completion defect E_C, support >= D+ceil((D-1)/8), rank >=3 at every possible odd D, and nullity(X)>=3. D=3 excluded entirely. Rank two excluded by label intersection for D>=9, incidence count for D=5, trace and negative-square contradiction for D=7. Root open.",
+  "current_scope": "Actual saturated high-mean odd-square witnesses have rank(E_C)>=4, nullity(X)>=4, and a high vertex whose C-neighbor defect rows span at least two dimensions (hence both inertia indices >=2). For w=min(inertia indices), each high h meets at most 4w supported low vertices; total support <=4wD; at most 32w-1 heavy M labels cover all support. D=3 previously excluded; rank-four and higher cases remain open.",
   "most_recent_pinned_check": {
-    "run": 48677000262,
-    "job": 149617578253,
+    "run": 48679703532,
+    "job": 149627001551,
     "status": "success",
-    "declarations": 5,
-    "source_commit": "fcb944c1ea14541fd249fc36122b09305c4daa9c",
-    "receipt": "research/math-fleet/workers/w9061569/verification/g23/odd-square-rank-two-receipt.json"
+    "declarations": 6,
+    "source_commit": "aa81f4d856b946676d6792d80f1841e30d773e4b",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g23/odd-square-inertia-and-original-receipts.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
@@ -1882,10 +1926,10 @@
     "canonical_h3_blob": "3aca2c41407c418682101be0be1ff638353659c2",
     "canonical_h3_fresh_match": true,
     "prior_attribution_preserved": "H2 tharunekam signed 36646 immutable landing 1d177c38be4fa5b9260a2c0238a9cff87f56b130; H3 Cameron-Lyons replacement signed 50306 immutable landing 5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
-    "root": "Public root open, canonical main proof path 404 on fresh read.",
+    "root": "Public root open, canonical main proof path 404 on fresh read",
     "w121": "Owner 47718911940 compile failure, archive success; independent 47718378237 compile success; read-only",
-    "w103": "Preserve previously merged PR 328 and signed 36648; no new disposition observed",
-    "signed_api": "Original submission URLs inaccessible on fresh read; no duplicate filing."
+    "w103": "PR 328 fresh read merged, merge 782b736876a7225e42bebd727248993e8b4a4c8a",
+    "signed_api": "Both original submission URLs inaccessible; immutable landing and current canonical proof blobs confirmed, no duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -1959,11 +2003,31 @@
       "receipt_commit": "456478147e61756ebf7fecab03ae3fe1581cd8bb"
     },
     "g23_odd_square_rank_two_small": {
-      "run": 48678090504,
-      "job": 149621344427,
-      "status": "in_progress",
-      "requested_declarations": 6,
-      "workflow_commit": "9fa88532722d5d2e8560ead1b58566d2858a871a"
+      "run": 48679546204,
+      "job": 149626453371,
+      "status": "success",
+      "declarations": 6,
+      "failed_runs": [
+        48678090504,
+        48678494666,
+        48679157723
+      ],
+      "repair_commit": "bb576077fff479a694c41c1c272406cd4466fb83",
+      "source_blob": "2aa338bedb7883f4a9d1285e5214971d1c7214ff",
+      "source_sha256": "e3715865f58e3feb462f5248cab422beb961df59a6eb15a210870ce85fee0248",
+      "receipt_commit": "f8ea057a4373d3674f5923ca3fc4012f2a31176d",
+      "repair_scope": "Explicit typed finite-sum lambdas and parenthesized subtraction; actual accepted source and immutable/current blob match."
+    },
+    "g23_odd_square_inertia": {
+      "run": 48679703532,
+      "job": 149627001551,
+      "status": "success",
+      "declarations": 6,
+      "source_commit": "aa81f4d856b946676d6792d80f1841e30d773e4b",
+      "source_blob": "c1b3ac9b6c8deff72b468c039f20bd565acd9e9e",
+      "source_sha256": "2701ddb2725abd8fee9e8a5afa247451a6201812cdcb1296fa2f70107c589eff",
+      "receipt_commit": "f8ea057a4373d3674f5923ca3fc4012f2a31176d",
+      "original_ten_revalidated": true
     }
   },
   "lean": {}
