@@ -1,0 +1,119 @@
+{
+  "status": "all_12_bounded_checks_matched_expected_results",
+  "positive_constructor": "q with nonzero positive weight and signed integer normal",
+  "legacy_r_semantics_preserved": true,
+  "checks": [
+    {
+      "case": "legacy_r_packet",
+      "checker": "coefficient_vector",
+      "expected_accept": true,
+      "exit_code": 0,
+      "stdout_sha256": "a3fca03e60490a5781ccc3e2da02a88804a7910141046cde99d939af2483e675",
+      "stderr_last_line": []
+    },
+    {
+      "case": "legacy_r_packet",
+      "checker": "symmetric_matrix",
+      "expected_accept": true,
+      "exit_code": 0,
+      "stdout_sha256": "72a105009c07acd1487f8d09563f74f668053049bccff42192f6e13d960f7bf9",
+      "stderr_last_line": []
+    },
+    {
+      "case": "mixed_positive_q_packet",
+      "checker": "coefficient_vector",
+      "expected_accept": true,
+      "exit_code": 0,
+      "stdout_sha256": "35fe7f3dfc354b54639e72591953c54059ba31e153cda442d6e2e500d9df296c",
+      "stderr_last_line": []
+    },
+    {
+      "case": "mixed_positive_q_packet",
+      "checker": "symmetric_matrix",
+      "expected_accept": true,
+      "exit_code": 0,
+      "stdout_sha256": "a4812b351800a6b772634ad72d4c6d23858f5ea5824c8b4a1ce80797e35b9c4a",
+      "stderr_last_line": []
+    },
+    {
+      "case": "negative_square_weight",
+      "checker": "coefficient_vector",
+      "expected_accept": false,
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_last_line": [
+        "ValueError: negative square multiplier"
+      ]
+    },
+    {
+      "case": "negative_square_weight",
+      "checker": "symmetric_matrix",
+      "expected_accept": false,
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_last_line": [
+        "AssertionError"
+      ]
+    },
+    {
+      "case": "wrong_normal_length",
+      "checker": "coefficient_vector",
+      "expected_accept": false,
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_last_line": [
+        "ValueError: invalid square normal"
+      ]
+    },
+    {
+      "case": "wrong_normal_length",
+      "checker": "symmetric_matrix",
+      "expected_accept": false,
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_last_line": [
+        "AssertionError"
+      ]
+    },
+    {
+      "case": "noninteger_normal_entry",
+      "checker": "coefficient_vector",
+      "expected_accept": false,
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_last_line": [
+        "ValueError: invalid square normal"
+      ]
+    },
+    {
+      "case": "noninteger_normal_entry",
+      "checker": "symmetric_matrix",
+      "expected_accept": false,
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_last_line": [
+        "AssertionError"
+      ]
+    },
+    {
+      "case": "oversized_square_negative_residual",
+      "checker": "coefficient_vector",
+      "expected_accept": false,
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_last_line": [
+        "ValueError: negative quadratic coefficient residual"
+      ]
+    },
+    {
+      "case": "oversized_square_negative_residual",
+      "checker": "symmetric_matrix",
+      "expected_accept": false,
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_last_line": [
+        "AssertionError"
+      ]
+    }
+  ]
+}
