@@ -1,0 +1,14 @@
+import FiniteSquareTelescoping7759
+
+/-! Named axiom audit for finite square telescoping. -/
+
+#print axioms FiniteSquareTelescoping7759.prefix_zero
+#print axioms FiniteSquareTelescoping7759.prefix_succ
+#print axioms FiniteSquareTelescoping7759.square_step
+#print axioms FiniteSquareTelescoping7759.square_step_difference
+#print axioms FiniteSquareTelescoping7759.square_step_bounds
+#print axioms FiniteSquareTelescoping7759.square_step_add_bounds
+#print axioms FiniteSquareTelescoping7759.interval_square_lower
+#print axioms FiniteSquareTelescoping7759.interval_square_upper
+#print axioms FiniteSquareTelescoping7759.interval_square_bounds
+#print axioms FiniteSquareTelescoping7759.interval_square_difference_bounds

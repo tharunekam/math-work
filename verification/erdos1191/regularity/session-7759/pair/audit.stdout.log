@@ -1,0 +1,44 @@
+DecreasingPairWeight7759.left_row_sum (x : Nat) (xs : List Nat) :
+  (List.map Prod.fst (List.map (fun y => (x, y)) xs)).sum = xs.length * x
+'DecreasingPairWeight7759.left_row_sum' depends on axioms: [propext, Quot.sound]
+DecreasingPairWeight7759.right_row_sum (x : Nat) (xs : List Nat) :
+  (List.map Prod.snd (List.map (fun y => (x, y)) xs)).sum = xs.sum
+'DecreasingPairWeight7759.right_row_sum' does not depend on any axioms
+DecreasingPairWeight7759.leftPairSum_eq_pairs (xs : List Nat) :
+  DecreasingPairWeight7759.leftPairSum xs = (List.map Prod.fst (DecreasingPairWeight7759.orderedPairs xs)).sum
+'DecreasingPairWeight7759.leftPairSum_eq_pairs' depends on axioms: [propext, Quot.sound]
+DecreasingPairWeight7759.rightPairSum_eq_pairs (xs : List Nat) :
+  DecreasingPairWeight7759.rightPairSum xs = (List.map Prod.snd (DecreasingPairWeight7759.orderedPairs xs)).sum
+'DecreasingPairWeight7759.rightPairSum_eq_pairs' depends on axioms: [propext]
+DecreasingPairWeight7759.decreasing_iff_pair_bounds (xs : List Nat) :
+  List.Pairwise (fun x y => y ≤ x) xs ↔ ∀ (p : Nat × Nat), p ∈ DecreasingPairWeight7759.orderedPairs xs → p.snd ≤ p.fst
+'DecreasingPairWeight7759.decreasing_iff_pair_bounds' depends on axioms: [propext, Quot.sound]
+DecreasingPairWeight7759.pair_sum_with_diagonal (xs : List Nat) :
+  DecreasingPairWeight7759.leftPairSum xs + DecreasingPairWeight7759.rightPairSum xs + xs.sum = xs.length * xs.sum
+'DecreasingPairWeight7759.pair_sum_with_diagonal' depends on axioms: [propext, Quot.sound]
+DecreasingPairWeight7759.pair_sum_identity (xs : List Nat) :
+  DecreasingPairWeight7759.leftPairSum xs + DecreasingPairWeight7759.rightPairSum xs = (xs.length - 1) * xs.sum
+'DecreasingPairWeight7759.pair_sum_identity' depends on axioms: [propext, Quot.sound]
+DecreasingPairWeight7759.sum_le_length_mul (xs : List Nat) (a : Nat) :
+  (∀ (b : Nat), b ∈ xs → b ≤ a) → xs.sum ≤ xs.length * a
+'DecreasingPairWeight7759.sum_le_length_mul' depends on axioms: [propext, Quot.sound]
+DecreasingPairWeight7759.rightPairSum_le_leftPairSum (xs : List Nat) :
+  List.Pairwise (fun x y => y ≤ x) xs →
+    DecreasingPairWeight7759.rightPairSum xs ≤ DecreasingPairWeight7759.leftPairSum xs
+'DecreasingPairWeight7759.rightPairSum_le_leftPairSum' depends on axioms: [propext, Quot.sound]
+DecreasingPairWeight7759.decreasing_pair_bound (xs : List Nat) (h : List.Pairwise (fun x y => y ≤ x) xs) :
+  (xs.length - 1) * xs.sum ≤ 2 * DecreasingPairWeight7759.leftPairSum xs
+'DecreasingPairWeight7759.decreasing_pair_bound' depends on axioms: [propext, Quot.sound]
+DecreasingPairWeight7759.sqrt_mono {a b : Nat} (hab : a ≤ b) : a.sqrt ≤ b.sqrt
+'DecreasingPairWeight7759.sqrt_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+DecreasingPairWeight7759.endpoint_weight_antitone (N a b : Nat) (ha : 0 < a) (hab : a ≤ b) : (N / b).sqrt ≤ (N / a).sqrt
+'DecreasingPairWeight7759.endpoint_weight_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+DecreasingPairWeight7759.endpoint_weights_decreasing (N : Nat) (xs : List Nat) :
+  List.Pairwise (fun a b => a < b) xs →
+    (∀ (a : Nat), a ∈ xs → 0 < a) → List.Pairwise (fun x y => y ≤ x) (List.map (fun a => (N / a).sqrt) xs)
+'DecreasingPairWeight7759.endpoint_weights_decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+DecreasingPairWeight7759.endpoint_pair_bound (N : Nat) (xs : List Nat) (hinc : List.Pairwise (fun a b => a < b) xs)
+  (hpos : ∀ (a : Nat), a ∈ xs → 0 < a) :
+  (xs.length - 1) * (List.map (fun a => (N / a).sqrt) xs).sum ≤
+    2 * DecreasingPairWeight7759.leftPairSum (List.map (fun a => (N / a).sqrt) xs)
+'DecreasingPairWeight7759.endpoint_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

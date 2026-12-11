@@ -1,0 +1,76 @@
+{
+  "session": "sess-20261211-2243-7759",
+  "observed_utc": "2026-12-11T22:51:52.771989+00:00",
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "archive_bytes": 570405234,
+  "runtime_path": "/workspace/scratch/1ed1e22d0b24/lean-runtime/lean-4.33.1-linux",
+  "installed_files": 5611,
+  "installed_file_bytes": 967673775,
+  "commands": [
+    {
+      "name": "RuntimeSmoke",
+      "step": "compile",
+      "command": [
+        "/workspace/scratch/1ed1e22d0b24/lean-runtime/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "--json",
+        "-o",
+        "RuntimeSmoke.olean",
+        "RuntimeSmoke.lean"
+      ],
+      "cwd": "/workspace/scratch/1ed1e22d0b24/lean-runtime",
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'runtime_smoke' does not depend on any axioms\",\"endPos\":{\"column\":6,\"line\":12},\"fileName\":\"RuntimeSmoke.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":12},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'runtime_omega' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":13},\"fileName\":\"RuntimeSmoke.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":13},\"severity\":\"information\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "RuntimeSmoke",
+      "step": "replay",
+      "command": [
+        "/workspace/scratch/1ed1e22d0b24/lean-runtime/lean-4.33.1-linux/bin/leanchecker",
+        "RuntimeSmoke"
+      ],
+      "cwd": "/workspace/scratch/1ed1e22d0b24/lean-runtime",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "StdSmoke",
+      "step": "compile",
+      "command": [
+        "/workspace/scratch/1ed1e22d0b24/lean-runtime/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "--json",
+        "-o",
+        "StdSmoke.olean",
+        "StdSmoke.lean"
+      ],
+      "cwd": "/workspace/scratch/1ed1e22d0b24/lean-runtime",
+      "exit": 0,
+      "stdout": "{\"caption\":\"\",\"data\":\"'std_smoke' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":9},\"fileName\":\"StdSmoke.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":9},\"severity\":\"information\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "StdSmoke",
+      "step": "replay",
+      "command": [
+        "/workspace/scratch/1ed1e22d0b24/lean-runtime/lean-4.33.1-linux/bin/leanchecker",
+        "StdSmoke"
+      ],
+      "cwd": "/workspace/scratch/1ed1e22d0b24/lean-runtime",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "remaining_disk_bytes": 1342304256,
+  "scope": "Init and Std module libraries; exact stock shared runtime; no Mathlib and no complete Lean or Lake umbrella. Optional release sources, headers, native static archives, LLVM and editor index files omitted. All installed module olean parts and IR are stock bytes. No modified kernel/checker and no custom axioms."
+}

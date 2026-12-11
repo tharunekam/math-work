@@ -1,0 +1,32 @@
+import DecreasingPairWeight7759
+
+/-! Exact public types and axiom dependencies for the decreasing-list pair bound. -/
+
+#check DecreasingPairWeight7759.left_row_sum
+#print axioms DecreasingPairWeight7759.left_row_sum
+#check DecreasingPairWeight7759.right_row_sum
+#print axioms DecreasingPairWeight7759.right_row_sum
+#check DecreasingPairWeight7759.leftPairSum_eq_pairs
+#print axioms DecreasingPairWeight7759.leftPairSum_eq_pairs
+#check DecreasingPairWeight7759.rightPairSum_eq_pairs
+#print axioms DecreasingPairWeight7759.rightPairSum_eq_pairs
+#check DecreasingPairWeight7759.decreasing_iff_pair_bounds
+#print axioms DecreasingPairWeight7759.decreasing_iff_pair_bounds
+#check DecreasingPairWeight7759.pair_sum_with_diagonal
+#print axioms DecreasingPairWeight7759.pair_sum_with_diagonal
+#check DecreasingPairWeight7759.pair_sum_identity
+#print axioms DecreasingPairWeight7759.pair_sum_identity
+#check DecreasingPairWeight7759.sum_le_length_mul
+#print axioms DecreasingPairWeight7759.sum_le_length_mul
+#check DecreasingPairWeight7759.rightPairSum_le_leftPairSum
+#print axioms DecreasingPairWeight7759.rightPairSum_le_leftPairSum
+#check DecreasingPairWeight7759.decreasing_pair_bound
+#print axioms DecreasingPairWeight7759.decreasing_pair_bound
+#check DecreasingPairWeight7759.sqrt_mono
+#print axioms DecreasingPairWeight7759.sqrt_mono
+#check DecreasingPairWeight7759.endpoint_weight_antitone
+#print axioms DecreasingPairWeight7759.endpoint_weight_antitone
+#check DecreasingPairWeight7759.endpoint_weights_decreasing
+#print axioms DecreasingPairWeight7759.endpoint_weights_decreasing
+#check DecreasingPairWeight7759.endpoint_pair_bound
+#print axioms DecreasingPairWeight7759.endpoint_pair_bound
