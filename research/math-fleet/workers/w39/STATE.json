@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261211t0407z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-11T04:19:45.450Z",
+  "updated_at": "2026-12-11T04:27:24.009Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Continue full conjecture with disjoint full-target counterexample-directed search; exact 50-prime finite capacity 204 is sharp.",
+  "next_action": "Continue the full Hou–Zeng conjecture, including disjoint counterexample-directed search and structural arguments; finite 50-prime capacity 204 and thirteen-summand extension are established but not universal.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/contiguous-twelve-20261211-g59/RECEIPT.json",
+  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/contiguous-thirteen-20261211-g60/RECEIPT.json",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -217,7 +217,7 @@
     "cause": "unresolved; no usable complete log",
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/cancelled-47423765409.json"
   },
-  "operations_last_heartbeat": "2026-12-11T03:19:53Z",
+  "operations_last_heartbeat": "2026-12-11T04:20:24.594108Z",
   "finite_progression_union": {
     "distinct_integers": 3149727524,
     "recorded_minimum_distinct_prime_shifts": 3,
@@ -6781,5 +6781,73 @@
     ],
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation60-sharp-overlap/RECEIPT.json",
     "receipt_blob": "6e3b2b52f17f568f5196f0e260dc5d53dfba8a77"
+  },
+  "generation60_contiguous_thirteen": {
+    "generation": 60,
+    "run_id": "w39-recovery-20261211t0407z",
+    "claim_commit": "472d72f8cad180234b327a6b0a38a0cfe76b49f6",
+    "heartbeat_commit": "8be87b19fa7c6c86fd19c68b5a34fe1cd234f595",
+    "parent": "264f290dd853687a0dddd42e873477a803f77670",
+    "scope": "full contiguous finite interval; thirteen distinct odd prime summands lower bound",
+    "lower": "50014260633601",
+    "upper": "50014261682176",
+    "count": 1048576,
+    "prior_endpoint": "50014260633600",
+    "cumulative_extension": 14261682176,
+    "minimum_distinct_prime_summands": 13,
+    "zero_below_thirteen": 0,
+    "distinct_shifts": 1706,
+    "fib": 66,
+    "cat": 26,
+    "base_primes": 481237,
+    "primary_fallbacks": 29271,
+    "independent_fallbacks": 24876,
+    "deterministic_bounded_mr_occurrences": 703911,
+    "distinct_audited_residuals": 239914,
+    "prior_sources": {
+      "commit": "cba6e178fc968797a5acfc3baa005979df41f67a",
+      "primary.py": "970dac528e2db8d10ca8bba4f17876fee1e5c1b4",
+      "independent.cpp": "a3e0877b68118b8213cb5e4272f55858b8a3942e"
+    },
+    "git_blobs": {
+      "primary.py": "f65fffb23a94c1a844ed4b221dc5ab96de1d47cd",
+      "independent.cpp": "2c91da918612d3f3c0dd1f628a5243cba9e3dfd6",
+      "primary.log": "7b045235b91dc68d3716025d189344cdab925032",
+      "independent.log": "8f5c2ccc11a5ffe1a0db43ad3528471433c0478c",
+      "README.md": "475208df76812bfc028d80a46612555728af65df"
+    },
+    "sha256": {
+      "primary.py": "23595d2793a150ecca4db88815d9a0fb515b11e28a17bfaca56d1961b2c5e77d",
+      "independent.cpp": "f97cd377444178e2b79eb0c027a2b83667531ebcaeb39857ac3a9fd0f932854f",
+      "primary.log": "a99654495ff89f6c12c26ab5608556215d2719f49f7148da2ef4de22828ee59c",
+      "independent.log": "aa35ea1a0a29b21bf1ca779f5a7535bf04041f4a1187f3f04fbc364da20fd9e2",
+      "primary-fallback.tsv": "e70bd9f94c39834e1442a159ca61436e0cb2e99c550748e2360508830dc1ccd5",
+      "independent-fallback.tsv": "6bf046783731b729d523cb2ca4a0b61e22f63fae370ec260d6fb16326aeda4e2"
+    },
+    "commands": [
+      "python3 primary.py > primary.log",
+      "g++ -O3 -std=c++17 -Wall -Wextra -pthread independent.cpp -o independent",
+      "./independent > independent.log"
+    ],
+    "exit_status": "all completed successfully",
+    "runtime_seconds": {
+      "primary": 11.43,
+      "independent": 1.98
+    },
+    "maxrss_kb": {
+      "primary": 371136,
+      "independent": 110888
+    },
+    "raw_streams_uploaded": false,
+    "limitations": [
+      "First 2^22 primary attempt timed out and discarded, complete 2^20 replay only",
+      "Lower bound, not exact minimum",
+      "Raw streams reproducible; not uploaded",
+      "No Lean check or universal proof"
+    ],
+    "root_proved": false,
+    "lean_checked": false,
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/contiguous-thirteen-20261211-g60/RECEIPT.json",
+    "receipt_blob": "895acd7344447301a32b96d693b40a3770584262"
   }
 }
