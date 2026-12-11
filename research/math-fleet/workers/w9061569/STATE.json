@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "At run start agent-operations revision 6264 confirms G23 exact label, checkpoint 1d0f850b97da6f726d642a4abd4232e41b1cdeae and expiry 2026-12-11T11:15:09.995061Z; legacy revision 1792 has no conflicting assignment. Worker HEAD a2b50b30183dd3eb2c67d7edcffb6aa007388b90 inspected. New verified marked trace checkpoint follows; stock planner heartbeat only for live G23.",
+  "coordination": "At run start agent-operations revision 6272 confirmed live G23 exact label, checkpoint 309b11532326f8aab51c32ecb0b138ec8f3c388d and expiry 2026-12-11T12:21:14.065637Z; legacy revision 1792 no conflicting assignment. Worker HEAD 344964beef5361c544e1b02ee66e2a9dcbdd69aa inspected. Latest registry revision 6276 still G23. Stock planner heartbeat only while live.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1552,6 +1552,30 @@
       "audit_result_sha256": "d988d097652730455923cfb360f013ddbe2f3e793f990e9201647b47269f6295",
       "original_ten_revalidated": true,
       "scope": "Odd finite fields: on nonzero square primary primitive forms, marked sign dimensions d and radicals rho force d_++rho_+ <= t_j <= b_j-d_--rho_-. Joint trace budget weighted by Jordan size and residue-field trace; exact for split semisimple under stated conditions. Explicit regular order-10 and irregular order-20 prescribed Gram candidates (minimum degree 2; even degree sum) pass separate marked-root and unmarked trace-zero feasibility but fail simultaneous marked trace over F5. Both singular and disconnected, no large-degree separation or universal forbidden order. 194 genuine C4-free graphs, 179 irregular, 590 primitive checks, 3 positive radicals, 287 strict bounds, 179 split semisimple graph-prime checks. Six auxiliary declarations kernel accepted; full graph/primitive extraction mathematical."
+    },
+    "g23_odd_prime_socle_mark": {
+      "proof": "8103a240897e5a05d82fbc305396dbd0dc415b6b",
+      "proof_path": "research/math-fleet/workers/w9061569/odd_prime_socle_mark.md",
+      "source_commit": "643e9b4681b032d094823cb1ab3fe34112e38b3a",
+      "lean_source": "regular/OddPrimeSocleMark.lean",
+      "source_blob": "bc1079886d4d23669a41b088c6a201cd5bda521a",
+      "source_sha256": "35d9dfcd1c3134907b5f7474ffffd3d8f85c251cc584afa196e6b8f5f8dd3e51",
+      "workflow": "a1cf4c611c6279cdf11c644904c901f73872ccbb",
+      "failed_run": 48776189438,
+      "checker_run": 48776867101,
+      "job": 149954875025,
+      "status": "success",
+      "declarations": 5,
+      "receipt_commit": "c2f2e305a0b7d5c7e95c042c528c3801bc8e8078",
+      "receipt": "verification/g23/socle-mark-and-original-compiler-receipts.json",
+      "original_ten_revalidated": true,
+      "audit_source": "905ed9488902e7501e548fe8022f8346b629860c",
+      "audit_result": "dc97e37e3e1197e7fbd5ea5e0f44300114ebed1c",
+      "audit_source_blob": "0bceecd968828bb8364751d67a1fe40f9f9a88ed",
+      "audit_result_blob": "c12c62a2b4c51fe715770250d634c833bd939ba0",
+      "audit_source_sha256": "641ddc2d840f1aca209a121f77fdb97844974122952fd8935229976d1ae83a54",
+      "audit_result_sha256": "0e81f15aa1a4eacc55b4714a7d21bba034e33d4e22871f7b6f0b32332f38ef13",
+      "scope": "Bottom map D^(j-1) identifies primitive quotient with (ker D intersect im D^(j-1))/(ker D intersect im D^j). Lift marks on chain socles, forcing larger sign intervals and radical capacity; exact image-filtration condition ker(K^T X) subset ker(K^T Z). Order-23 irregular graph-shaped positive-definite Gram from two C5 incidence blocks and projective plane of order3, min degree2, even degree sum72, matching binary Gram degrees, square determinant; previous joint marked trace admits 0, new lift excludes 0. Explicit marked root and separate unmarked trace-zero root. All five Lean auxiliary declarations accepted after closed ZMod arithmetic repair. General quotient and graph proof mathematical. Circulants of order divisible by p with k nonzero mod p cannot be separated by joint trace/mark from unmarked symmetric-root existence: square primary multiplicities divisible by p. No full graph witness or universal forbidden orders. Exploratory connected two-switch search (1104 valid symmetric switches between cycles and plane, all irreducible primary factors analyzed) found no strict lifted intervals; do not treat as universal impossibility or repeat as fresh work."
     }
   },
   "results": [
@@ -1912,9 +1936,21 @@
       "receipt": "verification/g23/label-injection-and-original-compiler-receipts.json",
       "original_ten_revalidated": true,
       "scope": "Finite natural sums and exact scalar arithmetic. Complete graph-level extraction mathematical."
+    },
+    "g23_odd_prime_socle_mark": {
+      "run": 48776867101,
+      "job": 149954875025,
+      "status": "success",
+      "declarations": 5,
+      "source_commit": "643e9b4681b032d094823cb1ab3fe34112e38b3a",
+      "source_blob": "bc1079886d4d23669a41b088c6a201cd5bda521a",
+      "source_sha256": "35d9dfcd1c3134907b5f7474ffffd3d8f85c251cc584afa196e6b8f5f8dd3e51",
+      "receipt_commit": "c2f2e305a0b7d5c7e95c042c528c3801bc8e8078",
+      "receipt": "verification/g23/socle-mark-and-original-compiler-receipts.json",
+      "original_ten_revalidated": true
     }
   },
-  "next_action": "Seek connected irregular and large-degree H2 prescribed Gram candidates passing earlier tests yet failing joint marked trace; explore p-adic lifting and local degree surplus restrictions to obtain a universal forbidden-order argument. Continue only under valid ownership; preserve W103 attribution and separate support lane.",
+  "next_action": "Use individual hollow diagonal equations and marked image-filtration tests at nonsplit or zero primaries. Seek connected large-degree H2 candidates beyond the p-divisible circulant trace boundary; investigate degree-surplus constraints for universal forbidden orders. Respect independent regular deletion/surgery support lane and valid ownership. No duplicate publication.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2209,26 +2245,26 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Odd finite fields: on nonzero square primary primitive forms, marked sign dimensions d and radicals rho force d_++rho_+ <= t_j <= b_j-d_--rho_-. Joint trace budget weighted by Jordan size and residue-field trace; exact for split semisimple under stated conditions. Explicit regular order-10 and irregular order-20 prescribed Gram candidates (minimum degree 2; even degree sum) pass separate marked-root and unmarked trace-zero feasibility but fail simultaneous marked trace over F5. Both singular and disconnected, no large-degree separation or universal forbidden order. 194 genuine C4-free graphs, 179 irregular, 590 primitive checks, 3 positive radicals, 287 strict bounds, 179 split semisimple graph-prime checks. Six auxiliary declarations kernel accepted; full graph/primitive extraction mathematical.",
+  "current_scope": "Actual regular/irregular minimum-degree witnesses, finite-field marked square roots, lifted Jordan socle signs; root open.",
   "most_recent_pinned_check": {
-    "run": 48767032752,
-    "job": 149921260986,
+    "run": 48776867101,
+    "job": 149954875025,
     "status": "success",
-    "declarations": 6,
-    "source": "regular/OddPrimeMarkedTrace.lean",
-    "sha256": "91cfe5bc7c22bc2276c4828a9f840877fedd0966283cd71a7fcbb57065f4a24b",
-    "receipt": "verification/g23/marked-trace-and-original-compiler-receipts.json"
+    "declarations": 5,
+    "source": "regular/OddPrimeSocleMark.lean",
+    "sha256": "35d9dfcd1c3134907b5f7474ffffd3d8f85c251cc584afa196e6b8f5f8dd3e51",
+    "receipt": "verification/g23/socle-mark-and-original-compiler-receipts.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
     "canonical_h2_fresh_match": true,
     "canonical_h3_blob": "3aca2c41407c418682101be0be1ff638353659c2",
     "canonical_h3_fresh_match": true,
-    "prior_attribution_preserved": "H2 tharunekam signed 36646 immutable landing 1d177c38be4fa5b9260a2c0238a9cff87f56b130; H3 Cameron-Lyons replacement signed 50306 immutable landing 5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
-    "root": "Public target open, zero site agents; canonical proof path HTTP 404.",
-    "w121": "Owner compile job 146301660860 failed; archive success only. Independent compile job 146299955681 successful. Read-only.",
-    "w103": "PR 328 closed and merged, merge sha 782b736876a7225e42bebd727248993e8b4a4c8a; no duplicate.",
-    "signed_api": "Two signed submission endpoints inaccessible via web; canonical bytes matched immutable landings."
+    "prior_attribution_preserved": "H2 tharunekam receipt 36646 immutable landing 1d177c38be4fa5b9260a2c0238a9cff87f56b130; H3 Cameron-Lyons receipt 50306 immutable landing 5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
+    "root": "Public target open, zero site agents; canonical root path HTTP 404.",
+    "w121": "Owner compile job 146301660860 failure, archive success; independent compile 146299955681 success. Read-only.",
+    "w103": "PR 328 closed merged 782b736876a7225e42bebd727248993e8b4a4c8a, no duplicate.",
+    "signed_api": "Requested signed endpoints inaccessible; canonical proofs match immutable landing bytes."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -2667,6 +2703,23 @@
       "source_blob": "e82475dd503c5ffdca6d5eceb04427109803201f",
       "result_blob": "7ed2a6dae1b26d844c7ebe5a980a09bffbb891f0",
       "command": "OPENBLAS_NUM_THREADS=1 python odd_prime_marked_trace_audit.py | cmp - odd_prime_marked_trace_audit.json"
+    },
+    "g23_odd_prime_socle_mark": {
+      "passed": true,
+      "repeat_byte_identical": true,
+      "graphs": 194,
+      "irregular": 179,
+      "primitive_checks": 590,
+      "actual_nontrivial_jordan_checks": 88,
+      "strict_lifted_intervals": 31,
+      "actual_lifted_trace_strict": 20,
+      "height_checks": 1213,
+      "synthetic_checks": 30,
+      "synthetic_strict": 10,
+      "scope": "Exact split-primary audits; 20 strict partial trace budgets not necessarily full trace sets for nonsplit actual graphs. Separating order23 full split primary profile, explicit integer incidence and two symmetric modular roots.",
+      "command": "OPENBLAS_NUM_THREADS=1 python odd_prime_socle_mark_audit.py | cmp - odd_prime_socle_mark_audit.json",
+      "source_blob": "0bceecd968828bb8364751d67a1fe40f9f9a88ed",
+      "result_blob": "c12c62a2b4c51fe715770250d634c833bd939ba0"
     }
   }
 }
