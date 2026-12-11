@@ -75,6 +75,27 @@ By the explicit F, ker(F^T) consists of (u_H,0_M) with X^T u_H=0. Therefore eps_
 
 On the centered U kernel the M coordinates vanish, and invariance means the H action is exactly A[H,H]. Its characteristic polynomial there is (t^2-D)^ceil(n/2), by irreducibility and its square-D identity. Divisibility in the full rational characteristic polynomial follows from an invariant-subspace basis. This proves the spectral multiplicity claim.
 
+## Theorem 3. Exact, rather than lower, high-block spectral multiplicity
+
+Let n be as above and T=A[H,H]. Then the multiplicity in Theorem 2 is exact:
+
+    mult_{sqrt(D)}(T)=mult_{-sqrt(D)}(T)=ceil(n/2).
+
+In fact every eigenvalue lambda of T satisfies lambda>=-sqrt(D), and whenever lambda^2>=D and the corresponding eigenvector is not centered, lambda must satisfy
+
+    (D+1-2 lambda)^2<=D+1.
+
+Proof: write Y=A[H,M]. The high-row equations give T1_H=X1_C (both degrees are a or a+1) and Y+X R^T=J_H,M. The latter is the exact H,M block F0_H=0 of the earlier extraction. Also T^2+Y Y^T+X X^T=D I+J_H. For an eigenvector u of T, put sigma=1_H^T u. Then
+
+    ||Y^T u||^2+||X^T u||^2=(D-lambda^2)||u||^2+sigma^2,
+    1_M^T Y^T u=(D+1-2 lambda) sigma.
+
+The second identity uses 1_M^T R=2 1_C^T and 1_C^T X^T u=1_H^T T u=lambda sigma. If lambda^2>=D, the first gives ||Y^T u||^2<=sigma^2; Cauchy-Schwarz gives the displayed necessary interval for any nonzero sigma. For lambda<=-sqrt(D) the interval fails. Therefore sigma=0, the first identity then rules out lambda<-sqrt(D), and at equality forces X^T u=Y^T u=0.
+
+All eigenvectors of T at -sqrt(D) are thus centered and in ker X^T. The same holds at +sqrt(D): the matrix is rational, so the automorphism of Q(sqrt(D)) interchanging the roots transports the kernel equations and the rational sum functional. More explicitly the eigenspace has a basis over Q(sqrt(D)), and its real span is the full real eigenspace, by elimination over that field. Conjugate each basis vector. Hence both eigenspaces are contained in the centered ker X^T whose dimension and square-D identity were established in Theorem 2. Their direct sum is that whole kernel, and equal multiplicities follow. This gives the exact equality. It does not rely on the graph being regular on H, on simple spectrum, or on a general claim that irrational eigenvectors of a rational symmetric matrix must be centered.
+
+Consequently the high induced graph must itself have at least ceil(r/2) copies of each of the two irrational eigenvalues, now with a precise reconstruction constraint on the nullity of X: if their common multiplicity is m0, then n is either 2m0-1 or 2m0, with the two alternatives distinguished by the constant-vector row/column-space test above.
+
 ## Scope
 
 No full saturated witness is asserted to exist. The proof rules out more actual saturated families, including all with bounded irrational high-block eigenvalue multiplicity, but it does not rule out arbitrarily growing multiplicity/defect rank, square D, unsaturated profiles, lower-average profiles, or regular graphs. The unrestricted minimum-degree Ramsey theorem remains open. Exact Lean auxiliaries cover the group-count arithmetic, norm combination, trace budgets, two centered-kernel invariance statements and parity arithmetic; the complete graph extraction and rational spectral argument are mathematical. No external novelty claim.
