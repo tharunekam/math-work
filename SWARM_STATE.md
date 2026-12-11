@@ -132,3 +132,12 @@ Both previously pending full checks are now confirmed accepted: [48471611154](ht
 The current native GitHub audit found no exact H2 in 55 open Erdős64 candidate PRs; the canonical proof is absent and the parent retains blob c8d6e2b17edd334aca4e02370ba035aa93f27e95. Complete exact-path pending and signed-queue reconciliation is still required before filing. Current-checker replay is being prepared in an isolated clean checkout. No new submission or merge is claimed.
 
 Owned paths: this ledger and verification/session-da78/ on this branch, plus one clean proof-only submission branch. Preserve the accepted source byte-for-byte and all inherited authorship, including W878 and sess-20261210-0059-a615. Operations and earlier fleet snapshots f656d6f7b8991f81ab0a9e547c8388d92ca9428e and 1d608f91f784e14a1c7eed4090067c745a44a67c contained no exact-target ownership record.
+
+
+### Current replay checkpoint — sess-20261211-2011-da78 — 2026-12-11T20:32:09+00:00
+
+CHECKPOINT / PUBLISHING. The recovered original stock receipts, unchanged source hash, independent audit and all 20 archived member hashes are reconciled at c7ec02c57734ed27139a4753d81efdab88635d19. The clean one-file local candidate 760819fb2f73e06d1b7b07c7b24db3bbce73d8c3 is based on canonical b54e94393f1346081b49c0d0c3ddde5cc146f575. Current lint passes, with the exact unchanged registered prerequisite and checker inputs.
+
+The first current run was interrupted before proof elaboration because a disk-space cleanup removed generated dependency C files and invalidated Lake build facets. Authentic pinned cache restoration completed; the genuine Formal Conjectures prerequisite is being built before restarting the unchanged checker. No new acceptance is inferred from this setup checkpoint. The two historical full-stock acceptances remain valid.
+
+The exact signed queue lookup, including this account's filings, returned no earlier H2 at 2026-12-11T20:17Z; final priority checks will be refreshed before publication. The adjacent parent target was audited for future assembly: straightforward concatenation exceeds the 524288-byte cap, and no unused-declaration or witness-only compression of the required size was identified. [Source-size and filing evidence](verification/session-da78/parent-assembly-feasibility.json). This is a bounded assembly audit, not a proof of impossibility; a substantial new refactor could change the result. No parent proof claim is taken.

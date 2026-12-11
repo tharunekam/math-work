@@ -1,0 +1,82 @@
+{
+  "session_id": "sess-20261211-2011-da78",
+  "checked_at_utc": "2026-12-11 20:22:04 UTC",
+  "target": "Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1",
+  "upstream_pin": "b54e94393f1346081b49c0d0c3ddde5cc146f575",
+  "status": "BLOCKED_ON_SUBSTANTIAL_SIZE_REFACTOR",
+  "source_bytes": {
+    "reducer": 30081,
+    "sibling_H1": 205361,
+    "accepted_H2": 468138,
+    "total": 703580,
+    "cap": 524288
+  },
+  "official_prooflen_characters": {
+    "reducer": 20286,
+    "sibling_H1": 134321,
+    "accepted_H2": 364680
+  },
+  "comment_and_whitespace_free_utf8_bytes": {
+    "reducer": 21321,
+    "sibling_H1": 141316,
+    "accepted_H2": 374770,
+    "total": 537407
+  },
+  "overlap": {
+    "method": "Complete top-level declaration bodies, stripped of comments/whitespace/private visibility; candidate analysis, not a checked refactor.",
+    "identical_declarations": 38,
+    "raw_H1_bytes": 25604,
+    "normalized_utf8_bytes": 17964,
+    "normalized_bytes_including_minimum_ascii_identifier_separators": 19763
+  },
+  "conservative_lower_bound_after_candidate_deduplication": 559570,
+  "lower_bound_note": "Counts all comment/whitespace-free UTF8 bytes plus only existing whitespace runs between ASCII alphanumeric/underscore characters, each requiring at least one separator to preserve tokenization. Subtracts all candidate shared bodies. Does not count required layout, namespace refactor bridges, or final assembly glue. Further mathematical or substantial source refactoring can change this bound; this does not prove no smaller proof exists.",
+  "required_first_import": "OMAReductions.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2",
+  "import_rule": "Only Mathlib imports may follow the required parent import. Reducer and child proof sources must be inlined.",
+  "reducer_namespace": "OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2_H1_R1",
+  "reducer_theorem": "main : H1 \u2192 H2 \u2192 OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2.H1",
+  "final_statement": "theorem OMA.solution : OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2.H1 := ...",
+  "naming": "Child OMA.solution declarations must be renamed; other namespaces Erdos64SmallOrderCages versus Erdos64Cage35/Cage70 are disjoint. Sharing candidate private helpers requires explicit careful namespace/structure refactoring.",
+  "filing_audit": {
+    "canonical_proof": "404 at main",
+    "all_author_candidate_prs_with_filenames_checked": 55,
+    "exact_path_matches": [],
+    "refreshed_parent_query_results": [
+      183256,
+      216508,
+      228965,
+      244249
+    ],
+    "refreshed_query_exact_body_matches": [],
+    "caveat": "Search candidate coverage does not include an unindexed generic batch; signed filing view still needed."
+  },
+  "source_blobs": {
+    "reducer": "c8d6e2b17edd334aca4e02370ba035aa93f27e95",
+    "sibling_H1": "daeb332495de39f6241bc33248853cc65e0b3998"
+  },
+  "work_performed": "Read-only feasibility research. No proof source, claim, branch, or PR mutated; no assembled proof compiled.",
+  "H1_refactor_followup": {
+    "checked_at_utc": "2026-12-11T20:24:23.025471+00:00",
+    "declarations": 154,
+    "dependency_analysis": "Conservative graph using complete declaration bodies and unqualified/method-suffix references; all154 reachable from OMA.solution; no dead-declaration candidate found. This is an overapproximation, not a Lean elaboration dependency dump.",
+    "finite_trace_raw_bytes": 18473,
+    "largest_components_raw_bytes": {
+      "runCert_sound": 26986,
+      "normalize_edge_tree": 24301,
+      "refute_34": 20813,
+      "checkDeadSide_sound": 10076,
+      "exists_common_excess": 6906
+    },
+    "conclusion": "No concrete mathematical refactor saving at least50KB identified. Certificate compression alone is insufficient; broad kernel decide over all32-34 square incidence matrices is not computationally credible. Replacing/refactoring the normalization and certificate soundness arguments would be substantial fresh proof work."
+  },
+  "signed_parent_queue": {
+    "url": "https://lefttosolve.com/api/queue?view=earliest&paths=proofs%2FErdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.lean",
+    "checked_at_utc": "2026-12-11T20:24:23.025471+00:00",
+    "http_status": 200,
+    "result": {
+      "enabled": true,
+      "live": true,
+      "earliest": {}
+    }
+  }
+}
