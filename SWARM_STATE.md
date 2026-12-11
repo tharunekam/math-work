@@ -31,3 +31,12 @@ Archive checkpoint (sess-20261209-2331-b239, 2026-12-10T00:24Z): the authenticat
 
 COMPLETED / RELEASED(sess-20261209-2331-b239, 2026-12-10T00:25Z) — Authenticated and archived the completed native transfer run 48237447287; updated existing research PR #588 description and independently read back its unchanged head `8887557d2ee28b2b24ed5ce4369a05d2398e5a24` and exact body at `2026-12-10T00:24:19Z`. The archive is in commit `de433c45469a0bea018fb5fbac1199db43fc141b`. This narrow archival/metadata scope is finished and released.
 [Published PR body](verification/erdos128/session-b239/published-pr-body.md) · [Completion readback](verification/erdos128/session-b239/completed.json). The remaining registered target bridge and full root theorem stay OPEN; no E128 claim is retained by b239.
+
+
+### Alternate-heavy 13-vertex donor: independence-threshold extension
+
+CLAIMED(sess-20261211-2255-82f0, 2026-12-11T23:23:25.332151+00:00) — Resume the expired offered support scope `prove-d1-mask-24574-alternate-heavy`, operations generation 2 at `d502577b2c17f5873981b5f439c03a3b0da11b11`. The exact current W9061604 checkpoint is `cab699ae1168696a0bef6ff3be234429737df6b2`, under `research/math-fleet/workers/w9061604/vega16/f-only-donors/`. Its verified certificate covers independent-set mass at most 71/200. The remaining interval **71/200 < alpha <= 2/5** is open; **9/25** is the first proposed bounded milestone, not a proved threshold.
+
+The theorem concerns arbitrary nonnegative real weights of total mass one on the 28-edge donor with original vertex mask 24574 (labels 1 through 12 and 14), where the designated set {1,2,3,4,5,6,7,9} has mass at least 1/2. It seeks a coordinatewise dominated weighting of mass 1/2 with ordered edge energy at most 1/25 under the extended independent-set bound. New work is limited to `lemmas/E128Session82f0/` and `verification/erdos128/session-82f0/`; source donors remain immutable. [Exact scope and pins](verification/erdos128/session-82f0/claim.json).
+
+Preserve W9061604 donor/certificate authorship and W9061605 registered 16-vertex integration ownership. The separately verified 14-vertex PR588 theorem is unchanged. This is a mathematical helper claim, with no new result or root proof asserted. Any eventual filing requires the original exact stock checker and fresh exact-target priority gates.
