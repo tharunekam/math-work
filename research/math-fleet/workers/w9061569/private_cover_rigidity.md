@@ -59,8 +59,7 @@ on this boundary, and every prime order for this fully covered profile.
 
 ## 3. Robust bounded-hole extension
 
-Assume s>=100*(h+B+1)^2. The threshold is deliberately generous, not
-claimed optimal. From (2),(3),
+Assume s>=(h+2)*(B+4*h+3). This explicit threshold is not claimed optimal. From (2),(3),
     sum_{light v}(a_v-1) <= h*s/(s-4h) < h+1,
 so the integer sum and number of light vertices are at most h.
 For a heavy row, p_v=0 and (3) gives 2*a_v>=s+2-2h. Three heavy rows
@@ -99,9 +98,10 @@ cell sizes and light private-neighbor counts,
     (s-C)*(sum_{i in S} a_i + sum_{light v}(a_v-1)) <= h*s.
 Since s>(h+1)*C, the integer budget
     E0 = 2*e(G[S]) + sum_{light v}(a_v-1) <= h.               (4)
-All the elementary threshold comparisons follow, for x=h+B+1>=1,
-from s>=100*x^2: C<=4*x, s>4*x^2; both factors of the displayed
-product are at least s-2*x, and (s-2*x)^2>h*s.
+All elementary threshold comparisons follow from the new threshold:
+C<=B+4*h+3 and s>(h+1)*C; also s>4*h*(h+1), s>6*h+2,
+s>2*B+2*h+3. Both factors in the displayed product are at least
+s/2, since s>=2*(B+2*h+1), and s^2/4>h*s.
 This also gives e(G[S])<=floor(h/2).
 
 Counting the cut between S and its complement gives the exact order
