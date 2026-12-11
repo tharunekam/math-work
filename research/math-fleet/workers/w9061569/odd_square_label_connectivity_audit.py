@@ -109,6 +109,19 @@ for D in (5,7,11,13):
         assert np.all(g[:h]==D+1) and np.all(g[h:h+m]==D) and np.all(g[h+m:]==D-1)
         if m<=8:subs=[s for b in range(1,m) for s in combinations(range(m),b)]
         else:subs=[tuple(sorted(rng.sample(range(m),b))) for b in range(1,m) for _ in range(16)] + [tuple(sorted(rng.sample(range(m),a+1))) for _ in range(120)]
+        for b0,c0 in combinations(range(m),2):
+            f=np.zeros(len(A),dtype=np.int64);f[h+b0]=1;f[h+c0]=-1
+            af=A@f;z=np.zeros_like(f);z[:h]=af[:h];v=af-z
+            w=np.zeros_like(f);w[h+m:]=R.T@f[h:h+m]
+            vc=np.zeros_like(f);vc[h+m:]=v[h+m:]
+            assert np.array_equal(A@(z+v),2*a*f-w)
+            assert np.array_equal(A@w,-z+vc+L@v)
+            assert not np.any(L[np.ix_(v==1,v==1)]) and not np.any(L[np.ix_(v==-1,v==-1)])
+            el=int(L[np.ix_(v==1,v==-1)].sum())
+            mu=int(R[b0]@R[c0]);yy=int(Y[:,b0]@Y[:,c0]);ss=int(A[h+b0,h+m:]@A[h+c0,h+m:])
+            assert el==2*a-2-mu+yy-ss
+            counts['local_label_pair_checks']+=1
+            counts['positive_local_leave_edges']+=int(el>0)
         cuts(X,Y,R,subs,True,A,L,a)
         counts['polarity_controls']+=1;counts['loop_controls']+=int(np.trace(A)>0)
         accepted+=1
