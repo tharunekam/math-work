@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261211t0707z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-11T07:17:54.495Z",
+  "updated_at": "2026-12-11T07:22:55.585Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Independently review the exceptional-conductor moving-prefix deduction; continue disjoint numerical and universal-proof research. Full registered conjecture open.",
+  "next_action": "Continue original conjecture; review the third-log moving-prefix argument; use new merged exact-count sieve on a disjoint interval or target search. No full proof or counterexample.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation63-exceptional-conductor/RECEIPT.json",
+  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation63-merged-exact-census/RECEIPT.json",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -218,9 +218,9 @@
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/cancelled-47423765409.json"
   },
   "operations_last_heartbeat": {
-    "commit": "4d1041da68d3a5205cf658c58407774822cd6213",
-    "generation": 62,
-    "expires_at": "2026-12-11T07:55:16.438955Z"
+    "commit": "d26b029b56cf812b1ae26edb6c362965f2dc9c9b",
+    "generation": 63,
+    "expires_at": "2026-12-11T08:48:27.037507Z"
   },
   "finite_progression_union": {
     "distinct_integers": 3149727524,
@@ -7544,5 +7544,80 @@
     ],
     "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation63-exceptional-conductor",
     "receipt_blob": "034871f9ebbd36bf633e986625f52a718a5f3668"
+  },
+  "generation63_exact_census": {
+    "generation": 63,
+    "run_id": "w39-recovery-20261211t0707z",
+    "claim_commit": "124d7803a131478cfcc481a062c0308fe8746a8b",
+    "heartbeat_commit": "d26b029b56cf812b1ae26edb6c362965f2dc9c9b",
+    "parent": "8018ee623592ef9d0e2e542a78578a81a716e56f",
+    "scope": "Full consecutive exact indexed and distinct-prime counts; no probabilistic primality",
+    "lower": "50014263779329",
+    "upper": "50014264827904",
+    "count": 1048576,
+    "prior_endpoint": "50014263779328",
+    "cumulative_extension": 14264827904,
+    "minimum_distinct_prime_summands": 15,
+    "exact_min_indexed": 15,
+    "minimizers": [
+      "50014264142617",
+      "50014264227787"
+    ],
+    "even_min_indexed": 29,
+    "odd_min_indexed": 15,
+    "distinct_shifts": 1706,
+    "eligible_indexed_pairs_at_minimizers": 1715,
+    "base_primes": 481237,
+    "merged_groups": 491,
+    "merged_odd_cells": 286970838,
+    "direct_odd_cells": 894435328,
+    "distinct_prime_occurrences": 56912315,
+    "indexed_triples": 57212386,
+    "trial_divisions": 18370181,
+    "raw_stream_bytes": 22021089,
+    "raw_streams_uploaded": false,
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "commands": [
+      "g++ -O3 -Wall -Wextra -std=c++17 merged.cpp -o merged",
+      "g++ -O3 -Wall -Wextra -std=c++17 direct.cpp -o direct",
+      "./merged > merged.log",
+      "./direct > direct.log",
+      "cmp merged.tsv direct.tsv",
+      "python3 minimizer.py > minimizer.log"
+    ],
+    "exit_status": "all zero",
+    "runtime_seconds": {
+      "merged": 2.15,
+      "direct": 8.61,
+      "minimizer": 3.94
+    },
+    "maxrss_kb": {
+      "merged": 13720,
+      "direct": 39408,
+      "minimizer": 122028
+    },
+    "git_blobs": {
+      "merged.cpp": "79bcdf610e54ab9d69246f09b8981c0a8b4a91a9",
+      "direct.cpp": "b47d689501c11bb601672cdab11f6bbe466e1744",
+      "minimizer.py": "3324d710fcd785f1a58ad2d73434685f4f7a1e7f",
+      "merged.log": "cd30556a6b16c115cf4d511fdc3363f55dcef75e",
+      "direct.log": "3994dcc485afeefef87985e937e8b65afc4e53c6",
+      "minimizer.log": "994e26c8889ca24bf327df46bf3c543ab9d1227c",
+      "README.md": "83c03804e2b9eba0619c6fb09182e0dc44140cc0"
+    },
+    "sha256": {
+      "merged.cpp": "b6357c50d72339050badc735d360f1762693a1552cb3394a2f0a9569d0c5f5ca",
+      "direct.cpp": "79754644fa8208a0d903ac92772bb45a386c47f786c13508bcc8c3f6bb60a80a",
+      "minimizer.py": "b5d261205f899f71d49fabc7dd0ef2d1f9c32955d42fe91b2ce683154d5f38d3",
+      "merged.log": "9ebf67574d2c9f6209c3d27f8f250f63384fa6ef493018d97a35ca49d8683de1",
+      "direct.log": "200edf1f2eea561c0553c12421e9caacdc7c6111962929c78ecb9a6a60d41fed",
+      "minimizer.log": "7fe82c2069e70282fcf511351ce59a6399c26ce3b94180ccaa6b0ccf2a0499c5",
+      "merged.tsv": "eee40373bc811447afdf7ce9b95f98a86ae46b156fe4218fb730f8a36217255a",
+      "direct.tsv": "eee40373bc811447afdf7ce9b95f98a86ae46b156fe4218fb730f8a36217255a"
+    },
+    "root_proved": false,
+    "lean_checked": false,
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation63-merged-exact-census/RECEIPT.json",
+    "receipt_blob": "99f126bc7fcf2e5a9e770a20aad643dc993fcd34"
   }
 }
