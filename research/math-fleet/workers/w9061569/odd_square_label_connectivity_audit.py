@@ -55,7 +55,22 @@ def cuts(X,Y,R,subsets,full=False,A=None,L=None,a=None):
             counts['nonzero_v']+=int(V>0)
             if y==0:
                 assert e==a*a-1
+                assert np.array_equal(R@w[h+m:],a*f[h:h+m])
+                assert np.array_equal(L@w,a*f+(2*a-2)*w)
+                assert not np.any(A@(f+2*w)) and not np.any(A[:h,:h]@z[:h])
+                E=R.T@R-2*np.eye(C,dtype=np.int64)-L[h+m:,h+m:]
+                assert not np.any(E@w[h+m:])
+                assert np.all(R@rc.astype(np.int64)==a-1)
+                AM=A[h:h+m,h:h+m]
+                assert np.array_equal(AM@f[h:h+m],np.zeros(m,dtype=np.int64))
+                if not np.any(np.diag(AM)):
+                    assert (a+1)%2==0
+                    Gm=nx.from_numpy_array(AM)
+                    assert all(len(component)%4==0 and len(component)>=8 for component in nx.connected_components(Gm))
+                    counts['hollow_middle_two_clique_controls']+=1
                 counts['disconnected_Y_controls']+=1
+                counts['exact_two_clique_quotient_checks']+=m
+                counts['integer_kernel_checks']+=3
                 examples.setdefault('disconnected_Y',{'D':2*a+1,'e':e,'y':y,'V':V,'W':W,'Z':Z})
             if V>0 and -v@L@v>0:
                 examples.setdefault('positive_ledger',{'D':2*a+1,'e':e,'y':y,'V':V,'VC':VC,'negative_leave_form':int(-v@L@v)})
