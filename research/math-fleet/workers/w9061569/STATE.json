@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "Stock planner renewed and synchronized G23 at registry revision 6332; registry checkpoint 45b0c8edc2ded3f0097c3dafe70b20669547932c; expiry 2026-12-11T19:23:42.386594Z; same designated owner. Verified core-defect transfer, exact audit and original compiler receipts are committed. This later STATE update records the actual planner receipt.",
+  "coordination": "G23 live at read of revision 6338, expires 2026-12-11T19:23:42.386594Z; exact two-cell proof, audit and compiler receipts committed. Request stock-planner renewal only after this verified STATE lands.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1845,6 +1845,27 @@
         "expiry": "2026-12-11T19:23:42.386594Z",
         "receipt_commit": "7d60c9b37ca2c9b4ce4aa1b5a0f227893ca10b5e"
       }
+    },
+    "g23_two_cell_square": {
+      "proof": "a45f57c6c63ecd6e85b1cf5aa14dab56cea32570",
+      "proof_path": "research/math-fleet/workers/w9061569/two_cell_square.md",
+      "proof_blob": "fae8b136e3fc8cc8df10ca91218b31e6ef0d2d74",
+      "lean_source": "ba73576577c824b60fa8d75c9d7b2fae9aa25be6",
+      "checker_workflow_commit": "0476f7fb43fd85b775162dedbe0611c0e84e90d7",
+      "checker_run": 48850397434,
+      "job": 150213966429,
+      "status": "success",
+      "declarations": 7,
+      "source_blob": "8a3a97aa022013f60281182979097a1d56393ac3",
+      "source_sha256": "c8b84c19f69f59929da02ac3d0da12f4fd410dab9108cb60ccf0685438022346",
+      "receipt_commit": "9502cebcae2ba1e8ac76a2ba049c80a846171d39",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g23/two-cell-square-and-original-compiler-receipts.json",
+      "original_ten_revalidated": true,
+      "audit_source": "94055fafebdf19589dabf5d672806cc63d209b14",
+      "audit_result": "31983da23acedb9d2f4e0a41358a9b72d343533f",
+      "audit_source_blob": "7f681e01851a16b81fc1586ac8213d2754bcc550",
+      "audit_result_blob": "ffb774cbc8ad2cc98ef81ea1300f982e285c6699",
+      "scope": "Actual C4-free graphs with marked core and uniform ordinary degree k, optional pole. Two distinct private cells P_i,P_j have common-middle injection into endpoint pairs; forbidden-cell union yields exact order bound. Shared core neighbor gives N >= k^2+u-1+epsilon-q_i*q_j+a_j*q_i+a_i*q_j-sum_{U}q_l, where q_l=k-|P_l|. For bounded signed defects B and a_i,a_j<=u, N>=k^2+u-1+epsilon-B^2-(4u-1)B, improved to (2u-1)B for nonnegative defects. Thus below k^2-O(1) core has maximum degree one, even with holes, ordinary multi rows and pole. With no pole or multi, g=k-j,1<=j<=u-1, bound N>=k^2-j^2-(2u-1)(j+u) in both core cases. Infinite mixed cycle/matching profile at t=4m>=12 obeys local degree sums, exact cell incidences, all core-involving C4 tests, but necessarily violates global endpoint budget; not claimed to pass W103 rounded cuts. Four genuine high-core-degree field cycle controls, ten low-core small markings. Root remains open."
     }
   },
   "results": [
@@ -2251,7 +2272,7 @@
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/hole-collision-compiler-receipt.json"
     }
   },
-  "next_action": "Do not replay core-defect transfer or the t=k prime obstruction. Investigate h>0,r=0,u=1 matching deficit and parity with holes, general u>=2 unsaturated multi and extensive low-degree core, plus disjoint regular root constraints. Apply new actual graph bounds beyond bounded-support profiles if possible. Root open.",
+  "next_action": "Do not replay the new two-cell square bound or local-check separators. Use the newly forced matching core below k^2-O(1) to resolve bounded holes/multi/pole and other degree gaps; pursue independent regular root obstructions and inspect latest released support work. Root open.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2546,16 +2567,16 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Near-minimal leave-exception support: complementary transfer controls large internal core degrees at t>=k; saturated multi gives bounded defect, u=1 full-cover no-pole composite orders, near-full pole matching and parity restrictions. General u>=1 with unsaturated multi or nonzero holes and extensive matching remains.",
+  "current_scope": "Near-minimal leave-exception support: two-cell common-middle injection forces core maximum degree one below the majority-degree square by more than a bounded defect. Eliminates unsaturated-multi and bounded-hole profiles with core degree >=2 there. Uniform low-degree core g=k-j, 1<=j<=u-1, no pole or ordinary multi, entirely excluded below square by a fixed bound. General u=1 matching with holes, matchings with pole/multi, majority k below sqrt(N), arbitrary irregular and regular root remain.",
   "most_recent_pinned_check": {
-    "run": 48839121279,
-    "job": 150173916879,
+    "run": 48850397434,
+    "job": 150213966429,
     "status": "success",
     "declarations": 7,
-    "receipt": "be2ea9f0931b935424cdf5b1d60439959240d5c7"
+    "receipt": "9502cebcae2ba1e8ac76a2ba049c80a846171d39"
   },
   "publication_reconciliation_latest": {
-    "root": "Fresh public problem record open and exact signature read; canonical main proof path returned 404.",
+    "root": "Fresh public problem record open, exact Lean signature read, canonical main root proof path 404.",
     "h2": {
       "current_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "immutable_landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
@@ -2576,8 +2597,8 @@
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
     },
-    "w121": "Actual 47718911940 compile failure and archive success, 47718378237 independent compile success. Read-only.",
-    "signed_api": "Both original submission endpoints inaccessible; landing receipts and canonical bytes revalidated. No duplicate filing."
+    "w121": "Actual owner 47718911940 compile failure/archive success, independent 47718378237 compile success. Read-only.",
+    "signed_api": "Both submission endpoints inaccessible; current canonical bytes and immutable landing attribution revalidated. No duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -3221,6 +3242,30 @@
       "result_blob": "521fafca4b5fc2628158947a73e4f75f04cc8911",
       "source_sha256": "16ba9fc251ddc37dc7bf1177b262efcd25ad193a3d2d04a86291d985610a4b31",
       "result_sha256": "d4eafbd0fff41874c28cb757b17a75bfcd13023e73503f7ca2dfc3aac24d1c36"
+    },
+    "g23_two_cell_square": {
+      "passed": true,
+      "repeat_byte_identical": true,
+      "command": "python two_cell_square_audit.py | cmp - two_cell_square_audit.json",
+      "atlas_graphs": 193,
+      "cubic_graphs": 2,
+      "field_hole_controls": 4,
+      "field_pole_controls": 8,
+      "large_cycle_controls": 4,
+      "markings": 17930,
+      "pair_bounds": 129776,
+      "shared_core_checks": 25756,
+      "positive_hole_shared_core_checks": 5804,
+      "positive_multi_shared_core_checks": 10837,
+      "pole_shared_core_checks": 13165,
+      "nonnegative_defect_checks": 23665,
+      "uniform_core_identity_checks": 970,
+      "near_square_low_core_checks": 10,
+      "separators": 5,
+      "source_sha256": "8b3b9df45e8cd7f18c54437b4cad72404a33ea6c335204331206aa374482c168",
+      "result_sha256": "77fde9437afaa61990a3f595b833e6feb493d2a37b6f0fe1a94235c0cce7c444",
+      "source_blob": "7f681e01851a16b81fc1586ac8213d2754bcc550",
+      "result_blob": "ffb774cbc8ad2cc98ef81ea1300f982e285c6699"
     }
   }
 }
