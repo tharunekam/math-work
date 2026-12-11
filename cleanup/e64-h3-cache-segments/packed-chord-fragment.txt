@@ -1,0 +1,56 @@
+/-- Remove the three coordinates within distance one, directly in a packed row. -/
+private def stripNear (a row : Nat) : Nat :=
+  row ^^^ (row &&& ((2^(a-1) ||| 2^a) ||| 2^(a+1)))
+
+private theorem stripNear_bit (a row b : Nat) :
+    (stripNear a row).testBit b = true ↔ row.testBit b = true ∧ 1 < jumpDistance a b := by
+  have near : (((2^(a-1) ||| 2^a) ||| 2^(a+1)) : Nat).testBit b =
+      decide (¬ 1 < jumpDistance a b) := by
+    simp only [Nat.testBit_or, Nat.testBit_two_pow]
+    by_cases far : 1 < jumpDistance a b
+    · have h₁ : a-1 ≠ b := by unfold jumpDistance at far; omega
+      have h₂ : a ≠ b := by unfold jumpDistance at far; omega
+      have h₃ : a+1 ≠ b := by unfold jumpDistance at far; omega
+      simp [far, h₁, h₂, h₃, Ne.symm h₁, Ne.symm h₂, Ne.symm h₃]
+    · have h : b = a-1 ∨ b = a ∨ b = a+1 := by unfold jumpDistance at far; omega
+      rcases h with h | h | h <;> subst b <;> simp [far]
+  simp only [stripNear, Nat.testBit_xor, Nat.testBit_and, near]
+  by_cases far : 1 < jumpDistance a b <;> cases row.testBit b <;> simp [far]
+
+def jumpChordRowsMask (masks : Nat → Nat) (size : Nat) : List Nat :=
+  (List.range size).map fun a => stripNear a (masks a)
+
+private theorem originalChordBit (neighbors : Nat → List Nat) (size a b : Nat) :
+    (unionMasks ((neighbors a).map fun t => if t < size ∧ 1 < jumpDistance a t then 2^t else 0)).testBit b = true ↔
+      b ∈ neighbors a ∧ b < size ∧ 1 < jumpDistance a b := by
+  rw [member_unionMasks]
+  constructor
+  · rintro ⟨word, member, hit⟩
+    obtain ⟨t, ht, rfl⟩ := List.mem_map.mp member
+    by_cases h : t < size ∧ 1 < jumpDistance a t
+    · rw [if_pos h, Nat.testBit_two_pow, decide_eq_true_eq] at hit
+      subst t
+      exact ⟨ht,h⟩
+    · simp [h] at hit
+  · rintro ⟨mem, bound, far⟩
+    exact ⟨2^b, List.mem_map.mpr ⟨b,mem,if_pos ⟨bound,far⟩⟩, by simp⟩
+
+theorem jumpChordRowsMask_eq (neighbors : Nat → List Nat) (masks : Nat → Nat) (size : Nat)
+    (rows : ∀ a b, (masks a).testBit b = true ↔ b ∈ neighbors a)
+    (bounds : ∀ a b, b ∈ neighbors a → b < size) :
+    jumpChordRowsMask masks size = jumpChordRows neighbors size := by
+  unfold jumpChordRowsMask jumpChordRows
+  congr 1
+  funext a
+  apply Nat.eq_of_testBit_eq
+  intro b
+  have h₁ := stripNear_bit a (masks a) b
+  have h₂ := originalChordBit neighbors size a b
+  have iff : (stripNear a (masks a)).testBit b = true ↔
+      (unionMasks ((neighbors a).map fun t => if t < size ∧ 1 < jumpDistance a t then 2^t else 0)).testBit b = true := by
+    rw [h₁,h₂,rows]
+    exact ⟨fun h => ⟨h.1,bounds a b h.1,h.2⟩,fun h => ⟨h.1,h.2.2⟩⟩
+  cases ha : (stripNear a (masks a)).testBit b <;>
+    cases hb : (unionMasks ((neighbors a).map fun t => if t < size ∧ 1 < jumpDistance a t then 2^t else 0)).testBit b <;>
+    simp_all
+
