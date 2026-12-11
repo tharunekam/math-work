@@ -263,7 +263,7 @@
     "listed_declarations": 1603,
     "native_status": "Run 48192545989 initial exact-source helper receipt: 98 strict passed modules, 918 distinct audited names, 561 names new versus preceding 357-name inventory. Full suite passed=false; no stock verdict.",
     "exact_root_proved": false,
-    "latest_mathematical_milestone": "Native accepted forward registered degree transport through quadratic Veronese and exact smooth-chain period-vanishing equivalence in both directions; general root remains open.",
+    "latest_mathematical_milestone": "Bidirectional registered Hodge implication under quadratic Veronese embedding; quadratic projective spaces have fixed support for every ordinary class. 200/201 strict helper passes.",
     "geometric_special_case": "W863SegreCase.registered_case native accepted in 48702306076, checked 635f9dce6bfbfb62f062877d86311ea93e1d2794; general root open.",
     "special_case_notes": "research/lefttosolve/wp-hodge-conjecture/notes/product-projective-support.md",
     "prior_projective_space": "https://github.com/AscentSB/LeftToSolve/blob/1e79be8f4a9373432247a69fae3748a59f9046b6/findings/hodge/HodgeH8All.lean#L1999",
@@ -1328,7 +1328,18 @@
       "W863FramePaths.eval_det",
       "W863FramePaths.frame_path",
       "W863FramePaths.identity_action",
-      "W863FramePaths.continuous_varying_action"
+      "W863FramePaths.continuous_varying_action",
+      "W863VeroneseCase.support",
+      "W863VeroneseCase.support_subset",
+      "W863VeroneseCase.support_small",
+      "W863VeroneseCase.all_classes",
+      "W863VeroneseCase.fixed_support",
+      "W863VeroneseCase.registered_case",
+      "W863VeroneseInvariance.smallSupport_preimage",
+      "W863VeroneseInvariance.full_of_alg",
+      "W863VeroneseInvariance.smallSupport_image_iff",
+      "W863VeroneseInvariance.degree_iff",
+      "W863VeroneseInvariance.registered_iff"
     ],
     "baseline_evidence": "research/lefttosolve/wp-hodge-conjecture/receipts/47657338348/evidence.json",
     "small_cycle_class": "The iterates preserve support and cyclehood; a telescoping chain in the same space bounds the difference. Small simplices have strictly controlled diameter. Independent finite arithmetic checks accompany the source; Lean kernel verdict pending.",
@@ -1344,11 +1355,11 @@
     "quadratic_geometry": "Source checkpoint: for any ProjAlg X its tensor-square image is the symmetric locus in its Segre square and preserves SmallSupport k. Partial trace is a continuous inverse, natural under inclusion. Native check pending.",
     "linear_periods": "Source checkpoint: pullback along a real continuous linear map agrees with pushforward on smooth rational chains, including degree zero; native check pending.",
     "veronese_tests": "Source-level preservation of registered smoothness, and of every off-diagonal test via partial trace. The test uses a fixed nonzero column locally for each arbitrary holomorphic lift; global smooth-chain period identity is available. Native verification pending.",
-    "veronese_case": "Source-level: the registered Hodge implication is preserved by taking quadratic Veronese images, with the same algebraic support dimension. Every degree-2k class of the full quadratic Veronese variety has a representative on the image of the first min(k,n)+1 coordinates, independent of the cycle. Full Hodge conjecture remains unresolved; native verification still pending.",
+    "veronese_case": "Native accepted W863VeroneseCase.registered_case and fixed_support at 0350380ea746980dae87efa6175e203569667f2c.",
     "veronese_diagonal": "Native accepted in 48750573581, including source_iff_image and image_iff_trace.",
     "inverse_dimension": "The Veronese preimage is projectively algebraic and k+1 upstairs hyperplanes give k+1 downstairs quadratic detectors. The homogeneous point line prime now witnesses strict inclusion under the vertex. Native verification pending.",
     "detector_theorem": "Source-level projective dimension bridge: k+1 polynomial functions vanishing at zero and detecting every nonzero point of the algebraic cone imply the registered SmallSupport n k bound. Proof uses strong Nullstellensatz, Krull's height theorem, prime avoidance for linear forms, and a point-line prime below the vertex. Native verification pending.",
-    "veronese_equivalence": "Source-level equivalence of the full registered degree implication for X and its quadratic Veronese image. Algebraic support dimension is both preserved and reflected, all original periods and filling conditions retained. This is an embedding-invariance reduction, not resolution of the general Hodge inclusion. Pinned Linux verification pending.",
+    "veronese_equivalence": "Native accepted W863VeroneseInvariance.degree_iff and registered_iff at 0350380ea746980dae87efa6175e203569667f2c; root equivalent to testing quadratic images, not a proof of the general Hodge conjecture.",
     "cone_height": "For each homogeneous presentation of a nonempty complex projective algebraic set, the source gives SmallSupport n k Y iff the vertex ideal has height at most k+1 in the quotient by the equations, including nonradical presentations. All general-case support conclusions remain conditional on the unproved Hodge inclusion. Native verification pending.",
     "matrix_equations": {
       "native": "pending",
@@ -6533,6 +6544,59 @@
       "strict_passes": 113,
       "additional_distinct_theorems": 0,
       "new_pass_records": []
+    },
+    "native_helpers_48758996654": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48758996654/native-receipt.json",
+      "run": 48758996654,
+      "checked_source": "0350380ea746980dae87efa6175e203569667f2c",
+      "strict_passes": 200,
+      "additional_distinct_theorems": 10,
+      "theorems": [
+        "W863VeroneseCase.support_subset",
+        "W863VeroneseCase.support_small",
+        "W863VeroneseCase.all_classes",
+        "W863VeroneseCase.fixed_support",
+        "W863VeroneseCase.registered_case",
+        "W863VeroneseInvariance.smallSupport_preimage",
+        "W863VeroneseInvariance.full_of_alg",
+        "W863VeroneseInvariance.smallSupport_image_iff",
+        "W863VeroneseInvariance.degree_iff",
+        "W863VeroneseInvariance.registered_iff"
+      ],
+      "source_bindings": [
+        {
+          "module": "W863VeroneseCase",
+          "blob": "dca29fb5bf64eca94db9e0f2b2ecf374de532570",
+          "sha256": "8c1bd4ed1c89b6650dc76508231600673e1db5507184eb54821848f57283c625",
+          "theorems": [
+            "W863VeroneseCase.support_subset",
+            "W863VeroneseCase.support_small",
+            "W863VeroneseCase.all_classes",
+            "W863VeroneseCase.fixed_support",
+            "W863VeroneseCase.registered_case"
+          ]
+        },
+        {
+          "module": "W863VeroneseInvariance",
+          "blob": "19ce3400b2af16dfd77783df1d57567a195479b4",
+          "sha256": "3d94839cdfcb0c44c293655ce063ad2b1ffde95f48a33e8bc7c39726ba1cc59e",
+          "theorems": [
+            "W863VeroneseInvariance.smallSupport_preimage",
+            "W863VeroneseInvariance.full_of_alg",
+            "W863VeroneseInvariance.smallSupport_image_iff",
+            "W863VeroneseInvariance.degree_iff",
+            "W863VeroneseInvariance.registered_iff"
+          ]
+        }
+      ]
+    },
+    "native_stock_replay_48758996666": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48758996666/native-receipt.json",
+      "run": 48758996666,
+      "checked_source": "0350380ea746980dae87efa6175e203569667f2c",
+      "blob": "9831cb8d80bdf16b753c43f948796d0502a3d813",
+      "verdict": "accepted",
+      "new_registered_theorems": 0
     }
   },
   "postclaim_race": {
