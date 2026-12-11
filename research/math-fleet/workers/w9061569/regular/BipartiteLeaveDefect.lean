@@ -99,9 +99,10 @@ theorem leave_cut_midband_margin (m N d j R L K : ℤ)
     m ≤ 2*R ∧ 2*L ≤ (4*K+5)*m := by
   have hjd : 0 ≤ j*(m+d) := by positivity
   have hjm := mul_le_mul_of_nonneg_right hK hm
+  rw [hd] at hR hL hjd
   constructor
-  · nlinarith only [hN, hd, hR, hjd]
-  · nlinarith only [hN, hd, hL, hjm, sq_nonneg (j+1)]
+  · nlinarith only [hN, hR, hjd]
+  · nlinarith only [hN, hL, hjm, sq_nonneg (j+1)]
 
 end Erdos552
 
