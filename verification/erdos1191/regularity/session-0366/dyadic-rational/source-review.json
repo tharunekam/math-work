@@ -1,0 +1,206 @@
+{
+  "session_id": "sess-20261211-2239-0366",
+  "reviewer": "/root/audit_swarm",
+  "reviewed_at_utc": "2026-12-11 23:46:59 UTC",
+  "status": "SOURCE_REVIEW_PASSED_COMPILATION_PENDING",
+  "claim_commit": "be2a1d5ae4d9fc5a8b4469e452f016b45d49aba8",
+  "scope": "Finite rational transport of the released natural dyadic shell arithmetic only.",
+  "candidate": {
+    "path": "lemmas/DyadicRationalShell0366.lean",
+    "bytes": 5148,
+    "sha256": "bd0fcea25e535b515bf914a157d3f9cf29fce15fde6162134c478e19c8440683",
+    "public_headers": {
+      "cumulative_rat_eq_sum": "theorem cumulative_rat_eq_sum (F : ℕ → ℕ) (k : ℕ) : (DyadicShellIdentity7759.cumulative F k : ℚ) / (2 : ℚ) ^ k = ∑ j ∈ Finset.range (k + 1), (F j : ℚ) / (2 : ℚ) ^ j :=",
+      "shell_rat_eq_difference_sum": "theorem shell_rat_eq_difference_sum (F : ℕ → ℕ) (k : ℕ) (hsteps : ∀ j, j < k → F j ≤ F (j + 1)) : (DyadicShellIdentity7759.shell F k : ℚ) / (2 : ℚ) ^ k = (F 0 : ℚ) + ∑ j ∈ Finset.range k, ((F (j + 1) : ℚ) - (F j : ℚ)) / (2 : ℚ) ^ (j + 1) :=",
+      "shell_rat_identity": "theorem shell_rat_identity (F : ℕ → ℕ) (k : ℕ) (hsteps : ∀ j, j < k → F j ≤ F (j + 1)) : 2 * ((DyadicShellIdentity7759.shell F k : ℚ) / (2 : ℚ) ^ k) = (DyadicShellIdentity7759.cumulative F k : ℚ) / (2 : ℚ) ^ k + (F k : ℚ) / (2 : ℚ) ^ k :=",
+      "shell_rat_band_difference": "theorem shell_rat_band_difference (F : ℕ → ℕ) (i j : ℕ) (hij : i ≤ j) (hsteps : ∀ r, r < j → F r ≤ F (r + 1)) : (DyadicShellIdentity7759.shell F j : ℚ) / (2 : ℚ) ^ j - (DyadicShellIdentity7759.shell F i : ℚ) / (2 : ℚ) ^ i = (1 / 2 : ℚ) * (∑ r ∈ Finset.Ico i j, (F r : ℚ) / (2 : ℚ) ^ r) + (F j : ℚ) / (2 : ℚ) ^ j - (F i : ℚ) / (2 : ℚ) ^ i :="
+    },
+    "private_helpers": [
+      "cumulative_rat_step",
+      "shell_rat_step"
+    ]
+  },
+  "dependency": {
+    "path": "lemmas/DyadicShellIdentity7759.lean",
+    "bytes": 8904,
+    "sha256": "f2dfae58cdc9171bd3ae6766e64e5438c44caf5098cfe68f3ebe394d685499a3",
+    "original_commit": "b88a43d7221b16a418e3092a1d6753304579b126",
+    "blob": "29e85b3b5d037d3148192426fa0a17759300ebae",
+    "unchanged_from_original": true,
+    "public_declarations": [
+      "sumThrough",
+      "sumThrough_zero",
+      "sumThrough_succ",
+      "sumThrough_congr",
+      "sumThrough_mul",
+      "weightedPrefix",
+      "weightedPrefix_zero",
+      "weightedPrefix_succ",
+      "weightedPrefix_split",
+      "cumulative",
+      "increment",
+      "shell",
+      "cumulative_eq_weightedPrefix",
+      "cumulative_eq_sum",
+      "shell_eq_cumulative_increments",
+      "shell_eq_weightedPrefix",
+      "shell_eq_increment_sum",
+      "shell_eq_difference_sum",
+      "shell_identity_of_steps",
+      "shell_identity",
+      "endpoint_le_cumulative",
+      "shell_le_cumulative",
+      "cumulative_le_twice_shell",
+      "two_sided",
+      "cumulative_step_le",
+      "shell_step_le",
+      "zero_profile",
+      "shell_eq_zero_iff"
+    ],
+    "preexisting_prints": [
+      {
+        "line": 201,
+        "name": "DyadicShellIdentity7759.sumThrough_zero"
+      },
+      {
+        "line": 202,
+        "name": "DyadicShellIdentity7759.sumThrough_succ"
+      },
+      {
+        "line": 203,
+        "name": "DyadicShellIdentity7759.sumThrough_congr"
+      },
+      {
+        "line": 204,
+        "name": "DyadicShellIdentity7759.sumThrough_mul"
+      },
+      {
+        "line": 205,
+        "name": "DyadicShellIdentity7759.weightedPrefix_zero"
+      },
+      {
+        "line": 206,
+        "name": "DyadicShellIdentity7759.weightedPrefix_succ"
+      },
+      {
+        "line": 207,
+        "name": "DyadicShellIdentity7759.weightedPrefix_split"
+      },
+      {
+        "line": 208,
+        "name": "DyadicShellIdentity7759.cumulative_eq_weightedPrefix"
+      },
+      {
+        "line": 209,
+        "name": "DyadicShellIdentity7759.shell_eq_cumulative_increments"
+      },
+      {
+        "line": 210,
+        "name": "DyadicShellIdentity7759.shell_eq_weightedPrefix"
+      },
+      {
+        "line": 211,
+        "name": "DyadicShellIdentity7759.cumulative_eq_sum"
+      },
+      {
+        "line": 212,
+        "name": "DyadicShellIdentity7759.shell_eq_increment_sum"
+      },
+      {
+        "line": 213,
+        "name": "DyadicShellIdentity7759.shell_eq_difference_sum"
+      },
+      {
+        "line": 214,
+        "name": "DyadicShellIdentity7759.shell_identity_of_steps"
+      },
+      {
+        "line": 215,
+        "name": "DyadicShellIdentity7759.shell_identity"
+      },
+      {
+        "line": 216,
+        "name": "DyadicShellIdentity7759.endpoint_le_cumulative"
+      },
+      {
+        "line": 217,
+        "name": "DyadicShellIdentity7759.shell_le_cumulative"
+      },
+      {
+        "line": 218,
+        "name": "DyadicShellIdentity7759.cumulative_le_twice_shell"
+      },
+      {
+        "line": 219,
+        "name": "DyadicShellIdentity7759.two_sided"
+      },
+      {
+        "line": 220,
+        "name": "DyadicShellIdentity7759.cumulative_step_le"
+      },
+      {
+        "line": 221,
+        "name": "DyadicShellIdentity7759.shell_step_le"
+      },
+      {
+        "line": 222,
+        "name": "DyadicShellIdentity7759.zero_profile"
+      },
+      {
+        "line": 223,
+        "name": "DyadicShellIdentity7759.shell_eq_zero_iff"
+      }
+    ]
+  },
+  "exact_public_names": [
+    "DyadicRationalShell0366.cumulative_rat_eq_sum",
+    "DyadicRationalShell0366.shell_rat_eq_difference_sum",
+    "DyadicRationalShell0366.shell_rat_identity",
+    "DyadicRationalShell0366.shell_rat_band_difference"
+  ],
+  "claim_mapping": {
+    "dyadic_rational_normalization_0366": "DyadicRationalShell0366.cumulative_rat_eq_sum",
+    "dyadic_rational_shell_0366": [
+      "DyadicRationalShell0366.shell_rat_eq_difference_sum",
+      "DyadicRationalShell0366.shell_rat_identity"
+    ],
+    "dyadic_rational_band_0366": "DyadicRationalShell0366.shell_rat_band_difference"
+  },
+  "signature_and_mathematical_checks": {
+    "all_three_ledger_formulas_preserved": true,
+    "no_extra_positivity_or_global_monotonicity": true,
+    "initial_F_zero_retained": true,
+    "cumulative": "For every natural sequence F and k, the rational normalization equals the inclusive sum over range(k+1), with no step hypothesis.",
+    "shell": "The initial F(0) is explicit. The sum ranges over j<k, and each difference is divided by 2^(j+1).",
+    "natural_subtraction": "The only Nat.cast_sub occurrence is in the private shell_rat_step helper and explicitly uses its hypothesis F(k) <= F(k+1). The public proof obtains precisely that step from the finite hsteps assumption.",
+    "normalized_identity": "The unchanged shell_identity_of_steps is cast to Q, divided by 2^k, and reassociated. This establishes exactly 2 W_k = T_k + a_k.",
+    "band": "Assumptions are i<=j and F(r)<=F(r+1) for r<j. Restriction to the earlier horizon uses r<i<=j. The target is W_j-W_i = (1/2)*sum_{r in Ico i j} a_r + a_j-a_i; the endpoint correction remains outside the factor 1/2.",
+    "index_identity": "T_j-T_i = sum_{r in Ico i j} a_r + a_j-a_i, obtained by splitting each inclusive prefix into range(horizon) and its final term.",
+    "degenerate_cases": "i=j, i=0, k=0, zero sequences and empty ranges remain admitted by the exact theorem signatures.",
+    "denominators": "Both private rational recurrence helpers explicitly establish that 2 and 2^k are nonzero before clearing denominators.",
+    "definition_identity": "Every cumulative/shell reference is fully qualified to DyadicShellIdentity7759. The imported dependency matches its exact baseline Git bytes.",
+    "public_inventory": "Four new public theorems and two private recurrence helpers. The immutable dependency has 28 public declarations (five definitions, 23 theorems) and 23 preexisting print-axiom commands at lines 201 through 223.",
+    "forbidden_source_tokens_found": [],
+    "linter_disabling": false,
+    "endpoint_or_active_7759_candidate_imports": false,
+    "obvious_source_level_tactic_blocker": null
+  },
+  "checker_review_requirements": {
+    "immutable_dependency_compile_stdout": "Retain and validate all 23 original informational axiom reports with exact names and source positions; do not remove the print commands or mistake them for compiler warnings.",
+    "full_public_inventory": "Audit all 28 frozen dependency exports, four new theorem exports, and independently restated exact contracts.",
+    "required_runtime_gate": "Pinned Lean 4.33.1/FC/Mathlib strict compilation, zero errors/warnings, named allowed-axiom reports, independent kernel replays, and exact-source/object/log binding."
+  },
+  "boundaries": {
+    "compilation": "PENDING at source review; no compiler result is inferred from this review.",
+    "hosted_compilation_observed": false,
+    "local_Lean_execution": false,
+    "independent_kernel_replay_observed": false,
+    "source_review_only": true,
+    "actual_endpoint_transport_proved": false,
+    "registered_H2_proved": false,
+    "root_proved": false,
+    "stock_verdict": null,
+    "upstream_readiness_claimed": false
+  },
+  "reviewer_mutations": "This review file only; no proof, dependency, harness, ledger, or Git changes."
+}
