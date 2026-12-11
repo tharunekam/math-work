@@ -25,7 +25,11 @@ theorem multiplier_four_set_cover {α : Type*} [Fintype α] [DecidableEq α]
   have hs : Finset.univ ⊆ ((s₁∪s₂)∪s₃)∪s₄ := by
     intro x hx
     simp only [Finset.mem_union]
-    tauto
+    rcases h x with h₁ | h₂ | h₃ | h₄
+    · exact Or.inl (Or.inl (Or.inl h₁))
+    · exact Or.inl (Or.inl (Or.inr h₂))
+    · exact Or.inl (Or.inr h₃)
+    · exact Or.inr h₄
   have h0 := Finset.card_le_card hs
   have h1 := Finset.card_union_le s₁ s₂
   have h2 := Finset.card_union_le (s₁∪s₂) s₃
