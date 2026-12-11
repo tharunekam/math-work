@@ -54,22 +54,26 @@ variable {d : ℕ} {X : Set E}
 theorem smooth_filling_iff (hX : SmoothProj n d X) (c : Chain 0 E) (inside : ChainIn X c) :
     (∃ b : Chain 1 E, ChainIn X b ∧ IsSmoothChain b ∧ boundary 0 b = c) ↔
       augmentation E c = 0 := by
-  constructor
-  · rintro ⟨b, _, _, rfl⟩
-    exact augmentation_boundary E b
+  refine Iff.intro ?_ ?_
+  · rintro ⟨b, _, _, hb⟩
+    exact (congrArg (augmentation E) hb).symm.trans (augmentation_boundary E b)
   · intro h
     obtain ⟨x, hx⟩ := hX.2.1.nonempty
+    let p : X := ⟨x, hx⟩
     let z : smoothCycles 0 X := ⟨c, (mem_smoothCycles 0 X c).mpr
       ⟨⟨inside, fun s _ => smooth_vertex s⟩, trivial⟩⟩
-    have zero : (smoothBoundaries 0 X).mkQ z = 0 := by
-      rw [class_eq_augmentation_smul hX ⟨x, hx⟩ z, show augmentation E z.val = 0 from h,
-        zero_smul]
-    exact (mem_smoothBoundaries 0 X z).mp ((Submodule.Quotient.mk_eq_zero _).mp zero)
+    have zero : (smoothBoundaries 0 X).mkQ z = 0 :=
+      (class_eq_augmentation_smul hX p z).trans (by
+        change augmentation E c • vertexClass X p = 0
+        rw [h, zero_smul])
+    have hz : z ∈ smoothBoundaries 0 X := (Submodule.Quotient.mk_eq_zero _).mp zero
+    exact (mem_smoothBoundaries 0 X z).mp hz
 
 theorem comparison_injective (hX : SmoothProj n d X) : Function.Injective (comparison 0 X) := by
   apply (comparison_injective_iff 0 X).mpr
   rintro c inside _ _ ⟨b, _, hb⟩
-  exact (smooth_filling_iff hX c inside).mpr (hb ▸ augmentation_boundary E b)
+  exact (smooth_filling_iff hX c inside).mpr
+    ((congrArg (augmentation E) hb).symm.trans (augmentation_boundary E b))
 
 theorem smoothBoundaries_eq_ker (hX : SmoothProj n d X) :
     smoothBoundaries 0 X = LinearMap.ker (cycleToHomology 0 X) := by
@@ -77,13 +81,15 @@ theorem smoothBoundaries_eq_ker (hX : SmoothProj n d X) :
   intro z hz
   obtain ⟨b, _, hb⟩ := (cycleToHomology_zero_iff 0 X z).mp hz
   exact (mem_smoothBoundaries 0 X z).mpr ((smooth_filling_iff hX z.val
-    ((mem_smoothCycles 0 X z.val).mp z.property).1.1).mpr (hb ▸ augmentation_boundary E b))
+    ((mem_smoothCycles 0 X z.val).mp z.property).1.1).mpr
+      ((congrArg (augmentation E) hb).symm.trans (augmentation_boundary E b)))
 
 /-- Every smooth homology class in degree zero equals its augmentation times
 the class of any chosen vertex. -/
 theorem normalize (hX : SmoothProj n d X) (p : X) (q : SmoothHomology 0 X) :
     q = augmentationMap X q • vertexClass X p := by
   obtain ⟨z, rfl⟩ := (smoothBoundaries 0 X).mkQ_surjective q
+  rw [augmentationMap_mk]
   exact class_eq_augmentation_smul hX p z
 
 noncomputable def augmentationEquiv (hX : SmoothProj n d X) : SmoothHomology 0 X ≃ₗ[ℚ] ℚ :=
