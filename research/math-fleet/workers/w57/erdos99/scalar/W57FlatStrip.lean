@@ -15,7 +15,7 @@ theorem normalized_bulge_budget (x p I : ℝ)
   nlinarith
 
 theorem energy_cubic_budget (m R E D p : ℝ)
-    (hR : 0 ≤ R) (hRD : R ≤ D) (hE : 0 ≤ E)
+    (_hR : 0 ≤ R) (hRD : R ≤ D) (hE : 0 ≤ E)
     (hD : 0 ≤ D) (hp : p ≤ 6) (he : 3*E ≤ 4*p*D)
     (hm : m^3 ≤ 8*R*E) :
     m^3 ≤ 64*D^2 := by
@@ -45,7 +45,8 @@ theorem strip_chord_budget (L p I B h D pi : ℝ)
     L^3 ≤ 16*D*(B+h*D) := by
   have h1 := mul_le_mul_of_nonneg_right hP hI
   have h2 := mul_le_mul_of_nonneg_left hb (mul_nonneg (le_of_lt hpi) hD)
-  apply (mul_le_mul_left hpi).mp
+  by_contra! hbad
+  have hpos := mul_pos hpi (sub_pos.mpr hbad)
   nlinarith
 
 theorem midpoint_budget (s r : ℝ)
