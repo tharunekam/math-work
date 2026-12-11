@@ -1,0 +1,84 @@
+{
+  "session": "sess-20261211-2258-08fc",
+  "reviewer": "audit_prs independent-review subagent",
+  "utc": "2026-12-11T23:04:38.430871+00:00",
+  "status": "mathematical_and_source_review_passed_kernel_verification_pending",
+  "upstream_solution_claim": false,
+  "scope": [
+    "witness_norm_representation_08fc",
+    "product_window_representation_08fc",
+    "counterexample_subset_budget_08fc"
+  ],
+  "sources": [
+    {
+      "path": "lemmas/SunProductApplication08fc.lean",
+      "bytes": 4334,
+      "sha256": "1341f8dbc0f256a95803ee4891389fc5854604eb1539576eb32d60cee7babe55",
+      "git_blob": "c43c26d0f10d270ce94038c05d13ec4bf10dfa53"
+    },
+    {
+      "path": "verification/pointwise-representability/session-08fc/application-contract.lean",
+      "bytes": 4506,
+      "sha256": "dff3bad30f94ac39540c7d0fbab80eb47639d576f57ef2a8e4d56399d9127860",
+      "git_blob": "f63a4adc2d8d0ee655ea3c5ab42222f1d90f4e38"
+    },
+    {
+      "path": "lemmas/SunProductNormA62e.lean",
+      "bytes": 5614,
+      "sha256": "3410e2fedbf24201d80d04f6e03ebaa5c9ec2286ef0b257e5f50ce124339d13e",
+      "git_blob": "4fa84e84cb68b970631234b141f66b9043819218"
+    },
+    {
+      "path": "lemmas/SunSharpResidualA639.lean",
+      "bytes": 5049,
+      "sha256": "95752fb563ddef428c9fac5302123344e88575a759daf1c78c96a9acfe0e0d02",
+      "git_blob": "49552de269844efd2668a9a0b9ee0bae6e12ba30"
+    },
+    {
+      "path": "lemmas/SunShiftedSupplyA639.lean",
+      "bytes": 3788,
+      "sha256": "b6a2cbc11ec3839c714522f9e2fd57bd5cce4d9c62beec4ba37ad4ad4bd4a317",
+      "git_blob": "337dd3ef24e37f7b796b89123ca944fdfae81733"
+    },
+    {
+      "path": "lemmas/SunSuppliedWindowsA639.lean",
+      "bytes": 4371,
+      "sha256": "eb6704cfe0c56bde1dcefc4aa27a08b275586a02d3ab6cfa97e1ed09c2c0439b",
+      "git_blob": "1e71e1f9fbe6f941353d7b9a3ec7b6e0a70b70cd"
+    },
+    {
+      "path": "research/pointwise-representability/product-norm/README.md",
+      "bytes": 6928,
+      "sha256": "67603bd6c951163578c6db992a4d13881103b8c079f7a29a16c96373824ea1bf",
+      "git_blob": "572f714e963055ebcec831e7840b674eacb133d7"
+    }
+  ],
+  "checked": {
+    "witness_projection": "All four finite-screen properties preserved.",
+    "representation_identity": "Matches original a639 private weighted-square proof; both restricted squares and both free squares preserved.",
+    "positive_multiplier": "0<h retained; h=0 would make the generic criterion false.",
+    "empty_subset": "Strict budget impossible for positive h; reverse inequality reduces to 1<=h.",
+    "subset_products": "Every product and gcd in the budget uses S and S.erase r, not the containing rs.",
+    "wide_supply": "Original period, survivorLowerBound, exact cardinality, trimming term, t>=1, 4 not dividing n and strict size threshold retained.",
+    "contract": "Five public theorem contracts expand Witness, Screened, Norm, Represents faithfully; only original numerical constants retain names.",
+    "authorship": "Credits preserve a62e product criterion, a639 witness supply/private algebra, and original 91c7b2, 87e9, 062e contributions.",
+    "scope_limit": "Does not produce a multiplier, exclude all large-prime configurations, handle the missing input range, or solve registered H2/root."
+  },
+  "edge_cases": [
+    "All products of witnesses/subsets are positive because every Witness has r>0.",
+    "Finset residuals cannot repeat; inherited wide injection supplies exact distinctness.",
+    "Exponents may be zero where allowed; weighted-square identity covers all natural exponents.",
+    "Strict inequality is necessary; archived equality counterexample prevents replacing < with <=.",
+    "Common a,c witness parameters agree with numerical wide supply."
+  ],
+  "blocking_findings": [],
+  "pending": [
+    "Review the hosted harness when available.",
+    "Require successful pinned Lean 4.33.1 build of dependency closure and new source.",
+    "Require expanded contract compilation, permitted axiom audits, fresh kernel replay and authenticated command/output/source receipt."
+  ],
+  "feasibility_only": {
+    "single_row_h1": "From charge with h=1, e divides 1 forces e=1. For Screened r, T>0, Norm(r*T), gcd(r,T)<86434013 implies Norm r. No screening of T is needed.",
+    "exclusive_prime_count": "Use large_pair and charge_prime to retain row-exclusive prime witnesses. Rows with gcd<9283 contribute two, rows with 9283<=gcd<86434013 contribute at least one. Disjointness gives at least 2U+V distinct inert factors dividing h. Ordered residue-3 primes satisfy p_j>=9283+4j. No proof scope claimed or implementation attempted."
+  }
+}
