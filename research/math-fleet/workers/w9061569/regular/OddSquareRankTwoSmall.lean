@@ -112,3 +112,10 @@ theorem odd_rank_small_negative_square {ι : Type*} [Fintype ι]
   linarith only [henergy,hnegative,hpos]
 
 end Erdos552
+
+#print axioms Erdos552.odd_rank_small_five
+#print axioms Erdos552.odd_rank_small_seven
+#print axioms Erdos552.odd_rank_small_diag
+#print axioms Erdos552.odd_rank_small_cross_norm
+#print axioms Erdos552.odd_rank_small_trace_equality
+#print axioms Erdos552.odd_rank_small_negative_square
