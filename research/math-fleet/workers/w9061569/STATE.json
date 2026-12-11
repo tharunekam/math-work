@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "Fresh agent-operations revision 6279 confirmed designated live G23 owner, checkpoint e731dee51aa1434650b8836d2488be2d52551bfb and expiry 2026-12-11T13:27:17.665800Z; legacy revision 1792 had no conflicting assignment. Initial HEAD b68021cbe0174d7f581efd089499429fb199396b included the already completed socle-lift result. No parallel ownership or duplicate filing.",
+  "coordination": "Fresh registry read at revision 6300 confirmed G23 designated label and expiry 2026-12-11T15:16:12.448397Z; legacy revision 1792 no conflicting assignment. Initial worker HEAD e5130541145213c5add92a2121be04e7b3afbedc. G23 continuation, no competing ownership.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1632,6 +1632,38 @@
         "expires_at": "2026-12-11T15:16:12.448397Z",
         "checkpoint": "c781d082c4f9a05ceec9881e449f29bbda0bf221"
       }
+    },
+    "g23_leave_support_rigidity": {
+      "proof": "9bd9613f3f9fa259eedf24e8418a11b408c518cf",
+      "proof_path": "research/math-fleet/workers/w9061569/leave_support_rigidity.md",
+      "lean_source": "a10caf3bc98ca0d26be6d9864b4cbfc64a66e685",
+      "workflow": "1bc5b32f2d9efa6b30b9e043df0cb4927b91d78f",
+      "checker_run": 48805447536,
+      "job": 150054429822,
+      "status": "success",
+      "declarations": 4,
+      "source_blob": "8e41454b1ffb9b4ca545af4296f1b8c228dff248",
+      "source_sha256": "d8131f1e3d71c7fb41d566f4f74692549a3a3acec28263eac9329c9bb9b52dfc",
+      "receipt_commit": "762e7c669d225e2cb6017412ae722da4fd33e270",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g23/leave-support-and-original-compiler-receipts.json",
+      "original_ten_revalidated": true,
+      "scope": "For arbitrary actual near-Ramsey C4-free graphs with N<=d²+B d, any leave degree value has at least d-O_B(1) exceptions unless graph regular. Exact q0 bound from W18 centered energy, pure-sign and unique-neighbor incidence support, and cover alternative. If m<=(2-epsilon)d and l0=N-1-g0(g0-1), nonregular graphs have exactly one exceptional original degree vertex, m=its degree+1. At m=d+O(1), nonbaseline branch forces d+O(1) exceptional-degree vertices of which all but O(1) share a second degree; all but O(d) majority vertices have unique exceptional neighbor. Even-field polarity graphs q>=4 attain m=d+2. No universal forbidden order; full graph proof mathematical; four scalar lemmas kernel accepted.",
+      "audit": {
+        "source_sha256": "40c700b553af6200fed86157f6070aa2306deb93ac81453e09c68098887b0db2",
+        "result_sha256": "362ed3cfff43c7719134096b6c1e37ce455468e29f34fde62f6285038ee73bb6",
+        "graphs": 199,
+        "irregular_min2": 17,
+        "positive_majority_budget": 12,
+        "pure_sign_budget": 41,
+        "baseline_support": 3,
+        "single_exception_exact": 1,
+        "cover_budget": 38,
+        "positive_wrong_gap": 22,
+        "polarity_graphs": 5,
+        "explicit_threshold": 6,
+        "repeat_byte_identical": true,
+        "scope": "Exact local integer regression; full audit source and results conversation attachments."
+      }
     }
   },
   "results": [
@@ -2016,7 +2048,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Extend exact leave range and pair budgets to nonregular leaves with large range but constrained support; seek actual prime-order graph obstructions without equitability. Four new scalar/finite-sum lemmas verified, graph-level proof mathematical. No root proof.",
+  "next_action": "Investigate the almost two-degree minority cover at m=d+O(1), including exact reciprocity and parity constraints and the possibility of a single exceptional original degree. Continue the regular lane independently. No canonical root proof.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2311,21 +2343,33 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Regular and irregular minimum-degree witnesses: leave-degree range rigidity and two-degree variance ledger; root open.",
+  "current_scope": "Near-Ramsey arbitrary irregular minimum-degree witnesses: exact leave-degree support rigidity and minority-cover stability; unrestricted regular and irregular root remains open.",
   "most_recent_pinned_check": {
-    "run": 48795129461,
-    "job": 150018153323,
+    "run": 48805447536,
+    "job": 150054429822,
     "status": "success",
     "declarations": 4,
-    "receipt": "89718a24cf62afe5f032c240372555adf79ee066"
+    "receipt": "762e7c669d225e2cb6017412ae722da4fd33e270"
   },
   "publication_reconciliation_latest": {
-    "root": "Public problem open, no submission",
-    "h2_1052": "Canonical file exactly matches immutable receipt 36646 landing, tharunekam",
-    "h3_1052": "Canonical file exactly matches immutable replacement receipt 50306 landing, Cameron-Lyons",
-    "w103": "PR 328 merged",
-    "w121": "Owner run 47718911940 compile failure, independent run 47718378237 success, read-only",
-    "signed_api": "not accessible, no duplicate filing"
+    "root": "Public site open; canonical root path 404.",
+    "h2": {
+      "current_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+      "immutable_landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
+      "matches": true
+    },
+    "h3": {
+      "current_blob": "3aca2c41407c418682101be0be1ff638353659c2",
+      "immutable_landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
+      "matches": true
+    },
+    "w103": {
+      "pr": 328,
+      "merged": true,
+      "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
+    },
+    "w121": "Owner compile failed; archive job success; independent compile success; read-only.",
+    "signed_api": "Unavailable; no duplicate filings."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -2626,6 +2670,14 @@
       "audit_result_sha256": "d988d097652730455923cfb360f013ddbe2f3e793f990e9201647b47269f6295",
       "original_ten_revalidated": true,
       "scope": "Odd finite fields: on nonzero square primary primitive forms, marked sign dimensions d and radicals rho force d_++rho_+ <= t_j <= b_j-d_--rho_-. Joint trace budget weighted by Jordan size and residue-field trace; exact for split semisimple under stated conditions. Explicit regular order-10 and irregular order-20 prescribed Gram candidates (minimum degree 2; even degree sum) pass separate marked-root and unmarked trace-zero feasibility but fail simultaneous marked trace over F5. Both singular and disconnected, no large-degree separation or universal forbidden order. 194 genuine C4-free graphs, 179 irregular, 590 primitive checks, 3 positive radicals, 287 strict bounds, 179 split semisimple graph-prime checks. Six auxiliary declarations kernel accepted; full graph/primitive extraction mathematical."
+    },
+    "g23_leave_support_rigidity": {
+      "run": 48805447536,
+      "job": 150054429822,
+      "status": "success",
+      "declarations": 4,
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/leave-support-and-original-compiler-receipts.json",
+      "original_ten_revalidated": true
     }
   },
   "lean": {},
