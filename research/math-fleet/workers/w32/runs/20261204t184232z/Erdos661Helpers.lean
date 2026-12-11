@@ -10874,3 +10874,128 @@ theorem angular_moment_two_stage_decode {R : Type*} [CommRing R] [IsDomain R]
   exact ⟨(mul_eq_zero.mp hi).resolve_left hb, hj⟩
 
 end Fleet661
+
+
+namespace Fleet661
+
+/-- Equal real parts and norms determine a Gaussian pair up to conjugation. -/
+theorem radial_rooks_real_norm_decode (x y u v : ℤ)
+    (hre : x = u) (hn : x*x+y*y = u*u+v*v) : y = v ∨ y = -v := by
+  subst u
+  have h : (y-v)*(y+v)=0 := by nlinarith
+  rcases mul_eq_zero.mp h with h | h
+  · left; linarith
+  · right; linarith
+
+/-- Exact norm expansion for the antipodal mixed vector. -/
+theorem radial_rooks_plus_norm (a b c d : ℤ) :
+    (a+c)^2+(b+d)^2 = (a^2+b^2)+(c^2+d^2)+2*(a*c+b*d) := by ring
+
+/-- Squared norm of the relative product. -/
+theorem radial_rooks_relative_norm (a b c d : ℤ) :
+    (a*c+b*d)^2+(b*c-a*d)^2 = (a^2+b^2)*(c^2+d^2) := by ring
+
+/-- Fixed radial levels and equal antipodal distance decode the relative product. -/
+theorem radial_rooks_fixed_radial_decode (a b c d e f g h : ℤ)
+    (hA : a^2+b^2=e^2+f^2) (hB : c^2+d^2=g^2+h^2)
+    (hD : (a+c)^2+(b+d)^2=(e+g)^2+(f+h)^2) :
+    a*c+b*d=e*g+f*h ∧
+      (b*c-a*d=f*g-e*h ∨ b*c-a*d= -(f*g-e*h)) := by
+  have hR : a*c+b*d=e*g+f*h := by nlinarith
+  have hN : (a*c+b*d)*(a*c+b*d)+(b*c-a*d)*(b*c-a*d) =
+      (e*g+f*h)*(e*g+f*h)+(f*g-e*h)*(f*g-e*h) := by
+    calc
+      _ = (a^2+b^2)*(c^2+d^2) := by
+        simpa only [pow_two] using radial_rooks_relative_norm a b c d
+      _ = (e^2+f^2)*(g^2+h^2) := by rw [hA, hB]
+      _ = _ := by simpa only [pow_two] using (radial_rooks_relative_norm e f g h).symm
+  exact ⟨hR, radial_rooks_real_norm_decode _ _ _ _ hR hN⟩
+
+end Fleet661
+
+namespace Fleet661
+
+-- Research only. Abstract final decoding step, not a proof of Erdos661.
+theorem rooksAnchor_injective {T S P : Type*}
+    (label factor : T → S → ℕ) (proj : T → S → P)
+    (residual : P → S → ℕ)
+    (hf : ∀ t s, label t s = factor t s * residual (proj t s) s)
+    (hpos : ∀ p s, 0 < residual p s)
+    (hdecode : ∀ t u s v, label t s = label u v →
+      s = v ∧ proj t s = proj u v)
+    (hfactor : ∀ t u s, proj t s = proj u s →
+      factor t s = factor u s → t = u) :
+    Function.Injective (fun z : T × S => label z.1 z.2) := by
+  rintro ⟨t, s⟩ ⟨u, v⟩ heq
+  change label t s = label u v at heq
+  obtain ⟨hsv, hp⟩ := hdecode t u s v heq
+  subst v
+  have hm : factor t s * residual (proj u s) s =
+      factor u s * residual (proj u s) s := by
+    rw [hf t s, hf u s, hp] at heq
+    exact heq
+  have hfac : factor t s = factor u s :=
+    mul_right_cancel₀ (Nat.ne_of_gt (hpos (proj u s) s)) hm
+  exact Prod.ext (hfactor t u s hp hfac) rfl
+
+theorem rooksAnchor_card {T S L : Type*} [DecidableEq L]
+    (T₀ : Finset T) (S₀ : Finset S) (label : T × S → L)
+    (hinj : Function.Injective label) :
+    ((T₀ ×ˢ S₀).image label).card = T₀.card * S₀.card := by
+  rw [Finset.card_image_of_injective _ hinj, Finset.card_product]
+
+end Fleet661
+
+namespace Fleet661
+
+-- Research-only arithmetic decoder for same-full-mask valuations.
+theorem rooksFull_positive_even_iff (full agree : Bool) (v e : ℕ)
+    (he : e = if full then 2 + 2*v else if agree then 1 + 2*v else 0) :
+    (0 < e ∧ e % 2 = 0) ↔ full = true := by
+  cases full <;> cases agree <;> simp_all <;> omega
+
+theorem rooksFull_disjoint_of_decoder {T L : Type*} [DecidableEq L]
+    (decode : L → T) (labels : T → Finset L)
+    (hdecode : ∀ t l, l ∈ labels t → decode l = t)
+    {a b : T} (hne : a ≠ b) :
+    Disjoint (labels a) (labels b) := by
+  rw [Finset.disjoint_left]
+  intro l ha hb
+  exact hne ((hdecode a l ha).symm.trans (hdecode b l hb))
+
+end Fleet661
+
+namespace Fleet661
+
+/-- Counts of even and odd numbers of unequal rows, with two equal choices per row. -/
+def parityBlockCounts : ℕ → ℕ × ℕ
+  | 0 => (1, 0)
+  | n+1 => let p := parityBlockCounts n
+            (2*p.1+p.2, p.1+2*p.2)
+
+theorem parityBlock_counts (n : ℕ) :
+    (parityBlockCounts n).1 = (parityBlockCounts n).2 + 1 ∧
+    (parityBlockCounts n).1 + (parityBlockCounts n).2 = 3^n := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    obtain ⟨h₁, h₂⟩ := ih
+    simp only [parityBlockCounts, pow_succ]
+    constructor <;> omega
+
+theorem parityBlock_odd_count (n : ℕ) :
+    2*(parityBlockCounts n).2+1 = 3^n := by
+  obtain ⟨h₁,h₂⟩ := parityBlock_counts n
+  omega
+
+/-- Disjoint type families resolve the unordered type-pair ambiguity. -/
+theorem parityBlock_ordered_type_decode {T : Type*} (A B : Set T)
+    (hd : Disjoint A B) {a b c d : T}
+    (ha : a ∈ A) (he : d ∈ B)
+    (h : (a=c ∧ b=d) ∨ (a=d ∧ b=c)) : a=c ∧ b=d := by
+  rcases h with h | h
+  · exact h
+  · have hbad : a ∈ B := h.1.symm ▸ he
+    exact (Set.disjoint_left.mp hd ha hbad).elim
+
+end Fleet661
