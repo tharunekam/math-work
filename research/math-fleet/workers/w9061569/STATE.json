@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "Stock planner renewed and synchronized G23 at revision 6324; registry checkpoint 4ed55faa975d6617eb6d56a60c558dc8ffe8cbb7; expiry 2026-12-11T18:21:27.551502Z; same designated owner. Verified hole-collision and original wrong-gap sources, both audits and planner receipts committed. This later STATE update records the receipt.",
+  "coordination": "G23 same designated owner verified at registry revision 6331, expiry 2026-12-11T18:21:27.551502Z. All core-defect milestones and actual compiler receipts are committed. This checkpoint is prepared for stock planner heartbeat; do not infer renewal until readback.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1814,6 +1814,27 @@
         "registry_commit": "7f3dc88f1048af1a85a30ec742cbc978fc606682",
         "receipt_commit": "53d3d77ed01ca2414833de31dfcf736e1ba683ee"
       }
+    },
+    "g23_core_defect_transfer": {
+      "proof": "5c05ae1c74e65191d373d65e7091350c2b3595e1",
+      "proof_path": "research/math-fleet/workers/w9061569/core_defect_transfer.md",
+      "proof_blob": "601edbaf5f904773d6e468e98d0efc9a11fe586a",
+      "lean_source": "e61ccc7f4b95fc66d1b0a1b37efa0da6f049c0b5",
+      "checker_workflow_commit": "001394f0e934c38b4e5280fb1e717260a7c323d5",
+      "checker_run": 48839121279,
+      "job": 150173916879,
+      "status": "success",
+      "declarations": 7,
+      "source_blob": "8a65044bfa64eee26a675e75077d97147135b4b8",
+      "source_sha256": "9d7f74072e8770d957e897dea8f0ac4f09a9bb0fcc09211afe9e02ba37c9cc4b",
+      "receipt_commit": "be2ea9f0931b935424cdf5b1d60439959240d5c7",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g23/core-defect-and-original-compiler-receipts.json",
+      "original_ten_revalidated": true,
+      "audit_source": "d1a16787b350783c7fa3414b2a855b8e45c200dd",
+      "audit_result": "611814b9cb073bb3e6415794e8cf8f0bf162e6dc",
+      "audit_source_blob": "bfeaffe136ea7d00bcf6f899b6db64b47b954f7c",
+      "audit_result_blob": "521fafca4b5fc2628158947a73e4f75f04cc8911",
+      "scope": "Actual C4-free extracted core: for ordinary multi z, high-core-degree set |{i:a_i>u+1-a_z}| <= u+a_z+2h+r-2; saturated multi A=u+1 bounds E by u(2u+2h+2r-1), independent of t. At t=k (u=1) multi r>0 gives bounded order window. If h=r=0 and no pole, even g forces independent core, odd g forces even order; all nondegenerate prime orders excluded even with core matching. Near-full pole p=t-q induces matching on neighbors, D<=t+u*q; h=r=0,u=1 gives parity restriction on internal matching; odd g implies tg+1<=N<=tg+q+1. Odd mid-band orders exclude saturated multi and no-pole u=1,h=0 profiles with bounded parameters, not all graphs. Exact characteristic-two constructions attain both parity branches at large degree. Full graph-level proof remains mathematical; seven scalar/Finset lemmas accepted. Audit cubic example label corrected without changing counts."
     }
   },
   "results": [
@@ -1846,7 +1867,8 @@
     "G22 second positive gap-two family excluded by adjacent optimizers and exact integer vacancy row contradiction; no root proof.",
     "G23: sign-sensitive trace D<11r^3 and D<10r^2+74w^2(r-w) for saturated high-mean nonsquare odd-square actual witnesses. Exact multiplicities mult_T(±sqrt D)=ceil(nullity X/2) for T=A[H,H], with complementary constant-vector parity. Proof e12acf74; 12 new strict Lean auxiliaries and original ten revalidated, exact audit controls repeated byte-identically. No root proof.",
     "G23: actual graph wrong-gap internal pole theorem and core boundary; six new strict Lean auxiliary declarations accepted, 219 graph controls and exact replay.",
-    "G23 hole-collision strengthening: exact bounded-hole orders, full internal pole and uniform core degree caps; four additional pinned Lean declarations, two exact audits in current run."
+    "G23 hole-collision strengthening: exact bounded-hole orders, full internal pole and uniform core degree caps; four additional pinned Lean declarations, two exact audits in current run.",
+    "Complementary core/multi transfer at t>=k: each multi row of marked degree a bounds the number of core vertices with internal degree >u+1-a by u+a+2h+r-2. A saturated multi makes the entire defect E bounded for fixed support parameters. At t=k, a fully privately covered no-pole graph has composite order, even with an internal core matching; with a near-full pole, matching parity yields a short product interval for odd core degree. Odd mid-band orders exclude specified extracted profiles, not universal graph nonexistence."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -2219,7 +2241,7 @@
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/hole-collision-compiler-receipt.json"
     }
   },
-  "next_action": "Do not replay wrong-gap elimination or exact hole-collision boundary. At t>=k, use max core degree u=t+1-k and multi marked degree <=u+1, matching deficit identities and local incidence parity. Continue disjoint regular direction; root open.",
+  "next_action": "Do not replay core-defect transfer or the t=k prime obstruction. Investigate h>0,r=0,u=1 matching deficit and parity with holes, general u>=2 unsaturated multi and extensive low-degree core, plus disjoint regular root constraints. Apply new actual graph bounds beyond bounded-support profiles if possible. Root open.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2514,33 +2536,38 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Near-minimal support: at most one wrong-gap vertex (internal pole); exact full-pole or no-pole boundary t=k-1 even with bounded holes; general local core and multi caps for t>=k.",
+  "current_scope": "Near-minimal leave-exception support: complementary transfer controls large internal core degrees at t>=k; saturated multi gives bounded defect, u=1 full-cover no-pole composite orders, near-full pole matching and parity restrictions. General u>=1 with unsaturated multi or nonzero holes and extensive matching remains.",
   "most_recent_pinned_check": {
-    "run": 48828879460,
-    "job": 150137519766,
+    "run": 48839121279,
+    "job": 150173916879,
     "status": "success",
-    "declarations": 4,
-    "receipt": "0f2b871900556f7ac4b5c050e65f2a47095debdb"
+    "declarations": 7,
+    "receipt": "be2ea9f0931b935424cdf5b1d60439959240d5c7"
   },
   "publication_reconciliation_latest": {
-    "root": "Public site open, exact statement read; canonical root proof path HTTP 404.",
+    "root": "Fresh public problem record open and exact signature read; canonical main proof path returned 404.",
     "h2": {
       "current_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "immutable_landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
-      "matches": true
+      "matches": true,
+      "receipt": 36646,
+      "credit": "tharunekam"
     },
     "h3": {
       "current_blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "immutable_landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
-      "matches": true
+      "matches": true,
+      "receipt": 50306,
+      "credit": "Cameron-Lyons",
+      "original_receipt": 36280
     },
     "w103": {
       "pr": 328,
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
     },
-    "w121": "Owner compile failed, archival job success, independent compile success; no competing lease.",
-    "signed_api": "Inaccessible; canonical H2/H3 bytes revalidated, preserve earlier attribution. No duplicate filing."
+    "w121": "Actual 47718911940 compile failure and archive success, 47718378237 independent compile success. Read-only.",
+    "signed_api": "Both original submission endpoints inaccessible; landing receipts and canonical bytes revalidated. No duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -2861,6 +2888,15 @@
       "source_sha256": "75eea475210581a0db3be7ff4a27adf5c59739a73c28fc0cedd282748ea009af",
       "receipt_commit": "bccf7ee3e6c4c658e25a0222b21ddf0bdf7fe28d",
       "original_ten_revalidated": true
+    },
+    "g23_core_defect_transfer": {
+      "run": 48839121279,
+      "job": 150173916879,
+      "status": "success",
+      "declarations": 7,
+      "receipt_commit": "be2ea9f0931b935424cdf5b1d60439959240d5c7",
+      "receipt": "verification/g23/core-defect-and-original-compiler-receipts.json",
+      "original_ten_revalidated": true
     }
   },
   "lean": {},
@@ -3150,6 +3186,31 @@
       "exact_boundary_controls": 4,
       "positive_hole_exact_orders": 2,
       "repeat_byte_identical": true
+    },
+    "g23_core_defect_transfer": {
+      "command": "python core_defect_transfer_audit.py | cmp - core_defect_transfer_audit.json",
+      "passed": true,
+      "repeat_byte_identical": true,
+      "atlas_graphs": 193,
+      "cubic_controls": 3,
+      "large_field_controls": 35,
+      "markings": 16612,
+      "transfer_checks": 10360,
+      "positive_high_sets": 2844,
+      "positive_collision_holes": 48,
+      "tight_transfer_checks": 177,
+      "degree_budget_checks": 6533,
+      "saturated_multi_checks": 1058,
+      "saturated_multi_positive_core": 705,
+      "first_excess_multi_order_checks": 587,
+      "pole_degree_budget_checks": 9920,
+      "saturated_cell_parity_checks": 350,
+      "no_pole_composite_checks": 34,
+      "midband_product_exclusions": 12340,
+      "source_blob": "bfeaffe136ea7d00bcf6f899b6db64b47b954f7c",
+      "result_blob": "521fafca4b5fc2628158947a73e4f75f04cc8911",
+      "source_sha256": "16ba9fc251ddc37dc7bf1177b262efcd25ad193a3d2d04a86291d985610a4b31",
+      "result_sha256": "d4eafbd0fff41874c28cb757b17a75bfcd13023e73503f7ca2dfc3aac24d1c36"
     }
   }
 }
