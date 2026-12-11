@@ -9,7 +9,8 @@ assume any higher-degree comparison or a singular subdivision theorem. -/
 namespace W863DegreeZero
 
 open OMA.S_wp_hodge_conjecture
-open W863AugmentedCone W863ConnectedVertices W863SmoothSupport W863SmoothComparison
+open W863AugmentedCone (augmentation augmentation_boundary)
+open W863ConnectedVertices W863SmoothSupport W863SmoothComparison
 open W863SubtypeChains W863SingularClasses W863SupportClasses
 
 variable {n : ℕ}
@@ -51,7 +52,8 @@ theorem comparison_surjective (X : Set E) : Function.Surjective (comparison 0 X)
 variable {d : ℕ} {X : Set E}
 
 /-- The full global smooth filling criterion on a connected registered X. -/
-theorem smooth_filling_iff (hX : SmoothProj n d X) (c : Chain 0 E) (inside : ChainIn X c) :
+theorem smooth_filling_iff {n d : ℕ} {X : Set (HSpace n)}
+    (hX : SmoothProj n d X) (c : Chain 0 (HSpace n)) (inside : ChainIn X c) :
     (∃ b : Chain 1 E, ChainIn X b ∧ IsSmoothChain b ∧ boundary 0 b = c) ↔
       augmentation E c = 0 := by
   refine Iff.intro ?_ ?_
@@ -72,7 +74,7 @@ theorem smooth_filling_iff (hX : SmoothProj n d X) (c : Chain 0 E) (inside : Cha
 theorem comparison_injective (hX : SmoothProj n d X) : Function.Injective (comparison 0 X) := by
   apply (comparison_injective_iff 0 X).mpr
   rintro c inside _ _ ⟨b, _, hb⟩
-  exact (smooth_filling_iff hX c inside).mpr
+  exact (W863DegreeZero.smooth_filling_iff hX c inside).mpr
     ((congrArg (augmentation E) hb).symm.trans (augmentation_boundary E b))
 
 theorem smoothBoundaries_eq_ker (hX : SmoothProj n d X) :
@@ -80,7 +82,7 @@ theorem smoothBoundaries_eq_ker (hX : SmoothProj n d X) :
   apply le_antisymm (smoothBoundaries_le_ker 0 X)
   intro z hz
   obtain ⟨b, _, hb⟩ := (cycleToHomology_zero_iff 0 X z).mp hz
-  exact (mem_smoothBoundaries 0 X z).mpr ((smooth_filling_iff hX z.val
+  exact (mem_smoothBoundaries 0 X z).mpr ((W863DegreeZero.smooth_filling_iff hX z.val
     ((mem_smoothCycles 0 X z.val).mp z.property).1.1).mpr
       ((congrArg (augmentation E) hb).symm.trans (augmentation_boundary E b)))
 

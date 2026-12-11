@@ -6711,6 +6711,17 @@
       "prior_receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48779404857/native-receipt.json",
       "helper_script": "research/lefttosolve/wp-hodge-conjecture/check_helpers.py",
       "scope": "If default DegreeZero compilation fails or warns, run serial JSON elaboration with original options and then autoImplicit=false, and independently audit original object if present. Do not use diagnostic output for any acceptance or override original warning gate. No Lean source or stock checker changes."
+    },
+    "native_helpers_48822098983": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48822098983/native-receipt.json",
+      "run": 48822098983,
+      "job": 150113431683,
+      "checked_source": "35949d08130450d868696ea0a649d9aadc236fcc",
+      "strict_passes": 200,
+      "unchanged_previous_strict_passes": 200,
+      "additional_distinct_theorems": 0,
+      "diagnosis": "Serial JSON with both autoImplicit settings repeats warnings. Original object audit: first four declarations have allowed axioms (not module acceptance); smooth_filling_iff unknown; remaining seven depend on sorryAx. Source also opens W863AugmentedCone, which exports a distinct theorem with the same short name. Namespace collision / elaboration hypothesis only, not established cause.",
+      "repair": "Restrict W863AugmentedCone open to augmentation and augmentation_boundary, make global filling theorem binders explicit, qualify its two downstream calls. Preserve theorem names and statements; native pending."
     }
   },
   "postclaim_race": {
