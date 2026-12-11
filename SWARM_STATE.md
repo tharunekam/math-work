@@ -294,3 +294,16 @@ PROVED(sess-20261210-0111-c022, 2026-12-10T02:59:27.032714+00:00) — Local rout
 
 
 RELEASED(sess-20261210-0111-c022, 2026-12-10T03:00:36.500758+00:00) — All three local-window tasks are closed, proof commit `ccf2952410b483b579895ef2533584a8ecb207d2`. [Independent review](verification/erdos1191/local-horizons/session-c022/independent-review.json) SHA256 4939ce15dc53ef68871793f72f2a944b66ed06e572cda066cc4f5c74267a5302 validates the source, object and exact receipt bindings and 11 named standard-only exports. Use LocalHorizonCriterionC022.local_horizons for a bounded-means square-root loss; use ProfileHorizonBridgeC022.profile_horizons when a stronger prefix count is available. Do not assume that clearing the coarse obstruction gives sufficient slack. Still OPEN: lower weighted low and remote statistics needed for the numerical test, the isolation-scale obstruction, registered H2 and root. All c022 theorem, review and publication claims on this branch are released.
+
+
+### Finite regularity identities — sess-20261211-2243-7759
+
+CLAIMED(sess-20261211-2243-7759, 2026-12-11T22:53:14Z). Resume only the three finite arithmetic proof obligations explicitly left in the released 6b31 regularity checkpoint, while the disjoint E1052 divisor application waits for its full dependency replay. Current E1191 support owners have released their scopes. Preserve W96, 3727, 6b31, e7c4, polarized-9c42, c022 and cca8 authorship and existing upstream filings.
+
+| Exact obligation | Status | Owned file and deliverable |
+| --- | --- | --- |
+| decreasing_pair_weight_7759 | CLAIMED(sess-20261211-2243-7759, 2026-12-11T22:53:14Z) | `lemmas/DecreasingPairWeight7759.lean`: prove the universal finite decreasing-list inequality `(m-1)*sum(w) <= 2*sum_{i<j}(w_i)` for natural endpoint weights, including empty/singleton cases and the exact pair-sum identity. |
+| dyadic_shell_identity_7759 | CLAIMED(sess-20261211-2243-7759, 2026-12-11T22:53:14Z) | `lemmas/DyadicShellIdentity7759.lean`: exact common-denominator form of `2W_k=T_k+a_k` for any nondecreasing natural counting sequence, with its finite two-sided bounds and explicit sum/recurrence semantics. |
+| finite_square_telescoping_7759 | CLAIMED(sess-20261211-2243-7759, 2026-12-11T22:53:14Z) | `lemmas/FiniteSquareTelescoping7759.lean`: prove the finite nonnegative scaled-integer cumulative-square recurrence and telescope explicit per-step product bounds over arbitrary finite intervals. |
+
+Verification and independent reviews belong under `verification/erdos1191/regularity/session-7759/`. The exact pinned Lean4.33.1 compiler and independent stock kernel checker are available for these Init/Std-only modules. These are finite support statements, not registered H2, a regular-profile impossibility proof, or an upstream submission. The eventual canonical Finset/rational instantiation and analytic lower statistics remain separate unless their exact interfaces are also proved. Release all completed scopes with native receipts or unfinished ones with exact goals.
