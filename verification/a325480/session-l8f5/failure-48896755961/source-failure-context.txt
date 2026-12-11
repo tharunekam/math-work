@@ -1,0 +1,13 @@
+828:     (List.mem_map.mpr ⟨j,List.mem_range'_1.mpr ⟨lh,by omega⟩,rfl⟩) hv
+829: 
+830: omit lookupData in
+831: private theorem span_append {N p : Nat} {rem : List Nat} {i lo mid hi : Nat}
+832:     (a : span N p rem i lo mid) (b : span N p rem i mid hi) : span N p rem i lo hi := by
+833:   intro j low high hv
+834:   by_cases h : j<mid
+835:   · exact a j low h hv
+836:   · exact b j (by omega) high hv
+837: 
+838: omit lookupData in
+839: private theorem finishSeed {N p : Nat} {rem : List Nat} {i : Nat}
+840:     (order : ownerRemainder N = p::rem) (all : span N p rem i 0 (2*N-1)) :

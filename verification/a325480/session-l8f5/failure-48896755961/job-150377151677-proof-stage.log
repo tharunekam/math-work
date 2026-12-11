@@ -1,0 +1,56 @@
+2026-12-11T23:22:00.0927560Z ##[group]Run set -euo pipefail
+2026-12-11T23:22:00.0927890Z [36;1mset -euo pipefail[0m
+2026-12-11T23:22:00.0928228Z [36;1mpython3 -I "driver/$DRIVER/replay.py" "driver/$DRIVER/request.json" \[0m
+2026-12-11T23:22:00.0928756Z [36;1m  --canonical canonical --worker worker --seeds seeds --formal formal \[0m
+2026-12-11T23:22:00.0929122Z [36;1m  --output "$RUNNER_TEMP/result"[0m
+2026-12-11T23:22:00.0958795Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T23:22:00.0959222Z env:
+2026-12-11T23:22:00.0959460Z   DRIVER: verification/a325480/session-l8f5
+2026-12-11T23:22:00.0959714Z   LEAN_NUM_THREADS: 1
+2026-12-11T23:22:00.0959964Z   MALLOC_ARENA_MAX: 1
+2026-12-11T23:22:00.0960183Z ##[endgroup]
+2026-12-11T23:22:01.5454913Z Owner36CofactorSound compiler 0 0.363
+2026-12-11T23:22:03.9248368Z Owner36CofactorSound kernel 0 2.379
+2026-12-11T23:22:04.2032879Z Owner36CofactorPhase compiler 0 0.253
+2026-12-11T23:22:06.5091563Z Owner36CofactorPhase kernel 0 2.305
+2026-12-11T23:22:06.7845095Z Owner36CofactorRows compiler 0 0.261
+2026-12-11T23:22:09.0316179Z Owner36CofactorRows kernel 0 2.247
+2026-12-11T23:22:09.2946281Z Owner36CofactorEvaluation compiler 0 0.261
+2026-12-11T23:22:11.5296552Z Owner36CofactorEvaluation kernel 0 2.235
+2026-12-11T23:22:11.7326553Z Owner36CofactorCertificates compiler 0 0.201
+2026-12-11T23:22:14.0057097Z Owner36CofactorCertificates kernel 0 2.269
+2026-12-11T23:22:14.2953731Z Owner36CofactorOracle compiler 0 0.286
+2026-12-11T23:22:16.5682502Z Owner36CofactorOracle kernel 0 2.272
+2026-12-11T23:22:23.8821577Z Owner36Adaptive25G00Data compiler 0 7.312
+2026-12-11T23:22:31.6962667Z Owner36Adaptive25G00Data kernel 0 7.814
+2026-12-11T23:22:34.6129401Z OMAStatements.S_oeis_a325480 compiler 0 2.909
+2026-12-11T23:22:38.3478046Z OMAReductions.R_oeis_a325480_R1 compiler 0 3.733
+2026-12-11T23:34:15.1278565Z OMAReductions.R_oeis_a325480_R1_H3_R2 compiler 0 696.769
+2026-12-11T23:34:18.6860147Z OMAReductions.R_oeis_a325480_R1_H3_R2_H3_R1 compiler 0 3.54
+2026-12-11T23:34:22.9756844Z Owner36OrbitWords compiler 0 4.288
+2026-12-11T23:34:29.2203346Z Owner36OrbitWords kernel 0 6.244
+2026-12-11T23:34:29.7690210Z Owner36OrbitFold compiler 0 0.547
+2026-12-11T23:34:32.1329087Z Owner36OrbitFold kernel 0 2.364
+2026-12-11T23:34:41.1448984Z Owner36LookupBlocks compiler 1 9.008
+2026-12-11T23:34:41.2723688Z Traceback (most recent call last):
+2026-12-11T23:34:41.2724264Z   File "/home/runner/work/math-work/math-work/driver/verification/a325480/session-l8f5/replay.py", line 287, in <module>
+2026-12-11T23:34:41.2725044Z     raise SystemExit(main())
+2026-12-11T23:34:41.2725296Z                      ^^^^^^
+2026-12-11T23:34:41.2725816Z   File "/home/runner/work/math-work/math-work/driver/verification/a325480/session-l8f5/replay.py", line 246, in main
+2026-12-11T23:34:41.2726405Z     compile_module(groups[i]["result"])
+2026-12-11T23:34:41.2727068Z   File "/home/runner/work/math-work/math-work/driver/verification/a325480/session-l8f5/replay.py", line 194, in compile_module
+2026-12-11T23:34:41.2727670Z     compile_module(dep)
+2026-12-11T23:34:41.2728316Z   File "/home/runner/work/math-work/math-work/driver/verification/a325480/session-l8f5/replay.py", line 230, in compile_module
+2026-12-11T23:34:41.2729530Z     need(proc.returncode == 0, module + " " + label + " failed: " + text[-2000:])
+2026-12-11T23:34:41.2730613Z   File "/home/runner/work/math-work/math-work/driver/verification/a325480/session-l8f5/replay.py", line 28, in need
+2026-12-11T23:34:41.2731768Z     raise ValueError(message)
+2026-12-11T23:34:41.2732744Z ValueError: Owner36LookupBlocks compiler failed: Owner36LookupBlocks.lean:834:15: error: Application type mismatch: The argument
+2026-12-11T23:34:41.2733781Z   j
+2026-12-11T23:34:41.2734082Z has type
+2026-12-11T23:34:41.2734678Z   ℕ
+2026-12-11T23:34:41.2735006Z but is expected to have type
+2026-12-11T23:34:41.2735710Z   Matroid ?m.10
+2026-12-11T23:34:41.2735916Z in the application
+2026-12-11T23:34:41.2736139Z   Matroid.IsStrictMinor j
+2026-12-11T23:34:41.2736282Z 
+2026-12-11T23:34:41.2899215Z ##[error]Process completed with exit code 1.
