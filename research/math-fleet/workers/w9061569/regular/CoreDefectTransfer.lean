@@ -31,7 +31,7 @@ theorem core_defect_bound (t u A h r f D E : ℤ)
     (hE : E ≤ D + (A-1)*r) :
     E ≤ (u+1-A)*t + (A-1)*(u+A+2*h+2*r-2) := by
   have hm := mul_le_mul_of_nonneg_left hf (show 0 ≤ A-1 by omega)
-  linarith only [hD, hE, hm]
+  nlinarith only [hD, hE, hm]
 
 /-- At the first excess-core-size boundary, one ordinary multi row
 forces an order window of constant width (no assumption of zero holes). -/
@@ -67,7 +67,7 @@ theorem core_one_full_cover_divisibility (t g D N : ℤ)
     refine ⟨t*((g+1)/2)-D/2, ?_⟩
     calc
       N = t*(g+1)-D := hN
-      _ = t*(2*((g+1)/2))-2*(D/2) := by rw [hg', hd']
+      _ = t*(2*((g+1)/2))-2*(D/2) := congrArg₂ (· - ·) (congrArg (fun x : ℤ => t*x) hg') hd'
       _ = 2*(t*((g+1)/2)-D/2) := by ring
 
 /-- A near-full pole forces a matching on its neighbors. The entire
