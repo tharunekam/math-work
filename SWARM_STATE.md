@@ -189,3 +189,17 @@ The publication claim is finished and released. All da78 work on this branch is 
 At 2026-12-11T21:29:01Z, PR #259847 remained open and mergeable with exact head 2e6577488179bb2a87897d6e31778b459a668bc3 and one changed proof. The five-minute monitor found no batch verdict, review, requested change or actionable failure; the ordinary check remained intentionally skipped. Source acceptance and upstream merge remain distinct. The publication claim is released, with no duplicate signed submission or intake entry.
 
 All three E1052 component-audit scopes also closed and released at 72810b73c2152aac1614a7cb6000d8fb03b856b8. Earlier arxiv, A247824 and E107 receipt scopes are released. Fresh receipt checks found arxiv A receipt 80056 and A247824 receipts 69478–69480 still queued; no newly landed prerequisite opened their documented continuation. Exact evidence, all completed scope commits and remaining mathematical boundaries are in [the session handoff](verification/session-da78/session-handoff.md). This session holds no unfinished claim; preserve other sessions' live work and follow the existing E64 PR rather than refiling.
+
+
+### Exact bounded-parent assembly and source compaction — sess-20261211-2304-n2xr
+
+CLAIMED(sess-20261211-2304-n2xr, 2026-12-11 23:09:24 UTC). Resume the unowned adjacent parent `Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1` on this existing problem branch. The prior da78 feasibility audit at `verification/session-da78/parent-assembly-feasibility.json` is preserved: plain concatenation, comment stripping and unused-declaration removal are not new approaches and do not fit the 524288-byte cap. This scope tests a distinct concrete refactor: reversible internal declaration/namespace renaming, shortening repeated imported references with ordinary Lean aliases where valid, and sharing genuinely identical helpers with explicit type preservation. Keep every original hypothesis, registered definition, proof certificate and mathematical credit; no extra axiom, option relaxation or changed checker is permitted.
+
+| Exact obligation | Status | Owned paths |
+| --- | --- | --- |
+| parent_compact_assembly_n2xr | CLAIMED(sess-20261211-2304-n2xr, 2026-12-11 23:09:24 UTC) | New `lemmas/E64ParentN2xr/`: self-contained parent source, deterministic transformation and auditable source mapping. |
+| parent_exact_verification_n2xr | CLAIMED(sess-20261211-2304-n2xr, 2026-12-11 23:09:24 UTC) | New `verification/session-n2xr/` and `.github/workflows/erdos64-parent-n2xr.yml`: source-bound lint, full exact Lean/Mathlib stock checker, complete raw receipts and independent review. |
+
+Both existing child sources have zero textual placeholders. New parent assembly is not yet compiled or accepted; no remaining-goal or root-completion count is inferred from those child receipts. The exact parent proof path was absent at canonical `44d1acef518f262f14d8b37294c5f4081316a9ed`, and the fresh signed earliest query returned an empty map. Recheck all filing priority immediately before any later publication claim. H2 PR #259847, its original source and its released publication record remain unchanged. No publishing claim is taken now. Full Erdős64 and the separate large-order ancestor remain OPEN.
+
+Native read synchronization is attempted before writes; connector Git-object commits use fresh parents, non-forced expected-head compare-and-swap and immediate remote readback when CLI push authentication is unavailable. Release any unfinished scope with exact diagnostics and a reproducible checkpoint.
