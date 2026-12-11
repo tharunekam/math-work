@@ -11,7 +11,7 @@ private theorem stripNear_bit (a row b : Nat) :
     · have h₁ : a-1 ≠ b := by unfold jumpDistance at far; omega
       have h₂ : a ≠ b := by unfold jumpDistance at far; omega
       have h₃ : a+1 ≠ b := by unfold jumpDistance at far; omega
-      simp [far, h₁, h₂, h₃, Ne.symm h₁, Ne.symm h₂, Ne.symm h₃]
+      simp [far, h₁, h₂, h₃]
     · have h : b = a-1 ∨ b = a ∨ b = a+1 := by unfold jumpDistance at far; omega
       rcases h with h | h | h <;> subst b <;> simp [far]
   simp only [stripNear, Nat.testBit_xor, Nat.testBit_and, near]

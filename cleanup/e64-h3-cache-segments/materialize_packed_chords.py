@@ -33,7 +33,7 @@ theorem PackedBoard.bitSurvivors_eq (b : PackedBoard) (order : Nat) (u : Fin b.s
 theorem PackedBoard.bitSurvivors_eq (b : PackedBoard) (order : Nat) (u : Fin b.size) (flag : Nat → Bool) :
     b.bitSurvivors order u flag = b.diagram.cachedSurvivors order u flag := by
   unfold PackedBoard.bitSurvivors Diagram.cachedSurvivors
-  rw [b.packedSweep_eq, b.diagram.cachedNeighbors_eq]'''),('''private def packedUpperRow (b : PackedBoard) (u : Fin b.diagram.size) : Finset (Fin b.diagram.size) :=
+  rw [b.packedSweep_eq, b.diagram.cachedNeighbors_eq] <;> rfl'''),('''private def packedUpperRow (b : PackedBoard) (u : Fin b.diagram.size) : Finset (Fin b.diagram.size) :=
   upperRow b.diagram b.diagram.markSet u
 
 private theorem packedUpperRow_eq (b : PackedBoard) (u : Fin b.diagram.size) :
@@ -46,7 +46,8 @@ private theorem packedUpperRow_eq (b : PackedBoard) (u : Fin b.diagram.size) :
 private theorem packedUpperRow_eq (b : PackedBoard) (u : Fin b.diagram.size) :
     packedUpperRow b u = upperRow b.diagram b.diagram.markSet u := by
   unfold packedUpperRow upperRow capacitySurvivors
-  rw [b.packedSweep_eq, b.diagram.cachedNeighbors_eq]''')]
+  dsimp only
+  rw [b.packedSweep_eq, b.diagram.cachedNeighbors_eq] <;> rfl''')]
 receipt={'scope':'Candidate generation only; Lean verification required','files':{}}
 for label,digest in expected.items():
     data=(root/(label+'.lean')).read_bytes(); assert sha256(data).hexdigest()==digest
