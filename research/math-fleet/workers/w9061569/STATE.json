@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "Fresh registry read at revision 6300 confirmed G23 designated label and expiry 2026-12-11T15:16:12.448397Z; legacy revision 1792 no conflicting assignment. Initial worker HEAD e5130541145213c5add92a2121be04e7b3afbedc. G23 continuation, no competing ownership.",
+  "coordination": "Fresh agent-operations revision 6310 confirmed G23 same designated label, expiry 2026-12-11T16:17:21.216201Z; legacy revision 1792 no competing assignment. Initial worker HEAD dfa97b1adc58b14aafcda8f14a2427c905b1fa9b; continued only the live designated lane. Stock heartbeat requested after this checkpoint.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1678,6 +1678,40 @@
         "registry_commit": "b2debd6f8d694211f0cfe47c4ee0c6ae055b5ce5",
         "receipt_commit": "b9f1ff5e7490746035842e1fa391b0ebce390bdc"
       }
+    },
+    "g23_private_cover_rigidity": {
+      "proof": "e118837cc466231ab5ce937e3f5f7063114e35a6",
+      "proof_path": "research/math-fleet/workers/w9061569/private_cover_rigidity.md",
+      "source_commit": "4a0bf4988af8f3062cbba03d809bbe67d930e84a",
+      "source_blob": "b75125f4849cf96590a603ab4482f872b6192654",
+      "source_sha256": "75eea475210581a0db3be7ff4a27adf5c59739a73c28fc0cedd282748ea009af",
+      "failed_run": 48817253366,
+      "checker_run": 48817935557,
+      "job": 150098612940,
+      "status": "success",
+      "declarations": 5,
+      "receipt_commit": "bccf7ee3e6c4c658e25a0222b21ddf0bdf7fe28d",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g23/private-cover-and-original-compiler-receipts.json",
+      "original_ten_revalidated": true,
+      "scope": "Actual C4-free two-degree graph S of size s>=2, common degree g on S and s+1 outside. With h uncovered rows, B=|g-s|, threshold s>=(h+2)(B+4h+3), no heavy multi row; all hubs have private cells; E=2e(S)+sum_multi(a-1)<=h and N=s(g+1)+h-E. Hence g>=s, N in [s(g+1),s(g+1)+h]. At g=s, s even and r=N-s(s+1) even >=2. Exact h=0 no threshold: S independent, cells perfect matchings, g even >s, N=s(g+1); lower-degree exceptional class impossible. At any size holes induce min degree >=1 if nonempty, so h=1 impossible. Sharp field construction q-2 nonzero labels, N=(q-2)(q+1), two-hole extension N+2, both C4-free. Full graph proof mathematical; five scalar Lean declarations accepted (the order-bands lemma is the earlier weaker two-band arithmetic). Does not establish arbitrary irregular or regular forbidden orders, nor claim the earlier leave-support stability theorem forces this exact boundary.",
+      "audit": {
+        "source_commit": "973bf05c9c8c98bc4b7948f12a52262991723b6c",
+        "result_commit": "36775aedd1a52ee6d73fdd7cb439a33da1ff3200",
+        "source_blob": "c96c353a364914da712334e611c0d4a6847326f2",
+        "result_blob": "b205908296e9a767bd6297bbfdc8466e9e6c4e45",
+        "source_sha256": "6d1442c38e478a9026802e4bbd6add7b754337a6d515295e2f99c9aef7b0c184",
+        "result_sha256": "684af6eec22bde1913f7095df07828df713cd08e9efedebda8b54f0e0c696dbd",
+        "graphs": 204,
+        "profiles": 17,
+        "private_rows": 10430,
+        "positive_holes": 10,
+        "large_threshold_controls": 4,
+        "regular_marking_checks": 326,
+        "positive_multi_regular_markings": 132,
+        "heavy_neighbor_exclusions": 745360,
+        "light_scalar_band_checks": 27951,
+        "repeat_byte_identical": true
+      }
     }
   },
   "results": [
@@ -2062,7 +2096,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Investigate the almost two-degree minority cover at m=d+O(1), including exact reciprocity and parity constraints and the possibility of a single exceptional original degree. Continue the regular lane independently. No canonical root proof.",
+  "next_action": "Extend private-cover capacity to s=d0-1+O(1), allowing wrong-gap exceptions and many uncovered rows; in particular, seek to derive bounded-hole profiles from leave-support saturation. Continue unrestricted regular lane independently.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2357,16 +2391,16 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Near-Ramsey arbitrary irregular minimum-degree witnesses: exact leave-degree support rigidity and minority-cover stability; unrestricted regular and irregular root remains open.",
+  "current_scope": "Two-degree private-cover boundary s=majority degree minus one: exact and bounded-hole rigidity, sharp actual constructions. Unrestricted root remains open.",
   "most_recent_pinned_check": {
-    "run": 48805447536,
-    "job": 150054429822,
+    "run": 48817935557,
+    "job": 150098612940,
     "status": "success",
-    "declarations": 4,
-    "receipt": "762e7c669d225e2cb6017412ae722da4fd33e270"
+    "declarations": 5,
+    "receipt": "bccf7ee3e6c4c658e25a0222b21ddf0bdf7fe28d"
   },
   "publication_reconciliation_latest": {
-    "root": "Public site open; canonical root path 404.",
+    "root": "Public site open, exact signature read; canonical root proof path HTTP 404.",
     "h2": {
       "current_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "immutable_landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
@@ -2383,7 +2417,7 @@
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
     },
     "w121": "Owner compile failed; archive job success; independent compile success; read-only.",
-    "signed_api": "Unavailable; no duplicate filings."
+    "signed_api": "Inaccessible; existing H2/H3 proof bytes revalidated against immutable landings. No duplicate filings."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -2692,6 +2726,18 @@
       "declarations": 4,
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/leave-support-and-original-compiler-receipts.json",
       "original_ten_revalidated": true
+    },
+    "g23_private_cover_rigidity": {
+      "run": 48817935557,
+      "job": 150098612940,
+      "status": "success",
+      "declarations": 5,
+      "failed_run": 48817253366,
+      "repair_commit": "4a0bf4988af8f3062cbba03d809bbe67d930e84a",
+      "source_blob": "b75125f4849cf96590a603ab4482f872b6192654",
+      "source_sha256": "75eea475210581a0db3be7ff4a27adf5c59739a73c28fc0cedd282748ea009af",
+      "receipt_commit": "bccf7ee3e6c4c658e25a0222b21ddf0bdf7fe28d",
+      "original_ten_revalidated": true
     }
   },
   "lean": {},
@@ -2926,6 +2972,24 @@
       "result_blob": "0ce063e81eb7177691efbacf575074350c2ba300",
       "scope": "Exact integer/modular tests, not a full Ramsey theorem. Synthetic Fourier matrices exercise coefficient and collision support identities, not actual large-degree graph realizations. No real numerical Fourier values used.",
       "command": "node fourier_hollow_rigidity_audit.js"
+    },
+    "g23_private_cover_rigidity": {
+      "source_commit": "973bf05c9c8c98bc4b7948f12a52262991723b6c",
+      "result_commit": "36775aedd1a52ee6d73fdd7cb439a33da1ff3200",
+      "source_blob": "c96c353a364914da712334e611c0d4a6847326f2",
+      "result_blob": "b205908296e9a767bd6297bbfdc8466e9e6c4e45",
+      "source_sha256": "6d1442c38e478a9026802e4bbd6add7b754337a6d515295e2f99c9aef7b0c184",
+      "result_sha256": "684af6eec22bde1913f7095df07828df713cd08e9efedebda8b54f0e0c696dbd",
+      "graphs": 204,
+      "profiles": 17,
+      "private_rows": 10430,
+      "positive_holes": 10,
+      "large_threshold_controls": 4,
+      "regular_marking_checks": 326,
+      "positive_multi_regular_markings": 132,
+      "heavy_neighbor_exclusions": 745360,
+      "light_scalar_band_checks": 27951,
+      "repeat_byte_identical": true
     }
   }
 }
