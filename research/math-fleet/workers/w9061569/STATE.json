@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "Stock planner renewed and synchronized G23 at registry revision 6340; registry checkpoint c06be6fb1b2591120d3a6fd59a6743033654fd4a; expiry 2026-12-11T20:18:07.901261Z; same designated owner. Two-cell square proof, audit and strict Lean receipts committed. This later STATE records actual planner receipt.",
+  "coordination": "G23 live at registry revision 6350, expiry 2026-12-11T20:18:07.901261Z. Verified near-clique proof, exact audit and compiler receipts committed. Request stock-planner renewal only after this verified STATE lands.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1889,6 +1889,26 @@
         },
         "receipt_commit": "9f8af7d5d78921622e4a43cb2e34d1a496c471cd"
       }
+    },
+    "g23_near_clique_packing": {
+      "proof": "42b795c44f5097f40de36eb629f11e1dc2d48044",
+      "proof_path": "research/math-fleet/workers/w9061569/near_clique_packing.md",
+      "lean_source": "4509a6eeca945650ecd7b3f0262bcf383039a83d",
+      "failed_initial_run": 48865116102,
+      "checker_run": 48865596421,
+      "job": 150267894631,
+      "status": "success",
+      "declarations": 7,
+      "source_blob": "b37c1bbfa42a283eab64d0d95daa519796cf11a5",
+      "source_sha256": "e57696ec82986176e6b4938ab407c21939c3eafd97870262606faeebc53dae35",
+      "receipt_commit": "74355df71100b7524a4f5de73ea053d9926595a1",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/near-clique-packing-and-original-compiler-receipts.json",
+      "original_ten_revalidated": true,
+      "audit_source": "0ce13b809610d37287d31a8d49f17204648bca79",
+      "audit_result": "82552b29abe58efb039b04b476c7a533582b6139",
+      "audit_source_blob": "169ba392e58ccb71905b3cfd6faf428f3793cebe",
+      "audit_result_blob": "5906e2298b7520a5b194d62f4b5b799ad13f23e3",
+      "scope": "Actual arbitrary C4-free graphs, min degree d. Exact pair neighborhood collision ledger for nearly maximal leave-cliques, t=floor(N/d)=d+a, h=N-dt. If h+2E<d-1, distinct t-sets with at most E nonleave pairs intersect in <=a. If d-h>(a+2)E+binom(a+2,2)max(a-1,0)+a+1, membership b_v plus degree surplus s_v <=a+1, with neighbor surplus bound and global residue deficit. At N=m^2+floor(m/2)+eta, d=m-j bounded j, t=m+j,a=2j, E=floor(d/(4(a+2))) permitted, residue R=m/2+O_j(1)>0 forces at least R/(a+1) vertices below saturated membership; excludes saturated large near-clique covers only, not all regular or irregular graphs. Exact cubic N10 sharp example, large field controls, no positive surplus-membership controls. Seven auxiliary declarations kernel accepted; graph extraction mathematical."
     }
   },
   "results": [
@@ -2295,7 +2315,7 @@
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/hole-collision-compiler-receipt.json"
     }
   },
-  "next_action": "Do not replay the new two-cell square bound or local-check separators. Use the newly forced matching core below k^2-O(1) to resolve bounded holes/multi/pole and other degree gaps; pursue independent regular root obstructions and inspect latest released support work. Root open.",
+  "next_action": "Do not replay near-clique packing or the two-cell square theorem. Seek actual graph argument forcing enough near-maximal leave-cliques (or proving a quantitative alternative when none exist); continue independent bounded-hole matching analysis. Inspect pending adjacent BipartiteLeaveDefect source/checker status without duplicate dispatch. Root open.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2590,14 +2610,8 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Near-minimal leave-exception support: two-cell common-middle injection forces core maximum degree one below the majority-degree square by more than a bounded defect. Eliminates unsaturated-multi and bounded-hole profiles with core degree >=2 there. Uniform low-degree core g=k-j, 1<=j<=u-1, no pole or ordinary multi, entirely excluded below square by a fixed bound. General u=1 matching with holes, matchings with pole/multi, majority k below sqrt(N), arbitrary irregular and regular root remain.",
-  "most_recent_pinned_check": {
-    "run": 48850397434,
-    "job": 150213966429,
-    "status": "success",
-    "declarations": 7,
-    "receipt": "9502cebcae2ba1e8ac76a2ba049c80a846171d39"
-  },
+  "current_scope": "Robust near-maximal leave-clique packing for arbitrary degree witnesses. Exact two-set collision and surplus ledger, membership + degree surplus cap, fixed-offset midband residue deficit. Unrestricted root remains open. Preserved adjacent BipartiteLeaveDefect.lean source (not claimed verified by this run).",
+  "most_recent_pinned_check": 48865596421,
   "publication_reconciliation_latest": {
     "root": "Fresh public problem record open, exact Lean signature read, canonical main root proof path 404.",
     "h2": {
@@ -3289,6 +3303,29 @@
       "result_sha256": "77fde9437afaa61990a3f595b833e6feb493d2a37b6f0fe1a94235c0cce7c444",
       "source_blob": "7f681e01851a16b81fc1586ac8213d2754bcc550",
       "result_blob": "ffb774cbc8ad2cc98ef81ea1300f982e285c6699"
+    },
+    "g23_near_clique_packing": {
+      "command": "python near_clique_packing_audit.py | cmp - near_clique_packing_audit.json",
+      "passed": true,
+      "repeat_byte_identical": true,
+      "atlas_graphs": 194,
+      "field_graphs": 14,
+      "sharp_cubic_controls": 1,
+      "pair_ledgers": 215244,
+      "overlap_pairs": 188168,
+      "positive_higher_collisions": 109448,
+      "nonclique_pairs": 182263,
+      "strict_margin_checks": 483,
+      "nonempty_family_profiles": 25,
+      "membership_checks": 43798,
+      "saturated_membership_checks": 9,
+      "positive_defect_budget_memberships": 28472,
+      "midband_residue_identities": 360,
+      "midband_positive_deficits": 69,
+      "source_sha256": "ddea8961b5120e4e209235484fd0c2ae4263adc92aa262ba1f026bdecc1bdcd9",
+      "result_sha256": "75038295126934863eaec1feb914523212808c81eedf7d908573fe089078257e",
+      "source_blob": "169ba392e58ccb71905b3cfd6faf428f3793cebe",
+      "result_blob": "5906e2298b7520a5b194d62f4b5b799ad13f23e3"
     }
   }
 }
