@@ -1,0 +1,134 @@
+--- cca8/driver.py
++++ session-3823/driver.py
+@@ -1,5 +1,8 @@
+ #!/usr/bin/env python3
+-"""Reproduce three current stock gates on an immutable exact-ancestry checkout."""
++"""Run one current stock gate on an exact clean child of canonical main.
++
++Adapted from the accepted cca8 harness; the stock checker and logging wrapper are unchanged.
++"""
+ import argparse
+ import datetime as dt
+ import hashlib
+@@ -49,9 +52,20 @@
+ 
+ 
+ def preflight(candidate, cfg):
++    require(cfg.get("session") == "sess-20261211-2010-3823", "unexpected session")
++    for key in ("candidate_commit", "upstream_base"):
++        require(re.fullmatch(r"[0-9a-f]{40}", str(cfg.get(key, ""))) is not None,
++                f"{key} is unresolved or malformed; this draft must not run")
++    require(len(cfg["sources"]) == len(cfg["checks"]) == 1,
++            "this harness permits exactly one candidate and one stock gate")
++    require(cfg["sources"][0]["path"] == cfg["checks"][0]["path"] ==
++            "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean",
++            "only the declared reducer A may be checked")
+     require(candidate.is_dir(), "candidate checkout missing")
+     head = git(candidate, "rev-parse", "HEAD").decode().strip()
+     require(head == cfg["candidate_commit"], f"candidate HEAD is {head}")
++    tree = git(candidate, "rev-parse", "HEAD^{tree}").decode().strip()
++    require(tree == cfg["candidate_tree"], f"candidate tree is {tree}")
+     parent = git(candidate, "show", "-s", "--format=%P", head).decode().strip()
+     require(parent == cfg["upstream_base"], f"unexpected candidate parent: {parent}")
+     sparse = subprocess.run(
+@@ -64,7 +78,7 @@
+     require(not dirty, f"candidate worktree is not clean: {dirty[:1500]}")
+     diff = git(candidate, "diff", "--name-status", cfg["upstream_base"], head).decode().splitlines()
+     expected = sorted("A\t" + entry["path"] for entry in cfg["sources"])
+-    require(sorted(diff) == expected, "candidate must contain exactly the four declared additions")
++    require(sorted(diff) == expected, "candidate must contain exactly the declared single addition")
+     bindings = {}
+     for entry in cfg["sources"]:
+         _, bindings[entry["path"]] = bound_bytes(candidate, entry["path"], entry)
+@@ -74,8 +88,8 @@
+                 f"trusted input differs from actual upstream base: {path}")
+     catalog = json.loads((candidate / "data/catalog.json").read_bytes())
+     require(catalog["meta"]["upstreamCommit"] == cfg["formal_commit"], "catalog FC pin differs")
+-    return {"time": now(), "candidate": head, "upstream_base": parent, "clean": True, "sparse_checkout": sparse == "true",
+-            "four_added_files": diff, "bindings": bindings}
++    return {"time": now(), "candidate": head, "tree": tree, "upstream_base": parent, "clean": True, "sparse_checkout": sparse == "true",
++            "added_files": diff, "bindings": bindings}
+ 
+ 
+ def dependency_audit(formal, cfg, compiler_receipt):
+@@ -104,6 +118,8 @@
+         directory = formal / ".lake/packages" / entry["name"]
+         actual = git(directory, "rev-parse", "HEAD").decode().strip()
+         require(actual == entry["rev"], f"dependency pin differs: {entry['name']}")
++        require(not git(directory, "status", "--porcelain=v1", "--untracked-files=no").strip(),
++                f"dependency tracked source changed: {entry['name']}")
+         packages[entry["name"]] = actual
+     require(packages["mathlib"] == cfg["mathlib_commit"], "Mathlib pin differs")
+     return {"time": now(), "formal_commit": cfg["formal_commit"], "lean_version": version,
+@@ -186,7 +202,7 @@
+     candidate, out = args.candidate.resolve(), args.output.resolve()
+     out.mkdir(parents=True, exist_ok=True)
+     summary = {"session": cfg["session"], "started": now(), "checks": [],
+-               "status": "running", "publication": "BLOCKED_ON_QUEUED_PARENT_64510"}
++               "status": "running", "publication": "VERIFICATION_ONLY_NO_SUBMISSION_ACTION"}
+     write_json(out / "summary.json", summary)
+     try:
+         initial = preflight(candidate, cfg)
+@@ -197,7 +213,9 @@
+         require(args.formal and args.compiler_receipt, "--formal and --compiler-receipt are required")
+         require(os.environ.get("OMA_NO_LOCAL_CHECKS", "0") == "0",
+                 "OMA_NO_LOCAL_CHECKS prohibits this runner")
+-        for key in ("OMA_FC_TEMPLATE", "OMA_FC_SHARED_SOURCES", "OMA_CHECK_GIT_SOURCE"):
++        for key in ("OMA_FC_TEMPLATE", "OMA_FC_SHARED_SOURCES", "OMA_CHECK_GIT_SOURCE",
++                    "LEAN_PATH", "LEAN_SYSROOT", "LEAN_SRC_PATH", "LAKE_HOME",
++                    "MATHLIB_CACHE_GET_URL", "MATHLIB_CACHE_FROM", "MATHLIB_CACHE_REPO_SCOPE"):
+             require(not os.environ.get(key), f"unsupported inherited {key}")
+         formal = args.formal.resolve()
+         dependencies = dependency_audit(formal, cfg, args.compiler_receipt.resolve())
+@@ -212,6 +230,7 @@
+             dst.parent.mkdir(parents=True, exist_ok=True)
+             shutil.copyfile(candidate / path, dst)
+         wrapper = Path(__file__).with_name("stock-check.sh").resolve()
++        bound_bytes(wrapper.parent, wrapper.name, cfg["stock_wrapper"])
+         shutil.copyfile(wrapper, out / "stock-check.sh")
+         shutil.copyfile(Path(__file__), out / "driver.py")
+         for number, entry in enumerate(cfg["checks"], 1):
+@@ -219,7 +238,7 @@
+             directory = out / f"{number:02d}-{entry['label']}"
+             directory.mkdir()
+             command = ["bash", str(wrapper), str(candidate), str(formal), entry["path"], str(directory)]
+-            record = {"number": number, "file": entry["path"], "command": command, "started": now()}
++            record = {"session": cfg["session"], "number": number, "file": entry["path"], "source": cfg["sources"][0], "command": command, "started": now()}
+             write_json(directory / "command.json", record)
+             print("Checking " + entry["path"], flush=True)
+             start = time.monotonic()
+@@ -231,6 +250,9 @@
+             verdict = json.loads(verdict_path.read_bytes()) if verdict_path.exists() else None
+             record["verdict"] = verdict
+             record["captured_lean_messages"] = len(messages)
++            record["raw_artifacts"] = {name: hashes((directory / name).read_bytes())
++                for name in ("stock.stdout.log", "stock.stderr.log", "stock.xtrace.log", "check.exit",
++                             "verdict.json", "lean-messages.jsonl") if (directory / name).exists()}
+             summary["checks"].append(record)
+             write_json(directory / "result.json", record)
+             write_json(out / "summary.json", summary)
+@@ -238,14 +260,22 @@
+             require(isinstance(verdict, dict) and verdict.get("verdict") == "accepted"
+                     and verdict.get("ok") is True and verdict.get("errors") == []
+                     and verdict.get("file") == entry["path"] and verdict.get("target") == entry["target"]
+-                    and verdict.get("theorem") == entry["theorem"],
++                    and verdict.get("theorem") == entry["theorem"]
++                    and verdict.get("type") == entry["type"]
++                    and verdict.get("imports") == entry["imports"]
++                    and len(verdict.get("hypotheses") or []) == entry["hypotheses_count"]
++                    and hashlib.sha256(json.dumps(verdict.get("hypotheses"), ensure_ascii=False,
++                                                  separators=(",", ":")).encode()).hexdigest()
++                        == entry["hypotheses_sha256"]
++                    and verdict.get("reason") ==
++                        "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+                     f"unexpected stock verdict: {entry['path']}")
+             record["diagnostic_audit"] = audit_messages(messages, entry["theorem"])
+             write_json(directory / "result.json", record)
+             write_json(out / "summary.json", summary)
+         final = preflight(candidate, cfg)
+         write_json(out / "final-source-integrity.json", final)
+-        summary["status"] = "three_stock_acceptances"
++        summary["status"] = "one_stock_acceptance"
+         return 0
+     except Exception as exc:
+         summary["status"] = "failed"

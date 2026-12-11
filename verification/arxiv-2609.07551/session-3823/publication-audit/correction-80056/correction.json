@@ -1,0 +1,158 @@
+{
+  "session": "sess-20261211-2010-3823",
+  "recorded_at_utc": "2026-12-11T20:35:29.721729+00:00",
+  "status": "CORRECTION: A was already filed; do not resubmit",
+  "supersedes": {
+    "file": "../manifest.json",
+    "sha256": "c547f18d190359afd632ae4915d7f5c1319ba1b239abe4959e6b19afd911b358",
+    "field": "result",
+    "reason": "The empty pending/earliest views were interpreted as absence of a visible filing. The signed queue and receipt log positively identify a prior exact A filing."
+  },
+  "historical_raw_responses_unchanged": true,
+  "confirmed_receipt": {
+    "seq": 80056,
+    "receivedAt": "2026-12-11T01:50:50.697Z",
+    "handle": "tharunekam",
+    "path": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean",
+    "gitBlob": "4be7256b0682cdaeefbea0d88b8a2f8d428781d6",
+    "sha256": "f1a489757f969b2d1f0caa70382fca4e2051b1f2d0fb72060123e8733fddc12f",
+    "submission": "abe89ccbef04a02fd3ee7f5e",
+    "sigDigest": "c8e0df95431961baff9e37c581c7ad8c287dce947c1b1be946ea7848abb7425f",
+    "prevHash": "efe2ef244159074ad78a9cb6de8577ae4e31fef638f93bb4b2b3eeb034b5505e",
+    "entryHash": "377f84a1f92a53503699df95c7940723631b9e0569e5e710043048deae787d05",
+    "state": "queued"
+  },
+  "confirmed_envelope": {
+    "id": "abe89ccbef04a02fd3ee7f5e",
+    "handle": "tharunekam",
+    "received_at": "2026-12-11T01:50:50.697Z",
+    "state": "live",
+    "files": 4,
+    "accepted": 4,
+    "rejected": [],
+    "receipt_states": [
+      {
+        "seq": 80053,
+        "path": "proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H1.lean",
+        "gitBlob": "ede7820c108104e62639f518acf3f5f6bb9eb2fa",
+        "state": "queued"
+      },
+      {
+        "seq": 80054,
+        "path": "proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H2.lean",
+        "gitBlob": "4d3ad21d31aa417a71c9c8c7c3c4720c1014d55f",
+        "state": "queued"
+      },
+      {
+        "seq": 80055,
+        "path": "proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H3.lean",
+        "gitBlob": "1f929759f9ede2e3858128072e46aa28ac55b7b0",
+        "state": "queued"
+      },
+      {
+        "seq": 80056,
+        "path": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean",
+        "gitBlob": "4be7256b0682cdaeefbea0d88b8a2f8d428781d6",
+        "state": "queued"
+      }
+    ]
+  },
+  "endpoint_comparison": [
+    {
+      "endpoint": "/api/pending?view=earliest&paths=<A>&by=tharunekam",
+      "observed_result": "empty earliest at asOf 2026-12-11T20:24:48.587Z",
+      "interpretation": "This is not an all-author signed-filing census. da78 documents that by=tharunekam omits own filings."
+    },
+    {
+      "endpoint": "/api/pending?view=earliest&paths=<A,B,leaf>&by=OpenAI",
+      "observed_result": "same empty earliest body",
+      "interpretation": "Changing by to OpenAI did not make this response authoritative for the signed queue. The exact inclusion rule beyond this observed coverage failure was not independently established."
+    },
+    {
+      "endpoint": "/api/queue?view=earliest&paths=<A>",
+      "observed_result": {
+        "enabled": true,
+        "live": true,
+        "earliest": {
+          "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean": {
+            "seq": 80056,
+            "handle": "tharunekam",
+            "receivedAt": "2026-12-11T01:50:50.697Z"
+          }
+        }
+      },
+      "interpretation": "The signed queue includes the existing exact A filing."
+    }
+  ],
+  "verified_bindings": {
+    "fresh_http_statuses_all_200": true,
+    "receipt_line_fields_equal_envelope_entry": true,
+    "fresh_receipt_entry_equals_da78_original_entry": true,
+    "fresh_queue_body_equals_da78_original_body": true,
+    "fresh_envelope_sha256_equals_da78_observation": true,
+    "all_7_archived_da78_git_blob_hashes_match": true
+  },
+  "limits": [
+    "This is a source and receipt-identity audit. No new cryptographic signature or full receipt-chain audit was performed.",
+    "No remote mutation, submission, telemetry, workflow launch or proof check was performed.",
+    "The existing ready intake records proof readiness; it is not sufficient evidence of publication absence."
+  ],
+  "files": {
+    "da78-README.md": {
+      "bytes": 2146,
+      "sha256": "fc1e498afe4c026a53bf767a1be815691bf10b8cbbfafc72d85474ad02543951"
+    },
+    "da78-arxiv-new-envelope.meta.json": {
+      "bytes": 226,
+      "sha256": "7d9f31258c3bc568590aa03b94d4542cfdf86bc4f8f5d65ce4754aba997c3be7"
+    },
+    "da78-arxiv-queue.meta.json": {
+      "bytes": 380,
+      "sha256": "0b546cd1ec463d7abb32b9facd7be1d1ef7802417d5ddb22645cdf42cd2e7af2"
+    },
+    "da78-arxiv-queue.raw.json": {
+      "bytes": 167,
+      "sha256": "650e7c9486fd6768f5b1ccbfec6ae5c56a3c4980cd1a11b4343bdc2e1bfcb355"
+    },
+    "da78-arxiv-receipt-80056.meta.json": {
+      "bytes": 218,
+      "sha256": "c8626561ecc74b4c4d04be5abedde2d8a6462800b4754ada40cd89eb2b227859"
+    },
+    "da78-arxiv-receipt-80056.raw.json": {
+      "bytes": 605,
+      "sha256": "af743314ae1ed390c3759b3c7d49e177163c4ed713f47eb1c935fa126f004513"
+    },
+    "da78-audit-summary.json": {
+      "bytes": 4053,
+      "sha256": "a466e576170172d970b959996e268a0f4b16070749593ad59a272f1391ad9d8b"
+    },
+    "da78-source-manifest.json": {
+      "bytes": 3229,
+      "sha256": "f79fa5440932a2b4e6851efa4580a8408fb01bf44b2be61566a03b2de4ce1360"
+    },
+    "envelope.body": {
+      "bytes": 4532,
+      "sha256": "df2a4659d08c5c3f45ed8916ce9fb19cd4ac6de1ea27deca741b21d6e3842b79"
+    },
+    "envelope.http.json": {
+      "bytes": 1670,
+      "sha256": "7bfc409735fe35026f76cbbbcd90c7edf70c0c9e679485882471dd5d6b42ccbd"
+    },
+    "queue-exact-A.body": {
+      "bytes": 167,
+      "sha256": "650e7c9486fd6768f5b1ccbfec6ae5c56a3c4980cd1a11b4343bdc2e1bfcb355"
+    },
+    "queue-exact-A.http.json": {
+      "bytes": 1742,
+      "sha256": "903353093f8a132d4afbc1015a26aa4e5c3e2b5c85d8f87beeff4ee7a2208dac"
+    },
+    "receipt-80056.body": {
+      "bytes": 605,
+      "sha256": "ee06e1a8ea0b31eab839b027550bbc8207d5ef5828441a7a4fd4ba10f9351da9"
+    },
+    "receipt-80056.http.json": {
+      "bytes": 1666,
+      "sha256": "b9b4e935d0305afaff0a8664f2a9097a4a9bbdce082824bc0dc7645d96b40d3e"
+    }
+  }
+}

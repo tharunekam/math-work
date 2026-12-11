@@ -1,0 +1,162 @@
+{
+  "session_id": "sess-20261211-2010-3823",
+  "reviewer": "audit_prs",
+  "reviewed_utc": "2026-12-11T20:32:39.996855+00:00",
+  "status": "PASS_FOR_SINGLE_HOSTED_CHECK",
+  "fresh_stock_acceptance": false,
+  "files": {
+    "verification/arxiv-2609.07551/session-3823/driver.py": {
+      "bytes": 15292,
+      "sha256": "dededa7d546f5dfc5b02aba012fbf12f8c33a303dafcd1228248d6477e4c0e39",
+      "git_blob": "3165b59e71f1e65492b8c12ab4d482f0645b9a5e"
+    },
+    "verification/arxiv-2609.07551/session-3823/config.json": {
+      "bytes": 5572,
+      "sha256": "193cb58833952764218baec60b4a1f31ae6eb2637adb0207bb1838fed1f3e5ba",
+      "git_blob": "b9b968fee2573fe45a6ddaa26fa51d5b6a2d37b8"
+    },
+    "verification/arxiv-2609.07551/session-3823/stock-check.sh": {
+      "bytes": 653,
+      "sha256": "629062dbd833362a4469d5383dda8ac0cd0e1c738a23d2c1332ccef92188af97",
+      "git_blob": "b575224f93edda85f312bc5a5ac48af3eda9af96"
+    },
+    "verification/arxiv-2609.07551/session-3823/prepare-candidate.py": {
+      "bytes": 8228,
+      "sha256": "6c9ed23c0af94c9b78ec9158999cd0922e0be53e32058d7149bfb455290ac424",
+      "git_blob": "9741e96bc15b970eda6ecccda2f35302020c0951"
+    },
+    "verification/arxiv-2609.07551/session-3823/candidate/source.lean": {
+      "bytes": 10316,
+      "sha256": "f1a489757f969b2d1f0caa70382fca4e2051b1f2d0fb72060123e8733fddc12f",
+      "git_blob": "4be7256b0682cdaeefbea0d88b8a2f8d428781d6"
+    },
+    "verification/arxiv-2609.07551/session-3823/candidate/commit.raw": {
+      "bytes": 356,
+      "sha256": "20231979e12830296b2dfcfe4ad8e068af38efe4bbf2e71b42cf3526b1e0e5c0",
+      "git_blob": "199d5ddfd269f0ca10f9bf1e33575fb2edab8fe4"
+    },
+    "verification/arxiv-2609.07551/session-3823/candidate/manifest.json": {
+      "bytes": 694,
+      "sha256": "fca9bc32b60aec4cb055aced7ca37528883ac80de550660547b60b124fe973aa",
+      "git_blob": "c405b25be0cffe9fcb75fe4b3106d68279fdb122"
+    },
+    ".github/workflows/midpoint-a-3823.yml": {
+      "bytes": 6797,
+      "sha256": "579363fa6927745259a5556f091fc01d00fef3b314fc525244fbc17798882f77",
+      "git_blob": "12cc4efd965d2bb9a350c653db8815ad869c4bdc"
+    }
+  },
+  "review_scope": "Final workflow, constructor, driver, wrapper, configuration and exact candidate packet. Independent read-only actual-candidate preflight, object and input comparisons, syntax validation and authentic historical raw-message parser check. No new Lean execution, remote mutation or source edit.",
+  "candidate": {
+    "commit": "f19dd0b35f7dd7325945a6f75435d1d7c69819c7",
+    "sole_parent": "b54e94393f1346081b49c0d0c3ddde5cc146f575",
+    "tree": "4c2f4783278bb4f15055b292970dac9987ed4e78",
+    "source": {
+      "path": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean",
+      "bytes": 10316,
+      "git_blob": "4be7256b0682cdaeefbea0d88b8a2f8d428781d6",
+      "sha256": "f1a489757f969b2d1f0caa70382fca4e2051b1f2d0fb72060123e8733fddc12f"
+    },
+    "clean": true,
+    "diff": [
+      "A\treductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean"
+    ],
+    "fork_ref_required": false
+  },
+  "constructor": {
+    "result": "PASS",
+    "method": "The workflow checks out the exact public canonical base. The constructor adds the exact saved source in its local index, verifies the complete tree, stores the exact saved raw commit and moves only local HEAD by soft reset.",
+    "checks": [
+      "Manifest and raw commit SHA256",
+      "Source byte count, SHA256 and Git blob",
+      "Raw commit Git identity, exact tree, sole canonical parent and literal session identifier",
+      "Initially clean checkout with absent target",
+      "Exclusive creation inside the checkout",
+      "One added A in index and commit",
+      "Exact constructed tree, raw commit bytes, clean final worktree and unchanged source"
+    ],
+    "remote_operations": "None. All constructor Git writes remain in the hosted local checkout.",
+    "author_fixture": {
+      "receipt": "verification/arxiv-2609.07551/session-3823/constructor-fixture/validation.json",
+      "binding": {
+        "bytes": 1268,
+        "sha256": "5fc9e459dd3dabfc3647a24feace25bee03d1988c154c36c5d876d10d625a6e1",
+        "git_blob": "342683d840a805b744c7c8298e5829cbf9123b86"
+      },
+      "kind": "disposable_local_constructor_fixture_no_Lean_run",
+      "exit_code": 0,
+      "raw_commit_exact": true,
+      "sole_added_A": true,
+      "clean": true
+    },
+    "qualification": "The author ran the constructor in a small disposable repository. This peer independently verified the actual candidate raw commit and ran its complete read-only preflight. Full hosted reconstruction remains to execute. An earlier shared-clone attempt failed before construction because local promisor objects were unavailable. The final workflow uses a direct pinned upstream checkout."
+  },
+  "trusted_gates": {
+    "selected_trusted_inputs": 14,
+    "current_base_and_worktree_bindings_match": true,
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean_version": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "package_pins": {
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+    },
+    "dependencies": "The immutable Formal Conjectures checkout fixes the nine-entry manifest. The hosted driver verifies every installed package HEAD and tracked source cleanliness before stock execution.",
+    "compiler": "The workflow verifies the fixed official archive SHA256 and Lean commit, then the driver compares the actual Lean/Lake binary hashes with that verified installation receipt.",
+    "stock_checker": "The original check.sh, guard, staging, linter and axiom tools are pinned and unchanged. The logging wrapper is byte-identical to the accepted cca8 wrapper.",
+    "limits": "Stock staging, build and final Lean limits remain 60, 1200 and 1800 seconds. No inherited cache/source/Lean override is permitted by the driver. The 240-minute outer job limit does not replace stock limits.",
+    "result_requirement": "Exactly one new subprocess invokes the original stock checker. Success requires return code zero and its actual parsed verdict with accepted, ok=true, no errors, exact file, target, theorem, type, import and four-hypothesis digest.",
+    "guard_validation": "The driver decodes real xtrace MSGS without executing shell text. It binds the guard, unique audit nonce and exact named axiom report to adjacent lines in one generated file. Allowed axioms are propext, Classical.choice and Quot.sound.",
+    "warning_policy": "Stock warnings are neither suppressed nor reclassified.",
+    "final_integrity": "The candidate, clean state and all selected inputs are checked again after the proof invocation.",
+    "historical_parser_check": {
+      "source_run": 48444371635,
+      "messages": 3,
+      "guard": "OMA guard: ok",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "nonce": "OMA_AUDIT_6dd7ad8688b57b18c4a69b2b7a6a58f0",
+      "all_original_messages_match": true
+    },
+    "additional_parser_checks": "Before final pinning, six invalid-message cases were rejected by the same unchanged parser functions. They covered wrong guard, duplicate nonce, an unapproved axiom, wrong position, wrong file and wrong theorem. Final-byte parser validation against the original xtrace also passed."
+  },
+  "workflow": {
+    "permissions": {
+      "contents": "read"
+    },
+    "checkout_credentials_persisted": false,
+    "all_actions_use_fixed_commit_SHAs": true,
+    "explicit_secret_expressions": false,
+    "canonical_checkout": "b54e94393f1346081b49c0d0c3ddde5cc146f575",
+    "harness_checkout": "github.sha",
+    "network_behavior": "Pinned repository and compiler/cache reads, plus the intended Actions artifact upload. No Git push, repository API write, PR action, signing or proof-publication command is present. No separately supplied credential is used.",
+    "one_stock_gate": true,
+    "trigger_scope": "Exactly the eight build inputs. Receipt and review archives do not trigger another run.",
+    "outputs": "The always-run artifact upload retains original commands, exits, proof bytes, inputs, compiler data, stdout, stderr, xtrace, nonce, axiom output and verdict. Archived old receipts cannot supply the fresh result."
+  },
+  "support_records": {
+    "author-static-review.json": {
+      "bytes": 4390,
+      "sha256": "5dade91e6537d21e9dad24afe50ccd32513f7e36a882da5c20ec9da37ec5d64f",
+      "git_blob": "f560a8f2582870c76a724de8f1d00e5a8c848e45"
+    },
+    "harness-provenance.json": {
+      "bytes": 3386,
+      "sha256": "5a4438a9ce4cc14949ae5bbd84dd955edef9694dc743e9e8ce0d66ab847e5432",
+      "git_blob": "1f9ae9631ff76a792d7dddc20e1958ce1d4f301a"
+    }
+  },
+  "issues": [],
+  "remaining_gate": "Root may launch the single reviewed hosted check. Actual fresh guarded acceptance and the current filing/ownership checks remain required before publication."
+}
