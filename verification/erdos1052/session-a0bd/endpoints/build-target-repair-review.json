@@ -1,0 +1,162 @@
+{
+  "schema": "e1052-endpoint-a0bd-build-target-repair-review-v1",
+  "session": "sess-20261211-2244-a0bd",
+  "reviewer": "/root/audit_swarm",
+  "reviewed_at_utc": "2026-12-11T23:47:46.964543+00:00",
+  "status": "PASS_MINIMAL_REPAIR_COMPILE_PENDING",
+  "compile_pending": true,
+  "concrete_blockers": [],
+  "before_commit": "479c1d8379a507f2057f6cebffd154b433c3b420",
+  "claim_commit": "d0ee176efea3486a36114f85458106dbf83d27f1",
+  "current_control_files": [
+    {
+      "path": "verification/erdos1052/session-a0bd/endpoints/check.py",
+      "sha256": "e94a69a8fea25b7d4a00ea1b3001083047f00e3dad1e628de66aff436cfa4499",
+      "bytes": 9058
+    },
+    {
+      "path": "verification/erdos1052/session-a0bd/endpoints/request.json",
+      "sha256": "db1d119f361fa03778d8b1d458f6521ecfe8ce49d5cc9e239a78825dd85a9224",
+      "bytes": 11441
+    },
+    {
+      "path": "verification/erdos1052/session-a0bd/endpoints/source-inventory.json",
+      "sha256": "6418c64810ea6017f5737b432e5c6b3cc0474e039a661c1830ef613faaaa9f4e",
+      "bytes": 53640
+    }
+  ],
+  "driver_diff": {
+    "exactly_one_line_changed": true,
+    "before": "check(\"build-original-1052\", [\"lake\", \"build\", \"FormalConjectures.ErdosProblems.1052\"])",
+    "after": "check(\"build-original-1052\", [\"lake\", \"build\", request[\"formal_build_target\"]])",
+    "all_other_driver_bytes_identical": true
+  },
+  "request_diff": {
+    "only_changes": [
+      "Add formal_build_target with quoted numeric component",
+      "Rebind inventory_sha256 to repaired inventory"
+    ],
+    "correct_target": "FormalConjectures.ErdosProblems.«1052»",
+    "inventory_sha256": "6418c64810ea6017f5737b432e5c6b3cc0474e039a661c1830ef613faaaa9f4e"
+  },
+  "inventory_diff": {
+    "semantic_changes": [
+      "formal_source.module",
+      "formal_source.build_command",
+      "required_build_first",
+      "staging_recipe.linux_compilation[0]",
+      "Add explicit build_target_repair provenance"
+    ],
+    "other_parsed_fields_identical": true,
+    "serialization_note": "Previously literal Unicode quotes are serialized as JSON Unicode escapes in some unchanged string fields; parsed import strings remain identical.",
+    "provenance": {
+      "failed_run": 48899637618,
+      "failed_head": "479c1d8379a507f2057f6cebffd154b433c3b420",
+      "original_target": "FormalConjectures.ErdosProblems.1052",
+      "correct_target": "FormalConjectures.ErdosProblems.«1052»",
+      "reason": "Lean String.toName maps a bare numeric component to Name.num and a quoted component to Name.str; the actual module uses the string component1052. File paths and all proof/source hashes are unchanged.",
+      "pinned_lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "name_parser_blob": "201680de486432949cac7a2da67f00faabd021da",
+      "lake_cli_blob": "273a5eb58721bb87d70c485ffed9ab064c4e7e4a",
+      "lake_name_util_blob": "c2c70cb49e3c18895b85399cc4d58886bbc12073",
+      "successful_precedent_run": 48893127142
+    }
+  },
+  "preserved_gates": {
+    "all30module_entries_unchanged": true,
+    "all21local_evidence_sources_equal_failed_commit": true,
+    "canonical_source_hashes_unchanged": true,
+    "strict_modules": 18,
+    "inherited_default_modules": 12,
+    "eight_expected_types_and_axiom_names_unchanged": true,
+    "both_independent_kernel_modules_unchanged": true,
+    "workflow_and_type_audit": [
+      {
+        "path": "verification/erdos1052/session-a0bd/endpoints/type-audit.lean",
+        "sha256": "3cbb9076a644e253e36590a745ebf888b5b7cd9d6683bf0143f7c2a9168864eb",
+        "unchanged": true
+      },
+      {
+        "path": ".github/workflows/erdos1052-endpoint-a0bd.yml",
+        "sha256": "d9b63ab64e74b576a25562d2b54de19a0a5894f4dc1d2ae3d71c152cc12c4c2b",
+        "unchanged": true
+      }
+    ],
+    "no_warning_or_axiom_gate_weakening": true
+  },
+  "primary_cause_evidence": {
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "sources": [
+      {
+        "path": "src/Init/Meta/Defs.lean",
+        "git_blob": "201680de486432949cac7a2da67f00faabd021da",
+        "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Meta/Defs.lean"
+      },
+      {
+        "path": "src/lake/Lake/CLI/Build.lean",
+        "git_blob": "273a5eb58721bb87d70c485ffed9ab064c4e7e4a",
+        "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/lake/Lake/CLI/Build.lean"
+      },
+      {
+        "path": "src/lake/Lake/Util/Name.lean",
+        "git_blob": "c2c70cb49e3c18895b85399cc4d58886bbc12073",
+        "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/lake/Lake/Util/Name.lean"
+      },
+      {
+        "path": "src/lake/Lake/Config/Module.lean",
+        "git_blob": "fad029ae8b2af2cb46196ce610c3cb805231d28a",
+        "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/lake/Lake/Config/Module.lean"
+      },
+      {
+        "path": "src/Lean/Util/Path.lean",
+        "git_blob": "09c0253b7066a88d65ab556dcc224463479090ea",
+        "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Util/Path.lean"
+      }
+    ],
+    "parser": "String.toName creates Name.mkNum for unescaped numeric components and Name.mkStr for quoted components.",
+    "lake_cli": "Both ordinary target resolution and explicit-plus module targets call this name parser; plus alone cannot fix unquoted1052.",
+    "module_path": "Lake Module.leanFile uses Lean.modToFilePath, whose Name.num branch rejects the import.",
+    "canonical_spelling": "FormalConjectures.ErdosProblems.«1052» is already the original R1 import; no import/source rewrite is needed.",
+    "official_checker": {
+      "repository": "lefttosolve2/open-math-agents",
+      "ref": "3d9431fe7cbe186d3e91a5db124e497763731411",
+      "path": "tools/check.sh",
+      "git_blob": "84414348e06261a37e47ac0973cc387e8e8ec182",
+      "observed_behavior": "Reads MODULE from lint imports then invokes lake build with that module unchanged."
+    }
+  },
+  "failed_original_run": {
+    "run_id": 48899637618,
+    "job_id": 150387049463,
+    "artifact_id": 16581324327,
+    "source_commit": "479c1d8379a507f2057f6cebffd154b433c3b420",
+    "zip_bytes": 292103,
+    "zip_sha256": "a341a49c5ffc32c3b813eb000b2746090b80763088da27bfd65f511a188e6e47",
+    "receipt_sha256": "212fa2a1d4c7bfe49c342cb5050366e999095b78f1b5bf1414ab0cb5610b032e",
+    "status": "failed",
+    "commands_completed": 1,
+    "failure_command": {
+      "label": "build-original-1052",
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjectures.ErdosProblems.1052"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "exit_code": 1,
+      "elapsed_seconds": 0.76,
+      "stdout_sha256": "7a4659b58703457ea9c0dc24956b8b2755b3dc898283ad75a7a4dd2418f1be20",
+      "stderr_sha256": "c4a27db198c4d8632369ee6102944ef46e83c20d685f7c17a6aaff9cfcfc710f"
+    },
+    "objects": 0,
+    "candidate_compilations_reached": false,
+    "diagnosis": "No such file or directory with blank file path while resolving unquoted numeric module; actual source bytes authenticated present."
+  },
+  "preflight_preserved": {
+    "path": "verification/erdos1052/session-a0bd/endpoints/preflight-review.json",
+    "sha256": "10851e0cf9579d4f806aa299205e9af763b9cf91b6c7f9326377ef4ee0a8e75a"
+  },
+  "remaining_gate": "Fresh hosted run must build the quoted original module, compile all30 modules, verify8 exact types/axiom reports and pass both fresh independent leanchecker calls.",
+  "scope": "Build-invocation repair only; no proof modification or acceptance claimed.",
+  "writes": "Only endpoints/build-target-repair-review.json; previous reviews and failed-run artifacts preserved."
+}

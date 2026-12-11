@@ -1179,7 +1179,7 @@
       "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
       "bytes": 16852,
       "imports": [
-        "FormalConjectures.ErdosProblems.«1052»"
+        "FormalConjectures.ErdosProblems.\u00ab1052\u00bb"
       ],
       "source_transformation": "none; original source bytes staged at module.replace('.', '/')+'.lean'",
       "classification": "canonical_ancestor",
@@ -1326,7 +1326,7 @@
     }
   ],
   "formal_source": {
-    "module": "FormalConjectures.ErdosProblems.1052",
+    "module": "FormalConjectures.ErdosProblems.\u00ab1052\u00bb",
     "original_repository": "google-deepmind/formal-conjectures",
     "original_path": "FormalConjectures/ErdosProblems/1052.lean",
     "original_ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
@@ -1339,7 +1339,7 @@
     "build_command": [
       "lake",
       "build",
-      "FormalConjectures.ErdosProblems.1052"
+      "FormalConjectures.ErdosProblems.\u00ab1052\u00bb"
     ]
   },
   "original_drivers": [
@@ -1409,7 +1409,7 @@
     "UnitaryNextSeedBounds"
   ],
   "external_imports": [
-    "FormalConjectures.ErdosProblems.«1052»",
+    "FormalConjectures.ErdosProblems.\u00ab1052\u00bb",
     "Init.ByCases",
     "Init.Data.Fin",
     "Init.Data.Fin.Lemmas",
@@ -1430,7 +1430,7 @@
   "required_build_first": [
     "lake",
     "build",
-    "FormalConjectures.ErdosProblems.1052"
+    "FormalConjectures.ErdosProblems.\u00ab1052\u00bb"
   ],
   "staging_recipe": {
     "source_rewrites": [],
@@ -1443,7 +1443,7 @@
       "Require identical source hashes after copy and before compiling."
     ],
     "linux_compilation": [
-      "lake build FormalConjectures.ErdosProblems.1052",
+      "lake build FormalConjectures.ErdosProblems.\u00ab1052\u00bb",
       "lake env lean -j1 -DElab.async=false <warning-policy flags> -o .lake/build/lib/lean/<module path>.olean <module path>.lean"
     ],
     "warning_policy": "Arithmetic core and both applications strictly use -DwarningAsError=true; canonical ancestors and original W154 imports retain the original workflow default policy. Record their diagnostics explicitly. No candidate-warning waiver.",
@@ -1490,5 +1490,17 @@
       "result": "failure before candidate compilation at lake build FormalConjectures.ErdosProblems.1052: no such file or directory; blank filename"
     }
   ],
-  "completed_utc": "2026-12-11T23:30:09.544025+00:00"
+  "completed_utc": "2026-12-11T23:30:09.544025+00:00",
+  "build_target_repair": {
+    "failed_run": 48899637618,
+    "failed_head": "479c1d8379a507f2057f6cebffd154b433c3b420",
+    "original_target": "FormalConjectures.ErdosProblems.1052",
+    "correct_target": "FormalConjectures.ErdosProblems.\u00ab1052\u00bb",
+    "reason": "Lean String.toName maps a bare numeric component to Name.num and a quoted component to Name.str; the actual module uses the string component1052. File paths and all proof/source hashes are unchanged.",
+    "pinned_lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "name_parser_blob": "201680de486432949cac7a2da67f00faabd021da",
+    "lake_cli_blob": "273a5eb58721bb87d70c485ffed9ab064c4e7e4a",
+    "lake_name_util_blob": "c2c70cb49e3c18895b85399cc4d58886bbc12073",
+    "successful_precedent_run": 48893127142
+  }
 }

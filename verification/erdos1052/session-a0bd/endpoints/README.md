@@ -6,6 +6,10 @@ Status: exact sources and checker prepared; new Lean and kernel verification pen
 
 The original Windows runs 48186458281 and 48187332265 failed while building `FormalConjectures.ErdosProblems.1052`, before checking either application. The new Linux workflow uses the already functioning pinned Lean 4.33.1 environment, the same Formal Conjectures and Mathlib commits, and the current canonical ancestor commit `3d9431fe7cbe186d3e91a5db124e497763731411`.
 
+The first Linux run, [48899637618](https://github.com/tharunekam/math-work/actions/runs/48899637618), reproduced that exact failure after authenticating all sources and runtime pins. It exited one in the initial build after 0.76 seconds; no candidate was checked. The issue is the module identifier, not the operating system: Lean's name parser treats a bare numerical component as `Name.num`, while the actual module has the string component `«1052»`. The corrected command is `lake build FormalConjectures.ErdosProblems.«1052»`. The source filename remains `FormalConjectures/ErdosProblems/1052.lean`.
+
+The command repair changes no proof, source hash, theorem type, compiler flag or acceptance gate. The prior failed request and complete original 292,103-byte artifact are preserved under `first-run/` with authenticated metadata, command outputs and all 40 member digests. Its ZIP SHA-256 is `a341a49c5ffc32c3b813eb000b2746090b80763088da27bfd65f511a188e6e47`. The inventory now records the correct module identifier and build recommendations, while the historical driver identities and failure records remain intact. A new complete replay is required.
+
 ## Exact mathematical scope
 
 All eight theorems retain `Erdos1052.IsUnitaryPerfect n` and the original biconditional that 53 is the unique repeated odd prime:

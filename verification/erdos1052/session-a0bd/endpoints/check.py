@@ -122,7 +122,7 @@ def main():
                 target.write_bytes(raw)
             receipt["sources"].append({**entry, "bytes": len(raw)})
         save()
-        check("build-original-1052", ["lake", "build", "FormalConjectures.ErdosProblems.1052"])
+        check("build-original-1052", ["lake", "build", request["formal_build_target"]])
         for entry in request["modules"]:
             module = entry["module"]
             relative = module.replace(".", "/")
