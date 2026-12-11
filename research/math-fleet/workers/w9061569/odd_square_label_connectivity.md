@@ -78,6 +78,17 @@ In particular Rw=a f_M. Since w is +1 or -1 on internal R edges and zero on cros
     E w_C = R^T Rw_C-2w_C-L[C,C]w_C=0,
 and the original adjacency A annihilates the nonzero integer vector f+2w. The high-induced adjacency A[H,H] annihilates z_H, since Az has no H coordinates. These are exact additional kernel and regularity restrictions on actual witnesses, including square D. They do not exclude the disconnected Yg case for D congruent to 3 modulo 4.
 
+## 6. Local two-label signed leave identity
+
+The propagation behind (B) works for every centered vector f supported on M, not just balanced two-valued cuts. Use unscaled z=(Af)_H, v=(Af)_{M union C}, w=R^T f_M on C, extended by zero. Then A(z+v)=2a f-w and Aw=-z+v_C+Lv; taking the same inner products gives
+    ||w||^2-||z||^2+||v_C||^2+v^T L v=0.
+
+For distinct middle labels b,c take f=e_b-e_c. Let mu_bc count the C vertices bearing both leave labels; let y_bc and s_bc be the common-neighbor counts in H and C respectively (each binary). Let P be the original neighbors of b outside H that are not neighbors of c, and N the corresponding private non-high neighbors of c. The vector v is +1 on P, -1 on N, 0 elsewhere. No leave edges lie within P or within N because each pair shares an original neighbor. Thus -v^T L v=2 e_L(P,N).
+
+The R row norms and overlap give ||w||^2=4a-2-2mu_bc. If t_b is the high-neighbor count of middle vertex b, its low-neighbor count is t_b-1 (the middle count is either 2 or 0). Therefore ||z||^2=t_b+t_c-2y_bc and ||v_C||^2=t_b+t_c-2-2s_bc. Substitution proves the exact local relation
+    e_L(P,N)=2a-2-mu_bc+y_bc-s_bc.                 (C)
+Since L[M,M]=0, the three contributions y_bc, s_bc, and the middle common-neighbor count sum to 1. Consequently a pair with s_bc=1 has mu_bc<=2a-3; a pair with y_bc=0 has mu_bc<=2a-2. For a two-label two-edge R cut, mu_bc=2a-2, so s_bc=0 and e_L(P,N)=y_bc<=1. This is a concrete new constraint on the private non-high neighborhoods in the surviving small-cut case, not an exclusion of all such cuts.
+
 ## Scope
 
 The connectivity proof is unconditional within the established saturated high-mean profile. It does not assume bounded rank, a simple Rg, an external polarity embedding, or nonsquare D. It excludes a genuine graph family rather than a prescribed Gram relaxation. The cut and parallel bounds are further necessary restrictions. Connected multigraphs (including large-rank witnesses), unsaturated profiles, lower average and regular cases remain open. No claim of full Ramsey nonexistence. The complete graph proof is mathematical, not yet fully formalized.
