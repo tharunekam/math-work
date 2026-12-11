@@ -55,7 +55,7 @@ theorem affineMap_diff (c : Data d X) (j : Fin (n+1)) {p : HChartSpace d}
   apply differentiableAt_pi.mpr
   intro i
   change DifferentiableAt ℂ (fun t : HChartSpace d => c.z t i / c.z t j) p
-  exact (coord i).div (coord j) hj
+  simpa only [div_eq_mul_inv] using (coord i).mul ((coord j).inv hj)
 
 /-- Real projector injectivity forces complex-rank injectivity of the ratio
 map. The real derivative of the original projector map factors through the
