@@ -1,0 +1,88 @@
+{
+  "schema": "e1052-donor-a0bd-independent-source-preflight-v1",
+  "session": "sess-20261211-2244-a0bd",
+  "reviewer": "/root/audit_swarm",
+  "reviewed_at_utc": "2026-12-11T23:04:57.706442+00:00",
+  "status": "STATIC_PREFLIGHT_PASS_PENDING_HOSTED_LEAN",
+  "concrete_blockers": [],
+  "files": [
+    {
+      "path": "lemmas/DonorBalance5f75.lean",
+      "sha256": "0c57695c323b035c7d08a3870b2ce3df4af3e52233613ca280c9a67fbd219a1d",
+      "bytes": 4389,
+      "request_sha256_match": true,
+      "git_blob": "ee1acefd542cbc931e620d0a33ed9c2e6cc1e8eb",
+      "request_git_blob_match": true
+    },
+    {
+      "path": "lemmas/DonorDivisorA0bd.lean",
+      "sha256": "4cfbd9fc1b93c152f9a4a7bd8a53175a86b648986dd948f869244d160cdc5819",
+      "bytes": 3465,
+      "request_sha256_match": true,
+      "git_blob": "30facaafe8f006ac6c924e9d9d2384c53b752086",
+      "request_git_blob_match": true
+    },
+    {
+      "path": "lemmas/DonorPrimeUniquenessA0bd.lean",
+      "sha256": "4f8c68bd1fa9238a76b644f393d883858f1cc2dfd9ee48669e800417bd999621",
+      "bytes": 3569,
+      "request_sha256_match": true,
+      "git_blob": "92a904e1a0b45c9f0c5dd87ec4accf0f5c16ae1e",
+      "request_git_blob_match": true
+    },
+    {
+      "path": "verification/erdos1052/session-a0bd/donor/type-audit.lean",
+      "sha256": "91725c2aec309fc4fdbc053792c31dd079e17046c836a3844d93606bf0b33bab",
+      "bytes": 2181,
+      "request_sha256_match": true
+    },
+    {
+      "path": "verification/erdos1052/session-a0bd/donor/request.json",
+      "sha256": "1c44fd845506760064fd66baaa0908af3beb008d96db72422ced3101034ac93e",
+      "bytes": 1594
+    },
+    {
+      "path": "verification/erdos1052/session-a0bd/donor/check.py",
+      "sha256": "b4ad6fe57518f06a6510332a75bfe8fc253830885ce1f39414610cca12fe5d7b",
+      "bytes": 5662
+    },
+    {
+      "path": ".github/workflows/erdos1052-donor-a0bd.yml",
+      "sha256": "f88c49eb92ed0e5ee15ba5bf2d6029ba309e9c553503a9099e94eee2c7065c10",
+      "bytes": 3807
+    }
+  ],
+  "mathematics": {
+    "divisor_dichotomy": "Sound: odd d dividing a is 1,3,5 mod6; original three-adic obstruction excludes3; in residue5, (2^d+1)/3 is2 mod3, so it has a prime divisor2 mod3; original exceptional_prime identifies it with q.",
+    "coprime_indices": "Sound without primality or positivity assumptions: common divisor q forces4^m=4^n=1 in ZMod q; orderOf4 divides gcd(m,n)=1; then4=1 implies q divides3.",
+    "prime_uniqueness": "Sound: distinct prime indices are coprime; q prime and q!=3 exclude q dividing3. Dichotomy supplies the required q-divisibility for both prime divisors5 mod6.",
+    "hypotheses": "All balance corollaries retain original Odd a, q.Prime, q!=3, arbitrary finite prime support, and exact Euler balance. No q odd, q outside S, j>0, nonempty support, or extra positivity added.",
+    "degenerate_cases": "a=0 excluded by Odd a; d=0 cannot divide odd a; q=2 and j=0 remain allowed. Generic gcd lemma also covers q=0/1 and zero indices; hypotheses handle these cases."
+  },
+  "proof_integrity": {
+    "forbidden_source_tokens_found": [],
+    "private_helpers": "Ordinary kernel proof tactics and Mathlib lemmas only; no native_decide, unsafe, partial, axioms, sorry, or admit in the3 sources.",
+    "unchanged_base": "Base SHA256 and Git blob exactly match independently fetched original DonorBalance5f75.",
+    "pinned_api_review": "orderOf_dvd_of_pow_eq_one, orderOf_eq_one_iff and ZMod.natCast_eq_zero_iff verified from Mathlib0df444a360eaa60ab8c11dca51a86af692955474; generic orderOf APIs require only Monoid."
+  },
+  "checker_review": {
+    "source_binding": "Each exact source is SHA256+Git-blob checked before compilation and copied to archived sources; type-audit separately SHA256 checked.",
+    "module_resolution": "Sources compile in dependency order with flat module names into formal/.lake/build/lib/lean, using lake env of the pinned Formal Conjectures project; fresh audit imports the top compiled module. Runtime resolution remains a hosted gate.",
+    "toolchain": "Workflow verifies exact formal commit, manifest hash, Lean version compiler commit, and every dependency Git revision including mathlib.",
+    "diagnostics": "Compile commands use -j1, -DwarningAsError=true, --json; all command return codes must be0; JSON errors/warnings explicitly rejected.",
+    "audit_parsing": "Audit regexes handle both standard print-axioms formats; exact six-theorem name set is mandatory, preventing success on missing/unparsed audits. Only propext, Classical.choice, Quot.sound allowed.",
+    "expected_types": "Five independently written example declarations reproduce intended public types, preventing hidden strengthened hypotheses. Explicit check commands record actual public signatures; six axiom audits cover base and new results.",
+    "receipt_scope": "Explicitly support lemmas only; official_stock_verdict=null and independent_leanchecker_run=false. No registered-parent completion or official stock acceptance is asserted.",
+    "python_syntax": "AST parse passed; python3 -I preserves assertions against environment optimization settings."
+  },
+  "remaining_gates": [
+    "Exact hosted Lean compilation of all3 modules",
+    "Fresh compiled-import type and axiom audit",
+    "Review original diagnostics, zero exit codes, and source-bound receipt from completed hosted run"
+  ],
+  "limitations": [
+    "This review did not execute Lean; no local lean/lake binary was available.",
+    "No independent kernel replay is performed by the proposed driver; receipt truthfully records that limitation.",
+    "This is a source preflight, not a Lean acceptance receipt."
+  ]
+}

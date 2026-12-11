@@ -16,6 +16,10 @@ The second module proves the general arithmetic fact that a common divisor of `2
 
 ## Verification status
 
-The exact sources are staged for the pinned hosted check. Until `receipt.json` from the original run has been authenticated, these files are proof candidates, not a claimed Lean acceptance. `request.json` binds all source hashes, expected theorem names and toolchain revisions. The unchanged 5f75 module is compiled first, followed by both new modules with warnings as errors. A separate fresh-import audit checks five exact expected types and six named axiom reports. Only `propext`, `Classical.choice` and `Quot.sound` are allowed.
+The original [hosted run 48894464274](https://github.com/tharunekam/math-work/actions/runs/48894464274), job `150369239513`, **passed** on source commit `8d29182e2f63c4098ea103bbd895420c56a0634f` with exact Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. All three strict module compilations and the fresh-import type/axiom audit returned exit code zero. The three source compilations produced empty stdout and stderr. All six named axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`.
+
+The unchanged 5f75 module compiled in 1.739 seconds, the divisor module in 1.825 seconds, the prime-uniqueness module in 1.601 seconds, and the separate audit in 1.470 seconds. The audit checks five independently stated expected types. No separate `leanchecker` process or registered stock check is claimed.
+
+The exact original 14,547-byte ZIP is preserved at `original-run/artifact.zip`; SHA-256 `03d273f960ba2cdd1e584075a19e6deb8b0146f456910b80ae6193f0afee4fcd` matches GitHub artifact `16578258651`. Its 21 extracted members preserve source bytes, setup pins, exact commands, stdout/stderr, object digests and the successful receipt. `original-run/job.log` preserves the original hosted job transcript. `preflight-review.json` records the independent source review; the final evidence review is recorded separately.
 
 This is research support for the existing donor case. It does not establish the registered support-growth hypothesis, a uniform cofactor bound, or the original Erdős 1052 assertion. It is not an upstream submission and does not claim a stock-checker verdict.
