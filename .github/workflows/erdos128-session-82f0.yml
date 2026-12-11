@@ -1,0 +1,66 @@
+{
+  "name": "E128 alternate-heavy donor: pinned support replay",
+  "on": {
+    "push": {
+      "branches": [
+        "swarm/problem-Erdos128.erdos_128"
+      ],
+      "paths": [
+        ".github/workflows/erdos128-session-82f0.yml",
+        "verification/erdos128/session-82f0/harness/active.json"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "e128-session-82f0-${{ github.sha }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "support": {
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 120,
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos128/session-82f0/harness"
+          }
+        },
+        {
+          "name": "Bind the frozen request",
+          "id": "request",
+          "run": "python3 -I - <<'PY'\nimport hashlib,json,os,re\nfrom pathlib import Path\nroot=Path(\"control\")\nactive=json.loads((root/\"verification/erdos128/session-82f0/harness/active.json\").read_bytes())\npath=active[\"request\"]\nassert path.startswith(\"verification/erdos128/session-82f0/harness/requests/\") and \"..\" not in Path(path).parts\ndata=(root/path).read_bytes()\nassert hashlib.sha256(data).hexdigest()==active[\"request_sha256\"]\nreq=json.loads(data)\nassert req[\"source_commit\"]==active[\"source_commit\"]\nassert req[\"alpha\"]==active[\"alpha\"]\nassert re.fullmatch(\"[0-9a-f]{40}\",req[\"source_commit\"])\nwith open(os.environ[\"GITHUB_OUTPUT\"],\"a\") as out:\n    out.write(\"path=\"+path+\"\\nsource=\"+req[\"source_commit\"]+\"\\n\")\nprint(json.dumps(active,sort_keys=True))\nPY"
+        },
+        {
+          "name": "Fetch only the immutable candidate tree",
+          "run": "git -C control fetch --filter=blob:none --depth=1 --no-tags origin '${{ steps.request.outputs.source }}'"
+        },
+        {
+          "name": "Prepare exact upstream compiler and package closure",
+          "run": "python3 -I control/verification/erdos128/session-82f0/harness/prepare.py --bootstrap --toolchain-dir \"$RUNNER_TEMP/e12882-toolchain\" --formal-dir \"$RUNNER_TEMP/e12882-formal\" --output \"$GITHUB_WORKSPACE/e128-environment\""
+        },
+        {
+          "name": "Strict compile, exact type, fresh kernels and named axioms",
+          "run": "python3 -I control/verification/erdos128/session-82f0/harness/run.py --repository control --request 'control/${{ steps.request.outputs.path }}' --runtime e128-environment/runtime.json --output e128-verification"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "e128-session-82f0-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "e128-environment\ne128-verification\ncontrol/verification/erdos128/session-82f0/harness",
+            "if-no-files-found": "warn",
+            "retention-days": 90
+          }
+        }
+      ]
+    }
+  }
+}
