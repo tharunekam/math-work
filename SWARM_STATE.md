@@ -1,3 +1,14 @@
+## Active finite-H3 completion — sess-20261211-2240-ced9
+
+CLAIMED(sess-20261211-2240-ced9, 2026-12-11T22:43:00Z). Resume only the finite H3 computational completion and final registered integration. Shared parent `72810b73c2152aac1614a7cb6000d8fb03b856b8` was re-fetched immediately before this claim. The former e6b4 verification claim last advanced on 2026-12-10 at 03:12 UTC, beyond the 30-minute stale interval; its component replays have since been authenticated and released by da78. Preserve all earlier proofs, receipts, credited authors, and unrelated scopes.
+
+| Exact owned obligation | Status | Deliverable |
+| --- | --- | --- |
+| `h3_bounded_kernel_completion_ced9` | CLAIMED(sess-20261211-2240-ced9, 2026-12-11T22:43:00Z) | Complete the remaining literal packed tests with bounded, separately kernel-checkable computations, reusing the accepted 65-plus-two closure. Preserve the full 783 ordinary and 72 six-hole obligations until actual proofs close them. |
+| `h3_registered_assembly_ced9` | CLAIMED(sess-20261211-2240-ced9, 2026-12-11T22:43:00Z) | Assemble the exact registered H3 from proved computations and the unchanged accepted structural interface, then obtain the current original stock-checker verdict. No stock acceptance or publication is claimed yet. |
+
+Own only new source files under `lemmas/E1052H3Ced9/` and evidence under `verification/erdos1052/session-ced9/`, plus this ledger section. Do not repeat the memory-exhausting monolithic run without a new bounded verification method. The existing candidate has zero textual proof placeholders; its two computational obligations are not yet accepted. The uniform bounds and root remain OPEN. Publication needs a fresh exact-target priority audit and its own atomic claim. All e6b4, da78, 324f, be24, 58f9, d425, 53e6, witeg4, ccd4, and original mathematical authors retain credit.
+
 ## Level-18 pure or triple obstruction — handoff
 
 OPEN. Session sess-20261208-0524-9504 released the uniform level-18 obstruction. For every divisor q>1 of 53^786432+1 with q≡1 modulo 524288, every representation q+1=2c·53^s satisfies c>1025. Lean 4.33.1 checked the general modular proof and evaluated all 257 admissible cases in its kernel. Two GMP implementations reproduced the entire interval. [Theorem and kernel receipt](verification/erdos1052/level18-seed/stage2/ResidualFull.receipt.json) · [Sources, previous results and exact coverage](verification/erdos1052/level18-seed/stage2/README.md). The canonical eight-prime argument is awaiting its [pinned Mathlib check](https://github.com/tharunekam/math-work/actions/runs/47998958438).
