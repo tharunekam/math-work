@@ -1,0 +1,16 @@
+# All-rank child-stabilizer overlap repair
+
+Extend the empty-fibre first-split involution of occupancy-multiset-overlap-repair-20261211.md. Fix a labelled absent child c. Group its fibre labels by the child occupancy s (including s=0). A reverse profile records, for each s, the multiset of excess occupancies e=parent occupancy minus s, including zero. On each class fix a matching of labels leaving at most one unmatched. Order classes with s=0 first. Swap the entries at the first unequal matched pair across all classes. The swap preserves the parent type and containment of c, and the earlier equal pairs and the first unequal pair are invariant under the swap. Therefore this is an involution. A split e<f in class s replaces one parent part s+f by s+e in the intersection (drop zero). This includes the earlier empty-fibre construction unchanged and can pair additional previously fixed parents.
+
+For class s let T_s be its multinomial word count, F_s its fixed-word count and P_s(e,f) its first-split pair count, given by the exact formulas in the preceding paper. A first split in class s of type e<f gives exactly P_s(e,f) times product of F_j for j<s times product of T_j for j>s disjoint pairs in a reverse profile. This follows by independent assignment of words in different classes. Summing twice the pair counts plus product F_s gives product T_s by telescoping T_s-F_s=2 sum P_s. The reverse incidence for a complete grouped deletion profile equals O_b*w/O_c and is a multiple of product T_s, because the stabilizer of the child acts transitively on that profile; the replay checks divisibility. Multiply the pair counts by this quotient. Group by actual swapped parent parts and use the existing exact conditional joint nonrequest probability and intersection-gap calculation. Conditional Harris and interval association are unchanged. Any newly paired parents can use their old squared marginal estimator when the overlap correction is numerically weaker. Thus the theoretical bound cannot worsen.
+
+The executable replay is a full successor of occupancy-multiset-overlap-repair-20261211.js, with complete reverse profiles rather than only fully deleted parts, and exact class-product first-split counts. It checks the existing exhaustive ternary word counts, every reverse-profile divisibility, fixed-point identity and total incidence, and exact comparison against the predecessor rational certificate. Inputs and invocation are the same as the predecessor. Run replay(prior,prev,local,[-18]). The prior, prev, local inputs are the final JSON blocks of occupancy-alternating-orbit-probability-20261211.md and occupancy-independent-selected-pruning-20261211.md and the entire occupancy-parent-specific-pruning-20261211.json, pinned at c7babb6f5ae678796aaa4c818a8a79e4f798bef4.
+
+| k,r | q | lower numerator / 10^30 | overlap groups |
+|---|---:|---:|---:|
+| 19,14 | 233 | 997678186459473958186260451676 | 1024 |
+| 20,14 | 260 | 999164421074702869883559454479 | 1511 |
+| 25,20 | 327 | 999453955599470502141401651437 | 4023 |
+| 26,20 | 361 | 999848794301777730355339568707 | 5772 |
+
+This is an exact directed-arithmetic lower certificate for the existing construction, not a Lean proof of the complete construction or root. No global optimality or literature-priority claim.
