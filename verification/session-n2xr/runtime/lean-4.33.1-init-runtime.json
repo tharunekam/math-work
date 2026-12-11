@@ -1,0 +1,55 @@
+{
+  "kind": "sparse_runtime_sanity_check",
+  "success": true,
+  "full_oma_checker_run": false,
+  "source_sha256": "594b5ccad0566a55a65a54584a5ebf0e423f776fe16e2fa382e0b3fe7fc4c030",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/68e06c5b6da3/lean-runtime",
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "exit_code": 0,
+      "seconds": 0.028
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-o",
+        "Smoke.olean",
+        "Smoke.lean"
+      ],
+      "cwd": "/workspace/scratch/68e06c5b6da3/lean-runtime",
+      "stdout": "'sparse_runtime_add_cancel' depends on axioms: [propext, Quot.sound]\n'sparse_runtime_lt_double' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "exit_code": 0,
+      "seconds": 0.232
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--fresh",
+        "--verbose",
+        "Smoke"
+      ],
+      "cwd": "/workspace/scratch/68e06c5b6da3/lean-runtime",
+      "stdout": "replaying Smoke with --fresh\n",
+      "stderr": "",
+      "exit_code": 0,
+      "seconds": 57.586
+    }
+  ],
+  "session_id": "sess-20261211-2304-n2xr",
+  "archive_url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "archive_bytes": 570405234,
+  "archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "selected_original_bytes": 634305289,
+  "authenticated_archive_members": 3179,
+  "scope": "Init-only Lean 4.33.1 helper compilation and leanchecker fresh replay; no Mathlib, no full official checker",
+  "installation_receipt_sha256": "92218e12db769230526c1ad186e1dd09c35885e6b762566f792b21b006d9b413"
+}

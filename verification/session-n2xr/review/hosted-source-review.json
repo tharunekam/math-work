@@ -1,0 +1,34 @@
+{
+  "session_id": "sess-20261211-2304-n2xr",
+  "reviewer": "pr_audit",
+  "observed_utc": "2026-12-11T23:24:04.344399+00:00",
+  "status": "SOURCE_REVIEW_PASS_PENDING_FINAL_MANIFEST_AND_CANDIDATE",
+  "files": {
+    "workflow": {
+      "path": "math-work/.github/workflows/erdos64-parent-n2xr.yml",
+      "sha256": "c268b1d6b33e4a92a350e4ce1d6be4b312804da579da51294a760414177a0123"
+    },
+    "verifier": {
+      "path": "math-work/verification/session-n2xr/hosted/check.py",
+      "sha256": "00d63c26ff36148ebc8978adf9c39c80b2f5fdc14c63863e5cdca731794cf6f8"
+    }
+  },
+  "findings_resolved": [
+    "Outer job timeout raised from115to160minutes, covering documented fallback without altering stock1200s ancestor/1800s proof gates.",
+    "Trusted checker/guard/stager/linter/catalog bytes matched to actual Git HEAD before and after; candidate SHA rebound after checker.",
+    "Actual Lean4.33.1 commit819816b2 plus FormalConjectures and Mathlib pins checked in verifier."
+  ],
+  "verified_properties": [
+    "Evidence checkout pinned to event SHA; originals bound by exact Git blobs.",
+    "Candidate clean Git tree contains exactly one added proof path above canonical base.",
+    "Unmodified canonical tools/check.sh called with xtrace only; inner timeout/guard/axiom audit preserved.",
+    "Per-command stdout,stderr,commands and hashes retained, initial failure kept separately if canonical prebuild needed.",
+    "Accepted receipt requires code0,ok,accepted,proof polarity and exact file/target.",
+    "Final archive manifest hashes every results artifact."
+  ],
+  "limits": [
+    "No candidate manifest finalized or stock verification executed by this reviewer.",
+    "A source review is not a Lean compiler or kernel acceptance.",
+    "Final candidate,source token transformation and manifest remain to be reviewed."
+  ]
+}
