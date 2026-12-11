@@ -67,6 +67,17 @@ It is a simultaneous original-adjacency and leave restriction, not just the matc
 
 For an even balanced cut, the capacity inequality y<=(a+1)e combines with V<=y and (B); for e>0 this imposes a stronger coupled constraint on the original and leave signed neighborhood configurations. For example an even balanced cut with e=2 must have V^2>=2(a^2-3+V), and hence V>=1+sqrt(2a^2-5) for a>=3. No claim that this eliminates all balanced two-edge cuts.
 
+## 5. Exact classification of a disconnected original high-label graph
+
+If Yg is disconnected, its minimum degree a and m=2a+2 force exactly two cliques of size a+1. All middle vertices are U. As in section 1, the middle-neighbor pair of each middle vertex and of each C vertex with two middle neighbors crosses the two cliques. In particular each middle vertex has exactly one middle neighbor on its own side and one on the opposite side. The induced original graph on either side of M is a hollow 1-regular graph; thus a+1 is even. Consequently Yg is connected whenever D is congruent to 1 modulo 4 (this conclusion uses hollowness, not merely the Gram identity). In the disconnected Yg case, the original middle graph consists of alternating same-side and cross-side edges, so its cycles have lengths divisible by four, and by C4-freeness each length is at least eight.
+
+For the balanced split of the two cliques, section 4 gives v=0, e=a^2-1, Af=2z, Az=a f-w, Aw=-z. Both f and w are centered: sum f=0 and the two sides of Rg have equal total degrees, so the numbers of internal edges in the two sides coincide. Applying the original Gram identity to w gives
+    A^2 w=(D-2)w-Lw=-Az=-a f+w,
+    Lw=a f+(D-3)w.
+In particular Rw=a f_M. Since w is +1 or -1 on internal R edges and zero on cross edges, each middle label is incident to exactly a internal R edges and a-1 crossing R edges. Thus Rg has a precise equitable quotient [[a,a-1],[a-1,a]] in this case (with multiplicities). Its two internal subgraphs are a-regular multigraphs and its crossing bipartite subgraph is (a-1)-regular. On C, L[C,C] w_C=(D-3) w_C; also A[C,C] w_C=0 and S w_C=0, X w_C=-z_H. Furthermore
+    E w_C = R^T Rw_C-2w_C-L[C,C]w_C=0,
+and the original adjacency A annihilates the nonzero integer vector f+2w. The high-induced adjacency A[H,H] annihilates z_H, since Az has no H coordinates. These are exact additional kernel and regularity restrictions on actual witnesses, including square D. They do not exclude the disconnected Yg case for D congruent to 3 modulo 4.
+
 ## Scope
 
 The connectivity proof is unconditional within the established saturated high-mean profile. It does not assume bounded rank, a simple Rg, an external polarity embedding, or nonsquare D. It excludes a genuine graph family rather than a prescribed Gram relaxation. The cut and parallel bounds are further necessary restrictions. Connected multigraphs (including large-rank witnesses), unsaturated profiles, lower average and regular cases remain open. No claim of full Ramsey nonexistence. The complete graph proof is mathematical, not yet fully formalized.
