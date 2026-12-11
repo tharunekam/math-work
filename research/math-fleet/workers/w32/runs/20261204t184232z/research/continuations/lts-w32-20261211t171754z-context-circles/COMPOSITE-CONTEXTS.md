@@ -1,0 +1,13 @@
+# Stronger circle obstruction: no primality assumption
+
+This strengthens CONTEXT-CIRCLES.md, in particular its caution about composite contexts. The same fixed positive target multiplier c may be arbitrary, not only 4. Assume the context norms p=N(U),q=N(W),p'=N(U'),q'=N(W') are positive and pairwise distinct, and U,W,U',W' nonzero. For target e=0 or 1 the ratio z=V/P satisfies
+A|z|²+B Re(z)+C Im(z)+D=0,
+A=q-ce, D=p-c(1-e), B=2Re(conj(U)W), C=-2Im(conj(U)W).
+The discriminant is 4c q for e=0 and 4c p for e=1.
+
+If both targets are P, the circle radii sqrt(c/q) distinguish contexts with distinct q. If both targets are V, invert the ratio and exchange context factors, reducing to P. In the mixed case suppose the coefficient vectors for e=0 and e'=1 are proportional by lambda != 0. Compare discriminants and constant coefficients to obtain p'=lambda²q=lambda(p-c), so lambda q=p-c. Compare leading coefficients: q'-c=lambda q=p-c, hence q'=p. This contradicts distinct context norms, WITHOUT any primality or nonsquare-product hypothesis. This proof also covers the line case A'=0: a P-target circle and a line have at most two common points. Thus for distinct context norms, every fixed choice of the two target types admits at most two common ratios. The result applies to pairwise coprime composite norm contexts as well as primes, and the earlier 32-row (8 for coherent orientation, 2 for coherent P targets) bound and incidence budget remain valid.
+
+More generally, if two contexts have differing positive target constants c,c', mixed-target proportionality forces q'/c'=p/c, obtained from p'c'=lambda²cq and p'=lambda(p-c). Same-target proportionality forces equal centers (and radii); for contexts with mutually coprime norms >1 center equality is already impossible since N(U)/N(W) is a reduced fraction. The mixed-target relation therefore supplies a necessary condition for varying target constants; it is not asserted sufficient.
+
+The exact audit samples 12 distinct contexts and 8 variable rows, all 40 primitive Gaussian norms mutually coprime and including composite norms. It checks the discriminant identity and actual integer norm expansion, not just a fingerprint, for 28 values of c including the line-case constants. It checks coefficient nonproportionality for every pair of contexts and all target/orientation choices. Finite results are supplementary to the ordinary proof; they are not a proof of the unrestricted target, nor an independent external review. The two new Lean algebra interfaces are staged but not kernel-checked while the foreground retains the aggregate.
+
