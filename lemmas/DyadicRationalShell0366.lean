@@ -28,7 +28,7 @@ private theorem cumulative_rat_step (F : ℕ → ℕ) (k : ℕ) :
   have hpow : (2 : ℚ) ^ k ≠ 0 := pow_ne_zero k htwo
   simp only [DyadicShellIdentity7759.cumulative, Nat.cast_add, Nat.cast_mul,
     Nat.cast_ofNat, pow_succ]
-  field_simp [hpow, htwo] <;> ring
+  field_simp [hpow, htwo]
 
 /-- Rational normalization of the inclusive cumulative prefix, without any
 monotonicity or positivity assumption. -/
@@ -49,7 +49,7 @@ private theorem shell_rat_step (F : ℕ → ℕ) (k : ℕ)
   have hpow : (2 : ℚ) ^ k ≠ 0 := pow_ne_zero k htwo
   simp only [DyadicShellIdentity7759.shell, Nat.cast_add, Nat.cast_mul,
     Nat.cast_ofNat, Nat.cast_sub hstep, pow_succ]
-  field_simp [hpow, htwo] <;> ring
+  field_simp [hpow, htwo]
 
 /-- The initial shell is kept explicitly; only the finitely many increments
 through k require monotonicity, to justify casting natural subtraction. -/

@@ -1,0 +1,117 @@
+{
+  "session_id": "sess-20261211-2239-0366",
+  "reviewer": "/root/audit_swarm",
+  "reviewed_at_utc": "2026-12-11 23:57:44 UTC",
+  "status": "SOURCE_REPAIR_REVIEW_PASSED_COMPILATION_PENDING",
+  "original": {
+    "commit": "c5b4b9a336ff17e5bf7a88c4f6a9fb9b24c4e2c9",
+    "bytes": 5148,
+    "sha256": "bd0fcea25e535b515bf914a157d3f9cf29fce15fde6162134c478e19c8440683"
+  },
+  "repaired": {
+    "path": "lemmas/DyadicRationalShell0366.lean",
+    "bytes": 5130,
+    "sha256": "17f8e30ae82c25e4e2068747880a96d23cbfb555672af0d0a9019757b74ed4e5"
+  },
+  "all_six_declaration_headers_unchanged": true,
+  "failed_packet": {
+    "run_id": 48901446758,
+    "job_id": 150393239751,
+    "artifact_id": 16583931671,
+    "ZIP_bytes": 149442,
+    "ZIP_sha256": "da12da59f375dd468f6bda87f6eaea3cfa5d4339c5f0b8c55ff74e66eb26ac8d",
+    "ZIP_members_checked": 43,
+    "manifest_entries_checked": 42,
+    "all_CRCs_and_member_hashes_checked": true,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`",
+        "endPos": {
+          "column": 34,
+          "line": 31
+        },
+        "fileName": "DyadicRationalShell0366.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "linter.unreachableTactic",
+        "pos": {
+          "column": 30,
+          "line": 31
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`",
+        "endPos": {
+          "column": 34,
+          "line": 52
+        },
+        "fileName": "DyadicRationalShell0366.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "linter.unreachableTactic",
+        "pos": {
+          "column": 30,
+          "line": 52
+        },
+        "severity": "error"
+      }
+    ],
+    "preceding_commands_exit_zero": [
+      "runtime-download",
+      "runtime-extract",
+      "runtime-version",
+      "mathlib-cache",
+      "DyadicShellIdentity7759-compile",
+      "DyadicShellIdentity7759-axioms",
+      "DyadicShellIdentity7759-kernel"
+    ],
+    "candidate_compile_exit_code": 1
+  },
+  "exact_edit": {
+    "occurrences": 2,
+    "old": "field_simp [hpow, htwo] <;> ring",
+    "new": "field_simp [hpow, htwo]",
+    "original_lines": [
+      31,
+      52
+    ],
+    "changed_declarations": [
+      "cumulative_rat_step",
+      "shell_rat_step"
+    ],
+    "classification": "Deletion of two unreachable trailing tactics; no mathematical proof weakening.",
+    "independent_check": "The repaired file is byte-for-byte identical to the original after exactly these two literal replacements."
+  },
+  "mathematical_and_signature_review": {
+    "four_public_signatures_unchanged": true,
+    "two_private_signatures_unchanged": true,
+    "hypotheses_unchanged": true,
+    "initial_shell_retained": true,
+    "Nat_cast_sub_guard_unchanged": true,
+    "nonzero_denominator_proofs_unchanged": true,
+    "Ico_endpoints_and_half_factor_unchanged": true,
+    "imports_and_namespace_unchanged": true,
+    "dependency_unchanged": true,
+    "linter_disabling": false,
+    "new_placeholders_or_custom_axioms": false,
+    "reason": "The recorded strict compiler output identifies only unreachable ring tactics because field_simp already closes each corresponding goal. Removing the unused tails preserves the operative proof terms."
+  },
+  "historical_review": {
+    "path": "verification/erdos1191/regularity/session-0366/dyadic-rational/source-review.json",
+    "sha256": "6cfecc179f246f899d50d4824b0e30f49d3ca56edd5ae01239c93d370d93011a",
+    "unchanged": true
+  },
+  "boundary": {
+    "repaired_candidate_compilation": "PENDING; the failed earlier run is not acceptance of the repaired source.",
+    "local_Lean_execution": false,
+    "registered_H2_proved": false,
+    "root_proved": false,
+    "stock_verdict": null,
+    "scope": "Finite rational normalization and shell-band identities only; no actual endpoint-code transport.",
+    "upstream_readiness_claimed": false
+  },
+  "reviewer_mutations": "This repair-review file only. No proof, harness, ledger, Git, or historical source-review change."
+}

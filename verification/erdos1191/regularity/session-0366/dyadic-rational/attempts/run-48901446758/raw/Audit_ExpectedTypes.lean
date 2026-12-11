@@ -1,0 +1,6 @@
+import ExpectedTypes
+
+#print axioms DyadicRationalShell0366Expected.cumulative_rat_eq_sum
+#print axioms DyadicRationalShell0366Expected.shell_rat_eq_difference_sum
+#print axioms DyadicRationalShell0366Expected.shell_rat_identity
+#print axioms DyadicRationalShell0366Expected.shell_rat_band_difference
