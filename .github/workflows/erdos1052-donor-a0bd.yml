@@ -1,10 +1,12 @@
-name: Erdős 1052 donor divisor lemmas a0bd
+name: Erdős 1052 donor support lemmas a0bd
 on:
   push:
     branches: [swarm/problem-Erdos1052.erdos_1052]
     paths:
       - 'lemmas/DonorDivisorA0bd.lean'
       - 'lemmas/DonorPrimeUniquenessA0bd.lean'
+      - 'lemmas/OddPowerQuotientA0bd.lean'
+      - 'lemmas/DonorMultiplicityA0bd.lean'
       - 'verification/erdos1052/session-a0bd/donor/request.json'
       - 'verification/erdos1052/session-a0bd/donor/check.py'
       - '.github/workflows/erdos1052-donor-a0bd.yml'
@@ -30,7 +32,10 @@ jobs:
             /lemmas/DonorBalance5f75.lean
             /lemmas/DonorDivisorA0bd.lean
             /lemmas/DonorPrimeUniquenessA0bd.lean
+            /lemmas/OddPowerQuotientA0bd.lean
+            /lemmas/DonorMultiplicityA0bd.lean
             /verification/erdos1052/session-a0bd/donor/
+            /verification/erdos1052/session-a0bd/donor-multiplicity/
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
       - name: Check out pinned Formal Conjectures
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
