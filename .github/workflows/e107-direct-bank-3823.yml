@@ -1,0 +1,145 @@
+name: E107 direct semantic residual bank 3823
+
+'on':
+  push:
+    branches:
+      - swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2
+    paths:
+      - .github/workflows/e107-direct-bank-3823.yml
+      - verification/e107-reduced-9538/session-3823/hosted/run-shard.py
+      - verification/e107-reduced-9538/session-3823/hosted/plan.json
+      - verification/e107-reduced-9538/session-3823/residual/verify.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e107-direct-bank-3823
+  cancel-in-progress: false
+
+jobs:
+  residual:
+    if: github.repository == 'tharunekam/math-work'
+    name: Source-bound residual shard ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      PACKET: verification/e107-reduced-9538/session-3823/hosted
+      SOURCE_PIN: 2c5ca191a5326ece13f334c262bce79f8d816863
+      SHARD: ${{ matrix.shard }}
+      LEAN_ARCHIVE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      REVIEWED_DRIVER_SHA256: 7ab013d72fef6e782e060584d02b02fc6e5285552e45cc032106c6ca22cbb97a
+      REVIEWED_WRAPPER_SHA256: 87c1bf85a93f7564926c88443c5612634e5c777065cdc1a29f54ac1a5fa98611
+      REVIEWED_PLAN_SHA256: 7e407944cd04710dc659b9066124b8d523fd8c62f930e265ed013ae01491c901
+    steps:
+      - name: Check out the exact event and immutable proof sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/e107-direct-bank-3823.yml
+            /verification/e107-reduced-9538/session-3823/hosted/
+            /verification/e107-reduced-9538/session-3823/residual/verify.py
+            /verification/e107-reduced-9538/session-a639/support/batches/batches.json
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/
+            /verification/e107-reduced-9538/session-b95b/numeric/bound-case10/BoundCore.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/CopyCore.lean
+            /lemmas/E107MaskCutA639.lean
+            /lemmas/E107SupportBatchA639*.lean
+
+      - name: Bind the reviewed verifier and exact source checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "hosted-results/shard-$SHARD"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain=v1 --untracked-files=no)"
+          git fetch --depth=1 --filter=blob:none --no-tags origin "$SOURCE_PIN"
+          test "$(git rev-parse "$SOURCE_PIN^{commit}")" = "$SOURCE_PIN"
+          printf '%s  %s\n' "$REVIEWED_DRIVER_SHA256" verification/e107-reduced-9538/session-3823/residual/verify.py | sha256sum --check
+          printf '%s  %s\n' "$REVIEWED_WRAPPER_SHA256" "$PACKET/run-shard.py" | sha256sum --check
+          printf '%s  %s\n' "$REVIEWED_PLAN_SHA256" "$PACKET/plan.json" | sha256sum --check
+
+      - name: Install and authenticate the exact Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$GITHUB_WORKSPACE/hosted-results/shard-$SHARD"
+          mkdir -p "$results"
+          lean_archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 --max-time 600 -o "$lean_archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' "$LEAN_ARCHIVE_SHA256" "$lean_archive" | sha256sum --check | tee "$results/toolchain-archive-check.log"
+          tar --zstd -xf "$lean_archive" -C "$RUNNER_TEMP"
+          rm -- "$lean_archive"
+          lean_bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$lean_bin/lean" --version | tee "$results/lean-version.txt"
+          test "$(cat "$results/lean-version.txt")" = 'Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)'
+          sha256sum "$lean_bin/lean" "$lean_bin/leanchecker" > "$results/native-binaries.sha256"
+          cat /proc/meminfo > "$results/runner-meminfo.txt"
+          uname -a > "$results/runner-uname.txt"
+
+      - name: Freshly compile and independently replay the assigned cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          ulimit -s 262144
+          python3 -I "$PACKET/run-shard.py" \
+            --repo "$GITHUB_WORKSPACE" \
+            --work "$RUNNER_TEMP/e107-3823-shard-$SHARD" \
+            --results "$GITHUB_WORKSPACE/hosted-results/shard-$SHARD" \
+            --sdk "$RUNNER_TEMP/lean-4.33.1-linux" \
+            --shard "$SHARD" \
+            --event-sha "$GITHUB_SHA"
+
+      - name: Preserve source, command and object evidence even on failure
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import datetime, hashlib, json, os
+          from pathlib import Path
+          root = Path('hosted-results') / ('shard-' + os.environ['SHARD'])
+          root.mkdir(parents=True, exist_ok=True)
+          if not (root / 'shard-complete.json').exists():
+              (root / 'workflow-incomplete.json').write_text(json.dumps({
+                  'status': 'INCOMPLETE',
+                  'observed_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                  'event_sha': os.environ['GITHUB_SHA'],
+                  'source_pin': os.environ['SOURCE_PIN'],
+                  'shard': int(os.environ['SHARD']),
+                  'reason': 'No shard-completion receipt found; inspect preserved diagnostics and job log.',
+                  'official_checker_run': False,
+                  'registered_problem_solved': False,
+              }, indent=2) + '\n')
+          rows = [hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.relative_to(root).as_posix()
+                  for p in sorted(root.rglob('*')) if p.is_file() and p.name != 'SHA256SUMS']
+          (root / 'SHA256SUMS').write_text('\n'.join(rows) + '\n')
+          PY
+
+      - name: Upload the exact research-component evidence
+        id: artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-direct-bank-3823-shard-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: hosted-results/shard-${{ matrix.shard }}/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Record immutable artifact identity and scope
+        if: always() && steps.artifact.outcome == 'success'
+        env:
+          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+          ARTIFACT_DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+        shell: bash
+        run: |
+          printf 'Source-bound research component: %s\nSHA256: %s\nOfficial checker run: false\nRegistered H2 solved: false\n' "$ARTIFACT_URL" "$ARTIFACT_DIGEST" >> "$GITHUB_STEP_SUMMARY"
