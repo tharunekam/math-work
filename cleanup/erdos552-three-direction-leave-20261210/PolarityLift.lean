@@ -15,10 +15,10 @@ def lift (f : A ↪ K) (H : SimpleGraph A) : SimpleGraph (A × NZ K) where
   Adj a b := H.Adj a.1 b.1 ∧ f a.1 + f b.1 = a.2.val * b.2.val
   symm := ⟨by
     intro a b h
-    exact ⟨H.symm h.1, by rw [add_comm, mul_comm]; exact h.2⟩⟩
+    exact ⟨h.1.symm, by rw [add_comm, mul_comm]; exact h.2⟩⟩
   loopless := ⟨by
     intro a h
-    exact H.loopless a.1 h.1⟩
+    exact h.1.ne rfl⟩
 
 /-- The unique neighbor over any adjacent base label. -/
 theorem sum_ne_zero (htwo : (2 : K) = 0) (f : A ↪ K)
@@ -52,7 +52,7 @@ noncomputable def neighborEquiv (htwo : (2 : K) = 0) (f : A ↪ K)
     rfl
 
 theorem degree_eq (htwo : (2 : K) = 0) (f : A ↪ K) (H : SimpleGraph A)
-    (a : A × NZ K) [Fintype ((lift f H).neighborSet a)] [Fintype (H.neighborSet a.1)] :
+    (a : A × NZ K) [Fintype ↑((lift f H).neighborSet a)] [Fintype ↑(H.neighborSet a.1)] :
     (lift f H).degree a = H.degree a.1 := by
   rw [← SimpleGraph.card_neighborSet_eq_degree, ← SimpleGraph.card_neighborSet_eq_degree]
   exact Fintype.card_congr (neighborEquiv htwo f H a)
