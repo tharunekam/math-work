@@ -45,6 +45,8 @@ theorem length_upper (x n : ℕ) : (lengthClass x n).card ≤ (lengthPrimes x n)
       (Nat.mul_le_mul_left _ (Nat.le_add_right _ _)).trans short
     have hp := Nat.prime_nth_prime (a+1)
     have pos := Nat.add_two_le_nth_prime (a+1)
+    change Nat.nth Nat.Prime (a+1) ∈
+      (Nat.primesLE ((x-1)/(n+1))).erase 2
     apply mem_erase.mpr
     refine ⟨by omega,Nat.mem_primesLE.mpr ⟨?_,hp⟩⟩
     exact (Nat.le_div_iff_mul_le (Nat.succ_pos n)).mpr (by simpa only [Nat.mul_comm] using smaller)
@@ -76,6 +78,7 @@ theorem length_lower (x n : ℕ) : (lengthPrimes x n).card ≤ (lengthClass x n)
   have pos {p : ℕ} (hp : p∈P) : 0<Nat.primeCounting' p := by
     by_contra! zero
     have id := Nat.nth_count (prime hp)
+    change Nat.nth Nat.Prime (Nat.primeCounting' p) = p at id
     rw [show Nat.primeCounting' p=0 by omega,Nat.nth_prime_zero_eq_two] at id
     exact (mem_erase.mp hp).1 id.symm
   have a : good.card ≤ (lengthClass x n).card := by
@@ -98,10 +101,13 @@ theorem length_lower (x n : ℕ) : (lengthPrimes x n).card ≤ (lengthClass x n)
         · intro p h
           obtain ⟨hp,rank⟩ := mem_filter.mp h
           have nz := pos hp
-          exact mem_range.mpr (by omega)
+          apply mem_range.mpr
+          change Nat.primeCounting' p-1<n
+          omega
         · intro p hp q hq eq
           have pp := pos (mem_filter.mp hp).1
           have pq := pos (mem_filter.mp hq).1
+          change Nat.primeCounting' p-1 = Nat.primeCounting' q-1 at eq
           exact distinct (mem_filter.mp hp).1 (mem_filter.mp hq).1 (by omega)
       _ = n := card_range _
   have part : good.card+bad.card=P.card := card_filter_add_card_filter_not ..
@@ -125,7 +131,9 @@ theorem moser_finite_sandwich {x J : ℕ} (cap : x≤total (J+1)) :
     have len : b-a≤J := by
       by_contra! no
       exact (Nat.not_lt_of_ge ((total_mono' no).trans w)) (hw.trans_le cap)
-    exact mem_range.mpr (by omega)
+    apply mem_range.mpr
+    change b-a-1<J
+    omega
   rw [splits]
   refine ⟨sum_le_sum (fun n _ => length_upper x n),?_⟩
   have lower := Finset.sum_le_sum (s:=range J) (fun n _ => length_lower x n)
