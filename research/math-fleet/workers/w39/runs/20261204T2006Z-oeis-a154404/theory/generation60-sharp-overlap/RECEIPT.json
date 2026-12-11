@@ -1,0 +1,98 @@
+{
+  "generation": 60,
+  "run_id": "w39-recovery-20261211t0407z",
+  "claim_commit": "472d72f8cad180234b327a6b0a38a0cfe76b49f6",
+  "parent": "5195ae22c5407ff505be591607a643ba1ea7e5b9",
+  "scope": "Exact minimum projected capacity of finite 50-prime wheel; not universal positivity",
+  "prior_packet": "5195ae22c5407ff505be591607a643ba1ea7e5b9",
+  "linear": 194,
+  "capped": 197,
+  "sharp_capacity": 204,
+  "domain": 720,
+  "profile_counts": [
+    683,
+    1152,
+    1210
+  ],
+  "maximal_profiles": [
+    103,
+    197,
+    183
+  ],
+  "checks_per_mode": 3713253,
+  "strict_capped_cases": 819307,
+  "primary_mask_strict_cases": 68,
+  "near_linear": 6,
+  "near_capped": 5,
+  "conditional_pairs": [
+    6692,
+    16632,
+    6692,
+    611664,
+    6692
+  ],
+  "conditional_total": 648372,
+  "near_stream_byte_identical": true,
+  "sharp_both_multipliers_separately": true,
+  "predicate_checks": 288000,
+  "primary_binary": {
+    "bytes": 22279518,
+    "sha256": "5d6739d3f70a78bd5103b12c01c5e8589f3ed40640812debd542480142fd0425"
+  },
+  "git_blobs": {
+    "capped.cpp": "47c010218d46aa64e4e9c716215beb93013c632e",
+    "conditional.cpp": "44eee89a873c14edc9b1d0edea6d744378d52075",
+    "audit.cpp": "a02889096ca7a537da39f25aece22c0522a8209f",
+    "wheel.py": "67478f85470ad74c3877f9fdc00f6ad2e695b784",
+    "near.tsv": "c3afa84ec9757a1a90c51c9f4fcc011e235822d6",
+    "wheel.json": "c7357754a139000d2cfea1b9f80ba79ec5f98e02",
+    "capped.log": "cc251209764ab36a055527b517f749b23c5102ae",
+    "conditional.log": "f063316e1c64ead1fc12dba1298ea2c7016aef98",
+    "audit.log": "8b936d01194db84f7b8eb6ca2f01b1c6a92e7548"
+  },
+  "sha256": {
+    "capped.cpp": "4d37bde3b520aa8234ce6a4bf58bd208e65d8b71875abacd3f3c4ee8f5a6d0bd",
+    "conditional.cpp": "466cd9bc98fbb4fc12becf284e26836a02cc409fe30982542ffe1e24860b969a",
+    "audit.cpp": "631b22a2626afa534309d9452356f4be39a275136ade7265d37e729098af2453",
+    "wheel.py": "5e03a2744a17e08c867a9a6db7f65e2f542446ed8408fae738581014a71163fa",
+    "near.tsv": "7609136f0636c8873a384e7748563e10f38326f335281bcf51f0121138decc05",
+    "wheel.json": "0ccfc6739faa1d7728d0b2b95a83ce87830d52934d7b7e46bd6e06589b3a68d3",
+    "capped.log": "a2dd82c71f224980e87176e1cd39fff3fea3ae5b4465383fd5ce9bdbac2d03b9",
+    "conditional.log": "0f4ac6b2838136420046a3e9a137f7639f935c62ad083e58bd7df0c880765cad",
+    "audit.log": "1dfa7ba2e6b68e06d7658aff47bc4842996413e08fae45d8538122fd3b65754f"
+  },
+  "commands": [
+    "g++ -O3 -std=c++20 -Wall -Wextra capped.cpp -o capped",
+    "g++ -O3 -std=c++20 -Wall -Wextra conditional.cpp -o conditional",
+    "g++ -O3 -std=c++20 -Wall -Wextra audit.cpp -o audit",
+    "./capped > capped.log",
+    "./conditional > conditional.log",
+    "./audit > audit.log",
+    "cmp near.tsv audit-near.tsv",
+    "python3 wheel.py > wheel.json"
+  ],
+  "planner": {
+    "run": 48710940591,
+    "job": 149733773347,
+    "original_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+    "proposal_blob": "9fea7d5337aca988180096e912a6d66b8de99649",
+    "expected_head": "372ec67673b57817b9105c898333802ae1d58687",
+    "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c"
+  },
+  "ecpp_reconciled": {
+    "run": 47459347080,
+    "jobs_success": 10,
+    "registered_job": 145491690891,
+    "artifact": 15907222993,
+    "digest": "68e67f6cf371cb70e4816e0aa987419ca45166565800587f90a83313a00d4f39",
+    "scope": "concrete positivity only; log and artifact metadata"
+  },
+  "root_proved": false,
+  "lean_checked": false,
+  "independent_analytical_review": false,
+  "limitations": [
+    "Larger exploratory conditional target 210 timed out, discarded",
+    "Primary mask improvements not independently replayed for all triples and not necessary to 204 bound",
+    "Finite local certificate only"
+  ]
+}
