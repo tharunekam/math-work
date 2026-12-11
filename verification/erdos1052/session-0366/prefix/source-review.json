@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261211-2239-0366",
+  "reviewer": "/root/audit_swarm",
+  "observed_at": "2026-12-11T22:49:23.707241+00:00",
+  "status": "APPROVED_SOURCE_ONLY",
+  "scope": "Review of the exact warning-only source transformation; no Lean execution or mathematical acceptance.",
+  "original_commit": "72810b73c2152aac1614a7cb6000d8fb03b856b8",
+  "inputs": {
+    "prefix": {
+      "path": "verification/erdos1052/session-da78/h3-prefix/raw-result/H3Bridge.lean",
+      "sha256": "119cbb488a5b96036990c672f413a67c45573a058fbda9e5c357f11b5f1edd14",
+      "git_blob": "76cd34d945436839a2ec390bb8f54d626026d77e",
+      "bytes": 497576,
+      "matches_immutable_git_source": true
+    },
+    "full": {
+      "path": "verification/erdos1052/session-da78/h3-prefix/raw-result/Revised.txt",
+      "sha256": "2341eac2bff3d81eec8fec4cf2a36c0db10587ab0d8f7150f56b510bb6ff9ea8",
+      "git_blob": "667debd036708f6007256572bed04a560ba4f642",
+      "bytes": 497619,
+      "matches_immutable_git_source": true
+    }
+  },
+  "candidate": {
+    "path": "lemmas/H3Prefix0366.lean",
+    "sha256": "7a964dc11f6f285a0a4060c638e2a57cf38cb782f1679dd48db62beef9d12613",
+    "git_blob": "8f690ba8a34af414d2b38a0914639c00fdacd6bc",
+    "bytes": 497795
+  },
+  "full_repaired_source": {
+    "sha256": "d295d53cdd558267d89739b92418472adb56ef1d8cdf510c8bf76fc9586a10b8",
+    "git_blob": "9908d16a34323fad0327d4d3f78b4383274f3f4c",
+    "bytes": 497838,
+    "generator_only_not_compiled": true
+  },
+  "reviewed_files": {
+    "repair_prefix.py": {
+      "sha256": "8b4079152740f0d138fcdabb5d6a497e68af8371746f7566b894646103277c13",
+      "bytes": 3711
+    },
+    "repair.json": {
+      "sha256": "f71cabeb2f3405e5eba0528d9bb83ab15086c4e25f5bd362b6228e34e7c722c9",
+      "bytes": 2483
+    },
+    "prefix.patch": {
+      "sha256": "bc0e7c95253a34c8af89e1c0a7c85341e4ae87a25b4aa41e5efae7dca91c17ab",
+      "bytes": 4938
+    },
+    "registered-warnings.patch": {
+      "sha256": "11f73925cccf92d1835aa93747e4d9b097ef0b2eb9542370ef83adf757d51dcc",
+      "bytes": 4949
+    }
+  },
+  "checks": {
+    "archived_warning_count": 13,
+    "proof_body_lines": [
+      444,
+      487,
+      1728,
+      1734,
+      1773,
+      2369,
+      5661,
+      5759,
+      6025,
+      6478
+    ],
+    "added_documentation_blocks": 1,
+    "exact_diff_only_reviewed_edits": true,
+    "all_other_source_bytes_unchanged": true,
+    "both_patches_reconstructed_byte_for_byte": true,
+    "reverse_transform_recovers_both_original_inputs": true,
+    "imports_unchanged": true,
+    "declared_signatures_unchanged": true,
+    "definitions_and_numeric_tables_unchanged": true,
+    "no_linter_option_changes": true,
+    "five_original_axiom_audits_retained": [
+      "WitegRegisteredStart.initial_state",
+      "WitegRegisteredBalance.from_registered",
+      "WitegRegisteredLive.initial",
+      "WitegNumericInstructions.finish",
+      "WitegRejectedCover.registered_of_rows"
+    ],
+    "full_final_tail_unchanged": true,
+    "full_final_tail_sha256": "ec2dd95e8f39d05f1d1e288ae6fd76ee2ecd28d900143cdf9bc36edb0610eb1c",
+    "full_final_tail_bytes": 286,
+    "conditional_prefix_has_no_OMA_solution": true,
+    "metadata_does_not_claim_acceptance": true
+  },
+  "generator_replays": [
+    {
+      "input": "prefix",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "output_sha256": "7a964dc11f6f285a0a4060c638e2a57cf38cb782f1679dd48db62beef9d12613",
+      "independently_reconstructed_bytes_match": true
+    },
+    {
+      "input": "full",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "output_sha256": "d295d53cdd558267d89739b92418472adb56ef1d8cdf510c8bf76fc9586a10b8",
+      "independently_reconstructed_bytes_match": true
+    }
+  ],
+  "negative_hash_gate_check": {
+    "mutated_input_rejected": true,
+    "exit_code": 1,
+    "no_output_created": true
+  },
+  "limits": {
+    "new_lean_execution": false,
+    "fresh_compiler_acceptance": false,
+    "fresh_kernel_replay": false,
+    "stock_verdict": null,
+    "residual_computations_discharged": false,
+    "registered_H3_proved": false,
+    "numeric_or_assembly_ownership_taken": false
+  },
+  "required_next_gate": "Compile the exact candidate against the genuine pinned import environment with warnings as errors, independently replay its object and audit its five names. Source review alone does not establish zero warnings or theorem acceptance."
+}
