@@ -60,3 +60,28 @@ for every circulation z. For dimension zero take arbitrary positive weights; oth
 after choosing incidence signs so that u_j is the CCW direction of the edge at F (one may reverse both orientations simultaneously). For the rotated positions Y_F=-J X_F, their edge vectors are positive multiples of the outward normal of the starting convex cage side; these normals point along the increasing transverse coordinate of the actual track. A simple cycle of internal tracks must therefore have a strictly positive weighted vector sum of its traversal normals equal to zero. In particular its oriented normals cannot all lie in a closed semicircle with at least one strictly interior, a directional obstruction beyond the pure sparsity count. No injectivity or planarity of this reciprocal realization is claimed.
 
 The reciprocal realization concerns the exact directions of original core contacts, not the approximate directions of a replacement. Whether the exterior diameter constraints can be included to force a contradiction remains open.
+
+## 6. Improved matching loss by charging empty cages at half rate
+
+The estimate in Section 5 can be strengthened without changing the dual rank argument. Assume D>=160. Use the original short-edge localization of RHOMBUS-TRACK-DEFECTS: every nonunit edge of length at most 1+8/D has its relative interior in exactly one open face of the unit graph. Partition the original vertex-disjoint nonunit near-edge matching M into actual rhombus diagonals, edges with both endpoints outside H, and remaining interface edges. Let x count the last category, grouped by the unique face of their relative interiors.
+
+For the exterior, every such edge uses at least one core endpoint on the exterior walk, and all matching endpoints are distinct, so the exterior group contains at most b edges. For a bounded nonrhombic face of perimeter ell, there are two cases. If its open interior contains no original site, every endpoint of a matching edge in its closure is a boundary vertex (unit boundary edges contain no other site). Hence at most floor(ell/2) such edges occur. This costs at most (5/2)(ell-4), since ell>=5. If the face contains an off-core original site, FULL-CARDINALITY-MINIMAL-CORE-FACE-BUDGET Section 3 gives ell>=7: the six-vertex equality case would already force an original exact unit equilateral triangle. Each interface edge uses at least one of its ell core boundary vertices, so costs at most ell <= (7/3)(ell-4) <= (5/2)(ell-4). The matching edges in rhombic faces are precisely their short diagonals and belong to the first category, by the empty-rhombus lemma.
+
+Thus, charging interface edges face by face (not double-counting edges even when a boundary vertex is incident to several faces),
+    2x <= 2b+5E.
+If f>0 then E<=2k-2 by Section 3, so
+    2x <= 2(b+E)+3E <= 14k-6,
+    x <= 7k-3.
+If f=0 then E=0 and x<=b<=4k. In particular in all cases x<=7k<=7 pi D. The original verified matching n<12|M| therefore implies the stronger dichotomy
+    |M_rhombus| + |M_off| > n/12 - 7 pi D.                         (3)
+This improves the 20 pi D loss in the preceding full-cardinality note, and the 12 pi D uniform incidence estimate in Section 5 above. It uses the six-sided occupied-cage obstruction, not just the total number of incident vertices.
+
+Independently, for occupied bounded cages their total perimeter P_occ satisfies
+    3 P_occ <= 7 E <= 14k-14        (f>0). If no occupied cage, P_occ=0. The first inequality follows termwise from ell>=7. The earlier eroded-capacity estimate f_F <= (ell/pi-(sqrt(3)-1))^2 <= ell^2/pi^2 then gives, if L is the maximum occupied perimeter,
+    total bounded off-core population <= (14/(3 pi)) L D.
+This is a smaller coefficient than 20/pi in the prior note. A second independent bound follows directly from Oler's packing inequality applied to all original sites in the convex face including its ell unit-boundary vertices. With rho=2/sqrt(3),
+    f_F + ell <= rho area(F) + ell/2 + 1,
+    f_F <= rho area(F)-ell/2+1.
+By the ordinary isoperimetric inequality this is at most rho ell^2/(4 pi)-ell/2+1. Thus the total bounded off-core population is at most (7/(3 sqrt(3))) L D, after dropping the nonpositive linear correction and using P_occ<=14 pi D/3. This is conditional on the previously used external Oler inequality, not a new formalization of it. The macroscopic-cage conclusion remains, now with a tighter perimeter and population tradeoff.
+
+Neither (3) nor these capacity bounds force a positive integer replacement gain or rule out the original near-edge matching. They sharpen the available structural budgets only.
