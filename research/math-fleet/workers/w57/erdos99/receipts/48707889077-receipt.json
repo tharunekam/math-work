@@ -1,0 +1,56 @@
+{
+  "observed_utc": "2026-12-11T04:47:00Z",
+  "source_commit": "d65c93ec981cb261039d0543c44a6107c4770b87",
+  "source_path": "research/math-fleet/workers/w57/erdos99/scalar/W57TerminalSpatial.lean",
+  "source_blob": "78af5f2f6d1d89a7af3518132bba408f0bb32b7a",
+  "workflow": ".github/workflows/w57-terminal-spatial.yml",
+  "run_id": 48707889077,
+  "job_id": 149723557201,
+  "conclusion": "success",
+  "replay_exit": 0,
+  "lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "commands": [
+    "lean --root=. -o W57TerminalSpatial.olean W57TerminalSpatial.lean",
+    "leanchecker W57TerminalSpatial",
+    "lean --root=. Audit.lean"
+  ],
+  "declarations": [
+    "W57.TerminalSpatial.inner_radius",
+    "W57.TerminalSpatial.radial_coefficient",
+    "W57.TerminalSpatial.cover_content",
+    "W57.TerminalSpatial.angular_budget"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "artifact": {
+    "id": 16485170074,
+    "bytes": 4940,
+    "digest": "sha256:962ab8c0b62a0fea466bbbf297baa80af5d6add0979c448ac32a268fd484d1c1",
+    "zip_bytes_independently_downloaded": false
+  },
+  "logs": [
+    {
+      "path": "research/math-fleet/workers/w57/erdos99/receipts/48707655535-native-job.log",
+      "characters": 50500
+    },
+    {
+      "path": "research/math-fleet/workers/w57/erdos99/receipts/48707889077-native-job.log",
+      "characters": 43848
+    }
+  ],
+  "failed_prior": {
+    "run": 48707655535,
+    "job": 149722781149,
+    "source_commit": "ca09107c9d2a4a4f54f23cecfdb8945228ec3b7e",
+    "error": "W57TerminalSpatial.lean:35:35: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+    "exit": 1,
+    "scope": "Not accepted; cover_content had sorryAx as compiler error recovery."
+  },
+  "scope": "Four scalar interface declarations only; full geometric argument and root not verified."
+}
