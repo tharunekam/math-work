@@ -1,0 +1,23 @@
+{
+  "schema": "e1052-endpoint-artifact-authenticator-static-review-v1",
+  "session": "sess-20261211-2244-a0bd",
+  "reviewer": "/root/audit_swarm",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-11 23:58:40 UTC",
+  "status": "STATIC_REVIEW_PASS_NOT_ARTIFACT_ACCEPTANCE",
+  "script": "verification/erdos1052/session-a0bd/endpoints/authenticate.py",
+  "sha256": "0d82db7badca78805db8ef7420a2fb7bafdf389fe78d932f286d6700d5ec62a0",
+  "findings": {
+    "request_validation": "Actual repaired request and inventory pass validate_request.",
+    "command_shapes": "All34 exact argument lists match check.py, including quoted numeric module target.",
+    "policies": "18 strict modules and12 unchanged inherited-default modules; inherited diagnostics compared against actual streams.",
+    "target_audit": "Eight independently ascribed types, eight standard-only named axiom reports, two fresh independent kernel runs.",
+    "native_objects": "In-memory validation exercised the actual Python ZIP/tar/gzip formats,30 base object paths,long PAX names,fractional timestamps,and private/server companions. No real proof-object acceptance asserted.",
+    "failed_bundle": "The actual first failed endpoint bundle is rejected as required."
+  },
+  "integration_resolution": {
+    "issue": "Purpose-built connector job summaries omit head_sha and run_attempt; using that projection would reject valid successful evidence.",
+    "resolution": "Collect raw GitHub REST jobs through /repos/tharunekam/math-work/actions/runs/<run_id>/jobs and select the exact job. Both required fields are present in the observed corrected job150391910499. Keep identity checks unchanged."
+  },
+  "limitation": "This records an independent static review and focused in-memory archive checks. The still-running corrected Lean run and its original artifact have not been authenticated."
+}
