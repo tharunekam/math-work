@@ -32,7 +32,8 @@ theorem eventually_large_prime_index (B : ℕ) :
   have rankR : (n:ℝ)≤Nat.primeCounting p := by exact_mod_cast rank
   have upper := (le_div_iff₀ lp).mp (rankR.trans ch)
   have low := mul_le_mul_of_nonneg_left logp (Nat.cast_nonneg n)
-  have h : c*((B:ℝ)*n)≤c*p := by nlinarith only [upper,low,Nat.cast_nonneg n]
+  have h : c*((B:ℝ)*n)≤c*p := by
+    nlinarith only [upper,low,(show (0:ℝ) ≤ (n:ℝ) from Nat.cast_nonneg n)]
   exact_mod_cast (le_of_mul_le_mul_left h cpos)
 
 /-- The prefix sum of odd primes eventually dominates every constant times
@@ -43,7 +44,7 @@ theorem prefix_superquadratic (M : ℕ) :
   refine ⟨2*(L+1),fun j hj => ?_⟩
   let m:=j/2
   have jm : 2*m≤j := by dsimp [m]; omega
-  have ml : L≤m := by dsimp [m]; omega
+  have ml : L ≤ m := by dsimp [m]; omega
   have scale : j≤3*m := by dsimp [m]; omega
   let p:=Nat.nth Nat.Prime m
   have pl : 9*M*m≤p := hL m ml
@@ -76,8 +77,8 @@ noncomputable def maxLength (x : ℕ) : ℕ := Nat.find (exists_cap x)
 
 theorem maxLength_cap (x : ℕ) : x≤total (maxLength x+1) := Nat.find_spec (exists_cap x)
 
-theorem maxLength_prefix {x : ℕ} (pos : 0<maxLength x) : total (maxLength x)<x := by
-  have fail := Nat.find_min (exists_cap x) (show maxLength x-1<maxLength x by omega)
+theorem maxLength_prefix {x : ℕ} (pos : 0 < maxLength x) : total (maxLength x)<x := by
+  have fail := Nat.find_min (exists_cap x) (show maxLength x-1 < maxLength x by omega)
   have e : maxLength x-1+1=maxLength x := by omega
   change ¬x≤total (maxLength x-1+1) at fail
   rw [e] at fail
@@ -102,8 +103,9 @@ theorem length_error_sublinear (M : ℕ) :
   have err : primeLengthSum x-(blocks x).card≤j*j := by omega
   have scaled := Nat.mul_le_mul_left M err
   by_cases zero : j=0
-  · simp [zero] at scaled
-    omega
+  · have hzero : M*(primeLengthSum x-(blocks x).card) ≤ 0 := by
+      simpa only [zero,Nat.mul_zero] using scaled
+    exact hzero.trans (Nat.zero_le x)
   by_cases enough : K≤j
   · exact scaled.trans ((large j enough).trans (maxLength_prefix (by omega : 0<j)).le)
   · exact scaled.trans ((Nat.mul_le_mul_left M (Nat.mul_le_mul (by omega : j≤K) (by omega : j≤K))).trans hx)

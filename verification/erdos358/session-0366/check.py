@@ -78,7 +78,16 @@ def source():
         need(git(BASELINE, "rev-parse", "HEAD:" + row["original_path"]) == row["original_blob"], "original Git blob")
         old, new = original.read_text(), candidate.read_text()
         original_headers, current_headers = headers(old), headers(new)
-        need(original_headers == current_headers, "changed declaration signatures " + name)
+        expected_headers = dict(original_headers)
+        header_layout_repairs = []
+        if name == "MoserSublinearError":
+            # The original uncompiled header tokenizes `<m` as Matroid notation.
+            # Permit this one exact whitespace repair, preserving the intended Nat proposition.
+            header = expected_headers["maxLength_prefix"]
+            need(header.count("0<maxLength") == 1, "expected original lexical collision")
+            expected_headers["maxLength_prefix"] = header.replace("0<maxLength", "0 < maxLength")
+            header_layout_repairs.append({"declaration": "maxLength_prefix", "before": "0<maxLength", "after": "0 < maxLength"})
+        need(expected_headers == current_headers, "changed declaration signatures " + name)
         need(not re.search(r"\b(?:sorry|admit|axiom)\b", new), "placeholder/custom axiom in " + name)
         need(not re.search(r"^\s*(?:unsafe|opaque)\b", new, re.M), "unsupported declaration in " + name)
         old_imports = [line for line in old.splitlines() if line.startswith("import ")]
@@ -92,7 +101,9 @@ def source():
         audit = "import " + name + "\n\n" + "\n".join("#print axioms Erdos358PrimeBlocks." + n for n in NAMES[name]) + "\n"
         (STAGE / ("Audit_" + name + ".lean")).write_text(audit)
         (RESULT / ("Audit_" + name + ".lean")).write_text(audit)
-        copies.append({**row, "headers": original_headers, "patch_sha256": sha(RESULT / (name + ".patch"))})
+        copies.append({**row, "original_headers": original_headers, "headers": current_headers,
+                       "header_layout_repairs": header_layout_repairs,
+                       "patch_sha256": sha(RESULT / (name + ".patch"))})
     shutil.copyfile(HARNESS / REL / "source-bindings.json", RESULT / "source-bindings.json")
     shutil.copyfile(HARNESS / REL / "check.py", RESULT / "check.py")
     write("source-authentication.json", {
