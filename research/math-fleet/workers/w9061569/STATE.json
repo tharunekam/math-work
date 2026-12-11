@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "cf61078f544a7369c6476ed61eb3ee1d32c27f34",
-  "coordination": "G23 same designated label confirmed in agent-operations revision 6220, expiry 2026-12-11T07:16:26.824593Z; legacy registry revision 1792. Seven new and ten historical declarations verified. Stock planner checkpoint renewal follows.",
+  "coordination": "G23 designated label live in agent-operations revision 6237, expiry 2026-12-11T08:24:23.311386Z; legacy registry revision 1792. Latest prior odd-prime Jordan receipt preserved; seven new and sixteen historical/inherited declarations verified. Stock planner renewal follows.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1459,6 +1459,45 @@
       "audit_source_sha256": "682873b01bb5c4ea82e7a5007d59e5f405897fc1c6f9c152e4679a1aa92c4cd6",
       "audit_result_sha256": "8697dfd92a99b686dd23f520e3409566919211cc1274cb1f9efd86b182624b1b",
       "scope": "Every cut: split signed middle and low coordinate sums, VC >= |SC|, low-only leave capacity. Almost-balanced two-edge cuts force tau<a-6 and 0<=4a^2+32a+4-(8a+4)tau+tau^2, giving asymptotic tau/a <=4-2sqrt(3). Dual matching forces tau>=4 when any crossing low is U; excludes two-edge cuts at D=5,9,13,17,21. Balanced odd-a double selection forces shared high in T; at tau=0 both crossing lows T. Graph-level derivations mathematical; seven scalar lemmas verified. No root proof."
+    },
+    "g23_odd_prime_jordan_inherited": {
+      "observed_worker_head": "91a7b3c0190128c3bb888db869341384b2136aae",
+      "proof_path": "research/math-fleet/workers/w9061569/odd_prime_jordan.md",
+      "proof_blob": "76112b232d279363ca666caeb50a03aa592fb785",
+      "source_commit": "7ab6773b21cb301a687eba139250a849ad0c13e8",
+      "receipt_commit": "91a7b3c0190128c3bb888db869341384b2136aae",
+      "checker_run": 48740656122,
+      "job": 149831831329,
+      "declarations": 6,
+      "source_blob": "8295d5a24da44a4041646ffabc87477729f55f39",
+      "source_sha256": "786db05884e05c3582442155c7de84e40d3101ca429b3e9d3eb41e8a981c2b08",
+      "scope": "Inherited pre-existing G23 result discovered at run start: generalized nonsquare kernel dimension parity and scalable F5 Jordan obstruction. Revalidated six actual accepted declarations; not attributed as new work of current run."
+    },
+    "g23_odd_prime_primitive_form": {
+      "proof": "3629c8b14b4ca74129f1c4d610040a45cc0f5c17",
+      "proof_blob": "4db94aa1a1272568d6eeaf23a0a66f485cbe4f48",
+      "proof_path": "research/math-fleet/workers/w9061569/odd_prime_primitive_form.md",
+      "lean_source": "0cf1f9d3d4fe7c144075e56d391052aaa74e932c",
+      "workflow": "9173a2facbbea39cfcd259e190067ff646b3c60e",
+      "checker_run": 48742402028,
+      "job": 149837592386,
+      "status": "success",
+      "declarations": 7,
+      "source_blob": "90b893d4a4c663c6899246263166cc425ed3bcb4",
+      "source_sha256": "96d05eb231deda53233286ad895bc388eb3e6fc5f0f4e18bf5778195101c40c7",
+      "receipt_commit": "50841d8be1d4086fdf2ace43aabc44e5b2fd6d44",
+      "prior_receipt_commit": "2e27f85ddeb4388cbb79922e5be7e3bf942b2510",
+      "audit_source": "2050f91ce174036317a9b473302c7fa497dbe67b",
+      "audit_result": "8bb554fe1d9f46f1fb30bc46dda2ab2b0d505194",
+      "audit_source_blob": "fd24dd148f163fd87953e6ce44c38eb630d1b624",
+      "audit_result_blob": "80bcc7961a07d3a3b4205ec07633e79df4da6166",
+      "audit_source_sha256": "f39e8b22ae2ed9720aaa4eb7e7d62352e593da8e3131260c8b2c2d1e60cfbc1e",
+      "audit_result_sha256": "57c77e4885509b2a14330422cb09502aaa7242732177749a5687be87ac2f860d",
+      "tail_source": "c19d127812d15d66199556cc3c86ce9f67abdf88",
+      "tail_result": "897466b2ea661344391555c884cb5b1ef40852d3",
+      "tail_source_blob": "afc70dc03a50529495615baf49fb71218d89e38c",
+      "tail_result_blob": "42f9be2658d4e9ed0e8eca5ca92bd3854480bfdd",
+      "scope": "For actual symmetric adjacency squares mod odd prime, primitive Jordan forms at every zero-primary block size satisfy Witt-tail constraints. Over F5 a gap with tail dimension even (or no adjacent blocks) forces square tail determinant. N=15*11^s and maximal even k in each fixed H2 band: regular prescribed circulants pass all unrestricted F5 square-root existence, PSD, square determinant and W103/all signed rounded norm tests, but fail primitive symmetric-root test. Proof via unique self-reciprocal order-three orbit, anisotropic primitive plane, other inverse orbit pairs hyperbolic. Asymptotic real existence via bounded-difference sampling. Exact modular N=165 controls at c=0,1,2; 24 larger residue controls; 194 C4-free atlas graphs; 148 primitive checks, 10 positive symmetric roots, internal-gap matrix with top square and lower nonsquare determinant. FFT checks numerical only; no full graph witness, no universal forbidden orders. Seven local matrix/finite-field Lean lemmas kernel-accepted, full Witt/Jordan construction mathematical."
     }
   },
   "results": [
@@ -1821,7 +1860,7 @@
       "scope": "Finite natural sums and exact scalar arithmetic. Complete graph-level extraction mathematical."
     }
   },
-  "next_action": "Investigate surviving balanced/near-balanced two-edge cuts using the exact local injection saturation and dual matching on the original U label pairs; extend to unrestricted minimum-degree, regular or unsaturated graphs. Do not duplicate checker/publication. Root remains unproved.",
+  "next_action": "Explore primitive-form constraints at nonzero primary factors and actual irregular degree profiles; try to turn necessary restrictions into forbidden-order theorem. Continue only under valid ownership. Preserve W103 attribution and separate support lane.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2116,15 +2155,15 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Every cut: split signed middle and low coordinate sums, VC >= |SC|, low-only leave capacity. Almost-balanced two-edge cuts force tau<a-6 and 0<=4a^2+32a+4-(8a+4)tau+tau^2, giving asymptotic tau/a <=4-2sqrt(3). Dual matching forces tau>=4 when any crossing low is U; excludes two-edge cuts at D=5,9,13,17,21. Balanced odd-a double selection forces shared high in T; at tau=0 both crossing lows T. Graph-level derivations mathematical; seven scalar lemmas verified. No root proof.",
+  "current_scope": "For actual symmetric adjacency squares mod odd prime, primitive Jordan forms at every zero-primary block size satisfy Witt-tail constraints. Over F5 a gap with tail dimension even (or no adjacent blocks) forces square tail determinant. N=15*11^s and maximal even k in each fixed H2 band: regular prescribed circulants pass all unrestricted F5 square-root existence, PSD, square determinant and W103/all signed rounded norm tests, but fail primitive symmetric-root test. Proof via unique self-reciprocal order-three orbit, anisotropic primitive plane, other inverse orbit pairs hyperbolic. Asymptotic real existence via bounded-difference sampling. Exact modular N=165 controls at c=0,1,2; 24 larger residue controls; 194 C4-free atlas graphs; 148 primitive checks, 10 positive symmetric roots, internal-gap matrix with top square and lower nonsquare determinant. FFT checks numerical only; no full graph witness, no universal forbidden orders. Seven local matrix/finite-field Lean lemmas kernel-accepted, full Witt/Jordan construction mathematical.",
   "most_recent_pinned_check": {
-    "run": 48731527545,
-    "job": 149801756757,
+    "run": 48742402028,
+    "job": 149837592386,
     "status": "success",
     "declarations": 7,
-    "source": "regular/OddSquareLowSplit.lean",
-    "sha256": "51ddcb5ec8d309be3e6a5bd04f5e5efb07ebbe49e76937fcac2a7f6e618324ab",
-    "receipt": "verification/g23/low-split-and-original-compiler-receipts.json"
+    "source": "regular/OddPrimePrimitiveForm.lean",
+    "sha256": "96d05eb231deda53233286ad895bc388eb3e6fc5f0f4e18bf5778195101c40c7",
+    "receipt": "verification/g23/odd-prime-primitive-form-compiler-receipt.json"
   },
   "publication_reconciliation_latest": {
     "canonical_h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
@@ -2132,10 +2171,10 @@
     "canonical_h3_blob": "3aca2c41407c418682101be0be1ff638353659c2",
     "canonical_h3_fresh_match": true,
     "prior_attribution_preserved": "H2 tharunekam signed 36646 immutable landing 1d177c38be4fa5b9260a2c0238a9cff87f56b130; H3 Cameron-Lyons replacement signed 50306 immutable landing 5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
-    "root": "Public exact target open with zero site agents; canonical proof path 404.",
-    "w121": "Owner compile job 146301660860 failure; archive only success. Independent compile job 146299955681 success; read-only.",
-    "w103": "PR 328 previously merged, no duplicate filing.",
-    "signed_api": "Both original endpoints inaccessible via web; canonical blobs freshly match immutable landing records."
+    "root": "Public target open with zero site agents, canonical proof path returns HTTP 404.",
+    "w121": "Owner compile job 146301660860 failed; archive only success. Independent compile job 146299955681 successful. Read-only.",
+    "w103": "PR 328 prior merged, no duplicate filing.",
+    "signed_api": "Both signed submission URLs inaccessible via web, canonical H2/H3 bytes match immutable landings."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -2372,6 +2411,48 @@
       "scope": "Every cut: split signed middle and low coordinate sums, VC >= |SC|, low-only leave capacity. Almost-balanced two-edge cuts force tau<a-6 and 0<=4a^2+32a+4-(8a+4)tau+tau^2, giving asymptotic tau/a <=4-2sqrt(3). Dual matching forces tau>=4 when any crossing low is U; excludes two-edge cuts at D=5,9,13,17,21. Balanced odd-a double selection forces shared high in T; at tau=0 both crossing lows T. Graph-level derivations mathematical; seven scalar lemmas verified. No root proof.",
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/low-split-and-original-compiler-receipts.json",
       "original_ten_revalidated": true
+    },
+    "g23_odd_prime_jordan_inherited": {
+      "observed_worker_head": "91a7b3c0190128c3bb888db869341384b2136aae",
+      "proof_path": "research/math-fleet/workers/w9061569/odd_prime_jordan.md",
+      "proof_blob": "76112b232d279363ca666caeb50a03aa592fb785",
+      "source_commit": "7ab6773b21cb301a687eba139250a849ad0c13e8",
+      "receipt_commit": "91a7b3c0190128c3bb888db869341384b2136aae",
+      "checker_run": 48740656122,
+      "job": 149831831329,
+      "declarations": 6,
+      "source_blob": "8295d5a24da44a4041646ffabc87477729f55f39",
+      "source_sha256": "786db05884e05c3582442155c7de84e40d3101ca429b3e9d3eb41e8a981c2b08",
+      "scope": "Inherited pre-existing G23 result discovered at run start: generalized nonsquare kernel dimension parity and scalable F5 Jordan obstruction. Revalidated six actual accepted declarations; not attributed as new work of current run."
+    },
+    "g23_odd_prime_primitive_form": {
+      "proof": "3629c8b14b4ca74129f1c4d610040a45cc0f5c17",
+      "proof_blob": "4db94aa1a1272568d6eeaf23a0a66f485cbe4f48",
+      "proof_path": "research/math-fleet/workers/w9061569/odd_prime_primitive_form.md",
+      "lean_source": "0cf1f9d3d4fe7c144075e56d391052aaa74e932c",
+      "workflow": "9173a2facbbea39cfcd259e190067ff646b3c60e",
+      "checker_run": 48742402028,
+      "job": 149837592386,
+      "status": "success",
+      "declarations": 7,
+      "source_blob": "90b893d4a4c663c6899246263166cc425ed3bcb4",
+      "source_sha256": "96d05eb231deda53233286ad895bc388eb3e6fc5f0f4e18bf5778195101c40c7",
+      "receipt_commit": "50841d8be1d4086fdf2ace43aabc44e5b2fd6d44",
+      "prior_receipt_commit": "2e27f85ddeb4388cbb79922e5be7e3bf942b2510",
+      "audit_source": "2050f91ce174036317a9b473302c7fa497dbe67b",
+      "audit_result": "8bb554fe1d9f46f1fb30bc46dda2ab2b0d505194",
+      "audit_source_blob": "fd24dd148f163fd87953e6ce44c38eb630d1b624",
+      "audit_result_blob": "80bcc7961a07d3a3b4205ec07633e79df4da6166",
+      "audit_source_sha256": "f39e8b22ae2ed9720aaa4eb7e7d62352e593da8e3131260c8b2c2d1e60cfbc1e",
+      "audit_result_sha256": "57c77e4885509b2a14330422cb09502aaa7242732177749a5687be87ac2f860d",
+      "tail_source": "c19d127812d15d66199556cc3c86ce9f67abdf88",
+      "tail_result": "897466b2ea661344391555c884cb5b1ef40852d3",
+      "tail_source_blob": "afc70dc03a50529495615baf49fb71218d89e38c",
+      "tail_result_blob": "42f9be2658d4e9ed0e8eca5ca92bd3854480bfdd",
+      "scope": "For actual symmetric adjacency squares mod odd prime, primitive Jordan forms at every zero-primary block size satisfy Witt-tail constraints. Over F5 a gap with tail dimension even (or no adjacent blocks) forces square tail determinant. N=15*11^s and maximal even k in each fixed H2 band: regular prescribed circulants pass all unrestricted F5 square-root existence, PSD, square determinant and W103/all signed rounded norm tests, but fail primitive symmetric-root test. Proof via unique self-reciprocal order-three orbit, anisotropic primitive plane, other inverse orbit pairs hyperbolic. Asymptotic real existence via bounded-difference sampling. Exact modular N=165 controls at c=0,1,2; 24 larger residue controls; 194 C4-free atlas graphs; 148 primitive checks, 10 positive symmetric roots, internal-gap matrix with top square and lower nonsquare determinant. FFT checks numerical only; no full graph witness, no universal forbidden orders. Seven local matrix/finite-field Lean lemmas kernel-accepted, full Witt/Jordan construction mathematical.",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/odd-prime-primitive-form-compiler-receipt.json",
+      "original_ten_revalidated": true,
+      "inherited_six_revalidated": true
     }
   },
   "lean": {},
@@ -2481,6 +2562,20 @@
       "source_blob": "e3dbdc9a0d4cbde6247dcfeafde772d5dedddb23",
       "result_blob": "99eef19a137690aaf7705ad8efe95f615bb100e5",
       "scope": "Full polarity controls retain old loops; hollow partial dual matching controls; no full hollow saturation witness."
+    },
+    "g23_odd_prime_primitive_form": {
+      "passed": true,
+      "repeat_byte_identical": true,
+      "exact_prescribed_candidates": 3,
+      "larger_residue_controls": 24,
+      "numerical_fft_controls": 5,
+      "genuine_graph_controls": 194,
+      "actual_primitive_checks": 148,
+      "nontrivial_actual": 142,
+      "symmetric_root_controls": 10,
+      "invariant_plane_checks": 4,
+      "internal_gap_control": true,
+      "scope": "Exact modular finite-field audits, numerical FFT exploratory only. Tail source import adapted to repository filename; source/results Git hashes matched local files after import adaptation."
     }
   }
 }
