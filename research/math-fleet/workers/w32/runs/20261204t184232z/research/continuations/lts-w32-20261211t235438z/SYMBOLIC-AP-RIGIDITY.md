@@ -1,0 +1,27 @@
+# AP resonances cannot transport as symbolic identities
+
+This is a further restriction of the complementary-diagonal construction. In this note generic means outside a finite union of nonzero polynomial zero sets in the independent AP parameters, for each fixed finite number of triples. It is not a claim about every separated prime sequence.
+
+Partition g=3b rows into b>=2 triples with independent AP parameters (q_i,t_i) and moduli (q_i-t_i,q_i,q_i+t_i). Each complete mixed displacement has local signed unit vectors d_j. Its normalized squared norm (divide the physical D by Q²) is
+
+    sum_j 1/p_j² + 2 sum_(j<k) (d_j dot d_k)/(p_j p_k).
+
+Consider an identity of two such norms as rational functions of all AP parameters. Let c_jk be the differences of the two Gram matrices, hence integers in [-2,2]. Independently scale each triple by a formal scalar lambda_i. The contributions from within a block have factor lambda_i^(-2); those from between blocks i,k have factor lambda_i^(-1) lambda_k^(-1). These Laurent monomials are distinct, so each contribution must vanish identically.
+
+Within one triple, multiplying by the product of its three moduli gives c12*r+c13*q+c23*p=0, whence c12=c23=a and c13=-2a. For two distinct blocks, the three reciprocal functions 1/(q-t),1/q,1/(q+t) are linearly independent: multiply by their product and compare coefficients of q²,qt,t². Since the block variables are independent, all nine cross-block coefficients must be zero (apply the independence first over the rational function field of the second block, then over the base field).
+
+If a nonzero within-triple difference occurs, exchange the two words if necessary to get (c12,c13,c23)=(1,-2,1). Then d3=-d1, d3'=d1', because c13=-2 is the extreme difference between two unit-vector inner products. Also d2 is perpendicular to d1 and d2'=-d1': sum the c12 and c23 equations to get d1' dot d2'=-1, and substitute back. Choose any outside row j, which is nonzero in both words. Cross-block equality for rows 1,3 implies both d1 dot d_j=0 and d1' dot d_j'=0 (add/subtract these equations). Therefore d2 dot d_j is ±1, whereas d2' dot d_j'=0, contradicting cross-block equality for row 2. Hence all c_jk vanish.
+
+Consequently for b>=2 the only symbolic norm identities are identical Gram matrices. A fixed Gram matrix of local signed coordinate unit vectors has at most eight realizations: in rank two its realizations are related by the eight signed coordinate permutations (choose an image for one unit vector, then the image of a perpendicular vector), and in rank one at most four. Each mixed displacement word corresponds to exactly one ordered mixed endpoint pair. For generic actual AP parameters this proves
+
+    K >= n²/8
+
+for arbitrary balanced masks, even if all rows are non-free. For the full masks it gives an exact count (4^g+2*2^g)/8 by counting orbits of the eight signed coordinate permutations; only the identity and the two reflections fixing a coordinate axis have fixed words. Equivalently it is the unordered-pair count for the 2^(g-1) signed-square values. The exceptional g=3 seed has one extra scalar equality, as previously demonstrated.
+
+## Generic prime realizations
+
+For each fixed b, the exceptional locus is a finite union of zero sets of nonzero polynomials in the 2b variables (clear denominators in every nonidentity). There are actual split-prime AP tuples outside that locus with arbitrarily separated blocks. Use the positive-relative-density version of Green–Tao (Theorem 1.2, *The primes contain arbitrarily long arithmetic progressions*, Annals 167 (2008), 481–547, DOI 10.4007/annals.2008.167.481, https://annals.math.princeton.edu/2008/167-2/p03) on split primes above any chosen cutoff. In each block select a sufficiently long prime AP. From its initial portion choose the index of p freely in a set of size M, and independently the positive index step t in a set of size M, with enough unused tail for r=p+2t; this gives a product grid of size M^(2b) in the variables (p,t), equivalent by an invertible affine change to (q,t). The block grids are chosen successively above the preceding block's largest prime, with any required separation. A nonzero polynomial of total degree d has at most d*M^(2b-1) zeros on such a grid (elementary induction on variables). Choose M greater than the sum of the finitely many degrees. Some tuple avoids every exceptional polynomial. This is an existence statement for generic separated prime choices; it does not impose a growing weighted mass on those generic choices. The previous weighted-mass construction needs only AP triples, not polynomial avoidance.
+
+## Exact independent symbolic census
+
+symbolic-ap.js enumerates every unit displacement word for g=3,6,9; it compares complete Gram signatures to the exact coefficients of the symbolic norm (cross-block inner products and the two reduced coefficients per AP triple). The only additional symbolic class is at g=3; none at g=6 or g=9. These finite computations check the algebraic characterization, not an empirical substitute for the proof. The previously enumerated full actual palettes at g=6,9 attain these exact generic counts. Sparse actual masks may still exploit special numerical coincidences not identities. The next viable AP route must force non-generic cross-block polynomial zeros, not just repeat the local AP identity. This ordinary proof is same-worker reviewed and not yet formalized in Lean.
