@@ -1,0 +1,123 @@
+{
+  "session_id": "sess-20261211-2304-n2xr",
+  "schema_structurally_valid": true,
+  "unfilled_template_is_rejected": true,
+  "unfilled_template_error_count": 14,
+  "required_replay_fields": [
+    "submission_repository",
+    "submission_commit",
+    "expected_clean_tree"
+  ],
+  "required_bindings": [
+    "fresh canonical base",
+    "real fork commit/tree",
+    "exact current candidate hash/blob/bytes",
+    "authenticated initial accepted receipt and artifact",
+    "observed exact-target absence and unchanged prerequisite"
+  ],
+  "non_schema_evidence_requirements": [
+    "fresh_base_observation.commit must equal upstream_base",
+    "all acceptance/freshness fields require real immutable receipt and direct Git readback",
+    "a schema-valid object alone is not acceptance or proof of freshness"
+  ],
+  "placeholder_errors": [
+    {
+      "path": [
+        "expected_clean_tree"
+      ],
+      "validator": "pattern"
+    },
+    {
+      "path": [
+        "fresh_base_observation",
+        "commit"
+      ],
+      "validator": "pattern"
+    },
+    {
+      "path": [
+        "fresh_base_observation",
+        "exact_target_absent"
+      ],
+      "validator": "const"
+    },
+    {
+      "path": [
+        "fresh_base_observation",
+        "exact_target_absent"
+      ],
+      "validator": "type"
+    },
+    {
+      "path": [
+        "fresh_base_observation",
+        "observed_utc"
+      ],
+      "validator": "pattern"
+    },
+    {
+      "path": [
+        "initial_stock_acceptance",
+        "artifact_sha256"
+      ],
+      "validator": "pattern"
+    },
+    {
+      "path": [
+        "initial_stock_acceptance",
+        "exit_code"
+      ],
+      "validator": "const"
+    },
+    {
+      "path": [
+        "initial_stock_acceptance",
+        "exit_code"
+      ],
+      "validator": "type"
+    },
+    {
+      "path": [
+        "initial_stock_acceptance",
+        "official_verdict"
+      ],
+      "validator": "const"
+    },
+    {
+      "path": [
+        "initial_stock_acceptance",
+        "receipt_sha256"
+      ],
+      "validator": "pattern"
+    },
+    {
+      "path": [
+        "initial_stock_acceptance",
+        "run_id"
+      ],
+      "validator": "type"
+    },
+    {
+      "path": [
+        "initial_stock_acceptance",
+        "worker_commit"
+      ],
+      "validator": "pattern"
+    },
+    {
+      "path": [
+        "submission_commit"
+      ],
+      "validator": "pattern"
+    },
+    {
+      "path": [
+        "upstream_base"
+      ],
+      "validator": "pattern"
+    }
+  ],
+  "no_positive_acceptance_fixture_created": true,
+  "no_source_or_active_workflow_changed": true,
+  "explicit_utc_timestamp_shape_required": true
+}
