@@ -24,21 +24,23 @@ private theorem component {e : ℕ} (he : n.factorization 53 = e) : 53^e+1 ∣ 2
 theorem lower18 {t q : ℕ} (he : n.factorization 53 = 2^18*t) (ht : Odd t)
     (prime : q.Prime) (cls : q % (3*2^(18+2)) = 1) (ret : 53^2 ∣ q+1)
     (seed : q ∣ 53^(2^18*t)+1) : 308017102849 ≤ q := by
-  refine NextSeedBounds.lower18 (Nat.prime_def.mp prime) cls ret ?_ (odd_mod ht) seed
+  refine NextSeedBounds.lower18 (q := q) (t := t)
+    (Nat.prime_def.mp prime) cls ret ?_ (odd_mod ht) seed
   intro eq
   subst q
   exact UnitaryEndpointExclusions.endpoint18_absent h unique
     ((by decide : Nat.Coprime 210817253377 2).dvd_of_dvd_mul_left
-      (seed.trans (component h unique he)))
+      (seed.trans (component h unique (e := 2^18*t) he)))
 
 theorem lower24 {t q : ℕ} (he : n.factorization 53 = 2^24*t) (ht : Odd t)
     (prime : q.Prime) (cls : q % (3*2^(24+2)) = 1) (ret : 53^2 ∣ q+1)
     (seed : q ∣ 53^(2^24*t)+1) : 49261395836929 ≤ q := by
-  refine NextSeedBounds.lower24 (Nat.prime_def.mp prime) cls ret ?_ (odd_mod ht) seed
+  refine NextSeedBounds.lower24 (q := q) (t := t)
+    (Nat.prime_def.mp prime) cls ret ?_ (odd_mod ht) seed
   intro eq
   subst q
   exact UnitaryEndpointExclusions.endpoint24_absent h unique
     ((by decide : Nat.Coprime 3453757685761 2).dvd_of_dvd_mul_left
-      (seed.trans (component h unique he)))
+      (seed.trans (component h unique (e := 2^24*t) he)))
 
 end UnitaryNextSeedBounds

@@ -1,7 +1,7 @@
 {
   "session_id": "sess-20261211-2244-a0bd",
   "ownership_commit": "d0ee176efea3486a36114f85458106dbf83d27f1",
-  "status": "SOURCE_INVENTORY_READY_PENDING_LEAN",
+  "status": "REPAIRED_SOURCE_INVENTORY_READY_FULL_REPLAY_PENDING",
   "created_utc": "2026-12-11T23:28:46.013611+00:00",
   "pinned_runtime": {
     "lean_version": "4.33.1",
@@ -981,16 +981,52 @@
       "original_repository": "tharunekam/math-work",
       "original_path": "verification/erdos1052/direct-return-bounds/session-2237/unitary/UnitaryEndpointExclusions.lean",
       "original_ref": "d0ee176efea3486a36114f85458106dbf83d27f1",
-      "git_blob": "c64f03213d630077b7fa1717b99c9f184797b401",
-      "sha256": "10c97ca6cbad6c5275f6504657b31c260b12d5dd3bab400967979102356ce250",
-      "bytes": 3630,
+      "git_blob": "7232db9c699541cef63601445c3e895c3544f562",
+      "sha256": "b1128dc5ef0f53eb7a7d5731aaf344c3b6eb49e28a384c7c9ce61343d32c0449",
+      "bytes": 4376,
       "copied_path": "lemmas/UnitaryEndpointA0bd/UnitaryEndpointExclusions.lean",
       "imports": [
         "Unitary53OddPaths",
         "SeedReturns",
         "IntermediatePrimes"
       ],
-      "source_transformation": "none; byte-identical copy",
+      "source_transformation": {
+        "kind": "proof_elaboration_repair",
+        "session": "sess-20261211-2244-a0bd",
+        "description": "The owned application copy is deliberately repaired and is not byte-identical to its historical original. Current git_blob/sha256/bytes bind the exact staged candidate; historical_source preserves the original identities.",
+        "changes": [
+          "Bridge DirectReturnSeeds.times18/times24 into the Mathlib context with symbolic multipliers before either concrete instantiation.",
+          "Provide typed symbolic modular witnesses and explicit m in the existing path-theorem applications.",
+          "Instantiate all phase helper parameters explicitly and use Nat.odd_iff.mp for the odd residue; preserve the previously accepted endpoint absence and general phase proofs."
+        ],
+        "reviews": [
+          {
+            "path": "verification/erdos1052/session-a0bd/endpoints/source-repair-review.json",
+            "sha256": "7ebf86fe80e0b879747d79d2f8fe2fd8efd5509d2a01715bcb296414b1fc069e",
+            "bytes": 4689
+          },
+          {
+            "path": "verification/erdos1052/session-a0bd/endpoints/source-repair-round2-review.json",
+            "sha256": "9d951710db475660acf65c2152035f7ac3189b04793264d00e9f067679a811d9",
+            "bytes": 3196
+          }
+        ],
+        "preserved": [
+          "All public theorem signatures and hypotheses, including Erdos1052.IsUnitaryPerfect and the full unique-53 biconditional.",
+          "Original mathematical argument, theorem scope, paths, certificates and authorship.",
+          "All compiler, warning, resource, axiom and independent-kernel gates."
+        ],
+        "development_status": {
+          "run_id": 48906473257,
+          "result": "This application compiled successfully with warnings as errors. The development run subsequently failed only at the audit module docstring and is not full acceptance.",
+          "source_commit": "afca067a4a197964b2725e62d761a33ecdbbfd1b",
+          "independent_authentication": {
+            "path": "verification/erdos1052/session-a0bd/endpoints/development/second-run/review.json",
+            "sha256": "642f97d03ed9a979c1b635a5bdd8e5ddbfd53bedb5050bd34b6660d037a7dc12",
+            "bytes": 32301
+          }
+        }
+      },
       "classification": "application",
       "historical_receipt_sha256": null,
       "import_statements": [
@@ -1018,22 +1054,60 @@
       ],
       "warning_policy": "strict -DwarningAsError=true",
       "staged_source_path": "UnitaryEndpointExclusions.lean",
-      "staged_object_path": ".lake/build/lib/lean/UnitaryEndpointExclusions.olean"
+      "staged_object_path": ".lake/build/lib/lean/UnitaryEndpointExclusions.olean",
+      "historical_source": {
+        "repository": "tharunekam/math-work",
+        "path": "verification/erdos1052/direct-return-bounds/session-2237/unitary/UnitaryEndpointExclusions.lean",
+        "ref": "d0ee176efea3486a36114f85458106dbf83d27f1",
+        "git_blob": "c64f03213d630077b7fa1717b99c9f184797b401",
+        "sha256": "10c97ca6cbad6c5275f6504657b31c260b12d5dd3bab400967979102356ce250",
+        "bytes": 3630,
+        "source_transformation": "none; byte-identical copy"
+      }
     },
     {
       "module": "UnitaryNextSeedBounds",
       "original_repository": "tharunekam/math-work",
       "original_path": "verification/erdos1052/direct-return-bounds/session-2237/unitary/UnitaryNextSeedBounds.lean",
       "original_ref": "d0ee176efea3486a36114f85458106dbf83d27f1",
-      "git_blob": "080e60908204a687ef815711b2ddeb56bde46d34",
-      "sha256": "3e0f74cb85b27ccbed080c6fc938b82223853310a9c4604c122ddee5d3f1e5cc",
-      "bytes": 1831,
+      "git_blob": "ee989a7f93dd06c6cfbd785da2371e82ccba428d",
+      "sha256": "295a1dd27ca1b1426afdd3c8c96fd6c37867ce608f1a1a88b469971fdb37d445",
+      "bytes": 1903,
       "copied_path": "lemmas/UnitaryEndpointA0bd/UnitaryNextSeedBounds.lean",
       "imports": [
         "UnitaryEndpointExclusions",
         "NextSeedBounds"
       ],
-      "source_transformation": "none; byte-identical copy",
+      "source_transformation": {
+        "kind": "proof_elaboration_repair",
+        "session": "sess-20261211-2244-a0bd",
+        "description": "The owned application copy is deliberately repaired and is not byte-identical to its historical original. Current git_blob/sha256/bytes bind the exact staged candidate; historical_source preserves the original identities.",
+        "changes": [
+          "Explicitly instantiate q and t in the two NextSeedBounds applications and e in their unitary component applications."
+        ],
+        "reviews": [
+          {
+            "path": "verification/erdos1052/session-a0bd/endpoints/source-repair-review.json",
+            "sha256": "7ebf86fe80e0b879747d79d2f8fe2fd8efd5509d2a01715bcb296414b1fc069e",
+            "bytes": 4689
+          }
+        ],
+        "preserved": [
+          "All public theorem signatures and hypotheses, including Erdos1052.IsUnitaryPerfect and the full unique-53 biconditional.",
+          "Original mathematical argument, theorem scope, paths, certificates and authorship.",
+          "All compiler, warning, resource, axiom and independent-kernel gates."
+        ],
+        "development_status": {
+          "run_id": 48906473257,
+          "result": "This application compiled successfully with warnings as errors. The development run subsequently failed only at the audit module docstring and is not full acceptance.",
+          "source_commit": "afca067a4a197964b2725e62d761a33ecdbbfd1b",
+          "independent_authentication": {
+            "path": "verification/erdos1052/session-a0bd/endpoints/development/second-run/review.json",
+            "sha256": "642f97d03ed9a979c1b635a5bdd8e5ddbfd53bedb5050bd34b6660d037a7dc12",
+            "bytes": 32301
+          }
+        }
+      },
       "classification": "application",
       "historical_receipt_sha256": null,
       "import_statements": [
@@ -1054,7 +1128,16 @@
       ],
       "warning_policy": "strict -DwarningAsError=true",
       "staged_source_path": "UnitaryNextSeedBounds.lean",
-      "staged_object_path": ".lake/build/lib/lean/UnitaryNextSeedBounds.olean"
+      "staged_object_path": ".lake/build/lib/lean/UnitaryNextSeedBounds.olean",
+      "historical_source": {
+        "repository": "tharunekam/math-work",
+        "path": "verification/erdos1052/direct-return-bounds/session-2237/unitary/UnitaryNextSeedBounds.lean",
+        "ref": "d0ee176efea3486a36114f85458106dbf83d27f1",
+        "git_blob": "080e60908204a687ef815711b2ddeb56bde46d34",
+        "sha256": "3e0f74cb85b27ccbed080c6fc938b82223853310a9c4604c122ddee5d3f1e5cc",
+        "bytes": 1831,
+        "source_transformation": "none; byte-identical copy"
+      }
     }
   ],
   "custom_topological_order": [
@@ -1168,7 +1251,7 @@
     ],
     "verified_source_hash_count": 16
   },
-  "verification_status": "No new Lean execution; exact byte/source and dependency inventory only.",
+  "verification_status": "Both repaired application modules compiled in development run48906473257; that run failed only at the audit module docstring. The audit header was repaired separately without changing any expected type or axiom command. Full 30-module, 34-command acceptance remains pending.",
   "canonical_modules": [
     {
       "module": "OMAReductions.R_Erdos1052_erdos_1052_R1",
@@ -1179,13 +1262,19 @@
       "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
       "bytes": 16852,
       "imports": [
-        "FormalConjectures.ErdosProblems.\u00ab1052\u00bb"
+        "FormalConjectures.ErdosProblems.«1052»"
       ],
       "source_transformation": "none; original source bytes staged at module.replace('.', '/')+'.lean'",
       "classification": "canonical_ancestor",
       "warning_policy": "original canonical/default (no -DwarningAsError=true override)",
       "staged_source_path": "OMAReductions/R_Erdos1052_erdos_1052_R1.lean",
-      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1.olean"
+      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1.olean",
+      "replay_ref": "c402d45437f2f11cb720807e8a6cdc48af5c9553",
+      "replay_ref_review": {
+        "path": "verification/erdos1052/session-a0bd/endpoints/current-upstream-review-0039.json",
+        "sha256": "cd60b7a113e9d3638238941ef2361f1fbb6e407afe9a45507364b193d16e6d33",
+        "bytes": 27687
+      }
     },
     {
       "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1",
@@ -1202,7 +1291,13 @@
       "classification": "canonical_ancestor",
       "warning_policy": "original canonical/default (no -DwarningAsError=true override)",
       "staged_source_path": "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1.lean",
-      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1.olean"
+      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1.olean",
+      "replay_ref": "c402d45437f2f11cb720807e8a6cdc48af5c9553",
+      "replay_ref_review": {
+        "path": "verification/erdos1052/session-a0bd/endpoints/current-upstream-review-0039.json",
+        "sha256": "cd60b7a113e9d3638238941ef2361f1fbb6e407afe9a45507364b193d16e6d33",
+        "bytes": 27687
+      }
     },
     {
       "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1",
@@ -1219,7 +1314,13 @@
       "classification": "canonical_ancestor",
       "warning_policy": "original canonical/default (no -DwarningAsError=true override)",
       "staged_source_path": "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.lean",
-      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.olean"
+      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.olean",
+      "replay_ref": "c402d45437f2f11cb720807e8a6cdc48af5c9553",
+      "replay_ref_review": {
+        "path": "verification/erdos1052/session-a0bd/endpoints/current-upstream-review-0039.json",
+        "sha256": "cd60b7a113e9d3638238941ef2361f1fbb6e407afe9a45507364b193d16e6d33",
+        "bytes": 27687
+      }
     },
     {
       "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1",
@@ -1236,7 +1337,13 @@
       "classification": "canonical_ancestor",
       "warning_policy": "original canonical/default (no -DwarningAsError=true override)",
       "staged_source_path": "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1.lean",
-      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1.olean"
+      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1.olean",
+      "replay_ref": "c402d45437f2f11cb720807e8a6cdc48af5c9553",
+      "replay_ref_review": {
+        "path": "verification/erdos1052/session-a0bd/endpoints/current-upstream-review-0039.json",
+        "sha256": "cd60b7a113e9d3638238941ef2361f1fbb6e407afe9a45507364b193d16e6d33",
+        "bytes": 27687
+      }
     },
     {
       "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1",
@@ -1253,7 +1360,13 @@
       "classification": "canonical_ancestor",
       "warning_policy": "original canonical/default (no -DwarningAsError=true override)",
       "staged_source_path": "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1.lean",
-      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1.olean"
+      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1.olean",
+      "replay_ref": "c402d45437f2f11cb720807e8a6cdc48af5c9553",
+      "replay_ref_review": {
+        "path": "verification/erdos1052/session-a0bd/endpoints/current-upstream-review-0039.json",
+        "sha256": "cd60b7a113e9d3638238941ef2361f1fbb6e407afe9a45507364b193d16e6d33",
+        "bytes": 27687
+      }
     },
     {
       "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1",
@@ -1270,7 +1383,13 @@
       "classification": "canonical_ancestor",
       "warning_policy": "original canonical/default (no -DwarningAsError=true override)",
       "staged_source_path": "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1.lean",
-      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1.olean"
+      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1.olean",
+      "replay_ref": "c402d45437f2f11cb720807e8a6cdc48af5c9553",
+      "replay_ref_review": {
+        "path": "verification/erdos1052/session-a0bd/endpoints/current-upstream-review-0039.json",
+        "sha256": "cd60b7a113e9d3638238941ef2361f1fbb6e407afe9a45507364b193d16e6d33",
+        "bytes": 27687
+      }
     },
     {
       "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1",
@@ -1288,7 +1407,13 @@
       "classification": "canonical_ancestor",
       "warning_policy": "original canonical/default (no -DwarningAsError=true override)",
       "staged_source_path": "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1.lean",
-      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1.olean"
+      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1.olean",
+      "replay_ref": "c402d45437f2f11cb720807e8a6cdc48af5c9553",
+      "replay_ref_review": {
+        "path": "verification/erdos1052/session-a0bd/endpoints/current-upstream-review-0039.json",
+        "sha256": "cd60b7a113e9d3638238941ef2361f1fbb6e407afe9a45507364b193d16e6d33",
+        "bytes": 27687
+      }
     },
     {
       "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3",
@@ -1305,7 +1430,13 @@
       "classification": "canonical_ancestor",
       "warning_policy": "original canonical/default (no -DwarningAsError=true override)",
       "staged_source_path": "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3.lean",
-      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3.olean"
+      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3.olean",
+      "replay_ref": "c402d45437f2f11cb720807e8a6cdc48af5c9553",
+      "replay_ref_review": {
+        "path": "verification/erdos1052/session-a0bd/endpoints/current-upstream-review-0039.json",
+        "sha256": "cd60b7a113e9d3638238941ef2361f1fbb6e407afe9a45507364b193d16e6d33",
+        "bytes": 27687
+      }
     },
     {
       "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1",
@@ -1322,11 +1453,17 @@
       "classification": "canonical_ancestor",
       "warning_policy": "original canonical/default (no -DwarningAsError=true override)",
       "staged_source_path": "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1.lean",
-      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1.olean"
+      "staged_object_path": ".lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1.olean",
+      "replay_ref": "c402d45437f2f11cb720807e8a6cdc48af5c9553",
+      "replay_ref_review": {
+        "path": "verification/erdos1052/session-a0bd/endpoints/current-upstream-review-0039.json",
+        "sha256": "cd60b7a113e9d3638238941ef2361f1fbb6e407afe9a45507364b193d16e6d33",
+        "bytes": 27687
+      }
     }
   ],
   "formal_source": {
-    "module": "FormalConjectures.ErdosProblems.\u00ab1052\u00bb",
+    "module": "FormalConjectures.ErdosProblems.«1052»",
     "original_repository": "google-deepmind/formal-conjectures",
     "original_path": "FormalConjectures/ErdosProblems/1052.lean",
     "original_ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
@@ -1339,7 +1476,7 @@
     "build_command": [
       "lake",
       "build",
-      "FormalConjectures.ErdosProblems.\u00ab1052\u00bb"
+      "FormalConjectures.ErdosProblems.«1052»"
     ]
   },
   "original_drivers": [
@@ -1409,7 +1546,7 @@
     "UnitaryNextSeedBounds"
   ],
   "external_imports": [
-    "FormalConjectures.ErdosProblems.\u00ab1052\u00bb",
+    "FormalConjectures.ErdosProblems.«1052»",
     "Init.ByCases",
     "Init.Data.Fin",
     "Init.Data.Fin.Lemmas",
@@ -1430,20 +1567,20 @@
   "required_build_first": [
     "lake",
     "build",
-    "FormalConjectures.ErdosProblems.\u00ab1052\u00bb"
+    "FormalConjectures.ErdosProblems.«1052»"
   ],
   "staging_recipe": {
     "source_rewrites": [],
-    "description": "Copy original UTF-8 Git blob bytes verbatim; only map registered reduction filenames to their already-declared Lean module paths. Do not rewrite imports, namespaces, predicates, theorem types, options, or source comments.",
+    "description": "Stage the frozen current source bytes verbatim, with no runtime source rewrites. Nineteen custom dependencies and all nine canonical ancestors retain their historical bytes. The two application copies have explicit proof-elaboration repairs documented in source_transformation and historical_source; their current identities, not the historical hashes, authenticate staging. Map canonical filenames only to their already-declared Lean module paths.",
     "custom_mapping": "<module>.lean",
     "canonical_mapping": "OMAReductions/R_<problem-id with dots replaced by underscores>.lean",
     "input_authentication": [
-      "Read immutable Git source path/ref, independently calculate git blob SHA-1 and SHA-256 of original bytes.",
-      "Require equality to the original workflow pins or historical core receipt before copy.",
-      "Require identical source hashes after copy and before compiling."
+      "Independently calculate Git blob SHA-1, SHA-256 and bytes of each source; preserve immutable original path/ref and historical identities.",
+      "For unchanged inputs, require equality to the original workflow pins or historical core receipt. For the two repaired application copies, require equality to the explicitly reviewed current source identities and retain their historical identities separately.",
+      "Require current request/inventory identities to match each other and the exact bytes before compiling. No source, import, namespace, predicate or option rewrite occurs during staging."
     ],
     "linux_compilation": [
-      "lake build FormalConjectures.ErdosProblems.\u00ab1052\u00bb",
+      "lake build FormalConjectures.ErdosProblems.«1052»",
       "lake env lean -j1 -DElab.async=false <warning-policy flags> -o .lake/build/lib/lean/<module path>.olean <module path>.lean"
     ],
     "warning_policy": "Arithmetic core and both applications strictly use -DwarningAsError=true; canonical ancestors and original W154 imports retain the original workflow default policy. Record their diagnostics explicitly. No candidate-warning waiver.",
@@ -1465,7 +1602,62 @@
         "UnitaryNextSeedBounds"
       ]
     ],
-    "additional_gate": "Fresh import of independently restated eight target types and eight named standard-only axiom reports."
+    "additional_gate": "Fresh import of independently restated eight target types and eight named standard-only axiom reports.",
+    "pre_staging_application_repairs": [
+      {
+        "module": "UnitaryEndpointExclusions",
+        "historical_source": {
+          "repository": "tharunekam/math-work",
+          "path": "verification/erdos1052/direct-return-bounds/session-2237/unitary/UnitaryEndpointExclusions.lean",
+          "ref": "d0ee176efea3486a36114f85458106dbf83d27f1",
+          "git_blob": "c64f03213d630077b7fa1717b99c9f184797b401",
+          "sha256": "10c97ca6cbad6c5275f6504657b31c260b12d5dd3bab400967979102356ce250",
+          "bytes": 3630,
+          "source_transformation": "none; byte-identical copy"
+        },
+        "current_source": {
+          "git_blob": "7232db9c699541cef63601445c3e895c3544f562",
+          "sha256": "b1128dc5ef0f53eb7a7d5731aaf344c3b6eb49e28a384c7c9ce61343d32c0449",
+          "bytes": 4376
+        },
+        "reviews": [
+          {
+            "path": "verification/erdos1052/session-a0bd/endpoints/source-repair-review.json",
+            "sha256": "7ebf86fe80e0b879747d79d2f8fe2fd8efd5509d2a01715bcb296414b1fc069e",
+            "bytes": 4689
+          },
+          {
+            "path": "verification/erdos1052/session-a0bd/endpoints/source-repair-round2-review.json",
+            "sha256": "9d951710db475660acf65c2152035f7ac3189b04793264d00e9f067679a811d9",
+            "bytes": 3196
+          }
+        ]
+      },
+      {
+        "module": "UnitaryNextSeedBounds",
+        "historical_source": {
+          "repository": "tharunekam/math-work",
+          "path": "verification/erdos1052/direct-return-bounds/session-2237/unitary/UnitaryNextSeedBounds.lean",
+          "ref": "d0ee176efea3486a36114f85458106dbf83d27f1",
+          "git_blob": "080e60908204a687ef815711b2ddeb56bde46d34",
+          "sha256": "3e0f74cb85b27ccbed080c6fc938b82223853310a9c4604c122ddee5d3f1e5cc",
+          "bytes": 1831,
+          "source_transformation": "none; byte-identical copy"
+        },
+        "current_source": {
+          "git_blob": "ee989a7f93dd06c6cfbd785da2371e82ccba428d",
+          "sha256": "295a1dd27ca1b1426afdd3c8c96fd6c37867ce608f1a1a88b469971fdb37d445",
+          "bytes": 1903
+        },
+        "reviews": [
+          {
+            "path": "verification/erdos1052/session-a0bd/endpoints/source-repair-review.json",
+            "sha256": "7ebf86fe80e0b879747d79d2f8fe2fd8efd5509d2a01715bcb296414b1fc069e",
+            "bytes": 4689
+          }
+        ]
+      }
+    ]
   },
   "original_windows_release": {
     "url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip",
@@ -1495,12 +1687,49 @@
     "failed_run": 48899637618,
     "failed_head": "479c1d8379a507f2057f6cebffd154b433c3b420",
     "original_target": "FormalConjectures.ErdosProblems.1052",
-    "correct_target": "FormalConjectures.ErdosProblems.\u00ab1052\u00bb",
+    "correct_target": "FormalConjectures.ErdosProblems.«1052»",
     "reason": "Lean String.toName maps a bare numeric component to Name.num and a quoted component to Name.str; the actual module uses the string component1052. File paths and all proof/source hashes are unchanged.",
     "pinned_lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
     "name_parser_blob": "201680de486432949cac7a2da67f00faabd021da",
     "lake_cli_blob": "273a5eb58721bb87d70c485ffed9ab064c4e7e4a",
     "lake_name_util_blob": "c2c70cb49e3c18895b85399cc4d58886bbc12073",
     "successful_precedent_run": 48893127142
+  },
+  "updated_utc": "2026-12-12T00:44:41.459799+00:00",
+  "source_identity_semantics": "git_blob, sha256 and bytes authenticate the exact source staged for this replay. original_repository/path/ref retain historical provenance. Each repaired application additionally preserves its original git_blob/sha256/bytes under historical_source and records the actual source_transformation.",
+  "prior_inventory": {
+    "sha256": "6418c64810ea6017f5737b432e5c6b3cc0474e039a661c1830ef613faaaa9f4e",
+    "bytes": 53640,
+    "status": "SOURCE_INVENTORY_READY_PENDING_LEAN",
+    "preserved_as_historical_binding": true
+  },
+  "canonical_replay": {
+    "previous_request_ref": "3d9431fe7cbe186d3e91a5db124e497763731411",
+    "current_ref": "c402d45437f2f11cb720807e8a6cdc48af5c9553",
+    "all_nine_source_blobs_unchanged": true,
+    "review": {
+      "path": "verification/erdos1052/session-a0bd/endpoints/current-upstream-review-0039.json",
+      "sha256": "cd60b7a113e9d3638238941ef2361f1fbb6e407afe9a45507364b193d16e6d33",
+      "bytes": 27687
+    },
+    "intermediate_reviewed_ref": "a158fdfcf8ef144ef4f1023e978ccc86233e8d9a",
+    "intermediate_review": {
+      "path": "verification/erdos1052/session-a0bd/endpoints/current-upstream-review.json",
+      "sha256": "a500ee3db8bb5e60ecd5052ea40b1bf25cae2f24342f514ea2459535d3364e0c",
+      "bytes": 18678
+    }
+  },
+  "type_audit_repair": {
+    "path": "verification/erdos1052/session-a0bd/endpoints/type-audit.lean",
+    "historical_sha256": "3cbb9076a644e253e36590a745ebf888b5b7cd9d6683bf0143f7c2a9168864eb",
+    "historical_bytes": 2983,
+    "sha256": "64c5677632c705ab078c8ed1d8e226b654613a8bd50c3a9e738b5e4fcd6ea22b",
+    "bytes": 2984,
+    "source_transformation": "Insert one ! in the existing header opener to make a required Lean module docstring. All eight independently restated types and eight named axiom commands are unchanged.",
+    "review": {
+      "path": "verification/erdos1052/session-a0bd/endpoints/audit-docstring-repair-review.json",
+      "sha256": "8c42e7eeb85d3e1ffefc74fc4e3930df62685002d75e41ff1449cabfb4647dba",
+      "bytes": 524
+    }
   }
 }
