@@ -1,0 +1,11 @@
+--- original/W406/Subset61.lean
++++ lemmas/E1052Outer61N2xr/Outer61Subset.lean
+@@ -645,7 +645,7 @@
+   exact (of_decide_eq_true result) hlo exc
+ 
+ private abbrev ok (i : ℕ) : Prop :=
+-  0 < level i ∧ (∀ j∈kids i, j<i ∧ level j+1=level i) ∧
++  0 < level i ∧ (∀ j∈kids i, j < i ∧ level j+1=level i) ∧
+   (if cutoff i=0 then 2*(3*∏f∈primes i,f) ≤ scale i else
+    scanFlags i ∧ scalar i ∧ mersenne i ∧ specialScan i=true ∧ priceScan i=true ∧ edgeScan i=true)
+ private abbrev dOk (i : ℕ) : Decidable (ok i) := by

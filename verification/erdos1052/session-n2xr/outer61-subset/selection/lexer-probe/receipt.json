@@ -1,0 +1,61 @@
+{
+  "observed_utc": "2026-12-12T02:22:35.864282+00:00",
+  "session": "sess-20261211-2304-n2xr",
+  "scope": "Minimal lexical demonstration only. Full source/parent unchanged and not compiled. Standard notation registers the same <i token and precedence as pinned Mathlib notation3; fake RHS is Nat.lt, irrelevant to tokenization.",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "pinned_mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "pinned_mathlib_path": "Mathlib/Order/InitialSeg.lean",
+  "pinned_mathlib_blob": "cdceff71584bf15b75a4318288a8b8f088ad9d7d",
+  "notation": "notation3:25 \u03b1:24 \" <i \" \u03b2:25 => @PrincipalSeg \u03b1 \u03b2 (\u00b7 < \u00b7) (\u00b7 < \u00b7)",
+  "cases": [
+    {
+      "name": "without_conflicting_token",
+      "source_file": "/workspace/scratch/68e06c5b6da3/math-work/verification/session-n2xr/fleet/outer61-audit/parser-probe/without_conflicting_token.lean",
+      "source_sha256": "9d17d0ae220a090ed44964143d80a6f2ea0a93633a1cbe463be30cffe37ca353",
+      "command": [
+        "/workspace/scratch/68e06c5b6da3/lean-runtime/bin/lean",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "--stdin"
+      ],
+      "stdin_source": "import Init\nnamespace Outer61LexicalProbe\nprivate def level (i : Nat) := i + 1\nprivate def kids (_ : Nat) : List Nat := []\nprivate abbrev ok (i : Nat) : Prop :=\n  0 < level i \u2227 (\u2200 j\u2208kids i, j<i \u2227 level j+1=level i) \u2227\n  True\nend Outer61LexicalProbe\n",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "name": "with_conflicting_token",
+      "source_file": "/workspace/scratch/68e06c5b6da3/math-work/verification/session-n2xr/fleet/outer61-audit/parser-probe/with_conflicting_token.lean",
+      "source_sha256": "08f6bc760159a6f5cbaad157ec4300c0bd189384892ef3039333eff30c77040a",
+      "command": [
+        "/workspace/scratch/68e06c5b6da3/lean-runtime/bin/lean",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "--stdin"
+      ],
+      "stdin_source": "import Init\nnamespace Outer61LexicalProbe\nprivate def level (i : Nat) := i + 1\nprivate def kids (_ : Nat) : List Nat := []\nnotation:25 a:24 \" <i \" b:25 => Nat.lt a b\nprivate abbrev ok (i : Nat) : Prop :=\n  0 < level i \u2227 (\u2200 j\u2208kids i, j<i \u2227 level j+1=level i) \u2227\n  True\nend Outer61LexicalProbe\n",
+      "exit_code": 1,
+      "stdout": "<stdin>:7:32: error: unexpected token '\u2227'; expected term\n",
+      "stderr": "",
+      "expected_exit": 1
+    },
+    {
+      "name": "with_token_and_spaces",
+      "source_file": "/workspace/scratch/68e06c5b6da3/math-work/verification/session-n2xr/fleet/outer61-audit/parser-probe/with_token_and_spaces.lean",
+      "source_sha256": "367485a5e8aa7b5d7f8c26a15e2bb9abf73f9426a08f11fdbbfd4bc45cd538bb",
+      "command": [
+        "/workspace/scratch/68e06c5b6da3/lean-runtime/bin/lean",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "--stdin"
+      ],
+      "stdin_source": "import Init\nnamespace Outer61LexicalProbe\nprivate def level (i : Nat) := i + 1\nprivate def kids (_ : Nat) : List Nat := []\nnotation:25 a:24 \" <i \" b:25 => Nat.lt a b\nprivate abbrev ok (i : Nat) : Prop :=\n  0 < level i \u2227 (\u2200 j\u2208kids i, j < i \u2227 level j+1=level i) \u2227\n  True\nend Outer61LexicalProbe\n",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "expected_exit": 0
+    }
+  ]
+}

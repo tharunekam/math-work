@@ -1,0 +1,131 @@
+{
+  "session": "sess-20261211-2304-n2xr",
+  "kind": "READ_ONLY_OUTER61_LEXICAL_REPAIR_ELIGIBILITY",
+  "observed_utc": "2026-12-12T02:23:28.859Z",
+  "recommendation": "Eligible for a narrow root-owned syntax repair and fresh verification, subject to immediate atomic ownership and bounded priority limitations. No full acceptance is claimed.",
+  "remote_mutations": [],
+  "candidate_edits": [],
+  "full_proof_tests": [],
+  "source": {
+    "repository": "tharunekam/math-work",
+    "ref": "362ada8932856f92ca3e04ffb88347fb6307f43b",
+    "path": "research/math-fleet/workers/w406/positive/fallback/separate-rows/subset-pruning/Subset61.lean",
+    "git_blob": "1018955de219b5e505dde4a9f782dcdc01ff3a71",
+    "sha256": "2b09476db38312d3d2919c0f444b5205c4c10165fa9211e4e1a46447f8440d52",
+    "bytes": 457494,
+    "local_path": "/workspace/scratch/68e06c5b6da3/math-work/verification/session-n2xr/fleet/outer61-audit/snapshot/Subset61.lean",
+    "textual_sorry": 0,
+    "textual_admit": 0,
+    "textual_axiom": 0,
+    "certificate_rows": 2926
+  },
+  "target": {
+    "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.lean",
+    "theorem": "OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1.H2",
+    "witness": "has 45 61 2 33554432 {13,19,43,61}",
+    "parent_blob": "a85f570615805b4f734d39b1c2969d3d8f81d114",
+    "parent_sha256": "543d1364b0a4daab0a494fbdac997ac45070211c92eb01c2adbbc0e1f04d5d25",
+    "parent_local_path": "/workspace/scratch/68e06c5b6da3/math-work/verification/session-n2xr/fleet/outer61-audit/snapshot/RegisteredParent.lean",
+    "parent_definition": "Identical registered H2 witness family, level45, prime61, exponent2, denominator33554432 and seed {13,19,43,61}; all recurrence constraints retained.",
+    "canonical_checked": "16daed3e3e5b9e777137c2bda3deee649cb4c53a",
+    "canonical_target_http": 404
+  },
+  "failure": {
+    "stock_run": 47860483246,
+    "stock_job": 146772933733,
+    "worker": "6beacf5f42bcd49cc8edfb1acbcbb3e8d39b0d92",
+    "receipt_blob": "175bf41b11a42500ac2999c1d28d5dcae5e281db",
+    "verdict": "rejected: does not compile",
+    "lean_seconds": 6.6,
+    "stock_log_limitation": "Original stock verdict includes only its final 6000 diagnostic characters. Original ZIP has no complete initial submission stdout, so the exact first original full-file error is not directly observed.",
+    "retained_error": "Tactic decide failed for decide (ok i) = true; Decidable instance does not reduce; c49 reaches maxErrors100.",
+    "artifact": {
+      "id": 16166696568,
+      "bytes": 66431,
+      "sha256": "78b3d59c6b4b37061869ded19fd5836fe577f05567713a1b0e6ba5783e3ff441",
+      "local_path": "original-stock-47860483246.zip",
+      "index": "original-stock-index.json"
+    }
+  },
+  "direct_diagnostic": {
+    "run": 47783638318,
+    "job": 146508369342,
+    "source_commit": "df9d6a08d47c66a933f550f736f78acf4aa09eae",
+    "source_blob": "73d5d5d2b00f1f98dc9aa7f1d18a72d9ea922a8f",
+    "observed_parser_error": "RowsProbe.lean:108:32: unexpected token '∧'; expected term",
+    "observed_dOk": "fun i => id sorry",
+    "other_observed_errors": "dspecial/dprice/dedge semireducible-class-definition warnings become errors in this old probe. Full Subset61 already uses abbrev for its dspecial and dOk.",
+    "relation": "RowsProbe uses the identical schedule expression; the pinned minimal probe reproduces its exact column32 parser error."
+  },
+  "new_repair": {
+    "line": 648,
+    "from": "j<i",
+    "to": "j < i",
+    "occurrences": 1,
+    "expected_byte_delta": 2,
+    "mechanism": "Mathlib registers <i as a single token denoting a principal segment. The unspaced characters j<i are read as lhs j followed by this token; the next conjunction arrives where the principal-segment right operand is required.",
+    "mathlib": {
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "Mathlib/Order/InitialSeg.lean",
+      "blob": "cdceff71584bf15b75a4318288a8b8f088ad9d7d",
+      "notation": "notation3:25 α:24 \" <i \" β:25 => @PrincipalSeg α β (· < ·)",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Order/InitialSeg.lean"
+    },
+    "lean_parser": {
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "path": "src/Lean/Parser/Basic.lean",
+      "blob": "3825f827390f270667bcd7bdc0b5f9c353867a36",
+      "token_lookup": "c.tokens.matchPrefix",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Parser/Basic.lean"
+    },
+    "minimal_probe": "parser-probe/receipt.json",
+    "minimal_probe_sha256": "1326b221f37aebab9b34540d4d262b7e1f151fcd3fbc6ce57b7bacad788ed622",
+    "matrix": [
+      [
+        "without token",
+        0
+      ],
+      [
+        "same token and original whitespace",
+        1
+      ],
+      [
+        "same token and j < i",
+        0
+      ]
+    ],
+    "proof_preservation": "Do not alter certificate words/dictionaries, price/edge checks, hypotheses, final signature, checker or resource limits. The full candidate remains untouched.",
+    "novelty": "No whitespace-token repair was found in the immutable W406 handoff. This addresses a specific lexical error before row decisions and is distinct from repeated timeout/OOM variants."
+  },
+  "ownership": {
+    "current_ledger_read": "c1f2679cd50ff1d3a6f776697ec5c36d4195ac80",
+    "ledger_blob": "a227a2a723237e9d7b16a0a0d31a0ecf40f6a785",
+    "exact_outer61_claim_matches": 0,
+    "W406_branch_last_known": "362ada8932856f92ca3e04ffb88347fb6307f43b",
+    "W406_last_commit_utc": "2026-12-08T15:22:34Z",
+    "disjoint_ced9_f2f3_registered_target": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.H3",
+    "all_named_active_scopes_preserved": true,
+    "our_claim_acquired": false,
+    "requirement": "Root must use latest shared-ledger CAS and immediate readback before editing or compiling the full source."
+  },
+  "priority": {
+    "previous_native_queue": "2026-12-12T02:14:18.962846Z",
+    "live_signed_empty": true,
+    "pending_as_of": "2026-12-12T02:04:36.488Z",
+    "pending_empty": true,
+    "fresh_PR_window": "154 selected PRs /51authors updated after pending snapshot",
+    "accessible_PRs": 153,
+    "checked_filenames": 271,
+    "stable_heads_and_changed_files": true,
+    "huge_PR": {
+      "number": 261717,
+      "repo": "charlesbreeze/open-math-agents",
+      "head": "d8776cdff34a239e4a1a58c29ee11f357bfc96d8",
+      "target_and_22_ancestor_paths_http": 404,
+      "head_recheck_utc": "2026-12-12T02:23:28.859Z",
+      "limitation": "Full metadata/changed_files unavailable with HTTP422 too many files changed; immutable exact-path lookups used instead."
+    },
+    "limitation": "Older unseen open batch PRs and filings after roster observation are outside the bounded direct audit; full global all-author absence is not certified.",
+    "child_evidence_directory": "../outer61-priority/"
+  }
+}
