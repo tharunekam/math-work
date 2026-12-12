@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "Registry revision 6438 confirms live G23 same designated label; expiry 2026-12-12T03:20:22.047880Z; request stock-planner heartbeat for new verified checkpoint.",
+  "coordination": "Registry revision 6452 confirms live G23 same designated label; expiry 2026-12-12T04:22:54.527338Z; request stock-planner heartbeat for new verified checkpoint.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2054,6 +2054,22 @@
       "source_blob": "b4d216ac18f91de449be45aecb9344326bb7079b",
       "source_sha256": "028e834a6f61023e5cdb4be7a8f2285c6bc1088b24b5d5482cf2b7a3a3c0c140",
       "scope": "Unpartitioned actual leaves: any selected whole regular L-components of common original degree k, no original edges between distinct leave-degree types; exact exterior common-neighbor ledger. N in d^2+-Bd, e<=Cd, d>=16(B+C+2) forces b<=2C^2, minority vertices have >=d-2B-3C-1 exterior neighbors. Fixed-offset N=(d+j)^2+floor((d+j)/2)+eta, selected original degree d: each L component size>=floor(d/2), so all selected components same leave degree under stated threshold. No packing assumption, actual seven-vertex mixed positive control. Finite rectangular block-zero and group-squares theorem plus scalar auxiliaries accepted; full graph theorem and midband corollary mathematical. Root open."
+    },
+    "g23_perron_leave_transport": {
+      "proof": "a25527ebd3bf30d96cec39046a1285e8baa523d2",
+      "proof_path": "research/math-fleet/workers/w9061569/perron_leave_transport.md",
+      "lean_source": "04e79821f6a35a1e2165a109e2ac2799d56df8de",
+      "workflow": "afa96af4672754423b2ada102a3b50f25a8b4884",
+      "checker_run": 48926502935,
+      "job": 150478181984,
+      "status": "success",
+      "declarations": 5,
+      "source_blob": "552b22a2973ee65332de6f190c8ef829d9e36bad",
+      "source_sha256": "80c001d627659509a174978987a72258f22ed4aa2a6b552a33af3a5aa52d30b8",
+      "receipt_commit": "8425a5a3c672ec444f579e3018f512d69213a309",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/perron-and-historical-receipts.json",
+      "original_ten_revalidated": true,
+      "scope": "Nonregular whole leave components of common original degree: weighted Perron commutator and block zero for unequal radii, inverse radius ordering for separated degree ranges, positive block and primitive-height corollaries. Near-square exterior pair cap b<=3e^2/(2d^2), allows e up to d^2/32. Fixed-offset min-degree midband all selected components share exact Perron radius if 4e^2<=d^3 at stated threshold; asymptotic second-radius requirement e>=(1/sqrt(2)-o(1))d^(3/2). Maximal-radius case bounds higher-degree vertices via |T|d(d+1)<=e(e-1). Actual K2,4 nonregular homogeneous component and isolated same-degree control. No universal forbidden orders."
     }
   },
   "results": [
@@ -2557,9 +2573,34 @@
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/mixed-component-and-historical-receipts.json",
       "receipt_commit": "c3896570e380b906c0a1db3eddd74cb9320051c5",
       "original_ten_revalidated": true
+    },
+    "g23_perron_leave_transport": {
+      "checker_run": 48926502935,
+      "job": 150478181984,
+      "status": "success",
+      "declarations": 5,
+      "source_commit": "afa96af4672754423b2ada102a3b50f25a8b4884",
+      "source_blob": "552b22a2973ee65332de6f190c8ef829d9e36bad",
+      "source_sha256": "80c001d627659509a174978987a72258f22ed4aa2a6b552a33af3a5aa52d30b8",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        "PerronLeaveTransport.olean",
+        "PerronLeaveTransport.lean"
+      ],
+      "allowed_axioms_only": true,
+      "exit_code": 0,
+      "receipt_commit": "8425a5a3c672ec444f579e3018f512d69213a309",
+      "original_ten_revalidated": true,
+      "graph_level": "Full graph extraction/Perron-Frobenius, asymptotic and maximal-radius corollaries mathematical; weighted finite sum and four scalar/positivity auxiliaries formalized."
     }
   },
-  "next_action": "Do not replay mixed-component theorem or d=12 boundary. Seek structural control of the exceptional set E (mixed-original-degree or nonregular leave components), or use label and exterior pair capacity to sharpen h>=3 packing exclusions; unrestricted regular witnesses remain unresolved. No canonical filing absent exact root proof.",
+  "next_action": "Do not replay G23 Perron radius separation or previous packing bounds. Seek new constraints for equal-radius nonregular monochromatic components (primitive eigenvector height, quotient trace and exterior rank) or components containing multiple original degree types. Unrestricted regular witnesses still unresolved. Exact root not yet proven. Do not file auxiliary as root.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2854,8 +2895,8 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "New unrestricted mixed regular-leave component quadratic minority theorem and fixed-offset equality of selected min-degree leave types; arbitrary-hole clean cross-cell extension and clean clique exterior capacity. Saturated two-hole d>=12 excluded previously. Root open.",
-  "most_recent_pinned_check": 48921116504,
+  "current_scope": "Nonregular whole leave components of common original degree: weighted Perron commutator and block zero for unequal radii, inverse radius ordering for separated degree ranges, positive block and primitive-height corollaries. Near-square exterior pair cap b<=3e^2/(2d^2), allows e up to d^2/32. Fixed-offset min-degree midband all selected components share exact Perron radius if 4e^2<=d^3 at stated threshold; asymptotic second-radius requirement e>=(1/sqrt(2)-o(1))d^(3/2). Maximal-radius case bounds higher-degree vertices via |T|d(d+1)<=e(e-1). Actual K2,4 nonregular homogeneous component and isolated same-degree control. No universal forbidden orders.",
+  "most_recent_pinned_check": 48926502935,
   "publication_reconciliation_latest": {
     "root": "Fresh public problem open, exact signature read, canonical main root proof path returned 404.",
     "h2": {
@@ -2880,7 +2921,7 @@
     },
     "w121": "Actual owner 47718911940 compile failure/archive success, independent 47718378237 compile success. Read-only.",
     "signed_api": "Both signed submission endpoints inaccessible via web; H2 and replacement H3 current canonical bytes match immutable landings, receipt 36646 tharunekam and 50306 Cameron-Lyons confirmed from actual immutable commit messages. W103 PR328 merged; W121 owner compile failure/archive success, independent compile success. Read-only; no duplicate filing.",
-    "attempt_current": "Canonical root missing, public root open; both 1052 canonical byte comparisons successful, landing attribution checked, W103 merged, W121 existing runs inspected. No changes to publication dispositions."
+    "attempt_current": "Root public problem open with exact signature, canonical root path 404; H2/H3 canonical byte hashes matched immutable landing blobs, W103 PR328 merged, W121 owner compile failure/archive success and independent compile success. Both signed API reads inaccessible. No duplicate filing or competing lease acquisition."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -3717,6 +3758,35 @@
       "strict_pair_improvements": 15040,
       "midband_profiles": 16160,
       "scope": "Genuine seven-vertex mixed-degree leave control, plus exact scalar profiles. Both archived sources/results match local Git blobs."
+    },
+    "g23_perron_leave_transport": {
+      "passed": true,
+      "repeat_byte_identical": true,
+      "command": "python perron_leave_audit.py | cmp - perron_leave_audit.json",
+      "source_commit": "b37ab2c5ddaba831d86be063ea6a3fbdf5769295",
+      "result_commit": "2f824b2607e7f5999cbdfc2c1507fef3b108b6ae",
+      "source_blob": "7aec6b21bc5fc43893c84e62ba5d0dfa78eb93ee",
+      "result_blob": "a550653038258013fbf1ba382eb852676f24ffdd",
+      "source_sha256": "d16db0c6aa08cca1b92082a61e771e1861364020e46810d426b31632611c1734",
+      "result_sha256": "584f506077c7ed40f411138ea3552a95462b4fc61502a2363c70f3dd453ad3a0",
+      "genuine_graphs": 141,
+      "commutator_entries": 8443,
+      "leave_components": 200,
+      "nonregular_leave_components": 105,
+      "nonregular_homogeneous_components": 2,
+      "integer_perron_weighted_ledgers": 89,
+      "positive_or_negative_weighted_ledgers": 15,
+      "equal_original_degree_pairs": 52,
+      "distinct_radius_zero_blocks": 3,
+      "nonregular_distinct_radius_zero_blocks": 1,
+      "separated_original_degree_pairs": 37,
+      "strict_inverse_radius_pairs": 14,
+      "strict_nonregular_ordering_pairs": 9,
+      "spectral_group_ledgers": 62,
+      "midband_profiles": 6060,
+      "nontrivial_superlinear_exception_profiles": 3030,
+      "strict_pair_budget_improvements": 5050,
+      "scope": "Exact characteristic-polynomial real roots and integer arithmetic. Added deterministic greedy actual 8- and 9-vertex graphs after initial atlas-only audit lacked nonregular homogeneous controls. No nonregular equal-radius nonzero block control; primitive-height checks on regular cases only. Scalar profiles not graph realizations. Archived source and result blobs match local."
     }
   }
 }
