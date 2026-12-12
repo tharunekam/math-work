@@ -1,0 +1,66 @@
+--- auth/audit_artifact.py@cb0cef63
++++ native-prefix-fix-v2/audit_artifact.template.py
+@@ -15,16 +15,17 @@
+ import zipfile
+ 
+ 
+-RUN = 48927655229
++RUN = 0
+ ATTEMPT = 1
+-HEAD = "ace555e7ad78ce0b9d2025b13e1110d0c7f396b2"
++HEAD = "0000000000000000000000000000000000000000"
+ WORKFLOW = 450683867
+-JOB = 150481961683
++JOB = 0
+ SESSION = "sess-20261211-2304-n2xr"
+ BRANCH = "swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2"
+ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
++NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*")
+ PINS = {
+-    "source-check.py": "e448796808f2021c21bd1be38839eaceddef00062f41e16e174cd932bdf2faf8",
++    "source-check.py": "883173983df1491ab361b856927306990c03417d5b51260fb5d2ecf41ac010ee",
+     "source-request.json": "581eb089ed553346914a306dd22a4d884a5d3114919d94ab23bb5fcc1084311f",
+     "source-workflow.yml": "35490fd5fdeabda4ee9acf9311a039015c7be3a2811b69b395b6f5ea137d0ac0",
+     "formal-lakefile.toml": "738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c",
+@@ -385,6 +386,30 @@
+                 for dep in expected_modules:
+                     stock_module(dep, state["modules"][dep["module"]])
+ 
++            canonical = request["canonical"]
++            canonical_modules = {row["module"] for row in canonical}
++            candidate_modules = {row["module"] for row in stages} | {request["audit"]["module"]}
++            need(len(canonical) == len(canonical_modules) == 6
++                 and canonical_modules.isdisjoint(candidate_modules),
++                 "Canonical/candidate native module overlap or wrong ancestor inventory")
++            seeded = summary["native_canonical_inputs"]
++            need(set(seeded) == canonical_modules, "Wrong seeded canonical object inventory")
++            for row in canonical:
++                module = row["module"]
++                rel = module.replace(".", "/")
++                need(NAME.fullmatch(module) is not None and module.startswith("OMAReductions."),
++                     "Unsafe seeded canonical module")
++                original_objects = object_set("stock-modules/" + rel)
++                expected_seed = {"source": pin_of(row),
++                                 "stock_path": str(formal_root / ".lake/build/lib/lean" /
++                                                   (rel + ".olean")),
++                                 "native_path": str(build / (rel + ".olean")),
++                                 "objects": original_objects}
++                need(seeded[module] == expected_seed,
++                     "Seeded source/object provenance differs from genuine stock ancestor")
++                need(object_set("native/build/" + rel) == original_objects,
++                     "Seeded canonical sidecars are not byte-identical to untouched stock ancestors")
++
+             audit = request["audit"]
+             audit_bytes = expected_audit(request)
+             native_rows = stages + [{"id": "audit", "module": audit["module"],
+@@ -394,8 +419,8 @@
+             need(summary["generated_audit"] == {"source": fp_bytes(audit_bytes), "contract": audit},
+                  "Generated contract differs")
+             need(set(summary["native"]) == {r["module"] for r in native_rows}, "Incomplete native module inventory")
+-            known = {r["module"]: ("stock-modules/" + r["module"].replace(".", "/"),
+-                                   str(formal_root / ".lake/build/lib/lean" /
++            known = {r["module"]: ("native/build/" + r["module"].replace(".", "/"),
++                                   str(build /
+                                        (r["module"].replace(".", "/") + ".olean")))
+                      for r in request["canonical"]}
+             expected_labels = ["stock-root", "stock-child", "stock-leaf"]
