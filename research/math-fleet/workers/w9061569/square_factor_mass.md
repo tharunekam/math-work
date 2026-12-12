@@ -42,3 +42,19 @@ For square d=m^2 with m>=100, nearest band eta=0 or 1, suppose regular and tr(A^
 ## Scope and controls
 
 Exact Python checks use integer characteristic-polynomial factorization, rational root-isolating intervals, Newton sums, and rational upper bounds for the logarithm (atanh series), with radical inequalities certified by squaring. Positive controls include small genuine graphs and incidence/polarity graphs. The synthetic polynomial profiles are not graph realizations. No large nearest-band realization is claimed, no global novelty claim is made, and the exact Ramsey target remains open.
+
+## Stronger principal-factor correction (supersedes the exception above)
+
+The incomplete principal sector need NOT be counted as bad if its irreducible factor is one-sign. This is important for genuinely irregular witnesses.
+
+Redefine B to count only nonprincipal roots of mixed-sign irreducible factors. Keep all remaining one-sign roots except exact +/-m in G. Use complete factor norms as before, except for an irreducible one-sign factor f of degree >1 containing the removed root: include the full norm of that factor in the positive integer numerator P, and put h=|lambda0-s m|>0 (s is the common sign); remove that one root from the list. If the removed root is rational, use the remaining linear-factor multiplicity and h=1. If the removed root belongs to a mixed-sign factor, h=1 as well. Thus the exact product over G is P/h, not necessarily an integer. The logarithmic argument did not use integrality except to establish its lower bound. Replacing log(P) by log(P/h) throughout gives
+    d B >= 2|T|-E+4d log(P/h)-7 sqrt(NE).
+If H>=max(1,h), then log(P/h)>=log P-log H>=-log H. This costs at most 4d log H in the exact inequality, regardless of the degree of the principal irreducible factor.
+
+For min-degree witnesses as above, lambda0<=D=d+O(1), so H=max(1,D+m) suffices and log H=O(log d). This term divided by N is negligible. Hence the stronger inequality
+    B/N >= 2(1-rho)-beta+2alpha+4 log(P)/N-O(d^(-1/2))
+now holds with B counting only genuine mixed-sign irreducible-factor roots, for both regular and irregular witnesses. No principal-factor exception and no bounded-degree hypothesis on irreducible factors remain. In particular at nearest band, B/N >= 1/2-2rho+2alpha-o(1). This also forces a linear mass of nonintegral eigenvalues when the right side is positive. A rational root is a linear factor and cannot have mixed signs.
+
+Genuine positive control for the incomplete same-sign principal factor: take a Petersen graph on labels 0..9 and a second 10-cycle in order (0,2,4,1,3,5,6,7,8,9), with disjoint corresponding internal edge sets. Match the corresponding labels across the two graphs. The result is a C4-free connected irregular graph of order 20 and degrees 3,4. A cycle of length four crossing the matching would need two cross edges and an internal edge in both graphs on the same labels, impossible. The two-cell equitable quotient is [[3,1],[1,2]], whose eigenvalues are (5 +/- sqrt(5))/2, both positive; the larger is the Perron root by a strictly positive lifted eigenvector. Thus the original exception was a real issue, and the revised exact audit checks the one-sign irrational principal correction on this graph as well as synthetic polynomial controls. This graph is not a large Ramsey-band witness.
+
+The first audit intentionally marked the incomplete sector as bad; the second uses the corrected definition and a rational upper bound on log(P/h) from root isolation. Both are archived, with overlapping graph collections. The additional Lean module verifies the weighted aggregation and logarithmic denominator budget; factorization and asymptotic graph extraction remain mathematical.
