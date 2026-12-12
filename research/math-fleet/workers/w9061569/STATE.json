@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 24,
   "previous_checkpoint": "395b5b0cb73eed372ba748ec10cc271466d57562",
-  "coordination": "G25 live under the designated w9061569-erdos552-lattice-20261207t0101z label, operations revision 6585 observed, expiry 2026-12-12T22:32:37.890134Z. Original worker HEAD 96e6aff152959936f7c38a0ab14f2c603505c994 unchanged during independent quadratic verification; integrate only with expected-SHA check. Stock heartbeat required after verified integration.",
+  "coordination": "G25 live under designated w9061569-erdos552-lattice-20261207t0101z, operations revision 6592 observed, expiry 2026-12-12T23:35:00.041683Z. Main HEAD 75e6deaf36a4a99c1429b94150feba9c4692ac7a unchanged during independent verification; integrate only with expected SHA. Stock heartbeat required.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2700,6 +2700,43 @@
       "audit_source_sha256": "fd06be17e5730ca1aa01be94cf0f5bd713c0cceb4c0897aa41379b3a894aa5b1",
       "audit_result_sha256": "343bd0e5c2359e30bd7d2404c85454180f937d1b822dbe408764e594beb7cde8",
       "scope": "Square d forces every other mixed irreducible quadratic deficit <=0, since positive trace -2 case reducible. Joint grouping f=x²+x-b with g=f(-x), h=f(-x-2): C=sum min(a_f,a_g+a_h), M=2sum max(0,a_f-a_g-a_h), W weighted special mass. D_f+D_g=-2E_f, D_f+D_h=4-2E_f, E_f=2d-1+2(b-d+1)^2. Both shifts preserve C,M,W. Exact d(H+epsilon)+W>=D+4d log(P/h0)-7sqrt(NE)+(4d-6)C. No additive N error. Triangle-free nearest bands H=o(N): M/N>=1/2+4C/N-o(1), C/N<=1/16+o(1). Finite regular square d>=10000 tau<=Nd/10: d(H+M)>=Nd/5+(4d-6)C. Genuine 59-vertex disjoint union demonstrates joint mass 0 versus separate masses 2, reference d=9 not actual min. No root or universal exclusion."
+    },
+    "g25_odd_factor_trace": {
+      "proof": "2e226da45bfa30e40376bf4b1aaae2de581a3f00",
+      "proof_path": "odd_factor_trace.md",
+      "audit_source": "c047a87be20611c9b141e3b6575b0e318c60e162",
+      "audit_result": "742586ebb9650c852fe330ae74fdd06fee0cc9f3",
+      "audit_source_blob": "682d72ea38d013ab1df194010d1f0cc46184edac",
+      "audit_result_blob": "abe159d51c60653d8e11340cb3cacce15c952c16",
+      "audit_source_sha256": "e164a6859da6c896e498f1ae8795852ea1f974f938dc607152d12605dfc5e6b8",
+      "audit_result_sha256": "6eb74f996c3e13eb74e50cff48ef877f6d265c103cc59afa16af58be3489eac2",
+      "lean": [
+        {
+          "source": "regular/OddFactorTrace.lean",
+          "source_commit": "c052bf14b5aef0bd761b9ea9f9d4efcbe08b5b15",
+          "source_blob": "488b329dd66130e81bc340d0b9e173cad50e2482",
+          "source_sha256": "3a4d8b5dda02093feb09dc54b7151fdcbc53a20a1fd483986e60f9998ddb8e52",
+          "initial_failed_run": 49036134582,
+          "run": 49036376411,
+          "job": 150832097425,
+          "declarations": 8,
+          "status": "success after syntax repair"
+        },
+        {
+          "source": "regular/CubicTraceWindow.lean",
+          "source_commit": "978d3bd7a334d79d0fd2e3d34bbbea7831d99d52",
+          "source_blob": "8466548123a7fbaf58b2ebfde8b48d3e78094d94",
+          "source_sha256": "c8dd9cecf2d4492bed8eaabf77a88a1bb27f5019641166cfde90d14b0b2a7d0b",
+          "run": 49036826605,
+          "job": 150833561546,
+          "declarations": 8,
+          "status": "success first attempt"
+        }
+      ],
+      "receipt_commit": "0c48fae87d4f5614a46aa036f266b5c5ae941aac",
+      "receipt_path": "verification/g25/odd-factor-trace-receipts.json",
+      "original_ten_revalidated": true,
+      "scope": "Odd real root list with integral trace has residual energy V=sum(lambda²+lambda-d)^2 >= max(0,m-(r+1)/4)^2/r for d=m² and r odd. Cubic cost (m-1)^2/3. For mixed-sign cubics m>=20, positive deficit D=Q-V requires trace in ±m+{-3,-2,-1,0}; outside inner traces ±m-2,±m-1 deficit <=21m. Weighted graph inequality replaces H by H_other+(8/9)H_in asymptotically, excludes cubic-outside-window profiles and yields packing 8C/N+H_in/(9N)+H_out/N <= beta-1+2rho-2alpha-4log(P)/N+o(1). Exact infinite abstract irreducible cubic family m=9s² makes 8/9 leading coefficient sharp; not graph realizations. Full graph extraction and higher-degree aggregation mathematical, 16 auxiliary declarations accepted."
     }
   },
   "results": [
@@ -3255,7 +3292,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Investigate whether the forced large multiplicity of integer signed-distance sectors, weighted joint partner deficit and irreducible-factor degrees can be converted to a graph-level incompatibility (including high triangle density). Retain independent high-star saturation direction. Do not repeat earlier factor mass, fifth/sixth moment, quadratic window or partner results. Degree-20 order-410 profile and unrestricted root remain open.",
+  "next_action": "Move beyond scalar algebraic trace windows: seek graph-specific restrictions for inner-window cubic factors and the sharp abstract polynomials, using characteristic-polynomial congruences and actual graph rank/support geometry. Retain independent high-star saturation direction and prior W103 reduction. Degree-20 order-410 profile unresolved. Do not replay prior results as new. No universal forbidden-order claim.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -3560,12 +3597,12 @@
   },
   "successor": "G25 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live ownership, expiry and newer registered owners.",
   "generation": 25,
-  "current_scope": "Square-degree narrow quadratic trace window and simultaneous zero/minus-one reflection partner penalty. Sixteen new auxiliary declarations kernel-accepted first attempt, historical ten revalidated. Full graph extraction mathematical, exact root open.",
+  "current_scope": "Odd-degree integral trace penalty and four-inner-trace mixed cubic spectral window, with sharp abstract cubic family and graph-level weighted joint factor bound. Sixteen new auxiliary declarations accepted; historical ten revalidated. Exact root open.",
   "most_recent_pinned_check": {
-    "run": 49031210749,
-    "job": 150815389392,
-    "source": "regular/QuadraticPartnerPenalty.lean",
-    "sha256": "a3ebd9aef2130ac8c9570c4a5fd456ca0d3c41131f0c9a3f7db9265568042416",
+    "run": 49036826605,
+    "job": 150833561546,
+    "source": "regular/CubicTraceWindow.lean",
+    "sha256": "c8dd9cecf2d4492bed8eaabf77a88a1bb27f5019641166cfde90d14b0b2a7d0b",
     "exit_code": 0,
     "declarations": 8
   },
@@ -3583,15 +3620,15 @@
       "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "credit": "Cameron-Lyons",
-      "current_matches": true
+      "current_matches": "not freshly confirmed: API 429; prior verified landing metadata confirmed"
     },
     "w103_pr328": {
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a",
       "dependency": 36648
     },
-    "root_canonical": "Canonical root returned 404 and exact public statement still open 2026-12-12; no new filing.",
-    "signed_endpoints": "Signed API endpoints inaccessible; immutable H2/H3 landing commit metadata rechecked, current/immutable file comparison rate limited (429) this run. Preserve previously verified H2 36646 tharunekam and H3 replacement 50306 Cameron-Lyons attribution, no duplicate filing. W121 existing owner compile failed, archive success; independent compile success, read-only.",
+    "root_canonical": "Public exact statement open on Dec 12; fresh canonical main file read rate limited, no new filing.",
+    "signed_endpoints": "Both signed endpoints inaccessible via web; H2 current and immutable match; H3 landing receipt confirms Cameron-Lyons but current file read rate limited. No duplicate filing.",
     "w121": {
       "owner_run": 47718911940,
       "compile": "failure",
@@ -4053,6 +4090,44 @@
       "declarations": 9,
       "status": "success",
       "receipt": "verification/g25/shifted-energy-complement-receipt.json"
+    },
+    "g25_odd_factor_trace": {
+      "proof": "2e226da45bfa30e40376bf4b1aaae2de581a3f00",
+      "proof_path": "odd_factor_trace.md",
+      "audit_source": "c047a87be20611c9b141e3b6575b0e318c60e162",
+      "audit_result": "742586ebb9650c852fe330ae74fdd06fee0cc9f3",
+      "audit_source_blob": "682d72ea38d013ab1df194010d1f0cc46184edac",
+      "audit_result_blob": "abe159d51c60653d8e11340cb3cacce15c952c16",
+      "audit_source_sha256": "e164a6859da6c896e498f1ae8795852ea1f974f938dc607152d12605dfc5e6b8",
+      "audit_result_sha256": "6eb74f996c3e13eb74e50cff48ef877f6d265c103cc59afa16af58be3489eac2",
+      "lean": [
+        {
+          "source": "regular/OddFactorTrace.lean",
+          "source_commit": "c052bf14b5aef0bd761b9ea9f9d4efcbe08b5b15",
+          "source_blob": "488b329dd66130e81bc340d0b9e173cad50e2482",
+          "source_sha256": "3a4d8b5dda02093feb09dc54b7151fdcbc53a20a1fd483986e60f9998ddb8e52",
+          "initial_failed_run": 49036134582,
+          "run": 49036376411,
+          "job": 150832097425,
+          "declarations": 8,
+          "status": "success after syntax repair"
+        },
+        {
+          "source": "regular/CubicTraceWindow.lean",
+          "source_commit": "978d3bd7a334d79d0fd2e3d34bbbea7831d99d52",
+          "source_blob": "8466548123a7fbaf58b2ebfde8b48d3e78094d94",
+          "source_sha256": "c8dd9cecf2d4492bed8eaabf77a88a1bb27f5019641166cfde90d14b0b2a7d0b",
+          "run": 49036826605,
+          "job": 150833561546,
+          "declarations": 8,
+          "status": "success first attempt"
+        }
+      ],
+      "receipt_commit": "0c48fae87d4f5614a46aa036f266b5c5ae941aac",
+      "receipt_path": "verification/g25/odd-factor-trace-receipts.json",
+      "original_ten_revalidated": true,
+      "scope": "Scalar integral cubic trace loss, positive-deficit bounds, exact trace windows and finite packing verified; full graph-level and asymptotic arguments mathematical.",
+      "verified_declarations": 16
     }
   },
   "lean": {},
@@ -5016,6 +5091,22 @@
       "repeat_byte_identical": true,
       "archive_blob_match": true,
       "scope": "Same 97 graph controls plus new genuine disconnected graph; counts across repeated reference degrees and two shifts, not independent graphs. Exact integer polynomial factors, rational root intervals, log upper bounds and radical comparison."
+    },
+    "g25_odd_factor_trace": {
+      "graphs": 94,
+      "irregular_graphs": 86,
+      "graph_odd_checks": 2360,
+      "graph_cubic_checks": 232,
+      "graph_positive_mixed_cubic": 8,
+      "graph_large_mixed_window_checks": 58,
+      "synthetic_odd_checks": 1152,
+      "synthetic_cubic_checks": 864,
+      "synthetic_strict_inner_controls": 96,
+      "rational_cubic_controls": 690,
+      "sharp_family_checks": 101,
+      "repeat_byte_identical": true,
+      "archive_blob_match": true,
+      "scope": "Genuine small graph controls; abstract synthetic matrices and polynomials, not large near-band graph witnesses. First audit assertion required better synthetic positive control; corrected matrix family, two identical final outputs."
     }
   }
 }
