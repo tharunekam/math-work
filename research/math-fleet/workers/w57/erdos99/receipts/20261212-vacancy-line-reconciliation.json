@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-12",
+  "worker": "w57",
+  "run_id": "w57-erdos99-20261205",
+  "generation": 5,
+  "root_proved": false,
+  "continuation": "HANDOFF_READY",
+  "scope": "Bounded research handoff only; no change of ownership.",
+  "ownership": {
+    "initial_worker_head": "3c079c6c870f527d2c3779d6e40afbc4cd9272f1",
+    "final_worker_head": "3c079c6c870f527d2c3779d6e40afbc4cd9272f1",
+    "state_continuation": "IN_PROGRESS",
+    "claim_continuation": "HANDOFF_READY",
+    "central_final_head": "c5cf106ec664c006abb40a437497a1730ae38c41",
+    "central_revision": 6585,
+    "central_blob": "56beea07846a544ab30cc8189e5a6c671e6aa2d8",
+    "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+    "legacy_exact_target_absent": true,
+    "expiry": "2026-12-12T12:12:00Z",
+    "disposition": "No central lease or worker ref writes; expired but conflicting continuation markers and newer generation preserved. Official desk not acquired; live site shows zero agents, direct curl site DNS failed; no foreground release assumed."
+  },
+  "math": [
+    {
+      "commit": "da56f1dc5e7d6b597fbe4224f28ed135fbf168fd",
+      "path": "research/math-fleet/workers/w57/erdos99/VACANCY-LINE-LOCALIZATION.md",
+      "blob": "7c99b06c4d3e2dcad3ffe87e838d71a0502f04c2",
+      "scope": "Exact written quadratic projection localization, at most 3g(g-1) exceptional labels, small-displacement two-slot gain, matching and true diameter-cover necessary bounds."
+    },
+    {
+      "commit": "5fc9d1d642b26b8fdc94370c9bcdf276299fe8ed",
+      "path": "research/math-fleet/workers/w57/erdos99/SINGLE-VACANCY-KORN.md",
+      "blob": "7662ff3419a7fc2ac54f5a0fd5bbe151be47ba77",
+      "scope": "Written support-independent zero/one-vacancy rigidity via discrete Korn and explicit clean-line frameworks. Exact reconstruction certificate below gives universal threshold M<1/70848. No root proof."
+    }
+  ],
+  "regressions": [
+    {
+      "commit": "9da78a1545b0402bc79e162ac869e759d9010c30",
+      "path": "research/math-fleet/workers/w57/erdos99/checks/vacancy-line-check.js",
+      "blob": "6ec1d1838924c0ca85037359ca1eee9bd492a6cf",
+      "command": "vacancyLineCheck() in connector JS; committed standalone command node vacancy-line-check.js",
+      "stats": {
+        "q": 1000,
+        "seed": 57202612,
+        "attempted": 8044,
+        "feasible": 2270,
+        "clean_line_tests": 2272,
+        "good_label_tests": 652,
+        "near_pair_tests": 1650,
+        "two_vacancy_examples": 99,
+        "zero_vacancy_examples": 12,
+        "one_vacancy_examples": 0,
+        "max_gain": 48,
+        "discrepancies": 0
+      }
+    },
+    {
+      "commit": "5483312bc43a6529ed56b6db4f3d3b27137d97d1",
+      "path": "research/math-fleet/workers/w57/erdos99/checks/korn-certificate.py",
+      "blob": "95f576b886b00ae8cef4bed7c3080473fa66a945",
+      "sha256": "62fd0dabb8592aba1e9aca00d5a76c5d6b2847123b649a3c13267c579f246725",
+      "command": "python /mnt/data/w57-korn-certificate.py",
+      "python": "3.13.5",
+      "sympy": "1.14.0",
+      "exit": 0,
+      "far": {
+        "vertices": 7,
+        "clean_edges": 11,
+        "rank": 11,
+        "target_edges": 1,
+        "coefficient_square_sum": 11
+      },
+      "central": {
+        "vertices": 60,
+        "clean_edges": 132,
+        "rank": 117,
+        "target_edges": 15,
+        "coefficient_square_sum": 375
+      },
+      "C_bound": 1476,
+      "rigidity_threshold_denominator": 70848,
+      "scope": "Exact rational matrix identity C*A=F verified. Cauchy-Schwarz gives C1=11,C2=375; C=1+100*11+375; no numerical approximation. Fourier and nonlinear arguments remain written."
+    }
+  ],
+  "native": {
+    "run": 49031044993,
+    "job": 150814850499,
+    "status": "success",
+    "source_commit": "33e3e7cc0af17f11f169d51dd050596a8ff9741f",
+    "source_path": "research/math-fleet/workers/w57/erdos99/scalar/W57VacancyLine.lean",
+    "source_blob": "3c8e6729a33197642dd1398342ed9035d2657d6b",
+    "source_sha256": "cf5b7674641c8724c8b6293ab5e191ab8203223d6f11e67601fdd22b63a7b516",
+    "workflow_commit": "0fe29a81a0b45b34eaf2f53d4aaf4f144e385262",
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "commands": [
+      "lean --root=. -o W57VacancyLine.olean W57VacancyLine.lean",
+      "leanchecker W57VacancyLine",
+      "lean --root=. Audit.lean"
+    ],
+    "declarations": [
+      "row_projection_budget",
+      "ultrathin_two_slots",
+      "mass_localization",
+      "near_square_gap",
+      "rational_gap",
+      "two_slot_cover"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit": 0,
+    "warning": "Unused simp argument Nat.zero_add; compiler and kernel passed.",
+    "artifact_id": 16641365979,
+    "artifact_sha256": "0bd9350dfdea98cdbd807b6cf14bf10db459339cd255bd87b333ea8b3e1502fa",
+    "archive_entries": 10,
+    "archive_crc": "all clean",
+    "source_hash_and_git_blob": "verified independently from downloaded archive and remote source",
+    "log_commit": "d6bb485b8b4f7e25ae5e6af5f0ceeb4d0fbe09e4",
+    "log_path": "research/math-fleet/workers/w57/erdos99/receipts/49031044993-native.log",
+    "log_chars": 54417,
+    "scope": "Six abstract scalar and row variation declarations only; lattice geometry and Korn proof not Lean formalized."
+  },
+  "pinned": {
+    "47724129547": "success",
+    "47730768823": "failure compile/kernel/audit",
+    "47729014711": "failure compile/kernel/audit",
+    "48052541787": "success",
+    "48052541836": "success",
+    "47706020546": "success",
+    "47713670564": "failure in exact statement and axiom step",
+    "48970851183": "success"
+  },
+  "alspach": {
+    "disposition": "HOLD",
+    "prior_pr": 181010,
+    "prior_pr_state": "closed unmerged",
+    "predecessor": 51849,
+    "merged_pr": 211663,
+    "merged_at": "2026-12-06T20:16:13Z",
+    "exact_changed_path": true,
+    "baseline_receipt": "cleanup/pr181010/native/baseline-47706020546.json read at worker head",
+    "baseline_normalized": 425349,
+    "direct_normalized": 345759,
+    "staged_normalized": 410243,
+    "incumbent_normalized_at_checker_snapshot": 453705,
+    "checker_snapshot": "3e12f6ca664c3a1a4964da75a1b401862c042c70",
+    "read_snapshot": "4ddae9a7d9f578bacbcf0740d5028b0dbf0acdda",
+    "incumbent_blob": "ce956cb27d84f10fa7a08e053e3ba8b1b9dd53f5",
+    "final_upstream": "cb02f5fb46dc1799a1afac6f54209eb081f33004",
+    "final_fork": "4ddae9a7d9f578bacbcf0740d5028b0dbf0acdda",
+    "compare_at_read_snapshot": "5315 ahead, 300 changed-file cap",
+    "artifact_id": 16615333060,
+    "archive_sha256": "ecb3aab9ae95db830a33a8dd1787f2ad8db60fed34a2524dadefed8fe5aec871",
+    "archive_crc": "18 entries clean; local digest agrees with fresh GitHub artifact metadata",
+    "verdict": "accepted OMA.solution, exit 0, Lean 4.33.1, permitted axioms only",
+    "direct_receipt_and_queue": "web inaccessible; curl DNS failure/timeout",
+    "publication": "No retry, PR, submission, or publisher-ready marker. Current queue and all guarded prerequisites not qualified."
+  },
+  "audit": {
+    "live_root": "open, 0 agents at site read",
+    "worker_prefix_refs": 347,
+    "exact_worker_branches": 290,
+    "fork_refs": 62,
+    "operations_tasks": 366,
+    "open_pr_file_lists": [
+      276512,
+      276160,
+      275740,
+      271063,
+      270975,
+      186887,
+      170191,
+      156968,
+      227687,
+      226008,
+      198132,
+      113091,
+      175952,
+      174270,
+      111263,
+      157379
+    ],
+    "merged_pr_file_lists": [
+      266593,
+      266215,
+      265406,
+      259181,
+      258126,
+      255897,
+      195456,
+      164000,
+      227779,
+      221148,
+      221142,
+      214613,
+      211663,
+      173333,
+      173335,
+      173329
+    ],
+    "exact_open_matches": [],
+    "exact_merged_matches": [
+      211663
+    ],
+    "limitations": "Targeted PR search and registry/branch audit; full per-worker individual claims and title-independent PR coverage incomplete. One earlier combined merged query exceeded tool-call cap; subsequent targeted queries completed. No local Lean or authenticated CLI, no independent subagents."
+  },
+  "next": "Use clean-line Korn recovery for multiple vacancies and derive a quantitative gain budget on actual optimizer clusters, or obtain common-phase small labeling on separated confined original components. Do not infer exact triangles from merely approximate geometry. Preserve foreground ownership and reconcile live signed queue before any Alspach filing."
+}
