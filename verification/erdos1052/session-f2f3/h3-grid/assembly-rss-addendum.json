@@ -1,0 +1,81 @@
+{
+  "session_id": "sess-20261211-2242-f2f3",
+  "source_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+  "recorded_utc": "2026-12-12T00:38:20.358757+00:00",
+  "scope": "read-only measured prior row11621 compiler RSS, not a long-certificate test",
+  "receipts": [
+    {
+      "path": "verification/erdos1052/session-ced9/computation/Baseline11621.json",
+      "sha256": "69571a519fa9be3025d82f7b2e4f3dd73f62143f9888e27eee400b98dcf565bc",
+      "receipt": {
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-M3500",
+          "-o",
+          "Baseline11621.olean",
+          "Packed11621.lean"
+        ],
+        "exit": 0,
+        "wall_seconds": 8.004210738999973,
+        "peak_rss_kib": 1300736
+      }
+    },
+    {
+      "path": "verification/erdos1052/session-ced9/computation/BenchWorklist.receipt.json",
+      "sha256": "5d0e2580f496d7c4faecfcc47b807b38284b00a64fdbe83a3ecf30a2f9c042a9",
+      "receipt": {
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-M3500",
+          "-o",
+          "BenchWorklist.olean",
+          "BenchWorklist.lean"
+        ],
+        "exit": 0,
+        "wall_seconds": 5.481916703000024,
+        "peak_rss_kib": 1304220
+      }
+    },
+    {
+      "path": "verification/erdos1052/session-ced9/computation/BenchCached.receipt.json",
+      "sha256": "0a6d800d06580112b88709d1f892e12230f42ab36aa3eb4e9fa7656c28b668af",
+      "receipt": {
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-M3500",
+          "-o",
+          "BenchCached.olean",
+          "BenchCached.lean"
+        ],
+        "exit": 0,
+        "wall_seconds": 6.212782774999937,
+        "peak_rss_kib": 1269272
+      }
+    },
+    {
+      "path": "verification/erdos1052/session-ced9/computation/BenchWorklistCached.receipt.json",
+      "sha256": "37cbef22f29e5ae572e569e4d33bd0e9292b03a7bfc07f0f395f21d6e0a61f98",
+      "receipt": {
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-M3500",
+          "-o",
+          "BenchWorklistCached.olean",
+          "BenchWorklistCached.lean"
+        ],
+        "exit": 0,
+        "wall_seconds": 6.700695956000118,
+        "peak_rss_kib": 1270864
+      }
+    }
+  ],
+  "finding": "Worklist improves this short-row time but peak RSS1304220KiB is essentially unchanged from baseline1300736KiB. Cache1269272KiB and WorklistCache1270864KiB provide a small measured RSS difference on this row only. Memory improvement on the present315 blocked longer certificates remains untested."
+}

@@ -1,0 +1,517 @@
+﻿2026-12-12T00:05:48.7534215Z Current runner version: '2.338.2'
+2026-12-12T00:05:48.7552544Z ##[group]Runner Image Provisioner
+2026-12-12T00:05:48.7553105Z Hosted Compute Agent
+2026-12-12T00:05:48.7553557Z Version: 20261111.635
+2026-12-12T00:05:48.7554005Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T00:05:48.7554451Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T00:05:48.7554967Z Worker ID: {9291023d-8f83-490d-9300-d017d7bdd6be}
+2026-12-12T00:05:48.7555412Z Region: northcentralus
+2026-12-12T00:05:48.7555824Z Cloud: Azure
+2026-12-12T00:05:48.7556216Z ##[endgroup]
+2026-12-12T00:05:48.7557127Z ##[group]Operating System
+2026-12-12T00:05:48.7557577Z Ubuntu
+2026-12-12T00:05:48.7557919Z 24.04.5
+2026-12-12T00:05:48.7558278Z LTS
+2026-12-12T00:05:48.7558668Z ##[endgroup]
+2026-12-12T00:05:48.7559021Z ##[group]Runner Image
+2026-12-12T00:05:48.7559469Z Image: ubuntu-24.04
+2026-12-12T00:05:48.7559834Z Version: 20261129.29.1
+2026-12-12T00:05:48.7560907Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-12T00:05:48.7561798Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-12T00:05:48.7562445Z ##[endgroup]
+2026-12-12T00:05:48.7563127Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T00:05:48.7564493Z Contents: read
+2026-12-12T00:05:48.7564873Z Metadata: read
+2026-12-12T00:05:48.7565280Z ##[endgroup]
+2026-12-12T00:05:48.7566774Z Secret source: Actions
+2026-12-12T00:05:48.7567451Z Cache mode: write
+2026-12-12T00:05:48.7567918Z Prepare workflow directory
+2026-12-12T00:05:48.7917105Z Prepare all required actions
+2026-12-12T00:05:48.7966998Z Getting action download info
+2026-12-12T00:05:49.1113461Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-12T00:05:49.2579699Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-12T00:05:49.4590307Z Complete job name: cells (11)
+2026-12-12T00:05:49.5097214Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-12T00:05:49.5097731Z with:
+2026-12-12T00:05:49.5097963Z   path: harness
+2026-12-12T00:05:49.5098213Z   persist-credentials: false
+2026-12-12T00:05:49.5098555Z   sparse-checkout: verification/erdos1052/session-ced9/hosted
+2026-12-12T00:05:49.5098931Z   repository: tharunekam/math-work
+2026-12-12T00:05:49.5101105Z   token: ***
+2026-12-12T00:05:49.5101337Z   ssh-strict: true
+2026-12-12T00:05:49.5101577Z   ssh-user: git
+2026-12-12T00:05:49.5101808Z   clean: true
+2026-12-12T00:05:49.5102050Z   sparse-checkout-cone-mode: true
+2026-12-12T00:05:49.5102337Z   fetch-depth: 1
+2026-12-12T00:05:49.5102571Z   fetch-tags: false
+2026-12-12T00:05:49.5102817Z   show-progress: true
+2026-12-12T00:05:49.5103061Z   lfs: false
+2026-12-12T00:05:49.5103288Z   submodules: false
+2026-12-12T00:05:49.5103533Z   set-safe-directory: true
+2026-12-12T00:05:49.5103809Z   allow-unsafe-pr-checkout: false
+2026-12-12T00:05:49.5104186Z env:
+2026-12-12T00:05:49.5104482Z   PACK: harness/verification/erdos1052/session-ced9/hosted
+2026-12-12T00:05:49.5104825Z   SHARD: 11
+2026-12-12T00:05:49.5105079Z ##[endgroup]
+2026-12-12T00:05:49.6968465Z Syncing repository: tharunekam/math-work
+2026-12-12T00:05:49.6969519Z ##[group]Getting Git version info
+2026-12-12T00:05:49.6969927Z Working directory is '/home/runner/work/math-work/math-work/harness'
+2026-12-12T00:05:49.6970734Z [command]/usr/bin/git version
+2026-12-12T00:05:49.7035478Z git version 2.56.1
+2026-12-12T00:05:49.7047313Z ##[endgroup]
+2026-12-12T00:05:49.7056106Z Temporarily overriding HOME='/home/runner/work/_temp/0f933d53-431a-4eda-9c6f-8c3aa281723a' before making global git config changes
+2026-12-12T00:05:49.7056850Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T00:05:49.7058829Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/harness
+2026-12-12T00:05:49.7097530Z ##[group]Initializing the repository
+2026-12-12T00:05:49.7099802Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/harness
+2026-12-12T00:05:49.7175256Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T00:05:49.7175806Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T00:05:49.7176497Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T00:05:49.7237693Z hint: call:
+2026-12-12T00:05:49.7238231Z hint:
+2026-12-12T00:05:49.7238565Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T00:05:49.7238914Z hint:
+2026-12-12T00:05:49.7239231Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T00:05:49.7239741Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T00:05:49.7240142Z hint:
+2026-12-12T00:05:49.7240375Z hint: 	git branch -m <name>
+2026-12-12T00:05:49.7240961Z hint:
+2026-12-12T00:05:49.7241535Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T00:05:49.7242583Z Initialized empty Git repository in /home/runner/work/math-work/math-work/harness/.git/
+2026-12-12T00:05:49.7243829Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-12T00:05:49.7244693Z ##[endgroup]
+2026-12-12T00:05:49.7245101Z ##[group]Disabling automatic garbage collection
+2026-12-12T00:05:49.7245458Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T00:05:49.7260662Z ##[endgroup]
+2026-12-12T00:05:49.7261064Z ##[group]Setting up auth
+2026-12-12T00:05:49.7264919Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T00:05:49.7292256Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T00:05:49.7576729Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T00:05:49.7602409Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T00:05:49.7790248Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T00:05:49.7819694Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T00:05:49.8015802Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T00:05:49.8050386Z ##[endgroup]
+2026-12-12T00:05:49.8051180Z ##[group]Fetching the repository
+2026-12-12T00:05:49.8061703Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +9eee0c6a668a7fce60dcb20dd825661bd184fa5c:refs/remotes/origin/swarm/problem-Erdos1052.erdos_1052
+2026-12-12T00:05:50.1549874Z From https://github.com/tharunekam/math-work
+2026-12-12T00:05:50.1550999Z  * [new ref]         9eee0c6a668a7fce60dcb20dd825661bd184fa5c -> origin/swarm/problem-Erdos1052.erdos_1052
+2026-12-12T00:05:50.1553411Z ##[endgroup]
+2026-12-12T00:05:50.1554080Z ##[group]Determining the checkout info
+2026-12-12T00:05:50.1556041Z ##[endgroup]
+2026-12-12T00:05:50.1557827Z ##[group]Setting up sparse checkout
+2026-12-12T00:05:50.1628110Z [command]/usr/bin/git sparse-checkout set verification/erdos1052/session-ced9/hosted
+2026-12-12T00:05:50.1630126Z ##[endgroup]
+2026-12-12T00:05:50.1631168Z ##[group]Checking out the ref
+2026-12-12T00:05:50.1632326Z [command]/usr/bin/git checkout --progress --force -B swarm/problem-Erdos1052.erdos_1052 refs/remotes/origin/swarm/problem-Erdos1052.erdos_1052
+2026-12-12T00:05:51.1802230Z Updating files:  63% (51/80)
+2026-12-12T00:05:51.1804830Z Updating files:  65% (52/80)
+2026-12-12T00:05:51.1805251Z Updating files:  66% (53/80)
+2026-12-12T00:05:51.1805632Z Updating files:  67% (54/80)
+2026-12-12T00:05:51.1806371Z Updating files:  68% (55/80)
+2026-12-12T00:05:51.1806742Z Updating files:  70% (56/80)
+2026-12-12T00:05:51.1807159Z Updating files:  71% (57/80)
+2026-12-12T00:05:51.1807553Z Updating files:  72% (58/80)
+2026-12-12T00:05:51.1807944Z Updating files:  73% (59/80)
+2026-12-12T00:05:51.1808280Z Updating files:  75% (60/80)
+2026-12-12T00:05:51.1808551Z Updating files:  76% (61/80)
+2026-12-12T00:05:51.1808830Z Updating files:  77% (62/80)
+2026-12-12T00:05:51.1811598Z Updating files:  78% (63/80)
+2026-12-12T00:05:51.1811921Z Updating files:  80% (64/80)
+2026-12-12T00:05:51.1812174Z Updating files:  81% (65/80)
+2026-12-12T00:05:51.1812423Z Updating files:  82% (66/80)
+2026-12-12T00:05:51.1812671Z Updating files:  83% (67/80)
+2026-12-12T00:05:51.1812938Z Updating files:  85% (68/80)
+2026-12-12T00:05:51.1813184Z Updating files:  86% (69/80)
+2026-12-12T00:05:51.1813430Z Updating files:  87% (70/80)
+2026-12-12T00:05:51.1813682Z Updating files:  88% (71/80)
+2026-12-12T00:05:51.1814004Z Updating files:  90% (72/80)
+2026-12-12T00:05:51.1814338Z Updating files:  91% (73/80)
+2026-12-12T00:05:51.1814668Z Updating files:  92% (74/80)
+2026-12-12T00:05:51.1815275Z Updating files:  93% (75/80)
+2026-12-12T00:05:51.1815784Z Updating files:  95% (76/80)
+2026-12-12T00:05:51.1816324Z Updating files:  96% (77/80)
+2026-12-12T00:05:51.1816803Z Updating files:  97% (78/80)
+2026-12-12T00:05:51.1817346Z Updating files:  98% (79/80)
+2026-12-12T00:05:51.1817789Z Updating files: 100% (80/80)
+2026-12-12T00:05:51.1818243Z Updating files: 100% (80/80), done.
+2026-12-12T00:05:51.1897264Z Switched to a new branch 'swarm/problem-Erdos1052.erdos_1052'
+2026-12-12T00:05:51.1902390Z branch 'swarm/problem-Erdos1052.erdos_1052' set up to track 'origin/swarm/problem-Erdos1052.erdos_1052'.
+2026-12-12T00:05:51.1918251Z ##[endgroup]
+2026-12-12T00:05:51.1956187Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T00:05:51.1976576Z 9eee0c6a668a7fce60dcb20dd825661bd184fa5c
+2026-12-12T00:05:51.1984148Z ##[group]Removing auth
+2026-12-12T00:05:51.1986689Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T00:05:51.2010729Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T00:05:51.2209207Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T00:05:51.2231093Z http.https://github.com/.extraheader
+2026-12-12T00:05:51.2236408Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T00:05:51.2262535Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T00:05:51.2451015Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T00:05:51.2475543Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T00:05:51.2662690Z ##[endgroup]
+2026-12-12T00:05:51.2872995Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-12T00:05:51.2873339Z with:
+2026-12-12T00:05:51.2873562Z   path: inputs
+2026-12-12T00:05:51.2873814Z   ref: 61fa3e91347285df3e135ed9ecc204f34b9a0f56
+2026-12-12T00:05:51.2874113Z   persist-credentials: false
+2026-12-12T00:05:51.2874397Z   sparse-checkout: lemmas/E1052H3Ced9/remaining
+2026-12-12T00:05:51.2874699Z   repository: tharunekam/math-work
+2026-12-12T00:05:51.2876475Z   token: ***
+2026-12-12T00:05:51.2876701Z   ssh-strict: true
+2026-12-12T00:05:51.2876932Z   ssh-user: git
+2026-12-12T00:05:51.2877159Z   clean: true
+2026-12-12T00:05:51.2877402Z   sparse-checkout-cone-mode: true
+2026-12-12T00:05:51.2877671Z   fetch-depth: 1
+2026-12-12T00:05:51.2877903Z   fetch-tags: false
+2026-12-12T00:05:51.2878140Z   show-progress: true
+2026-12-12T00:05:51.2878504Z   lfs: false
+2026-12-12T00:05:51.2878729Z   submodules: false
+2026-12-12T00:05:51.2878968Z   set-safe-directory: true
+2026-12-12T00:05:51.2879260Z   allow-unsafe-pr-checkout: false
+2026-12-12T00:05:51.2879520Z env:
+2026-12-12T00:05:51.2879788Z   PACK: harness/verification/erdos1052/session-ced9/hosted
+2026-12-12T00:05:51.2880088Z   SHARD: 11
+2026-12-12T00:05:51.2880312Z ##[endgroup]
+2026-12-12T00:05:51.3442923Z Syncing repository: tharunekam/math-work
+2026-12-12T00:05:51.3445310Z ##[group]Getting Git version info
+2026-12-12T00:05:51.3445879Z Working directory is '/home/runner/work/math-work/math-work/inputs'
+2026-12-12T00:05:51.3465969Z [command]/usr/bin/git version
+2026-12-12T00:05:51.3499893Z git version 2.56.1
+2026-12-12T00:05:51.3512611Z ##[endgroup]
+2026-12-12T00:05:51.3521489Z Temporarily overriding HOME='/home/runner/work/_temp/f611ef21-e8d4-420d-84a1-b611c5fdca7a' before making global git config changes
+2026-12-12T00:05:51.3522285Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T00:05:51.3524670Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/inputs
+2026-12-12T00:05:51.3562894Z ##[group]Initializing the repository
+2026-12-12T00:05:51.3563463Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/inputs
+2026-12-12T00:05:51.3600093Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T00:05:51.3600957Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T00:05:51.3601668Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T00:05:51.3602230Z hint: call:
+2026-12-12T00:05:51.3602593Z hint:
+2026-12-12T00:05:51.3603019Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T00:05:51.3603493Z hint:
+2026-12-12T00:05:51.3603968Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T00:05:51.3604658Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T00:05:51.3605270Z hint:
+2026-12-12T00:05:51.3605649Z hint: 	git branch -m <name>
+2026-12-12T00:05:51.3605920Z hint:
+2026-12-12T00:05:51.3606262Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T00:05:51.3606767Z Initialized empty Git repository in /home/runner/work/math-work/math-work/inputs/.git/
+2026-12-12T00:05:51.3610929Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-12T00:05:51.3673273Z ##[endgroup]
+2026-12-12T00:05:51.3673742Z ##[group]Disabling automatic garbage collection
+2026-12-12T00:05:51.3675559Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T00:05:51.3703499Z ##[endgroup]
+2026-12-12T00:05:51.3703945Z ##[group]Setting up auth
+2026-12-12T00:05:51.3707791Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T00:05:51.3734684Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T00:05:51.3924918Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T00:05:51.3951205Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T00:05:51.4137177Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T00:05:51.4164706Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T00:05:51.4362724Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T00:05:51.4398095Z ##[endgroup]
+2026-12-12T00:05:51.4398834Z ##[group]Fetching the repository
+2026-12-12T00:05:51.4404578Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 61fa3e91347285df3e135ed9ecc204f34b9a0f56
+2026-12-12T00:05:51.7690143Z From https://github.com/tharunekam/math-work
+2026-12-12T00:05:51.7690782Z  * branch            61fa3e91347285df3e135ed9ecc204f34b9a0f56 -> FETCH_HEAD
+2026-12-12T00:05:51.7694786Z ##[endgroup]
+2026-12-12T00:05:51.7695210Z ##[group]Determining the checkout info
+2026-12-12T00:05:51.7697178Z ##[endgroup]
+2026-12-12T00:05:51.7697571Z ##[group]Setting up sparse checkout
+2026-12-12T00:05:51.7702020Z [command]/usr/bin/git sparse-checkout set lemmas/E1052H3Ced9/remaining
+2026-12-12T00:05:51.7733518Z ##[endgroup]
+2026-12-12T00:05:51.7733830Z ##[group]Checking out the ref
+2026-12-12T00:05:51.7736460Z [command]/usr/bin/git checkout --progress --force 61fa3e91347285df3e135ed9ecc204f34b9a0f56
+2026-12-12T00:05:52.3962445Z Note: switching to '61fa3e91347285df3e135ed9ecc204f34b9a0f56'.
+2026-12-12T00:05:52.3962822Z 
+2026-12-12T00:05:52.3963124Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-12T00:05:52.3963540Z changes and commit them, and you can discard any commits you make in this
+2026-12-12T00:05:52.3963984Z state without impacting any branches by switching back to a branch.
+2026-12-12T00:05:52.3964263Z 
+2026-12-12T00:05:52.3964432Z If you want to create a new branch to retain commits you create, you may
+2026-12-12T00:05:52.3964813Z do so (now or later) by using -c with the switch command. Example:
+2026-12-12T00:05:52.3965034Z 
+2026-12-12T00:05:52.3965145Z   git switch -c <new-branch-name>
+2026-12-12T00:05:52.3965293Z 
+2026-12-12T00:05:52.3965387Z Or undo this operation with:
+2026-12-12T00:05:52.3965547Z 
+2026-12-12T00:05:52.3965626Z   git switch -
+2026-12-12T00:05:52.3965731Z 
+2026-12-12T00:05:52.3965935Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-12T00:05:52.3966377Z 
+2026-12-12T00:05:52.3966883Z HEAD is now at 61fa3e9 [problem-Erdos1052.erdos_1052][sess-20261211-2240-ced9] proved: 13 exact residual tests; preserve 842-row input packet | remaining sorrys: 0 textual; 842 tests open
+2026-12-12T00:05:52.3972363Z ##[endgroup]
+2026-12-12T00:05:52.4014345Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T00:05:52.4035031Z 61fa3e91347285df3e135ed9ecc204f34b9a0f56
+2026-12-12T00:05:52.4042093Z ##[group]Removing auth
+2026-12-12T00:05:52.4044714Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T00:05:52.4068976Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T00:05:52.4264074Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T00:05:52.4283993Z http.https://github.com/.extraheader
+2026-12-12T00:05:52.4289622Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T00:05:52.4316578Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T00:05:52.4504352Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T00:05:52.4527291Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T00:05:52.4713356Z ##[endgroup]
+2026-12-12T00:05:52.4832162Z ##[group]Run bash "$PACK/install-lean.sh"
+2026-12-12T00:05:52.4832418Z [36;1mbash "$PACK/install-lean.sh"[0m
+2026-12-12T00:05:52.4871434Z shell: /usr/bin/bash -e {0}
+2026-12-12T00:05:52.4871590Z env:
+2026-12-12T00:05:52.4871756Z   PACK: harness/verification/erdos1052/session-ced9/hosted
+2026-12-12T00:05:52.4871945Z   SHARD: 11
+2026-12-12T00:05:52.4872057Z ##[endgroup]
+2026-12-12T00:05:52.5018758Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-12T00:05:52.5880567Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-12T00:05:52.5880784Z 
+2026-12-12T00:05:52.5880920Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-12T00:05:52.5881245Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-12T00:05:52.5948033Z 
+2026-12-12T00:05:53.5975031Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-12T00:05:54.2713390Z  56  543M   56  309M    0     0   282M      0  0:00:01  0:00:01 --:--:--  309M
+2026-12-12T00:05:54.2713730Z 100  543M  100  543M    0     0   307M      0  0:00:01  0:00:01 --:--:--  324M
+2026-12-12T00:05:54.6262907Z lean.tar.zst: OK
+2026-12-12T00:06:03.8377429Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-12T00:06:03.9197396Z ##[group]Run python3 -I -u "$PACK/check.py" block --request "$PACK/request.json" --input inputs --shard "$SHARD" --block 0
+2026-12-12T00:06:03.9197896Z [36;1mpython3 -I -u "$PACK/check.py" block --request "$PACK/request.json" --input inputs --shard "$SHARD" --block 0[0m
+2026-12-12T00:06:03.9238781Z shell: /usr/bin/bash -e {0}
+2026-12-12T00:06:03.9238941Z env:
+2026-12-12T00:06:03.9239104Z   PACK: harness/verification/erdos1052/session-ced9/hosted
+2026-12-12T00:06:03.9239297Z   SHARD: 11
+2026-12-12T00:06:03.9239409Z ##[endgroup]
+2026-12-12T00:06:29.9749752Z {"row": "ordinary-170-7673", "verified": true, "reason": null}
+2026-12-12T00:06:40.8562947Z {"row": "ordinary-74-4993", "verified": true, "reason": null}
+2026-12-12T00:06:52.1925534Z {"row": "ordinary-150-7193", "verified": true, "reason": null}
+2026-12-12T00:07:06.1961458Z {"row": "ordinary-846-24953", "verified": true, "reason": null}
+2026-12-12T00:07:22.2573677Z {"row": "ordinary-593-18553", "verified": true, "reason": null}
+2026-12-12T00:07:38.0232455Z {"row": "ordinary-820-24121", "verified": true, "reason": null}
+2026-12-12T00:07:55.4493768Z {"row": "ordinary-160-7393", "verified": true, "reason": null}
+2026-12-12T00:08:12.2698176Z {"row": "ordinary-619-19333", "verified": true, "reason": null}
+2026-12-12T00:08:30.1496262Z {"row": "ordinary-835-24677", "verified": true, "reason": null}
+2026-12-12T00:08:46.3591306Z {"row": "ordinary-222-9161", "verified": true, "reason": null}
+2026-12-12T00:08:46.5012404Z {"checkpoint": 0, "accepted": 10, "requested": 10}
+2026-12-12T00:08:46.5636699Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-12T00:08:46.5636937Z with:
+2026-12-12T00:08:46.5637062Z   name: ced9-cells-48903108619-1-s11-b0
+2026-12-12T00:08:46.5637224Z   path: result/block-0.tar.gz
+2026-12-12T00:08:46.5637362Z   retention-days: 14
+2026-12-12T00:08:46.5637492Z   if-no-files-found: error
+2026-12-12T00:08:46.5637626Z   compression-level: 6
+2026-12-12T00:08:46.5637746Z   overwrite: false
+2026-12-12T00:08:46.5637867Z   include-hidden-files: false
+2026-12-12T00:08:46.5638001Z env:
+2026-12-12T00:08:46.5638152Z   PACK: harness/verification/erdos1052/session-ced9/hosted
+2026-12-12T00:08:46.5638349Z   SHARD: 11
+2026-12-12T00:08:46.5638455Z ##[endgroup]
+2026-12-12T00:08:46.6806440Z (node:4485) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T00:08:46.6807108Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T00:08:46.6838261Z With the provided path, there will be 1 file uploaded
+2026-12-12T00:08:46.6841378Z Artifact name is valid!
+2026-12-12T00:08:46.6841731Z Root directory input is valid!
+2026-12-12T00:08:46.9489524Z Beginning upload of artifact content to blob storage
+2026-12-12T00:08:47.0670956Z (node:4485) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T00:08:47.3801386Z Uploaded bytes 3300065
+2026-12-12T00:08:47.4146272Z Finished uploading artifact content to blob storage!
+2026-12-12T00:08:47.4147338Z SHA256 digest of uploaded artifact zip is 067970613e42536cbbd26bf2971688e1d97e2862afa274c0fbc2885fc82e5f89
+2026-12-12T00:08:47.4147797Z Finalizing artifact upload
+2026-12-12T00:08:47.7307034Z Artifact ced9-cells-48903108619-1-s11-b0.zip successfully finalized. Artifact ID 16582944947
+2026-12-12T00:08:47.7307896Z Artifact ced9-cells-48903108619-1-s11-b0 has been successfully uploaded! Final size is 3300065 bytes. Artifact ID is 16582944947
+2026-12-12T00:08:47.7312441Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48903108619/artifacts/16582944947
+2026-12-12T00:08:47.7433736Z ##[group]Run python3 -I -u "$PACK/check.py" block --request "$PACK/request.json" --input inputs --shard "$SHARD" --block 1
+2026-12-12T00:08:47.7434208Z [36;1mpython3 -I -u "$PACK/check.py" block --request "$PACK/request.json" --input inputs --shard "$SHARD" --block 1[0m
+2026-12-12T00:08:47.7468618Z shell: /usr/bin/bash -e {0}
+2026-12-12T00:08:47.7468773Z env:
+2026-12-12T00:08:47.7468926Z   PACK: harness/verification/erdos1052/session-ced9/hosted
+2026-12-12T00:08:47.7469110Z   SHARD: 11
+2026-12-12T00:08:47.7469225Z ##[endgroup]
+2026-12-12T00:09:08.3481197Z {"row": "ordinary-173-7789", "verified": true, "reason": null}
+2026-12-12T00:09:27.0672342Z {"row": "ordinary-134-6733", "verified": true, "reason": null}
+2026-12-12T00:09:48.0978349Z {"row": "ordinary-379-13121", "verified": true, "reason": null}
+2026-12-12T00:10:08.3255125Z {"row": "ordinary-113-6221", "verified": true, "reason": null}
+2026-12-12T00:10:30.5133803Z {"row": "ordinary-587-18457", "verified": true, "reason": null}
+2026-12-12T00:10:56.7269330Z {"row": "ordinary-780-23269", "verified": true, "reason": null}
+2026-12-12T00:11:20.7154129Z {"row": "ordinary-363-12757", "verified": true, "reason": null}
+2026-12-12T00:11:46.6844613Z {"row": "ordinary-216-8933", "verified": true, "reason": null}
+2026-12-12T00:12:15.2863388Z {"row": "ordinary-759-22717", "verified": true, "reason": null}
+2026-12-12T00:12:46.4063258Z {"row": "ordinary-608-19073", "verified": true, "reason": null}
+2026-12-12T00:12:46.4476466Z {"checkpoint": 1, "accepted": 10, "requested": 10}
+2026-12-12T00:12:46.5011922Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-12T00:12:46.5012150Z with:
+2026-12-12T00:12:46.5012277Z   name: ced9-cells-48903108619-1-s11-b1
+2026-12-12T00:12:46.5012437Z   path: result/block-1.tar.gz
+2026-12-12T00:12:46.5012576Z   retention-days: 14
+2026-12-12T00:12:46.5012705Z   if-no-files-found: error
+2026-12-12T00:12:46.5012838Z   compression-level: 6
+2026-12-12T00:12:46.5012960Z   overwrite: false
+2026-12-12T00:12:46.5013101Z   include-hidden-files: false
+2026-12-12T00:12:46.5013232Z env:
+2026-12-12T00:12:46.5013377Z   PACK: harness/verification/erdos1052/session-ced9/hosted
+2026-12-12T00:12:46.5013553Z   SHARD: 11
+2026-12-12T00:12:46.5013658Z ##[endgroup]
+2026-12-12T00:12:46.6097731Z (node:6659) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T00:12:46.6098437Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T00:12:46.6128745Z With the provided path, there will be 1 file uploaded
+2026-12-12T00:12:46.6132312Z Artifact name is valid!
+2026-12-12T00:12:46.6132552Z Root directory input is valid!
+2026-12-12T00:12:46.8804735Z Beginning upload of artifact content to blob storage
+2026-12-12T00:12:46.9002279Z (node:6659) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T00:12:47.1149326Z Uploaded bytes 264606
+2026-12-12T00:12:47.1510795Z Finished uploading artifact content to blob storage!
+2026-12-12T00:12:47.1511319Z SHA256 digest of uploaded artifact zip is 9e18e0e8c88fadfe4c36d762955b85b76c669a4a8f1dd37de8cd40b9c59353cf
+2026-12-12T00:12:47.1512884Z Finalizing artifact upload
+2026-12-12T00:12:47.5116310Z Artifact ced9-cells-48903108619-1-s11-b1.zip successfully finalized. Artifact ID 16584924394
+2026-12-12T00:12:47.5117186Z Artifact ced9-cells-48903108619-1-s11-b1 has been successfully uploaded! Final size is 264606 bytes. Artifact ID is 16584924394
+2026-12-12T00:12:47.5123122Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48903108619/artifacts/16584924394
+2026-12-12T00:12:47.5268813Z ##[group]Run python3 -I -u "$PACK/check.py" block --request "$PACK/request.json" --input inputs --shard "$SHARD" --block 2
+2026-12-12T00:12:47.5269255Z [36;1mpython3 -I -u "$PACK/check.py" block --request "$PACK/request.json" --input inputs --shard "$SHARD" --block 2[0m
+2026-12-12T00:12:47.5303337Z shell: /usr/bin/bash -e {0}
+2026-12-12T00:12:47.5303483Z env:
+2026-12-12T00:12:47.5303640Z   PACK: harness/verification/erdos1052/session-ced9/hosted
+2026-12-12T00:12:47.5303821Z   SHARD: 11
+2026-12-12T00:12:47.5303936Z ##[endgroup]
+2026-12-12T00:13:17.1227864Z {"row": "ordinary-837-24709", "verified": true, "reason": null}
+2026-12-12T00:13:47.5822802Z {"row": "ordinary-401-13681", "verified": true, "reason": null}
+2026-12-12T00:13:58.5123553Z {"row": "ordinary-334-12113", "verified": false, "reason": "command failed: CellOrdinary12113.compile"}
+2026-12-12T00:14:09.6826112Z {"row": "ordinary-70-4909", "verified": false, "reason": "command failed: CellOrdinary4909.compile"}
+2026-12-12T00:14:20.8014888Z {"row": "ordinary-487-15889", "verified": false, "reason": "command failed: CellOrdinary15889.compile"}
+2026-12-12T00:14:31.6260988Z {"row": "ordinary-618-19309", "verified": false, "reason": "command failed: CellOrdinary19309.compile"}
+2026-12-12T00:14:42.2964581Z {"row": "ordinary-304-11369", "verified": false, "reason": "command failed: CellOrdinary11369.compile"}
+2026-12-12T00:14:53.4169473Z {"row": "ordinary-648-19997", "verified": false, "reason": "command failed: CellOrdinary19997.compile"}
+2026-12-12T00:15:04.3873175Z {"row": "ordinary-813-23981", "verified": false, "reason": "command failed: CellOrdinary23981.compile"}
+2026-12-12T00:15:15.6364377Z {"row": "ordinary-431-14489", "verified": false, "reason": "command failed: CellOrdinary14489.compile"}
+2026-12-12T00:15:15.6811090Z {"checkpoint": 2, "accepted": 2, "requested": 10}
+2026-12-12T00:15:15.7339459Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-12T00:15:15.7339699Z with:
+2026-12-12T00:15:15.7339831Z   name: ced9-cells-48903108619-1-s11-b2
+2026-12-12T00:15:15.7339995Z   path: result/block-2.tar.gz
+2026-12-12T00:15:15.7340138Z   retention-days: 14
+2026-12-12T00:15:15.7340273Z   if-no-files-found: error
+2026-12-12T00:15:15.7340620Z   compression-level: 6
+2026-12-12T00:15:15.7340761Z   overwrite: false
+2026-12-12T00:15:15.7340890Z   include-hidden-files: false
+2026-12-12T00:15:15.7341026Z env:
+2026-12-12T00:15:15.7341174Z   PACK: harness/verification/erdos1052/session-ced9/hosted
+2026-12-12T00:15:15.7341355Z   SHARD: 11
+2026-12-12T00:15:15.7341463Z ##[endgroup]
+2026-12-12T00:15:15.8383461Z (node:8506) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T00:15:15.8384175Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T00:15:15.8417293Z With the provided path, there will be 1 file uploaded
+2026-12-12T00:15:15.8420225Z Artifact name is valid!
+2026-12-12T00:15:15.8420742Z Root directory input is valid!
+2026-12-12T00:15:16.1007181Z Beginning upload of artifact content to blob storage
+2026-12-12T00:15:16.1177979Z (node:8506) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T00:15:16.4255046Z Uploaded bytes 243892
+2026-12-12T00:15:16.4618772Z Finished uploading artifact content to blob storage!
+2026-12-12T00:15:16.4619366Z SHA256 digest of uploaded artifact zip is 02fc81cc6780a28666202592b33ad9890b6f22c5592620dfab8ece0676a9e02f
+2026-12-12T00:15:16.4620660Z Finalizing artifact upload
+2026-12-12T00:15:16.8227577Z Artifact ced9-cells-48903108619-1-s11-b2.zip successfully finalized. Artifact ID 16584579852
+2026-12-12T00:15:16.8228404Z Artifact ced9-cells-48903108619-1-s11-b2 has been successfully uploaded! Final size is 243892 bytes. Artifact ID is 16584579852
+2026-12-12T00:15:16.8232814Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48903108619/artifacts/16584579852
+2026-12-12T00:15:16.8352043Z ##[group]Run python3 -I -u "$PACK/check.py" block --request "$PACK/request.json" --input inputs --shard "$SHARD" --block 3
+2026-12-12T00:15:16.8352489Z [36;1mpython3 -I -u "$PACK/check.py" block --request "$PACK/request.json" --input inputs --shard "$SHARD" --block 3[0m
+2026-12-12T00:15:16.8385503Z shell: /usr/bin/bash -e {0}
+2026-12-12T00:15:16.8385651Z env:
+2026-12-12T00:15:16.8385808Z   PACK: harness/verification/erdos1052/session-ced9/hosted
+2026-12-12T00:15:16.8385997Z   SHARD: 11
+2026-12-12T00:15:16.8386109Z ##[endgroup]
+2026-12-12T00:15:30.0527866Z {"row": "sixHoles-62-20749", "verified": false, "reason": "command failed: CellSixHoles20749.compile"}
+2026-12-12T00:15:40.9707754Z {"row": "ordinary-52-4337", "verified": false, "reason": "command failed: CellOrdinary4337.compile"}
+2026-12-12T00:15:52.0917031Z {"row": "ordinary-203-8677", "verified": false, "reason": "command failed: CellOrdinary8677.compile"}
+2026-12-12T00:16:02.8661341Z {"row": "ordinary-292-11113", "verified": false, "reason": "command failed: CellOrdinary11113.compile"}
+2026-12-12T00:16:13.8595269Z {"row": "ordinary-624-19433", "verified": false, "reason": "command failed: CellOrdinary19433.compile"}
+2026-12-12T00:16:13.9044324Z {"checkpoint": 3, "accepted": 0, "requested": 5}
+2026-12-12T00:16:13.9541759Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-12T00:16:13.9541998Z with:
+2026-12-12T00:16:13.9542130Z   name: ced9-cells-48903108619-1-s11-b3
+2026-12-12T00:16:13.9542295Z   path: result/block-3.tar.gz
+2026-12-12T00:16:13.9542463Z   retention-days: 14
+2026-12-12T00:16:13.9542600Z   if-no-files-found: error
+2026-12-12T00:16:13.9542745Z   compression-level: 6
+2026-12-12T00:16:13.9542873Z   overwrite: false
+2026-12-12T00:16:13.9543005Z   include-hidden-files: false
+2026-12-12T00:16:13.9543145Z env:
+2026-12-12T00:16:13.9543302Z   PACK: harness/verification/erdos1052/session-ced9/hosted
+2026-12-12T00:16:13.9543484Z   SHARD: 11
+2026-12-12T00:16:13.9543598Z ##[endgroup]
+2026-12-12T00:16:14.0624245Z (node:10265) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T00:16:14.0624904Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T00:16:14.0655620Z With the provided path, there will be 1 file uploaded
+2026-12-12T00:16:14.0659169Z Artifact name is valid!
+2026-12-12T00:16:14.0659443Z Root directory input is valid!
+2026-12-12T00:16:14.3042198Z Beginning upload of artifact content to blob storage
+2026-12-12T00:16:14.3245796Z (node:10265) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T00:16:14.5400767Z Uploaded bytes 234902
+2026-12-12T00:16:14.5732090Z Finished uploading artifact content to blob storage!
+2026-12-12T00:16:14.5732659Z SHA256 digest of uploaded artifact zip is 3aa32e0997ee7f1541e4390b8dde06e63a77f2e36a94ec53184e3e8dfde6db15
+2026-12-12T00:16:14.5734231Z Finalizing artifact upload
+2026-12-12T00:16:14.8819043Z Artifact ced9-cells-48903108619-1-s11-b3.zip successfully finalized. Artifact ID 16585471028
+2026-12-12T00:16:14.8819773Z Artifact ced9-cells-48903108619-1-s11-b3 has been successfully uploaded! Final size is 234902 bytes. Artifact ID is 16585471028
+2026-12-12T00:16:14.8823592Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48903108619/artifacts/16585471028
+2026-12-12T00:16:14.8949111Z ##[group]Run python3 -I -u "$PACK/check.py" finish --request "$PACK/request.json" --input inputs --shard "$SHARD"
+2026-12-12T00:16:14.8949684Z [36;1mpython3 -I -u "$PACK/check.py" finish --request "$PACK/request.json" --input inputs --shard "$SHARD"[0m
+2026-12-12T00:16:14.8983477Z shell: /usr/bin/bash -e {0}
+2026-12-12T00:16:14.8983631Z env:
+2026-12-12T00:16:14.8983792Z   PACK: harness/verification/erdos1052/session-ced9/hosted
+2026-12-12T00:16:14.8983996Z   SHARD: 11
+2026-12-12T00:16:14.8984113Z ##[endgroup]
+2026-12-12T00:16:17.4096834Z {"session_id": "sess-20261211-2240-ced9", "binding": {"github_harness_commit": "9eee0c6a668a7fce60dcb20dd825661bd184fa5c", "github_run_attempt": "1", "github_run_id": "48903108619", "harness_sha256": "edc1a7def0265141d1aa27c6a5b3159e842890af9d3bb407d96e250808d98045", "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "manifest_sha256": "bc584fd8dc3db0839f6f8ecc4d51be070a49ba76937fe02f266e5df9d8b61a04", "mode": "full", "request_sha256": "d555537ab9bc18832842e6badd56e0614680971aee244bf5ff28979d938e2357", "session_id": "sess-20261211-2240-ced9", "shard": 11, "source_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56"}, "requested": [11, 35, 59, 83, 107, 131, 155, 179, 203, 227, 251, 275, 299, 323, 347, 371, 395, 419, 443, 467, 491, 515, 539, 563, 587, 611, 635, 659, 683, 707, 731, 755, 779, 803, 827], "accepted": [11, 35, 59, 83, 107, 131, 155, 179, 203, 227, 251, 275, 299, 323, 347, 371, 395, 419, 443, 467, 491, 515], "complete_for_this_shard": false, "stock_verdict": null}
+2026-12-12T00:16:17.4171067Z ##[error]Process completed with exit code 1.
+2026-12-12T00:16:17.4220248Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-12T00:16:17.4220664Z with:
+2026-12-12T00:16:17.4220813Z   name: ced9-cells-48903108619-1-s11-diagnostics
+2026-12-12T00:16:17.4221045Z   path: result/*.json
+result/logs/
+result/modules/
+result/rows/
+
+2026-12-12T00:16:17.4221253Z   retention-days: 14
+2026-12-12T00:16:17.4221395Z   if-no-files-found: warn
+2026-12-12T00:16:17.4221560Z   compression-level: 6
+2026-12-12T00:16:17.4221696Z   overwrite: false
+2026-12-12T00:16:17.4221839Z   include-hidden-files: false
+2026-12-12T00:16:17.4221990Z env:
+2026-12-12T00:16:17.4222147Z   PACK: harness/verification/erdos1052/session-ced9/hosted
+2026-12-12T00:16:17.4222336Z   SHARD: 11
+2026-12-12T00:16:17.4222456Z ##[endgroup]
+2026-12-12T00:16:17.5301919Z (node:11971) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T00:16:17.5302594Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T00:16:17.5584921Z With the provided path, there will be 387 files uploaded
+2026-12-12T00:16:17.5587961Z Artifact name is valid!
+2026-12-12T00:16:17.5588273Z Root directory input is valid!
+2026-12-12T00:16:17.7935114Z Beginning upload of artifact content to blob storage
+2026-12-12T00:16:17.9431978Z (node:11971) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T00:16:18.1408965Z Uploaded bytes 217827
+2026-12-12T00:16:18.1737886Z Finished uploading artifact content to blob storage!
+2026-12-12T00:16:18.1738358Z SHA256 digest of uploaded artifact zip is 7ac1ca34b77f1025389ca05954351b727027b7675ee3170b3b20f1471e44a02d
+2026-12-12T00:16:18.1739632Z Finalizing artifact upload
+2026-12-12T00:16:18.5151102Z Artifact ced9-cells-48903108619-1-s11-diagnostics.zip successfully finalized. Artifact ID 16585191263
+2026-12-12T00:16:18.5151591Z Artifact ced9-cells-48903108619-1-s11-diagnostics has been successfully uploaded! Final size is 217827 bytes. Artifact ID is 16585191263
+2026-12-12T00:16:18.5155216Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48903108619/artifacts/16585191263
+2026-12-12T00:16:18.5330687Z Post job cleanup.
+2026-12-12T00:16:18.5893973Z [command]/usr/bin/git version
+2026-12-12T00:16:18.5922540Z git version 2.56.1
+2026-12-12T00:16:18.5943465Z Temporarily overriding HOME='/home/runner/work/_temp/abef314a-2e75-42e0-81d3-ea9b9f2d0361' before making global git config changes
+2026-12-12T00:16:18.5943899Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T00:16:18.5947293Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/inputs
+2026-12-12T00:16:18.5975635Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T00:16:18.6001727Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T00:16:18.6196430Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T00:16:18.6221440Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T00:16:18.6414826Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T00:16:18.6439345Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T00:16:18.6742168Z Post job cleanup.
+2026-12-12T00:16:18.7275571Z [command]/usr/bin/git version
+2026-12-12T00:16:18.7341989Z git version 2.56.1
+2026-12-12T00:16:18.7371789Z Temporarily overriding HOME='/home/runner/work/_temp/ea336cb4-75ce-4751-bc59-b68f33a0cfb2' before making global git config changes
+2026-12-12T00:16:18.7372323Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T00:16:18.7375735Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/harness
+2026-12-12T00:16:18.7412687Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T00:16:18.7444400Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T00:16:18.7659223Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T00:16:18.7689207Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T00:16:18.7889500Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T00:16:18.7914523Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T00:16:18.8217389Z Cleaning up orphan processes
+2026-12-12T00:16:18.8450762Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+
