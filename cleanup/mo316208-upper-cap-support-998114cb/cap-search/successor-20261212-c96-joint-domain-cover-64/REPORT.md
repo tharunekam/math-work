@@ -1,0 +1,72 @@
+# C96 simultaneous narrow-domain support on factorized physical cover
+
+236 actual candidate receipts reconciled from immutable Git bytes. Generation 63's 59,703 pair-domain zero prunes were genuine necessary-condition diagnostics, but its maximum depth was only 13. Pairwise support alone does not imply a simultaneously feasible tuple: three pairwise acyclic edges may close a cycle, or three disjoint mandatory slots may compete for two optional pole slots. For three or four selected domains of at most eight pair-compatible rows each, enumerate simultaneous local witnesses using distinct rows with disjoint columns, consistent midpoint tags and rollback forest joins. A shared row can cover multiple selected columns, and is joined only once. Any global completion supplies such a tuple. A complete enumeration may delete unsupported rows; a 512-state interruption retains all pair-filtered rows unchanged. This is a sound local strengthening, not a proof of global existence or exclusion. All previous controls plus joint-cycle, Hall, shared-row and half-tag cases compare against brute force. The frozen catalogue and exact positive replays are unchanged.
+
+{
+  "C": 96,
+  "shift": 20,
+  "sink": 30,
+  "core_id": 5,
+  "mask": 0,
+  "solver": "C96 factorized exact cover with bounded joint-domain forest support after pair consistency",
+  "source_sha256": "789b5c1da925c79fb6d12c07d737c5b929bde90c83e1d8cbfb02f915025cdc4e",
+  "exact_upper_verified": false,
+  "cap_full_replay": false,
+  "formal_exclusion": false,
+  "full_problem_solved": false,
+  "independent_external_review": false,
+  "graph_sha256": "79e0edc355a3e6fa4620f8bf0df177566ef99397d55b6f0bfaf85d99b780b14b",
+  "model_description_sha256": "d5f5af1b6425765ed809ae57706fa4b687bbdc8f9566953dcb3dcdbddd2a835e",
+  "predecessor_model_sha256": "eb2b448dfea0e79627cf8cd1fd212cbc74b71658083ee415b120c7f9509230ed",
+  "predecessor_catalogue_sha256": "94002fcc2d9b5220be77deef6f5b71f5976da3bf4c7a04d8ce367a0705effe21",
+  "predecessor_cpp_sha256": "17483f691b38b1f8a137f96fd148da6d24e2270534d4b0573ebce280e7f53ab8",
+  "graph_replay": {
+    "poles": 161,
+    "arcs": 2229,
+    "states": 129117,
+    "transitions": 195979,
+    "neutral_rows_including_empty": 1066919
+  },
+  "factorized_catalogue_complete": true,
+  "catalogue_sha256": "94002fcc2d9b5220be77deef6f5b71f5976da3bf4c7a04d8ce367a0705effe21",
+  "solver_rows": 435191,
+  "neutral_paths": 1066919,
+  "split_pole": 92,
+  "split_layer": 14,
+  "midpoint_states": 3078,
+  "admitted_half_rows": 95488,
+  "sparse_links": 10236349,
+  "catalogue_visits": 3755001,
+  "catalogue_seconds": 4.631950740000022,
+  "cpp_source_sha256": "d7a1c4b8be00b78168e374e24f4ef7c30848a7c615b488b0271d08fd49bd5eb2",
+  "cpp_binary_sha256": "c085e067e73c11148a34d4e148197a051b49bc6bb89e11dcba6cf9951e54c77d",
+  "new_model_description_sha256": "eb2b448dfea0e79627cf8cd1fd212cbc74b71658083ee415b120c7f9509230ed",
+  "status": "BUDGET",
+  "search": {
+    "status": "BUDGET",
+    "nodes": 231891,
+    "row_trials": 520383,
+    "cycle_rejects": 2285,
+    "filtered_column_evaluations": 121909,
+    "tag_zero_prunes": 899,
+    "memo_hits": 0,
+    "memo_inserts": 0,
+    "cycle_lookahead_rows": 6049321,
+    "cycle_zero_prunes": 4300,
+    "pair_checks": 10306383,
+    "pair_removed": 901854,
+    "pair_zero_prunes": 61226,
+    "pair_calls": 125601,
+    "joint_calls": 50437,
+    "joint_nodes": 712001,
+    "joint_removed": 26443,
+    "joint_zero_prunes": 195,
+    "joint_budget": 0,
+    "max_depth": 13,
+    "seconds": 240.124,
+    "row_ids": []
+  },
+  "seconds": 246.38760294300002
+}
+
+Next: Compare joint-domain pruning, budget fallbacks and search depth with generation 63; independently replay any exhaustion before treating it as a finite result. A budget, error or diagnostic outcome is not an exclusion.
