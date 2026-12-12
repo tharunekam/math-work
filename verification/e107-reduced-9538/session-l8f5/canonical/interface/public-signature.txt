@@ -1,0 +1,37 @@
+theorem refuted_iff_raw
+    (i p : Nat) (ws : Array Nat)
+    (hp : p = E107PackedRawB95b.packed)
+    (hws : ws = E107Copy91.validWords) :
+    E107Copy91.Refuted i ↔
+      (let rawClause : Nat → Array Nat := fun j =>
+        if j < 9538 then
+          let z := (p >>> (38 * j)) &&& 274877906943
+          let a := (z >>> 2) &&& 4095
+          let b := (z >>> 14) &&& 4095
+          let c := (z >>> 26) &&& 4095
+          match z % 4 with
+          | 1 => #[a]
+          | 2 => #[a, b]
+          | 3 => #[a, b, c]
+          | _ => #[]
+        else #[]
+       let word := ws[i]?.getD 0
+       let units : List Nat :=
+         [if word.testBit 0 then 2 else 3,
+          if word.testBit 1 then 212 else 213,
+          if word.testBit 2 then 394 else 395,
+          if word.testBit 3 then 550 else 551,
+          if word.testBit 4 then 682 else 683,
+          if word.testBit 5 then 792 else 793,
+          if word.testBit 6 then 882 else 883,
+          if word.testBit 7 then 954 else 955,
+          if word.testBit 8 then 1010 else 1011,
+          if word.testBit 9 then 1052 else 1053,
+          if word.testBit 10 then 1082 else 1083,
+          if word.testBit 11 then 1102 else 1103,
+          if word.testBit 12 then 1114 else 1115,
+          if word.testBit 13 then 1120 else 1121]
+       ∀ v : Nat → Bool,
+         ¬ ((∀ j : Nat, j < 9538 →
+               ∃ l ∈ (rawClause j).toList, v (l / 2) = (l % 2 == 0)) ∧
+            ∀ l ∈ units, v (l / 2) = (l % 2 == 0)))

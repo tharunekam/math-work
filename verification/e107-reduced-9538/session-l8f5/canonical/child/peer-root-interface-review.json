@@ -1,0 +1,64 @@
+{
+  "schema": "e107-canonical-root-static-peer-review-v1",
+  "session": "sess-20261211-2248-l8f5/pr_audit",
+  "status": "PASS_STATIC_REVIEW",
+  "local_lean_execution": false,
+  "native_acceptance_claimed": false,
+  "candidate_sha256": "d66558e71296fd77431bedc7f1b2b0fe530d6e45db8ff477762757181360444d",
+  "extension_sha256": "8e9423a1f72ab7fdcbd2d357d2171f1d93e44c458caf353b038cfd3a8c6675c6",
+  "public_signature_sha256": "3f5854385e43ebb84c26ed61e0f5d442c9bc3c77db717c18a25200750835fac0",
+  "checks": [
+    "All three original trace declarations retain byte-identical theorem bodies and signatures.",
+    "The complete original H1-H4/all_refuted_of_ranges/main source tail is byte-identical.",
+    "All fully qualified private Clause/Holds/maskClause/Valid/caseDB/unitsAt/packed names refer to declarations in the same canonical root file; no private-model redeclaration is introduced.",
+    "Mask insertion equivalence correctly splits positive versus negative bits and proves both directions for an arbitrary accumulator.",
+    "List fold induction preserves the accumulator disjunction and exact literal membership; Array.foldl_toList orientation matches the pinned core theorem.",
+    "Case validity is equivalent to exact9538 packed-row truths and all fourteen original unit truths, using accepted packedRows_eq for both base membership directions.",
+    "Public equivalence substitutes only exact data equalities, retains original out-of-range defaults, and proves both directions under universal valuations and negation.",
+    "Public standard side contains only Nat/Bool/Array/List data and functions; no Clause, Valid, Certified or private predicate alias remains.",
+    "No desired refutation, successful certificate, extra index bound, custom axiom, sorry or admit is assumed by the extension.",
+    "Owned child private raw predicate is the literal public RHS with exact data copies; singleton21/rest is an exact partition of parentH1 and uses the inverse equivalence directions."
+  ],
+  "primary_core_evidence": [
+    {
+      "index": 0,
+      "path": "src/Init/Data/Nat/Bitwise/Lemmas.lean",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "sha": "f5b6d83a0e10f066d90c44eccacaf0e6f97bf071",
+      "excerpts": [
+        {
+          "line": 371,
+          "text": "@[grind =]\ntheorem testBit_two_pow {n m : Nat} : testBit (2 ^ n) m = decide (n = m) := by\n  rw [testBit, shiftRight_eq_div_pow]\n  by_cases h : n = m"
+        },
+        {
+          "line": 385,
+          "text": "@[simp]\ntheorem testBit_two_pow_self {n : Nat} : testBit (2 ^ n) n = true := by\n  simp [testBit_two_pow]\n"
+        },
+        {
+          "line": 573,
+          "text": "\n@[simp, grind =] theorem testBit_or (x y i : Nat) : (x ||| y).testBit i = (x.testBit i || y.testBit i) := by\n  simp [HOr.hOr, OrOp.or, lor, testBit_bitwise ]\n"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "path": "src/Init/Data/Array/Bootstrap.lean",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "sha": "89252603cff93e38af0001bbd842c41470f15528",
+      "excerpts": [
+        {
+          "line": 45,
+          "text": "\n@[simp, grind =] theorem foldl_toList (f : \u03b2 \u2192 \u03b1 \u2192 \u03b2) {init : \u03b2} {xs : Array \u03b1} :\n    xs.toList.foldl f init = xs.foldl f init :=\n  List.foldl_eq_foldlM .. \u25b8 foldlM_toList .."
+        }
+      ]
+    }
+  ],
+  "concrete_issues": [],
+  "execution_gates_still_required": [
+    "Strict native compilation of the whole derivative, including the five original style-repair sites.",
+    "Actual imported-child data inference and both nonempty sample21 trace checks.",
+    "Independent kernel replay and exact exported-type/recursive-axiom audit.",
+    "Unchanged current stock checker on the root, child and leaf."
+  ],
+  "limitations": "This is a bounded independent static review. It does not establish that unexecuted Lean elaboration succeeds or that the remaining255 cases/all990 cases/registeredH2 are proved."
+}
