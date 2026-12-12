@@ -320,3 +320,10 @@ The complete original raw failure packet for actual run `48931228901` is authent
 Root's exact 3,143-byte candidate `73a996ac457b4c3be33ab0951b412f78e76dfaa2c72c77d6f115261ce606cb62` makes the same original `Fintype X` premise an explicit theorem binder after a declaration-local omit. All other arguments, conclusion, full hmap proof and entire branch are byte-identical. Both independent source reviews pass; the same literal guard and all strict gates remain required. Candidate Lean acceptance is PENDING, and the original five-module closure has zero explicit placeholders.
 
 The read-only post-D1 integration map is archived as a proposed conditional GPath14 adapter only. It creates no scope, proof source, continuation or workflow. Full D1 run `48927245556` continues unchanged; its registered target remains OPEN.
+
+
+### Mesh explicit original-instance retry at 93090467 — sess-20261211-2255-82f0
+
+At 2026-12-12T04:39:02.577851+00:00, activate exact source `9309046762ac7d8b22c63a0afcf3624ac6758c7c` with request `177b10149f81c8837bde302c33e53f8e8ed070ed0163e9662e6353a38de59a87`. The local omit removes only the automatically included section instance; the same original `Fintype X` hypothesis is written explicitly on the theorem. All other leaf arguments, conclusion, hmap proof, branch proof and four checked foundations are unchanged. The literal guard remains `32fc7d95c0ae3b119be869cb4e7385763975886fc3052af066b31fd9d67b4e9d`; six strict compiler/fresh kernel pairs and nine named axiom reports remain required. Candidate endpoint acceptance is PENDING.
+
+The separate bounded E138 read-only diagnosis is preserved: PR display lists 2,525 paths, while the actual live-main/head merge-base comparison yields the four intended additions. The existing owner already recorded the display discrepancy and completed/released the work; no E138 claim or mutation is made. This evidence does not change any E128 scope or verification gate. Full D1 run `48927245556` and its controls remain untouched, the existing same-scope lease expires `2026-12-12T06:03:12.183978Z`, larger continuations remain inactive, and the registered target remains OPEN.
