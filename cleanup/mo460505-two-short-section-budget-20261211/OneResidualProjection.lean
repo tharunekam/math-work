@@ -21,7 +21,7 @@ theorem pair_bound (n1 n2 n3 n4 n5 D : ℤ)
     (hm : n1+2*n2+3*n3+4*n4+5*n5 = 45)
     (he : n4+n5 ≤ 1)
     (hd : D = n2+3*n3+6*n4+10*n5) :
-    D ≤ 50 ∧ 14 ≤ n1+n2+n3+n4+n5 := by omega
+    D ≤ 50 ∧ 15 ≤ n1+n2+n3+n4+n5 := by omega
 
 theorem pair_bound_nonmixed (n1 n2 n3 n4 D : ℤ)
     (h1 : 0 ≤ n1) (h2 : 0 ≤ n2) (h3 : 0 ≤ n3)
