@@ -12,8 +12,8 @@ theorem rank_two_direction_conflict (b c u v : ℤ)
 
 /-- Six active fibers force small original degree via the clean-neighbor count. -/
 theorem rank_two_small_support (d f s a : ℕ)
-    (hf : f≤6) (hs : s+1≤f) (ha : a≤2*(s-1))
-    (hd : d≤f+a) (hp : 1≤s) : d≤14 := by
+    (hf : f ≤ 6) (hs : s + 1 ≤ f) (ha : a ≤ 2 * (s - 1))
+    (hd : d ≤ f + a) (hp : 1 ≤ s) : d ≤ 14 := by
   omega
 
 /-- A lone single-edge block is inconsistent with equal original degrees. -/
