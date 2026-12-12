@@ -1,0 +1,174 @@
+{
+  "alpha": "9/25",
+  "compile_timeout_seconds": 1800,
+  "contract": {
+    "bytes": 509,
+    "content": "import E128Session82f0.D1Bind\n\n/- Exact conditional donor support contract; not the full Erd\u0151s 128 statement. -/\nnamespace E128Expected82f0\nopen W9061604VegaDonors\nopen scoped BigOperators\n\ntheorem exact_type :\n    SparseOn true (fun w =>\n      ImageRegion (3 : Fin 4) w \u2227\n      \u2200 a : X \u2192 Bool,\n        (\u2200 i j, a i = true \u2192 a j = true \u2192 \u00ac donorRel true i j) \u2192\n        (\u2211 i, if a i then w i else 0) \u2264 (9 / 25 : \u211d)) := by\n  exact E128Session82f0.alternateHeavySparse\n\nend E128Expected82f0\n",
+    "git_blob": "17f895e4e15deb78dbf4be5556ee66a4d1168b8f",
+    "module": "E128Expected82f0",
+    "sha256": "6099ab026a84140b6d7b24bef3cea3cfe4fb9198203e91b9c085458fc95d8a46"
+  },
+  "data": [
+    {
+      "bytes": 21268,
+      "git_blob": "93fa3bf71da9665fd31218447cd7c685d23ec354",
+      "path": "verification/erdos128/session-82f0/compression/alpha-9-25-common-grid.json",
+      "sha256": "ac22e4d3156424eee6521473cf9acb83f2b0ebebbce1fab731c6dccbd9194321"
+    }
+  ],
+  "kernel_timeout_seconds": 1800,
+  "kind": "E128_DONOR_SUPPORT",
+  "modules": [
+    {
+      "bytes": 5002,
+      "git_blob": "b3b981a118fb65174c65bd515a10f77531fbcdef",
+      "module": "Interpolation",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/Interpolation.lean",
+      "sha256": "8ae7eb6267b9283f69f35ee7a67e28c09682b2a2d76b816aef8046916fe05992"
+    },
+    {
+      "bytes": 15335,
+      "git_blob": "54174baa96d7350e1211bd735a4ec250c4d03a22",
+      "module": "W160Mask",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/W160Mask.lean",
+      "sha256": "492602662f06ffc522a258291f1d08c9c26321271801fb4239c9ccc7222d0131"
+    },
+    {
+      "bytes": 4359,
+      "git_blob": "ebd5533934c53532973a9373b319ea2e463e313f",
+      "module": "SupportLift",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/SupportLift.lean",
+      "sha256": "5fda7cf5fa8bbaa9d50169a65abb4fbb8d17e4f7c1704c1ebb7a516a0d2ea5fd"
+    },
+    {
+      "bytes": 11603,
+      "git_blob": "09eecfbe966f786dd49c29057168c73f3664c122",
+      "module": "VegaDonors",
+      "path": "verification/erdos128/session-82f0/inputs/VegaDonors.lean",
+      "sha256": "da2f4cd2c0ecb34b5b4b6bc47ebc36cf80caa58c77a4205b798c7edce4f8b563"
+    },
+    {
+      "bytes": 4557,
+      "git_blob": "9b2d26549a0ec188a857051aaba6b0917d862130",
+      "module": "E128Session82f0.D1Definitions",
+      "path": "lemmas/E128Session82f0/D1Definitions.lean",
+      "sha256": "e6e003c02c80657480ffe69d47fe38e5b1bbdbe5e1121078872a94db62212f2a"
+    },
+    {
+      "bytes": 18934,
+      "git_blob": "5b1ddf02020820a8e7af544671ef036608d8c68b",
+      "module": "E128Session82f0.D1Cell000",
+      "path": "lemmas/E128Session82f0/D1Cell000.lean",
+      "sha256": "f2ed19cb06388020a8369fa17e89542969406f0f032c9a3105ffa3a3ced7169c"
+    },
+    {
+      "bytes": 15295,
+      "git_blob": "56e2c4658baf42bde75f80b652de38b8ffe953c7",
+      "module": "E128Session82f0.D1Cell001",
+      "path": "lemmas/E128Session82f0/D1Cell001.lean",
+      "sha256": "f2228ca38e4a41c8d306ff954fca2da0e82530797e1aea3d5a25ba278e57a2da"
+    },
+    {
+      "bytes": 20122,
+      "git_blob": "d708e4f44ad9cfd4eedf60a19a5ceae5903c3be1",
+      "module": "E128Session82f0.D1Cell002",
+      "path": "lemmas/E128Session82f0/D1Cell002.lean",
+      "sha256": "a5a4945e4074653f7939ce2624ce56f80550a3a5620097279525e0b9750bd4d7"
+    },
+    {
+      "bytes": 14912,
+      "git_blob": "e208bf4e138a7cab73ec0dc6c4bf39a7500284a3",
+      "module": "E128Session82f0.D1Cell003",
+      "path": "lemmas/E128Session82f0/D1Cell003.lean",
+      "sha256": "54d2624e57e52d95f68b3088fcaabfc45f3b61752a2752b6b2536cd6d0192075"
+    },
+    {
+      "bytes": 18469,
+      "git_blob": "9951d80f256c7d1589c759ce77f66e39f159c0a3",
+      "module": "E128Session82f0.D1Cell004",
+      "path": "lemmas/E128Session82f0/D1Cell004.lean",
+      "sha256": "ff8aace9f28e9db55fa3ca8a7c94906a10ccd177c36d1a5b508a042850094aff"
+    },
+    {
+      "bytes": 22467,
+      "git_blob": "b0b331a1ee2e584f276f066dc63c33cf1df1bbb0",
+      "module": "E128Session82f0.D1Cell005",
+      "path": "lemmas/E128Session82f0/D1Cell005.lean",
+      "sha256": "aaa6a51a364b662365a22939db4ad8e2a5769e1872f93c17c6db7acb141766d2"
+    },
+    {
+      "bytes": 23870,
+      "git_blob": "fea8874784c1a4f45f175f25c1aea502ee901c7d",
+      "module": "E128Session82f0.D1Cell006",
+      "path": "lemmas/E128Session82f0/D1Cell006.lean",
+      "sha256": "96582ed33dab45c7fe996651bb84e6a37890d268636b010ba9f84274f45e3fb4"
+    },
+    {
+      "bytes": 24121,
+      "git_blob": "77b96cbb062f390907f0cfa966001dc10cae8507",
+      "module": "E128Session82f0.D1Cell007",
+      "path": "lemmas/E128Session82f0/D1Cell007.lean",
+      "sha256": "62221acb0ecec8ca524e31bc35884c628e04966001eee858c6e52e746e8e3536"
+    },
+    {
+      "bytes": 14966,
+      "git_blob": "fb3a8b41844704298706d5898a8feda7bf5da02a",
+      "module": "E128Session82f0.D1Cell008",
+      "path": "lemmas/E128Session82f0/D1Cell008.lean",
+      "sha256": "95cf2695b5fb42f361ccdaecdacacd1b25657ceed4c42b19d266625a1a29a758"
+    },
+    {
+      "bytes": 11871,
+      "git_blob": "fcd6df3c2c3f3128ffc8beacb2411b6a9c0d1f87",
+      "module": "E128Session82f0.D1Cell009",
+      "path": "lemmas/E128Session82f0/D1Cell009.lean",
+      "sha256": "57ab7ad61651aecdaf06d5a7c22841f239a75aceddbb4a510b68613da91253ad"
+    },
+    {
+      "bytes": 16808,
+      "git_blob": "52dbe70c53cceacb2414b762d077c5a42f7df5ce",
+      "module": "E128Session82f0.D1Cell010",
+      "path": "lemmas/E128Session82f0/D1Cell010.lean",
+      "sha256": "9f35e05e7656298dbbd78371223dfdcc872d3694e85738a24eed2ffe9aca4fa8"
+    },
+    {
+      "bytes": 4465,
+      "git_blob": "7db1174dd3db999933a78462f9a7ea33192659bc",
+      "module": "E128Session82f0.D1Certificate",
+      "path": "lemmas/E128Session82f0/D1Certificate.lean",
+      "sha256": "fec3ec42d5ce06bd6e54f96d3aa5b7410c416a000644ca9aa625f65f8ec2121a"
+    },
+    {
+      "bytes": 9564,
+      "git_blob": "5a194a93b1feb2b4eceef272aa5bfa172e82966e",
+      "module": "E128Session82f0.D1Bind",
+      "path": "lemmas/E128Session82f0/D1Bind.lean",
+      "sha256": "e14f41a9512dcfdde4421566542b7c7e6a9e27bd434d0cd431412701542ab663"
+    }
+  ],
+  "pins": {
+    "bytes": 1436,
+    "git_blob": "3afd31ad88ed459f25f8f8ed8622927dba7ccb4f",
+    "sha256": "a70d9235cab993c831ba217d4bb70f63cd753d75aededa71a02fc3399034120b"
+  },
+  "registered_stock_verdict": null,
+  "schema_version": 1,
+  "scope": "Original mask24574 alternate-heavy ImageRegion3 conditional SparseOn theorem",
+  "source_commit": "b2f15083af7c56bbcf27fbbab1a0f10f7fccd78d",
+  "source_tree": "742f4c4d7123fea4348290a005d246b9bae4e69d",
+  "theorems": [
+    "E128Session82f0.cell000",
+    "E128Session82f0.cell001",
+    "E128Session82f0.cell002",
+    "E128Session82f0.cell003",
+    "E128Session82f0.cell004",
+    "E128Session82f0.cell005",
+    "E128Session82f0.cell006",
+    "E128Session82f0.cell007",
+    "E128Session82f0.cell008",
+    "E128Session82f0.cell009",
+    "E128Session82f0.cell010",
+    "E128Session82f0.certified_sparse",
+    "E128Session82f0.alternateHeavySparse"
+  ]
+}
