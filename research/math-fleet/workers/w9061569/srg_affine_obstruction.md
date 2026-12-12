@@ -40,3 +40,19 @@ Source erdos552_srg_affine_audit.py SHA256 f701ea23fe458388f85b1c04ca34bcb23788f
 
 ## Verification boundary
 Four arithmetic lemmas in regular/SRGAffineObstruction.lean. The graph extraction, variance argument, eigenvalue argument and coefficient bounds above are not yet end-to-end Lean formalized. Do not report checker acceptance until the actual run and receipt are observed. No root filing.
+
+## Sharpened nearest-square band (j=0)
+
+For d>=64, c belongs to {-3,-2,-1,0}, 3(d-1)/2<=k<=3d/2, and 1<=mu<=2. The latter follows from k(k-1)/(d(d-1))<3. The bound
+  k^2-2d(d-1) >= d^2/4-5d/2+9/4
+is positive. Since r>=lambda-mu, the parameter identity gives
+  r >= d/6-14/3 >= d/12.
+Therefore 2<=m<=18. The polynomial E*d^2+F*d+H=0 has exactly 136 possible coefficient triples (indexed by c, mu, m, allowing duplicate polynomials). For each, if E=0 then F is nonzero by odd-coefficient obstruction; the unique rational root is -H/F. Otherwise the only integer roots are (-F +/- sqrt(F^2-4EH))/(2E), with nonnegative perfect-square discriminant and exact divisibility. This gives just three roots d>=64: (c,mu,m,d)=(-3,2,8,189),(0,2,7,118),(0,2,8,316). All violate the exact integral multiplicity condition (N-1)m-k divisible by r+m, with respective remainders 22,8,60. The attached exact certificate enumerates all 136 triples, not just a bounded range of degrees.
+
+For 5<=d<64, uniform leave regularity holds because (d-1)^2>floor((N-1)/(d-1))-1+k0 (checked for both eta). The ordinary SRG conditions and PSD bound give a unique parameter survivor d=63, eta=0, N=4000, k=93, lambda=8, mu=2, r=13, m=7, positive multiplicity 1395. Existence is not asserted. Thus at j=0 all d>=5 are excluded except for that single necessary parameter profile. The d>=64 assertion relies on the exact finite coefficient certificate, not on checking degrees up to an arbitrary cutoff.
+
+Degree-variance audit: 200 actual C4-free graph instances (184 irregular), 29 uniform leaves, 13 irregular original graphs with uniform leaves outside the strict regime (including five-vertex friendship graph). Four strict-rigidity-regime controls. Exact centered identity and squared norm bound on every graph. Two byte-identical runs. Local files erdos552_degree_variance_audit.py SHA256 be10eb44ece83d92222588dd094d7657100f95298dff8a1fb3c38b3082229b12 and erdos552_degree_variance_audit.json SHA256 5f52d7cfd1e021ada0aba9dd9e09db20071aa239ead6e728d2dfb1e9df8ce46d.
+Nearest-band certificate files erdos552_srg_nearest_certificate.py SHA256 85b82125edf2c5a4e61342751442b5ad6ff6e11c316f56f9993b5c9fc452627b and erdos552_srg_nearest_certificate.json SHA256 efc02f7916c57c64f8bb483620fc0ea38abb2608bb0dd330591d02b86eb14520. Two byte-identical executions. The complete finite enumeration is exact Python integer arithmetic, not yet a Lean certificate.
+
+## Pinned arithmetic verification
+Run 48956192925, job 150574649751, succeeded on the first attempt. Compiler source commit aa590481ef46659210d7098c3f6cd9a7eed7823f, blob 2e1e3d5bf8035898d9bdf1fcf46944ad93302ce2, SHA256 2a75b4b2bb7e4a12985c821785082f67323d5dad55de36f171c83681d64f66cc. Exact command lake env lean -o SRGAffineObstruction.olean SRGAffineObstruction.lean, zero exit, four declarations with only Classical.choice, propext, Quot.sound; original G16 ten declarations revalidated from four actual logs. Immutable and current source bytes match. Receipt archive verification/g23/srg-affine-and-original-receipts.json, commit 53d35368441d931d1f5342e22d9809ce03fd5ba9.
