@@ -1,0 +1,41 @@
+#!/usr/bin/env node
+// sess-20261211-2304-n2xr: derive only V7; keep all V6 artifacts immutable.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
+const here=path.dirname(fileURLToPath(import.meta.url));
+const read=n=>fs.readFileSync(path.join(here,n),'utf8');
+const write=(n,s)=>fs.writeFileSync(path.join(here,n),s);
+const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
+const dump=x=>JSON.stringify(x,null,2)+'\n';
+const sourceV6=read('ParentCandidateV6.lean');
+if(hash(sourceV6)!=='304ac7ccc804ce317f865a99616f6e2b60156774395422b4fb9ccd524122d6b6')throw Error('V6 source pin mismatch');
+const manifestV6=read('transformation-v6-manifest.json');
+if(hash(manifestV6)!=='306c2f66421b87883be6d19d40be36d90aa2b00fbbab5e65083741fcf97092ff')throw Error('V6 manifest pin mismatch');
+const manifest=JSON.parse(manifestV6);
+const patch=manifest.counted_proof_term_repairs.Reducer[0];
+if(patch.after.split('(simp_all; grind)').length!==3)throw Error('Expected exactly two anchored V6 sites');
+patch.after=patch.after.split('(simp_all; grind)').join('(simp_all; all_goals grind)');
+patch.reason='The two exact V5 linter sites produced six No goals to be solved errors in V6 stock run48907530480. all_goals applies grind to only the remaining goals, preserving original branching and avoiding disabled linters.';
+manifest.predecessor_history=[manifest.predecessor];
+manifest.predecessor={candidate:'ParentCandidateV6.lean',sha256:hash(sourceV6),bytes:Buffer.byteLength(sourceV6),stock_run:48907530480,stock_result:'FAILED_COMPILATION',error_count:6,warning_count:0,error_source_lines:[230,231],error_text:'No goals to be solved'};
+manifest.status='V7 repairs only the two V6 empty-goal tactic sequences from authenticated stock run48907530480. Full parent UNVERIFIED until exact stock checker succeeds.';
+manifest.generator_repairs.v7_empty_goal_guard='At exactly the two anchored n=2 reducer branches, (simp_all; grind) becomes (simp_all; all_goals grind). All other source bytes after deterministic assembly remain identical to V6, including certificates, aliases, let repair, imports and final theorem signature.';
+manifest.candidate_stats={status:'Awaiting deterministic V7 construction'};
+write('transformation-v7-manifest.json',dump(manifest));
+let script=read('compact-parent-v6.mjs');
+if(hash(script)!=='466a623a9d3753e9d1ce3816b62c926c735e8a2aad6aeda64135745b609a328c')throw Error('V6 builder pin mismatch');
+function once(a,b){if(script.split(a).length!==2)throw Error('Builder patch not unique');script=script.replace(a,b);}
+once('Usage: node compact-parent-v6.mjs','Usage: node compact-parent-v7.mjs');
+once("'ParentCandidateV6.lean'","'ParentCandidateV7.lean'");
+once("'transformation-v6-manifest.json'","'transformation-v7-manifest.json'");
+once("V6 source hash does not match manifest","V7 source hash does not match manifest");
+write('compact-parent-v7.mjs',script);
+const result=JSON.parse(execFileSync(process.execPath,[path.join(here,'compact-parent-v7.mjs')],{encoding:'utf8'}));
+const sourceV7=read('ParentCandidateV7.lean');
+if(sourceV6.split('(simp_all;grind)').length!==3||sourceV6.split('(simp_all;grind)').join('(simp_all;all_goals grind)')!==sourceV7)throw Error('V7 differs beyond the two authorized tactic sites');
+manifest.candidate_stats={...result.parts,replacements:result.replacementCount,bytes:result.bytes,sha256:result.sha256,margin:524288-result.bytes,full_parent_verified:false};
+write('transformation-v7-manifest.json',dump(manifest));
+console.log(dump({status:'V7 source reconstructed; exactly two tactic-site changes; full parent unverified',script_sha256:hash(script),manifest_sha256:hash(dump(manifest)),...manifest.candidate_stats}));

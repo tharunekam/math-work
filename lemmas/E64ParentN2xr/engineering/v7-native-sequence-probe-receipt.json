@@ -1,0 +1,60 @@
+{
+  "session_id": "sess-20261211-2304-n2xr",
+  "scope": "Strict Init-only native Lean 4.33.1 mixed finite-case sequence probe; not full parent acceptance",
+  "negative_control_exactly_three_solved_branches_fail": true,
+  "remaining_goals_repair_passes_warning_as_error": true,
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/68e06c5b6da3/lean-runtime/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/68e06c5b6da3/e64-v7-review",
+      "exit_code": 0,
+      "seconds": 0.14446922399838513,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/68e06c5b6da3/lean-runtime/bin/lean",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "BrokenSequence.lean"
+      ],
+      "cwd": "/workspace/scratch/68e06c5b6da3/e64-v7-review",
+      "exit_code": 1,
+      "seconds": 0.7180240389989194,
+      "stdout": "BrokenSequence.lean:6:37: error: No goals to be solved\nBrokenSequence.lean:6:37: error: No goals to be solved\nBrokenSequence.lean:6:37: error: No goals to be solved\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/68e06c5b6da3/lean-runtime/bin/lean",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-o",
+        "RemainingGoals.olean",
+        "RemainingGoals.lean"
+      ],
+      "cwd": "/workspace/scratch/68e06c5b6da3/e64-v7-review",
+      "exit_code": 0,
+      "seconds": 0.285855623000316,
+      "stdout": "'n2xr_mixed_goal_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "sources": [
+    {
+      "path": "BrokenSequence.lean",
+      "sha256": "c09355796f6c4e90737c3db81d65b0e1909b79779feb35bad7c4454c9b41dcae",
+      "bytes": 200
+    },
+    {
+      "path": "RemainingGoals.lean",
+      "sha256": "092e042f3a07ef4962ea2e2105cfef6dcc84b36b6f7691ffe537851630d80686",
+      "bytes": 249
+    }
+  ],
+  "positive_sequence_bytes_match_candidate_exactly": true
+}

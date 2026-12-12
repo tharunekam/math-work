@@ -1,0 +1,13 @@
+--- ParentCandidateV6.lean
++++ ParentCandidateV7.lean
+@@ -227,8 +227,8 @@
+     by_cases vw:v=w
+     · apply no4
+       apply dT G (n:=2) (by decide) ![a,b] ![u,v]
+-      · intro j k;fin_cases j<;> fin_cases k<;> (simp_all;grind)
+-      · intro j k;fin_cases j<;> fin_cases k<;> (simp_all;grind)
++      · intro j k;fin_cases j<;> fin_cases k<;> (simp_all;all_goals grind)
++      · intro j k;fin_cases j<;> fin_cases k<;> (simp_all;all_goals grind)
+       · intro j k;fin_cases j<;> fin_cases k<;> first | exact apart _ _
+       · intro j;fin_cases j<;> first | exact au | exact bv
+       · intro j;fin_cases j
