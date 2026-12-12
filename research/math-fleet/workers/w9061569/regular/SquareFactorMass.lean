@@ -53,7 +53,9 @@ theorem square_factor_finite (E T R d n b : ℝ)
     n/5 ≤ b := by
   have hnd : 0 ≤ n*d := mul_nonneg hn hd.le
   have h : d*(n/5) ≤ d*b := by nlinarith
-  exact (mul_le_mul_left₀ hd).1 h
+  by_contra hnot
+  have hlt : b < n/5 := lt_of_not_ge hnot
+  nlinarith [mul_pos hd (sub_pos.mpr hlt)]
 
 end Erdos552
 
