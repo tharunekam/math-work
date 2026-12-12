@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 23,
   "previous_checkpoint": "b089e2b411f54c21eefd93984a75d8bb063c7afb",
-  "coordination": "Generation 24, designated label retained. Operations registry revision 6533 confirmed checkpoint 99d3fcfb59fc9f012e60ed294a139d24695d6ea6 and confirmed expiry 2026-12-12T15:27:41.542601Z. Request stock planner guarded heartbeat on this new verified checkpoint; do not infer extension until actual readback.",
+  "coordination": "Generation 24 designated worker retained. Operations registry revision 6540 confirmed 13597de665ccd8f7d4b026632afe7014cd54dbc7 and expiry 2026-12-12T16:20:44.774741Z. New checkpoint heartbeat requested only with stock planner after verified source/audit receipts; do not infer renewal before readback.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2454,6 +2454,41 @@
         }
       },
       "scope": "Exact graph partner-set capacity q(S)<=min(2e(T),q(T)/2) if every triangle through S has two partners in T; general cut correction q(S)<=2e(V-S)+4e_triangle(S). Apply preceding local budget B_v=b_v+S_v with K=k+R^2+R and h>K/2. At every fixed-offset band, with limiting empirical law nu of b_v/d, alpha mean surplus, c=2j+3/2-2alpha, tail triangle incidence integral_[x,1](1-z)dnu <= min(nu([0,c-x])^2, half the partner triangle-incidence integral) at continuity thresholds x>c/2. Nearest-band regular d>=200 excludes class masses (3/5,1/5,1/5), triangle-free fractions (9/10,7/10,2/5). This profile passes prior high-budget set and variance inequalities, pairwise class incidence matrix, and even partner triangle-degree capacity; fails third-edge budget. Irregular d>=2000 excludes high degree d+1 mass 2/5 and all degree-d b/d in [61/100,63/100]. Illustrative limiting profile satisfies prior listed tests, not all earlier necessary conditions. 218 actual graph controls and 20958 subset ledgers, exact arithmetic, two byte-identical runs, both archived blobs match. Seven auxiliary declarations accepted after explicit projection rewrite repair, including finite pair-codegree injection, not full graph-level or asymptotic formalization. Root open."
+    },
+    "g24_high_class_triangle_cost": {
+      "proof": "c0de4f133b2a08c1bb26083e7dc054fab6a2681f",
+      "proof_blob": "db0afb61bfbbe4c34cc6ef5e388f614134d80b4a",
+      "lean_source": "dd2fe6dd21f46f0dbc2fb6c29b8cf75d8a2134ec",
+      "workflow": "7f2e4de21ea109757482c55941d3988987869066",
+      "checker_run": 48993682593,
+      "checker_job": 150693792398,
+      "declarations": 8,
+      "status": "success",
+      "source_blob": "e10530a796e5bc7f4c93524cfa86d46456032976",
+      "source_sha256": "a51bc8759ed2bc1f9bf8b3d5c8c91303dbe351b65c8e8d76c24e90a2f2264911",
+      "receipt_commit": "a25497abe0e13dcbd5c3f889194b4c47bd2ba79b",
+      "receipt_path": "verification/g24/high-class-triangle-and-original-receipts.json",
+      "audit_source": "e72502583553d5d5f6218a174aaecb24bb6cdeab",
+      "audit_result": "892393f1c6be6391f83cdd6cf63a0f19847d8de1",
+      "audit_source_blob": "e0ef7e7d7173309a86d12c91e2f59d75155d5c34",
+      "audit_result_blob": "01c98e81d7c2120b67ded8a7b42a0f26fb5e5089",
+      "audit_source_sha256": "5761a10c804787e9b5d07909a04e7449684eb7405183e777f0f7a5164546276c",
+      "audit_result_sha256": "bd9fd48e1ea8f059398ac51437eff275cfdaa4f96d4f11a12ef2227bec702104",
+      "audit": {
+        "graphs": 217,
+        "irregular": 200,
+        "markings": 19495,
+        "local_high_rows": 71820,
+        "local_sharp": 33161,
+        "HLL_triangles": 7361,
+        "positive_HLL_markings": 4878,
+        "weighted_cost_checks": 3978,
+        "finite_threshold_checks": 105,
+        "repeat_byte_identical": true,
+        "current_immutable_archive_matches": true,
+        "actual_nearest_band_controls": 0
+      },
+      "scope": "Exact local matching inequality g_v<=2s_v+b_v+2a_v for marked v, arbitrary marked set; reciprocal variance charge using distinct high-neighbor edges, sum cost <= centered variance. At eta=0 nearest square N=d^2+floor(d/2), each high vertex (degree d+1) must lie in at least one HLL triangle, both parities. If d>=10000 and high mass >=49/100, at least N/(10d) degree-d vertices have b_v<49d/100; no hypothesis on high triangle-free degree. Limiting p->1/2 and uniform low lower bound b0 imply b0 <= (3+sqrt(17))/16. Exact finite and limit graph extraction mathematical; eight arithmetic/sum auxiliaries kernel-accepted first attempt, ten G16 receipts revalidated. Limiting p=1/2, b_low/d=1/2, b_high/d=0 saturates inherited listed partner/variance constraints, not all previous tests. Vanishing exceptional mass still possible; no eta=1 or root proof. Actual arbitrary-marking controls; no genuine irregular nearest-band realization tested."
     }
   },
   "results": [
@@ -2987,7 +3022,7 @@
       "graph_level": "Full graph extraction/Perron-Frobenius, asymptotic and maximal-radius corollaries mathematical; weighted finite sum and four scalar/positivity auxiliaries formalized."
     }
   },
-  "next_action": "Use triangle partner capacities at high-class saturation: investigate near equality when the higher-degree class has nearly zero leave degrees, and derive additional triangle-type or neighborhood incidence constraints for even regular factors. Exact missing-order H2/root remain open. Do not repeat the verified pairwise or third-edge profile separations.",
+  "next_action": "Extend reciprocal variance charge to multiple marked degree classes and upper nearest-band eta=1, and seek a new graph-level obstruction for regular factors. Do not replay the forced HLL count or uniform saturated histogram exclusion. Root open.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -3282,15 +3317,15 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 24,
-  "current_scope": "Triangle partner-set third-edge capacities and tail-distribution obstructions for actual regular and irregular witnesses",
+  "current_scope": "High-class saturation: forced one-high-two-low triangles, reciprocal degree-variance charging, and an order-d exceptional-low-vertex obstruction at the lower nearest-square band",
   "most_recent_pinned_check": {
-    "run": 48987433517,
-    "job": 150674044118,
-    "source": "cbb80099d57b899556796043f5b82ed96dd7ab3e",
+    "run": 48993682593,
+    "job": 150693792398,
+    "source": "regular/HighClassTriangleCost.lean",
+    "source_sha256": "a51bc8759ed2bc1f9bf8b3d5c8c91303dbe351b65c8e8d76c24e90a2f2264911",
+    "declarations": 8,
     "status": "success",
-    "declarations": 7,
-    "exit_code": 0,
-    "receipt": "915543a5d4c72ee04c00672615c03067cebac719"
+    "receipt": "verification/g24/high-class-triangle-and-original-receipts.json"
   },
   "publication_reconciliation_latest": {
     "h2": {
@@ -3313,8 +3348,8 @@
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a",
       "dependency": 36648
     },
-    "root_canonical": "404, public problem open",
-    "signed_endpoints": "inaccessible; no duplicate submission",
+    "root_canonical": "Fresh canonical path 404 and public exact statement open; no root filing",
+    "signed_endpoints": "No new signed status claim; immutable landings and canonical proof bytes matched. No duplicate submission.",
     "w121": {
       "owner_run": 47718911940,
       "compile": "failure",
