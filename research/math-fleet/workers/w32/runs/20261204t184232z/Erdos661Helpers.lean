@@ -11834,13 +11834,13 @@ theorem projectionNormDvd (x y a b q k l : ℤ)
   exact mul_left_cancel₀ hn h
 
 /-- A nonnegative multiple strictly below its positive divisor is zero. -/
-theorem smallNormMultiple (q m k : ℤ) (hq : 0<q)
-    (hm : 0≤m) (hsmall : m<q) (h : m=q*k) : m=0 := by
-  by_cases hk : k≤0
-  · have hz : q*k≤0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hq) hk
+theorem smallNormMultiple (q m k : ℤ) (hq : 0 < q)
+    (hm : 0 ≤ m) (hsmall : m < q) (h : m = q * k) : m = 0 := by
+  by_cases hk : k ≤ 0
+  · have hz : q * k ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hq) hk
     omega
-  · have hk' : 1≤k := by omega
-    have hz : q*1≤q*k := mul_le_mul_of_nonneg_left hk' (le_of_lt hq)
+  · have hk' : 1 ≤ k := by omega
+    have hz : q * 1 ≤ q * k := mul_le_mul_of_nonneg_left hk' (le_of_lt hq)
     omega
 
 end Fleet661ScopedUnitBlocks
