@@ -97,7 +97,7 @@ theorem shifted_leave_diagonal_absolute {ι κ : Type*} (I : Finset ι) (K : Fin
       apply abs_le.mpr
       constructor
       · have ht := Finset.sum_le_sum (s:=K) (fun j hj =>
-            mul_le_mul_of_nonneg_left (neg_le_abs (z j)) (hw i hi j hj))
+            mul_le_mul_of_nonneg_left (show -|z j| ≤ z j by linarith [neg_le_abs (z j)]) (hw i hi j hj))
         simpa only [mul_neg, Finset.sum_neg_distrib] using ht
       · exact Finset.sum_le_sum fun j hj =>
           mul_le_mul_of_nonneg_left (le_abs_self (z j)) (hw i hi j hj)
