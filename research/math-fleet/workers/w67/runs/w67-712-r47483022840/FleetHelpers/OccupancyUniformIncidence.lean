@@ -23,7 +23,7 @@ theorem incidence_factor (j t : ℚ) :
 
 /-- Uniform support rank j forces at most j^2-j+1 coordinates once the
     cleared moment budget has been established. -/
-theorem uniform_support_budget (j t : ℚ) (hj : 2 ≤ j) (ht : j ≤ t)
+theorem uniform_support_budget (j t : ℚ) (_hj : 2 ≤ j) (_ht : j ≤ t)
     (h : j * (j - 1) * (j - 1) ≤ (t - 1) * (j * j - t)) :
     t ≤ j * j - j + 1 := by
   have hp : 0 ≤ (t - j) * (j * j - j + 1 - t) := by
