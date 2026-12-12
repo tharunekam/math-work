@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Outer61 actual-fork publication manifest, valid only after observed initial acceptance",
+  "description": "This schema is a preparation/preflight aid; it does not replace canonical stock verification or independent provenance authentication. All fixed source values refer to the currently pending candidate. Any source revision requires a regenerated and reviewed draft. Fresh-base observation commit must additionally equal upstream_base, and raw evidence must substantiate every acceptance/freshness field.",
+  "type": "object",
+  "required": [
+    "session_id",
+    "target",
+    "candidate_path",
+    "candidate_sha256",
+    "candidate_git_blob",
+    "candidate_bytes",
+    "formal_commit",
+    "mathlib_commit",
+    "expected_target",
+    "expected_import_path",
+    "expected_import_git_blob",
+    "source_checkpoint",
+    "originals",
+    "upstream_base",
+    "submission_repository",
+    "submission_commit",
+    "expected_clean_tree",
+    "initial_stock_acceptance",
+    "fresh_base_observation"
+  ],
+  "properties": {
+    "session_id": {
+      "const": "sess-20261211-2304-n2xr"
+    },
+    "target": {
+      "const": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2"
+    },
+    "candidate_path": {
+      "const": "lemmas/E1052Outer61N2xr/Outer61Subset.lean"
+    },
+    "candidate_sha256": {
+      "const": "e53c986afef19239a5c29ade6802535c1e3abec88aee1d09c8c41badac09f978"
+    },
+    "candidate_git_blob": {
+      "const": "89999144a3303ebbb0bb440a00663fa657407a03"
+    },
+    "candidate_bytes": {
+      "const": 457496
+    },
+    "formal_commit": {
+      "const": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+    },
+    "mathlib_commit": {
+      "const": "0df444a360eaa60ab8c11dca51a86af692955474"
+    },
+    "expected_target": {
+      "const": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1.H2"
+    },
+    "expected_import_path": {
+      "const": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean"
+    },
+    "expected_import_git_blob": {
+      "const": "a85f570615805b4f734d39b1c2969d3d8f81d114"
+    },
+    "source_checkpoint": {
+      "const": "46c480cb69b9f9e9f25e2e6d4659c3038ca9d212"
+    },
+    "originals": {
+      "const": [
+        {
+          "path": "verification/erdos1052/session-n2xr/outer61-subset/original-source.lean",
+          "git_blob": "1018955de219b5e505dde4a9f782dcdc01ff3a71"
+        },
+        {
+          "path": "verification/erdos1052/session-n2xr/outer61-subset/provenance/failed-stock-47860483246/verdict.json",
+          "git_blob": "072076b3c7eb2de82a59544d4640de3b91f6c1f7"
+        }
+      ]
+    },
+    "upstream_base": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "submission_repository": {
+      "const": "tharunekam/open-math-agents"
+    },
+    "submission_commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "expected_clean_tree": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "initial_stock_acceptance": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "worker_commit",
+        "receipt_sha256",
+        "artifact_sha256",
+        "official_verdict",
+        "exit_code",
+        "source_sha256"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "worker_commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "receipt_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "artifact_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "official_verdict": {
+          "const": "accepted"
+        },
+        "exit_code": {
+          "const": 0,
+          "type": "integer"
+        },
+        "source_sha256": {
+          "const": "e53c986afef19239a5c29ade6802535c1e3abec88aee1d09c8c41badac09f978"
+        }
+      },
+      "additionalProperties": true
+    },
+    "fresh_base_observation": {
+      "type": "object",
+      "required": [
+        "repository",
+        "ref",
+        "observed_utc",
+        "commit",
+        "exact_target_absent",
+        "required_import_git_blob"
+      ],
+      "properties": {
+        "repository": {
+          "const": "lefttosolve2/open-math-agents"
+        },
+        "ref": {
+          "const": "main"
+        },
+        "observed_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(?:Z|\\+00:00)$"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "exact_target_absent": {
+          "const": true,
+          "type": "boolean"
+        },
+        "required_import_git_blob": {
+          "const": "a85f570615805b4f734d39b1c2969d3d8f81d114"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

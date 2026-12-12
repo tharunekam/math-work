@@ -1,0 +1,89 @@
+--- accepted-h3-replay-workflow.yml
++++ erdos1052-outer61-n2xr-publication-draft.yml
+@@ -1,14 +1,14 @@
+-name: Erdős 1052 prime127-257 H3 exact verification n2xr
++name: Erdős 1052 outer61 subset exact verification n2xr
+ on:
+   push:
+     branches: [swarm/problem-Erdos1052.erdos_1052]
+     paths:
+-      - 'verification/erdos1052/session-n2xr/prime257-h3/candidate-manifest.json'
+-      - '.github/workflows/erdos1052-prime257-n2xr.yml'
++      - 'verification/erdos1052/session-n2xr/outer61-subset/candidate-manifest.json'
++      - '.github/workflows/erdos1052-outer61-n2xr.yml'
+ permissions:
+   contents: read
+ jobs:
+-  exact_h3:
++  exact_outer61:
+     runs-on: ubuntu-24.04
+     timeout-minutes: 160
+     steps:
+@@ -18,8 +18,8 @@
+           ref: ${{ github.sha }}
+           persist-credentials: false
+           sparse-checkout: |
+-            lemmas/E1052Prime257N2xr
+-            verification/erdos1052/session-n2xr/prime257-h3
++            lemmas/E1052Outer61N2xr
++            verification/erdos1052/session-n2xr/outer61-subset
+       - name: Read immutable source and checker inputs
+         id: inputs
+         run: |
+@@ -28,7 +28,7 @@
+           python3 - <<'PY'
+           import hashlib,json,os,pathlib,re
+           root=pathlib.Path("evidence")
+-          m=json.loads((root/"verification/erdos1052/session-n2xr/prime257-h3/candidate-manifest.json").read_text())
++          m=json.loads((root/"verification/erdos1052/session-n2xr/outer61-subset/candidate-manifest.json").read_text())
+           assert re.fullmatch("[a-f0-9]{40}",m["upstream_base"])
+           source=root/m["candidate_path"]
+           assert hashlib.sha256(source.read_bytes()).hexdigest()==m["candidate_sha256"]
+@@ -72,7 +72,7 @@
+           python3 - <<'PY'
+           import hashlib,json,pathlib,subprocess
+           root=pathlib.Path("../evidence")
+-          m=json.loads((root/"verification/erdos1052/session-n2xr/prime257-h3/candidate-manifest.json").read_text())
++          m=json.loads((root/"verification/erdos1052/session-n2xr/outer61-subset/candidate-manifest.json").read_text())
+           if "submission_commit" in m:
+               def git_text(*args):
+                   return subprocess.check_output(["git",*args],text=True).strip()
+@@ -99,17 +99,17 @@
+               assert subprocess.check_output(["git","rev-parse","HEAD:"+m["expected_import_path"]],text=True).strip()==m["expected_import_git_blob"]
+               target="proofs/"+m["target"]+".lean"
+               assert not subprocess.check_output(["git","ls-tree","HEAD","--",target],text=True).strip()
+-              subprocess.run(["git","switch","-c","verification/erdos1052-prime257-n2xr"],check=True)
++              subprocess.run(["git","switch","-c","verification/erdos1052-outer61-n2xr"],check=True)
+               pathlib.Path("proofs").mkdir(exist_ok=True)
+               pathlib.Path(target).write_bytes((root/m["candidate_path"]).read_bytes())
+               subprocess.run(["git","add","--sparse","--",target],check=True)
+-              subprocess.run(["git","-c","user.name=Math fleet","-c","user.email=actions@users.noreply.github.com","commit","-m","[problem-"+m["target"]+"]["+m["session_id"]+"] checkpoint: exact H3 wrapper-depth candidate | remaining sorrys: 0"],check=True)
++              subprocess.run(["git","-c","user.name=Math fleet","-c","user.email=actions@users.noreply.github.com","commit","-m","[problem-"+m["target"]+"]["+m["session_id"]+"] checkpoint: exact outer61 subset lexical candidate | remaining sorrys: 0"],check=True)
+               diff=subprocess.check_output(["git","diff-tree","--no-commit-id","--name-status","-r","HEAD"],text=True).strip()
+               assert diff=="A\t"+target,diff
+           for name,args in [("tested-commit",["HEAD"]),("tested-tree",["HEAD^{tree}"]),("proof-blob",["HEAD:"+target])]:
+               pathlib.Path("../results/"+name).write_bytes(subprocess.check_output(["git","rev-parse"]+args))
+           pathlib.Path("../results/submission.lean").write_bytes(pathlib.Path(target).read_bytes())
+-          pathlib.Path("../results/candidate-manifest.json").write_bytes((root/"verification/erdos1052/session-n2xr/prime257-h3/candidate-manifest.json").read_bytes())
++          pathlib.Path("../results/candidate-manifest.json").write_bytes((root/"verification/erdos1052/session-n2xr/outer61-subset/candidate-manifest.json").read_bytes())
+           subprocess.run(["python3","-I","tools/proof_checkout.py",target],check=True)
+           fc=json.loads(pathlib.Path("data/catalog.json").read_text())["meta"]["upstreamCommit"]
+           assert fc==m["formal_commit"]
+@@ -142,7 +142,7 @@
+           sudo swapon /swap-e1052-n2xr
+           free -h
+       - name: Run unchanged stock checker and exact statement guard
+-        run: python3 evidence/verification/erdos1052/session-n2xr/prime257-h3/publication-draft/check-publication-replay.py
++        run: python3 evidence/verification/erdos1052/session-n2xr/outer61-subset/publication-draft/check-publication-replay.py
+       - name: Bind every archived byte
+         if: always()
+         run: |
+@@ -158,7 +158,7 @@
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: e1052-prime257-n2xr-${{ github.sha }}
++          name: e1052-outer61-n2xr-${{ github.sha }}
+           path: results/
+           if-no-files-found: error
+           retention-days: 60
