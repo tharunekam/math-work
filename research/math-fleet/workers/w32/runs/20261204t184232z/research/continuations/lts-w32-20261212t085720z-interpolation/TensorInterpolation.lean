@@ -48,4 +48,20 @@ theorem opposite_tail_norm_nonzero {F : Type*} [Field F] (a b c d x y : F)
   rw [he]
   exact mul_ne_zero (mul_ne_zero (mul_ne_zero h2 h2) hx) hf
 
+
+theorem opposite_tail_collision_diff_norm_zero {F : Type*} [Field F]
+    (a b c d e f x y : F)
+    (h2 : (2:F) ≠ 0) (hxy : x^2+y^2=0) (hx : x ≠ 0)
+    (ha : a^2+b^2 ≠ 0)
+    (heq : ((a*x-b*y)+(c*x+d*y))^2+((a*y+b*x)+(d*x-c*y))^2 =
+      ((a*x-b*y)+(e*x+f*y))^2+((a*y+b*x)+(f*x-e*y))^2) :
+    (c-e)^2+(d-f)^2=0 := by
+  by_contra hn
+  apply opposite_tail_norm_nonzero a b (c-e) (d-f) x y h2 hxy hx ha hn
+  calc
+    _ = (((a*x-b*y)+(c*x+d*y))^2+((a*y+b*x)+(d*x-c*y))^2) -
+        (((a*x-b*y)+(e*x+f*y))^2+((a*y+b*x)+(f*x-e*y))^2) +
+        (x^2+y^2)*(a^2+b^2+2*(e^2+f^2)-2*(c*e+d*f)) := by ring
+    _ = 0 := by rw [heq, sub_self, hxy, zero_mul, add_zero]
+
 end Fleet661TensorInterpolation

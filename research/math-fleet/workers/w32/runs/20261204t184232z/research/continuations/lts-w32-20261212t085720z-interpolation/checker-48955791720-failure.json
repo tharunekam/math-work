@@ -1,0 +1,15 @@
+{
+  "kind": "failed research-only compile",
+  "run": 48955791720,
+  "job": 150573344510,
+  "source_commit": "d4003a9ab203d0b1f1d297b064fbc23a4db650b2",
+  "source_sha256": "de51c84f90e3cab03859a874abd4c6e8df8a698b2e9eafe131c255fc6fb3df8b",
+  "compiler_rc": 1,
+  "research_rc": 1,
+  "diagnostics": [
+    "2026-12-12T09:10:37.9910229Z {\"caption\":\"\",\"data\":\"Application type mismatch: The argument\\n  hb\\nhas type\\n  0 ≤ b\\nbut is expected to have type\\n  0 ≤ a\\nin the application\\n  mul_nonneg ?m.105 hb\",\"endPos\":{\"column\":76,\"line\":12120},\"fileName\":\"Erdos661HelpersAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":74,\"line\":12120},\"severity\":\"error\"}",
+    "2026-12-12T09:10:37.9911278Z {\"caption\":\"\",\"data\":\"Invalid field `mp`: The environment does not contain `Function.mp`, so it is not possible to project the field `mp` from an expression\\n  mul_le_mul_right ?m.281\\nof type\\n  ∀ (a : ?m.275), a * ?m.279 ≤ a * ?m.280\",\"endPos\":{\"column\":32,\"line\":12130},\"fileName\":\"Erdos661HelpersAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"lean.invalidField._namedError\",\"pos\":{\"column\":30,\"line\":12130},\"severity\":\"error\"}",
+    "2026-12-12T09:10:37.9911946Z {\"caption\":\"\",\"data\":\"Application type mismatch: The argument\\n  hQ\\nhas type\\n  0 < Q\\nbut is expected to have type\\n  ?m.279 ≤ ?m.280\\nin the application\\n  mul_le_mul_right hQ\",\"endPos\":{\"column\":28,\"line\":12130},\"fileName\":\"Erdos661HelpersAudit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":26,\"line\":12130},\"severity\":\"error\"}"
+  ],
+  "repair": "Replace mul_le_mul inference with explicit two monotone steps and cancel the positive Q by contradiction. Add clean-tail difference-norm zero interface; new candidate not yet verified."
+}

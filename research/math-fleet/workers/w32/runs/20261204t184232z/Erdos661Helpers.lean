@@ -12111,13 +12111,15 @@ theorem equal_real_unit_imaginary (x y z : ℝ)
   · right; linarith
 
 theorem rectangle_radius (Q P T a b R : ℝ)
-    (hQ : 0 < Q) (hT : 0 < T)
+    (hQ : 0 < Q) (hP : 0 ≤ P)
     (ha : 0 ≤ a) (hb : 0 ≤ b)
     (h₁ : Q ≤ 2*a*P) (h₂ : Q ≤ 2*b*T)
     (h₃ : P*T ≤ Q) (h₄ : a*b ≤ R) :
     Q ≤ 4*R := by
   have hab : 0 ≤ a*b := mul_nonneg ha hb
-  have hh := mul_le_mul h₁ h₂ hQ.le (mul_nonneg (mul_nonneg (by norm_num) hb) hT.le)
+  have hap : 0 ≤ 2*a*P := mul_nonneg (mul_nonneg (by norm_num) ha) hP
+  have hh : Q*Q ≤ (2*a*P)*(2*b*T) :=
+    (mul_le_mul_of_nonneg_right h₁ hQ.le).trans (mul_le_mul_of_nonneg_left h₂ hap)
   have hbound := mul_le_mul_of_nonneg_left h₃ (show 0 ≤ 4*(a*b) by positivity)
   have hbound' := mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left h₄ (by norm_num : (0:ℝ) ≤ 4)) hQ.le
@@ -12127,7 +12129,9 @@ theorem rectangle_radius (Q P T a b R : ℝ)
       _ = (4*(a*b))*(P*T) := by ring
       _ ≤ (4*(a*b))*Q := hbound
       _ ≤ (4*R)*Q := hbound'
-  exact (mul_le_mul_right hQ).mp hsq
+  by_contra h
+  have hpos : 0 < (Q-4*R)*Q := mul_pos (sub_pos.mpr (lt_of_not_ge h)) hQ
+  nlinarith only [hsq,hpos]
 
 end W32RadialSupport
 
@@ -12211,5 +12215,21 @@ theorem opposite_tail_norm_nonzero {F : Type*} [Field F] (a b c d x y : F)
       _ = _ := by rw [hxy, hy]; ring
   rw [he]
   exact mul_ne_zero (mul_ne_zero (mul_ne_zero h2 h2) hx) hf
+
+
+theorem opposite_tail_collision_diff_norm_zero {F : Type*} [Field F]
+    (a b c d e f x y : F)
+    (h2 : (2:F) ≠ 0) (hxy : x^2+y^2=0) (hx : x ≠ 0)
+    (ha : a^2+b^2 ≠ 0)
+    (heq : ((a*x-b*y)+(c*x+d*y))^2+((a*y+b*x)+(d*x-c*y))^2 =
+      ((a*x-b*y)+(e*x+f*y))^2+((a*y+b*x)+(f*x-e*y))^2) :
+    (c-e)^2+(d-f)^2=0 := by
+  by_contra hn
+  apply opposite_tail_norm_nonzero a b (c-e) (d-f) x y h2 hxy hx ha hn
+  calc
+    _ = (((a*x-b*y)+(c*x+d*y))^2+((a*y+b*x)+(d*x-c*y))^2) -
+        (((a*x-b*y)+(e*x+f*y))^2+((a*y+b*x)+(f*x-e*y))^2) +
+        (x^2+y^2)*(a^2+b^2+2*(e^2+f^2)-2*(c*e+d*f)) := by ring
+    _ = 0 := by rw [heq, sub_self, hxy, zero_mul, add_zero]
 
 end Fleet661TensorInterpolation
