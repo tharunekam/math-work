@@ -1,0 +1,46 @@
+--- inputs/ClosedMesh.lean
++++ ClosedMesh.lean
+@@ -67,6 +67,7 @@
+   have hlt : row c v < 0 := he.trans_lt (mul_neg_of_pos_of_neg (inv_pos.mpr hM) (hn d))
+   exact (not_lt_of_ge (hd (j d))) hlt
+ 
++omit [Nonempty I] in
+ /-- A facet which is weakly negative on all source vertices and strictly
+ negative at one of them excludes the relative interior of their simplex. -/
+ theorem strict_row (a v : I → ℝ) (ha : ∀ i, 0 < a i)
+--- inputs/SpanBasis.lean
++++ SpanBasis.lean
+@@ -88,6 +88,7 @@
+     simp [ite_smul])
+   exact hs hw
+ 
++omit [Fintype X] in
+ theorem cone_of_coefficients {n : ℕ} (b : Fin n → X → ℝ) (c : Fin n → ℝ)
+     (hc : ∀ i, 0 ≤ c i) :
+     W160FaceFan.Cone X (List.ofFn b) (∑ i, c i • b i) := by
+--- inputs/SpanIntegers.lean
++++ SpanIntegers.lean
+@@ -16,6 +16,7 @@
+   change (∑ x, (v x : ℝ) * (r x : ℝ)) = ((∑ x, v x * r x : ℤ) : ℝ)
+   simp only [Int.cast_sum, Int.cast_mul]
+ 
++omit [Fintype X] in
+ /-- A positive-denominator integer expansion yields membership in the real
+ span of its generators. -/
+ theorem in_span (v : X → ℤ) (b : I → X → ℤ) (d : ℕ) (q : I → ℤ)
+@@ -33,6 +34,7 @@
+     rw [← Finset.sum_div, div_eq_iff hD, ← h, mul_comm]
+   exact he ▸ mem
+ 
++omit [Fintype X] in
+ /-- A parent generator as an explicit apex coefficient plus a vector in the
+ child's real span, as supplied by every child matrix. -/
+ theorem apex_coordinates (v a : X → ℤ) (b : I → X → ℤ) (d : ℕ) (m : ℤ) (q : I → ℤ)
+@@ -52,6 +54,7 @@
+   simp_rw [div_mul_eq_mul_div]
+   rw [← Finset.sum_div, ← add_div, eq_div_iff hD, ← h, mul_comm]
+ 
++omit [Fintype I] in
+ /-- Checking an identity at the finite generators gives its corresponding
+ global-facet decomposition on the entire real span. -/
+ theorem dual_on_span (b : I → X → ℤ) (r : X → ℤ) (f : F → X → ℤ)

@@ -2,7 +2,7 @@
   "session_id": "sess-20261211-2255-82f0",
   "problem": "Erdos128.erdos_128",
   "scope": "repair-meshnodes-composition-bridge",
-  "status": "PREMISE_PRESERVING_EXPLICIT_INSTANCE_REPAIR_ACTIVATED_PENDING_STRICT_RESULT",
+  "status": "PROVED",
   "claimed_at_utc": "2026-12-12T04:00:36.802051+00:00",
   "ownership_source": "SWARM_STATE.md on swarm/problem-Erdos128.erdos_128 under the explicit user instruction",
   "observed_branch_head": "3c2d3724ea006e64e8d68a647888aadef8f36dc9",
@@ -72,7 +72,7 @@
   "old_owner_files_modified": false,
   "original_generated_geometry_modules_modified": false,
   "source_repair_written": true,
-  "lean_acceptance": false,
+  "lean_acceptance": true,
   "registered_target_status": "OPEN",
   "registered_stock_verdict": null,
   "remaining_sorrys_in_five_source_closure": 0,
@@ -94,7 +94,7 @@
     "sha256": "e50bf4593fee73d455c6b8972fbc0c35b62cc7b4a30b3ed3e1eac3b6b9674a01",
     "git_blob": "31a3d1af1965229c8a267ea850016680e9bbe0a8"
   },
-  "last_checkpoint_at_utc": "2026-12-12T04:39:02.577851+00:00",
+  "last_checkpoint_at_utc": "2026-12-12T04:47:47.272084+00:00",
   "verification": {
     "source_commit": "9309046762ac7d8b22c63a0afcf3624ac6758c7c",
     "request": "verification/erdos128/session-82f0/mesh-repair/harness/requests/mesh-leaf-branch-explicit-instance.json",
@@ -108,9 +108,65 @@
     "workflow": ".github/workflows/erdos128-mesh-repair-session-82f0.yml",
     "workflow_sha256": "9fa16e3b44cf5a7ba1d78c613cab245b73b618dbec9d6b1a374c695fe1912cb3",
     "active_sha256": "a146c38e824b9312b6ae3de426681b51178d38f9ab564a29f6cc0d3fc51f24ac",
-    "actual_run_observation_pending": true,
+    "actual_run_observation_pending": false,
     "source_proof_and_type_unchanged_since_freeze": true,
-    "attempt": "mesh-explicit-original-instance-fix-4"
+    "attempt": "mesh-explicit-original-instance-fix-4",
+    "activation_commit": "cdd08d230a7c93f620025c3acf6128febf15dc91",
+    "run_id": 48931897556,
+    "job_id": 150495939407,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/48931897556",
+    "status": "AUTHENTICATED_ORIGINAL_MESH_HELPER_PASS",
+    "strict_compiles_passed": 6,
+    "fresh_kernel_checks_passed": 6,
+    "named_axioms": {
+      "E128Expected82f0.branch_exact_type": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "E128Expected82f0.branch_original_type": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "E128Expected82f0.exact_type": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "E128Expected82f0.leaf_original_type": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "E128Expected82f0.located_semantics": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "E128Expected82f0.output_semantics": [],
+      "W160MeshNodes.branch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "W160MeshNodes.leaf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "W160SpanBasis.simplex_leaf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "raw_verdict_sha256": "066a857ed52e77e9421402f9d0d6001ed1794ea2e66b10fbd92d4ecb64f1964e",
+    "authenticated_receipt": "verification/erdos128/session-82f0/mesh-repair/harness/receipts/48931897556/authenticated-receipt.json",
+    "authenticated_receipt_sha256": "004e4b92e8a348000cc9abc0f6dfe2052829b0119ebe742d1cf156467506b7df",
+    "artifact_id": 16598254347,
+    "artifact_sha256": "5578dce59d7372f45782be024cad5b8ab983ef021e3bb124e8743100829e49f9",
+    "raw_files_preserved": 142
   },
   "next_repair": {
     "path": "lemmas/E128Session82f0/MeshRepair/MeshNodes.lean",
@@ -120,7 +176,8 @@
     "delta": "Declaration-local omit removes only the automatic section instance; explicit theorem leaf [Fintype X] retains the original premise. Full hmap proof and branch remain unchanged.",
     "original_finiteness_premise_retained": true,
     "all_other_binders_conclusion_and_proofs_unchanged": true,
-    "guard_and_runner_unchanged": true
+    "guard_and_runner_unchanged": true,
+    "status": "AUTHENTICATED_PASS_NO_FURTHER_REPAIR_PENDING"
   },
   "verification_history": [
     {
@@ -195,5 +252,12 @@
       "raw_verdict_sha256": "ce7464cd90af580ec8c044d5b3c1a75631cea55808655cc43b3848b57ea0f9f4",
       "raw_stdout_sha256": "5255b329f84c720f597e08ed9edd48f11b55c4de2ba2110458bfe5422cbce14a"
     }
-  ]
+  ],
+  "proved_by_session": "sess-20261211-2255-82f0",
+  "proved_at_utc": "2026-12-12T04:46:06.272603+00:00",
+  "exclusive_scope_released": true,
+  "released_at_utc": "2026-12-12T04:47:47.272084+00:00",
+  "acceptance_scope": "Original generic MeshNodes leaf and branch contracts with every original span, sign, dual, kernel and child-coverage hypothesis retained; no concrete mesh coverage, full donor or registered E128 result.",
+  "concrete_mesh_coverage_proved": false,
+  "full_Fin10_or_registered_E128_proved": false
 }

@@ -1,0 +1,68 @@
+Pinned original emitter sections; read-only source excerpt, not executed or generated Lean.
+
+### common lines 41..65
+def common(dst):
+    z=header(["Mathlib"])
+    z+=["abbrev W := Fin 11 → ℝ","def mass (w : W) : ℝ := "+form(ONES),
+        "def energy (w : W) : ℝ := "+energy([f"w {i}" for i in V]),
+        "def Extreme (w h : W) : Prop := ∃ p : Fin 11, ∀ i, i ≠ p → h i = 0 ∨ h i = w i",
+        "def Half (w : W) : Prop := ∃ h : W, (∀ i, 0 ≤ h i ∧ h i ≤ w i) ∧ mass h = mass w / 2 ∧ Extreme w h ∧ energy h ≤ mass w ^ 2 / 25",
+        "structure Bounds (w : W) : Prop where"]
+    z += [f"  r{k} : 0 ≤ {form(r)}" for k,r in enumerate(BASE)]
+    z += ["def reflect : Fin 11 → Fin 11 := "+vec(list(map(str,PERM))),
+          "theorem invol (i : Fin 11) : reflect (reflect i) = i := by fin_cases i <;> rfl",
+          "theorem mass_reflect (w : W) : mass (fun i => w (reflect i)) = mass w := by",
+          f"  change {ssum(f'w {i}' for i in PERM)} = {form(ONES)}","  ring",
+          "theorem energy_reflect (w : W) : energy (fun i => w (reflect i)) = energy w := by",
+          "  change "+energy([f"w {i}" for i in PERM])+" = "+energy([f"w {i}" for i in V]),"  ring",
+          "theorem unreflect {w : W} (hh : Half (fun i => w (reflect i))) : Half w := by",
+          "  obtain ⟨h,hc,hm,⟨p,hp⟩,he⟩ := hh",
+          "  refine ⟨fun i => h (reflect i), ?_, ?_, ⟨reflect p, ?_⟩, ?_⟩",
+          "  · intro i","    simpa only [invol] using hc (reflect i)",
+          "  · simpa only [mass_reflect] using (mass_reflect h).trans hm",
+          "  · intro i hi","    have hne : reflect i ≠ p := by",
+          "      intro heq","      exact hi ((invol i).symm.trans (congrArg reflect heq))",
+          "    simpa only [invol] using hp (reflect i) hne",
+          "  · simpa only [energy_reflect, mass_reflect] using (energy_reflect h).le.trans he",
+          "end GPathReal"]
+    (dst/"GPRealBase.lean").write_text("\n".join(z)+"\n")
+
+### finish lines 180..217
+def finish(dst):
+    z=header(["GPRealRoot"])
+    z+=["/-- Real sparse halves on the eleven labeled vertices of the Grötzsch graph.",
+        "The sixteen independence bounds are for its maximal independent sets. -/",
+        "theorem heavy_path_sparse_half (w : W) (hn : ∀ i, 0 ≤ w i) (hm : mass w = 1)"]
+    z += [f"    (h{m} : {form(bits(m))} ≤ 2 / 5)" for m in MASKS]
+    z+=["    (hh : 1 / 2 ≤ "+form(bits(643))+") :",
+        "    ∃ h : W, (∀ i, 0 ≤ h i ∧ h i ≤ w i) ∧ mass h = 1 / 2 ∧ Extreme w h ∧ energy h ≤ 1 / 25 := by",
+        "  have heq : "+form(ONES)+" = 1 := hm","  have result : Half w := by",
+        "    by_cases ho : w 1 ≤ w 0"]
+    for refl,perm in [(False,list(V)),(True,PERM)]:
+        words="(fun i => w (reflect i))" if refl else "w"
+        tactic="apply unreflect" if refl else "apply GPRealRoot w"
+        z.append("    · "+tactic)
+        if refl:
+            z.append("      apply GPRealRoot "+words)
+        z.append("      constructor")
+        for k,row in enumerate(BASE):
+            actual=[0]*N
+            for j,v in enumerate(perm):
+                actual[v]=row[j]
+            if k<N:
+                z.append(f"      · exact hn {perm[k]}")
+                continue
+            if k<N+len(MASKS):
+                m=MASKS[k-N]
+                pm=sum(1<<perm[j] for j in V if (m>>j)&1)
+                assert pm in MASKS
+                hy=f"h{pm}, heq"
+            elif k==len(BASE)-2:
+                hy="hh, heq"
+            else:
+                hy="ho"
+            # 'change' preserves the original ordering of summands after reflection.
+            stated=ssum(term(c,f"w {perm[j]}") for j,c in enumerate(row) if c)
+            z+=["      · change 0 ≤ "+stated,f"        linarith only [{hy}]"]
+    z+=["  simpa only [Half, hm, one_pow] using result","end GPathReal"]
+    (dst/"GPHeavyPath.lean").write_text("\n".join(z)+"\n")

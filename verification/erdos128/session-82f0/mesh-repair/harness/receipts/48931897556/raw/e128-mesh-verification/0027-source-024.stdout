@@ -1,0 +1,32 @@
+{
+  "kind": "MESHNODES_PREMISE_PRESERVING_UNUSED_SECTION_INSTANCE_REPAIR",
+  "session_id": "sess-20261211-2255-82f0",
+  "recorded_utc": "2026-12-12T04:34:58.889782+00:00",
+  "scope": "repair-meshnodes-composition-bridge",
+  "motivating_run": 48931228901,
+  "source_commit": "f3c8c82e8bb3c460f46e5e538fafe2dc5a34d9a9",
+  "diagnostic": "The only reported MeshNodes error is the unused section [Fintype X] in W160MeshNodes.leaf; prior composition mismatch is absent.",
+  "candidate_path": "lemmas/E128Session82f0/MeshRepair/MeshNodes.lean",
+  "previous_source": {
+    "bytes": 3111,
+    "sha256": "415839c6b34cac81d934785331c995c60abe91a02064772af8b61c3ebdf5f047",
+    "git_blob": "d58795b70cc12d76d91613019207c5b3863d53b3"
+  },
+  "candidate": {
+    "bytes": 3143,
+    "sha256": "73a996ac457b4c3be33ab0951b412f78e76dfaa2c72c77d6f115261ce606cb62",
+    "git_blob": "f02dbc1a6a32becbdd2c2924c03c9aad7bc17492"
+  },
+  "change": "Omit the existing section Fintype X instance for this declaration and explicitly bind the same [Fintype X] premise immediately before {n}. This preserves the intended public finiteness premise while avoiding automatic unused-section inclusion.",
+  "reversing_exact_two_text_changes_restores_previous_source": true,
+  "leaf_mathematical_arguments_and_conclusion_unchanged": true,
+  "leaf_hmap_proof_byte_identical": true,
+  "entire_branch_and_other_definitions_byte_identical": true,
+  "literal_guard_sha256": "32fc7d95c0ae3b119be869cb4e7385763975886fc3052af066b31fd9d67b4e9d",
+  "all_four_foundations_unchanged": true,
+  "no_linter_disabled": true,
+  "no_new_hypothesis_or_axiom": true,
+  "lean_acceptance": false,
+  "remaining_sorrys": 0,
+  "verification_required": "Same six strict compiler/fresh-kernel pairs and nine named audits under unchanged original literal guard; actual compiled declaration acceptance remains pending."
+}
