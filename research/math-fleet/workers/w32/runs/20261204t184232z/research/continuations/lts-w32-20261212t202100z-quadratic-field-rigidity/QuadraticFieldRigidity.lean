@@ -1,3 +1,4 @@
+import FormalConjectures.ErdosProblems.«661»
 import Mathlib
 
 namespace Fleet661QuadraticFieldRigidity
