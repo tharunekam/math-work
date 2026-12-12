@@ -1,0 +1,38 @@
+--- original/check.py
++++ check.py
+@@ -14,7 +14,7 @@
+ sys.dont_write_bytecode = True
+ ROOT = Path.cwd()
+ HARNESS, BASELINE, FORMAL, STAGE, RESULT = [ROOT / p for p in ["harness", "baseline", "formal", "stage", "result"]]
+-REL = Path("verification/erdos1191/upper-annular/session-0366")
++REL = Path("verification/erdos1191/session-a0bd")
+ BASE = 'f1741d46df71efeb21c63c00227de8857a11f7b3'
+ FC = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+ MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
+@@ -222,7 +222,7 @@
+     for name in ["source-bindings.json", "dependency-provenance.json", "source_inventory.py", "check.py"]:
+         copy(HARNESS / REL / name, RESULT / name)
+     write("source-authentication.json", {
+-        "session_id": "sess-20261211-2239-0366", "harness_commit": git(HARNESS, "rev-parse", "HEAD"),
++        "session_id": "sess-20261211-2244-a0bd", "harness_commit": git(HARNESS, "rev-parse", "HEAD"),
+         "baseline_commit": BASE, "sources": copies, "driver_sha256": sha(HARNESS / REL / "check.py"),
+         "manifest_sha256": sha(HARNESS / REL / "source-bindings.json"), "audit_names": audit_names,
+         "inventory_sha256": sha(HARNESS / REL / "source_inventory.py"),
+@@ -257,7 +257,7 @@
+     need("GITHUB_ACTIONS" in os.environ and "GITHUB_PATH" in os.environ, "setup requires hosted workflow")
+     need(git(FORMAL, "rev-parse", "HEAD") == FC, "Formal Conjectures setup pin")
+     need(sha(FORMAL / "lake-manifest.json") == FC_MANIFEST_SHA256, "package manifest setup hash")
+-    runtime = Path(os.environ["RUNNER_TEMP"]) / "e1191-upper-annular-0366-runtime"
++    runtime = Path(os.environ["RUNNER_TEMP"]) / "e1191-upper-annular-a0bd-runtime"
+     runtime.mkdir()
+     archive = runtime / "lean-4.33.1-linux.tar.zst"
+     env = dict(os.environ)
+@@ -360,7 +360,7 @@
+     commands = json.loads((RESULT / "commands.json").read_text())
+     need(len(commands) == 43 and [row["name"] for row in commands] == expected_commands and
+          all(row["exit_code"] == 0 for row in commands), "all 43 actual setup/proof commands")
+-    write("module-results.json", {"session_id": "sess-20261211-2239-0366", "status": "ACCEPTED_RESEARCH",
++    write("module-results.json", {"session_id": "sess-20261211-2244-a0bd", "status": "ACCEPTED_RESEARCH",
+           "modules": results, "source_authentication_sha256": sha(RESULT / "source-authentication.json"),
+           "runtime_pins_sha256": sha(RESULT / "runtime-pins.json"), "stock_verdict": None,
+           "registered_H2_proved": False, "root_proved": False, "scope": SCOPE,

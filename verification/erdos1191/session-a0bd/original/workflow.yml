@@ -1,0 +1,79 @@
+name: Verify actual Erdős 1191 annular upper mass
+on:
+  push:
+    branches: [swarm/problem-Erdos1191.erdos_1191.parts.i]
+    paths:
+      - '.github/workflows/e1191-upper-annular-0366.yml'
+      - 'lemmas/AnnularUpperShell0366.lean'
+      - 'lemmas/AnnularUpperMass0366.lean'
+      - 'verification/erdos1191/upper-annular/session-0366/check.py'
+      - 'verification/erdos1191/upper-annular/session-0366/source_inventory.py'
+      - 'verification/erdos1191/upper-annular/session-0366/dependency-provenance.json'
+      - 'verification/erdos1191/upper-annular/session-0366/deps/**'
+      - 'verification/erdos1191/upper-annular/session-0366/source-bindings.json'
+      - 'verification/erdos1191/upper-annular/session-0366/ExpectedTypes.lean'
+permissions:
+  contents: read
+concurrency:
+  group: e1191-upper-annular-0366
+  cancel-in-progress: false
+jobs:
+  upper-annular:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Read both claimed sources and four expanded contracts
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/AnnularUpperShell0366.lean
+            /lemmas/AnnularUpperMass0366.lean
+            /verification/erdos1191/upper-annular/session-0366/
+            /.github/workflows/e1191-upper-annular-0366.yml
+      - name: Read every immutable dependency and the original W96 extraction inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f1741d46df71efeb21c63c00227de8857a11f7b3
+          path: baseline
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061606/h2-dyadic/EndpointTriangle.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/DyadicMass.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/EndpointScale.lean
+            /lemmas/EndpointGapInvolution3727.lean
+            /lemmas/AssignedHorizonWeightCCA8.lean
+            /lemmas/AssignedProxyWeightCCA8.lean
+            /lemmas/LowAnnularWeightBridge0366.lean
+            /verification/erdos1191/low-annular/session-0366/deps/W96WeightInput.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/CodeEnergy.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/UniformCounts.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/prepare_weight_input.py
+            /research/math-fleet/workers/w9061606/verification/warning-free/proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean
+      - name: Regenerate W96 and authenticate the full 13-module import and declaration closure
+        run: python3 -I -u harness/verification/erdos1191/upper-annular/session-0366/check.py source
+      - name: Read the exact pinned Formal Conjectures environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Authenticate Lean executables and restore the pinned hosted cache
+        run: python3 -I -u harness/verification/erdos1191/upper-annular/session-0366/check.py setup
+      - name: Strictly compile all targets, audit all exports and independently replay each target
+        run: python3 -I -u harness/verification/erdos1191/upper-annular/session-0366/check.py check
+      - name: Seal all artifact members including any failed attempt objects or diagnostics
+        if: always()
+        run: python3 -I -u harness/verification/erdos1191/upper-annular/session-0366/check.py manifest
+      - name: Preserve exact sources, runtime pins, command streams, reports and native objects
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e1191-upper-annular-0366-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
