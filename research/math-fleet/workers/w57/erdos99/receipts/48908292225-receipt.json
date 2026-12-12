@@ -1,0 +1,51 @@
+{
+  "run": 48908292225,
+  "job": 150416804197,
+  "conclusion": "success",
+  "source_commit": "897327c10807c01249a84f50ba47e1476f823afb",
+  "source": "research/math-fleet/workers/w57/erdos99/scalar/W57MixedMoments.lean",
+  "source_blob": "4664ca35d9a69f91acddbe2c8de292c6942c4b91",
+  "source_sha256": "36807d7ac1cf5fddec336dac1f34e7b4d75182246ee245d814b16dbd1b28dec7",
+  "workflow": ".github/workflows/w57-mixed-moments.yml",
+  "lean": "4.33.1 x86_64-unknown-linux-gnu Release",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "commands": [
+    "lean --root=. -o W57MixedMoments.olean W57MixedMoments.lean",
+    "leanchecker W57MixedMoments",
+    "lean --root=. Audit.lean"
+  ],
+  "exit": 0,
+  "new_declarations": [
+    "coarse_cancel",
+    "uniform_weighted_error",
+    "separated_budget"
+  ],
+  "replayed_declarations": [
+    "finite_cauchy",
+    "residual_bound",
+    "weighted_residual_bound",
+    "strict_weighted_gain",
+    "weighted_two_cut",
+    "oblique_balance"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "warnings": "separated_budget line 150: unreachable/unused ring tactic; independent leanchecker clean; no failure",
+  "artifact": {
+    "id": 16587676354,
+    "url": "https://github.com/tharunekam/math-work/actions/runs/48908292225/artifacts/16587676354",
+    "sha256": "ccd6206d51819e8ea5c9bc4e346825291067868ff2204ec2a831defc4578844b",
+    "size": 7691,
+    "integrity": "Downloaded archive SHA256 matched, all 10 ZIP entries CRC clean, source sha256 and Git blob recomputed and matched both embedded manifest and repository source; replay-exit.txt=0."
+  },
+  "complete_log": {
+    "path": "research/math-fleet/workers/w57/erdos99/receipts/48908292225-job.log",
+    "characters": 56825
+  },
+  "scope": "Three new scalar/finite-sum interfaces plus six prior interfaces replayed; does not formalize the full mixed-family geometry, graph matroid intersection or Hall result; not Lean 4.36 original packing replay."
+}
