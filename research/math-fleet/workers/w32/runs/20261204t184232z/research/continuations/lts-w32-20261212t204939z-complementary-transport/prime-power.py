@@ -27,7 +27,7 @@ if __name__=='__main__':
     classes=[[(13,1)],[(13,2)],[(13,3)],[(17,3)],[(101,2)],[(109,3)],[(1009,2)],[(13,2),(17,3)],[(13,3),(101,2)],[(109,2),(1009,2)]]
     rows=[]
     for d in [(1,0),(1,2),(2,3),(4,1),(5,2),(6,1)]:
-        if any(math.gcd(N(d),p)!=1 for fs in classes for p,e in fs:continue
+        if any(math.gcd(N(d),p)!=1 for fs in classes for p,e in fs):continue
         for hmax in [9,31,61]:rows.append(experiment(classes,list(range(1,hmax+1,2)),d))
     # Nonisotropic hypothesis is necessary: d=(2,3) has norm 13, same orientation as the numerator.
     sharp=experiment([[(13,e)] for e in range(1,7)],[1,3,5,7],(2,3),False)
