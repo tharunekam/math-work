@@ -135,8 +135,7 @@ theorem annular_prefix_le_proxy (b : ℕ → ℕ) (i j K : ℕ)
       2 * proxyMass b i j K + 2 ^ (K - i) * count b i := by
   classical
   have hgeom : (∑ t ∈ Ico i j, (2 : ℕ) ^ (K - (t + 1))) ≤ 2 ^ (K - i) := by
-    have h := geometric_interval i j K hij hjK
-    omega
+    exact Nat.le.intro (geometric_interval i j K hij hjK)
   have hsplit : prefixMass b i j K =
       (∑ t ∈ Ico i j, 2 ^ (K - (t + 1)) *
         ((annulus b i j).filter (fun a => a ≤ 4 ^ (t + 1))).card) +

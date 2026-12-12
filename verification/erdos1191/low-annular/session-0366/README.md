@@ -70,3 +70,9 @@ The planned gate uses the exact upstream Lean4.33.1/FC/Mathlib pins, genuine ori
 ## Mathematical boundary
 
 These finite bounds provide an actual low-annulus input, rather than assuming the desired proxy mass. They do not by themselves establish c022's strict numerical test or sufficient slack after the remaining losses. The remote statistics remain a separately owned argument, and the documented isolation exponent gap remains open. The earlier coarse-allowance obstruction and floor-too-early counterexample are unchanged. This packet does not claim registered H2, the root theorem, a stock-checker verdict, an upstream filing or leaderboard credit.
+
+## First native attempt and precise repair
+
+Run48905541287 at `f1d20918908eb83ed50c0adf34c2923c3546193d` authenticated the original extraction and passed all eight immutable dependency compiles, 92 generated axiom reports, fifteen original reports and eight independent kernel replays. The next strict compile failed only at bridge line139: `omega` did not retain the nonnegativity of a power while using the already proved geometric identity. The repair replaces that two-line tactic step by `exact Nat.le.intro (geometric_interval i j K hij hjK)`. No theorem statement, hypothesis or contract changed. Repaired source SHA256 `8a5b7a3cf387c606d8b50714e119f2af43cb16579a79af26448c11d26db71330`; a fresh full gate is pending.
+
+The complete original failed artifact16585582596 is retained under `attempts/run-48905541287/artifact.zip`: 2,444,533 bytes, SHA256 `d7ae5ddb7183cfc763f7f775720b31e23617484af9797c7c97242583aaca1099`. Every one of its150 members was checked against the149-entry manifest plus the manifest itself. Raw metadata, exact failed diagnostics, command records, failure review and the independent source repair review accompany it. Its native main and contract stages were not run; no candidate acceptance is inferred from the successful dependency prefix.
