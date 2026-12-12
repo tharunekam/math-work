@@ -1,0 +1,17 @@
+{
+  "Located_definition": "def Located (vertex : U \u2192 X \u2192 \u211d) (family : List (List U)) (w : X \u2192 \u211d) : Prop :=\n  \u2203 vs \u2208 family, Cone X (vs.map vertex) w",
+  "branch_statement": "theorem branch {c : \u2115} (vertex : U \u2192 X \u2192 \u211d) (apex : U) (rows : H \u2192 X \u2192 \u211d)\n    (facet : F \u2192 H) (index : F \u2192 Fin c) (P : Submodule \u211d (X \u2192 \u211d))\n    (child : Fin c \u2192 Submodule \u211d (X \u2192 \u211d)) (families : Fin c \u2192 List (List U))\n    (apex_in : vertex apex \u2208 P) (pos_apex : \u2200 h, 0 \u2264 row (vertex apex) (rows h))\n    (live : \u2203 f, 0 < row (vertex apex) (rows (facet f)))\n    (coef : H \u2192 F \u2192 \u211d) (nonneg : \u2200 h f, 0 \u2264 coef h f)\n    (dual : \u2200 v \u2208 P, \u2200 h, row v (rows h) = \u2211 f, coef h f * row v (rows (facet f)))\n    (kernel : \u2200 f, 0 < row (vertex apex) (rows (facet f)) \u2192\n      \u2200 z \u2208 P, row z (rows (facet f)) = 0 \u2192 z \u2208 child (index f))\n    (subs : \u2200 i w, w \u2208 child i \u2192 (\u2200 h, 0 \u2264 row w (rows h)) \u2192 Located vertex (families i) w)\n    (w : X \u2192 \u211d) (hw : w \u2208 P) (feasible : \u2200 h, 0 \u2264 row w (rows h)) :\n    Located vertex (output apex families) w",
+  "independent_Lean_guard_compiled": false,
+  "kind": "READ_ONLY_EXACT_MESHNODES_DECLARATION_SIGNATURES",
+  "leaf_statement": "theorem leaf {n : \u2115} (vertex : U \u2192 X \u2192 \u211d) (b : Fin n \u2192 U)\n    (L : Fin n \u2192 (X \u2192 \u211d) \u2192\u2097[\u211d] \u211d)\n    (diagonal : \u2200 i, 0 < L i (vertex (b i)))\n    (off : \u2200 i j, j \u2260 i \u2192 L i (vertex (b j)) = 0)\n    (w : X \u2192 \u211d) (hw : w \u2208 Submodule.span \u211d (Set.range fun i => vertex (b i)))\n    (feasible : \u2200 i, 0 \u2264 L i w) : Located vertex [List.ofFn b] w",
+  "namespace": "W160MeshNodes",
+  "old_sources_modified": false,
+  "original_source": {
+    "bytes": 2956,
+    "git_blob": "b4b06e70d645186ee8c9d4e69df989af523747ec",
+    "sha256": "69be3a314cbb3fdf52603010025c98e8098d3231343a474178435ef1a7b941c6"
+  },
+  "output_definition": "def output {c : \u2115} (apex : U) (families : Fin c \u2192 List (List U)) : List (List U) :=\n  (List.ofFn families).flatten.map fun vs => apex :: vs",
+  "section_context": "variable {X U H F : Type*} [Fintype X] [Fintype F]",
+  "source_module": "MeshNodes"
+}

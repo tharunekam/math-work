@@ -1,0 +1,28 @@
+{
+  "name": "Original heavy-polytope geometry and optional 991-donor extension",
+  "workflow_commit": "2890fdfe2bc6b71b226ed145c7d4eac30f74d64a",
+  "source_commit": "376dc5f7d10f9d7cdb8e7e48f3d3ce55ee921a01",
+  "geometry_modules": 41,
+  "source_bytes": 1051933,
+  "targets": [
+    "W160ConcreteFan.heavy_mesh",
+    "W160ConcreteFan.sparse_of_cells",
+    "W160FifteenAssembly.good_of_991",
+    "W160FifteenAssembly.sparse_of_991"
+  ],
+  "source_receipt": "research/math-fleet/workers/w160/verification/face-fan/modules.json",
+  "purpose": "Compile the real closed-simplex coverage and finite donor transfer from the original 24 inequalities and exact 1,006-cell archive.",
+  "recovery": {
+    "original_run": 47636239300,
+    "original_job": 146039956837,
+    "original_head": "42612ff9ce57c7b85a9327e2dfe86a6769097642",
+    "original_artifact_sha256": "sha256:a32ea3f7ddf24d311b712405e5a36cf5b02e2520568c431296d7e565b9760ddb",
+    "source": "identical original inputs and emitted geometry",
+    "reason": "Four original independent imports terminated within the explicit Lean memory threshold. Use direct lean -j1 with the default interpreter memory budget, matching the previously successful same-pin W160 native checks."
+  },
+  "prior_failed_job": "https://github.com/tharunekam/math-work/actions/runs/47651929325/job/146089720052",
+  "changes": [
+    "Prove the zero-dimensional coefficient-sum identity by function extensionality.",
+    "Bind the full coordinate sum in the positive-to-closed simplex boundary proof."
+  ]
+}
