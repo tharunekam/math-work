@@ -1,0 +1,45 @@
+# Separated squarefree unit blocks: actual global and pinned multiplicity, and full-palette obstruction
+
+Research only, continuation lts-w32-20261212t025406z-unit-blocks. Starting worker head e6627d2dea2b10c185472df009a8bcfd13eda29d; exact-root operations generation 143 acquired at ed6bf2409cdc0e8649a3f01d50c7f4043b1264dc. The initial composite norm experiment e5f017b1164a5e067efa09e8c5d2fdcd7392b188 suggested the general separated-block result. The squarefree construction and exact full replay are at 53990ba31d7d3e95c25a5f63c8ad1d6bcc7da901.
+
+## Construction
+
+For each i=1,...,g choose a nonempty finite block of distinct rational split primes (p=1 mod 4), disjoint from all other blocks. Let alpha_i be the product of exactly one Gaussian factor of each prime in block i. Set q_i=N(alpha_i), P_i=prod_{j<i}q_j, Q=prod_i q_i, and require
+  q_i > 4(i-1)^2 P_i^2.
+Every alpha_i is coprime to its conjugate, every q_i is odd and squarefree, and different block norms are coprime. Define u_i=alpha_i/conj(alpha_i), a rational Gaussian unit of norm 1 (not necessarily an integral unit), and w_i=alpha_i prod_{j!=i}conj(alpha_j). Then w_i=C u_i with C=prod_j conj(alpha_j), and N(C)=Q. Thus w_i is integral, N(w_i)=Q, and every binary cube point z(x)=sum_i x_i w_i has absolute value <=g sqrt(Q). This is an actual squarefree CRT period Q, with relative radius <=g/sqrt(Q). No artificial common period or nonprimitive similarity is needed.
+
+Distinct signed words with entries -1,0,1 give distinct displacement vectors, before identifying global sign. Indeed if two words differ at largest index i, after canceling common terms and dividing by C, multiply their difference by q_i P_i and reduce modulo conj(alpha_i) in Z[i]. The surviving term is a nonzero integer coefficient in {-2,-1,1,2} times P_i alpha_i^2, a unit modulo conj(alpha_i); contradiction. This also proves distinct endpoints and disjointness for disjoint binary masks.
+
+## Exact norm rigidity of all signed words, not just selected edges
+
+For a nonzero word, negate it if necessary to make its largest nonzero index i have sign +1. Its normalized displacement is u_i+v, with v=V/P_i and Gaussian integer V from lower rows, |V| <= (i-1)P_i. For a lower word w=W/P_i with no row i, equality of squared norms gives
+  q_i(P_i^2+N(V)-N(W)) + P_i(alpha_i^2 conj(V)+conj(alpha_i)^2 V)=0.
+Reduce modulo conj(alpha_i). The coefficient P_i alpha_i^2 is invertible there; hence conj(alpha_i)|conj(V), i.e. alpha_i|V, and q_i|N(V). The strict bound N(V)<q_i forces V=0. By signed-word injectivity the largest word has just one active row. Induction on i now shows that a single-row word can match only another single-row word (all have norm 1): any multiple-row lower word of equal norm can be compared with a singleton at an index <= its largest active row, using the same argument or the next paragraph.
+
+If both words have the same largest index i with sign +1, their equality similarly gives
+  q_i(N(V)-N(W)) + P_i(alpha_i^2 conj(V-W)+conj(alpha_i)^2(V-W))=0.
+Hence q_i|N(V-W). Since |V-W|<=2(i-1)P_i, the strict block bound forces V=W, and injectivity gives identical words. For completeness, the induction starts at i=1; to compare a larger singleton to a smaller multiactive word with norm 1, the induction hypothesis for smaller rows already excludes norm 1 (equivalently compare that smaller word to the singleton at its own largest active index). Zero words have norm zero and cannot equal any nonzero word.
+
+Therefore the only equalities between actual nonzero attained norms are global sign and the one common norm of all single-active-row words. This is unconditional numerical rigidity, not polynomial genericity, and survives arbitrary masks and arbitrary prime factor count per block.
+
+## Pinned obstruction uniform in dimension
+
+Let A,B be arbitrary disjoint binary masks of equal cardinality n>=1. At a fixed A pin, opposite nonzero signed difference words cannot both occur: every local difference sign is fixed by the pin. Let d(a) count B vertices one Hamming step away. Then its actual pinned palette has size n-max(d(a)-1,0), by the classification above. To avoid dependence on g, use the elementary cube edge bound e(S)<=|S|log_2(|S|)/2 for every finite subset S. Proof by induction on g: split by last bit, sizes s0<=s1, cross edges <=s0. Induction gives the desired bound because the binary entropy H(t)>=2t for 0<=t<=1/2, by concavity and the endpoint values. Empty subsets contribute zero by convention. Apply to S=A union B. The n pins in A have total d(a) at most e(S)<=n log_2(2n), hence some d(a)<=floor(log_2(2n)). Thus
+  K >= n - floor(log_2(2n)) + 1
+for every n>=1 (including d(a)=0), independently of g. This rules out even exponentially sparse arbitrary correlated masks, including g much larger than n. It is an actual full-palette bound for this family, NOT a general planar result.
+
+## Full parity masks: many actual unit witnesses, exact complete palette
+
+For A=even words and B=odd words, n=2^(g-1). All g single-row flips at EVERY pin have the same attained squared distance Q, giving n*g mixed witnesses. This selected actual palette consists of one label and satisfies any selected-only little-o target. The full palette is instead
+  K = 1 + (3^g-(-1)^g)/4 - g.
+Indeed each odd support of size k admits every sign word up to global sign: choose inactive bits to make A even; if all bits active then g is odd and exactly one of the two global signs has the required parity. There are binom(g,k)*2^(k-1) classes; use the binomial theorem and collapse the g singleton classes into one. Each pin has exactly n-g+1 labels. Equal-weight disjoint masks, in contrast, have no singleton edge and every pin is injective.
+
+Actual pair-dependent rational divisors: every inactive row i contributes q_i|D, D=N(sum epsilon_j w_j), and all singleton edges have D=Q. For a multi-active word with largest row i, q_i does NOT divide D. To see this, D P_i^2=(Q/q_i)[q_i(P_i^2+N(V))+P_i(alpha_i^2 conj(V)+conj(alpha_i)^2 V)]; Q/q_i is coprime to q_i, so q_i|D would force alpha_i|V as above, impossible. This distinguishes actual label divisibility, not a local fingerprint or envelope. No claim that every prime in the active block fails to divide D.
+
+Primitive parity spectrum for g>=3: since singleton D=Q, any prime common to all labels must divide Q. For p|q_i choose j,k distinct from i and each other. The 3-active words on {i,j,k} attain every sign up to global negation. If p divided all these four squared norms, their signed linear combinations would imply p divides 8(w_i dot w_j). But in F_p^2, w_i and w_j lie on opposite nonzero isotropic lines, so their dot product is nonzero (evaluate the two split embeddings: exactly one component of each vector is zero and the other is nonzero). p is odd. Contradiction; gcd is 1. No squarefree period is lost in a normalization.
+
+All asymptotic constraints can be imposed simultaneously: choose each new block beyond any prescribed lower bound, including the largest preceding prime times any prescribed separation factor. The sum of log(p)/p over p=1 mod 4 diverges (Mertens theorem for APs, e.g. UCL IANT notes, Theorem 4.5: https://www.homepages.ucl.ac.uk/~ucahpet/IANTnotes2018.pdf), so add enough distinct split primes to satisfy weighted mass >=1 per block and the strict q_i bound. Also force Q to grow so g/sqrt(Q)->0. This gives a primitive balanced sequence with arbitrarily separated blocks, growing weighted mass, pair-dependent divisors, subperiod physical radius and growing pinned reuse at all pins. Nevertheless K is much too large by the exact formula. No root or fixed-proportion epsilon/H certificate is claimed.
+
+## Exact experiments and review
+
+Initial a_i+i composite norm blocks use rational u_i=(a_i^2-1,2a_i)/(a_i^2+1) and compute every Cartesian pair at scale Q. They are not asserted squarefree. The new squarefree_blocks.js constructs actual Gaussian factors by exact integer norm tests after trial-division prime tests; factors of each row lie beyond twice the preceding block maximum. It independently evaluates each actual squared distance by normalized coordinate subtraction and by the unnormalized signed sum of Q u_i, with exact equality N(raw)=Q D. It checks the actual scalar collision classification, gcd, all row divisor implications, largest active-block nondivisibility, the exact parity formula, and fixed-weight pin injection. Three mask families (parity, fixed weight, sparse parity) for g=3..7, 15 configurations. All have radius <Q/10, and the 10 parity/sparse cases have primitive distance spectra; layer cases are not claimed primitive. At g=7 the seven actual blocks contain 476 distinct split primes, n=64 parity K=541, all pins see 58 labels, 448 unit witnesses; sparse n=22 K=163. Finite experiments do not claim the mass of every individual block >=1. The ordinary proof is stronger than tested ranges and was reviewed by the same worker; separate coordinate versus signed-word evaluation, not external review. A separately written replay can enumerate signs and verify the exact class count independently. No full root proof or official check.
