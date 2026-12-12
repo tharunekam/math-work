@@ -44,8 +44,9 @@ theorem near_bipartite_variance_cancel (g v M w : ℝ)
   · rw [hz,mul_zero]
     positivity
   · have hp : 0 < v := lt_of_le_of_ne hv (Ne.symm hz)
-    apply (mul_le_mul_right hp).mp
-    nlinarith only [h]
+    by_contra! hn
+    have hpos := mul_pos (sub_pos.mpr hn) hp
+    nlinarith only [h,hpos]
 
 theorem near_bipartite_centered_energy (M a r m eps v : ℝ)
     (hr : 0 ≤ r) (hm : |m| ≤ 1) (he : r*|m| ≤ eps)
