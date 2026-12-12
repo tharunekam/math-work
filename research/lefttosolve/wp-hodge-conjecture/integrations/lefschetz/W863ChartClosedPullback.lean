@@ -50,9 +50,12 @@ theorem chart_law_of_pullbacks
       (fderiv ℝ c.geom q)) =ᶠ[𝓝 p] β c :=
     Filter.mem_of_superset (c.lift.1.mem_nhds hp) (fun q hq => pull c q hq)
   have hg₂ : ContDiffAt ℝ 2 c.geom p := contDiffAt_infty.mp hg 2
+  have hr₂ : minSmoothness ℝ 2 ≤ (2 : ℕ∞ω) := by
+    change (2 : ℕ∞ω) ≤ 2
+    exact le_rfl
   constructor
-  · exact closed_pullback_germ (smooth.differentiable one_ne_zero (c.geom p)) hg₂
-      (by exact le_rfl) germ (closed c p hp)
+  · exact closed_pullback_germ (r := (2 : ℕ∞ω))
+      (smooth.differentiable one_ne_zero (c.geom p)) hg₂ hr₂ germ (closed c p hp)
   · intro z hz v
     have h := weighted c p hp z hz v
     rw [← pull c p hp] at h
