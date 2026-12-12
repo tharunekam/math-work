@@ -28,6 +28,7 @@ def pool(R,Q):
             h=x*x+y*y
             if 0<h<=R*R and math.gcd(h,Q)==1:d[h].append((x,y))
     return dict(sorted(d.items()))
+
 def setup(pa,pb,R,k,seed):
     Q=math.prod(pa+pb);P=math.prod(pa);T=math.prod(pb)
     aa=tags(pa);bb=tags(pb);assert len(aa)==len(bb)
