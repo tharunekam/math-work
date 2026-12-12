@@ -304,3 +304,19 @@ The decoded basis report was retired only after exact equality to its
 lossless archived gzip and its durable source checkpoint had been verified.
 The gzip and its hash remain in the repository; the cleanup record is
 `review/basis-raw-retirement.json`.
+
+A separate vertex-coefficient experiment constructs unique exact coefficient
+vectors for all 1,694 leaves under the same paths and retained capacity duals.
+Its candidate SHA256 is
+`c8e077ab4a307349f6fe6da8dc02903334de969418cebc823b5cbe8bfd4df9c2`.
+The compressed packet and reconstruction report are preserved through
+`review/vertices-staging.json`. Both full-domain checker processes are still
+running at this checkpoint; their active output directory is excluded. This
+candidate is not substituted for the accepted rational baseline, and it has
+no Lean or full-domain acceptance receipt yet.
+
+The independent Reconstruct source review is now archived under
+`review/compact-checker/full-domain-reconstruct-review.json`. The audit-only
+record of retiring a duplicate accepted 9/25 downloaded ZIP is separate from
+all runtime and request dependencies; its durable raw receipts and source
+bindings remain preserved.

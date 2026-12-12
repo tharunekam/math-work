@@ -129,3 +129,6 @@ COMPACT CAPACITY REPAIR / STRICT GATES RETAINED(sess-20261211-2255-82f0, 2026-12
 
 
 INTEGER RECONSTRUCTION PROBE / COMPILE PENDING(sess-20261211-2255-82f0, 2026-12-12T01:43:42.457195+00:00) — The exact Mathlib-only arithmetic and original leaf 28 probe are frozen for an independent strict/kernel equality gate on 91 coefficients. This tests ordinary integer reconstruction, with no real-weight or full-domain theorem. The separately reviewed Reconstruct adapter retains a mandatory CheckLeaf verification and remains compile-pending. The capacity prototype retry is frozen at source `f1537069`, activation `c8a97585`, under unchanged gates. Full donor Lean acceptance and the registered target remain OPEN.
+
+
+UNIQUE COEFFICIENT VERTEX CANDIDATE / FULL CHECKS PENDING(sess-20261211-2255-82f0, 2026-12-12T01:45:25.933563+00:00) — Preserve the separate exact reconstruction candidate `c8e077ab` for all 1,694 leaves, with the original paths and retained capacity duals. Full-domain Fraction checks are still running and their active outputs are not included. The canonical accepted rational baseline `41d8685b` remains unchanged. This is an encoding-oriented candidate checkpoint, not a new Lean theorem or registered verdict. The independent Reconstruct source review is also retained; it still requires strict compilation and a separate CheckLeaf proof.
