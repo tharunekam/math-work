@@ -1,0 +1,37 @@
+{
+  "raw_diff_attempt": {
+    "url": "https://github.com/tharunekam/open-math-agents/commit/5dd8a0aba524b192d578bdd835a4765744977a53.diff",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "GitHub API error 422: {\"message\":\"No commit found for SHA: 5dd8a0aba524b192d578bdd835a4765744977a53.diff\",\"documentation_url\":\"https://docs.github.com/rest/commits/commits#get-a-commit\",\"status\":\"422\"}"
+        }
+      ],
+      "structuredContent": {
+        "error": "GitHub API error 422: {\"message\":\"No commit found for SHA: 5dd8a0aba524b192d578bdd835a4765744977a53.diff\",\"documentation_url\":\"https://docs.github.com/rest/commits/commits#get-a-commit\",\"status\":\"422\"}",
+        "error_code": "INVALID_ARGUMENT",
+        "error_data": {
+          "message": "No commit found for SHA: 5dd8a0aba524b192d578bdd835a4765744977a53.diff",
+          "documentation_url": "https://docs.github.com/rest/commits/commits#get-a-commit",
+          "status": "422"
+        }
+      },
+      "isError": true
+    },
+    "interpretation": "The connector interpreted the .diff suffix as part of the commit SHA and returned 422. This is an unsupported raw-diff read shape, not absence of the positively verified actual commit."
+  },
+  "proofs_subtree_attempt": {
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/github.fetch`\n\nCaused by:\n    Transport closed"
+        }
+      ],
+      "isError": true
+    },
+    "observed_utc": "2026-12-12T03:19:45.578Z"
+  },
+  "interpretation": "The optional subtree read failed with Transport closed. Mode is not independently observed through that read; the reviewed activation must enforce its exact 100644/blob gate."
+}
