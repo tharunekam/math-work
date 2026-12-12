@@ -1,0 +1,109 @@
+name: E132 exact pushed-fork stock replay a0bd
+on:
+  push:
+    branches: [swarm/problem-erdos-132.R1.H1.R2.H3.R1.H2.R1.H1]
+    paths:
+      - .github/workflows/erdos132-eight-fork-a0bd.yml
+      - verification/erdos132/session-a0bd/check-fork.py
+      - verification/erdos132/session-a0bd/fork-request.json
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: erdos132-eight-fork-a0bd
+  cancel-in-progress: false
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      PACKET: verification/erdos132/session-a0bd
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    steps:
+      - name: Read the exact owned source and checker driver
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            verification/erdos132/session-a0bd
+      - name: Read the immutable submission commit
+        id: inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON'
+          import json, os, re
+          from pathlib import Path
+          p = Path("evidence/verification/erdos132/session-a0bd/fork-request.json")
+          r = json.loads(p.read_text())
+          assert r["fork_repository"] == "tharunekam/open-math-agents"
+          assert re.fullmatch("[0-9a-f]{40}", r["fork_commit"])
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("fork_commit=" + r["fork_commit"] + "\n")
+          PYTHON
+      - name: Read the exact pushed one-file submission commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ steps.inputs.outputs.fork_commit }}
+          fetch-depth: 2
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+      - name: Authenticate the unchanged fork source, canonical parent, and sole file diff
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "evidence/$PACKET/check-fork.py" prepare
+      - name: Read pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install the authenticated stock Lean compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fL --retry 3 --retry-delay 5 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/stock-lean"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP/stock-lean"
+          toolchain="$RUNNER_TEMP/stock-lean/lean-4.33.1-linux/bin"
+          echo "$toolchain" >> "$GITHUB_PATH"
+          export PATH="$toolchain:$PATH"
+          lean --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          rm "$archive"
+      - name: Recover and authenticate pinned Mathlib dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          for attempt in 1 2 3; do
+            if lake exe cache get > "$GITHUB_WORKSPACE/results/mathlib-cache.log" 2>&1; then break; fi
+            if [ "$attempt" = 3 ]; then cat "$GITHUB_WORKSPACE/results/mathlib-cache.log"; exit 1; fi
+          done
+          cd "$GITHUB_WORKSPACE"
+          python3 -I "evidence/$PACKET/check-fork.py" environment
+      - name: Require accepted stock verdict and clean standalone diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "evidence/$PACKET/check-fork.py" verify
+      - name: Preserve complete source-bound receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos132-eight-fork-stock-a0bd-${{ github.run_id }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
