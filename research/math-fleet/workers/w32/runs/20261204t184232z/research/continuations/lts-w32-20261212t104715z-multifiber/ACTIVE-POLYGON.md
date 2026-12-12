@@ -1,0 +1,15 @@
+# Active-product and polygon refinement
+
+For a general normalized pin gamma*a and target bar(gamma)*c, write gamma=gamma0*gamma1 with D0=N(gamma0) the product of those mismatch primes at which a is nonzero modulo the conjugate prime ideal. Let D1=N(gamma1). In any fixed actual pinned label, subtract equal norm equations. Reduction modulo gamma0 forces every secant h=gamma0*k. Division by D0 yields
+
+D1*(2 Re(c0 bar(gamma0) bar(k))+D0 N(k))-2 Re(gamma0 gamma1^2 a bar(k))=0.
+
+Modulo bar(gamma0), this becomes D1 bar(c0) k-gamma1^2 a bar(k)=0. At each active p the second coefficient is nonzero, and a linear map of this form cannot vanish on both 1 and i in odd characteristic. Consequently each triangle determinant is a multiple of D0^2, or 4D0^2 in a common parity class, irrespective of the inactive prime factors and the target's dirtiness. The three-point disk obstruction therefore holds with D0 instead of D, even for noncenter pins.
+
+All points in a fixed actual circle fiber are extreme vertices, in cyclic order. A triangulation into m-2 triangles gives area at least (m-2)D0^2/2; the polygon lies inside the radius R disk of target bases. Thus m <= 2+2*pi*R^2/D0^2, or m <= 2+pi*R^2/(2D0^2) for a common parity class. This is a true actual-fiber bound, not a count of possible residues. With a clean center and exact support recovery across tags, sum |B_s|/(2+2*pi*R_s^2/D_s^2) over occupied tags to bound K below. In particular if all ratios R_s/D_s=O((log n)^(1/4)), it excludes the desired little-o. Without separation between tags the sum is not justified; only each same-tag bound applies.
+
+Review: direct congruences and determinant scaling checked again. The ordinary proof uses elementary split-prime CRT, not an assumed norm-to-tag injectivity. Coprime chosen Gaussian factors, distinct odd rational primes and the active condition are essential. For nonclean pin/target masks, no unqualified global linear bound follows.
+
+Separate replay uses expanded dot/determinant distance formula rather than direct Cartesian subtraction, re-enumerates seed disks in reverse coordinate order using the norm of actual Cartesian difference, and checks the determinant theorem for fan triangles of every retained same-tag label. It is a same-worker arithmetic replay, not an external reviewer. Complete results are replay.json. Small finite palette savings do not scale: the largest n=320 example saves just four labels relative to matched control. All retained cases are subperiod and gcd two before scaling. Buffer rows do not grow the selected mismatch prime mass. New five Lean interfaces are proposed, not kernel verified until a hosted run succeeds.
+
+Existing 828-declaration receipt is extracted directly from the completed job log (not a fresh root verdict, not a ZIP byte audit). Exact pinned Lean v4.33.1, formal and Mathlib revisions in receipt. 1656 info, zero Lean warning/error messages, successful compiler and research checker, no official check.sh. Both initial asymmetric jobs completed successfully. Local lean/lake/gh absent, GitHub DNS unavailable; official site query failed. No root submission.
