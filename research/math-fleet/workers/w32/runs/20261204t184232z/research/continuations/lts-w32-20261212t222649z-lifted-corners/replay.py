@@ -16,11 +16,13 @@ def power(z,k):
     w=(1,0)
     for _ in range(k): w=mul(w,z)
     return w
+
 def rep(p):
     for a in range(1,isqrt(p)+1):
         b=isqrt(p-a*a)
         if b and a*a+b*b==p: return a,b
     raise ValueError(p)
+
 def nrm(z): return z[0]*z[0]+z[1]*z[1]
 def ds(a,b): return (a[0]-b[0])**2+(a[1]-b[1])**2
 
