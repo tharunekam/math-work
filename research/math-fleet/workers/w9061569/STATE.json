@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "Registry revision 6481 confirmed G23 designated label, expires 2026-12-12T09:46:20.926940Z; actual stock-planner run 48951310991 success. Request checkpoint sync to final verified state.",
+  "coordination": "At run start registry 6483, then 6484, G23 live same designated label expires 2026-12-12T09:50:16.594902Z; prior run 48951657665 succeeded. New checkpoint synchronization with stock planner requested after this state.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2180,6 +2180,14 @@
       "source_blob": "a5c4f357872331bb5ab096bd6f1dbc4119c994f6",
       "source_sha256": "833d886b1952c7de02fa21679bcdc0ba96c54ea9f950231251b56fe16d4f877e",
       "receipt_path": "research/math-fleet/workers/w9061569/verification/g23/shifted-leave-rank-and-original-receipts.json"
+    },
+    "g23_near_bipartite_leave": {
+      "proof": "570af9f80abe4927d1a949c8d92c202f86ec34d7",
+      "proof_blob": "390a639e73090582d2c6f62f0375b4e923243300",
+      "regular_lean": "3f67b736ec7ee50c50dd5f127c4865720686dcca",
+      "irregular_lean": "27d78cd4de9b6a5812de8fadf21572f67fd3d441",
+      "receipt": "19a5844fe9b6cb6cfbee9b6623cbdaf58bc98b75",
+      "scope": "Actual regular arbitrary-cut variance and integer-square distance bound. For irregular G use K=L-diag(t), center the commutator, balance cut with explicit cost, and parity-correct As-t. At infinitely many simultaneous orders N=16k^2+2k, every C4-free G with d>=4k-J and every cut satisfies sum(t_i^2)/d+2E/N >= 1/[98304 (J+1)^2 (4J+5)^2] for sufficiently large selected k. Fixed-j regular stronger mean and local defect bounds. All offsets simultaneous, no universal nonexistence or root proof. Ten Lean auxiliary declarations kernel-accepted, graph-level extraction and asymptotic counting mathematical."
     }
   },
   "results": [
@@ -2710,7 +2718,7 @@
       "graph_level": "Full graph extraction/Perron-Frobenius, asymptotic and maximal-radius corollaries mathematical; weighted finite sum and four scalar/positivity auxiliaries formalized."
     }
   },
-  "next_action": "Do not replay shifted rank or cubic moment bounds. Investigate further moment/degree-distribution constraints and connected regular leave profiles; in particular handle beta close to t where cubic improvement alone does not apply. Continue to exact Ramsey root; no root filing without canonical proof.",
+  "next_action": "Continue beyond near-bipartite leave stability. Investigate leave cut structure with large internal-edge density or degree surplus at least linear, especially arbitrary connected regular leaves. Seek useful obstructions not requiring low defect bipartitions, and the exact canonical root. Do not replay square-distance or existing shifted-moment work.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -3005,15 +3013,15 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Actual graph approximate-twin transfer without sign cancellation; exterior ordered-pair dispersion for any min-degree T (not necessarily leave clique). At N=(d+j)^2+floor((d+j)/2)+eta, regular G, pairwise closed-leave Hamming diameter K=o(d), gamma=td-|N_G(T)|, liminf ((d-t)_+/sqrt(d)+gamma/d^(3/2))>=sqrt(2j+1/2). In particular E=o(d^(3/2)) nonleave pairs implies t<=d-(sqrt(2j+1/2)-o(1))*sqrt(d). For t=d exact leave clique and N=d^2+h, 0<=h<d, regular diameter exactly 2h, >=binom(d,2)-binom(h,2) disjoint outside pairs; irregular surplus S_U>=dh-Kd/2-h(h-1)/(d-1). General irregular alternative if effective exterior mean >=delta*d. Even-degree matched cell nonconstant-row budget. No clique packing needed; arbitrary witnesses need not have such a set. Seven arithmetic/finite-sum auxiliaries kernel-accepted; full graph extraction and asymptotic result mathematical.",
-  "most_recent_pinned_check": 48943210058,
+  "current_scope": "Actual regular arbitrary-cut variance and integer-square distance bound. For irregular G use K=L-diag(t), center the commutator, balance cut with explicit cost, and parity-correct As-t. At infinitely many simultaneous orders N=16k^2+2k, every C4-free G with d>=4k-J and every cut satisfies sum(t_i^2)/d+2E/N >= 1/[98304 (J+1)^2 (4J+5)^2] for sufficiently large selected k. Fixed-j regular stronger mean and local defect bounds. All offsets simultaneous, no universal nonexistence or root proof. Ten Lean auxiliary declarations kernel-accepted, graph-level extraction and asymptotic counting mathematical.",
+  "most_recent_pinned_check": 48954652453,
   "publication_reconciliation_latest": {
-    "root": "Open on Left to Solve; canonical main exact root 404; upstream PR search returned reduction steps, no root proof.",
-    "W103": "PR 328 merged 782b736876a7225e42bebd727248993e8b4a4c8a; preserve signed receipt 36648",
-    "H2": "Current canonical and immutable proof bytes match a9b833d2dde820346c5342fe3ddcbb6f699deafc at 1d177c38be4fa5b9260a2c0238a9cff87f56b130; existing attribution preserved",
-    "H3": "Current canonical and immutable replacement proof bytes match 3aca2c41407c418682101be0be1ff638353659c2 at 5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2; existing attribution preserved",
-    "W121": "Existing owner run 47718911940 compile failed, archive success; independent 47718378237 compile success; read-only",
-    "queue": "Signed submission API inaccessible; no duplicate filing."
+    "root": "Public Left to Solve record freshly inspected, open; exact root canonical read blocked by HTTP 429; no root claim.",
+    "W103": "PR 328 freshly confirmed merged, 782b736876a7225e42bebd727248993e8b4a4c8a; preserve receipt 36648",
+    "H2": "Current canonical and immutable proof bytes freshly matched a9b833d2dde820346c5342fe3ddcbb6f699deafc; preserve prior attribution and receipt 36646",
+    "H3": "Current canonical and immutable replacement proof bytes freshly matched 3aca2c41407c418682101be0be1ff638353659c2; preserve prior attribution and replacement receipt 50306",
+    "W121": "47718911940 owner compile failed, archive succeeded; 47718378237 independent compile succeeded. Read-only.",
+    "queue": "Signed submission endpoints inaccessible; no duplicate submission."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -3354,6 +3362,30 @@
       "receipt_commit": "c74c01b84af63f035b5735e173ee5bf4b0497087",
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/approx-twin-dispersion-and-original-receipts.json",
       "original_ten_revalidated": true
+    },
+    "g23_near_bipartite_leave": {
+      "failed_initial_run": 48953770023,
+      "repair_commit": "3f67b736ec7ee50c50dd5f127c4865720686dcca",
+      "regular": {
+        "run": 48954111218,
+        "job": 150567946775,
+        "status": "success",
+        "declarations": 6,
+        "blob": "c20936ddb0b977ed901c22b71f3ef3194be987bf",
+        "sha256": "0622a2e331ffa431916d32e278b238671b3090b0099ff0ee4f06c5df11b05bb2"
+      },
+      "irregular": {
+        "run": 48954652453,
+        "job": 150569680598,
+        "status": "success",
+        "declarations": 4,
+        "blob": "f49a92985268efa5c61dea2dc28c1d88809a05f8",
+        "sha256": "60d391ffae883b2c0494a248ad6c11538c931d8ff2cb34126f6c816f70d441fb"
+      },
+      "receipt_commit": "19a5844fe9b6cb6cfbee9b6623cbdaf58bc98b75",
+      "receipt_path": "verification/g23/near-bipartite-and-original-receipts.json",
+      "original_ten_revalidated": true,
+      "current_immutable_source_match": true
     }
   },
   "lean": {},
@@ -3994,6 +4026,39 @@
       "result_blob": "30b078e3e19fa565ea173c60024753373799a357",
       "repeat_byte_identical": true,
       "passed": true
+    },
+    "g23_near_bipartite_leave": {
+      "passed": true,
+      "repeat_byte_identical": true,
+      "regular_graphs": 14,
+      "regular_cuts": 224,
+      "regular_positive_gap": 42,
+      "regular_positive_defect_gap": 33,
+      "regular_frobenius_improvement": 20,
+      "regular_arithmetic": 726,
+      "irregular_graphs": 14,
+      "irregular_ledgers": 98,
+      "irregular_positive_gap": 32,
+      "irregular_bipartite_controls": 38,
+      "simultaneous_intervals": 84,
+      "simultaneous_offsets": 924,
+      "source_commit": "88d31981dae79a9540634ee5044a0c2e69f7c980",
+      "irregular_source_commit": "0a561754085b3dbe1c81a612c6aac387f8661564",
+      "result_commit": "559be0b6ac48514038dbb94ed385504e5d76da81",
+      "irregular_result_commit": "cefc7cf118162a7d61f630c910e3a622acd7fc55",
+      "blobs": [
+        "d38e6e17d8a32fa5b066d6caa4858db8cda26909",
+        "a6d584d9211ed06e88b3ff5fe585c9a8adf31587",
+        "07bb36c2d41fb59095eb0299b897430e9911acb6",
+        "066540c97d075920fef0c4a2fb7c399a281c2c58"
+      ],
+      "sha256": [
+        "cb12de236df71e1592c27237533825d5ace6a45762ceb05dafef70f63549ef14",
+        "66f8fe1f53a6c411a229e511367810b1da535de40bdf916d5054a6f3c40ecd17",
+        "3de23495586af756809701196ea987934f8899c9318f6a2e84e36080910ccbe4",
+        "936fbead954acc3e8400b16142c4d9f55f88ae8fa3c72ca09d824d7699fa764c"
+      ],
+      "scope": "Actual genuine regular and irregular positive controls; no near-band extremizer. Arithmetic exclusions tested via rational bounds. All four local and remote blobs match; initial blank-line archive mismatch corrected."
     }
   }
 }
