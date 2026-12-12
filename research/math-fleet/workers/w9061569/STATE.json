@@ -9,9 +9,9 @@
   "target": "For each positive real c, infinitely many n have R(C4,K1,n) ≤ n + sqrt(n) − c.",
   "prize_usd": 100,
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
-  "previous_generation": 23,
-  "previous_checkpoint": "b089e2b411f54c21eefd93984a75d8bb063c7afb",
-  "coordination": "G24 live at registry revision 6546; same designated label, registered checkpoint 266cc9a134ffa04a7b686fa53e98a3948f2ce3bc and expiry 2026-12-12T17:22:46.858917Z. Stock heartbeat requested only with verified new STATE, no assumed renewal.",
+  "previous_generation": 24,
+  "previous_checkpoint": "395b5b0cb73eed372ba748ec10cc271466d57562",
+  "coordination": "G25 acquired by stock planner run 49011834114; registry rev 6560, same designated worker label, confirmed expiry 2026-12-12T20:14:56.046372Z. Independent branch was fast-forwarded onto unchanged worker HEAD using expected SHA, preserving G24 work. New checkpoint heartbeat not yet requested.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2540,6 +2540,28 @@
         "current_immutable_archive_matches": true
       },
       "scope": "Equal-odd-degree leave-one vertices F with disjoint partner set T: commutator and unique codegrees force each marked vertex to neighbor exactly its own partner in T, allowing nontrivial leave stars. Exact variance budget for F, center cost, uniform packing. Upper nearest band even d, N=d²+d/2+1: if at least .49N high leave-one vertices have low partners and d>=10000, at least N/(20d) low vertices have b>.22d. If high mass alpha->1/2 and all but o(N) high vertices have leave degree one, uniformly b_low/d<=b0<1/4 forces almost all leaves to attach to (2+o(1))d exceptional high centers of leave degree and high-neighbor count each (1/4+o(1))d. Total high leave excess >=(1/2-o(1))N; if o(N), profile excluded. Removes reciprocal high pairs by earlier G16 paired_leave_bound.py; W18 commutator attribution preserved. All-low-center limiting p gives (p-b0)^2<=b0(1-3p/2) for b0<p, and at p=1/2 packing center count [1/2,2] times d. Four actual upper-band markings including genuine d=4,n=19 positive control. Seven new Lean auxiliaries accepted on first attempt, ten original receipts revalidated. Full graph extraction and asymptotics mathematical, no universal forbidden orders."
+    },
+    "g25_signed_fifth": {
+      "proof": "e7bf89f6b4efa31563cec69bb07a78ddeb612697",
+      "proof_path": "signed_fifth_moments.md",
+      "source_commit": "550ca2099da7e26d92b774fa33993f8f50161913",
+      "source": "regular/SignedFifthMoments.lean",
+      "source_blob": "04d711b74e2c59c839470ce6cdfa37a8681c72aa",
+      "source_sha256": "d4b0742052c5d836a233a9fbdcf1cfdd33a2ff75526272b7532b9cba589cba4c",
+      "checker_run": 49012172972,
+      "checker_job": 150753822288,
+      "declarations": 7,
+      "status": "success",
+      "receipt_commit": "417b724cc6be39163aaa894c2933e5e1f4b08657",
+      "receipt_path": "verification/g25/signed-fifth-and-original-receipts.json",
+      "original_ten_revalidated": true,
+      "audit_source": "d8407ff46962851d6fcf84acdd8b8b750dd308c8",
+      "audit_result": "004cc02354841b32247f13378d12f5b4a3943514",
+      "audit_source_blob": "70d188d4152a40db3432533b5a8beb686dd7ada6",
+      "audit_result_blob": "d31745ebeef92f7c2ea102706ceb365182e3d630",
+      "audit_source_sha256": "c66b0d82cb99273e80afa522b06f6985d8d7ed6ab560089780e9001ac35c8446",
+      "audit_result_sha256": "ea7eb894afca222e21b67225f4f085251bf722c4144a536abfb7466ebacf5fd3",
+      "scope": "For arbitrary minimum-degree d at n=d²+ad+O(1), triangle edge fraction rho=tr(A³)/(nd), B=2A+I, nonprincipal T1/n→1, T3/(nd)→4+8rho, T5/(nd²)→16+64rho. Signed variance tends to -64rho² after division by nd²; positive rho forces negative NET weight even after exact sign pairs cancel. At even nearest-band d>=144 and tau>=nd/2, W_- >=8n/169, S_- >=8n/(169 sqrt(11d)). Exact regular fifth ledger and two-sector triangle-free obstruction; degree-20 candidate not excluded. Graph extraction and asymptotics mathematical, not end-to-end Lean. No universal forbidden orders."
     }
   },
   "results": [
@@ -2580,7 +2602,8 @@
     "Quantitative approximate strongly regular leave obstruction for all fixed offsets j simultaneously along m=2 mod 6, N=m^2+m/2+1, d=m-j >=8(4j+3)^5: for any nonnegative integer lambda,mu, ordered common-neighbor L1 defect E and total leave-degree deficit T satisfy E+3kT>=Nk/(2(4j+3)^2), k=N-1-d(d-1). Includes irregular original graphs; regular T=0, and small surplus S<=N/(36(4j+3)^2 d) implies E>=Nk/(4(4j+3)^2). Finite trace filter eliminates nine of thirteen prior parameter profiles; d=63,N=4000 survivor forces 41160 triangles and at least 960 isolated edges in original triangle-free-edge subgraph, not the full leave. Seven arithmetic auxiliary declarations kernel-accepted after repair, ten historical revalidated; graph extraction and spectral proof mathematical, not end-to-end Lean. No root proof.",
     "Unconditional quantitative SRG-template discrepancy for actual regular and irregular C4-free graphs at all fixed-offset bands on the same progression m=2 mod 6, N=m²+m/2+1, d=m-j, a=4j+3. For positive integer mu, E>=Nd/[4a(1+768a^4)] when d>=8a^5, no total-surplus assumption. New residual commutator forces original degree modal exception count h<=32a²E/N; signed correction to modal leave degree Tq satisfies NTq<=256a³dE, enabling inherited arithmetic gap. For mu=0, exact wedge ledger sum ell|ell-1-lambda|<=E and moment bound imply liminf E/(Nm)>=1/2; if E=O(Nm), asymptotic original degrees m,m+1 each mass 1/2 and normalized leave degrees 1,0. Explicit finite theorem E>=(1/2-5eps)Nm for 0<eps<=1/100, d>=8a^5, m>=300a^4/eps^3. All templates satisfy uniform cubic gap for d>=max(8a^5,300000000a^4). No assumed regularity, packing, or surplus restriction. This is not universal graph nonexistence; root and order-4000 candidate unresolved. Twelve new declarations kernel accepted, including actual finite matrix commutator and finite wedge ledger; ten historical revalidated. Full graph and asymptotic extraction mathematical.",
     "Connected actual-band prescribed regular leave family at N=d²+d/2, d=8q, q=(241^k-1)/16, k odd and 3∤k. Two-clique extension of connected Cayley graph with quotient H+I nonsingular mod241 via nilpotent lift; nonprincipal spectral gap by sampling and bounded-difference inequality. Exact d-eigenspace has dimension n=N/2=2 mod4, square dot-product discriminant, v3(d)=1. No rational symmetric square root. Passes positive definiteness, square determinant, all W103 rounded indicator cuts, nonsymmetric rational square root with row/column sums d. Explicit q=15,d=120,N=14460, 7229 exact interval spectral checks, minimum Q eigenvalue on 1-perp >44; this finite instance additionally admits nonsymmetric rational trace-zero root. No claim of trace zero for every member or of passing all prior lattice/signed-weight tests. Minimum-degree rigidity extends exclusion of these prescribed uniform leaves to irregular original witnesses. Further mathematical corollary: for two-fiber quotient nonsingular, nonsquare d with v2(d)=1 forces n=0 mod4 by hollow integral contrast matrix and alternating rank. Six arithmetic/algebraic auxiliary declarations kernel-accepted after repair; ten historical receipts revalidated. Complete spectral/construction and graph-level proofs mathematical, not end-to-end Lean. Root and order-4000 candidate open.",
-    "Equal-odd-degree leave-one vertices F with disjoint partner set T: commutator and unique codegrees force each marked vertex to neighbor exactly its own partner in T, allowing nontrivial leave stars. Exact variance budget for F, center cost, uniform packing. Upper nearest band even d, N=d²+d/2+1: if at least .49N high leave-one vertices have low partners and d>=10000, at least N/(20d) low vertices have b>.22d. If high mass alpha->1/2 and all but o(N) high vertices have leave degree one, uniformly b_low/d<=b0<1/4 forces almost all leaves to attach to (2+o(1))d exceptional high centers of leave degree and high-neighbor count each (1/4+o(1))d. Total high leave excess >=(1/2-o(1))N; if o(N), profile excluded. Removes reciprocal high pairs by earlier G16 paired_leave_bound.py; W18 commutator attribution preserved. All-low-center limiting p gives (p-b0)^2<=b0(1-3p/2) for b0<p, and at p=1/2 packing center count [1/2,2] times d. Four actual upper-band markings including genuine d=4,n=19 positive control. Seven new Lean auxiliaries accepted on first attempt, ten original receipts revalidated. Full graph extraction and asymptotics mathematical, no universal forbidden orders."
+    "Equal-odd-degree leave-one vertices F with disjoint partner set T: commutator and unique codegrees force each marked vertex to neighbor exactly its own partner in T, allowing nontrivial leave stars. Exact variance budget for F, center cost, uniform packing. Upper nearest band even d, N=d²+d/2+1: if at least .49N high leave-one vertices have low partners and d>=10000, at least N/(20d) low vertices have b>.22d. If high mass alpha->1/2 and all but o(N) high vertices have leave degree one, uniformly b_low/d<=b0<1/4 forces almost all leaves to attach to (2+o(1))d exceptional high centers of leave degree and high-neighbor count each (1/4+o(1))d. Total high leave excess >=(1/2-o(1))N; if o(N), profile excluded. Removes reciprocal high pairs by earlier G16 paired_leave_bound.py; W18 commutator attribution preserved. All-low-center limiting p gives (p-b0)^2<=b0(1-3p/2) for b0<p, and at p=1/2 packing center count [1/2,2] times d. Four actual upper-band markings including genuine d=4,n=19 positive control. Seven new Lean auxiliaries accepted on first attempt, ten original receipts revalidated. Full graph extraction and asymptotics mathematical, no universal forbidden orders.",
+    "For arbitrary minimum-degree d at n=d²+ad+O(1), triangle edge fraction rho=tr(A³)/(nd), B=2A+I, nonprincipal T1/n→1, T3/(nd)→4+8rho, T5/(nd²)→16+64rho. Signed variance tends to -64rho² after division by nd²; positive rho forces negative NET weight even after exact sign pairs cancel. At even nearest-band d>=144 and tau>=nd/2, W_- >=8n/169, S_- >=8n/(169 sqrt(11d)). Exact regular fifth ledger and two-sector triangle-free obstruction; degree-20 candidate not excluded. Graph extraction and asymptotics mathematical, not end-to-end Lean. No universal forbidden orders."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -3082,9 +3105,19 @@
       "source_sha256": "2ee4b8f16c3da5de1309a7288bf45fe49d9c63ca13750e62374b633ba7e0714b",
       "receipt": "verification/g24/leaf-star-and-original-receipts.json",
       "original_ten_revalidated": true
+    },
+    "g25_signed_fifth": {
+      "run": 49012172972,
+      "job": 150753822288,
+      "status": "success",
+      "declarations": 7,
+      "source_blob": "04d711b74e2c59c839470ce6cdfa37a8681c72aa",
+      "source_sha256": "d4b0742052c5d836a233a9fbdcf1cfdd33a2ff75526272b7532b9cba589cba4c",
+      "receipt": "verification/g25/signed-fifth-and-original-receipts.json",
+      "original_ten_revalidated": true
     }
   },
-  "next_action": "Investigate the high-star saturation alternative (approximately 2d high centers, high leave degree d/4, all other high leave rows one), where simple variance charging is exhausted; combine with exact original-neighborhood cells and HLL triangle constraints. Extend to arbitrary degree classes and regular factors without replaying previous bounds. Root open.",
+  "next_action": "Seek seventh-trace or mixed A,L moment bounds that force obstruction beyond spectral templates; also retain G24 high-star saturation alternative investigation. Degree-20 order-410 candidate and exact Ramsey root open. Do not repeat verified signed cubic/fifth or leaf-star work.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -3387,17 +3420,17 @@
       "repeat_byte_identical": true
     }
   },
-  "successor": "G24 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live ownership, expiry, and newer registered owners.",
-  "generation": 24,
-  "current_scope": "Upper nearest-square band: equal-odd-degree leave-star rigidity and saturated high-center concentration",
+  "successor": "G25 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live ownership, expiry and newer registered owners.",
+  "generation": 25,
+  "current_scope": "Signed fifth-moment obstruction: exact regular and irregular graph ledgers, net negative spectral weight for triangle-rich near-square witnesses.",
   "most_recent_pinned_check": {
-    "run": 49000244180,
-    "job": 150714984044,
-    "source": "regular/LeafStarVariance.lean",
-    "source_sha256": "2ee4b8f16c3da5de1309a7288bf45fe49d9c63ca13750e62374b633ba7e0714b",
+    "run": 49012172972,
+    "job": 150753822288,
+    "source": "regular/SignedFifthMoments.lean",
+    "source_sha256": "d4b0742052c5d836a233a9fbdcf1cfdd33a2ff75526272b7532b9cba589cba4c",
     "declarations": 7,
     "status": "success",
-    "receipt": "verification/g24/leaf-star-and-original-receipts.json"
+    "receipt": "verification/g25/signed-fifth-and-original-receipts.json"
   },
   "publication_reconciliation_latest": {
     "h2": {
@@ -3421,7 +3454,7 @@
       "dependency": 36648
     },
     "root_canonical": "Public exact statement remains open; canonical proof read 429; PR search found only existing reductions and hypotheses, no root PR. No filing.",
-    "signed_endpoints": "Both signed API endpoints inaccessible; no new signed status claim; no duplicate filing.",
+    "signed_endpoints": "Both signed API endpoints rechecked and inaccessible; public target still open; W121 owner compile failed, archive successful and independent compile successful. No new publication submission.",
     "w121": {
       "owner_run": 47718911940,
       "compile": "failure",
@@ -4702,6 +4735,20 @@
         ],
         "source": "Afzaly-McKay c4_n19e42.s6"
       },
+      "repeat_byte_identical": true,
+      "current_immutable_archive_matches": true
+    },
+    "g25_signed_fifth": {
+      "graphs": 212,
+      "irregular": 194,
+      "leave_neighborhood_checks": 3516,
+      "regular_ledgers": 18,
+      "finite_thresholds": 9858,
+      "split_factor_checks": 559,
+      "nonsplit_factor_checks": 32,
+      "two_sector_checks": 17640,
+      "signed_cost_checks": 20336,
+      "passed": true,
       "repeat_byte_identical": true,
       "current_immutable_archive_matches": true
     }
