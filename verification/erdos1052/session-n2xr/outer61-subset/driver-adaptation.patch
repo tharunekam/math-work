@@ -1,0 +1,11 @@
+--- accepted-h3-driver.py
++++ outer61-subset/check.py
+@@ -2,7 +2,7 @@
+ import datetime, hashlib, json, os, pathlib, subprocess, sys, time
+ root = pathlib.Path(__file__).resolve().parents[4]
+ evidence = root
+-manifest = json.loads((root / "verification/erdos1052/session-n2xr/prime257-h3/candidate-manifest.json").read_text())
++manifest = json.loads((root / "verification/erdos1052/session-n2xr/outer61-subset/candidate-manifest.json").read_text())
+ work = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+ checker, formal, result = work / "checker", work / "formal", work / "results"
+ result.mkdir(exist_ok=True)
