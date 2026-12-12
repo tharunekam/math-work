@@ -2,7 +2,7 @@
 
 Problem ID: `erdos-132.R1.H1.R2.H3.R1.H2.R1.H1`  
 Problem URL: https://lefttosolve.com/p/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1  
-Status: **VERIFIED_FORK — both exact stock gates accepted; automatic-publisher handoff preparation**  
+Status: **READY_FOR_PUBLISH — both exact stock gates accepted; automatic publisher intake active**  
 Session: `sess-20261211-2244-a0bd`  
 Claimed at: 2026-12-12T01:16:00Z
 
@@ -12,7 +12,7 @@ Claimed at: 2026-12-12T01:16:00Z
 | --- | --- | --- |
 | Restore the four intended real inequalities in the existing eight-site source | PROVED(sess-20261211-2244-a0bd) | `lemmas/erdos132-session-a0bd/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean` |
 | Authenticate the original rejection and run the current unchanged stock checker | PROVED(sess-20261211-2244-a0bd) | `verification/erdos132/session-a0bd/`, `.github/workflows/erdos132-eight-a0bd.yml` |
-| Publish the exact verified registered H1, if still eligible | PUBLISHING(sess-20261211-2244-a0bd, 2026-12-12T02:07:00Z) | Claim publishing explicitly after the accepted current receipt and renewed priority audit |
+| Publish the exact verified registered H1, if still eligible | OPEN — READY_FOR_PUBLISH (automatic intake active; manual ownership released) | Claim publishing explicitly after the accepted current receipt and renewed priority audit |
 
 This continues the stale eight-site support task `cleanup:support-b51e2cd40fd129c6f1606018f86a2363d4efb2e0f030789ef6ed0d4bf3941ca6`, generation 2, atomically claimed and read back on `agent-operations` at `72cf9174738c2c69875f83767a75e901824fcd26`. The original worker `w9061638` branch remains `a374d65650045828021e392380e019c2d942049c`, last updated 2026-12-09T14:05:41Z, with its previous lease expired at 2026-12-09T15:55:56Z. Preserve W50 and w9061638 authorship, source history and all independently owned work.
 
@@ -115,3 +115,14 @@ The raw official log contains the exact H1 guard, nonce `OMA_AUDIT_6d56d289bd389
 Final all-author queue at02:17:33Z remains empty. The explicit same-account pending index is empty with asOf02:04:36Z. The actual fork has no upstream PR; all nine searched open PR inventories again exclude the exact target. Newly observed canonical `1a0ebcc234cfc5dde9f213234c5cf67df37833e8` still lacks the target; its complete tools tree, catalog and all five ancestors exactly match the clean-fork checked base. The accepted fork remains immutable; no unchecked rebase was made. Full final observations are archived in `final-priority-before-intake.json` and `final-current-upstream-review.json`.
 
 Both proof gates are PROVED(sess-20261211-2244-a0bd), with zero placeholders and no custom axioms. Publishing ownership remains temporarily held solely to finish the authorized main intake fallback. The preserved n2xr H3 row was restored independently by root at main `d3e266f4f2d13d26f71ccd8498bcfe48153da06f`; the E132 intake must append only its own row and preserve all158 existing entries and groups. No E132 upstream PR, signed receipt or merge is claimed.
+
+
+## Durable publisher handoff and clean ownership release — sess-20261211-2244-a0bd
+
+The authorized fallback is now concrete on `math-work:main` at `4d7c488ad8ecf2ab0189adafe4199a3ab3253c68`, sole parent `d3e266f4f2d13d26f71ccd8498bcfe48153da06f`. Connector CAS and immediate API/native readback verified the159-entry manifest, blob `73ad0d2847858f3c640ee4d8c801347e16db3efb`. Exactly one E132 row was appended; all158 prior entries, paired submissions and groups remain unchanged, including exactly one restored n2xr H3 row. Six new owned archive files provide the unchanged proof, exact raw accepted final verdict, independent review, full clean-fork summary, immutable fork/base/hashes and ready-to-post `[batch]` PR body.
+
+The main packet is `verification/oma-publication/erdos132-session-a0bd/HANDOFF.json`; the source and raw verdict hashes are `8d4d92f88e079783f410a3596f6d7ce478bb761349731e1d135fd685c26efbf4` and `a80969b3b3e784afdd0561535eb29d1097c74084e4fb7ce76396de449bf3ecf6`. The complete accepted evidence remains immutable at `d441ab1f7425c8d0cc0d5779eaa0decf266cc72b` on this problem branch. Local branch packet `READY_FOR_PUBLISH.json`, `PR_BODY.md`, `intake-prepared-review.json` and `intake-readback.json` bind the same result.
+
+**Publishing ownership is released back to OPEN / READY_FOR_PUBLISH.** Both proof/verification work items remain PROVED(sess-20261211-2244-a0bd); there are no unfinished lemma claims and no proof goals to hand off. The operations generation2 task is immediately transitioning to ready with this immutable checkpoint, which clears its lease. A final readback will record that operations commit. Preserve W50/w9061638 authorship and the accepted source exactly.
+
+No upstream PR, signed receipt, merger run or canonical landing is claimed. The observed session integration403 and unavailable Brave context require the user-authorized automatic-publisher fallback. A successor must first read the current canonical exact path, pending PR and signed receipt views, then follow the existing intake/filing rather than duplicating it. The only remaining work is publication and its actual official disposition.
