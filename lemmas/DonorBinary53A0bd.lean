@@ -51,9 +51,9 @@ theorem no_binary_donor_53 {a j b : ℕ} (S : Finset ℕ)
   have endpoint' : 1613 ∣ 2 ^ a + 1 := by
     simpa only [Nat.add_comm 1] using endpoint
   have h5 : 5 ∈ S :=
-    component_prime_mem S pr bal (by norm_num) (by decide) (by decide) five'
+    component_prime_mem S pr bal (by decide) (by decide) (by decide) five'
   have h1613 : 1613 ∈ S :=
-    component_prime_mem S pr bal (by norm_num) (by decide) (by decide) endpoint'
+    component_prime_mem S pr bal (by decide) (by decide) (by decide) endpoint'
   have h5erase : 5 ∈ S.erase 1613 := Finset.mem_erase.mpr ⟨by decide, h5⟩
   have left : 3 ∣ ∏ p ∈ S.erase 1613, (1 + p) :=
     (by decide : 3 ∣ 1 + 5).trans
