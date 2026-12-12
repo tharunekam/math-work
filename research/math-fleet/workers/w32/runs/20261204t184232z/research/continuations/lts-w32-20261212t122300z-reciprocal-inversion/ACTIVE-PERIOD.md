@@ -1,0 +1,15 @@
+# Effective CRT period after removing common Gaussian factors
+
+Research-only correction/strengthening of the raw-radius observation in RECIPROCAL-INVERSION.md. The observation that raw radius is below the union of denominator primes is mathematically correct but does not establish useful subperiod compression.
+
+## Exact theorem for arbitrary reciprocal masks
+Let W be any finite set of nonzero Gaussian integers with odd squarefree split norms q_b, no two opposite. Let M=lcm_b q_b, A={M/b}, B=-A. At p|M, every point is divisible by at least one of the two Gaussian primes. If p does not divide q_b it is divisible by both, while if p|q_b it is divisible by exactly one. Call p active if both clean orientations occur, otherwise inactive. Write I for the product of inactive primes, E=M/I.
+
+If p is inactive, all endpoints share a chosen Gaussian factor above p, so p divides all squared distances. If active, pick two opposite clean orientations (one endpoint from each color); in the split residue field their sum has both coordinates nonzero. Thus that attained squared norm is not divisible by p. Moreover each self-pair distance is 4 M^2/q_b, whose gcd over b is exactly 4M, since the q_b are squarefree with union M. Therefore the full attained squared-distance gcd is exactly 2I or 4I, the factor 4 occurring iff all endpoint parity classes agree (the mixed parity case supplies a norm 2 modulo 4).
+
+Choose a common Gaussian factor delta of norm I, by multiplying the corresponding common factor at each inactive prime. Divide both colors by delta, preserving all distances up to a similarity and giving integral coordinates. The resulting spectrum gcd is 2 or 4. The exact normalized squared maximum physical radius is M^2/(I min q_b), so relative to the active CRT period E,
+  R_normalized^2/E^2 = I/min q_b.
+In particular the genuinely active-period subperiod criterion is I<min q_b, not merely min q_b>1. An arbitrarily large raw product of monochromatic primes can create a spurious raw subperiod observation. A subsequent parity similarity changes only a constant. The proof uses actual attained self and opposite-orientation edges, not support-envelope counts.
+
+## Computation and review
+The local Python support audit recomputed every mixed edge gcd in all 64 constructed/control configurations (411340 edges). All gcd formulas agreed. NONE passes I<min q_b. In the largest k=8, n=161 construction there are 19 active primes (47 decimal digits in E), 166 inactive (751 decimal digits in I), and min q_b=27100027445. Controls respectively have 22,24,26 active primes and 163,161,159 inactive primes. The initial raw subperiod statement is not an effective-period certificate. Even after similarity normalization, these examples are very far above the active CRT period. This is a genuine dead end for the selected family, in addition to the one-shell circle obstruction. The experiment uses a deterministic same-worker Python replay; no external review or new Lean checker run. The staged support-audit.py reproduces the algorithm (its input loop was adapted from saved local JSON to regenerate the same words). No root proof or submission.
