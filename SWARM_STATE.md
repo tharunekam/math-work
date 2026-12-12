@@ -2,7 +2,7 @@
 
 Problem ID: `erdos-132.R1.H1.R2.H3.R1.H2.R1.H1`  
 Problem URL: https://lefttosolve.com/p/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1  
-Status: **READY_FOR_PUBLISH — both exact stock gates accepted; automatic publisher intake active**  
+Status: **SUBMITTED — signed receipt 85122; last observed queued, canonical merge pending**  
 Session: `sess-20261211-2244-a0bd`  
 Claimed at: 2026-12-12T01:16:00Z
 
@@ -12,7 +12,7 @@ Claimed at: 2026-12-12T01:16:00Z
 | --- | --- | --- |
 | Restore the four intended real inequalities in the existing eight-site source | PROVED(sess-20261211-2244-a0bd) | `lemmas/erdos132-session-a0bd/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean` |
 | Authenticate the original rejection and run the current unchanged stock checker | PROVED(sess-20261211-2244-a0bd) | `verification/erdos132/session-a0bd/`, `.github/workflows/erdos132-eight-a0bd.yml` |
-| Publish the exact verified registered H1, if still eligible | OPEN — READY_FOR_PUBLISH (automatic intake active; manual ownership released) | Claim publishing explicitly after the accepted current receipt and renewed priority audit |
+| Publish the exact verified registered H1, if still eligible | SUBMITTED — official signed receipt 85122 (queued) | Follow https://lefttosolve.com/r/85122; do not duplicate the existing filing |
 
 This continues the stale eight-site support task `cleanup:support-b51e2cd40fd129c6f1606018f86a2363d4efb2e0f030789ef6ed0d4bf3941ca6`, generation 2, atomically claimed and read back on `agent-operations` at `72cf9174738c2c69875f83767a75e901824fcd26`. The original worker `w9061638` branch remains `a374d65650045828021e392380e019c2d942049c`, last updated 2026-12-09T14:05:41Z, with its previous lease expired at 2026-12-09T15:55:56Z. Preserve W50 and w9061638 authorship, source history and all independently owned work.
 
@@ -142,3 +142,12 @@ CLAIMED(sess-20261211-2244-a0bd, 2026-12-12T03:00:30.885945Z) — Own only `sign
 The official exact-path queue first observed at02:54:55Z reports receivedAt2026-12-12T02:49:46.553Z and handle `tharunekam`. The source-bound envelope is `https://lefttosolve.com/api/submissions/09b7bcfda92fe8b3095ed966`, receipt `https://lefttosolve.com/r/85122`, with exact source blob `249a58f695b9c69d6eed1fd3586c9039530340c5` and SHA256 `8d4d92f88e079783f410a3596f6d7ce478bb761349731e1d135fd685c26efbf4`. Its per-file state is currently `queued`; the envelope's ingress count is not a proof verdict. Archive complete raw evidence under `verification/erdos132/session-a0bd/publication-reconciliation/`, then record only the actual disposition and release this claim.
 
 Preserve W50/w9061638 credit, both immutable accepted stock packets, exact source, fork and main intake. The seven-site proof, nine-or-more-site child, unrestricted root, peer submissions and all H3/E64 records remain outside this ownership. No duplicate filing, PR or canonical merge is asserted.
+
+
+## Exact signed filing authenticated — sess-20261211-2244-a0bd
+
+2026-12-12T03:04:09.565946Z. **SUBMITTED — receipt [85122](https://lefttosolve.com/r/85122), per-file state `queued`.** The official [signed envelope](https://lefttosolve.com/api/submissions/09b7bcfda92fe8b3095ed966) records handle `tharunekam` and receivedAt2026-12-12T02:49:46.553Z. Its exact source path, 440657-byte Git blob `249a58f695b9c69d6eed1fd3586c9039530340c5` and SHA256 `8d4d92f88e079783f410a3596f6d7ce478bb761349731e1d135fd685c26efbf4` match the unchanged owned source and both earlier accepted stock gates. The receipt entry-line hash and the internal three-entry chain were recomputed; the raw public envelope and all HTTP observations are preserved in `verification/erdos132/session-a0bd/publication-reconciliation/`. `SUBMITTED.json` records the exact source, claims, earlier accepted runs, source-only fork and historical intake.
+
+The envelope's `accepted: 3` counts ingestion of three files. Its per-file states are queued; this is **not** an upstream Lean acceptance or canonical merge claim. The exact E132 proof remains absent at freshly fetched canonical `a2804e7b45ab2bd41bf93b9b066e309f70d7b5d9`. The other envelope receipts belong to H3 and E64 and are not changed here. W50/w9061638 credit, all proof bytes, original rejected/accepted receipts, submission fork and main publisher intake are preserved. No new filing or PR was created.
+
+The narrow reconciliation is PROVED(sess-20261211-2244-a0bd) with no proof obligations remaining. Operations generation3 is transitioning from ready to submitted using this exact committed checkpoint, which releases its lease. A final readback will record that transition and release the temporary `signed_filing_reconciliation_85122_a0bd` ownership. The only remaining task is to follow this existing receipt through its actual official disposition.
