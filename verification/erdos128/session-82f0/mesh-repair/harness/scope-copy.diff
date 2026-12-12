@@ -1,0 +1,74 @@
+--- verification/erdos128/session-82f0/harness/run.py
++++ verification/erdos128/session-82f0/mesh-repair/harness/run.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Replay a frozen E128 support lemma; this is not the registered stock checker."""
++"""Replay the frozen E128 MeshNodes bridge; this is not the registered stock checker."""
+ import argparse
+ import json
+ import os
+@@ -31,7 +31,7 @@
+     build = rec.root / "objects"
+     build.mkdir()
+     result = {
+-        "schema_version": 1, "scope": "E128 alternate-heavy donor support lemma only",
++        "schema_version": 1, "scope": "E128 MeshNodes composition bridge and original leaf/branch contracts only",
+         "registered_stock_verdict": None, "status": "running", "started_at_utc": utc(),
+         "request": binding(request_path), "runtime": binding(runtime_path),
+         "github_run": os.environ.get("GITHUB_RUN_ID"),
+@@ -41,7 +41,7 @@
+     (rec.root / "request.json").write_bytes(request_path.read_bytes())
+     (rec.root / "runtime.json").write_bytes(runtime_path.read_bytes())
+     try:
+-        if request.get("schema_version") != 1 or request.get("kind") != "E128_DONOR_SUPPORT":
++        if request.get("schema_version") != 1 or request.get("kind") != "E128_MESH_REPAIR":
+             raise ValueError("Wrong request schema or scope")
+         if request["pins"] != binding(HERE / "pins.json") or runtime["pins"] != request["pins"]:
+             raise ValueError("Environment pin binding mismatch")
+@@ -67,22 +67,22 @@
+         if source.decode().strip() != request["source_commit"]:
+             raise ValueError("Source commit resolution changed")
+         result["source_commit"] = request["source_commit"]
+-        result["alpha"] = request["alpha"]
++        result["repair_scope"] = request["repair_scope"]
+         for name in request["theorems"]:
+             if not NAME.fullmatch(name):
+                 raise ValueError("Invalid theorem name")
+         names = [m["module"] for m in request["modules"]]
+         if len(names) != len(set(names)):
+             raise ValueError("Duplicate module name")
+-        # Every proof and donor input is read from one immutable source tree.
+-        # Current working-tree bytes may already be a later alpha milestone.
++        # Every proof and mesh input is read from one immutable source tree.
++        # Current working-tree bytes may already contain a later repair milestone.
+         for index, entry in enumerate(request["modules"] + request.get("data", [])):
+             path = entry["path"]
+             if Path(path).is_absolute() or ".." in Path(path).parts or ":" in path:
+                 raise ValueError("Invalid repository source path")
+-            if not path.startswith(("lemmas/E128Session82f0/",
+-                                    "verification/erdos128/session-82f0/")):
+-                raise ValueError("Source is outside the owned E128 packet")
++            if not path.startswith(("lemmas/E128Session82f0/MeshRepair/",
++                                    "verification/erdos128/session-82f0/mesh-repair/")):
++                raise ValueError("Source is outside the owned E128 MeshRepair packet")
+             _, data, _ = rec.run(f"source-{index:03d}", ["git", "show",
+                                request["source_commit"] + ":" + path], cwd=repo, timeout=60)
+             if "module" in entry:
+@@ -159,7 +159,7 @@
+                 raise ValueError("Unapproved named axiom dependency: " + name)
+             axioms[name] = sorted(actual)
+         result.update(status="passed", named_axioms=axioms, audit_source=binding(audit_path),
+-                      interpretation="Exact conditional support lemma passed strict compilation, "
++                      interpretation="Exact original MeshNodes leaf/branch closure passed strict compilation, "
+                       "independent type import and fresh kernel replay. No full E128 or stock result.")
+     except Exception as exc:
+         result.update(status="failed", error=f"{type(exc).__name__}: {exc}")
+@@ -170,7 +170,7 @@
+     if result["status"] != "passed":
+         print(result["error"], file=sys.stderr)
+         return 1
+-    print("E128_SUPPORT_VERIFICATION_PASSED", flush=True)
++    print("E128_MESH_REPAIR_VERIFICATION_PASSED", flush=True)
+     return 0
+ 
+ 

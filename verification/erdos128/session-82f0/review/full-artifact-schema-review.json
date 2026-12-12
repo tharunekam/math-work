@@ -1,0 +1,43 @@
+{
+  "session_id": "sess-20261211-2255-82f0",
+  "kind": "INDEPENDENT_LOCAL_ARTIFACT_AUTHENTICATOR_SCHEMA_REVIEW",
+  "observed_at_utc": "2026-12-12T04:02:32.628809+00:00",
+  "status": "SOURCE_SCHEMA_REVIEW_PASS_NO_ARTIFACT_EXECUTION",
+  "reviewed_scripts": {
+    "authenticate_full_shard.py": {
+      "bytes": 14796,
+      "sha256": "e64d97388eead05e6af13a12fa36e07471577726cd29e6c480403e307ae09cce",
+      "git_blob": "cee5f6a2053411167ba47988d189862e958b51fd"
+    },
+    "authenticate_full_final.py": {
+      "bytes": 23011,
+      "sha256": "f7b7910d09d6c88139d2843410a6685a246e6580dd0ffca1884ec570e8161005",
+      "git_blob": "4901ac6fc085a5a80130a2b2870ede27e76002ce"
+    },
+    "archive_full_receipt.py": {
+      "bytes": 5622,
+      "sha256": "f8e265287069f254ac4f30edc13aa9b979478ba63cb1b22f91b11f3f34b9830f",
+      "git_blob": "a3ea2a422a8ed2b857920232bfe2bee153466741"
+    }
+  },
+  "frozen_hosted_control": "32d9304523068a7ce8befc6c5cf74dddf3ad68b6",
+  "full_run_id": 48927245556,
+  "plan_sha256": "17a470e22c7c1a6b9166f6b745f5349c88bfe678a0bf3d1ebf3d8f1702cf4683",
+  "findings": [
+    "Shard artifact names, identity, request/source bindings, original produced indexes, exported object names and source/environment/materialization authentication match frozen package output.",
+    "Final object schema covers exactly1707 imported objects and59 newly produced objects; prior source-bound shard audits and original receipt ZIPs are required.",
+    "The actual final_receipt.py renames SHA256SUMS in proof,environment,and source-materialization to original-produced-SHA256SUMS. The initial local auditor used the two obsolete names; the reviewed corrected version reads and excludes all three renamed indexes correctly.",
+    "Final import-shard order/cardinality is exact16 and download artifact IDs exact32 unique; shard receipt/object IDs are distinct.",
+    "Computed total1918 shard compile/kernel pairs and5130 named targets are asserted before the actual59 final pairs and6 final targets.",
+    "Per-shard guard object bytes are correctly excluded from exported-byte claims; their original recorded hashes and raw compile/kernel/axiom gates remain covered. Final guard bytes are streamed from the new-object ZIP.",
+    "Archive helper preserves original receipt ZIP,complete compressed member index,metadata,raw job log,exact audit/profile and its authenticator source; it does not copy compiled objects or delete caches."
+  ],
+  "limitations": [
+    "Read-only source and output-schema review only; no completed artifact was supplied or executed during this review.",
+    "Actual source-bound acceptance still requires successful checks of original GitHub artifact digests and all recorded byte/object/strict/kernel/type/axiom gates.",
+    "No workflow,selector,runtime,hosted driver,proof source or full-run identity changed."
+  ],
+  "hosted_gate_changes": false,
+  "full_D1_Lean_acceptance": "PENDING",
+  "registered_stock_verdict": null
+}

@@ -1,0 +1,90 @@
+{
+  "all_other_MeshNodes_proof_bytes_unchanged": true,
+  "at_utc": "2026-12-12T04:04:20.972865+00:00",
+  "claim_commit": "a41368c20bda0d82759d60a8812f0cd7a490384c",
+  "closure": [
+    {
+      "bytes": 4305,
+      "git_blob": "27d1ae6f83079ec3cdc873e167fd0b413ebdb349",
+      "imports": [
+        "Mathlib"
+      ],
+      "module": "ClosedMesh",
+      "path": "lemmas/E128Session82f0/MeshRepair/ClosedMesh.lean",
+      "sha256": "f3fefb039334412db259baf5f24ab2fb745f76120e148b28121be461eec75ca9"
+    },
+    {
+      "bytes": 4655,
+      "git_blob": "7d96ca6e93cdc5c0b4d48cf74bcea6c88692492f",
+      "imports": [
+        "ClosedMesh"
+      ],
+      "module": "FaceFan",
+      "path": "lemmas/E128Session82f0/MeshRepair/FaceFan.lean",
+      "sha256": "00129d7c13fb729912beca737e197a17038c344c3989d73de27fcdeb138b6d87"
+    },
+    {
+      "bytes": 5474,
+      "git_blob": "20906a9146e2a08360d0baf67cd40531bebece3d",
+      "imports": [
+        "FaceFan"
+      ],
+      "module": "SpanBasis",
+      "path": "lemmas/E128Session82f0/MeshRepair/SpanBasis.lean",
+      "sha256": "d9bb8e8ff4a1ba58367d12cc05276803aa11a81ad08450cbdf2b5803a5f995b1"
+    },
+    {
+      "bytes": 4020,
+      "git_blob": "76343dea41b01d4441499a1090f2a3644563de98",
+      "imports": [
+        "SpanBasis"
+      ],
+      "module": "SpanIntegers",
+      "path": "lemmas/E128Session82f0/MeshRepair/SpanIntegers.lean",
+      "sha256": "bd2b9264676751ef92fba9065f328db67f4d5135686299192e45877e769044c4"
+    },
+    {
+      "bytes": 2950,
+      "git_blob": "ffa7d914c1ebdec42c4a025f6e645c4643faf5e6",
+      "imports": [
+        "SpanIntegers"
+      ],
+      "module": "MeshNodes",
+      "path": "lemmas/E128Session82f0/MeshRepair/MeshNodes.lean",
+      "sha256": "d64f3f14e0357d8f7cc930cf1e42f69cb425d08bf3190b97e8e807f195443f26"
+    }
+  ],
+  "closure_lean_bytes": 21404,
+  "concrete_remaining_gate_risks": [
+    "The repaired simp expression must elaborate against the pinned actual Lean/Mathlib; this is a source review, not an execution result.",
+    "After dropping the unused Fintype X from cone_of_coefficients, simplex_leaf may itself expose an unused section-instance diagnostic. The strict compiler must decide; no speculative sixth edit is included."
+  ],
+  "expected_probe": "All five source modules plus independently stated leaf/branch literal guard, strict warningAsError compilation,fresh kernel replay and allowed-axiom audit. No full geometry,991-cell assembly or registered16-vertex theorem is claimed.",
+  "foundation_difference": "Exactly five declaration-local omission commands remove only the instances already named unused in the original raw diagnostics; FaceFan is byte-identical. Imports,definitions,explicit statements and tactic bodies are unchanged.",
+  "foundation_staging": {
+    "bytes": 3075,
+    "git_blob": "bcce3f295aee82f4ff6d482425b403bd6a72b854",
+    "path": "verification/erdos128/session-82f0/mesh-repair/foundation-staging-manifest.json",
+    "sha256": "9c975edc271f83ee2a53a01eb237ecd1ebcae5eba21df4ace253c0033fe241a2"
+  },
+  "independent_review_scope": "Root-authored MeshNodes proof repair. Four foundation changes were authored by this reviewer and receive a mechanical source-fidelity check here; parent/auditor retain independent review.",
+  "kind": "MINIMAL_MESH_REPAIR_SOURCE_REVIEW",
+  "leaf_and_branch_literal_signatures_byte_identical": true,
+  "mathematical_reason": "List.map_ofFn presents the target as List.ofFn (vertex \u2218 b). Unfolding the definition Function.comp exposes the lambda argument itself inside List.ofFn, matching the existing simplex_leaf term. It changes the normalization used to connect identical lists, with no new premise or mathematical assertion.",
+  "no_disabled_lint_dummy_proof_or_new_axiom": true,
+  "original_MeshNodes": {
+    "bytes": 2956,
+    "git_blob": "b4b06e70d645186ee8c9d4e69df989af523747ec",
+    "path": "verification/erdos128/session-82f0/review/compact-checker/post-d1-handoff/MeshNodes.original.lean",
+    "sha256": "69be3a314cbb3fdf52603010025c98e8098d3231343a474178435ef1a7b941c6"
+  },
+  "repaired_MeshNodes": {
+    "bytes": 2950,
+    "git_blob": "ffa7d914c1ebdec42c4a025f6e645c4643faf5e6",
+    "path": "lemmas/E128Session82f0/MeshRepair/MeshNodes.lean",
+    "sha256": "d64f3f14e0357d8f7cc930cf1e42f69cb425d08bf3190b97e8e807f195443f26"
+  },
+  "reviewer": "sess-20261211-2255-82f0/audit_ready_swarm",
+  "single_root_change": "Function.comp_apply becomes Function.comp in the sole simpa-only bridge of W160MeshNodes.leaf. Reversing that exact replacement restores every original source byte.",
+  "status": "SOURCE_REVIEW_PASS_HOSTED_STRICT_GATE_PENDING"
+}
