@@ -46,7 +46,13 @@ theorem period_sum (I : Finset ι) (A : ι → AmbientForm (HSpace n) j)
   induction I using Finset.induction_on with
   | empty =>
     simp only [Finset.sum_empty]
-    simpa using (period_smul (0 : ℂ) (0 : AmbientForm (HSpace n) j) s hs)
+    have hz : (0 : ℂ) • (0 : AmbientForm (HSpace n) j) = 0 := by
+      funext x
+      ext v
+      change (0 : ℂ) • ((0 : AmbientForm (HSpace n) j) x v) = (0 : ℂ)
+      exact zero_smul ℂ _
+    simpa only [hz, zero_mul] using
+      (period_smul (0 : ℂ) (0 : AmbientForm (HSpace n) j) s hs)
   | insert i I hi ih =>
     rw [Finset.sum_insert hi, Finset.sum_insert hi,
       period_add _ _ (h i) (hsum I) s hs, ih]
