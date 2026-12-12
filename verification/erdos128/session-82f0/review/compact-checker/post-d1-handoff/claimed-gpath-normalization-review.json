@@ -1,0 +1,75 @@
+{
+  "all_statements_and_finite_data_unchanged": true,
+  "initial_source_review": {
+    "bytes": 8342,
+    "git_blob": "c872a687f55c1048d4a23fec9d006624345cb193",
+    "path": "verification/erdos128/session-82f0/review/compact-checker/post-d1-handoff/claimed-gpath-source-review.json",
+    "sha256": "7f9f98435700af466b9706eed3bbb3fe29a332bf3fe8b01987ff37f1a92405b6"
+  },
+  "inverse_replacements": [
+    {
+      "count": 1,
+      "new": "  norm_num [mass, Fin.sum_univ_succ, Fin.succ] ; ring1!",
+      "original": "  simp [mass, Fin.sum_univ_succ, add_assoc]"
+    },
+    {
+      "count": 1,
+      "new": "  norm_num [selected, Fin.sum_univ_succ, Fin.succ, Nat.testBit_eq_decide_div_mod_eq] ; ring1!",
+      "original": "  norm_num [selected, Fin.sum_univ_succ]\n  ring"
+    },
+    {
+      "count": 1,
+      "new": "  norm_num [W160Interpolation.edge, rel, neighbors, energy, Fin.sum_univ_succ,\n    Fin.succ, Nat.testBit_eq_decide_div_mod_eq] ; ring1!",
+      "original": "  norm_num [W160Interpolation.edge, rel, neighbors, energy, Fin.sum_univ_succ]\n  ring"
+    },
+    {
+      "count": 16,
+      "new": "[independentMask, masks, Fin.sum_univ_succ, Fin.succ,\n        Nat.testBit_eq_decide_div_mod_eq, add_assoc]",
+      "original": "[independentMask, masks, Fin.sum_univ_succ, add_assoc]"
+    }
+  ],
+  "kind": "INDEPENDENT_GPATH_PROOF_NORMALIZATION_DELTA_REVIEW",
+  "lean_acceptance": false,
+  "maps_and_bridge_byte_identical": true,
+  "notes": [
+    "Only three finite-sum proof scripts and the sixteen exact mask-bound simplifications change.",
+    "Fin.succ normalization, the existing Nat.testBit division/modulo theorem and ring1! do not alter any statement, coefficient, graph or selected support.",
+    "The three proof sequences use semicolon; no linter setting is disabled.",
+    "Endpoint still includes all sixteen weak bounds, normalized mass, heavy condition and Extreme. The conditional adapter still has the single exact donor premise and its selected support condition.",
+    "This is source review only; strict compilation, fresh kernel, literal-type and axiom gates remain necessary."
+  ],
+  "reconstructed_initial_defs": {
+    "bytes": 6274,
+    "sha256": "efc5f49296e7ad01c6345be998442a8e398956cbd28989bfd7e4810663192794"
+  },
+  "registered_stock_verdict": null,
+  "root_normalization_record": {
+    "bytes": 843,
+    "git_blob": "add6b800dd3664d6f7612d1989c660e9cc641b56",
+    "path": "verification/erdos128/session-82f0/gpath-support/normalization-review.json",
+    "sha256": "0adb1af255157a57dc1673ea749f306cb8bd8ce794a48508ea369af0e8257b0d"
+  },
+  "session_id": "sess-20261211-2255-82f0",
+  "source_changes_by_reviewer": [],
+  "source_files": [
+    {
+      "bytes": 7214,
+      "git_blob": "c0c69589260cf16e19b7424a9a172922a684af48",
+      "path": "lemmas/E128Session82f0/GPathSupport/Defs.lean",
+      "sha256": "a22c81e0bf03210692919e28196fa33dc44336913680d00b33c8c5c5b36750ec"
+    },
+    {
+      "bytes": 2400,
+      "git_blob": "9074c46066ec87d4362d8f51bbe0bc6ee6f94153",
+      "path": "lemmas/E128Session82f0/GPathSupport/Maps.lean",
+      "sha256": "f9cdec041d71fe8e6132804e99740b6dd7d36878b5d1a2f4a2d067de16a725e1"
+    },
+    {
+      "bytes": 5486,
+      "git_blob": "78b29725597216d41838c0e8453c9d937bd16fed",
+      "path": "lemmas/E128Session82f0/GPathSupport/Bridge.lean",
+      "sha256": "c3977ba0e9b4abe608a1359453936bdd0b44027fc3ec222bd0a5abd61dafa4df"
+    }
+  ],
+  "status": "EXACT_PROOF_ONLY_DELTA_REVIEW_PASS_LEAN_PENDING"
+}
