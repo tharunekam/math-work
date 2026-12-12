@@ -1,0 +1,12 @@
+# All-rank selected-clock concavity chord
+
+On a selected-child clock cell [t0,t1], a conditional nonrequest class of multiplicity L has identical lower factors f(t)=1-A(1-p t)^e, with 0<=A,p<=1, e=n-1 a nonnegative integer. As in the preceding higher-moment proof, conditional Harris bounds survival below by the product of these factors. Each f is nonnegative, nondecreasing and concave: for e>=2 the second derivative is -A e(e-1)p^2(1-p t)^(e-2)<=0, and for e=0,1 it is affine. Thus f(t0+u(t1-t0)) >= (1-u)a+u b for any directed lower endpoints 0<=a<=f(t0), 0<=b<=f(t1), a<=b. Raising to integer L preserves inequality. The class mean is bounded below by the exact integral of that chord power:
+
+    C_L(a,b) = (b^(L+1)-a^(L+1))/((L+1)(b-a))  (b>a),
+    C_L(a,a) = a^L.
+
+Equivalently C_L=(sum_{i=0}^L a^i b^(L-i))/(L+1). The formula requires no bounded L or alternating high-order moment cancellation. All class products remain nonnegative nondecreasing functions of the clock, so the same iterated interval association allows multiplication of the new class means across incidence classes. Take max with the old pair/triple/quadruple lower mean and keep all previous endpoint and independent alternatives. This does not change the feasible construction, repair orbits or priorities. For exact fixed-point endpoints a=f0/S and b=f1/S use upper rounded powers of 1-p t at each endpoint; compute the positive numerator with downward b-power and upward a-power, clamp at zero, divide downward. When endpoints coincide the old group bound is retained. Thus every operation is a lower survival bound. This is a selected-clock lower-construction result, not an unrestricted upper bound.
+
+Exact replay: use last JSON blocks in the first two pinned inputs and the third JSON input in the receipt, filter prior.results to r=14,g=6, invoke replay(prior,prev,local,[-1]) and chordRegression(). Previous higher-moment evaluator is the fourth pinned input; this replay changes only the indicated selected-clock class bound and counters. At q=277, d(20,14)>=999165554029888118899057285340/10^30, strict gain 29456006997106610/10^30 over the previous certificate. 10295 chord evaluations, 455 strict class-bound wins, 1560 exact geometric identity checks and 13013 integer monomial-convexity checks. Finite regression corroborates the proof; no global optimum or root checker claim.
+
+A separate tilted-moment-ratio trial at the same parameter yielded no directed improvement (77601 trials, zero wins); it was not adopted.
