@@ -1,0 +1,99 @@
+--- independent-initial-v7-review.py
++++ independent-actual-fork-review.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Second, read-only review of the completed V7 artifact; never execute archive data."""
++"""Second, read-only review of the completed actual-fork V7 artifact; never execute archive data."""
+ from __future__ import annotations
+ import datetime
+ import hashlib
+@@ -12,11 +12,14 @@
+ 
+ OUT = Path(__file__).resolve().parent
+ WORKSPACE = OUT.parents[2]
+-ART = WORKSPACE / "math-work/verification/session-n2xr/stock-run-48911708273"
+-RUN = 48911708273
+-JOB = 150428471756
+-WORKER = "34361ea7342010976c623209388cde1d66fec7a1"
+-BASE = "aed6d05bc9a371117f7e354194ef9cb0a144dc64"
++ART = WORKSPACE / "math-work/verification/session-n2xr/stock-run-48915412494"
++RUN = 48915412494
++JOB = 150441057795
++WORKER = "889438831b4982657b2bcda264ed5cda8302020f"
++BASE = "c222c2e6059b7489cb6a4632beb43a73ba3f210b"
++FORK = "fe0c9fe5ca86b0d7f9fe746e85dfb12fd8b729ab"
++TREE = "93b024d561903560899db51c1c3c3cc7d8654b81"
++TOOLS_TREE = "a5c506804bdf1b324f0661b44ec58f93eab1952b"
+ SOURCE = "3900e4f360ea71dff97c25ae535409860cd44d3a3b1a73f0ca45cddefe3cd409"
+ BLOB = "39c726bdf4a8ca45ba101a460c9cd6bca2aa35d5"
+ TARGET = "Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1"
+@@ -51,7 +54,15 @@
+ need(manifest["candidate_sha256"] == SOURCE and manifest["candidate_bytes"] == 523692, "Manifest source pin")
+ need(manifest["candidate_git_blob"] == BLOB and manifest["upstream_base"] == BASE, "Manifest Git pins")
+ need(manifest["target"] == TARGET and manifest["expected_target"] == EXPECTED, "Manifest exact target")
+-need("submission_commit" not in manifest, "This is initial verification, not an actual-fork replay")
++need(manifest["submission_repository"] == "tharunekam/open-math-agents", "Wrong actual fork repository")
++need(manifest["submission_commit"] == FORK and manifest["expected_clean_tree"] == TREE, "Wrong actual fork commit/tree")
++need(provenance["canonical_tools_tree"]["sha"] == TOOLS_TREE, "Incorrect actual-fork canonical tools tree")
++fork_readback = obj(OUT / "independent-readbacks.json")
++need(fork_readback["fork_commit"]["sha"] == FORK and fork_readback["fork_commit"]["tree"]["sha"] == TREE, "Independent fork commit/tree")
++need([p["sha"] for p in fork_readback["fork_commit"]["parents"]] == [BASE], "Independent fork sole parent")
++comparison = fork_readback["fork_comparison"]
++need(comparison["ahead_by"] == comparison["total_commits"] == 1 and comparison["behind_by"] == 0, "Independent fork comparison")
++need(len(comparison["files"]) == 1 and comparison["files"][0]["filename"] == "proofs/" + TARGET + ".lean" and comparison["files"][0]["status"] == "added", "Independent one-file addition")
+ 
+ run, job, meta = (obj(ART / p) for p in ["completed-run.json", "completed-job.json", "artifact-metadata.json"])
+ need(run["id"] == RUN and run["head_sha"] == WORKER, "Run identity")
+@@ -91,6 +102,7 @@
+ need(members["candidate-manifest.json"] == manifest_bytes, "Independent immutable worker manifest vs archive")
+ need(sha(source) == SOURCE and len(source) == 523692 and blob(source) == BLOB, "Archived source")
+ need(source == (WORKSPACE / "math-work" / manifest["candidate_path"]).read_bytes(), "Local submitted candidate differs")
++need(source == (WORKSPACE / "math-work/verification/session-n2xr/stock-run-48911708273/archive/submission.lean").read_bytes(), "Actual fork source differs from initial accepted source")
+ need(receipt["source_sha256"] == SOURCE and receipt["source_bytes"] == len(source) and receipt["proof_blob"] == BLOB, "Receipt source")
+ need(receipt["worker_head"] == WORKER and receipt["base_commit"] == BASE, "Receipt commit pins")
+ need(receipt["session_id"] == "sess-20261211-2304-n2xr", "Session mismatch")
+@@ -101,6 +113,16 @@
+ for file, field in [("tested-commit", "tested_commit"), ("tested-tree", "tested_tree"), ("proof-blob", "proof_blob")]:
+     value = members[file].decode().strip()
+     need(re.fullmatch("[0-9a-f]{40}", value) and value == receipt[field], "Tested identity: " + field)
++need(receipt["verification_mode"] == "submission_replay", "A synthetic initial receipt is not actual-fork acceptance")
++need(receipt["submission_repository"] == "tharunekam/open-math-agents", "Receipt actual fork repository")
++need(receipt["tested_commit"] == receipt["submission_commit"] == FORK, "Actual tested fork commit")
++need(receipt["tested_tree"] == receipt["expected_clean_tree"] == TREE, "Actual tested fork tree")
++expected_binding = {"mode": "submission_replay", "repository": "tharunekam/open-math-agents",
++                    "tested_commit": FORK, "tested_tree": TREE, "parents": [BASE],
++                    "diff": "A\tproofs/" + TARGET + ".lean", "proof_blob": BLOB,
++                    "proof_sha256": SOURCE, "proof_bytes": 523692,
++                    "canonical_objects": {"tools": TOOLS_TREE, "data/catalog.json": "9c9b1d20803851094031450fef9edfa7c1ff393a"}}
++need(json.loads(members["before-submission-binding.json"]) == json.loads(members["after-submission-binding.json"]) == receipt["submission_binding"] == expected_binding, "Before/after actual fork bindings")
+ need(receipt["commands"] == commands and receipt["verdict"] == verdict, "Receipt duplicates")
+ for c in commands:
+     for stream in ["stdout", "stderr"]:
+@@ -199,7 +221,7 @@
+ report = {
+     "session_id": manifest["session_id"], "reviewer": "submission_review",
+     "completed_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+-    "review_status": "PASS_AUTHENTICATED_INITIAL_STOCK_ACCEPTANCE" if accepted else "PASS_AUTHENTICATED_REJECTION",
++    "review_status": "PASS_AUTHENTICATED_ACTUAL_FORK_STOCK_ACCEPTANCE" if accepted else "PASS_AUTHENTICATED_REJECTION",
+     "official_verdict": verdict, "official_exit_code": receipt["exit_code"],
+     "run_id": RUN, "job_id": JOB, "worker_commit": WORKER, "base_commit": BASE,
+     "artifact_id": meta["id"], "zip_bytes": len(zbytes), "zip_sha256": sha(zbytes),
+@@ -207,6 +229,7 @@
+     "archive_source_sha256": sha(source), "archive_source_bytes": len(source), "archive_source_blob": blob(source),
+     "manifest_sha256": sha(manifest_bytes), "receipt_sha256": sha(members["receipt.json"]),
+     "tested_commit": receipt["tested_commit"], "tested_tree": receipt["tested_tree"],
++    "verification_mode": "submission_replay", "actual_fork_binding": expected_binding, "full_tools_tree": TOOLS_TREE,
+     "immutable_worker_readbacks": {k: independent[k]["sha"] for k in ["manifest", "workflow", "driver"]},
+     "canonical_trusted_inputs_unchanged": True, "raw_job_log_receipt_equal": True,
+     "raw_job_log_sha256": sha((ART / "job.log").read_bytes()),
+@@ -221,8 +244,8 @@
+                         "hypotheses": "Nonempty finite cubic bipartite graph; excludes4/6/8cycles; cardV<=70.",
+                         "conclusion": "Embedding Fin70 into V carrying the exact registered77-edge common cage pattern.",
+                         "unresolved_other_scope": "The separate >=72-vertex sibling and full Erdős64 conjecture are not established by this target."},
+-    "scope": ["Initial staged commit/tree are authenticated through immutable staging workflow, artifact and raw job log; they are not a published fork commit.",
+-              "No acceptance of a future fork commit is claimed. Publishing ownership, fresh priority and actual-fork replay remain necessary.",
++    "scope": ["Actual tested commit/tree are the published fork commit, bound to the sole canonical parent and exact one-file regular proof addition before and after stock checking.",
++              "This authenticates the actual-fork result but does not claim an upstream PR or merge. Fresh filing priority and a usable authorized publication route remain required.",
+               "Reviewed parser only lexically decodes raw xtrace; archived source/logs were not executed by this review.",
+               "No source, remote repository, PR, workflow, or ownership state was modified."]
+ }
