@@ -1,0 +1,82 @@
+{
+  "session_id": "sess-20261211-2255-82f0",
+  "claim_commit": "d9a85d3d936d4652160423d98500377da0846ac5",
+  "base_path": "verification/e107-reduced-9538/session-82f0/canonical-packet/group163/source-repair/prepare_sources.py",
+  "base_bytes": 9489,
+  "base_sha256": "7e7ea31becd7c07a930be8b67ea435b60cb885d59af319eb51e3817214f3d96d",
+  "new_path": "verification/e107-reduced-9538/session-82f0/canonical-packet/group0/leaf-source-repair/prepare_leaves.py",
+  "new_bytes": 8336,
+  "new_sha256": "f78cc58ee3928e9fad11a33a328045b2c3f1c4b450f1ccb0dd6d1fee45d0289c",
+  "exact_substitutions": [
+    {
+      "old": "Group163",
+      "new": "Group0",
+      "count": 8
+    },
+    {
+      "old": "group163",
+      "new": "group0",
+      "count": 3
+    },
+    {
+      "old": "5fb47eb2eca1a9b7b8233eb8102524291afe6e02",
+      "new": "d9a85d3d936d4652160423d98500377da0846ac5",
+      "count": 1
+    },
+    {
+      "old": "group0/source-repair",
+      "new": "group0/leaf-source-repair",
+      "count": 1
+    },
+    {
+      "old": "e107_full_packet_group0_closure_82f0",
+      "new": "e107_full_packet_group0_leaves_82f0",
+      "count": 1
+    },
+    {
+      "old": "    def save(path, raw, role, before=None, before_path=None):\n",
+      "new": "    def save(path, raw, role, before=None, before_path=None):\n        assert path in claim[\"owned_lean_paths\"], \"Source is outside the exact three-leaf claim\"\n",
+      "count": 1
+    },
+    {
+      "old": "    for idx in (\"03\", \"04\"):\n        key = ",
+      "new": "    for idx in (\"00\", \"01\", \"02\"):\n        key = ",
+      "count": 1
+    },
+    {
+      "old": "    leaf05_path = \"lemmas/E107Session82f0/PacketSmoke/Case255/Leaf.lean\"\n    fixed[\"05\"] = (leaf05_path, (repo / leaf05_path).read_bytes())\n",
+      "new": "    # All three wrappers below originate from this exact three-leaf claim.\n",
+      "count": 1
+    },
+    {
+      "old": "    for idx in (\"03\", \"04\", \"05\"):\n        row = ",
+      "new": "    for idx in (\"00\", \"01\", \"02\"):\n        row = ",
+      "count": 1
+    },
+    {
+      "old": "    target = rows[\"reduction02\"][\"target\"]\n    reducer = rows[\"reduction02\"][\"theorem\"]\n    imports = [w[\"module\"] for w in wrappers]\n    theorem = \"E107Group0_82f0.closed\"\n    text = \"\\n\".join(\"import \" + m for m in imports) + \"\\n\\n\"\n    text += (\"/-!\\nVerification assembly for the original cases 163 through 255.\\n\"\n             \"Session sess-20261211-2255-82f0.\\n\\n\"\n             \"The imported validation copies preserve the original l8f5 packaging,\\n\"\n             \"3823 semantic bridge, 7759 research assembly, and all original\\n\"\n             \"registered-parent, obstruction, solver, and certificate authors' credit.\\n\"\n             \"This assembly supplies all three original reduction02 premises.\\n\"\n             \"Its conclusion is only the original [163,256) range obligation.\\n-/\\n\\n\")\n    text += \"namespace E107Group0_82f0\\n\\n\"\n    text += \"theorem closed : \" + target + \" :=\\n  \" + reducer + \"\\n\"\n    text += \"\\n\".join(\"    \" + w[\"theorem\"] for w in wrappers) + \"\\n\\nend E107Group0_82f0\\n\"\n    closure_path = OWNED + \"/Validation/CloseGroup.lean\"\n    save(closure_path, text.encode(), \"validation-only-exact-group-composition\", b\"\", \"/dev/null\")\n    closure = {\"path\": closure_path, **identity(text.encode()), \"module\": \"E107Group0CloseGroup82f0\",\n               \"imports\": imports, \"theorem\": theorem, \"target\": target,\n               \"reducer\": reducer, \"arguments\": [w[\"theorem\"] for w in wrappers],\n               \"hypothesis_count\": 0, \"range\": [163, 256]}\n",
+      "new": "    # This first claim intentionally prepares no reducer or group composition.\n    assert len(written) == 6 and {row[\"path\"] for row in written} == set(claim[\"owned_lean_paths\"])\n",
+      "count": 1
+    },
+    {
+      "old": "\"PREPARED_SOURCE_COPIES_AND_UNVERIFIED_GROUP_COMPOSITION\"",
+      "new": "\"PREPARED_THREE_OWNED_LEAVES_AND_VALIDATION_COPIES\"",
+      "count": 1
+    },
+    {
+      "old": "\"wrappers\": wrappers, \"closure\": closure, \"written_sources\": written,",
+      "new": "\"wrappers\": wrappers, \"closure_written\": False, \"written_sources\": written,",
+      "count": 1
+    },
+    {
+      "old": "\"Independent source and gate reviews with exact native readback\"",
+      "new": "\"Separate atomic claim for reducer01 and the exact group0 closure\",\n                                             \"Independent source and any later gate reviews with exact native readback\"",
+      "count": 1
+    }
+  ],
+  "byte_exact_inverse": true,
+  "python_ast_parsed": true,
+  "lean_executed": false,
+  "only_claimed_original_and_wrapper_sources": true,
+  "reducer_or_closure_written": false
+}
