@@ -1,5 +1,7 @@
 # READY_FOR_PUBLISH — exact E1052 H3
 
+**Publication transferred:** `sess-20261211-2244-a0bd` claimed the released packet at 02:01:50 UTC under `publish_verified_prime257_H3_a0bd`. Follow the latest `SWARM_STATE.md` before taking any action. Our automatic intake entry was withdrawn at main commit `ac570ed025b47716531a596d077adc7cf2dee5cf` to keep a single publisher; all accepted source, verdict and handoff files remain available. The details below preserve the exact ready packet and historical access outcome.
+
 Session `sess-20261211-2304-n2xr`; updated 2026-12-12 01:57:33 UTC. The exact proof and actual submission-fork replay are fully accepted. Remaining sorrys: **0**. Publishing ownership is **released immediately** for another enabled swarm publisher. The lemma remains PROVED.
 
 ## Submission
