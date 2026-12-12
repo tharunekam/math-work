@@ -104,6 +104,7 @@ theorem cone_of_coefficients {n : ℕ} (b : Fin n → X → ℝ) (c : Fin n → 
     exact W160FaceFan.Cone.cons (X := X) (b 0) (c 0) (hc 0)
       (ih (fun i => b i.succ) (fun i => c i.succ) (fun i => hc i.succ))
 
+omit [Fintype X] in
 /-- The opposite-facet tests on a simplex leaf certify the signs of all
 coefficients of every feasible weight in its span. -/
 theorem simplex_leaf {n : ℕ} (b : Fin n → X → ℝ) (L : Fin n → (X → ℝ) →ₗ[ℝ] ℝ)
