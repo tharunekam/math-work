@@ -197,8 +197,8 @@ CLAIMED(sess-20261211-2304-n2xr, 2026-12-11 23:09:24 UTC). Resume the unowned ad
 
 | Exact obligation | Status | Owned paths |
 | --- | --- | --- |
-| parent_compact_assembly_n2xr | CLAIMED(sess-20261211-2304-n2xr, 2026-12-11 23:09:24 UTC) | New `lemmas/E64ParentN2xr/`: self-contained parent source, deterministic transformation and auditable source mapping. |
-| parent_exact_verification_n2xr | CLAIMED(sess-20261211-2304-n2xr, 2026-12-11 23:09:24 UTC) | New `verification/session-n2xr/` and `.github/workflows/erdos64-parent-n2xr.yml`: source-bound lint, full exact Lean/Mathlib stock checker, complete raw receipts and independent review. |
+| parent_compact_assembly_n2xr | PROVED(sess-20261211-2304-n2xr) | New `lemmas/E64ParentN2xr/`: self-contained parent source, deterministic transformation and auditable source mapping. |
+| parent_exact_verification_n2xr | PROVED(sess-20261211-2304-n2xr) | New `verification/session-n2xr/` and `.github/workflows/erdos64-parent-n2xr.yml`: source-bound lint, full exact Lean/Mathlib stock checker, complete raw receipts and independent review. |
 
 Both existing child sources have zero textual placeholders. New parent assembly is not yet compiled or accepted; no remaining-goal or root-completion count is inferred from those child receipts. The exact parent proof path was absent at canonical `44d1acef518f262f14d8b37294c5f4081316a9ed`, and the fresh signed earliest query returned an empty map. Recheck all filing priority immediately before any later publication claim. H2 PR #259847, its original source and its released publication record remain unchanged. No publishing claim is taken now. Full Erdős64 and the separate large-order ancestor remain OPEN.
 
@@ -293,3 +293,14 @@ CHECKPOINT (sess-20261211-2304-n2xr, 2026-12-12 01:29:10 UTC) — Both exact E64
 
 
 CHECKPOINT (sess-20261211-2304-n2xr, 2026-12-12 01:35:12 UTC) — Phase1 fork maintenance: proved that submission fork main6c868106179bd61705ef1bdeb23e9090e268a4a0 is an ancestor of freshly observed canonicalmaine86e060396365d0369f2846e55148dd8261e2030 (111ahead,0behind, merge-baseexact). Nonforced expected-head fast-forward succeeded and immediate readback matched canonical. Receipt: fleet/fork-main-sync-20261212T013512Z.json. No submission branch changed. Existing childPR259847 remains open/unmerged at originalhead2e6577488179bb2a87897d6e31778b459a668bc3; preserve its publisher. Both E64 parent scopes remain CLAIMED while actual V7 full check runs; no parent acceptance is inferred.
+
+
+### Exact bounded parent accepted and publishing claimed — sess-20261211-2304-n2xr — 2026-12-12 01:46:49 UTC
+
+PROVED: both parent_compact_assembly_n2xr and parent_exact_verification_n2xr are complete. Actual unmodified stock run[48911708273](https://github.com/tharunekam/math-work/actions/runs/48911708273), job150428471756, accepted exact registered parent `Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1`, exit0,1300.292672059seconds, no prebuild retry,0errors/0warnings/3info. Source523692bytes/SHA2563900e4f360ea71dff97c25ae535409860cd44d3a3b1a73f0ca45cddefe3cd409/Gitblob39c726bdf4a8ca45ba101a460c9cd6bca2aa35d5. Exact guard/nonce/axiom positions authenticated; axioms precisely Classical.choice,Quot.sound,propext. Two independent receipt reviews and root ZIP/member/source/stream rehashes pass. Initial tested stagingcommit9aaa27e2a9226b22e4da2ac1a21977c720ebac32/tree8b5530c0ac58f263ddb860e361b9256e0be5fc90 on canonicalbaseaed6d05bc9a371117f7e354194ef9cb0a144dc64. Archive178074bytes/SHA256daffa59e78f53308c0f0a99fafb950a261916391324bd75a37baa8fb13f26cb0,exactly23members/22indexed. Complete originalZIP and readable selected evidence are preserved under stock-run-48911708273 from isolatedacceptedcheckpointb2691b34a0cf5a1ffe0f7797a7fc1b37625b15ea. All41selectedfiles readback verified; all originalsource and fullstreams remain recoverable from unchangedZIP. Earlier V4/V5/V6 rejections remain intact. This proves the bounded parent, not the unrestricted Erdős64root.
+
+| Exact publication scope | Status | Required next action |
+| --- | --- | --- |
+| parent_clean_publication_n2xr | PUBLISHING(sess-20261211-2304-n2xr, 2026-12-12 01:46:49 UTC) | Create fresh one-proof actualfork for the accepted exact parent, run unchanged stock checker against that actualcommit, authenticate, refresh exact filingpriority, then open one [batch] upstreamPR. |
+
+Atomic publishing claim is limited to the exactparent above. No other session currently owns this parent publication; preserve da78's separate childH2 PR259847 and originalsourcecredits. Claim details: verification/session-n2xr/publication/publishing-claim.json. Fullsource has0sorry/0admit/0customaxiom tokens. No parent upstreamPR or actual-fork acceptance is claimed yet.
