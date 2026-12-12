@@ -1,0 +1,63 @@
+2026-12-11T23:56:58.1161823Z ##[group]Run set -euo pipefail
+2026-12-11T23:56:58.1162009Z [36;1mset -euo pipefail[0m
+2026-12-11T23:56:58.1162299Z [36;1mpython3 -I "driver/$DRIVER/prepare_partial_reuse.py" "driver/$DRIVER/partial-reuse.json" "driver/$DRIVER/request.json" \[0m
+2026-12-11T23:56:58.1162630Z [36;1m  --worker worker --seeds seeds --formal formal \[0m
+2026-12-11T23:56:58.1162891Z [36;1m  --origin-work "$RUNNER_TEMP/failed-prefix-origin" --output "$RUNNER_TEMP/result"[0m
+2026-12-11T23:56:58.1195592Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T23:56:58.1195824Z env:
+2026-12-11T23:56:58.1195947Z   DRIVER: verification/a325480/session-l8f5
+2026-12-11T23:56:58.1196098Z   LEAN_NUM_THREADS: 1
+2026-12-11T23:56:58.1196227Z   MALLOC_ARENA_MAX: 1
+2026-12-11T23:56:58.1197596Z   GH_TOKEN: ***
+2026-12-11T23:56:58.1197713Z ##[endgroup]
+2026-12-11T23:57:03.5408685Z Authenticated 13 completed modules from a failed run: 12 common modules plus G00Data; failed Lookup excluded.
+2026-12-11T23:57:03.5499123Z ##[group]Run set -euo pipefail
+2026-12-11T23:57:03.5499407Z [36;1mset -euo pipefail[0m
+2026-12-11T23:57:03.5499727Z [36;1mpython3 -I "driver/$DRIVER/replay.py" "driver/$DRIVER/request.json" \[0m
+2026-12-11T23:57:03.5500195Z [36;1m  --canonical canonical --worker worker --seeds seeds --formal formal \[0m
+2026-12-11T23:57:03.5500625Z [36;1m  --output "$RUNNER_TEMP/result" --resume --require-partial-reuse[0m
+2026-12-11T23:57:03.5538794Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T23:57:03.5539083Z env:
+2026-12-11T23:57:03.5539271Z   DRIVER: verification/a325480/session-l8f5
+2026-12-11T23:57:03.5539519Z   LEAN_NUM_THREADS: 1
+2026-12-11T23:57:03.5539703Z   MALLOC_ARENA_MAX: 1
+2026-12-11T23:57:03.5539903Z ##[endgroup]
+2026-12-11T23:57:13.4246356Z Owner36LookupBlocks compiler 0 8.519
+2026-12-11T23:57:20.8460336Z Owner36LookupBlocks kernel 0 7.421
+2026-12-11T23:58:09.3118278Z Owner36Adaptive25G00Result compiler 1 48.457
+2026-12-11T23:58:09.4373282Z Traceback (most recent call last):
+2026-12-11T23:58:09.4373662Z   File "/home/runner/work/math-work/math-work/driver/verification/a325480/session-l8f5/replay.py", line 324, in <module>
+2026-12-11T23:58:09.4377650Z     raise SystemExit(main())
+2026-12-11T23:58:09.4377871Z                      ^^^^^^
+2026-12-11T23:58:09.4378385Z   File "/home/runner/work/math-work/math-work/driver/verification/a325480/session-l8f5/replay.py", line 283, in main
+2026-12-11T23:58:09.4378855Z     compile_module(groups[i]["result"])
+2026-12-11T23:58:09.4379383Z   File "/home/runner/work/math-work/math-work/driver/verification/a325480/session-l8f5/replay.py", line 267, in compile_module
+2026-12-11T23:58:09.4381910Z     need(proc.returncode == 0, module + " " + label + " failed: " + text[-2000:])
+2026-12-11T23:58:09.4382556Z   File "/home/runner/work/math-work/math-work/driver/verification/a325480/session-l8f5/replay.py", line 28, in need
+2026-12-11T23:58:09.4383151Z     raise ValueError(message)
+2026-12-11T23:58:09.4383846Z ValueError: Owner36Adaptive25G00Result compiler failed: Owner36Adaptive25G00Result.lean:20:262: error: Tactic `decide` failed for proposition
+2026-12-11T23:58:09.4384665Z   checkBlock 25 2 3
+2026-12-11T23:58:09.4385549Z       68050250074506775647990594863053181907949669294300594314502302874196294019214647785495332031766758312980836233951068297393898600770212806930739838820272651655466963313360909124509781768382414231515941086738363645039141225521478436524189949110615282757641850323134194747328155603465 =
+2026-12-11T23:58:09.4386542Z     true
+2026-12-11T23:58:09.4386817Z because its `Decidable` instance
+2026-12-11T23:58:09.4387135Z   instDecidableEqBool
+2026-12-11T23:58:09.4387423Z     (checkBlock 25 2 3
+2026-12-11T23:58:09.4388343Z       68050250074506775647990594863053181907949669294300594314502302874196294019214647785495332031766758312980836233951068297393898600770212806930739838820272651655466963313360909124509781768382414231515941086738363645039141225521478436524189949110615282757641850323134194747328155603465)
+2026-12-11T23:58:09.4392720Z     true
+2026-12-11T23:58:09.4392889Z did not reduce to `isTrue` or `isFalse`.
+2026-12-11T23:58:09.4393042Z 
+2026-12-11T23:58:09.4393139Z Reduction got stuck at the `Decidable` instance
+2026-12-11T23:58:09.4393364Z   match
+2026-12-11T23:58:09.4393514Z     checkBlock 25 2 3
+2026-12-11T23:58:09.4394379Z       68050250074506775647990594863053181907949669294300594314502302874196294019214647785495332031766758312980836233951068297393898600770212806930739838820272651655466963313360909124509781768382414231515941086738363645039141225521478436524189949110615282757641850323134194747328155603465,
+2026-12-11T23:58:09.4395160Z     true with
+2026-12-11T23:58:09.4395679Z   | false, false => isTrue ⋯
+2026-12-11T23:58:09.4395888Z   | false, true => isFalse ⋯
+2026-12-11T23:58:09.4396096Z   | true, false => isFalse ⋯
+2026-12-11T23:58:09.4396294Z   | true, true => isTrue ⋯
+2026-12-11T23:58:09.4396605Z 'A325480Modular.AnchorCertificate.adaptive_25_span_0_4' depends on axioms: [propext,
+2026-12-11T23:58:09.4397183Z  sorryAx,
+2026-12-11T23:58:09.4397334Z  Classical.choice,
+2026-12-11T23:58:09.4397495Z  Quot.sound]
+2026-12-11T23:58:09.4397584Z 
+2026-12-11T23:58:09.4566210Z ##[error]Process completed with exit code 1.

@@ -1,0 +1,88 @@
+{
+  "session": "sess-20261211-2248-l8f5",
+  "utc": "2026-12-12T00:02:49.024466+00:00",
+  "status": "AUTHENTICATED_PARTIAL_BUILD_WITH_OFFSET2_KERNEL_REDUCTION_STUCK",
+  "complete_proof": false,
+  "official_checked": false,
+  "run_id": 48901493495,
+  "job_id": 150393400902,
+  "head_sha": "eeb132b069378adb69e731f887379aefa4510242",
+  "artifact": {
+    "id": 16583983192,
+    "name": "a325480-adaptive-pilot-l8f5-48901493495-1",
+    "size_in_bytes": 5920099,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16583983192",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16583983192/zip",
+    "expired": false,
+    "created_at": "2026-12-11T23:58:11Z",
+    "expires_at": "2027-01-10T23:58:09Z",
+    "updated_at": "2026-12-11T23:58:11Z",
+    "digest": "sha256:05d737639972f19e1138d77584df01e8b744b8c36dbd2900068a7a8214c9c406",
+    "workflow_run": {
+      "id": 48901493495,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "swarm/problem-oeis-a325480",
+      "head_sha": "eeb132b069378adb69e731f887379aefa4510242"
+    }
+  },
+  "driver_sha256": "e8aa20c6f7c60f87f78d8cbcbcdc94ee775b7d2dae5dfbe591f9f63f4c07a202",
+  "request_sha256": "4f9ba930811c0401241b508cbcca1cb1f9c2c39f1e4ff5bad690410dfea0edaa",
+  "exact_staged_source_count": 60,
+  "resumed_modules": [
+    "Owner36CofactorSound",
+    "Owner36CofactorPhase",
+    "Owner36CofactorRows",
+    "Owner36CofactorEvaluation",
+    "Owner36CofactorCertificates",
+    "Owner36CofactorOracle",
+    "Owner36Adaptive25G00Data",
+    "OMAStatements.S_oeis_a325480",
+    "OMAReductions.R_oeis_a325480_R1",
+    "OMAReductions.R_oeis_a325480_R1_H3_R2",
+    "OMAReductions.R_oeis_a325480_R1_H3_R2_H3_R1",
+    "Owner36OrbitWords",
+    "Owner36OrbitFold"
+  ],
+  "resumed_count": 13,
+  "new_complete_module": {
+    "module": "Owner36LookupBlocks",
+    "source_sha256": "aec741e083d0c6ffdd9e1f85c905dc0a7a2013e2c4d542950f322fde9982dc87",
+    "compiler_exit_code": 0,
+    "compiler_seconds": 8.519,
+    "kernel_exit_code": 0,
+    "kernel_seconds": 7.421,
+    "objects": {
+      "Owner36LookupBlocks.olean": "39cbbe7dc2301be2345d51714d82390ee8ea5bfe77dc97bbe97ee63b565e0812"
+    }
+  },
+  "total_complete_records": 14,
+  "failed_module": "Owner36Adaptive25G00Result",
+  "failed_stage": {
+    "argv": [
+      "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+      "--root=.",
+      "-j1",
+      "-M12000",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-o",
+      "Owner36Adaptive25G00Result.olean",
+      "Owner36Adaptive25G00Result.lean"
+    ],
+    "combined_output": "Owner36Adaptive25G00Result.compiler.log",
+    "combined_output_sha256": "f04a866ba8b8d7218d9a56617618f027af59bc7fed1e5c2c631a21ad86cf651f",
+    "exit_code": 1,
+    "seconds": 48.457,
+    "stage": "compiler",
+    "utc": "2026-12-11T23:57:20.853695+00:00"
+  },
+  "failure_text": "Owner36Adaptive25G00Result.lean:20:262: error: Tactic `decide` failed for proposition\n  checkBlock 25 2 3\n      68050250074506775647990594863053181907949669294300594314502302874196294019214647785495332031766758312980836233951068297393898600770212806930739838820272651655466963313360909124509781768382414231515941086738363645039141225521478436524189949110615282757641850323134194747328155603465 =\n    true\nbecause its `Decidable` instance\n  instDecidableEqBool\n    (checkBlock 25 2 3\n      68050250074506775647990594863053181907949669294300594314502302874196294019214647785495332031766758312980836233951068297393898600770212806930739838820272651655466963313360909124509781768382414231515941086738363645039141225521478436524189949110615282757641850323134194747328155603465)\n    true\ndid not reduce to `isTrue` or `isFalse`.\n\nReduction got stuck at the `Decidable` instance\n  match\n    checkBlock 25 2 3\n      68050250074506775647990594863053181907949669294300594314502302874196294019214647785495332031766758312980836233951068297393898600770212806930739838820272651655466963313360909124509781768382414231515941086738363645039141225521478436524189949110615282757641850323134194747328155603465,\n    true with\n  | false, false => isTrue \u22ef\n  | false, true => isFalse \u22ef\n  | true, false => isFalse \u22ef\n  | true, true => isTrue \u22ef\n'A325480Modular.AnchorCertificate.adaptive_25_span_0_4' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+  "interpretation": "The only reported elaboration error concerns original offset2. Kernel decide did not reduce its Decidable instance to either constructor. This is not a certificate-false counterexample. The incomplete group declaration depends on sorryAx and is rejected.",
+  "limits": [
+    "No G00Result, fullseed assembly or final registeredH2 proof accepted.",
+    "Offsets0,1,3 had no diagnostic, but their private declarations have not been independently kernelchecked as accepted standalone results.",
+    "All13resumed records and objects match the explicitly authenticated second-run successes; repairedLookup is the only new complete native module.",
+    "New global complete=false and the original source failure status remain preserved."
+  ]
+}

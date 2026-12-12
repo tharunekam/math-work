@@ -1,0 +1,30 @@
+import Owner36Adaptive25G00Data
+import Owner36LookupBlocks
+
+namespace A325480Modular.AnchorCertificate
+local instance : LookupSource := ⟨Owner36Adaptive25G00.Owner36FullChecks.packedOracle, Owner36Adaptive25G00.Owner36FullChecks.allAuthentic⟩
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem adaptive_25_0 : Covered 25 0 1 :=
+  block_of (code := 0x639504873cf3cf23b2b) (by decide +kernel)
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem adaptive_25_1 : Covered 25 1 2 :=
+  block_of (code := 0x14800639a390e79e4cc7c989) (by decide +kernel)
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem adaptive_25_2 : Covered 25 2 3 :=
+  block_of (code := 0x1dfdbedbffbedbedb7ff7f3a9ffffffffff7dbedf7ffffffffe97efffbedbeff6fb6fffdffffd4ffffffffefbffb6db7ffffffff49fdfffff7fb6fffdf7ffefffffba69fffffffedf7fffff7ffffffffe9527bf77fffffb7dbfdb7fbfeefffff3498a4a69299293fffd7fbedb6db6db6ffffe3d209) (by decide +kernel)
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem adaptive_25_3 : Covered 25 3 4 :=
+  block_of (code := 0xcc6673cf35c839500009) (by decide +kernel)
+
+theorem adaptive_25_span_0_4 : Covered 25 0 4 :=
+  (combineBlocks (combineBlocks adaptive_25_0 adaptive_25_1) (combineBlocks adaptive_25_2 adaptive_25_3))
+#print axioms adaptive_25_span_0_4
+end A325480Modular.AnchorCertificate
