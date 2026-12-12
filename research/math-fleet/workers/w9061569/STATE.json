@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "Registry 6506 and legacy 1792 freshly inspected; G23 same designated label, live expiry 2026-12-12T11:27:10.055185Z, prior checkpoint 3705555d3e469757e6b6efcf66bceb0b8c384c5e; stock planner synchronization requested after this state.",
+  "coordination": "At this checkpoint agent-operations revision 6509, legacy 1792; G23 same designated worker label, confirmed expiry 2026-12-12T12:37:44.524116Z, prior checkpoint 3f90d9959134da5214a091f07a0cc0a5dcc42502. Request stock planner checkpoint synchronization after STATE commit; do not infer new expiry absent receipt.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2299,6 +2299,30 @@
         "balanced_intervals": 60,
         "scope": "Exact rational scalar checks, not graph realizations. Initial larger regression timed out; optimized feasible interval range, completed twice byte-identically. Both archived blobs matched."
       }
+    },
+    "g23_rational_leave_discriminant": {
+      "proof": "64b5898f3602fbb44f21605041a3c1a15c52271f",
+      "proof_path": "research/math-fleet/workers/w9061569/rational_leave_discriminant.md",
+      "source_commit": "ddae0d88d4bb5738abdcaa6435277ae24684a291",
+      "lean_source": "research/math-fleet/workers/w9061569/regular/LeaveRationalDiscriminant.lean",
+      "workflow": "6af14ac954f63fcb9c462812688ae8e57db76bb4",
+      "checker_run": 48968436039,
+      "job": 150613480181,
+      "status": "success",
+      "declarations": 5,
+      "source_blob": "12fe55da8eadf3fe62a920d4c32a3df893ef6d24",
+      "source_sha256": "910cbdc5bd3e9f5d4a9616c05b1ca515a7ff779a74e5d8d8189dd1dc8e594e72",
+      "receipt_commit": "29d29ca39944627ffb81742d1223b3b583e9e99d",
+      "receipt_path": "verification/g23/rational-discriminant-and-original-receipts.json",
+      "original_ten_revalidated": true,
+      "current_immutable_source_match": true,
+      "audit_source_commit": "f17bde4ee4ec5169ff111bea5e4763cd1b176dfa",
+      "audit_result_commit": "63433a9a28881d909734b7736a7531252ffcb98e",
+      "audit_source_blob": "75fa26737a44e9d235d56a96c160062ef807fa07",
+      "audit_result_blob": "77600eeb846a9cbe29a83570658cce636cfbdf7b",
+      "audit_source_sha256": "a5554a25543331e8ae5633d26f5343f6643c4c397bac2a746e04f7b024c3e256",
+      "audit_result_sha256": "545ce784b3e99cfd4a70878bfc483d769d09fe24935c05c93c38e16763f653a8",
+      "scope": "Rational quadratic eigenspace discriminant norm theorem for arbitrary actual symmetric adjacency square, including irregular graphs. For positive nonsquare q and dim W=2m, dot-product determinant square class equals q^m times a quadratic field norm. Ramified odd-prime unit-residue necessary condition even when mod-p eigenvalues collide. If m odd and determinant square with squarefree q divisible by prime 3 mod4, impossible. Order-4000 SRG survivor requires -7 eigenspace square discriminant, +13 eigenspace class10, exact full principal-minor square/five-times-square classes and original adjacency ranks mod3=2697 mod23=2698; not excluded outright. Infinite prescribed below-square leave family d=18s², N=d²-d/2, s odd, clique extensions of triangles, three C4 and one C6, passes PSD, square determinant, all W103 rounded cuts and nonsymmetric rational trace-zero root with row/column sums d, fails rational symmetric root. No claim of passing all prior Jordan tests, no actual-band universal nonexistence. Five arithmetic auxiliaries kernel-accepted first attempt; full norm/graph proof mathematical. Original ten receipts independently revalidated."
     }
   },
   "results": [
@@ -2831,7 +2855,7 @@
       "graph_level": "Full graph extraction/Perron-Frobenius, asymptotic and maximal-radius corollaries mathematical; weighted finite sum and four scalar/positivity auxiliaries formalized."
     }
   },
-  "next_action": "Investigate the remaining order-4000 SRG parameter survivor and arbitrary leaves far from every integral SRG template. Use the new global modal exception bound and weighted wedge ledger to seek structural upper constraints or a disjoint unrestricted obstruction. Do not replay previous results. Root remains open.",
+  "next_action": "Explore rational discriminant obstruction at actual H2 bands, where connected leaves are needed for PSD and degree near 1.5d. For order-4000 candidate investigate whether the required full-rank principal minors or modular ranks conflict with actual SRG geometry. Preserve prior unconditional template discrepancy work and avoid replaying existing modular primitive Jordan tests. Root open.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -3126,15 +3150,15 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Unconditional quantitative SRG-template discrepancy for actual regular and irregular C4-free graphs at all fixed-offset bands on the same progression m=2 mod 6, N=m²+m/2+1, d=m-j, a=4j+3. For positive integer mu, E>=Nd/[4a(1+768a^4)] when d>=8a^5, no total-surplus assumption. New residual commutator forces original degree modal exception count h<=32a²E/N; signed correction to modal leave degree Tq satisfies NTq<=256a³dE, enabling inherited arithmetic gap. For mu=0, exact wedge ledger sum ell|ell-1-lambda|<=E and moment bound imply liminf E/(Nm)>=1/2; if E=O(Nm), asymptotic original degrees m,m+1 each mass 1/2 and normalized leave degrees 1,0. Explicit finite theorem E>=(1/2-5eps)Nm for 0<eps<=1/100, d>=8a^5, m>=300a^4/eps^3. All templates satisfy uniform cubic gap for d>=max(8a^5,300000000a^4). No assumed regularity, packing, or surplus restriction. This is not universal graph nonexistence; root and order-4000 candidate unresolved. Twelve new declarations kernel accepted, including actual finite matrix commutator and finite wedge ledger; ten historical revalidated. Full graph and asymptotic extraction mathematical.",
-  "most_recent_pinned_check": 48966387757,
+  "current_scope": "Rational quadratic eigenspace discriminant norm theorem for arbitrary actual symmetric adjacency square, including irregular graphs. For positive nonsquare q and dim W=2m, dot-product determinant square class equals q^m times a quadratic field norm. Ramified odd-prime unit-residue necessary condition even when mod-p eigenvalues collide. If m odd and determinant square with squarefree q divisible by prime 3 mod4, impossible. Order-4000 SRG survivor requires -7 eigenspace square discriminant, +13 eigenspace class10, exact full principal-minor square/five-times-square classes and original adjacency ranks mod3=2697 mod23=2698; not excluded outright. Infinite prescribed below-square leave family d=18s², N=d²-d/2, s odd, clique extensions of triangles, three C4 and one C6, passes PSD, square determinant, all W103 rounded cuts and nonsymmetric rational trace-zero root with row/column sums d, fails rational symmetric root. No claim of passing all prior Jordan tests, no actual-band universal nonexistence. Five arithmetic auxiliaries kernel-accepted first attempt; full norm/graph proof mathematical. Original ten receipts independently revalidated.",
+  "most_recent_pinned_check": 48968436039,
   "publication_reconciliation_latest": {
-    "root": "Public record freshly inspected open, exact upstream canonical proof path 404, upstream PR search found only reductions/steps.",
-    "W103": "PR 328 freshly confirmed merged at 782b736876a7225e42bebd727248993e8b4a4c8a; preserve signed prerequisite 36648.",
-    "H2": "Current canonical and immutable landing bytes match blob a9b833d2dde820346c5342fe3ddcbb6f699deafc, receipt 36646 credit tharunekam.",
-    "H3": "Current canonical and immutable replacement landing bytes match blob 3aca2c41407c418682101be0be1ff638353659c2, replacement receipt 50306 credit Cameron-Lyons; original receipt 36280 not duplicated.",
-    "W121": "47718911940 owner compile failure, archive success; 47718378237 independent compile success. Read-only.",
-    "queue": "Both signed submission endpoint reads inaccessible; no claim of direct queue inspection. No duplicate prize filing."
+    "root": "Public record open; actual canonical proof path 404.",
+    "W103": "PR 328 merged at 782b736876a7225e42bebd727248993e8b4a4c8a; existing prerequisite receipt 36648 preserved.",
+    "H2": "Current canonical bytes match immutable 1d177c38be4fa5b9260a2c0238a9cff87f56b130 blob a9b833d2dde820346c5342fe3ddcbb6f699deafc.",
+    "H3": "Current canonical bytes match immutable replacement 5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2 blob 3aca2c41407c418682101be0be1ff638353659c2. No attribution change asserted.",
+    "W121": "Owner 47718911940 compile failure/archive success, independent 47718378237 compile success; read-only.",
+    "queue": "Both signed submission URLs inaccessible; no direct signed queue or fresh attribution assertion. No duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -4328,6 +4352,26 @@
       "moment_rejected_intervals": 264916,
       "balanced_intervals": 60,
       "scope": "Exact rational scalar checks, not graph realizations. Initial larger regression timed out; optimized feasible interval range, completed twice byte-identically. Both archived blobs matched."
+    },
+    "g23_rational_leave_discriminant": {
+      "passed": true,
+      "repeat_byte_identical": true,
+      "actual_graphs": 90,
+      "irregular_graphs": 85,
+      "integer_nonsquare_eigenspaces": 17,
+      "ramified_odd_prime_checks": 7,
+      "strict_nonsquare_discriminant_controls": 6,
+      "projective_plane_actual_controls": 4,
+      "norm_mod9_rows": 4374,
+      "infinite_family_parameters": 101,
+      "explicit_family_matrix_rank": 309,
+      "source_commit": "f17bde4ee4ec5169ff111bea5e4763cd1b176dfa",
+      "result_commit": "63433a9a28881d909734b7736a7531252ffcb98e",
+      "source_blob": "75fa26737a44e9d235d56a96c160062ef807fa07",
+      "result_blob": "77600eeb846a9cbe29a83570658cce636cfbdf7b",
+      "source_sha256": "a5554a25543331e8ae5633d26f5343f6643c4c397bac2a746e04f7b024c3e256",
+      "result_sha256": "545ce784b3e99cfd4a70878bfc483d769d09fe24935c05c93c38e16763f653a8",
+      "scope": "Exact local integer/rational controls and explicitly constructed prescribed leave; both archive blobs match local. No large actual near-band extremizer."
     }
   }
 }
