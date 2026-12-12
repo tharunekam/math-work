@@ -37,7 +37,7 @@ def build(gs,hs):
             u=representative(mul(inv,t),gi)
             v=div(sub(mul(gj,u),t),gi)
             assert (v[0]+v[1])%2==1
-            # v/gj belongs to B_j = A_j+1.
+            # v/gj belongs to B_j = 1-A_j.
             U[i].add(u)
             U[j].add(sub(gj,v))
             witness.append((i,j,u,v,h))

@@ -22,8 +22,11 @@ theorem isotropic_dot_ne_zero {F : Type*} [Field F]
   intro hz
   have he : wx^2*(dx^2+dy^2) =
       (wx*dx+wy*dy)*(wx*dx-wy*dy)+(wx^2+wy^2)*dy^2 := by ring
-  rw [hz, hw, zero_mul, zero_mul, zero_add] at he
-  exact (mul_ne_zero (pow_ne_zero 2 hx) hd) he
+  have hzprod : wx^2*(dx^2+dy^2)=0 := by
+    calc
+      _ = (wx*dx+wy*dy)*(wx*dx-wy*dy)+(wx^2+wy^2)*dy^2 := he
+      _ = 0 := by rw [hz, hw]; ring
+  exact (mul_ne_zero (pow_ne_zero 2 hx) hd) hzprod
 
 /-- Exact scaled numerator after reversing a rational edge of integral squared norm. -/
 theorem translated_integral_norm_numerator
