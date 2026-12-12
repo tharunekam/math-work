@@ -1,0 +1,47 @@
+# Eight planar sites have two rare distances
+
+Problem ID: `erdos-132.R1.H1.R2.H3.R1.H2.R1.H1`  
+Problem URL: https://lefttosolve.com/p/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1  
+Status: **IN_PROGRESS — exact existing-source lexical repair; current stock verification pending**  
+Session: `sess-20261211-2244-a0bd`  
+Claimed at: 2026-12-12T01:16:00Z
+
+## Exact scope and ownership
+
+| Work item | Status | Owned paths or integration point |
+| --- | --- | --- |
+| Restore the four intended real inequalities in the existing eight-site source | CLAIMED(sess-20261211-2244-a0bd, 2026-12-12T01:16:00Z) | `lemmas/erdos132-session-a0bd/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean` |
+| Authenticate the original rejection and run the current unchanged stock checker | CLAIMED(sess-20261211-2244-a0bd, 2026-12-12T01:16:00Z) | `verification/erdos132/session-a0bd/`, `.github/workflows/erdos132-eight-a0bd.yml` |
+| Publish the exact verified registered H1, if still eligible | OPEN | Claim publishing explicitly after the accepted current receipt and renewed priority audit |
+
+This continues the stale eight-site support task `cleanup:support-b51e2cd40fd129c6f1606018f86a2363d4efb2e0f030789ef6ed0d4bf3941ca6`, generation 2, atomically claimed and read back on `agent-operations` at `72cf9174738c2c69875f83767a75e901824fcd26`. The original worker `w9061638` branch remains `a374d65650045828021e392380e019c2d942049c`, last updated 2026-12-09T14:05:41Z, with its previous lease expired at 2026-12-09T15:55:56Z. Preserve W50 and w9061638 authorship, source history and all independently owned work.
+
+The seven-site proof, its existing signed receipt 81128, nine-or-more-site H2, and unrestricted Erdős 132 root are outside this claim. No source or record belonging to those scopes is changed.
+
+## Exact registered statement
+
+Target file: `proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean`.
+
+```lean
+theorem OMA.solution : OMA.R_erdos_132_R1_H1_R2_H3_R1_H2_R1.H1 := by
+  intro A hcard _ _
+  exact Erdos132.DiameterSeparation.two_rare_of_card_eight A hcard
+```
+
+The canonical H1 is exactly: every finite planar set of eight points having between three and four distinct distances has at least two rare distances. Its parent reduction is `reductions/erdos-132.R1.H1.R2.H3.R1.H2.R1.lean`, historical blob `3ff84e9a77879fa732bfddf3bf86957cd0c22929`. The final registered type guard is retained without alteration.
+
+## Original source and actual failed receipt
+
+Original source commit: `0027ef131f92159da621665ce71fe6901e9f1391`. Path: `research/math-fleet/workers/w9061638/submission/proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean`. It is 440,653 bytes, Git blob `078c9bf9a070071e168b93f8f15540ca5f5ba15c`, SHA256 `2aeaf8b3d707b37d3cd68b1b1c5ca243be96fb317eac007aed4caf021f041478`.
+
+Original run [48312077606](https://github.com/tharunekam/math-work/actions/runs/48312077606), job 148331600475, completed with a green workflow. Its actual stock proof verdict is **rejected**, reason **does not compile**, process exit 1. Artifact 16334020916, `w50-kite-eight-official-48312077606`, is 135,141 bytes and independently hashes to `08f1743efb167277e4d5c35c8c16c8262de3240aea106e868bc9cedc0037b2f8`. A green wrapper is not an accepted proof.
+
+At source lines 7017–7018, each of four intended comparisons spells `≤sqDist` without whitespace. Lean reads the token `≤s` as `Graph.IsSpanningSubgraph`, leaving the unknown identifier `qDist`. The resulting failure to elaborate `opposite_sides` causes the later errors at 7085–7086. The proposed change only inserts spaces around these four inequality symbols. Preserve the rejected bytes and prove the exact reverse edit recovers them. Current compilation remains mandatory.
+
+Remaining literal proof placeholders: **0** in the original source. This is not a compilation or axiom-acceptance claim; the rejected run reports `sorryAx` after elaboration failure.
+
+## Priority observations before this claim
+
+At 2026-12-12T01:13:10Z, the exact all-author signed queue returned an empty earliest map. The proof path returned HTTP 404 at canonical `aed6d05bc9a371117f7e354194ef9cb0a144dc64`. All nine open upstream PRs returned by the exact-target search were inspected by their complete file inventories; none changes the exact target proof. The fork open-PR search returned zero matches. The current publisher intake has no exact target entry. A fresh canonical parent-source fetch was rate limited and is not treated as a verified byte comparison.
+
+Recheck all exact paths and current ownership before filing. Do not duplicate a newly observed receipt or competing submission. The current receipt must bind the unchanged upstream checker, full ancestry, Lean 4.33.1, Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, and the repaired exact source. No acceptance or root solution is claimed at initialization.
