@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 24,
   "previous_checkpoint": "395b5b0cb73eed372ba748ec10cc271466d57562",
-  "coordination": "G25 live under designated w9061569-erdos552-lattice-20261207t0101z, operations revision 6592 observed, expiry 2026-12-12T23:35:00.041683Z. Main HEAD 75e6deaf36a4a99c1429b94150feba9c4692ac7a unchanged during independent verification; integrate only with expected SHA. Stock heartbeat required.",
+  "coordination": "Live G25 designated label confirmed operations revision 6600, expiry 2026-12-13T00:26:13.309012Z; legacy revision 1792, main HEAD 0f37cc8ec52a04325e3729395fea58ff4c81f710. Integrate only with expected SHA; stock heartbeat required.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2737,6 +2737,65 @@
       "receipt_path": "verification/g25/odd-factor-trace-receipts.json",
       "original_ten_revalidated": true,
       "scope": "Odd real root list with integral trace has residual energy V=sum(lambda²+lambda-d)^2 >= max(0,m-(r+1)/4)^2/r for d=m² and r odd. Cubic cost (m-1)^2/3. For mixed-sign cubics m>=20, positive deficit D=Q-V requires trace in ±m+{-3,-2,-1,0}; outside inner traces ±m-2,±m-1 deficit <=21m. Weighted graph inequality replaces H by H_other+(8/9)H_in asymptotically, excludes cubic-outside-window profiles and yields packing 8C/N+H_in/(9N)+H_out/N <= beta-1+2rho-2alpha-4log(P)/N+o(1). Exact infinite abstract irreducible cubic family m=9s² makes 8/9 leading coefficient sharp; not graph realizations. Full graph extraction and higher-degree aggregation mathematical, 16 auxiliary declarations accepted."
+    },
+    "g25_cubic_annihilator_gap": {
+      "proof": "e2562b6e6f9243ac74f2a4e7d033d9ce9c58d1ce",
+      "proof_path": "cubic_annihilator_gap.md",
+      "scope": "All fixed offsets j, both bands, actual regular and irregular C4-free minimum-degree witnesses. For monic integral cubic with all roots of modulus <=B=sqrt(D-1+max ell), r remaining nonprincipal multiplicities: dist(alpha-1/2,Z)<=8(2j+5/2)^(3/2)sqrt(r/d)+O_j(d^-1/2). Regular liminf r/d>=1/[256(2j+5/2)^3], explicit r>=d/[65536(j+1)^6] for d>=10000(j+1)^4. Irregular quadratic r=o(d) impossible: near-all edge triangle status and leave budget force quarter-integer alpha, contrary to padded cubic half-integer condition. At most four distinct adjacency eigenvalues impossible for all sufficiently large d, whether Perron rational or irrational. Positive rank-one integral Perron factorization forces regularity for rational Perron; irrational principal conjugates have multiplicity one, so other roots yield quadratic rank <=3. No universal forbidden orders. Graph-level proof mathematical; eight scalar declarations kernel-verified. Prior W103 attribution preserved; Hoffman polynomial identity classical.",
+      "audit_source": "9736981b1b183604d59bf3d0ba9ee6c12cc356bc",
+      "audit_result": "2172ff2169a8f974f25e517395840c025d1e2928",
+      "audit_source_blob": "8c6fb4d467ac3afb87c218ddeaba37b09baa075c",
+      "audit_result_blob": "4c74bf6982bcc784cf4f7bea9eb46521d9eb7bd7",
+      "audit_source_sha256": "08f67f38503b522b71094112b38c0dbee0dcc8754dae96ce006bd39ba5ea3216",
+      "audit_result_sha256": "741b06a5fb26c20dd3d6d9c3c2ae9326715145ce963c8ea8fcab556a43064cf8",
+      "irregular_audit_source": "14055fddd6f91c0e7563c51c610e72071f3d9c42",
+      "irregular_audit_result": "95113975675d9a10457a0898f18703e23e28d037",
+      "irregular_source_blob": "e7b3c9635a30e2a97cac90e0d71c3598eab8e4e1",
+      "irregular_result_blob": "dbbd28a426c718188d0c8a175a0f6f8b1888a98e",
+      "irregular_source_sha256": "dfc1b018234431d0122ab0ec6aa1d922c9562fa2ec847644848ff058c847db3b",
+      "irregular_result_sha256": "18685a0db469d66f76b87f1f9df28fa952b72a2b3f58e8fd08d46330e26ee44a",
+      "audit": {
+        "graph_controls": 111,
+        "regular_controls": 26,
+        "irregular_controls": 85,
+        "polynomial_checks": 105,
+        "edge_walk_checks": 1230,
+        "zero_rank": 13,
+        "nonzero_rank": 92,
+        "small_nearest_band": 26,
+        "finite_parameters": 1212,
+        "irregular_second_audit": 93,
+        "irrational_conjugate_controls": 6,
+        "positive_rank_one_controls": 4,
+        "quadratic_entry_checks": 2096,
+        "repeat_byte_identical": true,
+        "overlap": "The second audit reuses 85 atlas irregular controls; counts are executions, not distinct combined graphs."
+      },
+      "lean": [
+        {
+          "source": "regular/CubicAnnihilatorGap.lean",
+          "source_commit": "6260a744b2fcbdb3e7d24dcba0de80e3e6a925f8",
+          "source_blob": "d23672987d5bdd3eebe8862189afa68d86063508",
+          "source_sha256": "6021d36edccff310b17e287c62c627bc5aa49695d6aa888b3af71c1a44362143",
+          "run": 49041779624,
+          "job": 150849662729,
+          "declarations": 4,
+          "status": "success first attempt"
+        },
+        {
+          "source": "regular/IrregularCubicAnnihilator.lean",
+          "source_commit": "213707dcc34db67e8c216bca922bc2a8803f0472",
+          "source_blob": "9a991868701e6d531a565c8367bd1e907262652b",
+          "source_sha256": "b95df1e2fead2d5bf600f94b42e2968dc93fbe1d1e6d73aab65739f458917292",
+          "run": 49042416744,
+          "job": 150851728144,
+          "declarations": 4,
+          "status": "compile and archive success first attempt"
+        }
+      ],
+      "receipt_commit": "a714fd3f99ae8514b8b01e6e4a65f6194fef2755",
+      "receipt_path": "verification/g25/cubic-annihilator-receipts.json",
+      "original_ten_revalidated": true
     }
   },
   "results": [
@@ -3292,7 +3351,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Move beyond scalar algebraic trace windows: seek graph-specific restrictions for inner-window cubic factors and the sharp abstract polynomials, using characteristic-polynomial congruences and actual graph rank/support geometry. Retain independent high-star saturation direction and prior W103 reduction. Degree-20 order-410 profile unresolved. Do not replay prior results as new. No universal forbidden-order claim.",
+  "next_action": "Study low-rank quartic annihilators and local polynomial entry integrality in unrestricted regular/irregular witnesses with five or more distinct eigenvalues. The cubic approach leaves near half-integral degree surplus in low-rank irregular cases; extend with other polynomial/leave constraints rather than repeat G16 results. Continue exact root. No publication unless exact canonical theorem complete.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -3597,16 +3656,17 @@
   },
   "successor": "G25 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live ownership, expiry and newer registered owners.",
   "generation": 25,
-  "current_scope": "Odd-degree integral trace penalty and four-inner-trace mixed cubic spectral window, with sharp abstract cubic family and graph-level weighted joint factor bound. Sixteen new auxiliary declarations accepted; historical ten revalidated. Exact root open.",
+  "current_scope": "Cubic annihilator rank gap and irrational Perron obstruction completed; unrestricted graphs with >=5 distinct eigenvalues remain.",
   "most_recent_pinned_check": {
-    "run": 49036826605,
-    "job": 150833561546,
-    "source": "regular/CubicTraceWindow.lean",
-    "sha256": "c8dd9cecf2d4492bed8eaabf77a88a1bb27f5019641166cfde90d14b0b2a7d0b",
-    "exit_code": 0,
-    "declarations": 8
+    "run": 49042416744,
+    "job": 150851728144,
+    "source": "regular/IrregularCubicAnnihilator.lean",
+    "sha256": "b95df1e2fead2d5bf600f94b42e2968dc93fbe1d1e6d73aab65739f458917292",
+    "status": "success",
+    "declarations": 4
   },
   "publication_reconciliation_latest": {
+    "root": "Exact public Lean statement remains open, canonical root read 429; no root filing.",
     "h2": {
       "receipt": 36646,
       "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
@@ -3620,23 +3680,22 @@
       "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "credit": "Cameron-Lyons",
-      "current_matches": "not freshly confirmed: API 429; prior verified landing metadata confirmed"
+      "current_matches": true
     },
-    "w103_pr328": {
+    "w103": {
+      "pr": 328,
       "merged": true,
-      "merge": "782b736876a7225e42bebd727248993e8b4a4c8a",
-      "dependency": 36648
+      "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
     },
-    "root_canonical": "Public exact statement open on Dec 12; fresh canonical main file read rate limited, no new filing.",
-    "signed_endpoints": "Both signed endpoints inaccessible via web; H2 current and immutable match; H3 landing receipt confirms Cameron-Lyons but current file read rate limited. No duplicate filing.",
     "w121": {
       "owner_run": 47718911940,
-      "compile": "failure",
-      "archive": "success",
+      "owner_compile": "failure",
+      "owner_archive": "success",
       "independent_run": 47718378237,
       "independent_compile": "success",
-      "read_only": true
-    }
+      "action": "read-only"
+    },
+    "signed_api": "Both signed URLs inaccessible; no duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
