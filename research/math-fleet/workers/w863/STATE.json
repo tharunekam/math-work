@@ -4927,7 +4927,7 @@
         "W863IntrinsicPeriod.exists_test_extension",
         "W863IntrinsicPeriod.annihilates_extension"
       ],
-      "scope": "Unique period value for compatible smooth chart coefficients, and annihilation for arbitrary extensions of closed pure off-diagonal coefficients. Complex linearity on paper only; donor comparison remains.",
+      "scope": "Unique intrinsic period value and annihilation on closed pure off-diagonal chart coefficients; complex linearity now strict-native accepted; donor comparison remains.",
       "native_verdict": "passed",
       "verified_theorems_added": 4,
       "integrated_source": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863IntrinsicPeriod.lean",
@@ -4937,7 +4937,7 @@
       "native_receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/49001581001/native-receipt.json"
     },
     "intrinsic_period_linearity": {
-      "status": "candidate_beta_reduction_repair_native_pending",
+      "status": "strict_native_accepted",
       "base": "18ba0078d375bea1405c74cea0f3e37df1756d07",
       "source": "research/lefttosolve/wp-hodge-conjecture/staging/relative-support/W863IntrinsicLinearity.lean",
       "note": "research/lefttosolve/wp-hodge-conjecture/notes/intrinsic-period-linearity.md",
@@ -4954,12 +4954,13 @@
         "W863IntrinsicLinearity.intrinsic_smul"
       ],
       "scope": "Complex-linear registered period on smooth ambient forms and conditional intrinsic chart families, with integrability on compact simplex. No donor comparison or new registered acceptance.",
-      "native_verdict": null,
-      "verified_theorems_added": 0,
+      "native_verdict": "passed",
+      "verified_theorems_added": 9,
       "integrated_source": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863IntrinsicLinearity.lean",
       "candidate_blob": "7de3f514a97ba29bdbf4ba3a1e0dd2b8b04bd4f0",
       "failed_source_blob": "268e6d9b8b8ba6b1c793cec2446e340a2bf496ed",
-      "native_receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/49001581001/native-receipt.json"
+      "native_receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/49007475557/native-receipt.json",
+      "accepted_blob": "7de3f514a97ba29bdbf4ba3a1e0dd2b8b04bd4f0"
     },
     "native_replay_483195": {
       "source": "4ac21659711032cf1af6dec02d3f843e54bfdc19",
@@ -8056,6 +8057,71 @@
         "h2_verdict_blob": "8863757885bf767fa18219e1b085f73e831a7642",
         "site": "not independently reconciled in this pass; no duplicate filing"
       }
+    },
+    "native_scheme_49007475557": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/49007475557/native-receipt.json",
+      "run": 49007475557,
+      "job": 150738351443,
+      "checked_source": "659cd02d3ae47fbb162c060198744fb279c9d76c",
+      "strict_pass_records": 131,
+      "prior_passes_exact_match": 130,
+      "command_records": 330,
+      "additional_distinct_theorems": 9,
+      "additional_definitions": 0,
+      "accepted_module": "W863IntrinsicLinearity",
+      "accepted_blob": "7de3f514a97ba29bdbf4ba3a1e0dd2b8b04bd4f0",
+      "new_declarations": [
+        "W863IntrinsicLinearity.integrable_eval",
+        "W863IntrinsicLinearity.simplex_add",
+        "W863IntrinsicLinearity.simplex_smul",
+        "W863IntrinsicLinearity.period_add",
+        "W863IntrinsicLinearity.period_smul",
+        "W863IntrinsicLinearity.extends_add",
+        "W863IntrinsicLinearity.extends_smul",
+        "W863IntrinsicLinearity.intrinsic_add",
+        "W863IntrinsicLinearity.intrinsic_smul"
+      ],
+      "artifact": 16631826131,
+      "archive_zip_independently_replayed": true,
+      "next_candidates": [
+        {
+          "source": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863IntrinsicDecomposition.lean",
+          "declarations": [
+            "W863IntrinsicDecomposition.extends_zero",
+            "W863IntrinsicDecomposition.extends_sum",
+            "W863IntrinsicDecomposition.period_sum",
+            "W863IntrinsicDecomposition.intrinsic_sum",
+            "W863IntrinsicDecomposition.annihilates_off_diagonal_sum"
+          ]
+        }
+      ],
+      "candidate_theorems": 5,
+      "repair_note": "research/lefttosolve/wp-hodge-conjecture/notes/intrinsic-linearity-native-accepted-finite-decomposition-20261212.md",
+      "status": "Strict native intrinsic complex linearity accepted; finite pure off-diagonal decomposition candidate pending native replay",
+      "canonical_observation": {
+        "w390_head": "d53676305899e418c2853a6e5662ed4dae915298",
+        "w390_status": "MERGED",
+        "signed_landing_receipt_blob": "98f52f5f67e599ec2b53aa2334c676f70c07bf33",
+        "w390_canonical": "429; previous exact blob confirmed in archived signed landing",
+        "h2_canonical": "404",
+        "h2_publisher_intake_blob": "9831cb8d80bdf16b753c43f948796d0502a3d813",
+        "h2_verdict_blob": "8863757885bf767fa18219e1b085f73e831a7642",
+        "site": "not independently reconciled; no duplicate filing"
+      }
+    },
+    "intrinsic_finite_decomposition": {
+      "status": "candidate_native_pending",
+      "source": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863IntrinsicDecomposition.lean",
+      "declarations": [
+        "W863IntrinsicDecomposition.extends_zero",
+        "W863IntrinsicDecomposition.extends_sum",
+        "W863IntrinsicDecomposition.period_sum",
+        "W863IntrinsicDecomposition.intrinsic_sum",
+        "W863IntrinsicDecomposition.annihilates_off_diagonal_sum"
+      ],
+      "scope": "Conditional finite-sum extension independence and annihilation of finite sums of smooth compatible closed pure off-diagonal chart representatives.",
+      "native_verdict": null,
+      "verified_theorems_added": 0
     }
   },
   "postclaim_race": {
