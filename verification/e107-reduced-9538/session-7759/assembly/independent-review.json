@@ -1,0 +1,195 @@
+{
+  "schema": "e107-7759-independent-harness-review-v1",
+  "session": "sess-20261211-2243-7759",
+  "reviewer": "/root/audit_next_math",
+  "reviewed_utc": "2026-12-12T00:17:24+00:00",
+  "status": "PASS_STATIC_REVIEW_NO_NATIVE_VERDICT",
+  "scope": "Read-only independent review of source/artifact/native trust chain; only this review file written. No proof, Git, ledger, manifest, driver or workflow changes.",
+  "frozen_inputs": {
+    "verify.py": {
+      "bytes": 39012,
+      "sha256": "af58b8c5790ddb06911de8939b5463a9e379a8205fe2b6f2e18bdda7d47f55b7",
+      "git_blob": "8476bd7bacc1ee9103ad6789bd96ce923451e679"
+    },
+    "inputs.json": {
+      "bytes": 110349,
+      "sha256": "44a22993bc644ab85180123fa41441a085fb7c6cfe795a9dceea99cde6edbfcb",
+      "git_blob": "8ae0e414e455c3992ca8eef353f5b16c9b744212"
+    },
+    "workflow.yml": {
+      "bytes": 15931,
+      "sha256": "51a04da848270ccf5745c06f3388400063ded9b402b197a7cbe7329f84f12bc8",
+      "git_blob": "0f5d4284cd5fc10a8a2a0cded4da3af1a218091e"
+    }
+  },
+  "concrete_findings": [],
+  "blocking_findings": 0,
+  "graph": {
+    "total_modules": 144,
+    "historical_source_modules": 141,
+    "evidence_source_modules": 3,
+    "reused_modules": 91,
+    "reused_common_modules": 55,
+    "reused_residual_modules": 36,
+    "fresh_compile_and_kernel_targets": 53,
+    "unique_module_paths": true,
+    "stage_paths_exactly_match_module_names": true,
+    "complete_topological_build_order": true,
+    "historical_tree_blobs_verified": 141,
+    "historical_support_tree_blobs_verified": 10,
+    "new_source_byte_hashes_verified": [
+      {
+        "module": "lemmas.E107SemanticAssembly7759.Residual808",
+        "path": "lemmas/E107SemanticAssembly7759/Residual808.lean",
+        "sha256": "d0fa5b214a54e510f439153152b6e3f63b7a2cac395850132d2e8d83e0c040db"
+      },
+      {
+        "module": "lemmas.E107SemanticAssembly7759.Complete",
+        "path": "lemmas/E107SemanticAssembly7759/Complete.lean",
+        "sha256": "cd0e5fb4b9541f219029d3477ad3f8fbabf1d3a2422b2c4ebd9ee2900be5d11c"
+      },
+      {
+        "module": "Signatures7759",
+        "path": "verification/e107-reduced-9538/session-7759/assembly/Signatures7759.lean",
+        "sha256": "06d662d349805139099db6f0a8d0c868ec2a165f81f17e729429436af31ee365"
+      }
+    ],
+    "immutable_base": "fdee07216d7c3e2963aa9a13d48065ce57802b6a",
+    "original_source": "2c5ca191a5326ece13f334c262bce79f8d816863"
+  },
+  "artifact_chain": {
+    "original_run": 48875883763,
+    "original_event": "7f4de5a3cebf18f726dabd28ffbdbf54434ecde3",
+    "eight_artifact_bindings_match_immutable_authenticated_report": true,
+    "original_toolchain_record_matches_manifest": true,
+    "reuse_set_exactly_common55_plus_residual36": true,
+    "checks_reviewed": [
+      "Git tree and source byte identity before staging.",
+      "GitHub artifact ID/run/event metadata plus pinned ZIP byte count and SHA-256.",
+      "Full ZIP member inventory, original SHA256SUMS, safe extraction, and symlink rejection.",
+      "Original source/plan/wrapper/driver bytes, runtime binary hashes, start/complete/module receipts and raw command streams.",
+      "Exact original strict compiler/kernel/audit commands, working/search roots, successful exits and replay target output.",
+      "Source, object and receipt binding against immutable source and independent historical report.",
+      "All eight common source/object companion identities checked before any old object enters LEAN_PATH."
+    ]
+  },
+  "native_gate_review": {
+    "compiler_flags": [
+      "-j1",
+      "-s65536",
+      "-DElab.async=false",
+      "-DwarningAsError=true"
+    ],
+    "new_source_flags": [
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false"
+    ],
+    "native_timeout_seconds": 1200,
+    "single_stage_import_root": true,
+    "exact_sdk_bin_on_path": true,
+    "fresh_olean_absent_before_compile": true,
+    "source_and_object_hashes_rechecked_at_end": true,
+    "all_53_new_modules_require_compile_and_targeted_kernel_success": true,
+    "kernel_stdout_must_equal_requested_replay_line": true,
+    "named_audit_exact_names": [
+      "E107SemanticAssembly7759.remaining_refuted",
+      "E107SemanticAssembly7759.all990_refuted",
+      "E107SemanticAssembly7759.rows_false",
+      "E107SemanticAssembly7759.literal_registered_H2",
+      "E107AssemblySignatures7759.exact_all990",
+      "E107AssemblySignatures7759.exact_literal_H2"
+    ],
+    "named_audit_count": 6,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "full_fresh_graph_replay_required": false
+  },
+  "workflow_review": {
+    "checkout_pinned_to_event_and_immutable_base": true,
+    "historical_sparse_patterns_cover_all_manifest_paths": true,
+    "full_lean_archive_hash_verified_before_extraction": true,
+    "artifact_actions_read_permission_present": true,
+    "native_process_environment_removes_GH_TOKEN_and_GITHUB_TOKEN": true,
+    "always_uploads_raw_attempt_including_failures": true
+  },
+  "pure_python_controls": [
+    {
+      "control": "complete wrapped standard-only reports",
+      "result": "ACCEPTED_AS_REQUIRED"
+    },
+    {
+      "control": "missing named report",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "additional named report",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "duplicate named report",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "reordered named reports",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "unapproved sorryAx",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "duplicate allowed axiom",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "truncated report",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "trailing diagnostic",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "relative safe path",
+      "result": "ACCEPTED_AS_REQUIRED"
+    },
+    {
+      "control": "reject unsafe path ../outside",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "reject unsafe path proof/../outside",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "reject unsafe path /absolute",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "reject unsafe path proof\\outside",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "duplicate JSON key",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "incorrect input byte hash",
+      "result": "REJECTED_AS_REQUIRED"
+    }
+  ],
+  "review_limitations": [
+    "No Lean compiler or leanchecker was executed by this reviewer.",
+    "No original artifact ZIP was downloaded or replayed during this review; the committed historical report and producer code were inspected, and the hosted driver independently authenticates the eight exact ZIPs.",
+    "Historical source Git blobs were checked against the pinned tree. This review does not claim a fresh SHA-256 read of every large historical source; the hosted driver performs those byte checks.",
+    "An attempted repeated git-show source scan was interrupted after stalled output; no verdict is based on that incomplete scan.",
+    "This gate proves no canonical Mathlib import compatibility and supplies no official stock acceptance or upstream merge verdict."
+  ],
+  "native_verdict": null,
+  "canonical_parent_imported": false,
+  "stock_verdict": null,
+  "whole_graph_fresh_replay_claimed": false
+}

@@ -1,0 +1,219 @@
+name: Verify E107 unconditional assembly 7759
+on:
+  push:
+    branches: [swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2]
+    paths:
+      - 'lemmas/E107SemanticAssembly7759/Residual808.lean'
+      - 'lemmas/E107SemanticAssembly7759/Complete.lean'
+      - 'verification/e107-reduced-9538/session-7759/assembly/verify.py'
+      - 'verification/e107-reduced-9538/session-7759/assembly/inputs.json'
+      - 'verification/e107-reduced-9538/session-7759/assembly/Signatures7759.lean'
+      - '.github/workflows/swarm-e107-assembly-7759.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assembly:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout exact assembly sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/E107SemanticAssembly7759/Residual808.lean
+            /lemmas/E107SemanticAssembly7759/Complete.lean
+            /verification/e107-reduced-9538/session-7759/assembly/
+            /.github/workflows/swarm-e107-assembly-7759.yml
+      - name: Checkout immutable historical source snapshot
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: fdee07216d7c3e2963aa9a13d48065ce57802b6a
+          path: historical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/e107-direct-bank-3823.yml
+            /lemmas/E107Bounded373A639.lean
+            /lemmas/E107MaskCutA639.lean
+            /lemmas/E107MaskSampleA639.lean
+            /lemmas/E107SemanticAssembly3823/ComplementCases.lean
+            /lemmas/E107SemanticAssembly3823/ComplementContract.lean
+            /lemmas/E107SemanticAssembly3823/ComplementCoverage.lean
+            /lemmas/E107SemanticAssembly3823/CompleteFromRemaining.lean
+            /lemmas/E107SemanticAssembly3823/SemanticAssembly.lean
+            /lemmas/E107SemanticAssembly3823/SemanticAtoms.lean
+            /lemmas/E107SemanticAssembly3823/SemanticRegisteredH2.lean
+            /lemmas/E107SemanticAssembly3823/SemanticRows.lean
+            /lemmas/E107SemanticAssembly3823/SemanticRowsBridge.lean
+            /lemmas/E107SemanticAssembly3823/SemanticUnits.lean
+            /lemmas/E107SupportBatchA63900.lean
+            /lemmas/E107SupportBatchA63901.lean
+            /lemmas/E107SupportBatchA63902.lean
+            /lemmas/E107SupportBatchA63903.lean
+            /lemmas/E107SupportBatchA63904.lean
+            /lemmas/E107SupportBatchA63905.lean
+            /lemmas/E107SupportBatchA63906.lean
+            /lemmas/E107SupportBatchA63907.lean
+            /lemmas/E107SupportBatchA63908.lean
+            /lemmas/E107SupportBatchA63909.lean
+            /lemmas/E107SupportBatchA63910.lean
+            /lemmas/E107SupportBatchA63911.lean
+            /lemmas/E107SupportBatchA63912.lean
+            /lemmas/E107SupportBatchA63913.lean
+            /lemmas/E107SupportBatchA63914.lean
+            /lemmas/E107SupportBatchA63915.lean
+            /lemmas/E107SupportBatchA63916.lean
+            /lemmas/E107SupportBatchA63917.lean
+            /lemmas/E107SupportBatchA63918.lean
+            /lemmas/E107SupportBatchA63919.lean
+            /lemmas/E107SupportBatchA63920.lean
+            /lemmas/E107SupportBatchA63921.lean
+            /lemmas/E107SupportBatchA63922.lean
+            /lemmas/E107SupportBatchA63923.lean
+            /lemmas/E107SupportBatchA63924.lean
+            /lemmas/E107SupportBatchA63925.lean
+            /lemmas/E107SupportBatchA63926.lean
+            /lemmas/E107SupportBatchA63927.lean
+            /lemmas/E107SupportBatchA63928.lean
+            /lemmas/E107SupportBatchA63929.lean
+            /lemmas/E107SupportBatchA63930.lean
+            /lemmas/E107SupportBatchA63931.lean
+            /lemmas/E107SupportBatchA63932.lean
+            /lemmas/E107SupportBatchA63933.lean
+            /lemmas/E107SupportBatchA63934.lean
+            /lemmas/E107SupportBatchA63935.lean
+            /lemmas/E107SupportBatchA63936.lean
+            /lemmas/E107SupportBatchA63937.lean
+            /lemmas/E107SupportCoreA639.lean
+            /lemmas/E107SupportShortA639.lean
+            /verification/e107-reduced-9538/session-3823/completion/completion-index.json
+            /verification/e107-reduced-9538/session-3823/completion/inputs/manifest.json
+            /verification/e107-reduced-9538/session-3823/hosted/plan.json
+            /verification/e107-reduced-9538/session-3823/hosted/run-shard.py
+            /verification/e107-reduced-9538/session-3823/residual/verify.py
+            /verification/e107-reduced-9538/session-3823/semantic/inputs/manifest.json
+            /verification/e107-reduced-9538/session-a639/support/batches/batches.json
+            /verification/e107-reduced-9538/session-b95b/numeric/bound-case10/BoundCore.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block0.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block1.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block10.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block11.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block12.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block13.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block14.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block15.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block16.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block17.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block18.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block19.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block2.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block20.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block21.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block22.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block23.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block24.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block25.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block26.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block27.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block28.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block29.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block3.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block30.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block31.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block32.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block33.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block34.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block35.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block36.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block37.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block38.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block39.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block4.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block40.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block41.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block42.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block43.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block44.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block45.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block46.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block47.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block48.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block5.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block6.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block7.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block8.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Block9.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Bridge.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/ChunkCore.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/canonical-chunks-proposal/separate/Symbolic.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy10.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy114.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy12.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy170.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy174.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy194.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy203.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy207.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy208.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy27.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy33.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy339.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy45.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy49.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy504.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy525.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy53.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy543.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy567.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy568.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy569.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy57.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy579.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy60.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy63.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy825.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy890.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy894.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy905.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy921.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy928.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy954.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/Copy984.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/CopyBatch.lean
+            /verification/e107-reduced-9538/session-b95b/numeric/copy-batch/CopyCore.lean
+            /verification/e107-reduced-9538/session-do6v/authenticate-evidence.py
+            /verification/e107-reduced-9538/session-do6v/authenticated-evidence.json
+      - name: Install authenticated Lean release
+        run: |
+          set -euo pipefail
+          result="$GITHUB_WORKSPACE/results/e107-assembly-7759/setup"
+          mkdir -p "$result"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235' > "$result/expected-archive-sha256.txt"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c - | tee "$result/toolchain-archive-check.log"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version > "$result/lean-version.txt"
+          sha256sum "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" "$RUNNER_TEMP/lean-4.33.1-linux/bin/leanchecker" > "$result/native-binaries.sha256"
+          cat /proc/meminfo > "$result/runner-meminfo.txt"
+          uname -a > "$result/runner-uname.txt"
+          gh --version > "$result/gh-version.txt"
+      - name: Authenticate original artifacts and verify missing assembly
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I -u evidence/verification/e107-reduced-9538/session-7759/assembly/verify.py --sdk "$RUNNER_TEMP/lean-4.33.1-linux"
+      - name: Preserve complete attempt including failure streams
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-assembly-7759-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/e107-assembly-7759/
+          if-no-files-found: error
+          retention-days: 30
