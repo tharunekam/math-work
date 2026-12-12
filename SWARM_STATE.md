@@ -2,7 +2,7 @@
 
 Problem ID: `erdos-132.R1.H1.R2.H3.R1.H2.R1.H1`  
 Problem URL: https://lefttosolve.com/p/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1  
-Status: **IN_PROGRESS — exact existing-source lexical repair; current stock verification pending**  
+Status: **VERIFIED_CURRENT — repaired exact H1 accepted; clean-fork verification and publishing pending**  
 Session: `sess-20261211-2244-a0bd`  
 Claimed at: 2026-12-12T01:16:00Z
 
@@ -10,8 +10,8 @@ Claimed at: 2026-12-12T01:16:00Z
 
 | Work item | Status | Owned paths or integration point |
 | --- | --- | --- |
-| Restore the four intended real inequalities in the existing eight-site source | CLAIMED(sess-20261211-2244-a0bd, 2026-12-12T01:16:00Z) | `lemmas/erdos132-session-a0bd/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean` |
-| Authenticate the original rejection and run the current unchanged stock checker | CLAIMED(sess-20261211-2244-a0bd, 2026-12-12T01:16:00Z) | `verification/erdos132/session-a0bd/`, `.github/workflows/erdos132-eight-a0bd.yml` |
+| Restore the four intended real inequalities in the existing eight-site source | PROVED(sess-20261211-2244-a0bd) | `lemmas/erdos132-session-a0bd/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean` |
+| Authenticate the original rejection and run the current unchanged stock checker | PROVED(sess-20261211-2244-a0bd) | `verification/erdos132/session-a0bd/`, `.github/workflows/erdos132-eight-a0bd.yml` |
 | Publish the exact verified registered H1, if still eligible | OPEN | Claim publishing explicitly after the accepted current receipt and renewed priority audit |
 
 This continues the stale eight-site support task `cleanup:support-b51e2cd40fd129c6f1606018f86a2363d4efb2e0f030789ef6ed0d4bf3941ca6`, generation 2, atomically claimed and read back on `agent-operations` at `72cf9174738c2c69875f83767a75e901824fcd26`. The original worker `w9061638` branch remains `a374d65650045828021e392380e019c2d942049c`, last updated 2026-12-09T14:05:41Z, with its previous lease expired at 2026-12-09T15:55:56Z. Preserve W50 and w9061638 authorship, source history and all independently owned work.
@@ -68,3 +68,14 @@ The source-repair and stock-replay claims remain CLAIMED(sess-20261211-2244-a0bd
 Observed 2026-12-12T01:56:46.252615+00:00. The activation commit is `bb8f7e83983535f58dc85751186a24a5347534ff`; actual [run 48915539417](https://github.com/tharunekam/math-work/actions/runs/48915539417), job `150441461950`, was created at 2026-12-12T01:51:43Z. The earlier activation-note clock was a preparation estimate; this API timestamp is the actual launch time. Exact source authentication, canonical tools/ancestry, one-file candidate creation, compiler installation and Mathlib authentication all passed. The actual stock/standalone step is in progress. No repaired-proof acceptance or publication is claimed.
 
 Both root and audit_index approved the complete frozen driver/workflow. The audited scope is the official exact registered H1 signature guard plus standalone compile; no separate expanded-type audit or auxiliary request file is claimed. `launch.json` and `independent-review.json` preserve the actual bindings and review limits. Operations generation 2 was renewed at `6dd0807d396bb9f970aee60a08ee7ec03280de99`, checkpointing the actual launch head and expiring 2026-12-12T03:21:49.846646Z. All narrow source/replay claims remain held by this session; publishing remains OPEN.
+
+
+## Exact repaired H1 genuinely accepted — sess-20261211-2244-a0bd
+
+2026-12-12T02:02:36Z. [Run 48915539417](https://github.com/tharunekam/math-work/actions/runs/48915539417), job `150441461950`, finished successfully. Artifact `16591126553` is 83,723 bytes; its GitHub digest and independently downloaded ZIP both equal SHA256 `e71955b7f613953e5ae8429b259bbb22276085db4d2cd98da3fbcf0877f60ad9`. The complete raw receipt, source, metadata and recomputed authentication are archived in `verification/erdos132/session-a0bd/initial-run-48915539417/`.
+
+The actual unchanged stock checker returned **exit 0 / accepted** for the exact registered H1. It checked the 440,657-byte source SHA256 `8d4d92f88e079783f410a3596f6d7ce478bb761349731e1d135fd685c26efbf4`, local one-file candidate `51aea4fa3fdd03c60e101b68cce9a13585bc65ac` directly on immutable canonical `aed6d05bc9a371117f7e354194ef9cb0a144dc64`. Its genuine log contains the exact signature guard and `OMA_AUDIT_7c8ef9432ca1070ccb1f0ae85711b343`; the complete axiom set is only `propext`, `Classical.choice`, `Quot.sound`. The separate identical-source standalone compile also returned exit 0, with zero warning/error messages, zero non-JSON output and empty stderr. All five canonical ancestors, the full tools tree, FC, every package revision and Lean compiler were authenticated by the frozen run.
+
+Source repair and initial verification are now PROVED(sess-20261211-2244-a0bd), with **0 sorry / 0 admit / no custom axioms**. Original W50 mathematics and w9061638 assembly remain credited. This is acceptance of the exact registered eight-site H1, not an unrestricted Erdős 132 solution. The source was only changed by the four documented token-separation spaces.
+
+Publishing remains OPEN while this session refreshes canonical absence and all-author filing order. A second frozen gate will check the actual source-only submission-fork commit unchanged before any upstream PR. The prepared `check-fork.py` and `prepared-fork-workflow.yml` are inert; no fork commit or publication is claimed by this milestone.
