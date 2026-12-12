@@ -12410,3 +12410,116 @@ theorem reciprocal_label_sum (P T z : ℤ) :
     (P+T+2*z)+(P+T-2*z)=2*(P+T) := by ring
 
 end Fleet661CrossTagCircle
+
+namespace Fleet661ActiveReciprocal
+
+theorem private_block_obstruction (P H T S : ℝ)
+    (hP : 0 ≤ P) (hT : 0 < T) (hS : 0 ≤ S) (hst : S ≤ T)
+    (hlarge : 9 * P * T < H) (hbound : H * T ≤ 9 * P * S^2) :
+    False := by
+  have hsq : S^2 ≤ T^2 := by nlinarith [mul_nonneg (sub_nonneg.mpr hst) (show 0 ≤ T + S by positivity)]
+  have hmono : 9 * P * S^2 ≤ 9 * P * T^2 :=
+    mul_le_mul_of_nonneg_left hsq (by positivity)
+  have hstrict : (9 * P * T) * T < H * T :=
+    mul_lt_mul_of_pos_right hlarge hT
+  nlinarith [hbound.trans hmono, hstrict]
+
+theorem pair_overlap_bound (P Q Q' S G : ℝ)
+    (hP : 0 ≤ P) (hS : 0 ≤ S) (hG : S ≤ G)
+    (hQ : Q ≤ 9 * P * S^2) (hQ' : Q' ≤ 9 * P * S^2) :
+    max Q Q' ≤ 9 * P * G^2 := by
+  have hsq : S^2 ≤ G^2 := by nlinarith [mul_nonneg (sub_nonneg.mpr hG) (show 0 ≤ G + S by linarith)]
+  have hm := mul_le_mul_of_nonneg_left hsq (show 0 ≤ 9 * P by positivity)
+  exact max_le (hQ.trans hm) (hQ'.trans hm)
+
+theorem unordered_moduli_from_sum_product (a b c d : ℝ)
+    (hs : a + b = c + d) (hp : a*b = c*d) :
+    (a = c ∧ b = d) ∨ (a = d ∧ b = c) := by
+  have hz : (a-c)*(a-d)=0 := by nlinarith [congrArg (fun x : ℝ => a*x) hs]
+  rcases mul_eq_zero.mp hz with h | h
+  · left
+    constructor <;> linarith
+  · right
+    constructor <;> linarith
+
+theorem conjugate_cross_symmetry (x y u v c s : ℝ) (h : c^2+s^2=1) :
+    (x+c*u+s*v)^2+(y+s*u-c*v)^2 =
+    x^2+y^2+u^2+v^2+2*(c*(x*u-y*v)+s*(x*v+y*u)) := by
+  calc
+    _ = x^2+y^2+(c^2+s^2)*(u^2+v^2)+2*(c*(x*u-y*v)+s*(x*v+y*u)) := by ring
+    _ = _ := by rw [h]; ring
+
+end Fleet661ActiveReciprocal
+
+namespace Fleet661CommonBisectors
+
+/-- A clean split-prime denominator with zero pairing forces the normal
+    to be isotropic; this field lemma is the local algebraic step. -/
+theorem normal_isotropic {F : Type*} [Field F]
+    (ax ay ux uy : F) (ha : ax ≠ 0)
+    (hn : ax ^ 2 + ay ^ 2 = 0)
+    (hr : ux * ax - uy * ay = 0) :
+    ux ^ 2 + uy ^ 2 = 0 := by
+  have h : ax ^ 2 * (ux ^ 2 + uy ^ 2) = 0 := by
+    linear_combination (ux * ax + uy * ay) * hr + uy ^ 2 * hn
+  exact (mul_eq_zero.mp h).resolve_left (pow_ne_zero _ ha)
+
+/-- Completion of squares for the reciprocal pin circle. -/
+theorem line_circle (x y ux uy : ℚ) :
+    (2*x-ux)^2 + (2*y+uy)^2 - (ux^2+uy^2) =
+      4*(x^2+y^2-(ux*x-uy*y)) := by ring
+
+/-- A secant parallel to the normal with midpoint on the pin line
+    gives equal actual squared distances. -/
+theorem midpoint_equal_distance (nx ny t px py bx by cx cy k : ℝ)
+    (hp : nx*px+ny*py=t)
+    (hx : cx=bx+k*nx) (hy : cy=by+k*ny)
+    (hm : nx*(bx+cx)+ny*(by+cy)=2*t) :
+    (cx-px)^2+(cy-py)^2=(bx-px)^2+(by-py)^2 := by
+  subst cx
+  subst cy
+  linear_combination k*hm - 2*k*hp
+
+/-- Factorization underlying the reflected reciprocal pair. -/
+theorem reflection_factorization (a b u v : ℚ) :
+    (2*a+u)*(2*b+v)-u*v = 2*(2*a*b+a*v+b*u) := by ring
+
+end Fleet661CommonBisectors
+
+namespace Fleet661ReflectionNetwork
+
+/-- Multiplying a normal by a factor of real part one preserves the
+    reciprocal pin equation at the conjugate of the remaining product. -/
+theorem subset_pin_incidence (x y k : ℤ) :
+    (x-k*y)*x - (y+k*x)*(-y) = x^2+y^2 := by ring
+
+/-- The explicit reflected mate c = -v * conjugate b has norm N(v)N(b). -/
+theorem explicit_mate_norm (vx vy bx by : ℤ) :
+    (-(vx*bx+vy*by))^2 + (vx*by-vy*bx)^2 =
+      (vx^2+vy^2)*(bx^2+by^2) := by ring
+
+/-- The affine progression of Gaussian factors for gamma = 19+12i. -/
+theorem factor_progression (t : ℤ) :
+    19*(-5+24*t)-12*(-8+38*t)=1 ∧
+    19*(-8+38*t)+12*(-5+24*t)=-212+1010*t := by
+  constructor <;> ring
+
+theorem factor_norm_progression (t : ℤ) :
+    (-5+24*t)^2+(-8+38*t)^2 = 89-848*t+2020*t^2 := by ring
+
+/-- At a fresh split prime the reduced mixed label is a nonzero
+    constant divided by the relative-unit product. -/
+theorem reciprocal_fingerprint_lock {F : Type*} [Field F] (c x y : F)
+    (hc : c ≠ 0) (hx : x ≠ 0) (hy : y ≠ 0)
+    (he : c/x=c/y) : x=y := by
+  have h := (div_eq_div_iff hx hy).mp he
+  have hz : c*(y-x)=0 := by linear_combination h
+  exact (sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_left hc)).symm
+
+/-- Distinct radial intervals force distinct attained distances. -/
+theorem separated_radial_intervals (r s t d e : ℝ)
+    (hd : s-r ≤ d) (he : e ≤ t+r)
+    (hsep : t+r < s-r) : e < d :=
+  lt_of_le_of_lt he (lt_of_lt_of_le hsep hd)
+
+end Fleet661ReflectionNetwork
