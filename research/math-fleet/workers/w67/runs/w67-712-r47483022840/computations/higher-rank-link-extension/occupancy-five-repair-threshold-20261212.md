@@ -1,0 +1,19 @@
+# Exact five-repair threshold (restricted equal-fibre lower construction)
+
+Continuation of a057b24e2fe6ced3930bc1080fa6231f91040f56. Let q=k+2, r>=3. Mark all repeated-label r-children missing. For a family of five distinct-label repair r-sets, record each label by its support S subset of [5] (the repair sets containing it). A family hits every parent iff no two labels have supports whose union is [5]. Equivalently its transversal number is at least 3. Each of the five support coordinates has degree r. Empty supports may be ignored.
+
+**Theorem.** Five repairs suffice iff q>=ceil(9r/4) (allowing at most five repairs); in the interval ceil(9r/4)<=q<ceil(5r/2), exactly five are necessary and sufficient by the previous four-repair theorem. For q<ceil(9r/4) at least six are necessary.
+
+Necessity: for exactly five repairs, a support of size 4 is impossible because any label in the fifth coordinate would cover all five together with it; size 5 is also impossible. Every support has size at most 3. Write T for the number of triple-support labels, counting multiplicity. Then 5r<=2q+T. Distinct triple supports pairwise intersect in at least two indices. Their complements are pairwise intersecting edges of K5, hence form a star or a triangle (if two edges ab,ac are present, an edge not containing a must be bc, and no fourth distinct edge can then occur). Thus at most four distinct triples.
+
+* No triple: q>=5r/2.
+* One triple ABC: the outside indices D,E cannot occur together, and none of their 2r labels can carry two inside indices (that would be another triple). The 3r inside incidences thus need at least ceil(r/3) further labels. q>=7r/3.
+* Exactly two triples ABC, ABD (multiplicities x,y): E cannot co-occur with C or D, since CE and DE complement one of the triples. At least max(x,y) labels in C union D belong to just one of C,D, in the sense that |C union D|>=r+max(x,y) (C has x triple labels outside D, D has y outside C). Thus q>=2r+max(x,y)>=2r+T/2. Combine with 5r<=2q+T to get 9r<=4q.
+* Three triples: if they share a pair AB, the outer three indices cannot co-occur pairwise, since each outer pair complements one triple; q>=3r. Otherwise they are the three triples on four indices with common A, say ABC, ABD, ACD. E cannot coexist with any of B,C,D, and each label carries at most two of B,C,D. Thus q>=r+3r/2.
+* Four triples: they are all triples on four indices; fifth E is isolated, so q>=r+4r/3.
+
+For fewer repairs, previous thresholds (three and four) imply the same necessary bound. Sufficiency: label support masks use bit 0 for A, etc. Blocks of degree 0,1,2,3,4 are respectively [], [7,8,16], [5,12,10,18,17], [7,12,12,9,17,18,18], [7,11,12,12,12,17,17,18,18]. All supports in all these blocks are mutually compatible (no union is 31), as seen by checking the two possible triples 7,11: their complements 24,20 never occur as subsets of another support. Smaller supports cannot cover five together. For r=4a+b take a copies of degree-four block and one degree-b block. This uses 9a+ceil(9b/4)=ceil(9r/4) labels, each coordinate has degree r. Pad with empty supports to reach q. In the exact-five interval, repair sets must be distinct, since duplication would give at most four contrary to the preceding threshold. Outside it fewer repairs suffice. Thus in this interval d(k,r)>=r!*(choose(q,r)-5)/q^r. This is an exact optimum in the restricted equal-fibre deterministic repair model, not the unrestricted density and not a claim of global catalogue improvement.
+
+Examples: (k,r)=(5,3), q=7: 180/343; (7,4), q=9: 2904/6561=968/2187; (10,5), q=12: 94440/248832=3935/10368. First two strictly exceed previous restricted shared-clock bounds. Exact replay enumerates all 1024 triple-support subfamilies, and checks witnesses for ranks 3..80.
+
+No Lean kernel credit for this theorem. Foreground upper/forcing work untouched.
