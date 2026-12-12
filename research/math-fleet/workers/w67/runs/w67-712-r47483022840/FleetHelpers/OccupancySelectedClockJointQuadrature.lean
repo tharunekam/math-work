@@ -7,11 +7,11 @@ theorem centered_even_moment (j : ℕ) : 16^j*(2*j+1) ≤ 49^j := by
   | zero => norm_num
   | succ j ih =>
     calc
-      16^(j+1)*(2*(j+1)+1) = 16^j*(16*(2*j+3)) := by rw [pow_succ] <;> ring
+      16^(j+1)*(2*(j+1)+1) = 16^j*(16*(2*j+3)) := by rw [pow_succ]; ring
       _ ≤ 16^j*(49*(2*j+1)) := Nat.mul_le_mul_left _ (by omega)
       _ = 49*(16^j*(2*j+1)) := by ring
       _ ≤ 49*49^j := Nat.mul_le_mul_left _ ih
-      _ = 49^(j+1) := by rw [pow_succ] <;> ring
+      _ = 49^(j+1) := by rw [pow_succ]; ring
 
 theorem rational_even_moment (j : ℕ) :
     (4/49 : ℚ)^j ≤ 1 / ((4:ℚ)^j*(2*(j:ℚ)+1)) := by
@@ -21,7 +21,7 @@ theorem rational_even_moment (j : ℕ) :
   apply (div_le_div_iff₀ (by positivity) (by positivity)).2
   calc
     (4:ℚ)^j * ((4:ℚ)^j*(2*(j:ℚ)+1)) =
-        (16:ℚ)^j*(2*(j:ℚ)+1) := by rw [← mul_assoc, ← mul_pow] <;> norm_num
+        (16:ℚ)^j*(2*(j:ℚ)+1) := by rw [← mul_assoc, ← mul_pow]; norm_num
     _ ≤ (49:ℚ)^j := h
     _ = 1*(49:ℚ)^j := by ring
 
