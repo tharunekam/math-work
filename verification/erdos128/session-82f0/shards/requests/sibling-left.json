@@ -1,0 +1,155 @@
+{
+  "alpha": "2/5",
+  "baseline_packet_sha256": "41d8685bd4a57ec21a620766a95a6bf8c7588ca3f3c7962e13a37101fcad0943",
+  "compile_timeout_seconds": 1800,
+  "contract": {
+    "bytes": 5010,
+    "content": "import E128Session82f0.FullExplicit.Baseline.Cell0028\nimport E128Session82f0.FullExplicit.Assemble\n\n/- Independent literal full-threshold sibling contract. Every branch row is\nretained for a child; the parent retains precisely the eleven common rows.\nNo full tree or donor theorem is asserted. -/\nset_option autoImplicit false\nnamespace E128Expected82f0\nopen scoped BigOperators\nopen E128Session82f0.Compact\nprivate def tab {\u03b1 : Type} (xs : List \u03b1) : Fin xs.length \u2192 \u03b1 := fun i => xs.get i\nprivate def expectedRows : Fin 33 \u2192 Fin 13 \u2192 \u2124 := tab [tab [(-1), (-1), (-1), 0, 0, 0, 0, 0, 0, (-1), 0, 0, 0], tab [0, (-1), (-1), (-1), 0, 0, 0, 0, 0, (-1), 0, 0, 0], tab [0, 0, (-1), (-1), (-1), 0, 0, (-1), 0, (-1), 0, 0, 0], tab [0, 0, (-1), (-1), (-1), 0, 0, (-1), 0, 0, (-1), 0, 0], tab [0, 0, 0, (-1), (-1), (-1), 0, (-1), 0, 0, (-1), 0, 0], tab [0, 0, 0, 0, (-1), (-1), (-1), (-1), 0, 0, (-1), 0, 0], tab [0, 0, 0, 0, 0, (-1), (-1), (-1), 0, 0, 0, (-1), 0], tab [(-1), (-1), 0, 0, 0, 0, 0, 0, (-1), 0, 0, (-1), 0], tab [(-1), 0, 0, 0, 0, 0, (-1), 0, (-1), 0, 0, (-1), 0], tab [0, 0, 0, 0, 0, (-1), (-1), 0, (-1), 0, 0, (-1), 0], tab [(-1), (-1), 0, 0, 0, 0, 0, 0, 0, (-1), 0, (-1), 0], tab [0, 0, 0, 0, 0, 0, 0, (-1), 0, (-1), 0, (-1), 0], tab [(-1), (-1), (-1), 0, 0, 0, 0, 0, 0, 0, 0, 0, (-1)], tab [0, (-1), (-1), (-1), 0, 0, 0, 0, 0, 0, 0, 0, (-1)], tab [(-1), (-1), 0, 0, 0, 0, 0, 0, (-1), 0, 0, 0, (-1)], tab [(-1), 0, 0, 0, 0, 0, (-1), 0, (-1), 0, 0, 0, (-1)], tab [0, 0, (-1), (-1), (-1), 0, 0, 0, 0, 0, (-1), 0, (-1)], tab [0, 0, 0, (-1), (-1), (-1), 0, 0, 0, 0, (-1), 0, (-1)], tab [0, 0, 0, 0, (-1), (-1), (-1), 0, 0, 0, (-1), 0, (-1)], tab [0, 0, 0, 0, 0, (-1), (-1), 0, (-1), 0, (-1), 0, (-1)], tab [1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0], tab [0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0], tab [0, 0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1], tab [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1], tab [0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1], tab [0, 0, (-1), (-1), (-1), 0, 0, (-1), 0, (-1), (-1), 0, 0], tab [0, 0, 0, (-1), (-1), (-1), (-1), 0, (-1), 0, (-1), 0, (-1)], tab [0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1], tab [(-1), 0, 0, 0, 0, (-1), (-1), 0, (-1), 0, 0, (-1), (-1)], tab [0, (-1), (-1), (-1), (-1), 0, 0, 0, (-1), 0, (-1), 0, (-1)], tab [(-1), (-1), (-1), (-1), 0, 0, 0, 0, (-1), 0, (-1), 0, (-1)], tab [1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1], tab [0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0]]\nprivate def expectedBetas : Fin 33 \u2192 \u2124 := tab [(-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), 20, 20, 20, 20, 20, (-20), (-20), 20, (-20), (-20), (-20), 20, 20]\nprivate def expectedAdj : Fin 13 \u2192 Fin 13 \u2192 \u2124 := tab [tab [0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0], tab [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0], tab [0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0], tab [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0], tab [1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0], tab [1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], tab [0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0], tab [1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1], tab [0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0], tab [0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1], tab [1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0], tab [0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1], tab [0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0]]\n\ntheorem exact_type (w : Fin 13 \u2192 \u211d) (hw : \u2200 i, 0 \u2264 w i)\n    (hrows : \u2200 row : Fin 33,\n      0 \u2264 \u2211 i : Fin 13, (((40 * expectedRows row i - expectedBetas row : \u2124) : \u211d) * w i)) :\n    \u2203 t : Fin 13 \u2192 \u211d,\n      (\u2200 i, 0 \u2264 t i \u2227 t i \u2264 w i) \u2227\n      (\u2211 i : Fin 13, t i) = (\u2211 i : Fin 13, w i) / 2 \u2227\n      (\u2211 i : Fin 13, \u2211 j : Fin 13, (expectedAdj i j : \u211d) * t i * t j) \u2264\n        (\u2211 i : Fin 13, w i)^2 / 25 := by\n  have hs : E128Session82f0.FullExplicit.Baseline.Cell0028.literalSystem.Holds w := hrows\n  rw [E128Session82f0.FullExplicit.Baseline.Cell0028.system_match] at hs\n  exact E128Session82f0.FullExplicit.Baseline.Cell0028.sound w hw hs\n\nprivate def literalHolds {r : \u2115} (s : LinearSystem r) (w : Fin 13 \u2192 \u211d) : Prop :=\n  \u2200 row : Fin r,\n    0 \u2264 \u2211 i : Fin 13, (((40 * s.row row i - s.beta row : \u2124) : \u211d) * w i)\n\nprivate def literalGood (g : Graph) (w : Fin 13 \u2192 \u211d) : Prop :=\n  \u2203 t : Fin 13 \u2192 \u211d,\n    (\u2200 i, 0 \u2264 t i \u2227 t i \u2264 w i) \u2227\n    (\u2211 i : Fin 13, t i) = (\u2211 i : Fin 13, w i) / 2 \u2227\n    (\u2211 i : Fin 13, \u2211 j : Fin 13, (g.adj i j : \u211d) * t i * t j) \u2264\n      (\u2211 i : Fin 13, w i)^2 / 25\n\ntheorem split_exact_type (r : \u2115) (s : LinearSystem r) (a : Fin 13 \u2192 \u2124) (b : \u2124)\n    (g : Graph)\n    (hge : \u2200 w : Fin 13 \u2192 \u211d, (\u2200 i, 0 \u2264 w i) \u2192\n      literalHolds (s.append a b) w \u2192 literalGood g w)\n    (hle : \u2200 w : Fin 13 \u2192 \u211d, (\u2200 i, 0 \u2264 w i) \u2192\n      literalHolds (s.append (fun i => -a i) (-b)) w \u2192 literalGood g w) :\n    \u2200 w : Fin 13 \u2192 \u211d, (\u2200 i, 0 \u2264 w i) \u2192 literalHolds s w \u2192 literalGood g w := by\n  exact E128Session82f0.FullExplicit.split_sound s a b g hge hle\n\nend E128Expected82f0\n",
+    "git_blob": "526f56d719af569af874ee31099b937eb673586b",
+    "module": "E128Expected82f0",
+    "sha256": "60896b7274e2730148fe3f7c9a4c74d7c7ee2955af5976cc6eb2f44d8f3df9e2"
+  },
+  "data": [
+    {
+      "bytes": 2445,
+      "git_blob": "b83b12bed68e0d6475974bf187d3655f66c063f8",
+      "path": "verification/erdos128/session-82f0/review/full-explicit-sibling-pair-staging.json",
+      "sha256": "2425b367d9f68b7dd18509e53fcfb4aa57c5b5e10685d52b64750057ac55f31c"
+    },
+    {
+      "bytes": 7470,
+      "git_blob": "d232af077170449be05bb1dc5122001a2fc3fdf3",
+      "path": "verification/erdos128/session-82f0/review/rational-squares/independent_square_review.py",
+      "sha256": "9531873a7a5d14d37080bc738e5e68a87b4ff290f1b7f9c9d5e44d807fc894af"
+    }
+  ],
+  "independent_contract_review": {
+    "bytes": 5853,
+    "git_blob": "f24b24c5f84fe93131303508457701d386f48bb3",
+    "path": "verification/erdos128/session-82f0/shards/requests/sibling-independent-review.json",
+    "sha256": "f485ada28eb574e1278aba864fbddaabbaf7949e6037a21292bcdbebee7db7c6"
+  },
+  "kernel_timeout_seconds": 1800,
+  "kind": "E128_DONOR_SUPPORT",
+  "modules": [
+    {
+      "bytes": 5002,
+      "git_blob": "b3b981a118fb65174c65bd515a10f77531fbcdef",
+      "module": "Interpolation",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/Interpolation.lean",
+      "sha256": "8ae7eb6267b9283f69f35ee7a67e28c09682b2a2d76b816aef8046916fe05992"
+    },
+    {
+      "bytes": 15335,
+      "git_blob": "54174baa96d7350e1211bd735a4ec250c4d03a22",
+      "module": "W160Mask",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/W160Mask.lean",
+      "sha256": "492602662f06ffc522a258291f1d08c9c26321271801fb4239c9ccc7222d0131"
+    },
+    {
+      "bytes": 4359,
+      "git_blob": "ebd5533934c53532973a9373b319ea2e463e313f",
+      "module": "SupportLift",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/SupportLift.lean",
+      "sha256": "5fda7cf5fa8bbaa9d50169a65abb4fbb8d17e4f7c1704c1ebb7a516a0d2ea5fd"
+    },
+    {
+      "bytes": 11603,
+      "git_blob": "09eecfbe966f786dd49c29057168c73f3664c122",
+      "module": "VegaDonors",
+      "path": "verification/erdos128/session-82f0/inputs/VegaDonors.lean",
+      "sha256": "da2f4cd2c0ecb34b5b4b6bc47ebc36cf80caa58c77a4205b798c7edce4f8b563"
+    },
+    {
+      "bytes": 1083,
+      "git_blob": "c8c08faef7bd8c4a16bc59882469dc6002af62d7",
+      "module": "E128Session82f0.CompactSelection",
+      "path": "lemmas/E128Session82f0/CompactSelection.lean",
+      "sha256": "a7e1bd8aebb85e1ea7844198d74089924393a6ff0e6a1e2f522d7406c8b80a55"
+    },
+    {
+      "bytes": 5353,
+      "git_blob": "5fdaedd894dce4453812663f221a7922eb818254",
+      "module": "E128Session82f0.Compact.Algebra",
+      "path": "lemmas/E128Session82f0/Compact/Algebra.lean",
+      "sha256": "0202d715b4fec5ec98cd5074706f737beb27b1684d62a8f02864cd4722e8de13"
+    },
+    {
+      "bytes": 4737,
+      "git_blob": "4961c8612fd42246fc0ccad61cfbf945db7fb9db",
+      "module": "E128Session82f0.Compact.Capacity",
+      "path": "lemmas/E128Session82f0/Compact/Capacity.lean",
+      "sha256": "c9b42b5fb763d4ed1c56c6157b5249b14890d14d805061470743193c89a762ff"
+    },
+    {
+      "bytes": 7505,
+      "git_blob": "c4f124b9a3e75cdb83754ab7beef893bb71e1522",
+      "module": "E128Session82f0.Compact.Half",
+      "path": "lemmas/E128Session82f0/Compact/Half.lean",
+      "sha256": "886a727e0ebfb259452b001f2b393582819651a04c6f7cf0270f0d35a54823f7"
+    },
+    {
+      "bytes": 5253,
+      "git_blob": "e107a23a89442f57a0722a897699f450f16fc3db",
+      "module": "E128Session82f0.Compact.Certificate",
+      "path": "lemmas/E128Session82f0/Compact/Certificate.lean",
+      "sha256": "43c2ccbfede2125aac9486f7e9f74be44d07117eec35dc63eb874f9170197f42"
+    },
+    {
+      "bytes": 3865,
+      "git_blob": "16c0af6430c42dbe2bb72dfe06ae4c5de8daceb9",
+      "module": "E128Session82f0.Compact.Tree",
+      "path": "lemmas/E128Session82f0/Compact/Tree.lean",
+      "sha256": "caeeec1144228628e541f827af02a6a20441278599e0f0180dbf4471e11ec90a"
+    },
+    {
+      "bytes": 7094,
+      "git_blob": "132fc53f0e916fe6d4183d2ff40505555301a715",
+      "module": "E128Session82f0.Compact.Domain",
+      "path": "lemmas/E128Session82f0/Compact/Domain.lean",
+      "sha256": "96db62588839d9e7b2bf99eb60552b5dc7384e754d3a9e7570d42ecda18b9e3e"
+    },
+    {
+      "bytes": 1212,
+      "git_blob": "da9b4c30e0abe194925b4846cff41f21ae7cfffa",
+      "module": "E128Session82f0.FullExplicit.Support",
+      "path": "lemmas/E128Session82f0/FullExplicit/Support.lean",
+      "sha256": "7c1624fc4e0a7b141f5c95925b5d5a5785f9b354780557d442d9e027e0ddc32d"
+    },
+    {
+      "bytes": 1207,
+      "git_blob": "e0f75785715c805084139da6cd4be706dfc47508",
+      "module": "E128Session82f0.FullExplicit.Assemble",
+      "path": "lemmas/E128Session82f0/FullExplicit/Assemble.lean",
+      "sha256": "733ca169378892707f9d1ced7400fa2aaf65c8abba647d4e6b94edc6de57deb8"
+    },
+    {
+      "bytes": 11032,
+      "git_blob": "a1140b6e0e188096525f8055590862d872a3d7ec",
+      "module": "E128Session82f0.FullExplicit.Baseline.Cell0028",
+      "path": "lemmas/E128Session82f0/FullExplicit/Baseline/Cell0028.lean",
+      "sha256": "6553f8d46cbb539a2c8d9f9dca9f6f8cb42534745bc0bb88b563b3b5e9e9e9e1"
+    }
+  ],
+  "pins": {
+    "bytes": 1436,
+    "git_blob": "3afd31ad88ed459f25f8f8ed8622927dba7ccb4f",
+    "sha256": "a70d9235cab993c831ba217d4bb70f63cd753d75aededa71a02fc3399034120b"
+  },
+  "registered_stock_verdict": null,
+  "schema_version": 1,
+  "scope": "Only baseline leaf28 at full2/5 with all twelve actual signed branch premises, plus the universal split helper; no full donor.",
+  "source_commit": "61d4523bb411628e567e8174ed35d951dad2af04",
+  "source_tree": "9974207916a3a5b2cfa526e879d05b864b2d4c77",
+  "support_level": "tiny_sibling_import_preflight",
+  "theorems": [
+    "E128Session82f0.FullExplicit.system_ext",
+    "E128Session82f0.FullExplicit.split_sound",
+    "E128Session82f0.FullExplicit.Baseline.Cell0028.system_match",
+    "E128Session82f0.FullExplicit.Baseline.Cell0028.literal_checked",
+    "E128Session82f0.FullExplicit.Baseline.Cell0028.checked",
+    "E128Session82f0.FullExplicit.Baseline.Cell0028.sound",
+    "E128Expected82f0.split_exact_type"
+  ],
+  "whole_domain_binding": false
+}
