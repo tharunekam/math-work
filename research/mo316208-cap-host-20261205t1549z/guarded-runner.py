@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="4f4f4d72ef7e80ecc9e5d9ca3de092dc4aad447c"
+BASE="4d90e130a24ca4f74de737424f096b9945d2a441"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261212-c96-dag-row-cover-59/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261212-c96-split-pole-60/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261212-c96-split-pole-60"
+RUN="mo316208-cap-auto-20261212-c96-tag-aware-cover-61"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -88,11 +88,12 @@ def guard(ops,legacy,now,claim):
         if not any(w["id"]==48951262188 and w["head_sha"]=="f4904e3c69e1a76e46ab6936b7dc713a50c5b276" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 57 terminal receipt missing")
         if not any(w["id"]==48956772220 and w["head_sha"]=="ad401664d9be0e811fc59eab376fe8e8d74471dc" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 58 terminal receipt missing")
         if not any(w["id"]==48967933545 and w["head_sha"]=="5816ab8c3d09dea9ce118c6cd8a501eec67ff529" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 59 terminal receipt missing")
+        if not any(w["id"]==48973407282 and w["head_sha"]=="c857fda2501c7170fd8505114e57017fb0b87e38" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 60 terminal receipt missing")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=59 or record["run_id"]!="mo316208-cap-auto-20261212-c96-dag-row-cover-59" or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=60 or record["run_id"]!="mo316208-cap-auto-20261212-c96-split-pole-60" or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -802,7 +803,31 @@ with tempfile.TemporaryDirectory() as work:
     assert previous_stats["complete"] and sum(p["rows"] for p in previous_stats["poles"])==1066364
     assert max(previous_stats["poles"],key=lambda p:p["rows"])["S"]==92
     assert next(p for p in previous_stats["poles"] if p["S"]==92)["rows"]==726661
-    solver_tag="C96 exact factorized S92 diagram path cover with paired midpoint state tags"
+    latest60=root/"cap-search"/"successor-20261212-c96-split-pole-60"
+    for rel,h in json.loads((latest60/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest60/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    last60=json.loads((latest60/"results.json").read_text())
+    assert len(last60)==1
+    prev60=last60[0]
+    assert prev60==json.loads((latest60/"unfixed-C96-core5-split-pole.receipt.json").read_text())
+    assert (prev60["C"],prev60["shift"],prev60["sink"],prev60["core_id"],prev60["mask"],prev60["status"])==(96,20,30,5,0,"BUDGET")
+    assert prev60["factorized_catalogue_complete"] and prev60["solver_rows"]==435191 and prev60["sparse_links"]==10236349
+    assert not prev60["exact_upper_verified"] and not prev60["cap_full_replay"] and not prev60["formal_exclusion"]
+    assert sha((latest60/"guarded-runner.py").read_bytes())==prev60["source_sha256"]
+    assert sha((latest60/"secondary-row-dlx.cpp").read_bytes())==prev60["cpp_source_sha256"]
+    assert sha((latest60/"unfixed-C96-core5-split-pole.model.json").read_bytes())==prev60["new_model_description_sha256"]
+    assert prev60["graph_sha256"]==prev54["automata_sha256"]
+    for rel,entry in json.loads((latest60/"PACKED.json").read_text()).items():
+        z=b"".join((research/q).read_bytes() for q in entry["parts"])
+        assert sha(z)==entry["gzip_sha256"]
+        raw=gzip.decompress(z)
+        assert len(raw)==entry["bytes"] and sha(raw)==entry["sha256"]==prev60["catalogue_sha256"]
+        del raw,z
+    solver_tag="C96 exact factorized S92 sparse cover with dynamically tag-filtered column cardinalities"
+
     actual_receipts=0
     for rel,hsh in deps.items():
         p=research/rel
@@ -813,7 +838,7 @@ with tempfile.TemporaryDirectory() as work:
             for rec in objects(json.loads(raw)):
                 assert rec.get("solver")!=solver_tag,("unchanged historical solver overlap",rel)
                 assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-    assert actual_receipts==228,("Receipt census changed",actual_receipts)
+    assert actual_receipts==230,("Receipt census changed",actual_receipts)
     print("ACTUAL_RECEIPTS_RECONCILED="+str(actual_receipts),flush=True)
     import collections, fractions, itertools, math, random, functools, platform
     sys.path.insert(0,str(root/"cap-search"))
@@ -860,6 +885,19 @@ with tempfile.TemporaryDirectory() as work:
                 "                chosen.pop_back();\n                if(h>=0) tags[h]=-1;")
     replace_cpp("if(!(in>>cols>>arcs)||cols<1||cols>ncols||arcs<1)",
                 "if(!(in>>cols>>arcs>>row.half>>row.tag)||cols<1||cols>ncols||arcs<0||(row.half==-1?(row.tag!=-1||arcs<1):(row.half<0||row.half>1||row.tag<0)))")
+    # Preserve the exact predecessor catalogue and row semantics. The extra
+    # counts track only currently vertically linked rows; cover/uncover applies
+    # the same inverse increments to each tagged count as to the total count.
+    assert sha(csrc.encode())==prev60["cpp_source_sha256"]
+    replace_cpp("    int tags[2]={-1,-1};", "    int tags[2]={-1,-1};\n    std::vector<int> tag_values, row_tag, half_counts, tagged_counts;\n    int tag_stride=0;\n    uint64_t filtered_column_evaluations=0, tag_zero_prunes=0;\n    size_t bucket(int c,int h) const {return 2*static_cast<size_t>(c)+h;}\n    void adjust(int j,int delta) {\n        int c=a[j].col, id=a[j].row;\n        count[c]+=delta;\n        int h=rows[id].half;\n        if(h>=0) {\n            size_t b=bucket(c,h);\n            half_counts[b]+=delta;\n            tagged_counts[b*tag_stride+row_tag[id]]+=delta;\n        }\n    }\n    bool tag_ok(int id) const {\n        int h=rows[id].half;\n        return h<0 || (tags[h]<0 && (tags[1-h]<0 || tags[1-h]==row_tag[id]));\n    }\n    int effective(int c) {\n        int n=count[c];\n        if(tags[0]>=0 || tags[1]>=0) {\n            ++filtered_column_evaluations;\n            for(int h=0;h<2;++h) {\n                size_t b=bucket(c,h);\n                if(tags[h]>=0) n-=half_counts[b];\n                else if(tags[1-h]>=0) n+=tagged_counts[b*tag_stride+tags[1-h]]-half_counts[b];\n            }\n        }\n        if(n<0 || n>count[c]) throw std::runtime_error(\"invalid filtered cardinality\");\n        if(rows.size()<100) {\n            int scan=0,total=0;\n            for(int j=a[c].d;j!=c;j=a[j].d) {++total; if(tag_ok(a[j].row)) ++scan;}\n            if(total!=count[c] || scan!=n) throw std::runtime_error(\"tag cardinality replay mismatch\");\n        }\n        return n;\n    }")
+    replace_cpp("--count[a[j].col];", "adjust(j,-1);")
+    replace_cpp("++count[a[j].col];", "adjust(j,1);")
+    replace_cpp("        int c=a[0].r;\n        for(int j=a[c].r;j;j=a[j].r) if(count[j]<count[c]) c=j;\n        if (!count[c]) return;", "        int c=a[0].r, best=effective(c);\n        for(int j=a[c].r;j && best;j=a[j].r) {int k=effective(j); if(k<best) {c=j;best=k;}}\n        if(!best) {if(count[c]) ++tag_zero_prunes; return;}")
+    replace_cpp("            if(h>=0 && (tags[h]>=0 || (tags[1-h]>=0 && tags[1-h]!=row.tag))) continue;", "            if(!tag_ok(id)) continue;")
+    replace_cpp("if(h>=0) tags[h]=row.tag;", "if(h>=0) tags[h]=row_tag[id];")
+    replace_cpp("        std::vector<int> order(rows.size());", "        for(const auto& row:rows) if(row.half>=0) tag_values.push_back(row.tag);\n        std::sort(tag_values.begin(),tag_values.end());\n        tag_values.erase(std::unique(tag_values.begin(),tag_values.end()),tag_values.end());\n        tag_stride=static_cast<int>(tag_values.size());\n        row_tag.assign(rows.size(),-1);\n        for(size_t id=0;id<rows.size();++id) if(rows[id].half>=0)\n            row_tag[id]=static_cast<int>(std::lower_bound(tag_values.begin(),tag_values.end(),rows[id].tag)-tag_values.begin());\n        half_counts.assign(2*static_cast<size_t>(ncols+1),0);\n        tagged_counts.assign(half_counts.size()*tag_stride,0);\n        std::vector<int> order(rows.size());")
+    replace_cpp("a[c].u=j; ++count[c];", "a[c].u=j; adjust(j,1);")
+    replace_cpp("                 <<\",\\\"max_depth\\\":\"<<max_depth", "                 <<\",\\\"filtered_column_evaluations\\\":\"<<filtered_column_evaluations<<\",\\\"tag_zero_prunes\\\":\"<<tag_zero_prunes\n                 <<\",\\\"max_depth\\\":\"<<max_depth")
     cppsrc=tmp/"secondary-row-dlx.cpp";cppsrc.write_text(csrc)
     exe=tmp/"secondary-row-dlx"
     compiler=shutil.which("g++")
@@ -910,7 +948,12 @@ with tempfile.TemporaryDirectory() as work:
         small_test([([0],[(0,1)],0,3),([1],[(1,2)],1,3)],2,2,3,"paired_path_accept"),
         small_test([([0],[],0,3),([0],[],0,4),([1],[],1,4)],2,2,3,"paired_alternative_accept"),
     ])
-    rng=random.Random(60)
+    smoke.extend([
+        small_test([([0],[],0,7),([0],[],0,8),([1],[],1,8),([1],[],1,9),([2],[(0,1)])],3,3,3,"tag_filtered_rollback"),
+        small_test([([0,2],[],0,11),([0],[],0,12),([1,2],[],1,11),([1,2],[],1,12)],3,3,3,"tag_and_degree_rollback"),
+        small_test([([0],[],0,19),([1],[],1,20),([2],[(0,1)]),([2],[(1,2)])],3,3,3,"tag_empty_column_prune"),
+    ])
+    rng=random.Random(61)
     for trial in range(64):
         nprimary=rng.randrange(2,5);ncols=nprimary+rng.randrange(1,4);ncomp=5
         rows=[]
@@ -934,7 +977,7 @@ with tempfile.TemporaryDirectory() as work:
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261212-c96-split-pole-60"
+        out=root/"cap-search"/"successor-20261212-c96-tag-aware-cover-61"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -952,8 +995,8 @@ with tempfile.TemporaryDirectory() as work:
         shutil.copyfile(__file__,out/"guarded-runner.py")
         shutil.copyfile(cppsrc,out/"secondary-row-dlx.cpp")
         class Budget(Exception):pass
-        dest=out/"unfixed-C96-core5-split-pole"
-        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev59["new_model_description_sha256"],predecessor_catalogue_sha256=prev59["catalogue_sha256"])
+        dest=out/"unfixed-C96-core5-tag-aware-cover"
+        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev60["new_model_description_sha256"],predecessor_catalogue_sha256=prev60["catalogue_sha256"],predecessor_cpp_sha256=prev60["cpp_source_sha256"])
         t0=monotonic();stage="independent_exact_graph_replay"
         try:
             desc=json.loads(modelpath.read_text())
@@ -1172,7 +1215,8 @@ with tempfile.TemporaryDirectory() as work:
             write(out/"catalogue-progress.json",dict(poles=catalogue_stats,split=split_stats,rows=rows,links=links,visits=visits,complete=True,catalogue_sha256=info["catalogue_sha256"]))
             write(dest.with_suffix(".model.json"),dict(C=96,arcs=arcs,components=desc["components"],starts=starts,ends=ends,nprimary=nprimary,ncols=ncols,rows=rows,links=links,catalogue_sha256=info["catalogue_sha256"],graph_sha256=info["graph_sha256"],split=split_stats,semantics="The 154 directed degree slots are covered exactly once. Ordinary poles have at most one complete nonempty neutral row; S92 has two mandatory half rows with identical midpoint tags, representing all full paths including empty. The exact degree constraints and rollback union-find reject all physical cycles."))
             info["new_model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
-            stage="compiled_sparse_exact_cover"
+            assert info["catalogue_sha256"]==prev60["catalogue_sha256"] and rows==prev60["solver_rows"] and links==prev60["sparse_links"], "Frozen factorized catalogue changed"
+            stage="compiled_tag_aware_sparse_exact_cover"
             renew_if_due()
             try:
                 run=subprocess.run([str(exe),str(cat),"240","0","0"],env=env,check=False,capture_output=True,text=True,timeout=285)
@@ -1227,11 +1271,11 @@ with tempfile.TemporaryDirectory() as work:
         info["seconds"]=monotonic()-t0
         write(dest.with_suffix(".receipt.json"),info);write(out/"results.json",[info])
         print("RESULT="+json.dumps(info),flush=True)
-        state["latest_C96_split_pole_results"]="cap-search/successor-20261212-c96-split-pole-60/results.json"
+        state["latest_C96_tag_aware_cover_results"]="cap-search/successor-20261212-c96-tag-aware-cover-61/results.json"
         state["upper_cap_found"]=info["exact_upper_verified"]
-        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Review the exact midpoint factorization and paired-tag sparse traversal; independently replay any exhaustion before treating it as a finite result. A budget, error or diagnostic outcome is not an exclusion.")
+        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Review the dynamically tag-filtered sparse traversal and compare its actual search-node and prune counts against generation 60; independently replay any exhaustion before treating it as a finite result. A budget, error or diagnostic outcome is not an exclusion.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# C96 exact dense-pole midpoint factorization\n\n228 actual candidate receipts reconciled from immutable Git bytes. Generation 59 enumerated 1,066,364 nonempty rows, including 726,661 at S92, and ended BUDGET after compiled sparse search. The new model represents S92 by one prefix and one suffix chosen at a common exact midpoint state; the split minimizes the sum of path counts on either side. Two mandatory half columns require both halves even if one or both are empty. A matching state concatenates exactly one neutral path; every neutral path has exactly one such pair. Cycle rejection in each half and across halves preserves every physical forest. Ordinary poles retain the exact complete neutral rows. The independent convolution and midpoint product census, paired-tag implementation, brute-force small controls, exact input hashes and actual search outcome are preserved. Diagnostic outcomes are not formal exclusions. Positive candidates require exact rational and physical checking, 48 actual permutations and Q orbits, stock official checker and same-bytes independent review.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# C96 tag-aware sparse exact cover\n\n230 actual candidate receipts reconciled from immutable Git bytes. Generation 60 had 435191 rows and 10236349 links, and ended BUDGET. The factorized catalogue must be byte-identical to that checkpoint. A tag-filtered count is the total live vertical row count minus the live rows of a previously selected half, and minus incompatible rows of the opposite half (retaining its matching tag). Cover and uncover update all three counts in inverse order. This is a logical removal for branching, not a new constraint; the row selection guard remains unchanged. The minimum compatible-column heuristic detects zero compatible counts without branching. Small controls compare every active filtered count with a literal vertical-list scan and compare solver results with brute-force subset enumeration. Exact degrees, physical acyclicity, independent rational replay and positive-candidate integration are unchanged. A budget or diagnostic exhaustion is not a formal exclusion.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -1253,7 +1297,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Factorize dense C96 pole at exact midpoint and search paired-tag cover")
+        git(research,"commit","-q","-m","Search C96 factorized cover with dynamically compatible tag cardinalities")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
