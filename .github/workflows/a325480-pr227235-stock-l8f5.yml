@@ -1,0 +1,107 @@
+name: A325480 prior PR227235 unchanged current stock check l8f5
+on:
+  push:
+    branches: ['swarm/problem-oeis-a325480']
+    paths:
+      - 'verification/a325480/session-l8f5/pr227235-stock/check.py'
+      - 'verification/a325480/session-l8f5/pr227235-stock/request.json'
+      - '.github/workflows/a325480-pr227235-stock-l8f5.yml'
+permissions:
+  contents: read
+jobs:
+  stock:
+    name: pr227235-stock
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      DRIVER: verification/a325480/session-l8f5/pr227235-stock
+      LEAN_NUM_THREADS: '1'
+      MALLOC_ARENA_MAX: '1'
+    steps:
+      - name: Reserve resources on the disposable hosted runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+          mkdir -p "$RUNNER_TEMP/result/setup"
+          test ! -e "$RUNNER_TEMP/a325480-pr227235-l8f5.swap"
+          sudo fallocate -l 16G "$RUNNER_TEMP/a325480-pr227235-l8f5.swap"
+          sudo chmod 600 "$RUNNER_TEMP/a325480-pr227235-l8f5.swap"
+          sudo mkswap "$RUNNER_TEMP/a325480-pr227235-l8f5.swap"
+          sudo swapon "$RUNNER_TEMP/a325480-pr227235-l8f5.swap"
+          free -h | tee "$RUNNER_TEMP/result/setup/memory-after-swap.txt"
+          df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/result/setup/disk-after-swap.txt"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/a325480/session-l8f5/pr227235-stock/
+            /.github/workflows/a325480-pr227235-stock-l8f5.yml
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c402d45437f2f11cb720807e8a6cdc48af5c9553
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /statements/oeis-a325480.lean
+            /reductions/oeis-a325480.R1.lean
+            /reductions/oeis-a325480.R1.H3.R2.lean
+            /reductions/oeis-a325480.R1.H3.R2.H3.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: adammcarter/open-math-agents
+          ref: 95ee8ce5dc032809b82a1ca01462551615ef1a80
+          path: author
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /proofs/oeis-a325480.R1.H3.R2.H3.R1.H2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the exact official Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o lean-pr227235.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean-pr227235.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean-pr227235.tar.zst
+          rm lean-pr227235.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore the genuine pinned Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee "$RUNNER_TEMP/result/setup/lean-version.txt"
+          lake exe cache get > "$RUNNER_TEMP/result/setup/mathlib-cache.log" 2>&1 || { tail -80 "$RUNNER_TEMP/result/setup/mathlib-cache.log"; exit 1; }
+      - name: Run the unchanged current stock checker on the original prior filing
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "driver/$DRIVER/check.py" "driver/$DRIVER/request.json" \
+            --upstream upstream --author author --formal formal --output "$RUNNER_TEMP/result"
+      - name: Retain actual checker verdict, sources, commands and resources
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a325480-pr227235-stock-l8f5-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/result/
+            driver/verification/a325480/session-l8f5/pr227235-stock/
+          retention-days: 30
+          if-no-files-found: error
