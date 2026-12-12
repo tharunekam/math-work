@@ -1,0 +1,884 @@
+{
+  "schema": "e107-unverified-namespace-closure-design-v1",
+  "session_id": "sess-20261211-2255-82f0",
+  "status": "UNVERIFIED_FUTURE_DESIGN",
+  "scope": "Read-only design for separate validation-only full-990 assembly copies",
+  "no_proof_copies_generated": true,
+  "no_lean_execution": true,
+  "no_ci_execution": true,
+  "no_git_mutation": true,
+  "no_full_990_claim": true,
+  "formal_acceptance": false,
+  "source_snapshot_commit": "b6e1c930043bbd5dbd883a7db46735e5ce6b2135",
+  "lean_source_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "frozen_input_bindings": [
+    {
+      "path": "e107-fullpacket-preflight-82f0/source-manifest.json",
+      "bytes": 72795,
+      "sha256": "d7aa54f2ded720e4b9a18b2f5042006c090507c97bbfa52a674ae83ff45aa1b6",
+      "git_blob": "cf4104b779a93cf57abd5cc91b1c66cc6ad5141a"
+    },
+    {
+      "path": "e107-fullpacket-preflight-82f0/source-audit.json",
+      "bytes": 225781,
+      "sha256": "d926274976560ec854e48a23cf7165249c354b6d527706fb6e380962b73171ce",
+      "git_blob": "5e21014fb4bbde0ad50a9350eaa9bb2577d15833"
+    },
+    {
+      "path": "e107-case373-preflight-82f0/staging-manifest.json",
+      "bytes": 1891,
+      "sha256": "5e6ab1c7346c501400f262cd6365bd493fe42ac78574e1516085864d36595b71",
+      "git_blob": "eee6866e4571b5c7caef2ff9639e3d14326befc3"
+    }
+  ],
+  "primary_sources": [
+    {
+      "path": "e107-closure-design-82f0/primary/Term.lean",
+      "bytes": 2600,
+      "sha256": "0d3047f9e1e3160a52eba27400b12eeab0ca9a08092e5bcd530f8ea2b87fa8fc",
+      "git_blob": "bde7a71b234a7d0e787614834662468bd68f3d06",
+      "repository": "leanprover/lean4",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "source_path": "src/Lean/Elab/Term.lean",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Elab/Term.lean",
+      "relevant_line_spans": [
+        [
+          18,
+          22
+        ]
+      ]
+    },
+    {
+      "path": "e107-closure-design-82f0/primary/DeclModifiers.lean",
+      "bytes": 15023,
+      "sha256": "9665a12a50dfb92b42f87759941bad09e9f7357f6042cd660c3795859c804749",
+      "git_blob": "21c664badcd7d886d2be79349e3f3c21476d3a81",
+      "repository": "leanprover/lean4",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "source_path": "src/Lean/Elab/DeclModifiers.lean",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Elab/DeclModifiers.lean",
+      "relevant_line_spans": [
+        [
+          239,
+          251
+        ],
+        [
+          263,
+          286
+        ],
+        [
+          326,
+          343
+        ]
+      ]
+    },
+    {
+      "path": "e107-closure-design-82f0/primary/ResolveName.lean",
+      "bytes": 30735,
+      "sha256": "29568f90bc8c5b713b7462096b94e898f30d0eca21119ae9abac695604615d13",
+      "git_blob": "b687cc6b3cb76fc6a2f6f726d494f46ea541614b",
+      "repository": "leanprover/lean4",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "source_path": "src/Lean/ResolveName.lean",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/ResolveName.lean",
+      "relevant_line_spans": [
+        [
+          118,
+          162
+        ],
+        [
+          194,
+          216
+        ]
+      ]
+    },
+    {
+      "path": "e107-closure-design-82f0/primary/Command.lean",
+      "bytes": 45177,
+      "sha256": "7d1c101e92c14da4a57f8a0ff64e8df82e28c13ef891a484e93643c3a34b2cda",
+      "git_blob": "593b92e505e09d437e0070bfd2af864709787de8",
+      "repository": "leanprover/lean4",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "source_path": "src/Lean/Parser/Command.lean",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Parser/Command.lean",
+      "relevant_line_spans": [
+        [
+          301,
+          318
+        ]
+      ]
+    }
+  ],
+  "corroborating_unpinned_manual": {
+    "url": "https://lean-lang.org/doc/reference/latest/Namespaces-and-Sections/",
+    "observed_sections": [
+      "6.1 Namespaces",
+      "6.1.1 Namespaces and Section Scopes"
+    ],
+    "use": "Explanatory only; exact compiler-source pin above controls this design review."
+  },
+  "representatives_read_completely": [
+    {
+      "path": "e107-fullpacket-preflight-82f0/representatives/leaf05.lean",
+      "bytes": 4055,
+      "sha256": "c093087b55ce511ad38788a0ae754a86954f798528a4646d8d6b716bebf80995",
+      "git_blob": "5ef275eadc7c9f0b6c3becd037224bd67933a19d",
+      "id": "leaf05",
+      "immutable_source_commit": "b6e1c930043bbd5dbd883a7db46735e5ce6b2135",
+      "immutable_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H2.R1.H3.lean",
+      "range_half_open": [
+        255,
+        256
+      ],
+      "imports": [
+        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1"
+      ],
+      "public_declarations": [
+        "OMA.solution"
+      ],
+      "private_definition_count": 2,
+      "scope_commands": [],
+      "root_qualified_tokens": 0,
+      "solution_mentions": 1,
+      "ordinary_credit_block_retained": true
+    },
+    {
+      "path": "e107-case373-preflight-82f0/originals/leaf12.lean",
+      "bytes": 463601,
+      "sha256": "d76b243f4889a26bd51231ddf533b7cc5aaf76307d7c519f688b40001a527bad",
+      "git_blob": "c297316d9e0a3be5e724e4fdae2e26352e58c01e",
+      "id": "leaf12",
+      "immutable_source_commit": "b6e1c930043bbd5dbd883a7db46735e5ce6b2135",
+      "immutable_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H2.R1.H3.lean",
+      "range_half_open": [
+        373,
+        376
+      ],
+      "imports": [
+        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1"
+      ],
+      "public_declarations": [
+        "OMA.solution"
+      ],
+      "private_definition_count": 71,
+      "scope_commands": [],
+      "root_qualified_tokens": 0,
+      "solution_mentions": 1,
+      "ordinary_credit_block_retained": true
+    }
+  ],
+  "metadata_coverage": {
+    "sources": 52,
+    "reducers": 16,
+    "leaf_solution_declarations": 36,
+    "provider_edges": 51,
+    "prior_exact_once_case_coverage": [
+      0,
+      990
+    ],
+    "all_36_leaf_bodies_reread_in_this_review": false
+  },
+  "findings": [
+    {
+      "topic": "Declaration naming",
+      "source": "DeclModifiers.mkDeclName",
+      "finding": "For a non-_root_ declaration, the complete syntactic name is appended to the current namespace. Thus OMA.solution under E107ClosureLeafXX receives the kernel declaration name E107ClosureLeafXX.OMA.solution.",
+      "status": "Pinned source inference; actual wrapped elaboration not run."
+    },
+    {
+      "topic": "Original canonical API references",
+      "source": "ResolveName.resolveUsingNamespace and resolveGlobalName",
+      "finding": "Resolution tests complete candidate declaration/alias names in successive surrounding namespaces, then the exact qualified global name. Creating E107ClosureLeafXX.OMA does not alone hide global OMA.R_... declarations. The inspected sources create no wrapper-local OMA.R_... declaration or alias that could intercept those references.",
+      "status": "Pinned source inference on two actual leaf patterns; all future copies still require independent exact-type checks."
+    },
+    {
+      "topic": "Private trace data",
+      "source": "DeclModifiers.applyVisibility and ResolveName.resolvePrivateName",
+      "finding": "The wrapper also changes the namespace used for each private table/block declaration. Unqualified uses can resolve through surrounding namespaces to the local private declarations. Their numeric data and proof tokens can remain byte-preserved, but original .olean objects cannot be reused as objects of the wrapped sources.",
+      "status": "Fresh module elaboration and independent kernel replay are mandatory."
+    },
+    {
+      "topic": "Module names versus namespaces",
+      "source": "Lean manual section6.1 plus explicit declaration naming implementation",
+      "finding": "Distinct module paths and distinct namespace labels are separate requirements. Keep original imports outside the wrapper and route them to the same hash-pinned canonical/introduced reducer modules; give each validation-only leaf a unique module path and unique E107ClosureLeafXX namespace."
+    },
+    {
+      "topic": "Full proof composition",
+      "source": "Frozen source manifest and prior source audit",
+      "finding": "The 36 predicted unique leaf exports can supply the 51 audited provider edges through 11 intermediate reducers, four quadrant reducers and the root reducer. Reducer public names are already distinct. The final result must explicitly check the original canonical H2 with no unfilled range premises.",
+      "status": "Composition design only; no final term generated or checked."
+    }
+  ],
+  "assembly_boundary": {
+    "reducers_unchanged": true,
+    "root_main": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main",
+    "exact_final_target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2",
+    "planned_unique_leaf_exports": [
+      {
+        "id": "leaf00",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H1.R1.H1.lean",
+        "original_sha256": "a2f15a6ee727bf5e7c4d5054dc0159279ce3c7237cabbbd84ba52b9e0134d40a",
+        "original_git_blob": "9bbe9ec06a1d7749ddcde90313828e8ceb02f82c",
+        "original_bytes": 489169,
+        "range_half_open": [
+          0,
+          101
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H1_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H1_R1.H1",
+        "proposed_namespace": "E107ClosureLeaf00",
+        "predicted_export": "E107ClosureLeaf00.OMA.solution"
+      },
+      {
+        "id": "leaf01",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H1.R1.H2.lean",
+        "original_sha256": "ed03fb2a767b504809f95f0cfb56398429da0243ff873dfd0238691ff5a2e328",
+        "original_git_blob": "4cc084de662a214a1686de872706e75ef62fb146",
+        "original_bytes": 484566,
+        "range_half_open": [
+          101,
+          133
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H1_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H1_R1.H2",
+        "proposed_namespace": "E107ClosureLeaf01",
+        "predicted_export": "E107ClosureLeaf01.OMA.solution"
+      },
+      {
+        "id": "leaf02",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H1.R1.H3.lean",
+        "original_sha256": "069e73903c01590641454653228638d94f62cd308441d21a9aa8d74bff7afebc",
+        "original_git_blob": "0cce11dc289d3db4c24c0e5527490cc36f262070",
+        "original_bytes": 470271,
+        "range_half_open": [
+          133,
+          163
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H1_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H1_R1.H3",
+        "proposed_namespace": "E107ClosureLeaf02",
+        "predicted_export": "E107ClosureLeaf02.OMA.solution"
+      },
+      {
+        "id": "leaf03",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H2.R1.H1.lean",
+        "original_sha256": "be871793c46edc623a26a6824b88e6453ccbfc3ce010b68749566326d63d58e5",
+        "original_git_blob": "5b040ff054f35cd339f8ed28b3c1c846c787840e",
+        "original_bytes": 459083,
+        "range_half_open": [
+          163,
+          222
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H1",
+        "proposed_namespace": "E107ClosureLeaf03",
+        "predicted_export": "E107ClosureLeaf03.OMA.solution"
+      },
+      {
+        "id": "leaf04",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H2.R1.H2.lean",
+        "original_sha256": "fa16ab7979690665b54c0d0523ebe0ad39c0846feb53ecc6d7de45886e60f2cc",
+        "original_git_blob": "26bd178442e8ec732a86f071e2ebb8c830f05105",
+        "original_bytes": 491290,
+        "range_half_open": [
+          222,
+          255
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H2",
+        "proposed_namespace": "E107ClosureLeaf04",
+        "predicted_export": "E107ClosureLeaf04.OMA.solution"
+      },
+      {
+        "id": "leaf05",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H2.R1.H3.lean",
+        "original_sha256": "c093087b55ce511ad38788a0ae754a86954f798528a4646d8d6b716bebf80995",
+        "original_git_blob": "5ef275eadc7c9f0b6c3becd037224bd67933a19d",
+        "original_bytes": 4055,
+        "range_half_open": [
+          255,
+          256
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H3",
+        "proposed_namespace": "E107ClosureLeaf05",
+        "predicted_export": "E107ClosureLeaf05.OMA.solution"
+      },
+      {
+        "id": "leaf06",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H1.lean",
+        "original_sha256": "2b1f96b6047a4d5ac0aa546f1b0d6f74806e43414980c16448b87b17b2473b7c",
+        "original_git_blob": "7fab6bd0c6cccc6223b2e003a6580c2b7c4b6856",
+        "original_bytes": 482323,
+        "range_half_open": [
+          256,
+          292
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H1",
+        "proposed_namespace": "E107ClosureLeaf06",
+        "predicted_export": "E107ClosureLeaf06.OMA.solution"
+      },
+      {
+        "id": "leaf07",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H2.lean",
+        "original_sha256": "7c7166e97c88baf69d664e864f89e47be48f34444bdab2b54c595c651fe25404",
+        "original_git_blob": "2522023d3fd1523adfbc8f618a9b6f4848b29f1f",
+        "original_bytes": 455097,
+        "range_half_open": [
+          292,
+          312
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H2",
+        "proposed_namespace": "E107ClosureLeaf07",
+        "predicted_export": "E107ClosureLeaf07.OMA.solution"
+      },
+      {
+        "id": "leaf08",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H3.lean",
+        "original_sha256": "35a719be98ed3ea411a5e1d63d050d1b69bec1160720c008ba2dcb4f3b249790",
+        "original_git_blob": "5a3036e60da0e60f7d9829691d3aa36acfd6a48a",
+        "original_bytes": 466073,
+        "range_half_open": [
+          312,
+          360
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H3",
+        "proposed_namespace": "E107ClosureLeaf08",
+        "predicted_export": "E107ClosureLeaf08.OMA.solution"
+      },
+      {
+        "id": "leaf09",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H4.lean",
+        "original_sha256": "874d6b30ec0aae4ac20e7b945af459db320b326913612424596d1c1b5a0f54eb",
+        "original_git_blob": "3c076fcde930a499e5076c96ef67a713eb8a818b",
+        "original_bytes": 424881,
+        "range_half_open": [
+          360,
+          366
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H4",
+        "proposed_namespace": "E107ClosureLeaf09",
+        "predicted_export": "E107ClosureLeaf09.OMA.solution"
+      },
+      {
+        "id": "leaf10",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H2.R1.H1.lean",
+        "original_sha256": "58128f8e09503021dcb7717d96f89975b46193b64fa0f7e04ff4bb12444765a4",
+        "original_git_blob": "62a1912932483d390014116fe785a45ce2a48c05",
+        "original_bytes": 453611,
+        "range_half_open": [
+          366,
+          371
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H1",
+        "proposed_namespace": "E107ClosureLeaf10",
+        "predicted_export": "E107ClosureLeaf10.OMA.solution"
+      },
+      {
+        "id": "leaf11",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H2.R1.H2.lean",
+        "original_sha256": "5ac363ea6858c6a430f01909df5ea9701a25f439a048c38fd1c7f9fbfe29e3f9",
+        "original_git_blob": "92b8bf1575c6bd18675dcf56b4c50e292a55db8b",
+        "original_bytes": 241084,
+        "range_half_open": [
+          371,
+          373
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H2",
+        "proposed_namespace": "E107ClosureLeaf11",
+        "predicted_export": "E107ClosureLeaf11.OMA.solution"
+      },
+      {
+        "id": "leaf12",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H2.R1.H3.lean",
+        "original_sha256": "d76b243f4889a26bd51231ddf533b7cc5aaf76307d7c519f688b40001a527bad",
+        "original_git_blob": "c297316d9e0a3be5e724e4fdae2e26352e58c01e",
+        "original_bytes": 463601,
+        "range_half_open": [
+          373,
+          376
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H3",
+        "proposed_namespace": "E107ClosureLeaf12",
+        "predicted_export": "E107ClosureLeaf12.OMA.solution"
+      },
+      {
+        "id": "leaf13",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H3.R1.H1.lean",
+        "original_sha256": "5cd062aa7f58bbbd12ca775709e673cf5396cc781672cd33f4d742fc91ce65b0",
+        "original_git_blob": "00be8d9af0f75b09a79d9066031aeebef8e494ac",
+        "original_bytes": 483624,
+        "range_half_open": [
+          376,
+          387
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H3_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H3_R1.H1",
+        "proposed_namespace": "E107ClosureLeaf13",
+        "predicted_export": "E107ClosureLeaf13.OMA.solution"
+      },
+      {
+        "id": "leaf14",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H3.R1.H2.lean",
+        "original_sha256": "a6f61a9883efcfca9d95075c231ff868afa3fea3f203a2c83fe723ee406cc5a0",
+        "original_git_blob": "077b8d1295e224231cf3b0ef17f1765fa389c95b",
+        "original_bytes": 482410,
+        "range_half_open": [
+          387,
+          416
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H3_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H3_R1.H2",
+        "proposed_namespace": "E107ClosureLeaf14",
+        "predicted_export": "E107ClosureLeaf14.OMA.solution"
+      },
+      {
+        "id": "leaf15",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H3.R1.H3.lean",
+        "original_sha256": "5fadfe9e744af5cd99969af3ebc072c71931d5f5c7cd9dfee29224a5101d1672",
+        "original_git_blob": "560e7aca979955ac70aa0c6951fd6232a2b8046e",
+        "original_bytes": 492344,
+        "range_half_open": [
+          416,
+          434
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H3_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H3_R1.H3",
+        "proposed_namespace": "E107ClosureLeaf15",
+        "predicted_export": "E107ClosureLeaf15.OMA.solution"
+      },
+      {
+        "id": "leaf16",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H4.R1.H1.lean",
+        "original_sha256": "8b42bbea1840e312c44f91f3f20d9d6dbb3f9f9b8bdd229adba91260d2e84106",
+        "original_git_blob": "1bb5005f9ae0c5ef0e790c64595ed38dcd8abc55",
+        "original_bytes": 477775,
+        "range_half_open": [
+          434,
+          475
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H4_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H4_R1.H1",
+        "proposed_namespace": "E107ClosureLeaf16",
+        "predicted_export": "E107ClosureLeaf16.OMA.solution"
+      },
+      {
+        "id": "leaf17",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H4.R1.H2.lean",
+        "original_sha256": "1e065e895adbca3f114617f19bed396b514928d5c90ea46885db47fac7da19b6",
+        "original_git_blob": "d7087b133b5f09a222bfaca83211be8b05c72758",
+        "original_bytes": 481667,
+        "range_half_open": [
+          475,
+          502
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H4_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H4_R1.H2",
+        "proposed_namespace": "E107ClosureLeaf17",
+        "predicted_export": "E107ClosureLeaf17.OMA.solution"
+      },
+      {
+        "id": "leaf18",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H4.R1.H3.lean",
+        "original_sha256": "272f550678836d497524d9fefc71eadb22dc44944b20ec0fe39352532024afdc",
+        "original_git_blob": "3dd8c031a72292de40997d8d97c687bf46112469",
+        "original_bytes": 70560,
+        "range_half_open": [
+          502,
+          512
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H4_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H4_R1.H3",
+        "proposed_namespace": "E107ClosureLeaf18",
+        "predicted_export": "E107ClosureLeaf18.OMA.solution"
+      },
+      {
+        "id": "leaf19",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H1.R1.H1.lean",
+        "original_sha256": "ccffd832f525996447012ff6d1db5e720badc75a0a4afa46756deb4faad4392b",
+        "original_git_blob": "15bbd37fa91b34e7b838d9d97f086eb8c519bb72",
+        "original_bytes": 487918,
+        "range_half_open": [
+          512,
+          604
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H1",
+        "proposed_namespace": "E107ClosureLeaf19",
+        "predicted_export": "E107ClosureLeaf19.OMA.solution"
+      },
+      {
+        "id": "leaf20",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H1.R1.H2.lean",
+        "original_sha256": "96f5581c2fe400888abe3c60758c1ec59480ed6445bd309192e8cd5c595f1b93",
+        "original_git_blob": "6051429cc35581c3ee92b77ea18c202c785e3497",
+        "original_bytes": 458562,
+        "range_half_open": [
+          604,
+          612
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H2",
+        "proposed_namespace": "E107ClosureLeaf20",
+        "predicted_export": "E107ClosureLeaf20.OMA.solution"
+      },
+      {
+        "id": "leaf21",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H1.R1.H3.lean",
+        "original_sha256": "062a72240545e4acdbf6e69dc54f994d69a36bbb8b33677ec525cf8fc1bb89a9",
+        "original_git_blob": "54ac140af253eea1cbc3038e1a5561e766389903",
+        "original_bytes": 484303,
+        "range_half_open": [
+          612,
+          622
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H3",
+        "proposed_namespace": "E107ClosureLeaf21",
+        "predicted_export": "E107ClosureLeaf21.OMA.solution"
+      },
+      {
+        "id": "leaf22",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H1.R1.H4.lean",
+        "original_sha256": "dec9d32d9ecc431cfa1ed8c4de9ab2b9cb1ae7eb44a1bf321e45c169b5484a4c",
+        "original_git_blob": "9d68500e73ed9749c159f50a740b529d34551748",
+        "original_bytes": 481683,
+        "range_half_open": [
+          622,
+          657
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H4",
+        "proposed_namespace": "E107ClosureLeaf22",
+        "predicted_export": "E107ClosureLeaf22.OMA.solution"
+      },
+      {
+        "id": "leaf23",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H2.R1.H1.lean",
+        "original_sha256": "d4a429dad8c0d75cabc0ed66b7ffe2d462c2a6e83afdfa81a5152c7897a9cc39",
+        "original_git_blob": "0ac8887e62d0e6f6570531d4b42668affbb7a285",
+        "original_bytes": 464355,
+        "range_half_open": [
+          657,
+          671
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H2_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H2_R1.H1",
+        "proposed_namespace": "E107ClosureLeaf23",
+        "predicted_export": "E107ClosureLeaf23.OMA.solution"
+      },
+      {
+        "id": "leaf24",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H2.R1.H2.lean",
+        "original_sha256": "259ed32b4eec50ca1e804c20e9828ebcd3e132135b9a7f605ea355e9770c6aa7",
+        "original_git_blob": "6ad2366e4868bc3137b50a231922c9dd5c54ee72",
+        "original_bytes": 488132,
+        "range_half_open": [
+          671,
+          682
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H2_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H2_R1.H2",
+        "proposed_namespace": "E107ClosureLeaf24",
+        "predicted_export": "E107ClosureLeaf24.OMA.solution"
+      },
+      {
+        "id": "leaf25",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H2.R1.H3.lean",
+        "original_sha256": "a8b46bec1baa60540b132d768722a1168c34d9de3d3b7c8cf6d56c3c443252f7",
+        "original_git_blob": "55de6b03ca9d132656bd4e6323f433815c30f855",
+        "original_bytes": 450686,
+        "range_half_open": [
+          682,
+          702
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H2_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H2_R1.H3",
+        "proposed_namespace": "E107ClosureLeaf25",
+        "predicted_export": "E107ClosureLeaf25.OMA.solution"
+      },
+      {
+        "id": "leaf26",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H2.R1.H4.lean",
+        "original_sha256": "aee58f859a305526cdb946046b19281b00db2cfc7837c28dc348f839b0eaae3b",
+        "original_git_blob": "02941f840d866489ca132dd8bfdfc0e58367372f",
+        "original_bytes": 491293,
+        "range_half_open": [
+          702,
+          716
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H2_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H2_R1.H4",
+        "proposed_namespace": "E107ClosureLeaf26",
+        "predicted_export": "E107ClosureLeaf26.OMA.solution"
+      },
+      {
+        "id": "leaf27",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H3.R1.H1.lean",
+        "original_sha256": "17a5be76ac0d4691df3c734284fbe19ea6b138ed5d0054f7cb22c91e315edb0c",
+        "original_git_blob": "aad85e8301eef3e9dba88fb32c5d5670f8058ebb",
+        "original_bytes": 467001,
+        "range_half_open": [
+          716,
+          730
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H3_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H3_R1.H1",
+        "proposed_namespace": "E107ClosureLeaf27",
+        "predicted_export": "E107ClosureLeaf27.OMA.solution"
+      },
+      {
+        "id": "leaf28",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H3.R1.H2.lean",
+        "original_sha256": "60be2435946c9ce768caf8546f8dcb9d35abba06566426e4ba50b5a4b19f9e69",
+        "original_git_blob": "0214c779162088ae12d68dcef87354197ce8c7bf",
+        "original_bytes": 491936,
+        "range_half_open": [
+          730,
+          743
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H3_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H3_R1.H2",
+        "proposed_namespace": "E107ClosureLeaf28",
+        "predicted_export": "E107ClosureLeaf28.OMA.solution"
+      },
+      {
+        "id": "leaf29",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H3.R1.H3.lean",
+        "original_sha256": "2087711f234cd637cfb9f53770d1c22fceb4f0f75a337fbdb1356b039429bf78",
+        "original_git_blob": "ff9b0f6637345b2648e848fd5d325a4fe465b1f4",
+        "original_bytes": 127570,
+        "range_half_open": [
+          743,
+          768
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H3_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H3_R1.H3",
+        "proposed_namespace": "E107ClosureLeaf29",
+        "predicted_export": "E107ClosureLeaf29.OMA.solution"
+      },
+      {
+        "id": "leaf30",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H4.R2.H1.R1.H1.lean",
+        "original_sha256": "8007e23e4298524427958fa56413ea12eed0cea1d0af1df91dd5fd53ffeee858",
+        "original_git_blob": "3d39bc71211cfd62f811df9c87db3ddb2923961f",
+        "original_bytes": 462566,
+        "range_half_open": [
+          768,
+          793
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H4_R2_H1_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H4_R2_H1_R1.H1",
+        "proposed_namespace": "E107ClosureLeaf30",
+        "predicted_export": "E107ClosureLeaf30.OMA.solution"
+      },
+      {
+        "id": "leaf31",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H4.R2.H1.R1.H2.lean",
+        "original_sha256": "fe82101d22c8c70e4e3ba4354b22ac62203b8ebf69a5874f94e466858ca95117",
+        "original_git_blob": "a94f112d5465e4e9e58a523eac65dd4fd986267e",
+        "original_bytes": 485331,
+        "range_half_open": [
+          793,
+          823
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H4_R2_H1_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H4_R2_H1_R1.H2",
+        "proposed_namespace": "E107ClosureLeaf31",
+        "predicted_export": "E107ClosureLeaf31.OMA.solution"
+      },
+      {
+        "id": "leaf32",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H4.R2.H1.R1.H3.lean",
+        "original_sha256": "427518d09317865b2c5ff3aea3f306149c38a6c0d16ac76189d91abfbf196270",
+        "original_git_blob": "b145df6fe0c4cb7c2a4ad1c5656509a780296e0f",
+        "original_bytes": 464743,
+        "range_half_open": [
+          823,
+          883
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H4_R2_H1_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H4_R2_H1_R1.H3",
+        "proposed_namespace": "E107ClosureLeaf32",
+        "predicted_export": "E107ClosureLeaf32.OMA.solution"
+      },
+      {
+        "id": "leaf33",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H4.R2.H2.R1.H1.lean",
+        "original_sha256": "4fda4be3b43b1addf48e336fe8a3bda546a6953d077dff80b006cd12bb264d08",
+        "original_git_blob": "4741c926ba2f7c4a8381dd070a57307ddd4dc6bf",
+        "original_bytes": 458001,
+        "range_half_open": [
+          883,
+          940
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H4_R2_H2_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H4_R2_H2_R1.H1",
+        "proposed_namespace": "E107ClosureLeaf33",
+        "predicted_export": "E107ClosureLeaf33.OMA.solution"
+      },
+      {
+        "id": "leaf34",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H4.R2.H2.R1.H2.lean",
+        "original_sha256": "fc4a1c3e33ea99e47a404ecf196b462a1892fa8d9268f1f4da4431fb0d32a306",
+        "original_git_blob": "56c9086e60a6147cdd623e4f74e3aa80b1a434b9",
+        "original_bytes": 493034,
+        "range_half_open": [
+          940,
+          957
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H4_R2_H2_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H4_R2_H2_R1.H2",
+        "proposed_namespace": "E107ClosureLeaf34",
+        "predicted_export": "E107ClosureLeaf34.OMA.solution"
+      },
+      {
+        "id": "leaf35",
+        "original_source_path": "lemmas/E107CanonicalPacketN2xr/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H4.R2.H2.R1.H3.lean",
+        "original_sha256": "22fc77dd8edaf929322f74007d55da684b763b9b19d567873e6034c4265a19d5",
+        "original_git_blob": "3653964d93108b050bbf8c681f3c08599e224398",
+        "original_bytes": 260199,
+        "range_half_open": [
+          957,
+          990
+        ],
+        "unchanged_imports": [
+          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H4_R2_H2_R1"
+        ],
+        "unchanged_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H4_R2_H2_R1.H3",
+        "proposed_namespace": "E107ClosureLeaf35",
+        "predicted_export": "E107ClosureLeaf35.OMA.solution"
+      }
+    ],
+    "original_stock_checks_replaced": false,
+    "global_OMA_solution_must_not_be_exported_by_wrapped_leaf_modules": true
+  },
+  "future_copy_rules": [
+    "Use an exact independently bound original or separately reviewed module-documentation-only copy. Preserve the complete original import prefix and attribution text.",
+    "Insert only a fresh namespace command before the first original declaration and its matching end after the last declaration; record exact insertion offsets and inverse byte equality. Do not wrap imports or silently qualify/rewrite original proof identifiers.",
+    "Existing ordinary /- credit comments still need the separately reviewed module-documentation treatment before warnings-as-errors. The namespace wrapper is not a substitute for that fix.",
+    "Do not import any unwrapped OMA.solution leaf into the validation-only combined closure; original stock-check modules remain isolated and unchanged.",
+    "Keep all private data, options, theorem statements, tactics and actual decide +kernel calls byte-identical modulo the reviewed namespace/doc insertion envelope.",
+    "If any actual source uses _root_.OMA.solution, namespace/section commands, aliases, local instances or name-sensitive elaboration not present in these representatives, stop and review that exact source rather than generalize this inference."
+  ],
+  "required_future_gates": [
+    "Fresh scope ownership and independent review of each copy transform before any source generation or CI.",
+    "Preserve the original isolated stock checks on all exact target files, canonical ancestor identities, runtime/checker pins, and native resource limits.",
+    "Strictly compile every wrapped source under its new unique module path, then run a fresh independent kernel replay against the exact introduced/canonical ancestor closure.",
+    "Check every unique leaf export against its exact original public target type and audit its actual axioms; do not treat an unchanged textual theorem type as sufficient name-resolution evidence.",
+    "Check import/coverage metadata: all52 sources, all51 provider edges, all36 disjoint leaf intervals and indices0through989 exactly once; all16 reducer main types must agree with the provider mapping.",
+    "Freshly compile/kernel-check the assembled final theorem, independently check the exact original canonical H2, and audit the final theorem axioms. No residual range/core/donor assumptions may remain.",
+    "Treat stock publication size/runtime and single-file packaging as separate unresolved constraints; modular research acceptance would not itself be a registered stock verdict."
+  ],
+  "smallest_smoke_design": {
+    "first_stage": "After the separately claimed Case255 gate passes, one validation-only wrapper of leaf05 can test exact naming and unchanged canonical API/private data resolution against its actual parent type.",
+    "second_stage": "A collision-discharge test needs a second distinct wrapped leaf and a fresh module importing both; compile both original targets in their own stock contexts first. Do not infer simultaneous import success from a single wrapper.",
+    "smallest_two_from_metadata": [
+      {
+        "id": "leaf05",
+        "range_half_open": [
+          255,
+          256
+        ],
+        "bytes": 4055,
+        "source_sha256": "c093087b55ce511ad38788a0ae754a86954f798528a4646d8d6b716bebf80995"
+      },
+      {
+        "id": "leaf18",
+        "range_half_open": [
+          502,
+          512
+        ],
+        "bytes": 70560,
+        "source_sha256": "272f550678836d497524d9fefc71eadb22dc44944b20ec0fe39352532024afdc"
+      }
+    ],
+    "total_original_leaf_bytes_for_metadata_pair": 74615,
+    "second_smallest_body_inspected": false,
+    "no_smoke_claim_or_source_or_job_created": true
+  },
+  "limitations": [
+    "This review proves neither a wrapped leaf nor any new case. It predicts name resolution from the exact pinned implementation and two original source bodies.",
+    "The all36 export-name fact comes from already authenticated source metadata; this bounded pass did not download or reread17.2MB of sources.",
+    "All36 new module objects must be regenerated. Source-text preservation does not imply byte-identical proof terms or formal acceptance.",
+    "Total elaboration, kernel replay, import memory, final-assembly time and stock publication size remain unmeasured."
+  ],
+  "credits": "All original attribution blocks remain untouched. Original source freeze/packaging n2xr/l8f5 and W9061580/W9061629, b95b,92ea,a639,3823,7759 plus every credited selection/classification/solver/resolution/certificate contributor retain credit."
+}
