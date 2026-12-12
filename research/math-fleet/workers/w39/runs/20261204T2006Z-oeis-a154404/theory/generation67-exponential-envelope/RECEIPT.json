@@ -1,0 +1,60 @@
+{
+  "generation": 67,
+  "run_id": "w39-recovery-20261212t2306z",
+  "claim_commit": "be8db5f9ae27315eae94f92569c7e412619f5b85",
+  "heartbeat_commit": "f5c3f57a5b091a2e447590cf8acf03586db800b7",
+  "parent": "87dbfba2c9e49832159cb794a8e53765eaa710b1",
+  "scope": "Written uniform exponential moment for Fibonacci-shift singular weights; logarithmic maximum envelope and stronger period filter in the simultaneous protected-prefix theorem; not full A154404",
+  "prior_dependencies": [
+    "4d57ef450ac90f1154b185a33119b0a139c971ec",
+    "fef8aca00a0ab16f4b160afbc6fa0b9628482e15",
+    "8018ee623592ef9d0e2e542a78578a81a716e56f",
+    "c046a0cfe7d5ca8bbf7369faaa67941b43a299c6",
+    "ed10c69a27ec119a77cf90427bcde87fdefbd42f"
+  ],
+  "conclusions": {
+    "moment": "There exist lambda,C>0 with sum_{s in E} exp(lambda w(u-F_s))/Y <= C, uniformly when log(2+|u-F_s|)=O(Y), zero differences removed.",
+    "maximum": "sum W/Y <= O(T min(U,1+log r)); U=loglog X, Z=log U",
+    "second_regime": "T log(2T min(U,1+log r)) <= c_alpha Z^2; r<=exp(U^alpha)",
+    "first_regime": "T<=cZ, r<=(log X)^(b exp(-KT)/3); eta=U^(-A0)",
+    "stronger_period": "P(q)>q^(5/12); rejected weighted supply O(H Q^(-1/6)/log Q)",
+    "prefix_scope": "Near-purity on each protected prime translate; O(eta) represented fraction on either refined parity progression; no conclusion about later Catalan rows"
+  },
+  "source_checks": [
+    "Lagarias--Odlyzko p.5 equations (1.6)-(1.8), rendered page image",
+    "Montgomery--Vaughan large sieve p.120 Corollary 1, rendered page image",
+    "Drappeau--Fiorilli 10.1112/tlm3.12030 Thm 1.2 and (1.4), HTML"
+  ],
+  "regression": {
+    "command": "python3 regression.py > regression.log",
+    "exit_code": 0,
+    "scope": "exact finite Fraction arithmetic, truncated primes <=127 and degree 4 exponential polynomial",
+    "primes": 30,
+    "period_states": 2300,
+    "increments": 18042,
+    "jensen": 5,
+    "maxima": 2044,
+    "period_count": 4650,
+    "row_moments": 155,
+    "telescopes": 12524,
+    "sha256": {
+      "regression.py": "8552fda0593d4f8ac94fb3326bc32d8c9a2bb4bc868dee2d5e5cb66b5d9451b4",
+      "regression.log": "eef2a362dbb05b503d0ff0cff5ca4dc50fd3657e8cea152ec18c9440f6f06574"
+    },
+    "status": "PASS"
+  },
+  "git_blobs": {
+    "README.md": "0b332b11f442ba571cfdcf9060a46d41b07342a0",
+    "regression.py": "3e1112cc6dbca14351c5b082fabcf1191c4b682b",
+    "regression.log": "0ba46e7b4253d0f814e66043c963fdef8569c5b4"
+  },
+  "review_note": "Corrected the g65 factor-two typo for the number of targets in a parity-refined half-window: X/(4M)+O(1), not X/(2M)+O(1); no asymptotic conclusion changes.",
+  "limitations": [
+    "New moment argument is written, not Lean checked or independently externally reviewed.",
+    "Weighted splitting-prime supply and its analytic dependencies are inherited from g65; finite regressions do not certify asymptotics or prime distribution.",
+    "No universal positivity or counterexample."
+  ],
+  "root_proved": false,
+  "lean_verified": false,
+  "independent_external_review": false
+}
