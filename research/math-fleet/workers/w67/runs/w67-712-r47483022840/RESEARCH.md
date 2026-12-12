@@ -757,3 +757,12 @@ Generation seven renewed at b23bce686795d6fd82f70921e62480870d7845f5, authoritat
 [Native receipt](verification/receipts/hosted-48900379753-common-core-success-20261212.json): official success run 48900379753 job 150389599761, artifact 16584295384. Five standard-axiom exports, one compiled module, zero compile/audit exits, no compiler diagnostics; actual ZIP, nested tar, olean and immutable request Git hash independently checked. Five historical lower and four foreground logs recovered; three historical failing pins differ from live repairs. No new confirmed live failure, no new core credit, prior historical 85/93 and 522/624 not recounted. No local Lean/Lake/Elan or checkout. No new native candidate in this checkpoint.
 
 Generation seven renewed at 63e2edc5ce4f28e52ca2aba3db8f872dd800c7ba; registry 63e2edc5ce4f28e52ca2aba3db8f872dd800c7ba revision 6406, expires 2026-12-12T02:16:50Z. Foreground checkpoint preserved. Root IN_PROGRESS; no exact root proof or upstream PR.
+
+
+## December 12 exact five-repair threshold
+
+[Proof](computations/higher-rank-link-extension/occupancy-five-repair-threshold-20261212.md), [replay](computations/higher-rank-link-extension/occupancy-five-repair-threshold-20261212.js), [receipt](computations/higher-rank-link-extension/occupancy-five-repair-threshold-20261212-receipt.json), commit 6b1e212caf689845851bb187da336f47e8cb0763. Five repairs suffice iff q>=ceil(9r/4) in the restricted q=k+2 equal-fibre model; exact five when q<ceil(5r/2). Pairwise-intersecting complementary triple supports classify all possibilities. Degree-four nine-label block with compatible residual blocks gives exact integer construction. 1024 subfamilies checked, 76 admissible; 78 witnesses, 439147 pair checks. Restricted bounds d(5,3)>=180/343, d(7,4)>=968/2187, d(10,5)>=3935/10368. No unrestricted optimum or catalogue record claim.
+
+Prior common-core run 48900379753 job 150389599761 success rechecked; artifact 16584295384 API digest and historical/live source/request pins match prior receipt. Five designated lower and four foreground logs retrieved. Three historical failed source pins differ from current repairs. No new native credit or request. No local Lean/Lake/Elan or checkout, archive not redownloaded, core count not recounted.
+
+Generation seven renewed at 2cdb10f15f33e9d577ed65a03f8d74725cf9140b, authoritative registry d60cf7f4b314c3ba955e639b0b7753d5d64c9f30 revision 6426, expires 2026-12-12T03:16:50Z. Foreground checkpoint unchanged in registry. Root IN_PROGRESS; no exact root proof or upstream PR.
