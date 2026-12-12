@@ -59,7 +59,9 @@ theorem cover_rank_separator_iff (E : α → α → Prop) (A : Finset α)
       · exact (Finset.disjoint_left.mp hd) h hb
   · rintro ⟨Z, hZ, hk, he⟩
     have hd : Disjoint (A \ reach Z) (reach Z) := by
-      exact Finset.disjoint_left.mpr (fun ha hb => (Finset.mem_sdiff.mp ha).2 hb)
+      apply Finset.disjoint_left.mpr
+      intro a ha hb
+      exact (Finset.mem_sdiff.mp ha).2 hb
     refine ⟨A \ reach Z, ?_, (complement_cover_iff E A (reach Z) (hReach Z)).mpr he,
       le_trans (hcut _ Z hd) hk⟩
     intro a ha
@@ -87,7 +89,7 @@ theorem source_subset_edge (E : α → α → Prop) (A U S : Finset α)
     intro a ha
     exact hUA (Finset.mem_sdiff.mp ha).1
   have hcard : (U \ S).card = delta := by
-    rw [Finset.card_sdiff hSU]
+    rw [Finset.card_sdiff, Finset.inter_eq_left.mpr hSU]
     omega
   by_contra hn
   apply hforbid (U \ S) hsub (by omega)
