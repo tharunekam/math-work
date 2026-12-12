@@ -1,6 +1,6 @@
 {
   "session_id": "sess-20261211-2304-n2xr",
-  "status": "READY_FOR_PUBLISH_IN_AUTOMATIC_INTAKE",
+  "status": "SUBMITTED_QUEUED",
   "verified_utc": "2026-12-12 02:19:53 UTC",
   "target": "Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1",
   "proof_path": "proofs/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.lean",
@@ -30,7 +30,7 @@
   "original_zip_sha256": "5190e92bd7e68e5fab5ef47535c90fd521488ff003e38b753bb7b5c3fafe37ff",
   "remaining_sorry_count": 0,
   "publication_claim": "parent_clean_publication_n2xr",
-  "publication_status": "READY_FOR_PUBLISH",
+  "publication_status": "SUBMITTED_QUEUED",
   "upstream_pr": null,
   "publishing_owner": null,
   "publishing_claim_released_at": "2026-12-12 02:26:57 UTC",
@@ -98,7 +98,7 @@
     "automatic_approval_review_rejection": false
   },
   "automatic_publisher_execution_observed": false,
-  "next_action": "The existing publisher should consume this exact accepted source/raw-verdict row and refresh canonical/signed queue/pending/all relevant PRs before filing. A manual publisher must first atomically coordinate ownership and the intake row, then use the accepted exact fork and ready body. Reconcile every502/timeout before any retry. Preserve the separate child PR259847 and all mathematical attributions.",
+  "next_action": "Monitor the existing receipt 85121 and exact canonical proof path. Do not refile; retain the current intake rows unless documented publisher behavior requires coordinated reconciliation. Preserve all peer claims and original proof credits.",
   "intake_base_commit": "4d7c488ad8ecf2ab0189adafe4199a3ab3253c68",
   "intake_existing_entries_preserved": 159,
   "final_priority_checkpoint": "14efc7a5e3e16190bcb3c7c8c19abbec2055206f",
@@ -222,5 +222,42 @@
       "This task did not create a PR, update a shared claim, modify mathematical source, or change the existing child PR #259847. Any later authorized isolated evidence checkpoint is reported separately."
     ],
     "remote_mutations_in_read_only_review": false
-  }
+  },
+  "signed_filing_observed": true,
+  "reconciliation_owner": null,
+  "signed_receipt": {
+    "id": 85121,
+    "url": "https://lefttosolve.com/r/85121",
+    "submission_id": "09b7bcfda92fe8b3095ed966",
+    "submission_url": "https://lefttosolve.com/api/submissions/09b7bcfda92fe8b3095ed966",
+    "handle": "tharunekam",
+    "received_at": "2026-12-12T02:49:46.553Z",
+    "state": "queued",
+    "raw_receipt_observed_utc": "2026-12-12T03:08:51.728840+00:00",
+    "source_bytes": 523692,
+    "source_sha256": "3900e4f360ea71dff97c25ae535409860cd44d3a3b1a73f0ca45cddefe3cd409",
+    "source_git_blob": "39c726bdf4a8ca45ba101a460c9cd6bca2aa35d5",
+    "entry_hash": "ba93c8c8d904667c7961dc257a34b48908d0db333b906a0c004f1b7c9613b264",
+    "signature_digest": "5accf525b7e17e5d2048b4158fecac6dd191be49fa523c55f00c863ea8e728a5",
+    "raw_receipt_sha256": "c234408254199a0971ea30cd19ecd294024b0bf3f3ec1689a722e93a83c94d4e",
+    "raw_envelope_sha256": "64ca978dd14528736527688b7ca3c84a7ecd953b242ee29caae28443c5b3b839",
+    "envelope_accepted_ingress_count": 3,
+    "processing_acceptance_observed": false,
+    "upstream_merge_observed": false
+  },
+  "filing_reconciliation": {
+    "session_id": "sess-20261211-2304-n2xr",
+    "scope": "parent_signed_receipt_reconciliation_n2xr",
+    "status": "COMPLETED_RELEASED",
+    "claim_commit": "89fc7bddb5f2e9ecaf3c70660b782c023b834223",
+    "completed_utc": "2026-12-12T03:15:31.186169+00:00",
+    "release_path": "verification/session-n2xr/publication/filing-reconciliation/release.json",
+    "source_rehashed_from_complete_immutable_fork": true,
+    "source_byte_identical_to_original_accepted_archive": true,
+    "evidence_commit": "8182c948672c1441bcd4434ebe3571cb5da214ea",
+    "evidence_url": "https://github.com/tharunekam/math-work/tree/8182c948672c1441bcd4434ebe3571cb5da214ea/verification/session-n2xr/publication/filing-reconciliation"
+  },
+  "intake_manifest_changed_by_this_reconciliation": false,
+  "automatic_publisher_execution_note": "The existing official signed filing is observed. No particular publisher host, scheduled task, or execution identity was observed.",
+  "intake_retained_after_signed_filing": true
 }
