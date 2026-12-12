@@ -1,0 +1,86 @@
+--- baseline/workflow
++++ owned/workflow
+@@ -1,14 +1,14 @@
+-name: E107 genuine canonical interface and real child l8f5
++name: E107 genuine canonical interface and real child n2xr
+ on:
+   push:
+     branches: ['swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2']
+     paths:
+-      - 'verification/e107-reduced-9538/session-l8f5/canonical/gate/check.py'
+-      - 'verification/e107-reduced-9538/session-l8f5/canonical/gate/request.json'
+-      - '.github/workflows/e107-canonical-l8f5.yml'
+-      - 'lemmas/E107CanonicalL8f5/candidate/reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean'
+-      - 'lemmas/E107CanonicalL8f5/candidate/reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R1.lean'
+-      - 'lemmas/E107CanonicalL8f5/candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R1.H1.lean'
++      - 'verification/e107-reduced-9538/session-n2xr/canonical-interface/gate/check.py'
++      - 'verification/e107-reduced-9538/session-n2xr/canonical-interface/gate/request.json'
++      - '.github/workflows/e107-canonical-n2xr.yml'
++      - 'lemmas/E107CanonicalN2xr/Root.lean'
++      - 'lemmas/E107CanonicalN2xr/Child.lean'
++      - 'lemmas/E107CanonicalN2xr/Leaf.lean'
+ permissions:
+   contents: read
+ jobs:
+@@ -17,7 +17,7 @@
+     runs-on: ubuntu-24.04
+     timeout-minutes: 335
+     env:
+-      DRIVER: verification/e107-reduced-9538/session-l8f5/canonical/gate
++      DRIVER: verification/e107-reduced-9538/session-n2xr/canonical-interface/gate
+       LEAN_NUM_THREADS: '1'
+       MALLOC_ARENA_MAX: '1'
+     steps:
+@@ -27,11 +27,11 @@
+           set -euo pipefail
+           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+           mkdir -p "$RUNNER_TEMP/result/setup"
+-          test ! -e "$RUNNER_TEMP/e107-canonical-l8f5.swap"
+-          sudo fallocate -l 16G "$RUNNER_TEMP/e107-canonical-l8f5.swap"
+-          sudo chmod 600 "$RUNNER_TEMP/e107-canonical-l8f5.swap"
+-          sudo mkswap "$RUNNER_TEMP/e107-canonical-l8f5.swap"
+-          sudo swapon "$RUNNER_TEMP/e107-canonical-l8f5.swap"
++          test ! -e "$RUNNER_TEMP/e107-canonical-n2xr.swap"
++          sudo fallocate -l 16G "$RUNNER_TEMP/e107-canonical-n2xr.swap"
++          sudo chmod 600 "$RUNNER_TEMP/e107-canonical-n2xr.swap"
++          sudo mkswap "$RUNNER_TEMP/e107-canonical-n2xr.swap"
++          sudo swapon "$RUNNER_TEMP/e107-canonical-n2xr.swap"
+           free -h | tee "$RUNNER_TEMP/result/setup/memory.txt"
+           df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/result/setup/disk.txt"
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+@@ -40,18 +40,18 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /verification/e107-reduced-9538/session-l8f5/canonical/gate/
+-            /lemmas/E107CanonicalL8f5/candidate/
+-            /.github/workflows/e107-canonical-l8f5.yml
++            /verification/e107-reduced-9538/session-n2xr/canonical-interface/gate/
++            /lemmas/E107CanonicalN2xr/
++            /.github/workflows/e107-canonical-n2xr.yml
+       - name: Preserve the actual workflow before setup
+         shell: bash
+         run: |
+           set -euo pipefail
+-          cp driver/.github/workflows/e107-canonical-l8f5.yml "$RUNNER_TEMP/result/setup/workflow.yml"
++          cp driver/.github/workflows/e107-canonical-n2xr.yml "$RUNNER_TEMP/result/setup/workflow.yml"
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+         with:
+           repository: lefttosolve2/open-math-agents
+-          ref: 294197a77e1bd430e6339830195952a35973009b
++          ref: e1153699066dbbc514af8075a7af96bf1d6ac733
+           path: upstream
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+@@ -102,9 +102,9 @@
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: e107-canonical-l8f5-${{ github.run_id }}-${{ github.run_attempt }}
++          name: e107-canonical-n2xr-${{ github.run_id }}-${{ github.run_attempt }}
+           path: |
+             ${{ runner.temp }}/result/
+-            driver/verification/e107-reduced-9538/session-l8f5/canonical/gate/
++            driver/verification/e107-reduced-9538/session-n2xr/canonical-interface/gate/
+           retention-days: 30
+           if-no-files-found: error
