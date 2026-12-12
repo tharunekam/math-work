@@ -24,7 +24,7 @@ This command performs offline evidence authentication, not Lean execution. It ca
 
 The final gate remains all 43 setup/proof commands plus the separate original W96 extraction, 13 modules, 108 generated and 18 original source-located named axiom reports, four independently stated exact contracts, and 27 actual native objects/companions. Strict warning-as-error and synchronous compilation, all resource/time limits and exact runtime/source pins remain unchanged. `leanchecker -v` replays every actual target module. No `--fresh` imported-closure traversal is claimed.
 
-The repaired candidate passed the complete hosted gate at run 48919678940, job 150455442602, exact source `f97bf45925a40b2e9cd65ce792701ee0a660d687`. The complete original ZIP and raw metadata/logs are preserved in `successful-run-48919678940/`. The reproducible `authenticate_complete.py` executed successfully; an independent final review is recorded separately before ledger release. This support task establishes neither registered H2/root nor a stock-checker verdict, upstream filing or merge. The documented isolation and logarithmic endpoint obstruction remain open. Preserve 0366 and all W96/W9061606,3727,6b31,19c7,b52e,e7c4,9c42,cca8,c022,7759,l8f5 and earlier mathematical credit.
+The repaired candidate passed the complete hosted gate at run 48919678940, job 150455442602, exact source `f97bf45925a40b2e9cd65ce792701ee0a660d687`. The complete original ZIP and raw metadata/logs are preserved in `successful-run-48919678940/`. The reproducible `authenticate_complete.py` executed successfully; the independent final review passed, and all four listed repair/completion scopes are now released in `completion-record.json`. This support task establishes neither registered H2/root nor a stock-checker verdict, upstream filing or merge. The documented isolation and logarithmic endpoint obstruction remain open. Preserve 0366 and all W96/W9061606,3727,6b31,19c7,b52e,e7c4,9c42,cca8,c022,7759,l8f5 and earlier mathematical credit.
 
 ## Reproduce the actual complete result authentication
 
@@ -33,3 +33,11 @@ python3 verification/erdos1191/session-a0bd/authenticate_complete.py verificatio
 ```
 
 This offline command authenticates all 202 original archive members, 201 payload hashes/CRCs, all 13 source Git blobs, all 43 zero-exit command records and raw streams, the separate original W96 extraction, all 126 position-bound standard-only axiom reports, four unchanged expanded contracts, and all 27 native object/companion bytes. It also checks exact metadata and raw GitHub job-log agreement and rechecks the one-identifier/source-control reversals. It does not run Lean again.
+
+## Completed scope and current module mapping
+
+The complete acceptance evidence is durable at `558fa49813c9ceca10db7247f146e59d4c2db405`. `independent-final-review.json` separately authenticates the whole result using fresh GitHub metadata and in-memory W96 reproduction. Root approved completing and releasing exactly the inherited upper-shell/mass scopes and the two a0bd repair/reconciliation scopes. No claim remains with this session for this result.
+
+Future checkers must stage `lemmas/E1191A0bd/AnnularUpperMass0366.lean` as the top-level module `AnnularUpperMass0366`. The historical original source is deliberately preserved and retains its obsolete identifier. Use the original unchanged `lemmas/AnnularUpperShell0366.lean` for the shell module, and the unchanged original `ExpectedTypes.lean` for all four contracts.
+
+This completes the original finite upper-bound proof, preserving 0366's mathematics and every earlier attribution. It leaves registered H2/root and the documented isolation/logarithmic endpoint obstruction open.
