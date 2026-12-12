@@ -170,3 +170,15 @@ nonzero squares, totaling 38,247 Lean bytes. Its source is not yet compiled.
 source/object-bound parallel verification of the full 134-leaf tree. The
 reviewer's separate `Compact` route addresses source size through ordinary
 definitions and proved soundness; it does not alter D1 or QFull.
+
+The conditional LEFT certificate now also has a smaller exact archive under
+`compression/conditional-left-face.json.gz`, with both conditional checks
+passed on all 733 leaves. It changes 470 leaf coefficient vectors and retains
+263 unchanged. The stopped RIGHT cache preserves 708 independently checked
+conditional leaves and four explicit open paths. Three first-batch frontier
+cells (00, 01 and 03) are separately checked; the fourth was intentionally
+interrupted and repartitioned into seven nested open paths. Frozen registries,
+requests, exact archives and the observed interruption are preserved under
+`search/frontier-batch-01/` and `search/frontier-batch-02/`. These partial
+results do not constitute a complete 2/5 certificate. Active node caches and
+unfinished cell outputs are excluded from this checkpoint.
