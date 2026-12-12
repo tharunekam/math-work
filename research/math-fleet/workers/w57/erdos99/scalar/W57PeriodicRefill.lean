@@ -11,8 +11,10 @@ theorem periodic_gain_budget (m s c g : ℝ)
   have hp : 0 < m^2 * s^2 * c := by positivity
   have hmul : (m^2 + g) * c ≤ (m^2 * s^2) * c := by
     simpa only [one_mul] using (div_le_div_iff₀ hp hc).mp h
-  have hh := (mul_le_mul_right hc).mp hmul
-  linarith
+  have hh : m^2 + g ≤ m^2 * s^2 := by
+    by_contra! hbad
+    exact (not_lt_of_ge hmul) (mul_lt_mul_of_pos_right hbad hc)
+  nlinarith
 
 /-- An integer gain cannot be positive below the one-center threshold. -/
 theorem no_positive_gain (m s : ℝ) (g : ℕ)
@@ -34,7 +36,7 @@ theorem near_square_bound (D s : ℝ) (hD : 0 < D)
     nlinarith [mul_nonneg (sub_nonneg.mpr hnear) hsum]
   calc
     s^2 - 1 ≤ (1 + 8/D)^2 - 1 := by linarith
-    _ = (16*D + 64)/D^2 := by field_simp [ne_of_gt hD] <;> ring
+    _ = (16*D + 64)/D^2 := by field_simp [ne_of_gt hD]; ring
 
 /-- The reciprocal arithmetic denominator threshold is also a sufficient
 period-index threshold for the no-positive-gain conclusion. -/
@@ -58,9 +60,9 @@ theorem residual_cover_gain (n cover : ℕ) (g : ℤ)
     g ≤ (cover : ℤ) - 1 := by omega
 
 /-- Removing at most one matching edge per improvable endpoint. -/
-theorem matching_protected_count (M bad removed protected : ℕ)
-    (hsplit : M = removed + protected) (hinj : removed ≤ bad) :
-    M - bad ≤ protected := by omega
+theorem matching_protected_count (M bad removed kept : ℕ)
+    (hsplit : M = removed + kept) (hinj : removed ≤ bad) :
+    M - bad ≤ kept := by omega
 
 /-- Explicit countermodel period m=L/8+2 has index below L^2. -/
 theorem countermodel_budget (L : ℝ) (hL : 200 ≤ L) :
