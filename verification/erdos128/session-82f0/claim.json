@@ -2,13 +2,14 @@
   "session_id": "sess-20261211-2255-82f0",
   "claimed_at": "2026-12-11T23:23:25.332151+00:00",
   "scope": "Alternate-heavy donor mask 24574: extend the verified independence threshold 71/200 into (71/200, 2/5]; first proposed milestone 9/25.",
-  "status": "FULL_DONOR_EXACT_RATIONAL_PASS_LEAN_PENDING",
+  "status": "PROVED_FULL_D1_DONOR_AND_FOUR_ROWS",
   "operations": {
     "commit": "3d68604eea5981bbd36c12d9cf232c9fbab8d274",
     "task": "cleanup:support-3a975bb04fba30de22e37cd011d55e882a73afeb9d52bfbc30e7493b9ac4c98c",
     "generation": 2,
     "expires_at": "2026-12-12T06:03:12.183978Z",
-    "revision": 6456
+    "revision": 6456,
+    "completion_status": "PENDING_OFFICIAL_COMPLETE_AFTER_NATIVE_CHECKPOINT_READBACK"
   },
   "input_commit": "cab699ae1168696a0bef6ff3be234429737df6b2",
   "input_directory": "research/math-fleet/workers/w9061604/vega16/f-only-donors",
@@ -40,7 +41,7 @@
     9
   ],
   "edge_count": 28,
-  "current_verified_alpha": "9/25",
+  "current_verified_alpha": "2/5",
   "proposed_alpha": "9/25",
   "full_requested_alpha": "2/5",
   "half_mass": "1/2",
@@ -60,7 +61,7 @@
     "3/8"
   ],
   "current_lean_candidate": "Full original2/5 donor via1694 ordinary CheckLeaf leaf modules and all1693 branches; paired samples, tiny sibling import, generic Tree, Domain and four-row transfer accepted; full derived-source matrix pending",
-  "updated_at": "2026-12-12T05:24:35.100174+00:00",
+  "updated_at": "2026-12-12T05:27:26.169506+00:00",
   "first_lean_checkpoint": "a978d18a2919fe113ad9772cc9538ebdfa46c332",
   "active_5_14_verification": {
     "source_commit": "d3269698465fda3af863b68e7eef1db4b3a0fa01",
@@ -137,7 +138,7 @@
       "review_sha256": "fdf5127f4dba087d118b006bbf2d25744ac99b7bc61534f7a6cbe5b76fe5e785"
     }
   },
-  "current_verified_scope": "Original SparseOn true with ImageRegion3 plus literal9/25 independent-set bound; exact original rows2,3,5,6 transfer retains literal9/25 pushforward bound; strict original heavy>1/2 and zero-off-image retained; no fullE128 or stock verdict",
+  "current_verified_scope": "Original SparseOn true (ImageRegion3) at2/5 and original support rows2/3/5/6. All original branch conditions discharged; no assumed core/certificate/donor or stronger independent-set bound. The distinct registered E128 target remains outside this result.",
   "active_9_25_verification": {
     "source_commit": "17115afafa14c4e4b5b6dc5b5a0cf042492e3796",
     "activation_commit": "b7f63756b904c40fa237bca7a1c8c0cd6e4da1ad",
@@ -299,7 +300,7 @@
       "symmetric_matrix_entries_checked": 286286
     }
   },
-  "lean_verified_alpha": "9/25",
+  "lean_verified_alpha": "2/5",
   "full_exact_rational_alpha": "2/5",
   "registered_target_status": "OPEN",
   "compact_prototype": {
@@ -834,7 +835,7 @@
     "receipt_sha256": "99ef13068f1cee1d53ac1f38c010b860c5232f4f3cb769e08fdb1cbbb1da376c"
   },
   "full_modular_plan": {
-    "status": "FULL_MATRIX_AUTHENTICATED_SHARDS_PENDING_FINAL",
+    "status": "AUTHENTICATED_FULL_D1_DONOR_AND_FOUR_ROWS_PASS",
     "plan": "verification/erdos128/session-82f0/shards/full/plans/full-d1.json",
     "plan_sha256": "17a470e22c7c1a6b9166f6b745f5349c88bfe678a0bf3d1ebf3d8f1702cf4683",
     "shards": 16,
@@ -845,7 +846,7 @@
     "compile_timeout_seconds": 1800,
     "kernel_timeout_seconds": 1800,
     "large_matrix_activated": true,
-    "full_donor_lean_proved": false,
+    "full_donor_lean_proved": true,
     "registered_stock_verdict": null,
     "adapter_manifest_sha256": "ab28b47946ce5dcd92a6f4edad427ce04d367505127c02d6e660102a1b49d762",
     "workflow_sha256": "c8613e41976f5d599e184d25adedbca72f5548084c842db12a5b9a0d1a9a39bc",
@@ -859,27 +860,10 @@
     "initial_observation": "verification/erdos128/session-82f0/shards/full/runs/48927245556/initial-observation.json",
     "initial_observation_sha256": "a8625a62ded432eb135f5e6f2bca0e55fb82d67ad23b6a8f7a5da9e2a3806057",
     "latest_reported_observation": {
-      "utc": "2026-12-12T05:24:35.100174+00:00",
-      "observer": "lean_runtime checkpoint of independently authenticated archives",
-      "authenticated_shards": [
-        "s00",
-        "s01",
-        "s02",
-        "s03",
-        "s04",
-        "s05",
-        "s06",
-        "s07",
-        "s08",
-        "s09",
-        "s10",
-        "s11",
-        "s12",
-        "s13",
-        "s14",
-        "s15"
-      ],
-      "full_verdict_available": false,
+      "utc": "2026-12-12T05:27:26.169506+00:00",
+      "status": "AUTHENTICATED_FULL_D1_DONOR_AND_FOUR_ROWS_PASS",
+      "all_sixteen_shards_authenticated": true,
+      "final_verdict_available": true,
       "controls_unchanged": true
     },
     "authenticated_shards": {
@@ -1231,6 +1215,23 @@
       "final_job_state": "exact environment preparation",
       "independent_archived_shards": 9,
       "full_donor_lean_acceptance": false
-    }
+    },
+    "final_job_id": 150503564273,
+    "authenticated_final_receipt": {
+      "path": "verification/erdos128/session-82f0/shards/full/receipts/48927245556/final/authenticated-receipt.json",
+      "bytes": 65727,
+      "sha256": "f4608603ad6eac04584ac04a43303ba350480ef6d0d80ced277c949b9680be55",
+      "git_blob": "2140accda0577dc16599d9123ce30126accd5e54"
+    },
+    "strict_compiler_and_fresh_kernel_pairs": 1977,
+    "named_axiom_targets": 5136
+  },
+  "branch_ownership": "COMPLETED_AND_RELEASED",
+  "remaining_sorrys": 0,
+  "completion": {
+    "path": "verification/erdos128/session-82f0/D1_COMPLETION.json",
+    "bytes": 4601,
+    "sha256": "81034d713cc73a00d3ea77ac4e08893e3c06d720f87ca3f3a170f258d8bbe2cb",
+    "git_blob": "dac2fbdf355863020c0fc7104cac35f1d9509592"
   }
 }
