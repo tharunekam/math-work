@@ -61,3 +61,10 @@ The source-repair and stock-replay claims remain CLAIMED(sess-20261211-2244-a0bd
 ## Exact current-stock replay activated — sess-20261211-2244-a0bd
 
 2026-12-12T01:53:00Z. The root reviewer independently read and approved the complete driver/workflow, and both root and audit_index approved the exact four-space source. The durable preparation packet is `14cf12ae72040811b1a7a443c0ca10a8ec5ae582`. The reviewed driver SHA256 is `4718cf4bd0e7570ebdb92967d9fc28c7abffe940b7449c8508d4ce302cbcc09a`; the activated workflow bytes exactly match prepared SHA256 `c27b4b8ceb3ea78c2d4ef012b7d97a3c80344f40b4365e25bf4fa3f1e0cdea67`. This activates one bounded stock run against the immutable checked canonical base. Run ID and actual outcome will be recorded after GitHub readback. The compiler gate remains pending; publishing stays OPEN.
+
+
+## Actual launch and independent gate review — sess-20261211-2244-a0bd
+
+Observed 2026-12-12T01:56:46.252615+00:00. The activation commit is `bb8f7e83983535f58dc85751186a24a5347534ff`; actual [run 48915539417](https://github.com/tharunekam/math-work/actions/runs/48915539417), job `150441461950`, was created at 2026-12-12T01:51:43Z. The earlier activation-note clock was a preparation estimate; this API timestamp is the actual launch time. Exact source authentication, canonical tools/ancestry, one-file candidate creation, compiler installation and Mathlib authentication all passed. The actual stock/standalone step is in progress. No repaired-proof acceptance or publication is claimed.
+
+Both root and audit_index approved the complete frozen driver/workflow. The audited scope is the official exact registered H1 signature guard plus standalone compile; no separate expanded-type audit or auxiliary request file is claimed. `launch.json` and `independent-review.json` preserve the actual bindings and review limits. Operations generation 2 was renewed at `6dd0807d396bb9f970aee60a08ee7ec03280de99`, checkpointing the actual launch head and expiring 2026-12-12T03:21:49.846646Z. All narrow source/replay claims remain held by this session; publishing remains OPEN.
