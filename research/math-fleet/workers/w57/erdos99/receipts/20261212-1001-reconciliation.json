@@ -1,0 +1,202 @@
+{
+  "observed_at": "2026-12-12T10:01:00Z",
+  "worker": "w57",
+  "run_id": "w57-erdos99-20261205",
+  "generation": 5,
+  "root_proved": false,
+  "ownership": {
+    "prior_worker_head": "3f39400a5c82edc7433eb856453c5316093e42ee",
+    "prior_state_status": "IN_PROGRESS",
+    "prior_state_continuation": "HANDOFF_READY (verified pinned STATE.json, distinct from overall target status)",
+    "prior_generation": 4,
+    "prior_expiry": "2026-12-12T07:23:26Z",
+    "initial_registry_head": "c93a40ee0e9bb55c6ae9c5a2c1fa2b0693bba008",
+    "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+    "legacy_exact_target_absent": true,
+    "claim_commit": "e0a59c7665e88ab73aeacb0e4279656f6b9c242e",
+    "claim_revision": 6496,
+    "heartbeat_commit": "ba66f0e857dab2e49fac494adb7d0affbae94e2d",
+    "heartbeat_revision": 6498,
+    "heartbeat_expiry": "2026-12-12T11:29:46Z",
+    "method": "Read published AGENTS.md, ORCHESTRATION.md, FLEET_SETUP.md and tools/agent_claims.py. Reproduced exact assigned claim and heartbeat branch of planner in connector JavaScript, re-created input Git blobs to verify exact bytes, and used expected-head, nonforce Git CAS; pinned worker/legacy/registry heads rechecked before writes. Python planner not executed. No other worker refs modified.",
+    "official_desk": "curl -sS --max-time 6 'https://lefttosolve.com/api/desk/next?handle=tharunekam&agent=chatgpt&kind=open&problem=Erdos99.erdos_99' returned DNS exit 6; no site lease asserted",
+    "integrated_handoffs": {
+      "commit": "54b866e40ca8366bf1dfbd26387ac596a8d500d9",
+      "ancestry": "6 commits ahead, 0 behind; nonforce CAS fast-forwarded after acquiring generation 5",
+      "scope": "neutral-budget/exposure closure and phase-weighted refill"
+    }
+  },
+  "math": [
+    {
+      "commit": "a2b4284263ac3d4ab5cc38754e1051a6ed2b619c",
+      "path": "research/math-fleet/workers/w57/erdos99/PERIODIC-REFILL-BARRIER.md",
+      "blob": "1c14e2ba77fef2ae39183a7dab7d467ae277a57c",
+      "scope": "Written periodic gain budget g<=m^2(s^2-1), using Thue density upper bound; explicit finite nonoptimizer with n/14 disjoint almost-unit triangles, matching denominator exclusion and no cardinality-gain replacement at matched endpoints within radius >D/32. Not a counterexample to global optimality."
+    },
+    {
+      "commit": "06d2a2e47713a86268d7d5ac4f53501fc95e9577",
+      "path": "research/math-fleet/workers/w57/erdos99/PATCH-GAIN-BUDGET.md",
+      "blob": "d808ffa383cbc572ed652447a071937606eed9ff",
+      "scope": "Written true-global-optimality aggregate local exchange bound by residual diameter graph vertex cover, and |I_R| <= (tau(G)-1)(4R+3)^2; most matched endpoints locally no-gain for R=o(sqrt D). Root open."
+    }
+  ],
+  "computation": {
+    "source_commit": "17c613d70054efbc34b188a951591143e091640d",
+    "source_path": "research/math-fleet/workers/w57/erdos99/checks/periodic-refill-check.py",
+    "source_blob": "e71b1234c262f3d02ce2c20d9ffee29305ed53c1",
+    "source_sha256": "ffc92d9a6b560c6ab77d10f5e95a698ceb24235f627b9f7b4526e52b888e03a6",
+    "receipt_commit": "127ff2ec473294ac2796e23259799f52f3c2c2ad",
+    "receipt_path": "research/math-fleet/workers/w57/erdos99/receipts/periodic-refill-check.json",
+    "receipt_blob": "b8f9a88e3dc4000d378b0fc392da940d2fe78386",
+    "command": "python /mnt/data/w57-periodic-refill-check.py",
+    "python": "3.13.5",
+    "exit": 0,
+    "arithmetic_cases": 2476,
+    "explicit_triangles": 57789,
+    "scope": "Exact arithmetic and disjoint index triangles only, not a proof of density or global geometric claims."
+  },
+  "native": {
+    "initial_run": 48960261357,
+    "initial_job": 150587592585,
+    "initial_status": "failure: changed multiplication cancellation interface and reserved binder protected; complete log preserved",
+    "initial_log_commit": "b7bcab35f0a5b4de7a22d315a67674617c4c8415",
+    "run": 48960526275,
+    "job": 150588457767,
+    "status": "success",
+    "source_commit": "3cc75432bc7a92279497c64c23ff90688c474b17",
+    "source_path": "research/math-fleet/workers/w57/erdos99/scalar/W57PeriodicRefill.lean",
+    "source_blob": "c464f38e0530e5e6edc86dd2fe84c788bf779158",
+    "source_sha256": "74b2e1fc9b1f822da5de9f194de9b07c9eae1c0deca5b0833f56939951bd03ca",
+    "workflow_commit": "4e2dd5fdddd4b36040704ea67e9150f9b4a8035d",
+    "workflow_blob": "4814a40f64095af3ac02d1906ab3249e73bf792c",
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "commands": [
+      "lean --root=. -o W57PeriodicRefill.olean W57PeriodicRefill.lean",
+      "leanchecker W57PeriodicRefill",
+      "lean --root=. Audit.lean"
+    ],
+    "declarations": [
+      "periodic_gain_budget",
+      "no_positive_gain",
+      "near_square_bound",
+      "small_period_from_near",
+      "residual_cover_gain",
+      "matching_protected_count",
+      "countermodel_budget"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit": 0,
+    "compiler_and_kernel_output": "clean; only commands and allowed-axiom audit rows in replay.log",
+    "artifact_id": 16610966804,
+    "artifact_bytes": 6614,
+    "artifact_sha256": "a8d9681cdfd68a408882e92a1f916bde859c869ba6f831adb5a5ccb6c1b5b718",
+    "artifact_entries": 10,
+    "downloaded_hash_crc_source_git_blob_verified": true,
+    "log_commit": "8dc679af493b546bb8ba773eb7d45f90ff336cce",
+    "log_path": "research/math-fleet/workers/w57/erdos99/receipts/48960526275-native.log",
+    "log_chars": 53781,
+    "scope": "Seven arithmetic interfaces only; geometric periodization, density theorem, countermodel and aggregate patch argument not fully formalized."
+  },
+  "pinned": {
+    "47724129547": "success",
+    "47730768823": "failure compile/kernel/audit",
+    "47729014711": "failure compile/kernel/audit",
+    "48052541787": "success",
+    "48052541836": "success",
+    "47706020546": "success",
+    "47713670564": "failure exact statement and axiom step; job log HTTP 404 BlobNotFound at 2026-12-12T09:52:49.4861823Z",
+    "48413320696": "success",
+    "48937839050": "success"
+  },
+  "alspach": {
+    "disposition": "HOLD; no publication write",
+    "prior_pr": 181010,
+    "prior_pr_status": "closed unmerged",
+    "predecessor_receipt": 51849,
+    "receipt_url": "https://lefttosolve.com/r/51849",
+    "merged_pr": 211663,
+    "merged_at": "2026-12-06T20:16:13Z",
+    "exact_changed_path": true,
+    "direct_receipt": "web inaccessible and curl DNS exit 6",
+    "pending_queue": "web inaccessible and curl DNS exit 6, clearance unconfirmed",
+    "upstream": "bdff307c8e0246f1a63e82dfda08bb9b7db50ba7",
+    "fork": "828b3c8a9d7b91d1827dda75a5d08c9381f01b2a",
+    "fork_behind": 68,
+    "canonical_blob": "ce956cb27d84f10fa7a08e053e3ba8b1b9dd53f5",
+    "incumbent_normalized": 453705,
+    "baseline_normalized": 425349,
+    "direct_normalized": 345759,
+    "staged_normalized": 410243,
+    "staged_blob": "ecb48fff89d41664a187efd31088436309232e86",
+    "staged_sha256": "b2c4bb3be61d02612e3e49819218a63eb15663393181e65cca9b33f59badbeda",
+    "archive_sha256": "07447f09dfd9fc60990bbf1e78143c770e8b90e9bdc9c96ebbad541cf4e62a37",
+    "archive_entries": 18,
+    "archive_crc": "all clean",
+    "verdict": "accepted OMA.solution; exit 0; only propext, Classical.choice, Quot.sound; Lean 4.33.1; shorter 410243 453705",
+    "checker_snapshot": "9be8403ed7be8748fd31f4c257b231cfaebbece0",
+    "guarded_current_subset": "All four exact ancestor reduction blobs, incumbent, check.sh, prooflen.py, oma_stage.lean, oma_audit.lean, oma_guard.lean and large_proofs.txt unchanged. lint.py and both batch scripts changed; batch_pr.sh still queries earlier pending queue.",
+    "changed_guard_blobs": {
+      "tools/lint.py": "df274027a9fcc4be25f324cc6c6c9d6ea3d3c6dc",
+      "tools/batch_pr.sh": "86ab2c631c048d65436b9a50d109dd7a37d652c7",
+      "tools/batch_check.sh": "2f00e3e792e71d51d2d1176537cce307f10b67fc"
+    },
+    "full_compare": "41333 commits ahead, 300-file cap; all guarded data/reduction tree and new lint not qualified; no retry or publisher-ready marker"
+  },
+  "audit": {
+    "site_root": "open as of current site read",
+    "canonical_root_proof": "404 at bdff307c8e0246f1a63e82dfda08bb9b7db50ba7",
+    "worker_prefix_refs": 346,
+    "exact_worker_branches": 290,
+    "fork_refs": 62,
+    "fork_target_name_matches": 0,
+    "open_pr_files_checked": [
+      266593,
+      266215,
+      265406,
+      185336,
+      186887,
+      170191,
+      156968,
+      227687,
+      226008,
+      198132,
+      113091,
+      175952,
+      174270,
+      111263,
+      157379
+    ],
+    "recent_merged_files_checked": [
+      259181,
+      258126,
+      255897,
+      195456,
+      164000,
+      211366,
+      205066,
+      227779,
+      221148,
+      221142,
+      214613,
+      211663,
+      173333,
+      173335
+    ],
+    "exact_open_matches": [],
+    "exact_merged_matches": [
+      211663
+    ],
+    "title_count_inconsistency": [
+      185336
+    ],
+    "limitations": "Branch names fully paginated; both registries and current w57 claims inspected. Individual claims on every worker and exhaustive title-independent open/recent PR file coverage not completed; targeted title searches and one recent broad batch search only."
+  },
+  "next": "Use true global optimality to rule out coherent small-dilation near-unit regions, or optimize actual nonlocal exchanges against the residual cover. Local near-unit geometry plus arithmetic matching does not force a local gain. Root remains open."
+}
