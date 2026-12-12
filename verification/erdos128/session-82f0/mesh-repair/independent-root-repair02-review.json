@@ -1,0 +1,49 @@
+{
+  "actual_diagnostic": {
+    "bytes": 260,
+    "git_blob": "5cf231f109a5bd372cbb77bf1b1905523206e74e",
+    "path": "/workspace/scratch/91ecf0fdc17d/upstream-audit-82f0/session-82f0/mesh-run-48929942212/raw/e128-mesh-verification/0032-compile-MeshNodes.stdout",
+    "run_id": 48929942212,
+    "sha256": "c182ea5889023b19d6f785bfbdf016a7af9176cc4dc23bce2caae3a7d8acbf9d",
+    "text": "MeshNodes.lean:24:2: error: Type mismatch: After simplification, term\n  simplex_leaf (fun i => vertex (b i)) L diagonal off w hw feasible\n has type\n  Cone X (List.ofFn fun i => vertex (b i)) w\nbut is expected to have type\n  Cone X (List.ofFn (vertex \u2218 b)) w\n"
+  },
+  "candidate": {
+    "bytes": 3111,
+    "git_blob": "d58795b70cc12d76d91613019207c5b3863d53b3",
+    "path": "lemmas/E128Session82f0/MeshRepair/MeshNodes.lean",
+    "sha256": "415839c6b34cac81d934785331c995c60abe91a02064772af8b61c3ebdf5f047"
+  },
+  "checks": {
+    "all_imports_variables_definitions_before_leaf_byte_identical": true,
+    "branch_signature_byte_identical": true,
+    "change_confined_to_leaf_proof": true,
+    "leaf_signature_byte_identical": true,
+    "no_new_hypotheses_or_check_disabling": true,
+    "whole_branch_proof_and_module_suffix_byte_identical": true
+  },
+  "credits": "Original W160 sources and W9061605 integration preserved; explicit proof-local transport authored by parent under the narrow MeshRepair claim.",
+  "kind": "INDEPENDENT_MESHNODES_EXPLICIT_LIST_EQUALITY_REVIEW",
+  "limitations": [
+    "This review does not execute Lean and does not assert compilation, kernel replay, literal guard, or axiom acceptance for the candidate.",
+    "Exact tactic elaboration and strict unused-section-variable lint remain delegated to the unchanged hosted gate.",
+    "No broader downstream theorem or registered target is established by this helper review."
+  ],
+  "literal_guard_sha256": "32fc7d95c0ae3b119be869cb4e7385763975886fc3052af066b31fd9d67b4e9d",
+  "observed_utc": "2026-12-12T04:25:50.304128+00:00",
+  "original": {
+    "bytes": 2956,
+    "commit": "376dc5f7d10f9d7cdb8e7e48f3d3ce55ee921a01",
+    "git_blob": "b4b06e70d645186ee8c9d4e69df989af523747ec",
+    "path": "research/math-fleet/workers/w160/verification/face-fan/MeshNodes.lean",
+    "sha256": "69be3a314cbb3fdf52603010025c98e8098d3231343a474178435ef1a7b941c6"
+  },
+  "proof_review": [
+    "After the Located witness is selected, the required Cone has the mapped list (List.ofFn b).map vertex.",
+    "hmap states equality to the exact List.ofFn lambda used by the accepted simplex_leaf prerequisite.",
+    "List.map_ofFn exposes the composition; congrArg transports a function equality through List.ofFn; funext and rfl compare the fully applied vertex(b i).",
+    "Rewriting by hmap changes only the list argument of Cone; the concluding simplex_leaf invocation retains all original inputs.",
+    "All four foundation modules passed strict compilation and fresh kernel replay in the motivating run, according to the independent authenticated run handoff."
+  ],
+  "session_id": "sess-20261211-2255-82f0",
+  "status": "source_review_passed_for_strict_retry"
+}

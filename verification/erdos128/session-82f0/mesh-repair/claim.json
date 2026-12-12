@@ -2,7 +2,7 @@
   "session_id": "sess-20261211-2255-82f0",
   "problem": "Erdos128.erdos_128",
   "scope": "repair-meshnodes-composition-bridge",
-  "status": "HOSTED_SINGLE_UNUSED_INSTANCE_RETRY_ACTIVATED_PENDING",
+  "status": "SECOND_STRICT_FAILURE_AUTHENTICATED_EXPLICIT_LIST_TRANSPORT_REPAIR_PENDING_RETRY",
   "claimed_at_utc": "2026-12-12T04:00:36.802051+00:00",
   "ownership_source": "SWARM_STATE.md on swarm/problem-Erdos128.erdos_128 under the explicit user instruction",
   "observed_branch_head": "3c2d3724ea006e64e8d68a647888aadef8f36dc9",
@@ -92,7 +92,7 @@
     "sha256": "e50bf4593fee73d455c6b8972fbc0c35b62cc7b4a30b3ed3e1eac3b6b9674a01",
     "git_blob": "31a3d1af1965229c8a267ea850016680e9bbe0a8"
   },
-  "last_checkpoint_at_utc": "2026-12-12T04:17:48.666757+00:00",
+  "last_checkpoint_at_utc": "2026-12-12T04:27:05.663590+00:00",
   "verification": {
     "source_commit": "8083eaa13a7881f2d7ee0ca569eda255d14dee3b",
     "request": "verification/erdos128/session-82f0/mesh-repair/harness/requests/mesh-leaf-branch-simplex-omit.json",
@@ -106,15 +106,22 @@
     "workflow": ".github/workflows/erdos128-mesh-repair-session-82f0.yml",
     "workflow_sha256": "9fa16e3b44cf5a7ba1d78c613cab245b73b618dbec9d6b1a374c695fe1912cb3",
     "active_sha256": "73ff1c6f29ea40b10790daf9fabd55edd75e99a1b57e23abbdfbc0d7727955f3",
-    "actual_run_observation_pending": true,
-    "source_proof_and_type_unchanged_since_freeze": true
+    "actual_run_observation_pending": false,
+    "source_proof_and_type_unchanged_since_freeze": true,
+    "run_id": 48929942212,
+    "job_id": 150489464177,
+    "strict_compiles_passed": 4,
+    "fresh_kernel_checks_passed": 4,
+    "failure": "MeshNodes.leaf literal lambda versus unapplied composition under List.ofFn; all four foundations passed",
+    "raw_verdict_sha256": "e2a4301aa83a4394b6fc461680e43fd4f630e0b157fe8c0021d198602f5ecbaa"
   },
   "next_repair": {
-    "path": "lemmas/E128Session82f0/MeshRepair/SpanBasis.lean",
-    "bytes": 5494,
-    "sha256": "1f32200d7ce9c1df8073d492a467bbf09a72b10aa06c0a16416829ddc2b1b11e",
-    "git_blob": "b9157be055c7390c16ccf31112a8159e264fd993",
-    "delta": "One declaration-local omit [Fintype X] in before simplex_leaf; all other bytes unchanged",
+    "path": "lemmas/E128Session82f0/MeshRepair/MeshNodes.lean",
+    "bytes": 3111,
+    "sha256": "415839c6b34cac81d934785331c995c60abe91a02064772af8b61c3ebdf5f047",
+    "git_blob": "d58795b70cc12d76d91613019207c5b3863d53b3",
+    "delta": "Explicit hmap proof transports pointwise function equality through List.ofFn, rewrites only the Cone list argument, and applies the same simplex_leaf theorem",
+    "public_signatures_and_entire_branch_proof_unchanged": true,
     "guard_and_runner_unchanged": true
   },
   "verification_history": [

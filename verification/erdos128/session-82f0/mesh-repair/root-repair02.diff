@@ -1,0 +1,19 @@
+--- failed/MeshNodes.lean
++++ explicit-equality/MeshNodes.lean
+@@ -21,8 +21,14 @@
+     (w : X → ℝ) (hw : w ∈ Submodule.span ℝ (Set.range fun i => vertex (b i)))
+     (feasible : ∀ i, 0 ≤ L i w) : Located vertex [List.ofFn b] w := by
+   refine ⟨List.ofFn b, by simp, ?_⟩
+-  simpa only [List.map_ofFn, Function.comp] using
+-    simplex_leaf (fun i => vertex (b i)) L diagonal off w hw feasible
++  have hmap : (List.ofFn b).map vertex =
++      List.ofFn (fun i => vertex (b i)) := by
++    rw [List.map_ofFn]
++    apply congrArg (fun f : Fin n → X → ℝ => List.ofFn f)
++    funext i
++    rfl
++  rw [hmap]
++  exact simplex_leaf (fun i => vertex (b i)) L diagonal off w hw feasible
+ 
+ theorem branch {c : ℕ} (vertex : U → X → ℝ) (apex : U) (rows : H → X → ℝ)
+     (facet : F → H) (index : F → Fin c) (P : Submodule ℝ (X → ℝ))

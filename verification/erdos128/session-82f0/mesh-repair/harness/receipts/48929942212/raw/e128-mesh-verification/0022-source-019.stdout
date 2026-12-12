@@ -1,0 +1,44 @@
+{
+  "artifact_id": 16597336535,
+  "binder_effect": "W160SpanBasis.simplex_leaf no longer abstracts the automatically included unused Fintype X instance. All explicit binders, hypotheses, conclusion and proof body remain byte-identical.",
+  "change": "One declaration-local omit [Fintype X] in before simplex_leaf and its doc comment.",
+  "exact_inverse_restores_immutable_source": true,
+  "failed_run": 48929227394,
+  "failed_source_commit": "5af153b9d7a1cd229f6f7da5e96dd1edff66df91",
+  "justification": "The finite coefficient family is Fin n. The ambient vector coordinate type X needs no finite enumeration in expansion or cone_of_coefficients. The strict compiler independently identified this exact unused instance after the previously reviewed dependency omission.",
+  "kind": "ACTUAL_STRICT_DIAGNOSTIC_NARROW_REPAIR",
+  "limitations": [
+    "Actual new strict compilation and fresh kernel replay remain required.",
+    "No claim about concrete1006-cell geometry,991 donor assembly or registered E128 theorem."
+  ],
+  "new": {
+    "bytes": 5494,
+    "git_blob": "b9157be055c7390c16ccf31112a8159e264fd993",
+    "sha256": "1f32200d7ce9c1df8073d492a467bbf09a72b10aa06c0a16416829ddc2b1b11e"
+  },
+  "new_source_without_added_line_equals_old": true,
+  "no_dummy_use_or_lint_disabling": true,
+  "old": {
+    "bytes": 5474,
+    "git_blob": "20906a9146e2a08360d0baf67cd40531bebece3d",
+    "sha256": "d9bb8e8ff4a1ba58367d12cc05276803aa11a81ad08450cbdf2b5803a5f995b1"
+  },
+  "reported_diagnostic": "SpanBasis.lean:109:0 automatically included section variable [Fintype X] unused in W160SpanBasis.simplex_leaf",
+  "session_id": "sess-20261211-2255-82f0",
+  "source_path": "lemmas/E128Session82f0/MeshRepair/SpanBasis.lean",
+  "status": "SOURCE_READY_NOT_LEAN_VERIFIED",
+  "successful_prefix": [
+    "ClosedMesh strict compile",
+    "ClosedMesh fresh kernel",
+    "FaceFan strict compile",
+    "FaceFan fresh kernel"
+  ],
+  "unchanged": [
+    "ClosedMesh",
+    "FaceFan",
+    "SpanIntegers",
+    "MeshNodes",
+    "literal guard32fc7d95",
+    "integer data and all mathematical definitions"
+  ]
+}

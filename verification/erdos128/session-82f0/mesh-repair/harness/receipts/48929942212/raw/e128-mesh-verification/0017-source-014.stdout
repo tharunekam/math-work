@@ -1,0 +1,11 @@
+--- original/MeshNodes.lean
++++ MeshRepair/MeshNodes.lean
+@@ -21,7 +21,7 @@
+     (w : X → ℝ) (hw : w ∈ Submodule.span ℝ (Set.range fun i => vertex (b i)))
+     (feasible : ∀ i, 0 ≤ L i w) : Located vertex [List.ofFn b] w := by
+   refine ⟨List.ofFn b, by simp, ?_⟩
+-  simpa only [List.map_ofFn, Function.comp_apply] using
++  simpa only [List.map_ofFn, Function.comp] using
+     simplex_leaf (fun i => vertex (b i)) L diagonal off w hw feasible
+ 
+ theorem branch {c : ℕ} (vertex : U → X → ℝ) (apex : U) (rows : H → X → ℝ)

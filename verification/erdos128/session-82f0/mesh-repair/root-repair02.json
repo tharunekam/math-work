@@ -1,0 +1,31 @@
+{
+  "actual_passed_prefix": "All four foundation modules passed strict compilation and fresh independent kernel replay before the same MeshNodes mismatch.",
+  "all_definitions_unchanged": true,
+  "candidate": {
+    "bytes": 3111,
+    "git_blob": "d58795b70cc12d76d91613019207c5b3863d53b3",
+    "sha256": "415839c6b34cac81d934785331c995c60abe91a02064772af8b61c3ebdf5f047"
+  },
+  "candidate_path": "lemmas/E128Session82f0/MeshRepair/MeshNodes.lean",
+  "claim_commit": "a41368c20bda0d82759d60a8812f0cd7a490384c",
+  "entire_branch_proof_byte_identical": true,
+  "failed_compile_stdout_sha256": "c182ea5889023b19d6f785bfbdf016a7af9176cc4dc23bce2caae3a7d8acbf9d",
+  "kind": "MESHNODES_EXPLICIT_FUNCTION_EXTENTIONALITY_REPAIR_SOURCE_ONLY",
+  "lean_acceptance": false,
+  "literal_guard_sha256": "32fc7d95c0ae3b119be869cb4e7385763975886fc3052af066b31fd9d67b4e9d",
+  "motivating_run": 48929942212,
+  "no_new_assumption_or_disabled_check": true,
+  "proof_change": "Prove a concrete map/ofFn list equality: rewrite List.map_ofFn, transport equality through List.ofFn by congrArg, and prove equality of the fully applied functions by funext and rfl. Rewrite that proved list equality in the Cone goal and apply the existing simplex_leaf to the exact literal lambda.",
+  "public_source_statements_and_hypotheses_byte_identical": true,
+  "registered_stock_verdict": null,
+  "remaining_sorrys": 0,
+  "remaining_source_risk": "The original leaf section Fintype X is intentionally unchanged until the actual strict compiler reports any unused-instance warning; no acceptance inferred.",
+  "scope": "repair-meshnodes-composition-bridge",
+  "session_id": "sess-20261211-2255-82f0",
+  "supersedes_source": {
+    "bytes": 2950,
+    "git_blob": "ffa7d914c1ebdec42c4a025f6e645c4643faf5e6",
+    "sha256": "d64f3f14e0357d8f7cc930cf1e42f69cb425d08bf3190b97e8e807f195443f26"
+  },
+  "why_different": "The two simp-only variants did not normalize a bare higher-order composition under List.ofFn. This candidate supplies an explicit equality proof rather than depending on higher-order simplifier normalization."
+}
