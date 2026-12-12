@@ -1,0 +1,65 @@
+{
+  "schema": "oma-donor53-prime-certificate-repair/v1",
+  "session_id": "sess-20261211-2244-a0bd",
+  "reviewer": "audit_index",
+  "reviewed_utc": "2026-12-12T00:47:23.736147+00:00",
+  "status": "SOURCE_REPAIR_READY_HOSTED_COMPILE_PENDING",
+  "failed_run": {
+    "run_id": 48907805887,
+    "job_id": 150415150362,
+    "source_commit_prefix": "24ef0d3b",
+    "reported_failure": "runtime.maxRecDepth at the Nat.Prime 1613 decide proof on line56. The preceding ten modules, private transport and primality proof for5 passed; application module was not reached."
+  },
+  "source": {
+    "path": "lemmas/DonorBinary53A0bd.lean",
+    "before_sha256": "bd55e86ca6f26e6b1a563f7d502827ab192ee35462c2bc8479be5194a5e14541",
+    "before_bytes": 3205,
+    "after_sha256": "0a82d33a3d6c59db7779388ffa736b4e272b1bb6ad40fb748c9eb55dc574c614",
+    "after_bytes": 3260
+  },
+  "exact_diff": [
+    {
+      "kind": "add_import",
+      "line": "import Mathlib.Tactic.NormNum.Prime"
+    },
+    {
+      "kind": "replace_one_proof_argument",
+      "before": "component_prime_mem S pr bal (by decide) (by decide) (by decide) endpoint'",
+      "after": "component_prime_mem S pr bal (by norm_num : Nat.Prime 1613) (by decide) (by decide) endpoint'"
+    }
+  ],
+  "pinned_primary_sources": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "Mathlib/Tactic/NormNum.lean",
+      "git_blob": "7a839bb5977144ed76659766bc6df8ca25d27ba6",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Tactic/NormNum.lean",
+      "finding": "The default aggregator imports Abs, Basic, DivMod, Eq, Ineq, Inv, OfScientific and Pow. It does not import the Prime extension."
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "Mathlib/Tactic/NormNum/Prime.lean",
+      "git_blob": "adf338a09b55aa2e1b91e40736a6ac632d91b1c9",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Tactic/NormNum/Prime.lean",
+      "finding": "This exact module exists and registers evalNatPrime with @[norm_num Nat.Prime _]. It constructs a Nat.Prime proof via isNat_prime_2 and a checked minFac certificate, using MinFacHelper steps and isNat_minFac_4 once the candidate divisor squared exceeds the numeral."
+    }
+  ],
+  "why_this_addresses_failure": "The earlier norm_num attempts lacked the registered primality extension, while decide attempted a recursive reduction that exceeded the default limit. The imported extension constructs a kernel-checkable bounded trial-division certificate. For1613, the certificate only needs candidate divisors through40, finishing at41 because41^2>1613; this is an11-bit numeral, far below the large-number caveat in the extension source.",
+  "static_checks": {
+    "reverse_patch_recovers_exact_failed_source": true,
+    "public_and_private_theorem_headers_unchanged": true,
+    "all_other_proof_steps_unchanged": true,
+    "primality_small_arithmetic_control": "No integer2 through40 divides1613;1600<1613<1681. This is only an independent arithmetic control, not the Lean acceptance gate.",
+    "no_options_or_resource_limits_changed": true,
+    "no_admissions_or_custom_axioms_added": true
+  },
+  "preserved": [
+    "Exact arbitrary-a,j,b,S donor theorem and all original hypotheses.",
+    "Existing5/53 primality proofs, forced-pair transport, distinct-successor argument and three-adic contradiction.",
+    "Wall, Binary26Supplier, UnitaryBinary53 and5f75 attribution.",
+    "All endpoint sources, runner/request files, ledger and Git state."
+  ],
+  "remaining_gate": "Hosted strict Lean4.33.1 compilation, independent target type/axiom audits and the owned registered application must succeed. No local Lean runtime or compiled acceptance is claimed."
+}

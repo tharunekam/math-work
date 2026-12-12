@@ -1,6 +1,7 @@
 import Binary26Supplier
 import DonorBalance5f75
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Prime
 
 /-
 The binary component cannot donate the exceptional prime 53 in the stripped
@@ -53,7 +54,7 @@ theorem no_binary_donor_53 {a j b : ℕ} (S : Finset ℕ)
   have h5 : 5 ∈ S :=
     component_prime_mem S pr bal (by decide) (by decide) (by decide) five'
   have h1613 : 1613 ∈ S :=
-    component_prime_mem S pr bal (by decide) (by decide) (by decide) endpoint'
+    component_prime_mem S pr bal (by norm_num : Nat.Prime 1613) (by decide) (by decide) endpoint'
   have h5erase : 5 ∈ S.erase 1613 := Finset.mem_erase.mpr ⟨by decide, h5⟩
   have left : 3 ∣ ∏ p ∈ S.erase 1613, (1 + p) :=
     (by decide : 3 ∣ 1 + 5).trans
