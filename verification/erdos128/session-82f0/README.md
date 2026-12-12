@@ -230,3 +230,21 @@ Definitions, not the expanded Cell theorem. All28 facet premises remain in
 its endpoint; the independent literal contract will change only its import
 and final theorem invocation. Strict compilation, fresh kernels and named
 axioms remain pending for this generic checker.
+
+The first Compact run48911839120 strictly compiled and freshly kernel-checked
+the accepted Definitions and the new CompactSelection helper. It stopped in
+Algebra.quad_const: simplification had not rewritten the matrix-valued outer
+product argument, so the following rewrite did not match; two simp entries
+were also unused. The exact diagnostic and complete source/environment binding
+are archived under `harness/failures/48911839120/`. The narrow repair proves
+the outer-constant function equality explicitly before applying quad_outer.
+Every theorem statement, certificate datum and other proof is unchanged; all
+strict gates remain enabled. The repaired Compact endpoint awaits a new frozen
+run, and Tree/Domain helpers are excluded from that immediate retry.
+
+The six-file leaf-simplification experiment archive records a grid10000 MILP
+with a30-second timeout and no incumbent, without an impossibility claim. A
+different slack-maximizing LP followed by exact RREF produced a smaller leaf28
+replacement and passed both conditional rational checks on its unchanged path.
+The canonical full packet remains unchanged. These experiments do not assert
+a new full-domain or Lean result.

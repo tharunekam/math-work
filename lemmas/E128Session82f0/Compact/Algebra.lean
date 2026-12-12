@@ -157,8 +157,13 @@ theorem quad_symProd (a b : IVec) (w : W) :
 theorem quad_const (q : ℤ) (w : W) :
     quad (fun _ _ => q) w = (q : ℝ) * (mass w)^2 := by
   have h := quad_outer (fun _ => q) (fun _ => (1 : ℤ)) w
-  simp only [outer, mul_one, lin_const, Int.cast_one, one_mul] at h
-  rw [h]
-  ring
+  have houter : outer (fun _ => q) (fun _ => (1 : ℤ)) = (fun _ _ => q) := by
+    funext i j
+    exact mul_one q
+  rw [houter] at h
+  simp only [lin_const, Int.cast_one, one_mul] at h
+  calc
+    quad (fun _ _ => q) w = (q : ℝ) * mass w * mass w := h
+    _ = (q : ℝ) * (mass w)^2 := by ring
 
 end E128Session82f0.Compact

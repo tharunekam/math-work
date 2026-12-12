@@ -1,0 +1,62 @@
+{
+  "canonical_full_packet_modified": false,
+  "files": [
+    {
+      "bytes": 7520,
+      "path": "verification/erdos128/session-82f0/search/milp_simple_weights_82f0.py",
+      "sha256": "8d9d796ff18d7feefd47e0a45f7c52c7733b916cc7772298f9a641ac25ae7e01"
+    },
+    {
+      "bytes": 3003,
+      "path": "verification/erdos128/session-82f0/review/milp-leaf-28-grid-10000.json",
+      "sha256": "fc9b8e0077f9e4335429309fe8c121e9d1746d0902dc872c12ac27bbb4e6605d"
+    },
+    {
+      "bytes": 13520,
+      "path": "verification/erdos128/session-82f0/review/slack-objective-leaf-28.json",
+      "sha256": "3598ed5a734ba95e43325d67a22f848608625a658051b8c4f05b2155ea2e8992"
+    },
+    {
+      "bytes": 8448,
+      "path": "verification/erdos128/session-82f0/search/slack_face_probe_82f0.py",
+      "sha256": "b95d20e18c2e2a6d056538f2ce91f92234bb2a6f27554fb89c0cb5113035879e"
+    },
+    {
+      "bytes": 18999,
+      "path": "verification/erdos128/session-82f0/review/slack-face-leaf-28-exact.json",
+      "sha256": "6cd7e6997ffe5c3564c9d063a35a3c5dbbaa8d9c9b006a98ad407f21fcc11a37"
+    }
+  ],
+  "full_domain_replacement_acceptance": false,
+  "implementation_note": "First slack-face execution completed its computations but JSON serialization rejected a NumPy count; cast the count to ordinary int and reran the corrected script. No result was accepted from the failed serialization run.",
+  "interpretation": "Fixed-grid MILP was time bounded with no incumbent; it is not an impossibility result. Maximum coefficient slack followed by exact rational RREF found a different smaller certificate under the identical complete signed path. Both pinned conditional checkers pass. Only leaf28 was tested. No full packet rewrite or Lean acceptance follows.",
+  "kind": "SESSION82F0_EXACT_LEAF_SIMPLIFICATION_PROBES",
+  "leaf_index": 28,
+  "lean_acceptance": false,
+  "max_slack": {
+    "candidate_leaf_bytes": 5763,
+    "candidate_leaf_sha256": "e6e640a600ce8275030a23609228c3cf50e550651886077aca58a7f9bc5996d2",
+    "exact_nonzero_residuals": 3,
+    "exact_status": "both_conditional_fraction_checks_passed",
+    "free_variables": 0,
+    "maximum_denominator_digits": 24,
+    "original_leaf_bytes": 6143,
+    "totals": {
+      "capacity_duals": 22,
+      "half_instances": 11,
+      "leaves": 1,
+      "product_multipliers": 69,
+      "square_multipliers": 8,
+      "symmetric_matrix_entries_checked": 169
+    }
+  },
+  "milp": {
+    "denominator": 10000,
+    "exact_status": "no_accepted_candidate",
+    "solver_message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+    "solver_seconds": 32.23920201100009,
+    "solver_status": 1
+  },
+  "packet_sha256": "41d8685bd4a57ec21a620766a95a6bf8c7588ca3f3c7962e13a37101fcad0943",
+  "session_id": "sess-20261211-2255-82f0"
+}

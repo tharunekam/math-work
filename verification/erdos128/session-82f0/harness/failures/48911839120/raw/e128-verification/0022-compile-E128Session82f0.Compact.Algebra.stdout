@@ -1,0 +1,23 @@
+E128Session82f0/Compact/Algebra.lean:161:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  quad (outer (fun x => q) fun x => 1) w
+in the target expression
+  quad (fun x x_1 => q) w = ↑q * mass w ^ 2
+
+q : ℤ
+w : W
+h : quad (outer (fun x => q) fun x => 1) w = ↑q * mass w * mass w
+⊢ quad (fun x x_1 => q) w = ↑q * mass w ^ 2
+E128Session82f0/Compact/Algebra.lean:160:13: error: This simp argument is unused:
+  outer
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_one, lin_const, Int.cast_one, one_mul] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+E128Session82f0/Compact/Algebra.lean:160:20: error: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [outer, lin_const, Int.cast_one, one_mul] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
