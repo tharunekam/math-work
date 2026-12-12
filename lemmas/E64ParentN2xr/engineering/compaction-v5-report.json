@@ -1,0 +1,43 @@
+{
+  "session_id": "sess-20261211-2304-n2xr",
+  "status": "V5 addresses diagnosed V4 failures; full parent compilation pending unchanged stock checker.",
+  "candidate": "ParentCandidateV5.lean",
+  "candidate_sha256": "8cc124a28e2ef4de67c9d5429cc495a1ce8103540b3d7a077b4e908a02580241",
+  "candidate_bytes": 524106,
+  "candidate_git_blob": "e56bf8ccf0a00f8eb5fc97bc27d193b6297870dc",
+  "size_cap": 524288,
+  "margin": 182,
+  "reproduced_exactly": true,
+  "reproduction_command": "node compact-parent-v5.mjs inputs ParentCandidateV5FinalReproduced.lean",
+  "repairs": {
+    "plain_object_prototype_bug": "V4 replaced 38 constructor tactic identifiers with inherited JavaScript Object constructor text. V5 rewrites only explicitly owned string entries; token-by-token audit passes.",
+    "branch_bar_whitespace": "V4 collapsed whitespace after branch |, allowing Mathlib absolute-value notation to consume match alternatives. V5 preserves every original whitespace gap before and after |.",
+    "numeric_representations": "Unchanged from independently kernel-proved flat encoding; no extra compression used.",
+    "bounded_binder_comparisons": "Preserve Unicode ≤ and ≥ everywhere because Mathlib bounded binder syntax does not accept all ASCII synonyms.",
+    "valid_inc_aliases": "Seven H2-typed explicit h wrappers apply @H1.NAME n R h, preserving remaining implicit binders and generalized field notation.",
+    "cardinality_definitional_equality": "Unique common-linked card=1 proof now exact Nat.le_antisymm hle hpos; Lean unifies definitional aliases directly instead of treating cardinalities as separate omega atoms.",
+    "reducer_namespace_scope": "Move original open Finset Matrix SimpleGraph inside reducer namespace to prevent imported SimpleGraph names leaking into H1/H2."
+  },
+  "rename_stage_token_audit": {
+    "Reducer": {
+      "tokens": 14955,
+      "explicit_map_substitutions": 41,
+      "all_tokens_exact": true
+    },
+    "H1": {
+      "tokens": 91247,
+      "explicit_map_substitutions": 1929,
+      "all_tokens_exact": true
+    },
+    "H2": {
+      "tokens": 159387,
+      "explicit_map_substitutions": 5536,
+      "all_tokens_exact": true
+    }
+  },
+  "numeric_values": "Unchanged from independently kernel-proved flat encoding; all113 original values retained,99 compressed and14 literal.",
+  "lexical_receipt": "v5-lexical-preflight.json",
+  "full_catalog_validation": false,
+  "full_parent_verified": false,
+  "v4_preserved": true
+}
