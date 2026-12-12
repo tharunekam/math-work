@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "Registry revision 6413 confirms live G23 same run label; prior expiry 2026-12-12T01:15:05.796315Z. Request stock-planner heartbeat for this checkpoint.",
+  "coordination": "Registry revision 6426 confirms live G23 same designated run label, expiry 2026-12-12T02:30:41.068191Z; request stock-planner heartbeat for this verified checkpoint.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2006,6 +2006,22 @@
       "run": 48909158316,
       "audit_source": "dedd6477066727b0b0833d3181855d0017cf6c36",
       "audit_result": "a9c299638bd6b531222b8ee623b352efdf679abe"
+    },
+    "g23_clean_component_transport": {
+      "proof": "ab580d1d962f400724f49216d508ece81f594cff",
+      "proof_path": "research/math-fleet/workers/w9061569/clean_component_transport.md",
+      "lean_source": "816d2cb415833cde9d698eb59df8f15fe4a1a878",
+      "workflow": "609509ba68d326062cb6f9522e32ed7561b747ef",
+      "checker_run": 48914847823,
+      "job": 150439137642,
+      "status": "success",
+      "declarations": 4,
+      "source_blob": "a7da4e86b31054c70ff0fc324c8baadcf37cca87",
+      "source_sha256": "04a46512ae96a61dd87e595eeda97a5d6da219c5837f9fc950451cd479bdee53",
+      "receipt_commit": "f2704280cf72e056a4bc8f189c342d66dc887fd8",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/clean-component-transport-receipts.json",
+      "original_ten_revalidated": true,
+      "scope": "General clean regular F-component transport r*b(j)=sum_F(j)b(w) for arbitrary d leave cells of covered degree d, even unequal cell sizes; spectral-radius separation and elementary P2 vs clean component size>=3 exclusion. Saturated two-hole family: |Y|<=5|X|-d^2+4p-2c and |Y|>=2q(d-q+1) for q<=p0. Excludes d=12 and hence all even d>=12; d=10 only six aggregate profiles, all necessarily regular. Full graph extraction and spectral argument mathematical. Root open."
     }
   },
   "results": [
@@ -2475,9 +2491,20 @@
       "source_blob": "55d401856f6ecd96cdaa530d974031f19d0d2d42",
       "source_sha256": "7f723c3bd4a622ef9a8fdb4df8159c5f5a4578710306f379f218676f61bfb59f",
       "scope": "Auxiliary arithmetic and abstract assignment; graph-level proof not end-to-end formalized."
+    },
+    "g23_clean_component_transport": {
+      "run": 48914847823,
+      "job": 150439137642,
+      "status": "success",
+      "declarations": 4,
+      "source_blob": "a7da4e86b31054c70ff0fc324c8baadcf37cca87",
+      "source_sha256": "04a46512ae96a61dd87e595eeda97a5d6da219c5837f9fc950451cd479bdee53",
+      "receipt_commit": "f2704280cf72e056a4bc8f189c342d66dc887fd8",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/clean-component-transport-receipts.json",
+      "original_ten_revalidated": true
     }
   },
-  "next_action": "Do not replay completed G23 two-hole proof. Investigate unrestricted leaves and bounded h>=3, or d=12 equality only if substantive. Root remains open; no filing without exact pinned canonical verification.",
+  "next_action": "Do not replay completed d=12 boundary. Pursue general clean component spectral transport at h>=3 or independent unrestricted regular/irregular minimum-degree obstructions; no canonical filing without exact pinned verification.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2772,8 +2799,8 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Saturated two-hole family excluded for even d>=14; d=12 equality necessary profile, not existence. Next seek non-saturated arbitrary regular/irregular obstructions or bounded h>=3.",
-  "most_recent_pinned_check": 48909158316,
+  "current_scope": "Even-degree saturated two-hole family excluded for all d>=12; six necessary aggregate profiles at d=10, all regular. General clean component transport applies beyond saturated packing. Root open.",
+  "most_recent_pinned_check": 48914847823,
   "publication_reconciliation_latest": {
     "root": "Fresh public problem record open, exact Lean signature read, canonical main root proof path 404.",
     "h2": {
@@ -2798,7 +2825,7 @@
     },
     "w121": "Actual owner 47718911940 compile failure/archive success, independent 47718378237 compile success. Read-only.",
     "signed_api": "Both submission endpoints remain inaccessible; both current canonical H2/H3 proof bytes match immutable landings and exact landing attribution. W103 PR328 still merged. W121 owner compile failure/archive success, independent compile success. No duplicate filing.",
-    "attempt_current": "Canonical 552(ii) root open/404; 1052 H2 and H3 canonical blobs match immutable landings (H2 receipt 36646 tharunekam, H3 replacement 50306 Cameron-Lyons); W103 PR328 merged; W121 existing workflows inspected read-only; signed API endpoints inaccessible; no duplicate filing."
+    "attempt_current": "Fresh canonical 552(ii) root absent (404) and site open; 1052 H2/H3 canonical bytes freshly matched immutable landings, W103 PR328 still merged, W121 existing owner failure/archive success and independent compile success. Signed endpoints inaccessible; no duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -3572,6 +3599,27 @@
       "arithmetic_profiles": 542759,
       "actual_small_packings": 38,
       "repeat_byte_identical": true
+    },
+    "g23_clean_component_transport": {
+      "passed": true,
+      "repeat_byte_identical": true,
+      "actual_graphs": 19,
+      "actual_markings": 3089,
+      "actual_clean_pair_commutators": 232,
+      "actual_transport_rows": 514,
+      "actual_positive_transport_rows": 274,
+      "actual_clean_P2": 26,
+      "actual_union_lower_bounds": 26,
+      "actual_two_hole_union_bounds": 6,
+      "dirty_component_union_caps": 1646,
+      "feasible_local_binary_rows": 31160,
+      "local_large_run_exclusions": 1970,
+      "nonnegative_triple_profiles": 16807,
+      "positive_dirty_union_controls": 1582,
+      "tight_dirty_union_controls": 24,
+      "source_sha256": "2510aa946edd9b94b91b448db237947ccefa46005e5e696a0a0b2160171d3a71",
+      "result_sha256": "535dbbdcf8b949171be531e4f5a204c4b53d6b2133dd9d3456d77e52f2b06121",
+      "scope": "Exact local attachment audit; no actual simultaneous clean P2 and separate size>=3 clean component found, synthetic local controls exercise this restriction. No large saturated realizations."
     }
   }
 }
