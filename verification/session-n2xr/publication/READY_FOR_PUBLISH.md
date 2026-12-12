@@ -1,6 +1,6 @@
-# Erdős 64 bounded common-pattern step — READY_FOR_PUBLISH
+# Erdős 64 bounded common-pattern step — SUBMITTED_QUEUED
 
-The exact proof is complete and accepted on its actual one-file submission fork. The manual publication claim held by `sess-20261211-2304-n2xr` is released. The verified source and raw accepted verdict are registered once in the existing automatic publisher intake at main commit `b869306c0d9285269a090a49e307e68db60a7695`.
+The exact proof is complete and accepted on its actual one-file submission fork. Its existing signed filing is [receipt 85121](https://lefttosolve.com/r/85121), received 2026-12-12T02:49:46.553Z for `tharunekam`. The observed per-file state is **queued**. Both the earlier manual publication scope and the subsequent signed-receipt reconciliation scope are released. Do not create a duplicate filing.
 
 ## Exact submission
 
@@ -22,18 +22,12 @@ Complete final evidence is committed at [75a7d5d775b69e1db843526f1887cd3d033a709
 
 The final priority packet at [14efc7a5e3e16190bcb3c7c8c19abbec2055206f](https://github.com/tharunekam/math-work/tree/14efc7a5e3e16190bcb3c7c8c19abbec2055206f/verification/session-n2xr/publication/final-priority) records exact canonical proof absence, unchanged prerequisite/checkers/catalog, live signed queue, cached pending views, and322 inspected PRs with an explicit metadata exception. Canonical's later tools-tree change was solely merger_loop.sh; acceptance remains correctly bound to the tested tree a5c506…, not the newer tree.
 
-## Publication access and handoff
+## Existing filing and released reconciliation
 
-The single concrete upstream PR attempt returned **HTTP403: Resource not accessible by integration**. The after-attempt all-state exact-head lookup was empty at02:22:42UTC. The same session's authorized Brave route lacked its originating browser context, and the local CLI was unauthenticated. No PR, signed filing, scheduler execution or merge is claimed. See `access-outcome.json`.
+Public [receipt 85121](https://lefttosolve.com/r/85121) and [envelope 09b7bcfda92fe8b3095ed966](https://lefttosolve.com/api/submissions/09b7bcfda92fe8b3095ed966) bind the exact accepted source shown above. The live queue, receipt and unique signed manifest line agree. The complete source was independently fetched at the immutable actual fork, rehashed, and compared byte-for-byte with the original accepted checker archive. Receipt-line and decoded-signature hashes match; an additional public SSH signature check succeeds without a credential or private key. Account-key ownership was not independently checked.
 
-Ready title: **[batch] Erdős 64: prove the bounded cage common-pattern step**
+The envelope's `accepted: 3` is ingress count, and the exact E64 per-file disposition was `queued` at the 03:08:51 UTC receipt observation. Later proof-processing acceptance, an upstream PR, merge, full conjecture result or leaderboard change is not asserted. The same envelope contains the independently reconciled H3 receipt 85120 and the peer's E132 filing; those scopes remain untouched.
 
-The complete ready body is `pr-body-ready.md`; exact machine-readable bindings and next steps are in `ready-handoff.json`. The source and raw verdict are bound in `verification/oma-publication/ready.json`; `intake-enqueue-receipt.json` verifies the exact row and all immutable readbacks. All159 pre-existing entries/groups, including H3 and the peer's new E132 packet, were preserved.
+Scope `parent_signed_receipt_reconciliation_n2xr` was claimed at `89fc7bddb5f2e9ecaf3c70660b782c023b834223` and is completed and released at 2026-12-12T03:15:31.186169+00:00. The original raw evidence, complete source, accepted checker receipt, source-bound authentication and release are in `filing-reconciliation/`. The earlier HTTP 403 manual-PR access outcome remains preserved as historical evidence in `access-outcome.json`.
 
-The existing publisher may consume this entry. Before manual publication, an enabled session must first coordinate ownership and the automatic intake row, then refresh exact canonical/queue/PR priority. After a502 or timeout, inspect existing filings before retrying. The prepared command, after that coordination, is:
-
-```sh
-gh pr create --repo lefttosolve2/open-math-agents --base main --head tharunekam:submission/erdos64-parent-sess-20261211-2304-n2xr --title '[batch] Erdős 64: prove the bounded cage common-pattern step' --body-file verification/session-n2xr/publication/pr-body-ready.md
-```
-
-Preserve the existing child PR259847 and all original mathematical attribution. This proves the registered bounded common-pattern step; the at-least-72-vertex sibling and full Erdős64 conjecture remain outside this result.
+Monitor receipt 85121 and the exact canonical path. Do not refile this accepted source. The existing automatic-intake entries and peer groups remain intact; only this E64 handoff metadata is reconciled. No publisher host or scheduler execution is inferred. Preserve child PR 259847 and all original mathematical attribution. The at-least-72-vertex sibling and full Erdős 64 conjecture remain outside this result.
