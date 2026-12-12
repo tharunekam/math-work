@@ -1,0 +1,171 @@
+--- approved-group366-reader.py
++++ unbound-group163-reader.py
+@@ -15,19 +15,19 @@
+ import zipfile
+ 
+ 
+-RUN = 48946068089
++RUN = 0
+ ATTEMPT = 1
+-HEAD = "bab1919d990086cd091d1bc324facdd5980ed968"
+-WORKFLOW = 450826311
+-JOB = 150542068478
++HEAD = "0000000000000000000000000000000000000000"
++WORKFLOW = 0
++JOB = 0
+ SESSION = "sess-20261211-2255-82f0"
+ BRANCH = "swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2"
+ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+ NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*")
+ PINS = {
+-    "source-check.py": "650f077b321b8895995b307680ec6b2c160eab4ab282f90c52e37f3df29e2dee",
+-    "source-request.json": "bbae77612ed2dd2d9b2f9612b36573f46a7271ce92ed29c38310d24706e5885b",
+-    "source-workflow.yml": "b77499d90d47675d2809f86504b12ac40a258e717a3e657d1adcfb067a115c4b",
++    "source-check.py": "157ca1b9adf40c9e521dc8e79458238f93994c868a60a6f09da7448fd2e09129",
++    "source-request.json": "efd74bbcce5ec903ccc6ec26ede0093bbf5bf378c4be74c57eb912a2c8b0a1ff",
++    "source-workflow.yml": "cbccc8478a51a833fa8c829fb4f1d95b3972fc6a02a38bd0ae0c12165eb51401",
+     "formal-lakefile.toml": "738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c",
+ }
+ STRICT_FLAGS = ["--root=.", "-j1", "-M24000", "-DElab.async=false",
+@@ -67,7 +67,7 @@
+ 
+ def expected_audit(audit):
+     lines = ["import " + name for name in audit["imports"]]
+-    lines.extend(["", "/-! Exact Group366 " + audit["id"] + " public type and axiom contracts. -/", ""])
++    lines.extend(["", "/-! Exact Group163 " + audit["id"] + " public type and axiom contracts. -/", ""])
+     lines.extend("example : " + row["type"] + " := " + row["term"] for row in audit["examples"])
+     lines.append("")
+     for name in audit["axiom_names"]:
+@@ -87,13 +87,13 @@
+     report_path = args.report or args.metadata / "independent-audit.json"
+     text_output = args.text_output or args.metadata / "authenticated-text"
+     report = {
+-        "schema": "e107-group366-independent-artifact-audit-v1",
++        "schema": "e107-group163-independent-artifact-audit-v1",
+         "observed_utc": datetime.now(timezone.utc).isoformat(),
+         "auditor_sha256": digest(Path(__file__).resolve()),
+         "run_id": RUN, "attempt": ATTEMPT, "head_sha": HEAD, "job_id": JOB,
+         "external_artifact_authenticated": False, "complete": False,
+         "stock_sequence_accepted": False, "strict_native_sequence_accepted": False,
+-        "new_lean_execution": False, "root_problem_proved": False, "group366_closed": False,
++        "new_lean_execution": False, "root_problem_proved": False, "group163_closed": False,
+         "all_990_canonical_leaves_proved": False, "publication_performed": False,
+         "failure": None,
+     }
+@@ -109,14 +109,14 @@
+              and run["repository"]["full_name"] == "tharunekam/math-work"
+              and run["head_branch"] == BRANCH, "Wrong source workflow/branch")
+         need(run["status"] == "completed", "Actual run is not complete")
+-        matches = [j for j in jobs["jobs"] if j["id"] == JOB and j["name"] == "group366-stock-and-native"]
++        matches = [j for j in jobs["jobs"] if j["id"] == JOB and j["name"] == "group163-stock-and-native"]
+         need(len(matches) == 1 and len(jobs["jobs"]) == 1, "Wrong or incomplete job inventory")
+         job = matches[0]
+         need(job["run_id"] == RUN and job["status"] == "completed", "Actual job is not complete")
+         for field, value in (("head_sha", HEAD), ("run_attempt", ATTEMPT)):
+             if field in job:
+                 need(job[field] == value, "Actual job origin differs")
+-        need(artifact["name"] == f"e107-packet-group366-82f0-{RUN}-{ATTEMPT}"
++        need(artifact["name"] == f"e107-packet-group163-82f0-{RUN}-{ATTEMPT}"
+              and artifact["expired"] is False, "Wrong or expired artifact")
+         origin = artifact["workflow_run"]
+         need(origin["id"] == RUN and origin["head_sha"] == HEAD and origin["head_branch"] == BRANCH,
+@@ -130,7 +130,7 @@
+         for name, sha in PINS.items():
+             need(digest(args.sources / name) == sha, "Independent immutable source differs: " + name)
+         request = json.loads((args.sources / "source-request.json").read_bytes())
+-        need(request["schema"] == "e107-group366-stock-native-v1"
++        need(request["schema"] == "e107-group163-stock-native-v1"
+              and request["enabled"] is True and request["session"] == SESSION, "Wrong reviewed request")
+         need(request["execution"] == {
+             "stock_options_unchanged": True, "stock_stage_timeout_seconds": 60,
+@@ -190,7 +190,7 @@
+             report["zip_members"] = len(infos)
+             summary = read_json("summary.json")
+             report["summary_sha256"] = fingerprint("summary.json")["sha256"]
+-            need(summary["schema"] == "e107-group366-stock-native-receipt-v1"
++            need(summary["schema"] == "e107-group163-stock-native-receipt-v1"
+                  and summary["github_sha"] == summary["driver_checkout_commit"] == HEAD
+                  and str(summary["github_run_id"]) == str(RUN)
+                  and str(summary["github_run_attempt"]) == str(ATTEMPT), "Driver origin differs")
+@@ -200,7 +200,7 @@
+             for field, member, local in (
+                 ("driver_sha256", "provenance/check.py", "source-check.py"),
+                 ("request_sha256", "provenance/request.json", "source-request.json"),
+-                ("workflow_sha256", "provenance/e107-packet-group366-82f0.yml", "source-workflow.yml"),
++                ("workflow_sha256", "provenance/e107-packet-group163-82f0.yml", "source-workflow.yml"),
+             ):
+                 need(summary[field] == PINS[local] == fingerprint(member)["sha256"],
+                      "Executed control differs from independent committed bytes")
+@@ -236,7 +236,7 @@
+                               pending_commands=[c["label"] for c in completed if not c.get("completed")])
+                 return 2
+             need(run["conclusion"] == job["conclusion"] == "success", "Success receipt in unsuccessful run/job")
+-            for step_name in ("Check Group366 originals and exact namespace closure", "Retain actual successes and failures"):
++            for step_name in ("Check Group163 originals and exact namespace closure", "Retain actual successes and failures"):
+                 step = [s for s in job["steps"] if s["name"] == step_name]
+                 need(len(step) == 1 and step[0]["status"] == "completed"
+                      and step[0]["conclusion"] == "success", "Required actual job step failed")
+@@ -246,15 +246,15 @@
+             validation_sources = request["validation_sources"]
+             audits = request["audits"]
+             all_sources = stages + validation_sources
+-            need([s["id"] for s in stages] == ["root", "quadrant", "intermediate", "leaf10", "leaf11", "leaf12"]
++            need([s["id"] for s in stages] == ["root", "quadrant", "intermediate", "leaf03", "leaf04", "leaf05"]
+                  and summary["candidate_sources"] == stages, "Candidate inventory differs")
+             need([s["expected"]["type"] for s in stages] == ["reduction"] * 3 + ["step"] * 3
+-                 and [s["hypothesis_count"] for s in stages] == [4, 4, 3, 0, 0, 0], "Original stock kinds or premises differ")
+-            need([s["id"] for s in validation_sources] == ["wrapper10", "wrapper11", "wrapper12", "close_group"]
++                 and [s["hypothesis_count"] for s in stages] == [4, 2, 3, 0, 0, 0], "Original stock kinds or premises differ")
++            need([s["id"] for s in validation_sources] == ["wrapper03", "wrapper04", "wrapper05", "close_group"]
+                  and summary["validation_sources"] == validation_sources, "Native-only source inventory differs")
+-            need(request["native_seed_stock_stage"] == "leaf12" and request["proof_source_cap_bytes"] == 524288,
++            need(request["native_seed_stock_stage"] == "leaf05" and request["proof_source_cap_bytes"] == 524288,
+                  "Canonical seed anchor or source cap differs")
+-            need(summary["group366_closed"] is True, "Complete receipt does not close the exact group")
++            need(summary["group163_closed"] is True, "Complete receipt does not close the exact group")
+             need(stages[0]["imports"] == [request["canonical"][-1]["module"]]
+                  and stages[1]["imports"] == [stages[0]["module"]]
+                  and stages[2]["imports"] == [stages[1]["module"]]
+@@ -267,7 +267,7 @@
+                  and validation_sources[3]["target"] == stages[2]["expected"]["target"]
+                  and validation_sources[3]["hypothesis_count"] == 0,
+                  "Wrapper targets or unconditional group conclusion differ")
+-            need([a["id"] for a in audits] == ["leaf10", "leaf11", "leaf12", "combined"]
++            need([a["id"] for a in audits] == ["leaf03", "leaf04", "leaf05", "combined"]
+                  and [a["imports"] for a in audits] == [[s["module"]] for s in stages[3:]]
+                  + [[validation_sources[3]["module"]]], "Original and combined audits are not isolated")
+             need(len({s["id"] for s in all_sources}) == len(all_sources) == 10
+@@ -385,7 +385,7 @@
+                     need(fingerprint(trace_path) == record["lake_trace"], "Stock trace bytes differ")
+ 
+             stock_axioms = {}
+-            need(set(summary["stock"]) == {"root", "quadrant", "intermediate", "leaf10", "leaf11", "leaf12"}, "Incomplete stock stage inventory")
++            need(set(summary["stock"]) == {"root", "quadrant", "intermediate", "leaf03", "leaf04", "leaf05"}, "Incomplete stock stage inventory")
+             for index, row in enumerate(stages):
+                 state = summary["stock"][row["id"]]
+                 verdict_rel = "stock/" + row["id"] + "/verdict.json"
+@@ -435,7 +435,7 @@
+                 need(NAME.fullmatch(module) is not None and module.startswith("OMAReductions."),
+                      "Unsafe seeded canonical module")
+                 original_objects = object_set("stock-modules/" + rel)
+-                anchor = summary["stock"]["leaf12"]["modules"][module]
++                anchor = summary["stock"]["leaf05"]["modules"][module]
+                 need(anchor["source"] == pin_of(row) and anchor["objects"] == original_objects,
+                      "Canonical seed is not bound to the last original stock leaf")
+                 expected_seed = {"source": pin_of(row),
+@@ -553,12 +553,12 @@
+                 known[module] = (base, str(build / (rel + ".olean")))
+             need([c["label"] for c in commands] == expected_labels, "Actual command order differs")
+             need(audit_message_count == 56 and len(public_reports) == 28
+-                 and list(reports_by_audit) == ["leaf10", "leaf11", "leaf12", "combined"],
++                 and list(reports_by_audit) == ["leaf03", "leaf04", "leaf05", "combined"],
+                  "Incomplete ordered isolated/combined public audit coverage")
+             report.update(
+                 complete=True, stock_sequence_accepted=True, strict_native_sequence_accepted=True,
+-                status="Authenticated six genuine stock stages and independent namespace-wrapper composition of exact quadrant.H2 for cases366 through375; other quadrant and root premises remain explicit",
+-                group366_closed=True, stock_stages=6, strict_compiler_passes=14, independent_kernel_passes=14,
++                status="Authenticated six genuine stock stages and independent namespace-wrapper composition of exact quadrant.H2 for cases163 through255; other quadrant and root premises remain explicit",
++                group163_closed=True, stock_stages=6, strict_compiler_passes=14, independent_kernel_passes=14,
+                 exact_type_checks=16, public_axiom_reports=public_reports,
+                 public_axiom_reports_by_audit=reports_by_audit, source_positioned_audit_messages=audit_message_count,
+                 stock_ancestor_modules={row["id"]: summary["stock"][row["id"]]["ancestor_modules"] for row in stages},
