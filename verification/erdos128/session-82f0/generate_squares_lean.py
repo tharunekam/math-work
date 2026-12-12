@@ -21,7 +21,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 BASE_PATH = HERE / 'generate_lean.py'
-BASE_SHA256 = '7c41a6fc8649ffaa9bc39ba45150375810213324db592f905764b1841efc64fe'
+BASE_SHA256 = 'cd4f04fcb2bdc9355b60b8e8e443de5210b146a950085bc4bc3b8ca79981df93'
 assert hashlib.sha256(BASE_PATH.read_bytes()).hexdigest() == BASE_SHA256
 SPEC = importlib.util.spec_from_file_location('attributed_r_generator', BASE_PATH)
 B = importlib.util.module_from_spec(SPEC)

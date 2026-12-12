@@ -1,0 +1,148 @@
+def main():
+    e = c.Engine(args.alpha)
+    for initial_a, initial_b in INITIAL:
+        e.add(np.asarray(initial_a, dtype=int), F(initial_b))
+    if args.order:
+        raise SystemExit('Extra ordering assumptions are outside this claim.')
+    eye = np.eye(n, dtype=int)
+    stats = {'nodes': 0, 'leaves': 0, 'max_depth': 0, 'square_splits': 0, 'conditional_scope': 'root-right', 'initial_assumptions': INITIAL, 'full_domain_proved': False}
+    depth_limit = int(os.environ.get('E128_MAX_DEPTH', '40'))
+    if not 1 <= depth_limit <= 128:
+        raise ValueError('invalid explicit depth limit')
+    cache = {}
+    for cache_dir in filter(None, os.environ.get('E128_RESUME', '').split(':')):
+        for filename in Path(cache_dir).glob('*.json'):
+            old = json.loads(filename.read_text())
+            if old.get('alpha') != str(args.alpha):
+                raise ValueError('cached alpha mismatch')
+            key = tuple((tuple(a), b) for a, b in old['path'])
+            cache[key] = old
+    start = time.perf_counter()
+    logdir = args.output.parent / (args.output.stem + '-nodes')
+    logdir.mkdir(parents=True, exist_ok=True)
+    path = [[a.copy(), b] for a, b in INITIAL]
+
+    def rec(depth):
+        if stats['nodes'] >= args.node_limit or depth > depth_limit:
+            raise RuntimeError('bounded_search_limit')
+        stats['nodes'] += 1
+        stats['max_depth'] = max(depth, stats['max_depth'])
+        old = cache.get(tuple((tuple(a), b) for a, b in path))
+        if old is not None:
+            if 'tree' in old:
+                stats['leaves'] += 1
+                return old['tree']
+            a = np.asarray(old['split'][0], dtype=int)
+            b = F(old['split'][1])
+            e.add(a, b)
+            path.append([list(map(int, a)), str(b)])
+            left = rec(depth+1)
+            path.pop()
+            e.pop()
+            e.add(-a, -b)
+            path.append([list(map(int, -a)), str(-b)])
+            right = rec(depth+1)
+            path.pop()
+            e.pop()
+            return ['b', list(map(int, a)), str(b), left, right]
+        lo = [e.opt(row) for row in eye]
+        hi = [e.opt(-row) for row in eye]
+        if any(z is None for z in lo + hi):
+            raise RuntimeError('infeasible_cell_requires_separate_exact_certificate')
+        xs = np.asarray([v[1] for v in lo + hi])
+        t = c.complete_rlt(e, xs)
+        nodeid = stats['nodes']
+        record = {'conditional_scope': 'root-right', 'initial_assumptions': INITIAL, 'full_domain_proved': False, 'node': nodeid, 'depth': depth, 'global_depth': depth+1, 'alpha': str(args.alpha),
+                  'path': path.copy(), 'bound': None if t is None else t[0]}
+        if t is not None and t[0] < 0.040000003:
+            cert = c.exact_rlt(e, t)
+            if cert is not None:
+                stats['leaves'] += 1
+                record['tree'] = [c.engine.get('certificate_tag', 'r'), cert]
+                (logdir / f'leaf-{nodeid:05}.json').write_text(json.dumps(record, separators=(',', ':')))
+                print(json.dumps(dict(stats, event='leaf', bound=t[0], elapsed=time.perf_counter()-start)), flush=True)
+                return [c.engine.get('certificate_tag', 'r'), cert]
+        l = np.asarray([z[0] for z in lo])
+        u = -np.asarray([z[0] for z in hi])
+        split = None
+        if t is not None:
+            ii, jj = np.triu_indices(n)
+            Y = np.zeros((n, n))
+            Y[ii, jj] = t[3].x[:-1]
+            Y[jj, ii] = Y[ii, jj]
+            record.update(moment=Y.tolist(), adjacency=A.tolist(), target=0.04)
+            # Each child facet squared excludes the same indefinite moment.
+            for a, b in (negative_cuts(Y) if os.environ.get('E128_SPLIT_MODE', 'capacity-first') == 'square-first' else []):
+                low, high = e.opt(a)[0], -e.opt(-a)[0]
+                if low < -1e-5 and high > 1e-5 and min(-low, high) > 0.08*(high-low):
+                    split = (a, b)
+                    stats['square_splits'] += 1
+                    break
+            if split is None and os.environ.get('E128_SPLIT_MODE') == 'dual-capacity':
+                split = priced_capacity_split(e, Y, t[0])
+            if split is None:
+                mean = Y.sum(axis=1)
+                vals = B * mean
+                adj = vals @ A
+                rem = .5 - vals.sum(axis=1)
+                en = np.where((rem[:, None] > -1e-7) & (rem[:, None] < mean[None, :] + 1e-7)
+                              & (B == 0), (vals * adj).sum(axis=1)[:, None] + 2*rem[:, None]*adj, np.inf)
+                for k in np.argsort(en, axis=None)[:40]:
+                    mask, p = np.unravel_index(k, en.shape)
+                    for a in (B[mask], B[mask] + eye[p]):
+                        low, high = e.opt(a)[0], -e.opt(-a)[0]
+                        if low < .5-1e-5 and high > .5+1e-5 and min(.5-low, high-.5) > .08*(high-low):
+                            split = a, F(1, 2)
+                            break
+                    if split is not None:
+                        break
+            if split is None:
+                for a, b in negative_cuts(Y):
+                    low, high = e.opt(a)[0], -e.opt(-a)[0]
+                    if low < -1e-5 and high > 1e-5 and min(-low, high) > .08*(high-low):
+                        split = a, b
+                        stats['square_splits'] += 1
+                        break
+        if split is None and t is None:
+            sums = B @ xs.T
+            cm = 1-B
+            cutloss = ((B @ A)*B).sum(axis=1) + ((cm @ A)*cm).sum(axis=1)
+            possible = (sums.min(axis=1) < .5-1e-6) & (sums.max(axis=1) > .5+1e-6) & (B[:, 0] == 0)
+            rank = np.flatnonzero(possible)
+            if len(rank):
+                fraction = np.mean(sums[rank] > .5, axis=1)
+                score = cutloss[rank] + 3*np.abs(fraction-.5) + 8*np.abs(sums[rank].mean(axis=1)-.5)
+                split = B[rank[np.argmin(score)]], F(1, 2)
+        if split is None:
+            k = int(np.argmax(u-l))
+            split = eye[k], c.engine['frac']((u[k]+l[k])/2)
+        a, b = split
+        record['split'] = [list(map(int, a)), str(b)]
+        (logdir / f'node-{nodeid:05}.json').write_text(json.dumps(record, separators=(',', ':')))
+        print(json.dumps(dict(stats, event='split', bound=None if t is None else t[0],
+                              normal=list(map(int, a)), threshold=str(b), elapsed=time.perf_counter()-start)), flush=True)
+        e.add(a, b)
+        path.append([list(map(int, a)), str(b)])
+        left = rec(depth+1)
+        path.pop()
+        e.pop()
+        e.add(-a, -b)
+        path.append([list(map(int, -a)), str(-b)])
+        right = rec(depth+1)
+        path.pop()
+        e.pop()
+        return ['b', list(map(int, a)), str(b), left, right]
+
+    try:
+        tree = rec(0)
+    except Exception as exc:
+        traceback.print_exc()
+        result = dict(stats, status='incomplete', error=str(exc), elapsed=time.perf_counter()-start)
+        (args.output.parent / (args.output.stem + '-summary.json')).write_text(json.dumps(result, indent=2)+'\n')
+        print(json.dumps(result), flush=True)
+        return 2
+    args.output.write_text(json.dumps(dict(CONTEXT, tree=tree), separators=(',', ':')))
+    result = dict(stats, status='conditional_exact_candidate_unverified', elapsed=time.perf_counter()-start)
+    (args.output.parent / (args.output.stem + '-summary.json')).write_text(json.dumps(result, indent=2)+'\n')
+    print(json.dumps(result), flush=True)
+    return 0

@@ -78,18 +78,18 @@ independent kernel replay, not by the Python result alone.
 | Threshold | Exact rational evidence | Formal integration state at this checkpoint |
 |---|---|---|
 | `71/200` | Original immutable certificate | Original baseline |
-| `5/14` | Original r-leaf verifier; 2 leaves, 15 feasible halves | Both cells and assembly passed strict compilation and kernel replay in run 48903337196; run 48905043921 left two Fin-atom identities; the present two-tactic binding repair awaits a new strict replay |
-| `9/25` | Unchanged original r-leaf verifier plus independent matrix check; 11 leaves, 54 halves, 868 facet products | Source `c5ba9767f88ea56968e53005d83aedb5f4ca5830` shares the remaining Fin-atom repair; strict donor and four-row verification remains pending |
+| `5/14` | Original r-leaf verifier; 2 leaves, 15 feasible halves | Both cells and assembly passed strict compilation and kernel replay in run 48903337196; run 48905043921 left two Fin-atom identities; the two-tactic binding repair is frozen in run 48906645456 at source `d3269698465fda3af863b68e7eef1db4b3a0fa01` |
+| `9/25` | Unchanged original r-leaf verifier plus independent matrix check; 11 leaves, 54 halves, 868 facet products | The same two-tactic Fin-atom repair is applied to the present source; strict donor and four-row verification remains pending |
 | `3/8` | Original r-leaf packet with 398 leaves; separate square packet checked by both vector and matrix methods | Compressed square packet translated into 137 isolated modules under `E128Session82f0.QFull`; not yet compiled |
-| `2/5` | Complete conditional LEFT candidate with one explicit extra halfspace; RIGHT remains open | Independent conditional validation pending; no full-domain certificate or theorem |
+| `2/5` | Complete conditional LEFT candidate with one explicit extra halfspace; RIGHT remains open | LEFT passed both exact conditional Fraction checks; no full-domain certificate or Lean theorem |
 
 The preferred compressed `9/25` packet has SHA256
 `ac22e4d3156424eee6521473cf9acb83f2b0ebebbce1fab731c6dccbd9194321`.
-Its repaired 14-module source totals 220,816 bytes. The compressed `3/8`
+Its repaired 14-module source totals 220,820 bytes. The compressed `3/8`
 square packet has SHA256
 `977f46ed716f665459aeb2e9f92d0bbd3fb72d6d2f933bd9067c45155be58e80`.
 Its 134 leaves use 1,333 feasible halves, 9,704 facet products and 471
-squares. The 137 generated modules total 5,312,294 bytes. These multiple-file
+squares. The 137 generated modules total 5,312,298 bytes. These multiple-file
 research proofs do not establish compliance with a future registered
 single-file submission's size or syntax rules.
 
@@ -149,5 +149,13 @@ The latest binding repair uses the stock pinned `ring1!` tactic only in the
 two remaining identities, to recognize definitionally equal Fin atoms. The
 complete LEFT numerical candidate at `2/5` is archived under
 `search/conditional-left-82f0/` with its exact additional premise and an
-explicit validation-pending flag. It cannot be used as an unconditional
+explicit dual-check receipt. It cannot be used as an unconditional
 certificate.
+
+The complete LEFT candidate at `2/5` passed both independent conditional
+Fraction checks: 733 leaves, 19,194 capacity duals, 9,597 half instances,
+46,802 products, 4,506 squares and 123,877 symmetric-matrix entries. The
+receipt and exact checker/import dependencies are preserved with the extra
+halfspace explicit. The RIGHT region remains open. Bounded pruning, literal
+cover and richer-square experiments are retained as nonclosing search
+evidence, without an impossibility claim.
