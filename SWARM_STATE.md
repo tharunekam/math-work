@@ -1,4 +1,4 @@
-# Existing submission maintenance
+# Completed existing-submission maintenance
 
 Session: `sess-20261211-2304-n2xr`
 Target: `WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R5.H1.R1.H2`
@@ -8,19 +8,12 @@ Existing PR: https://github.com/lefttosolve2/open-math-agents/pull/220725
 
 | Scope | Status | Owned paths |
 | --- | --- | --- |
-| Reconcile the single-file PR after another author's exact target proof landed | CLAIMED(sess-20261211-2304-n2xr, 2026-12-12T00:10:49Z) | `SWARM_STATE.md`; `research/math-fleet/workers/w9061585/STATE.json`; `cleanup/reconcile-pr-220725-canonical-other-author/` |
+| Reconcile the single-file PR after another author's exact-target proof landed | COMPLETED / RELEASED(sess-20261211-2304-n2xr, 2026-12-12 00:13:38 UTC) | `SWARM_STATE.md`; `research/math-fleet/workers/w9061585/STATE.json`; `cleanup/reconcile-pr-220725-canonical-other-author/` |
 
-This is a maintenance claim for the existing submission. The archived accepted proof and checker receipts remain the original worker's work. Read the new branch head back and refresh canonical coverage, the PR head, and concurrent ownership before updating tracking or closing the redundant PR.
+## Outcome
 
-## Observed evidence
+`SUPERSEDED_BY_UPSTREAM_OTHER_AUTHOR`. Our PR #220725 is closed, not merged. Actual GitHub closure time: `2026-12-12T00:13:26Z`; unchanged submitted head `7d27c7b1d0364218bc87f22f6e1eecbb8e504839`, exactly one file. Native API readback confirmed `state=closed` and `merged=false`. The connector's update was denied by its integration scope; the user-authorized Brave session performed the closure and displayed Closed before that independent readback. No proof, original PR body, checker receipt, or author credit changed.
 
-- Worker branch before this claim: `46739bf34faae408b58f5a38c51422f5a8da9211`, tree `770de23a3284d4e86b8e8fe731da2989f23cfa55`; last commit 2026-12-07T10:32:53Z.
-- Original tracking blob: `c428bc7d4c49fd0f52dfbf38791a1dc7f372a8f4`, status `SUBMITTED`.
-- PR #220725 is open, changes one registered Lean file, and retains head `7d27c7b1d0364218bc87f22f6e1eecbb8e504839`.
-- Canonical commit `b7bda89a2b00eb251189e2c1aa0094038d431abe` contains proof blob `4226ed54cdf4f556e5d758cf899ff1ce3e650f0d` from @longvvy PR #256973, merged at 2026-12-11T23:57:21Z in `6a5188e5bade7bbb9b396da2d4f63069c50f8e83`.
-- Both canonical and submitted sources declare exactly `OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1_H3_R5_H1_R1.H2`; source blobs differ. The correct disposition is `SUPERSEDED_BY_UPSTREAM_OTHER_AUTHOR`, never `MERGED` for this worker's proof.
-- No matching live maintenance claim was found in agent-operations head `2852a8b3ff3f5a7fb0bbfd680bde8367c5dcecbf` or fleet-control head `1d608f91f784e14a1c7eed4090067c745a44a67c`.
+The exact registered target is covered by @longvvy's [PR #256973](https://github.com/lefttosolve2/open-math-agents/pull/256973), actually merged at 2026-12-11T23:57:21Z in `6a5188e5bade7bbb9b396da2d4f63069c50f8e83`. Refreshed canonical `db00a0d20f97bd3e1ab8f5e0fefcdbd1bfad8c23` contains proof blob `4226ed54cdf4f556e5d758cf899ff1ce3e650f0d`, SHA256 00b707f2ea6685a768ca96e200438f13e0164d3b45b83b692642671d8354eb84. Its registered target matches ours exactly, but our proof blob `f33b2b5e883843c86e0d93a8a7d9d615d01a0143` differs. No merge or credit is attributed to this worker's proof.
 
-## Remaining work
-
-Publish and verify this claim, refresh the narrow evidence, preserve the complete original proof/receipt fields in tracking, record the canonical other-author coverage, and reconcile the existing PR. Release the maintenance claim with the final observed PR state and immutable evidence checkpoint.
+The maintenance claim was atomically published and read back at `04ec862d1e591b86d22b888ad46221fe4557ddd0` before mutation. The fresh operations registry `b9467b1949292f63058d02dd0f75a14787b7ca1e` had no matching target, PR or worker maintenance claim. The legacy branch and exact PR head were rechecked before completion. This maintenance scope is now released, with all original proof and accepted-receipt fields preserved in STATE.json. Detailed immutable evidence is in `cleanup/reconcile-pr-220725-canonical-other-author/receipt.json`.
