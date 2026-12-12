@@ -16,7 +16,7 @@ Suppose a=b=3. For any positive plane P the three intersections with the negativ
 
 Every negative plane R meets J at a point, by the cross line condition, and any such point has positive multiplicity three, hence negative multiplicity three. Therefore J and K meet in a unique point O. For any negative R the span H=R+J has vector dimension four. Each positive plane contains J and meets R in a line outside J, so lies in H. Any other negative plane is spanned by its two distinct cross lines with two positive planes (they cannot coincide, since the common intersection of positives is J and cross lines are not J). Thus all six planes lie in H. The weighted line-pair contribution to L is 3*1 +9*2 +3*4=33.
 
-For q=86 the previous argument excludes D=45, and if D=39 then L+4D>=33+156=189>183, impossible. If there is a size-four class the earlier bound D<=34 applies instead. Therefore D<=38. For q=85 the all-triple case is excluded by the residue argument only if it is not actually all triples: D=45 remains possible under that argument. To obtain D<=39 at q=85 one must separately exclude the all-triple case; this note makes no such claim. The valid q=85 consequence is D=45 or D<=39 without a size-four class, and D<=35 with a size-four class.
+For q=86 the previous argument excludes D=45, and if D=39 then L+4D>=33+156=189>183, impossible. If there is a size-four class the earlier bound D<=34 applies instead. Therefore D<=38. For q=85 the residue argument does not exclude the all-triple case D=45. To obtain D<=39 at q=85 one must separately exclude that case; this note makes no such claim. The valid q=85 consequence is D=45 or D<=39 without a size-four class, and D<=35 with a size-four class.
 
 ## Excluding the six-class endpoint at q=87
 
