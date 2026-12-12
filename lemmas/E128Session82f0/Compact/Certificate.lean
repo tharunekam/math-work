@@ -101,7 +101,7 @@ theorem positive_mixture_choice {k : ℕ} (weights : Fin k → ℕ) (values : Fi
     (hsum : (∑ i, weights i) = den)
     (hbound : (∑ i, (weights i : ℝ) * values i) ≤ (den : ℝ) * bound) :
     ∃ i, values i ≤ bound := by
-  letI : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
+  let : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
   have hsumReal : (∑ i, (weights i : ℝ)) = (den : ℝ) := by exact_mod_cast hsum
   apply E128Session82f0.CompactSelection.exists_le_of_positive_weighted_sum
     (fun i : Fin k => (weights i : ℝ)) values bound

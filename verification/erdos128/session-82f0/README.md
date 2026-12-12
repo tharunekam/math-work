@@ -371,3 +371,25 @@ Tree checks the generic complete-tree implication, and Domain checks the
 original donor bridge with its explicit full-core premise. Their literal
 guards and original dependencies are pinned. They do not activate a workflow
 or assert a complete concrete donor certificate.
+
+The strict Half retry 48915590811 passed five compiler and five fresh kernel
+gates. Its sole next failure was Certificate's proof-local `letI` style.
+The repair removes exactly that one character, preserving every statement,
+data value and other byte. Its complete authenticated failure and successful
+prefix are under `harness/failures/48915590811/`; no lint rule is disabled.
+
+The separate Domain helper is now activated from frozen source f9a7c568
+and request 8c549aaa. Its shared Algebra/Capacity/Half dependencies already
+passed, and its full-core hypothesis remains explicit. Tree stays inactive
+pending its Certificate dependency. The arithmetic probe continues on its
+own immutable source; none of these helper gates supplies a full donor proof.
+
+An exact arithmetic mirror recovered every coefficient in all 1,694 vertex
+leaves, checking all divisions across 285,627,130 elimination updates. The
+largest intermediate integer has 203 digits. The observed Python run took
+202.823 seconds; it establishes neither Lean kernel performance nor formal
+acceptance. The compressed report and exact code bindings are preserved in
+`review/bareiss-all-vertices-staging.json`. A new unused-split probe on this
+changed vertex dataset removed zero splits, with no minimality claim or
+packet mutation. Root's independent decoder review retains the explicit
+stock string-literal and inert payload-token failures.
