@@ -12233,3 +12233,108 @@ theorem opposite_tail_collision_diff_norm_zero {F : Type*} [Field F]
     _ = 0 := by rw [heq, sub_self, hxy, zero_mul, add_zero]
 
 end Fleet661TensorInterpolation
+
+
+namespace Fleet661OpposedBox
+
+theorem rotated_box_distance (a b c d : ℤ) :
+    (a+d)^2+(b-c)^2 =
+      a^2+b^2+c^2+d^2+2*(a*d-b*c) := by ring
+
+theorem odd_odd_norm (a b : ℤ) :
+    (2*a+1)^2+(2*b+1)^2 = 2*(2*a^2+2*a+2*b^2+2*b+1) := by ring
+
+theorem multiply_one_add_i_norm (a b : ℤ) :
+    (a-b)^2+(a+b)^2 = 2*(a^2+b^2) := by ring
+
+theorem gaussian_division_norm (a b c d x y : ℤ)
+    (hx : x=a*c-b*d) (hy : y=a*d+b*c) :
+    x^2+y^2=(a^2+b^2)*(c^2+d^2) := by
+  rw [hx, hy]
+  ring
+
+theorem central_radius_budget (M z e : ℝ)
+    (h1 : z ≤ M) (h2 : e ≤ M) :
+    z+e ≤ 2*M := by linarith
+
+end Fleet661OpposedBox
+
+
+namespace Fleet661WeightedIntersection
+
+theorem three_indicator_bound (a b c : Bool) :
+    (if a then 1 else 0 : ℕ) + (if b then 1 else 0) + (if c then 1 else 0) ≤
+    1 + (if a && b then 1 else 0) + (if a && c then 1 else 0) +
+      (if b && c then 1 else 0) := by
+  cases a <;> cases b <;> cases c <;> decide
+
+theorem triple_exclusion (P B x y z : ℝ)
+    (hB : 0 ≤ B) (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
+    (hxB : x ≤ B) (hyB : y ≤ B) (hzB : z ≤ B)
+    (hprod : P ≤ (x*y*z)^2) : P ≤ B^6 := by
+  have hxy : x*y ≤ B*B := mul_le_mul hxB hyB hy hB
+  have hxyz : x*y*z ≤ B*B*B :=
+    mul_le_mul hxy hzB hz (mul_nonneg hB hB)
+  have hnn : 0 ≤ x*y*z := mul_nonneg (mul_nonneg hx hy) hz
+  have hsq : (x*y*z)*(x*y*z) ≤ (B*B*B)*(B*B*B) :=
+    mul_le_mul hxyz hxyz hnn (by positivity)
+  nlinarith
+
+theorem weighted_capacity (m W L : ℝ)
+    (h : 4*L < W) (hm : m > 0)
+    (hc : m*m*W/4 ≤ m*W + m*(m-1)*L) :
+    m ≤ (W-L)/(W/4-L) := by
+  apply (le_div_iff₀ (by linarith : 0 < W/4-L)).2
+  by_contra! hbad
+  have hh := mul_pos hm (sub_pos.mpr hbad)
+  nlinarith
+
+end Fleet661WeightedIntersection
+
+
+namespace Fleet661StrongSupport
+
+theorem support_budget (D N S B : ℝ)
+    (hD : D ≤ N*S) (hN : 0 ≤ N) (hS : S ≤ B) :
+    D ≤ N*B :=
+  hD.trans (mul_le_mul_of_nonneg_left hS hN)
+
+theorem attained_far_pair_norm (v P : ℤ) :
+    P^2+(2*v-P)^2 = (-P)^2+(2*v-P)^2 := by ring
+
+theorem clean_far_pair_expansion (u v : ℤ) :
+    let P := u^2+v^2
+    (u-(u-P))^2+(v-(-v+P))^2 =
+      (u-(u+P))^2+(v-(-v+P))^2 := by
+  dsimp
+  ring
+
+end Fleet661StrongSupport
+
+
+namespace Fleet661FarCircle
+theorem determinant_mul (a b x y u v : ℤ) :
+    (a*x-b*y)*(b*u+a*v)-(b*x+a*y)*(a*u-b*v) =
+      (a^2+b^2)*(x*v-y*u) := by ring
+
+theorem kernel_det {F : Type*} [Field F] (a b x y u v : F)
+    (hne : a ≠ 0 ∨ b ≠ 0) (h₁ : a*x+b*y=0) (h₂ : a*u+b*v=0) :
+    x*v-y*u=0 := by
+  rcases hne with ha | hb
+  · have h : a*(x*v-y*u)=0 := by linear_combination v*h₁-y*h₂
+    exact (mul_eq_zero.mp h).resolve_left ha
+  · have h : b*(x*v-y*u)=0 := by linear_combination x*h₂-u*h₁
+    exact (mul_eq_zero.mp h).resolve_left hb
+
+theorem heron_bound (x y z : ℝ) :
+    3*(2*x*y+2*y*z+2*z*x-x^2-y^2-z^2) ≤ (x+y+z)^2 := by
+  nlinarith [sq_nonneg (x-y), sq_nonneg (y-z), sq_nonneg (z-x)]
+
+theorem centroid_identity (a b c : ℝ) :
+    (a-b)^2+(b-c)^2+(c-a)^2 = 3*(a^2+b^2+c^2)-(a+b+c)^2 := by ring
+
+theorem parity_det (a b c d : ℤ) :
+    (4:ℤ) ∣ (2*a)*(2*d)-(2*b)*(2*c) := by
+  refine ⟨a*d-b*c, ?_⟩
+  ring
+end Fleet661FarCircle
