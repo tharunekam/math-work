@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 24,
   "previous_checkpoint": "395b5b0cb73eed372ba748ec10cc271466d57562",
-  "coordination": "G25 live under existing designated label. Registry revision 6566 checkpoint b490a610da0afb0e471adadb1bf5b7a56cde2547, confirmed expiry 2026-12-12T20:25:11.221027Z (prior heartbeat run 49012880112 success). Signed-energy verification branch based on unchanged a20d12cf00c9fa2a12e14d13415c50fd69cfadf0; integrate only by expected-SHA fast-forward after checking live owner. New heartbeat not yet requested.",
+  "coordination": "G25 live under the existing designated label. Stock-planner run 49018794016 succeeded; registry revision 6568 confirmed checkpoint 24ce7466d943235017a07737982b5c106737f456 and expiry 2026-12-12T21:22:53.096958Z. Complementary fixed-shift research based on worker HEAD 44774aee49798dee23e8f78c800b99931de7741f. Integrate only by expected-SHA fast-forward after checking live owner. Latest heartbeat not yet requested.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2583,6 +2583,27 @@
       "audit_source_sha256": "da5a2800dbf6614b3677762557f9c721092fe62b300977232ef368322412f9ae",
       "audit_result_sha256": "d918f99c335ff366cd60984c20d2495645cf5681e5cb17e2a8231393d593265f",
       "scope": "Actual C4-free minimum-degree graphs n=d²+O(d), no regularity needed. Cancel exact opposite nonprincipal eigenvalues of B=2A+I; S unmatched multiplicity. U=(A²+A-dI)P with P removing the principal eigenvector. Exact T²<=SE, T=tr(BU), E=tr((BU)^2)=(4d+1)tr(U²)+4tr(U³). U differs from A-L+diag(g-d-1) by rank at most 2; exact tr(A²L)=0 and tr(AL²)=O(nd^(3/2)). With beta=k/d, alpha mean surplus, rho=tr A³/(nd), kappa=tr L³/(nd²), rho²<=(S/n)(beta-2alpha-1+2rho-kappa)+O(d^(-1/2)). At nearest band rho->1/2 forces liminf S/n>=1/6, rho->1 forces >=2/5. Unmatched signs balanced up to O(n/sqrt(d)), negative net weight Omega(n sqrt(d)) for positive rho, strictly strengthens preceding fifth trace obstruction. Regular even lower nearest band d>=10000, tau>=nd/2 forces S>=4n/25. Exact arithmetic and finite-sum auxiliaries kernel-accepted; spectral and asymptotic graph arguments mathematical. No root proof, no universal forbidden orders, no novelty claim."
+    },
+    "g25_shifted_energy_complement": {
+      "proof": "3cb92d325c511c86c4e53c3108b9a0319a074810",
+      "proof_path": "shifted_energy_complement.md",
+      "source_commit": "c574a6e51d53814aa98bbb095a596c30937c3d0f",
+      "source": "regular/ShiftedEnergyComplement.lean",
+      "source_blob": "bc116def515a89a1a6e2b8426bbd6e7925ae6f7c",
+      "source_sha256": "e63455eed711b97791f0e249c77e021a00d8029b6d4f16eaf1a61620c4d30b63",
+      "checker_run": 49019155643,
+      "checker_job": 150776357426,
+      "declarations": 9,
+      "status": "success",
+      "receipt_commit": "08430d2b5f49042c457827968f2f0b26d974e4df",
+      "receipt_path": "verification/g25/shifted-energy-complement-receipt.json",
+      "audit_source": "a7195995976dc546a355a152176dc01f6914b005",
+      "audit_result": "d2f953bceb3108af1b3a58813484ddb207b499a4",
+      "audit_source_blob": "44988f639c070b159b4f299af05895f43fad3349",
+      "audit_result_blob": "27c4e77763458b745ef6cb0cbf5f70bf73706ea4",
+      "audit_source_sha256": "c34188ef62eb694e5b2a62acd52fcc2af6f9233f23f56fc647c7526fd4440736",
+      "audit_result_sha256": "9be1b885e0e8aed87590e2d4ef056e4ea7bf614ee21155d9888097a5635af041",
+      "scope": "For any fixed shift t, B_t=(A+tI)P, U_t=(A²+2tA-dI)P, T_t=tr(B_t U_t), E_t=tr((B_t U_t)^2)=(d+t²)tr U_t²+tr U_t³. S_t unmatched multiplicity after exact sign cancellation. For n=d²+O(d), m_t=rho-1+2t and c=beta-2alpha-kappa-(1-rho)^2 satisfy m_t²<=(S_t/n)(m_t²+c)+O(d^(-1/2)); c>=-O(d^(-1/2)). No limiting-distribution assumption. At beta->b=2j+3/2, max(S_0,S_(1/2))/n>=1/(4b)-o(1). For triangle-free nearest-band graphs S_0/n>=2/3-o(1). At nearest band S_1/n>=5/8-o(1) for all regular or irregular witnesses, no triangle hypothesis. For even regular d>=10000 lower nearest band, triangle-poor tau<=nd/2 gives S_0>=4n/25, complementary to the prior S_(1/2)>=4n/25 for tau>=nd/2. For d>=40000 same band, S_1>=3n/5 unconditionally. Shifted matrix depends on original adjacency, so this does not give an ordinary-leave-only universal obstruction. Full graph proof and asymptotics mathematical; nine auxiliary statements verified first attempt. No root or universal forbidden orders, no novelty claim."
     }
   },
   "results": [
@@ -3443,15 +3464,15 @@
   },
   "successor": "G25 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live ownership, expiry and newer registered owners.",
   "generation": 25,
-  "current_scope": "Signed spectral energy: linear-in-order unmatched multiplicity, mixed leave triangle density, exact finite regular threshold. Full root open.",
+  "current_scope": "Fixed-shift spectral energy, including the ordinary adjacency and A+I: unconditional linear unmatched-sector bounds at fixed-offset Ramsey orders, even when triangle density vanishes. Full root open.",
   "most_recent_pinned_check": {
-    "run": 49018112290,
-    "job": 150772967750,
-    "source": "regular/SignedSpectralEnergy.lean",
-    "source_sha256": "ff746eb4c02e302d1900ac07f08b8bd45d84c6744dfc65e280512122cef283bc",
-    "declarations": 8,
+    "run": 49019155643,
+    "job": 150776357426,
+    "source": "regular/ShiftedEnergyComplement.lean",
+    "source_sha256": "e63455eed711b97791f0e249c77e021a00d8029b6d4f16eaf1a61620c4d30b63",
+    "declarations": 9,
     "status": "success",
-    "receipt": "verification/g25/signed-energy-and-original-receipts.json"
+    "receipt": "verification/g25/shifted-energy-complement-receipt.json"
   },
   "publication_reconciliation_latest": {
     "h2": {
@@ -3928,6 +3949,15 @@
       "declarations": 8,
       "status": "success",
       "receipt": "verification/g25/signed-energy-and-original-receipts.json"
+    },
+    "g25_shifted_energy_complement": {
+      "run": 49019155643,
+      "job": 150776357426,
+      "source": "regular/ShiftedEnergyComplement.lean",
+      "source_sha256": "e63455eed711b97791f0e249c77e021a00d8029b6d4f16eaf1a61620c4d30b63",
+      "declarations": 9,
+      "status": "success",
+      "receipt": "verification/g25/shifted-energy-complement-receipt.json"
     }
   },
   "lean": {},
@@ -4797,6 +4827,21 @@
       "repeat_byte_identical": true,
       "archive_blob_match": true,
       "scope": "One band control repeated (disjoint union of two triangles); 5 distinct band examples. No large nearest-band realization. Integer matrices and exact rational polynomial factoring; scalar cap checks are not graph realizations."
+    },
+    "g25_shifted_energy_complement": {
+      "graphs": 208,
+      "irregular": 189,
+      "shifted_graph_ledgers": 1040,
+      "regular_shifted_ledgers": 60,
+      "exact_shifted_support_checks": 60,
+      "nontrivial_pair_cancellation": 19,
+      "ordinary_finite_checks": 5151,
+      "one_finite_checks": 10201,
+      "offset_ratio_checks": 10201,
+      "passed": true,
+      "repeat_byte_identical": true,
+      "archive_blob_match": true,
+      "scope": "Five shifts on the same graph controls as the signed-energy audit; exact integer matrix and rational polynomial checks; finite thresholds and offset ratio checks are scalar not realizations."
     }
   }
 }
