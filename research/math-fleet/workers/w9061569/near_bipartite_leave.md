@@ -202,10 +202,31 @@ of such minimum degree and every cut obeys
 
     (sum_i (g_i-d)^2)/d + 2E/N >= eta_J.              (7)
 
-If no such constant existed, select a sequence with left side
-tending to zero and pass to a fixed j subsequence, contrary to
-(3)-(6). No bound on how concentrated the internal leave edges
-are was imposed in (7).
+A conservative explicit choice is
+
+    eta_J = 1/[98304 (J+1)^2 (4J+5)^2].
+
+To see this, suppose along a fixed-j subsequence H+epsilon<=delta,
+where delta=eta_J. As N>=d^2 and mu<=sigma^2, mean(u)<=2H
+exactly, so epsilon'<=2delta. Also d sigma^2<=delta and B=O_J(1).
+For gamma>0, delta<=gamma^2/32, the gap in (5) divided by d
+has liminf at least gamma/2. Its right side divided by d has
+limsup at most 4 sqrt(kappa)(sqrt(delta)+sqrt(2b delta)).
+It follows that
+
+    limsup V <= 128 kappa(1+2b)delta/gamma^2.
+
+The bounded V and sigma,mu -> 0 imply V*<=V+o(1);
+the energy term in (6) is bounded. The square-distance bound
+divided by sqrt(d) has limsup at most
+
+    256 kappa^(3/2)(1+2b)delta/gamma^2 <= lambda_J/4,
+
+by gamma>=1/2, kappa<=2J+5/2, and the displayed choice of delta.
+This contradicts simultaneous square separation. Since there
+are finitely many j, it holds uniformly for all j for sufficiently
+large selected k. No bound on how concentrated the internal
+leave edges are was imposed in (7).
 
 This is a structural exclusion simultaneously across the bounded
 minimum-degree offsets, not universal nonexistence. Arbitrary
@@ -231,3 +252,16 @@ in NearBipartiteLeave.lean accepted in actual pinned run
 in the first attempt; graph extraction and asymptotic counting
 proof remain mathematical. No assertion of external novelty or
 prize solution.
+
+## Audit provenance
+
+Local exact scripts and JSON outputs (each repeated byte-identically):
+
+| artifact | SHA-256 | Git blob |
+|---|---|---|
+| erdos552_near_bipartite_leave_audit.py | cb12de236df71e1592c27237533825d5ace6a45762ceb05dafef70f63549ef14 | d38e6e17d8a32fa5b066d6caa4858db8cda26909 |
+| erdos552_near_bipartite_leave_audit.json | 66f8fe1f53a6c411a229e511367810b1da535de40bdf916d5054a6f3c40ecd17 | a6d584d9211ed06e88b3ff5fe585c9a8adf31587 |
+| erdos552_near_bipartite_irregular_audit.py | 3de23495586af756809701196ea987934f8899c9318f6a2e84e36080910ccbe4 | 07bb36c2d41fb59095eb0299b897430e9911acb6 |
+| erdos552_near_bipartite_irregular_audit.json | 936fbead954acc3e8400b16142c4d9f55f88ae8fa3c72ca09d824d7699fa764c | 066540c97d075920fef0c4a2fb7c399a281c2c58 |
+
+14 regular graphs, 224 cuts, 42 positive gaps, 33 positive-defect positive gaps, 20 Frobenius improvements; 726 arithmetic orders checked for each of the two regular exclusions. 14 irregular graphs, 98 ledgers, 54 initially unbalanced, 38 balanced cuts with zero internal leave edges, 52 nonzero signed surplus, 32 positive gaps and positive residual variances. Simultaneous-offset arithmetic: 84 intervals, 924 individual offsets, finite rational exclusion bounds at each (J=0,...,20; K=1000,10000,100000,1000000). Graph controls and arithmetic orders are not asserted to realize near-band witnesses. Local Git hashes are provenance until compared with actual remote blobs.
