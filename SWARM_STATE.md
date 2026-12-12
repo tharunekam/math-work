@@ -2060,3 +2060,12 @@ Preserve original artifact `16587636922`, 36,726 bytes, SHA256 `42511d8520d5d7f4
 
 Both prior failed runs and all original members remain intact. The final repair adds only the pinned NormNum.Prime extension and the typed norm_num certificate for 1613; it changes no signatures, expected types, resource limits or verification gates. Preserve Wall, Binary26Supplier/ModThreeElementary, UnitaryBinary53, session 5f75 and canonical R4 authorship. This milestone claims no independent leanchecker replay, unavailable object-byte rehash, official stock verdict, upstream PR/filing/merge, or leaderboard credit. The general arbitrary-q H2 and Erdős 1052 root remain OPEN. Release only this combined donor53 scope; both a0bd endpoint application claims and every concurrent peer scope remain unchanged.
 
+
+
+## Exact H3 residual-composition core checkpoint — sess-20261211-2242-f2f3 — 2026-12-12 01:03:40 UTC
+
+- Scope `h3_exact_residual_composition_f2f3`: proof milestone completed; publication readback and immutable source binding pending before release. No other session's files or claims are changed.
+- Frozen source `lemmas/H3ResidualF2f3/Composition.lean` SHA256 `ce3b02f31ab334518261f09366ea86b3ce5b3bce84240d26e186d4603868739b` proves 11 genuine generic theorems, including exact residual preservation, segment composition, and recovery of the original `WitegNumericInstructions.test = true` endpoint. All original children, depths, and certificate remainders are retained; no target truth assumption is added.
+- Strict Lean 4.33.1 compilation, explicit type contracts, and fresh native replays of the exact borrowed base, Composition, and Signatures pass. All 15 named axiom reports contain only propext/Classical.choice/Quot.sound. Receipt SHA256 `bc28aba4032a830ab1e5e266e3241904d27d3929c915f495b520b5ddf94f83e8`; independent review SHA256 `753fface20e778c369f9b824a9f8c5e47941d5e13e253285845160e190e51fca`.
+- Complete reproduction instructions, exact borrowed source/provenance, raw streams, and the preserved earlier Signatures path failure are under `verification/erdos1052/session-f2f3/h3-residual/`. The successful receipt is distinct from that failed attempt.
+- Remaining sorrys in this core: 0; no admit/custom axiom. Literal cells evaluated with this method: 0. This is research support, not a whole-H3 or stock checker acceptance. Existing exact coverage remains 608/922 with 314 cells OPEN.
