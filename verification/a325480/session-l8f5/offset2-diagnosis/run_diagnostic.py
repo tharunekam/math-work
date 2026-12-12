@@ -100,17 +100,15 @@ def main():
 
         def command(label, argv):
             stdout, stderr = raw / (module + "." + label + ".stdout"), raw / (module + "." + label + ".stderr")
+            resources = raw / (module + "." + label + ".resources")
+            executed = ["/usr/bin/time", "-v", "-o", str(resources), "timeout", "--kill-after=30s", "1800s", *argv]
             start, stamp = time.monotonic(), datetime.now(timezone.utc).isoformat()
             with stdout.open("wb") as out, stderr.open("wb") as err:
-                try:
-                    proc = subprocess.run(argv, cwd=build, env=env, stdout=out, stderr=err, timeout=1800)
-                    code = proc.returncode
-                except subprocess.TimeoutExpired:
-                    code = 124
-                    err.write(b"\nDIAGNOSTIC_HARNESS: 1800 second wall-clock timeout\n")
-            row = {"stage": label, "argv": argv, "cwd": str(build), "utc": stamp,
+                proc = subprocess.run(executed, cwd=build, env=env, stdout=out, stderr=err)
+                code = proc.returncode
+            row = {"stage": label, "argv": argv, "executed_argv": executed, "cwd": str(build), "utc": stamp,
                    "seconds": round(time.monotonic()-start, 3), "exit_code": code,
-                   "stdout_sha256": sha(stdout), "stderr_sha256": sha(stderr)}
+                   "stdout_sha256": sha(stdout), "stderr_sha256": sha(stderr), "resources_sha256": sha(resources)}
             record["stages"].append(row)
             write_json(raw / (module + ".json"), record)
             print(module, label, code, row["seconds"], flush=True)
@@ -118,7 +116,7 @@ def main():
             print(stderr.read_text(errors="replace")[-6000:], flush=True)
             return code, stdout.read_text(errors="replace"), stderr.read_text(errors="replace")
 
-        code, out, err = command("compiler", [lean, "--root=.", "-j1", "-M12000", "-DElab.async=false",
+        code, out, err = command("compiler", [lean, "--root=.", "-j1", "-M24000", "-DElab.async=false",
                                              "-DwarningAsError=true", "-o", obj.name, source.name])
         if code == 0 and module == KERNEL:
             need(not err.strip() and "sorryAx" not in out, "Unexpected compiler diagnostics or admission")

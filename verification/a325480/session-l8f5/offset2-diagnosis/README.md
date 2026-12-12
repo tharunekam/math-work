@@ -47,3 +47,9 @@ All paths are from leanprover/lean4 at819816b2e0a3bf405af45ae5c7af2491d8f5bee6:
 - src/Lean/Meta/Tactic/AuxLemma.lean, blobfc8a5bf2eb0b47579eb98ce755152d5fc70cc810: public mkAuxLemma, with normal addDecl checking.
 
 Original certificate mathematics and source remain credited to their authors. This session owns only the explicit notation repair, replay and diagnostic work.
+
+## Observed first diagnostic and bounded resource retry
+
+Run48904150511 at03deb67082c22d1ab1963a0fc7219e6970845b48 authenticated the14-module prefix and then exposed the genuine kernel exception: `(kernel) excessive memory consumption detected`, compiler exit1 after41.465s with-M12000. It was neither a recursion message nor a timeout. The separate evaluation returned true after7.078s; it remains computation-only. No theorem, original Result or seed was accepted.
+
+The next diagnostic changes only the compiler memory allowance to-M24000, reserves16GiB additional swap on the disposable runner, and records /usr/bin/time resource measurements for each command. Original Lean source, checkBlock word, dependencies, source/type/axiom/kernel gates are unchanged. Commands still have a1800second wall-clock deadline, enforced by timeout with a30second kill grace. The genuine independent kernel replay is still required on a successful compiler result. Larger memory is a resource experiment, not a claim that the original full seed passes. The earlier-M12000 commands above document the first diagnostic.
