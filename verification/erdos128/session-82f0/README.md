@@ -78,10 +78,10 @@ independent kernel replay, not by the Python result alone.
 | Threshold | Exact rational evidence | Formal integration state at this checkpoint |
 |---|---|---|
 | `71/200` | Original immutable certificate | Original baseline |
-| `5/14` | Original r-leaf verifier; 2 leaves, 15 feasible halves | Both cells and assembly passed strict compilation and kernel replay in run 48903337196; the repaired donor binding is being checked in run 48905043921, source `fb751ce7af08c9820ec40e99829179a11a254357` |
-| `9/25` | Unchanged original r-leaf verifier plus independent matrix check; 11 leaves, 54 halves, 868 facet products | Finite-normalization repair applied in this checkpoint; strict donor and four-row verification remains pending |
+| `5/14` | Original r-leaf verifier; 2 leaves, 15 feasible halves | Both cells and assembly passed strict compilation and kernel replay in run 48903337196; run 48905043921 left two Fin-atom identities; the present two-tactic binding repair awaits a new strict replay |
+| `9/25` | Unchanged original r-leaf verifier plus independent matrix check; 11 leaves, 54 halves, 868 facet products | Source `c5ba9767f88ea56968e53005d83aedb5f4ca5830` shares the remaining Fin-atom repair; strict donor and four-row verification remains pending |
 | `3/8` | Original r-leaf packet with 398 leaves; separate square packet checked by both vector and matrix methods | Compressed square packet translated into 137 isolated modules under `E128Session82f0.QFull`; not yet compiled |
-| `2/5` | Partial numerical search with explicitly open frontier | No complete certificate or theorem |
+| `2/5` | Complete conditional LEFT candidate with one explicit extra halfspace; RIGHT remains open | Independent conditional validation pending; no full-domain certificate or theorem |
 
 The preferred compressed `9/25` packet has SHA256
 `ac22e4d3156424eee6521473cf9acb83f2b0ebebbce1fab731c6dccbd9194321`.
@@ -144,3 +144,10 @@ enabled.
 No entry in this packet asserts a full Erdős 128 proof, registered stock
 acceptance, or upstream filing eligibility. Those require their own exact
 target and publication checks.
+
+The latest binding repair uses the stock pinned `ring1!` tactic only in the
+two remaining identities, to recognize definitionally equal Fin atoms. The
+complete LEFT numerical candidate at `2/5` is archived under
+`search/conditional-left-82f0/` with its exact additional premise and an
+explicit validation-pending flag. It cannot be used as an unconditional
+certificate.
