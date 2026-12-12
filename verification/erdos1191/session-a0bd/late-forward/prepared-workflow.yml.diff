@@ -1,0 +1,94 @@
+--- accepted/prepared-workflow.yml
++++ late-forward/prepared-workflow.yml
+@@ -1,26 +1,28 @@
+-name: Verify existing Erdős 1191 annular upper mass repair a0bd
++name: Verify Erdős 1191 late forward-window bounds a0bd
+ on:
+   push:
+     branches: [swarm/problem-Erdos1191.erdos_1191.parts.i]
+     paths:
+-      - '.github/workflows/e1191-upper-annular-a0bd.yml'
+-      - 'lemmas/E1191A0bd/AnnularUpperMass0366.lean'
+-      - 'verification/erdos1191/session-a0bd/check.py'
+-      - 'verification/erdos1191/session-a0bd/source_inventory.py'
+-      - 'verification/erdos1191/session-a0bd/dependency-provenance.json'
+-      - 'verification/erdos1191/session-a0bd/source-bindings.json'
++      - '.github/workflows/e1191-late-forward-a0bd.yml'
++      - 'lemmas/E1191A0bd/LateForwardWindow.lean'
++      - 'verification/erdos1191/session-a0bd/late-forward/check.py'
++      - 'verification/erdos1191/session-a0bd/late-forward/source_inventory.py'
++      - 'verification/erdos1191/session-a0bd/late-forward/dependency-provenance.json'
++      - 'verification/erdos1191/session-a0bd/late-forward/source-bindings.json'
++      - 'verification/erdos1191/session-a0bd/late-forward/accepted-source-bindings.json'
++      - 'verification/erdos1191/session-a0bd/late-forward/ForwardExpectedTypes.lean'
+ permissions:
+   contents: read
+ concurrency:
+-  group: e1191-upper-annular-a0bd
++  group: e1191-late-forward-a0bd
+   cancel-in-progress: false
+ jobs:
+-  upper-annular:
++  late-forward:
+     if: github.repository == 'tharunekam/math-work'
+     runs-on: ubuntu-24.04
+     timeout-minutes: 120
+     steps:
+-      - name: Read both claimed sources and four expanded contracts
++      - name: Read the accepted thirteen sources and the new literal window contracts
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+         with:
+           path: harness
+@@ -29,12 +31,15 @@
+           sparse-checkout: |
+             /lemmas/AnnularUpperShell0366.lean
+             /lemmas/E1191A0bd/AnnularUpperMass0366.lean
++            /lemmas/E1191A0bd/LateForwardWindow.lean
+             /verification/erdos1191/upper-annular/session-0366/
+-            /verification/erdos1191/session-a0bd/check.py
+-            /verification/erdos1191/session-a0bd/source_inventory.py
+-            /verification/erdos1191/session-a0bd/dependency-provenance.json
+-            /verification/erdos1191/session-a0bd/source-bindings.json
+-            /.github/workflows/e1191-upper-annular-a0bd.yml
++            /verification/erdos1191/session-a0bd/late-forward/check.py
++            /verification/erdos1191/session-a0bd/late-forward/source_inventory.py
++            /verification/erdos1191/session-a0bd/late-forward/dependency-provenance.json
++            /verification/erdos1191/session-a0bd/late-forward/source-bindings.json
++            /verification/erdos1191/session-a0bd/late-forward/accepted-source-bindings.json
++            /verification/erdos1191/session-a0bd/late-forward/ForwardExpectedTypes.lean
++            /.github/workflows/e1191-late-forward-a0bd.yml
+       - name: Read every immutable dependency and the original W96 extraction inputs
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+         with:
+@@ -55,8 +60,8 @@
+             /research/math-fleet/workers/w9061606/h2-dyadic/UniformCounts.lean
+             /research/math-fleet/workers/w9061606/h2-dyadic/prepare_weight_input.py
+             /research/math-fleet/workers/w9061606/verification/warning-free/proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean
+-      - name: Regenerate W96 and authenticate the full 13-module import and declaration closure
+-        run: python3 -I -u harness/verification/erdos1191/session-a0bd/check.py source
++      - name: Regenerate W96 and authenticate the full 15-module import and declaration closure
++        run: python3 -I -u harness/verification/erdos1191/session-a0bd/late-forward/check.py source
+       - name: Read the exact pinned Formal Conjectures environment
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+         with:
+@@ -65,16 +70,16 @@
+           path: formal
+           persist-credentials: false
+       - name: Authenticate Lean executables and restore the pinned hosted cache
+-        run: python3 -I -u harness/verification/erdos1191/session-a0bd/check.py setup
++        run: python3 -I -u harness/verification/erdos1191/session-a0bd/late-forward/check.py setup
+       - name: Strictly compile all targets, audit all exports and independently replay each target
+-        run: python3 -I -u harness/verification/erdos1191/session-a0bd/check.py check
++        run: python3 -I -u harness/verification/erdos1191/session-a0bd/late-forward/check.py check
+       - name: Seal all artifact members including any failed attempt objects or diagnostics
+         if: always()
+-        run: python3 -I -u harness/verification/erdos1191/session-a0bd/check.py manifest
++        run: python3 -I -u harness/verification/erdos1191/session-a0bd/late-forward/check.py manifest
+       - name: Preserve exact sources, runtime pins, command streams, reports and native objects
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         if: always()
+         with:
+-          name: e1191-upper-annular-a0bd-${{ github.run_id }}-${{ github.run_attempt }}
++          name: e1191-late-forward-a0bd-${{ github.run_id }}-${{ github.run_attempt }}
+           path: result/
+           if-no-files-found: error

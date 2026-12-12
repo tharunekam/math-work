@@ -1,0 +1,143 @@
+--- accepted/check.py
++++ late-forward/check.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Strict finite upper-annular replay; no isolation or registered stock verdict."""
++"""Strict late forward-window extension; preserve the accepted annular gate."""
+ import hashlib
+ import importlib.util
+ import json
+@@ -14,17 +14,19 @@
+ sys.dont_write_bytecode = True
+ ROOT = Path.cwd()
+ HARNESS, BASELINE, FORMAL, STAGE, RESULT = [ROOT / p for p in ["harness", "baseline", "formal", "stage", "result"]]
+-REL = Path("verification/erdos1191/session-a0bd")
++REL = Path("verification/erdos1191/session-a0bd/late-forward")
+ BASE = 'f1741d46df71efeb21c63c00227de8857a11f7b3'
+ FC = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+ MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
+ LEAN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+ GENERATED_SHA = "09c45b123949af64bccfc762c69d0b3598a15ea455f779e13ea8b8003921c8c8"
+-MODULES = ['EndpointTriangle', 'DyadicMass', 'EndpointScale', 'lemmas.EndpointGapInvolution3727', 'lemmas.AssignedHorizonWeightCCA8', 'lemmas.AssignedProxyWeightCCA8', 'LowAnnularWeightBridge0366', 'W96WeightInput', 'CodeEnergy', 'UniformCounts', 'AnnularUpperShell0366', 'AnnularUpperMass0366', 'ExpectedTypes']
+-OWN_NAMES = {'AnnularUpperShell0366': ['shell_mass_sq_le_count', 'shell_mass_upper'], 'AnnularUpperMass0366': ['annular_sum_eq_sum_shells', 'actual_annular_proxy_mass_upper'], 'ExpectedTypes': ['shell_mass_sq_le_count', 'shell_mass_upper', 'annular_sum_eq_sum_shells', 'actual_annular_proxy_mass_upper']}
+-OWN_IMPORTS = {'AnnularUpperShell0366': ['import Mathlib', 'import LowAnnularWeightBridge0366', 'import UniformCounts'], 'AnnularUpperMass0366': ['import Mathlib', 'import AnnularUpperShell0366'], 'ExpectedTypes': ['import AnnularUpperMass0366']}
+-SCOPE = 'actual finite variable-width annular proxy upper mass only'
+-_spec = importlib.util.spec_from_file_location("upper_annular_inventory", Path(__file__).with_name("source_inventory.py"))
++MODULES = ['EndpointTriangle', 'DyadicMass', 'EndpointScale', 'lemmas.EndpointGapInvolution3727', 'lemmas.AssignedHorizonWeightCCA8', 'lemmas.AssignedProxyWeightCCA8', 'LowAnnularWeightBridge0366', 'W96WeightInput', 'CodeEnergy', 'UniformCounts', 'AnnularUpperShell0366', 'AnnularUpperMass0366', 'ExpectedTypes', 'LateForwardWindow', 'ForwardExpectedTypes']
++OWN_NAMES = {'AnnularUpperShell0366': ['shell_mass_sq_le_count', 'shell_mass_upper'], 'AnnularUpperMass0366': ['annular_sum_eq_sum_shells', 'actual_annular_proxy_mass_upper'], 'ExpectedTypes': ['shell_mass_sq_le_count', 'shell_mass_upper', 'annular_sum_eq_sum_shells', 'actual_annular_proxy_mass_upper'], 'LateForwardWindow': ['actual_late_forward_proxy_mass_upper', 'actual_late_forward_proxy_allowance'], 'ForwardExpectedTypes': ['actual_late_forward_proxy_mass_upper', 'actual_late_forward_proxy_allowance']}
++OWN_IMPORTS = {'AnnularUpperShell0366': ['import Mathlib', 'import LowAnnularWeightBridge0366', 'import UniformCounts'], 'AnnularUpperMass0366': ['import Mathlib', 'import AnnularUpperShell0366'], 'ExpectedTypes': ['import AnnularUpperMass0366'], 'LateForwardWindow': ['import AnnularUpperMass0366'], 'ForwardExpectedTypes': ['import LateForwardWindow']}
++OWN_NAMESPACES = {'ExpectedTypes': 'UpperAnnularExpected0366', 'LateForwardWindow': 'LateForwardWindowA0bd', 'ForwardExpectedTypes': 'ForwardExpectedTypesA0bd'}
++ACCEPTED_BASELINE = {'source_commit': 'f97bf45925a40b2e9cd65ce792701ee0a660d687', 'manifest_sha256': 'a9330f14e3dab942e8a44e09fa37f6f949881170f535d90ce4639c7a672a57c6', 'run_id': 48919678940, 'job_id': 150455442602, 'run_attempt': 1, 'artifact_id': 16592063854, 'artifact_bytes': 3079957, 'artifact_sha256': '96e4db6222405557997afffae687bf2ee5de0eff14a420941bd23303ee9451a1', 'module_count': 13, 'generated_public_reports': 108, 'original_compile_reports': 18, 'setup_and_proof_commands': 43, 'independent_expanded_contracts': 4, 'scope': 'accepted original 13-module finite annular gate; source bindings preserved byte-for-byte', 'source_transformation': 'none; only two new modules are appended'}
++SCOPE = 'actual finite late forward-window proxy mass and literal square-root allowance only'
++_spec = importlib.util.spec_from_file_location("late_forward_inventory", Path(__file__).with_name("source_inventory.py"))
+ _inventory_module = importlib.util.module_from_spec(_spec)
+ _spec.loader.exec_module(_inventory_module)
+ inventory = _inventory_module.inventory
+@@ -167,6 +169,20 @@
+     need(manifest["registered_H2_proved"] is False and manifest["root_proved"] is False and manifest["stock_verdict"] is None, "scope boundary")
+     need([row["module"] for row in manifest["sources"]] == MODULES, "module order")
+     need([row["module"] for row in provenance["sources"]] == MODULES[:10], "dependency order")
++    accepted_path = HARNESS / REL / "accepted-source-bindings.json"
++    need(sha(accepted_path) == ACCEPTED_BASELINE["manifest_sha256"], "accepted baseline manifest hash")
++    accepted = json.loads(accepted_path.read_text())
++    need(manifest["accepted_baseline"] == ACCEPTED_BASELINE, "accepted run and source binding")
++    need(manifest["sources"][:13] == accepted["sources"] and
++         [row["module"] for row in accepted["sources"]] == MODULES[:13],
++         "all thirteen accepted source bindings unchanged")
++    need({name: manifest["audit_names"][name] for name in MODULES[:13]} == accepted["audit_names"],
++         "all accepted public audit inventories unchanged")
++    need(accepted["expected_target_modules"] == 13 and
++         accepted["expected_generated_public_reports"] == 108 and
++         accepted["expected_original_compile_reports"] == 18 and
++         accepted["expected_setup_and_proof_command_count"] == 43,
++         "accepted baseline gate sizes unchanged")
+     need(manifest["package_revisions"] == PACKAGE_REVISIONS and manifest["executable_sha256"] == EXECUTABLE_SHA256, "runtime pin inventory")
+     need(manifest["formal_conjectures_commit"] == FC and manifest["mathlib_commit"] == MATHLIB and
+          manifest["lean_commit"] == LEAN and manifest["lean_archive_sha256"] == LEAN_ARCHIVE_SHA256 and
+@@ -190,7 +206,7 @@
+                 need(row["origin"] == "immutable_dependency", "original source origin")
+                 immutable(row)
+         else:
+-            need(row["origin"] == ("independent_contracts" if name == "ExpectedTypes" else "new_component"), "new source origin")
++            need(row["origin"] == ("independent_contracts" if name in {"ExpectedTypes", "ForwardExpectedTypes"} else "new_component"), "new source origin")
+         actual = inventory(candidate.read_text())
+         need(actual == row["inventory"], "complete source inventory: " + name)
+         internal = [line.split()[-1] for line in actual["imports"]
+@@ -199,7 +215,7 @@
+         need(row["native_module_companions_expected"] == candidate.read_bytes().startswith(b"module\n"), "module-object format binding")
+         names = [declaration["name"] for declaration in actual["public_declarations"]]
+         if name in OWN_NAMES:
+-            namespace = "UpperAnnularExpected0366" if name == "ExpectedTypes" else name
++            namespace = OWN_NAMESPACES.get(name, name)
+             need(names == [namespace + "." + short for short in OWN_NAMES[name]], "owned public inventory: " + name)
+             need(actual["imports"] == OWN_IMPORTS[name] and actual["original_prints"] == [], "owned source commands: " + name)
+         audit_names[name] = names
+@@ -213,17 +229,25 @@
+                        "audit_name": audit_name, "audit_source_sha256": sha(STAGE / (audit_name + ".lean")),
+                        "baseline_signature_comparison": "identical immutable bytes" if row["origin"] == "immutable_dependency" else None})
+     need(audit_names == manifest["audit_names"], "complete named audit inventory")
+-    need(manifest["expected_dependency_modules"] == 10 and manifest["expected_target_modules"] == len(MODULES) == 13,
++    need(manifest["expected_dependency_modules"] == 10 and manifest["expected_accepted_dependency_modules"] == 13 and
++         manifest["expected_target_modules"] == len(MODULES) == 15,
+          "all original and new modules")
+-    need(manifest["expected_generated_public_reports"] == sum(map(len, audit_names.values())) == 108 and
++    need(manifest["expected_generated_public_reports"] == sum(map(len, audit_names.values())) == 112 and
+          manifest["expected_original_compile_reports"] == sum(len(row["original_prints"]) for row in copies) == 18,
+          "all public and original report inventories")
+-    need(manifest["expected_setup_and_proof_command_count"] == 43, "all setup/proof command count")
+-    for name in ["source-bindings.json", "dependency-provenance.json", "source_inventory.py", "check.py"]:
++    need(manifest["expected_setup_and_proof_command_count"] == 49, "all setup/proof command count")
++    need(manifest["expected_independent_expanded_contracts"] ==
++         len(audit_names["ExpectedTypes"]) + len(audit_names["ForwardExpectedTypes"]) == 6,
++         "all four original plus two appended literal contracts")
++    need(manifest["expected_native_object_and_companion_count"] ==
++         sum(3 if row["native_module_companions_expected"] else 1 for row in copies) == 29,
++         "required native objects derived from each exact source mode")
++    for name in ["source-bindings.json", "accepted-source-bindings.json", "dependency-provenance.json", "source_inventory.py", "check.py"]:
+         copy(HARNESS / REL / name, RESULT / name)
+     write("source-authentication.json", {
+         "session_id": "sess-20261211-2244-a0bd", "harness_commit": git(HARNESS, "rev-parse", "HEAD"),
+-        "baseline_commit": BASE, "sources": copies, "driver_sha256": sha(HARNESS / REL / "check.py"),
++        "baseline_commit": BASE, "accepted_baseline": ACCEPTED_BASELINE, "sources": copies,
++        "driver_sha256": sha(HARNESS / REL / "check.py"),
+         "manifest_sha256": sha(HARNESS / REL / "source-bindings.json"), "audit_names": audit_names,
+         "inventory_sha256": sha(HARNESS / REL / "source_inventory.py"),
+         "canonical_snapshot": manifest["canonical_snapshot"], "scope": SCOPE,
+@@ -257,7 +281,7 @@
+     need("GITHUB_ACTIONS" in os.environ and "GITHUB_PATH" in os.environ, "setup requires hosted workflow")
+     need(git(FORMAL, "rev-parse", "HEAD") == FC, "Formal Conjectures setup pin")
+     need(sha(FORMAL / "lake-manifest.json") == FC_MANIFEST_SHA256, "package manifest setup hash")
+-    runtime = Path(os.environ["RUNNER_TEMP"]) / "e1191-upper-annular-a0bd-runtime"
++    runtime = Path(os.environ["RUNNER_TEMP"]) / "e1191-late-forward-a0bd-runtime"
+     runtime.mkdir()
+     archive = runtime / "lean-4.33.1-linux.tar.zst"
+     env = dict(os.environ)
+@@ -284,6 +308,9 @@
+     need(sha(HARNESS / REL / "check.py") == binding["driver_sha256"], "driver changed")
+     need(sha(HARNESS / REL / "source-bindings.json") == binding["manifest_sha256"], "manifest changed")
+     need(sha(HARNESS / REL / "source_inventory.py") == binding["inventory_sha256"], "inventory changed")
++    need(binding["accepted_baseline"] == ACCEPTED_BASELINE and
++         sha(HARNESS / REL / "accepted-source-bindings.json") == ACCEPTED_BASELINE["manifest_sha256"],
++         "accepted baseline binding changed")
+     need([row["module"] for row in binding["sources"]] == MODULES, "bound module order")
+     need(git(FORMAL, "rev-parse", "HEAD") == FC, "Formal Conjectures pin")
+     need(sha(FORMAL / "lake-manifest.json") == FC_MANIFEST_SHA256, "pinned package manifest hash")
+@@ -358,14 +385,14 @@
+     expected_commands = ["runtime-download", "runtime-extract", "runtime-version", "mathlib-cache"]
+     expected_commands += [name.replace(".", "_") + suffix for name in MODULES for suffix in ["-compile", "-axioms", "-kernel"]]
+     commands = json.loads((RESULT / "commands.json").read_text())
+-    need(len(commands) == 43 and [row["name"] for row in commands] == expected_commands and
+-         all(row["exit_code"] == 0 for row in commands), "all 43 actual setup/proof commands")
++    need(len(commands) == 49 and [row["name"] for row in commands] == expected_commands and
++         all(row["exit_code"] == 0 for row in commands), "all 49 actual setup/proof commands")
+     write("module-results.json", {"session_id": "sess-20261211-2244-a0bd", "status": "ACCEPTED_RESEARCH",
+           "modules": results, "source_authentication_sha256": sha(RESULT / "source-authentication.json"),
+           "runtime_pins_sha256": sha(RESULT / "runtime-pins.json"), "stock_verdict": None,
+           "registered_H2_proved": False, "root_proved": False, "scope": SCOPE,
+-          "successful_setup_and_proof_commands": 43,
+-          "independent_kernel_scope": "each of thirteen actual target modules; not a replay of the full Mathlib import closure"})
++          "successful_setup_and_proof_commands": 49,
++          "independent_kernel_scope": "each of fifteen actual target modules; not a replay of the full Mathlib import closure"})
+     print((RESULT / "module-results.json").read_text(), flush=True)
+ 
+ 

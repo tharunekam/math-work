@@ -1,0 +1,308 @@
+{
+  "schema": "e1191-late-forward-independent-prelaunch-review-v1",
+  "session_id": "sess-20261211-2244-a0bd",
+  "reviewer": "/root/audit_prs",
+  "reviewed_utc": "2026-12-12T02:54:25.077999+00:00",
+  "status": "APPROVED_FOR_ACTUAL_HOSTED_REPLAY_PENDING_COMPILATION",
+  "claim_commit": "cab94ff04e073b1e4cb275e6515b3903b13d7513",
+  "observed_checkout_head": "cab94ff04e073b1e4cb275e6515b3903b13d7513",
+  "source": {
+    "path": "lemmas/E1191A0bd/LateForwardWindow.lean",
+    "bytes": 4488,
+    "sha256": "edc7bcbcdc3875c28b339d00944d9c6d05e2141e63cd58e41a451353865d8dc2",
+    "git_blob": "854847c46d33d7a5e12bebb8103295eefc2974c1"
+  },
+  "controls": {
+    "ForwardExpectedTypes.lean": {
+      "bytes": 2168,
+      "sha256": "ddcf23a41fde28418e85d23706e3358d9641b5637a8c1f8e574b3b70a67a2ba1",
+      "git_blob": "19fb42d5230024980e7842fc3155d3fda39ea4cd"
+    },
+    "check.py": {
+      "bytes": 28528,
+      "sha256": "554d9b1eeee94d7afcc842b4e20cce905457923b919d8dd4ced79b12fdf1245f",
+      "git_blob": "877d10ad0641cf01b15395861a221b6affc806ea"
+    },
+    "source-bindings.json": {
+      "bytes": 43540,
+      "sha256": "522cf2af4848a40a2eb083050c28c7cf4ce8a3da1e95f200dd758634738506c4",
+      "git_blob": "2fe9593b0f541d4acbd5c86e1ff24ddbd2bcb630"
+    },
+    "accepted-source-bindings.json": {
+      "bytes": 40071,
+      "sha256": "a9330f14e3dab942e8a44e09fa37f6f949881170f535d90ce4639c7a672a57c6",
+      "git_blob": "66f3213d21fc2f59a76e6800bebf180252df99d9"
+    },
+    "prepared-workflow.yml": {
+      "bytes": 4792,
+      "sha256": "98126caf6fd81fd1d141556c6626b25e6ed0f5c139463e8b381a5cc461cc8ab3",
+      "git_blob": "8dd80fa62850881f12b72a20ae7a6038fc05943c"
+    },
+    "source_inventory.py": {
+      "bytes": 5074,
+      "sha256": "915994d8c5e08c0b931cdcb57c721889d5a9038e71afe571135ad20670532a7b",
+      "git_blob": "03404ef9f3518b323ee04d91ded7f20d8608426b"
+    },
+    "dependency-provenance.json": {
+      "bytes": 28435,
+      "sha256": "f16ed683e84d7946c00dc514276c243f1b1e4ebe42ec49e6ceb90737c5b2b57c",
+      "git_blob": "69c80b13d81cb04d2ce4d4f818cb27bbfd86f4ff"
+    }
+  },
+  "complete_literal_contracts": [
+    {
+      "name": "ForwardExpectedTypesA0bd.actual_late_forward_proxy_mass_upper",
+      "source_name": "LateForwardWindowA0bd.actual_late_forward_proxy_mass_upper",
+      "expanded_header": "(b : \u2115 \u2192 \u2115) (code : Erdos1191.EndpointTriangle.Consistent b)\n    (P : Finset \u2115) (m M J i a s D : \u2115)\n    (hP : \u2200 c \u2208 P, Erdos1191.EndpointTriangle.Mark b c)\n    (late : 2 * (J + 1) \u2264 i + 1) (cutoff : (4 : \u2115) ^ i < a)\n    (lower : \u2200 k \u2265 J,\n      (4 : \u2115) ^ k \u2264 m * Erdos1191.EndpointTriangle.value b ((4 : \u2115) ^ k))\n    (upper : \u2200 k \u2265 J,\n      Erdos1191.EndpointTriangle.value b ((4 : \u2115) ^ k) \u2264 M * (4 : \u2115) ^ k) :\n    i * (\u2211 c \u2208 P.filter (fun c => a < c \u2227 c \u2264 (4 : \u2115) ^ s * a),\n      AssignedProxyWeightCCA8.proxyWeight D c) ^ 2 \u2264\n      4 * (1067008 * m ^ 2 * M ^ 2 + 1) * (s + 1) ^ 2 * D ^ 2",
+      "normalized_entire_type_matches": true,
+      "direct_application_to_all_original_arguments": true
+    },
+    {
+      "name": "ForwardExpectedTypesA0bd.actual_late_forward_proxy_allowance",
+      "source_name": "LateForwardWindowA0bd.actual_late_forward_proxy_allowance",
+      "expanded_header": "(b : \u2115 \u2192 \u2115) (code : Erdos1191.EndpointTriangle.Consistent b)\n    (P : Finset \u2115) (m M J i a s D : \u2115)\n    (hP : \u2200 c \u2208 P, Erdos1191.EndpointTriangle.Mark b c)\n    (late : 2 * (J + 1) \u2264 i + 1) (cutoff : (4 : \u2115) ^ i < a)\n    (lower : \u2200 k \u2265 J,\n      (4 : \u2115) ^ k \u2264 m * Erdos1191.EndpointTriangle.value b ((4 : \u2115) ^ k))\n    (upper : \u2200 k \u2265 J,\n      Erdos1191.EndpointTriangle.value b ((4 : \u2115) ^ k) \u2264 M * (4 : \u2115) ^ k) :\n    (\u2211 c \u2208 P.filter (fun c => a < c \u2227 c \u2264 (4 : \u2115) ^ s * a),\n      AssignedProxyWeightCCA8.proxyWeight D c) \u2264\n      Nat.sqrt ((4 * (1067008 * m ^ 2 * M ^ 2 + 1) *\n        (s + 1) ^ 2 * D ^ 2) / i)",
+      "normalized_entire_type_matches": true,
+      "direct_application_to_all_original_arguments": true
+    }
+  ],
+  "source_bindings": [
+    {
+      "module": "EndpointTriangle",
+      "path": "verification/erdos1191/upper-annular/session-0366/deps/EndpointTriangle.lean",
+      "bytes": 9340,
+      "sha256": "18fc7a701616e0dda65c2ca1f7e7e9af65d7d18d1ba824183d7617aa9fac0014",
+      "git_blob": "5f1e4a73b9aecc8fdf149ad0864a5e474a2a5ccc",
+      "internal_imports": []
+    },
+    {
+      "module": "DyadicMass",
+      "path": "verification/erdos1191/upper-annular/session-0366/deps/DyadicMass.lean",
+      "bytes": 3636,
+      "sha256": "7e2b2478e55fc455f0efba657f6956e31724a41c27849f4051586b4cc835c085",
+      "git_blob": "313a27a29077658072a0f53e4759ecaed9c0b321",
+      "internal_imports": []
+    },
+    {
+      "module": "EndpointScale",
+      "path": "verification/erdos1191/upper-annular/session-0366/deps/EndpointScale.lean",
+      "bytes": 2990,
+      "sha256": "988f1bc0eddab65f4a377cbf39c75c8222ef3284166cd722cd599171cd9d2ed5",
+      "git_blob": "ba799e3a3aff6af25f7a971c8248b9297467cd36",
+      "internal_imports": [
+        "EndpointTriangle",
+        "DyadicMass"
+      ]
+    },
+    {
+      "module": "lemmas.EndpointGapInvolution3727",
+      "path": "verification/erdos1191/upper-annular/session-0366/deps/lemmas/EndpointGapInvolution3727.lean",
+      "bytes": 10869,
+      "sha256": "0f48e553e4c1a00df87992baa2d13d3cf232cd2769f83ab2105f0e2429e87c7c",
+      "git_blob": "cf537c7e3fbb31cda12da4b3aa2acfbdeccd1041",
+      "internal_imports": []
+    },
+    {
+      "module": "lemmas.AssignedHorizonWeightCCA8",
+      "path": "verification/erdos1191/upper-annular/session-0366/deps/lemmas/AssignedHorizonWeightCCA8.lean",
+      "bytes": 2732,
+      "sha256": "fa497dac4f1d3fa0be4c0a907db9287aad03dc1d2ad549768215c1475249be4d",
+      "git_blob": "9f89a1deca008a93842784388a1fd9c37f3503fd",
+      "internal_imports": [
+        "lemmas.EndpointGapInvolution3727"
+      ]
+    },
+    {
+      "module": "lemmas.AssignedProxyWeightCCA8",
+      "path": "verification/erdos1191/upper-annular/session-0366/deps/lemmas/AssignedProxyWeightCCA8.lean",
+      "bytes": 7355,
+      "sha256": "daeb8c970ea177c3f83486f98f84be3cf777e3f9f1a055179590a9c46f94458b",
+      "git_blob": "84103cfe33436ee9bbdfd8517f51c08d936a1d96",
+      "internal_imports": [
+        "lemmas.AssignedHorizonWeightCCA8"
+      ]
+    },
+    {
+      "module": "LowAnnularWeightBridge0366",
+      "path": "verification/erdos1191/upper-annular/session-0366/deps/LowAnnularWeightBridge0366.lean",
+      "bytes": 8076,
+      "sha256": "8a5b7a3cf387c606d8b50714e119f2af43cb16579a79af26448c11d26db71330",
+      "git_blob": "4034047488c4722b1dd079f9d79d083f3c88160f",
+      "internal_imports": [
+        "EndpointScale",
+        "lemmas.AssignedProxyWeightCCA8"
+      ]
+    },
+    {
+      "module": "W96WeightInput",
+      "path": "verification/erdos1191/upper-annular/session-0366/deps/W96WeightInput.lean",
+      "bytes": 43672,
+      "sha256": "09c45b123949af64bccfc762c69d0b3598a15ea455f779e13ea8b8003921c8c8",
+      "git_blob": "0a4538ad184cf3d671c2d0e2aa0e2b64ddbd1674",
+      "internal_imports": []
+    },
+    {
+      "module": "CodeEnergy",
+      "path": "verification/erdos1191/upper-annular/session-0366/deps/CodeEnergy.lean",
+      "bytes": 6499,
+      "sha256": "28f758a5514d6a3e5144f44c0d9392571e4c1bd3bfd83012ebba3f82ea36d16a",
+      "git_blob": "7deaab874052a9207b7889246c068af268102535",
+      "internal_imports": [
+        "W96WeightInput",
+        "EndpointScale"
+      ]
+    },
+    {
+      "module": "UniformCounts",
+      "path": "verification/erdos1191/upper-annular/session-0366/deps/UniformCounts.lean",
+      "bytes": 5499,
+      "sha256": "99a8af160d6274b6e82266ad5e029f02aae97559b178cf5778862e6105a2c38d",
+      "git_blob": "10752232d95eedaa4e63abc858f74d49d60f8822",
+      "internal_imports": [
+        "CodeEnergy"
+      ]
+    },
+    {
+      "module": "AnnularUpperShell0366",
+      "path": "lemmas/AnnularUpperShell0366.lean",
+      "bytes": 3932,
+      "sha256": "00c3bf1ff51d8233790943087e91826a3561225031f3f1e0087797ad7507dfac",
+      "git_blob": "37a1ac1fb83e768b8121062bcd531a5e32b0268e",
+      "internal_imports": [
+        "LowAnnularWeightBridge0366",
+        "UniformCounts"
+      ]
+    },
+    {
+      "module": "AnnularUpperMass0366",
+      "path": "lemmas/E1191A0bd/AnnularUpperMass0366.lean",
+      "bytes": 5000,
+      "sha256": "8a2ccd55c840ce1289ed63efda013a7c3420369241006992d2b220b6ac88d661",
+      "git_blob": "38a22be87c0eebd0743b3373a0e05076076139c1",
+      "internal_imports": [
+        "AnnularUpperShell0366"
+      ]
+    },
+    {
+      "module": "ExpectedTypes",
+      "path": "verification/erdos1191/upper-annular/session-0366/ExpectedTypes.lean",
+      "bytes": 2699,
+      "sha256": "da9eece5b13a584417b838b095becb6319f29d1c8b1972ebeb8f61f1e0e51f59",
+      "git_blob": "08ad7b978b6c9c3b64cbe69b50dcb814eaf46c23",
+      "internal_imports": [
+        "AnnularUpperMass0366"
+      ]
+    },
+    {
+      "module": "LateForwardWindow",
+      "path": "lemmas/E1191A0bd/LateForwardWindow.lean",
+      "bytes": 4488,
+      "sha256": "edc7bcbcdc3875c28b339d00944d9c6d05e2141e63cd58e41a451353865d8dc2",
+      "git_blob": "854847c46d33d7a5e12bebb8103295eefc2974c1",
+      "internal_imports": [
+        "AnnularUpperMass0366"
+      ]
+    },
+    {
+      "module": "ForwardExpectedTypes",
+      "path": "verification/erdos1191/session-a0bd/late-forward/ForwardExpectedTypes.lean",
+      "bytes": 2168,
+      "sha256": "ddcf23a41fde28418e85d23706e3358d9641b5637a8c1f8e574b3b70a67a2ba1",
+      "git_blob": "19fb42d5230024980e7842fc3155d3fda39ea4cd",
+      "internal_imports": [
+        "LateForwardWindow"
+      ]
+    }
+  ],
+  "accepted_baseline": {
+    "source_commit": "f97bf45925a40b2e9cd65ce792701ee0a660d687",
+    "manifest_sha256": "a9330f14e3dab942e8a44e09fa37f6f949881170f535d90ce4639c7a672a57c6",
+    "run_id": 48919678940,
+    "job_id": 150455442602,
+    "run_attempt": 1,
+    "artifact_id": 16592063854,
+    "artifact_bytes": 3079957,
+    "artifact_sha256": "96e4db6222405557997afffae687bf2ee5de0eff14a420941bd23303ee9451a1",
+    "module_count": 13,
+    "generated_public_reports": 108,
+    "original_compile_reports": 18,
+    "setup_and_proof_commands": 43,
+    "independent_expanded_contracts": 4,
+    "scope": "accepted original 13-module finite annular gate; source bindings preserved byte-for-byte",
+    "source_transformation": "none; only two new modules are appended"
+  },
+  "all_prior_13_source_rows_and_audit_names_unchanged": true,
+  "original_four_contracts_unchanged": true,
+  "new_public_theorems": [
+    "LateForwardWindowA0bd.actual_late_forward_proxy_mass_upper",
+    "LateForwardWindowA0bd.actual_late_forward_proxy_allowance"
+  ],
+  "required_gate_counts": {
+    "modules": 15,
+    "setup_and_proof_commands": 49,
+    "separate_W96_extraction": 1,
+    "generated_axiom_reports": 112,
+    "original_compile_reports": 18,
+    "expanded_contracts": 6,
+    "native_objects_and_companions": 29
+  },
+  "driver_review": {
+    "same_function_set": true,
+    "modified_functions": [
+      "source",
+      "setup",
+      "check"
+    ],
+    "all_other_function_ASTs_identical": true,
+    "entire_compile_audit_kernel_object_loop_AST_identical": true,
+    "setup_only_changes_isolated_runtime_path": true,
+    "all_source_authentication_changes_reviewed": true,
+    "all_runtime_and_package_pins_preserved": true,
+    "original_timeout_warning_axiom_and_native_kernel_policies_preserved": true
+  },
+  "mathematical_review": {
+    "horizon_subtraction": "cutoff and a<=4^h imply i<h, hence h-1+1=h and i<=h-1; no truncated-subtraction assumption omitted",
+    "annulus_cover": "4^(h-1)<a<=4^h; each marked c in (a,4^s*a] lies in (4^(h-1),4^(h-1+s+1)]",
+    "mass_bound": "finite nonnegative sum/square monotonicity and i<=h-1 compose with the accepted original annular bound; width simplifies exactly to s+1",
+    "allowance": "late forces i>0; Nat.le_div_iff_mul_le and Nat.le_sqrt give the exact quotient square-root bound",
+    "no_anchor_membership_or_global_cap_added": true,
+    "original_consistency_mark_and_eventual_mean_hypotheses_retained": true,
+    "D_zero_s_zero_and_empty_P_retained": true,
+    "no_admitted_or_custom_axiom_declarations": true
+  },
+  "pinned_api_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+      "declaration": "Finset.sum_le_sum_of_subset_of_nonneg",
+      "verified": "subset and nonnegative omitted summands suffice; Nat.zero_le supplies the latter"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Sqrt.lean",
+      "declaration": "Nat.le_sqrt'",
+      "verified": "X<=sqrt n iff X^2<=n"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Data/Nat/Div/Basic.lean",
+      "declaration": "Nat.le_div_iff_mul_le",
+      "verified": "0<i -> (X^2<=K/i iff X^2*i<=K)"
+    }
+  ],
+  "workflow_review": {
+    "still_inert": true,
+    "all15_sources_and_controls_in_sparse_checkout": true,
+    "all_original_extraction_inputs_in_sparse_checkout": true,
+    "pinned_checkout_actions_and_FC": true,
+    "permissions_contents_read_only": true,
+    "failure_artifacts_always_sealed_and_uploaded": true
+  },
+  "actual_new_Lean_execution_observed": false,
+  "actual_new_acceptance_observed": false,
+  "registered_H2_proved": false,
+  "root_proved": false,
+  "stock_verdict": null,
+  "limitations": [
+    "Static source and inert runner review only; the two new theorem proofs remain pending actual hosted compilation and target kernel replay.",
+    "The required49/112+18/29 counts describe gates, not observed new results.",
+    "Native policy remains leanchecker -v for each actual target; no --fresh imported Mathlib closure replay is claimed.",
+    "The isolation/logarithmic frontier and registered H2/root remain open."
+  ]
+}
