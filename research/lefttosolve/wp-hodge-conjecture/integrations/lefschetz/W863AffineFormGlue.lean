@@ -39,13 +39,13 @@ theorem extend_affine_constraints {C : Set A} (closed : IsClosed C)
         refine ⟨U, hU, h, hd.contMDiffOn, ?_⟩
         intro y hy
         by_cases hC : y ∈ C
-        · simpa only [T, dif_pos hC, mem_setOf_eq] using he ⟨y, hC⟩ hy
+        · simpa only [T, dif_pos hC, mem_ofPred_eq] using he ⟨y, hC⟩ hy
         · simp only [T, dif_neg hC, mem_univ]
       · refine ⟨Cᶜ, closed.isOpen_compl.mem_nhds hx, fun _ => (0 : E),
           contMDiffOn_const, ?_⟩
         intro y hy
         simp only [T, dif_neg (show y ∉ C from hy), mem_univ])
   refine ⟨g, g.contMDiff.contDiff, fun x => ?_⟩
-  simpa only [T, dif_pos x.property, mem_setOf_eq] using hg x.val
+  simpa only [T, dif_pos x.property, mem_ofPred_eq] using hg x.val
 
 end W863AffineFormGlue
