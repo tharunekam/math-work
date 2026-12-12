@@ -1,0 +1,93 @@
+{
+  "alpha": "2/5",
+  "compile_timeout_seconds": 1800,
+  "contract": {
+    "bytes": 2146,
+    "content": "import E128Session82f0.FullTransfer\n\n/- Independent literal full-threshold four-row transfer contract.\nThe full donor assertion is an explicit hypothesis. It is not proved here.\nEvery graph, map, support and rounding name is from the pinned originals. -/\nset_option autoImplicit false\n\nnamespace E128Expected82f0\nopen scoped BigOperators\n\n/-- Exact original donor semantics and the four explicit source rows. -/\ntheorem exact_type\n    (hdonor : \u2200 v : Fin 14 \u2192 \u211d,\n      (\u2200 i, 0 \u2264 v i) \u2192 (\u2211 i, v i) = 1 \u2192\n      (\u2200 a : Fin 14 \u2192 Bool,\n        (\u2200 i j, a i = true \u2192 a j = true \u2192\n          \u00ac W9061604VegaDonors.donorRel true i j) \u2192\n        (\u2211 i, if a i then v i else 0) \u2264 (2 / 5 : \u211d)) \u2192\n      ((1 / 2 : \u211d) < \u2211 j : Fin 14,\n          if W9061604VegaDonors.selected (3 : Fin 4) j then v j else 0) \u2227\n        (\u2200 j, W9061604VegaDonors.occupied (3 : Fin 4) j = false \u2192 v j = 0) \u2192\n      \u2203 t : Fin 14 \u2192 \u211d,\n        (\u2200 i, 0 \u2264 t i \u2227 t i \u2264 v i) \u2227 (\u2211 i, t i) = 1 / 2 \u2227\n        W160Interpolation.edge (W9061604VegaDonors.donorRel true) t t \u2264 1 / 25)\n    (k : Fin 13) (hk : k = 2 \u2228 k = 3 \u2228 k = 5 \u2228 k = 6)\n    (w : (Fin 8 \u2295 Fin 8) \u2192 \u211d)\n    (hw : \u2200 i, 0 \u2264 w i) (hn : (\u2211 i, w i) = 1)\n    (hind : \u2200 I : Finset (Fin 8 \u2295 Fin 8),\n      (\u2200 x \u2208 I, \u2200 y \u2208 I, \u00ac W160VegaRounding.adj x y) \u2192\n      (\u2211 x \u2208 I, w x) < (2 / 5 : \u211d))\n    (hheavy : (1 / 2 : \u211d) < \u2211 p : Fin 8, w (Sum.inl p))\n    (support : \u2200 i, 0 < w i \u2192 W9061604VegaDonors.active k i = true) :\n    \u2203 (I : Finset (Fin 8 \u2295 Fin 8)) (j : Fin 8 \u2295 Fin 8),\n      j \u2209 I \u2227 (\u2211 i \u2208 I, w i) \u2264 (1 / 2 : \u211d) \u2227\n      (1 / 2 : \u211d) - (\u2211 i \u2208 I, w i) \u2264 w j \u2227\n      25 * W160VegaRounding.energy (W160VegaRounding.choose w I j) \u2264 1 := by\n  have hd : W9061604VegaDonors.SparseOn true\n      (W9061604VegaDonors.ImageRegion (3 : Fin 4)) := hdonor\n  have hrow : W9061604VegaDonors.rowDomain k = (3 : Fin 4) :=\n    (E128Session82f0.FullTransfer.alternateHeavyRows k).2 hk\n  exact E128Session82f0.FullTransfer.alternateHeavyRow_of_sparse\n    hd k hrow w hw hn hind hheavy support\n\nend E128Expected82f0\n",
+    "git_blob": "21babc72606e3c7e27a335f0a6816d208b8a082e",
+    "module": "E128Expected82f0",
+    "sha256": "7086d4b987c65028f5b9d864277472ea64dec34b3ef5059b14aa2192a362ccc8"
+  },
+  "data": [
+    {
+      "bytes": 503,
+      "git_blob": "87a6ca9d473230f2b3afdbd1989e966fa008b754",
+      "path": "verification/erdos128/session-82f0/review/full-transfer-staging.json",
+      "sha256": "952d7686b286955ffb31d215336160a1d73048c1bd16349a2ab4c0e3448f7f0b"
+    },
+    {
+      "bytes": 886,
+      "git_blob": "d21344c1b1d1c1a6c563b82fb4a5864a4fc8e105",
+      "path": "verification/erdos128/session-82f0/review/full-transfer-source.json",
+      "sha256": "fa47b3be68ec6ccb77a548d4851a5d1b051e4f4c145100e977a870d22869ba89"
+    },
+    {
+      "bytes": 6593,
+      "git_blob": "a2f22876b0ea9616ce96fc3fd98497641a872f4f",
+      "path": "verification/erdos128/session-82f0/inputs/manifest.json",
+      "sha256": "ae36d7946ac4ad7807488f1e95d94324cff07d82353030d8a1237fbb497ed30b"
+    }
+  ],
+  "full_donor_explicit_premise": true,
+  "independent_contract_review": {
+    "bytes": 3636,
+    "git_blob": "e5b0d5dd900780625c2f95b0d12a30ba05d46266",
+    "path": "verification/erdos128/session-82f0/harness/requests/full-threshold-four-row-transfer.review.json",
+    "sha256": "8f86c6e11e6797895a51cee8b7ee3497371a481005909f982fe4e672dec3e066"
+  },
+  "kernel_timeout_seconds": 1800,
+  "kind": "E128_DONOR_SUPPORT",
+  "modules": [
+    {
+      "bytes": 5002,
+      "git_blob": "b3b981a118fb65174c65bd515a10f77531fbcdef",
+      "module": "Interpolation",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/Interpolation.lean",
+      "sha256": "8ae7eb6267b9283f69f35ee7a67e28c09682b2a2d76b816aef8046916fe05992"
+    },
+    {
+      "bytes": 15335,
+      "git_blob": "54174baa96d7350e1211bd735a4ec250c4d03a22",
+      "module": "W160Mask",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/W160Mask.lean",
+      "sha256": "492602662f06ffc522a258291f1d08c9c26321271801fb4239c9ccc7222d0131"
+    },
+    {
+      "bytes": 4359,
+      "git_blob": "ebd5533934c53532973a9373b319ea2e463e313f",
+      "module": "SupportLift",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/SupportLift.lean",
+      "sha256": "5fda7cf5fa8bbaa9d50169a65abb4fbb8d17e4f7c1704c1ebb7a516a0d2ea5fd"
+    },
+    {
+      "bytes": 11603,
+      "git_blob": "09eecfbe966f786dd49c29057168c73f3664c122",
+      "module": "VegaDonors",
+      "path": "verification/erdos128/session-82f0/inputs/VegaDonors.lean",
+      "sha256": "da2f4cd2c0ecb34b5b4b6bc47ebc36cf80caa58c77a4205b798c7edce4f8b563"
+    },
+    {
+      "bytes": 1974,
+      "git_blob": "88fbb4f1ed091de3d7cf4509845746236f277f1b",
+      "module": "E128Session82f0.FullTransfer",
+      "path": "lemmas/E128Session82f0/FullTransfer.lean",
+      "sha256": "b48608c24bf939608cace12e6ee5758feefa6dc545b735a1a89f680bde6b791d"
+    }
+  ],
+  "pins": {
+    "bytes": 1436,
+    "git_blob": "3afd31ad88ed459f25f8f8ed8622927dba7ccb4f",
+    "sha256": "a70d9235cab993c831ba217d4bb70f63cd753d75aededa71a02fc3399034120b"
+  },
+  "registered_stock_verdict": null,
+  "schema_version": 1,
+  "scope": "Conditional original full2/5 donor-to-four-row mask/pivot transfer only; the full donor itself is explicitly assumed",
+  "source_commit": "b472db1fcc7e087f137f2ef7a4457e94411f4625",
+  "source_tree": "f21fa69e6d6894a9ecdfc650cf36a51ac4cd33fa",
+  "support_level": "conditional_original_four_row_transfer",
+  "theorems": [
+    "E128Session82f0.FullTransfer.alternateHeavyRows",
+    "E128Session82f0.FullTransfer.alternateHeavyRow_of_sparse"
+  ],
+  "whole_domain_binding": false
+}

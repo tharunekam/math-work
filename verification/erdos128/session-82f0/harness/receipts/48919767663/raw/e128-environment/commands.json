@@ -1,0 +1,511 @@
+[
+  {
+    "command": [
+      "curl",
+      "--fail",
+      "--location",
+      "--retry",
+      "3",
+      "--output",
+      "/home/runner/work/_temp/e128-lean-4.33.1-linux.tar.zst",
+      "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst"
+    ],
+    "cwd": "/home/runner/work/_temp",
+    "ended_at_utc": "2026-12-12T02:32:21.649940+00:00",
+    "exit_code": 0,
+    "label": "download-lean",
+    "seconds": 4.572556,
+    "started_at_utc": "2026-12-12T02:32:17.077404+00:00",
+    "stderr": {
+      "bytes": 1016,
+      "git_blob": "7da1b4bb16292831d866d64d52d352b64ccb7d34",
+      "path": "0000-download-lean.stderr",
+      "sha256": "9c3d1bc4e78ccb0f4cf55b150d15e3b7daac2f354ca3fdffb7488f112df1ea5e"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0000-download-lean.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timeout_seconds": 1200
+  },
+  {
+    "command": [
+      "tar",
+      "--zstd",
+      "-xf",
+      "/home/runner/work/_temp/e128-lean-4.33.1-linux.tar.zst",
+      "--strip-components=1",
+      "-C",
+      "/home/runner/work/_temp/e12882-toolchain"
+    ],
+    "cwd": "/home/runner/work/_temp",
+    "ended_at_utc": "2026-12-12T02:32:31.742168+00:00",
+    "exit_code": 0,
+    "label": "extract-lean",
+    "seconds": 9.380617,
+    "started_at_utc": "2026-12-12T02:32:22.361556+00:00",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0001-extract-lean.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0001-extract-lean.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timeout_seconds": 1200
+  },
+  {
+    "command": [
+      "git",
+      "init"
+    ],
+    "cwd": "/home/runner/work/_temp/e12882-formal",
+    "ended_at_utc": "2026-12-12T02:32:31.937044+00:00",
+    "exit_code": 0,
+    "label": "formal-init",
+    "seconds": 0.16415,
+    "started_at_utc": "2026-12-12T02:32:31.772898+00:00",
+    "stderr": {
+      "bytes": 586,
+      "git_blob": "e10488d7c1bb391925b92506eb406afe43b53d25",
+      "path": "0002-formal-init.stderr",
+      "sha256": "3e70934f1909b0f5a846d62237fcc1509d733b9fb0321187024723dfc67176d3"
+    },
+    "stdout": {
+      "bytes": 80,
+      "git_blob": "8eed0714fcdb7254b8e1e5e681d37d4efa896935",
+      "path": "0002-formal-init.stdout",
+      "sha256": "ad19973c983a1312f8cf150aed1f604ce2129d5dd7d56feb9af4ea0355429b8c"
+    },
+    "timeout_seconds": 1800
+  },
+  {
+    "command": [
+      "git",
+      "remote",
+      "add",
+      "origin",
+      "https://github.com/google-deepmind/formal-conjectures.git"
+    ],
+    "cwd": "/home/runner/work/_temp/e12882-formal",
+    "ended_at_utc": "2026-12-12T02:32:32.005724+00:00",
+    "exit_code": 0,
+    "label": "formal-remote",
+    "seconds": 0.063874,
+    "started_at_utc": "2026-12-12T02:32:31.941852+00:00",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0003-formal-remote.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0003-formal-remote.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timeout_seconds": 1800
+  },
+  {
+    "command": [
+      "git",
+      "fetch",
+      "--depth=1",
+      "--no-tags",
+      "origin",
+      "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+    ],
+    "cwd": "/home/runner/work/_temp/e12882-formal",
+    "ended_at_utc": "2026-12-12T02:32:32.544538+00:00",
+    "exit_code": 0,
+    "label": "formal-fetch",
+    "seconds": 0.514814,
+    "started_at_utc": "2026-12-12T02:32:32.029735+00:00",
+    "stderr": {
+      "bytes": 135,
+      "git_blob": "781b40e6a898080e8733a4770631d5fd363fe888",
+      "path": "0004-formal-fetch.stderr",
+      "sha256": "c4d8a5f15d31712b3441a94aa83d4aa279af16f05712fcf761deeaa78cbc1efa"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0004-formal-fetch.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timeout_seconds": 600
+  },
+  {
+    "command": [
+      "git",
+      "checkout",
+      "--detach",
+      "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+    ],
+    "cwd": "/home/runner/work/_temp/e12882-formal",
+    "ended_at_utc": "2026-12-12T02:32:32.675659+00:00",
+    "exit_code": 0,
+    "label": "formal-checkout",
+    "seconds": 0.113955,
+    "started_at_utc": "2026-12-12T02:32:32.561716+00:00",
+    "stderr": {
+      "bytes": 114,
+      "git_blob": "eec6a02d317a1e39921a62f7501240a5fb066248",
+      "path": "0005-formal-checkout.stderr",
+      "sha256": "d7fed0b1587d2b579a6f864781312e5afeb5a6bf189fe42ef10c113b2083e50e"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0005-formal-checkout.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timeout_seconds": 1800
+  },
+  {
+    "command": [
+      "/home/runner/work/_temp/e12882-toolchain/bin/lean",
+      "--version"
+    ],
+    "cwd": "/home/runner/work/_temp/e12882-formal",
+    "ended_at_utc": "2026-12-12T02:32:32.740086+00:00",
+    "exit_code": 0,
+    "label": "compiler-version",
+    "seconds": 0.031804,
+    "started_at_utc": "2026-12-12T02:32:32.708282+00:00",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0006-compiler-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 106,
+      "git_blob": "ea79e261ed3063846d89875f31c1b81a5cb9de71",
+      "path": "0006-compiler-version.stdout",
+      "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+    },
+    "timeout_seconds": 1800
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/runner/work/_temp/e12882-formal",
+    "ended_at_utc": "2026-12-12T02:32:32.768819+00:00",
+    "exit_code": 0,
+    "label": "formal-commit",
+    "seconds": 0.001508,
+    "started_at_utc": "2026-12-12T02:32:32.767317+00:00",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0007-formal-commit.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 41,
+      "git_blob": "c416d0098936e465b41ea24a13a904bb6dd1ef36",
+      "path": "0007-formal-commit.stdout",
+      "sha256": "31d861ac0546d4b0c8cea53e88586dab28a48f466d6b658741e95822f5757b16"
+    },
+    "timeout_seconds": 1800
+  },
+  {
+    "command": [
+      "/home/runner/work/_temp/e12882-toolchain/bin/lake",
+      "exe",
+      "cache",
+      "get"
+    ],
+    "cwd": "/home/runner/work/_temp/e12882-formal",
+    "ended_at_utc": "2026-12-12T02:33:50.970760+00:00",
+    "exit_code": 0,
+    "label": "mathlib-cache",
+    "seconds": 78.196712,
+    "started_at_utc": "2026-12-12T02:32:32.774066+00:00",
+    "stderr": {
+      "bytes": 7499,
+      "git_blob": "a24883d4e5ddb83401239ee98043437f8700dc57",
+      "path": "0008-mathlib-cache.stderr",
+      "sha256": "9f2189f84d6ba1056a2272c647246472405e7744c92e0467d84b35b235b8ff3f"
+    },
+    "stdout": {
+      "bytes": 279,
+      "git_blob": "5fc64af1829857c2e9cdad8301e834de97b75d70",
+      "path": "0008-mathlib-cache.stdout",
+      "sha256": "23360fe51dda249f7af8b31531e716ff6abcd02f5716d2e761f571bbc4bc4579"
+    },
+    "timeout_seconds": 1800
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/runner/work/_temp/e12882-formal/.lake/packages/mathlib",
+    "ended_at_utc": "2026-12-12T02:33:50.992647+00:00",
+    "exit_code": 0,
+    "label": "package-mathlib",
+    "seconds": 0.001634,
+    "started_at_utc": "2026-12-12T02:33:50.991011+00:00",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0009-package-mathlib.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 41,
+      "git_blob": "34abce65f4b43b6931f69bee8128182ebcd35f58",
+      "path": "0009-package-mathlib.stdout",
+      "sha256": "7cf32a824e26133738b30903ed97bc24def8e93db8039483d6bdf7fce7a0efee"
+    },
+    "timeout_seconds": 1800
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/runner/work/_temp/e12882-formal/.lake/packages/plausible",
+    "ended_at_utc": "2026-12-12T02:33:51.028876+00:00",
+    "exit_code": 0,
+    "label": "package-plausible",
+    "seconds": 0.001604,
+    "started_at_utc": "2026-12-12T02:33:51.027273+00:00",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0010-package-plausible.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 41,
+      "git_blob": "5b1c7503e271a11487be106395f05aaa51f0c002",
+      "path": "0010-package-plausible.stdout",
+      "sha256": "805ea619fc405904b6e9ac21504fad9d1b144b97838b0ea93a6c5bacf0f9d917"
+    },
+    "timeout_seconds": 1800
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/runner/work/_temp/e12882-formal/.lake/packages/LeanSearchClient",
+    "ended_at_utc": "2026-12-12T02:33:51.040364+00:00",
+    "exit_code": 0,
+    "label": "package-LeanSearchClient",
+    "seconds": 0.001516,
+    "started_at_utc": "2026-12-12T02:33:51.038848+00:00",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0011-package-LeanSearchClient.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 41,
+      "git_blob": "8254d3e2c6291fa38b9d41b372ec1fcbb74eddba",
+      "path": "0011-package-LeanSearchClient.stdout",
+      "sha256": "4d0336c7ba0fcd5eb2f72acfcbc62d27a785c823fdd5e7e21a77ed3f529ba9b8"
+    },
+    "timeout_seconds": 1800
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/runner/work/_temp/e12882-formal/.lake/packages/importGraph",
+    "ended_at_utc": "2026-12-12T02:33:51.062316+00:00",
+    "exit_code": 0,
+    "label": "package-importGraph",
+    "seconds": 0.001469,
+    "started_at_utc": "2026-12-12T02:33:51.060848+00:00",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0012-package-importGraph.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 41,
+      "git_blob": "b7f473c76606fb7fe480874a85f6c02b640f73ca",
+      "path": "0012-package-importGraph.stdout",
+      "sha256": "1c21dc61032d91e32449c4295a2a30bf8c68c4b8d984bf0f46a73d53d180ce2e"
+    },
+    "timeout_seconds": 1800
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/runner/work/_temp/e12882-formal/.lake/packages/proofwidgets",
+    "ended_at_utc": "2026-12-12T02:33:51.084404+00:00",
+    "exit_code": 0,
+    "label": "package-proofwidgets",
+    "seconds": 0.0015,
+    "started_at_utc": "2026-12-12T02:33:51.082901+00:00",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0013-package-proofwidgets.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 41,
+      "git_blob": "4c0b192715c22e35b0d90fee64a449a7a608f1f8",
+      "path": "0013-package-proofwidgets.stdout",
+      "sha256": "d9c675d1d0b71316cbd8bced943dd9983f09a32dc9a229039acc3afdfe2375b6"
+    },
+    "timeout_seconds": 1800
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/runner/work/_temp/e12882-formal/.lake/packages/aesop",
+    "ended_at_utc": "2026-12-12T02:33:51.096395+00:00",
+    "exit_code": 0,
+    "label": "package-aesop",
+    "seconds": 0.001446,
+    "started_at_utc": "2026-12-12T02:33:51.094946+00:00",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0014-package-aesop.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 41,
+      "git_blob": "6dcdd0aa9366828c1942e047c97d8efa51ce2025",
+      "path": "0014-package-aesop.stdout",
+      "sha256": "4c072408d27377ff5b35ed2858b23f6f83466a241898fe2c4c4a215ba2128652"
+    },
+    "timeout_seconds": 1800
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/runner/work/_temp/e12882-formal/.lake/packages/Qq",
+    "ended_at_utc": "2026-12-12T02:33:51.099727+00:00",
+    "exit_code": 0,
+    "label": "package-Qq",
+    "seconds": 0.001404,
+    "started_at_utc": "2026-12-12T02:33:51.098323+00:00",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0015-package-Qq.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 41,
+      "git_blob": "f495d77c79341f4d5cb90091cf28f7fce22cb781",
+      "path": "0015-package-Qq.stdout",
+      "sha256": "2d7411c117d0e100d30993222f71939f4200b1982179b5c8651c332382e48655"
+    },
+    "timeout_seconds": 1800
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/runner/work/_temp/e12882-formal/.lake/packages/batteries",
+    "ended_at_utc": "2026-12-12T02:33:51.125533+00:00",
+    "exit_code": 0,
+    "label": "package-batteries",
+    "seconds": 0.001483,
+    "started_at_utc": "2026-12-12T02:33:51.124047+00:00",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0016-package-batteries.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 41,
+      "git_blob": "9edc06de1af89c4c4b9095159380f6acff625c54",
+      "path": "0016-package-batteries.stdout",
+      "sha256": "f11675294ae9a5b8bd697f96d60b337c9aa0ffa5ed7cc89b8acfd5103044b82d"
+    },
+    "timeout_seconds": 1800
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/runner/work/_temp/e12882-formal/.lake/packages/Cli",
+    "ended_at_utc": "2026-12-12T02:33:51.133232+00:00",
+    "exit_code": 0,
+    "label": "package-Cli",
+    "seconds": 0.001411,
+    "started_at_utc": "2026-12-12T02:33:51.131817+00:00",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0017-package-Cli.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 41,
+      "git_blob": "090be7507696d5eb30ebd81ded3bad5ec8b9a235",
+      "path": "0017-package-Cli.stdout",
+      "sha256": "300616b42565e3af8371bcac27ec8e33232d8bd511b3abc74ce438ace7a7ed4b"
+    },
+    "timeout_seconds": 1800
+  },
+  {
+    "command": [
+      "/home/runner/work/_temp/e12882-toolchain/bin/lake",
+      "env",
+      "printenv",
+      "LEAN_PATH"
+    ],
+    "cwd": "/home/runner/work/_temp/e12882-formal",
+    "ended_at_utc": "2026-12-12T02:33:51.626275+00:00",
+    "exit_code": 0,
+    "label": "lake-path",
+    "seconds": 0.464619,
+    "started_at_utc": "2026-12-12T02:33:51.161662+00:00",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "0018-lake-path.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 858,
+      "git_blob": "a8d8dd758268d1017fde6d77d8492fe9d5c98cf7",
+      "path": "0018-lake-path.stdout",
+      "sha256": "26119036647b4ace6423f3cc64196015d4d1cf13dbc710303eeb37b8177afcd1"
+    },
+    "timeout_seconds": 1800
+  }
+]
