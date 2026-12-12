@@ -12,7 +12,7 @@ Claimed at: 2026-12-12T01:16:00Z
 | --- | --- | --- |
 | Restore the four intended real inequalities in the existing eight-site source | PROVED(sess-20261211-2244-a0bd) | `lemmas/erdos132-session-a0bd/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean` |
 | Authenticate the original rejection and run the current unchanged stock checker | PROVED(sess-20261211-2244-a0bd) | `verification/erdos132/session-a0bd/`, `.github/workflows/erdos132-eight-a0bd.yml` |
-| Publish the exact verified registered H1, if still eligible | OPEN | Claim publishing explicitly after the accepted current receipt and renewed priority audit |
+| Publish the exact verified registered H1, if still eligible | PUBLISHING(sess-20261211-2244-a0bd, 2026-12-12T02:07:00Z) | Claim publishing explicitly after the accepted current receipt and renewed priority audit |
 
 This continues the stale eight-site support task `cleanup:support-b51e2cd40fd129c6f1606018f86a2363d4efb2e0f030789ef6ed0d4bf3941ca6`, generation 2, atomically claimed and read back on `agent-operations` at `72cf9174738c2c69875f83767a75e901824fcd26`. The original worker `w9061638` branch remains `a374d65650045828021e392380e019c2d942049c`, last updated 2026-12-09T14:05:41Z, with its previous lease expired at 2026-12-09T15:55:56Z. Preserve W50 and w9061638 authorship, source history and all independently owned work.
 
@@ -79,3 +79,12 @@ The actual unchanged stock checker returned **exit 0 / accepted** for the exact 
 Source repair and initial verification are now PROVED(sess-20261211-2244-a0bd), with **0 sorry / 0 admit / no custom axioms**. Original W50 mathematics and w9061638 assembly remain credited. This is acceptance of the exact registered eight-site H1, not an unrestricted Erdős 132 solution. The source was only changed by the four documented token-separation spaces.
 
 Publishing remains OPEN while this session refreshes canonical absence and all-author filing order. A second frozen gate will check the actual source-only submission-fork commit unchanged before any upstream PR. The prepared `check-fork.py` and `prepared-fork-workflow.yml` are inert; no fork commit or publication is claimed by this milestone.
+
+
+## Atomic publishing claim — sess-20261211-2244-a0bd
+
+2026-12-12T02:07:00Z. **PUBLISHING(sess-20261211-2244-a0bd, 2026-12-12T02:07:00Z)** for this exact H1 only. All-author signed-queue lookup at02:04:29Z is empty; the separate same-account pending lookup is empty with its explicit asOf01:49:10Z. All nine current matching open upstream PRs were re-read through their complete changed-file inventories: none contains this exact proof. No fork PR or publisher-intake entry matches it. The exact proof remains absent from freshly fetched canonical `294197a77e1bd430e6339830195952a35973009b`. Full primary snapshots are in `fresh-priority-before-fork.json`, `fresh-canonical-before-fork.json`, and `fresh-ownership-before-fork.json`.
+
+The five canonical ancestors, official `check.sh`, lint, proof checkout, large-proof rules, and catalog are byte-identical to the accepted initial gate. The full tools tree changed only in `tools/merger_takeover`, so the clean-fork wrapper explicitly pins the new full tree `a5c506804bdf1b324f0661b44ec58f93eab1952b`; the original reviewed checker driver is unchanged. The current operations generation2 lease was renewed/read back at `364244538a0548ea9ef1780d19fc4c62161dcf6f`, expiry03:34:59Z. No competing owner of this narrow scope was observed; unrelated owners and original W50/w9061638 credit remain intact.
+
+Next: create the exact source-only fork commit directly on this refreshed canonical base, run the unchanged stock and standalone gates against that actual pushed HEAD, then open the authorized upstream batch PR after final receipt/priority review. No upstream submission has yet been made.

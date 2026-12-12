@@ -45,6 +45,8 @@ spec = importlib.util.spec_from_file_location('reviewed_initial_driver', PACKET/
 stock = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(stock)
 stock.CANONICAL = request['canonical_commit']
+# Current canonical tools tree differs only in merger_takeover; stock proof checker bytes are unchanged.
+stock.EXPECTED_TOOLS_TREE = 'a5c506804bdf1b324f0661b44ec58f93eab1952b'
 stock.CANDIDATES = [{
     'name':'eight', 'source_commit':request['fork_commit'], 'source_checkout':'checker',
     'source_path':TARGET, 'target_path':TARGET, 'sha256':SOURCE_SHA256,
