@@ -90,3 +90,19 @@ Indeed the loss M/2<=N/2 costs <=0.00005Nd and 0.297-7*0.0138-0.00005>0.2. In th
 ## 5. Controls and limits
 
 Exact audit: complete odd factors from 94 genuine small C4-free graph controls and their reflected spectra, with reference m=1,2,3,20, integer Newton sums and rational sign-isolation. The large synthetic symmetric integer matrices with entries near m are not adjacency graphs. For example M=[[0,100,1],[100,-1,-1],[1,-1,99]] has irreducible mixed cubic x^3-98x^2-10101x+990199 and D_f=20196>2100, so the inner-window theorem is not a vacuous positivity prohibition on all cubics. No actual large Ramsey-band witness is claimed. No complete external novelty claim, no root solution, and no prize submission. The odd-degree argument applies more broadly than cubic, but the window classification above specifically uses r=3.
+
+## 6. The cubic trace loss is asymptotically sharp for abstract integral factors
+
+For m=9s^2, s>=3, define the monic integer cubic
+    f_m(X)=X^3+(1-m)X^2+(-m^2-2m/3)X+m^3-m^2/3+2m/9-1.
+Let a=m-1/3, b=-m-1/3, t=1/(3s)=1/sqrt(m). Then
+    f_m(X)=(X-a)^2(X-b) - (X-a)/3 - 25/27.
+In particular f_m(a)=-25/27<0, and
+    f_m(a +/- t)=2 +/- t^3 -/+ t/3 -25/27>0
+because 2-t^3-t/3-25/27>0 for t<=1/9. There are two real positive roots in (a-t,a) and (a,a+t), so the third root is real and, by the exact sum m-1, lies in (b-2t,b+2t). None of these intervals contains an integer since 2t<=2/9<1/3. The rational root theorem proves irreducibility over Q. This yields a complete mixed-sign irreducible cubic family of inner trace m-1.
+
+Newton sums give exactly
+    Q=3m^2-2m/3+1,
+    V=m^2/3+32m/9+2,
+    D_f=8m^2/3-38m/9-1.
+Thus V/d ->1/3 and D_f/(3d)->8/9. In the abstract class of monic integer real-rooted cubics, the leading coefficient in (2) cannot be increased, and the 8/9 inner-root charge in (5) cannot be decreased. Additional graph structure is essential for improvement. The family is not claimed to be the adjacency polynomial of any graph; it only establishes sharpness for the scalar algebraic obstruction. The exact audit checks 101 members, sign brackets, irreducibility and Newton sums.
