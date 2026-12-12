@@ -144,3 +144,8 @@ DOMAIN HELPER ACTIVATED / CERTIFICATE STYLE REPAIR PENDING(sess-20261211-2255-82
 
 
 CERTIFICATE RETRY ACTIVATED / SAME-ORACLE LIST PROBE FROZEN(sess-20261211-2255-82f0, 2026-12-12T02:05:58.912113+00:00) — Activate the strict conditional prototype request `fe9e3496` at source `3f1b9a15`, containing only the local-binder style repair. Domain run 48916649641 and original arithmetic run 48915044202 remain independent. Freeze the materially different shrinking-list arithmetic implementation with exactly the same original leaf 28 input matrix and expected 91 coefficients. Its Python mirror passes but its kernel runtime and formal equality are pending. No Reconstruct replacement or complete 1,694-leaf kernel gate is activated.
+
+
+## Session 82f0: separate List arithmetic comparison activated
+
+The shrinking-List Bareiss implementation is frozen at `4746b3b9e3a67e5e470d552e24253f1ac3f2ec46`. Its separate three-module strict compiler, fresh-kernel, literal-oracle and named-axiom request is `bareiss-list-leaf28.json` (SHA256 `f5373f9a6c3cb0a164c7e39f457face55b5c512a5ce152206296fc68a1745b6d`). The matrix and 91 expected weights are identical to the original Array probe. This comparison asserts only an integer equality if all gates pass; it does not prove a real-weight conclusion or replace the reconstruction adapter. The original Array run `48915044202` and immutable Certificate retry continue independently. No performance or Lean acceptance is asserted before authenticated raw results.

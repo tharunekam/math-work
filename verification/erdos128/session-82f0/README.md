@@ -406,3 +406,8 @@ expected fractions in 0.1556 seconds, with every checked division exact.
 This is not a Lean timing result. Only the computation implementation differs;
 no mathematical target, source gate, original run or Reconstruct adapter is
 replaced. Its own strict literal-oracle/kernel gate remains pending.
+
+
+## Session 82f0: separate List arithmetic comparison activated
+
+The shrinking-List Bareiss implementation is frozen at `4746b3b9e3a67e5e470d552e24253f1ac3f2ec46`. Its separate three-module strict compiler, fresh-kernel, literal-oracle and named-axiom request is `bareiss-list-leaf28.json` (SHA256 `f5373f9a6c3cb0a164c7e39f457face55b5c512a5ce152206296fc68a1745b6d`). The matrix and 91 expected weights are identical to the original Array probe. This comparison asserts only an integer equality if all gates pass; it does not prove a real-weight conclusion or replace the reconstruction adapter. The original Array run `48915044202` and immutable Certificate retry continue independently. No performance or Lean acceptance is asserted before authenticated raw results.
