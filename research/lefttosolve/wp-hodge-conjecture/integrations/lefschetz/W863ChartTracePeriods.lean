@@ -41,7 +41,8 @@ theorem factor_in_chart (c : Data d X)
   have germ : c.geom ∘ v =ᶠ[𝓝 u] G :=
     here.mono fun x hx => (c.section_on hx).2
   obtain ⟨hp, he⟩ := c.section_on here.self_of_nhds
-  exact ⟨hp, he, factor (c.injective _ hp) cv hd germ⟩
+  exact ⟨hp, he, W863TangentFactorization.factor (f := c.geom) (g := G)
+    (v := v) (x := u) (c.injective _ hp) cv hd germ⟩
 
 /-- Agreement in the immersion charts determines every real tangent
 evaluation, including those of nonimmersive parametrizations. -/
