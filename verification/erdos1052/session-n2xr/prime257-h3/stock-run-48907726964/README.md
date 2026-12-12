@@ -1,0 +1,3 @@
+# Accepted initial H3 stock artifact
+
+Session: sess-20261211-2304-n2xr. Full source and every raw checker/cache/command stream are retained byte-for-byte in artifact.zip, with the original SHA256SUMS.json. Selected raw receipt, verdict, command and manifest files are also readable under archive/. To reproduce every expanded archive/ path in REVIEW_SHA256SUMS.json, extract the authenticated ZIP into that directory. The independent review records exact source, guard, nonce, axiom and trusted-input bindings. This initial synthetic staging commit is accepted; a separate actual-fork replay is still required before publishing.
