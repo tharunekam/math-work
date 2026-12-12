@@ -1,0 +1,30 @@
+import Owner36Adaptive25G00Result
+import Owner36Adaptive25G01Result
+import Owner36Adaptive25G02Result
+import Owner36Adaptive25G03Result
+import Owner36Adaptive25G04Result
+import Owner36Adaptive25G05Result
+import Owner36Adaptive25G06Result
+import Owner36Adaptive25G07Result
+import Owner36Adaptive25G08Result
+import Owner36Adaptive25G09Result
+import Owner36Adaptive25G10Result
+import Owner36Adaptive25G11Result
+import Owner36Adaptive25G12Result
+import Owner36Adaptive25G13Result
+import Owner36Adaptive25G14Result
+import Owner36Adaptive25G15Result
+import Owner36Adaptive25G16Result
+import Owner36Adaptive25G17Result
+import Owner36Adaptive25G18Result
+import Owner36Adaptive25G19Result
+import Owner36Adaptive25G20Result
+import Owner36Adaptive25G21Result
+import Owner36Adaptive25G22Result
+
+namespace A325480Modular.AnchorCertificate
+open private checkOwnerSeed from OMAReductions.R_oeis_a325480_R1_H3_R2
+theorem checkedAdaptiveSeed25 : checkOwnerSeed 36 25 = true :=
+  seed_of (combineBlocks (combineBlocks (combineBlocks (combineBlocks adaptive_25_span_0_4 adaptive_25_span_4_10) (combineBlocks adaptive_25_span_10_13 (combineBlocks adaptive_25_span_13_17 adaptive_25_span_17_20))) (combineBlocks (combineBlocks adaptive_25_span_20_23 (combineBlocks adaptive_25_span_23_26 adaptive_25_span_26_27)) (combineBlocks adaptive_25_span_27_28 (combineBlocks adaptive_25_span_28_29 adaptive_25_span_29_31)))) (combineBlocks (combineBlocks (combineBlocks adaptive_25_span_31_33 (combineBlocks adaptive_25_span_33_34 adaptive_25_span_34_37)) (combineBlocks adaptive_25_span_37_39 (combineBlocks adaptive_25_span_39_42 adaptive_25_span_42_45))) (combineBlocks (combineBlocks adaptive_25_span_45_48 (combineBlocks adaptive_25_span_48_50 adaptive_25_span_50_54)) (combineBlocks adaptive_25_span_54_58 (combineBlocks adaptive_25_span_58_60 adaptive_25_span_60_71)))))
+#print axioms checkedAdaptiveSeed25
+end A325480Modular.AnchorCertificate

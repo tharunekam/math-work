@@ -1,0 +1,170 @@
+import Owner36Adaptive25G00Result
+import Owner36Adaptive25G01Result
+import Owner36Adaptive25G02Result
+import Owner36Adaptive25G03Result
+import Owner36Adaptive25G04Result
+import Owner36Adaptive25G05Result
+import Owner36Adaptive25G06Result
+import Owner36Adaptive25G07Result
+import Owner36Adaptive25G08Result
+import Owner36Adaptive25G09Result
+import Owner36Adaptive25G10Result
+import Owner36Adaptive25G11Result
+import Owner36Adaptive25G12Result
+import Owner36Adaptive25G13Result
+import Owner36Adaptive25G14Result
+import Owner36Adaptive25G15Result
+import Owner36Adaptive25G16Result
+import Owner36Adaptive25G17Result
+import Owner36Adaptive25G18Result
+import Owner36Adaptive25G19Result
+import Owner36Adaptive25G20Result
+import Owner36Adaptive25G21Result
+import Owner36Adaptive25G22Result
+import Owner36AdaptiveSeed25
+
+/-! Exact registered types and recursive axiom reports for the selected original adaptive results. -/
+
+open private A325480Modular.checkOwnerSeed from OMAReductions.R_oeis_a325480_R1_H3_R2
+
+example : Owner36Mask.Authentic Owner36Adaptive25G00.Owner36FullChecks.packedOracle := Owner36Adaptive25G00.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G00.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G00.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 0 4 := A325480Modular.AnchorCertificate.adaptive_25_span_0_4
+#check A325480Modular.AnchorCertificate.adaptive_25_span_0_4
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_0_4
+example : Owner36Mask.Authentic Owner36Adaptive25G01.Owner36FullChecks.packedOracle := Owner36Adaptive25G01.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G01.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G01.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 4 10 := A325480Modular.AnchorCertificate.adaptive_25_span_4_10
+#check A325480Modular.AnchorCertificate.adaptive_25_span_4_10
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_4_10
+example : Owner36Mask.Authentic Owner36Adaptive25G02.Owner36FullChecks.packedOracle := Owner36Adaptive25G02.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G02.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G02.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 10 13 := A325480Modular.AnchorCertificate.adaptive_25_span_10_13
+#check A325480Modular.AnchorCertificate.adaptive_25_span_10_13
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_10_13
+example : Owner36Mask.Authentic Owner36Adaptive25G03.Owner36FullChecks.packedOracle := Owner36Adaptive25G03.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G03.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G03.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 13 17 := A325480Modular.AnchorCertificate.adaptive_25_span_13_17
+#check A325480Modular.AnchorCertificate.adaptive_25_span_13_17
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_13_17
+example : Owner36Mask.Authentic Owner36Adaptive25G04.Owner36FullChecks.packedOracle := Owner36Adaptive25G04.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G04.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G04.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 17 20 := A325480Modular.AnchorCertificate.adaptive_25_span_17_20
+#check A325480Modular.AnchorCertificate.adaptive_25_span_17_20
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_17_20
+example : Owner36Mask.Authentic Owner36Adaptive25G05.Owner36FullChecks.packedOracle := Owner36Adaptive25G05.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G05.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G05.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 20 23 := A325480Modular.AnchorCertificate.adaptive_25_span_20_23
+#check A325480Modular.AnchorCertificate.adaptive_25_span_20_23
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_20_23
+example : Owner36Mask.Authentic Owner36Adaptive25G06.Owner36FullChecks.packedOracle := Owner36Adaptive25G06.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G06.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G06.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 23 26 := A325480Modular.AnchorCertificate.adaptive_25_span_23_26
+#check A325480Modular.AnchorCertificate.adaptive_25_span_23_26
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_23_26
+example : Owner36Mask.Authentic Owner36Adaptive25G07.Owner36FullChecks.packedOracle := Owner36Adaptive25G07.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G07.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G07.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 26 27 := A325480Modular.AnchorCertificate.adaptive_25_span_26_27
+#check A325480Modular.AnchorCertificate.adaptive_25_span_26_27
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_26_27
+example : Owner36Mask.Authentic Owner36Adaptive25G08.Owner36FullChecks.packedOracle := Owner36Adaptive25G08.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G08.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G08.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 27 28 := A325480Modular.AnchorCertificate.adaptive_25_span_27_28
+#check A325480Modular.AnchorCertificate.adaptive_25_span_27_28
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_27_28
+example : Owner36Mask.Authentic Owner36Adaptive25G09.Owner36FullChecks.packedOracle := Owner36Adaptive25G09.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G09.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G09.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 28 29 := A325480Modular.AnchorCertificate.adaptive_25_span_28_29
+#check A325480Modular.AnchorCertificate.adaptive_25_span_28_29
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_28_29
+example : Owner36Mask.Authentic Owner36Adaptive25G10.Owner36FullChecks.packedOracle := Owner36Adaptive25G10.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G10.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G10.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 29 31 := A325480Modular.AnchorCertificate.adaptive_25_span_29_31
+#check A325480Modular.AnchorCertificate.adaptive_25_span_29_31
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_29_31
+example : Owner36Mask.Authentic Owner36Adaptive25G11.Owner36FullChecks.packedOracle := Owner36Adaptive25G11.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G11.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G11.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 31 33 := A325480Modular.AnchorCertificate.adaptive_25_span_31_33
+#check A325480Modular.AnchorCertificate.adaptive_25_span_31_33
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_31_33
+example : Owner36Mask.Authentic Owner36Adaptive25G12.Owner36FullChecks.packedOracle := Owner36Adaptive25G12.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G12.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G12.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 33 34 := A325480Modular.AnchorCertificate.adaptive_25_span_33_34
+#check A325480Modular.AnchorCertificate.adaptive_25_span_33_34
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_33_34
+example : Owner36Mask.Authentic Owner36Adaptive25G13.Owner36FullChecks.packedOracle := Owner36Adaptive25G13.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G13.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G13.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 34 37 := A325480Modular.AnchorCertificate.adaptive_25_span_34_37
+#check A325480Modular.AnchorCertificate.adaptive_25_span_34_37
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_34_37
+example : Owner36Mask.Authentic Owner36Adaptive25G14.Owner36FullChecks.packedOracle := Owner36Adaptive25G14.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G14.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G14.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 37 39 := A325480Modular.AnchorCertificate.adaptive_25_span_37_39
+#check A325480Modular.AnchorCertificate.adaptive_25_span_37_39
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_37_39
+example : Owner36Mask.Authentic Owner36Adaptive25G15.Owner36FullChecks.packedOracle := Owner36Adaptive25G15.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G15.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G15.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 39 42 := A325480Modular.AnchorCertificate.adaptive_25_span_39_42
+#check A325480Modular.AnchorCertificate.adaptive_25_span_39_42
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_39_42
+example : Owner36Mask.Authentic Owner36Adaptive25G16.Owner36FullChecks.packedOracle := Owner36Adaptive25G16.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G16.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G16.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 42 45 := A325480Modular.AnchorCertificate.adaptive_25_span_42_45
+#check A325480Modular.AnchorCertificate.adaptive_25_span_42_45
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_42_45
+example : Owner36Mask.Authentic Owner36Adaptive25G17.Owner36FullChecks.packedOracle := Owner36Adaptive25G17.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G17.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G17.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 45 48 := A325480Modular.AnchorCertificate.adaptive_25_span_45_48
+#check A325480Modular.AnchorCertificate.adaptive_25_span_45_48
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_45_48
+example : Owner36Mask.Authentic Owner36Adaptive25G18.Owner36FullChecks.packedOracle := Owner36Adaptive25G18.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G18.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G18.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 48 50 := A325480Modular.AnchorCertificate.adaptive_25_span_48_50
+#check A325480Modular.AnchorCertificate.adaptive_25_span_48_50
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_48_50
+example : Owner36Mask.Authentic Owner36Adaptive25G19.Owner36FullChecks.packedOracle := Owner36Adaptive25G19.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G19.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G19.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 50 54 := A325480Modular.AnchorCertificate.adaptive_25_span_50_54
+#check A325480Modular.AnchorCertificate.adaptive_25_span_50_54
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_50_54
+example : Owner36Mask.Authentic Owner36Adaptive25G20.Owner36FullChecks.packedOracle := Owner36Adaptive25G20.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G20.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G20.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 54 58 := A325480Modular.AnchorCertificate.adaptive_25_span_54_58
+#check A325480Modular.AnchorCertificate.adaptive_25_span_54_58
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_54_58
+example : Owner36Mask.Authentic Owner36Adaptive25G21.Owner36FullChecks.packedOracle := Owner36Adaptive25G21.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G21.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G21.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 58 60 := A325480Modular.AnchorCertificate.adaptive_25_span_58_60
+#check A325480Modular.AnchorCertificate.adaptive_25_span_58_60
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_58_60
+example : Owner36Mask.Authentic Owner36Adaptive25G22.Owner36FullChecks.packedOracle := Owner36Adaptive25G22.Owner36FullChecks.allAuthentic
+#check Owner36Adaptive25G22.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G22.Owner36FullChecks.allAuthentic
+example : A325480Modular.AnchorCertificate.Covered 25 60 71 := A325480Modular.AnchorCertificate.adaptive_25_span_60_71
+#check A325480Modular.AnchorCertificate.adaptive_25_span_60_71
+#print axioms A325480Modular.AnchorCertificate.adaptive_25_span_60_71
+example : A325480Modular.checkOwnerSeed 36 25 = true := A325480Modular.AnchorCertificate.checkedAdaptiveSeed25
+#check A325480Modular.AnchorCertificate.checkedAdaptiveSeed25
+#print axioms A325480Modular.AnchorCertificate.checkedAdaptiveSeed25
