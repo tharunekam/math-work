@@ -1,0 +1,11 @@
+--- original/reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean
++++ lemmas/E107CanonicalPacketN2xr/candidate/reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean
+@@ -2814,7 +2814,7 @@
+     have de : d < e := of_decide_eq_true hr
+     have u := L.uStop (a:=a) (c:=c) (d:=d) (e:=e)
+     have v := L.vGrow (a:=a) (c:=c) (d:=d) (e:=e)
+-    cases s <;> cases e₁ : h c d e <;> (simp_all [Row.lits, Satisfied, Atom.value]; grind)
++    cases s <;> cases e₁ : h c d e <;> (simp_all [Row.lits, Satisfied, Atom.value]; all_goals grind)
+   | avoid a d e b =>
+     obtain ⟨ab,be⟩ : a < b ∧ b < e := of_decide_eq_true hr
+     have z := L.zNoTurn (d:=d) (a:=a) (b:=b) (e:=e)

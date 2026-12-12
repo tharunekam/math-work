@@ -1,0 +1,21 @@
+{
+  "session_id": "sess-20261211-2304-n2xr",
+  "scope": "Local read-only auditor development, not a proof source or Lean gate",
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "error": "provider interval mismatch",
+      "cause": "Root intervals were Python tuples while manifest intervals were lists; equal endpoints compared unequal.",
+      "source_fault": false,
+      "correction": "Normalize root interval containers to list(rng). No source input, theorem or gate was changed."
+    },
+    {
+      "attempt": 2,
+      "exit_code": 0,
+      "result": "PASS_STATIC_EXISTING_PACKET_DEPENDENCY_AUDIT",
+      "stdout": "dependency-audit.json",
+      "stderr": "dependency-audit.stderr"
+    }
+  ]
+}

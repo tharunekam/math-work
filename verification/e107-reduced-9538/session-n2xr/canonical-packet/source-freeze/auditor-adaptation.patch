@@ -1,0 +1,89 @@
+--- read-only-audit/audit_dependencies.py
++++ audit_source_and_dependencies.py
+@@ -8,8 +8,8 @@
+ import hashlib, json, re
+ 
+ HERE = Path(__file__).resolve().parent
+-SOURCE = HERE / "source-snapshots"
+-WORK = HERE.parent / "math-work"
++WORK = HERE.parents[4]
++SOURCE = WORK / "lemmas/E107CanonicalPacketN2xr/candidate"
+ def digest(data):
+     return {"bytes":len(data), "sha256":hashlib.sha256(data).hexdigest(),
+             "git_blob":hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()}
+@@ -20,29 +20,36 @@
+     data=v["readback"]["content"].encode()
+     need(digest(data)["git_blob"]==v["readback"]["sha"],"readback Git identity "+name)
+     return data
+-raw_manifest=readback("packet/full-packet-manifest.json")
++raw_manifest=(HERE/"original-full-packet-manifest.json").read_bytes()
+ need(hashlib.sha256(raw_manifest).hexdigest()=="e918804698ee0f23113afeccbf1171647097d1393b00fa038b36c234ba504a17","manifest SHA")
+ manifest=json.loads(raw_manifest)
+-files=manifest["files"]+[dict(manifest["root"],kind="reduction",role="root")]
++owned_manifest=json.loads((HERE/"source-manifest.json").read_text())
++files=owned_manifest["files"]
+ need(len(files)==52 and len({x["path"] for x in files})==52,"exact 52 paths")
+ root_path=manifest["root"]["path"]
+ root_stem=root_path.removeprefix("reductions/").removesuffix(".lean")
+ root_module="OMAReductions.R_"+root_stem.replace(".","_")
+ root_ns="OMA.R_"+root_stem.replace(".","_")
+ texts={}
++original_by_path={f["path"]:f for f in manifest["files"]+[manifest["root"]]}
+ for f in files:
+     b=(SOURCE/f["path"]).read_bytes()
+     need(all(digest(b)[k]==f[k] for k in ("bytes","sha256","git_blob")),"file identity "+f["path"])
++    prior=original_by_path[f["path"]]
++    need(f["original"]=={k:prior[k] for k in ("bytes","sha256","git_blob")},"original file pin "+f["path"])
++    if f["path"]!=root_path:
++        need(all(digest(b)[k]==prior[k] for k in ("bytes","sha256","git_blob")),"unchanged descendant "+f["path"])
+     texts[f["path"]]=b.decode()
+-need(sum(x["bytes"] for x in files)==17205182,"total bytes")
++need(sum(x["bytes"] for x in files)==17205192,"total bytes")
+ need(max(x["bytes"] for x in files)==493034,"maximum bytes")
+ need(all(x["bytes"]<524288 for x in files),"source cap")
+ root=texts[root_path]
+-original=(WORK/"verification/e107-reduced-9538/session-n2xr/canonical-interface/original/Root.lean").read_bytes()
++original=(HERE/"original-root.lean").read_bytes()
++need(digest(original)["git_blob"]==manifest["root"]["git_blob"],"original root identity")
+ repair=(WORK/"lemmas/E107CanonicalN2xr/Root.lean").read_bytes()
+ old=b"(simp_all [Row.lits, Satisfied, Atom.value]; grind)"
+ new=b"(simp_all [Row.lits, Satisfied, Atom.value]; all_goals grind)"
+-need(root.encode()==original,"full root differs from original prototype")
++need(root.encode()==repair,"owned full root differs from current prototype repair")
+ need(original.count(old)==1 and repair==original.replace(old,new,1),"sole owned root repair")
+ prototype_child=(WORK/"lemmas/E107CanonicalN2xr/Child.lean").read_text()
+ raw_start="/- Exact untrusted reconstruction data"
+@@ -169,16 +176,17 @@
+ prototype_child_path="reductions/"+root_stem+".H1.R1.lean"
+ prototype_leaf_path="proofs/"+root_stem+".H1.R1.H1.lean"
+ need(prototype_child_path not in packet_source_paths and prototype_leaf_path not in packet_source_paths,"prototype leaked into full packet")
+-result={"schema":"e107-read-only-existing-packet-dependency-audit-v1",
++result={"schema":"e107-owned-full-packet-static-source-dependency-audit-v1",
+         "session_id":"sess-20261211-2304-n2xr","observed_utc":datetime.now(timezone.utc).isoformat(),
+-        "status":"PASS_STATIC_EXISTING_PACKET_DEPENDENCY_AUDIT",
+-        "source_snapshot_commit":json.loads((HERE/"source-readbacks.json").read_text())["head"],
++        "status":"PASS_STATIC_OWNED_PACKET_SOURCE_AND_DEPENDENCY_AUDIT",
++        "source_snapshot_commit":owned_manifest["source_readback_commit"],
++        "source_freeze_claim":owned_manifest["claim_commit"],
+         "packet_checkpoint":"073080b22642be453ad734179eb6e23808ef9dd6",
+         "manifest":digest(raw_manifest),"files":len(files),"source_bytes":sum(x["bytes"] for x in files),
+         "all_file_hashes_and_bytes_authenticated":True,"all_provider_types_and_imports_checked":True,
+         "levels":dict(sorted(levels.items())),"reductions":reductions,
+-        "original_root_equals_failed_prototype":True,"root_only_new_repair_bytes":10,
+-        "owned_root_repair_is_separate":True,"source_ownership_mutated":False,
++        "original_root_identity_authenticated":True,"owned_root_equals_current_prototype_repair":True,"root_only_new_repair_bytes":10,
++        "source_freeze_is_owned":True,"remote_ownership_mutated_by_this_auditor":False,
+         "prototype_child_and_leaf_are_outside_full_packet":True,
+         "prototype_case21_literals_equal_full_packet_case21":True,
+         "provided_obligations":len(providers),"covered_indices":[0,990],
+@@ -187,8 +195,8 @@
+         "smallest_leaf":min((f for f in files if f["kind"]=="proof"),key=lambda x:x["bytes"]),
+         "case373":next(c for c in cases if c["index"]==373),
+         "remaining_gates":["Current original three-file gate must finish and be authenticated.",
+-          "Explicit fresh full-packet ownership before source or harness changes.",
+-          "Bind only the proven root repair in an owned copy; preserve all 51 descendants byte-for-byte unless a concrete gate failure requires a separately reviewed fix.",
++          "The source-only claim is bound; full gate review and launch authorization remain separate.",
++          "The owned copy contains only the reviewed root repair; preserve all51 exact descendants unless a concrete gate failure requires a separately reviewed fix.",
+           "Genuine canonical Lean elaboration and unchanged stock acceptance of every full-packet file.",
+           "Strict independent kernel replay and exact-type/standard-axiom audits for every compiled file.",
+           "Fresh actual-fork replay and recursive registered-parent publication/acceptance remain separate."],
