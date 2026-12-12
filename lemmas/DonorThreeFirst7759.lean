@@ -48,7 +48,7 @@ theorem three_donor_valuation :
     (2 ^ (orderOf (2 : ZMod 3) / 2) + 1).factorization 3 = 1 := by
   have at_three : (3 : Nat).factorization 3 = 1 := by
     simp [Nat.prime_three.factorization]
-  simpa only [order_two_mod_three] using at_three
+  simpa [order_two_mod_three] using at_three
 
 /-- The earlier public Mersenne-leaf ceiling also bounds the filtered R4
 product. Even retaining its tail margin twice leaves the result below 3/2. -/
@@ -72,7 +72,7 @@ theorem three_window_product_lt (T : Finset Nat) :
   have ceiling :
       (∏ m ∈ leaves, ((m : ℚ) + 1) / ((m : ℚ) - 1)) ≤
         (8388608 : ℚ) / 5803245 := by
-    simpa only [if_pos rfl] using
+    simpa using
       OMA.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R3_H2_R3.prod_mersenne_leaves_le
         (q := 3) (L₀ := leaves) members
   change ((2048 : ℚ) / 2047) *
