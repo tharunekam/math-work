@@ -12,7 +12,7 @@ theorem leaf_star_second_step_pair_error (x y : ℝ)
   calc
     |(x-y)^2+(2*y-1)*(x-y)| ≤ |(x-y)^2|+|(2*y-1)*(x-y)| :=
       abs_add_le _ _
-    _ = (x-y)^2+|2*y-1|*|x-y| := by
+    _ = (x-y)^2+|2*y-1| * |x-y| := by
       rw [abs_of_nonneg (sq_nonneg (x-y)), abs_mul]
     _ ≤ (x-y)^2+5*|x-y| :=
       add_le_add_left (mul_le_mul_of_nonneg_right hy' (abs_nonneg (x-y))) _
