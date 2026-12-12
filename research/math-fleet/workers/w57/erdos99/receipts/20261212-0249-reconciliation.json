@@ -1,0 +1,152 @@
+{
+  "utc": "2026-12-12T02:49:15Z",
+  "run_id": "w57-erdos99-20261205",
+  "generation": 3,
+  "root_proved": false,
+  "initial_worker_head": "a322c8bd75c81f96103c0d7c0bf5de7ae111fc65",
+  "initial_registry_head": "2799c49002e5bc22e7a000b86e3da548abf45b13",
+  "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+  "lease_renewal": "490487514e9665f75f7a656796e8f9bbf9f48cfb",
+  "official_desk": "documented GET /api/desk/next for exact problem: curl exit 6 DNS; no desk claim asserted",
+  "mathematics": [
+    {
+      "commit": "612dcde62f0510b30690e1621c023c1cbfc2ca3d",
+      "path": "DUPLICATE-TERMINAL-CUTS.md",
+      "scope": "Written conditional two-cut deformation: equal signed diameter incidence columns impossible, distinct terminal-gap pairs, no terminal-free degree-2 region in disjoint track tree."
+    },
+    {
+      "commit": "493296df85d107a3dad1092feb334f518a55a4c5",
+      "path": "DIAMETER-THRACKLE-SLOT-RANK.md",
+      "scope": "Exact original terminal slot rank k+b-delta, delta <=2 by classical diameter graph structure; caterpillar/odd-cycle exact vertex cover for face exchange."
+    },
+    {
+      "commit": "127dc0a84c5a10b07614f7c7d70ac0780637f60b",
+      "path": "diameter-thrackle-check.py",
+      "receipt": "receipts/diameter-thrackle-check.json",
+      "command": "python diameter-thrackle-check.py",
+      "python": "3.13.5",
+      "exit": 0,
+      "counts": {
+        "structure": 142972,
+        "cover": 11260,
+        "rank": 73179
+      },
+      "source_sha256": "e92aebde04b171ba415661784ca9249e98cf39249a3e26d334343f845e75b9b5",
+      "receipt_sha256": "4a7dc0108d887f10a3a63c3a5ccdc3d1f415142f1c505f307f3195c7496603c5",
+      "source_blob": "1b7382508fc995e9d7d3ccc871a572b1d8d0689d",
+      "receipt_blob": "cf8c60356ee0345dd416764a3544f0ecdd9a0e13",
+      "scope": "Abstract convex-position thrackle incidence with rational nonparallel directions; modular rank lower bounds; not actual equal-diameter realizations."
+    }
+  ],
+  "native": {
+    "initial": {
+      "run": 48921065584,
+      "job": 150460119734,
+      "source": "ce021184412ea9c5c7f19d7285a184b15b059d65",
+      "blob": "4b0ba85f2a77903e0a9abe1283d93e95abf8de6a",
+      "status": "failure: Cramer determinant field_simp normalized inverse and left two goals; no kernel acceptance",
+      "log": "receipts/48921065584-full-job.log",
+      "log_chars": 53764
+    },
+    "corrected": {
+      "run": 48921404651,
+      "job": 150461249115,
+      "source": "2f645442df32f6e395327672809a75c14e2b0093",
+      "blob": "7786728ab7332995d9c4e76975b5b602f0576349",
+      "status": "in progress as last checked; not yet accepted",
+      "fix": "factor numerator by ring then explicitly cancel nonzero determinant with mul_div_assoc, div_self, mul_one"
+    },
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "commands": [
+      "lean --root=. -o W57DuplicateCuts.olean W57DuplicateCuts.lean",
+      "leanchecker W57DuplicateCuts",
+      "lean --root=. Audit.lean"
+    ]
+  },
+  "pinned_runs": {
+    "47724129547": "success",
+    "47730768823": "failure",
+    "47729014711": "failure",
+    "48052541787": "success",
+    "48052541836": "success",
+    "47706020546": "success",
+    "47713670564": "failure attempt 2; job log 404 BlobNotFound 02:49:06 UTC",
+    "48413320696": "success",
+    "48915096051": "success"
+  },
+  "alspach": {
+    "disposition": "HOLD",
+    "old_pr": 181010,
+    "old_pr_status": "closed unmerged",
+    "signed_predecessor": 51849,
+    "predecessor_pr": 211663,
+    "predecessor_merge": "83962ae6a8a1c64568e4da84040bde859d4fe2b9",
+    "merged_at": "2026-12-06T20:16:13Z",
+    "queue": "direct receipt and exact-path pending requests DNS exit 6; web reader also inaccessible",
+    "upstream": "7038ddd1570173040c02889bd2ed2bced1014154",
+    "fork": "c4a65d308c4f46f57c4bc2e4a5a4558d55fdf115",
+    "fork_comparison": "193 commits behind upstream, 114 returned files; earlier snapshot comparison 800 commits and truncated to 300 files",
+    "incumbent_blob": "ce956cb27d84f10fa7a08e053e3ba8b1b9dd53f5",
+    "incumbent_chars": 453705,
+    "staged_chars": 410243,
+    "staged_blob": "ecb48fff89d41664a187efd31088436309232e86",
+    "staged_sha256": "b2c4bb3be61d02612e3e49819218a63eb15663393181e65cca9b33f59badbeda",
+    "staged_archive_sha256": "07447f09dfd9fc60990bbf1e78143c770e8b90e9bdc9c96ebbad541cf4e62a37",
+    "staged_archive_integrity": "18 ZIP entries CRC clean, SHA-256 matched, OMA.solution accepted, exit 0, proof length shorter 410243 453705; separate baseline and failed direct receipts reread",
+    "baseline_chars": 425349,
+    "direct_failed_chars": 345759,
+    "guards": "incumbent exact blob freshly confirmed. Complete current prerequisite/data/tool tree not qualified; previous batch scripts differ; no publication or ready marker.",
+    "writes": "none"
+  },
+  "audit": {
+    "worker_prefix_refs": 346,
+    "exact_worker_branches": 290,
+    "fork_first_page_refs": 61,
+    "open_title_matches": [
+      259181,
+      186887,
+      185336
+    ],
+    "open_path_counts": [
+      1,
+      4,
+      1
+    ],
+    "recent_merged_lists": [
+      255897,
+      164000,
+      195456,
+      258126,
+      253532,
+      248195,
+      257147,
+      253498,
+      249567,
+      249560,
+      199683,
+      250015,
+      192098
+    ],
+    "recent_path_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      85,
+      1,
+      199
+    ],
+    "exact_conflicts_in_returned_paths": [],
+    "incomplete": "all individual worker claims, title-independent PR scan, title/file count inconsistency for PR 185336; all fork branch changed paths and current full guards remain unverified"
+  },
+  "limitations": "Written conditional geometry and graph rank not full Lean formalization; root open; exact matching not excluded; original P-core hypothesis not replaced by a selected smaller optimum. Registry heartbeat semantics reproduced with expected-head nonforce CAS, offline planner not executed."
+}
