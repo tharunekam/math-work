@@ -35,7 +35,9 @@ theorem blocks_eventually_le_eight_mul :
     add_nonneg (Real.log_nonneg (by norm_num)) zero_le_one
   have hc4 : c ≤ 4 := by
     have hlog4 : Real.log 4 ≤ 3 := by
-      simpa using Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 4)
+      have h := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 4)
+      norm_num at h
+      exact h
     dsimp only [c]
     linarith
   refine eventually_atTop.mpr ⟨K * K + 1, fun x hx => ?_⟩
