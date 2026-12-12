@@ -1,0 +1,5 @@
+# Authenticated List reconstruction compile timeout
+
+Run 48917503976, job 150448080702, source 4746b3b9e3a67e5e470d552e24253f1ac3f2ec46, request f5373f9a6c3cb0a164c7e39f457face55b5c512a5ce152206296fc68a1745b6d. The ListArithmetic module passed strict compilation in 4.322209 s and fresh kernel replay in 6.126301 s. The closed original-leaf28 ReconstructListProbe strict compile started at 02:12:16.107556 UTC and timed out at 02:42:16.422304 UTC after 1800.314771 s, with exit -15 and empty stdout/stderr. The 1800-second bound is unchanged. The literal oracle and named-axiom gates were not reached. This is a bounded computation failure, not a mathematical rejection or acceptance.
+
+Artifact 16592039904 is 4,615,090 bytes with SHA256 71a108ede4fdff7f77b18cdb7313eb7923f79c4cfe1f4d23f06ab9da2bd27892. All source/runtime/command/object-prefix bindings and both original indexes were authenticated. All 85 raw files are preserved byte for byte. No compiled objects or ZIP cache are included in this durable preview.
