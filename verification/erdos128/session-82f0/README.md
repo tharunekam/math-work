@@ -248,3 +248,28 @@ different slack-maximizing LP followed by exact RREF produced a smaller leaf28
 replacement and passed both conditional rational checks on its unchanged path.
 The canonical full packet remains unchanged. These experiments do not assert
 a new full-domain or Lean result.
+
+## Universal helpers and exact encoding research
+
+The narrow Algebra retry is frozen at source `ffdc6d83`, activation
+`3ee3e97a`, and actual run 48913659643. Its literal conditional leaf contract,
+data, runtime and strict gates are unchanged. It does not include the two
+new universal helpers.
+
+`Compact.Tree` checks both signed children at every split, appending each
+branch row after the existing rows. Its generic soundness statement uses
+only the starting system. `Compact.Domain` retains the original graph and
+full 2/5 independent-set bound and exports the original donor predicate only
+under an explicit complete-core hypothesis. The independent source review
+checks all 21 base rows, 28 edges and append-last conventions. Both helpers
+remain compile/kernel pending; no complete core data or full Lean donor
+proof is asserted by their inclusion.
+
+The reversible basis-weight encoding experiment reconstructs all 1,694
+original coefficient vectors exactly from zero-residual equations, mass and
+free variables. Selecting basis encoding on 504 leaves reduces only the
+unsigned-varint weight payload from 547,231 to 257,061 bytes. This excludes
+geometry, capacities, tree/path data, decoding source and text encoding,
+and gives no full-source-cap or kernel-runtime result. The compressed 8 MB
+research report and exact source dependencies are preserved by
+`review/basis-weight-staging.json`. The canonical certificate is unchanged.
