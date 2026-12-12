@@ -60,6 +60,8 @@ theorem period_add (form η : AmbientForm (HSpace n) j)
   rw [← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro t ht
+  change (↑(s t) : ℂ) * simplexPeriod (form + η) t =
+    (↑(s t) : ℂ) * simplexPeriod form t + (↑(s t) : ℂ) * simplexPeriod η t
   rw [simplex_add form η hform hη t (hs t (Finsupp.mem_support_iff.mp ht)), mul_add]
 
 theorem period_smul (z : ℂ) (form : AmbientForm (HSpace n) j)
@@ -70,6 +72,8 @@ theorem period_smul (z : ℂ) (form : AmbientForm (HSpace n) j)
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro t ht
+  change (↑(s t) : ℂ) * simplexPeriod (z • form) t =
+    z * ((↑(s t) : ℂ) * simplexPeriod form t)
   rw [simplex_smul z form t (hs t (Finsupp.mem_support_iff.mp ht))]
   ring
 
