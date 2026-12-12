@@ -1,0 +1,186 @@
+--- .github/workflows/erdos64-parent-n2xr.yml
++++ .github/workflows/erdos64-parent-n2xr.yml
+@@ -36,13 +36,24 @@
+           for row in m["originals"]:
+               b=(root/row["path"]).read_bytes()
+               assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==row["git_blob"]
++          replay_keys={"submission_repository","submission_commit","expected_clean_tree"}
++          replay=bool(replay_keys.intersection(m))
++          if replay:
++              assert replay_keys.issubset(m), "submission replay fields must be supplied together"
++              assert m["submission_repository"]=="tharunekam/open-math-agents"
++              for key in ("submission_commit","expected_clean_tree","candidate_git_blob"):
++                  assert re.fullmatch("[a-f0-9]{40}",m[key]),key
+           with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+               print("base="+m["upstream_base"],file=out)
++              print("checkout_repository="+(m["submission_repository"] if replay else "lefttosolve2/open-math-agents"),file=out)
++              print("checkout_commit="+(m["submission_commit"] if replay else m["upstream_base"]),file=out)
++              print("checkout_depth="+("2" if replay else "1"),file=out)
+           PY
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+         with:
+-          repository: lefttosolve2/open-math-agents
+-          ref: ${{ steps.inputs.outputs.base }}
++          repository: ${{ steps.inputs.outputs.checkout_repository }}
++          ref: ${{ steps.inputs.outputs.checkout_commit }}
++          fetch-depth: ${{ steps.inputs.outputs.checkout_depth }}
+           path: checker
+           persist-credentials: false
+           sparse-checkout: |
+@@ -62,17 +73,39 @@
+           import hashlib,json,pathlib,subprocess
+           root=pathlib.Path("../evidence")
+           m=json.loads((root/"verification/session-n2xr/candidate-manifest.json").read_text())
+-          assert subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==m["upstream_base"]
+-          assert subprocess.check_output(["git","rev-parse","HEAD:"+m["expected_import_path"]],text=True).strip()==m["expected_import_git_blob"]
+-          target="proofs/"+m["target"]+".lean"
+-          assert not subprocess.check_output(["git","ls-tree","HEAD","--",target],text=True).strip()
+-          subprocess.run(["git","switch","-c","verification/erdos64-parent-n2xr"],check=True)
+-          pathlib.Path("proofs").mkdir(exist_ok=True)
+-          pathlib.Path(target).write_bytes((root/m["candidate_path"]).read_bytes())
+-          subprocess.run(["git","add","--sparse","--",target],check=True)
+-          subprocess.run(["git","-c","user.name=Math fleet","-c","user.email=actions@users.noreply.github.com","commit","-m","[problem-"+m["target"]+"]["+m["session_id"]+"] checkpoint: exact compact parent candidate | remaining sorrys: 0"],check=True)
+-          diff=subprocess.check_output(["git","diff-tree","--no-commit-id","--name-status","-r","HEAD"],text=True).strip()
+-          assert diff=="A\t"+target,diff
++          if "submission_commit" in m:
++              def git_text(*args):
++                  return subprocess.check_output(["git",*args],text=True).strip()
++              target="proofs/"+m["target"]+".lean"
++              assert git_text("rev-parse","HEAD")==m["submission_commit"]
++              assert git_text("show","-s","--format=%P","HEAD").split()==[m["upstream_base"]]
++              assert git_text("rev-parse","HEAD^{tree}")==m["expected_clean_tree"]
++              assert git_text("rev-parse",m["upstream_base"]+":"+m["expected_import_path"])==m["expected_import_git_blob"]
++              assert not git_text("ls-tree",m["upstream_base"],"--",target)
++              diff=git_text("diff-tree","--no-commit-id","--name-status","--no-renames","-r",m["upstream_base"],"HEAD")
++              assert diff=="A\t"+target,diff
++              assert git_text("ls-tree","HEAD","--",target)=="100644 blob "+m["candidate_git_blob"]+"\t"+target
++              proof=subprocess.check_output(["git","show","HEAD:"+target])
++              assert hashlib.sha256(proof).hexdigest()==m["candidate_sha256"]
++              assert len(proof)==m["candidate_bytes"] and len(proof)<=524288
++              assert proof==(root/m["candidate_path"]).read_bytes()
++              for rel in ("tools","data/catalog.json"):
++                  assert git_text("rev-parse","HEAD:"+rel)==git_text("rev-parse",m["upstream_base"]+":"+rel)
++              subprocess.run(["git","diff","--exit-code","--quiet","--no-ext-diff","--no-textconv",m["upstream_base"],"--","tools","data/catalog.json"],check=True)
++              pathlib.Path("proofs").mkdir(exist_ok=True)
++              pathlib.Path(target).write_bytes(proof)
++          else:
++              assert subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==m["upstream_base"]
++              assert subprocess.check_output(["git","rev-parse","HEAD:"+m["expected_import_path"]],text=True).strip()==m["expected_import_git_blob"]
++              target="proofs/"+m["target"]+".lean"
++              assert not subprocess.check_output(["git","ls-tree","HEAD","--",target],text=True).strip()
++              subprocess.run(["git","switch","-c","verification/erdos64-parent-n2xr"],check=True)
++              pathlib.Path("proofs").mkdir(exist_ok=True)
++              pathlib.Path(target).write_bytes((root/m["candidate_path"]).read_bytes())
++              subprocess.run(["git","add","--sparse","--",target],check=True)
++              subprocess.run(["git","-c","user.name=Math fleet","-c","user.email=actions@users.noreply.github.com","commit","-m","[problem-"+m["target"]+"]["+m["session_id"]+"] checkpoint: exact compact parent candidate | remaining sorrys: 0"],check=True)
++              diff=subprocess.check_output(["git","diff-tree","--no-commit-id","--name-status","-r","HEAD"],text=True).strip()
++              assert diff=="A\t"+target,diff
+           for name,args in [("tested-commit",["HEAD"]),("tested-tree",["HEAD^{tree}"]),("proof-blob",["HEAD:"+target])]:
+               pathlib.Path("../results/"+name).write_bytes(subprocess.check_output(["git","rev-parse"]+args))
+           pathlib.Path("../results/submission.lean").write_bytes(pathlib.Path(target).read_bytes())
+@@ -109,7 +142,7 @@
+           sudo swapon /swap-n2xr
+           free -h
+       - name: Run unchanged stock checker and exact statement guard
+-        run: python3 evidence/verification/session-n2xr/hosted/check.py
++        run: python3 evidence/verification/session-n2xr/hosted/check-publication-replay-draft.py
+       - name: Bind every archived byte
+         if: always()
+         run: |
+--- verification/session-n2xr/hosted/check.py
++++ verification/session-n2xr/hosted/check-publication-replay-draft.py
+@@ -26,10 +26,61 @@
+     print(json.dumps(rec), flush=True)
+     return code
+ trusted_paths = ["tools/check.sh", "tools/lint.py", "tools/proof_checkout.py", "tools/oma_guard.lean", "tools/oma_stage.lean", "data/catalog.json"]
++
++# Optional clean-fork replay. Absent fields retain the initial verification path.
++replay_keys = {"submission_repository", "submission_commit", "expected_clean_tree"}
++submission_replay = bool(replay_keys.intersection(manifest))
++if submission_replay:
++    import re
++    assert replay_keys.issubset(manifest), "submission replay fields must be supplied together"
++    assert manifest["submission_repository"] == "tharunekam/open-math-agents"
++    for key in ("upstream_base", "submission_commit", "expected_clean_tree", "candidate_git_blob"):
++        assert re.fullmatch("[a-f0-9]{40}", manifest[key]), key
++
++def git_text(*args):
++    return subprocess.check_output(["git", *args], cwd=checker, text=True).strip()
++
++def submission_snapshot(stage):
++    if not submission_replay:
++        return None
++    head = git_text("rev-parse", "HEAD")
++    tree = git_text("rev-parse", "HEAD^{tree}")
++    parents = git_text("show", "-s", "--format=%P", "HEAD").split()
++    assert head == manifest["submission_commit"], (stage, "submission commit", head)
++    assert parents == [manifest["upstream_base"]], (stage, "sole canonical parent", parents)
++    assert tree == manifest["expected_clean_tree"], (stage, "clean tree", tree)
++    assert not git_text("ls-tree", manifest["upstream_base"], "--", target)
++    diff = git_text("diff-tree", "--no-commit-id", "--name-status", "--no-renames", "-r", manifest["upstream_base"], head)
++    assert diff == "A\t" + target, (stage, "one-file addition", diff)
++    proof_blob = git_text("rev-parse", "HEAD:" + target)
++    assert proof_blob == manifest["candidate_git_blob"], (stage, "proof blob", proof_blob)
++    assert git_text("ls-tree", "HEAD", "--", target) == "100644 blob " + proof_blob + "\t" + target
++    proof = subprocess.check_output(["git", "show", "HEAD:" + target], cwd=checker)
++    assert proof == (checker / target).read_bytes(), (stage, "worktree proof differs from commit")
++    assert proof == (evidence / manifest["candidate_path"]).read_bytes(), (stage, "evidence proof differs from commit")
++    assert hashlib.sha256(proof).hexdigest() == manifest["candidate_sha256"]
++    assert len(proof) == manifest["candidate_bytes"] and len(proof) <= 524288
++    for name, expected in (("tested-commit", head), ("tested-tree", tree), ("proof-blob", proof_blob)):
++        assert (result / name).read_text().strip() == expected, (stage, "recorded " + name)
++    assert (result / "submission.lean").read_bytes() == proof, (stage, "archived proof")
++    canonical_objects = {}
++    for rel in ("tools", "data/catalog.json"):
++        expected = git_text("rev-parse", manifest["upstream_base"] + ":" + rel)
++        assert git_text("rev-parse", "HEAD:" + rel) == expected, (stage, rel)
++        canonical_objects[rel] = expected
++    subprocess.run(["git", "diff", "--exit-code", "--quiet", "--no-ext-diff", "--no-textconv",
++                    manifest["upstream_base"], "--", "tools", "data/catalog.json"], cwd=checker, check=True)
++    bound = {"mode": "submission_replay", "repository": manifest["submission_repository"],
++             "tested_commit": head, "tested_tree": tree, "parents": parents,
++             "diff": diff, "proof_blob": proof_blob, "proof_sha256": hashlib.sha256(proof).hexdigest(),
++             "proof_bytes": len(proof), "canonical_objects": canonical_objects}
++    (result / (stage + "-submission-binding.json")).write_text(json.dumps(bound, indent=2) + "\n")
++    return bound
+ def trusted_snapshot(stage):
+     bound = {}
+     for rel in trusted_paths:
+-        expected = subprocess.check_output(["git", "rev-parse", "HEAD:" + rel], cwd=checker, text=True).strip()
++        reference = manifest["upstream_base"] if submission_replay else "HEAD"
++        expected = subprocess.check_output(["git", "rev-parse", reference + ":" + rel], cwd=checker, text=True).strip()
+         actual = subprocess.check_output(["git", "hash-object", rel], cwd=checker, text=True).strip()
+         assert actual == expected, (stage, rel, expected, actual)
+         bound[rel] = {"git_blob": actual, "sha256": digest(checker / rel)}
+@@ -46,6 +97,7 @@
+ assert run("lean-version", ["lean","--version"], formal, env) == 0
+ version = (result / "lean-version.stdout").read_text()
+ assert "Lean (version 4.33.1," in version and "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version, version
++submission_before = submission_snapshot("before")
+ inputs_before = trusted_snapshot("before")
+ assert run("formal-pin", ["git","rev-parse","HEAD"], formal, env) == 0
+ assert (result / "formal-pin.stdout").read_text().strip() == manifest["formal_commit"]
+@@ -64,6 +116,8 @@
+         build = run("canonical-prebuild", ["timeout","3600","lake","build",lint["imports"]],formal,env)
+         if build == 0:
+             code = run("stock-check-after-prebuild",["bash","-x","tools/check.sh",target,str(verdict)],checker,env)
++submission_after = submission_snapshot("after")
++assert submission_before == submission_after
+ inputs_after = trusted_snapshot("after")
+ assert inputs_before == inputs_after
+ v = json.loads(verdict.read_text()) if verdict.exists() else {"verdict":"missing","reason":"checker produced no verdict"}
+@@ -75,6 +129,14 @@
+            "tested_tree":(result/"tested-tree").read_text().strip(),
+            "proof_blob":(result/"proof-blob").read_text().strip(),"exit_code":code,
+            "verdict":v,"commands":records,"trusted_inputs":inputs_after}
++if submission_replay:
++    receipt.update({"verification_mode": "submission_replay",
++                    "submission_repository": manifest["submission_repository"],
++                    "submission_commit": manifest["submission_commit"],
++                    "expected_clean_tree": manifest["expected_clean_tree"],
++                    "tested_commit": submission_after["tested_commit"],
++                    "tested_tree": submission_after["tested_tree"],
++                    "submission_binding": submission_after})
+ (result/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+ print("BEGIN_N2XR_STOCK_RECEIPT",flush=True)
+ print(json.dumps(receipt,indent=2),flush=True)

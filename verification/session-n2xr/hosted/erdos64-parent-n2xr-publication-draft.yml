@@ -1,0 +1,165 @@
+name: Erdős 64 bounded parent exact verification n2xr
+on:
+  push:
+    branches: [swarm/problem-Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2]
+    paths:
+      - 'verification/session-n2xr/candidate-manifest.json'
+      - '.github/workflows/erdos64-parent-n2xr.yml'
+permissions:
+  contents: read
+jobs:
+  exact_parent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            lemmas/E64ParentN2xr
+            verification/session-n2xr
+      - name: Read immutable source and checker inputs
+        id: inputs
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,re
+          root=pathlib.Path("evidence")
+          m=json.loads((root/"verification/session-n2xr/candidate-manifest.json").read_text())
+          assert re.fullmatch("[a-f0-9]{40}",m["upstream_base"])
+          source=root/m["candidate_path"]
+          assert hashlib.sha256(source.read_bytes()).hexdigest()==m["candidate_sha256"]
+          assert source.stat().st_size<=524288
+          for row in m["originals"]:
+              b=(root/row["path"]).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==row["git_blob"]
+          replay_keys={"submission_repository","submission_commit","expected_clean_tree"}
+          replay=bool(replay_keys.intersection(m))
+          if replay:
+              assert replay_keys.issubset(m), "submission replay fields must be supplied together"
+              assert m["submission_repository"]=="tharunekam/open-math-agents"
+              for key in ("submission_commit","expected_clean_tree","candidate_git_blob"):
+                  assert re.fullmatch("[a-f0-9]{40}",m[key]),key
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              print("base="+m["upstream_base"],file=out)
+              print("checkout_repository="+(m["submission_repository"] if replay else "lefttosolve2/open-math-agents"),file=out)
+              print("checkout_commit="+(m["submission_commit"] if replay else m["upstream_base"]),file=out)
+              print("checkout_depth="+("2" if replay else "1"),file=out)
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ steps.inputs.outputs.checkout_repository }}
+          ref: ${{ steps.inputs.outputs.checkout_commit }}
+          fetch-depth: ${{ steps.inputs.outputs.checkout_depth }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            tools
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Stage the exact one-file clean submission tree
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          root=pathlib.Path("../evidence")
+          m=json.loads((root/"verification/session-n2xr/candidate-manifest.json").read_text())
+          if "submission_commit" in m:
+              def git_text(*args):
+                  return subprocess.check_output(["git",*args],text=True).strip()
+              target="proofs/"+m["target"]+".lean"
+              assert git_text("rev-parse","HEAD")==m["submission_commit"]
+              assert git_text("show","-s","--format=%P","HEAD").split()==[m["upstream_base"]]
+              assert git_text("rev-parse","HEAD^{tree}")==m["expected_clean_tree"]
+              assert git_text("rev-parse",m["upstream_base"]+":"+m["expected_import_path"])==m["expected_import_git_blob"]
+              assert not git_text("ls-tree",m["upstream_base"],"--",target)
+              diff=git_text("diff-tree","--no-commit-id","--name-status","--no-renames","-r",m["upstream_base"],"HEAD")
+              assert diff=="A\t"+target,diff
+              assert git_text("ls-tree","HEAD","--",target)=="100644 blob "+m["candidate_git_blob"]+"\t"+target
+              proof=subprocess.check_output(["git","show","HEAD:"+target])
+              assert hashlib.sha256(proof).hexdigest()==m["candidate_sha256"]
+              assert len(proof)==m["candidate_bytes"] and len(proof)<=524288
+              assert proof==(root/m["candidate_path"]).read_bytes()
+              for rel in ("tools","data/catalog.json"):
+                  assert git_text("rev-parse","HEAD:"+rel)==git_text("rev-parse",m["upstream_base"]+":"+rel)
+              subprocess.run(["git","diff","--exit-code","--quiet","--no-ext-diff","--no-textconv",m["upstream_base"],"--","tools","data/catalog.json"],check=True)
+              pathlib.Path("proofs").mkdir(exist_ok=True)
+              pathlib.Path(target).write_bytes(proof)
+          else:
+              assert subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==m["upstream_base"]
+              assert subprocess.check_output(["git","rev-parse","HEAD:"+m["expected_import_path"]],text=True).strip()==m["expected_import_git_blob"]
+              target="proofs/"+m["target"]+".lean"
+              assert not subprocess.check_output(["git","ls-tree","HEAD","--",target],text=True).strip()
+              subprocess.run(["git","switch","-c","verification/erdos64-parent-n2xr"],check=True)
+              pathlib.Path("proofs").mkdir(exist_ok=True)
+              pathlib.Path(target).write_bytes((root/m["candidate_path"]).read_bytes())
+              subprocess.run(["git","add","--sparse","--",target],check=True)
+              subprocess.run(["git","-c","user.name=Math fleet","-c","user.email=actions@users.noreply.github.com","commit","-m","[problem-"+m["target"]+"]["+m["session_id"]+"] checkpoint: exact compact parent candidate | remaining sorrys: 0"],check=True)
+              diff=subprocess.check_output(["git","diff-tree","--no-commit-id","--name-status","-r","HEAD"],text=True).strip()
+              assert diff=="A\t"+target,diff
+          for name,args in [("tested-commit",["HEAD"]),("tested-tree",["HEAD^{tree}"]),("proof-blob",["HEAD:"+target])]:
+              pathlib.Path("../results/"+name).write_bytes(subprocess.check_output(["git","rev-parse"]+args))
+          pathlib.Path("../results/submission.lean").write_bytes(pathlib.Path(target).read_bytes())
+          pathlib.Path("../results/candidate-manifest.json").write_bytes((root/"verification/session-n2xr/candidate-manifest.json").read_bytes())
+          subprocess.run(["python3","-I","tools/proof_checkout.py",target],check=True)
+          fc=json.loads(pathlib.Path("data/catalog.json").read_text())["meta"]["upstreamCommit"]
+          assert fc==m["formal_commit"]
+          subprocess.run(["python3","-I","tools/lint.py",target,"data/catalog.json"],check=True)
+          checks={p:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() for p in ["tools/check.sh","tools/lint.py","tools/proof_checkout.py","tools/oma_guard.lean","tools/oma_stage.lean"]}
+          pathlib.Path("../results/checker-sha256.json").write_text(json.dumps(checks,indent=2)+"\n")
+          PY
+      - name: Install exact Lean and genuine Mathlib cache
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/lean-version-install
+          lake exe cache get > ../results/cache.stdout 2> ../results/cache.stderr
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Provide memory headroom for the complete combined certificate
+        run: |
+          set -euo pipefail
+          free -h
+          sudo fallocate -l 12G /swap-n2xr
+          sudo chmod 600 /swap-n2xr
+          sudo mkswap /swap-n2xr
+          sudo swapon /swap-n2xr
+          free -h
+      - name: Run unchanged stock checker and exact statement guard
+        run: python3 evidence/verification/session-n2xr/hosted/check-publication-replay-draft.py
+      - name: Bind every archived byte
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          d=pathlib.Path("results")
+          if d.is_dir():
+              files=[{"path":str(p.relative_to(d)),"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(d.rglob("*")) if p.is_file()]
+              (d/"SHA256SUMS.json").write_text(json.dumps(files,indent=2)+"\n")
+              print(json.dumps(files,indent=2))
+          PY
+      - name: Archive full source, verdict, commands and streams
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e64-parent-n2xr-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 60
+
