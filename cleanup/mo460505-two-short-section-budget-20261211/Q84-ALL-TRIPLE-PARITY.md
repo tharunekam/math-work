@@ -38,3 +38,7 @@ Eliminated 11+12+57+41=121, leaving 43. Counts are necessary arithmetic profiles
 ## Lean repair
 
 Native run 49011077891 job 150750239679 on e08e6b44855da122ac40cf729d35b16465a0805b failed: interval_cases could not find conjunctive bounds, and a no-space notation token caused a parse error in the global theorem. Two unrelated arithmetic declarations reported propext and Quot.sound, but the module as a whole failed. Independent integer enumeration of the exact global theorem hypotheses gives 752 admissible tuples, maximum D=45 and exactly the two stated equality tuples. Source repair at 9eccfbdc625a93ac017b91311eab8ef9c6f8f347 exposes the conjunctive bounds and spaces operators. Native acceptance of the repaired source is not yet established.
+
+### Successful repaired native replay
+
+Run 49017119796 job 150769778485 succeeded on 9eccfbdc625a93ac017b91311eab8ef9c6f8f347 (source blob e43f8bd28a5c1f3c38c47b6aa83e895a42d7428d). Lean 4.33.1 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, exit_code 0. Actual compiler reports: chart_bounds and large_class_endpoints use [propext, Classical.choice, Quot.sound]; residual_seventeen and endpoint_line_conflict use [propext, Quot.sound]. Artifact 16634374882, 4725 bytes, digest sha256:2e5977a8c1a5429530913f3937c9ec387ab11ef20d977c8857c87be2d86a9d7a matches upload log. ZIP not independently extracted. This is arithmetic support, not formalization of the new parity argument.
