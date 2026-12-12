@@ -56,3 +56,8 @@ The complete original rejected receipt and source are archived under `verificati
 `verification/erdos132/session-a0bd/check.py` adapts the original W9061638 checker driver to this single source. It creates a clean one-file local candidate directly on the immutable canonical base, retains the unchanged stock 1200/1800-second limits, permits only the original narrowly diagnosed import-build warmup, and requires a real accepted stock verdict/exit 0, guard confirmation, audit nonce and allowed axiom report, then a separate zero-warning standalone compile. A rejected verdict makes the new workflow fail. The prepared workflow remains inert until independent runner review; no new Lean outcome or publication is claimed.
 
 The source-repair and stock-replay claims remain CLAIMED(sess-20261211-2244-a0bd, 2026-12-12T01:49:00Z). Publishing remains OPEN pending genuine acceptance and a renewed exact-path priority check.
+
+
+## Exact current-stock replay activated — sess-20261211-2244-a0bd
+
+2026-12-12T01:53:00Z. The root reviewer independently read and approved the complete driver/workflow, and both root and audit_index approved the exact four-space source. The durable preparation packet is `14cf12ae72040811b1a7a443c0ca10a8ec5ae582`. The reviewed driver SHA256 is `4718cf4bd0e7570ebdb92967d9fc28c7abffe940b7449c8508d4ce302cbcc09a`; the activated workflow bytes exactly match prepared SHA256 `c27b4b8ceb3ea78c2d4ef012b7d97a3c80344f40b4365e25bf4fa3f1e0cdea67`. This activates one bounded stock run against the immutable checked canonical base. Run ID and actual outcome will be recorded after GitHub readback. The compiler gate remains pending; publishing stays OPEN.
