@@ -12,6 +12,24 @@ The command repair changes no proof, source hash, theorem type, compiler flag or
 
 ## Exact mathematical scope
 
+The corrected build-target run [48901059079](https://github.com/tharunekam/math-work/actions/runs/48901059079)
+passed the original Formal Conjectures build and all 28 dependency compiles.
+The first application then failed at four proof sites: inferred concrete
+exponents led to forbidden enormous `Nat.pow` evaluation, and two multiplier
+applications exhausted the default elaboration heartbeat budget. No application
+acceptance or kernel replay occurred. Its original artifact `16585007725`
+(70,203,544 bytes, SHA256 `abfdb5f7c37cba9c36a401b43c0896e68e4dfbe886708d1ad4d310775373edc6`)
+retains the native objects; full receipt, diagnostics, metadata, log and all
+99 member hashes are retained under `second-run/`.
+
+The owned repaired candidates give the imported theorems explicit symbolic
+arguments. All eight public theorem statements are unchanged; no exponentiation
+or heartbeat limit is raised. The separate `development/` replay authenticates
+and reuses the 28 already compiled dependencies to diagnose only the two
+application candidates and their exact-type audit. It does not count as the
+full acceptance gate. The existing full driver, 30-module build, strict warning
+policy, independent type audit and two fresh kernel traversals remain required.
+
 All eight theorems retain `Erdos1052.IsUnitaryPerfect n` and the original biconditional that 53 is the unique repeated odd prime:
 
 ```lean

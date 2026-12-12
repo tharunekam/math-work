@@ -1,0 +1,77 @@
+{
+  "session_id": "sess-20261211-2244-a0bd",
+  "reviewer": "audit_index",
+  "reviewed_at_utc": "2026-12-12T00:17:43.116083+00:00",
+  "status": "SOURCE_REPAIR_CANDIDATE_HOSTED_COMPILE_PENDING",
+  "scope": "Owned copies of the two original-predicate endpoint applications only.",
+  "failed_run": {
+    "id": 48901059079,
+    "job_id": 150391910499,
+    "head": "28c7a512",
+    "reported_stage": "Original FormalConjectures module and all 28 dependencies compiled; UnitaryEndpointExclusions failed before a valid target verdict.",
+    "diagnostics": "Huge literal exponent evaluation at excluded18/excluded24 (52704313344 and 287813140480; elaborator threshold and kernel 32-bit exponent failures), followed by deterministic 200000-heartbeat whnf failures in multiplier18/multiplier24."
+  },
+  "files": [
+    {
+      "path": "lemmas/UnitaryEndpointA0bd/UnitaryEndpointExclusions.lean",
+      "before_sha256": "10c97ca6cbad6c5275f6504657b31c260b12d5dd3bab400967979102356ce250",
+      "after_sha256": "055721cf294580afed6bd4fa5ae717b8bb937ba7d781abebb6e59e41ad063e8a",
+      "after_bytes": 3980,
+      "unchanged_public_theorem_headers": [
+        "endpoint18_absent",
+        "endpoint24_absent",
+        "excluded18",
+        "excluded24",
+        "multiplier18",
+        "multiplier24"
+      ],
+      "unchanged_original_predicate_and_unique53_telescope": true,
+      "unchanged_module_header_and_original_authorship": true
+    },
+    {
+      "path": "lemmas/UnitaryEndpointA0bd/UnitaryNextSeedBounds.lean",
+      "before_sha256": "3e0f74cb85b27ccbed080c6fc938b82223853310a9c4604c122ddee5d3f1e5cc",
+      "after_sha256": "295a1dd27ca1b1426afdd3c8c96fd6c37867ce608f1a1a88b469971fdb37d445",
+      "after_bytes": 1903,
+      "unchanged_public_theorem_headers": [
+        "lower18",
+        "lower24"
+      ],
+      "unchanged_original_predicate_and_unique53_telescope": true,
+      "unchanged_module_header_and_original_authorship": true
+    }
+  ],
+  "repair": [
+    {
+      "declarations": [
+        "UnitaryEndpointExclusions.excluded18",
+        "UnitaryEndpointExclusions.excluded24"
+      ],
+      "change": "Create an explicitly typed divisibility witness in the unchanged symbolic form 53^(2^k*t)+1 using DirectReturnSeeds.times18/times24. Apply the already compiled path theorem with explicit m := 2^k*t and pass that witness as its final argument.",
+      "reason": "Avoid inference of m from the phase conclusion and subsequent definitional comparison between a computed giant exponent and the symbolic exponent in the existing seed theorem. Both occurrences now have the same symbolic exponent expression. This is a source-level diagnosis, not an instrumented compiler trace."
+    },
+    {
+      "declarations": [
+        "UnitaryEndpointExclusions.multiplier18",
+        "UnitaryEndpointExclusions.multiplier24"
+      ],
+      "change": "State the exact phase equality first; instantiate phase_of_odd_multiple with explicit s, t, and d; obtain t modulo two directly via Nat.odd_iff.mp ht. Rewrite only the given factorization equality before supplying the phase witness.",
+      "reason": "Eliminate unconstrained scale/index metavariables and the large-context omega invocation from these applications. The general phase lemma and theorem statements remain byte-identical."
+    },
+    {
+      "declarations": [
+        "UnitaryNextSeedBounds.lower18",
+        "UnitaryNextSeedBounds.lower24"
+      ],
+      "change": "Specify q and t explicitly in the NextSeedBounds application and e := 2^k*t in the existing component lemma application.",
+      "reason": "Keep every power exponent symbolic and fixed across the divisibility composition. No next-seed failure had yet been observed; this addresses the same inference risk without changing its argument."
+    }
+  ],
+  "preserved": [
+    "All eight public declaration headers match the original sources byte-for-byte, including the actual Erdos1052.IsUnitaryPerfect predicate, complete unique-53 biconditional, and every q hypothesis.",
+    "Endpoint18_absent, endpoint24_absent, all path data, all arithmetic certificates, and the general phase_of_odd_multiple proof are unchanged.",
+    "No exponentiation threshold, heartbeat ceiling, recursion limit, warning policy or trusted checking gate was increased or disabled.",
+    "No original/historical file, dependency, request, inventory, authenticator, workflow, ledger or Git state was edited."
+  ],
+  "remaining_gate": "Run the hosted development compile against the authenticated original 28 dependencies, then the complete exact-toolchain strict/type/axiom/kernel gate on the final frozen sources. No successful compilation or kernel acceptance is asserted by this review."
+}

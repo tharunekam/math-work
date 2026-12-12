@@ -1,0 +1,88 @@
+name: Erdős 1052 donor support lemmas a0bd
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - 'lemmas/DonorDivisorA0bd.lean'
+      - 'lemmas/DonorPrimeUniquenessA0bd.lean'
+      - 'lemmas/OddPowerQuotientA0bd.lean'
+      - 'lemmas/DonorMultiplicityA0bd.lean'
+      - 'lemmas/DonorOrderA0bd.lean'
+      - 'lemmas/DonorCofactorA0bd.lean'
+      - 'lemmas/DonorNormalFormA0bd.lean'
+      - 'verification/erdos1052/session-a0bd/donor/request.json'
+      - 'verification/erdos1052/session-a0bd/donor/check.py'
+      - '.github/workflows/erdos1052-donor-a0bd.yml'
+permissions:
+  contents: read
+concurrency:
+  group: erdos1052-donor-a0bd
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out exact claimed source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/DonorBalance5f75.lean
+            /lemmas/DonorDivisorA0bd.lean
+            /lemmas/DonorPrimeUniquenessA0bd.lean
+            /lemmas/OddPowerQuotientA0bd.lean
+            /lemmas/DonorMultiplicityA0bd.lean
+            /lemmas/DonorOrderA0bd.lean
+            /lemmas/DonorCofactorA0bd.lean
+            /lemmas/DonorNormalFormA0bd.lean
+            /verification/erdos1052/session-a0bd/donor/
+            /verification/erdos1052/session-a0bd/donor-multiplicity/
+            /verification/erdos1052/session-a0bd/donor-normal-form/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Authenticate and install exact checker environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          exec > >(tee results/setup.log) 2>&1
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/package-pins.tsv
+          while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < results/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile exact sources and independently import their theorem types
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I evidence/verification/erdos1052/session-a0bd/donor/check.py evidence formal results
+      - name: Preserve original sources, commands and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos1052-donor-a0bd-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
