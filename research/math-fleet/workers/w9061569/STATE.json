@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 24,
   "previous_checkpoint": "395b5b0cb73eed372ba748ec10cc271466d57562",
-  "coordination": "G25 live under the existing designated label. Stock-planner run 49018794016 succeeded; registry revision 6568 confirmed checkpoint 24ce7466d943235017a07737982b5c106737f456 and expiry 2026-12-12T21:22:53.096958Z. Complementary fixed-shift research based on worker HEAD 44774aee49798dee23e8f78c800b99931de7741f. Integrate only by expected-SHA fast-forward after checking live owner. Latest heartbeat not yet requested.",
+  "coordination": "G25 confirmed live under existing label at registry revision 6575, expiry 2026-12-12T21:30:12.892367Z; worker HEAD d32a30f49d539f75b1363310c7e23229312f1947 unchanged. Independent verification based on that HEAD. Integrate only by expected-SHA fast-forward, then request stock planner heartbeat.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2604,6 +2604,47 @@
       "audit_source_sha256": "c34188ef62eb694e5b2a62acd52fcc2af6f9233f23f56fc647c7526fd4440736",
       "audit_result_sha256": "9be1b885e0e8aed87590e2d4ef056e4ea7bf614ee21155d9888097a5635af041",
       "scope": "For any fixed shift t, B_t=(A+tI)P, U_t=(A²+2tA-dI)P, T_t=tr(B_t U_t), E_t=tr((B_t U_t)^2)=(d+t²)tr U_t²+tr U_t³. S_t unmatched multiplicity after exact sign cancellation. For n=d²+O(d), m_t=rho-1+2t and c=beta-2alpha-kappa-(1-rho)^2 satisfy m_t²<=(S_t/n)(m_t²+c)+O(d^(-1/2)); c>=-O(d^(-1/2)). No limiting-distribution assumption. At beta->b=2j+3/2, max(S_0,S_(1/2))/n>=1/(4b)-o(1). For triangle-free nearest-band graphs S_0/n>=2/3-o(1). At nearest band S_1/n>=5/8-o(1) for all regular or irregular witnesses, no triangle hypothesis. For even regular d>=10000 lower nearest band, triangle-poor tau<=nd/2 gives S_0>=4n/25, complementary to the prior S_(1/2)>=4n/25 for tau>=nd/2. For d>=40000 same band, S_1>=3n/5 unconditionally. Shifted matrix depends on original adjacency, so this does not give an ordinary-leave-only universal obstruction. Full graph proof and asymptotics mathematical; nine auxiliary statements verified first attempt. No root or universal forbidden orders, no novelty claim."
+    },
+    "g25_square_factor_mass": {
+      "proof": "f8e138ba7511a12822a961ba4edf7dc3cb928eee",
+      "proof_path": "square_factor_mass.md",
+      "source_commit": "2f89834f7afc848ac75056a96960f4257f3a55f2",
+      "source": "regular/SquareFactorMass.lean",
+      "source_blob": "ea10a9d0e27f10a5c952da5bcf03b5deffa8dc3d",
+      "source_sha256": "73f2ed8b2a945638e99a4499e3a25830d99f29454f7c846a216a95a14ecf8b26",
+      "checker_run": 49024787375,
+      "checker_job": 150794651626,
+      "declarations": 7,
+      "failed_runs": [
+        49024254886,
+        49024524539
+      ],
+      "status": "success after two syntax/API-only repairs",
+      "principal_extension": {
+        "source_commit": "2de4334d303c362b9a7b9aa3593213d4fe04e49f",
+        "source": "regular/SquareFactorPrincipal.lean",
+        "source_blob": "9a34a2046e7de3abb7dcd097c63ce36d5161ec3a",
+        "source_sha256": "d4f7f013fd346dfbadaf0317c7b4d9091476b8365fae178472a15f07329435ef",
+        "checker_run": 49025092015,
+        "checker_job": 150795646298,
+        "declarations": 4,
+        "status": "success"
+      },
+      "receipt_commit": "34a9670e3d0617fec41dc2341b3ab136f72cc16f",
+      "receipt_path": "verification/g25/square-factor-receipts.json",
+      "audit_source_commit": "7a3d472303eaa2587b1f92b83a29473f2a22a35b",
+      "audit_result_commit": "4dd4807874ac949eeefc48e1f35f64e3e27fc00d",
+      "audit_source_blob": "29e16325089319f2e91235958c283663e7abf520",
+      "audit_result_blob": "edc8dd7db2e6d8e06a25e247608363d2a92606cc",
+      "audit_source_sha256": "0881fea4a5f3b2bfabc6bd0c00280263c8c5db75d1b85baee35c60aba010e26e",
+      "audit_result_sha256": "cba79cf67420a7c64cdf99889d31d62eac31cfd4993c2b3c80df5ad83725fc3b",
+      "principal_audit_source_commit": "d65cb20f4f2e11d2fc4d21252ebd9cd795e9d6df",
+      "principal_audit_result_commit": "04aa76c538b9871cf2acf45066e5c6549acea3fa",
+      "principal_audit_source_blob": "3064dcb0ccdd31f236429bc1bae257f17d6dc360",
+      "principal_audit_result_blob": "4a6a5f0af4f47c700f03de72583e79d0341ac61b",
+      "principal_audit_source_sha256": "7782a581e336c7ab0e6e668377c566d245d216b892ed161bbbeea02203347e17",
+      "principal_audit_result_sha256": "a1490ae11f296f722553e6507b56da33b0dea41d7d5b37afa99b6a49ab99add2",
+      "scope": "For square d=m², remove principal adjacency eigenvalue, U=lambda²-d, E=sum U², T=sum lambda U, B multiplicity of roots of mixed-sign irreducible factors. Exact dB>=2|T|-E+4d log(P/h)-7sqrt(NE), where P is positive integer norm numerator for one-sign factors except exact +/-m, h accounts for omitted irrational one-sign principal root only. H=max(1,D+m) bounds h. No principal-factor exception after correction. Uniform fixed-offset min-degree witnesses satisfy B/N>=2(1-rho)-beta+2alpha+4log(P)/N-O(d^(-1/2)), beta->2j+3/2. Thus at nearest band square-degree triangle-free regular graphs require >=1/2-o(1) mixed-sign-factor roots. Finite regular both bands m>=100 and triangle-edge fraction <=0.1 force B>=N/5. Genuine 20-vertex irregular Petersen+10-cycle matching graph has one-sign irrational Perron factor x²-5x+5; correction tested. No universal forbidden orders or full root proof; entire graph-level extraction and characteristic factorization mathematical, 11 scalar/logarithmic auxiliaries kernel-verified."
     }
   },
   "results": [
@@ -3159,7 +3200,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Seek seventh-trace or mixed A,L moment bounds that force obstruction beyond spectral templates; also retain G24 high-star saturation alternative investigation. Degree-20 order-410 candidate and exact Ramsey root open. Do not repeat verified signed cubic/fifth or leaf-star work.",
+  "next_action": "Investigate mixed-sign irreducible factors at square degrees, especially constraints on mixed quadratic sector and same-sign norm growth; seek unrestricted obstruction at every fixed offset and retain high-star saturation work. Do not repeat signed cubic/fifth, shifted energy, or earlier leaf-star work. Degree-20 order-410 candidate and exact Ramsey root open.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -3464,15 +3505,15 @@
   },
   "successor": "G25 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live ownership, expiry and newer registered owners.",
   "generation": 25,
-  "current_scope": "Fixed-shift spectral energy, including the ordinary adjacency and A+I: unconditional linear unmatched-sector bounds at fixed-offset Ramsey orders, even when triangle density vanishes. Full root open.",
+  "current_scope": "Square-degree characteristic-polynomial algebraic factor mass with logarithmic norm and principal-conjugate correction; all 11 new declarations verified. Root open.",
   "most_recent_pinned_check": {
-    "run": 49019155643,
-    "job": 150776357426,
-    "source": "regular/ShiftedEnergyComplement.lean",
-    "source_sha256": "e63455eed711b97791f0e249c77e021a00d8029b6d4f16eaf1a61620c4d30b63",
-    "declarations": 9,
+    "run": 49025092015,
+    "job": 150795646298,
+    "source": "regular/SquareFactorPrincipal.lean",
+    "source_sha256": "d4f7f013fd346dfbadaf0317c7b4d9091476b8365fae178472a15f07329435ef",
+    "declarations": 4,
     "status": "success",
-    "receipt": "verification/g25/shifted-energy-complement-receipt.json"
+    "receipt": "verification/g25/square-factor-receipts.json"
   },
   "publication_reconciliation_latest": {
     "h2": {
@@ -3495,8 +3536,8 @@
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a",
       "dependency": 36648
     },
-    "root_canonical": "Exact canonical path returned 404; public problem remains open as of 2026-12-12. No filing.",
-    "signed_endpoints": "Both original signed endpoints inaccessible. Current H2/H3 proof contents match immutable landings and exact credit receipt lines rechecked: 36646 tharunekam and replacement 50306 Cameron-Lyons, no duplicate submission. W121 owner failure/archive success and independent compile success read-only.",
+    "root_canonical": "Exact canonical path returned 404; public exact Lean statement and open reductions freshly checked 2026-12-12; no filing.",
+    "signed_endpoints": "Signed API endpoints inaccessible. Canonical H2/H3 blob hashes match previously verified immutable landing hashes and exact receipt lines checked again. H2 36646 tharunekam, H3 replacement 50306 Cameron-Lyons; W103 merge commit confirms PR 328; W121 unchanged read-only.",
     "w121": {
       "owner_run": 47718911940,
       "compile": "failure",
@@ -4842,6 +4883,30 @@
       "repeat_byte_identical": true,
       "archive_blob_match": true,
       "scope": "Five shifts on the same graph controls as the signed-energy audit; exact integer matrix and rational polynomial checks; finite thresholds and offset ratio checks are scalar not realizations."
+    },
+    "g25_square_factor_mass": {
+      "graphs": 96,
+      "irregular_graphs": 87,
+      "mass_checks": 216,
+      "mixed_factors": 262,
+      "one_sign_factors": 424,
+      "nontrivial_norms": 54,
+      "finite_threshold_checks": 1802,
+      "synthetic_controls": 24,
+      "repeat_byte_identical": true,
+      "archive_blob_match": true,
+      "scope": "Exact rational root isolation, Newton sums, rational log upper bounds; initial synthetic profile caught missing total first trace in audit only, corrected before final repeated executions."
+    },
+    "g25_square_factor_principal": {
+      "graphs": 97,
+      "irregular_graphs": 88,
+      "exact_checks": 218,
+      "one_sign_irrational_principal": 26,
+      "principal_conjugates_no_longer_counted": 26,
+      "synthetic_controls": 24,
+      "repeat_byte_identical": true,
+      "archive_blob_match": true,
+      "scope": "Overlapping graph collections; new genuine irregular positive control and 24 synthetic non-graph polynomials. No large Ramsey witness."
     }
   }
 }
