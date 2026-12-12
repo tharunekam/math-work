@@ -50,7 +50,9 @@ theorem connected_norm_nilpotent_injective {R : Type*} [CommRing R]
           congrArg (fun t => (-b*x)^k*t) hv
         _ = (-b*x)^(k+1)*v := by rw [pow_succ]; ring
   have hnil : (-b*x)^n=0 := by rw [mul_pow,hx,mul_zero]
-  simpa [hnil] using hk n
+  calc
+    v = (-b*x)^n*v := hk n
+    _ = 0 := by rw [hnil,zero_mul]
 
 /-- Equal row and column sums force a paired-fiber block to have contrast form. -/
 theorem connected_norm_fiber_block (a b c e : ℚ)
