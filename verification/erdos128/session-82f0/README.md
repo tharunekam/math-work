@@ -80,8 +80,8 @@ independent kernel replay, not by the Python result alone.
 | `71/200` | Original immutable certificate | Original baseline |
 | `5/14` | Original r-leaf verifier; 2 leaves, 15 feasible halves | Authenticated conditional donor PASS in run 48906645456 at source `d3269698465fda3af863b68e7eef1db4b3a0fa01`: 10 strict compiles, 10 fresh kernel gates, independent literal type and five named allowed-axiom checks |
 | `9/25` | Unchanged original r-leaf verifier plus independent matrix check; 11 leaves, 54 halves, 868 facet products | Authenticated conditional donor and exact four-row transfer PASS in run 48908235280 at immutable source `17115afafa14c4e4b5b6dc5b5a0cf042492e3796`: 20 strict compiles, 20 fresh kernels, three independent exact contracts and 18 named axiom audits |
-| `3/8` | Original r-leaf packet with 398 leaves; separate square packet checked by both vector and matrix methods | Compressed square packet translated into 137 isolated modules under `E128Session82f0.QFull`; not yet compiled |
-| `2/5` | Complete 1,694-leaf candidate assembled from the conditional subtrees, with no external halfspace or ordering premise | Both unchanged full-domain rational checkers are running on the final compressed candidate; no full rational PASS or Lean theorem is claimed yet |
+| `3/8` | Original r-leaf packet with 398 leaves; separate square packet checked by both vector and matrix methods | Expanded compressed leaf3 passed three strict compiles, three fresh kernels and its literal conditional type in run48909571684. Complete QFull remains uncompiled; Compact is the primary next route |
+| `2/5` | Both unchanged full-domain rational checkers accepted all 1,694 leaves, with no external halfspace or ordering premise | Full donor exact rational PASS; Compact Lean formalization remains pending and the registered target is OPEN |
 
 The preferred compressed `9/25` packet has SHA256
 `ac22e4d3156424eee6521473cf9acb83f2b0ebebbce1fab731c6dccbd9194321`.
@@ -196,3 +196,26 @@ pre-compression and final coefficient-compressed packets are archived under
 LEFT/RIGHT assumptions. The packet has no ordering premise. Fresh full-domain
 replay is still pending at this checkpoint, and the full donor has no Lean
 acceptance. The active verifier output directory is excluded from staging.
+
+## Full donor exact rational milestone
+
+Both unchanged full-domain checkers accepted the final 2/5 packet, SHA256
+`41d8685bd4a57ec21a620766a95a6bf8c7588ca3f3c7962e13a37101fcad0943`.
+The fresh run used no appended halfspaces and no ordering assumption. It
+checked 1,694 q leaves, 1,693 splits, 110,148 product multipliers, 22,172 half
+instances, 44,344 capacity duals, 10,976 squares and 286,286 symmetric-matrix
+entries. Both processes exited0 with empty stderr (vector101.319s,
+matrix402.623s). Exact commands, stdout, stderr and source bindings are under
+`search/full-2-5/verification/`; receipt SHA256 is
+`284ec6d32019bac516e5f214bb2191f5168b8a88316aab109adf8e383ebb9f2a`.
+This supersedes the earlier pending full-domain replay status. It is exact
+rational support for the full donor domain, not a Lean proof or registered
+stock acceptance. The registered target remains open.
+
+The isolated expanded q leaf3 also has an authenticated support receipt under
+`harness/receipts/48909571684/`. All seven branch premises remain in its literal
+contract; it does not establish the complete3/8 donor. Its Cell compiled in
+44.33s and kernel-replayed in10.39s, with a27.16MB object (9.08MB zipped).
+Compact is therefore the primary next formalization task. The separate
+`CompactSelection.lean` draft and Capacity source review are explicitly
+compile-pending; they are not counted as accepted theorems.

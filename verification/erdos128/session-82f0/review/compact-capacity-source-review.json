@@ -1,0 +1,29 @@
+{
+  "kind": "COMPACT_CAPACITY_INDEPENDENT_SOURCE_REVIEW",
+  "observed_utc": "2026-12-12T01:07:28.105980+00:00",
+  "source_path": "lemmas/E128Session82f0/Compact/Capacity.lean",
+  "source_sha256": "50f2c49c130847864a1b43d19facc1efaca4e7b78893a8b8b48d563579f8e174",
+  "source_bytes": 4519,
+  "algebra_dependency_sha256": "db7d8b89c0ceff12bd97e4bf4bb7a31ab92546dd39fa1d53ea69068fd8b7686d",
+  "status": "SOURCE_REVIEW_COMPLETE_COMPILE_PENDING",
+  "source_edits": [],
+  "public_data_and_statement_edits": [],
+  "scale": 40,
+  "reviewed_declarations": [
+    "lin_affine40",
+    "dual_identity",
+    "dual_sound",
+    "facet_nonneg"
+  ],
+  "findings": {
+    "integer_identity": "The signed mass coefficient cancels exactly; distributing forty through the sparse sum yields denominator times the target affine normal.",
+    "cast_boundary": "lin_smul/lin_add/lin_weighted/lin_const translate the same integer vector identity to real weights. Nat row coefficients are nonnegative; denominator positivity is retained explicitly.",
+    "slack_and_gap": "Coordinate slack is nonnegative against nonnegative weights; the scalar bound gap is multiplied only by nonnegative mass.",
+    "zero_mass": "No division by mass and no nonzero-mass hypothesis is introduced.",
+    "facet_index": "Indices below13 select forty-scaled basis coordinates; the remaining Fin index selects an actual LinearSystem normal.",
+    "rewrite_review": "The finite-sum distribution, congrArg lin identity, positivity casts and final negative-product contradiction match their stated sides."
+  },
+  "lean_compilation_executed": false,
+  "kernel_acceptance": false,
+  "no_standalone_job_requested": true
+}

@@ -1,7 +1,10 @@
 # Verification plan for the compressed 3/8 square certificate
 
-Status: preparation only. The expanded q sources have not been compiled or
-kernel accepted. The active 9/25 four-row verification remains independent.
+Status: the compressed expanded q leaf3 passed strict compilation, fresh
+kernel replay, the independent literal conditional type and both named axiom
+audits in run48909571684. The9/25 donor and four-row transfer are separately
+authenticated. Complete QFull remains uncompiled and inactive; the Compact
+generic checker prototype now has priority over expanded full-tree jobs.
 
 ## First gate: one real square leaf
 
@@ -105,3 +108,20 @@ Any eventual registered submission still needs a complete compatible domain,
 compliant single-file packaging, fresh original stock checking, and the
 upstream ownership/priority gates. The full alpha-2/5 donor and the full Erdős128
 root remain open unless separately proved and verified.
+
+## Current scheduling decision
+
+The measured q Cell uses44.33s compilation and10.39s fresh kernel replay; its
+27,156,040-byte object occupies9,079,680 bytes in the original ZIP. The full
+three-module prototype artifact is10.86MB. These are measurements of one
+leaf, not an estimate guaranteeing the size or time of every q cell.
+
+Before activating any expanded full-tree shards, complete the distinct Compact
+prototype. If expanded verification is still needed later, emit a small receipt
+artifact containing raw commands/stdout/stderr, environment and source/object
+hashes separately from object artifacts retained for final assembly. Auditing
+those receipts need not copy every large object ZIP to local scratch. The
+final assembly must authenticate artifact identities and every imported object
+hash, preserve the frozen source/environment bindings, and freshly kernel-check
+the imported objects and final theorems. This changes artifact packaging and
+scheduling only; every proof gate above remains mandatory.
