@@ -1,0 +1,5 @@
+import E358A0bd.ShortCollisions
+
+#print axioms Erdos358PrimeBlocks.separatedShort
+#print axioms Erdos358PrimeBlocks.short_separated_card_le
+#print axioms Erdos358PrimeBlocks.short_separated_eventually_linear

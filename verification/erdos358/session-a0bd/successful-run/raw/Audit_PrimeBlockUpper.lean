@@ -1,0 +1,7 @@
+import PrimeBlockUpper
+
+#print axioms Erdos358PrimeBlocks.odd_prime_gap
+#print axioms Erdos358PrimeBlocks.odd_prime_span
+#print axioms Erdos358PrimeBlocks.block_weight_lower
+#print axioms Erdos358PrimeBlocks.card_le_odd_prime_counting_sum
+#print axioms Erdos358PrimeBlocks.card_le_prime_counting_sum

@@ -1,0 +1,3 @@
+import E358A0bd.FirstMoment
+
+#print axioms Erdos358PrimeBlocks.blocks_eventually_le_eight_mul

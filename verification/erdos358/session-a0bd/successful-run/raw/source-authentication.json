@@ -1,0 +1,172 @@
+{
+  "session_id": "sess-20261211-2244-a0bd",
+  "harness_commit": "cbe6fe61d0df1d47a390160635548a4e137e4d87",
+  "baseline_commit": "d05125657621bfce2c8e623f671b22333ce5a994",
+  "sources": [
+    {
+      "module": "PrimeBlockInjection",
+      "candidate_path": "lemmas/E358Surrogate0366/PrimeBlockInjection.lean",
+      "candidate_sha256": "a9af86239760b5259bc40765d1a9eced8f3668e43c425077607a6168be552560",
+      "candidate_bytes": 4507,
+      "candidate_blob": "e5f847e62a67c21e0ccbe35fed61e0a8f599a804",
+      "imports": [
+        "import Mathlib"
+      ],
+      "origin": "immutable_dependency",
+      "original_commit": "d05125657621bfce2c8e623f671b22333ce5a994",
+      "original_path": "lemmas/E358Surrogate0366/PrimeBlockInjection.lean",
+      "original_blob": "e5f847e62a67c21e0ccbe35fed61e0a8f599a804",
+      "public_names": [
+        "Erdos358PrimeBlocks.total",
+        "Erdos358PrimeBlocks.blocks",
+        "Erdos358PrimeBlocks.weight_le_endpoint",
+        "Erdos358PrimeBlocks.endpoint_mem",
+        "Erdos358PrimeBlocks.sum_div_le_card"
+      ],
+      "audit_source_sha256": "de02eebaf350bb36e3885fdc4b7b1f191714434f04e95b5d5a649d096db31320",
+      "baseline_signature_comparison": "identical immutable bytes"
+    },
+    {
+      "module": "PrimeBlockUpper",
+      "candidate_path": "lemmas/E358Surrogate0366/PrimeBlockUpper.lean",
+      "candidate_sha256": "0a493de834c870d02d3e2a1f89adf346042b2e54a7d0eeb47750d9b056be7d3c",
+      "candidate_bytes": 4593,
+      "candidate_blob": "34b1da1097b16ae4d5e8bcb0931bb92943a89ee6",
+      "imports": [
+        "import PrimeBlockInjection"
+      ],
+      "origin": "immutable_dependency",
+      "original_commit": "d05125657621bfce2c8e623f671b22333ce5a994",
+      "original_path": "lemmas/E358Surrogate0366/PrimeBlockUpper.lean",
+      "original_blob": "34b1da1097b16ae4d5e8bcb0931bb92943a89ee6",
+      "public_names": [
+        "Erdos358PrimeBlocks.odd_prime_gap",
+        "Erdos358PrimeBlocks.odd_prime_span",
+        "Erdos358PrimeBlocks.block_weight_lower",
+        "Erdos358PrimeBlocks.card_le_odd_prime_counting_sum",
+        "Erdos358PrimeBlocks.card_le_prime_counting_sum"
+      ],
+      "audit_source_sha256": "2c96e14fe2cd4c6b87b600132d463bcb60fa9e539554d54a83e6b8a786566adc",
+      "baseline_signature_comparison": "identical immutable bytes"
+    },
+    {
+      "module": "E358Collision0366",
+      "candidate_path": "lemmas/E358Collision0366.lean",
+      "candidate_sha256": "7d366c68b8bc9c80f232c149f4a354b880c0fc1c9cc2b654860992e4c86269e1",
+      "candidate_bytes": 3493,
+      "candidate_blob": "51cb6a6f8e7d6bcb930332dbcf733878d73d39fd",
+      "imports": [
+        "import PrimeBlockInjection"
+      ],
+      "origin": "immutable_dependency",
+      "original_commit": "d05125657621bfce2c8e623f671b22333ce5a994",
+      "original_path": "lemmas/E358Collision0366.lean",
+      "original_blob": "51cb6a6f8e7d6bcb930332dbcf733878d73d39fd",
+      "public_names": [
+        "Erdos358PrimeBlocks.separated_length_lt",
+        "Erdos358PrimeBlocks.total_mod_two",
+        "Erdos358PrimeBlocks.block_weight_mod_two",
+        "Erdos358PrimeBlocks.separated_length_gap"
+      ],
+      "audit_source_sha256": "9697abe02f89a4967dd66f7771287f9e65025af57e54632e56c2e45b16ab1233",
+      "baseline_signature_comparison": "identical immutable bytes"
+    },
+    {
+      "module": "E358A0bd.FirstMoment",
+      "candidate_path": "lemmas/E358A0bd/FirstMoment.lean",
+      "candidate_sha256": "05b3205cdbb9328da3d2991f1bbc566a5978a1c420721464203a341a9a7799d7",
+      "candidate_bytes": 5790,
+      "candidate_blob": "3400a7997f23eeb8c24be42c8ead957c724e1a12",
+      "imports": [
+        "import PrimeBlockUpper",
+        "import Mathlib.NumberTheory.Chebyshev",
+        "import Mathlib.NumberTheory.Harmonic.Bounds"
+      ],
+      "origin": "new_component",
+      "public_names": [
+        "Erdos358PrimeBlocks.blocks_eventually_le_eight_mul"
+      ],
+      "audit_source_sha256": "f1471fafb8b1094b50b350b3ffdc5e8e7fc2542449afbfb75988b5697ffa3dff",
+      "baseline_signature_comparison": null
+    },
+    {
+      "module": "E358A0bd.ShortCollisions",
+      "candidate_path": "lemmas/E358A0bd/ShortCollisions.lean",
+      "candidate_sha256": "1f5417318abeb8035da1e3e410dc4a171d029bde0dd87f585857ce739c66be6a",
+      "candidate_bytes": 4735,
+      "candidate_blob": "b1fbe86fbec8662535ad56449451a3b0b4427dde",
+      "imports": [
+        "import E358Collision0366",
+        "import E358A0bd.FirstMoment"
+      ],
+      "origin": "new_component",
+      "public_names": [
+        "Erdos358PrimeBlocks.separatedShort",
+        "Erdos358PrimeBlocks.short_separated_card_le",
+        "Erdos358PrimeBlocks.short_separated_eventually_linear"
+      ],
+      "audit_source_sha256": "f593167d3008abf41ac6bab550a3d4ea97eec17568e3bc1f0c5335bc7d9e843d",
+      "baseline_signature_comparison": null
+    },
+    {
+      "module": "E358A0bd.ExpectedTypes",
+      "candidate_path": "lemmas/E358A0bd/ExpectedTypes.lean",
+      "candidate_sha256": "8ac9104401d362db5fa03ca2c7eccb2d4e60d787b89cc67c06f2999de5b7fae1",
+      "candidate_bytes": 1018,
+      "candidate_blob": "c8d31598b7c25e65b9379c5397d10d652c36202e",
+      "imports": [
+        "import E358A0bd.ShortCollisions"
+      ],
+      "origin": "independent_contracts",
+      "public_names": [
+        "E358A0bdExpected.separated_short_definition",
+        "E358A0bdExpected.block_count",
+        "E358A0bdExpected.short_count",
+        "E358A0bdExpected.uniform_short_count"
+      ],
+      "audit_source_sha256": "d264acd75a378e82320f5388c97e1c08dd94e78958ce81897b1fdea19d91d895",
+      "baseline_signature_comparison": null
+    }
+  ],
+  "driver_sha256": "2e912fb480a4b1330c8331d91dd659efceb2d56212631363a447aa5ccc912a53",
+  "manifest_sha256": "a16bc9cd838f86164f74c89f754b129ac2a16e907ffdfa0b10fce3349d2b5465",
+  "audit_names": {
+    "PrimeBlockInjection": [
+      "Erdos358PrimeBlocks.total",
+      "Erdos358PrimeBlocks.blocks",
+      "Erdos358PrimeBlocks.weight_le_endpoint",
+      "Erdos358PrimeBlocks.endpoint_mem",
+      "Erdos358PrimeBlocks.sum_div_le_card"
+    ],
+    "PrimeBlockUpper": [
+      "Erdos358PrimeBlocks.odd_prime_gap",
+      "Erdos358PrimeBlocks.odd_prime_span",
+      "Erdos358PrimeBlocks.block_weight_lower",
+      "Erdos358PrimeBlocks.card_le_odd_prime_counting_sum",
+      "Erdos358PrimeBlocks.card_le_prime_counting_sum"
+    ],
+    "E358Collision0366": [
+      "Erdos358PrimeBlocks.separated_length_lt",
+      "Erdos358PrimeBlocks.total_mod_two",
+      "Erdos358PrimeBlocks.block_weight_mod_two",
+      "Erdos358PrimeBlocks.separated_length_gap"
+    ],
+    "E358A0bd.FirstMoment": [
+      "Erdos358PrimeBlocks.blocks_eventually_le_eight_mul"
+    ],
+    "E358A0bd.ShortCollisions": [
+      "Erdos358PrimeBlocks.separatedShort",
+      "Erdos358PrimeBlocks.short_separated_card_le",
+      "Erdos358PrimeBlocks.short_separated_eventually_linear"
+    ],
+    "E358A0bd.ExpectedTypes": [
+      "E358A0bdExpected.separated_short_definition",
+      "E358A0bdExpected.block_count",
+      "E358A0bdExpected.short_count",
+      "E358A0bdExpected.uniform_short_count"
+    ]
+  },
+  "scope": "linear first moment and bounded-short-side collision count only",
+  "registered_H2_proved": false,
+  "stock_verdict": null
+}
