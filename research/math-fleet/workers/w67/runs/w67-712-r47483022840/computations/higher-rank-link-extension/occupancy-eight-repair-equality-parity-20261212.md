@@ -1,0 +1,11 @@
+# Equality parity at the sharp eight-repair ratio
+
+At q=12a, h=5a, r=7a, eight repairs are possible **if and only if a is even**. Consequently t_min(12a,7a,2)=8 for positive even a, and equals 9 for odd a>=3. For a=1, we only prove t_min(12,7,2)>=9 here. Restricted equal-fibre deterministic repair model, not unrestricted density.
+
+The previous sharp-ratio certificate (commit c1160ac4b908756743571ad521a6ade5ca0dce71) has 18 leaves. At equality 12h=5q, the strict leaves with 12*y0>5*d are impossible; the three remaining leaves must use only masks with y0+sum_i y_i=0, since every allowed column is nonpositive and the aggregate is zero. The possible support sets have sizes 26,14,14. The exact replay reproduces their maximal intersecting families by clique enumeration (576,32,64 respectively). Every actual support family is contained in one maximal clique.
+
+For each clique the replay checks one of two obstructions. A separator is an integer vector z=(z0,...,z8) such that z0+sum_{i in m}z_i<=0 on every clique mask and 12*z0+5*sum_i z_i>0. Multiplying by nonnegative label multiplicities contradicts q=12a,h=5a. Alternatively, a parity vector z in {0,1}^9 has each clique column even and 12*z0+5*sum_i z_i odd. Summing over the integer multiplicities implies a is even. The replay exhausts all 512 parity vectors and checks a list of 68 integer separators (discovered by LP, verified without floating point). Thus all odd a are excluded. The existing 24-label rank-14 construction supplies all even a; seven repairs cannot suffice by 4q>=7r.
+
+For odd a>=3, write a=6n+c with 0<=c<6. The earlier nine-repair residual template at r=7a has fibre requirement 70n+10c+g(c), where g=(0,3,4,6,7,9). Since q=72n+12c, the difference is 2n+2c-g(c), nonnegative except a=1. Therefore nine repairs suffice for all odd a>=3, and eight are impossible. Recursive filling yields d(12a-2,7a)>=(7a)!*(choose(12a,7a)-9)/((12a)^(7a)-12a) for odd a>=3. This is not a global density record. Full census and equality theorem not Lean-formalized.
+
+Replay: {"nodes":21,"equalityLeaves":[26,14,14],"cliqueCounts":[576,32,64],"bkCalls":1563,"mod2":203,"separated":469,"integerSeparators":68,"scope":"At q=12a,r=7a, eight repairs possible iff a even. Exactly nine if a odd >=3 by previous residual template."}.
