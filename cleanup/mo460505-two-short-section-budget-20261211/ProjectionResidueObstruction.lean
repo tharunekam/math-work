@@ -25,7 +25,13 @@ theorem slice_parity (x y z : ℤ)
     (h2 : (3*(12-(x+y+z))+9*y)%2=0)
     (h3 : (3*(12-(x+y+z))+9*z)%2=0) :
     x+y+z=0 ∨ x+y+z=3 := by
-  omega
+  have hxa : 0 ≤ x := hx.1
+  have hxb : x ≤ 1 := hx.2
+  have hya : 0 ≤ y := hy.1
+  have hyb : y ≤ 1 := hy.2
+  have hza : 0 ≤ z := hz.1
+  have hzb : z ≤ 1 := hz.2
+  interval_cases x <;> interval_cases y <;> interval_cases z <;> norm_num at *
 
 theorem affine_pair_contradiction (m p q : ℤ)
     (hm : 3*m=48) (hp : p=3*m) (hq : q=54)
