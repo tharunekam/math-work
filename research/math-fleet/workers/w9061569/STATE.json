@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "Registry revision 6472 confirms generation 23 same designated label, expires 2026-12-12T07:57:01.655442Z; latest confirmed checkpoint 7caa49230357088194705e8ace8573a329146f25. Current milestone compiler and original receipts verified, requesting stock-planner heartbeat after state commit.",
+  "coordination": "Registry revision 6479 confirmed G23 designated label and expiry 2026-12-12T08:21:07.014803Z; stock-planner heartbeat pending.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2143,6 +2143,23 @@
       "audit_source_sha256": "1d7c4b3fd760770086befe234738967f4e541b6ed2abeba02231106998cc769e",
       "audit_result_sha256": "8c14017b5df5eb2f047ac741a74760b3f6261e5231563ddb75ea522f9dde4dc7",
       "scope": "Actual graph approximate-twin transfer without sign cancellation; exterior ordered-pair dispersion for any min-degree T (not necessarily leave clique). At N=(d+j)^2+floor((d+j)/2)+eta, regular G, pairwise closed-leave Hamming diameter K=o(d), gamma=td-|N_G(T)|, liminf ((d-t)_+/sqrt(d)+gamma/d^(3/2))>=sqrt(2j+1/2). In particular E=o(d^(3/2)) nonleave pairs implies t<=d-(sqrt(2j+1/2)-o(1))*sqrt(d). For t=d exact leave clique and N=d^2+h, 0<=h<d, regular diameter exactly 2h, >=binom(d,2)-binom(h,2) disjoint outside pairs; irregular surplus S_U>=dh-Kd/2-h(h-1)/(d-1). General irregular alternative if effective exterior mean >=delta*d. Even-degree matched cell nonconstant-row budget. No clique packing needed; arbitrary witnesses need not have such a set. Seven arithmetic/finite-sum auxiliaries kernel-accepted; full graph extraction and asymptotic result mathematical."
+    },
+    "g23_shifted_leave_inertia": {
+      "source_commit": "bb2c888fd7e03ee3d6215a5f6e8a3fb578d60cb8",
+      "checker_run": 48949894533,
+      "job": 150554354214,
+      "status": "success",
+      "declarations": 4,
+      "source_blob": "fa28649ee1b542efb64cf14f4ede29b530755447",
+      "source_sha256": "44af106346f4bf14ac18fd500e1de8c5714a0cace4b8ace306d4bf8ba536a8fa",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g23/shifted-inertia-and-original-receipts.json",
+      "original_ten_revalidated": true
+    },
+    "g23_cubic_shifted_rank": {
+      "proof_path": "research/math-fleet/workers/w9061569/cubic_shifted_rank.md",
+      "lean_path": "research/math-fleet/workers/w9061569/regular/CubicShiftedRank.lean",
+      "status": "mathematical proof and exact audit complete; checker not yet verified",
+      "scope": "Finite cubic rank and nonlinear positive-inertia bounds, strict improvement regular midband b-t>1, irregular beta-dependent result, no root filing."
     }
   },
   "results": [
@@ -2673,7 +2690,7 @@
       "graph_level": "Full graph extraction/Perron-Frobenius, asymptotic and maximal-radius corollaries mathematical; weighted finite sum and four scalar/positivity auxiliaries formalized."
     }
   },
-  "next_action": "Do not replay exact or approximate twin-cell results. Investigate whether high-multiplicity leave eigenspaces (or small leave-neighborhood distances in a large class) force a low-collision marked set, and independently constrain connected regular leaves and irregular high-surplus witnesses without such a set. Check exact root and live registry. No auxiliary filing as root.",
+  "next_action": "Inspect actual CubicShiftedRank checker; repair and archive receipts. Retain shifted inertia constraints; pursue global irregular degree distributions and connected regular leaves. No root filing.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -3954,6 +3971,19 @@
       "source_sha256": "1d7c4b3fd760770086befe234738967f4e541b6ed2abeba02231106998cc769e",
       "result_sha256": "8c14017b5df5eb2f047ac741a74760b3f6261e5231563ddb75ea522f9dde4dc7",
       "scope": "Exact integer graph checks, small positive h=1 controls and large characteristic-two h=0 field controls. No large near-square approximate-twin extremizer. Archived blobs independently match local."
+    },
+    "g23_cubic_shifted_rank": {
+      "graphs": 129,
+      "irregular": 111,
+      "connected_leaves": 105,
+      "spectral_ledgers": 387,
+      "negative_inertia": 215,
+      "nonzero_nullity": 75,
+      "cubic_checks": 2709,
+      "strict_rank_improvements": 23,
+      "strict_positive_improvements": 20,
+      "arithmetic_profiles": 10100,
+      "scope": "Exact local audit; source/results in conversation."
     }
   }
 }
