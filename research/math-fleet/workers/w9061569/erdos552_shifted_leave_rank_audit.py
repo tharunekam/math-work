@@ -165,4 +165,4 @@ for d in list(range(1024,4097))+[10**k for k in range(4,13)]:
         assert Q(n,D)+Q(n*d,3)/(D*(D+s))-8>=Q(11*d,10)
         counts['explicit_threshold_profiles']+=1
 assert counts['irregular_midband_ledgers'] and counts['positive_nullity_ledgers'] and counts['strict_rank_over_trace_bound'] and counts['sharp_integral_distributions']
-print(json.dumps({'counts':dict(sorted(counts.items())), 'examples':examples},sort_keys=True,indent=2))
+print(json.dumps({'counts':dict(sorted(counts.items())),'examples':examples},sort_keys=True,indent=2))
