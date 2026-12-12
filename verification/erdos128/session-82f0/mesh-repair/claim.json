@@ -2,7 +2,7 @@
   "session_id": "sess-20261211-2255-82f0",
   "problem": "Erdos128.erdos_128",
   "scope": "repair-meshnodes-composition-bridge",
-  "status": "FIRST_STRICT_FAILURE_AUTHENTICATED_SINGLE_UNUSED_INSTANCE_REPAIR_PENDING_RETRY",
+  "status": "HOSTED_SINGLE_UNUSED_INSTANCE_RETRY_ACTIVATED_PENDING",
   "claimed_at_utc": "2026-12-12T04:00:36.802051+00:00",
   "ownership_source": "SWARM_STATE.md on swarm/problem-Erdos128.erdos_128 under the explicit user instruction",
   "observed_branch_head": "3c2d3724ea006e64e8d68a647888aadef8f36dc9",
@@ -92,11 +92,11 @@
     "sha256": "e50bf4593fee73d455c6b8972fbc0c35b62cc7b4a30b3ed3e1eac3b6b9674a01",
     "git_blob": "31a3d1af1965229c8a267ea850016680e9bbe0a8"
   },
-  "last_checkpoint_at_utc": "2026-12-12T04:14:59.518508+00:00",
+  "last_checkpoint_at_utc": "2026-12-12T04:17:48.666757+00:00",
   "verification": {
-    "source_commit": "5af153b9d7a1cd229f6f7da5e96dd1edff66df91",
-    "request": "verification/erdos128/session-82f0/mesh-repair/harness/requests/mesh-leaf-branch.json",
-    "request_sha256": "7559d17e69991d841616b8086ba7f4f17928016240214459d10b54b58b6dd553",
+    "source_commit": "8083eaa13a7881f2d7ee0ca569eda255d14dee3b",
+    "request": "verification/erdos128/session-82f0/mesh-repair/harness/requests/mesh-leaf-branch-simplex-omit.json",
+    "request_sha256": "01ef686d9117b5865031c2ff4a97afa18f690f42517de4af85f9c0919017b9ba",
     "independent_contract_sha256": "32fc7d95c0ae3b119be869cb4e7385763975886fc3052af066b31fd9d67b4e9d",
     "source_modules": 5,
     "total_strict_and_fresh_kernel_modules": 6,
@@ -105,15 +105,9 @@
     "kernel_timeout_seconds": 1800,
     "workflow": ".github/workflows/erdos128-mesh-repair-session-82f0.yml",
     "workflow_sha256": "9fa16e3b44cf5a7ba1d78c613cab245b73b618dbec9d6b1a374c695fe1912cb3",
-    "active_sha256": "b9e401a4ef675f2d6b6ee8ba3fcfe6d8cbda2b8dbf8ea615296023ab4d04754b",
-    "actual_run_observation_pending": false,
-    "source_proof_and_type_unchanged_since_freeze": true,
-    "run_id": 48929227394,
-    "job_id": 150487107010,
-    "strict_compiles_passed": 2,
-    "fresh_kernel_checks_passed": 2,
-    "failure": "SpanBasis.simplex_leaf unused automatically included Fintype X instance; warning-as-error exit1",
-    "raw_verdict_sha256": "2b7b146e0aec8de0f809fdf17d6159118966daf96fbfb2d5dca5d1ba7a4018cd"
+    "active_sha256": "73ff1c6f29ea40b10790daf9fabd55edd75e99a1b57e23abbdfbc0d7727955f3",
+    "actual_run_observation_pending": true,
+    "source_proof_and_type_unchanged_since_freeze": true
   },
   "next_repair": {
     "path": "lemmas/E128Session82f0/MeshRepair/SpanBasis.lean",
@@ -122,5 +116,29 @@
     "git_blob": "b9157be055c7390c16ccf31112a8159e264fd993",
     "delta": "One declaration-local omit [Fintype X] in before simplex_leaf; all other bytes unchanged",
     "guard_and_runner_unchanged": true
-  }
+  },
+  "verification_history": [
+    {
+      "source_commit": "5af153b9d7a1cd229f6f7da5e96dd1edff66df91",
+      "request": "verification/erdos128/session-82f0/mesh-repair/harness/requests/mesh-leaf-branch.json",
+      "request_sha256": "7559d17e69991d841616b8086ba7f4f17928016240214459d10b54b58b6dd553",
+      "independent_contract_sha256": "32fc7d95c0ae3b119be869cb4e7385763975886fc3052af066b31fd9d67b4e9d",
+      "source_modules": 5,
+      "total_strict_and_fresh_kernel_modules": 6,
+      "named_axiom_targets": 9,
+      "compile_timeout_seconds": 1800,
+      "kernel_timeout_seconds": 1800,
+      "workflow": ".github/workflows/erdos128-mesh-repair-session-82f0.yml",
+      "workflow_sha256": "9fa16e3b44cf5a7ba1d78c613cab245b73b618dbec9d6b1a374c695fe1912cb3",
+      "active_sha256": "b9e401a4ef675f2d6b6ee8ba3fcfe6d8cbda2b8dbf8ea615296023ab4d04754b",
+      "actual_run_observation_pending": false,
+      "source_proof_and_type_unchanged_since_freeze": true,
+      "run_id": 48929227394,
+      "job_id": 150487107010,
+      "strict_compiles_passed": 2,
+      "fresh_kernel_checks_passed": 2,
+      "failure": "SpanBasis.simplex_leaf unused automatically included Fintype X instance; warning-as-error exit1",
+      "raw_verdict_sha256": "2b7b146e0aec8de0f809fdf17d6159118966daf96fbfb2d5dca5d1ba7a4018cd"
+    }
+  ]
 }
