@@ -548,3 +548,14 @@ CLAIMED(sess-20261211-2255-82f0, 2026-12-12T06:42:01.859630+00:00) — Continue 
 Sources `708a3472c2ec22af569b94c3126042f7514160b2` and inactive gate `aa6f85034df913859c436111b3e038ba0347aba7` have complete native readbacks. Root and lead reviews approve the exact gate. Under the parent's authorized scheduling overlap, activate only `e107-packet-case373-82f0-1` by copying the exact frozen workflow SHA256 `84a72851bb8b2871153a729846e1bf68f495c1a5a3e2a6ae2ec903af0436bbc5` to the reserved live path. Observe its actual immutable push run/job afterward; no manual dispatch or duplicate retry.
 
 All sources, request, driver, runtime pins, stock/strict/kernel/type/axiom gates and limits remain unchanged. The four-stage closure retains4/4/3/0 original range hypotheses and closes only373,374,375 at its leaf. Case373 acceptance is PENDING. Full-990/registered-root completion and publication remain false. The original packet, all author credits, existing Case255 gate and other owners' scopes are preserved.
+
+
+### Authenticated Case255 original evidence awaiting native reassembly — sess-20261211-2255-82f0
+
+Actual run48941261611/job150526537878/worker `e18f03d7f0dd441784fff76e864e0a0c4126fc1f` has independent PASS: unchanged reviewed reader `618dd344` passed all100 static sites and2,109 evaluated assertions, four stock stages, five strict compiler/fresh-kernel pairs, four exact types and eight named standard-axiom reports. Audit SHA256 is `d4fdb6669f15469693d07bec5094b5a2a02019ab4151c25926dd55a9637a0f0a`; all104 trusted bindings,242 checksummed results and255 original ZIP members are authenticated.
+
+This checkpoint preserves original artifact16603182564 losslessly as four consecutive raw parts of at most8MiB, total33,257,138 bytes /SHA256 `884bdff5556af892f2f648d1f0fd33e47b0bef4477b36962d0c446fa96a34aa1`. The exact97-file archive and its immutable manifest `ebf5ade0` retain77 original text files, complete member indexes/raw metadata/job log, original audit and detailed timing/object profiles. No compiled object is extracted locally. Upload preparation creates no persistent encoded copies of the binary parts.
+
+Keep `e107_full_packet_case255_chain_82f0` active until every archive binding and all four complete committed part blobs pass native readback and stream reassembly. Only then mark the narrow reduction00/reduction02/leaf05 scope PROVED/released. Root/quadrant/intermediate/leaf retain4/2/3/0 original range hypotheses; no full-990 or registered-root completion is asserted.
+
+The independently reviewed Cases373–375 workflow was separately activated after this actual independent Case255 PASS under the authorized scheduling overlap. Its exact worker is `0441ed776c053db294c617203e41fa13f69db518`, actual run48942979994/job150532116969/workflow450800285; native activation readback passed. It remains acceptance-pending. This archive-only checkpoint changes neither running gate nor any original/prototype source and creates no new run.
