@@ -412,3 +412,10 @@ This remains conditional shard acceptance. Every remaining shard and the fresh f
 At 2026-12-12T05:18:08.282506+00:00, independently authenticated original receipt ZIPs and complete member/source/runtime/object bindings are preserved for s13: 106 leaves, 120 strict/fresh-kernel pairs, 321 standard-axiom targets; s10: 106 leaves, 120 strict/fresh-kernel pairs, 321 standard-axiom targets. All thirteen shared foundation objects match durable s08 byte-for-byte and leaf sets are disjoint. Archived coverage is now 1588 of 1,694 leaves across 15 shards. Object ZIPs are streamed/hash-verified without local olean extraction; derived object sizes are not peak-memory claims.
 
 This remains conditional shard acceptance. Every remaining shard and the fresh final full donor/four-row contract are required. Full D1 Lean acceptance remains PENDING and registered E128 OPEN. No proof source, runtime, selector, workflow or operations lease changes. GPath adapter work remains separate under its exact branch-ledger claim, and the accepted Mesh scope remains released.
+
+
+### D1 shard receipts s15 archived — sess-20261211-2255-82f0
+
+At 2026-12-12T05:24:35.100174+00:00, independently authenticated original receipt ZIPs and complete member/source/runtime/object bindings are preserved for s15: 106 leaves, 120 strict/fresh-kernel pairs, 321 standard-axiom targets. All thirteen shared foundation objects match durable s08 byte-for-byte and leaf sets are disjoint. Archived coverage is now 1694 of 1,694 leaves across 16 shards. Object ZIPs are streamed/hash-verified without local olean extraction; derived object sizes are not peak-memory claims.
+
+This remains conditional shard acceptance. Every remaining shard and the fresh final full donor/four-row contract are required. Full D1 Lean acceptance remains PENDING and registered E128 OPEN. No proof source, runtime, selector, workflow or operations lease changes. GPath adapter work remains separate under its exact branch-ledger claim, and the accepted Mesh scope remains released.
