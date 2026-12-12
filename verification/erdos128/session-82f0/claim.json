@@ -58,7 +58,7 @@
     "3/8"
   ],
   "current_lean_candidate": "Compact generic Int certificate checker is primary; expanded q leaf3 mechanism authenticated; full2/5 Lean donor theorem pending",
-  "updated_at": "2026-12-12T02:13:58.007428+00:00",
+  "updated_at": "2026-12-12T02:16:27.014352+00:00",
   "first_lean_checkpoint": "a978d18a2919fe113ad9772cc9538ebdfa46c332",
   "active_5_14_verification": {
     "source_commit": "d3269698465fda3af863b68e7eef1db4b3a0fa01",
@@ -301,7 +301,7 @@
   "full_exact_rational_alpha": "2/5",
   "registered_target_status": "OPEN",
   "compact_prototype": {
-    "status": "STRICT_RETRY_IN_PROGRESS",
+    "status": "AUTHENTICATED_STRICT_LEAF3_FAILURE_REPAIR_PENDING",
     "scope": "Only q leaf3 at3/8, exact accepted literal statement with all20mask/heavy/sevenbranch premises",
     "source_manifest": "verification/erdos128/session-82f0/review/compact-checker/staging-manifest.json",
     "source_manifest_sha256": "f81db7c41b3b41dd525f9deab99e4a3ca3f489a2918f195cdfd274d85eb93727",
@@ -319,9 +319,11 @@
       "E128Session82f0.CompactSelection",
       "E128Session82f0.Compact.Algebra",
       "E128Session82f0.Compact.Capacity",
-      "E128Session82f0.Compact.Half"
+      "E128Session82f0.Compact.Half",
+      "E128Session82f0.Compact.Certificate",
+      "E128Session82f0.Compact.Data"
     ],
-    "failure": "Certificate line104 proof-local letI rejected by strict linter.style.haveILetI",
+    "failure": "Only Leaf3 bridge failed: sourceFacet requires noncomputable and finite List/Fin lookup normalization remains. Certificate and Data passed strict compile and fresh kernel.",
     "repair_manifest": "verification/erdos128/session-82f0/review/compact-checker/retry-04-staging-manifest.json",
     "repair_manifest_sha256": "34d65908eee5fb7cba07c57a68b62190b87417922a89dc41da89649c21c2dbdc",
     "all_statements_data_other_proofs_unchanged": true,
@@ -329,7 +331,9 @@
     "activation_commit": "4746b3b9e3a67e5e470d552e24253f1ac3f2ec46",
     "run_id": 48917288698,
     "request_sha256": "fe9e3496a4c208c189ae774680fa776ab6efcfcc752cf1a37ff02e722aa349e2",
-    "job_id": 150447350772
+    "job_id": 150447350772,
+    "failure_run": 48917288698,
+    "failure_verdict_sha256": "ccb792460a564c5d69dc595425b8f4a38670dcec925d337c97484cab7798f4ba"
   },
   "compact_universal_helpers": {
     "status": "SOURCE_REVIEWED_COMPILE_PENDING",
@@ -358,16 +362,16 @@
     ],
     "request_source_commit": "f9a7c568d8a1bb26b193644e2d844c10200d2fb3",
     "activated": true,
-    "domain_gate_status": "AUTHENTICATED_STRICT_FAILURE_NARROW_REPAIR_PENDING",
-    "domain_request_sha256": "8c549aaa13b53cfc1ac8670bc90f53fbe8435ff59635bd73487a0ffab9b6e195",
-    "domain_source_commit": "f9a7c568d8a1bb26b193644e2d844c10200d2fb3",
+    "domain_gate_status": "STRICT_RETRY_ACTIVATED_AWAITING_RUN",
+    "domain_request_sha256": "aba064acac3a3704dc7f943fec1322245b15b695b8cd938e5cad0bc1e08af70e",
+    "domain_source_commit": "8741c5cd2cdbbf5ac54ab8ef3ef84646c37d9437",
     "domain_core_hypothesis_explicit": true,
     "tree_gate_status": "FROZEN_INACTIVE",
     "activated_helpers": [
       "domain"
     ],
-    "domain_run_id": 48916649641,
-    "domain_activation_commit": "3f1b9a1598b99891e55f79cfea33d21af497fd84",
+    "domain_run_id": null,
+    "domain_activation_commit": null,
     "domain_previous_sha256": "9e823b6d2c3d9353409eb88ad246bd5952c8cf154588df4fcd6e8d1be0a1c411",
     "domain_failure_run": 48916649641,
     "domain_failure": "After seven strict compile and fresh-kernel passes, Domain failed only on one unused simp argument and two finite-successor normalization goals.",
@@ -375,7 +379,8 @@
     "domain_repair_receipt_sha256": "e60deccf1b82e0f96c36acf3358eb2ca9ab989f9a8c36a3241b722659cba380b",
     "domain_repair_lean_acceptance": false,
     "domain_failure_durable_archive": "verification/erdos128/session-82f0/harness/failures/48916649641/",
-    "domain_repair_independent_review": "verification/erdos128/session-82f0/review/compact-checker/domain-repair-01-independent-review.json"
+    "domain_repair_independent_review": "verification/erdos128/session-82f0/review/compact-checker/domain-repair-01-independent-review.json",
+    "domain_previous_activation_commit": "3f1b9a1598b99891e55f79cfea33d21af497fd84"
   },
   "basis_weight_encoding": {
     "status": "EXACT_REVERSIBLE_ENCODING_RESEARCH",
@@ -414,7 +419,14 @@
     "probe_completed": false,
     "final_receipt_available": false,
     "lean_acceptance": false,
-    "diagnosis": "Infrastructure interruption observed in run logs; no mathematical rejection or large-probe acceptance inferred."
+    "diagnosis": "Infrastructure interruption observed in run logs; no mathematical rejection or large-probe acceptance inferred.",
+    "durable_interruption_evidence": [
+      "verification/erdos128/session-82f0/harness/interruptions/48915044202/github-artifacts.json",
+      "verification/erdos128/session-82f0/harness/interruptions/48915044202/github-job.log",
+      "verification/erdos128/session-82f0/harness/interruptions/48915044202/github-jobs.json",
+      "verification/erdos128/session-82f0/harness/interruptions/48915044202/interruption-observation.json",
+      "verification/erdos128/session-82f0/harness/interruptions/48915044202/native-observations.jsonl"
+    ]
   },
   "reconstruction_leaf_adapter": {
     "path": "lemmas/E128Session82f0/Compact/Reconstruct.lean",
@@ -508,7 +520,8 @@
     "request_sha256": "f5373f9a6c3cb0a164c7e39f457face55b5c512a5ce152206296fc68a1745b6d",
     "run_id": 48917503976,
     "ordinary_kernel_evaluation": true,
-    "activation_commit": "a59fd8086ec4292e07f112de1aa7cf19c8f7d3d1"
+    "activation_commit": "a59fd8086ec4292e07f112de1aa7cf19c8f7d3d1",
+    "job_id": 150448080702
   },
   "numeric_encoding_research": {
     "status": "FROZEN_NUMERIC_SOURCE_DRAFT_UNCOMPILED_SHARED_POLICY_SCAN_ONLY",

@@ -424,3 +424,10 @@ The original Array arithmetic run `48915044202` was interrupted by runner shutdo
 
 
 The Domain failure packet now preserves all 111 original raw streams with the immutable source/request/runtime bindings and the seven completed compile/kernel pairs. A separate independent review confirms the exact three-line repair without changing the explicit universal core premise. The numeric streaming and colex variants are archived under their own staging manifests as parse-preflight research only; the earlier numeric payload and all frozen source snapshots are preserved unchanged. No full-tree runtime or stock acceptance is inferred.
+
+
+## Session 82f0: generic certificate/data pass and Domain retry
+
+Authenticated run `48917288698` passed seven strict compilations and seven fresh kernel checks, including `Compact.Certificate` and the concrete `Compact.Data`. The final `Compact.Leaf3` bridge alone failed on its real-valued facet definition and finite lookup normalization. Its original raw streams and exact source/request bindings are preserved; no endpoint, literal-contract or final named-axiom acceptance is claimed. The reviewer is repairing only that bridge.
+
+The independent Domain retry activates the three-line source repair frozen at `8741c5cd2cdbbf5ac54ab8ef3ef84646c37d9437`, request SHA256 `aba064acac3a3704dc7f943fec1322245b15b695b8cd938e5cad0bc1e08af70e`. Its literal guard is byte-identical and retains the universal full-2/5 core hypothesis. The unchanged Array probe is recorded only as interrupted, with no final artifact, and is not redispatched; the separate List comparison continues against its immutable source and identical literal oracle.
