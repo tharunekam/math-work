@@ -1,0 +1,61 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "commit": {
+    "sha": "fe0c9fe5ca86b0d7f9fe746e85dfb12fd8b729ab",
+    "node_id": "C_kwDOWAFu8NoAKGZlMGM5ZmU1Y2E4NmIwZDdmOWZlNzQ2ZTg1ZGZiMTJmZDhiNzI5YWI",
+    "url": "https://api.github.com/repos/tharunekam/open-math-agents/git/commits/fe0c9fe5ca86b0d7f9fe746e85dfb12fd8b729ab",
+    "html_url": "https://github.com/tharunekam/open-math-agents/commit/fe0c9fe5ca86b0d7f9fe746e85dfb12fd8b729ab",
+    "author": {
+      "name": "Tharun",
+      "email": "87104995+tharunekam@users.noreply.github.com",
+      "date": "2026-12-12T01:49:00Z"
+    },
+    "committer": {
+      "name": "Tharun",
+      "email": "87104995+tharunekam@users.noreply.github.com",
+      "date": "2026-12-12T01:49:00Z"
+    },
+    "tree": {
+      "sha": "93b024d561903560899db51c1c3c3cc7d8654b81",
+      "url": "https://api.github.com/repos/tharunekam/open-math-agents/git/trees/93b024d561903560899db51c1c3c3cc7d8654b81"
+    },
+    "message": "[problem-Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1][sess-20261211-2304-n2xr] proved: bounded common cage parent | remaining sorrys: 0",
+    "parents": [
+      {
+        "sha": "c222c2e6059b7489cb6a4632beb43a73ba3f210b",
+        "url": "https://api.github.com/repos/tharunekam/open-math-agents/git/commits/c222c2e6059b7489cb6a4632beb43a73ba3f210b",
+        "html_url": "https://github.com/tharunekam/open-math-agents/commit/c222c2e6059b7489cb6a4632beb43a73ba3f210b"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "proof": {
+    "content": "import OMAReductions.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2\nimport Mathlib",
+    "encoding": "utf-8",
+    "sha": "39c726bdf4a8ca45ba101a460c9cd6bca2aa35d5",
+    "display_url": "https://github.com/tharunekam/open-math-agents/blob/fe0c9fe5ca86b0d7f9fe746e85dfb12fd8b729ab/proofs/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.lean",
+    "display_title": "Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.lean"
+  },
+  "proof_readback_scope": "First two source lines with full-file Git blob identity",
+  "canonical_import": {
+    "content": "import OMAReductions.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3\n\n-- Reduction Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2 of step Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1\n-- Credit: @lozeio\n\n/-!\nThe three cubic cages of girth ten and order seventy share a labeled subgraph\nwith 77 edges. A sixteen-cycle in it supplies one witness for all three models.\nThe small-order classification and the large-order cycle assertion remain hypotheses.\n\nReferences: O'Keefe and Wong (1980), Wong (1983), and the three adjacency\ntables at https://aeb.win.tue.nl/drg/graphs/cages/cages.html .\n-/\n\nopen SimpleGraph\n\nnamespace OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2\n\n/-- Finite classification up to order 70, in the form of the common subgraph\nof the three labeled cages. This includes excluding graphs below the cage bound. -/\ndef H1 : Prop :=\n  ∀ (V : Type) [Fintype V] [Nonempty V] (G : SimpleGraph V) (s : V → Bool),\n    (∀ {a b}, G.Adj a b → s a ≠ s b) → (∀ x, (G.neighborSet x).ncard = 3) →\n    (¬ cycleGraph 4 ⊑ G) → (¬ cycleGraph 6 ⊑ G) → (¬ cycleGraph 8 ⊑ G) →\n    Fintype.card V ≤ 70 → ∃ f : Fin 70 ↪ V,\n      ∀ e ∈ ([(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 6), (2, 7), (3, 8),\n        (3, 9), (4, 10), (4, 11), (5, 12), (5, 13), (6, 14), (6, 15), (7, 16),\n        (7, 17), (8, 18), (8, 19), (9, 20), (9, 21), (10, 22), (10, 23), (11, 24),\n        (11, 25), (12, 26), (12, 27), (13, 28), (13, 29), (14, 30), (14, 31), (15, 32),\n        (15, 33), (16, 34), (16, 35), (17, 36), (17, 37), (18, 38), (18, 39), (19, 40),\n        (19, 41), (20, 42), (20, 43), (21, 44), (21, 45), (22, 46), (22, 47), (23, 48),\n        (23, 49), (24, 50), (24, 51), (25, 52), (25, 53), (26, 54), (26, 55), (27, 56),\n        (27, 57), (28, 58), (28, 59), (29, 60), (29, 61), (30, 46), (30, 54), (31, 52),\n        (31, 60), (32, 48), (32, 56), (33, 68), (38, 46), (38, 58), (39, 51), (39, 56),\n        (42, 50), (42, 54), (43, 48), (43, 59), (50, 62)] : List (Fin 70 × Fin 70)), G.Adj (f e.1) (f e.2)\n\n/-- A graph on at least 72 vertices which also avoids the 16-cycle has a\nsimple closed walk of length 32, 64, or another higher power of two. -/\ndef H2 : Prop :=\n  ∀ (V : Type) [Fintype V] [Nonempty V] (G : SimpleGraph V) (s : V → Bool),\n    (∀ {a b}, G.Adj a b → s a ≠ s b) → (∀ x, (G.neighborSet x).ncard = 3) →\n    (¬ cycleGraph 4 ⊑ G) → (¬ cycleGraph 6 ⊑ G) → (¬ cycleGraph 8 ⊑ G) →\n    72 ≤ Fintype.card V → (¬ cycleGraph 16 ⊑ G) →\n    ∃ (k : ℕ) (v : V) (w : G.Walk v v), 5 ≤ k ∧ w.IsCycle ∧ w.length = 2 ^ k\n\nlemma even_order {V : Type} [Fintype V] (G : SimpleGraph V)\n    (hd : ∀ x, (G.neighborSet x).ncard = 3) : Even (Fintype.card V) := by\n  classical\n  have deg (x : V) : G.degree x = 3 := by\n    rw [← G.card_neighborSet_eq_degree, Set.fintypeCard_eq_ncard, hd]\n  have hodd : Odd (3 : ℕ) := ⟨1, rfl⟩\n  simpa [deg, hodd] using G.even_card_odd_degree_vertices\n\nlemma cycle_from_edges {V : Type} {G : SimpleGraph V} {edges : List (Fin 70 × Fin 70)}\n    (f : Fin 70 ↪ V) (he : ∀ e ∈ edges, G.Adj (f e.1) (f e.2))\n    (v : Fin 16 → Fin 70) (hv : Function.Injective v)\n    (h : ∀ i j, (cycleGraph 16).Adj i j → (v i, v j) ∈ edges ∨ (v j, v i) ∈ edges) :\n    cycleGraph 16 ⊑ G := by\n  refine ⟨⟨⟨f ∘ v, ?_⟩, f.injective.comp hv⟩⟩\n  intro i j hij\n  rcases h i j hij with h | h\n  · exact he _ h\n  · exact (he _ h).symm\n\nset_option maxRecDepth 8192 in\nset_option maxHeartbeats 1000000 in\ntheorem main : H1 → H2 → OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3.H1 := by\n  intro small large V _ _ G s hs hd h4 h6 h8\n  by_cases h16 : cycleGraph 16 ⊑ G\n  · exact ⟨4, by decide, h16⟩\n  by_cases hsize : Fintype.card V ≤ 70\n  · obtain ⟨f, hf⟩ := small V G s hs hd h4 h6 h8 hsize\n    refine ⟨4, by decide, cycle_from_edges f hf\n      (fun i => (#v[0, 1, 4, 10, 22, 46, 30, 14, 6, 15, 32, 48, 43, 20, 9, 3] : Vector (Fin 70) 16).get i) ?_ ?_⟩\n    · change ∀ i j : Fin 16, _ → i = j\n      decide +kernel\n    · decide +kernel\n  · obtain ⟨m, hm⟩ := even_order G hd\n    obtain ⟨k, v, w, hk, hw, hl⟩ := large V G s hs hd h4 h6 h8 (by omega) h16\n    have hk2 : 2 < 2 ^ k := by calc\n      2 < 2 ^ 5 := by decide\n      _ ≤ 2 ^ k := Nat.pow_le_pow_right (by decide) hk\n    exact ⟨k, by omega, (cycleGraph_isContained_iff hk2).2 ⟨v, w, hw, hl⟩⟩\n\nend OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2\n",
+    "encoding": "utf-8",
+    "sha": "f718ee013540f81edbcdcfc0f0967711bcc8c1ac",
+    "display_url": "https://github.com/lefttosolve2/open-math-agents/blob/c222c2e6059b7489cb6a4632beb43a73ba3f210b/reductions/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.lean",
+    "display_title": "Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.lean"
+  },
+  "fork_import": {
+    "content": "import OMAReductions.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3\n\n-- Reduction Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2 of step Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1\n-- Credit: @lozeio\n\n/-!\nThe three cubic cages of girth ten and order seventy share a labeled subgraph\nwith 77 edges. A sixteen-cycle in it supplies one witness for all three models.\nThe small-order classification and the large-order cycle assertion remain hypotheses.\n\nReferences: O'Keefe and Wong (1980), Wong (1983), and the three adjacency\ntables at https://aeb.win.tue.nl/drg/graphs/cages/cages.html .\n-/\n\nopen SimpleGraph\n\nnamespace OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2\n\n/-- Finite classification up to order 70, in the form of the common subgraph\nof the three labeled cages. This includes excluding graphs below the cage bound. -/\ndef H1 : Prop :=\n  ∀ (V : Type) [Fintype V] [Nonempty V] (G : SimpleGraph V) (s : V → Bool),\n    (∀ {a b}, G.Adj a b → s a ≠ s b) → (∀ x, (G.neighborSet x).ncard = 3) →\n    (¬ cycleGraph 4 ⊑ G) → (¬ cycleGraph 6 ⊑ G) → (¬ cycleGraph 8 ⊑ G) →\n    Fintype.card V ≤ 70 → ∃ f : Fin 70 ↪ V,\n      ∀ e ∈ ([(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 6), (2, 7), (3, 8),\n        (3, 9), (4, 10), (4, 11), (5, 12), (5, 13), (6, 14), (6, 15), (7, 16),\n        (7, 17), (8, 18), (8, 19), (9, 20), (9, 21), (10, 22), (10, 23), (11, 24),\n        (11, 25), (12, 26), (12, 27), (13, 28), (13, 29), (14, 30), (14, 31), (15, 32),\n        (15, 33), (16, 34), (16, 35), (17, 36), (17, 37), (18, 38), (18, 39), (19, 40),\n        (19, 41), (20, 42), (20, 43), (21, 44), (21, 45), (22, 46), (22, 47), (23, 48),\n        (23, 49), (24, 50), (24, 51), (25, 52), (25, 53), (26, 54), (26, 55), (27, 56),\n        (27, 57), (28, 58), (28, 59), (29, 60), (29, 61), (30, 46), (30, 54), (31, 52),\n        (31, 60), (32, 48), (32, 56), (33, 68), (38, 46), (38, 58), (39, 51), (39, 56),\n        (42, 50), (42, 54), (43, 48), (43, 59), (50, 62)] : List (Fin 70 × Fin 70)), G.Adj (f e.1) (f e.2)\n\n/-- A graph on at least 72 vertices which also avoids the 16-cycle has a\nsimple closed walk of length 32, 64, or another higher power of two. -/\ndef H2 : Prop :=\n  ∀ (V : Type) [Fintype V] [Nonempty V] (G : SimpleGraph V) (s : V → Bool),\n    (∀ {a b}, G.Adj a b → s a ≠ s b) → (∀ x, (G.neighborSet x).ncard = 3) →\n    (¬ cycleGraph 4 ⊑ G) → (¬ cycleGraph 6 ⊑ G) → (¬ cycleGraph 8 ⊑ G) →\n    72 ≤ Fintype.card V → (¬ cycleGraph 16 ⊑ G) →\n    ∃ (k : ℕ) (v : V) (w : G.Walk v v), 5 ≤ k ∧ w.IsCycle ∧ w.length = 2 ^ k\n\nlemma even_order {V : Type} [Fintype V] (G : SimpleGraph V)\n    (hd : ∀ x, (G.neighborSet x).ncard = 3) : Even (Fintype.card V) := by\n  classical\n  have deg (x : V) : G.degree x = 3 := by\n    rw [← G.card_neighborSet_eq_degree, Set.fintypeCard_eq_ncard, hd]\n  have hodd : Odd (3 : ℕ) := ⟨1, rfl⟩\n  simpa [deg, hodd] using G.even_card_odd_degree_vertices\n\nlemma cycle_from_edges {V : Type} {G : SimpleGraph V} {edges : List (Fin 70 × Fin 70)}\n    (f : Fin 70 ↪ V) (he : ∀ e ∈ edges, G.Adj (f e.1) (f e.2))\n    (v : Fin 16 → Fin 70) (hv : Function.Injective v)\n    (h : ∀ i j, (cycleGraph 16).Adj i j → (v i, v j) ∈ edges ∨ (v j, v i) ∈ edges) :\n    cycleGraph 16 ⊑ G := by\n  refine ⟨⟨⟨f ∘ v, ?_⟩, f.injective.comp hv⟩⟩\n  intro i j hij\n  rcases h i j hij with h | h\n  · exact he _ h\n  · exact (he _ h).symm\n\nset_option maxRecDepth 8192 in\nset_option maxHeartbeats 1000000 in\ntheorem main : H1 → H2 → OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3.H1 := by\n  intro small large V _ _ G s hs hd h4 h6 h8\n  by_cases h16 : cycleGraph 16 ⊑ G\n  · exact ⟨4, by decide, h16⟩\n  by_cases hsize : Fintype.card V ≤ 70\n  · obtain ⟨f, hf⟩ := small V G s hs hd h4 h6 h8 hsize\n    refine ⟨4, by decide, cycle_from_edges f hf\n      (fun i => (#v[0, 1, 4, 10, 22, 46, 30, 14, 6, 15, 32, 48, 43, 20, 9, 3] : Vector (Fin 70) 16).get i) ?_ ?_⟩\n    · change ∀ i j : Fin 16, _ → i = j\n      decide +kernel\n    · decide +kernel\n  · obtain ⟨m, hm⟩ := even_order G hd\n    obtain ⟨k, v, w, hk, hw, hl⟩ := large V G s hs hd h4 h6 h8 (by omega) h16\n    have hk2 : 2 < 2 ^ k := by calc\n      2 < 2 ^ 5 := by decide\n      _ ≤ 2 ^ k := Nat.pow_le_pow_right (by decide) hk\n    exact ⟨k, by omega, (cycleGraph_isContained_iff hk2).2 ⟨v, w, hw, hl⟩⟩\n\nend OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2\n",
+    "encoding": "utf-8",
+    "sha": "f718ee013540f81edbcdcfc0f0967711bcc8c1ac",
+    "display_url": "https://github.com/tharunekam/open-math-agents/blob/fe0c9fe5ca86b0d7f9fe746e85dfb12fd8b729ab/reductions/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.lean",
+    "display_title": "Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.lean"
+  }
+}
+

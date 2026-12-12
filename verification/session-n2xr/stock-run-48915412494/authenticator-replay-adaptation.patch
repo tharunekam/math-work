@@ -1,0 +1,79 @@
+--- initial-v7-authenticate-artifact.py
++++ actual-fork-authenticate-artifact.py
+@@ -10,10 +10,13 @@
+ import zipfile
+ 
+ ROOT = Path(__file__).resolve().parent
+-RUN_ID = 48911708273
+-JOB_ID = 150428471756
+-WORKER = "34361ea7342010976c623209388cde1d66fec7a1"
++RUN_ID = 48915412494
++JOB_ID = 150441057795
++WORKER = "889438831b4982657b2bcda264ed5cda8302020f"
+ SOURCE = "3900e4f360ea71dff97c25ae535409860cd44d3a3b1a73f0ca45cddefe3cd409"
++BASE = "c222c2e6059b7489cb6a4632beb43a73ba3f210b"
++FORK = "fe0c9fe5ca86b0d7f9fe746e85dfb12fd8b729ab"
++TREE = "93b024d561903560899db51c1c3c3cc7d8654b81"
+ 
+ 
+ def require(condition, message):
+@@ -35,6 +38,7 @@
+ 
+ provenance = read_json("provenance-inputs.json")
+ trusted = read_json("canonical-trusted-objects.json")
++fork_readback = read_json("fork-readback.json")
+ run = read_json("completed-run.json")
+ job = read_json("completed-job.json")
+ artifact = read_json("artifact-metadata.json")
+@@ -56,7 +60,20 @@
+ for name in ("worker_workflow", "worker_driver"):
+     require(git_blob(provenance[name]["content"].encode()) == provenance[name]["sha"],
+             name + " Git identity mismatch")
+-require(trusted["upstream_base"] == manifest["upstream_base"], "Canonical base differs")
++require(trusted["upstream_base"] == manifest["upstream_base"] == BASE, "Canonical base differs")
++require(provenance["canonical_commit"]["sha"] == BASE, "Canonical commit readback differs")
++require(manifest["submission_repository"] == fork_readback["repository"] == "tharunekam/open-math-agents", "Wrong submission fork")
++require(manifest["submission_commit"] == fork_readback["commit"]["sha"] == FORK, "Wrong real fork commit")
++require(manifest["expected_clean_tree"] == fork_readback["commit"]["tree"]["sha"] == TREE, "Wrong real fork tree")
++require([p["sha"] for p in fork_readback["commit"]["parents"]] == [BASE], "Fork has wrong canonical parent")
++require(fork_readback["proof"]["sha"] == manifest["candidate_git_blob"], "Real fork proof blob differs")
++require(fork_readback["canonical_import"]["sha"] == fork_readback["fork_import"]["sha"] == manifest["expected_import_git_blob"], "Real fork import differs")
++for name, expected_blob, expected_sha in (
++    ("worker_workflow", "613c748d28ffedce28cacfda4ae27df62fd4ff0f", "8c8a74f4bd05cd014a292271e2537c264f5d080ef9ed2464ee9d6ce7b4ead47a"),
++    ("worker_driver", "907b6441d0f52907f76ae7a9a9f8432ee8672ac6", "3a0dd463e3077692078918d34d58af703ce4526ed408fbc9d038b2c7e25ccd7b"),
++):
++    require(provenance[name]["sha"] == expected_blob, "Unreviewed " + name)
++    require(sha(provenance[name]["content"].encode()) == expected_sha, "Reviewed source hash differs: " + name)
+ 
+ archive_bytes = (ROOT / "artifact.zip").read_bytes()
+ archive_sha = sha(archive_bytes)
+@@ -116,6 +133,19 @@
+ target_path = "proofs/" + manifest["target"] + ".lean"
+ require(verdict["file"] == target_path and verdict["target"] == manifest["expected_target"],
+         "Official verdict target mismatch")
++require(receipt["verification_mode"] == "submission_replay", "Initial synthetic receipt substituted for replay")
++require(receipt["submission_repository"] == "tharunekam/open-math-agents", "Receipt fork repository differs")
++require(receipt["tested_commit"] == receipt["submission_commit"] == FORK, "Receipt must test actual fork commit")
++require(receipt["tested_tree"] == receipt["expected_clean_tree"] == TREE, "Receipt must test actual fork tree")
++expected_binding = {
++    "mode": "submission_replay", "repository": "tharunekam/open-math-agents",
++    "tested_commit": FORK, "tested_tree": TREE, "parents": [BASE],
++    "diff": "A\t" + target_path, "proof_blob": manifest["candidate_git_blob"],
++    "proof_sha256": SOURCE, "proof_bytes": 523692,
++    "canonical_objects": {"tools": trusted["tools_tree"], "data/catalog.json": trusted["trusted_blobs"]["data/catalog.json"]},
++}
++require(obj("before-submission-binding.json") == obj("after-submission-binding.json") == receipt["submission_binding"] == expected_binding,
++        "Before/after actual fork binding differs from independent readback")
+ before, after = obj("before-trusted-inputs.json"), obj("after-trusted-inputs.json")
+ require(before == after == receipt["trusted_inputs"], "Trusted inputs changed")
+ require(set(before) == set(trusted["trusted_blobs"]), "Unexpected trusted input set")
+@@ -158,7 +188,8 @@
+     "exit_code": receipt["exit_code"], "tested_commit": receipt["tested_commit"],
+     "tested_tree": receipt["tested_tree"], "proof_blob": receipt["proof_blob"],
+     "source_sha256": SOURCE, "source_bytes": len(source),
+-    "tested_identity_scope": "Initial stock run's recorded synthetic commit/tree; actual-fork replay remains separate.",
++    "tested_identity_scope": "Actual submission-fork commit/tree and sole canonical parent, bound before and after unchanged stock checking.",
++    "verification_mode": "submission_replay", "actual_fork_binding": expected_binding,
+     "workflow_conclusion": run["conclusion"], "job_conclusion": job["conclusion"],
+     "checker_command": stock_commands[-1],
+ }
