@@ -1,0 +1,294 @@
+{
+  "schema": "erdos1191-low-annular-source-review-v1",
+  "reviewed_at_utc": "2026-12-12T00:18:06.427175+00:00",
+  "session_id": "sess-20261211-2239-0366",
+  "reviewer": "/root/audit_swarm",
+  "status": "APPROVED_SOURCE_REVIEW_COMPILATION_PENDING",
+  "claim_commit": "d9df9273dce5cdb52f468f8dabfc4703e40cdf7a",
+  "frozen_original_dependencies_commit": "bccc97daeb2c9bc529e2fe638d33ba4eb2d49959",
+  "source_lookup_mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sources": [
+    {
+      "path": "lemmas/LowAnnularWeightBridge0366.lean",
+      "bytes": 8075,
+      "sha256": "4f381c3d8c06b3ce54fd560203965bde766e40feae916733bc48c9f0e886e460",
+      "namespace": "LowAnnularWeightBridge0366",
+      "public_declarations": [
+        {
+          "name": "LowAnnularWeightBridge0366.annulus",
+          "kind": "def",
+          "line": 25,
+          "header": "noncomputable def annulus (b : ℕ → ℕ) (i j : ℕ) : Finset ℕ",
+          "header_sha256": "ff124d3805416f48084b6b4f4649e5b26e9a9de023114c2ad5171f60c30d6bd6"
+        },
+        {
+          "name": "LowAnnularWeightBridge0366.prefixMass",
+          "kind": "def",
+          "line": 29,
+          "header": "noncomputable def prefixMass (b : ℕ → ℕ) (i j K : ℕ) : ℕ",
+          "header_sha256": "f06dc5d69dd675c05acd0004c168a8ae2aef79a85352cbc65509a8ba6d539cf2"
+        },
+        {
+          "name": "LowAnnularWeightBridge0366.proxyMass",
+          "kind": "def",
+          "line": 33,
+          "header": "noncomputable def proxyMass (b : ℕ → ℕ) (i j K : ℕ) : ℕ",
+          "header_sha256": "7661288c3cd66182b175ecda461bb2f1fadd6cfcd481972ac56c235536d29280"
+        },
+        {
+          "name": "LowAnnularWeightBridge0366.annular_prefix_le_proxy",
+          "kind": "theorem",
+          "line": 132,
+          "header": "theorem annular_prefix_le_proxy (b : ℕ → ℕ) (i j K : ℕ)\n    (hij : i ≤ j) (hjK : j ≤ K) :\n    prefixMass b i j K ≤\n      2 * proxyMass b i j K + 2 ^ (K - i) * count b i",
+          "header_sha256": "19ebe1183265ae4b09ab5667865b3faf86df27df4c29007dc533bfd7a1f0c184"
+        },
+        {
+          "name": "LowAnnularWeightBridge0366.annular_prefix_le_corrected_proxy",
+          "kind": "theorem",
+          "line": 175,
+          "header": "theorem annular_prefix_le_corrected_proxy (b : ℕ → ℕ) (code : Consistent b)\n    (i j K : ℕ) (hij : i ≤ j) (hjK : j ≤ K) :\n    prefixMass b i j K ≤ 2 * (proxyMass b i j K + 2 ^ K)",
+          "header_sha256": "c249bc146a710844d6f7bf80900d7cf34719b580a410b327a08706b26a83aa66"
+        }
+      ],
+      "private_theorem_count": 5,
+      "set_options": [
+        "set_option autoImplicit false",
+        "set_option relaxedAutoImplicit false"
+      ],
+      "forbidden_proof_tokens_found": []
+    },
+    {
+      "path": "lemmas/LowAnnularProxyMass0366.lean",
+      "bytes": 8491,
+      "sha256": "cb8a5617aafce3f8f95593492024173bdc60f7a2c8ca24e51bf879ace8a448df",
+      "namespace": "LowAnnularProxyMass0366",
+      "public_declarations": [
+        {
+          "name": "LowAnnularProxyMass0366.low_annular_proxy_mass_with_correction",
+          "kind": "theorem",
+          "line": 124,
+          "header": "theorem low_annular_proxy_mass_with_correction (b : ℕ → ℕ)\n    (code : Erdos1191.EndpointTriangle.Consistent b) (m i j K : ℕ)\n    (hij : i ≤ j) (hjK : j ≤ K)\n    (lower : ∀ t, i ≤ t → t < j →\n      (4 : ℕ) ^ t ≤ m * Erdos1191.EndpointTriangle.value b ((4 : ℕ) ^ t)) :\n    (j - i) ^ 2 * (4 : ℕ) ^ K ≤\n      16672 * m ^ 2 * j *\n        (LowAnnularWeightBridge0366.proxyMass b i j K + (2 : ℕ) ^ K) ^ 2",
+          "header_sha256": "ea3d57c0ad37f735e64aaf3acddf3bd1f39172024d313e3645d03794d49bc51d"
+        },
+        {
+          "name": "LowAnnularProxyMass0366.low_annular_proxy_mass",
+          "kind": "theorem",
+          "line": 156,
+          "header": "theorem low_annular_proxy_mass (b : ℕ → ℕ)\n    (code : Erdos1191.EndpointTriangle.Consistent b) (m i j K : ℕ)\n    (hij : i ≤ j) (hjK : j ≤ K)\n    (lower : ∀ t, i ≤ t → t < j →\n      (4 : ℕ) ^ t ≤ m * Erdos1191.EndpointTriangle.value b ((4 : ℕ) ^ t))\n    (hwide : 66688 * m ^ 2 * j ≤ (j - i) ^ 2) :\n    (j - i) ^ 2 * (4 : ℕ) ^ K ≤\n      66688 * m ^ 2 * j * (LowAnnularWeightBridge0366.proxyMass b i j K) ^ 2",
+          "header_sha256": "765c31970dce62c4bb20aecde462cdcbacc1f80184b11dde29bc067f4289418b"
+        }
+      ],
+      "private_theorem_count": 4,
+      "set_options": [
+        "set_option autoImplicit false",
+        "set_option relaxedAutoImplicit false"
+      ],
+      "forbidden_proof_tokens_found": []
+    },
+    {
+      "path": "verification/erdos1191/low-annular/session-0366/ExpectedTypes.lean",
+      "bytes": 3862,
+      "sha256": "877a453df8c6ce51a91bae6556b7524e4248055e1a49f24043c3d7be1c750a40",
+      "namespace": "LowAnnularExpectedTypes0366",
+      "public_declarations": [
+        {
+          "name": "LowAnnularExpectedTypes0366.annulus_definition",
+          "kind": "theorem",
+          "line": 17,
+          "header": "theorem annulus_definition (b : ℕ → ℕ) (i j : ℕ) :\n    LowAnnularWeightBridge0366.annulus b i j =\n      (Erdos1191.EndpointTriangle.markPrefix b ((4 : ℕ) ^ j)).filter\n        (fun a => (4 : ℕ) ^ i < a)",
+          "header_sha256": "f1fab2d56e8af8e5554a553f0547eb8a044bf4b1b10f895df8235a19fb028cc0"
+        },
+        {
+          "name": "LowAnnularExpectedTypes0366.prefixMass_definition",
+          "kind": "theorem",
+          "line": 22,
+          "header": "theorem prefixMass_definition (b : ℕ → ℕ) (i j K : ℕ) :\n    LowAnnularWeightBridge0366.prefixMass b i j K =\n      ∑ t ∈ Finset.Ico i j, (2 : ℕ) ^ (K - (t + 1)) *\n        (Erdos1191.EndpointTriangle.markPrefix b ((4 : ℕ) ^ (t + 1))).card",
+          "header_sha256": "eed6ce8376f3e6acd4b0824824da9b574c04a3afbcd81976195df3dbed4b0a3a"
+        },
+        {
+          "name": "LowAnnularExpectedTypes0366.proxyMass_definition",
+          "kind": "theorem",
+          "line": 27,
+          "header": "theorem proxyMass_definition (b : ℕ → ℕ) (i j K : ℕ) :\n    LowAnnularWeightBridge0366.proxyMass b i j K =\n      ∑ a ∈ (Erdos1191.EndpointTriangle.markPrefix b ((4 : ℕ) ^ j)).filter\n        (fun a => (4 : ℕ) ^ i < a),\n        AssignedProxyWeightCCA8.proxyWeight ((2 : ℕ) ^ K) a",
+          "header_sha256": "268058dae3890c51c4382a0e026046602da044e6e7751e10b33fd4d71ebc72b4"
+        },
+        {
+          "name": "LowAnnularExpectedTypes0366.annular_prefix_le_proxy",
+          "kind": "theorem",
+          "line": 33,
+          "header": "theorem annular_prefix_le_proxy (b : ℕ → ℕ) (i j K : ℕ)\n    (hij : i ≤ j) (hjK : j ≤ K) :\n    (∑ t ∈ Finset.Ico i j, (2 : ℕ) ^ (K - (t + 1)) *\n      (Erdos1191.EndpointTriangle.markPrefix b ((4 : ℕ) ^ (t + 1))).card) ≤\n      2 * (∑ a ∈ (Erdos1191.EndpointTriangle.markPrefix b ((4 : ℕ) ^ j)).filter\n        (fun a => (4 : ℕ) ^ i < a),\n        AssignedProxyWeightCCA8.proxyWeight ((2 : ℕ) ^ K) a) +\n      (2 : ℕ) ^ (K - i) *\n        (Erdos1191.EndpointTriangle.markPrefix b ((4 : ℕ) ^ i)).card",
+          "header_sha256": "716dd4dcc976356b2c0b9fb9bcfb7903c061737cbdcb2da29619e626ed5455c7"
+        },
+        {
+          "name": "LowAnnularExpectedTypes0366.annular_prefix_le_corrected_proxy",
+          "kind": "theorem",
+          "line": 44,
+          "header": "theorem annular_prefix_le_corrected_proxy (b : ℕ → ℕ)\n    (code : Erdos1191.EndpointTriangle.Consistent b) (i j K : ℕ)\n    (hij : i ≤ j) (hjK : j ≤ K) :\n    (∑ t ∈ Finset.Ico i j, (2 : ℕ) ^ (K - (t + 1)) *\n      (Erdos1191.EndpointTriangle.markPrefix b ((4 : ℕ) ^ (t + 1))).card) ≤\n      2 * ((∑ a ∈ (Erdos1191.EndpointTriangle.markPrefix b ((4 : ℕ) ^ j)).filter\n        (fun a => (4 : ℕ) ^ i < a),\n        AssignedProxyWeightCCA8.proxyWeight ((2 : ℕ) ^ K) a) + (2 : ℕ) ^ K)",
+          "header_sha256": "133ab3772beb3aebc8e7ba9acb619d1d3954145d1d2f0cdb5996b46edabf7e3a"
+        },
+        {
+          "name": "LowAnnularExpectedTypes0366.low_annular_proxy_mass_with_correction",
+          "kind": "theorem",
+          "line": 54,
+          "header": "theorem low_annular_proxy_mass_with_correction (b : ℕ → ℕ)\n    (code : Erdos1191.EndpointTriangle.Consistent b) (m i j K : ℕ)\n    (hij : i ≤ j) (hjK : j ≤ K)\n    (lower : ∀ t, i ≤ t → t < j →\n      (4 : ℕ) ^ t ≤ m * Erdos1191.EndpointTriangle.value b ((4 : ℕ) ^ t)) :\n    (j - i) ^ 2 * (4 : ℕ) ^ K ≤\n      16672 * m ^ 2 * j *\n        ((∑ a ∈ (Erdos1191.EndpointTriangle.markPrefix b ((4 : ℕ) ^ j)).filter\n          (fun a => (4 : ℕ) ^ i < a),\n          AssignedProxyWeightCCA8.proxyWeight ((2 : ℕ) ^ K) a) + (2 : ℕ) ^ K) ^ 2",
+          "header_sha256": "f24f011fe827e024948e44fe8243a4c8d14ab588316f9906fb255211b1a2dbb9"
+        },
+        {
+          "name": "LowAnnularExpectedTypes0366.low_annular_proxy_mass",
+          "kind": "theorem",
+          "line": 67,
+          "header": "theorem low_annular_proxy_mass (b : ℕ → ℕ)\n    (code : Erdos1191.EndpointTriangle.Consistent b) (m i j K : ℕ)\n    (hij : i ≤ j) (hjK : j ≤ K)\n    (lower : ∀ t, i ≤ t → t < j →\n      (4 : ℕ) ^ t ≤ m * Erdos1191.EndpointTriangle.value b ((4 : ℕ) ^ t))\n    (hwide : 66688 * m ^ 2 * j ≤ (j - i) ^ 2) :\n    (j - i) ^ 2 * (4 : ℕ) ^ K ≤\n      66688 * m ^ 2 * j *\n        (∑ a ∈ (Erdos1191.EndpointTriangle.markPrefix b ((4 : ℕ) ^ j)).filter\n          (fun a => (4 : ℕ) ^ i < a),\n          AssignedProxyWeightCCA8.proxyWeight ((2 : ℕ) ^ K) a) ^ 2",
+          "header_sha256": "d464b97e2033bd6579cc8fa13e1a85bec324aefce81a57f4b55dc8401606969f"
+        }
+      ],
+      "private_theorem_count": 0,
+      "set_options": [
+        "set_option autoImplicit false",
+        "set_option relaxedAutoImplicit false"
+      ],
+      "forbidden_proof_tokens_found": []
+    }
+  ],
+  "frozen_dependencies": [
+    {
+      "path": "research/math-fleet/workers/w9061606/h2-dyadic/EndpointTriangle.lean",
+      "frozen_commit": "bccc97daeb2c9bc529e2fe638d33ba4eb2d49959",
+      "git_blob": "5f1e4a73b9aecc8fdf149ad0864a5e474a2a5ccc",
+      "bytes": 9340,
+      "sha256": "18fc7a701616e0dda65c2ca1f7e7e9af65d7d18d1ba824183d7617aa9fac0014",
+      "inspected_from_git_without_edits": true
+    },
+    {
+      "path": "research/math-fleet/workers/w9061606/h2-dyadic/DyadicMass.lean",
+      "frozen_commit": "bccc97daeb2c9bc529e2fe638d33ba4eb2d49959",
+      "git_blob": "313a27a29077658072a0f53e4759ecaed9c0b321",
+      "bytes": 3636,
+      "sha256": "7e2b2478e55fc455f0efba657f6956e31724a41c27849f4051586b4cc835c085",
+      "inspected_from_git_without_edits": true
+    },
+    {
+      "path": "research/math-fleet/workers/w9061606/h2-dyadic/EndpointScale.lean",
+      "frozen_commit": "bccc97daeb2c9bc529e2fe638d33ba4eb2d49959",
+      "git_blob": "ba799e3a3aff6af25f7a971c8248b9297467cd36",
+      "bytes": 2990,
+      "sha256": "988f1bc0eddab65f4a377cbf39c75c8222ef3284166cd722cd599171cd9d2ed5",
+      "inspected_from_git_without_edits": true
+    },
+    {
+      "path": "research/math-fleet/workers/w9061606/h2-dyadic/CodeEnergy.lean",
+      "frozen_commit": "bccc97daeb2c9bc529e2fe638d33ba4eb2d49959",
+      "git_blob": "7deaab874052a9207b7889246c068af268102535",
+      "bytes": 6499,
+      "sha256": "28f758a5514d6a3e5144f44c0d9392571e4c1bd3bfd83012ebba3f82ea36d16a",
+      "inspected_from_git_without_edits": true
+    },
+    {
+      "path": "research/math-fleet/workers/w9061606/h2-dyadic/prepare_weight_input.py",
+      "frozen_commit": "bccc97daeb2c9bc529e2fe638d33ba4eb2d49959",
+      "git_blob": "27bf50528a6a82e3c46132a9adcbe63c876938f8",
+      "bytes": 1404,
+      "sha256": "c307b4734bcf5ab741700f2d872483e82aeab9d9533d48f8b7222001e263aa89",
+      "inspected_from_git_without_edits": true
+    },
+    {
+      "path": "lemmas/EndpointGapInvolution3727.lean",
+      "frozen_commit": "bccc97daeb2c9bc529e2fe638d33ba4eb2d49959",
+      "git_blob": "cf537c7e3fbb31cda12da4b3aa2acfbdeccd1041",
+      "bytes": 10869,
+      "sha256": "0f48e553e4c1a00df87992baa2d13d3cf232cd2769f83ab2105f0e2429e87c7c",
+      "inspected_from_git_without_edits": true
+    },
+    {
+      "path": "lemmas/AssignedHorizonWeightCCA8.lean",
+      "frozen_commit": "bccc97daeb2c9bc529e2fe638d33ba4eb2d49959",
+      "git_blob": "9f89a1deca008a93842784388a1fd9c37f3503fd",
+      "bytes": 2732,
+      "sha256": "fa497dac4f1d3fa0be4c0a907db9287aad03dc1d2ad549768215c1475249be4d",
+      "inspected_from_git_without_edits": true
+    },
+    {
+      "path": "lemmas/AssignedProxyWeightCCA8.lean",
+      "frozen_commit": "bccc97daeb2c9bc529e2fe638d33ba4eb2d49959",
+      "git_blob": "84103cfe33436ee9bbdfd8517f51c08d936a1d96",
+      "bytes": 7355,
+      "sha256": "daeb8c970ea177c3f83486f98f84be3cf777e3f9f1a055179590a9c46f94458b",
+      "inspected_from_git_without_edits": true
+    }
+  ],
+  "w96_candidate": {
+    "git_blob": "cdee8a947b5807285b0800bb85ff051c98c31737",
+    "bytes": 49777,
+    "sha256": "c19239dad954f005c0fcd7de814af62475f8909b0801e26a06ddc6978526e193",
+    "extraction_script": "research/math-fleet/workers/w9061606/h2-dyadic/prepare_weight_input.py",
+    "extraction_not_executed_by_this_review": true
+  },
+  "mathematical_checks": [
+    {
+      "check": "Actual endpoint objects",
+      "result": "PASS_SOURCE",
+      "details": "b has type Nat -> Nat. All contracts use the unchanged Erdos1191.EndpointTriangle.Consistent, markPrefix and value, plus AssignedProxyWeightCCA8.proxyWeight. Three rfl contracts anchor annulus, prefixMass (including count=markPrefix.card), and proxyMass."
+    },
+    {
+      "check": "Finite annular indexing",
+      "result": "PASS_SOURCE",
+      "details": "Physical endpoints are exactly (4^i,4^j]. Summation uses Finset.Ico i j, so the counts are at t+1 in (i,j]. t<j and j<=K prove t+1<=K, making K-(t+1), reflection K-(K-(t+1)), and all power factorizations valid without truncated-subtraction errors."
+    },
+    {
+      "check": "Arbitrary-code prefix bridge",
+      "result": "PASS_SOURCE",
+      "details": "Each prefix count splits into the filtered physical annulus and the entire initial prefix at 4^i. Reflection t -> K-(t+1) is injective on Ico i j. DyadicMass.mass_bounds bounds this reflected partial nonnegative sum by twice the actual natural proxy weight. The geometric sum plus 2^(K-j) equals 2^(K-i), yielding the stated initial-prefix correction without Consistent b."
+    },
+    {
+      "check": "Consistent-code correction bound",
+      "result": "PASS_SOURCE",
+      "details": "EndpointTriangle.interval_capacity yields F(i)^2 <= F(i)+2*4^i. Since 2^i>0 and (2^i)^2=4^i, the proof derives F(i)<=2*2^i. i<=j<=K then bounds 2^(K-i)*F(i) by 2*2^K. No upper mean or density premise is assumed."
+    },
+    {
+      "check": "Count lower bound and coefficient 4168",
+      "result": "PASS_SOURCE",
+      "details": "The unchanged CodeEnergy.count_lower yields 4^t <= 1042*m^2*(t+1)*F(t+1)^2 from the actual finite lower mean. Replace t+1 by j and multiply by 4*4^(K-(t+1)); this is exactly 4^K on the left and 4168*m^2*j times (2^(K-(t+1))*F(t+1))^2 on the right."
+    },
+    {
+      "check": "Finite minimum and coefficient 16672",
+      "result": "PASS_SOURCE",
+      "details": "The helper handles the empty finset before using Finset.exists_min_image. For a minimizing point, card(s)*f_min <= sum(s,f), so card(s)^2*X <= B*(sum(s,f))^2. Nat.card_Ico gives j-i. Squaring prefixMass <= 2*(W+2^K) multiplies 4168 by 4, exactly 16672."
+    },
+    {
+      "check": "Correction absorption and coefficient 66688",
+      "result": "PASS_SOURCE",
+      "details": "The helper first handles n=0. For n>0 and D>0 the corrected bound forces Q>0. If W<D, then (W+D)^2<4*D^2; multiplication by Q contradicts 4*Q<=n^2 and n^2*D^2<=Q*(W+D)^2. Thus D<=W is derived before using W+D<=2W. The result is 4*Q*W^2, with Q=16672*m^2*j and 4*16672=66688."
+    },
+    {
+      "check": "Premises and degenerate cases",
+      "result": "PASS_SOURCE",
+      "details": "The public main theorems assume only Consistent b, i<=j<=K, and lower means for i<=t<j; the second adds exactly 66688*m^2*j <= (j-i)^2. There is no desired mass, prescribed count profile, upper mean, fixed-jump premise, positive m, positive j, nonempty interval, or positive n premise. i=j, m=0, j=0 and K=0 remain admitted by the statements."
+    },
+    {
+      "check": "Public signature contracts",
+      "result": "PASS_SOURCE",
+      "details": "The seven independent contracts have three exact rfl definition anchors, two expanded bridge conclusions, and two expanded actual-weight mass conclusions. All public theorem parameters and premise ordering match the two candidates. Direct theorem applications are intended to be checked in the hosted Lean gate."
+    }
+  ],
+  "boundary": {
+    "review_kind": "Independent static source and mathematical review; not a Lean compilation or kernel replay receipt.",
+    "lean_executed_locally_by_reviewer": false,
+    "hosted_run_authenticated": false,
+    "compilation_pending": true,
+    "expected_types_compilation_pending": true,
+    "original_dependencies_modified_by_reviewer": false,
+    "proof_candidates_modified_by_reviewer": false,
+    "new_review_files_authored": [
+      "verification/erdos1191/low-annular/session-0366/ExpectedTypes.lean",
+      "verification/erdos1191/low-annular/session-0366/source-review.json"
+    ],
+    "c022_numerical_test_claimed": false,
+    "isolation_estimate_claimed": false,
+    "actual_endpoint_full_obligation_proved": false,
+    "registered_H2_proved": false,
+    "root_problem_proved": false,
+    "stock_test_result": null,
+    "publication_authorized_by_this_review": false,
+    "required_next_gate": "Pinned-source hosted strict Lean compilation, exact named axiom inventories, actual object kernel replays, and independent artifact-byte authentication."
+  },
+  "concrete_source_blockers_found": []
+}

@@ -1,0 +1,76 @@
+name: Verify finite Erdős 1191 low-annular proxy mass
+on:
+  push:
+    branches: [swarm/problem-Erdos1191.erdos_1191.parts.i]
+    paths:
+      - '.github/workflows/e1191-low-annular-0366.yml'
+      - 'lemmas/LowAnnularWeightBridge0366.lean'
+      - 'lemmas/LowAnnularProxyMass0366.lean'
+      - 'verification/erdos1191/low-annular/session-0366/check.py'
+      - 'verification/erdos1191/low-annular/session-0366/source_inventory.py'
+      - 'verification/erdos1191/low-annular/session-0366/dependency-provenance.json'
+      - 'verification/erdos1191/low-annular/session-0366/deps/**'
+      - 'verification/erdos1191/low-annular/session-0366/source-bindings.json'
+      - 'verification/erdos1191/low-annular/session-0366/ExpectedTypes.lean'
+permissions:
+  contents: read
+concurrency:
+  group: e1191-low-annular-0366
+  cancel-in-progress: false
+jobs:
+  low-annular:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Read the claimed source and independent contracts
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/LowAnnularWeightBridge0366.lean
+            /lemmas/LowAnnularProxyMass0366.lean
+            /verification/erdos1191/low-annular/session-0366/
+            /.github/workflows/e1191-low-annular-0366.yml
+      - name: Read all immutable historical dependencies and original W96 extraction inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bccc97daeb2c9bc529e2fe638d33ba4eb2d49959
+          path: baseline
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061606/h2-dyadic/EndpointTriangle.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/DyadicMass.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/EndpointScale.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/CodeEnergy.lean
+            /lemmas/EndpointGapInvolution3727.lean
+            /lemmas/AssignedHorizonWeightCCA8.lean
+            /lemmas/AssignedProxyWeightCCA8.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/prepare_weight_input.py
+            /research/math-fleet/workers/w9061606/verification/warning-free/proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean
+      - name: Regenerate original W96 input and authenticate every source, export and print position
+        run: python3 -I -u harness/verification/erdos1191/low-annular/session-0366/check.py source
+      - name: Read the exact pinned Formal Conjectures environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Authenticate Lean release executables and restore the pinned hosted cache
+        run: python3 -I -u harness/verification/erdos1191/low-annular/session-0366/check.py setup
+      - name: Strictly compile, audit every public declaration and independently replay each module
+        run: python3 -I -u harness/verification/erdos1191/low-annular/session-0366/check.py check
+      - name: Seal the complete artifact inventory including any setup or compiler failure
+        if: always()
+        run: python3 -I -u harness/verification/erdos1191/low-annular/session-0366/check.py manifest
+      - name: Preserve original sources, commands, diagnostics, receipts and native objects
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e1191-low-annular-0366-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error

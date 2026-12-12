@@ -1,0 +1,392 @@
+#!/usr/bin/env python3
+"""Strict original-code low-annular replay; no registered stock verdict."""
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+ROOT = Path.cwd()
+HARNESS, BASELINE, FORMAL, STAGE, RESULT = [ROOT / p for p in ["harness", "baseline", "formal", "stage", "result"]]
+REL = Path("verification/erdos1191/low-annular/session-0366")
+BASE = "bccc97daeb2c9bc529e2fe638d33ba4eb2d49959"
+FC = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
+LEAN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+GENERATED_SHA = "09c45b123949af64bccfc762c69d0b3598a15ea455f779e13ea8b8003921c8c8"
+MODULES = ["EndpointTriangle", "DyadicMass", "EndpointScale", "W96WeightInput", "CodeEnergy",
+           "lemmas.EndpointGapInvolution3727", "lemmas.AssignedHorizonWeightCCA8",
+           "lemmas.AssignedProxyWeightCCA8", "LowAnnularWeightBridge0366",
+           "LowAnnularProxyMass0366", "ExpectedTypes"]
+OWN_NAMES = {
+    "LowAnnularWeightBridge0366": ["annulus", "prefixMass", "proxyMass", "annular_prefix_le_proxy", "annular_prefix_le_corrected_proxy"],
+    "LowAnnularProxyMass0366": ["low_annular_proxy_mass_with_correction", "low_annular_proxy_mass"],
+    "ExpectedTypes": ["annulus_definition", "prefixMass_definition", "proxyMass_definition", "annular_prefix_le_proxy", "annular_prefix_le_corrected_proxy", "low_annular_proxy_mass_with_correction", "low_annular_proxy_mass"],
+}
+OWN_IMPORTS = {
+    "LowAnnularWeightBridge0366": ["import Mathlib", "import EndpointScale", "import lemmas.AssignedProxyWeightCCA8"],
+    "LowAnnularProxyMass0366": ["import Mathlib", "import CodeEnergy", "import LowAnnularWeightBridge0366"],
+    "ExpectedTypes": ["import LowAnnularProxyMass0366"],
+}
+SCOPE = "actual finite low-annulus proxy-mass bounds only"
+_spec = importlib.util.spec_from_file_location("low_annular_inventory", Path(__file__).with_name("source_inventory.py"))
+_inventory_module = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_inventory_module)
+inventory = _inventory_module.inventory
+
+
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+
+EXECUTABLE_SHA256 = {
+    "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "leanchecker": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0",
+    "lake": "60330ab6f07dce20f3fa9ebb08e8b984ea9549eac172afeb15d9d2227060e2b3",
+}
+
+PACKAGE_REVISIONS = {
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "mathlib": MATHLIB,
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+}
+
+LEAN_ARCHIVE_SHA256 = "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+
+LEAN_ARCHIVE_BYTES = 570405234
+
+FC_MANIFEST_SHA256 = "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
+
+def need(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+def sha(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+def write(name, data):
+    (RESULT / name).write_text(json.dumps(data, indent=2) + "\n")
+
+def git(repo, *args):
+    return subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
+
+def executable_pins():
+    actual = {}
+    for name, expected in EXECUTABLE_SHA256.items():
+        path = shutil.which(name)
+        need(path is not None, "missing executable: " + name)
+        resolved = Path(path).resolve()
+        actual[name] = {"path": str(resolved), "bytes": resolved.stat().st_size, "sha256": sha(resolved)}
+        need(actual[name]["sha256"] == expected, "executable hash: " + name)
+    return actual
+
+def command(name, argv, seconds, env, cwd=STAGE):
+    records_file = RESULT / "commands.json"
+    records = json.loads(records_file.read_text()) if records_file.exists() else []
+    need(not any(row["name"] == name for row in records), "duplicate command name")
+    out, err, resources = [RESULT / (name + "." + suffix) for suffix in ["stdout", "stderr", "resources"]]
+    executed = ["/usr/bin/time", "-v", "-o", str(resources), "timeout", "--kill-after=30s", str(seconds) + "s", *argv]
+    started_utc = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    start = time.monotonic()
+    with out.open("wb") as stdout, err.open("wb") as stderr:
+        proc = subprocess.run(executed, cwd=cwd, env=env, stdout=stdout, stderr=stderr)
+    record = {"name": name, "argv": argv, "executed_argv": executed, "cwd": str(cwd), "started_utc": started_utc, "timeout_seconds": seconds,
+              "exit_code": proc.returncode, "seconds": time.monotonic() - start,
+              "stdout_sha256": sha(out), "stderr_sha256": sha(err), "resources_sha256": sha(resources),
+              "LEAN_PATH": env.get("LEAN_PATH")}
+    records.append(record)
+    write("commands.json", records)
+    print(json.dumps(record), flush=True)
+    if proc.returncode:
+        print(out.read_text(errors="replace")[-20000:], err.read_text(errors="replace")[-4000:], flush=True)
+    need(proc.returncode == 0, name + " returned " + str(proc.returncode))
+    return out, err
+
+def diagnostics(out, err):
+    need(err.read_bytes() == b"", "compiler stderr")
+    messages = [json.loads(line) for line in out.read_text().splitlines() if line.strip()]
+    need(all(row.get("severity") == "information" for row in messages), "strict compiler diagnostic")
+    return messages
+
+
+def copy(source, destination):
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source, destination)
+
+
+def module_path(name):
+    return Path(*name.split(".")).with_suffix(".lean")
+
+
+def immutable(row, byte_key="candidate_bytes", sha_key="candidate_sha256"):
+    candidate = HARNESS / row["candidate_path"]
+    need(row["original_commit"] == BASE, "immutable source commit")
+    need(candidate.stat().st_size == row[byte_key] and sha(candidate) == row[sha_key], "immutable candidate digest")
+    need(git(BASELINE, "rev-parse", "HEAD:" + row["original_path"]) == row["original_blob"], "immutable Git blob")
+    original = BASELINE / row["original_path"]
+    committed = subprocess.check_output(["git", "-C", str(BASELINE), "show", "HEAD:" + row["original_path"]])
+    need(candidate.read_bytes() == original.read_bytes() == committed, "immutable original bytes changed")
+    return {**row, "checked_baseline_sha256": sha(original), "checked_baseline_bytes": len(committed)}
+
+
+def extraction(inputs):
+    bound = [immutable(row, "bytes", "sha256") for row in inputs]
+    need(len(bound) == 2, "two original extraction inputs")
+    script, original = [HARNESS / row["candidate_path"] for row in bound]
+    target = RESULT / "extraction/W96WeightInput.lean"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    for path in (script, original):
+        copy(path, target.parent / path.name)
+    out, err, resources = [target.parent / ("regenerate." + suffix) for suffix in ("stdout", "stderr", "resources")]
+    argv = [sys.executable, "-I", str(script), str(original), str(target)]
+    executed = ["/usr/bin/time", "-v", "-o", str(resources), "timeout", "--kill-after=30s", "60s", *argv]
+    started_utc = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    start = time.monotonic()
+    with out.open("wb") as stdout, err.open("wb") as stderr:
+        proc = subprocess.run(executed, cwd=ROOT, stdout=stdout, stderr=stderr)
+    record = {"argv": argv, "executed_argv": executed, "cwd": str(ROOT), "started_utc": started_utc,
+              "seconds": time.monotonic() - start, "exit_code": proc.returncode,
+              "stdout_sha256": sha(out), "stderr_sha256": sha(err), "resources_sha256": sha(resources),
+              "inputs": bound, "output_sha256": sha(target) if target.exists() else None}
+    write("source-extraction.json", record)
+    need(proc.returncode == 0 and err.read_bytes() == b"", "original extraction failed")
+    need(out.read_text() == GENERATED_SHA + "\n" and sha(target) == GENERATED_SHA, "regenerated W96 bytes")
+    return target
+
+
+def source():
+    RESULT.mkdir(exist_ok=True)
+    need(not STAGE.exists() or not any(STAGE.iterdir()), "source staging must be empty")
+    STAGE.mkdir(exist_ok=True)
+    need(git(BASELINE, "rev-parse", "HEAD") == BASE, "actual baseline commit")
+    manifest = json.loads((HARNESS / REL / "source-bindings.json").read_text())
+    provenance = json.loads((HARNESS / REL / "dependency-provenance.json").read_text())
+    need(manifest["baseline_commit"] == provenance["baseline_commit"] == BASE, "manifest baseline")
+    need(sha(HARNESS / REL / "dependency-provenance.json") == manifest["dependency_provenance_sha256"], "dependency provenance hash")
+    need(sha(HARNESS / REL / "source_inventory.py") == manifest["source_inventory_sha256"], "inventory source hash")
+    need(manifest["registered_H2_proved"] is False and manifest["root_proved"] is False and manifest["stock_verdict"] is None, "scope boundary")
+    need([row["module"] for row in manifest["sources"]] == MODULES, "module order")
+    need([row["module"] for row in provenance["sources"]] == MODULES[:8], "dependency order")
+    need(manifest["package_revisions"] == PACKAGE_REVISIONS and manifest["executable_sha256"] == EXECUTABLE_SHA256, "runtime pin inventory")
+    need(manifest["formal_conjectures_commit"] == FC and manifest["mathlib_commit"] == MATHLIB and
+         manifest["lean_commit"] == LEAN and manifest["lean_archive_sha256"] == LEAN_ARCHIVE_SHA256 and
+         manifest["lean_archive_bytes"] == LEAN_ARCHIVE_BYTES and manifest["formal_manifest_sha256"] == FC_MANIFEST_SHA256,
+         "toolchain pins")
+    generated = extraction(provenance["extraction_inputs"])
+    frozen = {row["module"]: row for row in provenance["sources"]}
+    copies, audit_names = [], {}
+    for row in manifest["sources"]:
+        name = row["module"]
+        rel = module_path(name)
+        need(row["stage_path"] == str(rel), "module path: " + name)
+        candidate = HARNESS / row["candidate_path"]
+        need(candidate.stat().st_size == row["candidate_bytes"] and sha(candidate) == row["candidate_sha256"], "candidate bytes: " + name)
+        if name in frozen:
+            need(all(row.get(key) == value for key, value in frozen[name].items()), "dependency binding: " + name)
+            if name == "W96WeightInput":
+                need(row["origin"] == "deterministic_original_extraction" and candidate.read_bytes() == generated.read_bytes(), "original W96 regeneration")
+            else:
+                need(row["origin"] == "immutable_dependency", "original source origin")
+                immutable(row)
+        else:
+            need(row["origin"] == ("independent_contracts" if name == "ExpectedTypes" else "new_component"), "new source origin")
+        actual = inventory(candidate.read_text())
+        need(actual == row["inventory"], "complete source inventory: " + name)
+        names = [declaration["name"] for declaration in actual["public_declarations"]]
+        if name in OWN_NAMES:
+            namespace = "LowAnnularExpectedTypes0366" if name == "ExpectedTypes" else name
+            need(names == [namespace + "." + short for short in OWN_NAMES[name]], "owned public inventory: " + name)
+            need(actual["imports"] == OWN_IMPORTS[name] and actual["original_prints"] == [], "owned source commands: " + name)
+        audit_names[name] = names
+        copy(candidate, STAGE / rel)
+        copy(candidate, RESULT / "sources" / rel)
+        audit_name = "Audit_" + name.replace(".", "_")
+        audit = "import " + name + "\n\n" + "\n".join("#print axioms " + n for n in names) + "\n"
+        (STAGE / (audit_name + ".lean")).write_text(audit)
+        copy(STAGE / (audit_name + ".lean"), RESULT / "audits" / (audit_name + ".lean"))
+        copies.append({**row, "public_names": names, "original_prints": actual["original_prints"],
+                       "audit_name": audit_name, "audit_source_sha256": sha(STAGE / (audit_name + ".lean")),
+                       "baseline_signature_comparison": "identical immutable bytes" if row["origin"] == "immutable_dependency" else None})
+    need(audit_names == manifest["audit_names"], "complete named audit inventory")
+    for name in ["source-bindings.json", "dependency-provenance.json", "source_inventory.py", "check.py"]:
+        copy(HARNESS / REL / name, RESULT / name)
+    write("source-authentication.json", {
+        "session_id": "sess-20261211-2239-0366", "harness_commit": git(HARNESS, "rev-parse", "HEAD"),
+        "baseline_commit": BASE, "sources": copies, "driver_sha256": sha(HARNESS / REL / "check.py"),
+        "manifest_sha256": sha(HARNESS / REL / "source-bindings.json"), "audit_names": audit_names,
+        "inventory_sha256": sha(HARNESS / REL / "source_inventory.py"),
+        "canonical_snapshot": manifest["canonical_snapshot"], "scope": SCOPE,
+        "registered_H2_proved": False, "root_proved": False, "stock_verdict": None})
+
+
+def axiom_reports(messages, filename, declarations):
+    need(len(messages) == len(declarations), "unexpected informational output: " + filename)
+    reports = []
+    for target in declarations:
+        full, line = target["name"], target["line"]
+        matching = [m for m in messages if m.get("severity") == "information" and
+                    m.get("data", "").startswith("'" + full + "' ") and
+                    tuple(Path(m.get("fileName", "")).parts[-len(Path(filename).parts):]) == tuple(Path(filename).parts) and
+                    m.get("pos", {}).get("line") == line and
+                    m.get("pos", {}).get("column") == target["column"]]
+        need(len(matching) == 1, "named axiom report: " + full)
+        text = " ".join(matching[0]["data"].split())
+        if text == "'" + full + "' does not depend on any axioms":
+            used = []
+        else:
+            match = re.fullmatch("'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", text)
+            need(match is not None, "unrecognized axiom report: " + text)
+            used = [v.strip() for v in match[1].split(",") if v.strip()]
+            need(set(used) <= ALLOWED, "forbidden axioms: " + text)
+        reports.append({"name": full, "axioms": used, "report": text, "line": line, "column": target["column"]})
+    return reports
+
+def setup():
+    """Hosted-only setup; download, extraction and build commands retain raw streams."""
+    need("GITHUB_ACTIONS" in os.environ and "GITHUB_PATH" in os.environ, "setup requires hosted workflow")
+    need(git(FORMAL, "rev-parse", "HEAD") == FC, "Formal Conjectures setup pin")
+    need(sha(FORMAL / "lake-manifest.json") == FC_MANIFEST_SHA256, "package manifest setup hash")
+    runtime = Path(os.environ["RUNNER_TEMP"]) / "e1191-low-annular-0366-runtime"
+    runtime.mkdir()
+    archive = runtime / "lean-4.33.1-linux.tar.zst"
+    env = dict(os.environ)
+    command("runtime-download", ["curl", "--fail", "--location", "--retry", "3", "--output", str(archive),
+            "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst"], 1200, env, ROOT)
+    need(archive.stat().st_size == LEAN_ARCHIVE_BYTES and sha(archive) == LEAN_ARCHIVE_SHA256,
+         "Lean release archive authentication")
+    write("runtime-archive.json", {"bytes": archive.stat().st_size, "sha256": sha(archive)})
+    command("runtime-extract", ["tar", "--zstd", "-xf", str(archive), "-C", str(runtime)], 300, env, ROOT)
+    archive.unlink()
+    bindir = runtime / "lean-4.33.1-linux/bin"
+    os.environ["PATH"] = str(bindir) + os.pathsep + os.environ["PATH"]
+    env["PATH"] = os.environ["PATH"]
+    write("runtime-executables.json", executable_pins())
+    out, err = command("runtime-version", ["lean", "--version"], 60, env, ROOT)
+    need(LEAN in out.read_text() and "4.33.1" in out.read_text() and err.read_bytes() == b"", "compiler setup version")
+    command("mathlib-cache", ["lake", "exe", "cache", "get"], 2400, env, FORMAL)
+    need(git(FORMAL / ".lake/packages/mathlib", "rev-parse", "HEAD") == MATHLIB, "Mathlib setup pin")
+    with Path(os.environ["GITHUB_PATH"]).open("a") as stream:
+        stream.write(str(bindir) + "\n")
+
+def check():
+    binding = json.loads((RESULT / "source-authentication.json").read_text())
+    need(sha(HARNESS / REL / "check.py") == binding["driver_sha256"], "driver changed")
+    need(sha(HARNESS / REL / "source-bindings.json") == binding["manifest_sha256"], "manifest changed")
+    need(sha(HARNESS / REL / "source_inventory.py") == binding["inventory_sha256"], "inventory changed")
+    need([row["module"] for row in binding["sources"]] == MODULES, "bound module order")
+    need(git(FORMAL, "rev-parse", "HEAD") == FC, "Formal Conjectures pin")
+    need(sha(FORMAL / "lake-manifest.json") == FC_MANIFEST_SHA256, "pinned package manifest hash")
+    executables = executable_pins()
+    committed_manifest = subprocess.check_output(["git", "-C", str(FORMAL), "show", "HEAD:lake-manifest.json"])
+    need((FORMAL / "lake-manifest.json").read_bytes() == committed_manifest, "committed package manifest changed")
+    packages = json.loads(committed_manifest)["packages"]
+    need({p["name"]: p["rev"] for p in packages} == PACKAGE_REVISIONS and len(packages) == 9,
+         "all nine package revisions")
+    shutil.copyfile(FORMAL / "lake-manifest.json", RESULT / "lake-manifest.json")
+    shutil.copyfile(FORMAL / "lean-toolchain", RESULT / "lean-toolchain")
+    actual_packages = {}
+    for package in packages:
+        repo = FORMAL / ".lake/packages" / package["name"]
+        actual_packages[package["name"]] = git(repo, "rev-parse", "HEAD")
+        need(actual_packages[package["name"]] == package["rev"], "package revision: " + package["name"])
+        subprocess.run(["git", "-C", str(repo), "diff", "--quiet", "HEAD", "--", "*.lean", "lean-toolchain", "lake-manifest.json"], check=True)
+    need(actual_packages == PACKAGE_REVISIONS, "all nine checked package revisions")
+    subprocess.run(["git", "-C", str(FORMAL), "diff", "--quiet", "HEAD", "--", "*.lean", "lean-toolchain", "lakefile.toml"], check=True)
+    version = subprocess.check_output(["lean", "--version"], text=True)
+    need(LEAN in version and "4.33.1" in version, "compiler version")
+    raw_path = subprocess.check_output(["lake", "env", "printenv", "LEAN_PATH"], cwd=FORMAL, text=True).strip()
+    absolute_path = [str((FORMAL / part).resolve()) if not Path(part).is_absolute() else part
+                     for part in raw_path.split(os.pathsep) if part]
+    env = dict(os.environ)
+    env["LEAN_PATH"] = os.pathsep.join([*absolute_path, str(STAGE)])
+    env["LEAN_NUM_THREADS"] = "1"
+    write("runtime-pins.json", {"formal_conjectures": FC, "mathlib": MATHLIB, "lean_version": version.strip(),
+          "executables": executables, "executable_sha256": EXECUTABLE_SHA256,
+          "lake_manifest_sha256": sha(FORMAL / "lake-manifest.json"), "packages": actual_packages})
+
+    results = []
+    write("module-results.json", {"status": "IN_PROGRESS", "modules": results, "stock_verdict": None, "registered_H2_proved": False})
+    for row in binding["sources"]:
+        name = row["module"]
+        rel = module_path(name)
+        slug = name.replace(".", "_")
+        obj = rel.with_suffix(".olean")
+        for source_path in [STAGE / rel, RESULT / "sources" / rel, HARNESS / row["candidate_path"]]:
+            need(sha(source_path) == row["candidate_sha256"], "source changed: " + str(source_path))
+        need(inventory((STAGE / rel).read_text()) == row["inventory"], "bound source inventory changed")
+        need(not (STAGE / obj).exists(), "preexisting candidate object")
+        audit_name = row["audit_name"]
+        need(sha(STAGE / (audit_name + ".lean")) == row["audit_source_sha256"], "audit source changed")
+        out, err = command(slug + "-compile", ["lean", "-j1", "-DElab.async=false", "-DwarningAsError=true", "--json",
+                              "-o", str(obj), str(rel)], 1200, env)
+        messages = diagnostics(out, err)
+        compile_axioms = axiom_reports(messages, str(rel), row["original_prints"])
+        out, err = command(slug + "-axioms", ["lean", "-j1", "-DElab.async=false", "-DwarningAsError=true", "--json",
+                              audit_name + ".lean"], 300, env)
+        messages = diagnostics(out, err)
+        audit_lines = (STAGE / (audit_name + ".lean")).read_text().splitlines()
+        targets = [{"name": full, "line": audit_lines.index("#print axioms " + full) + 1, "column": 0}
+                   for full in binding["audit_names"][name]]
+        axioms = axiom_reports(messages, audit_name + ".lean", targets)
+        out, err = command(slug + "-kernel", ["leanchecker", "-v", name], 1200, env)
+        need(err.read_bytes() == b"", "kernel stderr: " + name)
+        need("replaying " + name in out.read_text().splitlines(), "kernel replay marker: " + name)
+        objects = []
+        for path in sorted((STAGE / obj.parent).glob(obj.name + "*")):
+            archive_path = Path("objects") / path.relative_to(STAGE)
+            copy(path, RESULT / archive_path)
+            objects.append({"path": str(archive_path), "bytes": path.stat().st_size, "sha256": sha(path)})
+        need(any(p["path"] == str(Path("objects") / obj) for p in objects), "missing object")
+        results.append({"module": name, "status": "ACCEPTED_RESEARCH", "source_sha256": row["candidate_sha256"],
+                        "objects": objects, "axioms": axioms, "original_compile_axioms": compile_axioms, "warnings": 0,
+                        "strict_warning_check": True, "synchronous_elaboration": True, "independent_kernel": True})
+        write("module-results.json", {"status": "IN_PROGRESS", "modules": results, "stock_verdict": None, "registered_H2_proved": False})
+    expected_commands = ["runtime-download", "runtime-extract", "runtime-version", "mathlib-cache"]
+    expected_commands += [name.replace(".", "_") + suffix for name in MODULES for suffix in ["-compile", "-axioms", "-kernel"]]
+    commands = json.loads((RESULT / "commands.json").read_text())
+    need(len(commands) == 37 and [row["name"] for row in commands] == expected_commands and
+         all(row["exit_code"] == 0 for row in commands), "all 37 actual setup/proof commands")
+    write("module-results.json", {"session_id": "sess-20261211-2239-0366", "status": "ACCEPTED_RESEARCH",
+          "modules": results, "source_authentication_sha256": sha(RESULT / "source-authentication.json"),
+          "runtime_pins_sha256": sha(RESULT / "runtime-pins.json"), "stock_verdict": None,
+          "registered_H2_proved": False, "root_proved": False, "scope": SCOPE,
+          "successful_setup_and_proof_commands": 37,
+          "independent_kernel_scope": "each of eleven actual target modules; not a replay of the full Mathlib import closure"})
+    print((RESULT / "module-results.json").read_text(), flush=True)
+
+
+def artifact_manifest():
+    if RESULT.exists():
+        # Preserve actual objects even if a later audit/parser/kernel gate fails.
+        # Presence in the archive is not an acceptance classification.
+        if STAGE.exists():
+            for path in sorted(STAGE.rglob("*.olean*")):
+                if path.is_file():
+                    copy(path, RESULT / "objects" / path.relative_to(STAGE))
+        entries = [{"path": str(p.relative_to(RESULT)), "bytes": p.stat().st_size, "sha256": sha(p)}
+                   for p in sorted(RESULT.rglob("*")) if p.is_file() and p.name != "artifact-manifest.json"]
+        write("artifact-manifest.json", {"files": entries})
+
+if __name__ == "__main__":
+    need(__debug__, "optimized Python is not supported")
+    try:
+        mode = sys.argv[1] if len(sys.argv) == 2 else ""
+        need(mode in {"source", "setup", "check", "manifest"}, "usage: check.py source|setup|check|manifest")
+        {"source": source, "setup": setup, "check": check, "manifest": artifact_manifest}[mode]()
+    except Exception as error:
+        if RESULT.exists():
+            write("failure.json", {"mode": mode, "exception": type(error).__name__, "message": str(error)})
+        raise
+    finally:
+        artifact_manifest()
