@@ -1,0 +1,5 @@
+# Fine rank-20 gap-five fibre retuning
+
+Continue the pinned exact directed evaluator in [rank-20 retune](occupancy-multiset-overlap-fibre-retune-rank20-20261212.md). Fixed partition probabilities, repair orbit, priority data; shared selected-child clock enabled at every offset. Filter prior.results to r=20,g=5; replay offsets [0,1,2,3,4,5], base q=345. Reproduced q=345 exactly. Six evaluations, 1483908 overlap interval evaluations. Cross-products and downward rounding checked separately. The maximum among these six points is q=347, bracketed by adjacent q=346 and 348, not a proof of global optimality.
+
+**d(25,20) >= 999454508131692806757169846863/10^30**, a strict gain of 6126255112656768355508/10^30 over the previous certificate. Exact missing numerator 2227916134661528332017727259308309732547466185568468621625203516162455550636098577600, denominator 4084233448933613460144982195476545193165212047142100615600000000000000000000000000000000. No new Lean credit or exact unrestricted density.
