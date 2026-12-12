@@ -18,7 +18,7 @@ theorem secantDividesTwiceDot (r a b x y g u v : ℤ)
     rw [← secantIdentity, h, sub_self]
   have hh := (mul_eq_zero.mp he).resolve_left (mul_ne_zero hr hg)
   refine ⟨-(2*(x*u+y*v)+g*(u^2+v^2)), ?_⟩
-  linarith only [hh]
+  linear_combination hh
 
 /-- A Bezout certificate for oddness removes the factor two. -/
 theorem secantDotFromBezout (r z s t : ℤ)
@@ -37,7 +37,7 @@ theorem lineParameterCollision (x y u v s t : ℝ)
   have hf : (s-t)*((s+t)*(u^2+v^2)+2*(x*u+y*v)) = 0 := by
     linear_combination h
   have hh := (mul_eq_zero.mp hf).resolve_left (sub_ne_zero.mpr hst)
-  linarith only [hh]
+  linear_combination hh
 
 /-- Determinant divisibility from two linear congruence certificates and Bezout. -/
 theorem detDivides (r a b u v x y s t w : ℤ)

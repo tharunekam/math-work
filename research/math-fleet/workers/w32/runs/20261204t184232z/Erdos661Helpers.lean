@@ -11844,3 +11844,124 @@ theorem smallNormMultiple (q m k : ℤ) (hq : 0 < q)
     omega
 
 end Fleet661ScopedUnitBlocks
+
+
+namespace Fleet661GaussianContent
+
+theorem diagonal_difference_factor (c R x y u v : ℤ) :
+    (c + R*x)^2 + (R*y)^2 - ((c + R*u)^2 + (R*v)^2) =
+      R * (2*c*(x-u) + R*(x^2+y^2-u^2-v^2)) := by
+  ring
+
+theorem common_scalar_norm (D x y : ℤ) :
+    (D*x)^2 + (D*y)^2 = D^2*(x^2+y^2) := by
+  ring
+
+theorem fixed_horizontal_vertical_square (x y v : ℤ)
+    (h : x^2+y^2 = x^2+v^2) : y = v ∨ y = -v := by
+  have hz : (y-v)*(y+v)=0 := by nlinarith
+  rcases mul_eq_zero.mp hz with h1 | h2
+  · left; omega
+  · right; omega
+
+theorem same_anchor_vertical (a b d : ℤ) (ha : a ≠ 0)
+    (h : a*b = a*d) : b=d := by
+  have hz : a*(b-d)=0 := by linear_combination h
+  rcases mul_eq_zero.mp hz with h1 | h2
+  · exact (ha h1).elim
+  · omega
+
+theorem paired_anchor_divides_step (d c R x : ℤ)
+    (h1 : d ∣ c+R*x) (h2 : d ∣ c+R*(x+1)) : d ∣ R := by
+  rcases h1 with ⟨a, ha⟩
+  rcases h2 with ⟨b, hb⟩
+  refine ⟨b-a, ?_⟩
+  calc
+    R = (c+R*(x+1))-(c+R*x) := by ring
+    _ = d*b-d*a := by rw [ha, hb]
+    _ = d*(b-a) := by ring
+
+theorem two_row_gram_expansion (a b x y u v : ℤ) :
+    (a*x+b*u)^2 + (a*y+b*v)^2 =
+      a^2*(x^2+y^2) + b^2*(u^2+v^2) + 2*a*b*(x*u+y*v) := by
+  ring
+
+end Fleet661GaussianContent
+
+
+namespace Fleet661SparseDiagonal
+theorem normalized_affine_square (c R S X Y : ℤ) :
+    (c*S+R*X)^2+(R*Y)^2 =
+      (c*S)^2+R*(2*c*S*X)+R^2*(X^2+Y^2) := by ring
+
+theorem affine_square_congruence_witness (c R S X Y : ℤ) :
+    R^2 ∣ ((c*S+R*X)^2+(R*Y)^2)-((c*S)^2+R*(2*c*S*X)) := by
+  refine ⟨X^2+Y^2, ?_⟩
+  ring
+
+theorem local_diagonal_difference (c R x y u v : ℤ) :
+    (c+R*x)^2+(R*y)^2-((c+R*u)^2+(R*v)^2) =
+      R*(2*c*(x-u))+R^2*(x^2+y^2-u^2-v^2) := by ring
+
+theorem scalar_vertical_two (X Y Z : ℤ)
+    (h : X^2+Y^2=X^2+Z^2) : Y=Z ∨ Y= -Z := by
+  have hz : (Y-Z)*(Y+Z)=0 := by nlinarith
+  rcases mul_eq_zero.mp hz with h1 | h2
+  · left; omega
+  · right; omega
+end Fleet661SparseDiagonal
+
+
+namespace Fleet661ScopedCompactSecants
+
+/-- The cancellation factor is the full length multiplier, not just the modulus. -/
+theorem secantIdentity (r a b x y g u v : ℤ) :
+    (a+r*(x+g*u))^2+(b+r*(y+g*v))^2-
+      ((a+r*x)^2+(b+r*y)^2) =
+      r*g*(2*(a*u+b*v)+r*(2*(x*u+y*v)+g*(u^2+v^2))) := by
+  ring
+
+/-- An equal norm secant forces the primitive-direction dot-product condition. -/
+theorem secantDividesTwiceDot (r a b x y g u v : ℤ)
+    (hr : r ≠ 0) (hg : g ≠ 0)
+    (h : (a+r*(x+g*u))^2+(b+r*(y+g*v))^2 =
+      (a+r*x)^2+(b+r*y)^2) : r ∣ 2*(a*u+b*v) := by
+  have he : r*g*(2*(a*u+b*v)+r*(2*(x*u+y*v)+g*(u^2+v^2))) = 0 := by
+    rw [← secantIdentity, h, sub_self]
+  have hh := (mul_eq_zero.mp he).resolve_left (mul_ne_zero hr hg)
+  refine ⟨-(2*(x*u+y*v)+g*(u^2+v^2)), ?_⟩
+  linear_combination hh
+
+/-- A Bezout certificate for oddness removes the factor two. -/
+theorem secantDotFromBezout (r z s t : ℤ)
+    (hbez : 2*s+r*t = 1) (h : r ∣ 2*z) : r ∣ z := by
+  obtain ⟨w,hw⟩ := h
+  refine ⟨s*w+t*z, ?_⟩
+  calc
+    z = (2*s+r*t)*z := by rw [hbez, one_mul]
+    _ = s*(2*z)+r*t*z := by ring
+    _ = r*(s*w+t*z) := by rw [hw]; ring
+
+/-- A common circle has at most two parameters on any nonconstant line. -/
+theorem lineParameterCollision (x y u v s t : ℝ)
+    (h : (x+s*u)^2+(y+s*v)^2=(x+t*u)^2+(y+t*v)^2)
+    (hst : s ≠ t) : (s+t)*(u^2+v^2) = -2*(x*u+y*v) := by
+  have hf : (s-t)*((s+t)*(u^2+v^2)+2*(x*u+y*v)) = 0 := by
+    linear_combination h
+  have hh := (mul_eq_zero.mp hf).resolve_left (sub_ne_zero.mpr hst)
+  linear_combination hh
+
+/-- Determinant divisibility from two linear congruence certificates and Bezout. -/
+theorem detDivides (r a b u v x y s t w : ℤ)
+    (hbez : s*a+t*b+r*w=1)
+    (h1 : r ∣ a*u+b*v) (h2 : r ∣ a*x+b*y) : r ∣ u*y-v*x := by
+  obtain ⟨j,hj⟩ := h1
+  obtain ⟨k,hk⟩ := h2
+  refine ⟨s*(j*y-k*v)+t*(u*k-x*j)+w*(u*y-v*x), ?_⟩
+  calc
+    u*y-v*x = (s*a+t*b+r*w)*(u*y-v*x) := by rw [hbez, one_mul]
+    _ = s*((a*u+b*v)*y-(a*x+b*y)*v)+
+        t*(u*(a*x+b*y)-x*(a*u+b*v))+r*w*(u*y-v*x) := by ring
+    _ = r*(s*(j*y-k*v)+t*(u*k-x*j)+w*(u*y-v*x)) := by rw [hj,hk]; ring
+
+end Fleet661ScopedCompactSecants
