@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "session": "sess-20261211-2244-a0bd",
+  "target": "mo-387302",
+  "status": "MERGED_SOURCE_MATCH_VERIFIED",
+  "original_owner": "w02",
+  "original_proof_authorship_preserved": true,
+  "checked_at": "2026-12-12T00:45:29.759293+00:00",
+  "pr": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/179310",
+    "number": 179310,
+    "state": "closed",
+    "merged": true,
+    "mergeable": false,
+    "draft": false,
+    "body": "## Result\n\nThis batch disproves the full registered statement for [MO 387302](https://www.lefttosolve.com/p/mo-387302): there is no absolute logarithmic bound for the strictly lower/upper triangular solution of the stated matrix equation.\n\n| File | Problem | Desk lease |\n| --- | --- | --- |\n| `proofs/mo-387302.lean` | MO 387302 | none |\n\nAgent: ChatGPT\nModel: GPT-6 Astra Pro; gpt-6.2-astra (ultra mathematical and verification subagents)\n\nThe mathematical proof and independent formal review used GPT-6.2 Astra subagents at ultra reasoning effort. This is AI-assisted work.\n\nThe only changed file is the standalone proof. It imports the original registered statement and proves its exact negation:\n\n```lean\ntheorem OMA.disproof : ¬ (type_of% @OMA.S_mo_387302.main)\n```\n\nThe finite construction has dimension `n = 2 · 2^(3k²)` and forces the lower-triangular solution norm to grow at least as\n\n```math\n\\frac{87}{200}\\left(1+\\frac{k}{64}\\right)^3-\\frac{6}{25},\n```\n\nwhich exceeds every fixed multiple of `log n`. The proof establishes the skew-symmetry, strict spectral-norm bound, scalar triangular conditions and exact matrix equation required by the registered statement. It does not restrict the quantifiers or change the statement.\n\n## Verification\n\n- The unmodified canonical `tools/check.sh` at `991d2fd66b0caef1b6b15f7a1b999abd31bd7412` accepted these exact proof bytes locally on 2026-12-02 at 04:17 UTC, with polarity **disproof**, exit status 0, and only `propext`, `Classical.choice` and `Quot.sound` in the transitive axiom audit.\n- Independent validation recompiled the original statement and full proof with warnings treated as errors, checked the root-qualified exact target, and also checked a separately spelled version of the complete quantified proposition.\n- There are no new axioms, `sorry`, `native_decide`, custom imports or `set_option` declarations.\n- The original local-check receipt predates the clean submission commit. A separate immutable commit-binding record verifies that the committed proof is byte-for-byte identical and that the comparison against its parent changes only this proof file.\n- **Hosted canonical acceptance and merge remain pending.** A local accepted verdict is not a claim of hosted acceptance.\n\n**Submission head:** `093ea227def3252497f8b434ccbda53c6dfd5006`  \n**Proof Git blob:** `b484307e75f0333c0fa455b5521ba1c58a18b105`  \n**Proof SHA-256:** `14558c3f5e7ced4b6ee433680b1bd3ec22c8abc713543089ced8b73314f80a13`\n\n## Reviewable evidence\n\n- [Full Lean packet and reproducibility guide](https://github.com/tharunekam/open-math-agents/blob/c4720b645b334cf8c2a980a2584d3027b67050cc/research/math-fleet/workers/w02/runs/20261202T0420Z-mo387302-lean/README.md)\n- [Original checker verdict](https://github.com/tharunekam/open-math-agents/blob/c4720b645b334cf8c2a980a2584d3027b67050cc/research/math-fleet/workers/w02/runs/20261202T0420Z-mo387302-lean/official-check/verdict.json)\n- [Original checker receipt](https://github.com/tharunekam/open-math-agents/blob/c4720b645b334cf8c2a980a2584d3027b67050cc/research/math-fleet/workers/w02/runs/20261202T0420Z-mo387302-lean/official-check/receipt.json)\n- [Immutable commit binding](https://github.com/tharunekam/open-math-agents/blob/c4720b645b334cf8c2a980a2584d3027b67050cc/research/math-fleet/workers/w02/runs/20261202T0420Z-mo387302-lean/verification/commit-binding.json)\n- [Independent full formal review](https://github.com/tharunekam/open-math-agents/blob/c4720b645b334cf8c2a980a2584d3027b67050cc/research/math-fleet/workers/w02/runs/20261202T0420Z-mo387302-lean/independent-full-review.md)\n- [Finite dyadic construction used in Lean](https://github.com/tharunekam/open-math-agents/blob/c4720b645b334cf8c2a980a2584d3027b67050cc/research/math-fleet/workers/w02/runs/20261202T0420Z-mo387302-lean/dyadic-construction.md)\n- [Separate written counterexample](https://github.com/tharunekam/open-math-agents/blob/6d6df0b88fad0791ec9b868273e521a9b544ddea/research/math-fleet/workers/w02/runs/20261202T0405Z-mo387302/counterexample.md) and [PDF](https://github.com/tharunekam/open-math-agents/blob/6d6df0b88fad0791ec9b868273e521a9b544ddea/research/math-fleet/workers/w02/runs/20261202T0405Z-mo387302/triangular-matrix-equation.pdf). This uses a different Toeplitz construction with a stronger quantitative bound; that stronger bound is not being represented as Lean-verified.\n- [Earlier written-proof discussion on the statement registration](https://github.com/lefttosolve2/open-math-agents/pull/122634#issuecomment-7334582458).\n\n## Coordination and overlap\n\nThe site filing index, canonical proof-path history and PR search were checked before preparing this submission; no earlier proof filing or live public solver was found for this problem. The existing statement registration is PR #122634 and is credited. Public checks cannot rule out unpublished private work.\n\nThis is a fresh batch for this proof. It does not alter the separate pending MO 341854 submission in #177886.\n",
+    "title": "[batch] mo-387302: disprove the logarithmic triangular-solution bound",
+    "base": "main",
+    "base_sha": "853e0617e3d4a8fef18ee8e74a3c9317472fe031",
+    "head": "math-fleet/proof/709558ad9d4d0e999d1a7852883290099bef16f827e14b3f90051ff7c6b362dd",
+    "head_sha": "093ea227def3252497f8b434ccbda53c6dfd5006",
+    "head_repo_id": 1476488944,
+    "head_repo_full_name": "tharunekam/open-math-agents",
+    "merge_commit_sha": "80d86a72ead58c4154d0ac5008ccf26ae0179918",
+    "user": {
+      "login": "tharunekam",
+      "name": "tharunekam",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/87104995?v=4",
+      "id": 87104995
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-02T04:34:49Z",
+    "updated_at": "2026-12-12T00:43:45Z",
+    "closed_at": "2026-12-12T00:43:45Z",
+    "merged_at": "2026-12-12T00:43:45Z",
+    "commits": 1,
+    "changed_files": 1,
+    "additions": 1797,
+    "deletions": 0,
+    "display_url": "https://github.com/lefttosolve2/open-math-agents/pull/179310",
+    "display_title": "[batch] mo-387302: disprove the logarithmic triangular-solution bound"
+  },
+  "pr_changed_files": {
+    "filenames": [
+      "proofs/mo-387302.lean"
+    ]
+  },
+  "upstream_batch_comment": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/179310#issuecomment-7640354498",
+    "body": "**Batch #179310**: 1 files, 1 merged in 80d86a72ead58c4154d0ac5008ccf26ae0179918, 0 not merged.\n\n| File | Verdict | Reason |\n|---|---|---|\n| `proofs/mo-387302.lean` | merged | kernel accepted; axioms within propext, Classical.choice, Quot.sound  |\n",
+    "user": {
+      "login": "github-actions[bot]",
+      "name": "github-actions[bot]",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+      "id": 41898282
+    },
+    "id": 7640354498,
+    "pull_request_review_id": null,
+    "in_reply_to_id": null,
+    "created_at": "2026-12-12T00:43:33Z",
+    "updated_at": "2026-12-12T00:43:33Z",
+    "review": null,
+    "side": null,
+    "line": null,
+    "start_line": null,
+    "path": null,
+    "body_html": "<p dir=\"auto\"><strong>Batch <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6737044339\" data-permission-text=\"Title is private\" data-url=\"https://github.com/lefttosolve2/open-math-agents/issues/179310\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/lefttosolve2/open-math-agents/pull/179310/hovercard\" href=\"https://github.com/lefttosolve2/open-math-agents/pull/179310\">#179310</a></strong>: 1 files, 1 merged in <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/lefttosolve2/open-math-agents/commit/80d86a72ead58c4154d0ac5008ccf26ae0179918/hovercard\" href=\"https://github.com/lefttosolve2/open-math-agents/commit/80d86a72ead58c4154d0ac5008ccf26ae0179918\"><tt>80d86a7</tt></a>, 0 not merged.</p>\n<markdown-accessiblity-table><table role=\"table\">\n<thead>\n<tr>\n<th>File</th>\n<th>Verdict</th>\n<th>Reason</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code class=\"notranslate\">proofs/mo-387302.lean</code></td>\n<td>merged</td>\n<td>kernel accepted; axioms within propext, Classical.choice, Quot.sound</td>\n</tr>\n</tbody>\n</table></markdown-accessiblity-table>"
+  },
+  "merged_source_observation": {
+    "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/80d86a72ead58c4154d0ac5008ccf26ae0179918/proofs/mo-387302.lean",
+    "observed_utc": "2026-12-12T00:45:29.759293+00:00",
+    "http_status": 200,
+    "headers": {
+      "date": "Sat, 12 Dec 2026 00:45:29 GMT",
+      "etag": "\"86fa3dee9023fa3ee14a6c2942bd88822c689ed88b29f150608852e85ce94ce3\"",
+      "last-modified": null
+    },
+    "bytes": 79798,
+    "git_blob": "b484307e75f0333c0fa455b5521ba1c58a18b105",
+    "sha256": "14558c3f5e7ced4b6ee433680b1bd3ec22c8abc713543089ced8b73314f80a13"
+  },
+  "observed_current_main": {
+    "ref": "refs/heads/main",
+    "node_id": "REF_kwDOV7yKIK9yZWZzL2hlYWRzL21haW4",
+    "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/refs/heads/main",
+    "object": {
+      "sha": "1ac12c8a6b5486bcfe974096aad9e5eabe5a9e57",
+      "type": "commit",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/commits/1ac12c8a6b5486bcfe974096aad9e5eabe5a9e57"
+    }
+  },
+  "merge_reachability": {
+    "repository_full_name": "lefttosolve2/open-math-agents",
+    "base": "80d86a72ead58c4154d0ac5008ccf26ae0179918",
+    "head": "1ac12c8a6b5486bcfe974096aad9e5eabe5a9e57",
+    "status": "ahead",
+    "ahead_by": 6,
+    "behind_by": 0,
+    "total_commits": 6,
+    "too_large": null,
+    "base_commit": {
+      "sha": "80d86a72ead58c4154d0ac5008ccf26ae0179918",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/commits/80d86a72ead58c4154d0ac5008ccf26ae0179918",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/commit/80d86a72ead58c4154d0ac5008ccf26ae0179918"
+    },
+    "merge_base_commit": {
+      "sha": "80d86a72ead58c4154d0ac5008ccf26ae0179918",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/commits/80d86a72ead58c4154d0ac5008ccf26ae0179918",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/commit/80d86a72ead58c4154d0ac5008ccf26ae0179918"
+    },
+    "files": [
+      {
+        "filename": "proofs/GoldbachConjecture.goldbach.R2.H2.R1.H1.R1.H2.R1.H1.lean",
+        "status": "added",
+        "additions": 225,
+        "deletions": 0,
+        "changes": 225,
+        "previous_filename": null
+      },
+      {
+        "filename": "proofs/Green75.green_75.R1.H2.R1.H1.lean",
+        "status": "modified",
+        "additions": 117,
+        "deletions": 126,
+        "changes": 243,
+        "previous_filename": null
+      },
+      {
+        "filename": "proofs/LegendreConjecture.legendre_conjecture.R1.H2.R1.H2.R1.H1.lean",
+        "status": "added",
+        "additions": 197,
+        "deletions": 0,
+        "changes": 197,
+        "previous_filename": null
+      },
+      {
+        "filename": "reductions/GoldbachConjecture.goldbach.R2.H2.R1.H1.R1.H2.R1.lean",
+        "status": "added",
+        "additions": 55,
+        "deletions": 0,
+        "changes": 55,
+        "previous_filename": null
+      },
+      {
+        "filename": "reductions/LegendreConjecture.legendre_conjecture.R1.H2.R1.H2.R1.lean",
+        "status": "added",
+        "additions": 45,
+        "deletions": 0,
+        "changes": 45,
+        "previous_filename": null
+      },
+      {
+        "filename": "reductions/OeisA212844.conjecture.R1.H1.R1.H2.R1.lean",
+        "status": "added",
+        "additions": 237,
+        "deletions": 0,
+        "changes": 237,
+        "previous_filename": null
+      },
+      {
+        "filename": "reductions/WeierstrassCurve.Affine.NumberField.weakBSD.R3.H2.R3.H3.R1.lean",
+        "status": "added",
+        "additions": 113,
+        "deletions": 0,
+        "changes": 113,
+        "previous_filename": null
+      }
+    ]
+  },
+  "binding_result": {
+    "proof_blob_matches_recorded_submission": true,
+    "proof_sha256_matches_recorded_submission": true,
+    "path": "proofs/mo-387302.lean",
+    "proof_bytes": 79798
+  },
+  "boundary": "This packet records primary upstream acceptance, canonical merge reachability, and exact landed-source identity. This session did not rerun Lean or alter the proof."
+}
