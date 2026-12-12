@@ -219,3 +219,14 @@ contract; it does not establish the complete3/8 donor. Its Cell compiled in
 Compact is therefore the primary next formalization task. The separate
 `CompactSelection.lean` draft and Capacity source review are explicitly
 compile-pending; they are not counted as accepted theorems.
+
+The first Compact conditional prototype is now frozen under
+`lemmas/E128Session82f0/Compact/`, with exact data and source bindings in
+`review/compact-checker/`. Eight Lean modules total40,664 bytes. The integer
+data reconstructs every one of the selected leaf's79 products,7 halves,4
+squares,14 duals and28 rows, with all169 scaled residual entries matching
+the independent rational computation. It imports only the accepted prototype
+Definitions, not the expanded Cell theorem. All28 facet premises remain in
+its endpoint; the independent literal contract will change only its import
+and final theorem invocation. Strict compilation, fresh kernels and named
+axioms remain pending for this generic checker.
