@@ -146,5 +146,4 @@ def main():
     assert stats['positive_defect_gap_cuts']>0 and stats['unbalanced_gap_cuts']>0 and stats['frobenius_improvements']>0
     print(json.dumps(dict(stats=stats,samples=samples),sort_keys=True,indent=2))
 
-
 if __name__=='__main__': main()
