@@ -1,0 +1,30 @@
+def H2 : Prop :=
+  ∀ q k k₀ j : ℕ, ∀ T : Finset ℕ, q.Prime → q ≠ 2 → 2 ≤ k → q ^ k ≠ 9 →
+    q ^ k ∉ ({27, 81, 19321, 39601} : Finset ℕ) →
+    T.Nonempty → (∀ p ∈ T, p.Prime ∧ p ≠ 2 ∧ p ≠ q) →
+    (ordCompl[2] (1 + q ^ k)).primeFactors.erase q ⊆ T →
+    (∀ p ∈ T, (ordCompl[2] (1 + p)).primeFactors.erase q ⊆ T) →
+    2 ≤ k₀ → 1 ≤ j → 2 ^ (k₀ - 1) < q ^ j →
+    q ^ j * ((1 + q ^ k) * ∏ p ∈ T, (1 + p)) = 2 ^ k₀ * q ^ k * ∏ p ∈ T, p →
+    Even (orderOf (2 : ZMod q)) →
+    let d := orderOf (2 : ZMod q) / 2
+    let v₀ := (2 ^ d + 1).factorization q
+    let D₀ := ordCompl[q] (2 ^ d + 1)
+    v₀ ≤ j → Squarefree D₀ → (∀ r ∈ T, ¬ r ∣ D₀) →
+    (q : ℚ) ^ j / (2 : ℚ) ^ (k₀ - 1) ≤
+      ((2048 : ℚ) / 2047) *
+        (∏ m ∈ (({3, 7, 31, 127} : Finset ℕ).filter fun m => m ≠ q ∧ m ∉ T),
+          (((m : ℚ) + 1) / ((m : ℚ) - 1))) *
+        min (((q : ℚ) / ((q : ℚ) - 1)) ^ (j - v₀))
+          (if q % 3 = 2 ∧ 5 ≤ q then (((2 * (q : ℚ)) / (2 * (q : ℚ) - 1)) ^ (j - v₀))
+           else if q % 3 = 1 ∧ 7 ≤ q ∧ 2 ≤ j - v₀ then
+             ((q : ℚ) / ((q : ℚ) - 1)) * ((4 * (q : ℚ)) / (4 * (q : ℚ) - 1)) *
+               ((((min (32 * q - 1) (2 * q ^ 2 - 1) : ℕ) : ℚ) + 1) /
+                 (((min (32 * q - 1) (2 * q ^ 2 - 1) : ℕ) : ℚ) - 1)) ^ (j - v₀ - 2)
+           else ∏ t ∈ Finset.Icc 1 (j - v₀), ((q : ℚ) ^ t / ((q : ℚ) ^ t - 2))) →
+    {a : ℕ | 5 ≤ a ∧ k₀ ≤ a ∧ q ∣ 2 ^ a + 1 ∧ (2 ^ a + 1).factorization q ≤ j ∧
+      Squarefree (ordCompl[q] (2 ^ a + 1)) ∧ (∀ r ∈ T, ¬ r ∣ 2 ^ a + 1) ∧
+      ∃ S' : Finset ℕ, 1 ≤ S'.card ∧ S'.card ≤ a + 1 - k₀ ∧
+        (∀ p ∈ S', p.Prime ∧ p ≠ 2 ∧ p ≠ q ∧ p ∉ T) ∧
+        ordCompl[q] (2 ^ a + 1) ∣ ∏ p ∈ S', p ∧
+        (2 ^ a + 1) * (∏ p ∈ S', (1 + p)) = 2 ^ (a + 1 - k₀) * q ^ j * ∏ p ∈ S', p}.Finite

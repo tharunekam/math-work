@@ -1,0 +1,75 @@
+{
+  "schema": "e1052-donor53-canonical-specialization-review-v1",
+  "session": "sess-20261211-2244-a0bd",
+  "claim_commit": "211c99ded319dcfa94ecc2783e677120e5fe8a41",
+  "scope": "Exact q=53 specialization of canonical R4.H2 and emptiness of its unchanged admissible-exponent set",
+  "canonical": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "a158fdfcf8ef144ef4f1023e978ccc86233e8d9a",
+    "path": "reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.lean",
+    "git_blob": "f7e1afa1db209db34aa8dbc480226de513d3d223",
+    "definition": "OMA.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4.H2",
+    "declaration_start_line": 54,
+    "declaration_end_line": 83,
+    "original_declaration": "def H2 : Prop :=\n  ∀ q k k₀ j : ℕ, ∀ T : Finset ℕ, q.Prime → q ≠ 2 → 2 ≤ k → q ^ k ≠ 9 →\n    q ^ k ∉ ({27, 81, 19321, 39601} : Finset ℕ) →\n    T.Nonempty → (∀ p ∈ T, p.Prime ∧ p ≠ 2 ∧ p ≠ q) →\n    (ordCompl[2] (1 + q ^ k)).primeFactors.erase q ⊆ T →\n    (∀ p ∈ T, (ordCompl[2] (1 + p)).primeFactors.erase q ⊆ T) →\n    2 ≤ k₀ → 1 ≤ j → 2 ^ (k₀ - 1) < q ^ j →\n    q ^ j * ((1 + q ^ k) * ∏ p ∈ T, (1 + p)) = 2 ^ k₀ * q ^ k * ∏ p ∈ T, p →\n    Even (orderOf (2 : ZMod q)) →\n    let d := orderOf (2 : ZMod q) / 2\n    let v₀ := (2 ^ d + 1).factorization q\n    let D₀ := ordCompl[q] (2 ^ d + 1)\n    v₀ ≤ j → Squarefree D₀ → (∀ r ∈ T, ¬ r ∣ D₀) →\n    (q : ℚ) ^ j / (2 : ℚ) ^ (k₀ - 1) ≤\n      ((2048 : ℚ) / 2047) *\n        (∏ m ∈ (({3, 7, 31, 127} : Finset ℕ).filter fun m => m ≠ q ∧ m ∉ T),\n          (((m : ℚ) + 1) / ((m : ℚ) - 1))) *\n        min (((q : ℚ) / ((q : ℚ) - 1)) ^ (j - v₀))\n          (if q % 3 = 2 ∧ 5 ≤ q then (((2 * (q : ℚ)) / (2 * (q : ℚ) - 1)) ^ (j - v₀))\n           else if q % 3 = 1 ∧ 7 ≤ q ∧ 2 ≤ j - v₀ then\n             ((q : ℚ) / ((q : ℚ) - 1)) * ((4 * (q : ℚ)) / (4 * (q : ℚ) - 1)) *\n               ((((min (32 * q - 1) (2 * q ^ 2 - 1) : ℕ) : ℚ) + 1) /\n                 (((min (32 * q - 1) (2 * q ^ 2 - 1) : ℕ) : ℚ) - 1)) ^ (j - v₀ - 2)\n           else ∏ t ∈ Finset.Icc 1 (j - v₀), ((q : ℚ) ^ t / ((q : ℚ) ^ t - 2))) →\n    {a : ℕ | 5 ≤ a ∧ k₀ ≤ a ∧ q ∣ 2 ^ a + 1 ∧ (2 ^ a + 1).factorization q ≤ j ∧\n      Squarefree (ordCompl[q] (2 ^ a + 1)) ∧ (∀ r ∈ T, ¬ r ∣ 2 ^ a + 1) ∧\n      ∃ S' : Finset ℕ, 1 ≤ S'.card ∧ S'.card ≤ a + 1 - k₀ ∧\n        (∀ p ∈ S', p.Prime ∧ p ≠ 2 ∧ p ≠ q ∧ p ∉ T) ∧\n        ordCompl[q] (2 ^ a + 1) ∣ ∏ p ∈ S', p ∧\n        (2 ^ a + 1) * (∏ p ∈ S', (1 + p)) = 2 ^ (a + 1 - k₀) * q ^ j * ∏ p ∈ S', p}.Finite",
+    "source_verified_identical_to_prior_blob": true,
+    "bytes": 166333,
+    "sha256": "e288bbf880310e87d97753dc35d3319d86d72d9e94e1ef35585c4d736e4e7187",
+    "independent_raw_source_git_blob_recomputed": "f7e1afa1db209db34aa8dbc480226de513d3d223"
+  },
+  "application": {
+    "path": "lemmas/Donor53ApplicationA0bd.lean",
+    "sha256": "139926314fcfa2eff06709429a188c0cee67ddb79d176087f5c1eb0459ddbb6e",
+    "declarations": [
+      "Donor53ApplicationA0bd.admissible_exponents_eq_empty",
+      "Donor53ApplicationA0bd.canonical_H2_q53"
+    ],
+    "specialized_canonical_type": "  ∀ k k₀ j : ℕ, ∀ T : Finset ℕ, (53 : ℕ).Prime → 53 ≠ 2 → 2 ≤ k → 53 ^ k ≠ 9 →\n    53 ^ k ∉ ({27, 81, 19321, 39601} : Finset ℕ) →\n    T.Nonempty → (∀ p ∈ T, p.Prime ∧ p ≠ 2 ∧ p ≠ 53) →\n    (ordCompl[2] (1 + 53 ^ k)).primeFactors.erase 53 ⊆ T →\n    (∀ p ∈ T, (ordCompl[2] (1 + p)).primeFactors.erase 53 ⊆ T) →\n    2 ≤ k₀ → 1 ≤ j → 2 ^ (k₀ - 1) < 53 ^ j →\n    53 ^ j * ((1 + 53 ^ k) * ∏ p ∈ T, (1 + p)) = 2 ^ k₀ * 53 ^ k * ∏ p ∈ T, p →\n    Even (orderOf (2 : ZMod 53)) →\n    let d := orderOf (2 : ZMod 53) / 2\n    let v₀ := (2 ^ d + 1).factorization 53\n    let D₀ := ordCompl[53] (2 ^ d + 1)\n    v₀ ≤ j → Squarefree D₀ → (∀ r ∈ T, ¬ r ∣ D₀) →\n    (53 : ℚ) ^ j / (2 : ℚ) ^ (k₀ - 1) ≤\n      ((2048 : ℚ) / 2047) *\n        (∏ m ∈ (({3, 7, 31, 127} : Finset ℕ).filter fun m => m ≠ 53 ∧ m ∉ T),\n          (((m : ℚ) + 1) / ((m : ℚ) - 1))) *\n        min (((53 : ℚ) / ((53 : ℚ) - 1)) ^ (j - v₀))\n          (if 53 % 3 = 2 ∧ 5 ≤ 53 then (((2 * (53 : ℚ)) / (2 * (53 : ℚ) - 1)) ^ (j - v₀))\n           else if 53 % 3 = 1 ∧ 7 ≤ 53 ∧ 2 ≤ j - v₀ then\n             ((53 : ℚ) / ((53 : ℚ) - 1)) * ((4 * (53 : ℚ)) / (4 * (53 : ℚ) - 1)) *\n               ((((min (32 * 53 - 1) (2 * 53 ^ 2 - 1) : ℕ) : ℚ) + 1) /\n                 (((min (32 * 53 - 1) (2 * 53 ^ 2 - 1) : ℕ) : ℚ) - 1)) ^ (j - v₀ - 2)\n           else ∏ t ∈ Finset.Icc 1 (j - v₀), ((53 : ℚ) ^ t / ((53 : ℚ) ^ t - 2))) →\n    {a : ℕ | 5 ≤ a ∧ k₀ ≤ a ∧ 53 ∣ 2 ^ a + 1 ∧ (2 ^ a + 1).factorization 53 ≤ j ∧\n      Squarefree (ordCompl[53] (2 ^ a + 1)) ∧ (∀ r ∈ T, ¬ r ∣ 2 ^ a + 1) ∧\n      ∃ S' : Finset ℕ, 1 ≤ S'.card ∧ S'.card ≤ a + 1 - k₀ ∧\n        (∀ p ∈ S', p.Prime ∧ p ≠ 2 ∧ p ≠ 53 ∧ p ∉ T) ∧\n        ordCompl[53] (2 ^ a + 1) ∣ ∏ p ∈ S', p ∧\n        (2 ^ a + 1) * (∏ p ∈ S', (1 + p)) = 2 ^ (a + 1 - k₀) * 53 ^ j * ∏ p ∈ S', p}.Finite",
+    "bytes": 4502,
+    "git_blob": "c06a457c852fee70d5b4fe0f7dc815454f7842ce"
+  },
+  "transformation": {
+    "description": "Remove only universally quantified q and substitute the natural numeral53 for every occurrence of q; keep k,k₀,j,T and every original implication, let, weight branch and inner set filter. Annotate the prime predicate as (53:ℕ).Prime so numeral field notation elaborates.",
+    "no_outer_hypotheses_removed": true,
+    "no_inner_filters_removed": true,
+    "no_cardinality_change": true,
+    "no_order_or_squarefree_change": true,
+    "no_balance_change_other_than_q_specialization": true,
+    "no_weight_simplification": true
+  },
+  "proof": {
+    "empty_set_argument": "Membership supplies S' with prime entries, the exact original stripped balance and53|2^a+1. DonorBinary53A0bd.no_binary_donor_53 contradicts these for arbitrary a,j,b,S', with b=a+1-k₀. Every other membership filter is retained in the set.",
+    "finite_argument": "Introduce every original outer premise, unfold only the three local lets, rewrite the identical specialized set to empty, apply Set.finite_empty.",
+    "transport": "DonorBinary53A0bd.no_binary_donor_53",
+    "transport_signature_changes": false
+  },
+  "attribution": [
+    "@lettucrisp",
+    "@saientropy",
+    "@adammcarter",
+    "@Dugongue",
+    "sess-20261209-0445-5f75",
+    "Binary26Supplier original source attribution"
+  ],
+  "boundaries": {
+    "local_lean_executed": false,
+    "hosted_compilation": "PENDING",
+    "official_stock_verdict": null,
+    "canonical_import_rebuilt": false,
+    "registered_general_H2_proved": false,
+    "root_proved": false,
+    "upstream_submission_created": false
+  },
+  "notes": [
+    "Statement uses standard Mathlib definitions without importing or replacing canonical reductions.",
+    "The emptiness lemma is stronger because it does not need the outer premises, while the canonical specialization theorem retains them all.",
+    "Rational module import was verified at the exact Mathlib0df444a pin as Mathlib.Algebra.Order.Field.Rat."
+  ],
+  "exact_text_checks": {
+    "full_specialized_type_equals_mechanical_substitution": true,
+    "emptiness_set_equals_entire_specialized_canonical_conclusion_set": true,
+    "application_source_sha256_matches": true,
+    "canonical_raw_git_blob_matches_api_metadata": true,
+    "no_proof_admissions_or_custom_axioms": true
+  }
+}
