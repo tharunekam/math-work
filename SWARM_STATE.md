@@ -2,7 +2,7 @@
 
 Problem ID: `erdos-132.R1.H1.R2.H3.R1.H2.R1.H1`  
 Problem URL: https://lefttosolve.com/p/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1  
-Status: **VERIFIED_CURRENT — repaired exact H1 accepted; clean-fork verification and publishing pending**  
+Status: **VERIFIED_FORK — both exact stock gates accepted; automatic-publisher handoff preparation**  
 Session: `sess-20261211-2244-a0bd`  
 Claimed at: 2026-12-12T01:16:00Z
 
@@ -104,3 +104,14 @@ The independent audit_swarm reviewer rehashed all23 initial artifact members, ma
 The frozen activation head is `79c0ef253480d37a8ec617fa598899f887dc85ca`. Actual [run 48917469801](https://github.com/tharunekam/math-work/actions/runs/48917469801), job `150447973988`, was created2026-12-12T02:10:01Z and has passed the unchanged fork source/canonical parent/sole-file diff gate, compiler install and package authentication. The actual stock plus standalone check is still running. `fork-launch.json` records these bindings; `authenticate-fork.py` will independently verify the downloaded artifact.
 
 This session's root tested the explicitly authorized upstream PR action for another exact verified H3 and received HTTP403 “Resource not accessible by integration”; the previously available Brave connection also fails before page access with “Browser access requires the originating browser context.” These are observed session capability limits, not an E132 PR outcome. This E132 agent will not repeat the same denied permission probe. After actual-fork acceptance and final duplicate checks, use the documented `math-work:main` publisher intake with exact source/accepted raw verdict/immutable fork/body. An intake entry is READY_FOR_PUBLISH, never proof of a PR or signed filing.
+
+
+## Actual pushed-fork proof accepted and independently authenticated — sess-20261211-2244-a0bd
+
+2026-12-12T02:16:44Z. [Actual fork run 48917469801](https://github.com/tharunekam/math-work/actions/runs/48917469801), job `150447973988`, completed with **real stock exit0 / accepted** and a separate wholly quiet standalone exit0. It checked the exact already-pushed fork commit `27cfc8fdd6871a9254aa6672cfe2c5950def2aa1` unchanged, with sole canonical parent `294197a77e1bd430e6339830195952a35973009b`, one added proof, and the same source SHA256 `8d4d92f88e079783f410a3596f6d7ce478bb761349731e1d135fd685c26efbf4`. Artifact16591726753 is83,950 bytes and independently hashes to `7fbf1c336f541efb3d0262d024afc40597e19e94e10d8d5767643fbbbc07f407`.
+
+The raw official log contains the exact H1 guard, nonce `OMA_AUDIT_6d56d289bd38954799cdbe4959711dc3` and only `propext`, `Classical.choice`, `Quot.sound`. Complete commands, source, streams and raw verdicts are preserved in `fork-run-48917469801/`; `clean-fork-receipt.json` summarizes the actual bindings. audit_swarm independently checked the fresh fork Git object and one-file parent diff, fresh GitHub job metadata, all23 ZIP members and raw hashes, all five command exits, exact guard/axioms and complete silence of the standalone compile. Its approved review is `independent-fork-acceptance-review.json`.
+
+Final all-author queue at02:17:33Z remains empty. The explicit same-account pending index is empty with asOf02:04:36Z. The actual fork has no upstream PR; all nine searched open PR inventories again exclude the exact target. Newly observed canonical `1a0ebcc234cfc5dde9f213234c5cf67df37833e8` still lacks the target; its complete tools tree, catalog and all five ancestors exactly match the clean-fork checked base. The accepted fork remains immutable; no unchecked rebase was made. Full final observations are archived in `final-priority-before-intake.json` and `final-current-upstream-review.json`.
+
+Both proof gates are PROVED(sess-20261211-2244-a0bd), with zero placeholders and no custom axioms. Publishing ownership remains temporarily held solely to finish the authorized main intake fallback. The preserved n2xr H3 row was restored independently by root at main `d3e266f4f2d13d26f71ccd8498bcfe48153da06f`; the E132 intake must append only its own row and preserve all158 existing entries and groups. No E132 upstream PR, signed receipt or merge is claimed.
