@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="7970033eb289d4a0b76a843c8ca422d107269a84"
+BASE="c6049f274fa03904a587f8ec6ab8b357a026bd11"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261211-c96-mitm-52/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261212-c96-mdd-53/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261212-c96-mdd-53"
+RUN="mo316208-cap-auto-20261212-c96-mdd-54"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -81,11 +81,12 @@ def guard(ops,legacy,now,claim):
         if not any(w["id"]==48877270397 and w["head_sha"]=="5991e8e166296dd137f5949f1b2901ab48d356f5" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
         if not any(w["id"]==48896033364 and w["head_sha"]=="6a26d447979f82a197aa7f6addb78f4b948830e6" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("C88 exact successor terminal evidence changed")
         if not any(w["id"]==48904743707 and w["head_sha"]=="9b6a359e580b4809e1cdde6601d638fb9de87fcf" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 52 host receipt missing")
+        if not any(w["id"]==48911784235 and w["head_sha"]=="6f4f88d53d138282cfb057ccbaa795cbde2e8e2c" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 53 terminal receipt missing")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=52 or record["run_id"]!="mo316208-cap-auto-20261211-c96-mitm-52" or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=53 or record["run_id"]!="mo316208-cap-auto-20261212-c96-mdd-53" or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -683,6 +684,23 @@ with tempfile.TemporaryDirectory() as work:
     prev_counts={r["S"]:r["neutral_rows"] for r in json.loads((latest52/"per-pole-progress.json").read_text())}
     assert max(prev_counts)==91
     solver_tag="C96 exact split-prefix-suffix integer decision diagrams with physical circuit"
+    # The preceding MDD attempt failed before building any actual pole diagram.
+    latest53=root/"cap-search"/"successor-20261212-c96-mdd-53"
+    last53=json.loads((latest53/"results.json").read_text())
+    assert isinstance(last53,list) and len(last53)==1
+    prev53=last53[0]
+    old_receipt=latest53/"unfixed-C96-core5-exact-mdd.receipt.json"
+    assert prev53==json.loads(old_receipt.read_text())
+    assert (prev53["C"],prev53["shift"],prev53["sink"],prev53["core_id"],prev53["status"],prev53["failure_stage"],prev53["error"])==(96,20,30,5,"ERROR","exact_mdd_construction","ModuleNotFoundError: No module named 'ortools'")
+    assert not prev53["exact_upper_verified"] and not prev53["cap_full_replay"] and not prev53["formal_exclusion"]
+    assert "mdd_states" not in prev53 and "model_sha256" not in prev53 and not (latest53/"exact-mdd.jsonl").exists()
+    assert sha((latest53/"guarded-runner.py").read_bytes())==prev53["source_sha256"]=="d637f0a71e1d33df7802e056692e0d54c272d0e5399c3e831d74d9a6d8a56a56"
+    for rel,h in json.loads((latest53/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest53/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h, ("Previously reconciled frozen input changed",rel)
+    permitted_failed_receipts={str(p.relative_to(research)) for p in (latest53/"results.json",old_receipt)}
     actual_receipts=0
     for rel,hsh in deps.items():
         p=research/rel
@@ -691,17 +709,37 @@ with tempfile.TemporaryDirectory() as work:
             assert sha(raw)==hsh
             actual_receipts+=1
             for rec in objects(json.loads(raw)):
-                assert rec.get("solver")!=solver_tag, ("historical exact-catalogue algorithm overlap",rel)
+                if rec.get("solver")==solver_tag:
+                    assert rel in permitted_failed_receipts and rec==prev53, ("historical exact-catalogue algorithm overlap",rel)
                 assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-    assert actual_receipts==214, ("Receipt census changed",actual_receipts)
+    assert actual_receipts==216, ("Receipt census changed",actual_receipts)
     print("ACTUAL_RECEIPTS_RECONCILED="+str(actual_receipts),flush=True)
     import collections, fractions, itertools, math, random
     sys.path.insert(0,str(root/"cap-search"))
     import any_circuit_search as phys
+    # Verify current ownership and all archived actual receipts before installing
+    # a missing dependency; no claim or mathematical search has started yet.
+    oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),True)
+    assert phys.ORTOOLS_VERSION=="9.15.6755"
+    subprocess.run([sys.executable,"-m","pip","install","--disable-pip-version-check","ortools=="+phys.ORTOOLS_VERSION],env=env,check=True,timeout=180)
+    cp_preflight,engine_preflight=phys.load_engine()
+    assert {"cp_model.py","cp_model_helper"}<=set(engine_preflight) and all(len(h)==64 for h in engine_preflight.values())
+    smoke_status={}
+    for value,expected in [(1,cp_preflight.OPTIMAL),(0,cp_preflight.INFEASIBLE)]:
+        smoke=cp_preflight.CpModel();x=smoke.new_int_var(0,1,"x");y=smoke.new_int_var(0,1,"y")
+        smoke.add_automaton([x,y],0,[2],[(0,0,1),(1,1,2)])
+        smoke.add(x==0);smoke.add(y==value)
+        assert not smoke.validate(),smoke.validate()
+        ss=cp_preflight.CpSolver();ss.parameters.max_time_in_seconds=5;ss.parameters.num_search_workers=1
+        got=ss.solve(smoke);assert got==expected,(value,ss.status_name(got))
+        smoke_status[str(value)]=ss.status_name(got)
+    assert phys.load_engine()[1]==engine_preflight
+    dependency_preflight=dict(version=phys.ORTOOLS_VERSION,engine_sha256=engine_preflight,automaton_smoke=smoke_status,predecessor_failure=prev53["error"],predecessor_checkpoint=BASE,actual_receipts=actual_receipts)
+    print("DEPENDENCY_PREFLIGHT="+json.dumps(dependency_preflight,sort_keys=True),flush=True)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261212-c96-mdd-53"
+        out=root/"cap-search"/"successor-20261212-c96-mdd-54"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -714,6 +752,7 @@ with tempfile.TemporaryDirectory() as work:
             p.write_text(json.dumps(v,indent=2,sort_keys=True)+"\n")
         (out/"history.txt").write_text(history)
         write(out/"claim.json",claim)
+        write(out/"dependency-preflight.json",dependency_preflight)
         write(out/"frozen-inputs.json",deps)
         shutil.copyfile(__file__,out/"guarded-runner.py")
         def extend(nxt,edges):
@@ -878,6 +917,7 @@ with tempfile.TemporaryDirectory() as work:
             # Preserve the reviewed physical-circuit closure family from the
             # exact C96 source. Replace only the pole arithmetic encoding.
             cp,engine_hashes=phys.load_engine()
+            assert engine_hashes==engine_preflight
             model=cp.CpModel()
             vs=[model.new_bool_var(f"hh_{a}_{b}") for a,b in arcs]
             lookup={e:i for i,e in enumerate(arcs)}
@@ -999,11 +1039,11 @@ with tempfile.TemporaryDirectory() as work:
         write(dest.with_suffix(".receipt.json"),info)
         write(out/"results.json",[info])
         print("RESULT="+json.dumps(info),flush=True)
-        state["latest_exact_mdd_C96_results"]="cap-search/successor-20261212-c96-mdd-53/results.json"
+        state["latest_exact_mdd_C96_results"]="cap-search/successor-20261212-c96-mdd-54/results.json"
         state["upper_cap_found"]=info["exact_upper_verified"]
         state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Review C96 exact MDD counts, source and candidate solver outcome. If no candidate, use the stored graph for independent replay or a distinct exact construction; solver diagnostic status or budget is no exclusion.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# C96 exact split-prefix/suffix integer decision diagrams\n\nAll 214 candidate receipts and result files are reconciled from frozen Git bytes. The previous C96 full-row MITM hit the single-pole row budget. This distinct model represents all neutral subsets by layered states storing the exact cumulative signed numerator, with one span choice per layer and final numerator zero. Prefix and suffix reachability are computed separately, intersected at the midpoint, and propagated both ways; path counts are exact arbitrary-precision integers, not materialized rows. Every accepted path is neutral by summing its transition weights, and every neutral choice sequence survives all cuts by its actual prefix and complementary suffix. The complete graph is source-bound and archived. The previous completed per-pole counts and every archived channel row are rechecked. Direct exact integer equations are retained when safely representable, and the reviewed universal physical-circuit closures are retained. The size/time budgets are 2,000,000 MDD states/transitions and 300 seconds to build, with a 240-second CP-SAT candidate search. Diagnostic INFEASIBLE, UNKNOWN, budget or error does not establish a formal exclusion. Any positive cap requires the independent rational and physical checker, 48 actual full permutations, Q orbit checks, stock official checker and independent review. No external review is asserted.\n\n"+json.dumps(dict(controls=controls,result=info),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# C96 exact split-prefix/suffix integer decision diagrams\n\nAll 216 candidate receipts and result files are reconciled from frozen Git bytes. Generation 53 stopped before constructing any actual pole diagram because OR-Tools was missing. The pinned engine and two-sided automaton smoke test are checked before ownership acquisition and recorded in dependency-preflight.json. The previous C96 full-row MITM hit the single-pole row budget. This distinct model represents all neutral subsets by layered states storing the exact cumulative signed numerator, with one span choice per layer and final numerator zero. Prefix and suffix reachability are computed separately, intersected at the midpoint, and propagated both ways; path counts are exact arbitrary-precision integers, not materialized rows. Every accepted path is neutral by summing its transition weights, and every neutral choice sequence survives all cuts by its actual prefix and complementary suffix. The complete graph is source-bound and archived. The previous completed per-pole counts and every archived channel row are rechecked. Direct exact integer equations are retained when safely representable, and the reviewed universal physical-circuit closures are retained. The size/time budgets are 2,000,000 MDD states/transitions and 300 seconds to build, with a 240-second CP-SAT candidate search. Diagnostic INFEASIBLE, UNKNOWN, budget or error does not establish a formal exclusion. Any positive cap requires the independent rational and physical checker, 48 actual full permutations, Q orbit checks, stock official checker and independent review. No external review is asserted.\n\n"+json.dumps(dict(controls=controls,result=info),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -1025,7 +1065,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Construct exact C96 signed-span decision diagrams without materializing neutral rows")
+        git(research,"commit","-q","-m","Run C96 signed-span decision diagrams after pinned solver dependency preflight")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
