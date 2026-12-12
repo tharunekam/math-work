@@ -20,6 +20,16 @@ private theorem ordinary : ∀ p ∈ vertices, p.Prime ∧ p ≠ 2 ∧ p ≠ 53 
   · exact ⟨Nat.prime_def.mpr DirectReturnEndpoints.prime18, by decide, by decide⟩
   · exact ⟨Nat.prime_def.mpr DirectReturnEndpoints.prime24, by decide, by decide⟩
 
+-- Cross from the core-only seed module into this Mathlib context while the
+-- multiplier is symbolic, before instantiating a large concrete exponent.
+private theorem times18_bridge (t : ℕ) :
+    210817253377 ∣ 53^(2^18*t)+1 ↔ t%402102 = 201051 :=
+  DirectReturnSeeds.times18 t
+
+private theorem times24_bridge (t : ℕ) :
+    3453757685761 ∣ 53^(2^24*t)+1 ↔ t%34310 = 17155 :=
+  DirectReturnSeeds.times24 t
+
 variable {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     (unique : ∀ p, p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n ↔ p = 53)
 
@@ -47,7 +57,7 @@ theorem endpoint24_absent : ¬3453757685761 ∣ n := by
 
 theorem excluded18 : n.factorization 53 % (2 * (2^18 * 201051)) ≠ 2^18 * 201051 := by
   have modular : 210817253377 ∣ 53^(2^18 * 201051)+1 :=
-    (DirectReturnSeeds.times18 201051).2 (by decide)
+    (times18_bridge 201051).2 (by decide)
   exact Unitary53OddPaths.meeting_paths h unique ordinary
     (m := 2^18 * 201051) (q := 210817253377) (p := 5) (s := 11) (r := 3)
     [109, 5] [109, 11] (by decide) (by decide) (by decide +kernel) (by decide +kernel)
@@ -55,7 +65,7 @@ theorem excluded18 : n.factorization 53 % (2 * (2^18 * 201051)) ≠ 2^18 * 20105
 
 theorem excluded24 : n.factorization 53 % (2 * (2^24 * 17155)) ≠ 2^24 * 17155 := by
   have modular : 3453757685761 ∣ 53^(2^24 * 17155)+1 :=
-    (DirectReturnSeeds.times24 17155).2 (by decide)
+    (times24_bridge 17155).2 (by decide)
   exact Unitary53OddPaths.square_path h unique ordinary
     (m := 2^24 * 17155) (q := 3453757685761) (p := 17) (r := 3) [614766409, 17]
     (by decide) (by decide) (by decide +kernel) (by decide) modular

@@ -1,0 +1,39 @@
+{
+  "session_id": "sess-20261211-2244-a0bd",
+  "reviewer": "audit_index",
+  "reviewed_at_utc": "2026-12-12T00:29:55.417104+00:00",
+  "status": "ROUND2_SOURCE_CANDIDATE_HOSTED_COMPILE_PENDING",
+  "source": {
+    "path": "lemmas/UnitaryEndpointA0bd/UnitaryEndpointExclusions.lean",
+    "before_sha256": "055721cf294580afed6bd4fa5ae717b8bb937ba7d781abebb6e59e41ad063e8a",
+    "after_sha256": "b1128dc5ef0f53eb7a7d5731aaf344c3b6eb49e28a384c7c9ce61343d32c0449",
+    "after_bytes": 4376
+  },
+  "actual_development_feedback": {
+    "run_id": 48905277212,
+    "as_reported_by_root": "All authenticated cache/object/runtime/original-build checks passed. UnitaryEndpointExclusions failed in 6.027 seconds solely on the four enormous-power elaborator/kernel errors at the two typed modular witnesses and their containing theorems. Both multiplier heartbeat failures disappeared.",
+    "consequence": "The first-round explicit m repair did not solve the closed imported-power comparison. It did solve the multiplier failures."
+  },
+  "source_analysis": [
+    "SeedReturns.lean begins with module/prelude, uses public core-only imports and public section, and exports DirectReturnSeeds.times18/times24 with multiplier t symbolic.",
+    "SeedReturns also successfully compiles its own closed applications at 201051 and 17155. The failed consumers are in a Mathlib context imported through Unitary53OddPaths.",
+    "A direct imported theorem application with t already closed triggers normalization of 53 raised to 52704313344 or 287813140480 during type comparison. The precise internal instance/unifier trace is not locally available; the source context and observed error positions identify this crossing as the remaining failure site."
+  ],
+  "repair": [
+    "Add private times18_bridge(t : ℕ) and times24_bridge(t : ℕ), restating the exact imported equivalences in the current Mathlib context and proving them directly by DirectReturnSeeds.times18 t / times24 t while t remains symbolic.",
+    "Use the new local bridge constants, rather than direct imported constants, in the two concrete modular witnesses. The subsequently instantiated theorem types now use the same local notation elaboration as their consumers.",
+    "The bridge declarations precede section variables, so they acquire no unitary-perfect or unique-prime hypotheses."
+  ],
+  "checks": {
+    "reverse_patch_exactly_recovers_round1_hash": true,
+    "all_six_public_headers_unchanged": true,
+    "endpoint_absence_and_multiplier_proof_bodies_byte_identical": true,
+    "general_phase_helper_unchanged": true,
+    "next_seed_source_unchanged": true,
+    "donor53_source_unchanged": true,
+    "no_resource_limit_increase": true,
+    "literal_admission_custom_axiom_unsafe_tokens": []
+  },
+  "untouched": "First repair review, original/historical sources, every dependency, development request/candidate snapshots, final inventory, workflow, authenticator, ledger and Git state.",
+  "remaining_gate": "Root must copy the exact repaired source into a newly bound development request and replay. After development passes, run the unchanged complete final verification gate. This review asserts no Lean compilation or kernel acceptance."
+}
