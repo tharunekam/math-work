@@ -11457,3 +11457,85 @@ theorem productResidue_central_scale (L x a b : ℤ) :
   ring
 
 end Fleet661
+
+namespace Fleet661
+
+theorem reciprocalProjection_norm (x y : ℤ) :
+    (x + y)^2 + (x - y)^2 = 2 * (x^2 + y^2) := by ring
+
+theorem reciprocalProjection_sameU (x y x' y' : ℤ)
+    (hu : x + y = x' + y')
+    (hn : x^2 + y^2 = x'^2 + y'^2) :
+    (x = x' ∧ y = y') ∨ (x = y' ∧ y = x') := by
+  have hv : (x - y)^2 = (x' - y')^2 := by
+    nlinarith [reciprocalProjection_norm x y, reciprocalProjection_norm x' y']
+  have hf : ((x - y) - (x' - y')) * ((x - y) + (x' - y')) = 0 := by
+    nlinarith
+  rcases mul_eq_zero.mp hf with h | h
+  · left
+    constructor <;> linarith
+  · right
+    constructor <;> linarith
+
+theorem reciprocalProjection_digit_unique (m u v k : ℤ)
+    (hm : 5 ≤ m) (hu : -2 ≤ u ∧ u ≤ 2) (hv : -2 ≤ v ∧ v ≤ 2)
+    (h : u - v = m*k) : u = v := by
+  by_cases hk : k = 0
+  · simp [hk] at h
+    linarith
+  · have hsign : k ≤ -1 ∨ 1 ≤ k := by omega
+    rcases hsign with hk' | hk'
+    · nlinarith [mul_nonneg (show 0 ≤ m by omega) (show 0 ≤ -1-k by omega)]
+    · nlinarith [mul_nonneg (show 0 ≤ m by omega) (show 0 ≤ k-1 by omega)]
+
+theorem reciprocalProjection_binaryNorm (x y : ℤ)
+    (hx : -1 ≤ x ∧ x ≤ 1) (hy : -1 ≤ y ∧ y ≤ 1) :
+    x^2+y^2 = 0 ∨ x^2+y^2 = 1 ∨ x^2+y^2 = 2 := by
+  interval_cases x <;> interval_cases y <;> norm_num
+
+end Fleet661
+
+namespace Fleet661
+
+theorem reciprocalAnchor_dot_det_identity (a b x y : ℤ) :
+    (a*x+b*y)^2 + (a*y-b*x)^2 = (a^2+b^2)*(x^2+y^2) := by
+  ring
+
+theorem reciprocalAnchor_det_sign (a b x y u v : ℤ)
+    (hd : a*x+b*y = a*u+b*v)
+    (hn : x^2+y^2 = u^2+v^2) :
+    a*y-b*x = a*v-b*u ∨ a*y-b*x = -(a*v-b*u) := by
+  have h1 := reciprocalAnchor_dot_det_identity a b x y
+  have h2 := reciprocalAnchor_dot_det_identity a b u v
+  rw [hd, hn] at h1
+  have hs : (a*y-b*x)^2 = (a*v-b*u)^2 := by linarith
+  have hf : ((a*y-b*x)-(a*v-b*u))*((a*y-b*x)+(a*v-b*u)) = 0 := by
+    calc
+      _ = (a*y-b*x)^2 - (a*v-b*u)^2 := by ring
+      _ = 0 := by rw [hs, sub_self]
+  rcases mul_eq_zero.mp hf with h | h
+  · left
+    linarith
+  · right
+    linarith
+
+theorem reciprocalAnchor_dot_det_injective (a b x y u v : ℤ)
+    (ha : a^2+b^2 ≠ 0)
+    (hd : a*x+b*y = a*u+b*v)
+    (ht : a*y-b*x = a*v-b*u) : x = u ∧ y = v := by
+  have hx : (a^2+b^2)*(x-u) = 0 := by
+    calc
+      _ = a*((a*x+b*y)-(a*u+b*v))-b*((a*y-b*x)-(a*v-b*u)) := by ring
+      _ = 0 := by simp [hd, ht]
+  have hy : (a^2+b^2)*(y-v) = 0 := by
+    calc
+      _ = b*((a*x+b*y)-(a*u+b*v))+a*((a*y-b*x)-(a*v-b*u)) := by ring
+      _ = 0 := by simp [hd, ht]
+  exact ⟨sub_eq_zero.mp ((mul_eq_zero.mp hx).resolve_left ha),
+    sub_eq_zero.mp ((mul_eq_zero.mp hy).resolve_left ha)⟩
+
+theorem reciprocalAnchor_actual_resonance :
+    (-263 : ℤ)^2 + (-553)^2 = (-433)^2 + (-433)^2 := by
+  norm_num
+
+end Fleet661
