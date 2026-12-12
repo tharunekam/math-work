@@ -1,0 +1,113 @@
+--- accepted-initial-independent/review.py
++++ actual-fork-independent/review.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Independent read-only review of one completed Outer61 initial-stock artifact.
++"""Independent read-only review of one completed Outer61 actual-fork stock artifact.
+ 
+ No archived code or shell trace is executed. Only the previously reviewed
+ diagnostics parser is run, after its complete file hash is checked.
+@@ -17,18 +17,20 @@
+ OUT=Path(__file__).resolve().parent
+ WORK=OUT.parents[2]
+ PRE=OUT.parent/'outer61-independent-review'
+-SUPPORT=OUT.parent/'outer61-authenticator-review'
+-ART=WORK/'math-work/verification/erdos1052/session-n2xr/outer61-subset/stock-run-48920464075'
+-RUN=48920464075
+-JOB=150458113884
+-WORKER='7f59ad0ef7d5c223701d106d873b8eb8fcfacaf4'
+-BASE='2a355cce5381d07338e3db2c57fb89a00ec1f6b1'
++SUPPORT=OUT
++ART=WORK/'math-work/verification/erdos1052/session-n2xr/outer61-subset/stock-run-48924923529'
++RUN=48924923529
++JOB=150472963785
++WORKER='cef3d622e457234987c04b8fdce783efdab7878f'
++BASE='3a940323db2da627117089ffd0895be86517d379'
++FORK='5dd8a0aba524b192d578bdd835a4765744977a53'
++FORK_TREE='05ca1320b99e68e147e58d29acb07ae4dd801ed0'
+ SOURCE='e53c986afef19239a5c29ade6802535c1e3abec88aee1d09c8c41badac09f978'
+ BLOB='89999144a3303ebbb0bb440a00663fa657407a03'
+ TARGET='Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2'
+ EXPECTED='OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1.H2'
+ PARSER_SHA='c401f36665d36ec4d230b0b3db4f9bb42f12e884483df4711c561afa49776ddb'
+-MANIFEST_SHA='f9bf222e547a783e1d6f184bf6487f0d7cb842a7d276dc00c25eef7635c5731f'
++MANIFEST_SHA='3a42b25870ee318ea9ba9746567875d64e4d09fbbc53e5ae6daa63bf899b4980'
+ RUNTIME='/home/runner/work/math-work/math-work'
+ 
+ def need(ok,why):
+@@ -42,7 +44,7 @@
+     need((worker['worker'],worker['run_id'],worker['job_id'])==(WORKER,RUN,JOB),'Independent worker IDs')
+     independent={x['key']:x for x in worker['files']}
+     pins=obj(ART/'audit/pins.json')
+-    need(sha((ART/'audit/pins.json').read_bytes())=='12529b5dc3213c84bd9c32c7e283c8fdb70f4814308bd837c8f637b36c0741ab','Frozen transport pins')
++    need(sha((ART/'audit/pins.json').read_bytes())=='f8f8ae726d454760560e4de142d74fd2b2a92b8dfd0d5c1a59d41d06b6056e8d','Frozen transport pins')
+     for key in ['workflow','driver','manifest','source']:
+         row,pin=independent[key],pins[key]
+         b=row['content'].encode()
+@@ -50,13 +52,20 @@
+         need(row['path']==pin['path'] and row['display_url']=='https://github.com/tharunekam/math-work/blob/'+WORKER+'/'+pin['path'],'Immutable file ref/path: '+key)
+     manifest_bytes=independent['manifest']['content'].encode()
+     manifest=json.loads(manifest_bytes)
+-    need(sha(manifest_bytes)==MANIFEST_SHA and manifest_bytes==(PRE/'proposed-manifest.json').read_bytes(),'Previously reviewed manifest bytes')
++    need(sha(manifest_bytes)==MANIFEST_SHA and manifest_bytes==(OUT.parent/'outer61-concrete-replay-review/replay-manifest.json').read_bytes(),'Previously reviewed manifest bytes')
+     need((manifest['candidate_sha256'],manifest['candidate_git_blob'],manifest['candidate_bytes'])==(SOURCE,BLOB,457496),'Manifest source pins')
+     need((manifest['upstream_base'],manifest['target'],manifest['expected_target'])==(BASE,TARGET,EXPECTED),'Manifest exact scope')
+     need(manifest['source_checkpoint']=='46c480cb69b9f9e9f25e2e6d4659c3038ca9d212','Source checkpoint')
+-    need(not any(x in manifest for x in ['submission_repository','submission_commit','expected_clean_tree']),'Initial run misrepresented as actual fork')
+-
+-    canonical=obj(PRE/'canonical-base-readbacks.json')
++    need((manifest['submission_repository'],manifest['submission_commit'],manifest['expected_clean_tree'])==('tharunekam/open-math-agents',FORK,FORK_TREE),'Concrete actual-fork manifest bindings')
++
++    own_canonical=obj(OUT.parent/'outer61-concrete-replay-review/canonical-readbacks.json')['readbacks']
++    canonical={'canonical_base':BASE,
++               'commit':json.loads(own_canonical['base']['result']['structuredContent']['content']),
++               'root_tree':json.loads(own_canonical['root']['result']['structuredContent']['content']),
++               'tools_tree':json.loads(own_canonical['tools']['result']['structuredContent']['content']),
++               'data_tree':json.loads(own_canonical['data']['result']['structuredContent']['content']),
++               'parent_import':own_canonical['prerequisite']['result']['structuredContent'],
++               'exact_proof_absence':own_canonical['exact_proof']['result']}
+     need(canonical['canonical_base']==canonical['commit']['sha']==BASE,'Independent canonical base')
+     need(canonical['commit']['tree']['sha']==canonical['root_tree']['sha'],'Independent canonical root')
+     need(not any(canonical[k].get('truncated') for k in ['root_tree','tools_tree','data_tree']),'Truncated canonical readback')
+@@ -114,7 +123,20 @@
+     need(receipt['worker_head']==WORKER and receipt['base_commit']==BASE and receipt['target']==TARGET,'Receipt worker/base/target')
+     need(receipt['session_id']==manifest['session_id']=='sess-20261211-2304-n2xr','Session identity')
+     need(receipt['commands']==commands and receipt['verdict']==verdict,'Receipt duplicate values')
+-    need(not any(k in receipt for k in ['submission_commit','submission_repository','submission_binding']),'Unexpected actual-fork receipt')
++    need(receipt['verification_mode']=='submission_replay','Actual-fork receipt mode required')
++    need((receipt['submission_repository'],receipt['submission_commit'],receipt['tested_commit'],receipt['expected_clean_tree'],receipt['tested_tree'])==('tharunekam/open-math-agents',FORK,FORK,FORK_TREE,FORK_TREE),'Exact tested actual-fork commit/tree')
++    actual_binding={'mode':'submission_replay','repository':'tharunekam/open-math-agents','tested_commit':FORK,'tested_tree':FORK_TREE,'parents':[BASE],'diff':'A\t'+'proofs/'+TARGET+'.lean','proof_blob':BLOB,'proof_sha256':SOURCE,'proof_bytes':len(source),'canonical_objects':{'tools':'83f9c965455be41ed173b8ee5ab2ce9eae341a31','data/catalog.json':'9c9b1d20803851094031450fef9edfa7c1ff393a'}}
++    need(json.loads(members['before-submission-binding.json'])==json.loads(members['after-submission-binding.json'])==receipt['submission_binding']==actual_binding,'Full actual-fork before/after binding equality')
++    direct=obj(OUT.parent/'outer61-concrete-replay-review/fork-readbacks.json')
++    direct_commit=json.loads(direct['commit']['result']['structuredContent']['content'])
++    need(direct_commit['sha']==FORK and direct_commit['tree']['sha']==FORK_TREE and [x['sha'] for x in direct_commit['parents']]==[BASE],'Independent real fork commit/tree/sole parent')
++    need(direct['source']['result']['structuredContent']['content'].encode()==source,'Independent full real fork source equality')
++    prior_art=WORK/'math-work/verification/erdos1052/session-n2xr/outer61-subset/stock-run-48920464075'
++    prior_receipt_raw=(prior_art/'archive/receipt.json').read_bytes();prior_receipt=json.loads(prior_receipt_raw)
++    need((prior_art/'archive/submission.lean').read_bytes()==source,'Initial accepted source byte equality')
++    need(sha(prior_receipt_raw)==manifest['initial_stock_acceptance']['receipt_sha256']=='895d63537fcf9c13f97f4286c6e53f27a200b0976596232b150372b3fe04463d','Raw initially accepted receipt')
++    need(sha((prior_art/'artifact.zip').read_bytes())==manifest['initial_stock_acceptance']['artifact_sha256']=='24c46d49a05be4f78a7aef40e50761669b99d8a45cc4c40925b122d6621a8147','Original initially accepted ZIP')
++    need(prior_receipt['exit_code']==0 and prior_receipt['verdict']['ok'] is True and prior_receipt['verdict']['verdict']=='accepted' and prior_receipt['worker_head']==manifest['initial_stock_acceptance']['worker_commit']=='7f59ad0ef7d5c223701d106d873b8eb8fcfacaf4','Initially accepted official verdict/worker')
+     for key in ['formal_commit','mathlib_commit']:
+         need(receipt[key]==manifest[key]==pins[key],'Dependency identity: '+key)
+     for field,name in [('tested_commit','tested-commit'),('tested_tree','tested-tree'),('proof_blob','proof-blob')]:
+@@ -223,8 +245,8 @@
+     warnings=[x for x in parsed['records'] if (x.get('message') or {}).get('severity')=='warning']
+     report={
+         'session_id':'sess-20261211-2304-n2xr','reviewer':'submission_review','completed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+-        'review_status':'PASS_AUTHENTICATED_INITIAL_STOCK_ACCEPTANCE' if accepted else 'AUTHENTICATED_OFFICIAL_NONACCEPTANCE',
+-        'official_verdict':verdict,'official_exit_code':receipt['exit_code'],'verification_mode':'initial_synthetic_clean_staging',
++        'review_status':'PASS_AUTHENTICATED_ACTUAL_FORK_STOCK_ACCEPTANCE' if accepted else 'AUTHENTICATED_OFFICIAL_NONACCEPTANCE',
++        'official_verdict':verdict,'official_exit_code':receipt['exit_code'],'verification_mode':'submission_replay','actual_fork_binding':actual_binding,'actual_fork_binding_equal_before_after':True,'initial_source_byte_equal':True,'initial_receipt_sha256':sha(prior_receipt_raw),'regular_file_mode_enforced_by_authenticated_runner_success':accepted,
+         'run_id':RUN,'job_id':JOB,'worker_commit':WORKER,'base_commit':BASE,'run_attempt':1,
+         'artifact_id':meta['id'],'zip_bytes':len(zbytes),'zip_sha256':sha(zbytes),'zip_git_blob':blob(zbytes),'zip_members':len(members),'all_indexed_members_verified':len(index),
+         'source_sha256':SOURCE,'source_bytes':len(source),'source_git_blob':BLOB,'manifest_sha256':sha(manifest_bytes),'receipt_sha256':sha(members['receipt.json']),
+@@ -236,7 +258,7 @@
+         'independent_dynamic_source_layout':layout,'trace_metadata':tm,'parsed_summary':parsed['summary'],
+         'position_bound_guard_messages':guards,'position_bound_nonce_messages':nonces,'position_bound_axiom_messages':reports,'reported_axioms':axioms,
+         'errors':errors,'warnings':warnings,'exact_statement':{'type':EXPECTED,'import_blob':parent['sha'],'scope':'Only the registered H2 level-45 finite prime-61 witness with state (45,61,2,33554432,{13,19,43,61}).'},
+-        'limits':['This initial stock run uses a synthetic clean one-proof staging commit; it is not an actual pushed publication fork.',
++        'limits':['This replay checks the real one-proof publication fork and its sole canonical parent; all exact before/after bindings must match.',
+                  'The official unchanged stock verdict is authoritative. Byte preservation and static audits alone do not establish mathematical acceptance.',
+                  'No full Erdős1052 solution, upstream PR, merge, or leaderboard credit is claimed.',
+                  'This second review read the existing raw ZIP; it did not poll/download the run, execute trace/source data, launch Lean, or mutate remote/source/ownership state.']}
