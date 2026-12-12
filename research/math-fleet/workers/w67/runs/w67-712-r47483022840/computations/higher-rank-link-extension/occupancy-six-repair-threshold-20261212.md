@@ -1,0 +1,13 @@
+# Exact six-repair threshold in the restricted equal-fibre construction
+
+Extend the five-repair theorem at 6b1e212caf689845851bb187da336f47e8cb0763. Let q=k+2 and k>r>2. All repeated-label r-children are missing. A family of t distinct r-label repair sets covers every all-distinct parent iff no two label-membership masks have union [t]. Each coordinate has degree r, and unused labels are allowed.
+
+**Theorem.** At most six repairs suffice iff q>=2r. Thus exactly six are necessary and sufficient for 2r<=q<ceil(9r/4). In this interval d(k,r)>=r!*(choose(q,r)-6)/q^r. This is exact only within the restricted equal-fibre deterministic model, not the unrestricted density.
+
+Necessity: suppose t=6. A membership support of size 5 or 6 is impossible since each coordinate has positive degree. If a support has size 4 with complementary coordinates i,j, no label can belong to both i and j, since the two supports would cover all six coordinates. Thus the i and j repair sets are disjoint, so q>=2r. Otherwise all supports have size <=3, and counting incidences gives 6r<=3q. For t<=5 the previous five-repair threshold already implies q>=2r.
+
+Sufficiency: use masks with bit indices 0..5. Degree-two block A=[7,25,42,52] (four labels), degree-three block B=[7,19,41,42,28,52] (six labels). Each has constant coordinate degree 2 or 3 respectively. Every mask in A union B has size three and no complementary pair occurs, so any two masks have union strictly smaller than 63. For even r take r/2 copies of A; for odd r>=3 take (r-3)/2 copies of A and one B. In both cases q0=2r labels give degree r in every coordinate. The six coordinate columns are distinct in each block (direct check); concatenation preserves distinctness. Pad with empty masks for larger q. Every omitted pair misses at least one repair set, so every distinct parent is covered. Repeated parents already contain a repeated child. Balanced blow-up gives the displayed density bound.
+
+**General consequence:** for t>=3, a support of size t-2 forces two disjoint repair sets by the same complementary-coordinate argument. For q<2r, every support therefore has size <=t-3, so tr<=(t-3)q, equivalently t>=ceil(3q/(q-r)). This is a restricted-model lower bound on repair count, not a global upper bound on d(k,r).
+
+Exact integer regression covers all 2r<=q<ceil(9r/4) and 3<=r<=80, with explicit omitted-pair checks; see companion replay and receipt. Executed equivalent JS in the connector runtime. No global catalogue improvement, literature priority, Lean verification or root checker credit is claimed. Foreground upper-bound work untouched.
