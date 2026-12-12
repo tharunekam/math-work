@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="b015e5b6b30c429c82963e147646221a67e5657e"
+BASE="3f802b731febd4f3fa074ffad07251328ff60d15"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261212-c96-boolean-rank-56/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261212-c96-flow-rank-57/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261212-c96-flow-rank-57"
+RUN="mo316208-cap-auto-20261212-c96-probed-flow-58"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -85,11 +85,12 @@ def guard(ops,legacy,now,claim):
         if not any(w["id"]==48924068845 and w["head_sha"]=="1764f4eae59ef2bd29ebdfd4af231b59ff3ed0c0" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 54 terminal receipt missing")
         if not any(w["id"]==48930030916 and w["head_sha"]=="a8da5f688af63b346afed84cf4b3b20cfd38887d" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 55 terminal receipt missing")
         if not any(w["id"]==48946840049 and w["head_sha"]=="48b798bfb2d6f26e8777cf9e0197d26a96041ae4" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 56 terminal receipt missing")
+        if not any(w["id"]==48951262188 and w["head_sha"]=="f4904e3c69e1a76e46ab6936b7dc713a50c5b276" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 57 terminal receipt missing")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=56 or record["run_id"]!="mo316208-cap-auto-20261212-c96-boolean-rank-56" or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=57 or record["run_id"]!="mo316208-cap-auto-20261212-c96-flow-rank-57" or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -740,7 +741,22 @@ with tempfile.TemporaryDirectory() as work:
     assert sha((latest56/"guarded-runner.py").read_bytes())==prev56["source_sha256"]=="d1c32de0895a3a4419bf950f769af5a0407fef62ec8180ca4080174824bde160"
     assert sha((latest56/"unfixed-C96-core5-boolean-rank.pb").read_bytes())==prev56["model_proto_sha256"]
     assert prev56["graph_sha256"]==prev54["automata_sha256"]
-    solver_tag="C96 unit-flow exact signed-span MDD extended formulation and linear physical path ranks"
+    latest57=root/"cap-search"/"successor-20261212-c96-flow-rank-57"
+    for rel,h in json.loads((latest57/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest57/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    last57=json.loads((latest57/"results.json").read_text())
+    assert len(last57)==1
+    prev57=last57[0]
+    assert prev57==json.loads((latest57/"unfixed-C96-core5-flow-rank.receipt.json").read_text())
+    assert (prev57["C"],prev57["shift"],prev57["sink"],prev57["core_id"],prev57["mask"],prev57["status"])==(96,20,30,5,0,"UNKNOWN")
+    assert not prev57["exact_upper_verified"] and not prev57["cap_full_replay"] and not prev57["formal_exclusion"]
+    assert sha((latest57/"guarded-runner.py").read_bytes())==prev57["source_sha256"]
+    assert sha((latest57/"unfixed-C96-core5-flow-rank.pb").read_bytes())==prev57["model_proto_sha256"]
+    assert prev57["graph_sha256"]==prev54["automata_sha256"]
+    solver_tag="C96 full MDD unit-flow plus exact failed-literal and conditional Hall/forest propagation clauses"
     actual_receipts=0
     for rel,hsh in deps.items():
         p=research/rel
@@ -751,7 +767,7 @@ with tempfile.TemporaryDirectory() as work:
             for rec in objects(json.loads(raw)):
                 assert rec.get("solver")!=solver_tag,("unchanged historical solver overlap",rel)
                 assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-    assert actual_receipts==222,("Receipt census changed",actual_receipts)
+    assert actual_receipts==224,("Receipt census changed",actual_receipts)
     print("ACTUAL_RECEIPTS_RECONCILED="+str(actual_receipts),flush=True)
     import collections, fractions, itertools, math, random, functools, platform
     sys.path.insert(0,str(root/"cap-search"))
@@ -834,7 +850,7 @@ with tempfile.TemporaryDirectory() as work:
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261212-c96-flow-rank-57"
+        out=root/"cap-search"/"successor-20261212-c96-probed-flow-58"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -851,8 +867,8 @@ with tempfile.TemporaryDirectory() as work:
         write(out/"frozen-inputs.json",deps)
         shutil.copyfile(__file__,out/"guarded-runner.py")
         class Budget(Exception):pass
-        dest=out/"unfixed-C96-core5-flow-rank"
-        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev56["model_proto_sha256"])
+        dest=out/"unfixed-C96-core5-probed-flow"
+        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev57["model_proto_sha256"])
         t0=monotonic();stage="independent_exact_graph_replay"
         try:
             desc=json.loads(modelpath.read_text())
@@ -937,6 +953,209 @@ with tempfile.TemporaryDirectory() as work:
             assert totals==dict(poles=161,arcs=2229,states=129117,transitions=195979,neutral_rows_including_empty=1066919)
             write(out/"independent-graph-replay.json",dict(totals=totals,per_pole=stats,graph_sha256=info["graph_sha256"],model_description_sha256=info["model_description_sha256"]))
             info["graph_replay"]=totals
+            stage="conditional_exact_propagation"
+            def supports(d,key):
+                groups=d["groups"];edges=d["edges"];n=d["n"]
+                masks=[]
+                for g in groups:
+                    chosen=[c for c,j in g if j>=0 and key[j]==2]
+                    if len(chosen)>1:return None
+                    masks.append((1<<chosen[0]) if chosen else sum(1<<c for c,j in g if j<0 or key[j]&2))
+                fw=bytearray(n);fw[0]=1
+                for mask,es in zip(masks,edges):
+                    for u,bit,v in es:
+                        if fw[u] and mask&bit:fw[v]=1
+                if not fw[-1]:return None
+                bw=bytearray(n);bw[-1]=1;allowed=[0]*len(groups)
+                for k in range(len(groups)-1,-1,-1):
+                    mask=masks[k];es=edges[k];ok=0
+                    for u,bit,v in es:
+                        if bw[v] and mask&bit:
+                            bw[u]=1
+                            if fw[u]:ok|=bit
+                    assert ok
+                    allowed[k]=ok
+                result=list(key)
+                for g,ok in zip(groups,allowed):
+                    for c,j in g:
+                        if j>=0:
+                            bit=1<<c
+                            result[j]&=(2 if ok&bit else 0)|(1 if ok&~bit else 0)
+                            if not result[j]:return None
+                return bytes(result)
+            # Matching support: given a perfect matching, an unused edge
+            # belongs to another perfect matching iff it lies on a directed
+            # alternating cycle after contracting matched pairs.
+            def hall_support(adj):
+                n=len(adj);mt=[-1]*n
+                def augment(i,seen):
+                    for j in adj[i]:
+                        if j in seen:continue
+                        seen.add(j)
+                        if mt[j]<0 or augment(mt[j],seen):
+                            mt[j]=i;return True
+                    return False
+                for i in sorted(range(n),key=lambda i:(len(adj[i]),i)):
+                    if not augment(i,set()):return None
+                assert sorted(mt)==list(range(n))
+                reach=[(1<<i)|sum(1<<k for k in {mt[j] for j in adj[i] if mt[j]!=i}) for i in range(n)]
+                for k in range(n):
+                    bit=1<<k;r=reach[k]
+                    for i in range(n):
+                        if reach[i]&bit:reach[i]|=r
+                return [{j for j in row if reach[mt[j]]&(1<<i)} for i,row in enumerate(adj)]
+            rng=random.Random(316208)
+            controls=dict(hall_graphs=0,pole_masks=0)
+            for n in range(1,6):
+                for trial in range(80):
+                    adj=[[j for j in range(n) if rng.randrange(3)] for i in range(n)]
+                    sols=[p for p in itertools.permutations(range(n)) if all(p[i] in adj[i] for i in range(n))]
+                    wanted=[{p[i] for p in sols} for i in range(n)] if sols else None
+                    assert hall_support(adj)==wanted
+                    controls["hall_graphs"]+=1
+            for d in diagrams:
+                if len(d["ids"])>10:continue
+                candidates=[]
+                for mask in range(1<<len(d["ids"])):
+                    chosen=[arcs[i] for j,i in enumerate(d["ids"]) if mask>>j&1]
+                    if len({abs(b-a) for a,b in chosen})==len(chosen) and sum(fractions.Fraction(1,b-a) for a,b in chosen)==0:
+                        candidates.append(mask)
+                assert len(candidates)==d["rows"]
+                for trial in range(12):
+                    key=bytes(rng.randrange(1,4) for _ in d["ids"])
+                    valid=[m for m in candidates if all(k&(2 if m>>j&1 else 1) for j,k in enumerate(key))]
+                    want=bytes((1 if any(not(m>>j&1) for m in valid) else 0)|(2 if any(m>>j&1 for m in valid) else 0) for j in range(len(key))) if valid else None
+                    assert supports(d,key)==want
+                    controls["pole_masks"]+=1
+            write(out/"controls.json",controls)
+            info["controls"]=controls
+            # Per-pole cache is bounded and keyed by the entire local domain.
+            # Only constraints incident to a changed variable enter the queue.
+            cache=[]
+            for d in diagrams:
+                def make_cache(d):
+                    @functools.lru_cache(maxsize=128)
+                    def cached(key):return supports(d,key)
+                    return cached
+                cache.append(make_cache(d))
+            tails=sorted(outs);heads=sorted(ins)
+            ti={a:i for i,a in enumerate(tails)};hi={b:i for i,b in enumerate(heads)}
+            outgroups=[[] for _ in tails];ingroups=[[] for _ in heads]
+            for i,(a,b) in enumerate(arcs):
+                outgroups[ti[a]].append(i);ingroups[hi[b]].append(i)
+            degree=outgroups+ingroups
+            assert all(degree)
+            N=len(degree)
+            incidence=[(ti[a],len(tails)+hi[b],N+arc_pole[i]) for i,(a,b) in enumerate(arcs)]
+            arc_components=[(comp[a],comp[b]) for a,b in arcs]
+            assert len({comp[a] for a in tails})==len(tails) and len({comp[b] for b in heads})==len(heads)
+            metrics=collections.Counter()
+            search_digest=hashlib.sha256()
+            best=[]
+            deadline=monotonic()+100
+            def timecheck():
+                if monotonic()>=deadline:raise Budget("100 second conditional-probe budget")
+                renew_if_due()
+            class Conflict(Exception):pass
+            def propagate(dom,initial,forest=True,hall=True):
+                q=collections.deque(initial);queued=set(q)
+                def put(i,value):
+                    old=dom[i];new=old&value
+                    if not new:raise Conflict("domain")
+                    if old==new:return False
+                    dom[i]=new;metrics["domain_restrictions"]+=1
+                    for k in incidence[i]:
+                        if k not in queued:queued.add(k);q.append(k)
+                    return True
+                try:
+                    while True:
+                        while q:
+                            k=q.popleft();queued.remove(k);metrics["constraint_revisions"]+=1
+                            if metrics["constraint_revisions"]%128==0:timecheck()
+                            if k<N:
+                                poss=[i for i in degree[k] if dom[i]&2]
+                                must=[i for i in poss if dom[i]==2]
+                                if not poss or len(must)>1:raise Conflict("degree")
+                                if must:
+                                    for i in poss:
+                                        if i!=must[0]:put(i,1)
+                                elif len(poss)==1:put(poss[0],2)
+                            else:
+                                j=k-N;d=diagrams[j];ids=d["ids"]
+                                key=bytes(dom[i] for i in ids);res=cache[j](key)
+                                if res is None:raise Conflict("pole")
+                                for i,v in zip(ids,res):put(i,v)
+                        if forest:
+                            succ={};pred=set()
+                            for i,(a,b) in enumerate(arc_components):
+                                if dom[i]==2:
+                                    if a in succ or b in pred or a==b:raise Conflict("forest-degree")
+                                    succ[a]=b;pred.add(b)
+                            terminal={}
+                            for a in range(nc):
+                                v=a;visited=set()
+                                while v in succ:
+                                    if v in visited:raise Conflict("forest-cycle")
+                                    visited.add(v);v=succ[v]
+                                terminal[a]=v
+                            for i,(a,b) in enumerate(arc_components):
+                                if dom[i]==3 and terminal[b]==a:
+                                    if put(i,1):metrics["cycle_removed"]+=1
+                        if q:continue
+                        if hall:
+                            adj=[[hi[arcs[i][1]] for i in ids if dom[i]&2] for ids in outgroups]
+                            metrics["matching_checks"]+=1
+                            ok=hall_support(adj)
+                            if ok is None:raise Conflict("Hall")
+                            for j,ids in enumerate(outgroups):
+                                for i in ids:
+                                    if dom[i]&2 and hi[arcs[i][1]] not in ok[j]:
+                                        if put(i,1):metrics["hall_removed"]+=1
+                        if not q:return True
+                except Conflict as e:
+                    metrics["conflict_"+str(e)]+=1
+                    search_digest.update(("conflict:"+str(e)+"\n").encode())
+                    return False
+            # Root domain restrictions and single-literal conditional consequences.
+            # Each completed propagation is a sound necessary-condition inference.
+            # A failed assumption gives its complement; a surviving assumption
+            # gives all forced literals. No inference is taken from interrupted probes.
+            dom=bytearray([3])*len(arcs)
+            root_pole_ok=propagate(dom,range(N+len(diagrams)),forest=False,hall=False)
+            assert root_pole_ok and dom.count(1)==165 and dom.count(2)==0
+            root_ok=propagate(dom,(),forest=True,hall=True)
+            assert root_ok
+            fixed=[(i,int(v==2)) for i,v in enumerate(dom) if v!=3]
+            cuts=set(); completed=[]; interrupted=False
+            free=sorted((i for i,v in enumerate(dom) if v==3),key=lambda i:(min(sum(dom[j]&2!=0 for j in degree[k]) for k in incidence[i][:2]),diagrams[arc_pole[i]]["rows"],i))
+            for i in free:
+                for value in (2,1):
+                    if len(cuts)>=50000:break
+                    try:
+                        timecheck()
+                        child=bytearray(dom);child[i]=value
+                        ok=propagate(child,incidence[i])
+                    except Budget:
+                        interrupted=True;break
+                    antecedent=(i+1) if value==2 else -(i+1)
+                    if not ok:
+                        cuts.add((-antecedent,))
+                        completed.append(dict(arc=i,assumed=int(value==2),conflict=True,consequences=0))
+                    else:
+                        new=[]
+                        for j,v in enumerate(child):
+                            if j!=i and dom[j]==3 and v!=3:
+                                consequent=(j+1) if v==2 else -(j+1)
+                                new.append(tuple(sorted((-antecedent,consequent))))
+                        cuts.update(new[:max(0,50000-len(cuts))])
+                        completed.append(dict(arc=i,assumed=int(value==2),conflict=False,consequences=len(new)))
+                if interrupted or len(cuts)>=50000:break
+            assert completed and cuts
+            cuts=sorted(cuts)
+            write(out/"conditional-probes.json",dict(root_fixed=fixed,clauses=cuts,completed=completed,interrupted=interrupted,metrics=dict(metrics),arc_order_sha256=sha(json.dumps(arcs,separators=(",",":")).encode()),graph_sha256=info["graph_sha256"]))
+            info["conditional_probe_sha256"]=sha((out/"conditional-probes.json").read_bytes())
+            info["probe_summary"]=dict(root_fixed=len(fixed),completed=len(completed),conflicts=sum(r["conflict"] for r in completed),clauses=len(cuts),interrupted=interrupted,metrics=dict(metrics))
+            renew_if_due()
             stage="unit_flow_model"
             model=cp.CpModel()
             x=[model.new_bool_var("arc_%d_%d"%(a,b)) for a,b in arcs]
@@ -949,6 +1168,8 @@ with tempfile.TemporaryDirectory() as work:
             for d in diagrams:
                 encode_language(model,x,d)
                 renew_if_due()
+            for i,v in fixed:model.add(x[i]==v)
+            for clause in cuts:model.add_bool_or([x[l-1] if l>0 else ~x[-l-1] for l in clause])
             ranks=rank_forest(model,nc,starts,[(comp[a],comp[b],x[i]) for i,(a,b) in enumerate(arcs)])
             assert not model.validate(),model.validate()
             info.update(variables=len(model.proto.variables),constraints=len(model.proto.constraints),rank_max=nc-1,engine_sha256=engine,controls=smoke)
@@ -956,7 +1177,7 @@ with tempfile.TemporaryDirectory() as work:
             assert model.export_to_file(str(pb))
             info["model_proto_sha256"]=sha(pb.read_bytes())
             assert info["model_proto_sha256"] not in prior_model_hashes
-            description=dict(arcs=arcs,components=desc["components"],starts=starts,ends=ends,graph_sha256=info["graph_sha256"],model_proto_sha256=info["model_proto_sha256"],variables=info["variables"],constraints=info["constraints"],rank_max=info["rank_max"],semantics="Unit path flow in every exact signed-span MDD DAG, linear label marginals, exact-one physical degrees, tight linear and reified root-zero integer rank increments.")
+            description=dict(arcs=arcs,components=desc["components"],starts=starts,ends=ends,graph_sha256=info["graph_sha256"],model_proto_sha256=info["model_proto_sha256"],variables=info["variables"],constraints=info["constraints"],rank_max=info["rank_max"],conditional_probe_sha256=info["conditional_probe_sha256"],semantics="Unit path flow in every exact signed-span MDD DAG with exact-one physical degrees, rank increments, root GAC restrictions and sound single-literal conditional degree/pole/matching/forest clauses.")
             write(dest.with_suffix(".model.json"),description)
             info["new_model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
             renew_if_due()
@@ -964,7 +1185,7 @@ with tempfile.TemporaryDirectory() as work:
             solver=cp.CpSolver()
             solver.parameters.max_time_in_seconds=240
             solver.parameters.num_search_workers=4
-            solver.parameters.random_seed=57
+            solver.parameters.random_seed=58
             solver.parameters.linearization_level=2
             solver.parameters.stop_after_first_solution=True
             status=solver.solve(model)
@@ -1014,11 +1235,11 @@ with tempfile.TemporaryDirectory() as work:
         info["seconds"]=monotonic()-t0
         write(dest.with_suffix(".receipt.json"),info);write(out/"results.json",[info])
         print("RESULT="+json.dumps(info),flush=True)
-        state["latest_C96_flow_rank_results"]="cap-search/successor-20261212-c96-flow-rank-57/results.json"
+        state["latest_C96_probed_flow_results"]="cap-search/successor-20261212-c96-probed-flow-58/results.json"
         state["upper_cap_found"]=info["exact_upper_verified"]
-        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Review unit-flow graph and linear path-rank model, diagnostic search and controls; use a distinct construction or materially stronger search. No formal exclusion from a solver outcome.")
+        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Review exact conditional-probe clauses, unit-flow search and controls; use a distinct construction or materially stronger search. No formal exclusion from a solver outcome.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# C96 exact MDD unit-flow extended formulation and linear path ranks\n\n222 actual candidate receipts reconciled from immutable Git bytes. The frozen signed-span graphs are independently replayed against rational integer weights and convolution counts. Each pole has an integral unit flow on its exact layered DAG. Conservation forces a single path; label marginals equal the sums of transitions of each selected signed span. For the isolated pole the continuous network-flow relaxation projects to the convex hull of its neutral label vectors by path decomposition, rather than merely the Boolean state-implication relaxation. Exact-one physical degrees and bounded integer positions with tight linear and reified arc increments enforce a forest. All valid forests admit their true positions. The engine is pinned to the previous checked bytes; accepting and rejecting controls include directed cycles. The 240-second linearized candidate search is diagnostic, not a formal exclusion. Positive candidates require the independent rational and physical checker, all48 actual permutation and Q orbit checks, the stock official checker, and independent review.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# C96 exact conditional propagation clauses in unit-flow model\n\n224 actual candidate receipts reconciled from immutable Git bytes. The archived exact graph is replayed against integer weights and independent convolution counts. The verified generation55 exact pole support, alternating-cycle matching, degree and forest propagators are used at root and under each tested single literal. Each completed conflict gives a unit clause; each completed forced consequence gives an implication clause. Incomplete probes contribute no clauses. The exact root restrictions and bounded conditional clauses strengthen the previous unit-flow model; the 100-second probe phase and 240-second CP-SAT search are bounded diagnostics. All prior arithmetic and graph provenance remains pinned. The existing small-graph permutation and rational-subset controls, pinned engine and directed-cycle controls run before the search. Positive candidates require independent rational and physical replay, all48 full permutations and Q orbits, the stock official checker and same-bytes independent review. No formal exclusion follows from this solver outcome.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -1040,7 +1261,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Search C96 with exact MDD unit flow and linear path positions")
+        git(research,"commit","-q","-m","Search C96 unit flow strengthened by exact conditional propagation clauses")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
