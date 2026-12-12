@@ -10,23 +10,23 @@ open W863TestRestriction Set
 open scoped ContDiff
 
 variable {n d k a b : ℕ} {X : Set (HSpace n)}
-  {ω : AmbientForm (HSpace n) (2*k)}
+  {form : AmbientForm (HSpace n) (2*k)}
 
 /-- Only test the actual immersion charts of the registered variety. -/
 def ChartLaw (X : Set (HSpace n)) (d k : ℕ)
-    (ω : AmbientForm (HSpace n) (2*k)) (a b : ℕ) : Prop :=
+    (form : AmbientForm (HSpace n) (2*k)) (a b : ℕ) : Prop :=
   ∀ (c : Data d X) (p : HChartSpace d), p ∈ c.U →
     let T := fderiv ℝ c.geom p
     (∀ v : Fin (2*k+1) → HChartSpace d,
-      extDeriv ω (c.geom p) (fun i => T (v i)) = 0) ∧
+      extDeriv form (c.geom p) (fun i => T (v i)) = 0) ∧
     ∀ z : ℂ, ‖z‖ = 1 → ∀ v : Fin (2*k) → HChartSpace d,
-      ω (c.geom p) (fun i => T (z • v i)) =
-        (z^a * (star z)^b) * ω (c.geom p) (fun i => T (v i))
+      form (c.geom p) (fun i => T (z • v i)) =
+        (z^a * (star z)^b) * form (c.geom p) (fun i => T (v i))
 
 /-- Chart tests imply the two clauses on lifts in *any* parameter dimension.
 The complex-linear factor is crucial for the second clause. -/
 theorem law_of_chart (hX : SmoothProj n d X)
-    (law : ChartLaw X d k ω a b) (e : ℕ) : Law X e k ω a b := by
+    (law : ChartLaw X d k form a b) (e : ℕ) : Law X e k form a b := by
   intro U g hg u hu
   let x : X := ⟨projPt (g u), (hg.2.2 u hu).2⟩
   obtain ⟨c,hc⟩ := exists_center hX x
@@ -48,17 +48,17 @@ theorem law_of_chart (hX : SmoothProj n d X)
   constructor
   · intro v
     have h := closed (fun i => D (v i))
-    change extDeriv ω (c.geom p) (fun i => T (D (v i))) = 0 at h
+    change extDeriv form (c.geom p) (fun i => T (D (v i))) = 0 at h
     simpa only [he, unrot] using h
   · intro z hz v
     have h := weighted z hz (fun i => D (v i))
-    change ω (c.geom p) (fun i => T (z • D (v i))) =
-      (z^a * (star z)^b) * ω (c.geom p) (fun i => T (D (v i))) at h
+    change form (c.geom p) (fun i => T (z • D (v i))) =
+      (z^a * (star z)^b) * form (c.geom p) (fun i => T (D (v i))) at h
     simpa only [he, rot, unrot] using h
 
 /-- In the registered dimension the chart criterion is equivalent to Law. -/
 theorem chart_law_iff (hX : SmoothProj n d X) :
-    ChartLaw X d k ω a b ↔ Law X d k ω a b := by
+    ChartLaw X d k form a b ↔ Law X d k form a b := by
   constructor
   · intro h
     exact law_of_chart hX h d
@@ -68,16 +68,16 @@ theorem chart_law_iff (hX : SmoothProj n d X) :
 /-- A single global weight and smoothness plus the chart criterion suffice
 for the exact registered OffDiagonalTest. -/
 theorem test_of_chart (hX : SmoothProj n d X)
-    (smooth : ∀ r, ContDiff ℝ r ω)
+    (smooth : ∀ r, ContDiff ℝ r form)
     (degree : a+b = 2*k) (off : a ≠ b)
-    (law : ChartLaw X d k ω a b) : OffDiagonalTest X d k ω := by
+    (law : ChartLaw X d k form a b) : OffDiagonalTest X d k form := by
   exact ⟨smooth, a, b, degree, off, law_of_chart hX law d⟩
 
 /-- The registered test is exactly the smooth fixed-character chart criterion. -/
 theorem test_iff_chart (hX : SmoothProj n d X) :
-    OffDiagonalTest X d k ω ↔
-      (∀ r, ContDiff ℝ r ω) ∧ ∃ a b : ℕ,
-        a+b = 2*k ∧ a ≠ b ∧ ChartLaw X d k ω a b := by
+    OffDiagonalTest X d k form ↔
+      (∀ r, ContDiff ℝ r form) ∧ ∃ a b : ℕ,
+        a+b = 2*k ∧ a ≠ b ∧ ChartLaw X d k form a b := by
   constructor
   · rintro ⟨smooth, a, b, degree, off, law⟩
     exact ⟨smooth, a, b, degree, off, (chart_law_iff hX).2 law⟩
@@ -88,7 +88,7 @@ theorem test_iff_chart (hX : SmoothProj n d X) :
 character work in every holomorphic parameter dimension, not just smaller
 ones. No claim is made for a nonsmooth target. -/
 theorem test_any_dimension (hX : SmoothProj n d X)
-    (test : OffDiagonalTest X d k ω) (e : ℕ) : OffDiagonalTest X e k ω := by
+    (test : OffDiagonalTest X d k form) (e : ℕ) : OffDiagonalTest X e k form := by
   obtain ⟨smooth, a, b, degree, off, law⟩ := test
   exact ⟨smooth, a, b, degree, off, law_of_chart hX ((chart_law_iff hX).2 law) e⟩
 
