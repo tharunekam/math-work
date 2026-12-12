@@ -24,8 +24,13 @@ theorem sum_evaluate_chain (hX : SmoothProj n d X) (I : Finset ι)
       (qToCHomology (TopCat.of X) (2*k) (supportedClass (2*k) X c hx hz)) =
       ∑ i ∈ I, period (A i) c := by
   classical
-  rw [map_sum]
-  simp only [LinearMap.sum_apply, evaluate_chain hX (ht _) c hx hs hz]
+  let v := qToCHomology (TopCat.of X) (2*k) (supportedClass (2*k) X c hx hz)
+  change cohomologyEquivDualHomology ℂ (TopCat.of X) (2*k)
+    (∑ i ∈ I, ofTest hX (ht i)) v = ∑ i ∈ I, period (A i) c
+  rw [map_sum, LinearMap.sum_apply]
+  apply Finset.sum_congr rfl
+  intro i _hi
+  exact evaluate_chain hX (ht i) c hx hs hz
 
 /-- Equality on smooth rational cycles identifies the proposed comparison
 class with the finite sum, using the accepted smooth representative theorem. -/
