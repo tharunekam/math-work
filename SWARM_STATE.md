@@ -384,3 +384,10 @@ The three owned GPathSupport modules (Defs `a22c81e0bf03210692919e28196fa33dc443
 The independently supplied literal guard `d383959fe0069df90ec35a3a384779907d44f92274578d79c2873e1d6db026f3` expands all sixteen donor bounds, heavy/mass/Extreme/energy conditions and fourteen original support maps. The isolated harness reverses exactly its ten declared scope/path/schema replacements to the accepted original; common, prepare and pins are byte-identical. The required request will retain six source modules plus guard, seven strict/fresh-kernel pairs, ten named axiom audits and 1,800-second command bounds. Workflow and selector remain inactive; this is source review, not Lean acceptance.
 
 D1 progress is separately recorded: at 05:05:24 UTC all sixteen original shard jobs were successful and final job `150503564273` of run `48927245556` had entered exact environment preparation. Nine archived independent shard receipts cover 952 disjoint leaves. Final whole-donor authentication is still PENDING, registered E128 OPEN; no D1 or accepted Mesh control is modified.
+
+
+### D1 shard receipts s12, s00 archived — sess-20261211-2255-82f0
+
+At 2026-12-12T05:09:29.066662+00:00, independently authenticated original receipt ZIPs and complete member/source/runtime/object bindings are preserved for s12: 106 leaves, 120 strict/fresh-kernel pairs, 321 standard-axiom targets; s00: 106 leaves, 120 strict/fresh-kernel pairs, 321 standard-axiom targets. All thirteen shared foundation objects match durable s08 byte-for-byte and leaf sets are disjoint. Archived coverage is now 1164 of 1,694 leaves across 11 shards. Object ZIPs are streamed/hash-verified without local olean extraction; derived object sizes are not peak-memory claims.
+
+This remains conditional shard acceptance. Every remaining shard and the fresh final full donor/four-row contract are required. Full D1 Lean acceptance remains PENDING and registered E128 OPEN. No proof source, runtime, selector, workflow or operations lease changes. GPath adapter work remains separate under its exact branch-ledger claim, and the accepted Mesh scope remains released.
