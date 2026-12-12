@@ -849,3 +849,8 @@ Prior unsynchronized milestone e5183b19b2e125c498959755308f5f0be761f7ec: [proof]
 [Native authenticated receipt](verification/receipts/hosted-48976033632-nine-parity-completion-success-20261212.json): run 48976033632 job 150637599416 success, artifact 16616873370. One compiled module, four named standard-axiom audits, zero exits and empty compiler diagnostics. Actual ZIP, nested tar, olean and request Git hash independently rehashed; API and upload digest match. Live source/request pins identical. Five historical lower jobs and four foreground logs retrieved; five historical failure pins superseded. No new confirmed live lower failure; historical core not freshly recounted, local Lean/Lake/Elan absent.
 
 Generation eight renewed at d7ab1991a0939b68b950d3f13ac98f05f68f204e, authoritative readback b1202ba6aba14af8b37de642f155e46e5aa6e67b revision 6527, expiry 2026-12-12T15:20:00Z. Foreground checkpoint blob unchanged. Root IN_PROGRESS, no upstream solution PR.
+
+
+## December 12 rank-20 full-partition retune
+
+[Proof and invocation](computations/higher-rank-link-extension/occupancy-multiset-overlap-fibre-retune-rank20-20261212.md), [exact receipt](computations/higher-rank-link-extension/occupancy-multiset-overlap-fibre-retune-rank20-20261212-receipt.json). Ten directed exact evaluations with fixed construction data, both prior baselines reproduced: d(25,20)>=999454502005437694100401491355/10^30 at q=345 and d(26,20)>=999849037064019315312745870739/10^30 at q=385. 3,006,690 overlap interval evaluations. No global optimum or root proof; gap-six best at upper grid endpoint. Existing nested checkpoint metadata restored after earlier synchronization overwrote it; foreground source blob was never modified.
