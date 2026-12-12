@@ -1,0 +1,13 @@
+# All-rank simultaneous selected-clock split-chord estimator
+
+Use the conditional nonrequest factors from the previous selected-clock chord proof, f_i(t)=1-A_i(1-p t)^{e_i}, with 0<=A_i,p<=1, e_i>=0 integral and incidence multiplicities L_i>=1. The conditional survival lower bound is the product of f_i(t)^{L_i}; each is nonnegative and nondecreasing. For any cell [u,v], split at m in [u,v], and put w=(m-u)/(v-u). By conditional positive association on each half and the concavity chord proof, write c_i^- and c_i^+ for the directed lower chord-power means on the two halves. Then the whole cell mean is at least
+    J=w prod_i c_i^- + (1-w) prod_i c_i^+.
+It is also at least the product of max(old_i,w c_i^-+(1-w)c_i^+) over classes, where old_i is any of the existing certified full-cell class means. Take the maximum of both estimates and all existing alternatives. This is a common-clock conditioning, not independent half selection for each class.
+
+For exact monotone endpoints the chord means satisfy c_i^-<=c_i^+. For any finite collection of nonnegative ordered pairs a_i<=b_i, the two-point product association
+    prod_i(w a_i+(1-w)b_i) <= w prod_i a_i+(1-w) prod_i b_i
+follows by induction from the two-factor covariance w(1-w)(b_i-a_i)(b_j-a_j)>=0, and monotonicity of the products. Thus the joint estimator can capture cross-class clock dependence that multiplying separate class means loses. This comparison need not hold for arbitrarily rounded endpoints or against stronger old_i, hence the explicit maximum. The construction and probabilities are unchanged. The argument permits any rank, any finite number of classes, arbitrary positive integer multiplicities, and any finite common subdivision.
+
+The replay takes integer midpoint floor((t0+t1)/2) and exact subcell lengths, uses the preceding directed lower endpoint construction, downward chord powers and weighted integer division. It keeps both joint subcell products and old independent class factors. Every retained value is a valid lower survival bound. Zero length subcells have zero weight; equal endpoints use a downward ordinary power.
+
+Replay: parse the final JSON blocks of inputs 1 and 2 and the JSON of input 3 in the receipt, filter prior.results to r=14,g=6 and call replay(prior,prev,local,[-1]). The unchanged previous chord source is input 4. Exact BigInt replay gave q=277, d(20,14)>=999165554030688904244252484794/10^30, gain 800785345195199454/10^30 over the previous chord certificate. Joint split won in 96 cells; 1086 class improvements in 86112 class evaluations. This is a fixed-construction lower bound, not a global optimum, new literature record, fully formalized theorem or root proof.
