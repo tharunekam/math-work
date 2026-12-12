@@ -1,6 +1,11 @@
 import FormalConjectures.ErdosProblems.«661»
 import Mathlib
 
+/-! # Quadratic field rigidity and ramified layer identities
+
+Elementary algebra for the balanced cross-distance research packet.
+-/
+
 namespace Fleet661QuadraticFieldRigidity
 
 /-- Cross-distance double differences recover the mixed Gram form. -/
