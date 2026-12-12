@@ -1,0 +1,488 @@
+{
+  "run": 48902593106,
+  "candidate_sha256": "8cc124a28e2ef4de67c9d5429cc495a1ce8103540b3d7a077b4e908a02580241",
+  "candidate_bytes": 524106,
+  "official_verdict": {
+    "verdict": "rejected",
+    "reason": "does not compile",
+    "target": "OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2.H1"
+  },
+  "diagnostic_counts": {
+    "warning": 9,
+    "error": 48,
+    "information": 3
+  },
+  "max_errors_stop": false,
+  "root_causes": [
+    {
+      "class": "Unicode comparison token fusion",
+      "examples": [
+        "S0.card\u2264if parses InitialSeg followed by f",
+        "2\u2264s and \u2200k\u2264sz hit registered \u2264s notation",
+        "2\u2264i.val changes active from Prop into malformed Type",
+        "i\u2264if and u\u2264i cause late then errors"
+      ],
+      "repair": "Preserve original whitespace after \u2264/\u2265 before identifiers",
+      "errors_including_cascades": 43
+    },
+    {
+      "class": "shared function rewrite head differs",
+      "original_h2_lines": [
+        4543,
+        5033,
+        7561,
+        7625,
+        7743
+      ],
+      "repair": "Insert popLe3 in each rw list before popLe3_eq_min, with pattern multiplicities2/2/1",
+      "errors": 5
+    }
+  ],
+  "guard_observation": {
+    "guard_success_seen": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "accepted": false,
+    "explanation": "Guard success verifies the theorem type; compilation failed and Lean recovery introduced sorryAx."
+  },
+  "reviewed_repair_candidate_sha256": "304ac7ccc804ce317f865a99616f6e2b60156774395422b4fb9ccd524122d6b6",
+  "reviewed_repair_candidate_status": "Source/numeric preflight PASS, full stock acceptance pending",
+  "errors": [
+    {
+      "diagnostic_index": 3,
+      "candidate_line": 2463,
+      "original_file": "H1",
+      "original_line": 2042,
+      "original_declaration": "Erdos64SmallOrderCages.checkDeadSide_sound",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Application type mismatch: The argument"
+    },
+    {
+      "diagnostic_index": 4,
+      "candidate_line": 2463,
+      "original_file": "H1",
+      "original_line": 2042,
+      "original_declaration": "Erdos64SmallOrderCages.checkDeadSide_sound",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Unknown identifier `f`"
+    },
+    {
+      "diagnostic_index": 5,
+      "candidate_line": 2371,
+      "original_file": "H1",
+      "original_line": 1950,
+      "original_declaration": "Erdos64SmallOrderCages.checkDeadSide_sound",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "unsolved goals"
+    },
+    {
+      "diagnostic_index": 6,
+      "candidate_line": 2369,
+      "original_file": "H1",
+      "original_line": 1948,
+      "original_declaration": "Erdos64SmallOrderCages.checkDeadSide_sound",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "unsolved goals"
+    },
+    {
+      "diagnostic_index": 7,
+      "candidate_line": 2366,
+      "original_file": "H1",
+      "original_line": 1945,
+      "original_declaration": "Erdos64SmallOrderCages.checkDeadSide_sound",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "unsolved goals"
+    },
+    {
+      "diagnostic_index": 8,
+      "candidate_line": 2463,
+      "original_file": "H1",
+      "original_line": 2042,
+      "original_declaration": "Erdos64SmallOrderCages.checkDeadSide_sound",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "unexpected token 'then'; expected command"
+    },
+    {
+      "diagnostic_index": 9,
+      "candidate_line": 2557,
+      "original_file": "H1",
+      "original_line": 2142,
+      "original_declaration": "Erdos64SmallOrderCages.bxLP",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "unexpected token '\u2227'; expected term"
+    },
+    {
+      "diagnostic_index": 10,
+      "candidate_line": 2565,
+      "original_file": "H1",
+      "original_line": 2151,
+      "original_declaration": "Erdos64SmallOrderCages.bxLL",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "unexpected token '\u2227'; expected term"
+    },
+    {
+      "diagnostic_index": 11,
+      "candidate_line": 2580,
+      "original_file": "H1",
+      "original_line": 2167,
+      "original_declaration": "Erdos64SmallOrderCages.bxL_props",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Tactic `decide` failed for proposition"
+    },
+    {
+      "diagnostic_index": 12,
+      "candidate_line": 2587,
+      "original_file": "H1",
+      "original_line": 2175,
+      "original_declaration": "Erdos64SmallOrderCages.bxL_treeEdge",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Tactic `decide` failed for proposition"
+    },
+    {
+      "diagnostic_index": 13,
+      "candidate_line": 2591,
+      "original_file": "H1",
+      "original_line": 2180,
+      "original_declaration": "Erdos64SmallOrderCages.bxPP",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "unexpected token '\u2227'; expected term"
+    },
+    {
+      "diagnostic_index": 14,
+      "candidate_line": 2595,
+      "original_file": "H1",
+      "original_line": 2185,
+      "original_declaration": "Erdos64SmallOrderCages.bxPL",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "unexpected token '\u2227'; expected term"
+    },
+    {
+      "diagnostic_index": 15,
+      "candidate_line": 2612,
+      "original_file": "H1",
+      "original_line": 2203,
+      "original_declaration": "Erdos64SmallOrderCages.bxP_props",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Tactic `decide` failed for proposition"
+    },
+    {
+      "diagnostic_index": 16,
+      "candidate_line": 2619,
+      "original_file": "H1",
+      "original_line": 2211,
+      "original_declaration": "Erdos64SmallOrderCages.bxP_treeEdge",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Tactic `decide` failed for proposition"
+    },
+    {
+      "diagnostic_index": 17,
+      "candidate_line": 2941,
+      "original_file": "H1",
+      "original_line": 2539,
+      "original_declaration": "Erdos64SmallOrderCages.runCert_sound",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "unexpected token '\u2264s'; expected ',' or binderPred"
+    },
+    {
+      "diagnostic_index": 18,
+      "candidate_line": 2941,
+      "original_file": "H1",
+      "original_line": 2539,
+      "original_declaration": "Erdos64SmallOrderCages.runCert_sound",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "elaboration function for `Lean.\u00abtermSatisfies_binder_pred%__\u00bb` has not been implemented"
+    },
+    {
+      "diagnostic_index": 19,
+      "candidate_line": 2781,
+      "original_file": "H1",
+      "original_line": 2379,
+      "original_declaration": "Erdos64SmallOrderCages.runCert_sound",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "unsolved goals"
+    },
+    {
+      "diagnostic_index": 20,
+      "candidate_line": 2779,
+      "original_file": "H1",
+      "original_line": 2377,
+      "original_declaration": "Erdos64SmallOrderCages.runCert_sound",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "unsolved goals"
+    },
+    {
+      "diagnostic_index": 21,
+      "candidate_line": 2764,
+      "original_file": "H1",
+      "original_line": 2362,
+      "original_declaration": "Erdos64SmallOrderCages.runCert_sound",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "unsolved goals"
+    },
+    {
+      "diagnostic_index": 22,
+      "candidate_line": 7664,
+      "original_file": "H2",
+      "original_line": 4543,
+      "original_declaration": "Cage70.Strip.Search.Ok.space",
+      "class": "shared popLe3 abbreviation requires unfolding before theorem rewrite",
+      "message_head": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "diagnostic_index": 23,
+      "candidate_line": 8094,
+      "original_file": "H2",
+      "original_line": 5033,
+      "original_declaration": "Cage70.Strip.Search.choose_new",
+      "class": "shared popLe3 abbreviation requires unfolding before theorem rewrite",
+      "message_head": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "diagnostic_index": 24,
+      "candidate_line": 8922,
+      "original_file": "H2",
+      "original_line": 5991,
+      "original_declaration": "Cage70.Twins.active",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "failed to synthesize instance of type class"
+    },
+    {
+      "diagnostic_index": 25,
+      "candidate_line": 8922,
+      "original_file": "H2",
+      "original_line": 5991,
+      "original_declaration": "Cage70.Twins.active",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Invalid dotted identifier notation: Not supported on type universe"
+    },
+    {
+      "diagnostic_index": 26,
+      "candidate_line": 8923,
+      "original_file": "H2",
+      "original_line": 5992,
+      "original_declaration": "Cage70.Twins.active",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Application type mismatch: The argument"
+    },
+    {
+      "diagnostic_index": 27,
+      "candidate_line": 8933,
+      "original_file": "H2",
+      "original_line": 6004,
+      "original_declaration": "Cage70.Twins.active_ne",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "failed to synthesize"
+    },
+    {
+      "diagnostic_index": 28,
+      "candidate_line": 8995,
+      "original_file": "H2",
+      "original_line": 6083,
+      "original_declaration": "Cage70.Twins.Meet",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Application type mismatch: The argument"
+    },
+    {
+      "diagnostic_index": 29,
+      "candidate_line": 8995,
+      "original_file": "H2",
+      "original_line": 6083,
+      "original_declaration": "Cage70.Twins.Meet",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Application type mismatch: The argument"
+    },
+    {
+      "diagnostic_index": 33,
+      "candidate_line": 9028,
+      "original_file": "H2",
+      "original_line": 6123,
+      "original_declaration": "Cage70.Twins.occupy",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Application type mismatch: The argument"
+    },
+    {
+      "diagnostic_index": 34,
+      "candidate_line": 9040,
+      "original_file": "H2",
+      "original_line": 6136,
+      "original_declaration": "Cage70.Twins.Down.cases",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Expected type must not contain metavariables"
+    },
+    {
+      "diagnostic_index": 35,
+      "candidate_line": 9049,
+      "original_file": "H2",
+      "original_line": 6145,
+      "original_declaration": "Cage70.Twins.Down.cases",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Expected type must not contain metavariables"
+    },
+    {
+      "diagnostic_index": 36,
+      "candidate_line": 9168,
+      "original_file": "H2",
+      "original_line": 6272,
+      "original_declaration": "Cage70.Twins.meet_fix",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Application type mismatch: The argument"
+    },
+    {
+      "diagnostic_index": 37,
+      "candidate_line": 9168,
+      "original_file": "H2",
+      "original_line": 6272,
+      "original_declaration": "Cage70.Twins.meet_fix",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Application type mismatch: The argument"
+    },
+    {
+      "diagnostic_index": 39,
+      "candidate_line": 9783,
+      "original_file": "H2",
+      "original_line": 6984,
+      "original_declaration": "Cage70.Twins.marked_bounds",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Application type mismatch: The argument"
+    },
+    {
+      "diagnostic_index": 40,
+      "candidate_line": 9788,
+      "original_file": "H2",
+      "original_line": 6989,
+      "original_declaration": "Cage70.Twins.marked_bounds",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Application type mismatch: The argument"
+    },
+    {
+      "diagnostic_index": 41,
+      "candidate_line": 9879,
+      "original_file": "H2",
+      "original_line": 7092,
+      "original_declaration": "Cage70.Twins.cross_path",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Expected type must not contain metavariables"
+    },
+    {
+      "diagnostic_index": 42,
+      "candidate_line": 9960,
+      "original_file": "H2",
+      "original_line": 7186,
+      "original_declaration": "Cage70.Twins.Ranked.order",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Expected type must not contain metavariables"
+    },
+    {
+      "diagnostic_index": 43,
+      "candidate_line": 10019,
+      "original_file": "H2",
+      "original_line": 7252,
+      "original_declaration": "Cage70.Twins.positioned_of",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Application type mismatch: The argument"
+    },
+    {
+      "diagnostic_index": 44,
+      "candidate_line": 10020,
+      "original_file": "H2",
+      "original_line": 7253,
+      "original_declaration": "Cage70.Twins.positioned_of",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Application type mismatch: The argument"
+    },
+    {
+      "diagnostic_index": 45,
+      "candidate_line": 10106,
+      "original_file": "H2",
+      "original_line": 7350,
+      "original_declaration": "Cage70.Twins.total_le",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "unexpected token 'then'; expected ':=', 'where' or '|'"
+    },
+    {
+      "diagnostic_index": 46,
+      "candidate_line": 10106,
+      "original_file": "H2",
+      "original_line": 7350,
+      "original_declaration": "Cage70.Twins.total_le",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Type mismatch"
+    },
+    {
+      "diagnostic_index": 47,
+      "candidate_line": 10106,
+      "original_file": "H2",
+      "original_line": 7350,
+      "original_declaration": "Cage70.Twins.total_le",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "failed to synthesize instance of type class"
+    },
+    {
+      "diagnostic_index": 48,
+      "candidate_line": 10106,
+      "original_file": "H2",
+      "original_line": 7350,
+      "original_declaration": "Cage70.Twins.total_le",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "Function expected at"
+    },
+    {
+      "diagnostic_index": 49,
+      "candidate_line": 10123,
+      "original_file": "H2",
+      "original_line": 7368,
+      "original_declaration": "Cage70.Twins.prefix_span",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "unexpected token 'then'; expected term"
+    },
+    {
+      "diagnostic_index": 50,
+      "candidate_line": 10141,
+      "original_file": "H2",
+      "original_line": 7389,
+      "original_declaration": "Cage70.Twins.field_bound",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "unexpected token 'then'; expected term"
+    },
+    {
+      "diagnostic_index": 51,
+      "candidate_line": 10141,
+      "original_file": "H2",
+      "original_line": 7389,
+      "original_declaration": "Cage70.Twins.field_bound",
+      "class": "Unicode comparison token fusion or its elaboration cascade",
+      "message_head": "unexpected syntax"
+    },
+    {
+      "diagnostic_index": 54,
+      "candidate_line": 10276,
+      "original_file": "H2",
+      "original_line": 7561,
+      "original_declaration": "Cage70.TwinSearch.Fits.space",
+      "class": "shared popLe3 abbreviation requires unfolding before theorem rewrite",
+      "message_head": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "diagnostic_index": 55,
+      "candidate_line": 10335,
+      "original_file": "H2",
+      "original_line": 7625,
+      "original_declaration": "Cage70.TwinSearch.Fits.enough",
+      "class": "shared popLe3 abbreviation requires unfolding before theorem rewrite",
+      "message_head": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "diagnostic_index": 56,
+      "candidate_line": 10439,
+      "original_file": "H2",
+      "original_line": 7743,
+      "original_declaration": "Cage70.TwinSearch.Fits.choose",
+      "class": "shared popLe3 abbreviation requires unfolding before theorem rewrite",
+      "message_head": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    }
+  ]
+}
