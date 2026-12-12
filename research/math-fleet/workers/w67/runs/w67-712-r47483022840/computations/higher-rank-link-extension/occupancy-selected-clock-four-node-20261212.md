@@ -1,0 +1,9 @@
+# All-rank four-node rational joint-chord quadrature
+
+For P(u)=prod_i (a_i+(b_i-a_i)u)^L_i with 0<=a_i<=b_i<=1 and nonnegative integer multiplicities, set Q4(P)=[184(P(3/28)+P(25/28))+167(P(12/28)+P(16/28))]/702. Then integral_0^1 P >= Q4(P) >= Q3(P), the preceding three-node rule.
+
+Proof: in the variable x=2u-1, P((1+x)/2) has nonnegative coefficients. All three probability measures are symmetric and normalized. For j>=1 the even moments of Q4 are M_j=(184*121^j+167*4^j)/(351*196^j), of uniform U_j=1/(2j+1), of Q3 V_j=(961/1728)*(576/961)^j. Direct rational calculation gives M_1=U_1=V_1, V_2<M_2<U_2 and (184/351)*(121/196)^3>V_3. For j>=2, M_(j+1)<= (121/196) M_j and (121/196)*(2j+3)/(2j+1)<=847/980<1. Therefore M_j<=U_j for all j. For j>=3, the outer-node term alone dominates V_j by the j=3 check and 121/196>576/961. This gives M_j>=V_j for every j, with strict inequality for j>=2. Summing coefficients proves the claim at arbitrary rank and multiplicity.
+
+The construction, orbit priorities and probabilities are unchanged. On each common selected-clock subcell use the same lower chords as the earlier three-node estimator, round each positive interpolation, power, product and weighted integral down, and retain the maximum of all prior certified alternatives. The proof applies to every rank, not just the numerical example.
+
+Replay: fetch the three pinned inputs in the receipt and parse the final JSON blocks of the two markdown files and the JSON file. Filter prior.results to r=14,g=6, call replay(prior,prev,local,[-1]) and fourNodeRegression(). Exact BigInt evaluation yielded lower30=999165554030904644033680046894, gain 18350846519705/10^30, 360 wins, 689208 node-class evaluations; 201 moment indices checked. This is a fixed-construction lower bound, not a global optimum or a solved root.
