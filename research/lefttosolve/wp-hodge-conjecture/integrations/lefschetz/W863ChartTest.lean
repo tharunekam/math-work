@@ -68,7 +68,7 @@ theorem chart_law_iff (hX : SmoothProj n d X) :
 /-- A single global weight and smoothness plus the chart criterion suffice
 for the exact registered OffDiagonalTest. -/
 theorem test_of_chart (hX : SmoothProj n d X)
-    (smooth : ∀ r, ContDiff ℝ r form)
+    (smooth : ∀ r : ℕ, ContDiff ℝ r form)
     (degree : a+b = 2*k) (off : a ≠ b)
     (law : ChartLaw X d k form a b) : OffDiagonalTest X d k form := by
   exact ⟨smooth, a, b, degree, off, law_of_chart hX law d⟩
@@ -76,7 +76,7 @@ theorem test_of_chart (hX : SmoothProj n d X)
 /-- The registered test is exactly the smooth fixed-character chart criterion. -/
 theorem test_iff_chart (hX : SmoothProj n d X) :
     OffDiagonalTest X d k form ↔
-      (∀ r, ContDiff ℝ r form) ∧ ∃ a b : ℕ,
+      (∀ r : ℕ, ContDiff ℝ r form) ∧ ∃ a b : ℕ,
         a+b = 2*k ∧ a ≠ b ∧ ChartLaw X d k form a b := by
   constructor
   · rintro ⟨smooth, a, b, degree, off, law⟩
