@@ -1,0 +1,1511 @@
+"""One-shot guarded successor: scoped cap construction, no root or publication mutations."""
+import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
+REPO="tharunekam/math-work"
+BASE="27f0dfd685b7dbf9f4ceec0be327720a66a8ac5d"
+PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
+# Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
+# audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
+# remain pinned at PARENT. Keep the exact current branch fence independent.
+W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261212-c96-persistent-domain-cover-65/REPORT.md"}
+OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
+BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
+RUN="mo316208-cap-auto-20261212-c96-column-implication-cover-66"
+KEY="cleanup:mo316208-upper-cap-support-998114cb"
+OPS="research/agent-operations/CONTROL.json"
+LEGACY="research/math-fleet/CONTROL.json"
+DIR="cleanup/mo316208-upper-cap-support-998114cb/"
+TOKEN=os.environ["GH_AUTH_TOKEN"]
+env={k:v for k,v in os.environ.items() if k not in ("GH_AUTH_TOKEN","GITHUB_TOKEN") and not k.startswith("GIT_CONFIG_")}
+gitenv=dict(env,GIT_CONFIG_COUNT="1",GIT_CONFIG_KEY_0="http.https://github.com/.extraheader",GIT_CONFIG_VALUE_0="AUTHORIZATION: basic "+base64.b64encode(("x-access-token:"+TOKEN).encode()).decode(),GIT_TERMINAL_PROMPT="0")
+def api(path):
+    req=urllib.request.Request("https://api.github.com/repos/"+REPO+"/"+path,headers={"Authorization":"Bearer "+TOKEN,"Accept":"application/vnd.github+json","User-Agent":RUN})
+    with urllib.request.urlopen(req,timeout=25) as resp: return json.load(resp)
+def head(branch): return api("git/ref/heads/"+branch)["object"]["sha"]
+def blob(raw): return hashlib.sha1(("blob %d\0"%len(raw)).encode()+raw).hexdigest()
+def read(path,commit,expected=None):
+    j=api("contents/"+path+"?ref="+commit)
+    raw=base64.b64decode(j["content"])
+    assert blob(raw)==j["sha"] and (expected is None or j["sha"]==expected)
+    return raw,j["sha"]
+def live(rec,now):
+    e=rec.get("expires_at")
+    return e is not None and dt.datetime.fromisoformat(e)>now
+def git(cwd,*args,check=True):
+    proc=subprocess.run(["git",*args],cwd=cwd,env=gitenv,check=False,capture_output=True,text=True)
+    if check and proc.returncode:
+        print("GIT_FAILURE="+json.dumps({"args":list(args),"status":proc.returncode,"stderr":proc.stderr[-12000:]}),flush=True)
+        proc.check_returncode()
+    return proc
+def init(cwd):
+    cwd.mkdir()
+    git(cwd,"init","-q")
+    git(cwd,"remote","add","origin","https://github.com/"+REPO+".git")
+    git(cwd,"config","user.name","github-actions[bot]")
+    git(cwd,"config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
+def current():
+    oh,lh=head("agent-operations"),head("math-fleet-control")
+    a,ab=read(OPS,oh); b,bb=read(LEGACY,lh)
+    return oh,lh,a,ab,b,bb
+def guard(ops,legacy,now,claim):
+    for k,r in ops["tasks"].items():
+        if "316208" in k and k!=KEY and live(r,now):
+            raise RuntimeError("Overlapping live modern owner "+k)
+    target=legacy["targets"]["mo-316208"]
+    for r in (target.get("lease") or {},legacy["workers"]["w09"].get("lease") or {}):
+        if live(r,now): raise RuntimeError("Overlapping legacy lease")
+    if (target.get("publish_intent") or {}).get("state")=="authorized":
+        raise RuntimeError("Live legacy publication intent")
+    parent=ops["tasks"]["lefttosolve:mo-316208"]
+    if parent["checkpoint"]["commit"]!=PARENT or parent["generation"]!=17 or parent["run_id"]!="w09-20261205t1108z-adic-core-successor": raise RuntimeError("Parent owner or checkpoint moved: review before work")
+    # A newly staged or queued W09 continuation is an overlapping owner even
+    # before its lease CAS. Check the exact latest known parent host and refs.
+    known="refs/heads/research/agent-claims-host-w09-20261205t1108z"
+    remote=git(opsdir,"ls-remote","--heads","origin","refs/heads/research/agent-claims-host-w09-*","refs/heads/research/math-fleet/w09").stdout.splitlines()
+    refmap=dict((ref,sha) for sha,ref in (line.split() for line in remote))
+    if any(ref.startswith("refs/heads/research/agent-claims-host-w09-") for ref in refmap) or refmap.get("refs/heads/research/math-fleet/w09")!=W09_HEAD:
+        raise RuntimeError("New or changed W09 continuation ref")
+    if claim:
+        support_known="refs/heads/research/mo316208-cap-host-20261205t1419z"
+        support_this="refs/heads/research/mo316208-cap-host-20261205t1549z"
+        assert head(support_this.removeprefix("refs/heads/"))==os.environ["GITHUB_SHA"], "A different host source has been staged"
+        support_refs=git(opsdir,"ls-remote","--heads","origin","refs/heads/research/mo316208-cap-host-*").stdout.splitlines()
+        assert [ref for sha,ref in (line.split() for line in support_refs)]==[support_this]
+        import urllib.parse
+        earlier=api("actions/runs?branch="+urllib.parse.quote(support_known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
+        if any(w["status"]!="completed" for w in earlier) or not any(w["id"]==47530120342 and w["head_sha"]=="f8cd2b7a9552fac37a1fccff801dc8ee2f90173f" and w["conclusion"]=="success" for w in earlier):raise RuntimeError("Retired support host terminal evidence changed")
+        own_runs=api("actions/runs?branch="+urllib.parse.quote(support_this.removeprefix("refs/heads/"),safe="")+"&per_page=100")["workflow_runs"]
+        if any(w["status"]!="completed" and str(w["id"])!=os.environ["GITHUB_RUN_ID"] for w in own_runs):
+            raise RuntimeError("Overlapping same-host continuation")
+        if not any(w["id"]==48887260297 and w["head_sha"]=="2ec441866343ab0cf8c630960c1ac37d25a00d2a" and w["status"]=="completed" and w["conclusion"]=="failure" for w in own_runs):raise RuntimeError("Failed preflight terminal evidence changed")
+        if not any(w["id"]==48877270397 and w["head_sha"]=="5991e8e166296dd137f5949f1b2901ab48d356f5" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
+        if not any(w["id"]==48896033364 and w["head_sha"]=="6a26d447979f82a197aa7f6addb78f4b948830e6" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("C88 exact successor terminal evidence changed")
+        if not any(w["id"]==48904743707 and w["head_sha"]=="9b6a359e580b4809e1cdde6601d638fb9de87fcf" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 52 host receipt missing")
+        if not any(w["id"]==48911784235 and w["head_sha"]=="6f4f88d53d138282cfb057ccbaa795cbde2e8e2c" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 53 terminal receipt missing")
+        if not any(w["id"]==48924068845 and w["head_sha"]=="1764f4eae59ef2bd29ebdfd4af231b59ff3ed0c0" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 54 terminal receipt missing")
+        if not any(w["id"]==48930030916 and w["head_sha"]=="a8da5f688af63b346afed84cf4b3b20cfd38887d" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 55 terminal receipt missing")
+        if not any(w["id"]==48946840049 and w["head_sha"]=="48b798bfb2d6f26e8777cf9e0197d26a96041ae4" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 56 terminal receipt missing")
+        if not any(w["id"]==48951262188 and w["head_sha"]=="f4904e3c69e1a76e46ab6936b7dc713a50c5b276" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 57 terminal receipt missing")
+        if not any(w["id"]==48956772220 and w["head_sha"]=="ad401664d9be0e811fc59eab376fe8e8d74471dc" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 58 terminal receipt missing")
+        if not any(w["id"]==48967933545 and w["head_sha"]=="5816ab8c3d09dea9ce118c6cd8a501eec67ff529" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 59 terminal receipt missing")
+        if not any(w["id"]==48973407282 and w["head_sha"]=="c857fda2501c7170fd8505114e57017fb0b87e38" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 60 terminal receipt missing")
+        if not any(w["id"]==48984367793 and w["head_sha"]=="e59807851f2c134f51b8480c6815613ec4a414ef" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 61 terminal receipt missing")
+        if not any(w["id"]==48990617835 and w["head_sha"]=="ca4890fd2224a19ff25b750420c63a09a32ba417" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 62 terminal receipt missing")
+        if not any(w["id"]==48996707350 and w["head_sha"]=="c2c700627e9b1f7255d6574157ef7dc2a815512c" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 63 terminal receipt missing")
+        if not any(w["id"]==49002727358 and w["head_sha"]=="b6a15273c34ec8cb4d4c7e7877b1aff3d5289821" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 64 terminal receipt missing")
+        if not any(w["id"]==49008901457 and w["head_sha"]=="3aa8661c5616f24334a98d2f2d7ae7151845fcbb" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 65 terminal receipt missing")
+        runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
+        if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
+    record=ops["tasks"][KEY]
+    if claim:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=65 or record["run_id"]!="mo316208-cap-auto-20261212-c96-persistent-domain-cover-65" or record["checkpoint"]!=OLD_CHECKPOINT:
+            raise RuntimeError("Scoped live owner or different checkpoint")
+        if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
+    else:
+        if record["run_id"]!=RUN or record["generation"]!=generation or not live(record,now):
+            raise RuntimeError("Successor fence lost")
+def transition(op,checkpoint=None):
+    global generation
+    for attempt in range(5):
+        oh,lh,raw,ab,legacyraw,bb=current()
+        before=json.loads(raw); legacy=json.loads(legacyraw)
+        now=dt.datetime.now(dt.UTC)
+        if op=="release":
+            rec=before["tasks"][KEY]
+            if rec["run_id"]==RUN and rec["generation"]==generation and rec["expires_at"] is None and rec["checkpoint"]==checkpoint:
+                return {"already_released":True,"record":rec,"observed_head":oh}
+            # Release only our own live fence, even if another lane unexpectedly acquired ownership.
+            assert rec["run_id"]==RUN and rec["generation"]==generation and live(rec,now)
+        else: guard(before,legacy,now,op=="claim")
+        action={"op":op,"track":"cleanup","task":KEY.split(":",1)[1],"run_id":RUN,"now":now.isoformat()}
+        if op!="claim": action["generation"]=generation
+        if checkpoint: action["checkpoint"]=checkpoint
+        (tmp/"ops.json").write_bytes(raw)
+        (tmp/"legacy.json").write_bytes(legacyraw)
+        (tmp/"action.json").write_text(json.dumps(action))
+        proposal=subprocess.check_output([sys.executable,str(tmp/"agent_claims.py"),"--state",str(tmp/"ops.json"),"--action",str(tmp/"action.json"),"--head",oh,"--blob",ab,"--legacy-state",str(tmp/"legacy.json"),"--legacy-head",lh,"--legacy-blob",bb],env=env)
+        p=json.loads(proposal)
+        assert p["changed"] and p["status"]==op and p["task"]==KEY and p["run_id"]==RUN and p["expected_head"]==oh and p["expected_blob"]==ab
+        content=p["content"].encode(); assert blob(content)==p["new_blob"]
+        after=json.loads(content); rec=after["tasks"][KEY]; old=before["tasks"][KEY]
+        assert rec["generation"]==p["generation"] and rec["run_id"]==RUN
+        assert after["revision"]==before["revision"]+1
+        if op=="claim": assert rec["generation"]==old["generation"]+1 and rec["phase"]==old["phase"]=="work" and rec["checkpoint"]==old["checkpoint"]
+        elif op=="release": assert rec["generation"]==generation and rec["checkpoint"]==checkpoint and rec["expires_at"] is None
+        elif op=="heartbeat": assert rec["generation"]==generation and rec["checkpoint"]==old["checkpoint"] and live(rec,now)
+        else: raise RuntimeError("unsupported transition")
+        before.pop("revision");after.pop("revision");before["tasks"].pop(KEY);after["tasks"].pop(KEY);assert before==after
+        git(opsdir,"fetch","--no-tags","--depth=1","origin","refs/heads/agent-operations")
+        if git(opsdir,"rev-parse","FETCH_HEAD").stdout.strip()!=oh: continue
+        git(opsdir,"checkout","--detach","-f",oh)
+        assert (opsdir/OPS).read_bytes()==raw
+        (opsdir/OPS).write_bytes(content)
+        git(opsdir,"add","--",OPS);git(opsdir,"commit","-q","-m",RUN+" "+op)
+        sha=git(opsdir,"rev-parse","HEAD").stdout.strip()
+        assert git(opsdir,"rev-parse","HEAD^").stdout.strip()==oh
+        if head("agent-operations")!=oh or head("math-fleet-control")!=lh: continue
+        if op=="claim" and head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved before claim")
+        push=git(opsdir,"push","origin","HEAD:refs/heads/agent-operations",check=False)
+        observed=head("agent-operations")
+        got,_=read(OPS,observed); actual=json.loads(got)["tasks"][KEY]
+        if actual==rec:
+            assert api("git/commits/"+sha)["parents"][0]["sha"]==oh
+            generation=rec["generation"]
+            receipt={"operation":op,"commit":sha,"observed_head":observed,"previous_head":oh,"previous_blob":ab,"legacy_head":lh,"legacy_blob":bb,"new_blob":p["new_blob"],"proposal_sha256":hashlib.sha256(proposal).hexdigest(),"record":rec}
+            print("TRANSITION="+json.dumps(receipt,sort_keys=True),flush=True)
+            return receipt
+        if push.returncode==0 or observed==oh: raise RuntimeError("CAS write not verified; stop")
+    raise RuntimeError("Fresh exact CAS attempts conflicted")
+
+
+import shutil
+from time import monotonic
+# The already committed primitive search source is reused, unchanged.
+def sha(b):return hashlib.sha256(b).hexdigest()
+with tempfile.TemporaryDirectory() as work:
+    tmp=pathlib.Path(work);opsdir=tmp/"ops";research=tmp/"research";init(opsdir);init(research)
+    planner,_=read("tools/agent_claims.py","2bd5b4f97d2ec08313cbf3068dcb6abc0bd26133","542477b7681c3b2c082689038e4fd6d59bc5a66b")
+    current_planner,_=read("tools/agent_claims.py",head("main"),"542477b7681c3b2c082689038e4fd6d59bc5a66b")
+    assert current_planner==planner, "Current planner changed"
+    (tmp/"agent_claims.py").write_bytes(planner)
+    print("PLANNER_SHA256="+sha(planner),flush=True)
+    git(research,"fetch","--no-tags","--depth=128","origin","refs/heads/"+OLD_BRANCH)
+    assert git(research,"rev-parse","FETCH_HEAD").stdout.strip()==BASE
+    git(research,"checkout","--detach",BASE)
+    git(research,"merge-base","--is-ancestor","f17518687fe76be12f8fdac5279572f541abf5ce",BASE)
+    history=git(research,"log","--reverse","--format=%H %s","--name-status","f17518687fe76be12f8fdac5279572f541abf5ce.."+BASE).stdout
+    root=research/DIR
+    state=json.loads((root/"STATE.json").read_text())
+    assert state["canonical_statement_blob"]=="ccbeb62b02bc08dac572c0ae55fe2260a2d369db" and not state["upper_cap_found"]
+    # Full source and receipt manifest from frozen Git bytes, not a mutable checkout.
+    deps={}
+    prior_model_hashes=set()
+    def objects(v):
+        if isinstance(v,dict):
+            yield v
+            for w in v.values():yield from objects(w)
+        elif isinstance(v,list):
+            for w in v:yield from objects(w)
+    for p in sorted(root.rglob("*")):
+        if p.is_file() and (p.suffix in (".py",".cpp") or "receipt" in p.name or "results.json"==p.name or p.name in ("large-row-attempts.json","residual-support.json","MANIFEST.json","PACKED.json","controls.json","frozen-inputs.json") or p.name.endswith(".selected.json") or p.name.endswith(".md") or p.name.endswith(".json") and any(d in p.parts for d in ("allowed-upper","triage-upper","cap-prefix-review"))):
+            rel=str(p.relative_to(research));raw=p.read_bytes()
+            assert git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+            deps[rel]=sha(raw)
+            if p.name.endswith(".receipt.json") or p.name in ("results.json","large-row-attempts.json"):
+                v=json.loads(raw)
+                for rec in objects(v):
+                    assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
+                    for key in ("model_sha256","model_proto_sha256","relaxed_model_sha256","repair_model_sha256","local_repair_model_sha256","forest_model_sha256"):
+                        h=rec.get(key)
+                        if isinstance(h,str):prior_model_hashes.add(h)
+    print("FROZEN_INPUTS="+str(len(deps)),flush=True)
+    # Reconcile the two latest actual unfixed solver receipts and exact model bytes.
+    failed=root/"cap-search/successor-20261209t1812z"
+    previous_results=json.loads((failed/"results.json").read_text())
+    assert len(previous_results)==2
+    for r in previous_results:
+        assert r["mask"]==0 and r["status"]=="UNKNOWN"
+        stem=failed/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert sha(stem.with_suffix(".pb").read_bytes())==r["model_sha256"]
+        assert sha(stem.with_suffix(".model.json").read_bytes())==r["model_description_sha256"]
+        assert sha(stem.with_suffix(".pruning.json").read_bytes())==r["pruning_sha256"]
+        assert sha(stem.with_suffix(".row-channels.json").read_bytes())==r["channel_sha256"]
+        assert sha(stem.with_suffix(".conditional-hall.json").read_bytes())==r["conditional_hall_sha256"]
+        assert sha((failed/"guarded-runner.py").read_bytes())==r["source_sha256"]
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"]
+    # Reconcile generation 20 actual build-failure receipts, not solver outcomes.
+    failed_pair=root/"cap-search/successor-20261209t2319z"
+    failed_results=json.loads((failed_pair/"results.json").read_text())
+    assert len(failed_results)==2
+    for r in failed_results:
+        stem=failed_pair/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["failure_stage"]=="build" and r["error"]=="TypeError: \'set\' object is not callable"
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        assert sha((failed_pair/"guarded-runner.py").read_bytes())==r["source_sha256"]=="842260aebf799073b76749d128ce0959861ed8b99f79619dfadf183b5da8405d"
+        assert "support=supported(list(by.values()),m)" in stem.with_suffix(".exception.txt").read_text()
+    repaired=root/"cap-search/successor-20261210-pair-support-repair-21"
+    repaired_results=json.loads((repaired/"results.json").read_text())
+    assert len(repaired_results)==2
+    for r in repaired_results:
+        stem=repaired/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["mask"]==0
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256"),(".conditional-hall.json","conditional_hall_sha256"),(".pair-support.json","pair_support_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((repaired/"guarded-runner.py").read_bytes())==r["source_sha256"]=="9cb1369396ae9b833231fbf50da7288c706936554d33a09870d105af072a5c8b"
+        assert r["model_sha256"] in prior_model_hashes
+    latest=root/"cap-search"/"successor-20261210-arc-incompatibility-22"
+    latest_results=json.loads((latest/"results.json").read_text())
+    assert len(latest_results)==2
+    for r in latest_results:
+        stem=latest/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["mask"]==0
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256"),(".conditional-hall.json","conditional_hall_sha256"),(".pair-support.json","pair_support_sha256"),(".arc-pair-cuts.json","arc_pair_cuts_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest/"guarded-runner.py").read_bytes())==r["source_sha256"]=="fc2145ae9948cd0f9998787a87362fb4fec4430965134ded75d88231863cdb05"
+        assert r["model_sha256"] in prior_model_hashes
+    # Actual generation 23 receipts, pinned before any new claim or solve.
+    latest23=root/"cap-search"/"successor-20261210-conditional-modular-23"
+    latest_results=json.loads((latest23/"results.json").read_text())
+    assert len(latest_results)==2
+    for r in latest_results:
+        stem=latest23/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["mask"]==0
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256"),(".conditional-hall.json","conditional_hall_sha256"),(".pair-support.json","pair_support_sha256"),(".arc-pair-cuts.json","arc_pair_cuts_sha256"),(".conditional-modular.json","conditional_modular_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest23/"guarded-runner.py").read_bytes())==r["source_sha256"]=="d291f0334a16090a9f9f430d6864d10927ce9371caacc07ae37bb1390c37f691"
+        assert r["model_sha256"] in prior_model_hashes
+    # Reconcile generation 24: no new cuts and deliberately no repeated solve.
+    latest24=root/"cap-search"/"successor-20261210-conditional-degree-24"
+    latest_results=json.loads((latest24/"results.json").read_text())
+    assert len(latest_results)==2
+    for r in latest_results:
+        stem=latest24/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="NO_NEW_CONDITIONAL_DEGREE_CUTS_NOT_SOLVED" and r["conditional_degree_candidates"]==r["conditional_degree_unary"]==0
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256"),(".conditional-hall.json","conditional_hall_sha256"),(".pair-support.json","pair_support_sha256"),(".arc-pair-cuts.json","arc_pair_cuts_sha256"),(".conditional-modular.json","conditional_modular_sha256"),(".conditional-degree.json","conditional_degree_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest24/"guarded-runner.py").read_bytes())==r["source_sha256"]=="94827afc443a6194c1537b9e1fcdfabdfad3443d34aaf6afedf885e6464b8102"
+        assert r["model_sha256"] in prior_model_hashes
+    # Read and reconcile the actual predecessor receipts and every bound model artifact before claiming.
+    latest25=root/"cap-search"/"successor-20261210-conditional-propagation-25"
+    latest_results=json.loads((latest25/"results.json").read_text())
+    assert len(latest_results)==2 and {r["C"] for r in latest_results}=={106,110}
+    for r in latest_results:
+        stem=latest25/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256"),(".conditional-hall.json","conditional_hall_sha256"),(".pair-support.json","pair_support_sha256"),(".arc-pair-cuts.json","arc_pair_cuts_sha256"),(".conditional-modular.json","conditional_modular_sha256"),(".conditional-degree.json","conditional_degree_sha256"),(".conditional-propagation.json","conditional_propagation_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest25/"guarded-runner.py").read_bytes())==r["source_sha256"]=="9f8f5ed60ebc167b909363a33b13db646df765df4fa52f75a57d509890f20137"
+        assert r["model_sha256"] in prior_model_hashes
+    latest26=root/"cap-search"/"successor-20261210-bidirectional-propagation-26"
+    latest_results=json.loads((latest26/"results.json").read_text())
+    assert len(latest_results)==2 and {r["C"] for r in latest_results}=={106,110}
+    for r in latest_results:
+        stem=latest26/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="NO_NEW_BIDIRECTIONAL_PROPAGATION_CUTS_NOT_SOLVED"
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256"),(".conditional-hall.json","conditional_hall_sha256"),(".pair-support.json","pair_support_sha256"),(".arc-pair-cuts.json","arc_pair_cuts_sha256"),(".conditional-modular.json","conditional_modular_sha256"),(".conditional-degree.json","conditional_degree_sha256"),(".conditional-propagation.json","conditional_propagation_sha256"),(".bidirectional-propagation.json","bidirectional_propagation_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest26/"guarded-runner.py").read_bytes())==r["source_sha256"]=="e327894e9b999b23a9e4855ff72a4733a076d83e925d984aa0077e6900ff892d"
+        assert r["model_sha256"] in prior_model_hashes
+    # Reconcile generation 27 actual candidate receipts and byte-bound artifacts.
+    latest27=root/"cap-search"/"successor-20261210-whole-row-propagation-27"
+    latest_results=json.loads((latest27/"results.json").read_text())
+    assert len(latest_results)==2 and {r["C"] for r in latest_results}=={106,110}
+    previous_by_width={r["C"]:r for r in latest_results}
+    for r in latest_results:
+        stem=latest27/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["mask"]==0
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256"),(".conditional-hall.json","conditional_hall_sha256"),(".pair-support.json","pair_support_sha256"),(".arc-pair-cuts.json","arc_pair_cuts_sha256"),(".conditional-modular.json","conditional_modular_sha256"),(".conditional-degree.json","conditional_degree_sha256"),(".conditional-propagation.json","conditional_propagation_sha256"),(".bidirectional-propagation.json","bidirectional_propagation_sha256"),(".whole-row-propagation.json","whole_row_propagation_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest27/"guarded-runner.py").read_bytes())==r["source_sha256"]=="cbe5b6740f4256f9cc8fee86c328ee4e0f96d45109f67a13097b6a926e2880e1"
+        assert r["model_sha256"] in prior_model_hashes
+    # Reconcile generation 28 receipts and exact source/model/cut bytes before claiming.
+    latest28=root/"cap-search"/"successor-20261210-row-intersection-matching-28"
+    last28=json.loads((latest28/"results.json").read_text())
+    assert len(last28)==2 and {r["C"] for r in last28}=={106,110}
+    matching_by_width={r["C"]:r for r in last28}
+    for r in last28:
+        stem=latest28/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["mask"]==0
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256"),(".conditional-hall.json","conditional_hall_sha256"),(".pair-support.json","pair_support_sha256"),(".arc-pair-cuts.json","arc_pair_cuts_sha256"),(".conditional-modular.json","conditional_modular_sha256"),(".conditional-degree.json","conditional_degree_sha256"),(".conditional-propagation.json","conditional_propagation_sha256"),(".bidirectional-propagation.json","bidirectional_propagation_sha256"),(".whole-row-propagation.json","whole_row_propagation_sha256"),(".row-intersection-matching.json","row_intersection_matching_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest28/"guarded-runner.py").read_bytes())==r["source_sha256"]=="35a04797a65b364f45e66c2e54efc439d4271115ff99b9ee1cf161a4b6e5e04f"
+        assert r["model_sha256"] in prior_model_hashes
+    # Reconcile generation 29 receipts and exact source/model/cut bytes before claiming.
+    latest29=root/"cap-search"/"successor-20261210-fallback-row-modular-29"
+    last29=json.loads((latest29/"results.json").read_text())
+    assert len(last29)==2 and {r["C"] for r in last29}=={106,110}
+    modular_by_width={r["C"]:r for r in last29}
+    for r in last29:
+        stem=latest29/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["mask"]==0
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256"),(".conditional-hall.json","conditional_hall_sha256"),(".pair-support.json","pair_support_sha256"),(".arc-pair-cuts.json","arc_pair_cuts_sha256"),(".conditional-modular.json","conditional_modular_sha256"),(".conditional-degree.json","conditional_degree_sha256"),(".conditional-propagation.json","conditional_propagation_sha256"),(".bidirectional-propagation.json","bidirectional_propagation_sha256"),(".whole-row-propagation.json","whole_row_propagation_sha256"),(".row-intersection-matching.json","row_intersection_matching_sha256"),(".fallback-row-modular.json","fallback_row_modular_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest29/"guarded-runner.py").read_bytes())==r["source_sha256"]=="8832d455aec6de77d4a84fb3f2efa7915c33c29c34bc59494b62356b79e5aa6d"
+        assert r["model_sha256"] in prior_model_hashes
+    # Reconcile generation 30 receipts and exact source/model/cut bytes before claiming.
+    latest30=root/"cap-search"/"successor-20261210-exact-residual-support-30"
+    last30=json.loads((latest30/"results.json").read_text())
+    assert len(last30)==2 and {r["C"] for r in last30}=={106,110}
+    exact_by_width={r["C"]:r for r in last30}
+    for r in last30:
+        stem=latest30/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["mask"]==0
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256"),(".conditional-hall.json","conditional_hall_sha256"),(".pair-support.json","pair_support_sha256"),(".arc-pair-cuts.json","arc_pair_cuts_sha256"),(".conditional-modular.json","conditional_modular_sha256"),(".conditional-degree.json","conditional_degree_sha256"),(".conditional-propagation.json","conditional_propagation_sha256"),(".bidirectional-propagation.json","bidirectional_propagation_sha256"),(".whole-row-propagation.json","whole_row_propagation_sha256"),(".row-intersection-matching.json","row_intersection_matching_sha256"),(".fallback-row-modular.json","fallback_row_modular_sha256"),(".exact-residual-support.json","exact_residual_support_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest30/"guarded-runner.py").read_bytes())==r["source_sha256"]=="7a57a2b8b904c14ad624e900384adc428fb2554862acb6efed1c7edee1fc7244"
+        assert r["model_sha256"] in prior_model_hashes
+    # Reconcile generation 31 receipts and exact source/model/cut bytes before claiming.
+    latest31=root/"cap-search"/"successor-20261210-coupled-fallback-support-31"
+    last31=json.loads((latest31/"results.json").read_text())
+    assert len(last31)==2 and {r["C"] for r in last31}=={106,110}
+    coupled_by_width={r["C"]:r for r in last31}
+    for r in last31:
+        stem=latest31/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["mask"]==0
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256"),(".conditional-hall.json","conditional_hall_sha256"),(".pair-support.json","pair_support_sha256"),(".arc-pair-cuts.json","arc_pair_cuts_sha256"),(".conditional-modular.json","conditional_modular_sha256"),(".conditional-degree.json","conditional_degree_sha256"),(".conditional-propagation.json","conditional_propagation_sha256"),(".bidirectional-propagation.json","bidirectional_propagation_sha256"),(".whole-row-propagation.json","whole_row_propagation_sha256"),(".row-intersection-matching.json","row_intersection_matching_sha256"),(".fallback-row-modular.json","fallback_row_modular_sha256"),(".exact-residual-support.json","exact_residual_support_sha256"),(".coupled-fallback-support.json","coupled_fallback_support_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest31/"guarded-runner.py").read_bytes())==r["source_sha256"]=="ecd38b38dd508a25615101ae2513f3cea399b423d4bbbe81a1cde86af6008fd7"
+        assert r["model_sha256"] in prior_model_hashes
+    # Reconcile generation 32 receipts and exact source/model/cut bytes before claiming.
+    latest32=root/"cap-search"/"successor-20261210-mitm-coupled-32"
+    last32=json.loads((latest32/"results.json").read_text())
+    assert len(last32)==2 and {r["C"] for r in last32}=={106,110}
+    wide_by_width={r["C"]:r for r in last32}
+    for r in last32:
+        stem=latest32/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["mask"]==0
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256"),(".conditional-hall.json","conditional_hall_sha256"),(".pair-support.json","pair_support_sha256"),(".arc-pair-cuts.json","arc_pair_cuts_sha256"),(".conditional-modular.json","conditional_modular_sha256"),(".conditional-degree.json","conditional_degree_sha256"),(".conditional-propagation.json","conditional_propagation_sha256"),(".bidirectional-propagation.json","bidirectional_propagation_sha256"),(".whole-row-propagation.json","whole_row_propagation_sha256"),(".row-intersection-matching.json","row_intersection_matching_sha256"),(".fallback-row-modular.json","fallback_row_modular_sha256"),(".exact-residual-support.json","exact_residual_support_sha256"),(".coupled-fallback-support.json","coupled_fallback_support_sha256"),(".mitm-coupled-support.json","mitm_coupled_support_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest32/"guarded-runner.py").read_bytes())==r["source_sha256"]=="e2b297ebfcfc64248c540699c68b44324f0d89bbf3ce35cbb30e92a2c913c87f"
+        assert r["model_sha256"] in prior_model_hashes
+    # Generation 33 actual candidate receipts, exact source and all cut/model bytes.
+    latest33=root/"cap-search"/"successor-20261210-diverse-row-support-33"
+    last33=json.loads((latest33/"results.json").read_text())
+    assert len(last33)==2 and {r["C"] for r in last33}=={106,110}
+    diverse_by_width={r["C"]:r for r in last33}
+    for r in last33:
+        stem=latest33/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["mask"]==0
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256"),(".conditional-hall.json","conditional_hall_sha256"),(".pair-support.json","pair_support_sha256"),(".arc-pair-cuts.json","arc_pair_cuts_sha256"),(".conditional-modular.json","conditional_modular_sha256"),(".conditional-degree.json","conditional_degree_sha256"),(".conditional-propagation.json","conditional_propagation_sha256"),(".bidirectional-propagation.json","bidirectional_propagation_sha256"),(".whole-row-propagation.json","whole_row_propagation_sha256"),(".row-intersection-matching.json","row_intersection_matching_sha256"),(".fallback-row-modular.json","fallback_row_modular_sha256"),(".exact-residual-support.json","exact_residual_support_sha256"),(".coupled-fallback-support.json","coupled_fallback_support_sha256"),(".mitm-coupled-support.json","mitm_coupled_support_sha256"),(".diverse-row-support.json","diverse_row_support_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest33/"guarded-runner.py").read_bytes())==r["source_sha256"]=="e5b1d40310f61cb472e8dfea92150a04e34ffe31004d84904b8b28b47ca3e8e8"
+        assert r["model_sha256"] in prior_model_hashes
+    # Pin actual generation 34 receipts and both relaxed incumbent vectors before work.
+    latest34=root/"cap-search"/"successor-20261210-pole-relax-repair-34"
+    last34=json.loads((latest34/"results.json").read_text())
+    assert len(last34)==2 and {r["C"] for r in last34}=={106,110}
+    local_by_width={r["C"]:r for r in last34}
+    for r in last34:
+        stem=latest34/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]==r["repair_status"]=="UNKNOWN" and r["relaxed_status"]=="FEASIBLE"
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".relaxed.pb","relaxed_model_sha256"),(".repair.pb","repair_model_sha256"),(".relaxed.selected.json","relaxed_selected_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest34/"guarded-runner.py").read_bytes())==r["source_sha256"]=="95c1d069e57a41094161cbc92efce426bb9bb88953e9601b61d8c5ae31f1818f"
+        assert r["model_sha256"]==diverse_by_width[r["C"]]["model_sha256"]
+        assert r["relaxed_bad_poles"]==({106:10,110:9}[r["C"]])
+    # Reconcile both actual restricted generation 35 receipts before any new claim.
+    latest35=root/"cap-search"/"successor-20261210-local-pole-repair-35"
+    last35=json.loads((latest35/"results.json").read_text())
+    assert len(last35)==2 and {r["C"] for r in last35}=={106,110}
+    prior_local={r["C"]:r for r in last35}
+    for r in last35:
+        stem=latest35/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]==r["local_status"]=="INFEASIBLE" and not r["formal_exclusion"]
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".local.pb","local_repair_model_sha256"),(".local-neighborhood.json","local_neighborhood_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest35/"guarded-runner.py").read_bytes())==r["source_sha256"]=="f429f75e1cae81fed1f819c59f8501dda09a3d9229bdaa0041920f4a3020bbee"
+        assert r["model_sha256"]==local_by_width[r["C"]]["model_sha256"]
+    # Reconcile every diagnostic and final generation 36 model before claiming.
+    latest36=root/"cap-search"/"successor-20261210-core-guided-repair-36"
+    last36=json.loads((latest36/"results.json").read_text())
+    assert len(last36)==2 and {r["C"] for r in last36}=={106,110}
+    prior_core={r["C"]:r for r in last36}
+    for r in last36:
+        stem=latest36/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]==r["local_status"]=="INFEASIBLE" and not r["formal_exclusion"]
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".local.pb","local_repair_model_sha256"),(".core-repair.json","core_repair_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest36/"guarded-runner.py").read_bytes())==r["source_sha256"]=="6c9fd21f85283733e1fbb3c1e767c53e9e5cdeadd8b078c1ec740323a48b5f94"
+        assert r["model_sha256"]==prior_local[r["C"]]["model_sha256"]
+        attempts=json.loads(stem.with_suffix(".core-repair.json").read_text())["attempts"]
+        assert len(attempts)==7 and all(a["status"]=="UNKNOWN" for a in attempts[:-1])
+        for a in attempts[:-1]:
+            assert sha(stem.with_suffix(f'.core-{a["attempt"]}.pb').read_bytes())==a["model_sha256"]
+            prior_model_hashes.add(a["model_sha256"])
+        assert attempts[-1]["model_sha256"]==r["local_repair_model_sha256"]
+    # Reconcile actual generation 37 neutral forests and exact repair models before any claim.
+    latest37=root/"cap-search"/"successor-20261210-neutral-forest-repair-37"
+    last37=json.loads((latest37/"results.json").read_text())
+    assert len(last37)==2 and {r["C"] for r in last37}=={106,110}
+    prior_forest={r["C"]:r for r in last37}
+    for r in last37:
+        stem=latest37/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]==r["repair_status"]=="UNKNOWN" and r["forest_status"]=="FEASIBLE"
+        assert r["forest_exact_verified"] and not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".forest.pb","forest_model_sha256"),(".repair.pb","repair_model_sha256"),(".forest.selected.json","forest_selected_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest37/"guarded-runner.py").read_bytes())==r["source_sha256"]=="33774814c2d9215f3eecb8274797748d7f195b878bc5430f441b7c7aaed1e9b8"
+        assert r["model_sha256"]==prior_core[r["C"]]["model_sha256"]
+        assert r["forest_selected"]=={106:67,110:72}[r["C"]]
+    # Bind the exact last candidate receipts and every attempted local model.
+    latest38=root/"cap-search"/"successor-20261210-pole-exchange-38"
+    last38=json.loads((latest38/"results.json").read_text())
+    assert len(last38)==2 and {r["C"] for r in last38}=={106,110}
+    for r in last38:
+        stem=latest38/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["repair_status"]=="SKIPPED_UNCHANGED_INCUMBENT"
+        assert r["forest_exact_verified"] and not r["exact_upper_verified"] and not r["cap_full_replay"] and not r["formal_exclusion"]
+        assert r["forest_selected"]==prior_forest[r["C"]]["forest_selected"]=={106:67,110:72}[r["C"]]
+        assert r["forest_selected_sha256"]==prior_forest[r["C"]]["forest_selected_sha256"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".exchange.json","exchange_sha256"),(".forest.selected.json","forest_selected_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        assert sha((latest38/"guarded-runner.py").read_bytes())==r["source_sha256"]=="0783de9bd2c86429c1298cf7fe82c64d79bf8d81628cebea5243e0968d580a80"
+        assert r["model_sha256"]==prior_forest[r["C"]]["model_sha256"]
+        audit=json.loads(stem.with_suffix(".exchange.json").read_text())
+        assert audit["original"]==audit["final"]==r["forest_selected"] and not audit["greedy"] and len(audit["attempts"])==5
+        for a in audit["attempts"]:
+            assert a["status"] in ("UNKNOWN","INFEASIBLE") and a["before"]==a["after"]==r["forest_selected"]
+            assert sha(stem.with_suffix(f'.exchange-{a["round"]}.pb').read_bytes())==a["model_sha256"]
+            prior_model_hashes.add(a["model_sha256"])
+    prior_forest={r["C"]:r for r in last38}
+    latest39=root/"cap-search"/"successor-20261210-multipole-exchange-39"
+    last39=json.loads((latest39/"results.json").read_text())
+    assert len(last39)==2 and {r["C"] for r in last39}=={106,110}
+    for r in last39:
+        stem=latest39/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert r["status"]=="UNKNOWN" and r["repair_status"]=="SKIPPED_UNCHANGED_INCUMBENT"
+        assert r["forest_exact_verified"] and not r["exact_upper_verified"] and not r["formal_exclusion"]
+        assert r["forest_selected_sha256"]==prior_forest[r["C"]]["forest_selected_sha256"]
+        assert sha((latest39/"guarded-runner.py").read_bytes())==r["source_sha256"]
+        for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".exchange.json","exchange_sha256"),(".forest.selected.json","forest_selected_sha256")):
+            assert sha(stem.with_suffix(suffix).read_bytes())==r[key]
+        audit=json.loads(stem.with_suffix(".exchange.json").read_text())
+        assert audit["original"]==audit["final"]==r["forest_selected"] and not audit["greedy"]
+    # Check every archived actual candidate receipt against immutable Git bytes
+    # BEFORE claiming or invoking a solver. Reject any previously tried width,
+    # or positive cap requiring integration, rather than merely changing seed.
+    # Gen40 ran C118 only. Bind all of its actual artifacts and the previously
+    # read 188 receipts by exact frozen hashes; C122 was staged but never built.
+    latest40=root/"cap-search"/"successor-20261211-new-geometries-40"
+    last40=json.loads((latest40/"results.json").read_text())
+    assert len(last40)==1 and last40[0]["C"]==118
+    prev40=last40[0]
+    assert prev40["status"]=="UNKNOWN" and prev40["mask"]==0
+    assert not prev40["exact_upper_verified"] and not prev40["cap_full_replay"] and not prev40["formal_exclusion"]
+    assert prev40["model_sha256"]=="842778fb5d0cdf3b089eeddc33f7af9b72b3b4588b320bea122fe660834b9118"
+    assert prev40["source_sha256"]=="32a05b17be41c02a9996a5d391cf8e5684e2554e91cf044cba1f701f29060cbb"
+    assert json.loads((latest40/"unfixed-C118-core5.receipt.json").read_text())==prev40
+    assert sha((latest40/"unfixed-C118-core5.pb").read_bytes())==prev40["model_sha256"]
+    assert sha((latest40/"guarded-runner.py").read_bytes())==prev40["source_sha256"]
+    for rel,h in json.loads((latest40/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest40/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h, ("Previously reconciled frozen input changed",rel)
+    planned=json.loads((latest40/"domains.json").read_text())["chosen"]
+    assert planned==[dict(C=118,shift=20,sink=30,core_id=5),dict(C=122,shift=14,sink=24,core_id=3)]
+    assert not list(latest40.glob("unfixed-C122-*"))
+    # Reconcile the completed generation 41, including all model/cut bytes.
+    latest41=root/"cap-search"/"successor-20261211-c122-41"
+    last41=json.loads((latest41/"results.json").read_text())
+    assert len(last41)==1 and last41[0]["C"]==122
+    prev41=last41[0]
+    assert prev41["status"]=="UNKNOWN" and prev41["mask"]==0
+    assert not prev41["exact_upper_verified"] and not prev41["cap_full_replay"] and not prev41["formal_exclusion"]
+    assert prev41["model_sha256"]=="ae5cde51d990e301cb3260b6ec72654e29db3d23c5ae77442da340353cb382c5"
+    assert prev41["source_sha256"]=="8547e463ee80cb3d340dcf815e6c36dcdb6f47deccc329210e3ca6bd5fe52e02"
+    assert json.loads((latest41/"unfixed-C122-core3.receipt.json").read_text())==prev41
+    assert sha((latest41/"unfixed-C122-core3.pb").read_bytes())==prev41["model_sha256"]
+    assert sha((latest41/"guarded-runner.py").read_bytes())==prev41["source_sha256"]
+    for rel,h in json.loads((latest41/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest41/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h, ("Previously reconciled frozen input changed",rel)
+    assert json.loads((latest41/"domains.json").read_text())["chosen"]==[dict(C=122,shift=14,sink=24,core_id=3)]
+    # Reconcile the actual released generation 42 and all of its frozen inputs.
+    latest42=root/"cap-search"/"successor-20261211-c124-42"
+    last42=json.loads((latest42/"results.json").read_text())
+    assert len(last42)==1 and last42[0]["C"]==124
+    prev42=last42[0]
+    assert prev42["status"]=="UNKNOWN" and prev42["mask"]==0
+    assert not prev42["exact_upper_verified"] and not prev42["cap_full_replay"] and not prev42["formal_exclusion"]
+    assert prev42["model_sha256"]=="4c588fe1c7560a097b096ec464390284c6d92070d468185ee4bbdbf47379815f"
+    assert prev42["source_sha256"]=="4e0492e31590a37fd191ba350b0a96d2eedd8a073aa3f7fc19df33d4821e2694"
+    assert json.loads((latest42/"unfixed-C124-core5.receipt.json").read_text())==prev42
+    assert sha((latest42/"unfixed-C124-core5.pb").read_bytes())==prev42["model_sha256"]
+    assert sha((latest42/"guarded-runner.py").read_bytes())==prev42["source_sha256"]
+    for rel,h in json.loads((latest42/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest42/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h, ("Previously reconciled frozen input changed",rel)
+    assert json.loads((latest42/"domains.json").read_text())["chosen"]==[dict(C=124,shift=20,sink=30,core_id=5)]
+    # Reconcile released generation 43 before the fresh claim.
+    latest43=root/"cap-search"/"successor-20261211-c112-43"
+    last43=json.loads((latest43/"results.json").read_text())
+    assert len(last43)==1 and last43[0]["C"]==112
+    prev43=last43[0]
+    assert prev43["status"]=="UNKNOWN" and prev43["mask"]==0
+    assert not prev43["exact_upper_verified"] and not prev43["cap_full_replay"] and not prev43["formal_exclusion"]
+    assert prev43["model_sha256"]=="564514eae68bb970da9ba65c68c3aa4f0a1f3f044074172199c8409b42eed15b"
+    assert prev43["source_sha256"]=="1e93535dbdc0f392405a3111a0db136ce7005d1b05a80508ba5a263231ed1545"
+    assert json.loads((latest43/"unfixed-C112-core5.receipt.json").read_text())==prev43
+    assert sha((latest43/"unfixed-C112-core5.pb").read_bytes())==prev43["model_sha256"]
+    assert sha((latest43/"guarded-runner.py").read_bytes())==prev43["source_sha256"]
+    for rel,h in json.loads((latest43/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest43/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h, ("Previously reconciled frozen input changed",rel)
+    assert json.loads((latest43/"domains.json").read_text())["chosen"]==[dict(C=112,shift=20,sink=30,core_id=5)]
+    # Reconcile the actual released generation 44, exact model and frozen source.
+    latest44=root/"cap-search"/"successor-20261211-c96-44"
+    last44=json.loads((latest44/"results.json").read_text())
+    assert len(last44)==1 and last44[0]["C"]==96
+    prev44=last44[0]
+    assert prev44["status"]=="UNKNOWN" and prev44["mask"]==0
+    assert not prev44["exact_upper_verified"] and not prev44["cap_full_replay"] and not prev44["formal_exclusion"]
+    assert prev44["model_sha256"]=="e40cea5e7809422c70eaa6175a7d29174458731f8077a0fd0b3d297f99d91463"
+    assert prev44["source_sha256"]=="7acdc7efa0c42074eec72141c9ff1274d6ad062c7596224cd1603f4388e825ff"
+    assert json.loads((latest44/"unfixed-C96-core5.receipt.json").read_text())==prev44
+    assert sha((latest44/"unfixed-C96-core5.pb").read_bytes())==prev44["model_sha256"]
+    assert sha((latest44/"guarded-runner.py").read_bytes())==prev44["source_sha256"]
+    for rel,h in json.loads((latest44/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest44/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h, ("Previously reconciled frozen input changed",rel)
+    assert json.loads((latest44/"domains.json").read_text())["chosen"]==[dict(C=96,shift=20,sink=30,core_id=5)]
+    # Bind the actual predecessor packet, including the complete enlarged row catalogue.
+    latest47=root/"cap-search"/"successor-20261211-c76-degree-review-47"
+    for rel,h in json.loads((latest47/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    last47=json.loads((latest47/"results.json").read_text())
+    assert len(last47)==1
+    prev47=last47[0]
+    assert prev47==json.loads((latest47/"unfixed-C76-core5-relaxed-degree-cover.receipt.json").read_text())
+    assert prev47["C"]==76 and prev47["core_id"]==5 and prev47["status"]=="EXHAUSTED" and prev47["nonempty_rows"]==3388 and prev47["leaves"]==0
+    assert not prev47["exact_upper_verified"] and not prev47["cap_full_replay"] and not prev47["formal_exclusion"]
+    assert sha((latest47/"guarded-runner.py").read_bytes())==prev47["source_sha256"]
+    assert sha((latest47/"relaxed-neutral-rows.json").read_bytes())==prev47["complete_catalogue_sha256"]
+    # Reconstruct the C84 catalogue independently, including its prior fallback pole.
+    latest48=root/"cap-search"/"successor-20261211-c84-48"
+    for rel,h in json.loads((latest48/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    stem48=latest48/"unfixed-C84-core5"
+    last48=json.loads((latest48/"results.json").read_text())
+    assert len(last48)==1
+    prev48=last48[0]
+    assert prev48==json.loads(stem48.with_suffix(".receipt.json").read_text())
+    assert (prev48["C"],prev48["shift"],prev48["sink"],prev48["core_id"],prev48["mask"])==(84,20,30,5,0)
+    assert prev48["status"]=="UNKNOWN" and prev48["fallback_poles"]==1
+    assert (prev48["initial_arcs"],prev48["retained_arcs"],prev48["channel_poles"],prev48["channel_rows"])==(4164,1372,136,14705)
+    assert not prev48["exact_upper_verified"] and not prev48["cap_full_replay"] and not prev48["formal_exclusion"]
+    assert sha((latest48/"guarded-runner.py").read_bytes())==prev48["source_sha256"]
+    for suffix,key in ((".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256")):
+        assert sha(stem48.with_suffix(suffix).read_bytes())==prev48[key]
+    for rel,h in json.loads((latest48/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h, ("Previously reconciled frozen input changed",rel)
+    # Reconcile the complete C84 catalogue and C88 diagnostic run, before acquiring ownership.
+    latest49=root/"cap-search"/"successor-20261211-c84-full-catalogue-49"
+    latest50=root/"cap-search"/"successor-20261211-c88-50"
+    for previous in (latest49,latest50):
+        for rel,h in json.loads((previous/"MANIFEST.json").read_text()).items():
+            raw=(research/rel).read_bytes()
+            assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+        for rel,h in json.loads((previous/"frozen-inputs.json").read_text()).items():
+            assert deps.get(rel)==h, ("Previously reconciled frozen input changed",rel)
+    last49=json.loads((latest49/"results.json").read_text())
+    assert len(last49)==1
+    prev49=last49[0]
+    assert prev49==json.loads((latest49/"unfixed-C84-core5-full-catalogue-cover.receipt.json").read_text())
+    assert prev49["C"]==84 and prev49["status"]=="EXHAUSTED" and prev49["nonempty_rows"]==23863 and prev49["leaves"]==0
+    assert not prev49["exact_upper_verified"] and not prev49["cap_full_replay"] and not prev49["formal_exclusion"]
+    assert sha((latest49/"guarded-runner.py").read_bytes())==prev49["source_sha256"]
+    assert sha((latest49/"complete-neutral-rows.json").read_bytes())==prev49["complete_catalogue_sha256"]
+    stem50=latest50/"unfixed-C88-core5"
+    last50=json.loads((latest50/"results.json").read_text())
+    # Run 48887260297 failed before ownership or computation: the archived
+    # results.json is a single-element list, not the REPORT.md wrapper.
+    assert isinstance(last50,list) and len(last50)==1
+    prev50=last50[0]
+    assert prev50==json.loads(stem50.with_suffix(".receipt.json").read_text())
+    assert (prev50["C"],prev50["shift"],prev50["sink"],prev50["core_id"],prev50["mask"])==(88,20,30,5,0)
+    assert prev50["status"]=="UNKNOWN" and prev50["fallback_poles"]==3
+    assert (prev50["initial_arcs"],prev50["retained_arcs"],prev50["channel_poles"],prev50["channel_rows"])==(4696,1649,142,24265)
+    assert not prev50["exact_upper_verified"] and not prev50["cap_full_replay"] and not prev50["formal_exclusion"]
+    assert prev50["model_sha256"]=="7bd91cc2d1cd5bb7df89d192935f04646a90d6d95cf9fb36cbe9067866a6b8ff"
+    assert sha((latest50/"guarded-runner.py").read_bytes())==prev50["source_sha256"]
+    for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256")):
+        assert sha(stem50.with_suffix(suffix).read_bytes())==prev50[key]
+    # Reconcile the last complete C88 result and all immutable inputs before new work.
+    latest51=root/"cap-search"/"successor-20261211-c88-mitm-51"
+    last51=json.loads((latest51/"results.json").read_text())
+    assert isinstance(last51,list) and len(last51)==1
+    prev51=last51[0]
+    assert prev51==json.loads((latest51/"unfixed-C88-core5-full-catalogue-cover.receipt.json").read_text())
+    assert (prev51["C"],prev51["core_id"],prev51["status"],prev51["nonempty_rows"],prev51["leaves"])==(88,5,"EXHAUSTED",54415,0)
+    assert not prev51["exact_upper_verified"] and not prev51["cap_full_replay"] and not prev51["formal_exclusion"]
+    for rel,h in json.loads((latest51/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest51/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h, ("Previously reconciled frozen input changed",rel)
+    assert sha((latest51/"complete-neutral-rows.json").read_bytes())==prev51["complete_catalogue_sha256"]
+    # C96 was only a diagnostic CP-SAT UNKNOWN. Reuse its frozen model
+    # and replay necessary arithmetic support, not the diagnostic cuts.
+    stem96=latest44/"unfixed-C96-core5"
+    assert (prev44["C"],prev44["shift"],prev44["sink"],prev44["core_id"],prev44["mask"])==(96,20,30,5,0)
+    assert (prev44["initial_arcs"],prev44["retained_arcs"],prev44["channel_poles"],prev44["channel_rows"],prev44["fallback_poles"])==(5856,2229,138,16230,23)
+    for suffix,key in ((".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256")):
+        assert sha(stem96.with_suffix(suffix).read_bytes())==prev44[key]
+    # Gen52 exhausted its row-storage budget, not its search space.
+    latest52=root/"cap-search"/"successor-20261211-c96-mitm-52"
+    last52=json.loads((latest52/"results.json").read_text())
+    assert isinstance(last52,list) and len(last52)==1
+    prev52=last52[0]
+    assert prev52==json.loads((latest52/"unfixed-C96-core5-full-catalogue-cover.receipt.json").read_text())
+    assert (prev52["C"],prev52["shift"],prev52["sink"],prev52["core_id"],prev52["status"],prev52["failure_stage"],prev52["error"])==(96,20,30,5,"BUDGET","mitm_relaxed_catalogue","single-pole row budget")
+    assert not prev52["exact_upper_verified"] and not prev52["cap_full_replay"] and not prev52["formal_exclusion"]
+    assert prev52["source_sha256"]=="77795e39a3350f9450fa0db9e61bf9dda590455d02fb67ac9a94008af4e271ed"
+    assert sha((latest52/"guarded-runner.py").read_bytes())==prev52["source_sha256"]
+    for rel,h in json.loads((latest52/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest52/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h, ("Previously reconciled frozen input changed",rel)
+    prev_counts={r["S"]:r["neutral_rows"] for r in json.loads((latest52/"per-pole-progress.json").read_text())}
+    assert max(prev_counts)==91
+    # Reconcile generation 53/54 and all actual historical candidate bytes.
+    latest53=root/"cap-search"/"successor-20261212-c96-mdd-53"
+    latest54=root/"cap-search"/"successor-20261212-c96-mdd-54"
+    for previous in (latest53,latest54):
+        for rel,h in json.loads((previous/"MANIFEST.json").read_text()).items():
+            raw=(research/rel).read_bytes()
+            assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+        for rel,h in json.loads((previous/"frozen-inputs.json").read_text()).items():
+            assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    old53=json.loads((latest53/"results.json").read_text())
+    assert len(old53)==1 and old53[0]==json.loads((latest53/"unfixed-C96-core5-exact-mdd.receipt.json").read_text())
+    assert old53[0]["status"]=="ERROR" and old53[0]["error"]=="ModuleNotFoundError: No module named 'ortools'"
+    last54=json.loads((latest54/"results.json").read_text())
+    assert len(last54)==1
+    prev54=last54[0]
+    assert prev54==json.loads((latest54/"unfixed-C96-core5-exact-mdd.receipt.json").read_text())
+    assert (prev54["C"],prev54["shift"],prev54["sink"],prev54["core_id"],prev54["mask"],prev54["status"])==(96,20,30,5,0,"UNKNOWN")
+    assert not prev54["exact_upper_verified"] and not prev54["cap_full_replay"] and not prev54["formal_exclusion"]
+    assert sha((latest54/"guarded-runner.py").read_bytes())==prev54["source_sha256"]
+    graph=latest54/"exact-mdd.jsonl"
+    modelpath=latest54/"unfixed-C96-core5-exact-mdd.model.json"
+    assert sha(graph.read_bytes())==prev54["automata_sha256"]=="79e0edc355a3e6fa4620f8bf0df177566ef99397d55b6f0bfaf85d99b780b14b"
+    assert sha(modelpath.read_bytes())==prev54["new_model_description_sha256"]
+    assert sha((latest54/"unfixed-C96-core5-exact-mdd.pb").read_bytes())==prev54["model_sha256"]
+    latest55=root/"cap-search"/"successor-20261212-c96-mdd-gac-55"
+    for rel,h in json.loads((latest55/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest55/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    last55=json.loads((latest55/"results.json").read_text())
+    assert len(last55)==1
+    prev55=last55[0]
+    assert prev55==json.loads((latest55/"unfixed-C96-core5-mdd-gac.receipt.json").read_text())
+    assert (prev55["C"],prev55["shift"],prev55["sink"],prev55["core_id"],prev55["mask"],prev55["status"],prev55["best_partial_edges"])==(96,20,30,5,0,"BUDGET",35)
+    assert not prev55["exact_upper_verified"] and not prev55["cap_full_replay"] and not prev55["formal_exclusion"]
+    assert sha((latest55/"guarded-runner.py").read_bytes())==prev55["source_sha256"]
+    assert prev55["graph_sha256"]==prev54["automata_sha256"]
+    # The preceding full Boolean-model attempt was UNKNOWN, never an exclusion.
+    latest56=root/"cap-search"/"successor-20261212-c96-boolean-rank-56"
+    for rel,h in json.loads((latest56/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest56/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    last56=json.loads((latest56/"results.json").read_text())
+    assert len(last56)==1
+    prev56=last56[0]
+    assert prev56==json.loads((latest56/"unfixed-C96-core5-boolean-rank.receipt.json").read_text())
+    assert (prev56["C"],prev56["shift"],prev56["sink"],prev56["core_id"],prev56["mask"],prev56["status"])==(96,20,30,5,0,"UNKNOWN")
+    assert not prev56["exact_upper_verified"] and not prev56["cap_full_replay"] and not prev56["formal_exclusion"]
+    assert sha((latest56/"guarded-runner.py").read_bytes())==prev56["source_sha256"]=="d1c32de0895a3a4419bf950f769af5a0407fef62ec8180ca4080174824bde160"
+    assert sha((latest56/"unfixed-C96-core5-boolean-rank.pb").read_bytes())==prev56["model_proto_sha256"]
+    assert prev56["graph_sha256"]==prev54["automata_sha256"]
+    latest57=root/"cap-search"/"successor-20261212-c96-flow-rank-57"
+    for rel,h in json.loads((latest57/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest57/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    last57=json.loads((latest57/"results.json").read_text())
+    assert len(last57)==1
+    prev57=last57[0]
+    assert prev57==json.loads((latest57/"unfixed-C96-core5-flow-rank.receipt.json").read_text())
+    assert (prev57["C"],prev57["shift"],prev57["sink"],prev57["core_id"],prev57["mask"],prev57["status"])==(96,20,30,5,0,"UNKNOWN")
+    assert not prev57["exact_upper_verified"] and not prev57["cap_full_replay"] and not prev57["formal_exclusion"]
+    assert sha((latest57/"guarded-runner.py").read_bytes())==prev57["source_sha256"]
+    assert sha((latest57/"unfixed-C96-core5-flow-rank.pb").read_bytes())==prev57["model_proto_sha256"]
+    assert prev57["graph_sha256"]==prev54["automata_sha256"]
+    latest58=root/"cap-search"/"successor-20261212-c96-probed-flow-58"
+    for rel,h in json.loads((latest58/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest58/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    last58=json.loads((latest58/"results.json").read_text())
+    assert len(last58)==1
+    prev58=last58[0]
+    stem58=latest58/"unfixed-C96-core5-probed-flow"
+    assert prev58==json.loads(stem58.with_suffix(".receipt.json").read_text())
+    assert (prev58["C"],prev58["shift"],prev58["sink"],prev58["core_id"],prev58["mask"],prev58["status"])==(96,20,30,5,0,"UNKNOWN")
+    assert not prev58["exact_upper_verified"] and not prev58["cap_full_replay"] and not prev58["formal_exclusion"]
+    assert sha((latest58/"guarded-runner.py").read_bytes())==prev58["source_sha256"]=="b9d7da1bcbc545cbdd9db0f52daef0a65bd7a21ee09828eff236bf4de1d1434b"
+    assert sha(stem58.with_suffix(".pb").read_bytes())==prev58["model_proto_sha256"]
+    assert sha(stem58.with_suffix(".model.json").read_bytes())==prev58["new_model_description_sha256"]
+    assert sha((latest58/"conditional-probes.json").read_bytes())==prev58["conditional_probe_sha256"]
+    assert prev58["graph_sha256"]==prev54["automata_sha256"]
+    latest59=root/"cap-search"/"successor-20261212-c96-dag-row-cover-59"
+    for rel,h in json.loads((latest59/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest59/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    last59=json.loads((latest59/"results.json").read_text())
+    assert len(last59)==1
+    prev59=last59[0]
+    assert prev59==json.loads((latest59/"unfixed-C96-core5-dag-row-cover.receipt.json").read_text())
+    assert (prev59["C"],prev59["shift"],prev59["sink"],prev59["core_id"],prev59["mask"],prev59["status"])==(96,20,30,5,0,"BUDGET")
+    assert prev59["complete_catalogue"] and prev59["nonempty_rows"]==1066364 and prev59["neutral_paths"]==1066919
+    assert not prev59["exact_upper_verified"] and not prev59["cap_full_replay"] and not prev59["formal_exclusion"]
+    assert sha((latest59/"guarded-runner.py").read_bytes())==prev59["source_sha256"]
+    assert prev59["graph_sha256"]==prev54["automata_sha256"]
+    import gzip
+    for rel,entry in json.loads((latest59/"PACKED.json").read_text()).items():
+        z=b"".join((research/q).read_bytes() for q in entry["parts"])
+        assert sha(z)==entry["gzip_sha256"]
+        raw=gzip.decompress(z)
+        assert len(raw)==entry["bytes"] and sha(raw)==entry["sha256"]==prev59["catalogue_sha256"]
+        del raw,z
+    previous_stats=json.loads((latest59/"catalogue-progress.json").read_text())
+    assert previous_stats["complete"] and sum(p["rows"] for p in previous_stats["poles"])==1066364
+    assert max(previous_stats["poles"],key=lambda p:p["rows"])["S"]==92
+    assert next(p for p in previous_stats["poles"] if p["S"]==92)["rows"]==726661
+    latest60=root/"cap-search"/"successor-20261212-c96-split-pole-60"
+    for rel,h in json.loads((latest60/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest60/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    last60=json.loads((latest60/"results.json").read_text())
+    assert len(last60)==1
+    prev60=last60[0]
+    assert prev60==json.loads((latest60/"unfixed-C96-core5-split-pole.receipt.json").read_text())
+    assert (prev60["C"],prev60["shift"],prev60["sink"],prev60["core_id"],prev60["mask"],prev60["status"])==(96,20,30,5,0,"BUDGET")
+    assert prev60["factorized_catalogue_complete"] and prev60["solver_rows"]==435191 and prev60["sparse_links"]==10236349
+    assert not prev60["exact_upper_verified"] and not prev60["cap_full_replay"] and not prev60["formal_exclusion"]
+    assert sha((latest60/"guarded-runner.py").read_bytes())==prev60["source_sha256"]
+    assert sha((latest60/"secondary-row-dlx.cpp").read_bytes())==prev60["cpp_source_sha256"]
+    assert sha((latest60/"unfixed-C96-core5-split-pole.model.json").read_bytes())==prev60["new_model_description_sha256"]
+    assert prev60["graph_sha256"]==prev54["automata_sha256"]
+    for rel,entry in json.loads((latest60/"PACKED.json").read_text()).items():
+        z=b"".join((research/q).read_bytes() for q in entry["parts"])
+        assert sha(z)==entry["gzip_sha256"]
+        raw=gzip.decompress(z)
+        assert len(raw)==entry["bytes"] and sha(raw)==entry["sha256"]==prev60["catalogue_sha256"]
+        del raw,z
+    latest61=root/"cap-search"/"successor-20261212-c96-tag-aware-cover-61"
+    for rel,h in json.loads((latest61/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest61/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    last61=json.loads((latest61/"results.json").read_text())
+    assert len(last61)==1
+    prev61=last61[0]
+    assert prev61==json.loads((latest61/"unfixed-C96-core5-tag-aware-cover.receipt.json").read_text())
+    assert (prev61["C"],prev61["shift"],prev61["sink"],prev61["core_id"],prev61["mask"],prev61["status"])==(96,20,30,5,0,"BUDGET")
+    assert prev61["factorized_catalogue_complete"] and prev61["solver_rows"]==435191 and prev61["sparse_links"]==10236349
+    assert not prev61["exact_upper_verified"] and not prev61["cap_full_replay"] and not prev61["formal_exclusion"]
+    assert sha((latest61/"guarded-runner.py").read_bytes())==prev61["source_sha256"]
+    assert sha((latest61/"secondary-row-dlx.cpp").read_bytes())==prev61["cpp_source_sha256"]
+    assert sha((latest61/"unfixed-C96-core5-tag-aware-cover.model.json").read_bytes())==prev61["new_model_description_sha256"]
+    assert prev61["graph_sha256"]==prev54["automata_sha256"]
+    for rel,entry in json.loads((latest61/"PACKED.json").read_text()).items():
+        z=b"".join((research/q).read_bytes() for q in entry["parts"])
+        assert sha(z)==entry["gzip_sha256"]
+        raw=gzip.decompress(z)
+        assert len(raw)==entry["bytes"] and sha(raw)==entry["sha256"]==prev61["catalogue_sha256"]
+        del raw,z
+    latest62=root/"cap-search"/"successor-20261212-c96-cycle-memo-cover-62"
+    for rel,h in json.loads((latest62/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    prev62=json.loads((latest62/"results.json").read_text())[0]
+    assert json.loads((latest62/"unfixed-C96-core5-cycle-memo-cover.receipt.json").read_text())==prev62
+    assert (prev62["C"],prev62["shift"],prev62["sink"],prev62["core_id"],prev62["mask"],prev62["status"])==(96,20,30,5,0,"BUDGET")
+    assert prev62["factorized_catalogue_complete"] and prev62["solver_rows"]==435191 and prev62["sparse_links"]==10236349
+    assert not prev62["exact_upper_verified"] and not prev62["cap_full_replay"] and not prev62["formal_exclusion"]
+    assert prev62["search"]["memo_hits"]==0 and prev62["search"]["memo_inserts"]==150000
+    assert sha((latest62/"guarded-runner.py").read_bytes())==prev62["source_sha256"]
+    assert sha((latest62/"secondary-row-dlx.cpp").read_bytes())==prev62["cpp_source_sha256"]
+    assert sha((latest62/"unfixed-C96-core5-cycle-memo-cover.model.json").read_bytes())==prev62["new_model_description_sha256"]
+    assert prev62["graph_sha256"]==prev54["automata_sha256"]
+    for rel,entry in json.loads((latest62/"PACKED.json").read_text()).items():
+        z=b"".join((research/q).read_bytes() for q in entry["parts"])
+        assert sha(z)==entry["gzip_sha256"]
+        raw=gzip.decompress(z)
+        assert len(raw)==entry["bytes"] and sha(raw)==entry["sha256"]==prev62["catalogue_sha256"]
+        del raw,z
+    latest63=root/"cap-search"/"successor-20261212-c96-pair-domain-cover-63"
+    for rel,h in json.loads((latest63/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest63/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    last63=json.loads((latest63/"results.json").read_text())
+    assert len(last63)==1
+    prev63=last63[0]
+    assert prev63==json.loads((latest63/"unfixed-C96-core5-pair-domain-cover.receipt.json").read_text())
+    assert (prev63["C"],prev63["shift"],prev63["sink"],prev63["core_id"],prev63["mask"],prev63["status"])==(96,20,30,5,0,"BUDGET")
+    assert prev63["factorized_catalogue_complete"] and prev63["solver_rows"]==435191 and prev63["sparse_links"]==10236349
+    assert not prev63["exact_upper_verified"] and not prev63["cap_full_replay"] and not prev63["formal_exclusion"]
+    assert prev63["search"]["pair_zero_prunes"]==59703 and prev63["search"]["max_depth"]==13
+    assert sha((latest63/"guarded-runner.py").read_bytes())==prev63["source_sha256"]=="c67deba24722721147f92d0a152d9d06330174e79ec2634cc02427eb3ea2dc39"
+    assert sha((latest63/"secondary-row-dlx.cpp").read_bytes())==prev63["cpp_source_sha256"]
+    assert sha((latest63/"unfixed-C96-core5-pair-domain-cover.model.json").read_bytes())==prev63["new_model_description_sha256"]
+    assert prev63["graph_sha256"]==prev54["automata_sha256"]
+    assert prev63["catalogue_sha256"]==prev60["catalogue_sha256"]
+    for rel,entry in json.loads((latest63/"PACKED.json").read_text()).items():
+        z=b"".join((research/q).read_bytes() for q in entry["parts"])
+        assert sha(z)==entry["gzip_sha256"]
+        raw=gzip.decompress(z)
+        assert len(raw)==entry["bytes"] and sha(raw)==entry["sha256"]==prev63["catalogue_sha256"]
+        del raw,z
+    latest64=root/"cap-search"/"successor-20261212-c96-joint-domain-cover-64"
+    for rel,h in json.loads((latest64/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest64/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    last64=json.loads((latest64/"results.json").read_text())
+    assert len(last64)==1
+    prev64=last64[0]
+    assert prev64==json.loads((latest64/"unfixed-C96-core5-joint-domain-cover.receipt.json").read_text())
+    assert (prev64["C"],prev64["shift"],prev64["sink"],prev64["core_id"],prev64["mask"],prev64["status"])==(96,20,30,5,0,"BUDGET")
+    assert not prev64["exact_upper_verified"] and not prev64["cap_full_replay"] and not prev64["formal_exclusion"]
+    assert prev64["search"]["joint_zero_prunes"]==195 and prev64["search"]["max_depth"]==13
+    assert prev64["catalogue_sha256"]==prev60["catalogue_sha256"] and prev64["graph_sha256"]==prev54["automata_sha256"]
+    assert sha((latest64/"guarded-runner.py").read_bytes())==prev64["source_sha256"]=="789b5c1da925c79fb6d12c07d737c5b929bde90c83e1d8cbfb02f915025cdc4e"
+    assert sha((latest64/"secondary-row-dlx.cpp").read_bytes())==prev64["cpp_source_sha256"]=="d7a1c4b8be00b78168e374e24f4ef7c30848a7c615b488b0271d08fd49bd5eb2"
+    assert sha((latest64/"unfixed-C96-core5-joint-domain-cover.model.json").read_bytes())==prev64["new_model_description_sha256"]
+    for rel,entry in json.loads((latest64/"PACKED.json").read_text()).items():
+        z=b"".join((research/q).read_bytes() for q in entry["parts"])
+        assert sha(z)==entry["gzip_sha256"]
+        raw=gzip.decompress(z)
+        assert len(raw)==entry["bytes"] and sha(raw)==entry["sha256"]==prev64["catalogue_sha256"]
+        del raw,z
+    latest65=root/"cap-search"/"successor-20261212-c96-persistent-domain-cover-65"
+    for rel,h in json.loads((latest65/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest65/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    last65=json.loads((latest65/"results.json").read_text())
+    assert len(last65)==1
+    prev65=last65[0]
+    assert prev65==json.loads((latest65/"unfixed-C96-core5-persistent-domain-cover.receipt.json").read_text())
+    assert (prev65["C"],prev65["shift"],prev65["sink"],prev65["core_id"],prev65["mask"],prev65["status"])==(96,20,30,5,0,"BUDGET")
+    assert not prev65["exact_upper_verified"] and not prev65["cap_full_replay"] and not prev65["formal_exclusion"]
+    assert prev65["search"]["inherited_removed"]==prev65["search"]["inherited_restored"]==548748
+    assert prev65["catalogue_sha256"]==prev60["catalogue_sha256"] and prev65["graph_sha256"]==prev54["automata_sha256"]
+    assert sha((latest65/"guarded-runner.py").read_bytes())==prev65["source_sha256"]=="76abdedcab0c356d2a7ad141c848f496c3e757a4eb4fd3263388d70b887432f5"
+    assert sha((latest65/"secondary-row-dlx.cpp").read_bytes())==prev65["cpp_source_sha256"]=="06f2d43ad48f50e03b8f1fc3c6d9d37132c22bd327f2dc1c8a0a9b287f2b2d5d"
+    assert sha((latest65/"unfixed-C96-core5-persistent-domain-cover.model.json").read_bytes())==prev65["new_model_description_sha256"]
+    for rel,entry in json.loads((latest65/"PACKED.json").read_text()).items():
+        z=b"".join((research/q).read_bytes() for q in entry["parts"])
+        assert sha(z)==entry["gzip_sha256"]
+        raw=gzip.decompress(z)
+        assert len(raw)==entry["bytes"] and sha(raw)==entry["sha256"]==prev65["catalogue_sha256"]
+        del raw,z
+    solver_tag="C96 factorized exact cover with implied-column conflict propagation"
+
+    actual_receipts=0
+    for rel,hsh in deps.items():
+        p=research/rel
+        if p.name.endswith(".receipt.json") or p.name in ("results.json","large-row-attempts.json"):
+            raw=p.read_bytes()
+            assert sha(raw)==hsh
+            actual_receipts+=1
+            for rec in objects(json.loads(raw)):
+                assert rec.get("solver")!=solver_tag,("unchanged historical solver overlap",rel)
+                assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
+    assert actual_receipts==240,("Receipt census changed",actual_receipts)
+    print("ACTUAL_RECEIPTS_RECONCILED="+str(actual_receipts),flush=True)
+    import collections, fractions, itertools, math, random, functools, platform
+    sys.path.insert(0,str(root/"cap-search"))
+    import any_circuit_search as phys
+    # Every actual receipt is reconciled before compiler preparation or claim.
+    # Use the archived C++ dancing-links implementation, changing only the
+    # header ring to distinguish required physical degree columns from
+    # optional at-most-one pole columns. Secondary columns retain self links,
+    # so cover/uncover still removes conflicting rows without adding an
+    # obligation to use a nonempty row at every pole.
+    oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),True)
+    cpp=root/"cap-search/row-dlx/row_dlx.cpp"
+    raw=cpp.read_bytes()
+    assert git(research,"rev-parse",BASE+":"+str(cpp.relative_to(research))).stdout.strip()==blob(raw)=="f7c983b23552a9fd8637d382b069d507448f7211"
+    assert deps[str(cpp.relative_to(research))]==sha(raw)
+    csrc=raw.decode()
+    def replace_cpp(a,b):
+        global csrc
+        assert csrc.count(a)==1,(a,csrc.count(a))
+        csrc=csrc.replace(a,b,1)
+    replace_cpp("Search(int ncols,int ncomp,", "Search(int nprimary,int ncols,int ncomp,")
+    replace_cpp("        for(int c=0;c<=ncols;++c) a[c]={(c+ncols)%(ncols+1),(c+1)%(ncols+1),c,c,c,-1};",
+                "        size_t total=ncols+1;\n        for(const auto& row:rows) total+=row.columns.size();\n        a.reserve(total);\n        for(int c=0;c<=ncols;++c) a[c]={c,c,c,c,c,-1};\n        for(int c=0;c<=nprimary;++c) { a[c].l=(c+nprimary)%(nprimary+1); a[c].r=(c+1)%(nprimary+1); }")
+    replace_cpp("int ncols,ncomp,nrows;", "int nprimary,ncols,ncomp,nrows;")
+    replace_cpp("if(!(in>>ncols>>ncomp>>nrows)||ncols<=0||ncomp<1||nrows<0)",
+                "if(!(in>>nprimary>>ncols>>ncomp>>nrows)||nprimary<=0||nprimary>ncols||ncomp<1||nrows<0)")
+    replace_cpp("Search(ncols,ncomp,rows,", "Search(nprimary,ncols,ncomp,rows,")
+    replace_cpp("            for(int i=0,u,v;i<arcs;++i) {",
+                "            if(std::none_of(row.columns.begin(),row.columns.end(),[&](int c){return c<nprimary;})) throw std::runtime_error(\"row has no primary column\");\n            for(int i=0,u,v;i<arcs;++i) {")
+    # Two mandatory half columns select exactly one prefix and one suffix
+    # at the dense pole. The midpoint-state equality restores full neutrality.
+    # Ordinary rows have no tag; the two special half rows may be empty.
+    replace_cpp("    std::vector<std::pair<int,int>> edges;\n};",
+                "    std::vector<std::pair<int,int>> edges;\n    int half=-1, tag=-1;\n};")
+    replace_cpp("    size_t max_depth=0;",
+                "    size_t max_depth=0;\n    int tags[2]={-1,-1};")
+    replace_cpp("        if (!a[0].r) {found=true; return;}",
+                "        if (!a[0].r) {if ((tags[0]<0)!=(tags[1]<0)) return; found=true; return;}")
+    replace_cpp("            int id=a[i].row; bool ok=true;",
+                "            int id=a[i].row; const auto& row=rows[id]; int h=row.half;\n            if(h>=0 && (tags[h]>=0 || (tags[1-h]>=0 && tags[1-h]!=row.tag))) continue;\n            bool ok=true;")
+    replace_cpp("                chosen.push_back(id);",
+                "                if(h>=0) tags[h]=row.tag;\n                chosen.push_back(id);")
+    replace_cpp("                chosen.pop_back();",
+                "                chosen.pop_back();\n                if(h>=0) tags[h]=-1;")
+    replace_cpp("if(!(in>>cols>>arcs)||cols<1||cols>ncols||arcs<1)",
+                "if(!(in>>cols>>arcs>>row.half>>row.tag)||cols<1||cols>ncols||arcs<0||(row.half==-1?(row.tag!=-1||arcs<1):(row.half<0||row.half>1||row.tag<0)))")
+    # Preserve the exact predecessor catalogue and row semantics. The extra
+    # counts track only currently vertically linked rows; cover/uncover applies
+    # the same inverse increments to each tagged count as to the total count.
+    assert sha(csrc.encode())==prev60["cpp_source_sha256"]
+    replace_cpp("    int tags[2]={-1,-1};", "    int tags[2]={-1,-1};\n    std::vector<int> tag_values, row_tag, half_counts, tagged_counts;\n    int tag_stride=0;\n    uint64_t filtered_column_evaluations=0, tag_zero_prunes=0;\n    size_t bucket(int c,int h) const {return 2*static_cast<size_t>(c)+h;}\n    void adjust(int j,int delta) {\n        int c=a[j].col, id=a[j].row;\n        count[c]+=delta;\n        int h=rows[id].half;\n        if(h>=0) {\n            size_t b=bucket(c,h);\n            half_counts[b]+=delta;\n            tagged_counts[b*tag_stride+row_tag[id]]+=delta;\n        }\n    }\n    bool tag_ok(int id) const {\n        int h=rows[id].half;\n        return h<0 || (tags[h]<0 && (tags[1-h]<0 || tags[1-h]==row_tag[id]));\n    }\n    int effective(int c) {\n        int n=count[c];\n        if(tags[0]>=0 || tags[1]>=0) {\n            ++filtered_column_evaluations;\n            for(int h=0;h<2;++h) {\n                size_t b=bucket(c,h);\n                if(tags[h]>=0) n-=half_counts[b];\n                else if(tags[1-h]>=0) n+=tagged_counts[b*tag_stride+tags[1-h]]-half_counts[b];\n            }\n        }\n        if(n<0 || n>count[c]) throw std::runtime_error(\"invalid filtered cardinality\");\n        if(rows.size()<100) {\n            int scan=0,total=0;\n            for(int j=a[c].d;j!=c;j=a[j].d) {++total; if(tag_ok(a[j].row)) ++scan;}\n            if(total!=count[c] || scan!=n) throw std::runtime_error(\"tag cardinality replay mismatch\");\n        }\n        return n;\n    }")
+    replace_cpp("--count[a[j].col];", "adjust(j,-1);")
+    replace_cpp("++count[a[j].col];", "adjust(j,1);")
+    replace_cpp("        int c=a[0].r;\n        for(int j=a[c].r;j;j=a[j].r) if(count[j]<count[c]) c=j;\n        if (!count[c]) return;", "        int c=a[0].r, best=effective(c);\n        for(int j=a[c].r;j && best;j=a[j].r) {int k=effective(j); if(k<best) {c=j;best=k;}}\n        if(!best) {if(count[c]) ++tag_zero_prunes; return;}")
+    replace_cpp("            if(h>=0 && (tags[h]>=0 || (tags[1-h]>=0 && tags[1-h]!=row.tag))) continue;", "            if(!tag_ok(id)) continue;")
+    replace_cpp("if(h>=0) tags[h]=row.tag;", "if(h>=0) tags[h]=row_tag[id];")
+    replace_cpp("        std::vector<int> order(rows.size());", "        for(const auto& row:rows) if(row.half>=0) tag_values.push_back(row.tag);\n        std::sort(tag_values.begin(),tag_values.end());\n        tag_values.erase(std::unique(tag_values.begin(),tag_values.end()),tag_values.end());\n        tag_stride=static_cast<int>(tag_values.size());\n        row_tag.assign(rows.size(),-1);\n        for(size_t id=0;id<rows.size();++id) if(rows[id].half>=0)\n            row_tag[id]=static_cast<int>(std::lower_bound(tag_values.begin(),tag_values.end(),rows[id].tag)-tag_values.begin());\n        half_counts.assign(2*static_cast<size_t>(ncols+1),0);\n        tagged_counts.assign(half_counts.size()*tag_stride,0);\n        std::vector<int> order(rows.size());")
+    replace_cpp("a[c].u=j; ++count[c];", "a[c].u=j; adjust(j,1);")
+    replace_cpp("                 <<\",\\\"max_depth\\\":\"<<max_depth", "                 <<\",\\\"filtered_column_evaluations\\\":\"<<filtered_column_evaluations<<\",\\\"tag_zero_prunes\\\":\"<<tag_zero_prunes\n                 <<\",\\\"max_depth\\\":\"<<max_depth")
+    assert sha(csrc.encode())==prev61["cpp_source_sha256"]
+    replace_cpp("#include <utility>", "#include <utility>\n#include <unordered_set>")
+    replace_cpp("    size_t checkpoint() const {return history.size();}", "    size_t checkpoint() const {return history.size();}\n    void append_partition(std::string& out) const {\n        std::vector<int> canon(parent.size(),-1);\n        for(int i=0;i<static_cast<int>(parent.size());++i) {\n            int r=root(i);\n            if(canon[r]<0) canon[r]=i;\n            int label=canon[r];\n            out.append(reinterpret_cast<const char*>(&label),sizeof(label));\n        }\n    }")
+    replace_cpp("    int tag_stride=0;", "    int tag_stride=0;\n    std::vector<unsigned char> covered;\n    std::unordered_set<std::string> failed;\n    uint64_t memo_hits=0, memo_inserts=0, cycle_lookahead_rows=0, cycle_zero_prunes=0;\n    std::string state_key() const {\n        std::string k(reinterpret_cast<const char*>(covered.data()),covered.size());\n        k.append(reinterpret_cast<const char*>(tags),sizeof(tags));\n        forest.append_partition(k);\n        return k;\n    }\n    void remember(const std::string& k) {\n        if(!k.empty() && !stopped && !found && failed.size()<150000)\n            if(failed.insert(k).second) ++memo_inserts;\n    }\n    bool viable(int id) {\n        if(!tag_ok(id)) return false;\n        ++cycle_lookahead_rows;\n        auto mark=forest.checkpoint();\n        bool ok=true;\n        for(auto [u,v]:rows[id].edges) if(!forest.join(u,v)) {ok=false; break;}\n        forest.rollback(mark);\n        return ok;\n    }\n    int cycle_count(int c) {\n        int n=0;\n        for(int j=a[c].d;j!=c;j=a[j].d) if(viable(a[j].row)) ++n;\n        return n;\n    }")
+    replace_cpp("    void cover(int c) {\n        a[a[c].l].r=a[c].r;", "    void cover(int c) {\n        if(covered[c]) throw std::runtime_error(\"double cover\");\n        covered[c]=1;\n        a[a[c].l].r=a[c].r;")
+    replace_cpp("        a[a[c].l].r=c; a[a[c].r].l=c;\n    }", "        a[a[c].l].r=c; a[a[c].r].l=c;\n        if(!covered[c]) throw std::runtime_error(\"double uncover\");\n        covered[c]=0;\n    }")
+    replace_cpp("        int c=a[0].r, best=effective(c);\n        for(int j=a[c].r;j && best;j=a[j].r) {int k=effective(j); if(k<best) {c=j;best=k;}}\n        if(!best) {if(count[c]) ++tag_zero_prunes; return;}", "        std::string key;\n        if(chosen.size()>=2 || rows.size()<100) {\n            key=state_key();\n            if(failed.find(key)!=failed.end()) {++memo_hits; return;}\n        }\n        int c=a[0].r, best=effective(c);\n        for(int j=a[c].r;j && best;j=a[j].r) {int k=effective(j); if(k<best) {c=j;best=k;}}\n        if(!best) {if(count[c]) ++tag_zero_prunes; remember(key); return;}\n        // Exact cycle-compatible counts on narrow raw columns, upper bounds elsewhere.\n        for(int j=a[0].r;j;j=a[j].r) {\n            if(count[j]>32) continue;\n            int k=cycle_count(j);\n            if(k==0) {++cycle_zero_prunes;remember(key);return;}\n            if(k<best) {c=j;best=k;}\n        }")
+    replace_cpp("        uncover(c);\n    }\npublic:", "        uncover(c);\n        remember(key);\n    }\npublic:")
+    replace_cpp("        size_t total=ncols+1;\n        for(const auto& row:rows)", "        covered.assign(ncols+1,0);\n        failed.reserve(150000);\n        size_t total=ncols+1;\n        for(const auto& row:rows)")
+    replace_cpp("                 <<\",\\\"max_depth\\\":\"<<max_depth", "                 <<\",\\\"memo_hits\\\":\"<<memo_hits<<\",\\\"memo_inserts\\\":\"<<memo_inserts\n                 <<\",\\\"cycle_lookahead_rows\\\":\"<<cycle_lookahead_rows<<\",\\\"cycle_zero_prunes\\\":\"<<cycle_zero_prunes\n                 <<\",\\\"max_depth\\\":\"<<max_depth")
+    assert sha(csrc.encode())==prev62["cpp_source_sha256"]
+    replace_cpp("    uint64_t filtered_column_evaluations=0, tag_zero_prunes=0;", "    // Necessary compatibility between two rows in a completion. A row can\n    // cover both queried columns itself; distinct rows must be disjoint,\n    // midpoint-compatible, and acyclic together with the current forest.\n    uint64_t pair_checks=0,pair_removed=0,pair_zero_prunes=0,pair_calls=0;\n    bool pair_ok(int x,int y) {\n        ++pair_checks;\n        if(x==y) return true;\n        const Row &r=rows[x],&s=rows[y];\n        if(r.half>=0 && s.half>=0 &&\n            (r.half==s.half || r.tag!=s.tag)) return false;\n        for(int c:r.columns)\n            if(std::find(s.columns.begin(),s.columns.end(),c)!=s.columns.end()) return false;\n        auto mark=forest.checkpoint();\n        bool ok=true;\n        for(auto [u,v]:r.edges) if(!forest.join(u,v)) {ok=false;break;}\n        if(ok) for(auto [u,v]:s.edges) if(!forest.join(u,v)) {ok=false;break;}\n        forest.rollback(mark);\n        return ok;\n    }\n    // Restricted arc consistency on at most four small uncovered primary\n    // domains. All retained rows are initially live and individually viable.\n    // Deletions are local to this search node and never mutate dancing links.\n    bool pair_filter(int &c,std::vector<int>& eligible) {\n        if(count[c]>16) return true;\n        ++pair_calls;\n        std::vector<int> cols;\n        for(int j=a[0].r;j;j=a[j].r)\n            if(j!=c && count[j]<=16) cols.push_back(j);\n        std::sort(cols.begin(),cols.end(),[&](int x,int y){\n            return count[x]!=count[y]?count[x]<count[y]:x<y;\n        });\n        if(cols.size()>3) cols.resize(3);\n        cols.insert(cols.begin(),c);\n        std::vector<std::vector<int>> domains(cols.size());\n        for(size_t k=0;k<cols.size();++k) {\n            int d=cols[k];\n            for(int j=a[d].d;j!=d;j=a[j].d)\n                if(viable(a[j].row)) domains[k].push_back(a[j].row);\n            if(domains[k].empty()) {++pair_zero_prunes;return false;}\n        }\n        bool changed=true;\n        while(changed) {\n            changed=false;\n            for(size_t k=0;k<domains.size();++k)\n                for(size_t l=0;l<domains.size();++l) if(k!=l) {\n                    auto &d=domains[k];const auto &other=domains[l];\n                    size_t old=d.size();\n                    d.erase(std::remove_if(d.begin(),d.end(),[&](int x){\n                        return std::none_of(other.begin(),other.end(),\n                                            [&](int y){return pair_ok(x,y);});\n                    }),d.end());\n                    pair_removed+=old-d.size();\n                    if(d.empty()) {++pair_zero_prunes;return false;}\n                    changed=changed||d.size()!=old;\n                }\n        }\n        size_t k=0;\n        for(size_t l=1;l<domains.size();++l)\n            if(domains[l].size()<domains[k].size()) k=l;\n        c=cols[k];eligible=std::move(domains[k]);\n        std::sort(eligible.begin(),eligible.end());\n        return true;\n    }\n    uint64_t filtered_column_evaluations=0, tag_zero_prunes=0;")
+    replace_cpp("if(chosen.size()>=2 || rows.size()<100) {", "if(rows.size()<100) {")
+    replace_cpp("if(count[j]>32) continue;", "if(count[j]>8) continue;")
+    replace_cpp("        cover(c);\n        for(int i=a[c].d;i!=c;i=a[i].d) {", "        std::vector<int> eligible;\n        if(!pair_filter(c,eligible)) {remember(key);return;}\n        cover(c);\n        for(int i=a[c].d;i!=c;i=a[i].d) {")
+    replace_cpp("            if(!tag_ok(id)) continue;\n            bool ok=true;", "            if(!eligible.empty() && !std::binary_search(eligible.begin(),eligible.end(),id)) continue;\n            if(!tag_ok(id)) continue;\n            bool ok=true;")
+    replace_cpp("                 <<\",\\\"max_depth\\\":\"<<max_depth", "                 <<\",\\\"pair_checks\\\":\"<<pair_checks<<\",\\\"pair_removed\\\":\"<<pair_removed\n                 <<\",\\\"pair_zero_prunes\\\":\"<<pair_zero_prunes<<\",\\\"pair_calls\\\":\"<<pair_calls\n                 <<\",\\\"max_depth\\\":\"<<max_depth")
+    assert sha(csrc.encode())==prev63["cpp_source_sha256"]
+    replace_cpp("    uint64_t filtered_column_evaluations=0, tag_zero_prunes=0;", "    // A completion has a simultaneous supporting tuple for every selected domain.\n    // Enumerate local tuples with distinct rows covering disjoint columns, consistent\n    // half tags, and acyclic union in the current forest. A row may witness multiple\n    // domains but its physical edges are joined only once. On budget abort, retain\n    // the entire pair-filtered domain set: incomplete enumeration never prunes.\n    uint64_t joint_calls=0,joint_nodes=0,joint_removed=0,joint_zero_prunes=0,joint_budget=0;\n    bool joint_filter(std::vector<std::vector<int>>& domains) {\n        if(domains.size()<3 || std::any_of(domains.begin(),domains.end(),\n               [](const auto& d){return d.size()>8;})) return true;\n        ++joint_calls;\n        std::vector<std::vector<unsigned char>> support;\n        size_t pending=0;\n        for(const auto& d:domains) {support.emplace_back(d.size(),0); pending+=d.size();}\n        std::vector<size_t> pick(domains.size(),0);\n        std::vector<int> distinct;\n        uint64_t local=0;\n        bool interrupted=false;\n        auto rec=[&](auto&& self,size_t k)->void {\n            if(!pending || interrupted) return;\n            if(++local>512) {interrupted=true; return;}\n            if(k==domains.size()) {\n                for(size_t i=0;i<pick.size();++i)\n                    if(!support[i][pick[i]]) {support[i][pick[i]]=1; --pending;}\n                return;\n            }\n            for(size_t j=0;j<domains[k].size();++j) {\n                int id=domains[k][j]; const Row& r=rows[id];\n                pick[k]=j;\n                if(std::find(distinct.begin(),distinct.end(),id)!=distinct.end()) {\n                    self(self,k+1);\n                } else {\n                    bool ok=true;\n                    for(int old:distinct) {\n                        const Row& q=rows[old];\n                        if(r.half>=0 && q.half>=0 && (r.half==q.half || r.tag!=q.tag)) {ok=false;break;}\n                        for(int c:r.columns)\n                            if(std::find(q.columns.begin(),q.columns.end(),c)!=q.columns.end()) {ok=false;break;}\n                        if(!ok) break;\n                    }\n                    if(!ok) continue;\n                    auto mark=forest.checkpoint();\n                    for(auto [u,v]:r.edges) if(!forest.join(u,v)) {ok=false;break;}\n                    if(ok) {distinct.push_back(id); self(self,k+1); distinct.pop_back();}\n                    forest.rollback(mark);\n                }\n                if(!pending || interrupted) break;\n            }\n        };\n        auto original=forest.checkpoint();\n        rec(rec,0);\n        if(forest.checkpoint()!=original) throw std::runtime_error(\"joint rollback mismatch\");\n        joint_nodes+=local;\n        if(interrupted) {++joint_budget;return true;}\n        if(!pending) return true;\n        for(size_t i=0;i<domains.size();++i) {\n            auto& d=domains[i]; size_t out=0;\n            for(size_t j=0;j<d.size();++j) if(support[i][j]) d[out++]=d[j];\n            joint_removed+=d.size()-out;d.resize(out);\n            if(d.empty()) {++joint_zero_prunes;return false;}\n        }\n        return true;\n    }\n    uint64_t filtered_column_evaluations=0, tag_zero_prunes=0;")
+    replace_cpp("        size_t k=0;\n        for(size_t l=1;l<domains.size();++l)", "        if(!joint_filter(domains)) return false;\n        size_t k=0;\n        for(size_t l=1;l<domains.size();++l)")
+    replace_cpp("                 <<\",\\\"max_depth\\\":\"<<max_depth", "                 <<\",\\\"joint_calls\\\":\"<<joint_calls<<\",\\\"joint_nodes\\\":\"<<joint_nodes\n                 <<\",\\\"joint_removed\\\":\"<<joint_removed<<\",\\\"joint_zero_prunes\\\":\"<<joint_zero_prunes<<\",\\\"joint_budget\\\":\"<<joint_budget\n                 <<\",\\\"max_depth\\\":\"<<max_depth")
+    assert sha(csrc.encode())==prev64["cpp_source_sha256"]
+    replace_cpp("std::vector<int> count, chosen;", "std::vector<int> count, chosen, row_anchor;")
+    replace_cpp("bool pair_filter(int &c,std::vector<int>& eligible) {", "bool pair_filter(int &c,std::vector<int>& eligible,std::vector<int>& discarded) {")
+    replace_cpp("        bool changed=true;\n        while(changed) {", "        const auto original=domains;\n        bool changed=true;\n        while(changed) {")
+    replace_cpp("        if(!joint_filter(domains)) return false;\n        size_t k=0;", "        if(!joint_filter(domains)) return false;\n        for(size_t k=0;k<domains.size();++k)\n            for(int id:original[k])\n                if(std::find(domains[k].begin(),domains[k].end(),id)==domains[k].end())\n                    discarded.push_back(id);\n        std::sort(discarded.begin(),discarded.end());\n        discarded.erase(std::unique(discarded.begin(),discarded.end()),discarded.end());\n        size_t k=0;")
+    replace_cpp("    void cover(int c) {", "    // A row live in an uncovered primary column has every node live.\n    // Remove every node and undo in reverse order after descendant covers.\n    uint64_t inherited_removed=0,inherited_restored=0;\n    void hide_row(int id) {\n        int first=row_anchor.at(id),j=first;\n        if(first<0) throw std::runtime_error(\"missing row anchor\");\n        do {\n            if(covered[a[j].col] || a[a[j].u].d!=j || a[a[j].d].u!=j)\n                throw std::runtime_error(\"attempted to hide non-live row\");\n            a[a[j].u].d=a[j].d; a[a[j].d].u=a[j].u; adjust(j,-1);\n            j=a[j].r;\n        } while(j!=first);\n        ++inherited_removed;\n    }\n    void restore_row(int id) {\n        int first=row_anchor.at(id),j=a[first].l;\n        for(;;) {\n            if(covered[a[j].col] || a[a[j].u].d!=a[j].d || a[a[j].d].u!=a[j].u)\n                throw std::runtime_error(\"invalid inherited-row rollback\");\n            adjust(j,1); a[a[j].u].d=j; a[a[j].d].u=j;\n            if(j==first) break;\n            j=a[j].l;\n        }\n        ++inherited_restored;\n    }\n    void cover(int c) {")
+    replace_cpp("        std::vector<int> eligible;\n        if(!pair_filter(c,eligible)) {remember(key);return;}\n        cover(c);", "        std::vector<int> eligible,discarded;\n        if(!pair_filter(c,eligible,discarded)) {remember(key);return;}\n        for(int id:discarded) hide_row(id);\n        cover(c);")
+    replace_cpp("        uncover(c);\n        remember(key);", "        uncover(c);\n        for(auto it=discarded.rbegin();it!=discarded.rend();++it) restore_row(*it);\n        remember(key);")
+    replace_cpp("        for(int id:order) {", "        row_anchor.assign(rows.size(),-1);\n        for(int id:order) {")
+    replace_cpp("            }\n        }\n    }\n    void run() {", "            }\n            row_anchor[id]=first;\n        }\n    }\n    void run() {")
+    replace_cpp("        started=Clock::now();visit();", "        started=Clock::now();visit();\n        if(!found && inherited_removed!=inherited_restored) throw std::runtime_error(\"incomplete inherited rollback\");")
+    replace_cpp("                 <<\",\\\"max_depth\\\":\"<<max_depth", "                 <<\",\\\"inherited_removed\\\":\"<<inherited_removed<<\",\\\"inherited_restored\\\":\"<<inherited_restored\n                 <<\",\\\"max_depth\\\":\"<<max_depth")
+    assert sha(csrc.encode())==prev65["cpp_source_sha256"]
+    replace_cpp("    bool pair_filter(int &c,std::vector<int>& eligible,std::vector<int>& discarded) {", "    uint64_t intersection_hits=0;\n    bool pair_filter(int &c,std::vector<int>& eligible,std::vector<int>& discarded) {")
+    replace_cpp("        std::sort(discarded.begin(),discarded.end());", "        // Every completion chooses one surviving row for each mandatory domain.\n        // If every survivor covers d, a row covering d without covering that\n        // mandatory column cannot coexist with any completion. This holds for\n        // both primary and secondary d. Only scan bounded raw columns; skip\n        // larger columns without drawing a conclusion.\n        for(size_t k=0;k<domains.size();++k) {\n            std::vector<int> shared=rows[domains[k][0]].columns;\n            for(int id:domains[k]) {\n                const auto& cs=rows[id].columns;\n                shared.erase(std::remove_if(shared.begin(),shared.end(),[&](int d){\n                    return std::find(cs.begin(),cs.end(),d)==cs.end();\n                }),shared.end());\n            }\n            for(int d:shared) {\n                int h=d+1;\n                if(h==cols[k] || count[h]>256) continue;\n                for(int j=a[h].d;j!=h;j=a[j].d) {\n                    int id=a[j].row; const auto& cs=rows[id].columns;\n                    if(std::find(cs.begin(),cs.end(),cols[k]-1)==cs.end()) {\n                        discarded.push_back(id); ++intersection_hits;\n                    }\n                }\n            }\n        }\n        std::sort(discarded.begin(),discarded.end());")
+    replace_cpp("                 <<\",\\\"max_depth\\\":\"<<max_depth", "                 <<\",\\\"intersection_hits\\\":\"<<intersection_hits\n                 <<\",\\\"max_depth\\\":\"<<max_depth")
+    cppsrc=tmp/"secondary-row-dlx.cpp";cppsrc.write_text(csrc)
+    exe=tmp/"secondary-row-dlx"
+    compiler=shutil.which("g++")
+    assert compiler is not None
+    version=subprocess.check_output([compiler,"--version"],env=env,text=True,timeout=10)
+    subprocess.run([compiler,"-std=c++17","-O3","-DNDEBUG",str(cppsrc),"-o",str(exe)],env=env,check=True,timeout=90)
+    binary_sha=sha(exe.read_bytes())
+    def forest_ok(edges):
+        parent={}
+        def find(x):
+            while x in parent:x=parent[x]
+            return x
+        for a,b in edges:
+            u,v=find(a),find(b)
+            if u==v:return False
+            parent[u]=v
+        return True
+    def valid_cover(rows,ids,nprimary):
+        columns=[c for i in ids for c in rows[i][0]]
+        tags=[tuple(rows[i][2:]) for i in ids if len(rows[i])==4 and rows[i][2]>=0]
+        paired=not tags or (len(tags)==2 and {t[0] for t in tags}=={0,1} and tags[0][1]==tags[1][1])
+        return paired and len(set(columns))==len(columns) and set(range(nprimary))<=set(columns) and forest_ok([e for i in ids for e in rows[i][1]])
+    def small_test(rows,nprimary,ncols,ncomp,name):
+        fn=tmp/"small-cover.txt"
+        with fn.open("w") as f:
+            f.write(f"{nprimary} {ncols} {ncomp} {len(rows)}\n")
+            for row in rows:
+                cols,edges=row[:2]
+                half,tag=row[2:] if len(row)==4 else (-1,-1)
+                f.write(" ".join(map(str,[len(cols),len(edges),half,tag,*cols,*(a for e in edges for a in e)]))+"\n")
+        want=any(valid_cover(rows,[i for i in range(len(rows)) if m>>i&1],nprimary) for m in range(1<<len(rows)))
+        run=subprocess.run([str(exe),str(fn),"3","0","0"],env=env,check=True,capture_output=True,text=True,timeout=10)
+        got=json.loads(run.stdout)
+        assert got["status"]==("FOUND" if want else "EXHAUSTED"),(name,want,got)
+        if want:assert valid_cover(rows,got["row_ids"],nprimary)
+        return dict(name=name,expected=want,status=got["status"],pair_checks=got["pair_checks"],pair_removed=got["pair_removed"],pair_zero_prunes=got["pair_zero_prunes"],joint_calls=got["joint_calls"],joint_removed=got["joint_removed"],joint_zero_prunes=got["joint_zero_prunes"],joint_budget=got["joint_budget"],inherited_removed=got["inherited_removed"],inherited_restored=got["inherited_restored"],intersection_hits=got["intersection_hits"])
+    smoke=[
+        small_test([([0,2],[(0,1)]),([1,2],[(1,2)])],2,3,3,"same_secondary_reject"),
+        small_test([([0,2],[(0,1)]),([1,3],[(1,2)])],2,4,3,"different_secondary_accept"),
+        small_test([([0,2],[(0,1)]),([1,3],[(1,0)])],2,4,3,"cycle_reject"),
+        small_test([([0],[(0,1)]),([1],[(1,2)])],2,4,3,"unused_secondary_accept"),
+    ]
+    smoke.extend([
+        small_test([([0],[],0,3),([1],[],1,3)],2,2,3,"paired_empty_accept"),
+        small_test([([0],[],0,3),([1],[],1,4)],2,2,3,"different_midpoint_reject"),
+        small_test([([0],[],0,3),([1],[(0,1)])],2,2,3,"unpaired_midpoint_reject"),
+        small_test([([0],[(0,1)],0,3),([1],[(1,0)],1,3)],2,2,3,"paired_cycle_reject"),
+        small_test([([0],[(0,1)],0,3),([1],[(1,2)],1,3)],2,2,3,"paired_path_accept"),
+        small_test([([0],[],0,3),([0],[],0,4),([1],[],1,4)],2,2,3,"paired_alternative_accept"),
+    ])
+    smoke.extend([
+        small_test([([0],[],0,7),([0],[],0,8),([1],[],1,8),([1],[],1,9),([2],[(0,1)])],3,3,3,"tag_filtered_rollback"),
+        small_test([([0,2],[],0,11),([0],[],0,12),([1,2],[],1,11),([1,2],[],1,12)],3,3,3,"tag_and_degree_rollback"),
+        small_test([([0],[],0,19),([1],[],1,20),([2],[(0,1)]),([2],[(1,2)])],3,3,3,"tag_empty_column_prune"),
+    ])
+    rng=random.Random(61)
+    for trial in range(64):
+        nprimary=rng.randrange(2,5);ncols=nprimary+rng.randrange(1,4);ncomp=5
+        rows=[]
+        for _ in range(rng.randrange(3,10)):
+            cols=sorted({rng.randrange(nprimary),*rng.sample(range(ncols),rng.randrange(0,min(4,ncols)+1))})
+            edges=[tuple(rng.sample(range(ncomp),2)) for _ in range(rng.randrange(1,3))]
+            rows.append((cols,edges))
+        smoke.append(small_test(rows,nprimary,ncols,ncomp,"random_%d"%trial))
+    for trial in range(64):
+        nprimary=4;ncols=5;ncomp=5
+        rows=[([0,1],[(0,1)])]
+        for half in (0,1):
+            for j in range(rng.randrange(1,4)):
+                cols=sorted({2+half,*rng.sample(range(2),rng.randrange(3))})
+                edges=[tuple(rng.sample(range(ncomp),2)) for _ in range(rng.randrange(2))]
+                rows.append((cols,edges,half,rng.randrange(3)))
+        smoke.append(small_test(rows,nprimary,ncols,ncomp,"random_paired_%d"%trial))
+    smoke.extend([
+        small_test([([0],[(0,1)]),([1],[(1,2)]),([2],[(2,0)])],3,3,4,"cycle_lookahead_zero"),
+        small_test([([0],[(0,1)]),([0],[(0,1)]),([1],[(1,2)]),([2],[(2,0)])],3,3,4,"duplicate_dead_state"),
+        small_test([([0],[(0,1)]),([0],[(0,2)]),([1],[(1,2)]),([2],[(2,3)])],3,3,4,"partition_sensitive_cache"),
+    ])
+    smoke.extend([
+        small_test([([0,1],[(0,1)])],2,2,3,"one_row_supports_both_domains"),
+        small_test([([0,2],[(0,1)]),([1,2],[(1,2)])],2,3,3,"pair_secondary_conflict"),
+        small_test([([0],[(0,1)]),([1],[(1,0)])],2,2,3,"pair_forest_conflict"),
+        small_test([([0],[],0,7),([1],[],1,8),([1],[],1,7)],2,2,3,"pair_tag_support"),
+        small_test([([0,3],[(0,1)]),([0,4],[(0,2)]),([1,3],[(1,3)]),([2,4],[(2,3)])],3,5,4,"pair_cascading_conflict"),
+    ])
+    assert any(t["pair_zero_prunes"]>0 for t in smoke) and any(t["pair_removed"]>0 for t in smoke)
+    smoke.extend([
+        small_test([([0],[(0,1)]),([1],[(1,2)]),([2],[(2,0)])],3,3,3,"joint_three_cycle"),
+        small_test([([i,j],[(2*i,2*i+1)]) for i in range(3) for j in (3,4)],3,5,6,"joint_three_domain_hall_conflict"),
+        small_test([([i,j],[(2*i,2*i+1)]) for i in range(3) for j in (3,4,5)],3,6,6,"joint_three_domain_hall_accept"),
+        small_test([([0,1],[(0,1)]),([2],[(1,2)])],3,3,3,"joint_shared_row_accept"),
+        small_test([([0],[(0,1)],0,7),([1],[(1,2)],1,7),([2],[(2,0)]),([2],[(2,3)])],3,3,4,"joint_half_union_cycle_alternative"),
+    ])
+    assert all(t["joint_zero_prunes"]>0 for t in smoke if t["name"] in ("joint_three_cycle","joint_three_domain_hall_conflict"))
+    assert any(t["inherited_removed"]>0 for t in smoke), "persistent filter not exercised"
+    for trial in range(48):
+        nprimary=5;ncols=8;ncomp=7
+        rows=[]
+        for _ in range(10):
+            cols=sorted({rng.randrange(nprimary),*rng.sample(range(ncols),rng.randrange(4))})
+            edges=[tuple(rng.sample(range(ncomp),2)) for _ in range(rng.randrange(1,3))]
+            rows.append((cols,edges))
+        smoke.append(small_test(rows,nprimary,ncols,ncomp,"inherited_random_%d"%trial))
+    smoke.append(small_test([([0,5],[(0,1)]),([0,5],[(0,2)]),([1],[(3,4)]),([2],[(5,6)]),([3],[(7,8)]),([4,5],[(9,10)]),([4,6],[(9,11)])],5,7,12,"implied_secondary_conflict"))
+    assert smoke[-1]["expected"] and smoke[-1]["intersection_hits"]>0, "implied-column control not exercised"
+    for trial in range(24):
+        nprimary=5;ncols=8;ncomp=7
+        rows=[]
+        for _ in range(10):
+            cols=sorted({rng.randrange(nprimary),*rng.sample(range(ncols),rng.randrange(4))})
+            edges=[tuple(rng.sample(range(ncomp),2)) for _ in range(rng.randrange(1,3))]
+            rows.append((cols,edges))
+        smoke.append(small_test(rows,nprimary,ncols,ncomp,"intersection_random_%d"%trial))
+    dependency_preflight=dict(compiler=compiler,compiler_version=version,archived_cpp_sha256=sha(raw),source_sha256=sha(cppsrc.read_bytes()),binary_sha256=binary_sha,controls=smoke,actual_receipts=actual_receipts,predecessor_checkpoint=BASE)
+    print("DEPENDENCY_PREFLIGHT="+json.dumps(dependency_preflight,sort_keys=True),flush=True)
+    oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),True)
+    generation=None;checkpoint=OLD_CHECKPOINT
+    try:
+        claim=transition("claim")
+        out=root/"cap-search"/"successor-20261212-c96-column-implication-cover-66"
+        out.mkdir(exist_ok=False)
+        claim_time=monotonic()
+        def renew_if_due():
+            global claim_time
+            if monotonic()-claim_time>=300:
+                receipt=transition("heartbeat")
+                with (out/"heartbeats.jsonl").open("a") as f:f.write(json.dumps(receipt)+"\n")
+                claim_time=monotonic()
+        def write(p,v):
+            p.write_text(json.dumps(v,indent=2,sort_keys=True)+"\n")
+        (out/"history.txt").write_text(history)
+        write(out/"claim.json",claim)
+        write(out/"dependency-preflight.json",dependency_preflight)
+        write(out/"frozen-inputs.json",deps)
+        shutil.copyfile(__file__,out/"guarded-runner.py")
+        shutil.copyfile(cppsrc,out/"secondary-row-dlx.cpp")
+        class Budget(Exception):pass
+        dest=out/"unfixed-C96-core5-column-implication-cover"
+        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev65["new_model_description_sha256"],predecessor_catalogue_sha256=prev65["catalogue_sha256"],predecessor_cpp_sha256=prev65["cpp_source_sha256"])
+        t0=monotonic();stage="independent_exact_graph_replay"
+        try:
+            desc=json.loads(modelpath.read_text())
+            arcs=[tuple(e) for e in desc["arcs"]]
+            assert len(arcs)==len(set(arcs))==2229 and arcs==sorted(arcs)
+            ix={e:i for i,e in enumerate(arcs)}
+            comp,nc,starts,ends,outs,ins=phys.free_chains(96,20,30,5)
+            restored={tuple(k) if isinstance(k,list) else k:v for k,v in desc["components"]}
+            assert nc==82 and len(outs)==len(ins)==77 and restored==comp and starts==desc["starts"] and ends==desc["ends"]
+            assert all(a in outs and b in ins and a!=b and comp[a]!=comp[b] for a,b in arcs)
+            assert arcs==[tuple(e) for e in json.loads(stem96.with_suffix(".model.json").read_text())["arcs"]]
+            # Independent weighted convolution computes exact row counts from
+            # signed rational spans, not the archived reachability tables.
+            def convolution(groups):
+                v={0:1}
+                for group in groups:
+                    w=collections.defaultdict(int)
+                    for x,n in v.items():
+                        for c,weight,i in group:w[x+weight]+=n
+                    v=w
+                    renew_if_due()
+                return v
+            diagrams=[];seen=set();stats=[];arc_pole={}
+            for line in graph.read_text().splitlines():
+                d=json.loads(line);S=d["S"];L=int(d["lcm"])
+                gs=[];spans=set()
+                for g in d["groups"]:
+                    group=[];localspans=set()
+                    for c,w,e in g:
+                        if e is None:
+                            assert (c,w)==(0,0);group.append((c,w,-1))
+                        else:
+                            a,b=e;i=ix[a,b]
+                            assert i not in seen and a+b==S and c==(1 if b>a else 2)
+                            assert L%abs(b-a)==0 and w==L//(b-a)
+                            seen.add(i);arc_pole[i]=len(diagrams);localspans.add(abs(b-a))
+                            group.append((c,w,i))
+                    assert len(localspans)==1 and not (localspans&spans)
+                    spans|=localspans
+                    assert group[0]==(0,0,-1) and len({c for c,w,i in group})==len(group)
+                    gs.append(group)
+                assert L==math.lcm(*spans)
+                layers=[[int(v) for v in ls] for ls in d["state_sums"]]
+                assert len(layers)==len(gs)+1 and layers[0]==layers[-1]==[0]
+                assert all(ls==sorted(set(ls)) for ls in layers)
+                off=[];n=0
+                for ls in layers:off.append(n);n+=len(ls)
+                assert n==d["states"] and d["start"]==0 and d["final"]==n-1
+                paths=[0]*n;paths[0]=1;expected=[];edges=[]
+                for j,g in enumerate(gs):
+                    targets={s:off[j+1]+k for k,s in enumerate(layers[j+1])}
+                    edge=[]
+                    for k,s in enumerate(layers[j]):
+                        u=off[j]+k
+                        assert paths[u]>0
+                        for c,w,i in g:
+                            v=targets.get(s+w)
+                            if v is not None:
+                                expected.append([u,c,v]);edge.append((u,1<<c,v))
+                                paths[v]+=paths[u]
+                    edges.append(edge)
+                assert expected==d["transitions"] and paths[-1]==d["neutral_rows"]
+                back=bytearray(n);back[-1]=1
+                for u,c,v in reversed(expected):
+                    if back[v]:back[u]=1
+                assert all(back)
+                split=0;product=1
+                while product<d["half_products"][0]:
+                    product*=len(gs[split]);split+=1
+                assert product==d["half_products"][0] and math.prod(map(len,gs[split:]))==d["half_products"][1]
+                left=convolution(gs[:split]);right=convolution(gs[split:])
+                independent=sum(v*right.get(-k,0) for k,v in left.items())
+                assert independent==paths[-1]
+                ids=tuple(i for g in gs for c,w,i in g if i>=0)
+                local={i:j for j,i in enumerate(ids)}
+                groups=[tuple((c,local[i] if i>=0 else -1) for c,w,i in g) for g in gs]
+                diagrams.append(dict(S=S,n=n,ids=ids,groups=groups,edges=edges,rows=independent,sums=[v for ls in layers for v in ls]))
+                stats.append(dict(S=S,arcs=len(ids),states=n,transitions=len(expected),neutral_rows=independent))
+                renew_if_due()
+            assert seen==set(range(len(arcs))) and len(diagrams)==161
+            totals=dict(poles=len(diagrams),arcs=len(seen),states=sum(x["states"] for x in stats),transitions=sum(x["transitions"] for x in stats),neutral_rows_including_empty=sum(x["neutral_rows"] for x in stats))
+            assert totals==dict(poles=161,arcs=2229,states=129117,transitions=195979,neutral_rows_including_empty=1066919)
+            write(out/"independent-graph-replay.json",dict(totals=totals,per_pole=stats,graph_sha256=info["graph_sha256"],model_description_sha256=info["model_description_sha256"]))
+            info["graph_replay"]=totals
+            stage="factorized_exact_path_catalogue"
+            # Each full S92 path crosses exactly one midpoint state. The two
+            # half rows cover disjoint pole spans. Selecting one prefix and
+            # one suffix with the same state is equivalent to selecting one
+            # full neutral row, including the empty row. A cycle in either
+            # half is impossible in a forest; cross-half cycles are rejected
+            # by the same rollback union-find used for all ordinary rows.
+            tails=sorted(outs);heads=sorted(ins)
+            ti={a:i for i,a in enumerate(tails)};hi={b:i+len(tails) for i,b in enumerate(heads)}
+            degree_columns=len(tails)+len(heads)
+            assert degree_columns==154
+            nprimary=degree_columns+2
+            ncols=nprimary+len(diagrams)
+            edgecomp=[(comp[a],comp[b]) for a,b in arcs]
+            assert len(set(edgecomp))==len(edgecomp)
+            arc_cols=[(ti[a],hi[b]) for a,b in arcs]
+            id_by_comp={e:i for i,e in enumerate(edgecomp)}
+            rows=0;links=0;visits=0
+            catalogue_stats=[];split_stats=None
+            deadline=monotonic()+240
+            body=out/"row-catalogue.body"
+            def timecheck():
+                if monotonic()>=deadline:raise Budget("240 second factorized MDD path catalogue budget")
+                renew_if_due()
+            with body.open("w") as f:
+                for pole,d in enumerate(diagrams):
+                    succ=[[] for _ in range(d["n"])]
+                    weights={}
+                    L=math.lcm(*(abs(arcs[i][1]-arcs[i][0]) for i in d["ids"]))
+                    for g,es in zip(d["groups"],d["edges"]):
+                        labels={1<<c:(d["ids"][j] if j>=0 else -1) for c,j in g}
+                        for u,bit,v in es:succ[u].append((v,labels[bit]))
+                        for i in labels.values():
+                            if i>=0:
+                                a,b=arcs[i];assert a+b==d["S"] and L%abs(b-a)==0
+                                weights[i]=L//(b-a)
+                    chosen=[]
+                    def tick():
+                        global visits
+                        visits+=1
+                        if visits%8192==0:timecheck()
+                    def emit(half,tag,extra):
+                        global rows,links
+                        columns=[c for i in chosen for c in arc_cols[i]]
+                        assert len(columns)==len(set(columns))
+                        edges=[edgecomp[i] for i in chosen]
+                        if not forest_ok(edges):return False
+                        columns.append(extra)
+                        links+=len(columns)
+                        if links>48000000:raise Budget("48 million sparse link budget")
+                        f.write(" ".join(map(str,[len(columns),len(edges),half,tag,*columns,*(a for e in edges for a in e)]))+"\n")
+                        rows+=1
+                        return True
+                    if d["S"]!=92:
+                        counter=[0,0,0,0]
+                        def visit(u):
+                            tick()
+                            if u==d["n"]-1:
+                                counter[0]+=1
+                                if not chosen:
+                                    counter[1]+=1;return
+                                assert sum(weights[i] for i in chosen)==0
+                                counter[3 if emit(-1,-1,nprimary+pole) else 2]+=1
+                                return
+                            for v,i in succ[u]:
+                                if i>=0:chosen.append(i)
+                                visit(v)
+                                if i>=0:chosen.pop()
+                        visit(0)
+                        assert counter[0]==d["rows"] and counter[1]==1 and counter[0]==sum(counter[1:])
+                        catalogue_stats.append(dict(S=d["S"],paths=counter[0],empty=counter[1],cycle_rejected=counter[2],rows=counter[3]))
+                    else:
+                        assert d["rows"]==726662
+                        forward=[0]*d["n"];forward[0]=1
+                        for es in d["edges"]:
+                            for u,bit,v in es:forward[v]+=forward[u]
+                        backward=[0]*d["n"];backward[-1]=1
+                        for es in reversed(d["edges"]):
+                            for u,bit,v in es:backward[u]+=backward[v]
+                        assert forward[-1]==backward[0]==d["rows"]
+                        choices=[]
+                        for k in range(1,len(d["edges"])):
+                            mid=sorted({v for u,bit,v in d["edges"][k-1]})
+                            assert all(forward[u] and backward[u] for u in mid)
+                            assert sum(forward[u]*backward[u] for u in mid)==d["rows"]
+                            choices.append((sum(forward[u]+backward[u] for u in mid),k,mid))
+                        cost,split,mid=min(choices)
+                        assert cost<d["rows"]
+                        mids=set(mid)
+                        counts={u:[0,0,0,0] for u in mid}
+                        def prefix(u):
+                            tick()
+                            if u in mids:
+                                counts[u][0]+=1
+                                assert sum(weights[i] for i in chosen)==d["sums"][u]
+                                if emit(0,u,degree_columns):counts[u][2]+=1
+                                return
+                            for v,i in succ[u]:
+                                if i>=0:chosen.append(i)
+                                prefix(v)
+                                if i>=0:chosen.pop()
+                        prefix(0)
+                        def suffix(u,tag):
+                            tick()
+                            if u==d["n"]-1:
+                                counts[tag][1]+=1
+                                assert sum(weights[i] for i in chosen)==-d["sums"][tag]
+                                if emit(1,tag,degree_columns+1):counts[tag][3]+=1
+                                return
+                            for v,i in succ[u]:
+                                if i>=0:chosen.append(i)
+                                suffix(v,tag)
+                                if i>=0:chosen.pop()
+                        for u in mid:suffix(u,u)
+                        assert all(counts[u][:2]==[forward[u],backward[u]] for u in mid)
+                        assert sum(c[0]*c[1] for c in counts.values())==d["rows"]
+                        assert sum(c[0]+c[1] for c in counts.values())==cost
+                        admitted=sum(c[2]+c[3] for c in counts.values())
+                        split_stats=dict(S=92,split_layer=split,midpoint_states=len(mid),original_full_paths=d["rows"],unfiltered_half_rows=cost,admitted_half_rows=admitted,per_state=[dict(state=u,signed_sum=str(d["sums"][u]),prefixes=counts[u][0],suffixes=counts[u][1],prefixes_admitted=counts[u][2],suffixes_admitted=counts[u][3]) for u in mid])
+                        catalogue_stats.append(dict(S=92,paths=d["rows"],factorized=True,rows=admitted))
+                    timecheck()
+                    write(out/"catalogue-progress.json",dict(poles=catalogue_stats,split=split_stats,rows=rows,links=links,visits=visits,complete=False))
+            assert split_stats and len(catalogue_stats)==161 and sum(r["paths"] for r in catalogue_stats)==1066919
+            assert sum(r["rows"] for r in catalogue_stats)==rows
+            assert sum(r["rows"] for r in catalogue_stats if r["S"]!=92)==1066364-726661
+            cat=out/"row-catalogue.txt"
+            with cat.open("wb") as f,body.open("rb") as src:
+                f.write(f"{nprimary} {ncols} {nc} {rows}\n".encode())
+                shutil.copyfileobj(src,f)
+            body.unlink()
+            info.update(factorized_catalogue_complete=True,catalogue_sha256=sha(cat.read_bytes()),solver_rows=rows,neutral_paths=1066919,split_pole=92,split_layer=split_stats["split_layer"],midpoint_states=split_stats["midpoint_states"],admitted_half_rows=split_stats["admitted_half_rows"],sparse_links=links,catalogue_visits=visits,catalogue_seconds=monotonic()-(deadline-240),cpp_source_sha256=sha(cppsrc.read_bytes()),cpp_binary_sha256=binary_sha)
+            write(out/"catalogue-progress.json",dict(poles=catalogue_stats,split=split_stats,rows=rows,links=links,visits=visits,complete=True,catalogue_sha256=info["catalogue_sha256"]))
+            write(dest.with_suffix(".model.json"),dict(C=96,arcs=arcs,components=desc["components"],starts=starts,ends=ends,nprimary=nprimary,ncols=ncols,rows=rows,links=links,catalogue_sha256=info["catalogue_sha256"],graph_sha256=info["graph_sha256"],split=split_stats,semantics="The 154 directed degree slots are covered exactly once. Ordinary poles have at most one complete nonempty neutral row; S92 has two mandatory half rows with identical midpoint tags, representing all full paths including empty. The exact degree constraints and rollback union-find reject all physical cycles."))
+            info["new_model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
+            assert info["catalogue_sha256"]==prev60["catalogue_sha256"] and rows==prev60["solver_rows"] and links==prev60["sparse_links"], "Frozen factorized catalogue changed"
+            stage="compiled_implied_column_sparse_exact_cover"
+            renew_if_due()
+            try:
+                run=subprocess.run([str(exe),str(cat),"240","0","0"],env=env,check=False,capture_output=True,text=True,timeout=285)
+            except subprocess.TimeoutExpired:
+                raise Budget("compiled search process exceeded 285-second outer budget")
+            (out/"search.stdout").write_text(run.stdout);(out/"search.stderr").write_text(run.stderr)
+            assert run.returncode==0,("compiled search failed",run.returncode)
+            result=json.loads(run.stdout)
+            assert result["status"] in ("FOUND","EXHAUSTED","BUDGET")
+            info.update(status=result["status"],search=result)
+            candidate=None
+            if result["status"]=="FOUND":
+                wanted=set(result["row_ids"])
+                assert len(wanted)==len(result["row_ids"]) and wanted<=set(range(rows))
+                used=[];candidate=[];selected_tags=[]
+                with cat.open() as f:
+                    assert list(map(int,f.readline().split()))==[nprimary,ncols,nc,rows]
+                    for k,line in enumerate(f):
+                        if k not in wanted:continue
+                        z=list(map(int,line.split()));ncol,nedge,half,tag=z[:4]
+                        cols=z[4:4+ncol];pairs=z[4+ncol:]
+                        if half>=0:selected_tags.append((half,tag))
+                        assert len(pairs)==2*nedge
+                        used.extend(cols)
+                        candidate.extend(id_by_comp[tuple(pairs[i:i+2])] for i in range(0,len(pairs),2))
+                assert sorted(h for h,t in selected_tags)==[0,1] and len({t for h,t in selected_tags})==1
+                assert len(used)==len(set(used)) and set(range(nprimary))<=set(used)
+                assert len(candidate)==77 and len(set(candidate))==77
+                assert forest_ok([edgecomp[i] for i in candidate])
+                write(out/"selected-row-ids.json",result["row_ids"])
+            renew_if_due()
+            if candidate is not None:
+                stage="independent_exact_positive_replay"
+                selected=[arcs[i] for i in candidate]
+                assert collections.Counter(a for a,b in selected)==collections.Counter(outs)
+                assert collections.Counter(b for a,b in selected)==collections.Counter(ins)
+                poles=collections.defaultdict(fractions.Fraction)
+                for a,b in selected:poles[a+b]+=fractions.Fraction(1,b-a)
+                assert all(v==0 for v in poles.values())
+                write(dest.with_suffix(".selected.json"),dict(selected=selected))
+                phys.save_incumbent(info,dest,selected)
+                if info["cap_full_replay"]:
+                    stage="export"
+                    q=subprocess.run([sys.executable,str(root/"cap-prefix-review/export_mixed_q.py"),str(dest.with_suffix(".replay.json")),"--out",str(out/"mo-316208.lean")],cwd=root,env=env,capture_output=True,text=True,timeout=50)
+                    (out/"export.stdout").write_text(q.stdout);(out/"export.stderr").write_text(q.stderr)
+                    info["export_exit"]=q.returncode
+        except Budget as err:
+            info.update(status="BUDGET",failure_stage=stage,error=str(err))
+        except Exception as err:
+            info.update(status="ERROR",failure_stage=stage,error=type(err).__name__+": "+str(err))
+            dest.with_suffix(".exception.txt").write_text(traceback.format_exc())
+        info["seconds"]=monotonic()-t0
+        write(dest.with_suffix(".receipt.json"),info);write(out/"results.json",[info])
+        print("RESULT="+json.dumps(info),flush=True)
+        state["latest_C96_column_implication_cover_results"]="cap-search/successor-20261212-c96-column-implication-cover-66/results.json"
+        state["upper_cap_found"]=info["exact_upper_verified"]
+        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Compare implied-column conflict hits, inherited-row prunes and search depth with generation 65; independently replay any exhaustion before treating it as a finite result. A budget, error or diagnostic outcome is not an exclusion.")
+        (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
+        report="# C96 implied-column conflict propagation\n\n240 actual receipt files reconciled from immutable Git bytes. Generation 65 inherited 548,748 row deletions and restored all of them. For an uncovered mandatory column c, every completion must choose one surviving domain row. If every such row also uses column d, then any row using d but not c conflicts with that necessary choice. This applies to optional pole columns as well as mandatory degree columns. Scan only columns with at most 256 raw rows; skipping a larger column is not a restriction. Inherited removals and reverse rollback are unchanged; intersection_hits counts candidate deletion incidences before deduplication. Prior 202 brute-force controls, one targeted implied-secondary conflict control and 24 additional randomized controls test this change. The exact arithmetic, factorized catalogue and physical-forest constraints are unchanged. These are candidate-finding experiments, not a formal exclusion or external review.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
+        (out/"REPORT.md").write_text(report)
+        renew_if_due()
+        oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
+        assert head(BRANCH)==BASE
+        # Avoid individual GitHub blob limits; preserve byte-identical source data.
+        import gzip
+        packed={}
+        for p in sorted(out.rglob("*")):
+            if not p.is_file() or p.stat().st_size<=32*1024*1024: continue
+            raw=p.read_bytes(); z=gzip.compress(raw,compresslevel=6,mtime=0)
+            parts=[]
+            for i in range(0,len(z),24*1024*1024):
+                part=p.with_name(p.name+".gz.part%03d"%(i//(24*1024*1024)))
+                part.write_bytes(z[i:i+24*1024*1024]);parts.append(str(part.relative_to(research)))
+            assert gzip.decompress(b"".join((research/q).read_bytes() for q in parts))==raw
+            packed[str(p.relative_to(research))]={"sha256":sha(raw),"bytes":len(raw),"gzip_sha256":sha(z),"parts":parts}
+            p.unlink()
+        (out/"PACKED.json").write_text(json.dumps(packed,indent=2,sort_keys=True)+"\n")
+        manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
+        (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
+        git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
+        git(research,"commit","-q","-m","Search C96 factorized cover with implied-column conflict propagation")
+        c=git(research,"rev-parse","HEAD").stdout.strip()
+        assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
+        git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
+        assert head(BRANCH)==c
+        git(research,"fetch","--no-tags","--depth=1","origin","refs/heads/"+BRANCH)
+        assert git(research,"rev-parse","FETCH_HEAD").stdout.strip()==c
+        for rel,h in manifest.items():
+            assert git(research,"rev-parse",c+":"+rel).stdout.strip()==blob((research/rel).read_bytes()) and sha((research/rel).read_bytes())==h
+        for rel,entry in packed.items():
+            z=b"".join(subprocess.check_output(["git","show",c+":"+q],cwd=research,env=gitenv) for q in entry["parts"])
+            assert sha(z)==entry["gzip_sha256"] and sha(gzip.decompress(z))==entry["sha256"]
+        p=str((out/"REPORT.md").relative_to(research));got,_=read(p,c);assert got==(out/"REPORT.md").read_bytes()
+        checkpoint={"commit":c,"path":p};print("CHECKPOINT="+json.dumps(checkpoint),flush=True)
+    finally:
+        if generation is not None:print("RELEASE="+json.dumps(transition("release",checkpoint),sort_keys=True),flush=True)
