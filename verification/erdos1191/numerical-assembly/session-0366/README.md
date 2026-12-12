@@ -10,6 +10,14 @@ The three owned modules are source-reviewed candidates. Native compilation, exac
 
 The scope was atomically claimed and read back at `5685e0f0c66af844a56a171c7c71fd01b16d9a38`, 2026-12-12T00:40:16Z. It covers only the three new Lean files, this evidence directory, the dedicated workflow, and the corresponding shared-ledger entries.
 
+## First native attempt and exact repair
+
+Run [48909021766](https://github.com/tharunekam/math-work/actions/runs/48909021766), job150419293259, checked source `b9e48d01c636caa4bc4a275c68e6e855f930b4ca`. The original extraction and four setup commands passed. All31 immutable dependencies, AnnularStatistics0366 and AnnularNumericalTest0366 passed their strict compiles, all254 generated and84 original axiom reports, and all33 separate target-module kernel replays.
+
+The final assembly compile returned1 on exactly two local elaboration steps: `single_le_sum` required its explicit function parameter, and `omega` did not retain nonnegativity of a natural power when proving the positive cutoff. The repair supplies `(f := fun k => value b (4 ^ k))` and replaces that positivity tactic by `Nat.succ_pos ((4 : ℕ) ^ (7 * t))`. Every theorem statement, hypothesis, constant and all ten independent contracts remain unchanged. Revised assembly:10035B, SHA256 `e345cc5a74a85fe4e066a2b4d32f6176b400b1f7a6c089eedf62ba71ed564c14`.
+
+Complete failed artifact16588466634 is retained under `attempts/run-48909021766/`:5411480B, SHA256 `305b7d000da2f08fe1b4ce79ea3c91eda596de8f0364ec04c385712aa693372a`. All450 archive members and449 manifest entries were checked against the actual ZIP bytes. It records104 setup/proof commands (103successful, one failed), plus the separately successful original extraction. The final assembly audit/kernel and independent-contract module were not run. Raw metadata, job log, diagnostics and actual native objects are preserved. A complete repaired-source native run is required before acceptance.
+
 ## Exact mathematical result
 
 The outer theorem keeps only original `EndpointTriangle.Consistent b` and the original eventual two-sided mean bounds

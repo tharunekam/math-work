@@ -33,7 +33,7 @@ private theorem eventual_upper_to_global (b : ℕ → ℕ) (M J : ℕ)
       (Nat.mul_le_mul_right _ (show M ≤ U by dsimp [U]; omega))
   · have he : e ∈ range J := mem_range.mpr (by omega)
     have hsum : value b (4 ^ e) ≤ ∑ k ∈ range J, value b (4 ^ k) :=
-      single_le_sum (fun _ _ => Nat.zero_le _) he
+      single_le_sum (f := fun k => value b (4 ^ k)) (fun _ _ => Nat.zero_le _) he
     have hU : value b (4 ^ e) ≤ U :=
       hsum.trans (by dsimp [U]; omega)
     have hp : 1 ≤ (4 : ℕ) ^ e := Nat.succ_le_of_lt (Nat.pow_pos (by decide))
@@ -206,7 +206,7 @@ theorem actual_annular_horizons (b : ℕ → ℕ) (code : Consistent b)
       exact False.elim ((Nat.not_lt_of_ge (hyhi.trans hmul)) hxlo)
   have horizons := LocalHorizonCriterionC022.local_horizons code I P R origin
     H D D h mcut s 1 q U r hHpos le_rfl
-    (by dsimp [mcut]; omega) marks low_bounds remote_marks remote_bounds far
+    (Nat.succ_pos ((4 : ℕ) ^ (7 * t))) marks low_bounds remote_marks remote_bounds far
     disjoint_bins (fun e _he => global e) hthreshold htest
   exact ⟨hs, hr, htest, horizons.1, horizons.2⟩
 

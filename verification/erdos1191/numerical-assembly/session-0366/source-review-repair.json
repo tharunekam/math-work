@@ -1,0 +1,84 @@
+{
+  "assembly": {
+    "all_other_bytes_unchanged": true,
+    "entire_public_signature_including_15_let_bound_values_unchanged": true,
+    "exact_substitutions": [
+      {
+        "new": "      single_le_sum (f := fun k => value b (4 ^ k)) (fun _ _ => Nat.zero_le _) he\n",
+        "old": "      single_le_sum (fun _ _ => Nat.zero_le _) he\n"
+      },
+      {
+        "new": "    (Nat.succ_pos ((4 : \u2115) ^ (7 * t))) marks low_bounds remote_marks remote_bounds far\n",
+        "old": "    (by dsimp [mcut]; omega) marks low_bounds remote_marks remote_bounds far\n"
+      }
+    ],
+    "hypotheses_unchanged": true,
+    "initial_bytes": 9991,
+    "initial_sha256": "7fc4f5bd3876d67ad3724b0a3a4163d19818de6542c8e175d04d26c323a76fe2",
+    "path": "lemmas/AnnularHorizonAssembly0366.lean",
+    "repaired_bytes": 10035,
+    "repaired_sha256": "e345cc5a74a85fe4e066a2b4d32f6176b400b1f7a6c089eedf62ba71ed564c14"
+  },
+  "baseline_commit": "f1741d46df71efeb21c63c00227de8857a11f7b3",
+  "boundary": "Independent source and failed-artifact review only. Repaired assembly and the full ten-contract chain still require a fresh strict hosted compile, named-axiom audit and native target kernel replay.",
+  "contracts": {
+    "all_ten_fully_expanded_contracts_byte_identical_to_initial_commit": true,
+    "bytes": 6495,
+    "path": "verification/erdos1191/numerical-assembly/session-0366/ExpectedTypes.lean",
+    "sha256": "9663bb93b25f26a45bc76a804602e1f17febcfe3f5d8369058b6d86adee02ab5"
+  },
+  "failed_attempt": {
+    "all_450_CRCs_and_449_manifest_member_hashes_checked": true,
+    "artifact_id": 16588466634,
+    "bytes": 5411480,
+    "completed_dependency_and_helper_modules": 33,
+    "completed_generated_axiom_reports": 254,
+    "completed_original_axiom_reports": 84,
+    "error_lines": [
+      36,
+      209
+    ],
+    "failed_command": "AnnularHorizonAssembly0366-compile",
+    "final_assembly_kernel_replay_performed": false,
+    "independent_contract_compilation_performed": false,
+    "job_id": 150419293259,
+    "passed_setup_and_proof_commands": 103,
+    "run_id": 48909021766,
+    "setup_and_proof_commands": 104,
+    "sha256": "305b7d000da2f08fe1b4ce79ea3c91eda596de8f0364ec04c385712aa693372a"
+  },
+  "initial_source_commit": "b9e48d01c636caa4bc4a275c68e6e855f930b4ca",
+  "local_Lean_execution": false,
+  "manifest": {
+    "only_changes": [
+      {
+        "fields": {
+          "candidate_bytes": {
+            "after": 10035,
+            "before": 9991
+          },
+          "candidate_sha256": {
+            "after": "e345cc5a74a85fe4e066a2b4d32f6176b400b1f7a6c089eedf62ba71ed564c14",
+            "before": "7fc4f5bd3876d67ad3724b0a3a4163d19818de6542c8e175d04d26c323a76fe2"
+          }
+        },
+        "module": "AnnularHorizonAssembly0366"
+      }
+    ],
+    "path": "verification/erdos1191/numerical-assembly/session-0366/source-bindings.json",
+    "sha256": "5b8c906cbd1984b4e1d55df7786cb2419024af0725e87637d6da4cdbb6926fe8"
+  },
+  "registered_H2_proved": false,
+  "repair_reasoning": [
+    "The explicit f argument supplies exactly the value b (4^k) function already present in the expected Finset sum; the selected term, range J, and nonnegativity premise are unchanged.",
+    "Nat.succ_pos ((4 : \u2115)^(7*t)) supplies 0 < 4^(7*t)+1, definitionally the original mcut positivity premise. No arithmetic bound, cut endpoint or hypothesis changes."
+  ],
+  "repaired_source_compiled": false,
+  "reviewer": "/root/audit_swarm",
+  "root_proved": false,
+  "scope": "actual finite numerical collision test and horizon counts only",
+  "session_id": "sess-20261211-2239-0366",
+  "statistics_and_numerical_sources_byte_identical_to_initial_commit": true,
+  "status": "SOURCE_REPAIR_REVIEWED_COMPILATION_PENDING",
+  "stock_verdict": null
+}
