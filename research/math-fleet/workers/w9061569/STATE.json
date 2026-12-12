@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "Registry revision 6426 confirms live G23 same designated run label, expiry 2026-12-12T02:30:41.068191Z; request stock-planner heartbeat for this verified checkpoint.",
+  "coordination": "Registry revision 6438 confirms live G23 same designated label; expiry 2026-12-12T03:20:22.047880Z; request stock-planner heartbeat for new verified checkpoint.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2022,6 +2022,38 @@
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/clean-component-transport-receipts.json",
       "original_ten_revalidated": true,
       "scope": "General clean regular F-component transport r*b(j)=sum_F(j)b(w) for arbitrary d leave cells of covered degree d, even unequal cell sizes; spectral-radius separation and elementary P2 vs clean component size>=3 exclusion. Saturated two-hole family: |Y|<=5|X|-d^2+4p-2c and |Y|>=2q(d-q+1) for q<=p0. Excludes d=12 and hence all even d>=12; d=10 only six aggregate profiles, all necessarily regular. Full graph extraction and spectral argument mathematical. Root open."
+    },
+    "g23_mixed_component_concentration": {
+      "proof": "5d8f8eb7cebcb5bf478327bbfa6bd7db58b12718",
+      "proof_path": "research/math-fleet/workers/w9061569/mixed_component_concentration.md",
+      "receipt_commit": "c3896570e380b906c0a1db3eddd74cb9320051c5",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/mixed-component-and-historical-receipts.json",
+      "original_ten_revalidated": true,
+      "status": "success",
+      "lean_source": "1b7b323b8903e7cd4579efa3d9130a289b144c73",
+      "workflow": "7eb3a3ff2f27ab2921a6e1dc49d9639e41c40d4e",
+      "checker_run": 48920747585,
+      "job": 150459057950,
+      "declarations": 6,
+      "source_blob": "9725b1064f61a65afb3357b2e2625fad7bd05d21",
+      "source_sha256": "855f621eea3e847a82b70ccf575f499f7d897faaf3ebfdaa63c6ede24f47f184",
+      "scope": "General clean cross-cell regular component families, arbitrary h: exact mixed-type common-neighbor ledger and exterior pair capacity; saturated d^2 cells with e<=Cd, d>=16(C+1) force b<=2C^2 nonmajority vertices. For N=d^2+h, h<d-1, exact F-deficit<=h(d+h-1) permits irregular holes; dominant degree h when m exceeds deficit. Clean clique-component subtype: exact s q+z=s^2-l; label-pair capacity gives (s-1)|S|^2<=d^2(d-1)|E|+d binom(s,2)h|S|. At h=3,s=4 forces E>=3d-O_C(1). No universal forbidden orders."
+    },
+    "g23_mixed_leave_concentration": {
+      "proof": "5d8f8eb7cebcb5bf478327bbfa6bd7db58b12718",
+      "proof_path": "research/math-fleet/workers/w9061569/mixed_component_concentration.md",
+      "receipt_commit": "c3896570e380b906c0a1db3eddd74cb9320051c5",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/mixed-component-and-historical-receipts.json",
+      "original_ten_revalidated": true,
+      "status": "success",
+      "lean_source": "31225520eac0498a963dd952d6f4eb9e1b1716ac",
+      "workflow": "9e777bd431d31562205b774ec125187a9bd3eb3a",
+      "checker_run": 48921116504,
+      "job": 150460284238,
+      "declarations": 7,
+      "source_blob": "b4d216ac18f91de449be45aecb9344326bb7079b",
+      "source_sha256": "028e834a6f61023e5cdb4be7a8f2285c6bc1088b24b5d5482cf2b7a3a3c0c140",
+      "scope": "Unpartitioned actual leaves: any selected whole regular L-components of common original degree k, no original edges between distinct leave-degree types; exact exterior common-neighbor ledger. N in d^2+-Bd, e<=Cd, d>=16(B+C+2) forces b<=2C^2, minority vertices have >=d-2B-3C-1 exterior neighbors. Fixed-offset N=(d+j)^2+floor((d+j)/2)+eta, selected original degree d: each L component size>=floor(d/2), so all selected components same leave degree under stated threshold. No packing assumption, actual seven-vertex mixed positive control. Finite rectangular block-zero and group-squares theorem plus scalar auxiliaries accepted; full graph theorem and midband corollary mathematical. Root open."
     }
   },
   "results": [
@@ -2057,7 +2089,8 @@
     "G23 hole-collision strengthening: exact bounded-hole orders, full internal pole and uniform core degree caps; four additional pinned Lean declarations, two exact audits in current run.",
     "Complementary core/multi transfer at t>=k: each multi row of marked degree a bounds the number of core vertices with internal degree >u+1-a by u+a+2h+r-2. A saturated multi makes the entire defect E bounded for fixed support parameters. At t=k, a fully privately covered no-pole graph has composite order, even with an internal core matching; with a near-full pole, matching parity yields a short product interval for odd core degree. Odd mid-band orders exclude specified extracted profiles, not universal graph nonexistence.",
     "G23 reversal loop parity completely excludes the saturated one-hole leave clique family at N=d^2+1 for every d>=4, including all former odd-square survivors. Four finite-sum F2 auxiliary lemmas kernel-accepted; exact actual graph controls and exhaustive small matrix replay.",
-    "G23 opposite-pair transport forces injective clean C4 to marked P4 assignment; dirty component size at most 5 times mark count. Thus saturated two-hole packings with even minimum degree d satisfy d²+4c ≤ 5|X|+2p ≤12d; excluded d≥14, equality d=12 necessary regular structure only. Explicit d=2*7^k positive-definite prescribed leaves pass prior rounded cuts and clean-run tests but fail transport. 13 new strict auxiliary declarations accepted; ten historical revalidated. Full root open."
+    "G23 opposite-pair transport forces injective clean C4 to marked P4 assignment; dirty component size at most 5 times mark count. Thus saturated two-hole packings with even minimum degree d satisfy d²+4c ≤ 5|X|+2p ≤12d; excluded d≥14, equality d=12 necessary regular structure only. Explicit d=2*7^k positive-definite prescribed leaves pass prior rounded cuts and clean-run tests but fail transport. 13 new strict auxiliary declarations accepted; ten historical revalidated. Full root open.",
+    "G23 mixed component transport: quadratic minority b<=2C^2 for any near-square C4-free graph with all but Cd vertices in whole regular leave components of one original degree, no packing. At actual fixed-offset midband all selected min-degree components have one leave degree. General h cross-cell extension plus clean clique label capacity. 13 new auxiliary declarations accepted (including finite matrix block-zero), ten historical revalidated, two exact audits archived and byte-matched."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -2502,9 +2535,31 @@
       "receipt_commit": "f2704280cf72e056a4bc8f189c342d66dc887fd8",
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/clean-component-transport-receipts.json",
       "original_ten_revalidated": true
+    },
+    "g23_mixed_component_concentration": {
+      "run": 48920747585,
+      "job": 150459057950,
+      "status": "success",
+      "declarations": 6,
+      "source_blob": "9725b1064f61a65afb3357b2e2625fad7bd05d21",
+      "source_sha256": "855f621eea3e847a82b70ccf575f499f7d897faaf3ebfdaa63c6ede24f47f184",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/mixed-component-and-historical-receipts.json",
+      "receipt_commit": "c3896570e380b906c0a1db3eddd74cb9320051c5",
+      "original_ten_revalidated": true
+    },
+    "g23_mixed_leave_concentration": {
+      "run": 48921116504,
+      "job": 150460284238,
+      "status": "success",
+      "declarations": 7,
+      "source_blob": "b4d216ac18f91de449be45aecb9344326bb7079b",
+      "source_sha256": "028e834a6f61023e5cdb4be7a8f2285c6bc1088b24b5d5482cf2b7a3a3c0c140",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/mixed-component-and-historical-receipts.json",
+      "receipt_commit": "c3896570e380b906c0a1db3eddd74cb9320051c5",
+      "original_ten_revalidated": true
     }
   },
-  "next_action": "Do not replay completed d=12 boundary. Pursue general clean component spectral transport at h>=3 or independent unrestricted regular/irregular minimum-degree obstructions; no canonical filing without exact pinned verification.",
+  "next_action": "Do not replay mixed-component theorem or d=12 boundary. Seek structural control of the exceptional set E (mixed-original-degree or nonregular leave components), or use label and exterior pair capacity to sharpen h>=3 packing exclusions; unrestricted regular witnesses remain unresolved. No canonical filing absent exact root proof.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2799,10 +2854,10 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Even-degree saturated two-hole family excluded for all d>=12; six necessary aggregate profiles at d=10, all regular. General clean component transport applies beyond saturated packing. Root open.",
-  "most_recent_pinned_check": 48914847823,
+  "current_scope": "New unrestricted mixed regular-leave component quadratic minority theorem and fixed-offset equality of selected min-degree leave types; arbitrary-hole clean cross-cell extension and clean clique exterior capacity. Saturated two-hole d>=12 excluded previously. Root open.",
+  "most_recent_pinned_check": 48921116504,
   "publication_reconciliation_latest": {
-    "root": "Fresh public problem record open, exact Lean signature read, canonical main root proof path 404.",
+    "root": "Fresh public problem open, exact signature read, canonical main root proof path returned 404.",
     "h2": {
       "current_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "immutable_landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
@@ -2824,8 +2879,8 @@
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
     },
     "w121": "Actual owner 47718911940 compile failure/archive success, independent 47718378237 compile success. Read-only.",
-    "signed_api": "Both submission endpoints remain inaccessible; both current canonical H2/H3 proof bytes match immutable landings and exact landing attribution. W103 PR328 still merged. W121 owner compile failure/archive success, independent compile success. No duplicate filing.",
-    "attempt_current": "Fresh canonical 552(ii) root absent (404) and site open; 1052 H2/H3 canonical bytes freshly matched immutable landings, W103 PR328 still merged, W121 existing owner failure/archive success and independent compile success. Signed endpoints inaccessible; no duplicate filing."
+    "signed_api": "Both signed submission endpoints inaccessible via web; H2 and replacement H3 current canonical bytes match immutable landings, receipt 36646 tharunekam and 50306 Cameron-Lyons confirmed from actual immutable commit messages. W103 PR328 merged; W121 owner compile failure/archive success, independent compile success. Read-only; no duplicate filing.",
+    "attempt_current": "Canonical root missing, public root open; both 1052 canonical byte comparisons successful, landing attribution checked, W103 merged, W121 existing runs inspected. No changes to publication dispositions."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -3620,6 +3675,48 @@
       "source_sha256": "2510aa946edd9b94b91b448db237947ccefa46005e5e696a0a0b2160171d3a71",
       "result_sha256": "535dbbdcf8b949171be531e4f5a204c4b53d6b2133dd9d3456d77e52f2b06121",
       "scope": "Exact local attachment audit; no actual simultaneous clean P2 and separate size>=3 clean component found, synthetic local controls exercise this restriction. No large saturated realizations."
+    },
+    "g23_mixed_component_concentration": {
+      "passed": true,
+      "repeat_byte_identical": true,
+      "command": "python mixed_component_concentration_audit.py | cmp - mixed_component_concentration_audit.json",
+      "source_commit": "42715fa0fbd9fce5abd71783d9f32a6ecaea3db9",
+      "result_commit": "1d85b8504de9d6f3950b3e9ac3bfea39942f8e51",
+      "source_blob": "2ee08f5612a70444994732ea1b069e1174803c75",
+      "result_blob": "41550e6216834dcfc7f4b0e06b766f17bb39ed2a",
+      "source_sha256": "86c94238051a842215c9fcfe867f884340526c0d6349083fe182434bc1de3757",
+      "result_sha256": "b307da208a3e115beee1699de1f307888a392677c6430f89c893c010a8b9b2e7",
+      "graphs": 24,
+      "markings": 20250,
+      "family_ledgers": 518,
+      "clique_uniform_exterior": 253,
+      "partial_clique_intersection": 6,
+      "saturated_deficit_ledgers": 74,
+      "irregular_hole_controls": 2,
+      "scalar_threshold_profiles": 394530,
+      "strict_scalar_improvements": 394450,
+      "separating_scalar_profiles": 80,
+      "scope": "No positive mixed regular clean cross-cell family found; positive partial clique intersections and irregular holes tested. Scalar profiles not graph realizations."
+    },
+    "g23_mixed_leave_concentration": {
+      "passed": true,
+      "repeat_byte_identical": true,
+      "command": "python mixed_leave_concentration_audit.py | cmp - mixed_leave_concentration_audit.json",
+      "source_commit": "8721f55627d59e0114818774812187a88a709fac",
+      "result_commit": "2f363d37884094a62622a1aebb5fcbd9cbb8164f",
+      "source_blob": "d6bfd6f60556f8dd00c62570982ae7633a3eb618",
+      "result_blob": "331f8e65d0d7e1533a7aa207a89b14924c04e1de",
+      "source_sha256": "22f12ad86057324375f83469e0082fd232c8a27211a9615473ff46de1ca2f248",
+      "result_sha256": "d4a39e0eb8003a42cd5427152bb0744131a0acac3eb61710ad6103a96c36a36e",
+      "actual_graphs": 143,
+      "actual_group_ledgers": 95,
+      "actual_leave_degree_rows": 1206,
+      "actual_mixed_group_pairs": 1,
+      "actual_minority_rows": 1,
+      "near_square_profiles": 18480,
+      "strict_pair_improvements": 15040,
+      "midband_profiles": 16160,
+      "scope": "Genuine seven-vertex mixed-degree leave control, plus exact scalar profiles. Both archived sources/results match local Git blobs."
     }
   }
 }
