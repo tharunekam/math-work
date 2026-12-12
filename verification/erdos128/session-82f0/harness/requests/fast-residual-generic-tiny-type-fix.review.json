@@ -1,0 +1,42 @@
+{
+  "all_other_selected_sources_and_data_byte_identical": true,
+  "all_statements_checker_definitions_tiny_data_and_guard_unchanged": true,
+  "generic_only": true,
+  "new_source": {
+    "bytes": 9232,
+    "git_blob": "4cb2edd0e93243f34c100519fe22f9a85f355525",
+    "sha256": "9f7569784aa8a784436310e6591cab61de1d84e7b33521fa71e4114c1da98bf7"
+  },
+  "observed_utc": "2026-12-12T03:07:14.076013+00:00",
+  "only_changed_selected_source": "lemmas/E128Session82f0/Compact/FastResidual.lean",
+  "previous_failed_run": 48922001195,
+  "previous_request": {
+    "bytes": 6509,
+    "git_blob": "95007e77ec6810e0f47886962447b30842c8200f",
+    "sha256": "d6a1656c8cf50a5dbd8c58093e0d3331ef51b278b926f2bec69264bf4dcc4c08"
+  },
+  "previous_source_commit": "576ab5416774630dbd0a15ccd1a02a686c2033a4",
+  "registered_stock_verdict": null,
+  "reverse_replacements_recover_previous_source_bytes": true,
+  "reviewer": "ChatGPT, OpenAI GPT-6 Astra Pro",
+  "source_commit": "57f4a2a8eef98968163a0ed872b49316aacb6c43",
+  "source_diff": {
+    "bytes": 2038,
+    "git_blob": "4c7d6b4a576d6a01b802815bbfce7a6ba01d93c1",
+    "path": "verification/erdos128/session-82f0/harness/requests/fast-residual-generic-tiny-type-fix.diff",
+    "sha256": "d14cccd85eaa189d04030b7aa9874854a4f66a06ed3ecb611d9b2bd40cc81387"
+  },
+  "strict_compiler_fresh_kernel_and_named_axiom_gates_unchanged": true,
+  "unchanged_literal_contract": {
+    "bytes": 1624,
+    "content": "import E128Session82f0.Compact.FastResidualTiny\n\n/- Independent generic checker contract. No concrete Leaf3 or full donor\ncertificate is imported. The toy oracle is not a valid half mixture. -/\nset_option autoImplicit false\n\nnamespace E128Expected82f0\nopen scoped BigOperators\nopen E128Session82f0.Compact\n\ntheorem exact_type (r : \u2115) (s : LinearSystem r) (g : Graph) (d : Leaf r)\n    (h : FastResidual.checkLeafFast s g d = true) : CheckLeaf s g d := by\n  exact FastResidual.checkLeafFast_sound s g d h\n\n/-- The new list computation is bound to the original integer coefficients,\nincluding all product, square and half terms and all three scale factors. -/\ntheorem residual_exact_type (r : \u2115) (s : LinearSystem r) (g : Graph) (d : Leaf r)\n    (i j : Fin 13) :\n    FastResidual.entry (FastResidual.compute s g d) i.val j.val =\n      3200 * (d.den : \u2124) -\n        25 * (\u2211 t, ((d.products t).weight : \u2124) *\n          symProd (facet s (d.products t).left) (facet s (d.products t).right) i j) -\n        40000 * (\u2211 t, ((d.squares t).weight : \u2124) *\n          symProd (d.squares t).normal (d.squares t).normal i j) -\n        40000 * (\u2211 t, ((d.halves t).weight : \u2124) * energy2 g (d.halves t).half i j) := by\n  exact FastResidual.compute_entry s g d i j\n\ntheorem tiny_exact_type : \u2200 i j : Fin 13,\n    FastResidual.entry\n      (FastResidual.compute FastResidual.toySystem FastResidual.toyGraph FastResidual.toyLeaf)\n      i.val j.val =\n      if (i = 0 \u2227 j = 1) \u2228 (i = 1 \u2227 j = 0) then -36800\n      else if i = 2 \u2227 j = 2 then -76800 else 3200 := by\n  exact FastResidual.tiny_residual_oracle\n\nend E128Expected82f0\n",
+    "git_blob": "4f06eb1bdbfe3b7e9aa64f5ccd0a8d953544dca7",
+    "module": "E128Expected82f0",
+    "sha256": "372abbea5f3d4b503f64de205ff4758d5e6f443f02ea09e2ee645fc0b86dfe5a"
+  },
+  "verified_changes": [
+    "Add exactly two explicit Fin n binder annotations in sumEntries_enumerate tail expression.",
+    "Replace exactly three unavailable Bool.and_eq_true.mp references with pinned Bool.and_eq_true_iff.mp."
+  ],
+  "whole_domain_binding": false
+}

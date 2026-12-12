@@ -1,0 +1,122 @@
+{
+  "alpha": "generic",
+  "compile_timeout_seconds": 1800,
+  "contract": {
+    "bytes": 1624,
+    "content": "import E128Session82f0.Compact.FastResidualTiny\n\n/- Independent generic checker contract. No concrete Leaf3 or full donor\ncertificate is imported. The toy oracle is not a valid half mixture. -/\nset_option autoImplicit false\n\nnamespace E128Expected82f0\nopen scoped BigOperators\nopen E128Session82f0.Compact\n\ntheorem exact_type (r : \u2115) (s : LinearSystem r) (g : Graph) (d : Leaf r)\n    (h : FastResidual.checkLeafFast s g d = true) : CheckLeaf s g d := by\n  exact FastResidual.checkLeafFast_sound s g d h\n\n/-- The new list computation is bound to the original integer coefficients,\nincluding all product, square and half terms and all three scale factors. -/\ntheorem residual_exact_type (r : \u2115) (s : LinearSystem r) (g : Graph) (d : Leaf r)\n    (i j : Fin 13) :\n    FastResidual.entry (FastResidual.compute s g d) i.val j.val =\n      3200 * (d.den : \u2124) -\n        25 * (\u2211 t, ((d.products t).weight : \u2124) *\n          symProd (facet s (d.products t).left) (facet s (d.products t).right) i j) -\n        40000 * (\u2211 t, ((d.squares t).weight : \u2124) *\n          symProd (d.squares t).normal (d.squares t).normal i j) -\n        40000 * (\u2211 t, ((d.halves t).weight : \u2124) * energy2 g (d.halves t).half i j) := by\n  exact FastResidual.compute_entry s g d i j\n\ntheorem tiny_exact_type : \u2200 i j : Fin 13,\n    FastResidual.entry\n      (FastResidual.compute FastResidual.toySystem FastResidual.toyGraph FastResidual.toyLeaf)\n      i.val j.val =\n      if (i = 0 \u2227 j = 1) \u2228 (i = 1 \u2227 j = 0) then -36800\n      else if i = 2 \u2227 j = 2 then -76800 else 3200 := by\n  exact FastResidual.tiny_residual_oracle\n\nend E128Expected82f0\n",
+    "git_blob": "4f06eb1bdbfe3b7e9aa64f5ccd0a8d953544dca7",
+    "module": "E128Expected82f0",
+    "sha256": "372abbea5f3d4b503f64de205ff4758d5e6f443f02ea09e2ee645fc0b86dfe5a"
+  },
+  "data": [
+    {
+      "bytes": 2150,
+      "git_blob": "04cd61dad68e218aafaa702246e5f59b62ae1140",
+      "path": "verification/erdos128/session-82f0/review/compact-checker/fast-residual-staging-manifest.json",
+      "sha256": "9e74fe900d646e9c9989b13a4ee138697f4b7c0da422d26557309b3efd6dd829"
+    },
+    {
+      "bytes": 5150,
+      "git_blob": "a66c3219cc103c30bd7cb5aa4ecae19fcbf2ca0b",
+      "path": "verification/erdos128/session-82f0/review/compact-checker/fast-residual-preflight.py",
+      "sha256": "f13b2bb91954bce0aeaacfcf10e97019fb0d4071758c6804cef19a560df1ce8a"
+    },
+    {
+      "bytes": 1157,
+      "git_blob": "a5c07a1bd3956f388ba074250cd3ce83f866017d",
+      "path": "verification/erdos128/session-82f0/review/compact-checker/fast-residual-preflight.json",
+      "sha256": "091b7c9220b2368e085e38899e485a8315160776fd7c77b49a8786f9ea1a6236"
+    },
+    {
+      "bytes": 1994,
+      "git_blob": "0e3c8e91afa99b6f8753727bb8d3a3eaa7480025",
+      "path": "verification/erdos128/session-82f0/review/compact-checker/root-fast-residual-review.json",
+      "sha256": "fd70aca9be130f15cf6869d94e8a1114ac0d51a84ca3bd5101e5dbfb78228412"
+    },
+    {
+      "bytes": 533,
+      "git_blob": "da81f390546698eedb782e8e10bbbe964cc582c6",
+      "path": "verification/erdos128/session-82f0/review/compact-checker/fast-residual-retry-01-staging-manifest.json",
+      "sha256": "a0847ddaa4189e52bf01a2f971c6ecfcf0444d0603d682c107cc9eadab67b787"
+    }
+  ],
+  "independent_contract_review": {
+    "bytes": 3583,
+    "git_blob": "eaab4c38445912998bab1537cea4b2a598f6fbeb",
+    "path": "verification/erdos128/session-82f0/harness/requests/fast-residual-generic-tiny-type-fix.review.json",
+    "sha256": "22bf870883878b7275f4c5138010c63533138fecbc5d79d66adf2fe2db88d1f0"
+  },
+  "kernel_timeout_seconds": 1800,
+  "kind": "E128_DONOR_SUPPORT",
+  "modules": [
+    {
+      "bytes": 1083,
+      "git_blob": "c8c08faef7bd8c4a16bc59882469dc6002af62d7",
+      "module": "E128Session82f0.CompactSelection",
+      "path": "lemmas/E128Session82f0/CompactSelection.lean",
+      "sha256": "a7e1bd8aebb85e1ea7844198d74089924393a6ff0e6a1e2f522d7406c8b80a55"
+    },
+    {
+      "bytes": 5353,
+      "git_blob": "5fdaedd894dce4453812663f221a7922eb818254",
+      "module": "E128Session82f0.Compact.Algebra",
+      "path": "lemmas/E128Session82f0/Compact/Algebra.lean",
+      "sha256": "0202d715b4fec5ec98cd5074706f737beb27b1684d62a8f02864cd4722e8de13"
+    },
+    {
+      "bytes": 4737,
+      "git_blob": "4961c8612fd42246fc0ccad61cfbf945db7fb9db",
+      "module": "E128Session82f0.Compact.Capacity",
+      "path": "lemmas/E128Session82f0/Compact/Capacity.lean",
+      "sha256": "c9b42b5fb763d4ed1c56c6157b5249b14890d14d805061470743193c89a762ff"
+    },
+    {
+      "bytes": 7505,
+      "git_blob": "c4f124b9a3e75cdb83754ab7beef893bb71e1522",
+      "module": "E128Session82f0.Compact.Half",
+      "path": "lemmas/E128Session82f0/Compact/Half.lean",
+      "sha256": "886a727e0ebfb259452b001f2b393582819651a04c6f7cf0270f0d35a54823f7"
+    },
+    {
+      "bytes": 5253,
+      "git_blob": "e107a23a89442f57a0722a897699f450f16fc3db",
+      "module": "E128Session82f0.Compact.Certificate",
+      "path": "lemmas/E128Session82f0/Compact/Certificate.lean",
+      "sha256": "43c2ccbfede2125aac9486f7e9f74be44d07117eec35dc63eb874f9170197f42"
+    },
+    {
+      "bytes": 9232,
+      "git_blob": "4cb2edd0e93243f34c100519fe22f9a85f355525",
+      "module": "E128Session82f0.Compact.FastResidual",
+      "path": "lemmas/E128Session82f0/Compact/FastResidual.lean",
+      "sha256": "9f7569784aa8a784436310e6591cab61de1d84e7b33521fa71e4114c1da98bf7"
+    },
+    {
+      "bytes": 1075,
+      "git_blob": "24d8994617a2dd07c844a9b0ede14cf901f6ccd8",
+      "module": "E128Session82f0.Compact.FastResidualTiny",
+      "path": "lemmas/E128Session82f0/Compact/FastResidualTiny.lean",
+      "sha256": "1b544eae523d4fe80a795ceb7d2ea74004279a6fcc4e6ff89a2eafce2dc7acc2"
+    }
+  ],
+  "pins": {
+    "bytes": 1436,
+    "git_blob": "3afd31ad88ed459f25f8f8ed8622927dba7ccb4f",
+    "sha256": "a70d9235cab993c831ba217d4bb70f63cd753d75aededa71a02fc3399034120b"
+  },
+  "previous_failed_run": 48922001195,
+  "registered_stock_verdict": null,
+  "schema_version": 1,
+  "scope": "Generic structural-list residual identity and checkLeafFast soundness plus a tiny closed residual oracle only; no concrete leaf or full donor theorem.",
+  "source_commit": "57f4a2a8eef98968163a0ed872b49316aacb6c43",
+  "source_tree": "e3545cd306cbaf0ceadb4d159c3a4e3035b7e1f0",
+  "support_level": "generic_soundness_helper",
+  "theorems": [
+    "E128Session82f0.Compact.FastResidual.compute_entry",
+    "E128Session82f0.Compact.FastResidual.checkLeafFast_sound",
+    "E128Session82f0.Compact.FastResidual.tiny_residual_oracle",
+    "E128Expected82f0.residual_exact_type",
+    "E128Expected82f0.tiny_exact_type"
+  ],
+  "whole_domain_binding": false
+}
