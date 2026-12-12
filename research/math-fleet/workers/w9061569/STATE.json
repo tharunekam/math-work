@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "At run start registry 6483, then 6484, G23 live same designated label expires 2026-12-12T09:50:16.594902Z; prior run 48951657665 succeeded. New checkpoint synchronization with stock planner requested after this state.",
+  "coordination": "Registry 6490, G23 same designated label, live expiry 2026-12-12T10:30:42.814665Z, prior checkpoint d243fae58df51ab57714571cb9d41dc49d57ccb8; stock planner synchronization requested after this state.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2188,6 +2188,22 @@
       "irregular_lean": "27d78cd4de9b6a5812de8fadf21572f67fd3d441",
       "receipt": "19a5844fe9b6cb6cfbee9b6623cbdaf58bc98b75",
       "scope": "Actual regular arbitrary-cut variance and integer-square distance bound. For irregular G use K=L-diag(t), center the commutator, balance cut with explicit cost, and parity-correct As-t. At infinitely many simultaneous orders N=16k^2+2k, every C4-free G with d>=4k-J and every cut satisfies sum(t_i^2)/d+2E/N >= 1/[98304 (J+1)^2 (4J+5)^2] for sufficiently large selected k. Fixed-j regular stronger mean and local defect bounds. All offsets simultaneous, no universal nonexistence or root proof. Ten Lean auxiliary declarations kernel-accepted, graph-level extraction and asymptotic counting mathematical."
+    },
+    "g23_srg_affine_obstruction": {
+      "proof": "992bd6735ca714b5313d6e0df3d3989671808eda",
+      "proof_blob": "e2d36b4a5cc9a8729ae047078fb5887954b5a31c",
+      "lean_source": "aa590481ef46659210d7098c3f6cd9a7eed7823f",
+      "checker_run": 48956192925,
+      "job": 150574649751,
+      "status": "success",
+      "declarations": 4,
+      "source_blob": "2e1e3d5bf8035898d9bdf1fcf46944ad93302ce2",
+      "source_sha256": "2a75b4b2bb7e4a12985c821785082f67323d5dad55de36f171c83681d64f66cc",
+      "receipt_commit": "53d35368441d931d1f5342e22d9809ce03fd5ba9",
+      "receipt_path": "verification/g23/srg-affine-and-original-receipts.json",
+      "nearest_source_commit": "688c89cda4e528f0bee280ce6445318867a4a048",
+      "nearest_result_commit": "d3752b01da887092bd6544aa24c8e2fab0bbd13c",
+      "scope": "Strongly regular leave exclusion for all fixed offsets j>=0 at d>=2000(4j+3)^6 and N=(d+j)^2+floor((d+j)/2)+eta, eta=0,1. Uniform leave forces original regularity when (d-1)^2>D-1+k, from exact centered degree/leave transport and norm bound. Odd affine SRG parameter polynomial coefficients cannot vanish together. In nearest band j=0 exact finite integer-root certificate excludes all d>=5 except necessary parameter profile d=63, eta=0, N=4000, (k,lambda,mu,r,m,f)=(93,8,2,13,7,1395); no existence claim. Four arithmetic Lean auxiliary declarations kernel-accepted and ten G16 originals revalidated; graph/spectral extraction and Python certificate not end-to-end Lean. No root proof."
     }
   },
   "results": [
@@ -2718,7 +2734,7 @@
       "graph_level": "Full graph extraction/Perron-Frobenius, asymptotic and maximal-radius corollaries mathematical; weighted finite sum and four scalar/positivity auxiliaries formalized."
     }
   },
-  "next_action": "Continue beyond near-bipartite leave stability. Investigate leave cut structure with large internal-edge density or degree surplus at least linear, especially arbitrary connected regular leaves. Seek useful obstructions not requiring low defect bipartitions, and the exact canonical root. Do not replay square-distance or existing shifted-moment work.",
+  "next_action": "Continue beyond strongly regular leaves. Investigate the surviving nearest-band SRG parameters d=63 (not a realization), quantitative approximate SRG obstruction, and irregular leaves with genuine nonuniform degrees; aim toward arbitrary connected leave and exact canonical root. Do not mistake family exclusion for Ramsey nonexistence.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -3013,8 +3029,8 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Actual regular arbitrary-cut variance and integer-square distance bound. For irregular G use K=L-diag(t), center the commutator, balance cut with explicit cost, and parity-correct As-t. At infinitely many simultaneous orders N=16k^2+2k, every C4-free G with d>=4k-J and every cut satisfies sum(t_i^2)/d+2E/N >= 1/[98304 (J+1)^2 (4J+5)^2] for sufficiently large selected k. Fixed-j regular stronger mean and local defect bounds. All offsets simultaneous, no universal nonexistence or root proof. Ten Lean auxiliary declarations kernel-accepted, graph-level extraction and asymptotic counting mathematical.",
-  "most_recent_pinned_check": 48954652453,
+  "current_scope": "Strongly regular leave exclusion for all fixed offsets j>=0 at d>=2000(4j+3)^6 and N=(d+j)^2+floor((d+j)/2)+eta, eta=0,1. Uniform leave forces original regularity when (d-1)^2>D-1+k, from exact centered degree/leave transport and norm bound. Odd affine SRG parameter polynomial coefficients cannot vanish together. In nearest band j=0 exact finite integer-root certificate excludes all d>=5 except necessary parameter profile d=63, eta=0, N=4000, (k,lambda,mu,r,m,f)=(93,8,2,13,7,1395); no existence claim. Four arithmetic Lean auxiliary declarations kernel-accepted and ten G16 originals revalidated; graph/spectral extraction and Python certificate not end-to-end Lean. No root proof.",
+  "most_recent_pinned_check": 48956192925,
   "publication_reconciliation_latest": {
     "root": "Public Left to Solve record freshly inspected, open; exact root canonical read blocked by HTTP 429; no root claim.",
     "W103": "PR 328 freshly confirmed merged, 782b736876a7225e42bebd727248993e8b4a4c8a; preserve receipt 36648",
@@ -3384,6 +3400,17 @@
       },
       "receipt_commit": "19a5844fe9b6cb6cfbee9b6623cbdaf58bc98b75",
       "receipt_path": "verification/g23/near-bipartite-and-original-receipts.json",
+      "original_ten_revalidated": true,
+      "current_immutable_source_match": true
+    },
+    "g23_srg_affine_obstruction": {
+      "run": 48956192925,
+      "job": 150574649751,
+      "status": "success",
+      "declarations": 4,
+      "source_blob": "2e1e3d5bf8035898d9bdf1fcf46944ad93302ce2",
+      "source_sha256": "2a75b4b2bb7e4a12985c821785082f67323d5dad55de36f171c83681d64f66cc",
+      "receipt_commit": "53d35368441d931d1f5342e22d9809ce03fd5ba9",
       "original_ten_revalidated": true,
       "current_immutable_source_match": true
     }
@@ -4059,6 +4086,47 @@
         "936fbead954acc3e8400b16142c4d9f55f88ae8fa3c72ca09d824d7699fa764c"
       ],
       "scope": "Actual genuine regular and irregular positive controls; no near-band extremizer. Arithmetic exclusions tested via rational bounds. All four local and remote blobs match; initial blank-line archive mismatch corrected."
+    },
+    "g23_srg_affine_obstruction": {
+      "passed": true,
+      "repeat_byte_identical": true,
+      "regular_graphs": 8,
+      "actual_srg_leaves": 6,
+      "positive_integral_srg_controls": 2,
+      "finite_orders": 8793,
+      "mu_tests": 1062129,
+      "parameter_identity_candidates": 7689,
+      "integral_psd_multiplicity_survivors": 13,
+      "large_coefficient_checks": 2424,
+      "source_sha256": "f701ea23fe458388f85b1c04ca34bcb23788fe0874ce6dc65cf7a0d285509695",
+      "result_sha256": "8b8f47628fd355d516d791f0c3ed34e5a635901f196256075617c375093048c0",
+      "scope": "Local attached source and result; not archived in Git. Parameter profiles not graph realizations."
+    },
+    "g23_degree_variance": {
+      "passed": true,
+      "repeat_byte_identical": true,
+      "actual_graphs": 200,
+      "irregular": 184,
+      "uniform_leave": 29,
+      "uniform_leave_irregular": 13,
+      "strict_rigidity_regime": 4,
+      "source_sha256": "be10eb44ece83d92222588dd094d7657100f95298dff8a1fb3c38b3082229b12",
+      "result_sha256": "5f52d7cfd1e021ada0aba9dd9e09db20071aa239ead6e728d2dfb1e9df8ce46d",
+      "scope": "Local attached audit. Exact centered transport on actual graphs."
+    },
+    "g23_srg_nearest_certificate": {
+      "passed": true,
+      "repeat_byte_identical": true,
+      "polynomial_profiles": 136,
+      "large_integer_roots_rejected": 3,
+      "finite_parameter_survivors": 1,
+      "source_commit": "688c89cda4e528f0bee280ce6445318867a4a048",
+      "result_commit": "d3752b01da887092bd6544aa24c8e2fab0bbd13c",
+      "source_blob": "58675f131365cd2804e59f61cf5fca5bcb49264a",
+      "result_blob": "3bafc981f6c39fb00a72b74e6685404963b1fdce",
+      "source_sha256": "85b82125edf2c5a4e61342751442b5ad6ff6e11c316f56f9993b5c9fc452627b",
+      "result_sha256": "efc02f7916c57c64f8bb483620fc0ea38abb2608bb0dd330591d02b86eb14520",
+      "scope": "Remote/current bytes compared, exact polynomial integer root completeness; no Lean certificate."
     }
   }
 }
