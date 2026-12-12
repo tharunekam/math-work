@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "Registry revision 6452 confirms live G23 same designated label; expiry 2026-12-12T04:22:54.527338Z; request stock-planner heartbeat for new verified checkpoint.",
+  "coordination": "Registry revision 6459 confirms live G23 same designated label; expiry 2026-12-12T05:17:36.317076Z; request guarded stock-planner heartbeat for this verified checkpoint.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2070,6 +2070,22 @@
       "receipt": "research/math-fleet/workers/w9061569/verification/g23/perron-and-historical-receipts.json",
       "original_ten_revalidated": true,
       "scope": "Nonregular whole leave components of common original degree: weighted Perron commutator and block zero for unequal radii, inverse radius ordering for separated degree ranges, positive block and primitive-height corollaries. Near-square exterior pair cap b<=3e^2/(2d^2), allows e up to d^2/32. Fixed-offset min-degree midband all selected components share exact Perron radius if 4e^2<=d^3 at stated threshold; asymptotic second-radius requirement e>=(1/sqrt(2)-o(1))d^(3/2). Maximal-radius case bounds higher-degree vertices via |T|d(d+1)<=e(e-1). Actual K2,4 nonregular homogeneous component and isolated same-degree control. No universal forbidden orders."
+    },
+    "g23_twin_spectral_localization": {
+      "proof": "d033669726ddb9cf042b16151453ff2475889a9c",
+      "proof_path": "research/math-fleet/workers/w9061569/twin_spectral_localization.md",
+      "lean_source": "0ac19caa56a8bdeea50ac87c2bf76b4ae25dc611",
+      "workflow": "3cc942ecbba99a610a7055e77dbb4b25965ecdf6",
+      "checker_run": 48932017462,
+      "job": 150496335240,
+      "status": "success",
+      "declarations": 5,
+      "source_blob": "a078d0035c08b2098a0b121a40eebe47d7c1ae1e",
+      "source_sha256": "b808979d1440623e755aa98723c3f2c63eb44d2c62e6d8ace1767d8f952cf7e1",
+      "receipt_commit": "2c5ea9b524024217369061d18a72c515772d93a7",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g23/twin-spectral-and-historical-receipts.json",
+      "original_ten_revalidated": true,
+      "scope": "Spectral localization for arbitrary real leave eigenvalues on whole components of common original degree; energy incidence bound z²<=u(t(t-1)+z), twin strengthening t(d-1)^2<=u(t+d-2) for false and true twins. Fixed-offset midband a homogeneous complete bipartite leave component forces selected singular-component mass plus exceptions >=d²/3 and asymptotically (1/2-o(1))d². Below-square infinite regular prescribed mixed K_{r,r}/K_{r+1} leave passes PSD, all W103 rounded cuts and equal Perron radius but fails localization. Not universal forbidden orders."
     }
   },
   "results": [
@@ -2600,7 +2616,7 @@
       "graph_level": "Full graph extraction/Perron-Frobenius, asymptotic and maximal-radius corollaries mathematical; weighted finite sum and four scalar/positivity auxiliaries formalized."
     }
   },
-  "next_action": "Do not replay G23 Perron radius separation or previous packing bounds. Seek new constraints for equal-radius nonregular monochromatic components (primitive eigenvector height, quotient trace and exterior rank) or components containing multiple original degree types. Unrestricted regular witnesses still unresolved. Exact root not yet proven. Do not file auxiliary as root.",
+  "next_action": "Do not replay spectral localization or equal-radius separation. Investigate combined eigenspace localization for multiple eigenvalues, large-rank connected leaves and mixed-original-degree components; target actual forbidden-order band and unrestricted witnesses. Root remains open; do not file auxiliaries as root.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2895,8 +2911,8 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Nonregular whole leave components of common original degree: weighted Perron commutator and block zero for unequal radii, inverse radius ordering for separated degree ranges, positive block and primitive-height corollaries. Near-square exterior pair cap b<=3e^2/(2d^2), allows e up to d^2/32. Fixed-offset min-degree midband all selected components share exact Perron radius if 4e^2<=d^3 at stated threshold; asymptotic second-radius requirement e>=(1/sqrt(2)-o(1))d^(3/2). Maximal-radius case bounds higher-degree vertices via |T|d(d+1)<=e(e-1). Actual K2,4 nonregular homogeneous component and isolated same-degree control. No universal forbidden orders.",
-  "most_recent_pinned_check": 48926502935,
+  "current_scope": "Spectral localization for arbitrary real leave eigenvalues on whole components of common original degree; energy incidence bound z²<=u(t(t-1)+z), twin strengthening t(d-1)^2<=u(t+d-2) for false and true twins. Fixed-offset midband a homogeneous complete bipartite leave component forces selected singular-component mass plus exceptions >=d²/3 and asymptotically (1/2-o(1))d². Below-square infinite regular prescribed mixed K_{r,r}/K_{r+1} leave passes PSD, all W103 rounded cuts and equal Perron radius but fails localization. Not universal forbidden orders.",
+  "most_recent_pinned_check": 48932017462,
   "publication_reconciliation_latest": {
     "root": "Fresh public problem open, exact signature read, canonical main root proof path returned 404.",
     "h2": {
@@ -2921,7 +2937,7 @@
     },
     "w121": "Actual owner 47718911940 compile failure/archive success, independent 47718378237 compile success. Read-only.",
     "signed_api": "Both signed submission endpoints inaccessible via web; H2 and replacement H3 current canonical bytes match immutable landings, receipt 36646 tharunekam and 50306 Cameron-Lyons confirmed from actual immutable commit messages. W103 PR328 merged; W121 owner compile failure/archive success, independent compile success. Read-only; no duplicate filing.",
-    "attempt_current": "Root public problem open with exact signature, canonical root path 404; H2/H3 canonical byte hashes matched immutable landing blobs, W103 PR328 merged, W121 owner compile failure/archive success and independent compile success. Both signed API reads inaccessible. No duplicate filing or competing lease acquisition."
+    "attempt_current": "Fresh public root open and exact signature read; canonical root main file 404; H2 and replacement H3 canonical bytes matched immutable landings and receipt credit. W121 owner compile failure/archive success and independent compile success; read only. Both signed submission endpoints inaccessible. No duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -3787,6 +3803,30 @@
       "nontrivial_superlinear_exception_profiles": 3030,
       "strict_pair_budget_improvements": 5050,
       "scope": "Exact characteristic-polynomial real roots and integer arithmetic. Added deterministic greedy actual 8- and 9-vertex graphs after initial atlas-only audit lacked nonregular homogeneous controls. No nonregular equal-radius nonzero block control; primitive-height checks on regular cases only. Scalar profiles not graph realizations. Archived source and result blobs match local."
+    },
+    "g23_twin_spectral_localization": {
+      "passed": true,
+      "repeat_byte_identical": true,
+      "command": "OPENBLAS_NUM_THREADS=1 python twin_spectral_audit.py | cmp - twin_spectral_audit.json",
+      "source_commit": "cea2f5008590a20561ea3753386df0a121ff7e9f",
+      "result_commit": "ef3e58ec055c7834e82d5e1a7cd4b94dbf2a7543",
+      "source_blob": "b031b5ada96d52591f2ec714cce28ff532804941",
+      "result_blob": "2badffbc1fb7ca0a90dbac8e55810014642feadd",
+      "source_sha256": "6535bc6d5dc254f65d8018096fabdb78d3bc5b91532300cc3fea61e8f621573c",
+      "result_sha256": "2a5847c595686675b886793a8ce4880041f2302499121814fed95f11a9a011f4",
+      "actual_graphs": 131,
+      "spectral_ledgers": 34,
+      "nonzero_eigenvalue_ledgers": 13,
+      "strict_localization_ledgers": 1,
+      "twin_pairs": 78,
+      "true_twin_pairs": 28,
+      "twin_capacity_ledgers": 18,
+      "true_twin_capacity_ledgers": 6,
+      "complete_bipartite_controls": 7,
+      "midband_profiles": 808,
+      "separator_parameters": 498,
+      "all_size_cut_checks": 10738,
+      "scope": "Exact rational/integer matrix controls; actual nonzero-eigenvalue strict localization example on seven vertices. No actual twin family mixing components that lack and carry its eigenvalue found; initial assert demanding such a control removed, no theorem assertion failed. Archived audit includes true twins; both archived blobs match local. Prescribed leaves and scalar profiles not graph realizations."
     }
   }
 }
