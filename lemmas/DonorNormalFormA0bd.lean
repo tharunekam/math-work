@@ -29,7 +29,7 @@ theorem odd_exponent_normal_form
   dsimp only
   by_cases hall : ∀ r : ℕ, r ∣ a → r % 6 = 1
   · exact Or.inl hall
-  push_neg at hall
+  push Not at hall
   obtain ⟨r, hra, hrbad⟩ := hall
   have hrmod : r % 6 = 5 := by
     rcases DonorDivisorA0bd.divisor_dichotomy S ha hq hne pr bal r hra with h | h

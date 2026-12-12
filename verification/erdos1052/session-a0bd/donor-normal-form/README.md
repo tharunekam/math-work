@@ -2,7 +2,18 @@
 
 Session: `sess-20261211-2244-a0bd`. Claim commit: `bd2ab0ee253156ca62ee0212fb896d971adc5cbe`.
 
-Status: complete source terms prepared; strict Lean compilation and independent receipt authentication pending. The existing divisor, uniqueness and multiplicity lemmas remain separately proved with their original archived receipts.
+Status: complete replay pending after the first hosted check found a deprecated tactic spelling. The existing divisor, uniqueness and multiplicity lemmas remain separately proved with their original archived receipts.
+
+Run [48903246453](https://github.com/tharunekam/math-work/actions/runs/48903246453)
+at source `d3b059a8739533f8e7d0259c6c608c6fed64725e` compiled the first seven
+modules with zero warnings, including the new order and cofactor lemmas.
+The final assembly failed the unchanged warnings-as-errors gate because
+`push_neg` is deprecated in the pinned Mathlib. The sole proof-source repair
+replaces `push_neg at hall` with `push Not at hall`, exactly as the compiler
+diagnostic requests. The theorem signature and independent expected-type
+audit are unchanged. The original 20,628-byte artifact, metadata, full logs
+and all 32 members are retained under `first-run/`; `repair-review.json`
+records the exact byte comparison. No successful replay is claimed yet.
 
 ## Exact result
 

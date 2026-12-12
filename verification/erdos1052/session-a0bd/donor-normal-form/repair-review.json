@@ -1,0 +1,45 @@
+{
+  "schema": "e1052-donor-normal-form-a0bd-deprecated-tactic-repair-v1",
+  "session": "sess-20261211-2244-a0bd",
+  "reviewed_utc": "2026-12-12T00:10:49.743835+00:00",
+  "status": "ONE_TACTIC_SPELLING_REPAIR_COMPLETE_REPLAY_REQUIRED",
+  "first_source_commit": "d3b059a8739533f8e7d0259c6c608c6fed64725e",
+  "run_id": 48903246453,
+  "job_id": 150399423936,
+  "artifact_id": 16585505353,
+  "artifact_bytes": 20628,
+  "artifact_sha256": "380e71ac641d0f915cda3e55f5df26903bf9d1b1352fd67044d416a1525d8234",
+  "complete_original_artifact_retained": true,
+  "original_command_count": 8,
+  "first_seven_commands_exit_zero": true,
+  "failed_module": "DonorNormalFormA0bd",
+  "exact_diagnostic": {
+    "caption": "",
+    "data": "`push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n",
+    "endPos": {
+      "column": 18,
+      "line": 32
+    },
+    "fileName": "DonorNormalFormA0bd.lean",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+      "column": 2,
+      "line": 32
+    },
+    "severity": "error"
+  },
+  "old_source_sha256": "97acfec078cd40b837911d25a6b727b3a6e3fbd1647f31fe4280a1b52ce6c7f1",
+  "new_source_sha256": "8f6649eaca07e198effc31636bd5ad5f7b0b73419710fda4111ca4b25a519905",
+  "new_source_git_blob": "a81954f5ea3bc4f1e669b62874d370163f2e6757",
+  "sole_source_change": {
+    "before": "push_neg at hall",
+    "after": "push Not at hall"
+  },
+  "exact_expected_type_audit_unchanged": true,
+  "warning_as_error_policy_unchanged": true,
+  "checker_and_workflow_unchanged": true,
+  "compiled_after_repair": false,
+  "registered_parent_proved": false
+}
