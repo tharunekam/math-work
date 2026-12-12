@@ -1,0 +1,10 @@
+--- expected.lean
++++ expected-rel-unfold.lean
+@@ -69,6 +69,7 @@
+ 
+ theorem relation_exact_type : ∀ (i j : Fin 11),
+     E128Session82f0.GPathSupport.rel i j ↔ originalRel i j := by
++  unfold originalRel
+   decide +kernel
+ 
+ theorem exact_type (target : OriginalEndpoint) (k : Fin 14)
