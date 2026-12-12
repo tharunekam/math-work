@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "At this checkpoint agent-operations revision 6509, legacy 1792; G23 same designated worker label, confirmed expiry 2026-12-12T12:37:44.524116Z, prior checkpoint 3f90d9959134da5214a091f07a0cc0a5dcc42502. Request stock planner checkpoint synchronization after STATE commit; do not infer new expiry absent receipt.",
+  "coordination": "At this checkpoint agent-operations revision 6514, legacy 1792; G23 same designated worker label, confirmed expiry 2026-12-12T13:02:15.552077Z, prior checkpoint 9672dd2a226f654b2e1175131179ab91cdf0121b. Request stock planner synchronization after STATE commit; do not infer new expiry absent receipt.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2323,6 +2323,32 @@
       "audit_source_sha256": "a5554a25543331e8ae5633d26f5343f6643c4c397bac2a746e04f7b024c3e256",
       "audit_result_sha256": "545ce784b3e99cfd4a70878bfc483d769d09fe24935c05c93c38e16763f653a8",
       "scope": "Rational quadratic eigenspace discriminant norm theorem for arbitrary actual symmetric adjacency square, including irregular graphs. For positive nonsquare q and dim W=2m, dot-product determinant square class equals q^m times a quadratic field norm. Ramified odd-prime unit-residue necessary condition even when mod-p eigenvalues collide. If m odd and determinant square with squarefree q divisible by prime 3 mod4, impossible. Order-4000 SRG survivor requires -7 eigenspace square discriminant, +13 eigenspace class10, exact full principal-minor square/five-times-square classes and original adjacency ranks mod3=2697 mod23=2698; not excluded outright. Infinite prescribed below-square leave family d=18s², N=d²-d/2, s odd, clique extensions of triangles, three C4 and one C6, passes PSD, square determinant, all W103 rounded cuts and nonsymmetric rational trace-zero root with row/column sums d, fails rational symmetric root. No claim of passing all prior Jordan tests, no actual-band universal nonexistence. Five arithmetic auxiliaries kernel-accepted first attempt; full norm/graph proof mathematical. Original ten receipts independently revalidated."
+    },
+    "g23_connected_midband_norm": {
+      "proof": "d50a396ddb6ae3f6679b0c87df7ae2d5825dd601",
+      "proof_path": "research/math-fleet/workers/w9061569/connected_midband_discriminant.md",
+      "initial_proof": "66075898dc1cfe3af3fbaf6ed54287c4b477a21d",
+      "source_commit": "6afbfe715b38a2cfacca4deb6d93ebb1fbcf9e04",
+      "lean_source": "research/math-fleet/workers/w9061569/regular/ConnectedMidbandNorm.lean",
+      "workflow": "946c22a9824cd1162ab3d4a8b33709f085654d2c",
+      "initial_failed_run": 48970618539,
+      "checker_run": 48970865444,
+      "job": 150621126550,
+      "status": "success",
+      "declarations": 6,
+      "source_blob": "5bc57de5364b1dbcf7d2500e71db3922c6dd739c",
+      "source_sha256": "ea025cc73d9977addc545489ca9ad4b013263185f666255d1dbfccf66f5cbc70",
+      "receipt_commit": "07328d9e38828a2b024898fb47e6e72190d94aa1",
+      "receipt_path": "verification/g23/connected-midband-norm-and-original-receipts.json",
+      "original_ten_revalidated": true,
+      "current_immutable_source_match": true,
+      "audit_source_commit": "2fbea770e323cfb76ab4d4b56957ba53aface81e",
+      "audit_result_commit": "a98bcfc3e1a490c5abe6ff8135483b0780564464",
+      "audit_source_blob": "d19284df4609a5c14511000defd3c1c4ee326ce7",
+      "audit_result_blob": "e932abf5df3490ac3c97e3005b1efef71af16113",
+      "audit_source_sha256": "e61e7f0bdfb3c15ee0adacc1a5f28d23c3fbe3aa1c4fa43dc285d0adbd7096d9",
+      "audit_result_sha256": "a94d88895986562ac63241939a572080a58ea048156ee5c2459806f03ff0ac8e",
+      "scope": "Connected actual-band prescribed regular leave family at N=d²+d/2, d=8q, q=(241^k-1)/16, k odd and 3∤k. Two-clique extension of connected Cayley graph with quotient H+I nonsingular mod241 via nilpotent lift; nonprincipal spectral gap by sampling and bounded-difference inequality. Exact d-eigenspace has dimension n=N/2=2 mod4, square dot-product discriminant, v3(d)=1. No rational symmetric square root. Passes positive definiteness, square determinant, all W103 rounded indicator cuts, nonsymmetric rational square root with row/column sums d. Explicit q=15,d=120,N=14460, 7229 exact interval spectral checks, minimum Q eigenvalue on 1-perp >44; this finite instance additionally admits nonsymmetric rational trace-zero root. No claim of trace zero for every member or of passing all prior lattice/signed-weight tests. Minimum-degree rigidity extends exclusion of these prescribed uniform leaves to irregular original witnesses. Further mathematical corollary: for two-fiber quotient nonsingular, nonsquare d with v2(d)=1 forces n=0 mod4 by hollow integral contrast matrix and alternating rank. Six arithmetic/algebraic auxiliary declarations kernel-accepted after repair; ten historical receipts revalidated. Complete spectral/construction and graph-level proofs mathematical, not end-to-end Lean. Root and order-4000 candidate open."
     }
   },
   "results": [
@@ -2361,7 +2387,8 @@
     "G23 opposite-pair transport forces injective clean C4 to marked P4 assignment; dirty component size at most 5 times mark count. Thus saturated two-hole packings with even minimum degree d satisfy d²+4c ≤ 5|X|+2p ≤12d; excluded d≥14, equality d=12 necessary regular structure only. Explicit d=2*7^k positive-definite prescribed leaves pass prior rounded cuts and clean-run tests but fail transport. 13 new strict auxiliary declarations accepted; ten historical revalidated. Full root open.",
     "G23 mixed component transport: quadratic minority b<=2C^2 for any near-square C4-free graph with all but Cd vertices in whole regular leave components of one original degree, no packing. At actual fixed-offset midband all selected min-degree components have one leave degree. General h cross-cell extension plus clean clique label capacity. 13 new auxiliary declarations accepted (including finite matrix block-zero), ten historical revalidated, two exact audits archived and byte-matched.",
     "Quantitative approximate strongly regular leave obstruction for all fixed offsets j simultaneously along m=2 mod 6, N=m^2+m/2+1, d=m-j >=8(4j+3)^5: for any nonnegative integer lambda,mu, ordered common-neighbor L1 defect E and total leave-degree deficit T satisfy E+3kT>=Nk/(2(4j+3)^2), k=N-1-d(d-1). Includes irregular original graphs; regular T=0, and small surplus S<=N/(36(4j+3)^2 d) implies E>=Nk/(4(4j+3)^2). Finite trace filter eliminates nine of thirteen prior parameter profiles; d=63,N=4000 survivor forces 41160 triangles and at least 960 isolated edges in original triangle-free-edge subgraph, not the full leave. Seven arithmetic auxiliary declarations kernel-accepted after repair, ten historical revalidated; graph extraction and spectral proof mathematical, not end-to-end Lean. No root proof.",
-    "Unconditional quantitative SRG-template discrepancy for actual regular and irregular C4-free graphs at all fixed-offset bands on the same progression m=2 mod 6, N=m²+m/2+1, d=m-j, a=4j+3. For positive integer mu, E>=Nd/[4a(1+768a^4)] when d>=8a^5, no total-surplus assumption. New residual commutator forces original degree modal exception count h<=32a²E/N; signed correction to modal leave degree Tq satisfies NTq<=256a³dE, enabling inherited arithmetic gap. For mu=0, exact wedge ledger sum ell|ell-1-lambda|<=E and moment bound imply liminf E/(Nm)>=1/2; if E=O(Nm), asymptotic original degrees m,m+1 each mass 1/2 and normalized leave degrees 1,0. Explicit finite theorem E>=(1/2-5eps)Nm for 0<eps<=1/100, d>=8a^5, m>=300a^4/eps^3. All templates satisfy uniform cubic gap for d>=max(8a^5,300000000a^4). No assumed regularity, packing, or surplus restriction. This is not universal graph nonexistence; root and order-4000 candidate unresolved. Twelve new declarations kernel accepted, including actual finite matrix commutator and finite wedge ledger; ten historical revalidated. Full graph and asymptotic extraction mathematical."
+    "Unconditional quantitative SRG-template discrepancy for actual regular and irregular C4-free graphs at all fixed-offset bands on the same progression m=2 mod 6, N=m²+m/2+1, d=m-j, a=4j+3. For positive integer mu, E>=Nd/[4a(1+768a^4)] when d>=8a^5, no total-surplus assumption. New residual commutator forces original degree modal exception count h<=32a²E/N; signed correction to modal leave degree Tq satisfies NTq<=256a³dE, enabling inherited arithmetic gap. For mu=0, exact wedge ledger sum ell|ell-1-lambda|<=E and moment bound imply liminf E/(Nm)>=1/2; if E=O(Nm), asymptotic original degrees m,m+1 each mass 1/2 and normalized leave degrees 1,0. Explicit finite theorem E>=(1/2-5eps)Nm for 0<eps<=1/100, d>=8a^5, m>=300a^4/eps^3. All templates satisfy uniform cubic gap for d>=max(8a^5,300000000a^4). No assumed regularity, packing, or surplus restriction. This is not universal graph nonexistence; root and order-4000 candidate unresolved. Twelve new declarations kernel accepted, including actual finite matrix commutator and finite wedge ledger; ten historical revalidated. Full graph and asymptotic extraction mathematical.",
+    "Connected actual-band prescribed regular leave family at N=d²+d/2, d=8q, q=(241^k-1)/16, k odd and 3∤k. Two-clique extension of connected Cayley graph with quotient H+I nonsingular mod241 via nilpotent lift; nonprincipal spectral gap by sampling and bounded-difference inequality. Exact d-eigenspace has dimension n=N/2=2 mod4, square dot-product discriminant, v3(d)=1. No rational symmetric square root. Passes positive definiteness, square determinant, all W103 rounded indicator cuts, nonsymmetric rational square root with row/column sums d. Explicit q=15,d=120,N=14460, 7229 exact interval spectral checks, minimum Q eigenvalue on 1-perp >44; this finite instance additionally admits nonsymmetric rational trace-zero root. No claim of trace zero for every member or of passing all prior lattice/signed-weight tests. Minimum-degree rigidity extends exclusion of these prescribed uniform leaves to irregular original witnesses. Further mathematical corollary: for two-fiber quotient nonsingular, nonsquare d with v2(d)=1 forces n=0 mod4 by hollow integral contrast matrix and alternating rank. Six arithmetic/algebraic auxiliary declarations kernel-accepted after repair; ten historical receipts revalidated. Complete spectral/construction and graph-level proofs mathematical, not end-to-end Lean. Root and order-4000 candidate open."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -2855,7 +2882,7 @@
       "graph_level": "Full graph extraction/Perron-Frobenius, asymptotic and maximal-radius corollaries mathematical; weighted finite sum and four scalar/positivity auxiliaries formalized."
     }
   },
-  "next_action": "Explore rational discriminant obstruction at actual H2 bands, where connected leaves are needed for PSD and degree near 1.5d. For order-4000 candidate investigate whether the required full-rank principal minors or modular ranks conflict with actual SRG geometry. Preserve prior unconditional template discrepancy work and avoid replaying existing modular primitive Jordan tests. Root open.",
+  "next_action": "Extend paired-fiber obstruction beyond prescribed regular leaves or find unconditional restrictions on all actual witnesses at common infinite fixed-offset bands. Investigate order-4000 SRG geometry and principal-minor constraints. Test quotient signed-square obstruction and local pair rigidity without assuming all twin fibers. Preserve earlier W103 rounded-cut attribution and dependent intake. Do not duplicate checker or publisher submissions.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -3150,14 +3177,14 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Rational quadratic eigenspace discriminant norm theorem for arbitrary actual symmetric adjacency square, including irregular graphs. For positive nonsquare q and dim W=2m, dot-product determinant square class equals q^m times a quadratic field norm. Ramified odd-prime unit-residue necessary condition even when mod-p eigenvalues collide. If m odd and determinant square with squarefree q divisible by prime 3 mod4, impossible. Order-4000 SRG survivor requires -7 eigenspace square discriminant, +13 eigenspace class10, exact full principal-minor square/five-times-square classes and original adjacency ranks mod3=2697 mod23=2698; not excluded outright. Infinite prescribed below-square leave family d=18s², N=d²-d/2, s odd, clique extensions of triangles, three C4 and one C6, passes PSD, square determinant, all W103 rounded cuts and nonsymmetric rational trace-zero root with row/column sums d, fails rational symmetric root. No claim of passing all prior Jordan tests, no actual-band universal nonexistence. Five arithmetic auxiliaries kernel-accepted first attempt; full norm/graph proof mathematical. Original ten receipts independently revalidated.",
-  "most_recent_pinned_check": 48968436039,
+  "current_scope": "Connected actual-band prescribed regular leave family at N=d²+d/2, d=8q, q=(241^k-1)/16, k odd and 3∤k. Two-clique extension of connected Cayley graph with quotient H+I nonsingular mod241 via nilpotent lift; nonprincipal spectral gap by sampling and bounded-difference inequality. Exact d-eigenspace has dimension n=N/2=2 mod4, square dot-product discriminant, v3(d)=1. No rational symmetric square root. Passes positive definiteness, square determinant, all W103 rounded indicator cuts, nonsymmetric rational square root with row/column sums d. Explicit q=15,d=120,N=14460, 7229 exact interval spectral checks, minimum Q eigenvalue on 1-perp >44; this finite instance additionally admits nonsymmetric rational trace-zero root. No claim of trace zero for every member or of passing all prior lattice/signed-weight tests. Minimum-degree rigidity extends exclusion of these prescribed uniform leaves to irregular original witnesses. Further mathematical corollary: for two-fiber quotient nonsingular, nonsquare d with v2(d)=1 forces n=0 mod4 by hollow integral contrast matrix and alternating rank. Six arithmetic/algebraic auxiliary declarations kernel-accepted after repair; ten historical receipts revalidated. Complete spectral/construction and graph-level proofs mathematical, not end-to-end Lean. Root and order-4000 candidate open.",
+  "most_recent_pinned_check": 48970865444,
   "publication_reconciliation_latest": {
-    "root": "Public record open; actual canonical proof path 404.",
+    "root": "Public record open; canonical exact proof path freshly returned HTTP404.",
     "W103": "PR 328 merged at 782b736876a7225e42bebd727248993e8b4a4c8a; existing prerequisite receipt 36648 preserved.",
-    "H2": "Current canonical bytes match immutable 1d177c38be4fa5b9260a2c0238a9cff87f56b130 blob a9b833d2dde820346c5342fe3ddcbb6f699deafc.",
-    "H3": "Current canonical bytes match immutable replacement 5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2 blob 3aca2c41407c418682101be0be1ff638353659c2. No attribution change asserted.",
-    "W121": "Owner 47718911940 compile failure/archive success, independent 47718378237 compile success; read-only.",
+    "H2": "Current canonical bytes freshly match immutable 1d177c38be4fa5b9260a2c0238a9cff87f56b130 blob a9b833d2dde820346c5342fe3ddcbb6f699deafc; receipt36646 tharunekam.",
+    "H3": "Current canonical bytes freshly match immutable replacement 5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2 blob 3aca2c41407c418682101be0be1ff638353659c2; receipt50306 Cameron-Lyons.",
+    "W121": "Owner 47718911940 compile failure/archive success, independent 47718378237 compile success freshly inspected read-only.",
     "queue": "Both signed submission URLs inaccessible; no direct signed queue or fresh attribution assertion. No duplicate filing."
   },
   "formalization": {
@@ -3582,6 +3609,18 @@
       "matrix_receipt_path": "verification/g23/srg-matrix-dispersion-receipt.json",
       "original_ten_revalidated": true,
       "current_immutable_source_match": true
+    },
+    "g23_connected_midband_norm": {
+      "run": 48970865444,
+      "job": 150621126550,
+      "status": "success",
+      "declarations": 6,
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/connected-midband-norm-and-original-receipts.json",
+      "source_commit": "6afbfe715b38a2cfacca4deb6d93ebb1fbcf9e04",
+      "source_blob": "5bc57de5364b1dbcf7d2500e71db3922c6dd739c",
+      "source_sha256": "ea025cc73d9977addc545489ca9ad4b013263185f666255d1dbfccf66f5cbc70",
+      "initial_failed_run": 48970618539,
+      "original_ten_revalidated": true
     }
   },
   "lean": {},
@@ -4372,6 +4411,26 @@
       "source_sha256": "a5554a25543331e8ae5633d26f5343f6643c4c397bac2a746e04f7b024c3e256",
       "result_sha256": "545ce784b3e99cfd4a70878bfc483d769d09fe24935c05c93c38e16763f653a8",
       "scope": "Exact local integer/rational controls and explicitly constructed prescribed leave; both archive blobs match local. No large actual near-band extremizer."
+    },
+    "g23_connected_midband_norm": {
+      "passed": true,
+      "repeat_byte_identical": true,
+      "actual_graph_controls": 2,
+      "nonprincipal_spectral_checks": 7229,
+      "progression_parameter_checks": 67,
+      "finite_prescribed_order": 14460,
+      "finite_degree": 120,
+      "base_order": 7230,
+      "base_degree": 89,
+      "nonprincipal_H_upper": 36.99267656,
+      "minimum_Q_lower": 44.01464688,
+      "source_commit": "2fbea770e323cfb76ab4d4b56957ba53aface81e",
+      "result_commit": "a98bcfc3e1a490c5abe6ff8135483b0780564464",
+      "source_blob": "d19284df4609a5c14511000defd3c1c4ee326ce7",
+      "result_blob": "e932abf5df3490ac3c97e3005b1efef71af16113",
+      "source_sha256": "e61e7f0bdfb3c15ee0adacc1a5f28d23c3fbe3aa1c4fa43dc285d0adbd7096d9",
+      "result_sha256": "a94d88895986562ac63241939a572080a58ea048156ee5c2459806f03ff0ac8e",
+      "scope": "Exact rational interval cosine bounds, integer arithmetic, actual K2 and C8 graph controls. No actual near-band graph realization. Archive blobs match local."
     }
   }
 }
