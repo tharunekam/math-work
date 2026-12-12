@@ -1,0 +1,18 @@
+import E128Session82f0.QPrototype.Definitions
+import E128Session82f0.CompactSelection
+import E128Session82f0.Compact.Algebra
+import E128Session82f0.Compact.Capacity
+import E128Session82f0.Compact.Half
+import E128Session82f0.Compact.Certificate
+import E128Session82f0.Compact.Data
+import E128Session82f0.Compact.Leaf3
+import E128Session82f0.Compact.FastResidual
+import E128Session82f0.Compact.FastResidualTiny
+import E128Session82f0.Compact.FastResidualProbe
+import E128Expected82f0
+#print axioms E128Session82f0.Compact.FastResidual.compute_entry
+#print axioms E128Session82f0.Compact.FastResidual.checkLeafFast_sound
+#print axioms E128Session82f0.Compact.FastResidual.fastLeaf3_computed
+#print axioms E128Session82f0.Compact.FastResidual.fastLeaf3_checked
+#print axioms E128Session82f0.Compact.FastResidual.leaf3
+#print axioms E128Expected82f0.exact_type
