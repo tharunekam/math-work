@@ -1,0 +1,9 @@
+# Separate arithmetic replay and review
+
+Replay implementation independently constructs positive endpoints and uses coordinate sums (the second color is their negatives); checks actual row and column palettes and modular low-valuation tests with direct exponentiation rather than repeated valuation division. All 780 compared fields match the first source, 141564 complete mixed edges and 943476 prime-edge checks. Same-worker code, not independent human review. Every pin in all 60 configurations is injective.
+
+Important limitation: the apparent near-halving of K is mainly from antipodal symmetry: in the construction B=-A, swapping the two indices preserves the distance. In the rotated control the endpoint sets are not antipodal copies; therefore the control is radius- and quota-matched but not symmetry-matched. In particular every constant-weight construction attains exactly n(n+1)/2, so no additional scalar coincidences at all. For full masks at n=128, K=8253 vs n(n+1)/2=8256, just three coincidences beyond antipodal swapping. These do not form larger pinned fibers. This experiment does not establish a viable root-scale upper bound; the principal contribution is the weighted decoding theorem.
+
+The proof of the budget uses a fixed pin and exact scalar divisibility. For multiple radial levels on each ray, at most two points of that ray can meet a fixed circle, independently of the number of levels. The valuation threshold uses a_i+b_i<e_i, not a_i+b_i≤e_i: the equality case can erase the mismatch. No assumption about shared layer presence. At every pin the uniform necessary condition on M_A holds for any successful balanced sequence. Selected high exponents may enlarge physical radii substantially. No claim of prime-mass divergence or subperiod radius. No official root proof.
+
+Workflow job metadata was read back for the original asymmetric checks and the previous research-only 799-entry checker; no new Lean compilation is claimed.
