@@ -1,0 +1,13 @@
+# Bounded E128 numerical search fallback
+
+This inactive harness prepares the original `recursive_sos.py` search for mask 24574, heavy vertices 1–7 and 9, alpha 2/5, and no ordering assumptions. Its fixed budget is 2,000 nodes, depth 64, and 2,700 seconds, with `E128_SPLIT_MODE=dual-capacity`. Only the recorder's at most ten-second process-group termination grace follows that deadline. Original stdout, stderr, actual exit status, source bytes, and complete or partial node records are retained.
+
+Python 3.12.x is required and its actual version is recorded. Package versions are exactly NumPy 2.3.5, SciPy 1.17.0, SymPy 1.14.0 and mpmath 1.3.0. Both `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1` are explicit in the frozen request, workflow environment, driver environment before importing SciPy, and numerical subprocess environment. The driver also checks the pinned private `scipy.optimize._highspy._core._Highs` interface and records its binary hash.
+
+The current prepared request is `requests/dual-capacity-2-5-threads.json`. The earlier request without thread settings remains unchanged as review history and will fail the current driver's explicit thread-setting gate. No selector points to either request. All ten numerical and validator sources are frozen at `38a99d24bb301351085cd3e78d8235afa3e0ab31`, with byte counts, SHA-256 hashes, and Git blob identities. This request starts from the root and clears inherited `E128_RESUME`; a resumed or restricted-region search would need a separately reviewed request with authenticated inputs.
+
+The two exact validators run only when the emitted packet has alpha exactly 2/5, an empty orientation list, and a complete b/r/q tree. Both outcomes are recorded even if the first rejects. `search_incomplete` supplies neither a counterexample nor a certificate. `complete_exact_certificate` means both exact arithmetic checks passed; Lean and registered stock verdicts remain null.
+
+`workflow.draft.json` is deliberately inactive. Do not create `active.json` or copy the draft to the dedicated workflow while either disjoint local search is running. Root must approve a concrete activation that avoids repeating an active search. The dedicated workflow path has a remotely verified ownership claim, but that claim alone does not activate this prepared full-root request.
+
+The byte-preserving process recorder is copied from the exercised E128 proof harness. The driver stages numerical sources from the exact commit without editing them. Proof verification workflows and the 5/14 and 9/25 theorem requests remain separate. No local package installation or numerical search is performed by preparing these files.

@@ -1,0 +1,76 @@
+{
+  "name": "E128 bounded certificate search (no Lean)",
+  "on": {
+    "push": {
+      "branches": [
+        "swarm/problem-Erdos128.erdos_128"
+      ],
+      "paths": [
+        ".github/workflows/erdos128-search-session-82f0.yml",
+        "verification/erdos128/session-82f0/search/hosted/active.json"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "e128-search-82f0-${{ github.sha }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "search": {
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 65,
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": false,
+            "filter": "blob:none",
+            "fetch-depth": 1,
+            "sparse-checkout": "verification/erdos128/session-82f0/search/hosted"
+          }
+        },
+        {
+          "uses": "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "with": {
+            "python-version": "3.12"
+          }
+        },
+        {
+          "name": "Bind the approved request",
+          "id": "request",
+          "run": "python -I - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,os,re\np=Path(\"control\")\na=json.loads((p/\"verification/erdos128/session-82f0/search/hosted/active.json\").read_bytes())\nassert a[\"request\"].startswith(\"verification/erdos128/session-82f0/search/hosted/requests/\") and \"..\" not in Path(a[\"request\"]).parts\nb=(p/a[\"request\"]).read_bytes()\nassert hashlib.sha256(b).hexdigest()==a[\"request_sha256\"]\nr=json.loads(b)\nassert r[\"source_commit\"]==a[\"source_commit\"] and re.fullmatch(\"[0-9a-f]{40}\",r[\"source_commit\"])\nwith open(os.environ[\"GITHUB_OUTPUT\"],\"a\") as out:\n    out.write(\"path=\"+a[\"request\"]+\"\\nsource=\"+r[\"source_commit\"]+\"\\n\")\nprint(json.dumps(a,sort_keys=True))\nPY"
+        },
+        {
+          "name": "Fetch the immutable numerical sources",
+          "run": "git -C control fetch --filter=blob:none --depth=1 --no-tags origin '${{ steps.request.outputs.source }}'"
+        },
+        {
+          "name": "Install the exact numerical package versions",
+          "run": "python -I - <<'PYSETUP'\nfrom pathlib import Path\nimport importlib.util,sys\np=Path('control/verification/erdos128/session-82f0/search/hosted/process.py')\nspec=importlib.util.spec_from_file_location('search_process',p)\nm=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\nr=m.Recorder('search-setup')\ntry:\n    r.run('python-version',[sys.executable,'--version'],cwd='.',timeout=30)\n    r.run('install-packages',[sys.executable,'-m','pip','install','--disable-pip-version-check','--only-binary=:all:','-r','control/verification/erdos128/session-82f0/search/hosted/requirements.txt'],cwd='.',timeout=600)\nfinally:\n    r.index()\nPYSETUP"
+        },
+        {
+          "name": "Run the bounded search and conditional exact checks",
+          "run": "python -I control/verification/erdos128/session-82f0/search/hosted/run_search.py --repository control --request 'control/${{ steps.request.outputs.path }}' --output search-evidence"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "e128-search-82f0-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "search-setup\nsearch-evidence\ncontrol/verification/erdos128/session-82f0/search/hosted",
+            "if-no-files-found": "warn",
+            "retention-days": 90
+          }
+        }
+      ]
+    }
+  }
+}

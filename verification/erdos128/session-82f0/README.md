@@ -1,0 +1,146 @@
+# Alternate-heavy donor interval extension
+
+This packet studies the remaining independence-threshold interval for
+W9061604's 13-vertex alternate-heavy donor. The original source is pinned at
+`cab699ae1168696a0bef6ff3be234429737df6b2`, under
+`research/math-fleet/workers/w9061604/vega16/f-only-donors/`.
+The original donor, finite maps and certificate work retain W9061604's credit.
+W9061605 retains the registered 16-vertex root integration. The independently
+verified 14-vertex result on PR #588 is a separate theorem.
+
+## Exact scope
+
+The graph has 28 undirected edges on original labels
+`[1,2,3,4,5,6,7,8,9,10,11,12,14]`, the set encoded by mask 24574.
+The designated heavy set is `{1,2,3,4,5,6,7,9}`. We consider arbitrary
+nonnegative real weights of total mass one and assume every independent set
+has mass at most a specified threshold `alpha`. The desired half-weighting
+`t` satisfies `0 ≤ t i ≤ w i`, total mass `1/2`, and ordered edge energy at
+most `1/25`. There is no ordering or symmetry hypothesis on the weights.
+
+The rational certificates permit heavy mass at least `1/2`. The binding to
+the original `ImageRegion (3 : Fin 4)` preserves its stricter heavy-mass
+condition `> 1/2` and its zero-weight condition outside the occupied image.
+The original donor type uses `Fin 14`; its coordinate zero is omitted in the
+13-coordinate calculation and restored with weight zero afterward. Original
+label 14 is represented by `Fin 14` coordinate 13.
+
+The original `SparseOn` type already assumes independent-set mass at most
+`2/5`. The new endpoint keeps its stronger bound explicit in the domain:
+
+```lean
+SparseOn true (fun w =>
+  ImageRegion (3 : Fin 4) w ∧
+  ∀ a : X → Bool,
+    (∀ i j, a i = true → a j = true → ¬ donorRel true i j) →
+    (∑ i, if a i then w i else 0) ≤ alpha)
+```
+
+Thus a result at `9/25` or `3/8` does not discharge the unrestricted `2/5`
+donor obligation. The separate `D1Transfer.lean` candidate transfers the new
+endpoint through exactly the original table rows 2, 3, 5 and 6. It explicitly
+retains the stronger independent-set bound on the pushforward weights.
+
+## Proof structure
+
+Each branch divides the weight region by an explicit linear inequality.
+The two children use opposite weak inequalities, so finite case analysis
+covers the entire original region, including boundaries.
+
+Within a leaf, each candidate half-weighting takes full weight on a subset,
+zero on another subset, and the remaining half-mass at one pivot. Exact
+nonnegative combinations of the region's linear facets establish that this
+pivot amount lies between zero and the available pivot weight. These are
+capacity proofs, not extra assumptions.
+
+The packet assigns positive rational weights `lambda_j` summing to one to
+the feasible half-weightings. An exact quadratic identity writes
+
+```text
+mass(w)^2 / 25 - sum_j lambda_j * energy(t_j)
+```
+
+as a sum of nonnegative facet products and nonnegative coordinate products.
+The square extension also permits nonnegative rational multiples of
+`(sum_i c_i * w_i)^2`. Square normals are never inserted into the capacity
+constraints. The identity implies that at least one feasible half-weighting
+has energy at most `mass(w)^2 / 25`.
+
+Python exact-rational checkers replay the coefficient identities before
+source generation. The generated Lean sources separately prove the
+identities over the reals using ordinary tactics and prove each
+nonnegativity statement. Their trusted conclusion is determined by strict
+Lean compilation, exact-type checking, allowed-axiom audits and fresh
+independent kernel replay, not by the Python result alone.
+
+## Milestones and evidence
+
+| Threshold | Exact rational evidence | Formal integration state at this checkpoint |
+|---|---|---|
+| `71/200` | Original immutable certificate | Original baseline |
+| `5/14` | Original r-leaf verifier; 2 leaves, 15 feasible halves | Both cells and assembly passed strict compilation and kernel replay in run 48903337196; the repaired donor binding is being checked in run 48905043921, source `fb751ce7af08c9820ec40e99829179a11a254357` |
+| `9/25` | Unchanged original r-leaf verifier plus independent matrix check; 11 leaves, 54 halves, 868 facet products | Finite-normalization repair applied in this checkpoint; strict donor and four-row verification remains pending |
+| `3/8` | Original r-leaf packet with 398 leaves; separate square packet checked by both vector and matrix methods | Compressed square packet translated into 137 isolated modules under `E128Session82f0.QFull`; not yet compiled |
+| `2/5` | Partial numerical search with explicitly open frontier | No complete certificate or theorem |
+
+The preferred compressed `9/25` packet has SHA256
+`ac22e4d3156424eee6521473cf9acb83f2b0ebebbce1fab731c6dccbd9194321`.
+Its repaired 14-module source totals 220,816 bytes. The compressed `3/8`
+square packet has SHA256
+`977f46ed716f665459aeb2e9f92d0bbd3fb72d6d2f933bd9067c45155be58e80`.
+Its 134 leaves use 1,333 feasible halves, 9,704 facet products and 471
+squares. The 137 generated modules total 5,312,294 bytes. These multiple-file
+research proofs do not establish compliance with a future registered
+single-file submission's size or syntax rules.
+
+The compression changes rational mixture and product coefficients only
+after complete exact verification. Graph data, branch inequalities, half
+masks, pivots and capacity duals remain unchanged. Original packets and
+their source snapshots remain archived.
+
+The positive weighting in `review/new-domain-positive-example.json` has
+maximum independent-set mass `7461/20800`, strictly above both `71/200` and
+`5/14` but below `9/25`. It shows that the proposed `9/25` domain includes
+actual new weights. The separate `3/8` example has maximum independent-set
+mass `1923/5200`, above `9/25` and below `3/8`.
+
+## Verification and reproducibility
+
+`inputs/manifest.json` pins the original graph, maps, verifiers and Lean
+modules. `compression/` contains the preferred exact packets and independent
+reports. `milestones/` preserves original larger packets and the explicitly
+partial `2/5` search. `generated-*.json` binds generated sources to the exact
+packet and generator. `q-full/` and `q-prototype/` are separate from the
+current r-leaf modules. Their sources are explicitly uncompiled until a
+matching hosted receipt says otherwise.
+
+For example, regenerate the preferred r-leaf source in a fresh directory:
+
+```sh
+python verification/erdos128/session-82f0/generate_lean.py \
+  --certificate verification/erdos128/session-82f0/compression/alpha-9-25-common-grid.json \
+  --output regenerated/E128Session82f0 \
+  --receipt regenerated/receipt.json
+```
+
+The harness freezes every source by commit, Git blob, byte count and SHA256.
+It compiles the four immutable original support modules before the new
+proof, then checks a separately written literal theorem type. It records
+stdout and stderr as raw separate byte streams and runs a fresh standalone
+`leanchecker` on every module. The pinned environment is Lean 4.33.1,
+FormalConjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474`.
+
+Earlier strict failures and their source-bound diagnostics are retained in
+`harness/failures/`. The first leaf of the sequencing-repaired `5/14` source
+passed strict compilation and fresh kernel replay in run 48902164689. That
+run stopped on the second leaf's unused-premise warning. The next run checked
+both repaired cells and their assembly, then stopped on four finite-index
+normalization goals in the donor binding. The latest repair changes only
+the binding's ordinary simplification lists. Every premise, coefficient and
+previously checked cell proof is preserved, and all verification gates remain
+enabled.
+
+No entry in this packet asserts a full Erdős 128 proof, registered stock
+acceptance, or upstream filing eligibility. Those require their own exact
+target and publication checks.
