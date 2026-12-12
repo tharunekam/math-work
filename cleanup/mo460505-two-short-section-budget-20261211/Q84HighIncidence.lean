@@ -30,7 +30,7 @@ theorem special_pair (a b : ℤ) (ha : 0 ≤ a) (hb : 0 ≤ b ∧ b ≤ 1)
 theorem full_rank_cardinality (r n : ℕ) (hr : r ≤ 5)
     (hn : n = 121 ∨ n = 113) (hd : 3 ^ (5 - r) ∣ n) :
     r = 5 := by
-  rcases hn with rfl | rfl <;> interval_cases r <;> norm_num at hd ⊢
+  rcases hn with rfl | rfl <;> interval_cases r <;> first | rfl | norm_num at hd
 
 end MO460505.Q84HighIncidence
 
