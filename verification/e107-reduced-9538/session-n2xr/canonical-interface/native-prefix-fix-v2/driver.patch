@@ -1,0 +1,71 @@
+--- gate/check.py@ace555e7
++++ native-prefix-fix-v2/check.py
+@@ -354,6 +354,50 @@
+         build = output / "native/build"
+         need(not build.exists(), "Native output root must be fresh")
+         build.mkdir(parents=True)
++
++        # Lean resolves a module prefix at the first matching search root.
++        # Seed only the six genuine canonical ancestors into this fresh prefix;
++        # stock candidate objects are never reused for strict native compilation.
++        canonical = request["canonical"]
++        canonical_modules = {row["module"] for row in canonical}
++        candidate_modules = {row["module"] for row in stages} | {request["audit"]["module"]}
++        need(len(canonical) == len(canonical_modules) == 6
++             and canonical_modules.isdisjoint(candidate_modules),
++             "Canonical/candidate native module overlap or wrong ancestor inventory")
++        seeded = {}
++        for row in canonical:
++            module = row["module"]
++            need(NAME.fullmatch(module) and module.startswith("OMAReductions."),
++                 "Unsafe canonical native module")
++            rel = Path(module.replace(".", "/"))
++            original_source = formal / rel.with_suffix(".lean")
++            original_primary = formal / ".lake/build/lib/lean" / rel.with_suffix(".olean")
++            native_primary = build / rel.with_suffix(".olean")
++            stock_record = summary["stock"]["leaf"]["modules"][module]
++            need(fingerprint(original_source) == fingerprint(upstream / row["path"])
++                 == stock_record["source"] == source_pin(row),
++                 "Canonical seed source is not the genuine pinned ancestor")
++            original_objects = sidecars(original_primary)
++            need(original_objects == stock_record["objects"],
++                 "Stock ancestor objects changed before native seeding")
++            need(not list(native_primary.parent.glob(native_primary.stem + ".olean*")),
++                 "Canonical native destination is not fresh")
++            for name, identity in original_objects.items():
++                original = original_primary.parent / name
++                destination = native_primary.parent / name
++                need(not destination.exists(), "Canonical seed destination already exists")
++                copy(original, destination)
++                need(fingerprint(destination) == identity == fingerprint(original),
++                     "Canonical native object copy differs from untouched stock object")
++            need(sidecars(native_primary) == original_objects,
++                 "Canonical native sidecar inventory differs after copying")
++            seeded[module] = {"source": stock_record["source"],
++                              "stock_path": str(original_primary),
++                              "native_path": str(native_primary),
++                              "objects": original_objects}
++        summary["native_canonical_inputs"] = seeded
++        save()
++
+         search = subprocess.check_output([lake, "env", "printenv", "LEAN_PATH"],
+                                          cwd=formal, text=True).strip()
+         paths = [build] + [(formal / p).resolve() for p in search.split(os.pathsep) if p]
+@@ -426,6 +470,17 @@
+         native(audit["module"], source, [stages[2]["module"]], audit["axiom_names"])
+         need(len(summary["native"]) == 4 and all(r["complete"] for r in summary["native"].values()),
+              "Incomplete strict compiler/kernel module inventory")
++        for row in canonical:
++            module = row["module"]
++            rel = Path(module.replace(".", "/"))
++            original_source = formal / rel.with_suffix(".lean")
++            record = seeded[module]
++            need(fingerprint(original_source) == fingerprint(upstream / row["path"])
++                 == record["source"] == source_pin(row),
++                 "Canonical seed source changed during native verification")
++            need(sidecars(Path(record["stock_path"])) == sidecars(Path(record["native_path"]))
++                 == record["objects"],
++                 "Canonical original or seeded object changed during native verification")
+         summary["inputs_after"] = snapshot()
+         need(summary["inputs_after"] == summary["inputs_before"], "Final trusted source mismatch")
+         for row in stages:
