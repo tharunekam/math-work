@@ -1,0 +1,102 @@
+{
+  "alpha": "5/14",
+  "compile_timeout_seconds": 1800,
+  "contract": {
+    "bytes": 509,
+    "content": "import E128Session82f0.D1Bind\n\n/- Exact conditional donor support contract; not the full Erd\u0151s 128 statement. -/\nnamespace E128Expected82f0\nopen W9061604VegaDonors\nopen scoped BigOperators\n\ntheorem exact_type :\n    SparseOn true (fun w =>\n      ImageRegion (3 : Fin 4) w \u2227\n      \u2200 a : X \u2192 Bool,\n        (\u2200 i j, a i = true \u2192 a j = true \u2192 \u00ac donorRel true i j) \u2192\n        (\u2211 i, if a i then w i else 0) \u2264 (5 / 14 : \u211d)) := by\n  exact E128Session82f0.alternateHeavySparse\n\nend E128Expected82f0\n",
+    "git_blob": "61871a1bd18a497fd36347dc11f06a78c1eef408",
+    "module": "E128Expected82f0",
+    "sha256": "15d62fdc9538c9ca954ac6c235e55306751bf30371f021435beeb6fb86d217f1"
+  },
+  "data": [
+    {
+      "bytes": 11258,
+      "git_blob": "3120dfd273ab71a96949824fb5f1c910d03bf27a",
+      "path": "verification/erdos128/session-82f0/search/alpha-5-14.json",
+      "sha256": "a8217502594c23266b6cf87e5113d3caeda6a113bc29d1ef26a9d5e0515a05a7"
+    }
+  ],
+  "kernel_timeout_seconds": 1800,
+  "kind": "E128_DONOR_SUPPORT",
+  "modules": [
+    {
+      "bytes": 5002,
+      "git_blob": "b3b981a118fb65174c65bd515a10f77531fbcdef",
+      "module": "Interpolation",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/Interpolation.lean",
+      "sha256": "8ae7eb6267b9283f69f35ee7a67e28c09682b2a2d76b816aef8046916fe05992"
+    },
+    {
+      "bytes": 15335,
+      "git_blob": "54174baa96d7350e1211bd735a4ec250c4d03a22",
+      "module": "W160Mask",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/W160Mask.lean",
+      "sha256": "492602662f06ffc522a258291f1d08c9c26321271801fb4239c9ccc7222d0131"
+    },
+    {
+      "bytes": 4359,
+      "git_blob": "ebd5533934c53532973a9373b319ea2e463e313f",
+      "module": "SupportLift",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/SupportLift.lean",
+      "sha256": "5fda7cf5fa8bbaa9d50169a65abb4fbb8d17e4f7c1704c1ebb7a516a0d2ea5fd"
+    },
+    {
+      "bytes": 11603,
+      "git_blob": "09eecfbe966f786dd49c29057168c73f3664c122",
+      "module": "VegaDonors",
+      "path": "verification/erdos128/session-82f0/inputs/VegaDonors.lean",
+      "sha256": "da2f4cd2c0ecb34b5b4b6bc47ebc36cf80caa58c77a4205b798c7edce4f8b563"
+    },
+    {
+      "bytes": 3638,
+      "git_blob": "704128e434255a1e3649c28ec8c04230a039c0ef",
+      "module": "E128Session82f0.D1Definitions",
+      "path": "lemmas/E128Session82f0/D1Definitions.lean",
+      "sha256": "469b0a4eeaa0f2d668bad5e40c5d7c4fd815ffd2d0ab4635fe3cd5652818ef9e"
+    },
+    {
+      "bytes": 42365,
+      "git_blob": "12dae76f022974370958280621f1875e09ce35f3",
+      "module": "E128Session82f0.D1Cell000",
+      "path": "lemmas/E128Session82f0/D1Cell000.lean",
+      "sha256": "9d3db0ba1581d0f86a23c21db51ac660e6f452de7bbe932a0397b527674f547d"
+    },
+    {
+      "bytes": 44808,
+      "git_blob": "8ab7640d4919e8b8622e9c0602a8b633f40cb5dc",
+      "module": "E128Session82f0.D1Cell001",
+      "path": "lemmas/E128Session82f0/D1Cell001.lean",
+      "sha256": "38313e1bd2b9f941ba0192c8e09b8a84d07e1479ebe45d2bf0e8e1e6008b73bc"
+    },
+    {
+      "bytes": 1407,
+      "git_blob": "27e8da360031a508afcacc3c5c89f368e9b773b6",
+      "module": "E128Session82f0.D1Certificate",
+      "path": "lemmas/E128Session82f0/D1Certificate.lean",
+      "sha256": "cfd39716745e6c672bf5daec54b8967a8106375fb38ff0d2dc2e85300efdc7b7"
+    },
+    {
+      "bytes": 9564,
+      "git_blob": "5a194a93b1feb2b4eceef272aa5bfa172e82966e",
+      "module": "E128Session82f0.D1Bind",
+      "path": "lemmas/E128Session82f0/D1Bind.lean",
+      "sha256": "e14f41a9512dcfdde4421566542b7c7e6a9e27bd434d0cd431412701542ab663"
+    }
+  ],
+  "pins": {
+    "bytes": 1436,
+    "git_blob": "3afd31ad88ed459f25f8f8ed8622927dba7ccb4f",
+    "sha256": "a70d9235cab993c831ba217d4bb70f63cd753d75aededa71a02fc3399034120b"
+  },
+  "registered_stock_verdict": null,
+  "schema_version": 1,
+  "scope": "Original mask24574 alternate-heavy ImageRegion3 conditional SparseOn theorem",
+  "source_commit": "139b8c543ed3d1c7abc5f3c42f1b8812cde7735e",
+  "source_tree": "9d00f83d5141626b77a60fe70f1aeecfe6d751cf",
+  "theorems": [
+    "E128Session82f0.cell000",
+    "E128Session82f0.cell001",
+    "E128Session82f0.certified_sparse",
+    "E128Session82f0.alternateHeavySparse"
+  ]
+}
