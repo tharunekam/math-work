@@ -78,8 +78,8 @@ independent kernel replay, not by the Python result alone.
 | Threshold | Exact rational evidence | Formal integration state at this checkpoint |
 |---|---|---|
 | `71/200` | Original immutable certificate | Original baseline |
-| `5/14` | Original r-leaf verifier; 2 leaves, 15 feasible halves | Both cells and assembly passed strict compilation and kernel replay in run 48903337196; run 48905043921 left two Fin-atom identities; the two-tactic binding repair is frozen in run 48906645456 at source `d3269698465fda3af863b68e7eef1db4b3a0fa01` |
-| `9/25` | Unchanged original r-leaf verifier plus independent matrix check; 11 leaves, 54 halves, 868 facet products | The same two-tactic Fin-atom repair is applied to the present source; strict donor and four-row verification remains pending |
+| `5/14` | Original r-leaf verifier; 2 leaves, 15 feasible halves | Authenticated conditional donor PASS in run 48906645456 at source `d3269698465fda3af863b68e7eef1db4b3a0fa01`: 10 strict compiles, 10 fresh kernel gates, independent literal type and five named allowed-axiom checks |
+| `9/25` | Unchanged original r-leaf verifier plus independent matrix check; 11 leaves, 54 halves, 868 facet products | Corrected immutable source `17115afafa14c4e4b5b6dc5b5a0cf042492e3796` is being checked in run 48908235280, including the independently stated donor and four-row transfer contracts; no acceptance yet |
 | `3/8` | Original r-leaf packet with 398 leaves; separate square packet checked by both vector and matrix methods | Compressed square packet translated into 137 isolated modules under `E128Session82f0.QFull`; not yet compiled |
 | `2/5` | Complete conditional LEFT candidate with one explicit extra halfspace; RIGHT remains open | LEFT passed both exact conditional Fraction checks; no full-domain certificate or Lean theorem |
 
@@ -136,10 +136,13 @@ Earlier strict failures and their source-bound diagnostics are retained in
 passed strict compilation and fresh kernel replay in run 48902164689. That
 run stopped on the second leaf's unused-premise warning. The next run checked
 both repaired cells and their assembly, then stopped on four finite-index
-normalization goals in the donor binding. The latest repair changes only
-the binding's ordinary simplification lists. Every premise, coefficient and
-previously checked cell proof is preserved, and all verification gates remain
-enabled.
+normalization goals in the donor binding. Two subsequent narrow repairs
+normalized literal bit tests and Fin indices, then used `ring1!` in exactly two
+identities. Run 48906645456 completed every endpoint gate. The authenticated
+receipt and all raw command streams are in `harness/receipts/48906645456/`.
+Only `propext`, `Classical.choice` and `Quot.sound` occur in the five named
+axiom lists. Every premise and coefficient is preserved, and all strict gates
+remain enabled.
 
 No entry in this packet asserts a full Erdős 128 proof, registered stock
 acceptance, or upstream filing eligibility. Those require their own exact
@@ -159,3 +162,11 @@ receipt and exact checker/import dependencies are preserved with the extra
 halfspace explicit. The RIGHT region remains open. Bounded pruning, literal
 cover and richer-square experiments are retained as nonclosing search
 evidence, without an impossibility claim.
+
+The separate compressed square-leaf integration packet is in
+`q-prototype-compressed/`: one actual leaf, all seven branch premises and four
+nonzero squares, totaling 38,247 Lean bytes. Its source is not yet compiled.
+`q-verification-plan.md` describes the conditional prototype gate and a possible
+source/object-bound parallel verification of the full 134-leaf tree. The
+reviewer's separate `Compact` route addresses source size through ordinary
+definitions and proved soundness; it does not alter D1 or QFull.
