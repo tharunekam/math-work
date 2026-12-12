@@ -1,12 +1,11 @@
-module
-public import OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4
-public import OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R3_H2_R3
-public import Mathlib.Data.Finset.Basic
-public import Mathlib.Data.Nat.Factorization.Defs
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Linarith
+import OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4
+import OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R3_H2_R3
+import Mathlib.Data.Finset.Basic
+import Mathlib.Data.Nat.Factorization.Defs
+import Mathlib.Data.ZMod.Basic
+import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
 
 /-!
 # The first three-donor budget in the exact R4 parent
@@ -33,8 +32,6 @@ f7e1afa1db209db34aa8dbc480226de513d3d223. The reused R3.H2.R3 source has
 Git blob 2a6e3fc814a5bf8c595a8280f555a7fdfa230ced. No new arithmetic
 discovery, full donor-finiteness theorem, or root solution is asserted.
 -/
-
-@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
