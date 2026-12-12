@@ -71,7 +71,7 @@ jobs:
           lake exe cache get > "$GITHUB_WORKSPACE/results/cache.log" 2>&1
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_REV"
 
-      - name: Compile the exact source and audit two declarations
+      - name: Compile the exact source and audit four declarations
         shell: bash
         run: |
           set -euo pipefail
@@ -90,11 +90,13 @@ jobs:
           names = [
               "MO460505.TwoResidualProjection.two_chart_excess",
               "MO460505.TwoResidualProjection.one_chart_excess",
+              "MO460505.TwoResidualProjection.two_chart_pair_bound",
+              "MO460505.TwoResidualProjection.one_chart_pair_bound",
           ]
           if re.search(r"\b(sorry|admit|sorryAx)\b", text):
               raise ValueError("The proof contains a placeholder")
           if re.findall(r"^#print axioms (\S+)\s*$", text, re.M) != names:
-              raise ValueError("The exact two declaration audits are required")
+              raise ValueError("The exact four declaration audits are required")
           module = formal / "TwoResidualProjection.lean"
           if module.exists():
               raise FileExistsError(module)
