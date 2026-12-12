@@ -79,9 +79,9 @@ theorem extend_chart_pullbacks (closed : IsClosed X)
       ContDiffOn ℝ ∞ α U ∧
         ∀ (c : Data d X) p, p ∈ c.U → c.geom p ∈ U →
           (α (c.geom p)).compContinuousLinearMap (fderiv ℝ c.geom p) = β c p) :
-    ∃ ω : AmbientForm (HSpace n) j, ContDiff ℝ ∞ ω ∧
+    ∃ form : AmbientForm (HSpace n) j, ContDiff ℝ ∞ form ∧
       ∀ (c : Data d X) p, p ∈ c.U →
-        (ω (c.geom p)).compContinuousLinearMap (fderiv ℝ c.geom p) = β c p := by
+        (form (c.geom p)).compContinuousLinearMap (fderiv ℝ c.geom p) = β c p := by
   let I := Data d X × HChartSpace d
   let L (i : I) : (HSpace n [⋀^Fin j]→L[ℝ] ℂ) →ₗ[ℝ]
       (HChartSpace d [⋀^Fin j]→L[ℝ] ℂ) :=
@@ -93,7 +93,7 @@ theorem extend_chart_pullbacks (closed : IsClosed X)
     intro x i hi
     rw [← hi.2]
     exact (i.1.geom_mem hi.1).1
-  obtain ⟨ω, hs, he⟩ := extend_family closed L b active inside (by
+  obtain ⟨form, hs, he⟩ := extend_family closed L b active inside (by
     intro x
     obtain ⟨U, hU, α, hd, hα⟩ := loc x
     refine ⟨U, hU, α, hd, ?_⟩
@@ -101,7 +101,7 @@ theorem extend_chart_pullbacks (closed : IsClosed X)
     change (α y).compContinuousLinearMap (fderiv ℝ i.1.geom i.2) = β i.1 i.2
     rw [← hi.2]
     exact hα i.1 i.2 hi.1 (hi.2.symm ▸ hy))
-  refine ⟨ω, hs, ?_⟩
+  refine ⟨form, hs, ?_⟩
   intro c p hp
   exact he (c.geom p) (c,p) ⟨hp,rfl⟩
 
