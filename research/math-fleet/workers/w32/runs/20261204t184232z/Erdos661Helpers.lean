@@ -12471,11 +12471,11 @@ theorem line_circle (x y ux uy : ℚ) :
 
 /-- A secant parallel to the normal with midpoint on the pin line
     gives equal actual squared distances. -/
-theorem midpoint_equal_distance (nx ny t px py bx by cx cy k : ℝ)
+theorem midpoint_equal_distance (nx ny t px py bx b_y cx cy k : ℝ)
     (hp : nx*px+ny*py=t)
-    (hx : cx=bx+k*nx) (hy : cy=by+k*ny)
-    (hm : nx*(bx+cx)+ny*(by+cy)=2*t) :
-    (cx-px)^2+(cy-py)^2=(bx-px)^2+(by-py)^2 := by
+    (hx : cx=bx+k*nx) (hy : cy=b_y+k*ny)
+    (hm : nx*(bx+cx)+ny*(b_y+cy)=2*t) :
+    (cx-px)^2+(cy-py)^2=(bx-px)^2+(b_y-py)^2 := by
   subst cx
   subst cy
   linear_combination k*hm - 2*k*hp
@@ -12494,9 +12494,9 @@ theorem subset_pin_incidence (x y k : ℤ) :
     (x-k*y)*x - (y+k*x)*(-y) = x^2+y^2 := by ring
 
 /-- The explicit reflected mate c = -v * conjugate b has norm N(v)N(b). -/
-theorem explicit_mate_norm (vx vy bx by : ℤ) :
-    (-(vx*bx+vy*by))^2 + (vx*by-vy*bx)^2 =
-      (vx^2+vy^2)*(bx^2+by^2) := by ring
+theorem explicit_mate_norm (vx vy bx b_y : ℤ) :
+    (-(vx*bx+vy*b_y))^2 + (vx*b_y-vy*bx)^2 =
+      (vx^2+vy^2)*(bx^2+b_y^2) := by ring
 
 /-- The affine progression of Gaussian factors for gamma = 19+12i. -/
 theorem factor_progression (t : ℤ) :
