@@ -1,0 +1,627 @@
+--- accepted-tiny/bundles.py
++++ isolated-full/bundles.py
+@@ -1,10 +1,10 @@
+ #!/usr/bin/env python3
+-"""Source-bound bundles for the two-cell E128 import preflight.
++"""Source-bound bundles for the exact full E128 D1 modular proof.
+ 
+ This does not compile Lean or confer a mathematical result.  It authenticates
+ the exact successful output of the unchanged support runner and transports only
+-the explicitly requested objects.  The current schema deliberately cannot run
+-the full 1,694-cell proof.
++the explicitly requested objects.  The full schema requires the exact 1,694-leaf coverage and independently
++reviewed deterministic source materialization. A shard alone is conditional.
+ """
+ import argparse
+ import hashlib
+@@ -17,7 +17,8 @@
+ 
+ sys.dont_write_bytecode = True
+ HERE = Path(__file__).resolve().parent
+-HARNESS = HERE.parent / "harness"
++HARNESS = HERE.parent.parent / "harness"
++SOURCE_DIR = HERE.parent.parent / "full-source"
+ sys.path.insert(0, str(HARNESS))
+ from common import binding, require_binding, write_json
+ 
+@@ -117,26 +118,52 @@
+ 
+ 
+ def validate_plan(plan):
+-    require(plan.get("schema_version") == 1 and plan.get("kind") == "E128_TWO_SHARD_PREFLIGHT",
+-            "Only the reviewed two-shard preflight schema is enabled")
+-    require(plan.get("registered_stock_verdict") is None and plan.get("whole_domain_binding") is False,
+-            "This preflight cannot assert a full donor or registered result")
+-    require(re.fullmatch(r"[a-f0-9]{40}", plan.get("source_commit", "")), "Invalid source commit")
++    require(plan.get("schema_version") == 1 and plan.get("kind") == "E128_FULL_D1_SHARDS",
++            "Only the exact full D1 modular plan is enabled")
++    require(plan.get("registered_stock_verdict") is None and plan.get("whole_domain_binding") is True,
++            "Full plan must retain its intended donor scope and separate stock status")
++    materialization = plan["source_materialization"]
++    for key, filename in (("request", "request.json"), ("materializer", "materialize.py"), ("commit_payload", "commit-payload.txt")):
++        entry = materialization[key]
++        require(entry["path"] == "verification/erdos128/session-82f0/full-source/" + filename,
++                "Materialization control path changed")
++        require(bound(entry) == binding(SOURCE_DIR / filename), "Frozen materialization control binding changed")
++    source_request = read_json(SOURCE_DIR / "request.json")
++    require(plan["source_commit"] == source_request["derived_commit"] and
++            plan["source_tree"] == source_request["derived_tree"] and
++            plan["source_base_commit"] == source_request["base_commit"], "Derived source identity differs from materialization")
+     require(plan["pins"] == binding(HARNESS / "pins.json"), "Unchanged environment pins required")
++    common = ["Interpolation", "W160Mask", "SupportLift", "VegaDonors",
++              "E128Session82f0.CompactSelection", "E128Session82f0.Compact.Algebra",
++              "E128Session82f0.Compact.Capacity", "E128Session82f0.Compact.Half",
++              "E128Session82f0.Compact.Certificate", "E128Session82f0.Compact.Tree",
++              "E128Session82f0.Compact.Domain", "E128Session82f0.FullExplicit.Support",
++              "E128Session82f0.FullExplicit.Assemble"]
++    require(plan["common_modules"] == common, "Exact accepted foundation module order changed")
+     shards = plan.get("shards", [])
+-    require([s.get("id") for s in shards] == ["left", "right"], "Expected exactly two fixed shards")
+-    expected_cells = ["baseline:28", "baseline:29"]
+-    require(plan.get("expected_cell_ids") == expected_cells, "Wrong preflight cell coverage")
+-    for shard, cell in zip(shards, expected_cells):
+-        require(shard.get("cell_ids") == [cell], "Wrong shard cell coverage")
++    require([s.get("id") for s in shards] == [f"s{i:02d}" for i in range(16)], "Expected exactly16 fixed shard IDs")
++    expected_cells = [f"baseline:{i}" for i in range(1694)]
++    require(plan.get("expected_cell_ids") == expected_cells, "Full leaf coverage declaration changed")
++    seen = []
++    for shard in shards:
++        ids = shard["cell_ids"]
++        require(len(ids) in (105, 106) and len(set(ids)) == len(ids), "Wrong shard size or duplicate leaf")
++        require(all(re.fullmatch(r"baseline:[0-9]+", x) for x in ids), "Invalid full leaf identity")
++        numbers = [int(x.split(":")[1]) for x in ids]
++        require(numbers == sorted(numbers) and all(0 <= x < 1694 for x in numbers), "Invalid leaf order or range")
++        require(ids == [f"baseline:{x}" for x in numbers], "Noncanonical leaf identity")
++        seen.extend(numbers)
+         safe_path(shard["request"]["path"])
+-        modules = shard.get("exports", [])
+-        require(modules and len(modules) == len(set(modules)), "Empty or duplicate export list")
+-        for name in modules:
+-            module_name(name, exported=True)
++        expected_exports = common + [f"E128Session82f0.FullExplicit.Baseline.Cell{x:04d}" for x in numbers]
++        require(shard["exports"] == expected_exports, "Shard exports differ from its exact foundations and assigned leaves")
++    require(sorted(seen) == list(range(1694)), "Missing or duplicated full leaf assignment")
+     imported = plan["assembly"]["imported_modules"]
+     union = sorted(set(x for s in shards for x in s["exports"]))
+-    require(imported == union, "Final imported-module set differs from the exact shard union")
++    require(imported == union and len(imported) == 1707, "Final imports differ from exact complete shard union")
++    expected_new = ["E128Session82f0.FullTransfer"]
++    expected_new += [f"E128Session82f0.FullExplicit.Baseline.Branches.Group{i:03d}" for i in range(55)]
++    expected_new += ["E128Session82f0.FullExplicit.Baseline.Assembly", "E128Session82f0.FullExplicit.Baseline.Result"]
++    require(plan["assembly"]["new_modules"] == expected_new, "Full branch/root/result compile closure changed")
+     safe_path(plan["assembly"]["request"]["path"])
+     return plan
+ 
+@@ -157,6 +184,7 @@
+     for name in names:
+         module_name(name, exported=True)
+     if assembly:
++        require(names == plan["assembly"]["new_modules"], "Final source order differs from complete branch/root/result closure")
+         require(not set(names) & set(plan["assembly"]["imported_modules"]), "Assembly shadows an imported object")
+     else:
+         require(names == spec["exports"], "Export list must equal every source module in the request")
+@@ -168,7 +196,7 @@
+         module_name(name)
+     require("E128Expected82f0.exact_type" not in request["theorems"], "Guard audit is appended independently")
+     for timeout in ("compile_timeout_seconds", "kernel_timeout_seconds"):
+-        require(1 <= request.get(timeout, 1800) <= 1800, "Preflight timeout exceeds the unchanged 1800-second bound")
++        require(1 <= request.get(timeout, 1800) <= 1800, "Full support timeout exceeds the unchanged 1800-second bound")
+     for entry in request["modules"] + request.get("data", []):
+         safe_path(entry["path"])
+         require(entry["path"].startswith(("lemmas/E128Session82f0/", "verification/erdos128/session-82f0/")),
+@@ -412,7 +440,74 @@
+         canonical[name] = (bound(expected), path)
+ 
+ 
+-def package(plan_path, shard_id, proof, environment, receipt, objects):
++def authenticate_materialization(root, plan, identity):
++    import gzip
++    root = Path(root)
++    require(read_json(file_at(root, "plan.json")) == plan, "Materialization used another plan")
++    for key, name in (("request", "request.json"), ("materializer", "materialize.py"), ("commit_payload", "commit-payload.txt")):
++        require_binding(file_at(root, "control/" + name), plan["source_materialization"][key])
++    request = read_json(file_at(root, "control/request.json"))
++    report = read_json(file_at(root, "materialization.json"))
++    require(report["status"] == "VERIFIED_GIT_OBJECTS_MATERIALIZED" and
++            report["wrote_only_content_addressed_git_objects"] is True and
++            report["remote_ref_or_commit_created"] is False and
++            report["lean_compilation_performed"] is False and
++            report["mathematical_or_stock_acceptance"] is False, "Wrong source materialization scope or result")
++    require(report["control_commit"] == identity["control_commit"], "Materializer ran from another control checkout")
++    require(report["materializer"] == bound(plan["source_materialization"]["materializer"]) and
++            report["request"] == bound(plan["source_materialization"]["request"]) and
++            report["commit_payload"] == bound(plan["source_materialization"]["commit_payload"]),
++            "Source materialization control bindings changed")
++    for key in ("base_commit", "base_tree", "derived_tree", "derived_commit", "total_source_bytes"):
++        require(report[key] == request[key], "Derived source report and frozen request disagree: " + key)
++    require(report["derived_commit"] == plan["source_commit"] and report["derived_tree"] == plan["source_tree"] and
++            report["base_commit"] == plan["source_base_commit"], "Derived source report differs from full plan")
++    require(report["archive"] == bound(request["archive"]) and report["compressed_manifest"] == bound(request["manifest"]) and
++            report["decoded_manifest"] == request["decoded_manifest"], "Archive provenance changed")
++    require(report["verified_source_members"] == 1750 and report["new_source_paths"] == 1748,
++            "Source member coverage changed")
++    require(report["repository_state_before"] == report["repository_state_after"] and
++            report["repository_state_before"]["head"] == identity["control_commit"], "Materializer changed repository state")
++    preserved = {x["path"] for x in report["existing_sources_preserved"]}
++    require(preserved == {"lemmas/E128Session82f0/FullExplicit/Baseline/Cell0028.lean",
++                          "lemmas/E128Session82f0/FullExplicit/Baseline/Cell0029.lean"}, "Wrong preserved source set")
++    workload_path = file_at(root, "workload.json.gz")
++    require_binding(workload_path, plan["workload"]["gzip"])
++    workload_raw = gzip.decompress(workload_path.read_bytes())
++    require(len(workload_raw) == plan["workload"]["decoded"]["bytes"] and
++            hashlib.sha256(workload_raw).hexdigest() == plan["workload"]["decoded"]["sha256"], "Decoded workload binding changed")
++    workload = json.loads(workload_raw)
++    assignments = workload["proposal_16_balanced_shards"]
++    require(len(assignments) == 16, "Wrong frozen workload size")
++    for shard, assignment in zip(plan["shards"], assignments):
++        require(shard["id"] == f"s{assignment['shard']:02d}" and
++                shard["cell_ids"] == [f"baseline:{i}" for i in assignment["leaf_ids"]],
++                "Shard assignment differs from the frozen workload")
++    commands, streams, labels = raw_commands(root)
++    require([x["label"] for x in commands] == ["frozen-workload", "materialize-exact-source"],
++            "Source materialization command coverage changed")
++    workspace = Path(identity["workspace"])
++    repo = workspace / "control"
++    check_command(commands[0], ["git", "show", plan["source_base_commit"] + ":" + plan["workload"]["gzip"]["path"]], repo, 60)
++    require(streams[0][0] == workload_path.read_bytes() and streams[0][1] == b"", "Frozen workload raw read changed")
++    expected_output = workspace / "e128-source/materialization.json"
++    check_command(commands[1], ["python3", "-I", str(repo / plan["source_materialization"]["materializer"]["path"]),
++        "--repository", str(repo), "--request", str(repo / plan["source_materialization"]["request"]["path"]),
++        "--output", str(expected_output), "--write"], workspace, 300)
++    require(streams[1][1] == b"", "Source materialization emitted an unexpected diagnostic")
++    summary = {k: report[k] for k in ("status", "derived_tree", "derived_commit", "verified_source_members", "lean_compilation_performed")}
++    require(json.loads(streams[1][0]) == summary, "Raw materializer summary differs from its report")
++    result = read_json(file_at(root, "result.json"))
++    require(result["status"] == "materialized" and result["identity"] == identity and
++            result["plan"] == binding(root / "plan.json") and result["materialization"] == binding(root / "materialization.json"),
++            "Source wrapper result binding changed")
++    return {"report": binding(root / "materialization.json"), "commands": binding(root / "commands.json"),
++            "result": binding(root / "result.json"), "derived_commit": report["derived_commit"],
++            "derived_tree": report["derived_tree"], "base_commit": report["base_commit"],
++            "verified_source_members": report["verified_source_members"]}
++
++
++def package(plan_path, shard_id, proof, environment, materialization, receipt, objects):
+     plan = validate_plan(read_json(plan_path))
+     spec = shard_spec(plan, shard_id)
+     identity = github_identity()
+@@ -420,6 +515,7 @@
+     checked = authenticate_proof(proof, plan, spec, identity, objects_root=proof / "objects")
+     require_binding(file_at(environment, "runtime.json"), binding(proof / "runtime.json"))
+     environment_auth = authenticate_environment(environment, read_json(proof / "runtime.json"))
++    source_auth = authenticate_materialization(materialization, plan, identity)
+     receipt, objects = empty_directory(receipt), empty_directory(objects)
+     for p in all_files(proof):
+         # Preserve every raw process stream.  Compiled objects are transported
+@@ -430,20 +526,23 @@
+         copy_file(file_at(proof, p), receipt, "evidence/" + name)
+     for p in all_files(environment):
+         copy_file(file_at(environment, p), receipt, "environment/" + p)
++    for p in all_files(materialization):
++        copy_file(file_at(materialization, p), receipt, "source-materialization/" + p)
+     copy_file(plan_path, receipt, "plan.json")
+     for name in ("run.py", "prepare.py", "common.py", "pins.json"):
+         copy_file(HARNESS / name, receipt, "control/harness/" + name)
+     for source in sorted(HERE.glob("*.py")):
+-        copy_file(source, receipt, "control/shards/" + source.name)
++        copy_file(source, receipt, "control/shards-full/" + source.name)
+     exported = []
+     for name in spec["exports"]:
+         src = file_at(proof / "objects", module_path(name))
+         copy_file(src, objects, "objects/" + module_path(name))
+         exported.append({"module": name, **checked["objects"][name]})
+     files = [{"path": p, **binding(file_at(receipt, p))} for p in all_files(receipt)]
+-    bundle = {"schema_version": 1, "kind": "E128_TWO_SHARD_CHECKED_OBJECT_BUNDLE",
++    bundle = {"schema_version": 1, "kind": "E128_FULL_D1_CHECKED_OBJECT_BUNDLE",
+               "shard_id": shard_id, "cell_ids": spec["cell_ids"], "identity": identity,
+-              "plan": binding(plan_path), "authentication": checked, "environment_authentication": environment_auth, "objects": exported,
++              "plan": binding(plan_path), "authentication": checked, "environment_authentication": environment_auth,
++              "source_materialization": source_auth, "objects": exported,
+               "receipt_files": files, "reserved_guard_audit_objects_exported": False,
+               "registered_stock_verdict": None, "whole_domain_binding": False}
+     write_json(receipt / "bundle.json", bundle)
+@@ -460,7 +559,7 @@
+     receipt, objects = Path(receipt), Path(objects)
+     bundle_path = file_at(receipt, "bundle.json")
+     bundle = read_json(bundle_path)
+-    require(bundle.get("kind") == "E128_TWO_SHARD_CHECKED_OBJECT_BUNDLE", "Wrong bundle kind")
++    require(bundle.get("kind") == "E128_FULL_D1_CHECKED_OBJECT_BUNDLE", "Wrong bundle kind")
+     require(bundle["identity"] == identity and bundle["shard_id"] == shard_id,
+             "Bundle run/control/shard binding mismatch")
+     require(bundle["plan"] == binding(plan_path) and bundle["cell_ids"] == spec["cell_ids"], "Bundle plan/coverage mismatch")
+@@ -479,11 +578,13 @@
+     for name in ("run.py", "prepare.py", "common.py", "pins.json"):
+         require_binding(file_at(receipt, "control/harness/" + name), binding(HARNESS / name))
+     for source in sorted(HERE.glob("*.py")):
+-        require_binding(file_at(receipt, "control/shards/" + source.name), binding(source))
++        require_binding(file_at(receipt, "control/shards-full/" + source.name), binding(source))
+     checked = authenticate_proof(receipt / "evidence", plan, spec, identity)
+     require(checked == bundle["authentication"], "Raw proof and bundle authentication disagree")
+     environment_auth = authenticate_environment(receipt / "environment", read_json(receipt / "evidence/runtime.json"))
+     require(environment_auth == bundle["environment_authentication"], "Raw environment and bundle authentication disagree")
++    source_auth = authenticate_materialization(receipt / "source-materialization", plan, identity)
++    require(source_auth == bundle["source_materialization"], "Raw source derivation and bundle authentication disagree")
+     require([e["module"] for e in bundle["objects"]] == spec["exports"], "Wrong exported object set")
+     object_manifest = read_json(file_at(objects, "manifest.json"))
+     require(object_manifest == {"schema_version": 1, "shard_id": shard_id, "identity": identity,
+@@ -498,11 +599,11 @@
+ 
+ def import_bundles(plan_path, inputs, build, identity):
+     plan = validate_plan(read_json(plan_path))
+-    require(sorted(inputs) == ["left", "right"], "Missing or unexpected shard bundle")
++    require(sorted(inputs) == [s["id"] for s in plan["shards"]], "Missing or unexpected full shard bundle")
+     build = Path(build)
+     require(build.is_dir() and not any(build.iterdir()), "Import destination must be fresh")
+     canonical, runtime, receipts = {}, None, []
+-    # Validate both complete bundles and every shared object before copying any.
++    # Validate all16 complete bundles and every shared object before copying any.
+     for spec in plan["shards"]:
+         shard_id = spec["id"]
+         receipt, objects = inputs[shard_id]
+@@ -520,19 +621,24 @@
+         require_binding(copy_file(source, build, module_path(name)), expected)
+     return {"identity": identity, "plan": binding(plan_path), "shards": receipts,
+             "runtime_identity": runtime, "objects": [{"module": n, **canonical[n][0]} for n in sorted(canonical)],
+-            "cell_ids": plan["expected_cell_ids"], "whole_domain_binding": False}
++            "cell_ids": plan["expected_cell_ids"], "whole_domain_binding": False,
++            "serialized_imported_object_bytes": sum(value[0]["bytes"] for value in canonical.values()),
++            "serialized_common_object_bytes": sum(canonical[name][0]["bytes"] for name in plan["common_modules"]),
++            "serialized_leaf_object_bytes": sum(canonical[name][0]["bytes"] for name in canonical if name not in plan["common_modules"]),
++            "serialized_object_bytes_are_not_peak_memory_measurements": True}
+ 
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--plan", required=True)
+-    parser.add_argument("--shard", choices=("left", "right"), required=True)
++    parser.add_argument("--shard", required=True)
+     parser.add_argument("--proof", required=True)
+     parser.add_argument("--environment", required=True)
++    parser.add_argument("--materialization", required=True)
+     parser.add_argument("--receipt", required=True)
+     parser.add_argument("--objects", required=True)
+     args = parser.parse_args()
+-    bundle = package(args.plan, args.shard, args.proof, args.environment, args.receipt, args.objects)
++    bundle = package(args.plan, args.shard, args.proof, args.environment, args.materialization, args.receipt, args.objects)
+     print(json.dumps({"status": "SOURCE_BOUND_OBJECT_BUNDLE_PREPARED", "shard": args.shard,
+                       "objects": len(bundle["objects"]), "whole_domain_binding": False}))
+ 
+
+--- accepted-tiny/assemble.py
++++ isolated-full/assemble.py
+@@ -1,9 +1,10 @@
+ #!/usr/bin/env python3
+-"""Strict final imports for the fixed two-cell bundle preflight.
++"""Strict final imports and full D1 assembly from all16 authenticated shards.
+ 
+ The original support runner is not changed.  This isolated driver imports only
+ authenticated, byte-identical shard objects and compiles a fresh literal guard.
+-It cannot assert the full donor theorem or a registered stock verdict.
++The whole donor and four-row interfaces are checked by an independent literal
++guard; this remains separate from any registered stock verdict.
+ """
+ import argparse
+ import json
+@@ -16,7 +17,7 @@
+ sys.dont_write_bytecode = True
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ from bundles import (DIAGNOSTIC, HARNESS, RESERVED, binding, bound, byte_binding,
+-                     check_axioms, file_at, github_identity, import_bundles,
++                     authenticate_materialization, check_axioms, file_at, github_identity, import_bundles,
+                      module_path, read_json, require, require_binding,
+                      runtime_identity, safe_path, validate_plan, validate_request)
+ from common import Recorder, utc, write_json
+@@ -37,6 +38,7 @@
+     parser.add_argument("--repository", required=True)
+     parser.add_argument("--plan", required=True)
+     parser.add_argument("--runtime", required=True)
++    parser.add_argument("--materialization", required=True)
+     parser.add_argument("--bundles", required=True)
+     parser.add_argument("--output", required=True)
+     args = parser.parse_args()
+@@ -54,21 +56,22 @@
+     rec = Recorder(args.output)
+     build = rec.root / "objects"
+     build.mkdir()
+-    result = {"schema_version": 1, "kind": "E128_TWO_SHARD_IMPORT_PREFLIGHT",
++    result = {"schema_version": 1, "kind": "E128_FULL_D1_MODULAR_REPLAY",
+               "status": "running", "started_at_utc": utc(), "identity": identity,
+               "plan": binding(plan_path), "request": binding(request_path),
+               "runtime": binding(runtime_path), "source_commit": plan["source_commit"],
+-              "registered_stock_verdict": None, "whole_domain_binding": False,
+-              "scope": "Only the two actual baseline sibling leaves 28/29, their eleven-branch parent, and the generic split helper.",
++              "registered_stock_verdict": None, "whole_domain_binding": True, "full_donor_asserted": False,
++              "scope": "Original full SparseOn true ImageRegion3 donor at2/5 and exact four support rows, with every branch discharged; no additional independent-set bound and no registered stock verdict.",
+               "sources": [], "objects": [], "stages": []}
+     for path, dest in ((plan_path, "plan.json"), (request_path, "request.json"), (runtime_path, "runtime.json")):
+         (rec.root / dest).write_bytes(path.read_bytes())
+     try:
++        result["source_materialization"] = authenticate_materialization(args.materialization, plan, identity)
+         bundle_root = Path(args.bundles).resolve()
+-        expected_dirs = {f"{part}-{shard}" for shard in ("left", "right") for part in ("receipt", "objects")}
++        expected_dirs = {f"{part}-{shard}" for shard in [s["id"] for s in plan["shards"]] for part in ("receipt", "objects")}
+         require({p.name for p in bundle_root.iterdir()} == expected_dirs, "Wrong artifact-directory set")
+         inputs = {s: (bundle_root / ("receipt-" + s), bundle_root / ("objects-" + s))
+-                  for s in ("left", "right")}
++                  for s in [x["id"] for x in plan["shards"]]}
+         imports = import_bundles(plan_path, inputs, build, identity)
+         require(imports["runtime_identity"] == runtime_key, "Assembly runtime differs from shard runtime closure")
+         result["imports"] = imports
+@@ -139,15 +142,15 @@
+         # Imported objects must retain their exact checked bytes throughout the run.
+         for entry in imports["objects"]:
+             require_binding(file_at(build, module_path(entry["module"])), entry)
+-        result.update(status="passed", named_axioms=named, audit_source=binding(audit_path),
+-                      interpretation="Two source-bound shard imports and fresh literal guard passed. Conditional cells and generic helper only; no full donor or stock result.")
++        result.update(status="passed", named_axioms=named, audit_source=binding(audit_path), full_donor_asserted=True,
++                      interpretation="All1694 exact source-bound leaf objects and58 final modules passed strict/fresh-kernel gates with the independent complete donor/four-row contract; no registered stock result is asserted.")
+     except Exception as exc:
+         result.update(status="failed", error=f"{type(exc).__name__}: {exc}")
+     finally:
+         result["ended_at_utc"] = utc()
+         write_json(rec.root / "verdict.json", result)
+         rec.index()
+-    print(result.get("error", "E128_TWO_SHARD_PREFLIGHT_PASSED"), flush=True)
++    print(result.get("error", "E128_FULL_D1_MODULAR_REPLAY_PASSED"), flush=True)
+     return 0 if result["status"] == "passed" else 1
+ 
+ 
+
+--- accepted-tiny/control.py
++++ isolated-full/control.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Bind the immutable preflight selector and its exact per-job request."""
++"""Bind the immutable full-plan selector and its exact per-job request."""
+ import argparse
+ import json
+ import os
+@@ -16,16 +16,16 @@
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--repository", required=True)
+-    parser.add_argument("--role", choices=("left", "right", "assembly"), required=True)
++    parser.add_argument("--role", choices=tuple(f"s{i:02d}" for i in range(16)) + ("assembly",), required=True)
+     args = parser.parse_args()
+     repo = Path(args.repository).resolve()
+     identity = github_identity()
+     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo).decode().strip()
+     require(head == identity["control_commit"], "Control checkout is not the workflow commit")
+-    prefix = "verification/erdos128/session-82f0/shards/"
++    prefix = "verification/erdos128/session-82f0/shards/full/"
+     active_path = file_at(repo, prefix + "active.json")
+     active = read_json(active_path)
+-    require(active.get("whole_domain_binding") is False, "Tiny preflight scope is mandatory")
++    require(active.get("whole_domain_binding") is True and active.get("registered_stock_verdict") is None, "Full D1 support scope is mandatory")
+     require(active["plan"]["path"].startswith(prefix + "plans/"), "Plan is outside the owned selector directory")
+     plan_path = file_at(repo, active["plan"]["path"])
+     require_binding(plan_path, active["plan"])
+@@ -39,7 +39,7 @@
+         frozen = subprocess.check_output(["git", "show", head + ":" + rel], cwd=repo)
+         require(frozen == path.read_bytes(), "Control bytes differ from the immutable commit")
+     outputs = {"plan": plan_path.relative_to(repo).as_posix(),
+-               "request": request_path.relative_to(repo).as_posix(), "source": plan["source_commit"]}
++               "request": request_path.relative_to(repo).as_posix(), "source": plan["source_commit"], "base": plan["source_base_commit"]}
+     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as out:
+         for key, value in outputs.items():
+             out.write(key + "=" + value + "\n")
+
+--- accepted-tiny/artifact_index.py
++++ isolated-full/artifact_index.py
+@@ -34,8 +34,8 @@
+     require(run["path"].split("@")[0] == ".github/workflows/erdos128-full-shards-session-82f0.yml", "Unexpected workflow")
+     response = get("/actions/runs/" + identity["run_id"] + "/artifacts?per_page=100")
+     require(response["total_count"] <= 100, "Unexpected artifact pagination")
+-    expected = {"e12882-" + part + "-" + shard + "-" + identity["run_id"] + "-" + identity["run_attempt"]:
+-                part + "-" + shard for shard in ("left", "right") for part in ("receipt", "objects")}
++    expected = {"e12882full-" + part + "-" + shard + "-" + identity["run_id"] + "-" + identity["run_attempt"]:
++                part + "-" + shard for shard in tuple(f"s{i:02d}" for i in range(16)) for part in ("receipt", "objects")}
+     selected = {}
+     for artifact in response["artifacts"]:
+         if artifact["name"] not in expected:
+
+--- accepted-tiny/download_bundles.py
++++ isolated-full/download_bundles.py
+@@ -52,13 +52,13 @@
+     index = read_json(args.index)
+     identity = github_identity()
+     require(index["identity"] == identity and index["repository"] == "tharunekam/math-work", "Index identity mismatch")
+-    expected = {p + "-" + s for p in ("receipt", "objects") for s in ("left", "right")}
++    expected = {p + "-" + s for p in ("receipt", "objects") for s in tuple(f"s{i:02d}" for i in range(16))}
+     require(set(index["artifacts"]) == expected, "Wrong artifact index coverage")
+     root = empty_directory(args.destination)
+     reports = []
+     for key, artifact in sorted(index["artifacts"].items()):
+         require(0 < artifact["size_in_bytes"] < 100_000_000, "Oversized artifact")
+-        require(artifact["name"] == "e12882-" + key + "-" + identity["run_id"] + "-" + identity["run_attempt"],
++        require(artifact["name"] == "e12882full-" + key + "-" + identity["run_id"] + "-" + identity["run_attempt"],
+                 "Artifact name/run binding mismatch")
+         url = "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/" + str(int(artifact["id"])) + "/zip"
+         archive = root / (key + ".zip")
+@@ -91,7 +91,7 @@
+                 require(kind in (0, stat.S_IFREG), "ZIP file type mismatch")
+                 total += member.file_size
+                 require(0 <= member.file_size <= 256_000_000 and total <= 512_000_000,
+-                        "Expanded artifact exceeds the bounded preflight budget")
++                        "Expanded artifact exceeds the bounded per-artifact budget")
+                 dest.parent.mkdir(parents=True, exist_ok=True)
+                 h, count = hashlib.sha256(), 0
+                 with zf.open(member) as source, dest.open("xb") as out:
+
+--- accepted-tiny/final_receipt.py
++++ isolated-full/final_receipt.py
+@@ -15,13 +15,15 @@
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--proof", required=True)
+     parser.add_argument("--environment", required=True)
++    parser.add_argument("--materialization", required=True)
++    parser.add_argument("--objects-output", required=True)
+     parser.add_argument("--artifact-index", required=True)
+     parser.add_argument("--download-report", required=True)
+     parser.add_argument("--bundles", required=True)
+     parser.add_argument("--output", required=True)
+     args = parser.parse_args()
+     out = empty_directory(args.output)
+-    for label, root in (("proof", args.proof), ("environment", args.environment)):
++    for label, root in (("proof", args.proof), ("environment", args.environment), ("source-materialization", args.materialization)):
+         for name in all_files(root):
+             if label == "proof" and name.startswith("objects/") and not name.endswith(".lean"):
+                 continue
+@@ -29,14 +31,30 @@
+             copy_file(file_at(root, name), out, label + "/" + dest)
+     for name, path in (("artifact-index.json", args.artifact_index), ("download-report.json", args.download_report)):
+         copy_file(path, out, name)
+-    for shard in ("left", "right"):
++    for shard in tuple(f"s{i:02d}" for i in range(16)):
+         receipt = Path(args.bundles) / ("receipt-" + shard)
+         copy_file(file_at(receipt, "bundle.json"), out, "imported-bundles/" + shard + ".json")
+     manifest = [{"path": p, **binding(file_at(out, p))} for p in all_files(out)]
+-    write_json(out / "receipt-manifest.json", {"kind": "E128_TWO_SHARD_FINAL_RAW_RECEIPT", "files": manifest,
++    write_json(out / "receipt-manifest.json", {"kind": "E128_FULL_D1_FINAL_RAW_RECEIPT", "files": manifest,
+                "compiled_objects_included": False, "registered_stock_verdict": None,
+                "acceptance_requires_authenticated_proof_verdict": True})
+-    print(json.dumps({"raw_files": len(manifest), "compiled_objects_included": False}))
++    verdict = json.loads(file_at(args.proof, "verdict.json").read_bytes())
++    require(verdict["status"] == "passed" and verdict["full_donor_asserted"] is True,
++            "Final objects require actual passed full-domain gates")
++    object_root = empty_directory(args.objects_output)
++    names = [entry["module"] for entry in verdict["objects"]]
++    require(len(names) == len(set(names)) == 59, "Wrong final new-object coverage")
++    from bundles import module_path, require_binding
++    for entry in verdict["objects"]:
++        source = file_at(Path(args.proof) / "objects", module_path(entry["module"]))
++        require_binding(source, entry)
++        copy_file(source, object_root, "objects/" + module_path(entry["module"]))
++    write_json(object_root / "manifest.json", {"kind": "E128_FULL_D1_NEW_FINAL_OBJECTS",
++        "identity": verdict["identity"], "source_commit": verdict["source_commit"],
++        "verdict": binding(file_at(args.proof, "verdict.json")), "objects": verdict["objects"],
++        "imported_leaf_or_foundation_objects_reexported": False,
++        "original_imports_retained_as_exact_shard_artifacts": True})
++    print(json.dumps({"raw_files": len(manifest), "compiled_objects_included": False, "new_final_objects": len(names)}))
+ 
+ 
+ if __name__ == "__main__":
+
+--- accepted-tiny/build_workflow.py
++++ isolated-full/build_workflow.py
+@@ -1,10 +1,11 @@
+ #!/usr/bin/env python3
+-"""Generate an inactive two-sibling workflow draft; never publish or dispatch it."""
++"""Generate an inactive full16-shard workflow draft; never publish or dispatch it."""
+ import json
+ from pathlib import Path
+ 
+ P = "verification/erdos128/session-82f0"
+-S = P + "/shards"
++S = P + "/shards/full"
++M = P + "/full-source"
+ H = P + "/harness"
+ CHECKOUT = "actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+ UPLOAD = "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+@@ -14,7 +15,7 @@
+ def checkout():
+     return {"uses": CHECKOUT, "with": {"path": "control", "persist-credentials": False,
+         "fetch-depth": 1, "filter": "blob:none", "sparse-checkout-cone-mode": False,
+-        "sparse-checkout": "\n".join("/" + H + "/" + n for n in ("common.py", "pins.json", "prepare.py", "run.py")) + "\n/" + S + "/"}}
++        "sparse-checkout": "\n".join("/" + H + "/" + n for n in ("common.py", "pins.json", "prepare.py", "run.py")) + "\n/" + S + "/" + "\n/" + M + "/"}}
+ 
+ 
+ def bind(role):
+@@ -23,8 +24,13 @@
+ 
+ 
+ def fetch():
+-    return {"name": "Fetch immutable mathematical source", "run":
+-            "git -C control fetch --filter=blob:none --depth=1 --no-tags origin '${{ steps.binding.outputs.source }}'"}
++    return {"name": "Fetch real frozen source base", "run":
++            "git -C control fetch --filter=blob:none --depth=1 --no-tags origin '${{ steps.binding.outputs.base }}'"}
++
++
++def materialize():
++    return {"name": "Materialize and authenticate exact local source commit", "run":
++            f"python3 -I control/{S}/source.py --repository control --plan 'control/${{{{ steps.binding.outputs.plan }}}}' --output \"$GITHUB_WORKSPACE/e128-source\""}
+ 
+ 
+ def prepare():
+@@ -39,48 +45,48 @@
+ 
+ def failure_paths(proof):
+     return "\n".join([proof + "/*.json", proof + "/*.stdout", proof + "/*.stderr", proof + "/SHA256SUMS",
+-        "e128-environment", "artifact-index.json", "download-report.json", "e128-prerequisite-status.json",
++        "e128-environment", "e128-source", "artifact-index.json", "download-report.json", "e128-prerequisite-status.json",
+         "control/" + S, *("control/" + H + "/" + n for n in ("run.py", "prepare.py", "common.py", "pins.json"))])
+ 
+ 
+ def main():
+-    shard_steps = [checkout(), bind("${{ matrix.shard }}"), fetch(), prepare(),
++    shard_steps = [checkout(), bind("${{ matrix.shard }}"), fetch(), materialize(), prepare(),
+         {"name": "Unchanged strict source-complete shard replay", "run":
+          f"python3 -I control/{H}/run.py --repository control --request 'control/${{{{ steps.binding.outputs.request }}}}' --runtime e128-environment/runtime.json --output \"$GITHUB_WORKSPACE/e128-shard-proof\""},
+         {"name": "Authenticate and separate checked objects from raw evidence", "run":
+-         f"python3 -I control/{S}/bundles.py --plan 'control/${{{{ steps.binding.outputs.plan }}}}' --shard '${{{{ matrix.shard }}}}' --proof e128-shard-proof --environment e128-environment --receipt receipt --objects objects"},
+-        upload("e12882-receipt-${{ matrix.shard }}", "receipt"),
+-        upload("e12882-objects-${{ matrix.shard }}", "objects"),
+-        upload("e12882-failure-${{ matrix.shard }}", failure_paths("e128-shard-proof"), "failure()")]
+-    required = {"name": "Require both completed shard gates", "env": {"SHARD_RESULT": "${{ needs.shards.result }}"},
+-        "run": "python3 -I - <<'PY'\nimport json,os\nfrom pathlib import Path\nr={'shards_result':os.environ['SHARD_RESULT'],'run':os.environ['GITHUB_RUN_ID'],'control_commit':os.environ['GITHUB_SHA'],'whole_domain_binding':False}\nPath('e128-prerequisite-status.json').write_text(json.dumps(r,indent=2)+'\\n')\nif r['shards_result']!='success':\n    raise SystemExit('Final assembly rejected: at least one shard did not complete successfully')\nPY"}
+-    assembly_steps = [checkout(), required, bind("assembly"), fetch(),
++         f"python3 -I control/{S}/bundles.py --plan 'control/${{{{ steps.binding.outputs.plan }}}}' --shard '${{{{ matrix.shard }}}}' --proof e128-shard-proof --environment e128-environment --materialization e128-source --receipt receipt --objects objects"},
++        upload("e12882full-receipt-${{ matrix.shard }}", "receipt"),
++        upload("e12882full-objects-${{ matrix.shard }}", "objects"),
++        upload("e12882full-failure-${{ matrix.shard }}", failure_paths("e128-shard-proof"), "failure()")]
++    required = {"name": "Require all16 completed shard gates", "env": {"SHARD_RESULT": "${{ needs.shards.result }}"},
++        "run": "python3 -I - <<'PY'\nimport json,os\nfrom pathlib import Path\nr={'shards_result':os.environ['SHARD_RESULT'],'run':os.environ['GITHUB_RUN_ID'],'control_commit':os.environ['GITHUB_SHA'],'whole_domain_binding':True}\nPath('e128-prerequisite-status.json').write_text(json.dumps(r,indent=2)+'\\n')\nif r['shards_result']!='success':\n    raise SystemExit('Final assembly rejected: at least one shard did not complete successfully')\nPY"}
++    assembly_steps = [checkout(), required, bind("assembly"), fetch(), materialize(),
+         {"name": "Record exact same-run artifact IDs and original ZIP digests", "env": {"GH_TOKEN": "${{ github.token }}"},
+          "run": f"python3 -I control/{S}/artifact_index.py --output artifact-index.json"},
+         {"name": "Verify original ZIP digests and safely extract bounded bundles", "env": {"GH_TOKEN": "${{ github.token }}"},
+          "run": f"python3 -I control/{S}/download_bundles.py --index artifact-index.json --destination bundles --report download-report.json"},
+         prepare(),
+-        {"name": "Authenticate imports, compile sibling parent and independent literal guard", "run":
+-         f"python3 -I control/{S}/assemble.py --repository control --plan 'control/${{{{ steps.binding.outputs.plan }}}}' --runtime e128-environment/runtime.json --bundles bundles --output \"$GITHUB_WORKSPACE/e128-final-proof\""},
++        {"name": "Authenticate all imports, compile complete branches, donor and four-row literal guard", "run":
++         f"python3 -I control/{S}/assemble.py --repository control --plan 'control/${{{{ steps.binding.outputs.plan }}}}' --runtime e128-environment/runtime.json --materialization e128-source --bundles bundles --output \"$GITHUB_WORKSPACE/e128-final-proof\""},
+         {"name": "Prepare compact final raw receipt", "run":
+-         f"python3 -I control/{S}/final_receipt.py --proof e128-final-proof --environment e128-environment --artifact-index artifact-index.json --download-report download-report.json --bundles bundles --output final-receipt"},
+-        upload("e12882-final-receipt", "final-receipt"),
+-        upload("e12882-final-objects", "e128-final-proof/objects"),
+-        upload("e12882-final-failure", failure_paths("e128-final-proof"), "failure()")]
+-    workflow = {"name": "E128 exact sibling proof import preflight", "on": {"push": {
++         f"python3 -I control/{S}/final_receipt.py --proof e128-final-proof --environment e128-environment --materialization e128-source --objects-output final-objects --artifact-index artifact-index.json --download-report download-report.json --bundles bundles --output final-receipt"},
++        upload("e12882full-final-receipt", "final-receipt"),
++        upload("e12882full-final-objects", "final-objects"),
++        upload("e12882full-final-failure", failure_paths("e128-final-proof"), "failure()")]
++    workflow = {"name": "E128 full D1 exact modular verification", "on": {"push": {
+         "branches": ["swarm/problem-Erdos128.erdos_128"], "paths": [
+             ".github/workflows/erdos128-full-shards-session-82f0.yml", S + "/active.json"]}},
+         "permissions": {"contents": "read"},
+-        "concurrency": {"group": "e128-sibling-preflight-${{ github.sha }}", "cancel-in-progress": False},
++        "concurrency": {"group": "e128-full-d1-${{ github.sha }}", "cancel-in-progress": False},
+         "jobs": {"shards": {"runs-on": "ubuntu-26.04", "timeout-minutes": 120,
+-            "strategy": {"fail-fast": False, "max-parallel": 2, "matrix": {"shard": ["left", "right"]}},
++            "strategy": {"fail-fast": False, "max-parallel": 16, "matrix": {"shard": [f"s{i:02d}" for i in range(16)]}},
+             "steps": shard_steps},
+             "assembly": {"needs": "shards", "if": "always()", "runs-on": "ubuntu-26.04", "timeout-minutes": 120,
+                 "permissions": {"contents": "read", "actions": "read"}, "steps": assembly_steps}}}
+     path = Path(__file__).with_name("workflow.draft.json")
+     path.write_bytes((json.dumps(workflow, indent=2) + "\n").encode())
+-    print(json.dumps({"draft": str(path), "live_workflow_written": False, "shards": 2,
+-                      "conditional_sibling_preflight_only": True}))
++    print(json.dumps({"draft": str(path), "live_workflow_written": False, "shards": 16,
++                      "full_domain_verification_plan_only": True}))
+ 
+ 
+ if __name__ == "__main__":
+
+--- accepted-tiny/test_bindings.py
++++ isolated-full/test_bindings.py
+@@ -2,7 +2,8 @@
+ """Transport rejection tests only: fixture bytes are not Lean proof objects.
+ 
+ No fixture has a proof verdict, compiler/kernel receipt or mathematical claim.
+-The hosted two-shard run is the required positive integration test.
++The authenticated tiny run supplied the real positive integration test; this
++file retains its transport/environment regression checks for the full adapter.
+ """
+ import json
+ import os

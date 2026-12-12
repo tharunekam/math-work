@@ -1,0 +1,99 @@
+{
+  "files": [
+    {
+      "bytes": 3522,
+      "git_blob": "728a2a9a730c089593c410901a85b68774b82d1d",
+      "path": "verification/erdos128/session-82f0/shards/full/source.py",
+      "sha256": "3477e0786b866d45f781a61ced04903d290dde349da7b0efcdac4a69d95216cf"
+    },
+    {
+      "bytes": 39993,
+      "git_blob": "60e564109bf11c74dbc547036e8db8fef0708890",
+      "path": "verification/erdos128/session-82f0/shards/full/bundles.py",
+      "sha256": "18c3080ac07bf430b076fd7540dd7e4aac1b9a11e43eb6340de5718361c5d507"
+    },
+    {
+      "bytes": 15669,
+      "git_blob": "be29cfdc2027a8ce3db72e185827a81705f7e6f1",
+      "path": "verification/erdos128/session-82f0/full-source/materialize.py",
+      "sha256": "27036bf312c0e95052046cf5d39fe990c1935c23c9f48ef93d02a7e2920f471d"
+    },
+    {
+      "bytes": 1597,
+      "git_blob": "651e9dd2174a03776a33974bbabcb44c6917dfae",
+      "path": "verification/erdos128/session-82f0/full-source/request.json",
+      "sha256": "b33d10ddc46ef336498cd75d226d9d86c30aeeecc9105989f22a404c13c298f5"
+    },
+    {
+      "bytes": 710,
+      "git_blob": "6eb674df5f7fa0b97fde4f5e1b5f3e33cbb5bdd6",
+      "path": "verification/erdos128/session-82f0/full-source/commit-payload.txt",
+      "sha256": "e4068ef304b72dd388a6f5aebeb3ef53d3fde28eacc2cdeb986abc63514c0aef"
+    },
+    {
+      "bytes": 4367,
+      "git_blob": "64db92112a918ce8772be3b557944fd5eef1d6f9",
+      "path": "verification/erdos128/session-82f0/harness/common.py",
+      "sha256": "c9e352b13118dfb2bb8576673ab78f655bc114b2f64fd9e07ed4ab79f172bff5"
+    }
+  ],
+  "findings": [
+    "The wrapper requires the actual runner workspace/control object store and immutable GITHUB_SHA copies of the plan, request, materializer and payload before execution.",
+    "The workload is read from pinned base8760d5b203650dc2c82b91daa45cc6aacd47cc30 with raw git-show evidence. The reviewed materializer runs under python3 -I with --write and exact repository/request/output paths.",
+    "The authenticator requires exactly two successful commands, exact argv/cwd/timeouts and byte-bound raw stdout/stderr. Empty stderr and agreement of materializer summary with detailed report are mandatory.",
+    "The report binds all control bytes, base/archive/manifest, local derived commit7098ae7a2503e3ad94f5013b83c111c1f370e481 and tree8b502ce5223ee1b289d637bf495dc88589c251d4. It requires1750 members,1748 new paths and exactly the preserved original Cell0028/0029.",
+    "HEAD, refs, index and tracked worktree must be identical before/after. Reviewed materializer completes all source/tree/payload checks before its first content-addressed object write.",
+    "All16 decoded frozen workload assignments are compared to the full plan, which separately requires all1694 distinct leaf identities, fixed13 foundations and complete55-group/root/result closure.",
+    "Interim result/index are checked before final end-time/index writes; bundle packaging authenticates the final receipt again.",
+    "Source materialization explicitly denies remote ref creation, Lean compilation, mathematical acceptance and stock acceptance. It cannot itself satisfy a proof gate."
+  ],
+  "kind": "INDEPENDENT_SOURCE_MATERIALIZATION_WRAPPER_REVIEW_NOT_LEAN_ACCEPTANCE",
+  "lean_acceptance": false,
+  "limitations": [
+    "Static source review of only the named boundary; full adapter/workflow review is separate.",
+    "All actual shard/compiler/kernel/literal/axiom gates remain pending.",
+    "Object serialization sizes do not bound resident memory; see full-explicit-import-topology.json."
+  ],
+  "registered_stock_verdict": null,
+  "result": "NO_BLOCKING_ISSUE_IN_REVIEWED_SOURCE_REPLAY_BOUNDARY",
+  "reviewed_bundle_function_bindings": [
+    {
+      "bytes": 328,
+      "name": "safe_path",
+      "sha256": "4536d8060f1e66aa9a230ea6a1171aee0ab7c60c97148576d2561bdc6e0b0df1"
+    },
+    {
+      "bytes": 386,
+      "name": "file_at",
+      "sha256": "10db9c8db36fa728d62e043131b40caaf128e46b44b8897bdb28743984f612c4"
+    },
+    {
+      "bytes": 778,
+      "name": "github_identity",
+      "sha256": "10a31938c24b41d8c93fb75a00e4e16c7a546f382dbbf454ac8aed7ffcd4b52c"
+    },
+    {
+      "bytes": 3789,
+      "name": "validate_plan",
+      "sha256": "adb44bf7d9e553e4556d1fd8607b8205b786a75a774343993ec02fe7403897ed"
+    },
+    {
+      "bytes": 316,
+      "name": "check_command",
+      "sha256": "7d0d0886a0704851ee673851ffd5e1fdadc6d897ad70b68bbdf3c12262db02b0"
+    },
+    {
+      "bytes": 890,
+      "name": "raw_commands",
+      "sha256": "5d1204e1fb74df0b12d76000bee3501d76bf662fd6439d83797a7202016bb73a"
+    },
+    {
+      "bytes": 5438,
+      "name": "authenticate_materialization",
+      "sha256": "685d8f8572b5eb8fbe30fa3105ff180f2a75d35e6f746d9c77e2152331898445"
+    }
+  ],
+  "reviewer_session": "sess-20261211-2255-82f0",
+  "source_base_key": "source_base_commit",
+  "static_python_syntax": "PASS"
+}
