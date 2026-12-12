@@ -1,0 +1,206 @@
+{
+  "status": "APPROVED_SOURCE_REVIEW_NATIVE_GATE_PENDING",
+  "session_id": "sess-20261211-2239-0366",
+  "reviewer": "/root/audit_swarm",
+  "claim_commit": "5685e0f0c66af844a56a171c7c71fd01b16d9a38",
+  "baseline_commit": "f1741d46df71efeb21c63c00227de8857a11f7b3",
+  "reviewed_at_utc": "2026-12-12T00:52:01.930875+00:00",
+  "owned_sources": [
+    {
+      "module": "AnnularStatistics0366",
+      "path": "lemmas/AnnularStatistics0366.lean",
+      "bytes": 7744,
+      "sha256": "3fa4d3a5acd2034a45b64eec1195adedba96abc07c8870f3b46a22300a360ef7",
+      "public_inventory": [
+        {
+          "kind": "theorem",
+          "name": "AnnularStatistics0366.annulus_card_le",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "AnnularStatistics0366.proxy_square_le",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "AnnularStatistics0366.annular_proxy_second_moment_le",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "AnnularStatistics0366.aligned_low_mass",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "AnnularStatistics0366.aligned_low_second_moment_le",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "AnnularStatistics0366.aligned_minimum_proxy_square_le",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "AnnularStatistics0366.aligned_remote_population_le",
+          "line": 152
+        }
+      ]
+    },
+    {
+      "module": "AnnularNumericalTest0366",
+      "path": "lemmas/AnnularNumericalTest0366.lean",
+      "bytes": 14538,
+      "sha256": "b9ed7874a761005e54fc94d5ebf21444c4250b165069226022f6267692a2c703",
+      "public_inventory": [
+        {
+          "kind": "theorem",
+          "name": "AnnularNumericalTest0366.aligned_error_bound",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "AnnularNumericalTest0366.scalar_test",
+          "line": 164
+        }
+      ]
+    },
+    {
+      "module": "AnnularHorizonAssembly0366",
+      "path": "lemmas/AnnularHorizonAssembly0366.lean",
+      "bytes": 9991,
+      "sha256": "7fc4f5bd3876d67ad3724b0a3a4163d19818de6542c8e175d04d26c323a76fe2",
+      "public_inventory": [
+        {
+          "kind": "theorem",
+          "name": "AnnularHorizonAssembly0366.actual_annular_horizons",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "module": "ExpectedTypes",
+      "path": "verification/erdos1191/numerical-assembly/session-0366/ExpectedTypes.lean",
+      "bytes": 6495,
+      "sha256": "9663bb93b25f26a45bc76a804602e1f17febcfe3f5d8369058b6d86adee02ab5",
+      "public_inventory": [
+        {
+          "kind": "theorem",
+          "name": "NumericalAssemblyExpected0366.annulus_card_le",
+          "line": 18
+        },
+        {
+          "kind": "theorem",
+          "name": "NumericalAssemblyExpected0366.proxy_square_le",
+          "line": 24
+        },
+        {
+          "kind": "theorem",
+          "name": "NumericalAssemblyExpected0366.annular_proxy_second_moment_le",
+          "line": 28
+        },
+        {
+          "kind": "theorem",
+          "name": "NumericalAssemblyExpected0366.aligned_low_mass",
+          "line": 37
+        },
+        {
+          "kind": "theorem",
+          "name": "NumericalAssemblyExpected0366.aligned_low_second_moment_le",
+          "line": 49
+        },
+        {
+          "kind": "theorem",
+          "name": "NumericalAssemblyExpected0366.aligned_minimum_proxy_square_le",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "NumericalAssemblyExpected0366.aligned_remote_population_le",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "NumericalAssemblyExpected0366.aligned_error_bound",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "NumericalAssemblyExpected0366.scalar_test",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "NumericalAssemblyExpected0366.actual_annular_horizons",
+          "line": 104
+        }
+      ]
+    }
+  ],
+  "frozen_dependency_provenance_sha256": "3bc8bf2f0182ac1b6fcbe8f441321feed2f05bd9df1c80476b3a253427b3543b",
+  "source_bindings_sha256": "b85e1d0206be15e6ce3e7151461071d4e5d63797467f47aa782e223fa40783a1",
+  "published_mathematical_review": {
+    "path": "verification/erdos1191/low-annular/session-0366/NUMERICAL_ASSEMBLY_REVIEW.md",
+    "sha256": "93a67f958d11aeeb6ea5b06d86519faa79011bf29ee3f557bd21d6ab933052a2"
+  },
+  "mathematical_checks": [
+    {
+      "name": "Actual finite statistics",
+      "result": "PASS_SOURCE",
+      "detail": "The seven statistics contracts preserve the original marked prefix, physical annulus (4^i,4^j], natural proxy and half-open bins. The annular square bound is cardinality times pointwise cap. All aligned upper caps retain t=0; only aligned_low_mass requires positive t, late means and its explicit width gate, which the outer theorem derives."
+    },
+    {
+      "name": "Aligned constants",
+      "result": "PASS_SOURCE",
+      "detail": "The low coefficient is 64*66688=4268032. The remote substitution is r=10*t, n=2*ell, k=8*t, t=w*ell, so top=12*t and positive 2*ell cancellation gives 6*16672*m^2*w=100032*m^2*w. Both are actual-code instantiations without assumed populations or profiles."
+    },
+    {
+      "name": "Diagonal and short-gap error",
+      "result": "PASS_SOURCE",
+      "detail": "The exact binCount at H=D^2 is 2*D-1. The four error terms have coefficients 8,8,8,4 and exponents 30*t or 26*t, each at most 32*t. Their sum is at most 28*D^2*H, including t=0."
+    },
+    {
+      "name": "Original allowance and floor arithmetic",
+      "result": "PASS_SOURCE",
+      "detail": "The scalar proof uses the original allowance_iff quadratic inequality and semiring AM-GM, deriving the sufficient F^2<=25*U*D^2*(s+1). From 2*T*s<=h and 2*T<=h it obtains T*(s+1)<=h. No floor is moved before multiplication and no desired allowance estimate is assumed."
+    },
+    {
+      "name": "Strict numerical slack",
+      "result": "PASS_SOURCE",
+      "detail": "Positive B,C,U,D and the stated lower statistics imply h>0, q>0, positive quotient parameters, and positive W^2*Z. The exact test splits into q*E0+q*E1+E2; 4*E0<=S, 4*E1<=S and 16*E2<=3*q*S yield 16*LHS<=11*RHS and strict LHS<RHS. The original natural subtraction in the threshold bracket is retained."
+    },
+    {
+      "name": "Original eventual means only",
+      "result": "PASS_SOURCE",
+      "detail": "The outer theorem assumes only original EndpointTriangle.Consistent b and original eventual lower/upper dyadic means. It derives m>0 from the lower mean, obtains w and R0 from the released remote theorem, and constructs U=1+M+sum of the finite initial means. No global cap or positive parameter is added as an outer premise."
+    },
+    {
+      "name": "Cofinal aligned horizons and actual geometry",
+      "result": "PASS_SOURCE",
+      "detail": "The outer choice L=2*T+J+R0+1 ensures every ell>=L gives positive t=w*ell, late low means, the required width gate and remote start. Every P and R member remains an original mark. Lower bounds, finite caps, remote origins and disjointness use the literal half-open interval definitions. The unchanged c022 local_horizons theorem yields both restricted original-gap horizons and full good exponents."
+    },
+    {
+      "name": "Ten independent contracts",
+      "result": "PASS_SOURCE",
+      "detail": "All seven statistical interfaces, the two scalar interfaces and the full outer theorem are restated. The contracts expand the actual marked annulus and proxy mass, preserve every original outer premise and numerical constant, and require the literal original test and both horizon-count conclusions."
+    },
+    {
+      "name": "Immutable dependency and complete audits",
+      "result": "PASS_SOURCE",
+      "detail": "All 31 original modules and original W96 extraction inputs are byte-bound to baseline f1741d46. The new parser extends only ordinary abbrev inventory; all six existing public aliases receive named audits. The hosted gate requires all 35 strict compiles, all 265 generated and 84 original reports, and all 35 independent target kernel replays."
+    }
+  ],
+  "concrete_source_blockers_found": [],
+  "boundary": {
+    "Lean_execution_claimed": false,
+    "native_gate_status": "PENDING",
+    "isolation_estimate_claimed": false,
+    "registered_H2_proved": false,
+    "root_proved": false,
+    "stock_verdict": null,
+    "original_proofs_or_packets_modified": false,
+    "scope": "actual finite numerical collision test and horizon counts only"
+  }
+}
