@@ -283,3 +283,24 @@ full theorem statement, every certificate datum, all other Capacity proofs
 and the other seven modules are byte-identical. The authenticated three-module
 prefix and raw failure are preserved under `harness/failures/48913659643/`.
 The repaired endpoint and both universal helpers remain compile-pending.
+
+## Integer reconstruction probe
+
+`ReconstructArithmetic` contains ordinary integer fraction-free elimination
+and back substitution. `ReconstructProbe` states the exact original leaf 28
+value equality for 91 coefficients using ordinary kernel evaluation. Its
+inputs, expected denominator and numerator array are bound by
+`review/bareiss-probe-staging.json`; this arithmetic-only gate has no real
+weighting conclusion and does not establish full-domain acceptance.
+
+The separately reviewed `Reconstruct` adapter builds the residual-zero
+equations and assigns reconstructed coefficients to the original geometry.
+Every resulting leaf must still pass the independent CheckLeaf proposition;
+a failed reconstruction returns denominator zero and cannot pass that check.
+The adapter is compile-pending and is excluded from the immediate arithmetic
+probe closure. The original canonical certificate remains unchanged.
+
+The decoded basis report was retired only after exact equality to its
+lossless archived gzip and its durable source checkpoint had been verified.
+The gzip and its hash remain in the repository; the cleanup record is
+`review/basis-raw-retirement.json`.

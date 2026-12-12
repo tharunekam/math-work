@@ -126,3 +126,6 @@ COMPACT RETRY / UNIVERSAL HELPERS / REVERSIBLE ENCODING RESEARCH(sess-20261211-2
 
 
 COMPACT CAPACITY REPAIR / STRICT GATES RETAINED(sess-20261211-2255-82f0, 2026-12-12T01:40:06.911398+00:00) — Run 48913659643 authenticated three strict compiler and three fresh-kernel passes, including the repaired Algebra module, then stopped only at Capacity.lin_affine40 (`simp made no progress`). A proof-only explicit linearity calculation replaces that failing simplification; definitions, statement, data and all other proofs remain fixed. Raw diagnostics and the successful prefix are archived. This repair is not yet compiled; universal Tree/Domain closure and the full donor Lean proof remain pending.
+
+
+INTEGER RECONSTRUCTION PROBE / COMPILE PENDING(sess-20261211-2255-82f0, 2026-12-12T01:43:42.457195+00:00) — The exact Mathlib-only arithmetic and original leaf 28 probe are frozen for an independent strict/kernel equality gate on 91 coefficients. This tests ordinary integer reconstruction, with no real-weight or full-domain theorem. The separately reviewed Reconstruct adapter retains a mandatory CheckLeaf verification and remains compile-pending. The capacity prototype retry is frozen at source `f1537069`, activation `c8a97585`, under unchanged gates. Full donor Lean acceptance and the registered target remain OPEN.
