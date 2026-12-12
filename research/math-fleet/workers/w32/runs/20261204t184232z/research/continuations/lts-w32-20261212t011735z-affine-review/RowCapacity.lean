@@ -21,7 +21,10 @@ theorem rowCompletion {ι : Type*} (s : Finset ι) (u v l : ι → ℚ)
   have hsv := Finset.sum_erase_add s (fun i => v i / l i) hj
   have hdiv : u j / l j = v j / l j := by
     linarith only [hu, hv, hsu, hsv, hrest]
-  exact (div_left_inj' hl).mp hdiv
+  calc
+    u j = (u j / l j) * l j := (div_mul_cancel₀ _ hl).symm
+    _ = (v j / l j) * l j := by rw [hdiv]
+    _ = v j := div_mul_cancel₀ _ hl
 
 /-- Fixed local norms leave exactly the bilinear part of the two-row squared norm. -/
 theorem twoRowNormDelta (a b x y u v x' y' u' v' : ℤ)
@@ -34,3 +37,4 @@ theorem twoRowNormDelta (a b x y u v x' y' u' v' : ℤ)
     _ = _ := by rw [h₁, h₂]; ring
 
 end Fleet661ScopedAffine
+
