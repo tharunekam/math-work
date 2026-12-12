@@ -11965,3 +11965,135 @@ theorem detDivides (r a b u v x y s t w : ℤ)
     _ = r*(s*(j*y-k*v)+t*(u*k-x*j)+w*(u*y-v*x)) := by rw [hj,hk]; ring
 
 end Fleet661ScopedCompactSecants
+
+
+
+namespace Erdos661BiaxialResearch
+
+theorem primitive_secant_cancel (x y u v T g : ℤ)
+    (hT : T ≠ 0) (hg : g ≠ 0)
+    (h : (x + T*g*u)^2 + (y + T*g*v)^2 = x^2 + y^2) :
+    2*(x*u+y*v) + T*g*(u^2+v^2) = 0 := by
+  have he : (T*g)*(2*(x*u+y*v) + T*g*(u^2+v^2)) = 0 := by
+    calc
+      _ = (x + T*g*u)^2 + (y + T*g*v)^2 - (x^2 + y^2) := by ring
+      _ = 0 := by rw [h]; ring
+  exact (mul_eq_zero.mp he).resolve_left (mul_ne_zero hT hg)
+
+theorem cancel_two_with_bezout (T d k a b : ℤ)
+    (hab : a*T+b*2=1) (hk : 2*d=T*k) : T ∣ d := by
+  refine ⟨a*d+b*k, ?_⟩
+  calc
+    d = (a*T+b*2)*d := by rw [hab]; ring
+    _ = a*T*d+b*(2*d) := by ring
+    _ = T*(a*d+b*k) := by rw [hk]; ring
+
+theorem equal_norm_transported_pair (x y u v j : ℤ)
+    (h : x*u+y*v=0) :
+    (x+j*u)^2+(y+j*v)^2=(x-j*u)^2+(y-j*v)^2 := by
+  calc
+    _ = (x-j*u)^2+(y-j*v)^2+4*j*(x*u+y*v) := by ring
+    _ = _ := by rw [h]; ring
+
+end Erdos661BiaxialResearch
+
+
+
+namespace Erdos661CircleFiberResearch
+
+def detRows (a b c d e f g h i : ℤ) : ℤ :=
+  a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g)
+
+theorem ellipse_det_identity (rx ry alpha beta s₁ t₁ s₂ t₂ s₃ t₃ : ℤ)
+    (h₁ : rx^2*s₁^2+ry^2*t₁^2 = -2*alpha*s₁-2*beta*t₁)
+    (h₂ : rx^2*s₂^2+ry^2*t₂^2 = -2*alpha*s₂-2*beta*t₂)
+    (h₃ : rx^2*s₃^2+ry^2*t₃^2 = -2*alpha*s₃-2*beta*t₃) :
+    rx^2*detRows s₁ t₁ (s₁^2) s₂ t₂ (s₂^2) s₃ t₃ (s₃^2) +
+      ry^2*detRows s₁ t₁ (t₁^2) s₂ t₂ (t₂^2) s₃ t₃ (t₃^2) = 0 := by
+  calc
+    _ = detRows s₁ t₁ (rx^2*s₁^2+ry^2*t₁^2)
+          s₂ t₂ (rx^2*s₂^2+ry^2*t₂^2)
+          s₃ t₃ (rx^2*s₃^2+ry^2*t₃^2) := by unfold detRows; ring
+    _ = detRows s₁ t₁ (-2*alpha*s₁-2*beta*t₁)
+          s₂ t₂ (-2*alpha*s₂-2*beta*t₂)
+          s₃ t₃ (-2*alpha*s₃-2*beta*t₃) := by rw [h₁,h₂,h₃]
+    _ = 0 := by unfold detRows; ring
+
+theorem rectangle_factor (d : ℝ) (hd : 0 ≤ d) :
+    27*(1+d)^2*(1-d) ≤ 32 := by
+  have h : 0 ≤ (3*d-1)^2*(3*d+5) :=
+    mul_nonneg (sq_nonneg _) (by linarith)
+  calc
+    27*(1+d)^2*(1-d) = 32-(3*d-1)^2*(3*d+5) := by ring
+    _ ≤ 32 := by linarith
+
+theorem shell_reflection_symm (x y u v a b : ℤ) :
+    (x+u-a)^2+(y+v-b)^2 = (u+x-a)^2+(v+y-b)^2 := by ring
+
+end Erdos661CircleFiberResearch
+
+
+
+namespace Fleet661PadicChord
+
+theorem step_cancel (x y u v s : ℤ) (hs : s ≠ 0)
+    (h : (x+s*u)^2+(y+s*v)^2=x^2+y^2) :
+    2*(x*u+y*v)+s*(u^2+v^2)=0 := by
+  have hzero : s*(2*(x*u+y*v)+s*(u^2+v^2))=0 := by
+    calc
+      _ = (x+s*u)^2+(y+s*v)^2-(x^2+y^2) := by ring
+      _ = 0 := by rw [h]; ring
+  exact (mul_eq_zero.mp hzero).resolve_left hs
+
+theorem chord_factor (x y u v s : ℤ)
+    (h : 2*(x*u+y*v)+s*(u^2+v^2)=0) :
+    (u^2+v^2)*(4*x^2-s^2*(u^2+v^2)-4*s*y*v)=4*(x^2+y^2)*v^2 := by
+  linear_combination (2*(x*u+y*v)-s*(u^2+v^2)-4*y*v)*h
+
+theorem quotient_norm_dvd (x y u v s d a b : ℤ)
+    (h : 2*(x*u+y*v)+s*(u^2+v^2)=0)
+    (hn : d ∣ x^2+y^2)
+    (hbez : a*(4*x^2-s^2*(u^2+v^2)-4*s*y*v)+b*d=1) :
+    d ∣ u^2+v^2 := by
+  obtain ⟨q,hq⟩ := hn
+  refine ⟨4*a*q*v^2+b*(u^2+v^2), ?_⟩
+  calc
+    u^2+v^2 = (a*(4*x^2-s^2*(u^2+v^2)-4*s*y*v)+b*d)*(u^2+v^2) := by
+      rw [hbez, one_mul]
+    _ = a*((u^2+v^2)*(4*x^2-s^2*(u^2+v^2)-4*s*y*v))+b*d*(u^2+v^2) := by ring
+    _ = d*(4*a*q*v^2+b*(u^2+v^2)) := by
+      rw [chord_factor x y u v s h, hq]
+      ring
+
+theorem same_residue_chord_cube (x y u v p a b : ℤ)
+    (hp : p ≠ 0) (hn : p ∣ x^2+y^2)
+    (hbez : a*(4*x^2)+b*p=1)
+    (heq : (x+p*u)^2+(y+p*v)^2=x^2+y^2) :
+    p^3 ∣ (p*u)^2+(p*v)^2 := by
+  have hb : a*(4*x^2-p^2*(u^2+v^2)-4*p*y*v)+
+      (b+a*(p*(u^2+v^2)+4*y*v))*p=1 := by
+    calc
+      _ = a*(4*x^2)+b*p := by ring
+      _ = 1 := hbez
+  obtain ⟨w,hw⟩ := quotient_norm_dvd x y u v p p a
+    (b+a*(p*(u^2+v^2)+4*y*v)) (step_cancel x y u v p hp heq) hn hb
+  refine ⟨w, ?_⟩
+  calc
+    (p*u)^2+(p*v)^2 = p^2*(u^2+v^2) := by ring
+    _ = p^3*w := by rw [hw]; ring
+
+theorem two_nonzero_group_cost (a b : ℤ) :
+    2*(3*a*(a-1)+3*b*(b-1))-3*(a+b)*(a+b-2)=3*(a-b)^2 := by
+  ring
+
+theorem mixed_residue_cost (a b : ℤ) :
+    2*(2*a*(a-1)+3*b*(b-1)+2*a*b)-3*(a+b)*(a+b-2)=
+      (a-b)^2+2*b^2+2*a := by
+  ring
+
+theorem mixed_residue_cost_lower (a b : ℤ) (ha : 0 ≤ a) :
+    3*(a+b)*(a+b-2) ≤ 2*(2*a*(a-1)+3*b*(b-1)+2*a*b) := by
+  have hh := mixed_residue_cost a b
+  nlinarith [sq_nonneg (a-b), sq_nonneg b]
+
+end Fleet661PadicChord
