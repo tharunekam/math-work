@@ -1,0 +1,84 @@
+{
+  "schema": "oma-independent-source-preflight/v1",
+  "session_id": "sess-20261211-2244-a0bd",
+  "reviewer": "audit_index",
+  "scope": "donor_fixed_half_order_normal_form_a0bd",
+  "ownership_commit": "bd2ab0ee253156ca62ee0212fb896d971adc5cbe",
+  "reviewed_at_utc": "2026-12-12T00:02:28.266439+00:00",
+  "status": "STATIC_PREFLIGHT_NO_BLOCKERS_FOUND_HOSTED_COMPILE_PENDING",
+  "files": [
+    {
+      "path": "lemmas/DonorOrderA0bd.lean",
+      "sha256": "ea92d4c7fd49d844e2a197092a96e33a7bb7c1ddef0ea372c6f6bb5c3952348e",
+      "bytes": 3075,
+      "literal_forbidden_tokens": []
+    },
+    {
+      "path": "lemmas/DonorCofactorA0bd.lean",
+      "sha256": "80951203f03fdaa0049a05725736b5e269976cf90a67824edc77e973f3c45772",
+      "bytes": 2044,
+      "literal_forbidden_tokens": []
+    },
+    {
+      "path": "lemmas/DonorNormalFormA0bd.lean",
+      "sha256": "97acfec078cd40b837911d25a6b727b3a6e3fbd1647f31fe4280a1b52ce6c7f1",
+      "bytes": 2239,
+      "literal_forbidden_tokens": []
+    }
+  ],
+  "pins": {
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_version": "v4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "basis": "Previously fetched exact pinned API sources and existing verified helper sources; no new canonical fetch performed during this review."
+  },
+  "import_repair": {
+    "file": "lemmas/DonorOrderA0bd.lean",
+    "before": "import Mathlib.Tactic.Omega",
+    "after": "import Init.Omega",
+    "reverse_replacement_sha256": "2cd5e1e861920341340ed76f78cf36c033e064b4242e860d4521470ab20dcda3",
+    "comparison": "Reversing this single import replacement recovers the exact originally delivered source SHA256. Declaration, hypotheses and proof body are unchanged.",
+    "availability": "Root checked that Mathlib.Tactic.Omega is absent at the pinned revision and Init.Omega is the available original-core tactic module. The repaired source imports the latter."
+  },
+  "interfaces": [
+    {
+      "name": "DonorOrderA0bd.order_eq_twice_prime",
+      "hypotheses": "{q p : ℕ}, q.Prime, q ≠ 3, p.Prime, Odd p, q ∣ 2 ^ p + 1",
+      "conclusion": "orderOf (2 : ZMod q) = 2 * p",
+      "assessment": "Matches the delegated exact interface. No q ≠ 2 hypothesis is added; parity and divisibility derive it."
+    },
+    {
+      "name": "DonorCofactorA0bd.cofactor_restriction",
+      "hypotheses": "{a q j b p : ℕ}, (S : Finset ℕ), Odd a, q.Prime, q ≠ 3, (∀ s ∈ S, s.Prime), ((2 ^ a + 1) * (∏ s ∈ S, (1 + s)) = 2 ^ b * q ^ j * (∏ s ∈ S, s)), p.Prime, p ∣ a, p % 6 = 5",
+      "conclusion": "∃ m : ℕ, Odd m ∧ a = p * m ∧ ¬ p ∣ m ∧ ∀ r : ℕ, r ∣ m → r % 6 = 1",
+      "assessment": "Retains the exact original donor balance and arbitrary finite prime support. No support-size bound, extra donor residue, or positive exponent assumption is introduced."
+    },
+    {
+      "name": "DonorNormalFormA0bd.odd_exponent_normal_form",
+      "hypotheses": "{a q j b : ℕ}, (S : Finset ℕ), Odd a, q.Prime, q ≠ 3, (∀ s ∈ S, s.Prime), ((2 ^ a + 1) * (∏ s ∈ S, (1 + s)) = 2 ^ b * q ^ j * (∏ s ∈ S, s))",
+      "conclusion": "let d := orderOf (2 : ZMod q) / 2; (∀ r : ℕ, r ∣ a → r % 6 = 1) ∨ (d.Prime ∧ d % 6 = 5 ∧ orderOf (2 : ZMod q) = 2 * d ∧ ∃ m : ℕ, Odd m ∧ a = d * m ∧ ¬ d ∣ m ∧ ∀ r : ℕ, r ∣ m → r % 6 = 1)",
+      "assessment": "Exactly the fixed-half-order normal form proposed in the owned scope. The half-order is determined by q, not chosen existentially. No new hypothesis is introduced."
+    }
+  ],
+  "mathematical_review": [
+    "Order: q cannot equal 2 because p is positive and 2 divides 2^p but cannot divide 2^p+1. Reduction modulo q gives 2^p=-1. Hence 2^(2*p)=1, while 2^p≠1. If 2^2=1 then q divides 3, contradicting q prime and q≠3. Every prime divisor of 2*p is 2 or p, so the prime-divisor order criterion gives exact order 2*p.",
+    "Cofactor: p divides a, so a=p*m. Oddness descends to m. If p divided m then p^2 would divide a, contradicting the existing multiplicity theorem. Every divisor r of m divides a and therefore is 1 or 5 modulo 6. In the second case both binary sums at p and r are divisible by q. Since p does not divide m, p and r are coprime; the existing common-divisor lemma forces q to divide 3, a contradiction.",
+    "Normal form: if not every divisor is 1 modulo 6, choose a divisor r in the other dichotomy branch. Its residue 2 modulo 3 supplies a prime factor p of residue 2 modulo 3. Because p divides the odd a, p is odd, so p is 5 modulo 6. The divisor dichotomy supplies q dividing 2^p+1. The order lemma identifies d=p, and the cofactor theorem supplies all remaining conjuncts."
+  ],
+  "lean_api_review": [
+    "The exact pinned Mathlib OrderOfElement source supplies orderOf_eq_of_pow_and_pow_div_prime with positive n, x^n=1, and all prime-divisor reduced powers nontrivial; no field or unit assumption is required.",
+    "The exact pinned Init natural-division source supplies Nat.mul_div_cancel and Nat.mul_div_cancel_left with positivity hypotheses in the argument order used.",
+    "Nat.Prime.dvd_mul and Nat.prime_dvd_prime_iff_eq provide the prime factors of 2*p. Existing pinned Prime.Basic uses Prime.coprime_iff_not_dvd with the same orientation as the cofactor proof.",
+    "Casts via ZMod.natCast_eq_zero_iff, the ring normalization, and the common_divisor_dvd_three interface match the earlier verified donor uniqueness source.",
+    "The normal-form application argument order matches each helper. The quotient identity follows by linear natural arithmetic from orderOf=2*p; rewriting that identity gives precisely the requested conjunction.",
+    "OddPowerQuotientA0bd and DonorDivisorA0bd are transitively imported through DonorCofactorA0bd. Root checked Mathlib.Tactic.Push exists at the exact pinned revision."
+  ],
+  "blockers": [],
+  "limitations": [
+    "This is a source and mathematical preflight, not a Lean compiler or kernel receipt. No local Lean runtime was available.",
+    "Hosted strict compilation, independent exact-type checks, and printed-axiom checks remain required. The literal forbidden-token scan does not replace kernel axiom auditing.",
+    "The result remains scoped to odd a and q≠3. It does not close the registered unrestricted donor finiteness boundary; arbitrarily large cofactors supported on primes 1 modulo 6 are not bounded by this normal form.",
+    "The request and independent type audit were still being prepared by root, so this review binds the three source files directly and makes no request or runtime-artifact acceptance claim."
+  ]
+}

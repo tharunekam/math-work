@@ -101,7 +101,7 @@ def main():
     allowed = {"propext", "Classical.choice", "Quot.sound"}
     assert all(set(v) <= allowed for v in observed_audits.values())
     receipt = {"schema": "e1052-donor-a0bd-native-v1", "session": request["session"],
-               "scope": "Donor odd-exponent divisor, uniqueness and multiplicity support lemmas; not the registered parent",
+               "scope": "Donor odd-exponent divisor, uniqueness, multiplicity and fixed-order normal-form support lemmas; not the registered parent",
                "evidence_commit": observed, "request_sha256": digest(raw_request),
                "formal_commit": request["formal_commit"], "mathlib_commit": request["mathlib_commit"],
                "lean_version": (results / "lean-version.txt").read_text().strip(),
