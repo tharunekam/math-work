@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "reviewer": "sess-20261211-2242-f2f3/audit_prs",
+  "reviewed_utc": "2026-12-12T00:36:40.435075+00:00",
+  "status": "INERT_SINGLE_ROW_PRODUCER_REVIEWED",
+  "driver_sha256": "e529027bb57b02a37cd39a41c32019fde66e43444afce0ca92692083ee7362fa",
+  "original_driver_sha256": "edc1a7def0265141d1aa27c6a5b3159e842890af9d3bb407d96e250808d98045",
+  "workflow_sha256": "c10141e754e9bec2694297cfe37e388e9bb65f555b21f27c79399ffadf30bd0b",
+  "selection_sha256": "aeb7ba24254d31a8dc34160ff3e2676d7b606dacd0119a952dff0d2a3225a1cf",
+  "launch_sha256": "d5f75ff688c164b2144aeb1425942a212fee098868457e6d06b4d48a830fd500",
+  "claim_commit": "6a2038f8007f63bf2f71db88bef2e125ab84c65d",
+  "source_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+  "full_manifest_sha256": "bc584fd8dc3db0839f6f8ecc4d51be070a49ba76937fe02f266e5df9d8b61a04",
+  "row_indices": [
+    539
+  ],
+  "row_id": "ordinary-334-12113",
+  "source_session": "sess-20261211-2240-ced9",
+  "operator_session": "sess-20261211-2242-f2f3",
+  "original_full_request_matches_actual_run_commit": true,
+  "request_original_commit": "9eee0c6a668a7fce60dcb20dd825661bd184fa5c",
+  "request_baseline_note": "The historical original-harness/request.json is an older four-row pilot request; the correct full-run baseline is the exact request at 9eee0c6a, whose digest is d555537a. The retry copy matches that exact full request.",
+  "installer_unchanged": true,
+  "original_failure_archive_byte_exact": true,
+  "proof_gate_comparisons": [
+    {
+      "function": "clean_comments",
+      "comparison": "exact AST equality"
+    },
+    {
+      "function": "axiom_reports",
+      "comparison": "exact AST equality"
+    },
+    {
+      "function": "Replay.command",
+      "comparison": "exact AST equality"
+    },
+    {
+      "function": "Replay.finish",
+      "comparison": "exact AST equality"
+    },
+    {
+      "function": "load_inputs",
+      "comparison": "Exact AST equality after renaming source session constant SESSION to SOURCE_SESSION; all source/import/certificate gates unchanged."
+    },
+    {
+      "function": "Replay.module",
+      "comparison": "Exact AST equality after normalizing the fixed Lean heap flag change from -M3500 to -M5000; theorem guard, strict compile, axiom allowlist and native replay checks unchanged."
+    },
+    {
+      "function": "Replay.row",
+      "comparison": "Exact AST equality after normalizing the fixed Lean heap flag change from -M3500 to -M5000; theorem guard, strict compile, axiom allowlist and native replay checks unchanged."
+    }
+  ],
+  "resource_policy": {
+    "lean_heap_mib": 5000,
+    "rss_limit_mib": 5500,
+    "rss_poll_seconds": 0.05,
+    "lean_num_threads": 1,
+    "command_timeout_seconds": 300,
+    "job_budget_seconds": 2700,
+    "host_headroom_mib": 512
+  },
+  "resource_accounting_review": "Compiler and generated guard receive -M5000. Native leanchecker argv is unchanged and has no explicit Lean heap flag; per-command metadata records null for its heap. Every proof process retains the sampled RSS5500 guard, single-thread setting, command timeout and total deadline. Host/cgroup facts and measured headroom are captured before proof work; no automatic escalation.",
+  "workflow_review": "Initially disabled launch, one matrix entry, one block, non-cancelling distinct concurrency group, read-only contents, pinned checkout/upload actions, and separate failure diagnostics. No proof work occurs in the disabled configure/plan path.",
+  "inert_preflight_commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "/workspace/scratch/d368ce056f59/swarm1052/verification/erdos1052/session-f2f3/h3-grid/resource-retry/check.py",
+        "configure",
+        "--request",
+        "/workspace/scratch/d368ce056f59/swarm1052/verification/erdos1052/session-f2f3/h3-grid/resource-retry/request.json"
+      ],
+      "exit_code": 0,
+      "stdout": "enabled=false\n",
+      "stderr": "",
+      "stdout_sha256": "fb5ff1984232edecfce6fbfa6deb6374bcd7bf898f58d2c51b9e46cbbbbb78fe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "/workspace/scratch/d368ce056f59/swarm1052/verification/erdos1052/session-f2f3/h3-grid/resource-retry/check.py",
+        "plan",
+        "--request",
+        "/workspace/scratch/d368ce056f59/swarm1052/verification/erdos1052/session-f2f3/h3-grid/resource-retry/request.json",
+        "--input",
+        "/workspace/scratch/d368ce056f59/swarm1052/verification/erdos1052/session-f2f3/h3-grid/local-inputs"
+      ],
+      "exit_code": 0,
+      "stdout": "matrix={\"include\":[{\"shard\":0}]}\nmode=failed-row-memory-pilot\nrow_count=1\nrow_indices=[539]\n",
+      "stderr": "",
+      "stdout_sha256": "79da3f2938bfb839697801117c4da650456b37ded8abe1a6d8fe3dd607bc60f8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "activation_enabled": false,
+  "stock_verdict": null,
+  "whole_H3_proved": false,
+  "remaining_gate": "Parent immutable publication/readback and separate activation; a derivative collector must be reviewed because the old collector binds -M3500/full coverage. No pilot Lean proof result is claimed here."
+}
