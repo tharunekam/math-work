@@ -58,7 +58,7 @@
     "3/8"
   ],
   "current_lean_candidate": "Compact generic Int certificate checker is primary; expanded q leaf3 mechanism authenticated; full2/5 Lean donor theorem pending",
-  "updated_at": "2026-12-12T02:10:05.427811+00:00",
+  "updated_at": "2026-12-12T02:13:58.007428+00:00",
   "first_lean_checkpoint": "a978d18a2919fe113ad9772cc9538ebdfa46c332",
   "active_5_14_verification": {
     "source_commit": "d3269698465fda3af863b68e7eef1db4b3a0fa01",
@@ -301,7 +301,7 @@
   "full_exact_rational_alpha": "2/5",
   "registered_target_status": "OPEN",
   "compact_prototype": {
-    "status": "STRICT_RETRY_ACTIVATED_AWAITING_RUN",
+    "status": "STRICT_RETRY_IN_PROGRESS",
     "scope": "Only q leaf3 at3/8, exact accepted literal statement with all20mask/heavy/sevenbranch premises",
     "source_manifest": "verification/erdos128/session-82f0/review/compact-checker/staging-manifest.json",
     "source_manifest_sha256": "f81db7c41b3b41dd525f9deab99e4a3ca3f489a2918f195cdfd274d85eb93727",
@@ -327,13 +327,14 @@
     "all_statements_data_other_proofs_unchanged": true,
     "source_checkpoint": "3f1b9a1598b99891e55f79cfea33d21af497fd84",
     "activation_commit": "4746b3b9e3a67e5e470d552e24253f1ac3f2ec46",
-    "run_id": null,
-    "request_sha256": "fe9e3496a4c208c189ae774680fa776ab6efcfcc752cf1a37ff02e722aa349e2"
+    "run_id": 48917288698,
+    "request_sha256": "fe9e3496a4c208c189ae774680fa776ab6efcfcc752cf1a37ff02e722aa349e2",
+    "job_id": 150447350772
   },
   "compact_universal_helpers": {
     "status": "SOURCE_REVIEWED_COMPILE_PENDING",
     "tree_sha256": "caeeec1144228628e541f827af02a6a20441278599e0f0180dbf4471e11ec90a",
-    "domain_sha256": "9e823b6d2c3d9353409eb88ad246bd5952c8cf154588df4fcd6e8d1be0a1c411",
+    "domain_sha256": "015f990d7ad0e714900a926e86e1c0bfbfc85f50b632b14cba28f439fd205247",
     "review": "verification/erdos128/session-82f0/review/compact-checker/full-domain-tree-domain-review.json",
     "review_sha256": "8709b8d08a0e14f47219739ceb0f8311051f2844637b00edcfc0c891a4f68231",
     "tree_scope": "Generic complete-tree soundness under exactly the starting system, both signed branches checked",
@@ -357,7 +358,7 @@
     ],
     "request_source_commit": "f9a7c568d8a1bb26b193644e2d844c10200d2fb3",
     "activated": true,
-    "domain_gate_status": "STRICT_GATE_IN_PROGRESS",
+    "domain_gate_status": "AUTHENTICATED_STRICT_FAILURE_NARROW_REPAIR_PENDING",
     "domain_request_sha256": "8c549aaa13b53cfc1ac8670bc90f53fbe8435ff59635bd73487a0ffab9b6e195",
     "domain_source_commit": "f9a7c568d8a1bb26b193644e2d844c10200d2fb3",
     "domain_core_hypothesis_explicit": true,
@@ -366,7 +367,15 @@
       "domain"
     ],
     "domain_run_id": 48916649641,
-    "domain_activation_commit": "3f1b9a1598b99891e55f79cfea33d21af497fd84"
+    "domain_activation_commit": "3f1b9a1598b99891e55f79cfea33d21af497fd84",
+    "domain_previous_sha256": "9e823b6d2c3d9353409eb88ad246bd5952c8cf154588df4fcd6e8d1be0a1c411",
+    "domain_failure_run": 48916649641,
+    "domain_failure": "After seven strict compile and fresh-kernel passes, Domain failed only on one unused simp argument and two finite-successor normalization goals.",
+    "domain_repair_receipt": "verification/erdos128/session-82f0/review/compact-checker/domain-repair-01.json",
+    "domain_repair_receipt_sha256": "e60deccf1b82e0f96c36acf3358eb2ca9ab989f9a8c36a3241b722659cba380b",
+    "domain_repair_lean_acceptance": false,
+    "domain_failure_durable_archive": "verification/erdos128/session-82f0/harness/failures/48916649641/",
+    "domain_repair_independent_review": "verification/erdos128/session-82f0/review/compact-checker/domain-repair-01-independent-review.json"
   },
   "basis_weight_encoding": {
     "status": "EXACT_REVERSIBLE_ENCODING_RESEARCH",
@@ -382,7 +391,7 @@
     "canonical_packet_changed": false
   },
   "reconstruction_arithmetic_probe": {
-    "status": "STRICT_GATE_IN_PROGRESS",
+    "status": "RUNNER_SHUTDOWN_NO_PROBE_COMPLETION_NO_ACCEPTANCE",
     "scope": "Arithmetic-only equality for original canonical leaf28, 91 coefficients; no real-weight or full-domain theorem",
     "manifest": "verification/erdos128/session-82f0/review/bareiss-probe-staging.json",
     "manifest_sha256": "f9097c059122a533e74266ba18297686306dea927f8dda3f004a32a06ba66047",
@@ -393,7 +402,19 @@
     "source_checkpoint": "0967d5f9d0b7cf3849d66fad3db1bbf0fdbabf86",
     "activation_commit": "ad01ced7a97a42c804f437394eafc4092d925a69",
     "run_id": 48915044202,
-    "request_sha256": "6453d420f034e2202a1c9e22b311e19afd2a680ddb7d64c3f2d0601ae896c9ca"
+    "request_sha256": "6453d420f034e2202a1c9e22b311e19afd2a680ddb7d64c3f2d0601ae896c9ca",
+    "runner_shutdown_at": "2026-12-12T02:06:49.588Z",
+    "reported_exit_code": 143,
+    "uploaded_artifacts": 0,
+    "accepted_prefix_only": {
+      "module": "E128Session82f0.Compact.ReconstructArithmetic",
+      "strict_compile_seconds": 3.92144,
+      "fresh_kernel_seconds": 6.124229
+    },
+    "probe_completed": false,
+    "final_receipt_available": false,
+    "lean_acceptance": false,
+    "diagnosis": "Infrastructure interruption observed in run logs; no mathematical rejection or large-probe acceptance inferred."
   },
   "reconstruction_leaf_adapter": {
     "path": "lemmas/E128Session82f0/Compact/Reconstruct.lean",
@@ -472,7 +493,7 @@
     "lean_acceptance": false
   },
   "list_arithmetic_probe": {
-    "status": "STRICT_GATE_ACTIVATED_AWAITING_RUN",
+    "status": "STRICT_COMPARISON_IN_PROGRESS",
     "manifest": "verification/erdos128/session-82f0/review/bareiss-list-probe-staging.json",
     "manifest_sha256": "3d93dc547feb626f69c582cb212862965477179373a87897826aabf1028750d9",
     "scope": "Same original leaf28 matrix and expected91 weights; shrinking-list implementation only",
@@ -485,7 +506,43 @@
     "lean_acceptance": false,
     "source_checkpoint": "4746b3b9e3a67e5e470d552e24253f1ac3f2ec46",
     "request_sha256": "f5373f9a6c3cb0a164c7e39f457face55b5c512a5ce152206296fc68a1745b6d",
-    "run_id": null,
-    "ordinary_kernel_evaluation": true
+    "run_id": 48917503976,
+    "ordinary_kernel_evaluation": true,
+    "activation_commit": "a59fd8086ec4292e07f112de1aa7cf19c8f7d3d1"
+  },
+  "numeric_encoding_research": {
+    "status": "FROZEN_NUMERIC_SOURCE_DRAFT_UNCOMPILED_SHARED_POLICY_SCAN_ONLY",
+    "manifest": "verification/erdos128/session-82f0/review/compact-checker/full-domain-numeric-staging-manifest.json",
+    "manifest_sha256": "e5dd8430c6715d2fc0034b68d1fc3beccbccaeeb43eea447c421ec93c39c8725",
+    "source_sha256": "017f4a781c7b3b2a2620b221476086d72fcea16fd7162c3a8b55d5974ae54cb3",
+    "source_bytes": 520099,
+    "cap_bytes": 524288,
+    "remaining_cap_bytes": 4189,
+    "numeric_frame_bytes": 232753,
+    "numeric_frame_sha256": "f598b48f37777d7e2564e094a7eb2067eff5a81d3e24a826ee148485c9d79d6e",
+    "double_quotes_after_comment_removal": 0,
+    "unchanged_shared_stock_policy_scan_passed": true,
+    "full_stock_filename_catalog_import_type_check_passed": false,
+    "lean_compile_kernel_type_axiom_acceptance": false,
+    "complete_CheckTree_proved": false,
+    "registered_target_closed": false,
+    "original_ascii85_snapshot_preserved": true,
+    "streaming_variant_separate": true
+  },
+  "numeric_streaming_research": {
+    "status": "SEPARATE_PARSE_PREFLIGHT_ONLY_UNCOMPILED",
+    "payload_changed": false,
+    "full_stock_or_kernel_acceptance": false,
+    "manifests": [
+      {
+        "path": "verification/erdos128/session-82f0/review/compact-checker/full-domain-streaming-staging-manifest.json",
+        "sha256": "b3c74efe9aadd9f8d1290953b475c27f298d65ad17ea207e148206f85a151c4e"
+      },
+      {
+        "path": "verification/erdos128/session-82f0/review/compact-checker/full-domain-streaming-colex-staging-manifest.json",
+        "sha256": "5669adbd5a5d728c383b1be86bba644ac33da2a6b45b109e192383d289e68441"
+      }
+    ],
+    "frozen_numeric_snapshot_changed": false
   }
 }

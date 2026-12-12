@@ -1,0 +1,30 @@
+{
+  "session_id": "sess-20261211-2255-82f0",
+  "kind": "PINNED_LOGICAL_ARRAY_IMPLEMENTATION_REVIEW",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "sources": [
+    {
+      "path": "src/Init/Prelude.lean",
+      "blob": "11abbc2c3c4fe6ade835ad3ab6c241385f25f918",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Prelude.lean"
+    },
+    {
+      "path": "src/Init/Data/Array/Basic.lean",
+      "blob": "7d58dee5983aa201468b99df02a6d8c18c7a1794",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Data/Array/Basic.lean"
+    }
+  ],
+  "verified_definitions": [
+    "Array is a structure with toList : List α.",
+    "Array.size returns a.toList.length in its logical definition.",
+    "Array.getInternal returns a.toList.get in its logical definition.",
+    "Array.push returns List.concat a.toList v in its logical definition.",
+    "Array.mapFinIdxM's reference implementation recursively indexes as[j] and accumulates bs.push."
+  ],
+  "engineering_inference": "A structural list matrix and a direct-block streaming decoder avoid repeated index traversal and append chains present in these logical definitions. Actual kernel runtime improvement still needs the source-bound hosted probes.",
+  "limits": [
+    "Extern and implemented_by optimized runtime implementations are distinct from the logical definitions.",
+    "No diagnosis of the running Array probe's exact subphase or measured complexity is claimed.",
+    "This review does not establish Lean acceptance or full-domain theorem acceptance."
+  ]
+}

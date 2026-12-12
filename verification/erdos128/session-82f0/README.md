@@ -411,3 +411,16 @@ replaced. Its own strict literal-oracle/kernel gate remains pending.
 ## Session 82f0: separate List arithmetic comparison activated
 
 The shrinking-List Bareiss implementation is frozen at `4746b3b9e3a67e5e470d552e24253f1ac3f2ec46`. Its separate three-module strict compiler, fresh-kernel, literal-oracle and named-axiom request is `bareiss-list-leaf28.json` (SHA256 `f5373f9a6c3cb0a164c7e39f457face55b5c512a5ce152206296fc68a1745b6d`). The matrix and 91 expected weights are identical to the original Array probe. This comparison asserts only an integer equality if all gates pass; it does not prove a real-weight conclusion or replace the reconstruction adapter. The original Array run `48915044202` and immutable Certificate retry continue independently. No performance or Lean acceptance is asserted before authenticated raw results.
+
+
+## Session 82f0: numeric source budget and Domain repair checkpoint
+
+The frozen ordinary-numeric support draft has 520,099 raw bytes, a 4,189-byte margin under the 524,288-byte stock cap. Its exact frame and twelve-file staging set are bound by `full-domain-numeric-staging-manifest.json` (SHA256 `e5dd8430c6715d2fc0034b68d1fc3beccbccaeeb43eea447c421ec93c39c8725`). The unchanged shared stock token scan passed with no string literals after comment removal. Full filename/catalog/import/type checks, strict compilation, fresh kernel replay and named-axiom checks remain pending. This is a source-size and policy-scan milestone, not a full stock or registered-target verdict; the historical ASCII85 draft remains separately marked ineligible.
+
+Domain run `48916649641` passed seven dependency compile/kernel pairs and failed in the bridge itself on one unnecessary simp argument and two finite-successor normalization goals. The source repair `015f990d7ad0e714900a926e86e1c0bfbfc85f50b632b14cba28f439fd205247` changes only those three proof lines. Every statement, table, hypothesis and coefficient is preserved, including the explicit universal full-2/5 core premise. The same literal-contract strict retry remains required. The Array and List arithmetic comparisons continue as separate bounded integer probes and assert no full-domain theorem.
+
+
+The original Array arithmetic run `48915044202` was interrupted by runner shutdown at `2026-12-12T02:06:49.588Z` (exit 143); upload was skipped and no artifact/final receipt is available. The arithmetic module alone compiled in 3.921440 seconds and passed fresh kernel checking in 6.124229 seconds. The large Probe has no completed result. This is recorded as an infrastructure interruption, with no mathematical rejection or probe acceptance inferred. Independent List run `48917503976` and Certificate retry `48917288698` remain separate live gates.
+
+
+The Domain failure packet now preserves all 111 original raw streams with the immutable source/request/runtime bindings and the seven completed compile/kernel pairs. A separate independent review confirms the exact three-line repair without changing the explicit universal core premise. The numeric streaming and colex variants are archived under their own staging manifests as parse-preflight research only; the earlier numeric payload and all frozen source snapshots are preserved unchanged. No full-tree runtime or stock acceptance is inferred.
