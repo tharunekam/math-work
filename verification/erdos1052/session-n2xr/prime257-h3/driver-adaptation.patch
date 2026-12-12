@@ -1,0 +1,25 @@
+--- E64 initial driver
++++ verification/erdos1052/session-n2xr/prime257-h3/check.py
+@@ -1,8 +1,8 @@
+ from __future__ import annotations
+ import datetime, hashlib, json, os, pathlib, subprocess, sys, time
+-root = pathlib.Path(__file__).resolve().parents[3]
++root = pathlib.Path(__file__).resolve().parents[4]
+ evidence = root
+-manifest = json.loads((root / "verification/session-n2xr/candidate-manifest.json").read_text())
++manifest = json.loads((root / "verification/erdos1052/session-n2xr/prime257-h3/candidate-manifest.json").read_text())
+ work = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+ checker, formal, result = work / "checker", work / "formal", work / "results"
+ result.mkdir(exist_ok=True)
+@@ -76,9 +76,9 @@
+            "proof_blob":(result/"proof-blob").read_text().strip(),"exit_code":code,
+            "verdict":v,"commands":records,"trusted_inputs":inputs_after}
+ (result/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+-print("BEGIN_N2XR_STOCK_RECEIPT",flush=True)
++print("BEGIN_E1052_N2XR_STOCK_RECEIPT",flush=True)
+ print(json.dumps(receipt,indent=2),flush=True)
+-print("END_N2XR_STOCK_RECEIPT",flush=True)
++print("END_E1052_N2XR_STOCK_RECEIPT",flush=True)
+ assert code == 0, ("stock checker exit",code,v)
+ assert v.get("ok") and v.get("verdict") == "accepted" and v.get("polarity") == "proof",v
+ assert v.get("target") == manifest["expected_target"] and v.get("file") == target,v
