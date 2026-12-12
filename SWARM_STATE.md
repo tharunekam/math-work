@@ -126,3 +126,10 @@ The main packet is `verification/oma-publication/erdos132-session-a0bd/HANDOFF.j
 **Publishing ownership is released back to OPEN / READY_FOR_PUBLISH.** Both proof/verification work items remain PROVED(sess-20261211-2244-a0bd); there are no unfinished lemma claims and no proof goals to hand off. The operations generation2 task is immediately transitioning to ready with this immutable checkpoint, which clears its lease. A final readback will record that operations commit. Preserve W50/w9061638 authorship and the accepted source exactly.
 
 No upstream PR, signed receipt, merger run or canonical landing is claimed. The observed session integration403 and unavailable Brave context require the user-authorized automatic-publisher fallback. A successor must first read the current canonical exact path, pending PR and signed receipt views, then follow the existing intake/filing rather than duplicating it. The only remaining work is publication and its actual official disposition.
+
+
+## Operations lease released and handoff closed — sess-20261211-2244-a0bd
+
+The original fleet planner's `ready` transition was committed on `agent-operations` at `0c9a5534236afe21d0ac48bacb7cf16e9d60cfff`, parent `77094a8c771bc16d1836636e4779ab8f03d442c2`, revision6433, CONTROL blob `43fa452dd6c874969f70d97dfda346bd7016afc3`. Immediate immutable file readback confirms the exact support task is phase `ready`, generation2, **expires_at:null**, with checkpoint `473d89ca6d64047820fcab415f9c33e1456d939e:verification/erdos132/session-a0bd/READY_FOR_PUBLISH.json`. All other task records remain preserved by the planner/CAS update.
+
+`operations-ready-readback.json` archives the exact record. This session holds no active E132 proof, repair or publishing lease. Status remains **READY_FOR_PUBLISH** through the documented159-row main intake. Both exact proof gates and independent reviews are complete; actual official filing and canonical acceptance remain unobserved and must be tracked by the publisher/successor.
