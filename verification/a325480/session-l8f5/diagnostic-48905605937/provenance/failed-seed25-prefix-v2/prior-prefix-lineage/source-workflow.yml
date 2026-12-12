@@ -1,0 +1,124 @@
+name: A325480 exact registered adaptive offset pilot l8f5
+on:
+  push:
+    branches: ['swarm/problem-oeis-a325480']
+    paths:
+      - 'verification/a325480/session-l8f5/request.json'
+      - 'verification/a325480/session-l8f5/replay.py'
+      - '.github/workflows/a325480-offsets-l8f5.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 335
+    env:
+      DRIVER: verification/a325480/session-l8f5
+      LEAN_NUM_THREADS: '1'
+      MALLOC_ARENA_MAX: '1'
+    steps:
+      - name: Reserve space for the exact Mathlib environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Only unused preinstalled SDKs on this disposable hosted runner.
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE"
+          free -h
+          # The unchanged full-Mathlib ancestors exceed the old 5.2GB Lean limit.
+          # Only small hosted machines need additional disposable swap.
+          if [ "$(awk '/MemTotal:/ {print $2}' /proc/meminfo)" -lt 12582912 ]; then
+            sudo fallocate -l 8G "$RUNNER_TEMP/a325480-l8f5.swap"
+            sudo chmod 600 "$RUNNER_TEMP/a325480-l8f5.swap"
+            sudo mkswap "$RUNNER_TEMP/a325480-l8f5.swap"
+            sudo swapon "$RUNNER_TEMP/a325480-l8f5.swap"
+          fi
+          free -h
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/a325480/session-l8f5/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 54ddab419029031c1de5c349ec2b936d735af00b
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/oeis-a325480.lean
+            /reductions/oeis-a325480.R1.lean
+            /reductions/oeis-a325480.R1.H3.R2.lean
+            /reductions/oeis-a325480.R1.H3.R2.H3.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 09832ac96c2a434832747c8c992aa26eee8cfcbe
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061626/registered-offsets/local-dictionary/adaptive-seed-25.json
+            /research/math-fleet/workers/w9061626/registered-offsets/local-dictionary/adaptive-seed-25.tar.gz
+            /research/math-fleet/workers/w9061626/registered-offsets/local-dictionary/Owner36LookupBlocks.lean
+            /research/math-fleet/workers/w9061626/experiments/cofactor-oracle/oracle-family-checkpoint.tar.gz
+            /research/math-fleet/workers/w9061626/experiments/coset-words/word-certificate-checkpoint.tar.gz
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3bed1dbadc6ec468e6c40bdaed322240e51f0047
+          path: seeds
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/oeis-a325480/adaptive-width36-d20f94/seeds/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the exact compiler and independent kernel checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore the pinned upstream Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/result/setup"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee "$RUNNER_TEMP/result/setup/lean-version.txt"
+          lake exe cache get > "$RUNNER_TEMP/result/setup/mathlib-cache.log" 2>&1 || { tail -80 "$RUNNER_TEMP/result/setup/mathlib-cache.log"; exit 1; }
+      - name: Compile genuine ancestors and replay the first original offset group
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "driver/$DRIVER/replay.py" "driver/$DRIVER/request.json" \
+            --canonical canonical --worker worker --seeds seeds --formal formal \
+            --output "$RUNNER_TEMP/result"
+      - name: Extend the passed pilot to all original seed-25 offsets and its assembly
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/result/summary.json" "$RUNNER_TEMP/result/pilot-summary.json"
+          python3 -I "driver/$DRIVER/replay.py" "driver/$DRIVER/request.json" \
+            --canonical canonical --worker worker --seeds seeds --formal formal \
+            --output "$RUNNER_TEMP/result" --all-groups --resume
+      - name: Retain all sources, object sidecars, exact types, and raw receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a325480-adaptive-pilot-l8f5-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/result/
+            driver/verification/a325480/session-l8f5/
+          retention-days: 30
+          if-no-files-found: warn
