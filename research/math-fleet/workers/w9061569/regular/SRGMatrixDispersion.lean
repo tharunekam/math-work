@@ -20,9 +20,11 @@ theorem srg_matrix_commutator {ι : Type*} [Fintype ι] [DecidableEq ι]
   change (L*(L*L-(lam-mu) • L-mu • J+D) -
     (L*L-(lam-mu) • L-mu • J+D)*L) i j = _
   have hJL : (L*J) i j = ell i := by
-    simpa [Matrix.mul_apply, J] using hrow i
+    rw [Matrix.mul_apply]
+    simpa [J] using hrow i
   have hJR : (J*L) i j = ell j := by
-    simp only [Matrix.mul_apply, J, one_mul]
+    rw [Matrix.mul_apply]
+    simp only [J, one_mul]
     calc
       (∑ z, L z j) = ∑ z, L j z := Finset.sum_congr rfl (fun z _ => hs z j)
       _ = ell j := hrow j
@@ -56,26 +58,29 @@ theorem srg_matrix_zero_cost {ι : Type*} [Fintype ι]
     (hn : ∀ i j, 0 ≤ L i j)
     (hrow : ∀ i, ∑ j, L i j = ell i)
     (hc : ∀ i j, L i j ≠ 0 → C i j ≤ ell i-1) :
-    (∑ i, ell i * |ell i-1-lam|) ≤
-      ∑ i, ∑ j, L i j*(ell i-1-C i j) + L i j*|C i j-lam| := by
+    (∑ i : ι, ell i * |ell i-1-lam|) ≤
+      ∑ i : ι, ∑ j : ι, (L i j*(ell i-1-C i j) + L i j*|C i j-lam|) := by
   apply Finset.sum_le_sum
   intro i _
-  rw [← hrow i, Finset.sum_mul]
-  apply Finset.sum_le_sum
-  intro j _
-  by_cases hz : L i j = 0
-  · simp [hz]
-  have he : ell i-1-lam = (ell i-1-C i j)+(C i j-lam) := by ring
-  have ht : |ell i-1-lam| ≤ ell i-1-C i j+|C i j-lam| := by
-    rw [he]
-    calc
-      |ell i-1-C i j+(C i j-lam)| ≤ |ell i-1-C i j|+|C i j-lam| := abs_add_le _ _
-      _ = ell i-1-C i j+|C i j-lam| := by
-        rw [abs_of_nonneg (sub_nonneg.mpr (hc i j hz))]
   calc
-    L i j * |ell i-1-lam| ≤ L i j*(ell i-1-C i j+|C i j-lam|) :=
-      mul_le_mul_of_nonneg_left ht (hn i j)
-    _ = _ := by ring
+    ell i * |ell i-1-lam| = (∑ j : ι, L i j) * |ell i-1-lam| := by rw [hrow]
+    _ = ∑ j : ι, L i j * |ell i-1-lam| := by rw [Finset.sum_mul]
+    _ ≤ ∑ j : ι, (L i j*(ell i-1-C i j) + L i j*|C i j-lam|) := by
+      apply Finset.sum_le_sum
+      intro j _
+      by_cases hz : L i j = 0
+      · simp [hz]
+      have he : ell i-1-lam = (ell i-1-C i j)+(C i j-lam) := by ring
+      have ht : |ell i-1-lam| ≤ ell i-1-C i j+|C i j-lam| := by
+        rw [he]
+        calc
+          |ell i-1-C i j+(C i j-lam)| ≤ |ell i-1-C i j|+|C i j-lam| := abs_add_le _ _
+          _ = ell i-1-C i j+|C i j-lam| := by
+            rw [abs_of_nonneg (sub_nonneg.mpr (hc i j hz))]
+      calc
+        L i j * |ell i-1-lam| ≤ L i j*(ell i-1-C i j+|C i j-lam|) :=
+          mul_le_mul_of_nonneg_left ht (hn i j)
+        _ = _ := by ring
 
 end Erdos552
 
