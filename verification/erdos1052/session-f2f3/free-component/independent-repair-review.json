@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "session": "sess-20261211-2242-f2f3",
+  "reviewer": "audit_prs",
+  "reviewed_utc": "2026-12-12T00:23:39.400733+00:00",
+  "status": "REPAIRS_REVIEWED_FINAL_LEAN_PENDING",
+  "original_source_commit": "f76629058ceb3794911889f7138fa7c3896c2ea7",
+  "authenticated_development_run": 48903812384,
+  "authenticated_development_artifact": 16586070805,
+  "original_receipt_sha256": "fc7dfeb8a2062cfed7548d35d8a41984a56ef99005c6068f084da7e654658816",
+  "original_zip_sha256": "93d3dee29f8c47a3a01f5eec33dbe24e8f5a1e20437fd925c5e21430a79f352d",
+  "sources": [
+    {
+      "module": "lemmas.FreeComponentF2f3.Component",
+      "before_sha256": "168ea1cc6922ffa2e2fae8ed01f8133728883690388c5710bf9d22642d323939",
+      "after_sha256": "168ea1cc6922ffa2e2fae8ed01f8133728883690388c5710bf9d22642d323939",
+      "after_git_blob": "f7eff8e57aafea94c2b8a4a515da1bae4249d9dc",
+      "bytes": 5978,
+      "public_declarations": 16,
+      "exact_public_declaration_headers_unchanged": true,
+      "imports_unchanged": true,
+      "forbidden_mechanism_matches": [],
+      "patch": "repair-review/Component.patch"
+    },
+    {
+      "module": "lemmas.FreeComponentF2f3.Supply",
+      "before_sha256": "1a86941a61467cf4894f761b6708bc268c74b62e85e3a4abc7b9888792485414",
+      "after_sha256": "411ed9c920bf9b3619befaee0a670d89330a415096f599884d9d648d2abc6227",
+      "after_git_blob": "ba085c1e0783e9cf2742f35e4c1aadae30ca015b",
+      "bytes": 13706,
+      "public_declarations": 28,
+      "exact_public_declaration_headers_unchanged": true,
+      "imports_unchanged": true,
+      "forbidden_mechanism_matches": [],
+      "patch": "repair-review/Supply.patch"
+    },
+    {
+      "module": "lemmas.FreeComponentF2f3.Ambient",
+      "before_sha256": "40b9d38f39ddc6f4b20105c780589330994c1d84111b6aba670a161f0ddf1e6d",
+      "after_sha256": "57ad44db1edd9a40336dec8573690385f32b9b5ffd8942d488403cdeba40b4ca",
+      "after_git_blob": "63b1ec22693f8dc9f8469a5ff2fe77aadceca80a",
+      "bytes": 4377,
+      "public_declarations": 3,
+      "exact_public_declaration_headers_unchanged": true,
+      "imports_unchanged": true,
+      "forbidden_mechanism_matches": [],
+      "patch": "repair-review/Ambient.patch"
+    },
+    {
+      "module": "lemmas.FreeComponentF2f3.Assembly",
+      "before_sha256": "1a11a269068654ae275b5785892015de4ffef9616c31dd6e44eba0af572e4e41",
+      "after_sha256": "3f6027318ebaa7914749ba5e609284403af0432a2ece51b922ca94ecb5d895c1",
+      "after_git_blob": "e22a1d8acaaea22952dde5783a6e86b0be49be24",
+      "bytes": 4088,
+      "public_declarations": 9,
+      "exact_public_declaration_headers_unchanged": true,
+      "imports_unchanged": true,
+      "forbidden_mechanism_matches": [],
+      "patch": "repair-review/Assembly.patch"
+    }
+  ],
+  "public_contract_count": 56,
+  "repairs": {
+    "Supply": [
+      "Replace two contradiction simpa steps with simp at the contradictory hypothesis, as requested by actual unnecessarySimpa diagnostics.",
+      "Rewrite the selected numerator product before commuting 1+power; this fixes the exact simplifier mismatch without changing a mathematical premise.",
+      "Use explicit List.Sublist in place of unavailable <+ notation; identical proposition."
+    ],
+    "Ambient": [
+      "Use a real module docstring for this new Mathlib-dependent module.",
+      "Use exact List.map_id_fun' to reduce the identity-map product; theorem statement unchanged."
+    ],
+    "Assembly": [
+      "Use a real module docstring for the new Mathlib-dependent module.",
+      "Apply the identical observed C=0 contradiction linter repair to actualForest_roots_prod before its first compilation."
+    ],
+    "Component": [
+      "No source changes."
+    ]
+  },
+  "signatures": {
+    "before_sha256": "63429f9a666f34b06bcbfc08f14c51475ee4662ad2828ead57d639755141f73d",
+    "after_sha256": "a7d4a739ed757b3275a8138039e0bbf25e789d34377dada6f1636099662a09ba",
+    "bytes_before": 13222,
+    "bytes_after": 13223,
+    "only_change": "The header comment marker /- became /-! to satisfy the observed Mathlib module-docstring linter.",
+    "all_noncomment_bytes_unchanged": true,
+    "explicit_examples": 58,
+    "theorem_contracts": 47,
+    "definition_constructor_contracts": 9,
+    "semantic_definition_contracts": 2,
+    "independent_expected_types_unchanged": true
+  },
+  "scope_review": {
+    "original_predicate_unchanged": true,
+    "Free_definition_unchanged": true,
+    "physical_hypotheses_unchanged": true,
+    "ordinary_forest_constructor_target_unchanged": true,
+    "no_new_axioms_or_placeholders": true,
+    "no_new_linter_suppression_options": true,
+    "inherited_sources_and_authorship_unchanged": true,
+    "mass_normalization_application_scopes_untouched": true
+  },
+  "remaining_gate": "Full strict compilation of all four repaired owned modules, all 58 signature examples, all 56 public declaration axiom audits, and selected-module native kernel replay; no final acceptance is claimed by this review."
+}

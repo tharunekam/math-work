@@ -1,6 +1,6 @@
 import lemmas.FreeComponentF2f3.Assembly
 
-/-
+/-!
 Independent explicit interface contracts for the actual free-component packet.
 Author/reviewer: sess-20261211-2242-f2f3, audit_prs.
 These declarations state the intended types directly. They do not reflect inferred

@@ -127,8 +127,7 @@ theorem roots_away_two {n C : Nat} (h : Erdos1052.IsUnitaryPerfect n)
   have power : 2 ∣ 2 ^ n.factorization 2 :=
     dvd_pow_self 2 (binary_positive h even).ne'
   have impossible := Nat.dvd_sub (divides.trans binary) power
-  have one : (2 : Nat) ∣ 1 := by simpa using impossible
-  exact (by decide : ¬ (2 : Nat) ∣ 1) one
+  simp at impossible
 
 /-- Zero charge makes every prime occurrence of the binary divisor ordinary. -/
 theorem roots_mem {n C : Nat} (h : Erdos1052.IsUnitaryPerfect n)
@@ -237,7 +236,8 @@ theorem selected_numerators_dvd {n C : Nat} (h : Erdos1052.IsUnitaryPerfect n)
       _ = ∏ p ∈ T, (p + 1) := Finset.prod_congr rfl (fun p hp => by
         rw [(vertices_ordinary (List.mem_toFinset.mp hp)).2.2, pow_one, Nat.add_comm])
       _ = _ := List.prod_toFinset Nat.succ (vertices_nodup n C)
-  simpa only [selected, Nat.add_comm 1] using hd
+  rw [selected] at hd
+  simpa only [Nat.add_comm 1] using hd
 
 /-- Even before freeness is used, all incidences lie inside the numerator
 product of the chosen binary factor and its distinct ordinary parents. -/
@@ -247,7 +247,7 @@ theorem incidence_prod_dvd {n C : Nat} (h : Erdos1052.IsUnitaryPerfect n)
   have nonzero : C ≠ 0 := by
     intro zero
     rw [zero] at binary
-    simpa using binary
+    simp at binary
   rw [List.prod_append, roots_prod nonzero]
   exact (Nat.mul_dvd_mul binary (children_product_dvd (vertices n C))).trans
     (selected_numerators_dvd h even)
@@ -273,7 +273,7 @@ theorem incidence_nodup {n C : Nat} (h : Erdos1052.IsUnitaryPerfect n)
     (Nat.mem_primeFactors.mp (ordinaryPrimes_mem_iff.mp (members hp)).1).1
   have factorization : xs.Perm xs.prod.primeFactorsList :=
     Nat.primeFactorsList_unique rfl prime
-  have sublist : xs.prod.primeFactorsList <+ (2 * n).primeFactorsList :=
+  have sublist : List.Sublist xs.prod.primeFactorsList (2 * n).primeFactorsList :=
     Nat.primeFactorsList_sublist_of_dvd (incidence_prod_dvd h even binary)
       (Nat.mul_ne_zero (by decide) h.2.ne')
   apply List.nodup_iff_count.mpr

@@ -1,7 +1,7 @@
 import lemmas.FreeComponentF2f3.Supply
 import lemmas.FreeComponentF2f3.Ambient
 
-/-
+/-!
 An actual zero repeated-prime charge component of an arbitrary unitary-perfect integer.
 The original canonical predicate, its R1 balance, W154's unique-supplier argument, and
 788f's forest type are unchanged. This constructor supplies physical inputs for the
@@ -49,7 +49,7 @@ theorem actualForest_roots_prod {n C : Nat} (h : Erdos1052.IsUnitaryPerfect n)
   have nonzero : C ≠ 0 := by
     intro zero
     rw [zero] at binary
-    simpa using binary
+    simp at binary
   exact roots_prod nonzero
 
 theorem actualForest_prod_dvd {n C : Nat} (h : Erdos1052.IsUnitaryPerfect n)
