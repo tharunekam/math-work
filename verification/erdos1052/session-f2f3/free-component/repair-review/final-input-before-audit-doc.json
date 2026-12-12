@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "reviewer": "sess-20261211-2242-f2f3/audit_prs",
+  "reviewed_utc": "2026-12-12T00:29:20.361220+00:00",
+  "status": "FINAL_INPUT_BINDINGS_REVIEWED_NO_EXECUTION_CLAIM",
+  "source_commit": "6a2038f8007f63bf2f71db88bef2e125ab84c65d",
+  "manifest_sha256": "8d1d8a6d837efee67b51d12c74177d4654cffd275d91ba6a3dcfdf5e9c53dfee",
+  "phase": "final",
+  "ordered_modules": [
+    {
+      "module": "SplitForestDyadic",
+      "git_blob": "842ff7ea991cbad374f6966781a5c3425d168e68",
+      "sha256": "54de97dc50f865409a481b60c54a21da8ed46bf8078b5a25727ee72ab907a2de",
+      "owned": false,
+      "imports": [
+        "Std"
+      ],
+      "exact_commit_match": true
+    },
+    {
+      "module": "SplitForestProducts",
+      "git_blob": "3cc7220c149abf9c081b7f4396d67ac38fb7685a",
+      "sha256": "eb79bc4381767b3411cc438049e3922dab0a136e6e6f0b4291bc88b2492cc877",
+      "owned": false,
+      "imports": [
+        "SplitForestDyadic"
+      ],
+      "exact_commit_match": true
+    },
+    {
+      "module": "SplitForestValuations",
+      "git_blob": "ea9de79c4cfb535e63a982432fcbad13d5bd1774",
+      "sha256": "bcebb260b51d8f5f65d3198f0b03094e23cf425cd8bdc7d2cb46e36b29488476",
+      "owned": false,
+      "imports": [
+        "SplitForestProducts"
+      ],
+      "exact_commit_match": true
+    },
+    {
+      "module": "SplitForestCancellation",
+      "git_blob": "0325b905ec616aaa22482685023e739a44e65ed4",
+      "sha256": "4ac9c76d0bd574bb46b2f5c477fc65045670b85dbaa2e91eab69cfc1ba8bc424",
+      "owned": false,
+      "imports": [
+        "SplitForestValuations"
+      ],
+      "exact_commit_match": true
+    },
+    {
+      "module": "SplitForestAnchors",
+      "git_blob": "95ebf77ca7fb22f838729003ba62902289d21bea",
+      "sha256": "92329b35f25a984c7c99bbcf508e3eb293445a73cf723c9c5dba739293d8d7a1",
+      "owned": false,
+      "imports": [
+        "SplitForestCancellation"
+      ],
+      "exact_commit_match": true
+    },
+    {
+      "module": "SplitForestBound",
+      "git_blob": "5a6d0999f0dcfbf46b7f46c6eae79321e1dd4526",
+      "sha256": "bf49f81de3bd66f99d47d2e9ad4634ec1d2b72984f06f291d42d5dbb89dde703",
+      "owned": false,
+      "imports": [
+        "SplitForestAnchors"
+      ],
+      "exact_commit_match": true
+    },
+    {
+      "module": "SplitForestReachability",
+      "git_blob": "074457f5f7e214ca1ae7813ec2e308e2acdc6fc0",
+      "sha256": "ffc37966ea6eab3fa2bc80f82b64ab65fb6020e6be2b3863ab51e01decedddf0",
+      "owned": false,
+      "imports": [
+        "SplitForestBound"
+      ],
+      "exact_commit_match": true
+    },
+    {
+      "module": "lemmas.FreeComponentF2f3.Component",
+      "git_blob": "f7eff8e57aafea94c2b8a4a515da1bae4249d9dc",
+      "sha256": "168ea1cc6922ffa2e2fae8ed01f8133728883690388c5710bf9d22642d323939",
+      "owned": true,
+      "imports": [
+        "SplitForestReachability"
+      ],
+      "exact_commit_match": true
+    },
+    {
+      "module": "SeedForestSuppliers",
+      "git_blob": "6db12a249147acfa30abe8a5d344d567f7c65560",
+      "sha256": "8e7f4c68a1beb6f7d5aba9187ebec37c7f8cbc873122c026072c31c8c024c6ce",
+      "owned": false,
+      "imports": [
+        "Mathlib"
+      ],
+      "exact_commit_match": true
+    },
+    {
+      "module": "SplitForestPrimeFactors",
+      "git_blob": "afcf4c63ccc2031827bb567585d8a4c4b02f1835",
+      "sha256": "76d76d2e298bcecc9fafa95cca40de9bbff2594e92377b1c497ddb3f5bbd97ad",
+      "owned": false,
+      "imports": [
+        "SplitForestReachability",
+        "Mathlib.Data.Nat.Factors"
+      ],
+      "exact_commit_match": true
+    },
+    {
+      "module": "lemmas.FreeComponentF2f3.Supply",
+      "git_blob": "ba085c1e0783e9cf2742f35e4c1aadae30ca015b",
+      "sha256": "411ed9c920bf9b3619befaee0a670d89330a415096f599884d9d648d2abc6227",
+      "owned": true,
+      "imports": [
+        "CanonicalR1",
+        "SeedForestSuppliers",
+        "SplitForestPrimeFactors",
+        "lemmas.FreeComponentF2f3.Component"
+      ],
+      "exact_commit_match": true
+    },
+    {
+      "module": "lemmas.FreeComponentF2f3.Ambient",
+      "git_blob": "63b1ec22693f8dc9f8469a5ff2fe77aadceca80a",
+      "sha256": "57ad44db1edd9a40336dec8573690385f32b9b5ffd8942d488403cdeba40b4ca",
+      "owned": true,
+      "imports": [
+        "CanonicalR1",
+        "SplitForestCancellation"
+      ],
+      "exact_commit_match": true
+    },
+    {
+      "module": "lemmas.FreeComponentF2f3.Assembly",
+      "git_blob": "e22a1d8acaaea22952dde5783a6e86b0be49be24",
+      "sha256": "3f6027318ebaa7914749ba5e609284403af0432a2ece51b922ca94ecb5d895c1",
+      "owned": true,
+      "imports": [
+        "lemmas.FreeComponentF2f3.Supply",
+        "lemmas.FreeComponentF2f3.Ambient"
+      ],
+      "exact_commit_match": true
+    }
+  ],
+  "public_theorems": 47,
+  "public_definitions_and_constructors": 9,
+  "explicit_contract_examples": 58,
+  "signature_sha256": "a7d4a739ed757b3275a8138039e0bbf25e789d34377dada6f1636099662a09ba",
+  "all_source_bytes_match_immutable_commit": true,
+  "all_owned_source_bytes_match_repair_review": true,
+  "all_original_dependencies_byte_exact_from_claim": true,
+  "exact_public_theorem_contract_inventory": true,
+  "constructor_contracts_present": [
+    "FreeComponentF2f3.component",
+    "FreeComponentF2f3.actualForest"
+  ],
+  "verifier_inventory_dependencies_workflow_unchanged_from_development": true,
+  "driver_sha256": "507b7ef76e09063936f85692bc7ff79816a19756207d1ba0888cc2e4e3dbc135",
+  "workflow_sha256": "c03ec0f7ea2548e3dce1d125c3b95f7eaddc9d378de3b9238ce59cb2739c3d99",
+  "canonical_commit": "53bf711a4b57effd9b55e65033a669350c8a3fb5",
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "stock_verdict": null,
+  "remaining": "Activation commit readback and actual hosted strict/type/axiom/native-kernel final receipt."
+}

@@ -159,7 +159,7 @@ def main():
                 if stdout!='replaying '+name+'\n':raise ValueError('unexpected kernel replay output '+name)
             names=[n for m in manifest['modules'] if m['owned'] for n in m['audited_declarations']]
             if len(names)!=len(set(names)):raise ValueError('duplicate audited declaration')
-            audit=''.join('import '+m+'\n' for m in manifest['roots'])+'\n'+''.join('#print axioms '+n+'\n' for n in names)
+            audit=''.join('import '+m+'\n' for m in manifest['roots'])+'\n/-! Allowed-axiom audit for the physical-component packet. -/\n'+''.join('#print axioms '+n+'\n' for n in names)
             (stage/'Axioms.lean').write_text(audit);(saved/'Axioms.lean').write_text(audit)
             _,stdout=run('axioms',strict+['Axioms.lean'])
             pattern=re.compile(r"'([^']+)'\s+(?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",re.S);found={}
