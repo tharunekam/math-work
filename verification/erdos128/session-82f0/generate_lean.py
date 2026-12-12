@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 
@@ -123,6 +124,22 @@ namespace E128Session82f0
 '''
 
 
+def mark_implicit_leaf_premises(source):
+    """Retain the complete facet context, marking intentionally implicit names.
+
+    Positivity searches the local context without naming each premise. A leaf
+    need not use every facet, although positional dispatch supplies all of them.
+    Prefix only names absent from the proof text; never change a premise type
+    or an explicitly referenced identifier.
+    """
+    signature, separator, body = source.partition(' : Good w := by\n')
+    assert separator, 'expected the generated leaf theorem boundary'
+    for name in re.findall(r'^\s+\((h\d+) : 0 ≤ ', signature, re.MULTILINE):
+        if not re.search(r'\b' + re.escape(name) + r'\b', body):
+            signature = re.sub(r'\b' + re.escape(name) + r'\b', '_' + name, signature)
+    return signature + separator + body
+
+
 def generate(packet, out):
     alpha = F(packet['alpha'])
     assert F(71, 200) < alpha <= F(2, 5), 'require a genuinely new threshold'
@@ -217,7 +234,7 @@ def generate(packet, out):
                       f'    lt_of_not_ge (fun h => fail ⟨_, cap{k}, mass{k}, h⟩)']
         lines += ['  linarith only [average, ' + ', '.join(f'bad{k}' for k in range(len(takes))) + ']',
                   f'#print axioms cell{tag}', 'end E128Session82f0', '']
-        files[f'D1Cell{tag}.lean'] = '\n'.join(lines)
+        files[f'D1Cell{tag}.lean'] = mark_implicit_leaf_premises('\n'.join(lines))
 
     lines = [f'import E128Session82f0.D1Cell{i:03d}' for i in range(len(leaves))] + [HEADER]
     lines += ['theorem certified_sparse (w : W) (hw : ∀ i, 0 ≤ w i)']
