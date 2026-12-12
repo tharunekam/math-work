@@ -854,3 +854,8 @@ Generation eight renewed at d7ab1991a0939b68b950d3f13ac98f05f68f204e, authoritat
 ## December 12 rank-20 full-partition retune
 
 [Proof and invocation](computations/higher-rank-link-extension/occupancy-multiset-overlap-fibre-retune-rank20-20261212.md), [exact receipt](computations/higher-rank-link-extension/occupancy-multiset-overlap-fibre-retune-rank20-20261212-receipt.json). Ten directed exact evaluations with fixed construction data, both prior baselines reproduced: d(25,20)>=999454502005437694100401491355/10^30 at q=345 and d(26,20)>=999849037064019315312745870739/10^30 at q=385. 3,006,690 overlap interval evaluations. No global optimum or root proof; gap-six best at upper grid endpoint. Existing nested checkpoint metadata restored after earlier synchronization overwrote it; foreground source blob was never modified.
+
+
+## December 12 fine rank-20 gap-six retune
+
+[Proof](computations/higher-rank-link-extension/occupancy-multiset-overlap-fibre-retune-rank20-fine-20261212.md), [receipt](computations/higher-rank-link-extension/occupancy-multiset-overlap-fibre-retune-rank20-fine-20261212-receipt.json). Exact BigInt replay: six q values, 2124120 overlap interval evaluations, q=385 baseline reproduced, q=387 best among tested points and better than both adjacent q. d(26,20)>=999849038065032834658899505644/10^30, gain 1001013519346153634905/10^30. No global optimum or new native credit. Generation-eight registry 4cb746c41e7fb449e6fdb93e686a383b8522c21a, revision 6534, expires 2026-12-12T16:20:00Z. Root IN_PROGRESS; foreground untouched.
