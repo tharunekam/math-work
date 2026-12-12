@@ -1,0 +1,7 @@
+# Tangent trace native repair
+
+Source-bound run [48928341551](https://github.com/tharunekam/math-work/actions/runs/48928341551/job/150484197414) at ca7ca1dcddcbaa9a009ecb9599299e49d8a40bca reached W863TangentTracePeriods and failed on lines 57 and 73. 119 preceding strict module pass records were observed; the dependent chart-trace module was not reached. No theorem credit.
+
+The affine coordinate expression in the extension agreement was displayed as a lambda, so rewriting by affine_bary did not match. Explicitly type the agreement as G (affine (bary y hy)) = s (bary y hy), then use affine_bary. This proves G(y) lies in X on the interior neighborhood. The Finsupp.sum summand appeared as an applied lambda; use change to expose the scalar times simplexPeriod before applying simplex_period_eq. These repairs preserve all statements and the mathematical argument: equal tangent traces yield equal integrands a.e. on each simplex; linear summation gives chain period equality. No smoothness or closedness assumptions were added.
+
+Old blob 311f647ac58607ca7b5566c6fcd3e8dcc8f67249; repaired candidate 4d2a7e638cd76e7e55189297336381b3d5774eb9. Strict native replay required. Artifact 16597172500 metadata and extracted command records are archived; independent ZIP replay remains outstanding. W390 archived signed landing and canonical proof agree; H2 canonical proof absent with existing publisher intake, no duplicate filing. Neither checker nor manifest changed.

@@ -53,7 +53,7 @@ theorem simplex_period_eq {n d j : ℕ} {X : Set (HSpace n)}
   intro u hu
   refine equal_on_param hX h ((hG 1).differentiable one_ne_zero u) ?_ axis
   filter_upwards [mem_interior_iff_mem_nhds.mp hu] with y hy
-  have he := agree (bary y hy)
+  have he : G (affine (bary y hy)) = s (bary y hy) := agree (bary y hy)
   rw [affine_bary] at he
   rw [he]
   exact inside (bary y hy)
@@ -70,6 +70,7 @@ theorem period_eq {n d j : ℕ} {X : Set (HSpace n)}
   apply Finset.sum_congr rfl
   intro s hs
   have hn := Finsupp.mem_support_iff.mp hs
+  change (c s : ℂ) * simplexPeriod form s = (c s : ℂ) * simplexPeriod other s
   rw [simplex_period_eq hX h s (inside s hn) (smooth s hn)]
 
 end W863TangentTracePeriods
