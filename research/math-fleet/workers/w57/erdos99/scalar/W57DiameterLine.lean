@@ -58,7 +58,7 @@ theorem coefficient_budget (D p r : ℝ) (hD : 160 ≤ D)
   have hcoef : p + 4 / r ≤ (22 / 7 : ℝ) + 400 / 173 := by linarith
   calc
     (p + 4 / r) * D + 2 ≤ ((22 / 7 : ℝ) + 400 / 173) * D + 2 :=
-      add_le_add_right (mul_le_mul_of_nonneg_right hcoef hd) 2
+      by linarith [mul_le_mul_of_nonneg_right hcoef hd]
     _ < (11 / 2) * D := by linarith
 
 end W57.DiameterLine
