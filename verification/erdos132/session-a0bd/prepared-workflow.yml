@@ -1,0 +1,95 @@
+name: E132 eight-site exact stock replay a0bd
+on:
+  push:
+    branches: [swarm/problem-erdos-132.R1.H1.R2.H3.R1.H2.R1.H1]
+    paths:
+      - .github/workflows/erdos132-eight-a0bd.yml
+      - verification/erdos132/session-a0bd/check.py
+      - lemmas/erdos132-session-a0bd/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: erdos132-eight-a0bd
+  cancel-in-progress: false
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      PACKET: verification/erdos132/session-a0bd
+      CANONICAL: aed6d05bc9a371117f7e354194ef9cb0a144dc64
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    steps:
+      - name: Read the exact owned source and checker driver
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            lemmas/erdos132-session-a0bd
+            verification/erdos132/session-a0bd
+      - name: Read the unchanged pinned upstream checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+      - name: Authenticate the four-space repair and create the clean single-file candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "evidence/$PACKET/check.py" prepare
+      - name: Read pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install the authenticated stock Lean compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fL --retry 3 --retry-delay 5 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/stock-lean"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP/stock-lean"
+          toolchain="$RUNNER_TEMP/stock-lean/lean-4.33.1-linux/bin"
+          echo "$toolchain" >> "$GITHUB_PATH"
+          export PATH="$toolchain:$PATH"
+          lean --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          rm "$archive"
+      - name: Recover and authenticate pinned Mathlib dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          for attempt in 1 2 3; do
+            if lake exe cache get > "$GITHUB_WORKSPACE/results/mathlib-cache.log" 2>&1; then break; fi
+            if [ "$attempt" = 3 ]; then cat "$GITHUB_WORKSPACE/results/mathlib-cache.log"; exit 1; fi
+          done
+          cd "$GITHUB_WORKSPACE"
+          python3 -I "evidence/$PACKET/check.py" environment
+      - name: Require accepted stock verdict and clean standalone diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "evidence/$PACKET/check.py" verify --candidate eight
+      - name: Preserve complete source-bound receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos132-eight-stock-a0bd-${{ github.run_id }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30

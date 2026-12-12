@@ -1,0 +1,93 @@
+{
+  "name": "eight",
+  "source_commit": "0027ef131f92159da621665ce71fe6901e9f1391",
+  "source_checkout": "evidence",
+  "source_path": "research/math-fleet/workers/w9061638/submission/proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean",
+  "target_path": "proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean",
+  "sha256": "2aeaf8b3d707b37d3cd68b1b1c5ca243be96fb317eac007aed4caf021f041478",
+  "standalone": "OMAStandaloneEight.lean",
+  "canonical_commit": "1ba0b356271ced364d1fd854d35acab288be4bbb",
+  "workflow_commit": "f737ee7e682105cf2f7061553b4db76638dcc5b0",
+  "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "official": {
+    "command": [
+      "bash",
+      "tools/check.sh",
+      "proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean",
+      "/Users/runner/work/math-work/math-work/results/eight/verdict-1.json"
+    ],
+    "cwd": "/Users/runner/work/math-work/math-work/checker",
+    "started_at": "2026-12-09T20:23:58.806297+00:00",
+    "finished_at": "2026-12-09T20:45:31.499349+00:00",
+    "exit_status": 1,
+    "stdout": "official-1.stdout",
+    "stderr": "official-1.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": {
+      "OMA_FC": "/Users/runner/work/math-work/math-work/formal",
+      "OMA_CHECK_GIT_SOURCE": "1"
+    }
+  },
+  "official_attempts": [
+    {
+      "command": {
+        "command": [
+          "bash",
+          "tools/check.sh",
+          "proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean",
+          "/Users/runner/work/math-work/math-work/results/eight/verdict-1.json"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/checker",
+        "started_at": "2026-12-09T20:23:58.806297+00:00",
+        "finished_at": "2026-12-09T20:45:31.499349+00:00",
+        "exit_status": 1,
+        "stdout": "official-1.stdout",
+        "stderr": "official-1.stderr",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "environment": {
+          "OMA_FC": "/Users/runner/work/math-work/math-work/formal",
+          "OMA_CHECK_GIT_SOURCE": "1"
+        }
+      },
+      "verdict": {
+        "file": "proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean",
+        "type": "step",
+        "problem": "erdos-132.R1.H1.R2.H3.R1.H2.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_erdos_132_R1_H1_R2_H3_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_erdos_132_R1_H1_R2_H3_R1_H2_R1.H1",
+        "prerequisite": "reductions/erdos-132.R1.H1.R2.H3.R1.H2.R1.lean",
+        "needsReduction": "erdos-132.R1.H1.R2.H3.R1.H2.R1",
+        "verdict": "rejected",
+        "reason": "does not compile",
+        "log": "OMASubmission_46422.lean:7017:11: error: Application type mismatch: The argument\n  sqDist a c\nhas type\n  ℝ\nbut is expected to have type\n  Graph ?m.8 ?m.9\nin the application\n  Graph.IsSpanningSubgraph (sqDist a c)\nOMASubmission_46422.lean:7017:41: error: Application type mismatch: The argument\n  sqDist b c\nhas type\n  ℝ\nbut is expected to have type\n  Graph ?m.11 ?m.12\nin the application\n  Graph.IsSpanningSubgraph (sqDist b c)\nOMASubmission_46422.lean:7018:11: error: Application type mismatch: The argument\n  sqDist a d\nhas type\n  ℝ\nbut is expected to have type\n  Graph ?m.14 ?m.15\nin the application\n  Graph.IsSpanningSubgraph (sqDist a d)\nOMASubmission_46422.lean:7018:41: error: Application type mismatch: The argument\n  sqDist b d\nhas type\n  ℝ\nbut is expected to have type\n  Graph ?m.17 ?m.18\nin the application\n  Graph.IsSpanningSubgraph (sqDist b d)\nOMASubmission_46422.lean:7017:23: error: Function expected at\n  qDist\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  a\n\nHint: The identifier `qDist` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\nOMASubmission_46422.lean:7017:53: error: Function expected at\n  qDist\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  a\n\nHint: The identifier `qDist` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\nOMASubmission_46422.lean:7018:23: error: Function expected at\n  qDist\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  a\n\nHint: The identifier `qDist` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\nOMASubmission_46422.lean:7018:53: error: Function expected at\n  qDist\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  a\n\nHint: The identifier `qDist` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\nOMASubmission_46422.lean:7085:10: error: Unknown identifier `opposite_sides`\nOMASubmission_46422.lean:7086:4: error: No goals to be solved\nOMA_AUDIT_faec8dd45fdaad5b077d07263a285713\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+      }
+    }
+  ],
+  "import_warmups": [],
+  "verdict": {
+    "file": "proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean",
+    "type": "step",
+    "problem": "erdos-132.R1.H1.R2.H3.R1.H2.R1.H1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_erdos_132_R1_H1_R2_H3_R1_H2_R1",
+    "errors": [],
+    "target": "OMA.R_erdos_132_R1_H1_R2_H3_R1_H2_R1.H1",
+    "prerequisite": "reductions/erdos-132.R1.H1.R2.H3.R1.H2.R1.lean",
+    "needsReduction": "erdos-132.R1.H1.R2.H3.R1.H2.R1",
+    "verdict": "rejected",
+    "reason": "does not compile",
+    "log": "OMASubmission_46422.lean:7017:11: error: Application type mismatch: The argument\n  sqDist a c\nhas type\n  ℝ\nbut is expected to have type\n  Graph ?m.8 ?m.9\nin the application\n  Graph.IsSpanningSubgraph (sqDist a c)\nOMASubmission_46422.lean:7017:41: error: Application type mismatch: The argument\n  sqDist b c\nhas type\n  ℝ\nbut is expected to have type\n  Graph ?m.11 ?m.12\nin the application\n  Graph.IsSpanningSubgraph (sqDist b c)\nOMASubmission_46422.lean:7018:11: error: Application type mismatch: The argument\n  sqDist a d\nhas type\n  ℝ\nbut is expected to have type\n  Graph ?m.14 ?m.15\nin the application\n  Graph.IsSpanningSubgraph (sqDist a d)\nOMASubmission_46422.lean:7018:41: error: Application type mismatch: The argument\n  sqDist b d\nhas type\n  ℝ\nbut is expected to have type\n  Graph ?m.17 ?m.18\nin the application\n  Graph.IsSpanningSubgraph (sqDist b d)\nOMASubmission_46422.lean:7017:23: error: Function expected at\n  qDist\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  a\n\nHint: The identifier `qDist` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\nOMASubmission_46422.lean:7017:53: error: Function expected at\n  qDist\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  a\n\nHint: The identifier `qDist` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\nOMASubmission_46422.lean:7018:23: error: Function expected at\n  qDist\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  a\n\nHint: The identifier `qDist` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\nOMASubmission_46422.lean:7018:53: error: Function expected at\n  qDist\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  a\n\nHint: The identifier `qDist` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\nOMASubmission_46422.lean:7085:10: error: Unknown identifier `opposite_sides`\nOMASubmission_46422.lean:7086:4: error: No goals to be solved\nOMA_AUDIT_faec8dd45fdaad5b077d07263a285713\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+  },
+  "accepted": false,
+  "clean_diagnostics": false
+}
