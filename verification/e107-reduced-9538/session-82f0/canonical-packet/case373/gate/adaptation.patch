@@ -1,0 +1,359 @@
+--- baseline/check.py
++++ check.py
+@@ -1,4 +1,4 @@
+-"""Check the genuine E107 root -> quadrant -> intermediate -> case255 leaf with unchanged stock tools.
++"""Check the genuine E107 root -> quadrant -> intermediate -> case373 leaf with unchanged stock tools.
+ 
+ The four source stages are introduced sequentially. A separate native
+ layer recompiles their exact source bytes strictly and replays their objects
+@@ -87,7 +87,7 @@
+     output.mkdir(parents=True, exist_ok=True)
+     began = time.monotonic()
+     summary = {
+-        "schema": "e107-case255-stock-native-receipt-v1",
++        "schema": "e107-case373-stock-native-receipt-v1",
+         "session": request["session"], "scope": request["scope"],
+         "complete": False, "stock_sequence_accepted": False,
+         "strict_native_sequence_accepted": False, "failure": None,
+@@ -215,7 +215,7 @@
+ 
+     save()
+     try:
+-        need(request["schema"] == "e107-case255-stock-native-v1" and request["enabled"] is True,
++        need(request["schema"] == "e107-case373-stock-native-v1" and request["enabled"] is True,
+              "Request is not a reviewed enabled E107 gate")
+         need(request["session"] == "sess-20261211-2255-82f0", "Wrong owning session")
+         need(request["execution"] == {
+@@ -458,7 +458,7 @@
+              and all(NAME.fullmatch(n) for n in audit["axiom_names"]), "Wrong public audit inventory")
+         need(len(audit["examples"]) == 4, "Wrong exact-type audit inventory")
+         lines = ["import " + stages[3]["module"], "",
+-                 "/-! Exact canonical root, quadrant, intermediate, and case255 leaf contracts. -/", ""]
++                 "/-! Exact canonical root, quadrant, intermediate, and case373 leaf contracts. -/", ""]
+         lines.extend("example : " + row["type"] + " := " + row["term"] for row in audit["examples"])
+         lines.append("")
+         for name in audit["axiom_names"]:
+@@ -500,7 +500,7 @@
+         need(set(git(formal, "diff", "--name-only", "HEAD", "--").splitlines()) <= {"lakefile.toml"},
+              "Original Formal Conjectures source changed")
+         summary.update(complete=True, strict_native_sequence_accepted=True,
+-                       result="Exact Case255 root/quadrant/intermediate reductions and singleton leaf accepted locally by unchanged stock checker and separate strict compiler/kernel gates; other range premises remain explicit")
++                       result="Exact Case373 root/quadrant/intermediate reductions and three-case leaf accepted locally by unchanged stock checker and separate strict compiler/kernel gates; other range premises remain explicit")
+         print(json.dumps({"complete": True, "stock_stages": ["root", "quadrant", "intermediate", "leaf"],
+                           "native_modules": 5, "public_axiom_reports": 8,
+                           "root_problem_proved": False}), flush=True)
+--- baseline/request.json
++++ request.json
+@@ -1,9 +1,9 @@
+ {
+-  "schema": "e107-case255-stock-native-v1",
++  "schema": "e107-case373-stock-native-v1",
+   "enabled": true,
+   "session": "sess-20261211-2255-82f0",
+-  "claim_commit": "93bae7564d89d4fcd2f2977207dbe070b4e219d4",
+-  "scope": "Exact Case255 genuine canonical four-stage chain: root range reduction, [0,256) quadrant reduction, [163,256) intermediate reduction, and the [255,256) leaf. Only case255 is closed; the other ancestor premises remain explicit. This is not the complete52-file/990-case packet or full problem.",
++  "claim_commit": "4ef5ed8f2cc297a157873d01b5d00059ccdeac55",
++  "scope": "Exact Case373 genuine canonical four-stage chain: root range reduction, [256,512) quadrant reduction, [366,376) intermediate reduction, and the [373,376) leaf. Only cases373,374,375 are closed; the other ancestor premises remain explicit. This is not the complete52-file/990-case packet or full problem.",
+   "upstream": {
+     "repository": "lefttosolve2/open-math-agents",
+     "commit": "e1153699066dbbc514af8075a7af96bf1d6ac733",
+@@ -583,90 +583,90 @@
+     },
+     {
+       "id": "quadrant",
+-      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.lean",
+-      "source_path": "lemmas/E107Session82f0/PacketSmoke/Case255/Quadrant.lean",
+-      "bytes": 98878,
+-      "git_blob": "d8483ae13e19939a6d98ea32edf62972482128d3",
+-      "sha256": "4c340ec18eed26433b2c1cfd0bc637bac828cf9c5afe58f1b67f888e01236f47",
+-      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2",
++      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.lean",
++      "source_path": "lemmas/E107Session82f0/PacketSmoke/Case373/Quadrant.lean",
++      "bytes": 99130,
++      "git_blob": "33b38ef549824f412fa504da77437af53cb1b577",
++      "sha256": "515a5c39f306e3d02c6e28c15a724c78b9970126afb724c20f0b3b988e188386",
++      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2",
+       "imports": [
+         "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2"
+       ],
+-      "hypothesis_count": 2,
++      "hypothesis_count": 4,
+       "expected": {
+         "type": "reduction",
+-        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2",
+-        "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.main",
++        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2",
++        "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main",
+         "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2",
+-        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1",
++        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2",
+         "verdict": "accepted",
+         "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+-        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2"
++        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2"
+       }
+     },
+     {
+       "id": "intermediate",
+-      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H2.R1.lean",
+-      "source_path": "lemmas/E107Session82f0/PacketSmoke/Case255/Intermediate.lean",
++      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H2.R1.lean",
++      "source_path": "lemmas/E107Session82f0/PacketSmoke/Case373/Intermediate.lean",
+       "bytes": 98872,
+-      "git_blob": "69832bf307d641eeecd6dc79139328c9945ac3ae",
+-      "sha256": "c08e061807db83911cc7b5e4e28be4c17ebe4cb711139fa395bd74e3aa1d197e",
+-      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1",
++      "git_blob": "1e0d087ef8c5ad0312ecdeef4da90c7ea6b12040",
++      "sha256": "6afc58b4d4b55da7d2bad369bf4dd1e49a19269afde61febdbeb7302c1e2cf4f",
++      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1",
+       "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2"
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2"
+       ],
+       "hypothesis_count": 3,
+       "expected": {
+         "type": "reduction",
+-        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H2.R1",
+-        "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.main",
+-        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2",
+-        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.H2",
++        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H2.R1",
++        "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.main",
++        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2",
++        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2",
+         "verdict": "accepted",
+         "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+-        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1"
++        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1"
+       }
+     },
+     {
+       "id": "leaf",
+-      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H2.R1.H3.lean",
+-      "source_path": "lemmas/E107Session82f0/PacketSmoke/Case255/Leaf.lean",
+-      "bytes": 4056,
+-      "git_blob": "d356df1cf3181c96a4fe20ac26b86b3c89030d8d",
+-      "sha256": "4f1b2a558bcef73bea8f8cc6dfc2b4d72c3d5dcecbfeb0152f7c831674df879f",
+-      "module": "E107Case255Leaf82f0",
++      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H2.R1.H3.lean",
++      "source_path": "lemmas/E107Session82f0/PacketSmoke/Case373/Leaf.lean",
++      "bytes": 463602,
++      "git_blob": "493a034863aca7f1008ce5f3965c711158ab1c56",
++      "sha256": "36743a90d34295d2f0fa1fe9b1b1cdd4fccd6c1399b2b74a300aaf1fa978e9b2",
++      "module": "E107Case373Leaf82f0",
+       "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1"
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1"
+       ],
+       "hypothesis_count": 0,
+       "expected": {
+         "type": "step",
+-        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H2.R1.H3",
++        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H2.R1.H3",
+         "theorem": "OMA.solution",
+-        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1",
+-        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H3",
++        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1",
++        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H3",
+         "verdict": "accepted",
+         "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+       }
+     }
+   ],
+   "audit": {
+-    "module": "E107Case255Audit82f0",
++    "module": "E107Case373Audit82f0",
+     "examples": [
+       {
+         "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2",
+         "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main"
+       },
+       {
+-        "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1",
+-        "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.main"
+-      },
+-      {
+-        "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.H2",
+-        "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.main"
+-      },
+-      {
+-        "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H3",
++        "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2",
++        "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main"
++      },
++      {
++        "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2",
++        "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.main"
++      },
++      {
++        "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H3",
+         "term": "OMA.solution"
+       }
+     ],
+@@ -676,8 +676,8 @@
+       "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_start",
+       "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_extend",
+       "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_finalize",
+-      "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.main",
+-      "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.main",
++      "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main",
++      "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.main",
+       "OMA.solution"
+     ]
+   },
+@@ -701,7 +701,7 @@
+       "--json"
+     ]
+   },
+-  "workflow_path": ".github/workflows/e107-packet-case255-82f0.yml",
++  "workflow_path": ".github/workflows/e107-packet-case373-82f0.yml",
+   "provenance": {
+     "original_accepted_root_blob": "a886cd9b3bd214dbc45461a2d125921943bc177d",
+     "original_accepted_root_sha256": "0b7a5bee434d46ccdf614e83a20e36f368a5b49abaf551540556b6de75570a39",
+@@ -754,6 +754,52 @@
+       "complete_990_scope_claimed": false,
+       "registered_H2_proved": false,
+       "publication_scope_claimed": false
++    },
++    "case373_chain": {
++      "session": "sess-20261211-2255-82f0",
++      "claim_commit": "4ef5ed8f2cc297a157873d01b5d00059ccdeac55",
++      "baseline_case255_checkpoint": "9f7e98d2100c42d11d0a9d4808d77d4e8ab890b7",
++      "baseline_case255_driver_sha256": "e9bea0a07764780b85854a32551d74aed32fd4b46ad42f35c4a94c93656931e6",
++      "baseline_case255_request_sha256": "ab75bda134a7c84eadb2f94734573efd190ff629e23cea8e2875e14f83810316",
++      "baseline_case255_workflow_sha256": "4d7969dca631e29cb9a7fae72fe04e98136dfff6440a4762fa2f2b2e66156957",
++      "case255_worker": "e18f03d7f0dd441784fff76e864e0a0c4126fc1f",
++      "case255_run": 48941261611,
++      "case255_gates_must_be_authenticated_before_activation": true,
++      "case255_acceptance_claimed_by_this_request": false,
++      "root_source_read_only": true,
++      "prototype_acceptance": {
++        "status": "AUTHENTICATED_PASS",
++        "audit_sha256": "7e504b04b396b9bbd3531932cb7ef30bac3c10589d2f04cf5630dff0c0a2d477",
++        "stock_checks": 3,
++        "strict_compiler_fresh_kernel_pairs": 4,
++        "public_type_examples": 3,
++        "ordered_axiom_reports": 7,
++        "audit_assertions": 1855
++      },
++      "full_packet_source_snapshot": "b6e1c930043bbd5dbd883a7db46735e5ce6b2135",
++      "full_packet_original_owner": "sess-20261211-2304-n2xr",
++      "original_source_manifest_sha256": "d7aa54f2ded720e4b9a18b2f5042006c090507c97bbfa52a674ae83ff45aa1b6",
++      "case373_preflight_report_sha256": "a5c92d0caafd7412fcc2d57708304254a6dd2204a057ef6f6e8ffec38afdc5a8",
++      "source_change": "Only the three descendant leading credit-block markers gain !; root and every mathematical/source-credit byte otherwise remain unchanged.",
++      "closed_case_interval": [
++        373,
++        376
++      ],
++      "closed_case_indices": [
++        373,
++        374,
++        375
++      ],
++      "source_trace_inventory": {
++        "trace_extend": 68,
++        "trace_finalize": 3,
++        "decide_kernel_goals": 71,
++        "trace_words": 2119,
++        "packed_table_chunks": 35
++      },
++      "complete_990_scope_claimed": false,
++      "registered_H2_proved": false,
++      "publication_scope_claimed": false
+     }
+   }
+ }
+--- baseline/e107-packet-case255-82f0.yml
++++ e107-packet-case373-82f0.yml
+@@ -1,24 +1,24 @@
+-name: E107 Case255 genuine canonical four-stage chain 82f0
++name: E107 Case373 genuine canonical four-stage chain 82f0
+ on:
+   push:
+     branches: ['swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2']
+     paths:
+-      - 'verification/e107-reduced-9538/session-82f0/canonical-packet/case255/gate/check.py'
+-      - 'verification/e107-reduced-9538/session-82f0/canonical-packet/case255/gate/request.json'
+-      - '.github/workflows/e107-packet-case255-82f0.yml'
++      - 'verification/e107-reduced-9538/session-82f0/canonical-packet/case373/gate/check.py'
++      - 'verification/e107-reduced-9538/session-82f0/canonical-packet/case373/gate/request.json'
++      - '.github/workflows/e107-packet-case373-82f0.yml'
+       - 'lemmas/E107Session82f0/Prototype/Root.lean'
+-      - 'lemmas/E107Session82f0/PacketSmoke/Case255/Quadrant.lean'
+-      - 'lemmas/E107Session82f0/PacketSmoke/Case255/Intermediate.lean'
+-      - 'lemmas/E107Session82f0/PacketSmoke/Case255/Leaf.lean'
++      - 'lemmas/E107Session82f0/PacketSmoke/Case373/Quadrant.lean'
++      - 'lemmas/E107Session82f0/PacketSmoke/Case373/Intermediate.lean'
++      - 'lemmas/E107Session82f0/PacketSmoke/Case373/Leaf.lean'
+ permissions:
+   contents: read
+ jobs:
+   canonical:
+-    name: case255-stock-and-native
++    name: case373-stock-and-native
+     runs-on: ubuntu-24.04
+     timeout-minutes: 335
+     env:
+-      DRIVER: verification/e107-reduced-9538/session-82f0/canonical-packet/case255/gate
++      DRIVER: verification/e107-reduced-9538/session-82f0/canonical-packet/case373/gate
+       LEAN_NUM_THREADS: '1'
+       MALLOC_ARENA_MAX: '1'
+     steps:
+@@ -28,11 +28,11 @@
+           set -euo pipefail
+           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+           mkdir -p "$RUNNER_TEMP/result/setup"
+-          test ! -e "$RUNNER_TEMP/e107-packet-case255-82f0.swap"
+-          sudo fallocate -l 16G "$RUNNER_TEMP/e107-packet-case255-82f0.swap"
+-          sudo chmod 600 "$RUNNER_TEMP/e107-packet-case255-82f0.swap"
+-          sudo mkswap "$RUNNER_TEMP/e107-packet-case255-82f0.swap"
+-          sudo swapon "$RUNNER_TEMP/e107-packet-case255-82f0.swap"
++          test ! -e "$RUNNER_TEMP/e107-packet-case373-82f0.swap"
++          sudo fallocate -l 16G "$RUNNER_TEMP/e107-packet-case373-82f0.swap"
++          sudo chmod 600 "$RUNNER_TEMP/e107-packet-case373-82f0.swap"
++          sudo mkswap "$RUNNER_TEMP/e107-packet-case373-82f0.swap"
++          sudo swapon "$RUNNER_TEMP/e107-packet-case373-82f0.swap"
+           free -h | tee "$RUNNER_TEMP/result/setup/memory.txt"
+           df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/result/setup/disk.txt"
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+@@ -41,15 +41,15 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /verification/e107-reduced-9538/session-82f0/canonical-packet/case255/gate/
++            /verification/e107-reduced-9538/session-82f0/canonical-packet/case373/gate/
+             /lemmas/E107Session82f0/Prototype/Root.lean
+-            /lemmas/E107Session82f0/PacketSmoke/Case255/
+-            /.github/workflows/e107-packet-case255-82f0.yml
++            /lemmas/E107Session82f0/PacketSmoke/Case373/
++            /.github/workflows/e107-packet-case373-82f0.yml
+       - name: Preserve the actual workflow before setup
+         shell: bash
+         run: |
+           set -euo pipefail
+-          cp driver/.github/workflows/e107-packet-case255-82f0.yml "$RUNNER_TEMP/result/setup/workflow.yml"
++          cp driver/.github/workflows/e107-packet-case373-82f0.yml "$RUNNER_TEMP/result/setup/workflow.yml"
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+         with:
+           repository: lefttosolve2/open-math-agents
+@@ -94,7 +94,7 @@
+           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+           lean --version | tee "$RUNNER_TEMP/result/setup/lean-version.txt"
+           lake exe cache get > "$RUNNER_TEMP/result/setup/mathlib-cache.log" 2>&1 || { tail -80 "$RUNNER_TEMP/result/setup/mathlib-cache.log"; exit 1; }
+-      - name: Check the exact Case255 chain with both gates
++      - name: Check the exact Case373 chain with both gates
+         shell: bash
+         run: |
+           set -euo pipefail
+@@ -104,9 +104,9 @@
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: e107-packet-case255-82f0-${{ github.run_id }}-${{ github.run_attempt }}
++          name: e107-packet-case373-82f0-${{ github.run_id }}-${{ github.run_attempt }}
+           path: |
+             ${{ runner.temp }}/result/
+-            driver/verification/e107-reduced-9538/session-82f0/canonical-packet/case255/gate/
++            driver/verification/e107-reduced-9538/session-82f0/canonical-packet/case373/gate/
+           retention-days: 30
+           if-no-files-found: error

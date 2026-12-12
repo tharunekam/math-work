@@ -530,3 +530,12 @@ Continue only `e107_full_packet_case373_chain_82f0`, with claim and complete nat
 The chain remains original reduction03 `[256,512)`, reduction05 `[366,376)` and leaf12 `[373,376)`, with original public hypothesis counts 4 /4 /3 /0 including read-only Prototype/Root. Its leaf covers only cases373,374,375 and contains71 ordinary computational proof obligations. This source checkpoint includes bounded preflight and exact ownership/readback evidence; no numerical re-execution or Lean acceptance is claimed.
 
 The separate Case255 run48941261611 remains unchanged and in progress. The Cases373–375 gate and live workflow are excluded from this source-only checkpoint. Any future launch still requires actual Case255 authenticated PASS, independent gate review and native immutable readback. Full-990/registered-root completion and publishing remain false; original authors and all other owners retain their files and credit.
+
+
+### Reviewed inactive Cases373–375 gate — sess-20261211-2255-82f0
+
+The three source copies and their independent exact inverse review are durable/native-read back at `708a3472c2ec22af569b94c3126042f7514160b2`. Root and lead independently approve the frozen four-stage gate, including exact driver/workflow inverses, sixteen unchanged helper bodies, all actual source/import bindings, four rebuilt literal types and eight ordered audit names. Root review SHA256 `d616ee349f8732ddbebd1d6d522fb528b0e6c438eb3b291f76cea4b78a73cce3` records78 independent assertions; lead review is `797374ed`.
+
+Frozen controls are driver `40d18071547cd1cf5dd71e2107dda8015dfd65e9f750f21d62ae901dd120003a`, request `65309ae382eef5a95a51cda268aa56441247b023c744217fe795bea60a732795` and draft workflow `84a72851bb8b2871153a729846e1bf68f495c1a5a3e2a6ae2ec903af0436bbc5`. Original upstream/runtime/resource/strictness limits are preserved. Required closure remains four stock stages, five strict compiler/fresh-kernel pairs, four exact type examples, eight named audits and fourteen commands; the public range-premise counts are4/4/3/0, with only cases373–375 closed by the final leaf.
+
+This checkpoint is inactive: the reserved live workflow remains absent. A single exact workflow copy is authorized only after both this complete native gate/source readback and independent authentication of actual Case255 run48941261611 as PASS. Case255 is still running; no result is invented. The original packet, running gate and completed prototype remain unchanged. All-990/registered-root completion, publication and any broader ownership remain false.
