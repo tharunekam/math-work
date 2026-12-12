@@ -1,0 +1,113 @@
+name: "E1191 remote annular statistic l8f5"
+
+on:
+  push:
+    branches:
+      - swarm/problem-Erdos1191.erdos_1191.parts.i
+    paths:
+      - lemmas/RemoteAnnularPartitionL8f5.lean
+      - lemmas/RemoteAnnularWindowL8f5.lean
+      - lemmas/RemoteAnnularSecondMomentL8f5.lean
+      - verification/erdos1191/remote-annular/session-l8f5/check.py
+      - verification/erdos1191/remote-annular/session-l8f5/request.json
+      - verification/erdos1191/remote-annular/session-l8f5/ExpectedTypes.lean
+      - .github/workflows/e1191-remote-annular-l8f5.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e1191-remote-annular-l8f5-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: "Original endpoint finite annular bridge"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Record resources and prepare ephemeral runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          free -h
+          df -h .
+          sudo rm -rf /usr/local/lib/android /opt/ghc /usr/share/dotnet /opt/hostedtoolcache/CodeQL
+          available_ram_kib=$(awk '/MemTotal/ {print $2}' /proc/meminfo)
+          if [ "$available_ram_kib" -lt 12582912 ]; then
+            test ! -e /swapfile-e1191-l8f5
+            sudo fallocate -l 8G /swapfile-e1191-l8f5
+            sudo chmod 600 /swapfile-e1191-l8f5
+            sudo mkswap /swapfile-e1191-l8f5
+            sudo swapon /swapfile-e1191-l8f5
+          fi
+          free -h
+          df -h .
+
+      - name: Check out owned committed sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1191/remote-annular/session-l8f5/
+            /lemmas/RemoteAnnularPartitionL8f5.lean
+            /lemmas/RemoteAnnularWindowL8f5.lean
+            /lemmas/RemoteAnnularSecondMomentL8f5.lean
+            /.github/workflows/e1191-remote-annular-l8f5.yml
+
+      - name: Check out immutable W9061606 and c022 prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: b54398d401f3e68b4a8dcb278bc71edcbaba8a5c
+          path: baseline
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061606/h2-dyadic/EndpointTriangle.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/DyadicMass.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/EndpointScale.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/CodeEnergy.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/UniformCounts.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/prepare_weight_input.py
+            /lemmas/WeightedFiberCauchyC022.lean
+
+      - name: Check out immutable original W96 source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: c79b371afe7bc86f13d74b1bf77136a04864a9ab
+          path: w96
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean
+
+      - name: Check out pinned formal-conjectures toolchain
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - name: Authenticate and stage original and owned sources
+        run: python3 -I harness/verification/erdos1191/remote-annular/session-l8f5/check.py source
+
+      - name: Install exact official runtime and genuine Mathlib cache
+        run: python3 -I harness/verification/erdos1191/remote-annular/session-l8f5/check.py setup
+
+      - name: Strictly compile and independently replay all eleven modules
+        run: python3 -I harness/verification/erdos1191/remote-annular/session-l8f5/check.py check
+
+      - name: Save full success or failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1191-remote-annular-l8f5-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30

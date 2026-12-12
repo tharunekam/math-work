@@ -1,16 +1,90 @@
-# Actual remote annular second moment
+# E1191 remote annular statistic: exact-source verification
 
-Session: sess-20261211-2248-l8f5. Status: candidate complete on paper; native Lean and independent kernel verification PENDING. No registered H2/root or publication verdict is asserted.
+Session: `sess-20261211-2248-l8f5`.
 
-The three owned modules use the original W9061606 EndpointTriangle.markPrefix, EndpointScale.count, CodeEnergy.count_lower and UniformCounts.fixed_jumps, and c022's finite Cauchy inequality. They do not modify those definitions or assume the desired bin density.
+This packet checks one finite analytic bridge on the active E1191 branch. The
+new theorem derives a lower second moment for the original endpoint bins from
+the already stated two-sided bounded-mean assumptions. It does not prove the
+registered H2, its remaining isolation and weighted-statistic obligations, or
+the root conjecture. `official_checked` remains false and `stock_verdict`
+remains null. A successful run reports the actual strict compiler and separate
+kernel replay results for this research module chain.
 
-## Argument and exact constant
+## Source chain and credit
 
-1. A finite physical annulus (lo*H,hi*H] is the disjoint union of bins (i*H,(i+1)*H], lo <= i < hi. Summing cardinalities and applying the existing finite Cauchy inequality bounds its population squared by (hi-lo) times its bin second moment. Adjacent index windows telescope exactly, including repeated boundaries and an empty range.
-2. Under the original two-sided mean bounds, fixed_jumps gives a positive integer w and a threshold L with 2*count(j) < count(j+w). Let u=j+w and delta=count(u)-count(j). Then count(u) <= 2*delta. The original critical lower count at u-1 gives 4^(u-1) <=1042*m^2*u*count(u)^2. Multiplication by4 and the squared doubling inequality produce 4^u <=16672*m^2*u*delta^2.
-3. At any enclosing top >=u, the annular portion of markPrefix(4^top) has cardinality exactly delta. When k<=j, its bins have width4^k and indices [4^(j-k),4^(u-k)). Cauchy and hi-lo<=hi give delta^2<=4^(u-k)*Z_window. Replacing u by top and cancelling the positive factor4^(u-k) yields 4^k<=16672*m^2*top*Z_window.
-4. Choose R0=max L(J+1). For k<=r and R0<=r, sum n adjacent windows j=r+t*w in the same actual outer prefix with top=r+n*w. Exact telescoping yields n*4^k<=16672*m^2*top*Z, where Z is precisely the squared population sum over indices [4^(r-k),4^(top-k)). The case n=0 is retained. No m>0 assumption is required.
+The six historical endpoint modules are W9061606's `EndpointTriangle`,
+`DyadicMass`, `EndpointScale`, `W96WeightInput`, `CodeEnergy`, and
+`UniformCounts`. Five are copied byte for byte from math-work commit
+`b54398d401f3e68b4a8dcb278bc71edcbaba8a5c`. `W96WeightInput` is reproduced
+with the unchanged original `prepare_weight_input.py` at that commit and the
+exact W96 candidate from commit `c79b371afe7bc86f13d74b1bf77136a04864a9ab`.
+The original candidate, original extractor, and resulting 43,672-byte module
+are authenticated independently by SHA-256; both original inputs also match
+their committed Git blobs. The generated module must have SHA-256
+`09c45b123949af64bccfc762c69d0b3598a15ea455f779e13ea8b8003921c8c8`.
+These historical modules retain their original flat import names and bytes.
 
-ExpectedTypes.lean will independently restate all twelve new public interfaces, then print their recursive axiom dependencies and those of the two original critical theorems. The planned hosted check uses Lean4.33.1 commit819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Formal Conjectures9097e2f90e66d2f6244209cb1c07f7120d17ec53 and Mathlib0df444a360eaa60ab8c11dca51a86af692955474, with genuine immutable original source dependencies.
+The unchanged `lemmas.WeightedFiberCauchyC022` is credited to session
+`sess-20261210-0111-c022`. This session's three owned files are
+`RemoteAnnularPartitionL8f5`, `RemoteAnnularWindowL8f5`, and
+`RemoteAnnularSecondMomentL8f5`, imported under `lemmas.*`. Independent
+`ExpectedTypes.lean` examples restate the two finite definitions and all ten
+new theorem contracts. Its twelve ordered axiom reports cover every new
+public export, followed by `CodeEnergy.count_lower` and
+`UniformCounts.fixed_jumps` from the original mathematical dependency chain.
 
-Credits: preserve W96, W9061606,3727,6b31,4c82,e7c4,9c42,c022,7759,0366 and all previous authors. This finite remote second-moment estimate is separate from 0366's active low-annular proxy-mass scopes. Remaining numerical slack, the documented isolation exponent obstruction, the full H2 and the original problem remain open.
+`request.json` records every source byte count, SHA-256, Git blob, module
+name, revision and expected audit name. Owned files must match both the
+request and the actual hosted `GITHUB_SHA` checkout. The committed checker,
+request and workflow bytes are included in the artifact; an altered working
+copy is rejected. Original archives and source files are never edited.
+
+## Verification performed by the hosted workflow
+
+The workflow installs the official Lean 4.33.1 Linux release archive, checking
+its exact 570,405,234-byte size and SHA-256 before extraction. It verifies the
+hashes of the actual `lean`, `leanchecker`, and `lake` executables and binds
+formal-conjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`,
+Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`, the exact Lake
+manifest and all nine package revisions. It obtains the genuine Mathlib cache
+through that pinned installation. No previous candidate objects are reused.
+
+All eleven modules are compiled in dependency order with
+`--root=. -j1 -M12000 -DElab.async=false -DwarningAsError=true --json`.
+Every successful compile is followed by an independent `leanchecker -v`
+invocation for the same module. The compiler must emit only informational
+diagnostics; the checker must exit zero with the expected replay message.
+Every actual direct imported object and its `.olean*` companions are recorded
+by hash. Produced source and object files remain in the artifact.
+
+The input scan rejects admissions, newly declared axioms, native proof
+evaluation, unsafe implementations and explicit unchecked-declaration trust
+overrides. The twelve owned public names must match the fixed inventory.
+Final axiom reports must come from their exact source directives, in the
+expected fourteen-name order, with recursive dependencies contained in
+`propext`, `Classical.choice`, and `Quot.sound`. These checks supplement the
+actual compiler and independent kernel replay; they are not substitutes for
+them.
+
+The checker records the complete command, environment search path, UTC start,
+elapsed time, process exit, resource usage and raw stdout/stderr for every
+proof command. A failure records its traceback and preserves all preceding
+receipts; it cannot become a successful summary. `complete` changes to true
+only after all eleven compiles, all eleven kernel replays and the complete
+type/axiom audit pass. The final artifact manifest hashes every retained file.
+
+## Placement and current status
+
+Place `check.py`, `request.json`, this README and the independent
+`ExpectedTypes.lean` under
+`verification/erdos1191/remote-annular/session-l8f5/`. Place the three owned
+lemmas under `lemmas/`, and `workflow.yml` at
+`.github/workflows/e1191-remote-annular-l8f5.yml`. Push triggers are
+restricted to the three lemma files, checker, request, exact-type audit and
+workflow itself on
+`swarm/problem-Erdos1191.erdos_1191.parts.i`; manual dispatch is also enabled.
+
+This preparation checkpoint has only source, hash, Python-syntax and workflow
+structure checks. No local Lean runtime was available. A hosted receipt must
+be inspected before treating any new lemma as verified or changing its ledger
+status from claimed to proved.
