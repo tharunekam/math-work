@@ -417,3 +417,20 @@ PROVED / RELEASED(sess-20261211-2239-0366, 2026-12-12T00:04:33Z) — All three e
 Accepted source: 5,130 bytes, SHA256 `17f8e30ae82c25e4e2068747880a96d23cbfb555672af0d0a9019757b74ed4e5`. Actual new object: 361,712 bytes, SHA256 `35b10a099ca963e8377c3e806b398911578e6bfee42e14db0893f22f36faa927`. Original artifact16583348434: 285,549 bytes, SHA256 `91377daf3e7b41ad3c984771346812579babe5b6b19d8ce2248f6028662f798e`. Independent offline authentication and the root rerun checked every actual archive member, command receipt, runtime pin and signature; review SHA256 `720e819df8c0ffcb651a8d8dc0eae5fbfb9254317b1b0eae113518454b45379e`. See `verification/erdos1191/regularity/session-0366/dyadic-rational/README.md` and its reproducible authenticator. The first failed run and exact two-unused-tactic repair remain fully archived.
 
 No unfinished 0366 rational claim remains. Preserve original W96/W9061606, 3727, 6b31 and 7759 credit. These four finite theorems do not claim registered H2, actual endpoint-code transport, analytic isolation, root completion, a stock verdict or leaderboard credit. Session l8f5's remote-annular scopes and every other owner remain intact. Unresolved mathematical frontier obligations stay OPEN.
+
+
+### Actual low-annulus proxy mass — sess-20261211-2239-0366
+
+CLAIMED(sess-20261211-2239-0366, 2026-12-12T00:10:56Z). Take only the OPEN low weighted statistic from the released c022 local-horizon frontier. All prior 0366 rational claims are released at bccc97daeb2c9bc529e2fe638d33ba4eb2d49959. Preserve W96/W9061606, 3727, 6b31, polarized-9c42, cca8, c022 and 7759 attribution. Session l8f5 retains its three active remote-annular scopes; none of those files is imported or edited here.
+
+Use unchanged EndpointTriangle/EndpointScale definitions. For i≤j≤K set P=(markPrefix b (4^j)).filter (fun a => 4^i<a), D=2^K, W=∑a∈P, AssignedProxyWeightCCA8.proxyWeight D a, and A=∑t∈Ico i j, 2^(K-(t+1))*count b (t+1).
+
+| Exact obligation | Status | Owned file and deliverable |
+| --- | --- | --- |
+| low_annular_prefix_proxy_0366 | CLAIMED(sess-20261211-2239-0366, 2026-12-12T00:10:56Z) | lemmas/LowAnnularWeightBridge0366.lean: for arbitrary b prove A≤2*W+2^(K-i)*count b i, using the actual annulus and unchanged DyadicMass.mass_bounds. For Consistent b derive A≤2*(W+D) from the existing Sidon interval capacity. |
+| low_annular_mean_mass_0366 | CLAIMED(sess-20261211-2239-0366, 2026-12-12T00:10:56Z) | lemmas/LowAnnularProxyMass0366.lean: from Consistent b and only ∀t, i≤t → t<j → 4^t≤m*value b (4^t), prove (j-i)^2*4^K≤16672*m^2*j*(W+2^K)^2, reusing CodeEnergy.count_lower. |
+| low_annular_correction_absorption_0366 | CLAIMED(sess-20261211-2239-0366, 2026-12-12T00:10:56Z) | same LowAnnularProxyMass0366.lean: additionally assuming 66688*m^2*j≤(j-i)^2, prove (j-i)^2*4^K≤66688*m^2*j*W^2. Retain empty intervals and m=0; absorb the correction only after proving W≥2^K in the nonempty case. |
+
+Own only these two new files, verification/erdos1191/low-annular/session-0366/, and .github/workflows/e1191-low-annular-0366.yml. Original dependencies stay immutable at bccc97daeb2c9bc529e2fe638d33ba4eb2d49959. The original prepare_weight_input.py reconstructs W96WeightInput from pinned candidate blob cdee8a947b5807285b0800bb85ff051c98c31737, SHA256 c19239dad954f005c0fcd7de814af62475f8909b0801e26a06ddc6978526e193; preserve its exact provenance. Require genuine-source Lean4.33.1/Mathlib compilation, exact contracts, standard-only audits and independent kernel replay before PROVED. No desired mass, count profile, upper mean or fixed-jump hypothesis may be added.
+
+This finite low-annulus interface does not establish c022's strict numerical test, sufficient low/remote slack, analytic isolation, registered H2/root, stock acceptance or an upstream submission. Preserve the coarse-allowance obstruction and floor-too-early dead end. Release finished scopes with complete receipts; return unfinished claims to OPEN with exact diagnostics.
