@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 24,
   "previous_checkpoint": "395b5b0cb73eed372ba748ec10cc271466d57562",
-  "coordination": "G25 confirmed live under existing label at registry revision 6575, expiry 2026-12-12T21:30:12.892367Z; worker HEAD d32a30f49d539f75b1363310c7e23229312f1947 unchanged. Independent verification based on that HEAD. Integrate only by expected-SHA fast-forward, then request stock planner heartbeat.",
+  "coordination": "G25 stock heartbeat run 49025445494 succeeded, revision 6576, checkpoint 806bedcd3383e1a415062863eb402a69bdc17c9e, expiry 2026-12-12T22:28:32.201546Z. First verified branch integrated at a251f2d35469b5263509fc0b7f076ebde838cd75. Reflection extension on same verification branch to be integrated only against unchanged HEAD.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2644,7 +2644,17 @@
       "principal_audit_result_blob": "4a6a5f0af4f47c700f03de72583e79d0341ac61b",
       "principal_audit_source_sha256": "7782a581e336c7ab0e6e668377c566d245d216b892ed161bbbeea02203347e17",
       "principal_audit_result_sha256": "a1490ae11f296f722553e6507b56da33b0dea41d7d5b37afa99b6a49ab99add2",
-      "scope": "For square d=m², remove principal adjacency eigenvalue, U=lambda²-d, E=sum U², T=sum lambda U, B multiplicity of roots of mixed-sign irreducible factors. Exact dB>=2|T|-E+4d log(P/h)-7sqrt(NE), where P is positive integer norm numerator for one-sign factors except exact +/-m, h accounts for omitted irrational one-sign principal root only. H=max(1,D+m) bounds h. No principal-factor exception after correction. Uniform fixed-offset min-degree witnesses satisfy B/N>=2(1-rho)-beta+2alpha+4log(P)/N-O(d^(-1/2)), beta->2j+3/2. Thus at nearest band square-degree triangle-free regular graphs require >=1/2-o(1) mixed-sign-factor roots. Finite regular both bands m>=100 and triangle-edge fraction <=0.1 force B>=N/5. Genuine 20-vertex irregular Petersen+10-cycle matching graph has one-sign irrational Perron factor x²-5x+5; correction tested. No universal forbidden orders or full root proof; entire graph-level extraction and characteristic factorization mathematical, 11 scalar/logarithmic auxiliaries kernel-verified."
+      "scope": "For square d=m², remove principal adjacency eigenvalue, U=lambda²-d, E=sum U², T=sum lambda U, B multiplicity of roots of mixed-sign irreducible factors. Exact dB>=2|T|-E+4d log(P/h)-7sqrt(NE), where P is positive integer norm numerator for one-sign factors except exact +/-m, h accounts for omitted irrational one-sign principal root only. H=max(1,D+m) bounds h. No principal-factor exception after correction. Uniform fixed-offset min-degree witnesses satisfy B/N>=2(1-rho)-beta+2alpha+4log(P)/N-O(d^(-1/2)), beta->2j+3/2. Thus at nearest band square-degree triangle-free regular graphs require >=1/2-o(1) mixed-sign-factor roots. Finite regular both bands m>=100 and triangle-edge fraction <=0.1 force B>=N/5. Genuine 20-vertex irregular Petersen+10-cycle matching graph has one-sign irrational Perron factor x²-5x+5; correction tested. No universal forbidden orders or full root proof; entire graph-level extraction and characteristic factorization mathematical, 11 scalar/logarithmic auxiliaries kernel-verified.",
+      "reflection_extension": {
+        "proof_commit": "af71d0a7771f3c68f432bcc6e02f475924ff0f95",
+        "audit_source_commit": "24f648ea96a0188f83d2a943deca43da06a606a4",
+        "audit_result_commit": "501a8e25d23456a988b57d90b7476d9ef84486a8",
+        "audit_source_blob": "af3e378925af81f0c6394d6e64e1327b5899f54f",
+        "audit_result_blob": "336bc0c69bee8b36452e84f4fe9149dbb84814db",
+        "audit_source_sha256": "3d2b64a3729f1b5f24281d18750749bd37f5b0052b18ab6e3b2b72883cf022d4",
+        "audit_result_sha256": "92cff33417d1776a9a83f5ffd332e7d53d98ff9a540cfc8de8ec5eec959004d9",
+        "scope": "Apply norm theorem after complete monic irreducible reflection-pair cancellation. Unique absolute principal root in near-square regime ensures no interrupted principal-factor cancellation; odd moment T preserved, E_u=E-E_c. B_u/N>=2(1-rho)-beta+2alpha+E_c/(Nd)+4log(P_u)/N-O(d^-1/2), B_u counts genuinely mixed-sign irreducible roots after cancellation, including irregular witnesses. Same bound for shift A+I and reflection about -1. For regular square d>=10000 nearest bands rho<=0.1, B_u>=N/5. Reuses 11 verified scalar/log lemmas; polynomial-factorization and graph-level asymptotics mathematical."
+      }
     }
   },
   "results": [
@@ -3505,7 +3515,7 @@
   },
   "successor": "G25 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live ownership, expiry and newer registered owners.",
   "generation": 25,
-  "current_scope": "Square-degree characteristic-polynomial algebraic factor mass with logarithmic norm and principal-conjugate correction; all 11 new declarations verified. Root open.",
+  "current_scope": "Square-degree algebraic mixed-sign factor mass after reflection cancellation, with principal norm correction for irregular graphs. All 11 scalar/logarithmic auxiliaries verified; cancellation extension mathematical and audited. Root open.",
   "most_recent_pinned_check": {
     "run": 49025092015,
     "job": 150795646298,
@@ -4907,6 +4917,19 @@
       "repeat_byte_identical": true,
       "archive_blob_match": true,
       "scope": "Overlapping graph collections; new genuine irregular positive control and 24 synthetic non-graph polynomials. No large Ramsey witness."
+    },
+    "g25_square_factor_cancellation": {
+      "graphs": 97,
+      "irregular_graphs": 88,
+      "reduced_checks": 154,
+      "strict_cancellation": 51,
+      "mixed_cancellation": 14,
+      "cancelled_mixed_multiplicity": 78,
+      "skipped_principal_reflection": 20,
+      "synthetic_controls": 24,
+      "repeat_byte_identical": true,
+      "archive_blob_match": true,
+      "scope": "Overlaps previous controls; 20 small graphs outside unique absolute principal hypothesis skipped, not failures. No large Ramsey witness."
     }
   }
 }
