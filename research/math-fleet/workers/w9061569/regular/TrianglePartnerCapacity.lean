@@ -16,6 +16,7 @@ theorem triangle_partner_projection {V : Type*} [DecidableEq V]
   classical
   have hinj : Set.InjOn (fun x : V × V × V => x.2) (↑s : Set (V × V × V)) := by
     intro x hx y hy heq
+    change x.2 = y.2 at heq
     have h1 := htri x hx
     have h2 := htri y hy
     have h3 : adj y.1 x.2.1 := by rw [heq]; exact h2.2.1
