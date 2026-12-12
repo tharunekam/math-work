@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="4d90e130a24ca4f74de737424f096b9945d2a441"
+BASE="defb12cac555f0c5acd17527bce4ee2f5f8193cb"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261212-c96-split-pole-60/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261212-c96-tag-aware-cover-61/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261212-c96-tag-aware-cover-61"
+RUN="mo316208-cap-auto-20261212-c96-cycle-memo-cover-62"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -89,11 +89,12 @@ def guard(ops,legacy,now,claim):
         if not any(w["id"]==48956772220 and w["head_sha"]=="ad401664d9be0e811fc59eab376fe8e8d74471dc" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 58 terminal receipt missing")
         if not any(w["id"]==48967933545 and w["head_sha"]=="5816ab8c3d09dea9ce118c6cd8a501eec67ff529" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 59 terminal receipt missing")
         if not any(w["id"]==48973407282 and w["head_sha"]=="c857fda2501c7170fd8505114e57017fb0b87e38" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 60 terminal receipt missing")
+        if not any(w["id"]==48984367793 and w["head_sha"]=="e59807851f2c134f51b8480c6815613ec4a414ef" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 61 terminal receipt missing")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=60 or record["run_id"]!="mo316208-cap-auto-20261212-c96-split-pole-60" or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=61 or record["run_id"]!="mo316208-cap-auto-20261212-c96-tag-aware-cover-61" or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -826,7 +827,30 @@ with tempfile.TemporaryDirectory() as work:
         raw=gzip.decompress(z)
         assert len(raw)==entry["bytes"] and sha(raw)==entry["sha256"]==prev60["catalogue_sha256"]
         del raw,z
-    solver_tag="C96 exact factorized S92 sparse cover with dynamically tag-filtered column cardinalities"
+    latest61=root/"cap-search"/"successor-20261212-c96-tag-aware-cover-61"
+    for rel,h in json.loads((latest61/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest61/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    last61=json.loads((latest61/"results.json").read_text())
+    assert len(last61)==1
+    prev61=last61[0]
+    assert prev61==json.loads((latest61/"unfixed-C96-core5-tag-aware-cover.receipt.json").read_text())
+    assert (prev61["C"],prev61["shift"],prev61["sink"],prev61["core_id"],prev61["mask"],prev61["status"])==(96,20,30,5,0,"BUDGET")
+    assert prev61["factorized_catalogue_complete"] and prev61["solver_rows"]==435191 and prev61["sparse_links"]==10236349
+    assert not prev61["exact_upper_verified"] and not prev61["cap_full_replay"] and not prev61["formal_exclusion"]
+    assert sha((latest61/"guarded-runner.py").read_bytes())==prev61["source_sha256"]
+    assert sha((latest61/"secondary-row-dlx.cpp").read_bytes())==prev61["cpp_source_sha256"]
+    assert sha((latest61/"unfixed-C96-core5-tag-aware-cover.model.json").read_bytes())==prev61["new_model_description_sha256"]
+    assert prev61["graph_sha256"]==prev54["automata_sha256"]
+    for rel,entry in json.loads((latest61/"PACKED.json").read_text()).items():
+        z=b"".join((research/q).read_bytes() for q in entry["parts"])
+        assert sha(z)==entry["gzip_sha256"]
+        raw=gzip.decompress(z)
+        assert len(raw)==entry["bytes"] and sha(raw)==entry["sha256"]==prev61["catalogue_sha256"]
+        del raw,z
+    solver_tag="C96 factorized exact cover with bounded cycle-aware lookahead and exact failed-state memoization"
 
     actual_receipts=0
     for rel,hsh in deps.items():
@@ -838,7 +862,7 @@ with tempfile.TemporaryDirectory() as work:
             for rec in objects(json.loads(raw)):
                 assert rec.get("solver")!=solver_tag,("unchanged historical solver overlap",rel)
                 assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-    assert actual_receipts==230,("Receipt census changed",actual_receipts)
+    assert actual_receipts==232,("Receipt census changed",actual_receipts)
     print("ACTUAL_RECEIPTS_RECONCILED="+str(actual_receipts),flush=True)
     import collections, fractions, itertools, math, random, functools, platform
     sys.path.insert(0,str(root/"cap-search"))
@@ -898,6 +922,16 @@ with tempfile.TemporaryDirectory() as work:
     replace_cpp("        std::vector<int> order(rows.size());", "        for(const auto& row:rows) if(row.half>=0) tag_values.push_back(row.tag);\n        std::sort(tag_values.begin(),tag_values.end());\n        tag_values.erase(std::unique(tag_values.begin(),tag_values.end()),tag_values.end());\n        tag_stride=static_cast<int>(tag_values.size());\n        row_tag.assign(rows.size(),-1);\n        for(size_t id=0;id<rows.size();++id) if(rows[id].half>=0)\n            row_tag[id]=static_cast<int>(std::lower_bound(tag_values.begin(),tag_values.end(),rows[id].tag)-tag_values.begin());\n        half_counts.assign(2*static_cast<size_t>(ncols+1),0);\n        tagged_counts.assign(half_counts.size()*tag_stride,0);\n        std::vector<int> order(rows.size());")
     replace_cpp("a[c].u=j; ++count[c];", "a[c].u=j; adjust(j,1);")
     replace_cpp("                 <<\",\\\"max_depth\\\":\"<<max_depth", "                 <<\",\\\"filtered_column_evaluations\\\":\"<<filtered_column_evaluations<<\",\\\"tag_zero_prunes\\\":\"<<tag_zero_prunes\n                 <<\",\\\"max_depth\\\":\"<<max_depth")
+    assert sha(csrc.encode())==prev61["cpp_source_sha256"]
+    replace_cpp("#include <utility>", "#include <utility>\n#include <unordered_set>")
+    replace_cpp("    size_t checkpoint() const {return history.size();}", "    size_t checkpoint() const {return history.size();}\n    void append_partition(std::string& out) const {\n        std::vector<int> canon(parent.size(),-1);\n        for(int i=0;i<static_cast<int>(parent.size());++i) {\n            int r=root(i);\n            if(canon[r]<0) canon[r]=i;\n            int label=canon[r];\n            out.append(reinterpret_cast<const char*>(&label),sizeof(label));\n        }\n    }")
+    replace_cpp("    int tag_stride=0;", "    int tag_stride=0;\n    std::vector<unsigned char> covered;\n    std::unordered_set<std::string> failed;\n    uint64_t memo_hits=0, memo_inserts=0, cycle_lookahead_rows=0, cycle_zero_prunes=0;\n    std::string state_key() const {\n        std::string k(reinterpret_cast<const char*>(covered.data()),covered.size());\n        k.append(reinterpret_cast<const char*>(tags),sizeof(tags));\n        forest.append_partition(k);\n        return k;\n    }\n    void remember(const std::string& k) {\n        if(!k.empty() && !stopped && !found && failed.size()<150000)\n            if(failed.insert(k).second) ++memo_inserts;\n    }\n    bool viable(int id) {\n        if(!tag_ok(id)) return false;\n        ++cycle_lookahead_rows;\n        auto mark=forest.checkpoint();\n        bool ok=true;\n        for(auto [u,v]:rows[id].edges) if(!forest.join(u,v)) {ok=false; break;}\n        forest.rollback(mark);\n        return ok;\n    }\n    int cycle_count(int c) {\n        int n=0;\n        for(int j=a[c].d;j!=c;j=a[j].d) if(viable(a[j].row)) ++n;\n        return n;\n    }")
+    replace_cpp("    void cover(int c) {\n        a[a[c].l].r=a[c].r;", "    void cover(int c) {\n        if(covered[c]) throw std::runtime_error(\"double cover\");\n        covered[c]=1;\n        a[a[c].l].r=a[c].r;")
+    replace_cpp("        a[a[c].l].r=c; a[a[c].r].l=c;\n    }", "        a[a[c].l].r=c; a[a[c].r].l=c;\n        if(!covered[c]) throw std::runtime_error(\"double uncover\");\n        covered[c]=0;\n    }")
+    replace_cpp("        int c=a[0].r, best=effective(c);\n        for(int j=a[c].r;j && best;j=a[j].r) {int k=effective(j); if(k<best) {c=j;best=k;}}\n        if(!best) {if(count[c]) ++tag_zero_prunes; return;}", "        std::string key;\n        if(chosen.size()>=2 || rows.size()<100) {\n            key=state_key();\n            if(failed.find(key)!=failed.end()) {++memo_hits; return;}\n        }\n        int c=a[0].r, best=effective(c);\n        for(int j=a[c].r;j && best;j=a[j].r) {int k=effective(j); if(k<best) {c=j;best=k;}}\n        if(!best) {if(count[c]) ++tag_zero_prunes; remember(key); return;}\n        // Exact cycle-compatible counts on narrow raw columns, upper bounds elsewhere.\n        for(int j=a[0].r;j;j=a[j].r) {\n            if(count[j]>32) continue;\n            int k=cycle_count(j);\n            if(k==0) {++cycle_zero_prunes;remember(key);return;}\n            if(k<best) {c=j;best=k;}\n        }")
+    replace_cpp("        uncover(c);\n    }\npublic:", "        uncover(c);\n        remember(key);\n    }\npublic:")
+    replace_cpp("        size_t total=ncols+1;\n        for(const auto& row:rows)", "        covered.assign(ncols+1,0);\n        failed.reserve(150000);\n        size_t total=ncols+1;\n        for(const auto& row:rows)")
+    replace_cpp("                 <<\",\\\"max_depth\\\":\"<<max_depth", "                 <<\",\\\"memo_hits\\\":\"<<memo_hits<<\",\\\"memo_inserts\\\":\"<<memo_inserts\n                 <<\",\\\"cycle_lookahead_rows\\\":\"<<cycle_lookahead_rows<<\",\\\"cycle_zero_prunes\\\":\"<<cycle_zero_prunes\n                 <<\",\\\"max_depth\\\":\"<<max_depth")
     cppsrc=tmp/"secondary-row-dlx.cpp";cppsrc.write_text(csrc)
     exe=tmp/"secondary-row-dlx"
     compiler=shutil.which("g++")
@@ -971,13 +1005,18 @@ with tempfile.TemporaryDirectory() as work:
                 edges=[tuple(rng.sample(range(ncomp),2)) for _ in range(rng.randrange(2))]
                 rows.append((cols,edges,half,rng.randrange(3)))
         smoke.append(small_test(rows,nprimary,ncols,ncomp,"random_paired_%d"%trial))
+    smoke.extend([
+        small_test([([0],[(0,1)]),([1],[(1,2)]),([2],[(2,0)])],3,3,4,"cycle_lookahead_zero"),
+        small_test([([0],[(0,1)]),([0],[(0,1)]),([1],[(1,2)]),([2],[(2,0)])],3,3,4,"duplicate_dead_state"),
+        small_test([([0],[(0,1)]),([0],[(0,2)]),([1],[(1,2)]),([2],[(2,3)])],3,3,4,"partition_sensitive_cache"),
+    ])
     dependency_preflight=dict(compiler=compiler,compiler_version=version,archived_cpp_sha256=sha(raw),source_sha256=sha(cppsrc.read_bytes()),binary_sha256=binary_sha,controls=smoke,actual_receipts=actual_receipts,predecessor_checkpoint=BASE)
     print("DEPENDENCY_PREFLIGHT="+json.dumps(dependency_preflight,sort_keys=True),flush=True)
     oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),True)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261212-c96-tag-aware-cover-61"
+        out=root/"cap-search"/"successor-20261212-c96-cycle-memo-cover-62"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -995,8 +1034,8 @@ with tempfile.TemporaryDirectory() as work:
         shutil.copyfile(__file__,out/"guarded-runner.py")
         shutil.copyfile(cppsrc,out/"secondary-row-dlx.cpp")
         class Budget(Exception):pass
-        dest=out/"unfixed-C96-core5-tag-aware-cover"
-        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev60["new_model_description_sha256"],predecessor_catalogue_sha256=prev60["catalogue_sha256"],predecessor_cpp_sha256=prev60["cpp_source_sha256"])
+        dest=out/"unfixed-C96-core5-cycle-memo-cover"
+        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev61["new_model_description_sha256"],predecessor_catalogue_sha256=prev61["catalogue_sha256"],predecessor_cpp_sha256=prev61["cpp_source_sha256"])
         t0=monotonic();stage="independent_exact_graph_replay"
         try:
             desc=json.loads(modelpath.read_text())
@@ -1216,7 +1255,7 @@ with tempfile.TemporaryDirectory() as work:
             write(dest.with_suffix(".model.json"),dict(C=96,arcs=arcs,components=desc["components"],starts=starts,ends=ends,nprimary=nprimary,ncols=ncols,rows=rows,links=links,catalogue_sha256=info["catalogue_sha256"],graph_sha256=info["graph_sha256"],split=split_stats,semantics="The 154 directed degree slots are covered exactly once. Ordinary poles have at most one complete nonempty neutral row; S92 has two mandatory half rows with identical midpoint tags, representing all full paths including empty. The exact degree constraints and rollback union-find reject all physical cycles."))
             info["new_model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
             assert info["catalogue_sha256"]==prev60["catalogue_sha256"] and rows==prev60["solver_rows"] and links==prev60["sparse_links"], "Frozen factorized catalogue changed"
-            stage="compiled_tag_aware_sparse_exact_cover"
+            stage="compiled_cycle_lookahead_memo_sparse_exact_cover"
             renew_if_due()
             try:
                 run=subprocess.run([str(exe),str(cat),"240","0","0"],env=env,check=False,capture_output=True,text=True,timeout=285)
@@ -1271,11 +1310,11 @@ with tempfile.TemporaryDirectory() as work:
         info["seconds"]=monotonic()-t0
         write(dest.with_suffix(".receipt.json"),info);write(out/"results.json",[info])
         print("RESULT="+json.dumps(info),flush=True)
-        state["latest_C96_tag_aware_cover_results"]="cap-search/successor-20261212-c96-tag-aware-cover-61/results.json"
+        state["latest_C96_cycle_memo_cover_results"]="cap-search/successor-20261212-c96-cycle-memo-cover-62/results.json"
         state["upper_cap_found"]=info["exact_upper_verified"]
-        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Review the dynamically tag-filtered sparse traversal and compare its actual search-node and prune counts against generation 60; independently replay any exhaustion before treating it as a finite result. A budget, error or diagnostic outcome is not an exclusion.")
+        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Compare cycle-aware zero prunes and exact failed-state memo hits with generation 61; independently replay any exhaustion before treating it as a finite result. A budget, error or diagnostic outcome is not an exclusion.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# C96 tag-aware sparse exact cover\n\n230 actual candidate receipts reconciled from immutable Git bytes. Generation 60 had 435191 rows and 10236349 links, and ended BUDGET. The factorized catalogue must be byte-identical to that checkpoint. A tag-filtered count is the total live vertical row count minus the live rows of a previously selected half, and minus incompatible rows of the opposite half (retaining its matching tag). Cover and uncover update all three counts in inverse order. This is a logical removal for branching, not a new constraint; the row selection guard remains unchanged. The minimum compatible-column heuristic detects zero compatible counts without branching. Small controls compare every active filtered count with a literal vertical-list scan and compare solver results with brute-force subset enumeration. Exact degrees, physical acyclicity, independent rational replay and positive-candidate integration are unchanged. A budget or diagnostic exhaustion is not a formal exclusion.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# C96 cycle-aware lookahead and exact failed-state memoization\n\n232 actual candidate receipts reconciled from immutable Git bytes. The exact factorized catalogue must reproduce generation 61. In an uncovered primary column with at most 32 live rows, test each tag-compatible row against the current rollback forest; a zero count is a safe failure, and a nonzero count is only a branching heuristic. Larger columns retain the previous upper-bound counts. At recursion entry the exact covered-column mask determines degree/pole-compatible rows, the canonical connectivity partition determines all future cycle tests, and the two selected midpoint tags determine compatibility. Equal full binary keys have the same feasible continuations. Cache only fully failed states, never interrupted or successful ones, with exact string equality and a 150000-entry cap. Small controls compare with brute-force enumeration; positive candidates still require exact rational and full physical replay. No budget or diagnostic outcome proves exclusion.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -1297,7 +1336,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Search C96 factorized cover with dynamically compatible tag cardinalities")
+        git(research,"commit","-q","-m","Search C96 factorized cover with cycle lookahead and exact dead-state memoization")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
