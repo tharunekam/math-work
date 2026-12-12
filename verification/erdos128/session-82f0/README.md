@@ -347,3 +347,27 @@ conditional endpoint gate remains pending; no lint or axiom gate is relaxed.
 The independent arithmetic-only probe is running as 48915044202 against
 immutable source 0967d5f9 and its literal matrix/output contract. It is
 separate from the conditional real-weight Compact endpoint.
+
+## ASCII85 encoding snapshot: research only
+
+The frozen historical encoding snapshot has a 267,498-byte binary frame and
+a 334,802-byte data module; its measured modular closure is 424,414 bytes.
+It is not publishable under the pinned stock source policy: EncodedData
+contains a double-quoted String literal, and tools/lint.py forbids every
+double-quote after comment removal. The exact rule commit/blob and observed
+source are recorded in `review/compact-checker/ascii85-stock-format-status.json`.
+The byte count does not establish source-policy compliance, successful
+compilation, a complete CheckTree proof, or a stock verdict.
+
+All 17 files and the historical manifests are retained unchanged to make
+this unsuccessful format experiment reproducible. A numeric representation
+is being developed separately; the current active generic and arithmetic
+gates do not depend on the String decoder. The minimal donor-semantics
+source review is archived as uncompiled analysis, with the separate four-row
+transfer dependency caveat retained.
+
+Two universal helper requests are frozen inactive against source f9a7c568:
+Tree checks the generic complete-tree implication, and Domain checks the
+original donor bridge with its explicit full-core premise. Their literal
+guards and original dependencies are pinned. They do not activate a workflow
+or assert a complete concrete donor certificate.

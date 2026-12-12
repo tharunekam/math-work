@@ -1,0 +1,143 @@
+{
+  "assembled_semantic_shell_bytes_with_import_namespaces_and_credit_comment": 3203,
+  "assembled_semantic_shell_sha256": "6b145beb6bcd371908eae764307602368e44448d6bb45ea850fab736ab249349",
+  "excluded_as_unused_by_Domain": [
+    "SupportLift entire module",
+    "Interpolation.mix and all interpolation lemmas",
+    "MathFleetFractionalRounding entire namespace",
+    "W160VegaRounding.G/adjSymm/adjIrrefl/energy/choose/mask_of_half",
+    "VegaDonors.label/masks/domains/images/active/rowDomain/isSecond/secondDonor/image and all table/push/rounding lemmas",
+    "DonorSparse alias"
+  ],
+  "four_row_transfer_caveat": "The four-row transfer also needs original table/image/push/rounding proof closure. Those cannot be removed if that transfer theorem is in the final file.",
+  "lean_acceptance": false,
+  "observed_utc": "2026-12-12T01:52:21.922019+00:00",
+  "original_inputs": [
+    {
+      "bytes": 5002,
+      "path": "verification/erdos128/session-82f0/inputs/inputs/Interpolation.lean",
+      "sha256": "8ae7eb6267b9283f69f35ee7a67e28c09682b2a2d76b816aef8046916fe05992"
+    },
+    {
+      "bytes": 15335,
+      "path": "verification/erdos128/session-82f0/inputs/inputs/W160Mask.lean",
+      "sha256": "492602662f06ffc522a258291f1d08c9c26321271801fb4239c9ccc7222d0131"
+    },
+    {
+      "bytes": 4359,
+      "path": "verification/erdos128/session-82f0/inputs/inputs/SupportLift.lean",
+      "sha256": "5fda7cf5fa8bbaa9d50169a65abb4fbb8d17e4f7c1704c1ebb7a516a0d2ea5fd"
+    },
+    {
+      "bytes": 11603,
+      "path": "verification/erdos128/session-82f0/inputs/VegaDonors.lean",
+      "sha256": "da2f4cd2c0ecb34b5b4b6bc47ebc36cf80caa58c77a4205b798c7edce4f8b563"
+    }
+  ],
+  "original_module_total_bytes": 36299,
+  "potential_reduction_from_four_full_modules_bytes": 33096,
+  "registered_stock_verdict": null,
+  "remaining_gate": "Compile isolated extracted closure and exact Domain guard under pinned toolchain before final-file integration; check naming collisions/import policy in final registered-target closure.",
+  "required_instances": [
+    "DecidableRel W160VegaRounding.adj",
+    "DecidableRel W9061604VegaDonors.donorRel"
+  ],
+  "retained_exact_declaration_bytes": 2751,
+  "scope": "Original donor semantic closure needed by Compact.Domain and d1Sparse_of_core only. Not the complete E128 root/four-row-transfer dependency closure.",
+  "segments": [
+    {
+      "bytes": 138,
+      "declarations": [
+        "W160Interpolation.edge"
+      ],
+      "end_byte": 518,
+      "original_bytes": "noncomputable def edge (R : X \u2192 X \u2192 Prop) [DecidableRel R] (f g : X \u2192 \u211d) : \u211d :=\n  \u2211 x, \u2211 y, if R x y then f x * g y else 0\n\n",
+      "sha256": "296f71f1645e7fa81a04fbcd907fadd2129a8f1cfdf0f3d01230ad4a33a8394e",
+      "source_path": "verification/erdos128/session-82f0/inputs/inputs/Interpolation.lean",
+      "start_byte": 380
+    },
+    {
+      "bytes": 1022,
+      "declarations": [
+        "W160VegaRounding.V",
+        "W160VegaRounding.adj",
+        "DecidableRel W160VegaRounding.adj"
+      ],
+      "end_byte": 14149,
+      "original_bytes": "abbrev V := Fin 8 \u2295 Fin 8\n\ndef adj : V \u2192 V \u2192 Prop := fun x y =>\n  match x, y with\n  | Sum.inl p, Sum.inl q =>\n    3 \u2264 (q.val + 8 - p.val) % 8 \u2227 (q.val + 8 - p.val) % 8 \u2264 5\n  | Sum.inl p, Sum.inr t | Sum.inr t, Sum.inl p =>\n    ((t.val = 0 \u2228 t.val = 3) \u2227 p.val < 3) \u2228\n    ((t.val = 4 \u2228 t.val = 1) \u2227 3 \u2264 p.val \u2227 p.val < 6) \u2228\n    ((t.val = 2 \u2228 t.val = 5) \u2227 6 \u2264 p.val)\n  | Sum.inr t\u2081, Sum.inr t\u2082 =>\n    (t\u2081.val < 6 \u2227 t\u2082.val < 6 \u2227\n      ((t\u2081.val + 1) % 6 = t\u2082.val \u2228 (t\u2082.val + 1) % 6 = t\u2081.val)) \u2228\n    (t\u2081.val = 6 \u2227 (t\u2082.val = 0 \u2228 t\u2082.val = 4 \u2228 t\u2082.val = 2 \u2228 t\u2082.val = 7)) \u2228\n    (t\u2082.val = 6 \u2227 (t\u2081.val = 0 \u2228 t\u2081.val = 4 \u2228 t\u2081.val = 2 \u2228 t\u2081.val = 7)) \u2228\n    (t\u2081.val = 7 \u2227 (t\u2082.val = 3 \u2228 t\u2082.val = 1 \u2228 t\u2082.val = 5 \u2228 t\u2082.val = 6)) \u2228\n    (t\u2082.val = 7 \u2227 (t\u2081.val = 3 \u2228 t\u2081.val = 1 \u2228 t\u2081.val = 5 \u2228 t\u2081.val = 6))\n\ninstance : DecidableRel adj := by\n  intro x y\n  cases x <;> cases y <;> unfold adj <;> infer_instance\n\n\n",
+      "sha256": "0fa4c3d14c41ee010304e5cf6f050ce8421175e0ee765e0319b7f1bd266de447",
+      "source_path": "verification/erdos128/session-82f0/inputs/inputs/W160Mask.lean",
+      "start_byte": 13127
+    },
+    {
+      "bytes": 20,
+      "declarations": [
+        "W9061604VegaDonors.X"
+      ],
+      "end_byte": 332,
+      "original_bytes": "abbrev X := Fin 14\n\n",
+      "sha256": "bda6c8e2f98c2c7447aa15a874bb0ee1eb87895ce1345b4fc3c0414ffba46a53",
+      "source_path": "verification/erdos128/session-82f0/inputs/VegaDonors.lean",
+      "start_byte": 312
+    },
+    {
+      "bytes": 550,
+      "declarations": [
+        "W9061604VegaDonors.fromLabel (private)",
+        "W9061604VegaDonors.vertex",
+        "W9061604VegaDonors.donorRel",
+        "DecidableRel donorRel"
+      ],
+      "end_byte": 957,
+      "original_bytes": "private def fromLabel (n : Nat) : V :=\n  if h : n < 8 then .inl \u27e8n, h\u27e9\n  else .inr \u27e8(n - 8) % 8, Nat.mod_lt _ (by decide)\u27e9\n\n/-- The last label denotes 13 in the first donor and 14 in the second. -/\ndef vertex (second : Bool) (i : X) : V :=\n  fromLabel (if second && decide (i.val = 13) then 14 else i.val)\n\ndef donorRel (second : Bool) (i j : X) : Prop := adj (vertex second i) (vertex second j)\n\ninstance (second : Bool) : DecidableRel (donorRel second) :=\n  fun i j => inferInstanceAs (Decidable (adj (vertex second i) (vertex second j)))\n\n",
+      "sha256": "f45d2d11d41fcb4df2389df32267672c45ad21761d8db15423d8c67fbd5bc58d",
+      "source_path": "verification/erdos128/session-82f0/inputs/VegaDonors.lean",
+      "start_byte": 407
+    },
+    {
+      "bytes": 203,
+      "declarations": [
+        "W9061604VegaDonors.heavyMasks (private)",
+        "W9061604VegaDonors.occupiedMasks (private)"
+      ],
+      "end_byte": 1364,
+      "original_bytes": "private def heavyMasks : Array Nat := #[255, 4624, 255, 766]\n\n-- In the second donor, Fin 14 label 13 is original Vega16 label 14.\nprivate def occupiedMasks : Array Nat := #[16383, 16342, 16383, 16382]\n\n",
+      "sha256": "2c488c67590727a20bde87ebf76cfad9f66f61485c12f3f15ed0d12bd605f4a3",
+      "source_path": "verification/erdos128/session-82f0/inputs/VegaDonors.lean",
+      "start_byte": 1161
+    },
+    {
+      "bytes": 165,
+      "declarations": [
+        "W9061604VegaDonors.selected",
+        "W9061604VegaDonors.occupied"
+      ],
+      "end_byte": 2620,
+      "original_bytes": "def selected (d : Fin 4) (j : X) : Bool :=\n  (heavyMasks[d.val]!).testBit j.val\n\ndef occupied (d : Fin 4) (j : X) : Bool :=\n  (occupiedMasks[d.val]!).testBit j.val\n\n",
+      "sha256": "ac3870d006de7c6398396e254dec50d299998686d6e643debb978cd6bbbf12c1",
+      "source_path": "verification/erdos128/session-82f0/inputs/VegaDonors.lean",
+      "start_byte": 2455
+    },
+    {
+      "bytes": 653,
+      "declarations": [
+        "W9061604VegaDonors.Heavy",
+        "W9061604VegaDonors.ImageRegion",
+        "W9061604VegaDonors.SparseOn"
+      ],
+      "end_byte": 4051,
+      "original_bytes": "def Heavy (d : Fin 4) (w : X \u2192 \u211d) : Prop :=\n  1/2 < \u2211 j, if selected d j then w j else 0\n\ndef ImageRegion (d : Fin 4) (w : X \u2192 \u211d) : Prop :=\n  Heavy d w \u2227 \u2200 j, occupied d j = false \u2192 w j = 0\n\ndef SparseOn (second : Bool) (domain : (X \u2192 \u211d) \u2192 Prop) : Prop :=\n  \u2200 w : X \u2192 \u211d, (\u2200 i, 0 \u2264 w i) \u2192 (\u2211 i, w i) = 1 \u2192\n    (\u2200 a : X \u2192 Bool,\n      (\u2200 i j, a i = true \u2192 a j = true \u2192 \u00ac(donorRel second) i j) \u2192\n      (\u2211 i, if a i then w i else 0) \u2264 2/5) \u2192 domain w \u2192\n    \u2203 t : X \u2192 \u211d, (\u2200 i, 0 \u2264 t i \u2227 t i \u2264 w i) \u2227 (\u2211 i, t i) = 1/2 \u2227\n      W160Interpolation.edge (donorRel second) t t \u2264 1/25\n\n",
+      "sha256": "2cc49e792f80ae9bab857780e04bbd9326dcf13b234107b19e12e62b0ca6c4be",
+      "source_path": "verification/erdos128/session-82f0/inputs/VegaDonors.lean",
+      "start_byte": 3398
+    }
+  ],
+  "semantic_preservation": [
+    "Each retained declaration body is byte-identical to the pinned original source.",
+    "Both donor variants, all four heavy/occupied masks, full adjacency, exact original SparseOn quantified statement and ordered edge definition are retained.",
+    "No graph-specialization replacement or theorem assumption alteration is proposed."
+  ],
+  "source_commit": "0967d5f9d0b7cf3849d66fad3db1bbf0fdbabf86",
+  "status": "SOURCE_DEPENDENCY_CLOSURE_REVIEW_ONLY_NOT_COMPILED",
+  "stock_payload_policy": "Current ASCII85 string-literal EncodedData is ineligible under the unchanged stock lint string rejection. A numeric ordinary-data encoding must pass all existing stock gates and raw 524288-byte cap."
+}

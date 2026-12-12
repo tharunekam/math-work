@@ -1,0 +1,92 @@
+{
+  "alpha": "generic",
+  "compile_timeout_seconds": 1800,
+  "contract": {
+    "bytes": 1130,
+    "content": "import E128Session82f0.Compact.Tree\n\n/- Independent exact helper contract. This proves generic checked-tree\nsoundness only; it does not assert existence of a checked concrete tree. -/\nset_option autoImplicit false\n\nnamespace E128Expected82f0\nopen scoped BigOperators\nopen E128Session82f0.Compact\n\n/-- Row normalization and the full half-weight conclusion are literal.\nCheckTree remains the explicitly required premise for the supplied tree. -/\ntheorem exact_type (r : \u2115) (tree : ProofTree r) (s : LinearSystem r) (g : Graph)\n    (hchecked : CheckTree s g tree)\n    (w : Fin 13 \u2192 \u211d) (hw : \u2200 i, 0 \u2264 w i)\n    (hrows : \u2200 row : Fin r,\n      0 \u2264 \u2211 i : Fin 13, (((40 * s.row row i - s.beta row : \u2124) : \u211d) * w i)) :\n    \u2203 t : Fin 13 \u2192 \u211d,\n      (\u2200 i, 0 \u2264 t i \u2227 t i \u2264 w i) \u2227\n      (\u2211 i : Fin 13, t i) = (\u2211 i : Fin 13, w i) / 2 \u2227\n      (\u2211 i : Fin 13, \u2211 j : Fin 13, (g.adj i j : \u211d) * t i * t j) \u2264\n        (\u2211 i : Fin 13, w i)^2 / 25 := by\n  have hs : s.Holds w := by\n    intro row\n    exact hrows row\n  exact E128Session82f0.Compact.tree_sound tree s g hchecked w hw hs\n\nend E128Expected82f0\n",
+    "git_blob": "8dcddcd2187a80f0e99cf6025f86d6b26626d410",
+    "module": "E128Expected82f0",
+    "sha256": "15411fa28ba4d31b78bc9d678a2a35805648d82b76d3ab53a750d3fffa9452f6"
+  },
+  "data": [
+    {
+      "bytes": 2106,
+      "git_blob": "5e1b80d9f1a4d1f4ffae5eb74efa4ece980123d4",
+      "path": "verification/erdos128/session-82f0/review/compact-checker/full-domain-tree-domain-review.json",
+      "sha256": "8709b8d08a0e14f47219739ceb0f8311051f2844637b00edcfc0c891a4f68231"
+    },
+    {
+      "bytes": 4378,
+      "git_blob": "7d763a2420ed2c38b433d65c64a3af536f02df45",
+      "path": "verification/erdos128/session-82f0/review/compact-checker/full-domain-tree-domain-review.py",
+      "sha256": "26e5a95a98fa1b558c73cde68d1c64280e78beeb673864a9edee123c91aa1cdc"
+    }
+  ],
+  "independent_contract_review": {
+    "bytes": 2708,
+    "git_blob": "d0e7eab6fbcef1225398c48f73b295aa97995cec",
+    "path": "verification/erdos128/session-82f0/harness/requests/compact-tree-helper.review.json",
+    "sha256": "d3c39e097a5159e56ed2446a4893a73d876c7716c12bd338ca823b45bd971b9b"
+  },
+  "kernel_timeout_seconds": 1800,
+  "kind": "E128_DONOR_SUPPORT",
+  "modules": [
+    {
+      "bytes": 1083,
+      "git_blob": "c8c08faef7bd8c4a16bc59882469dc6002af62d7",
+      "module": "E128Session82f0.CompactSelection",
+      "path": "lemmas/E128Session82f0/CompactSelection.lean",
+      "sha256": "a7e1bd8aebb85e1ea7844198d74089924393a6ff0e6a1e2f522d7406c8b80a55"
+    },
+    {
+      "bytes": 5353,
+      "git_blob": "5fdaedd894dce4453812663f221a7922eb818254",
+      "module": "E128Session82f0.Compact.Algebra",
+      "path": "lemmas/E128Session82f0/Compact/Algebra.lean",
+      "sha256": "0202d715b4fec5ec98cd5074706f737beb27b1684d62a8f02864cd4722e8de13"
+    },
+    {
+      "bytes": 4737,
+      "git_blob": "4961c8612fd42246fc0ccad61cfbf945db7fb9db",
+      "module": "E128Session82f0.Compact.Capacity",
+      "path": "lemmas/E128Session82f0/Compact/Capacity.lean",
+      "sha256": "c9b42b5fb763d4ed1c56c6157b5249b14890d14d805061470743193c89a762ff"
+    },
+    {
+      "bytes": 7505,
+      "git_blob": "c4f124b9a3e75cdb83754ab7beef893bb71e1522",
+      "module": "E128Session82f0.Compact.Half",
+      "path": "lemmas/E128Session82f0/Compact/Half.lean",
+      "sha256": "886a727e0ebfb259452b001f2b393582819651a04c6f7cf0270f0d35a54823f7"
+    },
+    {
+      "bytes": 5254,
+      "git_blob": "89a983269ce5acd813a44e8a2067e7b44e5ed91f",
+      "module": "E128Session82f0.Compact.Certificate",
+      "path": "lemmas/E128Session82f0/Compact/Certificate.lean",
+      "sha256": "3743139f25c4ab15774d99a296f9a544dec476005255ca80384cdba52b99c9a6"
+    },
+    {
+      "bytes": 3865,
+      "git_blob": "16c0af6430c42dbe2bb72dfe06ae4c5de8daceb9",
+      "module": "E128Session82f0.Compact.Tree",
+      "path": "lemmas/E128Session82f0/Compact/Tree.lean",
+      "sha256": "caeeec1144228628e541f827af02a6a20441278599e0f0180dbf4471e11ec90a"
+    }
+  ],
+  "pins": {
+    "bytes": 1436,
+    "git_blob": "3afd31ad88ed459f25f8f8ed8622927dba7ccb4f",
+    "sha256": "a70d9235cab993c831ba217d4bb70f63cd753d75aededa71a02fc3399034120b"
+  },
+  "registered_stock_verdict": null,
+  "schema_version": 1,
+  "scope": "Generic soundness conditional on supplied CheckTree; no concrete checked tree is asserted. Literal row normalization and Good conclusion are independent.",
+  "source_commit": "f9a7c568d8a1bb26b193644e2d844c10200d2fb3",
+  "source_tree": "16c462f9301b4bc2d14d84e0e9b496867be90e95",
+  "support_level": "generic_soundness_helper",
+  "theorems": [
+    "E128Session82f0.Compact.tree_sound"
+  ],
+  "whole_domain_binding": false
+}
