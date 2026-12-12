@@ -24,7 +24,7 @@ theorem ordinary_list_ppart {n : Nat} {S : List Nat} (nd : S.Nodup)
       apply Finset.prod_congr rfl
       intro p hp
       rw [(ordinary p (List.mem_toFinset.mp hp)).2.2, pow_one]
-    _ = S.prod := by simpa only [List.map_id_fun'] using List.prod_toFinset (fun p : Nat => p) nd
+    _ = S.prod := by simpa only [List.map_id_fun', id_eq] using List.prod_toFinset (fun p : Nat => p) nd
 
 /-- These factors divide the original integer, with all multiplicities justified by R1. -/
 theorem ordinary_list_prod_dvd {n : Nat} (h : Erdos1052.IsUnitaryPerfect n)

@@ -1,0 +1,853 @@
+{
+  "session": "sess-20261211-2242-f2f3",
+  "phase": "final",
+  "status": "FAILED",
+  "stock_verdict": null,
+  "scope": "Actual unitary free-component research constructor; no registered-target acceptance.",
+  "started_utc": "2026-12-12T00:33:17.814397+00:00",
+  "launch_commit": "d599a90e797b7ba41feda65c6af0709c866fd203",
+  "source_commit": "6a2038f8007f63bf2f71db88bef2e125ab84c65d",
+  "run_id": "48906360687",
+  "run_attempt": "1",
+  "platform": "linux",
+  "manifest_sha256": "8d1d8a6d837efee67b51d12c74177d4654cffd275d91ba6a3dcfdf5e9c53dfee",
+  "driver_sha256": "d7d728f388b02d3cfa6d32a59ad5f462615fe4e597dc5eb754e39e1dcc1213d0",
+  "commands": [
+    {
+      "label": "lean-version",
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "LEAN_PATH": null,
+      "started_utc": "2026-12-12T00:33:17.870323+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.064468,
+      "stdout": {
+        "path": "logs/lean-version.stdout",
+        "bytes": 106,
+        "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+      },
+      "stderr": {
+        "path": "logs/lean-version.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "build-formal",
+      "argv": [
+        "lake",
+        "build",
+        "+FormalConjectures.ErdosProblems.«1052»:olean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "LEAN_PATH": null,
+      "started_utc": "2026-12-12T00:33:17.978451+00:00",
+      "exit_code": 0,
+      "duration_seconds": 351.986881,
+      "stdout": {
+        "path": "logs/build-formal.stdout",
+        "bytes": 24857,
+        "sha256": "fdffe8add3eab341699629f251cd94d0176033f79e442081aac129ac9d527131"
+      },
+      "stderr": {
+        "path": "logs/build-formal.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "no-build-formal",
+      "argv": [
+        "lake",
+        "--no-build",
+        "--no-cache",
+        "build",
+        "+FormalConjectures.ErdosProblems.«1052»:olean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "LEAN_PATH": null,
+      "started_utc": "2026-12-12T00:39:09.966426+00:00",
+      "exit_code": 0,
+      "duration_seconds": 5.924293,
+      "stdout": {
+        "path": "logs/no-build-formal.stdout",
+        "bytes": 36,
+        "sha256": "56eb471faf23c96d4c019a4781ec6c8b86ff4931bca4effb0be516eb33a7e3f3"
+      },
+      "stderr": {
+        "path": "logs/no-build-formal.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "formal-path",
+      "argv": [
+        "lake",
+        "env",
+        "/usr/bin/python3",
+        "-c",
+        "import os; print(os.pathsep.join(os.path.abspath(p) for p in os.environ[\"LEAN_PATH\"].split(os.pathsep) if p))"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "LEAN_PATH": null,
+      "started_utc": "2026-12-12T00:39:15.891677+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.715894,
+      "stdout": {
+        "path": "logs/formal-path.stdout",
+        "bytes": 929,
+        "sha256": "ded3e4061d6e864e625b4d44dfc373464e8a257cae4bcac4e47c7fdfc66dd3cd"
+      },
+      "stderr": {
+        "path": "logs/formal-path.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-CanonicalR1",
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "CanonicalR1.olean",
+        "CanonicalR1.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/stage-free-component-f2f3",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/stage-free-component-f2f3:/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+      "started_utc": "2026-12-12T00:39:16.608581+00:00",
+      "exit_code": 0,
+      "duration_seconds": 6.527588,
+      "stdout": {
+        "path": "logs/compile-CanonicalR1.stdout",
+        "bytes": 218,
+        "sha256": "f3c05fe633ea69ecf5d3eddaa78a61eaa91c6fd7fd33cf69cf1c224e5818b2a3"
+      },
+      "stderr": {
+        "path": "logs/compile-CanonicalR1.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-SplitForestDyadic",
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "SplitForestDyadic.olean",
+        "SplitForestDyadic.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/stage-free-component-f2f3",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/stage-free-component-f2f3:/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+      "started_utc": "2026-12-12T00:39:23.139040+00:00",
+      "exit_code": 0,
+      "duration_seconds": 1.216742,
+      "stdout": {
+        "path": "logs/compile-SplitForestDyadic.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "logs/compile-SplitForestDyadic.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-SplitForestProducts",
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "SplitForestProducts.olean",
+        "SplitForestProducts.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/stage-free-component-f2f3",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/stage-free-component-f2f3:/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+      "started_utc": "2026-12-12T00:39:24.358504+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.866195,
+      "stdout": {
+        "path": "logs/compile-SplitForestProducts.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "logs/compile-SplitForestProducts.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-SplitForestValuations",
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "SplitForestValuations.olean",
+        "SplitForestValuations.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/stage-free-component-f2f3",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/stage-free-component-f2f3:/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+      "started_utc": "2026-12-12T00:39:25.227137+00:00",
+      "exit_code": 0,
+      "duration_seconds": 1.216939,
+      "stdout": {
+        "path": "logs/compile-SplitForestValuations.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "logs/compile-SplitForestValuations.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-SplitForestCancellation",
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "SplitForestCancellation.olean",
+        "SplitForestCancellation.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/stage-free-component-f2f3",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/stage-free-component-f2f3:/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+      "started_utc": "2026-12-12T00:39:26.446825+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.615719,
+      "stdout": {
+        "path": "logs/compile-SplitForestCancellation.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "logs/compile-SplitForestCancellation.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-SplitForestAnchors",
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "SplitForestAnchors.olean",
+        "SplitForestAnchors.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/stage-free-component-f2f3",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/stage-free-component-f2f3:/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+      "started_utc": "2026-12-12T00:39:27.065147+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.916319,
+      "stdout": {
+        "path": "logs/compile-SplitForestAnchors.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "logs/compile-SplitForestAnchors.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-SplitForestBound",
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "SplitForestBound.olean",
+        "SplitForestBound.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/stage-free-component-f2f3",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/stage-free-component-f2f3:/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+      "started_utc": "2026-12-12T00:39:27.984139+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.766004,
+      "stdout": {
+        "path": "logs/compile-SplitForestBound.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "logs/compile-SplitForestBound.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-SplitForestReachability",
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "SplitForestReachability.olean",
+        "SplitForestReachability.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/stage-free-component-f2f3",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/stage-free-component-f2f3:/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+      "started_utc": "2026-12-12T00:39:28.752859+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.615688,
+      "stdout": {
+        "path": "logs/compile-SplitForestReachability.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "logs/compile-SplitForestReachability.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-lemmas.FreeComponentF2f3.Component",
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-o",
+        "lemmas/FreeComponentF2f3/Component.olean",
+        "lemmas/FreeComponentF2f3/Component.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/stage-free-component-f2f3",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/stage-free-component-f2f3:/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+      "started_utc": "2026-12-12T00:39:29.371407+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.665801,
+      "stdout": {
+        "path": "logs/compile-lemmas.FreeComponentF2f3.Component.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "logs/compile-lemmas.FreeComponentF2f3.Component.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-SeedForestSuppliers",
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "SeedForestSuppliers.olean",
+        "SeedForestSuppliers.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/stage-free-component-f2f3",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/stage-free-component-f2f3:/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+      "started_utc": "2026-12-12T00:39:30.040219+00:00",
+      "exit_code": 0,
+      "duration_seconds": 4.823692,
+      "stdout": {
+        "path": "logs/compile-SeedForestSuppliers.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "logs/compile-SeedForestSuppliers.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-SplitForestPrimeFactors",
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "SplitForestPrimeFactors.olean",
+        "SplitForestPrimeFactors.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/stage-free-component-f2f3",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/stage-free-component-f2f3:/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+      "started_utc": "2026-12-12T00:39:34.867466+00:00",
+      "exit_code": 0,
+      "duration_seconds": 1.417573,
+      "stdout": {
+        "path": "logs/compile-SplitForestPrimeFactors.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "logs/compile-SplitForestPrimeFactors.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-lemmas.FreeComponentF2f3.Supply",
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-o",
+        "lemmas/FreeComponentF2f3/Supply.olean",
+        "lemmas/FreeComponentF2f3/Supply.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/stage-free-component-f2f3",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/stage-free-component-f2f3:/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+      "started_utc": "2026-12-12T00:39:36.287951+00:00",
+      "exit_code": 0,
+      "duration_seconds": 5.124964,
+      "stdout": {
+        "path": "logs/compile-lemmas.FreeComponentF2f3.Supply.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "logs/compile-lemmas.FreeComponentF2f3.Supply.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-lemmas.FreeComponentF2f3.Ambient",
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-o",
+        "lemmas/FreeComponentF2f3/Ambient.olean",
+        "lemmas/FreeComponentF2f3/Ambient.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/stage-free-component-f2f3",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/stage-free-component-f2f3:/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+      "started_utc": "2026-12-12T00:39:41.415884+00:00",
+      "exit_code": 1,
+      "duration_seconds": 4.372862,
+      "stdout": {
+        "path": "logs/compile-lemmas.FreeComponentF2f3.Ambient.stdout",
+        "bytes": 261,
+        "sha256": "75fff27dd7837ec7e51d6542ec3a32dbe95aff24845d3bf23554c01d53fdd793"
+      },
+      "stderr": {
+        "path": "logs/compile-lemmas.FreeComponentF2f3.Ambient.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "sources": {
+    "CanonicalR1": {
+      "path": "reductions/Erdos1052.erdos_1052.R1.lean",
+      "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+      "bytes": 16852,
+      "policy": "unchanged canonical source"
+    },
+    "SplitForestDyadic": {
+      "module": "SplitForestDyadic",
+      "path": "lemmas/SplitForestDyadic.lean",
+      "owned": false,
+      "original_commit": "a9804490d62d844377cdb3ee610db699c5acac80",
+      "sha256": "54de97dc50f865409a481b60c54a21da8ed46bf8078b5a25727ee72ab907a2de",
+      "bytes": 4064,
+      "git_blob": "842ff7ea991cbad374f6966781a5c3425d168e68",
+      "imports": [
+        "Std"
+      ]
+    },
+    "SplitForestProducts": {
+      "module": "SplitForestProducts",
+      "path": "lemmas/SplitForestProducts.lean",
+      "owned": false,
+      "original_commit": "a9804490d62d844377cdb3ee610db699c5acac80",
+      "sha256": "eb79bc4381767b3411cc438049e3922dab0a136e6e6f0b4291bc88b2492cc877",
+      "bytes": 3431,
+      "git_blob": "3cc7220c149abf9c081b7f4396d67ac38fb7685a",
+      "imports": [
+        "SplitForestDyadic"
+      ]
+    },
+    "SplitForestValuations": {
+      "module": "SplitForestValuations",
+      "path": "lemmas/SplitForestValuations.lean",
+      "owned": false,
+      "original_commit": "a9804490d62d844377cdb3ee610db699c5acac80",
+      "sha256": "bcebb260b51d8f5f65d3198f0b03094e23cf425cd8bdc7d2cb46e36b29488476",
+      "bytes": 4037,
+      "git_blob": "ea9de79c4cfb535e63a982432fcbad13d5bd1774",
+      "imports": [
+        "SplitForestProducts"
+      ]
+    },
+    "SplitForestCancellation": {
+      "module": "SplitForestCancellation",
+      "path": "lemmas/SplitForestCancellation.lean",
+      "owned": false,
+      "original_commit": "a9804490d62d844377cdb3ee610db699c5acac80",
+      "sha256": "4ac9c76d0bd574bb46b2f5c477fc65045670b85dbaa2e91eab69cfc1ba8bc424",
+      "bytes": 3148,
+      "git_blob": "0325b905ec616aaa22482685023e739a44e65ed4",
+      "imports": [
+        "SplitForestValuations"
+      ]
+    },
+    "SplitForestAnchors": {
+      "module": "SplitForestAnchors",
+      "path": "lemmas/SplitForestAnchors.lean",
+      "owned": false,
+      "original_commit": "a9804490d62d844377cdb3ee610db699c5acac80",
+      "sha256": "92329b35f25a984c7c99bbcf508e3eb293445a73cf723c9c5dba739293d8d7a1",
+      "bytes": 4456,
+      "git_blob": "95ebf77ca7fb22f838729003ba62902289d21bea",
+      "imports": [
+        "SplitForestCancellation"
+      ]
+    },
+    "SplitForestBound": {
+      "module": "SplitForestBound",
+      "path": "lemmas/SplitForestBound.lean",
+      "owned": false,
+      "original_commit": "a9804490d62d844377cdb3ee610db699c5acac80",
+      "sha256": "bf49f81de3bd66f99d47d2e9ad4634ec1d2b72984f06f291d42d5dbb89dde703",
+      "bytes": 4557,
+      "git_blob": "5a6d0999f0dcfbf46b7f46c6eae79321e1dd4526",
+      "imports": [
+        "SplitForestAnchors"
+      ]
+    },
+    "SplitForestReachability": {
+      "module": "SplitForestReachability",
+      "path": "lemmas/SplitForestReachability.lean",
+      "owned": false,
+      "original_commit": "a9804490d62d844377cdb3ee610db699c5acac80",
+      "sha256": "ffc37966ea6eab3fa2bc80f82b64ab65fb6020e6be2b3863ab51e01decedddf0",
+      "bytes": 6729,
+      "git_blob": "074457f5f7e214ca1ae7813ec2e308e2acdc6fc0",
+      "imports": [
+        "SplitForestBound"
+      ]
+    },
+    "lemmas.FreeComponentF2f3.Component": {
+      "module": "lemmas.FreeComponentF2f3.Component",
+      "path": "lemmas/FreeComponentF2f3/Component.lean",
+      "owned": true,
+      "sha256": "168ea1cc6922ffa2e2fae8ed01f8133728883690388c5710bf9d22642d323939",
+      "bytes": 5978,
+      "git_blob": "f7eff8e57aafea94c2b8a4a515da1bae4249d9dc",
+      "imports": [
+        "SplitForestReachability"
+      ],
+      "audited_declarations": [
+        "FreeComponentF2f3.componentVertices",
+        "FreeComponentF2f3.componentVertices_mem",
+        "FreeComponentF2f3.componentVertices_subset",
+        "FreeComponentF2f3.component_reached_mem",
+        "FreeComponentF2f3.componentVertices_mem_iff",
+        "FreeComponentF2f3.componentVertices_nodup",
+        "FreeComponentF2f3.component_supplied",
+        "FreeComponentF2f3.component",
+        "FreeComponentF2f3.component_vertices",
+        "FreeComponentF2f3.component_roots",
+        "FreeComponentF2f3.component_children",
+        "FreeComponentF2f3.component_subset",
+        "FreeComponentF2f3.component_nodup",
+        "FreeComponentF2f3.component_mem_iff",
+        "FreeComponentF2f3.component_root_mem",
+        "FreeComponentF2f3.component_roots_prod"
+      ],
+      "public_theorems": [
+        "FreeComponentF2f3.componentVertices_mem",
+        "FreeComponentF2f3.componentVertices_subset",
+        "FreeComponentF2f3.component_reached_mem",
+        "FreeComponentF2f3.componentVertices_mem_iff",
+        "FreeComponentF2f3.componentVertices_nodup",
+        "FreeComponentF2f3.component_supplied",
+        "FreeComponentF2f3.component_vertices",
+        "FreeComponentF2f3.component_roots",
+        "FreeComponentF2f3.component_children",
+        "FreeComponentF2f3.component_subset",
+        "FreeComponentF2f3.component_nodup",
+        "FreeComponentF2f3.component_mem_iff",
+        "FreeComponentF2f3.component_root_mem",
+        "FreeComponentF2f3.component_roots_prod"
+      ]
+    },
+    "SeedForestSuppliers": {
+      "module": "SeedForestSuppliers",
+      "path": "research/math-fleet/workers/w154/forest/SeedForestSuppliers.lean",
+      "owned": false,
+      "original_commit": "a9804490d62d844377cdb3ee610db699c5acac80",
+      "sha256": "8e7f4c68a1beb6f7d5aba9187ebec37c7f8cbc873122c026072c31c8c024c6ce",
+      "bytes": 8746,
+      "git_blob": "6db12a249147acfa30abe8a5d344d567f7c65560",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "SplitForestPrimeFactors": {
+      "module": "SplitForestPrimeFactors",
+      "path": "lemmas/SplitForestPrimeFactors.lean",
+      "owned": false,
+      "original_commit": "a9804490d62d844377cdb3ee610db699c5acac80",
+      "sha256": "76d76d2e298bcecc9fafa95cca40de9bbff2594e92377b1c497ddb3f5bbd97ad",
+      "bytes": 5008,
+      "git_blob": "afcf4c63ccc2031827bb567585d8a4c4b02f1835",
+      "imports": [
+        "SplitForestReachability",
+        "Mathlib.Data.Nat.Factors"
+      ]
+    },
+    "lemmas.FreeComponentF2f3.Supply": {
+      "module": "lemmas.FreeComponentF2f3.Supply",
+      "path": "lemmas/FreeComponentF2f3/Supply.lean",
+      "owned": true,
+      "sha256": "411ed9c920bf9b3619befaee0a670d89330a415096f599884d9d648d2abc6227",
+      "bytes": 13706,
+      "git_blob": "ba085c1e0783e9cf2742f35e4c1aadae30ca015b",
+      "imports": [
+        "CanonicalR1",
+        "SeedForestSuppliers",
+        "SplitForestPrimeFactors",
+        "lemmas.FreeComponentF2f3.Component"
+      ],
+      "audited_declarations": [
+        "FreeComponentF2f3.ordinarySet",
+        "FreeComponentF2f3.ordinaryPrimes",
+        "FreeComponentF2f3.roots",
+        "FreeComponentF2f3.children",
+        "FreeComponentF2f3.vertices",
+        "FreeComponentF2f3.Free",
+        "FreeComponentF2f3.ordinaryPrimes_mem_iff",
+        "FreeComponentF2f3.ordinaryPrimes_nodup",
+        "FreeComponentF2f3.vertices_subset",
+        "FreeComponentF2f3.vertices_ordinary",
+        "FreeComponentF2f3.vertices_nodup",
+        "FreeComponentF2f3.vertices_prime",
+        "FreeComponentF2f3.vertices_positive",
+        "FreeComponentF2f3.vertices_odd",
+        "FreeComponentF2f3.ordinary_twice_factorization",
+        "FreeComponentF2f3.ordinary_unique_supplier",
+        "FreeComponentF2f3.numerator_dvd",
+        "FreeComponentF2f3.roots_away_two",
+        "FreeComponentF2f3.roots_mem",
+        "FreeComponentF2f3.children_mem",
+        "FreeComponentF2f3.roots_prod",
+        "FreeComponentF2f3.children_factorization",
+        "FreeComponentF2f3.vertices_binary_positive",
+        "FreeComponentF2f3.children_prod_dvd",
+        "FreeComponentF2f3.selected_numerators_dvd",
+        "FreeComponentF2f3.incidence_prod_dvd",
+        "FreeComponentF2f3.incidence_mem",
+        "FreeComponentF2f3.incidence_nodup"
+      ],
+      "public_theorems": [
+        "FreeComponentF2f3.ordinaryPrimes_mem_iff",
+        "FreeComponentF2f3.ordinaryPrimes_nodup",
+        "FreeComponentF2f3.vertices_subset",
+        "FreeComponentF2f3.vertices_ordinary",
+        "FreeComponentF2f3.vertices_nodup",
+        "FreeComponentF2f3.vertices_prime",
+        "FreeComponentF2f3.vertices_positive",
+        "FreeComponentF2f3.vertices_odd",
+        "FreeComponentF2f3.ordinary_twice_factorization",
+        "FreeComponentF2f3.ordinary_unique_supplier",
+        "FreeComponentF2f3.numerator_dvd",
+        "FreeComponentF2f3.roots_away_two",
+        "FreeComponentF2f3.roots_mem",
+        "FreeComponentF2f3.children_mem",
+        "FreeComponentF2f3.roots_prod",
+        "FreeComponentF2f3.children_factorization",
+        "FreeComponentF2f3.vertices_binary_positive",
+        "FreeComponentF2f3.children_prod_dvd",
+        "FreeComponentF2f3.selected_numerators_dvd",
+        "FreeComponentF2f3.incidence_prod_dvd",
+        "FreeComponentF2f3.incidence_mem",
+        "FreeComponentF2f3.incidence_nodup"
+      ]
+    },
+    "lemmas.FreeComponentF2f3.Ambient": {
+      "module": "lemmas.FreeComponentF2f3.Ambient",
+      "path": "lemmas/FreeComponentF2f3/Ambient.lean",
+      "owned": true,
+      "sha256": "57ad44db1edd9a40336dec8573690385f32b9b5ffd8942d488403cdeba40b4ca",
+      "bytes": 4377,
+      "git_blob": "63b1ec22693f8dc9f8469a5ff2fe77aadceca80a",
+      "imports": [
+        "CanonicalR1",
+        "SplitForestCancellation"
+      ],
+      "audited_declarations": [
+        "FreeComponentF2f3.ordinary_list_ppart",
+        "FreeComponentF2f3.ordinary_list_prod_dvd",
+        "FreeComponentF2f3.ordinary_list_euler_cap"
+      ],
+      "public_theorems": [
+        "FreeComponentF2f3.ordinary_list_ppart",
+        "FreeComponentF2f3.ordinary_list_prod_dvd",
+        "FreeComponentF2f3.ordinary_list_euler_cap"
+      ]
+    },
+    "lemmas.FreeComponentF2f3.Assembly": {
+      "module": "lemmas.FreeComponentF2f3.Assembly",
+      "path": "lemmas/FreeComponentF2f3/Assembly.lean",
+      "owned": true,
+      "sha256": "3f6027318ebaa7914749ba5e609284403af0432a2ece51b922ca94ecb5d895c1",
+      "bytes": 4088,
+      "git_blob": "e22a1d8acaaea22952dde5783a6e86b0be49be24",
+      "imports": [
+        "lemmas.FreeComponentF2f3.Supply",
+        "lemmas.FreeComponentF2f3.Ambient"
+      ],
+      "audited_declarations": [
+        "FreeComponentF2f3.actualForest",
+        "FreeComponentF2f3.actualForest_vertices",
+        "FreeComponentF2f3.actualForest_roots",
+        "FreeComponentF2f3.actualForest_children",
+        "FreeComponentF2f3.actualForest_nodup",
+        "FreeComponentF2f3.actualForest_roots_prod",
+        "FreeComponentF2f3.actualForest_prod_dvd",
+        "FreeComponentF2f3.actualForest_euler_cap",
+        "FreeComponentF2f3.actual_free_component"
+      ],
+      "public_theorems": [
+        "FreeComponentF2f3.actualForest_vertices",
+        "FreeComponentF2f3.actualForest_roots",
+        "FreeComponentF2f3.actualForest_children",
+        "FreeComponentF2f3.actualForest_nodup",
+        "FreeComponentF2f3.actualForest_roots_prod",
+        "FreeComponentF2f3.actualForest_prod_dvd",
+        "FreeComponentF2f3.actualForest_euler_cap",
+        "FreeComponentF2f3.actual_free_component"
+      ]
+    }
+  },
+  "objects": {
+    "CanonicalR1": [
+      {
+        "path": "CanonicalR1.olean",
+        "bytes": 548776,
+        "sha256": "dd42224496c4c848fb3555c83980a66d124e3ddc688c891e4fa99bea308574af"
+      }
+    ],
+    "SplitForestDyadic": [
+      {
+        "path": "SplitForestDyadic.olean",
+        "bytes": 231160,
+        "sha256": "6af390da62f8dfd77bf9f1785ae60ffc176ec56fbdb00f0d88b92d812570c717"
+      }
+    ],
+    "SplitForestProducts": [
+      {
+        "path": "SplitForestProducts.olean",
+        "bytes": 162744,
+        "sha256": "ad3c9ed64f39005cd188b4e8164b73948fd64916d2b731a20dad68dd8163f20c"
+      }
+    ],
+    "SplitForestValuations": [
+      {
+        "path": "SplitForestValuations.olean",
+        "bytes": 464192,
+        "sha256": "7b961d750a55d101aeccd313b44b81af97a66a45efb6499c27e3d5a8a53d1859"
+      }
+    ],
+    "SplitForestCancellation": [
+      {
+        "path": "SplitForestCancellation.olean",
+        "bytes": 129528,
+        "sha256": "06a702e379e1e17826480c9cbd6b75e5aefbf3fb63279a07f68591fb24260719"
+      }
+    ],
+    "SplitForestAnchors": [
+      {
+        "path": "SplitForestAnchors.olean",
+        "bytes": 215856,
+        "sha256": "9ffabc61aae93564fb4efaa60e1e91ef0c66a60ff43f33b3eef90955a526466c"
+      }
+    ],
+    "SplitForestBound": [
+      {
+        "path": "SplitForestBound.olean",
+        "bytes": 285928,
+        "sha256": "dc635886be221a856bb6a198d5be6655fc43c36b782592fd2515be6900d84961"
+      }
+    ],
+    "SplitForestReachability": [
+      {
+        "path": "SplitForestReachability.olean",
+        "bytes": 166352,
+        "sha256": "18e6ca411cbd2a240ce664fb10eb39011032f15e981c6f20b8977dce782e57d3"
+      }
+    ],
+    "lemmas.FreeComponentF2f3.Component": [
+      {
+        "path": "lemmas/FreeComponentF2f3/Component.olean",
+        "bytes": 84304,
+        "sha256": "f5b14455b9a54421ca4e09a5d4621f710d0cd3ae0d863c1f26631dca195802a2"
+      }
+    ],
+    "SeedForestSuppliers": [
+      {
+        "path": "SeedForestSuppliers.olean",
+        "bytes": 465152,
+        "sha256": "77c6a6c8751c14d330caa3825c27c9dbd75e0ec1a0b46a1494f13b8c38ac889b"
+      }
+    ],
+    "SplitForestPrimeFactors": [
+      {
+        "path": "SplitForestPrimeFactors.olean",
+        "bytes": 148248,
+        "sha256": "539eff683a540f51b58c89fbeb90b8eb43d1769cf4e18d8995bab0cf7de2da54"
+      }
+    ],
+    "lemmas.FreeComponentF2f3.Supply": [
+      {
+        "path": "lemmas/FreeComponentF2f3/Supply.olean",
+        "bytes": 267704,
+        "sha256": "ef089d901b74e4ce41919271d1510e0c23d516bb61a98dd5bc779ea0580fceef"
+      }
+    ]
+  },
+  "axioms": {},
+  "source_policy": {
+    "canonical": "full unchanged source, inherited warnings recorded",
+    "original_dependencies": "full unchanged source, inherited warnings recorded",
+    "owned": "final compilation synchronous and warnings fatal"
+  },
+  "kernel_policy": "Fresh leanchecker processes replay the selected fresh modules over genuine pinned Mathlib/FC imports; not an external kernel.",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "canonical_catalog_sha256": "c7302b2a3c6110f884b380a4d9b26743a9e88dd47e6b8e3829fd575f4083e015",
+  "packages": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "LEAN_PATH": "/home/runner/work/math-work/math-work/stage-free-component-f2f3:/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+  "failure": "RuntimeError('compile-lemmas.FreeComponentF2f3.Ambient failed')",
+  "finished_utc": "2026-12-12T00:39:45.790239+00:00"
+}
