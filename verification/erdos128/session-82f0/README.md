@@ -320,3 +320,30 @@ The independent Reconstruct source review is now archived under
 record of retiring a duplicate accepted 9/25 downloaded ZIP is separate from
 all runtime and request dependencies; its durable raw receipts and source
 bindings remain preserved.
+
+## Reconstructible vertex packet: full rational checks passed
+
+Both unchanged full-domain Fraction checkers accepted the separate vertex
+packet c8e077ab, with no orientation or appended halfspace assumptions. The
+raw seven-file receipt closure is `search/full-2-5/vertices-verification/`,
+with receipt SHA256
+`d7d9c8170fe4ef6ce63186944ff113a6e161a431d1bcd24d3482b432aceeb02c`.
+It covers all 1,694 q leaves and 1,693 splits at depth 31: 98,746 products,
+21,501 half instances, 43,002 capacity duals, 10,422 squares and 286,286
+symmetric entries. Vector and matrix checks exited zero with empty stderr
+in 96.321 and 381.790 seconds. This supersedes only the candidate's pending
+rational status. Its Lean proof remains pending, and the original accepted
+rational baseline is preserved unchanged.
+
+Run 48914512369 accepted the first four Compact modules with strict compile
+and fresh kernel checks, including Capacity. It then rejected Half's two
+real-valued definitions that required noncomputable annotations and one
+failed simplification of low/high linear targets. The narrow repair adds
+those annotations, the directly dependent halfTotal annotation, and explicit
+linearity equalities. Every mathematical statement, defining expression,
+certificate datum and integer checking rule is unchanged. The next strict
+conditional endpoint gate remains pending; no lint or axiom gate is relaxed.
+
+The independent arithmetic-only probe is running as 48915044202 against
+immutable source 0967d5f9 and its literal matrix/output contract. It is
+separate from the conditional real-weight Compact endpoint.

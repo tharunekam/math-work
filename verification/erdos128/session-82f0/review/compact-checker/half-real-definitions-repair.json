@@ -1,0 +1,31 @@
+{
+  "all_mathematical_statements_defining_expressions_coefficients_and_integer_checkers_unchanged": true,
+  "all_other_source_bytes_unchanged_by_reversing_only_listed_edits": true,
+  "changes": [
+    {
+      "bytes": 7505,
+      "new_sha256": "886a727e0ebfb259452b001f2b393582819651a04c6f7cf0270f0d35a54823f7",
+      "old_sha256": "ccdda1b9fd541f168d3cfc566040ef2485e75a83252546504d0d4f1331a02098",
+      "path": "lemmas/E128Session82f0/Compact/Half.lean",
+      "repair": "Mark only the two real-valued definitions noncomputable; replace higher-order simp with explicitly instantiated lin_neg, lin_add and lin_basis equalities."
+    },
+    {
+      "bytes": 5254,
+      "new_sha256": "3743139f25c4ab15774d99a296f9a544dec476005255ca80384cdba52b99c9a6",
+      "old_sha256": "9c08e0995bc61de5a192f08bf1488c2d1bf27bbee6865e30815fc433a592bec1",
+      "path": "lemmas/E128Session82f0/Compact/Certificate.lean",
+      "repair": "Mark halfTotal noncomputable because it directly evaluates the now-correctly marked noncomputable takeHalf; no proof-body change."
+    }
+  ],
+  "diagnostic_stdout_sha256": "e56aef2e09da4decb3b65ad3647e0810c703cd1f8641f4824d0f8346853774c5",
+  "diagnostics": [
+    "remainder depends on noncomputable Real.instDivInvMonoid",
+    "takeHalf depends on noncomputable remainder",
+    "takeHalf_capacity line58 simp made no progress"
+  ],
+  "failed_run": 48914512369,
+  "integer_certificate_evaluation_remains_computable": true,
+  "lean_acceptance": false,
+  "no_linter_disabled": true,
+  "status": "NARROW_SOURCE_REPAIR_NOT_COMPILED"
+}

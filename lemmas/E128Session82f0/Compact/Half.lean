@@ -23,8 +23,8 @@ structure Half where
 
 def indicator (h : Half) : IVec := fun i => if h.mask.testBit i.val then 1 else 0
 def selected (h : Half) (w : W) : W := fun i => (indicator h i : ℝ) * w i
-def remainder (h : Half) (w : W) : ℝ := mass w / 2 - lin (indicator h) w
-def takeHalf (h : Half) (w : W) : W :=
+noncomputable def remainder (h : Half) (w : W) : ℝ := mass w / 2 - lin (indicator h) w
+noncomputable def takeHalf (h : Half) (w : W) : W :=
   fun i => selected h w i + remainder h w * (basis h.pivot i : ℝ)
 
 def lowTarget (h : Half) : IVec := fun i => -indicator h i
@@ -55,7 +55,15 @@ theorem takeHalf_capacity {r : ℕ} (s : LinearSystem r) (h : Half) (lo hi : Dua
   have hlo := dual_sound s lo (lowTarget h) (-20) hc.2.1 w hw hs
   have hhi := dual_sound s hi (highTarget h) 20 hc.2.2 w hw hs
   rw [lin_affine40] at hlo hhi
-  simp only [lowTarget, lin_neg, highTarget, lin_add, lin_basis] at hlo hhi
+  have hloEval : lin (lowTarget h) w = -lin (indicator h) w :=
+    lin_neg (indicator h) w
+  have hhiEval : lin (highTarget h) w = lin (indicator h) w + w h.pivot := by
+    calc
+      lin (highTarget h) w = lin (indicator h) w + lin (basis h.pivot) w :=
+        lin_add (indicator h) (basis h.pivot) w
+      _ = lin (indicator h) w + w h.pivot := by rw [lin_basis h.pivot w]
+  rw [hloEval] at hlo
+  rw [hhiEval] at hhi
   norm_num at hlo hhi
   have hrem : 0 ≤ remainder h w := by unfold remainder; linarith
   have hremcap : remainder h w ≤ w h.pivot := by unfold remainder; linarith

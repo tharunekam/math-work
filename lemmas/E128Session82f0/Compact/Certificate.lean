@@ -61,7 +61,7 @@ def squareTotal {r : ℕ} (d : Leaf r) (w : W) : ℝ :=
   ∑ t, ((d.squares t).weight : ℝ) *
     (lin (d.squares t).normal w * lin (d.squares t).normal w)
 
-def halfTotal {r : ℕ} (g : Graph) (d : Leaf r) (w : W) : ℝ :=
+noncomputable def halfTotal {r : ℕ} (g : Graph) (d : Leaf r) (w : W) : ℝ :=
   ∑ t, ((d.halves t).weight : ℝ) * energy g (takeHalf (d.halves t).half w)
 
 theorem weighted_twice {k : ℕ} (a b : Fin k → ℝ) :
