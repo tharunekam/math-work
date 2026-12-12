@@ -1,0 +1,107 @@
+{
+  "checks": {
+    "all_archive_member_sha256_git_blob_and_metadata_match": true,
+    "deterministic_in_memory_rebuild_byte_identical": true,
+    "gzip_header_filename_absent_mtime_zero": true,
+    "no_archive_extraction_or_generator_rerun": true,
+    "original_renderer_files_match_frozen_hashes": true,
+    "sample_source_bytes_and_original_metadata_equal": true
+  },
+  "inputs": [
+    {
+      "bytes": 13050,
+      "path": "verification/erdos128/session-82f0/review/build_full_explicit_archive_82f0.py",
+      "sha256": "4f11b6eee5a5b111a9e5a964144f31bc8e4d708c5f747bf4bdab09458999d182"
+    },
+    {
+      "bytes": 13515,
+      "path": "verification/erdos128/session-82f0/review/generate_full_explicit_82f0.py",
+      "sha256": "a2bf42e22a9219750889d65a339aad53a2f242cd64d7212a74881b5484511df2"
+    },
+    {
+      "bytes": 9080,
+      "path": "verification/erdos128/session-82f0/review/generate_full_assembly_82f0.py",
+      "sha256": "8c6a047c5c072d17bf4480ba3f1195bed3345891e6422a51b7ad1f4c9b911183"
+    },
+    {
+      "bytes": 10543,
+      "path": "verification/erdos128/session-82f0/review/generate_full_assembly_archive_82f0.py",
+      "sha256": "11f9da611ad299a4668848591b5ad9f277c97232aada7b6ba9b320828dbd6666"
+    },
+    {
+      "bytes": 5070,
+      "path": "verification/erdos128/session-82f0/review/full-explicit-sample-archive-manifest.json",
+      "sha256": "20c7cbe946dd006a3804cd1a1843d9e33f837dbb2f0d81c49980318c6faeba05"
+    },
+    {
+      "bytes": 5021,
+      "path": "verification/erdos128/session-82f0/review/full-explicit-sample-leaf-sources.tar.gz",
+      "sha256": "c19031b6343c99534b5c86415170f2c199c5bec134698d84980817dc450b4b26"
+    }
+  ],
+  "limitations": [
+    "Only the completed two-member sample archive was examined; the full 1694-leaf/56-assembly archive has not been generated.",
+    "This review establishes source/transport fidelity, not Lean compilation, kernel acceptance, complete D1 proof or stock publishability."
+  ],
+  "sample_members": [
+    {
+      "bytes": 11032,
+      "frozen_source_equal": true,
+      "git_blob_sha1": "a1140b6e0e188096525f8055590862d872a3d7ec",
+      "original_emitter_record_equal": true,
+      "path": "lemmas/E128Session82f0/FullExplicit/Baseline/Cell0028.lean",
+      "sha256": "6553f8d46cbb539a2c8d9f9dca9f6f8cb42534745bc0bb88b563b3b5e9e9e9e1"
+    },
+    {
+      "bytes": 10973,
+      "frozen_source_equal": true,
+      "git_blob_sha1": "0de880003aed3ea839fa7ccf52c7c7c2af89ad37",
+      "original_emitter_record_equal": true,
+      "path": "lemmas/E128Session82f0/FullExplicit/Vertices/Cell0028.lean",
+      "sha256": "b8a45a6087ae0f4693e215ac5d0a9b38e34eae9679f940108950398c9d93abb7"
+    }
+  ],
+  "source_review": {
+    "all_member_bytes_reopened_after_archive_close": true,
+    "archive_reader_preserves_leaf_index_path_and_source_binding": true,
+    "existing_sample_write_risk": "The current builder calls renderer.emit on the existing Cell0028 before comparison. An OSError during write_bytes could truncate it without reaching restoration. Use an isolated fresh output root or capture the exact output sink so frozen sample files are never rewritten.",
+    "full_mode_uses_baseline_raw_only": true,
+    "new_intermediate_deletion_is_limited_to_renderer_outputs": true
+  },
+  "status": "SAMPLE_ARCHIVE_AND_RENDERING_BOUNDARY_PASS_FULL_EMISSION_NOT_RUN_BUILDER_EXISTING_FILE_WRITE_NEEDS_HARDENING",
+  "unchanged_assembly_functions": [
+    {
+      "exact_source_sha256": "166ad903d6d1b4f98706f40c535e6a84f4a6268f81640d32bb1d0f02c6857de1",
+      "name": "sha"
+    },
+    {
+      "exact_source_sha256": "aef327c272e0ca4a6d3de7fff1cc61f400d5baa6e550ef325d397414044512d9",
+      "name": "canonical"
+    },
+    {
+      "exact_source_sha256": "959d2e034499d0a520ec4270de2043f9c7081fd399e7149d019217e045cd5265",
+      "name": "system"
+    },
+    {
+      "exact_source_sha256": "4cada6a784bf5e3600d5e036e37081f313739abd3cb722e0951a59d7ca675b47",
+      "name": "header"
+    },
+    {
+      "exact_source_sha256": "aef835830967d026cf46d55165bdbbe6f59cd6a8ebf154d6ff3e30e283c89675",
+      "name": "walk"
+    },
+    {
+      "exact_source_sha256": "82cd676f4b839a7f0c7a91617140c67d3e439621b4cc1e7e0cdc95b7af0fb898",
+      "name": "partition"
+    },
+    {
+      "exact_source_sha256": "1506dff83c2bd2488398e4f2469f1eda3ad3f5a99439718b5319a400f3851f26",
+      "name": "save"
+    },
+    {
+      "exact_source_sha256": "1487e466df250a2ccaa33fc8db782e0657159cda6a86441b5321d8b36e3ccf91",
+      "name": "proof"
+    }
+  ],
+  "unchanged_complete_group_root_rendering_block_sha256": "1411233523c7b3b6fa2f9bd420bdec5b5f5c0c4adb090478cfabda1ff6d43cc0"
+}
