@@ -12097,3 +12097,119 @@ theorem mixed_residue_cost_lower (a b : ℤ) (ha : 0 ≤ a) :
   nlinarith [sq_nonneg (a-b), sq_nonneg b]
 
 end Fleet661PadicChord
+
+
+namespace W32RadialSupport
+
+-- Research-only elementary interfaces; not yet compiled.
+theorem equal_real_unit_imaginary (x y z : ℝ)
+    (h₁ : x^2 + y^2 = 1) (h₂ : x^2 + z^2 = 1) :
+    y = z ∨ y = -z := by
+  have h : (y-z)*(y+z) = 0 := by nlinarith
+  rcases mul_eq_zero.mp h with h | h
+  · left; linarith
+  · right; linarith
+
+theorem rectangle_radius (Q P T a b R : ℝ)
+    (hQ : 0 < Q) (hT : 0 < T)
+    (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (h₁ : Q ≤ 2*a*P) (h₂ : Q ≤ 2*b*T)
+    (h₃ : P*T ≤ Q) (h₄ : a*b ≤ R) :
+    Q ≤ 4*R := by
+  have hab : 0 ≤ a*b := mul_nonneg ha hb
+  have hh := mul_le_mul h₁ h₂ hQ.le (mul_nonneg (mul_nonneg (by norm_num) hb) hT.le)
+  have hbound := mul_le_mul_of_nonneg_left h₃ (show 0 ≤ 4*(a*b) by positivity)
+  have hbound' := mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left h₄ (by norm_num : (0:ℝ) ≤ 4)) hQ.le
+  have hsq : Q*Q ≤ (4*R)*Q := by
+    calc
+      Q*Q ≤ (2*a*P)*(2*b*T) := hh
+      _ = (4*(a*b))*(P*T) := by ring
+      _ ≤ (4*(a*b))*Q := hbound
+      _ ≤ (4*R)*Q := hbound'
+  exact (mul_le_mul_right hQ).mp hsq
+
+end W32RadialSupport
+
+
+namespace W32RadialSupport
+
+-- Algebra behind the exact same-layer factorization; uncompiled research interface.
+theorem same_layer_factor (a b x y s : ℤ) :
+    (s * (a*x-b*y) + s * (a*x+b*y))^2 +
+    (s * (a*y+b*x) + s * (-a*y+b*x))^2 =
+      4*(a^2+b^2)*(s*x)^2 := by ring
+
+theorem exceptional_radial_real_parts :
+    (17 : ℤ) * (1*4-2*15) = -(13*(1*4+2*15)) := by norm_num
+
+theorem exceptional_radial_norm (Q R : ℤ) :
+    4*Q*(17*26*R)^2 = 4*Q*(13*34*R)^2 := by ring
+
+end W32RadialSupport
+
+
+namespace W32BilateralValuations
+
+theorem low_sum_strict (a b e : ℕ) (h : a+b<e) : a+e>b ∧ b+e>a := by omega
+
+theorem same_orientation_not_low (a b e l : ℕ) (h : e+2*min a b ≤ l) : ¬ l<e := by omega
+
+theorem unresolved_cost (a b e : ℕ) (h : e ≤ a+b) : e-a ≤ b := by omega
+
+theorem opposite_low_recovers (a b e l : ℕ) (h : l=a+b) (hl : l<e) : l-a=b ∧ a+b<e := by omega
+
+end W32BilateralValuations
+
+
+namespace Fleet661TensorInterpolation
+
+theorem gaussian_sum_norm_transport (a b c d x y : ℤ)
+    (h : a^2+b^2=c^2+d^2) :
+    (a*x-b*y)^2+(a*y+b*x)^2=(c*x-d*y)^2+(c*y+d*x)^2 := by
+  calc
+    _ = (a^2+b^2)*(x^2+y^2) := by ring
+    _ = (c^2+d^2)*(x^2+y^2) := by rw [h]
+    _ = _ := by ring
+
+theorem opposite_tail_norm (a b c d x y : ℤ) :
+    ((a*x-b*y)+(c*x+d*y))^2+((a*y+b*x)+(d*x-c*y))^2 =
+      (x^2+y^2)*(a^2+b^2+c^2+d^2)+
+      2*((a*c+b*d)*(x^2-y^2)-2*(b*c-a*d)*x*y) := by ring
+
+theorem tail_coefficient_injective (s t u v s' t' u' : ℤ)
+    (h₁ : s+2*t=s'+2*t') (h₂ : s-2*t=s'-2*t')
+    (h₃ : v-4*u=v-4*u') : s=s' ∧ t=t' ∧ u=u' := by
+  omega
+
+theorem same_tail_norm_zero {F : Type*} [CommRing F] (a b c d x y : F)
+    (hxy : x^2+y^2=0) :
+    ((a*x-b*y)+(c*x-d*y))^2+((a*y+b*x)+(c*y+d*x))^2=0 := by
+  calc
+    _ = (x^2+y^2)*((a+c)^2+(b+d)^2) := by ring
+    _ = 0 := by rw [hxy, zero_mul]
+
+theorem opposite_tail_norm_nonzero {F : Type*} [Field F] (a b c d x y : F)
+    (h2 : (2:F) ≠ 0) (hxy : x^2+y^2=0) (hx : x ≠ 0)
+    (ha : a^2+b^2 ≠ 0) (hb : c^2+d^2 ≠ 0) :
+    ((a*x-b*y)+(c*x+d*y))^2+((a*y+b*x)+(d*x-c*y))^2 ≠ 0 := by
+  have hy : y^2 = -(x^2) := by linear_combination hxy
+  have hp : ((a*c+b*d)*x-(b*c-a*d)*y)*((a*c+b*d)*x+(b*c-a*d)*y) =
+      x^2*(a^2+b^2)*(c^2+d^2) := by
+    calc
+      _ = (a*c+b*d)^2*x^2-(b*c-a*d)^2*y^2 := by ring
+      _ = _ := by rw [hy]; ring
+  have hf : (a*c+b*d)*x-(b*c-a*d)*y ≠ 0 := by
+    intro h
+    rw [h, zero_mul] at hp
+    exact (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hx) ha) hb) hp.symm
+  have he : ((a*x-b*y)+(c*x+d*y))^2+((a*y+b*x)+(d*x-c*y))^2 =
+      2*2*x*((a*c+b*d)*x-(b*c-a*d)*y) := by
+    calc
+      _ = (x^2+y^2)*(a^2+b^2+c^2+d^2)+
+        2*((a*c+b*d)*(x^2-y^2)-2*(b*c-a*d)*x*y) := by ring
+      _ = _ := by rw [hxy, hy]; ring
+  rw [he]
+  exact mul_ne_zero (mul_ne_zero (mul_ne_zero h2 h2) hx) hf
+
+end Fleet661TensorInterpolation

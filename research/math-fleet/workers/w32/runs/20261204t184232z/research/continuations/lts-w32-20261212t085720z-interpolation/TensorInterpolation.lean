@@ -16,6 +16,36 @@ theorem opposite_tail_norm (a b c d x y : ℤ) :
 theorem tail_coefficient_injective (s t u v s' t' u' : ℤ)
     (h₁ : s+2*t=s'+2*t') (h₂ : s-2*t=s'-2*t')
     (h₃ : v-4*u=v-4*u') : s=s' ∧ t=t' ∧ u=u' := by
-  exact ⟨by linarith, by linarith, by linarith⟩
+  omega
+
+theorem same_tail_norm_zero {F : Type*} [CommRing F] (a b c d x y : F)
+    (hxy : x^2+y^2=0) :
+    ((a*x-b*y)+(c*x-d*y))^2+((a*y+b*x)+(c*y+d*x))^2=0 := by
+  calc
+    _ = (x^2+y^2)*((a+c)^2+(b+d)^2) := by ring
+    _ = 0 := by rw [hxy, zero_mul]
+
+theorem opposite_tail_norm_nonzero {F : Type*} [Field F] (a b c d x y : F)
+    (h2 : (2:F) ≠ 0) (hxy : x^2+y^2=0) (hx : x ≠ 0)
+    (ha : a^2+b^2 ≠ 0) (hb : c^2+d^2 ≠ 0) :
+    ((a*x-b*y)+(c*x+d*y))^2+((a*y+b*x)+(d*x-c*y))^2 ≠ 0 := by
+  have hy : y^2 = -(x^2) := by linear_combination hxy
+  have hp : ((a*c+b*d)*x-(b*c-a*d)*y)*((a*c+b*d)*x+(b*c-a*d)*y) =
+      x^2*(a^2+b^2)*(c^2+d^2) := by
+    calc
+      _ = (a*c+b*d)^2*x^2-(b*c-a*d)^2*y^2 := by ring
+      _ = _ := by rw [hy]; ring
+  have hf : (a*c+b*d)*x-(b*c-a*d)*y ≠ 0 := by
+    intro h
+    rw [h, zero_mul] at hp
+    exact (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hx) ha) hb) hp.symm
+  have he : ((a*x-b*y)+(c*x+d*y))^2+((a*y+b*x)+(d*x-c*y))^2 =
+      2*2*x*((a*c+b*d)*x-(b*c-a*d)*y) := by
+    calc
+      _ = (x^2+y^2)*(a^2+b^2+c^2+d^2)+
+        2*((a*c+b*d)*(x^2-y^2)-2*(b*c-a*d)*x*y) := by ring
+      _ = _ := by rw [hxy, hy]; ring
+  rw [he]
+  exact mul_ne_zero (mul_ne_zero (mul_ne_zero h2 h2) hx) hf
 
 end Fleet661TensorInterpolation
