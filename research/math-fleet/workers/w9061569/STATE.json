@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "Registry revision 6479 confirmed G23 designated label and expiry 2026-12-12T08:21:07.014803Z; stock-planner heartbeat pending.",
+  "coordination": "Registry revision 6481 confirmed G23 designated label, expires 2026-12-12T09:46:20.926940Z; actual stock-planner run 48951310991 success. Request checkpoint sync to final verified state.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2158,8 +2158,28 @@
     "g23_cubic_shifted_rank": {
       "proof_path": "research/math-fleet/workers/w9061569/cubic_shifted_rank.md",
       "lean_path": "research/math-fleet/workers/w9061569/regular/CubicShiftedRank.lean",
-      "status": "mathematical proof and exact audit complete; checker not yet verified",
-      "scope": "Finite cubic rank and nonlinear positive-inertia bounds, strict improvement regular midband b-t>1, irregular beta-dependent result, no root filing."
+      "status": "success",
+      "scope": "Finite cubic rank and nonlinear positive-inertia bounds, strict improvement regular midband b-t>1, irregular beta-dependent result, no root filing.",
+      "proof_commit": "1b44ec3eff92d71b0eeddbb43e9b42a08c4032a6",
+      "checker_run": 48951289853,
+      "job": 150558890863,
+      "declarations": 4,
+      "source_blob": "86a1d04b2b11f22cf71639adfd5799c5191d229f",
+      "source_sha256": "65b73fa14c888a133dae728b0362bfffd6c5dd8313f09362eaaffe34956791d5",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g23/cubic-shifted-rank-receipt.json",
+      "audit_commit": "b7e2cda6c49908fd2ac67faf59d82b9651f4db53",
+      "audit_source_blob": "070d4b03bf79c13e5cff8e332d9af5618b4a2477",
+      "audit_result_blob": "30b078e3e19fa565ea173c60024753373799a357"
+    },
+    "g23_shifted_leave_rank": {
+      "source_commit": "7d63eae0efa6f6ed1a3b2ec46ab8e14e84512315",
+      "checker_run": 48949247150,
+      "job": 150552264395,
+      "status": "success; existing checker independently revalidated from actual log",
+      "declarations": 7,
+      "source_blob": "a5c4f357872331bb5ab096bd6f1dbc4119c994f6",
+      "source_sha256": "833d886b1952c7de02fa21679bcdc0ba96c54ea9f950231251b56fe16d4f877e",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g23/shifted-leave-rank-and-original-receipts.json"
     }
   },
   "results": [
@@ -2690,7 +2710,7 @@
       "graph_level": "Full graph extraction/Perron-Frobenius, asymptotic and maximal-radius corollaries mathematical; weighted finite sum and four scalar/positivity auxiliaries formalized."
     }
   },
-  "next_action": "Inspect actual CubicShiftedRank checker; repair and archive receipts. Retain shifted inertia constraints; pursue global irregular degree distributions and connected regular leaves. No root filing.",
+  "next_action": "Do not replay shifted rank or cubic moment bounds. Investigate further moment/degree-distribution constraints and connected regular leave profiles; in particular handle beta close to t where cubic improvement alone does not apply. Continue to exact Ramsey root; no root filing without canonical proof.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2988,30 +3008,12 @@
   "current_scope": "Actual graph approximate-twin transfer without sign cancellation; exterior ordered-pair dispersion for any min-degree T (not necessarily leave clique). At N=(d+j)^2+floor((d+j)/2)+eta, regular G, pairwise closed-leave Hamming diameter K=o(d), gamma=td-|N_G(T)|, liminf ((d-t)_+/sqrt(d)+gamma/d^(3/2))>=sqrt(2j+1/2). In particular E=o(d^(3/2)) nonleave pairs implies t<=d-(sqrt(2j+1/2)-o(1))*sqrt(d). For t=d exact leave clique and N=d^2+h, 0<=h<d, regular diameter exactly 2h, >=binom(d,2)-binom(h,2) disjoint outside pairs; irregular surplus S_U>=dh-Kd/2-h(h-1)/(d-1). General irregular alternative if effective exterior mean >=delta*d. Even-degree matched cell nonconstant-row budget. No clique packing needed; arbitrary witnesses need not have such a set. Seven arithmetic/finite-sum auxiliaries kernel-accepted; full graph extraction and asymptotic result mathematical.",
   "most_recent_pinned_check": 48943210058,
   "publication_reconciliation_latest": {
-    "root": "Fresh public problem open, exact signature read, canonical main root proof path returned 404.",
-    "h2": {
-      "current_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
-      "immutable_landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
-      "matches": true,
-      "receipt": 36646,
-      "credit": "tharunekam"
-    },
-    "h3": {
-      "current_blob": "3aca2c41407c418682101be0be1ff638353659c2",
-      "immutable_landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
-      "matches": true,
-      "receipt": 50306,
-      "credit": "Cameron-Lyons",
-      "original_receipt": 36280
-    },
-    "w103": {
-      "pr": 328,
-      "merged": true,
-      "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
-    },
-    "w121": "Actual owner 47718911940 compile failure/archive success, independent 47718378237 compile success. Read-only.",
-    "signed_api": "Both signed submission endpoints inaccessible via web; H2 and replacement H3 current canonical bytes match immutable landings, receipt 36646 tharunekam and 50306 Cameron-Lyons confirmed from actual immutable commit messages. W103 PR328 merged; W121 owner compile failure/archive success, independent compile success. Read-only; no duplicate filing.",
-    "attempt_current": "Public root open (fresh site exact signature), canonical proof path 404; H2/H3 current canonical bytes freshly match immutable landings (36646 tharunekam, replacement 50306 Cameron-Lyons). Signed APIs inaccessible via web. W103 PR328 confirmed merged; W121 owner compile failure/archive success, independent compile success. Read-only monitoring; no duplicate filing."
+    "root": "Open on Left to Solve; canonical main exact root 404; upstream PR search returned reduction steps, no root proof.",
+    "W103": "PR 328 merged 782b736876a7225e42bebd727248993e8b4a4c8a; preserve signed receipt 36648",
+    "H2": "Current canonical and immutable proof bytes match a9b833d2dde820346c5342fe3ddcbb6f699deafc at 1d177c38be4fa5b9260a2c0238a9cff87f56b130; existing attribution preserved",
+    "H3": "Current canonical and immutable replacement proof bytes match 3aca2c41407c418682101be0be1ff638353659c2 at 5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2; existing attribution preserved",
+    "W121": "Existing owner run 47718911940 compile failed, archive success; independent 47718378237 compile success; read-only",
+    "queue": "Signed submission API inaccessible; no duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -3983,7 +3985,15 @@
       "strict_rank_improvements": 23,
       "strict_positive_improvements": 20,
       "arithmetic_profiles": 10100,
-      "scope": "Exact local audit; source/results in conversation."
+      "scope": "Exact integer/rational graph tests; archive blobs independently match local files. No large near-band extremizer.",
+      "source_commit": "b7e2cda6c49908fd2ac67faf59d82b9651f4db53",
+      "result_commit": "b7e2cda6c49908fd2ac67faf59d82b9651f4db53",
+      "source_sha256": "148763ef381c9b4f75f21a6996e1a5cfdfa3da549739ea2981ec1180878617e3",
+      "result_sha256": "16fdd19fc10e389315ddcc23ce4a742f7ae046e80ff404ce297ad15d2d0baf9d",
+      "source_blob": "070d4b03bf79c13e5cff8e332d9af5618b4a2477",
+      "result_blob": "30b078e3e19fa565ea173c60024753373799a357",
+      "repeat_byte_identical": true,
+      "passed": true
     }
   }
 }
