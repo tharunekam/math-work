@@ -35,6 +35,7 @@ private theorem short_weight_eq_sum (a j : ℕ) :
 private theorem short_weight_strictMono {j : ℕ} (hj : 0 < j) :
     StrictMono (fun a => total (a + j) - total a) := by
   intro a c hac
+  change total (a + j) - total a < total (c + j) - total c
   rw [short_weight_eq_sum, short_weight_eq_sum]
   apply sum_lt_sum
   · intro i _
