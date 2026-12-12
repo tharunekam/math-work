@@ -115,7 +115,6 @@ theorem blocks_eventually_le_eight_mul :
         mul_le_mul_of_nonneg_left (by linarith) factor_nonneg
       _ = (2 * c) * (X : ℝ) := by
         field_simp [ne_of_gt hlogNpos]
-        <;> ring
       _ ≤ 8 * (X : ℝ) :=
         mul_le_mul_of_nonneg_right (by linarith) (Nat.cast_nonneg X)
       _ ≤ 8 * (x : ℝ) :=
