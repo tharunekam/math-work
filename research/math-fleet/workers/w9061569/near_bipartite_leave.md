@@ -249,8 +249,11 @@ The large affine-square profiles are arithmetic exclusion tests,
 not graph enumeration. Six scalar integer/real auxiliary lemmas
 in NearBipartiteLeave.lean accepted in actual pinned run
 48954111218 after replacing an incompatible multiplication API
-in the first attempt; graph extraction and asymptotic counting
-proof remain mathematical. No assertion of external novelty or
+in the first attempt. Four more finite-sum and scalar lemmas in
+NearBipartiteIrregular.lean accepted in run 48954652453 on the
+first attempt. Actual compiler receipts are archived at
+verification/g23/near-bipartite-and-original-receipts.json.
+Graph extraction and asymptotic counting proof remain mathematical. No assertion of external novelty or
 prize solution.
 
 ## Audit provenance
@@ -264,4 +267,4 @@ Local exact scripts and JSON outputs (each repeated byte-identically):
 | erdos552_near_bipartite_irregular_audit.py | 3de23495586af756809701196ea987934f8899c9318f6a2e84e36080910ccbe4 | 07bb36c2d41fb59095eb0299b897430e9911acb6 |
 | erdos552_near_bipartite_irregular_audit.json | 936fbead954acc3e8400b16142c4d9f55f88ae8fa3c72ca09d824d7699fa764c | 066540c97d075920fef0c4a2fb7c399a281c2c58 |
 
-14 regular graphs, 224 cuts, 42 positive gaps, 33 positive-defect positive gaps, 20 Frobenius improvements; 726 arithmetic orders checked for each of the two regular exclusions. 14 irregular graphs, 98 ledgers, 54 initially unbalanced, 38 balanced cuts with zero internal leave edges, 52 nonzero signed surplus, 32 positive gaps and positive residual variances. Simultaneous-offset arithmetic: 84 intervals, 924 individual offsets, finite rational exclusion bounds at each (J=0,...,20; K=1000,10000,100000,1000000). Graph controls and arithmetic orders are not asserted to realize near-band witnesses. Local Git hashes are provenance until compared with actual remote blobs.
+14 regular graphs, 224 cuts, 42 positive gaps, 33 positive-defect positive gaps, 20 Frobenius improvements; 726 arithmetic orders checked for each of the two regular exclusions. 14 irregular graphs, 98 ledgers, 54 initially unbalanced, 38 balanced cuts with zero internal leave edges, 52 nonzero signed surplus, 32 positive gaps and positive residual variances. Simultaneous-offset arithmetic: 84 intervals, 924 individual offsets, finite rational exclusion bounds at each (J=0,...,20; K=1000,10000,100000,1000000). Graph controls and arithmetic orders are not asserted to realize near-band witnesses. All four audit source/result files were archived on the worker branch. The actual returned Git blobs exactly match the local hashes above (regular source blank-line discrepancy corrected before final archive).
