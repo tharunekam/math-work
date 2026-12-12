@@ -1,0 +1,162 @@
+{
+  "alpha": "3/8",
+  "compile_timeout_seconds": 1800,
+  "contract": {
+    "bytes": 9440,
+    "content": "import E128Session82f0.Compact.FastResidualProbe\n\n/- Independent literal check of compressed q leaf 3 only. All seven branch\nhypotheses remain explicit; no full-domain or original-donor binding is asserted. -/\nnamespace E128Expected82f0\n\ndef literalMass (w : Fin 13 \u2192 \u211d) : \u211d :=\n  w 0 + w 1 + w 2 + w 3 + w 4 + w 5 + w 6 + w 7 + w 8 + w 9 + w 10 + w 11 + w 12\n\n/-- Ordered energy: twice the sum over the 28 literal undirected edges. -/\ndef literalEnergy (w : Fin 13 \u2192 \u211d) : \u211d :=\n  2 * (w 0 * w 3 + w 0 * w 4 + w 0 * w 5 + w 0 * w 7 + w 0 * w 10 + w 1 * w 4 + w 1 * w 5 + w 1 * w 6 + w 1 * w 7 + w 1 * w 10 + w 2 * w 5 + w 2 * w 6 + w 2 * w 8 + w 2 * w 11 + w 3 * w 6 + w 3 * w 8 + w 3 * w 11 + w 4 * w 8 + w 4 * w 11 + w 5 * w 9 + w 6 * w 9 + w 7 * w 8 + w 7 * w 12 + w 8 * w 9 + w 9 * w 10 + w 9 * w 12 + w 10 * w 11 + w 11 * w 12)\n\nprivate theorem mass_eq (w : Fin 13 \u2192 \u211d) : E128Session82f0.QPrototype.mass w = literalMass w := by\n  unfold E128Session82f0.QPrototype.mass literalMass\n  ring\n\nprivate theorem energy_eq (w : Fin 13 \u2192 \u211d) : E128Session82f0.QPrototype.energy w = literalEnergy w := by\n  unfold E128Session82f0.QPrototype.energy literalEnergy\n  ring\n\nset_option maxHeartbeats 2000000 in\ntheorem exact_type (w : Fin 13 \u2192 \u211d) (hw : \u2200 i, 0 \u2264 w i)\n    (hI00 : (w 0 + w 1 + w 2 + w 9) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI01 : (w 1 + w 2 + w 3 + w 9) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI02 : (w 2 + w 3 + w 4 + w 7 + w 9) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI03 : (w 2 + w 3 + w 4 + w 7 + w 10) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI04 : (w 3 + w 4 + w 5 + w 7 + w 10) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI05 : (w 4 + w 5 + w 6 + w 7 + w 10) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI06 : (w 5 + w 6 + w 7 + w 11) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI07 : (w 0 + w 1 + w 8 + w 11) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI08 : (w 0 + w 6 + w 8 + w 11) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI09 : (w 5 + w 6 + w 8 + w 11) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI10 : (w 0 + w 1 + w 9 + w 11) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI11 : (w 7 + w 9 + w 11) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI12 : (w 0 + w 1 + w 2 + w 12) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI13 : (w 1 + w 2 + w 3 + w 12) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI14 : (w 0 + w 1 + w 8 + w 12) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI15 : (w 0 + w 6 + w 8 + w 12) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI16 : (w 2 + w 3 + w 4 + w 10 + w 12) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI17 : (w 3 + w 4 + w 5 + w 10 + w 12) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI18 : (w 4 + w 5 + w 6 + w 10 + w 12) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hI19 : (w 5 + w 6 + w 8 + w 10 + w 12) \u2264 (3 / 8 : \u211d) * literalMass w)\n    (hHeavy : (1 / 2 : \u211d) * literalMass w \u2264 (w 0 + w 1 + w 2 + w 3 + w 4 + w 5 + w 6 + w 8))\n    (hPath0 : (1 / 2 : \u211d) * literalMass w \u2264 (w 2 + w 3 + w 4 + w 5 + w 7 + w 9 + w 10))\n    (hPath1 : (1 / 2 : \u211d) * literalMass w \u2264 (w 0 + w 1 + w 2 + w 3 + w 4 + w 10 + w 12))\n    (hPath2 : (-1 / 2 : \u211d) * literalMass w \u2264 ((-w 0) + (-w 1) + (-w 2) + (-w 3) + (-w 12)))\n    (hPath3 : (1 / 2 : \u211d) * literalMass w \u2264 (w 0 + w 1 + w 2 + w 3 + w 9 + w 12))\n    (hPath4 : (-1 / 2 : \u211d) * literalMass w \u2264 ((-w 3) + (-w 4) + (-w 5) + (-w 6) + (-w 10) + (-w 12)))\n    (hPath5 : (-1 / 2 : \u211d) * literalMass w \u2264 ((-w 2) + (-w 3) + (-w 4) + (-w 5) + (-w 10) + (-w 12)))\n    (hPath6 : (1 / 2 : \u211d) * literalMass w \u2264 (w 2 + w 3 + w 4 + w 5 + w 7 + w 10 + w 12))\n    : \u2203 t : Fin 13 \u2192 \u211d, (\u2200 i, 0 \u2264 t i \u2227 t i \u2264 w i) \u2227\n        literalMass t = literalMass w / 2 \u2227\n        literalEnergy t \u2264 (literalMass w)^2 / 25 := by\n  have hf0 : 0 \u2264 E128Session82f0.QPrototype.f0 w := by\n    dsimp [E128Session82f0.QPrototype.f0, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI00\n    linarith only [hI00]\n  have hf1 : 0 \u2264 E128Session82f0.QPrototype.f1 w := by\n    dsimp [E128Session82f0.QPrototype.f1, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI01\n    linarith only [hI01]\n  have hf2 : 0 \u2264 E128Session82f0.QPrototype.f2 w := by\n    dsimp [E128Session82f0.QPrototype.f2, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI02\n    linarith only [hI02]\n  have hf3 : 0 \u2264 E128Session82f0.QPrototype.f3 w := by\n    dsimp [E128Session82f0.QPrototype.f3, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI03\n    linarith only [hI03]\n  have hf4 : 0 \u2264 E128Session82f0.QPrototype.f4 w := by\n    dsimp [E128Session82f0.QPrototype.f4, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI04\n    linarith only [hI04]\n  have hf5 : 0 \u2264 E128Session82f0.QPrototype.f5 w := by\n    dsimp [E128Session82f0.QPrototype.f5, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI05\n    linarith only [hI05]\n  have hf6 : 0 \u2264 E128Session82f0.QPrototype.f6 w := by\n    dsimp [E128Session82f0.QPrototype.f6, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI06\n    linarith only [hI06]\n  have hf7 : 0 \u2264 E128Session82f0.QPrototype.f7 w := by\n    dsimp [E128Session82f0.QPrototype.f7, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI07\n    linarith only [hI07]\n  have hf8 : 0 \u2264 E128Session82f0.QPrototype.f8 w := by\n    dsimp [E128Session82f0.QPrototype.f8, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI08\n    linarith only [hI08]\n  have hf9 : 0 \u2264 E128Session82f0.QPrototype.f9 w := by\n    dsimp [E128Session82f0.QPrototype.f9, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI09\n    linarith only [hI09]\n  have hf10 : 0 \u2264 E128Session82f0.QPrototype.f10 w := by\n    dsimp [E128Session82f0.QPrototype.f10, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI10\n    linarith only [hI10]\n  have hf11 : 0 \u2264 E128Session82f0.QPrototype.f11 w := by\n    dsimp [E128Session82f0.QPrototype.f11, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI11\n    linarith only [hI11]\n  have hf12 : 0 \u2264 E128Session82f0.QPrototype.f12 w := by\n    dsimp [E128Session82f0.QPrototype.f12, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI12\n    linarith only [hI12]\n  have hf13 : 0 \u2264 E128Session82f0.QPrototype.f13 w := by\n    dsimp [E128Session82f0.QPrototype.f13, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI13\n    linarith only [hI13]\n  have hf14 : 0 \u2264 E128Session82f0.QPrototype.f14 w := by\n    dsimp [E128Session82f0.QPrototype.f14, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI14\n    linarith only [hI14]\n  have hf15 : 0 \u2264 E128Session82f0.QPrototype.f15 w := by\n    dsimp [E128Session82f0.QPrototype.f15, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI15\n    linarith only [hI15]\n  have hf16 : 0 \u2264 E128Session82f0.QPrototype.f16 w := by\n    dsimp [E128Session82f0.QPrototype.f16, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI16\n    linarith only [hI16]\n  have hf17 : 0 \u2264 E128Session82f0.QPrototype.f17 w := by\n    dsimp [E128Session82f0.QPrototype.f17, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI17\n    linarith only [hI17]\n  have hf18 : 0 \u2264 E128Session82f0.QPrototype.f18 w := by\n    dsimp [E128Session82f0.QPrototype.f18, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI18\n    linarith only [hI18]\n  have hf19 : 0 \u2264 E128Session82f0.QPrototype.f19 w := by\n    dsimp [E128Session82f0.QPrototype.f19, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hI19\n    linarith only [hI19]\n  have hf20 : 0 \u2264 E128Session82f0.QPrototype.f20 w := by\n    dsimp [E128Session82f0.QPrototype.f20, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hHeavy\n    linarith only [hHeavy]\n  have hp0 : 0 \u2264 E128Session82f0.QPrototype.path0 w := by\n    dsimp [E128Session82f0.QPrototype.path0, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hPath0\n    linarith only [hPath0]\n  have hp1 : 0 \u2264 E128Session82f0.QPrototype.path1 w := by\n    dsimp [E128Session82f0.QPrototype.path1, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hPath1\n    linarith only [hPath1]\n  have hp2 : 0 \u2264 E128Session82f0.QPrototype.path2 w := by\n    dsimp [E128Session82f0.QPrototype.path2, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hPath2\n    linarith only [hPath2]\n  have hp3 : 0 \u2264 E128Session82f0.QPrototype.path3 w := by\n    dsimp [E128Session82f0.QPrototype.path3, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hPath3\n    linarith only [hPath3]\n  have hp4 : 0 \u2264 E128Session82f0.QPrototype.path4 w := by\n    dsimp [E128Session82f0.QPrototype.path4, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hPath4\n    linarith only [hPath4]\n  have hp5 : 0 \u2264 E128Session82f0.QPrototype.path5 w := by\n    dsimp [E128Session82f0.QPrototype.path5, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hPath5\n    linarith only [hPath5]\n  have hp6 : 0 \u2264 E128Session82f0.QPrototype.path6 w := by\n    dsimp [E128Session82f0.QPrototype.path6, E128Session82f0.QPrototype.mass]\n    dsimp [literalMass] at hPath6\n    linarith only [hPath6]\n  obtain \u27e8t, ht, hm, he\u27e9 := E128Session82f0.Compact.FastResidual.leaf3 w hw hf0 hf1 hf2 hf3 hf4 hf5 hf6 hf7 hf8 hf9 hf10 hf11 hf12 hf13 hf14 hf15 hf16 hf17 hf18 hf19 hf20 hp0 hp1 hp2 hp3 hp4 hp5 hp6\n  refine \u27e8t, ht, ?_, ?_\u27e9\n  \u00b7 simpa only [mass_eq] using hm\n  \u00b7 simpa only [mass_eq, energy_eq] using he\n\nend E128Expected82f0\n",
+    "git_blob": "2fd64ce707285bcb966eaaa22392b71265f4ef3e",
+    "module": "E128Expected82f0",
+    "sha256": "a746776d934e9143bc1b042488bda2b71dfad388af43a46befbdc9ee8dbf5551"
+  },
+  "data": [
+    {
+      "bytes": 337680,
+      "git_blob": "4df1c15f2fb6ba9ee664f9fad0731f78eba6d1c9",
+      "path": "verification/erdos128/session-82f0/compression/alpha-3-8-sos-common-grid.json",
+      "sha256": "977f46ed716f665459aeb2e9f92d0bbd3fb72d6d2f933bd9067c45155be58e80"
+    },
+    {
+      "bytes": 3384,
+      "git_blob": "e673bafe3c06117790a987ab36c4a3ad2a9bbea3",
+      "path": "verification/erdos128/session-82f0/q-prototype-compressed/contract-input.json",
+      "sha256": "307a660b5c7e785b596ca073b91cde6d05581a1343989e99053b2d023f1bbf7f"
+    },
+    {
+      "bytes": 19867,
+      "git_blob": "9b8aef7b9ea0bf0cbf25984493e0d9317fdf1a82",
+      "path": "verification/erdos128/session-82f0/review/compact-checker/leaf3-integer-data.json",
+      "sha256": "546a86a538ce8c93b4f629fc204cfa63da698d2c84fe95d90e0ea3521d1e5562"
+    },
+    {
+      "bytes": 2998,
+      "git_blob": "a34cfbc22fb9ad5e5d030867e8d3731a9a9eb41c",
+      "path": "verification/erdos128/session-82f0/review/compact-checker/generation-manifest.json",
+      "sha256": "771d20e547b42ac3eea22340cae06fddcd671a374afd5231c584566098d41e90"
+    },
+    {
+      "bytes": 1827,
+      "git_blob": "209a65ed85a1a8c718a498767e988e2919c620ad",
+      "path": "verification/erdos128/session-82f0/review/compact-checker/source-review.json",
+      "sha256": "02f1a842021ed7145c1be7ab0cfabe53d76612e9fcf59a43fcb6b965b585ee79"
+    },
+    {
+      "bytes": 14114,
+      "git_blob": "7a69fe5e9583a782a56946fb5f338a83533fa452",
+      "path": "verification/erdos128/session-82f0/review/compact-checker/generate_data.py",
+      "sha256": "3c7aa85aa1a70b88d7603b4c5a83beefe0d16888cb9d8b378d9556b5e1164ca2"
+    },
+    {
+      "bytes": 2707,
+      "git_blob": "f80764cc29572417e2454890ed11c28fe6e496c2",
+      "path": "verification/erdos128/session-82f0/review/compact-checker/staging-manifest.json",
+      "sha256": "f81db7c41b3b41dd525f9deab99e4a3ca3f489a2918f195cdfd274d85eb93727"
+    }
+  ],
+  "independent_contract_review": {
+    "bytes": 22232,
+    "git_blob": "ca14ca07dc583033164d34df0fd2f605464b1404",
+    "path": "verification/erdos128/session-82f0/harness/requests/fast-residual-leaf3.review.json",
+    "sha256": "3d6cac70c4e3cc868f1f6b0abc615532330dfdf964aed89f770226a9b06bde1f"
+  },
+  "kernel_timeout_seconds": 1800,
+  "kind": "E128_DONOR_SUPPORT",
+  "modules": [
+    {
+      "bytes": 4461,
+      "git_blob": "06b6066e0b40a12199fd84e1b7bd5b45d62e7cbf",
+      "module": "E128Session82f0.QPrototype.Definitions",
+      "path": "verification/erdos128/session-82f0/q-prototype-compressed/E128Session82f0/QPrototype/Definitions.lean",
+      "sha256": "75135c578ad3f57d22bd3fa9a5ef2b974e1f068065534691a450719ce7a5369a"
+    },
+    {
+      "bytes": 1083,
+      "git_blob": "c8c08faef7bd8c4a16bc59882469dc6002af62d7",
+      "module": "E128Session82f0.CompactSelection",
+      "path": "lemmas/E128Session82f0/CompactSelection.lean",
+      "sha256": "a7e1bd8aebb85e1ea7844198d74089924393a6ff0e6a1e2f522d7406c8b80a55"
+    },
+    {
+      "bytes": 5353,
+      "git_blob": "5fdaedd894dce4453812663f221a7922eb818254",
+      "module": "E128Session82f0.Compact.Algebra",
+      "path": "lemmas/E128Session82f0/Compact/Algebra.lean",
+      "sha256": "0202d715b4fec5ec98cd5074706f737beb27b1684d62a8f02864cd4722e8de13"
+    },
+    {
+      "bytes": 4737,
+      "git_blob": "4961c8612fd42246fc0ccad61cfbf945db7fb9db",
+      "module": "E128Session82f0.Compact.Capacity",
+      "path": "lemmas/E128Session82f0/Compact/Capacity.lean",
+      "sha256": "c9b42b5fb763d4ed1c56c6157b5249b14890d14d805061470743193c89a762ff"
+    },
+    {
+      "bytes": 7505,
+      "git_blob": "c4f124b9a3e75cdb83754ab7beef893bb71e1522",
+      "module": "E128Session82f0.Compact.Half",
+      "path": "lemmas/E128Session82f0/Compact/Half.lean",
+      "sha256": "886a727e0ebfb259452b001f2b393582819651a04c6f7cf0270f0d35a54823f7"
+    },
+    {
+      "bytes": 5253,
+      "git_blob": "e107a23a89442f57a0722a897699f450f16fc3db",
+      "module": "E128Session82f0.Compact.Certificate",
+      "path": "lemmas/E128Session82f0/Compact/Certificate.lean",
+      "sha256": "43c2ccbfede2125aac9486f7e9f74be44d07117eec35dc63eb874f9170197f42"
+    },
+    {
+      "bytes": 7067,
+      "git_blob": "44ac2ab9479bfe0b4ba543470f5aed02b7d2e7a3",
+      "module": "E128Session82f0.Compact.Data",
+      "path": "lemmas/E128Session82f0/Compact/Data.lean",
+      "sha256": "341d5d22d127068664797760031fb65ccad685067d72b46b87bf99dfd07b98d1"
+    },
+    {
+      "bytes": 6033,
+      "git_blob": "c4a62e7c5bf732c1e8c4ed800298556ef02ea53f",
+      "module": "E128Session82f0.Compact.Leaf3",
+      "path": "lemmas/E128Session82f0/Compact/Leaf3.lean",
+      "sha256": "0b32cf64f6f14f8d21612e6e29637ae449a4eaf9d26770e7e8843aaf749034c9"
+    },
+    {
+      "bytes": 9232,
+      "git_blob": "4cb2edd0e93243f34c100519fe22f9a85f355525",
+      "module": "E128Session82f0.Compact.FastResidual",
+      "path": "lemmas/E128Session82f0/Compact/FastResidual.lean",
+      "sha256": "9f7569784aa8a784436310e6591cab61de1d84e7b33521fa71e4114c1da98bf7"
+    },
+    {
+      "bytes": 1075,
+      "git_blob": "24d8994617a2dd07c844a9b0ede14cf901f6ccd8",
+      "module": "E128Session82f0.Compact.FastResidualTiny",
+      "path": "lemmas/E128Session82f0/Compact/FastResidualTiny.lean",
+      "sha256": "1b544eae523d4fe80a795ceb7d2ea74004279a6fcc4e6ff89a2eafce2dc7acc2"
+    },
+    {
+      "bytes": 3982,
+      "git_blob": "fcd227f636dd7c77a119046e366db4a0c73bd91f",
+      "module": "E128Session82f0.Compact.FastResidualProbe",
+      "path": "lemmas/E128Session82f0/Compact/FastResidualProbe.lean",
+      "sha256": "134bf23492de1605b4e2d236d82f4fc854de3aa672e788e84e0c6a60e9f521a3"
+    }
+  ],
+  "new_square_hypotheses": 0,
+  "pins": {
+    "bytes": 1436,
+    "git_blob": "3afd31ad88ed459f25f8f8ed8622927dba7ccb4f",
+    "sha256": "a70d9235cab993c831ba217d4bb70f63cd753d75aededa71a02fc3399034120b"
+  },
+  "registered_stock_verdict": null,
+  "schema_version": 1,
+  "scope": "Structural-list residual computation on the same accepted conditional3/8 leaf3 with all original twenty independent bounds, heavy condition and seven signed branch premises; no full donor or full-domain claim.",
+  "source_commit": "61d4523bb411628e567e8174ed35d951dad2af04",
+  "source_tree": "9974207916a3a5b2cfa526e879d05b864b2d4c77",
+  "support_level": "conditional_leaf_timing_comparison",
+  "theorems": [
+    "E128Session82f0.Compact.FastResidual.compute_entry",
+    "E128Session82f0.Compact.FastResidual.checkLeafFast_sound",
+    "E128Session82f0.Compact.FastResidual.fastLeaf3_computed",
+    "E128Session82f0.Compact.FastResidual.fastLeaf3_checked",
+    "E128Session82f0.Compact.FastResidual.leaf3"
+  ],
+  "whole_domain_binding": false
+}

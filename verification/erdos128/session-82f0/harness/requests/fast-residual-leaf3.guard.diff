@@ -1,0 +1,17 @@
+--- accepted-compact-leaf3
++++ same-literal-fast-residual-leaf3
+@@ -1,4 +1,4 @@
+-import E128Session82f0.Compact.Leaf3
++import E128Session82f0.Compact.FastResidualProbe
+ 
+ /- Independent literal check of compressed q leaf 3 only. All seven branch
+ hypotheses remain explicit; no full-domain or original-donor binding is asserted. -/
+@@ -164,7 +164,7 @@
+     dsimp [E128Session82f0.QPrototype.path6, E128Session82f0.QPrototype.mass]
+     dsimp [literalMass] at hPath6
+     linarith only [hPath6]
+-  obtain ⟨t, ht, hm, he⟩ := E128Session82f0.Compact.leaf3 w hw hf0 hf1 hf2 hf3 hf4 hf5 hf6 hf7 hf8 hf9 hf10 hf11 hf12 hf13 hf14 hf15 hf16 hf17 hf18 hf19 hf20 hp0 hp1 hp2 hp3 hp4 hp5 hp6
++  obtain ⟨t, ht, hm, he⟩ := E128Session82f0.Compact.FastResidual.leaf3 w hw hf0 hf1 hf2 hf3 hf4 hf5 hf6 hf7 hf8 hf9 hf10 hf11 hf12 hf13 hf14 hf15 hf16 hf17 hf18 hf19 hf20 hp0 hp1 hp2 hp3 hp4 hp5 hp6
+   refine ⟨t, ht, ?_, ?_⟩
+   · simpa only [mass_eq] using hm
+   · simpa only [mass_eq, energy_eq] using he
