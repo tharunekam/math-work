@@ -10,7 +10,7 @@ W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
 OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261212-c96-column-implication-cover-66/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261212-c96-joint-column-cover-67"
+RUN="mo316208-cap-auto-20261212-c96-joint-column-cover-67-retry1"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -95,6 +95,7 @@ def guard(ops,legacy,now,claim):
         if not any(w["id"]==49002727358 and w["head_sha"]=="b6a15273c34ec8cb4d4c7e7877b1aff3d5289821" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 64 terminal receipt missing")
         if not any(w["id"]==49008901457 and w["head_sha"]=="3aa8661c5616f24334a98d2f2d7ae7151845fcbb" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 65 terminal receipt missing")
         if not any(w["id"]==49014980675 and w["head_sha"]=="804356815c51cab16bfd8b33dbefe47d9dff7e11" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 66 terminal receipt missing")
+        if not any(w["id"]==49021121027 and w["head_sha"]=="0e29dcfea1abaa9a27a49936a8a5180a4ed9fda0" and w["status"]=="completed" and w["conclusion"]=="failure" for w in own_runs):raise RuntimeError("Failed generation 67 preflight terminal evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
@@ -1120,7 +1121,8 @@ with tempfile.TemporaryDirectory() as work:
                 half,tag=row[2:] if len(row)==4 else (-1,-1)
                 f.write(" ".join(map(str,[len(cols),len(edges),half,tag,*cols,*(a for e in edges for a in e)]))+"\n")
         want=any(valid_cover(rows,[i for i in range(len(rows)) if m>>i&1],nprimary) for m in range(1<<len(rows)))
-        run=subprocess.run([str(exe),str(fn),"3","0","0"],env=env,check=True,capture_output=True,text=True,timeout=10)
+        run=subprocess.run([str(exe),str(fn),"3","0","0"],env=env,check=False,capture_output=True,text=True,timeout=10)
+        assert run.returncode==0,(name,run.returncode,run.stdout,run.stderr)
         got=json.loads(run.stdout)
         assert got["status"]==("FOUND" if want else "EXHAUSTED"),(name,want,got)
         if want:assert valid_cover(rows,got["row_ids"],nprimary)
@@ -1202,7 +1204,16 @@ with tempfile.TemporaryDirectory() as work:
             edges=[tuple(rng.sample(range(ncomp),2)) for _ in range(rng.randrange(1,3))]
             rows.append((cols,edges))
         smoke.append(small_test(rows,nprimary,ncols,ncomp,"intersection_random_%d"%trial))
-    smoke.append(small_test([([i,j],[]) for i in range(3) for j in (5,6,7)]+[([3,j],[]) for j in (8,9,10)]+[([4,j],[]) for j in (5,11,12,13)],5,14,1,"joint_forced_secondary_conflict"))
+    # Host 49021121027 failed before ownership or search: the old fixture
+    # supplied zero edges to ordinary rows, which the parser rejects. Each
+    # degree domain now has a nonempty edge on its own disjoint vertex pair.
+    # This preserves the intended Hall-tight constraint and adds no cycles.
+    # Independent local exhaustive check: 18 tuples on domains 0..3,
+    # forced secondary columns {5,6,7}, 54 complete covers, none uses row 12.
+    fixture=[([i,j],[(2*i,2*i+1)]) for i in range(3) for j in (5,6,7)]+[([3,j],[(6,7)]) for j in (8,9,10)]+[([4,j],[(8,9)]) for j in (5,11,12,13)]
+    solutions=[ids for ids in itertools.combinations(range(len(fixture)),5) if valid_cover(fixture,ids,5)]
+    assert len(solutions)==54 and all(12 not in ids for ids in solutions)
+    smoke.append(small_test(fixture,5,14,10,"joint_forced_secondary_conflict"))
     assert smoke[-1]["expected"] and smoke[-1]["joint_implication_hits"]>0, "joint forced-column control not exercised"
     for trial in range(24):
         nprimary=5;ncols=9;ncomp=7
@@ -1517,7 +1528,7 @@ with tempfile.TemporaryDirectory() as work:
         state["upper_cap_found"]=info["exact_upper_verified"]
         state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Compare joint forced-column hits, rollback counts and search depth with generation 66; independently replay any exhaustion before treating it as a finite result. A budget, error or diagnostic outcome is not an exclusion.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="## C96 simultaneous-domain forced-column propagation\n\n242 actual receipt files reconciled from immutable Git bytes. Generation 66 removed and restored 23,659,131 rows and reached depth 13 without a cap. For a bounded family of uncovered mandatory columns, every completion restricts to a compatible tuple of distinct rows covering them. Intersect the unions of occupied non-query columns over every such tuple; a live row that covers any forced column but none of the queried columns is incompatible with every completion. An interrupted tuple enumeration discards its provisional intersection and contributes no new pruning. Early stopping is allowed only when all row supports are established and the intersection is empty. The previous single-domain implications, exact tag and physical forest conditions, and reverse rollback are preserved. The targeted Hall-tight secondary-column control and 24 additional randomized brute-force controls supplement the previous 227 controls. This is candidate finding, not a formal exclusion or independent external review.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="## C96 simultaneous-domain forced-column propagation\n\n242 actual receipt files reconciled from immutable Git bytes. Generation 66 removed and restored 23,659,131 rows and reached depth 13 without a cap. For a bounded family of uncovered mandatory columns, every completion restricts to a compatible tuple of distinct rows covering them. Intersect the unions of occupied non-query columns over every such tuple; a live row that covers any forced column but none of the queried columns is incompatible with every completion. An interrupted tuple enumeration discards its provisional intersection and contributes no new pruning. Early stopping is allowed only when all row supports are established and the intersection is empty. The previous single-domain implications, exact tag and physical forest conditions, and reverse rollback are preserved. Host 49021121027 failed before acquisition or search because the original Hall-tight control used parser-invalid empty ordinary rows. The repaired fixture gives each of the five primary domains a distinct nonempty forest edge; independent enumeration found 18 compatible local tuples, forced columns {5,6,7}, and 54 complete covers, none using row 12. The runner rechecks the 54-cover census and exercises forced-column removal, with 24 additional randomized brute-force controls supplementing the previous 227 controls. This is candidate finding, not a formal exclusion or independent external review.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
