@@ -393,3 +393,16 @@ acceptance. The compressed report and exact code bindings are preserved in
 changed vertex dataset removed zero splits, with no minimality claim or
 packet mutation. Root's independent decoder review retains the explicit
 stock string-literal and inert payload-token failures.
+
+The next strict conditional prototype request pins source 3f1b9a15 and the
+one-character local-binder repair. Domain run 48916649641 and the original
+array-based arithmetic run 48915044202 remain independent immutable checks.
+
+A separate shrinking-list arithmetic implementation is now frozen in
+`review/bareiss-list-probe-staging.json`. It uses the identical original
+92 by 92 matrix and expected denominator/91 numerators as the array probe.
+Its bounded Python mirror verifies all 255,346 elimination updates and
+expected fractions in 0.1556 seconds, with every checked division exact.
+This is not a Lean timing result. Only the computation implementation differs;
+no mathematical target, source gate, original run or Reconstruct adapter is
+replaced. Its own strict literal-oracle/kernel gate remains pending.
