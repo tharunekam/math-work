@@ -1,0 +1,110 @@
+name: E107 genuine canonical interface and real child 82f0
+on:
+  push:
+    branches: ['swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2']
+    paths:
+      - 'verification/e107-reduced-9538/session-82f0/canonical-interface/gate/check.py'
+      - 'verification/e107-reduced-9538/session-82f0/canonical-interface/gate/request.json'
+      - '.github/workflows/e107-canonical-82f0.yml'
+      - 'lemmas/E107Session82f0/Prototype/Root.lean'
+      - 'lemmas/E107Session82f0/Prototype/Child.lean'
+      - 'lemmas/E107Session82f0/Prototype/Leaf.lean'
+permissions:
+  contents: read
+jobs:
+  canonical:
+    name: canonical-stock-and-native
+    runs-on: ubuntu-24.04
+    timeout-minutes: 335
+    env:
+      DRIVER: verification/e107-reduced-9538/session-82f0/canonical-interface/gate
+      LEAN_NUM_THREADS: '1'
+      MALLOC_ARENA_MAX: '1'
+    steps:
+      - name: Reserve disposable hosted runner resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+          mkdir -p "$RUNNER_TEMP/result/setup"
+          test ! -e "$RUNNER_TEMP/e107-canonical-82f0.swap"
+          sudo fallocate -l 16G "$RUNNER_TEMP/e107-canonical-82f0.swap"
+          sudo chmod 600 "$RUNNER_TEMP/e107-canonical-82f0.swap"
+          sudo mkswap "$RUNNER_TEMP/e107-canonical-82f0.swap"
+          sudo swapon "$RUNNER_TEMP/e107-canonical-82f0.swap"
+          free -h | tee "$RUNNER_TEMP/result/setup/memory.txt"
+          df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/result/setup/disk.txt"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/e107-reduced-9538/session-82f0/canonical-interface/gate/
+            /lemmas/E107Session82f0/Prototype/
+            /.github/workflows/e107-canonical-82f0.yml
+      - name: Preserve the actual workflow before setup
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp driver/.github/workflows/e107-canonical-82f0.yml "$RUNNER_TEMP/result/setup/workflow.yml"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: e1153699066dbbc514af8075a7af96bf1d6ac733
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install exact official Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o lean-e107.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean-e107.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean-e107.tar.zst
+          rm lean-e107.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore genuine pinned package cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee "$RUNNER_TEMP/result/setup/lean-version.txt"
+          lake exe cache get > "$RUNNER_TEMP/result/setup/mathlib-cache.log" 2>&1 || { tail -80 "$RUNNER_TEMP/result/setup/mathlib-cache.log"; exit 1; }
+      - name: Check real root child and leaf with both gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "driver/$DRIVER/check.py" "driver/$DRIVER/request.json" \
+            --upstream upstream --formal formal --output "$RUNNER_TEMP/result"
+      - name: Retain actual successes and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-canonical-82f0-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/result/
+            driver/verification/e107-reduced-9538/session-82f0/canonical-interface/gate/
+          retention-days: 30
+          if-no-files-found: error

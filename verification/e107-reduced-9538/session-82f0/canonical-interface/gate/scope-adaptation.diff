@@ -1,0 +1,181 @@
+--- baseline/check.py
++++ check.py
+@@ -217,7 +217,7 @@
+     try:
+         need(request["schema"] == "e107-canonical-stock-native-v1" and request["enabled"] is True,
+              "Request is not a reviewed enabled E107 gate")
+-        need(request["session"] == "sess-20261211-2304-n2xr", "Wrong owning session")
++        need(request["session"] == "sess-20261211-2255-82f0", "Wrong owning session")
+         need(request["execution"] == {
+             "stock_options_unchanged": True, "stock_stage_timeout_seconds": 60,
+             "stock_build_timeout_seconds": 1200, "stock_submission_timeout_seconds": 1800,
+--- baseline/request.json
++++ request.json
+@@ -1,8 +1,8 @@
+ {
+   "schema": "e107-canonical-stock-native-v1",
+   "enabled": true,
+-  "session": "sess-20261211-2304-n2xr",
+-  "claim_commit": "d5634281e109681bac2c341ca4b1e37b86064e0e",
++  "session": "sess-20261211-2255-82f0",
++  "claim_commit": "f5c687fe1a81643dd9bc89615f54710ca72df406",
+   "scope": "Exact genuine canonical root interface, meaningful singleton21/rest child reduction, and original sample21 trace leaf after the single all_goals continuation repair. This verifies the interface chain, not all canonical990 leaves or the full problem.",
+   "upstream": {
+     "repository": "lefttosolve2/open-math-agents",
+@@ -561,10 +561,10 @@
+     {
+       "id": "root",
+       "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean",
+-      "source_path": "lemmas/E107CanonicalN2xr/Root.lean",
+-      "bytes": 330552,
+-      "git_blob": "66aa13f11663587681fd3c25617f647523512aea",
+-      "sha256": "b3f11c1beb3f2f7b0fd15175474352308709280d3eb08fa1e9f16cbda751ec4b",
++      "source_path": "lemmas/E107Session82f0/Prototype/Root.lean",
++      "bytes": 330553,
++      "git_blob": "23633eec61ddbefaf8a9f7bc52de4dd4a019bf32",
++      "sha256": "e75848b7f627a9191da6bddb32df06ed577527ff3f27bee609d4b94183befb08",
+       "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2",
+       "imports": [
+         "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1"
+@@ -584,10 +584,10 @@
+     {
+       "id": "child",
+       "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R1.lean",
+-      "source_path": "lemmas/E107CanonicalN2xr/Child.lean",
+-      "bytes": 98762,
+-      "git_blob": "2bfbe76496c645ad6b5f33191d0770516944891b",
+-      "sha256": "09271e20a35a25b673f43b5654db0f264a9dc360d642fdc267ef21eea5c2a143",
++      "source_path": "lemmas/E107Session82f0/Prototype/Child.lean",
++      "bytes": 98763,
++      "git_blob": "95e8f9e573099b75508377b35a2105082de681dd",
++      "sha256": "df8839cc261fc8ced681454aa0091cf6ce95072310b1f382e1fc6ccf32baeec3",
+       "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R1",
+       "imports": [
+         "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2"
+@@ -607,10 +607,10 @@
+     {
+       "id": "leaf",
+       "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R1.H1.lean",
+-      "source_path": "lemmas/E107CanonicalN2xr/Leaf.lean",
+-      "bytes": 2862,
+-      "git_blob": "076297824632374a679ecee50391e5d28d252c3c",
+-      "sha256": "4cdca27ecef91eb0f668ad27cd520078255b5d0772e4acec1fe81abd2c5d2111",
++      "source_path": "lemmas/E107Session82f0/Prototype/Leaf.lean",
++      "bytes": 2863,
++      "git_blob": "745c8e480b370ea5a2f34038bd64c456d62d37fd",
++      "sha256": "fabd7826e33a8a8d9fc660404917013672e6319e9ad384c729b7b304ed0ab9f0",
+       "module": "E107CanonicalLeafL8f5",
+       "imports": [
+         "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R1"
+@@ -673,7 +673,7 @@
+       "--json"
+     ]
+   },
+-  "workflow_path": ".github/workflows/e107-canonical-n2xr.yml",
++  "workflow_path": ".github/workflows/e107-canonical-82f0.yml",
+   "provenance": {
+     "original_accepted_root_blob": "a886cd9b3bd214dbc45461a2d125921943bc177d",
+     "original_accepted_root_sha256": "0b7a5bee434d46ccdf614e83a20e36f368a5b49abaf551540556b6de75570a39",
+@@ -684,6 +684,20 @@
+     "repair_session": "sess-20261211-2304-n2xr",
+     "repair_claim_commit": "d5634281e109681bac2c341ca4b1e37b86064e0e",
+     "repair_original_worker": "c5ebfd9ef12852631f1f28a64358ab20240c2762",
+-    "repair": "Only all_goals plus its following space is inserted at original root line2817; all other three-source bytes and original credits remain unchanged."
++    "repair": "Only all_goals plus its following space is inserted at original root line2817; all other three-source bytes and original credits remain unchanged.",
++    "module_documentation_repair": {
++      "session": "sess-20261211-2255-82f0",
++      "claim_commit": "f5c687fe1a81643dd9bc89615f54710ca72df406",
++      "original_v2_worker": "3600b977b8e9ca8656fd1f7fe5aff5dff3ced5b1",
++      "original_v2_run": 48930296156,
++      "original_artifact_id": 16598232335,
++      "original_artifact_sha256": "8bb98bb26c1172ad67b59850e8cb1e24e29f6162aaf1e1713f6074382406b545",
++      "repair": "Only insert ! in each existing leading credit block to make a module docstring; all other candidate bytes remain exact.",
++      "full_990_scope_claimed": false,
++      "publication_scope_claimed": false,
++      "original_driver_sha256": "883173983df1491ab361b856927306990c03417d5b51260fb5d2ecf41ac010ee",
++      "original_request_sha256": "581eb089ed553346914a306dd22a4d884a5d3114919d94ab23bb5fcc1084311f",
++      "original_workflow_sha256": "35490fd5fdeabda4ee9acf9311a039015c7be3a2811b69b395b6f5ea137d0ac0"
++    }
+   }
+ }
+--- baseline/e107-canonical-n2xr.yml
++++ e107-canonical-82f0.yml
+@@ -1,14 +1,14 @@
+-name: E107 genuine canonical interface and real child n2xr
++name: E107 genuine canonical interface and real child 82f0
+ on:
+   push:
+     branches: ['swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2']
+     paths:
+-      - 'verification/e107-reduced-9538/session-n2xr/canonical-interface/gate/check.py'
+-      - 'verification/e107-reduced-9538/session-n2xr/canonical-interface/gate/request.json'
+-      - '.github/workflows/e107-canonical-n2xr.yml'
+-      - 'lemmas/E107CanonicalN2xr/Root.lean'
+-      - 'lemmas/E107CanonicalN2xr/Child.lean'
+-      - 'lemmas/E107CanonicalN2xr/Leaf.lean'
++      - 'verification/e107-reduced-9538/session-82f0/canonical-interface/gate/check.py'
++      - 'verification/e107-reduced-9538/session-82f0/canonical-interface/gate/request.json'
++      - '.github/workflows/e107-canonical-82f0.yml'
++      - 'lemmas/E107Session82f0/Prototype/Root.lean'
++      - 'lemmas/E107Session82f0/Prototype/Child.lean'
++      - 'lemmas/E107Session82f0/Prototype/Leaf.lean'
+ permissions:
+   contents: read
+ jobs:
+@@ -17,7 +17,7 @@
+     runs-on: ubuntu-24.04
+     timeout-minutes: 335
+     env:
+-      DRIVER: verification/e107-reduced-9538/session-n2xr/canonical-interface/gate
++      DRIVER: verification/e107-reduced-9538/session-82f0/canonical-interface/gate
+       LEAN_NUM_THREADS: '1'
+       MALLOC_ARENA_MAX: '1'
+     steps:
+@@ -27,11 +27,11 @@
+           set -euo pipefail
+           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+           mkdir -p "$RUNNER_TEMP/result/setup"
+-          test ! -e "$RUNNER_TEMP/e107-canonical-n2xr.swap"
+-          sudo fallocate -l 16G "$RUNNER_TEMP/e107-canonical-n2xr.swap"
+-          sudo chmod 600 "$RUNNER_TEMP/e107-canonical-n2xr.swap"
+-          sudo mkswap "$RUNNER_TEMP/e107-canonical-n2xr.swap"
+-          sudo swapon "$RUNNER_TEMP/e107-canonical-n2xr.swap"
++          test ! -e "$RUNNER_TEMP/e107-canonical-82f0.swap"
++          sudo fallocate -l 16G "$RUNNER_TEMP/e107-canonical-82f0.swap"
++          sudo chmod 600 "$RUNNER_TEMP/e107-canonical-82f0.swap"
++          sudo mkswap "$RUNNER_TEMP/e107-canonical-82f0.swap"
++          sudo swapon "$RUNNER_TEMP/e107-canonical-82f0.swap"
+           free -h | tee "$RUNNER_TEMP/result/setup/memory.txt"
+           df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/result/setup/disk.txt"
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+@@ -40,14 +40,14 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /verification/e107-reduced-9538/session-n2xr/canonical-interface/gate/
+-            /lemmas/E107CanonicalN2xr/
+-            /.github/workflows/e107-canonical-n2xr.yml
++            /verification/e107-reduced-9538/session-82f0/canonical-interface/gate/
++            /lemmas/E107Session82f0/Prototype/
++            /.github/workflows/e107-canonical-82f0.yml
+       - name: Preserve the actual workflow before setup
+         shell: bash
+         run: |
+           set -euo pipefail
+-          cp driver/.github/workflows/e107-canonical-n2xr.yml "$RUNNER_TEMP/result/setup/workflow.yml"
++          cp driver/.github/workflows/e107-canonical-82f0.yml "$RUNNER_TEMP/result/setup/workflow.yml"
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+         with:
+           repository: lefttosolve2/open-math-agents
+@@ -102,9 +102,9 @@
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: e107-canonical-n2xr-${{ github.run_id }}-${{ github.run_attempt }}
++          name: e107-canonical-82f0-${{ github.run_id }}-${{ github.run_attempt }}
+           path: |
+             ${{ runner.temp }}/result/
+-            driver/verification/e107-reduced-9538/session-n2xr/canonical-interface/gate/
++            driver/verification/e107-reduced-9538/session-82f0/canonical-interface/gate/
+           retention-days: 30
+           if-no-files-found: error
