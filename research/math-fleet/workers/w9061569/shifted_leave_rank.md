@@ -44,6 +44,23 @@ For rigor with a possibly unbounded p/d or q/d, pass to a subsequence where the 
 
 Sharpness of the constants for graphs is not claimed. The integral dispersion constant is exactly sharp for scalar distributions. The finite spectral bound alone uses only PSD and the leave row sums; the new near-band conclusion also uses actual original graph degree mixing, not merely a prescribed regular Gram matrix. No claim of separation from every prior condition. This excludes high-multiplicity witness families, not arbitrary graphs, and does not prove the universal forbidden orders or the Erdős 552(ii) root.
 
+## Explicit nearest-band finite threshold
+
+For j=0, t=1 and d>=1024, we can remove asymptotic notation:
+    5 rank(L+I) >= 6d,       10 n_+(L+I) >= 11d.
+Indeed n=d^2+floor(d/2)+eta and (d-1)D<=n-1 give D<=d+1, so H<=1. Here S=S_1<=3d/2+1. The offset error is at most 1, and the remaining finite error is at most 3+sqrt((D+S)/4). For d>=1024, 4+sqrt((5d/2+2)/4)<=d/24: use d/24-4>=d/32 and (5d/2+2)<=d^2/256. Consequently F>=nd/3. The elementary inequalities SD<=8d^2/5, S<=2D, D(D+S)<=8d^2/3 and n/D>=d-1 give
+    R >= n/D+F/(SD)-2(S-D)/D >= 29d/24-3 >= 6d/5.
+For the positive inertia bound, the correction S(S-D)+(S^2-D^2) is at most 8d^2 and D(D+S)>=d^2. Thus
+    p >= n/D+(F-S(S-D)-(S^2-D^2))/(D(D+S))
+      >= d-1+d/8-8 >= 11d/10.
+The threshold d>=1024 is sufficient, not optimized.
+
+The exact rational audit was executed twice with byte-identical output. 124 small actual graph instances plus 12 finite-field instances (48 shifts), 792 rank/inertia ledgers, 102 connected small leaves, 85 nonzero nullities, 230 nonzero negative inertia ledgers, 342 strict integer-rounded improvements over the simple trace-only rank bound, and 6164 explicit threshold arithmetic profiles passed. 3570 arbitrary integer distribution checks include 10 exact sharp controls. The finite-field computations used exact character blocks and rational congruence, not numerical eigensolver thresholds. Both archived audit blobs match the executed local files:
+* erdos552_shifted_leave_rank_audit.py SHA256 56639d43ee519a83f509e6fd9743c20a00e74e84d42d09670eccf0d671715ad4; Git ca78f57eedaf84d6b07bc233fb2824a0cabfaf2f
+* erdos552_shifted_leave_rank_audit.json SHA256 d468fb9eacb42215cb830b97b7b5a4faab627588ec4980ec2b0938ca31f746b9; Git 200c33367ca032b0939fc52351a5d1ea5ecf57a5
+
+A genuine min-degree-two irregular control on six vertices with edges (0,2),(0,5),(1,2),(1,3),(2,3),(3,4),(4,5) has D=3, and L+I inertia (4 positive,1 negative,1 zero). No large actual near-band rank extremizer is claimed.
+
 ## Verification scope
 
 ShiftedLeaveRank.lean formalizes the integer chord, normalized weighted integral dispersion, the scalar eigenvalue cost and exceptional correction, absolute diagonal estimate and finite spectral summation. The extraction using actual adjacency, the spectral theorem and asymptotic bound is mathematical, not an end-to-end Lean graph theorem. Exact checker receipt and independent finite arithmetic/graph audit are tracked separately.
