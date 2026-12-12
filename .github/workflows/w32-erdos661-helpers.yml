@@ -1,7 +1,7 @@
 name: Erdos661 research helper check
 on:
   push:
-    branches: [research/math-fleet/w32]
+    branches: [verification/w32/20261212t202100z-quadratic-field-rigidity]
     paths:
       - research/math-fleet/workers/w32/runs/20261204t184232z/Erdos661Helpers.lean
       - .github/workflows/w32-erdos661-helpers.yml
@@ -12,11 +12,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: w32-erdos661-helpers
+  group: w32-quadratic-field-rigidity-isolated
   cancel-in-progress: false
 jobs:
   verify:
-    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w32'
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/verification/w32/20261212t202100z-quadratic-field-rigidity'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
