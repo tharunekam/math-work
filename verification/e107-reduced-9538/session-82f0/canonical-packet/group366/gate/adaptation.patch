@@ -1,0 +1,769 @@
+--- baseline/check.py
++++ check.py
+@@ -1,8 +1,9 @@
+-"""Check the genuine E107 root -> quadrant -> intermediate -> case373 leaf with unchanged stock tools.
+-
+-The four source stages are introduced sequentially. A separate native
+-layer recompiles their exact source bytes strictly and replays their objects
+-with the official independent leanchecker. No research object cache is used.
++"""Check the genuine E107 Group366 sibling originals and separate exact namespace-wrapper composition.
++
++Six original stock stages use exact import-derived ancestors. A separate native
++layer checks the three isolated originals, three namespace wrappers and exact
++group composition with strict compilation and fresh independent kernel replay.
++No research object cache is used.
+ """
+ import argparse
+ from datetime import datetime, timezone
+@@ -76,6 +77,32 @@
+     return re.findall(r"^import ([A-Za-z0-9_.]+)\s*$", source.read_text(), re.M)
+ 
+ 
++def candidate_ancestors(row, introduced, canonical_modules):
++    """Return only actual already-introduced reduction ancestors, in dependency order."""
++    by_module = {r["module"]: r for r in introduced}
++    need(len(by_module) == len(introduced) <= 6, "Duplicate or excessive introduced modules")
++    need(row["module"] in by_module, "Current stock source was not introduced")
++    result, active, done = [], {row["module"]}, set()
++    pending = [(name, False) for name in reversed(row["imports"])]
++    while pending:
++        module, leaving = pending.pop()
++        if module in canonical_modules:
++            continue
++        need(module in by_module, "Unknown or not-yet-introduced source ancestor: " + module)
++        ancestor = by_module[module]
++        need(ancestor["expected"]["type"] == "reduction", "Stock ancestor is a sibling proof: " + module)
++        if leaving:
++            active.remove(module)
++            done.add(module)
++            result.append(ancestor)
++        elif module not in done:
++            need(module not in active, "Candidate import cycle: " + module)
++            active.add(module)
++            pending.append((module, True))
++            pending.extend((name, False) for name in reversed(ancestor["imports"]))
++    return result
++
++
+ def main():
+     cli = argparse.ArgumentParser(description=__doc__)
+     cli.add_argument("request", type=Path)
+@@ -87,12 +114,12 @@
+     output.mkdir(parents=True, exist_ok=True)
+     began = time.monotonic()
+     summary = {
+-        "schema": "e107-case373-stock-native-receipt-v1",
++        "schema": "e107-group366-stock-native-receipt-v1",
+         "session": request["session"], "scope": request["scope"],
+         "complete": False, "stock_sequence_accepted": False,
+         "strict_native_sequence_accepted": False, "failure": None,
+         "root_problem_proved": False, "all_990_canonical_leaves_proved": False,
+-        "publication_performed": False,
++        "publication_performed": False, "group366_closed": False,
+         "github_sha": os.environ.get("GITHUB_SHA"),
+         "github_run_id": os.environ.get("GITHUB_RUN_ID"),
+         "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+@@ -215,7 +242,7 @@
+ 
+     save()
+     try:
+-        need(request["schema"] == "e107-case373-stock-native-v1" and request["enabled"] is True,
++        need(request["schema"] == "e107-group366-stock-native-v1" and request["enabled"] is True,
+              "Request is not a reviewed enabled E107 gate")
+         need(request["session"] == "sess-20261211-2255-82f0", "Wrong owning session")
+         need(request["execution"] == {
+@@ -225,9 +252,51 @@
+             "outer_kill_grace_seconds": 30, "driver_budget_seconds": 18000,
+             "strict_compiler_flags": STRICT_FLAGS}, "Unexpected execution policy")
+         stages = request["stages"]
+-        need([r["id"] for r in stages] == ["root", "quadrant", "intermediate", "leaf"], "Wrong sequential stage inventory")
+-        need([r["expected"]["type"] for r in stages] == ["reduction", "reduction", "reduction", "step"],
+-             "Wrong root/quadrant/intermediate/leaf kinds")
++        validation_sources = request["validation_sources"]
++        audits = request["audits"]
++        need([r["id"] for r in stages] == ["root", "quadrant", "intermediate", "leaf10", "leaf11", "leaf12"],
++             "Wrong original stock inventory")
++        need([r["expected"]["type"] for r in stages] == ["reduction", "reduction", "reduction", "step", "step", "step"],
++             "Wrong original stock source kinds")
++        need([r["hypothesis_count"] for r in stages] == [4, 4, 3, 0, 0, 0], "Wrong original hypothesis inventory")
++        need([r["id"] for r in validation_sources] == ["wrapper10", "wrapper11", "wrapper12", "close_group"],
++             "Wrong native-only validation inventory")
++        need([r["module"] for r in validation_sources] == [
++            "E107Group366ValidationLeaf10_82f0", "E107Group366ValidationLeaf11_82f0",
++            "E107Group366ValidationLeaf12_82f0", "E107Group366CloseGroup82f0"], "Wrong validation module names")
++        need([r["theorem"] for r in validation_sources] == [
++            "E107Group366Leaf10_82f0.OMA.solution", "E107Group366Leaf11_82f0.OMA.solution",
++            "E107Group366Leaf12_82f0.OMA.solution", "E107Group366_82f0.closed"], "Wrong validation theorem names")
++        need(stages[1]["imports"] == [stages[0]["module"]]
++             and stages[2]["imports"] == [stages[1]["module"]]
++             and all(r["imports"] == [stages[2]["module"]] for r in stages[3:]),
++             "Original sources are not the exact common-parent sibling graph")
++        need(all(r["imports"] == [stages[2]["module"]] for r in validation_sources[:3])
++             and validation_sources[3]["imports"] == [r["module"] for r in validation_sources[:3]],
++             "Validation sources import an original leaf or the wrong wrapper graph")
++        need([r["target"] for r in validation_sources[:3]] == [r["expected"]["target"] for r in stages[3:]]
++             and validation_sources[3]["target"] == stages[2]["expected"]["target"],
++             "Validation targets are not the original sibling and unconditional group types")
++        need([r["id"] for r in audits] == ["leaf10", "leaf11", "leaf12", "combined"], "Wrong audit inventory")
++        need([r["imports"] for r in audits] == [[r["module"]] for r in stages[3:]]
++             + [[validation_sources[3]["module"]]], "Original and combined audits are not isolated")
++        for index, audit in enumerate(audits):
++            count = 8 if index < 3 else 4
++            need(NAME.fullmatch(audit["module"]) and len(audit["axiom_names"]) == count
++                 and len(set(audit["axiom_names"])) == count
++                 and all(NAME.fullmatch(n) for n in audit["axiom_names"]), "Wrong ordered public audit inventory")
++            need(len(audit["examples"]) == 4, "Wrong exact-type audit inventory")
++        all_sources = stages + validation_sources
++        stock_ids = {r["id"] for r in stages}
++        all_source_modules = {r["module"] for r in all_sources}
++        expected_native_modules = all_source_modules | {r["module"] for r in audits}
++        canonical_modules = {r["module"] for r in request["canonical"]}
++        need(len({r["id"] for r in all_sources}) == len(all_sources) == len(all_source_modules) == 10,
++             "Duplicate source identity or wrong source count")
++        need(len(expected_native_modules) == 14 and len(canonical_modules) == 6
++             and canonical_modules.isdisjoint(expected_native_modules), "Native module identity overlap")
++        need(request["proof_source_cap_bytes"] == 524288, "Changed source cap")
++        need(request["native_seed_stock_stage"] == "leaf12", "Wrong canonical seed stock anchor")
+         checkout = Path(git(args.request.resolve().parent, "rev-parse", "--show-toplevel")).resolve()
+         head = git(checkout, "rev-parse", "HEAD")
+         need(head == os.environ.get("GITHUB_SHA"), "Driver is not the actual hosted commit")
+@@ -248,21 +317,26 @@
+         for row in all_inputs:
+             copy(upstream / row["path"], output / "inputs/upstream" / row["path"])
+         sources = {}
+-        for row in stages:
++        for row in all_sources:
+             need(NAME.fullmatch(row["module"]), "Unsafe native module")
+             source = checkout / relative(row["source_path"])
+             need(fingerprint(source) == source_pin(row), "Candidate bytes differ: " + row["id"])
++            need(row["bytes"] <= request["proof_source_cap_bytes"], "Source exceeds unchanged per-file cap")
+             need(git(checkout, "rev-parse", "HEAD:" + row["source_path"]) == row["git_blob"],
+                  "Candidate is not in actual driver checkout")
+             need(imports_of(source) == row["imports"], "Candidate has unexpected imports")
+-            target = upstream / relative(row["path"])
+-            exists = subprocess.run(
+-                ["git", "-C", str(upstream), "cat-file", "-e", "HEAD:" + row["path"]],
+-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+-            need(not exists and not target.exists(), "Candidate destination already exists on pinned upstream")
+-            copy(source, output / "inputs/candidates" / row["path"])
++            if row["id"] in stock_ids:
++                target = upstream / relative(row["path"])
++                exists = subprocess.run(
++                    ["git", "-C", str(upstream), "cat-file", "-e", "HEAD:" + row["path"]],
++                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
++                need(not exists and not target.exists(), "Candidate destination already exists on pinned upstream")
++                copy(source, output / "inputs/candidates" / row["path"])
++            else:
++                copy(source, output / "inputs/validation" / (row["module"].replace(".", "/") + ".lean"))
+             sources[row["id"]] = source
+         summary["candidate_sources"] = stages
++        summary["validation_sources"] = validation_sources
+         runtime_pin = request["runtime"]
+         catalog = json.loads((upstream / "data/catalog.json").read_bytes())
+         need(catalog["meta"]["upstreamCommit"] == runtime_pin["commit"], "Catalog/runtime pin differs")
+@@ -343,7 +417,9 @@
+                      and fingerprint(sources[prior["id"]]) == source_pin(prior),
+                      "Candidate source changed during stock execution")
+             need(snapshot() == summary["inputs_before"], "Trusted input changed during stock execution")
+-            expected_modules = request["canonical"] + [r for r in introduced[:-1]]
++            ancestors = candidate_ancestors(row, introduced, canonical_modules)
++            expected_modules = request["canonical"] + ancestors
++            state["ancestor_modules"] = [r["module"] for r in expected_modules]
+             state.update(accepted=True, axioms=used, modules=stock_objects(expected_modules))
+             save()
+         summary["stock_sequence_accepted"] = True
+@@ -360,7 +436,7 @@
+         # stock candidate objects are never reused for strict native compilation.
+         canonical = request["canonical"]
+         canonical_modules = {row["module"] for row in canonical}
+-        candidate_modules = {row["module"] for row in stages} | {request["audit"]["module"]}
++        candidate_modules = expected_native_modules
+         need(len(canonical) == len(canonical_modules) == 6
+              and canonical_modules.isdisjoint(candidate_modules),
+              "Canonical/candidate native module overlap or wrong ancestor inventory")
+@@ -373,7 +449,7 @@
+             original_source = formal / rel.with_suffix(".lean")
+             original_primary = formal / ".lake/build/lib/lean" / rel.with_suffix(".olean")
+             native_primary = build / rel.with_suffix(".olean")
+-            stock_record = summary["stock"]["leaf"]["modules"][module]
++            stock_record = summary["stock"][request["native_seed_stock_stage"]]["modules"][module]
+             need(fingerprint(original_source) == fingerprint(upstream / row["path"])
+                  == stock_record["source"] == source_pin(row),
+                  "Canonical seed source is not the genuine pinned ancestor")
+@@ -447,29 +523,34 @@
+             record["complete"] = True
+             save()
+ 
+-        for row in stages:
++        for row in all_sources:
+             source = build / (row["module"].replace(".", "/") + ".lean")
+             copy(sources[row["id"]], source)
+             need(fingerprint(source) == source_pin(row), "Strict source is not byte-identical")
+             native(row["module"], source, row["imports"])
+-        audit = request["audit"]
+-        need(NAME.fullmatch(audit["module"]) and len(audit["axiom_names"]) == 8
+-             and len(set(audit["axiom_names"])) == 8
+-             and all(NAME.fullmatch(n) for n in audit["axiom_names"]), "Wrong public audit inventory")
+-        need(len(audit["examples"]) == 4, "Wrong exact-type audit inventory")
+-        lines = ["import " + stages[3]["module"], "",
+-                 "/-! Exact canonical root, quadrant, intermediate, and case373 leaf contracts. -/", ""]
+-        lines.extend("example : " + row["type"] + " := " + row["term"] for row in audit["examples"])
+-        lines.append("")
+-        for name in audit["axiom_names"]:
+-            lines.extend(["#check " + name, "#print axioms " + name])
+-        source = build / (audit["module"] + ".lean")
+-        source.write_text("\n".join(lines) + "\n")
+-        summary["generated_audit"] = {"source": fingerprint(source), "contract": audit}
+-        save()
+-        native(audit["module"], source, [stages[3]["module"]], audit["axiom_names"])
+-        need(len(summary["native"]) == 5 and all(r["complete"] for r in summary["native"].values()),
++        summary["generated_audits"] = {}
++        for audit in audits:
++            lines = ["import " + name for name in audit["imports"]]
++            lines.extend(["", "/-! Exact Group366 " + audit["id"] + " public type and axiom contracts. -/", ""])
++            lines.extend("example : " + row["type"] + " := " + row["term"] for row in audit["examples"])
++            lines.append("")
++            for name in audit["axiom_names"]:
++                lines.extend(["#check " + name, "#print axioms " + name])
++            source = build / (audit["module"] + ".lean")
++            source.write_text("\n".join(lines) + "\n")
++            summary["generated_audits"][audit["id"]] = {"source": fingerprint(source), "contract": audit}
++            save()
++            native(audit["module"], source, audit["imports"], audit["axiom_names"])
++        need(set(summary["native"]) == expected_native_modules and len(summary["native"]) == 14
++             and all(r["complete"] for r in summary["native"].values()),
+              "Incomplete strict compiler/kernel module inventory")
++        need(set(summary["stock"]) == stock_ids and all(r["accepted"] for r in summary["stock"].values()),
++             "Incomplete original stock inventory")
++        need(len(summary["generated_audits"]) == 4
++             and sum(len(a["examples"]) for a in audits) == 16
++             and sum(len(summary["native"][a["module"]]["axiom_reports"]) for a in audits) == 28,
++             "Incomplete public type or ordered axiom audit inventory")
++        need(len(summary["commands"]) == 34, "Wrong complete raw command inventory")
+         for row in canonical:
+             module = row["module"]
+             rel = Path(module.replace(".", "/"))
+@@ -486,6 +567,10 @@
+         for row in stages:
+             need(fingerprint(sources[row["id"]]) == fingerprint(upstream / row["path"]) == source_pin(row),
+                  "Final candidate identity mismatch")
++        for row in validation_sources:
++            native_source = build / (row["module"].replace(".", "/") + ".lean")
++            need(fingerprint(sources[row["id"]]) == fingerprint(native_source) == source_pin(row),
++                 "Final validation-only source identity mismatch")
+         for filename in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
+             copy(formal / filename, output / "runtime-after" / filename)
+         for filename in ("lake-manifest.json", "lean-toolchain"):
+@@ -499,10 +584,11 @@
+                  "Runtime package changed")
+         need(set(git(formal, "diff", "--name-only", "HEAD", "--").splitlines()) <= {"lakefile.toml"},
+              "Original Formal Conjectures source changed")
+-        summary.update(complete=True, strict_native_sequence_accepted=True,
+-                       result="Exact Case373 root/quadrant/intermediate reductions and three-case leaf accepted locally by unchanged stock checker and separate strict compiler/kernel gates; other range premises remain explicit")
+-        print(json.dumps({"complete": True, "stock_stages": ["root", "quadrant", "intermediate", "leaf"],
+-                          "native_modules": 5, "public_axiom_reports": 8,
++        summary.update(complete=True, strict_native_sequence_accepted=True, group366_closed=True,
++                       result="Exact Group366 original leaves accepted by unchanged stock checks; separate fresh namespace wrappers and unconditional quadrant.H2 composition accepted by strict compiler, kernel, exact-type and ordered-axiom gates. Only cases366 through375 close; other quadrant premises remain open.")
++        print(json.dumps({"complete": True, "stock_stages": [r["id"] for r in stages],
++                          "native_modules": 14, "public_type_examples": 16, "public_axiom_reports": 28,
++                          "raw_commands": 34, "group366_closed": True,
+                           "root_problem_proved": False}), flush=True)
+     except Exception as error:
+         summary["failure"] = str(error)
+--- baseline/request.json
++++ request.json
+@@ -1,9 +1,9 @@
+ {
+-  "schema": "e107-case373-stock-native-v1",
++  "schema": "e107-group366-stock-native-v1",
+   "enabled": true,
+   "session": "sess-20261211-2255-82f0",
+-  "claim_commit": "4ef5ed8f2cc297a157873d01b5d00059ccdeac55",
+-  "scope": "Exact Case373 genuine canonical four-stage chain: root range reduction, [256,512) quadrant reduction, [366,376) intermediate reduction, and the [373,376) leaf. Only cases373,374,375 are closed; the other ancestor premises remain explicit. This is not the complete52-file/990-case packet or full problem.",
++  "claim_commit": "00448a67ef4c0960d568ab703ffb7bebb1392232",
++  "scope": "Exact Group366 sibling completion: unchanged root, [256,512) quadrant and [366,376) intermediate reductions; isolated original leaves10/11/12 for [366,371), [371,373), [373,376); separate namespace-only validation copies and unconditional composition of the exact quadrant.H2. Only cases366 through375 close. The other quadrant premises, complete990 packet, registered H2 and publication remain outside this scope.",
+   "upstream": {
+     "repository": "lefttosolve2/open-math-agents",
+     "commit": "e1153699066dbbc514af8075a7af96bf1d6ac733",
+@@ -628,7 +628,51 @@
+       }
+     },
+     {
+-      "id": "leaf",
++      "id": "leaf10",
++      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H2.R1.H1.lean",
++      "source_path": "lemmas/E107Session82f0/PacketGroups/Group366/Leaf10.lean",
++      "bytes": 453612,
++      "sha256": "dd2475b1dbeb76e8d96d49d7a20f66e07c3d0a085aacf6a78460f7368c79998b",
++      "git_blob": "fc8fd271e1615050c0c3798893b806f752aaf123",
++      "module": "E107Group366OriginalLeaf10_82f0",
++      "imports": [
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1"
++      ],
++      "hypothesis_count": 0,
++      "expected": {
++        "type": "step",
++        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H2.R1.H1",
++        "theorem": "OMA.solution",
++        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1",
++        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H1",
++        "verdict": "accepted",
++        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
++      }
++    },
++    {
++      "id": "leaf11",
++      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H2.R1.H2.lean",
++      "source_path": "lemmas/E107Session82f0/PacketGroups/Group366/Leaf11.lean",
++      "bytes": 241085,
++      "sha256": "dec3cb1ecc03a9a8a5db8ae1292be11c4d67b9b3dd26ada765307d116f07b8cc",
++      "git_blob": "0287d7d02a9ff06ce890a43866b5862c9c452bfd",
++      "module": "E107Group366OriginalLeaf11_82f0",
++      "imports": [
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1"
++      ],
++      "hypothesis_count": 0,
++      "expected": {
++        "type": "step",
++        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H2.R1.H2",
++        "theorem": "OMA.solution",
++        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1",
++        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H2",
++        "verdict": "accepted",
++        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
++      }
++    },
++    {
++      "id": "leaf12",
+       "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H2.R1.H3.lean",
+       "source_path": "lemmas/E107Session82f0/PacketSmoke/Case373/Leaf.lean",
+       "bytes": 463602,
+@@ -650,37 +694,6 @@
+       }
+     }
+   ],
+-  "audit": {
+-    "module": "E107Case373Audit82f0",
+-    "examples": [
+-      {
+-        "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2",
+-        "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main"
+-      },
+-      {
+-        "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2",
+-        "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main"
+-      },
+-      {
+-        "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2",
+-        "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.main"
+-      },
+-      {
+-        "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H3",
+-        "term": "OMA.solution"
+-      }
+-    ],
+-    "axiom_names": [
+-      "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main",
+-      "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.refuted_iff_raw",
+-      "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_start",
+-      "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_extend",
+-      "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_finalize",
+-      "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main",
+-      "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.main",
+-      "OMA.solution"
+-    ]
+-  },
+   "execution": {
+     "stock_options_unchanged": true,
+     "stock_stage_timeout_seconds": 60,
+@@ -701,7 +714,7 @@
+       "--json"
+     ]
+   },
+-  "workflow_path": ".github/workflows/e107-packet-case373-82f0.yml",
++  "workflow_path": ".github/workflows/e107-packet-group366-82f0.yml",
+   "provenance": {
+     "original_accepted_root_blob": "a886cd9b3bd214dbc45461a2d125921943bc177d",
+     "original_accepted_root_sha256": "0b7a5bee434d46ccdf614e83a20e36f368a5b49abaf551540556b6de75570a39",
+@@ -800,6 +813,283 @@
+       "complete_990_scope_claimed": false,
+       "registered_H2_proved": false,
+       "publication_scope_claimed": false
++    },
++    "group366": {
++      "session": "sess-20261211-2255-82f0",
++      "claim_commit": "00448a67ef4c0960d568ab703ffb7bebb1392232",
++      "baseline_case373_checkpoint": "aa6f85034df913859c436111b3e038ba0347aba7",
++      "reviewed_source_checkpoint": "42f1aa05dc83583186961c6c8bf23b33f9cfd142",
++      "baseline_case373_driver_sha256": "40d18071547cd1cf5dd71e2107dda8015dfd65e9f750f21d62ae901dd120003a",
++      "baseline_case373_request_sha256": "65309ae382eef5a95a51cda268aa56441247b023c744217fe795bea60a732795",
++      "baseline_case373_workflow_sha256": "84a72851bb8b2871153a729846e1bf68f495c1a5a3e2a6ae2ec903af0436bbc5",
++      "source_repair_manifest_sha256": "97d6a7ed4b6a3bcda30763324534d49f9e231317754dc466d993bc37fc8e7faf",
++      "case373_run": 48942979994,
++      "case373_gates_must_be_authenticated_before_activation": true,
++      "case373_acceptance_claimed_by_this_request": false,
++      "read_only_prerequisites": [
++        {
++          "path": "lemmas/E107Session82f0/Prototype/Root.lean",
++          "bytes": 330553,
++          "sha256": "e75848b7f627a9191da6bddb32df06ed577527ff3f27bee609d4b94183befb08",
++          "git_blob": "23633eec61ddbefaf8a9f7bc52de4dd4a019bf32"
++        },
++        {
++          "path": "lemmas/E107Session82f0/PacketSmoke/Case373/Quadrant.lean",
++          "bytes": 99130,
++          "sha256": "515a5c39f306e3d02c6e28c15a724c78b9970126afb724c20f0b3b988e188386",
++          "git_blob": "33b38ef549824f412fa504da77437af53cb1b577"
++        },
++        {
++          "path": "lemmas/E107Session82f0/PacketSmoke/Case373/Intermediate.lean",
++          "bytes": 98872,
++          "sha256": "6afc58b4d4b55da7d2bad369bf4dd1e49a19269afde61febdbeb7302c1e2cf4f",
++          "git_blob": "1e0d087ef8c5ad0312ecdeef4da90c7ea6b12040"
++        },
++        {
++          "path": "lemmas/E107Session82f0/PacketSmoke/Case373/Leaf.lean",
++          "bytes": 463602,
++          "sha256": "36743a90d34295d2f0fa1fe9b1b1cdd4fccd6c1399b2b74a300aaf1fa978e9b2",
++          "git_blob": "493a034863aca7f1008ce5f3965c711158ab1c56"
++        }
++      ],
++      "full_packet_original_owner": "sess-20261211-2304-n2xr",
++      "original_source_commit": "b6e1c930043bbd5dbd883a7db46735e5ce6b2135",
++      "original_leaf_ranges": [
++        [
++          366,
++          371
++        ],
++        [
++          371,
++          373
++        ],
++        [
++          373,
++          376
++        ]
++      ],
++      "closed_range": [
++        366,
++        376
++      ],
++      "original_source_changes": "Only one ! in each existing leaf10/leaf11 leading credit block; leaf12 and all common prerequisites are read-only.",
++      "validation_source_changes": "Exactly64 bytes of namespace delimiters after the preserved module doc and at EOF per wrapper; original proof/data/credit bytes remain exact.",
++      "closure": "The original reducer05.main receives exactly the three unique wrapper solutions; target is unconditional original quadrant.H2 only.",
++      "inventories": {
++        "stock_checks": 6,
++        "native_sources": 10,
++        "generated_audits": 4,
++        "strict_compiler_fresh_kernel_pairs": 14,
++        "public_type_examples": 16,
++        "ordered_native_axiom_reports": 28,
++        "raw_commands_if_complete": 34
++      },
++      "complete_990_scope_claimed": false,
++      "registered_H2_proved": false,
++      "publication_scope_claimed": false
+     }
+-  }
++  },
++  "validation_sources": [
++    {
++      "id": "wrapper10",
++      "source_path": "lemmas/E107Session82f0/PacketGroups/Group366/Validation/Leaf10.lean",
++      "bytes": 453676,
++      "sha256": "6803ce3981dc87017dc636c17338f2ba575fd6a8767cfc07fc2473c4281b5855",
++      "git_blob": "410971e0e50452d5273f93430f1d262b855b2d2c",
++      "module": "E107Group366ValidationLeaf10_82f0",
++      "imports": [
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1"
++      ],
++      "theorem": "E107Group366Leaf10_82f0.OMA.solution",
++      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H1",
++      "namespace": "E107Group366Leaf10_82f0",
++      "original_stock_stage": "leaf10"
++    },
++    {
++      "id": "wrapper11",
++      "source_path": "lemmas/E107Session82f0/PacketGroups/Group366/Validation/Leaf11.lean",
++      "bytes": 241149,
++      "sha256": "28629f6d55810e4d70fca55afd34e301069802dcadf91ce66baa05c8c297d6bd",
++      "git_blob": "9cd5acddd6ca6056c90981c14096cf772bb7c69b",
++      "module": "E107Group366ValidationLeaf11_82f0",
++      "imports": [
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1"
++      ],
++      "theorem": "E107Group366Leaf11_82f0.OMA.solution",
++      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H2",
++      "namespace": "E107Group366Leaf11_82f0",
++      "original_stock_stage": "leaf11"
++    },
++    {
++      "id": "wrapper12",
++      "source_path": "lemmas/E107Session82f0/PacketGroups/Group366/Validation/Leaf12.lean",
++      "bytes": 463666,
++      "sha256": "aeba1b614f83a5b845102d5c7ab9fa4d75b4f16fd5ed19d1b3b6a5af6d34112e",
++      "git_blob": "87cada93d9c53251cc013ef4aa546c13edb04df9",
++      "module": "E107Group366ValidationLeaf12_82f0",
++      "imports": [
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1"
++      ],
++      "theorem": "E107Group366Leaf12_82f0.OMA.solution",
++      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H3",
++      "namespace": "E107Group366Leaf12_82f0",
++      "original_stock_stage": "leaf12"
++    },
++    {
++      "id": "close_group",
++      "source_path": "lemmas/E107Session82f0/PacketGroups/Group366/Validation/CloseGroup.lean",
++      "bytes": 912,
++      "sha256": "626f8db6407aea20b859d0f9a49894135d22a862d7cfae45abf6cd2755c665fa",
++      "git_blob": "2e3bb9b4a03b1e8c1201ec6338f133fc87c73c2e",
++      "module": "E107Group366CloseGroup82f0",
++      "imports": [
++        "E107Group366ValidationLeaf10_82f0",
++        "E107Group366ValidationLeaf11_82f0",
++        "E107Group366ValidationLeaf12_82f0"
++      ],
++      "theorem": "E107Group366_82f0.closed",
++      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2",
++      "hypothesis_count": 0
++    }
++  ],
++  "audits": [
++    {
++      "id": "leaf10",
++      "module": "E107Group366OriginalAudit10_82f0",
++      "imports": [
++        "E107Group366OriginalLeaf10_82f0"
++      ],
++      "examples": [
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H1",
++          "term": "OMA.solution"
++        }
++      ],
++      "axiom_names": [
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.refuted_iff_raw",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_start",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_extend",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_finalize",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.main",
++        "OMA.solution"
++      ]
++    },
++    {
++      "id": "leaf11",
++      "module": "E107Group366OriginalAudit11_82f0",
++      "imports": [
++        "E107Group366OriginalLeaf11_82f0"
++      ],
++      "examples": [
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H2",
++          "term": "OMA.solution"
++        }
++      ],
++      "axiom_names": [
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.refuted_iff_raw",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_start",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_extend",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_finalize",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.main",
++        "OMA.solution"
++      ]
++    },
++    {
++      "id": "leaf12",
++      "module": "E107Group366OriginalAudit12_82f0",
++      "imports": [
++        "E107Case373Leaf82f0"
++      ],
++      "examples": [
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H3",
++          "term": "OMA.solution"
++        }
++      ],
++      "axiom_names": [
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.refuted_iff_raw",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_start",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_extend",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_finalize",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.main",
++        "OMA.solution"
++      ]
++    },
++    {
++      "id": "combined",
++      "module": "E107Group366CombinedAudit82f0",
++      "imports": [
++        "E107Group366CloseGroup82f0"
++      ],
++      "examples": [
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H1",
++          "term": "E107Group366Leaf10_82f0.OMA.solution"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H2",
++          "term": "E107Group366Leaf11_82f0.OMA.solution"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H2_R1.H3",
++          "term": "E107Group366Leaf12_82f0.OMA.solution"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2",
++          "term": "E107Group366_82f0.closed"
++        }
++      ],
++      "axiom_names": [
++        "E107Group366Leaf10_82f0.OMA.solution",
++        "E107Group366Leaf11_82f0.OMA.solution",
++        "E107Group366Leaf12_82f0.OMA.solution",
++        "E107Group366_82f0.closed"
++      ]
++    }
++  ],
++  "native_seed_stock_stage": "leaf12",
++  "proof_source_cap_bytes": 524288
+ }
+--- baseline/e107-packet-case373-82f0.yml
++++ e107-packet-group366-82f0.yml
+@@ -1,24 +1,30 @@
+-name: E107 Case373 genuine canonical four-stage chain 82f0
++name: E107 Group366 exact sibling and closure verification 82f0
+ on:
+   push:
+     branches: ['swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2']
+     paths:
+-      - 'verification/e107-reduced-9538/session-82f0/canonical-packet/case373/gate/check.py'
+-      - 'verification/e107-reduced-9538/session-82f0/canonical-packet/case373/gate/request.json'
+-      - '.github/workflows/e107-packet-case373-82f0.yml'
++      - 'verification/e107-reduced-9538/session-82f0/canonical-packet/group366/gate/check.py'
++      - 'verification/e107-reduced-9538/session-82f0/canonical-packet/group366/gate/request.json'
++      - '.github/workflows/e107-packet-group366-82f0.yml'
+       - 'lemmas/E107Session82f0/Prototype/Root.lean'
+       - 'lemmas/E107Session82f0/PacketSmoke/Case373/Quadrant.lean'
+       - 'lemmas/E107Session82f0/PacketSmoke/Case373/Intermediate.lean'
+       - 'lemmas/E107Session82f0/PacketSmoke/Case373/Leaf.lean'
++      - 'lemmas/E107Session82f0/PacketGroups/Group366/Leaf10.lean'
++      - 'lemmas/E107Session82f0/PacketGroups/Group366/Leaf11.lean'
++      - 'lemmas/E107Session82f0/PacketGroups/Group366/Validation/Leaf10.lean'
++      - 'lemmas/E107Session82f0/PacketGroups/Group366/Validation/Leaf11.lean'
++      - 'lemmas/E107Session82f0/PacketGroups/Group366/Validation/Leaf12.lean'
++      - 'lemmas/E107Session82f0/PacketGroups/Group366/Validation/CloseGroup.lean'
+ permissions:
+   contents: read
+ jobs:
+   canonical:
+-    name: case373-stock-and-native
++    name: group366-stock-and-native
+     runs-on: ubuntu-24.04
+     timeout-minutes: 335
+     env:
+-      DRIVER: verification/e107-reduced-9538/session-82f0/canonical-packet/case373/gate
++      DRIVER: verification/e107-reduced-9538/session-82f0/canonical-packet/group366/gate
+       LEAN_NUM_THREADS: '1'
+       MALLOC_ARENA_MAX: '1'
+     steps:
+@@ -28,11 +34,11 @@
+           set -euo pipefail
+           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+           mkdir -p "$RUNNER_TEMP/result/setup"
+-          test ! -e "$RUNNER_TEMP/e107-packet-case373-82f0.swap"
+-          sudo fallocate -l 16G "$RUNNER_TEMP/e107-packet-case373-82f0.swap"
+-          sudo chmod 600 "$RUNNER_TEMP/e107-packet-case373-82f0.swap"
+-          sudo mkswap "$RUNNER_TEMP/e107-packet-case373-82f0.swap"
+-          sudo swapon "$RUNNER_TEMP/e107-packet-case373-82f0.swap"
++          test ! -e "$RUNNER_TEMP/e107-packet-group366-82f0.swap"
++          sudo fallocate -l 16G "$RUNNER_TEMP/e107-packet-group366-82f0.swap"
++          sudo chmod 600 "$RUNNER_TEMP/e107-packet-group366-82f0.swap"
++          sudo mkswap "$RUNNER_TEMP/e107-packet-group366-82f0.swap"
++          sudo swapon "$RUNNER_TEMP/e107-packet-group366-82f0.swap"
+           free -h | tee "$RUNNER_TEMP/result/setup/memory.txt"
+           df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/result/setup/disk.txt"
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+@@ -41,15 +47,16 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /verification/e107-reduced-9538/session-82f0/canonical-packet/case373/gate/
++            /verification/e107-reduced-9538/session-82f0/canonical-packet/group366/gate/
+             /lemmas/E107Session82f0/Prototype/Root.lean
+             /lemmas/E107Session82f0/PacketSmoke/Case373/
+-            /.github/workflows/e107-packet-case373-82f0.yml
++            /lemmas/E107Session82f0/PacketGroups/Group366/
++            /.github/workflows/e107-packet-group366-82f0.yml
+       - name: Preserve the actual workflow before setup
+         shell: bash
+         run: |
+           set -euo pipefail
+-          cp driver/.github/workflows/e107-packet-case373-82f0.yml "$RUNNER_TEMP/result/setup/workflow.yml"
++          cp driver/.github/workflows/e107-packet-group366-82f0.yml "$RUNNER_TEMP/result/setup/workflow.yml"
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+         with:
+           repository: lefttosolve2/open-math-agents
+@@ -94,7 +101,7 @@
+           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+           lean --version | tee "$RUNNER_TEMP/result/setup/lean-version.txt"
+           lake exe cache get > "$RUNNER_TEMP/result/setup/mathlib-cache.log" 2>&1 || { tail -80 "$RUNNER_TEMP/result/setup/mathlib-cache.log"; exit 1; }
+-      - name: Check the exact Case373 chain with both gates
++      - name: Check Group366 originals and exact namespace closure
+         shell: bash
+         run: |
+           set -euo pipefail
+@@ -104,9 +111,9 @@
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: e107-packet-case373-82f0-${{ github.run_id }}-${{ github.run_attempt }}
++          name: e107-packet-group366-82f0-${{ github.run_id }}-${{ github.run_attempt }}
+           path: |
+             ${{ runner.temp }}/result/
+-            driver/verification/e107-reduced-9538/session-82f0/canonical-packet/case373/gate/
++            driver/verification/e107-reduced-9538/session-82f0/canonical-packet/group366/gate/
+           retention-days: 30
+           if-no-files-found: error
