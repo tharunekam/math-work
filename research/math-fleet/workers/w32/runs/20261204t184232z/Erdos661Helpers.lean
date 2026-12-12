@@ -11468,7 +11468,10 @@ theorem reciprocalProjection_sameU (x y x' y' : ℤ)
     (hn : x^2 + y^2 = x'^2 + y'^2) :
     (x = x' ∧ y = y') ∨ (x = y' ∧ y = x') := by
   have hv : (x - y)^2 = (x' - y')^2 := by
-    nlinarith [reciprocalProjection_norm x y, reciprocalProjection_norm x' y']
+    have h1 := reciprocalProjection_norm x y
+    have h2 := reciprocalProjection_norm x' y'
+    rw [hu, hn] at h1
+    linarith only [h1, h2]
   have hf : ((x - y) - (x' - y')) * ((x - y) + (x' - y')) = 0 := by
     nlinarith
   rcases mul_eq_zero.mp hf with h | h
@@ -11491,7 +11494,9 @@ theorem reciprocalProjection_digit_unique (m u v k : ℤ)
 theorem reciprocalProjection_binaryNorm (x y : ℤ)
     (hx : -1 ≤ x ∧ x ≤ 1) (hy : -1 ≤ y ∧ y ≤ 1) :
     x^2+y^2 = 0 ∨ x^2+y^2 = 1 ∨ x^2+y^2 = 2 := by
-  interval_cases x <;> interval_cases y <;> norm_num
+  have hx' : x = -1 ∨ x = 0 ∨ x = 1 := by omega
+  have hy' : y = -1 ∨ y = 0 ∨ y = 1 := by omega
+  rcases hx' with rfl | rfl | rfl <;> rcases hy' with rfl | rfl | rfl <;> norm_num
 
 end Fleet661
 
@@ -11537,5 +11542,17 @@ theorem reciprocalAnchor_dot_det_injective (a b x y u v : ℤ)
 theorem reciprocalAnchor_actual_resonance :
     (-263 : ℤ)^2 + (-553)^2 = (-433)^2 + (-433)^2 := by
   norm_num
+
+end Fleet661
+
+namespace Fleet661
+
+/-- The three-term AP gives a genuine cross-distance resonance. -/
+theorem reciprocalAP_actual_norm (q t : ℤ) :
+    (2*q*t)^2+(q^2-t^2)^2=(q^2+t^2)^2 := by ring
+
+/-- The AP coefficient row relation is an exact integer equality. -/
+theorem reciprocalAP_row_relation (p q r W : ℤ) (h : p+r=2*q) :
+    W*r-2*W*q+W*p=0 := by linear_combination W*h
 
 end Fleet661
