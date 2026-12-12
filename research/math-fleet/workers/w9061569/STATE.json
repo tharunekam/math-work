@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "Registry revision 6468 confirmed G23 same designated label, expires 2026-12-12T07:46:08.925507Z; confirmed stock planner run 48940608079. Final checkpoint includes both successful Lean receipts and strengthened proof.",
+  "coordination": "Registry revision 6472 confirms generation 23 same designated label, expires 2026-12-12T07:57:01.655442Z; latest confirmed checkpoint 7caa49230357088194705e8ace8573a329146f25. Current milestone compiler and original receipts verified, requesting stock-planner heartbeat after state commit.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2122,6 +2122,27 @@
       "run": 48939142435,
       "job": 150519620219,
       "status": "success; existing job inspected, not newly dispatched"
+    },
+    "g23_approx_twin_dispersion": {
+      "proof": "365c5e490dbf4f7fc568dc9305636774faeca739",
+      "initial_proof_and_lean": "5ccfd3d7dd346ea87c532c9f8f27f560473510b5",
+      "proof_path": "research/math-fleet/workers/w9061569/approx_twin_dispersion.md",
+      "lean_path": "research/math-fleet/workers/w9061569/regular/ApproxTwinDispersion.lean",
+      "checker_run": 48943210058,
+      "job": 150532870137,
+      "source_blob": "99d574a8f10623b5d84114b5a5cc4bacdcbabb64",
+      "source_sha256": "1ff14e18e1bdb98efdda9f5485cf69fec4e7a788be6815ebcd32678f3fb44026",
+      "status": "success",
+      "declarations": 7,
+      "receipt_commit": "c74c01b84af63f035b5735e173ee5bf4b0497087",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g23/approx-twin-dispersion-and-original-receipts.json",
+      "original_ten_revalidated": true,
+      "audit_commit": "01f8e30aa27d436163a63ed1a39988b6a32ff753",
+      "audit_source_blob": "ecff3869d4a0b88553192598b4788b49d8354657",
+      "audit_result_blob": "9b332a4773f6a52893c5d0af0d2993b0ed846663",
+      "audit_source_sha256": "1d7c4b3fd760770086befe234738967f4e541b6ed2abeba02231106998cc769e",
+      "audit_result_sha256": "8c14017b5df5eb2f047ac741a74760b3f6261e5231563ddb75ea522f9dde4dc7",
+      "scope": "Actual graph approximate-twin transfer without sign cancellation; exterior ordered-pair dispersion for any min-degree T (not necessarily leave clique). At N=(d+j)^2+floor((d+j)/2)+eta, regular G, pairwise closed-leave Hamming diameter K=o(d), gamma=td-|N_G(T)|, liminf ((d-t)_+/sqrt(d)+gamma/d^(3/2))>=sqrt(2j+1/2). In particular E=o(d^(3/2)) nonleave pairs implies t<=d-(sqrt(2j+1/2)-o(1))*sqrt(d). For t=d exact leave clique and N=d^2+h, 0<=h<d, regular diameter exactly 2h, >=binom(d,2)-binom(h,2) disjoint outside pairs; irregular surplus S_U>=dh-Kd/2-h(h-1)/(d-1). General irregular alternative if effective exterior mean >=delta*d. Even-degree matched cell nonconstant-row budget. No clique packing needed; arbitrary witnesses need not have such a set. Seven arithmetic/finite-sum auxiliaries kernel-accepted; full graph extraction and asymptotic result mathematical."
     }
   },
   "results": [
@@ -2652,7 +2673,7 @@
       "graph_level": "Full graph extraction/Perron-Frobenius, asymptotic and maximal-radius corollaries mathematical; weighted finite sum and four scalar/positivity auxiliaries formalized."
     }
   },
-  "next_action": "Do not replay the twin-cell maximum-class proof. Investigate whether large approximate twin classes or high-multiplicity leave eigenspaces can force a similar cell-cover structure, and develop independent necessary conditions for connected regular leaves without twins and irregular witnesses. Check existing equitable modules and exact root status before new work. Root remains open; no auxiliary publication as root.",
+  "next_action": "Do not replay exact or approximate twin-cell results. Investigate whether high-multiplicity leave eigenspaces (or small leave-neighborhood distances in a large class) force a low-collision marked set, and independently constrain connected regular leaves and irregular high-surplus witnesses without such a set. Check exact root and live registry. No auxiliary filing as root.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2947,8 +2968,8 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Actual min-degree leave twins: local private-neighbor transfer, false twin neighborhood union independent in leave and unique possible high hub. For true twins t>=d, |C_U|<d-1 and |H|<(d-1)(d-2)+1 first force N=d²+d and t=d or d+1; cube parity and rational trace eliminate all three boundary cases. Thus for B>=1 and d>=max(B²+3,B+4,3), N<=d²+Bd implies every true twin class of min-degree vertices has size <=d-1. Includes all fixed-offset midband orders and exceptional N=d²+d; no regularity or component hypothesis. Full graph-level proof mathematical, root open.",
-  "most_recent_pinned_check": 48941256378,
+  "current_scope": "Actual graph approximate-twin transfer without sign cancellation; exterior ordered-pair dispersion for any min-degree T (not necessarily leave clique). At N=(d+j)^2+floor((d+j)/2)+eta, regular G, pairwise closed-leave Hamming diameter K=o(d), gamma=td-|N_G(T)|, liminf ((d-t)_+/sqrt(d)+gamma/d^(3/2))>=sqrt(2j+1/2). In particular E=o(d^(3/2)) nonleave pairs implies t<=d-(sqrt(2j+1/2)-o(1))*sqrt(d). For t=d exact leave clique and N=d^2+h, 0<=h<d, regular diameter exactly 2h, >=binom(d,2)-binom(h,2) disjoint outside pairs; irregular surplus S_U>=dh-Kd/2-h(h-1)/(d-1). General irregular alternative if effective exterior mean >=delta*d. Even-degree matched cell nonconstant-row budget. No clique packing needed; arbitrary witnesses need not have such a set. Seven arithmetic/finite-sum auxiliaries kernel-accepted; full graph extraction and asymptotic result mathematical.",
+  "most_recent_pinned_check": 48943210058,
   "publication_reconciliation_latest": {
     "root": "Fresh public problem open, exact signature read, canonical main root proof path returned 404.",
     "h2": {
@@ -2973,7 +2994,7 @@
     },
     "w121": "Actual owner 47718911940 compile failure/archive success, independent 47718378237 compile success. Read-only.",
     "signed_api": "Both signed submission endpoints inaccessible via web; H2 and replacement H3 current canonical bytes match immutable landings, receipt 36646 tharunekam and 50306 Cameron-Lyons confirmed from actual immutable commit messages. W103 PR328 merged; W121 owner compile failure/archive success, independent compile success. Read-only; no duplicate filing.",
-    "attempt_current": "Public root open, exact signature checked, canonical proof path 404; H2 and replacement H3 canonical bytes matched immutable landings with credit 36646 tharunekam and 50306 Cameron-Lyons. Signed API inaccessible. W121 existing owner compile failed/archive succeeded and independent compile succeeded, read-only. No duplicate submission."
+    "attempt_current": "Public root open (fresh site exact signature), canonical proof path 404; H2/H3 current canonical bytes freshly match immutable landings (36646 tharunekam, replacement 50306 Cameron-Lyons). Signed APIs inaccessible via web. W103 PR328 confirmed merged; W121 owner compile failure/archive success, independent compile success. Read-only monitoring; no duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -3302,6 +3323,17 @@
       "declarations": 7,
       "receipt_commit": "be2ea9f0931b935424cdf5b1d60439959240d5c7",
       "receipt": "verification/g23/core-defect-and-original-compiler-receipts.json",
+      "original_ten_revalidated": true
+    },
+    "g23_approx_twin_dispersion": {
+      "run": 48943210058,
+      "job": 150532870137,
+      "status": "success",
+      "declarations": 7,
+      "source_blob": "99d574a8f10623b5d84114b5a5cc4bacdcbabb64",
+      "source_sha256": "1ff14e18e1bdb98efdda9f5485cf69fec4e7a788be6815ebcd32678f3fb44026",
+      "receipt_commit": "c74c01b84af63f035b5735e173ee5bf4b0497087",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g23/approx-twin-dispersion-and-original-receipts.json",
       "original_ten_revalidated": true
     }
   },
@@ -3886,6 +3918,42 @@
       "source_blob": "36c8f895998af43859be2b468db63b9ae97a6ade",
       "result_blob": "52415be90b16738c9bcd29864c86b5b56b1a82a8",
       "scope": "Local audit attached in conversation, not Git archived. Genuine C8 degree-two true twin controls outside threshold, one degree-three matched pair; no genuine large true-twin class meeting exclusion hypotheses. Synthetic 2-point-fiber boundary matrix enumeration not graph realizations."
+    },
+    "g23_approx_twin_dispersion": {
+      "approx_pair_checks": 1232,
+      "clique_dispersion_ledgers": 607,
+      "cross_leave_degree_over_one": 21437,
+      "even_matched_cell_parity": 137,
+      "field_controls": 12,
+      "general_nonclique": 2071,
+      "general_set_ledgers": 2521,
+      "graphs": 129,
+      "irregular_graphs": 108,
+      "midband_arithmetic_profiles": 9344,
+      "nonexact_false_pairs": 76,
+      "nonexact_true_pairs": 934,
+      "positive_cell_surplus": 282,
+      "positive_exterior_surplus": 178,
+      "positive_general_collisions": 2071,
+      "positive_matched_cell_parity": 93,
+      "positive_overlap": 450,
+      "positive_private_defects": 21934,
+      "positive_private_surpluses": 390,
+      "positive_submax_shift": 15,
+      "positive_weighted_surplus": 882,
+      "private_row_transfers": 22926,
+      "regular_exact_diameter": 8,
+      "regular_t_ge_d": 273,
+      "strict_collision_vs_pairs": 845,
+      "tight_pair_budget": 185,
+      "passed": true,
+      "repeat_byte_identical": true,
+      "command": "python approx_twin_dispersion_audit.py | cmp - approx_twin_dispersion_audit.json",
+      "source_blob": "ecff3869d4a0b88553192598b4788b49d8354657",
+      "result_blob": "9b332a4773f6a52893c5d0af0d2993b0ed846663",
+      "source_sha256": "1d7c4b3fd760770086befe234738967f4e541b6ed2abeba02231106998cc769e",
+      "result_sha256": "8c14017b5df5eb2f047ac741a74760b3f6261e5231563ddb75ea522f9dde4dc7",
+      "scope": "Exact integer graph checks, small positive h=1 controls and large characteristic-two h=0 field controls. No large near-square approximate-twin extremizer. Archived blobs independently match local."
     }
   }
 }
