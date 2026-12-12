@@ -2,6 +2,8 @@
 
 Session: `sess-20261211-2248-l8f5`.
 
+**VERIFIED and released.** Run [48904754493](https://github.com/tharunekam/math-work/actions/runs/48904754493) passed all eleven strict native compiles and all eleven independent kernel replays on the exact committed sources. Independent artifact and peer audits authenticated all twelve new public contracts and fourteen standard-only axiom reports. See [the complete checker receipt](verified-48904754493/RECEIPT.md) and [raw evidence](verified-48904754493/README.md). The three owned finite support claims are PROVED; the registered H2/root remain open.
+
 This packet checks one finite analytic bridge on the active E1191 branch. The
 new theorem derives a lower second moment for the original endpoint bins from
 the already stated two-sided bounded-mean assumptions. It does not prove the
@@ -84,7 +86,4 @@ restricted to the three lemma files, checker, request, exact-type audit and
 workflow itself on
 `swarm/problem-Erdos1191.erdos_1191.parts.i`; manual dispatch is also enabled.
 
-This preparation checkpoint has only source, hash, Python-syntax and workflow
-structure checks. No local Lean runtime was available. A hosted receipt must
-be inspected before treating any new lemma as verified or changing its ledger
-status from claimed to proved.
+The preparation checks were followed by the successful native hosted run at source commit `1479ff5ffb8741354e51a9968bccec5f3e0b8f78`. Its artifact16586680828 is2,307,801bytes with SHA-256 `386940baa6afe3b837583fad1ca6e7835ad652077a3176ba432d764c353b1c22`. Root inspected the exact result, both independent artifact audits and current source identities. All proof source bytes remain unchanged. These completed finite lemmas are available to subsequent sessions without an exclusive lease.
