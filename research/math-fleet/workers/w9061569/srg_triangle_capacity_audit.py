@@ -149,5 +149,4 @@ def main():
     out={'all_passed':True,'counts':dict(sorted(counts.items())),'exact_scalar_breakpoint_checks':cnt,'order4000_local_odd_survivors':odd,'exact_positive_lambda_B_controls':controls}
     print(json.dumps(out,indent=2,sort_keys=True))
 
-
 if __name__=='__main__': main()
