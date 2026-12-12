@@ -172,3 +172,12 @@ The independent Domain retry activates the three-line source repair frozen at `8
 
 
 The narrow Leaf3 bridge repair is frozen as source SHA256 `1b0fe88f6638b9c1348f40e2da6d0ac1717a4fdfb23b7be5d45d12e3a76cab6d`, with staging manifest `retry-05-staging-manifest.json` (`4a3c22a77514621dfdf6ed2ac82793c9ea32959017e000e5d6604e2f55768de1`). It marks the original real-valued `sourceFacet` noncomputable and explicitly normalizes finite zero/one casts in exactly two bridge proofs. Reversing those three lines reproduces the original source byte for byte; the final leaf3 statement/proof and all certificate data are unchanged. Pinned primary Fin/List lemmas support the normalization names. The identical independent literal guard and all strict gates are still required; no repaired endpoint acceptance is asserted.
+
+
+## Session 82f0: unchanged Leaf3 endpoint retry and packed arithmetic research
+
+The conditional Leaf3 retry is activated from immutable source `ee749a87635b9370b9f8cbef7a57cb47f84e7750`, request SHA256 `66307477c1bdfdc627b8cc6f6a188024b1812b9aaaff5a0a5f968289209df44f`. The independent literal guard, concrete Data and seven other source modules are unchanged. All compiler, fresh-kernel and named-axiom gates remain strict; Domain and List jobs retain their own immutable inputs.
+
+A separate seven-file adaptive packed-arithmetic packet is archived under `review/packed-arithmetic-staging.json` (`e151f48ba8cee059b258a9aafc88d4fa822318c6c5b2b0c52555ea39cad33cd0`). Its Python mirror checks every intermediate coefficient and the same 91 expected leaf28 weights exactly, replacing 255,346 scalar elimination updates with 4,186 whole-row updates plus 23,086 digit-rebase operations. Python runtime was 0.440099 seconds; no kernel speedup or Lean acceptance is claimed. It does not replace the running List implementation or the reconstruction bridge, and requires a separate independently reviewed literal-oracle gate. The current registered-target review preserves the distinction between this D1 support scope and the complete 16-vertex registered theorem; no ownership or filing change is made.
+
+The separate FullTransfer draft records the exact original four-row implication from an explicit full SparseOn donor hypothesis, with no extra 9/25 bound. Its source and two-file manifest are preserved as uncompiled conditional integration research. It supplies no donor proof or registered-root proof and requires independent literal-type, strict compilation, fresh-kernel and axiom verification.
