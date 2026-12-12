@@ -1,0 +1,195 @@
+{
+  "observed_at": "2026-12-12T05:51:51Z",
+  "worker": "w57",
+  "generation": 4,
+  "run_id": "w57-erdos99-20261205",
+  "root_proved": false,
+  "math": [
+    {
+      "commit": "8918a3490fcbcfe67763f7b735cdae41f92ac31b",
+      "path": "research/math-fleet/workers/w57/erdos99/ORDERED-DIAMETER-INTERVALS.md",
+      "scope": "conditional written geometric two-cut strict angular ordering, without residual bound"
+    },
+    {
+      "commit": "4cc4e4175aecc27711a16fe9a7f18f12f13643f7",
+      "path": "research/math-fleet/workers/w57/erdos99/INTERVAL-GAP-SPARSITY.md",
+      "scope": "conditional positive-orthant exclusion, common ordered slope realization, (2,3)-sparsity and tight-system uniqueness; no full geometric Lean verification"
+    }
+  ],
+  "native": {
+    "run": 48937839050,
+    "job": 150515371125,
+    "conclusion": "success",
+    "source_commit": "8918a3490fcbcfe67763f7b735cdae41f92ac31b",
+    "source_path": "research/math-fleet/workers/w57/erdos99/scalar/W57OrderedIntervals.lean",
+    "source_blob": "d3fd1cce099bde3ae79b35652d26d34a556b593c",
+    "source_sha256": "577868e6b86eb0467f82d8403323bcf607516ffab6ba94680ce4ae5faeff3216",
+    "workflow_blob": "2eb2f973e1a1a6acd4826c3dfdaba363ef345b3f",
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "commands": [
+      "lean --root=. -o W57OrderedIntervals.olean W57OrderedIntervals.lean",
+      "leanchecker W57OrderedIntervals",
+      "lean --root=. Audit.lean"
+    ],
+    "declarations": [
+      "private_left",
+      "private_right",
+      "shared_row",
+      "shared_strict",
+      "equal_slope_quadratic",
+      "contact_quadratic_lower"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit": 0,
+    "compiler_and_kernel_output": "clean; only commands and six allowed-axiom audit rows in replay.log",
+    "artifact_id": 16601113465,
+    "artifact_bytes": 5771,
+    "artifact_sha256": "f7d17294a2300efc1c569251e96437dea3d278b1fd4a02515be2cd7e4c176b8e",
+    "artifact_entries": 10,
+    "downloaded_hash_crc_source_git_blob_verified": true,
+    "log_path": "research/math-fleet/workers/w57/erdos99/receipts/48937839050-native.log",
+    "log_chars": 53273,
+    "scope": "six scalar interfaces only"
+  },
+  "computation": {
+    "interval_pairs": 4719,
+    "strict_inversions": 33462,
+    "equalities": 11297,
+    "scalar_rows": 390390,
+    "private_rows": 125840,
+    "shared_rows": 264550,
+    "check": "research/math-fleet/workers/w57/erdos99/receipts/ordered-interval-check.json",
+    "K4_certificate": "research/math-fleet/workers/w57/erdos99/receipts/interval-gap-K4-certificate.json",
+    "scope": "exact safe-integer arithmetic; K4 kernel independently checked in Python 3.13.5 fraction arithmetic"
+  },
+  "pinned": {
+    "47724129547": "success",
+    "47730768823": "failure geometric compile/kernel/audit",
+    "47729014711": "failure geometric compile/kernel/audit",
+    "48052541787": "success",
+    "48052541836": "success",
+    "47706020546": "success",
+    "47713670564": "failure exact-statement/axiom step; log 404 BlobNotFound on 2026-12-12T05:51:14.7824768Z",
+    "48413320696": "success"
+  },
+  "alspach": {
+    "prior_pr": 181010,
+    "prior_pr_status": "closed unmerged",
+    "signed_predecessor": 51849,
+    "linked_pr": 211663,
+    "merged_at": "2026-12-06T20:16:13Z",
+    "exact_changed_path": true,
+    "live_receipt_pending_queue": "DNS exit 6; web receipt/pending inaccessible; clearance not established",
+    "upstream": "54fe474e857ccfd765dc9aaba4fa2dc6d9a68692",
+    "fork": "1a0bb84bf7b86b5bb5f243306ecca39e58f2e414",
+    "canonical_blob": "ce956cb27d84f10fa7a08e053e3ba8b1b9dd53f5",
+    "incumbent_normalized": 453705,
+    "baseline_normalized": 425349,
+    "baseline_receipt_blob": "6b39598cfecd0c327d45898f8292807e0ba20b7b",
+    "direct_normalized": 345759,
+    "direct_native": "failure",
+    "staged_normalized": 410243,
+    "staged_run": 48413320696,
+    "staged_blob": "ecb48fff89d41664a187efd31088436309232e86",
+    "staged_sha256": "b2c4bb3be61d02612e3e49819218a63eb15663393181e65cca9b33f59badbeda",
+    "archive_sha256": "07447f09dfd9fc60990bbf1e78143c770e8b90e9bdc9c96ebbad541cf4e62a37",
+    "archive_verification": "18 entries CRC clean; full accepted OMA.solution, exit zero, only three allowed axioms, prooflen shorter 410243 453705",
+    "guard": "data tree unchanged; all four ancestor reductions and incumbent match; individual checker, lint, prooflen, stage/audit and large_proofs unchanged; batch_pr and batch_check changed along with other orchestration scripts; current batch_pr still requests earliest pending and queue (lines 405-453)",
+    "batch_pr_blob": "86ab2c631c048d65436b9a50d109dd7a37d652c7",
+    "batch_check_blob": "2f00e3e792e71d51d2d1176537cce307f10b67fc",
+    "publication": "HOLD. Queue unavailable and full guard/fork qualification not complete. No upstream or fork writes, duplicate PR, or publisher-ready marker."
+  },
+  "audit": {
+    "site": "Public root open, 0 agents at page read; exact root canonical proof path 404 at inspected upstream; official named desk GET DNS exit 6",
+    "worker_prefix_refs": 346,
+    "exact_worker_branches": 290,
+    "fork_oma_refs": 6,
+    "fork_exact_target_refs": 0,
+    "open_prs": {
+      "root": [
+        186887,
+        185336
+      ],
+      "alspach": [
+        111263,
+        157379,
+        113091,
+        170191,
+        156968,
+        113113,
+        141743,
+        162422,
+        113120,
+        174270,
+        155124,
+        209961,
+        175952,
+        188771,
+        226008,
+        220715,
+        253155,
+        173363,
+        179244,
+        198132,
+        262889,
+        201914,
+        227687,
+        241804,
+        226135
+      ],
+      "exact_matches": [],
+      "empty": [
+        209961
+      ],
+      "title_count_inconsistency": [
+        185336
+      ]
+    },
+    "recent_merged_prs": {
+      "root": [
+        255897,
+        164000,
+        195456,
+        258126,
+        259181
+      ],
+      "alspach": [
+        227779,
+        235524,
+        214613,
+        211663,
+        235909,
+        211667,
+        211664,
+        221148,
+        221142,
+        219443,
+        198068,
+        178750
+      ],
+      "exact_matches": [
+        211663
+      ],
+      "title_count_inconsistency": [
+        198068,
+        178750
+      ]
+    },
+    "limitations": "Exact central task and legacy target read, but exhaustive individual worker claims and title-independent PR audit incomplete; fork search used oma/ prefix only. Other branches untouched. Previous two local read-only mathematical handoffs not integrated into this commit. No local Lean or gh; exact native workflow used."
+  },
+  "registry": {
+    "claim_commit": "709e9b518415d8a93ac6dddb6a5690e2d17c4f06",
+    "claim_generation": 4,
+    "prior_generation": 3,
+    "prior_expiry": "2026-12-12T05:12:00Z",
+    "claim_expiry": "2026-12-12T07:11:48Z",
+    "method": "Reviewed offline planner semantics reproduced for expired exact claim using pinned central/legacy/worker snapshots, rechecks, nonforce expected-head CAS; offline Python planner not executed. Prior worker STATE HANDOFF_READY. Final checkpoint heartbeat follows."
+  }
+}
