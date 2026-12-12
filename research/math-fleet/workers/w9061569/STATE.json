@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 22,
   "previous_checkpoint": "e731dee51aa1434650b8836d2488be2d52551bfb",
-  "coordination": "G23 same designated successor; registry revision 6386 inspected, live expiry 2026-12-12T00:21:09.166095Z. Request stock-planner renewal for this verified checkpoint.",
+  "coordination": "Registry revision 6413 confirms live G23 same run label; prior expiry 2026-12-12T01:15:05.796315Z. Request stock-planner heartbeat for this checkpoint.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -1990,6 +1990,22 @@
       "verified_declarations": 5,
       "original_ten_revalidated": true,
       "scope": "Two-hole clean-run commutation obstruction, exact path deficit and concentration into clean cross-cell four-cycles, infinite even C6 separators passing previous odd-component parity, PSD and all W103 rounded cuts. Five auxiliary declarations kernel-verified; graph-level extraction mathematical; root open."
+    },
+    "g23_two_hole_opposite_transport": {
+      "proof": "854e7ff56ac1f0a7cbae5ccd44cd3b777e5be585",
+      "lean": "ab40934f9c79ca349056f982047c3bc41c5603ce",
+      "receipt": "b79944aa5f17c09875f65a89302c1e2d50d499c6",
+      "run": 48908364786,
+      "audit_source": "d841918998e17d7d25a91d408522f252a7a0d75f",
+      "audit_result": "a47ba9a16988e48b28268076f00e333d3269dabd"
+    },
+    "g23_two_hole_full_exclusion": {
+      "proof": "9a83e2e1007e05fbb24ada0e269e57d839280d38",
+      "lean": "249f56e55d961b2809397856b10b549bc1feccec",
+      "receipt": "c5277c4c9885b7cb331d155da33d6a3a0018f978",
+      "run": 48909158316,
+      "audit_source": "dedd6477066727b0b0833d3181855d0017cf6c36",
+      "audit_result": "a9c299638bd6b531222b8ee623b352efdf679abe"
     }
   },
   "results": [
@@ -2024,7 +2040,8 @@
     "G23: actual graph wrong-gap internal pole theorem and core boundary; six new strict Lean auxiliary declarations accepted, 219 graph controls and exact replay.",
     "G23 hole-collision strengthening: exact bounded-hole orders, full internal pole and uniform core degree caps; four additional pinned Lean declarations, two exact audits in current run.",
     "Complementary core/multi transfer at t>=k: each multi row of marked degree a bounds the number of core vertices with internal degree >u+1-a by u+a+2h+r-2. A saturated multi makes the entire defect E bounded for fixed support parameters. At t=k, a fully privately covered no-pole graph has composite order, even with an internal core matching; with a near-full pole, matching parity yields a short product interval for odd core degree. Odd mid-band orders exclude specified extracted profiles, not universal graph nonexistence.",
-    "G23 reversal loop parity completely excludes the saturated one-hole leave clique family at N=d^2+1 for every d>=4, including all former odd-square survivors. Four finite-sum F2 auxiliary lemmas kernel-accepted; exact actual graph controls and exhaustive small matrix replay."
+    "G23 reversal loop parity completely excludes the saturated one-hole leave clique family at N=d^2+1 for every d>=4, including all former odd-square survivors. Four finite-sum F2 auxiliary lemmas kernel-accepted; exact actual graph controls and exhaustive small matrix replay.",
+    "G23 opposite-pair transport forces injective clean C4 to marked P4 assignment; dirty component size at most 5 times mark count. Thus saturated two-hole packings with even minimum degree d satisfy d²+4c ≤ 5|X|+2p ≤12d; excluded d≥14, equality d=12 necessary regular structure only. Explicit d=2*7^k positive-definite prescribed leaves pass prior rounded cuts and clean-run tests but fail transport. 13 new strict auxiliary declarations accepted; ten historical revalidated. Full root open."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -2430,9 +2447,37 @@
       "declarations": 5,
       "receipt": "verification/g23/two-hole-clean-run-and-original-receipts.json",
       "original_ten_revalidated": true
+    },
+    "g23_two_hole_opposite_transport": {
+      "proof": "854e7ff56ac1f0a7cbae5ccd44cd3b777e5be585",
+      "lean": "ab40934f9c79ca349056f982047c3bc41c5603ce",
+      "receipt": "b79944aa5f17c09875f65a89302c1e2d50d499c6",
+      "run": 48908364786,
+      "audit_source": "d841918998e17d7d25a91d408522f252a7a0d75f",
+      "audit_result": "a47ba9a16988e48b28268076f00e333d3269dabd",
+      "job": 150417071025,
+      "verified_declarations": 6,
+      "exit": 0,
+      "source_blob": "598dff68f4795a0ee12e957dd3c01ab7bdfdd657",
+      "source_sha256": "96a59a64e29e90e425c50d564fcbaa8e02ba0f887c2ca7ff14bb5f752b09bf86",
+      "historical_declarations_revalidated": 10
+    },
+    "g23_two_hole_full_exclusion": {
+      "proof": "9a83e2e1007e05fbb24ada0e269e57d839280d38",
+      "lean": "249f56e55d961b2809397856b10b549bc1feccec",
+      "receipt": "c5277c4c9885b7cb331d155da33d6a3a0018f978",
+      "run": 48909158316,
+      "audit_source": "dedd6477066727b0b0833d3181855d0017cf6c36",
+      "audit_result": "a9c299638bd6b531222b8ee623b352efdf679abe",
+      "job": 150419760123,
+      "verified_declarations": 7,
+      "exit": 0,
+      "source_blob": "55d401856f6ecd96cdaa530d974031f19d0d2d42",
+      "source_sha256": "7f723c3bd4a622ef9a8fdb4df8159c5f5a4578710306f379f218676f61bfb59f",
+      "scope": "Auxiliary arithmetic and abstract assignment; graph-level proof not end-to-end formalized."
     }
   },
-  "next_action": "Exploit the forced clean C4 components of F in saturated two-hole packings: twin label incidence, intercomponent commuting blocks and matching constraints. Do not replay bounded-hole parity or clean-run proof. Pursue regular leaves without saturated packing; no universal forbidden orders yet.",
+  "next_action": "Do not replay completed G23 two-hole proof. Investigate unrestricted leaves and bounded h>=3, or d=12 equality only if substantive. Root remains open; no filing without exact pinned canonical verification.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -2727,8 +2772,8 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 23,
-  "current_scope": "Two-hole clean-run commutation obstruction, exact path deficit and concentration into clean cross-cell four-cycles, infinite even C6 separators passing previous odd-component parity, PSD and all W103 rounded cuts. Five auxiliary declarations kernel-verified; graph-level extraction mathematical; root open.",
-  "most_recent_pinned_check": 48899832787,
+  "current_scope": "Saturated two-hole family excluded for even d>=14; d=12 equality necessary profile, not existence. Next seek non-saturated arbitrary regular/irregular obstructions or bounded h>=3.",
+  "most_recent_pinned_check": 48909158316,
   "publication_reconciliation_latest": {
     "root": "Fresh public problem record open, exact Lean signature read, canonical main root proof path 404.",
     "h2": {
@@ -2753,7 +2798,7 @@
     },
     "w121": "Actual owner 47718911940 compile failure/archive success, independent 47718378237 compile success. Read-only.",
     "signed_api": "Both submission endpoints remain inaccessible; both current canonical H2/H3 proof bytes match immutable landings and exact landing attribution. W103 PR328 still merged. W121 owner compile failure/archive success, independent compile success. No duplicate filing.",
-    "attempt_current": "2026-12-11: public root open, canonical root 404. Fresh H2 and H3 canonical main and immutable landing bytes match exactly, attribution remains tharunekam receipt 36646 and Cameron-Lyons replacement receipt 50306 respectively. Signed API endpoints inaccessible. W103 PR328 merged; W121 owner compile failed/archive succeeded, independent equivalent compile succeeded; read-only. No duplicate filings."
+    "attempt_current": "Canonical 552(ii) root open/404; 1052 H2 and H3 canonical blobs match immutable landings (H2 receipt 36646 tharunekam, H3 replacement 50306 Cameron-Lyons); W103 PR328 merged; W121 existing workflows inspected read-only; signed API endpoints inaccessible; no duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -3504,6 +3549,29 @@
       "local_source_blob": "6b2841ccf5291853b842cea860f6ca54a29202e2",
       "local_result_blob": "457ec40c9a36322869545dd3617ab001f696296e",
       "scope": "Actual two-hole controls d=2; no clean degree-two pair or clean C4 actual control. Local matrix controls are not graph realizations. Prescribed C6 candidates not graph realizations. Local attached audit not Git archived."
+    },
+    "g23_two_hole_opposite_transport": {
+      "source": "d841918998e17d7d25a91d408522f252a7a0d75f",
+      "result": "a47ba9a16988e48b28268076f00e333d3269dabd",
+      "source_blob": "1136787f0401b22f496c495005672830cd398f7e",
+      "result_blob": "1d41c7e89bc39b1b8c7fe2cd37807082fdc13623",
+      "actual_small_packings": 38,
+      "local_scalar_profiles": 56314,
+      "exact_design_pairs": 4788,
+      "exact_inverse_vectors": 25,
+      "packed_cut_profiles": 720603,
+      "singleton_cut_profiles": 542250,
+      "repeat_byte_identical": true
+    },
+    "g23_two_hole_full_exclusion": {
+      "source": "dedd6477066727b0b0833d3181855d0017cf6c36",
+      "result": "a9c299638bd6b531222b8ee623b352efdf679abe",
+      "source_blob": "a3ae45215da910797fcb53065b22b706b8ddb699",
+      "result_blob": "46a8fff03ccdc982c71273cd349306659360c375",
+      "local_binary_restrictions": 72913,
+      "arithmetic_profiles": 542759,
+      "actual_small_packings": 38,
+      "repeat_byte_identical": true
     }
   }
 }
