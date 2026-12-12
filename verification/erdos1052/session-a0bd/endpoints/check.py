@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 import tarfile
@@ -58,15 +59,39 @@ def main():
 
     def check(label, args, strict=False, timeout=600):
         begin = time.monotonic()
-        completed = subprocess.run(args, cwd=formal, capture_output=True, timeout=timeout)
-        (results / (label + ".stdout")).write_bytes(completed.stdout)
-        (results / (label + ".stderr")).write_bytes(completed.stderr)
+        stdout_path = results / (label + ".stdout")
+        stderr_path = results / (label + ".stderr")
+        timed_out = False
+        cleanup = None
+        # Direct files preserve partial output even if a subprocess times out.
+        # The fresh session makes the process group exclusive to this command.
+        with stdout_path.open("wb") as stdout_file, stderr_path.open("wb") as stderr_file:
+            process = subprocess.Popen(args, cwd=formal, stdout=stdout_file,
+                stderr=stderr_file, start_new_session=True)
+            try:
+                process.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                timed_out = True
+                cleanup = {"process_group": process.pid, "requested_signal": "SIGKILL"}
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                    cleanup["signal_sent"] = True
+                except ProcessLookupError:
+                    cleanup["signal_sent"] = False
+                    cleanup["reason"] = "Process group already exited"
+                process.wait()
+        completed = subprocess.CompletedProcess(args, process.returncode,
+            stdout_path.read_bytes(), stderr_path.read_bytes())
         rec = {
             "label": label, "argv": args, "cwd": str(formal),
             "exit_code": completed.returncode,
             "elapsed_seconds": round(time.monotonic() - begin, 3),
             "stdout_sha256": sha(completed.stdout), "stderr_sha256": sha(completed.stderr),
         }
+        if timed_out:
+            rec["timed_out"] = True
+            rec["timeout_seconds"] = timeout
+            rec["timeout_cleanup"] = cleanup
         receipt["commands"].append(rec)
         messages = diagnostics(completed.stdout) + diagnostics(completed.stderr)
         warnings = [m for m in messages if m.get("severity") == "warning"]
@@ -77,6 +102,9 @@ def main():
         if completed.returncode:
             print(completed.stdout[-16000:].decode("utf-8", errors="replace"), flush=True)
             print(completed.stderr[-16000:].decode("utf-8", errors="replace"), flush=True)
+        if timed_out:
+            raise subprocess.TimeoutExpired(args, timeout,
+                output=completed.stdout, stderr=completed.stderr)
         assert completed.returncode == 0, label
         assert not [m for m in messages if m.get("severity") == "error"], label
         assert not strict or not warnings, label
@@ -163,7 +191,7 @@ def main():
         save()
         for module in request["kernel_modules"]:
             check("kernel-" + module, ["lake", "env", receipt["binaries"]["leanchecker"]["path"],
-                "--fresh", "-v", module])
+                "--fresh", "-v", module], timeout=1800)
         receipt["independent_leanchecker_run"] = True
         receipt["success"] = True
         receipt["status"] = "passed"

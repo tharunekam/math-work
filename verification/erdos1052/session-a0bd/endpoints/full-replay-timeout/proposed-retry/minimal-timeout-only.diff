@@ -1,0 +1,22 @@
+--- a/verification/erdos1052/session-a0bd/endpoints/check.py
++++ b/verification/erdos1052/session-a0bd/endpoints/check.py
+@@ -163,7 +163,7 @@
+         save()
+         for module in request["kernel_modules"]:
+             check("kernel-" + module, ["lake", "env", receipt["binaries"]["leanchecker"]["path"],
+-                "--fresh", "-v", module])
++                "--fresh", "-v", module], timeout=1800)
+         receipt["independent_leanchecker_run"] = True
+         receipt["success"] = True
+         receipt["status"] = "passed"
+--- a/.github/workflows/erdos1052-endpoint-a0bd.yml
++++ b/.github/workflows/erdos1052-endpoint-a0bd.yml
+@@ -17,7 +17,7 @@
+   verify:
+     if: github.repository == 'tharunekam/math-work'
+     runs-on: ubuntu-24.04
+-    timeout-minutes: 45
++    timeout-minutes: 90
+     steps:
+       - name: Check out exact claimed source
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

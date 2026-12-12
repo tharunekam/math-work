@@ -1,0 +1,53 @@
+{
+  "status": "PROPOSED_NOT_ACTIVATED",
+  "base_source_commit": "c53b13c5ec962c95b566b3cf26dac09b2c7ce75a",
+  "kernel_timeout_seconds": {
+    "old": 600,
+    "new": 1800
+  },
+  "all_other_command_timeout_seconds": 600,
+  "workflow_minutes": {
+    "old": 45,
+    "new": 90
+  },
+  "required_commands_unchanged": 34,
+  "module_compiles_unchanged": 30,
+  "strict_module_policies_unchanged": 18,
+  "default_inherited_module_policies_unchanged": 12,
+  "fresh_type_checks_unchanged": 8,
+  "standard_only_axiom_reports_unchanged": 8,
+  "required_fresh_kernel_modules_unchanged": [
+    "UnitaryEndpointExclusions",
+    "UnitaryNextSeedBounds"
+  ],
+  "lean_sources_unchanged": true,
+  "request_and_inventory_unchanged": true,
+  "type_audit_unchanged": true,
+  "no_kernel_cache_shortcut": true,
+  "observed_completed_command_seconds": 965.992,
+  "measured_budget_note": "The 32 completed commands took 965.992 s, plus approximately 100 s of setup. Two bounded 1800 s fresh replays fit within 90 min with roughly 12 min margin. This is a bounded retry, not a predicted pass.",
+  "timeout_recording": "Stream stdout/stderr to files from command launch; create an exclusive POSIX session; on timeout kill the entire process group; record actual return code, timeout flag/deadline and cleanup; hash preserved partial output; append/save the failed command before rethrowing TimeoutExpired. Timeout always fails even if a racing process exit reports zero.",
+  "acceptance_unchanged": "Only all 34 zero-exit commands, exact sources/types/axioms, unchanged warning gates and both --fresh kernel replays can set success true. Partial progress cannot pass.",
+  "files": [
+    {
+      "path": "check.proposed.py",
+      "bytes": 10383,
+      "sha256": "0bc3af646dc1a97b511ff55a2006ce4434a26a6ad35a2d6e7beb677609ec6694"
+    },
+    {
+      "path": "workflow.proposed.yml",
+      "bytes": 4983,
+      "sha256": "4a7ddc405565265418a568f5f58f2bc8c0917be31ad6f4b00b4576aff5db0468"
+    },
+    {
+      "path": "retry.diff",
+      "bytes": 3862,
+      "sha256": "18a7e8e1266ab9a181dde9c61228d99ba99bfea0e797cedff525169f6f0e3db7"
+    },
+    {
+      "path": "minimal-timeout-only.diff",
+      "bytes": 929,
+      "sha256": "6358b07c8e9a314a135ad778752ce17f6eaf4b200eb60dfc2b57389b1f3373be"
+    }
+  ]
+}

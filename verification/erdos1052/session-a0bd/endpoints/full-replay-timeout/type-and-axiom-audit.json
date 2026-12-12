@@ -1,0 +1,54 @@
+{
+  "checked_types": {
+    "UnitaryEndpointExclusions.endpoint18_absent": "fun {n} =>\n  UnitaryEndpointExclusions.endpoint18_absent : \u2200 {n : \u2115},\n  Erdos1052.IsUnitaryPerfect n \u2192 (\u2200 (p : \u2115), Nat.Prime p \u2227 p \u2260 2 \u2227 p ^ 2 \u2223 n \u2194 p = 53) \u2192 \u00ac210817253377 \u2223 n",
+    "UnitaryEndpointExclusions.endpoint24_absent": "fun {n} =>\n  UnitaryEndpointExclusions.endpoint24_absent : \u2200 {n : \u2115},\n  Erdos1052.IsUnitaryPerfect n \u2192 (\u2200 (p : \u2115), Nat.Prime p \u2227 p \u2260 2 \u2227 p ^ 2 \u2223 n \u2194 p = 53) \u2192 \u00ac3453757685761 \u2223 n",
+    "UnitaryEndpointExclusions.excluded18": "fun {n} =>\n  UnitaryEndpointExclusions.excluded18 : \u2200 {n : \u2115},\n  Erdos1052.IsUnitaryPerfect n \u2192\n    (\u2200 (p : \u2115), Nat.Prime p \u2227 p \u2260 2 \u2227 p ^ 2 \u2223 n \u2194 p = 53) \u2192\n      n.factorization 53 % (2 * (2 ^ 18 * 201051)) \u2260 2 ^ 18 * 201051",
+    "UnitaryEndpointExclusions.excluded24": "fun {n} =>\n  UnitaryEndpointExclusions.excluded24 : \u2200 {n : \u2115},\n  Erdos1052.IsUnitaryPerfect n \u2192\n    (\u2200 (p : \u2115), Nat.Prime p \u2227 p \u2260 2 \u2227 p ^ 2 \u2223 n \u2194 p = 53) \u2192 n.factorization 53 % (2 * (2 ^ 24 * 17155)) \u2260 2 ^ 24 * 17155",
+    "UnitaryEndpointExclusions.multiplier18": "fun {n} =>\n  UnitaryEndpointExclusions.multiplier18 : \u2200 {n : \u2115},\n  Erdos1052.IsUnitaryPerfect n \u2192\n    (\u2200 (p : \u2115), Nat.Prime p \u2227 p \u2260 2 \u2227 p ^ 2 \u2223 n \u2194 p = 53) \u2192\n      \u2200 {t : \u2115}, Odd t \u2192 n.factorization 53 = 2 ^ 18 * t \u2192 \u00ac201051 \u2223 t",
+    "UnitaryEndpointExclusions.multiplier24": "fun {n} =>\n  UnitaryEndpointExclusions.multiplier24 : \u2200 {n : \u2115},\n  Erdos1052.IsUnitaryPerfect n \u2192\n    (\u2200 (p : \u2115), Nat.Prime p \u2227 p \u2260 2 \u2227 p ^ 2 \u2223 n \u2194 p = 53) \u2192\n      \u2200 {t : \u2115}, Odd t \u2192 n.factorization 53 = 2 ^ 24 * t \u2192 \u00ac17155 \u2223 t",
+    "UnitaryNextSeedBounds.lower18": "fun {n} =>\n  UnitaryNextSeedBounds.lower18 : \u2200 {n : \u2115},\n  Erdos1052.IsUnitaryPerfect n \u2192\n    (\u2200 (p : \u2115), Nat.Prime p \u2227 p \u2260 2 \u2227 p ^ 2 \u2223 n \u2194 p = 53) \u2192\n      \u2200 {t q : \u2115},\n        n.factorization 53 = 2 ^ 18 * t \u2192\n          Odd t \u2192\n            Nat.Prime q \u2192 q % (3 * 2 ^ (18 + 2)) = 1 \u2192 53 ^ 2 \u2223 q + 1 \u2192 q \u2223 53 ^ (2 ^ 18 * t) + 1 \u2192 308017102849 \u2264 q",
+    "UnitaryNextSeedBounds.lower24": "fun {n} =>\n  UnitaryNextSeedBounds.lower24 : \u2200 {n : \u2115},\n  Erdos1052.IsUnitaryPerfect n \u2192\n    (\u2200 (p : \u2115), Nat.Prime p \u2227 p \u2260 2 \u2227 p ^ 2 \u2223 n \u2194 p = 53) \u2192\n      \u2200 {t q : \u2115},\n        n.factorization 53 = 2 ^ 24 * t \u2192\n          Odd t \u2192\n            Nat.Prime q \u2192 q % (3 * 2 ^ (24 + 2)) = 1 \u2192 53 ^ 2 \u2223 q + 1 \u2192 q \u2223 53 ^ (2 ^ 24 * t) + 1 \u2192 49261395836929 \u2264 q"
+  },
+  "axioms": {
+    "UnitaryEndpointExclusions.endpoint18_absent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnitaryEndpointExclusions.endpoint24_absent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnitaryEndpointExclusions.excluded18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnitaryEndpointExclusions.excluded24": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnitaryEndpointExclusions.multiplier18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnitaryEndpointExclusions.multiplier24": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnitaryNextSeedBounds.lower18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnitaryNextSeedBounds.lower24": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
