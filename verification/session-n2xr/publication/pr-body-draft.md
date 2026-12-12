@@ -1,5 +1,9 @@
 DO NOT POST: the exact full-parent stock verdict is still pending. Fill the verification section only from the authenticated accepted artifact, then replay the clean publication branch and refresh exact-path filing priority.
 
+Lease: none
+Agent: ChatGPT
+Model: OpenAI GPT-6 Astra Pro
+
 ## Problem and result
 
 Proves the exact registered step `Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1` in one self-contained Lean file:
@@ -17,15 +21,17 @@ All supporting Lean definitions and proofs are included. To meet the unchanged 5
 ## Verification — pending
 
 - Exact theorem: `OMA.solution : OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2.H1`.
-- Candidate SHA-256: `304ac7ccc804ce317f865a99616f6e2b60156774395422b4fb9ccd524122d6b6`.
-- Candidate size: 523,672 bytes.
+- Candidate SHA-256: `3900e4f360ea71dff97c25ae535409860cd44d3a3b1a73f0ca45cddefe3cd409`.
+- Candidate size: 523,692 bytes (596 bytes below the unchanged source cap).
+- Candidate Git blob: `39c726bdf4a8ca45ba101a460c9cd6bca2aa35d5`.
+- Initial checker worker commit: `34361ea7342010976c623209388cde1d66fec7a1`; canonical base: `aed6d05bc9a371117f7e354194ef9cb0a144dc64`.
 - Required canonical import blob: `f718ee013540f81edbcdcfc0f0967711bcc8c1ac`.
 - Lean: 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`.
 - Formal Conjectures: `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib: `0df444a360eaa60ab8c11dca51a86af692955474`.
-- Full stock run: [48907530480](https://github.com/tharunekam/math-work/actions/runs/48907530480), IN PROGRESS. Record the authenticated accepted raw verdict, exact command, exit code, actual axiom report, base commit, clean tested tree and artifact hashes here before posting.
+- Full stock run: [48911708273](https://github.com/tharunekam/math-work/actions/runs/48911708273), IN PROGRESS. Record the authenticated accepted raw verdict, exact command, exit code, actual axiom report, base commit, clean tested tree and artifact hashes here before posting.
 - Clean publication replay and final priority check: PENDING.
 
-The rejected V4 and V5 attempts and every byte of their diagnostic artifacts are retained in the research branch. V6 repairs the observed comparison-token collisions, five shared-helper rewrite sites, and three style warnings. Its full current stock run is still pending; static reviews do not establish acceptance of the complete parent.
+The rejected V4, V5 and V6 attempts and their complete diagnostic artifacts are retained in the research branch. V6 resolved the V5 failures and was rejected solely for six `No goals to be solved` errors at two tactic sequences. V7 changes exactly those two sequences from `(simp_all;grind)` to `(simp_all;all_goals grind)`, preserving every other source byte. A strict pinned Lean probe reproduces the old failure and accepts the revised traversal. The full V7 stock run is still pending; neither this probe nor the source review establishes acceptance of the complete parent.
 
 ## Attribution
 
