@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="d13e99f07f13f4b44e0fbe9457e38750ebb0a7e4"
+BASE="b20223801585b7eb5b8bd1033debdfafd641c820"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261212-c96-mdd-54/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261212-c96-mdd-gac-55/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261212-c96-mdd-gac-55"
+RUN="mo316208-cap-auto-20261212-c96-boolean-rank-56"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -83,11 +83,12 @@ def guard(ops,legacy,now,claim):
         if not any(w["id"]==48904743707 and w["head_sha"]=="9b6a359e580b4809e1cdde6601d638fb9de87fcf" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 52 host receipt missing")
         if not any(w["id"]==48911784235 and w["head_sha"]=="6f4f88d53d138282cfb057ccbaa795cbde2e8e2c" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 53 terminal receipt missing")
         if not any(w["id"]==48924068845 and w["head_sha"]=="1764f4eae59ef2bd29ebdfd4af231b59ff3ed0c0" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 54 terminal receipt missing")
+        if not any(w["id"]==48930030916 and w["head_sha"]=="a8da5f688af63b346afed84cf4b3b20cfd38887d" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 55 terminal receipt missing")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=54 or record["run_id"]!="mo316208-cap-auto-20261212-c96-mdd-54" or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=55 or record["run_id"]!="mo316208-cap-auto-20261212-c96-mdd-gac-55" or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -708,7 +709,21 @@ with tempfile.TemporaryDirectory() as work:
     assert sha(graph.read_bytes())==prev54["automata_sha256"]=="79e0edc355a3e6fa4620f8bf0df177566ef99397d55b6f0bfaf85d99b780b14b"
     assert sha(modelpath.read_bytes())==prev54["new_model_description_sha256"]
     assert sha((latest54/"unfixed-C96-core5-exact-mdd.pb").read_bytes())==prev54["model_sha256"]
-    solver_tag="C96 frozen exact MDD generalized arc consistency, alternating Hall support and physical-forest branching"
+    latest55=root/"cap-search"/"successor-20261212-c96-mdd-gac-55"
+    for rel,h in json.loads((latest55/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest55/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    last55=json.loads((latest55/"results.json").read_text())
+    assert len(last55)==1
+    prev55=last55[0]
+    assert prev55==json.loads((latest55/"unfixed-C96-core5-mdd-gac.receipt.json").read_text())
+    assert (prev55["C"],prev55["shift"],prev55["sink"],prev55["core_id"],prev55["mask"],prev55["status"],prev55["best_partial_edges"])==(96,20,30,5,0,"BUDGET",35)
+    assert not prev55["exact_upper_verified"] and not prev55["cap_full_replay"] and not prev55["formal_exclusion"]
+    assert sha((latest55/"guarded-runner.py").read_bytes())==prev55["source_sha256"]
+    assert prev55["graph_sha256"]==prev54["automata_sha256"]
+    solver_tag="C96 exact signed-span Boolean MDD clauses with nonwrapping physical path-position bits"
     actual_receipts=0
     for rel,hsh in deps.items():
         p=research/rel
@@ -719,17 +734,103 @@ with tempfile.TemporaryDirectory() as work:
             for rec in objects(json.loads(raw)):
                 assert rec.get("solver")!=solver_tag,("unchanged historical solver overlap",rel)
                 assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-    assert actual_receipts==218,("Receipt census changed",actual_receipts)
+    assert actual_receipts==220,("Receipt census changed",actual_receipts)
     print("ACTUAL_RECEIPTS_RECONCILED="+str(actual_receipts),flush=True)
     import collections, fractions, itertools, math, random, functools, platform
     sys.path.insert(0,str(root/"cap-search"))
     import any_circuit_search as phys
-    # Pure Python search; OR-Tools is neither imported nor required.
+    # All actual receipts were read before installing the pinned solver and claiming.
+    oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),True)
+    assert phys.ORTOOLS_VERSION=="9.15.6755"
+    subprocess.run([sys.executable,"-m","pip","install","--disable-pip-version-check","ortools=="+phys.ORTOOLS_VERSION],env=env,check=True,timeout=180)
+    cp,engine=phys.load_engine()
+    old_engine=json.loads((latest54/"dependency-preflight.json").read_text())["engine_sha256"]
+    assert engine==old_engine,("Pinned engine bytes changed",engine)
+    def encode_language(model,x,d):
+        # Each layer has exactly one state, and each span has exactly one
+        # label (empty or one signed direction). For a fixed label, exact
+        # integer translation is injective. Forbid missing transitions and
+        # enforce both implications for every existing transition.
+        n=d["n"]
+        states=[model.new_bool_var("mdd_%s_%d"%(d["S"],i)) for i in range(n)]
+        model.add_bool_or([states[0]])
+        model.add_bool_or([states[-1]])
+        layer={0};seen={0}
+        for k,(g,es) in enumerate(zip(d["groups"],d["edges"])):
+            labs={1<<c:(model.new_bool_var("empty_%s_%d"%(d["S"],k)) if j<0 else x[d["ids"][j]]) for c,j in g}
+            model.add_exactly_one(list(labs.values()))
+            fw={(u,bit):v for u,bit,v in es}
+            bw={(v,bit):u for u,bit,v in es}
+            assert len(fw)==len(bw)==len(es)
+            assert {u for u,bit,v in es}==layer and all(bit in labs for u,bit,v in es)
+            nxt={v for u,bit,v in es}
+            assert nxt and not (seen&nxt)
+            model.add_exactly_one([states[v] for v in sorted(nxt)])
+            for u in sorted(layer):
+                for bit,lab in labs.items():
+                    clause=[~states[u],~lab]
+                    if (u,bit) in fw:clause.append(states[fw[u,bit]])
+                    model.add_bool_or(clause)
+            for v in sorted(nxt):
+                for bit,lab in labs.items():
+                    clause=[~states[v],~lab]
+                    if (v,bit) in bw:clause.append(states[bw[v,bit]])
+                    model.add_bool_or(clause)
+            seen.update(nxt);layer=nxt
+        assert layer=={n-1} and seen==set(range(n))
+    def rank_forest(model,nc,starts,edges):
+        # Position along each of the five paths, starting at zero. The
+        # increment bits are computed once per component by a ripple carry.
+        # An arc implies destination position = source position+1, with
+        # overflow forbidden. Thus no directed cycle can be selected.
+        # Conversely all forests with these degrees admit these ranks.
+        width=max(1,(nc-1).bit_length())
+        rank=[[model.new_bool_var("rank_%d_%d"%(a,k)) for k in range(width)] for a in range(nc)]
+        inc=[];overflow=[]
+        for a in range(nc):
+            carry=model.new_bool_var("carry_%d_0"%a);model.add_bool_or([carry])
+            bits=[]
+            for k,t in enumerate(rank[a]):
+                z=model.new_bool_var("inc_%d_%d"%(a,k));q=model.new_bool_var("carry_%d_%d"%(a,k+1))
+                for clause in ([t,carry,~z],[~t,~carry,~z],[t,~carry,z],[~t,carry,z],[~q,t],[~q,carry],[q,~t,~carry]):
+                    model.add_bool_or(clause)
+                bits.append(z);carry=q
+            inc.append(bits);overflow.append(carry)
+        for a in starts:
+            for t in rank[a]:model.add_bool_or([~t])
+        for a,b,x in edges:
+            assert 0<=a<nc and 0<=b<nc
+            model.add_bool_or([~x,~overflow[a]])
+            for t,v in zip(inc[a],rank[b]):
+                model.add_bool_or([~x,~t,v]);model.add_bool_or([~x,t,~v])
+        return rank
+    # Acceptance/rejection controls for the actual clause encoders, including
+    # cycles whose length equals the rank modulus (wraparound trap).
+    smoke={}
+    def check_smoke(model,expected,name):
+        assert not model.validate(),model.validate()
+        sol=cp.CpSolver();sol.parameters.max_time_in_seconds=5;sol.parameters.num_search_workers=1
+        got=sol.solve(model);assert got==expected,(name,sol.status_name(got))
+        smoke[name]=sol.status_name(got)
+    for a,b in itertools.product((0,1),repeat=2):
+        model=cp.CpModel();xx=[model.new_bool_var("x"),model.new_bool_var("y")]
+        encode_language(model,xx,dict(S=0,n=4,ids=(0,1),groups=[((0,-1),(1,0)),((0,-1),(1,1))],edges=[[(0,1,1),(0,2,2)],[(1,1,3),(2,2,3)]]))
+        for x,v in zip(xx,(a,b)):model.add_bool_or([x if v else ~x])
+        check_smoke(model,cp.OPTIMAL if a==b else cp.INFEASIBLE,"two_label_%d%d"%(a,b))
+    for n,cycle in [(2,False),(2,True),(4,False),(4,True),(5,True)]:
+        model=cp.CpModel();ee=[(i,i+1) for i in range(n-1)]+([(n-1,0)] if cycle else [])
+        evars=[model.new_bool_var("edge_%d"%i) for i in range(len(ee))]
+        rank_forest(model,n,[] if cycle else [0],[(a,b,x) for (a,b),x in zip(ee,evars)])
+        for x in evars:model.add_bool_or([x])
+        check_smoke(model,cp.INFEASIBLE if cycle else cp.OPTIMAL,"rank_%d_%s"%(n,cycle))
+    dependency_preflight=dict(version=phys.ORTOOLS_VERSION,engine_sha256=engine,boolean_clause_smoke=smoke,actual_receipts=actual_receipts,predecessor_checkpoint=BASE)
+    print("DEPENDENCY_PREFLIGHT="+json.dumps(dependency_preflight,sort_keys=True),flush=True)
+    assert phys.load_engine()[1]==engine
     oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),True)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261212-c96-mdd-gac-55"
+        out=root/"cap-search"/"successor-20261212-c96-boolean-rank-56"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -742,11 +843,11 @@ with tempfile.TemporaryDirectory() as work:
             p.write_text(json.dumps(v,indent=2,sort_keys=True)+"\n")
         (out/"history.txt").write_text(history)
         write(out/"claim.json",claim)
-        write(out/"execution-preflight.json",dict(python=sys.version,platform=platform.platform(),actual_receipts=actual_receipts,predecessor_checkpoint=BASE,solver_dependency="Python standard library; no OR-Tools"))
+        write(out/"dependency-preflight.json",dependency_preflight)
         write(out/"frozen-inputs.json",deps)
         shutil.copyfile(__file__,out/"guarded-runner.py")
         class Budget(Exception):pass
-        dest=out/"unfixed-C96-core5-mdd-gac"
+        dest=out/"unfixed-C96-core5-boolean-rank"
         info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev54["model_sha256"])
         t0=monotonic();stage="independent_exact_graph_replay"
         try:
@@ -832,214 +933,59 @@ with tempfile.TemporaryDirectory() as work:
             assert totals==dict(poles=161,arcs=2229,states=129117,transitions=195979,neutral_rows_including_empty=1066919)
             write(out/"independent-graph-replay.json",dict(totals=totals,per_pole=stats,graph_sha256=info["graph_sha256"],model_description_sha256=info["model_description_sha256"]))
             info["graph_replay"]=totals
-            stage="propagator_controls"
-            # Domain bits: 1 allows exclusion, 2 allows selection. Each span
-            # chooses exactly one label (0 means select neither orientation).
-            # Forward/backward live-path support is a necessary and sufficient
-            # test for an individual label under all local domain restrictions.
-            def supports(d,key):
-                groups=d["groups"];edges=d["edges"];n=d["n"]
-                masks=[]
-                for g in groups:
-                    chosen=[c for c,j in g if j>=0 and key[j]==2]
-                    if len(chosen)>1:return None
-                    masks.append((1<<chosen[0]) if chosen else sum(1<<c for c,j in g if j<0 or key[j]&2))
-                fw=bytearray(n);fw[0]=1
-                for mask,es in zip(masks,edges):
-                    for u,bit,v in es:
-                        if fw[u] and mask&bit:fw[v]=1
-                if not fw[-1]:return None
-                bw=bytearray(n);bw[-1]=1;allowed=[0]*len(groups)
-                for k in range(len(groups)-1,-1,-1):
-                    mask=masks[k];es=edges[k];ok=0
-                    for u,bit,v in es:
-                        if bw[v] and mask&bit:
-                            bw[u]=1
-                            if fw[u]:ok|=bit
-                    assert ok
-                    allowed[k]=ok
-                result=list(key)
-                for g,ok in zip(groups,allowed):
-                    for c,j in g:
-                        if j>=0:
-                            bit=1<<c
-                            result[j]&=(2 if ok&bit else 0)|(1 if ok&~bit else 0)
-                            if not result[j]:return None
-                return bytes(result)
-            # Matching support: given a perfect matching, an unused edge
-            # belongs to another perfect matching iff it lies on a directed
-            # alternating cycle after contracting matched pairs.
-            def hall_support(adj):
-                n=len(adj);mt=[-1]*n
-                def augment(i,seen):
-                    for j in adj[i]:
-                        if j in seen:continue
-                        seen.add(j)
-                        if mt[j]<0 or augment(mt[j],seen):
-                            mt[j]=i;return True
-                    return False
-                for i in sorted(range(n),key=lambda i:(len(adj[i]),i)):
-                    if not augment(i,set()):return None
-                assert sorted(mt)==list(range(n))
-                reach=[(1<<i)|sum(1<<k for k in {mt[j] for j in adj[i] if mt[j]!=i}) for i in range(n)]
-                for k in range(n):
-                    bit=1<<k;r=reach[k]
-                    for i in range(n):
-                        if reach[i]&bit:reach[i]|=r
-                return [{j for j in row if reach[mt[j]]&(1<<i)} for i,row in enumerate(adj)]
-            rng=random.Random(316208)
-            controls=dict(hall_graphs=0,pole_masks=0)
-            for n in range(1,6):
-                for trial in range(80):
-                    adj=[[j for j in range(n) if rng.randrange(3)] for i in range(n)]
-                    sols=[p for p in itertools.permutations(range(n)) if all(p[i] in adj[i] for i in range(n))]
-                    wanted=[{p[i] for p in sols} for i in range(n)] if sols else None
-                    assert hall_support(adj)==wanted
-                    controls["hall_graphs"]+=1
-            for d in diagrams:
-                if len(d["ids"])>10:continue
-                candidates=[]
-                for mask in range(1<<len(d["ids"])):
-                    chosen=[arcs[i] for j,i in enumerate(d["ids"]) if mask>>j&1]
-                    if len({abs(b-a) for a,b in chosen})==len(chosen) and sum(fractions.Fraction(1,b-a) for a,b in chosen)==0:
-                        candidates.append(mask)
-                assert len(candidates)==d["rows"]
-                for trial in range(12):
-                    key=bytes(rng.randrange(1,4) for _ in d["ids"])
-                    valid=[m for m in candidates if all(k&(2 if m>>j&1 else 1) for j,k in enumerate(key))]
-                    want=bytes((1 if any(not(m>>j&1) for m in valid) else 0)|(2 if any(m>>j&1 for m in valid) else 0) for j in range(len(key))) if valid else None
-                    assert supports(d,key)==want
-                    controls["pole_masks"]+=1
-            write(out/"controls.json",controls)
-            info["controls"]=controls
-            # Per-pole cache is bounded and keyed by the entire local domain.
-            # Only constraints incident to a changed variable enter the queue.
-            cache=[]
-            for d in diagrams:
-                def make_cache(d):
-                    @functools.lru_cache(maxsize=128)
-                    def cached(key):return supports(d,key)
-                    return cached
-                cache.append(make_cache(d))
-            tails=sorted(outs);heads=sorted(ins)
-            ti={a:i for i,a in enumerate(tails)};hi={b:i for i,b in enumerate(heads)}
-            outgroups=[[] for _ in tails];ingroups=[[] for _ in heads]
+            stage="boolean_model"
+            model=cp.CpModel()
+            x=[model.new_bool_var("arc_%d_%d"%(a,b)) for a,b in arcs]
+            outgoing=collections.defaultdict(list);incoming=collections.defaultdict(list)
             for i,(a,b) in enumerate(arcs):
-                outgroups[ti[a]].append(i);ingroups[hi[b]].append(i)
-            degree=outgroups+ingroups
-            assert all(degree)
-            N=len(degree)
-            incidence=[(ti[a],len(tails)+hi[b],N+arc_pole[i]) for i,(a,b) in enumerate(arcs)]
-            arc_components=[(comp[a],comp[b]) for a,b in arcs]
-            assert len({comp[a] for a in tails})==len(tails) and len({comp[b] for b in heads})==len(heads)
-            metrics=collections.Counter()
-            search_digest=hashlib.sha256()
-            best=[]
-            deadline=monotonic()+240
-            def timecheck():
-                if monotonic()>=deadline:raise Budget("240 second exact search budget")
+                outgoing[a].append(x[i]);incoming[b].append(x[i])
+            assert set(outgoing)==set(outs) and set(incoming)==set(ins)
+            for a in sorted(outs):model.add_exactly_one(outgoing[a])
+            for b in sorted(ins):model.add_exactly_one(incoming[b])
+            for d in diagrams:
+                encode_language(model,x,d)
                 renew_if_due()
-            class Conflict(Exception):pass
-            def propagate(dom,initial,forest=True,hall=True):
-                q=collections.deque(initial);queued=set(q)
-                def put(i,value):
-                    old=dom[i];new=old&value
-                    if not new:raise Conflict("domain")
-                    if old==new:return False
-                    dom[i]=new;metrics["domain_restrictions"]+=1
-                    for k in incidence[i]:
-                        if k not in queued:queued.add(k);q.append(k)
-                    return True
-                try:
-                    while True:
-                        while q:
-                            k=q.popleft();queued.remove(k);metrics["constraint_revisions"]+=1
-                            if metrics["constraint_revisions"]%128==0:timecheck()
-                            if k<N:
-                                poss=[i for i in degree[k] if dom[i]&2]
-                                must=[i for i in poss if dom[i]==2]
-                                if not poss or len(must)>1:raise Conflict("degree")
-                                if must:
-                                    for i in poss:
-                                        if i!=must[0]:put(i,1)
-                                elif len(poss)==1:put(poss[0],2)
-                            else:
-                                j=k-N;d=diagrams[j];ids=d["ids"]
-                                key=bytes(dom[i] for i in ids);res=cache[j](key)
-                                if res is None:raise Conflict("pole")
-                                for i,v in zip(ids,res):put(i,v)
-                        if forest:
-                            succ={};pred=set()
-                            for i,(a,b) in enumerate(arc_components):
-                                if dom[i]==2:
-                                    if a in succ or b in pred or a==b:raise Conflict("forest-degree")
-                                    succ[a]=b;pred.add(b)
-                            terminal={}
-                            for a in range(nc):
-                                v=a;visited=set()
-                                while v in succ:
-                                    if v in visited:raise Conflict("forest-cycle")
-                                    visited.add(v);v=succ[v]
-                                terminal[a]=v
-                            for i,(a,b) in enumerate(arc_components):
-                                if dom[i]==3 and terminal[b]==a:
-                                    if put(i,1):metrics["cycle_removed"]+=1
-                        if q:continue
-                        if hall:
-                            adj=[[hi[arcs[i][1]] for i in ids if dom[i]&2] for ids in outgroups]
-                            metrics["matching_checks"]+=1
-                            ok=hall_support(adj)
-                            if ok is None:raise Conflict("Hall")
-                            for j,ids in enumerate(outgroups):
-                                for i in ids:
-                                    if dom[i]&2 and hi[arcs[i][1]] not in ok[j]:
-                                        if put(i,1):metrics["hall_removed"]+=1
-                        if not q:return True
-                except Conflict as e:
-                    metrics["conflict_"+str(e)]+=1
-                    search_digest.update(("conflict:"+str(e)+"\n").encode())
-                    return False
-            stage="root_propagation"
-            dom=bytearray([3])*len(arcs)
-            root_pole_ok=propagate(dom,range(N+len(diagrams)),forest=False,hall=False)
-            assert root_pole_ok and dom.count(1)==165 and dom.count(2)==0
-            write(out/"root-pole-support.json",dict(excluded=[list(arcs[i]) for i,v in enumerate(dom) if v==1],retained=dom.count(3),forced=dom.count(2),graph_sha256=info["graph_sha256"]))
-            root_ok=propagate(dom,(),forest=True,hall=True)
-            info["root_domains"]=dict(excluded=dom.count(1),forced=dom.count(2),free=dom.count(3),consistent=root_ok)
-            stage="physical_degree_search"
-            def dfs(dom,depth=0):
-                nonlocal_dummy=None
-                timecheck();metrics["nodes"]+=1
-                metrics["max_depth"]=max(metrics["max_depth"],depth)
-                selected=[i for i,v in enumerate(dom) if v==2]
-                if len(selected)>len(best):best[:]=selected
-                # Every solution satisfies exactly one alternative in this
-                # degree class, so the children partition the remaining search.
-                unresolved=[]
-                for k,ids in enumerate(degree):
-                    if any(dom[i]==2 for i in ids):continue
-                    choices=[i for i in ids if dom[i]&2]
-                    assert len(choices)>=2
-                    unresolved.append((len(choices),sum(diagrams[arc_pole[i]]["rows"] for i in choices),k,choices))
-                if not unresolved:
-                    assert len(selected)==77
-                    return selected
-                _,_,k,choices=min(unresolved)
-                choices.sort(key=lambda i:(diagrams[arc_pole[i]]["rows"],i))
-                search_digest.update(json.dumps([depth,k,choices],separators=(",",":")).encode()+b"\n")
-                for i in choices:
-                    child=bytearray(dom);child[i]=2;metrics["branches"]+=1
-                    if propagate(child,incidence[i]):
-                        ans=dfs(child,depth+1)
-                        if ans is not None:return ans
-                return None
+            ranks=rank_forest(model,nc,starts,[(comp[a],comp[b],x[i]) for i,(a,b) in enumerate(arcs)])
+            assert not model.validate(),model.validate()
+            info.update(variables=len(model.proto.variables),constraints=len(model.proto.constraints),rank_width=len(ranks[0]),engine_sha256=engine,controls=smoke)
+            pb=dest.with_suffix(".pb")
+            assert model.export_to_file(str(pb))
+            info["model_proto_sha256"]=sha(pb.read_bytes())
+            assert info["model_proto_sha256"] not in prior_model_hashes
+            description=dict(arcs=arcs,components=desc["components"],starts=starts,ends=ends,graph_sha256=info["graph_sha256"],model_proto_sha256=info["model_proto_sha256"],variables=info["variables"],constraints=info["constraints"],rank_width=info["rank_width"],semantics="Exactly one arc per free incoming and outgoing degree; exactly one state and signed label per MDD layer; bidirectional transition clauses; nonwrapping root-zero binary path positions.")
+            write(dest.with_suffix(".model.json"),description)
+            info["new_model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
+            renew_if_due()
+            stage="conflict_learning_candidate_search"
+            solver=cp.CpSolver()
+            solver.parameters.max_time_in_seconds=240
+            solver.parameters.num_search_workers=4
+            solver.parameters.random_seed=56
+            solver.parameters.stop_after_first_solution=True
+            status=solver.solve(model)
+            info.update(status=solver.status_name(status),solver_seconds=solver.wall_time,num_branches=solver.num_branches,num_conflicts=solver.num_conflicts,solver_response=solver.response_stats())
+            assert status!=cp.MODEL_INVALID,solver.solution_info()
             candidate=None
-            if root_ok:
-                try:candidate=dfs(dom)
-                except Budget as err:info.update(status="BUDGET",error=str(err))
-            if "status" not in info:info["status"]="CANDIDATE" if candidate is not None else "EXHAUSTED"
-            info.update(metrics=dict(metrics),search_digest=search_digest.hexdigest(),search_seconds=240-max(0,deadline-monotonic()),best_partial_edges=len(best),cache_hits=sum(c.cache_info().hits for c in cache),cache_misses=sum(c.cache_info().misses for c in cache))
-            write(out/"best-partial.selected.json",dict(complete=False,selected=[list(arcs[i]) for i in best]))
+            if status in (cp.OPTIMAL,cp.FEASIBLE):
+                candidate=[i for i,v in enumerate(x) if solver.value(v)]
+                assert len(candidate)==77
+                position=[sum((1<<k)*solver.value(v) for k,v in enumerate(bits)) for bits in ranks]
+                assert all(position[a]==0 for a in starts)
+                assert all(position[comp[arcs[i][1]]]==position[comp[arcs[i][0]]]+1 for i in candidate)
+                write(out/"candidate-positions.json",dict(positions=position,selected=[arcs[i] for i in candidate]))
+                nxt={comp[arcs[i][0]]:comp[arcs[i][1]] for i in candidate}
+                seen_components=set();paths=[]
+                for a in starts:
+                    p=[a]
+                    while p[-1] in nxt:
+                        b=nxt[p[-1]]
+                        assert b not in p and b not in seen_components
+                        p.append(b)
+                    assert not (seen_components&set(p))
+                    seen_components.update(p);paths.append(p)
+                assert seen_components==set(range(nc)) and {p[-1] for p in paths}==set(ends)
+                write(out/"candidate-component-paths.json",paths)
+            renew_if_due()
             if candidate is not None:
                 stage="independent_exact_positive_replay"
                 selected=[arcs[i] for i in candidate]
@@ -1063,11 +1009,11 @@ with tempfile.TemporaryDirectory() as work:
         info["seconds"]=monotonic()-t0
         write(dest.with_suffix(".receipt.json"),info);write(out/"results.json",[info])
         print("RESULT="+json.dumps(info),flush=True)
-        state["latest_C96_mdd_gac_results"]="cap-search/successor-20261212-c96-mdd-gac-55/results.json"
+        state["latest_C96_boolean_rank_results"]="cap-search/successor-20261212-c96-boolean-rank-56/results.json"
         state["upper_cap_found"]=info["exact_upper_verified"]
-        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Review graph replay, matching controls and exact degree-search traversal; use a distinct construction or a materially stronger search. No formal exclusion from budget or unreviewed exhaustion.")
+        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Review Boolean graph and path-position model, diagnostic search and controls; use a distinct construction or materially stronger search. No formal exclusion from a solver outcome.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# C96 frozen MDD independent replay and exact domain propagation\n\n218 actual candidate receipts were reconciled from immutable Git bytes. The archived graph is checked against its exact signed weights, all layer transitions, complete forward/backward reachability and independent weighted convolution counts. A pure Python search propagates exact-one degrees, complete pole-language label support, alternating-cycle perfect-matching support and physical-forest constraints. It branches on disjoint choices at the minimum remaining degree; every eliminated label or matching edge is unsupported under the current assignments. The traversal is bounded at 240 seconds and records a deterministic decision/conflict digest. Controls compare matching support against all permutations on small bipartite graphs and compare pole domains against direct rational subsets. The first review found 165 unsupported arcs, which the hosted replay checks. No budget, error, or unreviewed exhaustion constitutes a new formal exclusion. Any positive cap requires the existing exact physical/rational and 48-permutation checks, Q orbit verification, stock official checker and independent review.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# C96 exact Boolean MDD and nonwrapping path-position construction\n\n220 actual candidate receipts reconciled from immutable Git bytes. The frozen signed-span graphs are independently replayed against rational integer weights and convolution counts. A distinct Boolean encoding chooses one state and one signed label per layer and requires both directions of the exact transition relation. Exact-one physical degrees and binary path positions enforce a forest: every selected arc increments the position without wraparound, with the five starts fixed at zero. Conversely every feasible five-path forest admits its actual path positions. The engine is pinned to the previous checked bytes; accepting and rejecting clause controls include modulus-length directed cycles. The 240-second conflict-learning search is diagnostic, not a formal exclusion. Positive candidates require the independent rational and physical checker, all48 actual permutation and Q orbit checks, the stock official checker, and independent review.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -1089,7 +1035,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Run C96 signed-span decision diagrams after pinned solver dependency preflight")
+        git(research,"commit","-q","-m","Search C96 with exact Boolean MDD and nonwrapping physical path positions")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
