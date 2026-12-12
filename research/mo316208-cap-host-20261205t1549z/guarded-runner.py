@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="70eb04a4b25f3fde2cff4ccb1774d30a91725678"
+BASE="27f0dfd685b7dbf9f4ceec0be327720a66a8ac5d"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261212-c96-joint-domain-cover-64/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261212-c96-persistent-domain-cover-65/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261212-c96-persistent-domain-cover-65"
+RUN="mo316208-cap-auto-20261212-c96-column-implication-cover-66"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -93,11 +93,12 @@ def guard(ops,legacy,now,claim):
         if not any(w["id"]==48990617835 and w["head_sha"]=="ca4890fd2224a19ff25b750420c63a09a32ba417" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 62 terminal receipt missing")
         if not any(w["id"]==48996707350 and w["head_sha"]=="c2c700627e9b1f7255d6574157ef7dc2a815512c" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 63 terminal receipt missing")
         if not any(w["id"]==49002727358 and w["head_sha"]=="b6a15273c34ec8cb4d4c7e7877b1aff3d5289821" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 64 terminal receipt missing")
+        if not any(w["id"]==49008901457 and w["head_sha"]=="3aa8661c5616f24334a98d2f2d7ae7151845fcbb" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 65 terminal receipt missing")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=64 or record["run_id"]!="mo316208-cap-auto-20261212-c96-joint-domain-cover-64" or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=65 or record["run_id"]!="mo316208-cap-auto-20261212-c96-persistent-domain-cover-65" or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -921,7 +922,30 @@ with tempfile.TemporaryDirectory() as work:
         raw=gzip.decompress(z)
         assert len(raw)==entry["bytes"] and sha(raw)==entry["sha256"]==prev64["catalogue_sha256"]
         del raw,z
-    solver_tag="C96 factorized exact cover with reversible inherited domain-row propagation"
+    latest65=root/"cap-search"/"successor-20261212-c96-persistent-domain-cover-65"
+    for rel,h in json.loads((latest65/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest65/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    last65=json.loads((latest65/"results.json").read_text())
+    assert len(last65)==1
+    prev65=last65[0]
+    assert prev65==json.loads((latest65/"unfixed-C96-core5-persistent-domain-cover.receipt.json").read_text())
+    assert (prev65["C"],prev65["shift"],prev65["sink"],prev65["core_id"],prev65["mask"],prev65["status"])==(96,20,30,5,0,"BUDGET")
+    assert not prev65["exact_upper_verified"] and not prev65["cap_full_replay"] and not prev65["formal_exclusion"]
+    assert prev65["search"]["inherited_removed"]==prev65["search"]["inherited_restored"]==548748
+    assert prev65["catalogue_sha256"]==prev60["catalogue_sha256"] and prev65["graph_sha256"]==prev54["automata_sha256"]
+    assert sha((latest65/"guarded-runner.py").read_bytes())==prev65["source_sha256"]=="76abdedcab0c356d2a7ad141c848f496c3e757a4eb4fd3263388d70b887432f5"
+    assert sha((latest65/"secondary-row-dlx.cpp").read_bytes())==prev65["cpp_source_sha256"]=="06f2d43ad48f50e03b8f1fc3c6d9d37132c22bd327f2dc1c8a0a9b287f2b2d5d"
+    assert sha((latest65/"unfixed-C96-core5-persistent-domain-cover.model.json").read_bytes())==prev65["new_model_description_sha256"]
+    for rel,entry in json.loads((latest65/"PACKED.json").read_text()).items():
+        z=b"".join((research/q).read_bytes() for q in entry["parts"])
+        assert sha(z)==entry["gzip_sha256"]
+        raw=gzip.decompress(z)
+        assert len(raw)==entry["bytes"] and sha(raw)==entry["sha256"]==prev65["catalogue_sha256"]
+        del raw,z
+    solver_tag="C96 factorized exact cover with implied-column conflict propagation"
 
     actual_receipts=0
     for rel,hsh in deps.items():
@@ -933,7 +957,7 @@ with tempfile.TemporaryDirectory() as work:
             for rec in objects(json.loads(raw)):
                 assert rec.get("solver")!=solver_tag,("unchanged historical solver overlap",rel)
                 assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-    assert actual_receipts==238,("Receipt census changed",actual_receipts)
+    assert actual_receipts==240,("Receipt census changed",actual_receipts)
     print("ACTUAL_RECEIPTS_RECONCILED="+str(actual_receipts),flush=True)
     import collections, fractions, itertools, math, random, functools, platform
     sys.path.insert(0,str(root/"cap-search"))
@@ -1026,6 +1050,10 @@ with tempfile.TemporaryDirectory() as work:
     replace_cpp("            }\n        }\n    }\n    void run() {", "            }\n            row_anchor[id]=first;\n        }\n    }\n    void run() {")
     replace_cpp("        started=Clock::now();visit();", "        started=Clock::now();visit();\n        if(!found && inherited_removed!=inherited_restored) throw std::runtime_error(\"incomplete inherited rollback\");")
     replace_cpp("                 <<\",\\\"max_depth\\\":\"<<max_depth", "                 <<\",\\\"inherited_removed\\\":\"<<inherited_removed<<\",\\\"inherited_restored\\\":\"<<inherited_restored\n                 <<\",\\\"max_depth\\\":\"<<max_depth")
+    assert sha(csrc.encode())==prev65["cpp_source_sha256"]
+    replace_cpp("    bool pair_filter(int &c,std::vector<int>& eligible,std::vector<int>& discarded) {", "    uint64_t intersection_hits=0;\n    bool pair_filter(int &c,std::vector<int>& eligible,std::vector<int>& discarded) {")
+    replace_cpp("        std::sort(discarded.begin(),discarded.end());", "        // Every completion chooses one surviving row for each mandatory domain.\n        // If every survivor covers d, a row covering d without covering that\n        // mandatory column cannot coexist with any completion. This holds for\n        // both primary and secondary d. Only scan bounded raw columns; skip\n        // larger columns without drawing a conclusion.\n        for(size_t k=0;k<domains.size();++k) {\n            std::vector<int> shared=rows[domains[k][0]].columns;\n            for(int id:domains[k]) {\n                const auto& cs=rows[id].columns;\n                shared.erase(std::remove_if(shared.begin(),shared.end(),[&](int d){\n                    return std::find(cs.begin(),cs.end(),d)==cs.end();\n                }),shared.end());\n            }\n            for(int d:shared) {\n                int h=d+1;\n                if(h==cols[k] || count[h]>256) continue;\n                for(int j=a[h].d;j!=h;j=a[j].d) {\n                    int id=a[j].row; const auto& cs=rows[id].columns;\n                    if(std::find(cs.begin(),cs.end(),cols[k]-1)==cs.end()) {\n                        discarded.push_back(id); ++intersection_hits;\n                    }\n                }\n            }\n        }\n        std::sort(discarded.begin(),discarded.end());")
+    replace_cpp("                 <<\",\\\"max_depth\\\":\"<<max_depth", "                 <<\",\\\"intersection_hits\\\":\"<<intersection_hits\n                 <<\",\\\"max_depth\\\":\"<<max_depth")
     cppsrc=tmp/"secondary-row-dlx.cpp";cppsrc.write_text(csrc)
     exe=tmp/"secondary-row-dlx"
     compiler=shutil.which("g++")
@@ -1061,7 +1089,7 @@ with tempfile.TemporaryDirectory() as work:
         got=json.loads(run.stdout)
         assert got["status"]==("FOUND" if want else "EXHAUSTED"),(name,want,got)
         if want:assert valid_cover(rows,got["row_ids"],nprimary)
-        return dict(name=name,expected=want,status=got["status"],pair_checks=got["pair_checks"],pair_removed=got["pair_removed"],pair_zero_prunes=got["pair_zero_prunes"],joint_calls=got["joint_calls"],joint_removed=got["joint_removed"],joint_zero_prunes=got["joint_zero_prunes"],joint_budget=got["joint_budget"],inherited_removed=got["inherited_removed"],inherited_restored=got["inherited_restored"])
+        return dict(name=name,expected=want,status=got["status"],pair_checks=got["pair_checks"],pair_removed=got["pair_removed"],pair_zero_prunes=got["pair_zero_prunes"],joint_calls=got["joint_calls"],joint_removed=got["joint_removed"],joint_zero_prunes=got["joint_zero_prunes"],joint_budget=got["joint_budget"],inherited_removed=got["inherited_removed"],inherited_restored=got["inherited_restored"],intersection_hits=got["intersection_hits"])
     smoke=[
         small_test([([0,2],[(0,1)]),([1,2],[(1,2)])],2,3,3,"same_secondary_reject"),
         small_test([([0,2],[(0,1)]),([1,3],[(1,2)])],2,4,3,"different_secondary_accept"),
@@ -1129,13 +1157,23 @@ with tempfile.TemporaryDirectory() as work:
             edges=[tuple(rng.sample(range(ncomp),2)) for _ in range(rng.randrange(1,3))]
             rows.append((cols,edges))
         smoke.append(small_test(rows,nprimary,ncols,ncomp,"inherited_random_%d"%trial))
+    smoke.append(small_test([([0,5],[(0,1)]),([0,5],[(0,2)]),([1],[(3,4)]),([2],[(5,6)]),([3],[(7,8)]),([4,5],[(9,10)]),([4,6],[(9,11)])],5,7,12,"implied_secondary_conflict"))
+    assert smoke[-1]["expected"] and smoke[-1]["intersection_hits"]>0, "implied-column control not exercised"
+    for trial in range(24):
+        nprimary=5;ncols=8;ncomp=7
+        rows=[]
+        for _ in range(10):
+            cols=sorted({rng.randrange(nprimary),*rng.sample(range(ncols),rng.randrange(4))})
+            edges=[tuple(rng.sample(range(ncomp),2)) for _ in range(rng.randrange(1,3))]
+            rows.append((cols,edges))
+        smoke.append(small_test(rows,nprimary,ncols,ncomp,"intersection_random_%d"%trial))
     dependency_preflight=dict(compiler=compiler,compiler_version=version,archived_cpp_sha256=sha(raw),source_sha256=sha(cppsrc.read_bytes()),binary_sha256=binary_sha,controls=smoke,actual_receipts=actual_receipts,predecessor_checkpoint=BASE)
     print("DEPENDENCY_PREFLIGHT="+json.dumps(dependency_preflight,sort_keys=True),flush=True)
     oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),True)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261212-c96-persistent-domain-cover-65"
+        out=root/"cap-search"/"successor-20261212-c96-column-implication-cover-66"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -1153,8 +1191,8 @@ with tempfile.TemporaryDirectory() as work:
         shutil.copyfile(__file__,out/"guarded-runner.py")
         shutil.copyfile(cppsrc,out/"secondary-row-dlx.cpp")
         class Budget(Exception):pass
-        dest=out/"unfixed-C96-core5-persistent-domain-cover"
-        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev64["new_model_description_sha256"],predecessor_catalogue_sha256=prev64["catalogue_sha256"],predecessor_cpp_sha256=prev64["cpp_source_sha256"])
+        dest=out/"unfixed-C96-core5-column-implication-cover"
+        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev65["new_model_description_sha256"],predecessor_catalogue_sha256=prev65["catalogue_sha256"],predecessor_cpp_sha256=prev65["cpp_source_sha256"])
         t0=monotonic();stage="independent_exact_graph_replay"
         try:
             desc=json.loads(modelpath.read_text())
@@ -1374,7 +1412,7 @@ with tempfile.TemporaryDirectory() as work:
             write(dest.with_suffix(".model.json"),dict(C=96,arcs=arcs,components=desc["components"],starts=starts,ends=ends,nprimary=nprimary,ncols=ncols,rows=rows,links=links,catalogue_sha256=info["catalogue_sha256"],graph_sha256=info["graph_sha256"],split=split_stats,semantics="The 154 directed degree slots are covered exactly once. Ordinary poles have at most one complete nonempty neutral row; S92 has two mandatory half rows with identical midpoint tags, representing all full paths including empty. The exact degree constraints and rollback union-find reject all physical cycles."))
             info["new_model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
             assert info["catalogue_sha256"]==prev60["catalogue_sha256"] and rows==prev60["solver_rows"] and links==prev60["sparse_links"], "Frozen factorized catalogue changed"
-            stage="compiled_inherited_domain_sparse_exact_cover"
+            stage="compiled_implied_column_sparse_exact_cover"
             renew_if_due()
             try:
                 run=subprocess.run([str(exe),str(cat),"240","0","0"],env=env,check=False,capture_output=True,text=True,timeout=285)
@@ -1429,11 +1467,11 @@ with tempfile.TemporaryDirectory() as work:
         info["seconds"]=monotonic()-t0
         write(dest.with_suffix(".receipt.json"),info);write(out/"results.json",[info])
         print("RESULT="+json.dumps(info),flush=True)
-        state["latest_C96_persistent_domain_cover_results"]="cap-search/successor-20261212-c96-persistent-domain-cover-65/results.json"
+        state["latest_C96_column_implication_cover_results"]="cap-search/successor-20261212-c96-column-implication-cover-66/results.json"
         state["upper_cap_found"]=info["exact_upper_verified"]
-        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Compare inherited-row prunes, rollback counts and search depth with generation 64; independently replay any exhaustion before treating it as a finite result. A budget, error or diagnostic outcome is not an exclusion.")
+        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Compare implied-column conflict hits, inherited-row prunes and search depth with generation 65; independently replay any exhaustion before treating it as a finite result. A budget, error or diagnostic outcome is not an exclusion.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# C96 reversible inherited domain propagation\n\n238 actual receipts reconciled from immutable Git bytes. Generation 64 removed 26,443 joint-unsupported rows but discarded the filtered domains on entering descendants. A row eliminated by completed pair or joint consistency for an uncovered mandatory column cannot belong to any completion of the current state. Remove the entire row from every live column, maintain exact tag-aware cardinalities, and restore in reverse order after descendant covers are undone. A shared row eliminated in any domain is globally unsupported. Interrupted joint checks retain their pair-filtered inputs. The underlying catalogue, physical forest and exact neutrality checks are unchanged. Prior 154 brute-force controls and 48 new randomized controls test the implementation; runtime assertions enforce link integrity and balanced restores on exhausted or budget-stopped searches. These are candidate-finding experiments, not a formal exclusion or external review.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# C96 implied-column conflict propagation\n\n240 actual receipt files reconciled from immutable Git bytes. Generation 65 inherited 548,748 row deletions and restored all of them. For an uncovered mandatory column c, every completion must choose one surviving domain row. If every such row also uses column d, then any row using d but not c conflicts with that necessary choice. This applies to optional pole columns as well as mandatory degree columns. Scan only columns with at most 256 raw rows; skipping a larger column is not a restriction. Inherited removals and reverse rollback are unchanged; intersection_hits counts candidate deletion incidences before deduplication. Prior 202 brute-force controls, one targeted implied-secondary conflict control and 24 additional randomized controls test this change. The exact arithmetic, factorized catalogue and physical-forest constraints are unchanged. These are candidate-finding experiments, not a formal exclusion or external review.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -1455,7 +1493,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Search C96 factorized cover with reversible inherited domain-row propagation")
+        git(research,"commit","-q","-m","Search C96 factorized cover with implied-column conflict propagation")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
