@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 23,
   "previous_checkpoint": "b089e2b411f54c21eefd93984a75d8bb063c7afb",
-  "coordination": "G24 acquired only after G23 expiry through stock planner run 48981494508, actual receipt registry revision 6525 and readback 66cea9f4f1ee0e27692abd93405dc53e40274497; fresh readback revision 6526 confirmed same run label, expiry 2026-12-12T15:16:04.054195Z. Main branch pre-acquisition HEAD 30dbca276b0529d42820298ea8928cbdf9d9f16d preserved. Request guarded checkpoint heartbeat; do not infer extension without receipt.",
+  "coordination": "Generation 24, designated label retained. Operations registry revision 6533 confirmed checkpoint 99d3fcfb59fc9f012e60ed294a139d24695d6ea6 and confirmed expiry 2026-12-12T15:27:41.542601Z. Request stock planner guarded heartbeat on this new verified checkpoint; do not infer extension until actual readback.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2399,6 +2399,61 @@
       "expires_at": "2026-12-12T15:16:04.054195Z",
       "branch": "verification/w9061569-local-slot-dispersion-20261212",
       "request": "607d9444ab71dcff0f74119f80634fb962d89c07"
+    },
+    "g24_triangle_partner_capacity": {
+      "proof": "10748d468aee6318f05efb58cd7558b19c0455d1",
+      "proof_blob": "7dd8ef4a8bb10d2f150410c3cebef2175a0ee5fd",
+      "lean_source": "9b1f245ba0ac6a6d9ea3211b68b0b9944fc148a4",
+      "source_blob": "cbb80099d57b899556796043f5b82ed96dd7ab3e",
+      "source_sha256": "a888321e7b961012a99c9279736247631f5a0ef21364d22a4c3e91bcd8c4b27d",
+      "initial_failed_run": 48987225271,
+      "checker_run": 48987433517,
+      "checker_job": 150674044118,
+      "declarations": 7,
+      "receipt_commit": "915543a5d4c72ee04c00672615c03067cebac719",
+      "receipt_blob": "0d08b8bd752c46920e9d1f758b2e92895e8b1ce0",
+      "receipt_path": "verification/g24/triangle-partner-and-original-receipts.json",
+      "audit_source": "9048eb035b3779b5b21c43124669838052955b3f",
+      "audit_result": "833de58504d4733f274171ce7332d68e9b5a0a81",
+      "audit_source_blob": "ea484b324bea8eded9bbda181d21b42d116337f9",
+      "audit_result_blob": "90d9c25174834ea0f023d687018427898508866b",
+      "audit_source_sha256": "4456296611e622b0977e63ae715ea56397049c3349ae9e3b17783dca8d0720b7",
+      "audit_result_sha256": "574033553c1b91980dda4dd153eda63067ff748ac0e69f9f7e5ebca73a4923e5",
+      "audit": {
+        "counts": {
+          "all_set_ledgers": 20958,
+          "graphs": 218,
+          "irregular": 200,
+          "irregular_threshold_checks": 8001,
+          "partner_ledgers": 13567,
+          "positive_partner_ledgers": 3888,
+          "proper_partner_sets": 3480,
+          "regular_threshold_checks": 9801,
+          "sharp_edge_capacity": 3768
+        },
+        "passed": true,
+        "profiles": {
+          "irregular": {
+            "S_triangle_incidence": "57/250",
+            "alpha": "2/5",
+            "gap": "17/250",
+            "partner_edge_capacity": "4/25",
+            "partner_triangle_incidence": "48/125",
+            "rho": "97/250",
+            "variance": "2523/31250"
+          },
+          "regular": {
+            "S_triangle_incidence": "3/50",
+            "alpha": "0",
+            "gap": "1/50",
+            "partner_edge_capacity": "1/25",
+            "partner_triangle_incidence": "3/25",
+            "rho": "19/25",
+            "variance": "24/625"
+          }
+        }
+      },
+      "scope": "Exact graph partner-set capacity q(S)<=min(2e(T),q(T)/2) if every triangle through S has two partners in T; general cut correction q(S)<=2e(V-S)+4e_triangle(S). Apply preceding local budget B_v=b_v+S_v with K=k+R^2+R and h>K/2. At every fixed-offset band, with limiting empirical law nu of b_v/d, alpha mean surplus, c=2j+3/2-2alpha, tail triangle incidence integral_[x,1](1-z)dnu <= min(nu([0,c-x])^2, half the partner triangle-incidence integral) at continuity thresholds x>c/2. Nearest-band regular d>=200 excludes class masses (3/5,1/5,1/5), triangle-free fractions (9/10,7/10,2/5). This profile passes prior high-budget set and variance inequalities, pairwise class incidence matrix, and even partner triangle-degree capacity; fails third-edge budget. Irregular d>=2000 excludes high degree d+1 mass 2/5 and all degree-d b/d in [61/100,63/100]. Illustrative limiting profile satisfies prior listed tests, not all earlier necessary conditions. 218 actual graph controls and 20958 subset ledgers, exact arithmetic, two byte-identical runs, both archived blobs match. Seven auxiliary declarations accepted after explicit projection rewrite repair, including finite pair-codegree injection, not full graph-level or asymptotic formalization. Root open."
     }
   },
   "results": [
@@ -2932,7 +2987,7 @@
       "graph_level": "Full graph extraction/Perron-Frobenius, asymptotic and maximal-radius corollaries mathematical; weighted finite sum and four scalar/positivity auxiliaries formalized."
     }
   },
-  "next_action": "Investigate nonuniform triangle-free degree distributions passing the new variance and high-budget set constraints, especially near-zero leave surplus on high-degree classes, and combine local matching-slot ledger with global W103 regular-factor route. Exact Ramsey root still unresolved.",
+  "next_action": "Use triangle partner capacities at high-class saturation: investigate near equality when the higher-degree class has nearly zero leave degrees, and derive additional triangle-type or neighborhood incidence constraints for even regular factors. Exact missing-order H2/root remain open. Do not repeat the verified pairwise or third-edge profile separations.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -3227,15 +3282,15 @@
   },
   "successor": "G23 same designated label w9061569-erdos552-lattice-20261207t0101z; honor expiry and newer owners.",
   "generation": 24,
-  "current_scope": "Unconditional triangle-edge slot dispersion and high-budget set capacity for actual irregular C4-free graphs, not an SRG-template argument.",
+  "current_scope": "Triangle partner-set third-edge capacities and tail-distribution obstructions for actual regular and irregular witnesses",
   "most_recent_pinned_check": {
-    "run": 48982098109,
-    "job": 150657094045,
-    "source": "research/math-fleet/workers/w9061569/regular/TriangleSlotDispersion.lean",
+    "run": 48987433517,
+    "job": 150674044118,
+    "source": "cbb80099d57b899556796043f5b82ed96dd7ab3e",
     "status": "success",
-    "declarations": 6,
+    "declarations": 7,
     "exit_code": 0,
-    "receipt": "bb99e456a49e6b3d97dff69ac635e127fac30ada"
+    "receipt": "915543a5d4c72ee04c00672615c03067cebac719"
   },
   "publication_reconciliation_latest": {
     "h2": {
@@ -3255,9 +3310,10 @@
     },
     "w103_pr328": {
       "merged": true,
-      "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
+      "merge": "782b736876a7225e42bebd727248993e8b4a4c8a",
+      "dependency": 36648
     },
-    "root_canonical": "404",
+    "root_canonical": "404, public problem open",
     "signed_endpoints": "inaccessible; no duplicate submission",
     "w121": {
       "owner_run": 47718911940,
