@@ -1,0 +1,188 @@
+{
+  "generation": 67,
+  "run_id": "w39-recovery-20261212t2306z",
+  "claim_commit": "be8db5f9ae27315eae94f92569c7e412619f5b85",
+  "heartbeat_commit": "f5c3f57a5b091a2e447590cf8acf03586db800b7",
+  "parent": "5a25ef03c8aa90f14fb4603245afa903c9456a39",
+  "scope": "Exact census of every feasible lift of 3072 selected CRT classes in a new constant-inventory gap; not entire enclosing interval and not universal",
+  "enclosing_gap": [
+    "7540113804746346433",
+    "8353057846896079235"
+  ],
+  "interval": [
+    "7776332105282835668",
+    "8353057846896077195"
+  ],
+  "prior_ranges": {
+    "generation52_upper": "7540113804746346432",
+    "generation53_lower": "8353057846896079236"
+  },
+  "modulus": "13082761331670030",
+  "classes": 3072,
+  "beam_width_per_parity": 1536,
+  "shifts": 3174,
+  "prime_wheel": 4093,
+  "targets": 135420,
+  "tests_per_implementation": 13550606,
+  "distinct_prime_witness_occurrences": 4623335,
+  "indexed_triples": 4634846,
+  "min_distinct": 7,
+  "min_indexed": 7,
+  "counterexamples": 0,
+  "unique_minimizer": "7901757419140803595",
+  "minimizer_witnesses": [
+    [
+      5,
+      31,
+      "7887212783101576681"
+    ],
+    [
+      12,
+      6,
+      "7901757419140803319"
+    ],
+    [
+      36,
+      5,
+      "7901757419125873201"
+    ],
+    [
+      61,
+      15,
+      "7901754914400326789"
+    ],
+    [
+      63,
+      2,
+      "7901750861670483751"
+    ],
+    [
+      84,
+      4,
+      "7741256775324436493"
+    ],
+    [
+      84,
+      32,
+      "7685722710447388309"
+    ]
+  ],
+  "minimizer_certificate": {
+    "eligible_indexed_pairs": 3183,
+    "distinct_residuals": 3174,
+    "even": 1973,
+    "proper_divisor": 1140,
+    "fermat": 54,
+    "strong": 0,
+    "prime": 7,
+    "nonbase_Lucas_nodes": 64,
+    "base": 2,
+    "verified_by": "Pure-integer Lucas primitive-root test with recursively verified complete factorization of p-1; all other eligible residuals even or certified composite; no reliance on a finite-base completeness theorem for this minimizer."
+  },
+  "prior_sources": {
+    "search": "f557fda546b2a7ff3bcbf11636f80f10da5c57f0",
+    "audit": "8158a5b8f713cff2c7aa50cfe84216d1cf19e7bc",
+    "lucas_builder": "c9e88c8d5d6576746803c0c2372604a0a3994b30",
+    "lucas_verifier": "5fed3ca100851aec1beed9f8a13eebd83cf3ebf9"
+  },
+  "primality": "Primary seven deterministic uint64 bases; independent first twelve prime bases as in Sorenson--Webster, Math. Comp. 86 (2017), 985-1003. Eligible residuals >4093; no small-prime exception to wheel elimination.",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "commands": [
+    "g++ -O3 -std=c++20 -pthread -Wall -Wextra search.cpp -o search",
+    "g++ -O3 -std=c++20 -pthread -Wall -Wextra audit.cpp -o audit",
+    "/usr/bin/time -p -o search.time ./search > search.log",
+    "for i in 0 1 2 3; do /usr/bin/time -p -o audit-$i.time ./audit $i 4 > audit-$i.log; done",
+    "cat audit-{0,1,2,3}.tsv | cmp primary.tsv -",
+    "python3 build-lucas.py > lucas-build.log",
+    "python3 verify-lucas.py > lucas-verify.log"
+  ],
+  "exit_status": "All compile, run, comparison and certificate commands exited 0",
+  "wall_seconds": {
+    "primary": 10.26,
+    "audit": [
+      2.94,
+      3.05,
+      3.33,
+      3.03
+    ]
+  },
+  "audit_shards": [
+    {
+      "shard": 0,
+      "targets": 33792,
+      "tests": 3312338,
+      "witnesses": 1130947,
+      "triples": 1133630,
+      "min": 9
+    },
+    {
+      "shard": 1,
+      "targets": 33899,
+      "tests": 3340009,
+      "witnesses": 1138765,
+      "triples": 1141554,
+      "min": 8
+    },
+    {
+      "shard": 2,
+      "targets": 33937,
+      "tests": 3520204,
+      "witnesses": 1199648,
+      "triples": 1202818,
+      "min": 8
+    },
+    {
+      "shard": 3,
+      "targets": 33792,
+      "tests": 3378055,
+      "witnesses": 1153975,
+      "triples": 1156844,
+      "min": 7
+    }
+  ],
+  "raw_stream_bytes": 65252477,
+  "raw_classes_bytes": 52575,
+  "raw_streams_uploaded": false,
+  "byte_identical": true,
+  "sha256": {
+    "search.cpp": "8c6a057cdeb90339d6249f05215a67f1bc21b0258b41c25d3716efd73bcaab1f",
+    "audit.cpp": "fb917464e6e86a8f56a30d277ffac5d9399d4d1fa4712d6c3e998b3311a04ac4",
+    "classes.tsv": "d272e2e0b25edd70ab942ff06a173f0f90bada94b6cd9a092975d091aeaafaaf",
+    "primary.tsv": "6edabe9a5c01f046361df77ae5cf4f8c9e38fa19e551aef9521ef301b35d66c9",
+    "audit-0.tsv": "8c0fcfb183d9a905d3421639c28a93b16d7eab3a9fcbcd37eb45257bd1270dff",
+    "audit-1.tsv": "981ccda5f6c40955dd83d198e2ff925a2a9a9cfc903b8e65539b325ffc58a974",
+    "audit-2.tsv": "909ccf98d120ac4c43b6203e9e0d7fa81ba42a4f8b326f1a476f02c3f231b738",
+    "audit-3.tsv": "bbf9e0725c0598ee14790d72199a91802c1d83d48edf95ddb10b9cc72aee4046",
+    "build-lucas.py": "86c6c74eec564dc1858755f7a1f14f883c9a01ce42f2e3c46c491491329be26e",
+    "verify-lucas.py": "da4cb1c76d692015b32143ea0714166df03eacc342bdddc94ab28e3b8a9020a1",
+    "lucas.json": "db095ae6560cfefad8fa8b0186073e116a84312fb33aff40c3d68768317e5a94",
+    "lucas-build.log": "430940bceb911d7d8d8efafdda93bc52af69413aa463a6c27431321a3166b476",
+    "lucas-verify.log": "dd247cf1c53e3f458e99b3371569775d707c2256adaa6ac396ddc31289b9d7fe",
+    "search.log": "d435d0d35e886f15d90f2c6ab74b83b175cc65b13b3cc45e9c34b2606e854e55",
+    "audit-0.log": "7a5df624658a3075c0f77bb2af8551b67497ff1680c3e6946e6bb17800414db4",
+    "audit-1.log": "75991c34644080fcfe61acdc1a300bf688700d5f49b7ea6f6432e991b4598aeb",
+    "audit-2.log": "ea6c3fbb8a27caf518f33275c52cecd696417d1658ceb76ca5e2f0781b93132e",
+    "audit-3.log": "96b5bc9c93596063507e06b939a1309e1313a8f0c552b61f7ce5bcac3f2250be",
+    "search.time": "c9c9a914ecf7e259fa702f6924aa5c1ab1771590a185fc46a2f2cce2e96fbe76",
+    "audit-0.time": "afb4bd01ba167c6cbf022d8d590b44faca42d1bc55132f0679af0567ec395a6b",
+    "audit-1.time": "c216d82660373cdc17aa861658c879af1b272f574be4a5f4ac626d35a3bbe21d",
+    "audit-2.time": "137c6c5f15d834153bb3657f236f78e57f682ad4fb2a2ecd57a0cb848734bf16",
+    "audit-3.time": "8643ff5f869694aeaa7c032354a1d55e1b58c5872b192ae203e6f171e1075cc6"
+  },
+  "git_blobs": {
+    "search.cpp": "ee12a2250cdd2d01af22c1502a312ae98d0aaafc",
+    "audit.cpp": "475eada467d7f5903e4388516031eb9d2619bce8",
+    "build-lucas.py": "df9e5669bb59eb68cce4b30d304e03284aea7a8c",
+    "verify-lucas.py": "b5d90032536031bfb842d50bdd111dfb76413f6a",
+    "lucas.json": "4c8fce411bcafd697d49bba8710cc9caa15b614c",
+    "lucas-build.log": "7bd1202ed47e5d469c67c803e3154c3e3a54a179",
+    "lucas-verify.log": "e89da7d6e70a179c18f38f2e162670c93bfc8729"
+  },
+  "limitations": [
+    "Only selected residue classes, not the whole interval. Beam selection is heuristic; exact counting on every lift is independently checked.",
+    "The 65 MB raw streams and classes.tsv are not uploaded; sources, exact hashes, aggregate logs/receipt and minimizer certificate are durable. Reproduce with listed commands.",
+    "No Lean proof, no full conjecture resolution."
+  ],
+  "root_proved": false,
+  "lean_verified": false
+}
