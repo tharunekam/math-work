@@ -11733,3 +11733,114 @@ theorem sharedPhase_unchanged_delta (x y u v a b : ℤ) :
       x^2+y^2-(u^2+v^2)+2*(a*(x-u)+b*(y-v)) := by ring
 
 end Fleet661
+
+
+namespace Fleet661ScopedObliqueTransport
+
+/-- The base equality survives all shared shifts along the perpendicular. -/
+theorem transportedNorm (u v w t : ℝ) (h : w*(u-v)=2*u*v) :
+    (u+v+t*(u-v))^2+(w+t*(u+v))^2 =
+    (t*(u-v))^2+(u-v+w+t*(u+v))^2 := by
+  linear_combination -2*h
+
+/-- Equal norms and projections give exact norm transport. -/
+theorem equalNormProjection (x y a b c d t : ℝ)
+    (hn : x^2+y^2=a^2+b^2) (hp : x*c+y*d=a*c+b*d) :
+    (x+t*c)^2+(y+t*d)^2=(a+t*c)^2+(b+t*d)^2 := by
+  linear_combination hn + 2*t*hp
+
+/-- The only possible collision along one line, aside from equality. -/
+theorem scalarCollision (x y c d s t : ℝ)
+    (h : (x+s*c)^2+(y+s*d)^2=(x+t*c)^2+(y+t*d)^2) :
+    s=t ∨ (s+t)*(c^2+d^2)=-2*(x*c+y*d) := by
+  have hf : (s-t)*((s+t)*(c^2+d^2)+2*(x*c+y*d))=0 := by
+    linear_combination h
+  rcases mul_eq_zero.mp hf with hst | hst
+  · left
+    linarith
+  · right
+    linarith
+
+/-- Rational-rotation comparison preserves the shared row length. -/
+theorem rotatedLength (a b : ℤ) :
+    (3*a-4*b)^2+(4*a+3*b)^2=(5*a)^2+(5*b)^2 := by
+  ring
+
+end Fleet661ScopedObliqueTransport
+
+
+namespace Fleet661ScopedTwoAxes
+
+/-- Exact orthogonal decomposition without introducing denominators. -/
+theorem orthogonalDecomposition (a b x y s t : ℝ) :
+    (a^2+b^2)*((x+s*a-t*b)^2+(y+s*b+t*a)^2) =
+    (a*x+b*y+s*(a^2+b^2))^2+(-b*x+a*y+t*(a^2+b^2))^2 := by
+  ring
+
+/-- After separating rational denominators, a square equality factors. -/
+theorem shiftedSquareCollision (a s t : ℝ)
+    (h : (a+s)^2=(a+t)^2) : s=t ∨ s+t= -2*a := by
+  have hf : (s-t)*(2*a+s+t)=0 := by
+    linear_combination h
+  rcases mul_eq_zero.mp hf with hst | hst
+  · left
+    linarith
+  · right
+    linarith
+
+/-- A rational denominator separation reduces a small integer to zero. -/
+theorem smallInteger (a : ℤ) (h : |a| < 1) : a=0 := by
+  have h' := abs_lt.mp h
+  omega
+
+end Fleet661ScopedTwoAxes
+
+
+namespace Fleet661ScopedUnitBlocks
+
+/-- Product of Gaussian coordinates multiplies squared norm. -/
+theorem gaussianNormProduct (a b c d : ℤ) :
+    (a*c-b*d)^2+(a*d+b*c)^2=(a^2+b^2)*(c^2+d^2) := by
+  ring
+
+/-- Clearing one unit denominator leaves the exact lower-row residual. -/
+theorem clearedUnitDifference (x y p a b c d : ℤ) :
+    let q := x^2+y^2
+    (p*(x^2-y^2)+q*a)^2+(2*p*x*y+q*b)^2-
+      ((p*(x^2-y^2)+q*c)^2+(2*p*x*y+q*d)^2) =
+      q*(q*(a^2+b^2-c^2-d^2)+2*p*((x^2-y^2)*(a-c)+2*x*y*(b-d))) := by
+  dsimp
+  ring
+
+/-- Compare the actual upper-row norm with a lower-only displacement. -/
+theorem clearedUnitVsLower (x y p a b c d : ℤ) :
+    let q := x^2+y^2
+    (p*(x^2-y^2)+q*a)^2+(2*p*x*y+q*b)^2-
+      ((q*c)^2+(q*d)^2) =
+      q*(q*(p^2+a^2+b^2-c^2-d^2)+2*p*((x^2-y^2)*a+2*x*y*b)) := by
+  dsimp
+  ring
+
+/-- Divisibility of both Gaussian projections implies norm divisibility. -/
+theorem projectionNormDvd (x y a b q k l : ℤ)
+    (hq : q=x^2+y^2) (hn : q≠0)
+    (h1 : x*a+y*b=q*k) (h2 : x*b-y*a=q*l) :
+    q ∣ a^2+b^2 := by
+  refine ⟨k^2+l^2, ?_⟩
+  have h : q*(a^2+b^2)=q*(q*(k^2+l^2)) := by
+    calc
+      q*(a^2+b^2) = (x*a+y*b)^2+(x*b-y*a)^2 := by rw [hq]; ring
+      _ = q*(q*(k^2+l^2)) := by rw [h1,h2]; ring
+  exact mul_left_cancel₀ hn h
+
+/-- A nonnegative multiple strictly below its positive divisor is zero. -/
+theorem smallNormMultiple (q m k : ℤ) (hq : 0<q)
+    (hm : 0≤m) (hsmall : m<q) (h : m=q*k) : m=0 := by
+  by_cases hk : k≤0
+  · have hz : q*k≤0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hq) hk
+    omega
+  · have hk' : 1≤k := by omega
+    have hz : q*1≤q*k := mul_le_mul_of_nonneg_left hk' (le_of_lt hq)
+    omega
+
+end Fleet661ScopedUnitBlocks
