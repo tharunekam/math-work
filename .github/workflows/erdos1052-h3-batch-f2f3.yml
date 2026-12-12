@@ -1,0 +1,107 @@
+name: Replay exact314 residual Erdős 1052 H3 cells (f2f3)
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - '.github/workflows/erdos1052-h3-batch-f2f3.yml'
+      - 'verification/erdos1052/session-f2f3/h3-grid/resource-batch/launch.json'
+permissions:
+  contents: read
+concurrency:
+  group: erdos1052-h3-batch-f2f3
+  cancel-in-progress: false
+env:
+  PACK: harness/verification/erdos1052/session-f2f3/h3-grid/resource-batch
+jobs:
+  plan:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      enabled: ${{ steps.configure.outputs.enabled }}
+      source_commit: ${{ steps.configure.outputs.source_commit }}
+      source_directory: ${{ steps.configure.outputs.source_directory }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/session-f2f3/h3-grid/resource-batch
+      - id: configure
+        run: python3 -I "$PACK/check.py" configure --request "$PACK/request.json"
+      - if: steps.configure.outputs.enabled == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: inputs
+          ref: ${{ steps.configure.outputs.source_commit }}
+          persist-credentials: false
+          sparse-checkout: ${{ steps.configure.outputs.source_directory }}
+      - id: plan
+        if: steps.configure.outputs.enabled == 'true'
+        run: python3 -I "$PACK/check.py" plan --request "$PACK/request.json" --input inputs
+  cell:
+    needs: plan
+    if: needs.plan.outputs.enabled == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/session-f2f3/h3-grid/resource-batch
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: inputs
+          ref: ${{ needs.plan.outputs.source_commit }}
+          persist-credentials: false
+          sparse-checkout: ${{ needs.plan.outputs.source_directory }}
+      - name: Record actual host memory and require unchanged bounded batch capacity
+        run: python3 -I "$PACK/check.py" host --request "$PACK/request.json"
+      - name: Install the unchanged authenticated Lean 4.33.1 release
+        run: bash "$PACK/install-lean.sh"
+      - name: Replay the first ten assigned original failed rows
+        run: python3 -I -u "$PACK/check.py" block --request "$PACK/request.json" --input inputs --shard "$SHARD" --block 0
+      - name: Preserve independent checkpoint zero even on failure
+        if: always() && hashFiles('result/block-0.tar.gz') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-batch-f2f3-${{ github.run_id }}-${{ github.run_attempt }}-s${{ matrix.shard }}-b0
+          path: result/block-0.tar.gz
+          retention-days: 30
+          if-no-files-found: error
+      - name: Replay the remaining three or four assigned original failed rows
+        if: always() && hashFiles('result/state.json') != ''
+        run: python3 -I -u "$PACK/check.py" block --request "$PACK/request.json" --input inputs --shard "$SHARD" --block 1
+      - name: Preserve independent checkpoint one even on failure
+        if: always() && hashFiles('result/block-1.tar.gz') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-batch-f2f3-${{ github.run_id }}-${{ github.run_attempt }}-s${{ matrix.shard }}-b1
+          path: result/block-1.tar.gz
+          retention-days: 30
+          if-no-files-found: error
+      - name: Require all exact selected cells and both native replays
+        if: always() && hashFiles('result/state.json') != ''
+        run: python3 -I -u "$PACK/check.py" finish --request "$PACK/request.json" --input inputs --shard "$SHARD"
+      - name: Preserve resource and proof diagnostics on every outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-batch-f2f3-${{ github.run_id }}-${{ github.run_attempt }}-s${{ matrix.shard }}-diagnostics
+          path: |
+            result/*.json
+            result/lean-version.txt
+            result/logs/
+            result/modules/
+            result/rows/
+            result/inputs/
+          retention-days: 30
+          if-no-files-found: warn
