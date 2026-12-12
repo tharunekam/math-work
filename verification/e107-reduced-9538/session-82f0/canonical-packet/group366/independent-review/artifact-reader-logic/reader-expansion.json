@@ -1,0 +1,212 @@
+{
+  "accepted_case373_reader": {
+    "bytes": 33403,
+    "git_blob": "ca35721a483988af794475522b5a4e0027b277fd",
+    "sha256": "46a694b701cc9fc9367a6e4c3f71bf57acf279e149d4f62919f48b8943edaea7"
+  },
+  "actual_run_ids_bound": false,
+  "all_990_proved": false,
+  "ancestry_review": "Independent fixed graph canonical6 plus zero/one/two/three/three/three common reduction ancestors; not the driver helper.",
+  "artifact_downloaded": false,
+  "changes": [
+    {
+      "label": "scope routing labels",
+      "new": "group366",
+      "occurrences": 8,
+      "old": "case373"
+    },
+    {
+      "label": "scope display label",
+      "new": "Group366",
+      "occurrences": 1,
+      "old": "Case373"
+    },
+    {
+      "label": "actual workflow step name",
+      "new": "Check Group366 originals and exact namespace closure",
+      "occurrences": 1,
+      "old": "Check the exact Group366 chain with both gates"
+    },
+    {
+      "label": "unbound run placeholder",
+      "new": "RUN = 0",
+      "occurrences": 1,
+      "old": "RUN = 48942979994"
+    },
+    {
+      "label": "unbound head placeholder",
+      "new": "HEAD = \"0000000000000000000000000000000000000000\"",
+      "occurrences": 1,
+      "old": "HEAD = \"0441ed776c053db294c617203e41fa13f69db518\""
+    },
+    {
+      "label": "unbound workflow placeholder",
+      "new": "WORKFLOW = 0",
+      "occurrences": 1,
+      "old": "WORKFLOW = 450800285"
+    },
+    {
+      "label": "unbound job placeholder",
+      "new": "JOB = 0",
+      "occurrences": 1,
+      "old": "JOB = 150532116969"
+    },
+    {
+      "label": "reviewed Group366 driver pin",
+      "new": "650f077b321b8895995b307680ec6b2c160eab4ab282f90c52e37f3df29e2dee",
+      "occurrences": 1,
+      "old": "40d18071547cd1cf5dd71e2107dda8015dfd65e9f750f21d62ae901dd120003a"
+    },
+    {
+      "label": "reviewed Group366 request pin",
+      "new": "bbae77612ed2dd2d9b2f9612b36573f46a7271ce92ed29c38310d24706e5885b",
+      "occurrences": 1,
+      "old": "65309ae382eef5a95a51cda268aa56441247b023c744217fe795bea60a732795"
+    },
+    {
+      "label": "reviewed Group366 workflow pin",
+      "new": "b77499d90d47675d2809f86504b12ac40a258e717a3e657d1adcfb067a115c4b",
+      "occurrences": 1,
+      "old": "84a72851bb8b2871153a729846e1bf68f495c1a5a3e2a6ae2ec903af0436bbc5"
+    },
+    {
+      "label": "four separately generated exact audits",
+      "new": "def expected_audit(audit):\n    lines = [\"import \" + name for name in audit[\"imports\"]]\n    lines.extend([\"\", \"/-! Exact Group366 \" + audit[\"id\"] + \" public type and axiom contracts. -/\", \"\"])\n    lines.extend(\"example : \" + row[\"type\"] + \" := \" + row[\"term\"] for row in audit[\"examples\"])\n    lines.append(\"\")\n    for name in audit[\"axiom_names\"]:\n        lines.extend([\"#check \" + name, \"#print axioms \" + name])\n    return (\"\\n\".join(lines) + \"\\n\").encode()",
+      "occurrences": 1,
+      "old": "def expected_audit(request):\n    audit = request[\"audit\"]\n    lines = [\"import \" + request[\"stages\"][3][\"module\"], \"\",\n             \"/-! Exact canonical root, quadrant, intermediate, and group366 leaf contracts. -/\", \"\"]\n    lines.extend(\"example : \" + row[\"type\"] + \" := \" + row[\"term\"] for row in audit[\"examples\"])\n    lines.append(\"\")\n    for name in audit[\"axiom_names\"]:\n        lines.extend([\"#check \" + name, \"#print axioms \" + name])\n    return (\"\\n\".join(lines) + \"\\n\").encode()"
+    },
+    {
+      "label": "unconditional group flag initially false",
+      "new": "\"new_lean_execution\": False, \"root_problem_proved\": False, \"group366_closed\": False,",
+      "occurrences": 1,
+      "old": "\"new_lean_execution\": False, \"root_problem_proved\": False,"
+    },
+    {
+      "label": "six stock sources and four isolated native-only sources",
+      "new": "            stages = request[\"stages\"]\n            validation_sources = request[\"validation_sources\"]\n            audits = request[\"audits\"]\n            all_sources = stages + validation_sources\n            need([s[\"id\"] for s in stages] == [\"root\", \"quadrant\", \"intermediate\", \"leaf10\", \"leaf11\", \"leaf12\"]\n                 and summary[\"candidate_sources\"] == stages, \"Candidate inventory differs\")\n            need([s[\"expected\"][\"type\"] for s in stages] == [\"reduction\"] * 3 + [\"step\"] * 3\n                 and [s[\"hypothesis_count\"] for s in stages] == [4, 4, 3, 0, 0, 0], \"Original stock kinds or premises differ\")\n            need([s[\"id\"] for s in validation_sources] == [\"wrapper10\", \"wrapper11\", \"wrapper12\", \"close_group\"]\n                 and summary[\"validation_sources\"] == validation_sources, \"Native-only source inventory differs\")\n            need(request[\"native_seed_stock_stage\"] == \"leaf12\" and request[\"proof_source_cap_bytes\"] == 524288,\n                 \"Canonical seed anchor or source cap differs\")\n            need(summary[\"group366_closed\"] is True, \"Complete receipt does not close the exact group\")\n            need(stages[0][\"imports\"] == [request[\"canonical\"][-1][\"module\"]]\n                 and stages[1][\"imports\"] == [stages[0][\"module\"]]\n                 and stages[2][\"imports\"] == [stages[1][\"module\"]]\n                 and all(s[\"imports\"] == [stages[2][\"module\"]] for s in stages[3:]),\n                 \"Original sibling import graph differs from the independent exact contract\")\n            need(all(s[\"imports\"] == [stages[2][\"module\"]] for s in validation_sources[:3])\n                 and validation_sources[3][\"imports\"] == [s[\"module\"] for s in validation_sources[:3]],\n                 \"Namespace wrapper or closure imports an original sibling\")\n            need([s[\"target\"] for s in validation_sources[:3]] == [s[\"expected\"][\"target\"] for s in stages[3:]]\n                 and validation_sources[3][\"target\"] == stages[2][\"expected\"][\"target\"]\n                 and validation_sources[3][\"hypothesis_count\"] == 0,\n                 \"Wrapper targets or unconditional group conclusion differ\")\n            need([a[\"id\"] for a in audits] == [\"leaf10\", \"leaf11\", \"leaf12\", \"combined\"]\n                 and [a[\"imports\"] for a in audits] == [[s[\"module\"]] for s in stages[3:]]\n                 + [[validation_sources[3][\"module\"]]], \"Original and combined audits are not isolated\")\n            need(len({s[\"id\"] for s in all_sources}) == len(all_sources) == 10\n                 and len({s[\"module\"] for s in all_sources}) == 10, \"Duplicate exact source identity\")",
+      "occurrences": 1,
+      "old": "            stages = request[\"stages\"]\n            need([s[\"id\"] for s in stages] == [\"root\", \"quadrant\", \"intermediate\", \"leaf\"]\n                 and summary[\"candidate_sources\"] == stages, \"Candidate inventory differs\")"
+    },
+    {
+      "label": "distinct validation input paths and unchanged per-file cap",
+      "new": "            for row in stages:\n                need(fingerprint(\"inputs/candidates/\" + row[\"path\"]) == pin_of(row),\n                     \"Exact candidate source differs\")\n            for row in validation_sources:\n                rel = row[\"module\"].replace(\".\", \"/\") + \".lean\"\n                need(fingerprint(\"inputs/validation/\" + rel) == pin_of(row),\n                     \"Exact validation-only source differs\")\n            need(all(row[\"bytes\"] <= 524288 for row in all_sources), \"Source cap exceeded\")",
+      "occurrences": 1,
+      "old": "            for row in stages:\n                need(fingerprint(\"inputs/candidates/\" + row[\"path\"]) == pin_of(row),\n                     \"Exact candidate source differs\")"
+    },
+    {
+      "label": "34 unique raw commands",
+      "new": "need(len(commands) == 34 and len({c[\"label\"] for c in commands}) == 34, \"Incomplete command inventory\")",
+      "occurrences": 1,
+      "old": "need(len(commands) == 14 and len({c[\"label\"] for c in commands}) == 14, \"Incomplete command inventory\")"
+    },
+    {
+      "label": "all six stock stage records",
+      "new": "need(set(summary[\"stock\"]) == {\"root\", \"quadrant\", \"intermediate\", \"leaf10\", \"leaf11\", \"leaf12\"}, \"Incomplete stock stage inventory\")",
+      "occurrences": 1,
+      "old": "need(set(summary[\"stock\"]) == {\"root\", \"quadrant\", \"intermediate\", \"leaf\"}, \"Incomplete stock stage inventory\")"
+    },
+    {
+      "label": "independent fixed sibling ancestor closures, without executing the driver helper",
+      "new": "                # The independently pinned graph has exactly three common reductions.\n                # Earlier sibling proofs are never ancestors of a later sibling.\n                expected_modules = request[\"canonical\"] + stages[:min(index, 3)]\n                need(set(state[\"modules\"]) == {r[\"module\"] for r in expected_modules},\n                     \"Wrong stock prerequisite closure\")\n                need(state[\"ancestor_modules\"] == [r[\"module\"] for r in expected_modules],\n                     \"Recorded ancestor order differs from the independent exact closure\")",
+      "occurrences": 1,
+      "old": "                expected_modules = request[\"canonical\"] + stages[:index]\n                need(set(state[\"modules\"]) == {r[\"module\"] for r in expected_modules},\n                     \"Wrong stock prerequisite closure\")"
+    },
+    {
+      "label": "four audits included in the canonical-disjoint module inventory",
+      "new": "candidate_modules = {row[\"module\"] for row in all_sources} | {audit[\"module\"] for audit in audits}",
+      "occurrences": 1,
+      "old": "candidate_modules = {row[\"module\"] for row in stages} | {request[\"audit\"][\"module\"]}"
+    },
+    {
+      "label": "explicit last-stock canonical object anchor",
+      "new": "                original_objects = object_set(\"stock-modules/\" + rel)\n                anchor = summary[\"stock\"][\"leaf12\"][\"modules\"][module]\n                need(anchor[\"source\"] == pin_of(row) and anchor[\"objects\"] == original_objects,\n                     \"Canonical seed is not bound to the last original stock leaf\")\n                expected_seed =",
+      "occurrences": 1,
+      "old": "                original_objects = object_set(\"stock-modules/\" + rel)\n                expected_seed ="
+    },
+    {
+      "label": "four exact generated audit byte strings and complete14-module closure",
+      "new": "            native_rows = list(all_sources)\n            audit_by_module, audit_bytes_by_module = {}, {}\n            generated_audits = {}\n            for index, audit in enumerate(audits):\n                audit_bytes = expected_audit(audit)\n                expected_names = 8 if index < 3 else 4\n                need(len(audit[\"examples\"]) == 4 and len(audit[\"axiom_names\"]) == expected_names\n                     and len(set(audit[\"axiom_names\"])) == expected_names, \"Wrong exact audit contract\")\n                need(audit[\"module\"] not in audit_by_module and NAME.fullmatch(audit[\"module\"])\n                     and all(NAME.fullmatch(name) for name in audit[\"axiom_names\"]), \"Invalid or duplicate audit identity\")\n                audit_by_module[audit[\"module\"]] = audit\n                audit_bytes_by_module[audit[\"module\"]] = audit_bytes\n                generated_audits[audit[\"id\"]] = {\"source\": fp_bytes(audit_bytes), \"contract\": audit}\n                native_rows.append({\"id\": \"audit-\" + audit[\"id\"], \"module\": audit[\"module\"],\n                                    \"imports\": audit[\"imports\"], **fp_bytes(audit_bytes)})\n            need(summary[\"generated_audits\"] == generated_audits, \"Generated contracts differ\")\n            need(len(native_rows) == len({r[\"module\"] for r in native_rows}) == 14\n                 and set(summary[\"native\"]) == {r[\"module\"] for r in native_rows}, \"Incomplete native module inventory\")\n            need(sum(len(audit[\"examples\"]) for audit in audits) == 16\n                 and sum(len(audit[\"axiom_names\"]) for audit in audits) == 28, \"Complete type/axiom inventory differs\")",
+      "occurrences": 1,
+      "old": "            audit = request[\"audit\"]\n            audit_bytes = expected_audit(request)\n            native_rows = stages + [{\"id\": \"audit\", \"module\": audit[\"module\"],\n                                    \"imports\": [stages[3][\"module\"]], **fp_bytes(audit_bytes)}]\n            need(len(audit[\"examples\"]) == 4 and len(audit[\"axiom_names\"]) == 8\n                 and len(set(audit[\"axiom_names\"])) == 8, \"Wrong exact audit contract\")\n            need(summary[\"generated_audit\"] == {\"source\": fp_bytes(audit_bytes), \"contract\": audit},\n                 \"Generated contract differs\")\n            need(set(summary[\"native\"]) == {r[\"module\"] for r in native_rows}, \"Incomplete native module inventory\")"
+    },
+    {
+      "label": "six stock command labels and per-audit report accumulators",
+      "new": "            expected_labels = [\"stock-\" + row[\"id\"] for row in stages]\n            public_reports, reports_by_audit = [], {}\n            audit_message_count = 0",
+      "occurrences": 1,
+      "old": "            expected_labels = [\"stock-root\", \"stock-quadrant\", \"stock-intermediate\", \"stock-leaf\"]\n            public_reports = None"
+    },
+    {
+      "label": "select current independently generated audit per module",
+      "new": "                if module not in audit_by_module:\n                    need(state[\"axiom_reports\"] == [], \"Original source has an unexpected report\")\n                else:\n                    audit = audit_by_module[module]\n                    audit_bytes = audit_bytes_by_module[module]\n                    need(source == audit_bytes, \"Expected-type audit source changed\")",
+      "occurrences": 1,
+      "old": "                if row[\"id\"] != \"audit\":\n                    need(state[\"axiom_reports\"] == [], \"Original source has an unexpected report\")\n                else:\n                    need(source == audit_bytes, \"Expected-type audit source changed\")"
+    },
+    {
+      "label": "exact16/16/16/8 source-positioned message counts",
+      "new": "need(len(messages) == 2 * len(audit[\"axiom_names\"]), \"Expected exact checks and axiom reports for this audit\")\n                    audit_message_count += len(messages)",
+      "occurrences": 1,
+      "old": "need(len(messages) == 16, \"Expected eight actual checks and eight axiom reports\")"
+    },
+    {
+      "label": "retain28 ordered reports with their isolated audit identities",
+      "new": "reports_by_audit[audit[\"id\"]] = [{\"name\": r[\"name\"], \"axioms\": r[\"axioms\"]} for r in reports]\n                    public_reports.extend({\"audit_id\": audit[\"id\"], \"audit_module\": module,\n                                           \"name\": r[\"name\"], \"axioms\": r[\"axioms\"]} for r in reports)",
+      "occurrences": 1,
+      "old": "public_reports = [{\"name\": r[\"name\"], \"axioms\": r[\"axioms\"]} for r in reports]"
+    },
+    {
+      "label": "complete56-message and28-report requirement",
+      "new": "            need([c[\"label\"] for c in commands] == expected_labels, \"Actual command order differs\")\n            need(audit_message_count == 56 and len(public_reports) == 28\n                 and list(reports_by_audit) == [\"leaf10\", \"leaf11\", \"leaf12\", \"combined\"],\n                 \"Incomplete ordered isolated/combined public audit coverage\")\n            report.update(",
+      "occurrences": 1,
+      "old": "            need([c[\"label\"] for c in commands] == expected_labels, \"Actual command order differs\")\n            report.update("
+    },
+    {
+      "label": "precise accepted group scope and observed expanded inventory",
+      "new": "                status=\"Authenticated six genuine stock stages and independent namespace-wrapper composition of exact quadrant.H2 for cases366 through375; other quadrant and root premises remain explicit\",\n                group366_closed=True, stock_stages=6, strict_compiler_passes=14, independent_kernel_passes=14,\n                exact_type_checks=16, public_axiom_reports=public_reports,\n                public_axiom_reports_by_audit=reports_by_audit, source_positioned_audit_messages=audit_message_count,\n                stock_ancestor_modules={row[\"id\"]: summary[\"stock\"][row[\"id\"]][\"ancestor_modules\"] for row in stages},",
+      "occurrences": 1,
+      "old": "                status=\"Authenticated genuine canonical root/quadrant/intermediate/group366 acceptance with other range premises explicit\",\n                stock_stages=4, strict_compiler_passes=5, independent_kernel_passes=5,\n                exact_type_checks=4, public_axiom_reports=public_reports,"
+    },
+    {
+      "label": "include all ten exact source identities in the result",
+      "new": "source_sha256={r[\"id\"]: r[\"sha256\"] for r in all_sources},",
+      "occurrences": 1,
+      "old": "source_sha256={r[\"id\"]: r[\"sha256\"] for r in stages},"
+    }
+  ],
+  "exact_inverse_restores_accepted_bytes_and_ast": true,
+  "expanded_static_need_sites": 116,
+  "expected_inventory": {
+    "generated_audits": 4,
+    "native_only_sources": 4,
+    "ordered_axiom_reports": 28,
+    "positioned_audit_messages": 56,
+    "raw_commands": 34,
+    "stock_stages": 6,
+    "strict_compiler_fresh_kernel_pairs": 14,
+    "type_examples": 16
+  },
+  "group_proved": false,
+  "new_lean_execution": false,
+  "observed_utc": "2026-12-12T07:14:03.070615+00:00",
+  "original_static_need_sites": 100,
+  "publication_performed": false,
+  "reader_executed": false,
+  "schema": "e107-group366-reader-logic-expansion-v1",
+  "session_id": "sess-20261211-2255-82f0",
+  "status": "UNBOUND_PENDING_ROOT_REVIEW_NOT_EXECUTED",
+  "unbound_group366_reader": {
+    "bytes": 38700,
+    "git_blob": "7b352c324e7b4ddad6f19768717f6568121cb19e",
+    "sha256": "4833f0b7a5775a2f1949beed72360b56c49fd3f115ea6ea08e3aaa70b88ee184"
+  },
+  "unchanged_checks": [
+    "original API and ZIP digest/origin",
+    "every original result checksum/member and raw stream",
+    "all104 trusted source bindings",
+    "official runtime/package/lock and before/after invariance",
+    "strict command argv/cwd/timeouts/exit/raw resources",
+    "actual import object and all sidecar hashes",
+    "fresh kernel command/stdout",
+    "generated exact type-source bytes",
+    "ordered source-positioned allowed-axiom outputs"
+  ]
+}
