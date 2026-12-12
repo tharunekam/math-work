@@ -1,0 +1,42 @@
+--- accepted-initial/authenticate_initial_artifact.py
++++ actual-replay/authenticate_actual_artifact.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Authenticate the Outer61 initial-stock ZIP without executing archive content.
++"""Authenticate the Outer61 actual-fork replay ZIP without executing archive content.
+ 
+ The original ZIP is read in place. Every regular member is authenticated and
+ extracted without overwriting differing files. Official failure receipts remain
+@@ -83,7 +83,20 @@
+     require(receipt["worker_head"] == binding["worker_head"], "Receipt worker mismatch")
+     require(receipt["target"] == manifest["target"] == pins["target"], "Receipt target mismatch")
+     require(receipt["commands"] == commands and receipt["verdict"] == verdict, "Standalone command/verdict mismatch")
+-    require(not any(k in manifest or k in receipt for k in ["submission_commit","submission_repository","submission_binding"]), "Unexpected actual-fork mode in initial run")
++    require(pins["verification_mode"] == receipt["verification_mode"] == "submission_replay", "Actual-fork replay mode required")
++    require(manifest["submission_repository"] == receipt["submission_repository"] == pins["submission_repository"], "Actual fork repository mismatch")
++    require(manifest["submission_commit"] == receipt["submission_commit"] == receipt["tested_commit"] == pins["submission_commit"], "Actual fork commit mismatch")
++    require(manifest["expected_clean_tree"] == receipt["expected_clean_tree"] == receipt["tested_tree"] == pins["expected_clean_tree"], "Actual fork tree mismatch")
++    proof_path = "proofs/" + pins["target"] + ".lean"
++    actual_binding = {
++        "mode":"submission_replay", "repository":pins["submission_repository"],
++        "tested_commit":pins["submission_commit"], "tested_tree":pins["expected_clean_tree"],
++        "parents":[pins["upstream_base"]], "diff":"A\t" + proof_path,
++        "proof_blob":pins["source"]["git_blob"], "proof_sha256":pins["source"]["sha256"],
++        "proof_bytes":pins["source"]["bytes"], "canonical_objects":pins["canonical_objects"],
++    }
++    require(json.loads(files["before-submission-binding.json"]) == json.loads(files["after-submission-binding.json"]) == receipt["submission_binding"] == actual_binding, "Actual fork bindings differ before/after or from immutable pins")
++    require(manifest["initial_stock_acceptance"] == pins["initial_stock_acceptance"], "Initial acceptance provenance mismatch")
+     require("Lean (version 4.33.1," in receipt["lean_version"] and pins["lean_commit"] in receipt["lean_version"], "Wrong Lean compiler")
+     require(files["lean-version.stdout"].decode() == receipt["lean_version"], "Lean version stream mismatch")
+     require(files["lean-version-install"] == files["lean-version.stdout"], "Installed/used Lean versions differ")
+@@ -145,8 +158,9 @@
+         "manifest_sha256":pins["manifest"]["sha256"], "manifest_git_blob":pins["manifest"]["git_blob"],
+         "base_commit":pins["upstream_base"], "tested_commit":receipt["tested_commit"], "tested_tree":receipt["tested_tree"],
+         "trusted_inputs_unchanged":True, "stock_exit_code":receipt["exit_code"],
++        "actual_fork_binding":actual_binding, "actual_fork_bound_before_and_after":True,
+         "official_verdict":verdict, "commands":commands,
+-        "note":"Authenticated initial synthetic one-file staging. This does not assert an actual publication fork or replace the official stock verdict.",
++        "note":"Authenticated actual publication fork, sole canonical parent and exact before/after bindings. The unchanged official stock verdict remains authoritative.",
+     }
+ 
+ def main():

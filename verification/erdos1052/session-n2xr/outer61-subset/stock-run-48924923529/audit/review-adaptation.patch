@@ -1,0 +1,109 @@
+--- accepted-initial/review_initial.py
++++ actual-replay/review_actual.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Bind an authenticated Outer61 initial result to immutable worker provenance.
++"""Bind an authenticated Outer61 actual-fork result to immutable worker provenance.
+ 
+ This reads existing files and emits a review to stdout. It never runs Lean,
+ executes trace content, changes the source, or substitutes an acceptance verdict.
+@@ -10,9 +10,9 @@
+ import json
+ from pathlib import Path
+ import re
+-from outer61_common import HERE, load_binding, load_pins, read_json, reconstruct_layout, require, sha, verify_connector_file
++from outer61_common import HERE, load_binding, load_pins, read_json, reconstruct_layout, require, sha, verify_bytes, verify_connector_file, git_blob
+ 
+-def review(root, binding_path):
++def review(root, binding_path, initial_archive):
+     pins, binding = load_pins(), load_binding(binding_path)
+     archive = root / "archive"
+     receipt = read_json(archive / "receipt.json")
+@@ -21,7 +21,7 @@
+     parsed = read_json(root / "stock-parsed.json")
+     run = read_json(root / "run-metadata.json")
+     jobs = read_json(root / "jobs-metadata.json")
+-    require(auth["authentication"] == "PASS" and auth["verification_mode"] == pins["verification_mode"], "Archive not authenticated in initial mode")
++    require(auth["authentication"] == "PASS" and auth["verification_mode"] == pins["verification_mode"], "Archive not authenticated in actual-fork mode")
+     require(auth["run_id"] == run["id"] == binding["run_id"], "Run ID mismatch")
+     require(auth["job_id"] == binding["job_id"], "Archive binding job mismatch")
+     require(auth["worker_head"] == run["head_sha"] == binding["worker_head"], "Worker mismatch")
+@@ -40,17 +40,47 @@
+         worker_files[name] = verify_connector_file(record,pins[name],"Immutable " + name)
+     require(worker_files["manifest"] == (archive / "candidate-manifest.json").read_bytes(), "Archived manifest differs from worker")
+     require(worker_files["source"] == (archive / "submission.lean").read_bytes(), "Archived source differs from worker")
++    initial_source = (initial_archive / "submission.lean").read_bytes()
++    verify_bytes(initial_source,pins["source"],"Initially accepted source")
++    require(initial_source == worker_files["source"], "Actual fork source differs from the initially accepted source")
++    initial_receipt_raw = (initial_archive / "receipt.json").read_bytes()
++    require(sha(initial_receipt_raw) == pins["initial_stock_acceptance"]["receipt_sha256"], "Initial receipt SHA256 mismatch")
++    initial_receipt = json.loads(initial_receipt_raw)
++    require(initial_receipt["worker_head"] == pins["initial_stock_acceptance"]["worker_commit"] and initial_receipt["exit_code"] == 0 and initial_receipt["verdict"]["ok"] is True and initial_receipt["verdict"]["verdict"] == "accepted", "Initial acceptance binding mismatch")
++    require(receipt["verification_mode"] == pins["verification_mode"] == "submission_replay", "Actual replay mode required")
++    require(receipt["submission_repository"] == pins["submission_repository"], "Actual fork repository mismatch")
++    require(receipt["submission_commit"] == receipt["tested_commit"] == pins["submission_commit"], "Actual tested fork commit mismatch")
++    require(receipt["expected_clean_tree"] == receipt["tested_tree"] == pins["expected_clean_tree"], "Actual tested fork tree mismatch")
++    require(auth["actual_fork_bound_before_and_after"] and auth["actual_fork_binding"] == receipt["submission_binding"], "Actual fork archive authentication missing")
++    actual = read_json(HERE / "fork-immutable-readbacks.json")
++    require(actual["repository"] == pins["submission_repository"], "Wrong direct fork repository")
++    require(actual["commit"]["sha"] == pins["submission_commit"] and actual["commit"]["tree"]["sha"] == pins["expected_clean_tree"] == actual["root_tree"]["sha"], "Direct actual fork identities mismatch")
++    require([x["sha"] for x in actual["commit"]["parents"]] == [pins["upstream_base"]], "Actual fork does not have the sole canonical parent")
++    comparison = actual["compare"]
++    proof_path = "proofs/" + pins["target"] + ".lean"
++    require(comparison["status"] == "ahead" and comparison["total_commits"] == 1 and len(comparison["files"]) == 1, "Actual fork is not an exact one-file addition")
++    changed = comparison["files"][0]
++    require(changed["filename"] == proof_path and changed["status"] == "added" and changed["sha"] == pins["source"]["git_blob"] and not changed.get("previous_filename"), "Wrong actual fork diff")
++    require(actual["source"]["display_url"] == "https://github.com/" + pins["submission_repository"] + "/blob/" + pins["submission_commit"] + "/" + proof_path, "Wrong immutable fork source route")
++    direct_fork_source = verify_connector_file(actual["source"],pins["source"],"Direct immutable fork source")
++    require(direct_fork_source == worker_files["source"], "Direct fork source differs from tested source")
+     canonical = read_json(HERE / "canonical-base-readbacks.json")
+     require(canonical["canonical_base"] == canonical["commit"]["sha"] == pins["upstream_base"], "Canonical readback base mismatch")
+     require(canonical["commit"]["tree"]["sha"] == canonical["root_tree"]["sha"], "Canonical root tree mismatch")
+     require(not any(canonical[k].get("truncated") for k in ["root_tree","tools_tree","data_tree"]), "Truncated canonical tree")
+     root_entries = {x["path"]:x for x in canonical["root_tree"]["tree"]}
+     require(root_entries["tools"]["sha"] == canonical["tools_tree"]["sha"] and root_entries["data"]["sha"] == canonical["data_tree"]["sha"], "Canonical subtree linkage mismatch")
++    require(not actual["root_tree"].get("truncated"), "Truncated direct fork root tree")
++    fork_entries = {x["path"]:x for x in actual["root_tree"]["tree"]}
++    require(set(root_entries) == set(fork_entries), "Actual fork changed root paths")
++    require(all((x["mode"],x["type"],x["sha"]) == (fork_entries[name]["mode"],fork_entries[name]["type"],fork_entries[name]["sha"]) for name,x in root_entries.items() if name != "proofs"), "Actual fork changed a root object besides proofs")
++    require(root_entries["tools"]["sha"] == pins["canonical_objects"]["tools"], "Actual binding canonical tools tree mismatch")
+     canonical_blobs = {"tools/" + x["path"]:x["sha"] for x in canonical["tools_tree"]["tree"] if x["type"] == "blob"}
+     canonical_blobs["data/catalog.json"] = next(x["sha"] for x in canonical["data_tree"]["tree"] if x["path"] == "catalog.json")
+     require(all(canonical_blobs[name] == row["git_blob"] for name,row in pins["trusted_inputs"].items()), "Trusted checker not canonical")
+     prerequisite = canonical["parent_import"]
+     require(prerequisite["sha"] == pins["expected_import_git_blob"], "Canonical prerequisite changed")
++    verify_bytes(prerequisite["content"].encode("utf-8"),pins["prerequisite"],"Canonical prerequisite source")
+     require(prerequisite["display_url"] == "https://github.com/lefttosolve2/open-math-agents/blob/" + pins["upstream_base"] + "/" + pins["expected_import_path"], "Wrong canonical prerequisite ref/path")
+     absence = canonical["exact_proof_absence"]
+     require(absence["isError"] and absence["structuredContent"]["error_code"] == "NOT_FOUND", "Pinned canonical proof absence not recorded")
+@@ -96,6 +126,8 @@
+         "reviewed_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+         "verdict":"PASS_AUTHENTICATED_STOCK_ACCEPTANCE" if accepted else "AUTHENTICATED_OFFICIAL_NONACCEPTANCE",
+         "verification_mode":pins["verification_mode"], "run_id":run["id"], "job_id":job["id"],
++        "actual_fork_binding":receipt["submission_binding"], "actual_fork_bound_before_and_after":True,
++        "initial_source_byte_equal":True, "initial_receipt_sha256":sha(initial_receipt_raw),
+         "run_url":run["html_url"], "run_attempt":binding["run_attempt"], "worker_head":binding["worker_head"],
+         "workflow_conclusion":run["conclusion"], "job_conclusion":job["conclusion"],
+         "base_commit":pins["upstream_base"], "source_checkpoint":pins["source_checkpoint"],
+@@ -116,8 +148,8 @@
+         "errors":severity.get("error",0), "warnings":severity.get("warning",0), "warnings_detail":warnings,
+         "information":severity.get("information",0),
+         "scope":[
+-            "This initial run uses a synthetic one-file clean commit staged by the reviewed workflow.",
+-            "Its staged commit is not represented as an actual pushed publication fork.",
++            "This run checks the actual published fork commit with one added regular proof and its sole canonical parent.",
++            "The actual fork, source bytes, canonical objects and before/after bindings are all authenticated.",
+             "Acceptance is taken only from the unchanged official stock verdict.",
+             "Warnings are reported without being hidden or relabeled as errors.",
+             "No PR, merge, leaderboard credit, remote mutation, or checker launch is claimed by this review."
+@@ -128,8 +160,9 @@
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("run_directory",type=Path)
+     parser.add_argument("--binding",required=True,type=Path)
++    parser.add_argument("--initial-archive",required=True,type=Path)
+     args = parser.parse_args()
+-    print(json.dumps(review(args.run_directory,args.binding),indent=2))
++    print(json.dumps(review(args.run_directory,args.binding,args.initial_archive),indent=2))
+ 
+ if __name__ == "__main__":
+     main()
