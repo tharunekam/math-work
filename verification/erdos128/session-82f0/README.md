@@ -79,9 +79,9 @@ independent kernel replay, not by the Python result alone.
 |---|---|---|
 | `71/200` | Original immutable certificate | Original baseline |
 | `5/14` | Original r-leaf verifier; 2 leaves, 15 feasible halves | Authenticated conditional donor PASS in run 48906645456 at source `d3269698465fda3af863b68e7eef1db4b3a0fa01`: 10 strict compiles, 10 fresh kernel gates, independent literal type and five named allowed-axiom checks |
-| `9/25` | Unchanged original r-leaf verifier plus independent matrix check; 11 leaves, 54 halves, 868 facet products | Corrected immutable source `17115afafa14c4e4b5b6dc5b5a0cf042492e3796` is being checked in run 48908235280, including the independently stated donor and four-row transfer contracts; no acceptance yet |
+| `9/25` | Unchanged original r-leaf verifier plus independent matrix check; 11 leaves, 54 halves, 868 facet products | Authenticated conditional donor and exact four-row transfer PASS in run 48908235280 at immutable source `17115afafa14c4e4b5b6dc5b5a0cf042492e3796`: 20 strict compiles, 20 fresh kernels, three independent exact contracts and 18 named axiom audits |
 | `3/8` | Original r-leaf packet with 398 leaves; separate square packet checked by both vector and matrix methods | Compressed square packet translated into 137 isolated modules under `E128Session82f0.QFull`; not yet compiled |
-| `2/5` | Complete conditional LEFT candidate with one explicit extra halfspace; RIGHT remains open | LEFT passed both exact conditional Fraction checks; no full-domain certificate or Lean theorem |
+| `2/5` | Complete 1,694-leaf candidate assembled from the conditional subtrees, with no external halfspace or ordering premise | Both unchanged full-domain rational checkers are running on the final compressed candidate; no full rational PASS or Lean theorem is claimed yet |
 
 The preferred compressed `9/25` packet has SHA256
 `ac22e4d3156424eee6521473cf9acb83f2b0ebebbce1fab731c6dccbd9194321`.
@@ -182,3 +182,17 @@ requests, exact archives and the observed interruption are preserved under
 `search/frontier-batch-01/` and `search/frontier-batch-02/`. These partial
 results do not constitute a complete 2/5 certificate. Active node caches and
 unfinished cell outputs are excluded from this checkpoint.
+
+The 9/25 raw acceptance archive is `harness/receipts/48908235280/`. All 18
+named audits contain only subsets of `propext`, `Classical.choice` and
+`Quot.sound`; the exact row enumeration uses only `propext`. Both the donor
+and transfer contracts retain the extra 9/25 independent-set restriction.
+
+All seven second-batch frontier subtrees have now completed and passed their
+conditional exact checks (100 leaves in total). The hash-bound grafter assembles
+a full 2/5 candidate with 1,694 leaves, 1,693 splits and depth 31. Both the
+pre-compression and final coefficient-compressed packets are archived under
+`search/full-2-5/`; their complete root split discharges the earlier external
+LEFT/RIGHT assumptions. The packet has no ordering premise. Fresh full-domain
+replay is still pending at this checkpoint, and the full donor has no Lean
+acceptance. The active verifier output directory is excluded from staging.

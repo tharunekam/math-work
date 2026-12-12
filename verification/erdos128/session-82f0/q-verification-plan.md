@@ -41,8 +41,11 @@ and zero-off-image requirements remain intact.
 
 Serial verification with the present driver is the baseline. If the measured
 leaf compile/kernel times put 134 cells near the job limit, a separately
-reviewed matrix workflow can divide them into eight deterministic groups of
-at most 17 cells. Parallel execution changes scheduling only. It must not
+reviewed matrix workflow can divide them into deterministic groups of at
+most eight cells, subject to the measured q object sizes. The accepted 9/25
+objects compress to 5.65–9.38 MB per cell; shard artifacts need headroom below
+the 100 MB artifact-reader limit. The q prototype measurement may require
+fewer cells per group. Parallel execution changes scheduling only. It must not
 change any source, expected theorem, Lean option, compiler, package revision,
 or proof acceptance rule.
 
