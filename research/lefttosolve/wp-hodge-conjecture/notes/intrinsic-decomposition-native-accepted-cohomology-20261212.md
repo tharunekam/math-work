@@ -1,0 +1,9 @@
+# Finite intrinsic decomposition accepted; finite singular cohomology comparison (2026-12-12)
+
+Native run [49020035676](https://github.com/tharunekam/math-work/actions/runs/49020035676/job/150779214981) checked worker 4167d7cd1a9c1abdae139d654d6d295a26c2454a. All 131 earlier pass records match, and W863IntrinsicDecomposition (blob f06a5357fd8cf1de6db3780f6ca0754e657d38a2) passed strict compilation and its five declaration audits at 20:23:52 UTC. All 332 command records have exit zero. The five names are distinct from the preceding scheme and ordinary helper manifests and the worker declaration inventory. Each reports exactly propext, Classical.choice, Quot.sound. Artifact 16637186758 was downloaded; the ZIP byte count (37715), SHA256, CRC and parsed worker binding were independently checked, not a second Lean run.
+
+The finite-sum extension and period identities now establish that registered annihilation kills any extension of a finite sum of compatible smooth closed pure off-diagonal chart families. This is conditional, not the construction of actual harmonic representatives.
+
+Next candidate W863IntrinsicCohomology: sum the actual registered singular cohomology classes, evaluate on a smooth rational cycle, and compare the resulting sum of integrals with a proposed class. Equality for all smooth cycles implies equality in singular cohomology by the accepted smooth representative theorem and rational homology detection. The candidate does not supply the hypothesized period comparison from harmonic forms, or a Hodge filtration, rational lift, or divisor realization. Two new theorem audits requested; no credit until native acceptance.
+
+W390 signed landing archive and canonical exact proof blob match. H2 stock acceptance is archived; canonical path 404. No new filing or target claim; five- and six-path baselines separate. Direct site reconciliation and full cash-prize deconfliction remain open.
