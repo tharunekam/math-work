@@ -1,0 +1,47 @@
+--- auth-baseline/audit_artifact.py
++++ auth/audit_artifact.py
+@@ -15,18 +15,18 @@
+ import zipfile
+ 
+ 
+-RUN = 48918473359
++RUN = 48927655229
+ ATTEMPT = 1
+-HEAD = "c5ebfd9ef12852631f1f28a64358ab20240c2762"
+-WORKFLOW = 450618276
+-JOB = 150451383835
+-SESSION = "sess-20261211-2248-l8f5"
++HEAD = "ace555e7ad78ce0b9d2025b13e1110d0c7f396b2"
++WORKFLOW = 450683867
++JOB = 150481961683
++SESSION = "sess-20261211-2304-n2xr"
+ BRANCH = "swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2"
+ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+ PINS = {
+-    "source-check.py": "98ce766925122398e414592fd39d92c810597fd222d3e4a365c6af59f4a98172",
+-    "source-request.json": "25080b8ee51a80a0b38f41e06014a0b101fdb6a30c638e840bfe0c8658f68430",
+-    "source-workflow.yml": "fb2b3e45998d925cc811df6c05f9511fd144cd9c0674fb5583932004787bffaf",
++    "source-check.py": "e448796808f2021c21bd1be38839eaceddef00062f41e16e174cd932bdf2faf8",
++    "source-request.json": "581eb089ed553346914a306dd22a4d884a5d3114919d94ab23bb5fcc1084311f",
++    "source-workflow.yml": "35490fd5fdeabda4ee9acf9311a039015c7be3a2811b69b395b6f5ea137d0ac0",
+     "formal-lakefile.toml": "738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c",
+ }
+ STRICT_FLAGS = ["--root=.", "-j1", "-M24000", "-DElab.async=false",
+@@ -116,7 +116,7 @@
+         for field, value in (("head_sha", HEAD), ("run_attempt", ATTEMPT)):
+             if field in job:
+                 need(job[field] == value, "Actual job origin differs")
+-        need(artifact["name"] == f"e107-canonical-l8f5-{RUN}-{ATTEMPT}"
++        need(artifact["name"] == f"e107-canonical-n2xr-{RUN}-{ATTEMPT}"
+              and artifact["expired"] is False, "Wrong or expired artifact")
+         origin = artifact["workflow_run"]
+         need(origin["id"] == RUN and origin["head_sha"] == HEAD and origin["head_branch"] == BRANCH,
+@@ -200,7 +200,7 @@
+             for field, member, local in (
+                 ("driver_sha256", "provenance/check.py", "source-check.py"),
+                 ("request_sha256", "provenance/request.json", "source-request.json"),
+-                ("workflow_sha256", "provenance/e107-canonical-l8f5.yml", "source-workflow.yml"),
++                ("workflow_sha256", "provenance/e107-canonical-n2xr.yml", "source-workflow.yml"),
+             ):
+                 need(summary[field] == PINS[local] == fingerprint(member)["sha256"],
+                      "Executed control differs from independent committed bytes")
