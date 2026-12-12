@@ -1,0 +1,109 @@
+--- audit_artifact.case255.py
++++ audit_artifact.py
+@@ -15,19 +15,19 @@
+ import zipfile
+ 
+ 
+-RUN = 48941261611
++RUN = 48942979994
+ ATTEMPT = 1
+-HEAD = "e18f03d7f0dd441784fff76e864e0a0c4126fc1f"
+-WORKFLOW = 450785406
+-JOB = 150526537878
++HEAD = "0441ed776c053db294c617203e41fa13f69db518"
++WORKFLOW = 450800285
++JOB = 150532116969
+ SESSION = "sess-20261211-2255-82f0"
+ BRANCH = "swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2"
+ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+ NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*")
+ PINS = {
+-    "source-check.py": "e9bea0a07764780b85854a32551d74aed32fd4b46ad42f35c4a94c93656931e6",
+-    "source-request.json": "ab75bda134a7c84eadb2f94734573efd190ff629e23cea8e2875e14f83810316",
+-    "source-workflow.yml": "4d7969dca631e29cb9a7fae72fe04e98136dfff6440a4762fa2f2b2e66156957",
++    "source-check.py": "40d18071547cd1cf5dd71e2107dda8015dfd65e9f750f21d62ae901dd120003a",
++    "source-request.json": "65309ae382eef5a95a51cda268aa56441247b023c744217fe795bea60a732795",
++    "source-workflow.yml": "84a72851bb8b2871153a729846e1bf68f495c1a5a3e2a6ae2ec903af0436bbc5",
+     "formal-lakefile.toml": "738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c",
+ }
+ STRICT_FLAGS = ["--root=.", "-j1", "-M24000", "-DElab.async=false",
+@@ -68,7 +68,7 @@
+ def expected_audit(request):
+     audit = request["audit"]
+     lines = ["import " + request["stages"][3]["module"], "",
+-             "/-! Exact canonical root, quadrant, intermediate, and case255 leaf contracts. -/", ""]
++             "/-! Exact canonical root, quadrant, intermediate, and case373 leaf contracts. -/", ""]
+     lines.extend("example : " + row["type"] + " := " + row["term"] for row in audit["examples"])
+     lines.append("")
+     for name in audit["axiom_names"]:
+@@ -88,7 +88,7 @@
+     report_path = args.report or args.metadata / "independent-audit.json"
+     text_output = args.text_output or args.metadata / "authenticated-text"
+     report = {
+-        "schema": "e107-case255-independent-artifact-audit-v1",
++        "schema": "e107-case373-independent-artifact-audit-v1",
+         "observed_utc": datetime.now(timezone.utc).isoformat(),
+         "auditor_sha256": digest(Path(__file__).resolve()),
+         "run_id": RUN, "attempt": ATTEMPT, "head_sha": HEAD, "job_id": JOB,
+@@ -110,14 +110,14 @@
+              and run["repository"]["full_name"] == "tharunekam/math-work"
+              and run["head_branch"] == BRANCH, "Wrong source workflow/branch")
+         need(run["status"] == "completed", "Actual run is not complete")
+-        matches = [j for j in jobs["jobs"] if j["id"] == JOB and j["name"] == "case255-stock-and-native"]
++        matches = [j for j in jobs["jobs"] if j["id"] == JOB and j["name"] == "case373-stock-and-native"]
+         need(len(matches) == 1 and len(jobs["jobs"]) == 1, "Wrong or incomplete job inventory")
+         job = matches[0]
+         need(job["run_id"] == RUN and job["status"] == "completed", "Actual job is not complete")
+         for field, value in (("head_sha", HEAD), ("run_attempt", ATTEMPT)):
+             if field in job:
+                 need(job[field] == value, "Actual job origin differs")
+-        need(artifact["name"] == f"e107-packet-case255-82f0-{RUN}-{ATTEMPT}"
++        need(artifact["name"] == f"e107-packet-case373-82f0-{RUN}-{ATTEMPT}"
+              and artifact["expired"] is False, "Wrong or expired artifact")
+         origin = artifact["workflow_run"]
+         need(origin["id"] == RUN and origin["head_sha"] == HEAD and origin["head_branch"] == BRANCH,
+@@ -131,7 +131,7 @@
+         for name, sha in PINS.items():
+             need(digest(args.sources / name) == sha, "Independent immutable source differs: " + name)
+         request = json.loads((args.sources / "source-request.json").read_bytes())
+-        need(request["schema"] == "e107-case255-stock-native-v1"
++        need(request["schema"] == "e107-case373-stock-native-v1"
+              and request["enabled"] is True and request["session"] == SESSION, "Wrong reviewed request")
+         need(request["execution"] == {
+             "stock_options_unchanged": True, "stock_stage_timeout_seconds": 60,
+@@ -191,7 +191,7 @@
+             report["zip_members"] = len(infos)
+             summary = read_json("summary.json")
+             report["summary_sha256"] = fingerprint("summary.json")["sha256"]
+-            need(summary["schema"] == "e107-case255-stock-native-receipt-v1"
++            need(summary["schema"] == "e107-case373-stock-native-receipt-v1"
+                  and summary["github_sha"] == summary["driver_checkout_commit"] == HEAD
+                  and str(summary["github_run_id"]) == str(RUN)
+                  and str(summary["github_run_attempt"]) == str(ATTEMPT), "Driver origin differs")
+@@ -201,7 +201,7 @@
+             for field, member, local in (
+                 ("driver_sha256", "provenance/check.py", "source-check.py"),
+                 ("request_sha256", "provenance/request.json", "source-request.json"),
+-                ("workflow_sha256", "provenance/e107-packet-case255-82f0.yml", "source-workflow.yml"),
++                ("workflow_sha256", "provenance/e107-packet-case373-82f0.yml", "source-workflow.yml"),
+             ):
+                 need(summary[field] == PINS[local] == fingerprint(member)["sha256"],
+                      "Executed control differs from independent committed bytes")
+@@ -237,7 +237,7 @@
+                               pending_commands=[c["label"] for c in completed if not c.get("completed")])
+                 return 2
+             need(run["conclusion"] == job["conclusion"] == "success", "Success receipt in unsuccessful run/job")
+-            for step_name in ("Check the exact Case255 chain with both gates", "Retain actual successes and failures"):
++            for step_name in ("Check the exact Case373 chain with both gates", "Retain actual successes and failures"):
+                 step = [s for s in job["steps"] if s["name"] == step_name]
+                 need(len(step) == 1 and step[0]["status"] == "completed"
+                      and step[0]["conclusion"] == "success", "Required actual job step failed")
+@@ -499,7 +499,7 @@
+             need([c["label"] for c in commands] == expected_labels, "Actual command order differs")
+             report.update(
+                 complete=True, stock_sequence_accepted=True, strict_native_sequence_accepted=True,
+-                status="Authenticated genuine canonical root/quadrant/intermediate/case255 acceptance with other range premises explicit",
++                status="Authenticated genuine canonical root/quadrant/intermediate/case373 acceptance with other range premises explicit",
+                 stock_stages=4, strict_compiler_passes=5, independent_kernel_passes=5,
+                 exact_type_checks=4, public_axiom_reports=public_reports,
+                 stock_axioms=stock_axioms, trusted_files=len(expected_inputs),
