@@ -1,0 +1,11 @@
+# Exact T-preserving donor slice transport
+
+Session `sess-20261211-2243-7759`. Complete source candidate; native verification is PENDING.
+
+The original q=3,j=1 scalar exclusion already appears in the canonical R3.H2.R3 reduction. This packet reuses its public order and Mersenne-leaf ceiling results, retaining the original authorship, and connects them to the literal newer R4.H2 telescope. All original core restrictions, stripped-set closures, valuation lets, Graham minimum and the full admissible exponent set are preserved. The two independent signature examples check both specialization from genuine R4.H2 and the candidate's exact same type.
+
+The reused leaf ceiling is slightly looser than the explicit three-factor product: it already carries a tail margin. Even after retaining R4's additional2048/2047 multiplier, its bound remains strictly below3/2. The actual threshold2^(k0-1)<3 makes3/2^(k0-1) at least3/2; hence the original q=3,j=1 window is impossible. No support bound, exponent bound or new hypothesis is added. This exact transport does not close q=3,j>=2, arbitrary even exponents, full donor finiteness or the root.
+
+The dedicated verifier stages and builds both complete genuine canonical modules and their actual ancestors through the unchanged oma_stage tool, using the exact canonical, FormalConjectures, Mathlib and official Lean4.33.1 release pins in inputs.json. No source slices or stand-in axioms are used. The candidate and independent contract compile synchronously with warnings as errors and each receives an independent target-module kernel replay over genuine imports. All5 public declarations receive exact permitted-axiom reports. Every command, raw stream, exit, source and actual object/companion is archived, including failures. The parser accepts wrapped complete reports and rejects any unparsed text, missing/reordered/duplicate declaration or unapproved axiom.
+
+The original source inspection found no exact R4 q3,j1 adapter in the complete indexed filename result or the inspected454openPR search hits. Existing PR#242788 only transfers catalogue membership and retains this window in unresolved H2; it is not duplicated. Five source declarations include aliases/adapters of existing results, not five claimed mathematical discoveries. No registered-target stock verdict or publishing ownership is asserted.

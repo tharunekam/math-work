@@ -1,0 +1,3 @@
+# Superseded all-import replay
+
+Original run48893323491, job150365301418, sourceba54292c6043dcd67f23aa06c160e574b5659ba9, was cancelled after independently authenticated replacement48897102643 passed all required exact target-module checks. GitHub records conclusion cancelled; artifact upload succeeded. The original receipt remains unchanged, including any unfinished command/status. This archive is diagnostic evidence, not a passed proof receipt. Artifact16584665356 SHA256ad13518e4533e78975922b6dc39543728bb8e3b17edb419b8dafcb2f15be422d;298945bytes. No failure of the proof is inferred from cancellation of the optional full-import graph replay.
