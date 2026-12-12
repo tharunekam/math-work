@@ -1,0 +1,93 @@
+{
+  "base_commit": "8760d5b203650dc2c82b91daa45cc6aacd47cc30",
+  "base_tree": "24b7e2504b66e9c2f4aa0c89db8f9411d0b0b2c2",
+  "derived_commit": "7098ae7a2503e3ad94f5013b83c111c1f370e481",
+  "derived_tree": "8b502ce5223ee1b289d637bf495dc88589c251d4",
+  "foundation_source_readback": [
+    {
+      "bytes": 1212,
+      "path": "lemmas/E128Session82f0/FullExplicit/Support.lean",
+      "sha256": "7c1624fc4e0a7b141f5c95925b5d5a5785f9b354780557d442d9e027e0ddc32d"
+    },
+    {
+      "bytes": 1207,
+      "path": "lemmas/E128Session82f0/FullExplicit/Assemble.lean",
+      "sha256": "733ca169378892707f9d1ced7400fa2aaf65c8abba647d4e6b94edc6de57deb8"
+    },
+    {
+      "bytes": 5253,
+      "path": "lemmas/E128Session82f0/Compact/Certificate.lean",
+      "sha256": "43c2ccbfede2125aac9486f7e9f74be44d07117eec35dc63eb874f9170197f42"
+    },
+    {
+      "bytes": 7094,
+      "path": "lemmas/E128Session82f0/Compact/Domain.lean",
+      "sha256": "96db62588839d9e7b2bf99eb60552b5dc7384e754d3a9e7570d42ecda18b9e3e"
+    },
+    {
+      "bytes": 1974,
+      "path": "lemmas/E128Session82f0/FullTransfer.lean",
+      "sha256": "b48608c24bf939608cace12e6ee5758feefa6dc545b735a1a89f680bde6b791d"
+    },
+    {
+      "bytes": 1493,
+      "path": "lemmas/E128Session82f0/FullExplicit/Baseline/Result.lean",
+      "sha256": "e4e233c01a1e738feca238013aaf8058c71d9a8b336359c6db8df2df71064e61"
+    },
+    {
+      "bytes": 10124,
+      "path": "verification/erdos128/session-82f0/harness/run.py",
+      "sha256": "22298270754a53cac172a4af0ddc68768c51ac9185e623f56e07a0fe74d1954f"
+    }
+  ],
+  "harness_integration_boundary": {
+    "behavior": "The unchanged harness resolves source_commit using git rev-parse and reads every source via git show in its --repository. It does not fetch the source commit from a remote.",
+    "required_workflow_order": "Materialize the exact derived commit in the same repository object database before invoking the source-binding runner/adapter. The final frozen workflow and full shard plan are still to be reviewed.",
+    "run_py_sha256": "22298270754a53cac172a4af0ddc68768c51ac9185e623f56e07a0fe74d1954f"
+  },
+  "inputs": [
+    {
+      "bytes": 15669,
+      "path": "verification/erdos128/session-82f0/full-source/materialize.py",
+      "sha256": "27036bf312c0e95052046cf5d39fe990c1935c23c9f48ef93d02a7e2920f471d"
+    },
+    {
+      "bytes": 1597,
+      "path": "verification/erdos128/session-82f0/full-source/request.json",
+      "sha256": "b33d10ddc46ef336498cd75d226d9d86c30aeeecc9105989f22a404c13c298f5"
+    },
+    {
+      "bytes": 710,
+      "path": "verification/erdos128/session-82f0/full-source/commit-payload.txt",
+      "sha256": "e4068ef304b72dd388a6f5aebeb3ef53d3fde28eacc2cdeb986abc63514c0aef"
+    }
+  ],
+  "mathematical_acceptance": false,
+  "not_performed_by_this_review": [
+    "No materializer write execution.",
+    "No reference/index/worktree mutation.",
+    "No new Lean run.",
+    "No full source plan or workflow is claimed accepted before its bytes are available."
+  ],
+  "prior_independent_full_archive_review": {
+    "bytes": 1887,
+    "path": "verification/erdos128/session-82f0/review/compact-checker/full-explicit-archive-review-03.json",
+    "sha256": "ca18a1e8f5ae86a227627e2e5a694c6c70246e4f3580edd60f3026784f512447"
+  },
+  "reviewed_invariants": {
+    "all_1694_leaf_ids_55_group_ids_one_root_path_module_shapes_are_required": true,
+    "all_checks_precede_first_content_addressed_object_write": true,
+    "archive_manifest_payload_size_sha256_and_git_blob_are_bound": true,
+    "canonical_Git_tree_order_and_original_unrelated_entries_are_preserved": true,
+    "commit_tree_parent_payload_and_expected_object_ids_are_pinned": true,
+    "only_the_exact_generated_Baseline_namespace_is_overlaid": true,
+    "ordinary_file_metadata_and_every_1750_member_binding_are_verified": true,
+    "original_production_CheckLeaf_foundation_and_final_Result_are_present_unchanged_at_base": true,
+    "preexisting_Cell0028_and_Cell0029_must_match_exact_blobs_and_mode": true,
+    "read_only_default_and_write_mode_never_updates_refs_index_or_checkout": true,
+    "reference_index_and_tracked_working_tree_state_are_compared_before_after": true,
+    "report_binds_control_commit_and_materializer_bytes": true,
+    "write_mode_requires_committed_control_and_payload_bytes": true
+  },
+  "status": "MATERIALIZER_SOURCE_AND_EXACT_REQUEST_REVIEW_APPROVED_WORKFLOW_INTEGRATION_PENDING"
+}
