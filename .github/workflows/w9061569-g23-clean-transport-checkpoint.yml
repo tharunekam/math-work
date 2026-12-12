@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      CHECKPOINT: 1b44ec3eff92d71b0eeddbb43e9b42a08c4032a6
+      CHECKPOINT: 53b6b9b56e3acc4f211263ccc7f3ee56d861f8c2
       WORKER_STATE: research/math-fleet/workers/w9061569/STATE.json
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -96,7 +96,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- "$P"
           test "$(git diff --cached --name-only)" = "$P"
-          git commit -m "W9061569 G23: record verified shifted-inertia and cubic research checkpoint"
+          git commit -m "W9061569 G23: record verified cubic rank and inertia checkpoint"
           NEW=$(git rev-parse HEAD)
           test "$(git rev-parse HEAD^)" = "$H"
           test "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" = "$L"
