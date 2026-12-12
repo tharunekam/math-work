@@ -15,8 +15,10 @@ import sympy as sp
 x = sp.Symbol('x')
 counts = Counter()
 
+
 def factor_map(poly):
     return {sp.Poly(f, x, domain=sp.QQ).monic(): m for f,m in sp.factor_list(poly)[1]}
+
 
 def transformed(f, d):
     # If f is monic of degree k, this is monic of degree 2k.
