@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 24,
   "previous_checkpoint": "395b5b0cb73eed372ba748ec10cc271466d57562",
-  "coordination": "G25 stock heartbeat run 49025445494 succeeded, revision 6576, checkpoint 806bedcd3383e1a415062863eb402a69bdc17c9e, expiry 2026-12-12T22:28:32.201546Z. First verified branch integrated at a251f2d35469b5263509fc0b7f076ebde838cd75. Reflection extension on same verification branch to be integrated only against unchanged HEAD.",
+  "coordination": "G25 live under the designated w9061569-erdos552-lattice-20261207t0101z label, operations revision 6585 observed, expiry 2026-12-12T22:32:37.890134Z. Original worker HEAD 96e6aff152959936f7c38a0ab14f2c603505c994 unchanged during independent quadratic verification; integrate only with expected-SHA check. Stock heartbeat required after verified integration.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2655,6 +2655,51 @@
         "audit_result_sha256": "92cff33417d1776a9a83f5ffd332e7d53d98ff9a540cfc8de8ec5eec959004d9",
         "scope": "Apply norm theorem after complete monic irreducible reflection-pair cancellation. Unique absolute principal root in near-square regime ensures no interrupted principal-factor cancellation; odd moment T preserved, E_u=E-E_c. B_u/N>=2(1-rho)-beta+2alpha+E_c/(Nd)+4log(P_u)/N-O(d^-1/2), B_u counts genuinely mixed-sign irreducible roots after cancellation, including irregular witnesses. Same bound for shift A+I and reflection about -1. For regular square d>=10000 nearest bands rho<=0.1, B_u>=N/5. Reuses 11 verified scalar/log lemmas; polynomial-factorization and graph-level asymptotics mathematical."
       }
+    },
+    "g25_quadratic_trace_window": {
+      "proof": "7d7176dd9b44871274c8fec3f72a42dd283ea7f1",
+      "proof_path": "quadratic_trace_window.md",
+      "source_commit": "9fbb5ca1a9acac9768525e6b5abd71fd6e6604e7",
+      "source": "regular/QuadraticTraceWindow.lean",
+      "source_blob": "08e80b5e1a20ceb9b80be37ae375fe7573d2ee53",
+      "source_sha256": "3f1896ff94ef481d5c8ae6abdb49443507889b35dadbb6350a4640dab7728564",
+      "checker_run": 49030502853,
+      "checker_job": 150813096177,
+      "declarations": 8,
+      "status": "success first attempt",
+      "audit_source": "7b94ceb4d6050bb6ee221a0e146dec336a4d56f6",
+      "audit_result": "1c03fe48563fb0a5f591abbe62f95371e8cf92b0",
+      "audit_source_blob": "d226dc5f5b3d3c0ae752b9a528e2a09ba59e4707",
+      "audit_result_blob": "687c24bfd4a616e75686b73b0027727dbacadfe4",
+      "audit_source_sha256": "1a8c088e3c5693c7504ff3a0b1124880f308c21aac93b4d5eae8c15964eba255",
+      "audit_result_sha256": "108726309a82ca919929a691b5f4c001f430a14adce3f403702c3236bf240eb8",
+      "scope": "At square d=m², only mixed quadratics x²+x-b with d-m+1<=b<=d+m-1 have substantial positive deficit -2T-E; other mixed quadratics <=2 per pair, and subsequent joint penalty sharpens this to <=0. Both reflections about 0 and -1 force same trace -1 window; after separate cancellation H+M >= N[2(1-rho)-beta+2alpha+E_c/(Nd)+4log(P_u)/N-o(1)]. H higher mixed factors, M selected window roots. Finite regular both nearest bands d>=10000 tau<=Nd/10: H+M>=N/5. If H=o(N) triangle-free, signed-distance F (regular) or corrected C (irregular) integer eigenspaces in [-m,m-2] contain >=(1/2-o(1))N roots; one multiplicity >=(1/4-o(1))d^(3/2). Graph extraction mathematical; scalar lemmas verified. Root remains open."
+    },
+    "g25_quadratic_partner_penalty": {
+      "proof": "3cee063692c1310dbae6fe37f69f575bbac7913d",
+      "proof_path": "quadratic_partner_penalty.md",
+      "source_commit": "01d115ab7f5b6b75e4f682ef94665a5a766f88ca",
+      "source": "regular/QuadraticPartnerPenalty.lean",
+      "source_blob": "5b813db4aca34af4631347de725b28be4eef2fdb",
+      "source_sha256": "a3ebd9aef2130ac8c9570c4a5fd456ca0d3c41131f0c9a3f7db9265568042416",
+      "checker_run": 49031210749,
+      "checker_job": 150815389392,
+      "declarations": 8,
+      "status": "success first attempt",
+      "receipt_commit": "694d0af825152cec86df591e72042a25e80cf052",
+      "receipt_path": "verification/g25/quadratic-window-and-partner-receipts.json",
+      "original_receipts": [
+        "0a22c1896e0ca048e7e7ebbd5b5c0b6f39a1e71f",
+        "7cef911b330a41c1eb786c583f5e03ff7d88ecd6"
+      ],
+      "original_ten_revalidated": true,
+      "audit_source": "65acc7f4b27d32c1538ce3765f6cc9757e636ae4",
+      "audit_result": "6c49c69d24b26d78b0625cbadc05f36d1904442a",
+      "audit_source_blob": "f5919ac38eee16119a68360610d5ac9adac323f6",
+      "audit_result_blob": "0ed869eac0c6564116efe87e254d5031b34193b5",
+      "audit_source_sha256": "fd06be17e5730ca1aa01be94cf0f5bd713c0cceb4c0897aa41379b3a894aa5b1",
+      "audit_result_sha256": "343bd0e5c2359e30bd7d2404c85454180f937d1b822dbe408764e594beb7cde8",
+      "scope": "Square d forces every other mixed irreducible quadratic deficit <=0, since positive trace -2 case reducible. Joint grouping f=x²+x-b with g=f(-x), h=f(-x-2): C=sum min(a_f,a_g+a_h), M=2sum max(0,a_f-a_g-a_h), W weighted special mass. D_f+D_g=-2E_f, D_f+D_h=4-2E_f, E_f=2d-1+2(b-d+1)^2. Both shifts preserve C,M,W. Exact d(H+epsilon)+W>=D+4d log(P/h0)-7sqrt(NE)+(4d-6)C. No additive N error. Triangle-free nearest bands H=o(N): M/N>=1/2+4C/N-o(1), C/N<=1/16+o(1). Finite regular square d>=10000 tau<=Nd/10: d(H+M)>=Nd/5+(4d-6)C. Genuine 59-vertex disjoint union demonstrates joint mass 0 versus separate masses 2, reference d=9 not actual min. No root or universal exclusion."
     }
   },
   "results": [
@@ -3210,7 +3255,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Investigate mixed-sign irreducible factors at square degrees, especially constraints on mixed quadratic sector and same-sign norm growth; seek unrestricted obstruction at every fixed offset and retain high-star saturation work. Do not repeat signed cubic/fifth, shifted energy, or earlier leaf-star work. Degree-20 order-410 candidate and exact Ramsey root open.",
+  "next_action": "Investigate whether the forced large multiplicity of integer signed-distance sectors, weighted joint partner deficit and irreducible-factor degrees can be converted to a graph-level incompatibility (including high triangle density). Retain independent high-star saturation direction. Do not repeat earlier factor mass, fifth/sixth moment, quadratic window or partner results. Degree-20 order-410 profile and unrestricted root remain open.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -3515,15 +3560,14 @@
   },
   "successor": "G25 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live ownership, expiry and newer registered owners.",
   "generation": 25,
-  "current_scope": "Square-degree algebraic mixed-sign factor mass after reflection cancellation, with principal norm correction for irregular graphs. All 11 scalar/logarithmic auxiliaries verified; cancellation extension mathematical and audited. Root open.",
+  "current_scope": "Square-degree narrow quadratic trace window and simultaneous zero/minus-one reflection partner penalty. Sixteen new auxiliary declarations kernel-accepted first attempt, historical ten revalidated. Full graph extraction mathematical, exact root open.",
   "most_recent_pinned_check": {
-    "run": 49025092015,
-    "job": 150795646298,
-    "source": "regular/SquareFactorPrincipal.lean",
-    "source_sha256": "d4f7f013fd346dfbadaf0317c7b4d9091476b8365fae178472a15f07329435ef",
-    "declarations": 4,
-    "status": "success",
-    "receipt": "verification/g25/square-factor-receipts.json"
+    "run": 49031210749,
+    "job": 150815389392,
+    "source": "regular/QuadraticPartnerPenalty.lean",
+    "sha256": "a3ebd9aef2130ac8c9570c4a5fd456ca0d3c41131f0c9a3f7db9265568042416",
+    "exit_code": 0,
+    "declarations": 8
   },
   "publication_reconciliation_latest": {
     "h2": {
@@ -3546,8 +3590,8 @@
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a",
       "dependency": 36648
     },
-    "root_canonical": "Exact canonical path returned 404; public exact Lean statement and open reductions freshly checked 2026-12-12; no filing.",
-    "signed_endpoints": "Signed API endpoints inaccessible. Canonical H2/H3 blob hashes match previously verified immutable landing hashes and exact receipt lines checked again. H2 36646 tharunekam, H3 replacement 50306 Cameron-Lyons; W103 merge commit confirms PR 328; W121 unchanged read-only.",
+    "root_canonical": "Canonical root returned 404 and exact public statement still open 2026-12-12; no new filing.",
+    "signed_endpoints": "Signed API endpoints inaccessible; immutable H2/H3 landing commit metadata rechecked, current/immutable file comparison rate limited (429) this run. Preserve previously verified H2 36646 tharunekam and H3 replacement 50306 Cameron-Lyons attribution, no duplicate filing. W121 existing owner compile failed, archive success; independent compile success, read-only.",
     "w121": {
       "owner_run": 47718911940,
       "compile": "failure",
@@ -4930,6 +4974,48 @@
       "repeat_byte_identical": true,
       "archive_blob_match": true,
       "scope": "Overlaps previous controls; 20 small graphs outside unique absolute principal hypothesis skipped, not failures. No large Ramsey witness."
+    },
+    "g25_quadratic_trace_window": {
+      "graphs": 97,
+      "irregular_graphs": 88,
+      "exact_mass_checks": 832,
+      "weighted_checks": 832,
+      "cancellation_checks": 348,
+      "strict_cancellations": 202,
+      "skipped_cancellations": 20,
+      "matrix_multiplicity_checks": 32,
+      "window_arithmetic_checks": 1416,
+      "finite_threshold_checks": 1802,
+      "synthetic_profiles": 48,
+      "passed": true,
+      "repeat_byte_identical": true,
+      "archive_blob_match": true,
+      "scope": "First execution timed out; cached exact factorizations and domain-matrix rank, reduced synthetic range, then two successful byte-identical executions. No large near-band realization."
+    },
+    "g25_quadratic_partner_penalty": {
+      "graphs": 98,
+      "irregular_graphs": 89,
+      "weighted_partner_checks": 536,
+      "packing_checks": 536,
+      "shift_invariance_checks": 268,
+      "zero_partner_pairs": 170,
+      "minus_one_partner_pairs": 122,
+      "strict_joint_vs_both": 98,
+      "positive_partner_checks": 146,
+      "synthetic_profiles": 72,
+      "finite_threshold_checks": 1802,
+      "genuine_joint_control": {
+        "order": 59,
+        "reference_degree": 9,
+        "partner_pairs": 2,
+        "joint_mass": 0,
+        "separate_zero_mass": 2,
+        "separate_minus_one_mass": 2
+      },
+      "passed": true,
+      "repeat_byte_identical": true,
+      "archive_blob_match": true,
+      "scope": "Same 97 graph controls plus new genuine disconnected graph; counts across repeated reference degrees and two shifts, not independent graphs. Exact integer polynomial factors, rational root intervals, log upper bounds and radical comparison."
     }
   }
 }
