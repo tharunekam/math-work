@@ -24,7 +24,8 @@ theorem sum_evaluate_chain (hX : SmoothProj n d X) (I : Finset ι)
       (qToCHomology (TopCat.of X) (2*k) (supportedClass (2*k) X c hx hz)) =
       ∑ i ∈ I, period (A i) c := by
   classical
-  let v := qToCHomology (TopCat.of X) (2*k) (supportedClass (2*k) X c hx hz)
+  let q : Homology ℚ (TopCat.of X) (2*k) := supportedClass (2*k) X c hx hz
+  let v : Homology ℂ (TopCat.of X) (2*k) := qToCHomology (TopCat.of X) (2*k) q
   change cohomologyEquivDualHomology ℂ (TopCat.of X) (2*k)
     (∑ i ∈ I, ofTest hX (ht i)) v = ∑ i ∈ I, period (A i) c
   rw [map_sum, LinearMap.sum_apply]
