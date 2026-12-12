@@ -1,0 +1,114 @@
+{
+  "session_id": "sess-20261211-2304-n2xr",
+  "status": "V6 static and independent review passed; full parent UNVERIFIED",
+  "candidate": {
+    "file": "ParentCandidateV6.lean",
+    "bytes": 523672,
+    "sha256": "304ac7ccc804ce317f865a99616f6e2b60156774395422b4fb9ccd524122d6b6",
+    "git_blob": "866f9a90ec2c8e43878c2adc1d22188a803b93ad"
+  },
+  "predecessor": {
+    "candidate_sha256": "8cc124a28e2ef4de67c9d5429cc495a1ce8103540b3d7a077b4e908a02580241",
+    "stock_run": 48902593106,
+    "result": "FAILED_COMPILATION",
+    "diagnostics": {
+      "errors": 48,
+      "warnings": 9,
+      "information": 3,
+      "no_max_errors_cutoff": true
+    }
+  },
+  "repairs": [
+    {
+      "kind": "comparison whitespace",
+      "description": "Retain original space after \u2264/\u2265 before identifiers to prevent registered Mathlib \u2264i/\u2264s notation collisions; existing <, >, bar and prefix/application protections retained."
+    },
+    {
+      "kind": "five explicit alias unfolds",
+      "description": "Insert H2 popLe3 abbreviation before its shared H1 equality lemma in exactly five rw lists; original patterns multiplicities2/2/1."
+    },
+    {
+      "kind": "warning230",
+      "description": "The first n=2 reducer branch replaces only trailing simp_all <;> grind by (simp_all; grind), preserving outer case branching."
+    },
+    {
+      "kind": "warning231",
+      "description": "The second n=2 reducer branch replaces only trailing simp_all <;> grind by (simp_all; grind), preserving outer case branching."
+    },
+    {
+      "kind": "warning523",
+      "description": "Reducer main uses let instead of letI exactly as stock style.haveILetI requested; proposition and instance value unchanged."
+    },
+    {
+      "kind": "previously proved size reserve",
+      "description": "49 deterministic alternate encodings from immutable reserve-lz-v5 are integrated into V6 only. Same decoder and original integers; 100/113 literals encoded. All49 equalities already proved by strict Lean4.33.1."
+    }
+  ],
+  "reproduction": {
+    "command": "node lemmas/E64ParentN2xr/engineering/compact-parent-v6.mjs lemmas/E64ParentN2xr/engineering/inputs lemmas/E64ParentN2xr/engineering/ParentCandidateV6.reproduced.lean",
+    "exit_code": 0,
+    "identical_bytes": true,
+    "candidate_bytes": 523672,
+    "margin": 616
+  },
+  "review": "v6-independent-review.json",
+  "lexical_preflight": "v6-lexical-preflight.json",
+  "operator_gap_inventory": "v6-removed-symbol-gaps.json",
+  "scope_limit": "Local preflight applies unchanged canonical AST lexical/size/import/signature checks with authenticated target metadata. Full upstream catalog, Lean elaboration, kernel/axiom audit and stock resource envelope still require the next hosted run.",
+  "files": [
+    {
+      "file": "ParentCandidateV6.lean",
+      "bytes": 523672,
+      "sha256": "304ac7ccc804ce317f865a99616f6e2b60156774395422b4fb9ccd524122d6b6",
+      "git_blob": "866f9a90ec2c8e43878c2adc1d22188a803b93ad"
+    },
+    {
+      "file": "compact-parent-v6.mjs",
+      "bytes": 8126,
+      "sha256": "466a623a9d3753e9d1ce3816b62c926c735e8a2aad6aeda64135745b609a328c",
+      "git_blob": "cd5cf3ddb9c785cbab3ccf71e4d553c187b65749"
+    },
+    {
+      "file": "prepare-v6.mjs",
+      "bytes": 8263,
+      "sha256": "f157ee498d13162dfc8b060b666aab289331fdf4e1af77870c5debc4dcfcd41a",
+      "git_blob": "adbd939de10526233683b40d3ba1edaaa1b536c2"
+    },
+    {
+      "file": "transformation-v6-manifest.json",
+      "bytes": 53668,
+      "sha256": "306c2f66421b87883be6d19d40be36d90aa2b00fbbab5e65083741fcf97092ff",
+      "git_blob": "39cf31c603e4e025e4666613881ae9e52bb8a0a5"
+    },
+    {
+      "file": "packed-flat-v6-manifest.json",
+      "bytes": 434329,
+      "sha256": "61b6e334507c5c21b3c5ba2f11aabd17f46dd1b06560d3feccc173cc3c16622c",
+      "git_blob": "9191aec388ef8b507d5207e5e40e034bc324259a"
+    },
+    {
+      "file": "lexical-preflight-v6.py",
+      "bytes": 2645,
+      "sha256": "1dcef38d2e1dcd77dff219bdec84d44f50b5afaa78e2382ef6d903fbe1557dd5",
+      "git_blob": "2c3492c0f0976e70829ceb91fd9af2e3061f25e9"
+    },
+    {
+      "file": "v6-lexical-preflight.json",
+      "bytes": 939,
+      "sha256": "630b191499681a2f0c8419f71b2332c566bbd0b7f704b6922cc0d7b7fa503314",
+      "git_blob": "d5a81daa197437ecd24dfecc5098e132043c9042"
+    },
+    {
+      "file": "v6-independent-review.json",
+      "bytes": 40430,
+      "sha256": "70361e5f79663ecb9ef67b587766e1c417cba47bbe5c43e766a402dd717f9893",
+      "git_blob": "4d5cec444d9ef49b70ba442e4a97cb4e8944788c"
+    },
+    {
+      "file": "v6-removed-symbol-gaps.json",
+      "bytes": 8009,
+      "sha256": "724cdf6a606ebc10bb7bfd7eced11de7f190cee2f55d288cb0e56b25c4fee1f7",
+      "git_blob": "c6024a6442050aa5a1fe82b957a8c7417c5cbdcd"
+    }
+  ]
+}
