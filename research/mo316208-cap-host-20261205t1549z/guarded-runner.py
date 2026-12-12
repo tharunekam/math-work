@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="3f802b731febd4f3fa074ffad07251328ff60d15"
+BASE="3a173b7f3f38e495e6bc5b11f79b35496d614edd"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261212-c96-flow-rank-57/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261212-c96-probed-flow-58/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261212-c96-probed-flow-58"
+RUN="mo316208-cap-auto-20261212-c96-dag-row-cover-59"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -74,7 +74,7 @@ def guard(ops,legacy,now,claim):
         import urllib.parse
         earlier=api("actions/runs?branch="+urllib.parse.quote(support_known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in earlier) or not any(w["id"]==47530120342 and w["head_sha"]=="f8cd2b7a9552fac37a1fccff801dc8ee2f90173f" and w["conclusion"]=="success" for w in earlier):raise RuntimeError("Retired support host terminal evidence changed")
-        own_runs=api("actions/runs?branch="+urllib.parse.quote(support_this.removeprefix("refs/heads/"),safe="")+"&per_page=30")["workflow_runs"]
+        own_runs=api("actions/runs?branch="+urllib.parse.quote(support_this.removeprefix("refs/heads/"),safe="")+"&per_page=100")["workflow_runs"]
         if any(w["status"]!="completed" and str(w["id"])!=os.environ["GITHUB_RUN_ID"] for w in own_runs):
             raise RuntimeError("Overlapping same-host continuation")
         if not any(w["id"]==48887260297 and w["head_sha"]=="2ec441866343ab0cf8c630960c1ac37d25a00d2a" and w["status"]=="completed" and w["conclusion"]=="failure" for w in own_runs):raise RuntimeError("Failed preflight terminal evidence changed")
@@ -86,11 +86,12 @@ def guard(ops,legacy,now,claim):
         if not any(w["id"]==48930030916 and w["head_sha"]=="a8da5f688af63b346afed84cf4b3b20cfd38887d" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 55 terminal receipt missing")
         if not any(w["id"]==48946840049 and w["head_sha"]=="48b798bfb2d6f26e8777cf9e0197d26a96041ae4" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 56 terminal receipt missing")
         if not any(w["id"]==48951262188 and w["head_sha"]=="f4904e3c69e1a76e46ab6936b7dc713a50c5b276" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 57 terminal receipt missing")
+        if not any(w["id"]==48956772220 and w["head_sha"]=="ad401664d9be0e811fc59eab376fe8e8d74471dc" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 58 terminal receipt missing")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=57 or record["run_id"]!="mo316208-cap-auto-20261212-c96-flow-rank-57" or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=58 or record["run_id"]!="mo316208-cap-auto-20261212-c96-probed-flow-58" or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -756,7 +757,25 @@ with tempfile.TemporaryDirectory() as work:
     assert sha((latest57/"guarded-runner.py").read_bytes())==prev57["source_sha256"]
     assert sha((latest57/"unfixed-C96-core5-flow-rank.pb").read_bytes())==prev57["model_proto_sha256"]
     assert prev57["graph_sha256"]==prev54["automata_sha256"]
-    solver_tag="C96 full MDD unit-flow plus exact failed-literal and conditional Hall/forest propagation clauses"
+    latest58=root/"cap-search"/"successor-20261212-c96-probed-flow-58"
+    for rel,h in json.loads((latest58/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest58/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    last58=json.loads((latest58/"results.json").read_text())
+    assert len(last58)==1
+    prev58=last58[0]
+    stem58=latest58/"unfixed-C96-core5-probed-flow"
+    assert prev58==json.loads(stem58.with_suffix(".receipt.json").read_text())
+    assert (prev58["C"],prev58["shift"],prev58["sink"],prev58["core_id"],prev58["mask"],prev58["status"])==(96,20,30,5,0,"UNKNOWN")
+    assert not prev58["exact_upper_verified"] and not prev58["cap_full_replay"] and not prev58["formal_exclusion"]
+    assert sha((latest58/"guarded-runner.py").read_bytes())==prev58["source_sha256"]=="b9d7da1bcbc545cbdd9db0f52daef0a65bd7a21ee09828eff236bf4de1d1434b"
+    assert sha(stem58.with_suffix(".pb").read_bytes())==prev58["model_proto_sha256"]
+    assert sha(stem58.with_suffix(".model.json").read_bytes())==prev58["new_model_description_sha256"]
+    assert sha((latest58/"conditional-probes.json").read_bytes())==prev58["conditional_probe_sha256"]
+    assert prev58["graph_sha256"]==prev54["automata_sha256"]
+    solver_tag="C96 exact complete MDD-path neutral-row catalogue with compiled secondary-pole sparse exact cover"
     actual_receipts=0
     for rel,hsh in deps.items():
         p=research/rel
@@ -767,90 +786,90 @@ with tempfile.TemporaryDirectory() as work:
             for rec in objects(json.loads(raw)):
                 assert rec.get("solver")!=solver_tag,("unchanged historical solver overlap",rel)
                 assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-    assert actual_receipts==224,("Receipt census changed",actual_receipts)
+    assert actual_receipts==226,("Receipt census changed",actual_receipts)
     print("ACTUAL_RECEIPTS_RECONCILED="+str(actual_receipts),flush=True)
     import collections, fractions, itertools, math, random, functools, platform
     sys.path.insert(0,str(root/"cap-search"))
     import any_circuit_search as phys
-    # All actual receipts were read before installing the pinned solver and claiming.
+    # Every actual receipt is reconciled before compiler preparation or claim.
+    # Use the archived C++ dancing-links implementation, changing only the
+    # header ring to distinguish required physical degree columns from
+    # optional at-most-one pole columns. Secondary columns retain self links,
+    # so cover/uncover still removes conflicting rows without adding an
+    # obligation to use a nonempty row at every pole.
     oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),True)
-    assert phys.ORTOOLS_VERSION=="9.15.6755"
-    subprocess.run([sys.executable,"-m","pip","install","--disable-pip-version-check","ortools=="+phys.ORTOOLS_VERSION],env=env,check=True,timeout=180)
-    cp,engine=phys.load_engine()
-    old_engine=json.loads((latest54/"dependency-preflight.json").read_text())["engine_sha256"]
-    assert engine==old_engine,("Pinned engine bytes changed",engine)
-    def encode_language(model,x,d):
-        # Unit integral flow on the exact layered DAG. Conservation and a
-        # unique source/sink force exactly one complete source-to-sink path.
-        # For each nonempty label, its arc variable equals the sum of all
-        # transitions carrying that label in this layer. Empty is implicit.
-        # The isolated pole LP relaxation is the convex hull of path labels
-        # (flow decomposition). Coupling across physical degrees is linear.
-        n=d["n"]
-        incoming=[[] for _ in range(n)];outgoing=[[] for _ in range(n)]
-        layer={0};seen={0};used=set()
-        for k,(g,es) in enumerate(zip(d["groups"],d["edges"])):
-            labs={1<<c:j for c,j in g}
-            assert len(labs)==len(g) and {u for u,bit,v in es}==layer
-            nxt={v for u,bit,v in es}
-            assert nxt and not (seen&nxt)
-            by_label={bit:[] for bit in labs}
-            for u,bit,v in es:
-                assert bit in labs
-                z=model.new_bool_var("flow_%s_%d_%d_%d"%(d["S"],u,bit,v))
-                outgoing[u].append(z);incoming[v].append(z);by_label[bit].append(z)
-            for bit,j in labs.items():
-                if j>=0:
-                    i=d["ids"][j]
-                    assert i not in used;used.add(i)
-                    model.add(sum(by_label[bit])==x[i])
-            # Redundant layer equation makes the unit-flow bound explicit.
-            model.add(sum(z for bit in labs for z in by_label[bit])==1)
-            seen.update(nxt);layer=nxt
-        assert layer=={n-1} and seen==set(range(n)) and used==set(d["ids"])
-        for v in range(n):
-            model.add(sum(outgoing[v])-sum(incoming[v])==(1 if v==0 else -1 if v==n-1 else 0))
-    def rank_forest(model,nc,starts,edges):
-        # Root-zero positions with explicit tight linear implications.
-        # For x=1 the two inequalities force r[b]=r[a]+1. For x=0
-        # each is automatic for ranks in 0..nc-1. A cycle is impossible
-        # by summation, and all forests admit the true path positions.
-        rank=[model.new_int_var(0,nc-1,"rank_%d"%a) for a in range(nc)]
-        for a in starts:model.add(rank[a]==0)
-        for a,b,x in edges:
-            assert 0<=a<nc and 0<=b<nc
-            model.add(rank[b]-rank[a]>=1-nc*(1-x))
-            model.add(rank[b]-rank[a]<=1+max(0,nc-2)*(1-x))
-            # Exact reified equation is redundant and improves propagation.
-            model.add(rank[b]==rank[a]+1).only_enforce_if(x)
-        return rank
-    # Acceptance/rejection controls for the actual clause encoders, including
-    # closed cycles and open paths.
-    smoke={}
-    def check_smoke(model,expected,name):
-        assert not model.validate(),model.validate()
-        sol=cp.CpSolver();sol.parameters.max_time_in_seconds=5;sol.parameters.num_search_workers=1
-        got=sol.solve(model);assert got==expected,(name,sol.status_name(got))
-        smoke[name]=sol.status_name(got)
-    for a,b in itertools.product((0,1),repeat=2):
-        model=cp.CpModel();xx=[model.new_bool_var("x"),model.new_bool_var("y")]
-        encode_language(model,xx,dict(S=0,n=4,ids=(0,1),groups=[((0,-1),(1,0)),((0,-1),(1,1))],edges=[[(0,1,1),(0,2,2)],[(1,1,3),(2,2,3)]]))
-        for x,v in zip(xx,(a,b)):model.add_bool_or([x if v else ~x])
-        check_smoke(model,cp.OPTIMAL if a==b else cp.INFEASIBLE,"two_label_%d%d"%(a,b))
-    for n,cycle in [(2,False),(2,True),(4,False),(4,True),(5,True)]:
-        model=cp.CpModel();ee=[(i,i+1) for i in range(n-1)]+([(n-1,0)] if cycle else [])
-        evars=[model.new_bool_var("edge_%d"%i) for i in range(len(ee))]
-        rank_forest(model,n,[] if cycle else [0],[(a,b,x) for (a,b),x in zip(ee,evars)])
-        for x in evars:model.add_bool_or([x])
-        check_smoke(model,cp.INFEASIBLE if cycle else cp.OPTIMAL,"rank_%d_%s"%(n,cycle))
-    dependency_preflight=dict(version=phys.ORTOOLS_VERSION,engine_sha256=engine,boolean_clause_smoke=smoke,actual_receipts=actual_receipts,predecessor_checkpoint=BASE)
+    cpp=root/"cap-search/row-dlx/row_dlx.cpp"
+    raw=cpp.read_bytes()
+    assert git(research,"rev-parse",BASE+":"+str(cpp.relative_to(research))).stdout.strip()==blob(raw)=="f7c983b23552a9fd8637d382b069d507448f7211"
+    assert deps[str(cpp.relative_to(research))]==sha(raw)
+    csrc=raw.decode()
+    def replace_cpp(a,b):
+        global csrc
+        assert csrc.count(a)==1,(a,csrc.count(a))
+        csrc=csrc.replace(a,b,1)
+    replace_cpp("Search(int ncols,int ncomp,", "Search(int nprimary,int ncols,int ncomp,")
+    replace_cpp("        for(int c=0;c<=ncols;++c) a[c]={(c+ncols)%(ncols+1),(c+1)%(ncols+1),c,c,c,-1};",
+                "        size_t total=ncols+1;\n        for(const auto& row:rows) total+=row.columns.size();\n        a.reserve(total);\n        for(int c=0;c<=ncols;++c) a[c]={c,c,c,c,c,-1};\n        for(int c=0;c<=nprimary;++c) { a[c].l=(c+nprimary)%(nprimary+1); a[c].r=(c+1)%(nprimary+1); }")
+    replace_cpp("int ncols,ncomp,nrows;", "int nprimary,ncols,ncomp,nrows;")
+    replace_cpp("if(!(in>>ncols>>ncomp>>nrows)||ncols<=0||ncomp<1||nrows<0)",
+                "if(!(in>>nprimary>>ncols>>ncomp>>nrows)||nprimary<=0||nprimary>ncols||ncomp<1||nrows<0)")
+    replace_cpp("Search(ncols,ncomp,rows,", "Search(nprimary,ncols,ncomp,rows,")
+    replace_cpp("            for(int i=0,u,v;i<arcs;++i) {",
+                "            if(std::none_of(row.columns.begin(),row.columns.end(),[&](int c){return c<nprimary;})) throw std::runtime_error(\"row has no primary column\");\n            for(int i=0,u,v;i<arcs;++i) {")
+    cppsrc=tmp/"secondary-row-dlx.cpp";cppsrc.write_text(csrc)
+    exe=tmp/"secondary-row-dlx"
+    compiler=shutil.which("g++")
+    assert compiler is not None
+    version=subprocess.check_output([compiler,"--version"],env=env,text=True,timeout=10)
+    subprocess.run([compiler,"-std=c++17","-O3","-DNDEBUG",str(cppsrc),"-o",str(exe)],env=env,check=True,timeout=90)
+    binary_sha=sha(exe.read_bytes())
+    def forest_ok(edges):
+        parent={}
+        def find(x):
+            while x in parent:x=parent[x]
+            return x
+        for a,b in edges:
+            u,v=find(a),find(b)
+            if u==v:return False
+            parent[u]=v
+        return True
+    def valid_cover(rows,ids,nprimary):
+        columns=[c for i in ids for c in rows[i][0]]
+        return len(set(columns))==len(columns) and set(range(nprimary))<=set(columns) and forest_ok([e for i in ids for e in rows[i][1]])
+    def small_test(rows,nprimary,ncols,ncomp,name):
+        fn=tmp/"small-cover.txt"
+        with fn.open("w") as f:
+            f.write(f"{nprimary} {ncols} {ncomp} {len(rows)}\n")
+            for cols,edges in rows:
+                f.write(" ".join(map(str,[len(cols),len(edges),*cols,*(a for e in edges for a in e)]))+"\n")
+        want=any(valid_cover(rows,[i for i in range(len(rows)) if m>>i&1],nprimary) for m in range(1<<len(rows)))
+        run=subprocess.run([str(exe),str(fn),"3","0","0"],env=env,check=True,capture_output=True,text=True,timeout=10)
+        got=json.loads(run.stdout)
+        assert got["status"]==("FOUND" if want else "EXHAUSTED"),(name,want,got)
+        if want:assert valid_cover(rows,got["row_ids"],nprimary)
+        return dict(name=name,expected=want,status=got["status"])
+    smoke=[
+        small_test([([0,2],[(0,1)]),([1,2],[(1,2)])],2,3,3,"same_secondary_reject"),
+        small_test([([0,2],[(0,1)]),([1,3],[(1,2)])],2,4,3,"different_secondary_accept"),
+        small_test([([0,2],[(0,1)]),([1,3],[(1,0)])],2,4,3,"cycle_reject"),
+        small_test([([0],[(0,1)]),([1],[(1,2)])],2,4,3,"unused_secondary_accept"),
+    ]
+    rng=random.Random(59)
+    for trial in range(64):
+        nprimary=rng.randrange(2,5);ncols=nprimary+rng.randrange(1,4);ncomp=5
+        rows=[]
+        for _ in range(rng.randrange(3,10)):
+            cols=sorted({rng.randrange(nprimary),*rng.sample(range(ncols),rng.randrange(0,min(4,ncols)+1))})
+            edges=[tuple(rng.sample(range(ncomp),2)) for _ in range(rng.randrange(1,3))]
+            rows.append((cols,edges))
+        smoke.append(small_test(rows,nprimary,ncols,ncomp,"random_%d"%trial))
+    dependency_preflight=dict(compiler=compiler,compiler_version=version,archived_cpp_sha256=sha(raw),source_sha256=sha(cppsrc.read_bytes()),binary_sha256=binary_sha,controls=smoke,actual_receipts=actual_receipts,predecessor_checkpoint=BASE)
     print("DEPENDENCY_PREFLIGHT="+json.dumps(dependency_preflight,sort_keys=True),flush=True)
-    assert phys.load_engine()[1]==engine
     oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),True)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261212-c96-probed-flow-58"
+        out=root/"cap-search"/"successor-20261212-c96-dag-row-cover-59"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -866,9 +885,10 @@ with tempfile.TemporaryDirectory() as work:
         write(out/"dependency-preflight.json",dependency_preflight)
         write(out/"frozen-inputs.json",deps)
         shutil.copyfile(__file__,out/"guarded-runner.py")
+        shutil.copyfile(cppsrc,out/"secondary-row-dlx.cpp")
         class Budget(Exception):pass
-        dest=out/"unfixed-C96-core5-probed-flow"
-        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev57["model_proto_sha256"])
+        dest=out/"unfixed-C96-core5-dag-row-cover"
+        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev58["model_proto_sha256"])
         t0=monotonic();stage="independent_exact_graph_replay"
         try:
             desc=json.loads(modelpath.read_text())
@@ -953,264 +973,114 @@ with tempfile.TemporaryDirectory() as work:
             assert totals==dict(poles=161,arcs=2229,states=129117,transitions=195979,neutral_rows_including_empty=1066919)
             write(out/"independent-graph-replay.json",dict(totals=totals,per_pole=stats,graph_sha256=info["graph_sha256"],model_description_sha256=info["model_description_sha256"]))
             info["graph_replay"]=totals
-            stage="conditional_exact_propagation"
-            def supports(d,key):
-                groups=d["groups"];edges=d["edges"];n=d["n"]
-                masks=[]
-                for g in groups:
-                    chosen=[c for c,j in g if j>=0 and key[j]==2]
-                    if len(chosen)>1:return None
-                    masks.append((1<<chosen[0]) if chosen else sum(1<<c for c,j in g if j<0 or key[j]&2))
-                fw=bytearray(n);fw[0]=1
-                for mask,es in zip(masks,edges):
-                    for u,bit,v in es:
-                        if fw[u] and mask&bit:fw[v]=1
-                if not fw[-1]:return None
-                bw=bytearray(n);bw[-1]=1;allowed=[0]*len(groups)
-                for k in range(len(groups)-1,-1,-1):
-                    mask=masks[k];es=edges[k];ok=0
-                    for u,bit,v in es:
-                        if bw[v] and mask&bit:
-                            bw[u]=1
-                            if fw[u]:ok|=bit
-                    assert ok
-                    allowed[k]=ok
-                result=list(key)
-                for g,ok in zip(groups,allowed):
-                    for c,j in g:
-                        if j>=0:
-                            bit=1<<c
-                            result[j]&=(2 if ok&bit else 0)|(1 if ok&~bit else 0)
-                            if not result[j]:return None
-                return bytes(result)
-            # Matching support: given a perfect matching, an unused edge
-            # belongs to another perfect matching iff it lies on a directed
-            # alternating cycle after contracting matched pairs.
-            def hall_support(adj):
-                n=len(adj);mt=[-1]*n
-                def augment(i,seen):
-                    for j in adj[i]:
-                        if j in seen:continue
-                        seen.add(j)
-                        if mt[j]<0 or augment(mt[j],seen):
-                            mt[j]=i;return True
-                    return False
-                for i in sorted(range(n),key=lambda i:(len(adj[i]),i)):
-                    if not augment(i,set()):return None
-                assert sorted(mt)==list(range(n))
-                reach=[(1<<i)|sum(1<<k for k in {mt[j] for j in adj[i] if mt[j]!=i}) for i in range(n)]
-                for k in range(n):
-                    bit=1<<k;r=reach[k]
-                    for i in range(n):
-                        if reach[i]&bit:reach[i]|=r
-                return [{j for j in row if reach[mt[j]]&(1<<i)} for i,row in enumerate(adj)]
-            rng=random.Random(316208)
-            controls=dict(hall_graphs=0,pole_masks=0)
-            for n in range(1,6):
-                for trial in range(80):
-                    adj=[[j for j in range(n) if rng.randrange(3)] for i in range(n)]
-                    sols=[p for p in itertools.permutations(range(n)) if all(p[i] in adj[i] for i in range(n))]
-                    wanted=[{p[i] for p in sols} for i in range(n)] if sols else None
-                    assert hall_support(adj)==wanted
-                    controls["hall_graphs"]+=1
-            for d in diagrams:
-                if len(d["ids"])>10:continue
-                candidates=[]
-                for mask in range(1<<len(d["ids"])):
-                    chosen=[arcs[i] for j,i in enumerate(d["ids"]) if mask>>j&1]
-                    if len({abs(b-a) for a,b in chosen})==len(chosen) and sum(fractions.Fraction(1,b-a) for a,b in chosen)==0:
-                        candidates.append(mask)
-                assert len(candidates)==d["rows"]
-                for trial in range(12):
-                    key=bytes(rng.randrange(1,4) for _ in d["ids"])
-                    valid=[m for m in candidates if all(k&(2 if m>>j&1 else 1) for j,k in enumerate(key))]
-                    want=bytes((1 if any(not(m>>j&1) for m in valid) else 0)|(2 if any(m>>j&1 for m in valid) else 0) for j in range(len(key))) if valid else None
-                    assert supports(d,key)==want
-                    controls["pole_masks"]+=1
-            write(out/"controls.json",controls)
-            info["controls"]=controls
-            # Per-pole cache is bounded and keyed by the entire local domain.
-            # Only constraints incident to a changed variable enter the queue.
-            cache=[]
-            for d in diagrams:
-                def make_cache(d):
-                    @functools.lru_cache(maxsize=128)
-                    def cached(key):return supports(d,key)
-                    return cached
-                cache.append(make_cache(d))
+            stage="exact_path_catalogue"
+            # A pole row is a full source-to-sink path. Independent weighted
+            # convolution above verifies the number of such paths. Each
+            # nonempty row covers its tail/head degree slots plus its pole
+            # secondary column. An internally cyclic row cannot be in a
+            # physical forest. Empty paths need no selected exact-cover row.
             tails=sorted(outs);heads=sorted(ins)
-            ti={a:i for i,a in enumerate(tails)};hi={b:i for i,b in enumerate(heads)}
-            outgroups=[[] for _ in tails];ingroups=[[] for _ in heads]
-            for i,(a,b) in enumerate(arcs):
-                outgroups[ti[a]].append(i);ingroups[hi[b]].append(i)
-            degree=outgroups+ingroups
-            assert all(degree)
-            N=len(degree)
-            incidence=[(ti[a],len(tails)+hi[b],N+arc_pole[i]) for i,(a,b) in enumerate(arcs)]
-            arc_components=[(comp[a],comp[b]) for a,b in arcs]
-            assert len({comp[a] for a in tails})==len(tails) and len({comp[b] for b in heads})==len(heads)
-            metrics=collections.Counter()
-            search_digest=hashlib.sha256()
-            best=[]
-            deadline=monotonic()+100
+            ti={a:i for i,a in enumerate(tails)};hi={b:i+len(tails) for i,b in enumerate(heads)}
+            nprimary=len(tails)+len(heads)
+            assert nprimary==154
+            ncols=nprimary+len(diagrams)
+            edgecomp=[(comp[a],comp[b]) for a,b in arcs]
+            assert len(set(edgecomp))==len(edgecomp)
+            arc_cols=[(ti[a],hi[b]) for a,b in arcs]
+            id_by_comp={e:i for i,e in enumerate(edgecomp)}
+            rows=0;links=0;visits=0
+            catalogue_stats=[]
+            deadline=monotonic()+240
+            body=out/"row-catalogue.body"
             def timecheck():
-                if monotonic()>=deadline:raise Budget("100 second conditional-probe budget")
+                if monotonic()>=deadline:raise Budget("240 second complete MDD path catalogue budget")
                 renew_if_due()
-            class Conflict(Exception):pass
-            def propagate(dom,initial,forest=True,hall=True):
-                q=collections.deque(initial);queued=set(q)
-                def put(i,value):
-                    old=dom[i];new=old&value
-                    if not new:raise Conflict("domain")
-                    if old==new:return False
-                    dom[i]=new;metrics["domain_restrictions"]+=1
-                    for k in incidence[i]:
-                        if k not in queued:queued.add(k);q.append(k)
-                    return True
-                try:
-                    while True:
-                        while q:
-                            k=q.popleft();queued.remove(k);metrics["constraint_revisions"]+=1
-                            if metrics["constraint_revisions"]%128==0:timecheck()
-                            if k<N:
-                                poss=[i for i in degree[k] if dom[i]&2]
-                                must=[i for i in poss if dom[i]==2]
-                                if not poss or len(must)>1:raise Conflict("degree")
-                                if must:
-                                    for i in poss:
-                                        if i!=must[0]:put(i,1)
-                                elif len(poss)==1:put(poss[0],2)
-                            else:
-                                j=k-N;d=diagrams[j];ids=d["ids"]
-                                key=bytes(dom[i] for i in ids);res=cache[j](key)
-                                if res is None:raise Conflict("pole")
-                                for i,v in zip(ids,res):put(i,v)
-                        if forest:
-                            succ={};pred=set()
-                            for i,(a,b) in enumerate(arc_components):
-                                if dom[i]==2:
-                                    if a in succ or b in pred or a==b:raise Conflict("forest-degree")
-                                    succ[a]=b;pred.add(b)
-                            terminal={}
-                            for a in range(nc):
-                                v=a;visited=set()
-                                while v in succ:
-                                    if v in visited:raise Conflict("forest-cycle")
-                                    visited.add(v);v=succ[v]
-                                terminal[a]=v
-                            for i,(a,b) in enumerate(arc_components):
-                                if dom[i]==3 and terminal[b]==a:
-                                    if put(i,1):metrics["cycle_removed"]+=1
-                        if q:continue
-                        if hall:
-                            adj=[[hi[arcs[i][1]] for i in ids if dom[i]&2] for ids in outgroups]
-                            metrics["matching_checks"]+=1
-                            ok=hall_support(adj)
-                            if ok is None:raise Conflict("Hall")
-                            for j,ids in enumerate(outgroups):
-                                for i in ids:
-                                    if dom[i]&2 and hi[arcs[i][1]] not in ok[j]:
-                                        if put(i,1):metrics["hall_removed"]+=1
-                        if not q:return True
-                except Conflict as e:
-                    metrics["conflict_"+str(e)]+=1
-                    search_digest.update(("conflict:"+str(e)+"\n").encode())
-                    return False
-            # Root domain restrictions and single-literal conditional consequences.
-            # Each completed propagation is a sound necessary-condition inference.
-            # A failed assumption gives its complement; a surviving assumption
-            # gives all forced literals. No inference is taken from interrupted probes.
-            dom=bytearray([3])*len(arcs)
-            root_pole_ok=propagate(dom,range(N+len(diagrams)),forest=False,hall=False)
-            assert root_pole_ok and dom.count(1)==165 and dom.count(2)==0
-            root_ok=propagate(dom,(),forest=True,hall=True)
-            assert root_ok
-            fixed=[(i,int(v==2)) for i,v in enumerate(dom) if v!=3]
-            cuts=set(); completed=[]; interrupted=False
-            free=sorted((i for i,v in enumerate(dom) if v==3),key=lambda i:(min(sum(dom[j]&2!=0 for j in degree[k]) for k in incidence[i][:2]),diagrams[arc_pole[i]]["rows"],i))
-            for i in free:
-                for value in (2,1):
-                    if len(cuts)>=50000:break
-                    try:
-                        timecheck()
-                        child=bytearray(dom);child[i]=value
-                        ok=propagate(child,incidence[i])
-                    except Budget:
-                        interrupted=True;break
-                    antecedent=(i+1) if value==2 else -(i+1)
-                    if not ok:
-                        cuts.add((-antecedent,))
-                        completed.append(dict(arc=i,assumed=int(value==2),conflict=True,consequences=0))
-                    else:
-                        new=[]
-                        for j,v in enumerate(child):
-                            if j!=i and dom[j]==3 and v!=3:
-                                consequent=(j+1) if v==2 else -(j+1)
-                                new.append(tuple(sorted((-antecedent,consequent))))
-                        cuts.update(new[:max(0,50000-len(cuts))])
-                        completed.append(dict(arc=i,assumed=int(value==2),conflict=False,consequences=len(new)))
-                if interrupted or len(cuts)>=50000:break
-            assert completed and cuts
-            cuts=sorted(cuts)
-            write(out/"conditional-probes.json",dict(root_fixed=fixed,clauses=cuts,completed=completed,interrupted=interrupted,metrics=dict(metrics),arc_order_sha256=sha(json.dumps(arcs,separators=(",",":")).encode()),graph_sha256=info["graph_sha256"]))
-            info["conditional_probe_sha256"]=sha((out/"conditional-probes.json").read_bytes())
-            info["probe_summary"]=dict(root_fixed=len(fixed),completed=len(completed),conflicts=sum(r["conflict"] for r in completed),clauses=len(cuts),interrupted=interrupted,metrics=dict(metrics))
-            renew_if_due()
-            stage="unit_flow_model"
-            model=cp.CpModel()
-            x=[model.new_bool_var("arc_%d_%d"%(a,b)) for a,b in arcs]
-            outgoing=collections.defaultdict(list);incoming=collections.defaultdict(list)
-            for i,(a,b) in enumerate(arcs):
-                outgoing[a].append(x[i]);incoming[b].append(x[i])
-            assert set(outgoing)==set(outs) and set(incoming)==set(ins)
-            for a in sorted(outs):model.add_exactly_one(outgoing[a])
-            for b in sorted(ins):model.add_exactly_one(incoming[b])
-            for d in diagrams:
-                encode_language(model,x,d)
-                renew_if_due()
-            for i,v in fixed:model.add(x[i]==v)
-            for clause in cuts:model.add_bool_or([x[l-1] if l>0 else ~x[-l-1] for l in clause])
-            ranks=rank_forest(model,nc,starts,[(comp[a],comp[b],x[i]) for i,(a,b) in enumerate(arcs)])
-            assert not model.validate(),model.validate()
-            info.update(variables=len(model.proto.variables),constraints=len(model.proto.constraints),rank_max=nc-1,engine_sha256=engine,controls=smoke)
-            pb=dest.with_suffix(".pb")
-            assert model.export_to_file(str(pb))
-            info["model_proto_sha256"]=sha(pb.read_bytes())
-            assert info["model_proto_sha256"] not in prior_model_hashes
-            description=dict(arcs=arcs,components=desc["components"],starts=starts,ends=ends,graph_sha256=info["graph_sha256"],model_proto_sha256=info["model_proto_sha256"],variables=info["variables"],constraints=info["constraints"],rank_max=info["rank_max"],conditional_probe_sha256=info["conditional_probe_sha256"],semantics="Unit path flow in every exact signed-span MDD DAG with exact-one physical degrees, rank increments, root GAC restrictions and sound single-literal conditional degree/pole/matching/forest clauses.")
-            write(dest.with_suffix(".model.json"),description)
+            with body.open("w") as f:
+                for pole,d in enumerate(diagrams):
+                    succ=[[] for _ in range(d["n"])]
+                    weights={}
+                    L=math.lcm(*(abs(arcs[i][1]-arcs[i][0]) for i in d["ids"]))
+                    for g,es in zip(d["groups"],d["edges"]):
+                        labels={1<<c:(d["ids"][j] if j>=0 else -1) for c,j in g}
+                        for u,bit,v in es:succ[u].append((v,labels[bit]))
+                        for i in labels.values():
+                            if i>=0:
+                                a,b=arcs[i];assert a+b==d["S"] and L%abs(b-a)==0
+                                weights[i]=L//(b-a)
+                    counter=[0,0,0,0] # paths, empty, internally cyclic, admitted
+                    chosen=[]
+                    def visit(u):
+                        global visits,rows,links
+                        visits+=1
+                        if visits%8192==0:timecheck()
+                        if u==d["n"]-1:
+                            counter[0]+=1
+                            if not chosen:
+                                counter[1]+=1;return
+                            assert sum(weights[i] for i in chosen)==0
+                            columns=[c for i in chosen for c in arc_cols[i]]
+                            assert len(columns)==len(set(columns))
+                            edges=[edgecomp[i] for i in chosen]
+                            if not forest_ok(edges):
+                                counter[2]+=1;return
+                            columns.append(nprimary+pole)
+                            # Explicit upper bound on linked-list cells protects
+                            # hosted memory; interruption is BUDGET only.
+                            links+=len(columns)
+                            if links>48000000:raise Budget("48 million sparse link budget")
+                            f.write(" ".join(map(str,[len(columns),len(edges),*columns,*(a for e in edges for a in e)]))+"\n")
+                            rows+=1;counter[3]+=1
+                            return
+                        for v,i in succ[u]:
+                            if i>=0:chosen.append(i)
+                            visit(v)
+                            if i>=0:chosen.pop()
+                    visit(0)
+                    assert counter[0]==d["rows"] and counter[1]==1
+                    assert counter[0]==sum(counter[1:])
+                    catalogue_stats.append(dict(S=d["S"],paths=counter[0],empty=counter[1],cycle_rejected=counter[2],rows=counter[3]))
+                    timecheck()
+                    write(out/"catalogue-progress.json",dict(poles=catalogue_stats,rows=rows,links=links,visits=visits,complete=False))
+            assert len(catalogue_stats)==161 and sum(r["paths"] for r in catalogue_stats)==1066919
+            assert sum(r["rows"] for r in catalogue_stats)==rows
+            cat=out/"row-catalogue.txt"
+            with cat.open("wb") as f,body.open("rb") as src:
+                f.write(f"{nprimary} {ncols} {nc} {rows}\n".encode())
+                shutil.copyfileobj(src,f)
+            body.unlink()
+            info.update(complete_catalogue=True,catalogue_sha256=sha(cat.read_bytes()),nonempty_rows=rows,neutral_paths=1066919,internally_cyclic_rows=sum(r["cycle_rejected"] for r in catalogue_stats),sparse_links=links,catalogue_visits=visits,catalogue_seconds=monotonic()-(deadline-240),cpp_source_sha256=sha(cppsrc.read_bytes()),cpp_binary_sha256=binary_sha)
+            write(out/"catalogue-progress.json",dict(poles=catalogue_stats,rows=rows,links=links,visits=visits,complete=True,catalogue_sha256=info["catalogue_sha256"]))
+            write(dest.with_suffix(".model.json"),dict(C=96,arcs=arcs,components=desc["components"],starts=starts,ends=ends,nprimary=nprimary,ncols=ncols,rows=rows,links=links,catalogue_sha256=info["catalogue_sha256"],graph_sha256=info["graph_sha256"],semantics="Each primary tail and head is covered exactly once; each optional pole is covered at most once by a complete neutral row; rollback union-find rejects every directed physical cycle under the exact degree conditions."))
             info["new_model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
+            stage="compiled_sparse_exact_cover"
             renew_if_due()
-            stage="conflict_learning_candidate_search"
-            solver=cp.CpSolver()
-            solver.parameters.max_time_in_seconds=240
-            solver.parameters.num_search_workers=4
-            solver.parameters.random_seed=58
-            solver.parameters.linearization_level=2
-            solver.parameters.stop_after_first_solution=True
-            status=solver.solve(model)
-            info.update(status=solver.status_name(status),solver_seconds=solver.wall_time,num_branches=solver.num_branches,num_conflicts=solver.num_conflicts,solver_response=solver.response_stats())
-            assert status!=cp.MODEL_INVALID,solver.solution_info()
+            try:
+                run=subprocess.run([str(exe),str(cat),"240","0","0"],env=env,check=False,capture_output=True,text=True,timeout=285)
+            except subprocess.TimeoutExpired:
+                raise Budget("compiled search process exceeded 285-second outer budget")
+            (out/"search.stdout").write_text(run.stdout);(out/"search.stderr").write_text(run.stderr)
+            assert run.returncode==0,("compiled search failed",run.returncode)
+            result=json.loads(run.stdout)
+            assert result["status"] in ("FOUND","EXHAUSTED","BUDGET")
+            info.update(status=result["status"],search=result)
             candidate=None
-            if status in (cp.OPTIMAL,cp.FEASIBLE):
-                candidate=[i for i,v in enumerate(x) if solver.value(v)]
-                assert len(candidate)==77
-                position=[solver.value(v) for v in ranks]
-                assert all(position[a]==0 for a in starts)
-                assert all(position[comp[arcs[i][1]]]==position[comp[arcs[i][0]]]+1 for i in candidate)
-                write(out/"candidate-positions.json",dict(positions=position,selected=[arcs[i] for i in candidate]))
-                nxt={comp[arcs[i][0]]:comp[arcs[i][1]] for i in candidate}
-                seen_components=set();paths=[]
-                for a in starts:
-                    p=[a]
-                    while p[-1] in nxt:
-                        b=nxt[p[-1]]
-                        assert b not in p and b not in seen_components
-                        p.append(b)
-                    assert not (seen_components&set(p))
-                    seen_components.update(p);paths.append(p)
-                assert seen_components==set(range(nc)) and {p[-1] for p in paths}==set(ends)
-                write(out/"candidate-component-paths.json",paths)
+            if result["status"]=="FOUND":
+                wanted=set(result["row_ids"])
+                assert len(wanted)==len(result["row_ids"]) and wanted<=set(range(rows))
+                used=[];candidate=[]
+                with cat.open() as f:
+                    assert list(map(int,f.readline().split()))==[nprimary,ncols,nc,rows]
+                    for k,line in enumerate(f):
+                        if k not in wanted:continue
+                        z=list(map(int,line.split()));ncol,nedge=z[:2]
+                        cols=z[2:2+ncol];pairs=z[2+ncol:]
+                        assert len(pairs)==2*nedge
+                        used.extend(cols)
+                        candidate.extend(id_by_comp[tuple(pairs[i:i+2])] for i in range(0,len(pairs),2))
+                assert len(used)==len(set(used)) and set(range(nprimary))<=set(used)
+                assert len(candidate)==77 and len(set(candidate))==77
+                assert forest_ok([edgecomp[i] for i in candidate])
+                write(out/"selected-row-ids.json",result["row_ids"])
             renew_if_due()
             if candidate is not None:
                 stage="independent_exact_positive_replay"
@@ -1235,11 +1105,11 @@ with tempfile.TemporaryDirectory() as work:
         info["seconds"]=monotonic()-t0
         write(dest.with_suffix(".receipt.json"),info);write(out/"results.json",[info])
         print("RESULT="+json.dumps(info),flush=True)
-        state["latest_C96_probed_flow_results"]="cap-search/successor-20261212-c96-probed-flow-58/results.json"
+        state["latest_C96_dag_row_cover_results"]="cap-search/successor-20261212-c96-dag-row-cover-59/results.json"
         state["upper_cap_found"]=info["exact_upper_verified"]
-        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Review exact conditional-probe clauses, unit-flow search and controls; use a distinct construction or materially stronger search. No formal exclusion from a solver outcome.")
+        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Review the complete or partial neutral-row catalogue and compiled secondary-column traversal; independently replay any completed exhaustion before treating it as a finite result. A budget, error or diagnostic outcome is not an exclusion.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# C96 exact conditional propagation clauses in unit-flow model\n\n224 actual candidate receipts reconciled from immutable Git bytes. The archived exact graph is replayed against integer weights and independent convolution counts. The verified generation55 exact pole support, alternating-cycle matching, degree and forest propagators are used at root and under each tested single literal. Each completed conflict gives a unit clause; each completed forced consequence gives an implication clause. Incomplete probes contribute no clauses. The exact root restrictions and bounded conditional clauses strengthen the previous unit-flow model; the 100-second probe phase and 240-second CP-SAT search are bounded diagnostics. All prior arithmetic and graph provenance remains pinned. The existing small-graph permutation and rational-subset controls, pinned engine and directed-cycle controls run before the search. Positive candidates require independent rational and physical replay, all48 full permutations and Q orbits, the stock official checker and same-bytes independent review. No formal exclusion follows from this solver outcome.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# C96 complete exact diagram-path rows and compiled sparse cover\n\n226 actual candidate receipts reconciled from immutable Git bytes. The exact graph is independently replayed against signed integer weights and weighted convolution counts. Enumerate every neutral diagram path, including the empty path at each pole, without meet-in-the-middle row expansion. Every nonempty internally acyclic row covers its primary directed degree slots and one optional at-most-one pole column. A modified archived compiled dancing-links traversal uses secondary pole headers and rollback union-find; the source, executable digest, exhaustive small-instance controls, catalogue and actual outcome are preserved. The catalogue has a 240-second/48-million-link bound and the compiled traversal has a 240-second search bound. Neither a resource interruption nor diagnostic exhaustion is a new formal exclusion; an external independent replay is required. Positive candidates require independent rational and physical checking, 48 full permutations and Q orbits, stock official checker and same-bytes independent review.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -1261,7 +1131,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Search C96 unit flow strengthened by exact conditional propagation clauses")
+        git(research,"commit","-q","-m","Enumerate C96 exact diagram paths and search compiled sparse physical cover")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
