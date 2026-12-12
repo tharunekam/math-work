@@ -19,31 +19,32 @@ theorem srg_residual_mod_nine (a d c q b : ℤ)
     (ha : a=3*q) (hd : d=3*b+2) (hc : 8*c=(a-1)*(a-3)) :
     ∃ z : ℤ, 8*(a*d-a-c)=9*z-3 := by
   refine ⟨q*(8*b+4-q), ?_⟩
-  rw [ha, hd] at hc ⊢
+  rw [ha] at hc ⊢
+  rw [hd]
   linear_combination -hc
 
 theorem srg_residual_nonzero_bezout (a t m u v w : ℤ)
-    (hm : 0<m) (hsmall : 3*m<a*a)
+    (hm : 0 < m) (hsmall : 3 * m < a * a)
     (hb : 2*t*u+a*a*v=3) :
     a*a*w-2*m*t ≠ 0 := by
   intro he
   have hh : 3*m=a*a*(w*u+m*v) := by
     linear_combination -m*hb-u*he
-  have hp : 0<w*u+m*v := by
+  have hp : 0 < w*u+m*v := by
     by_contra! hn
     have hnp := mul_nonpos_of_nonneg_of_nonpos (sq_nonneg a) hn
     nlinarith only [hh,hm,hnp]
-  have hp1 : 1≤w*u+m*v := by omega
+  have hp1 : 1 ≤ w*u+m*v := by omega
   have hmul := mul_le_mul_of_nonneg_left hp1 (sq_nonneg a)
   nlinarith only [hmul,hh,hsmall]
 
 theorem srg_residual_integer_gap (k z e delta a : ℤ)
-    (hk : 0≤k) (hz : z≠0) (he : 2*|e|≤k)
-    (h : a*a*delta=k*z-e) : k≤2*|a*a*delta| := by
-  have hza : 1≤|z| := by
-    have hp : 0<|z| := abs_pos.mpr hz
+    (hk : 0 ≤ k) (hz : z ≠ 0) (he : 2*|e| ≤ k)
+    (h : a*a*delta=k*z-e) : k ≤ 2*|a*a*delta| := by
+  have hza : 1 ≤ |z| := by
+    have hp : 0 < |z| := abs_pos.mpr hz
     omega
-  have htri : |k*z|≤|a*a*delta|+|e| := by
+  have htri : |k*z| ≤ |a*a*delta|+|e| := by
     have hh : k*z=a*a*delta+e := by linarith
     rw [hh]
     exact abs_add_le _ _
@@ -57,8 +58,8 @@ theorem srg_residual_irregular_row (k n t s l m : ℤ) :
   ring
 
 theorem srg_residual_odd_matching (n h surplus i : ℤ)
-    (hs : 2*h≤surplus) (hi : n-2*h-surplus≤2*i) :
-    n-2*surplus≤2*i := by
+    (hs : (2 : ℤ) * h ≤ surplus) (hi : n - 2*h - surplus ≤ 2*i) :
+    n - 2*surplus ≤ 2*i := by
   omega
 
 end Erdos552
