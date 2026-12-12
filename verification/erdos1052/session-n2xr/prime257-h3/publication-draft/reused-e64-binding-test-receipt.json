@@ -1,0 +1,83 @@
+{
+  "scope": "Git/source/receipt binding only; no Lean compilation or proof acceptance",
+  "driver_sha256": "3a0dd463e3077692078918d34d58af703ce4526ed408fbc9d038b2c7e25ccd7b",
+  "cases": [
+    {
+      "name": "valid one-file clean commit",
+      "expected": "accept",
+      "passed": true,
+      "rejection": null
+    },
+    {
+      "name": "depth-two sparse checkout and proof materialization",
+      "expected": "accept",
+      "passed": true,
+      "rejection": null
+    },
+    {
+      "name": "extra committed file with self-consistent head/tree",
+      "expected": "reject",
+      "passed": true,
+      "rejection": "AssertionError: ('before', 'one-file addition', 'A\\textra.txt\\nA\\tproofs/Toy.lean')"
+    },
+    {
+      "name": "two parents with self-consistent head/tree",
+      "expected": "reject",
+      "passed": true,
+      "rejection": "AssertionError: ('before', 'sole canonical parent', ['0fbd8c04271c3ccc25da53e11c536e6885074473', '5e73c95b712a49e5aa01493307552b561bdccf44'])"
+    },
+    {
+      "name": "dirty canonical tool",
+      "expected": "reject",
+      "passed": true,
+      "rejection": "CalledProcessError: Command '['git', 'diff', '--exit-code', '--quiet', '--no-ext-diff', '--no-textconv', '0fbd8c04271c3ccc25da53e11c536e6885074473', '--', 'tools', 'data/catalog.json']' returned non-zero exit status 1."
+    },
+    {
+      "name": "dirty proof",
+      "expected": "reject",
+      "passed": true,
+      "rejection": "AssertionError: ('before', 'worktree proof differs from commit')"
+    },
+    {
+      "name": "stale recorded tested commit",
+      "expected": "reject",
+      "passed": true,
+      "rejection": "AssertionError: ('before', 'recorded tested-commit')"
+    },
+    {
+      "name": "wrong expected tree",
+      "expected": "reject",
+      "passed": true,
+      "rejection": "AssertionError: ('before', 'clean tree', '43eece633146b4f2e576e48a984cd833b33305fd')"
+    },
+    {
+      "name": "wrong expected proof blob",
+      "expected": "reject",
+      "passed": true,
+      "rejection": "AssertionError: ('before', 'proof blob', '49c0d7f70a59e7e85d002bd65a6bc5ccea6a8dc6')"
+    },
+    {
+      "name": "wrong expected source SHA",
+      "expected": "reject",
+      "passed": true,
+      "rejection": "AssertionError: "
+    },
+    {
+      "name": "wrong repository",
+      "expected": "reject",
+      "passed": true,
+      "rejection": "AssertionError: "
+    },
+    {
+      "name": "partial replay fields",
+      "expected": "reject",
+      "passed": true,
+      "rejection": "AssertionError: submission replay fields must be supplied together"
+    },
+    {
+      "name": "initial mode bypasses replay binding",
+      "expected": "no extra Git access",
+      "passed": true
+    }
+  ]
+}
