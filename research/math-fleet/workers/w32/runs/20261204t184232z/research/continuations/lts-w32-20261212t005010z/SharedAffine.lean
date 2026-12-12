@@ -5,7 +5,8 @@ namespace Fleet661
 theorem sharedAffine_partial_fraction (z a b : ℚ)
     (ha : z+a ≠ 0) (hb : z+b ≠ 0) (hab : b-a ≠ 0) :
     1/((z+a)*(z+b)) = (1/(z+a)-1/(z+b))/(b-a) := by
-  field_simp [ha, hb, hab] <;> ring
+  field_simp [ha, hb, hab]
+  ring
 
 /-- A strict modulus bound excludes a nonzero integer congruence. -/
 theorem sharedAffine_small_multiple (p x k : ℤ) (hp : 0 < p)
