@@ -1,0 +1,108 @@
+{
+  "session_id": "sess-20261211-2304-n2xr",
+  "run_id": 48907530480,
+  "source_sha256": "304ac7ccc804ce317f865a99616f6e2b60156774395422b4fb9ccd524122d6b6",
+  "official_verdict": {
+    "file": "proofs/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.lean",
+    "type": "step",
+    "problem": "Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2",
+    "errors": [],
+    "target": "OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2.H1",
+    "prerequisite": "reductions/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.lean",
+    "needsReduction": "Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2",
+    "verdict": "rejected",
+    "reason": "does not compile",
+    "log": "OMASubmission_3441.lean:230:58: error: No goals to be solved\nOMASubmission_3441.lean:230:58: error: No goals to be solved\nOMASubmission_3441.lean:230:58: error: No goals to be solved\nOMASubmission_3441.lean:231:58: error: No goals to be solved\nOMASubmission_3441.lean:231:58: error: No goals to be solved\nOMASubmission_3441.lean:231:58: error: No goals to be solved\nOMA guard: ok\nOMA_AUDIT_352df1f79d4284bc6fb831b373d53381\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+  },
+  "summary": {
+    "message_count": 9,
+    "severity_counts": {
+      "error": 6,
+      "information": 3
+    },
+    "kind_counts": {
+      "[anonymous]": 9
+    },
+    "raw_record_count": 9,
+    "unparsed_record_count": 0,
+    "error_record_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "source_error_lines": [
+      230,
+      231
+    ],
+    "max_errors_stop_record_indices": [],
+    "last_source_error_line": 231,
+    "capture_count": 1,
+    "counting_rule": "Only the single MSGS assignment. Repeated printf arguments, formatted LOG text and verdict excerpts are not counted."
+  },
+  "audit_observations": {
+    "expected_generated_lines": {
+      "guard": 11087,
+      "nonce": 11088,
+      "axioms": 11089
+    },
+    "guard_requested": true,
+    "position_bound_guard_indices": [
+      6
+    ],
+    "position_bound_nonce_indices": [
+      7
+    ],
+    "all_axiom_shaped_indices": [
+      8
+    ],
+    "report_shaped_indices_after_unique_nonce": [
+      8
+    ],
+    "position_bound_axiom_report_index": 8,
+    "report_shape": "axiom_list",
+    "reported_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "reported_axioms_outside_stock_allowlist": [
+      "sorryAx"
+    ],
+    "all_related_record_indices": [
+      6,
+      7,
+      8
+    ],
+    "note": "Observations only. The unchanged stock checker's verdict remains authoritative."
+  },
+  "translated_provenance_verified": true,
+  "distinct_origins": [
+    {
+      "candidate_line": 230,
+      "candidate_column": 58,
+      "original_file": "Reducer.lean",
+      "original_line": 246,
+      "nearest_original_declaration": "OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2_H1_R1.quadrangle_lifts",
+      "message": "No goals to be solved"
+    },
+    {
+      "candidate_line": 231,
+      "candidate_column": 58,
+      "original_file": "Reducer.lean",
+      "original_line": 247,
+      "nearest_original_declaration": "OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R3_H1_R2_H1_R1.quadrangle_lifts",
+      "message": "No goals to be solved"
+    }
+  ],
+  "interpretation": "All six errors are sequential grind on solved branches at the two V6 style-repaired simp_all/grind tails. No warnings. This rejected run and its sorryAx observation are not proof acceptance.",
+  "candidate_or_harness_modified": false
+}

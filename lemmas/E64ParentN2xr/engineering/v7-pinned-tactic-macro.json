@@ -1,0 +1,17 @@
+{
+  "repository": "leanprover/lean4",
+  "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "path": "src/Init/Tactics.lean",
+  "git_blob": "1bafb4df56922fab687e1bea8e5a6c4d8fc5083d",
+  "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Tactics.lean",
+  "all_goals_documentation": {
+    "start_line": 309,
+    "end_line": 315,
+    "text": "/--\n`all_goals tac` runs `tac` on each goal, concatenating the resulting goals.\nIf the tactic fails on any goal, the entire `all_goals` tactic fails.\n\nSee also `any_goals tac`.\n-/\nsyntax (name := allGoals) \"all_goals \" tacticSeq : tactic"
+  },
+  "sequence_macro": {
+    "start_line": 404,
+    "end_line": 413,
+    "text": "/--\n`tac <;> tac'` runs `tac` on the main goal and `tac'` on each produced goal,\nconcatenating all goals produced by `tac'`.\n-/\nmacro:1 x:tactic tk:\" <;> \" y:tactic:2 : tactic => `(tactic|\n  focus\n    $x:tactic\n    -- annotate token with state after executing `x`\n    with_annotate_state $tk skip\n    all_goals $y:tactic)"
+  }
+}

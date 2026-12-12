@@ -1,0 +1,56 @@
+{
+  "session_id": "sess-20261211-2304-n2xr",
+  "status": "PASS minimal V7 repair review; full stock check still required",
+  "v6": {
+    "sha256": "304ac7ccc804ce317f865a99616f6e2b60156774395422b4fb9ccd524122d6b6",
+    "bytes": 523672,
+    "stock_run": 48907530480,
+    "official_verdict": "rejected",
+    "errors": 6,
+    "warnings": 0
+  },
+  "v7": {
+    "path": "lemmas/E64ParentN2xr/engineering/ParentCandidateV7.lean",
+    "sha256": "3900e4f360ea71dff97c25ae535409860cd44d3a3b1a73f0ca45cddefe3cd409",
+    "git_blob": "39c726bdf4a8ca45ba101a460c9cd6bca2aa35d5",
+    "bytes": 523692,
+    "cap_margin_bytes": 596
+  },
+  "exact_full_byte_delta_only_two_anchored_substitutions": true,
+  "changed_lines": [
+    230,
+    231
+  ],
+  "original_tail": "(simp_all;grind)",
+  "repaired_tail": "(simp_all;all_goals grind)",
+  "source_line_count_unchanged": 10958,
+  "certificate_values_aliases_signature_and_all_other_bytes_unchanged": true,
+  "strict_native_probe_receipt_sha256": "ee4a40a615289e57fd5d04ddf4ecfa72a44b378f8a689ed9385a223e6a1107fc",
+  "positive_probe_exit_code": 0,
+  "negative_control_no_goals_error_count": 3,
+  "native_probe_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "semantics": "The pinned <;> macro runs its first tactic then all_goals on the residual goals. The outer finite-case <;> already runs this body per goal; the repaired tail retains that residual-goal behavior without an unnecessary inner focus. If simp_all closes a branch, all_goals does nothing. If a branch remains, grind must solve it; there is no try or error suppression.",
+  "source_pin_and_pinned_core_macro": {
+    "repository": "leanprover/lean4",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "path": "src/Init/Tactics.lean",
+    "git_blob": "1bafb4df56922fab687e1bea8e5a6c4d8fc5083d",
+    "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Tactics.lean",
+    "all_goals_documentation": {
+      "start_line": 309,
+      "end_line": 315,
+      "text": "/--\n`all_goals tac` runs `tac` on each goal, concatenating the resulting goals.\nIf the tactic fails on any goal, the entire `all_goals` tactic fails.\n\nSee also `any_goals tac`.\n-/\nsyntax (name := allGoals) \"all_goals \" tacticSeq : tactic"
+    },
+    "sequence_macro": {
+      "start_line": 404,
+      "end_line": 413,
+      "text": "/--\n`tac <;> tac'` runs `tac` on the main goal and `tac'` on each produced goal,\nconcatenating all goals produced by `tac'`.\n-/\nmacro:1 x:tactic tk:\" <;> \" y:tactic:2 : tactic => `(tactic|\n  focus\n    $x:tactic\n    -- annotate token with state after executing `x`\n    with_annotate_state $tk skip\n    all_goals $y:tactic)"
+    }
+  },
+  "full_parent_acceptance": false,
+  "v6_artifacts_candidate_manifest_workflow_and_shared_refs_modified": false
+}

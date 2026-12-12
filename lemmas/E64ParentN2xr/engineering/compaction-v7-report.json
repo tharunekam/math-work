@@ -1,0 +1,143 @@
+{
+  "session_id": "sess-20261211-2304-n2xr",
+  "status": "V7 exact two-site repair independently reviewed; full parent UNVERIFIED",
+  "candidate": {
+    "file": "ParentCandidateV7.lean",
+    "bytes": 523692,
+    "sha256": "3900e4f360ea71dff97c25ae535409860cd44d3a3b1a73f0ca45cddefe3cd409",
+    "git_blob": "39c726bdf4a8ca45ba101a460c9cd6bca2aa35d5"
+  },
+  "size_cap": 524288,
+  "margin": 596,
+  "predecessor": {
+    "source_sha256": "304ac7ccc804ce317f865a99616f6e2b60156774395422b4fb9ccd524122d6b6",
+    "stock_run": 48907530480,
+    "stock_verdict": "rejected: does not compile",
+    "observed_errors": 6,
+    "observed_warnings": 0,
+    "exact_error": "No goals to be solved",
+    "source_lines": [
+      230,
+      231
+    ],
+    "source_column": 58
+  },
+  "change": {
+    "old": "(simp_all;grind)",
+    "new": "(simp_all;all_goals grind)",
+    "occurrences": 2,
+    "all_other_candidate_bytes_identical": true,
+    "description": "Keep outer finite-case branching and simp_all unchanged; run grind across only the remaining goals, including the empty set. No proof signature, certificate, alias, option, decoder or import changes."
+  },
+  "verification": {
+    "deterministic_reproduction": {
+      "command": "node lemmas/E64ParentN2xr/engineering/compact-parent-v7.mjs lemmas/E64ParentN2xr/engineering/inputs lemmas/E64ParentN2xr/engineering/ParentCandidateV7.reproduced.lean",
+      "exit_code": 0,
+      "identical": true
+    },
+    "independent_source_review": "v7-independent-review.json",
+    "native_sequence_probe": "v7-native-sequence-probe-receipt.json",
+    "negative_control": "Original sequence generates exactly three No goals errors across four Bool-pair cases. The repaired sequence succeeds on all four, including one branch requiring grind.",
+    "native_probe_lean": "4.33.1 commit819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "native_probe_options": [
+      "warningAsError=true",
+      "Elab.async=false"
+    ],
+    "native_probe_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "canonical_lexical_ast_preflight": "v7-lexical-preflight.json",
+    "full_catalog_reloaded_locally": false,
+    "full_parent_stock_check_required": true,
+    "candidate_line_provenance_verified": 10958
+  },
+  "probe_artifact_note": "V7NegativeControl.lean is an intentionally failing diagnostic analogue. The small probe files contain diagnostic directives and are not submission files. Only ParentCandidateV7.lean is the formal submission candidate.",
+  "files": [
+    {
+      "file": "ParentCandidateV7.lean",
+      "bytes": 523692,
+      "sha256": "3900e4f360ea71dff97c25ae535409860cd44d3a3b1a73f0ca45cddefe3cd409",
+      "git_blob": "39c726bdf4a8ca45ba101a460c9cd6bca2aa35d5"
+    },
+    {
+      "file": "compact-parent-v7.mjs",
+      "bytes": 8126,
+      "sha256": "b3fbfb2032ca579a240f7ea72068a90d1ec3951ad5bdf492e68dbc6872df2c37",
+      "git_blob": "782aec4664c4df5f143c3c5d39c809fccd5c77b2"
+    },
+    {
+      "file": "prepare-v7.mjs",
+      "bytes": 3813,
+      "sha256": "00961a98fa1dbfdf2dc3f1c0aec91af88ad545f9c3fd5886c3a92b30f9839335",
+      "git_blob": "d7eeefc170f4e0a6297033cca366caeeec18b4d2"
+    },
+    {
+      "file": "transformation-v7-manifest.json",
+      "bytes": 54574,
+      "sha256": "3cae4f9df724cd3dbd77d1b4857e7298c41d29209a56929868c6e6ca8140d26f",
+      "git_blob": "9a5ae6266d1deb57c41612999a167131fbd209b2"
+    },
+    {
+      "file": "lexical-preflight-v7.py",
+      "bytes": 2645,
+      "sha256": "d2fc5c1b59bb15e3e3dff52624383f3b684de4cfa702fb821a2ce8c9874eb621",
+      "git_blob": "cc07f8e6853e82fa6bc3ae34956ad3e556cd5b97"
+    },
+    {
+      "file": "v7-lexical-preflight.json",
+      "bytes": 939,
+      "sha256": "58f16cea33eddd7943f35cd46e8597058e110e4e7455db2b42bc2053ea43314e",
+      "git_blob": "53a4087978ae77632713d267a16ee021dca5bfbc"
+    },
+    {
+      "file": "v7-source-change.patch",
+      "bytes": 617,
+      "sha256": "dd13998a3a9cb763d40a0678e8b9bd6e59b4b0301ec952d087ccfae8e1bf757f",
+      "git_blob": "18cf648b35425bc1ab416b697c3eb7115534bb9d"
+    },
+    {
+      "file": "v7-independent-review.json",
+      "bytes": 2836,
+      "sha256": "0525d8bb5a95b3a40ccb08e6422b5a1f5fbe1c648d94517c45907e631d9b420a",
+      "git_blob": "d307e084bfccb3737113557c6ece303155eda84e"
+    },
+    {
+      "file": "v7-pinned-tactic-macro.json",
+      "bytes": 1062,
+      "sha256": "c1a883899b372ae9c0eed2c235de618502be03628e3eb36f996d8d244f4fc97a",
+      "git_blob": "c4a26d3278a643474791d0f53dcdf626de7fec82"
+    },
+    {
+      "file": "v7-native-sequence-probe-receipt.json",
+      "bytes": 2094,
+      "sha256": "ee4a40a615289e57fd5d04ddf4ecfa72a44b378f8a689ed9385a223e6a1107fc",
+      "git_blob": "604653f89290d516f1dd2a0ca00be3a1575d244c"
+    },
+    {
+      "file": "V7NegativeControl.lean",
+      "bytes": 200,
+      "sha256": "c09355796f6c4e90737c3db81d65b0e1909b79779feb35bad7c4454c9b41dcae",
+      "git_blob": "e09c59d5c665beee447ee843d9a00e0f9172d45e"
+    },
+    {
+      "file": "V7RemainingGoalsProbe.lean",
+      "bytes": 249,
+      "sha256": "092e042f3a07ef4962ea2e2105cfef6dcc84b36b6f7691ffe537851630d80686",
+      "git_blob": "d5811ba29bc7251e80eb000c712bd1ef55850438"
+    },
+    {
+      "file": "translate-diagnostic-v7.mjs",
+      "bytes": 15225,
+      "sha256": "2272d9962fb5534d82affc89f83d9b1cca91ce166067a526f07404733709e0ff",
+      "git_blob": "ee62bef2e3102e5202fa37b4ca5e8d958c4d907e"
+    },
+    {
+      "file": "diagnostic-translator-v7-verification.json",
+      "bytes": 1841,
+      "sha256": "f6a414223a7dedab46f78fa0d4d0401778685f59d60ea4c75182f00db8b18a7d",
+      "git_blob": "c16f78f84e5e09cf2b353fbb7b6cbf672b106d22"
+    }
+  ]
+}
