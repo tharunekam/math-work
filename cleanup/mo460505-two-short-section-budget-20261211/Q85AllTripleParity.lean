@@ -1,5 +1,8 @@
 import Mathlib
 
+set_option maxRecDepth 10000
+set_option maxHeartbeats 2000000
+
 namespace MO460505.Q85AllTripleParity
 
 -- Arithmetic support for the dual parity argument; not the catalog root.
