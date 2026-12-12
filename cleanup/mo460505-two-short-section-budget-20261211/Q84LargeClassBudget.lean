@@ -20,7 +20,7 @@ theorem chart_bounds (u e p t : ℤ)
   interval_cases u <;> interval_cases e <;> interval_cases p <;>
     interval_cases t <;> norm_num at *
 
- -  - Global necessary partition relaxation, with the two equality profiles.
+-- Global necessary partition relaxation, with the two equality profiles.
 theorem large_class_endpoints (s d t l f : ℤ)
     (hs : 0 ≤ s) (hd : 0 ≤ d) (ht : 0 ≤ t ∧ t ≤ 15)
     (hl : 0 ≤ l ∧ l ≤ 5) (hf : 0 ≤ f ∧ f ≤ 1)
@@ -46,7 +46,7 @@ theorem large_class_endpoints (s d t l f : ℤ)
     norm_num at * <;> omega
 
 theorem residual_seventeen (r : ℤ) (hr : r ≤ 18) (hl : 17 ≤ r)
-    (hdiv : r%3=0) : r=18 := by omega
+    (hdiv : r % 3 = 0) : r = 18 := by omega
 
 theorem endpoint_line_conflict (ell : ℤ) (h1 : 7 ≤ ell) (h2 : ell ≤ 2) :
     False := by omega
