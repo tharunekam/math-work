@@ -273,3 +273,13 @@ geometry, capacities, tree/path data, decoding source and text encoding,
 and gives no full-source-cap or kernel-runtime result. The compressed 8 MB
 research report and exact source dependencies are preserved by
 `review/basis-weight-staging.json`. The canonical certificate is unchanged.
+
+The Algebra retry, run 48913659643, passed strict compilation and fresh
+kernel replay for Definitions, Selection and Algebra. It stopped in
+Capacity.lin_affine40 with the single error `simp made no progress`. The
+next narrow repair applies lin_sub directly to the explicit functions, then
+uses the explicitly instantiated lin_smul and lin_const identities. The
+full theorem statement, every certificate datum, all other Capacity proofs
+and the other seven modules are byte-identical. The authenticated three-module
+prefix and raw failure are preserved under `harness/failures/48913659643/`.
+The repaired endpoint and both universal helpers remain compile-pending.

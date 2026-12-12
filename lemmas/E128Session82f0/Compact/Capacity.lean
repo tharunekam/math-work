@@ -15,7 +15,12 @@ def affine40 (a : IVec) (b : ℤ) : IVec := fun i => 40 * a i - b
 
 theorem lin_affine40 (a : IVec) (b : ℤ) (w : W) :
     lin (affine40 a b) w = 40 * lin a w - (b : ℝ) * mass w := by
-  simp [affine40, lin_sub, lin_smul, lin_const]
+  calc
+    lin (affine40 a b) w =
+        lin (fun i => (40 : ℤ) * a i) w - lin (fun _ => b) w :=
+      lin_sub (fun i => (40 : ℤ) * a i) (fun _ => b) w
+    _ = 40 * lin a w - (b : ℝ) * mass w := by
+      norm_num only [lin_smul (40 : ℤ) a w, lin_const b w]
 
 def LinearSystem.normal {r : ℕ} (s : LinearSystem r) (j : Fin r) : IVec :=
   affine40 (s.row j) (s.beta j)
