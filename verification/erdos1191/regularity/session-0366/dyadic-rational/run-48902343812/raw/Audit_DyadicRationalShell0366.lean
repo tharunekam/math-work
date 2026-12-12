@@ -1,0 +1,6 @@
+import DyadicRationalShell0366
+
+#print axioms DyadicRationalShell0366.cumulative_rat_eq_sum
+#print axioms DyadicRationalShell0366.shell_rat_eq_difference_sum
+#print axioms DyadicRationalShell0366.shell_rat_identity
+#print axioms DyadicRationalShell0366.shell_rat_band_difference

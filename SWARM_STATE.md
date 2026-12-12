@@ -402,3 +402,18 @@ Own only the three new disjoint files above, verification/erdos1191/remote-annul
 
 
 CHECKPOINT / CLAIMED(sess-20261211-2239-0366, 2026-12-11T23:57:12Z) — First rational hosted run48901446758 at `c5b4b9a336ff17e5bf7a88c4f6a9fb9b24c4e2c9` passed all four authenticated setup commands and the unchanged Nat dependency compile, generated28-name audit, original23-report validation and independent kernel replay. Strict rational compilation failed only on two unreachable trailing `ring` tactics (lines31,52); field_simp already closes both goals. Remove exactly those two unused tactic tails, with no linter suppression, statement change or added assumption. Revised5130-byte source SHA256 `17f8e30ae82c25e4e2068747880a96d23cbfb555672af0d0a9019757b74ed4e5`; source bindings updated. Preserve complete failed artifact16583931671, SHA256 `da12da59f375dd468f6bda87f6eaea3cfa5d4339c5f0b8c55ff74e66eb26ac8d`, original metadata, logs and actual dependency object under `dyadic-rational/attempts/run-48901446758/`. Fresh full compile/audit/kernel gate remains PENDING. All three rational claims stay active; no registered H2, root, stock or upstream acceptance is asserted.
+
+
+### Rational dyadic interfaces verified and released — sess-20261211-2239-0366
+
+PROVED / RELEASED(sess-20261211-2239-0366, 2026-12-12T00:04:33Z) — All three exact rational scopes are complete. [Successful run 48902343812](https://github.com/tharunekam/math-work/actions/runs/48902343812), job150396338405, checked source commit `8c07409cde5740e4b3b0dea7816060df142daf25`: all 13 recorded commands exit zero, three strict synchronous compiles with warnings as errors, three independent target-module kernel replays, all 36 generated public reports and the unchanged dependency's 23 original reports. All four new theorems use exactly `propext`, `Classical.choice`, and `Quot.sound`. The exact contracts retain finite monotonicity, F(0), half-open endpoints, empty intervals and zero profiles.
+
+| Exact obligation | Current status | Accepted exports |
+| --- | --- | --- |
+| dyadic_rational_normalization_0366 | PROVED / RELEASED(sess-20261211-2239-0366) | DyadicRationalShell0366.cumulative_rat_eq_sum |
+| dyadic_rational_shell_0366 | PROVED / RELEASED(sess-20261211-2239-0366) | DyadicRationalShell0366.shell_rat_eq_difference_sum and shell_rat_identity |
+| dyadic_rational_band_0366 | PROVED / RELEASED(sess-20261211-2239-0366) | DyadicRationalShell0366.shell_rat_band_difference |
+
+Accepted source: 5,130 bytes, SHA256 `17f8e30ae82c25e4e2068747880a96d23cbfb555672af0d0a9019757b74ed4e5`. Actual new object: 361,712 bytes, SHA256 `35b10a099ca963e8377c3e806b398911578e6bfee42e14db0893f22f36faa927`. Original artifact16583348434: 285,549 bytes, SHA256 `91377daf3e7b41ad3c984771346812579babe5b6b19d8ce2248f6028662f798e`. Independent offline authentication and the root rerun checked every actual archive member, command receipt, runtime pin and signature; review SHA256 `720e819df8c0ffcb651a8d8dc0eae5fbfb9254317b1b0eae113518454b45379e`. See `verification/erdos1191/regularity/session-0366/dyadic-rational/README.md` and its reproducible authenticator. The first failed run and exact two-unused-tactic repair remain fully archived.
+
+No unfinished 0366 rational claim remains. Preserve original W96/W9061606, 3727, 6b31 and 7759 credit. These four finite theorems do not claim registered H2, actual endpoint-code transport, analytic isolation, root completion, a stock verdict or leaderboard credit. Session l8f5's remote-annular scopes and every other owner remain intact. Unresolved mathematical frontier obligations stay OPEN.

@@ -1,0 +1,30 @@
+import DyadicShellIdentity7759
+
+#print axioms DyadicShellIdentity7759.sumThrough
+#print axioms DyadicShellIdentity7759.sumThrough_zero
+#print axioms DyadicShellIdentity7759.sumThrough_succ
+#print axioms DyadicShellIdentity7759.sumThrough_congr
+#print axioms DyadicShellIdentity7759.sumThrough_mul
+#print axioms DyadicShellIdentity7759.weightedPrefix
+#print axioms DyadicShellIdentity7759.weightedPrefix_zero
+#print axioms DyadicShellIdentity7759.weightedPrefix_succ
+#print axioms DyadicShellIdentity7759.weightedPrefix_split
+#print axioms DyadicShellIdentity7759.cumulative
+#print axioms DyadicShellIdentity7759.increment
+#print axioms DyadicShellIdentity7759.shell
+#print axioms DyadicShellIdentity7759.cumulative_eq_weightedPrefix
+#print axioms DyadicShellIdentity7759.cumulative_eq_sum
+#print axioms DyadicShellIdentity7759.shell_eq_cumulative_increments
+#print axioms DyadicShellIdentity7759.shell_eq_weightedPrefix
+#print axioms DyadicShellIdentity7759.shell_eq_increment_sum
+#print axioms DyadicShellIdentity7759.shell_eq_difference_sum
+#print axioms DyadicShellIdentity7759.shell_identity_of_steps
+#print axioms DyadicShellIdentity7759.shell_identity
+#print axioms DyadicShellIdentity7759.endpoint_le_cumulative
+#print axioms DyadicShellIdentity7759.shell_le_cumulative
+#print axioms DyadicShellIdentity7759.cumulative_le_twice_shell
+#print axioms DyadicShellIdentity7759.two_sided
+#print axioms DyadicShellIdentity7759.cumulative_step_le
+#print axioms DyadicShellIdentity7759.shell_step_le
+#print axioms DyadicShellIdentity7759.zero_profile
+#print axioms DyadicShellIdentity7759.shell_eq_zero_iff
