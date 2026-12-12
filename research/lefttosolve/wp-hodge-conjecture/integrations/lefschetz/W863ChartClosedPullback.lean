@@ -49,9 +49,10 @@ theorem chart_law_of_pullbacks
   have germ : (fun q => (form (c.geom q)).compContinuousLinearMap
       (fderiv ℝ c.geom q)) =ᶠ[𝓝 p] β c :=
     Filter.mem_of_superset (c.lift.1.mem_nhds hp) (fun q hq => pull c q hq)
+  have hg₂ : ContDiffAt ℝ 2 c.geom p := contDiffAt_infty.mp hg 2
   constructor
-  · exact closed_pullback_germ (smooth.differentiable one_ne_zero (c.geom p)) hg
-      (by simp [minSmoothness]) germ (closed c p hp)
+  · exact closed_pullback_germ (smooth.differentiable one_ne_zero (c.geom p)) hg₂
+      (by exact le_rfl) germ (closed c p hp)
   · intro z hz v
     have h := weighted c p hp z hz v
     rw [← pull c p hp] at h
