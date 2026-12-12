@@ -37,7 +37,12 @@ theorem independent_span_coordinates (u₁ u₂ v₁ v₂ x y : ℝ)
     (h : u₁*v₂-u₂*v₁ ≠ 0) :
     ∃ a b : ℝ, a*u₁+b*v₁ = x ∧ a*u₂+b*v₂ = y := by
   refine ⟨(x*v₂-y*v₁)/(u₁*v₂-u₂*v₁),
-    (u₁*y-u₂*x)/(u₁*v₂-u₂*v₁), ?_, ?_⟩ <;>
-    field_simp [h] <;> ring
+    (u₁*y-u₂*x)/(u₁*v₂-u₂*v₁), ?_, ?_⟩
+  · calc
+      _ = x*(u₁*v₂-u₂*v₁)/(u₁*v₂-u₂*v₁) := by ring
+      _ = x := by rw [mul_div_assoc, div_self h, mul_one]
+  · calc
+      _ = y*(u₁*v₂-u₂*v₁)/(u₁*v₂-u₂*v₁) := by ring
+      _ = y := by rw [mul_div_assoc, div_self h, mul_one]
 
 end W57.DuplicateCuts
