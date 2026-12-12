@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 24,
   "previous_checkpoint": "395b5b0cb73eed372ba748ec10cc271466d57562",
-  "coordination": "G25 acquired by stock planner run 49011834114; registry rev 6560, same designated worker label, confirmed expiry 2026-12-12T20:14:56.046372Z. Independent branch was fast-forwarded onto unchanged worker HEAD using expected SHA, preserving G24 work. New checkpoint heartbeat not yet requested.",
+  "coordination": "G25 live under existing designated label. Registry revision 6566 checkpoint b490a610da0afb0e471adadb1bf5b7a56cde2547, confirmed expiry 2026-12-12T20:25:11.221027Z (prior heartbeat run 49012880112 success). Signed-energy verification branch based on unchanged a20d12cf00c9fa2a12e14d13415c50fd69cfadf0; integrate only by expected-SHA fast-forward after checking live owner. New heartbeat not yet requested.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2562,6 +2562,27 @@
       "audit_source_sha256": "c66b0d82cb99273e80afa522b06f6985d8d7ed6ab560089780e9001ac35c8446",
       "audit_result_sha256": "ea7eb894afca222e21b67225f4f085251bf722c4144a536abfb7466ebacf5fd3",
       "scope": "For arbitrary minimum-degree d at n=d²+ad+O(1), triangle edge fraction rho=tr(A³)/(nd), B=2A+I, nonprincipal T1/n→1, T3/(nd)→4+8rho, T5/(nd²)→16+64rho. Signed variance tends to -64rho² after division by nd²; positive rho forces negative NET weight even after exact sign pairs cancel. At even nearest-band d>=144 and tau>=nd/2, W_- >=8n/169, S_- >=8n/(169 sqrt(11d)). Exact regular fifth ledger and two-sector triangle-free obstruction; degree-20 candidate not excluded. Graph extraction and asymptotics mathematical, not end-to-end Lean. No universal forbidden orders."
+    },
+    "g25_signed_spectral_energy": {
+      "proof": "3a16dd3b8e08522c5ae20ae6e46e9a831d2c1a6d",
+      "proof_path": "signed_spectral_energy.md",
+      "source_commit": "bccb0c12ff86a2434902155a660543bf5f1e2b68",
+      "source": "regular/SignedSpectralEnergy.lean",
+      "source_blob": "003f9d066ad1dc25e59a8ee6d79e331ecd3ac6a3",
+      "source_sha256": "ff746eb4c02e302d1900ac07f08b8bd45d84c6744dfc65e280512122cef283bc",
+      "checker_run": 49018112290,
+      "checker_job": 150772967750,
+      "declarations": 8,
+      "status": "success",
+      "receipt_commit": "c5474a0b3589d6309d68175f1f04d1be974ec7a1",
+      "receipt_path": "verification/g25/signed-energy-and-original-receipts.json",
+      "audit_source": "8c46ef6a3e584ec95a9449cb645c8bed150ce9f3",
+      "audit_result": "b014773856e840bdbbd83da6d6330e9457f26568",
+      "audit_source_blob": "aa65e89aa68999f72c3a5c7cc853aa4880f42ba0",
+      "audit_result_blob": "95988b857e600e7740210fdf9da9651c453339a1",
+      "audit_source_sha256": "da5a2800dbf6614b3677762557f9c721092fe62b300977232ef368322412f9ae",
+      "audit_result_sha256": "d918f99c335ff366cd60984c20d2495645cf5681e5cb17e2a8231393d593265f",
+      "scope": "Actual C4-free minimum-degree graphs n=d²+O(d), no regularity needed. Cancel exact opposite nonprincipal eigenvalues of B=2A+I; S unmatched multiplicity. U=(A²+A-dI)P with P removing the principal eigenvector. Exact T²<=SE, T=tr(BU), E=tr((BU)^2)=(4d+1)tr(U²)+4tr(U³). U differs from A-L+diag(g-d-1) by rank at most 2; exact tr(A²L)=0 and tr(AL²)=O(nd^(3/2)). With beta=k/d, alpha mean surplus, rho=tr A³/(nd), kappa=tr L³/(nd²), rho²<=(S/n)(beta-2alpha-1+2rho-kappa)+O(d^(-1/2)). At nearest band rho->1/2 forces liminf S/n>=1/6, rho->1 forces >=2/5. Unmatched signs balanced up to O(n/sqrt(d)), negative net weight Omega(n sqrt(d)) for positive rho, strictly strengthens preceding fifth trace obstruction. Regular even lower nearest band d>=10000, tau>=nd/2 forces S>=4n/25. Exact arithmetic and finite-sum auxiliaries kernel-accepted; spectral and asymptotic graph arguments mathematical. No root proof, no universal forbidden orders, no novelty claim."
     }
   },
   "results": [
@@ -3422,15 +3443,15 @@
   },
   "successor": "G25 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live ownership, expiry and newer registered owners.",
   "generation": 25,
-  "current_scope": "Signed fifth-moment obstruction: exact regular and irregular graph ledgers, net negative spectral weight for triangle-rich near-square witnesses.",
+  "current_scope": "Signed spectral energy: linear-in-order unmatched multiplicity, mixed leave triangle density, exact finite regular threshold. Full root open.",
   "most_recent_pinned_check": {
-    "run": 49012172972,
-    "job": 150753822288,
-    "source": "regular/SignedFifthMoments.lean",
-    "source_sha256": "d4b0742052c5d836a233a9fbdcf1cfdd33a2ff75526272b7532b9cba589cba4c",
-    "declarations": 7,
+    "run": 49018112290,
+    "job": 150772967750,
+    "source": "regular/SignedSpectralEnergy.lean",
+    "source_sha256": "ff746eb4c02e302d1900ac07f08b8bd45d84c6744dfc65e280512122cef283bc",
+    "declarations": 8,
     "status": "success",
-    "receipt": "verification/g25/signed-fifth-and-original-receipts.json"
+    "receipt": "verification/g25/signed-energy-and-original-receipts.json"
   },
   "publication_reconciliation_latest": {
     "h2": {
@@ -3446,15 +3467,15 @@
       "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "credit": "Cameron-Lyons",
-      "current_matches": "last observed prior run; current byte read 429; immutable landing metadata and attribution reconfirmed"
+      "current_matches": true
     },
     "w103_pr328": {
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a",
       "dependency": 36648
     },
-    "root_canonical": "Public exact statement remains open; canonical proof read 429; PR search found only existing reductions and hypotheses, no root PR. No filing.",
-    "signed_endpoints": "Both signed API endpoints rechecked and inaccessible; public target still open; W121 owner compile failed, archive successful and independent compile successful. No new publication submission.",
+    "root_canonical": "Exact canonical path returned 404; public problem remains open as of 2026-12-12. No filing.",
+    "signed_endpoints": "Both original signed endpoints inaccessible. Current H2/H3 proof contents match immutable landings and exact credit receipt lines rechecked: 36646 tharunekam and replacement 50306 Cameron-Lyons, no duplicate submission. W121 owner failure/archive success and independent compile success read-only.",
     "w121": {
       "owner_run": 47718911940,
       "compile": "failure",
@@ -3898,6 +3919,15 @@
       "source_sha256": "ea025cc73d9977addc545489ca9ad4b013263185f666255d1dbfccf66f5cbc70",
       "initial_failed_run": 48970618539,
       "original_ten_revalidated": true
+    },
+    "g25_signed_spectral_energy": {
+      "run": 49018112290,
+      "job": 150772967750,
+      "source": "regular/SignedSpectralEnergy.lean",
+      "source_sha256": "ff746eb4c02e302d1900ac07f08b8bd45d84c6744dfc65e280512122cef283bc",
+      "declarations": 8,
+      "status": "success",
+      "receipt": "verification/g25/signed-energy-and-original-receipts.json"
     }
   },
   "lean": {},
@@ -4751,6 +4781,22 @@
       "passed": true,
       "repeat_byte_identical": true,
       "current_immutable_archive_matches": true
+    }
+  },
+  "computational_audits": {
+    "g25_signed_spectral_energy": {
+      "graphs": 208,
+      "irregular": 189,
+      "leave_neighborhood_bounds": 2130,
+      "regular_ledgers": 12,
+      "exact_support_checks": 12,
+      "nontrivial_pair_cancellation": 4,
+      "actual_band_control_executions": 6,
+      "finite_threshold_checks": 5151,
+      "passed": true,
+      "repeat_byte_identical": true,
+      "archive_blob_match": true,
+      "scope": "One band control repeated (disjoint union of two triangles); 5 distinct band examples. No large nearest-band realization. Integer matrices and exact rational polynomial factoring; scalar cap checks are not graph realizations."
     }
   }
 }
