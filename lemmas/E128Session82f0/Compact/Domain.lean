@@ -124,12 +124,18 @@ private theorem d1Set_mass (r : Fin 20) (w : X → ℝ) :
       ∑ i : V, if d1Set r i then donorPick w i else 0 := by
   rw [Fin.sum_univ_succ, d1Set_zero]
   simp [d1Set, donorPick, Fin.succ]
+  apply Finset.sum_congr rfl
+  intro i _
+  rfl
 
 private theorem d1Heavy_mass (w : X → ℝ) :
     (∑ j, if W9061604VegaDonors.selected (3 : Fin 4) j then w j else 0) =
       ∑ i : V, if d1Heavy i then donorPick w i else 0 := by
   rw [Fin.sum_univ_succ, d1Heavy_zero]
   simp [d1Heavy, donorPick, Fin.succ]
+  apply Finset.sum_congr rfl
+  intro i _
+  rfl
 
 private theorem lin_bool (b : V → Bool) (w : W) :
     lin (fun i => if b i then 1 else 0) w = ∑ i, if b i then w i else 0 := by
