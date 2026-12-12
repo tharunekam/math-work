@@ -1,0 +1,35 @@
+# Mixed shared-row / complementary-row CRT masks: pinned switch budget
+
+Research only; no root proof. New scoped run lts-w32-20261212t013803z-switch-budget, based on branch head 3115d2a975b82ba5d7d17db055228e0358b65a93. The live root is owned by generation 142 (lts-w32-20261212t005010z, expiry 02:36 UTC). No claim or shared aggregate edit.
+
+## Construction
+
+Take pairwise coprime odd moduli p_i >= 3, Q=product p_i, w_i=Q/p_i. At a row of type P, A digits (0,0),(1,1) and B digits (1,0),(0,1); type M reverses these roles. At common rows X or Y both use respectively (0,0),(1,0) or (0,0),(0,1). Actual endpoints are sums of w_i times digits. Restrict each color to arbitrary binary masks. At least one complementary row (P or M) ensures disjointness by reduction modulo its p_i, and each color's word map is injective. All local mixed displacements are zero or signed coordinate unit vectors. Common rows may be active or zero depending on the pair. In particular the designated rational divisors of the squared norm are exactly the zero rows. Reduction modulo p_i distinguishes active rows since D mod p_i is either 0 or w_i^2 (a unit). The normalized coordinate radius is at most sqrt(2) sum 1/p_i. For split primes, blocks [X_j,2X_j] separated sufficiently rapidly have sum log(p)/p asymptotic to (log 2)/2 per block by the prime number theorem in arithmetic progressions, whereas sum 1/p can be made arbitrarily small by taking X_j sufficiently large. The construction allows both colors to use all rows, and every common row has pair-dependent zero support in full masks.
+
+## Pinned switching theorem
+
+Fix either pin a. Suppose two distinct targets b,b' give the same squared distance D. Let C be the complementary rows, T the active common rows, and S the rows where b,b' differ. Equality of D modulo each p_i recovers the support L=C union T; since a is fixed, b and b' agree in every common row. Thus nonempty S is a subset of C, and every changed row switches between the two coordinate axes. Every unchanged active row has identical signed local displacement. Write P_I=product of p_i over I and R_C=sum_{i in C}1/p_i.
+
+Let (x,y)=a-b, (x',y')=a-b'. At an unchanged active x-axis row i, both y,y' are divisible by p_i; x+x' is a unit modulo p_i because it equals +/-2 w_i there. Equal norms give (x-x')(x+x')=(y'-y)(y'+y), so p_i^2 divides x-x'. Likewise unchanged active y-axis rows give p_i^2 | y-y'. This is valid also for odd composite pairwise coprime moduli. Set V=(x-x',y-y')/(Q/P_S), an integer pair. Both coordinates of V are nonzero: reduction modulo any p_s with s in S gives a signed unit times P_S/p_s in each coordinate. Each absolute coordinate is <= P_S sum_{s in S}1/p_s <= P_S R_C, since a switched local coordinate changes by exactly one. With U_x,U_y the unchanged active rows of each axis, coprimality and the square divisibility imply P_{U_x}|V_x and P_{U_y}|V_y. Consequently
+
+    P_L <= R_C^2 P_S^3.                                  (1)
+
+This is an actual equal-pinned-distance constraint, not a bound on an upper-envelope palette. In particular if R_C<1, the log-weight of S exceeds one third of the log-weight of C union T. If P_T>R_C^2 P_C^2, no such pair exists: the entire fiber is singleton.
+
+## Weighted Plotkin bound and full-mask obstruction
+
+For a fiber of size f, shared support T is fixed. Its targets form binary words on C. Each unordered pair has weighted Hamming distance w(S)=log P_S. In each row i, the number of differing unordered pairs is k_i(f-k_i)<=f^2/4. Thus the sum of weighted distances is <= f^2 w(C)/4. If w(S)>=(1/2+eta)w(C) for each pair, then f<= (1+2eta)/(2eta), by comparing f(f-1)/2 lower contributions to the upper bound. Equivalently multiplying (1) over unordered pairs gives the exact inequality
+    (P_L/R_C^2)^(f(f-1)/2) <= P_C^(3 floor(f^2/4)).
+If R_C<1 and w(T)>=(1/2+3eta)w(C), the required distance hypothesis follows. For example P_T>=P_C implies f<=4. For arbitrary masks, if at least rho n^2 mixed edges have this support condition, some pin has at least rho n such targets, and the complete palette satisfies K>=rho n/f_max. This excludes any fixed positive rho,eta on a family satisfying the support condition. For full binary masks, if total common weight is >=(1+6eta)w(C), complementing all common bits pairs active subsets of complementary weights, so at least half the targets of every pin meet the condition. This excludes these full masks at the root scale even with separated growing prime blocks and genuinely pair-dependent divisors.
+
+## Complementary orientation projection
+
+For type P, fixing either pin makes one of x+y,x-y invariant under its target bit (for a pin in A, x+y is invariant; pin in B, x-y). Type M reverses the invariant. Fixing the common support fixes the entire common-row displacement. If two equal-distance targets differ only in one type, their vectors have the same invariant linear coordinate, so are either identical or reflections across the corresponding diagonal: (x,y)->(y,x) or (x,y)->(-y,-x). Identical vectors imply identical targets. Either reflection swaps the active axis at every active row by modular reduction. Therefore it cannot occur with any unchanged active row. With both P and M nonempty, a collision must switch at least one row of each type. Projection of any pinned fiber to either type is injective, hence f<=2^min(|P|,|M|). With a single type, f<=2 and f=1 whenever T is nonempty. This is independent of the weighted condition (and handles tiny weights). The pinned projection arguments use displacements, not formal support counts.
+
+## Exact computation
+
+Run switch_experiment.js under Node. It computes complete mixed distance palettes, every pin from both colors, actual norm residues, every equal-pinned-distance pair and its exact inequality (1) by clearing denominators, and all unchanged-row p_i^2 divisibilities. Also computes 48 deterministic code-mask trials at matched moduli and cardinality. The finite search is not a global optimum certificate. Selected and control masks need not match endpoint radii; recorded actual radii and gcd are available. All code masks have all coordinate bits variable (rank-two check code with no unit dual word in the search). The arithmetic uses BigInt throughout geometry. See result.json. The small masks do not solve the root; lower bounds concern this restricted digit construction.
+
+## Review and limitations
+
+Proof review: oddness is needed for x+x' to be invertible; local row residues are units because moduli are pairwise coprime; changed target rows give BOTH nonzero V coordinates even if global cancellation is attempted. Reflection obstruction holds for either color pin, with invariant reversed. Plotkin uses unordered pairs, not ordered. The asymptotic weighted-mass argument is a standard application of PNT in the 1 mod 4 progression, not a new checked analytic theorem. Code masks and primes chosen by worker; finite search does not establish optimality. No root publication, no checker acceptance for this new extension. Lean interfaces are candidates, not compiled by this helper.
