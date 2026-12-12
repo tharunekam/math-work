@@ -13,11 +13,16 @@ theorem leaf3_mass_eq (w : W) : mass w = E128Session82f0.QPrototype.mass w := by
   norm_num [mass, E128Session82f0.QPrototype.mass, Fin.sum_univ_succ, Fin.succ]; ring1!
 
 theorem leaf3_energy_eq (w : W) : energy leaf3Graph w = E128Session82f0.QPrototype.energy w := by
-  norm_num [energy, quad, leaf3Graph, leaf3Adj, tab, E128Session82f0.QPrototype.energy, Fin.sum_univ_succ, Fin.succ, Fin.val_zero, Fin.val_one]; ring1!
+  simp [energy, quad, leaf3Graph, leaf3Adj, tab, Fin.sum_univ_succ]
+  unfold E128Session82f0.QPrototype.energy
+  ring1!
 
 theorem leaf3_normal_eq (r : Fin 28) (w : W) :
     lin (leaf3System.normal r) w = 40 * sourceFacet r w := by
-  fin_cases r <;> norm_num [sourceFacet, leaf3System, LinearSystem.normal, affine40, tab, lin, mass, E128Session82f0.QPrototype.mass, Fin.sum_univ_succ, Fin.succ, Fin.val_zero, Fin.val_one, E128Session82f0.QPrototype.f0, E128Session82f0.QPrototype.f1, E128Session82f0.QPrototype.f2, E128Session82f0.QPrototype.f3, E128Session82f0.QPrototype.f4, E128Session82f0.QPrototype.f5, E128Session82f0.QPrototype.f6, E128Session82f0.QPrototype.f7, E128Session82f0.QPrototype.f8, E128Session82f0.QPrototype.f9, E128Session82f0.QPrototype.f10, E128Session82f0.QPrototype.f11, E128Session82f0.QPrototype.f12, E128Session82f0.QPrototype.f13, E128Session82f0.QPrototype.f14, E128Session82f0.QPrototype.f15, E128Session82f0.QPrototype.f16, E128Session82f0.QPrototype.f17, E128Session82f0.QPrototype.f18, E128Session82f0.QPrototype.f19, E128Session82f0.QPrototype.f20, E128Session82f0.QPrototype.path0, E128Session82f0.QPrototype.path1, E128Session82f0.QPrototype.path2, E128Session82f0.QPrototype.path3, E128Session82f0.QPrototype.path4, E128Session82f0.QPrototype.path5, E128Session82f0.QPrototype.path6] <;> ring1!
+  fin_cases r <;>
+    simp [sourceFacet, leaf3System, LinearSystem.normal, affine40, tab, lin, Fin.sum_univ_succ] <;>
+    norm_num [E128Session82f0.QPrototype.mass, E128Session82f0.QPrototype.f0, E128Session82f0.QPrototype.f1, E128Session82f0.QPrototype.f2, E128Session82f0.QPrototype.f3, E128Session82f0.QPrototype.f4, E128Session82f0.QPrototype.f5, E128Session82f0.QPrototype.f6, E128Session82f0.QPrototype.f7, E128Session82f0.QPrototype.f8, E128Session82f0.QPrototype.f9, E128Session82f0.QPrototype.f10, E128Session82f0.QPrototype.f11, E128Session82f0.QPrototype.f12, E128Session82f0.QPrototype.f13, E128Session82f0.QPrototype.f14, E128Session82f0.QPrototype.f15, E128Session82f0.QPrototype.f16, E128Session82f0.QPrototype.f17, E128Session82f0.QPrototype.f18, E128Session82f0.QPrototype.f19, E128Session82f0.QPrototype.f20, E128Session82f0.QPrototype.path0, E128Session82f0.QPrototype.path1, E128Session82f0.QPrototype.path2, E128Session82f0.QPrototype.path3, E128Session82f0.QPrototype.path4, E128Session82f0.QPrototype.path5, E128Session82f0.QPrototype.path6] <;>
+    ring1!
 
 theorem leaf3 (w : W) (hw : ∀ i, 0 ≤ w i)
     (h13 : 0 ≤ E128Session82f0.QPrototype.f0 w)
