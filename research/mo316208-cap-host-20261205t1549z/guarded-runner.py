@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="944490f27e5f0cf6eceb401ee1a84d26ee269d52"
+BASE="6dde022545d5453f9ca5be0a76d69ed3ca2437bd"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261211-c88-50/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261211-c88-mitm-51/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261211-c88-mitm-51-schema-repair"
+RUN="mo316208-cap-auto-20261211-c96-mitm-52"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -79,11 +79,12 @@ def guard(ops,legacy,now,claim):
             raise RuntimeError("Overlapping same-host continuation")
         if not any(w["id"]==48887260297 and w["head_sha"]=="2ec441866343ab0cf8c630960c1ac37d25a00d2a" and w["status"]=="completed" and w["conclusion"]=="failure" for w in own_runs):raise RuntimeError("Failed preflight terminal evidence changed")
         if not any(w["id"]==48877270397 and w["head_sha"]=="5991e8e166296dd137f5949f1b2901ab48d356f5" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Predecessor terminal evidence changed")
+        if not any(w["id"]==48896033364 and w["head_sha"]=="6a26d447979f82a197aa7f6addb78f4b948830e6" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("C88 exact successor terminal evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=50 or record["run_id"]!="mo316208-cap-auto-20261211-c88-50" or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=51 or record["run_id"]!="mo316208-cap-auto-20261211-c88-mitm-51-schema-repair" or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -642,7 +643,28 @@ with tempfile.TemporaryDirectory() as work:
     assert sha((latest50/"guarded-runner.py").read_bytes())==prev50["source_sha256"]
     for suffix,key in ((".pb","model_sha256"),(".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256")):
         assert sha(stem50.with_suffix(suffix).read_bytes())==prev50[key]
-    solver_tag="C88 balanced exact meet-in-the-middle full pole catalogue and bitset degree/physical cover"
+    # Reconcile the last complete C88 result and all immutable inputs before new work.
+    latest51=root/"cap-search"/"successor-20261211-c88-mitm-51"
+    last51=json.loads((latest51/"results.json").read_text())
+    assert isinstance(last51,list) and len(last51)==1
+    prev51=last51[0]
+    assert prev51==json.loads((latest51/"unfixed-C88-core5-full-catalogue-cover.receipt.json").read_text())
+    assert (prev51["C"],prev51["core_id"],prev51["status"],prev51["nonempty_rows"],prev51["leaves"])==(88,5,"EXHAUSTED",54415,0)
+    assert not prev51["exact_upper_verified"] and not prev51["cap_full_replay"] and not prev51["formal_exclusion"]
+    for rel,h in json.loads((latest51/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest51/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h, ("Previously reconciled frozen input changed",rel)
+    assert sha((latest51/"complete-neutral-rows.json").read_bytes())==prev51["complete_catalogue_sha256"]
+    # C96 was only a diagnostic CP-SAT UNKNOWN. Reuse its frozen model
+    # and replay necessary arithmetic support, not the diagnostic cuts.
+    stem96=latest44/"unfixed-C96-core5"
+    assert (prev44["C"],prev44["shift"],prev44["sink"],prev44["core_id"],prev44["mask"])==(96,20,30,5,0)
+    assert (prev44["initial_arcs"],prev44["retained_arcs"],prev44["channel_poles"],prev44["channel_rows"],prev44["fallback_poles"])==(5856,2229,138,16230,23)
+    for suffix,key in ((".model.json","model_description_sha256"),(".pruning.json","pruning_sha256"),(".row-channels.json","channel_sha256")):
+        assert sha(stem96.with_suffix(suffix).read_bytes())==prev44[key]
+    solver_tag="C96 balanced exact meet-in-the-middle full pole catalogue and bitset degree/physical cover"
     actual_receipts=0
     for rel,hsh in deps.items():
         p=research/rel
@@ -653,7 +675,7 @@ with tempfile.TemporaryDirectory() as work:
             for rec in objects(json.loads(raw)):
                 assert rec.get("solver")!=solver_tag, ("historical exact-catalogue algorithm overlap",rel)
                 assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-    assert actual_receipts==210, ("Receipt census changed",actual_receipts)
+    assert actual_receipts==212, ("Receipt census changed",actual_receipts)
     print("ACTUAL_RECEIPTS_RECONCILED="+str(actual_receipts),flush=True)
     import collections, fractions, itertools, math, random
     sys.path.insert(0,str(root/"cap-search"))
@@ -661,7 +683,7 @@ with tempfile.TemporaryDirectory() as work:
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261211-c88-mitm-51"
+        out=root/"cap-search"/"successor-20261211-c96-mitm-52"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -732,7 +754,7 @@ with tempfile.TemporaryDirectory() as work:
                 for ll in matches:
                     tick()
                     outrows.append(tuple(sorted(ll+rr)))
-                    if len(outrows)>250000:raise Budget("single-pole row budget")
+                    if len(outrows)>500000:raise Budget("single-pole row budget")
             assert len(outrows)==len(set(outrows)) and () in outrows
             for row in outrows:
                 tick()
@@ -743,15 +765,22 @@ with tempfile.TemporaryDirectory() as work:
             # Bitset incidence avoids quadratic Python set storage.
             keys=sorted({(0,a) for a in tails}|{(1,b) for b in heads})
             cols={k:i for i,k in enumerate(keys)}
-            inc=[0]*len(keys); pole_inc=collections.defaultdict(int)
+            # Build incidence in byte arrays to avoid quadratic copying of growing Python integers.
+            width=(len(rows)+7)//8
+            ib=[bytearray(width) for _ in keys]; pb={}
             slots=[]; row_cols=[]
             for i,(S,es) in enumerate(rows):
                 k={(0,a) for a,b in es}|{(1,b) for a,b in es}
                 assert es and len(k)==2*len(es) and all(c in cols for c in k)
                 ids=tuple(sorted(cols[c] for c in k)); row_cols.append(ids)
-                slots.append(sum(1<<c for c in ids)); bit=1<<i
-                for c in ids:inc[c]|=bit
-                pole_inc[S]|=bit
+                slots.append(sum(1<<c for c in ids)); j,offset=divmod(i,8); bit=1<<offset
+                for c in ids:ib[c][j]|=bit
+                if S not in pb:pb[S]=bytearray(width)
+                pb[S][j]|=bit
+                if i%2048==0:heartbeat()
+            inc=[int.from_bytes(b,"little") for b in ib]
+            pole_inc={S:int.from_bytes(b,"little") for S,b in pb.items()}
+            del ib,pb
             count=collections.Counter(nodes=0,zero_columns=0,cycle_rejections=0,leaves=0,max_depth=0)
             trace=hashlib.sha256();start=monotonic();deadline=start+seconds
             def visit(todo,available,nxt,path):
@@ -826,22 +855,22 @@ with tempfile.TemporaryDirectory() as work:
             controls["cover_instances"]+=1
         write(out/"controls.json",controls)
         renew_if_due()
-        dest=out/"unfixed-C88-core5-full-catalogue-cover"
-        info=dict(C=88,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,prior_diagnostic_model_sha256=prev50["model_sha256"])
+        dest=out/"unfixed-C96-core5-full-catalogue-cover"
+        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,prior_diagnostic_model_sha256=prev44["model_sha256"])
         t0=monotonic();stage="geometry"
         try:
-            comp,nc,starts,ends,outs,ins=phys.free_chains(88,20,30,5)
+            comp,nc,starts,ends,outs,ins=phys.free_chains(96,20,30,5)
             rt,rh=sorted(outs),sorted(ins)
-            assert len(rt)==len(rh)==69 and nc==74
+            assert len(rt)==len(rh)==77 and nc==82
             assert len({comp[a] for a in rt})==len(rt) and len({comp[b] for b in rh})==len(rh)
             raw_arcs=sorted((a,b) for a in rt for b in rh if a!=b and comp[a]!=comp[b])
-            assert len(raw_arcs)==4696
-            desc=json.loads(stem50.with_suffix(".model.json").read_text())
+            assert len(raw_arcs)==5856
+            desc=json.loads(stem96.with_suffix(".model.json").read_text())
             restored={tuple(k) if type(k) is list else k:v for k,v in desc["components"]}
             assert desc["fixed"]==[] and restored==comp and desc["starts"]==starts and desc["ends"]==ends
             assert desc["residual_tails"]==rt and desc["residual_heads"]==rh
             stage="independent_pruning_replay"
-            proof=json.loads(stem50.with_suffix(".pruning.json").read_text())
+            proof=json.loads(stem96.with_suffix(".pruning.json").read_text())
             groups=collections.defaultdict(set)
             for e in raw_arcs:groups[sum(e)].add(e)
             span_checks=modular_checks=0
@@ -874,11 +903,11 @@ with tempfile.TemporaryDirectory() as work:
                 renew_if_due()
             arcs=sorted(e for es in groups.values() for e in es)
             assert arcs==[tuple(e) for e in desc["arcs"]]
-            assert len(arcs)==1649 and span_checks==1244 and modular_checks==1191
-            audit=dict(raw_arcs=len(raw_arcs),retained_arcs=len(arcs),span_checks=span_checks,modular_orientation_checks=modular_checks,prior_pruning_sha256=prev50["pruning_sha256"],model_description_sha256=prev50["model_description_sha256"],component_map_checked=True)
+            assert len(arcs)==2229 and span_checks==1449 and modular_checks==1421
+            audit=dict(raw_arcs=len(raw_arcs),retained_arcs=len(arcs),span_checks=span_checks,modular_orientation_checks=modular_checks,prior_pruning_sha256=prev44["pruning_sha256"],model_description_sha256=prev44["model_description_sha256"],component_map_checked=True)
             write(out/"pruning-replay.json",audit);info.update(audit)
             stage="mitm_relaxed_catalogue"
-            cats={};stats=[];catalogue_deadline=monotonic()+240
+            cats={};stats=[];catalogue_deadline=monotonic()+300
             for S,es in sorted(groups.items()):
                 if not es:continue
                 if monotonic()>=catalogue_deadline:raise Budget("global catalogue budget")
@@ -886,14 +915,17 @@ with tempfile.TemporaryDirectory() as work:
                 cats[S]=rs
                 stats.append(dict(S=S,arcs=len(es),enumeration_nodes=nodes,arithmetic_prunes=pruned,neutral_rows=len(rs)))
                 write(out/"per-pole-progress.json",stats)
-                if sum(map(len,cats.values()))>250000:raise Budget("global catalogue row budget")
+                if sum(map(len,cats.values()))>500000:raise Budget("global catalogue row budget")
                 renew_if_due()
             rows=[(S,es) for S in sorted(cats) for es in cats[S] if es]
-            forest_rows=[(S,es) for S,es in rows if extend({},[(comp[a],comp[b]) for a,b in es]) is not None]
+            forest_rows=[]
+            for i,(S,es) in enumerate(rows):
+                if extend({},[(comp[a],comp[b]) for a,b in es]) is not None:forest_rows.append((S,es))
+                if i%2048==0:renew_if_due()
             # Independently bind every old channel row to the larger complete
-            # catalogue. The three unchannelled poles must be enumerated too.
-            prior=json.loads(stem50.with_suffix(".row-channels.json").read_text())
-            assert len(prior)==prev50["channel_poles"]
+            # catalogue. All 23 unchannelled poles must be enumerated too.
+            prior=json.loads(stem96.with_suffix(".row-channels.json").read_text())
+            assert len(prior)==prev44["channel_poles"]
             seen=set(); old_count=0
             for entry in prior:
                 S=entry["S"];assert S not in seen and S in cats;seen.add(S)
@@ -904,14 +936,22 @@ with tempfile.TemporaryDirectory() as work:
                     es=tuple(sorted(arcs[i] for i in rr))
                     assert es in exact, ("invalid prior pole row",S,rr)
                     old_count+=1
-            assert old_count==prev50["channel_rows"]
+            assert old_count==prev44["channel_rows"]
             missing=sorted(set(cats)-seen)
-            assert len(missing)==3
+            assert len(missing)==23
             catalogue=out/"complete-neutral-rows.json"
-            write(catalogue,dict(rows=rows,per_pole=stats,residual_tails=rt,residual_heads=rh,component_pairs=[[a,comp[a]] for a in sorted(outs|ins)],scope="all nonempty neutral rows after independently replayed necessary arithmetic filtering; includes cycles except antiparallel pairs"))
+            # Compact streaming JSON keeps large exact catalogues below avoidable memory peaks.
+            with catalogue.open("w") as f:
+                f.write('{"rows":[')
+                for i,row in enumerate(rows):
+                    if i:f.write(",")
+                    f.write(json.dumps(row,separators=(",",":")))
+                    if i%2048==0:renew_if_due()
+                meta=dict(per_pole=stats,residual_tails=rt,residual_heads=rh,component_pairs=[[a,comp[a]] for a in sorted(outs|ins)],scope="all nonempty neutral rows after independently replayed necessary arithmetic filtering; includes cycles except antiparallel pairs")
+                f.write("],"+json.dumps(meta,separators=(",",":"))[1:]+chr(10))
             info.update(channel_poles=len(cats),nonempty_rows=len(rows),complete_catalogue_sha256=sha(catalogue.read_bytes()),prior_channel_rows_checked=old_count,prior_fallback_poles=missing,prior_fallback_neutral_rows={str(S):len(cats[S]) for S in missing},acyclic_rows=len(forest_rows),additional_cyclic_rows=len(rows)-len(forest_rows),total_neutral_rows_including_empty=sum(map(len,cats.values())),catalogue_nodes=sum(x["enumeration_nodes"] for x in stats))
             stage="relaxed_bitset_degree_cover"
-            outcome=cover(rows,rt,rh,comp,240,renew_if_due)
+            outcome=cover(rows,rt,rh,comp,180,renew_if_due)
             write(out/"relaxed-degree-traversal.json",outcome)
             info["relaxed_degree_only"]=outcome
             info.update(outcome)
@@ -949,11 +989,11 @@ with tempfile.TemporaryDirectory() as work:
         write(dest.with_suffix(".receipt.json"),info)
         write(out/"results.json",[info])
         print("RESULT="+json.dumps(info),flush=True)
-        state["latest_full_catalogue_C88_results"]="cap-search/successor-20261211-c88-mitm-51/results.json"
+        state["latest_full_catalogue_C96_results"]="cap-search/successor-20261211-c96-mitm-52/results.json"
         state["upper_cap_found"]=info["exact_upper_verified"]
-        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Review C88 complete catalogue and degree/forest traversal. An exhausted exact search requires external review; a budget or error proves nothing. Pursue a distinct construction if incomplete.")
+        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Review C96 complete catalogue and degree/forest traversal. An exhausted exact search requires external review; a budget or error proves nothing. Pursue a distinct construction if incomplete.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# C88 complete arbitrary-precision pole catalogue and bitset cover\n\nAll 210 actual candidate receipt and result files are reconciled from frozen Git bytes. Generation 50 reported UNKNOWN with three unchannelled poles. This distinct exact algorithm independently replays the necessary p-adic and modular deletions and enumerates every signed neutral row by balanced meet-in-the-middle integer sums, including all three fallback poles. It validates every prior channel row and searches primary directed slots with at-most-one row per pole. The relaxed cover includes individual cyclic rows except antiparallel pairs; any relaxed solution or budget triggers physical forest search. Candidate promotion requires the unchanged independent exact rational and 48-path replays. No formal exclusion, external review or canonical theorem is asserted.\n\n"+json.dumps(dict(controls=controls,result=info),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# C96 exact full pole catalogue and bitset degree/physical cover\n\nAll 212 actual candidate receipt and result files are reconciled from frozen Git bytes. The C88 relaxed cover exhausted, with no new formal exclusion claimed. At C96/core5/translation20/sink30, generation 44 reported diagnostic UNKNOWN with 23 unchannelled poles. This successor uses exact signed-span meet-in-the-middle enumeration after independently replaying 1449 p-adic and 1421 modular orientation checks; the frozen model has 2229 retained arcs and 77 slots on each shore. Incidence bitsets are assembled by byte arrays, and the complete catalogue is streamed as compact JSON. The largest balanced half-product from the actual C96 model is 279936, with total 1092965 half choices over 161 poles. The catalogue is bounded at 500000 rows and 300 seconds, the relaxed search at 180 seconds, and the physical search at 240 seconds. Budget exhaustion is not an exclusion. Any positive cap requires independent exact rational verification, all 48 actual full paths, Q orbit predicates and the official checker. No external review or formal exclusion is asserted.\n\n"+json.dumps(dict(controls=controls,result=info),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -975,7 +1015,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Reconstruct complete C88 neutral catalogue including three fallback poles by balanced exact MITM and search degree cover")
+        git(research,"commit","-q","-m","Enumerate C96 exact neutral catalogue including 23 fallback poles with efficient incidence bitsets")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
