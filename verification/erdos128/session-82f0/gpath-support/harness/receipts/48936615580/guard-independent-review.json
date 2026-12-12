@@ -1,0 +1,99 @@
+{
+  "activation_of_failed_run": "bbc22938dd9bea054cab8d66506e3191511c291d",
+  "all_guard_statements_tables_endpoint_and_final_support_conclusion_byte_identical": true,
+  "diagnostic": {
+    "bytes": 254,
+    "git_blob": "446395b7be9499bad3e5e508ad0eb534cbee6db6",
+    "path": "/workspace/scratch/91ecf0fdc17d/upstream-audit-82f0/session-82f0/gpath-run-48934951320/raw/e128-gpath-verification/0030-compile-E128Expected82f0.stdout",
+    "sha256": "986d1841a5e7445c3ff950dde15b22bde14a64a6a6007d482f7d11bc971abf12",
+    "text": "E128Expected82f0.lean:72:2: error: failed to synthesize\n  Decidable (\u2200 (i j : Fin 11), E128Session82f0.GPathSupport.rel i j \u2194 originalRel i j)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n"
+  },
+  "donor_extreme_and_support_premise_preserved": true,
+  "exact_diff": {
+    "bytes": 289,
+    "git_blob": "c64bfa52a7937dd33fbf44567db619cbc7f16fec",
+    "sha256": "4c7bf867c2e0d7f4f8e9a40a420079b79db4fa2616499b8502d617188f8519ee"
+  },
+  "exact_only_change": "Add unfold originalRel immediately before unchanged decide +kernel in relation_exact_type. Removing this one line recovers every original guard byte.",
+  "failed_run_id": 48934951320,
+  "kind": "INDEPENDENT_GPATH_GUARD_ONLY_REPAIR_REVIEW",
+  "lead_authenticated_failure": {
+    "bytes": 47418,
+    "fresh_kernel_prefix": 6,
+    "git_blob": "ed7984ff9522ede8d8a55e86a3b20236ec1444bb",
+    "literal_guard_compile_failed": true,
+    "named_axiom_gate_not_reached": true,
+    "path": "/workspace/scratch/91ecf0fdc17d/upstream-audit-82f0/session-82f0/gpath-run-48934951320/authenticated-failure.json",
+    "sha256": "f6cb5dee19042d50902f588d028f305f1bd73ac27d56da3b3f2f5a8571a7101b",
+    "strict_compile_prefix": 6
+  },
+  "new_lean_acceptance": false,
+  "observed_utc": "2026-12-12T05:19:06.364071+00:00",
+  "ordinary_decide_plus_kernel_preserved": true,
+  "original_guard": {
+    "bytes": 4828,
+    "git_blob": "d5ff5a2edd14e26258602e4a2ec0b1840446c74d",
+    "sha256": "d383959fe0069df90ec35a3a384779907d44f92274578d79c2873e1d6db026f3"
+  },
+  "original_request": {
+    "bytes": 11472,
+    "git_blob": "3dd909827e5ae055837ce56afecf5478d59055eb",
+    "path": "verification/erdos128/session-82f0/gpath-support/harness/requests/gpath14-original-endpoint.json",
+    "sha256": "7a8f8f13c96d8a4c93a720a95aa180287350c5288ea2718d69e47d289a862dfd"
+  },
+  "reasoning": "originalRel is an ordinary local definition of a finite Boolean equality. Explicit definitional unfolding exposes that equality to Decidable synthesis while leaving the finite proposition and ordinary kernel decision unchanged. No premises, goal clauses, axioms, check flags or source modules are removed.",
+  "registered_stock_verdict": null,
+  "repaired_guard": {
+    "bytes": 4849,
+    "git_blob": "8f6d7a44aa7e570395e180ce6ee816b5f2c42754",
+    "sha256": "7daf359f47f596a28e26fd6418489be55824f8d37fd36972be93b9af0b78553f"
+  },
+  "review_boundary": "Source delta and frozen request/source byte bindings independently checked. Existing full ZIP authentication is referenced from the lead reader, not repeated. No reader, Lean, workflow, or proof source was executed or modified. Root owns retry request review.",
+  "session_id": "sess-20261211-2255-82f0",
+  "six_source_bindings_verified_unchanged": [
+    {
+      "bytes": 5002,
+      "git_blob": "b3b981a118fb65174c65bd515a10f77531fbcdef",
+      "module": "Interpolation",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/Interpolation.lean",
+      "sha256": "8ae7eb6267b9283f69f35ee7a67e28c09682b2a2d76b816aef8046916fe05992"
+    },
+    {
+      "bytes": 15335,
+      "git_blob": "54174baa96d7350e1211bd735a4ec250c4d03a22",
+      "module": "W160Mask",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/W160Mask.lean",
+      "sha256": "492602662f06ffc522a258291f1d08c9c26321271801fb4239c9ccc7222d0131"
+    },
+    {
+      "bytes": 4359,
+      "git_blob": "ebd5533934c53532973a9373b319ea2e463e313f",
+      "module": "SupportLift",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/SupportLift.lean",
+      "sha256": "5fda7cf5fa8bbaa9d50169a65abb4fbb8d17e4f7c1704c1ebb7a516a0d2ea5fd"
+    },
+    {
+      "bytes": 7214,
+      "git_blob": "c0c69589260cf16e19b7424a9a172922a684af48",
+      "module": "E128Session82f0.GPathSupport.Defs",
+      "path": "lemmas/E128Session82f0/GPathSupport/Defs.lean",
+      "sha256": "a22c81e0bf03210692919e28196fa33dc44336913680d00b33c8c5c5b36750ec"
+    },
+    {
+      "bytes": 2400,
+      "git_blob": "9074c46066ec87d4362d8f51bbe0bc6ee6f94153",
+      "module": "E128Session82f0.GPathSupport.Maps",
+      "path": "lemmas/E128Session82f0/GPathSupport/Maps.lean",
+      "sha256": "f9cdec041d71fe8e6132804e99740b6dd7d36878b5d1a2f4a2d067de16a725e1"
+    },
+    {
+      "bytes": 5486,
+      "git_blob": "78b29725597216d41838c0e8453c9d937bd16fed",
+      "module": "E128Session82f0.GPathSupport.Bridge",
+      "path": "lemmas/E128Session82f0/GPathSupport/Bridge.lean",
+      "sha256": "c3977ba0e9b4abe608a1359453936bdd0b44027fc3ec222bd0a5abd61dafa4df"
+    }
+  ],
+  "source_commit": "7e89c2cacb1c108177033bd7a75f654e7ec7ed4a",
+  "status": "APPROVED_FOR_SAME_CONTRACT_STRICT_RETRY_NO_NEW_ACCEPTANCE"
+}
