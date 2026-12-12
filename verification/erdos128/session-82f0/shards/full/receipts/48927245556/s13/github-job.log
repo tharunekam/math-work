@@ -1,0 +1,608 @@
+﻿2026-12-12T03:49:17.2941945Z Current runner version: '2.338.2'
+2026-12-12T03:49:17.2972609Z ##[group]Runner Image Provisioner
+2026-12-12T03:49:17.2973535Z Hosted Compute Agent
+2026-12-12T03:49:17.2974255Z Version: 20261111.635
+2026-12-12T03:49:17.2974886Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T03:49:17.2976046Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T03:49:17.2976770Z Worker ID: {d6826fa3-28ce-44cc-862e-ad9bc967e5ff}
+2026-12-12T03:49:17.2977786Z Region: eastus2
+2026-12-12T03:49:17.2978381Z Cloud: Azure
+2026-12-12T03:49:17.2978961Z ##[endgroup]
+2026-12-12T03:49:17.2980353Z ##[group]Operating System
+2026-12-12T03:49:17.2980998Z Ubuntu
+2026-12-12T03:49:17.2981540Z 26.04.1
+2026-12-12T03:49:17.2982107Z LTS
+2026-12-12T03:49:17.2982611Z ##[endgroup]
+2026-12-12T03:49:17.2983136Z ##[group]Runner Image
+2026-12-12T03:49:17.2984172Z Image: ubuntu-26.04
+2026-12-12T03:49:17.2984769Z Version: 20261129.15.1
+2026-12-12T03:49:17.2986104Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-12T03:49:17.2987873Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-12T03:49:17.2988875Z ##[endgroup]
+2026-12-12T03:49:17.2989997Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T03:49:17.2992430Z Contents: read
+2026-12-12T03:49:17.2993058Z Metadata: read
+2026-12-12T03:49:17.2993652Z ##[endgroup]
+2026-12-12T03:49:17.2995733Z Secret source: Actions
+2026-12-12T03:49:17.2996656Z Cache mode: write
+2026-12-12T03:49:17.2997707Z Prepare workflow directory
+2026-12-12T03:49:17.3344434Z Prepare all required actions
+2026-12-12T03:49:17.3415386Z Getting action download info
+2026-12-12T03:49:17.6428864Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-12T03:49:17.7217077Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-12T03:49:17.9026327Z Complete job name: shards (s13)
+2026-12-12T03:49:17.9880198Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-12T03:49:17.9881192Z with:
+2026-12-12T03:49:17.9881686Z   path: control
+2026-12-12T03:49:17.9882273Z   persist-credentials: false
+2026-12-12T03:49:17.9882857Z   fetch-depth: 1
+2026-12-12T03:49:17.9883424Z   filter: blob:none
+2026-12-12T03:49:17.9883966Z   sparse-checkout-cone-mode: false
+2026-12-12T03:49:17.9886181Z   sparse-checkout: /verification/erdos128/session-82f0/harness/common.py
+/verification/erdos128/session-82f0/harness/pins.json
+/verification/erdos128/session-82f0/harness/prepare.py
+/verification/erdos128/session-82f0/harness/run.py
+/verification/erdos128/session-82f0/shards/full/
+/verification/erdos128/session-82f0/full-source/
+2026-12-12T03:49:17.9888809Z   repository: tharunekam/math-work
+2026-12-12T03:49:17.9892647Z   token: ***
+2026-12-12T03:49:17.9893154Z   ssh-strict: true
+2026-12-12T03:49:17.9893672Z   ssh-user: git
+2026-12-12T03:49:17.9894163Z   clean: true
+2026-12-12T03:49:17.9894800Z   fetch-tags: false
+2026-12-12T03:49:17.9895345Z   show-progress: true
+2026-12-12T03:49:17.9895877Z   lfs: false
+2026-12-12T03:49:17.9896362Z   submodules: false
+2026-12-12T03:49:17.9896871Z   set-safe-directory: true
+2026-12-12T03:49:17.9897602Z   allow-unsafe-pr-checkout: false
+2026-12-12T03:49:17.9898491Z ##[endgroup]
+2026-12-12T03:49:18.2389510Z Syncing repository: tharunekam/math-work
+2026-12-12T03:49:18.2392198Z ##[group]Getting Git version info
+2026-12-12T03:49:18.2393270Z Working directory is '/home/runner/work/math-work/math-work/control'
+2026-12-12T03:49:18.2394657Z [command]/usr/bin/git version
+2026-12-12T03:49:18.2395433Z git version 2.56.1
+2026-12-12T03:49:18.2409350Z ##[endgroup]
+2026-12-12T03:49:18.2420032Z Temporarily overriding HOME='/home/runner/work/_temp/a28dea5b-dc0b-4756-8ac9-1e55d4dd8657' before making global git config changes
+2026-12-12T03:49:18.2421698Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T03:49:18.2423784Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/control
+2026-12-12T03:49:18.2478563Z ##[group]Initializing the repository
+2026-12-12T03:49:18.2482561Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/control
+2026-12-12T03:49:18.2569066Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T03:49:18.2571278Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T03:49:18.2573582Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T03:49:18.2575257Z hint: call:
+2026-12-12T03:49:18.2576253Z hint:
+2026-12-12T03:49:18.2577737Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T03:49:18.2579353Z hint:
+2026-12-12T03:49:18.2580685Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T03:49:18.2582516Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T03:49:18.2584438Z hint:
+2026-12-12T03:49:18.2585592Z hint: 	git branch -m <name>
+2026-12-12T03:49:18.2586688Z hint:
+2026-12-12T03:49:18.2588435Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T03:49:18.2590629Z Initialized empty Git repository in /home/runner/work/math-work/math-work/control/.git/
+2026-12-12T03:49:18.2595123Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-12T03:49:18.2639984Z ##[endgroup]
+2026-12-12T03:49:18.2641452Z ##[group]Disabling automatic garbage collection
+2026-12-12T03:49:18.2643491Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T03:49:18.2673450Z ##[endgroup]
+2026-12-12T03:49:18.2674415Z ##[group]Setting up auth
+2026-12-12T03:49:18.2679741Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T03:49:18.2706099Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T03:49:18.3133460Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T03:49:18.3163783Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T03:49:18.3410793Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T03:49:18.3437545Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T03:49:18.3666768Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T03:49:18.3710662Z ##[endgroup]
+2026-12-12T03:49:18.3712601Z ##[group]Fetching the repository
+2026-12-12T03:49:18.3725166Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +32d9304523068a7ce8befc6c5cf74dddf3ad68b6:refs/remotes/origin/swarm/problem-Erdos128.erdos_128
+2026-12-12T03:49:18.6327165Z From https://github.com/tharunekam/math-work
+2026-12-12T03:49:18.6329171Z  * [new ref]         32d9304523068a7ce8befc6c5cf74dddf3ad68b6 -> origin/swarm/problem-Erdos128.erdos_128
+2026-12-12T03:49:18.6332823Z ##[endgroup]
+2026-12-12T03:49:18.6334286Z ##[group]Determining the checkout info
+2026-12-12T03:49:18.6335906Z ##[endgroup]
+2026-12-12T03:49:18.6337324Z ##[group]Setting up sparse checkout
+2026-12-12T03:49:18.6338996Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-12T03:49:18.6377613Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-12T03:49:18.6399747Z .git/info/sparse-checkout
+2026-12-12T03:49:18.6407049Z ##[endgroup]
+2026-12-12T03:49:18.6409129Z ##[group]Checking out the ref
+2026-12-12T03:49:18.6422807Z [command]/usr/bin/git checkout --progress --force -B swarm/problem-Erdos128.erdos_128 refs/remotes/origin/swarm/problem-Erdos128.erdos_128
+2026-12-12T03:49:19.6700994Z Switched to a new branch 'swarm/problem-Erdos128.erdos_128'
+2026-12-12T03:49:19.6704603Z branch 'swarm/problem-Erdos128.erdos_128' set up to track 'origin/swarm/problem-Erdos128.erdos_128'.
+2026-12-12T03:49:19.6712503Z ##[endgroup]
+2026-12-12T03:49:19.6755526Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T03:49:19.6778126Z 32d9304523068a7ce8befc6c5cf74dddf3ad68b6
+2026-12-12T03:49:19.6791751Z ##[group]Removing auth
+2026-12-12T03:49:19.6792434Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T03:49:19.6818276Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T03:49:19.7061687Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T03:49:19.7081566Z http.https://github.com/.extraheader
+2026-12-12T03:49:19.7087884Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T03:49:19.7116391Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T03:49:19.7348811Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T03:49:19.7373515Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T03:49:19.7602280Z ##[endgroup]
+2026-12-12T03:49:19.7843351Z ##[group]Run python3 -I control/verification/erdos128/session-82f0/shards/full/control.py --repository control --role s13
+2026-12-12T03:49:19.7844642Z [36;1mpython3 -I control/verification/erdos128/session-82f0/shards/full/control.py --repository control --role s13[0m
+2026-12-12T03:49:19.7871331Z shell: /usr/bin/bash -e {0}
+2026-12-12T03:49:19.7871866Z ##[endgroup]
+2026-12-12T03:49:19.8644419Z {"base": "8760d5b203650dc2c82b91daa45cc6aacd47cc30", "identity": {"control_commit": "32d9304523068a7ce8befc6c5cf74dddf3ad68b6", "run_attempt": "1", "run_id": "48927245556", "workspace": "/home/runner/work/math-work/math-work"}, "plan": "verification/erdos128/session-82f0/shards/full/plans/full-d1.json", "request": "verification/erdos128/session-82f0/shards/full/requests/s13.json", "role": "s13", "source": "7098ae7a2503e3ad94f5013b83c111c1f370e481"}
+2026-12-12T03:49:19.8806458Z ##[group]Run git -C control fetch --filter=blob:none --depth=1 --no-tags origin '8760d5b203650dc2c82b91daa45cc6aacd47cc30'
+2026-12-12T03:49:19.8807702Z [36;1mgit -C control fetch --filter=blob:none --depth=1 --no-tags origin '8760d5b203650dc2c82b91daa45cc6aacd47cc30'[0m
+2026-12-12T03:49:19.8830970Z shell: /usr/bin/bash -e {0}
+2026-12-12T03:49:19.8831510Z ##[endgroup]
+2026-12-12T03:49:20.0434062Z From https://github.com/tharunekam/math-work
+2026-12-12T03:49:20.0435214Z  * branch            8760d5b203650dc2c82b91daa45cc6aacd47cc30 -> FETCH_HEAD
+2026-12-12T03:49:20.0494493Z ##[group]Run python3 -I control/verification/erdos128/session-82f0/shards/full/source.py --repository control --plan 'control/verification/erdos128/session-82f0/shards/full/plans/full-d1.json' --output "$GITHUB_WORKSPACE/e128-source"
+2026-12-12T03:49:20.0496457Z [36;1mpython3 -I control/verification/erdos128/session-82f0/shards/full/source.py --repository control --plan 'control/verification/erdos128/session-82f0/shards/full/plans/full-d1.json' --output "$GITHUB_WORKSPACE/e128-source"[0m
+2026-12-12T03:49:20.0519932Z shell: /usr/bin/bash -e {0}
+2026-12-12T03:49:20.0520465Z ##[endgroup]
+2026-12-12T03:49:20.2864995Z frozen-workload: exit=0 seconds=0.164236
+2026-12-12T03:49:23.9587660Z materialize-exact-source: exit=0 seconds=3.67149
+2026-12-12T03:49:23.9699341Z {"ended_at_utc": "2026-12-12T03:49:23.967720+00:00", "identity": {"control_commit": "32d9304523068a7ce8befc6c5cf74dddf3ad68b6", "run_attempt": "1", "run_id": "48927245556", "workspace": "/home/runner/work/math-work/math-work"}, "kind": "E128_DERIVED_SOURCE_REPLAY", "lean_compilation_performed": false, "materialization": {"bytes": 3588, "git_blob": "a526fdd2f27900ea445d9b7ec7ff4751bae3a17a", "sha256": "7df031ee5f37ad620879ae8a1bda3f78c156273a29c5a5e4fca55be0dab11d66"}, "plan": {"bytes": 290717, "git_blob": "f130b5fcd673ea94d7508fac09627396f979b1ab", "sha256": "17a470e22c7c1a6b9166f6b745f5349c88bfe678a0bf3d1ebf3d8f1702cf4683"}, "started_at_utc": "2026-12-12T03:49:20.121503+00:00", "status": "materialized"}
+2026-12-12T03:49:23.9827004Z ##[group]Run python3 -I control/verification/erdos128/session-82f0/harness/prepare.py --bootstrap --toolchain-dir "$RUNNER_TEMP/e12882-toolchain" --formal-dir "$RUNNER_TEMP/e12882-formal" --output "$GITHUB_WORKSPACE/e128-environment"
+2026-12-12T03:49:23.9828713Z [36;1mpython3 -I control/verification/erdos128/session-82f0/harness/prepare.py --bootstrap --toolchain-dir "$RUNNER_TEMP/e12882-toolchain" --formal-dir "$RUNNER_TEMP/e12882-formal" --output "$GITHUB_WORKSPACE/e128-environment"[0m
+2026-12-12T03:49:23.9851907Z shell: /usr/bin/bash -e {0}
+2026-12-12T03:49:23.9852348Z ##[endgroup]
+2026-12-12T03:49:26.0547317Z download-lean: exit=0 seconds=2.018737
+2026-12-12T03:49:36.0258183Z extract-lean: exit=0 seconds=9.034506
+2026-12-12T03:49:36.0476225Z formal-init: exit=0 seconds=0.016018
+2026-12-12T03:49:36.0826727Z formal-remote: exit=0 seconds=0.032046
+2026-12-12T03:49:36.8184517Z formal-fetch: exit=0 seconds=0.715457
+2026-12-12T03:49:36.9370591Z formal-checkout: exit=0 seconds=0.114109
+2026-12-12T03:49:37.0044913Z compiler-version: exit=0 seconds=0.064095
+2026-12-12T03:49:37.0474119Z formal-commit: exit=0 seconds=0.001722
+2026-12-12T03:51:08.7242802Z mathlib-cache: exit=0 seconds=91.672662
+2026-12-12T03:51:08.7292540Z package-mathlib: exit=0 seconds=0.003798
+2026-12-12T03:51:08.7392523Z package-plausible: exit=0 seconds=0.001569
+2026-12-12T03:51:08.7533097Z package-LeanSearchClient: exit=0 seconds=0.001679
+2026-12-12T03:51:08.7713316Z package-importGraph: exit=0 seconds=0.001625
+2026-12-12T03:51:08.7912638Z package-proofwidgets: exit=0 seconds=0.001605
+2026-12-12T03:51:08.8153829Z package-aesop: exit=0 seconds=0.001573
+2026-12-12T03:51:08.8353408Z package-Qq: exit=0 seconds=0.001608
+2026-12-12T03:51:08.8456329Z package-batteries: exit=0 seconds=0.001666
+2026-12-12T03:51:08.8642785Z package-Cli: exit=0 seconds=0.001548
+2026-12-12T03:51:09.6324013Z lake-path: exit=0 seconds=0.76537
+2026-12-12T03:51:09.6515695Z ##[group]Run python3 -I control/verification/erdos128/session-82f0/harness/run.py --repository control --request 'control/verification/erdos128/session-82f0/shards/full/requests/s13.json' --runtime e128-environment/runtime.json --output "$GITHUB_WORKSPACE/e128-shard-proof"
+2026-12-12T03:51:09.6517673Z [36;1mpython3 -I control/verification/erdos128/session-82f0/harness/run.py --repository control --request 'control/verification/erdos128/session-82f0/shards/full/requests/s13.json' --runtime e128-environment/runtime.json --output "$GITHUB_WORKSPACE/e128-shard-proof"[0m
+2026-12-12T03:51:09.6540103Z shell: /usr/bin/bash -e {0}
+2026-12-12T03:51:09.6540635Z ##[endgroup]
+2026-12-12T03:51:09.7795264Z compiler-version: exit=0 seconds=0.063978
+2026-12-12T03:51:09.7833386Z host-commit: exit=0 seconds=0.001749
+2026-12-12T03:51:09.7923173Z source-commit: exit=0 seconds=0.003662
+2026-12-12T03:51:10.0644975Z source-000: exit=0 seconds=0.264363
+2026-12-12T03:51:10.2812783Z source-001: exit=0 seconds=0.214394
+2026-12-12T03:51:10.4483677Z source-002: exit=0 seconds=0.164271
+2026-12-12T03:51:10.6155454Z source-003: exit=0 seconds=0.164283
+2026-12-12T03:51:10.7832917Z source-004: exit=0 seconds=0.164301
+2026-12-12T03:51:10.9518763Z source-005: exit=0 seconds=0.164217
+2026-12-12T03:51:11.1443147Z source-006: exit=0 seconds=0.164192
+2026-12-12T03:51:11.3123291Z source-007: exit=0 seconds=0.164214
+2026-12-12T03:51:11.5345090Z source-008: exit=0 seconds=0.214405
+2026-12-12T03:51:11.7022783Z source-009: exit=0 seconds=0.164239
+2026-12-12T03:51:11.8774592Z source-010: exit=0 seconds=0.164221
+2026-12-12T03:51:12.0444754Z source-011: exit=0 seconds=0.164337
+2026-12-12T03:51:12.3175504Z source-012: exit=0 seconds=0.264518
+2026-12-12T03:51:12.3393135Z source-013: exit=0 seconds=0.00364
+2026-12-12T03:51:12.3549016Z source-014: exit=0 seconds=0.003639
+2026-12-12T03:51:12.3714271Z source-015: exit=0 seconds=0.003814
+2026-12-12T03:51:12.3803636Z source-016: exit=0 seconds=0.003666
+2026-12-12T03:51:12.3873846Z source-017: exit=0 seconds=0.003569
+2026-12-12T03:51:12.4073754Z source-018: exit=0 seconds=0.003574
+2026-12-12T03:51:12.4462866Z source-019: exit=0 seconds=0.003547
+2026-12-12T03:51:12.4532156Z source-020: exit=0 seconds=0.003564
+2026-12-12T03:51:12.4743555Z source-021: exit=0 seconds=0.003547
+2026-12-12T03:51:12.4885180Z source-022: exit=0 seconds=0.003541
+2026-12-12T03:51:12.5002315Z source-023: exit=0 seconds=0.003579
+2026-12-12T03:51:12.5527942Z source-024: exit=0 seconds=0.003474
+2026-12-12T03:51:12.5712784Z source-025: exit=0 seconds=0.00367
+2026-12-12T03:51:12.5772477Z source-026: exit=0 seconds=0.003586
+2026-12-12T03:51:12.5998643Z source-027: exit=0 seconds=0.00356
+2026-12-12T03:51:12.6163035Z source-028: exit=0 seconds=0.003634
+2026-12-12T03:51:12.6222211Z source-029: exit=0 seconds=0.003548
+2026-12-12T03:51:12.6424507Z source-030: exit=0 seconds=0.003525
+2026-12-12T03:51:12.6524218Z source-031: exit=0 seconds=0.003583
+2026-12-12T03:51:12.6612588Z source-032: exit=0 seconds=0.003599
+2026-12-12T03:51:12.6735538Z source-033: exit=0 seconds=0.003491
+2026-12-12T03:51:12.6856159Z source-034: exit=0 seconds=0.003615
+2026-12-12T03:51:12.6903954Z source-035: exit=0 seconds=0.003521
+2026-12-12T03:51:12.7092160Z source-036: exit=0 seconds=0.003537
+2026-12-12T03:51:12.7162727Z source-037: exit=0 seconds=0.003535
+2026-12-12T03:51:12.7362139Z source-038: exit=0 seconds=0.003435
+2026-12-12T03:51:12.7534825Z source-039: exit=0 seconds=0.003503
+2026-12-12T03:51:12.7642419Z source-040: exit=0 seconds=0.003548
+2026-12-12T03:51:12.7706610Z source-041: exit=0 seconds=0.00354
+2026-12-12T03:51:12.7775403Z source-042: exit=0 seconds=0.003481
+2026-12-12T03:51:12.7821768Z source-043: exit=0 seconds=0.003531
+2026-12-12T03:51:12.7886582Z source-044: exit=0 seconds=0.003428
+2026-12-12T03:51:12.7995153Z source-045: exit=0 seconds=0.003463
+2026-12-12T03:51:12.8143099Z source-046: exit=0 seconds=0.003491
+2026-12-12T03:51:12.8272685Z source-047: exit=0 seconds=0.003541
+2026-12-12T03:51:12.8443558Z source-048: exit=0 seconds=0.003521
+2026-12-12T03:51:12.8884113Z source-049: exit=0 seconds=0.003563
+2026-12-12T03:51:12.9104399Z source-050: exit=0 seconds=0.003696
+2026-12-12T03:51:12.9275273Z source-051: exit=0 seconds=0.00366
+2026-12-12T03:51:12.9322546Z source-052: exit=0 seconds=0.003649
+2026-12-12T03:51:12.9422880Z source-053: exit=0 seconds=0.003539
+2026-12-12T03:51:12.9523457Z source-054: exit=0 seconds=0.003506
+2026-12-12T03:51:12.9662600Z source-055: exit=0 seconds=0.00352
+2026-12-12T03:51:12.9762439Z source-056: exit=0 seconds=0.00353
+2026-12-12T03:51:12.9823028Z source-057: exit=0 seconds=0.003584
+2026-12-12T03:51:12.9888759Z source-058: exit=0 seconds=0.003551
+2026-12-12T03:51:13.0016164Z source-059: exit=0 seconds=0.003554
+2026-12-12T03:51:13.0204025Z source-060: exit=0 seconds=0.003481
+2026-12-12T03:51:13.0294224Z source-061: exit=0 seconds=0.00354
+2026-12-12T03:51:13.0382770Z source-062: exit=0 seconds=0.003501
+2026-12-12T03:51:13.0432926Z source-063: exit=0 seconds=0.003486
+2026-12-12T03:51:13.0592977Z source-064: exit=0 seconds=0.003517
+2026-12-12T03:51:13.0873410Z source-065: exit=0 seconds=0.003497
+2026-12-12T03:51:13.0944665Z source-066: exit=0 seconds=0.003551
+2026-12-12T03:51:13.1265092Z source-067: exit=0 seconds=0.003538
+2026-12-12T03:51:13.1562485Z source-068: exit=0 seconds=0.003642
+2026-12-12T03:51:13.1703172Z source-069: exit=0 seconds=0.003584
+2026-12-12T03:51:13.1798993Z source-070: exit=0 seconds=0.003558
+2026-12-12T03:51:13.1932727Z source-071: exit=0 seconds=0.003516
+2026-12-12T03:51:13.2224323Z source-072: exit=0 seconds=0.003521
+2026-12-12T03:51:13.2494677Z source-073: exit=0 seconds=0.003606
+2026-12-12T03:51:13.2733872Z source-074: exit=0 seconds=0.003681
+2026-12-12T03:51:13.2904306Z source-075: exit=0 seconds=0.00363
+2026-12-12T03:51:13.2962186Z source-076: exit=0 seconds=0.003631
+2026-12-12T03:51:13.3075809Z source-077: exit=0 seconds=0.003535
+2026-12-12T03:51:13.3163768Z source-078: exit=0 seconds=0.003493
+2026-12-12T03:51:13.3253726Z source-079: exit=0 seconds=0.003528
+2026-12-12T03:51:13.3453618Z source-080: exit=0 seconds=0.003477
+2026-12-12T03:51:13.3555102Z source-081: exit=0 seconds=0.003532
+2026-12-12T03:51:13.3713542Z source-082: exit=0 seconds=0.003753
+2026-12-12T03:51:13.3953472Z source-083: exit=0 seconds=0.00357
+2026-12-12T03:51:13.4024804Z source-084: exit=0 seconds=0.003609
+2026-12-12T03:51:13.4142404Z source-085: exit=0 seconds=0.003612
+2026-12-12T03:51:13.4267631Z source-086: exit=0 seconds=0.003501
+2026-12-12T03:51:13.4395280Z source-087: exit=0 seconds=0.003522
+2026-12-12T03:51:13.4452284Z source-088: exit=0 seconds=0.003533
+2026-12-12T03:51:13.4596804Z source-089: exit=0 seconds=0.003495
+2026-12-12T03:51:13.4754349Z source-090: exit=0 seconds=0.003644
+2026-12-12T03:51:13.4843948Z source-091: exit=0 seconds=0.003591
+2026-12-12T03:51:13.4902372Z source-092: exit=0 seconds=0.003563
+2026-12-12T03:51:13.5014890Z source-093: exit=0 seconds=0.003511
+2026-12-12T03:51:13.5203347Z source-094: exit=0 seconds=0.003485
+2026-12-12T03:51:13.5576020Z source-095: exit=0 seconds=0.003509
+2026-12-12T03:51:13.5734912Z source-096: exit=0 seconds=0.003576
+2026-12-12T03:51:13.5923658Z source-097: exit=0 seconds=0.003625
+2026-12-12T03:51:13.6007742Z source-098: exit=0 seconds=0.003627
+2026-12-12T03:51:13.6105403Z source-099: exit=0 seconds=0.003726
+2026-12-12T03:51:13.6192356Z source-100: exit=0 seconds=0.003586
+2026-12-12T03:51:13.6284919Z source-101: exit=0 seconds=0.003518
+2026-12-12T03:51:13.6443007Z source-102: exit=0 seconds=0.003513
+2026-12-12T03:51:13.6583701Z source-103: exit=0 seconds=0.003545
+2026-12-12T03:51:13.6697998Z source-104: exit=0 seconds=0.00367
+2026-12-12T03:51:13.6854811Z source-105: exit=0 seconds=0.003563
+2026-12-12T03:51:13.6984210Z source-106: exit=0 seconds=0.0036
+2026-12-12T03:51:13.7204439Z source-107: exit=0 seconds=0.003594
+2026-12-12T03:51:13.7426722Z source-108: exit=0 seconds=0.003691
+2026-12-12T03:51:13.7862770Z source-109: exit=0 seconds=0.003545
+2026-12-12T03:51:13.7994924Z source-110: exit=0 seconds=0.003642
+2026-12-12T03:51:13.8163015Z source-111: exit=0 seconds=0.003775
+2026-12-12T03:51:13.8406794Z source-112: exit=0 seconds=0.003598
+2026-12-12T03:51:13.8502052Z source-113: exit=0 seconds=0.003674
+2026-12-12T03:51:13.8642388Z source-114: exit=0 seconds=0.00358
+2026-12-12T03:51:13.8822957Z source-115: exit=0 seconds=0.003595
+2026-12-12T03:51:13.9149413Z source-116: exit=0 seconds=0.00357
+2026-12-12T03:51:13.9293606Z source-117: exit=0 seconds=0.003619
+2026-12-12T03:51:13.9353134Z source-118: exit=0 seconds=0.003668
+2026-12-12T03:51:13.9413603Z source-119: exit=0 seconds=0.00363
+2026-12-12T03:51:13.9496030Z source-120: exit=0 seconds=0.003542
+2026-12-12T03:51:14.1684672Z source-121: exit=0 seconds=0.214222
+2026-12-12T03:51:18.6524733Z compile-Interpolation: exit=0 seconds=4.47487
+2026-12-12T03:51:23.1283010Z kernel-Interpolation: exit=0 seconds=4.473593
+2026-12-12T03:51:28.7108814Z compile-W160Mask: exit=0 seconds=5.577848
+2026-12-12T03:51:33.2398263Z kernel-W160Mask: exit=0 seconds=4.525262
+2026-12-12T03:51:37.2809078Z compile-SupportLift: exit=0 seconds=4.0232
+2026-12-12T03:51:41.7062852Z kernel-SupportLift: exit=0 seconds=4.423558
+2026-12-12T03:51:47.3365082Z compile-VegaDonors: exit=0 seconds=5.628002
+2026-12-12T03:51:53.0673907Z kernel-VegaDonors: exit=0 seconds=5.728328
+2026-12-12T03:51:56.6419341Z compile-E128Session82f0.CompactSelection: exit=0 seconds=3.572393
+2026-12-12T03:52:01.0186101Z kernel-E128Session82f0.CompactSelection: exit=0 seconds=4.374903
+2026-12-12T03:52:05.4963743Z compile-E128Session82f0.Compact.Algebra: exit=0 seconds=4.475527
+2026-12-12T03:52:09.9228654Z kernel-E128Session82f0.Compact.Algebra: exit=0 seconds=4.424279
+2026-12-12T03:52:13.8490601Z compile-E128Session82f0.Compact.Capacity: exit=0 seconds=3.923845
+2026-12-12T03:52:18.3251711Z kernel-E128Session82f0.Compact.Capacity: exit=0 seconds=4.473988
+2026-12-12T03:52:22.8522546Z compile-E128Session82f0.Compact.Half: exit=0 seconds=4.524777
+2026-12-12T03:52:27.2794197Z kernel-E128Session82f0.Compact.Half: exit=0 seconds=4.424502
+2026-12-12T03:52:31.4055039Z compile-E128Session82f0.Compact.Certificate: exit=0 seconds=4.123729
+2026-12-12T03:52:35.7818920Z kernel-E128Session82f0.Compact.Certificate: exit=0 seconds=4.373882
+2026-12-12T03:52:39.4567708Z compile-E128Session82f0.Compact.Tree: exit=0 seconds=3.672507
+2026-12-12T03:52:43.7847843Z kernel-E128Session82f0.Compact.Tree: exit=0 seconds=4.325901
+2026-12-12T03:52:49.0146368Z compile-E128Session82f0.Compact.Domain: exit=0 seconds=5.227404
+2026-12-12T03:52:54.2440852Z kernel-E128Session82f0.Compact.Domain: exit=0 seconds=5.226988
+2026-12-12T03:52:57.8189369Z compile-E128Session82f0.FullExplicit.Support: exit=0 seconds=3.572415
+2026-12-12T03:53:02.1959522Z kernel-E128Session82f0.FullExplicit.Support: exit=0 seconds=4.375306
+2026-12-12T03:53:05.8230574Z compile-E128Session82f0.FullExplicit.Assemble: exit=0 seconds=3.6247
+2026-12-12T03:53:10.1992694Z kernel-E128Session82f0.FullExplicit.Assemble: exit=0 seconds=4.374563
+2026-12-12T03:53:26.1063879Z compile-E128Session82f0.FullExplicit.Baseline.Cell0018: exit=0 seconds=15.904229
+2026-12-12T03:53:38.7576737Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0018: exit=0 seconds=12.645991
+2026-12-12T03:53:55.8682020Z compile-E128Session82f0.FullExplicit.Baseline.Cell0033: exit=0 seconds=17.108005
+2026-12-12T03:54:09.8688190Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0033: exit=0 seconds=13.996667
+2026-12-12T03:54:25.8230249Z compile-E128Session82f0.FullExplicit.Baseline.Cell0091: exit=0 seconds=15.951261
+2026-12-12T03:54:38.2196047Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0091: exit=0 seconds=12.392859
+2026-12-12T03:54:53.3791239Z compile-E128Session82f0.FullExplicit.Baseline.Cell0092: exit=0 seconds=15.156936
+2026-12-12T03:55:06.3796650Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0092: exit=0 seconds=12.99711
+2026-12-12T03:55:23.9401967Z compile-E128Session82f0.FullExplicit.Baseline.Cell0118: exit=0 seconds=17.556923
+2026-12-12T03:55:37.7915306Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0118: exit=0 seconds=13.847238
+2026-12-12T03:55:56.5051765Z compile-E128Session82f0.FullExplicit.Baseline.Cell0147: exit=0 seconds=18.711104
+2026-12-12T03:56:11.2101990Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0147: exit=0 seconds=14.700088
+2026-12-12T03:56:29.5708874Z compile-E128Session82f0.FullExplicit.Baseline.Cell0172: exit=0 seconds=18.358087
+2026-12-12T03:56:44.0741631Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0172: exit=0 seconds=14.499435
+2026-12-12T03:57:00.5818179Z compile-E128Session82f0.FullExplicit.Baseline.Cell0174: exit=0 seconds=16.50473
+2026-12-12T03:57:13.3799943Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0174: exit=0 seconds=12.79452
+2026-12-12T03:57:32.4452875Z compile-E128Session82f0.FullExplicit.Baseline.Cell0196: exit=0 seconds=19.062145
+2026-12-12T03:57:47.4502187Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0196: exit=0 seconds=15.00073
+2026-12-12T03:58:06.9633074Z compile-E128Session82f0.FullExplicit.Baseline.Cell0210: exit=0 seconds=19.510317
+2026-12-12T03:58:21.7182287Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0210: exit=0 seconds=14.74989
+2026-12-12T03:58:43.3913489Z compile-E128Session82f0.FullExplicit.Baseline.Cell0245: exit=0 seconds=21.669763
+2026-12-12T03:58:59.2500101Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0245: exit=0 seconds=15.8531
+2026-12-12T03:59:19.3658479Z compile-E128Session82f0.FullExplicit.Baseline.Cell0287: exit=0 seconds=20.113289
+2026-12-12T03:59:34.9191410Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0287: exit=0 seconds=15.549365
+2026-12-12T03:59:54.8842014Z compile-E128Session82f0.FullExplicit.Baseline.Cell0296: exit=0 seconds=19.96154
+2026-12-12T04:00:10.5916903Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0296: exit=0 seconds=15.703356
+2026-12-12T04:00:30.3595787Z compile-E128Session82f0.FullExplicit.Baseline.Cell0301: exit=0 seconds=19.764569
+2026-12-12T04:00:45.6162966Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0301: exit=0 seconds=15.252674
+2026-12-12T04:01:05.5841611Z compile-E128Session82f0.FullExplicit.Baseline.Cell0310: exit=0 seconds=19.964918
+2026-12-12T04:01:20.8903289Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0310: exit=0 seconds=15.302285
+2026-12-12T04:01:38.3511706Z compile-E128Session82f0.FullExplicit.Baseline.Cell0313: exit=0 seconds=17.458182
+2026-12-12T04:01:52.1025114Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0313: exit=0 seconds=13.747046
+2026-12-12T04:02:11.9678705Z compile-E128Session82f0.FullExplicit.Baseline.Cell0332: exit=0 seconds=19.862556
+2026-12-12T04:02:27.1231090Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0332: exit=0 seconds=15.151253
+2026-12-12T04:02:46.7363121Z compile-E128Session82f0.FullExplicit.Baseline.Cell0339: exit=0 seconds=19.610048
+2026-12-12T04:03:01.2890447Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0339: exit=0 seconds=14.548685
+2026-12-12T04:03:16.8460182Z compile-E128Session82f0.FullExplicit.Baseline.Cell0355: exit=0 seconds=15.554077
+2026-12-12T04:03:29.7965206Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0355: exit=0 seconds=12.946726
+2026-12-12T04:03:45.8522575Z compile-E128Session82f0.FullExplicit.Baseline.Cell0357: exit=0 seconds=16.051828
+2026-12-12T04:03:58.8530280Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0357: exit=0 seconds=12.996758
+2026-12-12T04:04:17.7177563Z compile-E128Session82f0.FullExplicit.Baseline.Cell0412: exit=0 seconds=18.862192
+2026-12-12T04:04:32.4239956Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0412: exit=0 seconds=14.701401
+2026-12-12T04:04:52.9417610Z compile-E128Session82f0.FullExplicit.Baseline.Cell0421: exit=0 seconds=20.514265
+2026-12-12T04:05:08.6989915Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0421: exit=0 seconds=15.752844
+2026-12-12T04:05:26.2592059Z compile-E128Session82f0.FullExplicit.Baseline.Cell0433: exit=0 seconds=17.557433
+2026-12-12T04:05:40.3123610Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0433: exit=0 seconds=14.048788
+2026-12-12T04:05:59.4258467Z compile-E128Session82f0.FullExplicit.Baseline.Cell0435: exit=0 seconds=19.110796
+2026-12-12T04:06:13.9800353Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0435: exit=0 seconds=14.549894
+2026-12-12T04:06:27.3303529Z compile-E128Session82f0.FullExplicit.Baseline.Cell0460: exit=0 seconds=13.347471
+2026-12-12T04:06:37.8726606Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0460: exit=0 seconds=10.538749
+2026-12-12T04:06:51.6265066Z compile-E128Session82f0.FullExplicit.Baseline.Cell0470: exit=0 seconds=13.750728
+2026-12-12T04:07:02.8735899Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0470: exit=0 seconds=11.243567
+2026-12-12T04:07:19.7313179Z compile-E128Session82f0.FullExplicit.Baseline.Cell0471: exit=0 seconds=16.854904
+2026-12-12T04:07:33.0315203Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0471: exit=0 seconds=13.296352
+2026-12-12T04:07:45.7301098Z compile-E128Session82f0.FullExplicit.Baseline.Cell0476: exit=0 seconds=12.695671
+2026-12-12T04:07:55.7230356Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0476: exit=0 seconds=9.989145
+2026-12-12T04:08:10.7274377Z compile-E128Session82f0.FullExplicit.Baseline.Cell0519: exit=0 seconds=15.000993
+2026-12-12T04:08:23.1743969Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0519: exit=0 seconds=12.442675
+2026-12-12T04:08:38.9819582Z compile-E128Session82f0.FullExplicit.Baseline.Cell0530: exit=0 seconds=15.804555
+2026-12-12T04:08:52.1341709Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0530: exit=0 seconds=13.148259
+2026-12-12T04:09:06.5870965Z compile-E128Session82f0.FullExplicit.Baseline.Cell0534: exit=0 seconds=14.449027
+2026-12-12T04:09:19.1376619Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0534: exit=0 seconds=12.546608
+2026-12-12T04:09:34.3938738Z compile-E128Session82f0.FullExplicit.Baseline.Cell0538: exit=0 seconds=15.253255
+2026-12-12T04:09:47.0428817Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0538: exit=0 seconds=12.643139
+2026-12-12T04:10:01.3442968Z compile-E128Session82f0.FullExplicit.Baseline.Cell0546: exit=0 seconds=14.29715
+2026-12-12T04:10:13.5916150Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0546: exit=0 seconds=12.243345
+2026-12-12T04:10:29.1462142Z compile-E128Session82f0.FullExplicit.Baseline.Cell0558: exit=0 seconds=15.551004
+2026-12-12T04:10:41.6448588Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0558: exit=0 seconds=12.494598
+2026-12-12T04:10:50.1837225Z compile-E128Session82f0.FullExplicit.Baseline.Cell0560: exit=0 seconds=8.534756
+2026-12-12T04:10:56.5669328Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0560: exit=0 seconds=6.380018
+2026-12-12T04:11:09.8680212Z compile-E128Session82f0.FullExplicit.Baseline.Cell0570: exit=0 seconds=13.297183
+2026-12-12T04:11:20.9641008Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0570: exit=0 seconds=11.092049
+2026-12-12T04:11:35.5198767Z compile-E128Session82f0.FullExplicit.Baseline.Cell0577: exit=0 seconds=14.55101
+2026-12-12T04:11:47.6680054Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0577: exit=0 seconds=12.14372
+2026-12-12T04:12:02.9731759Z compile-E128Session82f0.FullExplicit.Baseline.Cell0588: exit=0 seconds=15.300743
+2026-12-12T04:12:15.2227265Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0588: exit=0 seconds=12.245211
+2026-12-12T04:12:31.5313006Z compile-E128Session82f0.FullExplicit.Baseline.Cell0614: exit=0 seconds=16.304994
+2026-12-12T04:12:44.9332550Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0614: exit=0 seconds=13.39789
+2026-12-12T04:12:58.2830952Z compile-E128Session82f0.FullExplicit.Baseline.Cell0631: exit=0 seconds=13.345496
+2026-12-12T04:13:09.4777077Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0631: exit=0 seconds=11.190975
+2026-12-12T04:13:25.9864342Z compile-E128Session82f0.FullExplicit.Baseline.Cell0635: exit=0 seconds=16.505514
+2026-12-12T04:13:39.3390638Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0635: exit=0 seconds=13.348728
+2026-12-12T04:13:56.4501335Z compile-E128Session82f0.FullExplicit.Baseline.Cell0639: exit=0 seconds=17.108045
+2026-12-12T04:14:10.3029803Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0639: exit=0 seconds=13.848568
+2026-12-12T04:14:26.5619528Z compile-E128Session82f0.FullExplicit.Baseline.Cell0641: exit=0 seconds=16.254586
+2026-12-12T04:14:39.6619198Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0641: exit=0 seconds=13.096183
+2026-12-12T04:14:57.1215777Z compile-E128Session82f0.FullExplicit.Baseline.Cell0675: exit=0 seconds=17.456694
+2026-12-12T04:15:10.9760291Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0675: exit=0 seconds=13.849353
+2026-12-12T04:15:27.6357658Z compile-E128Session82f0.FullExplicit.Baseline.Cell0701: exit=0 seconds=16.655901
+2026-12-12T04:15:41.0351267Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0701: exit=0 seconds=13.395284
+2026-12-12T04:15:58.1427877Z compile-E128Session82f0.FullExplicit.Baseline.Cell0714: exit=0 seconds=17.104544
+2026-12-12T04:16:11.9420237Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0714: exit=0 seconds=13.794994
+2026-12-12T04:16:27.5951406Z compile-E128Session82f0.FullExplicit.Baseline.Cell0726: exit=0 seconds=15.6498
+2026-12-12T04:16:40.4953617Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0726: exit=0 seconds=12.896374
+2026-12-12T04:16:55.2992933Z compile-E128Session82f0.FullExplicit.Baseline.Cell0729: exit=0 seconds=14.80026
+2026-12-12T04:17:07.6962477Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0729: exit=0 seconds=12.392919
+2026-12-12T04:17:22.6002150Z compile-E128Session82f0.FullExplicit.Baseline.Cell0734: exit=0 seconds=14.900933
+2026-12-12T04:17:35.3486062Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0734: exit=0 seconds=12.74422
+2026-12-12T04:17:50.3525547Z compile-E128Session82f0.FullExplicit.Baseline.Cell0739: exit=0 seconds=15.000794
+2026-12-12T04:18:03.3531083Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0739: exit=0 seconds=12.996698
+2026-12-12T04:18:18.2572806Z compile-E128Session82f0.FullExplicit.Baseline.Cell0742: exit=0 seconds=14.900108
+2026-12-12T04:18:30.8065403Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0742: exit=0 seconds=12.545385
+2026-12-12T04:18:46.2118189Z compile-E128Session82f0.FullExplicit.Baseline.Cell0752: exit=0 seconds=15.401248
+2026-12-12T04:18:59.1619406Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0752: exit=0 seconds=12.946075
+2026-12-12T04:19:14.7184604Z compile-E128Session82f0.FullExplicit.Baseline.Cell0766: exit=0 seconds=15.552718
+2026-12-12T04:19:27.4684579Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0766: exit=0 seconds=12.745667
+2026-12-12T04:19:43.5241991Z compile-E128Session82f0.FullExplicit.Baseline.Cell0773: exit=0 seconds=16.051959
+2026-12-12T04:19:56.4245809Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0773: exit=0 seconds=12.895286
+2026-12-12T04:20:13.2355499Z compile-E128Session82f0.FullExplicit.Baseline.Cell0828: exit=0 seconds=16.805334
+2026-12-12T04:20:26.9374487Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0828: exit=0 seconds=13.697305
+2026-12-12T04:20:44.2487865Z compile-E128Session82f0.FullExplicit.Baseline.Cell0834: exit=0 seconds=17.307155
+2026-12-12T04:20:57.5983724Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0834: exit=0 seconds=13.345285
+2026-12-12T04:21:14.6113974Z compile-E128Session82f0.FullExplicit.Baseline.Cell0875: exit=0 seconds=17.006441
+2026-12-12T04:21:28.1122347Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0875: exit=0 seconds=13.49656
+2026-12-12T04:21:43.8680659Z compile-E128Session82f0.FullExplicit.Baseline.Cell0880: exit=0 seconds=15.75086
+2026-12-12T04:21:56.5670936Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0880: exit=0 seconds=12.694868
+2026-12-12T04:22:13.7766169Z compile-E128Session82f0.FullExplicit.Baseline.Cell0892: exit=0 seconds=17.203951
+2026-12-12T04:22:27.8791441Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0892: exit=0 seconds=14.098447
+2026-12-12T04:22:41.9347030Z compile-E128Session82f0.FullExplicit.Baseline.Cell0908: exit=0 seconds=14.050145
+2026-12-12T04:22:53.6316864Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0908: exit=0 seconds=11.692994
+2026-12-12T04:23:09.5891653Z compile-E128Session82f0.FullExplicit.Baseline.Cell0909: exit=0 seconds=15.951521
+2026-12-12T04:23:22.6414026Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0909: exit=0 seconds=13.047801
+2026-12-12T04:23:40.7056168Z compile-E128Session82f0.FullExplicit.Baseline.Cell0938: exit=0 seconds=18.058747
+2026-12-12T04:23:54.6071870Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0938: exit=0 seconds=13.896822
+2026-12-12T04:24:11.8191473Z compile-E128Session82f0.FullExplicit.Baseline.Cell0942: exit=0 seconds=17.206919
+2026-12-12T04:24:25.2686611Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0942: exit=0 seconds=13.44512
+2026-12-12T04:24:42.9816273Z compile-E128Session82f0.FullExplicit.Baseline.Cell0953: exit=0 seconds=17.707021
+2026-12-12T04:24:56.9332923Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0953: exit=0 seconds=13.946904
+2026-12-12T04:25:13.2922447Z compile-E128Session82f0.FullExplicit.Baseline.Cell0955: exit=0 seconds=16.353164
+2026-12-12T04:25:25.8908443Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0955: exit=0 seconds=12.594414
+2026-12-12T04:25:43.7542731Z compile-E128Session82f0.FullExplicit.Baseline.Cell0961: exit=0 seconds=17.857819
+2026-12-12T04:25:58.1560747Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0961: exit=0 seconds=14.397567
+2026-12-12T04:26:14.6148684Z compile-E128Session82f0.FullExplicit.Baseline.Cell0970: exit=0 seconds=16.453047
+2026-12-12T04:26:27.6141859Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0970: exit=0 seconds=12.995239
+2026-12-12T04:26:44.3228001Z compile-E128Session82f0.FullExplicit.Baseline.Cell0985: exit=0 seconds=16.702775
+2026-12-12T04:26:57.7222548Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0985: exit=0 seconds=13.395208
+2026-12-12T04:27:16.1362106Z compile-E128Session82f0.FullExplicit.Baseline.Cell0999: exit=0 seconds=18.408373
+2026-12-12T04:27:30.2896254Z kernel-E128Session82f0.FullExplicit.Baseline.Cell0999: exit=0 seconds=14.148473
+2026-12-12T04:27:47.1002799Z compile-E128Session82f0.FullExplicit.Baseline.Cell1018: exit=0 seconds=16.804792
+2026-12-12T04:28:00.3516439Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1018: exit=0 seconds=13.246824
+2026-12-12T04:28:18.2642075Z compile-E128Session82f0.FullExplicit.Baseline.Cell1027: exit=0 seconds=17.908579
+2026-12-12T04:28:32.0154254Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1027: exit=0 seconds=13.746292
+2026-12-12T04:28:50.2294742Z compile-E128Session82f0.FullExplicit.Baseline.Cell1037: exit=0 seconds=18.208052
+2026-12-12T04:29:04.7334322Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1037: exit=0 seconds=14.49949
+2026-12-12T04:29:23.6973971Z compile-E128Session82f0.FullExplicit.Baseline.Cell1043: exit=0 seconds=18.960207
+2026-12-12T04:29:38.5530562Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1043: exit=0 seconds=14.85051
+2026-12-12T04:29:58.0181579Z compile-E128Session82f0.FullExplicit.Baseline.Cell1051: exit=0 seconds=19.461493
+2026-12-12T04:30:13.1867879Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1051: exit=0 seconds=15.101868
+2026-12-12T04:30:31.0333850Z compile-E128Session82f0.FullExplicit.Baseline.Cell1066: exit=0 seconds=17.657194
+2026-12-12T04:30:44.9867179Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1066: exit=0 seconds=13.948857
+2026-12-12T04:31:03.3017707Z compile-E128Session82f0.FullExplicit.Baseline.Cell1068: exit=0 seconds=18.309933
+2026-12-12T04:31:17.5046155Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1068: exit=0 seconds=14.197873
+2026-12-12T04:31:35.8159563Z compile-E128Session82f0.FullExplicit.Baseline.Cell1089: exit=0 seconds=18.305923
+2026-12-12T04:31:50.2194515Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1089: exit=0 seconds=14.398572
+2026-12-12T04:32:07.6360282Z compile-E128Session82f0.FullExplicit.Baseline.Cell1105: exit=0 seconds=17.409372
+2026-12-12T04:32:21.2892416Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1105: exit=0 seconds=13.648178
+2026-12-12T04:32:37.5479203Z compile-E128Session82f0.FullExplicit.Baseline.Cell1178: exit=0 seconds=16.253127
+2026-12-12T04:32:50.4488420Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1178: exit=0 seconds=12.896425
+2026-12-12T04:33:06.2583930Z compile-E128Session82f0.FullExplicit.Baseline.Cell1253: exit=0 seconds=15.80433
+2026-12-12T04:33:18.7071975Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1253: exit=0 seconds=12.444406
+2026-12-12T04:33:35.4182547Z compile-E128Session82f0.FullExplicit.Baseline.Cell1286: exit=0 seconds=16.705521
+2026-12-12T04:33:48.6689840Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1286: exit=0 seconds=13.246223
+2026-12-12T04:34:05.6325747Z compile-E128Session82f0.FullExplicit.Baseline.Cell1336: exit=0 seconds=16.95805
+2026-12-12T04:34:19.0352326Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1336: exit=0 seconds=13.397755
+2026-12-12T04:34:34.8448132Z compile-E128Session82f0.FullExplicit.Baseline.Cell1352: exit=0 seconds=15.803944
+2026-12-12T04:34:47.0949816Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1352: exit=0 seconds=12.245837
+2026-12-12T04:35:03.1566278Z compile-E128Session82f0.FullExplicit.Baseline.Cell1358: exit=0 seconds=16.056282
+2026-12-12T04:35:15.3580378Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1358: exit=0 seconds=12.196704
+2026-12-12T04:35:30.8200693Z compile-E128Session82f0.FullExplicit.Baseline.Cell1370: exit=0 seconds=15.456767
+2026-12-12T04:35:43.0216996Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1370: exit=0 seconds=12.197201
+2026-12-12T04:36:01.8912520Z compile-E128Session82f0.FullExplicit.Baseline.Cell1382: exit=0 seconds=18.864238
+2026-12-12T04:36:16.0954543Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1382: exit=0 seconds=14.199453
+2026-12-12T04:36:31.9060947Z compile-E128Session82f0.FullExplicit.Baseline.Cell1409: exit=0 seconds=15.805145
+2026-12-12T04:36:45.2094860Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1409: exit=0 seconds=13.298879
+2026-12-12T04:37:02.2236001Z compile-E128Session82f0.FullExplicit.Baseline.Cell1437: exit=0 seconds=17.008242
+2026-12-12T04:37:15.6766868Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1437: exit=0 seconds=13.448102
+2026-12-12T04:37:31.8363213Z compile-E128Session82f0.FullExplicit.Baseline.Cell1442: exit=0 seconds=16.15381
+2026-12-12T04:37:45.1847077Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1442: exit=0 seconds=13.343927
+2026-12-12T04:38:02.2966613Z compile-E128Session82f0.FullExplicit.Baseline.Cell1452: exit=0 seconds=17.106674
+2026-12-12T04:38:15.9990263Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1452: exit=0 seconds=13.697662
+2026-12-12T04:38:34.4150132Z compile-E128Session82f0.FullExplicit.Baseline.Cell1455: exit=0 seconds=18.409936
+2026-12-12T04:38:48.8740907Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1455: exit=0 seconds=14.451089
+2026-12-12T04:39:04.7843949Z compile-E128Session82f0.FullExplicit.Baseline.Cell1466: exit=0 seconds=15.905094
+2026-12-12T04:39:17.9365526Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1466: exit=0 seconds=13.14772
+2026-12-12T04:39:36.4022566Z compile-E128Session82f0.FullExplicit.Baseline.Cell1470: exit=0 seconds=18.459616
+2026-12-12T04:39:50.6546032Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1470: exit=0 seconds=14.247686
+2026-12-12T04:40:07.2625220Z compile-E128Session82f0.FullExplicit.Baseline.Cell1502: exit=0 seconds=16.602957
+2026-12-12T04:40:20.5638157Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1502: exit=0 seconds=13.296742
+2026-12-12T04:40:36.6219547Z compile-E128Session82f0.FullExplicit.Baseline.Cell1504: exit=0 seconds=16.052154
+2026-12-12T04:40:49.4204349Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1504: exit=0 seconds=12.794096
+2026-12-12T04:41:10.6418410Z compile-E128Session82f0.FullExplicit.Baseline.Cell1524: exit=0 seconds=21.215862
+2026-12-12T04:41:26.8013382Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1524: exit=0 seconds=16.154357
+2026-12-12T04:41:45.3733128Z compile-E128Session82f0.FullExplicit.Baseline.Cell1557: exit=0 seconds=18.563729
+2026-12-12T04:41:59.0748455Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1557: exit=0 seconds=13.696772
+2026-12-12T04:42:15.7353800Z compile-E128Session82f0.FullExplicit.Baseline.Cell1566: exit=0 seconds=16.654827
+2026-12-12T04:42:28.7363339Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1566: exit=0 seconds=12.996034
+2026-12-12T04:42:46.2474865Z compile-E128Session82f0.FullExplicit.Baseline.Cell1590: exit=0 seconds=17.506815
+2026-12-12T04:42:59.9999995Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1590: exit=0 seconds=13.747775
+2026-12-12T04:43:17.7164443Z compile-E128Session82f0.FullExplicit.Baseline.Cell1617: exit=0 seconds=17.707271
+2026-12-12T04:43:31.6707331Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1617: exit=0 seconds=13.949653
+2026-12-12T04:43:48.9339724Z compile-E128Session82f0.FullExplicit.Baseline.Cell1641: exit=0 seconds=17.257177
+2026-12-12T04:44:02.4369668Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1641: exit=0 seconds=13.497822
+2026-12-12T04:44:19.0482660Z compile-E128Session82f0.FullExplicit.Baseline.Cell1656: exit=0 seconds=16.605195
+2026-12-12T04:44:32.0979933Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1656: exit=0 seconds=13.044854
+2026-12-12T04:44:48.4572100Z compile-E128Session82f0.FullExplicit.Baseline.Cell1668: exit=0 seconds=16.353791
+2026-12-12T04:45:00.8562419Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1668: exit=0 seconds=12.394399
+2026-12-12T04:45:15.6139306Z compile-E128Session82f0.FullExplicit.Baseline.Cell1673: exit=0 seconds=14.752104
+2026-12-12T04:45:27.5132656Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1673: exit=0 seconds=11.894876
+2026-12-12T04:45:43.6240267Z compile-E128Session82f0.FullExplicit.Baseline.Cell1687: exit=0 seconds=16.104424
+2026-12-12T04:45:56.4242656Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1687: exit=0 seconds=12.79592
+2026-12-12T04:46:10.2300573Z compile-E128Session82f0.FullExplicit.Baseline.Cell1692: exit=0 seconds=13.799631
+2026-12-12T04:46:20.8758653Z kernel-E128Session82f0.FullExplicit.Baseline.Cell1692: exit=0 seconds=10.641305
+2026-12-12T04:52:43.5381931Z compile-E128Expected82f0: exit=0 seconds=382.65646
+2026-12-12T04:52:49.2992871Z kernel-E128Expected82f0: exit=0 seconds=5.727916
+2026-12-12T04:52:52.9268877Z named-axioms: exit=0 seconds=3.621107
+2026-12-12T04:52:53.1048141Z E128_SUPPORT_VERIFICATION_PASSED
+2026-12-12T04:52:53.1198185Z ##[group]Run python3 -I control/verification/erdos128/session-82f0/shards/full/bundles.py --plan 'control/verification/erdos128/session-82f0/shards/full/plans/full-d1.json' --shard 's13' --proof e128-shard-proof --environment e128-environment --materialization e128-source --receipt receipt --objects objects
+2026-12-12T04:52:53.1200143Z [36;1mpython3 -I control/verification/erdos128/session-82f0/shards/full/bundles.py --plan 'control/verification/erdos128/session-82f0/shards/full/plans/full-d1.json' --shard 's13' --proof e128-shard-proof --environment e128-environment --materialization e128-source --receipt receipt --objects objects[0m
+2026-12-12T04:52:53.1224175Z shell: /usr/bin/bash -e {0}
+2026-12-12T04:52:53.1224449Z ##[endgroup]
+2026-12-12T04:52:53.9932886Z {"status": "SOURCE_BOUND_OBJECT_BUNDLE_PREPARED", "shard": "s13", "objects": 119, "whole_domain_binding": false}
+2026-12-12T04:52:54.0086570Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-12T04:52:54.0086976Z with:
+2026-12-12T04:52:54.0087219Z   name: e12882full-receipt-s13-48927245556-1
+2026-12-12T04:52:54.0087648Z   path: receipt
+2026-12-12T04:52:54.0087880Z   if-no-files-found: error
+2026-12-12T04:52:54.0088129Z   retention-days: 90
+2026-12-12T04:52:54.0088367Z   compression-level: 6
+2026-12-12T04:52:54.0088600Z   overwrite: false
+2026-12-12T04:52:54.0088834Z   include-hidden-files: false
+2026-12-12T04:52:54.0089089Z ##[endgroup]
+2026-12-12T04:52:54.2549159Z (node:7561) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T04:52:54.2550223Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T04:52:54.3500233Z With the provided path, there will be 936 files uploaded
+2026-12-12T04:52:54.3507182Z Artifact name is valid!
+2026-12-12T04:52:54.3508303Z Root directory input is valid!
+2026-12-12T04:52:54.5782648Z Beginning upload of artifact content to blob storage
+2026-12-12T04:52:55.0582513Z (node:7561) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T04:52:55.2251879Z Uploaded bytes 2044152
+2026-12-12T04:52:55.2394038Z Finished uploading artifact content to blob storage!
+2026-12-12T04:52:55.2394874Z SHA256 digest of uploaded artifact zip is 261f1d5d7f401e343e174344f1c01435efa2c3da08038decea2ac8fa838b9476
+2026-12-12T04:52:55.2396938Z Finalizing artifact upload
+2026-12-12T04:52:55.5326677Z Artifact e12882full-receipt-s13-48927245556-1.zip successfully finalized. Artifact ID 16599356029
+2026-12-12T04:52:55.5328180Z Artifact e12882full-receipt-s13-48927245556-1 has been successfully uploaded! Final size is 2044152 bytes. Artifact ID is 16599356029
+2026-12-12T04:52:55.5335264Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48927245556/artifacts/16599356029
+2026-12-12T04:52:55.5524467Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-12T04:52:55.5524947Z with:
+2026-12-12T04:52:55.5525207Z   name: e12882full-objects-s13-48927245556-1
+2026-12-12T04:52:55.5525501Z   path: objects
+2026-12-12T04:52:55.5525723Z   if-no-files-found: error
+2026-12-12T04:52:55.5525981Z   retention-days: 90
+2026-12-12T04:52:55.5526213Z   compression-level: 6
+2026-12-12T04:52:55.5526440Z   overwrite: false
+2026-12-12T04:52:55.5526668Z   include-hidden-files: false
+2026-12-12T04:52:55.5526913Z ##[endgroup]
+2026-12-12T04:52:55.7175840Z (node:7574) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T04:52:55.7176504Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T04:52:55.7344040Z With the provided path, there will be 120 files uploaded
+2026-12-12T04:52:55.7348801Z Artifact name is valid!
+2026-12-12T04:52:55.7349496Z Root directory input is valid!
+2026-12-12T04:52:55.9341617Z Beginning upload of artifact content to blob storage
+2026-12-12T04:52:56.9849350Z (node:7574) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T04:52:57.2170546Z Uploaded bytes 8388608
+2026-12-12T04:52:58.2692915Z Uploaded bytes 16777216
+2026-12-12T04:52:59.3368356Z Uploaded bytes 25165824
+2026-12-12T04:53:00.1660131Z Uploaded bytes 32003637
+2026-12-12T04:53:00.1810244Z Finished uploading artifact content to blob storage!
+2026-12-12T04:53:00.1813185Z SHA256 digest of uploaded artifact zip is 5021de3268a1c664966a45725147aa95ac7705dfb8a402192f8ee90450243946
+2026-12-12T04:53:00.1815258Z Finalizing artifact upload
+2026-12-12T04:53:00.5125434Z Artifact e12882full-objects-s13-48927245556-1.zip successfully finalized. Artifact ID 16599665468
+2026-12-12T04:53:00.5126449Z Artifact e12882full-objects-s13-48927245556-1 has been successfully uploaded! Final size is 32003637 bytes. Artifact ID is 16599665468
+2026-12-12T04:53:00.5133056Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48927245556/artifacts/16599665468
+2026-12-12T04:53:00.5349846Z Post job cleanup.
+2026-12-12T04:53:00.6466489Z [command]/usr/bin/git version
+2026-12-12T04:53:00.6507975Z git version 2.56.1
+2026-12-12T04:53:00.6540417Z Temporarily overriding HOME='/home/runner/work/_temp/5686af08-2efc-42c0-8866-a2c540305949' before making global git config changes
+2026-12-12T04:53:00.6541506Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T04:53:00.6544909Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/control
+2026-12-12T04:53:00.6580722Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T04:53:00.6612476Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T04:53:00.6859163Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T04:53:00.6889128Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T04:53:00.7124854Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T04:53:00.7152987Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T04:53:00.7544369Z Cleaning up orphan processes
+2026-12-12T04:53:00.8118603Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
