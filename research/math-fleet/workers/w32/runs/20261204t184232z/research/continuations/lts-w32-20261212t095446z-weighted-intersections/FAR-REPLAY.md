@@ -1,0 +1,9 @@
+# Far-pair exact replay and audit
+
+The separate implementation computes every mixed squared distance using the determinant expansion and every support predicate by a dot congruence on the unrotated base (rotation changes determinant to dot), rather than direct Cartesian subtraction and Gaussian ideal membership on the rotated target. It constructs the two local base coordinates by explicit real/imaginary formula, and checks the closed form of each designated distance:
+
+    (Q/P) * (P^2+(2 Im(gamma)-P)^2).
+
+All 420 compared fields match the committed far-pairs.json. All 44000 complete mixed edges and 339704 actual support predicates replayed. 240 actual far-fiber collision pairs, zero triples; 240 closed-form checks. All 15 constructed cases beat their matched control, 30/30 raw subperiod and gcd-two spectra. For n=20,36,52 at h=12 the actual counts are 87 vs 95, 299 vs 315, 639 vs 663. These are genuine finite palette reductions, not asymptotic little-o. The exact positive design transports selected pair equalities and does not create growing multiplicities. The full strong singleton bound is proved in ordinary mathematics; three new elementary Lean interfaces are uncompiled. No local lean/lake; same-worker separate review and implementation, not an external reviewer.
+
+Read-only prior checker reconciliation: 48956550719 job 150575798496 log contained 1,656 information diagnostics, zero Lean warning/error diagnostics, compiler_rc=0, research_rc=0, stderr_bytes=0, problems empty, source SHA256 2529c0835266d6bd4f73a5d5a38fecf36efa2391ab4cc5816816493eb83d850d. This is the existing research-only checker, not a new kernel receipt. Original runs 47454568642 and 47457039329 observed completed success. Foreground retains exact receipt reconciliation. No root checker, no publication. 
