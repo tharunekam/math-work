@@ -1,0 +1,48 @@
+--- audit_artifact.original.py
++++ audit_artifact.py
+@@ -15,19 +15,19 @@
+ import zipfile
+ 
+ 
+-RUN = 48930296156
++RUN = 48938750033
+ ATTEMPT = 1
+-HEAD = "3600b977b8e9ca8656fd1f7fe5aff5dff3ced5b1"
+-WORKFLOW = 450683867
+-JOB = 150490636915
+-SESSION = "sess-20261211-2304-n2xr"
++HEAD = "6e714464e24b10cc610fdd752cf16570c902bac6"
++WORKFLOW = 450765358
++JOB = 150518332557
++SESSION = "sess-20261211-2255-82f0"
+ BRANCH = "swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2"
+ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+ NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*")
+ PINS = {
+-    "source-check.py": "883173983df1491ab361b856927306990c03417d5b51260fb5d2ecf41ac010ee",
+-    "source-request.json": "581eb089ed553346914a306dd22a4d884a5d3114919d94ab23bb5fcc1084311f",
+-    "source-workflow.yml": "35490fd5fdeabda4ee9acf9311a039015c7be3a2811b69b395b6f5ea137d0ac0",
++    "source-check.py": "3351f5ba51b6b7b2e8c971f8f57578eafc78c96c2b10a51362ea026a34911747",
++    "source-request.json": "473671400b87820154750531678bc2e333a513cd5df1ebf9167b561ddec4f9e7",
++    "source-workflow.yml": "9d25854dd756b4c6aeb7b5c29bbe9aadd9784af45fab3bd257967a28eb992295",
+     "formal-lakefile.toml": "738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c",
+ }
+ STRICT_FLAGS = ["--root=.", "-j1", "-M24000", "-DElab.async=false",
+@@ -117,7 +117,7 @@
+         for field, value in (("head_sha", HEAD), ("run_attempt", ATTEMPT)):
+             if field in job:
+                 need(job[field] == value, "Actual job origin differs")
+-        need(artifact["name"] == f"e107-canonical-n2xr-{RUN}-{ATTEMPT}"
++        need(artifact["name"] == f"e107-canonical-82f0-{RUN}-{ATTEMPT}"
+              and artifact["expired"] is False, "Wrong or expired artifact")
+         origin = artifact["workflow_run"]
+         need(origin["id"] == RUN and origin["head_sha"] == HEAD and origin["head_branch"] == BRANCH,
+@@ -201,7 +201,7 @@
+             for field, member, local in (
+                 ("driver_sha256", "provenance/check.py", "source-check.py"),
+                 ("request_sha256", "provenance/request.json", "source-request.json"),
+-                ("workflow_sha256", "provenance/e107-canonical-n2xr.yml", "source-workflow.yml"),
++                ("workflow_sha256", "provenance/e107-canonical-82f0.yml", "source-workflow.yml"),
+             ):
+                 need(summary[field] == PINS[local] == fingerprint(member)["sha256"],
+                      "Executed control differs from independent committed bytes")
