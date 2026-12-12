@@ -4650,7 +4650,7 @@
       "verified_theorems_added": 3
     },
     "polynomial_form_pullback": {
-      "status": "integrated_candidate_native_pending",
+      "status": "integrated_native_accepted",
       "base": "286d186abdc5fad39e9a2db35110cf129d35705b",
       "source": "research/lefttosolve/wp-hodge-conjecture/staging/relative-support/W863PolynomialFormPullback.lean",
       "note": "research/lefttosolve/wp-hodge-conjecture/notes/polynomial-form-pullback.md",
@@ -4661,8 +4661,18 @@
       ],
       "scope": "Use pinned continuous multilinear substitution and bilinear evaluation instead of currying or coordinate sums. Normalized antisymmetrization is bounded linear left inverse on paper; alternating lemma assumes its bundled implementation. Local smooth form extension and Stokes regularity route.",
       "remaining": "Actual continuous linear recovery, native replay, chart and de Rham adapters, FacetEvaluation, geometric realization.",
-      "native_verdict": null,
-      "verified_theorems_added": 0,
+      "native_verdict": {
+        "run": 48988668366,
+        "job": 150677946768,
+        "blob": "dadb97a5d6a5ee08d836e857423d4a3956349524",
+        "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48988668366/native-receipt.json",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "verified_theorems_added": 2,
       "observations": {
         "research_48192545989": "in_progress; no log yet",
         "stock_48192546008": "queued",
@@ -4811,7 +4821,7 @@
       }
     },
     "finite_form_recovery": {
-      "status": "integrated_candidate_native_pending",
+      "status": "integrated_candidate_linter_repair_native_pending",
       "base": "9e1bf64b10bddf6c2dacbb2b27a2b45fe1ba4eca",
       "source": "research/lefttosolve/wp-hodge-conjecture/staging/relative-support/W863FiniteFormRecovery.lean",
       "source_blob": "406c5162ea5c285f264c10c942ea14ac0e1d6476",
@@ -4828,7 +4838,9 @@
       "native_verdict": null,
       "verified_theorems_added": 0,
       "integrated_source": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863FiniteFormRecovery.lean",
-      "promoted_from_blob": "406c5162ea5c285f264c10c942ea14ac0e1d6476"
+      "promoted_from_blob": "406c5162ea5c285f264c10c942ea14ac0e1d6476",
+      "repair_blob": "f337646367f905e4e4ea85b9f0e17f7ca89c99de",
+      "failed_run": 48988668366
     },
     "tangent_trace_periods": {
       "status": "staged_source_native_pending",
@@ -7923,6 +7935,27 @@
       "repair_note": "research/lefttosolve/wp-hodge-conjecture/notes/simultaneous-pullback-native-accepted-local-extension-20261212.md",
       "status": "Simultaneous pullback strict acceptance; polynomial, finite recovery and local chart extension promoted for native verification",
       "canonical_observation": "W390 signed landing archived and exact canonical blob freshly matched; H2 canonical 404 and existing accepted publisher intake matched; direct site endpoints inaccessible; no duplicate filing."
+    },
+    "native_scheme_48988668366": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48988668366/native-receipt.json",
+      "run": 48988668366,
+      "job": 150677946768,
+      "checked_source": "b299333ce14f9f62250a6a75d17569983ab72136",
+      "strict_pass_records": 127,
+      "prior_passes_exact_match": 126,
+      "command_records": 323,
+      "additional_distinct_theorems": 2,
+      "additional_definitions": 0,
+      "accepted_module": "W863PolynomialFormPullback",
+      "accepted_blob": "dadb97a5d6a5ee08d836e857423d4a3956349524",
+      "failed_module": "W863FiniteFormRecovery",
+      "old_blob": "406c5162ea5c285f264c10c942ea14ac0e1d6476",
+      "repair_blob": "f337646367f905e4e4ea85b9f0e17f7ca89c99de",
+      "repair_note": "research/lefttosolve/wp-hodge-conjecture/notes/polynomial-pullback-native-accepted-finite-recovery-linter-repair-20261212.md",
+      "artifact": 16623333780,
+      "archive_zip_independently_replayed": true,
+      "status": "Polynomial substitution and explicit alternating recovery smoothness verified; finite recovery letI linter repair awaits full strict replay; LocalChartForms not reached.",
+      "canonical_observation": "W390 archived signed landing and fresh exact canonical blob match; H2 canonical 404 and existing publisher intake matched; direct site endpoints inaccessible; no duplicate filing."
     }
   },
   "postclaim_race": {

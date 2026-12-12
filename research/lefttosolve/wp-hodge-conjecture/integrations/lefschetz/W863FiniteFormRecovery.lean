@@ -32,7 +32,7 @@ theorem exists_recovery (j : ℕ) :
     ∃ R : ContinuousMultilinearMap ℝ (fun _ : Fin j => E) G →L[ℝ]
         (E [⋀^Fin j]→L[ℝ] G),
       ∀ a : E [⋀^Fin j]→L[ℝ] G, R a.toContinuousMultilinearMap = a := by
-  letI : FiniteDimensional ℝ (ContinuousMultilinearMap ℝ (fun _ : Fin j => E) G) :=
+  let : FiniteDimensional ℝ (ContinuousMultilinearMap ℝ (fun _ : Fin j => E) G) :=
     finite_multilinear (E := E) (G := G) j
   let L : (E [⋀^Fin j]→L[ℝ] G) →L[ℝ]
       ContinuousMultilinearMap ℝ (fun _ : Fin j => E) G :=
