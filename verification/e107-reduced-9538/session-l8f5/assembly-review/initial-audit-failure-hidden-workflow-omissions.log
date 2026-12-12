@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/a74350aa6dc4/e107-l8f5-assembly-review/audit_artifact.py", line 685, in main
+    report = Audit(args.root, zip_path, output).run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a74350aa6dc4/e107-l8f5-assembly-review/audit_artifact.py", line 669, in run
+    self.outer_inventory(Archive(z, "assembly"))
+  File "/workspace/scratch/a74350aa6dc4/e107-l8f5-assembly-review/audit_artifact.py", line 260, in outer_inventory
+    need(set(listing) == set(outer.members) - {"files.json"}, "Outer files.json coverage incomplete")
+  File "/workspace/scratch/a74350aa6dc4/e107-l8f5-assembly-review/audit_artifact.py", line 68, in need
+    raise ValueError(reason)
+ValueError: Outer files.json coverage incomplete
