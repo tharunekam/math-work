@@ -2,7 +2,7 @@
   "session_id": "sess-20261211-2255-82f0",
   "problem": "Erdos128.erdos_128",
   "scope": "repair-meshnodes-composition-bridge",
-  "status": "EXPLICIT_LIST_TRANSPORT_REPAIR_STRICT_REPLAY_ACTIVATED_PENDING_RESULT",
+  "status": "THIRD_STRICT_FAILURE_AUTHENTICATED_EXPLICIT_INSTANCE_REPAIR_PENDING_RETRY",
   "claimed_at_utc": "2026-12-12T04:00:36.802051+00:00",
   "ownership_source": "SWARM_STATE.md on swarm/problem-Erdos128.erdos_128 under the explicit user instruction",
   "observed_branch_head": "3c2d3724ea006e64e8d68a647888aadef8f36dc9",
@@ -58,8 +58,10 @@
     "existing_task": "cleanup:support-3a975bb04fba30de22e37cd011d55e882a73afeb9d52bfbc30e7493b9ac4c98c",
     "generation": 2,
     "run_id": "sess-20261211-2255-82f0",
-    "expires_at": "2026-12-12T05:02:43.399011Z",
-    "unchanged": true
+    "expires_at": "2026-12-12T06:03:12.183978Z",
+    "unchanged": true,
+    "commit": "3d68604eea5981bbd36c12d9cf232c9fbab8d274",
+    "revision": 6456
   },
   "ownership_input": {
     "path": "verification/erdos128/session-82f0/mesh-repair/ownership-input.json",
@@ -76,9 +78,9 @@
   "remaining_sorrys_in_five_source_closure": 0,
   "candidate": {
     "path": "lemmas/E128Session82f0/MeshRepair/MeshNodes.lean",
-    "bytes": 3111,
-    "sha256": "415839c6b34cac81d934785331c995c60abe91a02064772af8b61c3ebdf5f047",
-    "git_blob": "d58795b70cc12d76d91613019207c5b3863d53b3"
+    "bytes": 3143,
+    "sha256": "73a996ac457b4c3be33ab0951b412f78e76dfaa2c72c77d6f115261ce606cb62",
+    "git_blob": "f02dbc1a6a32becbdd2c2924c03c9aad7bc17492"
   },
   "independent_contract": {
     "path": "verification/erdos128/session-82f0/mesh-repair/contract/expected.lean",
@@ -92,7 +94,7 @@
     "sha256": "e50bf4593fee73d455c6b8972fbc0c35b62cc7b4a30b3ed3e1eac3b6b9674a01",
     "git_blob": "31a3d1af1965229c8a267ea850016680e9bbe0a8"
   },
-  "last_checkpoint_at_utc": "2026-12-12T04:31:39.612761+00:00",
+  "last_checkpoint_at_utc": "2026-12-12T04:37:22.657337+00:00",
   "verification": {
     "source_commit": "f3c8c82e8bb3c460f46e5e538fafe2dc5a34d9a9",
     "request": "verification/erdos128/session-82f0/mesh-repair/harness/requests/mesh-leaf-branch-hmap.json",
@@ -106,17 +108,29 @@
     "workflow": ".github/workflows/erdos128-mesh-repair-session-82f0.yml",
     "workflow_sha256": "9fa16e3b44cf5a7ba1d78c613cab245b73b618dbec9d6b1a374c695fe1912cb3",
     "active_sha256": "f072954fe045e2af7975a48bba5bf01f0d5f50b1da4dc63cc5e0726d9c67d938",
-    "actual_run_observation_pending": true,
+    "actual_run_observation_pending": false,
     "source_proof_and_type_unchanged_since_freeze": true,
-    "attempt": "mesh-explicit-map-function-extensionality-fix-3"
+    "attempt": "mesh-explicit-map-function-extensionality-fix-3",
+    "run_id": 48931228901,
+    "job_id": 150493717079,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/48931228901",
+    "activation_commit": "91860721180f2db7e39f96782448793e7bc54713",
+    "latest_reported_state": "authenticated strict source failure",
+    "observer": "audit_upstream_prs",
+    "strict_compiles_passed": 4,
+    "fresh_kernel_checks_passed": 4,
+    "failure": "MeshNodes.leaf unused automatically included section Fintype X; composition mismatch resolved; theorem endpoint rejected by strict lint",
+    "raw_verdict_sha256": "ce7464cd90af580ec8c044d5b3c1a75631cea55808655cc43b3848b57ea0f9f4",
+    "raw_stdout_sha256": "5255b329f84c720f597e08ed9edd48f11b55c4de2ba2110458bfe5422cbce14a"
   },
   "next_repair": {
     "path": "lemmas/E128Session82f0/MeshRepair/MeshNodes.lean",
-    "bytes": 3111,
-    "sha256": "415839c6b34cac81d934785331c995c60abe91a02064772af8b61c3ebdf5f047",
-    "git_blob": "d58795b70cc12d76d91613019207c5b3863d53b3",
-    "delta": "Explicit hmap proof transports pointwise function equality through List.ofFn, rewrites only the Cone list argument, and applies the same simplex_leaf theorem",
-    "public_signatures_and_entire_branch_proof_unchanged": true,
+    "bytes": 3143,
+    "sha256": "73a996ac457b4c3be33ab0951b412f78e76dfaa2c72c77d6f115261ce606cb62",
+    "git_blob": "f02dbc1a6a32becbdd2c2924c03c9aad7bc17492",
+    "delta": "Declaration-local omit removes only the automatic section instance; explicit theorem leaf [Fintype X] retains the original premise. Full hmap proof and branch remain unchanged.",
+    "original_finiteness_premise_retained": true,
+    "all_other_binders_conclusion_and_proofs_unchanged": true,
     "guard_and_runner_unchanged": true
   },
   "verification_history": [

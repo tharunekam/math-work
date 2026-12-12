@@ -1,0 +1,156 @@
+{
+  "MeshNodes_edited_by_this_agent": false,
+  "Mesh_leaf_branch_explicit_signatures_must_remain_original": true,
+  "changes": [
+    {
+      "declaration": "W160ClosedMesh.strict_row",
+      "effect": "The implicit Nonempty I premise disappears. The explicit existential hs already supplies an index, and the original proof uses that witness; row still sums over finite I. boundary and selected retain their original sections.",
+      "explicit_statement_bytes_unchanged": true,
+      "literal_statement": "theorem strict_row (a v : I \u2192 \u211d) (ha : \u2200 i, 0 < a i)\n    (hv : \u2200 i, v i \u2264 0) (hs : \u2203 i, v i < 0) : row a v < 0",
+      "module": "ClosedMesh",
+      "old_line": 72,
+      "omitted_section_instance": "[Nonempty I]",
+      "retained_instances": "[Fintype I]"
+    },
+    {
+      "declaration": "W160SpanBasis.cone_of_coefficients",
+      "effect": "The implicit Fintype X premise disappears. The existing cone induction and finite sum use only Fin n; coordinate functions have arbitrary type X.",
+      "explicit_statement_bytes_unchanged": true,
+      "literal_statement": "theorem cone_of_coefficients {n : \u2115} (b : Fin n \u2192 X \u2192 \u211d) (c : Fin n \u2192 \u211d)\n    (hc : \u2200 i, 0 \u2264 c i) :\n    W160FaceFan.Cone X (List.ofFn b) (\u2211 i, c i \u2022 b i)",
+      "module": "SpanBasis",
+      "old_line": 91,
+      "omitted_section_instance": "[Fintype X]",
+      "retained_instances": "Fin n remains a finite sum index; no finiteness of the coordinate type X is required."
+    },
+    {
+      "declaration": "W160SpanIntegers.in_span",
+      "effect": "Only the unused coordinate finiteness premise disappears. Integer point casts, pointwise equalities and real span membership are unchanged.",
+      "explicit_statement_bytes_unchanged": true,
+      "literal_statement": "theorem in_span (v : X \u2192 \u2124) (b : I \u2192 X \u2192 \u2124) (d : \u2115) (q : I \u2192 \u2124)\n    (hd : 0 < d) (eqn : \u2200 x, (d : \u2124)*v x = \u2211 i, q i*b i x) :\n    point v \u2208 Submodule.span \u211d (Set.range fun i => point (b i))",
+      "module": "SpanIntegers",
+      "old_line": 21,
+      "omitted_section_instance": "[Fintype X]",
+      "retained_instances": "[Fintype I] for the generator sum"
+    },
+    {
+      "declaration": "W160SpanIntegers.apex_coordinates",
+      "effect": "Only the unused coordinate finiteness premise disappears. The original denominator, integer expansion and apex-plus-span conclusion remain exactly as written.",
+      "explicit_statement_bytes_unchanged": true,
+      "literal_statement": "theorem apex_coordinates (v a : X \u2192 \u2124) (b : I \u2192 X \u2192 \u2124) (d : \u2115) (m : \u2124) (q : I \u2192 \u2124)\n    (hd : 0 < d) (eqn : \u2200 x, (d : \u2124)*v x = m*a x + \u2211 i, q i*b i x) :\n    \u2203 t : \u211d, \u2203 z \u2208 Submodule.span \u211d (Set.range fun i => point (b i)),\n      point v = t \u2022 point a + z",
+      "module": "SpanIntegers",
+      "old_line": 38,
+      "omitted_section_instance": "[Fintype X]",
+      "retained_instances": "[Fintype I] for the generator sum"
+    },
+    {
+      "declaration": "W160SpanIntegers.dual_on_span",
+      "effect": "Only the unused finiteness of the generator-label type I disappears; the theorem quantifies over I but never sums over it.",
+      "explicit_statement_bytes_unchanged": true,
+      "literal_statement": "theorem dual_on_span (b : I \u2192 X \u2192 \u2124) (r : X \u2192 \u2124) (f : F \u2192 X \u2192 \u2124)\n    (d : \u2115) (q : F \u2192 \u2115) (hd : 0 < d)\n    (eqn : \u2200 i, (d : \u2124)*dot (b i) r = \u2211 j, (q j : \u2124)*dot (b i) (f j))\n    (w : X \u2192 \u211d) (hw : w \u2208 Submodule.span \u211d (Set.range fun i => point (b i))) :\n    row w (point r) = \u2211 j, ((q j : \u211d)/d) * row w (point (f j))",
+      "module": "SpanIntegers",
+      "old_line": 57,
+      "omitted_section_instance": "[Fintype I]",
+      "retained_instances": "[Fintype X] for row/dot and [Fintype F] for the facet sum"
+    }
+  ],
+  "claim_commit": "a41368c20bda0d82759d60a8812f0cd7a490384c",
+  "created_at_utc": "2026-12-12T04:03:08.343416+00:00",
+  "credits": "Original W160 mathematical proofs and W9061605 registered integration ownership preserved. This session only adds justified declaration-local omission commands in new owned copies.",
+  "definitions_and_proof_bodies_unchanged": true,
+  "diff": {
+    "bytes": 1849,
+    "git_blob": "80b70b916bd0b291857ce705255e5d43e490d56f",
+    "path": "verification/erdos128/session-82f0/mesh-repair/foundation-only.diff",
+    "sha256": "5d8d7a3ba64fda037887cd083ed617843d98ea9b5c9ddcc460887b9dedd6e612"
+  },
+  "facefan_source_byte_identical": true,
+  "files": [
+    {
+      "all_original_bytes_recovered_by_deleting_only_omit_lines": true,
+      "candidate": {
+        "bytes": 4305,
+        "git_blob": "27d1ae6f83079ec3cdc873e167fd0b413ebdb349",
+        "path": "lemmas/E128Session82f0/MeshRepair/ClosedMesh.lean",
+        "sha256": "f3fefb039334412db259baf5f24ab2fb745f76120e148b28121be461eec75ca9"
+      },
+      "module": "ClosedMesh",
+      "only_declaration_local_omit_lines_changed": true,
+      "ordinary_imports_unchanged": true,
+      "original": {
+        "bytes": 4284,
+        "git_blob": "3515cf42499de339b565451e409d0d2c8603a5ea",
+        "path": "verification/erdos128/session-82f0/mesh-repair/inputs/ClosedMesh.lean",
+        "sha256": "112697336b740d061c813625bd4c100d35fa48238fad3995e021e2205e11d53d"
+      }
+    },
+    {
+      "all_original_bytes_recovered_by_deleting_only_omit_lines": true,
+      "candidate": {
+        "bytes": 4655,
+        "git_blob": "7d96ca6e93cdc5c0b4d48cf74bcea6c88692492f",
+        "path": "lemmas/E128Session82f0/MeshRepair/FaceFan.lean",
+        "sha256": "00129d7c13fb729912beca737e197a17038c344c3989d73de27fcdeb138b6d87"
+      },
+      "module": "FaceFan",
+      "only_declaration_local_omit_lines_changed": true,
+      "ordinary_imports_unchanged": true,
+      "original": {
+        "bytes": 4655,
+        "git_blob": "7d96ca6e93cdc5c0b4d48cf74bcea6c88692492f",
+        "path": "verification/erdos128/session-82f0/mesh-repair/inputs/FaceFan.lean",
+        "sha256": "00129d7c13fb729912beca737e197a17038c344c3989d73de27fcdeb138b6d87"
+      }
+    },
+    {
+      "all_original_bytes_recovered_by_deleting_only_omit_lines": true,
+      "candidate": {
+        "bytes": 5474,
+        "git_blob": "20906a9146e2a08360d0baf67cd40531bebece3d",
+        "path": "lemmas/E128Session82f0/MeshRepair/SpanBasis.lean",
+        "sha256": "d9bb8e8ff4a1ba58367d12cc05276803aa11a81ad08450cbdf2b5803a5f995b1"
+      },
+      "module": "SpanBasis",
+      "only_declaration_local_omit_lines_changed": true,
+      "ordinary_imports_unchanged": true,
+      "original": {
+        "bytes": 5454,
+        "git_blob": "41ed93e50af27ce6e22c7b2df09391ca274563a7",
+        "path": "verification/erdos128/session-82f0/mesh-repair/inputs/SpanBasis.lean",
+        "sha256": "3e08d9c10c629b544dbb0ddb93c0c6c9c8d3b8ea7856fde03c55ef1aadfe99fe"
+      }
+    },
+    {
+      "all_original_bytes_recovered_by_deleting_only_omit_lines": true,
+      "candidate": {
+        "bytes": 4020,
+        "git_blob": "76343dea41b01d4441499a1090f2a3644563de98",
+        "path": "lemmas/E128Session82f0/MeshRepair/SpanIntegers.lean",
+        "sha256": "bd2b9264676751ef92fba9065f328db67f4d5135686299192e45877e769044c4"
+      },
+      "module": "SpanIntegers",
+      "only_declaration_local_omit_lines_changed": true,
+      "ordinary_imports_unchanged": true,
+      "original": {
+        "bytes": 3960,
+        "git_blob": "ac6efa93d9e541d62d65bc979e77524086d29b10",
+        "path": "verification/erdos128/session-82f0/mesh-repair/inputs/SpanIntegers.lean",
+        "sha256": "044ffa4c4afc8bc34b9de22d1a1f46e39ae9948aabf2c4dd91c9e27b14913dbd"
+      }
+    }
+  ],
+  "formal_acceptance": false,
+  "kind": "EXACT_FOUR_FOUNDATION_INSTANCE_OMISSIONS",
+  "module_names": "Original short module imports retained; dedicated runner stages them in an isolated object directory.",
+  "no_disabled_lint_or_dummy_proof_use": true,
+  "owner": "audit_ready_swarm for four foundation copies only; root owns MeshNodes",
+  "session": "sess-20261211-2255-82f0",
+  "source_based_remaining_risk": "Removing the unused Fintype X from cone_of_coefficients may expose a newly unused section instance in simplex_leaf. No speculative additional omission has been made; the strict gate must report any actual new diagnostic.",
+  "source_commit": "376dc5f7d10f9d7cdb8e7e48f3d3ce55ee921a01",
+  "status": "SOURCE_REVIEW_READY_STRICT_KERNEL_VERIFICATION_PENDING",
+  "warnings": {
+    "bytes": 3460,
+    "git_blob": "7a356d3e4acb30f6f86a9f083462a0e237700faf",
+    "path": "verification/erdos128/session-82f0/mesh-repair/foundation-warnings.json",
+    "sha256": "57baf625d037f36c2f4dccb4a012924ff41c137b9fa030c1816617cb5ba1f640"
+  }
+}

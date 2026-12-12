@@ -14,7 +14,8 @@ def output {c : ℕ} (apex : U) (families : Fin c → List (List U)) : List (Lis
 def Located (vertex : U → X → ℝ) (family : List (List U)) (w : X → ℝ) : Prop :=
   ∃ vs ∈ family, Cone X (vs.map vertex) w
 
-theorem leaf {n : ℕ} (vertex : U → X → ℝ) (b : Fin n → U)
+omit [Fintype X] in
+theorem leaf [Fintype X] {n : ℕ} (vertex : U → X → ℝ) (b : Fin n → U)
     (L : Fin n → (X → ℝ) →ₗ[ℝ] ℝ)
     (diagonal : ∀ i, 0 < L i (vertex (b i)))
     (off : ∀ i j, j ≠ i → L i (vertex (b j)) = 0)

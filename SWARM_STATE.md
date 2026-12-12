@@ -302,3 +302,21 @@ The new candidate replaces only that leaf proof step with a local hmap: List.map
 Checkpoint 2026-12-12T04:31:39.612761+00:00. Scope remains `repair-meshnodes-composition-bridge` under this branch ledger; the existing D1 operations lease is unchanged and no second lease is asserted. The authenticated second run `48929942212` passed all four foundation compiler/kernel pairs and rejected only the MeshNodes leaf composition bridge. Original raw streams and receipt are preserved.
 
 The new source `f3c8c82e8bb3c460f46e5e538fafe2dc5a34d9a9` changes only the leaf proof with an explicit pointwise function/list equality; every public hypothesis, signature and the entire branch proof remain original. Request `e8012cfd08d8fe28727f4c028a15b52fa53b25c08535411b7d6b46d5528699b1` activates the same literal guard `32fc7d95c0ae3b119be869cb4e7385763975886fc3052af066b31fd9d67b4e9d`, six strict compiler/fresh kernel pairs and nine named axiom checks. Workflow, runtime and gates are unchanged. The candidate has zero explicit placeholders and remains Lean PENDING. Full D1 run `48927245556` continues independently; larger Fin10 continuation is inactive and the registered target remains OPEN.
+
+
+### D1 lease and bounded integration evidence at 04:33 UTC — sess-20261211-2255-82f0
+
+The official same-scope heartbeat is native-readback verified at operations commit `3d68604eea5981bbd36c12d9cf232c9fbab8d274`, revision 6456, extending the existing generation-2 D1 lease through `2026-12-12T06:03:12.183978Z`. Its immutable checkpoint is `91860721180f2db7e39f96782448793e7bc54713` and every other registry task is unchanged. Mesh remains a separate proof-local branch-ledger claim; no second operations lease or new proof scope is created.
+
+Actual Mesh push run `48931228901` / job `150493717079` has passed frozen request/source binding and is preparing the exact pinned environment. The full D1 run `48927245556` has all 16 strict replays in progress at the latest reported observation (04:31:56 UTC); no whole-donor verdict is available. Both sets of controls remain unchanged.
+
+The bounded Fin10 matching review `519a16c6` and exact 13-file input inventory are preserved as source-level integration evidence only. They identify a documented support-container lift and explicitly retain missing coverage/acceptance limitations; no larger continuation is activated or claimed. Root's read-only fleet refresh records an already-reconciled MO387302 merge and 29 listed account PRs; it does not assert every PR's CI state or queue clearance. Full donor Lean acceptance is PENDING, remaining explicit placeholders in the frozen D1 closure are 0, and the registered target remains OPEN.
+
+
+### Mesh explicit-instance source checkpoint at 73a996ac — sess-20261211-2255-82f0
+
+The complete original raw failure packet for actual run `48931228901` is authenticated and preserved (verdict `ce7464cd90af580ec8c044d5b3c1a75631cea55808655cc43b3848b57ea0f9f4`). All four foundation compiler/kernel pairs passed. The hmap proof resolved the observed composition mismatch; strict compilation then rejected the automatically included unused section instance in the leaf declaration. No endpoint acceptance is claimed.
+
+Root's exact 3,143-byte candidate `73a996ac457b4c3be33ab0951b412f78e76dfaa2c72c77d6f115261ce606cb62` makes the same original `Fintype X` premise an explicit theorem binder after a declaration-local omit. All other arguments, conclusion, full hmap proof and entire branch are byte-identical. Both independent source reviews pass; the same literal guard and all strict gates remain required. Candidate Lean acceptance is PENDING, and the original five-module closure has zero explicit placeholders.
+
+The read-only post-D1 integration map is archived as a proposed conditional GPath14 adapter only. It creates no scope, proof source, continuation or workflow. Full D1 run `48927245556` continues unchanged; its registered target remains OPEN.

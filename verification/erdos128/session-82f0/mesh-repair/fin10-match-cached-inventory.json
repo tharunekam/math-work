@@ -1,0 +1,303 @@
+{
+  "head": "390edd58e8a2dfcb9207c7be6c728064eb4f7223",
+  "rows": [
+    {
+      "bytes": 19822,
+      "fin10_lines": [
+        {
+          "line": 9,
+          "text": "--   * G(10) = G.comap Prod.fst on V \u00d7 Fin 10 is triangle-free with exactly 100 e edges;"
+        },
+        {
+          "line": 10,
+          "text": "--   * a sparse half S of G(10) gives, through its blob profile a_u = |S \u2229 ({u} \u00d7 Fin 10)| and a"
+        },
+        {
+          "line": 158,
+          "text": "    (G.comap (Prod.fst : V \u00d7 Fin 10 \u2192 V)).CliqueFree 3 := by"
+        },
+        {
+          "line": 165,
+          "text": "    (G.comap (Prod.fst : V \u00d7 Fin 10 \u2192 V)).edgeSet.ncard = 100 * G.edgeSet.ncard := by"
+        },
+        {
+          "line": 167,
+          "text": "  set H := G.comap (Prod.fst : V \u00d7 Fin 10 \u2192 V)"
+        },
+        {
+          "line": 170,
+          "text": "  have hdeg : \u2200 p : V \u00d7 Fin 10, ((univ : Finset (V \u00d7 Fin 10)).filter (H.Adj p)).card ="
+        },
+        {
+          "line": 173,
+          "text": "    have : (univ : Finset (V \u00d7 Fin 10)).filter (H.Adj p) ="
+        },
+        {
+          "line": 174,
+          "text": "        ((univ : Finset V).filter (G.Adj p.1)) \u00d7\u02e2 (univ : Finset (Fin 10)) := by"
+        },
+        {
+          "line": 184,
+          "text": "lemma blow_profile (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset (V \u00d7 Fin 10)) :"
+        },
+        {
+          "line": 185,
+          "text": "    (\u2211 p \u2208 S, (S.filter ((G.comap (Prod.fst : V \u00d7 Fin 10 \u2192 V)).Adj p)).card : \u2124) ="
+        },
+        {
+          "line": 189,
+          "text": "  have hcard : \u2200 p : V \u00d7 Fin 10, ((S.filter ((G.comap (Prod.fst : V \u00d7 Fin 10 \u2192 V)).Adj p)).card : \u2124) ="
+        },
+        {
+          "line": 224,
+          "text": "  set H := G.comap (Prod.fst : V \u00d7 Fin 10 \u2192 V) with hHdef"
+        },
+        {
+          "line": 225,
+          "text": "  have hHn : Fintype.card (V \u00d7 Fin 10) = 10 * n := by"
+        },
+        {
+          "line": 230,
+          "text": "  obtain \u27e8W, hW1, hW2\u27e9 : \u2203 W : Set (V \u00d7 Fin 10), 2 * W.ncard + 1 \u2265 10 * n \u2227"
+        },
+        {
+          "line": 232,
+          "text": "    have hdiv : 10 \u2223 Fintype.card (V \u00d7 Fin 10) := by rw [hHn]; exact dvd_mul_right 10 n"
+        },
+        {
+          "line": 233,
+          "text": "    have hdH : Fintype.card (V \u00d7 Fin 10) ^ 2 \u2264 5 * H.edgeSet.ncard := by"
+        },
+        {
+          "line": 235,
+          "text": "    by_cases hc : \u2203 v, 11 * Fintype.card (V \u00d7 Fin 10) \u2264 27 * (H.neighborSet v).ncard"
+        },
+        {
+          "line": 236,
+          "text": "    \u00b7 obtain \u27e8W, a, b\u27e9 := h1 (V \u00d7 Fin 10) H hHcf hdiv hdH hc"
+        },
+        {
+          "line": 239,
+          "text": "      obtain \u27e8W, a, b\u27e9 := h2 (V \u00d7 Fin 10) H hHcf hdiv hdH hc"
+        },
+        {
+          "line": 260,
+          "text": "      calc (S0.filter (fun p => p.1 = u)).card \u2264 (({u} : Finset V) \u00d7\u02e2 (univ : Finset (Fin 10))).card := by"
+        }
+      ],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R1.H1.R1.lean"
+    },
+    {
+      "bytes": 13920,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R1.H2.R1.H1.R1.lean"
+    },
+    {
+      "bytes": 2583,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R1.H2.R1.H2.R1.H3.R2.lean"
+    },
+    {
+      "bytes": 67548,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R1.H2.R1.H2.R1.lean"
+    },
+    {
+      "bytes": 22362,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R1.H2.R1.lean"
+    },
+    {
+      "bytes": 139068,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R1.H2.R2.H2.R1.lean"
+    },
+    {
+      "bytes": 3166,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R1.H2.R2.lean"
+    },
+    {
+      "bytes": 2288,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R1.H2.R3.H1.R1.lean"
+    },
+    {
+      "bytes": 2602,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R1.H2.R3.lean"
+    },
+    {
+      "bytes": 10851,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R1.lean"
+    },
+    {
+      "bytes": 35207,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H1.R1.lean"
+    },
+    {
+      "bytes": 33972,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H2.R1.H2.R1.lean"
+    },
+    {
+      "bytes": 6111,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H2.R1.H2.R2.lean"
+    },
+    {
+      "bytes": 40446,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H2.R1.lean"
+    },
+    {
+      "bytes": 152530,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H2.R2.H1.R1.lean"
+    },
+    {
+      "bytes": 7848,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H1.R1.lean"
+    },
+    {
+      "bytes": 8213,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.lean"
+    },
+    {
+      "bytes": 92257,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean"
+    },
+    {
+      "bytes": 10027,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.lean"
+    },
+    {
+      "bytes": 18369,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R2.lean"
+    },
+    {
+      "bytes": 71021,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.lean"
+    },
+    {
+      "bytes": 82632,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean"
+    },
+    {
+      "bytes": 107010,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H2.R2.lean"
+    },
+    {
+      "bytes": 6329,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H2.R3.lean"
+    },
+    {
+      "bytes": 58738,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H3.R1.H1.R1.lean"
+    },
+    {
+      "bytes": 5064,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H3.R1.H2.R1.H1.R1.lean"
+    },
+    {
+      "bytes": 4040,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H3.R1.H2.R1.lean"
+    },
+    {
+      "bytes": 146912,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H3.R1.lean"
+    },
+    {
+      "bytes": 447851,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H3.R2.H1.R1.lean"
+    },
+    {
+      "bytes": 400033,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.H3.R2.lean"
+    },
+    {
+      "bytes": 520207,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R2.lean"
+    },
+    {
+      "bytes": 85077,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R3.H1.R1.lean"
+    },
+    {
+      "bytes": 59505,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R3.H1.R2.lean"
+    },
+    {
+      "bytes": 52430,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R3.H2.R1.lean"
+    },
+    {
+      "bytes": 3066,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R3.H2.R2.lean"
+    },
+    {
+      "bytes": 48023,
+      "fin10_lines": [],
+      "literal_neighbors": false,
+      "path": "reductions/Erdos128.erdos_128.R3.lean"
+    }
+  ],
+  "status": "historical_cached_inventory_only"
+}
