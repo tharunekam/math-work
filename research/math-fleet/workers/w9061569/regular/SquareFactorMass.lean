@@ -22,7 +22,7 @@ theorem square_factor_ratio (m a : ℝ) (hm : 0 < m) (ha : 0 ≤ a) :
   have h1 : m-a ≤ |a-m| := by
     have h := neg_abs_le (a-m)
     linarith
-  have h2 : (m-a)*m ≤ |a-m|*(m+a) := by
+  have h2 : (m-a)*m ≤ |a-m| * (m+a) := by
     nlinarith [mul_le_mul_of_nonneg_right h1 hm.le,
       mul_nonneg (abs_nonneg (a-m)) ha]
   calc
@@ -53,7 +53,7 @@ theorem square_factor_finite (E T R d n b : ℝ)
     n/5 ≤ b := by
   have hnd : 0 ≤ n*d := mul_nonneg hn hd.le
   have h : d*(n/5) ≤ d*b := by nlinarith
-  exact (mul_le_mul_left hd).1 h
+  exact (mul_le_mul_left₀ hd).1 h
 
 end Erdos552
 
