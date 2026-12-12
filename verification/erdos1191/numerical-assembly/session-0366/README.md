@@ -6,9 +6,32 @@ Immutable dependency baseline: `f1741d46df71efeb21c63c00227de8857a11f7b3`
 
 ## Status
 
-The three owned modules are source-reviewed candidates. Native compilation, exact-contract checking, recursive axiom audits, and independent target-module kernel replay are **pending**. They are not yet marked PROVED. No registered H2/root result, stock verdict, upstream submission, or leaderboard gain is claimed.
+The three exact owned scopes are **PROVED and RELEASED** at 2026-12-12T01:13:42Z. Their repaired source at `c042eeb597076b54be2ac8880150de31b863de7d` passed all 35 strict native compilations, all independent contracts and recursive standard-only axiom audits, and all 35 separate target-module kernel replays. Root independently reran the complete offline authenticator with exit code 0. Isolation, registered H2/root, stock acceptance and upstream submission remain open.
 
 The scope was atomically claimed and read back at `5685e0f0c66af844a56a171c7c71fd01b16d9a38`, 2026-12-12T00:40:16Z. It covers only the three new Lean files, this evidence directory, the dedicated workflow, and the corresponding shared-ledger entries.
+
+## Accepted native receipt
+
+Successful [run 48910279880](https://github.com/tharunekam/math-work/actions/runs/48910279880), job 150423576833, verifies the exact repaired source. The complete original artifact 16587962769 is `run-48910279880/artifact.zip`: **5,629,470 bytes**, SHA256 `a73d0b82bb5ab8e243ac82eeabc3dab12fe76a87f8c27fa79008c6e70ad21798`.
+
+The independent validator checked all 466 ZIP members and all 465 manifest entries against the actual bytes, including the 31 unchanged dependencies, three new modules, ten original expanded contracts and 49 native objects/companions. All 109 setup/proof commands plus the separately recorded original extraction returned zero. All 265 generated and 84 original source-located axiom reports passed; every one of the ten new public theorems and ten independent contracts reports exactly `propext`, `Classical.choice` and `Quot.sound`.
+
+| Target | Strict compile | Target kernel replay |
+| --- | ---: | ---: |
+| AnnularStatistics0366 | 3.518 s | 3.987 s |
+| AnnularNumericalTest0366 | 4.974 s | 3.746 s |
+| AnnularHorizonAssembly0366 | 3.542 s | 3.860 s |
+| ExpectedTypes | 3.046 s | 3.516 s |
+
+The complete native commands, raw stdout/stderr and resource receipts, original and generated source bytes, runtime binaries/package bindings, native objects, run/job/artifact metadata and job log are retained. This is target-module kernel replay; it does not claim a separate kernel replay of the whole Mathlib import closure. The independent review and root summary are beside the original ZIP.
+
+Reproduce the offline authentication from this problem branch:
+
+```bash
+python3 -I verification/erdos1191/numerical-assembly/session-0366/authenticate.py --repo . --packet verification/erdos1191/numerical-assembly/session-0366/run-48910279880
+```
+
+The frozen authenticator is 45,498 bytes, SHA256 `8011c1ad76661885f89528122a49e2ff2dcb393d0857fd122350cf2e7131e9fd`. The independent review is 581,818 bytes, SHA256 `af85ed82fbf4bf3d4abfb5d133dac74aff7f019779e58332a93261c6eb7080ea`. Authentication reads and checks the recorded hosted evidence; it does not run Lean locally.
 
 ## First native attempt and exact repair
 
@@ -16,7 +39,7 @@ Run [48909021766](https://github.com/tharunekam/math-work/actions/runs/489090217
 
 The final assembly compile returned1 on exactly two local elaboration steps: `single_le_sum` required its explicit function parameter, and `omega` did not retain nonnegativity of a natural power when proving the positive cutoff. The repair supplies `(f := fun k => value b (4 ^ k))` and replaces that positivity tactic by `Nat.succ_pos ((4 : ℕ) ^ (7 * t))`. Every theorem statement, hypothesis, constant and all ten independent contracts remain unchanged. Revised assembly:10035B, SHA256 `e345cc5a74a85fe4e066a2b4d32f6176b400b1f7a6c089eedf62ba71ed564c14`.
 
-Complete failed artifact16588466634 is retained under `attempts/run-48909021766/`:5411480B, SHA256 `305b7d000da2f08fe1b4ce79ea3c91eda596de8f0364ec04c385712aa693372a`. All450 archive members and449 manifest entries were checked against the actual ZIP bytes. It records104 setup/proof commands (103successful, one failed), plus the separately successful original extraction. The final assembly audit/kernel and independent-contract module were not run. Raw metadata, job log, diagnostics and actual native objects are preserved. A complete repaired-source native run is required before acceptance.
+Complete failed artifact16588466634 is retained under `attempts/run-48909021766/`:5411480B, SHA256 `305b7d000da2f08fe1b4ce79ea3c91eda596de8f0364ec04c385712aa693372a`. All450 archive members and449 manifest entries were checked against the actual ZIP bytes. It records104 setup/proof commands (103successful, one failed), plus the separately successful original extraction. The final assembly audit/kernel and independent-contract module were not run. Raw metadata, job log, diagnostics and actual native objects are preserved. That failed verdict is retained unchanged; the complete repaired-source run documented above subsequently passed.
 
 ## Exact mathematical result
 
@@ -70,7 +93,7 @@ The fixed threshold used by the assembly is L=2*T+J+R0+1, where the original rem
 
 The dedicated workflow `.github/workflows/e1191-numerical-assembly-0366.yml` stages the actual immutable dependency closure and the three new sources, plus independently restated full public contracts in `ExpectedTypes.lean`.
 
-The intended closure contains 31 unchanged dependency modules and these four new/checking modules, for 35 total. The original W96 extraction is reproduced from its pinned genuine source and original extractor. Existing source bytes and original axiom-print locations are preserved, including the ordinary public abbrev in WeightedSidonCollisionC022. The new inventory explicitly includes that public abbrev; it does not change the historical dependency or older accepted packets.
+The accepted closure contains 31 unchanged dependency modules and these four new/checking modules, for 35 total. The original W96 extraction is reproduced from its pinned genuine source and original extractor. Existing source bytes and original axiom-print locations are preserved, including the ordinary public abbrev in WeightedSidonCollisionC022. The new inventory explicitly includes that public abbrev; it does not change the historical dependency or older accepted packets.
 
 Acceptance requires all of the following actual evidence:
 
