@@ -1,0 +1,35 @@
+import OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R1
+
+/-
+Original sample 21 certificate by sess-20261210-0037-a639, retained verbatim
+as natural-number reconstruction data (table21 and four block21_0 words).
+Original blob 26fa598488698debe917598b7e1e322e679779c0, SHA256
+ab33fbba3275227ab3e11c5e259c23cc48ce7245e9e56d39719d7bf40f25e562.
+The registered-parent, obstruction, W9061580/W9061629, b95b, 92ea, a639,
+selection, classification, solver, resolution and certificate authors retain
+all original credit. 3823 supplied the canonical semantic trace bridge;
+l8f5 adds this imported-child application and rechecks both trace equalities
+against that canonical bridge. It is not an Init-only surrogate.
+-/
+
+private def table21 : Nat → Nat × Nat := fun j =>
+  if j = 0 then (0x6004002000, 0x3e500025a0003d8) else
+  (0, 0)
+
+private def block21_0 : List Nat := [
+  0x4a7d2a04a832a14a872a2ca8d2a3ca952a5ca9b2a74a9ea532c69090000639c379e3088fdc5ad9a470d59c8d03dbb067a32bae7e50e6cc6f33d0cf52c7cd69aa768d780025ad0eda6e01ab7234ba1834b0462017253e515b9ad0b8b43b29d0d00de22493097b6aa7ac0636aed1e46ad3312acc1b4545db8dcc56018206761c2e3650f2aaf4a1fcd5a1f46b518e7cd43803710d1b76dbfa6ec7a605c82798df20ad110aab8b85a463c1587b99eac006b77414b45191552ea2bc69c3a4c2b5822b1b5a0ae29c84a9830223221d09cd,
+  0x4a7d2a04a852a1ca8b2a3ca952a5ca9b2a74a9eb1a00063f716b6691c95727f36e0c6fb3d4d30b5727a51ba92329b40c211114466acce4402ec24022d04b7c47daafa32883a2187e4f3a8c84218b04d5,
+  0x4a7d2a04a852a1ca8b2a3ca952a5ca9b2a74a9ea532c680018c223f716b6691c3c714cc95727f0e6cc6fb3d4b6a2efed30b5726ea48cb23491384be9b40c214a7511448d8daab3d8791b30663e2c083a524532a82d4b2a8b6fe7a609e627c1110446a9585b1ad5ea3131d0ca0187e9581224e73c2febbca1feb1b37740ad0ece7ab37b4e168b2e2ad9ec27b9ab68004001aaaf04ca14d8af032c1609e7,
+  0x129f4a812a14a872a2ca8f2a54a972a6ca9d2a7a94cb1a00063088fdc5ad9a470f1bb0714cc95727f0e6cc6fb1c0cf52da88d7aefed30b5726ea48d244e04624be9b40c214a74de239e30c3445123636aa7ac33d8791b30663e2c083a524532a82d4b2a8b6fe7a609e627c1110a5616c6a3131d0ca0187e9584aa5283b59471e1baec80b0985b72200b1b82b43b3b7b4e168b2e7b09ee6004001a13285362bc13ce4f48cb032d2abcab32b68ae28ab62b19eac4c2b774bc69a62aa]
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 65536 in
+theorem OMA.solution : OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R1.H1 := by
+  apply (OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.refuted_iff_raw
+    21 _ _ (by rfl) (by rfl)).mp
+  have started := OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_start 21 table21
+  have extended := OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_extend
+    21 9552 table21 block21_0 started (by decide +kernel)
+  exact OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_finalize
+    21 9555 table21 extended (by decide +kernel)
+
