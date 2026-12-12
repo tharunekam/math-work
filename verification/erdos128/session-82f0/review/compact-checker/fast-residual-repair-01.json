@@ -1,0 +1,41 @@
+{
+  "changes": [
+    "Annotate the enumerate tail lambda and sum binder with Fin n in sumEntries_enumerate.",
+    "Use Bool.and_eq_true_iff.mp in the three conjunction extractions."
+  ],
+  "failure": {
+    "diagnostic_bytes": 2233,
+    "diagnostic_path": "/workspace/scratch/91ecf0fdc17d/upstream-audit-82f0/session-82f0/e128-run-48922001195/diagnostic/e128-verification/0024-compile-E128Session82f0.Compact.FastResidual.stdout",
+    "diagnostic_sha256": "4a8318104291afa0134502d37d002e86a613aeac27e68f7d52fb62f831770b70",
+    "errors": [
+      "181:40 untyped tail lambda prevents resolving Fin.succ",
+      "214:17,229:17,244:16 Bool.and_eq_true.mp is unknown",
+      "243:58 residual CheckLeaf goal follows the failed final Boolean proof step"
+    ],
+    "run_id": 48922001195,
+    "source_commit": "576ab5416774630dbd0a15ccd1a02a686c2033a4"
+  },
+  "new_source": {
+    "bytes": 9232,
+    "path": "lemmas/E128Session82f0/Compact/FastResidual.lean",
+    "sha256": "9f7569784aa8a784436310e6591cab61de1d84e7b33521fa71e4114c1da98bf7"
+  },
+  "old_source": {
+    "bytes": 9204,
+    "sha256": "8ef9f5feb7f2091db9592c16f8f3758ab9b4731f2685fa393675260e7c9d680f"
+  },
+  "primary_api": {
+    "declaration": "theorem and_eq_true_iff {x y : Bool} : (x && y) = true \u2194 x = true \u2227 y = true := Iff.of_eq (and_eq_true x y)",
+    "line": 176,
+    "sha256": "ee68370968bd91b779b2f2063bad8701bd5f455b32ea8d503a5234dc3a3cb10a",
+    "url": "https://raw.githubusercontent.com/leanprover/lean4/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Data/Bool.lean"
+  },
+  "scope": "FastResidual proof-script type and Bool API repair; all computational definitions, theorem statements, Tiny/Probe data, accepted dependencies, and exact external guard remain unchanged.",
+  "status": "SOURCE_REPAIR_ONLY_STRICT_GENERIC_RETRY_REQUIRED",
+  "unified_diff": "--- FastResidual.frozen.lean\n+++ FastResidual.lean\n@@ -177,8 +177,8 @@\n   | succ n ih =>\n       intro f i j\n       rw [Fin.sum_univ_succ]\n-      change entry (f 0) i j + sumEntries (enumerate (fun t => f t.succ)) i j =\n-        entry (f 0) i j + \u2211 t, entry (f t.succ) i j\n+      change entry (f 0) i j + sumEntries (enumerate (fun t : Fin n => f t.succ)) i j =\n+        entry (f 0) i j + \u2211 t : Fin n, entry (f t.succ) i j\n       rw [ih]\n \n /-- The only cached vectors/matrices are constructed from the actual original\n@@ -211,7 +211,7 @@\n   | cons x xs ih =>\n       intro h i\n       change (decide (0 \u2264 x) && rowNonnegative xs) = true at h\n-      have hs := Bool.and_eq_true.mp h\n+      have hs := Bool.and_eq_true_iff.mp h\n       cases i with\n       | zero => exact of_decide_eq_true hs.1\n       | succ i => exact ih hs.2 i\n@@ -226,7 +226,7 @@\n   | cons x xs ih =>\n       intro h i j\n       change (rowNonnegative x && allNonnegative xs) = true at h\n-      have hs := Bool.and_eq_true.mp h\n+      have hs := Bool.and_eq_true_iff.mp h\n       cases i with\n       | zero => exact rowNonnegative_sound x hs.1 j\n       | succ i => exact ih hs.2 i j\n@@ -241,7 +241,7 @@\n \n theorem checkLeafFast_sound {r : \u2115} (s : LinearSystem r) (g : Graph) (d : Leaf r)\n     (h : checkLeafFast s g d = true) : CheckLeaf s g d := by\n-  have parts := Bool.and_eq_true.mp h\n+  have parts := Bool.and_eq_true_iff.mp h\n   have hhead := of_decide_eq_true parts.1\n   refine \u27e8hhead.1, hhead.2.1, hhead.2.2.1, hhead.2.2.2, ?_\u27e9\n   intro i j\n",
+  "verification": {
+    "local_lean_run": false,
+    "reverse_only_five_textual_changes_recovers_frozen_source": true,
+    "strict_compile_kernel_literal_type_axiom_verdict": "PENDING_HOSTED_RETRY"
+  }
+}

@@ -177,8 +177,8 @@ theorem sumEntries_enumerate : ∀ {n : ℕ} (f : Fin n → Matrix) (i j : ℕ),
   | succ n ih =>
       intro f i j
       rw [Fin.sum_univ_succ]
-      change entry (f 0) i j + sumEntries (enumerate (fun t => f t.succ)) i j =
-        entry (f 0) i j + ∑ t, entry (f t.succ) i j
+      change entry (f 0) i j + sumEntries (enumerate (fun t : Fin n => f t.succ)) i j =
+        entry (f 0) i j + ∑ t : Fin n, entry (f t.succ) i j
       rw [ih]
 
 /-- The only cached vectors/matrices are constructed from the actual original
@@ -211,7 +211,7 @@ theorem rowNonnegative_sound : ∀ xs : Row, rowNonnegative xs = true →
   | cons x xs ih =>
       intro h i
       change (decide (0 ≤ x) && rowNonnegative xs) = true at h
-      have hs := Bool.and_eq_true.mp h
+      have hs := Bool.and_eq_true_iff.mp h
       cases i with
       | zero => exact of_decide_eq_true hs.1
       | succ i => exact ih hs.2 i
@@ -226,7 +226,7 @@ theorem allNonnegative_sound : ∀ xs : Matrix, allNonnegative xs = true →
   | cons x xs ih =>
       intro h i j
       change (rowNonnegative x && allNonnegative xs) = true at h
-      have hs := Bool.and_eq_true.mp h
+      have hs := Bool.and_eq_true_iff.mp h
       cases i with
       | zero => exact rowNonnegative_sound x hs.1 j
       | succ i => exact ih hs.2 i j
@@ -241,7 +241,7 @@ def checkLeafFast {r : ℕ} (s : LinearSystem r) (g : Graph) (d : Leaf r) : Bool
 
 theorem checkLeafFast_sound {r : ℕ} (s : LinearSystem r) (g : Graph) (d : Leaf r)
     (h : checkLeafFast s g d = true) : CheckLeaf s g d := by
-  have parts := Bool.and_eq_true.mp h
+  have parts := Bool.and_eq_true_iff.mp h
   have hhead := of_decide_eq_true parts.1
   refine ⟨hhead.1, hhead.2.1, hhead.2.2.1, hhead.2.2.2, ?_⟩
   intro i j

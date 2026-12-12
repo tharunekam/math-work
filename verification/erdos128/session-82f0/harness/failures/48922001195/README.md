@@ -1,0 +1,5 @@
+# Authenticated failure for run 48922001195
+
+Source 576ab5416774630dbd0a15ccd1a02a686c2033a4, request d6a1656c8cf50a5dbd8c58093e0d3331ef51b278b926f2bec69264bf4dcc4c08, activation 0ccac9c5a7cb8b0eaa7d6b65e12c2701d31a9b1a. All five accepted prerequisite modules passed strict compilation and fresh kernel replay. FastResidual then failed strict compilation on one untyped Fin successor in sumEntries_enumerate and three unknown Bool.and_eq_true.mp references. Its author received the exact raw diagnostic. No generic soundness, tiny oracle, literal guard or named-axiom acceptance is claimed by this attempt.
+
+Artifact 16593382228, 5,603,451 bytes, SHA256 2a13712675385a34bd5dbb3fc568f8406aede1e6cfa7a86eaabfecd93dbe3775. Every immutable source/runtime/control/request binding, original byte index, attempted command and passed-prefix object was independently authenticated. All 105 raw files are preserved byte for byte. Compiled objects and the re-downloadable ZIP cache are excluded from this archive. All runtime, strict compiler, kernel and named standard-axiom gates remain unchanged.

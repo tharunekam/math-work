@@ -1,0 +1,5 @@
+# Authenticated failure for run 48918985164
+
+Source b472db1fcc7e087f137f2ef7a4457e94411f4625, request 56263d9f9a35f67452bf8006db6a286be5bb8253a29685ca5c406e477a0e7d3d, activation 22c13506d09e9d82d125d1ff17357a3aa38390c0. PackedArithmetic passed strict compilation in4.573840s and fresh kernel replay in4.525231s. The actual ReconstructPackedProbe compile timed out after1800.264832s (limit1800s,exit-15); no closed integer oracle acceptance, fresh Probe kernel or named-axiom result was reached. Both original stdout and stderr for the timed-out command are empty. This is bounded computation failure, not a mathematical contradiction.
+
+Artifact 16594640291, 5,296,057 bytes, SHA256 e2eb9ec5c6e826286f88a1942913d4078153815b86fd81547ae76b361a3c4da0. Every immutable source/runtime/control/request binding, original byte index, attempted command and passed-prefix object was independently authenticated. All 91 raw files are preserved byte for byte. Compiled objects and the re-downloadable ZIP cache are excluded from this archive. All runtime, strict compiler, kernel and named standard-axiom gates remain unchanged.
