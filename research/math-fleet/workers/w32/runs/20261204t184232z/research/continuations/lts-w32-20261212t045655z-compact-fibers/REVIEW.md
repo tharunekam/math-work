@@ -1,0 +1,15 @@
+# Separate arithmetic replay and review
+
+The original Python and JS implementations enumerated two-group tags in different bit orders, which changed the tag-dependent residue masks. Reversed the Python word enumeration to agree with the committed JS; reran both Python programs locally. All 58 configurations now agree on complete attained palette size and tested central maximum fiber; all 24 sparse cases also agree on minimum pin and the aggregate actual nonreflection count. Python separately enumerates nonvertical collisions from the primitive line equation and checks it against norm histograms, obtaining 216,634 nonvertical pairs across the axis box tests and full-grid corner/central pins. The 40 axis box tests have 607,556 actual unordered equal-distance pairs including reflections. The oblique replay checks 56,294 equal-distance secants (including parallel ones), and checks that every one meets the primitive congruence. Exact all-edge counts for full grids use difference overlap weights, rather than explicit n^2 nested loops; sparse tests use direct loops. Total 1,028,268,032 mixed edges accounted for per implementation, counting repeated controls as separate configurations. All spectra primitive. No root-scale saving.
+
+Executed source SHA256s:
+- compact.py: 60555c89acac62407b85277a3b933ba07e979da613c6fbc36210af1af6d0b127
+- oblique.py: 5d1435f2d31c6545ac410c70e5c06e65ca87578ddbabe1946a592fc93c2e25b7
+- raw compact.py stdout: f759feda490789f1ef0d044be57890f6750b9b8dd78f3271e949b2a5fe42e4f1
+- raw oblique.py stdout: 7a790f9ffdcf8af7a3b60f9aaf0e70c9dd2ed463250c4f437897b72fa7d48808
+
+The shortest lattice vector proof does not assume that h0 is primitive in Z^2. The determinant-line count uses differences of lattice vectors, whose lengths are at least lambda. For the arbitrary translated index box, line step (-v,u) is valid for primitive h; the exact number of allowed shifts may be smaller than the upper bound, which only strengthens it. The circle-line matching holds globally within a fixed label, including points on a tangent line. The condition R odd is necessary for cancellation of the factor 2. The support decoding assumes squarefree T, and excludes primes dividing 1+s^2. The oblique tests use s=3 only where that hypothesis holds. Same-worker mathematical review, not external independent review.
+
+The 784-declaration aggregate already passed run 48923621403 (job 150468587031), source commit 754aa37334fc62a82451bccb911fd2e5798cbaf2. Logs show 1568 information diagnostics, no warnings/errors from Lean, and 784 standard-axiom entries. Both 47454568642 and 47457039329 reconfirmed completed/success. Research only. Current new five algebraic declarations are candidate source until the pinned workflow returns a clean receipt. Local Lean not installed; GitHub direct DNS unavailable. No site claim or official acceptance.
+
+Both registries rechecked after the first checkpoint: exact operations generation 144 at 470451b0e79038de4c128c9cf52cebab74624f52; earlier fleet head 1d608f91f784e14a1c7eed4090067c745a44a67c has no exact target.
