@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "fffcf1c61725beb1a37047b86d9142e79ac75f7e",
-  "coordination": "G26 designated label live at operations revision 6729; registry checkpoint 1aed9118e5bc8548249053cb31f010d657056497, expiry 2026-12-13T16:33:43.513338Z. Base worker HEAD 8bca6052609204b850cc35a149ed9f52f4a190c3. Integrate by expected-SHA guard; renew only via stock planner.",
+  "coordination": "G26 designated label live at operations revision 6731; registry checkpoint f744e4b4a6714abbdbdb4d9d7f291010065bc1e7, expiry 2026-12-13T17:14:57.489826Z. Base worker HEAD 9ccb1f4f9475b749a001050bffa5d7f24fca7de3. Integrate with expected-SHA guard; renew only via stock planner.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -3886,7 +3886,71 @@
         "repeat_byte_identical": true,
         "local_immutable_blob_match": true
       },
-      "limitations": "Full graph spectral/limit proof mathematical; nine auxiliary Lean declarations accepted on first strict run. No explicit universal threshold, no large near-band realizations, no external novelty claim, independent parallel helpers unavailable."
+      "limitations": "Full graph spectral/limit proof mathematical; nine auxiliary Lean declarations accepted on first strict run. No explicit universal threshold, no large near-band realizations, no external novelty claim, independent parallel helpers unavailable.",
+      "finite_threshold": {
+        "proof": "8905b8feeb60efbe9eb2ef8f89d2ea2af5f8875f",
+        "d_min": 1000000000000,
+        "scope": "Balanced regular family only: a=2 residue0 mod4 r<=2 impossible; a=3 residue0 mod8 r<=2, residue1 mod8 r<=3 impossible. Prior fixed-trace reduction remains asymptotic. The finite threshold uses PSD trace-norm negative-part error and rational cubic margin; not end-to-end formalized.",
+        "lean": {
+          "module": "PronicRegularFiniteRank.lean",
+          "source_commit": "19ccc81e5245648daaeda6613122f90e03bb666e",
+          "blob": "8c1502e05c889d4a19388bec6d3d0b0d989992ff",
+          "sha256": "98f4efcb1f84f58ab42030dcabd7b6d05cfdbd1728282f7cc402dee813b7f224",
+          "failed_run": 49129786368,
+          "repair": "reciprocal atom normalization; unchanged public signatures",
+          "run": 49130024421,
+          "job": 151130700746,
+          "declarations": 4,
+          "exit_code": 0,
+          "receipt": "841922dacd20f5e30063f10e55807e9b28636427"
+        }
+      },
+      "heartbeat": {
+        "run": 49129599740,
+        "job": 151129337556,
+        "registry_commit": "cc0369020a00addf815047a8acb21fdd012d77f2",
+        "registry_revision": 6730,
+        "expires_at": "2026-12-13T17:14:57.489826Z",
+        "checkpoint": "f744e4b4a6714abbdbdb4d9d7f291010065bc1e7"
+      }
+    },
+    "g26_pronic_irregular_rank_two": {
+      "proof": "2f1a8423323b26d02395469393da37d494f901f8",
+      "path": "pronic_irregular_rank_two.md",
+      "scope": "Actual simple C4-free graph minimum degree >=d at exact-pronic d=h(h+1), nearest bands N=d²+d/2+eta, distinguished four roots h,-h-1,h+a,-h+a-1 with a=2,3. Bounded r: degree surplus alpha=O(d^(-3/2)), only O(sqrt(d)) high vertices, via nuclear norm and second neighborhood Perron expansion P(lambda)E_ii=P(d)/N+2du_i+2(Au)_i+o_L1(1), cancellation of global 4d alpha. Irregular diagonal residue reduces to regular lattice. For a=2 d/2+eta=0 mod4 r>=3; a=3 residue0,1 mod8 r>=4; a=3 residue6,7 mod8 r>=3. In residue0 a=3 rank3 would saturate all g/d=-3/2 and signless energy forces antipodal support, inconsistent with quarter-integral Gram lattice. More generally all bounded positive exceptional modes simultaneously tending to -3/2 is impossible. Combined with earlier fixed-trace reductions, regular/irregular fixed nonnegative trace bulk-pair r<=2 excluded on d/2+eta=0 mod8 infinitely many degrees. No unrestricted forbidden orders or root.",
+      "lean": {
+        "module": "PronicIrregularRankTwo.lean",
+        "source_commit": "2c2541455a76d36502ff4787c654ab6f4fdd958c",
+        "blob": "c1ad364b2ee996d3c8e5abdb68cb9c048e669c67",
+        "sha256": "644402c6ab94f1a30899e5d810ff0060729589ed1c7525a0af8050d03355b682",
+        "run": 49130130303,
+        "job": 151131041040,
+        "declarations": 7,
+        "exit_code": 0,
+        "receipt": "841922dacd20f5e30063f10e55807e9b28636427",
+        "receipt_path": "verification/g26/pronic-irregular-finite-rank-receipts.json"
+      },
+      "audit": {
+        "source_commit": "8e62c7f530ca506e699a3a0c6bcb1b608fe65d84",
+        "result_commit": "bdd8561161ec344706b1ce0c70cc53e8270daed6",
+        "source_blob": "e83b9746cf4c532d470f8d261142174db3669609",
+        "result_blob": "526aeacb4ae7d73c99969ca7a8903cae0f262c5a",
+        "source_sha256": "0a3d633a321fff08eba3d49d92d57d2f2b7185adeb1b5de722ff81024fe392a7",
+        "result_sha256": "f6dc2e09e409268b5354a4dd684ad15ca262112cced5da2f64a275582f1a84df",
+        "graphs": 86,
+        "irregular": 33,
+        "near_band": 11,
+        "diagonal_rows": 2166,
+        "signed_rows": 2166,
+        "high_rows": 190,
+        "projected_rows": 1083,
+        "rank_transfers": 172,
+        "cube_bounds": 86,
+        "trace_ledgers": 86,
+        "repeat_byte_identical": true,
+        "local_immutable_blob_match": true
+      },
+      "limitations": "Graph spectral, Perron expansion, weak convergence and rank-three saturation mathematical proofs; seven new algebraic declarations kernel accepted. No explicit irregular degree threshold, no large near-band realization, overlapping small controls, no external novelty claim, no independent parallel agent helpers."
     }
   },
   "results": [
@@ -4449,7 +4513,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Extend exact diagonal-residue method to irregular graphs without incorrectly replacing the Perron projection by J/N at diagonal precision; address other regular residue classes, r>=3 and unrestricted minimum-degree root. Continue only as designated live generation or through stock planner.",
+  "next_action": "Investigate residual rank >=3 for a=2 and other residue classes using exact irregular diagonal precision and quarter-lattice non-antipodal transport, or extend beyond exact-pronic bulk/fixed trace. Pursue unrestricted minimum-degree obstruction at each fixed Ramsey offset. Honor current lease and stock planner.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
