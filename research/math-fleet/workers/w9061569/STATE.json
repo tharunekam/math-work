@@ -10,8 +10,8 @@
   "prize_usd": 100,
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
-  "previous_checkpoint": "fffcf1c61725beb1a37047b86d9142e79ac75f7e",
-  "coordination": "G26 designated label live at operations revision 6731; registry checkpoint f744e4b4a6714abbdbdb4d9d7f291010065bc1e7, expiry 2026-12-13T17:14:57.489826Z. Base worker HEAD 9ccb1f4f9475b749a001050bffa5d7f24fca7de3. Integrate with expected-SHA guard; renew only via stock planner.",
+  "previous_checkpoint": "bf74499bdf43b4e488df063c2d497f81a443265e",
+  "coordination": "G26 designated label verified live at operations revision 6742; registry checkpoint bf74499bdf43b4e488df063c2d497f81a443265e, expiry 2026-12-13T17:22:57.199702Z. Base worker HEAD 8b998a3a2588c7627ec34f2ce4c8fee950b174d4. Use expected-SHA guard and stock heartbeat only.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -3951,6 +3951,54 @@
         "local_immutable_blob_match": true
       },
       "limitations": "Graph spectral, Perron expansion, weak convergence and rank-three saturation mathematical proofs; seven new algebraic declarations kernel accepted. No explicit irregular degree threshold, no large near-band realization, overlapping small controls, no external novelty claim, no independent parallel agent helpers."
+    },
+    "g26_pronic_compressed_trace": {
+      "proof": "dbc08fb597a1d82cd853f25a6c53d6cd1f720cab",
+      "path": "pronic_compressed_trace.md",
+      "scope": "General nonnegative symmetric M=rank-k K+operator-tail T: relative-bin partition m=O_delta((log N)^k), for every coordinate subset S sum_{i in S} K_ii>=-2Bk delta²-epsilon*m. No delocalization needed. Bounded k (even o(log N/log log N)) with polynomially small tail implies negative diagonal mass o(1), hence trace K>=-o(1). Actual C4-free graph at exact pronic d=h(h+1), N=d²+d/2+eta, fixed balanced a=2,3, bounded r: normalized exceptional limits x in [-1.5,1] satisfy sum x>=-1.5. Combined with prior irregular residue law, a=3 residues 0,1,5,6,7 modulo 8 require r>=5,6,3,4,4 respectively. Arbitrary near-band graphs with alpha->0 cannot have two normalized closed-leave eigenvalues tending to -1.5; absolute-value Rayleigh and orthogonal sign-vector contradiction. Therefore a=3 residue0 rank5 must have three positive and two negative exceptional limits, both negative magnitudes >1. For a=2 residue0 mod4 rank3, all limits nonzero, with one positive z>0.97 or two positive squared magnitudes >=1/2. No exclusion of final shift-two rank3 profile or unrestricted Ramsey witnesses.",
+      "lean": {
+        "module": "PronicCompressedTrace.lean",
+        "source_commit": "988a703a388c158c36c75bc2071c66e1e562ef1d",
+        "source_blob": "1204f981d89325281b0807fdc93be3f1edcd4486",
+        "sha256": "8c6ee7d44c4288fd788935f840be4fcccffd0198f2a6d4fe2949fb771ea18625",
+        "run": 49136169442,
+        "job": 151150313479,
+        "exit_code": 0,
+        "declarations": 7,
+        "failed_runs": [
+          49135749120,
+          49135935999
+        ],
+        "repair": "Reserved lambda identifier normalization only; public proposition unchanged.",
+        "receipt": "e11f4dc3cd2eb5326f67d47f2de5ea6261833503",
+        "receipt_path": "verification/g26/pronic-compressed-trace-receipts.json",
+        "historical_G16_declarations_revalidated": 10
+      },
+      "audit": {
+        "source_commit": "3a4e458e9c7f305a32ef87991ba25c398b8ad5ef",
+        "result_commit": "4fd45b0c4a3551da28bd78a3e79023575852948e",
+        "source_blob": "544492ed9cf5ef84002c9e7bfcd803825ea961da",
+        "result_blob": "ee6130fca1d4ca0acd9e2fc94e60f27ae66519da",
+        "source_sha256": "89c4eccd5d86942224a78d1bfe8e818fa97dc036d3c9a988d00f071ee6fddcca",
+        "result_sha256": "1efcd550d82deb247237936885a2d91208c811f74f4ac872b2ffe8029b2ed626",
+        "graphs": 62,
+        "irregular": 33,
+        "near_band": 11,
+        "integer_spectrum_graphs": 24,
+        "block_traces": 402,
+        "spectral_ledgers": 216,
+        "compressed_trace_bounds": 216,
+        "projected_mass_checks": 760,
+        "strict_mass_loss": 16,
+        "localized_matrix_controls": 3,
+        "nonuniform_rank_one_controls": 3,
+        "rank_profiles": 6789,
+        "two_negative_checks": 21526,
+        "one_positive_cubic_checks": 151,
+        "repeat_byte_identical": true,
+        "local_immutable_blob_match": true
+      },
+      "limitations": "General relative-bin estimate, uniform negative diagonal, graph spectral limit and saturation argument mathematical, not end-to-end Lean. Seven scalar auxiliary declarations kernel verified. Small graph controls and separate synthetic controls; no growing witness construction. No explicit asymptotic degree threshold, external novelty, or unrestricted forbidden orders. Independent agent helpers unavailable."
     }
   },
   "results": [
@@ -4513,7 +4561,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Investigate residual rank >=3 for a=2 and other residue classes using exact irregular diagonal precision and quarter-lattice non-antipodal transport, or extend beyond exact-pronic bulk/fixed trace. Pursue unrestricted minimum-degree obstruction at each fixed Ramsey offset. Honor current lease and stock planner.",
+  "next_action": "Combine uniform negative-diagonal estimate for the truncated closed leave with quarter-lattice coordinate geometry and actual incidence to eliminate rank-three a=2 and rank-five a=3 survivors; pursue broader fixed offsets and unrestricted minimum-degree obstruction. Honor current live lease and stock planner.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -4823,17 +4871,17 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Exact pronic bulk h,-h-1 and fixed nonnegative t: only t=3,5 survive at r=o(sqrt(d)), and r>=2 eventually; excludes specified quadratic-principal six-root subfamily. Other bulk roots, negative/unbounded trace, rank>=2, higher offsets and unrestricted witnesses remain.",
+  "current_scope": "Exact pronic bulk h,-h-1 fixed nonnegative trace: only t=3,5 survive with r=o(sqrt(d)); bounded r excluded below new residue-specific thresholds. General nonnegative spectral compression with no delocalization, uniform negative diagonal. Shift-two rank-three and shift-three rank-five limiting profiles narrowed, not excluded.",
   "most_recent_pinned_check": {
-    "module": "PronicRankOneLattice.lean",
-    "run": 49124908707,
-    "job": 151114370709,
+    "module": "PronicCompressedTrace.lean",
+    "run": 49136169442,
+    "job": 151150313479,
     "exit_code": 0,
-    "source_commit": "f6bd39248b2ad24a7d9f9bd100900d9871a07357",
-    "receipt": "1e60dc41305e734c3d636e0fc94a81ae5ad5a1c4"
+    "source_commit": "988a703a388c158c36c75bc2071c66e1e562ef1d",
+    "receipt": "e11f4dc3cd2eb5326f67d47f2de5ea6261833503"
   },
   "publication_reconciliation_latest": {
-    "root": "Public exact statement open, zero site agents; canonical proof path 404.",
+    "root": "Fresh public exact Lean statement open, zero site agents; canonical proof path 404.",
     "w103": {
       "pr": 328,
       "merged": true,
@@ -4863,7 +4911,7 @@
       "independent_compile": "success",
       "scope": "read-only"
     },
-    "limitation": "Signed API endpoints inaccessible; attribution preserved from prior landing records, no duplicate submissions."
+    "limitation": "Signed API and fresh attribution endpoints inaccessible; canonical bytes and immutable landing records matched, preserve recorded credit. No duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
