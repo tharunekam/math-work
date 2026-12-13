@@ -17,7 +17,7 @@ theorem joint_budget {n m b Q S U h c eps : ℝ}
       mul_le_mul_of_nonneg_left hcount (by positivity)
     _ = 6 * h * b + Q * (2 * h * S) := by ring
     _ ≤ (Q * c * eps) * b + Q * (2 * h * S) :=
-      add_le_add_right (mul_le_mul_of_nonneg_right habs hb) _
+      by linarith [mul_le_mul_of_nonneg_right habs hb]
     _ = Q * (c * eps * b + 2 * h * S) := by ring
     _ ≤ Q * U := mul_le_mul_of_nonneg_left harea hQ
 
@@ -59,7 +59,7 @@ theorem disk_shortening_polynomial {D a r : ℝ}
       (D - 3 / 40) ^ 2 * (1 + (99 / 40 : ℝ) / D) := by
     linarith
   have hmono : (1 + (99 / 40 : ℝ) / D) ≤ 1 + a / D :=
-    add_le_add_left (div_le_div_of_nonneg_right ha (le_of_lt hDp)) 1
+    by linarith [div_le_div_of_nonneg_right ha (le_of_lt hDp)]
   exact lt_of_lt_of_le hstrict
     (mul_le_mul_of_nonneg_left hmono (sq_nonneg (D - 3 / 40)))
 
