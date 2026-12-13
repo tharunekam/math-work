@@ -1126,3 +1126,8 @@ Official run 49124233885 job 151112226909 failed on Lean 4.33.1: unused simp arg
 ## December 13 weighted smoothing native failure and repair
 
 Official run 49148578607 failed under Lean 4.33.1, line 31 unnecessarySeqFocus. Replace `<;> ring` with `ring` following `field_simp [hn]`; no statement or checker changes. [Failure receipt](verification/receipts/hosted-49148578607-weighted-smoothing-failure-20261213.json) matches API and upload digest, not independently rehashed. [Repair request](verification/requests/occupancy-recursive-weighted-smoothing-repair-20261213.json) preserves the three exports. Generation nine renewed through 21:20 UTC. Root IN_PROGRESS.
+
+
+## December 13 recursive mixed-occupancy gap-one clocks
+
+[Proof](computations/higher-rank-link-extension/occupancy-recursive-mixed-gap-one-20261213.md), [exact replay](computations/higher-rank-link-extension/occupancy-recursive-mixed-gap-one-20261213.js), [receipt](computations/higher-rank-link-extension/occupancy-recursive-mixed-gap-one-20261213-receipt.json). All mixed parents select a mixed child by shared minimum clock, recurse pure fibres. Gap-one containing parents share only the fixed child; exact mixed survival integral by support, beta product lower bound, explicit simplex deficit (log r+log log r+O(1))/r and capacity joins to all k. Exact replay compares 16 restricted distinct-only optima with directed upper rounding and includes rank 128,256,512. At r=128,q=388, d(129,128)>=941331660054070854276358084039/10^30, exceeds the recorded joint-minimum bound 935907650/10^9. No exhaustive best or kernel claim. Root IN_PROGRESS.

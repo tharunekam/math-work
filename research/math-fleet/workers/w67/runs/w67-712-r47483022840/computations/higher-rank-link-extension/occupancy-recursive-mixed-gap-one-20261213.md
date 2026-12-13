@@ -1,0 +1,21 @@
+# Recursive mixed-occupancy shared clocks, gap one
+
+Disjoint lower strand; root IN_PROGRESS. Unlike the preceding distinct-label clock construction, permit all mixed r-occupancies, excluding monochromatic children from repair of mixed parents. Let r>=3, q>=2. Draw one independent uniform [0,1] clock for every labelled r-occupancy with support >=2. Each mixed parent of size r+1 has a mixed child (delete one vertex while preserving two labels); select its mixed child with smallest clock as missing. Pure parents are handled inside their fibre by recursion. Every mixed parent is covered by a mixed child, irrespective of any recursive edges inside pure fibres. The finite-depth construction is valid with terminal pure children missing; limiting density is its mixed retained mass divided by 1-q^(1-r).
+
+Fix mixed child a, support s. Its containing parents are exactly a+e_i, i=1,...,q. The intersection of child families of any two distinct parents consists of a alone: the coordinatewise minimum of a+e_i and a+e_j is a, and any common child of total r must equal a. Thus their competitor clock families are mutually disjoint, even when only mixed children are allowed. Conditional on the child's own clock t, all nonrequest events are independent. If s=2 and a has multiplicities (r-1,1), its parent (r,1) has only a as mixed child; it is forced missing. In every other case the parent a+e_i has s mixed children for i in the support and s+1 mixed children otherwise. Consequently with u=1-t the exact retention probability is
+
+  I_s(r,q)=integral_0^1 (1-u^(s-1))^s (1-u^s)^(q-s) du.
+
+Let M_{r,q}(s) count ordered r-words with support s. It is (q)_s times the Stirling number of the second kind S(r,s). Direct recurrence M_{n+1,q}(s)=s M_{n,q}(s)+(q-s+1) M_{n,q}(s-1), M_{0,q}(0)=1. The forced mixed type has total ordered word mass r*q*(q-1), subtracted from M(2) (r>=3). With T_s=M(s)-1_{s=2}r*q*(q-1), the exact expected recursively completed density is
+
+  G(r,q) = sum_{s=2}^{min(r,q)} T_s I_s(r,q)/(q^r-q).
+
+The expression is rational for every r,q (polynomial integral), and a finite template realization attains at least the expectation. For an economical exact lower certificate, use 1-u^s >= 1-u^(s-1) on [0,1]:
+
+  I_s >= integral_0^1 (1-u^(s-1))^q du = product_{j=1}^q ((s-1)*j)/((s-1)*j+1).
+
+The resulting explicit rational L(r,q) is valid for every r>=3,q>=2, no independence approximation. This extends to arbitrary k>r by equal capacity joins: use m=floor((k-1)/r)>=1 blocks, include all r-edges crossing blocks and a K_(r+1)-free construction inside each; every k-parent has >=r+1 vertices in some block. Then d(k,r)>=1-(1-L(r,q))/m^(r-1).
+
+Asymptotic refinement for the simplex: take q=ceil(r log r) for large r, let S_r be support of an independent uniform word. H_q=sum_{j<=q}1/j. The beta lower bound has deficit <=H_q/(s-1) by the product union inequality. Let D=r-S_r count repeats; E D<=binom(r,2)/q. A repeat at each specified set of h positions has probability <=(r/q)^h by sequential conditioning, hence P(D>=ceil(r/2))<=2^r*(r/q)^ceil(r/2), exponentially small for sufficiently large r. On D<r/2 and r>=5, 1/(S_r-1)=1/(r-1)+D/((S_r-1)(r-1)) <=1/(r-1)+4D/(r*(r-1)). Forced types are contained in the exceptional event for r>=5. The monochromatic exclusion/denominator can only increase the nonnegative lower density. It follows that 1-d(r+1,r) <= H_q*(1/(r-1)+4 E D/(r*(r-1)))+P(D>=ceil(r/2)) = (log r+log log r+O(1))/r. This improves the leading constant 3 in the earlier distinct-only clock asymptotic; not a priority claim relative to external known bounds.
+
+The attached exact standalone replay checks labelled families and word masses, then certifies a rational lower floor at scale 10^30. It compares against an upward-rounded certificate of the previous optimized distinct-only estimator, not merely two lower floors. Selected q values are heuristic finite scans, not proved optima. At r=128,q=388 it gives >= 941331660054070854276358084039/10^30, above the explicitly recorded prior joint-minimum bound 935907650/10^9. No claim of exhaustive catalogue or literature record. New rank 256 and 512 evaluations are also included. No full analytic or kernel verification of this theorem, no exact unrestricted case.
