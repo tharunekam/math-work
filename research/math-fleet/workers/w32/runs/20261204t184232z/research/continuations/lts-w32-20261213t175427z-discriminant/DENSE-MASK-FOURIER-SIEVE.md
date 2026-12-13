@@ -8,7 +8,7 @@ Fix C>2 and 0<c<=1. For even q, alpha,beta=conj(alpha) as in the preceding two-b
 
     |Delta(A',B')| >= k(c,C) q^4 / sqrt(log q).
 
-In particular this rules out the entire polynomial-height two-block family at fixed positive proportions, including the previously unexcluded intermediate P~q^3, and any fixed H imbalance inside these ambient masks. It does not settle general planar sets or arbitrary superpolynomial heights, and does not exclude submasks of density tending to zero.
+In particular this rules out the entire polynomial-height two-block family at fixed positive proportions, including the previously unexcluded intermediate P~q^3, and a little-o sequence at any one fixed H imbalance inside these ambient masks. It does not settle general planar sets or arbitrary superpolynomial heights, and does not exclude submasks of density tending to zero.
 
 ## 1. Sieve graph and Fourier coefficients
 
