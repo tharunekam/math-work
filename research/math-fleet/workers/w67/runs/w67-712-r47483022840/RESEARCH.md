@@ -1080,3 +1080,8 @@ Official run 49124233885 job 151112226909 failed on Lean 4.33.1: unused simp arg
 ## December 13 endpoint-relative repair native success
 
 [Authenticated receipt](verification/receipts/hosted-49130067485-endpoint-relative-repair-success-20261213.json): official run 49130067485, job 151130838921, artifact 16682179138. Actual downloaded ZIP/API/upload digest, nested archive, olean, archived request Git hash, source Git blob and SHA256 independently checked and match. Both exits zero, six exact clean named audits. Nine designated historical job logs freshly retrieved and seven current historical source pins matched. [Unequal-parent scalar candidate](verification/requests/occupancy-selected-clock-unequal-endpoint-20261213.json) pins six declarations, no additional kernel credit until checked. Root IN_PROGRESS.
+
+
+## December 13 explicit global dyadic residual replay candidate
+
+[Proof and scope](computations/higher-rank-link-extension/occupancy-selected-clock-global-residual-20261213.md), [replay](computations/higher-rank-link-extension/occupancy-selected-clock-global-residual-20261213.js). Exact residual-position regression {"words":29524,"profiles":220,"matched":29448,"unmatched":76}. Enumerate actual residual parents, reconcile each active reverse-incidence type, form global pairs, group by two parent types and actual intersection. Directed numerical replay pending; no new bound or native credit yet. Root IN_PROGRESS.

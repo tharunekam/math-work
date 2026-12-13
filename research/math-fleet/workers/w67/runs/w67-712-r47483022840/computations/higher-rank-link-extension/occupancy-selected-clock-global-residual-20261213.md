@@ -1,0 +1,7 @@
+# Explicit global dyadic residual replay candidate
+
+For every fixed assignment on occupied target labels enumerate extra occupancies summing to at most g=k-r. For each partition of the leftover mass on m empty labels, the unique dyadic residual word exists iff at every scale the number of odd multiplicities is the parity of the remaining number of blocks. When that number is odd the last block's value is the unique odd-multiplicity color; freeze that block, halve all counts, and double the block scale. Record only nonzero coordinates. This constructs the exact residual word without enumerating all permutations on the empty labels.
+
+The replay enumerates all occupied extra assignments, then the feasible residual words for the empty multiset. It checks each reverse-incidence parent type against its original profile mass minus twice the dyadic pair count. Adjacent residual parents in this explicit enumeration are paired. Parent intersection is the coordinatewise minimum, with earlier-type common blockers restricted to both priorities. Group by both parent types and intersection partition; use the unequal-endpoint theorem for each group and retain the earlier pair corrections and second-order product terms. Only active positive-marginal parent records are considered. Pairings are disjoint, and the inherited repair numerator is unchanged.
+
+Exact residual-position regression {"words":29524,"profiles":220,"matched":29448,"unmatched":76}. The new directed density replay is a candidate until run; no new numerical bound or kernel credit claimed here.
