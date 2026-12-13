@@ -3084,6 +3084,41 @@
         "declarations": 10,
         "actual_logs": true
       }
+    },
+    "g26_cubic_clique_hole_trace": {
+      "mathematical_commit": "005c7c0adcc546c8f10b7b1cffcd87ea439dc99e",
+      "proof": "cubic_clique_hole_trace.md",
+      "proof_blob": "6f055c3f5a1fd3803c4bfdfa6246b48909ca146d",
+      "scope": "At both nearest bands, r=o(sqrt(d)) cubic residual implies eventually f=X(X^2-d) and odd-square d, plus disjoint exact-d low closed-leave supports with cores >=0.8d, covering all but O((r+1)d) low vertices. For bounded r, many full d-cliques and two with identical holes. Principal cubic trace contradiction excludes principal irreducible degree >=3 for all sufficiently large irregular witnesses with <=6 distinct adjacency eigenvalues, now including odd squares. Quadratic principal/quartic other factors remain. Full Ramsey root open.",
+      "lean": [
+        {
+          "module": "CubicCliqueExtraction",
+          "run": 49073522850,
+          "job": 150952264320,
+          "source_sha256": "36856e71d9bc54d5fa18a6b5e74a0ba3857257e8a95fbdc0167a70d04ab210dc",
+          "declarations": 6,
+          "exit_code": 0
+        },
+        {
+          "module": "CubicHoleTrace",
+          "run": 49074173654,
+          "job": 150954286000,
+          "source_sha256": "a32e382f7b691ecb8baff444db04b400e34d09c95a72c9f83391b3c58c5a4fc2",
+          "declarations": 5,
+          "exit_code": 0
+        }
+      ],
+      "receipts": "0df399c36c06ffc2f8dc749ba2e72c64f17f77a0",
+      "historical_declarations_revalidated": 10,
+      "audit": {
+        "source_commit": "ab71bdfa5b07ec1e05e34b57174c3079e15c88cd",
+        "source_blob": "95c52e6e2fc250c2f16ea3922a10123553a2654f",
+        "result_commit": "8732d38290eb328a50b48abbb4d3033e7d3dc202",
+        "result_blob": "f31c4055b1283fed4aa7aad9b15a891564cd3ad4",
+        "repeat_identical": true,
+        "immutable_current_match": true,
+        "limitations": "No actual full d-support or repeated-hole near-band graph found in small controls. Grid controls verify boundary injection only."
+      }
     }
   },
   "results": [
@@ -3641,7 +3676,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Investigate irregular six-eigenvalue quadratic Perron plus quartic and odd-square small-rank cases, or graph-specific unrestricted high-star constraints. Preserve cubic-support compression and G16/W103 provenance; do not duplicate checker or prize filings.",
+  "next_action": "Attack the quadratic principal plus quartic nonprincipal irregular six-eigenvalue family, regular six-eigenvalue case, or unrestricted high-star geometry at fixed offsets. Preserve G16/W103 provenance and cubic-clique-hole lemmas. No duplicate checker or prize submissions.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -3951,15 +3986,20 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Both regular and irregular five-eigenvalue families excluded for sufficiently large d at both nearest bands. New robust Omega(sqrt(d)) cubic residual rank gap for even/nonsquare d excludes principal irreducible degree >=3 for six-eigenvalue irregular witnesses. Low-rank odd squares force explicit cubic and high-zero concentration. Quadratic principal plus quartic, regular quintic and unrestricted graphs/higher offsets remain.",
+  "current_scope": "Both regular and irregular five-eigenvalue families excluded at both nearest bands for sufficiently large d. Cubic residual r=o(sqrt(d)) forces f=X(X²-d) and large exact-d low closed-leave supports; bounded residual leads to repeated-hole trace obstruction for odd squares. All irregular six-eigenvalue witnesses at sufficiently large d now require quadratic principal irreducible factor. Regular six-eigenvalue and irregular quadratic-principal/quartic remaining cases, unrestricted graphs and higher offsets remain open.",
   "most_recent_pinned_check": {
-    "run": 49068620420,
-    "job": 150936719857,
-    "source_sha256": "b4482ba8e3b654bba3f7bf2943ce95870910e1ca0fee3bc751653864cf0b56df",
+    "runs": [
+      49073522850,
+      49074173654
+    ],
+    "jobs": [
+      150952264320,
+      150954286000
+    ],
     "exit_code": 0,
-    "new_declarations": 8,
+    "new_declarations": 11,
     "original_declarations_revalidated": 10,
-    "receipt_commit": "514e613d987ab5ff1ef93646512efe6ad321505b"
+    "receipt_commit": "0df399c36c06ffc2f8dc749ba2e72c64f17f77a0"
   },
   "publication_reconciliation_latest": {
     "root_open": true,
