@@ -57,6 +57,20 @@ with zipfile.ZipFile(r/'Hinted16Patch.zip') as z:
         (p/name).write_bytes(z.read(name))
 PY
 python3 -I "$receipt/Hinted16Patch/materialize.py" "$receipt"
+python3 -I - "$receipt" <<'PY'
+from pathlib import Path
+from hashlib import sha256
+import sys
+root=Path(sys.argv[1])
+old_new=[('      (by rw [b.diagram.cachedNeighbors_eq]))','      (by\n        rw [b.diagram.cachedNeighbors_eq]\n        rfl))'),('    PackedBoard.hintedSurvivors_eq, Diagram.hintedExpansion, BoardEdit.choices_diagram]','    PackedBoard.hintedSurvivors_eq, Diagram.hintedExpansion]\n  exact BoardEdit.choices_diagram b.diagram u.val (b.diagram.markTest u)\n    (decide (b.diagram.size < 21 ∧ b.diagram.exposed order u.val (fronts u.val) = false))\n    (fun j => (b.diagram.hintedSurvivors order u (fun j => b.diagram.exposed order j (fronts j)) hint).testBit j)')]
+for name,old_hash,new_hash in [('HintBridgeDiagnostic.lean','17ab301206893983c695cdc6da2c7767c7ef673a3fb4a29a5eeab429ea04349c','f8274c85633b7e2d8bd0fa9551f5cc5dd9421dc7b40bb16d00060e8c5d8c37c7'),('HintedP16.lean','54b0675b4b14465a86feeb98a73d74ca68c9fb31060e92eaf7a88e9bec544f68','63666b65a1e9d1e589955e5cf58d234ce0e3c00250ff25ef97c068f191f6e2f3')]:
+    p=root/name; raw=p.read_bytes(); assert sha256(raw).hexdigest()==old_hash
+    s=raw.decode('utf-8')
+    for a,b in old_new:
+        assert s.count(a)==1,(name,a,s.count(a));s=s.replace(a,b)
+    raw=s.encode('utf-8'); assert sha256(raw).hexdigest()==new_hash
+    p.write_bytes(raw);print(name,sha256(raw).hexdigest(),len(raw))
+PY
 cd "$formal"
 module=OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R2
 # Exact module name from the candidate's immutable import.
