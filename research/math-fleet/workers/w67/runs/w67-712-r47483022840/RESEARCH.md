@@ -1050,3 +1050,8 @@ Official run 49106098679, job 151054940813, failed with `linter.unusedVariables`
 ## December 13 dyadic selected-clock exact density replay
 
 [Replay](computations/higher-rank-link-extension/occupancy-selected-clock-dyadic-matching-20261213-density.js), [receipt](computations/higher-rank-link-extension/occupancy-selected-clock-dyadic-matching-20261213-density-receipt.json). d(20,14) >= 999165554031112861604292245824/10^30 (gain 747841/10^30; 5627670429341 retained pairs, 4343 groups); d(19,14) >= 997680192473585146490812290019/10^30 (gain 2220676/10^30; 78170305098 retained pairs, 2517 groups). One confirmed directed replay; pinned old saving, exact floor and numerator checks passed. Repair numerator inherited; root IN_PROGRESS.
+
+
+## December 13 all-rank endpoint relative survival
+
+[Proof](computations/higher-rank-link-extension/occupancy-selected-clock-endpoint-relative-20261213.md), [replay](computations/higher-rank-link-extension/occupancy-selected-clock-endpoint-relative-20261213.js). The relative correction is unimodal in the common clock base, so the minimum of directed endpoint increments bounds the entire interval, retaining the mixed-endpoint fallback. Exact finite regression {"checks":105840,"intervals":45360,"strict":19992}. No new density or Lean credit yet. Generation nine renewed through 16:20 UTC; root IN_PROGRESS.
