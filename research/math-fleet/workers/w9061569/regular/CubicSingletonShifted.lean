@@ -23,7 +23,8 @@ theorem cubic_singleton_shifted_even_coeff (α b x V ell : ℝ)
     (hE : x+7/2-2*α-2*α^2-2*b^2 =
       (6-8*α)/8+V^2/8+(V+1/2)*ell+ell^2+(b^2-1)^2) :
     b^4=x-1/4+3*α-4*α^2-(V+1/2)*ell-ell^2 := by
-  nlinarith [hE]
+  rw [hV] at hE ⊢
+  nlinarith
 
 theorem cubic_singleton_shifted_parity (ell eps : ℤ) (h : eps=ell%2) :
     ∃ k : ℤ, ell+eps=2*k := by
