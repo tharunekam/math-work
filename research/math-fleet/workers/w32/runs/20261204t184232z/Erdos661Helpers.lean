@@ -12893,3 +12893,212 @@ theorem dual_energy_combined (M N K E Q S : ℝ)
   exact h1.trans (mul_le_mul_of_nonneg_left (by linarith) hK)
 
 end Fleet661DualDirections
+
+namespace Fleet661
+
+theorem twoBand_sum_product_swap {F : Type*} [Field F] (x y u v : F)
+    (hs : x + y = u + v) (hp : x * y = u * v) :
+    (x = u ∧ y = v) ∨ (x = v ∧ y = u) := by
+  have hz : (x - u) * (x - v) = 0 := by
+    calc
+      (x - u) * (x - v) = x * x - x * (u + v) + u * v := by ring
+      _ = x * x - x * (x + y) + x * y := by rw [← hs, ← hp]
+      _ = 0 := by ring
+  rcases mul_eq_zero.mp hz with h | h
+  · have he : x = u := sub_eq_zero.mp h
+    left
+    exact ⟨he, by rw [he] at hs; exact add_left_cancel hs⟩
+  · have he : x = v := sub_eq_zero.mp h
+    right
+    exact ⟨he, by rw [he, add_comm u v] at hs; exact add_left_cancel hs⟩
+
+theorem twoBand_slope_quadratic_expand {F : Type*} [Field F]
+    (X Y C N l m : F) :
+    Y - m * C + m^2 * X - (l - m)^2 * N =
+      (X - N) * m^2 + (2 * l * N - C) * m + (Y - l^2 * N) := by
+  ring
+
+theorem twoBand_degenerate_slope_norm {F : Type*} [Field F]
+    (X Y C N l : F) (hx : X = N) (hy : Y = l^2 * N)
+    (hc : C = 2 * l * N) : Y - l * C + l^2 * X = 0 := by
+  rw [hx, hy, hc]
+  ring
+
+theorem twoBand_fixed_pin_recovery {F : Type*} [Field F]
+    (l m p u v t x : F) (hd : l ≠ m) (hp : p ≠ 0)
+    (h1 : (l - m) * p * u = t - m * x)
+    (h2 : (l - m) * p * v = t - m * x) : u = v := by
+  have hz : (l - m) * p * (u - v) = 0 := by
+    rw [mul_sub, h1, h2, sub_self]
+  rcases mul_eq_zero.mp hz with h | h
+  · exact False.elim ((mul_ne_zero (sub_ne_zero.mpr hd) hp) h)
+  · exact sub_eq_zero.mp h
+
+theorem twoBand_quadratic_three_roots {F : Type*} [Field F]
+    (a b c r s t : F) (hrs : r ≠ s) (hrt : r ≠ t) (hst : s ≠ t)
+    (hr : a*r^2+b*r+c=0) (hs : a*s^2+b*s+c=0)
+    (ht : a*t^2+b*t+c=0) : a = 0 ∧ b = 0 ∧ c = 0 := by
+  have h1 : (r-s)*(a*(r+s)+b)=0 := by linear_combination hr-hs
+  have h2 : (r-t)*(a*(r+t)+b)=0 := by linear_combination hr-ht
+  have e1 : a*(r+s)+b=0 :=
+    (mul_eq_zero.mp h1).resolve_left (sub_ne_zero.mpr hrs)
+  have e2 : a*(r+t)+b=0 :=
+    (mul_eq_zero.mp h2).resolve_left (sub_ne_zero.mpr hrt)
+  have h3 : a*(s-t)=0 := by linear_combination e1-e2
+  have ha : a=0 := (mul_eq_zero.mp h3).resolve_right (sub_ne_zero.mpr hst)
+  have hb : b=0 := by simpa [ha] using e1
+  have hc : c=0 := by simpa [ha,hb] using hr
+  exact ⟨ha,hb,hc⟩
+
+end Fleet661
+
+namespace Fleet661
+
+theorem twoBand_complex_slope_expand {F : Type*} [CommRing F]
+    (X Y N T Tc l lc m mc : F) :
+    Y - m * Tc - mc * T + m * mc * X - (l - m) * (lc - mc) * N =
+      (X - N) * m * mc + (lc * N - Tc) * m + (l * N - T) * mc +
+        Y - l * lc * N := by
+  ring
+
+theorem twoBand_positive_difference_product (a b c d : ℝ)
+    (ha : 0 < a) (hd : 0 < d) (hsub : a - b = c - d)
+    (hmul : a * b = c * d) : a = c ∧ b = d := by
+  have hz : (a - c) * (a + d) = 0 := by
+    linear_combination hmul + a * hsub
+  have hpos : 0 < a + d := add_pos ha hd
+  have he : a = c := sub_eq_zero.mp
+    ((mul_eq_zero.mp hz).resolve_right (ne_of_gt hpos))
+  exact ⟨he, by linarith⟩
+
+theorem twoBand_extraction_threshold (n k : ℝ) (h : 20*k < n) :
+    4*k < (n-12*k)/2 := by linarith
+
+theorem twoBand_extraction_mass (n k b : ℝ) (h : (n-4*k)/2 ≤ b) :
+    (n-12*k)/2 ≤ b-4*k := by linarith
+
+end Fleet661
+
+namespace Fleet661
+
+/-- Scalar energy expansion behind the maximal-energy shift restriction. -/
+theorem sparseMahler_energy_scalar (a h : ℝ) :
+    (a - h)^2 - a^2 = h^2 - 2*a*h := by ring
+
+theorem sparseMahler_energy_restrict (A B H C : ℝ)
+    (h₁ : B = A + H - 2*C)
+    (h₂ : B ≤ A) : H ≤ 2*C := by
+  linarith
+
+/-- Each allowed shift consumes at least half the difference energy. -/
+theorem sparseMahler_shift_count {ι : Type*} (S : Finset ι)
+    (c : ι → ℝ) (e B : ℝ)
+    (h : ∀ i ∈ S, e ≤ 2 * |c i|)
+    (hB : (∑ i ∈ S, |c i|) ≤ B) :
+    (S.card : ℝ) * e ≤ 2 * B := by
+  calc
+    (S.card : ℝ) * e = ∑ _i ∈ S, e := by simp [nsmul_eq_mul]
+    _ ≤ ∑ i ∈ S, 2 * |c i| := Finset.sum_le_sum h
+    _ = 2 * ∑ i ∈ S, |c i| := by rw [Finset.mul_sum]
+    _ ≤ 2 * B := by linarith
+
+theorem sparseMahler_quadratic_angle (a b : ℝ) :
+    (a^2+b^2)^2 - (a^2-b^2)^2 = 4*a^2*b^2 := by ring
+
+theorem sparseMahler_energy_budget (A B E : ℝ)
+    (hA : A ≤ E) (hB : B ≤ E) : 2*A + 2*B ≤ 4*E := by linarith
+
+end Fleet661
+
+namespace Fleet661
+
+/-- Scalar endpoint of the Blaschke/Wiener coefficient argument. -/
+theorem gaussianMahler_gap_scalar (r : ℝ) (hr : 0 ≤ r)
+    (h : r ≤ 2 * (1-r^2)) :
+    r ≤ (Real.sqrt 17 - 1)/4 := by
+  have hs : (Real.sqrt 17)^2 = 17 := Real.sq_sqrt (by norm_num)
+  have hn := Real.sqrt_nonneg (17 : ℝ)
+  by_contra! hc
+  have h₁ : 0 < 4*r+1-Real.sqrt 17 := by linarith
+  have h₂ : 0 < 4*r+1+Real.sqrt 17 := by linarith
+  nlinarith [mul_pos h₁ h₂]
+
+theorem gaussianMahler_gap_norm (a b c d : ℤ) :
+    (a*c-b*d)^2 + (a*d+b*c)^2 = (a^2+b^2)*(c^2+d^2) := by ring
+
+theorem gaussianMahler_seed_equal :
+    (-6270 : ℤ)^2+2932^2 = (-6750 : ℤ)^2+1532^2 := by norm_num
+
+theorem gaussianMahler_seed_normalized :
+    (70 : ℤ)*(-93)-(-24)*10 = -6270 ∧
+    70*10+(-24)*(-93) = 2932 ∧
+    70*(-93)-(-24)*(-10) = -6750 ∧
+    70*(-10)+(-24)*(-93) = 1532 := by norm_num
+
+theorem gaussianMahler_two_sign_norm_sum (a b c d : ℤ) :
+    ((a+c)^2+(b+d)^2)+((a-c)^2+(b-d)^2) =
+      2*(a^2+b^2)+2*(c^2+d^2) := by ring
+
+theorem gaussianMahler_gap_budget (X Y P : ℝ)
+    (h₁ : P ≤ X) (h₂ : X ≤ Y) (h₃ : Y < P) : False := by linarith
+
+end Fleet661
+
+namespace Fleet661
+
+/-- Cancellation of one invertible radix modulo a block ideal. -/
+theorem exceptionalLag_cancel {R : Type*} [CommRing R]
+    (a b m u v : R) (hbez : a*u + m*v = 1)
+    (h : m ∣ a*b) : m ∣ b := by
+  obtain ⟨c, hc⟩ := h
+  refine ⟨u*c+v*b, ?_⟩
+  calc
+    b = (a*u+m*v)*b := by rw [hbez, one_mul]
+    _ = u*(a*b)+m*(v*b) := by ring
+    _ = m*(u*c+v*b) := by rw [hc]; ring
+
+theorem exceptionalLag_compare {R : Type*} [CommRing R]
+    (a m u v x y z w : R) (hbez : a*u+m*v=1)
+    (h : a*x+m*z=a*y+m*w) : m ∣ x-y := by
+  apply exceptionalLag_cancel a (x-y) m u v hbez
+  refine ⟨w-z, ?_⟩
+  linear_combination h
+
+def exceptionalLag_priorDigits : Finset (ℤ × ℤ) :=
+  {(0,0), (93,-10), (93,10), (-93,10), (0,20), (-93,-10), (0,-20)}
+
+def exceptionalLag_triangleDigits : Finset (ℤ × ℤ) :=
+  {(0,0), (1,0), (-1,0), (0,1), (0,-1), (1,-1), (-1,1)}
+
+theorem exceptionalLag_priorFive :
+    ((exceptionalLag_priorDigits.product exceptionalLag_priorDigits).image
+      (fun t => ((-5)*(t.1.1+7*t.1.2)+9*(t.2.1+7*t.2.2)) % 25)).card = 13 := by
+  decide
+
+theorem exceptionalLag_priorThirteen :
+    ((exceptionalLag_priorDigits.product exceptionalLag_priorDigits).image
+      (fun t => ((-195)*(t.1.1+99*t.1.2)+201*(t.2.1+99*t.2.2)) % 169)).card = 21 := by
+  decide
+
+theorem exceptionalLag_triangleFive :
+    (exceptionalLag_triangleDigits.image (fun t => (t.1+2*t.2)%5)).card = 5 := by
+  decide
+
+theorem exceptionalLag_triangleThirteen :
+    (exceptionalLag_triangleDigits.image (fun t => (t.1+8*t.2)%13)).card = 7 := by
+  decide
+
+theorem exceptionalLag_triangleSeventeen :
+    (exceptionalLag_triangleDigits.image (fun t => (t.1+4*t.2)%17)).card = 7 := by
+  decide
+
+theorem exceptionalLag_localWitness :
+    ((9:ℤ)-6)^2+(3-5)^2 = 13 ∧
+    ((9:ℤ)-11)^2+(3-0)^2 = 13 ∧
+    ((4:ℤ)-6)^2+(8-5)^2 = 13 := by norm_num
+
+theorem exceptionalLag_energyMismatch :
+    ((-1:ℤ)^2+1^2)+(1^2+(-1)^2)+((-1)^2+0^2) = 5 ∧
+    ((-1:ℤ)^2+1^2)+(0^2+0^2)+((-1)^2+0^2) = 3 := by norm_num
+
+end Fleet661
