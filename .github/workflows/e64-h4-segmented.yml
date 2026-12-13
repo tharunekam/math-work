@@ -1,7 +1,7 @@
-name: Erdős 64 H4 exact order-15 segmented replay
+name: Erdős 64 H4 exact order-16 segmented replay
 on:
   push:
-    branches: [verification/e64-h4-segmented-p15-20261213]
+    branches: [verification/e64-h4-segmented-p16-20261213]
     paths:
       - '.github/workflows/e64-h4-segmented.yml'
 permissions:
@@ -81,7 +81,7 @@ jobs:
         with:
           path: formal/.lake/build/lib/lean
           key: w9061608-canonical-windows-da083d3adcda56045cf016ff1e210796080f31e94db4cd2d6ef8cb6934ecdd50
-      - name: Run the byte-pinned order-15 segmented proof
+      - name: Run the byte-pinned order-16 segmented proof
         run: |
           $env:MSYSTEM = 'MSYS'
           $env:CHERE_INVOKING = '1'
