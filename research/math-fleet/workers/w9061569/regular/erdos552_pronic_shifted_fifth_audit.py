@@ -19,6 +19,7 @@ def polarity(q):
 def run():
     counts = dict(graphs=0, irregular=0, graph_rows=0, negative_signed_moments=0,
                   tight_negative_moments=0, positive_shifted_moments=0,
+                  large_surplus_graphs=0, negative_diagonal_rows=0,
                   opposite_support_checks=0, mixed_sign_rows=0, trace_ledgers=0,
                   root_term_checks=0, centering_checks=0, residual_bound_checks=0)
     controls = []
@@ -33,7 +34,7 @@ def run():
         A2 = A @ A
         deg = A.sum(axis=1)
         d = int(deg.min())
-        if deg.max() > d+1 or np.any(A2 - np.diag(deg) > 1):
+        if np.any(A2 - np.diag(deg) > 1):
             continue
         u = deg-d
         J = np.ones((N,N), dtype=np.int64)
@@ -45,6 +46,8 @@ def run():
         assert S >= -T and int(np.trace(F)) == N-int(u.sum())
         counts['graphs'] += 1
         counts['irregular'] += int(bool(u.any()))
+        counts['large_surplus_graphs'] += int(u.max()>1)
+        counts['negative_diagonal_rows'] += int((u>1).sum())
         counts['negative_signed_moments'] += int(S<0)
         counts['tight_negative_moments'] += int(S == -T and T>0)
         counts['positive_shifted_moments'] += int(S+T>0)
@@ -54,7 +57,7 @@ def run():
         for v in range(N):
             col = F[:,v]
             p = ((col==1) & (np.arange(N)!=v)).astype(np.int64)
-            n = (col==-1).astype(np.int64)
+            n = ((col==-1) & (np.arange(N)!=v)).astype(np.int64)
             b = np.zeros(N, dtype=np.int64); b[v]=1-u[v]
             q = int(n.sum())
             assert np.array_equal(col,p-n+b)
