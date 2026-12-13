@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "fffcf1c61725beb1a37047b86d9142e79ac75f7e",
-  "coordination": "G26 designated label verified live at operations revision 6709, checkpoint b7095e7bc94e579e87003ec9f8ebeec24e68b330, expiry 2026-12-13T14:30:51.067729Z. Base worker HEAD b858a55e7ce0fc92d23812d64b0d01a424e2a444 and legacy HEAD 1d608f91f784e14a1c7eed4090067c745a44a67c. Integrate with expected-SHA guard and renew via the stock planner.",
+  "coordination": "G26 designated label verified live at operations revision 6710, checkpoint 2f699b7728f6b85680aaf96d9c69648d2056b826, expiry 2026-12-13T15:23:36.212687Z. Base worker HEAD 453ddd4ddb9ca7a2cdd89613efb24a0ad32cfdd8. Integrate using expected-SHA guard and stock heartbeat.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -3705,6 +3705,53 @@
       },
       "historical_declarations_revalidated": 10,
       "limitations": "Full graph-to-asymptotic result mathematical, auxiliary declarations kernel accepted; small overlapping controls only. No explicit universal degree threshold or novelty claim. No disjoint independent parallel agent helper."
+    },
+    "g26_pronic_bulk_pair": {
+      "proof": "1c12abf017d97bf9f17bdf97ef4eb8702b0ec576",
+      "path": "pronic_bulk_pair.md",
+      "scope": "At d=h(h+1), N=d²+d/2+eta, with distinct nonprincipal integral bulk roots h,-h-1 and additional z,w of fixed nonnegative sum t, t=0 or 1 forces liminf r/sqrt(d)>=(t+1)/(6sqrt(5/2)). New t=0 case has total four-root sum -1. General fixed t>=0 has same bound on nonzero limiting gamma=(d+zw)/d subsequences. For t>=2 and r=o(sqrt(d)), gamma->0, alpha->0, rho->1/(2(t-1)); on further subsequence z=h+a,w=-h+b, a+b=t, a>=b+1>=1, ap=(b+1)q=1/(8(t-1)), 2(t-1)(a-b-1)^2<=t^3. In particular maximal imbalance excluded for t>=5; t=2 forces a=2,b=0,p=1/16,q=1/8. Necessary profiles only; root remains open.",
+      "lean": {
+        "module": "PronicBulkPair.lean",
+        "source_commit": "6cb1fa65a13ca0a6de99da63c891c77b27db387d",
+        "blob": "f15ad3aae449dbd793bde1581ccafd3cf5421d1e",
+        "sha256": "49406b7194c09f3d7c2f0e920eb24cf57c1236d74df58487d62143fd862d6237",
+        "failed_runs": [
+          49118302410,
+          49118547031
+        ],
+        "repair": "Parenthesize finite sum subtraction; no theorem signature changes",
+        "run": 49118771074,
+        "job": 151095016339,
+        "declarations": 5,
+        "exit_code": 0,
+        "receipt_commit": "0359ebf5a0b55feb7753e2565b2547e769e8d3ad",
+        "receipt_path": "verification/g26/pronic-bulk-pair-receipt.json"
+      },
+      "audit": {
+        "source_commit": "c43c5e63ca206cb2b5321bfff66237b5f8361958",
+        "result_commit": "1d79b1c8fc7cc7c676785fb7c881583b672fc74d",
+        "source_blob": "d19210c6b2084aadbf53f16a3f61f32b2724338f",
+        "result_blob": "ff175a04ee0b57bb96ed2ce5559d28077f35885a",
+        "source_sha256": "acde069c40df32d836c915c5d5e998e1f4a05cc6d618150cd95c06ec90e76a4c",
+        "result_sha256": "dcaf918d909a50b37aacc232434b844fe5977ce19ac89bdabef7e5be4529b763",
+        "graphs": 199,
+        "binary_degree": 52,
+        "residual_checks": 1040,
+        "trace_checks": 1040,
+        "diagonal_checks": 7540,
+        "cross_capacity_checks": 9536,
+        "positive_cross_checks": 9022,
+        "tight_positive_checks": 2644,
+        "mixed_cross_checks": 3212,
+        "root_identities": 12555,
+        "modal_profiles": 20099,
+        "sign_rejections": 10000,
+        "cap_rejections": 2908,
+        "scalar_survivors": 7191,
+        "repeat_byte_identical": true,
+        "local_git_blob_match": true
+      },
+      "limitations": "Analytic proof, five kernel-checked auxiliary declarations, small overlapping controls. No unrestricted forbidden orders, novelty or root claim."
     }
   },
   "results": [
@@ -4267,7 +4314,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Extend the shifted fifth-moment mechanism to four singleton spectra without zero-sum condition, and to higher fixed offsets with negative L or nonzero modal surplus. Seek general minimum-degree obstructions independent of spectral cardinality; the full Ramsey root remains open. Preserve G16 results and W103 attribution.",
+  "next_action": "Attack the t>=2 concentrated triangle-degree survivors, especially t=2; extend negative trace and other bulk roots and higher fixed offsets. Seek general minimum-degree obstructions independent of spectral cardinality. Root remains open; preserve G16 results and W103 attribution.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -4577,14 +4624,14 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Exact-pronic zero-sum four-root branch resolved with square-root residual multiplicity bound. Other four-root spectra, larger offsets and unrestricted witnesses remain.",
+  "current_scope": "Exact-pronic zero-sum and trace-zero smaller-pair branches resolved; new modal restrictions on t>=2. Other bulk roots, negative or unbounded trace, larger offsets and unrestricted witnesses remain.",
   "most_recent_pinned_check": {
-    "module": "PronicShiftedFifth.lean",
-    "run": 49117659690,
-    "job": 151091545837,
+    "module": "PronicBulkPair.lean",
+    "run": 49118771074,
+    "job": 151095016339,
     "exit_code": 0,
-    "source_commit": "bcfb0cc92882739abc255677d3545c61027c98a9",
-    "receipt": "63ac588e7120b4bcc6fc50010b63a2eae80c10be"
+    "source_commit": "6cb1fa65a13ca0a6de99da63c891c77b27db387d",
+    "receipt": "0359ebf5a0b55feb7753e2565b2547e769e8d3ad"
   },
   "publication_reconciliation_latest": {
     "root": "Public exact theorem open and canonical proof path 404; no root submission.",
