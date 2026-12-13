@@ -2605,8 +2605,9 @@
           "url": "https://github.com/tharunekam/math-work/pull/797",
           "head": "fbad4b2bfe1f4bf3f75a34fbe7527c4791cddaf4",
           "ci_run": 48427349894,
-          "status": "open; regression checks queued",
-          "external_filing": "not performed; publisher must reconcile site and earlier filings"
+          "status": "merged internally; external landing unconfirmed",
+          "external_filing": "not performed; publisher must reconcile site and earlier filings",
+          "merge_commit": "9feee4f025dfb8a4086ac7cb85f970675091bc53"
         }
       }
     },
@@ -8681,19 +8682,22 @@
       }
     },
     "pure_hodge_comparison": {
-      "status": "candidate_repaired_native_pending",
+      "status": "strict_native_accepted",
       "source": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863PureHodgeComparison.lean",
       "declarations": [
         "W863PureHodgeComparison.mem_span_of_pure_comparison",
         "W863PureHodgeComparison.off_span_le_of_pure_comparison"
       ],
-      "native_verdict": null,
-      "verified_theorems_added": 0,
+      "native_verdict": "accepted",
+      "verified_theorems_added": 2,
       "scope": "Pointwise pure representative and actual period comparison imply test span inclusion; uses registered extension and smooth-cycle uniqueness. Actual representative existence and geometric comparison remain hypotheses.",
       "latest_failed_receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/49085022340/native-receipt.json",
       "failed_blob": "66800af7750735638681f5088551598835d828b9",
       "repaired_blob": "b5a4101e73f627a2da33f386193981a690112c07",
-      "repair_note": "research/lefttosolve/wp-hodge-conjecture/notes/pure-hodge-comparison-explicit-bottom-scalar-20261213.md"
+      "repair_note": "research/lefttosolve/wp-hodge-conjecture/notes/pure-hodge-comparison-explicit-bottom-scalar-20261213.md",
+      "accepted_blob": "b5a4101e73f627a2da33f386193981a690112c07",
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/49089957287/native-receipt.json",
+      "run": 49089957287
     },
     "native_scheme_49085022340": {
       "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/49085022340/native-receipt.json",
@@ -8721,6 +8725,62 @@
         "h2_accepted_proof_blob": "9831cb8d80bdf16b753c43f948796d0502a3d813",
         "site": "Direct receipt and exact H2 pending endpoint inaccessible; no new filing"
       }
+    },
+    "native_scheme_49089957287": {
+      "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/49089957287/native-receipt.json",
+      "run": 49089957287,
+      "job": 151003993839,
+      "checked_source": "87162e7e79fbaedcb79467d03873ff0d552c5f6e",
+      "strict_pass_records": 140,
+      "prior_passes_exact_match": 139,
+      "command_records": 348,
+      "additional_distinct_theorems": 2,
+      "additional_definitions": 0,
+      "accepted_module": "W863PureHodgeComparison",
+      "accepted_blob": "b5a4101e73f627a2da33f386193981a690112c07",
+      "new_declarations": [
+        "W863PureHodgeComparison.mem_span_of_pure_comparison",
+        "W863PureHodgeComparison.off_span_le_of_pure_comparison"
+      ],
+      "artifact": 16666469118,
+      "archive_zip_independently_replayed": true,
+      "next_candidates": [
+        {
+          "source": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863SingleExtensionComparison.lean",
+          "source_blob": "95f8f7713fb5933ea46761a201ed8a946dd26580",
+          "declarations": [
+            "W863SingleExtensionComparison.mem_span_of_one_extension",
+            "W863SingleExtensionComparison.off_span_le_of_one_extension"
+          ]
+        }
+      ],
+      "candidate_theorems": 2,
+      "repair_note": "research/lefttosolve/wp-hodge-conjecture/notes/pure-hodge-native-accepted-single-extension-20261213.md",
+      "status": "Pure representative comparison accepted; one-extension comparison candidate pending",
+      "canonical_observation": {
+        "w390_head": "d53676305899e418c2853a6e5662ed4dae915298",
+        "w390_status": "MERGED; signed record and fresh canonical proof blob match",
+        "w390_canonical_blob": "f0a656fca1fac385d3a55379097b06f532c0a804",
+        "signed_landing_receipt_blob": "98f52f5f67e599ec2b53aa2334c676f70c07bf33",
+        "h2_canonical": "HTTP 404",
+        "h2_verdict_blob": "8863757885bf767fa18219e1b085f73e831a7642",
+        "h2_accepted_proof_blob": "9831cb8d80bdf16b753c43f948796d0502a3d813",
+        "h2_publisher_intake_pr": 797,
+        "h2_intake_merge": "9feee4f025dfb8a4086ac7cb85f970675091bc53",
+        "site": "Receipt and pending endpoints inaccessible; no duplicate filing"
+      }
+    },
+    "single_extension_comparison": {
+      "status": "candidate_native_pending",
+      "source": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863SingleExtensionComparison.lean",
+      "source_blob": "95f8f7713fb5933ea46761a201ed8a946dd26580",
+      "declarations": [
+        "W863SingleExtensionComparison.mem_span_of_one_extension",
+        "W863SingleExtensionComparison.off_span_le_of_one_extension"
+      ],
+      "native_verdict": null,
+      "verified_theorems_added": 0,
+      "scope": "One ambient extension with period agreement suffices by same_trace and period_eq_of_chart. Representative existence and actual geometric period comparison remain hypotheses."
     }
   },
   "postclaim_race": {
