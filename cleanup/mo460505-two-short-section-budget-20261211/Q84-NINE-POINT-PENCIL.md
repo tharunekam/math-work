@@ -37,3 +37,7 @@ This excludes the concentrated multiplicity-four pure residual row. The computat
 - q84_v4_pencil.cpp at 6dec293d2300a77eec34c9012e439a2f15fb09bf, git blob afc455f3c1aa77c01b7cf9597d339031948da3f3, SHA-256 0496201b0ff99523c673c658019ba631e1a52bd3bacbec9ac11e8b580f90f6b0.
 
 Both were compiled and executed locally with g++ -O3 -mpopcnt, exit zero. Exact remote readbacks match local git hash-object. Independent second implementation, hosted reproduction and Lean formalization of these three further exclusions remain required. The earlier mixed split-residual certificate Q84MixedQuotient.lean is separately being checked by native run 49052354978, and does not establish Sections 2 and 3. No self-review, filing, or change of constructive reservations.
+
+### Mixed-quotient native repair
+
+Run 49052354978, job 150884152159: the committed direct C++, independent JS and compact quotient census all passed in the hosted dependency step. The Lean compile failed on record field indentation at lines 40 and 46, causing four downstream decide failures and sorryAx reports. No Lean acceptance claimed. Exact source repair 8b8d93f73d3108365854b3519f1c3269076c825f, blob a47f7a2a38ef6967f220fd64c6fe3d5c05efd455, aligns fields to the opening record field. Corrected exact-head run 49052738193 in_progress; no new compiler verdict yet. No duplicate workflow dispatch.
