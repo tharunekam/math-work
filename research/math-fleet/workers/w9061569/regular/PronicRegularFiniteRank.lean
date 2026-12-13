@@ -51,8 +51,9 @@ theorem pronic_regular_finite_cubic_contradiction (d z : ℝ)
   have h320 : 320/d = 320*(1/d) := by ring
   rw [h2] at hlo
   rw [h320] at hhi
-  norm_num at hhi
-  linarith
+  simp only [one_div] at hsmall hlo
+  norm_num at hhi hsmall
+  linarith only [hsmall, hlo, hhi]
 
 end Erdos552
 
