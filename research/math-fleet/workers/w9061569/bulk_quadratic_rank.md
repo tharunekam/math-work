@@ -4,11 +4,11 @@
 
 Continue the G26 six-eigenvalue classification from 005c7c0adcc546c8f10b7b1cffcd87ea439dc99e. This note treats actual C4-free irregular graphs of minimum degree d, order N=d^2+s, s=floor(d/2)+eta, eta=0 or 1. We assume exactly six distinct eigenvalues, no rational adjacency eigenvalues, and a quadratic principal irreducible factor. The previous G26 result supplies the last assumption for sufficiently large irregular graphs with at most six eigenvalues; the argument here does not need its proof.
 
-**New theorem.** Along any unbounded sequence of such witnesses, eventually the nonprincipal distinct factors are two monic irreducible quadratics
+**Intermediate theorem (strengthened to nonexistence in Section 7).** Along any unbounded sequence of such witnesses, eventually the nonprincipal distinct factors are two monic irreducible quadratics
 [
  f_0=X^2-d,qquad g_0=X^2+4X-c,
 ]
-where c is integral and c=o(d). The first factor has multiplicity m=(1/2+o(1))N, the second multiplicity n=T/4=(1/4+o(1))d, where T is the integral trace of the principal quadratic. The high-degree fraction tends to 1/2 and the fraction of original edges lying in triangles tends to 1. In particular, for sufficiently large square d no such all-irrational six-eigenvalue witness exists. The proof does not exclude nonsquare d in the final rare sector, spectra with integer eigenvalues, regular six-eigenvalue witnesses, or all graphs at infinitely many Ramsey offsets.
+where c is integral and c=o(d). The first factor has multiplicity m=(1/2+o(1))N, the second multiplicity n=T/4=(1/4+o(1))d, where T is the integral trace of the principal quadratic. The high-degree fraction tends to 1/2 and the fraction of original edges lying in triangles tends to 1. In particular, for sufficiently large square d no such all-irrational six-eigenvalue witness exists. Section 7 also excludes the final nonsquare rare sector. Spectra with integer eigenvalues, regular six-eigenvalue witnesses, and unrestricted witnesses at infinitely many Ramsey offsets remain unresolved.
 
 An explicit intermediate result: if the two nonprincipal quadratics have traces +1 and -1, the witness is impossible for d>=10^6, without an assumed lower bound on their multiplicities. The central rank-four finite obstruction applies already for d>=100000 once their positive products satisfy b+c=2d-3.
 
@@ -157,3 +157,68 @@ This subsequence argument forces r=0 and k=4 eventually along every unbounded al
 ## Verification and limits
 
 The graph theorem is a mathematical proof. The strict Lean module BulkQuadraticRank verifies finite polynomial, trace, integral coefficient, binary-row and rank-budget scalar steps of Section 3, not the entire asymptotic spectral extraction. Computational controls should be checked as genuine small graphs and separate synthetic ledgers; no near-band large realization is asserted. Existing G16 and W103 contributions are preserved. External novelty is not comprehensively certified. No prize filing is authorized by this partial result.
+
+## 7. Final elimination: bounded negative inertia makes Q positive semidefinite
+
+The remaining sector from Section 6 is f0=X^2-d, g0=X^2+4X-c with c=o(d), n=T/4~d/4, alpha->1/2. Here is a further argument eliminating it, including nonsquare d. In particular the intermediate rare-sector statement is sharpened to **no all-irrational irregular six-eigenvalue witnesses at either nearest-square band for sufficiently large d** (assuming the quadratic principal factor, supplied by G26).
+
+Let X=dI-A^2, so Q=X+J. Since the rare roots nu_1,nu_2 have squares o(d), X has at most two negative eigenvalues, only the principal conjugate sector can contribute them. Hence Q has at most two negative eigenvalues.
+
+### 7a. General bounded-inertia zero-row lemma
+
+For a symmetric binary matrix Q with max row sum M, and p negative eigenvalues counted with multiplicity, at most (p+2^p-1)M of its zero-diagonal rows can be nonzero.
+
+Proof: among zero-diagonal indices choose a maximal set S with Q[S,S]=0 and with independent Q columns. If |S|=a, the cross pairing of the coordinate vectors e_s with arbitrary vectors has rank a. Choose a dual family for this pairing; on the combined 2a-dimensional subspace the symmetric form has block [[0,I],[I,D]]. This has a negative directions by congruence (complete the square). Thus a<=p. Every zero-diagonal index outside the union of the Q-neighborhoods of S has its column in the span of S by maximality. This span has at most 2^a distinct binary vectors, by choosing a independent coordinate rows. Each nonzero vector can occur as a column at most M times, since some coordinate of it is 1 and Q is symmetric. The neighborhood union costs at most a M additional indices. This proves the bound, including a=0.
+
+Apply with p<=2 and M<=2d. All but O(d) high vertices have Q row zero; write Z for these high isolates, |Z|~N/2. This uses actual zero-diagonal rows, not a relaxation of the degree distribution.
+
+### 7b. Trace cancellation improves the rare product scale
+
+As in the preceding G26 isolate lemma, write t=1-u, w=A(u-alpha 1). The centered norm bound gives ||w||^2<=3d ||u-alpha 1||^2=O(Nd). At z in Z the row identity q-dt=s1-Au gives w_z=s-alpha d-alpha. Since |Z|~N/2,
+
+    s-alpha d=O(sqrt(d)), sum_v(q_v-d t_v)^2=O(Nd).     (7)
+
+The inherited rare Q eigenvalues are y_i=d-nu_i^2, each with multiplicity at least n-1; Q also has at least 2m-1 zeros, with at most five exceptional eigenvalues of magnitude <=2d. For K=Q^2-(d-c)Q, use nu_i^2=c-4nu_i and nu_1+nu_2=-4:
+
+    sum_i y_i(y_i-(d-c))=4 sum_i nu_i(d-nu_i^2)
+                        =-16d+256+48c=O(d).
+
+Multiplying by n-1 and adding the at-most-five exceptions shows tr K=O(d^2), even though K need not have bounded rank. The binary row identity is
+
+    tr K=sum_v(q_v-d t_v)+c |L|.
+
+By (7) and |L|~N/2, it follows that c=O(sqrt(d)).
+
+### 7c. The principal conjugate is bounded
+
+Let k0=T-d, P0 the integral principal quadratic product, and p0=d k0-P0. Then k0=O(sqrt(d)) and p0=O(d) because lambda=d+epsilon, 0<epsilon<1, mu=k0-epsilon and p0=(d-k0)epsilon+epsilon^2. The second moment identity is exact:
+
+    S2=d^2+k0^2+2p0,
+    h=S2-2d+((d+k0)/4)(16+2c-2d).
+
+Using c,k0=O(sqrt(d)) gives
+
+    h=d^2/2+(c-k0)d/2+O(d),
+    tr Q^2=N(d+s)-(2d+1)h
+           =d^3/2+(k0-c)d^2+O(d^2).
+
+On the other hand the two rare roots give
+
+    y_1^2+y_2^2=2d^2-2d(16+2c)+256+64c+2c^2
+                =2d^2-4cd+O(d).
+
+Subtracting n(y_1^2+y_2^2) from tr Q^2 costs only O(d^2) by the inherited multiplicities and the at-most-five exceptions. Since n=(d+k0)/4, this implies
+
+    tr Q^2=d^3/2+(k0/2-c)d^2+O(d^2).
+
+Comparison gives k0=O(1), hence mu=O(1). Now X has exactly one negative eigenvalue, the principal lambda sector.
+
+### 7d. One negative direction and one isolate force Q PSD
+
+Take z in Z. Q e_z=0, X e_z=-1 and e_z^T X e_z=-1. For every w perpendicular to 1, e_z^T X w=0. Since X has only one negative eigenvalue and e_z is already a negative direction, X is nonnegative on 1-perp (otherwise its orthogonal two-dimensional span with e_z is negative definite). On that subspace Q and X have identical quadratic forms. Every vector decomposes as a multiple of e_z plus a vector perpendicular to 1, and Q e_z=0; therefore Q is positive semidefinite.
+
+A positive semidefinite binary symmetric matrix has an integral spectrum: each zero-diagonal row is zero, and for two diagonal-one indices with Q_ij=1 the quadratic form of e_i-e_j is zero. Hence Q(e_i-e_j)=0 and the two rows coincide. After reordering, Q consists of zero rows and disjoint all-one square blocks. The eigenvalues of each block are its integral size and zero.
+
+But g0=X^2+4X-c is irreducible over Q. Each nu_i is irrational, so y_i=d-nu_i^2=d-c+4nu_i is irrational. Each y_i occurs as a Q eigenvalue at least n-1>=1 times. Contradiction.
+
+This completes the all-irrational irregular six-eigenvalue exclusion at both nearest bands. With the preceding G26 principal-degree and five-eigenvalue exclusions, any sufficiently large irregular six-eigenvalue witness must have a rational (hence integer) nonprincipal adjacency eigenvalue. The new step is the bounded-inertia zero-row count followed by spectral trace cancellation and the exact PSD reduction. It does not exclude the integer-containing spectra, regular six-eigenvalue family, higher fixed offsets, or the unrestricted Ramsey root.
