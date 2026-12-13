@@ -42,3 +42,12 @@ Markov gives all but o(1) mass with at most b^(3/4) such factors. For any fixed 
 ## Review
 
 Unlike the fixed-h version this proof does not take an iterated limit or treat an h-dependent hidden constant as harmless. It uses the absolute-constant finite-field Halasz theorem, the explicit choice M=t/(100h), the above elementary tuple-count bounds, and the cutoff Y=b^(h/2) rather than b^(h+1/2). The factor-incidence bounds and discarded-slot sizes are explicit in h and f. The norm symbol M_norm is distinct from the Halasz auxiliary parameter M. We have retained the positive-density conclusion but not asserted it for vanishing-density masks. The new height range still does not handle unrestricted widely separated blocks with log P on the order of b(log b)^2 or larger. Same-worker ordinary review only.
+
+## Explicit constant-height corollary for the two concrete alphabets
+
+For zigzag and the 36-point transported seeds, one may also take log P <= lambda b(log b)^2, for fixed lambda>0, and h=floor(log b/16). All logarithms here are natural. The same proof yields
+
+  K >= V * 2^(-32 lambda b-o(b)),
+  K' >= n * 2^((1/2-32 lambda)b-o(b)).
+
+In particular all lambda<1/64 are excluded even for fixed-positive-density submasks. Details on constants: the retained nonzero list can have at least b/2 entries with exponential probability, since both sampling laws have zero probability <=1/6 and at least 3b/4-o(b) slots meet the height and private-prime thresholds. Outside the bad primes at most b/4 retained normalized group norms vanish, and discarding one extra group leaves t>=b/5 for large b. Thus the nontrivial relation term is O(h^(3/2)(f+1) 5^(2h)/sqrt(b)) = o(1), since 2 log(5)/16<1/2 and f=O(log b). The trivial term still tends to zero because log(h+1)=o(log b). The number of small/selected factors is at most b^(3/4) outside o(1) mass, by the same expectation estimate. The large-factor exponent bound is now <=32 lambda b+o(b), rather than o(b); this gives the displayed quantitative lower bounds. The statement at lambda=1/64 only yields a subexponential lower factor and is insufficient for the root-scale exclusion. No claim of optimality for this numerical constant.
