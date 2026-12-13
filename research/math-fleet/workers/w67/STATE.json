@@ -279,7 +279,7 @@
       "request_path": "research/math-fleet/workers/w67/atomic/request.json",
       "upstream_cutoff": "2026-12-05T11:30:02Z"
     },
-    "expires_at": "2026-12-13T16:20:00Z",
+    "expires_at": "2026-12-13T18:20:00Z",
     "generation": 9,
     "last_request_commit": "e23e2c36ed0de7a79737c02e05142354c21f40e7",
     "problem_id": "Erdos712.erdos_712",
@@ -376,7 +376,7 @@
         "official_complete": false
       }
     },
-    "registry_commit": "5e795ae1ad569f1a93dfb0cbe56077e832e3c707"
+    "registry_commit": "a377bffa497f62a22324ad3ad5fb8b7d64f1222b"
   },
   "newly_landed_fleet_work": {
     "canonical_main": "3bf18c2d22a8ab118badefe93d435c9c5a10e749",
@@ -487,7 +487,7 @@
     "commits_in_fast_forward": 1,
     "checked_fast_forward": true
   },
-  "updated_at": "2026-12-13T15:48:22Z",
+  "updated_at": "2026-12-13T16:46:00Z",
   "worker": "w67",
   "new_problem_cleanup": {
     "installed_prior_receipts": 3,
@@ -6128,10 +6128,10 @@
   },
   "independent_lease": {
     "generation": 9,
-    "expires_at": "2026-12-13T17:20:00Z",
-    "renewal_commit": "37fc4d6d951d9e175c9830bfca5d5f9f6d446af0",
-    "registry_commit": "4a3c4c34a7fb9e9dcf2930c0a5ee7d478db21fe1",
-    "revision": 6733,
+    "expires_at": "2026-12-13T18:20:00Z",
+    "renewal_commit": "a377bffa497f62a22324ad3ad5fb8b7d64f1222b",
+    "registry_commit": "a377bffa497f62a22324ad3ad5fb8b7d64f1222b",
+    "revision": 6742,
     "foreground_checkpoint": {
       "commit": "b9ce96e8c886f96542e75cea5cd9b7544a37d93b",
       "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/clique-boundary-residues/EVEN-RANK-PAIR-COVER.md"
@@ -25693,5 +25693,87 @@
       "official_complete": true
     },
     "limitations": "Scalar bridge only. Full analytic endpoint theorem and probabilistic construction not Lean-formalized. No clean exact-root receipt."
+  },
+  "independent_gap_one_optimal_fibres": {
+    "root_status": "IN_PROGRESS",
+    "lease": {
+      "generation": 9,
+      "expires_at": "2026-12-13T18:20:00Z",
+      "renewal_commit": "a377bffa497f62a22324ad3ad5fb8b7d64f1222b",
+      "registry_commit": "a377bffa497f62a22324ad3ad5fb8b7d64f1222b",
+      "revision": 6742,
+      "foreground_checkpoint": {
+        "commit": "b9ce96e8c886f96542e75cea5cd9b7544a37d93b",
+        "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/clique-boundary-residues/EVEN-RANK-PAIR-COVER.md"
+      }
+    },
+    "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-gap-one-optimal-fibres-20261213.md",
+    "replay": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-gap-one-optimal-fibres-20261213.js",
+    "receipt": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-gap-one-optimal-fibres-20261213-receipt.json",
+    "regression": {
+      "signs": 392,
+      "explicit": 346,
+      "integrals": 96
+    },
+    "examples": [
+      {
+        "r": 3,
+        "k": 4,
+        "q": 8,
+        "lower40": "3285757211538461538461538461538461538461",
+        "upper40": "3285757211538461538461538461538461538463",
+        "lower30": "328575721153846153846153846153",
+        "exact": "2187/6656"
+      },
+      {
+        "r": 5,
+        "k": 6,
+        "q": 48,
+        "lower40": "3480000519808429611679888340530828269304",
+        "upper40": "3480000519808429611679888340530828269338",
+        "lower30": "348000051980842961167988834053",
+        "exact": "11102230246251565404236316680908203125/31902955712382283108608146209008648192"
+      },
+      {
+        "r": 14,
+        "k": 15,
+        "q": 1269,
+        "lower40": "5385882159087715037721229987558086944786",
+        "upper40": "5385882159087715037721229987558086945976",
+        "lower30": "538588215908771503772122998755"
+      },
+      {
+        "r": 20,
+        "k": 21,
+        "q": 3793,
+        "lower40": "6133499320939238256905346932527678651215",
+        "upper40": "6133499320939238256905346932527678654811",
+        "lower30": "613349932093923825690534693252"
+      },
+      {
+        "r": 32,
+        "k": 33,
+        "q": 15861,
+        "lower40": "7041843078389258224845736224223997550454",
+        "upper40": "7041843078389258224845736224223997565841",
+        "lower30": "704184307838925822484573622422"
+      },
+      {
+        "r": 50,
+        "k": 51,
+        "q": 61233,
+        "lower40": "7775074176617062691760730521756939122733",
+        "upper40": "7775074176617062691760730521756939182804",
+        "lower30": "777507417661706269176073052175"
+      }
+    ],
+    "native": {
+      "module": "FleetHelpers.OccupancyGapOneOptimalFibres",
+      "source_git_blob": "313ebe68845b698e6193f1985c61430c820c0830",
+      "request": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/requests/occupancy-gap-one-optimal-fibres-20261213.json",
+      "requested_exports": 6,
+      "status": "candidate; no kernel credit"
+    },
+    "limitations": "Unique optimum only in equal-fibre all-distinct minimum-clock gap-one construction; not unrestricted density or catalogue best; no root proof."
   }
 }
