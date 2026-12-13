@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "G26 designated label w9061569-erdos552-lattice-20261207t0101z confirmed live at operations revision 6780, checkpoint 21380cd8b27668a746769d63643e86e5fced7a39, expiry 2026-12-13T21:22:03.836123Z. Worker base e8378164069ed0cf1e1b06a99d7e52a0df5d9f9c. Guarded integration and stock planner heartbeat required.",
+  "coordination": "G26 designated label w9061569-erdos552-lattice-20261207t0101z confirmed live at operations revision 6788, checkpoint f21454364c14fe4b446acce470af8e6f9eba70c6, expiry 2026-12-13T22:22:16.793700Z. Worker base 8e93b9bd9ef6e98531802f98a569988a3a0f1f3a; integrate only with expected SHA and renew via existing stock planner.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4266,6 +4266,52 @@
         "notes": "Graph execution counts repeat some reference degrees; actual rational Perron star controls, not large near-band realizations."
       },
       "limitations": "Full spectral theorem and asymptotic argument mathematical, ten supporting finite scalar declarations Lean kernel accepted. No explicit universal degree threshold, unrestricted root or comprehensive novelty certification. Independent helpers unavailable."
+    },
+    "g26_trace_window_capacity": {
+      "proof": "233bf60c1a5d1cc2b5b08b95f71abe07bcfcbd2c",
+      "path": "trace_window_capacity.md",
+      "scope": "Unconditional graph-level normalized energy gap [tr(Q^2)-tr(AQ)]/(Nd)>=1/4-O_j(d^(-1/2)) at every fixed offset j, for min degree >=d and N=(d+j)^2+floor((d+j)/2)+eta, eta=0,1. For d-regular graphs gap>=sigma-1-O_j(1/d), sigma=2j+3/2. Uses high-class cross triangle capacity, integer degree jump, centered adjacency mixing. Explicit finite error F_j/sqrt(d)+G_j/d with U=2j+1,C=(j+1)^2,M=2j+4,K=UM,F=2K+M,G=3C+6U+16U(1+U)K^2, d>=4(C+U+sigma+2); G_0=9. At j=0,d>=10000, gap>1/8. Equality in limiting 1/4 gap forces degree masses 1/2 each on d+j,d+j+1, triangle-edge density 3/4, asymptotically all triangles HHL. With g=d-mu^2 and D(mu)=g^2-mu*g, any gamma<1/4 forces liminf #{nonprincipal D(mu)>gamma*d}/d >= (1/4-gamma)/sigma^2, no factor, integrality or spectral cardinality assumption. At gamma=0 good intervals [(sqrt(4d+1)-1)/2,sqrt(d)] and [-(sqrt(4d+1)+1)/2,-sqrt(d)]; nearest band bad multiplicity >= (1/9-o(1))d. Fixed finite factors with traces t in [-1,0] same bound; t^2+t<=gamma<1/4 gives general bound, e.g. [-6/5,1/5] >=1/(100sigma^2). All fixed traces <=-1 yield 1/(2sigma^2), since rho->0 forces alpha<=j and all macroscopic trace -1. No universal forbidden orders.",
+      "lean": {
+        "module": "TraceWindowCapacity.lean",
+        "source_commit": "0a9410f7b43cd6fb8e532bd2aed3b6c023faa5dd",
+        "source_blob": "6e19f88ca899efb8f10ffcda1469d14baec04d26",
+        "sha256": "9e8a9661bcc17e512110905ad3b912e741215d4a7d5e242a6d85cb42ae62fc3b",
+        "run": 49168161254,
+        "job": 151252440889,
+        "exit_code": 0,
+        "declarations": 8,
+        "receipt": "27acaa97969c0e4763889402aa205fb83dbca335",
+        "receipt_path": "verification/g26/trace-window-compiler-receipts.json",
+        "historical_G16_declarations_revalidated": 10,
+        "notes": "First pinned checker passed. Actual compiler output, exact pins, command, allowed axioms and immutable/current source blobs verified for all five jobs."
+      },
+      "audit": {
+        "source_commit": "f71c50ce6677a7872dc5af9a4124310a53c6064f",
+        "result_commit": "5516934edc07162ef948b55ecd2252ba40082855",
+        "source_blob": "cbcb2967dfe13921a8042d2db86d032185f9a4df",
+        "result_blob": "fecebd56f5fc562e14ffa5dc0ce5c8633493138a",
+        "source_sha256": "845b3041ab2da8b29e841d105b070196697535c5106b33ab04c097eee64c10a8",
+        "result_sha256": "040840535c2432c1ceef0cfab437498cfbf056f3bd9397c323f7c661ba607316",
+        "graphs": 151,
+        "irregular": 118,
+        "cross_checks": 12272,
+        "strict_cross": 9415,
+        "row_checks": 4659,
+        "centered_norm_checks": 2004,
+        "nearest_band": 11,
+        "fixed_offset_band_checks": 47,
+        "finite_threshold_controls": 0,
+        "chord_checks": 861,
+        "limiting_profiles": 176,
+        "equality_profiles": 1,
+        "spectral_window_checks": 30100,
+        "enlarged_window_checks": 141,
+        "polynomial_checks": 4935,
+        "repeat_byte_identical": true,
+        "archive_blob_match": true,
+        "notes": "Genuine small graph controls and separate exact rational profiles; none meets large degree threshold. No large witness construction."
+      },
+      "limitations": "Full graph theorem and spectral asymptotic transfer mathematical; eight scalar auxiliary declarations Lean kernel accepted. No canonical root proof or comprehensive novelty certification. Independent parallel helper agents unavailable. Remaining negative-even and mixed sign factor families unresolved."
     }
   },
   "results": [
@@ -4831,7 +4877,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Attack ell=0 small negative-even shifts and ell=1,a=1 regular/small-surplus survivor, general {-1,T} offsets with nonpositive edge gap, other sign and varying factors, and unrestricted minimum-degree root. Apply refined Perron correction and local triangle class constraints at higher offsets. Do not replay G16 private pairs or earlier bounded-r exclusions. Follow live ownership and pinned checker.",
+  "next_action": "Use new universal trace gap in general negative-even, mixed-sign and varying-factor arguments; attack exact-square small negative-even shifts and shifted-square ell=1,a=1 near-regular survivor, higher-offset unrestricted minimum-degree root. Explore stability of the HHL equality profile; do not replay G16 private-pair/isolate work. Follow live registry and pinned checker.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5141,18 +5187,18 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Fixed-offset nonnegative trace orientations, refined irregular Perron variance correction and negative-even shifted-square family; no unrestricted forbidden orders.",
+  "current_scope": "Universal cross-class triangle energy gap and unrestricted adjacency spectral windows at all fixed offsets, plus all-negative fixed trace families. No universal forbidden orders.",
   "most_recent_pinned_check": {
-    "module": "EvenTraceOffset.lean",
-    "run": 49161722716,
-    "job": 151231944165,
-    "source_sha256": "952780565390fd4b9edde01c8d75fa9f001b93e93e23102ab268b30daf968f46",
-    "declarations": 10,
+    "module": "TraceWindowCapacity.lean",
+    "run": 49168161254,
+    "job": 151252440889,
+    "source_sha256": "9e8a9661bcc17e512110905ad3b912e741215d4a7d5e242a6d85cb42ae62fc3b",
+    "declarations": 8,
     "exit_code": 0,
-    "receipt": "0ece8ab54798926948d1c8f427b2179420e8b926"
+    "receipt": "27acaa97969c0e4763889402aa205fb83dbca335"
   },
   "publication_reconciliation_latest": {
-    "root": "Public exact statement freshly open; current canonical root file read rate-limited (prior root absent). No claim of current canonical 404.",
+    "root": "Public exact statement open; fresh canonical root proof path returns 404.",
     "w103": {
       "pr": 328,
       "merged": true,
@@ -5166,7 +5212,8 @@
         "path": "proofs/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.lean",
         "credit": "tharunekam",
         "sha256_from_landing": "ca079907f2ed2d54ebbbc414b89d121cd55799f731f2acb5c349c1cdeaefe1ae",
-        "scope": "Immutable landing metadata rechecked; fresh canonical byte read rate-limited. No duplicate filing."
+        "scope": "Fresh current and immutable landing blobs match; recorded receipt 59224 and attribution preserved. No duplicate filing.",
+        "canonical_blob": "756fbf60b77412f8c7f06880bc99f839bb5edef1"
       }
     },
     "h2_1052": {
@@ -5182,7 +5229,7 @@
       "replacement_receipt": 50306,
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "immutable_landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
-      "canonical_blob_match": "fresh read rate-limited; immutable landing metadata reconfirmed",
+      "canonical_blob_match": true,
       "recorded_credit": "Cameron-Lyons",
       "immutable_landing_reconfirmed": true
     },
@@ -5194,7 +5241,7 @@
       "independent_compile": "success",
       "scope": "read-only"
     },
-    "limitation": "Fresh H2 canonical and immutable blobs match; H3/descendant immutable commit receipt and credit reconfirmed, fresh content read 429. W103 PR 328 merged. W121 owner compile failure/archive success, independent compile success, read-only. No duplicate filing."
+    "limitation": "Fresh H2, H3 and W103 descendant canonical and immutable proof blobs match. Established attribution preserved. Signed API endpoints inaccessible; W103 PR328 merged; W121 owner compile failure/archive success, independent compile success, read-only. No duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
