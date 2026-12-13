@@ -1,0 +1,162 @@
+{
+  "worker": "w57",
+  "run_id": "w57-erdos99-20261205",
+  "continuation": "HANDOFF_READY",
+  "root_proved": false,
+  "scope": "Supporting research only; no foreground ownership transfer or catalog publication",
+  "math": {
+    "commit": "ce0a24e3037ad8d21a4762639b38f0c380e7590c",
+    "path": "research/math-fleet/workers/w57/erdos99/STRESS-ODD-SET-MATCHING.md",
+    "blob": "99a920a0c017c69968cea660be1b793e0642458d",
+    "result": "For every subgraph H of original unit contacts and every normalized vertexwise equilibrium stress, x_e=D*alpha_e/2 restricted to H lies in the ordinary matching polytope (all odd-set constraints from component endpoint diameters). Thus weighted matching rounding is lossless, nu(H)>=ceil(D*sum_H alpha/2). Independent Tutte-Berge proof retains nonnegative geometric correction: 2nu(H)>=D sum_H alpha + #even components + sum(|C|-1-diam C) at every minimizing barrier. Full matching >=ceil(D/2); outside any D/4 midpoint disk >=ceil((D-2)/4). Scaled weights D*alpha form a fractional forest. A tied contact family with matching <D/2 or deletion capacity <D cannot support equilibrium; strict acceleration then shortens diameter.",
+    "verification": "Written mathematics, not full Lean verification or independent review. No implication from high-denominator matching to small tied unit matching proved."
+  },
+  "native": {
+    "49154716356": {
+      "status": "success",
+      "source": "0888f5b2fdcaa23c24a139ce7ba9231bce0ea1da",
+      "source_blob": "de42c7068985b51e008638125929ecc836cfc96f",
+      "job": 151209445232,
+      "artifact": 16693481663,
+      "archive_sha256": "9e8006b0001cff9c7682e6e5eaf5e0bf503f3184f3cfd8537741ce815a37c7c6",
+      "size": 10299,
+      "source_theorems": 25,
+      "exit": 0,
+      "crc": "all 10 entries clean",
+      "raw_replay_commit": "eed1afa4176976655345c7bb8425a1eb24cd315b",
+      "raw_replay_path": "research/math-fleet/workers/w57/erdos99/receipts/49154716356-kernel-replay-job.log"
+    },
+    "49161937746": {
+      "status": "success",
+      "source": "ef7a591cc1ae493ec37466b2f246dcd6594d8231",
+      "source_blob": "37a3c23936f43482bdbf5a61ca3cc53992a28b6f",
+      "job": 151232632356,
+      "artifact": 16696810006,
+      "archive_sha256": "434e257aa336a616b52dfc9ba5d1df9250a072c21b355e8396e54e680066c9be",
+      "size": 10856,
+      "source_theorems": 28,
+      "exit": 0,
+      "crc": "all 10 entries clean",
+      "warnings": 9,
+      "errors": 0,
+      "source_sha256": "7c6f12e5158d783a551c90b1f4dbee195fd909f42ef5c9b155bb599aa4c6d42d",
+      "replay_sha256": "06a0429fdbf2fb3b673dd8481f456abbadbaa39a70b301c27645ab7e77e66b71",
+      "raw_replay_commit": "f19028f3d0c1564ef3a1dc56def6cae1db6d8d74",
+      "raw_replay_path": "research/math-fleet/workers/w57/erdos99/receipts/49161937746-kernel-replay-job.log",
+      "new_declarations": [
+        "W57.StressOddSet.component_budget",
+        "W57.StressOddSet.tutte_geometric_correction",
+        "W57.StressOddSet.outer_matching"
+      ]
+    },
+    "toolchain": "Lean 4.33.1 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474; formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "commands": [
+      "lean --root=. -o W57JointCapTutte.olean W57JointCapTutte.lean",
+      "leanchecker W57JointCapTutte",
+      "lean --root=. Audit.lean"
+    ],
+    "audit": "Both archives freshly downloaded, CRC checked, SHA256 and exact source Git blob matched metadata/committed source. All named theorem audits permitted axioms only. Abstract arithmetic interfaces; no complete geometry or root proof.",
+    "pinned": {
+      "47724129547": "success",
+      "47730768823": "failure",
+      "47729014711": "failure",
+      "48052541787": "success",
+      "48052541836": "success",
+      "47706020546": "success baseline",
+      "47713670564": "failure separate 345759 candidate",
+      "49142939478": "success staged current checker"
+    }
+  },
+  "ownership": {
+    "worker_head_initial": "3c079c6c870f527d2c3779d6e40afbc4cd9272f1",
+    "worker_head_final": "3c079c6c870f527d2c3779d6e40afbc4cd9272f1",
+    "generation": 5,
+    "state_status": "IN_PROGRESS",
+    "claim_continuation": "HANDOFF_READY",
+    "registry_revision_observed": 6780,
+    "registry_head_observed": "868d89aa9d3b33debeb2b09789ca68289a5196f7",
+    "registry_head_final": "29ffe13d6222a5fa186229e7d087f98ba7095b93",
+    "registry_blob": "bf60b184479b5f46288aaf9fb2cb6ff74a7c36f4",
+    "lease_expiry": "2026-12-12T12:12:00Z",
+    "legacy_revision": 1792,
+    "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+    "decision": "Newer generation 5 prevails, preserve foreground IN_PROGRESS status despite expired central lease and claim continuation; no central renewal or official desk acquisition. Local git and site DNS fail, gh/lean absent. Read fleet setup/orchestration and exact state/claim and both registries."
+  },
+  "publication": {
+    "status": "HOLD",
+    "target": "proofs/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.lean",
+    "prior_pr181010": "closed unmerged, exact target",
+    "pr211663": "merged 2026-12-06T20:16:13Z; same exact target; body cites 51849",
+    "signed_receipt": "web inaccessible, direct curl exit 6 DNS",
+    "live_queue": "web inaccessible; no confirmed filing-order clearance",
+    "upstream": "f68f59b28932ddf5916b36e9e8d6786e6d0f88b1",
+    "fork": "edb0a06f4e2b3f6affd3f1a41c210edf8ed605a8",
+    "current_incumbent": "pinned read HTTP 429; comparison 684 commits ahead, file list capped 300 and cannot certify unchanged guards",
+    "accepted_candidate": {
+      "commit": "44938f900e7861d0f28cf406588f839030572dab",
+      "path": "research/math-fleet/workers/w57/cleanup/pr181010/experiments/staged/proofs/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.lean",
+      "sha256": "b2c4bb3be61d02612e3e49819218a63eb15663393181e65cca9b33f59badbeda",
+      "blob": "ecb48fff89d41664a187efd31088436309232e86",
+      "checker_commit": "89245043c0d4e0347278c94626c644e20fa2d022",
+      "run": 49142939478,
+      "artifact": 16689001665,
+      "archive_sha256": "104131d403e09e524556027a62db827c58e25c06613f74da86dbf425c91f763c",
+      "historical_lengths": [
+        410243,
+        453705
+      ],
+      "receipt": "research/math-fleet/workers/w57/cleanup/pr181010/native/staged-current-49142939478.json",
+      "receipt_commit": "ad7e3028784273d6ac621ccee6c9a23d2fac0237",
+      "local_readback": "19 archive entries CRC clean; SHA256 equals prior durable receipt; verdict accepted OMA.solution; permitted axioms only"
+    },
+    "baseline_and_failure_receipts": "both independently reread; do not substitute one for another",
+    "new_pr": false,
+    "publisher_ready": false,
+    "next": "Authorized CLI publisher use exact staged source and complete receipt; recheck live mode and earlier signed queue; refresh incumbent length and all guards; sync fork; deconflict exact paths; file via one permitted route only."
+  },
+  "audit": {
+    "worker_prefix_refs": 386,
+    "exact_worker_refs": 290,
+    "registry_tasks": 367,
+    "fork_refs": 62,
+    "targeted_open_pr_files_checked": [
+      287966,
+      285905,
+      284296,
+      280756,
+      241804,
+      280427,
+      280154,
+      208803,
+      277473,
+      276724,
+      288123,
+      288014,
+      287157,
+      276512,
+      276160,
+      275740,
+      271063,
+      270975,
+      224284,
+      186887
+    ],
+    "targeted_closed_nonempty_files_checked": [
+      266593,
+      266215,
+      265406,
+      259181,
+      258126,
+      275082,
+      274843,
+      173363,
+      272495
+    ],
+    "closed_empty": [
+      195572
+    ],
+    "exact_open_matches": [],
+    "limitations": "Two broad PR enumeration scripts exceeded tool-call limit; repeated narrower checks succeeded as recorded. No exhaustive individual claim inspection, title-independent PR sweep, full guarded-index comparison, independent subagent review, or signed desk operation. No other worker branches changed. Live site root still open."
+  },
+  "next": "Exploit the exact geometric Tutte-Berge correction and lossless stress rounding on second-order tied subsets; prove a deletion capacity below D or a matching obstruction induced by original high-denominator near edges. Maintain accurate distinction between original exact contacts and nonunit near-edge matching."
+}
