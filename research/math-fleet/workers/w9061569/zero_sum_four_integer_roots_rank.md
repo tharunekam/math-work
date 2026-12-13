@@ -5,7 +5,7 @@ Companion to pronic_two_square_rank.md. Mathematical proof only at graph-to-asym
 Fix j>=0 integral and eta in {0,1}, and let N=(d+j)^2+floor((d+j)/2)+eta. Take a sequence of actual C4-free graphs with minimum degree at least d. Suppose four distinct integer nonprincipal eigenvalues x1,x2,x3,x4 have sum zero (unweighted sum), and r counts all other nonprincipal eigenvalues with multiplicities.
 
 * If d=h^2+theta*h+o(h) for any fixed rational theta in (0,2) other than 1, with reduced denominator q0, then liminf r/d >= 1/[36*q0^4*(2*j+3/2)^3].
-* If d=h(h+1) exactly, then r=Omega(d), uniformly in the four roots and the actual graph along this degree sequence. This second assertion is qualitative; no explicit coefficient or universal degree threshold is extracted.
+* If d=h(h+1) exactly and r=o(d), the only remaining submacroscopic possibility has a macroscopic pair h,-h-1 and a smaller pair z,w with z+w=1. At the nearest bands, the latter pair must satisfy zw/d -> -1/2, alpha->0 and triangle-edge fraction rho->0. This is a necessary profile, not an exclusion.
 * At theta=1 and d=h(h+1)+o(h), the quantitative half-integer bound 9/[64*(2*j+3/2)^3] also holds along sequences where all four multiplicities are bounded below by a fixed positive fraction of N. No claim for the remaining submacroscopic fixed-shift case.
 
 The four roots need not come in opposite pairs. This is an extension of the two-square-magnitude result, not an exclusion of all four-singleton factor patterns.
@@ -102,7 +102,7 @@ Here rho->0, but we have not yet used the near-regularity implications of this m
 
 Since z+w=1 and z,w integers, c2=zw<=0. Hence gamma=(d+c2)/d<=1. The centered diagonal cost vanishes, so its average gives beta-2alpha-gamma*(1-alpha)=0. If gamma=1, the diagonal is the constant beta-alpha-1. On nearest bands beta=1/2 this is impossible because alpha>=0; for larger beta this alone does not contradict. If gamma!=1, vanishing diagonal forces concentration of u_v on a single integer a0 with alpha->a0, and beta-2a0=gamma*(1-a0). For the nearest bands a0=0 because alpha<=1/2, so gamma=1/2.
 
-Therefore the trace argument by itself only narrows the exact pronic zero-sum submacroscopic case, rather than proving its exclusion. The initial qualitative exact-pronic assertion at the top is WITHDRAWN except in the additional case gamma=0 (or the macro pair has 1+l-k!=0). A nonzero C/d cannot be dropped from the diagonal. In the nearest-band surviving case, the necessary profile is s=-1, x=h, y=-h-1, z+w=1, zw/d->-1/2, alpha->0, rho->0. At higher fixed offsets, the preceding affine constraints are necessary. This is a remaining branch, not a solved theorem.
+Therefore the trace argument by itself only narrows the exact pronic zero-sum submacroscopic case, rather than proving its exclusion. An initial candidate proof incorrectly dropped a nonzero C/d from the diagonal; the retained affine constraint above is the corrected result. In the nearest-band surviving case, the necessary profile is s=-1, x=h, y=-h-1, z+w=1, zw/d->-1/2, alpha->0, rho->0. At higher fixed offsets, the preceding affine constraints are necessary. This is a remaining branch, not a solved theorem.
 
 ## Scope and correction
 
