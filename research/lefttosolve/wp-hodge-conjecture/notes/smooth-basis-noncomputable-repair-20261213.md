@@ -1,0 +1,9 @@
+# Smooth basis cycles: native noncomputability repair
+
+December 13, 2026. [Run 49131679503](https://github.com/tharunekam/math-work/actions/runs/49131679503/job/151135982083) compiled all 145 preceding strict modules, with pass records exactly matching 49125470077. The new Mathlib prerequisite built successfully (1423 jobs). At 16:33:05 UTC, the candidate failed at line 15:6: `lean.dependsOnNoncomputable`, because the local rational scalar instance depends on noncomputable `HomologicalComplex.homology`. The native ZIP (16685205842, 40201 bytes, SHA-256 613d86feb33e1b4132fce37b73e78d7cef2be63e780729308590eaac42b144b7) was downloaded and CRC/hash checked; its JSON binds the exact worker, 146 attempted modules and 360 commands. 359 commands succeeded and one failed. The prior theorem inventory is unchanged.
+
+Repair: add `noncomputable section` exactly as in the verified W863DonorPeriods module (blob dd0cd325c920276bfe66beaa7843046fd7bf9d31), preserving both local scalar instances, theorem statement, proof, imports, manifest and strict warning flags. New candidate blob 67b0436ab5984f27bed859d0d5bd69fe972d9091; no theorem credit until the complete successor run elaborates and audits the theorem. This repair follows the explicit diagnostic; no second local Lean execution is available.
+
+The intended mathematical argument remains rational basis transport: smooth supported representatives of each rational basis vector, transported through `IsBaseChange.basis`, span complex homology. Once verified, this removes the separate spanning-cycle existence assumption from the generator pairing interface. It does not establish the geometric period comparison or divisor realization.
+
+W390 canonical proof freshly matches its archived signed landing 51395. H2 stock verdict remains accepted, canonical lookup 404; site receipt and pending endpoints inaccessible. No duplicate submission or cash-prize claim; independent five- and six-path baselines preserved.

@@ -6,6 +6,8 @@ constructed from any rational singular homology basis. The exact registered
 smooth representative theorem supplies the cycles, and coefficient base
 change transports the chosen basis to complex homology. No harmonic form
 or period-comparison theorem is asserted here. -/
+noncomputable section
+
 namespace W863SmoothBasisCycles
 
 open OMA.S_wp_hodge_conjecture W863OrdinaryHodge W863SingularClasses
