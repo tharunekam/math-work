@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "G26 same designated successor confirmed live at operations revision 6796; checkpoint e5b6b8ee5fd37bf3e4d28eb07d9dd212714e56dd, expiry 2026-12-13T23:21:52.743385Z. Worker base b837d9cea6308c63df9baa529ca8835dd784d4ee. Integrate with expected SHA and renew via stock planner.",
+  "coordination": "G26 same designated successor confirmed live at operations revision 6797, checkpoint c350edbbf7b99f9ada79042daeb68808a857ad96, expiry 2026-12-14T00:25:28.356712Z; worker base 961b442c1c1033e54aa67b01f44d22b506a44b7a. Integrate with expected SHA and renew via stock planner.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4383,7 +4383,43 @@
         "archive_blob_match": true,
         "notes": "Small genuine graph controls, exact rational spectral matrices, and distinct scalar profiles; PG(2,3) incidence exact rational clipping positive control not nearest band. No numerical eigensolver."
       },
-      "limitations": "Graph-to-spectral proof mathematical, sixteen supporting finite declarations kernel verified. No end-to-end Lean formalization, explicit universal threshold, canonical root proof or comprehensive external novelty. No independent helper agent tool."
+      "limitations": "Graph-to-spectral proof mathematical, sixteen supporting finite declarations kernel verified. No end-to-end Lean formalization, explicit universal threshold, canonical root proof or comprehensive external novelty. No independent helper agent tool.",
+      "correction": "ced63ea7e2ac6f92ac9fc5a8ddb51d1913d96f39: at high mean saturation p>=1/2, not necessarily equality at higher offsets; E_gamma>=1/2-gamma/4 remains valid."
+    },
+    "g26_high_mean_fourth": {
+      "proof": "d96f6382cd879f7d8b44fde8f18bb520374742f4",
+      "path": "high_mean_fourth.md",
+      "scope": "Conditional on alpha->j+1/2 at every fixed offset. Centered clipped cross-block fourth moment tends to q(1-q) after normalization by Nd², q=p(1-p), p high-degree fraction >=1/2. Capture Cauchy and vanishing high trace imply limsup tr(min(F,gamma I))/N<=gamma(1-p)^3/(1-q)<=gamma/6. Hence at least (5/6-o(1))N nonprincipal roots have |d-mu²|<sqrt(gamma d) for each fixed gamma>0, E_gamma>=1/2-gamma/6. Same lower proportion nonintegral at interior square-gap progression. Fixed factors with nonzero traces account for <=(1/6+o(1))N roots; mixed lists with max |t_i|=T0 require liminf r/d>=max(0,1/2-T0²/6)/sigma² (4/27 nearest bands for T0<=1). No universal forbidden orders.",
+      "lean": {
+        "module": "HighMeanFourth.lean",
+        "run": 49175598932,
+        "job": 151276275181,
+        "source_commit": "aec1c0f845f70ff2f875577f70ae68cdd8441082",
+        "blob": "e9ac5fa2ca09e2279e05e9ace773a1f099dff4f4",
+        "sha256": "e3a54508d2d8fcde175aa899652e6f820463e856b774e8134001ea65c992089f",
+        "declarations": 6,
+        "exit_code": 0,
+        "receipt": "64a0e5569ccd4f1dcb24056b2b397ee33d8e4d30",
+        "receipt_path": "verification/g26/high-mean-fourth-compiler-receipt.json"
+      },
+      "audit": {
+        "source_commit": "d975aebe95a3389051e8e1191fd44a7507341b26",
+        "result_commit": "8bbd31aeccc490aa6fe9cb00eb2cdd1992d1a9d5",
+        "source_blob": "a6cfacdcb3d0addf81cfb3d2e5a8e44f895c613d",
+        "result_blob": "f6198578bb99043a106ecb0bffc4a2e19269d85e",
+        "source_sha256": "da888e786641f8c51adad3c6eab63fbef88d6b0242755d0d7817bc8aa9909020",
+        "result_sha256": "d623dc618994259ab2eb3ca63ca12a3ea5f6d2a4e3e053064819f36529d0127b",
+        "graphs": 140,
+        "irregular": 112,
+        "fourth_moment": 11941,
+        "centered_expansion": 11941,
+        "capture_cauchy": 11941,
+        "scalar_budgets": 63000,
+        "square_distance": 1500,
+        "repeat_byte_identical": true,
+        "archive_blob_match": true
+      },
+      "limitations": "Six finite matrix-entry/scalar lemmas kernel accepted; graph asymptotics mathematical. Small graph and rational contraction controls, no large witness or end-to-end Lean proof."
     }
   },
   "results": [
@@ -4949,7 +4985,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Strengthen universal clipped-energy theorem using higher cross-block moments, degree-class support and algebraic conjugacy. Attack general mixed traces and unrestricted forbidden orders; retain prior exact-square and shifted-square obligations. Follow live lease and pinned verification; do not replay G16 discoveries or duplicate existing submissions.",
+  "next_action": "Exploit higher cross-block moments and degree-class support for near-saturated means; seek algebraic conjugacy or graph combinatorial obstruction outside high-mean regime; continue unrestricted forbidden orders for each c. No duplicate historical G16 or publication work. Follow live lease and pinned checks.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5259,15 +5295,15 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Unrestricted positive-part clipped spectral-square energy at all fixed offsets; mixed traces and all factors with trace squared up to 2sqrt(7)-4, necessary linear exceptional multiplicity. Root remains open.",
+  "current_scope": "Universal clipped-energy obstruction at all fixed offsets and saturated-mean fourth-moment concentration: at least 5/6-o(1) of nonprincipal roots in arbitrarily narrow square-root magnitude windows; conditional stronger factor exclusions. Root open.",
   "most_recent_pinned_check": {
-    "module": "ClippedThreshold.lean",
-    "run": 49174919656,
-    "job": 151274089844,
-    "source_sha256": "88778036e1c98de74a036626f64554b4452dcd5f671eb5d2459e7701b5b6e6c7",
-    "declarations": 5,
+    "module": "HighMeanFourth.lean",
+    "run": 49175598932,
+    "job": 151276275181,
+    "source_sha256": "e3a54508d2d8fcde175aa899652e6f820463e856b774e8134001ea65c992089f",
+    "declarations": 6,
     "exit_code": 0,
-    "receipt": "1c506d5ca084ffcda8a626b3200cc2c08d15ea29"
+    "receipt": "64a0e5569ccd4f1dcb24056b2b397ee33d8e4d30"
   },
   "publication_reconciliation_latest": {
     "root": "Fresh public exact statement open, canonical root path HTTP 404.",
