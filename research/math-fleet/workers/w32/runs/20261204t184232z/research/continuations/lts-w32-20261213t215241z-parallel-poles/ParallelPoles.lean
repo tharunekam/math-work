@@ -4,7 +4,7 @@ import Mathlib
 namespace Fleet661ParallelPoles
 
 theorem closePair_norm_switch (x : ℤ) :
-    (-1)^2 + (-x)^2 = x^2 + 1 := by ring
+    (-(x+2)+(x+1))^2 + (-1+(1-x))^2 = x^2 + 1 := by ring
 
 theorem closePair_diag_one (x : ℤ) :
     (2*x+1)^2+(x+2)^2 = 5*x^2+8*x+5 := by ring
@@ -19,7 +19,7 @@ theorem closePair_diag_four (x : ℤ) :
     (2*x+3)^2+x^2 = 5*x^2+12*x+9 := by ring
 
 theorem closePair_resultant (x : ℤ) :
-    32 = 16*(x^2+1) - (4*x+4)*(4*x-4) := by ring
+    32 = 16*(x^2+1) - (((x+2)^2+1)-(x^2+1))*(4*x-4) := by ring
 
 theorem triangleDifference_norm13_impossible (a b c d : ℤ)
     (ha : a = -2 ∨ a = -1 ∨ a = 0 ∨ a = 1 ∨ a = 2)
@@ -35,6 +35,6 @@ theorem triangleDifference_norm13_impossible (a b c d : ℤ)
     rcases hd with rfl | rfl | rfl <;>
     norm_num at *
 
-theorem pairedEnergy_growth_certificate : (27 : ℕ) = 15*9/5 := by norm_num
+theorem pairedEnergy_growth_certificate : (27 : ℚ)/15 = 9/5 := by norm_num
 
 end Fleet661ParallelPoles
