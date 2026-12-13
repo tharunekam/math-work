@@ -91,7 +91,7 @@ theorem pronic_shifted_fifth_sector {ι : Type*} [Fintype ι]
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
-  exact pronic_shifted_fifth_root (x i) c d (hx i)
+  simpa only [mul_assoc] using pronic_shifted_fifth_root (x i) c d (hx i)
 
 /-- Exact principal correction for the rank-one all-ones matrix. -/
 theorem pronic_shifted_fifth_center (N w x M L : ℝ) :
