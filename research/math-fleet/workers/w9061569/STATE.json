@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "G26 designated successor live at operations revision 6804; run_id w9061569-erdos552-lattice-20261207t0101z, prior checkpoint 2113e60d746a86e24d6c45cab3549ba5fa44a31f; prior expiry 2026-12-14T00:32:21.607734Z; worker base 9dfba3b4aa4e09d24d5bb69adcc42b454e2e5822. Recheck owner, integrate guarded, renew stock planner.",
+  "coordination": "G26 live at operations revision 6805, same designated run_id, prior checkpoint 93d303da092a782f6ec964f8b587391f322648ab, expiry 2026-12-14T01:21:08.973856Z; worker base d581826cf233cd4217c99ba52d9d38bfd8c2dc68. Guarded integration and stock planner renewal.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4489,6 +4489,41 @@
         "repeat_byte_identical": true,
         "archive_blob_match": true
       }
+    },
+    "g26_involution_fourth": {
+      "proof": "c47faec270218dd3de62c9bdabca2a0d62769bd2",
+      "path": "involution_fourth.md",
+      "scope": "All actual simple C4-free minimum-degree graphs at each fixed offset j. Exact within-H induced fourth trace 2 sum deg_H²-sum deg_H, centered mixing and rank-one principal subtraction give tr((PUP)^4)/N -> 2p³-p⁴. Hence s_i fourth moment for two-projection pair is p³(2-p). Pointwise max(0,3s/2-1/2)<=5s²/4-125s⁴/512 for 0<=s<=1 by factorization (5s-4)^2(16-8s-5s²)/512. New general bound t<=gamma(1-2p)+3b+gamma(5p²/4-125p³(2-p)/512). At gamma=1, combined old hinge and trivial bounds give liminf E_1>=51/250, nearest band r_1/d>=34/375, 45.7% stronger than prior run 7/50. Rules out saturation of 1/5 bound. Unrestricted spectra; no root proof. General gamma threshold from earlier hinge preserved. Entire graph asymptotics mathematical; five supporting scalar lemmas kernel accepted.",
+      "lean": {
+        "module": "InvolutionFourth.lean",
+        "run": 49181454965,
+        "job": 151295079496,
+        "source_commit": "c47faec270218dd3de62c9bdabca2a0d62769bd2",
+        "blob": "b3251540ae621e56fd6e022e71bf52977d7d7e62",
+        "sha256": "08fa2a5a6aabd4066196227567097f44ed2f6f440f31877a91898c2f74e0bd2b",
+        "declarations": 5,
+        "exit_code": 0,
+        "receipt": "6ed3cd53100eabb3f3fd43bc98441d61da822144",
+        "receipt_path": "verification/g26/involution-fourth-compiler-receipt.json"
+      },
+      "audit": {
+        "commit": "8b2843f13b5fdba6f99a4659117c27d09ec71cd0",
+        "source_blob": "ca259a719eb4eb1d30287352b4e193b3340f133f",
+        "result_blob": "eb3596959eec4fefca9b94bf33b320b97935f9a0",
+        "source_sha256": "509089b65f393d4b8056342ee94c4da0ab9dac194f581f35190bb5385cae716b",
+        "result_sha256": "33cb21027c68ffe76c0962c62aeae3d26602af8365e160520a41a3db3399f9a9",
+        "graphs": 90,
+        "irregular": 85,
+        "induced_fourth": 8746,
+        "centered_trace": 8746,
+        "hinge_points": 10001,
+        "quartic_profiles": 1001,
+        "strict_quartic_profiles": 1001,
+        "gain_profiles": 31031,
+        "scalar_profiles": 30401,
+        "repeat_byte_identical": true,
+        "archive_blob_match": true
+      }
     }
   },
   "results": [
@@ -5054,7 +5089,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Use actual within-class fourth moments of PUP to strengthen hinge inequality and exploit its equality structure; pursue unrestricted graph obstruction and algebraic conjugacy outside narrow windows. Respect live ownership and exact pinned checker. No duplicate historical G16 work or publication.",
+  "next_action": "Exploit higher within-class and mixed moments, particularly projection principal-angle structure near optimal p=x~0.38-0.4 and algebraic conjugacy; seek full unrestricted forbidden-order proof. Current scalar bounds allow p=x=2/5, b=1/25, t=99/200, energy 41/200; not a graph realization. Do not repeat historical G16 or already verified G26 lemmas. Use stock ownership planner and pinned checks.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5364,15 +5399,15 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Universal clipped-energy obstruction strengthened to 1/5 at gamma=1; general threshold positive up to (19-sqrt177)/4, via orthogonal sign(A) involution and exact two-projection spectral hinge. General cross fourth-moment bound now applies away from saturation. Root remains open.",
+  "current_scope": "Universal clipped-energy strengthened to 51/250 at gamma=1 via actual induced high-class fourth moments and exact two-projection hinge. General threshold positive up to (19-sqrt177)/4. No factor assumption; full Ramsey root remains open.",
   "most_recent_pinned_check": {
-    "run": 49180855468,
-    "job": 151293090478,
-    "source": "regular/InvolutionPairHinge.lean",
+    "run": 49181454965,
+    "job": 151295079496,
+    "source": "regular/InvolutionFourth.lean",
     "exit_code": 0,
-    "declarations": 7,
-    "receipt": "verification/g26/involution-pair-hinge-compiler-receipt.json",
-    "other_new_declarations": 4,
+    "declarations": 5,
+    "receipt": "verification/g26/involution-fourth-compiler-receipt.json",
+    "other_new_declarations": 11,
     "historical_G16_revalidated": 10
   },
   "publication_reconciliation_latest": {
