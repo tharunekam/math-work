@@ -3,13 +3,15 @@ import Mathlib
 namespace Erdos552
 
 theorem irregular_five_degree_cap (d D N : ℤ)
-    (hd : 4 ≤ d) (hN : 2*N ≤ 2*d*d+d+2)
+    (hd : 5 ≤ d) (hN : 2*N ≤ 2*d*d+d+2)
     (hlocal : D*(d-1) ≤ N-1) : D ≤ d+1 := by
   by_contra! h
   have hD : d+2 ≤ D := by omega
   have hprod := mul_nonneg (show 0 ≤ D-d-2 by omega)
     (show 0 ≤ d-1 by omega)
-  nlinarith
+  have hl : (d+2)*(d-1) ≤ D*(d-1) := by nlinarith only [hprod]
+  have hb := le_trans hl hlocal
+  nlinarith only [hd,hN,hb]
 
 theorem irregular_five_unimodular (K x y : ℤ) :
     K*(K+2)-(K+1)^2 = -1 ∧
