@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "fffcf1c61725beb1a37047b86d9142e79ac75f7e",
-  "coordination": "G26 live at registry revision 6664, checkpoint 3a16a8eb754b8eb56f767dbc360a593d74da0b33, expiry 2026-12-13T08:55:53.361457Z; same designated label. Expected worker HEAD c977a2084c535c6398536213e831cb6cb141c12e; stock heartbeat after verified fast-forward. Legacy control revision 1792 head 1d608f91f784e14a1c7eed4090067c745a44a67c.",
+  "coordination": "G26 live at registry revision 6673, checkpoint 7355f3e7eb67a7074a8aa1eb5ba0a822da83bfab, expiry 2026-12-13T09:15:58.935128Z; same designated label. Expected worker HEAD a73c612b6cfc6eab8ab0ac0b9ca13d2dac643d9e. Stock heartbeat after verified fast-forward. Legacy control revision 1792 head 1d608f91f784e14a1c7eed4090067c745a44a67c.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -3217,6 +3217,78 @@
         "scope": "Labeled small C4-free graphs on 2..6 plus two marked controls (repetitions); only consecutive-degree controls for Q identities; rational scalar grid, no large near-band realization."
       },
       "original_receipts": "72454c01a48ac6deea495e7e85c782d4e1c62652"
+    },
+    "g26_exceptional_even_band": {
+      "mathematical_proof": "4350b1937741c33b0f6f5e844452f6bc6063237d",
+      "path": "exceptional_two_multiplicity.md",
+      "scope": "For all sufficiently large even d, no regular C4-free graph of order d²+d/2+1 with exactly six distinct adjacency eigenvalues and at most two nonprincipal multiplicities. Covers all macro/submacro regimes of 4+1 or 2+3 root multiplicity groups. With previous x!=1 theorem and <=5 eigenvalue result, both nearest bands now covered for all d under the two-multiplicity hypothesis. No universal graph nonexistence, no higher exceptional j=1 result.",
+      "lean": {
+        "source": "regular/ExceptionalTwoMultiplicity.lean",
+        "source_commit": "d5edc58cbe54d1230f667706060389f2a93317d0",
+        "blob": "111fcf96470fa7567de65d7e2e32a60327679103",
+        "sha256": "7e1479b5749652feb2ea17ea4bb8ef29df623341c378e00e959ae2068177b22c",
+        "failed_run": 49088714506,
+        "run": 49088973580,
+        "job": 151000902206,
+        "declarations": 11,
+        "exit_code": 0,
+        "receipt_commit": "b0736c910e51353618f47461a57222b2d8b86436"
+      },
+      "audit": {
+        "source": "exceptional_multiplicity_audit.py",
+        "source_commit": "908115bff41fc0470b8f82a31e15e499caabc299",
+        "source_blob": "a0643c302a2fab42686918eb1d900283bc3326e9",
+        "source_sha256": "a4f8f8db5e8a1fc6eb96293fa376ced9a6154d632484b9301440521eeee27390",
+        "result": "exceptional_multiplicity_audit.json",
+        "result_commit": "bbf91087476d997867cf6836735575d772dfcf37",
+        "result_blob": "99ce36a3ffe764c6bc65cd8c54dd1d6ecda2b681",
+        "result_sha256": "95b74d50e550e31129ae6178248ce03edb7fc74c37e12c60f03adc993f90bfe6",
+        "actual_graphs": 210,
+        "irregular": 180,
+        "connected_regular": 21,
+        "two_multiplicity": 9,
+        "exceptional_band": 2,
+        "quadratic_energy": 218,
+        "same_sign_irreducible": 1,
+        "symbolic": 5,
+        "integer_three_root_profiles": 100001,
+        "macro_fourth": 9902,
+        "unbounded_singleton": 99996,
+        "modular_singleton": 50000,
+        "repeat_byte_identical": true,
+        "immutable_local_match": true,
+        "scope": "Small overlapping actual graph controls and scalar arithmetic; no large near-band realization."
+      },
+      "historical_receipts": {
+        "count": 10,
+        "commit": "b0736c910e51353618f47461a57222b2d8b86436",
+        "actual_logs_and_immutable_current_blobs": true
+      }
+    },
+    "g26_same_sign_quadratic_scale": {
+      "mathematical_proof": "790c2f006751362865b223a752a01b01c05d14a8",
+      "path": "same_sign_quadratic_scale.md",
+      "scope": "Both nearest bands, actual regular/irregular graphs, two irreducible integral quadratic pairs one same-sign, residual r=o(sqrt(d)). Two macroscopic same-sign sectors impossible by D>=5 and energy. Only remaining mixed macro trace -1, positive submacro pair with k/d^(3/2)->1/4, alpha=O(d^-1/4), -O(d^1/4)<=B<=O(1), (4B²+D)/sqrt(d)->1. B,D cannot both be bounded. Not exclusion of remaining scale regime, arbitrary spectra, or root.",
+      "lean": {
+        "source": "regular/SameSignQuadraticScale.lean",
+        "source_commit": "66008847002c5647f3f3dc4d1f2513012525c4a0",
+        "blob": "9a27d42e678db0f612352686903910b07744222d",
+        "sha256": "80702861a7271ef6f50084c5d60c1e2e746fa8f6f4e64e5995dd141673af4e95",
+        "run": 49089079489,
+        "job": 151001243409,
+        "declarations": 7,
+        "exit_code": 0,
+        "receipt_commit": "1b158a9f14b47ef2d3a62c8140d552aa0fbf79a2"
+      },
+      "audit": "Shared exact audit above includes genuine 12-vertex C4-free graph with positive irreducible quadratic X²-3X+1."
+    },
+    "g26_exceptional_publication": {
+      "root": "Public Left to Solve page open; exact statement confirmed. Canonical main file read 429, no new filing.",
+      "h2": "Immutable landing 1d177c38 reconfirmed, current byte read rate-limited; no disposition change verified.",
+      "h3": "Immutable replacement landing 5a671ca3 reconfirmed, current byte read rate-limited; no disposition change verified.",
+      "w103": "PR 328 merged at 782b736876a7225e42bebd727248993e8b4a4c8a, attribution preserved.",
+      "w121": "47718911940 compile failed/archive success; 47718378237 compile success; read-only.",
+      "signed_api": "Inaccessible. No duplicate checker, queue, or PR."
     }
   },
   "results": [
@@ -3261,7 +3333,9 @@
     "For arbitrary minimum-degree d at n=d²+ad+O(1), triangle edge fraction rho=tr(A³)/(nd), B=2A+I, nonprincipal T1/n→1, T3/(nd)→4+8rho, T5/(nd²)→16+64rho. Signed variance tends to -64rho² after division by nd²; positive rho forces negative NET weight even after exact sign pairs cancel. At even nearest-band d>=144 and tau>=nd/2, W_- >=8n/169, S_- >=8n/(169 sqrt(11d)). Exact regular fifth ledger and two-sector triangle-free obstruction; degree-20 candidate not excluded. Graph extraction and asymptotics mathematical, not end-to-end Lean. No universal forbidden orders.",
     "Full regular nearest-band spectral family excluded: at least six distinct adjacency eigenvalues for all sufficiently large d, with no triangle hypothesis. Finite d>=10^8 general quartic forces every triangle-positive vertex degree q_v>=d-14sqrt d, k in [-4,4], 2mu+3k<=4, and zero-cubic branch impossible. Bulk/outlier algebraic multiplicity split yields exactly six residual profiles; all force nonintegral outlier multiplicity by exact trace A²,A³. 31 new Lean scalar declarations accepted, 10 historical revalidated. Both proofs mathematical graph extraction; no universal root result.",
     "For all sufficiently large d, irregular C4-free minimum-degree graphs at both nearest-square bands require >=6 distinct adjacency eigenvalues, with arbitrary triangle density and both parities. Uses G25 cubic rank/Perron estimates and quadratic obstruction. Irrational principal degree 2, integral cubic F=f(A) rank 2. Unimodular anchor det -1, F=K yy^T+yz^T+zy^T, K=d+a-1, integer support E={y!=1} and L1 mass O(sqrt(d)); z=Ay-dy. Clean high leave rows supported in E via actual C4-free 2|E| bad-neighbor bound. High triangle saturation excludes even d; odd d forces b=-d,c=-ad, Ae=0 outside E, then a=0 by unmatched low edge. Commuting quotient trace d+1 and remaining eigenvalues 0,+/-sqrt(d) imply d divides 1. No full root, higher offsets, explicit threshold or >=6-eigenvalue exclusion. Combined with G25 regular theorem covers whole five-eigenvalue family at both nearest bands. Graph extraction mathematical, not end-to-end Lean.",
-    "G26: two-multiplicity modular and fourth-moment exclusion for regular <=6 spectra, x!=1 at fixed offsets; mixed quadratic fifth-moment actual graph obstruction for macroscopic sectors, r=o(sqrt d). Sixteen new auxiliary declarations accepted, ten historical revalidated. Audits replay byte-identically and source/results match Git blobs. No full Ramsey theorem."
+    "G26: two-multiplicity modular and fourth-moment exclusion for regular <=6 spectra, x!=1 at fixed offsets; mixed quadratic fifth-moment actual graph obstruction for macroscopic sectors, r=o(sqrt d). Sixteen new auxiliary declarations accepted, ten historical revalidated. Audits replay byte-identically and source/results match Git blobs. No full Ramsey theorem.",
+    "G26 exceptional even upper band: all regular six-eigenvalue witnesses with <=2 nonprincipal multiplicity groups excluded for sufficiently large d; all nearest bands now covered under this restriction. 11 strict auxiliary declarations accepted after finite-case repair.",
+    "G26 same-sign quadratic reduction: excludes two macroscopic same-sign sectors and forces remaining mixed trace -1/positive submacro scaling and growing B or discriminant; 7 strict auxiliary declarations accepted. Full root open."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
