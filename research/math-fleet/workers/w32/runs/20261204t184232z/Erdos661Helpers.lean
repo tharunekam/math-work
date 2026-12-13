@@ -13190,7 +13190,7 @@ theorem blockCut_unavoidable (u v t : ℤ × ℤ) (s r : Bool) (L : ℤ)
   obtain ⟨he, hne⟩ := (blockCut_forbidden_iff u v t s r L).mp hn
   exact (hne h') (he h)
 
-/-- Extend any finite prefix map by one coordinate with bounded conditional branching. -/
+/-- Extend any finite coordinate map by one coordinate with bounded conditional branching. -/
 theorem blockLag_append_card {α β γ : Type*} [DecidableEq β] [DecidableEq γ]
     (S : Finset α) (f : α → β) (g : α → γ) (M : ℕ)
     (hf : ∀ y ∈ S.image f,
