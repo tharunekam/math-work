@@ -1,0 +1,51 @@
+/-- Decode a single path prefix, certifying *all* fresh neighbors of its last
+vertex as possible endpoints. The rank is only advisory. -/
+def rankFan (neighbors : Nat → List Nat) : Nat → Nat → Nat → Nat → Nat
+  | 0, v, used, code =>
+    if code = 0 then endpoints neighbors 1 v used else 0
+  | k+1, v, used, code =>
+    let opts := (neighbors v).filter fun w => !used.testBit w
+    match rankPick opts (code % opts.length) with
+    | none => 0
+    | some w => rankFan neighbors k w (used ||| 2^w) (code / opts.length)
+
+/-- Each endpoint reported by the fan is reached by a valid simple path. -/
+theorem rankFan_hit (neighbors : Nat → List Nat) (k v used code target : Nat)
+    (hit : (rankFan neighbors k v used code).testBit target = true) :
+    (endpoints neighbors (k+1) v used).testBit target = true := by
+  induction k generalizing v used code with
+  | zero =>
+    by_cases h : code = 0
+    · simpa only [rankFan, if_pos h] using hit
+    · simp [rankFan, h] at hit
+  | succ k ih =>
+    let opts := (neighbors v).filter fun w => !used.testBit w
+    change (match rankPick opts (code % opts.length) with
+      | none => 0
+      | some w => rankFan neighbors k w (used ||| 2^w) (code / opts.length)).testBit target = true at hit
+    cases chosen : rankPick opts (code % opts.length) with
+    | none => simp [chosen] at hit
+    | some w =>
+      rw [chosen] at hit
+      have selected := rankPick_mem opts (code % opts.length) w chosen
+      change w ∈ (neighbors v).filter (fun z => !used.testBit z) at selected
+      obtain ⟨edge, keep⟩ := List.mem_filter.mp selected
+      have fresh : used.testBit w = false := by simpa using keep
+      have child := ih w (used ||| 2^w) (code / opts.length) hit
+      rw [endpoints, member_unionMasks]
+      refine ⟨_, List.mem_map.mpr ⟨w, edge, rfl⟩, ?_⟩
+      simpa [fresh] using child
+
+/-- The first coordinate is deliberately ignored, allowing the existing
+hinted checker interface to be reused. -/
+def routeHits (neighbors : Nat → List Nat) (start : Nat) (hint : List (Nat × Nat)) : Nat :=
+  unionMasks (hint.map fun p => rankFan neighbors 14 start (2^start) p.2)
+
+theorem routeHits_hit (neighbors : Nat → List Nat) (start target : Nat) (hint : List (Nat × Nat))
+    (hit : (routeHits neighbors start hint).testBit target = true) :
+    (endpoints neighbors 15 start (2^start)).testBit target = true := by
+  unfold routeHits at hit
+  obtain ⟨m, member, yes⟩ := (member_unionMasks _ _).mp hit
+  obtain ⟨p, _, rfl⟩ := List.mem_map.mp member
+  exact rankFan_hit neighbors 14 start (2^start) p.2 target yes
+
