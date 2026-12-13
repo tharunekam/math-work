@@ -4,7 +4,7 @@
 
 Let d=h(h+1) tend to infinity, N=d²+d/2+eta with eta=0 or 1, and G be a simple C4-free graph of minimum degree at least d. Fix a=2 or 3 and count r all nonprincipal adjacency eigenvalues with multiplicity outside {h,-h-1,h+a,-h+a-1}. For bounded r, the mean original degree surplus alpha satisfies alpha=O(d^(-3/2)); in particular d*alpha->0 and the number of high-degree vertices is O(sqrt(d)). The regular quartic diagonal residue bound of pronic_regular_rank_two.md then remains valid, even though the uniform projection cannot simply replace the Perron projection at diagonal precision.
 
-Consequently at d/2+eta=0 mod8, r>=3 for sufficiently large d, both regular and irregular. For a=2, mod4 suffices; for a=3, d/2+eta=1 mod8 gives r>=4 eventually. Combined with the preceding fixed-trace reductions, this excludes the fixed-nonnegative-trace exact-pronic bulk-pair family with r<=2 along the selected progressions, with no regularity assumption. The explicit 10^12 threshold in the regular note is not claimed for this irregular extension. Neither result proves the unrestricted Ramsey root.
+Consequently at d/2+eta=0 mod8, r>=3 for sufficiently large d, both regular and irregular. For a=2, mod4 suffices; for a=3, d/2+eta=0 or 1 mod8 gives r>=4 eventually, the residue-zero equality case being excluded by the saturation argument in Section 5. The direct trace bound also excludes a=3 with r<=2 at residues 6 and 7 mod8. Combined with the preceding fixed-trace reductions, this excludes the fixed-nonnegative-trace exact-pronic bulk-pair family with r<=2 along the selected progressions, with no regularity assumption. The explicit 10^12 threshold in the regular note is not claimed for this irregular extension. Neither result proves the unrestricted Ramsey root.
 
 ## 1. A sharper initial bound on the number of high-degree vertices
 
@@ -72,3 +72,23 @@ As alpha->0 and mean H->0, its normalized liminf is at least 9/2. Contradiction.
 ## Verification scope
 
 The proof is a mathematical argument through the graph capacity, norm estimates, exact spectral decomposition and mean absolute diagonal cancellation. Only the algebraic identities and scalar inequalities in accompanying Lean modules are kernel-checked. Small actual graph controls check the exact irregular degree and walk ledgers and projected mean identities; they do not realize growing bounded-r near-band spectra. No comprehensive external novelty claim or explicit irregular threshold.
+
+## 5. Equality at rank three: exclusion by antipodal-free quarter-lattice support
+
+For a=3 and d/2+eta=0 mod8 the diagonal residue lower bound is 27/4. If r<=3, it forces r=3 eventually along a hypothetical sequence and equality in the spectral cap: every exceptional g_j/d tends to -3/2 (the positive bound is 1). This equality is impossible, as follows. The same argument rules out any bounded positive exceptional rank for which all exceptional g_j/d tend to -3/2.
+
+Let v_j be orthonormal exceptional adjacency eigenvectors, and put X_i=(g_j v_j(i))_j in R^r. The empirical mean squared norm is sum_j g_j²/N=O(1); pass to a fixed-r subsequence with weakly convergent empirical probability measures nu. Tightness follows from this bound. The exact spectral residual R differs from the Gram matrix (X_i dot X_j) by Frobenius norm O(r*d^(3/2))=o(N). We also know from (1) and d*alpha->0 that mean |d²*z_i|->0. Consequently for uniformly random ordered i,j,
+    P(lambda)E_ij = C(1+z_i)(1+z_j)=P(d)/N+o_probability(1).
+Here C-P(d)/N=4d*alpha+o(1)->0; on all but o(N) vertices d²*z_i is arbitrarily small, and the quadratic product then tends to zero. Since the entries of P(A) are integers and P(d)/N has fractional part tending to 1/4 (d is even), the bounded continuous distance of 1/4+X_i dot X_j to Z tends to zero in expectation. This follows from the Frobenius approximation and the preceding convergence in probability, since distance to Z is bounded by 1/2. Passing to the product weak limit gives, for every x,y in the support of nu,
+    1/4+x dot y belongs to Z.
+In particular ||x||² is congruent to 3/4 modulo 1; no support point is zero. Moreover the support contains no antipodal pair: if both x and -x belonged to it, the two required congruences for ||x||² and -||x||² would have sum 3/2 modulo 1, impossible.
+
+Now the signless closed-leave energy for these vector coordinates is
+    E_s=sum_ij Q_ij ||X_i+X_j||².
+Column by column the exact identity gives
+    E_s <= 2 sum_j (s+g_j) g_j² + 2 sum_j (sum_i g_j v_j(i))².
+Every g_j/d->-3/2, so the first term is o(d³). The second term is O(d² alpha): indeed the squared projection of the all-ones vector onto all nonprincipal modes is O(N alpha/d²)=O(alpha), by the Perron estimate. Thus E_s=o(Nd).
+
+For the opposite inequality choose a compact subset K of supp(nu) with nu(K)>0.9, e.g. intersection with a sufficiently large closed ball. Because K is antipodal-free, the continuous function ||x+y|| on K x K has a strictly positive minimum. There is a fixed open neighborhood U of K such that the same function on U x U is bounded below by a positive constant. By the open-set weak-convergence inequality at least 0.85N empirical coordinates belong to U eventually. The complement meets at most 0.30Ns ordered Q-weight (row cap and symmetry). Meanwhile sum_ij Q_ij=Ns-(2d+1)Nalpha=(3/2+o(1))Nd. Thus at least a positive fraction of Nd ordered Q-weight lies inside U x U, and contributes a fixed positive squared-sum cost. It follows E_s=Omega(Nd), contradiction.
+
+This rules out rank three at residue zero. At residue one the strict residue lower bound already does so. For residues 6 and 7 mod8 the a=3 positive representatives are 19/4 and 23/4, both >9/2, excluding r<=2 directly. These are additional necessary spectral restrictions, not unrestricted forbidden-order results.
