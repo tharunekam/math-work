@@ -70,7 +70,7 @@ theorem rare_quad_pair_square (d c x y : ℝ)
 
 theorem rare_quad_zero_row_budget (p M : ℕ) (hp : p ≤ 2) :
     (p+2^p-1)*M ≤ 5*M := by
-  interval_cases p <;> norm_num
+  interval_cases p <;> norm_num <;> omega
 
 theorem rare_quad_psd_zero_row {ι : Type*} (Q : ι → ι → ℝ)
     (hb : ∀ i j, Q i j=0 ∨ Q i j=1)
