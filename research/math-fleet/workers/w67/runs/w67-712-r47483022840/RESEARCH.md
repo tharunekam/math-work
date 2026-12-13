@@ -980,3 +980,8 @@ Official run 49079099422, job 150969798738, failed compiling geometric_gap at li
 ## December 13 mixed and third-order beta-weighted curvature
 
 [Proof](computations/higher-rank-link-extension/occupancy-selected-clock-mixed-third-curvature-20261213.md), [replay](computations/higher-rank-link-extension/occupancy-selected-clock-mixed-third-curvature-20261213.js), [receipt](computations/higher-rank-link-extension/occupancy-selected-clock-mixed-third-curvature-20261213-receipt.json). Retain two previously omitted nonnegative coefficient terms with beta masses 1/60 and 1/140 and means 3/7 and 1/2. All ranks and multiplicities. Two exact replays give d(20,14)>=999165554031112847245985768693/10^30 (gain 8761720104474/10^30); d(19,14)>=997680192473585119086309035306/10^30 (gain 13850983470511/10^30). Old counts and savings reproduced, repair numerator inherited. Active repair run 49083941200 preserved, no native credit until checked. Root IN_PROGRESS; no exact root or upstream PR.
+
+
+## December 13 asymmetric-curvature repair native success
+
+[Authenticated receipt](verification/receipts/hosted-49083941200-asymmetric-curvature-repair-success-20261213.json) official run 49083941200, job 150984956024, artifact 16663218509. Downloaded ZIP, nested archive, olean, archived request Git identity and historical/current source bytes independently rehashed and matched. Both exits zero, five named standard-axiom audits. [New mixed-third arithmetic request](verification/requests/occupancy-selected-clock-mixed-third-curvature-20261213.json) pins six candidate exports; no credit until checked. Root IN_PROGRESS, no upstream solution PR.
