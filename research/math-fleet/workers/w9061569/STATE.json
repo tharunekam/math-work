@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "fffcf1c61725beb1a37047b86d9142e79ac75f7e",
-  "coordination": "G26 same designated label confirmed at agent-operations revision 6696, checkpoint 8aacf56a22ff20d0b10b77b32ff9c0d81b7fb75e, expiry 2026-12-13T12:56:05.858442Z. Base worker HEAD 2b559c840d82e0d426b421034c5959762c6e2969 and legacy HEAD 1d608f91f784e14a1c7eed4090067c745a44a67c. Integrate only with expected-SHA check and renew through stock planner.",
+  "coordination": "G26 designated label confirmed at agent-operations revision 6701, checkpoint 328e3d69a08ae83ec7b37eee4748d04926ef8f66, expiry 2026-12-13T13:19:55.397584Z. Base worker HEAD f4f4530a1a1abc21d977dfd6249199dd1419c09d and legacy HEAD 1d608f91f784e14a1c7eed4090067c745a44a67c. Integrate with expected-SHA guard; renew through stock planner.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -3617,6 +3617,51 @@
       ],
       "historical_declarations_revalidated": 10,
       "limitations": "Same 206 controls in both audits; no large near-band realizations; full graph-to-general-filtration/Smith theorem mathematical, explicit graph matrix certificate Lean verified. No claim of external novelty; no independent parallel agents available."
+    },
+    "g26_pronic_two_square_rank": {
+      "proof": "fde2a6387a80adeca04ab18392b4635e03255791",
+      "scope": "For fixed j>=0, eta in {0,1}, N=(d+j)^2+floor((d+j)/2)+eta, d=h^2+theta*h+o(h), rational 0<theta=p0/q0<2 in lowest terms, actual C4-free graph min degree >=d, r counting nonprincipal eigenvalues outside two integer absolute magnitudes: liminf r/d>=1/(36*q0^4*(2*j+3/2)^3). At theta=1 improve to 9/(64*(2*j+3/2)^3), and at j=0 to 14/243. No universal forbidden orders or unrestricted root claimed.",
+      "lean": [
+        {
+          "module": "PronicTwoSquare.lean",
+          "run": 49111159904,
+          "job": 151071008347,
+          "source_commit": "6f3302f28bb5e88b056e7f6a512f9f3d923e7394",
+          "sha256": "10c243200794cf98ca4767ffe4627b6b8c7e6f289578d08e7fd5f0f4d3094ec1",
+          "declarations": 7,
+          "exit_code": 0
+        },
+        {
+          "module": "TwoSquareDistribution.lean",
+          "run": 49112122922,
+          "job": 151074092245,
+          "source_commit": "995fc8bfb3b7a83e97c63d35eebeeb2245e648d5",
+          "sha256": "c1d82cfd1a461bbf055123ccae1ac5f98a1d2579001443b788134aa5d16a89c8",
+          "declarations": 8,
+          "exit_code": 0
+        }
+      ],
+      "receipt": "a86fc2fea6cc9e0719329cb8d73e0a7dff0440eb",
+      "audit": {
+        "source_commit": "9b2d62b428e09602543e477e60f8b83a47119865",
+        "results_commit": "6214255f3fde63753bd53b27bfa4cbb51528dbbd",
+        "source_sha256": "e338c006945de3b788d1bd9477c32d4fcb6e9a9102768589f5c0de7d1bf30e70",
+        "results_sha256": "76818aeb491f5bee9118a337f8c6931483fac9512ed059c0229ab68967511f9d",
+        "graph_executions": 208,
+        "irregular": 190,
+        "rank_ledgers": 3390,
+        "distribution_checks": 48034,
+        "rational_gap_checks": 29484,
+        "odd_product_cost_checks": 26880,
+        "optimized_constant_checks": 1680,
+        "repeat_byte_identical": true
+      },
+      "limitation": "Asymptotic graph proof not end-to-end Lean. Small graph controls not large near-band realizations."
+    },
+    "g26_zero_sum_four_integer_roots_rank": {
+      "proof": "94a19651abfe0c30016bba03f14d79f89567e766",
+      "scope": "Four distinct integral nonprincipal roots of unweighted sum zero, same rational lower bound at theta !=1; pronic half-integer bound if all four multiplicities macroscopic. Exact-pronic submacroscopic case not excluded. Necessary nearest-band surviving profile if r=o(d): macroscopic h,-h-1; remaining z+w=1, zw/d -> -1/2, mean surplus and triangle density ->0. Mathematical extension, not separately formalized or computationally audited.",
+      "correction": "Retain nonzero C/d term in R diagonal in submacroscopic center case; no full exclusion claimed."
     }
   },
   "results": [
@@ -4179,7 +4224,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Use the exact modular generator and Smith invariant valuations on remaining quadratic-principal six-eigenvalue patterns, focusing on genuine graph constraints at growing d, or combine modular factor budget with degree-class leave incidence. A plateau in b_k is not stabilization. Do not replay G16/G25/G26 results or misrepresent finite controls as universal forbidden orders.",
+  "next_action": "Attack general four singleton nonprincipal spectra, especially surviving pronic zero-sum submacroscopic pair z+w=1, zw/d -> -1/2 with alpha,rho ->0; use actual degree/leave incidence and higher trace moments. Also pursue unrestricted minimum-degree nonexistence at every fixed offset. Do not replay G16 or equate spectral family exclusion with root.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -4489,16 +4534,16 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Exact prime-power matrix Krylov divided-evaluation and Smith filtration; strict mod-eight graph-level obstruction beyond full mod-four test, four new kernel-accepted lemmas. The unrestricted Ramsey root and surviving six-eigenvalue factor patterns remain open.",
+  "current_scope": "Linear residual-rank obstruction for two integer absolute magnitudes at rational positions between squares, all fixed offsets; quantitative pronic bound 14/243 at nearest bands; zero-sum four-integer-root extension with unresolved center submacroscopic branch. Fifteen kernel-accepted auxiliary declarations.",
   "most_recent_pinned_check": {
-    "module": "DyadicAnnihilator.lean",
-    "run": 49105506783,
-    "job": 151053083538,
-    "source_commit": "c976a662f028d0513743b8c17ff509067586b057",
-    "source_sha256": "ea98d227b5b61b8320bd578e17da5c54b6a7c28cd2552e809ca7ef0a1ba3cba1",
-    "declarations": 4,
+    "module": "TwoSquareDistribution.lean",
+    "run": 49112122922,
+    "job": 151074092245,
+    "source_commit": "995fc8bfb3b7a83e97c63d35eebeeb2245e648d5",
+    "source_sha256": "c1d82cfd1a461bbf055123ccae1ac5f98a1d2579001443b788134aa5d16a89c8",
+    "declarations": 8,
     "exit_code": 0,
-    "receipt": "b3812b01dbfdd33bfa85a77d59c1b4f9106dc06d"
+    "receipt": "a86fc2fea6cc9e0719329cb8d73e0a7dff0440eb"
   },
   "publication_reconciliation_latest": {
     "root_open": true,
@@ -4516,7 +4561,7 @@
       "immutable_landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
       "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "credit": "tharunekam",
-      "canonical_bytes_match": "Prior match, fresh read rate-limited; immutable landing receipt freshly confirmed."
+      "canonical_bytes_match": "Fresh canonical blob matches recorded immutable blob; fresh immutable content read rate-limited; immutable commit receipt confirmed."
     },
     "h3_1052": {
       "original_receipt": 36280,
