@@ -3,18 +3,18 @@ namespace Fleet661DualDirections
 open scoped BigOperators
 
 /-- Two distinct pins witnessing the same target pair have perpendicular secants. -/
-theorem shared_bisector_perp (ax ay bx by cx cy dx dy : ℝ)
+theorem shared_bisector_perp (ax ay bx bY cx cy dx dy : ℝ)
     (h1 : (ax-cx)^2+(ay-cy)^2=(ax-dx)^2+(ay-dy)^2)
-    (h2 : (bx-cx)^2+(by-cy)^2=(bx-dx)^2+(by-dy)^2) :
-    (ax-bx)*(dx-cx)+(ay-by)*(dy-cy)=0 := by
+    (h2 : (bx-cx)^2+(bY-cy)^2=(bx-dx)^2+(bY-dy)^2) :
+    (ax-bx)*(dx-cx)+(ay-bY)*(dy-cy)=0 := by
   nlinarith [h1,h2]
 
 /-- Exact offset of an integral bisector with a nonzero common secant factor. -/
-theorem bisector_scaled_dot (ax ay bx by dx dy g : ℤ)
+theorem bisector_scaled_dot (ax ay bx bY dx dy g : ℤ)
     (hg : g ≠ 0)
-    (h : (ax-bx)^2+(ay-by)^2=(ax-bx-g*dx)^2+(ay-by-g*dy)^2) :
-    2*(ax*dx+ay*dy)=2*(bx*dx+by*dy)+g*(dx^2+dy^2) := by
-  have he : g*(2*(ax*dx+ay*dy)-(2*(bx*dx+by*dy)+g*(dx^2+dy^2)))=0 := by
+    (h : (ax-bx)^2+(ay-bY)^2=(ax-bx-g*dx)^2+(ay-bY-g*dy)^2) :
+    2*(ax*dx+ay*dy)=2*(bx*dx+bY*dy)+g*(dx^2+dy^2) := by
+  have he : g*(2*(ax*dx+ay*dy)-(2*(bx*dx+bY*dy)+g*(dx^2+dy^2)))=0 := by
     linear_combination h
   exact sub_eq_zero.mp ((mul_eq_zero.mp he).resolve_left hg)
 
