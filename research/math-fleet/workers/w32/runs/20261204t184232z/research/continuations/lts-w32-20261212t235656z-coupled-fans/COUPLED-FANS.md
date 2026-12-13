@@ -1,0 +1,23 @@
+# Noncanonical coupled valuation fans — research only
+
+We resume the actual branch aee0ee949d12bf14a4d78a8932a1a5a3ed21b355, after generation 153 expired. Generation 154 claim b33bebb3663494e2ea11129bc9a5d38e9c992d08. Unlike full unit fans, let P,Q be coprime odd products of disjoint split-prime powers. Let U be a subset of the Gaussian integer points alpha with N(alpha)=P*s, s a positive integer at most r_A^2; similarly V with N(beta)=Q*t, t<=r_B^2. Use A=Q U and B=P V, M=PQ. In the experiment U,V are arbitrary jointly optimized non-full masks drawn from the union of Gaussian divisors of norm P,Q multiplied by every nonzero Gaussian integer in disks of radii r_A,r_B. Repeated representations are deduplicated. For any edge,
+
+    L=N(Q alpha-P beta)/M=Q*s+P*t-2 alpha dot beta.
+
+This is the actual squared label, not a residue or upper envelope. R/M<=max(r_A/sqrt(P),r_B/sqrt(Q)); when both radii are strictly smaller than the opposite thresholds sqrt(P),sqrt(Q), there is no nonzero intersection of A and B, since an intersection is a nonzero point of M Z^2. Arbitrarily separated split-prime blocks with growing log-weighted mass can be placed in P,Q, but the experiment only uses finite mass and does not prove an asymptotic primitive family.
+
+## Radial progression and spacing theorem
+Fix a nonzero pin alpha. Write g=gcd(|alpha_x|,|alpha_y|), d=2g/gcd(2g,P). For an actual equal-label pair beta,beta', the label equation yields
+
+    P(t-t')=2 alpha dot (beta-beta').
+
+Hence d divides t-t'. Cauchy-Schwarz gives P*(t-t')^2 <= 16*s*Q*r_B^2, using N(alpha)=P*s and |beta-beta'|<=2 sqrt(Q) r_B. Consequently all radial indices in an actual fiber lie in a single progression of step d and in a real interval of length <=4 sqrt(s Q/P) r_B. For each fixed t, the circle centered at the origin and the distance circle centered at the nonzero pin intersect in at most two points. Thus capacity <=2(1+floor(4 sqrt(s Q/P) r_B/d)). Analogously for the opposite color. This is a uniform bound for arbitrary subsets, not just full fans. If P,Q odd, d>=2. Choosing the side with the larger modulus gives K>= n/[2(1+floor(2 r_A r_B sqrt(min(P,Q)/max(P,Q))))] for balanced masks. In particular fixed multiplier radii, or product r_A r_B=O(sqrt(log n)), are insufficient for little-o. Highly unbalanced moduli with 2 r_A r_B sqrt(min/max)<1 imply K>=n/2. Pin content can strengthen the bound. All statements refer to actual fibers. They do not exclude growing disk radii and near-balanced moduli.
+
+Review: signs of the equal-label identity agree by expansion; positive P,Q permit cancellation; divisibility follows from 2g | P(t-t') and cancelling gcd; interval width uses the maximum pairwise difference (not twice it); distinct centers because alpha!=0; both colors analogous. No assumption of distinct local norm classes or prime exponent equality. Same-worker mathematical review, no external reviewer.
+
+## Experiments
+Deterministic seeded local search accepts point replacements whenever the complete number of distinct labels does not increase. All six final masks have gcd of raw cross squared labels exactly M, are disjoint, and have raw R<M. Their five same-individual-radius controls each have a larger complete palette. For n=48, actual fibers of size 4 occur on both sides, with distinct normalized radial indices in 14 A pins and 21 B pins. For larger separated-block cases, cross-radial pinned multiplicity vanished. This is a meaningful finite positive result and a failed asymptotic route at bounded multiplier radius, not superiority to an optimized ordinary grid. The controls preserve radial multiplicities, not exact angular/valuation quotas. I selected the pools, seeds, trial budgets and comparison controls.
+
+The original Python experiment was executed locally with an absolute output filename; committed source differs only in using a portable relative output filename. The separate expanded-norm Python replay reads the deterministic output coordinates and verifies the selected six complete matrices, gcd, energy, pinned minima, radial labels, and progression/spacing certificates. It does not replay control palettes or verify global optimality. Both implementations run by the same worker, not an external reviewer. No Lean compilation of the new interfaces claimed. No official root checker, acceptance, submission or publish packet. Preserve epsilon/H and exact filing order.
+
+Reproduce: python coupled.py ; python replay.py coupled-results.json. Result summary includes the observed selected and control palette sizes, and replay output. No full coordinates committed in this first checkpoint; deterministic source regenerates them.
