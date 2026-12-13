@@ -44,7 +44,30 @@ a=sol.index('  have verified := archive_checked');sol=sol[:a]+'''  exact segment
 '''
 proof=(prefix+'\n'.join(parts)+'\n'+support+'\n'+case13+'\n'+re.sub(r'^#print axioms .*\n','',case14,flags=re.M)+re.sub(r'^#print axioms .*\n','',case15.decode(),flags=re.M)+terminal+sol).replace('import OMAReductions.R_'+p.replace('.','_')+'\n','import OMAReductions.R_'+rid.replace('.','_')+'\n',1)
 assert sha256(proof.encode()).hexdigest()=='ada3a351aecdf8c377a15b8b1a303f95bb97aaab2964da5ba90ce31887a64491',sha256(proof.encode()).hexdigest()
-for path,data in [('reductions/'+p+'.lean',parent),('reductions/'+rid+'.lean',red),('proofs/'+rid+'.H1.lean',proof)]:
+# Only fix the single module-docstring warning in the accepted H1.
+assert proof.count('/-! Finite graph certificates') == 1
+proof=proof.replace('/-! Finite graph certificates','/- Finite graph certificates',1)
+assert sha256(proof.encode()).hexdigest()=='cc324b8751778b6fdfdc5a49c823574f286c7fddd2fd0fa180906eb8e1e05f3d'
+files=[('reductions/'+p+'.lean',parent),('reductions/'+rid+'.lean',red),('proofs/'+rid+'.H1.lean',proof)]
+# New exact two-way splits keep every graph hypothesis; only the length interval changes.
+for h,lo,hi,expected in [(3,17,18,'6fa7a6eea33f9d33bd9ec9d81421ab5bbb7115ae7847bd0fef0449176f631d56'),(4,19,20,'6a07390ccd450ddc0893eab67fdd8edfea110f146d1eee7fe0962a5448fd5ebb')]:
+ child=rid+f'.H{h}.R1'; childns='OMA.R_'+child.replace('.','_')
+ body=red.split(f'def H{h} : Prop :=\n',1)[1].split('\n\n',1)[0]
+ cond=f'{lo} ≤ xs.length → xs.length ≤ {hi}'; assert body.count(cond)==1
+ s=f'import OMAReductions.R_{rid.replace(".", "_")}\n\nnamespace {childns}\nopen SimpleGraph\n\n'
+ for j,n in enumerate([lo,hi],1):
+  s+=f'def H{j} : Prop :=\n'+body.replace(cond,f'xs.length = {n}')+'\n\n'
+ s+=f'''theorem main : H1 → H2 → {ns}.H{h} := by
+  intro first second X _ K _ a b bound apart atA atB floor exceptional separated near independent xs simple chain maximal lo hi
+  by_cases eq : xs.length = {lo}
+  · exact first X K a b bound apart atA atB floor exceptional separated near independent xs simple chain maximal eq
+  · exact second X K a b bound apart atA atB floor exceptional separated near independent xs simple chain maximal (by omega)
+
+end {childns}
+'''
+ assert sha256(s.encode()).hexdigest()==expected
+ files.append(('reductions/'+child+'.lean',s))
+for path,data in files:
  for base in [can,out]:
   dest=base/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data.encode())
  print(path,len(data.encode()),sha256(data.encode()).hexdigest())
