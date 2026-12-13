@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261213t1013z",
+  "run_id": "w39-recovery-20261213t1106z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-13T10:25:00Z",
+  "updated_at": "2026-12-13T11:12:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 73,
-  "operations_claim_commit": "b631decbe059d5c23376dcce909fa2273b1380ba",
+  "operations_generation": 74,
+  "operations_claim_commit": "5d51a8c6c486cb0d9880a8099adb12a4f6020d7b",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Full registered conjecture unresolved. Continue untested contiguous frontier 50014348713985 or targeted rare candidate search, and independently review g73 common-modulus analytical dependencies. No new upstream filing.",
+  "next_action": "Full original target remains open. Continue from contiguous frontier 50014348713985, or new disjoint targeted search. Independently review tunable common-core proof and check exact minimum cases; no upstream filing.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation73-exact-census/RECEIPT.json",
+  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation74-tunable-small-modulus/RECEIPT.json",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation73-common-modulus-all-classes/README.md",
+  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation74-tunable-small-modulus/README.md",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -9101,5 +9101,55 @@
     "root_proved": false,
     "lean_checked": false,
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation73-common-modulus-all-classes/RECEIPT.json"
+  },
+  "generation74_tunable_small_modulus": {
+    "generation": 74,
+    "run_id": "w39-recovery-20261213t1106z",
+    "claim_commit": "5d51a8c6c486cb0d9880a8099adb12a4f6020d7b",
+    "parent": "bf42131747caa91c577285e3e702917acf8b43ee",
+    "planner_run": 49101997454,
+    "planner_job": 151042020751,
+    "planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+    "planner_proposal_sha256": "1b506102e27a46dd5f212d8da1f16076781f5daf32d60c49723b529f8dc9d3b8",
+    "scope": "Tunable common core with second-moment guard; full indexed prefix classes and distinct single-prime tail allocations; stronger tolerance; no full proof",
+    "status": "written_deduction_with_rederived_analytic_inputs_and_finite_structural_regression_not_Lean",
+    "proof_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation74-tunable-small-modulus/README.md",
+    "regression": {
+      "command": "node verify.mjs",
+      "execution": "verify() executed directly in JavaScript twice; identical function archived with Node output wrapper",
+      "result": {
+        "scenarios": 12,
+        "classes": 4405,
+        "collision_classes": 45,
+        "row_cs_checks": 118773,
+        "aggregate_cs_checks": 39645,
+        "exact_guard_checks": 39645,
+        "guard_passes": 13518,
+        "guard_skips": 26127,
+        "contraction_checks": 13518,
+        "tail_allocations": 4405,
+        "tail_avoidance_checks": 2530995
+      },
+      "limits": "truncated weights, finite guard skips, no analytic prime-distribution tests"
+    },
+    "sources": [
+      "https://aareyanmanzoor.github.io/assets/articles/lagarias-odlyzko.pdf#page=5",
+      "https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf#page=2",
+      "https://drappeau.perso.math.cnrs.fr/documents/moment1-sw.pdf#page=3"
+    ],
+    "dependencies": [
+      "generation65-maximum-envelope",
+      "generation67-exponential-envelope",
+      "generation71-collision-classes",
+      "generation73-common-modulus-all-classes"
+    ],
+    "root_proved": false,
+    "lean_checked": false,
+    "limitations": [
+      "No separate analytical reviewer sign-off; no Lean verification.",
+      "No assertion about later Catalan rows or full positivity.",
+      "No explicit numerical asymptotic constants instantiated."
+    ],
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation74-tunable-small-modulus/RECEIPT.json"
   }
 }
