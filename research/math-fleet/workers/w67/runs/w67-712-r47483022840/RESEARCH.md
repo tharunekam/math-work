@@ -1010,3 +1010,8 @@ Official run 49089929814, job 151003908417, failed at line 38 in `relative_pair`
 ## December 13 first-unequal matching native linter failure and repair
 
 Official run 49095233563, job 151020606701, failed at line 33 column 46: unreachable fallback tactic in swap_perm under warningAsError=true. The first List.Perm.swap tactic succeeded; remove only the unreachable alternative. The theorem statements, checker and allowed axioms are unchanged. [Failure receipt](verification/receipts/hosted-49095233563-first-unequal-failure-20261213.json) records API/upload digest agreement, not independent archive authentication. [Repair request](verification/requests/occupancy-selected-clock-first-unequal-matching-repair-20261213.json) pins the repaired source and six original exports, no native credit until verified. Generation nine renewed through 12:20 UTC at bfdde0b02e2189c5af019165d35d6ee3cf32db36. Root IN_PROGRESS; no upstream solution PR.
+
+
+## December 13 full common-blocker geometric correction
+
+[Proof](computations/higher-rank-link-extension/occupancy-selected-clock-full-common-blocker-20261213.md), [replay](computations/higher-rank-link-extension/occupancy-selected-clock-full-common-blocker-20261213.js), [receipt](computations/higher-rank-link-extension/occupancy-selected-clock-full-common-blocker-20261213-receipt.json). Fresh exact replay: d(20,14) >= 999165554031112847251657030893/10^30 (gain 5639071752/10^30); d(19,14) >= 997680192473585119127662551635/10^30 (gain 40521719129/10^30). Uses all common blockers and J=2 division-free geometric correction; inherited repair numerator, fixed construction. Generation nine renewed through 2026-12-13T13:20:00Z at 6d3edd09c3f23d45d09d3387554c53a907567a69. Root IN_PROGRESS; no solution PR.
