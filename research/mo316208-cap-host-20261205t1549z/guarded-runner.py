@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="c0ead327a852c49caccc0ed6f30cfeb454d4ead7"
+BASE="72126bf7bb778dee0bc6436ba3fa4b2c2c230ff2"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261213-c96-root-half-support-72/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261213-c96-edge-first-cover-73/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261213-c96-edge-first-cover-73"
+RUN="mo316208-cap-auto-20261213-c96-coverage-deepening-74"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -102,11 +102,12 @@ def guard(ops,legacy,now,claim):
         if not any(w["id"]==49044935154 and w["head_sha"]=="ff330287cc107fdcd3470528738ff76bc82efe61" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 70 terminal receipt missing")
         if not any(w["id"]==49050084586 and w["head_sha"]=="daa2c131e3f3a2a7947130d57ed09233b804da03" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 71 terminal receipt missing")
         if not any(w["id"]==49060841846 and w["head_sha"]=="243b448e6999c848e57698d06db21121d4d8097d" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 72 terminal receipt missing")
+        if not any(w["id"]==49065832319 and w["head_sha"]=="5d6439555b1c305f7030df952059202fa4e69f68" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 73 terminal receipt missing")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=72 or record["run_id"]!="mo316208-cap-auto-20261213-c96-root-half-support-72" or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=73 or record["run_id"]!="mo316208-cap-auto-20261213-c96-edge-first-cover-73" or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -1171,7 +1172,45 @@ with tempfile.TemporaryDirectory() as work:
         raw72=gzip.decompress(z)
         assert len(raw72)==entry["bytes"] and sha(raw72)==entry["sha256"]==prev72["catalogue_sha256"]
         del raw72,z
-    solver_tag="C96 factorized exact cover with physical-edge-first value ordering and cumulative tag frontier"
+    latest73=root/"cap-search/successor-20261213-c96-edge-first-cover-73"
+    prev73=json.loads((latest73/"results.json").read_text())[0]
+    assert prev73==json.loads((latest73/"unfixed-C96-core5-edge-first-cover.receipt.json").read_text())
+    assert (prev73["C"],prev73["shift"],prev73["sink"],prev73["core_id"],prev73["mask"],prev73["status"])==(96,20,30,5,0,"BUDGET")
+    assert not prev73["exact_upper_verified"] and not prev73["cap_full_replay"] and not prev73["formal_exclusion"]
+    assert prev73["catalogue_sha256"]==prev72["catalogue_sha256"] and prev73["graph_sha256"]==prev72["graph_sha256"]
+    z73=prev73["search"]
+    assert z73["nodes"]==260178 and z73["max_physical_edges"]==38 and z73["inherited_removed"]==z73["inherited_restored"]==36013988
+    tag_log73=z73["tag_trial_log"]
+    assert len({t[0] for t in tag_log73})==len(tag_log73)==268
+    assert collections.Counter(t[2] for t in tag_log73)=={"EXHAUSTED":32,"DEFERRED":235,"BUDGET":1}
+    assert not ({t[0] for t in combined72}&{t[0] for t in tag_log73})
+    assert sum(t[1] for t in tag_log73)==z73["nodes"]
+    combined73=combined72+tag_log73
+    assert len({t[0] for t in combined73})==1043
+    assert collections.Counter(t[2] for t in combined73)=={"EXHAUSTED":429,"DEFERRED":610,"BUDGET":4}
+    coverage73=dict(z73["tag_edge_coverage"])
+    assert len(coverage73)==len(tag_log73) and set(coverage73)=={t[0] for t in tag_log73}
+    assert all(0<=v<=77 for v in coverage73.values())
+    deep_scores={t:coverage73[t] for t,n,o in tag_log73 if o!="EXHAUSTED"}
+    assert len(deep_scores)==236 and deep_scores[12896]==deep_scores[13904]==38 and max(deep_scores.values())==38
+    assert sha((latest73/"guarded-runner.py").read_bytes())==prev73["source_sha256"]=="67e7f5e98b3e5225b5f468f42c265783127ed2207720c4ea231bd48b9008a652"
+    assert sha((latest73/"secondary-row-dlx.cpp").read_bytes())==prev73["cpp_source_sha256"]=="023742d4cbb83083d57596f608120a69aeb3e96403faa62772b547c74db76e8b"
+    assert sha((latest73/"unfixed-C96-core5-edge-first-cover.model.json").read_bytes())==prev73["new_model_description_sha256"]
+    control73=json.loads((latest73/"dependency-preflight.json").read_text())
+    assert control73["actual_receipts"]==254 and len(control73["controls"])==369
+    assert all(t["status"]==("FOUND" if t["expected"] else "EXHAUSTED") for t in control73["controls"])
+    for rel,h in json.loads((latest73/"MANIFEST.json").read_text()).items():
+        raw73=(research/rel).read_bytes()
+        assert sha(raw73)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw73)
+    for rel,h in json.loads((latest73/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    for rel,entry in json.loads((latest73/"PACKED.json").read_text()).items():
+        z=b"".join((research/q).read_bytes() for q in entry["parts"])
+        assert sha(z)==entry["gzip_sha256"]
+        raw73=gzip.decompress(z)
+        assert len(raw73)==entry["bytes"] and sha(raw73)==entry["sha256"]==prev73["catalogue_sha256"]
+        del raw73,z
+    solver_tag="C96 factorized exact cover with receipt-bound coverage deepening and scarce-column value ordering"
 
     actual_receipts=0
     for rel,hsh in deps.items():
@@ -1183,7 +1222,7 @@ with tempfile.TemporaryDirectory() as work:
             for rec in objects(json.loads(raw)):
                 assert rec.get("solver")!=solver_tag,("unchanged historical solver overlap",rel)
                 assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-    assert actual_receipts==254,("Receipt census changed",actual_receipts)
+    assert actual_receipts==256,("Receipt census changed",actual_receipts)
     print("ACTUAL_RECEIPTS_RECONCILED="+str(actual_receipts),flush=True)
     import collections, fractions, itertools, math, random, functools, platform
     sys.path.insert(0,str(root/"cap-search"))
@@ -1356,6 +1395,17 @@ with tempfile.TemporaryDirectory() as work:
     replace_cpp("        std::cout<<\"]}\\n\";","        std::cout<<\"],\\\"tag_edge_coverage\\\":[\";\n        for(size_t k=0;k<tag_trials.size();++k) {\n            if(k) std::cout<<',';\n            std::cout<<'['<<tag_trials[k].tag<<','<<tag_trials[k].best_edges<<']';\n        }\n        std::cout<<\"]}\\n\";")
     replace_cpp("if(argc!=5) throw std::runtime_error(\"usage: row_dlx problem seconds node_limit seed\");","if(argc!=5 && argc!=6) throw std::runtime_error(\"usage: row_dlx problem seconds node_limit seed [edge_priority]\");\n        if(argc==6 && std::string(argv[5])!=\"0\" && std::string(argv[5])!=\"1\") throw std::runtime_error(\"bad edge_priority\");")
     replace_cpp("Search(nprimary,ncols,ncomp,rows,std::stoull(argv[4]),std::stoull(argv[3]),seconds).run();","Search(nprimary,ncols,ncomp,rows,std::stoull(argv[4]),std::stoull(argv[3]),seconds,argc==6 && std::string(argv[5])==\"1\").run();")
+    # Rebuild the exact predecessor before the independently scoped ordering changes.
+    assert sha(csrc.encode())==prev73["cpp_source_sha256"]
+    replace_cpp("#include <numeric>","#include <numeric>\n#include <map>")
+    replace_cpp("    bool prefer_long=false;","    bool prefer_long=false, scarcity_priority=false;")
+    replace_cpp("            auto rank=[&](int t) {int v=tag_values[t];return attempted.count(v)?(exhausted.count(v)?2:1):0;};","            // Mode 2 uses actual receipt coverage solely as a priority, never a cut.\n            const std::set<int> all_attempted={@ATT@};\n            const std::set<int> all_exhausted={@EXH@};\n            const std::map<int,int> deep_score={@DEEP@};\n            auto rank=[&](int t) {\n                int v=tag_values[t];\n                if(scarcity_priority) return deep_score.count(v)?0:(!all_attempted.count(v)?1:(all_exhausted.count(v)?3:2));\n                return attempted.count(v)?(exhausted.count(v)?2:1):0;\n            };".replace("@ATT@",",".join(map(str,sorted(t[0] for t in combined73)))).replace("@EXH@",",".join(map(str,sorted(t[0] for t in combined73 if t[2]=="EXHAUSTED")))).replace("@DEEP@",",".join("{%d,%d}"%(t,v) for t,v in sorted(deep_scores.items()))))
+    replace_cpp("                if(rank(x)!=rank(y)) return rank(x)<rank(y);\n                // Preserve legacy fixture order.","                if(rank(x)!=rank(y)) return rank(x)<rank(y);\n                if(scarcity_priority && rank(x)==0) {\n                    int sx=deep_score.at(tag_values[x]), sy=deep_score.at(tag_values[y]);\n                    if(sx!=sy) return sx>sy;\n                }\n                // Preserve legacy fixture order.")
+    replace_cpp("            for(int t:schedule) {attempt(t,slice);if(found || stopped) break;}","            for(int t:schedule) {\n                uint64_t quota=(scarcity_priority && rows.size()>=100 && deep_score.count(tag_values[t]))?16384:slice;\n                attempt(t,quota);if(found || stopped) break;\n            }")
+    replace_cpp("            std::stable_sort(ordered.begin(),ordered.end(),[&](int x,int y) {\n                const Row &u=rows[a[x].row],&v=rows[a[y].row];","            // Integer scarcity score only changes the order of live candidates.\n            // Each active mandatory slot is weighted by its current raw domain size.\n            auto scarcity=[&](int i) {\n                uint64_t w=0;\n                for(int d:rows[a[i].row].columns) {\n                    int h=d+1;\n                    if(h!=c && !covered[h] && (a[h].l!=h || a[h].r!=h))\n                        w+=65536ULL/(1+static_cast<uint64_t>(count[h]));\n                }\n                return w;\n            };\n            std::stable_sort(ordered.begin(),ordered.end(),[&](int x,int y) {\n                if(scarcity_priority && best<=32) {\n                    auto sx=scarcity(x),sy=scarcity(y);\n                    if(sx!=sy) return sx>sy;\n                }\n                const Row &u=rows[a[x].row],&v=rows[a[y].row];")
+    replace_cpp("uint64_t budget,double wall,bool priority)\n      : a(ncols+1), count(ncols+1), rows(catalogue), forest(ncomp), limit(budget), seconds(wall), prefer_long(priority) {","uint64_t budget,double wall,int priority)\n      : a(ncols+1), count(ncols+1), rows(catalogue), forest(ncomp), limit(budget), seconds(wall), prefer_long(priority!=0), scarcity_priority(priority==2) {")
+    replace_cpp("if(argc==6 && std::string(argv[5])!=\"0\" && std::string(argv[5])!=\"1\")","if(argc==6 && std::string(argv[5])!=\"0\" && std::string(argv[5])!=\"1\" && std::string(argv[5])!=\"2\")")
+    replace_cpp("seconds,argc==6 && std::string(argv[5])==\"1\").run();","seconds,argc==6?std::stoi(argv[5]):0).run();")
     cppsrc=tmp/"secondary-row-dlx.cpp";cppsrc.write_text(csrc)
     exe=tmp/"secondary-row-dlx"
     compiler=shutil.which("g++")
@@ -1589,6 +1639,27 @@ with tempfile.TemporaryDirectory() as work:
             rows.append((cols,edges))
         smoke.append(small_test(rows,nprimary,ncols,ncomp,"edge_priority_random_%d"%trial,True))
     assert len(smoke)==369
+    # Verify that a high-coverage deferred tag beats both a lower-coverage
+    # deferred tag and an unvisited tag. Legacy modes retain their old order.
+    smoke.append(small_test([([0],[],0,13904),([1],[],1,13904),([0],[],0,13910),([1],[],1,13910),([0],[],0,0),([1],[],1,0)],2,2,3,"deep_frontier_higher_coverage",2))
+    assert smoke[-1]["tag_trial_log"][0][0]==13904
+    smoke.append(small_test([([0],[],0,14657),([1],[],1,14657),([0],[],0,0),([1],[],1,0)],2,2,3,"deep_frontier_unvisited_before_exhausted",2))
+    assert smoke[-1]["tag_trial_log"][0][0]==0
+    for trial in range(24):
+        nprimary=4;ncols=6;ncomp=6
+        rows=[]
+        if trial%2:
+            for h in (0,1):
+                for t in range(2):
+                    rows.append((sorted({h,*rng.sample(range(2,6),rng.randrange(3))}),[tuple(rng.sample(range(ncomp),2)) for _ in range(rng.randrange(3))],h,t))
+            primary_pool=range(2,4)
+        else: primary_pool=range(4)
+        for k in range(5):
+            cols=sorted({rng.choice(primary_pool),*rng.sample(range(4,6),rng.randrange(3))})
+            edges=[tuple(rng.sample(range(ncomp),2)) for _ in range(rng.randrange(1,4))]
+            rows.append((cols,edges))
+        smoke.append(small_test(rows,nprimary,ncols,ncomp,"scarcity_priority_random_%d"%trial,2))
+    assert len(smoke)==395
     assert all(t["root_pair_applied"]==t["root_pair_restored"] for t in smoke if not t["expected"])
 
     assert all(t["promoted_columns"]==t["demoted_columns"] for t in smoke if not t["expected"])
@@ -1598,7 +1669,7 @@ with tempfile.TemporaryDirectory() as work:
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261213-c96-edge-first-cover-73"
+        out=root/"cap-search"/"successor-20261213-c96-coverage-deepening-74"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -1616,8 +1687,8 @@ with tempfile.TemporaryDirectory() as work:
         shutil.copyfile(__file__,out/"guarded-runner.py")
         shutil.copyfile(cppsrc,out/"secondary-row-dlx.cpp")
         class Budget(Exception):pass
-        dest=out/"unfixed-C96-core5-edge-first-cover"
-        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev72["new_model_description_sha256"],predecessor_catalogue_sha256=prev72["catalogue_sha256"],predecessor_cpp_sha256=prev72["cpp_source_sha256"],tag_slice_nodes=1024,tag_order="unvisited then deferred/interrupted then diagnostic exhausted; ascending exact compatible pair count; ascending initial half-count product; long-half tie break",prior_tag_outcomes=dict(exhausted=397,deferred=375,interrupted=3,unvisited=2303),root_pair_budget=2000000,value_order="descending physical edge count, then column count, for effective domain <=256")
+        dest=out/"unfixed-C96-core5-coverage-deepening"
+        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev73["new_model_description_sha256"],predecessor_catalogue_sha256=prev73["catalogue_sha256"],predecessor_cpp_sha256=prev73["cpp_source_sha256"],tag_slice_nodes=1024,deep_slice_nodes=16384,tag_order="generation73 deferred/interrupted by decreasing observed physical edge coverage; then unvisited, other deferred, diagnostic exhausted; all retained",prior_tag_outcomes=dict(exhausted=429,deferred=610,interrupted=4,unvisited=2035),deep_priority_tags=sorted(deep_scores.items(),key=lambda x:(-x[1],x[0])),root_pair_budget=2000000,value_order="for effective domain <=32 prioritize integer sum of inverse raw mandatory column counts; then descending physical edges and column count for domains <=256")
         t0=monotonic();stage="independent_exact_graph_replay"
         try:
             desc=json.loads(modelpath.read_text())
@@ -1837,10 +1908,10 @@ with tempfile.TemporaryDirectory() as work:
             write(dest.with_suffix(".model.json"),dict(C=96,arcs=arcs,components=desc["components"],starts=starts,ends=ends,nprimary=nprimary,ncols=ncols,rows=rows,links=links,catalogue_sha256=info["catalogue_sha256"],graph_sha256=info["graph_sha256"],split=split_stats,semantics="The 154 directed degree slots are covered exactly once. Ordinary poles have at most one complete nonempty neutral row; S92 has two mandatory half rows with identical midpoint tags, representing all full paths including empty. The exact degree constraints and rollback union-find reject all physical cycles."))
             info["new_model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
             assert info["catalogue_sha256"]==prev60["catalogue_sha256"] and rows==prev60["solver_rows"] and links==prev60["sparse_links"], "Frozen factorized catalogue changed"
-            stage="compiled_edge_first_sparse_exact_cover"
+            stage="compiled_coverage_deepening_sparse_exact_cover"
             renew_if_due()
             try:
-                run=subprocess.run([str(exe),str(cat),"240","0","0","1"],env=env,check=False,capture_output=True,text=True,timeout=285)
+                run=subprocess.run([str(exe),str(cat),"240","0","0","2"],env=env,check=False,capture_output=True,text=True,timeout=285)
             except subprocess.TimeoutExpired:
                 raise Budget("compiled search process exceeded 285-second outer budget")
             (out/"search.stdout").write_text(run.stdout);(out/"search.stderr").write_text(run.stderr)
@@ -1892,11 +1963,11 @@ with tempfile.TemporaryDirectory() as work:
         info["seconds"]=monotonic()-t0
         write(dest.with_suffix(".receipt.json"),info);write(out/"results.json",[info])
         print("RESULT="+json.dumps(info),flush=True)
-        state["latest_C96_edge_first_cover_results"]="cap-search/successor-20261213-c96-edge-first-cover-73/results.json"
+        state["latest_C96_coverage_deepening_results"]="cap-search/successor-20261213-c96-coverage-deepening-74/results.json"
         state["upper_cap_found"]=info["exact_upper_verified"]
-        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Reconcile cumulative tag coverage and per-tag maximum physical edge coverage. Use the latter to prioritize deeper deferred partitions or change geometry. BUDGET is not an exclusion.")
+        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Compare physical edge coverage within the deepened deferred tags, record cumulative distinct coverage without double-counting revisits, and change geometry or exact branching if coverage stalls. BUDGET is not an exclusion.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="## C96 physical-edge-first value ordering and cumulative frontier\n\n254 actual receipt files reconciled before search. Generations 70–72 have disjoint tag logs: 775 visited, 397 diagnostically exhausted, 375 deferred, three interrupted, 2,303 unvisited. Generation 72 found all 726,662 root half pairs compatible across 3,078 tags, so no unsupported root half row was removed. Its 271,270 nodes and depth 11 did not produce a cap. Row depth is not physical edge coverage: one neutral row can contain several edges. Retain fail-first column selection and every exact filter, but for effective domains of at most 256, enumerate the same eligible live node pointers in descending physical edge count, then column count. No ordering removes any row; restore links exactly on undo. Track global and per-tag maximal physical edge coverage; use unvisited-first historical order only, not exclusions. Keep 1,024-node slices and the 240-second global budget. All 344 prior and 25 new brute-force controls are required before claiming. The same frozen rational constraints and catalogue are retained. Diagnostic exhaustion is not a formal exclusion; no external review yet.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="## C96 receipt-bound coverage deepening and scarce-column value ordering\n\nAll 256 actual candidate receipts must be reconciled before computation. Generations 70–73 share the exact frozen graph and catalogue; their tag logs are disjoint: 1,043 visited, 429 diagnostically exhausted, 610 deferred, four interrupted, 2,035 unvisited. Generation 73 found no cap after 260,178 nodes; maximum physical edge coverage was 38 of 77, at deferred tags 12896 and 13904. Deepen the 236 generation-73 unfinished tags by observed edge coverage, assigning 16,384 nodes instead of 1,024. Other tags remain eligible. Change value order in narrow domains using a nonnegative integer score for scarce active mandatory slots, then retain descending edge-count priority. This changes no admissible row or exact constraint and does not treat diagnostic exhaustion as a cut. Legacy modes remain unchanged and all 369 prior controls plus 26 additional brute-force and priority controls are required. Retain the 240-second wall budget. The positive candidate checker and handoff are unchanged. No external independent review yet.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -1918,7 +1989,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Search C96 cumulative frontier with physical-edge-first value ordering")
+        git(research,"commit","-q","-m","Search C96 coverage-prioritized deeper partitions with scarce-column ordering")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
