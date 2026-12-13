@@ -72,3 +72,21 @@ Thus the scale regime isolated in the previous checkpoint cannot occur. Together
 ## 5. Verification and attribution
 
 Independent exact integer audit in the local runtime: 227 C4-free graph control executions, 65 with consecutive degrees and positive minimum, 949 support rows, 65 trace expansions, 138 good-support cap checks, 487 uniform support cap checks, 48 strict improvements over the closed-leave support sum, 1395 scalar controls, 2 symbolic identities, and one genuine same-sign quadratic factor control. Two output executions byte-identical. SHA256 audit source 5fbc017fcb5ebd9ccaf9d59adc7707261f1ea179b30a902acf2f94cc82758c7e and JSON eda300adef16e8bc0b7128799de17dd5662ff9abb8400a1eb441cb5ddd0fe7ef. The graph controls overlap earlier collections and do not realize the full large near-band hypotheses. No claim of comprehensive novelty. Existing G16 and W103 results are not replayed as discoveries. Six scalar companion declarations in regular/SignedFifthCap.lean are submitted to the pinned checker; record success only on actual receipt.
+
+## 6. Exact separation of the signs; strengthened cap for all triangle densities
+
+The zero strict-row-gap count in the preceding audit has a structural explanation. Define P_v={i:F_iv=1} and T_v={i:F_iv=-1}. The former consists of nonneighbors of v having no common neighbor with v; the latter consists of the q_v triangle-neighbors and, if u_v=1, v itself. There is no original edge between P_v and T_v: an edge to v violates nonadjacency and an edge to a neighbor of v creates a common neighbor. Since the neighborhood of v induces a matching, its q_v triangle-neighbors have exactly q_v ordered edges inside their induced graph. Including v adds exactly 2u_v q_v ordered edges.
+
+Consequently the exact signed decomposition is
+  tr(AF²)=sum_v [b(P_v)+(1+2u_v)q_v] >=0,        (3)
+where b(P_v) counts ordered original edges inside P_v. This is stronger than the absolute-value support estimate in Section 2 and applies to arbitrary triangle density. In particular the audit's equality on every signed support row is necessary, not an accident of small controls. We have p_v=|P_v|=s-d*u_v-h_v+q_v and
+  sum_v p_v = N s -(2d+1)N alpha + tr(A³).
+This follows from sum_v h_v=(d+1)sum_v u_v.
+
+Write rho=tr(A³)/(Nd), alpha=mean(u), both bounded. Because p_v<=s+q_v, q_v<=d+1, convexity of t^(3/2) bounds p_v^(3/2) by the chord on s to s+d+1, evaluated at s+q_v. Alternatively p_v^(3/2)<=(s+d+1)^(1/2)*p_v. The matching term in (3) and the linear terms in the induced edge cap are O(d³). Combining these two upper bounds and the nonregular centering identity (2) proves the following general inequalities at both nearest bands:
+  -o(1) <= d^(-7/2) sum_nonprincipal z M(z)²
+    <= min{ (1/2)^(3/2)+[(3/2)^(3/2)-(1/2)^(3/2)]rho,
+            sqrt(3/2)*(1/2-2alpha+rho) } + o(1).
+The errors tend to zero uniformly for these actual graphs. No spectral-family assumption occurs in (3) or this bound. The first upper bound recovers the triangle-poor cap; the second also retains the positive-support depletion from high vertices. These are necessary constraints, not universal nonexistence.
+
+A separate exact audit executed twice with byte-identical output on the same 65 consecutive-degree graph controls checked all 949 rows, including 300 nonempty negative supports, 279 nonzero negative diagonals, 73 rows with both signs, 576 nonempty positive-support edge sets, and 55 strictly positive global traces. The source and output hashes are respectively 2cf54c94e4bc22bda8eee705a7445adddac80d7f6538f18f302079a91f1847b8 and 0fb037c641f52e3b40493881dc5c832f162b9ca4e8d4a53c29116d3794484331. These are repeated marked controls, not additional independent graphs. The exact graph decomposition is mathematical, not yet kernel-formalized.
