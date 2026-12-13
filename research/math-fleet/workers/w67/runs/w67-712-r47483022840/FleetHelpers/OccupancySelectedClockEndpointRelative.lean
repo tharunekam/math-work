@@ -14,7 +14,7 @@ theorem mul_pred_pow (v : ℝ) (n : ℕ) :
   cases n with
   | zero => simp
   | succ n =>
-      simp [pow_succ, mul_comm, mul_left_comm, mul_assoc]
+      simp [pow_succ, mul_comm, mul_assoc]
 
 theorem scaled_sign_slope (A D v : ℝ) (e f : ℕ) :
     v * signSlope A D e f v =
@@ -42,11 +42,16 @@ theorem signPoly_hasDerivAt (A D v : ℝ) (e f : ℕ) :
   have hA := ((hasDerivAt_id v).pow e).const_mul A
   have h1 := ((hasDerivAt_const v (1 : ℝ)).sub hD).const_mul (2*(e : ℝ))
   have h2 := ((hasDerivAt_const v (1 : ℝ)).sub hA).const_mul (f : ℝ)
-  convert h1.sub h2 using 1
-  · funext x
-    rfl
-  · simp only [signSlope, id_eq, mul_one, zero_sub]
+  have h := h1.sub h2
+  change HasDerivAt (signPoly A D e f)
+    (2*(e : ℝ)*(0-D*((f : ℝ)*v^(f-1)*1)) -
+      (f : ℝ)*(0-A*((e : ℝ)*v^(e-1)*1))) v at h
+  have hs : 2*(e : ℝ)*(0-D*((f : ℝ)*v^(f-1)*1)) -
+      (f : ℝ)*(0-A*((e : ℝ)*v^(e-1)*1)) = signSlope A D e f v := by
+    unfold signSlope
     ring
+  rw [hs] at h
+  exact h
 
 theorem exact_rank14_gap5_gain :
     (997680192473585146490812290019 : ℚ)/10^30 <

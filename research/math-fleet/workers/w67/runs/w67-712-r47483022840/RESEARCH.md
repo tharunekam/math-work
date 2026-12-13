@@ -1065,3 +1065,8 @@ Official run 49106098679, job 151054940813, failed with `linter.unusedVariables`
 ## December 13 endpoint derivative candidate and historical verification recheck
 
 [Request](verification/requests/occupancy-selected-clock-endpoint-relative-20261213.json) pins six candidate declarations, including the scaled derivative and its nonpositivity, plus both rational gains. No native credit until checked. [Historical job recheck](verification/receipts/hosted-historical-recheck-endpoint-20261213.json) records nine fetched failed job logs, three historical failing/current source pairs, four further live source identities, and the prior second-relative success. Prior artifact not redownloaded; no core coverage recount. Root IN_PROGRESS.
+
+
+## December 13 endpoint-relative native failure and candidate repair
+
+Official run 49124233885 job 151112226909 failed on Lean 4.33.1: unused simp argument at line 17, convert-generated instance equality and unsolved derivative equalities at lines 46–49. Remove only `mul_left_comm` and replace convert with explicit derivative typing and scalar ring identity. [Failure receipt](verification/receipts/hosted-49124233885-endpoint-relative-failure-20261213.json) records API/upload digest agreement, no independent ZIP rehash. [Repair request](verification/requests/occupancy-selected-clock-endpoint-relative-repair-20261213.json) retains six original declarations and unchanged checker. No new kernel credit. Generation nine renewed through 17:20 UTC. Root IN_PROGRESS.
