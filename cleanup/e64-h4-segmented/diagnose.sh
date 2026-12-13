@@ -13,48 +13,25 @@ git -C "$root/harness" rev-parse HEAD > "$receipt/harness-commit.txt"
 git -C "$canonical" rev-parse HEAD > "$receipt/staged-canonical-commit.txt"
 git -C "$formal" rev-parse HEAD > "$receipt/formal-commit.txt"
 lean --version | tee "$receipt/lean-version.txt"
+git -C "$root/harness" show HEAD:cleanup/e64-h4-segmented/Plan14.leanpart > "$receipt/Plan14.leanpart"
+git -C "$root/harness" show HEAD:cleanup/e64-h4-segmented/Case14.leanpart > "$receipt/Case14.leanpart"
 python3 -I - "$receipt" <<'PY'
 from pathlib import Path
 from hashlib import sha256
 import re,sys
-r=Path(sys.argv[1]);raw=(r/"Candidate.lean").read_bytes()
-assert sha256(raw).hexdigest()=="5012c89105e5a68726981349496645ba3187a335b6cc4fe43dac8c4b1fe049b8"
-end=raw.index(b"namespace W402.LongestPath.Fixed.P14\n")
-s=raw[:end].decode("utf-8")
-s,k=re.subn(r"set_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\ntheorem checked : \(packet\.visit 13\)\.isSome = true := by\n  decide \+kernel\n\n","",s)
-assert k==1
-s+="\n"+(r/"BlockSupport.lean").read_text(encoding="utf-8")+"\n"
-names=["startCache_safe","local_sound","extendKnown_safe","runPlan_sound","Data.excludes"]
-(r/"BlockPrefix.lean").write_text(s+"\n".join("#print axioms W402.LongestPath.Fixed.BlockPlanData."+n for n in names)+"\n",encoding="utf-8",newline="\n")
-extra=r"""
-namespace W402.LongestPath.Fixed.BlockPlanData
-open W402.LongestPath
-open SimpleGraph
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem local13 (i : Fin 10) :
-    localCheck (program 13 8 P13.packet.destination (P13.packet.read 13)) (p13.board 13) (p13.task i.val) = true := by
-  fin_cases i <;> decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem schedule13 : p13.globalCheck = true := by decide +kernel
-
-theorem root13 : p13.board 13 p13.rootId = PackedBoard.pack (pathDiagram 13) := by decide +kernel
-
-theorem segmented_order13 {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
-    {a b : V} (rules : Restrictions G a b)
-    (maximal : ∀ ys : List V, ys.Nodup → ys.IsChain G.Adj → ys.length ≤ 13) :
-    ¬ Nonempty (((PackedBoard.pack (pathDiagram 13)).diagram).Real G.Adj (fun v => G.degree v)) :=
-  p13.excludes G rules 13 P13.packet maximal local13 schedule13 root13
-
-#print axioms local13
-#print axioms schedule13
-#print axioms root13
-#print axioms segmented_order13
-end W402.LongestPath.Fixed.BlockPlanData
-"""
-(r/"BlockP13.lean").write_text(s+extra,encoding="utf-8",newline="\n")
+r=Path(sys.argv[1]);raw=(r/'Candidate.lean').read_bytes()
+assert sha256(raw).hexdigest()=='5012c89105e5a68726981349496645ba3187a335b6cc4fe43dac8c4b1fe049b8'
+s=raw.decode('utf-8');prefix=s[:s.index('namespace W402.LongestPath.Fixed.P13\n')]
+a=s.index('namespace W402.LongestPath.Fixed.P14\n');e=s.index('end W402.LongestPath.Fixed.P14',a)+len('end W402.LongestPath.Fixed.P14')
+block,k=re.subn(r'set_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\ntheorem checked : \(packet\.visit 14\)\.isSome = true := by\n  decide \+kernel\n\n','',s[a:e]);assert k==1
+support=(r/'BlockSupport.lean').read_bytes();assert sha256(support).hexdigest()=='f6bc8bdd9e2617adbb78703e2b1a56b931a6bd11e03034e455cade5b4d57c6b2'
+plan=(r/'Plan14.leanpart').read_bytes();assert sha256(plan).hexdigest()=='73cc7f3c07031fc3de77afc8168322e890b67143ca8fdf1695b8b2a5668a96bc'
+ns='W402.LongestPath.Fixed.BlockPlanData';end='end '+ns
+support=support.decode().replace(end,plan.decode()+'\n'+end,1)
+body=(r/'Case14.leanpart').read_bytes().decode()
+result=(prefix+block+'\n\n'+support+'\n'+body).encode('utf-8')
+assert sha256(result).hexdigest()=='3b739252cb5adc67a72e4dfe6e85aa1e1e9fdf765033fd62c5463fac6c1e428b',sha256(result).hexdigest()
+(r/'BlockP14.lean').write_bytes(result)
 PY
 cd "$formal"
 module=OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R2
@@ -87,5 +64,4 @@ PY
   printf '%s\n' "$rc" > "$receipt/$name.audit-exit.txt"
   return "$rc"
 }
-run_case BlockPrefix 900 5 || exit $?
-run_case BlockP13 1200 4
+run_case BlockP14 1800 4
