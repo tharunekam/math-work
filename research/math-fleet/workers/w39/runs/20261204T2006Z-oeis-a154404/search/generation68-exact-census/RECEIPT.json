@@ -1,0 +1,97 @@
+{
+  "generation": 68,
+  "run_id": "w39-recovery-20261213t0106z",
+  "claim_commit": "bd2308c54a19eccb5ebb347c399790da3e8dd9e0",
+  "planner_run": 49049412952,
+  "planner_job": 150874583566,
+  "planner_proposal_sha256": "c9a6f716c567568339ca5ef175f4722f572e231b66241d2f8ab3cd6a92db6df0",
+  "source_parent": "0dd803218ef18e116160928b1f5d0352c1d7058a",
+  "scope": "Exact finite indexed and distinct-prime census of the next contiguous interval; no universal proof",
+  "lower": "50014310965249",
+  "upper": "50014319353856",
+  "count": 8388608,
+  "prior_endpoint": "50014310965248",
+  "cumulative_extension": 14319353856,
+  "minimum_distinct_prime_summands": 13,
+  "exact_min_indexed": 13,
+  "minimizers": [
+    "50014313413843",
+    "50014313482057",
+    "50014318942433"
+  ],
+  "distinct_shifts": 1706,
+  "indexed_shifts": 1715,
+  "base_primes": 481237,
+  "distinct_prime_occurrences": 455084547,
+  "indexed_triples": 457478317,
+  "source_path": "../generation64-packed-count",
+  "source_commit": "0dd803218ef18e116160928b1f5d0352c1d7058a",
+  "source_blobs": {
+    "packed.cpp": "9e18880f80314a4e92e1e83491ebc600fffc3311",
+    "direct.cpp": "f06d5191bc6515f4cd9ca58f66910a86e83e32c5"
+  },
+  "sha256": {
+    "packed.cpp": "4394a27f8daf1aff03bbc92030009a1abd5287323cdcf44b26fbf10cf3664145",
+    "direct.cpp": "19c592394dc5f2d0950d6f4a5a7afe24a13da720bd2bfc5ea73bc992419152c4",
+    "shard0_packed_and_direct": "ff6611b4c228c34157d6069fb8276febace5a3ea13f5560f53383d4bf7ad884d",
+    "shard1_packed_and_direct": "af1c4927a638a7918164dd05d0232bbe1152ce7a0b354093adb8aa1469aefebb",
+    "packed_concat": "2f3ff66e31221708c234b4144b6bb78aaf73a207147298d06645a6bd94f0282c",
+    "direct_concat": "2f3ff66e31221708c234b4144b6bb78aaf73a207147298d06645a6bd94f0282c",
+    "audit_min.py": "cadcbbb001b58a4697689f35c1b94506cbb6074945ac14089b907cd969da7a93",
+    "audit_min.log": "dfef92169fe43e0aa585a4db6665e4bcf7ce33041154a1a2fdd083486c9c5290"
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "commands": [
+    "g++ -O3 -std=c++20 -Wall -Wextra packed.cpp -o packed.exe",
+    "g++ -O3 -std=c++20 -Wall -Wextra direct.cpp -o direct.exe",
+    "for each START in 50014310965249, 50014315159553 run packed.exe START 4194304 and direct.exe START 4194304 in separate directories",
+    "cmp packed.tsv direct.tsv separately for both shards",
+    "sha256sum streams and ordered concatenations",
+    "python3 audit_min.py | tee audit_min.log"
+  ],
+  "shards": [
+    {
+      "lower": "50014310965249",
+      "upper": "50014315159552",
+      "count": 4194304,
+      "merged_groups": 415,
+      "merged_odd_cells": 978631322,
+      "direct_odd_cells": 3577741312,
+      "packed_blocks": 55902208,
+      "distinct_prime_occurrences": 227544095,
+      "indexed_triples": 228740885,
+      "packed_seconds": 8.1,
+      "direct_seconds": 26.22,
+      "minimizers": [
+        "50014313413843",
+        "50014313482057"
+      ]
+    },
+    {
+      "lower": "50014315159553",
+      "upper": "50014319353856",
+      "count": 4194304,
+      "merged_groups": 415,
+      "merged_odd_cells": 978631322,
+      "direct_odd_cells": 3577741312,
+      "packed_blocks": 55902208,
+      "distinct_prime_occurrences": 227540452,
+      "indexed_triples": 228737432,
+      "packed_seconds": 6.72,
+      "direct_seconds": 30.33,
+      "minimizers": [
+        "50014318942433"
+      ]
+    }
+  ],
+  "audit_divisions": 24672253,
+  "exit_status": "All four completed sieve runs exit 0; both independent stream comparisons exit 0; independent complete trial division audit confirms each minimum.",
+  "limitations": [
+    "Original simultaneous five-process wrapper timed out; only direct shard1 completed; no uncompleted shard credited. Subsequent bounded shard1 packed and shard0 dual runs completed.",
+    "Raw streams not uploaded; reproducible sources and hashes are recorded.",
+    "No Lean proof or universal claim."
+  ],
+  "root_proved": false,
+  "lean_checked": false,
+  "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation68-exact-census/RECEIPT.json"
+}
