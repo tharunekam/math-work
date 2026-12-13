@@ -8,7 +8,7 @@ theorem five_eigen_anchor_coefficients (K fl fh r s : ℤ)
     r+s=fh-fl ∧ s=fl-K*(fh-fl) := by
   constructor
   · linear_combination hl-hh
-  · linear_combination (K+1)*(-hl)+K*hh
+  · linear_combination K*hh-(K+1)*hl
 
 /-- Rank-two isotropic anchor difference: the secondary component has
 small squared norm when the principal component has a small difference. -/
@@ -23,8 +23,7 @@ theorem five_eigen_rounding_mass (y : ℤ) (c : ℝ)
     |(y : ℝ)-1| ≤ 4*((y : ℝ)-c)^2 := by
   by_cases h : y=1
   · subst y
-    norm_num
-    positivity
+    norm_num <;> positivity
   have hg : 1 ≤ |(y : ℝ)-1| := by
     by_cases h' : y ≤ 0
     · have hr : (y : ℝ) ≤ 0 := by exact_mod_cast h'
@@ -80,8 +79,7 @@ theorem five_eigen_bad_neighbor_bound {V : Type*} [Fintype V] [DecidableEq V]
     simpa only [Fintype.card_coe] using Fintype.card_le_of_injective f hinj
   have hU : S ∪ T = B := by
     ext u
-    simp [S, T]
-    tauto
+    simp [S, T] <;> tauto
   have hcard := Finset.card_union_le S T
   rw [hU] at hcard
   omega
