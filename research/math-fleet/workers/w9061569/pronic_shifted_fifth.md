@@ -23,24 +23,24 @@ It is enough to prove the quantitative lower bound on a subsequence with bounded
 
 ## 2. A finite graph-level signed trace inequality
 
-Let A be adjacency, J the all-ones matrix and u_v=deg(v)-d. The neighborhood capacity inequality (d-1)deg(v)<=N-1 gives u_v in {0,1} for all sufficiently large d. Define
+The following finite inequality holds for any simple C4-free graph of minimum degree at least a nonnegative integer d, without a bound on the surpluses. Let A be adjacency, J the all-ones matrix and u_v=deg(v)-d>=0. Define
 
     M(X)=d-X²-X,
     F=J+M(A).
 
-Off the diagonal F_iv is +1 at a nonneighbor with zero common neighbors, -1 at an original edge in a triangle, and zero otherwise. Its diagonal is 1-u_v. Write p_v,n_v for the indicator vectors of the positive OFF-diagonal support and negative support of the v-th column; b_v=(1-u_v)e_v. Let q_v=|supp n_v| count original triangle-edge neighbors.
+Off the diagonal F_iv is +1 at a nonneighbor with zero common neighbors, -1 at an original edge in a triangle, and zero otherwise. Its diagonal is 1-u_v. Write p_v,n_v for the indicator vectors of the positive and negative OFF-diagonal supports of the v-th column; b_v=(1-u_v)e_v. Let q_v=|supp n_v| count original triangle-edge neighbors.
 
 Every original neighborhood induces a matching by C4-freeness; its matched vertices are precisely supp n_v. Thus n_v^T A n_v=q_v. There are no original edges between supp p_v and supp n_v: a positive off-diagonal vertex adjacent to a negative vertex would have a common neighbor with v. There are also no original edges from v to supp p_v. Consequently, using F e_v=p_v-n_v+b_v,
 
     (F e_v)^T A(F e_v)=p_v^T A p_v+(2u_v-1)q_v >= -q_v.
 
-The previous signed-fifth support calculation for diagonal -u_v gives the same result by shifting by I; this local mechanism is not claimed as a new independent discovery. The new use is to subtract the parameter-dependent first signed moment. Since sum q_v=tr(A³)=T>=0, we get tr(AF²)>=-T. Moreover tr(AF)=-T, since tr(AJ)=tr(A²) and tr(A)=0. Thus for every real L>=1, without spectral or regularity assumptions beyond the binary degree surplus,
+The previous signed-fifth support calculation for diagonal -u_v gives the same result by shifting by I; this local mechanism is not claimed as a new independent discovery. The new use is to subtract the parameter-dependent first signed moment. Since sum q_v=tr(A³)=T>=0, we get tr(AF²)>=-T. Moreover tr(AF)=-T, since tr(AJ)=tr(A²) and tr(A)=0. Thus for every real L>=1, without any spectral, degree-spread or regularity assumptions,
 
     tr(A(F²-LF)) >= (L-1)T >= 0.                 (1)
 
 ## 3. Principal centering to o(d³)
 
-Write lambda for the largest adjacency eigenvalue, and x_i for the others, all repeated with multiplicity. The symmetric closed leave Q=J+dI-A² has maximum absolute row sum <=N-d²+d=(3/2+o(1))d, by the binary surplus row identity. On vectors perpendicular to 1, A²=dI-Q in quadratic form. Min-max gives
+Write lambda for the largest adjacency eigenvalue, and x_i for the others, all repeated with multiplicity. At the nearest bands the capacity bound (d-1)deg(v)<=N-1 gives binary surpluses u_v in {0,1} for sufficiently large d. The symmetric closed leave Q=J+dI-A² has maximum absolute row sum <=N-d²+d=(3/2+o(1))d, by the binary surplus row identity. On vectors perpendicular to 1, A²=dI-Q in quadratic form. Min-max gives
 
     |x_i| <= (sqrt(5/2)+o(1))sqrt(d).
 
