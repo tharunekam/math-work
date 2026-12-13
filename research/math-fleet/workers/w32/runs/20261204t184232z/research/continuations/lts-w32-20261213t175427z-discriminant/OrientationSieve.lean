@@ -10,9 +10,17 @@ theorem norm_two_block (a b x y u v : ℤ) :
 
 theorem small_kernel (x y : ℤ) (h : x^2+y^2 < 4) :
     -1 ≤ x ∧ x ≤ 1 ∧ -1 ≤ y ∧ y ≤ 1 := by
-  constructor
-  · constructor <;> by_contra! hn <;> nlinarith [sq_nonneg y]
-  · constructor <;> by_contra! hn <;> nlinarith [sq_nonneg x]
+  have bound (z : ℤ) (hz : z^2 < 4) : -1 ≤ z ∧ z ≤ 1 := by
+    constructor
+    · by_contra! hn
+      have hp : 0 ≤ (-z-2)*(-z+2) := mul_nonneg (by omega) (by omega)
+      nlinarith only [hp,hz]
+    · by_contra! hn
+      have hp : 0 ≤ (z-2)*(z+2) := mul_nonneg (by omega) (by omega)
+      nlinarith only [hp,hz]
+  have hx : x^2 < 4 := by nlinarith only [h,sq_nonneg y]
+  have hy : y^2 < 4 := by nlinarith only [h,sq_nonneg x]
+  exact ⟨(bound x hx).1,(bound x hx).2,(bound y hy).1,(bound y hy).2⟩
 
 theorem exponent_choices (e : ℕ) : e+1 ≤ 2^e := by
   induction e with
