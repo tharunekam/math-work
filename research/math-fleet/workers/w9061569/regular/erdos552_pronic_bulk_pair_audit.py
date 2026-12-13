@@ -19,7 +19,8 @@ def run():
     counts=dict(graphs=0, binary_degree_graphs=0, graph_residuals=0, diagonal_checks=0,
                 trace_checks=0, cross_capacity_checks=0, positive_cross_controls=0,
                 tight_positive_cross_controls=0, mixed_triangle_cross_controls=0,
-                root_identity_checks=0, modal_profile_checks=0)
+                root_identity_checks=0, modal_profile_checks=0,
+                shift_sign_rejections=0, shift_cap_rejections=0, shift_profile_survivors=0)
     examples=[]
     graphs=nx.graph_atlas_g()+[polarity(q) for q in (2,3,5,7)]+[nx.from_graph6_bytes(b'Iu?gqWcCg')]
     for g in graphs:
@@ -79,6 +80,14 @@ def run():
             p=rho/(4*a); q=rho/(4*b)
             assert p>0 and q>0 and a*p==b*q==rho/4 and 2*a*p+2*b*q==rho
             counts['modal_profile_checks']+=1
+            if a<b:
+                counts['shift_sign_rejections']+=1
+            elif 2*(t-1)*(a-b)**2>t**3:
+                counts['shift_cap_rejections']+=1
+            else:
+                counts['shift_profile_survivors']+=1
+            if t>=5 and b==1:
+                assert 2*(t-1)*(a-b)**2>t**3
     return dict(counts=counts,tight_mixed_controls=examples,passed=True,
                 scope='Exact integer graph ledgers and rational scalar profiles. Overlapping marked small controls; not large near-band realizations.')
 
