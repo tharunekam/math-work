@@ -63,4 +63,48 @@ theorem disk_shortening_polynomial {D a r : ℝ}
   exact lt_of_lt_of_le hstrict
     (mul_le_mul_of_nonneg_left hmono (sq_nonneg (D - 3 / 40)))
 
+/-! Exact rational constants for ANGULAR-CAP-MISSING-DEGREE.md.
+The geometric estimate is not formalized here. -/
+theorem angular_cap_constants :
+    ((1732 : ℝ) / 1000)^2 < 3 ∧
+    3 < ((1733 : ℝ) / 1000)^2 ∧
+    (497 : ℝ) / 1000 ≤ 2 - (3/2)*(1+1/1200)^2 ∧
+    (1 : ℝ) - 3*(1732/1000)/(2*(22/7)) < 174/1000 ∧
+    ((186 : ℝ) / 1000) < (323/1000)*(1732/1000)/3 ∧
+    (6 : ℝ)*(143/1000) < (65/14)*(186/1000) := by
+  norm_num
+
+theorem explicit_ratios_78000 {D r : ℝ} (hD : 78000 ≤ D) (hr : r ≤ 1) :
+    (1000 / 2002 : ℝ) * (1 + r / D) < 1 / 2 ∧
+    (100 / 143 : ℝ) * (1 + r / D) < 7 / 10 ∧
+    (1000 / 1287 : ℝ) * (1 + r / D) < 11 / 14 ∧
+    (120 / 143 : ℝ) * (1 + r / D) < 16 / 19 := by
+  have hDp : 0 < D := by linarith
+  have ht : r / D ≤ (1 : ℝ) / 78000 := by
+    apply (div_le_iff₀ hDp).2
+    linarith
+  exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+
+theorem disk_shortening_polynomial_78000 {D a r : ℝ}
+    (hD : 78000 ≤ D) (ha : (99 : ℝ) / 40 ≤ a)
+    (hr : 4 * r ≤ (231 : ℝ) / 100) (hr2 : 4 * r ^ 2 ≤ 4 / 3) :
+    (D + 2 * r) ^ 2 < (D - 3 / 40) ^ 2 * (1 + a / D) := by
+  have hDp : 0 < D := by linarith
+  have hc : (3 : ℝ) / 200 ≤ 99 / 40 - 2 * (3 / 40) - 4 * r := by linarith
+  have hmain := mul_le_mul_of_nonneg_right hc (le_of_lt hDp)
+  have hsmall : 0 ≤ ((3 : ℝ) / 40) ^ 2 * (99 / 40) / D := by positivity
+  have hexpand :
+      (D - 3 / 40) ^ 2 * (1 + (99 / 40 : ℝ) / D) - (D + 2 * r) ^ 2 =
+        (99 / 40 - 2 * (3 / 40) - 4 * r) * D +
+          ((3 : ℝ) / 40) ^ 2 - 2 * (3 / 40) * (99 / 40) +
+          ((3 : ℝ) / 40) ^ 2 * (99 / 40) / D - 4 * r ^ 2 := by
+    field_simp [ne_of_gt hDp] <;> ring
+  have hstrict : (D + 2 * r) ^ 2 <
+      (D - 3 / 40) ^ 2 * (1 + (99 / 40 : ℝ) / D) := by
+    linarith
+  have hmono : (1 + (99 / 40 : ℝ) / D) ≤ 1 + a / D :=
+    by linarith [div_le_div_of_nonneg_right ha (le_of_lt hDp)]
+  exact lt_of_lt_of_le hstrict
+    (mul_le_mul_of_nonneg_left hmono (sq_nonneg (D - 3 / 40)))
+
 end W57.JointCapTutte
