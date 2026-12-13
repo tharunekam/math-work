@@ -13,3 +13,7 @@ Its sign is that of H(v)=2e(1-C)-f(1-R). Since
 At each clock interval compute directed lower R and upper C at BOTH endpoints. The exact-relative increment is increasing in R and decreasing in C, so the minimum of the two directed endpoint values is valid throughout. Take max with the preceding mixed-endpoint directed bound; preserve all previous second-order and dyadic matching terms. This uses the same fixed construction, priorities, repair and masses. The replay patch performs all operations at the existing integer scale 10^30. No division by zero; it uses a zero endpoint correction in exceptional cases. This is a stronger interval estimator, not a global optimum or exact root.
 
 Finite exact rational regression on denominator 8, 0<=f<=e<=6 and all ordered A<=D on the grid: {"checks":105840,"intervals":45360,"strict":19992}. This checks interior values against both endpoints' minimum and counts strict improvements over mixed endpoints; it is corroboration of the analytic proof, not a Lean proof. Density replay pending.
+
+## Exact directed replay
+
+d(20,14) >= 999165554031112862797623236671/10^30 (gain 1193330990847/10^30); d(19,14) >= 997680192473585150153918150116/10^30 (gain 3663105860097/10^30). One confirmed exact directed replay, same dyadic pairs and original repair numerator. Exact saving differences and floor assertions independently rechecked. Root IN_PROGRESS.

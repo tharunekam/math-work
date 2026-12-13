@@ -1055,3 +1055,8 @@ Official run 49106098679, job 151054940813, failed with `linter.unusedVariables`
 ## December 13 all-rank endpoint relative survival
 
 [Proof](computations/higher-rank-link-extension/occupancy-selected-clock-endpoint-relative-20261213.md), [replay](computations/higher-rank-link-extension/occupancy-selected-clock-endpoint-relative-20261213.js). The relative correction is unimodal in the common clock base, so the minimum of directed endpoint increments bounds the entire interval, retaining the mixed-endpoint fallback. Exact finite regression {"checks":105840,"intervals":45360,"strict":19992}. No new density or Lean credit yet. Generation nine renewed through 16:20 UTC; root IN_PROGRESS.
+
+
+## December 13 endpoint relative exact density replay
+
+[Receipt](computations/higher-rank-link-extension/occupancy-selected-clock-endpoint-relative-20261213-receipt.json). d(20,14) >= 999165554031112862797623236671/10^30 (gain 1193330990847/10^30); d(19,14) >= 997680192473585150153918150116/10^30 (gain 3663105860097/10^30). One confirmed exact directed replay, same dyadic pairs and original repair numerator. Exact saving differences and floor assertions independently rechecked. Root IN_PROGRESS.
