@@ -100,3 +100,15 @@ The result rules out the entire fixed-nonnegative-trace exact-pronic bulk pair s
 ## Verification scope
 
 The finite audit verifies the diagonal ledger and nonnegative bound on actual consecutive-degree C4-free controls, exact signless identities, quarter-distance checks, the polynomial clustering identities, modular equality classification, and a rationally scaled positive rank-one quarter-lattice example. The latter uses X=sqrt(3)/2 times (1,1,1,-3), for which the quarter-lattice array is integral, variance=9/4, but each pairwise sum has squared magnitude at least 3. It is not a graph spectrum. The weak-limit argument, Frobenius centering and full graph-to-asymptotic theorem are mathematical rather than end-to-end Lean. Only the separate audited auxiliary declarations are formalized.
+
+## 5. Rank-two boundary: an exact positive algebraic control
+
+The rank-one saturation argument does not automatically extend to rank two. For a three-point law with weights pi=(1/2,1/4,1/4), take the Gram matrix
+
+    G = (1/4) [[3,-5,-1],[-5,11,-1],[-1,-1,3]].
+
+Its entries are all 3/4 modulo 1. It is positive semidefinite of rank two: its leading 2-by-2 minor is 1/2, and G*pi=0. For D=diag(pi), the eigenvalues of G*D are 0,1,1/4 (eigenvectors (1,1,1),(-1,2,0),(-1,-1,3)). Thus the law has mean zero, covariance eigenvalues 1 and 1/4, both within the 9/4 cap, without saturation. These are compatible with the prospective residual eigenvalue ratios g/d=1,-1/2. Even the nonnegative row-cap transport condition alone can be accommodated: the matrix
+
+    T = [[1,0,1/2],[0,1,1/2],[1,1/2,0]]
+
+has row sum 3/2, D*T symmetric, and the same eigenvectors with eigenvalues 3/2,1,-1/2. This can be checked by multiplying the displayed rational matrices. It is not a claimed C4-free graph or adjacency realization. Additional graph identities are necessary for a rank-two exclusion; the preceding rank-one result does not settle it.
