@@ -1,0 +1,93 @@
+name: Read-only Alspach publication and signed-order audit
+
+on:
+  push:
+    branches: [handoff/w57-20261213-joint-cap-tutte-budget]
+    paths: ['.github/workflows/w57-alspach-readonly-publication-audit.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      UPSTREAM: 84c3cb0d6c085dadc569c4a4a5ab8758483c7a9e
+      ACCEPTED: 89245043c0d4e0347278c94626c644e20fa2d022
+      PACKET: research/math-fleet/workers/w57/cleanup/pr181010
+      FILE: proofs/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.lean
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Read public signed receipt and earliest queue (no writes or credentials)
+        shell: bash
+        run: |
+          set -u
+          mkdir -p results
+          date -u +%FT%TZ > results/observed-utc.txt
+          probe() {
+            local name="$1"; shift
+            local rc=0
+            curl --proto '=https' --max-time 25 --connect-timeout 10 -sS -L -o "results/$name.body" -w '%{http_code}\n' "$@" > "results/$name.http" 2> "results/$name.stderr" || rc=$?
+            echo "$rc" > "results/$name.exit"
+            printf '%s: curl=%s http=' "$name" "$rc"; cat "results/$name.http"
+          }
+          probe pending --get 'https://lefttosolve.com/api/pending' --data-urlencode 'view=earliest' --data-urlencode "paths=$FILE" --data-urlencode 'by=tharunekam'
+          probe receipt 'https://lefttosolve.com/r/51849'
+          probe submission 'https://lefttosolve.com/api/submissions/4221bd56339ec09f99735471'
+          # Record public branch refs independently of the pinned checkout.
+          git ls-remote https://github.com/lefttosolve2/open-math-agents.git refs/heads/main > results/upstream-live-ref.txt 2> results/upstream-live-ref.stderr || true
+          git ls-remote https://github.com/tharunekam/open-math-agents.git refs/heads/main > results/fork-live-ref.txt 2> results/fork-live-ref.stderr || true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w57/cleanup/pr181010
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM }}
+          path: upstream
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /proofs/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.lean
+            /reductions/AlspachConjecture.alspach_conjecture.R1.lean
+            /reductions/AlspachConjecture.alspach_conjecture.R1.H3.R1.lean
+            /reductions/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.lean
+            /reductions/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.lean
+          persist-credentials: false
+      - name: Compare guarded index and current proof-length qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C upstream rev-parse HEAD)" = "$UPSTREAM"
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          candidate="evidence/$PACKET/experiments/staged/$FILE"
+          printf '%s  %s\n' b2c4bb3be61d02612e3e49819218a63eb15663393181e65cca9b33f59badbeda "$candidate" | sha256sum --strict --check
+          git -C upstream fetch --depth=1 --filter=blob:none origin "$ACCEPTED"
+          test "$(git -C upstream rev-parse FETCH_HEAD)" = "$ACCEPTED"
+          git -C upstream ls-tree -r "$ACCEPTED" -- tools data reductions "$FILE" > results/accepted-guard-tree.txt
+          git -C upstream ls-tree -r "$UPSTREAM" -- tools data reductions "$FILE" > results/current-guard-tree.txt
+          diff -u results/accepted-guard-tree.txt results/current-guard-tree.txt > results/guard-tree.diff || test "$?" = 1
+          git -C upstream diff --name-status "$ACCEPTED" "$UPSTREAM" -- tools data reductions "$FILE" > results/guard-changed-paths.txt
+          printf '%s\n' "$UPSTREAM" > results/upstream-pinned.txt
+          printf '%s\n' "$ACCEPTED" > results/accepted-pinned.txt
+          sha256sum "$candidate" "upstream/$FILE" > results/proof-sha256.txt
+          sha256sum upstream/reductions/*.lean upstream/tools/{check.sh,lint.py,prooflen.py,oma_stage.lean,oma_audit.lean,batch_pr.sh,large_proofs.txt} upstream/data/{catalog.json,extra.json,extra2.json,extra3.json.gz,placeholders.json} > results/current-checker-inputs.sha256
+          python3 -I upstream/tools/prooflen.py "upstream/$FILE" "$candidate" | tee results/prooflen.txt
+          cp "$candidate" "upstream/$FILE"
+          (cd upstream && python3 -I tools/lint.py "$FILE" data/catalog.json) | tee results/lint.json
+          wc -l results/guard-changed-paths.txt
+          echo 'Read-only qualification evidence only; no submission, no desk claim, no fork write, no new kernel acceptance.'
+      - name: Archive complete read-only evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w57-alspach-readonly-audit-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
