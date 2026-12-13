@@ -1,0 +1,19 @@
+# Carry-sensitive additive-energy bound for arbitrary dense coupled submasks
+
+RESEARCH_ONLY. This extends RESIDUE-GROWTH.md beyond full word alphabets.
+
+Use its coprime Gaussian radix gamma,h and digit alphabet C of size q, with k free digits and one anchor in T={0,c}. Assume distinct endpoints; let A,B be arbitrary balanced submasks of the full even/odd families with n points per color. No independence or uniform quotas is assumed for the submasks.
+
+For a block of length L, take the multiset of actual homogeneous block values, reduced modulo h^L. Let r_L(t) count ordered pairs of block words whose reduced difference is t in the finite additive group G=Z[i]/(h^L), and define E_L=sum_{t in G}r_L(t)^2. Multiplicities of coinciding residues are retained, even if block words have different Gaussian values. Put E_0=1. For the anchor use E_T defined in the quotient modulo h; for distinct 0,c residues it is 6 (if the two nonzero differences coincide it can be 8; in our odd split-prime cases they do not).
+
+Claim: the actual additive energy of A,B, namely the number of ordered pairs of mixed edges having exactly equal Gaussian difference vector, is at most
+    E_T E_L^floor(k/L) E_s, s=k mod L.
+Proof: enlarge to all words (anchor choices independent of parity). Any equality of difference vectors implies equality modulo h^(k+1). Reduce first modulo h to obtain the anchor congruence, at most E_T choices of four anchor digits. Fix these choices and divide their signed contribution by h. For the next block of L free digits, the remaining equality modulo h^L prescribes a residue t for the signed sum of four block values; all earlier contributions are now fixed, and powers of gamma are invertible modulo h^L. The number of quadruples is sum_u r_L(u)r_L(u+t), at most E_L by Cauchy-Schwarz (translation permutes G). Fix them, divide by h^L and repeat. The final s digits cost at most E_s. This proves the bound even with carries and colliding block residues; it is an upper bound on actual vector energy, not an assertion of exact energy or palette.
+
+Let V be the actual number of mixed Gaussian difference vectors. Cauchy-Schwarz on their multiplicities gives n^4 <= V E(A,B). Taking squared norms loses at most 4 max_{N<=X}tau(N) vectors per label, where X=4M^2(k+1)^2P^k as in RESIDUE-GROWTH. Thus
+    K >= n^4/[4 E_T E_L^floor(k/L) E_s max_{N<=X}tau(N)].
+For fixed C,P,L, and n>=q^(theta*k), any fixed theta>log(E_L)/(3L log q) yields exponential growth of K/n up to exp(o(k)), even for completely arbitrary coupled balanced submasks. The same follows uniformly when log P=o(log k) and the block-energy bound is uniform. This is stronger than the full-product residue count in its scope, not necessarily in its numerical exponent.
+
+For C={0,1,i} at p=5, E_1=19, E_2=353, E_3=6259, E_4=109121. The L=4 threshold is 0.879914..., and larger fixed L can improve it. At p=13,17, E_L=15^L for all tested L (not claimed for untested L); already L=1 gives theta>0.82165784. For the prior alphabet at p=5, the one- and two-block energies exceed q^(3L), but L=3 gives 14861<19683, L=4 gives 263591<531441, so even this exceptional case excludes sufficiently dense submasks whenever endpoints are distinct. At p=13, E_2=495<729 and E_4=111375<531441. At p=17, E_1=15. The exact larger L=5,6 counts are in energy-study.json.
+
+The source energy-study.js uses modular Hensel lifting, enumerates all ordered block difference residues with multiplicity, and recomputes actual full cross vector histograms and attained scalar labels (36 cases, independently matching compact-exception.json). In every case actual vector energy obeys the bound for every L<=k. The residue census is exact finite arithmetic; the asymptotic statement is the preceding ordinary proof, not a finite extrapolation. Same-worker review, no external reviewer. No root solution or official acceptance.
