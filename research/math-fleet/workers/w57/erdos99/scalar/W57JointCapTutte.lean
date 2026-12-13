@@ -350,3 +350,44 @@ theorem cover_second_order {M γ a b h k : ℝ}
   nlinarith only [hscale, hgap]
 
 end W57.ConvexProjection
+
+
+/-! Arithmetic interfaces for STRESS-ODD-SET-MATCHING.md.
+The graph decomposition, stress capacities, Tutte–Berge identity and
+matching polytope theorem are inputs, not asserted in this module. -/
+namespace W57.StressOddSet
+
+open scoped BigOperators
+
+/-- Sum componentwise stress bounds and the unit-path diameter bounds. -/
+theorem component_budget {I : Type*} (s : Finset I) (w d k : I → ℝ)
+    (hw : ∀ i ∈ s, w i ≤ d i)
+    (hd : ∀ i ∈ s, d i ≤ k i - 1) :
+    (∑ i ∈ s, w i) ≤ (∑ i ∈ s, k i) - (s.card : ℝ) := by
+  classical
+  calc
+    (∑ i ∈ s, w i) ≤ ∑ i ∈ s, d i := Finset.sum_le_sum hw
+    _ ≤ ∑ i ∈ s, (k i - 1) := Finset.sum_le_sum hd
+    _ = (∑ i ∈ s, k i) - (s.card : ℝ) := by
+      rw [Finset.sum_sub_distrib]
+      simp
+
+/-- Abstract geometric Tutte–Berge correction with summed diameter
+deficits and the number of even components retained. -/
+theorem tutte_geometric_correction {W z d m e δ : ℝ}
+    (hcap : W ≤ 2*z+d) (htb : 2*m = 2*z+d+e+δ) :
+    W+e+δ ≤ 2*m := by
+  linarith
+
+/-- Localization plus lossless matching rounding gives the outer bound. -/
+theorem outer_matching {D p m : ℝ} (hD : 160 ≤ D)
+    (hp : 1/2-1/D ≤ p) (hm : D*p/2 ≤ m) :
+    (D-2)/4 ≤ m ∧ (79:ℝ)*D/320 ≤ m := by
+  have hDp : 0 < D := by linarith
+  have hscaled := mul_le_mul_of_nonneg_left hp (le_of_lt hDp)
+  have heq : D*(1/2-1/D) = D/2-1 := by
+    field_simp [ne_of_gt hDp] <;> ring
+  rw [heq] at hscaled
+  constructor <;> linarith
+
+end W57.StressOddSet
