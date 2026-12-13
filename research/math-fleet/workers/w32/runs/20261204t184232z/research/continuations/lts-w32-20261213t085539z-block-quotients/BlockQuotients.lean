@@ -33,8 +33,8 @@ theorem blockCut_edge_labels (u v t : ℤ × ℤ) (s r : Bool) :
       blockCutDist (blockCutPoint v t r) (blockCutPoint u t (!s))} : Finset ℤ)
       = blockCutLabels u v t s r := by
   cases s <;> cases r <;>
-    ext x <;> simp [blockCutPoint, blockCutLabels, blockCut_dist_shift,
-      blockCut_dist_comm] <;> tauto
+    ext x <;> (simp [blockCutPoint, blockCutLabels, blockCut_dist_shift,
+      blockCut_dist_comm]; tauto)
 
 /-- To exclude one label the parity constraints are exact, not heuristic. -/
 theorem blockCut_forbidden_iff (u v t : ℤ × ℤ) (s r : Bool) (L : ℤ) :
@@ -42,7 +42,7 @@ theorem blockCut_forbidden_iff (u v t : ℤ × ℤ) (s r : Bool) (L : ℤ) :
       (L = blockCutDist u v → s = r) ∧
       ((L = blockCutDist (blockCutShift u t) v ∨
         L = blockCutDist u (blockCutShift v t)) → s ≠ r) := by
-  by_cases hs : s = r <;> simp [blockCutLabels, hs] <;> tauto
+  by_cases hs : s = r <;> simp [blockCutLabels, hs]
 
 theorem blockCut_unavoidable (u v t : ℤ × ℤ) (s r : Bool) (L : ℤ)
     (h : L = blockCutDist u v)
