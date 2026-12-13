@@ -1,0 +1,9 @@
+# Bidegree orthogonality native acceptance and integrated comparison
+
+2026-12-13 UTC. Source-bound run [49074679242](https://github.com/tharunekam/math-work/actions/runs/49074679242/job/150955830528) on cba820f44938cceedbf2abf62d7f0d5e44c533e3 passed all 138 modules and 344 commands. Both W863HodgeBidegreeOrthogonality.diagonal_left and W863HodgeBidegreeOrthogonality.diagonal_right audited exactly [propext, Classical.choice, Quot.sound]. All 137 prior pass records match. The actual ZIP digest and CRC were verified and parsed. No repeat theorem credit. Receipt: research/lefttosolve/wp-hodge-conjecture/receipts/49074679242/native-receipt.json.
+
+The new candidate combines the two cross-type vanishing results with the full-pairing detection lemma in one conditional comparison. For component spaces P(p,q), Q(r,s), a nonzero pairing requires p+r=d and q+s=d. Thus P(a,a) annihilates the off-diagonal span of Q and the off-diagonal span of P annihilates Q(b,b). Given the respective decompositions, nondegeneracy of B, inclusion of the off-diagonal test span in the registered test span, and equality of B(x,u) with actual rational homology evaluation, the registered diagonal condition implies x belongs to P(a,a). This removes separate cross-type assumptions in the assembled interface. It does not construct the actual Hodge decomposition or the geometric pairing, nor prove period comparison, singular support or divisor realization.
+
+Candidate W863HodgeBidegreeComparison.mem_diagonal_type_of_bidegree has no native verdict. No change to strict compiler settings or stock checker.
+
+W390 signed landing record and worker record agree; fresh canonical read returned 429. H2 stock verdict remains accepted; canonical lookup returned 429 and direct site reads were inaccessible. No duplicate filing, no new cash target, no conflation of five- and six-path census baselines.
