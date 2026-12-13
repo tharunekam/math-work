@@ -287,3 +287,66 @@ theorem tied_quadratic_ratio {t h i j : ℝ} (ht : 0 < t) (hij : j^2 < i^2) :
   nlinarith only [hh]
 
 end W57.CoreMidpoint
+
+
+/-! Abstract interfaces for STRESS-CONVEX-PROJECTION-COVER.md.
+The projection variational hypotheses and equilibrium weights are inputs,
+not new assertions of geometric stress existence. -/
+namespace W57.ConvexProjection
+
+open scoped BigOperators
+
+/-- The two nearest-point variational inequalities imply firm monotonicity
+in planar coordinates. -/
+theorem projection_monotonicity {x₁ x₂ y₁ y₂ p₁ p₂ q₁ q₂ : ℝ}
+    (hx : (x₁-p₁)*(q₁-p₁)+(x₂-p₂)*(q₂-p₂) ≤ 0)
+    (hy : (y₁-q₁)*(p₁-q₁)+(y₂-q₂)*(p₂-q₂) ≤ 0) :
+    (p₁-q₁)^2+(p₂-q₂)^2 ≤
+      (x₁-y₁)*(p₁-q₁)+(x₂-y₂)*(p₂-q₂) := by
+  nlinarith only [hx, hy]
+
+/-- If the nonnegative contact rates equal one on a family H, equilibrium
+bounds that family's weight by the uniform upper bound on diameter rates. -/
+theorem stress_capacity {E F : Type*} (es h : Finset E) (fs : Finset F)
+    (α a : E → ℝ) (β b : F → ℝ) (c : ℝ)
+    (hsub : h ⊆ es)
+    (ha : ∀ e ∈ es, 0 ≤ α e) (hr : ∀ e ∈ es, 0 ≤ a e)
+    (hone : ∀ e ∈ h, a e = 1)
+    (hb : ∀ f ∈ fs, 0 ≤ β f) (hupper : ∀ f ∈ fs, b f ≤ c)
+    (hnorm : ∑ f ∈ fs, β f = 1)
+    (heq : (∑ e ∈ es, α e * a e) = ∑ f ∈ fs, β f * b f) :
+    (∑ e ∈ h, α e) ≤ c := by
+  classical
+  calc
+    (∑ e ∈ h, α e) = ∑ e ∈ h, α e * a e := by
+      apply Finset.sum_congr rfl
+      intro e he
+      rw [hone e he, mul_one]
+    _ ≤ ∑ e ∈ es, α e * a e :=
+      Finset.sum_le_sum_of_subset_of_nonneg hsub
+        (fun e he _ => mul_nonneg (ha e he) (hr e he))
+    _ = ∑ f ∈ fs, β f * b f := heq
+    _ ≤ ∑ f ∈ fs, β f * c :=
+      Finset.sum_le_sum (fun f hf => mul_le_mul_of_nonneg_left (hupper f hf) (hb f hf))
+    _ = c := by rw [← Finset.sum_mul, hnorm, one_mul]
+
+/-- Summing nonnegative projection tests over a finite cover gives a
+unit-rate lower bound whenever one covering term has rate one. -/
+theorem cover_contact_rate {I : Type*} (s : Finset I) (a : I → ℝ)
+    (ha : ∀ i ∈ s, 0 ≤ a i) {i : I} (hi : i ∈ s) (he : a i = 1) :
+    1 ≤ ∑ j ∈ s, a j := by
+  classical
+  rw [← he]
+  exact Finset.single_le_sum (fun j hj => ha j hj) hi
+
+/-- A uniform strict projection-rate gap can dominate a tied second-order
+offset by scaling the correction. -/
+theorem cover_second_order {M γ a b h k : ℝ}
+    (hM : 0 ≤ M) (ha : 1 ≤ a) (hb : b ≤ 1 - γ)
+    (hgap : k-h < 2*M*γ) :
+    k+2*M*b < h+2*M*a := by
+  have hab : γ ≤ a-b := by linarith
+  have hscale := mul_le_mul_of_nonneg_left hab (by positivity : 0 ≤ 2*M)
+  nlinarith only [hscale, hgap]
+
+end W57.ConvexProjection
