@@ -17,7 +17,7 @@ If A is an original global diameter optimizer, translated unit triangular-lattic
 The joint charge, rather than separate bounds on b and S, is critical below.
 
 ## 2. Hitting only the triangles that survive the low-denominator edge charge
-Assume A has no exact unit equilateral triangle. Take a real cutoff Q>=1. Define G_Q on the original vertices to contain precisely H-edges whose squared length is irrational or rational with reduced positive denominator >Q. All its edges are strictly nonunit. Let m be its MAXIMUM matching cardinality.
+Assume A has no exact unit equilateral triangle. Take a real cutoff Q>=1. Define G_Q on the original vertices to contain precisely H-edges with BOTH endpoints good whose squared length is irrational or rational with reduced positive denominator >Q. All its edges are strictly nonunit. Let m be its MAXIMUM matching cardinality.
 
 There are at least 2n-6b triangles of H with all three vertices good: count the six good-center incidences per good vertex and discard at most 12b good incidences on triangles containing a nongood vertex. (Each nongood vertex is incident to at most six triangles; each such triangle has at most two good incidences per nongood incidence.)
 
@@ -47,10 +47,10 @@ Take D>=240000 and eps=200/D. Then eps<=1/1200, L=1+2400/D. For every Q>=D/14, Q
 - Q=D/9: (1000/1287)(1+1/240000)<11/14, hence m>n/14.
 - Q=3D/25: (120/143)(1+1/240000)<16/19, hence m>n/19.
 
-These are separate maximum matchings for the indicated cutoff, not one matching claimed to have all four cardinalities. Each edge is in (1,1+2400/D] and its squared length is irrational or has reduced denominator strictly greater than the indicated Q. At each cutoff, deleting at most the floor of the stated matching lower bound in sites cannot remove every such edge. Thus each gives a conditional exact ORIGINAL triangle criterion in terms of an arithmetic exception-site budget. The narrow-window Lean 4.36 result with tolerance 8/D remains separate, and has a much smaller diameter cutoff.
+These are separate maximum matchings for the indicated cutoff, not one matching claimed to have all four cardinalities. Each edge is in the narrower window (1,1+200/D], since both endpoints are good and its squared length is irrational or has reduced denominator strictly greater than the indicated Q. At each cutoff, deleting at most the floor of the stated matching lower bound in sites cannot remove every such edge. Thus each gives a conditional exact ORIGINAL triangle criterion in terms of an arithmetic exception-site budget. The narrow-window Lean 4.36 result with tolerance 8/D remains separate, and has a much smaller diameter cutoff.
 
 ## 5. True strict shortening from a small bad-arithmetic matching
-Let A be any triangle-free one-separated n-site configuration with D>=240000. Define H and eps as in section 4. If m(G_{D/10})<=n/12, then (4) yields
+Let A be any triangle-free one-separated n-site configuration with D>=240000. Define H, eps, and the good-good bad-arithmetic graph G_Q as in sections 2 and 4. If m(G_{D/10})<=n/12, then (4) yields
 
     n(a0 + (429/200)/D) <= pi(D+2r)^2/4.
 
