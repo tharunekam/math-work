@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "G26 designated label w9061569-erdos552-lattice-20261207t0101z verified live at operations revision 6772; registry checkpoint eecdc0983e22f2dc28efc8271a131911f2b41a30, expiry 2026-12-13T21:13:59.184364Z. Base worker HEAD dfde510b87792507d80bd3025ae14b1018849f96. Use expected-SHA guard and stock heartbeat only.",
+  "coordination": "G26 designated label w9061569-erdos552-lattice-20261207t0101z confirmed live at operations revision 6780, checkpoint 21380cd8b27668a746769d63643e86e5fced7a39, expiry 2026-12-13T21:22:03.836123Z. Worker base e8378164069ed0cf1e1b06a99d7e52a0df5d9f9c. Guarded integration and stock planner heartbeat required.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4216,6 +4216,56 @@
         "local_archive_blob_match": true
       },
       "limitations": "Seven finite auxiliary declarations kernel verified; full asymptotic proofs mathematical. No explicit degree threshold, external novelty certification or unrestricted forbidden orders. Small control graphs overlap first audit. Parallel helper agents unavailable."
+    },
+    "g26_even_trace_offset": {
+      "proof": "fe4b429cfcba43ff64703098192572a6f41f2411",
+      "path": "even_trace_offset.md",
+      "scope": "All fixed offsets j, N=(d+j)^2+floor((d+j)/2)+eta. Uniform degree surplus mean alpha<=j+1/2+O_j(d^(-1/2)) from centered squared neighborhood budget and integer jump. Any finite list of fixed quadratic factors X²-tX+B-d with nonnegative traces has liminf r/d>=1/(2sigma²), sigma=2j+3/2 (regular 1/sigma); positive traces force r=Omega(d^(3/2)); min abs trace>sqrt(sigma) forces linear proportion, general positive-negative mirror bound. Exact Perron centering correction to tr(AQ²)/(Nd) is +v+o(1), v=degree surplus variance, not negligible in irregular case. General two-factor local triangle fraction restriction and retained-edge gap at every offset, including negative Q diagonals. For t=0,-T, offsets B,C, gap Delta=T(sigma-alpha-1+B)-tau²+(2-B-C-2alpha)tau/T+(2/T-1)v, tau=sigma-2alpha. At nearest bands d=h²+ell, ell>=1, roots ±h,h-a,-h-a, T=2a, r/sqrt(d) liminf >= [min(9(T-2)/8,(7T-4)/8)+(ell-1)(T-3/T)]/[sigma² sqrt(1+sigma)]. Positive for ell>=1,a>=2 or ell>=2,a>=1; ell=1,a=1 forces alpha->0 if r=o(sqrt(d)). Exact-square regular T>=18 excluded for sub-sqrt(d) r. All fixed j and ell>=1,T>=8(j+1), bound (3j²+(15/2)j+17/4)/[sigma² sqrt(1+sigma)]. No universal forbidden orders.",
+      "lean": {
+        "module": "EvenTraceOffset.lean",
+        "source_commit": "28c3bf7ce32347091ea669d48dfcc2437a19014f",
+        "source_blob": "6e2023f9484ae17ad9655b547a7e8e5d1befbf3c",
+        "sha256": "952780565390fd4b9edde01c8d75fa9f001b93e93e23102ab268b30daf968f46",
+        "run": 49161722716,
+        "job": 151231944165,
+        "exit_code": 0,
+        "declarations": 10,
+        "receipt": "0ece8ab54798926948d1c8f427b2179420e8b926",
+        "receipt_path": "verification/g26/even-trace-offset-receipts.json",
+        "historical_G16_declarations_revalidated": 10,
+        "notes": "First pinned checker passed, actual log receipt and immutable/current blobs checked."
+      },
+      "audit": {
+        "source_commit": "84ffe55735fc96102832242b85aa32b8d2d038b4",
+        "result_commit": "ec3d74857f1ecc97b409f83ca64df64c8f653e09",
+        "source_blob": "e039da4ea0c280b7fb2e0541cdb51ed2cfeb47b8",
+        "result_blob": "13f2c15e39c6d7070f577ba01c855e9d96813f78",
+        "source_sha256": "65752d311df166eb3b32ff075e42ed9f7b70873517b15fad422bbdd2563f9a2e",
+        "result_sha256": "87b1a58d80cb9a0dc63ed6a7b2c8b9753eb3622a75e92db14686f0f9ccc0abd5",
+        "graphs": 190,
+        "irregular": 129,
+        "wide_surplus": 108,
+        "nearest_band": 11,
+        "row_checks": 7184,
+        "trace_checks": 950,
+        "retained_edge_checks": 3664,
+        "negative_diagonal_edge_checks": 1542,
+        "exact_centered_norm_checks": 190,
+        "matrix_quartics": 1140,
+        "quartic_diagonal_checks": 10776,
+        "actual_perron_ledgers": 7,
+        "scalar_perron_ledgers": 25,
+        "degree_penalties": 8316,
+        "strict_degree_penalties": 8252,
+        "mirror_checks": 3888,
+        "shifted_chord_checks": 6560,
+        "shifted_positive_checks": 4879,
+        "higher_offset_checks": 23370,
+        "repeat_byte_identical": true,
+        "archive_blob_match": true,
+        "notes": "Graph execution counts repeat some reference degrees; actual rational Perron star controls, not large near-band realizations."
+      },
+      "limitations": "Full spectral theorem and asymptotic argument mathematical, ten supporting finite scalar declarations Lean kernel accepted. No explicit universal degree threshold, unrestricted root or comprehensive novelty certification. Independent helpers unavailable."
     }
   },
   "results": [
@@ -4781,7 +4831,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Attack general {-1,T} fixed offsets with Delta<=0, even traces, unbalanced/varying quartic factors, higher fixed order offsets and unrestricted regular/irregular min-degree Ramsey root. Do not replay bounded-r or fixed balanced shift exclusions. Use actual graph conditions, pinned verification, and guarded live lease.",
+  "next_action": "Attack ell=0 small negative-even shifts and ell=1,a=1 regular/small-surplus survivor, general {-1,T} offsets with nonpositive edge gap, other sign and varying factors, and unrestricted minimum-degree root. Apply refined Perron correction and local triangle class constraints at higher offsets. Do not replay G16 private pairs or earlier bounded-r exclusions. Follow live ownership and pinned checker.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5091,17 +5141,18 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Exact edge-retained quartic and odd-trace orientation bounds for actual nearest-band graphs; all distinct fixed balanced integer shift pairs at pronic degree require at least square-root exceptional spectral multiplicity.",
+  "current_scope": "Fixed-offset nonnegative trace orientations, refined irregular Perron variance correction and negative-even shifted-square family; no unrestricted forbidden orders.",
   "most_recent_pinned_check": {
-    "run": 49155416216,
-    "job": 151211694972,
-    "source": "regular/FixedTraceOrientation.lean",
-    "declarations": 7,
+    "module": "EvenTraceOffset.lean",
+    "run": 49161722716,
+    "job": 151231944165,
+    "source_sha256": "952780565390fd4b9edde01c8d75fa9f001b93e93e23102ab268b30daf968f46",
+    "declarations": 10,
     "exit_code": 0,
-    "source_sha256": "55322d5078632e6a2ce1a2f4cd35288f50b7a2c57722a5f7779072dc6f3b7c22"
+    "receipt": "0ece8ab54798926948d1c8f427b2179420e8b926"
   },
   "publication_reconciliation_latest": {
-    "root": "Fresh public exact statement open; canonical proof path 404; upstream search found reductions/descendants but no exact root.",
+    "root": "Public exact statement freshly open; current canonical root file read rate-limited (prior root absent). No claim of current canonical 404.",
     "w103": {
       "pr": 328,
       "merged": true,
@@ -5115,14 +5166,14 @@
         "path": "proofs/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.lean",
         "credit": "tharunekam",
         "sha256_from_landing": "ca079907f2ed2d54ebbbc414b89d121cd55799f731f2acb5c349c1cdeaefe1ae",
-        "scope": "Landing metadata observed; no new filing or fresh canonical byte claim."
+        "scope": "Immutable landing metadata rechecked; fresh canonical byte read rate-limited. No duplicate filing."
       }
     },
     "h2_1052": {
       "receipt": 36646,
       "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "immutable_landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
-      "canonical_blob_match": "last verified prior run; fresh canonical read 429",
+      "canonical_blob_match": true,
       "recorded_credit": "tharunekam",
       "immutable_landing_reconfirmed": true
     },
@@ -5131,7 +5182,7 @@
       "replacement_receipt": 50306,
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "immutable_landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
-      "canonical_blob_match": "last verified prior run; fresh canonical read 429",
+      "canonical_blob_match": "fresh read rate-limited; immutable landing metadata reconfirmed",
       "recorded_credit": "Cameron-Lyons",
       "immutable_landing_reconfirmed": true
     },
@@ -5143,7 +5194,7 @@
       "independent_compile": "success",
       "scope": "read-only"
     },
-    "limitation": "H2/H3 immutable landing commit messages reconfirmed receipt and credit; fresh canonical reads rate-limited; signed API endpoints inaccessible. W103 merged. W121 read-only owner compile failure/archive success, independent compile success. No duplicates."
+    "limitation": "Fresh H2 canonical and immutable blobs match; H3/descendant immutable commit receipt and credit reconfirmed, fresh content read 429. W103 PR 328 merged. W121 owner compile failure/archive success, independent compile success, read-only. No duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
