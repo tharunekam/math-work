@@ -165,3 +165,78 @@ theorem hull_shortening_polynomial {D a L R : ℝ}
   linarith
 
 end W57.JointCapTutte
+
+/-! Scalar interfaces for the strict affine-isolation handoff.
+The finite-placement, positive-definite square root, supporting hyperplane,
+and original-core geometric arguments remain separate written mathematics. -/
+
+namespace W57.StrictAffine
+
+theorem normalized_ratio_le_one {t a b : ℝ}
+    (ht : 0 < t) (hden : 0 < 1 + t * a) (hba : b ≤ a) :
+    (1 + t * b) / (1 + t * a) ≤ 1 := by
+  apply (div_le_iff₀ hden).2
+  linarith [mul_le_mul_of_nonneg_left hba (le_of_lt ht)]
+
+theorem normalized_ratio_eq_one {t a b : ℝ}
+    (ht : 0 < t) (hden : 0 < 1 + t * a) :
+    (1 + t * b) / (1 + t * a) = 1 ↔ b = a := by
+  rw [div_eq_iff (ne_of_gt hden)]
+  constructor
+  · intro he
+    have hprod : t * (b - a) = 0 := by linear_combination he
+    exact sub_eq_zero.mp ((mul_eq_zero.mp hprod).resolve_left (ne_of_gt ht))
+  · intro hb
+    subst b
+    ring
+
+/-- A nonconstant real affine line has at most two parameters on the unit circle. -/
+theorem line_circle_three_parameters {x y u v s t w : ℝ}
+    (hd : 0 < u^2 + v^2)
+    (hs : (x+s*u)^2 + (y+s*v)^2 = 1)
+    (ht : (x+t*u)^2 + (y+t*v)^2 = 1)
+    (hw : (x+w*u)^2 + (y+w*v)^2 = 1) :
+    s = t ∨ s = w ∨ t = w := by
+  by_cases hst : s = t
+  · exact Or.inl hst
+  by_cases hsw : s = w
+  · exact Or.inr (Or.inl hsw)
+  have e1 : (s-t)*((u^2+v^2)*(s+t)+2*(x*u+y*v)) = 0 := by
+    linear_combination hs - ht
+  have e2 : (s-w)*((u^2+v^2)*(s+w)+2*(x*u+y*v)) = 0 := by
+    linear_combination hs - hw
+  have h1 := (mul_eq_zero.mp e1).resolve_left (sub_ne_zero.mpr hst)
+  have h2 := (mul_eq_zero.mp e2).resolve_left (sub_ne_zero.mpr hsw)
+  have e3 : (t-w)*(u^2+v^2) = 0 := by linear_combination h1 - h2
+  exact Or.inr (Or.inr (sub_eq_zero.mp ((mul_eq_zero.mp e3).resolve_right (ne_of_gt hd))))
+
+/-- The normalized squared diameter grows at least linearly in eigenvalue anisotropy
+when the strict directional margin and the extremal-distance estimate are supplied. -/
+theorem affine_ratio_growth {m M D hi lo eta : ℝ}
+    (hm : 0 < m) (hhi : 0 < hi) (hmhi : m ≤ hi)
+    (hlo : lo ≤ hi) (heta : 0 ≤ eta)
+    (hmax : D^2 * (m + ((hi-lo)/2)*eta) ≤ M) :
+    D^2 * (1 + eta/2 * (1-lo/hi)) ≤ M/m := by
+  let c : ℝ := D^2 * ((hi-lo)/2)*eta
+  have hgap : 0 ≤ hi-lo := sub_nonneg.mpr hlo
+  have hc : 0 ≤ c := by
+    dsimp [c]
+    positivity
+  have hdiv : c/hi ≤ c/m :=
+    (div_le_div_iff₀ hhi hm).2 (mul_le_mul_of_nonneg_left hmhi hc)
+  have hsum : D^2*m+c ≤ M := by
+    dsimp [c]
+    nlinarith only [hmax]
+  calc
+    D^2 * (1 + eta/2 * (1-lo/hi)) = D^2 + c/hi := by
+      dsimp [c]
+      field_simp [ne_of_gt hhi] <;> ring
+    _ ≤ D^2 + c/m := add_le_add_left hdiv _
+    _ ≤ M/m := by
+      apply (le_div_iff₀ hm).2
+      calc
+        (D^2 + c/m)*m = D^2*m+c := by
+          field_simp [ne_of_gt hm] <;> ring
+        _ ≤ M := hsum
+
+end W57.StrictAffine
