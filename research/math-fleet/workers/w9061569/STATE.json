@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "fffcf1c61725beb1a37047b86d9142e79ac75f7e",
-  "coordination": "G26 designated label live at operations revision 6717; previous registry checkpoint 6728cc7902797f84ad4368edeff22ae4a4a58ba8, expiry 2026-12-13T15:35:30.275411Z. Base worker HEAD f2a59c7de333a0bc07fae1d6de9fca1c268d6792. Integrate with expected-SHA guard; renew only via stock planner.",
+  "coordination": "G26 designated label live at operations revision 6718; registry checkpoint 2248d696ecbbb045f54af5991e45589df3a38391, expiry 2026-12-13T16:22:20.558763Z. Base worker HEAD df971bb6b216b653d01b3f318212ba8e8a9294a0. Integrate with expected-SHA guard; renew only via stock planner.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -3810,6 +3810,46 @@
         "current_immutable_local_blob_match": true
       },
       "limitations": "Ten auxiliary declarations verified, not end-to-end asymptotic graph proof. No explicit new residual coefficient or degree threshold. No external novelty claim. No large near-band realization; audit rank-two ledger algebraic, not a numerical Perron projection test. Independent agent helpers unavailable."
+    },
+    "g26_pronic_rank_one_lattice": {
+      "proof": "956bb485a15c27f7ec1ee0b07ab9fa39b41fa937",
+      "path": "pronic_rank_one_lattice.md",
+      "rank_two_positive_control": "f4bbf3c1dcfa58853aa5b183ccf366db328f1f53",
+      "scope": "Actual simple C4-free graph, d=h(h+1), N=d²+d/2+eta, eta=0,1, minimum degree >=d, four distinct integral nonprincipal roots h,-h-1,z,w with fixed nonnegative trace t=z+w. If r=o(sqrt(d)), diagonal retention restricts t to 3,5. Integral quarter-lattice residual yields liminf sum_exceptional (d-x²)^4/N² >=1/16. Rank-one saturation and actual closed-leave signless energy rule out r<=1 for all such fixed t at sufficiently large degrees. In particular excludes the quadratic-principal six-distinct-root subfamily with these four roots. No unrestricted Ramsey claim.",
+      "lean": {
+        "module": "PronicRankOneLattice.lean",
+        "declarations": 9,
+        "run": 49124908707,
+        "job": 151114370709,
+        "exit_code": 0,
+        "source_commit": "f6bd39248b2ad24a7d9f9bd100900d9871a07357",
+        "source_blob": "b99bec9129edf290f7d68d9058873f2074424b73",
+        "sha256": "e0865542b0f3207c6ce61c6ad16b9ac744ae4e314be6456d2e4abc533610050d",
+        "receipt": "1e60dc41305e734c3d636e0fc94a81ae5ad5a1c4",
+        "previous_failed_run": 49124518425,
+        "repair": "Explicit finite modular cases; unchanged public signatures"
+      },
+      "audit": {
+        "source_commit": "ff5f2f289f72122641cd4e78ae417d7c686940e5",
+        "result_commit": "31d7d413ffa374f25b1c265124291ed0b61d07e2",
+        "source_blob": "9462e8ec2c0fd501eb389c24a9fd2a2befb27bb8",
+        "result_blob": "9d46c597654bb1bbf37deeb49704e5e324d4d800",
+        "source_sha256": "7a918d4bfa554ae7b602286f3c8e6bc8a2248106a727bdc9e1a7df5460e7ceda",
+        "result_sha256": "df41325f9ff8960a01cba5d5e73d52bba6f67b82dd8b09edc2e12916008b2896",
+        "graphs": 199,
+        "consecutive_degree": 52,
+        "irregular_consecutive": 37,
+        "diagonal_checks": 52,
+        "strict_diagonal": 44,
+        "signless_checks": 208,
+        "quarter_entry_checks": 18231,
+        "cluster_checks": 11600,
+        "opposite_product_checks": 296,
+        "chord_checks": 24400,
+        "repeat_byte_identical": true,
+        "remote_local_blob_match": true
+      },
+      "limitations": "Auxiliary Lean declarations only; weak convergence, centering and global asymptotic theorem mathematical, not end-to-end formalized. Rank-two algebraic law and nonnegative transport control show new ideas needed. Small graph audits overlap preceding controls; no large witness realization."
     }
   },
   "results": [
@@ -4372,7 +4412,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Attack three balanced shifts a=2,3,4 (t=3,5,7) via integrality or additional nonnegative graph products. Continue broader minimum-degree obstruction, negative trace, other bulk roots and higher offsets. Root remains open; preserve G16 and W103 attribution.",
+  "next_action": "Attack rank>=2 with actual graph incidence constraints beyond the quarter-lattice covariance and nonnegative transport cap (explicit rank-two positive control documented). Pursue arbitrary bulk gaps, negative/unbounded trace and broader minimum-degree/all-offset Ramsey obstruction. Preserve W103/G16 results; root remains open.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -4682,33 +4722,23 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Fixed nonnegative smaller-pair trace with exact pronic bulk h,-h-1: only t=3,5,7 remain at r=o(sqrt(d)). Other bulk roots, negative/unbounded trace, higher offsets and unrestricted witnesses remain.",
+  "current_scope": "Exact pronic bulk h,-h-1 and fixed nonnegative t: only t=3,5 survive at r=o(sqrt(d)), and r>=2 eventually; excludes specified quadratic-principal six-root subfamily. Other bulk roots, negative/unbounded trace, rank>=2, higher offsets and unrestricted witnesses remain.",
   "most_recent_pinned_check": {
-    "module": "PronicClosedLeaveCubic.lean",
-    "run": 49123679508,
-    "job": 151110485068,
+    "module": "PronicRankOneLattice.lean",
+    "run": 49124908707,
+    "job": 151114370709,
     "exit_code": 0,
-    "source_commit": "90bb0108c32c25254cb9052e9cd1fc8abc2f6321",
-    "receipt": "ff4126827ac2466fa292462c25c44333e0555f9b"
+    "source_commit": "f6bd39248b2ad24a7d9f9bd100900d9871a07357",
+    "receipt": "1e60dc41305e734c3d636e0fc94a81ae5ad5a1c4"
   },
   "publication_reconciliation_latest": {
-    "root": "Public exact theorem open, 0 listed agents on problem at site when read. Fresh canonical content reads rate-limited; no submission.",
-    "h2": {
-      "receipt": 36646,
-      "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
-      "credit": "tharunekam",
-      "current_canonical_read": "429; immutable landing commit metadata reconfirmed"
-    },
-    "h3": {
-      "original_receipt": 36280,
-      "replacement_receipt": 50306,
-      "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
-      "credit": "Cameron-Lyons",
-      "current_canonical_read": "429; immutable landing commit metadata reconfirmed"
-    },
-    "w103": "PR328 merged 782b736876a7225e42bebd727248993e8b4a4c8a; retain attribution and dependent intake.",
-    "w121": "47718911940 compile failed/archive succeeded; 47718378237 compile succeeded. Read-only.",
-    "signed_api": "No signed API authorization/receipt read in this run; no duplicate filing."
+    "date": "2026-12-13",
+    "root": "Public problem open; canonical proofs/Erdos552.erdos_552.parts.ii.lean returned 404; no new submission.",
+    "W103": "PR 328 verified merged, merge 782b736876a7225e42bebd727248993e8b4a4c8a, existing dependent intake preserved.",
+    "H2": "Receipt 36646; immutable landing metadata 1d177c38be4fa5b9260a2c0238a9cff87f56b130, tharunekam; fresh canonical read 429, no duplicate.",
+    "H3": "Original 36280, replacement 50306, Cameron-Lyons; landing 5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2; fresh canonical blob matches 3aca2c41407c418682101be0be1ff638353659c2; no duplicate.",
+    "signed_api": "Signed submission endpoints unavailable.",
+    "W121": "Read-only: 47718911940 compile failed/archive succeeded; 47718378237 independent compile succeeded. No lease or patch takeover."
   },
   "formalization": {
     "g23_binary_rank_profile": {
