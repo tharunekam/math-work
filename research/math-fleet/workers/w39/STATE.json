@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261213t1406z",
+  "run_id": "w39-recovery-20261213t1513z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-13T14:16:03Z",
+  "updated_at": "2026-12-13T15:16:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 77,
-  "operations_claim_commit": "5bd172c88e48cc3d0aa470c7cf2bee505bff634b",
+  "operations_generation": 78,
+  "operations_claim_commit": "ae4bc648e86915cbb6c0985eb9956d3334eaa6c2",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Full target unresolved. Independently audit inherited analytic inputs and explore random suffix stability for disjoint congruence filters. Untested contiguous frontier 50014440988673. No upstream filing.",
+  "next_action": "Full target unresolved. Continue disjoint exact census at 50014440988673 and independent analytic audit; common suffix maximal variance deduction recorded.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation77-random-suffix/README.md",
+  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation78-common-suffix/README.md",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -9642,5 +9642,50 @@
     "root_proved": false,
     "lean_checked": false,
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation77-exact-census/RECEIPT.json"
+  },
+  "generation78_common_suffix": {
+    "generation": 78,
+    "run_id": "w39-recovery-20261213t1513z",
+    "claim_commit": "ae4bc648e86915cbb6c0985eb9956d3334eaa6c2",
+    "parent": "162b547d427f948e9517b20f3fa7c246b2780adb",
+    "planner_run": 49126351795,
+    "planner_job": 151118898888,
+    "planner_proposal_sha256": "690ec4cc46f359f39e2c406476501afe71e9f67babc3116196d406fa79025031",
+    "scope": "Joint common suffix digit vectors for K independently good early classes; maximal mass guard at all suffix prefixes",
+    "status": "written deduction; exact finite regression passed; not Lean or independently reviewed",
+    "theorem": "failure fraction <=96 K L when A_0<=2 eta^2, eta<=1/8, 4 K L<=eta^2; L=sum b_q/q; K<=q/2",
+    "application": "K<=B*^(1/8), failure O(K S (log B*)^(3/2) B*^(-1/4))",
+    "source_blob": "2a464e8a0fc2938a53bbd7b8109603b0c136a8f3",
+    "result_blob": "6ba9ddf9b5b01907f876a24570e89b6f79fd5087",
+    "regression": {
+      "scenarios": 15,
+      "families": 30,
+      "nodes": 919,
+      "family_nodes": 1728,
+      "children": 10601,
+      "direct_entry_checks": 442675,
+      "drift_identities": 1728,
+      "variance_bounds": 1728,
+      "zero_mean_checks": 1728,
+      "zero_mass_nodes": 51,
+      "duplicate_forbidden_nodes": 218,
+      "crt_checks": 10601
+    },
+    "ecpp": {
+      "run": 47459347080,
+      "job": 145491690891,
+      "ten_jobs_success": true,
+      "eight_shard_artifacts_present": true,
+      "final_artifact_sha256": "68e67f6cf371cb70e4816e0aa987419ca45166565800587f90a83313a00d4f39",
+      "registered_concrete_positivity": true
+    },
+    "limitations": [
+      "Inherited analytical input not independently reviewed; finite regression tests algebra, not prime-distribution estimates.",
+      "No simultaneous primality across distinct protected shifts; no all-Catalan statement.",
+      "No Lean check of new deduction."
+    ],
+    "root_proved": false,
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation78-common-suffix/RECEIPT.json",
+    "proof_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation78-common-suffix/README.md"
   }
 }
