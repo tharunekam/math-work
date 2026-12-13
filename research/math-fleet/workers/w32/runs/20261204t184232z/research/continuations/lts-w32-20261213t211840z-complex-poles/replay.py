@@ -6,6 +6,7 @@ from sympy import isprime, sqrt_mod
 def mul(u,v):
     a,b=u; c,d=v
     return a*c-b*d,a*d+b*c
+
 def plus(u,v): return u[0]+v[0],u[1]+v[1]
 def minus(u,v): return u[0]-v[0],u[1]-v[1]
 def conjugate(u): return u[0],-u[1]
