@@ -48,3 +48,25 @@ But Q=I+L0 with L0 the nonnegative leave adjacency matrix, and tr L0³>=0, tr L0
 whose normalized limit is 9/2. Contradiction.
 
 The new conclusion is a regular-graph obstruction, not a claim about irregular graphs where subtracting the uniform J projector from P(A) would be invalid. The graph proof uses a fixed bound on r; the asymptotic theorem is not end-to-end formalized. The accompanying Lean source checks polynomial identities, residue and limiting scalar contradictions. No explicit degree threshold or external novelty claim.
+
+## Explicit (conservative) finite threshold for the balanced family
+
+The above balanced-shift theorem in fact holds whenever d>=10^12. This threshold does not apply to the preceding reduction from arbitrary fixed nonnegative trace to a=2,3, which remains asymptotic.
+
+Here are finite estimates with slack, so no unspecified convergence rate is needed. Write epsilon as above; for a=2,3 and eta=0,1 the numerator has absolute value <=24d, hence |epsilon|<=24/d. For d>=10^12 we have s/d<=1.501, |g|<=2d, |x|<=2 sqrt(d) for every nonprincipal x. Expanding
+    P(x)-g²=2(a-1)gx-a(a-1)g-(2a-1)x²+a(a-1)x
+shows |P(x)-g²|<=16 d^(3/2)+32d+12 sqrt(d)<=60 d^(3/2).
+If r<=3, the trace norm error between R and its PSD replacement is <=60r d^(3/2). Since N>=d², its diagonal absolute sum divided by N is <=60r/sqrt(d)<=0.00018.
+
+Let ell_i=R_ii+epsilon. In any selected residue case L is the least positive representative (15/4, 27/4, or 31/4); all negative ell_i are <=-1/4. Therefore the pointwise inequality ell_i >= L-32 max(0,-ell_i) holds (for negative ell_i it is equivalent to 31(-ell_i)>=L). The mean negative part of ell_i is at most 60r/sqrt(d)+24/d. Consequently
+    tr R/N >= L-32*(60r/sqrt(d)+24/d)-24/d > L-0.01.
+Also tr R/N <= 2.26 r+0.00018 because (s/d)²<2.26, N>=d², and the trace error is as above. For a=3, L=27/4 and r<=2 or L=31/4 and r<=3 give immediate contradictions.
+
+For a=2 with r<=2, the previous trace lower bound and trace error give
+    sum_exceptional (g/d)² > 15/4-0.01-0.00018 > 3.73.
+Each square is <2.26, so there must be exactly two exceptional modes and each square is >1.47; since g/d<=1, both ratios are less than -1. Their summed cubes are < -3.73. From tr R/N<4.53 and the exact diagonal formula,
+    2T/N=d/2+eta-4-1/4-epsilon-tr R/N >= d/2-9.
+Thus T/d³ >= 1/4-4.5/d >=0.24. The exact remainder H obeys |H(x)|<=160d² when |x|<=2 sqrt(d): the five absolute contributions are bounded by 7d²,10d,80d^(3/2),28d²+4d,8d^(3/2)+20 sqrt(d). It follows from the exact trace ledger that
+    tr Q³/d³ <= 1.501³ -11 -10*0.24 +17 -3.73 +320/d < 3.3.
+Yet tr Q³/d³ >= (N/d²)*(3s/d-2/d) >= 4.5-2/d >4.49.
+This gives the claimed finite threshold. All displayed terminating decimals are exact rationals. No estimate here asserts anything about unrestricted spectral cardinality.
