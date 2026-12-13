@@ -1020,3 +1020,8 @@ Official run 49095233563, job 151020606701, failed at line 33 column 46: unreach
 ## December 13 exact directed shared-blocker relative multiplier
 
 [Proof](computations/higher-rank-link-extension/occupancy-selected-clock-exact-relative-20261213.md), [replay](computations/higher-rank-link-extension/occupancy-selected-clock-exact-relative-20261213.js), [receipt](computations/higher-rank-link-extension/occupancy-selected-clock-exact-relative-20261213-receipt.json). All-rank directed cross inequality gives exact rational pair gain instead of finite geometric truncation; zero endpoints handled separately. d(20,14) >= 999165554031112861604290063654/10^30 (gain 14352633032761/10^30); d(19,14) >= 997680192473585146490794058897/10^30 (gain 27363131507262/10^30). Exact regression {"checks":33648,"strict":20349,"endpoints":36}. One replay, inherited repair numerator and fixed construction. Root IN_PROGRESS; no solution PR.
+
+
+## December 13 first-unequal repair native success and exact-relative arithmetic request
+
+[Authenticated receipt](verification/receipts/hosted-49100448801-first-unequal-repair-success-20261213.json): official run 49100448801, job 151037099017, artifact 16669569766. Actual ZIP/API/upload digest, nested archive, olean, archived request Git identity, source SHA256 and Git blob independently matched. Six exact clean named audits, zero compiler/audit exits, no diagnostics. Nine historical job logs retrieved and five repaired source identities checked; no fresh historical core recount. [New request](verification/requests/occupancy-selected-clock-exact-relative-20261213.json) pins five arithmetic declarations. No additional kernel credit until native checked; root IN_PROGRESS.
