@@ -3119,6 +3119,65 @@
         "immutable_current_match": true,
         "limitations": "No actual full d-support or repeated-hole near-band graph found in small controls. Grid controls verify boundary injection only."
       }
+    },
+    "g26_two_multiplicity_moments": {
+      "mathematical_proof": "9b6765cb1803bf3c8b1cd370e277a0b97f9d9999",
+      "path": "two_multiplicity_moments.md",
+      "scope": "For each fixed j>=0 and eta in {0,1}, n=(d+j)^2+floor((d+j)/2)+eta. If x=j²+(j-((d+j) mod 2))/2+eta differs from 1, sufficiently large d-regular C4-free graphs with <=6 distinct adjacency eigenvalues cannot have <=2 distinct nonprincipal multiplicity values. Both bands for all odd d and every fixed offset; even d except j=0 upper and j=1 lower. Nearest included bands explicit d>=10^6. Modular elimination makes each group satisfy u=pd+(d-1)t; fourth-moment and integral polynomial remainder exclude all p even, p+q<=5. This is a spectral-family exclusion, not full Ramsey nonexistence. Irregular quadratic principal with single irreducible quartic remaining also excluded by trace.",
+      "lean": {
+        "source": "regular/TwoMultiplicityMoments.lean",
+        "source_commit": "95fe28167ae81fc9ed5436a827c61dd991db8d74",
+        "blob": "0fbd9dcfcdf8208384e2093da5b909eb00efe12a",
+        "sha256": "9f5c1230c05ee9d50fffbc46a6f6d32fbc81c5c2a53604feaa98842078d21ec5",
+        "run": 49080406515,
+        "job": 150973894053,
+        "declarations": 8,
+        "exit_code": 0
+      },
+      "audit": {
+        "source": "regular/two_multiplicity_audit.py",
+        "result": "regular/two_multiplicity_audit.json",
+        "graphs": 116,
+        "regular": 31,
+        "irregular": 85,
+        "exact_two_multiplicity_controls": 17,
+        "nearest_band_controls": 2,
+        "synthetic_ledgers": 3186,
+        "fixed_offset_modular_checks": 8040,
+        "nearest_modular_checks": 15060,
+        "nearest_fourth_checks": 7530,
+        "byte_identical_replays": true,
+        "immutable_source_and_output_match": true
+      },
+      "receipt_commit": "8f6553f8659ea2bcef8bd154a84b48d7fc36f697"
+    },
+    "g26_mixed_quadratic_fifth": {
+      "mathematical_proof": "69d673dec9b348370ae4b73b06215eb672e5e9d0",
+      "path": "mixed_quadratic_fifth.md",
+      "scope": "Actual min-degree graphs at fixed offsets. Two disjoint integral mixed-sign quadratic pairs of multiplicities m,k>=epsilon*n and residual r=o(sqrt(d)) force opposite nonzero traces t,-V, fixed offsets B,C, alpha->j+3/4-tV/2 and 4(VB+tC)=(t+V)(4j-1-4tV), so 4|(t+V)/gcd(t,V), tV>=3. Contradiction at j=0 even for irregular, all fixed j for regular. For j=1 only t,V=1,3 in either order and alpha->1/4. This uses actual graph tr(A R²) lower bound; does not exclude submacroscopic sectors or unrestricted graphs.",
+      "lean": {
+        "source": "regular/MixedQuadraticFifth.lean",
+        "source_commit": "5303e1e9896d7744ad277623e4a8f2e24ee884e2",
+        "blob": "1c6a35aed1b64ae396e5f8bce79076e2405064e7",
+        "sha256": "ff4a2ab1796c80d485f1c57c77b2d343c33b76e5175c5e46ab6c2536ac9aafbc",
+        "run": 49081305993,
+        "job": 150976721258,
+        "declarations": 8,
+        "exit_code": 0
+      },
+      "audit": {
+        "source": "regular/mixed_quadratic_fifth_audit.py",
+        "result": "regular/mixed_quadratic_fifth_audit.json",
+        "graphs": 105,
+        "irregular": 88,
+        "fifth_expansions": 525,
+        "actual_mixed_pair_controls": 8,
+        "integer_congruence_checks": 1960,
+        "one_sided_offset_bounds": 4624,
+        "byte_identical_replays": true,
+        "immutable_source_and_output_match": true
+      },
+      "receipt_commit": "8f6553f8659ea2bcef8bd154a84b48d7fc36f697"
     }
   },
   "results": [
@@ -3162,7 +3221,8 @@
     "Equal-odd-degree leave-one vertices F with disjoint partner set T: commutator and unique codegrees force each marked vertex to neighbor exactly its own partner in T, allowing nontrivial leave stars. Exact variance budget for F, center cost, uniform packing. Upper nearest band even d, N=d²+d/2+1: if at least .49N high leave-one vertices have low partners and d>=10000, at least N/(20d) low vertices have b>.22d. If high mass alpha->1/2 and all but o(N) high vertices have leave degree one, uniformly b_low/d<=b0<1/4 forces almost all leaves to attach to (2+o(1))d exceptional high centers of leave degree and high-neighbor count each (1/4+o(1))d. Total high leave excess >=(1/2-o(1))N; if o(N), profile excluded. Removes reciprocal high pairs by earlier G16 paired_leave_bound.py; W18 commutator attribution preserved. All-low-center limiting p gives (p-b0)^2<=b0(1-3p/2) for b0<p, and at p=1/2 packing center count [1/2,2] times d. Four actual upper-band markings including genuine d=4,n=19 positive control. Seven new Lean auxiliaries accepted on first attempt, ten original receipts revalidated. Full graph extraction and asymptotics mathematical, no universal forbidden orders.",
     "For arbitrary minimum-degree d at n=d²+ad+O(1), triangle edge fraction rho=tr(A³)/(nd), B=2A+I, nonprincipal T1/n→1, T3/(nd)→4+8rho, T5/(nd²)→16+64rho. Signed variance tends to -64rho² after division by nd²; positive rho forces negative NET weight even after exact sign pairs cancel. At even nearest-band d>=144 and tau>=nd/2, W_- >=8n/169, S_- >=8n/(169 sqrt(11d)). Exact regular fifth ledger and two-sector triangle-free obstruction; degree-20 candidate not excluded. Graph extraction and asymptotics mathematical, not end-to-end Lean. No universal forbidden orders.",
     "Full regular nearest-band spectral family excluded: at least six distinct adjacency eigenvalues for all sufficiently large d, with no triangle hypothesis. Finite d>=10^8 general quartic forces every triangle-positive vertex degree q_v>=d-14sqrt d, k in [-4,4], 2mu+3k<=4, and zero-cubic branch impossible. Bulk/outlier algebraic multiplicity split yields exactly six residual profiles; all force nonintegral outlier multiplicity by exact trace A²,A³. 31 new Lean scalar declarations accepted, 10 historical revalidated. Both proofs mathematical graph extraction; no universal root result.",
-    "For all sufficiently large d, irregular C4-free minimum-degree graphs at both nearest-square bands require >=6 distinct adjacency eigenvalues, with arbitrary triangle density and both parities. Uses G25 cubic rank/Perron estimates and quadratic obstruction. Irrational principal degree 2, integral cubic F=f(A) rank 2. Unimodular anchor det -1, F=K yy^T+yz^T+zy^T, K=d+a-1, integer support E={y!=1} and L1 mass O(sqrt(d)); z=Ay-dy. Clean high leave rows supported in E via actual C4-free 2|E| bad-neighbor bound. High triangle saturation excludes even d; odd d forces b=-d,c=-ad, Ae=0 outside E, then a=0 by unmatched low edge. Commuting quotient trace d+1 and remaining eigenvalues 0,+/-sqrt(d) imply d divides 1. No full root, higher offsets, explicit threshold or >=6-eigenvalue exclusion. Combined with G25 regular theorem covers whole five-eigenvalue family at both nearest bands. Graph extraction mathematical, not end-to-end Lean."
+    "For all sufficiently large d, irregular C4-free minimum-degree graphs at both nearest-square bands require >=6 distinct adjacency eigenvalues, with arbitrary triangle density and both parities. Uses G25 cubic rank/Perron estimates and quadratic obstruction. Irrational principal degree 2, integral cubic F=f(A) rank 2. Unimodular anchor det -1, F=K yy^T+yz^T+zy^T, K=d+a-1, integer support E={y!=1} and L1 mass O(sqrt(d)); z=Ay-dy. Clean high leave rows supported in E via actual C4-free 2|E| bad-neighbor bound. High triangle saturation excludes even d; odd d forces b=-d,c=-ad, Ae=0 outside E, then a=0 by unmatched low edge. Commuting quotient trace d+1 and remaining eigenvalues 0,+/-sqrt(d) imply d divides 1. No full root, higher offsets, explicit threshold or >=6-eigenvalue exclusion. Combined with G25 regular theorem covers whole five-eigenvalue family at both nearest bands. Graph extraction mathematical, not end-to-end Lean.",
+    "G26: two-multiplicity modular and fourth-moment exclusion for regular <=6 spectra, x!=1 at fixed offsets; mixed quadratic fifth-moment actual graph obstruction for macroscopic sectors, r=o(sqrt d). Sixteen new auxiliary declarations accepted, ten historical revalidated. Audits replay byte-identically and source/results match Git blobs. No full Ramsey theorem."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -3676,7 +3736,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Attack the quadratic principal plus quartic nonprincipal irregular six-eigenvalue family, regular six-eigenvalue case, or unrestricted high-star geometry at fixed offsets. Preserve G16/W103 provenance and cubic-clique-hole lemmas. No duplicate checker or prize submissions.",
+  "next_action": "Handle submacroscopic quadratic sectors (bulk zero trace, outlier multiplicity O(d)), especially irregular quadratic principal with reducible quartic remainder. Extend modular elimination to >2 multiplicity groups or the even x=1 bands, or pursue unrestricted high-star geometry for every fixed offset. Preserve G16/W103 provenance, avoid duplicate checks/submissions.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -3986,20 +4046,20 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Both regular and irregular five-eigenvalue families excluded at both nearest bands for sufficiently large d. Cubic residual r=o(sqrt(d)) forces f=X(X²-d) and large exact-d low closed-leave supports; bounded residual leads to repeated-hole trace obstruction for odd squares. All irregular six-eigenvalue witnesses at sufficiently large d now require quadratic principal irreducible factor. Regular six-eigenvalue and irregular quadratic-principal/quartic remaining cases, unrestricted graphs and higher offsets remain open.",
+  "current_scope": "G26 prior nearest-band five-eigenvalue exclusions regular and irregular, plus irregular six-eigenvalue principal factor quadratic. New regular <=6 eigenvalue exclusion when <=2 nonprincipal multiplicity values, all odd d and every fixed offset at both bands, even d except two x=1 cases. New two macroscopic mixed quadratic fifth-moment obstruction r=Omega(sqrt d), nearest bands arbitrary regular/irregular and all offsets regular. Irregular quadratic principal + irreducible quartic excluded by trace. Remaining reducible quartic cases with small sectors, regular three or more multiplicity groups, two exceptional even bands, general high-star geometry and root remain open. Full graph proofs mathematical; 16 new scalar auxiliary declarations kernel-accepted.",
   "most_recent_pinned_check": {
     "runs": [
-      49073522850,
-      49074173654
+      49080406515,
+      49081305993
     ],
     "jobs": [
-      150952264320,
-      150954286000
+      150973894053,
+      150976721258
     ],
     "exit_code": 0,
-    "new_declarations": 11,
+    "new_declarations": 16,
     "original_declarations_revalidated": 10,
-    "receipt_commit": "0df399c36c06ffc2f8dc749ba2e72c64f17f77a0"
+    "receipt_commit": "8f6553f8659ea2bcef8bd154a84b48d7fc36f697"
   },
   "publication_reconciliation_latest": {
     "root_open": true,
@@ -4027,7 +4087,7 @@
       "credit": "Cameron-Lyons",
       "canonical_bytes_match": true
     },
-    "w121": "47718911940 compile failure/archive success; 47718378237 independent compile success; read-only"
+    "w121": "47718911940 compile failure/archive success; 47718378237 independent compile success; read-only, no lease takeover"
   },
   "formalization": {
     "g23_binary_rank_profile": {
