@@ -13948,7 +13948,7 @@ theorem witness_weights_95 :
 
 /-- The norm of a cleared signed relation in two real coordinates. -/
 theorem relation_norm_bound (x y r : ℝ)
-    (hx : |x| ≤ r) (hy : |y| ≤ r) (hr : 0 ≤ r) :
+    (hx : |x| ≤ r) (hy : |y| ≤ r) :
     x^2+y^2 ≤ 2*r^2 := by
   have hx' := abs_le.mp hx
   have hy' := abs_le.mp hy
