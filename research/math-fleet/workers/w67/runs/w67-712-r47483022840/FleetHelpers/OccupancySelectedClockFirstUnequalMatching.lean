@@ -30,7 +30,7 @@ theorem swap_perm : ∀ w : List ℕ, List.Perm (swapFirstUnequal w) w
       · rw [swapFirstUnequal, if_pos h]
         exact List.Perm.cons a (List.Perm.cons b (swap_perm xs))
       · rw [swapFirstUnequal, if_neg h]
-        first | exact List.Perm.swap a b xs | exact (List.Perm.swap a b xs).symm
+        exact List.Perm.swap a b xs
 
 theorem swap_fixed_iff : ∀ w : List ℕ,
     swapFirstUnequal w = w ↔ equalPairs w
