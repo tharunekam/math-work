@@ -16,20 +16,20 @@ theorem compressed_trace_nonnegative
 /-- Scalar spectral accounting for a compression. -/
 theorem compressed_trace_budget
     {ι κ : Type*} [Fintype ι] [Fintype κ]
-    (λ₀ w : ι → ℝ) (μ z : κ → ℝ) (B ε δ m : ℝ)
+    (lam w : ι → ℝ) (μ z : κ → ℝ) (B ε δ m : ℝ)
     (hB : 0 ≤ B) (hε : 0 ≤ ε)
-    (hλ : ∀ i, -B ≤ λ₀ i)
+    (hλ : ∀ i, -B ≤ lam i)
     (hw : ∀ i, 0 ≤ 1 - w i ∧ 1 - w i ≤ δ)
     (hμ : ∀ j, μ j ≤ ε)
     (hz : ∀ j, 0 ≤ z j)
     (hm : ∑ j, z j ≤ m)
-    (ht : 0 ≤ (∑ i, λ₀ i * w i) + (∑ j, μ j * z j)) :
-    -(Fintype.card ι : ℝ) * (B * δ) - ε * m ≤ ∑ i, λ₀ i := by
-  have hbig : (∑ i, λ₀ i * w i) ≤ ∑ i, (λ₀ i + B * δ) := by
+    (ht : 0 ≤ (∑ i, lam i * w i) + (∑ j, μ j * z j)) :
+    -(Fintype.card ι : ℝ) * (B * δ) - ε * m ≤ ∑ i, lam i := by
+  have hbig : (∑ i, lam i * w i) ≤ ∑ i, (lam i + B * δ) := by
     apply Finset.sum_le_sum
     intro i _
     have hi := hw i
-    nlinarith [mul_nonneg (show 0 ≤ λ₀ i + B by linarith [hλ i]) hi.1,
+    nlinarith [mul_nonneg (show 0 ≤ lam i + B by linarith [hλ i]) hi.1,
       mul_nonneg hB (show 0 ≤ δ - (1 - w i) by linarith [hi.2])]
   rw [Finset.sum_add_distrib] at hbig
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hbig
