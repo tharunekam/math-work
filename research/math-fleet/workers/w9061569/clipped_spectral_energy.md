@@ -78,7 +78,7 @@ If 2/5<=x<=1/2, note
   F2(x,x,1)-7/50=(x-2/5)(4x-9/10)>=0.
 Thus E_1>=7/50 in this case too. If x<0 E_1>=tau-1>=1/2. These estimates are uniform over all fixed offsets, all limiting degree distributions and all adjacency spectra. The scalar ledger is sharp at x=p=2/5, but this is not asserted to be an actual graph. Also E_gamma>=E_1-(gamma-1) for gamma>=1 by the elementary positive-part inequality.
 
-At the preceding triangle-capacity equality mean x=1/2, the high fraction necessarily tends to p=1/2 and b=0 (the surplus distribution concentrates on j,j+1 by the nonnegative leave capacity and mean saturation). Then (II) gives the stronger liminf E_gamma>=1/2-gamma/4; in particular E_1>=1/4. This structural restriction does not exclude all equality witnesses. For d-regular graphs tau=sigma and tr(T)<=gamma N directly gives E_gamma>=sigma-gamma.
+At the high-mean saturation x=1/2, the high fraction has p>=1/2 and b=0. For j=0, or under the preceding trace-gap equality profile, p=1/2; at higher offsets mean saturation alone need not establish p=1/2 because the low class could contain surpluses below j. Then (II) gives E_gamma>=1/2-gamma*(1-p)^2>=1/2-gamma/4; in particular E_1>=1/4. This structural restriction does not exclude all equality witnesses. For d-regular graphs tau=sigma and tr(T)<=gamma N directly gives E_gamma>=sigma-gamma.
 
 ## 4. Residual multiplicity and mixed-sign factors
 
