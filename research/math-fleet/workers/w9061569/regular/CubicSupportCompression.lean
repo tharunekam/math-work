@@ -50,8 +50,10 @@ theorem cubic_support_local_entry {V : Type*} [DecidableEq V]
       Finset.card_pos.mpr ⟨w, hw'⟩
     have hc' : (0 : ℤ) < ((L.filter (fun z => G.Adj z x)).card : ℤ) := by
       exact_mod_cast hc
-    simp [hm, hno', hx] at hentry
-    omega
+    rw [hm, if_neg hno', if_neg hx] at hentry
+    have hh : (0 : ℤ) = -((L.filter (fun z => G.Adj z x)).card : ℤ) := by
+      simpa only [mul_zero, zero_sub, sub_zero] using hentry
+    linarith
 
 /-- The union of closed leave stars of the selected basis columns. -/
 theorem cubic_support_star_card {V : Type*} [DecidableEq V]
@@ -176,7 +178,7 @@ theorem cubic_support_compression {V : Type*} [Fintype V] [DecidableEq V]
       · have hxw : x ≠ w := by
           intro he
           subst x
-          exact G.loopless w hadj
+          exact G.irrefl hadj
         have hin : x ∈ insert v (L v) := by
           by_contra hnot
           have hxv : x ≠ v := fun h => hnot (h ▸ Finset.mem_insert_self v (L v))
@@ -227,7 +229,7 @@ theorem cubic_support_zero_factor {V : Type*} [Fintype V] [DecidableEq V]
       have hxv : x ≠ v := by
         intro h
         subst x
-        exact G.loopless v hadj
+        exact G.irrefl hadj
       have hmx : M x v ≠ 0 := by
         rw [hentry v hv x]
         simp [hadj.symm, hxv, hp]
