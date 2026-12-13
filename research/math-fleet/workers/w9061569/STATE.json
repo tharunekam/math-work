@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 24,
   "previous_checkpoint": "395b5b0cb73eed372ba748ec10cc271466d57562",
-  "coordination": "G25 designated label confirmed operations revision 6609, expiry 2026-12-13T01:25:55.164274Z, main HEAD c0972da550c58cadc0bb228e387abae52ec01d1e; legacy revision 1792 inspected. Integrate only by expected-SHA fast-forward and stock heartbeat.",
+  "coordination": "G25 designated label confirmed in operations revision 6621, expiry 2026-12-13T02:17:05.795618Z, main HEAD 8f95065bc2a5d971ca9103001e1cd2395e4391e5; legacy revision 1792 inspected. Use expected-SHA fast-forward and stock planner heartbeat, not a competing lease.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2834,6 +2834,43 @@
       "receipt_commit": "e6025676dd6aa0dbdb757c7c08223842879e84d9",
       "receipt_path": "verification/g25/signed-quartic-receipt.json",
       "audit_summary_commit": "8a7d0cb23d914c0ed2a358f33762be2559ea40a9"
+    },
+    "g25_quartic_even_branch": {
+      "proof": "0b16a0f204d656cc1b20e77e1dd8dbff3865a9b2",
+      "proof_path": "quartic_even_branch.md",
+      "scope": "Finite d>=10^8, both nearest-square bands, regular C4-free original graph with triangle: no integral nonprincipal monic quartic with zero cubic coefficient. Diagonal forces nonuniform triangle degree into that branch. At a=-2, L²=(l-mu)I+mu J+(b-1)L+(t-mu)A, mu in {0,1,2}. Local leave-induced edge ledger forces d-q_v<=14 sqrt d. mu=0,1 force union of leave cliques impossible by original neighborhood capacity. mu=2 forces exactly nine maximal large cliques per vertex, unique line per edge; BBᵀ=L+9I rank<=60d; trace A forces t=2; exact band arithmetic contradicts. Full graph-level mathematical proof; 11 Lean scalar declarations accepted after one repair.",
+      "lean": {
+        "source": "regular/QuarticEvenBranch.lean",
+        "source_commit": "fa48882f67e57c672ad8ffb76370a7b73217108c",
+        "source_blob": "dfd6ba6077baed09d9cf301b0c9556702e07ba8f",
+        "source_sha256": "ac44961d07a5050c8db602883a90215050b6a664ab7499cb581f6726f63c5d5a",
+        "failed_attempt": 49052930579,
+        "run": 49053164102,
+        "job": 150886763409,
+        "declarations": 11,
+        "status": "success after repair"
+      },
+      "receipt_commit": "956298e2442eef7281d0cba68825148064778dbd",
+      "audit_summary_commit": "8c03225d5926846a0517aa5c11baf0350d3b6b13"
+    },
+    "g25_quartic_full_multiplicity": {
+      "proof": "95349a2ecc346090b64d73c4e66a71ff2e6d3901",
+      "proof_path": "quartic_spectral_multiplicity.md",
+      "scope": "For all sufficiently large d, both nearest-square orders, every regular C4-free graph must have at least six distinct adjacency eigenvalues, with no triangle-density assumption. Finite precursor d>=10^8: arbitrary quartic k=a+2; nonnegative products AL,L² on ordinary pairs have mean X≈1.5 and mean Y<=2.251, affine Y=mu+kX forces |k|<=4, 2mu+3k<=4, |mu|<=9. Exact row ledger gives B>=.165d; every vertex d-q_v<=14 sqrt d. Bulk/outlier limit separates into two opposite bulk roots with multiplicities Θ(N) and two outlier roots with O(d) multiplicity. Complete monic integral bulk factor implies trace zero, integer leave eigenvalue -r, r=3 or9. k=0 exact band contradiction. t=mu+kr>=0 leaves five coefficient triples, 20 band rows, only six survive integral delta and constant residual. Trace A²,A³ eliminate outlier trace, six explicit rational multiplicity formulas are nonintegral for d>=10000. Full theorem asymptotic, graph extraction mathematical; no explicit full degree threshold or universal forbidden orders.",
+      "lean": {
+        "source": "regular/QuarticSpectralMultiplicity.lean",
+        "source_commit": "f44be1e8e420eb600ad61bf17e168584eb6537fa",
+        "source_blob": "fd846f3eed99d9189552a9fb352a4f98925527c2",
+        "source_sha256": "ce211a65023fd427458dfd704403754c6ad7b0b1e6fa95bde686d4340c4f9846",
+        "run": 49053686991,
+        "job": 150888458351,
+        "declarations": 20,
+        "status": "success first attempt"
+      },
+      "receipt_commit": "956298e2442eef7281d0cba68825148064778dbd",
+      "receipt_path": "verification/g25/quartic-full-multiplicity-receipts.json",
+      "audit_summary_commit": "8c03225d5926846a0517aa5c11baf0350d3b6b13",
+      "audit_path": "verification/g25/quartic-full-multiplicity-audits.json"
     }
   },
   "results": [
@@ -2875,7 +2912,8 @@
     "Unconditional quantitative SRG-template discrepancy for actual regular and irregular C4-free graphs at all fixed-offset bands on the same progression m=2 mod 6, N=m²+m/2+1, d=m-j, a=4j+3. For positive integer mu, E>=Nd/[4a(1+768a^4)] when d>=8a^5, no total-surplus assumption. New residual commutator forces original degree modal exception count h<=32a²E/N; signed correction to modal leave degree Tq satisfies NTq<=256a³dE, enabling inherited arithmetic gap. For mu=0, exact wedge ledger sum ell|ell-1-lambda|<=E and moment bound imply liminf E/(Nm)>=1/2; if E=O(Nm), asymptotic original degrees m,m+1 each mass 1/2 and normalized leave degrees 1,0. Explicit finite theorem E>=(1/2-5eps)Nm for 0<eps<=1/100, d>=8a^5, m>=300a^4/eps^3. All templates satisfy uniform cubic gap for d>=max(8a^5,300000000a^4). No assumed regularity, packing, or surplus restriction. This is not universal graph nonexistence; root and order-4000 candidate unresolved. Twelve new declarations kernel accepted, including actual finite matrix commutator and finite wedge ledger; ten historical revalidated. Full graph and asymptotic extraction mathematical.",
     "Connected actual-band prescribed regular leave family at N=d²+d/2, d=8q, q=(241^k-1)/16, k odd and 3∤k. Two-clique extension of connected Cayley graph with quotient H+I nonsingular mod241 via nilpotent lift; nonprincipal spectral gap by sampling and bounded-difference inequality. Exact d-eigenspace has dimension n=N/2=2 mod4, square dot-product discriminant, v3(d)=1. No rational symmetric square root. Passes positive definiteness, square determinant, all W103 rounded indicator cuts, nonsymmetric rational square root with row/column sums d. Explicit q=15,d=120,N=14460, 7229 exact interval spectral checks, minimum Q eigenvalue on 1-perp >44; this finite instance additionally admits nonsymmetric rational trace-zero root. No claim of trace zero for every member or of passing all prior lattice/signed-weight tests. Minimum-degree rigidity extends exclusion of these prescribed uniform leaves to irregular original witnesses. Further mathematical corollary: for two-fiber quotient nonsingular, nonsquare d with v2(d)=1 forces n=0 mod4 by hollow integral contrast matrix and alternating rank. Six arithmetic/algebraic auxiliary declarations kernel-accepted after repair; ten historical receipts revalidated. Complete spectral/construction and graph-level proofs mathematical, not end-to-end Lean. Root and order-4000 candidate open.",
     "Equal-odd-degree leave-one vertices F with disjoint partner set T: commutator and unique codegrees force each marked vertex to neighbor exactly its own partner in T, allowing nontrivial leave stars. Exact variance budget for F, center cost, uniform packing. Upper nearest band even d, N=d²+d/2+1: if at least .49N high leave-one vertices have low partners and d>=10000, at least N/(20d) low vertices have b>.22d. If high mass alpha->1/2 and all but o(N) high vertices have leave degree one, uniformly b_low/d<=b0<1/4 forces almost all leaves to attach to (2+o(1))d exceptional high centers of leave degree and high-neighbor count each (1/4+o(1))d. Total high leave excess >=(1/2-o(1))N; if o(N), profile excluded. Removes reciprocal high pairs by earlier G16 paired_leave_bound.py; W18 commutator attribution preserved. All-low-center limiting p gives (p-b0)^2<=b0(1-3p/2) for b0<p, and at p=1/2 packing center count [1/2,2] times d. Four actual upper-band markings including genuine d=4,n=19 positive control. Seven new Lean auxiliaries accepted on first attempt, ten original receipts revalidated. Full graph extraction and asymptotics mathematical, no universal forbidden orders.",
-    "For arbitrary minimum-degree d at n=d²+ad+O(1), triangle edge fraction rho=tr(A³)/(nd), B=2A+I, nonprincipal T1/n→1, T3/(nd)→4+8rho, T5/(nd²)→16+64rho. Signed variance tends to -64rho² after division by nd²; positive rho forces negative NET weight even after exact sign pairs cancel. At even nearest-band d>=144 and tau>=nd/2, W_- >=8n/169, S_- >=8n/(169 sqrt(11d)). Exact regular fifth ledger and two-sector triangle-free obstruction; degree-20 candidate not excluded. Graph extraction and asymptotics mathematical, not end-to-end Lean. No universal forbidden orders."
+    "For arbitrary minimum-degree d at n=d²+ad+O(1), triangle edge fraction rho=tr(A³)/(nd), B=2A+I, nonprincipal T1/n→1, T3/(nd)→4+8rho, T5/(nd²)→16+64rho. Signed variance tends to -64rho² after division by nd²; positive rho forces negative NET weight even after exact sign pairs cancel. At even nearest-band d>=144 and tau>=nd/2, W_- >=8n/169, S_- >=8n/(169 sqrt(11d)). Exact regular fifth ledger and two-sector triangle-free obstruction; degree-20 candidate not excluded. Graph extraction and asymptotics mathematical, not end-to-end Lean. No universal forbidden orders.",
+    "Full regular nearest-band spectral family excluded: at least six distinct adjacency eigenvalues for all sufficiently large d, with no triangle hypothesis. Finite d>=10^8 general quartic forces every triangle-positive vertex degree q_v>=d-14sqrt d, k in [-4,4], 2mu+3k<=4, and zero-cubic branch impossible. Bulk/outlier algebraic multiplicity split yields exactly six residual profiles; all force nonintegral outlier multiplicity by exact trace A²,A³. 31 new Lean scalar declarations accepted, 10 historical revalidated. Both proofs mathematical graph extraction; no universal root result."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -3389,7 +3427,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Extend the signed quartic matrix-integrality argument to positive-density irregular and triangle-rich regular witnesses, or derive a stable low-rank quartic gap and higher-degree annihilator restrictions. Preserve previous G16 work and W103 reduction. Continue exact Ramsey root; no prize filing without complete canonical checked proof.",
+  "next_action": "Extend nonnegative leave-product slope/bulk-outlier argument to irregular five-eigenvalue witnesses (Perron rank-one correction), or six-eigenvalue/quintic spectra and higher fixed offsets. Preserve earlier W103 attribution and G16 work. Seek universal forbidden orders for each c; no prize submission without complete canonical proof.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -3694,17 +3732,18 @@
   },
   "successor": "G25 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live ownership, expiry and newer registered owners.",
   "generation": 25,
-  "current_scope": "Finite triangle-free and triangle-poor quartic rigidity completed: six distinct eigenvalues required at both nearest-square bands under stated hypotheses. General irregular positive-density, triangle-rich, and >=6-distinct witnesses remain.",
+  "current_scope": "Full regular five-eigenvalue nearest-band obstruction now proved mathematically for all sufficiently large degrees and all triangle densities. Finite pointwise saturation and exceptional zero cubic coefficient exclusions at d>=10^8. Irregular positive-density witnesses, >=6 distinct eigenvalues and all higher fixed offsets remain; full Ramsey root open.",
   "most_recent_pinned_check": {
-    "run": 49047212317,
-    "job": 150867416233,
-    "source": "regular/SignedQuarticGap.lean",
+    "run": 49053686991,
+    "job": 150888458351,
+    "source": "regular/QuarticSpectralMultiplicity.lean",
     "status": "success",
-    "source_commit": "b9fb01782b79ec88cb0e5d74c1deb3ee2a82a496",
-    "exit_code": 0
+    "source_commit": "f44be1e8e420eb600ad61bf17e168584eb6537fa",
+    "exit_code": 0,
+    "declarations": 20
   },
   "publication_reconciliation_latest": {
-    "root": "Exact public target open, canonical root proof path HTTP 404; no filing.",
+    "root": "Fresh public target open, canonical root proof path HTTP 404; no filing.",
     "h2": {
       "receipt": 36646,
       "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
@@ -3723,7 +3762,8 @@
     "w103": {
       "pr": 328,
       "merged": true,
-      "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
+      "merge": "782b736876a7225e42bebd727248993e8b4a4c8a",
+      "note": "Previously verified merge preserved; no new filing."
     },
     "w121": {
       "owner_run": 47718911940,
@@ -3733,7 +3773,7 @@
       "independent_compile": "success",
       "action": "read-only"
     },
-    "signed_api": "Both signed submission URLs inaccessible; no duplicate filing. Existing canonical proof bytes match immutable landings."
+    "signed_api": "Both signed submission endpoints inaccessible; actual immutable landing metadata and current/immutable blobs compared. No duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -4225,6 +4265,12 @@
       "original_ten_revalidated": true,
       "scope": "Scalar integral cubic trace loss, positive-deficit bounds, exact trace windows and finite packing verified; full graph-level and asymptotic arguments mathematical.",
       "verified_declarations": 16
+    },
+    "g25_quartic_full_multiplicity": {
+      "verified_new": 31,
+      "verified_historical": 10,
+      "receipt_commit": "956298e2442eef7281d0cba68825148064778dbd",
+      "full_graph_theorem": "mathematical proof only; scalar arithmetic kernel accepted"
     }
   },
   "lean": {},
@@ -5204,6 +5250,22 @@
       "repeat_byte_identical": true,
       "archive_blob_match": true,
       "scope": "Genuine small graph controls; abstract synthetic matrices and polynomials, not large near-band graph witnesses. First audit assertion required better synthetic positive control; corrected matrix family, two identical final outputs."
+    },
+    "g25_quartic_full_multiplicity": {
+      "summary_commit": "8c03225d5926846a0517aa5c11baf0350d3b6b13",
+      "even_controls": 68,
+      "even_nonuniform_controls": 29,
+      "even_quartic_checks": 10,
+      "finite_even_coefficients": 11232,
+      "full_controls": 50,
+      "general_quartic_checks": 52,
+      "affine_profiles": 15,
+      "general_coefficients": 25200,
+      "bulk_rows": 20,
+      "multiplicity_rows": 6,
+      "nonintegrality_checks": 12024,
+      "repeat_byte_identical": true,
+      "scope": "Overlapping small graph controls; exact scalar and symbolic budgets, no large near-band realization. Both source/result SHA256 records archived; full audit files attached, not claimed as Git blobs."
     }
   }
 }
