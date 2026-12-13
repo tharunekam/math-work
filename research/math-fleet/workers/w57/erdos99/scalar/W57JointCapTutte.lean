@@ -391,3 +391,51 @@ theorem outer_matching {D p m : ℝ} (hD : 160 ≤ D)
   constructor <;> linarith
 
 end W57.StressOddSet
+
+
+/-! Finite stress interfaces for STRESS-PROJECTED-CYCLE-PRUNING.md.
+Graph condensation and the construction of its monotone potential are
+inputs. The geometric root is not asserted. -/
+namespace W57.ProjectedCycle
+
+open scoped BigOperators
+
+/-- A monotone potential with zero total weighted increase eliminates every
+strictly increasing arc from the support of a nonnegative circulation. -/
+theorem strict_arc_zero {I : Type*} (s : Finset I) (w a : I → ℝ)
+    (hw : ∀ i ∈ s, 0 ≤ w i) (ha : ∀ i ∈ s, 0 ≤ a i)
+    (hz : ∑ i ∈ s, w i * a i = 0)
+    {i : I} (hi : i ∈ s) (hpos : 0 < a i) : w i = 0 := by
+  classical
+  have hle : w i * a i ≤ ∑ j ∈ s, w j * a j :=
+    Finset.single_le_sum (fun j hj => mul_nonneg (hw j hj) (ha j hj)) hi
+  rw [hz] at hle
+  by_contra hne
+  have hp : 0 < w i := lt_of_le_of_ne (hw i hi) (Ne.symm hne)
+  exact (not_lt_of_ge hle) (mul_pos hp hpos)
+
+/-- A directed cycle balancing upward unit projections against downward
+diameter projections uses at least D/c unit arcs if one descent is D. -/
+theorem cycle_projection_budget {E F : Type*} (es : Finset E) (fs : Finset F)
+    (a : E → ℝ) (b : F → ℝ) (D c : ℝ)
+    (ha : ∀ e ∈ es, a e ≤ c) (hb : ∀ f ∈ fs, 0 ≤ b f)
+    (heq : (∑ e ∈ es, a e) = ∑ f ∈ fs, b f)
+    {f : F} (hf : f ∈ fs) (hD : b f = D) :
+    D ≤ (es.card : ℝ) * c := by
+  classical
+  calc
+    D = b f := hD.symm
+    _ ≤ ∑ j ∈ fs, b j := Finset.single_le_sum (fun j hj => hb j hj) hf
+    _ = ∑ e ∈ es, a e := heq.symm
+    _ ≤ ∑ _e ∈ es, c := Finset.sum_le_sum ha
+    _ = (es.card : ℝ) * c := by simp
+
+/-- On a unit pair a weakly expanding linear velocity has a nonnegative
+exact quadratic squared-length increment. -/
+theorem weak_unit_motion {t a b : ℝ} (ht : 0 ≤ t)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) : 1 ≤ 1 + 2*t*a + t^2*b := by
+  have h₁ : 0 ≤ 2*t*a := by positivity
+  have h₂ : 0 ≤ t^2*b := by positivity
+  linarith
+
+end W57.ProjectedCycle
