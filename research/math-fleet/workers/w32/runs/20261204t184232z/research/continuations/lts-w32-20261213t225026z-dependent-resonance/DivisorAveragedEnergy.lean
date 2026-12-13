@@ -14,7 +14,8 @@ theorem local_nonzero_energy_lower (q : ℝ) (hq : 2 ≤ q) :
     have hm := mul_nonneg hq2 (show 0 ≤ 7*q^2+8 by positivity)
     linarith
   have h := local_nonzero_energy_identity q
-  have hn : 0 ≤ q^2*((q^2-4)*(7*q^2+8)+36)/36 := by positivity
+  have hn : 0 ≤ q^2*((q^2-4)*(7*q^2+8)+36)/36 := by
+    exact div_nonneg (mul_nonneg (sq_nonneg q) hpos) (by norm_num)
   linarith
 
 theorem gaussian_divisor_constant : (4 : ℕ)*72^2*3 < 2^16 := by norm_num
@@ -31,7 +32,7 @@ theorem fan_norm_difference (t : ℤ) :
     ((25*t^2+14*t-1)^2+(3*t^2-15*t-4)^2) =
       4*t^2*(t-4)*(4*t+1) := by ring
 
-theorem fan_actual_bilateral_collision :
+theorem fan_actual_common_pin_collision :
     ((-7 : ℤ)+462)^2+(60-44)^2 = 207281 ∧
     ((-7 : ℤ)+462)^2+(60-76)^2 = 207281 := by norm_num
 
