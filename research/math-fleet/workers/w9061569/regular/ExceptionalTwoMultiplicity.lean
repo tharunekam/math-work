@@ -62,11 +62,21 @@ theorem exceptional_three_root_profile (y a b : ℤ)
     have hgap : y-3 < a := by
       nlinarith only [h1, sq_nonneg (2*y-7)]
     nlinarith only [hp,hgap,h2]
-  interval_cases y <;> norm_num at h1 h2 ⊢ <;>
-    first
-    | omega
-    | (have ha1 : a=1 := by omega; subst a; omega)
-    | (have ha2 : a=2 := by omega; subst a; omega)
+  interval_cases y
+  · norm_num at h1 h2 ⊢
+    have ha2 : a=2 := by omega
+    rw [ha2] at h2
+    omega
+  · norm_num at h1 h2 ⊢
+    have ha1 : a=1 := by omega
+    rw [ha1] at h2
+    omega
+  · norm_num at h1
+    omega
+  · norm_num at h1 h2 ⊢
+    have ha1 : a=1 := by omega
+    rw [ha1] at h2
+    omega
 
 theorem exceptional_fractional_second (d w : ℤ)
     (h : 2*w=2*d+7 ∨ 2*w=6*d-3) : False := by omega
@@ -88,7 +98,12 @@ theorem exceptional_discriminant_table (b c D : ℤ)
     (h : D*c*(b+3)^2 =
       -(4*c^3+6*c^2*(b+3)+6*c*(b+3)^2+4*(b+3)^3)) :
     D=4 ∧ 2*c=-(b+3) := by
-  rcases hb with rfl | rfl <;> norm_num at hl h ⊢ <;>
+  rcases hb with rfl | rfl
+  · have hc0 : -2 ≤ c := by omega
+    have hc1 : c ≤ -1 := by omega
+    interval_cases c <;> norm_num at h ⊢ <;> omega
+  · have hc0 : -3 ≤ c := by omega
+    have hc1 : c ≤ -1 := by omega
     interval_cases c <;> norm_num at h ⊢ <;> omega
 
 theorem exceptional_fourth_division (h : ℤ) :
