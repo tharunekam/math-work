@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261213t1209z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-13T12:12:00Z",
+  "updated_at": "2026-12-13T12:17:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Full registered target unresolved. Resume untested contiguous frontier 50014365491201 or distinct targeted search; independent review of generation74 tunable core/tolerance theorem. No upstream filing.",
+  "next_action": "Full target unresolved. Review g75 offset-pattern theorem and its inherited analytic inputs separately; pursue untested contiguous frontier 50014365491201 or disjoint targeted searches. Do not file upstream.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation74-tunable-small-modulus/README.md",
+  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation75-offset-patterns/README.md",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -9322,5 +9322,59 @@
     "root_proved": false,
     "lean_checked": false,
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation75-exact-census/RECEIPT.json"
+  },
+  "generation75_offset_patterns": {
+    "generation": 75,
+    "run_id": "w39-recovery-20261213t1209z",
+    "claim_commit": "f224757005d0484b78b7e966aa3cc94e51b08385",
+    "parent": "7784975331f8880a37378c3ff219f36677de18ef",
+    "scope": "Uniform simultaneous prefix patterns across arbitrary bounded offset sets; empty blocks and singleton protected blocks with growing prefix; one common modulus for all offset sets and prefix lengths within the same budget",
+    "parameter_condition": "S log(2S)<=c V^2, T|A|<=S, V0<=V<=beta log log log X",
+    "status": "written_deduction_not_Lean; fresh analytical source audit; finite structural verification passed",
+    "dependencies": [
+      "generation74-tunable-small-modulus",
+      "generation73-common-modulus-all-classes",
+      "generation71-collision-classes",
+      "generation65-maximum-envelope",
+      "generation67-exponential-envelope"
+    ],
+    "proof_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation75-offset-patterns/README.md",
+    "regression": {
+      "command": "python3 block_verify.py >block_result.json",
+      "runtime_seconds": 18.66,
+      "exit_code": 0,
+      "scenarios": 15,
+      "totals": {
+        "classes": 4127,
+        "collision_classes": 985,
+        "cross_offset_classes": 957,
+        "empty_contractions": 125,
+        "empty_final_survivors": 4700,
+        "empty_refilter_checks": 40320,
+        "period_row_checks": 840,
+        "protected_class_members": 5376,
+        "protected_guard_pass": 31360,
+        "protected_refilter_checks": 14238720,
+        "row_cs_checks": 296640,
+        "tail_allocations": 4127
+      },
+      "source_blob": "1f73c2220c3c515b63be645c4a28f7968734aa4d",
+      "result_blob": "5d47d63d0db12406c965508468a8e10cb66e8f45",
+      "source_sha256": "2a13342b5746b8a36617ff1b46378953bdb2a59f320f67cc082f51cd21f46f1c",
+      "result_sha256": "84faa20f6dec1fa3e7c576af2ee5b049bf78c13ab43b77816386ed696932e278"
+    },
+    "sources": [
+      "https://aareyanmanzoor.github.io/assets/articles/lagarias-odlyzko.pdf#page=5",
+      "https://drappeau.perso.math.cnrs.fr/documents/moment1-sw.pdf",
+      "https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf#page=2"
+    ],
+    "limitations": [
+      "Analytical deduction not separately reviewed or Lean checked; finite structural tests not proofs of prime-distribution theorems.",
+      "No arbitrary prescribed multiple distinct prime residuals; class shares one prime.",
+      "No statement about Catalan rows beyond T, no full positivity or counterexample."
+    ],
+    "root_proved": false,
+    "lean_checked": false,
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation75-offset-patterns/RECEIPT.json"
   }
 }
