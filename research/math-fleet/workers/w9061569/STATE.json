@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "fffcf1c61725beb1a37047b86d9142e79ac75f7e",
-  "coordination": "G26 same designated label confirmed at registry revision 6692, checkpoint 2a12d5a2c214d3738851f9ad264042190273b35b, expiry 2026-12-13T12:33:54.963859Z. Base worker HEAD 6d4da294df81d25d2205dfe46f0efb2f9a185550. Integrate only with expected-SHA check and renew via stock planner.",
+  "coordination": "G26 same designated label confirmed at registry revision 6693, checkpoint 8aacf56a22ff20d0b10b77b32ff9c0d81b7fb75e, expiry 2026-12-13T12:56:05.858442Z. Base worker HEAD 2b559c840d82e0d426b421034c5959762c6e2969. Integrate only with expected-SHA check and renew via stock planner.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -3555,6 +3555,40 @@
         }
       ],
       "limitations": "Same 210 graph controls across both audits, not independent 420. No large near-band realization; finite obstruction does not exclude all quadratic-principal irregular six-eigenvalue graphs. Full graph-to-polynomial theorem mathematical; 14 auxiliary matrix and scalar lemmas kernel accepted on first dispatched checker attempts. Initial workflow branch trigger corrected before any job ran. No parallel independent agent helper launched."
+    },
+    "g26_cycle_parity": {
+      "proof_commit": "ec2c12f7a6c537b35f5f48a4de65002e32b43df6",
+      "proof_path": "research/math-fleet/workers/w9061569/cycle_parity_obstruction.md",
+      "scope": "Exact actual-graph walk-pair and induced-edge ledgers in C4-free graphs. Regular graphs with <=6 distinct adjacency eigenvalues require C6 in span_F2{1,T,AT+C5}. Triangle-free specialization C6 in span{1,C5}. Consecutive-degree irregular reduction of e2,e3,t2 to degree and triangle incidence plus C5,C6. Three strict cubic regular controls versus full binary sextic test, including a triangle-free control; not nearest-band universal exclusions.",
+      "lean": {
+        "run": 49104011501,
+        "job": 151048366722,
+        "source_commit": "5b51605e82056c016c195706bb5f3089912ad8dc",
+        "source_blob": "421278599a181e8d114677aecbf5c64b1fc409ff",
+        "sha256": "f1761dfadb3d0fb1ebef360682cbc4bfb8d7056c4849fd62007fb71f2e9592bc",
+        "receipt_commit": "2b2da1c76a191d3712b3668116241267b689a11f",
+        "exit_code": 0,
+        "declarations": 7,
+        "scope": "Scalar modular arithmetic and ledger reduction; graph combinatorial counting proofs are mathematical, not formalized end-to-end."
+      },
+      "audit": {
+        "source_commit": "3c6008e5d7cd4633c90264bd4478e303b713e000",
+        "result_commit": "9c9efd37459050009cc4ffca130961d3620806dd",
+        "source_blob": "b82f6c857ddf8d0d45d0a3d6f3e02a1420857ef4",
+        "result_blob": "9fde2cd8b47e884eb9ad152488781291ae91a699",
+        "source_sha256": "2504426b74c0ec507f117aba852fcea7cc962fc051217712a53b911bcbc1e701",
+        "result_sha256": "563452f4d85758bb2c9dffd6f262b3e187f22f053b3178ee4c9ba5489ece2ed1",
+        "graphs": 214,
+        "vertices": 1664,
+        "consecutive_degree_rows": 669,
+        "regular": 21,
+        "regular_near_band": 6,
+        "strict_vs_binary": 3,
+        "triangle_free_strict": 1,
+        "byte_identical_replay": true,
+        "overlap": "Includes the same 210 graphs from first two audits plus four actual regular controls."
+      },
+      "limitations": "Necessary conditions only. No large near-band existence or universal forbidden orders, root remains open."
     }
   },
   "results": [
@@ -4117,7 +4151,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Use the binary and mod-four lift constraints with the remaining quadratic-principal six-eigenvalue factor patterns, especially r<=3 binary degree-Krylov and both diagonal-span survivors. Investigate stronger lifted coefficients from A^j f(A), or prove structural restrictions on low binary rank via leave incidence. Do not replay G16/G25/G26 results or claim universal forbidden orders from finite controls.",
+  "next_action": "Combine low binary degree-Krylov rank and lifted diagonal survivors with cycle-incidence constraints and prior quadratic-principal six-eigenvalue factor analysis. Seek structural restrictions for actual large near-band graphs, not merely finite exclusions. Consider next diagonal shifts or local cycle parity/leave identities. No duplicate publication or replay of historical results.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -4427,20 +4461,23 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Binary degree-Krylov square divisibility and mod-four diagonal lifting, finite actual-graph spectral obstructions including strict separation from the full mod-two matrix test at d=4,N=19. Fourteen new verified Lean declarations. Prior G26 cubic-singleton growing-square-window exclusion retained. Remaining universal minimum-degree cases and root open.",
+  "current_scope": "Binary degree-Krylov square divisibility, mod-four diagonal lifting, and explicit cycle-incidence parity reduction for actual regular and consecutive-degree irregular graphs. 21 new auxiliary declarations kernel-accepted in three modules. Strict finite separation from full binary sextic tests, including irregular nearest-band and cubic regular controls. Root remains open.",
   "most_recent_pinned_check": {
     "runs": [
       49102653624,
-      49103116908
+      49103116908,
+      49104011501
     ],
     "jobs": [
       151044086609,
-      151045541789
+      151045541789,
+      151048366722
     ],
     "exit_code": 0,
-    "new_declarations": 14,
+    "new_declarations": 21,
     "original_declarations_revalidated": 10,
     "receipt_commit": "704a535d69659968d850a98ad9dc5feb011d7c62",
+    "cycle_receipt_commit": "2b2da1c76a191d3712b3668116241267b689a11f",
     "original_receipt_commit": "bbf12ae6c15d43a7cdee88620af58c3fed4af60b"
   },
   "publication_reconciliation_latest": {
