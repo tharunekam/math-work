@@ -13169,9 +13169,10 @@ theorem blockCut_edge_labels (u v t : ℤ × ℤ) (s r : Bool) :
     ({blockCutDist (blockCutPoint u t s) (blockCutPoint v t (!r)),
       blockCutDist (blockCutPoint v t r) (blockCutPoint u t (!s))} : Finset ℤ)
       = blockCutLabels u v t s r := by
-  cases s <;> cases r <;>
-    ext x <;> (simp [blockCutPoint, blockCutLabels, blockCut_dist_shift,
-      blockCut_dist_comm]; tauto)
+  cases s <;> cases r
+  all_goals ext x
+  all_goals simp [blockCutPoint, blockCutLabels, blockCut_dist_shift, blockCut_dist_comm]
+  all_goals tauto
 
 /-- To exclude one label the parity constraints are exact, not heuristic. -/
 theorem blockCut_forbidden_iff (u v t : ℤ × ℤ) (s r : Bool) (L : ℤ) :
