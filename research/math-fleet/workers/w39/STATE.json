@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261213t1306z",
+  "run_id": "w39-recovery-20261213t1406z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-13T13:18:26Z",
+  "updated_at": "2026-12-13T14:10:03Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 76,
-  "operations_claim_commit": "e8a2150d75bd35185ab13be343e085dfb4ba289f",
+  "operations_generation": 77,
+  "operations_claim_commit": "5bd172c88e48cc3d0aa470c7cf2bee505bff634b",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Full target unresolved. Independently review g76 branching-core argument and inherited analytic inputs; pursue untested contiguous frontier 50014373879809 and disjoint targeted search. Do not file upstream.",
+  "next_action": "Full target unresolved. Audit inherited analytic inputs independently; use suffix stability to explore disjoint large-period congruence filters. Continue untested contiguous frontier 50014373879809 or disjoint targeted search; no upstream filing.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation76-branching-core/README.md",
+  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation77-random-suffix/README.md",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -9531,5 +9531,58 @@
     "root_proved": false,
     "lean_checked": false,
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation76-exact-census/RECEIPT.json"
+  },
+  "generation77_random_suffix": {
+    "generation": 77,
+    "run_id": "w39-recovery-20261213t1406z",
+    "claim_commit": "5bd172c88e48cc3d0aa470c7cf2bee505bff634b",
+    "planner_run": 49119431360,
+    "planner_job": 151097105199,
+    "planner_proposal_sha256": "ab31735127c785461d77d16643bc7c78e8fb1f676fd6ec49cca597b281455491",
+    "parent": "aab3414747e1d12e7140d24656758e58e32a2878",
+    "scope": "Common-core near-full exponent and per-early-residue random suffix preservation; restricted offset/Catalan prefix patterns",
+    "status": "written deduction using inherited analytic inputs, not Lean verified",
+    "proof_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation77-random-suffix/README.md",
+    "class_bound": "M0^(1-delta) for each fixed 0<delta<1; 1-O(eta) allowed suffix refinements per good early class",
+    "regression": {
+      "command": "python3 suffix_verify.py > suffix_result.json",
+      "exit_code": 0,
+      "runtime_seconds": 2.5,
+      "maxrss_kb": 102160,
+      "totals": {
+        "cases": 12,
+        "inventory": 3874,
+        "excluded": 10,
+        "row_period_checks": 264,
+        "refilter_entries": 5806893,
+        "edges": 15621,
+        "conditional_expectations": 1120,
+        "markov_checks": 36,
+        "final_leaves": 14513,
+        "direct_product_expectations": 12
+      },
+      "source_blob": "99215d9ddd1f2cabc1b7e428cc3d5e02820963c6",
+      "source_sha256": "749343e6495537089e4b993c8a592da0cbb6085edf92688ec3893fab51e97da0",
+      "result_sha256": "88fefc3a532ab7d9271fd3f3116366e930e9af72921d53a51c98e5f5a92cb63a",
+      "time_sha256": "9eccbd6981922d4c0eca8a6b85d3366cec12d186397018df8ee0380847cdfe8d"
+    },
+    "ecpp_reconciliation": {
+      "run": 47459347080,
+      "job": 145491690891,
+      "all_ten_jobs_success": true,
+      "all_eight_shard_artifacts_present": true,
+      "final_artifact": 15907222993,
+      "final_artifact_sha256": "68e67f6cf371cb70e4816e0aa987419ca45166565800587f90a83313a00d4f39",
+      "log": "REGISTERED_TARGET_KERNEL_PASS W39Chain.subject_prime and W39Chain.actual_registered_positive; Classical.choice, Quot.sound, propext only",
+      "scope": "one concrete target only"
+    },
+    "limitations": [
+      "Inherited analytic estimates not independently certified in this run; no Lean verification of this new deduction.",
+      "Finite regression uses truncated weights; result stream reproducible from source and hash.",
+      "No conclusion about all Catalan rows or universal positivity/disproof."
+    ],
+    "root_proved": false,
+    "lean_checked": false,
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation77-random-suffix/RECEIPT.json"
   }
 }
