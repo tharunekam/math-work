@@ -24,7 +24,7 @@ theorem four_symbol_offdiag_step (o z₂ z₄ : ℕ) :
     7 * o ≤ 7 * o + 10 * z₂ + 12 * z₄ := by omega
 
 theorem four_symbol_two_step (o z₂ z₄ : ℕ) :
-    66 * o ≤ 7 * (7 * o + 10 * z₂ + 12 * z₄) + 17 * o := by omega
+    59 * o ≤ 7 * (7 * o + 10 * z₂ + 12 * z₄) + 10 * o + 12 * (z₂ + z₄) := by omega
 
 -- Characteristic equations and exact bracket signs for the transfer matrices.
 theorem ternary_charpoly_bracket :
