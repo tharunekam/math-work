@@ -47,7 +47,11 @@ theorem exists_smooth_cycle_coordinates
     exact ((qToCHomology_isBaseChange (TopCat.of X) j).basis_apply b l).symm
   change e (e.symm (bc.coord i)) (qToCHomology (TopCat.of X) j
     (supportedClass j X (C l) (inside l) (cycles l))) = _
-  rw [he, e.apply_symm_apply, Module.Basis.coord_apply]
-  exact bc.repr_self_apply l i
+  rw [he]
+  calc
+    e (e.symm (bc.coord i)) (bc l) = (bc.coord i) (bc l) :=
+      congrArg (fun f : Module.Dual ℂ _ => f (bc l))
+        (e.apply_symm_apply (bc.coord i))
+    _ = if l = i then 1 else 0 := bc.repr_self_apply l i
 
 end W863SmoothCycleCoordinates
