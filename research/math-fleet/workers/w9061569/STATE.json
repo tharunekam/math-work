@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "G26 designated label w9061569-erdos552-lattice-20261207t0101z confirmed live at operations revision 6788, checkpoint f21454364c14fe4b446acce470af8e6f9eba70c6, expiry 2026-12-13T22:22:16.793700Z. Worker base 8e93b9bd9ef6e98531802f98a569988a3a0f1f3a; integrate only with expected SHA and renew via existing stock planner.",
+  "coordination": "G26 same designated successor confirmed live at operations revision 6796; checkpoint e5b6b8ee5fd37bf3e4d28eb07d9dd212714e56dd, expiry 2026-12-13T23:21:52.743385Z. Worker base b837d9cea6308c63df9baa529ca8835dd784d4ee. Integrate with expected SHA and renew via stock planner.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4312,6 +4312,78 @@
         "notes": "Genuine small graph controls and separate exact rational profiles; none meets large degree threshold. No large witness construction."
       },
       "limitations": "Full graph theorem and spectral asymptotic transfer mathematical; eight scalar auxiliary declarations Lean kernel accepted. No canonical root proof or comprehensive novelty certification. Independent parallel helper agents unavailable. Remaining negative-even and mixed sign factor families unresolved."
+    },
+    "g26_clipped_spectral_energy": {
+      "proof": "e0c1107d493719f42adff0099ae6e6ec67bd7c5c",
+      "path": "clipped_spectral_energy.md",
+      "scope": "Actual simple C4-free minimum-degree graphs at every fixed offset j, N=(d+j)^2+floor((d+j)/2)+eta. For nonprincipal f_mu=(d-mu^2)^2/d, E_gamma=mean over N of (f_mu-gamma)_+, liminf E_1>=7/50; for 1<=gamma<=2 liminf E_gamma>=max(0,(12-8gamma-gamma²)/(8(4-gamma)),7/50-(gamma-1)). Positive up to gamma<2sqrt(7)-4. r_gamma/d liminf >= bound/sigma², sigma=2j+3/2, at gamma=1 nearest coefficient 14/225. All fixed finite quadratic lists X²-t_i X+B_i-d with t_i²<=gamma obey same residual bound, including arbitrary mixture of -1,0,+1 at every fixed offset. At alpha->j+1/2, E_gamma>=1/2-gamma/4. For d-regular E_gamma>=sigma-gamma. Main new step clip A's nonprincipal eigenvalues at sqrt(d), remove principal, ||A-B||_F²=O(N), exact ||B||op<=sqrt(d); T=min(F,gamma I) commutes B. Cross commutator and leakage tr(T C C^T)<=4d tr_H T give two scalar budgets. At gamma=1 split x=alpha-j at 2/5, both budgets sharp as scalar inequalities at x=p=2/5. No assertion of graph realization or universal forbidden orders.",
+      "lean": {
+        "modules": [
+          {
+            "module": "ClippedEnergy.lean",
+            "run": 49174410044,
+            "job": 151272467859,
+            "source_commit": "d75ccba36067c8265a16ee0fb1295a20c939d0bb",
+            "blob": "5d5dc5c8a2b7a900c9cf2c9f16a73d5474827c9b",
+            "sha256": "c80e3081bc21c872b9de1482a753e751263cf9ee1240f6851775da2b4e60d465",
+            "declarations": 7,
+            "exit_code": 0
+          },
+          {
+            "module": "ClippedThreshold.lean",
+            "run": 49174919656,
+            "job": 151274089844,
+            "source_commit": "d4101a434fd31a53282e2b0e244dddade732eba3",
+            "blob": "b4e5c0c23503cf0b4e20bac125d8034361528aa8",
+            "sha256": "88778036e1c98de74a036626f64554b4452dcd5f671eb5d2459e7701b5b6e6c7",
+            "declarations": 5,
+            "exit_code": 0,
+            "failed_first_run": 49174561163
+          },
+          {
+            "module": "ClippedCrossEnergy.lean",
+            "run": 49174708154,
+            "job": 151273417620,
+            "source_commit": "a7f39e34a4e121339166f77cd180eba78151f2ea",
+            "blob": "3119a5944775e6b94c1d7c8cb55c91716bd78f85",
+            "sha256": "ccc81c21dcfa7bfc3d582f1e89c1cd0853504972d563d537ef3a68d3a2466420",
+            "declarations": 4,
+            "exit_code": 0
+          }
+        ],
+        "receipt": "1c506d5ca084ffcda8a626b3200cc2c08d15ea29",
+        "receipt_path": "verification/g26/clipped-energy-compiler-receipts.json",
+        "new_declarations": 16,
+        "historical_G16_declarations_revalidated": 10,
+        "notes": "Actual successful compiler logs, exact pins, commands, allowed axiom reports, zero exits; immutable/current source contents and blob SHAs match. Threshold first attempt repaired multiplication-cancellation API using positive product, unchanged signatures."
+      },
+      "audit": {
+        "source_commit": "881f1ba29b92d1950b07e397101a3476d371954c",
+        "result_commit": "0fc093c3d8a71ddab2b92985d5969e5ce772e061",
+        "source_blob": "a3cc717b29041c2aac8d8ea44c182ff032e2cc63",
+        "result_blob": "036ad2fe12061559de190bd0dbf03bdc99b8b765",
+        "source_sha256": "d493d9433165dfc22ae32785d3b3b2788e6905e1175548f60bcbef02befa9f0f",
+        "result_sha256": "bc7b56c4843ab6554b18f4555a63ad87bd39e12345c2e59bc7700c9c4d3c62b0",
+        "graphs": 152,
+        "irregular": 118,
+        "nearest_band": 11,
+        "graph_cross_checks": 12276,
+        "row_diagonals": 1579,
+        "regular_centering_checks": 34,
+        "clip_commutation": 172,
+        "clip_distance": 688,
+        "leakage": 688,
+        "complement_capacity": 688,
+        "synthetic_spectra": 42,
+        "exact_graph_spectra": 1,
+        "threshold_profiles": 391476,
+        "cross_gap_profiles": 3876,
+        "negative_x_profiles": 10201,
+        "repeat_byte_identical": true,
+        "archive_blob_match": true,
+        "notes": "Small genuine graph controls, exact rational spectral matrices, and distinct scalar profiles; PG(2,3) incidence exact rational clipping positive control not nearest band. No numerical eigensolver."
+      },
+      "limitations": "Graph-to-spectral proof mathematical, sixteen supporting finite declarations kernel verified. No end-to-end Lean formalization, explicit universal threshold, canonical root proof or comprehensive external novelty. No independent helper agent tool."
     }
   },
   "results": [
@@ -4877,7 +4949,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Use new universal trace gap in general negative-even, mixed-sign and varying-factor arguments; attack exact-square small negative-even shifts and shifted-square ell=1,a=1 near-regular survivor, higher-offset unrestricted minimum-degree root. Explore stability of the HHL equality profile; do not replay G16 private-pair/isolate work. Follow live registry and pinned checker.",
+  "next_action": "Strengthen universal clipped-energy theorem using higher cross-block moments, degree-class support and algebraic conjugacy. Attack general mixed traces and unrestricted forbidden orders; retain prior exact-square and shifted-square obligations. Follow live lease and pinned verification; do not replay G16 discoveries or duplicate existing submissions.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5187,18 +5259,18 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Universal cross-class triangle energy gap and unrestricted adjacency spectral windows at all fixed offsets, plus all-negative fixed trace families. No universal forbidden orders.",
+  "current_scope": "Unrestricted positive-part clipped spectral-square energy at all fixed offsets; mixed traces and all factors with trace squared up to 2sqrt(7)-4, necessary linear exceptional multiplicity. Root remains open.",
   "most_recent_pinned_check": {
-    "module": "TraceWindowCapacity.lean",
-    "run": 49168161254,
-    "job": 151252440889,
-    "source_sha256": "9e8a9661bcc17e512110905ad3b912e741215d4a7d5e242a6d85cb42ae62fc3b",
-    "declarations": 8,
+    "module": "ClippedThreshold.lean",
+    "run": 49174919656,
+    "job": 151274089844,
+    "source_sha256": "88778036e1c98de74a036626f64554b4452dcd5f671eb5d2459e7701b5b6e6c7",
+    "declarations": 5,
     "exit_code": 0,
-    "receipt": "27acaa97969c0e4763889402aa205fb83dbca335"
+    "receipt": "1c506d5ca084ffcda8a626b3200cc2c08d15ea29"
   },
   "publication_reconciliation_latest": {
-    "root": "Public exact statement open; fresh canonical root proof path returns 404.",
+    "root": "Fresh public exact statement open, canonical root path HTTP 404.",
     "w103": {
       "pr": 328,
       "merged": true,
@@ -5241,7 +5313,7 @@
       "independent_compile": "success",
       "scope": "read-only"
     },
-    "limitation": "Fresh H2, H3 and W103 descendant canonical and immutable proof blobs match. Established attribution preserved. Signed API endpoints inaccessible; W103 PR328 merged; W121 owner compile failure/archive success, independent compile success, read-only. No duplicate filing."
+    "limitation": "Fresh H2, H3 and W103 descendant canonical and immutable proof blobs match. W103 PR 328 merged. Signed API endpoints inaccessible. W121 owner compile failure/archive success, independent compile success, read-only. No duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
