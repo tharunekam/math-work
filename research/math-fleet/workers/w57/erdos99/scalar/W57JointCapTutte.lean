@@ -502,3 +502,69 @@ theorem disjoint_triangle_ratio {R C n t : ℝ}
   nlinarith only [hh, hn, ht]
 
 end W57.JointRefillCountermodel
+
+
+/-! Arithmetic interfaces for CONVEX-BOUNDARY-EXCESS-PERIODIC-CORE.md.
+The convex collar, periodic counting and global packing comparison remain
+external geometric arguments. -/
+namespace W57.ConvexBoundaryExcess
+
+/-- Lower bound for the shielding depth of a short boundary segment. -/
+theorem clearance_depth {c r eta : ℝ}
+    (hc : 3/4 ≤ c) (hc2 : c^2 = 3/4)
+    (hr : 0 ≤ r) (hr2 : r^2 = 1-(1+eta)^2/4)
+    (he : 0 ≤ eta) (he' : eta ≤ 1/4) :
+    c-eta/2 ≤ r := by
+  have hp : 0 ≤ eta*(c-1/2-eta/2) :=
+    mul_nonneg he (by linarith)
+  have hs : (c-eta/2)^2 ≤ r^2 := by
+    nlinarith only [hp, hc2, hr2]
+  by_contra! hbad
+  have hp' := mul_pos (sub_pos.mpr hbad)
+    (show 0 < c-eta/2+r by linarith)
+  nlinarith only [hs, hp']
+
+/-- Charging a long boundary segment to its excess over unit length. -/
+theorem bad_segment_charge {eta l : ℝ}
+    (hl : 1+eta ≤ l) :
+    eta*l ≤ (1+eta)*(l-1) := by
+  nlinarith only [hl]
+
+/-- The linear shell term cancels against erosion of the core diameter.
+The shielding depth bound is supplied as a hypothesis on d. -/
+theorem shell_cancellation {c k D d a : ℝ}
+    (hc2 : c^2 = 3/4) (hk : 0 ≤ k) (hd : 0 ≤ d)
+    (ha : 0 ≤ a) (hac : a ≤ 2*c) (hD : d ≤ D-a) :
+    k*d^2 + 2*k*a*D ≤ k*D^2+3*k := by
+  have hs : d^2 ≤ (D-a)^2 := by
+    nlinarith only [mul_nonneg (sub_nonneg.mpr hD)
+      (show 0 ≤ D-a+d by linarith)]
+  have ht : a^2 ≤ 3 := by
+    nlinarith only [mul_nonneg (sub_nonneg.mpr hac)
+      (show 0 ≤ 2*c+a by linarith), hc2]
+  have h1 := mul_le_mul_of_nonneg_left hs hk
+  have h2 := mul_le_mul_of_nonneg_left ht hk
+  nlinarith only [h1, h2]
+
+/-- Balance the bad-boundary cost at eta=sqrt(E/D), expressed
+without a division or square root. -/
+theorem balanced_excess {eta D B k : ℝ}
+    (he : 0 < eta) (he' : eta ≤ 1/4) (hD : 0 ≤ D)
+    (hk : k ≤ 1) (hB : eta*B ≤ (1+eta)*D*eta^2) :
+    2*k*eta*D+6*B ≤ 10*D*eta := by
+  have h1 : B ≤ (1+eta)*D*eta := by
+    by_contra! hbad
+    have hp := mul_pos he (sub_pos.mpr hbad)
+    nlinarith only [hp, hB]
+  have h2 : (1+eta)*D*eta ≤ (5/4)*D*eta := by
+    have hp := mul_nonneg (show 0 ≤ 1/4-eta by linarith)
+      (mul_nonneg hD (le_of_lt he))
+    nlinarith only [hp]
+  have h3 : k*eta*D ≤ eta*D := by
+    have hp := mul_nonneg (show 0 ≤ 1-k by linarith)
+      (mul_nonneg (le_of_lt he) hD)
+    nlinarith only [hp]
+  have h4 : 0 ≤ D*eta := mul_nonneg hD (le_of_lt he)
+  nlinarith only [h1, h2, h3, h4]
+
+end W57.ConvexBoundaryExcess
