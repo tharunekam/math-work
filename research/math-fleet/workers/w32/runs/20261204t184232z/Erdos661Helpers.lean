@@ -13461,6 +13461,7 @@ theorem quotientTree_fixedPinCard {G : Type*} [AddGroup G] [DecidableEq G]
   classical
   have hi : Function.Injective (fun a : G => a - b) := by
     intro x y h
+    change x - b = y - b at h
     calc
       x = (x - b) + b := (sub_add_cancel x b).symm
       _ = (y - b) + b := by rw [h]
@@ -13490,14 +13491,13 @@ theorem quotientTree_binaryBoundaryThreeFour (x : ℝ) (hx : 0 ≤ x) :
   exact mul_nonneg (mul_nonneg (pow_nonneg hx 3) ha) hb
 
 theorem quotientTree_separableInteger (a b c d : ℤ)
-    (ha : -1 ≤ a) (ha' : a ≤ 1) (hb : -1 ≤ b) (hb' : b ≤ 1)
-    (hc : -1 ≤ c) (hc' : c ≤ 1) (hd : -1 ≤ d) (hd' : d ≤ 1)
+    (ha : -1 ≤ a) (ha' : a ≤ 1) (_hb : -1 ≤ b) (_hb' : b ≤ 1)
+    (hc : -1 ≤ c) (hc' : c ≤ 1) (_hd : -1 ≤ d) (_hd' : d ≤ 1)
     (he : a + 3 * b = c + 3 * d) : a = c ∧ b = d := by
   omega
 
-/-- Explicit integer coefficient positivity certificate at x = 1+t.
-This candidate has not yet been compiled; the exact coefficients are
-independently computed in separable.py and separable.js. -/
+/- Explicit integer coefficient positivity certificate at x = 1+t.
+The exact coefficients are independently computed in separable.py and separable.js. -/
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
 theorem quotientTree_binaryBoundarySevenNinthsShifted (t : ℝ) (ht : 0 ≤ t) :
@@ -13815,5 +13815,35 @@ theorem omitted_factor_norm (L p m a b c d : ℤ)
     (hL : L = (a*c-b*d)^2+(a*d+b*c)^2)
     (hp : p = a^2+b^2) (hm : m = c^2+d^2) : L = p*m := by
   rw [hL,hp,hm,norm_mul]
+
+end Fleet661.CoupledPairs
+
+namespace Fleet661.CoupledPairs
+
+def rotateDigit (d : ℤ × ℤ) : ℤ × ℤ := (-d.2,d.1)
+
+def rotatePair (d : (ℤ × ℤ) × (ℤ × ℤ)) : (ℤ × ℤ) × (ℤ × ℤ) :=
+  (rotateDigit d.1, rotateDigit d.2)
+
+theorem triangle_rotation_local :
+    ((triangleDiffs false).filter (fun d => rotatePair d ∈ triangleDiffs false)).card = 1 ∧
+    ((triangleDiffs false).filter (fun d => rotatePair d ∈ triangleDiffs true)).card = 0 ∧
+    ((triangleDiffs true).filter (fun d => rotatePair d ∈ triangleDiffs false)).card = 0 ∧
+    ((triangleDiffs true).filter (fun d => rotatePair d ∈ triangleDiffs true)).card = 12 := by decide
+
+theorem line_vectors_twice (b : ℕ) :
+    2*(Fleet661.MixedBisectors.parityCount 7 12 b).2 =
+      (19:ℤ)^b-(-5:ℤ)^b := by
+  simpa using Fleet661.MixedBisectors.parityCount_odd_twice 7 12 b
+
+theorem triangle_vectors_twice (b : ℕ) :
+    2*(Fleet661.MixedBisectors.parityCount 13 18 b).2 =
+      (31:ℤ)^b-(-5:ℤ)^b := by
+  simpa using Fleet661.MixedBisectors.parityCount_odd_twice 13 18 b
+
+theorem triangle_rotatable_twice (b : ℕ) :
+    2*(Fleet661.MixedBisectors.parityCount 1 12 b).2 =
+      (13:ℤ)^b-(-11:ℤ)^b := by
+  simpa using Fleet661.MixedBisectors.parityCount_odd_twice 1 12 b
 
 end Fleet661.CoupledPairs
