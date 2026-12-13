@@ -107,4 +107,61 @@ theorem disk_shortening_polynomial_78000 {D a r : ℝ}
   exact lt_of_lt_of_le hstrict
     (mul_le_mul_of_nonneg_left hmono (sq_nonneg (D - 3 / 40)))
 
+
+/-! Hull-cap residual interfaces. The geometric area budget and incidence
+count remain hypotheses. No assertion of the unrestricted conjecture. -/
+theorem hull_cap_absorption {n m B S Q eps c U b delta gamma : ℝ}
+    (hQ : 0 ≤ Q) (hc : 0 ≤ c) (hB : 0 ≤ B)
+    (hcount : n - 3 * m ≤ B / 2 + Q * S)
+    (habs : (1 : ℝ) / 2 ≤ Q * eps)
+    (harea : c * eps * B + c * S + gamma * b + delta ≤ U) :
+    c * (n - 3 * m) + Q * (gamma * b + delta) ≤ Q * U := by
+  have ht := mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left habs hc) hB
+  calc
+    c * (n - 3 * m) + Q * (gamma * b + delta) ≤
+        c * (B / 2 + Q * S) + Q * (gamma * b + delta) :=
+      add_le_add_right (mul_le_mul_of_nonneg_left hcount hc) _
+    _ ≤ Q * (c * eps * B + c * S + gamma * b + delta) := by
+      nlinarith only [ht]
+    _ ≤ Q * U := mul_le_mul_of_nonneg_left harea hQ
+
+theorem hull_cap_constants :
+    ((1732 : ℝ) / 1000)^2 < 3 ∧
+    3 < ((173206 : ℝ) / 100000)^2 ∧
+    ((5 : ℝ) / 8)^2 < 1 / 2 ∧
+    (314159 : ℝ) / 900000 - (173206 / 100000) / 6
+       - 2 * (23 / 80) / 1200 > 599 / 10000 ∧
+    (1 : ℝ) - (23 / 500) * (1732 / 1000)
+       - (599 / 10000) * (1732 / 1000) / (22 / 7)
+       + (7 / 3) / 9600 < 888 / 1000 ∧
+    (5 / 16 : ℝ) / (1733 / 1000) + 4 * (23 / 500)
+      + 4 * (599 / 10000) / (22 / 7) - 2 * (21 / 100) > 1 / 50 := by
+  norm_num
+
+theorem hull_matching_ratios {f : ℝ} (hf : f ≤ 888 / 1000) :
+    (1 - (1 / 16 : ℝ) * f / (23 / 160)) / 3 > 51 / 250 ∧
+    (1 - (1 / 14 : ℝ) * f / (23 / 160)) / 3 > 93 / 500 ∧
+    (1 - (1 / 10 : ℝ) * f / (23 / 160)) / 3 > 1 / 8 ∧
+    (1 - (1 / 9 : ℝ) * f / (23 / 160)) / 3 > 1 / 10 ∧
+    (1 - (1 / 8 : ℝ) * f / (23 / 160)) / 3 > 3 / 40 ∧
+    (1 - (17 / 125 : ℝ) * f / (23 / 160)) / 3 > 1 / 19 := by
+  exact ⟨by linarith, by linarith, by linarith, by linarith,
+    by linarith, by linarith⟩
+
+theorem hull_shortening_polynomial {D a L R : ℝ}
+    (hD : 9600 ≤ D) (ha : 0 ≤ a) (ha' : a ≤ 5 / 2)
+    (hR : R ≤ 4) (hlin : (1 : ℝ) / 50 ≤ a - L - 2 * (21 / 100)) :
+    D^2 + L * D + R < (D - 21 / 100)^2 * (1 + a / D) := by
+  have hDp : 0 < D := by linarith
+  have hmain := mul_le_mul_of_nonneg_right hlin (le_of_lt hDp)
+  have hsmall : 0 ≤ ((21 : ℝ) / 100)^2 * a / D := by positivity
+  have hexpand :
+      (D - 21 / 100)^2 * (1 + a / D) - (D^2 + L * D + R) =
+        (a - L - 2 * (21 / 100)) * D +
+          ((21 : ℝ) / 100)^2 - 2 * (21 / 100) * a +
+          ((21 : ℝ) / 100)^2 * a / D - R := by
+    field_simp [ne_of_gt hDp] <;> ring
+  linarith
+
 end W57.JointCapTutte
