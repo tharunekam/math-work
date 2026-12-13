@@ -240,3 +240,50 @@ theorem affine_ratio_growth {m M D hi lo eta : ℝ}
         _ ≤ M := hsum
 
 end W57.StrictAffine
+
+
+/-! Scalar interfaces for CORE-MIDPOINT-STRAIN.md. The geometric diameter
+pair construction, finite convex hull separation and equilibrium extraction
+are not asserted here. -/
+namespace W57.CoreMidpoint
+
+/-- Two disjoint diameter pairs: the difference of consistently oriented
+chord vectors has squared norm at least two. -/
+theorem disjoint_diameter_vector_gap {D x y u v s t : ℝ}
+    (hu : u^2 + v^2 = D^2) (hs : s^2 + t^2 = D^2)
+    (hf1 : (x+(u+s)/2)^2 + (y+(v+t)/2)^2 ≤ D^2)
+    (hf2 : (x-(u+s)/2)^2 + (y-(v+t)/2)^2 ≤ D^2)
+    (hn1 : 1 ≤ (x+(u-s)/2)^2 + (y+(v-t)/2)^2)
+    (hn2 : 1 ≤ (x-(u-s)/2)^2 + (y-(v-t)/2)^2) :
+    2 ≤ (u-s)^2 + (v-t)^2 := by
+  nlinarith only [hu, hs, hf1, hf2, hn1, hn2]
+
+/-- Exact numerator for the derivative of a pair's squared separation
+under the radial cubic velocity, using midpoint and displacement. -/
+theorem radial_cubic_numerator (x y u v : ℝ) :
+    u * (((x+u/2)^2+(y+v/2)^2)*(x+u/2) -
+         ((x-u/2)^2+(y-v/2)^2)*(x-u/2)) +
+    v * (((x+u/2)^2+(y+v/2)^2)*(y+v/2) -
+         ((x-u/2)^2+(y-v/2)^2)*(y-v/2)) =
+    (u^2+v^2)*(x^2+y^2) + (u^2+v^2)^2/4 + 2*(x*u+y*v)^2 := by
+  ring
+
+theorem outer_stress_mass {D p : ℝ} (hD : 0 < D)
+    (h : (D^2-1)/4 ≤ (1-p)*(3*D^2/16)+p*D^2) :
+    (D^2-4)/(13*D^2) ≤ p := by
+  apply (div_le_iff₀ (by positivity : 0 < 13*D^2)).2
+  nlinarith only [h]
+
+theorem midpoint_constants :
+    (49/100 : ℝ) - (49/100)^3/6 > 47/100 ∧
+    (26/100 : ℝ) - (26/100)^3/6 > 1/4 := by
+  norm_num
+
+/-- At a first-order tie, a strict imaginary-square gap gives strict
+squared pair-length ordering for every positive perturbation parameter. -/
+theorem tied_quadratic_ratio {t h i j : ℝ} (ht : 0 < t) (hij : j^2 < i^2) :
+    (1+t*h)^2 + (t*j)^2 < (1+t*h)^2 + (t*i)^2 := by
+  have hh := mul_lt_mul_of_pos_left hij (sq_pos_of_pos ht)
+  nlinarith only [hh]
+
+end W57.CoreMidpoint
