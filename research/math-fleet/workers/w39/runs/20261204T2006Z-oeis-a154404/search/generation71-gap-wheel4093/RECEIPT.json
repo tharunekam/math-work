@@ -1,0 +1,154 @@
+{
+  "generation": 71,
+  "run_id": "w39-recovery-20261213t0707z",
+  "claim_commit": "a7799c0a1202b5843becad318cfd7c2d26f526a6",
+  "planner_run": 49080154687,
+  "planner_job": 150973103828,
+  "planner_proposal_sha256": "6742edae5d4410de2c8087c843339268a308f54cde3cb7c5c52daf7910743583",
+  "planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+  "parent": "8b9170988dc63967194512e15bc0aa65556bfa4e",
+  "scope": "Every feasible lift of 4096 selected CRT classes in a previously unsearched (by g52, g53, g67) constant-inventory subinterval. Not all integers in the enclosing interval.",
+  "enclosing_gap": [
+    "7540113804746346433",
+    "7776332105282831573"
+  ],
+  "interval": [
+    "7595647869623398724",
+    "7752449935158589541"
+  ],
+  "prior_ranges": {
+    "g52_upper": "7540113804746346432",
+    "g67_lower": "7776332105282835668",
+    "g53_lower": "8353057846896079236"
+  },
+  "modulus": "13082761331670030",
+  "classes": 4096,
+  "beam_width_per_parity": 2048,
+  "shifts": 3172,
+  "prime_wheel": 4093,
+  "targets": 49105,
+  "tests_per_implementation": 4924964,
+  "distinct_prime_witness_occurrences": 1682700,
+  "indexed_triples": 1686962,
+  "min_distinct": 8,
+  "min_indexed": 8,
+  "counterexamples": 0,
+  "unique_minimizer": "7738953496400354605",
+  "minimizer_certificate": {
+    "eligible_indexed_pairs": 3181,
+    "distinct_residuals": 3172,
+    "even": 1971,
+    "proper_divisor": 1140,
+    "fermat": 53,
+    "prime": 8,
+    "nonbase_Lucas_nodes": 80,
+    "verification": "verify.py: pure integer Lucas certificates with complete factorizations of p-1; reconstruct all eligible index pairs, verify every nonprime by evenness, proper divisor, or Fermat congruence.",
+    "witnesses": [
+      "11 31 7724408860361127607",
+      "15 9 7738953496400349133",
+      "48 5 7738953491592827587",
+      "48 16 7738953491557469959",
+      "53 31 7724408807044836523",
+      "54 5 7738953410132783291",
+      "69 6 7738835827369893479",
+      "86 1 7318757355672864931"
+    ]
+  },
+  "prior_sources": {
+    "commit": "8b9170988dc63967194512e15bc0aa65556bfa4e",
+    "search": "ee12a2250cdd2d01af22c1502a312ae98d0aaafc",
+    "audit": "475eada467d7f5903e4388516031eb9d2619bce8"
+  },
+  "source_sha256": {
+    "search.cpp": "3d3057d96ff4c77bc51701f2d952ce95c3da51378cc0a8df309cff901e67044c",
+    "audit.cpp": "253ee4b996b430a2eb8bd3fa2ebc0348f17a0df4a96e61920f5c158484c2c9d8",
+    "verify.py": "15140117bc1cd55ca08578470b32df9c66e085e68685ad48eb437fc9c84927a4",
+    "lucas.tsv": "f9184e57c51ed97ebb1e5e1d62282e95f96b12749286ca82e6865f373f3d36a6",
+    "verify.log": "39308e1b324295e28466cda946e8c069a283ce9da43a145e7fe7b78ef274c457"
+  },
+  "raw_sha256": {
+    "classes.tsv": "03bb95e95e0148fe8404c9276a0d77af22178b4138d167d1e268c08d33e824cb",
+    "primary.tsv": "9418a6ed8e32400ea8b5895ce4e0aeec05d440c311f98f9a4cc82c683c18d263",
+    "audit-0.tsv": "de1c693fff04f10fc50380322dcd97941cf14624a053b5a59261217f26b499fc",
+    "audit-1.tsv": "b2f5c4e5927114ba7f3818871f55cfd67eb66a19f9a5b15842c86e378904bc8f",
+    "audit-2.tsv": "aef5a882b6c252d14f23795559a921deb18654b7b1e48df5e36a710bbe870933",
+    "audit-3.tsv": "64e6d47116779e658263fbc9ddb04caca3c8affa00b0ebcab8c72b1ff579a244",
+    "search.log": "2d702d4d714fe9dfa4c1c069d99e5b5a2f55cb45436672ff20ab75da8d0fc656",
+    "audit-0.log": "dd97d2d25ec0102fee0f5b9ba7de5b1c08318137d20e2e1c3c5fa73e544bb543",
+    "audit-1.log": "670623c69daf323d3a4de6ffd6bd276197c43cdba22409ff1324a9b2027142ab",
+    "audit-2.log": "4c0f2e24bcd5714d6ad1ec0a01dd8a3c86660dfab6e98f514747a2007dcd6065",
+    "audit-3.log": "19b4af53e586ff786315328af310f3a68c1206773fa1cfb3f02e3a4b6e4519fa"
+  },
+  "raw_stream_bytes": 23744077,
+  "raw_classes_bytes": 70054,
+  "byte_identical": true,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "commands": [
+    "g++ -O3 -std=c++20 -pthread -Wall -Wextra search.cpp -o search",
+    "g++ -O3 -std=c++20 -pthread -Wall -Wextra audit.cpp -o audit",
+    "./search >search.log",
+    "for i in 0 1 2 3; do ./audit $i 4 >audit-$i.log; done",
+    "cat audit-{0,1,2,3}.tsv | cmp primary.tsv -",
+    "python3 verify.py >verify.log"
+  ],
+  "wall_seconds": {
+    "primary": 4.01,
+    "audit": [
+      1.17,
+      1.21,
+      1.03,
+      1.08
+    ]
+  },
+  "audit_shards": [
+    {
+      "shard": 0,
+      "targets": 12288,
+      "tests": 1273856,
+      "witnesses": 435306,
+      "triples": 436482,
+      "min": 10
+    },
+    {
+      "shard": 1,
+      "targets": 12288,
+      "tests": 1261160,
+      "witnesses": 431149,
+      "triples": 432304,
+      "min": 9
+    },
+    {
+      "shard": 2,
+      "targets": 12241,
+      "tests": 1177984,
+      "witnesses": 402191,
+      "triples": 403103,
+      "min": 8
+    },
+    {
+      "shard": 3,
+      "targets": 12288,
+      "tests": 1211964,
+      "witnesses": 414054,
+      "triples": 415073,
+      "min": 9
+    }
+  ],
+  "exit_status": "All compilation, both primality implementations, all four independent shards, byte comparison, pure-integer certificate generation and standalone certificate verification completed successfully.",
+  "primality": "Primary seven deterministic uint64 bases; independent first twelve prime bases (Sorenson–Webster, Math. Comp. 86 (2017), 985–1003). Each residual exceeds wheel primes, avoiding equal-prime exception.",
+  "limitations": [
+    "Only selected classes; heuristic beam, not all classes or whole interval. Disjoint from g52, g53 and g67 exact intervals; earlier scattered searches may overlap.",
+    "Raw streams and full logs not uploaded; exact hashes and immutable source retained. Compact Lucas data suffices to independently check all 3181 indexed pairs of the unique minimizer without SymPy or bounded-base completeness.",
+    "SymPy was used only to find Lucas factorizations; pure Python verifier checked them independently.",
+    "No Lean check and no full conjecture resolution."
+  ],
+  "root_proved": false,
+  "lean_verified": false,
+  "git_blobs": {
+    "search.cpp": "0dabfa0fdbdbb8ee6704e65dc6cc39efc9c2749b",
+    "audit.cpp": "68f9ba3854f0440d74befe55326926e483651559",
+    "verify.py": "985bdfc7e494fb9d1240cd0541ff86cb2b1d3f94",
+    "lucas.tsv": "dbfdf92b61f83f423921de93f346bfc31cf1e7ba",
+    "verify.log": "7c7d339ce489da111dd420e7c8fe80ff352127af"
+  }
+}
