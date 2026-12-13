@@ -1154,3 +1154,8 @@ Official run 49148578607 failed under Lean 4.33.1, line 31 unnecessarySeqFocus. 
 ## December 13 support-rate native failure and candidate repair
 
 Official run 49168622976, job 151253927542, failed under Lean 4.33.1: line 46 `No goals to be solved` after `field_simp [hp]`. Remove redundant `ring`, retaining every statement and checker restriction. [Failure receipt](verification/receipts/hosted-49168622976-support-rate-failure-20261213.json) matches API and upload log digest; ZIP not independently rehashed. [Repair request](verification/requests/occupancy-recursive-support-rate-repair-20261213.json) pins all six declarations. No new kernel credit. Lease generation nine through 2026-12-14T00:20:00Z. Root IN_PROGRESS.
+
+
+## December 13 recursive forced precoverage
+
+[Proof](computations/higher-rank-link-extension/occupancy-recursive-forced-precoverage-20261213.md), [exact replay](computations/higher-rank-link-extension/occupancy-recursive-forced-precoverage-20261213.js), [receipt](computations/higher-rank-link-extension/occupancy-recursive-forced-precoverage-20261213-receipt.json). Precover all mandatory (r-1,1) missing types before clock selection, removing only redundant parent requests. General arbitrary precover/positive rate and weight formula; exact classification of affected child types at every rank. 7287 labelled occupancies, 40215 parent checks, 1155 skipped constraints, 58 mass checks. All eleven pinned support-rate lower bounds improve at 50 digits, ten at 30 digits. Earlier 30-digit strict-gain assertion failed for a tiny correction, resolved by finer directed precision. No global-best or native credit. Root IN_PROGRESS.
