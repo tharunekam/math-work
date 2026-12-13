@@ -439,3 +439,66 @@ theorem weak_unit_motion {t a b : ℝ} (ht : 0 ≤ t)
   linarith
 
 end W57.ProjectedCycle
+
+
+/-! Scalar interfaces for JOINT-STRESS-REFILL-COUNTERMODEL.md.
+Periodic repetition, Thue's packing density bound, lattice counting,
+and the ring geometry are external hypotheses, not proved here. -/
+namespace W57.JointRefillCountermodel
+
+/-- The rhombic covolume surplus is at most two thirds of the squared-gap
+parameter, after normalization by the triangular covolume. -/
+theorem rhombic_covolume_excess {h c eta : ℝ}
+    (hc : 0 < c) (hc2 : c^2 = 3/4)
+    (hh : h^2 = c^2 + eta - eta^2) :
+    h/c - 1 ≤ 2*eta/3 := by
+  have hp : 2*c*(h-c) ≤ eta := by
+    nlinarith only [hh, sq_nonneg (h-c), sq_nonneg eta]
+  have he : 2*c*(c*(2*eta/3)) = eta := by
+    calc
+      2*c*(c*(2*eta/3)) = (4/3*c^2)*eta := by ring
+      _ = eta := by rw [hc2]; ring
+  have hb : h-c ≤ c*(2*eta/3) := by
+    apply (mul_le_mul_left (show 0 < 2*c by positivity)).mp
+    rw [he]
+    exact hp
+  have hd : h/c ≤ 1+2*eta/3 := by
+    apply (div_le_iff₀ hc).2
+    nlinarith only [hb]
+  linarith only [hd]
+
+/-- An integer local cardinality gain is impossible under the periodic
+density budget with period less than K and surplus at most 2/(3*K²). -/
+theorem periodic_gain_nonpositive {g : ℤ} {m K e : ℝ}
+    (hm : 0 ≤ m) (hmK : m < K) (hK : 0 < K)
+    (he : e ≤ 2/(3*K^2)) (hg : (g : ℝ) ≤ m^2*e) :
+    g ≤ 0 := by
+  have hmsq : m^2 < K^2 := by
+    nlinarith only [mul_pos (sub_pos.mpr hmK) (show 0 < K+m by linarith)]
+  have hs : m^2*e ≤ m^2*(2/(3*K^2)) :=
+    mul_le_mul_of_nonneg_left he (sq_nonneg m)
+  have hr : m^2*(2/(3*K^2)) < 1 := by
+    rw [← mul_div_assoc]
+    apply (div_lt_iff₀ (show 0 < 3*K^2 by positivity)).2
+    nlinarith only [hmsq, sq_nonneg K]
+  have hcast : (g : ℝ) < 1 := lt_of_le_of_lt (hg.trans hs) hr
+  have hi : g < (1 : ℤ) := by exact_mod_cast hcast
+  omega
+
+/-- The interior anchor count is strictly greater than one eighth of
+the total-site upper bound, when the indicated cell estimates hold. -/
+theorem disjoint_triangle_ratio {R C n t : ℝ}
+    (hR : 150 ≤ R) (hC : 0 < C)
+    (hn : n ≤ C*R^2)
+    (ht : C*(3*R/4-4)^2/4 ≤ t) :
+    n < 8*t := by
+  have hgap : (18/25 : ℝ)*R < 3*R/4-4 := by linarith
+  have hsum : 0 < (3*R/4-4)+(18/25 : ℝ)*R := by linarith
+  have hsq : ((18/25 : ℝ)*R)^2 < (3*R/4-4)^2 := by
+    nlinarith only [mul_pos (sub_pos.mpr hgap) hsum]
+  have hs : R^2 < 2*(3*R/4-4)^2 := by
+    nlinarith only [hsq, sq_nonneg R]
+  have hh := mul_lt_mul_of_pos_left hs hC
+  nlinarith only [hh, hn, ht]
+
+end W57.JointRefillCountermodel
