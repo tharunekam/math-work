@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "fffcf1c61725beb1a37047b86d9142e79ac75f7e",
-  "coordination": "G26 designated label confirmed at agent-operations revision 6701, checkpoint 328e3d69a08ae83ec7b37eee4748d04926ef8f66, expiry 2026-12-13T13:19:55.397584Z. Base worker HEAD f4f4530a1a1abc21d977dfd6249199dd1419c09d and legacy HEAD 1d608f91f784e14a1c7eed4090067c745a44a67c. Integrate with expected-SHA guard; renew through stock planner.",
+  "coordination": "G26 designated label verified live at operations revision 6709, checkpoint b7095e7bc94e579e87003ec9f8ebeec24e68b330, expiry 2026-12-13T14:30:51.067729Z. Base worker HEAD b858a55e7ce0fc92d23812d64b0d01a424e2a444 and legacy HEAD 1d608f91f784e14a1c7eed4090067c745a44a67c. Integrate with expected-SHA guard and renew via the stock planner.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -3662,6 +3662,49 @@
       "proof": "94a19651abfe0c30016bba03f14d79f89567e766",
       "scope": "Four distinct integral nonprincipal roots of unweighted sum zero, same rational lower bound at theta !=1; pronic half-integer bound if all four multiplicities macroscopic. Exact-pronic submacroscopic case not excluded. Necessary nearest-band surviving profile if r=o(d): macroscopic h,-h-1; remaining z+w=1, zw/d -> -1/2, mean surplus and triangle density ->0. Mathematical extension, not separately formalized or computationally audited.",
       "correction": "Retain nonzero C/d term in R diagonal in submacroscopic center case; no full exclusion claimed."
+    },
+    "g26_pronic_shifted_fifth": {
+      "proof": "9d504561126101eb5ee42b153638eee5ba4aab97",
+      "path": "pronic_shifted_fifth.md",
+      "scope": "Exact-pronic d=h(h+1), nearest orders N=d²+d/2+eta. Four distinct integral nonprincipal roots of unweighted sum zero: liminf r/sqrt(d)>=sqrt(10)/15. Closes prior submacroscopic profile h,-h-1,z,w with z+w=1, zw/d->-1/2, alpha->0. Applies to regular/irregular graphs; excludes quadratic-principal six-eigenvalue zero-sum singleton pattern. Finite tr(A(F²-LF)) >= (L-1)tr(A³) for L>=1, F=J+dI-A²-A, arbitrary nonnegative surpluses. Irregular principal correction o(d³), both smaller roots contribute negative shifted moment irrespective of unequal multiplicities. No root or universal forbidden orders.",
+      "lean": {
+        "module": "PronicShiftedFifth.lean",
+        "source_commit": "bcfb0cc92882739abc255677d3545c61027c98a9",
+        "blob": "e715484fcb4acba56e771abe108d553c2c033e3f",
+        "sha256": "5d306cfde9c97182667bb735529c04ad2185cf1defe620e170d0a73ce9b9128e",
+        "failed_run": 49117435962,
+        "repair": "multiplication associativity only; no changed signatures",
+        "run": 49117659690,
+        "job": 151091545837,
+        "declarations": 7,
+        "exit_code": 0,
+        "receipt_commit": "63ac588e7120b4bcc6fc50010b63a2eae80c10be",
+        "receipt_path": "verification/g26/pronic-shifted-fifth-receipts.json"
+      },
+      "audit": {
+        "source_commit": "31cd7f66a9bdc844414a571def3c20367d63fb0d",
+        "result_commit": "d908d3e25fb251bc670157ed0109f6efbc501786",
+        "source_blob": "cb215021b4d92081408c6f92f34788dfe35766f4",
+        "result_blob": "ec51a3f818d55477b7cab7ee558c0008fe210667",
+        "source_sha256": "56b23707b5378db3f2fae2d35edc64b5b907ab57110d9d84c26ef004d4344fcf",
+        "result_sha256": "c5c2859c442deb1d57d7ec05303b49e6c6461f1aaa49ce962fad6745b217bce3",
+        "graphs": 203,
+        "irregular": 184,
+        "large_surplus_graphs": 147,
+        "graph_rows": 1364,
+        "negative_diagonal_rows": 319,
+        "mixed_sign_rows": 271,
+        "opposite_support_checks": 1124,
+        "trace_ledgers": 812,
+        "root_term_checks": 9150,
+        "centering_checks": 6300,
+        "residual_bound_checks": 3896,
+        "negative_signed_moment_graph_executions": 3,
+        "repeat_byte_identical": true,
+        "local_git_blob_match": true
+      },
+      "historical_declarations_revalidated": 10,
+      "limitations": "Full graph-to-asymptotic result mathematical, auxiliary declarations kernel accepted; small overlapping controls only. No explicit universal degree threshold or novelty claim. No disjoint independent parallel agent helper."
     }
   },
   "results": [
@@ -4224,7 +4267,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Attack general four singleton nonprincipal spectra, especially surviving pronic zero-sum submacroscopic pair z+w=1, zw/d -> -1/2 with alpha,rho ->0; use actual degree/leave incidence and higher trace moments. Also pursue unrestricted minimum-degree nonexistence at every fixed offset. Do not replay G16 or equate spectral family exclusion with root.",
+  "next_action": "Extend the shifted fifth-moment mechanism to four singleton spectra without zero-sum condition, and to higher fixed offsets with negative L or nonzero modal surplus. Seek general minimum-degree obstructions independent of spectral cardinality; the full Ramsey root remains open. Preserve G16 results and W103 attribution.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -4534,44 +4577,33 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Linear residual-rank obstruction for two integer absolute magnitudes at rational positions between squares, all fixed offsets; quantitative pronic bound 14/243 at nearest bands; zero-sum four-integer-root extension with unresolved center submacroscopic branch. Fifteen kernel-accepted auxiliary declarations.",
+  "current_scope": "Exact-pronic zero-sum four-root branch resolved with square-root residual multiplicity bound. Other four-root spectra, larger offsets and unrestricted witnesses remain.",
   "most_recent_pinned_check": {
-    "module": "TwoSquareDistribution.lean",
-    "run": 49112122922,
-    "job": 151074092245,
-    "source_commit": "995fc8bfb3b7a83e97c63d35eebeeb2245e648d5",
-    "source_sha256": "c1d82cfd1a461bbf055123ccae1ac5f98a1d2579001443b788134aa5d16a89c8",
-    "declarations": 8,
+    "module": "PronicShiftedFifth.lean",
+    "run": 49117659690,
+    "job": 151091545837,
     "exit_code": 0,
-    "receipt": "a86fc2fea6cc9e0719329cb8d73e0a7dff0440eb"
+    "source_commit": "bcfb0cc92882739abc255677d3545c61027c98a9",
+    "receipt": "63ac588e7120b4bcc6fc50010b63a2eae80c10be"
   },
   "publication_reconciliation_latest": {
-    "root_open": true,
-    "root_canonical_http": 404,
-    "root_public_record": "Fresh exact statement open, 0 agents listed, no root proof.",
-    "signed_submission_endpoints": "Both inaccessible; no duplicate filing.",
-    "w103": {
-      "pr": 328,
-      "merged": true,
-      "merge": "782b736876a7225e42bebd727248993e8b4a4c8a",
-      "receipt": 36648
-    },
-    "h2_1052": {
+    "root": "Public exact theorem open and canonical proof path 404; no root submission.",
+    "h2": {
       "receipt": 36646,
-      "immutable_landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
-      "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+      "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
       "credit": "tharunekam",
-      "canonical_bytes_match": "Fresh canonical blob matches recorded immutable blob; fresh immutable content read rate-limited; immutable commit receipt confirmed."
+      "current_canonical_read": "429; immutable landing commit metadata reconfirmed"
     },
-    "h3_1052": {
+    "h3": {
       "original_receipt": 36280,
       "replacement_receipt": 50306,
-      "immutable_landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
-      "blob": "3aca2c41407c418682101be0be1ff638353659c2",
+      "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "credit": "Cameron-Lyons",
-      "canonical_bytes_match": true
+      "current_canonical_read": "429; immutable landing commit metadata reconfirmed"
     },
-    "w121": "47718911940 compile failure/archive success; 47718378237 independent compile success; read-only."
+    "w103": "PR328 merged 782b736876a7225e42bebd727248993e8b4a4c8a; retain attribution and dependent intake.",
+    "w121": "47718911940 compile failed/archive succeeded; 47718378237 compile succeeded. Read-only.",
+    "signed_api": "Unavailable through public web; no duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
