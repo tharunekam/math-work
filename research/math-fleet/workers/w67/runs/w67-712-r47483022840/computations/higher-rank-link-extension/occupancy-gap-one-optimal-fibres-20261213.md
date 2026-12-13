@@ -29,3 +29,7 @@ The formula implies q_r~r^3/2 and F_r(q_r)->1 as r->infinity: the distinct mass 
 ## Executed exact replay
 
 The attached standalone JS checks the two exact adjacent ratio signs and the two integer-scaled Taylor sufficient inequalities for r=3..100, small explicit ratio scans, and independent inclusion-exclusion polynomial integrals vs the product recurrence. It evaluates directed lower/upper products at scale 10^40 for r=3..50 and independently checks exact fractions through rank 8. See receipt. No claim of full Lean formalization; candidate scalar bridges separately requested.
+
+## Arbitrary fibre weights under the same clock rule
+
+For a fixed q, replace equal weights by arbitrary nonnegative weights w_i summing to one, while preserving the uniform independent clock law. Every distinct child has the same retention probability H_(q-r), independent of its weight. The retained density expectation is therefore r! e_r(w) H_(q-r), with repeated children missing. The elementary symmetric polynomial is maximized by equal weights: with all other coordinates fixed, replacing two weights by their average preserves their sum and increases their product, and e_r depends on them as e_r(rest)+(w_i+w_j)e_(r-1)(rest)+w_i*w_j*e_(r-2)(rest), whose last coefficient is nonnegative. Iterated averaging converges to equal weights and continuity gives the claim. Thus the same q_r and F_r(q_r) maximize this clock estimator even allowing arbitrary fibre weights. This does not optimize the clock law or repair strategy.
