@@ -17,11 +17,11 @@ let basis=gp.map((v,j)=>mul(v,hp[k-j])),A=[],B=[];
 for(let t=0;t<3**k;t++){let a=[0,0],par=0,u=t;for(let j=0;j<k;j++){let d=u%3;u=Math.floor(u/3);par^=+(d!==0);a=add(a,mul(C[d],basis[j]))}let b=add(a,mul(C[1],basis[k]));A.push(par?b:a);B.push(par?a:b)}return {A,B}
 }
 for(let [name,C] of cases)for(let [a,b] of [[2,1],[3,2],[4,1]]){
-let p=a*a+b*b,byL=[];for(let L=1;L<=6;L++){let e=energyResidues(C,a,b,L);rows.push({name,p,...e});byL.push(e.E)}
+let p=a*a+b*b,byL=[],r0=root(p,a,b,1),c0=mod(C[1][0]+C[1][1]*r0,p),anchorE=c0===0?16:mod(2*c0,p)===0?8:6;for(let L=1;L<=6;L++){let e=energyResidues(C,a,b,L);rows.push({name,p,...e});byL.push(e.E)}
 for(let k=1;k<=6;k++){let {A,B}=coordinates(C,[a,b],k),hist=new Map(),labels=new Set();if(new Set(A.concat(B).map(String)).size!==2*A.length)throw Error("distinct");for(let x of A)for(let y of B){let d=[x[0]-y[0],x[1]-y[1]],key=String(d);hist.set(key,(hist.get(key)||0)+1);labels.add(norm(d))}
 let E=[...hist.values()].reduce((s,x)=>s+x*x,0),n=A.length,bounds=[];
-for(let L=1;L<=k;L++){let m=Math.floor(k/L),rem=k%L;let bound=6*byL[L-1]**m*(rem?byL[rem-1]:1);if(E>bound)throw Error("energy bound");bounds.push({L,bound})}
-checks.push({name,p,k,n,K:labels.size,differenceVectors:hist.size,actualVectorEnergy:E,bestEnergyBound:Math.min(...bounds.map(x=>x.bound)),bounds})}
+for(let L=1;L<=k;L++){let m=Math.floor(k/L),rem=k%L;let bound=anchorE*byL[L-1]**m*(rem?byL[rem-1]:1);if(E>bound)throw Error("energy bound");bounds.push({L,bound})}
+checks.push({name,p,k,n,K:labels.size,differenceVectors:hist.size,actualVectorEnergy:E,anchorEnergy:anchorE,bestEnergyBound:Math.min(...bounds.map(x=>x.bound)),bounds})}
 }
 return {residueEnergy:rows,completeChecks:checks}
 }
