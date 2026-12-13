@@ -16,20 +16,20 @@ theorem cubic_hole_boundary_injection {V : Type*} [Fintype V] [DecidableEq V]
   classical
   have hB' (x : ↥(Q \ H)) : ∃ b ∈ B, G.Adj b x := hB x x.property
   have hC' (x : ↥(Q \ H)) : ∃ c ∈ C, G.Adj c x := hC x x.property
-  choose b hb hba using hB'
-  choose c hc hca using hC'
-  let f (x : ↥(Q \ H)) : ↥B × ↥C := (⟨b x,hb x⟩,⟨c x,hc x⟩)
+  choose b hb using hB'
+  choose c hc using hC'
+  let f (x : ↥(Q \ H)) : ↥B × ↥C := (⟨b x,(hb x).1⟩,⟨c x,(hc x).1⟩)
   have hinj : Function.Injective f := by
     intro x y he
     have hbxy : b x = b y := congrArg (fun t : ↥B × ↥C => t.1.val) he
     have hcxy : c x = c y := congrArg (fun t : ↥B × ↥C => t.2.val) he
     have hne : b x ≠ c x := by
       intro hz
-      exact Finset.disjoint_left.mp hdisj (hb x) (hz ▸ hc x)
+      exact Finset.disjoint_left.mp hdisj (hb x).1 (by simpa only [hz] using (hc x).1)
     apply Subtype.ext
-    exact hunique (b x) (c x) hne x y (hba x) (hca x)
-      (by simpa only [hbxy] using hba y)
-      (by simpa only [hcxy] using hca y)
+    exact hunique (b x) (c x) hne x y (hb x).2 (hc x).2
+      (by simpa only [hbxy] using (hb y).2)
+      (by simpa only [hcxy] using (hc y).2)
   simpa only [Fintype.card_coe, Fintype.card_prod] using Fintype.card_le_of_injective f hinj
 
 /-- The two coefficients of the three-dimensional quotient have opposite
