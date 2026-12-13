@@ -13,7 +13,7 @@ theorem pronic_closed_leave_nonneg {ι : Type*} [DecidableEq ι]
   intro i j
   by_cases h : i = j
   · subst j
-    simp only [if_pos rfl]
+    simp only [if_true]
     linarith only [hdiag i]
   · simp only [if_neg h]
     linarith only [hoff i j h]
