@@ -459,9 +459,9 @@ theorem rhombic_covolume_excess {h c eta : ℝ}
       2*c*(c*(2*eta/3)) = (4/3*c^2)*eta := by ring
       _ = eta := by rw [hc2]; ring
   have hb : h-c ≤ c*(2*eta/3) := by
-    apply (mul_le_mul_left (show 0 < 2*c by positivity)).mp
-    rw [he]
-    exact hp
+    by_contra! hbad
+    have hs := mul_pos (show 0 < 2*c by positivity) (sub_pos.mpr hbad)
+    nlinarith only [hs, he, hp]
   have hd : h/c ≤ 1+2*eta/3 := by
     apply (div_le_iff₀ hc).2
     nlinarith only [hb]
