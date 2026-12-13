@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "G26 same designated successor confirmed live at operations revision 6797, checkpoint c350edbbf7b99f9ada79042daeb68808a857ad96, expiry 2026-12-14T00:25:28.356712Z; worker base 961b442c1c1033e54aa67b01f44d22b506a44b7a. Integrate with expected SHA and renew via stock planner.",
+  "coordination": "G26 designated successor live at operations revision 6804; run_id w9061569-erdos552-lattice-20261207t0101z, prior checkpoint 2113e60d746a86e24d6c45cab3549ba5fa44a31f; prior expiry 2026-12-14T00:32:21.607734Z; worker base 9dfba3b4aa4e09d24d5bb69adcc42b454e2e5822. Recheck owner, integrate guarded, renew stock planner.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4420,6 +4420,75 @@
         "archive_blob_match": true
       },
       "limitations": "Six finite matrix-entry/scalar lemmas kernel accepted; graph asymptotics mathematical. Small graph and rational contraction controls, no large witness or end-to-end Lean proof."
+    },
+    "g26_involution_covariance": {
+      "proof": "a6810193655eb37742bcf622abbe91fd95172dc2",
+      "path": "involution_covariance.md",
+      "scope": "Actual arbitrary minimum-degree C4-free graphs at every fixed Ramsey offset j, N=(d+j)^2+floor((d+j)/2)+eta. Sign(A) is symmetric orthogonal, close to A/sqrt(d) in normalized Frobenius norm, commutes clipped energy T. For high projection P and R=UPU, tr(PR)/N->p². Centered Hilbert-Schmidt covariance 2(pt-b)^2<=p(1-p)t(gamma-t). Combining with previous cross leakage gives liminf E_1>=13/80, superseded by 1/5 in next checkpoint. General cross fourth-moment estimate for any limiting mean, t<=gamma(1-p)+b-(gamma q-4b)_+²/(gamma q(1-q)), q=p(1-p)>0. Strictly strengthens cap operator estimate when 4b<gamma q². No graph realization or root claim.",
+      "lean": {
+        "module": "InvolutionCovariance.lean",
+        "run": 49180534830,
+        "job": 151292073185,
+        "source_commit": "a6810193655eb37742bcf622abbe91fd95172dc2",
+        "blob": "636ecade196f9611d64937456c17e049d777d8d0",
+        "sha256": "4c502797ccdfc69b09075e07012c16eb99f83fb25ac54dce3e1d257fcdbc8a1c",
+        "declarations": 4,
+        "exit_code": 0,
+        "receipt": "2c5f9abeea6bd80b6f821afc20fb2c2747c94600",
+        "receipt_path": "verification/g26/involution-covariance-and-original-receipts.json",
+        "historical_G16_declarations_revalidated": 10
+      },
+      "audit": {
+        "commit": "fbce2fe58e0549517aab653b416b40acedb2fe3b",
+        "source_blob": "60cf5ba7505ccea5a7aa828c51fdf3ce6906c8dd",
+        "result_blob": "09a55981bd2885682514fc7f51655d613012424e",
+        "source_sha256": "7c9f6b7fa60990ed867946738bad72ec035829d7495962c5e4820a111c676ed0",
+        "result_sha256": "5bf390de7a1780110b689039f3cea157da4cc584991cb76b369767ea65cd4343",
+        "graphs": 90,
+        "irregular": 85,
+        "nearest_band": 6,
+        "fourth_identity": 4328,
+        "ordered_edge_checks": 4328,
+        "rational_involution_checks": 456,
+        "strict_covariance": 456,
+        "scalar_barriers": 15351,
+        "scalar_high": 2601,
+        "fourth_improvement": 2079,
+        "repeat_byte_identical": true,
+        "archive_blob_match": true
+      }
+    },
+    "g26_involution_pair_hinge": {
+      "proof": "f042ca0539d13c3ba813616192fd2732e3252af1",
+      "path": "involution_pair_hinge.md",
+      "scope": "Same actual graphs, no restriction on adjacency spectrum. For equal-rank orthogonal projections P,R of rank m, s_i² spectrum of PRP on ran P, exact tr((I-3/2(P+R))_+)=N-2m+sum max(0,3s_i/2-1/2). Hinge <=9s_i²/8. Hence t<=gamma(1-2p)+3b+9gamma p²/8; combine trivial t<=gamma(1-p)+b, p>=x, b<=p(1/2-x), tau=3/2-2x. Uniform 1<=gamma<=2, liminf E_gamma>=max(0,(2gamma²-19gamma+23)/(6(8-3gamma))), positive through gamma<(19-sqrt177)/4. At gamma=1 lower bound 1/5; at gamma=7/5 lower bound 4/285. r_gamma/d liminf >= bound/sigma², nearest gamma=1 coefficient 4/45. All fixed lists of quadratic factors with squared traces <=gamma share residual bound. Stronger than covariance 13/80 and prior 7/50. All asymptotic graph and projection canonical form steps mathematical; seven finite scalar lemmas verified. Not universal forbidden orders.",
+      "lean": {
+        "module": "InvolutionPairHinge.lean",
+        "run": 49180855468,
+        "job": 151293090478,
+        "source_commit": "f042ca0539d13c3ba813616192fd2732e3252af1",
+        "blob": "d2bebe33381081e7322a2c43932fc5a12268cf4f",
+        "sha256": "5aa82be81428216d9fd0c5dd630b36dd6a0275cc9c4b5959aecb63ea1888dc48",
+        "declarations": 7,
+        "exit_code": 0,
+        "receipt": "f5973bf7de9bc1aa5f8d397753f086e7f0dd45b1",
+        "receipt_path": "verification/g26/involution-pair-hinge-compiler-receipt.json"
+      },
+      "audit": {
+        "commit": "fbce2fe58e0549517aab653b416b40acedb2fe3b",
+        "source_blob": "b9e0ad268c99de4a15bedb14525004d9e29181b0",
+        "result_blob": "8e8180cca57694253e773ec3db1d5a0b70aa422b",
+        "source_sha256": "5809c79adebc561025f53a2cd63edeb0dc00e7ca2a0c8d5f11905cf3b2714c5d",
+        "result_sha256": "a347d2956041ba5fab189f312675f13aac1dd9ba22d69e90259b999f4d9d3bf1",
+        "pair_spectral_ledgers": 4092,
+        "over_half_rank_ledgers": 1472,
+        "hinge_checks": 2001,
+        "scalar_profiles": 211191,
+        "strict_scalar_profiles": 206040,
+        "threshold_checks": 5151,
+        "repeat_byte_identical": true,
+        "archive_blob_match": true
+      }
     }
   },
   "results": [
@@ -4985,7 +5054,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Exploit higher cross-block moments and degree-class support for near-saturated means; seek algebraic conjugacy or graph combinatorial obstruction outside high-mean regime; continue unrestricted forbidden orders for each c. No duplicate historical G16 or publication work. Follow live lease and pinned checks.",
+  "next_action": "Use actual within-class fourth moments of PUP to strengthen hinge inequality and exploit its equality structure; pursue unrestricted graph obstruction and algebraic conjugacy outside narrow windows. Respect live ownership and exact pinned checker. No duplicate historical G16 work or publication.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5295,18 +5364,19 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Universal clipped-energy obstruction at all fixed offsets and saturated-mean fourth-moment concentration: at least 5/6-o(1) of nonprincipal roots in arbitrarily narrow square-root magnitude windows; conditional stronger factor exclusions. Root open.",
+  "current_scope": "Universal clipped-energy obstruction strengthened to 1/5 at gamma=1; general threshold positive up to (19-sqrt177)/4, via orthogonal sign(A) involution and exact two-projection spectral hinge. General cross fourth-moment bound now applies away from saturation. Root remains open.",
   "most_recent_pinned_check": {
-    "module": "HighMeanFourth.lean",
-    "run": 49175598932,
-    "job": 151276275181,
-    "source_sha256": "e3a54508d2d8fcde175aa899652e6f820463e856b774e8134001ea65c992089f",
-    "declarations": 6,
+    "run": 49180855468,
+    "job": 151293090478,
+    "source": "regular/InvolutionPairHinge.lean",
     "exit_code": 0,
-    "receipt": "64a0e5569ccd4f1dcb24056b2b397ee33d8e4d30"
+    "declarations": 7,
+    "receipt": "verification/g26/involution-pair-hinge-compiler-receipt.json",
+    "other_new_declarations": 4,
+    "historical_G16_revalidated": 10
   },
   "publication_reconciliation_latest": {
-    "root": "Fresh public exact statement open, canonical root path HTTP 404.",
+    "root": "Fresh Left to Solve exact public statement open (0 site agents), canonical root proof path HTTP 404.",
     "w103": {
       "pr": 328,
       "merged": true,
@@ -5349,7 +5419,7 @@
       "independent_compile": "success",
       "scope": "read-only"
     },
-    "limitation": "Fresh H2, H3 and W103 descendant canonical and immutable proof blobs match. W103 PR 328 merged. Signed API endpoints inaccessible. W121 owner compile failure/archive success, independent compile success, read-only. No duplicate filing."
+    "limitation": "Fresh H2/H3/descendant immutable landing and current canonical proof blobs match. W103 PR328 merged. Signed API endpoints inaccessible; no duplicate filing. W121 owner compile failure/archive success, independent compile success read-only. External novelty not certified; no independent helper-agent tool."
   },
   "formalization": {
     "g23_binary_rank_profile": {
