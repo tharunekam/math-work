@@ -1114,3 +1114,5 @@ Official run 49124233885 job 151112226909 failed on Lean 4.33.1: unused simp arg
 [Scalar native request](verification/requests/occupancy-recursive-monochromatic-20261213.json) pins six candidate declarations; no new kernel credit until hosted checker succeeds.
 
 [Historical four-ZIP reauthentication](verification/receipts/hosted-historical-four-zip-recheck-20261213.json): actual downloaded artifact hashes matched; 42/42, 7/13, 15/96 and 9/39 module/audit counts recovered; all overall workflows failed; four historical failed/current source pairs checked, nine job logs retrieved. No full deduplicated core union claimed.
+
+[Authenticated recursive-completion bridge success](verification/receipts/hosted-49142915475-recursive-monochromatic-success-20261213.json): actual downloaded artifact, six named clean audits, both exits zero, ZIP/nested/olean/request/source pins independently matched. Twelve authenticated named helper audits in this continuation; full analytic construction and root not formalized.
