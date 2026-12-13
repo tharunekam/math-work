@@ -73,11 +73,30 @@ function census(src,cert){
    }
    throw Error("too many cuts");
  }
+
+ function exitBreakpoints(c,j,k){
+   const {n,q,tt}=C[c],m=BigInt(ns[j]),l=BigInt(ns[k]),nn=BigInt(n),kb=BigInt(K);
+   const A=tt.map((v,h)=>kb*(BigInt(v)*m-BigInt(caps[j][h%16])*nn)*l);
+   const B=tt.map((v,h)=>kb*(BigInt(v)*l-BigInt(caps[k][h%16])*nn)*m);
+   const budget=BigInt(q)*nn*m*l;
+   const bp=[[0n,1n],[1n,1n]];
+   for(let h=0;h<A.length;h++){if(A[h]*B[h]<0n){let x=A[h],y=A[h]-B[h];if(y<0n){x=-x;y=-y}bp.push([x,y]);}}
+   bp.sort(([x,y],[p,d])=>x*d<p*y?-1:x*d>p*y?1:0);
+   function val(p,d){let sum=0n;for(let h=0;h<A.length;h++){let z=A[h]*(d-p)+B[h]*p;if(z>0n)sum+=z}return sum;}
+   let lp=0n,ld=1n;
+   for(const [p,d] of bp){if(val(p,d)<=budget*d){lp=p;ld=d;continue}
+     let mp=lp*d+p*ld,md=2n*ld*d,u=0n,v=0n;
+     for(let h=0;h<A.length;h++)if(A[h]*(md-mp)+B[h]*mp>0n){u+=A[h];v+=B[h]}
+     if(v<=u)throw Error("breakpoint slope");
+     return [budget-u,v-u];
+   }return [1n,1n];
+ }
+
  function bestExact(j,k,gridBest){
    let p=BigInt(gridBest),d=BigInt(G),id=-1;
    for(const c of active[j]){
      if(!verify(c,j,k,gridBest))continue;
-     const [a,b]=exitExact(c,j,k);
+     const [a,b]=exitExact(c,j,k);const [x,y]=exitBreakpoints(c,j,k);if(a*y!==x*b)throw Error('independent exact root mismatch');
      if(a*d>p*b||id<0){p=a;d=b;id=c}
    }
    if(id<0)throw Error("no endpoint witness");
