@@ -41,3 +41,7 @@ For eps tending to zero and D eps tending to infinity this gives n/3-o(n) pairwi
 ## 4. Scope and limits
 
 No equality of a near edge follows from this bound. The separator S and nontrivial components are for the actual nonunit graph, not a diameter cover or a coherent lattice patch. The new bound cannot be used as a shortening certificate without an additional argument linking those components to original optimality. Even arbitrary triangle-hitting labels on a triangular grid can have asymptotically n/3 maximum matching (mark only edges incident to one of the three vertex colors); these labels need not be realizable as Euclidean nonunit lengths. Thus a purely abstract triangle-hitting argument cannot in general improve the leading constant beyond 1/3. Root open. Next: leverage genuine length realizability and diameter-core constraints, rather than only hitting triangles. This is written research, not a submission.
+
+## 5. Improved explicit constant in the same wide window
+
+At D>=1,200,000 we have D+1/sqrt(3)<1.01D and n>=kappa D^2>0.8D^2. For eps=1000/D the exceptional bound is b<=0.02727D^2 < n/25. Thus (3) in fact yields m>8n/25, still with length <=1+12000/D. The exact-triangle arithmetic corollary can tolerate floor(8n/25) exceptional original sites. This improvement uses the same prior Voronoi bound and no additional optimality assumption; it does not improve the 8/D denominator cutoff.
