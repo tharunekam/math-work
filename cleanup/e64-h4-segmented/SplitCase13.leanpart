@@ -1,0 +1,22 @@
+namespace W402.LongestPath.Fixed.BlockPlanData
+open W402.LongestPath
+open SimpleGraph
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem local13 (i : Fin 10) :
+    localCheck (program 13 8 P13.packet.destination (P13.packet.read 13)) (p13.board 13) (p13.task i.val) = true := by
+  fin_cases i <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem schedule13 : p13.globalCheck = true := by decide +kernel
+
+theorem root13 : p13.board 13 p13.rootId = PackedBoard.pack (pathDiagram 13) := by decide +kernel
+
+theorem segmented_order13 {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {a b : V} (rules : Restrictions G a b)
+    (maximal : ∀ ys : List V, ys.Nodup → ys.IsChain G.Adj → ys.length ≤ 13) :
+    ¬ Nonempty (((PackedBoard.pack (pathDiagram 13)).diagram).Real G.Adj (fun v => G.degree v)) :=
+  p13.excludes G rules 13 P13.packet maximal local13 schedule13 root13
+
+end W402.LongestPath.Fixed.BlockPlanData

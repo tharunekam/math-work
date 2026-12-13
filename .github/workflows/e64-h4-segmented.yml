@@ -1,4 +1,4 @@
-name: Erdős 64 H4 direct path witness bridge and order-16 replay
+name: Erdős 64 staged four-way intermediate split and short intermediate proof
 on:
   push:
     branches: [verification/e64-h4-segmented-p16-20261213]
@@ -13,7 +13,7 @@ jobs:
       matrix:
         group: [intermediate]
     runs-on: windows-2025-vs2026
-    timeout-minutes: 75
+    timeout-minutes: 90
     env:
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
@@ -81,11 +81,11 @@ jobs:
         with:
           path: formal/.lake/build/lib/lean
           key: w9061608-canonical-windows-da083d3adcda56045cf016ff1e210796080f31e94db4cd2d6ef8cb6934ecdd50
-      - name: Verify the direct-route bridge and byte-pinned order-16 proof
+      - name: Stock-check prospective H4 split and its orders 13–15 child
         run: |
           $env:MSYSTEM = 'MSYS'
           $env:CHERE_INVOKING = '1'
-          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/cleanup/e64-h4-segmented/diagnose.sh
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/cleanup/e64-h4-segmented/split_check.sh
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
