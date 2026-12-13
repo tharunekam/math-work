@@ -1,0 +1,8 @@
+# All-rank binomial chord-gap correction
+On a common subcell let f(u)=1-A(b+d(1-u))^e, with A,b,d>=0, b+d<=1, A<=1 and integer e>=0. Put v=1-u and let h be the exact affine chord. Binomial expansion gives the exact identity
+  f(u)-h(u)=A sum_{m=2}^e choose(e,m)b^(e-m)d^m (v-v^m).
+For 0<=v<=1 and m>=2, v-v^m>=v-v^2=u(1-u). In fact v-v^m=u*v*(1+v+...+v^(m-2)). Thus for every cap J>=2,
+  f(u)>=h(u)+C_J*u*(1-u),
+  C_J=A sum_{m=2}^{min(e,J)} choose(e,m)b^(e-m)d^m.
+This holds for arbitrary incidence rank and multiplicity, also when b or d vanish. The full coefficient C_e is optimal among constant multiples of u(1-u) for the exact chord: the normalized gap tends to C_e as u tends to 1. Replacing the chord by directed lower endpoints and b,d by lower rational bounds preserves the inequality. The former second-derivative coefficient is precisely C_2. The new replay uses J=5, directed BigInt terms and exact binomial recurrence, avoiding expansion of high-degree survival products. Feed the stronger coefficient into the already certified beta-weighted second-order correction; its nonnegative coefficient convolution is monotone. Keep the previous fallback estimators. Construction parameters, priority and repair numerator unchanged.
+Replay: run the pinned source through binomialCurvatureReplay with the two final JSON blocks and two JSON inputs in the receipt. The old five-node counts and oldSelectedSaving are reproduced, and newSelectedSaving is compared to the pinned beta-curvature saving. Subtract only that incremental saving from the pinned beta upper numerator. The exact floors and strict gains are recorded. The inherited repair enumeration was not rerun. No unrestricted optimum claim.
