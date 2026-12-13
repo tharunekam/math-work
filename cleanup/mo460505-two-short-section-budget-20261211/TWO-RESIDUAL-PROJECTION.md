@@ -1,0 +1,34 @@
+# Two units of residual weight: projection classes at q=85
+
+Conditional continuation of ONE-RESIDUAL-PROJECTION.md at 864bc8b16e530491b428d22e6dbff470f466da49, in W102's regular ternary translation model. The original geometry and constructive reservations remain with W102 and the earlier contributors. No root solution or statement review.
+
+**Theorem.** In a common-host weight-21 two-space with q=85 mixed quotient charts, if the two units of residual weight lie in distinct charts, every ordinary projected-plane multiplicity is at most five and D <= 55. If they lie in one chart, every multiplicity is at most eight and D <= 65. Here D counts unordered pairs of equal ordinary projections, as in EQUAL-PROJECTION-OBSTRUCTION.md.
+
+## Finite obstruction for two bad charts
+
+Use the previous normalized 2-by-3 ternary graph maps. Every pair difference has rank two, and the off-axis condition for a third map is necessary at every pair kernel outside the residual charts. Normalize two maps to 0 and [I_2|0]. Enumerate all 78 unordered pairs of the 13 projective points as the allowed bad set; if one or both residual charts are outside the projected plane, pad the allowed set by arbitrary points. The extra allowance can only enlarge the relaxation. In the actual two-chart case any padded chart outside the real bad set has no positive short other than its mixed short, if any, so it also satisfies the weaker capacity bound below.
+
+The exact verifier two-residual-projection.mjs lists candidates satisfying the rank and triple conditions with the fixed pair. At each recursive extension u it retains only later v satisfying rank and every triple (u,v,w) with w already in the tuple. By induction the candidate list is exactly the set of allowable one-map extensions at every node; increasing indices exhaust all subsets without repetition for each fixed bad set. Counts across the allowed sets (not isomorphism classes): size 4: 12600; size 5: 7440; size 6: 6240; size 7: 3024; size 8: 1008; size 9: 144; size 10 or larger: zero. A separate local C++ enumeration with the same mathematical conditions reproduced the entire histogram.
+
+Write partitions of the values at the two allowed points in decreasing multiplicities, suppressing commas. The possible unordered pairs for size 6 are 111111/6 and 222/33. For size 5 they are 11111/5, 221/32, 311/311. For size 4 they are 1111/22, 1111/31, 1111/4, 211/211, 211/22, 211/31, 22/22. The code checks exact counts for each pattern.
+
+In the actual case of distinct residual charts, each has e=1. Any ordinary pair collision is at a positive-weight short. There are at most two positive shorts in either chart and each accommodates at most five ordinary hosts. Thus size 6 is impossible: a sixfold collision exceeds capacity, and 222 requires three positive shorts in a chart. Every larger class contains six maps, so m<=5. When only one actual bad chart lies in the plane, the earlier one-residual classification already gives m<=5 and applies without padding; if none lies in it, m<=3. For a size-four class the two-chart histogram shows at least three colliding ordinary incidences across the actual residual charts (in the one-chart case use the earlier 31,22,4 partitions). For a size-five class the total is at least five. In particular the 211/211 case needs four incidences, not merely two. Counts are of host-point incidences, not just distinct hosts, so the same host may legitimately be counted at both charts.
+
+## Global incidence budget
+
+At a nonmixed chart the sum of ordinary-host degrees over its positive shorts is at most 3W + number of positive shorts <=4W. At a mixed chart the two exclusive labelled hosts pass through the mixed short; subtract at least two from that upper bound. For e=1, a nonmixed chart has W=1 and bound 4, a mixed chart has W=2 and bound 6. Thus two distinct residual charts have total capacity at most 12. Different projection classes consist of disjoint ordinary hosts, so their charged incidences are disjoint. If n4,n5 count size-four and size-five classes, 3n4+5n5<=12. Since binom(m,2)<=m for m<=3, D <=45+2n4+5n5 <=55; the last inequality follows by considering n5=0,1,2.
+
+If the two residual units are concentrated, W=2 nonmixed or W=3 mixed, giving total capacity at most 10. Use the previous one-bad-point finite classification (which only assumes off-axis away from that point, not its weight): any class of size at least five has all values equal at that point, because every five-map subset does. The maximum degree available to ordinary hosts at a single positive short is eight: at a mixed short of weight three subtract its two exclusive labelled hosts from degree ten; any other short in that chart has weight at most two and degree at most seven. In the nonmixed chart the maximum is seven. Hence m<=8. Size-four classes cost at least three positive incidences; larger classes cost at least m. With n_m counting classes of size m, 3n4+5n5+6n6+7n7+8n8<=10. The excess over 45 is bounded by 2n4+5n5+9n6+14n7+20n8<=20. To see the final inequality, a size-eight class leaves fewer than three units; size seven leaves at most one size-four class; size six leaves at most one size-four class; otherwise use n4,n5 and the cost bound. Hence D<=65.
+
+The conclusions are necessary conditions only, not constructions; q<=84 is not covered. Finite enumeration is exact computation, not a Lean proof of the geometry. The JS calculation was executed before committing it at 1d84330a8d91cb997353a28dcd9704b7de9192e3; local independent C++ reproduced the counts, but its source has not been committed. Independent owner review required.
+
+## Native receipt for preceding q=86 arithmetic
+
+Hosted run [48953913046](https://github.com/tharunekam/math-work/actions/runs/48953913046), job 150567328608, completed successfully on source commit 7174ce800c7556d20aa7e6b4e0de24b0196d5ab1. Readback at that commit and previous branch head matches source blob b233394fa6d8ae91ef14b7db425adb0466e5d6bd. Actual compiler receipt: SHA-256 b0142ac3bff1afa2824ec13522f3892b907b06ff387fe67fcb97d81dd02d28dd, Lean 4.33.1 revision 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, exit_code 0.
+
+- MO460505.OneResidualProjection.one_short_capacity: [propext, Quot.sound]
+- MO460505.OneResidualProjection.two_short_capacity: [propext, Quot.sound]
+- MO460505.OneResidualProjection.pair_bound: [propext, Classical.choice, Quot.sound]
+- MO460505.OneResidualProjection.pair_bound_nonmixed: [propext, Classical.choice, Quot.sound]
+
+Both preceding independent regression steps succeeded in that job. Artifact 16607723901, 4813 bytes, ZIP digest sha256:966b86888bf603349242b214d6ea9e6023955040f32a4511d6dc7abd9598c9bb; artifact metadata and actual compiler logs checked, ZIP not independently extracted. This is native arithmetic acceptance, not a canonical catalog submission.
