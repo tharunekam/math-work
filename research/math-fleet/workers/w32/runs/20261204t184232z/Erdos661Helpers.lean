@@ -14291,7 +14291,12 @@ theorem partial_fraction (a d i j : ℚ) (hd : d ≠ 0) (hij : j ≠ i)
     (hi : a + i*d ≠ 0) (hj : a + j*d ≠ 0) :
     1 / ((a+i*d)*(a+j*d)) =
       (1/(a+i*d)-1/(a+j*d))/(d*(j-i)) := by
-  field_simp [hd, sub_ne_zero.mpr hij, hi, hj] <;> ring
+  have hz : d*(j-i) ≠ 0 := mul_ne_zero hd (sub_ne_zero.mpr hij)
+  have he : a+j*d = (a+i*d)+d*(j-i) := by ring
+  have hf (x y z : ℚ) (hx : x ≠ 0) (hy : y ≠ 0) (hz' : z ≠ 0)
+      (hh : y = x+z) : 1/(x*y) = (1/x-1/y)/z := by
+    field_simp [hx, hy, hz'] <;> linarith
+  exact hf (a+i*d) (a+j*d) (d*(j-i)) hi hj hz he
 
 theorem four_row_conservation (g01 g02 g03 g12 g13 g23 : ℤ) :
     (6*g01+3*g02+2*g03) + (-6*g01+6*g12+3*g13) +
@@ -14411,5 +14416,15 @@ theorem reflection_dot_lock (x y a b x' y' a' b' r s : ℝ)
   have hh : r-s ≠ 0 := sub_ne_zero.mpr hrs
   have hp := mul_left_cancel₀ hh h
   linarith
+
+
+theorem two_center_partial_fraction_numerator (x ci cj di dj : ℝ) :
+    (2*(cj-ci)*x+(dj-di)-4*ci*(cj-ci))*(x^2-2*cj*x+dj) +
+    (-2*(cj-ci)*x+4*cj*(cj-ci)-(dj-di))*(x^2-2*ci*x+di) =
+    (dj-di)^2-4*ci*(cj-ci)*(dj-di)+4*(cj-ci)^2*di := by ring
+
+theorem one_bridge_energy_factor (t : ℝ) (ht : 0 ≤ t) (h : t ≤ 1/4) :
+    t+2*((2+t)^2/9-t) ≤ 8/9 := by
+  nlinarith [mul_nonneg ht (show 0 ≤ 1-2*t by linarith)]
 
 end W32InteractingPoles
