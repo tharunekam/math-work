@@ -2961,6 +2961,129 @@
         "actual_logs": true,
         "immutable_current_bytes_equal": true
       }
+    },
+    "g26_cubic_support_compression": {
+      "proof": {
+        "blob": "65c8968459c24929f336c715252c4f86e2917b1e",
+        "commit": "5997fac42f97c5ae8ad20b92e81716dca73e9585"
+      },
+      "proof_path": "cubic_support_compression.md",
+      "scope": "For both nearest-square bands, for every sufficiently large even or nonsquare d, any monic integral cubic with roots in the nonprincipal spectral bound must miss Omega(sqrt(d)) nonprincipal eigenvalues, with multiplicity, even for irregular witnesses. For r=o(sqrt(d)), center R=f(A)-(d+a-1)J-u1^T-1u^T has rank <=r+3 and norm O(sqrt(r+1)d^1.5). Exact high column support from original/leave stars, finite basis S size <=k(C+1); d>C+2k(C+1) implies |H_C|<=k(C+1)max ell. Energy >=ell(d-ell), C=floor sqrt(d) yields ~N/2 high zero leave. Zero columns force f=(X+a)(X²-d), low integer diagonal and trace norm force a even <=0. Odd d necessary, nonsquare conjugate cancellation contradicts trace. Odd squares remain conditional, and irregular six-eigenvalue witnesses with principal irreducible degree >=3 excluded for even/nonsquare d; quadratic principal plus quartic not excluded. General graph extraction/asymptotic theorem mathematical. No universal root.",
+      "lean": {
+        "run": 49068620420,
+        "job": 150936719857,
+        "failed_initial_run": 49068381978,
+        "repair": "explicit integer codegree contradiction and pinned G.irrefl API; statement signatures unchanged",
+        "source_commit": "44fc5a82079bf3f425bc32d8424b8ee6108db3bc",
+        "source": "research/math-fleet/workers/w9061569/regular/CubicSupportCompression.lean",
+        "blob": "de57cdbecf64a494ad4419c1aece3caf62ba1108",
+        "sha256": "b4482ba8e3b654bba3f7bf2943ce95870910e1ca0fee3bc751653864cf0b56df",
+        "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          "CubicSupportCompression.olean",
+          "CubicSupportCompression.lean"
+        ],
+        "axioms": {
+          "Erdos552.cubic_support_span": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Erdos552.cubic_support_local_entry": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Erdos552.cubic_support_star_card": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Erdos552.cubic_support_compression": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Erdos552.cubic_support_zero_factor": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Erdos552.cubic_support_energy": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Erdos552.cubic_support_low_parity": [
+            "Quot.sound",
+            "propext"
+          ],
+          "Erdos552.cubic_support_trace_sign": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "exit_code": 0,
+        "actual_axiom_log_lines": [
+          "'Erdos552.cubic_support_span' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Erdos552.cubic_support_local_entry' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Erdos552.cubic_support_star_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Erdos552.cubic_support_compression' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Erdos552.cubic_support_zero_factor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Erdos552.cubic_support_energy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Erdos552.cubic_support_low_parity' depends on axioms: [propext, Quot.sound]",
+          "'Erdos552.cubic_support_trace_sign' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "immutable_current_bytes_equal": true,
+        "scope": "Eight public declarations; two actual finite graph-span theorems. Full asymptotic theorem is mathematical, not kernel-checked end to end.",
+        "receipt_commit": "514e613d987ab5ff1ef93646512efe6ad321505b",
+        "receipt_path": "verification/g26/cubic-support-compression-receipt.json",
+        "declarations": 8
+      },
+      "audit": {
+        "source": {
+          "blob": "82ba5b2206e89f728f3d0a3efb417c7fa8ccfea9",
+          "commit": "90476156472ad90fe70d905b390e589f9622a346"
+        },
+        "result": {
+          "blob": "beb531c38fb1b5b32a7d1ab42a8f1d855a39def4",
+          "commit": "6088d41ee2b80d3695bfb00835156efa760a2662"
+        },
+        "counts": {
+          "graphs": 8604,
+          "irregular": 8497,
+          "high_entry_checks": 1968608,
+          "energy_checks": 80108,
+          "positive_energy": 5790,
+          "compression_checks": 42500,
+          "strict_compressions": 16,
+          "strict_multiple_high": 8,
+          "strict_shared_leave": 8,
+          "zero_factor_checks": 3904,
+          "strict_zero_factor": 1960,
+          "full_rank_checks": 42484,
+          "graph_band_controls": 548,
+          "nonempty_high_leave_controls": 7389,
+          "scalar_checks": 1044
+        },
+        "repeat_byte_identical": true,
+        "passed": true,
+        "immutable_current_bytes_equal": true,
+        "scope": "Exact integer matrix arithmetic and primitive BigInt column elimination over Q. All labeled C4-free graphs of orders 2..6 plus polarity and edge-deleted polarity controls. No large nearest-band realization; repeated polynomial/marking checks overlap."
+      },
+      "historical_receipts": {
+        "commit": "d756e39cbabd3781170ff40008c4291b2d2e9cff",
+        "path": "verification/g26/cubic-support-original-receipts.json",
+        "declarations": 10,
+        "actual_logs": true
+      }
     }
   },
   "results": [
@@ -3518,7 +3641,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Continue to rank-three/quintic and higher-offset graph obstructions, or new unrestricted minimum-degree leave structure. Preserve G26 rank-two transport and exact receipts, earlier W103 dependency and G16 results. No prize submission without complete canonical checked proof.",
+  "next_action": "Investigate irregular six-eigenvalue quadratic Perron plus quartic and odd-square small-rank cases, or graph-specific unrestricted high-star constraints. Preserve cubic-support compression and G16/W103 provenance; do not duplicate checker or prize filings.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -3826,17 +3949,17 @@
       "passed": true
     }
   },
-  "successor": "G25 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live ownership, expiry and newer registered owners.",
+  "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Both regular and irregular five-eigenvalue families at both nearest-square orders now excluded for all sufficiently large d by mathematical proofs. Need unrestricted >=6-eigenvalue, higher fixed offsets and all-orders Ramsey minimum-degree argument. Root open.",
+  "current_scope": "Both regular and irregular five-eigenvalue families excluded for sufficiently large d at both nearest bands. New robust Omega(sqrt(d)) cubic residual rank gap for even/nonsquare d excludes principal irreducible degree >=3 for six-eigenvalue irregular witnesses. Low-rank odd squares force explicit cubic and high-zero concentration. Quadratic principal plus quartic, regular quintic and unrestricted graphs/higher offsets remain.",
   "most_recent_pinned_check": {
-    "run": 49063292912,
-    "job": 150919684137,
-    "source_sha256": "147f34cd99504813fdc173e9dce2d5970b0a389fe94825b5f2aff921a6cbe3ab",
+    "run": 49068620420,
+    "job": 150936719857,
+    "source_sha256": "b4482ba8e3b654bba3f7bf2943ce95870910e1ca0fee3bc751653864cf0b56df",
     "exit_code": 0,
-    "new_declarations": 9,
+    "new_declarations": 8,
     "original_declarations_revalidated": 10,
-    "receipt_commit": "2095495513a5433ca18601c40ebbc3d16eb70461"
+    "receipt_commit": "514e613d987ab5ff1ef93646512efe6ad321505b"
   },
   "publication_reconciliation_latest": {
     "root_open": true,
