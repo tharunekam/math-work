@@ -1,7 +1,7 @@
 name: W39 original release plan
 on:
   push:
-    branches: [research/w39-release-plan-20261213t1209z]
+    branches: [research/w39-release-plan-20261213t1306z]
 permissions:
   contents: read
 jobs:
@@ -20,7 +20,7 @@ jobs:
           head=$(git rev-parse refs/remotes/origin/agent-operations)
           legacy=$(git rev-parse refs/remotes/origin/math-fleet-control)
           worker=$(git rev-parse refs/remotes/origin/w39)
-          test "$worker" = 8e21d04c8a859644170fc3c25eb67e5657661e15
+          test "$worker" = aab3414747e1d12e7140d24656758e58e32a2878
           git show "$head:research/agent-operations/CONTROL.json" > state.json
           git show "$legacy:research/math-fleet/CONTROL.json" > legacy.json
           git show b3d1c02df19ff611f09db16196e825ef6adc1072:tools/agent_claims.py > agent_claims.py
@@ -28,7 +28,7 @@ jobs:
           python3 - <<'PY'
           import datetime, json
           from pathlib import Path
-          action = {"op":"release","generation":75,"checkpoint":{"commit":"8e21d04c8a859644170fc3c25eb67e5657661e15","path":"research/math-fleet/workers/w39/STATE.json"},"track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261213t1209z","now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          action = {"op":"release","generation":76,"checkpoint":{"commit":"aab3414747e1d12e7140d24656758e58e32a2878","path":"research/math-fleet/workers/w39/STATE.json"},"track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261213t1306z","now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
           Path("action.json").write_text(json.dumps(action)+"\n")
           PY
           python3 agent_claims.py --state state.json --action action.json --head "$head" --blob "$(git hash-object state.json)" --legacy-state legacy.json --legacy-head "$legacy" --legacy-blob "$(git hash-object legacy.json)" > proposal.json
