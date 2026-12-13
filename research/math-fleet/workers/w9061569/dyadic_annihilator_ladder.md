@@ -67,10 +67,10 @@ The first six entries are zero modulo eight, the last is four modulo eight. Appl
 
     X (X-2) (X+2)^2 (X²-2)^2 (X²-2X-4),
 
-so the graph has exactly seven distinct real eigenvalues. Four other labeled 10-vertex controls found by deterministic greedy C4-free sampling share the degree ladder and rejection; they may be isomorphic and are not counted as distinct isomorphism classes.
+so the graph has exactly seven distinct real eigenvalues. Four other labeled 10-vertex controls found by deterministic greedy C4-free sampling share the degree ladder and rejection; an independent NetworkX isomorphism check confirms all five labeled controls represent one isomorphism class.
 
 ## 4. Exact audit and limits
 
 The local Python divided-evaluation algorithm and independent exhaustive digit enumerator were run twice, byte-identically. On 206 actual C4-free graph executions (atlas and additional labeled controls), 1030 bounds were checked against exact squarefree characteristic-polynomial degree; all 206 reached their exact degree by modulus 32. There were 501 independently enumerated count comparisons, 20 strict degree increases from mod four to mod eight, one increase from mod eight to mod sixteen and one from mod sixteen to mod 32. Seven graph executions admit a sextic modulo four but none modulo eight, including five labeled nearest-band controls. Some controls overlap/isomorphic. No large near-band witness is asserted.
 
-Audit source SHA256 aea75796e034ee81278132b9f58caf1422f46977f1350d06b5b2a91638e9af0c; result SHA256 2ad8fdb6d0cabe04b0fc7ab8f9ca78c4eb587be3797c3d715f6a52fc3496e9a3. Exact source and result are local conversation attachments, to be archived separately if possible. The general ladder and factor-budget proof is mathematical; the strict checker separately audits the integer lifting identity and the explicit graph matrix certificate. No external novelty claim, no universal nonexistence claim and no prize submission.
+Audit source SHA256 aea75796e034ee81278132b9f58caf1422f46977f1350d06b5b2a91638e9af0c; result SHA256 2ad8fdb6d0cabe04b0fc7ab8f9ca78c4eb587be3797c3d715f6a52fc3496e9a3. Exact source and result are archived under regular/erdos552_dyadic_annihilator_audit.py and .json; both immutable Git blob hashes matched the local executed bytes. The general ladder and factor-budget proof is mathematical; the strict checker separately audits the integer lifting identity and the explicit graph matrix certificate. No external novelty claim, no universal nonexistence claim and no prize submission.
