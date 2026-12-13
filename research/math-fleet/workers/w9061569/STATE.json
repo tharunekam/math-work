@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "fffcf1c61725beb1a37047b86d9142e79ac75f7e",
-  "coordination": "G26 live at registry revision 6673, checkpoint 7355f3e7eb67a7074a8aa1eb5ba0a822da83bfab, expiry 2026-12-13T09:15:58.935128Z; same designated label. Expected worker HEAD a73c612b6cfc6eab8ab0ac0b9ca13d2dac643d9e. Stock heartbeat after verified fast-forward. Legacy control revision 1792 head 1d608f91f784e14a1c7eed4090067c745a44a67c.",
+  "coordination": "G26 live at registry revision 6680, checkpoint 71da99bf9f1d8b79fde1ec172a908b3af4466cc3, expiry 2026-12-13T10:21:33.858616Z. Worker HEAD verified 3cbe19aef5320c44000ef55c40128b9abea041c1. Verification branch fast-forward only after expected SHA check; stock heartbeat next.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -3289,6 +3289,65 @@
       "w103": "PR 328 merged at 782b736876a7225e42bebd727248993e8b4a4c8a, attribution preserved.",
       "w121": "47718911940 compile failed/archive success; 47718378237 compile success; read-only.",
       "signed_api": "Inaccessible. No duplicate checker, queue, or PR."
+    },
+    "g26_signed_fifth_cap": {
+      "mathematical_proof": "8093143856770c562ec96388c83f255987cac10f",
+      "strengthened_proof": "8aee4e7e14c71b809feec830bbe1722f85c328c3",
+      "proof_path": "signed_fifth_cap.md",
+      "scope": "Both nearest-square bands, actual regular/irregular min-degree graphs. Signed distance F=J+(d-1)I-A²-A, exact support count p=s-du-h+q, signs separate on original edges, tr(AF²)=sum_v [ordered original edges on positive support+(1+2u)q]>=0. Centering error O(d³) even irregular. For rho=tr(A³)/(Nd), alpha mean degree surplus, normalized signed spectral fifth moment lies between -o(1) and min{(1/2)^(3/2)+[(3/2)^(3/2)-(1/2)^(3/2)]rho,sqrt(3/2)*(1/2-2alpha+rho)}+o(1). Triangle-poor cap 1/(2sqrt(2))<1/2 contradicts remaining same-sign quadratic scale, whose bulk contributes negligible and small positive pair contributes (1/2+o(1))d^(7/2). Thus both irreducible quadratic nonprincipal pairs cannot cover all but o(sqrt(d)) eigenvalues. Combined with prior mixed-sign exclusion; no arbitrary spectra or full Ramsey root proof. Full graph/asymptotic argument mathematical, six scalar auxiliaries kernel accepted.",
+      "lean": {
+        "source": "regular/SignedFifthCap.lean",
+        "source_commit": "c1633edeed51f98c465d68bd1598307c814a02d1",
+        "blob": "460647e918bfb1eac01ac0a2ab3ff0c15b159230",
+        "sha256": "9ca966576e48ab26e95d0499b395575086dfbcbaf28a9b230807c6deda703d15",
+        "failed_run": 49094429895,
+        "run": 49094622824,
+        "job": 151018669907,
+        "declarations": 6,
+        "exit_code": 0,
+        "repair": "Explicit nonnegative t²a term; signatures unchanged",
+        "receipt_commit": "7c00fce1c665d5f38c5ca6af9ae1b2265d2e6834",
+        "receipt_path": "verification/g26/signed-fifth-cap-receipts.json"
+      },
+      "audit": {
+        "source_commit": "8d3db05c5e3a31b5dbb5e51baa812edda30ea4b2",
+        "result_commit": "38f7fc27aa7a90286e6908191645bdb0624348d4",
+        "source_blob": "e83969194c0c118382362aaf0b56fde4a71fad53",
+        "result_blob": "34cbf1174d2bdb8d7c39828b69e70315e3bff223",
+        "source_sha256": "5fbc017fcb5ebd9ccaf9d59adc7707261f1ea179b30a902acf2f94cc82758c7e",
+        "result_sha256": "eda300adef16e8bc0b7128799de17dd5662ff9abb8400a1eb441cb5ddd0fe7ef",
+        "graphs": 227,
+        "consecutive_degree": 65,
+        "support_rows": 949,
+        "trace_checks": 65,
+        "good_support_caps": 138,
+        "uniform_support_caps": 487,
+        "strict_vs_closed_support": 48,
+        "scalar_checks": 1395,
+        "symbolic_checks": 2,
+        "genuine_same_sign_controls": 1,
+        "repeat_byte_identical": true,
+        "archived_bytes_match": true
+      },
+      "decomposition_audit": {
+        "source_commit": "c945700ba22cb6aeb73a32d45d584e487f8897e6",
+        "result_commit": "2df88b6a2ad08d2d7e090369b9cc2be4602ab385",
+        "source_blob": "cbb5827715c4f27038c30ff267613fec6bf83786",
+        "result_blob": "b6119c7cffec5d0070e5a8516f850bbbb86c2517",
+        "source_sha256": "2cf54c94e4bc22bda8eee705a7445adddac80d7f6538f18f302079a91f1847b8",
+        "result_sha256": "0fb037c641f52e3b40493881dc5c832f162b9ca4e8d4a53c29116d3794484331",
+        "graphs": 65,
+        "rows": 949,
+        "negative_nonempty": 300,
+        "negative_diagonal": 279,
+        "both_signs": 73,
+        "positive_support_edges": 576,
+        "strict_positivity": 55,
+        "repeat_byte_identical": true,
+        "archived_bytes_match": true,
+        "scope": "Same graph controls, not independent additional samples."
+      },
+      "historical_declarations_revalidated": 10
     }
   },
   "results": [
@@ -3849,7 +3908,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Handle same-sign small quadratic factors and unequal singleton multiplicities in quadratic-principal irregular six-eigenvalue witnesses, or even x=1 two-multiplicity regular bands. Seek unrestricted high-star geometry at fixed offsets. Preserve G16/W103 provenance; no duplicate checker or publication.",
+  "next_action": "Attack quadratic-principal six-eigenvalue cases with cubic plus singleton, quadratic plus two singleton factors, or four integer roots; regular three-plus multiplicity groups and unrestricted fixed-offset minimum-degree witnesses remain. Use signed fifth cap, not replay of G16/W103. No duplicate publication.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -4159,20 +4218,18 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "G26 prior five-eigenvalue exclusion, irregular six-eigenvalue principal factor quadratic, prior two-multiplicity and mixed-quadratic fifth theorem. New submacroscopic exclusion completes both mixed-sign quadratic pairs regardless of multiplicity at both nearest bands. Same-sign small sectors, singleton groups, regular three-plus multiplicity groups, even x=1 bands and unrestricted root remain open. Nine new scalar declarations kernel accepted.",
+  "current_scope": "New signed-distance fifth-moment support cap excludes remaining same-sign quadratic scale. Both irreducible nonprincipal quadratic factors impossible with r=o(sqrt(d)) at nearest bands, regular or irregular. General nonnegative signed fifth constraint and density-dependent cap apply without spectral assumptions. Six scalar declarations kernel accepted. Root open.",
   "most_recent_pinned_check": {
     "runs": [
-      49083098312
+      49094622824
     ],
     "jobs": [
-      150982318969
+      151018669907
     ],
     "exit_code": 0,
-    "new_declarations": 9,
+    "new_declarations": 6,
     "original_declarations_revalidated": 10,
-    "previous_g26_declarations_revalidated": 16,
-    "receipt_commit": "9642020188901f5a66ef3089439068ebf3a07c29",
-    "historical_receipt_commit": "72454c01a48ac6deea495e7e85c782d4e1c62652"
+    "receipt_commit": "7c00fce1c665d5f38c5ca6af9ae1b2265d2e6834"
   },
   "publication_reconciliation_latest": {
     "root_open": true,
@@ -4190,7 +4247,7 @@
       "immutable_landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
       "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "credit": "tharunekam",
-      "canonical_bytes_match": "previously confirmed; current main read rate limited (429), immutable landing rechecked"
+      "canonical_bytes_match": "Previously confirmed; immutable receipt/landing metadata reconfirmed, current content reads 429."
     },
     "h3_1052": {
       "original_receipt": 36280,
@@ -4198,10 +4255,10 @@
       "replacement_landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "credit": "Cameron-Lyons",
-      "canonical_bytes_match": "previously confirmed; current main read rate limited (429), immutable landing rechecked"
+      "canonical_bytes_match": "Previously confirmed; immutable receipt/landing metadata reconfirmed, current content reads 429."
     },
-    "w121": "47718911940 compile failure/archive success; 47718378237 independent compile success; read-only, no lease takeover",
-    "root_public_record": "Fresh public exact statement open"
+    "w121": "47718911940 compile failure/archive success; 47718378237 independent compile success; read-only",
+    "root_public_record": "Fresh exact public statement open; no canonical root proof found."
   },
   "formalization": {
     "g23_binary_rank_profile": {
