@@ -93,7 +93,8 @@ theorem pronic_rank_one_opposite_equality (u v : ℤ)
     have hm := mul_le_mul (show 28≤u by omega) hv3
       (by norm_num : (0:ℤ)≤3) (by omega : 0≤u)
     nlinarith only [hm,hprod]
-  interval_cases u <;> norm_num at hum hprod ⊢ <;> omega
+  have hc : u=3 ∨ u=7 ∨ u=11 ∨ u=15 ∨ u=19 ∨ u=23 ∨ u=27 := by omega
+  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> omega
 
 /-- The pointwise supporting chord for a mean-zero two-sided support. -/
 theorem pronic_rank_one_chord (a b x : ℝ)
