@@ -77,3 +77,11 @@ theorem covariance_visibility_simplex_energy (beta trS trS2 : ℝ)
   ring
 
 end Erdos552
+
+#print axioms Erdos552.covariance_visibility_commute
+#print axioms Erdos552.covariance_visibility_idempotent
+#print axioms Erdos552.covariance_visibility_tail_bound
+#print axioms Erdos552.covariance_visibility_three_negative
+#print axioms Erdos552.covariance_visibility_simplex_card
+#print axioms Erdos552.covariance_visibility_simplex_weight
+#print axioms Erdos552.covariance_visibility_simplex_energy
