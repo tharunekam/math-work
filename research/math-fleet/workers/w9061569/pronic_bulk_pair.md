@@ -7,7 +7,7 @@ This is a separate extension of pronic_shifted_fifth.md. Mathematical graph-to-a
 Let d=h(h+1) tend to infinity, N=d²+d/2+eta for eta in {0,1}, and G be an actual simple C4-free graph of minimum degree at least d. Suppose the nonprincipal spectrum contains four distinct integral roots h,-h-1,z,w, where z+w=t is a fixed nonnegative integer. Write r for all other nonprincipal eigenvalues counted with multiplicity. Then:
 
 * If t=0 or t=1, liminf r/sqrt(d) >= (t+1)/(6 sqrt(5/2)). In particular the trace-zero smaller pair z=-w is now excluded with a square-root residual bound, despite the total unweighted four-root sum being -1 rather than zero.
-* For any fixed t>=2, if r=o(sqrt(d)), then every subsequential surviving profile has (d+zw)/d->0, mean degree surplus alpha->0, normalized triangle-edge density rho->1/(2(t-1)). After a further subsequence, z=h+a and w=-h+b (interchange them if necessary), where a,b are fixed integers with a+b=t, a>=b+1>=1. Their multiplicity fractions p,q satisfy
+* For any fixed t>=2, if r=o(sqrt(d)), then every subsequential surviving profile has (d+zw)/d->0, mean degree surplus alpha->0, normalized triangle-edge density rho->1/(2(t-1)). After a further subsequence, z=h+a and w=-h+b (interchange them if necessary), where a,b are fixed integers with a+b=t, a>=b+1>=1. Moreover 2(t-1)(a-b-1)^2 <= t^3. Their multiplicity fractions p,q satisfy
       a p=(b+1)q=1/(8(t-1)).
   Thus both smaller roots are macroscopic. This is a necessary profile, not an exclusion.
 * More generally for any fixed t>=0, on a bounded-r/sqrt(d) subsequence for which (d+zw)/d tends to a nonzero limit, the same square-root lower bound (t+1)/(6 sqrt(5/2)) holds.
@@ -119,6 +119,14 @@ Dividing tr F=N(1-alpha) by Nh gives a p=(b+1)q. The preceding cubic trace ident
 
     4*a²*p-4*(b+1)²*q = rho*(a-b-1) >= 0.
 
-Since rho>0, a>=b+1. For t=2 this forces a=2,b=0 and rho=1/2, p=1/16, q=1/8. This is a necessary profile, not a realization or a contradiction. This proves the asserted necessary profile.
+Since rho>0, a>=b+1. A sharper upper bound follows from the actual concentration of triangle degrees, not just their global mean. Let p_v be the off-diagonal positive support size of F. The finite formula p_v=N-1-d²-d*u_v-H_v+q_v, together with alpha->0 and (1), gives p_v/d -> 1/2+rho in mean absolute value. All these normalized support sizes are uniformly bounded. The local signed decomposition gives tr(AF²)=sum_v [b(P_v)+(2u_v-1)q_v], where b(P_v) is the ordered induced edge count on the positive off-diagonal support. C4-freeness yields b(P_v)<=p_v^(3/2)+p_v/2 by the induced-codegree bound. The diagonal and triangle terms are O(d³). Thus
+
+    limsup tr(AF²)/d^(7/2) <= (1/2+rho)^(3/2).
+
+Combining with the spectral limit gives rho*(a-b-1)<=(1/2+rho)^(3/2). Substituting rho=1/[2(t-1)] and squaring nonnegative quantities yields
+
+    2*(t-1)*(a-b-1)^2 <= t^3.
+
+For example the maximally imbalanced shifts (a,b+1)=(t,1) are excluded for all t>=5, since 2*(t-1)^3>t^3 there (the ratio (t-1)/t increases with t). For t=2 this forces a=2,b=0 and rho=1/2, p=1/16, q=1/8. This is a necessary profile, not a realization or a contradiction. This proves the asserted necessary profile.
 
 No complete exclusion for t>=2 is claimed. The proof only treats the specified exact-pronic bulk pair and fixed nonnegative trace; it is not a result for every four-singleton spectrum. The root remains open.
