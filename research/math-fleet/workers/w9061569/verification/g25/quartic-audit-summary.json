@@ -1,0 +1,60 @@
+{
+  "triangle_free": {
+    "source_attachment": "erdos552_quartic_affine_gap_audit.py",
+    "result_attachment": "erdos552_quartic_affine_gap_audit.json",
+    "source_sha256": "095100236c15c27cda050351f2786fde8b7934e6f08ec46d9776c560269d4b0b",
+    "result_sha256": "8e6e5197411109694d84dd959ef2c2958ea1394440c856c34846e7ecdbfdeec8",
+    "command": "python erdos552_quartic_affine_gap_audit.py | cmp - erdos552_quartic_affine_gap_audit.json",
+    "repeat_byte_identical": true,
+    "graph_executions": 60,
+    "irregular": 30,
+    "regular": 30,
+    "nearest_band": 7,
+    "quartic_annihilator_controls": 16,
+    "affine_entry_checks": 5914,
+    "strict_mean_gap_controls": 1,
+    "clique_distance_controls": 3,
+    "local_overlap_checks": 0,
+    "scalar_affine_checks": 780,
+    "arithmetic_band_checks": 19958,
+    "lower_clique_arithmetic_checks": 49999,
+    "clique_parameter_survivors": [
+      [
+        6,
+        1,
+        40,
+        4,
+        10
+      ],
+      [
+        20,
+        0,
+        410,
+        10,
+        41
+      ]
+    ]
+  },
+  "signed": {
+    "source_attachment": "erdos552_signed_quartic_gap_audit.py",
+    "result_attachment": "erdos552_signed_quartic_gap_audit.json",
+    "source_sha256": "7a2ab39d3563703b48fe4473ef1a2f6c0b9de13ae19cac53f927ebfbe5946dd5",
+    "result_sha256": "912878f60e9623cdeed506a0ae77e58f91e14a74f8b162718fb689e244f36d78",
+    "command": "python erdos552_signed_quartic_gap_audit.py | cmp - erdos552_signed_quartic_gap_audit.json",
+    "repeat_byte_identical": true,
+    "regular_graph_executions": 107,
+    "nonzero_triangle_controls": 79,
+    "nonuniform_triangle_degree": 74,
+    "signed_matrix_checks": 107,
+    "good_pair_checks": 9074,
+    "quartic_annihilators": 21,
+    "nonzero_triangle_quartics": 8,
+    "affine_rigidity_controls": 1,
+    "zero_affine_row_checks": 3,
+    "positive_clique_controls": 3,
+    "arithmetic_profiles": 24442,
+    "mean_profiles": 2222,
+    "nonzero_q_scalar_profiles": 22220
+  },
+  "limitations": "Audit sources and exact results are attached to the conversation, with SHA256 recorded here; only this summary, not the four full attachment bytes, is archived by this commit. Counts are graph executions and overlap. The sole strict mean gap graph is the known 40-vertex degree-six control. No large nearest-band realization or genuine nonclique F with a=h=0. Signed audit initially failed on summing SymPy BooleanAtoms, corrected with int(bool(...)); two final executions passed byte-identically. Arithmetic profiles are not graph realizations."
+}
