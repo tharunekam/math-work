@@ -33,9 +33,9 @@ theorem relative_pair (c b z : ℝ) (hc : 0 ≤ c) (hcz : c ≤ z) (hz : z ≤ 1
   calc
     (1-c*b)^2*(1+(c*b)^2*(1-z)) =
         (1-c*b)^2+(1-c*b)^2*((c*b)^2*(1-z)) := by ring
-    _ ≤ (1-c*b)^2+1*((c*b)^2*(1-z)) := add_le_add_left hm _
+    _ ≤ (1-c*b)^2+1*((c*b)^2*(1-z)) := add_le_add_right hm _
     _ = (1-c*b)^2+(c*b)^2*(1-z) := by ring
-    _ ≤ (1-c*b)^2+c*(1-c)*b^2 := add_le_add_left hs _
+    _ ≤ (1-c*b)^2+c*(1-c)*b^2 := add_le_add_right hs _
     _ = 1-2*c*b+c*b^2 := (pair_identity c b).symm
 
 theorem merge_relative (x y a b : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y)
