@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      CHECKPOINT: 6e5bbf93e88f2fc6439ac5d8f14ef0c8b113ed41
+      CHECKPOINT: 1266a57f460031bd3c4668d2c1feb740f52ac65c
       WORKER_STATE: research/math-fleet/workers/w9061569/STATE.json
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -96,7 +96,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- "$P"
           test "$(git diff --cached --name-only)" = "$P"
-          git commit -m "W9061569 G26: record verified pronic compressed-trace checkpoint"
+          git commit -m "W9061569 G26: record verified pronic quantized-rectangle checkpoint"
           NEW=$(git rev-parse HEAD)
           test "$(git rev-parse HEAD^)" = "$H"
           test "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" = "$L"
