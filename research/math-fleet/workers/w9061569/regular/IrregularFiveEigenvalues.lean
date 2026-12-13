@@ -33,12 +33,14 @@ theorem five_eigen_rounding_mass (y : ℤ) (c : ℝ)
       have hr : (2 : ℝ) ≤ y := by exact_mod_cast h''
       rw [abs_of_nonneg (by linarith)]
       linarith
-  have ht : |(y : ℝ)-1| ≤ |(y : ℝ)-c|+|c-1| := by
-    convert abs_add_le ((y : ℝ)-c) (c-1) using 1 <;> ring_nf
-  have hr : 1/2 ≤ |(y : ℝ)-c| := by linarith
-  have hs : 0 ≤ |(y : ℝ)-c|*(2*|(y : ℝ)-c|-1) :=
+  have he : (y : ℝ) - c + (c - 1) = (y : ℝ) - 1 := by ring
+  have ht : |(y : ℝ) - 1| ≤ |(y : ℝ) - c| + |c - 1| := by
+    rw [← he]
+    exact abs_add_le ((y : ℝ) - c) (c - 1)
+  have hr : 1 / 2 ≤ |(y : ℝ) - c| := by linarith
+  have hs : 0 ≤ |(y : ℝ) - c| * (2 * |(y : ℝ) - c| - 1) :=
     mul_nonneg (abs_nonneg _) (by linarith)
-  nlinarith [sq_abs ((y : ℝ)-c)]
+  nlinarith [sq_abs ((y : ℝ) - c)]
 
 /-- Each marked vertex other than w contributes at most one common
 neighbor of w. Directly marked neighbors contribute at most one more
@@ -162,11 +164,11 @@ multiplicity difference cannot cancel this trace for d>1. -/
 theorem five_eigen_trace_impossible (d m : ℤ) (hd : 1<d)
     (h : d*m^2=(d+1)^2) : False := by
   have hprod : d*(m^2-d-2)=1 := by nlinarith [h]
-  by_cases hk : m^2-d-2 ≤ 0
-  · have hnon := mul_nonpos_of_nonneg_of_nonpos (show 0≤d by omega) hk
+  by_cases hk : m^2 - d - 2 ≤ 0
+  · have hnon := mul_nonpos_of_nonneg_of_nonpos (show (0 : ℤ) ≤ d by omega) hk
     omega
-  · have hpos : 1≤m^2-d-2 := by omega
-    have hle := mul_le_mul_of_nonneg_left hpos (show 0≤d by omega)
+  · have hpos : 1 ≤ m^2 - d - 2 := by omega
+    have hle := mul_le_mul_of_nonneg_left hpos (show (0 : ℤ) ≤ d by omega)
     simp only [mul_one] at hle
     omega
 
