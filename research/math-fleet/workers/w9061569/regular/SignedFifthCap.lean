@@ -18,7 +18,7 @@ theorem signed_fifth_induced_cap (t M a : ℝ)
   have h3 : 0 < (M-t-t*a)*(M+t*a) := by
     apply mul_pos (by linarith only [hMa])
     nlinarith [mul_nonneg ht ha]
-  nlinarith only [hm,h2,h3]
+  nlinarith only [hm,h2,h3,mul_nonneg (sq_nonneg t) ha]
 
 /-- A convenient rational cap on the good supports. -/
 theorem signed_fifth_good_cap (x t M : ℝ)
