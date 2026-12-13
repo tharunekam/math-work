@@ -1,0 +1,19 @@
+namespace W402.LongestPath.Fixed.BlockPlanData
+
+private def fanPairs (width : Nat) : Nat → Nat → List (Nat × Nat)
+  | 0, _ => []
+  | fuel+1, word => (0, word % 2^width) :: fanPairs width fuel (word >>> width)
+
+private def fanScan (keyBits key : Nat) : Nat → Nat → List (Nat × Nat)
+  | 0, _ => []
+  | fuel+1, page =>
+    let k := page % 2^keyBits
+    let count := (page >>> keyBits) % 32
+    let width := (page >>> (keyBits+5)) % 16
+    let word := page >>> (keyBits+9)
+    if count = 0 then []
+    else if k = key then fanPairs width count word
+    else if key < k then []
+    else fanScan keyBits key fuel (word >>> (count*width))
+
+end W402.LongestPath.Fixed.BlockPlanData
