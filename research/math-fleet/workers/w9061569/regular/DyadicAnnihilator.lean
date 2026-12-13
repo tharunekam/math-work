@@ -51,7 +51,12 @@ theorem dyadic_graph_data :
       (∑ j : Fin 10, dyadicAdjNat i j) ≤ 4) ∧
     (∃ i : Fin 10, (∑ j : Fin 10, dyadicAdjNat i j) = 3) ∧
     (∀ i j : Fin 10, i ≠ j → (∑ k : Fin 10, dyadicAdjNat i k * dyadicAdjNat k j) ≤ 1) := by
-  decide
+  refine ⟨?_, ?_, ?_, ⟨0, ?_⟩, ?_⟩
+  · decide
+  · decide
+  · decide
+  · decide
+  · decide
 
 def dyadicAdj : Matrix (Fin 10) (Fin 10) (ZMod 8) :=
   fun i j => (dyadicAdjNat i j : ZMod 8)
@@ -109,7 +114,7 @@ private theorem dyadic_row_pow (v : Bool) (k : ℕ) (hk : k ≤ 6) (j : Fin 10) 
 def dyadicFunctional : Matrix (Fin 10) (Fin 10) (ZMod 8) →ₗ[ZMod 8] ZMod 8 where
   toFun M := M 0 4 + 5*M 0 9 - 3*M 0 0 - 5*M 5 5
   map_add' M N := by simp only [Matrix.add_apply]; ring
-  map_smul' a M := by simp only [Matrix.smul_apply, smul_eq_mul]; ring
+  map_smul' a M := by simp only [Matrix.smul_apply, smul_eq_mul, RingHom.id_apply]; ring
 
 private theorem dyadic_fun_pow (k : ℕ) (hk : k ≤ 6) :
     dyadicFunctional (dyadicAdj ^ k) =
@@ -117,8 +122,15 @@ private theorem dyadic_fun_pow (k : ℕ) (hk : k ≤ 6) :
       3*dyadicRow false k 0 - 5*dyadicRow true k 5 := by
   change (dyadicAdj ^ k) 0 4 + 5*(dyadicAdj ^ k) 0 9 -
     3*(dyadicAdj ^ k) 0 0 - 5*(dyadicAdj ^ k) 5 5 = _
-  rw [dyadic_row_pow false k hk 4, dyadic_row_pow false k hk 9,
-      dyadic_row_pow false k hk 0, dyadic_row_pow true k hk 5]
+  have h04 : (dyadicAdj ^ k) 0 4 = dyadicRow false k 4 := by
+    simpa using dyadic_row_pow false k hk 4
+  have h09 : (dyadicAdj ^ k) 0 9 = dyadicRow false k 9 := by
+    simpa using dyadic_row_pow false k hk 9
+  have h00 : (dyadicAdj ^ k) 0 0 = dyadicRow false k 0 := by
+    simpa using dyadic_row_pow false k hk 0
+  have h55 : (dyadicAdj ^ k) 5 5 = dyadicRow true k 5 := by
+    simpa using dyadic_row_pow true k hk 5
+  rw [h04, h09, h00, h55]
 
 theorem dyadic_no_monic_sextic (c : Fin 6 → ZMod 8)
     (h : dyadicAdj ^ 6 + ∑ k : Fin 6, c k • dyadicAdj ^ k.val = 0) : False := by
