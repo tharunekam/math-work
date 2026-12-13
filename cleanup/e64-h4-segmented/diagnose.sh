@@ -71,6 +71,8 @@ for name,old_hash,new_hash in [('HintBridgeDiagnostic.lean','17ab301206893983c69
     raw=s.encode('utf-8'); assert sha256(raw).hexdigest()==new_hash
     p.write_bytes(raw);print(name,sha256(raw).hexdigest(),len(raw))
 PY
+git -C "$root/harness" show HEAD:cleanup/e64-h4-segmented/Direct16Patch.gz > "$receipt/Direct16Patch.gz"
+python3 -I "$root/harness/cleanup/e64-h4-segmented/materialize_direct.py" "$receipt"
 cd "$formal"
 module=OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R2
 # Exact module name from the candidate's immutable import.
@@ -102,5 +104,5 @@ PY
   printf '%s\n' "$rc" > "$receipt/$name.audit-exit.txt"
   return "$rc"
 }
-run_case HintBridgeDiagnostic 300 5
-run_case HintedP16 1800 4
+run_case DirectBridgeDiagnostic 300 6
+run_case DirectP16 1800 4
