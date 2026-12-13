@@ -10,8 +10,8 @@
   "prize_usd": 100,
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
-  "previous_checkpoint": "1cabcd85d7db62f69fcfa7328bfe65a725fad689",
-  "coordination": "G26 designated label verified live at operations revision 6771; registry checkpoint 1cabcd85d7db62f69fcfa7328bfe65a725fad689, expiry 2026-12-13T20:27:53.827540Z. Base worker HEAD c26b6b2835e03f9dccefdc6f010d97b4b04c432d; legacy revision 1792. Use expected-SHA guard and stock heartbeat only.",
+  "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
+  "coordination": "G26 designated label w9061569-erdos552-lattice-20261207t0101z verified live at operations revision 6772; registry checkpoint eecdc0983e22f2dc28efc8271a131911f2b41a30, expiry 2026-12-13T21:13:59.184364Z. Base worker HEAD dfde510b87792507d80bd3025ae14b1018849f96. Use expected-SHA guard and stock heartbeat only.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4172,6 +4172,50 @@
         "local_archive_blob_match": true
       },
       "limitations": "Full graph spectral proof mathematical; six finite auxiliary declarations kernel verified. No explicit finite degree threshold, external novelty or unrestricted Ramsey theorem. No parallel helper agents available. Small graph control collections overlap earlier audits."
+    },
+    "g26_fixed_trace_orientation": {
+      "proof": "357a0d0cd36b1061ed67cf38b9f5e12e3e738fc4",
+      "path": "fixed_trace_orientation.md",
+      "scope": "Actual C4-free graphs of min degree >=d at N=d²+floor(d/2)+eta, eta=0,1. Fixed distinct odd integer traces t,s and fixed real offsets B,C; r counts nonprincipal eigenvalues with multiplicity outside the roots of (X²-tX+B-d)(X²-sX+C-d). M1=(3/2)sqrt(5/2), M3=(9/4)sqrt(5/2). If min(|t|,|s|)>=3, liminf r/N>=1-3/[2 min(t²,s²)]>=5/6. For T>=3 odd: {1,T}, liminf r/d^(3/2)>=1/M1; {1,-T}, >=[1-1/(2(T-1))]/M1; {-1,-T}, liminf r/d>=2/9. For {-1,1}, liminf r/d>=2/45 for arbitrary offsets. For {-1,T} with B the -1 offset, C the T offset, Delta=T/2+1/4-(T+1)B-(2+T-B-C)/(2(T-1)); if Delta>0 liminf r/sqrt(d)>=Delta/M3. All distinct fixed balanced integer shift pairs at pronic d therefore require Omega(sqrt(d)); apart from shifts {0,a>=2}, at least linear. Uses tr Q², tr AQ, high-degree triangle deficit rho>=alpha/2, Perron centering, rank diagonal constraint and exact edge-retained polynomial trace. No unrestricted root, higher offsets or even/varying traces claimed.",
+      "lean": {
+        "module": "FixedTraceOrientation.lean",
+        "source_commit": "f23718be81b4a1619fca61bfc5d353703f852e86",
+        "blob": "f6632569401d2dfe1d1cca70f3744332644aa334",
+        "sha256": "55322d5078632e6a2ce1a2f4cd35288f50b7a2c57722a5f7779072dc6f3b7c22",
+        "run": 49155416216,
+        "job": 151211694972,
+        "exit_code": 0,
+        "declarations": 7,
+        "receipt": "980659daacc73e02ae7b5362a4f6b605c9c15f7b",
+        "receipt_path": "verification/g26/fixed-trace-orientation-receipt.json",
+        "notes": "Pinned checker first attempt success; actual kernel output and current/immutable blob verified; exact pins and allowed axioms archived."
+      },
+      "audit": {
+        "source_commit": "403c6dc765394e6a617ae83ff3d751f3aa814a36",
+        "result_commit": "a346d4516abe24a08f58c9c21faf9f9d64df40ee",
+        "source_blob": "2390c215c11206124680ccd64c43eb4b1d3b634a",
+        "result_blob": "cdeeefa6f0d8414e01028100e4f786ed369f41be",
+        "source_sha256": "27e684144ed31067902dd00fd2a284e2646759976373988c8d2b3e251f51cfac",
+        "result_sha256": "245bd7a9984c15da44cfc9e8a7c6204155722a2c989b3827969cc2ab5b1d0257",
+        "graphs": 86,
+        "irregular": 33,
+        "near_band": 11,
+        "triangle_row_checks": 1083,
+        "band_high": 6,
+        "trace_identities": 172,
+        "matrix_quartics": 1720,
+        "diagonal_checks": 21660,
+        "high_diagonal_checks": 120,
+        "scalar_quartics": 59535,
+        "gap_checks": 3969,
+        "positive_gaps": 2202,
+        "mirror_profiles": 102,
+        "negative_mass_profiles": 49,
+        "linear_profiles": 1743,
+        "repeat_byte_identical": true,
+        "local_archive_blob_match": true
+      },
+      "limitations": "Seven finite auxiliary declarations kernel verified; full asymptotic proofs mathematical. No explicit degree threshold, external novelty certification or unrestricted forbidden orders. Small control graphs overlap first audit. Parallel helper agents unavailable."
     }
   },
   "results": [
@@ -4737,7 +4781,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Extend sparse-edge trace with exact bulk annihilation to general fixed quadratic factors, unbalanced traces, higher fixed offsets, and unrestricted graphs. Prior bounded-r simplex branches are now excluded by the stronger square-root result; do not replay. Respect live ownership and use stock lease planner.",
+  "next_action": "Attack general {-1,T} fixed offsets with Delta<=0, even traces, unbalanced/varying quartic factors, higher fixed order offsets and unrestricted regular/irregular min-degree Ramsey root. Do not replay bounded-r or fixed balanced shift exclusions. Use actual graph conditions, pinned verification, and guarded live lease.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5047,23 +5091,32 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Exact sparse-edge quartic trace gives square-root residual rank at nearest bands for all balanced fixed a>=2, beyond bounded rank. Pursue general quartic factors and other minimum-degree cases.",
+  "current_scope": "Exact edge-retained quartic and odd-trace orientation bounds for actual nearest-band graphs; all distinct fixed balanced integer shift pairs at pronic degree require at least square-root exceptional spectral multiplicity.",
   "most_recent_pinned_check": {
-    "run": 49154642149,
-    "job": 151209220268,
-    "source": "regular/PronicEdgeQuartic.lean",
-    "declarations": 6,
+    "run": 49155416216,
+    "job": 151211694972,
+    "source": "regular/FixedTraceOrientation.lean",
+    "declarations": 7,
     "exit_code": 0,
-    "source_sha256": "4d6c935a9832103aaaa19227d3ab52a3e5c7efe971e0fbccefeb8c5fa4fc4112"
+    "source_sha256": "55322d5078632e6a2ce1a2f4cd35288f50b7a2c57722a5f7779072dc6f3b7c22"
   },
   "publication_reconciliation_latest": {
-    "root": "Fresh public exact statement open; canonical proof file 404.",
+    "root": "Fresh public exact statement open; canonical proof path 404; upstream search found reductions/descendants but no exact root.",
     "w103": {
       "pr": 328,
       "merged": true,
       "merged_at": "2026-12-05T13:38:37Z",
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a",
-      "receipt": 36648
+      "receipt": 36648,
+      "parent_reduction_landing": "13dcb1256cb0b57b465ad61cf237dff9c29cf9e9",
+      "descendant_receipt_observed": {
+        "receipt": 59224,
+        "landing": "9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
+        "path": "proofs/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.lean",
+        "credit": "tharunekam",
+        "sha256_from_landing": "ca079907f2ed2d54ebbbc414b89d121cd55799f731f2acb5c349c1cdeaefe1ae",
+        "scope": "Landing metadata observed; no new filing or fresh canonical byte claim."
+      }
     },
     "h2_1052": {
       "receipt": 36646,
