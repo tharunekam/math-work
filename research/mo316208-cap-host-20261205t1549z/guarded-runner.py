@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="48e20c2e5c2288f1fd091b00140b10628df60bc1"
+BASE="891db1077afb6e50bcbee496e82868f939553000"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261213-c96-midpoint-portfolio-70/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261213-c96-frontier-portfolio-71/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261213-c96-frontier-portfolio-71"
+RUN="mo316208-cap-auto-20261213-c96-root-half-support-72"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -100,11 +100,12 @@ def guard(ops,legacy,now,claim):
         if not any(w["id"]==49033373258 and w["head_sha"]=="ca32b69aa1a2885dab9dd201cd165fa30666610a" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 68 terminal receipt missing")
         if not any(w["id"]==49039175442 and w["head_sha"]=="1ee94e867a49daef8853d501722cd81b2a4a2970" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 69 terminal receipt missing")
         if not any(w["id"]==49044935154 and w["head_sha"]=="ff330287cc107fdcd3470528738ff76bc82efe61" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 70 terminal receipt missing")
+        if not any(w["id"]==49050084586 and w["head_sha"]=="daa2c131e3f3a2a7947130d57ed09233b804da03" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 71 terminal receipt missing")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=70 or record["run_id"]!="mo316208-cap-auto-20261213-c96-midpoint-portfolio-70" or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=71 or record["run_id"]!="mo316208-cap-auto-20261213-c96-frontier-portfolio-71" or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -1094,7 +1095,48 @@ with tempfile.TemporaryDirectory() as work:
         raw70=gzip.decompress(z)
         assert len(raw70)==entry["bytes"] and sha(raw70)==entry["sha256"]==prev70["catalogue_sha256"]
         del raw70,z
-    solver_tag="C96 factorized exact cover with receipt-aware unvisited midpoint frontier and long-half priority"
+    # Reconcile the exact released generation 71 receipts, catalogue and source.
+    latest71=root/"cap-search/successor-20261213-c96-frontier-portfolio-71"
+    last71=json.loads((latest71/"results.json").read_text())
+    assert len(last71)==1
+    prev71=last71[0]
+    assert prev71==json.loads((latest71/"unfixed-C96-core5-frontier-portfolio.receipt.json").read_text())
+    assert (prev71["C"],prev71["shift"],prev71["sink"],prev71["core_id"],prev71["mask"],prev71["status"])==(96,20,30,5,0,"BUDGET")
+    assert not prev71["exact_upper_verified"] and not prev71["cap_full_replay"] and not prev71["formal_exclusion"]
+    assert prev71["catalogue_sha256"]==prev70["catalogue_sha256"]==prev60["catalogue_sha256"]
+    assert prev71["graph_sha256"]==prev70["graph_sha256"]
+    assert prev71["search"]["nodes"]==101032 and prev71["search"]["initial_common_tags"]==3078
+    assert prev71["search"]["inherited_removed"]==prev71["search"]["inherited_restored"]==10295464
+    assert prev71["search"]["promoted_columns"]==prev71["search"]["demoted_columns"]==62956
+    tag_log71=prev71["search"]["tag_trial_log"]
+    assert collections.Counter(t[2] for t in tag_log71)=={"EXHAUSTED":66,"DEFERRED":2,"BUDGET":1}
+    assert len({t[0] for t in tag_log71})==len(tag_log71)==69
+    assert not ({t[0] for t in tag_log}&{t[0] for t in tag_log71})
+    assert all(t[1]==4096 for t in tag_log71 if t[2]=="DEFERRED")
+    assert sum(t[1] for t in tag_log71)==prev71["search"]["nodes"]
+    combined_log=tag_log+tag_log71
+    assert len({t[0] for t in combined_log})==len(combined_log)==471
+    assert collections.Counter(t[2] for t in combined_log)=={"EXHAUSTED":318,"DEFERRED":151,"BUDGET":2}
+    attempted_tags=sorted(t[0] for t in combined_log)
+    exhausted_tags=sorted(t[0] for t in combined_log if t[2]=="EXHAUSTED")
+    assert sha((latest71/"guarded-runner.py").read_bytes())==prev71["source_sha256"]=="952120ac7d7c82ef511d88bc4df780727858ea2c1fa23bae3a53f65f9429763d"
+    assert sha((latest71/"secondary-row-dlx.cpp").read_bytes())==prev71["cpp_source_sha256"]=="6a8665d47354acbdf5a565fdc81ee34f04f435b609bd17513f48c7ac82402ba9"
+    assert sha((latest71/"unfixed-C96-core5-frontier-portfolio.model.json").read_bytes())==prev71["new_model_description_sha256"]
+    old_control=json.loads((latest71/"dependency-preflight.json").read_text())
+    assert old_control["actual_receipts"]==250 and len(old_control["controls"])==331
+    assert all(t["status"]==("FOUND" if t["expected"] else "EXHAUSTED") for t in old_control["controls"])
+    for rel,h in json.loads((latest71/"MANIFEST.json").read_text()).items():
+        raw71=(research/rel).read_bytes()
+        assert sha(raw71)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw71)
+    for rel,h in json.loads((latest71/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    for rel,entry in json.loads((latest71/"PACKED.json").read_text()).items():
+        z=b"".join((research/q).read_bytes() for q in entry["parts"])
+        assert sha(z)==entry["gzip_sha256"]
+        raw71=gzip.decompress(z)
+        assert len(raw71)==entry["bytes"] and sha(raw71)==entry["sha256"]==prev71["catalogue_sha256"]
+        del raw71,z
+    solver_tag="C96 factorized exact cover with exact root half-pair support and cumulative unvisited frontier"
 
     actual_receipts=0
     for rel,hsh in deps.items():
@@ -1106,7 +1148,7 @@ with tempfile.TemporaryDirectory() as work:
             for rec in objects(json.loads(raw)):
                 assert rec.get("solver")!=solver_tag,("unchanged historical solver overlap",rel)
                 assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-    assert actual_receipts==250,("Receipt census changed",actual_receipts)
+    assert actual_receipts==252,("Receipt census changed",actual_receipts)
     print("ACTUAL_RECEIPTS_RECONCILED="+str(actual_receipts),flush=True)
     import collections, fractions, itertools, math, random, functools, platform
     sys.path.insert(0,str(root/"cap-search"))
@@ -1251,6 +1293,13 @@ with tempfile.TemporaryDirectory() as work:
     new_order="            // Historical outcomes are search-order metadata only, never cuts.\n            const std::set<int> attempted={ATTEMPTED_TAGS};\n            const std::set<int> exhausted={EXHAUSTED_TAGS};\n            auto rank=[&](int t) {int v=tag_values[t];return attempted.count(v)?(exhausted.count(v)?2:1):0;};\n            std::vector<int> max_half(2*tag_stride,0);\n            for(size_t id=0;id<rows.size();++id) if(rows[id].half>=0) {\n                int k=rows[id].half*tag_stride+row_tag[id];\n                max_half[k]=std::max(max_half[k],static_cast<int>(rows[id].edges.size()));\n            }\n            auto span=[&](int t){return max_half[t]+max_half[tag_stride+t];};\n            std::sort(schedule.begin(),schedule.end(),[&](int x,int y) {\n                if(rank(x)!=rank(y)) return rank(x)<rank(y);\n                if(span(x)!=span(y)) return span(x)>span(y);\n                auto a=product(x),b=product(y);return a!=b?a<b:x<y;\n            });\n            const uint64_t slice=rows.size()<100?1:4096;"
     new_order=new_order.replace("ATTEMPTED_TAGS",",".join(map(str,attempted_tags))).replace("EXHAUSTED_TAGS",",".join(map(str,exhausted_tags)))
     replace_cpp(prior_order,new_order)
+    replace_cpp("    std::vector<TagTrial> tag_trials;","    std::vector<TagTrial> tag_trials;\n    uint64_t root_pair_checks=0,root_pair_domains=0,root_compatible_pairs=0,root_pair_empty_tags=0;\n    uint64_t root_pair_unsupported_rows=0,root_pair_applied=0,root_pair_restored=0;")
+    replace_cpp("            std::vector<int> max_half(2*tag_stride,0);","            // At the root both original exclusive anchors are compulsory.\n            // Every solution uses one row from each with the same tag, disjoint\n            // columns and an acyclic physical union. Completely enumerate\n            // each Cartesian product before dropping any unsupported row.\n            // Incomplete enumeration supplies neither a score nor a deletion.\n            const uint64_t no_score=~uint64_t(0);\n            std::vector<std::vector<int>> left(tag_stride),right(tag_stride),root_drop(tag_stride);\n            std::vector<uint64_t> root_pairs(tag_stride,no_score);\n            for(int h=0;h<2;++h) {\n                int c=half_anchor[h];\n                auto &dest=h?right:left;\n                for(int j=a[c].d;j!=c;j=a[j].d) {\n                    int id=a[j].row;\n                    if(rows[id].half!=h) throw std::runtime_error(\"nonexclusive root half anchor\");\n                    dest[row_tag[id]].push_back(id);\n                }\n            }\n            for(int t:schedule) {\n                const auto &L=left[t],&R=right[t];\n                if(static_cast<uint64_t>(L.size())*R.size()!=product(t))\n                    throw std::runtime_error(\"root pair catalogue count mismatch\");\n                if(elapsed()>=seconds || root_pair_checks+product(t)>2000000) continue;\n                std::vector<unsigned char> aok(L.size(),0),bok(R.size(),0);\n                uint64_t good=0;\n                bool aborted=false;\n                for(size_t i=0;i<L.size() && !aborted;++i)\n                    for(size_t j=0;j<R.size();++j) {\n                        if((root_pair_checks%1024==0) && elapsed()>=seconds) {aborted=true;break;}\n                        ++root_pair_checks;\n                        if(pair_ok(L[i],R[j])) {aok[i]=bok[j]=1;++good;}\n                    }\n                if(forest.checkpoint()!=0) throw std::runtime_error(\"root pair forest rollback mismatch\");\n                if(aborted) continue;\n                root_pairs[t]=good;\n                ++root_pair_domains; root_compatible_pairs+=good;\n                if(!good) ++root_pair_empty_tags;\n                for(size_t i=0;i<L.size();++i) if(!aok[i]) root_drop[t].push_back(L[i]);\n                for(size_t j=0;j<R.size();++j) if(!bok[j]) root_drop[t].push_back(R[j]);\n                root_pair_unsupported_rows+=root_drop[t].size();\n            }\n            std::vector<int> max_half(2*tag_stride,0);")
+    replace_cpp("                if(rank(x)!=rank(y)) return rank(x)<rank(y);\n                if(span(x)!=span(y)) return span(x)>span(y);","                if(rank(x)!=rank(y)) return rank(x)<rank(y);\n                // Preserve legacy fixture order. For the actual catalogue\n                // prefer fewer compatible pairs over optimistic half maxima.\n                if(rows.size()>=100) {\n                    if(root_pairs[x]!=root_pairs[y]) return root_pairs[x]<root_pairs[y];\n                    if(product(x)!=product(y)) return product(x)<product(y);\n                }\n                if(span(x)!=span(y)) return span(x)>span(y);")
+    replace_cpp("            const uint64_t slice=rows.size()<100?1:4096;","            const uint64_t slice=rows.size()<100?1:1024;")
+    replace_cpp("                uint64_t before=nodes;\n                visit();","                uint64_t before=nodes;\n                for(int id:root_drop[t]) {hide_row(id);++root_pair_applied;}\n                visit();")
+    replace_cpp("                if(found) return;\n                if(!chosen.empty() || forest.checkpoint()!=0 || tags[0]>=0 || tags[1]>=0 ||","                if(found) return;\n                for(auto it=root_drop[t].rbegin();it!=root_drop[t].rend();++it) {\n                    restore_row(*it);++root_pair_restored;\n                }\n                if(root_pair_applied!=root_pair_restored) throw std::runtime_error(\"root half support rollback mismatch\");\n                if(!chosen.empty() || forest.checkpoint()!=0 || tags[0]>=0 || tags[1]>=0 ||")
+    replace_cpp("                 <<\",\\\"pair_zero_prunes\\\":\"<<pair_zero_prunes<<\",\\\"pair_calls\\\":\"<<pair_calls","                 <<\",\\\"pair_zero_prunes\\\":\"<<pair_zero_prunes<<\",\\\"pair_calls\\\":\"<<pair_calls\n                 <<\",\\\"root_pair_checks\\\":\"<<root_pair_checks<<\",\\\"root_pair_domains\\\":\"<<root_pair_domains\n                 <<\",\\\"root_compatible_pairs\\\":\"<<root_compatible_pairs<<\",\\\"root_pair_empty_tags\\\":\"<<root_pair_empty_tags\n                 <<\",\\\"root_pair_unsupported_rows\\\":\"<<root_pair_unsupported_rows<<\",\\\"root_pair_applied\\\":\"<<root_pair_applied\n                 <<\",\\\"root_pair_restored\\\":\"<<root_pair_restored")
     cppsrc=tmp/"secondary-row-dlx.cpp";cppsrc.write_text(csrc)
     exe=tmp/"secondary-row-dlx"
     compiler=shutil.which("g++")
@@ -1287,7 +1336,7 @@ with tempfile.TemporaryDirectory() as work:
         got=json.loads(run.stdout)
         assert got["status"]==("FOUND" if want else "EXHAUSTED"),(name,want,got)
         if want:assert valid_cover(rows,got["row_ids"],nprimary)
-        return dict(name=name,expected=want,status=got["status"],pair_checks=got["pair_checks"],pair_removed=got["pair_removed"],pair_zero_prunes=got["pair_zero_prunes"],joint_calls=got["joint_calls"],joint_removed=got["joint_removed"],joint_zero_prunes=got["joint_zero_prunes"],joint_budget=got["joint_budget"],inherited_removed=got["inherited_removed"],inherited_restored=got["inherited_restored"],intersection_hits=got["intersection_hits"],joint_implication_hits=got["joint_implication_hits"],promoted_columns=got["promoted_columns"],demoted_columns=got["demoted_columns"],closure_rounds=got["closure_rounds"],closure_zero_prunes=got["closure_zero_prunes"],midpoint_zero_prunes=got["midpoint_zero_prunes"],midpoint_hidden_rows=got["midpoint_hidden_rows"],promoted_branch_nodes=got["promoted_branch_nodes"],tag_trial_log=got["tag_trial_log"])
+        return dict(name=name,expected=want,status=got["status"],pair_checks=got["pair_checks"],pair_removed=got["pair_removed"],pair_zero_prunes=got["pair_zero_prunes"],joint_calls=got["joint_calls"],joint_removed=got["joint_removed"],joint_zero_prunes=got["joint_zero_prunes"],joint_budget=got["joint_budget"],inherited_removed=got["inherited_removed"],inherited_restored=got["inherited_restored"],intersection_hits=got["intersection_hits"],joint_implication_hits=got["joint_implication_hits"],promoted_columns=got["promoted_columns"],demoted_columns=got["demoted_columns"],closure_rounds=got["closure_rounds"],closure_zero_prunes=got["closure_zero_prunes"],midpoint_zero_prunes=got["midpoint_zero_prunes"],midpoint_hidden_rows=got["midpoint_hidden_rows"],promoted_branch_nodes=got["promoted_branch_nodes"],tag_trial_log=got["tag_trial_log"],root_pair_checks=got["root_pair_checks"],root_pair_domains=got["root_pair_domains"],root_compatible_pairs=got["root_compatible_pairs"],root_pair_empty_tags=got["root_pair_empty_tags"],root_pair_unsupported_rows=got["root_pair_unsupported_rows"],root_pair_applied=got["root_pair_applied"],root_pair_restored=got["root_pair_restored"])
     smoke=[
         small_test([([0,2],[(0,1)]),([1,2],[(1,2)])],2,3,3,"same_secondary_reject"),
         small_test([([0,2],[(0,1)]),([1,3],[(1,2)])],2,4,3,"different_secondary_accept"),
@@ -1443,6 +1492,31 @@ with tempfile.TemporaryDirectory() as work:
     smoke.append(small_test([([0],[],0,0),([1],[],1,0),([0],[(0,1)],0,1),([1],[(2,3)],1,1)],2,2,4,"frontier_longer_halves_first"))
     assert smoke[-1]["tag_trial_log"][0][0]==1
     assert len(smoke)==331
+    # One optional-column collision removes one half row; an independent
+    # two-edge physical cycle kills the other tag. A valid pair remains.
+    smoke.append(small_test([([0,2],[],0,0),([0],[],0,0),([1,2],[],1,0),([0],[(0,1)],0,1),([1],[(1,0)],1,1)],2,3,3,"root_pair_partial_support"))
+    q=smoke[-1]
+    assert q["expected"] and (q["root_pair_checks"],q["root_pair_domains"],q["root_compatible_pairs"],q["root_pair_empty_tags"],q["root_pair_unsupported_rows"])==(3,2,1,1,3)
+    for trial in range(12):
+        rows=[]
+        for tag in range(3):
+            for half in (0,1):
+                for k in range(2):
+                    cols=sorted({half,*rng.sample(range(2,5),rng.randrange(3))})
+                    edges=[tuple(rng.sample(range(6),2)) for _ in range(rng.randrange(3))]
+                    rows.append((cols,edges,half,tag))
+        good=dead=unsupported=0
+        for tag in range(3):
+            left=[i for i,r in enumerate(rows) if r[2:]==(0,tag)]
+            right=[i for i,r in enumerate(rows) if r[2:]==(1,tag)]
+            ok=[(i,j) for i in left for j in right if set(rows[i][0]).isdisjoint(rows[j][0]) and forest_ok(rows[i][1]+rows[j][1])]
+            good+=len(ok);dead+=not ok
+            unsupported+=len(left)+len(right)-len({i for p in ok for i in p})
+        smoke.append(small_test(rows,2,5,6,"root_pair_random_%d"%trial))
+        q=smoke[-1]
+        assert (q["root_pair_checks"],q["root_pair_domains"],q["root_compatible_pairs"],q["root_pair_empty_tags"],q["root_pair_unsupported_rows"])==(12,3,good,dead,unsupported)
+    assert len(smoke)==344
+    assert all(t["root_pair_applied"]==t["root_pair_restored"] for t in smoke if not t["expected"])
 
     assert all(t["promoted_columns"]==t["demoted_columns"] for t in smoke if not t["expected"])
     dependency_preflight=dict(compiler=compiler,compiler_version=version,archived_cpp_sha256=sha(raw),source_sha256=sha(cppsrc.read_bytes()),binary_sha256=binary_sha,controls=smoke,actual_receipts=actual_receipts,predecessor_checkpoint=BASE)
@@ -1451,7 +1525,7 @@ with tempfile.TemporaryDirectory() as work:
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261213-c96-frontier-portfolio-71"
+        out=root/"cap-search"/"successor-20261213-c96-root-half-support-72"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -1469,8 +1543,8 @@ with tempfile.TemporaryDirectory() as work:
         shutil.copyfile(__file__,out/"guarded-runner.py")
         shutil.copyfile(cppsrc,out/"secondary-row-dlx.cpp")
         class Budget(Exception):pass
-        dest=out/"unfixed-C96-core5-frontier-portfolio"
-        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev70["new_model_description_sha256"],predecessor_catalogue_sha256=prev70["catalogue_sha256"],predecessor_cpp_sha256=prev70["cpp_source_sha256"],tag_slice_nodes=4096,tag_order="unvisited then deferred/interrupted then diagnostic exhausted; descending maximum total half edges; ascending initial half-count product",prior_tag_outcomes=dict(exhausted=252,deferred=149,interrupted=1,unvisited=2676))
+        dest=out/"unfixed-C96-core5-root-half-support"
+        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev71["new_model_description_sha256"],predecessor_catalogue_sha256=prev71["catalogue_sha256"],predecessor_cpp_sha256=prev71["cpp_source_sha256"],tag_slice_nodes=1024,tag_order="unvisited then deferred/interrupted then diagnostic exhausted; ascending exact compatible pair count; ascending initial half-count product; long-half tie break",prior_tag_outcomes=dict(exhausted=318,deferred=151,interrupted=2,unvisited=2607),root_pair_budget=2000000)
         t0=monotonic();stage="independent_exact_graph_replay"
         try:
             desc=json.loads(modelpath.read_text())
@@ -1690,7 +1764,7 @@ with tempfile.TemporaryDirectory() as work:
             write(dest.with_suffix(".model.json"),dict(C=96,arcs=arcs,components=desc["components"],starts=starts,ends=ends,nprimary=nprimary,ncols=ncols,rows=rows,links=links,catalogue_sha256=info["catalogue_sha256"],graph_sha256=info["graph_sha256"],split=split_stats,semantics="The 154 directed degree slots are covered exactly once. Ordinary poles have at most one complete nonempty neutral row; S92 has two mandatory half rows with identical midpoint tags, representing all full paths including empty. The exact degree constraints and rollback union-find reject all physical cycles."))
             info["new_model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
             assert info["catalogue_sha256"]==prev60["catalogue_sha256"] and rows==prev60["solver_rows"] and links==prev60["sparse_links"], "Frozen factorized catalogue changed"
-            stage="compiled_frontier_portfolio_sparse_exact_cover"
+            stage="compiled_root_half_support_sparse_exact_cover"
             renew_if_due()
             try:
                 run=subprocess.run([str(exe),str(cat),"240","0","0"],env=env,check=False,capture_output=True,text=True,timeout=285)
@@ -1745,11 +1819,11 @@ with tempfile.TemporaryDirectory() as work:
         info["seconds"]=monotonic()-t0
         write(dest.with_suffix(".receipt.json"),info);write(out/"results.json",[info])
         print("RESULT="+json.dumps(info),flush=True)
-        state["latest_C96_frontier_portfolio_results"]="cap-search/successor-20261213-c96-frontier-portfolio-71/results.json"
+        state["latest_C96_root_half_support_results"]="cap-search/successor-20261213-c96-root-half-support-72/results.json"
         state["upper_cap_found"]=info["exact_upper_verified"]
-        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Reconcile distinct tag coverage, compare long-half scheduling and depth with generation 70, and continue the unvisited frontier or change geometry. BUDGET is not an exclusion.")
+        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Reconcile cumulative tag coverage and root-pair support metrics; use receipt-bound compatible-pair data to choose a different exact search or geometry. BUDGET is not an exclusion.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="## C96 receipt-aware midpoint frontier portfolio\n\n250 actual receipt files reconciled. Generation 70 visited 402 of 3,078 compatible tags: 252 diagnostically exhausted, 149 deferred at their node slice, one globally interrupted, leaving 2,676 unvisited. No cap at depth 9. The new search prioritizes genuinely unvisited root partitions, then deferred/interrupted, then previously exhausted tags, without excluding any tag. Within each group, order by descending sum of maximum prefix and suffix edge counts, then ascending initial half-count product. The sum is a priority heuristic only, not an assertion of compatible simultaneous maxima. Increase the first-pass slice to 4,096 nodes to seek deeper completions, retaining the exact frozen graph, catalogue, degree, forest and rational constraints. All 328 prior brute-force controls plus three priority controls must pass before the exact claim. Global budget remains 240 seconds. Diagnostic exhaustion is not a formal exclusion; no independent external review yet.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="## C96 exact root half-pair support with cumulative frontier\n\n252 actual receipt files reconciled. The actual generation 70/71 tag logs are disjoint: 402 + 69 = 471 tags visited, of which 318 diagnostically exhausted, 151 deferred and two interrupted; 2,607 unvisited. Generation 71 used 4,096-node slices and reached depth 8, versus generation 70 depth 9. The corrected earlier count is 69, not 74. For each common tag, completely enumerate the two exclusive mandatory anchor-row domains and check disjoint exact-cover columns plus the combined physical forest. A completion must contain one compatible pair, so unsupported anchor rows can be hidden inside that tag partition and restored on rollback. Incomplete pair enumeration supplies no deletions or priority score. The root pair check is bounded to two million comparisons and the global wall budget. Preserve the exact catalogue and rational constraints. Prior diagnostic outcomes are order metadata only. Use unvisited-first, ascending compatible pair count, then initial half-count product; return to 1,024-node slices. All 331 prior controls and 13 added independent brute-force fixtures must pass before claiming. Global search budget remains 240 seconds. Diagnostic exhaustion is not a formal exclusion; no independent external review yet.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -1771,7 +1845,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Search C96 receipt-aware unvisited midpoint frontier with long-half priority")
+        git(research,"commit","-q","-m","Search C96 cumulative frontier with exact root half-pair support")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
