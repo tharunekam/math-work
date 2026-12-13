@@ -43,6 +43,5 @@ theorem uniform_exponents (s h : ℚ) :
 theorem rate_scale (a b p d : ℚ) (hp : p ≠ 0) :
     (p * d) * (a + b * d / p) = p * d * a + d * d * b := by
   field_simp [hp]
-  ring
 
 end FleetHelpers.OccupancyRecursiveSupportRate
