@@ -10,10 +10,12 @@ function audit(pair,graph,res){
   ck(new Set(w.order).size===16&&w.order.every(i=>i>=0&&i<16),"order");
   const C=w.ids.map(i=>rows[i]),D=2n*C.reduce((x,r)=>x*r.n,1n);
   let area=[0n,1n];
+  const pre=[0n,0n,0n];for(const j of w.order){for(let i=0;i<3;i++)pre[i]+=C[i].cap[j];ck(!pre.every((v,i)=>2n*v===C[i].n),'identically half prefix');}
   const pivotSet=new Set();
   for(const leaf of w.leaves){
    ck(!pivotSet.has(leaf.pivot),"repeated pivot");pivotSet.add(leaf.pivot);
    const pos=w.order.indexOf(leaf.pivot),xs=leaf.barycentric.map(x=>x.map(BigInt));
+   for(let i=0;i<xs.length;i++)for(let j=i+1;j<xs.length;j++)for(let k=j+1;k<xs.length;k++)ck(det([xs[i],xs[j],xs[k]])>=0n,'polygon orientation');
    const verts=xs.map(x=>{ck(x.every(a=>a>=0n)&&sum(x)>0n,"point");
     const d=D*sum(x),c=Array.from({length:16},(_,j)=>sum(C.map((r,i)=>x[i]*r.cap[j]*(D/r.n))));
     const h=Array(16).fill(0n);
