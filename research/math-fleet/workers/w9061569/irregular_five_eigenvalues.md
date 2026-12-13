@@ -152,3 +152,47 @@ previous graph-level asymptotic lemmas and is not an end-to-end Lean
 formalization. Unrestricted witnesses with six or more eigenvalues are
 not excluded, and the full Ramsey target is still open. The scalar Lean
 module verifies selected exact arithmetic steps, not the graph extraction.
+
+## 6. Extension to every fixed offset for two consecutive degrees
+
+The same proof excludes all sufficiently large irregular witnesses with
+degrees confined to d and d+1 at every fixed offset j>=0, at
+N=(d+j)^2+floor((d+j)/2)+eta. This does not claim that the degree cap is
+automatic outside j=0.
+
+In Section 1, d<lambda<d+1 still forces irrationality, and the previous
+cubic and quadratic gaps hold at every fixed j. Alpha tends to 1/2 with
+error O_j(d^(-1/2)). In Section 2 use K=d+a-1-2j, obtained by the
+general-offset gamma expansion. The same rank-two lattice and core apply.
+For an edge within the core, the exact relation becomes
+b=-d-2j+a(1-epsilon_ij). There is at least one core edge, since only O(d^2)
+ordered edges meet its complement. If a!=0, epsilon is constant on
+all core edges. Either all but O(d^2) ordered edges are triangle edges
+or all but O(d^2) are nontriangle edges. In both cases the two core
+triangle degrees are either d+u-O(1) or O(1), and their difference
+2-a forces a=O(1). If a=0 this is automatic. Therefore b=-d+B with
+B=O_j(1), c=O_j(d), and c/d=1-a-rho+o(1), where
+rho=tr(A^3)/(Nd) lies between 0 and 1+o(1).
+
+As before, there are two bulk roots and a bounded small root, which
+must be an integer by the Galois multiplicity separation. It equals
+c/d+o(1); consequently it is either -a or 1-a for large d (pass to a
+subsequence if needed). Write it as -t. The exact factorization is
+f=(X+t)(X^2+(a-t)X-d+O_j(1)), with t=a or a-1 integral and bounded.
+The two options permit triangle saturation or vanishing triangle
+density, respectively; no triangle-free exclusion is needed.
+
+Section 4 uses only the uniform bounds on a,b+d,c/d and the ordinary
+entry M_vi=g_i+a-(LA)_vi, so all its lattice and support estimates
+remain valid. The lower-left quotient identity now has an extra B:
+d^2+d(w+a-1)+w^2+aw+r+B=||S||^2=N+O_j(sqrt(d)).
+Since N=d^2+O_j(d), it again gives bounded w, then bounded lambda',
+f(lambda')=O_j(d), and bounded support of the integer z. Section 5's
+Gram calculation is unchanged, with f(lambda')/d=-(lambda'+t)+o(1).
+It produces w+t-||z||^2=3/4+o(1), the same impossible quarter-integer
+norm.
+
+Thus the new irregular theorem is unconditional at j=0, and applies
+to the two-consecutive-degree family at every fixed offset. At j>0,
+wider degree spreads and general regular quartic spectra have not
+been excluded here. The universal Ramsey root is still open.
