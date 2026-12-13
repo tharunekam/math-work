@@ -1134,3 +1134,6 @@ Official run 49148578607 failed under Lean 4.33.1, line 31 unnecessarySeqFocus. 
 
 
 [Mixed gap-one native request](verification/requests/occupancy-recursive-mixed-gap-one-20261213.json) pins three candidate declarations, including unique common child of two distinct containing parents, and scalar clock monotonicity. No native credit yet. [Historical log and source recheck](verification/receipts/hosted-historical-recheck-mixed-gap-one-20261213.json): nine logs, actual exits, four current source pins match; no ZIP re-download or deduplicated core recount. Weighted smoothing repair official run 49154936142 remains in progress at last observation. Root IN_PROGRESS.
+
+
+[Authenticated weighted smoothing repair](verification/receipts/hosted-49154936142-weighted-smoothing-repair-success-20261213.json): official successful run 49154936142, actual downloaded ZIP, nested tar, olean, archived request, live and historical source Git blob and independent source SHA256 all match. Compiler/audit exits zero and three clean named audits. Mixed gap-one native candidate official run 49155403456 remains in progress at last observation; active request preserved. Full analytic construction and exact root remain IN_PROGRESS.
