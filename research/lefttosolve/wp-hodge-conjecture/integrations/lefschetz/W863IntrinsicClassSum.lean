@@ -54,8 +54,7 @@ theorem exists_tests_and_characterization
     intro c hx sm hz
     exact (compare c hx sm hz).trans
       (intrinsic_sum hX I β A hE (fun i => contDiff_infty.mp (hA i) 1) hf c hx sm)
-  · intro hu
-    intro c hx sm hz
+  · intro hu c hx sm hz
     rw [hu]
     exact (sum_evaluate_chain hX I A ht c hx sm hz).trans
       (intrinsic_sum hX I β A hE (fun i => contDiff_infty.mp (hA i) 1) hf c hx sm).symm
