@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261213t2007z",
+  "run_id": "w39-recovery-20261213t2106z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-13T20:14:01Z",
+  "updated_at": "2026-12-13T21:17:04Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 83,
-  "operations_claim_commit": "c6875fb014cb024c24252a325343a761f94b80e2",
+  "operations_generation": 84,
+  "operations_claim_commit": "d966b529f4d0650c96b8ca82956e78d7c1acd210",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Full conjecture unresolved. Next untested consecutive integer 50020498612225. Generation 83 first checkpoint verifies eight distinct odd-prime summands throughout its new interval; continue full-target search.",
+  "next_action": "Full conjecture unresolved. Next untested consecutive integer 50024827133953. G84 extends positivity by 4328521728 and exactly classifies all 198 zero-prefix targets.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation83-eight-cover/RECEIPT.json",
+  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation84-sparse-full-census/RECEIPT.json",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -10471,5 +10471,460 @@
     "root_proved": false,
     "lean_checked": false,
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation83-eight-cover/RECEIPT.json"
+  }
+,
+  "generation84_sparse_full_census": {
+    "generation": 84,
+    "run_id": "w39-recovery-20261213t2106z",
+    "parent": "4eaa9b8bd64192ccd4ca3e3b2e0200000b80c899",
+    "claim_commit": "d966b529f4d0650c96b8ca82956e78d7c1acd210",
+    "planner_run": 49164034999,
+    "planner_job": 151239296226,
+    "planner_proposal_sha256": "2cb4c12a4911c65aa668b9896e168f719270898f36e00e1bf9ce1e46976064bc",
+    "planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+    "scope": "Full consecutive positivity census, with complete indexed and distinct-prime counts for every zero-prefix target only. Finite, not universal.",
+    "statement_blob": "0272067ceb5dbe22f40398c65439db9d639994f3",
+    "lower": "50020498612225",
+    "upper": "50024827133952",
+    "count": 4328521728,
+    "cumulative_extension": 24827133952,
+    "zero": 0,
+    "shards": 17,
+    "distinct_shifts": 1706,
+    "prefix_shifts": 596,
+    "prefix_limit": 67108864,
+    "prefix_zero_targets": 198,
+    "fallback_tests_per_algorithm": 129888,
+    "selected_distinct_occurrences": 4555,
+    "selected_indexed_occurrences": 4555,
+    "minimum_selected": 12,
+    "comparison": "All 17 complete pairs of output streams byte-identical, both exit codes zero. Counts and all residual prime lists for every zero-prefix target, not exact counts for all covered integers.",
+    "minimizer_audit": {
+      "independent_trial_divisions": 15012746,
+      "eligible_indexed_pairs": 3430,
+      "method": "Independent Python binomial coefficient Catalan generation and exact trial division through square root for each eligible odd residual; reconstructed registered indices, checked prime sets against both programs.",
+      "targets": [
+        {
+          "n": "50020581583645",
+          "indexed": 12,
+          "distinct": 12,
+          "witnesses": [
+            [
+              12,
+              22,
+              49929099019861
+            ],
+            [
+              12,
+              26,
+              31653228511349
+            ],
+            [
+              21,
+              22,
+              49929099009059
+            ],
+            [
+              36,
+              26,
+              31653213581141
+            ],
+            [
+              42,
+              12,
+              50020313461337
+            ],
+            [
+              43,
+              15,
+              50020138394363
+            ],
+            [
+              45,
+              24,
+              48729542533151
+            ],
+            [
+              48,
+              17,
+              50015644411879
+            ],
+            [
+              51,
+              5,
+              50000216572529
+            ],
+            [
+              53,
+              15,
+              49967255597627
+            ],
+            [
+              57,
+              12,
+              49655146079471
+            ],
+            [
+              60,
+              24,
+              47182668680401
+            ]
+          ]
+        },
+        {
+          "n": "50020986887545",
+          "indexed": 12,
+          "distinct": 12,
+          "witnesses": [
+            [
+              3,
+              20,
+              50014422767123
+            ],
+            [
+              6,
+              17,
+              50020857242747
+            ],
+            [
+              6,
+              20,
+              50014422767117
+            ],
+            [
+              12,
+              18,
+              50020509248701
+            ],
+            [
+              12,
+              20,
+              50014422766981
+            ],
+            [
+              12,
+              24,
+              48731082740077
+            ],
+            [
+              21,
+              22,
+              49929504312959
+            ],
+            [
+              42,
+              26,
+              31653365901097
+            ],
+            [
+              48,
+              20,
+              50009615240149
+            ],
+            [
+              51,
+              20,
+              49994057756051
+            ],
+            [
+              60,
+              6,
+              48472978131493
+            ],
+            [
+              64,
+              15,
+              39410767334977
+            ]
+          ]
+        }
+      ]
+    },
+    "source_blobs": {
+      "primary.cpp": "6b779289734dea35cafb562e31e9c811f68fb86c",
+      "independent.cpp": "a4a7163d3d4c3e0412e4cb15a92db74736b1cf13",
+      "run.sh": "d768687862cfad3366cbdb95591e0aee27c8fcfc",
+      "audit.py": "3118f9c3b1a25193a1dfe53b32019d9dddfbe937",
+      "candidate-counts.csv": "34ebf01e9f1a9ff38bdc052309448b46175dac4a"
+    },
+    "source_sha256": {
+      "primary.cpp": "00286f19142a10f5c2a4de2fb9a9bf3af4cbed9100cfb9cf0a8d2a1e7328c2bd",
+      "independent.cpp": "4840c0b736c87338e91c226ff562bd45365bd1c59446644b4340c3af0ba1c701",
+      "run.sh": "767a98a133b8c083323e016511d156ae62e36d4a64440dd04ce47020abf66da5",
+      "audit.py": "21778379c6847a8e9c5d4ce4498ff42ccaff8e185a1855cb73fe20558aa4b7f5",
+      "candidate-counts.csv": "694d5b248163514b2070959f0a5f974590a71909673c2b951913887df72849d7",
+      "audit.json": "22586f7b16095164cba5d01a139a18efd249f3704b281a3dfbd337430c78e327"
+    },
+    "shard_records": [
+      {
+        "shard": 0,
+        "lower": "50020498612225",
+        "upper": "50020532166656",
+        "count": 33554432,
+        "prefix_limit": 67108864,
+        "base_primes": 481261,
+        "prefix_zero": 2,
+        "fallback_tests": 1312,
+        "minimum_selected": 16,
+        "distinct_occurrences": 36,
+        "indexed_occurrences": 36,
+        "both_sha256": "7960cb78818fe5a1687f6776359971e3b4895639d2cebb691ffd3e7cd9a758f4",
+        "both_exit": 0
+      },
+      {
+        "shard": 1,
+        "lower": "50020532166657",
+        "upper": "50020800602112",
+        "count": 268435456,
+        "prefix_limit": 67108864,
+        "base_primes": 481263,
+        "prefix_zero": 18,
+        "fallback_tests": 11808,
+        "minimum_selected": 12,
+        "distinct_occurrences": 387,
+        "indexed_occurrences": 387,
+        "both_sha256": "6183cc77f70a997774a301752412b094346e50e19c754346d9294b9de0aa4c65",
+        "both_exit": 0
+      },
+      {
+        "shard": 2,
+        "lower": "50020800602113",
+        "upper": "50021069037568",
+        "count": 268435456,
+        "prefix_limit": 67108864,
+        "base_primes": 481266,
+        "prefix_zero": 16,
+        "fallback_tests": 10496,
+        "minimum_selected": 12,
+        "distinct_occurrences": 389,
+        "indexed_occurrences": 389,
+        "both_sha256": "4c428bb977cbea944f52dbe8f6fa5702b4f3c593ad56786c0cc011be56427587",
+        "both_exit": 0
+      },
+      {
+        "shard": 3,
+        "lower": "50021069037569",
+        "upper": "50021337473024",
+        "count": 268435456,
+        "prefix_limit": 67108864,
+        "base_primes": 481268,
+        "prefix_zero": 5,
+        "fallback_tests": 3280,
+        "minimum_selected": 18,
+        "distinct_occurrences": 133,
+        "indexed_occurrences": 133,
+        "both_sha256": "80a347679e5af4b52a777ad2a62cb0ff0cd08012072c6e5d8c45298174aa107e",
+        "both_exit": 0
+      },
+      {
+        "shard": 4,
+        "lower": "50021337473025",
+        "upper": "50021605908480",
+        "count": 268435456,
+        "prefix_limit": 67108864,
+        "base_primes": 481271,
+        "prefix_zero": 14,
+        "fallback_tests": 9184,
+        "minimum_selected": 16,
+        "distinct_occurrences": 313,
+        "indexed_occurrences": 313,
+        "both_sha256": "4803e0791722d9da02f50e6cfab411a9c0785142d2c92bd4a61b55c1c295cf6d",
+        "both_exit": 0
+      },
+      {
+        "shard": 5,
+        "lower": "50021605908481",
+        "upper": "50021874343936",
+        "count": 268435456,
+        "prefix_limit": 67108864,
+        "base_primes": 481274,
+        "prefix_zero": 14,
+        "fallback_tests": 9184,
+        "minimum_selected": 15,
+        "distinct_occurrences": 322,
+        "indexed_occurrences": 322,
+        "both_sha256": "5b9f8a77d01cac15a916cf15d3bf9f3ff30608778d88ef97f47ce2571c894aa7",
+        "both_exit": 0
+      },
+      {
+        "shard": 6,
+        "lower": "50021874343937",
+        "upper": "50022142779392",
+        "count": 268435456,
+        "prefix_limit": 67108864,
+        "base_primes": 481276,
+        "prefix_zero": 8,
+        "fallback_tests": 5248,
+        "minimum_selected": 18,
+        "distinct_occurrences": 184,
+        "indexed_occurrences": 184,
+        "both_sha256": "d7b535638d767d5665798a8ea41c7002eebc28f476478d4df65a18a1f5305c2d",
+        "both_exit": 0
+      },
+      {
+        "shard": 7,
+        "lower": "50022142779393",
+        "upper": "50022411214848",
+        "count": 268435456,
+        "prefix_limit": 67108864,
+        "base_primes": 481277,
+        "prefix_zero": 13,
+        "fallback_tests": 8528,
+        "minimum_selected": 15,
+        "distinct_occurrences": 316,
+        "indexed_occurrences": 316,
+        "both_sha256": "160d56360d52ef79badd74c28c95d672a7b98f7448a5fa934b9a604eecc7c31c",
+        "both_exit": 0
+      },
+      {
+        "shard": 8,
+        "lower": "50022411214849",
+        "upper": "50022679650304",
+        "count": 268435456,
+        "prefix_limit": 67108864,
+        "base_primes": 481279,
+        "prefix_zero": 15,
+        "fallback_tests": 9840,
+        "minimum_selected": 16,
+        "distinct_occurrences": 318,
+        "indexed_occurrences": 318,
+        "both_sha256": "7e9015f132568d887460c1e3bbecd30e42ea513d679a452086b04c57ccc70718",
+        "both_exit": 0
+      },
+      {
+        "shard": 9,
+        "lower": "50022679650305",
+        "upper": "50022948085760",
+        "count": 268435456,
+        "prefix_limit": 67108864,
+        "base_primes": 481280,
+        "prefix_zero": 10,
+        "fallback_tests": 6560,
+        "minimum_selected": 14,
+        "distinct_occurrences": 239,
+        "indexed_occurrences": 239,
+        "both_sha256": "8690bf236e07cfa573b00fe0cd843581bd796d7f78480ca6bc938e2b2eab3546",
+        "both_exit": 0
+      },
+      {
+        "shard": 10,
+        "lower": "50022948085761",
+        "upper": "50023216521216",
+        "count": 268435456,
+        "prefix_limit": 67108864,
+        "base_primes": 481281,
+        "prefix_zero": 15,
+        "fallback_tests": 9840,
+        "minimum_selected": 19,
+        "distinct_occurrences": 372,
+        "indexed_occurrences": 372,
+        "both_sha256": "06dbf39c7d7b7d1387e21ef38f52d7a64f52bb3d24a66e72389185573f028668",
+        "both_exit": 0
+      },
+      {
+        "shard": 11,
+        "lower": "50023216521217",
+        "upper": "50023484956672",
+        "count": 268435456,
+        "prefix_limit": 67108864,
+        "base_primes": 481281,
+        "prefix_zero": 14,
+        "fallback_tests": 9184,
+        "minimum_selected": 15,
+        "distinct_occurrences": 325,
+        "indexed_occurrences": 325,
+        "both_sha256": "9b80c025f3f6bb34a425035103a09b9823e95d48f98662f5af21451060ed10a9",
+        "both_exit": 0
+      },
+      {
+        "shard": 12,
+        "lower": "50023484956673",
+        "upper": "50023753392128",
+        "count": 268435456,
+        "prefix_limit": 67108864,
+        "base_primes": 481281,
+        "prefix_zero": 16,
+        "fallback_tests": 10496,
+        "minimum_selected": 15,
+        "distinct_occurrences": 369,
+        "indexed_occurrences": 369,
+        "both_sha256": "e875a5d4d6649dbfba3cf529dd5e4e82ae98d5abb7d60b0f796633a3e7b581a1",
+        "both_exit": 0
+      },
+      {
+        "shard": 13,
+        "lower": "50023753392129",
+        "upper": "50024021827584",
+        "count": 268435456,
+        "prefix_limit": 67108864,
+        "base_primes": 481281,
+        "prefix_zero": 9,
+        "fallback_tests": 5904,
+        "minimum_selected": 17,
+        "distinct_occurrences": 214,
+        "indexed_occurrences": 214,
+        "both_sha256": "c4c87ab7544195a4a62a584dc2f77c63900ae0cbefe1252df2a14a857da0ca52",
+        "both_exit": 0
+      },
+      {
+        "shard": 14,
+        "lower": "50024021827585",
+        "upper": "50024290263040",
+        "count": 268435456,
+        "prefix_limit": 67108864,
+        "base_primes": 481283,
+        "prefix_zero": 10,
+        "fallback_tests": 6560,
+        "minimum_selected": 16,
+        "distinct_occurrences": 221,
+        "indexed_occurrences": 221,
+        "both_sha256": "6de5825501d469ed920fce938888986bd2ded64c900553127d8e9762e7cc0136",
+        "both_exit": 0
+      },
+      {
+        "shard": 15,
+        "lower": "50024290263041",
+        "upper": "50024558698496",
+        "count": 268435456,
+        "prefix_limit": 67108864,
+        "base_primes": 481284,
+        "prefix_zero": 15,
+        "fallback_tests": 9840,
+        "minimum_selected": 16,
+        "distinct_occurrences": 337,
+        "indexed_occurrences": 337,
+        "both_sha256": "b36d4dae1b19b31e0bd607e2933a6a0d100f92012b2012e9955c7ad20b0370c5",
+        "both_exit": 0
+      },
+      {
+        "shard": 16,
+        "lower": "50024558698497",
+        "upper": "50024827133952",
+        "count": 268435456,
+        "prefix_limit": 67108864,
+        "base_primes": 481286,
+        "prefix_zero": 4,
+        "fallback_tests": 2624,
+        "minimum_selected": 18,
+        "distinct_occurrences": 80,
+        "indexed_occurrences": 80,
+        "both_sha256": "768dbf35afb9569b0af4064c22e9ca78aaa49c129ff27ac5a088b1504b1ac40a",
+        "both_exit": 0
+      }
+    ],
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "flags": "-O3 -march=native -std=c++17 -Wall -Wextra (assertions enabled)",
+    "primality": "Exact segmented sieve; independent odd and full bitmap layouts, linear and Eratosthenes base sieve, Catalan product and recurrence. Fallback seven prime bases under 341550071728321 (Jiang-Deng, Math. Comp. 83 (2014) 2915–2924) and independent twelve prime bases under 2^64 (Sorenson-Webster, Math. Comp. 86 (2017) 985–1003, DOI 10.1090/mcom/3134).",
+    "prior_art": "g83 binary.cpp and unary.cpp at parent, g81/g82 threshold work; zero-prefix census prioritizes counterexample candidates rather than larger threshold.",
+    "limitations": [
+      "Two grouped commands timed out on uncredited shards 4 and 9. Those incomplete shards were rerun and only the final complete matching pairs are included. No previously credited range repeated.",
+      "Raw prime-list streams and audit.json not uploaded; reconstructable from exact source, shard endpoints and hashes. All 198 candidate counts and both independent minimizer witness sets archived.",
+      "Fresh canonical statement retrieval returned HTTP 429; the prior exact statement blob and pinned registered index restrictions were retained. No new canonical verification is claimed.",
+      "Exact counts restricted to zero-prefix targets; overall minimum representation count is not established. No Lean proof or counterexample."
+    ],
+    "root_proved": false,
+    "lean_checked": false,
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation84-sparse-full-census/RECEIPT.json",
+    "receipt_blob": "0aebcf70258e0ef3948418796dfe5d8b168c7742"
   }
 }
