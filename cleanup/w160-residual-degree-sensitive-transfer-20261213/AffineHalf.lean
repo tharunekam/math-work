@@ -58,9 +58,21 @@ theorem affine_energy (symm : ∀ i j, R i j ↔ R j i)
     (u v : V → ℝ) (s : ℝ) :
     B R (along u v s) (along u v s) =
       (1-s)^2*B R u u + s^2*B R v v + 2*(1-s)*s*B R u v := by
-  simp only [along, B_add_left, B_add_right R symm,
-    affine_B_scale_left, affine_B_scale_right R symm]
-  rw [B_comm R symm v u]
+  let a : V → ℝ := fun i => (1-s)*u i
+  let b : V → ℝ := fun i => s*v i
+  change B R (fun i => a i + b i) (fun i => a i + b i) = _
+  rw [B_add_left R a b, B_add_right R symm a a b,
+    B_add_right R symm b a b]
+  dsimp only [a, b]
+  rw [affine_B_scale_left R (1-s) u (fun i => (1-s)*u i),
+    affine_B_scale_left R (1-s) u (fun i => s*v i),
+    affine_B_scale_left R s v (fun i => (1-s)*u i),
+    affine_B_scale_left R s v (fun i => s*v i)]
+  rw [affine_B_scale_right R symm (1-s) u u,
+    affine_B_scale_right R symm s u v,
+    affine_B_scale_right R symm (1-s) v u,
+    affine_B_scale_right R symm s v v,
+    B_comm R symm v u]
   ring
 
 /-- Interpolate feasible endpoint halves with a certified quadratic energy bound. -/
