@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 24,
   "previous_checkpoint": "395b5b0cb73eed372ba748ec10cc271466d57562",
-  "coordination": "Live G25 designated label confirmed operations revision 6600, expiry 2026-12-13T00:26:13.309012Z; legacy revision 1792, main HEAD 0f37cc8ec52a04325e3729395fea58ff4c81f710. Integrate only with expected SHA; stock heartbeat required.",
+  "coordination": "G25 designated label confirmed operations revision 6609, expiry 2026-12-13T01:25:55.164274Z, main HEAD c0972da550c58cadc0bb228e387abae52ec01d1e; legacy revision 1792 inspected. Integrate only by expected-SHA fast-forward and stock heartbeat.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -2796,6 +2796,44 @@
       "receipt_commit": "a714fd3f99ae8514b8b01e6e4a65f6194fef2755",
       "receipt_path": "verification/g25/cubic-annihilator-receipts.json",
       "original_ten_revalidated": true
+    },
+    "g25_quartic_affine_gap": {
+      "proof": "4e5392cbe1b59a905d36d2b2d14fcd603f9362ef",
+      "proof_path": "quartic_affine_gap.md",
+      "scope": "Finite actual graph theorem: at both nearest-square orders N=d²+floor(d/2)+eta, every triangle-free C4-free minimum-degree d>=22 witness has at least six distinct adjacency eigenvalues. Triangle-free minimum-degree forces regularity. Integral quartic f=P²+aXP+bP+cX+e, P=X²+X-(d-1), forces affine entry relation F²-aAF-bF+cA+eI=hJ. Outside diagonal,A,F the nonnegative integer means satisfy 0<=y<x and x+y<1, forcing a=h=0. Exact local overlap plus triangle-free Moore count then forces F disjoint cliques. Earlier clique-distance classification excludes d>=22; d=6,N=40 genuine positive control, d=20,N=410 unresolved. No root proof or higher-offset exclusion.",
+      "lean": {
+        "source": "regular/QuarticAffineGap.lean",
+        "source_commit": "41d62315ac12a28660b6b6f68714925c54dff856",
+        "source_blob": "d3dccf24b25e840dd12d3de2a66705e7dd18ae98",
+        "source_sha256": "5cef536fa1b57d127509fa7b383a1cd06f4e0cd43d17993d8ef5d9977465f3ca",
+        "run": 49046832302,
+        "job": 150866174300,
+        "declarations": 4,
+        "status": "success first attempt"
+      },
+      "receipt_commit": "eb0689459b33166afda7fdd863a9ecfd2b966d72",
+      "receipt_path": "verification/g25/quartic-affine-and-original-receipts.json",
+      "original_ten_revalidated": true,
+      "audit_summary_commit": "8a7d0cb23d914c0ed2a358f33762be2559ea40a9",
+      "audit_summary_path": "verification/g25/quartic-audit-summary.json"
+    },
+    "g25_signed_quartic_gap": {
+      "proof": "f19eec27fb22882ff81da38c81e29b296bb77384",
+      "proof_path": "signed_quartic_gap.md",
+      "scope": "For regular d>=10000 C4-free graphs at both nearest bands, triangle-edge fraction rho<=1/20 forces at least six distinct adjacency eigenvalues. Signed F=P-T with P actual distance>=3 graph, T triangle edges. Good pairs outside diagonal,A,P discard at most .201 of pairs; AP second moment<=1 and mean>=.48 ensure good X=0 and X>=1; signed mean gap y<x and x+y<1 forces affine a=h=0. Diagonal makes q triangle degree uniform. F²=(s+2q)I+bF+lambda A. Exact row/edge ledger (s+q)b=s²-s-3q-H, d lambda=H+q+qb with H=tr(AL²)/N. 0.41d<=b<=s, 0<=lambda<=.046d. Shared P-neighbor forces F²>=.07d hence P adjacency; P union cliques, b=s+q-1, ledger forces q=0. Triangle-free theorem contradicts. Positive-density irregular witnesses, higher offsets and >=6 spectra not excluded; full graph extraction mathematical.",
+      "lean": {
+        "source": "regular/SignedQuarticGap.lean",
+        "source_commit": "b9fb01782b79ec88cb0e5d74c1deb3ee2a82a496",
+        "source_blob": "2ec0e77fba850f17c9a706d60df247628f4816ec",
+        "source_sha256": "351908615f57a93e90088815be5a25862f612cdadcc7ec3e72789fde1ee2a14f",
+        "run": 49047212317,
+        "job": 150867416233,
+        "declarations": 6,
+        "status": "success first attempt"
+      },
+      "receipt_commit": "e6025676dd6aa0dbdb757c7c08223842879e84d9",
+      "receipt_path": "verification/g25/signed-quartic-receipt.json",
+      "audit_summary_commit": "8a7d0cb23d914c0ed2a358f33762be2559ea40a9"
     }
   },
   "results": [
@@ -3351,7 +3389,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Study low-rank quartic annihilators and local polynomial entry integrality in unrestricted regular/irregular witnesses with five or more distinct eigenvalues. The cubic approach leaves near half-integral degree surplus in low-rank irregular cases; extend with other polynomial/leave constraints rather than repeat G16 results. Continue exact root. No publication unless exact canonical theorem complete.",
+  "next_action": "Extend the signed quartic matrix-integrality argument to positive-density irregular and triangle-rich regular witnesses, or derive a stable low-rank quartic gap and higher-degree annihilator restrictions. Preserve previous G16 work and W103 reduction. Continue exact Ramsey root; no prize filing without complete canonical checked proof.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -3656,17 +3694,17 @@
   },
   "successor": "G25 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live ownership, expiry and newer registered owners.",
   "generation": 25,
-  "current_scope": "Cubic annihilator rank gap and irrational Perron obstruction completed; unrestricted graphs with >=5 distinct eigenvalues remain.",
+  "current_scope": "Finite triangle-free and triangle-poor quartic rigidity completed: six distinct eigenvalues required at both nearest-square bands under stated hypotheses. General irregular positive-density, triangle-rich, and >=6-distinct witnesses remain.",
   "most_recent_pinned_check": {
-    "run": 49042416744,
-    "job": 150851728144,
-    "source": "regular/IrregularCubicAnnihilator.lean",
-    "sha256": "b95df1e2fead2d5bf600f94b42e2968dc93fbe1d1e6d73aab65739f458917292",
+    "run": 49047212317,
+    "job": 150867416233,
+    "source": "regular/SignedQuarticGap.lean",
     "status": "success",
-    "declarations": 4
+    "source_commit": "b9fb01782b79ec88cb0e5d74c1deb3ee2a82a496",
+    "exit_code": 0
   },
   "publication_reconciliation_latest": {
-    "root": "Exact public Lean statement remains open, canonical root read 429; no root filing.",
+    "root": "Exact public target open, canonical root proof path HTTP 404; no filing.",
     "h2": {
       "receipt": 36646,
       "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
@@ -3695,7 +3733,7 @@
       "independent_compile": "success",
       "action": "read-only"
     },
-    "signed_api": "Both signed URLs inaccessible; no duplicate filing."
+    "signed_api": "Both signed submission URLs inaccessible; no duplicate filing. Existing canonical proof bytes match immutable landings."
   },
   "formalization": {
     "g23_binary_rank_profile": {
