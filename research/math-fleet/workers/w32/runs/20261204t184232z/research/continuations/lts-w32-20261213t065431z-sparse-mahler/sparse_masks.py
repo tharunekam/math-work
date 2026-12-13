@@ -5,11 +5,13 @@ def powg(a,k):
     v=(1,0)
     for _ in range(k):v=mul(v,a)
     return v
+
 def norm(a):return a[0]*a[0]+a[1]*a[1]
 def gproduct(factors):
     z=(1,0)
     for g in factors:z=mul(z,g)
     return z
+
 def bitmask(s):return sum(1<<j for j in s)
 def signature(a,b,D):
     p=a&~b;q=b&~a
