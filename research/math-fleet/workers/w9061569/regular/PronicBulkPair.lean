@@ -37,8 +37,8 @@ theorem pronic_bulk_cross_triangle_capacity {ι : Type*} [Fintype ι] [Decidable
     (hta : ∀ i j, T i j ≤ A i j)
     (hs : ∀ i j, T i j = T j i) :
     (∑ i ∈ H, ∑ j ∈ K, A i j) ≤
-      (∑ j ∈ K, ∑ i, T j i) + (∑ i ∈ H, ∑ j, A i j - T i j) := by
-  have hT : (∑ i ∈ H, ∑ j ∈ K, T i j) ≤ (∑ j ∈ K, ∑ i, T j i) := by
+      (∑ j ∈ K, ∑ i : ι, T j i) + (∑ i ∈ H, ∑ j : ι, A i j - T i j) := by
+  have hT : (∑ i ∈ H, ∑ j ∈ K, T i j) ≤ (∑ j ∈ K, ∑ i : ι, T j i) := by
     calc
       _ = ∑ j ∈ K, ∑ i ∈ H, T j i := by
         rw [Finset.sum_comm]
@@ -53,7 +53,7 @@ theorem pronic_bulk_cross_triangle_capacity {ι : Type*} [Fintype ι] [Decidable
         exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ H)
           (fun i _ _ => ht0 j i)
   have hB : (∑ i ∈ H, ∑ j ∈ K, A i j-T i j) ≤
-      (∑ i ∈ H, ∑ j, A i j-T i j) := by
+      (∑ i ∈ H, ∑ j : ι, A i j-T i j) := by
     apply Finset.sum_le_sum
     intro i _
     exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ K)
