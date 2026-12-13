@@ -52,6 +52,6 @@ theorem exists_smooth_cycle_coordinates
     _ = if l = i then 1 else 0 := by
       rw [hclass l]
       change algebraMap ℚ ℂ (b.repr (b l) i) = _
-      by_cases h : l = i <;> simp [b.repr_self_apply, h]
+      by_cases h : l = i <;> simp [h]
 
 end W863SmoothCycleCoordinates

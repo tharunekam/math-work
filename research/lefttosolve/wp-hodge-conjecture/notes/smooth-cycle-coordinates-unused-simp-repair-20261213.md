@@ -1,0 +1,9 @@
+# Smooth cycle coordinates: unused simp argument repair (2026-12-13)
+
+Run [49163695355](https://github.com/tharunekam/math-work/actions/runs/49163695355/job/151238227546) on worker a3a9bec86646476bce0a3eee18e34523138206c4 reached the exact candidate c08e9d1c407a578275a78c3772ba9b4814bb51c3. All 146 previous strict module records match the preceding receipt; 361 commands succeeded and the final compilation failed with warning-as-error for unused simp argument `b.repr_self_apply` at line 55:35. The compiler explicitly recommends `simp [h]`. No earlier rational/complex module-instance diagnostic recurred. This does not yet constitute theorem acceptance or an axiom audit of the candidate.
+
+The mathematical proof remains the rational-functional construction: choose smooth basis representatives, compose each rational coordinate functional with the coefficient embedding, and use the verified donor period representation. The Kronecker evaluation follows by rewriting the represented rational class. The only change removes the redundant simp argument, leaving strict warning settings, statement, imports, and proof obligations intact. Repaired blob: 54a460d0442371f2af83f46a47ef25a92a586111. Full source-bound successor check required; zero new theorem credit.
+
+Artifact 16696844558 was downloaded and checked for SHA-256, ZIP CRC, source identity, and native receipt counts. The exact compiler command records are in research/lefttosolve/wp-hodge-conjecture/receipts/49163695355/native-receipt.json. No independent Lean rerun was performed locally (Lean unavailable).
+
+W390 remains MERGED, signed receipt 51395 and freshly retrieved canonical blob agree. H2 archived stock verdict remains accepted; canonical path 404, site endpoints inaccessible. No duplicate filing, no new target claimed, and the two census baselines remain separate. Geometric comparison, singular-support geometry and divisor realization remain open.
