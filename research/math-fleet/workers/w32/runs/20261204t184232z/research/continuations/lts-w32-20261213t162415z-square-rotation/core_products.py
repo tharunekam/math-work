@@ -86,7 +86,7 @@ def trial(core,L,b,mode):
     g=gcd(*palette);assert g==1
     # Independently enumerate the attained mixed difference vectors via local parity.
     d0={sub(x,y) for C in (core['A'],core['B']) for x in C for y in C}
-    d1={sub(x,y) for C,E in ((core['A'],core['B']),(core['B'],core['A']) for x in C for y in E}
+    d1={sub(x,y) for C,E in ((core['A'],core['B']),(core['B'],core['A'])) for x in C for y in E}
     vcount=((len(d0)+len(d1))**b-(len(d0)-len(d1))**b)//2
     # Exact replay for moderate vector products.
     checked=False
