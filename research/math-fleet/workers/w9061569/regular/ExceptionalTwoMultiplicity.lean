@@ -75,13 +75,13 @@ theorem exceptional_unbounded_singleton (a U : ℤ)
     (h : (a-1)*U=-(2*a-1)*(a^2-2*a+4)) :
     (a-1) ∣ (3 : ℤ) := by
   refine ⟨-2*a^2+3*a-7-U, ?_⟩
-  linear_combination -h
+  linear_combination h
 
 theorem exceptional_bounded_singleton (a : ℤ)
     (ha : 1 ≤ a) (h : (a-1)*(2*a^2-a+2)=0) : a=1 := by
   rcases mul_eq_zero.mp h with h0 | h0
   · omega
-  · nlinarith only [h0, sq_nonneg (2*a-1)]
+  · nlinarith only [h0, ha, sq_nonneg (2*a-1)]
 
 theorem exceptional_discriminant_table (b c D : ℤ)
     (hb : b=1 ∨ b=3) (hc : c<0) (hl : -(b+3) ≤ 2*c)
