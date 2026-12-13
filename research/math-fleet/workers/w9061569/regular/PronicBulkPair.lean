@@ -37,7 +37,7 @@ theorem pronic_bulk_cross_triangle_capacity {ι : Type*} [Fintype ι] [Decidable
     (hta : ∀ i j, T i j ≤ A i j)
     (hs : ∀ i j, T i j = T j i) :
     (∑ i ∈ H, ∑ j ∈ K, A i j) ≤
-      (∑ j ∈ K, ∑ i : ι, T j i) + (∑ i ∈ H, ∑ j : ι, A i j - T i j) := by
+      (∑ j ∈ K, ∑ i : ι, T j i) + (∑ i ∈ H, ∑ j : ι, (A i j - T i j)) := by
   have hT : (∑ i ∈ H, ∑ j ∈ K, T i j) ≤ (∑ j ∈ K, ∑ i : ι, T j i) := by
     calc
       _ = ∑ j ∈ K, ∑ i ∈ H, T j i := by
@@ -52,15 +52,15 @@ theorem pronic_bulk_cross_triangle_capacity {ι : Type*} [Fintype ι] [Decidable
         intro j _
         exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ H)
           (fun i _ _ => ht0 j i)
-  have hB : (∑ i ∈ H, ∑ j ∈ K, A i j-T i j) ≤
-      (∑ i ∈ H, ∑ j : ι, A i j-T i j) := by
+  have hB : (∑ i ∈ H, ∑ j ∈ K, (A i j-T i j)) ≤
+      (∑ i ∈ H, ∑ j : ι, (A i j-T i j)) := by
     apply Finset.sum_le_sum
     intro i _
     exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ K)
       (fun j _ _ => sub_nonneg.mpr (hta i j))
   have heq : (∑ i ∈ H, ∑ j ∈ K, A i j) =
       (∑ i ∈ H, ∑ j ∈ K, T i j) +
-        (∑ i ∈ H, ∑ j ∈ K, A i j-T i j) := by
+        (∑ i ∈ H, ∑ j ∈ K, (A i j-T i j)) := by
     rw [← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro i _
