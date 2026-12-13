@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="30b91b0c3b6f1b3c431135c8b7d7f7b9dc0accd0"
+BASE="e1635555951396e590c717574239bb7cd878976d"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261213-c96-disjoint-pole-hall-75/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261213-c96-hall-matching-support-76/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261213-c96-hall-matching-support-76"
+RUN="mo316208-cap-auto-20261213-c96-hall-token-reservation-77"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -106,11 +106,12 @@ def guard(ops,legacy,now,claim):
         if not any(w["id"]==49071264196 and w["head_sha"]=="9e1169d1a2e8f3933fe104e12274aa3903948b56" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 74 terminal receipt missing")
         if not any(w["id"]==49075800044 and w["head_sha"]=="2cbb60b4f04b2cdeb117f9a5249c771ce681819e" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 75 terminal receipt missing")
         if not any(w["id"]==49126442544 and w["head_sha"]=="05f5874a776612ab84cf53c4d35d9d7fac9feff6" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Read-only 260-receipt audit missing")
+        if not any(w["id"]==49126848346 and w["head_sha"]=="83da26ecd91e807a80fb301afecdfb6884b87a2f" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 76 terminal receipt missing")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=75 or record["run_id"]!="mo316208-cap-auto-20261213-c96-disjoint-pole-hall-75" or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=76 or record["run_id"]!="mo316208-cap-auto-20261213-c96-hall-matching-support-76" or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -1288,9 +1289,46 @@ with tempfile.TemporaryDirectory() as work:
         raw75=gzip.decompress(z)
         assert len(raw75)==entry["bytes"] and sha(raw75)==entry["sha256"]==prev75["catalogue_sha256"]
         del raw75,z
+    latest76=root/"cap-search"/"successor-20261213-c96-hall-matching-support-76"
+    prev76=json.loads((latest76/"unfixed-C96-core5-hall-matching-support.receipt.json").read_text())
+    assert json.loads((latest76/"results.json").read_text())==[prev76]
+    assert (prev76["C"],prev76["shift"],prev76["sink"],prev76["core_id"],prev76["mask"],prev76["status"])==(96,20,30,5,0,"BUDGET")
+    assert not prev76["exact_upper_verified"] and not prev76["cap_full_replay"] and not prev76["formal_exclusion"]
+    assert prev76["catalogue_sha256"]==prev75["catalogue_sha256"] and prev76["graph_sha256"]==prev75["graph_sha256"]
+    z76=prev76["search"]
+    assert z76["nodes"]==264541 and z76["max_physical_edges"]==38
+    assert z76["matching_forced"]==299163 and z76["matching_removed"]==99144
+    assert z76["inherited_removed"]==z76["inherited_restored"]==39280398
+    assert z76["promoted_columns"]==z76["demoted_columns"]==391638
+    tag_log76=z76["tag_trial_log"]
+    assert len({t[0] for t in tag_log76})==len(tag_log76)==138
+    assert not ({t[0] for t in tag_log76}&set(latest_outcomes75))
+    assert sum(t[1] for t in tag_log76)==z76["nodes"]
+    latest_outcomes76=dict(latest_outcomes75)
+    latest_outcomes76.update({t:o for t,n,o in tag_log76})
+    counts76=collections.Counter(latest_outcomes76.values())
+    assert len(latest_outcomes76)==1322 and counts76["EXHAUSTED"]==521
+    assert sha((latest76/"guarded-runner.py").read_bytes())==prev76["source_sha256"]=="fb6897e88e9c3fc6428af887471ac743ee955c763794849918f1c8e79f7afbd5"
+    assert sha((latest76/"secondary-row-dlx.cpp").read_bytes())==prev76["cpp_source_sha256"]=="315863265a0a5e8b5928fca8fb95465f18cd9de2036c7886692fa2ebb38c72ff"
+    assert sha((latest76/"unfixed-C96-core5-hall-matching-support.model.json").read_bytes())==prev76["new_model_description_sha256"]
+    control76=json.loads((latest76/"dependency-preflight.json").read_text())
+    assert control76["actual_receipts"]==260 and len(control76["controls"])==452
+    assert all(t["status"]==("FOUND" if t["expected"] else "EXHAUSTED") for t in control76["controls"])
+    for rel,h in json.loads((latest76/"MANIFEST.json").read_text()).items():
+        raw76=(research/rel).read_bytes()
+        assert sha(raw76)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw76)
+    prior76=json.loads((latest76/"frozen-inputs.json").read_text())
+    for rel,h in prior76.items(): assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    for rel,entry in json.loads((latest76/"PACKED.json").read_text()).items():
+        z=b"".join((research/q).read_bytes() for q in entry["parts"])
+        assert sha(z)==entry["gzip_sha256"]
+        raw76=gzip.decompress(z)
+        assert len(raw76)==entry["bytes"] and sha(raw76)==entry["sha256"]==prev76["catalogue_sha256"]
+        del raw76,z
     # Independently reproduce the immutable hosted read-only audit manifest.
     audit_rows=[]
     for rel,h in sorted(deps.items()):
+        if rel not in prior76:continue
         p=research/rel
         if not (p.name.endswith(".receipt.json") or p.name in ("results.json","large-row-attempts.json")):continue
         raw_a=p.read_bytes();v=json.loads(raw_a);rs=list(objects(v))
@@ -1298,7 +1336,17 @@ with tempfile.TemporaryDirectory() as work:
     assert len(audit_rows)==260 and sum(t["prior_match"] for t in audit_rows)==258
     audit_digest=sha(json.dumps(audit_rows,sort_keys=True).encode())
     assert audit_digest=="21cfe9bf8526f206a14fc42a3a32de4329fcb8ed4844ba6037fc2ad7e67e07b8"
-    solver_tag="C96 factorized exact cover with alternating-path pole-token matching support"
+    old_audit=json.loads((latest76/"receipt-reconciliation.json").read_text())
+    assert old_audit["rows"]==audit_rows and old_audit["manifest_sha256"]==audit_digest
+    audit_rows=[]
+    for rel,h in sorted(deps.items()):
+        p=research/rel
+        if not (p.name.endswith(".receipt.json") or p.name in ("results.json","large-row-attempts.json")):continue
+        raw_a=p.read_bytes();v=json.loads(raw_a);rs=list(objects(v))
+        audit_rows.append(dict(path=rel,blob=blob(raw_a),sha256=sha(raw_a),bytes=len(raw_a),prior_match=rel in prior76,statuses=dict(collections.Counter(str(t["status"]) for t in rs if "status" in t)),solvers=sorted({str(t["solver"]) for t in rs if "solver" in t})))
+    assert len(audit_rows)==262 and sum(t["prior_match"] for t in audit_rows)==260
+    audit_digest=sha(json.dumps(audit_rows,sort_keys=True).encode())
+    solver_tag="C96 factorized exact cover with mandatory Hall token reservations"
 
     actual_receipts=0
     for rel,hsh in deps.items():
@@ -1310,7 +1358,7 @@ with tempfile.TemporaryDirectory() as work:
             for rec in objects(json.loads(raw)):
                 assert rec.get("solver")!=solver_tag,("unchanged historical solver overlap",rel)
                 assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-    assert actual_receipts==260,("Receipt census changed",actual_receipts)
+    assert actual_receipts==262,("Receipt census changed",actual_receipts)
     print("ACTUAL_RECEIPTS_RECONCILED="+str(actual_receipts),flush=True)
     import collections, fractions, itertools, math, random, functools, platform
     sys.path.insert(0,str(root/"cap-search"))
@@ -1515,6 +1563,14 @@ with tempfile.TemporaryDirectory() as work:
     replace_cpp("&& std::string(argv[5])!=\"3\") throw std::runtime_error(\"bad edge_priority\");","&& std::string(argv[5])!=\"3\" && std::string(argv[5])!=\"4\") throw std::runtime_error(\"bad edge_priority\");")
     replace_cpp("                 <<\",\\\"max_physical_edges\\\":\"<<max_physical_edges","                 <<\",\\\"matching_forced\\\":\"<<matching_forced<<\",\\\"matching_removed\\\":\"<<matching_removed<<\",\\\"matching_replays\\\":\"<<matching_replays\n                 <<\",\\\"max_physical_edges\\\":\"<<max_physical_edges")
     replace_cpp("            auto rank=[&](int t) {\n                int v=tag_values[t];\n                if(hall_priority) return !all_attempted.count(v)?0:(exhausted74.count(v)?2:1);","            const std::set<int> attempted75={@ATT75@};\n            const std::set<int> exhausted75={@EXH75@};\n            auto rank=[&](int t) {\n                int v=tag_values[t];\n                if(support_priority) return !attempted75.count(v)?0:(exhausted75.count(v)?2:1);\n                if(hall_priority) return !all_attempted.count(v)?0:(exhausted74.count(v)?2:1);".replace("@ATT75@",",".join(map(str,sorted(latest_outcomes75)))).replace("@EXH75@",",".join(map(str,sorted(t for t,o in latest_outcomes75.items() if o=="EXHAUSTED")))))
+    assert sha(csrc.encode())==prev76["cpp_source_sha256"]
+    replace_cpp("hall_priority=false, support_priority=false;","hall_priority=false, support_priority=false, reserve_priority=false;")
+    replace_cpp("support_priority(priority==4) {","support_priority(priority>=4), reserve_priority(priority==5) {")
+    replace_cpp('&& std::string(argv[5])!="4") throw std::runtime_error("bad edge_priority");','&& std::string(argv[5])!="4" && std::string(argv[5])!="5") throw std::runtime_error("bad edge_priority");')
+    replace_cpp("uint64_t matching_forced=0,matching_removed=0,matching_replays=0;","uint64_t matching_forced=0,matching_removed=0,matching_replays=0,reservation_scans=0,reservation_removed=0;")
+    replace_cpp("        return true;\n    }\n    void visit() {","        // A compulsory token is occupied by a row selected from the\n        // disjoint domains. Every live row outside their union which uses\n        // that token conflicts with that mandatory selection. Reserve it\n        // to the union, even if its column was already primary. Restrict\n        // scanning for speed; omitting scans cannot remove a solution.\n        if(reserve_priority) {\n            int remaining=512;\n            for(int i=0;i<n;++i) if(!freepath[i]) {\n                int h=owner[i]+1;\n                if(count[h]>256 || count[h]>remaining) continue;\n                remaining-=count[h];\n                for(int j=a[h].d;j!=h;j=a[j].d) {\n                    int id=a[j].row;\n                    if(!tag_ok(id)) continue;\n                    ++reservation_scans;\n                    const auto& rc=rows[id].columns;\n                    bool inside=false;\n                    for(int c:chosen_cols) if(std::find(rc.begin(),rc.end(),c-1)!=rc.end()) {inside=true;break;}\n                    if(!inside) {removed.push_back(id);++reservation_removed;}\n                }\n            }\n            std::sort(removed.begin(),removed.end());\n            removed.erase(std::unique(removed.begin(),removed.end()),removed.end());\n        }\n        return true;\n    }\n    void visit() {")
+    replace_cpp("                 <<\",\\\"matching_forced\\\":\"<<matching_forced","                 <<\",\\\"reservation_scans\\\":\"<<reservation_scans\n                 <<\",\\\"reservation_removed\\\":\"<<reservation_removed\n                 <<\",\\\"matching_forced\\\":\"<<matching_forced")
+    replace_cpp("            auto rank=[&](int t) {\n                int v=tag_values[t];\n                if(support_priority)","            const std::set<int> attempted76={@ATT76@};\n            const std::set<int> exhausted76={@EXH76@};\n            auto rank=[&](int t) {\n                int v=tag_values[t];\n                if(reserve_priority) return !attempted76.count(v)?0:(exhausted76.count(v)?2:1);\n                if(support_priority)".replace("@ATT76@",",".join(map(str,sorted(latest_outcomes76)))).replace("@EXH76@",",".join(map(str,sorted(t for t,o in latest_outcomes76.items() if o=="EXHAUSTED")))))
     cppsrc=tmp/"secondary-row-dlx.cpp";cppsrc.write_text(csrc)
     exe=tmp/"secondary-row-dlx"
     compiler=shutil.which("g++")
@@ -1551,7 +1607,7 @@ with tempfile.TemporaryDirectory() as work:
         got=json.loads(run.stdout)
         assert got["status"]==("FOUND" if want else "EXHAUSTED"),(name,want,got)
         if want:assert valid_cover(rows,got["row_ids"],nprimary)
-        return dict(name=name,expected=want,status=got["status"],pole_hall_calls=got["pole_hall_calls"],pole_hall_prunes=got["pole_hall_prunes"],pole_hall_groups=got["pole_hall_groups"],matching_forced=got["matching_forced"],matching_removed=got["matching_removed"],matching_replays=got["matching_replays"],row_ids=got["row_ids"],max_physical_edges=got["max_physical_edges"],ordered_branch_nodes=got["ordered_branch_nodes"],pair_checks=got["pair_checks"],pair_removed=got["pair_removed"],pair_zero_prunes=got["pair_zero_prunes"],joint_calls=got["joint_calls"],joint_removed=got["joint_removed"],joint_zero_prunes=got["joint_zero_prunes"],joint_budget=got["joint_budget"],inherited_removed=got["inherited_removed"],inherited_restored=got["inherited_restored"],intersection_hits=got["intersection_hits"],joint_implication_hits=got["joint_implication_hits"],promoted_columns=got["promoted_columns"],demoted_columns=got["demoted_columns"],closure_rounds=got["closure_rounds"],closure_zero_prunes=got["closure_zero_prunes"],midpoint_zero_prunes=got["midpoint_zero_prunes"],midpoint_hidden_rows=got["midpoint_hidden_rows"],promoted_branch_nodes=got["promoted_branch_nodes"],tag_trial_log=got["tag_trial_log"],root_pair_checks=got["root_pair_checks"],root_pair_domains=got["root_pair_domains"],root_compatible_pairs=got["root_compatible_pairs"],root_pair_empty_tags=got["root_pair_empty_tags"],root_pair_unsupported_rows=got["root_pair_unsupported_rows"],root_pair_applied=got["root_pair_applied"],root_pair_restored=got["root_pair_restored"])
+        return dict(name=name,expected=want,status=got["status"],pole_hall_calls=got["pole_hall_calls"],pole_hall_prunes=got["pole_hall_prunes"],pole_hall_groups=got["pole_hall_groups"],matching_forced=got["matching_forced"],matching_removed=got["matching_removed"],matching_replays=got["matching_replays"],reservation_scans=got["reservation_scans"],reservation_removed=got["reservation_removed"],row_ids=got["row_ids"],max_physical_edges=got["max_physical_edges"],ordered_branch_nodes=got["ordered_branch_nodes"],pair_checks=got["pair_checks"],pair_removed=got["pair_removed"],pair_zero_prunes=got["pair_zero_prunes"],joint_calls=got["joint_calls"],joint_removed=got["joint_removed"],joint_zero_prunes=got["joint_zero_prunes"],joint_budget=got["joint_budget"],inherited_removed=got["inherited_removed"],inherited_restored=got["inherited_restored"],intersection_hits=got["intersection_hits"],joint_implication_hits=got["joint_implication_hits"],promoted_columns=got["promoted_columns"],demoted_columns=got["demoted_columns"],closure_rounds=got["closure_rounds"],closure_zero_prunes=got["closure_zero_prunes"],midpoint_zero_prunes=got["midpoint_zero_prunes"],midpoint_hidden_rows=got["midpoint_hidden_rows"],promoted_branch_nodes=got["promoted_branch_nodes"],tag_trial_log=got["tag_trial_log"],root_pair_checks=got["root_pair_checks"],root_pair_domains=got["root_pair_domains"],root_compatible_pairs=got["root_compatible_pairs"],root_pair_empty_tags=got["root_pair_empty_tags"],root_pair_unsupported_rows=got["root_pair_unsupported_rows"],root_pair_applied=got["root_pair_applied"],root_pair_restored=got["root_pair_restored"])
     smoke=[
         small_test([([0,2],[(0,1)]),([1,2],[(1,2)])],2,3,3,"same_secondary_reject"),
         small_test([([0,2],[(0,1)]),([1,3],[(1,2)])],2,4,3,"different_secondary_accept"),
@@ -1812,6 +1868,21 @@ with tempfile.TemporaryDirectory() as work:
             rows.append((cols,edges))
         smoke.append(small_test(rows,nprimary,ncols,ncomp,"matching_support_random_%d"%trial,4))
     assert len(smoke)==452
+    # Fourth domain overlaps the first, and has an outside row using a token
+    # reserved by the first two. A valid solution survives the removal.
+    reserved=[([0,4],[(0,1)]),([0,5],[(0,1)]),([1,4],[(2,3)]),([1,5],[(2,3)]),([2,6],[(4,5)]),([0,3,5],[(0,1),(6,7)]),([3,4],[(6,7)]),([3,7],[(6,7)])]
+    smoke.append(small_test(reserved,4,8,8,"hall_reserved_token_outside_domain",5))
+    assert smoke[-1]["reservation_removed"]>0
+    smoke.append(small_test(reserved[:-1],4,8,8,"hall_reserved_token_overlap_alternative",5))
+    for trial in range(28):
+        nprimary=4;ncols=8;ncomp=8
+        rows=[]
+        for i in range(11):
+            cols=sorted({rng.randrange(nprimary),*rng.sample(range(ncols),rng.randrange(3))})
+            edges=[tuple(rng.sample(range(ncomp),2)) for _ in range(rng.randrange(1,3))]
+            rows.append((cols,edges))
+        smoke.append(small_test(rows,nprimary,ncols,ncomp,"hall_reservation_random_%d"%trial,5))
+    assert len(smoke)==482
     assert all(t["root_pair_applied"]==t["root_pair_restored"] for t in smoke if not t["expected"])
 
     assert all(t["promoted_columns"]==t["demoted_columns"] for t in smoke if not t["expected"])
@@ -1821,7 +1892,7 @@ with tempfile.TemporaryDirectory() as work:
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261213-c96-hall-matching-support-76"
+        out=root/"cap-search"/"successor-20261213-c96-hall-token-reservation-77"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -1840,8 +1911,8 @@ with tempfile.TemporaryDirectory() as work:
         shutil.copyfile(__file__,out/"guarded-runner.py")
         shutil.copyfile(cppsrc,out/"secondary-row-dlx.cpp")
         class Budget(Exception):pass
-        dest=out/"unfixed-C96-core5-hall-matching-support"
-        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev75["new_model_description_sha256"],predecessor_catalogue_sha256=prev75["catalogue_sha256"],predecessor_cpp_sha256=prev75["cpp_source_sha256"],tag_slice_nodes=2048,tag_order="unvisited then unfinished then diagnostically exhausted; all retained",prior_tag_outcomes=dict(exhausted=counts75["EXHAUSTED"],deferred=counts75["DEFERRED"],interrupted=counts75["BUDGET"],unvisited=3078-len(latest_outcomes75)),root_pair_budget=2000000,pole_hall_max_raw_domain=16,pole_hall_max_groups=16,value_order="unchanged generation75 scarcity and edge ordering",matching_support="alternating free-token reachability and cycles; reversible forced columns and unsupported rows",audit_manifest_sha256=audit_digest)
+        dest=out/"unfixed-C96-core5-hall-token-reservation"
+        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev76["new_model_description_sha256"],predecessor_catalogue_sha256=prev76["catalogue_sha256"],predecessor_cpp_sha256=prev76["cpp_source_sha256"],tag_slice_nodes=2048,tag_order="unvisited then unfinished then diagnostically exhausted; all retained",prior_tag_outcomes=dict(exhausted=counts76["EXHAUSTED"],deferred=counts76["DEFERRED"],interrupted=counts76["BUDGET"],unvisited=3078-len(latest_outcomes76)),root_pair_budget=2000000,pole_hall_max_raw_domain=16,pole_hall_max_groups=16,value_order="unchanged generation76 scarcity and edge ordering",matching_support="alternating free-token reachability and cycles; reversible forced columns and unsupported rows; reserve mandatory token to selected domain union with 256-column and 512-node-scan caps",audit_manifest_sha256=audit_digest)
         t0=monotonic();stage="independent_exact_graph_replay"
         try:
             desc=json.loads(modelpath.read_text())
@@ -2061,10 +2132,10 @@ with tempfile.TemporaryDirectory() as work:
             write(dest.with_suffix(".model.json"),dict(C=96,arcs=arcs,components=desc["components"],starts=starts,ends=ends,nprimary=nprimary,ncols=ncols,rows=rows,links=links,catalogue_sha256=info["catalogue_sha256"],graph_sha256=info["graph_sha256"],split=split_stats,semantics="The 154 directed degree slots are covered exactly once. Ordinary poles have at most one complete nonempty neutral row; S92 has two mandatory half rows with identical midpoint tags, representing all full paths including empty. The exact degree constraints and rollback union-find reject all physical cycles."))
             info["new_model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
             assert info["catalogue_sha256"]==prev60["catalogue_sha256"] and rows==prev60["solver_rows"] and links==prev60["sparse_links"], "Frozen factorized catalogue changed"
-            stage="compiled_hall_matching_support_sparse_exact_cover"
+            stage="compiled_hall_token_reservation_sparse_exact_cover"
             renew_if_due()
             try:
-                run=subprocess.run([str(exe),str(cat),"240","0","0","4"],env=env,check=False,capture_output=True,text=True,timeout=285)
+                run=subprocess.run([str(exe),str(cat),"240","0","0","5"],env=env,check=False,capture_output=True,text=True,timeout=285)
             except subprocess.TimeoutExpired:
                 raise Budget("compiled search process exceeded 285-second outer budget")
             (out/"search.stdout").write_text(run.stdout);(out/"search.stderr").write_text(run.stderr)
@@ -2116,11 +2187,11 @@ with tempfile.TemporaryDirectory() as work:
         info["seconds"]=monotonic()-t0
         write(dest.with_suffix(".receipt.json"),info);write(out/"results.json",[info])
         print("RESULT="+json.dumps(info),flush=True)
-        state["latest_C96_hall_matching_support_results"]="cap-search/successor-20261213-c96-hall-matching-support-76/results.json"
+        state["latest_C96_hall_token_reservation_results"]="cap-search/successor-20261213-c96-hall-token-reservation-77/results.json"
         state["upper_cap_found"]=info["exact_upper_verified"]
-        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Measure matching-support deletions, compulsory-token promotions and cumulative physical/midpoint coverage. If unproductive, change exact geometry or branching; BUDGET is not an exclusion.")
+        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Measure outside-domain reservation deletions and cumulative physical/midpoint coverage. If unproductive, change exact geometry or branching; BUDGET is not an exclusion.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="## C96 exact alternating-path matching support\n\nThe read-only hosted audit 49126442544 read all 260 actual candidate receipt files at the generation-75 checkpoint, with 258 prior hashes unchanged and both new receipts equal; manifest 21cfe9bf8526f206a14fc42a3a32de4329fcb8ed4844ba6037fc2ad7e67e07b8. Generation 75 visited 141 new tags, with 67,897 Hall prunes and 252,096 nodes; cumulative distinct coverage 1,184/3,078, including 499 diagnostically exhausted. In a matching saturating pairwise row-disjoint mandatory domains, direct an arc from each matched token to every alternative token for its domain. A matched token can become free exactly when it reaches an unmatched token: flipping an alternating path frees it, and the symmetric difference with any saturating matching omitting it provides such a path. An alternative edge is supported exactly when it starts an alternating cycle or an alternating path to a free token. Therefore promote tokens with no free path, and hide rows in the selected domains whose token edge is unsupported. All deductions are local to the subtree and use existing reversible hide/restore and promote/demote. A 16-domain bitset transitive closure calculates reachability; independent exhaustive assignment replay checks every matching support and forced token in small controls. Keep all 422 old controls plus 30 new full-cover fixtures. Same frozen graph and catalogue, 2,048-node slices prioritizing still unvisited tags, 240-second budget. No external independent review yet. Diagnostic outcomes are not formal exclusions.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="## C96 exact Hall token reservation\n\nGeneration 76 reconciled all 260 prior actual receipts, added 138 new midpoint tags, promoted 299163 compulsory tokens and removed 99144 unsupported rows; 264541 nodes, max 38 of 77 physical edges. Cumulative 1322 of 3078 tags, including 521 diagnostic exhaustions. All 262 receipt bytes and the frozen graph and catalogue are reconciled before computation. A compulsory matching token must occur as the last column of the row selected for some member of the pairwise row-disjoint mandatory domains. Any row outside their union occupying that token is therefore incompatible with every completion. Reserve it to that union by reversible row hiding, independently of whether the token was already compulsory. Scan only columns of raw size at most 256 with total scan budget 512 per call; omitted scans lose deductions, not solutions. Deduplicate overlapping row deletions before hiding. Preserve 452 old controls and add 30 new full-cover fixtures with direct exhaustive replay. Mode 5 prioritizes unvisited tags with unchanged 2048-node slices and 240s budget. No external independent review. Diagnostic outcomes are not formal exclusions.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -2142,7 +2213,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Search C96 with exact alternating-path pole-token matching support")
+        git(research,"commit","-q","-m","Search C96 with exact mandatory Hall token reservation")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
