@@ -28,6 +28,6 @@ theorem core_factor (r s t u B : ℝ) :
   · left
     have hn : r-1 ≠ 0 := sub_ne_zero.mpr hr
     field_simp [hn]
-    <;> ring
+    ring
 
 end FleetHelpers.OccupancyRecursiveWeightedSmoothing

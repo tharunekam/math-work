@@ -1121,3 +1121,8 @@ Official run 49124233885 job 151112226909 failed on Lean 4.33.1: unused simp arg
 ## December 13 arbitrary-weight recursive smoothing
 
 [Proof](computations/higher-rank-link-extension/occupancy-recursive-weighted-smoothing-20261213.md), [replay](computations/higher-rank-link-extension/occupancy-recursive-weighted-smoothing-20261213.js), [receipt](computations/higher-rank-link-extension/occupancy-recursive-weighted-smoothing-20261213-receipt.json). Strict pair smoothing proves uniform weights uniquely maximize the completed symmetric distinct-label estimator at fixed q, every r>=3; combine with the pinned gap-one q optimizer. Exact regression {"vectors":5497,"pairs":197930,"strict":178783,"uniform":5497,"secants":7200,"elementary":395860}. Three scalar native candidates, no kernel credit yet. Generation nine renewed through 2026-12-13T20:20:00Z at cf30dbc1be44c48dc9014b0be8b4e68a340732d8. Root IN_PROGRESS; no solution PR.
+
+
+## December 13 weighted smoothing native failure and repair
+
+Official run 49148578607 failed under Lean 4.33.1, line 31 unnecessarySeqFocus. Replace `<;> ring` with `ring` following `field_simp [hn]`; no statement or checker changes. [Failure receipt](verification/receipts/hosted-49148578607-weighted-smoothing-failure-20261213.json) matches API and upload digest, not independently rehashed. [Repair request](verification/requests/occupancy-recursive-weighted-smoothing-repair-20261213.json) preserves the three exports. Generation nine renewed through 21:20 UTC. Root IN_PROGRESS.
