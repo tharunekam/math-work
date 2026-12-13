@@ -9,15 +9,17 @@
   "experiment_commit": "8a519950cdf9f6dc683d7b73b6e323caac16f140",
   "proof_commit": "4e1e68416c0cd31824675c54be0d0d1835dd7c03",
   "verified": {
-    "run": 49043506105,
-    "job": 150855227077,
-    "commit": "54d1f27d15e48ed14207555df4c0e4b9e22ffd25",
-    "sha256": "c311815a8a3f2e2713a60b0d0226235f384c08bdbd8984583c4639253eeb2bf0",
-    "declarations": 878,
-    "receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261213t005539z-content-strata/checker-49043506105.json",
+    "run": 49049096767,
+    "job": 150873567954,
+    "commit": "cba4a68d4e1ff96044a09f6b4d7abfcadc28621f",
+    "sha256": "2d0551195f03fb822c16b510d9da66fed78010efafda02679a3829a6dc9f2f1f",
+    "declarations": 882,
+    "receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261213t005539z-content-strata/checker-49049096767.json",
     "warnings": 0,
     "errors": 0,
-    "stderr_bytes": 0
+    "stderr_bytes": 0,
+    "artifact": 16648174263,
+    "official_root_accepted": false
   },
   "candidate": {
     "sha256": "2d0551195f03fb822c16b510d9da66fed78010efafda02679a3829a6dc9f2f1f",
@@ -28,7 +30,12 @@
       "Fleet661MaximumContent.common_content_congruence",
       "Fleet661MaximumContent.five_exclusion"
     ],
-    "status": "pending"
+    "status": "success",
+    "run": 49049096767,
+    "job": 150873567954,
+    "commit": "cba4a68d4e1ff96044a09f6b4d7abfcadc28621f",
+    "receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261213t005539z-content-strata/checker-49049096767.json",
+    "source_sha256": "2d0551195f03fb822c16b510d9da66fed78010efafda02679a3829a6dc9f2f1f"
   },
   "experiment": {
     "configurations": 16,
@@ -39,10 +46,49 @@
     "all_max_residual_pins_injective": true,
     "global_radial_conflicts": 0,
     "replay_source_sha256": "7fb7a4b0f5a24ebbda7d198b3faa6efeb74a21ffbb4461b4a882cd2e2d54a113",
-    "replay_result_sha256": "4ccb205395570a25b76d3f0da1717a340b615a49e755259925492207b68cf992"
+    "replay_result_sha256": "4ccb205395570a25b76d3f0da1717a340b615a49e755259925492207b68cf992",
+    "mixed_exponent_configurations": 8,
+    "mixed_exponent_edges_per_implementation": 98480,
+    "mixed_exponent_collision_pairs": 7160,
+    "half_tag_pairs": 8,
+    "factor_two_loss_pairs": 16,
+    "mixed_primitive_configurations": 4,
+    "relative_product_multiplier_edges": 987680,
+    "relative_product_exact_matches": 8,
+    "combined_balanced_edges_per_language": 2407056,
+    "combined_collision_pairs": 56560,
+    "local_replay_blobs": {
+      "replay.py": {
+        "expected": "10eac7ccf7ce58d63614bfefd6fa0f8875344c9f",
+        "actual": "10eac7ccf7ce58d63614bfefd6fa0f8875344c9f",
+        "match": true
+      },
+      "replay-results.json": {
+        "expected": "bebb6fce47404a233494ef6eb4cbfca2e99a2ca8",
+        "actual": "bebb6fce47404a233494ef6eb4cbfca2e99a2ca8",
+        "match": true
+      },
+      "mixed_replay.py": {
+        "expected": "925c08ec3e9fc402fd9faa84c8573ba1884bfdd8",
+        "actual": "925c08ec3e9fc402fd9faa84c8573ba1884bfdd8",
+        "match": true
+      },
+      "mixed_replay_results.json": {
+        "expected": "09842daf9195ced0ec5adc4992b45e4e15145120",
+        "actual": "09842daf9195ced0ec5adc4992b45e4e15145120",
+        "match": true
+      }
+    }
   },
-  "theorem": "Even-exponent fans P|N(U),Q|N(V) with coprime P,Q and nonzero points, W=log max(P,Q)>=256(log r+1), have K>=n/4; arbitrary central content. Ordinary proof; only elementary scalar interfaces in candidate.",
+  "theorem": "All coprime positive P,Q, arbitrary exponents and inert/ramified primes, nonzero disjoint balanced A=QU,B=PV with P|N(U),Q|N(V), W=log max(P,Q)>=256(log r+1) imply K>=n/4. Exact relative-product palette and K>=n^2/31104 for central locked full multiplier disks. Ordinary proofs; four scalar interfaces kernel verified.",
   "full_root_accepted": false,
   "submission_eligible": false,
-  "limitations": "Same-worker ordinary proof and separate-language replay, no external review; finite control masks not optimal competitors; no local Lean or signed site access; 878 artifact ZIP not downloaded, actual logs audited."
+  "limitations": "Same-worker ordinary proof review and separate-language exact replays, no external reviewer; only four scalar interfaces fully formalized, not entire new number-theoretic theorem; finite controls not optimal lattice competitors; four mixed cases have nonprimitive nominal spectrum; multiplier-energy formula checked by independent count in same JS implementation; no local Lean or authenticated site signing; both receipt ZIPs not separately downloaded, actual compiler logs audited. Full balanced root open; no upstream filing.",
+  "commits": {
+    "all_exponents": "5b97eba976ec4dad15adc1cf4a081ce77794422d",
+    "relative_product": "47e25b821cf2d7dc2bc09e0f8940d74c84c556b8",
+    "mixed_replay": "1e4161762f54ae9d91fdbbc042281e1df81fe147",
+    "heartbeat": "0cdcc0fbe5780df31a4ca540e4af0f5fb7270b51"
+  },
+  "next": "Investigate sparse polynomially large variable multipliers (log r/log max(P,Q) bounded away from zero) and masks lacking global radial locking, using actual complete palettes. Avoid full dense disks under the exact relative-product decoder; preserve epsilon/H criterion. Consider other geometries beyond exact norm-divisible Gaussian fans."
 }
