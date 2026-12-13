@@ -37,4 +37,33 @@ theorem triangleDifference_norm13_impossible (a b c d : ℤ)
 
 theorem pairedEnergy_growth_certificate : (27 : ℚ)/15 = 9/5 := by norm_num
 
+/-- The two opposite-color pins in a local close pair have an actual common radius. -/
+theorem closePair_bilateral_pin (x : ℤ) :
+    ((x+1-x)^2+(x+1-1)^2 = x^2+1) ∧
+    ((x+1-(x+2))^2+(x+1-1)^2 = x^2+1) := by
+  constructor <;> ring
+
+/-! Exact finite certificate from b=3,T=0,S=2. Uncompiled at this checkpoint. -/
+def parallelSeedA : Finset (ℤ × ℤ) :=
+  {(0,0), (18,14), (5,15), (-1,17), (-14,18), (30,16), (17,17),
+   (34,18), (15,21), (-3,29), (-16,30), (1,31), (-18,34)}
+
+def parallelSeedB : Finset (ℤ × ℤ) :=
+  {(7,6), (-6,7), (11,8), (-8,11), (23,10), (28,25), (22,27),
+   (9,28), (-10,23), (8,37), (-5,38), (-11,40), (-24,41)}
+
+def parallelSeedPalette : Finset ℤ :=
+  (parallelSeedA.product parallelSeedB).image
+    (fun p => (p.1.1-p.2.1)^2+(p.1.2-p.2.2)^2)
+
+theorem parallelSeedA_card : parallelSeedA.card = 13 := by decide
+
+theorem parallelSeedB_card : parallelSeedB.card = 13 := by decide
+
+theorem parallelSeed_disjoint : Disjoint parallelSeedA parallelSeedB := by decide
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 4000000 in
+theorem parallelSeed_palette_card : parallelSeedPalette.card = 56 := by decide
+
 end Fleet661ParallelPoles
