@@ -1,0 +1,11 @@
+# Single-extension comparison native acceptance and generator reduction
+
+2026-12-13. Worker input 111626275ccf8e28330fae6a05c7f724a66e3949. Run 49101083006 / job 151039129816 passed all 141 modules; 350 native commands exited zero. All 140 previous strict pass lines match exactly. Two new theorems, W863SingleExtensionComparison.mem_span_of_one_extension and W863SingleExtensionComparison.off_span_le_of_one_extension, audited with precisely propext, Classical.choice, Quot.sound; source blob 95f8f7713fb5933ea46761a201ed8a946dd26580. Both names absent from prior native command inventory, ordinary manifest and verified declaration list. Artifact 16672320149 downloaded, digest and ZIP integrity checked, native JSON parsed (963 distinct declaration names). This is source-bound compiler evidence, not a second Lean execution. Receipt: research/lefttosolve/wp-hodge-conjecture/receipts/49101083006/native-receipt.json.
+
+## Candidate: generating sets of pure components
+
+Let G(a,b) be a set whose complex span contains Q(a,b) when a+b=2k and a≠b. It suffices to produce smooth compatible closed pure intrinsic coefficients and one ambient extension with period comparison for every generator v in G(a,b). The accepted single-extension theorem places each such v in the registered test span T. Hence span(G(a,b))≤T and Q(a,b)≤T. Components of wrong total degree are zero, so the entire off-diagonal span lies in T. This reduces representative and comparison input to a spanning family (in particular a basis when available), without having to build representatives of arbitrary linear combinations.
+
+Source research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863GeneratorHodgeComparison.lean, blob 5604c9c874a34c286116e67ad98544d64ac05f7a. Candidate not yet native checked; no theorem credit. Actual Hodge decomposition, existence of pure representatives, period comparison, geometric pairing, singular support and divisor realization remain open in this development. No upstream publication.
+
+W390 state and canonical proof match signed landing 51395 (canonical blob f0a656fca1fac385d3a55379097b06f532c0a804). H2 archived stock receipt accepted; canonical path 404. No duplicate submission; distinct five-path and six-path baselines unchanged.
