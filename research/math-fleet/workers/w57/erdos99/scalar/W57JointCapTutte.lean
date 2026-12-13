@@ -231,7 +231,7 @@ theorem affine_ratio_growth {m M D hi lo eta : ℝ}
     D^2 * (1 + eta/2 * (1-lo/hi)) = D^2 + c/hi := by
       dsimp [c]
       field_simp [ne_of_gt hhi] <;> ring
-    _ ≤ D^2 + c/m := add_le_add_left hdiv _
+    _ ≤ D^2 + c/m := by linarith only [hdiv]
     _ ≤ M/m := by
       apply (le_div_iff₀ hm).2
       calc
