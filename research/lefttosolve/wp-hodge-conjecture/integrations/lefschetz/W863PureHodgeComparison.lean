@@ -70,7 +70,7 @@ theorem off_span_le_of_pure_comparison
   · obtain ⟨β, hs, hc, hcl, hw, hcmp⟩ := hrep a b hd hab u hm
     exact mem_span_of_pure_comparison hX hclosed a b hd hab u β hs hc hcl hw hcmp
   · rw [hzero a b hd] at hm
-    have he : u = 0 := Submodule.mem_bot.mp hm
+    have he : u = 0 := (Submodule.mem_bot ℂ).mp hm
     rw [he]
     exact (testSpan hX k).zero_mem
 
