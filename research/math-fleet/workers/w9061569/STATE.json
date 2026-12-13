@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "fffcf1c61725beb1a37047b86d9142e79ac75f7e",
-  "coordination": "G25 expired 2026-12-13T03:30:53.154864Z; stock planner claim run 49062559179 succeeded; G26 designated label, registry revision 6634 readback, expiry 2026-12-13T05:08:54.691757Z. Main worker HEAD still 20d0f068f05aa4e9b8f69fe0d8ddc52079a61cec; use expected-SHA integration and stock heartbeat. Legacy control revision 1792, head 1d608f91f784e14a1c7eed4090067c745a44a67c.",
+  "coordination": "G26 live at registry revision 6664, checkpoint 3a16a8eb754b8eb56f767dbc360a593d74da0b33, expiry 2026-12-13T08:55:53.361457Z; same designated label. Expected worker HEAD c977a2084c535c6398536213e831cb6cb141c12e; stock heartbeat after verified fast-forward. Legacy control revision 1792 head 1d608f91f784e14a1c7eed4090067c745a44a67c.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -3178,6 +3178,45 @@
         "immutable_source_and_output_match": true
       },
       "receipt_commit": "8f6553f8659ea2bcef8bd154a84b48d7fc36f697"
+    },
+    "g26_submacro_quadratic_pairs": {
+      "mathematical_proof": "9ba65104f02e2108da430dd560394d02d0a643ee",
+      "path": "submacro_quadratic_pairs.md",
+      "scope": "Both nearest bands, regular or irregular, two mixed-sign integral quadratic pairs with equal multiplicity within each, residual r=o(sqrt(d)): impossible even when one pair has submacroscopic multiplicity. Refined Perron expansion, alpha<=1/2 in limit, zero-trace bulk ±sqrt(d+B), outlier trace -a with k/d→1/a, and nonnegative closed-leave tr(AQ²) yielding 0<=3alpha²-5alpha+5/4+3y-5y²/4. B>=1 fails fourth moment; B=0 fails triangle bound; B<=-1 forces y>=3 and violates fifth. Prior G26 covers two macroscopic pairs. Excludes irregular six-eigenvalue quadratic principal plus two mixed-sign quadratic factors, not same-sign small sectors or unrestricted root.",
+      "lean": {
+        "source": "regular/SubmacroQuadraticPairs.lean",
+        "source_commit": "edbfb94afeecb9a030de447bb96b6228b2532b15",
+        "blob": "c45724f0bbcfe1f2aadbd19456fb398b45855253",
+        "sha256": "d43cd0b640cf7d59e064a1a55c9fb2d143cf37338d13ac9c75773b727b6cdfbc",
+        "run": 49083098312,
+        "job": 150982318969,
+        "declarations": 9,
+        "exit_code": 0,
+        "receipt_commit": "9642020188901f5a66ef3089439068ebf3a07c29"
+      },
+      "audit": {
+        "source": "submacro_quadratic_pairs_audit.js",
+        "result": "submacro_quadratic_pairs_audit.json",
+        "source_commit": "27f12eb2f31fc09d8d9a99e9613f2d16d40e4758",
+        "result_commit": "c8f9f00f34594dda265c6037ccee60f77dd77477",
+        "source_blob": "84d72290b3dd5a5c6818f72df6854ffa2d5e7be3",
+        "result_blob": "2ab854240f5d3891b305d38fddedc62ac9c20454",
+        "graphs": 8598,
+        "irregular": 8491,
+        "two_degree": 1458,
+        "nonzero_closed_leave_fifth": 1452,
+        "nearest_order_controls": 534,
+        "scalar_pair_checks": 2091,
+        "principal_coefficient_checks": 1785,
+        "scalar_profiles": 220000,
+        "exact_moment_profiles": 102,
+        "triangle_rejections": 20,
+        "fifth_rejections": 82,
+        "byte_identical_replays": true,
+        "immutable_current_bytes_equal": true,
+        "scope": "Labeled small C4-free graphs on 2..6 plus two marked controls (repetitions); only consecutive-degree controls for Q identities; rational scalar grid, no large near-band realization."
+      },
+      "original_receipts": "72454c01a48ac6deea495e7e85c782d4e1c62652"
     }
   },
   "results": [
@@ -3736,7 +3775,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Handle submacroscopic quadratic sectors (bulk zero trace, outlier multiplicity O(d)), especially irregular quadratic principal with reducible quartic remainder. Extend modular elimination to >2 multiplicity groups or the even x=1 bands, or pursue unrestricted high-star geometry for every fixed offset. Preserve G16/W103 provenance, avoid duplicate checks/submissions.",
+  "next_action": "Handle same-sign small quadratic factors and unequal singleton multiplicities in quadratic-principal irregular six-eigenvalue witnesses, or even x=1 two-multiplicity regular bands. Seek unrestricted high-star geometry at fixed offsets. Preserve G16/W103 provenance; no duplicate checker or publication.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -4046,20 +4085,20 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "G26 prior nearest-band five-eigenvalue exclusions regular and irregular, plus irregular six-eigenvalue principal factor quadratic. New regular <=6 eigenvalue exclusion when <=2 nonprincipal multiplicity values, all odd d and every fixed offset at both bands, even d except two x=1 cases. New two macroscopic mixed quadratic fifth-moment obstruction r=Omega(sqrt d), nearest bands arbitrary regular/irregular and all offsets regular. Irregular quadratic principal + irreducible quartic excluded by trace. Remaining reducible quartic cases with small sectors, regular three or more multiplicity groups, two exceptional even bands, general high-star geometry and root remain open. Full graph proofs mathematical; 16 new scalar auxiliary declarations kernel-accepted.",
+  "current_scope": "G26 prior five-eigenvalue exclusion, irregular six-eigenvalue principal factor quadratic, prior two-multiplicity and mixed-quadratic fifth theorem. New submacroscopic exclusion completes both mixed-sign quadratic pairs regardless of multiplicity at both nearest bands. Same-sign small sectors, singleton groups, regular three-plus multiplicity groups, even x=1 bands and unrestricted root remain open. Nine new scalar declarations kernel accepted.",
   "most_recent_pinned_check": {
     "runs": [
-      49080406515,
-      49081305993
+      49083098312
     ],
     "jobs": [
-      150973894053,
-      150976721258
+      150982318969
     ],
     "exit_code": 0,
-    "new_declarations": 16,
+    "new_declarations": 9,
     "original_declarations_revalidated": 10,
-    "receipt_commit": "8f6553f8659ea2bcef8bd154a84b48d7fc36f697"
+    "previous_g26_declarations_revalidated": 16,
+    "receipt_commit": "9642020188901f5a66ef3089439068ebf3a07c29",
+    "historical_receipt_commit": "72454c01a48ac6deea495e7e85c782d4e1c62652"
   },
   "publication_reconciliation_latest": {
     "root_open": true,
@@ -4077,7 +4116,7 @@
       "immutable_landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
       "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "credit": "tharunekam",
-      "canonical_bytes_match": true
+      "canonical_bytes_match": "previously confirmed; current main read rate limited (429), immutable landing rechecked"
     },
     "h3_1052": {
       "original_receipt": 36280,
@@ -4085,9 +4124,10 @@
       "replacement_landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "credit": "Cameron-Lyons",
-      "canonical_bytes_match": true
+      "canonical_bytes_match": "previously confirmed; current main read rate limited (429), immutable landing rechecked"
     },
-    "w121": "47718911940 compile failure/archive success; 47718378237 independent compile success; read-only, no lease takeover"
+    "w121": "47718911940 compile failure/archive success; 47718378237 independent compile success; read-only, no lease takeover",
+    "root_public_record": "Fresh public exact statement open"
   },
   "formalization": {
     "g23_binary_rank_profile": {
