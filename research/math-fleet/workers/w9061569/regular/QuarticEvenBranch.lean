@@ -79,7 +79,9 @@ theorem quartic_even_pointwise (d q b t H r : ℝ)
   have h1 := mul_le_mul_of_nonneg_left hb (sub_nonneg.mpr hq)
   have h2 := mul_nonneg (le_of_lt hd) ht
   have h3 : d*(d-q) ≤ d*(14*r) := by nlinarith
-  exact (mul_le_mul_left hd).mp h3
+  by_contra! hbad
+  have hpos := mul_pos hd (sub_pos.mpr hbad)
+  nlinarith [h3, hpos]
 
 theorem quartic_even_coefficient_upper (d s q l n b H : ℝ)
     (hd : 100000000 ≤ d)
@@ -127,8 +129,7 @@ theorem quartic_even_srg_elimination (l n b : ℝ)
     (hr : l*l = b*l+2*(n-1)) :
     8*l*l+74*l = 18*(n-1) := by
   have h : 9*b = l-74 := by linarith
-  have h' := congrArg (fun x : ℝ => x*l) h
-  dsimp at h'
+  have h' : (9*b)*l = (l-74)*l := congrArg (fun x : ℝ => x*l) h
   nlinarith
 
 theorem quartic_even_band_gap (d s l n : ℝ)
