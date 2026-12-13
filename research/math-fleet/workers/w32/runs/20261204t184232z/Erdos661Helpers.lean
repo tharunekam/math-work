@@ -14283,3 +14283,133 @@ theorem cross_mod_k (T k : ℤ) :
   ring
 
 end W32ExceptionalTriple
+
+
+namespace W32APResidues
+
+theorem partial_fraction (a d i j : ℚ) (hd : d ≠ 0) (hij : j ≠ i)
+    (hi : a + i*d ≠ 0) (hj : a + j*d ≠ 0) :
+    1 / ((a+i*d)*(a+j*d)) =
+      (1/(a+i*d)-1/(a+j*d))/(d*(j-i)) := by
+  field_simp [hd, sub_ne_zero.mpr hij, hi, hj] <;> ring
+
+theorem four_row_conservation (g01 g02 g03 g12 g13 g23 : ℤ) :
+    (6*g01+3*g02+2*g03) + (-6*g01+6*g12+3*g13) +
+    (-3*g02-6*g12+6*g23) + (-2*g03-3*g13-6*g23) = 0 := by ring
+
+theorem local_energy_threshold (x : ℝ) (hx : 0 ≤ x) (h : x ≤ 1/9) :
+    (2+x)^2 ≤ (19/9)^2 := by
+  nlinarith [mul_nonneg (show 0 ≤ 1/9-x by linarith)
+    (show 0 ≤ 37/9+x by linarith)]
+
+def sqDist (a b : ℤ × ℤ) : ℤ := (a.1-b.1)^2+(a.2-b.2)^2
+
+theorem attained_witness :
+    sqDist (40060719543,26163207962) (26163207962,0) =
+      877654279006889313005 ∧
+    sqDist (40060719543,26163207962) (13349829949,13349829949) =
+      877654279006889313005 := by
+  norm_num [sqDist]
+
+end W32APResidues
+
+
+namespace W32PairedPoles
+
+theorem cubic_pair (u v d : ℤ) (h : u^2+u*v+v^2=3*d^2) :
+    u^3-3*d^2*u=v^3-3*d^2*v := by
+  have hh : u^2+u*v+v^2-3*d^2=0 := by linarith
+  calc
+    u^3-3*d^2*u = (v^3-3*d^2*v)+(u-v)*(u^2+u*v+v^2-3*d^2) := by ring
+    _ = v^3-3*d^2*v := by rw [hh]; ring
+
+theorem cubic_factor (x a d : ℤ) :
+    (x-a)*(x^2+a*x+a^2-3*d^2) =
+      x^3-3*d^2*x-(a^3-3*d^2*a) := by ring
+
+theorem norm_flip (x y a c : ℤ) :
+    (x*a-y*c)^2+(x*c+y*a)^2 =
+    (x*a+y*c)^2+(-x*c+y*a)^2 := by ring
+
+theorem real_part_flip (x y a b c : ℤ) :
+    x*(a*b+c^2)-y*(c*(b-a)) -
+    (x*(a*b+c^2)+y*(c*(b-a))) = -2*c*(b-a)*y := by ring
+
+theorem entropy_gap_integer :
+    (4:ℕ)^50*9^9*91^91*5^50 < 11^50*100^100 := by norm_num
+
+theorem constant_weight_cap (m n : ℝ) (hm : 0 < m) (hn : 0 < n)
+    (h : m*(m-1)*n/6 ≤ 2*m^2*n*(9/100)*(91/100)) :
+    m ≤ 59 := by
+  by_contra! hh
+  have hp : 0 < (m*n)*((m-1)/6-2*m*(9/100)*(91/100)) :=
+    mul_pos (mul_pos hm hn) (by linarith)
+  nlinarith
+
+theorem weighted_energy_factor (t : ℝ) (ht : 0 ≤ t) (h : t ≤ 1/4) :
+    t+(11/5)*((2+t)^2/9-t) ≤ 44/45 := by
+  nlinarith [mul_nonneg ht (show 0 ≤ 10-11*t by linarith)]
+
+end W32PairedPoles
+
+
+namespace W32InteractingPoles
+
+def u1 (x : ℤ) : ℤ := 2*x^3-3356*x-27864
+def v1 (x : ℤ) : ℤ := 2*x^2+403*x+3346
+def u2 (x : ℤ) : ℤ := 2*x^3+4152*x-42880
+def v2 (x : ℤ) : ℤ := 2*x^2+403*x-4162
+
+def q0 (x : ℤ) : ℤ := (x+1)*(x-1)
+def q1 (x : ℤ) : ℤ := (x+2)*(x-2)
+def q2 (x : ℤ) : ℤ := (x+10)*(x-12)
+def q3 (x : ℤ) : ℤ := (x+16)*(x-18)
+
+theorem real_interpolation (x e f : ℤ) :
+    168*(u1 x*u2 x-e*f*v1 x*v2 x) =
+      (-1936032-22568*e*f)*q1 x*q2 x*q3 x +
+      (1935360+22568*e*f)*q0 x*q2 x*q3 x +
+      (33600+407*e*f)*q0 x*q1 x*q3 x +
+      (-32256-407*e*f)*q0 x*q1 x*q2 x := by
+  unfold u1 u2 v1 v2 q0 q1 q2 q3
+  ring
+
+theorem imag_interpolation (x e f : ℤ) :
+    168*(e*v1 x*u2 x+f*u1 x*v2 x) =
+      (232624*e-187824*f)*q1 x*q2 x*q3 x +
+      (-232960*e+187488*f)*q0 x*q2 x*q3 x +
+      (-4400*e+3108*f)*q0 x*q1 x*q3 x +
+      (4736*e-2772*f)*q0 x*q1 x*q2 x := by
+  unfold u1 u2 v1 v2 q0 q1 q2 q3
+  ring
+
+theorem anchor_phase_equalities :
+    u1 (-1)*v1 1=u1 1*v1 (-1) ∧
+    u1 (-2)*v1 2=u1 2*v1 (-2) ∧
+    u1 (-10)*v1 12=u1 12*v1 (-10) ∧
+    u1 (-16)*v1 18=u1 18*v1 (-16) ∧
+    u2 (-1)*v2 1=u2 1*v2 (-1) ∧
+    u2 (-2)*v2 2=u2 2*v2 (-2) ∧
+    u2 (-10)*v2 12=u2 12*v2 (-10) ∧
+    u2 (-16)*v2 18=u2 18*v2 (-16) := by
+  norm_num [u1,v1,u2,v2]
+
+theorem norm_switch (a b c d : ℤ) :
+    (a*c-b*d)^2+(b*c+a*d)^2 =
+      (a*c+b*d)^2+(b*c-a*d)^2 := by ring
+
+theorem reflection_subtraction (x y a b r s : ℝ) :
+    (x+r*a)^2+(y+r*b)^2-((x+s*a)^2+(y+s*b)^2) =
+      (r-s)*(2*(x*a+y*b)+(r+s)*(a^2+b^2)) := by ring
+
+theorem reflection_dot_lock (x y a b x' y' a' b' r s : ℝ)
+    (hrs : r ≠ s) (hn : a^2+b^2=a'^2+b'^2)
+    (h : (x+r*a)^2+(y+r*b)^2-((x+s*a)^2+(y+s*b)^2) =
+      (x'+r*a')^2+(y'+r*b')^2-((x'+s*a')^2+(y'+s*b')^2)) :
+    x*a+y*b=x'*a'+y'*b' := by
+  rw [reflection_subtraction, reflection_subtraction, hn] at h
+  have hh : r-s ≠ 0 := sub_ne_zero.mpr hrs
+  have hp := mul_left_cancel₀ hh h
+  linarith
+
+end W32InteractingPoles
