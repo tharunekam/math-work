@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-13",
+  "run_id": "w57-erdos99-20261205",
+  "prior_receipt": "cbbcc77d4a1e52e968f87dc485af550fb50e29c4",
+  "failed": {
+    "run": 49136777807,
+    "job": 151152239526,
+    "source": "fe6cf814883d29b5982dbfad76537e2bde037e23",
+    "exit": 1,
+    "error": "W57JointCapTutte.lean:234:21: Type mismatch: add_le_add_left hdiv yields c / hi + ?m ≤ c / m + ?m; expected D ^ 2 + c / hi ≤ D ^ 2 + c / m.",
+    "log_retrieved": true,
+    "log_error_timestamp": "2026-12-13T16:54:11.2741918Z"
+  },
+  "repair": {
+    "commit": "26e152873ee756f6d16ba98fad3865cfa56ab20b",
+    "blob": "02b3cf3ebe1904fe6e2bf459dee0a1395e85d43d",
+    "change": "Replace add_le_add_left hdiv _ with by linarith only [hdiv]. The theorem statement is unchanged. Exact source readback.",
+    "run": 49137227230,
+    "status": "in_progress",
+    "scope": "No new acceptance yet. Same pinned Lean 4.33.1 and Mathlib, compilation, independent replay and transitive axiom audit."
+  },
+  "continuation": "HANDOFF_READY support only; poll corrected run; root open; Alspach HOLD; no ownership change."
+}
