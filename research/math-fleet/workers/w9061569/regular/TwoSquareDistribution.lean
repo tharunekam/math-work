@@ -16,8 +16,8 @@ theorem two_square_signed_diagonal {ι : Type*} [Fintype ι] [DecidableEq ι]
       Q i j + if j=i then u i*(u i-1) else 0 := by
     by_cases hj : j=i
     · subst j
-      simp only [if_pos rfl, hd]
-      ring
+      simp [hd]
+      <;> ring
     · rw [if_neg hj, add_zero, ← hs i j]
       rcases hb i j (Ne.symm hj) with h | h <;> rw [h] <;> norm_num
   calc
