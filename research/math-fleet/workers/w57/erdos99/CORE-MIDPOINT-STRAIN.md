@@ -2,7 +2,7 @@
 
 2026-12-13, w57 support, generation 5 observed. Written mathematics, no new Lean acceptance or independent review. Uses the original-component isolation in STRICT-CORE-AFFINE-ISOLATION.md (4efe99486a44bac8e33e93eda69131ef60222800), and the original internal diameter chord count (W57.ChordCount.exists_connected_core_with_many_diameters). No change to the root claim.
 
-Let A be a triangle-free global optimizer, diameter D>=160, and C its original unit-contact component carrying k>=D distinct unordered diameter pairs. E,F denote the original unit and internal diameter pairs of C. Identify the plane with the complex numbers. For a pair e=(p,q), put d_e=p-q, u_e=d_e/|d_e|, m_e=(p+q)/2 and P_e=conj(d_e)/d_e (the conjugate of the projective moment in the prior note). All features are independent of pair orientation.
+Let A be a triangle-free global optimizer, diameter D>=160, and C its original unit-contact component carrying k>=D distinct unordered diameter pairs. Its cardinality is at least 1242: for 2<=n<=1241 take n sites of a 36-by-36 unit square grid including an adjacent pair, of diameter at most 35 sqrt(2)<160; n<=1 is impossible at this diameter. Thus the inherited strict core affine margin applies. E,F denote the original unit and internal diameter pairs of C. Identify the plane with the complex numbers. For a pair e=(p,q), put d_e=p-q, u_e=d_e/|d_e|, m_e=(p+q)/2 and P_e=conj(d_e)/d_e (the conjugate of the projective moment in the prior note). All features are independent of pair orientation.
 
 ## 1. Separated diameter directions and quantitative midpoint hull
 
