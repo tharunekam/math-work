@@ -7,7 +7,7 @@ This is a separate extension of pronic_shifted_fifth.md. Mathematical graph-to-a
 Let d=h(h+1) tend to infinity, N=d²+d/2+eta for eta in {0,1}, and G be an actual simple C4-free graph of minimum degree at least d. Suppose the nonprincipal spectrum contains four distinct integral roots h,-h-1,z,w, where z+w=t is a fixed nonnegative integer. Write r for all other nonprincipal eigenvalues counted with multiplicity. Then:
 
 * If t=0 or t=1, liminf r/sqrt(d) >= (t+1)/(6 sqrt(5/2)). In particular the trace-zero smaller pair z=-w is now excluded with a square-root residual bound, despite the total unweighted four-root sum being -1 rather than zero.
-* For any fixed t>=2, if r=o(sqrt(d)), then every subsequential surviving profile has (d+zw)/d->0, mean degree surplus alpha->0, normalized triangle-edge density rho->1/(2(t-1)). After a further subsequence, z=h+a and w=-h+b (interchange them if necessary), where a,b are fixed integers with a+b=t, a>=1, b+1>=1. Their multiplicity fractions p,q satisfy
+* For any fixed t>=2, if r=o(sqrt(d)), then every subsequential surviving profile has (d+zw)/d->0, mean degree surplus alpha->0, normalized triangle-edge density rho->1/(2(t-1)). After a further subsequence, z=h+a and w=-h+b (interchange them if necessary), where a,b are fixed integers with a+b=t, a>=b+1>=1. Their multiplicity fractions p,q satisfy
       a p=(b+1)q=1/(8(t-1)).
   Thus both smaller roots are macroscopic. This is a necessary profile, not an exclusion.
 * More generally for any fixed t>=0, on a bounded-r/sqrt(d) subsequence for which (d+zw)/d tends to a nonzero limit, the same square-root lower bound (t+1)/(6 sqrt(5/2)) holds.
@@ -115,6 +115,10 @@ Pass to a subsequence of fixed integral shifts z=h+a,w=-h+b, a+b=t. Let p,q be l
     M(z)/h -> -2a,
     M(w)/h -> 2(b+1).
 
-Dividing tr F=N(1-alpha) by Nh gives a p=(b+1)q. The preceding cubic trace identity divided by Nd gives rho=2a p+2(b+1)q. Thus both products equal rho/4=1/(8(t-1)), so a,b+1>=1 and p,q>0. This is the asserted necessary profile.
+Dividing tr F=N(1-alpha) by Nh gives a p=(b+1)q. The preceding cubic trace identity divided by Nd gives rho=2a p+2(b+1)q. Thus both products equal rho/4=1/(8(t-1)), so a,b+1>=1 and p,q>0. Finally the unshifted signed inequality tr(AF²)>=-T gives a further ordering. Principal centering (with L=0 in the expansion of the preceding note) has error O(d³), negligible after division by d^(7/2). The exceptional contribution is O(r*d^(5/2))=o(d³). Hence the limiting signed fifth moment is
+
+    4*a²*p-4*(b+1)²*q = rho*(a-b-1) >= 0.
+
+Since rho>0, a>=b+1. For t=2 this forces a=2,b=0 and rho=1/2, p=1/16, q=1/8. This is a necessary profile, not a realization or a contradiction. This proves the asserted necessary profile.
 
 No complete exclusion for t>=2 is claimed. The proof only treats the specified exact-pronic bulk pair and fixed nonnegative trace; it is not a result for every four-singleton spectrum. The root remains open.
