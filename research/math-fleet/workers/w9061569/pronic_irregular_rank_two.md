@@ -2,7 +2,7 @@
 
 ## Statement
 
-Let d=h(h+1) tend to infinity, N=d²+d/2+eta with eta=0 or 1, and G be a simple C4-free graph of minimum degree at least d. Fix a=2 or 3 and count r all nonprincipal adjacency eigenvalues with multiplicity outside {h,-h-1,h+a,-h+a-1}. For bounded r, the mean original degree surplus alpha satisfies d*alpha->0. The regular quartic diagonal residue bound of pronic_regular_rank_two.md then remains valid, even though the uniform projection cannot simply replace the Perron projection at diagonal precision.
+Let d=h(h+1) tend to infinity, N=d²+d/2+eta with eta=0 or 1, and G be a simple C4-free graph of minimum degree at least d. Fix a=2 or 3 and count r all nonprincipal adjacency eigenvalues with multiplicity outside {h,-h-1,h+a,-h+a-1}. For bounded r, the mean original degree surplus alpha satisfies alpha=O(d^(-3/2)); in particular d*alpha->0 and the number of high-degree vertices is O(sqrt(d)). The regular quartic diagonal residue bound of pronic_regular_rank_two.md then remains valid, even though the uniform projection cannot simply replace the Perron projection at diagonal precision.
 
 Consequently at d/2+eta=0 mod8, r>=3 for sufficiently large d, both regular and irregular. For a=2, mod4 suffices; for a=3, d/2+eta=1 mod8 gives r>=4 eventually. Combined with the preceding fixed-trace reductions, this excludes the fixed-nonnegative-trace exact-pronic bulk-pair family with r<=2 along the selected progressions, with no regularity assumption. The explicit 10^12 threshold in the regular note is not claimed for this irregular extension. Neither result proves the unrestricted Ramsey root.
 
@@ -47,8 +47,9 @@ Subtract (2) and use the exact polynomial division of the regular note:
     R_ii=d/2+eta-a²-1/4-2(a-1)q_i
           +(-d+a²-3a+1)u_i-H_i+o_L1(1).                (3)
 
-The right hand side excluding the error is <=-d/2+O(1) on every high-degree vertex. The mean negative part of diag R is o(1), and the mean absolute error in (3) is o(1), so alpha*(d/2-O(1))=o(1). This proves the sharper conclusion
-    d*alpha -> 0.
+The right hand side excluding the error is <=-d/2+O(1) on every high-degree vertex. The mean negative part of diag R is o(1), and the mean absolute error in (3) is o(1), so alpha*(d/2-O(1))=o(1). More quantitatively, the trace-norm replacement contributes O(r/sqrt(d)) to the mean negative part. In (1), the projected tail is O(sqrt(alpha)) in av norm; the omitted terms -alpha*u-alpha*(1-alpha) are O(alpha), and the principal Taylor and normalization errors in (2) are O(alpha) while its linear replacement error is O(sqrt(alpha)). Including the O(1/d) quotient error, (3) therefore has mean absolute error O(sqrt(alpha)+1/d). Since initially alpha=O(1/d), the inequality for the high-degree class yields
+    d*alpha=O(d^(-1/2)), alpha=O(d^(-3/2)),
+so the number of high-degree vertices is O(sqrt(d)). In particular d*alpha->0.
 Moreover mean H=(d+1)alpha->0, and mean d*u=d*alpha->0. Thus (3) simplifies in mean absolute error to the regular residue law
     R_ii=d/2+eta-a²-1/4-2(a-1)q_i+o_L1(1).             (4)
 Since q_i is even, all unperturbed terms belong to the same lattice modulo 4(a-1). In each selected congruence class, the supporting inequality ell>=L0-32 max(0,-ell) for lattice entries ell (L0=15/4,27/4,31/4) and the mean negative-part budget imply liminf tr R/N>=L0. The upper spectral bound is unchanged: limsup tr R/N<=9r/4 for bounded r (on each fixed-r subsequence). Thus a=3 is excluded in the claimed cases.
