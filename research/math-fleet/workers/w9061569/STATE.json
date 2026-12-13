@@ -10,8 +10,8 @@
   "prize_usd": 100,
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
-  "previous_checkpoint": "f0fc937062035a939ce077dadcc339b1ba390ed8",
-  "coordination": "G26 designated label verified live at operations revision 6763; registry checkpoint f0fc937062035a939ce077dadcc339b1ba390ed8, expiry 2026-12-13T19:35:46.146579Z. Base worker HEAD 023c15953cfe27c041275fc1473d243caf541c21; legacy revision 1792. Use expected-SHA guard and stock heartbeat only.",
+  "previous_checkpoint": "1cabcd85d7db62f69fcfa7328bfe65a725fad689",
+  "coordination": "G26 designated label verified live at operations revision 6771; registry checkpoint 1cabcd85d7db62f69fcfa7328bfe65a725fad689, expiry 2026-12-13T20:27:53.827540Z. Base worker HEAD c26b6b2835e03f9dccefdc6f010d97b4b04c432d; legacy revision 1792. Use expected-SHA guard and stock heartbeat only.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4128,6 +4128,50 @@
         "notes": "Initial slower symbolic audits timed out; final integer audit completed twice byte-identically. Abstract localized and next-rank controls, not near-band graph realizations."
       },
       "limitations": "Full localization, weak limit and graph quotient proof mathematical; eight finite auxiliary declarations kernel accepted. No explicit degree threshold, external novelty or unrestricted root. Independent parallel agents unavailable."
+    },
+    "g26_pronic_edge_quartic": {
+      "proof": "ebdd31d2d86e0f310bb2c6a4f675f4e1b8d24bde",
+      "path": "pronic_edge_quartic.md",
+      "scope": "Actual simple C4-free min degree >=d, N=d²+floor(d/2)+eta (eta=0,1), every fixed real a>=2, r count of nonprincipal eigenvalues not annihilated by P=(X²+X-d)(X²-(2a-1)X+a(a-1)-d). liminf r/sqrt(d) >= [a(5a-8)/(4(a-1))]/[(9/4)sqrt(5/2)]. No exact-pronic requirement. At a=2,3 bounds 4/(9sqrt(5/2)),7/(6sqrt(5/2)), replacing ALL finite bounded-r and quotient exclusions in these families. Proof: signed rank-r+4 diagonal gives alpha=O((r+4)/d), rho->1/[4(a-1)] for r=O(sqrt(d)); exact graph inequality tr(AQ²)>=2tr(AQ)-2(d+1)Nalpha and tr(A²Q)=Nd(1-alpha). With k=2(a-1), c=a(a-1), b=c-(2a-1), S'=Q²+kAQ-bQ+cA, finite trace lower (2-b)tr(AQ)+kNd(1-alpha)+cN(d+alpha)-2(d+1)Nalpha. Exact scalar annihilation of distinguished roots after subtracting (2a-1)dI; rank-two Perron correction o(Nd). Principal C=3a-3/4, lower gap a(5a-8)/(4(a-1)). Combining previous mathematical fixed-trace reduction, every exact-pronic fixed nonnegative integer trace family h,-h-1,z,w requires r=Omega(sqrt(d)). No unrestricted forbidden orders, higher offsets or negative/varying traces claimed.",
+      "lean": {
+        "module": "PronicEdgeQuartic.lean",
+        "source_commit": "607733fec32491148e9c3f46cf00a6c76e9e8a73",
+        "blob": "ef8fa7ce88d1c9efda8effd9cd72904359649f05",
+        "sha256": "4d6c935a9832103aaaa19227d3ab52a3e5c7efe971e0fbccefeb8c5fa4fc4112",
+        "run": 49154642149,
+        "job": 151209220268,
+        "exit_code": 0,
+        "declarations": 6,
+        "receipt": "0b3779442504d8fa75a13fe599b71f78cc390e09",
+        "receipt_path": "verification/g26/pronic-edge-quartic-receipts.json",
+        "historical_G16_declarations_revalidated": 10,
+        "notes": "First pinned checker passed; actual logs and immutable/current source blobs verified."
+      },
+      "audit": {
+        "source_commit": "d5ac6d239bf61244d37d74751732848ac80307d5",
+        "result_commit": "2d28ec50c729ea50d6a9b739f55eda097f545af1",
+        "source_blob": "2f97b2d18c81a8f8870c6a2779dd77b94b38ca2a",
+        "result_blob": "8b5749ae176ce78860553fe29a802e6320a7025d",
+        "source_sha256": "85322f4dc98ec293407b17b8108fa9fb34523e704c47f4b4bd22de14ebbc819d",
+        "result_sha256": "137c79605a5792387dba48c64af0ba0ec5efedb602d6accba1bd4bdba8134c0d",
+        "graphs": 86,
+        "irregular": 33,
+        "near_band": 11,
+        "edge_entries": 2052,
+        "edge_square_entries": 21772,
+        "exact_rank_transfer": 430,
+        "signed_diagonals": 5415,
+        "high_degree_diagonals": 30,
+        "trace_bounds": 430,
+        "strict_trace_bounds": 340,
+        "positive_trace_bounds": 395,
+        "regular_spectral_polynomial": 265,
+        "scalar_polynomials": 36666,
+        "positive_gap_identities": 97,
+        "repeat_byte_identical": true,
+        "local_archive_blob_match": true
+      },
+      "limitations": "Full graph spectral proof mathematical; six finite auxiliary declarations kernel verified. No explicit finite degree threshold, external novelty or unrestricted Ramsey theorem. No parallel helper agents available. Small graph control collections overlap earlier audits."
     }
   },
   "results": [
@@ -4693,7 +4737,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Use finite weighted quotient and finer adjacency class counts to impose original C4-free pair-incidence and integrality within and between classes, including equality simplex; pursue unrestricted minimum-degree forbidden orders at every fixed offset. Do not replay G16 or compete with live owners. Preserve stock lease and signed intake.",
+  "next_action": "Extend sparse-edge trace with exact bulk annihilation to general fixed quadratic factors, unbalanced traces, higher fixed offsets, and unrestricted graphs. Prior bounded-r simplex branches are now excluded by the stronger square-root result; do not replay. Respect live ownership and use stock lease planner.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5003,20 +5047,21 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Exact-pronic balanced four-root family, bounded r. Finite visible law and actual Q-class incidence; all invisible odd moments >=0. Shift-three equality has 28/32 simplex classes with adjacency count concentration. Root unrestricted open.",
+  "current_scope": "Exact sparse-edge quartic trace gives square-root residual rank at nearest bands for all balanced fixed a>=2, beyond bounded rank. Pursue general quartic factors and other minimum-degree cases.",
   "most_recent_pinned_check": {
-    "module": "PronicLocalizedSpectrum.lean",
-    "run": 49149355833,
-    "job": 151192425531,
+    "run": 49154642149,
+    "job": 151209220268,
+    "source": "regular/PronicEdgeQuartic.lean",
+    "declarations": 6,
     "exit_code": 0,
-    "source_commit": "8f7a68684cc850d15042d3bcd8ecb33797538aca",
-    "receipt": "3b000528c83c82f4b6855bc3a2152ed1f28bc9a7"
+    "source_sha256": "4d6c935a9832103aaaa19227d3ab52a3e5c7efe971e0fbccefeb8c5fa4fc4112"
   },
   "publication_reconciliation_latest": {
-    "root": "Fresh exact public statement open, zero site agents; canonical proof path 404.",
+    "root": "Fresh public exact statement open; canonical proof file 404.",
     "w103": {
       "pr": 328,
       "merged": true,
+      "merged_at": "2026-12-05T13:38:37Z",
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a",
       "receipt": 36648
     },
@@ -5024,16 +5069,18 @@
       "receipt": 36646,
       "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "immutable_landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
-      "canonical_blob_match": true,
-      "recorded_credit": "tharunekam"
+      "canonical_blob_match": "last verified prior run; fresh canonical read 429",
+      "recorded_credit": "tharunekam",
+      "immutable_landing_reconfirmed": true
     },
     "h3_1052": {
       "original_receipt": 36280,
       "replacement_receipt": 50306,
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "immutable_landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
-      "canonical_blob_match": true,
-      "recorded_credit": "Cameron-Lyons"
+      "canonical_blob_match": "last verified prior run; fresh canonical read 429",
+      "recorded_credit": "Cameron-Lyons",
+      "immutable_landing_reconfirmed": true
     },
     "w121": {
       "owner_run": 47718911940,
@@ -5043,7 +5090,7 @@
       "independent_compile": "success",
       "scope": "read-only"
     },
-    "limitation": "Both canonical 1052 blobs match immutable landings; W103 PR328 merged; W121 read-only owner compile failure/archive success and independent compile success. No duplicate submission. Signed API endpoints not verified in this run."
+    "limitation": "H2/H3 immutable landing commit messages reconfirmed receipt and credit; fresh canonical reads rate-limited; signed API endpoints inaccessible. W103 merged. W121 read-only owner compile failure/archive success, independent compile success. No duplicates."
   },
   "formalization": {
     "g23_binary_rank_profile": {
