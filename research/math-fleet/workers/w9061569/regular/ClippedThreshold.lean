@@ -15,7 +15,10 @@ theorem clipped_threshold_ledger (p x b tau excess dist gamma : ℝ)
     3/2-2*x-gamma*(1-p)-2*p*(1/2-x)+gamma/2*p*(1-p) ≤ excess := by
   have hh : gamma * (gamma/2*p*(1-p)) ≤
       gamma*(gamma*(1-p)-tau+excess+2*b) := by nlinarith
-  have hh' := (mul_le_mul_left hg).mp hh
+  have hh' : gamma/2*p*(1-p) ≤ gamma*(1-p)-tau+excess+2*b := by
+    by_contra h
+    have hp : 0 < gamma/2*p*(1-p) - (gamma*(1-p)-tau+excess+2*b) := by linarith
+    nlinarith [mul_pos hg hp]
   linarith
 
 theorem clipped_threshold_scalar_gap (p x gamma : ℝ)
