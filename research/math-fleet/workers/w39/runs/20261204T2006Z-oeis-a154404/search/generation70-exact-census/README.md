@@ -1,0 +1,7 @@
+# Generation 70 finite exact census
+
+The first untested contiguous integer was 50,014,331,936,769. The next 8,388,608 integers through 50,014,340,325,376 were fully counted using the unchanged generation 64 packed and direct sieves (source hashes in RECEIPT.json). The complete packed output and concatenated four direct shard outputs were byte-identical. Minimum distinct odd prime summands and indexed triples are both eleven, at the unique minimizer 50,014,335,176,071. Independent trial division of every eligible distinct residual verifies all eleven indexed witnesses; see audit_min.py and audit.log. The exact registered indices s>=2, t>=1 are used. No universal theorem or Lean verification follows.
+
+Recovery used generation 70 via the original pinned planner, exact immutable snapshots, and a successful fast-forward compare-and-swap with readback. The ECPP concrete registered positivity job is still successful; no repair or repeated primality work is needed. PR179310 is already merged, with the remaining legacy receipt issue still not resolved. No change to either prior PR.
+
+Reproduce in an empty directory: copy the two unchanged files from ../generation64-packed-count and the audit script here. Execute the commands in RECEIPT.json in Bash. Compare full streams, hashes, and trial-audit log. The initial direct parallel attempt and subsequent large direct shard exceeded the local tool window and were discarded; the four smaller sequential shards completed. No raw TSV upload.
