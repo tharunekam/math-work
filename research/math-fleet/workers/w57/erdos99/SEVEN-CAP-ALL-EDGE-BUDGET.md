@@ -16,7 +16,7 @@ Set h=23/160 and c=2h=23/80. The derivative
     -C'(x)=(1/4)*sqrt((4/3-x)/x)
 is at least h on [1,(1+1/1200)^2], by the exact rational square check. For 0<eps<=1/1200 let k be the number of near neighbors (distance <=1+eps). If there are at most six cap neighbors, pad their list with zero-area caps to six. Each near cap has deficit C(1)-C(d^2)>=h(d^2-1); each other cap (including a padded cap) has deficit >=h((1+eps)^2-1)>=2h eps, by monotonicity. Thus the cell deficit is >= c eps(6-k)+h sum_near(d^2-1).
 
-If there are seven cap neighbors, k=0. Put alpha*=alpha(101/100) and s*=f(alpha*)/alpha*. Then alpha<=alpha* for every cap. Convexity of f on [0,alpha0] and f(0)=0 imply f(alpha)<=s* alpha, so the sum of cap areas is <=r^2 s* pi. Also s*<=s0=f(alpha0)/alpha0=1-3sqrt(3)/(2pi)<174/1000. On [alpha*,alpha0], f'(t)>=f'(alpha*)=2-(3/2)(101/100)^2. Therefore (f(t)-s*t)' >295/1000 there, where s=s*. Since f(alpha*)-s*alpha*=0, the deficit is
+If there are seven cap neighbors, k=0. Put alpha*=alpha(101/100) and s*=f(alpha*)/alpha*. Then alpha<=alpha* for every cap. Convexity of f on [0,alpha0] and f(0)=0 imply f(alpha)<=s* alpha, so the sum of cap areas is <=r^2 s* pi. Also s*<=s0=f(alpha0)/alpha0=1-3sqrt(3)/(2pi)<174/1000. On [alpha*,alpha0], f'(t)>=f'(alpha*)=2-(3/2)(101/100)^2. Therefore (f(t)-s*t)' >295/1000 there, where s=s*. Since f(alpha*)-s*alpha*=0, the deficit is at least
     6r^2[f(alpha0)-s*alpha0] > 2*(295/1000)*(alpha0-alpha*)
     >= 2*(295/1000)*sqrt(3)/100 > 6 c /1200.
 The penultimate inequality follows from |alpha'(d)|>=sqrt(3) on [1,101/100]. This proves the same local bound in the seven case.
