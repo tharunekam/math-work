@@ -16,8 +16,8 @@ variable {n d : ℕ} {X : Set (HSpace n)}
 /-- The complex span of the actual registered test classes. -/
 noncomputable def testSpan (hX : SmoothProj n d X) (k : ℕ) :
     Submodule ℂ (Cohomology ℂ (TopCat.of X) (2*k)) :=
-  Submodule.span ℂ {u | ∃ (ω : AmbientForm (HSpace n) (2*k))
-    (ht : OffDiagonalTest X d k ω), u = ofTest hX ht}
+  Submodule.span ℂ {u | ∃ (testForm : AmbientForm (HSpace n) (2*k))
+    (ht : OffDiagonalTest X d k testForm), u = ofTest hX ht}
 
 theorem mem_diagonal_iff_annihilates_span (hX : SmoothProj n d X) (k : ℕ)
     (z : rationalHomology (2*k) X) :
@@ -42,15 +42,15 @@ theorem mem_diagonal_iff_annihilates_span (hX : SmoothProj n d X) (k : ℕ)
     have hle : testSpan hX k ≤ LinearMap.ker E := by
       apply Submodule.span_le.mpr
       intro a ha
-      obtain ⟨ω, ht, rfl⟩ := ha
+      obtain ⟨testForm, ht, rfl⟩ := ha
       exact LinearMap.mem_ker.mpr
-        ((evaluate hX ht z).trans ((mem_diagonal hX k z).mp hz ω ht))
+        ((evaluate hX ht z).trans ((mem_diagonal hX k z).mp hz testForm ht))
     exact LinearMap.mem_ker.mp (hle hu)
   · intro hz
     apply (mem_diagonal hX k z).mpr
-    intro ω ht
+    intro testForm ht
     have hm : ofTest hX ht ∈ testSpan hX k :=
-      Submodule.subset_span ⟨ω, ht, rfl⟩
+      Submodule.subset_span ⟨testForm, ht, rfl⟩
     exact (evaluate hX ht z).symm.trans (hz _ hm)
 
 variable {k : ℕ} {ι : Type*}
