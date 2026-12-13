@@ -45,6 +45,18 @@ result=(prefix+block+'\n\n'+support+'\n'+body).encode('utf-8')
 assert sha256(result).hexdigest()=='236d1ca4315e3f69f278f0b9a71eae47fe9c2a43875d3eb08e91dd02adc260e4',sha256(result).hexdigest()
 (r/'BlockP16.lean').write_bytes(result)
 PY
+git -C "$root/harness" show HEAD:cleanup/e64-h4-segmented/Hinted16Patch.zip > "$receipt/Hinted16Patch.zip"
+printf '%s  %s\n' 97c68f2c83fc77e89eefac00c9a9ab2b64b81f1979ca8bff6502cbe3193de232 "$receipt/Hinted16Patch.zip" | sha256sum -c
+python3 -I - "$receipt" <<'PY'
+from pathlib import Path
+import sys, zipfile
+r=Path(sys.argv[1]); p=r/'Hinted16Patch'; p.mkdir(exist_ok=True)
+with zipfile.ZipFile(r/'Hinted16Patch.zip') as z:
+    assert set(z.namelist())=={'HintBridge.leanpart','Hint16.leanpart','materialize.py'}
+    for name in z.namelist():
+        (p/name).write_bytes(z.read(name))
+PY
+python3 -I "$receipt/Hinted16Patch/materialize.py" "$receipt"
 cd "$formal"
 module=OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R2
 # Exact module name from the candidate's immutable import.
@@ -76,4 +88,5 @@ PY
   printf '%s\n' "$rc" > "$receipt/$name.audit-exit.txt"
   return "$rc"
 }
-run_case BlockP16 1800 4
+run_case HintBridgeDiagnostic 300 5
+run_case HintedP16 1800 4
