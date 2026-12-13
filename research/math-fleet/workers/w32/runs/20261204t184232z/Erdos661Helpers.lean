@@ -13420,3 +13420,400 @@ theorem palette_from_energy (n K T L gap : ℝ)
   nlinarith only [hh,hhh,hpos]
 
 end Fleet661.FiberEnergy
+
+namespace Fleet661
+
+/-- Algebraic transport of a delayed digit through two adjacent radix weights. -/
+theorem quotientTree_delayedDigit {R : Type*} [CommRing R]
+    (h g w w' u v : R) (hw : h * w' = g * w) :
+    (u + h * v) * w' = u * w' + (g * v) * w := by
+  calc
+    (u + h * v) * w' = u * w' + v * (h * w') := by ring
+    _ = u * w' + (g * v) * w := by rw [hw]; ring
+
+theorem quotientTree_adjacentTransport {R : Type*} [CommRing R]
+    (h g w w' c u v : R) (hw : h * w' = g * w) :
+    c * w + (u + h * v) * w' = (c + g * v) * w + u * w' := by
+  rw [quotientTree_delayedDigit h g w w' u v hw]
+  ring
+
+theorem quotientTree_differenceLinearization {R : Type*} [CommRing R]
+    (a b h x y : R) :
+    (a + h * x) - (b + h * y) = (a - b) + h * (x - y) := by
+  ring
+
+theorem quotientTree_reducedDifference {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (h a b x y : R) (hh : f h = 0) :
+    f ((a + h * x) - (b + h * y)) = f a - f b := by
+  simp [hh]
+
+theorem quotientTree_branchSeparated {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (h a b c d x y z t : R) (hh : f h = 0)
+    (hd : f a - f b ≠ f c - f d) :
+    (a + h * x) - (b + h * y) ≠ (c + h * z) - (d + h * t) := by
+  intro e
+  apply hd
+  simpa [hh] using congrArg f e
+
+theorem quotientTree_fixedPinCard {G : Type*} [AddGroup G] [DecidableEq G]
+    (A B : Finset G) {b : G} (hb : b ∈ B) :
+    A.card ≤ ((A ×ˢ B).image fun p : G × G => p.1 - p.2).card := by
+  classical
+  have hi : Function.Injective (fun a : G => a - b) := by
+    intro x y h
+    calc
+      x = (x - b) + b := (sub_add_cancel x b).symm
+      _ = (y - b) + b := by rw [h]
+      _ = y := sub_add_cancel y b
+  calc
+    A.card = (A.image fun a => a - b).card :=
+      (Finset.card_image_of_injective A hi).symm
+    _ ≤ ((A ×ˢ B).image fun p : G × G => p.1 - p.2).card := by
+      apply Finset.card_le_card
+      intro d hd
+      obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hd
+      exact Finset.mem_image.mpr ⟨(a, b), Finset.mem_product.mpr ⟨ha, hb⟩, rfl⟩
+
+end Fleet661
+
+namespace Fleet661
+
+theorem quotientTree_binaryBoundaryThreeFour (x : ℝ) (hx : 0 ≤ x) :
+    (1 + x ^ 4) ^ 3 ≤ (1 + x ^ 3 + x ^ 6) ^ 2 := by
+  apply sub_nonneg.mp
+  rw [show (1 + x ^ 3 + x ^ 6) ^ 2 - (1 + x ^ 4) ^ 3 =
+    x ^ 3 * (2 * x ^ 2 - 3 * x + 2) * (x ^ 4 - x ^ 2 + 1) by ring]
+  have ha : 0 ≤ 2 * x ^ 2 - 3 * x + 2 := by
+    nlinarith [sq_nonneg (2 * x - (3 / 2 : ℝ))]
+  have hb : 0 ≤ x ^ 4 - x ^ 2 + 1 := by
+    nlinarith [sq_nonneg (x ^ 2 - (1 / 2 : ℝ))]
+  exact mul_nonneg (mul_nonneg (pow_nonneg hx 3) ha) hb
+
+theorem quotientTree_separableInteger (a b c d : ℤ)
+    (ha : -1 ≤ a) (ha' : a ≤ 1) (hb : -1 ≤ b) (hb' : b ≤ 1)
+    (hc : -1 ≤ c) (hc' : c ≤ 1) (hd : -1 ≤ d) (hd' : d ≤ 1)
+    (he : a + 3 * b = c + 3 * d) : a = c ∧ b = d := by
+  omega
+
+/-- Explicit integer coefficient positivity certificate at x = 1+t.
+This candidate has not yet been compiled; the exact coefficients are
+independently computed in separable.py and separable.js. -/
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 4096 in
+theorem quotientTree_binaryBoundarySevenNinthsShifted (t : ℝ) (ht : 0 ≤ t) :
+    (1 + (1 + t) ^ 9) ^ 14 ≤ (1 + (1 + t) ^ 7 + (1 + t) ^ 14) ^ 9 := by
+  apply sub_nonneg.mp
+  rw [show (1 + (1 + t) ^ 7 + (1 + t) ^ 14) ^ 9 - (1 + (1 + t) ^ 9) ^ 14 =
+      3299 +
+      207837 * t +
+      7013916 * t ^ 2 +
+      166406667 * t ^ 3 +
+      3088839726 * t ^ 4 +
+      47468563065 * t ^ 5 +
+      625306330698 * t ^ 6 +
+      7228010220687 * t ^ 7 +
+      74554836700554 * t ^ 8 +
+      694931678980217 * t ^ 9 +
+      5911238282312097 * t ^ 10 +
+      46247630327588277 * t ^ 11 +
+      334930187176313043 * t ^ 12 +
+      2257256257420722831 * t ^ 13 +
+      14220443346489467712 * t ^ 14 +
+      84063543598992910827 * t ^ 15 +
+      467832304048132643823 * t ^ 16 +
+      2458090708491795344982 * t ^ 17 +
+      12223967662313964392031 * t ^ 18 +
+      57661261175970581745924 * t ^ 19 +
+      258496518891227323020867 * t ^ 20 +
+      1103242527274906577065752 * t ^ 21 +
+      4489516151829918178343829 * t ^ 22 +
+      17443640863953890574937704 * t ^ 23 +
+      64791783656777316980290485 * t ^ 24 +
+      230319656378041010467036833 * t ^ 25 +
+      784344278036927515683088152 * t ^ 26 +
+      2561192849268089365289546467 * t ^ 27 +
+      8025945974353393864746189867 * t ^ 28 +
+      24154308303361394506967466729 * t ^ 29 +
+      69860923374054784093038142191 * t ^ 30 +
+      194306003080279387104202447437 * t ^ 31 +
+      519993218229211956631939534809 * t ^ 32 +
+      1339661074729603567268937956934 * t ^ 33 +
+      3324184354791880229878647751773 * t ^ 34 +
+      7948001241752365946546289644616 * t ^ 35 +
+      18318394123707929016505081801361 * t ^ 36 +
+      40713001164913785148424132509626 * t ^ 37 +
+      87285383721336328247308431476781 * t ^ 38 +
+      180570580802799096435729665868420 * t ^ 39 +
+      360556052755579913684832692541327 * t ^ 40 +
+      695075400067158896871232661747499 * t ^ 41 +
+      1293980926578027572656458646160607 * t ^ 42 +
+      2326779914799764629582595099563689 * t ^ 43 +
+      4042039801194736157484291581970894 * t ^ 44 +
+      6784882269611443211246820170306735 * t ^ 45 +
+      11006564107448070447359056535607237 * t ^ 46 +
+      17258110653513816045602533704471777 * t ^ 47 +
+      26159198310245218350424112138636325 * t ^ 48 +
+      38335100373974005746364765464662052 * t ^ 49 +
+      54319393470697353250187166556766721 * t ^ 50 +
+      74428370738957798389380069176803380 * t ^ 51 +
+      98623570833546739566875594409592845 * t ^ 52 +
+      126388953316870085206109882323833822 * t ^ 53 +
+      156655479532600149883699977652905571 * t ^ 54 +
+      187804671878776160691115876447091622 * t ^ 55 +
+      217772045316597268901696293714452138 * t ^ 56 +
+      244251787107450203004550499840644635 * t ^ 57 +
+      264979626202299063601854147516061455 * t ^ 58 +
+      278047999475014750830753834191505831 * t ^ 59 +
+      282193617801183107663601879742610265 * t ^ 60 +
+      276997775850863968936856431235232195 * t ^ 61 +
+      262955631949345360089777895864520517 * t ^ 62 +
+      241398677325454774752963556877065699 * t ^ 63 +
+      214287153065392992850254856727056770 * t ^ 64 +
+      183917118691576273044803835542922999 * t ^ 65 +
+      152602607135770963074148729423577337 * t ^ 66 +
+      122393221678396974473641334643083379 * t ^ 67 +
+      94873031843745651668297608692782727 * t ^ 68 +
+      71063210782312674000211205049176091 * t ^ 69 +
+      51425918657740993818984214283279514 * t ^ 70 +
+      35947160367528548561368558556199627 * t ^ 71 +
+      24265748727475708370143301839856421 * t ^ 72 +
+      15814715974025032174185219765630114 * t ^ 73 +
+      9948325315426398149806647925627023 * t ^ 74 +
+      6038533643740111894533362497707552 * t ^ 75 +
+      3535633025240983294804906528300005 * t ^ 76 +
+      1996213056519782460330048946674654 * t ^ 77 +
+      1086396544818252158570888278846194 * t ^ 78 +
+      569687337632257997671073259551826 * t ^ 79 +
+      287715169804191686651461421204325 * t ^ 80 +
+      139882607315128922776605430061663 * t ^ 81 +
+      65436591622366527879834402210144 * t ^ 82 +
+      29437316093311240451838410057841 * t ^ 83 +
+      12727499136782428499912111516151 * t ^ 84 +
+      5285459759849339282986153416183 * t ^ 85 +
+      2106803550596013619855202543013 * t ^ 86 +
+      805473324262479848302674236253 * t ^ 87 +
+      295137233293957264465042530015 * t ^ 88 +
+      103556138960126203531200113184 * t ^ 89 +
+      34762495532105709654439847421 * t ^ 90 +
+      11153256190119386763739244478 * t ^ 91 +
+      3416531081512027179533604282 * t ^ 92 +
+      998069170476843012504778836 * t ^ 93 +
+      277704624418270853177942820 * t ^ 94 +
+      73495469191175410519870380 * t ^ 95 +
+      18473416266702456378412191 * t ^ 96 +
+      4402881764775986970679803 * t ^ 97 +
+      993243714201707517697023 * t ^ 98 +
+      211666433347538676452981 * t ^ 99 +
+      42519215681810410372830 * t ^ 100 +
+      8031805494543374605425 * t ^ 101 +
+      1422901641568829196957 * t ^ 102 +
+      235706050768208763015 * t ^ 103 +
+      36386257526247152979 * t ^ 104 +
+      5214542672162629470 * t ^ 105 +
+      690737556766667256 * t ^ 106 +
+      84148422991133382 * t ^ 107 +
+      9372949301794407 * t ^ 108 +
+      948015500239962 * t ^ 109 +
+      86356808165250 * t ^ 110 +
+      7014413727174 * t ^ 111 +
+      501811450380 * t ^ 112 +
+      31127181813 * t ^ 113 +
+      1640093637 * t ^ 114 +
+      71371755 * t ^ 115 +
+      2462733 * t ^ 116 +
+      63175 * t ^ 117 +
+      1071 * t ^ 118 +
+      9 * t ^ 119 by ring]
+  positivity
+
+end Fleet661
+
+namespace Fleet661Sidon
+
+-- Scalar interface used in the weighted merging argument.
+theorem merge_diagonal_max {m a b c d e : ℝ}
+    (ha : a ≤ m) (hb : b ≤ m) (hc : 0 ≤ c) (hd : 0 ≤ d)
+    (he : e ≤ max a b + c + d) :
+    max m e ≤ m + c + d := by
+  have hmax : max a b ≤ m := max_le ha hb
+  apply max_le
+  · linarith
+  · linarith
+
+theorem merge_total_bound {m a b c d e f g h : ℝ}
+    (ha : a ≤ m) (hb : b ≤ m) (hc : 0 ≤ c) (hd : 0 ≤ d)
+    (he : e ≤ max a b + c + d) (hf : f ≤ g + h) :
+    max m e + f ≤ m + c + d + g + h := by
+  have hm := merge_diagonal_max ha hb hc hd he
+  linarith
+
+-- The lower-rate recurrence only needs this nonnegative scalar estimate.
+theorem four_symbol_offdiag_step (o z₂ z₄ : ℕ) :
+    7 * o ≤ 7 * o + 10 * z₂ + 12 * z₄ := by omega
+
+theorem four_symbol_two_step (o z₂ z₄ : ℕ) :
+    59 * o ≤ 7 * (7 * o + 10 * z₂ + 12 * z₄) + 10 * o + 12 * (z₂ + z₄) := by omega
+
+-- Characteristic equations and exact bracket signs for the transfer matrices.
+theorem ternary_charpoly_bracket :
+    (390 : ℚ)^4 - 400 * 390^3 + 10000 * 390^2 - 2000000 * 390 -
+        200000000 < 0 ∧
+    0 < (392 : ℚ)^4 - 400 * 392^3 + 10000 * 392^2 - 2000000 * 392 -
+        200000000 := by norm_num
+
+theorem quaternary_charpoly_bracket :
+    (838 : ℚ)^3 - 800 * 838^2 - 30000 * 838 - 2000000 < 0 ∧
+    0 < (839 : ℚ)^3 - 800 * 839^2 - 30000 * 839 - 2000000 := by norm_num
+
+end Fleet661Sidon
+
+namespace Fleet661.MixedBisectors
+
+/-- Isotropic perpendicular identity in a residue ring, using an explicit inverse. -/
+theorem norm_zero_of_primitive_isotropic_dot {R : Type*} [CommRing R]
+    (x y u v z : R) (hx : x*z=1)
+    (hn : x^2+y^2=0) (hd : x*u+y*v=0) :
+    u^2+v^2=0 := by
+  have he : x^2*(u^2+v^2)=0 := by
+    linear_combination (x*u-y*v)*hd+v^2*hn
+  calc
+    u^2+v^2 = (x*z)^2*(u^2+v^2) := by rw [hx]; ring
+    _ = z^2*(x^2*(u^2+v^2)) := by ring
+    _ = 0 := by rw [he]; ring
+
+theorem secant_norm_divisor (g u v J I : ℤ)
+    (hg : J ∣ g) (hn : I ∣ u^2+v^2) :
+    J^2*I ∣ (g*u)^2+(g*v)^2 := by
+  obtain ⟨a,ha⟩ := hg
+  obtain ⟨b,hb⟩ := hn
+  refine ⟨a^2*b, ?_⟩
+  rw [ha]
+  calc
+    (J*a*u)^2+(J*a*v)^2 = J^2*a^2*(u^2+v^2) := by ring
+    _ = J^2*I*(a^2*b) := by rw [hb]; ring
+
+theorem mixed_weighted_budget (E W N B T U V r : ℝ)
+    (hlo : (E/2-N/4)*T ≤ W)
+    (hhi : W ≤ E*(r-U-V/2-T/2)+B*(T+U/2)) :
+    E*(U+V/2+T-r) ≤ N*T/4+B*(T+U/2) := by
+  nlinarith only [hlo,hhi]
+
+theorem mixed_palette_from_energy (n K E gap t u : ℝ)
+    (hn : 0<n) (hK : 0<K) (hgap : 0<gap)
+    (hE : n^3 ≤ K*(n^2+2*E))
+    (hT : E*gap ≤ n^2*t/4+n*(n-1)/2*(t+u/2)) :
+    n^2*gap ≤ K*(n*gap+(3*n/2-1)*t+(n-1)*u/2) := by
+  have hh := mul_le_mul_of_nonneg_right hE (le_of_lt hgap)
+  have hhh := mul_le_mul_of_nonneg_left hT (le_of_lt hK)
+  by_contra! h
+  have hpos := mul_pos hn (sub_pos.mpr h)
+  nlinarith only [hh,hhh,hpos]
+
+/-- Abstract parity-word recurrence with a nonflipping and b flipping choices. -/
+def parityCount (a b : ℤ) : ℕ → ℤ × ℤ
+  | 0 => (1,0)
+  | k+1 =>
+    (a*(parityCount a b k).1+b*(parityCount a b k).2,
+     b*(parityCount a b k).1+a*(parityCount a b k).2)
+
+theorem parityCount_sum (a b : ℤ) (k : ℕ) :
+    (parityCount a b k).1+(parityCount a b k).2=(a+b)^k := by
+  induction k with
+  | zero => simp [parityCount]
+  | succ k ih =>
+    change (a*(parityCount a b k).1+b*(parityCount a b k).2)+
+      (b*(parityCount a b k).1+a*(parityCount a b k).2)=(a+b)^(k+1)
+    rw [pow_succ]
+    linear_combination (a+b)*ih
+
+theorem parityCount_diff (a b : ℤ) (k : ℕ) :
+    (parityCount a b k).1-(parityCount a b k).2=(a-b)^k := by
+  induction k with
+  | zero => simp [parityCount]
+  | succ k ih =>
+    change (a*(parityCount a b k).1+b*(parityCount a b k).2)-
+      (b*(parityCount a b k).1+a*(parityCount a b k).2)=(a-b)^(k+1)
+    rw [pow_succ]
+    linear_combination (a-b)*ih
+
+theorem parityCount_even_twice (a b : ℤ) (k : ℕ) :
+    2*(parityCount a b k).1=(a+b)^k+(a-b)^k := by
+  linear_combination parityCount_sum a b k+parityCount_diff a b k
+
+theorem parityCount_odd_twice (a b : ℤ) (k : ℕ) :
+    2*(parityCount a b k).2=(a+b)^k-(a-b)^k := by
+  linear_combination parityCount_sum a b k-parityCount_diff a b k
+
+theorem ternary_even_twice (k : ℕ) :
+    2*(parityCount 1 2 k).1=(3:ℤ)^k+(-1:ℤ)^k := by
+  simpa using parityCount_even_twice 1 2 k
+
+theorem signed_triangle_vector_count_twice (k : ℕ) :
+    2*(parityCount 3 4 k).2=(7:ℤ)^k-(-1:ℤ)^k := by
+  simpa using parityCount_odd_twice 3 4 k
+
+end Fleet661.MixedBisectors
+
+namespace Fleet661.CoupledPairs
+
+def words : Finset (Fin 3 × Fin 3) :=
+  Finset.univ.filter (fun w => w.1 ≠ w.2)
+
+def bit (w : Fin 3 × Fin 3) : Bool :=
+  decide ((w.2.val + 3 - w.1.val) % 3 = 2)
+
+def edges (b : Bool) : Finset ((Fin 3 × Fin 3) × (Fin 3 × Fin 3)) :=
+  (words.product words).filter (fun e => (bit e.1 != bit e.2) = b)
+
+def lineDiffs (b : Bool) : Finset (ℤ × ℤ) :=
+  (edges b).image (fun e =>
+    ((e.1.1.val : ℤ) - e.2.1.val, (e.1.2.val : ℤ) - e.2.2.val))
+
+def digit (i : Fin 3) : ℤ × ℤ :=
+  if i.val = 0 then (0,0) else if i.val = 1 then (1,0) else (0,1)
+
+def subDigit (i j : Fin 3) : ℤ × ℤ :=
+  ((digit i).1 - (digit j).1, (digit i).2 - (digit j).2)
+
+def triangleDiffs (b : Bool) : Finset ((ℤ × ℤ) × (ℤ × ℤ)) :=
+  (edges b).image (fun e => (subDigit e.1.1 e.2.1, subDigit e.1.2 e.2.2))
+
+def supportWeight4 {T : Type*} [DecidableEq T] [Zero T] (d : T × T) : ℕ :=
+  (if d.1 = 0 then 2 else 1) * (if d.2 = 0 then 2 else 1)
+
+theorem balanced_local :
+    (words.filter (fun w => bit w = false)).card = 3 ∧
+    (words.filter (fun w => bit w = true)).card = 3 := by decide
+
+theorem line_local_counts :
+    (lineDiffs false).card = 7 ∧ (lineDiffs true).card = 12 ∧
+      ((lineDiffs false) ∩ (lineDiffs true)).card = 0 := by decide
+
+theorem triangle_local_counts :
+    (triangleDiffs false).card = 13 ∧ (triangleDiffs true).card = 18 ∧
+      ((triangleDiffs false) ∩ (triangleDiffs true)).card = 0 := by decide
+
+theorem line_local_weight :
+    (∑ d ∈ lineDiffs false, supportWeight4 d) = 10 ∧
+    (∑ d ∈ lineDiffs true, supportWeight4 d) = 20 := by decide
+
+theorem triangle_local_weight :
+    (∑ d ∈ triangleDiffs false, supportWeight4 d) = 16 ∧
+    (∑ d ∈ triangleDiffs true, supportWeight4 d) = 30 := by decide
+
+theorem line_one_flip (w : Fin 3 × Fin 3) (h : w ∈ words) :
+    ∃ v ∈ words, bit w ≠ bit v ∧
+      ((w.1.val : ℤ) - v.1.val)^2 + ((w.2.val : ℤ) - v.2.val)^2 = 1 := by
+  revert h
+  revert w
+  decide
+
+theorem norm_mul (a b c d : ℤ) :
+    (a*c-b*d)^2+(a*d+b*c)^2=(a^2+b^2)*(c^2+d^2) := by ring
+
+theorem omitted_factor_norm (L p m a b c d : ℤ)
+    (hL : L = (a*c-b*d)^2+(a*d+b*c)^2)
+    (hp : p = a^2+b^2) (hm : m = c^2+d^2) : L = p*m := by
+  rw [hL,hp,hm,norm_mul]
+
+end Fleet661.CoupledPairs
