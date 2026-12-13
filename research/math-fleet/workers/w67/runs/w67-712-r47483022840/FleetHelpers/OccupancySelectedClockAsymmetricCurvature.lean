@@ -7,7 +7,7 @@ theorem geometric_gap (v : ℝ) (n : ℕ) :
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [Nat.succ_eq_add_one, Finset.sum_range_succ, mul_add, ← ih, pow_succ v (n + 1)]
+    rw [Finset.sum_range_succ, mul_add, ← ih, pow_succ v (n + 1)]
     ring
 
 theorem gap_step (v : ℝ) (n : ℕ) :
