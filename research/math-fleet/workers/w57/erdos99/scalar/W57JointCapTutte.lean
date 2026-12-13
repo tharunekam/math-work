@@ -121,7 +121,7 @@ theorem hull_cap_absorption {n m B S Q eps c U b delta gamma : ℝ}
   calc
     c * (n - 3 * m) + Q * (gamma * b + delta) ≤
         c * (B / 2 + Q * S) + Q * (gamma * b + delta) :=
-      add_le_add_right (mul_le_mul_of_nonneg_left hcount hc) _
+      by linarith only [mul_le_mul_of_nonneg_left hcount hc]
     _ ≤ Q * (c * eps * B + c * S + gamma * b + delta) := by
       nlinarith only [ht]
     _ ≤ Q * U := mul_le_mul_of_nonneg_left harea hQ
