@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "fffcf1c61725beb1a37047b86d9142e79ac75f7e",
-  "coordination": "G26 live, same designated label; stock renewal from 482989dc6e64cd4803171a061dac09eabb9d32c7 recorded at registry revision 6688 expiring 2026-12-13T12:26:12.054548Z. Worker HEAD expected 4b98f87eb9a95521ef660b6e1f40832e426583f5; integrate verification branch only with expected-SHA check then renew via stock planner.",
+  "coordination": "G26 same designated label confirmed at registry revision 6692, checkpoint 2a12d5a2c214d3738851f9ad264042190273b35b, expiry 2026-12-13T12:33:54.963859Z. Base worker HEAD 6d4da294df81d25d2205dfe46f0efb2f9a185550. Integrate only with expected-SHA check and renew via stock planner.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -3480,6 +3480,81 @@
         "repeat_byte_identical": true,
         "scope": "Exact symbolic/rational/integer arithmetic, not graph realizations; preceding same-turn fixed-shift audit 90 genuine graph controls."
       }
+    },
+    "g26_binary_krylov_mod4_lift": {
+      "proof": "7d34285fc6a6107182e797841af7e0d05491fecd",
+      "path": "binary_krylov_mod4_lift.md",
+      "scope": "Finite exact actual-graph obstruction at every order. Binary B=A mod2; K monic generator of {p:p(B)1=0}, r=deg K; every integral monic annihilator f has K² | X(f mod2). Distinct eigenvalues s>=2r-1, s>=2r when K(0)=1. For r=3,s=6 only residues K² or (K²/X)(X+1) when X|K; irreducible cubic K excludes any principal quadratic factor, and exactly one quadratic reducing to X²+X+1 impossible if r=3. Mod4 diagonal shifts use odd-walk support sizes e_j and induced original edge counts t_j: diag(A^(2j))=e_j mod4 and diag(A^(2j+1))=2t_j mod4. Sextic binary residues admit mod4 diagonal lift only if B0/2 in span(1,e1,e2) and B1/2 in span(e1,e2,e3). Strict genuine d=4,N=19, degrees 4/5 Afzaly–McKay control passes full mod2 matrix sextic test (exactly two residues) but both fail mod4 with explicit two-row certificates. Three actual near-band consecutive-degree positive controls have ranks 6,9,10, lower bounds 11,17,19 and exact distinct eigenvalues 11,18,19. No assertion of universal forbidden orders, root, or external novelty.",
+      "lean": [
+        {
+          "module": "ParitySpectrum.lean",
+          "source_commit": "6a456b6dd729a6c0f354801cb02cfdf84797cb8f",
+          "blob": "43c8bd43dfb22d2615719bc1b80fd81e07aa4177",
+          "sha256": "1270a6ed0390c686b255bd542cf9f8b9899424bcac3466272d05240af02ec276",
+          "run": 49102653624,
+          "job": 151044086609,
+          "declarations": 7,
+          "exit_code": 0
+        },
+        {
+          "module": "ParityLift.lean",
+          "source_commit": "21cb52e8d2d08d6782b85185f0ade98c6f5a76ef",
+          "blob": "5342a145c3ea2cb338f006705e3cc35c6fca03b9",
+          "sha256": "da5ff774c04d1fc7fa6bb80da5ea26d87b33a2bebd0e55fda3ff2dd0816ce8d7",
+          "run": 49103116908,
+          "job": 151045541789,
+          "declarations": 7,
+          "exit_code": 0
+        }
+      ],
+      "receipts": "704a535d69659968d850a98ad9dc5feb011d7c62",
+      "receipt_path": "verification/g26/parity-spectrum-lift-receipts.json",
+      "historical_receipt_archive": "bbf12ae6c15d43a7cdee88620af58c3fed4af60b",
+      "historical_declarations_revalidated": 10,
+      "audits": [
+        {
+          "source": "regular/erdos552_binary_krylov_audit.py",
+          "source_commit": "c74c2703f9be30cd4f4a955d294ebce240f211b6",
+          "source_blob": "17b2c35377fa83ce2869383f1501ecd205ad60a3",
+          "source_sha256": "4f2e51dec1427c7d4c0bbf23a9c5dc8c02716707646e5d38ddc7eda570f44dd0",
+          "result": "regular/erdos552_binary_krylov_audit.json",
+          "result_commit": "cd97b4ad45e020dec5e3bc48202b6544809b93e8",
+          "result_blob": "155381651f1255003ead1ca43a0ada537e8e6d64",
+          "result_sha256": "b79a3aed183997bb31dfa64b6073421d40b684e8e4f570757ef45311207dec70",
+          "graphs": 210,
+          "irregular": 193,
+          "binary_polynomials": 8190,
+          "diagonal_pairs": 1260,
+          "near_band": 13,
+          "near_band_rank_at_least_four": 4,
+          "irreducible_cubic_controls": 2,
+          "rank3_six_exact_residue": 24,
+          "repeat_byte_identical": true,
+          "local_immutable_blob_match": true
+        },
+        {
+          "source": "regular/erdos552_mod4_walk_lift_audit.py",
+          "source_commit": "c7466cab0f1474087c4a9898035a0c78b7570050",
+          "source_blob": "f22f739a7eaea29df498049b9adf6d22fa072975",
+          "source_sha256": "2a4e6feaa8946edd48d9e5f1262ed97e9f9d1de3a2e0e3f0eb2816bd9d20c12e",
+          "result": "regular/erdos552_mod4_walk_lift_audit.json",
+          "result_commit": "beeb66f0fbe123e30632e953b85acb207a312dd4",
+          "result_blob": "ec1307c4443666769902ff043d639f218618d55a",
+          "result_sha256": "0d17751ab17a4b5983ff876b4f46b11f4ee57de3379682b5e103e64297022909",
+          "graphs": 210,
+          "diagonal_pairs": 1050,
+          "binary_matrix_annihilator_residues": 948,
+          "both_diagonal_lift_survivors": 821,
+          "full_matrix_lift_survivors": 800,
+          "graphs_with_binary_matrix_annihilator": 166,
+          "graphs_with_diagonal_lift": 160,
+          "strict_graph_rejections": 6,
+          "strict_nearest_band_rejections": 1,
+          "repeat_byte_identical": true,
+          "local_immutable_blob_match": true
+        }
+      ],
+      "limitations": "Same 210 graph controls across both audits, not independent 420. No large near-band realization; finite obstruction does not exclude all quadratic-principal irregular six-eigenvalue graphs. Full graph-to-polynomial theorem mathematical; 14 auxiliary matrix and scalar lemmas kernel accepted on first dispatched checker attempts. Initial workflow branch trigger corrected before any job ran. No parallel independent agent helper launched."
     }
   },
   "results": [
@@ -4042,7 +4117,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Attack quadratic-principal irregular six-eigenvalue cases with quadratic plus two singleton factors, or four integer roots. Extend cubic-plus-singleton exclusion away from growing square windows; regular three-plus multiplicity groups and unrestricted fixed-offset minimum-degree witnesses remain. Use signed fifth cap and exact congruences, not replay of G16/W103. No duplicate publication.",
+  "next_action": "Use the binary and mod-four lift constraints with the remaining quadratic-principal six-eigenvalue factor patterns, especially r<=3 binary degree-Krylov and both diagonal-span survivors. Investigate stronger lifted coefficients from A^j f(A), or prove structural restrictions on low binary rank via leave incidence. Do not replay G16/G25/G26 results or claim universal forbidden orders from finite controls.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -4352,32 +4427,27 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Cubic-plus-singleton nonprincipal spectral sector with r=o(sqrt(d)) forces both multiplicities asymptotic N/4 and rho limits 0,1/2,1; rho=0 excluded near square roots. At both nearest bands growing square windows d=h²+ell,16ell²<=h exclude all odd h and even h with quadratic principal/only conjugate residual. 30 new exact scalar auxiliary declarations kernel accepted; full graph extraction and asymptotic theorem mathematical. Unrestricted root open.",
+  "current_scope": "Binary degree-Krylov square divisibility and mod-four diagonal lifting, finite actual-graph spectral obstructions including strict separation from the full mod-two matrix test at d=4,N=19. Fourteen new verified Lean declarations. Prior G26 cubic-singleton growing-square-window exclusion retained. Remaining universal minimum-degree cases and root open.",
   "most_recent_pinned_check": {
     "runs": [
-      49099871221,
-      49100243340,
-      49100362271,
-      49101373328
+      49102653624,
+      49103116908
     ],
     "jobs": [
-      151035302867,
-      151036465442,
-      151036842720,
-      151040028627
+      151044086609,
+      151045541789
     ],
     "exit_code": 0,
-    "new_declarations": 30,
+    "new_declarations": 14,
     "original_declarations_revalidated": 10,
-    "receipt_commit": "f7c43dd5a18d12cb27d58217816ba5304a635f3b",
-    "previous_receipt_commit": "06aae2d251dde985373d8a4cf4d404a6c784636e",
+    "receipt_commit": "704a535d69659968d850a98ad9dc5feb011d7c62",
     "original_receipt_commit": "bbf12ae6c15d43a7cdee88620af58c3fed4af60b"
   },
   "publication_reconciliation_latest": {
     "root_open": true,
-    "root_canonical_http": 404,
+    "root_canonical_http": 429,
     "upstream_exact_pr_text_search": 0,
-    "signed_submission_endpoints": "not accessible; no duplicate filing",
+    "signed_submission_endpoints": "Both inaccessible; no duplicate filing",
     "w103": {
       "pr": 328,
       "merged": true,
@@ -4389,7 +4459,7 @@
       "immutable_landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
       "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "credit": "tharunekam",
-      "canonical_bytes_match": "Previously confirmed; immutable receipt/landing metadata reconfirmed, current content reads 429."
+      "canonical_bytes_match": true
     },
     "h3_1052": {
       "original_receipt": 36280,
@@ -4397,10 +4467,10 @@
       "replacement_landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "credit": "Cameron-Lyons",
-      "canonical_bytes_match": "Previously confirmed; immutable receipt/landing metadata reconfirmed, current content reads 429."
+      "canonical_bytes_match": "Previously confirmed; immutable landing metadata freshly observed, current content reads rate-limited (429)."
     },
-    "w121": "47718911940 compile failure/archive success; 47718378237 independent compile success; read-only",
-    "root_public_record": "Fresh exact public statement open; no canonical root proof found."
+    "w121": "47718911940 compile failure/archive success; 47718378237 independent compile success; read-only.",
+    "root_public_record": "Fresh public exact statement open; current canonical read rate-limited (prior 404). No root proof claimed."
   },
   "formalization": {
     "g23_binary_rank_profile": {
