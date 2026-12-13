@@ -59,4 +59,14 @@ theorem reflection_dot_lock (x y a b x' y' a' b' r s : ℝ)
   have hp := mul_left_cancel₀ hh h
   linarith
 
+
+theorem two_center_partial_fraction_numerator (x ci cj di dj : ℝ) :
+    (2*(cj-ci)*x+(dj-di)-4*ci*(cj-ci))*(x^2-2*cj*x+dj) +
+    (-2*(cj-ci)*x+4*cj*(cj-ci)-(dj-di))*(x^2-2*ci*x+di) =
+    (dj-di)^2-4*ci*(cj-ci)*(dj-di)+4*(cj-ci)^2*di := by ring
+
+theorem one_bridge_energy_factor (t : ℝ) (ht : 0 ≤ t) (h : t ≤ 1/4) :
+    t+2*((2+t)^2/9-t) ≤ 8/9 := by
+  nlinarith [mul_nonneg ht (show 0 ≤ 1-2*t by linarith)]
+
 end W32InteractingPoles
