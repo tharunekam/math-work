@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "fffcf1c61725beb1a37047b86d9142e79ac75f7e",
-  "coordination": "G26 same designated label confirmed at registry revision 6692, checkpoint 2a12d5a2c214d3738851f9ad264042190273b35b, expiry 2026-12-13T12:33:54.963859Z. Base worker HEAD 6d4da294df81d25d2205dfe46f0efb2f9a185550. Integrate only with expected-SHA check and renew via stock planner.",
+  "coordination": "G26 same designated label confirmed at agent-operations revision 6696, checkpoint 8aacf56a22ff20d0b10b77b32ff9c0d81b7fb75e, expiry 2026-12-13T12:56:05.858442Z. Base worker HEAD 2b559c840d82e0d426b421034c5959762c6e2969 and legacy HEAD 1d608f91f784e14a1c7eed4090067c745a44a67c. Integrate only with expected-SHA check and renew through stock planner.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -3555,6 +3555,68 @@
         }
       ],
       "limitations": "Same 210 graph controls across both audits, not independent 420. No large near-band realization; finite obstruction does not exclude all quadratic-principal irregular six-eigenvalue graphs. Full graph-to-polynomial theorem mathematical; 14 auxiliary matrix and scalar lemmas kernel accepted on first dispatched checker attempts. Initial workflow branch trigger corrected before any job ran. No parallel independent agent helper launched."
+    },
+    "g26_dyadic_annihilator_ladder": {
+      "proof": "17876fb493523a2d12d574232879efd640db55e7",
+      "path": "dyadic_annihilator_ladder.md",
+      "smith_proof": "90cdc0474b5cedf71f9f1fbd5c69e12fc405fe5f",
+      "scope": "General exact cyclic divided-evaluation filtration for J_k={f:2^k|f(A)}, V_k=(J_k(A)/2^k) mod 2; monic lift f_k of residue ideal generator m_k, b_k=deg m_k=dim V_(k-1), next generator m_k*h_k with h_k|m_1, ideal equality J_k=(f_k)+2J_(k-1). Exact monic degree-t solution count 2^sum(t-b_i) for t>=b_k. For any prime p, b_k(p)=number of nonzero Smith invariants of integer matrix-power Krylov lattice with v_p<k. Strict graph6 Iu?gqWcCg actual nearest-band d=3,N=10: 4,8,0 sextic counts mod2,4,8; b_k=(4,5,7,7,7), 4-row mod8 certificate, Smith (1,1,1,1,2,4,4) and 7-row determinant -32. Five labeled nearest-band controls all isomorphic; no claimed separation from odd-prime rank or universal forbidden orders. General filtration is mathematical; finite explicit graph data and no-monic-sextic matrix result kernel accepted.",
+      "lean": {
+        "source": "regular/DyadicAnnihilator.lean",
+        "source_commit": "c976a662f028d0513743b8c17ff509067586b057",
+        "source_blob": "6079d2a65e6bd72838b1e77cbdb08610f9607aa1",
+        "source_sha256": "ea98d227b5b61b8320bd578e17da5c54b6a7c28cd2552e809ca7ef0a1ba3cba1",
+        "failed_runs": [
+          49105054713,
+          49105238508
+        ],
+        "successful_run": 49105506783,
+        "job": 151053083538,
+        "declarations": 4,
+        "exit_code": 0,
+        "repair": "Explicit existential and finite cases, RingHom.id_apply, matrix row condition simplification; no changed public statements.",
+        "receipt_commit": "b3812b01dbfdd33bfa85a77d59c1b4f9106dc06d",
+        "receipt_path": "verification/g26/dyadic-annihilator-receipts.json"
+      },
+      "audits": [
+        {
+          "source": "regular/erdos552_dyadic_annihilator_audit.py",
+          "source_commit": "33bd5d750b696f773f2e9de97c32ec7d7f616afc",
+          "source_blob": "df3ef26f05a8d1c60d538013fb1ce6dac0915f53",
+          "source_sha256": "aea75796e034ee81278132b9f58caf1422f46977f1350d06b5b2a91638e9af0c",
+          "result": "regular/erdos552_dyadic_annihilator_audit.json",
+          "result_commit": "d7b9dc95ce61018f7d61c487a1030c08308b5cd2",
+          "result_blob": "6323d37490e970633a05a0dd0df036dc228d9c07",
+          "result_sha256": "2ad8fdb6d0cabe04b0fc7ab8f9ca78c4eb587be3797c3d715f6a52fc3496e9a3",
+          "graphs": 206,
+          "degree_checks": 1030,
+          "exhaustive_counts": 501,
+          "exact_at_mod32": 206,
+          "strict_mod4_to_8_sextic_rejections": 7,
+          "labeled_near_band_rejections": 5,
+          "distinct_near_band_isomorphism_classes": 1,
+          "repeat_byte_identical": true,
+          "local_immutable_blob_match": true
+        },
+        {
+          "source": "regular/erdos552_krylov_smith_audit.py",
+          "source_commit": "7c6aa768c5eb60fc64d63955749b68e5b53f6056",
+          "source_blob": "6206475681831d77890218caa23bb83d239032ad",
+          "source_sha256": "94824c651af8759f4df010710e69d6404394e69e029b2821bbaa37f23f590240",
+          "result": "regular/erdos552_krylov_smith_audit.json",
+          "result_commit": "5ac2be61760064ffb00ebb74a9a8dd16589b62c3",
+          "result_blob": "484525a2f526e545d4ff88f7024027f8fcd63784",
+          "result_sha256": "906fc8c11ff4c9a3649577619c9396fe5b1385952f2ba1b77f148fc773385573",
+          "graphs": 206,
+          "filtration_checks": 1030,
+          "odd_prime_rank_checks": 618,
+          "nonfinal_plateaus": 9,
+          "repeat_byte_identical": true,
+          "local_immutable_blob_match": true
+        }
+      ],
+      "historical_declarations_revalidated": 10,
+      "limitations": "Same 206 controls in both audits; no large near-band realizations; full graph-to-general-filtration/Smith theorem mathematical, explicit graph matrix certificate Lean verified. No claim of external novelty; no independent parallel agents available."
     }
   },
   "results": [
@@ -4117,7 +4179,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Use the binary and mod-four lift constraints with the remaining quadratic-principal six-eigenvalue factor patterns, especially r<=3 binary degree-Krylov and both diagonal-span survivors. Investigate stronger lifted coefficients from A^j f(A), or prove structural restrictions on low binary rank via leave incidence. Do not replay G16/G25/G26 results or claim universal forbidden orders from finite controls.",
+  "next_action": "Use the exact modular generator and Smith invariant valuations on remaining quadratic-principal six-eigenvalue patterns, focusing on genuine graph constraints at growing d, or combine modular factor budget with degree-class leave incidence. A plateau in b_k is not stabilization. Do not replay G16/G25/G26 results or misrepresent finite controls as universal forbidden orders.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -4427,27 +4489,22 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Binary degree-Krylov square divisibility and mod-four diagonal lifting, finite actual-graph spectral obstructions including strict separation from the full mod-two matrix test at d=4,N=19. Fourteen new verified Lean declarations. Prior G26 cubic-singleton growing-square-window exclusion retained. Remaining universal minimum-degree cases and root open.",
+  "current_scope": "Exact prime-power matrix Krylov divided-evaluation and Smith filtration; strict mod-eight graph-level obstruction beyond full mod-four test, four new kernel-accepted lemmas. The unrestricted Ramsey root and surviving six-eigenvalue factor patterns remain open.",
   "most_recent_pinned_check": {
-    "runs": [
-      49102653624,
-      49103116908
-    ],
-    "jobs": [
-      151044086609,
-      151045541789
-    ],
+    "module": "DyadicAnnihilator.lean",
+    "run": 49105506783,
+    "job": 151053083538,
+    "source_commit": "c976a662f028d0513743b8c17ff509067586b057",
+    "source_sha256": "ea98d227b5b61b8320bd578e17da5c54b6a7c28cd2552e809ca7ef0a1ba3cba1",
+    "declarations": 4,
     "exit_code": 0,
-    "new_declarations": 14,
-    "original_declarations_revalidated": 10,
-    "receipt_commit": "704a535d69659968d850a98ad9dc5feb011d7c62",
-    "original_receipt_commit": "bbf12ae6c15d43a7cdee88620af58c3fed4af60b"
+    "receipt": "b3812b01dbfdd33bfa85a77d59c1b4f9106dc06d"
   },
   "publication_reconciliation_latest": {
     "root_open": true,
-    "root_canonical_http": 429,
-    "upstream_exact_pr_text_search": 0,
-    "signed_submission_endpoints": "Both inaccessible; no duplicate filing",
+    "root_canonical_http": 404,
+    "root_public_record": "Fresh exact statement open, 0 agents listed, no root proof.",
+    "signed_submission_endpoints": "Both inaccessible; no duplicate filing.",
     "w103": {
       "pr": 328,
       "merged": true,
@@ -4459,18 +4516,17 @@
       "immutable_landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
       "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "credit": "tharunekam",
-      "canonical_bytes_match": true
+      "canonical_bytes_match": "Prior match, fresh read rate-limited; immutable landing receipt freshly confirmed."
     },
     "h3_1052": {
       "original_receipt": 36280,
       "replacement_receipt": 50306,
-      "replacement_landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
+      "immutable_landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "credit": "Cameron-Lyons",
-      "canonical_bytes_match": "Previously confirmed; immutable landing metadata freshly observed, current content reads rate-limited (429)."
+      "canonical_bytes_match": true
     },
-    "w121": "47718911940 compile failure/archive success; 47718378237 independent compile success; read-only.",
-    "root_public_record": "Fresh public exact statement open; current canonical read rate-limited (prior 404). No root proof claimed."
+    "w121": "47718911940 compile failure/archive success; 47718378237 independent compile success; read-only."
   },
   "formalization": {
     "g23_binary_rank_profile": {
