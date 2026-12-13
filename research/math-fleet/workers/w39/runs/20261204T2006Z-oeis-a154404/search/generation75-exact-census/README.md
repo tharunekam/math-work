@@ -1,0 +1,3 @@
+# Exact full consecutive census, generation 75
+
+The next 8,388,608 consecutive integers, through 50,014,365,491,200, have positive registered counts. Two pinned independent exhaustive sieves produced identical 176,169,194-byte count streams. The unique minimizer has 11 distinct odd-prime summands and 11 indexed triples, confirmed by independent complete trial division over all 1,715 eligible indexed pairs. No full conjecture proof or Lean result. Source and raw stream digests and commands are in RECEIPT.json. The initial combined direct invocation timed out; the first two complete shards were retained and the final two were run separately.
