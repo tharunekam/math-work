@@ -57,7 +57,9 @@ theorem strip_moment_lower (q : ℝ) (hq : 3 ≤ q) :
     div_nonneg (mul_nonneg (by linarith) (by linarith)) (by positivity)
   calc
     (1:ℝ)/36 ≤ 1/36+(q-3)*(14*q-9)/(36*q^2) := by linarith
-    _ = _ := by field_simp [ne_of_gt hq0] <;> ring
+    _ = _ := by
+      field_simp [ne_of_gt hq0]
+      ring
 
 theorem weighted_line_average {ι : Type*} [Fintype ι]
     (lam counts : ι → ℝ) (K : ℝ)
