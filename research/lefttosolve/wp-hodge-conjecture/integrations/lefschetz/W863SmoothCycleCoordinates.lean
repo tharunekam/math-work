@@ -37,22 +37,21 @@ theorem exists_smooth_cycle_coordinates
           if l = i then 1 else 0) := by
   obtain ⟨C, inside, cycles, smooth, hclass, hspan⟩ :=
     W863SmoothBasisCycles.exists_smooth_basis_cycles hX b
-  let bc : Module.Basis ι ℂ (Homology ℂ (TopCat.of X) j) :=
-    (qToCHomology_isBaseChange (TopCat.of X) j).basis b
-  let e := cohomologyEquivDualHomology ℂ (TopCat.of X) j
-  refine ⟨C, inside, cycles, fun i => e.symm (bc.coord i), smooth, hclass, hspan, ?_⟩
+  let f := fun i : ι => (Algebra.linearMap ℚ ℂ).comp (b.coord i)
+  refine ⟨C, inside, cycles,
+    fun i => W863DonorPeriods.ofFunctional (TopCat.of X) j (f i),
+    smooth, hclass, hspan, ?_⟩
   intro i l
-  have he : qToCHomology (TopCat.of X) j
-      (supportedClass j X (C l) (inside l) (cycles l)) = bc l := by
-    rw [hclass l]
-    exact ((qToCHomology_isBaseChange (TopCat.of X) j).basis_apply b l).symm
-  change e (e.symm (bc.coord i)) (qToCHomology (TopCat.of X) j
-    (supportedClass j X (C l) (inside l) (cycles l))) = _
-  rw [he]
   calc
-    e (e.symm (bc.coord i)) (bc l) = (bc.coord i) (bc l) :=
-      congrArg (fun f => f (bc l))
-        (e.apply_symm_apply (bc.coord i))
-    _ = if l = i then 1 else 0 := bc.repr_self_apply l i
+    cohomologyEquivDualHomology ℂ (TopCat.of X) j
+        (W863DonorPeriods.ofFunctional (TopCat.of X) j (f i))
+        (qToCHomology (TopCat.of X) j
+          (supportedClass j X (C l) (inside l) (cycles l))) =
+        f i (supportedClass j X (C l) (inside l) (cycles l)) :=
+      W863DonorPeriods.ofFunctional_apply (TopCat.of X) j (f i) _
+    _ = if l = i then 1 else 0 := by
+      rw [hclass l]
+      change algebraMap ℚ ℂ (b.repr (b l) i) = _
+      by_cases h : l = i <;> simp [b.repr_self_apply, h]
 
 end W863SmoothCycleCoordinates
