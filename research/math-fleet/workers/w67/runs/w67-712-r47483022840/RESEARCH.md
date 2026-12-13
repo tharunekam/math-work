@@ -1015,3 +1015,8 @@ Official run 49095233563, job 151020606701, failed at line 33 column 46: unreach
 ## December 13 full common-blocker geometric correction
 
 [Proof](computations/higher-rank-link-extension/occupancy-selected-clock-full-common-blocker-20261213.md), [replay](computations/higher-rank-link-extension/occupancy-selected-clock-full-common-blocker-20261213.js), [receipt](computations/higher-rank-link-extension/occupancy-selected-clock-full-common-blocker-20261213-receipt.json). Fresh exact replay: d(20,14) >= 999165554031112847251657030893/10^30 (gain 5639071752/10^30); d(19,14) >= 997680192473585119127662551635/10^30 (gain 40521719129/10^30). Uses all common blockers and J=2 division-free geometric correction; inherited repair numerator, fixed construction. Generation nine renewed through 2026-12-13T13:20:00Z at 6d3edd09c3f23d45d09d3387554c53a907567a69. Root IN_PROGRESS; no solution PR.
+
+
+## December 13 exact directed shared-blocker relative multiplier
+
+[Proof](computations/higher-rank-link-extension/occupancy-selected-clock-exact-relative-20261213.md), [replay](computations/higher-rank-link-extension/occupancy-selected-clock-exact-relative-20261213.js), [receipt](computations/higher-rank-link-extension/occupancy-selected-clock-exact-relative-20261213-receipt.json). All-rank directed cross inequality gives exact rational pair gain instead of finite geometric truncation; zero endpoints handled separately. d(20,14) >= 999165554031112861604290063654/10^30 (gain 14352633032761/10^30); d(19,14) >= 997680192473585146490794058897/10^30 (gain 27363131507262/10^30). Exact regression {"checks":33648,"strict":20349,"endpoints":36}. One replay, inherited repair numerator and fixed construction. Root IN_PROGRESS; no solution PR.
