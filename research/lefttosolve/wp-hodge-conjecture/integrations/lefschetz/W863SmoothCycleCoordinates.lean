@@ -37,7 +37,8 @@ theorem exists_smooth_cycle_coordinates
           if l = i then 1 else 0) := by
   obtain ⟨C, inside, cycles, smooth, hclass, hspan⟩ :=
     W863SmoothBasisCycles.exists_smooth_basis_cycles hX b
-  let bc := (qToCHomology_isBaseChange (TopCat.of X) j).basis b
+  let bc : Module.Basis ι ℂ (Homology ℂ (TopCat.of X) j) :=
+    (qToCHomology_isBaseChange (TopCat.of X) j).basis b
   let e := cohomologyEquivDualHomology ℂ (TopCat.of X) j
   refine ⟨C, inside, cycles, fun i => e.symm (bc.coord i), smooth, hclass, hspan, ?_⟩
   intro i l
@@ -50,7 +51,7 @@ theorem exists_smooth_cycle_coordinates
   rw [he]
   calc
     e (e.symm (bc.coord i)) (bc l) = (bc.coord i) (bc l) :=
-      congrArg (fun f : Module.Dual ℂ _ => f (bc l))
+      congrArg (fun f => f (bc l))
         (e.apply_symm_apply (bc.coord i))
     _ = if l = i then 1 else 0 := bc.repr_self_apply l i
 
