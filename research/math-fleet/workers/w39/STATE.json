@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261213t1513z",
+  "run_id": "w39-recovery-20261213t1606z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-13T15:29:44Z",
+  "updated_at": "2026-12-13T16:08:04Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 78,
-  "operations_claim_commit": "ae4bc648e86915cbb6c0985eb9956d3334eaa6c2",
+  "operations_generation": 79,
+  "operations_claim_commit": "f82fdc8426c44ef76464a92faa3073158cd34628",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Full target unresolved. Next untested consecutive integer 50014516486145. Independent exact certificate sweep provides a scalable positivity-only method; continue targeted counterexample search and independently audit common suffix maximal variance deduction.",
+  "next_action": "Full target unresolved. Next untested consecutive integer 50014516486145. Continue independently certified positivity sweep or targeted exact counterexample search; independently review inherited asymptotic inputs of exponential suffix lemma.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation78-certified-sweep/RECEIPT.json",
+  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation79-exponential-suffix/RECEIPT.json",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation78-common-suffix/README.md",
+  "theory_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation79-exponential-suffix/README.md",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -10010,5 +10010,43 @@
     ],
     "root_proved": false,
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation78-certified-sweep/RECEIPT.json"
+  },
+  "generation79_exponential_suffix": {
+    "generation": 79,
+    "run_id": "w39-recovery-20261213t1606z",
+    "parent": "6a70d973cc9830ccd26ee87d268af43213f81e55",
+    "claim_commit": "f82fdc8426c44ef76464a92faa3073158cd34628",
+    "planner_run": 49132061382,
+    "planner_job": 151137215429,
+    "planner_proposal_sha256": "dfe6dfe86d9813711392754fd656336b4fffa271cd9993da1b49701538a84626",
+    "scope": "Finite stopped exponential martingale lemma; independent audit of g78 finite drift and variance; conditional application to inherited prefix estimates",
+    "theorem": "failure <= K exp(-min(eta/(128 L), q0/16)) under g78 exact guards",
+    "regression": {
+      "scenarios": 16,
+      "guarded": 8,
+      "stress": 8,
+      "leaves": 10364,
+      "guarded_leaves": 5448,
+      "active_nodes": 1427,
+      "stopped_nodes": 356,
+      "drift_checks": 1427,
+      "variance_checks": 1427,
+      "increment_checks": 16116,
+      "polynomial_mgf_checks": 1427,
+      "stopped_telescoping_checks": 16116,
+      "crossing_families": 4580,
+      "guarded_crossings": 0,
+      "terminal_centering_checks": 31,
+      "zero_mass_nodes": 67
+    },
+    "root_proved": false,
+    "lean_checked": false,
+    "limitations": [
+      "Inherited analytical estimates not independently certified; finite lemma is written proof, not Lean.",
+      "Guard-failing stress cases exercise stopping only; no assertion of bound on those cases.",
+      "No unrestricted representation conclusion."
+    ],
+    "proof_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation79-exponential-suffix/README.md",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation79-exponential-suffix/RECEIPT.json"
   }
 }
