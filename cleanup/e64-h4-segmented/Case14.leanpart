@@ -1,0 +1,72 @@
+namespace W402.LongestPath.Fixed.BlockPlanData
+open W402.LongestPath
+open SimpleGraph
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem local14Chunk0 (j : Fin 16) :
+    localCheck (program 14 8 P14.packet.destination (P14.packet.read 14)) (p14.board 14) (p14.task (0 + j.val)) = true := by
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem local14Chunk1 (j : Fin 16) :
+    localCheck (program 14 8 P14.packet.destination (P14.packet.read 14)) (p14.board 14) (p14.task (16 + j.val)) = true := by
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem local14Chunk2 (j : Fin 10) :
+    localCheck (program 14 8 P14.packet.destination (P14.packet.read 14)) (p14.board 14) (p14.task (32 + j.val)) = true := by
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem local14 (i : Fin 42) :
+    localCheck (program 14 8 P14.packet.destination (P14.packet.read 14)) (p14.board 14) (p14.task i.val) = true := by
+  have ib := i.isLt
+  by_cases hc0_3 : i.val < 16
+  ·
+    have hj : i.val - 0 < 16 := by omega
+    have heq : 0 + (i.val - 0) = i.val := by omega
+    have h := local14Chunk0 ⟨i.val - 0, hj⟩
+    change localCheck (program 14 8 P14.packet.destination (P14.packet.read 14)) (p14.board 14) (p14.task (0 + (i.val - 0))) = true at h
+    rw [heq] at h
+    exact h
+  ·
+    by_cases hc1_3 : i.val < 32
+    ·
+      have hj : i.val - 16 < 16 := by omega
+      have heq : 16 + (i.val - 16) = i.val := by omega
+      have h := local14Chunk1 ⟨i.val - 16, hj⟩
+      change localCheck (program 14 8 P14.packet.destination (P14.packet.read 14)) (p14.board 14) (p14.task (16 + (i.val - 16))) = true at h
+      rw [heq] at h
+      exact h
+    ·
+      have hj : i.val - 32 < 10 := by omega
+      have heq : 32 + (i.val - 32) = i.val := by omega
+      have h := local14Chunk2 ⟨i.val - 32, hj⟩
+      change localCheck (program 14 8 P14.packet.destination (P14.packet.read 14)) (p14.board 14) (p14.task (32 + (i.val - 32))) = true at h
+      rw [heq] at h
+      exact h
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem schedule14 : p14.globalCheck = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem root14 : p14.board 14 p14.rootId = PackedBoard.pack (pathDiagram 14) := by decide +kernel
+
+theorem segmented_order14 {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {a b : V} (rules : Restrictions G a b)
+    (maximal : ∀ ys : List V, ys.Nodup → ys.IsChain G.Adj → ys.length ≤ 14) :
+    ¬ Nonempty (((PackedBoard.pack (pathDiagram 14)).diagram).Real G.Adj (fun v => G.degree v)) :=
+  p14.excludes G rules 14 P14.packet maximal local14 schedule14 root14
+
+end W402.LongestPath.Fixed.BlockPlanData
+
+#print axioms W402.LongestPath.Fixed.BlockPlanData.local14
+#print axioms W402.LongestPath.Fixed.BlockPlanData.schedule14
+#print axioms W402.LongestPath.Fixed.BlockPlanData.root14
+#print axioms W402.LongestPath.Fixed.BlockPlanData.segmented_order14
