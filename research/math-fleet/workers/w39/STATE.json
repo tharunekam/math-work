@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261213t0106z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-13T01:12:00Z",
+  "updated_at": "2026-12-13T01:14:39Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Continue full registered positivity or certified complete counterexample; review g67 exponential moment and maximum-envelope theory. Next untested contiguous integer 50014319353857. No universal claim from finite results.",
+  "next_action": "Continue full registered positivity or certified complete counterexample; review g67 exponential moment and maximum-envelope theory. Next untested contiguous integer 50014327742465. No universal claim from finite results.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation68-exact-census/RECEIPT.json",
+  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation68-exact-census/TAIL-RECEIPT.json",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -8287,5 +8287,103 @@
     "root_proved": false,
     "lean_checked": false,
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation68-exact-census/RECEIPT.json"
+  },
+  "generation68_exact_census_tail": {
+    "generation": 68,
+    "run_id": "w39-recovery-20261213t0106z",
+    "claim_commit": "bd2308c54a19eccb5ebb347c399790da3e8dd9e0",
+    "first_half_commit": "4e65ea3afb128bae5b2de3d8ac0f76d7d189756b",
+    "scope": "Exact finite indexed and distinct-prime census continuing the preceding two shards; no universal proof",
+    "lower": "50014319353857",
+    "upper": "50014327742464",
+    "count": 8388608,
+    "prior_endpoint": "50014319353856",
+    "cumulative_extension": 14327742464,
+    "minimum_distinct_prime_summands": 11,
+    "exact_min_indexed": 11,
+    "minimizer": "50014327048979",
+    "distinct_shifts": 1706,
+    "indexed_shifts": 1715,
+    "base_primes": 481237,
+    "distinct_prime_occurrences": 455445883,
+    "indexed_triples": 457847145,
+    "source_path": "../generation64-packed-count",
+    "source_commit": "0dd803218ef18e116160928b1f5d0352c1d7058a",
+    "source_blobs": {
+      "packed.cpp": "9e18880f80314a4e92e1e83491ebc600fffc3311",
+      "direct.cpp": "f06d5191bc6515f4cd9ca58f66910a86e83e32c5"
+    },
+    "sha256": {
+      "packed.cpp": "4394a27f8daf1aff03bbc92030009a1abd5287323cdcf44b26fbf10cf3664145",
+      "direct.cpp": "19c592394dc5f2d0950d6f4a5a7afe24a13da720bd2bfc5ea73bc992419152c4",
+      "shard2_packed_and_direct": "0ffeb35449e8f215298a288c17c72a6ecfd88c41bb3af8aa69cd1917f32b0736",
+      "shard3_packed_and_direct": "793bcdf40a051ef03fa97a175ceca9f84079e0591a09584c285ddfe180b8b535",
+      "tail_packed_concat": "19a94079d3832176f502397232d608f8a27e01b3e8f135805cd796f62f446805",
+      "tail_direct_concat": "19a94079d3832176f502397232d608f8a27e01b3e8f135805cd796f62f446805",
+      "all_four_packed_concat": "d898ee65c1be8f695d9f7bbbe0f71d87d98bc8c8e3c20ec05705052638b76982",
+      "all_four_direct_concat": "d898ee65c1be8f695d9f7bbbe0f71d87d98bc8c8e3c20ec05705052638b76982",
+      "audit_tail.py": "97c08d783a6754761084c6f869f926df8ed19017b8b0371a01925194f022534d",
+      "audit_tail.log": "44b581e5106dfd08ff79edf638b2c50dcfdc18ba8c3343bd4f408ebec4aa90a6"
+    },
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "commands": [
+      "g++ -O3 -std=c++20 -Wall -Wextra packed.cpp -o packed.exe",
+      "g++ -O3 -std=c++20 -Wall -Wextra direct.cpp -o direct.exe",
+      "for each START in 50014319353857, 50014323548161 run packed.exe START 4194304 and direct.exe START 4194304 in separate directories",
+      "cmp packed.tsv direct.tsv separately for both shards",
+      "sha256sum streams and ordered concatenations",
+      "python3 audit_tail.py | tee audit_tail.log"
+    ],
+    "shards": [
+      {
+        "lower": "50014319353857",
+        "upper": "50014323548160",
+        "count": 4194304,
+        "merged_groups": 415,
+        "merged_odd_cells": 978631322,
+        "direct_odd_cells": 3577741312,
+        "packed_blocks": 55902208,
+        "distinct_prime_occurrences": 227773155,
+        "indexed_triples": 228974955,
+        "packed_seconds": 6.83,
+        "direct_seconds": 32.7,
+        "minimum": 14,
+        "minimizer": "50014322322229"
+      },
+      {
+        "lower": "50014323548161",
+        "upper": "50014327742464",
+        "count": 4194304,
+        "merged_groups": 415,
+        "merged_odd_cells": 978631322,
+        "direct_odd_cells": 3577741312,
+        "packed_blocks": 55902208,
+        "distinct_prime_occurrences": 227672728,
+        "indexed_triples": 228872190,
+        "packed_seconds": 6.91,
+        "direct_seconds": 26.69,
+        "minimum": 11,
+        "minimizer": "50014327048979"
+      }
+    ],
+    "audit_divisions": 17457476,
+    "exit_status": "All four completed sieve runs exit 0; both independent stream comparisons exit 0; independent complete trial division audit confirms each minimum.",
+    "full_generation": {
+      "lower": "50014310965249",
+      "upper": "50014327742464",
+      "count": 16777216,
+      "minimum": 11,
+      "minimizer": "50014327048979",
+      "distinct_prime_occurrences": 910530430,
+      "indexed_triples": 915325462
+    },
+    "limitations": [
+      "Wrapper covering both shards timed out after shard2 completed; shard3 separately rerun and completed. No incomplete computation credited.",
+      "Raw streams not uploaded; reproducible sources and hashes are recorded.",
+      "No Lean proof or universal claim."
+    ],
+    "root_proved": false,
+    "lean_checked": false,
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation68-exact-census/TAIL-RECEIPT.json"
   }
 }
