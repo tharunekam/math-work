@@ -1035,3 +1035,8 @@ Official run 49106098679, job 151054940813, failed with `linter.unusedVariables`
 ## December 13 second-order relative pair product
 
 [Proof](computations/higher-rank-link-extension/occupancy-selected-clock-second-relative-20261213.md), [replay](computations/higher-rank-link-extension/occupancy-selected-clock-second-relative-20261213.js), [receipt](computations/higher-rank-link-extension/occupancy-selected-clock-second-relative-20261213-receipt.json). Nonnegative binomial expansion retains within-group quadratic and cross-group terms of the conditional Harris product. All ranks and multiplicities; d(20,14) >= 999165554031112861604291497983/10^30 (gain 1434329/10^30); d(19,14) >= 997680192473585146490810069343/10^30 (gain 16010446/10^30). One confirmed exact replay, 2500 rational regression checks (2385 positive corrections), inherited repair numerator, fixed construction. Exact-relative repair request preserved; no new native credit. Root IN_PROGRESS.
+
+
+## December 13 exact-relative repair native success and second-order candidate
+
+[Authenticated receipt](verification/receipts/hosted-49111130905-exact-relative-repair-success-20261213.json): run 49111130905, job 151070921517, artifact 16675575309. Downloaded ZIP, nested archive, olean, request Git hash and directly retrieved historical/current source Git/SHA-256 independently checked; all match. Both exits zero, diagnostics empty, five clean named audits. Nine designated historical job logs freshly retrieved, original failure outcomes preserved. [New arithmetic request](verification/requests/occupancy-selected-clock-second-relative-20261213.json) pins six candidate declarations, no additional kernel credit until checked. Root IN_PROGRESS, no upstream solution PR.
