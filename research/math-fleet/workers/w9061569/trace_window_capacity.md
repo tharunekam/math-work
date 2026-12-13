@@ -8,7 +8,7 @@ Fix j>=0, eta in {0,1}. Consider any simple C4-free graph of minimum degree at l
  N=(d+j)^2+floor((d+j)/2)+eta.
 Let A be adjacency, Q=J+dI-A^2, alpha=mean(deg-d), rho=tr(A^3)/(Nd), sigma=2j+3/2. Then uniformly as d grows,
  (tr(Q^2)-tr(AQ))/(Nd) >= 1/4-O_j(d^(-1/2)).       (1)
-For regular original graphs the lower bound improves to sigma-1-o(1).
+For d-regular original graphs the lower bound improves to sigma-1-o(1).
 The finite form below supplies explicit error constants. Neither conclusion assumes a regular leave, a finite number of adjacency eigenvalues, or equal multiplicities.
 
 Remove one principal adjacency eigenvalue. For each remaining eigenvalue mu, counted with multiplicity, write g=d-mu^2 and D(mu)=g^2-mu*g. For any fixed real gamma<1/4, let r_gamma count those with D(mu)>gamma*d. Then
@@ -16,13 +16,13 @@ Remove one principal adjacency eigenvalue. For each remaining eigenvalue mu, cou
 In particular at gamma=0 the good spectrum consists exactly of the union of two real intervals
  [ (sqrt(4d+1)-1)/2, sqrt(d) ] and
  [ -(sqrt(4d+1)+1)/2, -sqrt(d) ] .
-At least (1/(4 sigma^2)-o(1))*d nonprincipal roots lie outside this window, with no integrality or algebraic-factor condition. At the nearest bands the coefficient is 1/9. In regular graphs replace 1/4 in (2) by sigma-1.
+At least (1/(4 sigma^2)-o(1))*d nonprincipal roots lie outside this window, with no integrality or algebraic-factor condition. At the nearest bands the coefficient is 1/9. In d-regular graphs replace 1/4 in (2) by sigma-1.
 
 For any fixed finite list of factors X^2-t_i X+B_i-d, with fixed real traces t_i and offsets B_i, let r count nonprincipal eigenvalues outside the union of their roots.
 * If all t_i belong to [-1,0], liminf r/d >= 1/(4 sigma^2).
 * More generally if all t_i^2+t_i<=gamma<1/4, the lower bound is (1/4-gamma)/sigma^2. For example [-6/5,1/5] gives 1/(100 sigma^2).
 * If all t_i<=-1, liminf r/d >= 1/(2 sigma^2), including at every higher fixed offset.
-* For a regular graph the first two bullets improve by replacing 1/4 with sigma-1.
+* For a d-regular graph the first two bullets improve by replacing 1/4 with sigma-1.
 
 These are necessary spectral multiplicity bounds. In particular they do not establish nonexistence of unrestricted Ramsey witnesses.
 
@@ -75,7 +75,7 @@ Finally (3) equals 1/2-2x+rho+(c-2alpha)/d. Since
 we obtain the exact finite bound
  (tr(Q^2)-tr(AQ))/(Nd) >= 1/4-F_j/sqrt(d)-G_j/d,
  F_j=2K+M, G_j=3C+6U+16U(1+U)K^2.
-For j=0, replace G_0 by 9 since (5) has no bad class, and F_0=12. For example the normalized gap is strictly greater than 1/8 for nearest-band d>=10000, since 12/100+9/10000<1/8. These conservative constants are not a universal forbidden-order threshold. For regular graphs (3) gives >=sigma-1-C/d immediately.
+For j=0, replace G_0 by 9 since (5) has no bad class, and F_0=12. For example the normalized gap is strictly greater than 1/8 for nearest-band d>=10000, since 12/100+9/10000<1/8. These conservative constants are not a universal forbidden-order threshold. For d-regular graphs (3) gives >=sigma-1-C/d immediately.
 
 Equality in the limiting lower bound 1/4 forces x=1/2, p=1/2, rho=3/4. Indeed the errors tend to zero, p>=x, and p*(1+2x-p)>=x+x^2 with equality at x=1/2 only when p=1/2. Since the bad class vanishes and all low u<=j, the degree distribution concentrates equally on u=j and u=j+1. Equation (6) and q_i<=d+U force rho_H->1/2. Equality in the cross capacity forces all but o(Nd) cross edges to be triangle edges, and the low-class triangle count is asymptotically exactly its cross degree. Thus asymptotically no triangle edge is low-low; all cross triangle edges must be in HHL triangles. The high-high edge count is (1/8+o(1))Nd by mixing, exactly the number consumed by HHL triangles, so HHH triangles also have negligible count. This is a necessary equality profile, not a construction or exclusion.
 
@@ -86,7 +86,7 @@ The centered norm above and min-max for A^2 show every nonprincipal eigenvalue m
 Also |g|<= (sigma+o(1))*d and |mu*g|=O_j(d^(3/2)), so each D(mu)<= (sigma^2+o(1))*d^2.
 Along a subsequence where r_gamma/d has finite limit R, r_gamma/N->0. The good roots contribute at most gamma*d*(N-1-r_gamma) and the bad roots at most (sigma^2+o(1))*r_gamma*d^2. Divide by Nd and use (1) to get 1/4<=gamma+sigma^2 R, proving (2). If the liminf is infinite nothing is needed. The window at gamma=0 follows by factoring D=g(g-mu); for positive mu it says 0<=g<=mu, for negative mu it says mu<=g<=0. At mu=0 and d>0 D=d^2>0.
 
-For roots of fixed factors, g=B-t*mu and mu^2/d->1 uniformly; D(mu)/d->t^2+t. Replace gamma by gamma+o(1) in the preceding proof. The whole interval [-6/5,1/5] obeys t^2+t<=6/25<1/4. In regular graphs use the stronger gap from (3).
+For roots of fixed factors, g=B-t*mu and mu^2/d->1 uniformly; D(mu)/d->t^2+t. Replace gamma by gamma+o(1) in the preceding proof. The whole interval [-6/5,1/5] obeys t^2+t<=6/25<1/4. In d-regular graphs use the stronger gap from (3).
 
 For the all-t<=-1 family, suppose r/d remains bounded and pass to limits of alpha,rho, and factor multiplicity fractions (identical factors deduplicated; distinct fixed factors have disjoint roots for large d). The normalized trace tr(AQ)/(Nd)=1-rho+o(1) equals the weighted mean of -t plus o(1), since r=O(d) contributes o(Nd) to the mixed trace. As -t>=1 and rho>=0, rho->0 and all positive mass has t=-1. Section 3 forces alpha_limit<=j: for x>0 its rho bound has strictly positive limit. Hence tr(Q^2)/(Nd)>=3/2-o(1), whereas distinguished roots contribute 1+o(1) in this normalization. The exceptional squared energy is at most (sigma^2+o(1))*r*d^2, giving liminf r/d>=1/(2 sigma^2).
 
