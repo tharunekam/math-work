@@ -195,7 +195,7 @@ private theorem extendKnown_safe (real : PackedBoard → Prop) (board : Nat → 
       · exact safe j old
       · have eq : i = j := by
           by_contra neq
-          simp [Nat.testBit_two_pow,neq,Ne.symm neq] at new
+          simp [neq] at new
         subst j
         exact closed i (by simp)
     · exact fun j hj => closed j (List.mem_cons_of_mem _ hj)
