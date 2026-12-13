@@ -1085,3 +1085,8 @@ Official run 49124233885 job 151112226909 failed on Lean 4.33.1: unused simp arg
 ## December 13 explicit global dyadic residual replay candidate
 
 [Proof and scope](computations/higher-rank-link-extension/occupancy-selected-clock-global-residual-20261213.md), [replay](computations/higher-rank-link-extension/occupancy-selected-clock-global-residual-20261213.js). Exact residual-position regression {"words":29524,"profiles":220,"matched":29448,"unmatched":76}. Enumerate actual residual parents, reconcile each active reverse-incidence type, form global pairs, group by two parent types and actual intersection. Directed numerical replay pending; no new bound or native credit yet. Root IN_PROGRESS.
+
+
+## December 13 global residual pairing exact density replay
+
+[Receipt](computations/higher-rank-link-extension/occupancy-selected-clock-global-residual-20261213-receipt.json). d(20,14) >= 9991655540311128627976232366714786475470/10^40 (gain 180423888/10^40 over predecessor floor; 18638 active residual parents, 9319 new pairs, 2483 nontrivial groups, 126 positive directed interval-group corrections); d(19,14) >= 9976801924735851501699581622695635286442/10^40 (gain 160400121532151491158/10^40 over predecessor floor; 11016 active residual parents, 5508 new pairs, 1824 nontrivial groups, 939 positive directed interval-group corrections). One full directed replay; per-type residual masses, all pair masses, prior five-node counts, exact numerator differences and floor checks passed. Earlier dyadic pairs and repair numerator unchanged; the full probabilistic construction is not Lean-formalized. Root IN_PROGRESS.
