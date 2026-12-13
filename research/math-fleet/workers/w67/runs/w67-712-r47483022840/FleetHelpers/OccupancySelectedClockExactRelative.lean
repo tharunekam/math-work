@@ -17,7 +17,7 @@ theorem geo_identity (s : ℚ) (n : ℕ) :
             s * ((1-s) + (1-s) * geo s n) := by ring
         _ = _ := by rw [ih]; ring
 
-theorem geo_upper (C : ℚ) (hC : 0 ≤ C) (h1 : C ≤ 1) (n : ℕ) :
+theorem geo_upper (C : ℚ) (_hC : 0 ≤ C) (h1 : C ≤ 1) (n : ℕ) :
     C * geo (1-C) n ≤ 1-C := by
   have hp : 0 ≤ (1-C)^n := pow_nonneg (sub_nonneg.mpr h1) _
   calc

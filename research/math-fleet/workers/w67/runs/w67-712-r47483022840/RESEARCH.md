@@ -1025,3 +1025,8 @@ Official run 49095233563, job 151020606701, failed at line 33 column 46: unreach
 ## December 13 first-unequal repair native success and exact-relative arithmetic request
 
 [Authenticated receipt](verification/receipts/hosted-49100448801-first-unequal-repair-success-20261213.json): official run 49100448801, job 151037099017, artifact 16669569766. Actual ZIP/API/upload digest, nested archive, olean, archived request Git identity, source SHA256 and Git blob independently matched. Six exact clean named audits, zero compiler/audit exits, no diagnostics. Nine historical job logs retrieved and five repaired source identities checked; no fresh historical core recount. [New request](verification/requests/occupancy-selected-clock-exact-relative-20261213.json) pins five arithmetic declarations. No additional kernel credit until native checked; root IN_PROGRESS.
+
+
+## December 13 exact-relative native unused-binder repair
+
+Official run 49106098679, job 151054940813, failed with `linter.unusedVariables` at line 20 column 27 in `geo_upper` under `warningAsError=true`. Rename `hC` to `_hC` (same proposition, unused assumption retained), leaving all five theorem types and checker settings unchanged. [Failure receipt](verification/receipts/hosted-49106098679-exact-relative-failure-20261213.json) records the real log and API/upload digest agreement, not independent ZIP authentication. [Repair request](verification/requests/occupancy-selected-clock-exact-relative-repair-20261213.json) pins the corrected source and original five exports; zero new kernel credit. Generation nine renewed through 14:20 UTC at 3b82417569ac41358d5577a12272c5f3fbfb6a3e. Root IN_PROGRESS.
