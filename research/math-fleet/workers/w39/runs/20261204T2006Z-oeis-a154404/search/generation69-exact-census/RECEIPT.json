@@ -1,0 +1,70 @@
+{
+  "generation": 69,
+  "run_id": "w39-recovery-20261213t0307z",
+  "claim_commit": "94db4727b67ad7bc6db5062b15ab3ad49f63d631",
+  "planner_run": 49059898144,
+  "planner_job": 150908745984,
+  "planner_proposal_sha256": "2b4431aa05e52f9918489527f16f936c3f622aa3882c89f56d035ea1f7cb832e",
+  "planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+  "source_parent": "8cde27bd08f5c92506c22291f3d31db1b57405ad",
+  "scope": "Full finite contiguous exact indexed and distinct-prime census; not universal",
+  "lower": "50014327742465",
+  "upper": "50014331936768",
+  "count": 4194304,
+  "prior_endpoint": "50014327742464",
+  "cumulative_extension": 14331936768,
+  "minimum_distinct_prime_summands": 11,
+  "exact_min_indexed": 11,
+  "unique_minimizer": "50014331335669",
+  "distinct_shifts": 1706,
+  "indexed_shifts": 1715,
+  "base_primes": 481237,
+  "distinct_prime_occurrences": 227563192,
+  "indexed_triples": 228759583,
+  "merged_groups": 415,
+  "merged_odd_cells": 978631322,
+  "direct_odd_cells": 3577741312,
+  "packed_blocks": 55902208,
+  "trial_divisions": 8533171,
+  "source_path": "../generation64-packed-count",
+  "source_blobs": {
+    "packed.cpp": "9e18880f80314a4e92e1e83491ebc600fffc3311",
+    "direct.cpp": "f06d5191bc6515f4cd9ca58f66910a86e83e32c5"
+  },
+  "sha256": {
+    "packed.cpp": "4394a27f8daf1aff03bbc92030009a1abd5287323cdcf44b26fbf10cf3664145",
+    "direct.cpp": "19c592394dc5f2d0950d6f4a5a7afe24a13da720bd2bfc5ea73bc992419152c4",
+    "packed.tsv": "32d8da2df06969db62914ce69202da08f5c46fa6987b532816bdc16a423ec436",
+    "direct.tsv": "32d8da2df06969db62914ce69202da08f5c46fa6987b532816bdc16a423ec436",
+    "audit_min.py": "e8129631ebcdafe677971a80a33ba4e931b81cd54b897c851035380242a78250",
+    "packed.log": "af54571a98dbd87bfeab580c793b115c11fe3806dff9265fa6669e780817f03f",
+    "direct.log": "37090a62241aebeeb92695902f8dbb93beb16ed2830ec58a6788b58f5122c87a",
+    "audit.log": "22a48952088547d8ef63caa3ab2409fc1edae538a9065360f18986d0b1d05dc1"
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "commands": [
+    "g++ -O3 -std=c++20 -Wall -Wextra packed.cpp -o packed.exe",
+    "g++ -O3 -std=c++20 -Wall -Wextra direct.cpp -o direct.exe",
+    "./packed.exe 50014327742465 4194304 > packed.log",
+    "./direct.exe 50014327742465 4194304 > direct.log",
+    "cmp packed.tsv direct.tsv",
+    "sha256sum packed.tsv direct.tsv",
+    "python3 audit_min.py 50014331335669 > audit.log"
+  ],
+  "runtime_seconds": {
+    "packed": 7.52,
+    "direct": 30.54
+  },
+  "exit_status": "All compilations, both completed runs, byte comparison and independent trial audit succeeded",
+  "limitations": [
+    "Raw TSV streams reproducible; not uploaded.",
+    "No Lean check or universal proof."
+  ],
+  "root_proved": false,
+  "lean_checked": false,
+  "logs": {
+    "packed": "interval 50014327742465 50014331936768 N 4194304 fib 66 cat 26 shifts 1706 pairs 1715 base_primes 481237 merged_groups 415 odd_cells 978631322 packed_blocks 55902208 occurrences 227563192 indexed 228759583 min_distinct 11 min_indexed 11\nmin 50014331335669 11 11\n",
+    "direct": "interval 50014327742465 50014331936768 N 4194304 fib 66 cat 26 shifts 1706 pairs 1715 base_primes 481237 shift_cells 3577741312 occurrences 227563192 indexed 228759583 min_distinct 11 min_indexed 11\nmin 50014331335669 11 11\n",
+    "trial_audit": "n 50014331335669 eligible_pairs 1715 distinct_residuals 1706 base_primes 481237 trial_divisions 8533171 distinct_prime_summands 11 indexed_triples 11\n5 15 50014321640819\n12 2 50014331335523\n21 22 49922848761083\n23 1 50014331307011\n24 9 50014331284439\n24 19 50012564026111\n37 7 50014307177423\n38 7 50014292247071\n48 19 50007756545503\n60 18 48465844941049\n60 23 48123262966099\n"
+  }
+}
