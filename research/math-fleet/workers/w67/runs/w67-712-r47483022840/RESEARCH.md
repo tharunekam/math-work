@@ -1137,3 +1137,8 @@ Official run 49148578607 failed under Lean 4.33.1, line 31 unnecessarySeqFocus. 
 
 
 [Authenticated weighted smoothing repair](verification/receipts/hosted-49154936142-weighted-smoothing-repair-success-20261213.json): official successful run 49154936142, actual downloaded ZIP, nested tar, olean, archived request, live and historical source Git blob and independent source SHA256 all match. Compiler/audit exits zero and three clean named audits. Mixed gap-one native candidate official run 49155403456 remains in progress at last observation; active request preserved. Full analytic construction and exact root remain IN_PROGRESS.
+
+
+## December 13 mixed-occupancy first-order beta correction
+
+[Proof](computations/higher-rank-link-extension/occupancy-recursive-mixed-beta-correction-20261213.md), [replay](computations/higher-rank-link-extension/occupancy-recursive-mixed-beta-correction-20261213.js), [receipt](computations/higher-rank-link-extension/occupancy-recursive-mixed-beta-correction-20261213-receipt.json). Strict first-order binomial correction to the previous beta integral lower estimator at fixed fibre counts. {"integrals":231,"strictCorrections":210,"rows":19,"positiveSupportCorrections":1289}; all predecessor floors reproduced. [Authenticated native mixed gap-one success](verification/receipts/hosted-49155403456-recursive-mixed-gap-one-success-20261213.json), three named audits, actual ZIP/nested object/source/request hashes matched, exits zero. Generation nine renewed through 2026-12-13T22:20:00Z. Root IN_PROGRESS; no PR.
