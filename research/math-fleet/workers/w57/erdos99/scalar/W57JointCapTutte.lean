@@ -1,0 +1,66 @@
+import Mathlib
+
+/-! Abstract scalar interfaces for JOINT-CAP-TUTTE-BUDGET.md.
+All geometric and matching estimates are explicit assumptions here.
+These declarations do not assert the Erdős 99 root. -/
+
+namespace W57.JointCapTutte
+
+theorem joint_budget {n m b Q S U h c eps : ℝ}
+    (hQ : 0 ≤ Q) (hh : 0 ≤ h) (hb : 0 ≤ b)
+    (hcount : n - 3 * m ≤ 3 * b + Q * S)
+    (habs : 6 * h ≤ Q * c * eps)
+    (harea : c * eps * b + 2 * h * S ≤ U) :
+    2 * h * (n - 3 * m) ≤ Q * U := by
+  calc
+    2 * h * (n - 3 * m) ≤ 2 * h * (3 * b + Q * S) :=
+      mul_le_mul_of_nonneg_left hcount (by positivity)
+    _ = 6 * h * b + Q * (2 * h * S) := by ring
+    _ ≤ (Q * c * eps) * b + Q * (2 * h * S) :=
+      add_le_add_right (mul_le_mul_of_nonneg_right habs hb) _
+    _ = Q * (c * eps * b + 2 * h * S) := by ring
+    _ ≤ Q * U := mul_le_mul_of_nonneg_left harea hQ
+
+theorem cap_square_lower {x : ℝ}
+    (hx : x ≤ ((1001 : ℝ) / 1000) ^ 2) :
+    16 * ((143 : ℝ) / 1000) ^ 2 * x < 4 / 3 - x := by
+  linarith
+
+theorem absorption_constant :
+    (6 : ℝ) * (143 / 1000) < (200 / 14) * (17 / 270) := by
+  norm_num
+
+theorem explicit_ratios {D r : ℝ} (hD : 240000 ≤ D) (hr : r ≤ 1) :
+    (1000 / 2002 : ℝ) * (1 + r / D) < 1 / 2 ∧
+    (100 / 143 : ℝ) * (1 + r / D) < 7 / 10 ∧
+    (1000 / 1287 : ℝ) * (1 + r / D) < 11 / 14 ∧
+    (120 / 143 : ℝ) * (1 + r / D) < 16 / 19 := by
+  have hDp : 0 < D := by linarith
+  have ht : r / D ≤ (1 : ℝ) / 240000 := by
+    apply (div_le_iff₀ hDp).2
+    linarith
+  exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+
+theorem disk_shortening_polynomial {D a r : ℝ}
+    (hD : 240000 ≤ D) (ha : (99 : ℝ) / 40 ≤ a)
+    (hr : 4 * r ≤ (231 : ℝ) / 100) (hr2 : 4 * r ^ 2 ≤ 4 / 3) :
+    (D + 2 * r) ^ 2 < (D - 3 / 40) ^ 2 * (1 + a / D) := by
+  have hDp : 0 < D := by linarith
+  have hc : (3 : ℝ) / 200 ≤ 99 / 40 - 2 * (3 / 40) - 4 * r := by linarith
+  have hmain := mul_le_mul_of_nonneg_right hc (le_of_lt hDp)
+  have hsmall : 0 ≤ ((3 : ℝ) / 40) ^ 2 * (99 / 40) / D := by positivity
+  have hexpand :
+      (D - 3 / 40) ^ 2 * (1 + (99 / 40 : ℝ) / D) - (D + 2 * r) ^ 2 =
+        (99 / 40 - 2 * (3 / 40) - 4 * r) * D +
+          ((3 : ℝ) / 40) ^ 2 - 2 * (3 / 40) * (99 / 40) +
+          ((3 : ℝ) / 40) ^ 2 * (99 / 40) / D - 4 * r ^ 2 := by
+    field_simp [ne_of_gt hDp] <;> ring
+  have hstrict : (D + 2 * r) ^ 2 <
+      (D - 3 / 40) ^ 2 * (1 + (99 / 40 : ℝ) / D) := by
+    linarith
+  have hmono : (1 + (99 / 40 : ℝ) / D) ≤ 1 + a / D :=
+    add_le_add_left (div_le_div_of_nonneg_right ha (le_of_lt hDp)) 1
+  exact lt_of_lt_of_le hstrict
+    (mul_le_mul_of_nonneg_left hmono (sq_nonneg (D - 3 / 40)))
+
+end W57.JointCapTutte
