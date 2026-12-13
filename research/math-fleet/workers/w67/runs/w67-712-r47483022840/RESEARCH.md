@@ -1060,3 +1060,8 @@ Official run 49106098679, job 151054940813, failed with `linter.unusedVariables`
 ## December 13 endpoint relative exact density replay
 
 [Receipt](computations/higher-rank-link-extension/occupancy-selected-clock-endpoint-relative-20261213-receipt.json). d(20,14) >= 999165554031112862797623236671/10^30 (gain 1193330990847/10^30); d(19,14) >= 997680192473585150153918150116/10^30 (gain 3663105860097/10^30). One confirmed exact directed replay, same dyadic pairs and original repair numerator. Exact saving differences and floor assertions independently rechecked. Root IN_PROGRESS.
+
+
+## December 13 endpoint derivative candidate and historical verification recheck
+
+[Request](verification/requests/occupancy-selected-clock-endpoint-relative-20261213.json) pins six candidate declarations, including the scaled derivative and its nonpositivity, plus both rational gains. No native credit until checked. [Historical job recheck](verification/receipts/hosted-historical-recheck-endpoint-20261213.json) records nine fetched failed job logs, three historical failing/current source pairs, four further live source identities, and the prior second-relative success. Prior artifact not redownloaded; no core coverage recount. Root IN_PROGRESS.
