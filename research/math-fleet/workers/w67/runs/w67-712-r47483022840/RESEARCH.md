@@ -1116,3 +1116,8 @@ Official run 49124233885 job 151112226909 failed on Lean 4.33.1: unused simp arg
 [Historical four-ZIP reauthentication](verification/receipts/hosted-historical-four-zip-recheck-20261213.json): actual downloaded artifact hashes matched; 42/42, 7/13, 15/96 and 9/39 module/audit counts recovered; all overall workflows failed; four historical failed/current source pairs checked, nine job logs retrieved. No full deduplicated core union claimed.
 
 [Authenticated recursive-completion bridge success](verification/receipts/hosted-49142915475-recursive-monochromatic-success-20261213.json): actual downloaded artifact, six named clean audits, both exits zero, ZIP/nested/olean/request/source pins independently matched. Twelve authenticated named helper audits in this continuation; full analytic construction and root not formalized.
+
+
+## December 13 arbitrary-weight recursive smoothing
+
+[Proof](computations/higher-rank-link-extension/occupancy-recursive-weighted-smoothing-20261213.md), [replay](computations/higher-rank-link-extension/occupancy-recursive-weighted-smoothing-20261213.js), [receipt](computations/higher-rank-link-extension/occupancy-recursive-weighted-smoothing-20261213-receipt.json). Strict pair smoothing proves uniform weights uniquely maximize the completed symmetric distinct-label estimator at fixed q, every r>=3; combine with the pinned gap-one q optimizer. Exact regression {"vectors":5497,"pairs":197930,"strict":178783,"uniform":5497,"secants":7200,"elementary":395860}. Three scalar native candidates, no kernel credit yet. Generation nine renewed through 2026-12-13T20:20:00Z at cf30dbc1be44c48dc9014b0be8b4e68a340732d8. Root IN_PROGRESS; no solution PR.
