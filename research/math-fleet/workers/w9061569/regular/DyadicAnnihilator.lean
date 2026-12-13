@@ -52,7 +52,8 @@ theorem dyadic_graph_data :
     (∃ i : Fin 10, (∑ j : Fin 10, dyadicAdjNat i j) = 3) ∧
     (∀ i j : Fin 10, i ≠ j → (∑ k : Fin 10, dyadicAdjNat i k * dyadicAdjNat k j) ≤ 1) := by
   refine ⟨?_, ?_, ?_, ⟨0, ?_⟩, ?_⟩
-  · decide
+  · intro i j
+    constructor <;> fin_cases i <;> fin_cases j <;> decide
   · decide
   · decide
   · decide
