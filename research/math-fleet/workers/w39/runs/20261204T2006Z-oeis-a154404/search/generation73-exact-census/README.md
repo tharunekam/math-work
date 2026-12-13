@@ -1,0 +1,7 @@
+# W39 generation 73 — new consecutive interval census
+
+The exact registered indexed inventory uses s>=2, t>=1 and odd primes. At the actual resumed head 430f7a5a772f793ebaa89268dee231649e9797f2 the contiguous frontier was 50,014,340,325,376. The unchanged g64 packed and independent direct segmented-sieve algorithms (source SHA-256 checked before compiling) have now checked every integer from 50,014,340,325,377 to 50,014,348,713,984 inclusive. The packed and four concatenated direct streams are byte-identical (8,388,608 lines), with 455,047,312 distinct prime-summand occurrences and 457,441,679 indexed triples. Both exact minima are thirteen, attained uniquely at 50,014,346,338,519. The independent Python trial-division audit checks all 1,715 eligible indexed pairs at this minimizer, using 8,248,207 divisions; all thirteen witnesses are recorded. No zero was found.
+
+Use the two unchanged C++ files in [generation64-packed-count](../generation64-packed-count), the commands and SHA-256 hashes in RECEIPT.json, and audit_min.py. The raw streams are not committed. Each direct shard was executed separately under the available timeout. The initial streaming-session wrapper was unsupported; no incomplete run is counted. The global minimum of three in earlier work is unchanged. This is finite computational evidence, not Lean verification or a solution of the full conjecture.
+
+Ownership: generation 73 claim b631decbe059d5c23376dcce909fa2273b1380ba; original planner run https://github.com/tharunekam/math-work/actions/runs/49097026189 .
