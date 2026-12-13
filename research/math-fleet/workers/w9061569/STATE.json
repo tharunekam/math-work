@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "fffcf1c61725beb1a37047b86d9142e79ac75f7e",
-  "coordination": "G26 live at registry revision 6687, checkpoint 71e27f243d02b751864b7c778c214c803ece7de2, expiry 2026-12-13T11:21:03.339501Z. Worker HEAD 86deb667b57b95e494ffcebaf09c27dc6ae5e4de verified unchanged. Integrate verification branch only with expected SHA check and renew via stock planner.",
+  "coordination": "G26 live, same designated label; stock renewal from 482989dc6e64cd4803171a061dac09eabb9d32c7 recorded at registry revision 6688 expiring 2026-12-13T12:26:12.054548Z. Worker HEAD expected 4b98f87eb9a95521ef660b6e1f40832e426583f5; integrate verification branch only with expected-SHA check then renew via stock planner.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -3450,6 +3450,36 @@
       "w103": "PR328 merged 782b736876a7225e42bebd727248993e8b4a4c8a; keep attribution and dependent intake.",
       "w121": "47718911940 compilation failed / archive success; 47718378237 compilation success. Read-only.",
       "signed_api": "Two signed receipt URLs inaccessible through web. No duplicate filing."
+    },
+    "g26_cubic_singleton_window": {
+      "proof_commit": "593dfdb67efa86c2c1ba66ed954143ba7030c87f",
+      "scope": "At both nearest bands N=d²+floor(d/2)+eta, exclude cubic+singleton sector for d=h²+ell, 16ell²<=h uniformly with h→infinity. Odd h permits r=o(h) residual; even h requires r=1 exactly other conjugate of quadratic principal. For fixed ell this includes preceding result. No arbitrary graph/root nonexistence.",
+      "source_commit": "4b62c278b1166be306e3f683b35d038e7b5d4a40",
+      "module": "CubicSingletonWindow.lean",
+      "source_blob": "91607d8b6e4ea1f698130c33f64cbe91fec10b57",
+      "source_sha256": "dddd5a6e818ee8b846403706285f18b188252a4700b7404ea99613c39d481f95",
+      "run_id": 49101373328,
+      "job_id": 151040028627,
+      "exit_code": 0,
+      "decls": 7,
+      "receipt_commit": "f7c43dd5a18d12cb27d58217816ba5304a635f3b",
+      "audit_source_commit": "23d5950f0a34ee6e791f18ff8761bb5d4d8a9a99",
+      "audit_result_commit": "a06cde76b03d51ededa7bbde4e4c3be892133c19",
+      "audit_source_blob": "04940c486661d6a76c5a86a29be6d402a6332a0a",
+      "audit_result_blob": "037733d4ccd3994497a9d1ae24851a8d137bc973",
+      "audit_source_sha256": "61e0ad6e1ac4b5a2aa3aaa6d9bba404ab937632b9bb8ef8bfd75bfb59bbb6d54",
+      "audit_result_sha256": "4bd8f82d73955b8b8508c5fec40e3c00aa55c3c1a92fe79620d1391f332d2060",
+      "audit": {
+        "symbolic_identities": 3,
+        "trace_rounding_controls": 942950,
+        "odd_rounding_controls": 942880,
+        "even_rounding_and_growth_controls": 943020,
+        "maximum_h": 20000,
+        "maximum_absolute_shift": 35,
+        "passed": true,
+        "repeat_byte_identical": true,
+        "scope": "Exact symbolic/rational/integer arithmetic, not graph realizations; preceding same-turn fixed-shift audit 90 genuine graph controls."
+      }
     }
   },
   "results": [
@@ -3497,7 +3527,8 @@
     "G26: two-multiplicity modular and fourth-moment exclusion for regular <=6 spectra, x!=1 at fixed offsets; mixed quadratic fifth-moment actual graph obstruction for macroscopic sectors, r=o(sqrt d). Sixteen new auxiliary declarations accepted, ten historical revalidated. Audits replay byte-identically and source/results match Git blobs. No full Ramsey theorem.",
     "G26 exceptional even upper band: all regular six-eigenvalue witnesses with <=2 nonprincipal multiplicity groups excluded for sufficiently large d; all nearest bands now covered under this restriction. 11 strict auxiliary declarations accepted after finite-case repair.",
     "G26 same-sign quadratic reduction: excludes two macroscopic same-sign sectors and forces remaining mixed trace -1/positive submacro scaling and growing B or discriminant; 7 strict auxiliary declarations accepted. Full root open.",
-    "G26: irreducible cubic plus singleton nonprincipal spectra (equal multiplicity inside cubic, r=o(sqrt(d))) force mixed signs and quantized rho limits 0,1/2,1. Signed fifth cap excludes rho=0 near integer sqrt(d). For d=h²+ell every fixed ell, exact V≡C mod 2 and Newton residual rounding exclude C=-1 and all odd h. Even h with precisely quadratic principal conjugate residual yields integer b^4=eta-(ell mod 2)/2-1/4+3alpha0-4alpha0²-(V+1/2)ell-ell², always nonintegral. 23 scalar auxiliaries kernel accepted, 10 historic revalidated. Not universal forbidden orders or full root."
+    "G26: irreducible cubic plus singleton nonprincipal spectra (equal multiplicity inside cubic, r=o(sqrt(d))) force mixed signs and quantized rho limits 0,1/2,1. Signed fifth cap excludes rho=0 near integer sqrt(d). For d=h²+ell every fixed ell, exact V≡C mod 2 and Newton residual rounding exclude C=-1 and all odd h. Even h with precisely quadratic principal conjugate residual yields integer b^4=eta-(ell mod 2)/2-1/4+3alpha0-4alpha0²-(V+1/2)ell-ell², always nonintegral. 23 scalar auxiliaries kernel accepted, 10 historic revalidated. Not universal forbidden orders or full root.",
+    "G26 growing window: with d=h²+ell, 16ell²<=h, integer Y=X+2ell*h cancels the large shifts in the Newton residual. C=-1 forces 8Y-20h+4ell-5=-8ell²/h+o(1), an impossible congruence in (-1,1). C=0 forces 2Y+(1+2V)h=0, impossible odd h. Even h with quadratic principal only residual forces 4ell²+(2+4V)ell+V²/2=O(1) hence bounded ell; previous fixed-shift quarter-integrality contradiction applies. Seven additional scalar lemmas kernel accepted, 30 total new across four modules this run."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -4011,7 +4042,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Attack quadratic-principal six-eigenvalue cases with cubic plus singleton, quadratic plus two singleton factors, or four integer roots; regular three-plus multiplicity groups and unrestricted fixed-offset minimum-degree witnesses remain. Use signed fifth cap, not replay of G16/W103. No duplicate publication.",
+  "next_action": "Attack quadratic-principal irregular six-eigenvalue cases with quadratic plus two singleton factors, or four integer roots. Extend cubic-plus-singleton exclusion away from growing square windows; regular three-plus multiplicity groups and unrestricted fixed-offset minimum-degree witnesses remain. Use signed fifth cap and exact congruences, not replay of G16/W103. No duplicate publication.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -4321,18 +4352,26 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "New signed-distance fifth-moment support cap excludes remaining same-sign quadratic scale. Both irreducible nonprincipal quadratic factors impossible with r=o(sqrt(d)) at nearest bands, regular or irregular. General nonnegative signed fifth constraint and density-dependent cap apply without spectral assumptions. Six scalar declarations kernel accepted. Root open.",
+  "current_scope": "Cubic-plus-singleton nonprincipal spectral sector with r=o(sqrt(d)) forces both multiplicities asymptotic N/4 and rho limits 0,1/2,1; rho=0 excluded near square roots. At both nearest bands growing square windows d=h²+ell,16ell²<=h exclude all odd h and even h with quadratic principal/only conjugate residual. 30 new exact scalar auxiliary declarations kernel accepted; full graph extraction and asymptotic theorem mathematical. Unrestricted root open.",
   "most_recent_pinned_check": {
     "runs": [
-      49094622824
+      49099871221,
+      49100243340,
+      49100362271,
+      49101373328
     ],
     "jobs": [
-      151018669907
+      151035302867,
+      151036465442,
+      151036842720,
+      151040028627
     ],
     "exit_code": 0,
-    "new_declarations": 6,
+    "new_declarations": 30,
     "original_declarations_revalidated": 10,
-    "receipt_commit": "7c00fce1c665d5f38c5ca6af9ae1b2265d2e6834"
+    "receipt_commit": "f7c43dd5a18d12cb27d58217816ba5304a635f3b",
+    "previous_receipt_commit": "06aae2d251dde985373d8a4cf4d404a6c784636e",
+    "original_receipt_commit": "bbf12ae6c15d43a7cdee88620af58c3fed4af60b"
   },
   "publication_reconciliation_latest": {
     "root_open": true,
