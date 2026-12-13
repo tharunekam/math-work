@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261213t1606z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-13T16:08:04Z",
+  "updated_at": "2026-12-13T16:15:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Full target unresolved. Next untested consecutive integer 50014516486145. Continue independently certified positivity sweep or targeted exact counterexample search; independently review inherited asymptotic inputs of exponential suffix lemma.",
+  "next_action": "Full target unresolved. Next untested consecutive integer 50014784921601. Continue targeted exact counterexample search or independently certified positivity sweep; independently review inherited asymptotic inputs of exponential suffix lemma.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation79-exponential-suffix/RECEIPT.json",
+  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation79-certified-sweep/RECEIPT.json",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -10048,5 +10048,43 @@
     ],
     "proof_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation79-exponential-suffix/README.md",
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation79-exponential-suffix/RECEIPT.json"
+  },
+  "generation79_certified_sweep": {
+    "generation": 79,
+    "run_id": "w39-recovery-20261213t1606z",
+    "parent": "ce582a56c31beae93939b7d441acd5e3c413b328",
+    "claim_commit": "f82fdc8426c44ef76464a92faa3073158cd34628",
+    "scope": "Consecutive independently certified one-witness positivity; not a count census",
+    "lower": "50014516486145",
+    "upper": "50014784921600",
+    "count": 268435456,
+    "zero": 0,
+    "cumulative_extension": 14784921600,
+    "small_shift_witnesses": 268428170,
+    "fallback": 7286,
+    "search_trial_divisions": 8942292286,
+    "independent_segment": 268433307,
+    "outside": 2149,
+    "certifier_trial_divisions": 1034178313,
+    "bytes": 9195969527,
+    "source_commit": "6a70d973cc9830ccd26ee87d268af43213f81e55",
+    "source_blobs": {
+      "witness_cpp": "49667da3a07d2b49f85395d266814869a223be87",
+      "certify_witness_cpp": "d5e4fcdb564fe481461a6dbad1d6dcce76a46bca"
+    },
+    "source_sha256": {
+      "witness_cpp": "b6a7c5ced8b74159f35f0e94f734e2cf4ca05e7588c8464eb2d4bba42f329b7e",
+      "certify_witness_cpp": "835aa9ef2b971a14f8bb13c1d46a9e73555d1fda864701836c1de337592e5275"
+    },
+    "shard_manifest": "shards.csv",
+    "original_log_sha256": "11002c763116ffbb5c499e4ddab5bc8926e983d8772b7c389fc077d6e310b63c",
+    "root_proved": false,
+    "lean_checked": false,
+    "limitations": [
+      "Per-shard witness hashes and source bytes retained; 9.2 GB raw streams discarded after verification. No concatenated witness digest computed.",
+      "One grouped command timed out after shard 23 search and certificate success, before hashing. Recovered hash and byte count from intact file before deletion. No credited range repeated.",
+      "Exact registered witness positivity only, not representation counts or universal proof."
+    ],
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation79-certified-sweep/RECEIPT.json"
   }
 }
