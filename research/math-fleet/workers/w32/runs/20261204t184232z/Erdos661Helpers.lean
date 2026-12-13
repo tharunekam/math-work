@@ -14430,7 +14430,7 @@ theorem one_bridge_energy_factor (t : ℝ) (ht : 0 ≤ t) (h : t ≤ 1/4) :
 
 end W32InteractingPoles
 
-/-! Research-only elementary interfaces for private nonreal Gaussian poles. -/
+/- Research-only elementary interfaces for private nonreal Gaussian poles. -/
 namespace Fleet661ComplexPoles
 
 theorem complexPole_norm_mul (a b c d : ℤ) :
@@ -14472,7 +14472,7 @@ theorem lowHeight_nonreal_polynomial_1417_distinct :
 
 end Fleet661ComplexPoles
 
-/-! Research-only arithmetic interfaces for the private parallel-pole decoder. -/
+/- Research-only arithmetic interfaces for the private parallel-pole decoder. -/
 namespace Fleet661ParallelPoles
 
 theorem closePair_norm_switch (x : ℤ) :
@@ -14515,7 +14515,7 @@ theorem closePair_bilateral_pin (x : ℤ) :
     ((x+1-(x+2))^2+(x+1-1)^2 = x^2+1) := by
   constructor <;> ring
 
-/-! Exact finite certificate from b=3,T=0,S=2. Uncompiled at this checkpoint. -/
+/- Exact finite certificate from b=3,T=0,S=2. Uncompiled at this checkpoint. -/
 def parallelSeedA : Finset (ℤ × ℤ) :=
   {(0,0), (18,14), (5,15), (-1,17), (-14,18), (30,16), (17,17),
    (34,18), (15,21), (-3,29), (-16,30), (1,31), (-18,34)}
@@ -14581,3 +14581,50 @@ theorem fan_distinct_polynomial_labels :
     (25+14-1 : ℤ)^2+(3-15-4)^2 = 1700 := by norm_num
 
 end W32DivisorAveragedEnergy
+
+namespace W32GroupedSliceEnergy
+
+theorem group14_card_squared :
+    (25288120 : ℕ)^2 = 639489013134400 := by norm_num
+
+theorem group14_energy_squared :
+    (124173894304147387128 : ℕ)^2 =
+      15419156026657566911724105960789500088384 := by norm_num
+
+theorem group14_growth :
+    (639489013134400 : ℕ)^3 >
+      2^14 * 15419156026657566911724105960789500088384 := by norm_num
+
+theorem group11_card_squared :
+    (4091495 : ℕ)^2 = 16740331335025 := by norm_num
+
+theorem group11_energy_squared :
+    (1457160604017383695 : ℕ)^2 =
+      2123317025900306487012205752851853025 := by norm_num
+
+theorem group11_growth :
+    (16740331335025 : ℕ)^3 >
+      2^11 * 2123317025900306487012205752851853025 := by norm_num
+
+theorem normalized_transfer_norm (a b c d t : ℤ) :
+    ((a-b)*t)^2+((c-d)*t)^2 =
+      t^2*((a-b)^2+(c-d)^2) := by ring
+
+end W32GroupedSliceEnergy
+
+namespace W32AdjacentPairCode
+
+theorem support_cutoff_gap : (8 : ℚ)/9-96/109 = 8/981 := by norm_num
+
+theorem binary_entropy_certificate :
+    (109 : ℕ)^218 > 2^109*12^24*97^194 := by norm_num
+
+theorem difference_linear_constant (a b x : ℂ) :
+    (x-a)*(x+1-b)-(x+1-a)*(x-b) = b-a := by ring
+
+theorem paired_normalized_weight (a b c d t : ℤ) :
+    ((a*t)*(c*t)-(b*t)*(d*t))^2+
+      ((a*t)*(d*t)+(b*t)*(c*t))^2 =
+        t^4*((a^2+b^2)*(c^2+d^2)) := by ring
+
+end W32AdjacentPairCode
