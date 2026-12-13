@@ -8,4 +8,4 @@ function lastQuotient(){
  function go(c,k,start,s){if(k===0){row.total++;if(pop(s)!==28)return;row.centre++;let q=d.map(i=>pop(s&H[i]));if(!q.every(x=>x===6||x===8))return;row.ray++;let candidates=P.map((_,i)=>i).filter(i=>(s&(1n<<BigInt(i)))===0&&d.every((j,k)=>((H[j]&(1n<<BigInt(i)))!==0n)===(q[k]===6)));if(candidates.length){row.collision++;let key=q.join(",");row.patterns[key]=(row.patterns[key]||0)+1}return;}for(let j=start;j<=c.length-k;j++)go(c,k-1,j+1,s^H[c[j]])}
  for(let k of [1,3,5]){go(inside,k,0,base);go(C.filter(i=>i!==normal),k-1,0,base^H[normal])}return row;
 }
-const result=lastQuotient();console.log(JSON.stringify(result,null,2));if(result.ray)throw Error('unexpected survivor');
+const result=lastQuotient();console.log(JSON.stringify(result,null,2));if(result.total!==59918||result.centre!==1214||result.ray!==248||result.collision!==248)throw Error('quotient regression mismatch');
