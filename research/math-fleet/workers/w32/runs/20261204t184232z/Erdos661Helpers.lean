@@ -13244,3 +13244,178 @@ theorem blockCut_redundant_padded_quotient :
   decide
 
 end Fleet661
+
+
+namespace Fleet661Diffuse
+
+theorem transverse_small_wing (x y t : ℝ)
+    (ht : t ≤ 1 / 16) (hxy : 2 * x * y ≤ t) :
+    x ≤ 3 / 16 ∨ y ≤ 3 / 16 := by
+  by_contra! h
+  rcases h with ⟨hx, hy⟩
+  have h₁ : (3 / 16 : ℝ) * (3 / 16) < x * (3 / 16) :=
+    mul_lt_mul_of_pos_right hx (by norm_num)
+  have h₂ : x * (3 / 16) < x * y :=
+    mul_lt_mul_of_pos_left hy (by linarith)
+  linarith
+
+theorem outside_mass_bound (e a b : ℝ)
+    (hb : 0 ≤ b) (ha : 1 / 2 ≤ a) (h : a * b ≤ e) :
+    b ≤ 2 * e := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr ha) hb]
+
+theorem joint_defect_bound (e a b : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (ha' : a ≤ 2 * e)
+    (hb' : b ≤ 2 * e) (he : e ≤ 1 / 64)
+    (h : a * (3 / 4 - b) + b * (3 / 4 - a) ≤ e) :
+    (23 / 32 : ℝ) * (a + b) ≤ e := by
+  have h₁ := mul_nonneg ha (sub_nonneg.mpr hb')
+  have h₂ := mul_nonneg hb (sub_nonneg.mpr ha')
+  have h₃ := mul_nonneg (add_nonneg ha hb) (sub_nonneg.mpr he)
+  nlinarith
+
+theorem secant_linearization (a b c e x y u v : ℤ)
+    (h : (c - (a*x-b*y))^2 + (e - (a*y+b*x))^2 =
+         (c - (a*u-b*v))^2 + (e - (a*v+b*u))^2) :
+    (a^2+b^2) * ((x^2+y^2)-(u^2+v^2)) =
+      2*((a*c+b*e)*(x-u)+(a*e-b*c)*(y-v)) := by
+  linear_combination h
+
+theorem secant_modulus (a b c e x y u v : ℤ)
+    (h : (c - (a*x-b*y))^2 + (e - (a*y+b*x))^2 =
+         (c - (a*u-b*v))^2 + (e - (a*v+b*u))^2) :
+    (a^2+b^2) ∣ 2*((a*c+b*e)*(x-u)+(a*e-b*c)*(y-v)) := by
+  exact ⟨(x^2+y^2)-(u^2+v^2), (secant_linearization a b c e x y u v h).symm⟩
+
+end Fleet661Diffuse
+
+
+namespace Fleet661.RectangleSecant
+
+theorem dot_dvd_of_circle
+    (q x y u v r s : ℤ)
+    (h : 2 * (x*u+y*v) = q*(u^2+v^2))
+    (hb : 2*r+q*s = 1) :
+    q ∣ x*u+y*v := by
+  refine ⟨r*(u^2+v^2)+s*(x*u+y*v), ?_⟩
+  linear_combination r*h - (x*u+y*v)*hb
+
+theorem multiplied_norm_dvd
+    (q x y u v : ℤ)
+    (hn : q ∣ x^2+y^2)
+    (hd : q ∣ x*u+y*v) :
+    q ∣ x^2*(u^2+v^2) := by
+  obtain ⟨c,hc⟩ := hn
+  obtain ⟨d,hd⟩ := hd
+  refine ⟨d*(x*u-y*v)+c*v^2, ?_⟩
+  linear_combination (x*u-y*v)*hd + v^2*hc
+
+theorem norm_dvd_cancel
+    (q x u v r s : ℤ)
+    (h : q ∣ x^2*(u^2+v^2))
+    (hb : x^2*r+q*s = 1) :
+    q ∣ u^2+v^2 := by
+  obtain ⟨c,hc⟩ := h
+  refine ⟨r*c+s*(u^2+v^2), ?_⟩
+  linear_combination r*hc - (u^2+v^2)*hb
+
+theorem cubic_secant
+    (q x y u v r s t w : ℤ)
+    (hc : 2*(x*u+y*v) = q*(u^2+v^2))
+    (hn : q ∣ x^2+y^2)
+    (hb : 2*r+q*s = 1)
+    (hx : x^2*t+q*w = 1) :
+    q^3 ∣ (q*u)^2+(q*v)^2 := by
+  have hdot := dot_dvd_of_circle q x y u v r s hc hb
+  have hmul := multiplied_norm_dvd q x y u v hn hdot
+  obtain ⟨c,h⟩ := norm_dvd_cancel q x u v t w hmul hx
+  refine ⟨c, ?_⟩
+  linear_combination q^2*h
+
+theorem two_class_cut (a b : ℤ) :
+    4*a*b ≤ (a+b)^2 := by
+  nlinarith [sq_nonneg (a-b)]
+
+end Fleet661.RectangleSecant
+
+
+namespace Fleet661.RookAlternatives
+
+theorem common_row_cross {X Y : Type*} (x u : X) (y z v : Y) (hne : y ≠ z) :
+    ((u = x ∨ v = y) ∧ (u = x ∨ v = z)) ↔ u = x := by
+  constructor
+  · rintro ⟨h₁,h₂⟩
+    rcases h₁ with h₁ | h₁
+    · exact h₁
+    · rcases h₂ with h₂ | h₂
+      · exact h₂
+      · exact False.elim (hne (h₁.symm.trans h₂))
+  · intro h
+    exact ⟨Or.inl h, Or.inl h⟩
+
+theorem opposite_corner_cross {X Y : Type*} (x u a : X) (y v b : Y)
+    (hx : x ≠ u) (hy : y ≠ v) :
+    ((a = x ∨ b = y) ∧ (a = u ∨ b = v)) ↔
+      ((a = x ∧ b = v) ∨ (a = u ∧ b = y)) := by
+  constructor
+  · rintro ⟨h₁,h₂⟩
+    rcases h₁ with h₁ | h₁
+    · rcases h₂ with h₂ | h₂
+      · exact False.elim (hx (h₁.symm.trans h₂))
+      · exact Or.inl ⟨h₁,h₂⟩
+    · rcases h₂ with h₂ | h₂
+      · exact Or.inr ⟨h₂,h₁⟩
+      · exact False.elim (hy (h₁.symm.trans h₂))
+  · rintro (⟨h₁,h₂⟩ | ⟨h₁,h₂⟩)
+    · exact ⟨Or.inl h₁, Or.inr h₂⟩
+    · exact ⟨Or.inr h₂, Or.inl h₁⟩
+
+end Fleet661.RookAlternatives
+
+
+namespace Fleet661.FiberEnergy
+
+theorem bisector_dot (x y u v g : ℤ) (hg : g ≠ 0)
+    (h : x^2+y^2=(x-g*u)^2+(y-g*v)^2) :
+    2*(x*u+y*v)=g*(u^2+v^2) := by
+  have he : g*(2*(x*u+y*v)-g*(u^2+v^2))=0 := by
+    linear_combination h
+  exact sub_eq_zero.mp ((mul_eq_zero.mp he).resolve_left hg)
+
+theorem isotropic_perpendicular {F : Type*} [Field F] (x y u v : F)
+    (hu : u ≠ 0) (hn : u^2+v^2=0) (hd : x*u+y*v=0) :
+    x^2+y^2=0 := by
+  have he : u^2*(x^2+y^2)=0 := by
+    linear_combination (x*u-y*v)*hd+y^2*hn
+  exact (mul_eq_zero.mp he).resolve_left (pow_ne_zero 2 hu)
+
+theorem primitive_parameter_dvd (q u v s t r z : ℤ)
+    (hbez : u*r+v*z=1) (hx : q ∣ (s-t)*u) (hy : q ∣ (s-t)*v) :
+    q ∣ s-t := by
+  obtain ⟨a,ha⟩ := hx
+  obtain ⟨b,hb⟩ := hy
+  refine ⟨a*r+b*z, ?_⟩
+  linear_combination r*ha+z*hb-(s-t)*hbez
+
+theorem two_tag_pair_budget (a b : ℝ) :
+    ((a+b)*(a+b-1))/4-(a+b)/4 ≤
+      (a*(a-1)+b*(b-1))/2 := by
+  nlinarith [sq_nonneg (a-b)]
+
+theorem weighted_energy_budget (T W N B L r : ℝ)
+    (hlo : (T/2-N/4)*L ≤ W)
+    (hhi : W ≤ T*(r-L/2)+B*L) :
+    T*(L-r) ≤ (N/4+B)*L := by
+  nlinarith only [hlo,hhi]
+
+theorem palette_from_energy (n K T L gap : ℝ)
+    (hn : 0<n) (hK : 0<K) (hgap : 0<gap)
+    (hE : n^3 ≤ K*(n^2+2*T)) (hT : T*gap ≤ 3*n^2*L/4) :
+    n*gap ≤ K*(gap+3*L/2) := by
+  have hh := mul_le_mul_of_nonneg_right hE (le_of_lt hgap)
+  have hhh := mul_le_mul_of_nonneg_left hT (le_of_lt hK)
+  by_contra! h
+  have hpos := mul_pos (pow_pos hn 2) (sub_pos.mpr h)
+  nlinarith only [hh,hhh,hpos]
+
+end Fleet661.FiberEnergy
