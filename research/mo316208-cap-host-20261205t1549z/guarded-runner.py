@@ -10,7 +10,7 @@ W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
 OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261213-c96-domain-rank-81/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261213-c96-tight-rank-82"
+RUN="mo316208-cap-auto-20261213-c96-tight-rank-82-audit-repair"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -112,6 +112,7 @@ def guard(ops,legacy,now,claim):
         if not any(w["id"]==49145563024 and w["head_sha"]=="bb4d2883068047308a67c81b04fa8834d24ec51e" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 79 terminal receipt missing")
         if not any(w["id"]==49152098038 and w["head_sha"]=="ec3e9136669a93c26a5a0b9988d15e5b97048de6" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 80 terminal receipt missing")
         if not any(w["id"]==49158333926 and w["head_sha"]=="1b492f4faf5f4a60c36554346a01ac23fa61b9b5" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 81 terminal receipt missing")
+        if not any(w["id"]==49164789959 and w["head_sha"]=="21e6677d934490d36fa14f57780a3b51676e0524" and w["status"]=="completed" and w["conclusion"]=="failure" for w in own_runs):raise RuntimeError("Generation 82 failed receipt-audit preflight evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
@@ -1565,8 +1566,11 @@ with tempfile.TemporaryDirectory() as work:
     audit_digest=sha(json.dumps(audit_rows,sort_keys=True).encode())
     old_audit80=json.loads((latest80/"receipt-reconciliation.json").read_text())
     assert old_audit80["rows"]==audit_rows and old_audit80["manifest_sha256"]==audit_digest=="f7ab25665b269d7d37a06208ec1eabdf281ca2f55130e52010919f6fc2a208d1"
+    # Run 49164789959 failed before claim: replay generation 81 on its own
+    # immutable frozen-input set, not the two additional generation 81 receipts.
     audit_rows=[]
     for rel,h in sorted(deps.items()):
+        if rel not in prior81:continue
         p=research/rel
         if not (p.name.endswith(".receipt.json") or p.name in ("results.json","large-row-attempts.json")):continue
         raw_a=p.read_bytes();v=json.loads(raw_a);rs=list(objects(v))
@@ -2543,7 +2547,7 @@ with tempfile.TemporaryDirectory() as work:
         state["upper_cap_found"]=info["exact_upper_verified"]
         state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Measure tight-prefix contraction support deletions, prune counts and coverage; consider fresh geometry if ineffective. BUDGET is not an exclusion.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="## C96 tight graphic-prefix contraction support\n\nGeneration 81 reconciled 270 receipts and passed 572 controls; 177989 nodes, 91 new partitions, 12 diagnostic exhaustions, 41/77 physical edges, 3924 local rank prunes in 128117 calls. Cumulative coverage 1876/3078 with 615 diagnostically exhausted. This successor reconciles all 272 actual receipts and pinned graph/catalogue bytes before the fresh claim. If pairwise row-disjoint mandatory domains have sum of minimum row edge counts equal to the graphic rank of their union after contracting the selected forest, any feasible completion must choose a basis of that union. The basis induces exactly the same connected components as the union. A candidate row from the next disjoint mandatory domain that creates a cycle after this contraction is unsupported, and an empty supported domain is impossible. The union is kept as a relaxation and row deletions are deferred to the existing reversible removal path. No pruning on an incomplete scan. Preserve the generation81 rank threshold and every earlier control; 30 extra exhaustive subset fixtures, 240 seconds and 2048-node slices, unvisited partitions first. No formal exclusion or independent external review claimed.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="## C96 tight graphic-prefix contraction support\n\nGeneration 81 reconciled 270 receipts and passed 572 controls; 177989 nodes, 91 new partitions, 12 diagnostic exhaustions, 41/77 physical edges, 3924 local rank prunes in 128117 calls. Cumulative coverage 1876/3078 with 615 diagnostically exhausted. The first attempt (run 49164789959, source 21e6677d934490d36fa14f57780a3b51676e0524) failed before claim at the generation 81 manifest census: the 270-file historical replay incorrectly included the two newer receipts. The repair restricts that replay to prior81; the subsequent full 272-file audit, hashes, controls and mathematical search are unchanged. This successor reconciles all 272 actual receipts and pinned graph/catalogue bytes before the fresh claim. If pairwise row-disjoint mandatory domains have sum of minimum row edge counts equal to the graphic rank of their union after contracting the selected forest, any feasible completion must choose a basis of that union. The basis induces exactly the same connected components as the union. A candidate row from the next disjoint mandatory domain that creates a cycle after this contraction is unsupported, and an empty supported domain is impossible. The union is kept as a relaxation and row deletions are deferred to the existing reversible removal path. No pruning on an incomplete scan. Preserve the generation81 rank threshold and every earlier control; 30 extra exhaustive subset fixtures, 240 seconds and 2048-node slices, unvisited partitions first. No formal exclusion or independent external review claimed.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
