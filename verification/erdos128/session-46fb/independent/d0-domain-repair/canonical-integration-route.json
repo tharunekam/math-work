@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0605-46fb",
+  "kind": "D0_CANONICAL_INTEGRATION_READ_ONLY_ASSESSMENT",
+  "status": "BOUNDED_INTEGRATION_ROUTE_IDENTIFIED_NOT_IMPLEMENTED",
+  "source_commit": "82ee4dd79dd9b975a77d3535cf94cefa644aeacd",
+  "examined_paths": [
+    "lemmas/E128Session1a4f/Domain.lean",
+    "lemmas/E128Session1a4f/NumericBridge.lean",
+    "lemmas/E128Session1a4f/Numeric/Common.lean",
+    "lemmas/E128Session1a4f/Original/VegaDonors.lean",
+    "lemmas/E128Session1a4f/Original/W160Mask.lean",
+    "lemmas/E128Session1a4f/Original/Interpolation.lean"
+  ],
+  "conflict": "The extracted Original.* modules redeclare canonical W9061604VegaDonors, W160VegaRounding and W160Interpolation names. Their .olean closure cannot be imported together with canonical VegaDonors/W160Mask/Interpolation. A theorem alias cannot remove that declaration collision.",
+  "recommended_owned_files": [
+    {
+      "path": "lemmas/E128Session46fb/D0Domain.lean",
+      "changes": [
+        "Copy the repaired Domain proof source with original authorship retained.",
+        "Replace import E128Session1a4f.Original.VegaDonors with import VegaDonors.",
+        "Use namespace E128Session46fb.D0Domain and the matching end.",
+        "Replace relative open Compact with open E128Session1a4f.Compact.",
+        "Retain all graph data, 18 masks, the 22-row base system, four permutations, theorem parameters and proof bodies."
+      ]
+    },
+    {
+      "path": "lemmas/E128Session46fb/D0NumericBridge.lean",
+      "changes": [
+        "Copy the existing conditional NumericBridge proof source with attribution retained.",
+        "Import E128Session46fb.D0Domain and unchanged E128Session1a4f.Numeric.Common.",
+        "Use namespace E128Session46fb.D0Domain; fully qualify the Compact open.",
+        "Fully qualify every relative Numeric reference as E128Session1a4f.Numeric to prevent namespace-resolution changes.",
+        "Reprove numeric_graph_eq/numeric_system_eq and expose the same original conditional donor signatures."
+      ]
+    }
+  ],
+  "dependency_fact": "The actually inspected Numeric/Common.lean imports only E128Session1a4f.Compact.Tree; it does not import the extracted Original.* closure. Its literal graph and 22-row data can therefore be shared unchanged with the canonical bridge.",
+  "endpoint": "W9061604VegaDonors.SparseOn false (W9061604VegaDonors.ImageRegion 0)",
+  "scope_and_gates": [
+    "Both new modules require fresh strict compilation and kernel checks against canonical original inputs. Old Domain/NumericBridge objects must not be renamed or reused as the new modules.",
+    "A combined literal guard should import canonical D0NumericBridge with E128Session46fb.D2Domain/TwoRows, then verify both exact interfaces without importing any E128Session1a4f.Original.* module.",
+    "When an actual D0 ordered core or CheckTree theorem is available, apply the new canonical sparseOn_of_numeric_ordered/tree directly. No new finite certificate is required merely for this interface integration.",
+    "The current repaired standalone gate remains valid and unchanged at its frozen source. Canonical integration is a separate owned claim and gate.",
+    "D0's false donor graph, last label13, 18 independent masks and 22 rows remain distinct from D2's true graph, last original label14, 21 independent masks and 23 rows."
+  ],
+  "limits": [
+    "No source was edited and no new Lean compilation was run in this assessment.",
+    "A broader scan of existing numeric leaves was stopped when it began lazy-fetching unrelated bodies; no claim is made here about their complete import graph or actual D0 certificate completion."
+  ],
+  "full_D0_donor_proved": false,
+  "full_D2_donor_proved": false,
+  "registered_stock_verdict": null,
+  "git_refs_changed": false
+}
