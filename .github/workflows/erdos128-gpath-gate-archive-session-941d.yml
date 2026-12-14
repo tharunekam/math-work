@@ -1,0 +1,68 @@
+{
+  "name": "E128 941d preserve validated donor and adapter gate",
+  "on": {
+    "push": {
+      "branches": [
+        "swarm/problem-Erdos128.erdos_128"
+      ],
+      "paths": [
+        ".github/workflows/erdos128-gpath-gate-archive-session-941d.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "concurrency": {
+    "group": "e128-941d-gate-archive-49229106807",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "archive": {
+      "if": "github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos128.erdos_128'",
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 30,
+      "permissions": {
+        "contents": "write",
+        "actions": "read"
+      },
+      "steps": [
+        {
+          "name": "Check out immutable reviewed archival control",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "362e0328594ae0e39cfa586fab0e7ee9840a3273",
+            "path": "control",
+            "fetch-depth": 1,
+            "persist-credentials": false,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos128/session-941d/harness"
+          }
+        },
+        {
+          "name": "Parse exact Python controls",
+          "run": "python3 -I - <<'PY'\nimport ast\nfrom pathlib import Path\np=Path('control/verification/erdos128/session-941d/harness')\nfor name in ('archive_gate.py', 'gate_validation.py'):\n    ast.parse((p/name).read_text(), filename=name)\nprint('Exact archival controls parse successfully')\nPY"
+        },
+        {
+          "name": "Validate and persist all thirteen recorded proof artifacts",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          },
+          "run": "python3 -I control/verification/erdos128/session-941d/harness/archive_gate.py --publish --output \"$RUNNER_TEMP/gpath-gate-archive.json\""
+        },
+        {
+          "name": "Preserve actual publication summary",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "e128-941d-gate-archive-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "${{ runner.temp }}/gpath-gate-archive.json",
+            "if-no-files-found": "warn",
+            "retention-days": 90
+          }
+        }
+      ]
+    }
+  }
+}
