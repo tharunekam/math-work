@@ -1,0 +1,104 @@
+--- baseline/check.py
++++ check.py
+@@ -1,4 +1,4 @@
+-"""Check the genuine E107 Group256 sibling originals and separate exact namespace-wrapper composition.
++"""Check the genuine E107 Group657 sibling originals and separate exact namespace-wrapper composition.
+ 
+ Seven original stock stages use exact import-derived ancestors. A separate native
+ layer checks the four isolated originals, four namespace wrappers and exact
+@@ -114,12 +114,12 @@
+     output.mkdir(parents=True, exist_ok=True)
+     began = time.monotonic()
+     summary = {
+-        "schema": "e107-group256-stock-native-receipt-v1",
++        "schema": "e107-group657-stock-native-receipt-v1",
+         "session": request["session"], "scope": request["scope"],
+         "complete": False, "stock_sequence_accepted": False,
+         "strict_native_sequence_accepted": False, "failure": None,
+         "root_problem_proved": False, "all_990_canonical_leaves_proved": False,
+-        "publication_performed": False, "group256_closed": False,
++        "publication_performed": False, "group657_closed": False,
+         "github_sha": os.environ.get("GITHUB_SHA"),
+         "github_run_id": os.environ.get("GITHUB_RUN_ID"),
+         "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+@@ -242,9 +242,9 @@
+ 
+     save()
+     try:
+-        need(request["schema"] == "e107-group256-stock-native-v1" and request["enabled"] is True,
++        need(request["schema"] == "e107-group657-stock-native-v1" and request["enabled"] is True,
+              "Request is not a reviewed enabled E107 gate")
+-        need(request["session"] == "sess-20261214-0409-8738", "Wrong owning session")
++        need(request["session"] == "sess-20261214-0410-df99", "Wrong owning session")
+         need(request["execution"] == {
+             "stock_options_unchanged": True, "stock_stage_timeout_seconds": 60,
+             "stock_build_timeout_seconds": 1200, "stock_submission_timeout_seconds": 1800,
+@@ -254,19 +254,19 @@
+         stages = request["stages"]
+         validation_sources = request["validation_sources"]
+         audits = request["audits"]
+-        need([r["id"] for r in stages] == ["root", "quadrant", "intermediate", "leaf06", "leaf07", "leaf08", "leaf09"],
++        need([r["id"] for r in stages] == ["root", "quadrant", "intermediate", "leaf23", "leaf24", "leaf25", "leaf26"],
+              "Wrong original stock inventory")
+         need([r["expected"]["type"] for r in stages] == ["reduction", "reduction", "reduction", "step", "step", "step", "step"],
+              "Wrong original stock source kinds")
+-        need([r["hypothesis_count"] for r in stages] == [4, 4, 4, 0, 0, 0, 0], "Wrong original hypothesis inventory")
+-        need([r["id"] for r in validation_sources] == ["wrapper06", "wrapper07", "wrapper08", "wrapper09", "close_group"],
++        need([r["hypothesis_count"] for r in stages] == [4, 3, 4, 0, 0, 0, 0], "Wrong original hypothesis inventory")
++        need([r["id"] for r in validation_sources] == ["wrapper23", "wrapper24", "wrapper25", "wrapper26", "close_group"],
+              "Wrong native-only validation inventory")
+         need([r["module"] for r in validation_sources] == [
+-            "E107Group256ValidationLeaf06_8738", "E107Group256ValidationLeaf07_8738",
+-            "E107Group256ValidationLeaf08_8738", "E107Group256ValidationLeaf09_8738", "E107Group256CloseGroup8738"], "Wrong validation module names")
++            "E107Group657ValidationLeaf23_Df99", "E107Group657ValidationLeaf24_Df99",
++            "E107Group657ValidationLeaf25_Df99", "E107Group657ValidationLeaf26_Df99", "E107Group657CloseDf99"], "Wrong validation module names")
+         need([r["theorem"] for r in validation_sources] == [
+-            "E107Group256Leaf06_8738.OMA.solution", "E107Group256Leaf07_8738.OMA.solution",
+-            "E107Group256Leaf08_8738.OMA.solution", "E107Group256Leaf09_8738.OMA.solution", "E107Group256_8738.closed"], "Wrong validation theorem names")
++            "E107Group657Leaf23_Df99.OMA.solution", "E107Group657Leaf24_Df99.OMA.solution",
++            "E107Group657Leaf25_Df99.OMA.solution", "E107Group657Leaf26_Df99.OMA.solution", "E107Group657Df99.closed"], "Wrong validation theorem names")
+         need(stages[1]["imports"] == [stages[0]["module"]]
+              and stages[2]["imports"] == [stages[1]["module"]]
+              and all(r["imports"] == [stages[2]["module"]] for r in stages[3:]),
+@@ -277,7 +277,7 @@
+         need([r["target"] for r in validation_sources[:4]] == [r["expected"]["target"] for r in stages[3:]]
+              and validation_sources[4]["target"] == stages[2]["expected"]["target"],
+              "Validation targets are not the original sibling and unconditional group types")
+-        need([r["id"] for r in audits] == ["leaf06", "leaf07", "leaf08", "leaf09", "combined"], "Wrong audit inventory")
++        need([r["id"] for r in audits] == ["leaf23", "leaf24", "leaf25", "leaf26", "combined"], "Wrong audit inventory")
+         need([r["imports"] for r in audits] == [[r["module"]] for r in stages[3:]]
+              + [[validation_sources[4]["module"]]], "Original and combined audits are not isolated")
+         for index, audit in enumerate(audits):
+@@ -296,7 +296,7 @@
+         need(len(expected_native_modules) == 17 and len(canonical_modules) == 6
+              and canonical_modules.isdisjoint(expected_native_modules), "Native module identity overlap")
+         need(request["proof_source_cap_bytes"] == 524288, "Changed source cap")
+-        need(request["native_seed_stock_stage"] == "leaf09", "Wrong canonical seed stock anchor")
++        need(request["native_seed_stock_stage"] == "leaf26", "Wrong canonical seed stock anchor")
+         checkout = Path(git(args.request.resolve().parent, "rev-parse", "--show-toplevel")).resolve()
+         head = git(checkout, "rev-parse", "HEAD")
+         need(head == os.environ.get("GITHUB_SHA"), "Driver is not the actual hosted commit")
+@@ -531,7 +531,7 @@
+         summary["generated_audits"] = {}
+         for audit in audits:
+             lines = ["import " + name for name in audit["imports"]]
+-            lines.extend(["", "/-! Exact Group256 " + audit["id"] + " public type and axiom contracts. -/", ""])
++            lines.extend(["", "/-! Exact Group657 " + audit["id"] + " public type and axiom contracts. -/", ""])
+             lines.extend("example : " + row["type"] + " := " + row["term"] for row in audit["examples"])
+             lines.append("")
+             for name in audit["axiom_names"]:
+@@ -584,11 +584,11 @@
+                  "Runtime package changed")
+         need(set(git(formal, "diff", "--name-only", "HEAD", "--").splitlines()) <= {"lakefile.toml"},
+              "Original Formal Conjectures source changed")
+-        summary.update(complete=True, strict_native_sequence_accepted=True, group256_closed=True,
+-                       result="Exact Group256 original leaves accepted by unchanged stock checks; separate fresh namespace wrappers and unconditional quadrant.H1 composition accepted by strict compiler, kernel, exact-type and ordered-axiom gates. Only cases256 through365 close; other quadrant premises remain open.")
++        summary.update(complete=True, strict_native_sequence_accepted=True, group657_closed=True,
++                       result="Exact Group657 original leaves accepted by unchanged stock checks; separate fresh namespace wrappers and unconditional quadrant.H2 composition accepted by strict compiler, kernel, exact-type and ordered-axiom gates. Only cases657 through715 close; other quadrant premises remain open.")
+         print(json.dumps({"complete": True, "stock_stages": [r["id"] for r in stages],
+                           "native_modules": 17, "public_type_examples": 21, "public_axiom_reports": 37,
+-                          "raw_commands": 41, "group256_closed": True,
++                          "raw_commands": 41, "group657_closed": True,
+                           "root_problem_proved": False}), flush=True)
+     except Exception as error:
+         summary["failure"] = str(error)
