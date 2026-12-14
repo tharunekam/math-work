@@ -1,0 +1,669 @@
+﻿2026-12-14T07:04:37.7230964Z Current runner version: '2.338.2'
+2026-12-14T07:04:37.7251735Z ##[group]Runner Image Provisioner
+2026-12-14T07:04:37.7252471Z Hosted Compute Agent
+2026-12-14T07:04:37.7252951Z Version: 20261111.635
+2026-12-14T07:04:37.7253596Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T07:04:37.7254201Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T07:04:37.7254901Z Worker ID: {aec7f070-f901-4ab1-83b2-ecf5e489fd0a}
+2026-12-14T07:04:37.7255523Z Region: westus3
+2026-12-14T07:04:37.7256092Z Cloud: Azure
+2026-12-14T07:04:37.7256627Z ##[endgroup]
+2026-12-14T07:04:37.7257947Z ##[group]Operating System
+2026-12-14T07:04:37.7258655Z Ubuntu
+2026-12-14T07:04:37.7259159Z 24.04.5
+2026-12-14T07:04:37.7259599Z LTS
+2026-12-14T07:04:37.7260118Z ##[endgroup]
+2026-12-14T07:04:37.7260591Z ##[group]Runner Image
+2026-12-14T07:04:37.7261133Z Image: ubuntu-24.04
+2026-12-14T07:04:37.7261662Z Version: 20261129.29.1
+2026-12-14T07:04:37.7263004Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-14T07:04:37.7264243Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-14T07:04:37.7265092Z ##[endgroup]
+2026-12-14T07:04:37.7266115Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T07:04:37.7267891Z Actions: read
+2026-12-14T07:04:37.7268668Z Contents: read
+2026-12-14T07:04:37.7269152Z Metadata: read
+2026-12-14T07:04:37.7269705Z ##[endgroup]
+2026-12-14T07:04:37.7271456Z Secret source: Actions
+2026-12-14T07:04:37.7272311Z Cache mode: write
+2026-12-14T07:04:37.7272898Z Prepare workflow directory
+2026-12-14T07:04:37.7532632Z Prepare all required actions
+2026-12-14T07:04:37.7588001Z Getting action download info
+2026-12-14T07:04:38.1820258Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-14T07:04:38.3664655Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-14T07:04:38.6332466Z Complete job name: collect
+2026-12-14T07:04:38.6996539Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-14T07:04:38.6997406Z with:
+2026-12-14T07:04:38.6997792Z   ref: a4b23250161b3670a4fdc13e7ebd87cc524a120a
+2026-12-14T07:04:38.6998435Z   path: driver
+2026-12-14T07:04:38.6998801Z   persist-credentials: false
+2026-12-14T07:04:38.6999244Z   sparse-checkout-cone-mode: false
+2026-12-14T07:04:38.6999987Z   sparse-checkout: /verification/erdos1052/session-qx4d/endpoints/collector/fetch_and_reconcile.py
+
+2026-12-14T07:04:38.7000745Z   repository: tharunekam/math-work
+2026-12-14T07:04:38.7003963Z   token: ***
+2026-12-14T07:04:38.7004319Z   ssh-strict: true
+2026-12-14T07:04:38.7004692Z   ssh-user: git
+2026-12-14T07:04:38.7005059Z   clean: true
+2026-12-14T07:04:38.7005398Z   fetch-depth: 1
+2026-12-14T07:04:38.7005748Z   fetch-tags: false
+2026-12-14T07:04:38.7006108Z   show-progress: true
+2026-12-14T07:04:38.7006479Z   lfs: false
+2026-12-14T07:04:38.7006837Z   submodules: false
+2026-12-14T07:04:38.7007224Z   set-safe-directory: true
+2026-12-14T07:04:38.7007641Z   allow-unsafe-pr-checkout: false
+2026-12-14T07:04:38.7008386Z ##[endgroup]
+2026-12-14T07:04:38.9016727Z Syncing repository: tharunekam/math-work
+2026-12-14T07:04:38.9018407Z ##[group]Getting Git version info
+2026-12-14T07:04:38.9019016Z Working directory is '/home/runner/work/math-work/math-work/driver'
+2026-12-14T07:04:38.9019877Z [command]/usr/bin/git version
+2026-12-14T07:04:38.9074942Z git version 2.56.1
+2026-12-14T07:04:38.9090667Z ##[endgroup]
+2026-12-14T07:04:38.9101997Z Temporarily overriding HOME='/home/runner/work/_temp/03dfdd4a-b09e-4316-a145-a383348406a3' before making global git config changes
+2026-12-14T07:04:38.9103793Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T07:04:38.9105280Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/driver
+2026-12-14T07:04:38.9145474Z ##[group]Initializing the repository
+2026-12-14T07:04:38.9148973Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/driver
+2026-12-14T07:04:38.9225775Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T07:04:38.9226735Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T07:04:38.9227481Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T07:04:38.9228264Z hint: call:
+2026-12-14T07:04:38.9228640Z hint:
+2026-12-14T07:04:38.9229067Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T07:04:38.9229594Z hint:
+2026-12-14T07:04:38.9230315Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T07:04:38.9231487Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T07:04:38.9232403Z hint:
+2026-12-14T07:04:38.9232932Z hint: 	git branch -m <name>
+2026-12-14T07:04:38.9233529Z hint:
+2026-12-14T07:04:38.9234294Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T07:04:38.9235668Z Initialized empty Git repository in /home/runner/work/math-work/math-work/driver/.git/
+2026-12-14T07:04:38.9240590Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-14T07:04:38.9282301Z ##[endgroup]
+2026-12-14T07:04:38.9283253Z ##[group]Disabling automatic garbage collection
+2026-12-14T07:04:38.9285574Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T07:04:38.9312843Z ##[endgroup]
+2026-12-14T07:04:38.9313713Z ##[group]Setting up auth
+2026-12-14T07:04:38.9318188Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T07:04:38.9346457Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T07:04:38.9633855Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T07:04:38.9661239Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T07:04:38.9867075Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T07:04:38.9895691Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T07:04:39.0089535Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T07:04:39.0126021Z ##[endgroup]
+2026-12-14T07:04:39.0126969Z ##[group]Fetching the repository
+2026-12-14T07:04:39.0136134Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin a4b23250161b3670a4fdc13e7ebd87cc524a120a
+2026-12-14T07:04:39.6396829Z From https://github.com/tharunekam/math-work
+2026-12-14T07:04:39.6398546Z  * branch            a4b23250161b3670a4fdc13e7ebd87cc524a120a -> FETCH_HEAD
+2026-12-14T07:04:39.6401769Z ##[endgroup]
+2026-12-14T07:04:39.6403097Z ##[group]Determining the checkout info
+2026-12-14T07:04:39.6404416Z ##[endgroup]
+2026-12-14T07:04:39.6405534Z ##[group]Setting up sparse checkout
+2026-12-14T07:04:39.6419102Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-14T07:04:39.6442887Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-14T07:04:39.6462480Z .git/info/sparse-checkout
+2026-12-14T07:04:39.6478987Z ##[endgroup]
+2026-12-14T07:04:39.6479966Z ##[group]Checking out the ref
+2026-12-14T07:04:39.6483369Z [command]/usr/bin/git checkout --progress --force a4b23250161b3670a4fdc13e7ebd87cc524a120a
+2026-12-14T07:04:40.2173879Z Note: switching to 'a4b23250161b3670a4fdc13e7ebd87cc524a120a'.
+2026-12-14T07:04:40.2175575Z 
+2026-12-14T07:04:40.2175997Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-14T07:04:40.2177092Z changes and commit them, and you can discard any commits you make in this
+2026-12-14T07:04:40.2177761Z state without impacting any branches by switching back to a branch.
+2026-12-14T07:04:40.2178328Z 
+2026-12-14T07:04:40.2178618Z If you want to create a new branch to retain commits you create, you may
+2026-12-14T07:04:40.2179357Z do so (now or later) by using -c with the switch command. Example:
+2026-12-14T07:04:40.2179732Z 
+2026-12-14T07:04:40.2179911Z   git switch -c <new-branch-name>
+2026-12-14T07:04:40.2180168Z 
+2026-12-14T07:04:40.2180371Z Or undo this operation with:
+2026-12-14T07:04:40.2180610Z 
+2026-12-14T07:04:40.2180739Z   git switch -
+2026-12-14T07:04:40.2180882Z 
+2026-12-14T07:04:40.2181091Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-14T07:04:40.2181374Z 
+2026-12-14T07:04:40.2181877Z HEAD is now at a4b2325 [problem-Erdos1052][sess-20261214-0559-qx4d] checkpoint: authenticate complete endpoint artifacts | remaining sorrys: 0 in scoped sources; root unproved
+2026-12-14T07:04:40.2186183Z ##[endgroup]
+2026-12-14T07:04:40.2229933Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T07:04:40.2252352Z a4b23250161b3670a4fdc13e7ebd87cc524a120a
+2026-12-14T07:04:40.2262301Z ##[group]Removing auth
+2026-12-14T07:04:40.2266158Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T07:04:40.2295317Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T07:04:40.2514322Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T07:04:40.2536601Z http.https://github.com/.extraheader
+2026-12-14T07:04:40.2545504Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T07:04:40.2574393Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T07:04:40.2787695Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T07:04:40.2814193Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T07:04:40.3028574Z ##[endgroup]
+2026-12-14T07:04:40.3227194Z ##[group]Run set -euo pipefail
+2026-12-14T07:04:40.3227593Z [36;1mset -euo pipefail[0m
+2026-12-14T07:04:40.3228346Z [36;1mpython3 -m py_compile driver/verification/erdos1052/session-qx4d/endpoints/collector/fetch_and_reconcile.py[0m
+2026-12-14T07:04:40.3229097Z [36;1mpython3 -I driver/verification/erdos1052/session-qx4d/endpoints/collector/fetch_and_reconcile.py --results collection[0m
+2026-12-14T07:04:40.3270495Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T07:04:40.3270840Z env:
+2026-12-14T07:04:40.3273311Z   GITHUB_TOKEN: ***
+2026-12-14T07:04:40.3273574Z ##[endgroup]
+2026-12-14T07:04:46.2110065Z QX4D_COLLECTION_BINDING {"bytes": 13294, "sha256": "1a7f1073070b368bbad39e1eda3a24c6c341b469e35ae943c8a4cf82f81120a5"}
+2026-12-14T07:04:46.2110778Z QX4D_COLLECTION_JSON_BEGIN
+2026-12-14T07:04:46.2111065Z {
+2026-12-14T07:04:46.2111345Z   "schema": "e1052-qx4d-read-only-collection-v1",
+2026-12-14T07:04:46.2111723Z   "session": "sess-20261214-0559-qx4d",
+2026-12-14T07:04:46.2112147Z   "source_run_id": 49226307819,
+2026-12-14T07:04:46.2112449Z   "source_run_attempt": 1,
+2026-12-14T07:04:46.2112836Z   "source_activation": "7c834556234896b3bf9144da82a187afb7f37d5a",
+2026-12-14T07:04:46.2113350Z   "collector_commit": "f4034c34a38e04789c5e02c7cd1e84602bd93d63",
+2026-12-14T07:04:46.2113775Z   "source_artifacts": {
+2026-12-14T07:04:46.2114072Z     "UnitaryEndpointExclusions": {
+2026-12-14T07:04:46.2114413Z       "id": 16724278321,
+2026-12-14T07:04:46.2114696Z       "size_in_bytes": 1274523,
+2026-12-14T07:04:46.2115189Z       "digest": "sha256:5fda79e7f4eaf901eb15c9f10e508979830452a34a54ea5b27460b1752c3bfab"
+2026-12-14T07:04:46.2116007Z     },
+2026-12-14T07:04:46.2116202Z     "UnitaryNextSeedBounds": {
+2026-12-14T07:04:46.2116398Z       "id": 16725245271,
+2026-12-14T07:04:46.2116573Z       "size_in_bytes": 1273145,
+2026-12-14T07:04:46.2116898Z       "digest": "sha256:95f0766947f17dce3c0ace5b3bcd9d864b60cb2a0b47cf3387fb475ea830c3a4"
+2026-12-14T07:04:46.2117226Z     }
+2026-12-14T07:04:46.2117376Z   },
+2026-12-14T07:04:46.2117549Z   "started_at": "2026-12-14T07:04:40.404895+00:00",
+2026-12-14T07:04:46.2117795Z   "success": true,
+2026-12-14T07:04:46.2118212Z   "official_stock_verdict": null,
+2026-12-14T07:04:46.2118483Z   "lean_rerun": false,
+2026-12-14T07:04:46.2118658Z   "errors": [],
+2026-12-14T07:04:46.2118852Z   "retrievals": [
+2026-12-14T07:04:46.2119023Z     {
+2026-12-14T07:04:46.2119682Z       "url": "https://api.github.com/repos/tharunekam/math-work/contents/verification/erdos1052/session-qx4d/endpoints/collector/reconcile.py?ref=f4034c34a38e04789c5e02c7cd1e84602bd93d63",
+2026-12-14T07:04:46.2120411Z       "path": "reconcile.py.api.json",
+2026-12-14T07:04:46.2120677Z       "attempt": 1,
+2026-12-14T07:04:46.2120870Z       "started_at": "2026-12-14T07:04:40.418577+00:00",
+2026-12-14T07:04:46.2121101Z       "status": 200,
+2026-12-14T07:04:46.2121267Z       "headers": {
+2026-12-14T07:04:46.2121448Z         "Date": "Mon, 14 Dec 2026 07:04:40 GMT",
+2026-12-14T07:04:46.2121906Z         "ETag": "\"e08b4ae6d70ebc6e3a053e1a3d4ec5e65a815cc4\"",
+2026-12-14T07:04:46.2122239Z         "X-GitHub-Request-Id": "E038:1224D7:978DCA:1AC37BC:6B1F9508",
+2026-12-14T07:04:46.2122559Z         "Content-Type": "application/json; charset=utf-8",
+2026-12-14T07:04:46.2122821Z         "Content-Length": "47156"
+2026-12-14T07:04:46.2123013Z       },
+2026-12-14T07:04:46.2123164Z       "bytes": 47156,
+2026-12-14T07:04:46.2123441Z       "sha256": "8bdd6edf74b02739744b8ff65cdc88852b2286055d1d9d0d79ffc7dd9f5bb5a1",
+2026-12-14T07:04:46.2123786Z       "completed_at": "2026-12-14T07:04:40.829988+00:00",
+2026-12-14T07:04:46.2124026Z       "redirect_hosts": []
+2026-12-14T07:04:46.2124205Z     },
+2026-12-14T07:04:46.2124360Z     {
+2026-12-14T07:04:46.2124886Z       "url": "https://api.github.com/repos/tharunekam/math-work/contents/verification/erdos1052/session-qx4d/endpoints/gate/request.json?ref=7c834556234896b3bf9144da82a187afb7f37d5a",
+2026-12-14T07:04:46.2125470Z       "path": "request.json.api.json",
+2026-12-14T07:04:46.2125904Z       "attempt": 1,
+2026-12-14T07:04:46.2126096Z       "started_at": "2026-12-14T07:04:40.830586+00:00",
+2026-12-14T07:04:46.2126317Z       "status": 200,
+2026-12-14T07:04:46.2126481Z       "headers": {
+2026-12-14T07:04:46.2126660Z         "Date": "Mon, 14 Dec 2026 07:04:41 GMT",
+2026-12-14T07:04:46.2126923Z         "ETag": "\"bcb6c5f7c0249feb4352cf0c3c8a675d88905e58\"",
+2026-12-14T07:04:46.2127235Z         "X-GitHub-Request-Id": "E039:12817E:B9C5DE:20CAF3E:6B1F9508",
+2026-12-14T07:04:46.2127545Z         "Content-Type": "application/json; charset=utf-8",
+2026-12-14T07:04:46.2127803Z         "Content-Length": "12967"
+2026-12-14T07:04:46.2128000Z       },
+2026-12-14T07:04:46.2128350Z       "bytes": 12967,
+2026-12-14T07:04:46.2128640Z       "sha256": "118f20ff09b0db01ff107eb81bc789e7c524f5b02abca24cebf6be848f5a0b06",
+2026-12-14T07:04:46.2128988Z       "completed_at": "2026-12-14T07:04:41.151784+00:00",
+2026-12-14T07:04:46.2129223Z       "redirect_hosts": []
+2026-12-14T07:04:46.2129398Z     },
+2026-12-14T07:04:46.2129565Z     {
+2026-12-14T07:04:46.2129830Z       "url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/49226307819",
+2026-12-14T07:04:46.2130182Z       "path": "run.json",
+2026-12-14T07:04:46.2130438Z       "attempt": 1,
+2026-12-14T07:04:46.2130631Z       "started_at": "2026-12-14T07:04:41.172056+00:00",
+2026-12-14T07:04:46.2130851Z       "status": 200,
+2026-12-14T07:04:46.2131023Z       "headers": {
+2026-12-14T07:04:46.2131216Z         "Date": "Mon, 14 Dec 2026 07:04:41 GMT",
+2026-12-14T07:04:46.2131530Z         "ETag": "\"fbd20a22375f5814f2a2834e259773f700b62da8269385e23f1d62a5eb35e5b2\"",
+2026-12-14T07:04:46.2132056Z         "X-GitHub-Request-Id": "E03A:1902BA:52922D:E8B64C:6B1F9509",
+2026-12-14T07:04:46.2132366Z         "Content-Type": "application/json; charset=utf-8",
+2026-12-14T07:04:46.2132621Z         "Content-Length": "12543"
+2026-12-14T07:04:46.2132813Z       },
+2026-12-14T07:04:46.2132966Z       "bytes": 12543,
+2026-12-14T07:04:46.2133282Z       "sha256": "95c56d66c9a0fb151b54a237407994b783dc8feff7010b1c7a2d6f8555973020",
+2026-12-14T07:04:46.2133615Z       "completed_at": "2026-12-14T07:04:41.513224+00:00",
+2026-12-14T07:04:46.2133850Z       "redirect_hosts": []
+2026-12-14T07:04:46.2134032Z     },
+2026-12-14T07:04:46.2201399Z     {
+2026-12-14T07:04:46.2202200Z       "url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/49226307819/attempts/1/jobs?per_page=100",
+2026-12-14T07:04:46.2202943Z       "path": "jobs.json",
+2026-12-14T07:04:46.2203277Z       "attempt": 1,
+2026-12-14T07:04:46.2203568Z       "started_at": "2026-12-14T07:04:41.513256+00:00",
+2026-12-14T07:04:46.2203914Z       "status": 200,
+2026-12-14T07:04:46.2204164Z       "headers": {
+2026-12-14T07:04:46.2204400Z         "Date": "Mon, 14 Dec 2026 07:04:42 GMT",
+2026-12-14T07:04:46.2204839Z         "ETag": "\"af8e317fbd17fc03ad439c442a9355bc296391abcacdae8573411347179f2ed4\"",
+2026-12-14T07:04:46.2205429Z         "X-GitHub-Request-Id": "E03B:1902BA:52940D:E8BBA3:6B1F9509",
+2026-12-14T07:04:46.2205842Z         "Content-Type": "application/json; charset=utf-8",
+2026-12-14T07:04:46.2206202Z         "Content-Length": "7106"
+2026-12-14T07:04:46.2206472Z       },
+2026-12-14T07:04:46.2206670Z       "bytes": 7106,
+2026-12-14T07:04:46.2207035Z       "sha256": "80318deb05b2a46aeb5264d9000ca03a9d1bbf13d966651606bb93b82c973cf0",
+2026-12-14T07:04:46.2207499Z       "completed_at": "2026-12-14T07:04:42.095794+00:00",
+2026-12-14T07:04:46.2207812Z       "redirect_hosts": []
+2026-12-14T07:04:46.2208234Z     },
+2026-12-14T07:04:46.2208444Z     {
+2026-12-14T07:04:46.2208929Z       "url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/49226307819/artifacts?per_page=100",
+2026-12-14T07:04:46.2209518Z       "path": "artifacts.json",
+2026-12-14T07:04:46.2209807Z       "attempt": 1,
+2026-12-14T07:04:46.2210088Z       "started_at": "2026-12-14T07:04:42.095853+00:00",
+2026-12-14T07:04:46.2210449Z       "status": 200,
+2026-12-14T07:04:46.2210697Z       "headers": {
+2026-12-14T07:04:46.2211292Z         "Date": "Mon, 14 Dec 2026 07:04:42 GMT",
+2026-12-14T07:04:46.2211810Z         "ETag": "\"f8f08fabee3e6db52a980fee0029d916398a72119483c5d6589480efb9dc6376\"",
+2026-12-14T07:04:46.2212423Z         "X-GitHub-Request-Id": "E03C:3210E:A7BB68:1DA79C6:6B1F950A",
+2026-12-14T07:04:46.2212911Z         "Content-Type": "application/json; charset=utf-8",
+2026-12-14T07:04:46.2213306Z         "Content-Length": "1547"
+2026-12-14T07:04:46.2213607Z       },
+2026-12-14T07:04:46.2213841Z       "bytes": 1547,
+2026-12-14T07:04:46.2214305Z       "sha256": "1b7e24c09adfce3c8f8d97e298c5d3eb405bcf2d869cc6e88b4d1dc2611c6634",
+2026-12-14T07:04:46.2214918Z       "completed_at": "2026-12-14T07:04:42.440791+00:00",
+2026-12-14T07:04:46.2215304Z       "redirect_hosts": []
+2026-12-14T07:04:46.2215627Z     },
+2026-12-14T07:04:46.2215849Z     {
+2026-12-14T07:04:46.2216488Z       "url": "https://api.github.com/repos/tharunekam/math-work/actions/jobs/151439438199/logs",
+2026-12-14T07:04:46.2217080Z       "path": "UnitaryEndpointExclusions.log",
+2026-12-14T07:04:46.2217478Z       "attempt": 1,
+2026-12-14T07:04:46.2217793Z       "started_at": "2026-12-14T07:04:42.441247+00:00",
+2026-12-14T07:04:46.2218341Z       "status": 200,
+2026-12-14T07:04:46.2218614Z       "headers": {
+2026-12-14T07:04:46.2218861Z         "Date": "Mon, 14 Dec 2026 07:04:42 GMT",
+2026-12-14T07:04:46.2219102Z         "ETag": "\"0x8DF59AE9895A81D\"",
+2026-12-14T07:04:46.2219324Z         "Content-Type": "text/plain",
+2026-12-14T07:04:46.2219539Z         "Content-Length": "193925"
+2026-12-14T07:04:46.2219734Z       },
+2026-12-14T07:04:46.2219886Z       "bytes": 193925,
+2026-12-14T07:04:46.2220362Z       "sha256": "fcdfe35883b20afe917fb830b5534c25a2fe1c69ba029ca6e778afb323f6d508",
+2026-12-14T07:04:46.2220717Z       "completed_at": "2026-12-14T07:04:43.214174+00:00",
+2026-12-14T07:04:46.2220958Z       "redirect_hosts": [
+2026-12-14T07:04:46.2221183Z         "productionresultssa13.blob.core.windows.net"
+2026-12-14T07:04:46.2221425Z       ]
+2026-12-14T07:04:46.2221573Z     },
+2026-12-14T07:04:46.2221728Z     {
+2026-12-14T07:04:46.2222030Z       "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16724278321/zip",
+2026-12-14T07:04:46.2222408Z       "path": "UnitaryEndpointExclusions.zip",
+2026-12-14T07:04:46.2222638Z       "attempt": 1,
+2026-12-14T07:04:46.2222844Z       "started_at": "2026-12-14T07:04:43.214217+00:00",
+2026-12-14T07:04:46.2223072Z       "status": 200,
+2026-12-14T07:04:46.2223242Z       "headers": {
+2026-12-14T07:04:46.2223425Z         "Date": "Mon, 14 Dec 2026 07:04:42 GMT",
+2026-12-14T07:04:46.2223655Z         "ETag": "\"0x8DF59AE96553A57\"",
+2026-12-14T07:04:46.2223884Z         "Content-Type": "application/zip",
+2026-12-14T07:04:46.2224113Z         "Content-Length": "1274523"
+2026-12-14T07:04:46.2224307Z       },
+2026-12-14T07:04:46.2224457Z       "bytes": 1274523,
+2026-12-14T07:04:46.2224732Z       "sha256": "5fda79e7f4eaf901eb15c9f10e508979830452a34a54ea5b27460b1752c3bfab",
+2026-12-14T07:04:46.2225074Z       "completed_at": "2026-12-14T07:04:44.269965+00:00",
+2026-12-14T07:04:46.2225307Z       "redirect_hosts": [
+2026-12-14T07:04:46.2225541Z         "productionresultssa13.blob.core.windows.net"
+2026-12-14T07:04:46.2225776Z       ]
+2026-12-14T07:04:46.2225924Z     },
+2026-12-14T07:04:46.2226083Z     {
+2026-12-14T07:04:46.2226370Z       "url": "https://api.github.com/repos/tharunekam/math-work/actions/jobs/151439438558/logs",
+2026-12-14T07:04:46.2226715Z       "path": "UnitaryNextSeedBounds.log",
+2026-12-14T07:04:46.2226936Z       "attempt": 1,
+2026-12-14T07:04:46.2227132Z       "started_at": "2026-12-14T07:04:44.271255+00:00",
+2026-12-14T07:04:46.2227362Z       "status": 200,
+2026-12-14T07:04:46.2227528Z       "headers": {
+2026-12-14T07:04:46.2227708Z         "Date": "Mon, 14 Dec 2026 07:04:43 GMT",
+2026-12-14T07:04:46.2227934Z         "ETag": "\"0x8DF59AE975DBCC9\"",
+2026-12-14T07:04:46.2228374Z         "Content-Type": "text/plain",
+2026-12-14T07:04:46.2228599Z         "Content-Length": "194000"
+2026-12-14T07:04:46.2228798Z       },
+2026-12-14T07:04:46.2229061Z       "bytes": 194000,
+2026-12-14T07:04:46.2229331Z       "sha256": "5407985281866b214f97636249f1860b949dcf564525cdae414467c102b6620b",
+2026-12-14T07:04:46.2229678Z       "completed_at": "2026-12-14T07:04:45.045930+00:00",
+2026-12-14T07:04:46.2229915Z       "redirect_hosts": [
+2026-12-14T07:04:46.2230142Z         "productionresultssa13.blob.core.windows.net"
+2026-12-14T07:04:46.2230393Z       ]
+2026-12-14T07:04:46.2230549Z     },
+2026-12-14T07:04:46.2230697Z     {
+2026-12-14T07:04:46.2231004Z       "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16725245271/zip",
+2026-12-14T07:04:46.2231388Z       "path": "UnitaryNextSeedBounds.zip",
+2026-12-14T07:04:46.2231611Z       "attempt": 1,
+2026-12-14T07:04:46.2231811Z       "started_at": "2026-12-14T07:04:45.045973+00:00",
+2026-12-14T07:04:46.2232035Z       "status": 200,
+2026-12-14T07:04:46.2232204Z       "headers": {
+2026-12-14T07:04:46.2232384Z         "Date": "Mon, 14 Dec 2026 07:04:45 GMT",
+2026-12-14T07:04:46.2232614Z         "ETag": "\"0x8DF59AE957A4416\"",
+2026-12-14T07:04:46.2232833Z         "Content-Type": "application/zip",
+2026-12-14T07:04:46.2233057Z         "Content-Length": "1273145"
+2026-12-14T07:04:46.2233257Z       },
+2026-12-14T07:04:46.2233410Z       "bytes": 1273145,
+2026-12-14T07:04:46.2233704Z       "sha256": "95f0766947f17dce3c0ace5b3bcd9d864b60cb2a0b47cf3387fb475ea830c3a4",
+2026-12-14T07:04:46.2234044Z       "completed_at": "2026-12-14T07:04:46.037272+00:00",
+2026-12-14T07:04:46.2234279Z       "redirect_hosts": [
+2026-12-14T07:04:46.2234506Z         "productionresultssa13.blob.core.windows.net"
+2026-12-14T07:04:46.2234852Z       ]
+2026-12-14T07:04:46.2234998Z     }
+2026-12-14T07:04:46.2235174Z   ],
+2026-12-14T07:04:46.2235324Z   "execution": {
+2026-12-14T07:04:46.2235511Z     "repository": "tharunekam/math-work",
+2026-12-14T07:04:46.2235765Z     "commit": "a4b23250161b3670a4fdc13e7ebd87cc524a120a",
+2026-12-14T07:04:46.2236013Z     "run_id": "49232159559",
+2026-12-14T07:04:46.2236201Z     "run_attempt": "1"
+2026-12-14T07:04:46.2236376Z   },
+2026-12-14T07:04:46.2236533Z   "pinned_inputs_before": {
+2026-12-14T07:04:46.2236728Z     "reconcile.py": {
+2026-12-14T07:04:46.2236900Z       "bytes": 33266,
+2026-12-14T07:04:46.2237179Z       "sha256": "c4ef4742613fbdca7cfdf9f64fde41db3345cb40a0ccd595c5b10f91d6eb6ddf"
+2026-12-14T07:04:46.2237481Z     },
+2026-12-14T07:04:46.2237638Z     "request.json": {
+2026-12-14T07:04:46.2237803Z       "bytes": 8474,
+2026-12-14T07:04:46.2238254Z       "sha256": "a3e55a5e3899a95c3d9171c2abedecb38ceedbe1d813f297c635f76bbd587125"
+2026-12-14T07:04:46.2238610Z     }
+2026-12-14T07:04:46.2238759Z   },
+2026-12-14T07:04:46.2238903Z   "command": {
+2026-12-14T07:04:46.2239062Z     "argv": [
+2026-12-14T07:04:46.2239233Z       "/usr/bin/python3",
+2026-12-14T07:04:46.2239457Z       "-I",
+2026-12-14T07:04:46.2239695Z       "/home/runner/work/math-work/math-work/collection/reconcile.py",
+2026-12-14T07:04:46.2239967Z       "--run-json",
+2026-12-14T07:04:46.2240197Z       "/home/runner/work/math-work/math-work/collection/run.json",
+2026-12-14T07:04:46.2240456Z       "--jobs-json",
+2026-12-14T07:04:46.2240681Z       "/home/runner/work/math-work/math-work/collection/jobs.json",
+2026-12-14T07:04:46.2240946Z       "--artifacts-json",
+2026-12-14T07:04:46.2241195Z       "/home/runner/work/math-work/math-work/collection/artifacts.json",
+2026-12-14T07:04:46.2241469Z       "--request-json",
+2026-12-14T07:04:46.2241712Z       "/home/runner/work/math-work/math-work/collection/request.json",
+2026-12-14T07:04:46.2241974Z       "--output-dir",
+2026-12-14T07:04:46.2242212Z       "/home/runner/work/math-work/math-work/collection/reconciled",
+2026-12-14T07:04:46.2242478Z       "--job-log",
+2026-12-14T07:04:46.2242844Z       "UnitaryEndpointExclusions=/home/runner/work/math-work/math-work/collection/UnitaryEndpointExclusions.log",
+2026-12-14T07:04:46.2243253Z       "--artifact-zip",
+2026-12-14T07:04:46.2243615Z       "UnitaryEndpointExclusions=/home/runner/work/math-work/math-work/collection/UnitaryEndpointExclusions.zip",
+2026-12-14T07:04:46.2244162Z       "--job-log",
+2026-12-14T07:04:46.2244496Z       "UnitaryNextSeedBounds=/home/runner/work/math-work/math-work/collection/UnitaryNextSeedBounds.log",
+2026-12-14T07:04:46.2244873Z       "--artifact-zip",
+2026-12-14T07:04:46.2245207Z       "UnitaryNextSeedBounds=/home/runner/work/math-work/math-work/collection/UnitaryNextSeedBounds.zip"
+2026-12-14T07:04:46.2245568Z     ],
+2026-12-14T07:04:46.2245749Z     "cwd": "/home/runner/work/math-work/math-work",
+2026-12-14T07:04:46.2245976Z     "exit_code": 0,
+2026-12-14T07:04:46.2246147Z     "timeout_seconds": 600,
+2026-12-14T07:04:46.2246341Z     "timed_out": false,
+2026-12-14T07:04:46.2246526Z     "elapsed_seconds": 0.164
+2026-12-14T07:04:46.2246708Z   },
+2026-12-14T07:04:46.2246865Z   "reconcile.stdout": {
+2026-12-14T07:04:46.2247040Z     "bytes": 157,
+2026-12-14T07:04:46.2247299Z     "sha256": "9e55041d14d58e38de11e6a69db43c46468103925c9197d66361cab88068d6ff"
+2026-12-14T07:04:46.2247590Z   },
+2026-12-14T07:04:46.2247750Z   "reconcile.stderr": {
+2026-12-14T07:04:46.2247921Z     "bytes": 0,
+2026-12-14T07:04:46.2248361Z     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-14T07:04:46.2248656Z   },
+2026-12-14T07:04:46.2248816Z   "pinned_inputs_after": {
+2026-12-14T07:04:46.2249009Z     "reconcile.py": {
+2026-12-14T07:04:46.2249177Z       "bytes": 33266,
+2026-12-14T07:04:46.2249448Z       "sha256": "c4ef4742613fbdca7cfdf9f64fde41db3345cb40a0ccd595c5b10f91d6eb6ddf"
+2026-12-14T07:04:46.2249742Z     },
+2026-12-14T07:04:46.2249893Z     "request.json": {
+2026-12-14T07:04:46.2250058Z       "bytes": 8474,
+2026-12-14T07:04:46.2250448Z       "sha256": "a3e55a5e3899a95c3d9171c2abedecb38ceedbe1d813f297c635f76bbd587125"
+2026-12-14T07:04:46.2250739Z     }
+2026-12-14T07:04:46.2250883Z   },
+2026-12-14T07:04:46.2251058Z   "completed_at": "2026-12-14T07:04:46.206173+00:00",
+2026-12-14T07:04:46.2251283Z   "files": [
+2026-12-14T07:04:46.2251432Z     {
+2026-12-14T07:04:46.2251614Z       "path": "UnitaryEndpointExclusions.log",
+2026-12-14T07:04:46.2251851Z       "bytes": 193925,
+2026-12-14T07:04:46.2252116Z       "sha256": "fcdfe35883b20afe917fb830b5534c25a2fe1c69ba029ca6e778afb323f6d508"
+2026-12-14T07:04:46.2252404Z     },
+2026-12-14T07:04:46.2252551Z     {
+2026-12-14T07:04:46.2252729Z       "path": "UnitaryEndpointExclusions.zip",
+2026-12-14T07:04:46.2252950Z       "bytes": 1274523,
+2026-12-14T07:04:46.2253210Z       "sha256": "5fda79e7f4eaf901eb15c9f10e508979830452a34a54ea5b27460b1752c3bfab"
+2026-12-14T07:04:46.2253493Z     },
+2026-12-14T07:04:46.2253633Z     {
+2026-12-14T07:04:46.2253801Z       "path": "UnitaryNextSeedBounds.log",
+2026-12-14T07:04:46.2254020Z       "bytes": 194000,
+2026-12-14T07:04:46.2254264Z       "sha256": "5407985281866b214f97636249f1860b949dcf564525cdae414467c102b6620b"
+2026-12-14T07:04:46.2254532Z     },
+2026-12-14T07:04:46.2254667Z     {
+2026-12-14T07:04:46.2254827Z       "path": "UnitaryNextSeedBounds.zip",
+2026-12-14T07:04:46.2255033Z       "bytes": 1273145,
+2026-12-14T07:04:46.2255294Z       "sha256": "95f0766947f17dce3c0ace5b3bcd9d864b60cb2a0b47cf3387fb475ea830c3a4"
+2026-12-14T07:04:46.2255575Z     },
+2026-12-14T07:04:46.2255718Z     {
+2026-12-14T07:04:46.2255886Z       "path": "artifacts.json",
+2026-12-14T07:04:46.2256086Z       "bytes": 1547,
+2026-12-14T07:04:46.2256363Z       "sha256": "1b7e24c09adfce3c8f8d97e298c5d3eb405bcf2d869cc6e88b4d1dc2611c6634"
+2026-12-14T07:04:46.2256662Z     },
+2026-12-14T07:04:46.2256808Z     {
+2026-12-14T07:04:46.2256968Z       "path": "jobs.json",
+2026-12-14T07:04:46.2257155Z       "bytes": 7106,
+2026-12-14T07:04:46.2257422Z       "sha256": "80318deb05b2a46aeb5264d9000ca03a9d1bbf13d966651606bb93b82c973cf0"
+2026-12-14T07:04:46.2257711Z     },
+2026-12-14T07:04:46.2257855Z     {
+2026-12-14T07:04:46.2258174Z       "path": "reconcile.py",
+2026-12-14T07:04:46.2258395Z       "bytes": 33266,
+2026-12-14T07:04:46.2258666Z       "sha256": "c4ef4742613fbdca7cfdf9f64fde41db3345cb40a0ccd595c5b10f91d6eb6ddf"
+2026-12-14T07:04:46.2258983Z     },
+2026-12-14T07:04:46.2259122Z     {
+2026-12-14T07:04:46.2259439Z       "path": "reconcile.py.api.json",
+2026-12-14T07:04:46.2259652Z       "bytes": 47156,
+2026-12-14T07:04:46.2259916Z       "sha256": "8bdd6edf74b02739744b8ff65cdc88852b2286055d1d9d0d79ffc7dd9f5bb5a1"
+2026-12-14T07:04:46.2260207Z     },
+2026-12-14T07:04:46.2260349Z     {
+2026-12-14T07:04:46.2260508Z       "path": "reconcile.stderr",
+2026-12-14T07:04:46.2260705Z       "bytes": 0,
+2026-12-14T07:04:46.2260960Z       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-14T07:04:46.2261250Z     },
+2026-12-14T07:04:46.2261395Z     {
+2026-12-14T07:04:46.2261553Z       "path": "reconcile.stdout",
+2026-12-14T07:04:46.2261756Z       "bytes": 157,
+2026-12-14T07:04:46.2262003Z       "sha256": "9e55041d14d58e38de11e6a69db43c46468103925c9197d66361cab88068d6ff"
+2026-12-14T07:04:46.2262290Z     },
+2026-12-14T07:04:46.2262435Z     {
+2026-12-14T07:04:46.2262706Z       "path": "reconciled/UnitaryEndpointExclusions.artifact-verification.json",
+2026-12-14T07:04:46.2263028Z       "bytes": 22674,
+2026-12-14T07:04:46.2263283Z       "sha256": "7a0e6f50b5e4f3b8768e6e8818303e360711ba5423ad3908217c8b2853bbedef"
+2026-12-14T07:04:46.2263568Z     },
+2026-12-14T07:04:46.2263714Z     {
+2026-12-14T07:04:46.2263930Z       "path": "reconciled/UnitaryEndpointExclusions.receipt.json",
+2026-12-14T07:04:46.2264203Z       "bytes": 66685,
+2026-12-14T07:04:46.2264462Z       "sha256": "453704e37d4a2877aecf4e54e84baf27ffa747bf217d871fecd5bb4425ed6d43"
+2026-12-14T07:04:46.2264754Z     },
+2026-12-14T07:04:46.2264900Z     {
+2026-12-14T07:04:46.2265138Z       "path": "reconciled/UnitaryEndpointExclusions.type-axiom.stdout",
+2026-12-14T07:04:46.2265538Z       "bytes": 6315,
+2026-12-14T07:04:46.2265789Z       "sha256": "ecc381de24cb5aff311398b51c11209d0778a826b54ecf4abdf674668ce7835c"
+2026-12-14T07:04:46.2266068Z     },
+2026-12-14T07:04:46.2266202Z     {
+2026-12-14T07:04:46.2266446Z       "path": "reconciled/UnitaryNextSeedBounds.artifact-verification.json",
+2026-12-14T07:04:46.2266749Z       "bytes": 22665,
+2026-12-14T07:04:46.2267011Z       "sha256": "119a81f26c78815bf05fe83f4b3b24a965ea07d70e349c8dde8634b3d3e1ef64"
+2026-12-14T07:04:46.2267301Z     },
+2026-12-14T07:04:46.2267440Z     {
+2026-12-14T07:04:46.2267643Z       "path": "reconciled/UnitaryNextSeedBounds.receipt.json",
+2026-12-14T07:04:46.2267902Z       "bytes": 66670,
+2026-12-14T07:04:46.2268319Z       "sha256": "9620ed2bc971fcbd113ca320121e72832bdf784b4ba6691bea2a6099efe92b6b"
+2026-12-14T07:04:46.2268628Z     },
+2026-12-14T07:04:46.2268770Z     {
+2026-12-14T07:04:46.2268989Z       "path": "reconciled/UnitaryNextSeedBounds.type-axiom.stdout",
+2026-12-14T07:04:46.2269265Z       "bytes": 6315,
+2026-12-14T07:04:46.2269522Z       "sha256": "ecc381de24cb5aff311398b51c11209d0778a826b54ecf4abdf674668ce7835c"
+2026-12-14T07:04:46.2269805Z     },
+2026-12-14T07:04:46.2269954Z     {
+2026-12-14T07:04:46.2270126Z       "path": "reconciled/reconciliation.json",
+2026-12-14T07:04:46.2270347Z       "bytes": 4414,
+2026-12-14T07:04:46.2270602Z       "sha256": "f06027d9417ee28675044af48d209ace6a139ddfd32e8798700842ae19a074b2"
+2026-12-14T07:04:46.2270880Z     },
+2026-12-14T07:04:46.2271022Z     {
+2026-12-14T07:04:46.2271176Z       "path": "request.json",
+2026-12-14T07:04:46.2271365Z       "bytes": 8474,
+2026-12-14T07:04:46.2271619Z       "sha256": "a3e55a5e3899a95c3d9171c2abedecb38ceedbe1d813f297c635f76bbd587125"
+2026-12-14T07:04:46.2271906Z     },
+2026-12-14T07:04:46.2272046Z     {
+2026-12-14T07:04:46.2272218Z       "path": "request.json.api.json",
+2026-12-14T07:04:46.2272425Z       "bytes": 12967,
+2026-12-14T07:04:46.2272685Z       "sha256": "118f20ff09b0db01ff107eb81bc789e7c524f5b02abca24cebf6be848f5a0b06"
+2026-12-14T07:04:46.2272979Z     },
+2026-12-14T07:04:46.2273120Z     {
+2026-12-14T07:04:46.2273274Z       "path": "run.json",
+2026-12-14T07:04:46.2273451Z       "bytes": 12543,
+2026-12-14T07:04:46.2273705Z       "sha256": "95c56d66c9a0fb151b54a237407994b783dc8feff7010b1c7a2d6f8555973020"
+2026-12-14T07:04:46.2273989Z     }
+2026-12-14T07:04:46.2274131Z   ]
+2026-12-14T07:04:46.2274283Z }
+2026-12-14T07:04:46.2274557Z QX4D_COLLECTION_JSON_END
+2026-12-14T07:04:46.2274942Z QX4D_RECONCILIATION_BINDING {"bytes": 4414, "sha256": "f06027d9417ee28675044af48d209ace6a139ddfd32e8798700842ae19a074b2"}
+2026-12-14T07:04:46.2275348Z QX4D_RECONCILIATION_JSON_BEGIN
+2026-12-14T07:04:46.2275540Z {
+2026-12-14T07:04:46.2275730Z   "schema": "e1052-endpoint-qx4d-reconciliation-v1",
+2026-12-14T07:04:46.2275984Z   "session": "sess-20261214-0559-qx4d",
+2026-12-14T07:04:46.2276193Z   "run_id": 49226307819,
+2026-12-14T07:04:46.2276372Z   "run_attempt": 1,
+2026-12-14T07:04:46.2276605Z   "activation_commit": "7c834556234896b3bf9144da82a187afb7f37d5a",
+2026-12-14T07:04:46.2276955Z   "scope": "Two endpoint research kernel gates; not the registered parent",
+2026-12-14T07:04:46.2277249Z   "success": true,
+2026-12-14T07:04:46.2277447Z   "status": "PASSED_FULL_RECONCILIATION",
+2026-12-14T07:04:46.2277670Z   "errors": [],
+2026-12-14T07:04:46.2277849Z   "official_stock_verdict": null,
+2026-12-14T07:04:46.2278264Z   "upstream_submission_or_merge_claimed": false,
+2026-12-14T07:04:46.2278504Z   "input_hashes": {
+2026-12-14T07:04:46.2278669Z     "run_json": {
+2026-12-14T07:04:46.2278835Z       "bytes": 12543,
+2026-12-14T07:04:46.2279101Z       "sha256": "95c56d66c9a0fb151b54a237407994b783dc8feff7010b1c7a2d6f8555973020"
+2026-12-14T07:04:46.2279390Z     },
+2026-12-14T07:04:46.2279540Z     "jobs_json": {
+2026-12-14T07:04:46.2279712Z       "bytes": 7106,
+2026-12-14T07:04:46.2279969Z       "sha256": "80318deb05b2a46aeb5264d9000ca03a9d1bbf13d966651606bb93b82c973cf0"
+2026-12-14T07:04:46.2280252Z     },
+2026-12-14T07:04:46.2280407Z     "artifacts_json": {
+2026-12-14T07:04:46.2280702Z       "bytes": 1547,
+2026-12-14T07:04:46.2280967Z       "sha256": "1b7e24c09adfce3c8f8d97e298c5d3eb405bcf2d869cc6e88b4d1dc2611c6634"
+2026-12-14T07:04:46.2281259Z     },
+2026-12-14T07:04:46.2281405Z     "request_json": {
+2026-12-14T07:04:46.2281572Z       "bytes": 8474,
+2026-12-14T07:04:46.2281838Z       "sha256": "a3e55a5e3899a95c3d9171c2abedecb38ceedbe1d813f297c635f76bbd587125"
+2026-12-14T07:04:46.2282133Z     }
+2026-12-14T07:04:46.2282286Z   },
+2026-12-14T07:04:46.2282434Z   "lanes": {
+2026-12-14T07:04:46.2282611Z     "UnitaryEndpointExclusions": {
+2026-12-14T07:04:46.2282821Z       "job_id": 151439438199,
+2026-12-14T07:04:46.2283009Z       "success": true,
+2026-12-14T07:04:46.2283192Z       "artifact_bytes_verified": true,
+2026-12-14T07:04:46.2283405Z       "raw_log_bytes": 193925,
+2026-12-14T07:04:46.2283721Z       "raw_log_sha256": "fcdfe35883b20afe917fb830b5534c25a2fe1c69ba029ca6e778afb323f6d508",
+2026-12-14T07:04:46.2284049Z       "text_bindings": {
+2026-12-14T07:04:46.2284240Z         "receipt_bytes": 66685,
+2026-12-14T07:04:46.2284563Z         "receipt_sha256": "453704e37d4a2877aecf4e54e84baf27ffa747bf217d871fecd5bb4425ed6d43",
+2026-12-14T07:04:46.2284900Z         "audit_stdout_bytes": 6315,
+2026-12-14T07:04:46.2285229Z         "audit_stdout_sha256": "ecc381de24cb5aff311398b51c11209d0778a826b54ecf4abdf674668ce7835c"
+2026-12-14T07:04:46.2285564Z       },
+2026-12-14T07:04:46.2285753Z       "reported_receipt_status": "passed",
+2026-12-14T07:04:46.2285988Z       "reported_receipt_errors": [],
+2026-12-14T07:04:46.2286190Z       "validation": {
+2026-12-14T07:04:46.2286370Z         "commands": 26,
+2026-12-14T07:04:46.2286553Z         "sources": 22,
+2026-12-14T07:04:46.2286724Z         "objects": 54,
+2026-12-14T07:04:46.2286902Z         "inherited_warning_count": 1,
+2026-12-14T07:04:46.2287113Z         "kernel_seconds": 1517.85
+2026-12-14T07:04:46.2287309Z       },
+2026-12-14T07:04:46.2287464Z       "artifact": {
+2026-12-14T07:04:46.2287632Z         "id": 16724278321,
+2026-12-14T07:04:46.2287924Z         "name": "e1052-endpoints-qx4d-UnitaryEndpointExclusions-49226307819-1",
+2026-12-14T07:04:46.2288413Z         "size_in_bytes": 1274523,
+2026-12-14T07:04:46.2288726Z         "digest": "sha256:5fda79e7f4eaf901eb15c9f10e508979830452a34a54ea5b27460b1752c3bfab",
+2026-12-14T07:04:46.2289054Z         "expired": false
+2026-12-14T07:04:46.2289224Z       },
+2026-12-14T07:04:46.2289645Z       "artifact_verification_sha256": "7a0e6f50b5e4f3b8768e6e8818303e360711ba5423ad3908217c8b2853bbedef",
+2026-12-14T07:04:46.2290011Z       "artifact_verification": {
+2026-12-14T07:04:46.2290210Z         "zip_bytes": 1274523,
+2026-12-14T07:04:46.2290500Z         "zip_sha256": "5fda79e7f4eaf901eb15c9f10e508979830452a34a54ea5b27460b1752c3bfab",
+2026-12-14T07:04:46.2290825Z         "zip_member_count": 84,
+2026-12-14T07:04:46.2291029Z         "command_streams_rehashed": 52,
+2026-12-14T07:04:46.2291245Z         "native_objects_rehashed": 54,
+2026-12-14T07:04:46.2291466Z         "native_object_bytes_rehashed": 3772184
+2026-12-14T07:04:46.2291687Z       }
+2026-12-14T07:04:46.2291830Z     },
+2026-12-14T07:04:46.2291992Z     "UnitaryNextSeedBounds": {
+2026-12-14T07:04:46.2292190Z       "job_id": 151439438558,
+2026-12-14T07:04:46.2292377Z       "success": true,
+2026-12-14T07:04:46.2292564Z       "artifact_bytes_verified": true,
+2026-12-14T07:04:46.2292769Z       "raw_log_bytes": 194000,
+2026-12-14T07:04:46.2293059Z       "raw_log_sha256": "5407985281866b214f97636249f1860b949dcf564525cdae414467c102b6620b",
+2026-12-14T07:04:46.2293370Z       "text_bindings": {
+2026-12-14T07:04:46.2293554Z         "receipt_bytes": 66670,
+2026-12-14T07:04:46.2293873Z         "receipt_sha256": "9620ed2bc971fcbd113ca320121e72832bdf784b4ba6691bea2a6099efe92b6b",
+2026-12-14T07:04:46.2294206Z         "audit_stdout_bytes": 6315,
+2026-12-14T07:04:46.2294536Z         "audit_stdout_sha256": "ecc381de24cb5aff311398b51c11209d0778a826b54ecf4abdf674668ce7835c"
+2026-12-14T07:04:46.2294862Z       },
+2026-12-14T07:04:46.2295029Z       "reported_receipt_status": "passed",
+2026-12-14T07:04:46.2295354Z       "reported_receipt_errors": [],
+2026-12-14T07:04:46.2295553Z       "validation": {
+2026-12-14T07:04:46.2295743Z         "commands": 26,
+2026-12-14T07:04:46.2295916Z         "sources": 22,
+2026-12-14T07:04:46.2296082Z         "objects": 54,
+2026-12-14T07:04:46.2296267Z         "inherited_warning_count": 1,
+2026-12-14T07:04:46.2296494Z         "kernel_seconds": 1385.338
+2026-12-14T07:04:46.2296691Z       },
+2026-12-14T07:04:46.2296841Z       "artifact": {
+2026-12-14T07:04:46.2297012Z         "id": 16725245271,
+2026-12-14T07:04:46.2297283Z         "name": "e1052-endpoints-qx4d-UnitaryNextSeedBounds-49226307819-1",
+2026-12-14T07:04:46.2297583Z         "size_in_bytes": 1273145,
+2026-12-14T07:04:46.2297894Z         "digest": "sha256:95f0766947f17dce3c0ace5b3bcd9d864b60cb2a0b47cf3387fb475ea830c3a4",
+2026-12-14T07:04:46.2298375Z         "expired": false
+2026-12-14T07:04:46.2298550Z       },
+2026-12-14T07:04:46.2298864Z       "artifact_verification_sha256": "119a81f26c78815bf05fe83f4b3b24a965ea07d70e349c8dde8634b3d3e1ef64",
+2026-12-14T07:04:46.2299245Z       "artifact_verification": {
+2026-12-14T07:04:46.2299443Z         "zip_bytes": 1273145,
+2026-12-14T07:04:46.2299740Z         "zip_sha256": "95f0766947f17dce3c0ace5b3bcd9d864b60cb2a0b47cf3387fb475ea830c3a4",
+2026-12-14T07:04:46.2300059Z         "zip_member_count": 84,
+2026-12-14T07:04:46.2300268Z         "command_streams_rehashed": 52,
+2026-12-14T07:04:46.2300486Z         "native_objects_rehashed": 54,
+2026-12-14T07:04:46.2300710Z         "native_object_bytes_rehashed": 3772184
+2026-12-14T07:04:46.2300924Z       }
+2026-12-14T07:04:46.2301073Z     }
+2026-12-14T07:04:46.2301221Z   },
+2026-12-14T07:04:46.2301453Z   "metadata_origin": "Caller-supplied original GitHub API responses",
+2026-12-14T07:04:46.2301811Z   "metadata_origin_independently_authenticated_by_this_program": false,
+2026-12-14T07:04:46.2302157Z   "zip_or_native_bytes_authenticated_without_supplied_zip": false,
+2026-12-14T07:04:46.2302440Z   "same_source_two_lane_invariants": true,
+2026-12-14T07:04:46.2302672Z   "full_artifact_authentication": true,
+2026-12-14T07:04:46.2302877Z   "observed_run": {
+2026-12-14T07:04:46.2303049Z     "status": "completed",
+2026-12-14T07:04:46.2303239Z     "conclusion": "success"
+2026-12-14T07:04:46.2303419Z   }
+2026-12-14T07:04:46.2303564Z }
+2026-12-14T07:04:46.2303720Z QX4D_RECONCILIATION_JSON_END
+2026-12-14T07:04:46.2378467Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-14T07:04:46.2378831Z with:
+2026-12-14T07:04:46.2379046Z   name: e1052-endpoints-qx4d-collected-49232159559-1
+2026-12-14T07:04:46.2379292Z   path: collection/
+2026-12-14T07:04:46.2379475Z   if-no-files-found: error
+2026-12-14T07:04:46.2379670Z   compression-level: 0
+2026-12-14T07:04:46.2379855Z   retention-days: 30
+2026-12-14T07:04:46.2380022Z   overwrite: false
+2026-12-14T07:04:46.2380199Z   include-hidden-files: false
+2026-12-14T07:04:46.2380395Z ##[endgroup]
+2026-12-14T07:04:46.3732390Z (node:2268) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T07:04:46.3733073Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T07:04:46.3801622Z With the provided path, there will be 21 files uploaded
+2026-12-14T07:04:46.3802687Z Artifact name is valid!
+2026-12-14T07:04:46.3803123Z Root directory input is valid!
+2026-12-14T07:04:46.9108386Z Beginning upload of artifact content to blob storage
+2026-12-14T07:04:46.9630276Z (node:2268) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T07:04:47.6183892Z Uploaded bytes 3270999
+2026-12-14T07:04:47.6813523Z Finished uploading artifact content to blob storage!
+2026-12-14T07:04:47.6814418Z SHA256 digest of uploaded artifact zip is e6693de05c406daf2e019e2ae1f247adee6277e819f89a3faf4aea3c3c498093
+2026-12-14T07:04:47.6815180Z Finalizing artifact upload
+2026-12-14T07:04:48.0280951Z Artifact e1052-endpoints-qx4d-collected-49232159559-1.zip successfully finalized. Artifact ID 16725657598
+2026-12-14T07:04:48.0282083Z Artifact e1052-endpoints-qx4d-collected-49232159559-1 has been successfully uploaded! Final size is 3270999 bytes. Artifact ID is 16725657598
+2026-12-14T07:04:48.0287532Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/49232159559/artifacts/16725657598
+2026-12-14T07:04:48.0502077Z Post job cleanup.
+2026-12-14T07:04:48.1197022Z [command]/usr/bin/git version
+2026-12-14T07:04:48.1229654Z git version 2.56.1
+2026-12-14T07:04:48.1258342Z Temporarily overriding HOME='/home/runner/work/_temp/07aed383-7332-4538-b1f0-83e4e8e1a4d2' before making global git config changes
+2026-12-14T07:04:48.1259076Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T07:04:48.1262925Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/driver
+2026-12-14T07:04:48.1299452Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T07:04:48.1355461Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T07:04:48.1576829Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T07:04:48.1607562Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T07:04:48.1827344Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T07:04:48.1857274Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T07:04:48.2207316Z Cleaning up orphan processes
+2026-12-14T07:04:48.2508750Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
