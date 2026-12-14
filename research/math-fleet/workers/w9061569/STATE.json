@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "Registry revision 6913, live G26 with original run ID and expiry 2026-12-14T12:01:42.886848Z; base e2a712e11eaea0e371ab9c5d02dbd640d53f7d43. Legacy control rev 1792 no assignment. Integrate under expected SHA; stock planner renewal only after verified state.",
+  "coordination": "Registry revision 6921, live G26 with original run ID and expiry 2026-12-14T12:37:31.209442Z; base 5ada4aa05251420045944bc33dd3abe0acb96081. Legacy control rev 1792 no assignment. Integrate under expected SHA; stock planner renewal only after verified state.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -5117,6 +5117,40 @@
         },
         "scope": "Both local Python scripts and outputs attached, not claimed remotely archived. Two byte-identical executions each. Overlapping actual graph controls; expanded Petersen mixed-triangle positive controls. Synthetic scalar profiles distinct from graphs."
       }
+    },
+    "g26_paired_far_slots": {
+      "proof": "59a5df38d2a6df64c54defe369cfaab90038384b",
+      "proof_path": "research/math-fleet/workers/w9061569/paired_far_slots.md",
+      "verification_branch": "verification/w9061569-g26-paired-far-slots-20261214",
+      "scope": "All actual regular and irregular C4-free graphs: align local shifts k_v=K-r_v, average two adjacent rounded gaps to exact squared residual, and use antisymmetry BA-AB. Each mixed triangle-free/covered original wedge forces at least one squared unit. sum(T+2h)+W <= (1/2)sum[R_v(k_v)+R_v(k_v-1)], W=sum b(g-b). At every fixed offset, beta=2j+3/2, a=frac(beta-alpha), M=max(a,1-a): kappa+tau+((1-M)/(1+M))*(a²+(1-2a)tau)<=beta-2alpha. Regular nearest band kappa+tau<=17/12, strictly stronger than previous envelope for 1/3<tau<2/3; at tau=1/2 cap 11/12 vs 1. Scalar profile (tau,kappa)=(1/2,19/20) separated, not graph. No universal forbidden orders; graph and asymptotic proof mathematical.",
+      "module": {
+        "source": "regular/PairedFarSlots.lean",
+        "source_commit": "fa0bfe7251e1f3a914341229ff0bc821d4853d2c",
+        "run": 49278712855,
+        "job": 151615593803,
+        "blob": "b422ab37d36e64f39ba7c51017244437c5ec7c1b",
+        "sha256": "31a9c7cff20d8427f86c8ce239f5c1277af95927b2dc000473cfc32fad084170",
+        "declarations": 7,
+        "exit_code": 0
+      },
+      "receipt_commit": "2793d7642e2ba9989e1c197b44a516471c9678af",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g26/paired-far-slots-receipts.json",
+      "historical_declarations": 10,
+      "audit": {
+        "graphs": 167,
+        "irregular": 114,
+        "mixed_wedges": 2406,
+        "positive_mixed_graphs": 74,
+        "unordered_pair_checks": 65068,
+        "paired_global_ledgers": 1634,
+        "positive_debits": 803,
+        "square_equalities": 43,
+        "rational_convex_checks": 40401,
+        "nearest_scalar_checks": 201,
+        "source_sha256": "f71c241a8e8f5a08acfb0a0bd87006d703879dac73be3801bbbf770f82750f45",
+        "result_sha256": "73f4308875a5f5bd5a713d41be6849913032d184bb3873d738611bd8bcff60",
+        "scope": "Two byte-identical local executions; previous graph-generator helper attachment required. No remote audit bytes claimed. No finite strict improvement over sum of individually optimized prior local caps in sample; strict limiting scalar separation only."
+      }
     }
   },
   "results": [
@@ -5789,7 +5823,7 @@
       "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json"
     }
   },
-  "next_action": "Use far-neighborhood shifted-slot equality rigidity and original adjacency mixing to derive further graph-level lower bounds on leave triangles or forced structure, not just upper caps; pursue universal forbidden orders. Do not replay verified modules.",
+  "next_action": "Use paired-slot equality and row/column residual transport to obtain further graph-level lower bounds on leave triangles or forced configurations; prioritize unrestricted forbidden orders, not repeated auxiliaries.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -6099,20 +6133,18 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Shifted far-neighborhood slot inequality and graph mixing debit at all fixed offsets; no canonical root proof.",
+  "current_scope": "Paired far-neighborhood residual squares and mixed original wedges, all fixed offsets; root open.",
   "most_recent_pinned_check": {
     "runs": [
-      49270419339,
-      49270824874,
-      49271148806
+      49278712855
     ],
-    "status": "all success first compilation",
-    "declarations": 17,
-    "receipt": "8b2279f8537a8c97aaf33885cb9247f67e8ffd09"
+    "status": "success first compilation; exact current/immutable source bytes and compiler output",
+    "declarations": 7,
+    "receipt": "2793d7642e2ba9989e1c197b44a516471c9678af"
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
-    "root": "Public exact Lean statement open.",
+    "root": "Public exact Lean statement open; canonical proof path 404.",
     "h2_1052": {
       "receipt": 36646,
       "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
@@ -6125,19 +6157,20 @@
       "replacement_receipt": 50306,
       "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "credit": "Cameron-Lyons",
-      "canonical_read": "rate limited; historical established attribution preserved"
+      "canonical_read": "429; immutable landing attribution rechecked"
     },
     "descendant_59224": {
       "landing": "9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
+      "blob": "756fbf60b77412f8c7f06880bc99f839bb5edef1",
       "credit": "tharunekam",
-      "canonical_read": "landing metadata fresh confirmed, byte read rate limited"
+      "canonical_read": "fresh immutable/current match"
     },
     "w103_pr328": {
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
     },
-    "w121": "47718911940 compile failure/archive success; 47718378237 compile success. Read-only.",
-    "limitations": "Signed API endpoints inaccessible; no duplicate submission. Independent helper agents unavailable."
+    "w121": "47718911940 compile failure/archive success; 47718378237 compile success; read-only.",
+    "limitations": "No duplicate submission. No independent helper agent capability."
   },
   "formalization": {
     "g23_binary_rank_profile": {
