@@ -1,0 +1,48 @@
+# INERT: copy into .github/workflows/ only after review and explicit activation.
+# Session: sess-20261214-0559-qx4d.
+name: Authenticate original row701 artifacts qx4d
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - 'verification/erdos1052/session-qx4d/row701/recovery/hosted/fetch_and_reconcile.py'
+      - '.github/workflows/e1052-row701-qx4d-collect.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: e1052-row701-qx4d-collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out reviewed collection wrapper
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-qx4d/row701/recovery/hosted/fetch_and_reconcile.py
+      - name: Authenticate existing prepared and complete row701 artifacts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -c 'import hashlib,pathlib; p=pathlib.Path("driver/verification/erdos1052/session-qx4d/row701/recovery/hosted/fetch_and_reconcile.py"); raw=p.read_bytes(); assert len(raw)==16045; assert hashlib.sha256(raw).hexdigest()=="da6bd39560f54207267138391a971f7f9b00c8e47e59b2318133a6863ea8b2d9"; compile(raw,str(p),"exec")'
+          python3 -I driver/verification/erdos1052/session-qx4d/row701/recovery/hosted/fetch_and_reconcile.py --results collection
+      - name: Preserve original bytes, provenance, and actual reconciliation outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1052-row701-qx4d-collected-${{ github.run_id }}-${{ github.run_attempt }}
+          path: collection/
+          if-no-files-found: error
+          compression-level: 0
+          include-hidden-files: true
+          retention-days: 30
