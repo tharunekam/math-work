@@ -1,0 +1,150 @@
+{
+  "schema": "e1052-row669-authenticator-independent-static-review/v1",
+  "session_id": "sess-20261214-0558-5a57",
+  "reviewer": "/root/audit_swarm",
+  "status": "PASS_STATIC_REVIEW",
+  "controls": {
+    "script": {
+      "git_blob": "96ffc9ec92bab937c27f6217cf943da7f53e528c",
+      "bytes": 32935,
+      "sha256": "c7076fa438d25cee69220fddaa4019b6ed3f69da7b0f1005488c3d866bdb2bca"
+    },
+    "workflow": {
+      "git_blob": "7441838e62fb840ca7a39bbbb416d4871cb88404",
+      "bytes": 2770,
+      "sha256": "a28d6b0f27788ac3fb0dba8e191917d5ababc0ea88939e97fcf064aa8872786e"
+    }
+  },
+  "reviewed_previous_script": "053c041806eec649791fa255f54ba961be5847b8",
+  "final_delta_receipt": "460ebbc8db7941d2f694eeb9969303813e82ba8b",
+  "decision": "The exact final authenticator/workflow can be installed and executed to authenticate the fixed successful row669 producer and export only unattached owned Git objects. No original ZIP acceptance is claimed by this static review.",
+  "independent_live_readbacks": {
+    "run": {
+      "id": 49232721448,
+      "run_attempt": 1,
+      "head_sha": "c0b6e81bfe3564b8d7dc7c2cc1625b665e470794",
+      "head_branch": "swarm/problem-Erdos1052.erdos_1052",
+      "workflow_id": 453115194,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "job": [
+      {
+        "id": 151460223299,
+        "run_id": 49232721448,
+        "run_attempt": 1,
+        "head_sha": "c0b6e81bfe3564b8d7dc7c2cc1625b665e470794",
+        "head_branch": "swarm/problem-Erdos1052.erdos_1052",
+        "status": "completed",
+        "conclusion": "success",
+        "required_stages": [
+          {
+            "name": "Generate and freeze exact full-cursor obligations",
+            "conclusion": "success"
+          },
+          {
+            "name": "Fresh strict compilation and independent kernel replay of all 28 modules",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16725691602,
+        "name": "e1052-row669-prepared-5a57-49232721448-1",
+        "size_in_bytes": 3554917,
+        "digest": "sha256:06f49717453b12e1a32da0053f5266e6af2bb4e4c04b89275075b4da5a561d34",
+        "expired": false,
+        "workflow_run": {
+          "id": 49232721448,
+          "repository_id": 1481102258,
+          "head_repository_id": 1481102258,
+          "head_branch": "swarm/problem-Erdos1052.erdos_1052",
+          "head_sha": "c0b6e81bfe3564b8d7dc7c2cc1625b665e470794"
+        }
+      },
+      {
+        "id": 16725519005,
+        "name": "e1052-row669-complete-5a57-49232721448-1",
+        "size_in_bytes": 7523788,
+        "digest": "sha256:221fe3c3148155bab4f09031f97dfd29ca08f3b8ff5451b1d169c2148ad31aeb",
+        "expired": false,
+        "workflow_run": {
+          "id": 49232721448,
+          "repository_id": 1481102258,
+          "head_repository_id": 1481102258,
+          "head_branch": "swarm/problem-Erdos1052.erdos_1052",
+          "head_sha": "c0b6e81bfe3564b8d7dc7c2cc1625b665e470794"
+        }
+      }
+    ],
+    "active_request": {
+      "commit": "c0b6e81bfe3564b8d7dc7c2cc1625b665e470794",
+      "path": "verification/erdos1052/session-5a57/row669/request.json",
+      "git_blob": "8110287353066caed8816965d7f73e5a4c143c5f",
+      "approved_disabled_blob": "e3f23f3d97f32758228cc9543be76e4f75a5afdd",
+      "enabled_only_delta": true
+    },
+    "original_job_log": {
+      "git_blob": "51900be26a2f4447eea2208de9eba51edbcecc0a",
+      "actual_labels_count": 64,
+      "labels_match_all_64": true,
+      "modules": 28,
+      "commands": 59
+    }
+  },
+  "reviewed_trust_chain": {
+    "frozen_archive_reader": {
+      "commit": "7103621562b4884684f00891312fe7025918d359",
+      "git_blob": "0cfcc493a37c2d4430ce7a169f3691f9bf7dd6a0",
+      "sha256": "615cc1234b242a26767e1425bed0bcaf08c62276264f1e39e8357782a0ccc602"
+    },
+    "frozen_producer_verifier": "d45e6d12a46359f5c934a6c451cfc023a12cd1a2",
+    "independent_literal_contract": "de5d8736a5b55ef28bec58d61e3810d19e1a46cb",
+    "original_input": "4e4a008a86dc0d5876cecf1ba0813d324674c6ee",
+    "imported_python": "Only the frozen reviewed archive reader and frozen verifier are imported. No code from original artifact members is imported or executed."
+  },
+  "acceptance_checks_reviewed": [
+    "Fixed original run, attempt, head, branch, workflow and unique successful job; both required generation/proof stages must succeed.",
+    "Both fixed artifacts must match direct API ID/name/size/SHA256/expiry/origin, then downloaded original ZIP bytes must match size and digest.",
+    "Unmodified Archive validates full root checksum inventory and every member; nested prepared/proof indexes must also be complete and exact. Every prepared member except its root index remains byte-identical in the complete archive.",
+    "Executing authentication controls equal committed bytes; original control checkout equals original run head; exact active request and all original controls match archived provenance and both stage receipts.",
+    "Exact 28-module sequence, one original input, claim/source provenance, four original source pins and literal contract; every prepared and proof source byte fingerprint matches the manifest. Source audits are independently recomputed with exact ordered imports and no forbidden proof tokens.",
+    "Exact 45 named axiom targets; raw actual audit stdout is parsed with the frozen verifier and must equal reported recursive standard-axiom dependencies. Generated audit source must equal the expected imports and print commands.",
+    "Setup and three runtime manifest copies bind authenticated official Lean archive, exact compiler commit and binary hashes. Successful producer runtime checks attest retained SDK bytes; those SDK bytes are not in these ZIPs and are not independently rehashed here.",
+    "All 59 native command records must have exact ordered label/index/argv/cwd/environment, zero exit, correct 3500 MiB and 300-second limits, one thread, strict trust/warning/asynchronous options, and matching complete raw stdout/stderr/resource hashes. Ordinary compilation output must be empty; each kernel record must confirm replay.",
+    "Full archived proof object inventory matches the proof receipt and only expected module companions are allowed. Every module has a valid primary object. Exact proof Lean source inventory excludes extraneous source modules.",
+    "Five preparation command records and all raw streams are bound separately. Original direct job log must contain exactly the ordered five generation plus 59 native labels; these preparatory commands are not counted as proof commands.",
+    "Archived proof/verify.py and runner_sha256 equal the frozen verifier. Canonical invocation is explicitly an in-process main call with exact source/manifests/hashes/runtime/output/sys.argv and 3500/300/300 options.",
+    "Native-row acceptance is set only after all checks. Official stock, root problem, publication and Lean-executed flags remain false. Export failure can preserve evidence authentication while returning failure for incomplete export."
+  ],
+  "mutation_and_workflow_review": {
+    "permissions": "contents:write and actions:read are used only for original evidence reads and unattached Git blob/tree exports authorized by parent/user.",
+    "allowed_post_endpoints": [
+      "/git/blobs",
+      "/git/trees"
+    ],
+    "forbidden_actions": "No ref, branch, commit, PR, issue, messaging or Lean command is issued. Git subprocesses only read repository identity and committed bytes.",
+    "allowed_export_prefixes": [
+      "lemmas/E1052Session5a57/Row669/",
+      "verification/erdos1052/session-5a57/row669/result/"
+    ],
+    "mathematical_exports": 24,
+    "exports": "Exact authenticated generated sources, source/proof/runtime receipts, original API/log records, original complete nonnative text bundle and original object identities, plus directly readable native/generation raw-stream JSON and a manifest. Tree construction has no base_tree and every path is checked before posting.",
+    "network": "Authenticated requests are restricted to the fixed repository API prefix. Download redirects must be HTTPS and credential-free; Authorization is deliberately removed from redirected requests. POST redirects are disabled.",
+    "archives": "Both complete unchanged original ZIPs, including native object bytes, are preserved in a 90-day authentication artifact with complete checksum index and hidden files included.",
+    "workflow": "Pinned checkout/upload actions; checkout original producer and archive reader at exact commits; python3 -I; 20-minute limit; no proof or installation step."
+  },
+  "final_changes_verified": [
+    "Archived canonical verifier and runner hash check added without weakening existing acceptance.",
+    "Exact canonical sys.argv/source-root/top-level resource limits check added without changing native commands.",
+    "Owned native-streams.json and generation-streams.json contain all raw UTF-8 stdout/stderr/resource samples for offline readback; no scope or permission expansion."
+  ],
+  "limitations": {
+    "syntax_execution": "No Python parser execution or Lean execution is claimed in this static review while the execution environment is unavailable.",
+    "artifacts": "This reviewer independently read original API metadata and the durable original job log, but has not locally downloaded/decompressed the original ZIPs. The forthcoming pinned authentication run must succeed before artifact acceptance/export is recorded.",
+    "claim_scope": "Original ordinary row669: original table position 709, width 21517, exponent 53, and original literal packed certificate. No neighboring row, entire root theorem, stock check or upstream publication is asserted."
+  }
+}

@@ -1,0 +1,65 @@
+name: E1052 original row669 artifact authentication and unattached export
+on:
+  push:
+    branches: ['swarm/problem-Erdos1052.erdos_1052']
+    paths:
+      - 'verification/erdos1052/session-5a57/row669/artifact-auth/authenticate.py'
+      - '.github/workflows/e1052-row669-artifact-auth-5a57.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: e1052-row669-artifact-authentication-5a57
+  cancel-in-progress: false
+jobs:
+  authenticate:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out exact authentication controls
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: authentication
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-5a57/row669/artifact-auth/authenticate.py
+            /.github/workflows/e1052-row669-artifact-auth-5a57.yml
+      - name: Check out fixed original producer controls
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c0b6e81bfe3564b8d7dc7c2cc1625b665e470794
+          path: frozen
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-5a57/row669/
+            /.github/workflows/e1052-row669-5a57.yml
+      - name: Check out frozen already reviewed ZIP reader
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7103621562b4884684f00891312fe7025918d359
+          path: archive-reader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/e107-reduced-9538/session-5a57/source-clean/audit_artifact.py
+      - name: Authenticate original evidence and create only unattached owned Git objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I authentication/verification/erdos1052/session-5a57/row669/artifact-auth/authenticate.py \
+            --frozen frozen --archive-reader archive-reader --output "$RUNNER_TEMP/row669-authenticated"
+      - name: Preserve original ZIPs and complete authentication evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1052-row669-authenticated-5a57-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/row669-authenticated/
+          include-hidden-files: true
+          retention-days: 90
+          if-no-files-found: error
