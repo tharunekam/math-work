@@ -49,8 +49,10 @@ private theorem packet_of_last_ne {h : Fin 16 → Fin 16 → Fin 16 → Bool}
     {a b c d : Fin 16} (hab : a < b) (hbc : b < c) (hcd : c < d) {u v : Bool}
     (hne : u ≠ v) (h1 : h a b d = u) (h2 : h a c d = v) (h3 : h b c d = v) :
     h a b c = u := by
-  clear h3
-  exact (packet_of_mid_ne hp hab hbc hcd hne h1 h2).1
+  rcases hp a b c d hab hbc hcd with ⟨_, e2⟩ | ⟨e1, _⟩ | ⟨e1, e2⟩
+  · exact (hne (h1.symm.trans (e2.trans h2))).elim
+  · exact e1.trans h1
+  · exact (hne (h1.symm.trans (e1.trans (e2.trans h3)))).elim
 
 private theorem packet_of_first_ne {h : Fin 16 → Fin 16 → Fin 16 → Bool}
     (hp : ∀ a b c d, a < b → b < c → c < d →
@@ -60,8 +62,10 @@ private theorem packet_of_first_ne {h : Fin 16 → Fin 16 → Fin 16 → Bool}
     {a b c d : Fin 16} (hab : a < b) (hbc : b < c) (hcd : c < d) {u v : Bool}
     (hne : u ≠ v) (h1 : h a b c = u) (h2 : h a b d = u) (h3 : h a c d = v) :
     h b c d = v := by
-  clear h1
-  exact (packet_of_mid_ne hp hab hbc hcd hne h2 h3).2
+  rcases hp a b c d hab hbc hcd with ⟨e1, e2⟩ | ⟨_, e2⟩ | ⟨e1, _⟩
+  · exact (hne (h1.symm.trans (e1.trans (e2.trans h3)))).elim
+  · exact e2.symm.trans h3
+  · exact (hne (h2.symm.trans (e1.trans h3))).elim
 
 private theorem xor4_pair (u v : Bool) : (((u.xor u).xor v).xor v) = false := by
   cases u <;> cases v <;> rfl

@@ -1,0 +1,173 @@
+{
+  "schema": "e107-canonical-proof-body-compatibility/v2",
+  "session": "sess-20261214-0558-5a57",
+  "status": "TERM_PROOF_SOURCE_ONLY_REQUIRES_SAME_STRICT_COMPLETE_GRAPH_AND_KERNEL_GATE",
+  "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1",
+  "original": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+    "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean",
+    "bytes": 31796,
+    "sha256": "c188fa0d17e7d8bf0a1f8575a7c0a7fbd0e57a5605b08ea06e4bd231308c2ba5",
+    "git_blob": "4aa9ea5ac3a1d47b12cfa777b1766ebb03b7bda7"
+  },
+  "derived": {
+    "repository": "tharunekam/math-work",
+    "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1H2R1.lean",
+    "bytes": 32143,
+    "sha256": "d66b8944912953a19fe2b9fa1b2aa2a28b4f78a295a125681de495aa2bdadb9d",
+    "git_blob": "3af07fcfb5034cf141448d1ce8fbf8847c7aa070"
+  },
+  "previous_failed_derived_source": {
+    "source_checkpoint": "541929eeab6ce488446aca730aa0093d5c7c83c8",
+    "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1H2R1.lean",
+    "bytes": 31836,
+    "sha256": "e1cd3d84ff5322d0ec0b6391d536c26f388942e265600eb5448f55191bc9135e",
+    "git_blob": "b3a66c3cf90f67ceefe6f93f1595780ce82c68ba",
+    "metadata_git_blob": "9f466131d5d17e8b034678c3134b853e3477a65c",
+    "status": "DEAD_END_FOR_STRICT_UNUSED_VARIABLE_CHECK",
+    "preserved_in_immutable_history": true
+  },
+  "actual_failure_evidence": {
+    "index": {
+      "bytes": 9312,
+      "sha256": "9c8614b4850be2dabd7137f369d00ce6920d07f47360db7e74a9fd2ee9ea575d",
+      "git_blob": "47e5bdbd8504b40864064f3efeb4ab91ba2a2607"
+    },
+    "activation_commit": "29feaeebf62d58cdba5cce9025d24cc217e13b21",
+    "binding_freeze": "7ecf8fd5fae13f6265a65c7e6e7e53b0b21f49ee",
+    "runs": [
+      {
+        "quadrant": 3,
+        "run_id": 49244474586,
+        "job_id": 151498839618,
+        "artifact_id": 16730904396,
+        "artifact_size_in_bytes": 1007546,
+        "artifact_digest": "sha256:49364ea01f6f6f619ef97ed3d1c8fac1bf8e7a01e1b92bebf3e4135a32854e96"
+      },
+      {
+        "quadrant": 4,
+        "run_id": 49244474688,
+        "job_id": 151498839930,
+        "artifact_id": 16731666644,
+        "artifact_size_in_bytes": 1005656,
+        "artifact_digest": "sha256:74401c7f3da344b38e23b82eee6a242ee74adaee679563abbc851d8ee44cb654"
+      }
+    ],
+    "identical_stdout": {
+      "bytes": 1094,
+      "sha256": "f02759c0d26b4b8f486581eacaccb48c5bd7fa625dfce10dcf65aa7c075cf27f",
+      "git_blob": "577c93c6b0eb16cf63165be77b0f9f0fbcc67b65"
+    },
+    "stderr_bytes": 0,
+    "compiler_exit_code": 1,
+    "unchanged_success_reader_rejected_both": true
+  },
+  "dead_end_analysis": {
+    "failed_approach": "Explicit clear h3 and clear h1 before the original projection proofs.",
+    "actual_reason": "The actual pinned compiler still reports both signature binders as unused. The initial source-level inference from getFVarIds was incomplete.",
+    "pinned_source": {
+      "repository": "leanprover/lean4",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "path": "src/Lean/Linter/UnusedVariables.lean",
+      "git_blob": "5fffdbe0d2d380a83e0aa43656b54af7c56c7b8c",
+      "lines": [
+        396,
+        414
+      ]
+    },
+    "explanation": "With default analyzeTactics=false and tactic nodes present, the linter takes the instantiated BodyInfo expression and ignores the inner tactic term-info nodes. Clear leaves no use in the final proof expression; this explains why its identifier resolution was insufficient.",
+    "new_idea": "Use the original three-case packet axiom itself. Equality-composition proofs now genuinely depend on h1, h2 and h3 in the final proof terms."
+  },
+  "exact_replacements": [
+    {
+      "original_start_line": 51,
+      "before": "    h a b c = u :=\n  (packet_of_mid_ne hp hab hbc hcd hne h1 h2).1\n",
+      "after": "    h a b c = u := by\n  rcases hp a b c d hab hbc hcd with ⟨_, e2⟩ | ⟨e1, _⟩ | ⟨e1, e2⟩\n  · exact (hne (h1.symm.trans (e2.trans h2))).elim\n  · exact e1.trans h1\n  · exact (hne (h1.symm.trans (e1.trans (e2.trans h3)))).elim\n",
+      "reason": "Use the original three-case packet axiom; the first and third cases genuinely use h2 and h3 to contradict hne, while the middle equality proves the target."
+    },
+    {
+      "original_start_line": 61,
+      "before": "    h b c d = v :=\n  (packet_of_mid_ne hp hab hbc hcd hne h2 h3).2\n",
+      "after": "    h b c d = v := by\n  rcases hp a b c d hab hbc hcd with ⟨e1, e2⟩ | ⟨_, e2⟩ | ⟨e1, _⟩\n  · exact (hne (h1.symm.trans (e1.trans (e2.trans h3)))).elim\n  · exact e2.symm.trans h3\n  · exact (hne (h2.symm.trans (e1.trans h3))).elim\n",
+      "reason": "Use the original three-case packet axiom; the first and third cases genuinely use h1 and h2 to contradict hne, while the middle equality proves the target."
+    },
+    {
+      "original_start_line": 207,
+      "before": "      push_neg at hne\n",
+      "after": "      push Not at hne\n",
+      "reason": "Use the direct supported syntax suggested by the pinned compiler for the same negation push."
+    }
+  ],
+  "mathematical_review": {
+    "last_ne": [
+      "First packet case contradicts hne using h1.symm, e2 and h2.",
+      "Second packet case proves the exact target by e1.trans h1.",
+      "Third packet case contradicts hne using h1.symm, e1, e2 and h3."
+    ],
+    "first_ne": [
+      "First packet case contradicts hne using h1.symm, e1, e2 and h3.",
+      "Second packet case proves the exact target by e2.symm.trans h3.",
+      "Third packet case contradicts hne using h2.symm, e1 and h3."
+    ],
+    "unused_case_components": "Use anonymous rcases pattern fields; no new named unused binders."
+  },
+  "preserved_helper": {
+    "name": "packet_of_mid_ne",
+    "entire_declaration": {
+      "bytes": 691,
+      "sha256": "b1dca8d0ca0fbd79614eb389efebdd54e4766ace4a6b143da1f268c6d72c4779",
+      "git_blob": "0b066618f7720b0366fc5895872f5189c0374747"
+    },
+    "unchanged_actual_call_lines_in_new_source": [
+      245,
+      249
+    ],
+    "name_occurrences": 3,
+    "scope": "Definition plus two remaining genuine calls. No private declaration was deleted, renamed, or artificially referenced."
+  },
+  "actual_static_execution": {
+    "command_kind": "Native Python exact forward/inverse regions, complete declaration-prefix comparison, preserved entire helper, imports/options and source fingerprints",
+    "exit_code": 0,
+    "status": "PASS_STATIC",
+    "original": {
+      "bytes": 31796,
+      "sha256": "c188fa0d17e7d8bf0a1f8575a7c0a7fbd0e57a5605b08ea06e4bd231308c2ba5",
+      "git_blob": "4aa9ea5ac3a1d47b12cfa777b1766ebb03b7bda7"
+    },
+    "derived": {
+      "bytes": 32143,
+      "sha256": "d66b8944912953a19fe2b9fa1b2aa2a28b4f78a295a125681de495aa2bdadb9d",
+      "git_blob": "3af07fcfb5034cf141448d1ce8fbf8847c7aa070"
+    },
+    "exact_inverse": true,
+    "declaration_prefix_count": 15,
+    "declaration_prefix_sha256": "24182cd2fb083ec230edf3100414293ba4ffbfe0a63c49ecd52efc8b45da98b2",
+    "unchanged_packet_of_mid_ne": {
+      "bytes": 691,
+      "sha256": "b1dca8d0ca0fbd79614eb389efebdd54e4766ace4a6b143da1f268c6d72c4779",
+      "git_blob": "0b066618f7720b0366fc5895872f5189c0374747"
+    },
+    "packet_of_mid_ne_name_occurrences_after": 3,
+    "imports_unchanged": [
+      "import OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1"
+    ],
+    "options_unchanged": [],
+    "placeholder_unsafe_native_decide_tokens_or_axiom_declarations": [],
+    "unified_diff": "--- original\n+++ owned-term-proof\n@@ -48,8 +48,11 @@\n       (h a b d = h a c d ∧ h a c d = h b c d))\n     {a b c d : Fin 16} (hab : a < b) (hbc : b < c) (hcd : c < d) {u v : Bool}\n     (hne : u ≠ v) (h1 : h a b d = u) (h2 : h a c d = v) (h3 : h b c d = v) :\n-    h a b c = u :=\n-  (packet_of_mid_ne hp hab hbc hcd hne h1 h2).1\n+    h a b c = u := by\n+  rcases hp a b c d hab hbc hcd with ⟨_, e2⟩ | ⟨e1, _⟩ | ⟨e1, e2⟩\n+  · exact (hne (h1.symm.trans (e2.trans h2))).elim\n+  · exact e1.trans h1\n+  · exact (hne (h1.symm.trans (e1.trans (e2.trans h3)))).elim\n \n private theorem packet_of_first_ne {h : Fin 16 → Fin 16 → Fin 16 → Bool}\n     (hp : ∀ a b c d, a < b → b < c → c < d →\n@@ -58,8 +61,11 @@\n       (h a b d = h a c d ∧ h a c d = h b c d))\n     {a b c d : Fin 16} (hab : a < b) (hbc : b < c) (hcd : c < d) {u v : Bool}\n     (hne : u ≠ v) (h1 : h a b c = u) (h2 : h a b d = u) (h3 : h a c d = v) :\n-    h b c d = v :=\n-  (packet_of_mid_ne hp hab hbc hcd hne h2 h3).2\n+    h b c d = v := by\n+  rcases hp a b c d hab hbc hcd with ⟨e1, e2⟩ | ⟨_, e2⟩ | ⟨e1, _⟩\n+  · exact (hne (h1.symm.trans (e1.trans (e2.trans h3)))).elim\n+  · exact e2.symm.trans h3\n+  · exact (hne (h2.symm.trans (e1.trans h3))).elim\n \n private theorem xor4_pair (u v : Bool) : (((u.xor u).xor v).xor v) = false := by\n   cases u <;> cases v <;> rfl\n@@ -204,7 +210,7 @@\n     constructor\n     · rintro ⟨hpU, hpL⟩\n       by_contra hne\n-      push_neg at hne\n+      push Not at hne\n       have hpa : a < p := lt_of_le_of_ne (hbndU p hpU).1 (Ne.symm hne.1)\n       have hpb : p < b := lt_of_le_of_ne (hbndU p hpU).2 hne.2\n       have ht : h a p b = true := hU a haU p hpU b hbU hpa hpb\n",
+    "lean_executed": false
+  },
+  "source_path_owned_by_session": true,
+  "original_upstream_source_overwritten": false,
+  "peer_source_overwritten": false,
+  "strict_flags_changed": false,
+  "linter_options_changed": false,
+  "hypotheses_changed": false,
+  "theorem_signatures_changed": false,
+  "Lean_executed": false,
+  "accepted_native_quadrant": false,
+  "official_stock_accepted": false,
+  "root_problem_proved": false,
+  "publication_performed": false,
+  "ref_mutation_by_subagent": false
+}
