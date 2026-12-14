@@ -1,0 +1,74 @@
+{
+  "generation": 93,
+  "run_id": "w39-recovery-20261214t1506z",
+  "parent": "f1eea4eb327b616cc49b8856daec4bc837debcde",
+  "operations_heartbeat": "b9b947d683abae9ef017c9e1aa29692f181fe410",
+  "scope": "Disjoint extension of G93 single-coordinate census. Every feasible lift of each of 14 newly discovered odd residue classes, excluding all original 128 classes. Finite only.",
+  "theory": "With all coordinates except distinct primes p,q held fixed, let S be the distinct shifts not covered by those other coordinates. For a residue u mod p and v mod q, write A_u=|{h in S:h=u mod p}|, B_v=|{h in S:h=v mod q}|, C_uv=|{h in S:h=u mod p,h=v mod q}|. Exactly |S|-A_u-B_v+C_uv shifts survive the two chosen coordinates, by inclusion-exclusion. Maximize A_u+B_v-C_uv over all pairs; strict increases reduce the nonnegative integer global survivor count. Each sweep scans every odd-prime pair; terminating after no strict improvement gives genuine pair-coordinate local optimality (not a global minimum). The audit independently recomputes the remaining-coverage multiplicity, checks each pair and each residue choice, and directly screens all eligible shifts for each new target.",
+  "random_seed": "0x93A154404",
+  "seed_classes": 128,
+  "improved_seeds": 69,
+  "strict_updates": 136,
+  "total_score_improvement": 293,
+  "old_best": 189,
+  "new_best": 187,
+  "new_classes": 14,
+  "min_survivors": 187,
+  "max_survivors": 198,
+  "pairs_checked_per_new_class": 120,
+  "targets": 1444,
+  "distinct_occurrences": 37646,
+  "indexed_occurrences": 37721,
+  "minimum": 12,
+  "maximum": 41,
+  "zero": 0,
+  "minimizers": [
+    "1091971201262775806088691",
+    "1167221046490758905283793"
+  ],
+  "tests": 140709,
+  "combined": {
+    "classes": 142,
+    "targets": 14648,
+    "intersection": 0,
+    "indexed_occurrences": 388312,
+    "distinct_occurrences": 387078,
+    "minimum": 10,
+    "zero": 0
+  },
+  "stream": {
+    "bytes": 643579,
+    "sha256": "790e50f1f69501968a239710f262955741f115114643cebd7b6809d57d796571",
+    "byte_identical": true,
+    "raw_streams_archived": false
+  },
+  "sha256": {
+    "pair.cpp": "4f6c4b60efaa39acfd86a56a15352bb14ef2fb21a02671861d39c1ad34acbfa0",
+    "pair-classes.tsv": "11db01560488c5e630a7d6a1890e59cc197a1883d2f0d50826318413d04f5022",
+    "pair-primary.log": "52bf3e06f73b509f3d7cbad580dc71b0f093f0f398632b985c5c1c33d3436086",
+    "pair-audit.log": "4f9d4eb59c0403a4d154be26a1988cb66b46056fd1d740b9356e130ad8168180"
+  },
+  "git_blobs": {
+    "pair.cpp": "6c8b9aaab1181d535179a33dcd1c054123c4c5d5",
+    "pair-classes.tsv": "ce79d84465df26fb86c8afa64880875144b5162a",
+    "pair-primary.log": "c5cae4716ed2355531a0a34f1a45cca2fdc22b52",
+    "pair-audit.log": "5d0b6b636a822f7eb64c049e6cdc9080d92db6dc"
+  },
+  "reproduce": [
+    "Use original archived classes.tsv and search.cpp from this same directory.",
+    "g++ -O3 -std=c++20 -Wall -Wextra pair.cpp -lgmpxx -lgmp -o pair",
+    "./pair search > pair-primary.log",
+    "./pair audit > pair-audit.log",
+    "cmp pair-primary.tsv pair-audit.tsv",
+    "sha256sum pair.cpp pair-classes.tsv pair-primary.tsv pair-audit.tsv pair-primary.log pair-audit.log"
+  ],
+  "limitations": [
+    "The 14 new classes are disjoint from the original 128; no claim about other classes or all n.",
+    "Stronger small-prime survivor optimization did not produce a smaller exact representation minimum in this extension (12 versus 10).",
+    "Exact 13-base MR bounded result shared with parent; no separate Lucas certificate for the extension's two non-global-minimum targets.",
+    "Compilation warns about the unused renamed previous main lacking an explicit return; never called. Audit and primary exited successfully; both streams match byte-for-byte. No independent human or Lean check."
+  ],
+  "root_proved": false,
+  "lean_checked": false,
+  "official_checked": false
+}
