@@ -112,7 +112,7 @@ theorem residual_closed :
     (WitegRawTerminals.valueAt (makeConfig 10321 53 .sixHoles).tailCap
       (WitegDyadicFast.fastTable 10321 53 cut))
     (makeConfig 10321 53 .sixHoles) root (path 0) (path 120) initialCode
-    (codeAt 0) (codeAt 3837) rfl rfl initial_code terminal_code complete_frontier
+    (codeAt 0) (codeAt 3837) (by decide +kernel) (by decide +kernel) initial_code terminal_code complete_frontier
 
 /-- The unchanged original packed Boolean test, proved from exact segments. -/
 theorem accepted : test .sixHoles 10321 cell = true := by

@@ -137,6 +137,7 @@ for i in range(15):
     finish+=f'    {left} = R (path {8*(i+1)}) (codeAt (steps {8*(i+1)})) :=\n      claims_preserve_frontier {8*i} 8 block{i:02d}\n'
 tail=final_original[final_original.index('theorem residual_closed :'):final_original.index('\nend E1052Session9a73.Row841')]
 tail=tail.replace('path000','(path 0)').replace('path120','(path 120)')
+tail=tail.replace('(codeAt 0) (codeAt 3837) rfl rfl initial_code terminal_code complete_frontier', '(codeAt 0) (codeAt 3837) (by decide +kernel) (by decide +kernel) initial_code terminal_code complete_frontier')
 finish+='\n'+tail+'\n'
 final_names=['position','configuration_valid','base_positive','cutoff_gt_four','denominator_positive','initial_code','terminal_code','complete_frontier','residual_closed','accepted','closed']
 for n in final_names:finish+='#print axioms '+n+'\n'
