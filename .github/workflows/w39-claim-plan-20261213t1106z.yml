@@ -1,7 +1,7 @@
 name: W39 original claim plan
 on:
   push:
-    branches: [research/w39-claim-plan-20261214t1506z]
+    branches: [research/w39-claim-plan-20261214t1607z]
 permissions:
   contents: read
 jobs:
@@ -28,7 +28,7 @@ jobs:
           python3 - <<'PY'
           import datetime, json
           from pathlib import Path
-          action = {"op":"release","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261214t1506z","generation":93,"checkpoint":{"commit":"3ccf62e5c11860b6b811a169ecb4a2613ac18cb1","path":"research/math-fleet/workers/w39/STATE.json"},"now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          action = {"op":"claim","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261214t1607z","now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
           Path("action.json").write_text(json.dumps(action)+"\n")
           PY
           python3 agent_claims.py --state state.json --action action.json --head "$head" --blob "$(git hash-object state.json)" --legacy-state legacy.json --legacy-head "$legacy" --legacy-blob "$(git hash-object legacy.json)" > proposal.json
