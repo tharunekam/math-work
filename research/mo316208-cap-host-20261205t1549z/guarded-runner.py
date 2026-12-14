@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="f8f76fdea6f1ae04a1ddcf6a2528b11787ad5bf7"
+BASE="fea4920353100c7142c2b4cc5c78079bf4abef05"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261214-c82-87/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261214-c74-core4-88/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261214-c74-core4-88"
+RUN="mo316208-cap-auto-20261214-c94-core4-89"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -81,11 +81,12 @@ def guard(ops,legacy,now,claim):
         if not any(w["id"]==49204106515 and w["head_sha"]=="d8daf790172b13a857067830d7d89d9f43b57f46" and w["status"]=="completed" and w["conclusion"]=="failure" for w in own_runs):raise RuntimeError("Generation 85 terminal evidence changed")
         if not any(w["id"]==49211062225 and w["head_sha"]=="a401bf63f4ee6bf9d2d889099431579f3a14e71c" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 86 terminal evidence changed")
         if not any(w["id"]==49218119747 and w["head_sha"]=="38c7c3aa91df7ee19936d44691047e770b2b21b4" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 87 terminal evidence changed")
+        if not any(w["id"]==49225864841 and w["head_sha"]=="945f2127fcb3c615675fb1c03b8c1c234fd22123" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 88 terminal evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=87 or record["run_id"]!="mo316208-cap-auto-20261214-c82-87" or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=88 or record["run_id"]!="mo316208-cap-auto-20261214-c74-core4-88" or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -621,7 +622,7 @@ with tempfile.TemporaryDirectory() as work:
         assert sha((prior/"guarded-runner.py").read_bytes())==record["source_sha256"]
     assert record["nonempty_rows"]==23863 and record["leaves"]==0
     assert sha((prior/"complete-neutral-rows.json").read_bytes())==record["complete_catalogue_sha256"]
-    fresh_widths={74}
+    fresh_widths={94}
     actual_receipts=0
     for rel,hsh in deps.items():
         p=research/rel
@@ -632,14 +633,15 @@ with tempfile.TemporaryDirectory() as work:
             for rec in objects(json.loads(raw)):
                 assert not any(str(rec.get(k)) in {str(C) for C in fresh_widths} for k in ("C","width")), ("historical geometry overlap",rel,rec.get("C"),rec.get("width"))
                 assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-    assert actual_receipts==284, ("Receipt census changed",actual_receipts)
+    assert actual_receipts==286, ("Receipt census changed",actual_receipts)
     # Reproduce the successful read-only census at the identical immutable head.
     import collections
     old_history=git(research,"log","--reverse","--format=%H %s","--name-status","f17518687fe76be12f8fdac5279572f541abf5ce..accf66b5e9dae5e7c320974d7a2a0406d0aef3f1").stdout
     assert sha(old_history.encode())=="e6bba24d8487cbb55596deef29dce403b86db44c6c92a2635cec867fa6136556"
     assert git(research,"rev-parse","0faafe8d294995326fd3dae2b8d9ecc5b59e3075^").stdout.strip()=="accf66b5e9dae5e7c320974d7a2a0406d0aef3f1"
     assert git(research,"rev-parse","e51fa614b20c728b886b87ac7783d06f7b7d5b44^").stdout.strip()=="0faafe8d294995326fd3dae2b8d9ecc5b59e3075"
-    assert git(research,"rev-parse",BASE+"^").stdout.strip()=="e51fa614b20c728b886b87ac7783d06f7b7d5b44"
+    assert git(research,"rev-parse","f8f76fdea6f1ae04a1ddcf6a2528b11787ad5bf7^").stdout.strip()=="e51fa614b20c728b886b87ac7783d06f7b7d5b44"
+    assert git(research,"rev-parse",BASE+"^").stdout.strip()=="f8f76fdea6f1ae04a1ddcf6a2528b11787ad5bf7"
     latest85=root/"cap-search"/"successor-20261214-c92-85"
     for rel,h in json.loads((latest85/"MANIFEST.json").read_text()).items():
         raw=(research/rel).read_bytes()
@@ -686,9 +688,25 @@ with tempfile.TemporaryDirectory() as work:
     assert sha((latest87/"guarded-runner.py").read_bytes())==prev87["source_sha256"]=="a8bf75520eef524723848fab77bae6ace21ed6397d2f796f0d9291a53ea717dd"
     assert sha((latest87/"unfixed-C82-core5.pb").read_bytes())==prev87["model_sha256"]=="c86bfa576debc5b79adb2a44eec2e2fc1ca84a749b43ffdb664a74cdbda30bf3"
     assert sha((latest87/"unfixed-C82-core5.model.json").read_bytes())==prev87["model_description_sha256"]
-    prior_rows=json.loads((latest87/"receipt-reconciliation.json").read_text())["rows"]
+    prior_rows87=json.loads((latest87/"receipt-reconciliation.json").read_text())["rows"]
+    prior87={r["path"]:r for r in prior_rows87}
+    assert len(prior87)==282
+    latest88=root/"cap-search"/"successor-20261214-c74-core4-88"
+    for rel,h in json.loads((latest88/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest88/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h, ("Generation 88 frozen input changed",rel)
+    prev88=json.loads((latest88/"unfixed-C74-core4.receipt.json").read_text())
+    assert json.loads((latest88/"results.json").read_text())==[prev88]
+    assert (prev88["C"],prev88["shift"],prev88["sink"],prev88["core_id"],prev88["status"])==(74,8,2,4,"INFEASIBLE")
+    assert not prev88["exact_upper_verified"] and not prev88["cap_full_replay"] and not prev88["formal_exclusion"]
+    assert sha((latest88/"guarded-runner.py").read_bytes())==prev88["source_sha256"]=="f4e780b3c49c3f5e64f511414f398a69bd61aafd4034264e97ac77b89d6550e6"
+    assert sha((latest88/"unfixed-C74-core4.pb").read_bytes())==prev88["model_sha256"]=="9308077532eb1e955b5df47d3b907d45ef8c022be4518f22f08cf2ea7fb86153"
+    assert sha((latest88/"unfixed-C74-core4.model.json").read_bytes())==prev88["model_description_sha256"]
+    prior_rows=json.loads((latest88/"receipt-reconciliation.json").read_text())["rows"]
     prior={r["path"]:r for r in prior_rows}
-    assert len(prior)==282
+    assert len(prior)==284
     receipt_rows=[]; review=[]; unresolved=[]
     for p in sorted(root.rglob("*")):
         if not p.is_file():continue
@@ -701,7 +719,7 @@ with tempfile.TemporaryDirectory() as work:
             solvers=sorted({str(q["solver"]) for q in rs if "solver" in q})
             receipt_rows.append(dict(path=rel,blob=b,bytes=len(raw),sha256=h,prior_match=rel in prior,statuses=dict(states),solvers=solvers))
             assert all(not q.get("exact_upper_verified",False) and not q.get("cap_full_replay",False) for q in rs)
-            assert all(str(q.get("C"))!="74" and str(q.get("width"))!="74" for q in rs)
+            assert all(str(q.get("C"))!="94" and str(q.get("width"))!="94" for q in rs)
             if not any(isinstance(q.get("C"),int) for q in rs):
                 unresolved.append(p.parent.name)
                 if p.parent.name in ("successor-20261205t2334z","successor-20261206t0403z"):
@@ -711,22 +729,26 @@ with tempfile.TemporaryDirectory() as work:
         if rel.removeprefix(DIR).startswith(("allowed-upper/","cap-review/","triage-upper/","cap-search/","cap-prefix-review/")) and rel.endswith((".md",".py",".cpp",".lean",".json",".jsonl",".txt")):
             raw=p.read_bytes(); review.append((rel,sha(raw)))
     receipt_rows.sort(key=lambda r:r["path"]);review.sort()
-    assert len(receipt_rows)==284 and sum(r["prior_match"] for r in receipt_rows)==282
+    assert len(receipt_rows)==286 and sum(r["prior_match"] for r in receipt_rows)==284
     old_receipts=[dict(r,prior_match=prior[r["path"]]["prior_match"]) for r in receipt_rows if r["path"] in prior]
     assert old_receipts==prior_rows
+    old_receipts87=[dict(r,prior_match=prior87[r["path"]]["prior_match"]) for r in receipt_rows if r["path"] in prior87]
+    assert old_receipts87==prior_rows87
     old_receipts86=[dict(r,prior_match=prior86[r["path"]]["prior_match"]) for r in receipt_rows if r["path"] in prior86]
     assert old_receipts86==prior_rows86
     old_receipts85=[dict(r,prior_match=prior85[r["path"]]["prior_match"]) for r in receipt_rows if r["path"] in prior85]
     assert old_receipts85==prior_rows85
     assert sha(json.dumps(old_receipts85,sort_keys=True).encode())=="a7bf5294c38aea616a9976f572bbf0fe334f1e36db53ebc36228a29bff703b41"
-    review87=[r for r in review if not r[0].startswith(DIR+"cap-search/successor-20261214-c82-87/")]
+    review88=[r for r in review if not r[0].startswith(DIR+"cap-search/successor-20261214-c74-core4-88/")]
+    assert len(review88)==2916
+    review87=[r for r in review88 if not r[0].startswith(DIR+"cap-search/successor-20261214-c82-87/")]
     assert len(review87)==2867
     review86=[r for r in review87 if not r[0].startswith(DIR+"cap-search/successor-20261214-c86-86/")]
     assert len(review86)==2817
     old_review=[r for r in review86 if not r[0].startswith(DIR+"cap-search/successor-20261214-c92-85/")]
     assert len(old_review)==2767 and sha(json.dumps(old_review,sort_keys=True).encode())=="5582a3fd617db6524359517862beda764bf6d8e2cb614c0304cec97c9f0e223a"
     assert len(review)>len(old_review)
-    assert {r["path"] for r in receipt_rows if not r["prior_match"]}=={DIR+"cap-search/successor-20261214-c82-87/results.json",DIR+"cap-search/successor-20261214-c82-87/unfixed-C82-core5.receipt.json"}
+    assert {r["path"] for r in receipt_rows if not r["prior_match"]}=={DIR+"cap-search/successor-20261214-c74-core4-88/results.json",DIR+"cap-search/successor-20261214-c74-core4-88/unfixed-C74-core4.receipt.json"}
     assert len(unresolved)==7
     latest_receipt=json.loads((latest/"unfixed-C96-core5-filtered-rank.receipt.json").read_text())
     latest_result=json.loads((latest/"results.json").read_text())
@@ -740,7 +762,7 @@ with tempfile.TemporaryDirectory() as work:
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261214-c74-core4-88"
+        out=root/"cap-search"/"successor-20261214-c94-core4-89"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -750,7 +772,7 @@ with tempfile.TemporaryDirectory() as work:
                 with (out/"heartbeats.jsonl").open("a") as f: f.write(json.dumps(receipt)+"\n")
                 claim_time=monotonic()
         (out/"history.txt").write_text(history)
-        (out/"receipt-reconciliation.json").write_text(json.dumps(dict(rows=receipt_rows,review_files=len(review),audit_run=49197056267,geometry_width=74),indent=2,sort_keys=True)+"\n")
+        (out/"receipt-reconciliation.json").write_text(json.dumps(dict(rows=receipt_rows,review_files=len(review),audit_run=49197056267,geometry_width=94),indent=2,sort_keys=True)+"\n")
         (out/"claim.json").write_text(json.dumps(claim,indent=2)+"\n")
         (out/"frozen-inputs.json").write_text(json.dumps(deps,indent=2)+"\n")
         # New method: one Boolean per physical arc, exact signed-digit carry
@@ -2381,8 +2403,8 @@ with tempfile.TemporaryDirectory() as work:
             return dict(diverse_window_tests=windowtests,diverse_window_feasible_covers=windowcovers,row_matching_tests=newtests,row_matching_negative=newneg,row_matching_positive=newpos,row_matching_dead=newdead,whole_row_tests=rowtests,whole_row_negative=rowneg,whole_row_positive=rowpos,whole_row_dead=rowdead,cases=cases,feasible_covers=covers,negative_cuts=neg,positive_implications=pos,unary=dead_count,closure_negative=clneg,closure_positive=clpos,closure_unary=cldead,implication_fixture_covers=fixture_covers,forward_chain_fixture=True,absent_consequent_fixture=True,forced_cycle_fixture=True,contradictory_slot_fixture=True)
         propagation_controls=conditional_propagation_controls()
         (out/"conditional-propagation-controls.json").write_text(json.dumps(propagation_controls,indent=2)+"\n")
-        chosen=[dict(C=74,shift=8,sink=2,core_id=4)]
-        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in last44],chosen=chosen,unfixed=True,new_constraints="C74 core4: width absent from the prior geometry census; subject to the complete 284-receipt preflight and resolved command/packet records; 55 residual slots per shore, 60 contracted components, 2975 initial arcs; exact support-filtered pole and physical circuit model from immutable inputs"),indent=2)+"\n")
+        chosen=[dict(C=94,shift=8,sink=2,core_id=4)]
+        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in last44],chosen=chosen,unfixed=True,new_constraints="C94 core4: width absent from the prior geometry census; subject to the complete 286-receipt preflight and resolved command/packet records; 75 residual slots per shore, 80 contracted components, 5555 initial arcs; exact support-filtered pole and physical circuit model from immutable inputs"),indent=2)+"\n")
         results=[];begin=monotonic()
         for x in chosen:
             renew_if_due()
@@ -2397,12 +2419,12 @@ with tempfile.TemporaryDirectory() as work:
             try:
                 comp,nc,starts,ends,outs,ins=native.phys.free_chains(C,s,z,core)
                 n=len(outs);assert len(ins)==n and nc==n+5
-                assert (C,s,z,core,n,nc)==(74,8,2,4,55,60), "Independent geometry check mismatch"
+                assert (C,s,z,core,n,nc)==(94,8,2,4,75,80), "Independent geometry check mismatch"
                 fixed=[]
                 flat,contracted,roots=replay(fixed)
                 rt=sorted(outs);rh=sorted(ins)
                 raw_arcs=[(a,b) for a in rt for b in rh if a!=b and contracted[a]!=contracted[b]]
-                assert len(raw_arcs)==2975, "Independent initial arc census mismatch"
+                assert len(raw_arcs)==5555, "Independent initial arc census mismatch"
                 arcs,removed=prune(raw_arcs)
                 arcs,modular_removed=modular_prune(arcs)
                 assert len(arcs)==len(set(arcs)) and set(arcs)<=set(raw_arcs)
@@ -2799,11 +2821,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_new_geometry_results"]="cap-search/successor-20261214-c74-core4-88/results.json"
+        state["latest_new_geometry_results"]="cap-search/successor-20261214-c94-core4-89/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]=("Verify the actual exported proof with current unmodified lint and official checker; obtain independent same-bytes review, then hand off to the established publisher." if any(r["cap_full_replay"] for r in results) else "An exact upper cap requires actual lower witnesses, all48 complete replays and Q orbit checks." if state["upper_cap_found"] else "Review C74/core4 actual receipts. If incomplete, select a disjoint untested geometry or a distinct exact catalogue decomposition. Diagnostic solver statuses are not formal exclusions.")
+        state["next"]=("Verify the actual exported proof with current unmodified lint and official checker; obtain independent same-bytes review, then hand off to the established publisher." if any(r["cap_full_replay"] for r in results) else "An exact upper cap requires actual lower witnesses, all48 complete replays and Q orbit checks." if state["upper_cap_found"] else "Review C94/core4 actual receipts. If incomplete, select a disjoint untested geometry or a distinct exact catalogue decomposition. Diagnostic solver statuses are not formal exclusions.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Exact physical cap at C74 / core4\n\nGeneration 87 C82/core5 returned diagnostic INFEASIBLE after 183.310035834 solver seconds with 2794505 branches, 209245 conflicts, 1260 retained arcs and 130 poles. Both actual receipts agree; workflow 49218119747 succeeded and operations revision 6867 records generation 87 released at immutable checkpoint f8f76fdea6f1ae04a1ddcf6a2528b11787ad5bf7. This is not a new formal exclusion. The prior read-only audit and generation 87 hosted preflight reconciled all 282 earlier actual receipts; a fresh exact Git tree reconciliation at the current immutable checkpoint matched all 282 blob hashes and identified exactly two new receipts, both read directly. The present hosted preflight re-reads all 284 actual receipt files and checks frozen hashes, exact model/source bytes and all prior research inputs before acquisition or computation. C74 is absent from the historical complete and incomplete width census. Rather than repeatedly reduce width with core5, test the distinct classified eight-HH core4 with shift8 and sink2, using its recorded admissible translation. Independent reconstruction from the fixed Q strand and motif inputs gives 55 residual slots on each shore, 60 contracted components, 23 fixed edges and 2975 initial arcs; the reconstruction reproduced C82, C86 and C92 counts as controls. C74 has about 24 percent fewer initial arcs than C82. The recovered finite prefix covers the extension start C+38=112. Retain the exact support-filtered integer pole and physical circuit model and 240-second candidate budget. A positive cap requires independent rational verification, all48 actual replays, Q orbit checks, and official verification. No new formal exclusion or independent external review is claimed.\n\n"+json.dumps(dict(chosen=chosen,forest_controls=forest_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Exact physical cap at C94 / core4\n\nGeneration 88 C74/core4 returned diagnostic INFEASIBLE in solver presolve after 0.824098045 seconds, with no branches or conflicts, 991 retained arcs and 106 poles. Both actual receipts agree, workflow 49225864841 succeeded, and operations revision 6876 records its released immutable checkpoint fea4920353100c7142c2b4cc5c78079bf4abef05. This is not a formal exclusion. All 284 previously audited receipt blob hashes match the current immutable tree, and both new receipts were read directly. The current hosted preflight re-reads all 286 actual receipt files, checks frozen hashes, exact prior model/source bytes, resolved incomplete geometry records, and research prerequisites before claiming or computing. The previous smaller geometry was diagnosed infeasible quickly, so test a larger untried width94 with the same core4/shift8/sink2, rather than repeat C74. C94 is absent from the complete and incomplete historical width census. Independent geometry reconstruction from the fixed Q strands and classified motif reproduces C74 (55 slots per shore, 60 components and 2975 arcs) and gives C94 75 residual slots per shore, 80 contracted components, 23 fixed edges and 5555 initial arcs. The mixed-Q start C+38=132 is covered by the historical prefix through257. Retain the exact support-filtered pole and physical-circuit model and 240-second budget. A positive cap requires independent rational verification, all48 actual replays, Q orbit checks and official Lean verification. No new formal exclusion or independent external review is claimed.\n\n"+json.dumps(dict(chosen=chosen,forest_controls=forest_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -2825,7 +2847,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Search previously unexecuted C74 core4 exact physical cap")
+        git(research,"commit","-q","-m","Search previously unexecuted C94 core4 exact physical cap")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
