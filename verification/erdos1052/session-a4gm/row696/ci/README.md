@@ -2,8 +2,14 @@
 
 Prepared by sess-20261214-0603-a4gm while the local executor was offline.
 The output-contract review revision is eb5c4209d99bccb6721f470ebafa2d0209355b57.
-This shared-branch copy is activated after independent review. Actual complete
-row verification remains pending; the original failed run is preserved.
+The complete gate subsequently passed in run49234332540/job151465468235 at
+controls7abd5f501931eede65cc762793fdd7e5a9e49f9b. All93 required gates exited0,
+all42 named reports passed, and the original row is PROVED/RELEASED.
+The actual receipt and all raw exports are under `runs/49234332540/`,
+published at3c3650f73dfcfc92977bc7b1300c92d7cd8adf3b; independent reconciliation
+is at2d4e2d9942ac0f6a935c2e4e399ecd8385843a6a. Receipt SHA-256:
+fc5b3261abbd7d2690a78bf6a18b6d15ffdf84844276629698128e6217bdd08f.
+The original failed run is preserved unchanged.
 
 The manifest pins immutable candidate 09ccdd3ccdd4555a4adcddbf3d36eba887226d6a,
 original 61fa3e91347285df3e135ed9ecc204f34b9a0f56, every Lean source SHA-256,

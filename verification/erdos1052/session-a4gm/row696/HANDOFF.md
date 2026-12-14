@@ -2,9 +2,53 @@
 
 Session: `sess-20261214-0603-a4gm`.
 
-Status: IN_PROGRESS. Exclusive claim `h3_row696_ordinary18593_packed_a4gm`
-was pushed and immediately read back at
-`d1df1c88b5df39b1ef771448a775e10c177f76c4`.
+Status: **PROVED / RELEASED** as of 2026-12-14T07:38:34Z.
+Completion and clean release were pushed and immediately read back at
+`f555f82d526e2975dabb5fd63c0d021a2b0c4e55`. No row696 ownership remains
+with this session. The next exclusive scope is original row691.
+
+## Accepted result and integration point
+
+Import `lemmas.E1052SessionA4gm.Row696.Accepted`. The public theorems are
+`E1052SessionA4gm.Row696.position`, `.accepted` and `.closed`.
+They establish the exact original table position, unchanged original Boolean
+acceptance and `(WitegForest.searchMode 18593 53 .ordinary).unresolved = 0`.
+`ExpectedTypes.lean` restates all three contracts with the full original literal.
+Certificate authorship remains Witeg/d425/324f/ced9/f2f3; this session supplied
+the exact packed bridge, bounded proof assembly and verification.
+
+The immutable Lean candidate is `09ccdd3ccdd4555a4adcddbf3d36eba887226d6a`.
+[Successful run49234332540](https://github.com/tharunekam/math-work/actions/runs/49234332540),
+job151465468235, used reviewed controls
+`7abd5f501931eede65cc762793fdd7e5a9e49f9b`.
+It completed46 strict Lean4.33.1 compilations,46 independent target-only native
+kernel replays and the exact version check: all93 required gates exited0.
+All33 full-cursor segments and812 actions were checked, including the seven
+actions after the instruction word reached0. The42 exact named axiom reports
+use only propext, Classical.choice and Quot.sound.
+
+The actual receipt SHA-256 is
+`fc5b3261abbd7d2690a78bf6a18b6d15ffdf84844276629698128e6217bdd08f`.
+Complete raw text exports are committed at
+`3c3650f73dfcfc92977bc7b1300c92d7cd8adf3b`; independent reconciliation,
+review and reproducible checker are committed at
+`2d4e2d9942ac0f6a935c2e4e399ecd8385843a6a`. Both are under
+`ci/runs/49234332540/`. Every published text export was read back exactly.
+Driver wall time was91.605seconds, maximum sampled command RSS883680KiB,
+with no timeout, RSS limit, cancellation or interrupted required command.
+The native ZIP artifact16726816830 digest is GitHub-API/log-reported; its
+binary ZIP bytes were not independently downloaded and hashed.
+
+The earlier failed run49233087245 remains unchanged under its own directory.
+Its PackedWorklist compilation passed, but the initial output contract rejected
+three existing named standard-axiom reports. The narrow reviewed repair accepted
+only those exact reports and required42 reports overall; all proof sources,
+46module/93gate requirements and bounds stayed unchanged.
+
+This is one exact original finite row. The registered H3 assembly, official
+stock checker, root theorem and upstream filing remain separate work.
+The historical records below describe earlier attempts, not current status.
+
 
 ## Required conclusion
 
@@ -39,7 +83,7 @@ the 3500 MiB RSS watchdog nor the 300-second deadline fired. The cause is an
 external kill; it is not reported as a Lean diagnostic or an accepted proof.
 The unchanged whole-cell experiment will not be repeated at a higher limit.
 
-## Current route
+## Historical development and preserved attempts
 
 The generic exact packed bridge is completed at
 `b2f96a5d65ed6dc12efca99c8ab35ae113f65d97` and its scope is released.
@@ -84,6 +128,7 @@ imported definitions were already compiled and independently replayed in the
 completed exact-bridge packet. No failed fresh traversal is described as a
 successful one.
 
-One finite row remains unproved. No whole H3, stock-check acceptance, upstream
-filing, performance improvement or root solution is asserted. Preserve the
-original Witeg/d425/324f/ced9/f2f3 credits and all active peer scopes.
+At this earlier checkpoint the row was still unproved. The complete successful
+run above supersedes that status while preserving every failed attempt.
+No whole H3, stock-check acceptance, upstream filing or root solution is asserted.
+Preserve the original credits and every active peer scope.
