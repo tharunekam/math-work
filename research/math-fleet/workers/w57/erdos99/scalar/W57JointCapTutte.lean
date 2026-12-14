@@ -638,3 +638,49 @@ theorem explicit_excess_floor :
   norm_num
 
 end W57.SharpBoundaryCollar
+
+
+/-! Scalar interfaces for BOUNDARY-GAP-CUBIC-CHARGE.md.
+The geometric collar, periodic count and isoperimetric inequality are
+external hypotheses. -/
+namespace W57.BoundaryGapCharge
+
+/-- Subtract the boundary excess from the collar count before
+charging the long boundary segment. -/
+theorem signed_collar_charge {eta l m : ℝ}
+    (hm : (1+eta)*(m+1) ≤ 2*l) :
+    (1+eta)*(m-(l-1)) ≤ (1-eta)*l := by
+  nlinarith only [hm]
+
+/-- The cubic shape charge has a uniform coefficient for D ≥ 160,
+in denominator-cleared form. -/
+theorem cubic_coefficient {D rho : ℝ}
+    (hD : 160 ≤ D) (hrho : 1 ≤ rho) :
+    D/28 ≤ (rho/2)*(D-4)*(11/144) := by
+  have h := mul_nonneg (sub_nonneg.mpr hrho)
+    (show 0 ≤ D-4 by linarith)
+  nlinarith only [h, hD]
+
+/-- The maximum net contribution of a long gap is at most
+(9/4)*sqrt(D), expressed with s = sqrt(D) and cleared D. -/
+theorem cubic_gap_cap {l s : ℝ}
+    (hl : 0 ≤ l) (hs : 0 ≤ s) :
+    l*s^2-l^3/28 ≤ (9/4)*s^3 := by
+  by_cases h : l ≤ 9*s
+  · have h1 := mul_nonneg (sq_nonneg (l-3*s))
+      (show 0 ≤ l+6*s by linarith)
+    have h2 := mul_nonneg (sub_nonneg.mpr h) (sq_nonneg s)
+    nlinarith only [h1,h2]
+  · have h1 := mul_nonneg
+      (mul_nonneg (show 0 ≤ l-9*s by linarith)
+        (show 0 ≤ l+9*s by linarith)) hl
+    have h2 := mul_nonneg hl (sq_nonneg s)
+    have h3 : 0 ≤ s^3 := by positivity
+    nlinarith only [h1,h2,h3]
+
+/-- Rational strict margin for the disjoint boundary-edge floor. -/
+theorem boundary_gap_ratio :
+    (4/9 : ℝ)*(73/10000-2/1000) > 1/500 := by
+  norm_num
+
+end W57.BoundaryGapCharge
