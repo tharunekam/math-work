@@ -1,0 +1,67 @@
+{
+  "schema": "artifact-authenticator-preparation-v1",
+  "status": "PREPARED_ACTUAL_ARTIFACT_PENDING",
+  "syntax_compiles": true,
+  "negative_path_and_JSON_cases": [
+    {
+      "input_repr": "'/absolute/file'",
+      "rejected": true
+    },
+    {
+      "input_repr": "'../escape'",
+      "rejected": true
+    },
+    {
+      "input_repr": "'nested/../escape'",
+      "rejected": true
+    },
+    {
+      "input_repr": "'a//b'",
+      "rejected": true
+    },
+    {
+      "input_repr": "'a/./b'",
+      "rejected": true
+    },
+    {
+      "input_repr": "'a\\\\b'",
+      "rejected": true
+    },
+    {
+      "input_repr": "'C:drive/file'",
+      "rejected": true
+    },
+    {
+      "input_repr": "'nul\\x00name'",
+      "rejected": true
+    },
+    {
+      "input_repr": "'line\\nname'",
+      "rejected": true
+    },
+    {
+      "input_repr": "'{\"x\":1,\"x\":2}'",
+      "rejected": true
+    },
+    {
+      "input_repr": "'{\"nested\":{\"a\":1,\"a\":2}}'",
+      "rejected": true
+    },
+    {
+      "input_repr": "'{\"x\":NaN}'",
+      "rejected": true
+    },
+    {
+      "input_repr": "'{\"x\":Infinity}'",
+      "rejected": true
+    }
+  ],
+  "positive_helper_sanity_checks": 2,
+  "actual_artifact_authentication_performed": false,
+  "canonical_acceptance_claimed": false,
+  "source_sha256": "53fd09047061b0ca7f142d01b1822c6a8086c474359ab8d5a1331ea3c1343aba",
+  "source_bytes": 52284,
+  "zip_original_name_truncation_observed_and_guarded": true,
+  "full_zip_directory_entry_inventory_retained": true,
+  "flattened_setup_failure_diagnostics_retained": true
+}
