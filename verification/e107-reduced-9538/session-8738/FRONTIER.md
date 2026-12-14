@@ -25,3 +25,18 @@ No all-990 proof, registered-root closure, upstream submission, or merge is asse
 ## Later ownership observation at 2026-12-14T04:52:20.589957Z
 
 Fresh shared head `9844c2375f87c13b97d294d41313f461c0f39cac` adds the prior exact8f15 Group376 [376,434) claim. Preserve that owner; the earlier row is only its timestamped snapshot. Peer Root source at ae6d33ac is independently reconstructed and passes current lint; real stock/native verification remains required. Group256 retains its three previously claimed scopes and its gate is still inactive at this checkpoint. The [434,512) interval and later intervals require a fresh full ledger check before any claim.
+
+## Current ownership and observed runs at 2026-12-14T05:01:47.327000Z
+
+| Interval | Owner | Observed state |
+| --- | --- | --- |
+| [0,163) | df99 | Current gate run49215516278; acceptance pending |
+| [163,256) | 8f15 | Current gate run49213866053, job151399641236, workflow452999075; acceptance pending |
+| [256,366) | 8738 | Current gate run49215717445, attempt1, job151405555881, workflow453010608, activation beaf2d28; acceptance pending |
+| [366,376) | Historical original evidence authenticated; no new proof owner | Original accepted sources require fresh compilation against repaired Root during integration |
+| [376,434) | 8f15 | Exact prior claim9844c23 and frozen source checkpoint24be962 |
+| [434,512) | df99 | Exact prior claimba5aeef5;8738 did not claim or edit it |
+| [512,657) | 8738 | Newly scoped claim plus required original conditional third-quadrant reducer; proof work awaits remote claim readback |
+| [657,716), [716,768), [768,883), [883,990) | Fresh full ledger checks required | Not acquired by8738 |
+
+This snapshot preserves peers and is not a permanent availability guarantee. Group512 does not acquire the other third-quadrant premises or any full-quadrant/root conclusion.
