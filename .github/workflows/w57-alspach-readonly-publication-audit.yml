@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      UPSTREAM: 84c3cb0d6c085dadc569c4a4a5ab8758483c7a9e
+      UPSTREAM: 668073a07a1a2c3555239fc30f6dade0e3ad2336
       ACCEPTED: 89245043c0d4e0347278c94626c644e20fa2d022
       PACKET: research/math-fleet/workers/w57/cleanup/pr181010
       FILE: proofs/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.lean
@@ -36,6 +36,20 @@ jobs:
           probe pending --get 'https://lefttosolve.com/api/pending' --data-urlencode 'view=earliest' --data-urlencode "paths=$FILE" --data-urlencode 'by=tharunekam'
           probe receipt 'https://lefttosolve.com/r/51849'
           probe submission 'https://lefttosolve.com/api/submissions/4221bd56339ec09f99735471'
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for name in ("pending", "receipt", "submission"):
+              try:
+                  obj=json.loads(Path(f"results/{name}.body").read_text())
+                  if not isinstance(obj,dict):
+                      print(name, "non-object JSON")
+                      continue
+                  keys={"pending":("asOf","earliest"),"receipt":("seq","state","entryHash","handle"),"submission":("state","accepted","status")}[name]
+                  print(name,json.dumps({k:obj.get(k) for k in keys},sort_keys=True)[:4000])
+              except Exception as e:
+                  print(name, type(e).__name__)
+          PY
           # Record public branch refs independently of the pinned checkout.
           git ls-remote https://github.com/lefttosolve2/open-math-agents.git refs/heads/main > results/upstream-live-ref.txt 2> results/upstream-live-ref.stderr || true
           git ls-remote https://github.com/tharunekam/open-math-agents.git refs/heads/main > results/fork-live-ref.txt 2> results/fork-live-ref.stderr || true
@@ -70,10 +84,10 @@ jobs:
           printf '%s  %s\n' b2c4bb3be61d02612e3e49819218a63eb15663393181e65cca9b33f59badbeda "$candidate" | sha256sum --strict --check
           git -C upstream fetch --depth=1 --filter=blob:none origin "$ACCEPTED"
           test "$(git -C upstream rev-parse FETCH_HEAD)" = "$ACCEPTED"
-          git -C upstream ls-tree -r "$ACCEPTED" -- tools data reductions "$FILE" > results/accepted-guard-tree.txt
-          git -C upstream ls-tree -r "$UPSTREAM" -- tools data reductions "$FILE" > results/current-guard-tree.txt
+          git -C upstream ls-tree -r "$ACCEPTED" -- tools data reductions statements proposals "$FILE" > results/accepted-guard-tree.txt
+          git -C upstream ls-tree -r "$UPSTREAM" -- tools data reductions statements proposals "$FILE" > results/current-guard-tree.txt
           diff -u results/accepted-guard-tree.txt results/current-guard-tree.txt > results/guard-tree.diff || test "$?" = 1
-          git -C upstream diff --name-status "$ACCEPTED" "$UPSTREAM" -- tools data reductions "$FILE" > results/guard-changed-paths.txt
+          git -C upstream diff --name-status "$ACCEPTED" "$UPSTREAM" -- tools data reductions statements proposals "$FILE" > results/guard-changed-paths.txt
           printf '%s\n' "$UPSTREAM" > results/upstream-pinned.txt
           printf '%s\n' "$ACCEPTED" > results/accepted-pinned.txt
           sha256sum "$candidate" "upstream/$FILE" > results/proof-sha256.txt
@@ -82,6 +96,16 @@ jobs:
           cp "$candidate" "upstream/$FILE"
           (cd upstream && python3 -I tools/lint.py "$FILE" data/catalog.json) | tee results/lint.json
           wc -l results/guard-changed-paths.txt
+          sha256sum results/{accepted-guard-tree,current-guard-tree,guard-changed-paths}.txt
+          cat results/proof-sha256.txt results/upstream-live-ref.txt results/fork-live-ref.txt
+          python3 - <<'PY'
+          from collections import Counter
+          from pathlib import Path
+          lines=Path("results/guard-changed-paths.txt").read_text().splitlines()
+          print("changed paths by kind", dict(Counter(x.split("\t")[0] for x in lines)))
+          print("changed paths by directory", dict(Counter(x.split("\t")[-1].split("/")[0] for x in lines)))
+          print("relevant changed Alspach paths",[x for x in lines if "AlspachConjecture" in x][:30])
+          PY
           echo 'Read-only qualification evidence only; no submission, no desk claim, no fork write, no new kernel acceptance.'
       - name: Archive complete read-only evidence
         if: always()
