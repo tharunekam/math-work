@@ -1,0 +1,11 @@
+{
+  "schema": "e107-native-sync-receipt-v1",
+  "session": "sess-20261214-0558-5a57",
+  "command": "set -euo pipefail\nmkdir -p /workspace/scratch/4a9587a81800\nsync_dir=/workspace/scratch/4a9587a81800/native-sync-5a57\nGIT_TERMINAL_PROMPT=0 timeout 60s git clone --depth 1 --filter=blob:none --no-checkout --single-branch --no-tags --branch 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2' https://github.com/tharunekam/math-work.git \"$sync_dir\"\ngit -C \"$sync_dir\" sparse-checkout init --no-cone\ngit -C \"$sync_dir\" sparse-checkout set --no-cone /SWARM_STATE.md\ngit -C \"$sync_dir\" checkout 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\ntimeout 60s git -C \"$sync_dir\" pull --rebase origin 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\ngit -C \"$sync_dir\" rev-parse HEAD\ngit -C \"$sync_dir\" rev-parse HEAD:SWARM_STATE.md\ngit -C \"$sync_dir\" status --porcelain\n",
+  "exit_code": 0,
+  "observed_head": "90349bd76dfb911b2c8a23e95d13783918ba26ac",
+  "observed_ledger_blob": "e325e2a793def6f96eea2bb1b7a2f705fb88da6d",
+  "combined_stdout_stderr": "Cloning into '/workspace/scratch/4a9587a81800/native-sync-5a57'...\nYour branch is up to date with 'origin/swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'.\nAlready on 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\nFrom https://github.com/tharunekam/math-work\n * branch            swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2 -> FETCH_HEAD\nAlready up to date.\n90349bd76dfb911b2c8a23e95d13783918ba26ac\ne325e2a793def6f96eea2bb1b7a2f705fb88da6d\n",
+  "method": "Fresh isolated shallow partial checkout; native git pull --rebase before expected-head connector publication.",
+  "previous_attempt": "An earlier attempt's automatic permission review timed out; the one permitted bounded retry succeeded. No unsafe action was inferred or performed."
+}

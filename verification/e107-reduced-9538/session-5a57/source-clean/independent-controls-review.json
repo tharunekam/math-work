@@ -1,0 +1,198 @@
+{
+  "schema": "e107-source-clean-independent-controls-review/v1",
+  "session_id": "sess-20261214-0558-5a57",
+  "reviewer": "/root/audit_prs",
+  "reviewed_at_utc": "2026-12-14 06:20:19 UTC",
+  "disposition": "PASS_STATIC_CONTROLS_REVIEW_FOR_NATIVE_EXECUTION_ONLY",
+  "reviewed_controls": {
+    "driver": {
+      "git_blob": "3ae94e2d4dfcbd976280a2aeef385fbf62d95ca0",
+      "bytes": 22590,
+      "sha256": "6650c7717699c03085684dba795cfb2408b6fab93baf1b3882df60dd831da531"
+    },
+    "q3_disabled_request": "1dcc9b763f5177bcdecb8bd151f56e4a00481c85",
+    "q4_disabled_request": "11249757d83bcc3af6e1c7ff4ae5fb4ba4f4d248",
+    "q3_workflow": "668d034ab39de30e1a934d7a44ee5844ffe85dfa",
+    "q4_workflow": "82f41a8dc4371f9d673f2a1db2404479dc739db7"
+  },
+  "execution_authorized_by_review": "The already authorized parent may flip only enabled:false to enabled:true in the reviewed requests and commit the unchanged reviewed controls. Re-review any other material control change.",
+  "source_commit": "98dc8cfe302d3d23618fafee1f238fce143ad6f7",
+  "upstream_commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+  "checks": {
+    "independent_execution": {
+      "command": "python via exec_command, workdir /; real pure-Python execution, no Lean invocation",
+      "exit_code": 0,
+      "result": {
+        "scope": "STATIC_ONLY_NO_LEAN_RUN",
+        "passed_count": 59,
+        "passed": [
+          "Q3 complete graph",
+          "Q3 exact axiom diagnostics",
+          "Q3 axiom-free report accepted",
+          "Q3 rejects sorryAx",
+          "Q3 rejects bad.customAxiom",
+          "Q3 rejects Lean.ofReduceBool",
+          "Q3 missing report",
+          "Q3 extra report",
+          "Q3 nonempty stderr",
+          "Q3 warning",
+          "Q3 error",
+          "Q3 wrong file",
+          "Q3 caption",
+          "Q3 wrong name",
+          "Q3 wrong line",
+          "Q3 wrong column",
+          "Q3 changed literal target",
+          "Q3 extra check directive",
+          "Q3 foreign import",
+          "Q3 forward cyclic import",
+          "Q3 duplicate module",
+          "Q3 incomplete graph",
+          "Q3 cap overflow",
+          "Q3 exact audit bytes",
+          "Q4 complete graph",
+          "Q4 exact axiom diagnostics",
+          "Q4 axiom-free report accepted",
+          "Q4 rejects sorryAx",
+          "Q4 rejects bad.customAxiom",
+          "Q4 rejects Lean.ofReduceBool",
+          "Q4 missing report",
+          "Q4 extra report",
+          "Q4 nonempty stderr",
+          "Q4 warning",
+          "Q4 error",
+          "Q4 wrong file",
+          "Q4 caption",
+          "Q4 wrong name",
+          "Q4 wrong line",
+          "Q4 wrong column",
+          "Q4 changed literal target",
+          "Q4 extra check directive",
+          "Q4 foreign import",
+          "Q4 forward cyclic import",
+          "Q4 duplicate module",
+          "Q4 incomplete graph",
+          "Q4 cap overflow",
+          "Q4 exact audit bytes",
+          "quoted 107 maps to exact runtime module path",
+          "unsafe relative path '../evil'",
+          "unsafe relative path '/absolute'",
+          "unsafe relative path 'a\\\\b'",
+          "normal duplicate SDK root deduplicated preserving order",
+          "foreign runtime root rejected",
+          "absent candidate fallback",
+          "candidate fallback rejected",
+          "companion mutation changes complete family identity",
+          "symlinked companion rejected",
+          "wrong native header rejected"
+        ],
+        "driver": {
+          "bytes": 22590,
+          "sha256": "6650c7717699c03085684dba795cfb2408b6fab93baf1b3882df60dd831da531",
+          "git_blob": "3ae94e2d4dfcbd976280a2aeef385fbf62d95ca0"
+        }
+      }
+    },
+    "workflow_syntax": {
+      "command": "PyYAML safe_load and bash -n for each run script",
+      "exit_code": 0,
+      "results": [
+        {
+          "quadrant": 3,
+          "yaml_parse": true,
+          "bash_scripts_checked": 5,
+          "scope": "syntax and read-only permissions"
+        },
+        {
+          "quadrant": 4,
+          "yaml_parse": true,
+          "bash_scripts_checked": 5,
+          "scope": "syntax and read-only permissions"
+        }
+      ]
+    },
+    "source_map_comparisons": [
+      {
+        "quadrant": 3,
+        "modules": 27,
+        "map_modules": 27,
+        "map_differences": [],
+        "sparse_checkout_missing_modules": [],
+        "disabled": true
+      },
+      {
+        "quadrant": 4,
+        "modules": 20,
+        "map_modules": 20,
+        "map_differences": [],
+        "sparse_checkout_missing_modules": [],
+        "disabled": true
+      }
+    ],
+    "canonical_source_readbacks_at_selected_upstream": [
+      {
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1",
+        "expected": "450ebf77119b3a46635cdb3ba0c66bdd64a19157",
+        "actual": "450ebf77119b3a46635cdb3ba0c66bdd64a19157",
+        "ok": true
+      },
+      {
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1",
+        "expected": "b629ceeeb32fd83794cc09c9fc7c662c962f6c58",
+        "actual": "b629ceeeb32fd83794cc09c9fc7c662c962f6c58",
+        "ok": true
+      },
+      {
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1",
+        "expected": "16c2bcc3ecd538d426874ee92389e00bd2869336",
+        "actual": "16c2bcc3ecd538d426874ee92389e00bd2869336",
+        "ok": true
+      },
+      {
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1",
+        "expected": "4aa9ea5ac3a1d47b12cfa777b1766ebb03b7bda7",
+        "actual": "4aa9ea5ac3a1d47b12cfa777b1766ebb03b7bda7",
+        "ok": true
+      },
+      {
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1",
+        "expected": "82e0879556188408715b1695157e49249c5f7f10",
+        "actual": "82e0879556188408715b1695157e49249c5f7f10",
+        "ok": true
+      },
+      {
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1",
+        "expected": "d059dd3b395b1106ce8620566f0614a5247c4f27",
+        "actual": "d059dd3b395b1106ce8620566f0614a5247c4f27",
+        "ok": true
+      }
+    ]
+  },
+  "manual_controls_review": [
+    "Fresh native output root is required; no peer object cache or stock artifacts are consumed. Search roots are allowlisted, order-preserving duplicates removed, all candidate module fallback objects outside the fresh root rejected.",
+    "Every mapped original source is checked for size, SHA256 and Git blob identity in the pinned source tree; imports must match the complete topologically ordered request graph. Candidate source bytes are preserved in the output.",
+    "Each of 27 Q3 or 20 Q4 modules requires a completed strict compiler command and a separate leanchecker command. Nonzero exits, compiler stderr, warning/error diagnostics, missing objects, or unexpected kernel output prevent completion.",
+    "Direct imports and all native companion families are fingerprinted before and after each module, then globally checked after the whole graph. Source and runtime configuration/executable identities are rechecked.",
+    "The five Q3 and four Q4 literal examples and axiom directives match the separately reviewed exact audit sources. Recursive named axiom reports must occur at exact source positions, in exact order, with exact names and only propext, Classical.choice or Quot.sound.",
+    "Runtime repository, commit, Lean release/commit, compiler/checker/Lake hashes, lake manifest, package revisions and canonical catalog runtime selector are all checked. Selected upstream canonical source blobs were independently read back at c73ac288.",
+    "Actual workflow/driver/request bytes are tied to GITHUB_SHA and copied into output. Receipts start incomplete/unproved; complete and quadrant_proved become true only after the full command inventory and all final invariants pass.",
+    "Workflow checkout and upload actions are pinned; permissions are contents:read; source checkouts use immutable commits and no persisted credentials. Both workflows preserve receipts/raw outputs/artifacts even on failure."
+  ],
+  "correction_reviewed": {
+    "superseded_driver": "daf6180d7ed6fe4b4a1c863525754056823c756f",
+    "issue": "Lake may already report the SDK root. Original unconditional SDK append plus duplicate rejection could abort a legitimate setup.",
+    "resolution": "Final driver records raw roots, checks the same allowed-root policy, and removes only duplicate paths while preserving order. Independently exercised duplicate-SDK and foreign-root cases."
+  },
+  "qualification": [
+    "This review uses the request's complete module inventory as its executable contract; the driver does not reload the source-map file. The reviewer compared every module name, repository, source path, byte count, SHA256, Git blob and direct import list with the previously reviewed 27/20 source maps and found no differences.",
+    "Fresh SOURCE_CLEAN execution proves only the owned unconditional native quadrant at the exact literal target if the actual run subsequently succeeds and its original artifact is authenticated. Peer subgroup stock acceptance, whole-root integration and upstream publication remain separate.",
+    "The tests exercise actual Python helper behavior and workflow syntax. They do not claim a Lean run, kernel acceptance, resource sufficiency or future workflow success.",
+    "The review performed no ref, branch, ledger, peer source or ownership mutation."
+  ],
+  "lean_run_performed": false,
+  "kernel_run_performed": false,
+  "quadrant_proved": false,
+  "official_stock_accepted": false,
+  "upstream_publication_approved": false,
+  "no_branch_mutation": true
+}
