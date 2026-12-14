@@ -1,0 +1,352 @@
+{
+  "name": "Verify the full weighted ten-class sparse-half theorem",
+  "on": {
+    "push": {
+      "branches": [
+        "verification/w160-991-native-assembly-20261208"
+      ],
+      "paths": [
+        ".github/workflows/w160-991-native-assembly.yml",
+        "research/math-fleet/workers/w9061605/verification/ten-class-aggregate/**"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "concurrency": {
+    "group": "w160-native-991-${{ github.sha }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "sources": {
+      "runs-on": "ubuntu-26.04",
+      "env": {
+        "GH_TOKEN": "${{ github.token }}"
+      },
+      "name": "Reconstruct all proofs and recover 951 authenticated native objects",
+      "timeout-minutes": 120,
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": false,
+            "sparse-checkout": "research/math-fleet/workers/w160/verification/face-fan-native\nresearch/math-fleet/workers/w9061605/verification/ten-class-aggregate"
+          }
+        },
+        {
+          "name": "Generate the ordinary sources and verify every exported vertex table",
+          "run": "python3 -I control/research/math-fleet/workers/w9061605/verification/ten-class-aggregate/prepare_sources.py"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "ten-assembly-sources",
+            "path": "ten-source.tar.gz",
+            "if-no-files-found": "error",
+            "compression-level": 0,
+            "overwrite": true
+          }
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "ten-assembly-historical",
+            "path": "ten-archived.tar.gz",
+            "if-no-files-found": "error",
+            "compression-level": 0,
+            "overwrite": true
+          }
+        }
+      ]
+    },
+    "common": {
+      "runs-on": "ubuntu-26.04",
+      "env": {
+        "GH_TOKEN": "${{ github.token }}"
+      },
+      "name": "Compile eight pinned shared definitions",
+      "timeout-minutes": 120,
+      "needs": [
+        "sources"
+      ],
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": false,
+            "sparse-checkout": "research/math-fleet/workers/w160/verification/face-fan-native\nresearch/math-fleet/workers/w9061605/verification/ten-class-aggregate"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+            "path": "runtime",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/.github/actions/w113-modular-lean/"
+          }
+        },
+        {
+          "name": "Read the exact Formal Conjectures source and package lock",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "repository": "google-deepmind/formal-conjectures",
+            "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "path": "formal",
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "./runtime/.github/actions/w113-modular-lean"
+        },
+        {
+          "name": "Authenticate and prepare the original compiler and pinned mathlib dependencies",
+          "run": "python3 -I control/research/math-fleet/workers/w160/verification/face-fan-native/prepare.py"
+        },
+        {
+          "name": "Compile shared definitions",
+          "run": "python3 -I control/research/math-fleet/workers/w9061605/verification/ten-class-aggregate/native.py common"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "ten-assembly-common",
+            "path": "compiled.tar.gz",
+            "if-no-files-found": "error",
+            "compression-level": 0,
+            "overwrite": true
+          }
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "ten-assembly-common-logs",
+            "path": "aggregate-logs",
+            "if-no-files-found": "warn",
+            "compression-level": 0,
+            "overwrite": true
+          }
+        }
+      ]
+    },
+    "shard": {
+      "runs-on": "ubuntu-26.04",
+      "env": {
+        "GH_TOKEN": "${{ github.token }}"
+      },
+      "name": "Compile disjoint ordinary roots, shard ${{ matrix.shard }}",
+      "timeout-minutes": 360,
+      "needs": [
+        "common"
+      ],
+      "strategy": {
+        "fail-fast": false,
+        "max-parallel": 4,
+        "matrix": {
+          "shard": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": false,
+            "sparse-checkout": "research/math-fleet/workers/w160/verification/face-fan-native\nresearch/math-fleet/workers/w9061605/verification/ten-class-aggregate"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+            "path": "runtime",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/.github/actions/w113-modular-lean/"
+          }
+        },
+        {
+          "name": "Read the exact Formal Conjectures source and package lock",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "repository": "google-deepmind/formal-conjectures",
+            "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "path": "formal",
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "./runtime/.github/actions/w113-modular-lean"
+        },
+        {
+          "name": "Authenticate and prepare the original compiler and pinned mathlib dependencies",
+          "run": "python3 -I control/research/math-fleet/workers/w160/verification/face-fan-native/prepare.py"
+        },
+        {
+          "name": "Compile this shard and bind its output object hashes",
+          "run": "python3 -I control/research/math-fleet/workers/w9061605/verification/ten-class-aggregate/native.py shard --shard ${{ matrix.shard }}"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "ten-assembly-shard-${{ matrix.shard }}",
+            "path": "compiled.tar.gz",
+            "if-no-files-found": "error",
+            "compression-level": 0,
+            "overwrite": true
+          }
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "ten-assembly-shard-${{ matrix.shard }}-logs",
+            "path": "aggregate-logs",
+            "if-no-files-found": "warn",
+            "compression-level": 0,
+            "overwrite": true
+          }
+        }
+      ]
+    },
+    "final": {
+      "runs-on": "ubuntu-26.04",
+      "env": {
+        "GH_TOKEN": "${{ github.token }}"
+      },
+      "name": "Join 991 ordinary donors to 15 symmetry cells and freshly import the theorem",
+      "timeout-minutes": 360,
+      "needs": [
+        "shard"
+      ],
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": false,
+            "sparse-checkout": "research/math-fleet/workers/w160/verification/face-fan-native\nresearch/math-fleet/workers/w9061605/verification/ten-class-aggregate"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "942c1d05be3faaf9f172a6da097b79fbf4cf216a",
+            "path": "evidence",
+            "persist-credentials": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/vega16/nine/Interpolation.lean\n/research/math-fleet/workers/w160/vega16/nine/Midpoint.lean\n/research/math-fleet/workers/w160/vega16/ten/lean/TenPacket.lean\n/research/math-fleet/workers/w160/vega16/ten/lean/TenMeaning.lean\n/research/math-fleet/workers/w160/vega16/ten/lean/TenCover.lean\n/research/math-fleet/workers/w160/vega16/ten/polytope.json\n/research/math-fleet/workers/w160/vega16/ten/triangulation.json",
+            "sparse-checkout-cone-mode": false
+          }
+        },
+        {
+          "name": "Read exact fan and supporting Lean sources",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "376dc5f7d10f9d7cdb8e7e48f3d3ce55ee921a01",
+            "path": "candidate",
+            "persist-credentials": false,
+            "sparse-checkout": "research/math-fleet/workers/w160/verification/face-fan"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+            "path": "runtime",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/.github/actions/w113-modular-lean/"
+          }
+        },
+        {
+          "name": "Read the exact Formal Conjectures source and package lock",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "repository": "google-deepmind/formal-conjectures",
+            "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "path": "formal",
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Authenticate the original inputs and reproduce all 41 emitted source files",
+          "run": "python3 -m py_compile control/research/math-fleet/workers/w160/verification/face-fan-native/check.py control/research/math-fleet/workers/w160/verification/face-fan-native/prepare.py\npython3 -I control/research/math-fleet/workers/w160/verification/face-fan-native/check.py --prepare-only"
+        },
+        {
+          "uses": "./runtime/.github/actions/w113-modular-lean"
+        },
+        {
+          "name": "Authenticate and prepare the original compiler and pinned mathlib dependencies",
+          "run": "python3 -I control/research/math-fleet/workers/w160/verification/face-fan-native/prepare.py"
+        },
+        {
+          "name": "Check all geometry modules, original graph adapter and fresh axiom output",
+          "run": "python3 -I control/research/math-fleet/workers/w160/verification/face-fan-native/check.py",
+          "id": "primary"
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "name": "Read immutable symmetry module sources",
+          "id": "read_symmetry",
+          "with": {
+            "ref": "376dc5f7d10f9d7cdb8e7e48f3d3ce55ee921a01",
+            "path": "symmetry",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/vega16/ten/geometric-991/MeshFifteen.lean\n/research/math-fleet/workers/w160/vega16/ten/geometric-991/CoversUnion.lean\n/research/math-fleet/workers/w160/vega16/ten/geometric-991/FifteenAssembly.lean"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "name": "Read immutable historic module sources",
+          "id": "read_historic",
+          "with": {
+            "ref": "acf1f2f56fec8408afd85f4e6533d313b926974a",
+            "path": "historic",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/verification/final-direct-native/lean/TenSymmetry.lean\n/research/math-fleet/workers/w160/verification/final-direct-native/lean/TenSigned.lean"
+          }
+        },
+        {
+          "name": "Independently check 225 separations, closed ordinary donors and the 991-cell result",
+          "run": "python3 -I control/research/math-fleet/workers/w160/verification/face-fan-native/extension.py"
+        },
+        {
+          "name": "Check dependent declarations and audit the final theorem's axioms",
+          "run": "python3 -I control/research/math-fleet/workers/w9061605/verification/ten-class-aggregate/native.py final"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "ten-assembly-final-native",
+            "path": "aggregate-logs\nresult",
+            "if-no-files-found": "warn",
+            "compression-level": 0,
+            "overwrite": true
+          }
+        }
+      ]
+    }
+  }
+}
