@@ -1,0 +1,533 @@
+{
+  "artifact_authenticated": false,
+  "baseline": {
+    "bytes": 52284,
+    "git_blob": "2339af8150523a8bcc687e456482b360a163dae5",
+    "sha256": "53fd09047061b0ca7f142d01b1822c6a8086c474359ab8d5a1331ea3c1343aba"
+  },
+  "baseline434": {
+    "bytes": 52318,
+    "git_blob": "d95e27d55fb578828f57a4ad297474806f3ccb35",
+    "sha256": "65e8cae4babf9433e00ae35ef7b33620a073fdae9c2cc54f48848e2d89e5c4d8"
+  },
+  "baseline_commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+  "baseline_path": "verification/e107-reduced-9538/session-df99/group0/result-reader/authenticate.py",
+  "binding": {
+    "activation_commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+    "attempt": 1,
+    "enabled": true,
+    "job_id": 151428024870,
+    "run_id": 49222780031,
+    "workflow_id": 453053233
+  },
+  "edits_group0_to_group434": [
+    [
+      "Group0",
+      "Group434",
+      4
+    ],
+    [
+      "group0",
+      "group434",
+      12
+    ],
+    [
+      "leaf00",
+      "leaf16",
+      4
+    ],
+    [
+      "leaf01",
+      "leaf17",
+      4
+    ],
+    [
+      "leaf02",
+      "leaf18",
+      6
+    ],
+    [
+      "wrapper00",
+      "wrapper16",
+      1
+    ],
+    [
+      "wrapper01",
+      "wrapper17",
+      1
+    ],
+    [
+      "wrapper02",
+      "wrapper18",
+      1
+    ],
+    [
+      "[4, 2, 3, 0, 0, 0]",
+      "[4, 4, 3, 0, 0, 0]",
+      1
+    ],
+    [
+      "quadrant.H1 for cases0 through162",
+      "quadrant.H4 for cases434 through511",
+      1
+    ],
+    [
+      "PINS = {'source-check.py': '96b36bd55fd15e7e69f80b8d179c83a7362345a6c5fe49186549ddb7081c2f99', 'formal-lakefile.toml': '738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c', 'source-workflow.yml': '5d36b0fbe4eec62bda95c49e8908e2fccd3306abbabb501f10df6c2fa3c33c81', 'source-request.json': '80dffce6dd3b3cc6dabf0a21cc3f8b0b2711c4d8f82524c059ac3f32a2d768d2', 'source-lint-report.json': '15b9786709f4daf522a050a5855ce813feb418c37967f072ad25d1295a1e2009'}",
+      "PINS = {'source-check.py': '9f9e8da62fdeff30798126c3e7effafc83c3943b88f0659acdefb6a840515685', 'formal-lakefile.toml': '738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c', 'source-workflow.yml': '8493616be4c729512fc7c90a33fbf85f1d27c7e15a26bf7fd73db921b8867d2e', 'source-request.json': 'bac1b589b500a911fbcbfcc838e5c727afb1ccd6ade7f021b9f0d278cd3a3876', 'source-lint-report.json': '484a7c7933be49c6063120964d4f637bd06af7c444d5c006ae2ea9679ebab9aa'}",
+      1
+    ]
+  ],
+  "edits_group434_to_group657": [
+    [
+      "Group434",
+      "Group657",
+      4
+    ],
+    [
+      "group434",
+      "group657",
+      12
+    ],
+    [
+      "[\"root\", \"quadrant\", \"intermediate\", \"leaf16\", \"leaf17\", \"leaf18\"]",
+      "INVENTORY[\"stock_ids\"]",
+      1
+    ],
+    [
+      "[\"step\"] * 3",
+      "[\"step\"] * INVENTORY[\"leaf_count\"]",
+      1
+    ],
+    [
+      "[4, 4, 3, 0, 0, 0]",
+      "INVENTORY[\"hypothesis_counts\"]",
+      1
+    ],
+    [
+      "[\"wrapper16\", \"wrapper17\", \"wrapper18\", \"close_group\"]",
+      "INVENTORY[\"validation_ids\"]",
+      1
+    ],
+    [
+      "request[\"native_seed_stock_stage\"] == \"leaf18\"",
+      "request[\"native_seed_stock_stage\"] == INVENTORY[\"seed_stock_stage\"]",
+      1
+    ],
+    [
+      "validation_sources[:3]",
+      "validation_sources[:-1]",
+      3
+    ],
+    [
+      "validation_sources[3]",
+      "validation_sources[-1]",
+      4
+    ],
+    [
+      "[\"leaf16\", \"leaf17\", \"leaf18\", \"combined\"]",
+      "INVENTORY[\"audit_ids\"]",
+      2
+    ],
+    [
+      "len(all_sources) == 10",
+      "len(all_sources) == INVENTORY[\"source_count\"]",
+      1
+    ],
+    [
+      "len({s[\"module\"] for s in all_sources}) == 10",
+      "len({s[\"module\"] for s in all_sources}) == INVENTORY[\"source_count\"]",
+      1
+    ],
+    [
+      "len(commands) == 34 and len({c[\"label\"] for c in commands}) == 34",
+      "len(commands) == INVENTORY[\"command_count\"] and len({c[\"label\"] for c in commands}) == INVENTORY[\"command_count\"]",
+      1
+    ],
+    [
+      "Full raw inventory is not exactly 34 receipts and 102 streams/resources",
+      "Full raw inventory is not exactly 41 receipts and 123 streams/resources",
+      1
+    ],
+    [
+      "{\"root\", \"quadrant\", \"intermediate\", \"leaf16\", \"leaf17\", \"leaf18\"}",
+      "set(INVENTORY[\"stock_ids\"])",
+      1
+    ],
+    [
+      "summary[\"stock\"][\"leaf18\"]",
+      "summary[\"stock\"][INVENTORY[\"seed_stock_stage\"]]",
+      1
+    ],
+    [
+      "expected_names = 8 if index < 3 else 4",
+      "expected_names = 8 if index < INVENTORY[\"leaf_count\"] else INVENTORY[\"validation_count\"]\n                expected_examples = 4 if index < INVENTORY[\"leaf_count\"] else INVENTORY[\"validation_count\"]",
+      1
+    ],
+    [
+      "len(audit[\"examples\"]) == 4",
+      "len(audit[\"examples\"]) == expected_examples",
+      1
+    ],
+    [
+      "len({r[\"module\"] for r in native_rows}) == 14",
+      "len({r[\"module\"] for r in native_rows}) == INVENTORY[\"native_count\"]",
+      1
+    ],
+    [
+      "sum(len(audit[\"examples\"]) for audit in audits) == 16",
+      "sum(len(audit[\"examples\"]) for audit in audits) == INVENTORY[\"type_count\"]",
+      1
+    ],
+    [
+      "sum(len(audit[\"axiom_names\"]) for audit in audits) == 28",
+      "sum(len(audit[\"axiom_names\"]) for audit in audits) == INVENTORY[\"axiom_count\"]",
+      1
+    ],
+    [
+      "audit_message_count == 56 and len(public_reports) == 28",
+      "audit_message_count == INVENTORY[\"audit_message_count\"] and len(public_reports) == INVENTORY[\"axiom_count\"]",
+      1
+    ],
+    [
+      "Authenticated six genuine stock stages and independent namespace-wrapper composition of exact quadrant.H4 for cases434 through511",
+      "Authenticated seven genuine stock stages and independent namespace-wrapper composition of exact third-quadrant.H2 for cases657 through715",
+      1
+    ],
+    [
+      "stock_stages=6, strict_compiler_passes=14, independent_kernel_passes=14",
+      "stock_stages=INVENTORY[\"stock_count\"], strict_compiler_passes=INVENTORY[\"native_count\"], independent_kernel_passes=INVENTORY[\"native_count\"]",
+      1
+    ],
+    [
+      "exact_type_checks=16",
+      "exact_type_checks=INVENTORY[\"type_count\"]",
+      1
+    ],
+    [
+      "raw_command_receipts=34, raw_streams_and_resources=102",
+      "raw_command_receipts=INVENTORY[\"command_count\"], raw_streams_and_resources=INVENTORY[\"raw_stream_count\"]",
+      1
+    ],
+    [
+      "PINS = {'source-check.py': '9f9e8da62fdeff30798126c3e7effafc83c3943b88f0659acdefb6a840515685', 'formal-lakefile.toml': '738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c', 'source-workflow.yml': '8493616be4c729512fc7c90a33fbf85f1d27c7e15a26bf7fd73db921b8867d2e', 'source-request.json': 'bac1b589b500a911fbcbfcc838e5c727afb1ccd6ade7f021b9f0d278cd3a3876', 'source-lint-report.json': '484a7c7933be49c6063120964d4f637bd06af7c444d5c006ae2ea9679ebab9aa'}",
+      "PINS = {'source-check.py': '94bb2ca5e5908a71d47a060a5507ca7fe396b8c9f5887f9758adc7a8e7263deb', 'formal-lakefile.toml': '738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c', 'source-workflow.yml': '5c1c1062832ee9930f2118441f19bf6ceaadde3412ce5ce64e1d05f19e3d47fe', 'source-request.json': 'b6e508158352b014bf8a05d57ea1a74fad7affbb6c97cac3c926f3cd5c865f38', 'source-lint-report.json': 'ab18de47c7106aa3671ab0452105310d8f9add995700a0e1c49f6de38e48f29e'}",
+      1
+    ]
+  ],
+  "full_inverse_to_group0_verified_in_memory": true,
+  "global_declarations": "INVENTORY = {'stock_ids': ['root', 'quadrant', 'intermediate', 'leaf23', 'leaf24', 'leaf25', 'leaf26'], 'stock_count': 7, 'leaf_ids': ['leaf23', 'leaf24', 'leaf25', 'leaf26'], 'leaf_count': 4, 'hypothesis_counts': [4, 3, 4, 0, 0, 0, 0], 'validation_ids': ['wrapper23', 'wrapper24', 'wrapper25', 'wrapper26', 'close_group'], 'validation_count': 5, 'source_count': 12, 'audit_ids': ['leaf23', 'leaf24', 'leaf25', 'leaf26', 'combined'], 'native_count': 17, 'type_count': 21, 'axiom_count': 37, 'seed_stock_stage': 'leaf26', 'exact_target': 'OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H2', 'group_range': [657, 716], 'command_count': 41, 'raw_stream_count': 123, 'audit_message_count': 74}\nRUN_BINDING = {'enabled': True, 'activation_commit': 'aa9e66dfae21b9dabf6a29ac703c0dd899a1630a', 'run_id': 49222780031, 'attempt': 1, 'workflow_id': 453053233, 'job_id': 151428024870}\n",
+  "input_files": {
+    "frozen-gate/formal-lakefile.toml": {
+      "bytes": 2409,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "60747447a0d682d104038a393118e7d36d334199",
+      "path": "verification/e107-reduced-9538/session-df99/group0/result-reader/frozen-gate/formal-lakefile.toml",
+      "sha256": "738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c"
+    },
+    "frozen-gate/source-check.py": {
+      "bytes": 35707,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "6ddc7913ab167c5947be6e83193e08b764a8dc40",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/check.py",
+      "sha256": "94bb2ca5e5908a71d47a060a5507ca7fe396b8c9f5887f9758adc7a8e7263deb"
+    },
+    "frozen-gate/source-request.json": {
+      "bytes": 57809,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "50debe6f3609477a2b8f730f05a54f2084a8bfda",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/request.json",
+      "sha256": "b6e508158352b014bf8a05d57ea1a74fad7affbb6c97cac3c926f3cd5c865f38"
+    },
+    "frozen-gate/source-workflow.yml": {
+      "bytes": 5933,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "9304ede246cca702e311cd8112c8b42685ed0da2",
+      "path": ".github/workflows/e107-packet-group657-df99.yml",
+      "sha256": "5c1c1062832ee9930f2118441f19bf6ceaadde3412ce5ce64e1d05f19e3d47fe"
+    },
+    "lint-provenance/audit.json": {
+      "bytes": 19629,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "9047e8a7437f46aecfc794f2df541ed9a78d70e4",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/preflight/peer-quadrant-worktree-v1/audit.json",
+      "sha256": "3439cec1d327947206aa89c4d1cb91145068f407dc90be2fb39edd2025cf9d06"
+    },
+    "lint-provenance/executed-lint-upstream-refresh.json": {
+      "bytes": 1361,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "d204be95930b905d52774b3ff818d1452502dc74",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/executed-lint-upstream-refresh.json",
+      "sha256": "89a97c8b0113b4730ed9b77a3bb29dcf25cc257cb51c6bdabe0eebb5927949cc"
+    },
+    "lint-provenance/preflight-binding.json": {
+      "bytes": 1305,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "3b377d66178bdaa49c42728dcb94cdff14900540",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/preflight-binding.json",
+      "sha256": "f0e9d3e8bbea587c76057da3a3ebc5ca88e62012754c3de14f2a3b055a67485f"
+    },
+    "lint-provenance/raw/intermediate.stderr": {
+      "bytes": 0,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/preflight/peer-quadrant-worktree-v1/intermediate.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint-provenance/raw/intermediate.stdout": {
+      "bytes": 1126,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "ad496dae62d1c8780c13c203faa60cbbb8a5f6ad",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/preflight/peer-quadrant-worktree-v1/intermediate.stdout",
+      "sha256": "5f51769fc79b0b51fbebcf6c8c7b56f513f84da475a4d8edb5181c2fe8a18f64"
+    },
+    "lint-provenance/raw/leaf23.stderr": {
+      "bytes": 0,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/preflight/peer-quadrant-worktree-v1/leaf23.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint-provenance/raw/leaf23.stdout": {
+      "bytes": 678,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "29431fb218e109c51a6c7e7a35c6113c020b226f",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/preflight/peer-quadrant-worktree-v1/leaf23.stdout",
+      "sha256": "1c11d2d9e32fdfb15a850b8727d66f05514b1bda5796d68f054d16131be1f8ac"
+    },
+    "lint-provenance/raw/leaf24.stderr": {
+      "bytes": 0,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/preflight/peer-quadrant-worktree-v1/leaf24.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint-provenance/raw/leaf24.stdout": {
+      "bytes": 678,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "35b95a46fca8682f84836ceb477a7818ac0ee94c",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/preflight/peer-quadrant-worktree-v1/leaf24.stdout",
+      "sha256": "e0c43f3e8a967a083cf2311092222b20195686f71126f50bbb8392ad07a50ebf"
+    },
+    "lint-provenance/raw/leaf25.stderr": {
+      "bytes": 0,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/preflight/peer-quadrant-worktree-v1/leaf25.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint-provenance/raw/leaf25.stdout": {
+      "bytes": 678,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "e27180cd85cc302ed64df4de71344ff58325dfd4",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/preflight/peer-quadrant-worktree-v1/leaf25.stdout",
+      "sha256": "2bea2de4312615bfde86353f9006fd46d59394f7112ef97c7f065c6f36ef64c2"
+    },
+    "lint-provenance/raw/leaf26.stderr": {
+      "bytes": 0,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/preflight/peer-quadrant-worktree-v1/leaf26.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint-provenance/raw/leaf26.stdout": {
+      "bytes": 678,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "289dfd25dc802fc249857a85fe209013c5eaf2c2",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/preflight/peer-quadrant-worktree-v1/leaf26.stdout",
+      "sha256": "2213bd5cf080bb833a07b0ae2d3b206447f9ec7c9dbd9a4fbf4e320fc7e01ded"
+    },
+    "lint-provenance/raw/quadrant.stderr": {
+      "bytes": 0,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/preflight/peer-quadrant-worktree-v1/quadrant.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint-provenance/raw/quadrant.stdout": {
+      "bytes": 1023,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "7d010db3f44dc60e28b84cf4b4be28569589b629",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/preflight/peer-quadrant-worktree-v1/quadrant.stdout",
+      "sha256": "dacfbe5b0bba6914e8e438511a2f7cfcf09c9b721e86fb6939e5670e94688e38"
+    },
+    "lint-provenance/raw/root.stderr": {
+      "bytes": 0,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/preflight/peer-quadrant-worktree-v1/root.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint-provenance/raw/root.stdout": {
+      "bytes": 982,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "2e2dd99dae26256a9071442cd0435f5b88b4f752",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/preflight/peer-quadrant-worktree-v1/root.stdout",
+      "sha256": "ff6b54d0d7e26e9dd6557a771d36507177f59762fa1da0b5b6352fc621ec8baf"
+    },
+    "lint-provenance/source-review.json": {
+      "bytes": 11145,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "f73f98c1bc761b889dc35475b090fb5f6af84fed",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/source-review.json",
+      "sha256": "bc89d9e5a8e30d7b9ed9ddf6e70fe0e86d865f9720f050a4736cb7bcb083b74a"
+    },
+    "metadata-observed/jobs.json": {
+      "bytes": 2493,
+      "commit": "8f4bc66e017ddc4aae95a930db14cc9af893b178",
+      "git_blob": "4285a928117ef454cc972b96a2b0a69b685c9cf3",
+      "path": "verification/e107-reduced-9538/session-df99/group657/activation/jobs.json",
+      "sha256": "aa2189c8835a1ca11199eceeb02739d3414fbe59338e069e2ef0ff09d47ac9b2"
+    },
+    "metadata-observed/launch.json": {
+      "bytes": 1101,
+      "commit": "8f4bc66e017ddc4aae95a930db14cc9af893b178",
+      "git_blob": "a4a2f0537a23bd758fabaa766bda52251f743ead",
+      "path": "verification/e107-reduced-9538/session-df99/group657/activation/launch.json",
+      "sha256": "43c753aa30d43b39c43b8391e81062e7445157e13c34a45542f53798c0551c7d"
+    },
+    "metadata-observed/provenance.json": {
+      "bytes": 1266,
+      "commit": "8f4bc66e017ddc4aae95a930db14cc9af893b178",
+      "git_blob": "cae45609d289c8efc5068347f87d64d694eec17c",
+      "path": "verification/e107-reduced-9538/session-df99/group657/activation/provenance.json",
+      "sha256": "69dc98ff2a14e9e63182fcc38af278bd29177046e4182543ed99825c5788f9af"
+    },
+    "metadata-observed/run.json": {
+      "bytes": 12634,
+      "commit": "8f4bc66e017ddc4aae95a930db14cc9af893b178",
+      "git_blob": "196a7a82daeec7cdd0b69565657604417fc7dba0",
+      "path": "verification/e107-reduced-9538/session-df99/group657/activation/run.json",
+      "sha256": "25e089f4832d641c6d1dc381e2291a2d39103b528051b8e8d69f5540875ec111"
+    },
+    "metadata-observed/workflow.json": {
+      "bytes": 621,
+      "commit": "8f4bc66e017ddc4aae95a930db14cc9af893b178",
+      "git_blob": "59937d3844c72328bb40aad5977d13fb2070cb0b",
+      "path": "verification/e107-reduced-9538/session-df99/group657/activation/workflow.json",
+      "sha256": "1c28e10169b5384c11c43d3dcb30205a91c21c0757c07f74222d498f93168975"
+    },
+    "provenance/final-gate-review.json": {
+      "bytes": 48010,
+      "commit": "aa9e66dfae21b9dabf6a29ac703c0dd899a1630a",
+      "git_blob": "28c44e17b29638fdbf48e4af58204f941ca72e01",
+      "path": "verification/e107-reduced-9538/session-df99/group657/gate/independent-review/report.json",
+      "sha256": "bd00c9fead2fcea6071b564c68909f0b6e4ed428e01bb10237f7752aa2840ca8"
+    }
+  },
+  "inventory": {
+    "audit_ids": [
+      "leaf23",
+      "leaf24",
+      "leaf25",
+      "leaf26",
+      "combined"
+    ],
+    "audit_message_count": 74,
+    "axiom_count": 37,
+    "command_count": 41,
+    "exact_target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H2",
+    "group_range": [
+      657,
+      716
+    ],
+    "hypothesis_counts": [
+      4,
+      3,
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    "leaf_count": 4,
+    "leaf_ids": [
+      "leaf23",
+      "leaf24",
+      "leaf25",
+      "leaf26"
+    ],
+    "native_count": 17,
+    "raw_stream_count": 123,
+    "seed_stock_stage": "leaf26",
+    "source_count": 12,
+    "stock_count": 7,
+    "stock_ids": [
+      "root",
+      "quadrant",
+      "intermediate",
+      "leaf23",
+      "leaf24",
+      "leaf25",
+      "leaf26"
+    ],
+    "type_count": 21,
+    "validation_count": 5,
+    "validation_ids": [
+      "wrapper23",
+      "wrapper24",
+      "wrapper25",
+      "wrapper26",
+      "close_group"
+    ]
+  },
+  "lean_execution_performed": false,
+  "metadata_commit": "8f4bc66e017ddc4aae95a930db14cc9af893b178",
+  "normalized_lint_header": {
+    "actual_lint_source_commit_field": null,
+    "actual_lint_upstream_commit": "e0cfb9bcffad8152b98f78575076cb4d168872e7",
+    "canonical_acceptance_claimed": false,
+    "executed_linter_report_identity": {
+      "bytes": 19629,
+      "git_blob": "9047e8a7437f46aecfc794f2df541ed9a78d70e4",
+      "sha256": "3439cec1d327947206aa89c4d1cb91145068f407dc90be2fb39edd2025cf9d06"
+    },
+    "failed_checks": 0,
+    "group657_closed": false,
+    "immutable_binding_identity": {
+      "bytes": 1305,
+      "git_blob": "3b377d66178bdaa49c42728dcb94cdff14900540",
+      "sha256": "f0e9d3e8bbea587c76057da3a3ebc5ca88e62012754c3de14f2a3b055a67485f"
+    },
+    "new_lean_execution": false,
+    "new_lint_execution": false,
+    "normalization": "Each original actual row is copied verbatim with stage=id added. No command or verdict is generated. All original raw receipts and streams are retained.",
+    "normalization_only": true,
+    "schema": "group657-reader-lint-schema-adapter-v1",
+    "session": "sess-20261214-0410-df99",
+    "source_commit": "e7bf28bb9255e99bf4d62338e1addb9124ac228d",
+    "source_review_checks_passed": 62,
+    "source_review_identity": {
+      "bytes": 11145,
+      "git_blob": "f73f98c1bc761b889dc35475b090fb5f6af84fed",
+      "sha256": "bc89d9e5a8e30d7b9ed9ddf6e70fe0e86d865f9720f050a4736cb7bcb083b74a"
+    },
+    "status": "STATIC_TRANSFORMATION_AND_CURRENT_LINT_PASS_NATIVE_GATE_PENDING",
+    "upstream_commit": "da51d4458a976a62ad5e55c6beb445ecf0820e9d",
+    "upstream_refresh_identity": {
+      "bytes": 1361,
+      "git_blob": "d204be95930b905d52774b3ff818d1452502dc74",
+      "sha256": "89a97c8b0113b4730ed9b77a3bb29dcf25cc257cb51c6bdabe0eebb5927949cc"
+    }
+  },
+  "original_scratch_preparation_receipt_lost": true,
+  "peer_quadrant_commit": "e97e6dd4e16a76ac136ac6230a71d93c551d29cd",
+  "pins": {
+    "formal-lakefile.toml": "738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c",
+    "source-check.py": "94bb2ca5e5908a71d47a060a5507ca7fe396b8c9f5887f9758adc7a8e7263deb",
+    "source-lint-report.json": "ab18de47c7106aa3671ab0452105310d8f9add995700a0e1c49f6de38e48f29e",
+    "source-request.json": "b6e508158352b014bf8a05d57ea1a74fad7affbb6c97cac3c926f3cd5c865f38",
+    "source-workflow.yml": "5c1c1062832ee9930f2118441f19bf6ceaadde3412ce5ce64e1d05f19e3d47fe"
+  },
+  "prior_reader_identity_recovered_exactly": true,
+  "reader": {
+    "bytes": 54079,
+    "git_blob": "5e95ff5d9d076914d2af4c0d771ce4615caa6851",
+    "sha256": "9ebbdefe922448ec97eb91fc17bc24db322ea4f881f00cd74fb37c5713f7bc65"
+  },
+  "restrictive_guard": "        need(RUN_BINDING[\"enabled\"] is True and\n             (HEAD, RUN, ATTEMPT, WORKFLOW, JOB) ==\n             (RUN_BINDING[\"activation_commit\"], RUN_BINDING[\"run_id\"], RUN_BINDING[\"attempt\"],\n              RUN_BINDING[\"workflow_id\"], RUN_BINDING[\"job_id\"]),\n             \"Reader run binding is disabled or actual run identifiers differ\")\n        report[\"independent_run_binding\"] = RUN_BINDING\n",
+  "schema": "e107-group657-exact-reader-reconstruction-v1",
+  "scope": "Only original third-quadrant.H2 for [657,716); no full quadrant, all990, root or publication claim.",
+  "session": "sess-20261214-0410-df99",
+  "source_commit": "e7bf28bb9255e99bf4d62338e1addb9124ac228d",
+  "upstream_commit": "da51d4458a976a62ad5e55c6beb445ecf0820e9d"
+}
