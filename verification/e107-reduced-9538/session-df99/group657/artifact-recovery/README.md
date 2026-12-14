@@ -1,0 +1,11 @@
+# Group657 original-artifact authentication
+
+These isolated controls bind the unchanged9ebb artifact reader, corrected22caa414 packager, actual40-file reader checkpoint42e045a562204357ba8eee6e347c20b4e45fa7bd, exact original activationaa9e66df and artifact16724652564/digest1856bee9. They run no Lean and change no proof. The corrected packager independently passed131 checks; the complete hosted-control adaptation passed158 independent checks, including every actual reader file and original gate/source identity.
+
+Seven stock stages remain distinct from six canonical native seeds. Actual original acceptance must include17 compiler/kernel pairs,21 literal types,37 standard-only named axiom reports,41 commands/123 streams and109 trusted inputs. These are requested evidence requirements, not prospective claims of a successful authentication. Group657 stays CLAIMED until genuine hosted output and its complete compact evidence are durably recorded and read back.
+
+The controller is a reversible scope adaptation of the genuinely executed Group434 recovery controller. The only additional inventory rule pins the Group657 reader inventory outside its existing directory, preserving its old recovery manifest; exact40-file contents and the external inventory are verified at the actual checkpoint. Token handling, separate unauthenticated artifact redirect, failure receipts, exact original ZIP digest, complete original reader invocation, bounded package retention and nine-file ordered base64 export are preserved. The original ZIP is never logged or uploaded by this recovery job. Failure diagnostics are always uploaded.
+
+The workflow is inert until its exact reviewed template is installed in a separate guarded commit. No request/reader/packager/source change accompanies activation. Require fresh successful actual host run/job metadata and a complete valid manifest-bound BEGIN/chunk/END stream before recording success; FINAL.complete alone is not acceptance. Both the normal uploaded result artifact and the complete log export are retained.
+
+Native Git synchronization has recovered. Each ref update will bind an actual explicit shared-branch pull --rebase receipt to its fresh API head/tree, preserve all peer bytes, use expected_sha/force:false and reread the complete changed files. A racing head requires a new native synchronization receipt.
