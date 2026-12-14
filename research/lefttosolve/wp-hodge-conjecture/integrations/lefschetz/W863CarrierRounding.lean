@@ -13,7 +13,7 @@ variable {ι : Type*} [Fintype ι]
 /-- Choose a single large coordinate at every point, coherently across
 all appearances of the same point in a chain. -/
 theorem exists_selector (ε : ℝ) (hε : (Fintype.card ι : ℝ) * ε < 1) :
-    ∃ q : Point ι → ι, ∀ t, ε < t.val (q t) := by
+    ∃ q : Point ι → ι, ∀ (t : Point ι), ε < t.val (q t) := by
   classical
   have h (t : Point ι) : ∃ i, ε < t.val i := by
     by_contra! hn
@@ -28,7 +28,7 @@ theorem exists_selector (ε : ℝ) (hε : (Fintype.card ι : ℝ) * ε < 1) :
 /-- Every positive coordinate of the affine vertex rounding is positive
 at every point of a sufficiently small original simplex. -/
 theorem rounded_support {j : ℕ} (ε : ℝ) (q : Point ι → ι)
-    (hq : ∀ t, ε < t.val (q t))
+    (hq : ∀ (t : Point ι), ε < t.val (q t))
     (s : Point (Fin (j+1)) → Point ι)
     (small : ∀ x y i, (s x).val i - (s y).val i < ε)
     (x : Point (Fin (j+1))) (i : ι)
@@ -74,7 +74,7 @@ theorem support_segment {E : Type*} [PseudoMetricSpace E] (c : ι → E)
 /-- The entire straight rounding prism stays inside the carrier, pointwise.
 The choice of labels depends only on the original vertex images. -/
 theorem rounded_segment {E : Type*} [PseudoMetricSpace E] (c : ι → E)
-    (δ ε : ℝ) (q : Point ι → ι) (hq : ∀ t, ε < t.val (q t))
+    (δ ε : ℝ) (q : Point ι → ι) (hq : ∀ (t : Point ι), ε < t.val (q t))
     {j : ℕ} (s : Point (Fin (j+1)) → Point ι)
     (inside : ∀ x, s x ∈ Carrier c δ)
     (small : ∀ x y i, (s x).val i - (s y).val i < ε)
