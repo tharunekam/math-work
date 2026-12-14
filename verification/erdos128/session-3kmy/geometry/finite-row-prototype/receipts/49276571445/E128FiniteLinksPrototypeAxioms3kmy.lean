@@ -1,0 +1,65 @@
+import Interpolation
+import Midpoint
+import TenPacket
+import TenMeaning
+import TenCover
+import TenSymmetry
+import TenSigned
+import TenCones
+import ClosedMesh
+import FaceFan
+import SpanBasis
+import SpanIntegers
+import MeshNodes
+import IntegerNode
+import ArchivedMesh
+import ConeCovers
+import FaceLayer1Part00
+import FaceLayer1
+import FaceLayer2Part00
+import FaceLayer2Part01
+import FaceLayer2Part02
+import FaceLayer2Part03
+import FaceLayer2
+import FaceLayer3Part00
+import FaceLayer3Part01
+import FaceLayer3Part02
+import FaceLayer3Part03
+import FaceLayer3Part04
+import FaceLayer3Part05
+import FaceLayer3
+import FaceLayer4Part00
+import FaceLayer4Part01
+import FaceLayer4Part02
+import FaceLayer4Part03
+import FaceLayer4Part04
+import FaceLayer4Part05
+import FaceLayer4
+import FaceLayer5Part00
+import FaceLayer5Part01
+import FaceLayer5Part02
+import FaceLayer5Part03
+import FaceLayer5Part04
+import FaceLayer5
+import FaceLayer6Part00
+import FaceLayer6Part01
+import FaceLayer6Part02
+import FaceLayer6
+import FaceLayer7Part00
+import FaceLayer7Part01
+import FaceLayer7
+import FaceLayer8Part00
+import FaceLayer8
+import FaceLayer9Part00
+import FaceLayer9
+import RouterFinal
+import FiniteLinksPrototype3kmy
+
+#print axioms W160RouterFinal.finish
+#print axioms E128FiniteLinksPrototype3kmy.links_cons_of_members
+#print axioms E128FiniteLinksPrototype3kmy.links_append
+#print axioms E128FiniteLinksPrototype3kmy.links_map_cons
+#print axioms E128FiniteLinksPrototype3kmy.members_of_columns
+#print axioms E128FiniteLinksPrototype3kmy.child858_linked
+#print axioms E128FiniteLinksPrototype3kmy.out878_prefixed_children
+#print axioms E128FiniteLinksPrototype3kmy.branch878_from_remaining_children

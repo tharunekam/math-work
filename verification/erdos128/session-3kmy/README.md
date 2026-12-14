@@ -117,3 +117,12 @@ Earlier static notes calling bare ++ expressions right-associated were incorrect
 The exact corrected prototype is pinned at530855b421b0661541195e5502c9aa3a6dbae427/treeabe8b5d2c788c4baea69597096a07fd43d00e968, blob e66c768eeac7ee1b20f38cd36caf847456d0516d. The checker changes only source/tree/prototype and the affected last-two prefix bindings. All58 geometry source bindings, all validation/control function bodies, nine command-call ASTs,8named audits, RSS policy and time limits remain unchanged. First6 prefix source bytes remain exact.
 
 This run must accept the corrected complete prototype on its own. Previousea324 successes are not reused as this run's acceptance. The all1006 candidate remains inert pending the actual corrected prototype outcome.
+
+
+## Corrected prototype accepted; complete rowwise geometry staged
+
+Run49276571445/source530855 accepted all8 exact prefix compilations/kernels and the complete RouterFinal+FiniteLinksPrototype3kmy compilations/kernels. All8 named recursive axiom reports use only propext, Classical.choice and Quot.sound. All21 resource monitors passed; whole-prototype compilation took4.576389seconds at7,453,208,576bytes peak under8,972,664,832bytes. All112 canonical receipt paths and10 fresh objects in the nested compact packet are retained. Four representative rows are closed;182 rows remain explicit hypotheses of the conditional assembly helper.
+
+HeavyMesh now stages the complete1,006-row r4 candidate:1,006 archive equalities,10,060 explicit column witnesses,68 blocks and11 chunks. Independent reconstruction/preservation checks retain the assignment order, every original theorem header, full heavy_mesh endpoint,57 other geometry/contract files and other manifest fields. Only HeavyMesh and its source binding change; no additional premises or modules. Actual full compilation/kernel and contract audits remain required.
+
+The next isolated checker covers first-row, first-block and first186-rowchunk prefixes, then4 original geometry-tail modules and8 named audits. The earlier fulla566 run still has16 accepted workers and a pending final compile/kernel phase with no live module logs. No full donor,59-support endpoint, registered theorem or leaderboard completion is asserted.
