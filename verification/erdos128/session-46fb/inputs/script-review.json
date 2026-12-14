@@ -1,0 +1,121 @@
+{
+  "schema": "e128-d2-original-script-review-v1",
+  "session_id": "sess-20261214-0605-46fb",
+  "source_commit": "cab699ae1168696a0bef6ff3be234429737df6b2",
+  "files": [
+    {
+      "file": "rlt_search.py",
+      "sha256": "a959a8f0627ba3bd288ecb40dd63a62677b0940dfe7034a60b01c0576cf5445c",
+      "ast_parse": "passed",
+      "imports": [
+        "argparse",
+        "base64",
+        "fractions",
+        "itertools",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy.optimize",
+        "scipy.optimize._highspy._core",
+        "scipy.sparse",
+        "sympy",
+        "sys",
+        "time",
+        "verify",
+        "zlib"
+      ],
+      "full_source_read_by_auditor": true
+    },
+    {
+      "file": "verify_rlt.py",
+      "sha256": "e3d42151539e638de3d6ddcea6cece0910b5d2653defd96c466d82d9e4b92cc8",
+      "ast_parse": "passed",
+      "imports": [
+        "argparse",
+        "fractions",
+        "hashlib",
+        "json",
+        "pathlib",
+        "verify"
+      ],
+      "full_source_read_by_auditor": true
+    },
+    {
+      "file": "verify.py",
+      "sha256": "28293ba0138b4609f4ba11358f3fc7457cfc444d990814feb2840e24f4fc3667",
+      "ast_parse": "passed",
+      "imports": [
+        "collections",
+        "functools",
+        "json",
+        "pathlib"
+      ],
+      "full_source_read_by_auditor": true
+    },
+    {
+      "file": "affine_search.py",
+      "sha256": "dd34d085dee10fd7e3aed6e21515d4ed9a91293c57b68f8a9bfb5c842abb88a7",
+      "ast_parse": "passed",
+      "imports": [
+        "argparse",
+        "base64",
+        "fractions",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy.optimize._highspy._core",
+        "sys",
+        "time",
+        "verify",
+        "zlib"
+      ],
+      "full_source_read_by_auditor": true
+    }
+  ],
+  "behavior_review": "Read all four complete Python sources. They perform local graph/numerical computations and selected local input/output file operations. No network, subprocess, credential access, eval, exec or dynamic code loading is present. Imported verify.py has an ordinary __main__ guard.",
+  "execution_by_recovery_auditor": "After review, imported verify.py and called only bits/vega_edges. Its main was not run; rlt_search.py, affine_search.py and verify_rlt.py were not executed. Independent finite automorphism diagnostic is recorded separately.",
+  "rlt_search_cli": {
+    "mask": "integer; required unless --graph supplied",
+    "graph": "optional JSON containing vertices and undirected edges",
+    "heavy": "required comma-separated original labels; closed >=1/2 domain",
+    "alpha": "required Fraction syntax, e.g. 2/5",
+    "order": "optional repeatable i,j; adds w(i)>=w(j), independent restoration needed",
+    "node-limit": "integer default10000; code also stops at depth>35",
+    "output": "required plain JSON destination, written only after full tree returns"
+  },
+  "rlt_verify_cli": {
+    "certificate": "required plain JSON path",
+    "mask_or_graph": "same graph specification as search",
+    "heavy": "same comma-separated original labels",
+    "alpha": "same Fraction",
+    "order": "must exactly match packet orientation"
+  },
+  "affine_search_cli": {
+    "mask": "required integer; no --graph option",
+    "heavy": "required comma-separated original labels",
+    "alpha": "required Fraction",
+    "order": "optional repeatable i,j",
+    "node-limit": "integer default10000; code also stops at depth>80",
+    "output": "required destination; output is base64 of zlib-compressed JSON followed by newline"
+  },
+  "dependencies": {
+    "rlt_search": [
+      "numpy",
+      "scipy including scipy.optimize._highspy._core._Highs",
+      "sympy only when rounded coefficients require exact elimination"
+    ],
+    "affine_search": [
+      "numpy",
+      "scipy including internal _Highs"
+    ],
+    "verifiers": [
+      "Python standard library"
+    ]
+  },
+  "limitations": [
+    "Successful numerical search or Fraction verification is not Lean acceptance.",
+    "Optional ordering hypotheses must be discharged before the exact D2 endpoint.",
+    "Original RLT search can stop on node/depth limits or a numerical/LP exception without a complete certificate.",
+    "The historical receipt.json concerns map/support verification, not the unproved D2 sparse-half endpoint."
+  ]
+}
