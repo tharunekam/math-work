@@ -9,7 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - name: Fetch exact public source commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch -q --no-tags --depth=1 origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Full rough-score enumeration and independent exact selected census
         shell: bash
         working-directory: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation94-lift-ranking
