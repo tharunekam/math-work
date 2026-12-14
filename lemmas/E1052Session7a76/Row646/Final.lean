@@ -89,9 +89,7 @@ theorem residual_closed : rowResidual cursor00 = some 0 := by
     _ = rowResidual cursor17 :=
       checkSegment_preserves_residual WitegSingleExceptions.filter 6553 53 .sixHoles
         72057594037927936 32 cursor16 cursor17 segment16
-    _ = rowResidual cursor18 :=
-      checkSegment_preserves_residual WitegSingleExceptions.filter 6553 53 .sixHoles
-        72057594037927936 32 cursor17 cursor18 segment17
+    _ = rowResidual cursor18 := segment17
     _ = rowResidual cursor19 :=
       checkSegment_preserves_residual WitegSingleExceptions.filter 6553 53 .sixHoles
         72057594037927936 32 cursor18 cursor19 segment18

@@ -17,11 +17,19 @@ depth remains 55, from the original exponent 53 plus two; it is not replaced
 by the certificate cutoff exponent. Initial state fields are exactly lower
 bound 2048, tags `[31, 223, 607]`, and fraction `1/1`.
 
-All 21 literal Lean cursors were parsed independently and compared
-field by field with the untrusted trace. The 20 segment targets
-connect adjacent cursors in order with fuel 32 and the original configuration,
-filter, and cutoff. The final residual chain uses every segment exactly in
-order and ends at the literal `([], 0)`. The last segment consumes
+All 21 original literal Lean cursors and the new full midpoint
+were parsed independently and compared field by field with untrusted trace
+data. The midpoint follows action 560, retains all 16 pending states, and
+has exactly the unconsumed original base-nine certificate suffix. All original
+cursor source bytes and the other 19 segment source bytes are unchanged.
+
+Only original segment17 is replaced: two exact 16-action certificates prove
+`cursor17 -> cursor17mid -> cursor18`, and a theorem composes their residual
+equalities. The final assembly uses this composed equality at its original
+position. Its other 19 links retain their exact 32-action targets. The proof
+thus has 21 primitive transition checks and 20 coarse residual links, with
+the unchanged original configuration, filter, and cutoff. The final chain
+ends at the literal `([], 0)`. The last segment consumes
 11 actions and leaves
 21 units of unused fuel after the pending list
 is empty. The initial and cutoff bridges preserve the original packed input.
