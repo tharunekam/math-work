@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "session": "sess-20261214-0558-9464",
+  "status": "DRAFT_AWAITING_PINNED_COMPILER",
+  "claim_commit": "fe5f891fa582590e6664c9ddecfc91bad51dd37d",
+  "draft_commit": "15f19b61e9656b6826ca7c7fee421ecc7189aa9d",
+  "sources": [
+    {
+      "name": "Action",
+      "path": "lemmas/E1052Session9464/Streaming/Action.lean",
+      "git_blob": "ad838b6bab7cf7f94445fcc73b5c8a7dfcf3ba20",
+      "sha256": "c31bfea1ea50998a0f3b81913dcd080e168163460878015f4a22d41a743c05c9",
+      "bytes": 2248
+    },
+    {
+      "name": "Evaluator",
+      "path": "lemmas/E1052Session9464/Streaming/Evaluator.lean",
+      "git_blob": "8fd1be35c26cab4bfb89276044a4f7d423a02412",
+      "sha256": "46046d7543a1421b52c743f9779e85c8bc4c2c2ff8cf9d258e55fd296af1573f",
+      "bytes": 2962
+    }
+  ],
+  "coordinator_inverse_substitution_review": [
+    {
+      "original": "WitegPricesRun.canPrune",
+      "candidate": "canPruneStream",
+      "body_identical_after_declared_name_substitution": true,
+      "original_tokens": 184,
+      "candidate_tokens": 184
+    },
+    {
+      "original": "WitegPricesRun.action",
+      "candidate": "actionStream",
+      "body_identical_after_declared_name_substitution": true,
+      "original_tokens": 236,
+      "candidate_tokens": 236
+    },
+    {
+      "original": "WitegPricesRun.decode",
+      "candidate": "decodeStream",
+      "body_identical_after_declared_name_substitution": true,
+      "original_tokens": 212,
+      "candidate_tokens": 212
+    },
+    {
+      "original": "WitegDyadicSingle.run",
+      "candidate": "runStream",
+      "body_identical_after_declared_name_substitution": true,
+      "original_tokens": 267,
+      "candidate_tokens": 267
+    },
+    {
+      "original": "WitegNumericInstructions.test",
+      "candidate": "testStream",
+      "body_identical_after_declared_name_substitution": true,
+      "original_tokens": 88,
+      "candidate_tokens": 88
+    }
+  ],
+  "review_scope": "Removed comments and whitespace, inverse-substituted only named replacement functions. All5 definition bodies match immutable original exactly. Signature/type/kernel acceptance remains pending.",
+  "contracts": {
+    "action": "forall F price c s digit, actionStream F price c s digit = WitegPricesRun.action F price c s digit",
+    "test": "forall (mode : WitegForest.Mode) (w cell : Nat), testStream mode w cell = WitegNumericInstructions.test mode w cell"
+  },
+  "new_finite_cell_acceptance": false,
+  "performance_measured": false
+}
