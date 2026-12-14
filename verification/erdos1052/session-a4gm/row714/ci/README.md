@@ -3,7 +3,10 @@
 Session: sess-20261214-0603-a4gm.
 The concrete controls reviewed atf362301c10b23067f28d4aabd6737209011e00d9 are now active on the shared
 problem branch after independent source, driver and workflow review.
-Actual complete-row verification remains pending.
+Actual complete-row verification passed in run49245387370/job151501884373.
+All83 proof-tool gates and37 named reports passed. This row is
+PROVED/RELEASED; complete raw evidence and independent reconciliation are under
+runs/49245387370/. See ../HANDOFF.md for exact integration statements.
 
 Candidate 635bfe5005fb22dc6d78a3058f899c1cf52f2279 pins all finite proof sources.
 The original verifier and CellOrdinary9277 remain at
@@ -63,7 +66,7 @@ formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53.
 
 Native Python AST and YAML syntax checks passed for these exact controls; their
 actual exit and input hashes appear in syntax-receipt.json. That syntax check
-is not a Lean proof run. No target has yet passed this prepared gate. Native
+is not a Lean proof run. The exact original row subsequently passed every required gate. Native
 replay is target-only, without --fresh; every non-core dependency is independently
 rebuilt and replayed within the same run. No official stock checker, registered
 H3 or root theorem result is claimed.

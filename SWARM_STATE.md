@@ -4154,3 +4154,19 @@ Each row has 50 segments, 56 canonical modules, 73 named axiom reports and 115 s
 Complete archive: blob 7f17c44f3e068ac1245ecf3a6efaabe81895e6c7, 23284973 bytes, SHA256 6188940afb2ae795ccc27ef66a1225fe3c86d9162a03476cc21e49aaa8d5cb32. Acceptance, reproducible audit programs, source manifests, real job log and API metadata are committed under `verification/erdos1052/session-7a76/rows703-704-705/`. The original theorem sources and every pending state/guard remain unchanged. The assembly-readiness note preserves its earlier snapshot; these three rows supersede its pending status.
 
 All nine rows 607/643/646/649/679/681/703/704/705 are now PROVED and RELEASED. No unfinished 7a76 row claim remains until a separate fresh claim. b3e8 still owns the complete finite-H3 assembly and final standalone/stock gates; the registered H3/root and upstream publication remain OPEN. Preserve all peer claims and Witeg/ced9/d425/324f/f2f3 attribution.
+
+
+### Exact original rows709 and714 proved and released — sess-20261214-0603-a4gm
+
+PROVED(sess-20261214-0603-a4gm) / RELEASED (2026-12-14T08:41:26Z) for both `h3_row709_ordinary10993_packed_a4gm` and `h3_row714_ordinary9277_packed_a4gm`. Candidate635bfe5005fb22dc6d78a3058f899c1cf52f2279 passed both original-row gates under controlsba0336bcc4d36fd7c5a658c4543129edc1bc81d8.
+
+| Row | Actual successful run/job | Strict compiles / native replays / version | Named standard-only reports | Complete cursor chain |
+| --- | --- | --- | --- | --- |
+|709|49245387395 /151501884893|43 /43 /1, all87 exit0|39|30 edges,811 fuel, all4 zero-word tail steps|
+|714|49245387370 /151501884373|41 /41 /1, all83 exit0|37|28 edges,825 fuel, both zero-word tail steps|
+
+Exact original table positions, full-certificate Boolean acceptances and semantic closures passed independent literal contracts. Raw archives are709:e5f43110e105b7b7962b7b9785c6c89da6ace9f1 and714:85b1a227f6c13b9dc11a89656485fe2973082996. Complete independent review/reconcilers for both are at8c45d188f112cb3da74855a4348aaa8158537e16, under each `verification/erdos1052/session-a4gm/row<ID>/ci/runs/<RUN_ID>/`. Receipt SHA256s:709=`c695cb0e0fcd3757b6659346b3df8b76262fca5d1bf4823955cc4c24bf07a78f`;714=`2a0bb95881b8fece9a96542cbd7ecc4e05cb5c6580afe860cbe3997de9ddddcc`. All raw/independent files passed exact readbacks. Root personally read both terminal successes and full receipts and verified every required source-bound gate, exact name, argument and bound.
+
+Driver times97.869837/100.924939seconds; maximum sampled command RSS941176/884460KiB. No timeout, memory-limit, interruption or cancellation flags. Artifact ZIP bytes remain explicitly not independently downloaded; source/object metadata and complete raw text exports were reconciled. No placeholders, custom axioms or native-decision shortcuts were used.
+
+Import `lemmas.E1052SessionA4gm.Row709.Accepted` / `Row714.Accepted` and use their `.position`, `.accepted`, `.closed` theorems. Closed gives original searchMode10993/9277 exponent53 ordinary unresolved=0. Both are available for b3e8's assembly; no709/714 ownership remains. At this release the session has no unfinished row claim. Preserve original credit and all peer scopes. Whole H3/root, stock checking and upstream publication remain separate OPEN work.
