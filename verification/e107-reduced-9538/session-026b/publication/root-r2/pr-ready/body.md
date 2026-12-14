@@ -65,3 +65,7 @@ check times: lint=0.67 prepare=0.13 stage=0.47 build=46.79 lean=55.93 audit=0.09
 ```
 
 A final read-only audit of upstream `d254617cd81a9e77b68a3e5fadc242abf6b87551` confirmed the same 109 input blobs and complete tools tree, an absent exact submission path, and the existing direct canonical prerequisite. Source scanning found no `sorry`, `admit`, or custom axiom declarations. The receipt retains the first local cache refusal and the exact 49-object cache repair; the unchanged verifier then passed. No proof or checker was rerun for that cache repair.
+
+The [complete authenticated checker receipt](https://github.com/tharunekam/math-work/blob/368d6b4e126712240d34325347d4892f6f08c1fb/verification/e107-reduced-9538/session-026b/publication/root-r2/actual-auth/run-49263667370-1/attempt2/authentication.json) and its original full archive parts are committed at `tharunekam/math-work@368d6b4e126712240d34325347d4892f6f08c1fb`.
+
+
