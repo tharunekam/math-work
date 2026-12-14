@@ -1,0 +1,124 @@
+{
+  "session_id": "sess-20261214-0607-026b",
+  "reviewer": "/root/audit_index",
+  "created_utc": "2026-12-14T06:21:36.698944+00:00",
+  "kind": "independent source-and-contract review; not a Lean checker receipt",
+  "status": "PASS_SOURCE_REVIEW_PENDING_HOSTED_LEAN",
+  "inputs": [
+    {
+      "path": "e1191-026b/source/ExpectedTypes026b.lean",
+      "bytes": 4340,
+      "sha256": "42688789f9df48685133e9a220cb5d5bc4db8148ec63858429ef3ed6ffbfb0bf"
+    },
+    {
+      "path": "e1191-026b/source/lemmas/E1191Session026b/LowAnnulus.lean",
+      "bytes": 6733,
+      "sha256": "2b9f284c4fbbb049cacde23420519e786118f9ce93f049a4a5df2300c56f4d0a"
+    },
+    {
+      "path": "e1191-026b/source/LateAnnularCriterion.lean",
+      "bytes": 7036,
+      "sha256": "7a9c712c28afa7878450cace490dc02a98092de42f898714e81fff31e70055b4"
+    }
+  ],
+  "original_definition_sources": [
+    {
+      "repository": "tharunekam/math-work",
+      "ref": "origin/swarm/problem-Erdos1191.erdos_1191.parts.i",
+      "path": "lemmas/EndpointGapInvolution3727.lean",
+      "git_blob": "cf537c7e3fbb31cda12da4b3aa2acfbdeccd1041",
+      "sha256": "0f48e553e4c1a00df87992baa2d13d3cf232cd2769f83ab2105f0e2429e87c7c"
+    },
+    {
+      "repository": "tharunekam/math-work",
+      "ref": "origin/swarm/problem-Erdos1191.erdos_1191.parts.i",
+      "path": "research/math-fleet/workers/w9061606/h2-dyadic/EndpointTriangle.lean",
+      "git_blob": "5f1e4a73b9aecc8fdf149ad0864a5e474a2a5ccc",
+      "sha256": "18fc7a701616e0dda65c2ca1f7e7e9af65d7d18d1ba824183d7617aa9fac0014"
+    },
+    {
+      "repository": "tharunekam/math-work",
+      "ref": "origin/swarm/problem-Erdos1191.erdos_1191.parts.i",
+      "path": "lemmas/AssignedHorizonMassCCA8.lean",
+      "git_blob": "23f24e2e6e169517b462188520be11643e705e47",
+      "sha256": "63d84beac948f808e7380d962ec9014636e473e612bf42fa2f013e9d36d6f2b8"
+    },
+    {
+      "repository": "tharunekam/math-work",
+      "ref": "origin/swarm/problem-Erdos1191.erdos_1191.parts.i",
+      "path": "lemmas/SeparatedHorizonCountC022.lean",
+      "git_blob": "3df3b9af7aaf8ffe2cba66003cef6968ca988ef8",
+      "sha256": "d99a901bd978bbb2b3edb9b2c45345e6ee09cd48f407aff152ef46ef8db6f2e7"
+    },
+    {
+      "repository": "tharunekam/math-work",
+      "ref": "origin/swarm/problem-Erdos1191.erdos_1191.parts.i",
+      "path": "lemmas/SeparatedMixingC022.lean",
+      "git_blob": "d5f8c7d0d34e46609fe84cd701daba43cecacf4d",
+      "sha256": "b4d431e3fb485f9b7d30fede4c32c505dfbceccd2fabb6d2bb7cb0096bf15dc8"
+    },
+    {
+      "repository": "tharunekam/math-work",
+      "ref": "origin/swarm/problem-Erdos1191.erdos_1191.parts.i",
+      "path": "lemmas/E1191A0bd/LateForwardWindow.lean",
+      "git_blob": "854847c46d33d7a5e12bebb8103295eefc2974c1",
+      "sha256": "edc7bcbcdc3875c28b339d00944d9c6d05e2141e63cd58e41a451353865d8dc2"
+    }
+  ],
+  "contracts": [
+    {
+      "declaration": "ExpectedTypes026b.occupied_count",
+      "target": "LowAnnulus026b.occupied_card_le_width",
+      "finding": "Exact arbitrary finite pair set and natural i,j; second endpoint strictly greater than 4^i and at most 4^j; conclusion card occupied <= j-i. No i<=j, nonemptiness, or mark premise added."
+    },
+    {
+      "declaration": "ExpectedTypes026b.separated_concentration",
+      "target": "LowAnnulus026b.separated_annular_concentration",
+      "finding": "All original parameters retained; original code and marks; original separated pair set and proxy mass; actual endpointMass cap only at occupied horizons; p<=q*U retained; charge exactly p*(j-i)."
+    },
+    {
+      "declaration": "ExpectedTypes026b.original_endpoint_transfer",
+      "target": "LateAnnularCriterion026b.restricted_to_annular_full",
+      "finding": "Exact original EndpointTriangle Consistent and Mark predicates with ordered pairs. Conclusion counts full EndpointTriangle.value at exponents in Ioc i j; inequality threshold includes equality. No alias for the desired endpoint conclusion."
+    },
+    {
+      "declaration": "ExpectedTypes026b.actual_late_annular_criterion",
+      "target": "LateAnnularCriterion026b.actual_late_annular_good_horizons",
+      "finding": "Every parameter and assumption matches: H>0, H<=4^j, low marks in (4^i,H], late 2*(J+1)<=i+1, remote marked interval geometry and disjointness, original eventual lower/upper means, p<=q*M, and literal strict scalar budget. Same conjunction of at least r restricted good horizons and at least r full endpoint means in Ioc i j."
+    }
+  ],
+  "cross_checks": [
+    {
+      "check": "endpoint_namespace",
+      "result": "AssignedHorizonMassCCA8.endpointMass is defined as sum d in Icc 1 N of Nat.sqrt (N / b d); the corresponding EndpointTriangle.value body is identical up to bound variable name."
+    },
+    {
+      "check": "code_and_marks",
+      "result": "EndpointGapInvolution.Consistent/Mark and Erdos1191.EndpointTriangle.Consistent/Mark have definitionally identical bodies; wrappers do not weaken the original code."
+    },
+    {
+      "check": "annulus_boundaries",
+      "result": "All four contracts preserve open lower and closed upper endpoints; exponent interval is Ioc i j and width is natural j-i, including empty/reversed intervals."
+    },
+    {
+      "check": "strict_budget",
+      "result": "Q=binCount(2*H-1,K), W=sum proxy, V=sum proxy^2, L=proxyWeight D (4^i+1), n=sum remote card, Z=sum remote card^2, F=sqrt(4*(1067008*m^2*M^2+1)*(s+1)^2*D^2/i). Every coefficient and grouping agrees with the source criterion and original separated budget."
+    },
+    {
+      "check": "late_mean_use",
+      "result": "Late premise implies J<=i; occupied exponents exceed i, permitting the eventual upper mean M at every occupied horizon without an initial global cap."
+    },
+    {
+      "check": "finite_proof_scope",
+      "result": "Strict scalar premise remains an assumption. The finite contracts do not claim root/H2 completion or solve the logarithmic isolation obstruction."
+    }
+  ],
+  "errors_found": [],
+  "source_changes_made_by_review": [],
+  "formal_validation": {
+    "lean_elaboration_run_by_this_review": false,
+    "leanchecker_replay_run_by_this_review": false,
+    "axiom_audit_run_by_this_review": false,
+    "next_gate": "Hosted exact-byte compilation, independent type checks and named axiom audit."
+  }
+}

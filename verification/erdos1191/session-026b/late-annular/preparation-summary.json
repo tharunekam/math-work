@@ -1,0 +1,187 @@
+{
+  "session_id": "sess-20261214-0607-026b",
+  "status": "SOURCE_PREPARED_NO_LEAN_EXECUTION",
+  "claim_commit": "8a3f885989e74f8525662f542ab9b3f9f9acdadd",
+  "module_order": [
+    "EndpointTriangle",
+    "DyadicMass",
+    "EndpointScale",
+    "lemmas.EndpointGapInvolution3727",
+    "lemmas.AssignedHorizonWeightCCA8",
+    "lemmas.AssignedProxyWeightCCA8",
+    "LowAnnularWeightBridge0366",
+    "W96WeightInput",
+    "CodeEnergy",
+    "UniformCounts",
+    "AnnularUpperShell0366",
+    "AnnularUpperMass0366",
+    "ExpectedTypes",
+    "LateForwardWindow",
+    "ForwardExpectedTypes",
+    "lemmas.ProxyShellBudgetC022",
+    "lemmas.WeightedFiberCauchyC022",
+    "lemmas.WeightedMixedDegreeC022",
+    "lemmas.WeightedSidonBridgeC022",
+    "lemmas.AssignedHorizonMassCCA8",
+    "lemmas.WeightedSumsetLowerC022",
+    "lemmas.AssignedHorizonConcentrationCCA8",
+    "lemmas.WeightedSidonCollisionC022",
+    "lemmas.CloseScaleBudgetC022",
+    "lemmas.ShortGapBudgetC022",
+    "lemmas.SeparatedMixingC022",
+    "lemmas.SeparatedHorizonCountC022",
+    "lemmas.ProfileHorizonBridgeC022",
+    "LowAnnulus",
+    "LateAnnularCriterion",
+    "ExpectedTypes026b"
+  ],
+  "counts": {
+    "expected_dependency_modules": 10,
+    "expected_extension_dependency_modules": 13,
+    "expected_target_modules": 31,
+    "expected_generated_public_reports": 239,
+    "expected_original_compile_reports": 66,
+    "expected_setup_and_proof_command_count": 97,
+    "expected_independent_expanded_contracts": 10,
+    "expected_native_object_and_companion_count": 45
+  },
+  "accepted_source_rows_unchanged": true,
+  "accepted_audit_names_unchanged": true,
+  "new_source_bindings": [
+    {
+      "module": "LowAnnulus",
+      "candidate_path": "lemmas/E1191Session026b/LowAnnulus.lean",
+      "stage_path": "LowAnnulus.lean",
+      "candidate_bytes": 6733,
+      "candidate_sha256": "2b9f284c4fbbb049cacde23420519e786118f9ce93f049a4a5df2300c56f4d0a",
+      "candidate_git_blob": "ef222b2554892c355267ada94ea20343dc5a7cc2",
+      "origin": "new_component",
+      "internal_imports": [
+        "lemmas.SeparatedHorizonCountC022"
+      ],
+      "native_module_companions_expected": false,
+      "inventory": {
+        "public_declarations": [
+          {
+            "kind": "theorem",
+            "name": "LowAnnulus026b.horizon_index_mem_Ioc",
+            "line": 28
+          },
+          {
+            "kind": "theorem",
+            "name": "LowAnnulus026b.occupied_subset_annular_powers",
+            "line": 41
+          },
+          {
+            "kind": "theorem",
+            "name": "LowAnnulus026b.occupied_card_le_width",
+            "line": 51
+          },
+          {
+            "kind": "theorem",
+            "name": "LowAnnulus026b.annular_concentration",
+            "line": 62
+          },
+          {
+            "kind": "theorem",
+            "name": "LowAnnulus026b.separated_annular_concentration",
+            "line": 88
+          },
+          {
+            "kind": "theorem",
+            "name": "LowAnnulus026b.force_annular_good_horizons",
+            "line": 114
+          }
+        ],
+        "imports": [
+          "import lemmas.SeparatedHorizonCountC022"
+        ],
+        "original_prints": []
+      }
+    },
+    {
+      "module": "LateAnnularCriterion",
+      "candidate_path": "lemmas/E1191Session026b/LateAnnularCriterion.lean",
+      "stage_path": "LateAnnularCriterion.lean",
+      "candidate_bytes": 7036,
+      "candidate_sha256": "7a9c712c28afa7878450cace490dc02a98092de42f898714e81fff31e70055b4",
+      "candidate_git_blob": "0a0b1d68c3db17269b23c284a0da0ef23b5d97ed",
+      "origin": "new_component",
+      "internal_imports": [
+        "LowAnnulus",
+        "LateForwardWindow",
+        "lemmas.ProfileHorizonBridgeC022"
+      ],
+      "native_module_companions_expected": false,
+      "inventory": {
+        "public_declarations": [
+          {
+            "kind": "theorem",
+            "name": "LateAnnularCriterion026b.restricted_to_annular_full",
+            "line": 32
+          },
+          {
+            "kind": "theorem",
+            "name": "LateAnnularCriterion026b.actual_late_annular_good_horizons",
+            "line": 71
+          }
+        ],
+        "imports": [
+          "import LowAnnulus",
+          "import LateForwardWindow",
+          "import lemmas.ProfileHorizonBridgeC022"
+        ],
+        "original_prints": []
+      }
+    },
+    {
+      "module": "ExpectedTypes026b",
+      "candidate_path": "verification/erdos1191/session-026b/late-annular/ExpectedTypes026b.lean",
+      "stage_path": "ExpectedTypes026b.lean",
+      "candidate_bytes": 4340,
+      "candidate_sha256": "42688789f9df48685133e9a220cb5d5bc4db8148ec63858429ef3ed6ffbfb0bf",
+      "candidate_git_blob": "96856d95c1e6563588062db250214365ded86d9c",
+      "origin": "independent_contracts",
+      "internal_imports": [
+        "LowAnnulus",
+        "LateAnnularCriterion"
+      ],
+      "native_module_companions_expected": false,
+      "inventory": {
+        "public_declarations": [
+          {
+            "kind": "theorem",
+            "name": "ExpectedTypes026b.occupied_count",
+            "line": 23
+          },
+          {
+            "kind": "theorem",
+            "name": "ExpectedTypes026b.separated_concentration",
+            "line": 29
+          },
+          {
+            "kind": "theorem",
+            "name": "ExpectedTypes026b.original_endpoint_transfer",
+            "line": 44
+          },
+          {
+            "kind": "theorem",
+            "name": "ExpectedTypes026b.actual_late_annular_criterion",
+            "line": 58
+          }
+        ],
+        "imports": [
+          "import LowAnnulus",
+          "import LateAnnularCriterion"
+        ],
+        "original_prints": []
+      }
+    }
+  ],
+  "driver_sha256": "85cd1019eb36127ba6b3fb25a35c3fc7122686cf526fce53ee5bbd0a4b917251",
+  "workflow_sha256": "b5dcf1f2f85d7db55e3c05e167668ae2d65108b47c66ad4c6cc000d89e17ff5e",
+  "source_manifest_sha256": "505713819b2475f573a38e0eb87cd2b5e56258a2987c0df4f5e835ae9de505d1",
+  "registered_H2_proved": false,
+  "root_proved": false,
+  "stock_verdict": null
+}

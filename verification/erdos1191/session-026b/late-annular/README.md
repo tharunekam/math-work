@@ -1,23 +1,87 @@
-# Localized late-annulus criterion
+# Finite late-annular verification packet
 
-Session: `sess-20261214-0607-026b`.
+Session `sess-20261214-0607-026b`; atomic claim `8a3f885989e74f8525662f542ab9b3f9f9acdadd`.
 
-## Mathematical deliverable
+This packet checks the finite low-annulus occupied-count and actual late-annular
+good-horizon criterion. It does not establish the registered Erdős 1191 H2 or
+root conjecture and does not produce an upstream stock-checker verdict.
 
-For the original assigned-horizon map, an upper endpoint in `(4^i,4^j]` has exponent in `Finset.Ioc i j`. The occupied set therefore has at most `j-i` elements, including empty annuli. Substitution into the existing concentration theorem replaces the prefix charge `p*(J+1)` with the actual band charge `p*(j-i)`.
+## Exact gate
 
-The second component combines that bound with the already verified original-code late forward allowance
+The new source modules are staged as `LowAnnulus`, `LateAnnularCriterion`, and
+`ExpectedTypes026b`. The last module contains four independently written,
+literal statements about the original endpoint code, open-left annulus,
+finite proxy sums, square-root allowance, and strict numerical budget.
 
-`Nat.sqrt ((4*(1067008*m^2*M^2+1)*(s+1)^2*D^2)/i)`.
+The complete packet has 31 targets: all 15 sources of the accepted late-forward
+packet, 13 additional immutable dependencies, and the three new modules. The
+15 accepted source rows and their public audit inventory are preserved without
+change. Their source manifest is bound to successful run `48922116306`, source
+commit `6479dca267eaded461a480802720764b13179a4f`, and artifact `16594357010`.
+The repaired `lemmas/E1191A0bd/AnnularUpperMass0366.lean` remains the exact
+accepted 5,000-byte source and is staged as flat `AnnularUpperMass0366`.
 
-With the original marked low set, separated low pairs, remote bins, consistency, eventual two-sided endpoint means and explicit strict finite budget, the result counts both qualifying original-gap fibers and full endpoint means at exponents in `(i,j]`. The pointwise proxy cap is taken at the first possible low mark, `4^i+1`. It requires no initial global mean cap.
+The 13 additional sources are pinned to the claim commit and form the actual
+transitive import closure of the new source modules. The four triage-only
+capacity/allowance modules outside that closure are documented in
+`extension-dependencies.json` and are not compiled.
 
-## Verification state
+Required outcomes are 239 named public axiom reports, 66 original source axiom
+reports, 97 successful setup/proof commands, ten literal type contracts
+(six preserved and four new), and 45 native objects including required
+private/server companions. Every target is compiled synchronously with
+`-DwarningAsError=true`, audited by exact declaration name, and independently
+replayed with `leanchecker -v`. Accepted axiom names are limited to
+`propext`, `Classical.choice`, and `Quot.sound`.
 
-CANDIDATE, pending the pinned native hosted verifier. Two source modules contain eight public theorems and zero proof placeholders. `ExpectedTypes026b.lean` states four independent literal contracts, including the full numerical premise and actual endpoint conclusion. Mathematical/source review is not a Lean verdict. Compiler, exact type audit, standard-axiom audit and independent kernel receipts must pass before PROVED.
+All setup/proof commands retain exact argv, cwd, UTC start, exit code, resource
+record, and separate raw stdout/stderr. The final archive hashes every member
+and preserves partial diagnostics and native objects even after failure.
 
-The accepted late-forward source and earlier concentration definitions are retained byte-for-byte. Exact original authorship includes W96/W9061606,3727,6b31,19c7,b52e,e7c4,9c42,cca8,c022,7759,l8f5,0366,a0bd and8f15. This session contributes the finite localization and integration, not their earlier work.
+## Reproduction and source authentication
 
-## Remaining mathematical boundary
+Install the packet at `verification/erdos1191/session-026b/late-annular/` and
+copy `prepared-workflow.yml` byte-for-byte to
+`.github/workflows/e1191-late-annular-026b.yml`. The workflow is restricted to
+the shared Erdős 1191 branch and these session-owned source/harness files. It
+does not request write permission or dispatch another workflow.
 
-The finite strict inequality is a hypothesis, not an established asymptotic estimate. The endpoint isolation/logarithmic diagonal obstruction and registered Erdős1191 H2/root remain open. This packet is research support and is not a registered upstream submission.
+The source phase compares the current candidate bytes with their bound hashes,
+the original ten dependencies and original W96 extraction inputs with immutable
+commit `f1741d46df71efeb21c63c00227de8857a11f7b3`, and the 13 additional legacy
+dependencies with the claim commit. It regenerates W96 with the original
+extractor and verifies the same generated bytes. It also checks that the actual
+workflow, driver, inventory, source manifests, Git blob IDs for the new sources,
+and complete topological import closure match the submitted packet.
+
+The runtime is the previously accepted hosted setup: Lean 4.33.1, compiler
+`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, Formal Conjectures
+`9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474`. The release archive, all three
+executables, nine package revisions, and committed package manifest are pinned
+and checked. The original source guard, diagnostic parser, named axiom parser,
+and command logger remain unchanged from the accepted predecessor.
+
+Run the four phases from the workspace containing the workflow's exact
+`harness`, `baseline`, `extension`, and `formal` checkouts:
+
+```sh
+python3 -I -u harness/verification/erdos1191/session-026b/late-annular/check.py source
+python3 -I -u harness/verification/erdos1191/session-026b/late-annular/check.py setup
+python3 -I -u harness/verification/erdos1191/session-026b/late-annular/check.py check
+python3 -I -u harness/verification/erdos1191/session-026b/late-annular/check.py manifest
+```
+
+`setup` requires the ephemeral hosted runner. `check` replays each actual target;
+it does not claim a fresh replay of the complete Mathlib import closure.
+
+## Preparation status
+
+The local preparation passed source/inventory/hash, Python syntax, workflow YAML,
+checkout coverage, dependency closure, and preserved-gate comparisons recorded
+in `static-preflight.json`. No Lean compiler was executed during preparation,
+no workflow was launched by the harness author, and no compilation acceptance
+is claimed before the raw hosted result is independently authenticated.
+
+Preserve all original source credits, including W96/W9061606, 3727, cca8, c022,
+0366, a0bd, and the other contributors named in the accepted source manifests.

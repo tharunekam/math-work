@@ -1,0 +1,139 @@
+name: Verify Erdős 1191 late annular criterion 026b
+on:
+  push:
+    branches: [swarm/problem-Erdos1191.erdos_1191.parts.i]
+    paths:
+      - '.github/workflows/e1191-late-annular-026b.yml'
+      - 'lemmas/E1191Session026b/LowAnnulus.lean'
+      - 'lemmas/E1191Session026b/LateAnnularCriterion.lean'
+      - 'verification/erdos1191/session-026b/late-annular/check.py'
+      - 'verification/erdos1191/session-026b/late-annular/source_inventory.py'
+      - 'verification/erdos1191/session-026b/late-annular/source-bindings.json'
+      - 'verification/erdos1191/session-026b/late-annular/accepted-source-bindings.json'
+      - 'verification/erdos1191/session-026b/late-annular/dependency-provenance.json'
+      - 'verification/erdos1191/session-026b/late-annular/extension-dependencies.json'
+      - 'verification/erdos1191/session-026b/late-annular/ExpectedTypes026b.lean'
+permissions:
+  contents: read
+concurrency:
+  group: e1191-late-annular-026b
+  cancel-in-progress: false
+jobs:
+  late-annular:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Read exact candidate and preserved accepted source bindings
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/e1191-late-annular-026b.yml
+            /lemmas/AnnularUpperShell0366.lean
+            /lemmas/AssignedHorizonConcentrationCCA8.lean
+            /lemmas/AssignedHorizonMassCCA8.lean
+            /lemmas/CloseScaleBudgetC022.lean
+            /lemmas/E1191A0bd/AnnularUpperMass0366.lean
+            /lemmas/E1191A0bd/LateForwardWindow.lean
+            /lemmas/E1191Session026b/LateAnnularCriterion.lean
+            /lemmas/E1191Session026b/LowAnnulus.lean
+            /lemmas/ProfileHorizonBridgeC022.lean
+            /lemmas/ProxyShellBudgetC022.lean
+            /lemmas/SeparatedHorizonCountC022.lean
+            /lemmas/SeparatedMixingC022.lean
+            /lemmas/ShortGapBudgetC022.lean
+            /lemmas/WeightedFiberCauchyC022.lean
+            /lemmas/WeightedMixedDegreeC022.lean
+            /lemmas/WeightedSidonBridgeC022.lean
+            /lemmas/WeightedSidonCollisionC022.lean
+            /lemmas/WeightedSumsetLowerC022.lean
+            /verification/erdos1191/session-026b/late-annular/ExpectedTypes026b.lean
+            /verification/erdos1191/session-026b/late-annular/accepted-source-bindings.json
+            /verification/erdos1191/session-026b/late-annular/check.py
+            /verification/erdos1191/session-026b/late-annular/dependency-provenance.json
+            /verification/erdos1191/session-026b/late-annular/extension-dependencies.json
+            /verification/erdos1191/session-026b/late-annular/prepared-workflow.yml
+            /verification/erdos1191/session-026b/late-annular/source-bindings.json
+            /verification/erdos1191/session-026b/late-annular/source_inventory.py
+            /verification/erdos1191/session-a0bd/late-forward/ForwardExpectedTypes.lean
+            /verification/erdos1191/upper-annular/session-0366/ExpectedTypes.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/CodeEnergy.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/DyadicMass.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/EndpointScale.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/EndpointTriangle.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/LowAnnularWeightBridge0366.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/UniformCounts.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/W96-source.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/W96WeightInput.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/lemmas/AssignedHorizonWeightCCA8.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/lemmas/AssignedProxyWeightCCA8.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/lemmas/EndpointGapInvolution3727.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/prepare_weight_input.py
+      - name: Read original W96 extraction and immutable original dependencies
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f1741d46df71efeb21c63c00227de8857a11f7b3
+          path: baseline
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/AssignedHorizonWeightCCA8.lean
+            /lemmas/AssignedProxyWeightCCA8.lean
+            /lemmas/EndpointGapInvolution3727.lean
+            /lemmas/LowAnnularWeightBridge0366.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/CodeEnergy.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/DyadicMass.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/EndpointScale.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/EndpointTriangle.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/UniformCounts.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/prepare_weight_input.py
+            /research/math-fleet/workers/w9061606/verification/warning-free/proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean
+            /verification/erdos1191/low-annular/session-0366/deps/W96WeightInput.lean
+      - name: Read unchanged legacy concentration and capacity closure
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8a3f885989e74f8525662f542ab9b3f9f9acdadd
+          path: extension
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/ProxyShellBudgetC022.lean
+            /lemmas/WeightedFiberCauchyC022.lean
+            /lemmas/WeightedMixedDegreeC022.lean
+            /lemmas/WeightedSidonBridgeC022.lean
+            /lemmas/AssignedHorizonMassCCA8.lean
+            /lemmas/WeightedSumsetLowerC022.lean
+            /lemmas/AssignedHorizonConcentrationCCA8.lean
+            /lemmas/WeightedSidonCollisionC022.lean
+            /lemmas/CloseScaleBudgetC022.lean
+            /lemmas/ShortGapBudgetC022.lean
+            /lemmas/SeparatedMixingC022.lean
+            /lemmas/SeparatedHorizonCountC022.lean
+            /lemmas/ProfileHorizonBridgeC022.lean
+      - name: Authenticate all 31 source modules and regenerate original W96 input
+        run: python3 -I -u harness/verification/erdos1191/session-026b/late-annular/check.py source
+      - name: Read pinned Formal Conjectures environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Authenticate Lean executables and restore pinned hosted cache
+        run: python3 -I -u harness/verification/erdos1191/session-026b/late-annular/check.py setup
+      - name: Strictly compile, audit every public name, and replay every native target
+        run: python3 -I -u harness/verification/erdos1191/session-026b/late-annular/check.py check
+      - name: Seal every artifact member including diagnostics from failed attempts
+        if: always()
+        run: python3 -I -u harness/verification/erdos1191/session-026b/late-annular/check.py manifest
+      - name: Preserve exact sources, raw command streams, reports and native objects
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e1191-late-annular-026b-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
