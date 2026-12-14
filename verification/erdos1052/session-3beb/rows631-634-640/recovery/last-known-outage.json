@@ -1,0 +1,76 @@
+{
+  "session_id": "sess-20261214-0600-3beb",
+  "reporter": "/root/lean_setup",
+  "kind": "LAST_KNOWN_OBSERVATIONS_DURING_EXECUTOR_OUTAGE",
+  "source_of_killed_stage": "Values transcribed from the completed functions.exec/write_stdin tool result. The underlying local receipt file cannot currently be retrieved, so this JSON is not presented as a byte-identical recovered receipt.",
+  "observed_killed_stage": {
+    "command": [
+      "/workspace/scratch/67c9953d4cb1/lean-runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+      "--fresh",
+      "-v",
+      "lemmas.E1052Session3beb.Row631.Assembly"
+    ],
+    "cwd": "/workspace/scratch/67c9953d4cb1/e1052",
+    "started_at": "2026-12-14T06:44:48.639112+00:00",
+    "elapsed_seconds": 113.987,
+    "exit_code": -9,
+    "stopped_by": null,
+    "max_sampled_rss_kib": 422640,
+    "timeout_seconds": 300,
+    "rss_limit_mib": 3500,
+    "lean_path": "/workspace/scratch/67c9953d4cb1/e1052-runtime",
+    "sdk": "/workspace/scratch/67c9953d4cb1/lean-runtime/elan/toolchains/leanprover--lean4---v4.33.1",
+    "stdout_path": "/workspace/scratch/67c9953d4cb1/e1052/verification/erdos1052/session-3beb/rows631-634-640/foundation/row631-independent-v1/fresh-kernel.stdout.log",
+    "stderr_path": "/workspace/scratch/67c9953d4cb1/e1052/verification/erdos1052/session-3beb/rows631-634-640/foundation/row631-independent-v1/fresh-kernel.stderr.log",
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "interpretation": {
+    "kernel_acceptance": false,
+    "kernel_rejection_demonstrated": false,
+    "watchdog_timeout_demonstrated": false,
+    "watchdog_rss_stop_demonstrated": false,
+    "cause": "Unknown. The executor subsequently reported reconnecting and then offline."
+  },
+  "row631": {
+    "strict_compile": "All 23 proof modules had passed before the outage; source/object bindings are in the frozen compiled manifest.",
+    "exact_type_gate": {
+      "exit_code": 0,
+      "started_at": "2026-12-14T06:41:03.655193+00:00",
+      "elapsed_seconds": 46.82,
+      "max_sampled_rss_kib": 267328,
+      "stderr_bytes": 0,
+      "stdout_sha256": "b939f0c0304ee9d30a79153eb871184b06592eed64dd94bb055d535b473a92eb"
+    },
+    "standard_axioms": {
+      "position": [
+        "propext"
+      ],
+      "accepted": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "closed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "assembly_source_sha256": "e12e3852787966cb1a268265471434069715fc57b7557cd87c0d1c7033df785b",
+    "assembly_olean_sha256": "1215d9ca36b0976c674b9308e11e67462d67c0a8f13f0648df0dde7bd194b1d9",
+    "post_killed_stage_local_report": "The resumed script completed its post-run hash checks, wrote FRESH_KERNEL_GATE_FAILED, and printed that status before the executor became unavailable.",
+    "one_off_wrapper_limitation": "resume_row631_fresh.py itself exited 0 after printing the failed gate because its final process exit was not tied to gate status. The persisted scientific result was failure. The recovery runner fixes this and requires exit_code==0 AND stopped_by is None for every stage."
+  },
+  "row634": {
+    "strict_compile": "All 23 proof modules had passed before the outage; agent manifest SHA256 1b3f86588590ba77bdde1addbb9b1e7b1376dd7d053e5ef06612ecbc75d28b01.",
+    "assembly_source_sha256": "e6da197e41aa3f4cfca8554ad9ba78db0f27615e720978fdfc2c53ca64afa19a",
+    "assembly_olean_sha256": "72edcb22c9406934991152991c525547762246e2249c18632d5ae2da70932aa1",
+    "independent_gate": "The source/object identity checks completed, then the explicit gate was queued under the shared lock. After disconnection, collecting session99907 failed with exec-server transport disconnected. No completed gate result is asserted."
+  },
+  "durable_before_outage": "Checkpoint 32049b3a952a5d78df0eb3d8497e9c4c9f778a66 contains the successful row631 explicit gate, source/object/tool bindings and its resume script. It predates the killed-stage update and the later verify_row.py source.",
+  "recovery_source_pin_from_parent": "cb49e161e705c0b09f3469d4926cce9bd39c7740",
+  "completion_status": "No owned row is promoted to fully verified by this outage report. The new runner must pass every required stage in an isolated worker."
+}
