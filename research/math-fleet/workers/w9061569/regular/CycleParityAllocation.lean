@@ -18,8 +18,10 @@ theorem cycle_parity_girth_component (g f p b r : ℕ)
   have h := cycle_parity_component f p b r hledger hconnected hboundary
   constructor
   · have h1 := Nat.mul_le_mul_left g h.1
+    rw [Nat.mul_add] at h1
     omega
   · have h1 := Nat.mul_le_mul_left g h.2
+    rw [Nat.mul_add] at h1
     omega
 
 /-- Summing the girth debits over nonempty parity components. -/
