@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - name: Read the exact session verifier snapshot
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: tharunekam/math-work
           ref: ${{ github.sha }}
@@ -36,7 +36,7 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Open the shared branch for isolated source and evidence commits
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: tharunekam/math-work
           ref: swarm/problem-Erdos1052.erdos_1052
@@ -105,7 +105,7 @@ jobs:
           python3 "$GITHUB_WORKSPACE/packet/verification/erdos1052/session-026b/row736/harness/publish_owned.py" --repository "$GITHUB_WORKSPACE/publish" --work-root "$RUNNER_TEMP/e1052-row736-work" --runtime-setup "$RUNNER_TEMP/e1052-row736-runtime" --mode evidence --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
       - name: Retain every source, raw stream and native artifact including failed prefixes
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: e1052-row736-026b-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: warn
