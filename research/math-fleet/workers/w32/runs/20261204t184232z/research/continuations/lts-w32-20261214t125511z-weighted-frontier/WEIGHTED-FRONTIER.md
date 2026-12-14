@@ -71,4 +71,6 @@ There is an exact integer positivity test at λ=1/d: choose a common multiple M 
 
 This avoids any numerical-log assumption. For a fixed finite pool one can also enumerate all subsets with product ≤D and maximize the removed harmonic mass; the clipped penalty is an upper bound on this multiplicative knapsack optimum. The finite census uses exact subset products, floating-point log objectives only as diagnostics, and exact integer signs where the common exponent is at most 200000. It does not treat positivity of these diagnostics as proof unless the integer sign test was executed.
 
-In the 17 actual masks, clipping strictly improves the coarse denominator in 13 cases; 0 clipped denominators are positive (vs 0 coarse). The exact integer sign comparisons number 44. The subset-product knapsack diagnostic has 0 positive denominators. No asymptotic construction follows.
+In the 17 actual masks, clipping strictly improves the coarse denominator in 17 cases; 0 clipped denominators are positive (vs 0 coarse). The exact integer sign comparisons number 61. The subset-product knapsack diagnostic has 0 positive denominators. No asymptotic construction follows.
+
+The census was corrected to include λ=0 as a candidate (the piecewise-linear optimum is not necessarily at a positive breakpoint). This endpoint is optimal in 8 masks. All positivity conclusions are unchanged.
