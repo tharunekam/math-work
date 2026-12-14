@@ -77,7 +77,7 @@ private theorem triangle_capacity_partition {V E I L : Type*}
   have h0 : C.card ≤ W0.card := Finset.card_le_card_of_injOn l hlmap hlinj
   have h1 : C.card ≤ W1.card := Finset.card_le_card_of_injOn r hrmap hrinj
   have hW : W0.card + W1.card = W.card :=
-    Finset.card_filter_add_card_filter_not W P
+    Finset.card_filter_add_card_filter_not (s := W) P
   let X := F.filter (fun e => P (u e) ∧ ¬ P (v e))
   let Y := F.filter (fun e => ¬ P (u e) ∧ P (v e))
   have hXY : Disjoint X Y := by
@@ -92,13 +92,13 @@ private theorem triangle_capacity_partition {V E I L : Type*}
     rw [hC, Finset.card_union_of_disjoint hXY]
   have hL : F0.card + X.card = (F.filter (fun e => P (u e))).card := by
     have h := Finset.card_filter_add_card_filter_not
-      (F.filter (fun e => P (u e))) (fun e => P (v e))
+      (s := F.filter (fun e => P (u e))) (fun e => P (v e))
     simpa only [Finset.filter_filter, F0, X] using h
   have hR : Y.card + F1.card = (F.filter (fun e => ¬ P (u e))).card := by
     have h := Finset.card_filter_add_card_filter_not
-      (F.filter (fun e => ¬ P (u e))) (fun e => P (v e))
+      (s := F.filter (fun e => ¬ P (u e))) (fun e => P (v e))
     simpa only [Finset.filter_filter, Y, F1] using h
-  have hF := Finset.card_filter_add_card_filter_not F (fun e => P (u e))
+  have hF := Finset.card_filter_add_card_filter_not (s := F) (fun e => P (u e))
   exact ⟨h0, h1, by omega, hW⟩
 
 theorem triangle_colored_matching_capacity {V E I L : Type*}
