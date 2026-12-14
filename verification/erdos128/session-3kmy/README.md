@@ -8,7 +8,11 @@ The three owned geometry, sparse-half donor and 59-support obligations remain ac
 
 The first full run completed with 15 successful workers and only the Root552 strict-lint failure. Its successful workers supply 1,772 distinct numerical kernel checks and 242 fresh strict compilation/kernel pairs. Original receipt ZIPs, verdicts and object-authentication reports for all 15 are retained in `full-harness/receipts/49231651555/`. The failed s14 separately passed Root262/276/280. Root552 was repaired in source; Root840 and s14's 118 numerical checks still need current replay. The final 103-module join did not run.
 
-The four-module geometry probe lost runner communication. The subsequent component probe logged seven successful compile/kernel pairs, then its runner shut down before evidence upload. Those logs alone supply no authenticated new object receipts or completed named-axiom audit. Source repair is not inferred from infrastructure failure. Separate short front-component and bounded closing-geometry diagnostics are being prepared.
+Run **49248781783** now passed all seven strict compilations, independent kernels and named standard-axiom audits for MeshFifteen, CoversUnion, W160Mask, SupportLift, TenSupportHom, TenSupportTable and RouterFinal. Every unique receipt and all seven fresh compiled objects are preserved under `front/receipts/49248781783/`. Generic `mask_of_table` retains its `Target` premise; the actual donor and unconditional59-support endpoint remain unaccepted.
+
+The independent checker `geometry/check_routing_data.py` confirmed885 reachable acyclic routing definitions,1006 distinct rows and10060 valid memberships, with exact archived vertex-set equality. Its pinned report is `geometry/routing-data-report.json`. This finite-data check does not replace the remaining Lean proof. HeavyMesh source is unchanged.
+
+Two earlier closing probes lost runners before upload. Bounded run49249401984 then stopped during RouterFinal import reading, before HeavyMesh, with zero current proof passes. Its complete new evidence is preserved under `heavy/receipts/49249401984/`. The message does not establish whether the private import file was absent or unreadable under the applied address-space cap. A resident-memory watchdog and explicit import-file metadata preflight are being drafted and independently reviewed; no mathematical source edit is inferred from this error.
 
 ## Required acceptance
 
