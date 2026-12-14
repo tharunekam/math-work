@@ -305,12 +305,13 @@ class GitHub:
                 "artifact source/run binding mismatch")
         status, headers, data = self.transport.request(
             "GET", API_ROOT + p + "/zip", token=self._token, limit=a["size"],
-            accept="application/octet-stream")
+            accept="application/vnd.github+json")
         if status == 200:
             verify_archive(a, data)
             return data
         require(status in (301, 302, 303, 307, 308),
-                "artifact download did not provide a valid redirect")
+                "artifact " + str(a["id"]) + " API download returned HTTP "
+                + str(status)[:3] + " instead of a redirect")
         for _ in range(5):
             location = next((v for k, v in headers.items()
                              if k.lower() == "location"), None)
@@ -324,7 +325,8 @@ class GitHub:
                 verify_archive(a, data)
                 return data
             require(status in (301, 302, 303, 307, 308),
-                    "artifact storage download failed")
+                    "artifact " + str(a["id"]) + " storage download returned HTTP "
+                    + str(status)[:3])
         raise ArchiveError("artifact redirect limit exceeded")
 
     def blob(self, data):

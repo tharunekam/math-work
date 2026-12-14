@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "classification": "artifact transport failure; not a Lean failure",
+  "repository": "tharunekam/math-work",
+  "run_id": 49229106807,
+  "job_id": 151448566288,
+  "job_name": "persist-historical",
+  "workflow_commit": "9716b1e984ea69e45609a6af0696880125b257f9",
+  "writer_control_commit": "0b263a98cb5946a238f98ed5d62504503c59d308",
+  "writer_source_sha256": "cba41587640abf0c8b08b1273673d163345ef9d720a0f4799e6e8752808a3197",
+  "started_at": "2026-12-14T06:42:08Z",
+  "failure_at": "2026-12-14T06:42:17.0837295Z",
+  "exact_message": "Historical persistence failed: artifact download did not provide a valid redirect",
+  "http_status_recorded": null,
+  "raw_log_path": "persist_historical.failure-49229106807.log",
+  "raw_log_utf8_sha256": "f66ec2f7419f72ff2cd4282a796cc2ddf89c71be82024030d16c4e4c45f875c7",
+  "observed_permissions": {
+    "actions": "read",
+    "contents": "write",
+    "metadata": "read"
+  },
+  "remote_git_writes_performed": false,
+  "remote_write_basis": "The exact failure branch is inside GitHub.download called by prepare(), before persist() reaches any blob/tree/commit/ref mutation. Native clone/pull and repository/artifact metadata reads had already completed.",
+  "suspected_cause": "The authenticated ZIP API request used application/octet-stream instead of the documented application/vnd.github+json. The missing status prevents asserting the exact original HTTP cause.",
+  "correction": "Use documented JSON Accept at the authenticated GitHub endpoint; preserve octet-stream only at signed storage; report bounded HTTP status without tokens or signed URLs.",
+  "artifact_pins_changed": false,
+  "paths_or_gates_changed": false,
+  "proof_jobs_touched": false,
+  "corrected_writer_source_sha256": "aba84f9c62734deec0559596a06160e2b4e62fe99c2634affe63bbef379d4d8a",
+  "corrected_hosted_execution": "pending root-coordinated archival-only workflow",
+  "primary_references": [
+    "https://docs.github.com/en/rest/actions/artifacts#download-an-artifact",
+    "https://github.com/tharunekam/math-work/blob/2cbfb056f0495bd5fa96a9ebc5b83a6b7265510a/verification/erdos128/session-82f0/shards/full/download_bundles.py"
+  ],
+  "failing_artifact_id_recorded": null
+}

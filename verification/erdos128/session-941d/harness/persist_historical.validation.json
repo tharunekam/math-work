@@ -1,8 +1,8 @@
 {
   "limits": [
     "HTTP and native Git are mocked in these focused tests.",
-    "No hosted workflow has been activated or run.",
-    "A real native sparse-clone/pull integration remains pending."
+    "This test run performs no hosted workflow activation or execution.",
+    "Complete native Git/HTTP publication for this candidate remains pending."
   ],
   "network_calls": 0,
   "real_repository_writes": 0,
@@ -10,6 +10,7 @@
   "result": "passed",
   "schema_version": 1,
   "tests": [
+    "test_api_error_records_only_bounded_status",
     "test_bad_zip_size_and_digest_are_rejected",
     "test_bounded_transport_rejects_oversize_response",
     "test_cas_race_retries_on_peer_head",
@@ -27,10 +28,11 @@
     "test_permission_failure_is_reported_without_retry_or_force",
     "test_read_only_preflight_performs_no_remote_mutation",
     "test_redirect_strips_authorization_and_preserves_zip_bytes",
+    "test_storage_error_records_status_without_signed_url",
     "test_tree_edits_outside_owned_whitelist_fail_before_http",
     "test_unapproved_redirects_are_rejected"
   ],
-  "tests_run": 19,
-  "writer_source_sha256": "cba41587640abf0c8b08b1273673d163345ef9d720a0f4799e6e8752808a3197",
+  "tests_run": 21,
+  "writer_source_sha256": "aba84f9c62734deec0559596a06160e2b4e62fe99c2634affe63bbef379d4d8a",
   "execution_method": "Imported the exact candidate writer and test source in Python via a quoted stdin heredoc; invoked run_tests(source). Exit code 0."
 }

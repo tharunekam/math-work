@@ -23,7 +23,7 @@ Existing identical paths are reused without an Actions artifact download. A conf
 
 ## Focused validation and limits
 
-The included nineteen offline tests passed against writer SHA256 `cba41587640abf0c8b08b1273673d163345ef9d720a0f4799e6e8752808a3197`. They cover missing/partial/complete archives, collision refusal, peer advances before and during CAS, ambiguous success, permission denial, exact GraphQL CAS arguments, redirect token stripping, payload bounds and path confinement. HTTP and native Git are mocked. This does not claim a live native clone/pull or hosted writer run.
+The included twenty-one offline tests passed against writer SHA256 `aba84f9c62734deec0559596a06160e2b4e62fe99c2634affe63bbef379d4d8a`. They cover missing/partial/complete archives, collision refusal, peer advances before and during CAS, ambiguous success, permission denial, exact GraphQL CAS arguments, redirect token stripping, payload bounds and path confinement. HTTP and native Git are mocked. This does not claim a live native clone/pull or hosted writer run.
 
 Reproduce the offline tests with:
 
@@ -38,3 +38,7 @@ No workflow is activated by these files. A real hosted invocation must retain th
 - https://docs.github.com/en/graphql/reference/git#updaterefs documents atomic `beforeOid` checks and optional non-fast-forward updates; this writer sets `force` to false.
 - https://docs.github.com/en/rest/git/blobs#create-a-blob documents binary base64 blob creation under Contents write permission.
 - https://docs.github.com/en/actions/tutorials/authenticate-with-github_token documents job-specific token permissions.
+
+## Preserved first hosted failure
+
+Run `49229106807`, job `151448566288`, checked out writer source `0b263a98cb5946a238f98ed5d62504503c59d308` and failed while obtaining an artifact download. The exact decoded raw log and failure receipt are retained beside this file. This transport failure occurred in preparation, before Git blob/tree/commit/ref writes, and is not a Lean failure. The original diagnostic omitted the HTTP status, so no precise status is asserted. This correction aligns the authenticated API request with the documented JSON Accept header, retains octet-stream only on signed storage, and adds bounded HTTP status diagnostics without signed URLs or tokens. It does not change artifact pins, publication paths, native pulls, CAS or collision gates.

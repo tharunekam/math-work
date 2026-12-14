@@ -287,6 +287,43 @@ def suite_for(w):
             self.assertEqual(api.download(a), payloads[a["path"]])
             self.assertEqual([r[2]["token"] for r in wire.requests],
                              ["offline-test-token", "offline-test-token", None])
+            self.assertEqual(wire.requests[1][2]["accept"], "application/vnd.github+json")
+            self.assertEqual(wire.requests[2][2]["accept"], "application/octet-stream")
+
+        def test_api_error_records_only_bounded_status(self):
+            a = w.APPROVED[0]
+            meta = dict(id=a["id"], name=a["name"], size_in_bytes=a["size"],
+                        digest="sha256:" + a["sha256"], expired=False,
+                        workflow_run={"id": w.HISTORICAL_RUN,
+                            "repository_id": w.REPOSITORY_ID,
+                            "head_repository_id": w.REPOSITORY_ID,
+                            "head_sha": w.HISTORICAL_HEAD})
+            wire = Wire([(200, {}, json.dumps(meta).encode()),
+                         (415, {}, b"untrusted diagnostic containing opaque-secret")])
+            api = w.GitHub("offline-test-token", wire)
+            with self.assertRaisesRegex(w.ArchiveError, "HTTP 415") as got:
+                api.download(a)
+            self.assertNotIn("opaque-secret", str(got.exception))
+            self.assertNotIn("offline-test-token", str(got.exception))
+
+        def test_storage_error_records_status_without_signed_url(self):
+            a = w.APPROVED[0]
+            meta = dict(id=a["id"], name=a["name"], size_in_bytes=a["size"],
+                        digest="sha256:" + a["sha256"], expired=False,
+                        workflow_run={"id": w.HISTORICAL_RUN,
+                            "repository_id": w.REPOSITORY_ID,
+                            "head_repository_id": w.REPOSITORY_ID,
+                            "head_sha": w.HISTORICAL_HEAD})
+            signed = "https://productionresultssa1.blob.core.windows.net/a?sig=opaque-secret"
+            wire = Wire([(200, {}, json.dumps(meta).encode()),
+                         (302, {"Location": signed}, b""),
+                         (403, {}, b"opaque-secret")])
+            api = w.GitHub("offline-test-token", wire)
+            with self.assertRaisesRegex(w.ArchiveError, "HTTP 403") as got:
+                api.download(a)
+            self.assertNotIn("opaque-secret", str(got.exception))
+            self.assertNotIn("offline-test-token", str(got.exception))
+            self.assertNotIn("https://", str(got.exception))
 
         def test_unapproved_redirects_are_rejected(self):
             for url in ("http://productionresultssa1.blob.core.windows.net/a",
@@ -350,8 +387,8 @@ def run_tests(source):
             "network_calls": 0, "real_repository_writes": 0,
             "remote_writer_executed": False,
             "limits": ["HTTP and native Git are mocked in these focused tests.",
-                       "No hosted workflow has been activated or run.",
-                       "A real native sparse-clone/pull integration remains pending."]}
+                       "This test run performs no hosted workflow activation or execution.",
+                       "Complete native Git/HTTP publication for this candidate remains pending."]}
 
 
 if __name__ == "__main__":
