@@ -1,0 +1,24 @@
+{
+  "schema": "row699-authentication-activation/v1",
+  "session": "sess-20261214-0558-5a57",
+  "scope": "h3_row699_sixHoles19913_segmented_5a57",
+  "original_native_run": 49242170545,
+  "original_native_head": "6b9d09b2928112a0a469e4d3840511295feddb98",
+  "authenticator": "f792bfae773285d96fbfb3d5c31b45fe4712144e",
+  "workflow": "377ac7ef24b3c9f64e5ecb49608868e27f91f19e",
+  "review": "72cebf07a8e2b1a56af161a1706f37e4c6220909",
+  "tests": "b997f27c14ae40bc2c0d64cced57a3e63a62f57a",
+  "native_sync": {
+    "stage": "row699-auth-retry-native-pull",
+    "exit_code": 0,
+    "head": "8eaabcf9b209b4fac75fd75e9f7fcfe71e0e73bf",
+    "ledger": "a9f6721f0a53339f541a05143d9e0f99cc16ef6e",
+    "clean": true
+  },
+  "native_command": "timeout 60s git -C \"$swarm_e1052_dir\" pull --rebase --no-stat --quiet origin \"$swarm_e1052_branch\"\npython3 -c 'import json,os,subprocess; p=os.environ[\"SWARM_E1052_SYNC_DIR\"]; g=lambda *a:subprocess.check_output([\"git\",\"-C\",p,*a],text=True).strip(); print(json.dumps({\"stage\":\"row699-auth-retry-native-pull\",\"exit_code\":0,\"head\":g(\"rev-parse\",\"HEAD\"),\"ledger\":g(\"rev-parse\",\"HEAD:SWARM_STATE.md\"),\"clean\":g(\"status\",\"--porcelain\")==\"\"}))'\n",
+  "api_parent": "560c23787a6a482c3d03ceae439cc2bd7e46764e",
+  "rejected_candidate": "fa5ae4c313180104d2c445a059a07726e4e882fd",
+  "accepted_native_row": false,
+  "remaining_gate": "Actual authenticator success, exact export/source/evidence attachment and committed-byte readback",
+  "refs_updated_by_authenticator": false
+}

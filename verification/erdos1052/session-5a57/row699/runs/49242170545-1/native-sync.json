@@ -1,0 +1,17 @@
+{
+  "session": "sess-20261214-0558-5a57",
+  "actual": {
+    "stage": "row699-run-milestone-native-pull",
+    "exit_code": 0,
+    "head": "9c4e44e704082854b57fb43df1c95722d97a97b0",
+    "ledger": "4e30990fe7ba737001b727963a49b747c7bf053c",
+    "clean": true
+  },
+  "command": "timeout 60s git -C \"$swarm_e1052_dir\" pull --rebase --no-stat --quiet origin \"$swarm_e1052_branch\"\npython3 -c 'import json,os,subprocess; p=os.environ[\"SWARM_E1052_SYNC_DIR\"]; g=lambda *a:subprocess.check_output([\"git\",\"-C\",p,*a],text=True).strip(); print(json.dumps({\"stage\":\"row699-run-milestone-native-pull\",\"exit_code\":0,\"head\":g(\"rev-parse\",\"HEAD\"),\"ledger\":g(\"rev-parse\",\"HEAD:SWARM_STATE.md\"),\"clean\":g(\"status\",\"--porcelain\")==\"\"}))'\n",
+  "activation_immediate_native_fetch": {
+    "stage": "row699-activation-immediate-native-fetch",
+    "exit_code": 0,
+    "remote_head": "6b9d09b2928112a0a469e4d3840511295feddb98",
+    "contains_activation": true
+  }
+}
