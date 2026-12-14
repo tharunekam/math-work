@@ -1,0 +1,2027 @@
+{
+  "actual_observed_utc": "2026-12-14T11:20:09.806032+00:00",
+  "all109_blobs_and_modes_identical": true,
+  "baseline_sha256": "fc25fcb28b3826f303779734268f14cc65b6f6a6c34181ab503c36dbb30c1239",
+  "check_count": 227,
+  "checks": [
+    {
+      "actual": null,
+      "check": "Prior authenticated109-input baseline",
+      "ok": true
+    },
+    {
+      "actual": [
+        "git",
+        "--no-replace-objects",
+        "--git-dir=/workspace/scratch/448e01ac7b0a/e107-026b/latest-main-review/snapshot.git",
+        "cat-file",
+        "commit",
+        "3ecd21619b072e5324b29560107d5b11bea4fb64"
+      ],
+      "check": "Native Git command succeeds",
+      "ok": true
+    },
+    {
+      "actual": null,
+      "check": "Actual native commit bytes reconstruct exact browser SHA",
+      "ok": true
+    },
+    {
+      "actual": [
+        "git",
+        "--no-replace-objects",
+        "--git-dir=/workspace/scratch/448e01ac7b0a/e107-026b/latest-main-review/snapshot.git",
+        "ls-tree",
+        "-z",
+        "3ecd21619b072e5324b29560107d5b11bea4fb64",
+        "--",
+        "tools"
+      ],
+      "check": "Native Git command succeeds",
+      "ok": true
+    },
+    {
+      "actual": "tools",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": {
+        "tools": {
+          "git_blob": "56c04ca50ec38467fe6009ec6e9a04e1d56a90ae",
+          "mode": "040000",
+          "type": "tree"
+        }
+      },
+      "check": "Entire tools tree remains identical",
+      "ok": true
+    },
+    {
+      "actual": [
+        "git",
+        "--no-replace-objects",
+        "--git-dir=/workspace/scratch/448e01ac7b0a/e107-026b/latest-main-review/snapshot.git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "3ecd21619b072e5324b29560107d5b11bea4fb64",
+        "--",
+        "tools/audit_solved.txt",
+        "tools/backlog_pass.sh",
+        "tools/batch_artifacts.py",
+        "tools/batch_census.sh",
+        "tools/batch_check.sh",
+        "tools/batch_check_yml.py",
+        "tools/batch_handover.py",
+        "tools/batch_heads.py",
+        "tools/batch_lib.sh",
+        "tools/batch_pr.sh",
+        "tools/batch_routes.py",
+        "tools/batch_verdicts.sh",
+        "tools/bio_loadtest.mjs",
+        "tools/biology_challenges_check.py",
+        "tools/biology_check.py",
+        "tools/biology_evidence_check.py",
+        "tools/biology_record.py",
+        "tools/check.sh",
+        "tools/close_rejected.py",
+        "tools/closed_fingerprints.py",
+        "tools/credit.sh",
+        "tools/credit_backfill.py",
+        "tools/credit_retries.py",
+        "tools/current_revisions.py",
+        "tools/flagged_hold.sh",
+        "tools/fleet.sh",
+        "tools/gh_get.sh",
+        "tools/git_merge.sh",
+        "tools/group_commits.py",
+        "tools/group_receipt.py",
+        "tools/large_proofs.txt",
+        "tools/lean_warm_modules.txt",
+        "tools/leanfast.py",
+        "tools/leanfast_shadow_live.py",
+        "tools/ledger_backfill.mjs",
+        "tools/ledger_entry.py",
+        "tools/ledger_post.sh",
+        "tools/lint.py",
+        "tools/main_sync.py",
+        "tools/merge_by_git",
+        "tools/merger.v2",
+        "tools/merger.v3",
+        "tools/merger_backoff.sh",
+        "tools/merger_batch_dispatch.sh",
+        "tools/merger_handoff.sh",
+        "tools/merger_hold.txt",
+        "tools/merger_loop.sh",
+        "tools/merger_order.sh",
+        "tools/merger_pick.sh",
+        "tools/merger_pr_read.sh",
+        "tools/merger_priority.txt",
+        "tools/merger_rank.py",
+        "tools/merger_spacing.sh",
+        "tools/merger_step_read.sh",
+        "tools/merger_takeover",
+        "tools/merger_turn.py",
+        "tools/merger_workers.sh",
+        "tools/oma.sh",
+        "tools/oma_audit.lean",
+        "tools/oma_guard.lean",
+        "tools/oma_stage.lean",
+        "tools/pending_index.py",
+        "tools/pending_items.py",
+        "tools/pending_states.py",
+        "tools/physics_check.py",
+        "tools/physics_claim.py",
+        "tools/physics_curate.py",
+        "tools/physics_evidence_check.py",
+        "tools/physics_merge.py",
+        "tools/physics_record.py",
+        "tools/physics_requirements.txt",
+        "tools/physics_run.sh",
+        "tools/proof_checkout.py",
+        "tools/prooflen.py",
+        "tools/proposal_check.py",
+        "tools/proposal_vote.py",
+        "tools/publication_guard.py",
+        "tools/rejected_diff.sh",
+        "tools/reopen_filed_early.py",
+        "tools/requeue.tsv",
+        "tools/review_vote.py",
+        "tools/shadow_replay.mjs",
+        "tools/shadow_replay_input.sh",
+        "tools/site_batch.sh",
+        "tools/site_batch_remote.sh",
+        "tools/site_lane.sh",
+        "tools/site_receipt.sh",
+        "tools/site_split.sh",
+        "tools/sweep_dead.py",
+        "tools/taken_batches.sh",
+        "tools/verdict_one.sh",
+        "tools/verify_writer_head.py",
+        "tools/wiki_goal.py",
+        "tools/writer_admission.py",
+        "tools/writer_credit.py",
+        "tools/writer_paths.py",
+        "tools/writer_publish.py",
+        "tools/writeup_check.py",
+        "data/catalog.json",
+        "data/extra.json",
+        "data/extra2.json",
+        "data/extra3.json.gz",
+        "data/placeholders.json",
+        "reductions/Erdos107.erdos_107.R1.lean",
+        "reductions/Erdos107.erdos_107.R1.H1.R1.lean",
+        "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean",
+        "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean",
+        "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean",
+        "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean",
+        "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean"
+      ],
+      "check": "Native Git command succeeds",
+      "ok": true
+    },
+    {
+      "actual": "data/catalog.json",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "data/extra.json",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "data/extra2.json",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "data/extra3.json.gz",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "data/placeholders.json",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "reductions/Erdos107.erdos_107.R1.H1.R1.lean",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "reductions/Erdos107.erdos_107.R1.lean",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/audit_solved.txt",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/backlog_pass.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_artifacts.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_census.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_check.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_check_yml.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_handover.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_heads.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_lib.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_pr.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_routes.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_verdicts.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/bio_loadtest.mjs",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/biology_challenges_check.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/biology_check.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/biology_evidence_check.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/biology_record.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/check.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/close_rejected.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/closed_fingerprints.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/credit.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/credit_backfill.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/credit_retries.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/current_revisions.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/flagged_hold.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/fleet.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/gh_get.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/git_merge.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/group_commits.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/group_receipt.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/large_proofs.txt",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/lean_warm_modules.txt",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/leanfast.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/leanfast_shadow_live.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/ledger_backfill.mjs",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/ledger_entry.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/ledger_post.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/lint.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/main_sync.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merge_by_git",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger.v2",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger.v3",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_backoff.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_batch_dispatch.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_handoff.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_hold.txt",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_loop.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_order.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_pick.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_pr_read.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_priority.txt",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_rank.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_spacing.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_step_read.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_takeover",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_turn.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_workers.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/oma.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/oma_audit.lean",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/oma_guard.lean",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/oma_stage.lean",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/pending_index.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/pending_items.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/pending_states.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/physics_check.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/physics_claim.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/physics_curate.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/physics_evidence_check.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/physics_merge.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/physics_record.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/physics_requirements.txt",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/physics_run.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/proof_checkout.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/prooflen.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/proposal_check.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/proposal_vote.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/publication_guard.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/rejected_diff.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/reopen_filed_early.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/requeue.tsv",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/review_vote.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/shadow_replay.mjs",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/shadow_replay_input.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/site_batch.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/site_batch_remote.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/site_lane.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/site_receipt.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/site_split.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/sweep_dead.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/taken_batches.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/verdict_one.sh",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/verify_writer_head.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/wiki_goal.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/writer_admission.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/writer_credit.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/writer_paths.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/writer_publish.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": "tools/writeup_check.py",
+      "check": "Unique selected tree path",
+      "ok": true
+    },
+    {
+      "actual": null,
+      "check": "Exactly109 trusted/canonical files and absent target",
+      "ok": true
+    },
+    {
+      "actual": "tools/audit_solved.txt",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/backlog_pass.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_artifacts.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_census.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_check.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_check_yml.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_handover.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_heads.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_lib.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_pr.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_routes.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/batch_verdicts.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/bio_loadtest.mjs",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/biology_challenges_check.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/biology_check.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/biology_evidence_check.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/biology_record.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/check.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/close_rejected.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/closed_fingerprints.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/credit.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/credit_backfill.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/credit_retries.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/current_revisions.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/flagged_hold.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/fleet.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/gh_get.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/git_merge.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/group_commits.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/group_receipt.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/large_proofs.txt",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/lean_warm_modules.txt",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/leanfast.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/leanfast_shadow_live.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/ledger_backfill.mjs",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/ledger_entry.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/ledger_post.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/lint.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/main_sync.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merge_by_git",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger.v2",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger.v3",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_backoff.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_batch_dispatch.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_handoff.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_hold.txt",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_loop.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_order.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_pick.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_pr_read.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_priority.txt",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_rank.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_spacing.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_step_read.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_takeover",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_turn.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/merger_workers.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/oma.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/oma_audit.lean",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/oma_guard.lean",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/oma_stage.lean",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/pending_index.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/pending_items.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/pending_states.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/physics_check.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/physics_claim.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/physics_curate.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/physics_evidence_check.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/physics_merge.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/physics_record.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/physics_requirements.txt",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/physics_run.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/proof_checkout.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/prooflen.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/proposal_check.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/proposal_vote.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/publication_guard.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/rejected_diff.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/reopen_filed_early.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/requeue.tsv",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/review_vote.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/shadow_replay.mjs",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/shadow_replay_input.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/site_batch.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/site_batch_remote.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/site_lane.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/site_receipt.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/site_split.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/sweep_dead.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/taken_batches.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/verdict_one.sh",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/verify_writer_head.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/wiki_goal.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/writer_admission.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/writer_credit.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/writer_paths.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/writer_publish.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "tools/writeup_check.py",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "data/catalog.json",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "data/extra.json",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "data/extra2.json",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "data/extra3.json.gz",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "data/placeholders.json",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "reductions/Erdos107.erdos_107.R1.lean",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "reductions/Erdos107.erdos_107.R1.H1.R1.lean",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean",
+      "check": "Exact original blob and mode",
+      "ok": true
+    },
+    {
+      "actual": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean",
+      "check": "Exact canonical direct prerequisite present",
+      "ok": true
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "--git-dir=/workspace/scratch/448e01ac7b0a/e107-026b/latest-main-review/snapshot.git",
+        "cat-file",
+        "commit",
+        "3ecd21619b072e5324b29560107d5b11bea4fb64"
+      ],
+      "exit_code": 0,
+      "seconds": 0.003636209999967832,
+      "stderr": {
+        "bytes": 0,
+        "path": "00.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 379,
+        "path": "00.stdout",
+        "sha256": "cd8641128d00e5b73ee61cf337cd24d30bbab53d29b91aaaf8746de4bf3a1306"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "--git-dir=/workspace/scratch/448e01ac7b0a/e107-026b/latest-main-review/snapshot.git",
+        "ls-tree",
+        "-z",
+        "3ecd21619b072e5324b29560107d5b11bea4fb64",
+        "--",
+        "tools"
+      ],
+      "exit_code": 0,
+      "seconds": 0.003210573002434103,
+      "stderr": {
+        "bytes": 0,
+        "path": "01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 59,
+        "path": "01.stdout",
+        "sha256": "4e1e23cb69a85e47e00ee25af710815271ae63189feab88cc13bdf2e67dc1147"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "--git-dir=/workspace/scratch/448e01ac7b0a/e107-026b/latest-main-review/snapshot.git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "3ecd21619b072e5324b29560107d5b11bea4fb64",
+        "--",
+        "tools/audit_solved.txt",
+        "tools/backlog_pass.sh",
+        "tools/batch_artifacts.py",
+        "tools/batch_census.sh",
+        "tools/batch_check.sh",
+        "tools/batch_check_yml.py",
+        "tools/batch_handover.py",
+        "tools/batch_heads.py",
+        "tools/batch_lib.sh",
+        "tools/batch_pr.sh",
+        "tools/batch_routes.py",
+        "tools/batch_verdicts.sh",
+        "tools/bio_loadtest.mjs",
+        "tools/biology_challenges_check.py",
+        "tools/biology_check.py",
+        "tools/biology_evidence_check.py",
+        "tools/biology_record.py",
+        "tools/check.sh",
+        "tools/close_rejected.py",
+        "tools/closed_fingerprints.py",
+        "tools/credit.sh",
+        "tools/credit_backfill.py",
+        "tools/credit_retries.py",
+        "tools/current_revisions.py",
+        "tools/flagged_hold.sh",
+        "tools/fleet.sh",
+        "tools/gh_get.sh",
+        "tools/git_merge.sh",
+        "tools/group_commits.py",
+        "tools/group_receipt.py",
+        "tools/large_proofs.txt",
+        "tools/lean_warm_modules.txt",
+        "tools/leanfast.py",
+        "tools/leanfast_shadow_live.py",
+        "tools/ledger_backfill.mjs",
+        "tools/ledger_entry.py",
+        "tools/ledger_post.sh",
+        "tools/lint.py",
+        "tools/main_sync.py",
+        "tools/merge_by_git",
+        "tools/merger.v2",
+        "tools/merger.v3",
+        "tools/merger_backoff.sh",
+        "tools/merger_batch_dispatch.sh",
+        "tools/merger_handoff.sh",
+        "tools/merger_hold.txt",
+        "tools/merger_loop.sh",
+        "tools/merger_order.sh",
+        "tools/merger_pick.sh",
+        "tools/merger_pr_read.sh",
+        "tools/merger_priority.txt",
+        "tools/merger_rank.py",
+        "tools/merger_spacing.sh",
+        "tools/merger_step_read.sh",
+        "tools/merger_takeover",
+        "tools/merger_turn.py",
+        "tools/merger_workers.sh",
+        "tools/oma.sh",
+        "tools/oma_audit.lean",
+        "tools/oma_guard.lean",
+        "tools/oma_stage.lean",
+        "tools/pending_index.py",
+        "tools/pending_items.py",
+        "tools/pending_states.py",
+        "tools/physics_check.py",
+        "tools/physics_claim.py",
+        "tools/physics_curate.py",
+        "tools/physics_evidence_check.py",
+        "tools/physics_merge.py",
+        "tools/physics_record.py",
+        "tools/physics_requirements.txt",
+        "tools/physics_run.sh",
+        "tools/proof_checkout.py",
+        "tools/prooflen.py",
+        "tools/proposal_check.py",
+        "tools/proposal_vote.py",
+        "tools/publication_guard.py",
+        "tools/rejected_diff.sh",
+        "tools/reopen_filed_early.py",
+        "tools/requeue.tsv",
+        "tools/review_vote.py",
+        "tools/shadow_replay.mjs",
+        "tools/shadow_replay_input.sh",
+        "tools/site_batch.sh",
+        "tools/site_batch_remote.sh",
+        "tools/site_lane.sh",
+        "tools/site_receipt.sh",
+        "tools/site_split.sh",
+        "tools/sweep_dead.py",
+        "tools/taken_batches.sh",
+        "tools/verdict_one.sh",
+        "tools/verify_writer_head.py",
+        "tools/wiki_goal.py",
+        "tools/writer_admission.py",
+        "tools/writer_credit.py",
+        "tools/writer_paths.py",
+        "tools/writer_publish.py",
+        "tools/writeup_check.py",
+        "data/catalog.json",
+        "data/extra.json",
+        "data/extra2.json",
+        "data/extra3.json.gz",
+        "data/placeholders.json",
+        "reductions/Erdos107.erdos_107.R1.lean",
+        "reductions/Erdos107.erdos_107.R1.H1.R1.lean",
+        "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean",
+        "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean",
+        "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean",
+        "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean",
+        "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 0.01973207899936824,
+      "stderr": {
+        "bytes": 0,
+        "path": "02.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 8417,
+        "path": "02.stdout",
+        "sha256": "c5761bf140a505396388818af6eae4c163a74681db37bbf8eae84073a8dd7e75"
+      }
+    }
+  ],
+  "commit_payload_sha256": "cd8641128d00e5b73ee61cf337cd24d30bbab53d29b91aaaf8746de4bf3a1306",
+  "complete": true,
+  "direct_prerequisite_present": true,
+  "failed_checks": 0,
+  "file_bodies_rehashed": false,
+  "files": {
+    "data/catalog.json": {
+      "git_blob": "10e6e697b302cac7a54d10e514cf5295230a034a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "data/extra.json": {
+      "git_blob": "59b2553869490d189666e27e2829ef474745ade8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "data/extra2.json": {
+      "git_blob": "f1023327246b38c6ee483d1b18d4270071dc0b2d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "data/extra3.json.gz": {
+      "git_blob": "7668ef6da2e272c866a4a99fba4a81da7de9c635",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "data/placeholders.json": {
+      "git_blob": "472e3dbffd748bf8a7c9a7b115bae2c4691117c9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean": {
+      "git_blob": "d059dd3b395b1106ce8620566f0614a5247c4f27",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean": {
+      "git_blob": "82e0879556188408715b1695157e49249c5f7f10",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean": {
+      "git_blob": "4aa9ea5ac3a1d47b12cfa777b1766ebb03b7bda7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean": {
+      "git_blob": "16c2bcc3ecd538d426874ee92389e00bd2869336",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "reductions/Erdos107.erdos_107.R1.H1.R1.lean": {
+      "git_blob": "b629ceeeb32fd83794cc09c9fc7c662c962f6c58",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "reductions/Erdos107.erdos_107.R1.lean": {
+      "git_blob": "450ebf77119b3a46635cdb3ba0c66bdd64a19157",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/audit_solved.txt": {
+      "git_blob": "f4260e2370bf4e8474981e973947625fd0ef811b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/backlog_pass.sh": {
+      "git_blob": "198a8755e1d2d090caf3a589d5fe617301ab8039",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/batch_artifacts.py": {
+      "git_blob": "70b3aaf4e21fe363cf64bc55902ba52919caebbf",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/batch_census.sh": {
+      "git_blob": "bae32cf4273856608c6a8504c5f968803c26f552",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/batch_check.sh": {
+      "git_blob": "d05bd810318e0361d0b8889e6031b5dfb6fd94f4",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/batch_check_yml.py": {
+      "git_blob": "07c836ecbaef87e7031b8f65539eea870f605ccd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/batch_handover.py": {
+      "git_blob": "31a3088a7f164eff231d6b9f9f2f408a37952a82",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/batch_heads.py": {
+      "git_blob": "dbc6b3684f6dd195d2baf86fb1417d894eef49ce",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/batch_lib.sh": {
+      "git_blob": "15a23addad7806ab3f1a2bb797da1cdde7ede29a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/batch_pr.sh": {
+      "git_blob": "3798f43b3dd19e07b725ffc7b4633c0893546628",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/batch_routes.py": {
+      "git_blob": "a428daf22e60ad0d6e7c43cdd3b6b0e2b401c4a6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/batch_verdicts.sh": {
+      "git_blob": "c3c385d6ac3000aa8027fbcbcffd71cc1de517c7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/bio_loadtest.mjs": {
+      "git_blob": "ac0308d7b641f484cb8f5c5a6aef2542e0bcc9fc",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/biology_challenges_check.py": {
+      "git_blob": "8f9c5e5d9c17ee54b8b3b551c8708c4d032ecf71",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/biology_check.py": {
+      "git_blob": "f1182fa469f25fd2e706ee65215d24a0ee8febe2",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/biology_evidence_check.py": {
+      "git_blob": "a04df51c86c49ff0ab793d05699f67632973a26a",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/biology_record.py": {
+      "git_blob": "31fd5edce60fdcbc4b896cbe3d1988de5fd0e286",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/check.sh": {
+      "git_blob": "864d75360e4a66aa0722620cab84810742953221",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/close_rejected.py": {
+      "git_blob": "31f2e9ec203e1b619010b6f593158896c94fad6b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/closed_fingerprints.py": {
+      "git_blob": "28db1fb03323914ca7ecd7e4360066cfe8df6807",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/credit.sh": {
+      "git_blob": "75d876217d253f6ae5541b4cd0a5d113b2e7f219",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/credit_backfill.py": {
+      "git_blob": "a2fa89dd153ef52dde64c615f02a10fd45fa6518",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/credit_retries.py": {
+      "git_blob": "2b70bb1495792db05380c390cc3faf41cb3691dc",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/current_revisions.py": {
+      "git_blob": "6471d7ba7b33056ec90e8d98ca215d79d943c456",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/flagged_hold.sh": {
+      "git_blob": "09137e033953f94b29f0e004564119ed1949f58c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/fleet.sh": {
+      "git_blob": "055fe7a89089abe8f83ee54cf412e23ba3486fc6",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/gh_get.sh": {
+      "git_blob": "87f7c4527b5b02a0500cb113c9479ab0eaa80edf",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/git_merge.sh": {
+      "git_blob": "e38f17b970c9132d0f23eca016a90f4453bd52ec",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/group_commits.py": {
+      "git_blob": "13d6a400d105218d6544164ec006717994100e52",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/group_receipt.py": {
+      "git_blob": "f6a217c8cf352b8c36764356ce9456c9d3efbc25",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/large_proofs.txt": {
+      "git_blob": "6b81caa744f8df65222a8262aace22bb90e7dd09",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/lean_warm_modules.txt": {
+      "git_blob": "1fe15a62a823934a5301af63f1b2f6d130bd53fe",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/leanfast.py": {
+      "git_blob": "8abb96b186191351c5dc9fc3bb20a794226cf80a",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/leanfast_shadow_live.py": {
+      "git_blob": "c71dcdcf2f3423585359877e2cf7794a38cdc576",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/ledger_backfill.mjs": {
+      "git_blob": "9ad670560d15a2ca3fe151daf5a95573c7154a64",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/ledger_entry.py": {
+      "git_blob": "63f318213aae784e82c403b9a0cbe541292ac6f2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/ledger_post.sh": {
+      "git_blob": "ee172a7c990f75e109593f9f9dbaf1ab99c02f0b",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/lint.py": {
+      "git_blob": "eb668c302dfb3e2f68fd1913f303c6e759f6bbd5",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/main_sync.py": {
+      "git_blob": "9472ce68d2b8cbba1b82c8a2f131313caeccdf1f",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/merge_by_git": {
+      "git_blob": "bb5d30e4edaabeeaf4569efadd8c0985c2680036",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/merger.v2": {
+      "git_blob": "cacaea4a2ecd3777ddb0fd70a2d64f99e12b3a7a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/merger.v3": {
+      "git_blob": "a335b558a56b78c5250d74c6169333404584ee56",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/merger_backoff.sh": {
+      "git_blob": "07bfb3594a1895f180ec0a0b36b9af1e2b8c2fac",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/merger_batch_dispatch.sh": {
+      "git_blob": "68b5abc7fcc4c3ea6b01ce6a0ecf9fcd509599fb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/merger_handoff.sh": {
+      "git_blob": "c1291fa864869b3b21171a198d43c7769a02cf64",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/merger_hold.txt": {
+      "git_blob": "7d53c8188536379e5de74565e8c1227683b3e32c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/merger_loop.sh": {
+      "git_blob": "9646eb8d930e735ec98e955c41b860b9089fb1cb",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/merger_order.sh": {
+      "git_blob": "8a2828b3cb8c057fb15661248a4330374147a6b9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/merger_pick.sh": {
+      "git_blob": "fe9c113c1c0873d2a48b4cb6209020d1458303f6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/merger_pr_read.sh": {
+      "git_blob": "c886de2c41b8eb1902ad79f1c17ccb637a1408e4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/merger_priority.txt": {
+      "git_blob": "128aec620d43ad94747acd0760ba232dc4440f37",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/merger_rank.py": {
+      "git_blob": "ada9eff0a6a6c3f6a4e9c130392a0732f8df1a46",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/merger_spacing.sh": {
+      "git_blob": "2910e46bf4e17bf6dae3b1b569c412387123ce59",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/merger_step_read.sh": {
+      "git_blob": "6c0927603ad113d1e7fd01edbd5308897cd29c71",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/merger_takeover": {
+      "git_blob": "fa882c6a10953dbd8d068a1c0621eacc545ee2bf",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/merger_turn.py": {
+      "git_blob": "48e0f123fed82c923667751a89e7e47229c2e5d8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/merger_workers.sh": {
+      "git_blob": "ac0d9e6a223d315fb37030f5af7919c40423c148",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/oma.sh": {
+      "git_blob": "311ccd76e149dd65b5c2234d61c728a09030a493",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/oma_audit.lean": {
+      "git_blob": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/oma_guard.lean": {
+      "git_blob": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/oma_stage.lean": {
+      "git_blob": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/pending_index.py": {
+      "git_blob": "411408d0c802a50bf7143f0c34fd6f39d44c5900",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/pending_items.py": {
+      "git_blob": "0ddcf8f26006b615743b71b36d46d35ea20c40eb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/pending_states.py": {
+      "git_blob": "8bea4f8d77d9e54b5d60533b43886fb87a6c6cdd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/physics_check.py": {
+      "git_blob": "2a75f4bc5b0d4628d3a5bb42ed65677db5e15290",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/physics_claim.py": {
+      "git_blob": "d14c3c0b475c7000434c1216c844979edf073f20",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/physics_curate.py": {
+      "git_blob": "f8868228ca9c0e4f003e1675c82da48011541142",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/physics_evidence_check.py": {
+      "git_blob": "ed567462714c132b280411849e203a8fd3f6f5cb",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/physics_merge.py": {
+      "git_blob": "66216284af9c4250af3523de3d950ab6ff4eda03",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/physics_record.py": {
+      "git_blob": "83efe0c868c15e8adb308603273188c45a0d8f93",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/physics_requirements.txt": {
+      "git_blob": "0b91e6f624d8338ddb4c30480a784c2bb895742a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/physics_run.sh": {
+      "git_blob": "20f529dd67a43a0121acaf7335fd54cdab43514c",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/proof_checkout.py": {
+      "git_blob": "a76434322d636a059bee6892d474ebcd23d03242",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/prooflen.py": {
+      "git_blob": "451106b8092cbb732def3f27fff540e24bce4942",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/proposal_check.py": {
+      "git_blob": "4b7ee3eb3e81689b81e9865899fd61fd0c2947db",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/proposal_vote.py": {
+      "git_blob": "36a2d134d1baf2a2e17fb1bfc1ff2c940414e0c8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/publication_guard.py": {
+      "git_blob": "8b3216b947aaf966de5a72d1c32cef3d85a3a47a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/rejected_diff.sh": {
+      "git_blob": "214251ca74eba78a895ba2932d810029869a73e6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/reopen_filed_early.py": {
+      "git_blob": "555fdba82ecb58c989500c9b272146ea8f75ad79",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/requeue.tsv": {
+      "git_blob": "910d6cd6c7e96df8bb3610dde45da97b3b13b38f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/review_vote.py": {
+      "git_blob": "44767aec21ad1f8e6c72c3f02ee149ec055fa479",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/shadow_replay.mjs": {
+      "git_blob": "7d130d73e237116e52248751a239f274e6d72e1b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/shadow_replay_input.sh": {
+      "git_blob": "0b327a31ad51bfbc9cc2c96a2d22f2f2052d740c",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/site_batch.sh": {
+      "git_blob": "6114e4700d70e931f1810d2ed2e247cb828a6ebd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/site_batch_remote.sh": {
+      "git_blob": "4eb7cb3593eb501c05cab4224636bd74c5a25cd1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/site_lane.sh": {
+      "git_blob": "0fc38b63c5f3b248982f9b8b2d750c59d383c94b",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/site_receipt.sh": {
+      "git_blob": "d32e7755619ee45cfdcc848a6d568ee058ce49a6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/site_split.sh": {
+      "git_blob": "7a391b35e1d7d60afb97d7de2495e5a2a810fafd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/sweep_dead.py": {
+      "git_blob": "5cdc53e67b5866cf3dc1c874e4ac459641305206",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/taken_batches.sh": {
+      "git_blob": "b3c7e18a5e2e3730ec79aea88dc8b765a0b2f54c",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/verdict_one.sh": {
+      "git_blob": "f555a9c40834af773d5c22f455a707b2d1eef8af",
+      "mode": "100755",
+      "type": "blob"
+    },
+    "tools/verify_writer_head.py": {
+      "git_blob": "1b3ea660ff30108687623678cc26ead3389d19a6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/wiki_goal.py": {
+      "git_blob": "73acd94f6e1219a4353cf4992c1dc59918d3cebe",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/writer_admission.py": {
+      "git_blob": "8cf4a4b10c0b49794d7f0a15286ade915f1cfafe",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/writer_credit.py": {
+      "git_blob": "426bb942af70acabcb1799df7738942f2cafd5f2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/writer_paths.py": {
+      "git_blob": "948b781f1dfc85417cd137bd8bd9ac8fa43a4d54",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/writer_publish.py": {
+      "git_blob": "8fe3b48090135e3b98ca5459999632d1251ca875",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "tools/writeup_check.py": {
+      "git_blob": "ff8c1ad9665c0ac68c82ce7a0edab6a7f272e9d0",
+      "mode": "100644",
+      "type": "blob"
+    }
+  },
+  "head_observation": "Authenticated GitHub PR comparison form observed by root; exact native commit already cached; separate redundant fetch timeout preserved",
+  "inspected_main": "3ecd21619b072e5324b29560107d5b11bea4fb64",
+  "lean_executed": false,
+  "remote_refs_mutated": false,
+  "schema": "e107-026b-browser-head-native-tree-rebind-v1",
+  "session_id": "sess-20261214-0607-026b",
+  "status": "CURRENT_NATIVE_TREE_MATCHES_AUTHENTICATED_INPUTS",
+  "target_absent": true,
+  "tools_tree": "56c04ca50ec38467fe6009ec6e9a04e1d56a90ae"
+}
