@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "PINNED_SOURCE_LOOKUP_NOT_ELABORATION",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "references": [
+    {
+      "name": "Bool.and_eq_true_iff",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Data/Bool.lean",
+      "snippet": "theorem and_eq_true_iff {x y : Bool} : (x && y) = true ↔ x = true ∧ y = true :=\n  Iff.of_eq (and_eq_true x y)\n\ntheorem and_eq_false_iff : ∀ {x y : Bool}, (x && y) = false ↔ x = false ∨ y = false := by decide"
+    },
+    {
+      "name": "List.ofFn_cons",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/List/OfFn.lean",
+      "snippet": "lemma ofFn_cons {n} (a : α) (f : Fin n → α) : ofFn (Fin.cons a f) = a :: ofFn f := by\n  rw [ofFn_succ]\n  rfl\n"
+    },
+    {
+      "name": "List.ofFn_zero",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Data/List/OfFn.lean",
+      "snippet": "theorem ofFn_zero {f : Fin 0 → α} : ofFn f = [] := by\n  rw [ofFn, Fin.foldr_zero]\n\n@[simp]"
+    },
+    {
+      "name": "Matrix.vecCons",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Fin/VecNotation.lean",
+      "snippet": "def vecCons {n : ℕ} (h : α) (t : Fin n → α) : Fin n.succ → α :=\n  Fin.cons h t\n\n/-- `![...]` notation is used to construct a vector `Fin n → α` using `Matrix.vecEmpty` and"
+    },
+    {
+      "name": "List.flatten_nil / List.flatten_cons",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Data/List/Basic.lean",
+      "snippet": "@[simp, grind =] theorem flatten_nil : List.flatten ([] : List (List α)) = [] := rfl\n@[simp, grind =] theorem flatten_cons : (l :: L).flatten = l ++ L.flatten := rfl\n\n/-! ### singleton -/"
+    },
+    {
+      "name": "List.map_append",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Data/List/Lemmas.lean",
+      "snippet": "@[simp, grind =] theorem map_append {f : α → β} : ∀ {l₁ l₂}, map f (l₁ ++ l₂) = map f l₁ ++ map f l₂ := by\n  intro l₁; induction l₁ <;> intros <;> simp_all\n\ntheorem map_eq_append_iff {f : α → β} :"
+    },
+    {
+      "name": "List.map_map",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Data/List/Lemmas.lean",
+      "snippet": "@[simp] theorem map_map {g : β → γ} {f : α → β} {l : List α} :\n    map g (map f l) = map (g ∘ f) l := by induction l <;> simp_all\n\ngrind_pattern map_map => map g (map f l) where"
+    }
+  ]
+}
