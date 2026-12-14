@@ -9,10 +9,11 @@ import sys
 root = Path.cwd()
 area = Path(__file__).resolve().parent.parent
 source_root = area / "path-reduction"
-platform = runpy.run_path(str(area / "checker/prepare.py"))
+platform = runpy.run_path(str(area / "path-stock/platform_prepare.py"))
 git, inputs, canonical, result = (platform[k] for k in ("git", "inputs", "canonical", "result"))
 manifest = json.loads((source_root / "manifest.json").read_bytes())
 base = manifest["canonical_base"]
+platform["save"]("preflight.json", {"expected_base": base, "actual_base": git(canonical, "rev-parse", "HEAD"), "expected_files": manifest["files"], "input_pins": inputs})
 assert git(canonical, "rev-parse", "HEAD") == inputs["upstream"] == base
 for path, blob in inputs["inputs"].items():
     assert git(canonical, "hash-object", path) == git(canonical, "rev-parse", "HEAD:" + path) == blob, path
@@ -36,9 +37,11 @@ platform["save"]("clean-tree.json", {"source_commit": git(root / "harness", "rev
     "base": base, "commit": git(canonical, "rev-parse", "HEAD"), "tree": git(canonical, "rev-parse", "HEAD^{tree}"),
     "canonical_blobs": inputs["inputs"], "files": manifest["files"]})
 for idx, path in enumerate(paths):
-    output = subprocess.run([sys.executable, "-I", "tools/lint.py", path, "data/catalog.json"], cwd=canonical,
+    output = subprocess.run([sys.executable, "-X", "utf8", "-I", "tools/lint.py", path, "data/catalog.json"], cwd=canonical,
                             capture_output=True)
     (result / f"lint-{idx}.json").write_bytes(output.stdout)
-    print(f"lint {idx} exit={output.returncode} {path}", output.stdout.decode(), output.stderr.decode(), flush=True)
+    (result / f"lint-{idx}.stderr").write_bytes(output.stderr)
+    (result / f"lint-{idx}.exit").write_text(str(output.returncode) + "\n", encoding="utf-8")
+    print(f"lint {idx} exit={output.returncode} {path}", output.stdout.decode("utf-8", errors="replace"), output.stderr.decode("utf-8", errors="replace"), flush=True)
 if sys.argv[1:] == ["platform"]:
     platform["prepare_formal"]()

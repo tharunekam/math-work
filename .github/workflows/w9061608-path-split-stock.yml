@@ -1,7 +1,7 @@
 name: Verify the Erdős 64 longest-path reduction and four branch proofs
 on:
   push:
-    branches: [research/math-fleet/w9061608]
+    branches: [research/erdos64-path-stock-isolated-20261214]
     paths:
       - '.github/workflows/w9061608-path-split-stock.yml'
       - 'research/math-fleet/workers/w9061608/path-reduction/**'
@@ -72,7 +72,7 @@ jobs:
         run: |
           $env:MSYSTEM = 'MSYS'
           $env:CHERE_INVOKING = '1'
-          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w9061608/checker/check.sh warm
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w9061608/path-stock/warm.sh warm
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache the freshly built canonical libraries before checking the submission
         if: steps.canonical-libs.outputs.cache-hit != 'true'
