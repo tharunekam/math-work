@@ -1,0 +1,42 @@
+{
+  "schema": "e1052-row693-static-preparation-v1",
+  "session_id": "sess-20261214-0557-1754",
+  "scope": "Untrusted generator/emitter source preparation only; no generated proof or Lean execution.",
+  "claim_commit": "59686e1de329ebd5d11b0d7bf4b04dc0add663e6",
+  "accepted_template": "4df80eecba8f1cc2154e643d701acc38df2621e3 row673, actually accepted in run49235935969",
+  "parameter_changes": [
+    "row673→693",
+    "base21577→3209",
+    "table714→16",
+    "full original certificate replaced exactly",
+    "cutoff2^48→2^51",
+    "encoded actions706→764",
+    "segments23→24; cursors24→25; last segmentindex22→23"
+  ],
+  "preserved": [
+    "Full cursor depth/state/lower/tags/rational/code serialization and literal emission.",
+    "Every segment independently checks checkSegment ...32 with decide +kernel.",
+    "Original three zero-parameter literal theorem types and residual-composition proof method.",
+    "Exact terminal([],0), complete unchanged original Init-only dependencies and no generator imports in emitted proof modules."
+  ],
+  "actual_local_check": {
+    "argv": [
+      "python3",
+      "-c",
+      "import ast,hashlib,json,re,sys\ndata=json.load(sys.stdin)\ntree=ast.parse(data[\"emitter\"],filename=\"generate_modules.py\")\npacked=next(ast.literal_eval(node.value) for node in tree.body if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id==\"PACKED\" for t in node.targets))\nassert re.findall(r\"0x[0-9a-f]+\",data[\"original\"]) == [packed,packed]\nassert re.findall(r\"0x[0-9a-f]+\",data[\"generator\"]) == [packed]\nword=int(packed,16)>>7\ncounts={0:0,1:0,8:0}\nwhile word:\n    if word&1:\n        digit=8\n        word>>=1\n    else:\n        digit=1 if word&2 else 0\n        word>>=2\n    counts[digit]+=1\nassert sum(counts.values())==764 and counts=={0:66,1:239,8:459}\nassert 2**(int(packed,16)%128)==2251799813685248\nassert \"for chunk in List.range 24 do\" in data[\"generator\"]\nassert \"if chunk < 23 && next.1.isEmpty then\" in data[\"generator\"]\nassert \"unless current.1.isEmpty && current.2 == 0 do\" in data[\"generator\"]\nassert \"assert len(cursors) == 25\" in data[\"emitter\"] and \"assert cursors[-1] == [[], 0]\" in data[\"emitter\"]\nassert data[\"emitter\"].count(\"range(24)\")==3\nassert \"ordinaryRows[16]?\" in data[\"emitter\"] and \"ordinaryCells[16]?\" in data[\"emitter\"]\nprint(json.dumps({\"status\":\"passed\",\"scope\":\"Python AST and parameter/certificate validation only; no Lean or generation run\",\"python\":sys.version,\"encoded_actions\":764,\"action_counts\":counts,\"cutoff\":2251799813685248,\"expected_segments\":24,\"source_identities\":{k:{\"bytes\":len(v.encode()),\"sha256\":hashlib.sha256(v.encode()).hexdigest()} for k,v in data.items()}},indent=2))\n"
+    ],
+    "input_description": "JSON with exact proposed generator/emitter and immutable original source strings; identities are printed by the check.",
+    "cwd": "/home/agent",
+    "exit_code": 0,
+    "tool_chunk": "0d617b",
+    "captured_output": "{\n  \"status\": \"passed\",\n  \"scope\": \"Python AST and parameter/certificate validation only; no Lean or generation run\",\n  \"python\": \"3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]\",\n  \"encoded_actions\": 764,\n  \"action_counts\": {\n    \"0\": 66,\n    \"1\": 239,\n    \"8\": 459\n  },\n  \"cutoff\": 2251799813685248,\n  \"expected_segments\": 24,\n  \"source_identities\": {\n    \"generator\": {\n      \"bytes\": 3135,\n      \"sha256\": \"05771d14b6c2f1428865226b1ebf853f45f474fab39fbe65a5cc73589c82cf02\"\n    },\n    \"emitter\": {\n      \"bytes\": 6834,\n      \"sha256\": \"4e383ebd91ea3c7eaa27ac2b1428486c1e713b7dda73da977f3badbdd1d877c0\"\n    },\n    \"original\": {\n      \"bytes\": 1121,\n      \"sha256\": \"86d905596f8892b4b828e785d69a0701ea649c22a8ff2cc0f1f04f576b15a3b0\"\n    }\n  }\n}\n"
+  },
+  "native_sync": {
+    "command": "git -C /workspace/scratch/dd8908015711/e1052-api-1754 -c merge.stat=false pull --rebase origin swarm/problem-Erdos1052.erdos_1052",
+    "exit_code": 0,
+    "captured_output": "From https://github.com/tharunekam/math-work\n * branch              swarm/problem-Erdos1052.erdos_1052 -> FETCH_HEAD\nUpdating 097af8eb..4eef807f\nUpdating files: 100% (1/1)\rUpdating files: 100% (1/1), done.\nFast-forward\n"
+  },
+  "native_generation_status": "NOT_RUN",
+  "native_proof_status": "NOT_RUN",
+  "source_placeholders": 0
+}
