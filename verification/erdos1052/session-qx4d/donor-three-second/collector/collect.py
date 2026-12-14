@@ -353,7 +353,10 @@ def verify(inputs, pins, output):
         all_names = [name for module in request["modules"] for name in module["theorems"]]
         need(len(all_names) == len(set(all_names)) == 8, "Wrong eight theorem names")
         named_source = ("".join("import " + module["module"] + "\n" for module in request["modules"]) +
-                        "\n" + "".join("#print axioms " + name + "\n" for name in all_names)).encode()
+                        "\n/-!\n# Named donor theorem axiom audit\n\nSession sess-20261214-0559-qx4d.\nThis file requests the exact eight named declarations in the frozen source manifest.\n-/\n\n" + "".join("#print axioms " + name + "\n" for name in all_names)).encode()
+        need(identity(named_source) == {"bytes": 737, "sha256":
+             "e78b5b449332ddc2d84efb5e27e7eff9cfd8e35ef090eb62f5169b163f279697"},
+             "Final generated named-audit bytes differ")
         staged["NamedAxiomsQx4d.lean"] = identity(named_source)
         need(rec["staged_sources_before"] == rec["staged_sources_after"] == staged, "Staged source identities differ")
         for name, ident in staged.items():
