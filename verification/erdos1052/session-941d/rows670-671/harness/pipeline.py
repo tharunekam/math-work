@@ -251,10 +251,10 @@ def evidence(args):
             entries.append({"local_path": local.relative_to(root).as_posix(),
                 "repository_path": BASE + "/row" + str(row) + "/receipts/" + label + "/" + name,
                 "bytes": len(raw), "sha256": v.digest(raw)})
+    # The exact five-field publisher ABI is distinct from the proof result.
+    # Observed status and source commit remain in the exported result.json.
     write(root / "publish-evidence.json", {"schema_version": 1, "session_id": SESSION,
-          "row": row, "kind": "evidence", "entries": entries,
-          "observed_verification_status": result.get("status"),
-          "source_commit": result.get("source_commit")})
+          "row": row, "kind": "evidence", "entries": entries})
     return 0
 
 def main():
