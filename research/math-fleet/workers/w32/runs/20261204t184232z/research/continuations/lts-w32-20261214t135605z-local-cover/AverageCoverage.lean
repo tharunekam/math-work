@@ -23,7 +23,7 @@ theorem positive_subset {ι : Type*} (s : Finset ι) (f : ι → ℝ) (C : ℝ)
       apply Finset.sum_congr rfl
       intro i hi
       by_cases hp : 0 ≤ f i
-      · simp [hp, max_eq_right hp]
+      · simp [hp]
       · simp [hp, max_eq_left (le_of_not_ge hp)]
     _ ≤ C := h _ (Finset.filter_subset _ _)
 
