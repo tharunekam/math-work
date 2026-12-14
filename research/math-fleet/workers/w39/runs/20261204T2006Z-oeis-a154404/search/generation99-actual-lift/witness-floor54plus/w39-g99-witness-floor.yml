@@ -1,0 +1,48 @@
+name: W39 G99 high-score four-witness floor
+on:
+  push:
+    branches: [research/w39-g99-witness-floor54plus-20261214t2207z]
+permissions:
+  contents: read
+jobs:
+  census:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [primary, audit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Compile and independently enumerate
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q run
+          cd run
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch -q --no-tags --depth=1 origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          export MODE="${{ matrix.mode }}"
+          mkdir -p /tmp/g99
+          cp research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation97-odd-wheel/{primary,audit}.cpp /tmp/g99/
+          cp research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation99-actual-lift/witness-floor54plus/{rank-primary.cpp,rank-audit.cpp,coverage.py} /tmp/g99/
+          cd /tmp/g99
+          g++ -O3 -std=c++17 "$MODE.cpp" -o enum
+          g++ -O3 -std=c++17 "rank-$MODE.cpp" -lgmpxx -lgmp -o census
+          ./enum 123 > classes.tsv 2> enum.log
+          cat enum.log
+          awk '$2<=120' classes.tsv > prefix.tsv
+          echo '80cd9e4756c296dbbc56e3ccb97ebdce112d8da955ea8179f61f352d7c827c90  prefix.tsv' | sha256sum -c -
+          awk '$2>120' classes.tsv > tail.tsv
+          ./census tail.tsv > census.tsv 2> census.log
+          python3 coverage.py > receipt.json
+          echo "G99_WITNESS_FLOOR_RECEIPT $(cat receipt.json)"
+          sha256sum "$MODE.cpp" "rank-$MODE.cpp" coverage.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: g99-witness-floor-${{ matrix.mode }}-receipt
+          path: |
+            /tmp/g99/receipt.json
+            /tmp/g99/enum.log
+            /tmp/g99/census.log
+          if-no-files-found: error
