@@ -15595,16 +15595,16 @@ theorem spread_unequal (s e f : ℤ) :
 theorem cut_capacity (k h : ℤ) : 4*(h*(k-h)) ≤ k^2 := by
   nlinarith [sq_nonneg (k-2*h)]
 
-theorem cancel_certificate (D I B T : ℝ) (C f g : ℕ)
-    (hI : 0 < I) (hB : 0 < B) (hc : C=f+g)
-    (h : D*I^C*B^f ≤ T*(I*B)^C) :
+theorem cancel_certificate (D inertPart B T : ℝ) (C f g : ℕ)
+    (hI : 0 < inertPart) (hB : 0 < B) (hc : C=f+g)
+    (h : D*inertPart^C*B^f ≤ T*(inertPart*B)^C) :
     D ≤ T*B^g := by
   have hp : B^C=B^f*B^g := by rw [hc, pow_add]
-  have hh : D*(I^C*B^f) ≤ (T*B^g)*(I^C*B^f) := by
+  have hh : D*(inertPart^C*B^f) ≤ (T*B^g)*(inertPart^C*B^f) := by
     calc
-      D*(I^C*B^f) = D*I^C*B^f := by ring
-      _ ≤ T*(I*B)^C := h
-      _ = (T*B^g)*(I^C*B^f) := by rw [mul_pow, hp]; ring
+      D*(inertPart^C*B^f) = D*inertPart^C*B^f := by ring
+      _ ≤ T*(inertPart*B)^C := h
+      _ = (T*B^g)*(inertPart^C*B^f) := by rw [mul_pow, hp]; ring
   by_contra! hn
   exact (not_lt_of_ge hh) (mul_lt_mul_of_pos_right hn (by positivity))
 
@@ -15647,3 +15647,24 @@ theorem strict_certificate :
     (13^4 : ℕ) > 5^5 ∧ 13^4 ≤ 5^5*25^10 := by decide
 
 end W32ValuationSpread
+
+namespace W32WeightedFrontier
+
+-- Exact balancing identity for bucket occupancy k = r*a+t.
+theorem bucket_remainder (r a t : ℤ) :
+    r*(r*a*(a-1)+2*t*a)-(r*a+t)^2+r*(r*a+t)=t*(r-t) := by ring
+
+theorem bucket_lower (r a t : ℤ) (ht : 0 ≤ t) (htr : t ≤ r) :
+    (r*a+t)^2-r*(r*a+t) ≤ r*(r*a*(a-1)+2*t*a) := by
+  have h := bucket_remainder r a t
+  have hp : 0 ≤ t*(r-t) := mul_nonneg ht (sub_nonneg.mpr htr)
+  linarith only [h, hp]
+
+theorem weighted_cap (k A B S ell : ℝ) (hk : 0 < k)
+    (hA : 0 < A-B/4)
+    (h : k*(k*(A-B/4)) ≤ k*(S+ell)) :
+    k ≤ (S+ell)/(A-B/4) := by
+  apply (le_div_iff₀ hA).2
+  exact (mul_le_mul_left hk).1 h
+
+end W32WeightedFrontier
