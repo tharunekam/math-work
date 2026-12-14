@@ -1,0 +1,60 @@
+{
+  "all_other_owned_proof_sources_unchanged": true,
+  "exact_only_three_annotation_insertions": true,
+  "kind": "STATIC_COVERSUNION_OMIT_REPAIR_REVIEW",
+  "new_lean_execution": false,
+  "observed_failure": {
+    "declaration": "W160CoversUnion.closed_covers",
+    "stdout_sha256": "31423eb2031466c65af576ab1857dab91441343bf592b319c6b276c6ee2433d9",
+    "unused_automatically_included_instances": [
+      "DecidableEq I",
+      "Nonempty I"
+    ]
+  },
+  "original": {
+    "bytes": 2670,
+    "commit": "3ee800ea1078dc48b6f875d5cd2d76762d418b7b",
+    "git_blob": "7c3836a257dd0643c7d5c54c7de469cdc81d2040",
+    "sha256": "db2f67abe73dff20c84c24e34afa29b0639d82861bd414e233481b736ebe28a8"
+  },
+  "pinned_mathlib_source": {
+    "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "finding": "stdSimplex.barycenter has a Nonempty X instance and no DecidableEq X instance. The separate barycenter_eq_centerMass theorem adds DecidableEq X but is not used.",
+    "path": "Mathlib/Analysis/Convex/StdSimplex.lean"
+  },
+  "preserved_boundary_instances": [
+    "Fintype I",
+    "Nonempty I",
+    "Finite D"
+  ],
+  "proof_bodies_explicit_statements_and_imports_unchanged": true,
+  "repaired": {
+    "bytes": 2768,
+    "commit": "48af01b41d61e5e6b964624e83710dfc6cfad9c1",
+    "git_blob": "d6f7ca8628cafc8b67b4a8560b27b784688d025b",
+    "sha256": "3a19054a3b0fb71a268b42544242fe4633712f36724df4779f113045d45f4949",
+    "tree": "f7aa3a9609e65268934f2da72fb32532d51c0e20"
+  },
+  "repaired_compilation_kernel_and_endpoint_validation": "PENDING_HOSTED_REPLAY",
+  "schema_version": 1,
+  "session_id": "sess-20261214-0602-3kmy",
+  "signature_effect": "The three helper declarations lose the explicitly listed unused automatically included typeclass parameters. Their explicit mathematical statements and proof bodies are byte-identical. This is not a claim of identical helper Pi-types. No Target, Good, support, graph, energy, or registered theorem declaration changes.",
+  "source_derived_preemptive_annotations": [
+    {
+      "declaration": "W160CoversUnion.closed_union",
+      "omitted_instances": [
+        "DecidableEq I",
+        "Nonempty I"
+      ],
+      "reason": "Their previous use was through the closed_covers helper; no remaining consumer after its observed repair."
+    },
+    {
+      "declaration": "W160CoversUnion.boundary",
+      "omitted_instances": [
+        "DecidableEq I"
+      ],
+      "reason": "The remaining proof and pinned stdSimplex.barycenter require no DecidableEq I; Nonempty I remains required and retained."
+    }
+  ],
+  "source_path": "lemmas/E128Session3kmy/Exceptional/CoversUnion.lean"
+}
