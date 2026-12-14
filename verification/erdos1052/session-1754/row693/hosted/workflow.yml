@@ -1,0 +1,85 @@
+name: Exact E1052 row693 Init-only verification 1754
+
+on:
+  push:
+    branches: ['swarm/problem-Erdos1052.erdos_1052']
+    paths:
+      - 'verification/erdos1052/session-1754/row693/hosted/**'
+      - '.github/workflows/e1052-row693-session-1754.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  row:
+    name: original-row-${{ matrix.row }}-1754
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        row: [693]
+    concurrency:
+      group: e1052-1754-${{ github.ref }}-row${{ matrix.row }}
+      cancel-in-progress: false
+    steps:
+      - name: Check out exact executing controls
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-1754/row693/hosted/
+            /.github/workflows/e1052-row693-session-1754.yml
+      - name: Check out unchanged accepted verifier and dependencies
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 32049b3a952a5d78df0eb3d8497e9c4c9f778a66
+          path: baseline
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-7a76/row607/harness/verify.py
+            /verification/erdos1052/session-7a76/row607/inputs/
+      - name: Check out frozen original inputs and untrusted generators
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 89b8f2ff73caac9dce2d66c65a92e70707a9a766
+          path: generation
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-1754/row693/
+      - name: Parse exact Python controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          receipt_dir="$RUNNER_TEMP/e1052-preflight-${{ matrix.row }}"
+          mkdir -p "$receipt_dir"
+          python3 -I -m py_compile \
+            driver/verification/erdos1052/session-1754/row693/hosted/run.py \
+            baseline/verification/erdos1052/session-7a76/row607/harness/verify.py \
+            generation/verification/erdos1052/session-1754/row693/generation/generate_modules.py \
+            > "$receipt_dir/stdout.txt" 2> "$receipt_dir/stderr.txt" || { cat "$receipt_dir/stderr.txt"; exit 1; }
+      - name: Generate then verify exact original row
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I driver/verification/erdos1052/session-1754/row693/hosted/run.py \
+            --request driver/verification/erdos1052/session-1754/row693/hosted/request.json \
+            --checkout driver --baseline baseline --generation generation \
+            --row ${{ matrix.row }} --work "$RUNNER_TEMP/e1052-row${{ matrix.row }}-1754"
+      - name: Retain complete original evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1052-row${{ matrix.row }}-1754-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/e1052-row${{ matrix.row }}-1754/evidence/
+            ${{ runner.temp }}/e1052-preflight-${{ matrix.row }}/
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 30
