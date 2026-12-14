@@ -1,0 +1,240 @@
+--- row712-authentication.py
++++ row739/authenticate_artifact.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Read-only authentication of existing row712 logs and artifact; never runs Lean."""
++"""Read-only authentication of existing row739 logs and artifact; never runs Lean."""
+ import base64
+ import hashlib
+ import json
+@@ -12,20 +12,24 @@
+ from pathlib import Path, PurePosixPath
+ 
+ HERE = Path(__file__).resolve().parent
+-PREFIX = 'verification/erdos1052/session-3beb/rows710-712/'
+-SOURCE = '2312f9a7bcd3328bc75be8c90b0eb0c343f15e9f'
+-CONTROLS = '8f955ad59ec2d39bf59a64ece3f7ae5b119fb4ad'
+-AUDIT = 'b6049abdcb7111c17135b78e9f1326ef6174b889fcbb4caa0200f7e56ecc3179'
+-VERIFIER = 'f996f6d3e0caf18bbcc06fc3c700d6814a6ed3e4c12a7df98967b62727ef9179'
+-ORIGINAL = '53100159e0a26289c2a6bf02ffd0cd7c6be9a986e72f716584d023a4b4203db2'
+-ORIGINAL_BLOB = 'f3490d2f659284bb2b1d26076350d3360a2c60e5'
+-GUARD = 'dbaff382683b513b36cd1c947664a905d6471fc93e1c2e2ef9870e86c7a108dd'
++IDENTITY = json.loads((HERE / 'execution-identity.json').read_bytes())
++RUN_ID = IDENTITY['run_id']
++JOB_ID = IDENTITY['job_id']
++ATTEMPT = IDENTITY['run_attempt']
++PREFIX = 'verification/erdos1052/session-3beb/rows737-739-740/'
++SOURCE = 'df37b2cf4d255edbd20ee3d17c3d5435f4847b7a'
++CONTROLS = IDENTITY['controls_commit']
++AUDIT = '9a60372a599313b863e88bba44a06f62c6a6b009e03be574c712c88bee30e562'
++VERIFIER = 'ab3610371a6e1c52489a29736e4737e822d784f6e8a08b5548cc5002e7eeea1f'
++ORIGINAL = 'e3027c6ca97cf381423dc96efe28c387b6d74f4d3f06926b6f314412faf81f8a'
++ORIGINAL_BLOB = '4996900761081831c64079d87c8583fabe74e5a7'
++GUARD = 'af7a96af4e37069327aee2939c267ba4578a2ec2ebcfc89f502c35084ce4d783'
+ ARCHIVE = '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235'
+ BINARIES = {'lean': 'e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550',
+             'leanchecker': '84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0'}
+-COUNTS = {'segments': 27, 'cursors': 28, 'row_proof_modules': 30, 'project_modules': 33,
+-          'sealed_modules': 34, 'strict_compilations': 34, 'kernel_replays': 34,
+-          'actual_commands': 69, 'bound_inputs': 36}
++COUNTS = {'segments': 31, 'cursors': 32, 'row_proof_modules': 34, 'project_modules': 37,
++          'sealed_modules': 38, 'strict_compilations': 38, 'kernel_replays': 38,
++          'actual_commands': 77, 'bound_inputs': 40}
+ VERSION = 'Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)'
+ 
+ 
+@@ -65,10 +69,13 @@
+ 
+ def write_json(path, value):
+     path.parent.mkdir(parents=True, exist_ok=True)
+-    path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
++    path.write_bytes((json.dumps(value, indent=2, sort_keys=True) + '\n').encode('utf-8'))
+ 
+ 
+ def main():
++    require(type(RUN_ID) is int and RUN_ID > 0 and type(JOB_ID) is int and JOB_ID > 0
++            and type(ATTEMPT) is int and ATTEMPT == 1 and isinstance(CONTROLS, str)
++            and re.fullmatch('[0-9a-f]{40}', CONTROLS), 'Actual launch identifiers required')
+     raw = (HERE / 'raw-job.log').read_bytes()
+     check_bytes(raw, read_json('raw-job-log-binding.json'), 'raw job log')
+     events = {'E1052_TEXT': [], 'E1052_STAGE': [], 'E1052_RESULT': []}
+@@ -76,7 +83,7 @@
+         m = re.match(r'^\S+ (E1052_TEXT|E1052_STAGE|E1052_RESULT) (\{.*\})$', line)
+         if m:
+             events[m[1]].append(json.loads(m[2]))
+-    require(len(events['E1052_TEXT']) >= 282 and len(events['E1052_STAGE']) == 69
++    require(len(events['E1052_TEXT']) >= 314 and len(events['E1052_STAGE']) == 77
+             and len(events['E1052_RESULT']) == 1, 'event counts')
+     chunks = {}
+     for item in events['E1052_TEXT']:
+@@ -95,7 +102,7 @@
+         data = b''.join(entry['parts'][i] for i in range(entry['meta']['chunk_count']))
+         check_bytes(data, entry['meta'], 'text export ' + name)
+         exports[name] = data
+-    require(len(exports) == 282, 'export count')
++    require(len(exports) == 314, 'export count')
+     js_manifest = read_json('log-reconstructed-manifest.json')
+     require(set(exports) == set(js_manifest), 'independent text reconstruction set')
+     for name, data in exports.items():
+@@ -103,7 +110,7 @@
+     result = json.loads(exports['final-result.json'])
+     require(result == events['E1052_RESULT'][0], 'result event and exported final differ')
+     require(result['stages'] == events['E1052_STAGE'], 'stage events differ')
+-    require(result['status'] == 'PASS' and result['row'] == 712 and result['source_commit'] == SOURCE,
++    require(result['status'] == 'PASS' and result['row'] == 739 and result['source_commit'] == SOURCE,
+             'actual native outcome/source')
+     require(result['audit_sha256'] == AUDIT and result['expected_counts'] == COUNTS, 'audit/count pin')
+     require(result['post_check_identity_matches'] is True, 'producer identity check')
+@@ -114,10 +121,10 @@
+                                 'seconds_per_process': 300, 'threads': 1}, 'limits')
+     imports = json.loads(exports['imports.json'])
+     modules = ['PureNumericDefault', 'lemmas.H3ResidualF2f3.Composition', 'lemmas.H3SegmentedF2f3.Adapter',
+-               'lemmas.E1052Session3beb.Row712.Data', 'lemmas.E1052Session3beb.Row712.Initial']
+-    modules += ['lemmas.E1052Session3beb.Row712.Segment%03d' % i for i in range(27)]
+-    modules += ['lemmas.E1052Session3beb.Row712.Assembly']
+-    guard_module = 'E1052RecoveryContractsRow712'
++               'lemmas.E1052Session3beb.Row739.Data', 'lemmas.E1052Session3beb.Row739.Initial']
++    modules += ['lemmas.E1052Session3beb.Row739.Segment%03d' % i for i in range(31)]
++    modules += ['lemmas.E1052Session3beb.Row739.Assembly']
++    guard_module = 'E1052RecoveryContractsRow739'
+     require(imports['project_order'] == modules == result['required_project_modules'], 'module closure')
+     require(imports['fresh_root'] == 'PureNumericDefault' and imports['implicit_core_import'] == 'Init'
+             and imports['contract_guard_imports'] == [modules[-1]], 'root and guard imports')
+@@ -168,7 +175,7 @@
+     for name, values in re.findall(r"^'([^']+)' depends on axioms: \[([^\]]*)\]$", axiom_output, re.M):
+         require(name not in actual_axioms, 'duplicate axiom report')
+         actual_axioms[name] = [re.sub(r'\.\{[^{}]*\}$', '', x.strip()) for x in values.split(',') if x.strip()]
+-    names = ['E1052H3Ced9.Remaining.Ordinary4001.' + x for x in ('position', 'accepted', 'closed')]
++    names = ['E1052H3Ced9.Remaining.Ordinary23893.' + x for x in ('position', 'accepted', 'closed')]
+     require(set(actual_axioms) == set(names), 'named axiom reports')
+     for name in names:
+         require(actual_axioms[name] == result['axioms'][name]['constants']
+@@ -176,10 +183,10 @@
+         require(name + ' :' in axiom_output, 'missing fully explicit type report')
+     require(json.loads(exports['axioms.json']) == result['axioms'], 'axiom file/report mismatch')
+     artifact = read_json('artifact-api.json'); run = read_json('run-api.json'); job = read_json('job-api.json')
+-    require(run['id'] == 49245357905 and run['head_sha'] == CONTROLS and run['run_attempt'] == 1
+-            and run['status'] == 'completed' and run['conclusion'] == 'success', 'run API binding')
+-    require(job['id'] == 151501786928 and job['run_id'] == run['id'] and job['conclusion'] == 'success', 'job API binding')
+-    require(type(artifact['id']) is int and artifact['name'] == 'e1052-row-712-3beb-49245357905-1'
++    require(run['id'] == RUN_ID and run['head_sha'] == CONTROLS and run['run_attempt'] == ATTEMPT
++            and run['status'] in {'in_progress', 'completed'}, 'run API binding')
++    require(job['id'] == JOB_ID and job['run_id'] == run['id'] and job['status'] == 'completed' and job['conclusion'] == 'success', 'job API binding')
++    require(type(artifact['id']) is int and artifact['name'] == f'e1052-row-739-3beb-{RUN_ID}-{ATTEMPT}'
+             and artifact['workflow_run']['head_sha'] == CONTROLS
+             and artifact['workflow_run']['id'] == run['id'], 'artifact API binding')
+     zip_bytes = (HERE / 'artifact.zip').read_bytes()
+@@ -189,7 +196,7 @@
+     members = {}; retrieved = {}; source_bindings = {}; object_bindings = {}
+     with zipfile.ZipFile(HERE / 'artifact.zip') as z:
+         infos = z.infolist()
+-        require(len(infos) == 360 and len({x.filename for x in infos}) == 360, 'ZIP count/duplicates')
++        require(len(infos) == 400 and len({x.filename for x in infos}) == 400, 'ZIP count/duplicates')
+         for info in infos:
+             safe_path(info.filename)
+             require(not info.is_dir() and not stat.S_ISLNK(info.external_attr >> 16) and not info.flag_bits & 1,
+@@ -205,41 +212,41 @@
+         for name, pin in result['evidence_files'].items():
+             check_bytes(retrieved['results/' + name], pin, 'bound evidence ' + name)
+         objects = json.loads(exports['generated-objects.json'])
+-        require(len(objects) == 34 and set(objects) == {x.replace('.', '/') + '.olean' for x in modules + [guard_module]}, 'object manifest set')
++        require(len(objects) == 38 and set(objects) == {x.replace('.', '/') + '.olean' for x in modules + [guard_module]}, 'object manifest set')
+         actual_objects = {x.removeprefix('results/build/') for x in retrieved if x.startswith('results/build/') and '.olean' in x}
+         require(actual_objects == set(objects), 'unbound/sidecar native object')
+         expected_members = {'results/' + x for x in exports} | {'results/build/' + x for x in objects}
+         expected_members |= {'results/' + x['snapshot_path'] for x in json.loads(exports['input-manifest.json']).values()}
+         expected_members |= {'results/process.lock', 'results/verifier-source.py', 'results/sdk-objects.json',
+-                             'results/build/PureNumericDefault.lean', 'results/build/E1052RecoveryContractsRow712.lean',
++                             'results/build/PureNumericDefault.lean', 'results/build/E1052RecoveryContractsRow739.lean',
+                              'setup/lean-version.txt', 'setup/request.json', 'setup/runtime.exit', 'setup/runtime.log'}
+         require(set(retrieved) == expected_members, 'Artifact member coverage set')
+         for name, pin in objects.items():
+             object_bindings[name] = check_bytes(retrieved['results/build/' + name], pin, 'native object ' + name)
+         inputs = json.loads(exports['input-manifest.json'])
+-        require(len(inputs) == 36, 'bound source count')
++        require(len(inputs) == 40, 'bound source count')
+         actual_sources = {x.removeprefix('results/') for x in retrieved if x.startswith('results/source-snapshot/')}
+         require(actual_sources == {x['snapshot_path'] for x in inputs.values()}, 'source snapshot exact set')
+         for name, pin in inputs.items():
+             require(pin['snapshot_path'] == 'source-snapshot/' + name and pin['snapshot_sha256'] == pin['sha256'], 'source path/hash')
+             source_bindings[name] = check_bytes(retrieved['results/' + pin['snapshot_path']], pin, 'source input ' + name)
+-        original_path = 'lemmas/E1052H3Ced9/remaining/CellOrdinary4001.lean'
++        original_path = 'lemmas/E1052H3Ced9/remaining/CellOrdinary23893.lean'
+         require(source_bindings[original_path]['sha256'] == ORIGINAL and source_bindings[original_path]['git_blob_sha1'] == ORIGINAL_BLOB,
+                 'static original source pin')
+         audit_path = PREFIX + 'foundation/construction-audit.json'
+-        guard_path = PREFIX + 'foundation/Row712ExplicitContracts3beb.lean'
++        guard_path = PREFIX + 'foundation/Row739ExplicitContracts3beb.lean'
+         require(source_bindings[audit_path]['sha256'] == AUDIT and source_bindings[guard_path]['sha256'] == GUARD, 'audit/guard pin')
+         source_audit = json.loads(retrieved['results/source-snapshot/' + audit_path])
+-        require(isinstance(source_audit['rows'], list) and [r['packet'] for r in source_audit['rows']] == [710, 712], 'audited row set')
+-        row_audit = next(r for r in source_audit['rows'] if r['packet'] == 712)
+-        require(row_audit['segments'] == 27 and row_audit['cursor_count'] == 28
+-                and row_audit['base'] == 4001 and row_audit['original_index'] == 39
++        require(isinstance(source_audit['rows'], list) and [r['packet'] for r in source_audit['rows']] == [737, 739, 740], 'audited row set')
++        row_audit = next(r for r in source_audit['rows'] if r['packet'] == 739)
++        require(row_audit['segments'] == 31 and row_audit['cursor_count'] == 32
++                and row_audit['base'] == 23893 and row_audit['original_index'] == 807
+                 and row_audit['mode'] == 'ordinary' and row_audit['exact_textual_signature_match'] ==
+                 {'position': True, 'accepted': True, 'closed': True}, 'audited original contract/count')
+         require(retrieved['results/build/PureNumericDefault.lean'] == retrieved['results/source-snapshot/lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean'], 'foundation build source')
+-        require(retrieved['results/build/E1052RecoveryContractsRow712.lean'] == retrieved['results/source-snapshot/' + guard_path], 'explicit guard build source')
++        require(retrieved['results/build/E1052RecoveryContractsRow739.lean'] == retrieved['results/source-snapshot/' + guard_path], 'explicit guard build source')
+         check_bytes(retrieved['results/verifier-source.py'], result['verifier_source'], 'executing verifier copy')
+-        require(sha(retrieved['results/verifier-source.py']) == VERIFIER and len(retrieved['results/verifier-source.py']) == 31822, 'reviewed verifier pin')
++        require(sha(retrieved['results/verifier-source.py']) == VERIFIER and len(retrieved['results/verifier-source.py']) == 31982, 'reviewed verifier pin')
+         sdk_raw = retrieved['results/sdk-objects.json']; sdk = json.loads(sdk_raw)
+         check_bytes(sdk_raw, result['sdk_inventory'], 'full SDK inventory')
+         require(len(sdk) == result['sdk_inventory']['object_count'] == 7496, 'SDK inventory count')
+@@ -249,9 +256,9 @@
+         for name, digest in BINARIES.items():
+             require(sdk['bin/' + name]['sha256'] == digest, 'SDK inventory binary pin')
+         request = json.loads(retrieved['setup/request.json'])
+-        require(sha(retrieved['setup/request.json']) == 'b7c3fab422c3e51d17da0e66e01517345c7959537943213cd235bdeb36d57333', 'Pinned request bytes')
++        require(sha(retrieved['setup/request.json']) == '880f59b77427eca9131d3ece24feb45c181756d1483cab773e6a0fb81f540e79', 'Pinned request bytes')
+         require(request['source_commit'] == SOURCE and request['construction_audit_sha256'] == AUDIT
+-                and request['verifier_sha256'] == VERIFIER and request['rows'] == [710, 712]
++                and request['verifier_sha256'] == VERIFIER and request['rows'] == [737, 739, 740]
+                 and request['lean_archive_sha256'] == ARCHIVE and request['lean_binary_sha256'] == BINARIES['lean']
+                 and request['leanchecker_binary_sha256'] == BINARIES['leanchecker'], 'workflow request pins')
+         require(retrieved['setup/runtime.exit'] == b'0\n' and retrieved['setup/lean-version.txt'].decode().strip() == VERSION, 'setup runtime outcome')
+@@ -259,13 +266,15 @@
+         for name, data in retrieved.items():
+             if name.startswith('setup/') or name.startswith('results/source-snapshot/') or name in {
+                 'results/sdk-objects.json', 'results/verifier-source.py',
+-                'results/build/PureNumericDefault.lean', 'results/build/E1052RecoveryContractsRow712.lean'}:
++                'results/build/PureNumericDefault.lean', 'results/build/E1052RecoveryContractsRow739.lean'}:
+                 data.decode('utf-8')
+                 dest = packet / 'artifact-text' / name; dest.parent.mkdir(parents=True, exist_ok=True); dest.write_bytes(data)
+     audit_report = {
+-        'status': 'PASS', 'session_id': 'sess-20261214-0600-3beb', 'row': 712,
++        'status': 'PASS', 'session_id': 'sess-20261214-0600-3beb', 'row': 739,
+         'audited_at': datetime.now(timezone.utc).isoformat(), 'method': 'Read-only ZIP/log byte authentication; no Lean command executed.',
+-        'run_id': run['id'], 'attempt': 1, 'job_id': job['id'], 'workflow_head': CONTROLS, 'source_commit': SOURCE,
++        'run_id': run['id'], 'attempt': ATTEMPT, 'job_id': job['id'], 'workflow_head': CONTROLS, 'source_commit': SOURCE,
++        'observed_batch_run_status': run['status'], 'observed_batch_run_conclusion': run['conclusion'],
++        'scope_of_success': 'This completed row job and its exact native contracts; other matrix jobs retain their actual independent status.',
+         'artifact_id': artifact['id'], 'artifact_name': artifact['name'], 'zip': binding(zip_bytes),
+         'api_digest_matches': True, 'members': len(members), 'uncompressed_bytes': sum(x['bytes'] for x in members.values()),
+         'all_member_crc_and_size_checks_pass': True, 'all_member_sha256_recorded': True,
+@@ -282,9 +291,9 @@
+         'named_axioms': actual_axioms, 'sdk_inventory': dict(binding(sdk_raw), object_count=len(sdk)),
+         'sdk_before_after_scope': 'The downloaded ZIP contains the complete 7496-entry SDK inventory, which was independently hashed here. The authenticated native verifier reports identical SDK inventory before and after all checks. SDK object bytes and the official release archive are not present in the ZIP and were not independently re-downloaded in this supplemental audit.',
+         'sdk_archive_and_binary_scope': 'The pinned, reviewed native producer checked the official archive digest/size and binary digests; this audit verifies the producer source, request, command reports, and complete SDK manifest, not a second local SDK installation.',
+-        'proof_scope': 'Only original row712 position/accepted/closed contracts. Whole H3 and the upstream theorem are not claimed proved by this packet.',
++        'proof_scope': 'Only original row739 position/accepted/closed contracts. Whole H3 and the upstream theorem are not claimed proved by this packet.',
+         'retention_scope': 'Git packet retains all reconstructed text, setup data, source snapshots, verifier, full SDK inventory, member hashes/CRC, source/object bindings, and authentication code. Native .olean bytes and ZIP bytes remain in the independently downloaded local file and hosted artifact; no native binary is embedded in this Git text packet.',
+-        'prior_failure_scope': 'Earlier row631 local aggregate replay signal-9 remains a distinct historical incomplete run. This row712 supplemental audit does not relabel it.',
++        'prior_failure_scope': 'Earlier row631 local aggregate replay signal-9 remains a distinct historical incomplete run. This row739 supplemental audit does not relabel it.',
+         'authenticated_final_result': binding(exports['final-result.json']), 'raw_job_log': binding(raw),
+         'authentication_script': binding(Path(__file__).read_bytes())}
+     write_json(packet / 'zip-authentication.json', audit_report)
+@@ -293,7 +302,7 @@
+     write_json(packet / 'source-bindings.json', source_bindings)
+     write_json(packet / 'native-stage-bindings.json', stage_bindings)
+     for name in ('raw-job.log', 'raw-job-log-binding.json', 'run-api.json', 'job-api.json', 'artifact-api.json',
+-                 'log-reconstructed-manifest.json', 'text-verification-summary.json', 'authenticate_artifact.py'):
++                 'log-reconstructed-manifest.json', 'text-verification-summary.json', 'authenticate_artifact.py', 'execution-identity.json'):
+         (packet / name).write_bytes((HERE / name).read_bytes())
+     print(json.dumps({k: audit_report[k] for k in ('status', 'row', 'artifact_id', 'members', 'uncompressed_bytes',
+                       'reconstructed_export_files', 'native_project_object_bytes_independently_retrieved_and_hashed',
