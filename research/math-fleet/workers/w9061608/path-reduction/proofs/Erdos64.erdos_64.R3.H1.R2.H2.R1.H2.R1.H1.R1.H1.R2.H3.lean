@@ -14,7 +14,7 @@ import Mathlib.Tactic
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import Mathlib.Tactic.Push
 
-/-! A four- or eight-cycle in graphs of order three through twelve with at most two marked vertices. -/
+/-! The spanning longest-path case on 21 vertices, with two distinguished degree-two exceptions. -/
 
 namespace W402.SlotMemo
 
@@ -3058,7 +3058,7 @@ theorem Packet.exists_of_visit (p : Packet) (order : Nat) (checked : (p.visit or
 
 end W402.LongestPath.Fixed
 
-/-! Local graph refutations with explicit boards and sharing of proved cases. -/
+/- Local graph refutations with explicit boards and sharing of proved cases. -/
 namespace W402.LongestPath.Fixed.LocalCertificate
 open SimpleGraph
 
@@ -3111,7 +3111,7 @@ theorem copy (order : Nat) (prior state : PackedBoard) (word : Nat)
 
 end W402.LongestPath.Fixed.LocalCertificate
 
-/-! Upper bounds for actual degrees on the named part of a longest path.
+/- Upper bounds for actual degrees on the named part of a longest path.
     A forced degree-two vertex can restrict the admissible degrees of its neighbors. -/
 namespace W402.LongestPath.Fixed.LocalCertificate.Capacity
 open SimpleGraph
@@ -3142,6 +3142,7 @@ section
 variable {V : Type} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {a b : V}
     {d : Diagram} (real : d.Real G.Adj (fun v => G.degree v)) (rules : Restrictions G a b)
 
+include rules in
 theorem actual_in_upper (forced : Finset (Fin d.size))
     (two : ∀ i ∈ forced, G.degree (real.name i) = 2) (u v : Fin d.size)
     (edge : G.Adj (real.name u) (real.name v)) : v ∈ upperRow d forced u := by
@@ -3174,6 +3175,7 @@ theorem actual_in_upper (forced : Finset (Fin d.size))
       exact Or.inr (Or.inr ⟨fun same => edge.ne (congrArg real.name same), safe,
         Diagram.real_target_survives_cycles G real (real.name u) u.isLt rules.free adj⟩)
 
+include rules in
 theorem degree_le_upper (forced : Finset (Fin d.size))
     (two : ∀ i ∈ forced, G.degree (real.name i) = 2) (u : Fin d.size)
     (covers : ∀ w, G.Adj (real.name u) w → ∃ j, real.name j = w) :
@@ -3186,6 +3188,7 @@ theorem degree_le_upper (forced : Finset (Fin d.size))
   have bound := Finset.card_le_card subset
   simpa only [card_neighborFinset_eq_degree, Finset.card_map] using bound
 
+include rules in
 theorem inferred_two (active : Finset (Fin d.size))
     (covers : ∀ u ∈ active, ∀ w, G.Adj (real.name u) w → ∃ j, real.name j = w)
     (k : Nat) : ∀ i ∈ inferred d active k, G.degree (real.name i) = 2 := by
@@ -3208,6 +3211,7 @@ def insertBound (d : Diagram) (active forced : Finset (Fin d.size)) (u : Fin d.s
 def namedBounds (d : Diagram) (active : Finset (Fin d.size)) (vertices : List (Fin d.size)) :
     Finset (Fin d.size) := vertices.foldl (insertBound d active) d.markSet
 
+include rules in
 theorem inserted_two (active : Finset (Fin d.size))
     (covers : ∀ u ∈ active, ∀ w, G.Adj (real.name u) w → ∃ j, real.name j = w)
     (vertices : List (Fin d.size)) (forced : Finset (Fin d.size))
@@ -3228,11 +3232,13 @@ theorem inserted_two (active : Finset (Fin d.size))
     · rw [insertBound, if_neg yes] at mem
       exact known i mem
 
+include rules in
 theorem named_two (active : Finset (Fin d.size))
     (covers : ∀ u ∈ active, ∀ w, G.Adj (real.name u) w → ∃ j, real.name j = w)
     (vertices : List (Fin d.size)) : ∀ i ∈ namedBounds d active vertices, G.degree (real.name i) = 2 :=
   inserted_two real rules active covers vertices d.markSet (fun i mem => real.two i (Finset.mem_filter.mp mem).2)
 
+include rules in
 theorem dead_of_real_impossible (active : Finset (Fin d.size))
     (covers : ∀ u ∈ active, ∀ w, G.Adj (real.name u) w → ∃ j, real.name j = w)
     (f : Finset (Fin d.size)) (two : ∀ i ∈ f, G.degree (real.name i) = 2)
@@ -3247,6 +3253,7 @@ theorem dead_of_real_impossible (active : Finset (Fin d.size))
     have lower := high.trans (Diagram.known_degree_le G real v)
     omega
 
+include rules in
 theorem contradiction_of_dead (active : Finset (Fin d.size))
     (covers : ∀ u ∈ active, ∀ w, G.Adj (real.name u) w → ∃ j, real.name j = w)
     (k : Nat) (dead : Dead d active (inferred d active k)) : False :=
@@ -3291,7 +3298,7 @@ theorem spanning_named_excluded (order : Nat) (board : PackedBoard) (spans : 21 
 
 end W402.LongestPath.Fixed.LocalCertificate.Capacity
 
-/-! Minimum degrees forced by the two exceptions, and completion of a tight row. -/
+/- Minimum degrees forced by the two exceptions, and completion of a tight row. -/
 namespace W402.LongestPath.Fixed.LocalCertificate.Capacity
 open SimpleGraph
 
@@ -3309,6 +3316,7 @@ variable {V : Type} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {a b : 
 theorem marks_two : ∀ i ∈ d.markSet, G.degree (real.name i) = 2 :=
   fun i mem => real.two i (Finset.mem_filter.mp mem).2
 
+include rules in
 theorem minimum_le (u : Fin d.size) : minimum d u ≤ G.degree (real.name u) := by
   have floor := rules.floor (real.name u)
   unfold minimum
@@ -3332,6 +3340,7 @@ theorem minimum_le (u : Fin d.size) : minimum d u ≤ G.degree (real.name u) := 
       omega
   next _ => exact floor
 
+include rules in
 theorem spanning_covers (span : d.size = 21) (u : Fin d.size) :
     ∀ w, G.Adj (real.name u) w → ∃ j, real.name j = w := by
   intro w _
@@ -3347,6 +3356,7 @@ theorem spanning_covers (span : d.size = 21) (u : Fin d.size) :
   obtain ⟨j,_,same⟩ := Finset.mem_map.mp member
   exact ⟨j,same⟩
 
+include rules in
 theorem mandatory_edge (u v : Fin d.size)
     (covers : ∀ w, G.Adj (real.name u) w → ∃ j, real.name j = w)
     (tight : (upperRow d d.markSet u).card ≤ minimum d u)
@@ -3434,8 +3444,8 @@ def certify (n : Nat) (b : PackedBoard) : Command → Option (Checked n b)
     else none
   | .edge u v => if span : b.size = 21 then
       if uv : u < b.size ∧ v < b.size then
-        let a : Fin b.size := ⟨u,uv.1⟩
-        let c : Fin b.size := ⟨v,uv.2⟩
+        let a : Fin b.diagram.size := ⟨u,uv.1⟩
+        let c : Fin b.diagram.size := ⟨v,uv.2⟩
         let available := upperRow b.diagram b.diagram.markSet a
         if ok : available.card ≤ minimum b.diagram a ∧ c ∈ available then
           some (single (edge_step n b span a c ok.1 ok.2))
@@ -3452,25 +3462,25 @@ def certify (n : Nat) (b : PackedBoard) : Command → Option (Checked n b)
     else none
   | .three => if span : b.size = 21 then
       if many : 2 < b.diagram.markSet.card then
-        some (finish (spanning_named_excluded n b span [] (Or.inr (Or.inl many))))
+        some (finish (spanning_named_excluded n b span.ge [] (Or.inr (Or.inl many))))
       else none
     else none
   | .adjacent u v => if span : b.size = 21 then
       if inside : u < b.size ∧ v < b.size then
-        let a : Fin b.size := ⟨u,inside.1⟩
-        let c : Fin b.size := ⟨v,inside.2⟩
+        let a : Fin b.diagram.size := ⟨u,inside.1⟩
+        let c : Fin b.diagram.size := ⟨v,inside.2⟩
         if bad : a ∈ b.diagram.markSet ∧ c ∈ b.diagram.markSet ∧ b.diagram.edge u v = true then
-          some (finish (spanning_named_excluded n b span []
+          some (finish (spanning_named_excluded n b span.ge []
             (Or.inr (Or.inr (Or.inl ⟨a,bad.1,c,bad.2.1,bad.2.2⟩)))))
         else none
       else none
     else none
   | .high u v => if span : b.size = 21 then
       if inside : u < b.size ∧ v < b.size then
-        let a : Fin b.size := ⟨u,inside.1⟩
-        let c : Fin b.size := ⟨v,inside.2⟩
+        let a : Fin b.diagram.size := ⟨u,inside.1⟩
+        let c : Fin b.diagram.size := ⟨v,inside.2⟩
         if bad : a ∈ b.diagram.markSet ∧ b.diagram.edge u v = true ∧ 4 ≤ (b.diagram.knownRow c).card then
-          some (finish (spanning_named_excluded n b span []
+          some (finish (spanning_named_excluded n b span.ge []
             (Or.inr (Or.inr (Or.inr ⟨a,bad.1,c,bad.2.1,bad.2.2⟩)))))
         else none
       else none
@@ -3525,15 +3535,18 @@ theorem completed (n depth : Nat) (storeAt : Nat → Nat → Option Nat) (read :
         apply checked.close
         apply all_of_members
         intro x hx
-        exact Classical.byContradiction (fun notClosed => impossible ⟨x,same ▸ hx,notClosed⟩)
+        exact @Classical.byContradiction (Excluded n x)
+           (fun notClosed => impossible ⟨x,same ▸ hx,(show live x from notClosed)⟩)
   have transport (prior current : PackedBoard) (word : Nat) (valid : p.embeds prior current word = true)
       (present : live current) : live prior :=
     fun impossible => present (copy n prior current word valid impossible)
-  exact Classical.byContradiction ((p.visit_sound live cover transport fuel b ⟨0,0,.empty⟩ out (by trivial) success).2)
+  exact @Classical.byContradiction (Excluded n b)
+    (show ¬ live b from
+      (p.visit_sound live cover transport fuel b ⟨0,0,.empty⟩ out (by trivial) success).2)
 
 end W402.LongestPath.Fixed.LocalCertificate.ForcedWire
 
-/-! A bitstream decoder for independently recorded spanning graph operations. -/
+/- A bitstream decoder for independently recorded spanning graph operations. -/
 namespace W402.LongestPath.Fixed.LocalCertificate.ForcedWire
 
 structure Tape where

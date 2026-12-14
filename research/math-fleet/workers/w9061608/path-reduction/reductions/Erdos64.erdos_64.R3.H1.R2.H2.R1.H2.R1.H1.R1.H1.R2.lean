@@ -1,5 +1,7 @@
 import OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1
 
+/-! Reduce the bounded two-exception graph statement to normalization and three longest-path ranges. -/
+
 namespace OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R2
 open SimpleGraph
 
@@ -77,8 +79,8 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1
   by_contra absent
   obtain ⟨X,fx,K,dk,a,b,xs,bound,apart,atA,atB,minK,onlyTwo,separated,near,independent,lo,simple,chain,maximal,free⟩ :=
     normalize V G M many cap few floor ordinary absent
-  letI : Fintype X := fx
-  letI : DecidableRel K.Adj := dk
+  let : Fintype X := fx
+  let : DecidableRel K.Adj := dk
   apply free
   by_cases small : xs.length ≤ 12
   · exact short X K a b bound apart atA atB minK onlyTwo separated near independent xs simple chain maximal lo small

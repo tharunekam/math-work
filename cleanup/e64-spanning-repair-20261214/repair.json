@@ -1,0 +1,135 @@
+{
+  "status": "UNVERIFIED_TARGETED_REPAIR",
+  "prior_run": 49336789991,
+  "prior_job": 151820671095,
+  "prior_exit": 1,
+  "canonical_base": "64eeefc69e4afd73a9d56aa26f72e54bbb370e52",
+  "lean": "4.33.1",
+  "kernel": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "original_commit": "425d073183e84632c162d7fa623ecf44009d2037",
+  "records": [
+    {
+      "index": 0,
+      "path": "reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.lean",
+      "prior_sha256": "c2b8a9f755e451100d69ec0dab0321a6ac5ecb11f55541a6ac39388526070ce3",
+      "sha256": "7ec2ef83cd2dd71e83c38fe08459a3f78c22fc5ea2f49c5dee9ced336b2b77c4",
+      "bytes": 4953
+    },
+    {
+      "index": 3,
+      "path": "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H3.lean",
+      "prior_sha256": "724daa8378958eeef3dfbfdeab14c99863075f59e97694f6c2f793ce78441ef9",
+      "sha256": "a884b9e105722acc39bf6cd2ff9fd41185620fe041c569730f91af44435c2659",
+      "bytes": 353773
+    }
+  ],
+  "source_checks": {
+    "h3_certificate_and_final_theorem_identical": true,
+    "r2_definitions_identical": true,
+    "h3_module_docstrings": 1,
+    "source_sha256_matches_original": true
+  },
+  "h3_replacements": [
+    {
+      "old": "/-! A four- or eight-cycle in graphs of order three through twelve with at most two marked vertices. -/",
+      "new": "/-! The spanning longest-path case on 21 vertices, with two distinguished degree-two exceptions. -/",
+      "count": 1
+    },
+    {
+      "old": "/-! Local graph refutations",
+      "new": "/- Local graph refutations",
+      "count": 1
+    },
+    {
+      "old": "/-! Upper bounds for actual degrees",
+      "new": "/- Upper bounds for actual degrees",
+      "count": 1
+    },
+    {
+      "old": "/-! Minimum degrees forced",
+      "new": "/- Minimum degrees forced",
+      "count": 1
+    },
+    {
+      "old": "/-! A bitstream decoder",
+      "new": "/- A bitstream decoder",
+      "count": 1
+    },
+    {
+      "old": "\ntheorem actual_in_upper ",
+      "new": "\ninclude rules in\ntheorem actual_in_upper ",
+      "count": 1
+    },
+    {
+      "old": "\ntheorem degree_le_upper ",
+      "new": "\ninclude rules in\ntheorem degree_le_upper ",
+      "count": 1
+    },
+    {
+      "old": "\ntheorem inferred_two ",
+      "new": "\ninclude rules in\ntheorem inferred_two ",
+      "count": 1
+    },
+    {
+      "old": "\ntheorem inserted_two ",
+      "new": "\ninclude rules in\ntheorem inserted_two ",
+      "count": 1
+    },
+    {
+      "old": "\ntheorem named_two ",
+      "new": "\ninclude rules in\ntheorem named_two ",
+      "count": 1
+    },
+    {
+      "old": "\ntheorem dead_of_real_impossible ",
+      "new": "\ninclude rules in\ntheorem dead_of_real_impossible ",
+      "count": 1
+    },
+    {
+      "old": "\ntheorem contradiction_of_dead ",
+      "new": "\ninclude rules in\ntheorem contradiction_of_dead ",
+      "count": 1
+    },
+    {
+      "old": "\ntheorem minimum_le ",
+      "new": "\ninclude rules in\ntheorem minimum_le ",
+      "count": 1
+    },
+    {
+      "old": "\ntheorem spanning_covers ",
+      "new": "\ninclude rules in\ntheorem spanning_covers ",
+      "count": 1
+    },
+    {
+      "old": "\ntheorem mandatory_edge ",
+      "new": "\ninclude rules in\ntheorem mandatory_edge ",
+      "count": 1
+    },
+    {
+      "old": "let a : Fin b.size := ⟨u,uv.1⟩\n        let c : Fin b.size := ⟨v,uv.2⟩",
+      "new": "let a : Fin b.diagram.size := ⟨u,uv.1⟩\n        let c : Fin b.diagram.size := ⟨v,uv.2⟩",
+      "count": 1
+    },
+    {
+      "old": "let a : Fin b.size := ⟨u,inside.1⟩\n        let c : Fin b.size := ⟨v,inside.2⟩",
+      "new": "let a : Fin b.diagram.size := ⟨u,inside.1⟩\n        let c : Fin b.diagram.size := ⟨v,inside.2⟩",
+      "count": 2
+    },
+    {
+      "old": "spanning_named_excluded n b span []",
+      "new": "spanning_named_excluded n b span.ge []",
+      "count": 3
+    },
+    {
+      "old": "exact Classical.byContradiction (fun notClosed => impossible ⟨x,same ▸ hx,notClosed⟩)",
+      "new": "exact @Classical.byContradiction (Excluded n x)\n           (fun notClosed => impossible ⟨x,same ▸ hx,(show live x from notClosed)⟩)",
+      "count": 1
+    },
+    {
+      "old": "exact Classical.byContradiction ((p.visit_sound live cover transport fuel b ⟨0,0,.empty⟩ out (by trivial) success).2)",
+      "new": "exact @Classical.byContradiction (Excluded n b)\n    (show ¬ live b from\n      (p.visit_sound live cover transport fuel b ⟨0,0,.empty⟩ out (by trivial) success).2)",
+      "count": 1
+    }
+  ],
+  "limitations": "Source-level repair only; exact stock compilation and axioms pending. No ownership or publication change. Only two changed files scheduled; original accepted proofs not rerun."
+}

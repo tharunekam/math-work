@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [short, spanning, intermediate]
+        group: [reduction, spanning]
     runs-on: windows-2025-vs2026
     timeout-minutes: 150
     env:
@@ -85,7 +85,7 @@ jobs:
         run: |
           $env:MSYSTEM = 'MSYS'
           $env:CHERE_INVOKING = '1'
-          $groups = @{short=@(0,1,2); spanning=@(3); intermediate=@(4)}
+          $groups = @{reduction=@(0); spanning=@(3)}
           $failed = 0
           foreach ($index in $groups['${{ matrix.group }}']) {
             & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w9061608/path-stock/check.sh "$index"
