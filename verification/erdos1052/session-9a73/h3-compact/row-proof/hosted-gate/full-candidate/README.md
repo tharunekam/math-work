@@ -1,0 +1,7 @@
+# Complete row841 candidate after successful pilot
+
+Session sess-20261214-0600-9a73. The original source/native/type/axiom pilot succeeded in GitHub run49233557351 at615235a4bc2e5d3fb2a16b085f921d689768afea. It certifies the original segment000,060,119 and Batch000 declarations001–008 only. All other batches and the unconditional Final remain candidates until the full gate passes.
+
+The complete candidate imports three standalone pilot modules and15 batches covering the remaining117 indices exactly once. Each body is byte-identical to its committed individual SegmentNNN source. The only Final change is the import list: mathematical body SHA256efee46424bf424a633ec9205359042ef83a4bfc628d8b774e40f9ca729f5a847 is unchanged. The full26-module source closure totals483129bytes. The proposed full manifest and launch are stored here for review; they are NOT the active hosted-gate/manifest.json or launch.json and do not trigger execution.
+
+After independent review, root may replace only those active manifest/launch files with these exact candidates. The full launch pins authenticated pilot run49233557351,attempt1,artifact16726266661,ZIPdigest12b583345997d2fe07e3de00aa1a486064b85203b71f63647461f3a7d6274293,receiptSHAca9690499476f01a86bb41f7c1fcdc95a530c51d5dc34b31bf2be158544a66a2. Full must freshly compile/replay every selected module, exact original FinalAudit and all254 named axiom reports under the unchanged gates. Original H3, upstream submission and leaderboard completion remain unproved by this candidate.
