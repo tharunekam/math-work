@@ -15935,7 +15935,7 @@ theorem midpoint_residue_eq {F : Type*} [Field F] (x y : F)
 
 theorem nonzero_midpoint_obstruction {F : Type*} [Field F]
     (x y s t : F) (htwo : (2 : F) ≠ 0)
-    (hx : x+x=s+s) (hy : y+y=t+t)
+    (hx : x+x=s+s) (_hy : y+y=t+t)
     (hn : (x-s)*(y-t) ≠ 0) : False := by
   have h := midpoint_residue_eq x s htwo hx
   exact hn (by rw [h,sub_self,zero_mul])
@@ -15969,3 +15969,31 @@ theorem nondiv_counts : nondiv.card=4 ∧ exactL.card=3 ∧
 theorem primitive : Nat.gcd 43 337=1 ∧ (43:ℤ)∈labels ∧ (337:ℤ)∈labels := by decide
 
 end W32CollisionWitness
+
+
+namespace W32FourFiber
+
+theorem four_norms (q : ℤ) :
+    (2-q^2)^2-(2-q^2)*(-q^2+3*q)+(-q^2+3*q)^2 =
+      (q^2-q+1)*(q^2-2*q+4) ∧
+    (q^2-q+2)^2-(q^2-q+2)*q+q^2 =
+      (q^2-q+1)*(q^2-2*q+4) ∧
+    (q^2-2*q+2)^2-(q^2-2*q+2)*(-q)+(-q)^2 =
+      (q^2-q+1)*(q^2-2*q+4) ∧
+    (2-3*q)^2-(2-3*q)*(q^2-3*q)+(q^2-3*q)^2 =
+      (q^2-q+1)*(q^2-2*q+4) := by
+  constructor
+  · ring
+  constructor
+  · ring
+  constructor <;> ring
+
+theorem exact_valuation_determinant (q : ℤ) :
+    ((q^2-q+2)-(2-q^2))*((-q)-(-q^2+3*q)) -
+    (q-(-q^2+3*q))*((q^2-2*q+2)-(2-q^2)) = -3*q^3 := by ring
+
+theorem larger_determinant (q : ℤ) :
+    ((q^2-q+2)-(2-q^2))*((q^2-3*q)-(-q^2+3*q)) -
+    (q-(-q^2+3*q))*((2-3*q)-(2-q^2)) = 3*(q-3)*q^3 := by ring
+
+end W32FourFiber

@@ -61,7 +61,7 @@ theorem midpoint_residue_eq {F : Type*} [Field F] (x y : F)
 
 theorem nonzero_midpoint_obstruction {F : Type*} [Field F]
     (x y s t : F) (htwo : (2 : F) ≠ 0)
-    (hx : x+x=s+s) (hy : y+y=t+t)
+    (hx : x+x=s+s) (_hy : y+y=t+t)
     (hn : (x-s)*(y-t) ≠ 0) : False := by
   have h := midpoint_residue_eq x s htwo hx
   exact hn (by rw [h,sub_self,zero_mul])
