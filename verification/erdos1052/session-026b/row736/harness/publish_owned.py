@@ -32,8 +32,8 @@ def git_text(repo, *args):
 
 def assert_current_claim(repo):
     ledger = (repo / "SWARM_STATE.md").read_text()
-    target = re.compile(r"(?i)(?:row[ _-]?736\b|packet[ _-]?736\b|\b19853\b|" + re.escape(CLAIM) + r")")
-    state = re.compile(r"\b(?:CLAIMED|PROVED|RELEASED|DEAD_END|SUBMITTED)\s*\(|\|\s*OPEN\s*\|")
+    target = re.compile(r"(?i)(?:row[ _-]?736(?![0-9])|packet[ _-]?736(?![0-9])|(?<![0-9])19853(?![0-9])|" + re.escape(CLAIM) + r")")
+    state = re.compile(r"\b(?:CLAIMED|PROVED|RELEASED|DEAD_END|SUBMITTED)\s*\(|\bOPEN\b")
     records = [block for block in re.split(r"\n\s*\n", ledger) if target.search(block) and state.search(block)]
     require(records, "No explicit current ownership record for exact packet736")
     current = records[-1]
