@@ -1,0 +1,159 @@
+{
+  "schema": "e1052-row684-independent-artifact-reader-source-review-v1",
+  "session": "sess-20261214-0410-df99",
+  "reviewer": "root_kernel",
+  "reviewed_utc": "2026-12-14 07:56:56 UTC",
+  "status": "PASS_FINAL_V3_SOURCE_REVIEW",
+  "blocking_findings": [],
+  "reader": {
+    "bytes": 67682,
+    "sha256": "e304cbff1381494a7c2fc9bd8319e1a9a8d90aeed2fe4813358b6c6c73f42b73",
+    "git_blob": "4893c2d304a6af45035e902bb31ccc9e45c3948d"
+  },
+  "metadata_snapshot": {
+    "bytes": 45040,
+    "sha256": "57dd94b7abdcee415f48196032318881f24a436ee062cdeb46ac948924a2bf94",
+    "git_blob": "97dc6d7a59d368dc1c62c80ca8f89e5895aecc9a"
+  },
+  "executed_v2_preserved": {
+    "git_blob": "f1cbf0d50f7b34bc8c62a278d7c8fd6e435abe0b",
+    "sha256": "718a3f3a7dfc9c505fe2820ebc3945c916f2759b37cd4933fb8b38b2849d25fd",
+    "parent_reported_actual_report_sha256": "38827bfacc065b90ab979afd426330f3070a6d278accfbd0d3bd053eca9eeeb1",
+    "parent_reported_checks": 119247,
+    "actual_execution_not_repeated_by_reviewer": true
+  },
+  "precise_v3_delta": "One added need(info.orig_filename == name, ...) immediately after name = info.filename. Removing it recovers every byte of executed v2. No other logic changes.",
+  "finding_resolved": {
+    "kind": "ZIP original-name truncation",
+    "description": "Python ZipInfo may truncate NUL-containing names in filename. Comparing orig_filename prevents the loss of original member identity before safe-path and duplicate checks.",
+    "actual_malformed_original_entry_observed": false,
+    "fixed_original_zip_digest_was_already_enforced": true
+  },
+  "identity_checks": {
+    "checks": 13,
+    "failed": 0,
+    "details": [
+      {
+        "path": "verification/erdos1052/session-df99/row684/inputs/PureNumericDefault.lean",
+        "passed": true,
+        "bytes": 350975,
+        "sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c",
+        "git_blob": "900aa63f3c5c4f730f6bd0cf57e7bcab624fd965"
+      },
+      {
+        "path": "verification/erdos1052/session-df99/row684/inputs/Composition.lean",
+        "passed": true,
+        "bytes": 10183,
+        "sha256": "ce3b02f31ab334518261f09366ea86b3ce5b3bce84240d26e186d4603868739b",
+        "git_blob": "99f5e92b51879b5abea45d88790fe29eb2442891"
+      },
+      {
+        "path": "verification/erdos1052/session-df99/row684/inputs/Adapter.lean",
+        "passed": true,
+        "bytes": 3935,
+        "sha256": "3b7b42499731c54f0c8129218c6cae99e75accc320ec052b31f1465f3d4cad4f",
+        "git_blob": "e39ffdc48eb1df5529125e4c224eaedcd7fee6df"
+      },
+      {
+        "path": "verification/erdos1052/session-df99/row684/inputs/CellOrdinary4273.lean",
+        "passed": true,
+        "bytes": 1099,
+        "sha256": "39f4988f2ea82d79788732188885a99420dca1674a13e1bffa6832b11271950b",
+        "git_blob": "6271b901356cecffd467d7951805df9d5e3f55cb"
+      },
+      {
+        "path": "verification/erdos1052/session-df99/row684/GenerateRow684.lean",
+        "passed": true,
+        "bytes": 3918,
+        "sha256": "d60b46b13ca7d63cf5e41bf81b4d9225eda4d371a7dcbf1c36839a39d6e69118",
+        "git_blob": "36c0cd04ad0c920a5fc7834aa0c02758e0772947"
+      },
+      {
+        "path": "verification/erdos1052/session-df99/row684/emit.py",
+        "passed": true,
+        "bytes": 15632,
+        "sha256": "847789499f37054d7e780793a2e7e90acb66b12ccdf6f66aef20b683e4f751ef",
+        "git_blob": "35681f56fd63ec5448293e0f3f069ec2ab3c7ea2"
+      },
+      {
+        "path": "verification/erdos1052/session-df99/row684/Row684Contract.lean",
+        "passed": true,
+        "bytes": 1689,
+        "sha256": "1a9507ee2c2bf5980d8854489ef9fba945a57ac07f65920d40d1453417a8db65",
+        "git_blob": "aaeafbb69f2900543d28d01c879ff65f9165465e"
+      },
+      {
+        "path": "verification/erdos1052/session-df99/row684/ci/verify.py",
+        "passed": true,
+        "bytes": 26176,
+        "sha256": "d682b25a76b18663b2508a4cb075140beb35c8e5d0fb87ce702e6252a02ed044",
+        "git_blob": "c9f4217694fffe739d449530ba513a704cc8c6be"
+      },
+      {
+        "path": "verification/erdos1052/session-df99/row684/ci/run_row.py",
+        "passed": true,
+        "bytes": 20064,
+        "sha256": "484344457f2a0df2b9023c34d78b3f9de31e20d6f45a55f32ea0de00dc2e0b72",
+        "git_blob": "ea2fb04c64a297c6124ced467eee88f40904fbdc"
+      },
+      {
+        "path": "verification/erdos1052/session-df99/row684/ci/request.json",
+        "passed": true,
+        "bytes": 4127,
+        "sha256": "7b64147d15a5b8bb838c25cd4f20224bbb3975acd9eb752b3dc4c8d3a551cdd4",
+        "git_blob": "85ced12c678051791562c6bba810708728556305"
+      },
+      {
+        "path": ".github/workflows/e1052-row684-df99.yml",
+        "passed": true,
+        "bytes": 5386,
+        "sha256": "4a00cb30a441d68474061aa890c579585955e6c8921c8bccfc927d1d3117b313",
+        "git_blob": "298bf91e49f6987365382134199ac6a34892b835"
+      },
+      {
+        "path": "v3-inverse-to-executed-v2",
+        "passed": true,
+        "inserted_guard": "need(info.orig_filename == name, \"ZIP original filename has no NUL truncation: \" + repr(info.orig_filename))"
+      },
+      {
+        "path": "original-cell-at-original-commit",
+        "passed": true,
+        "sha256": "39f4988f2ea82d79788732188885a99420dca1674a13e1bffa6832b11271950b",
+        "git_blob": "6271b901356cecffd467d7951805df9d5e3f55cb"
+      }
+    ]
+  },
+  "manual_review": {
+    "entire_reader_source_read": true,
+    "metadata_and_zip": "Exact independent API snapshot hash, real run/job/workflow/activation/tree/parent/terminal-success and artifact size/SHA. V2/v3 parse the same already-hashed ZIP bytes through io.BytesIO. Unique safe bounded regular members, full CRC reads and precise root normalization.",
+    "scope_and_sources": "Full23-segment/24-boundary cursor data retain every pending depth/optional state, lower bound, tags, rational pair and remaining code. Exact terminal is([],0). All generated source bytes and the complete manifest are reconstructed independently, including the original position/accepted/closed literal types. Eleven frozen controls and original CellOrdinary4273 were independently fetched at their immutable commits.",
+    "proof_commands": "Exact29-module ordered Init-only source closure;61 proof commands with exact isolated argv/cwd/environment, strict compiler flags, native per-module leanchecker, actual raw stream hashes/timestamps/resource samples and verifier invocation.",
+    "axioms_objects_and_checksums": "Exactly46 named standard-only axiom reports, the literal axiom audit source,30 native object hashes, unchanged original/snapshot source inventories and every proof checksum are required.",
+    "runtime": "The actual official release identity, binary pins, full17505-entry runtime inventory and all three recorded runtime invariants are bound to the original controller/result. The reader does not rerun or independently redownload that runtime.",
+    "hidden_workflow_supplement": "The sole missing controls/.github/workflows/e1052-row684-df99.yml is restored only from exact independently fetched activation bytes, fixed workflow pin and original exported inventory. Its absence remains in the original ZIP inventory and supplemental-files disclosure. Any other missing file fails.",
+    "failure_and_claims": "Both acceptance flags start false, become true only after every check, and are reset on any BaseException. Output reuse is rejected. Generated source_commit remains null; wholeH3/root, stock, publication and real log-frame/end-marker authentication remain unclaimed.",
+    "execution_boundary": "No subprocess, exec/eval, Lean execution or artifact-code execution in the reader. ast.parse only parses pinned Python controls. This reviewer performed no row684 runtime/reader/Lean execution and used no synthetic acceptance fixture."
+  },
+  "approved_scope": {
+    "public_theorems": [
+      "E1052H3Ced9.Remaining.Ordinary4273.position",
+      "E1052H3Ced9.Remaining.Ordinary4273.accepted",
+      "E1052H3Ced9.Remaining.Ordinary4273.closed"
+    ],
+    "row": 684,
+    "ordinary_base": 4273,
+    "exponent": 53,
+    "table_position": 49,
+    "segments": 23,
+    "modules": 29,
+    "proof_commands": 61,
+    "axiom_reports": 46,
+    "native_objects": 30,
+    "kernel_semantics": "Separate per-module leanchecker --verbose; not fresh transitive replay.",
+    "no_whole_H3_or_root_or_stock_or_publication_verdict": true
+  },
+  "final_v3_actual_authentication_performed_by_reviewer": false,
+  "no_branch_or_ref_changes": true,
+  "no_proof_source_changes": true,
+  "conclusion": "No additional blocking source-review finding. Final v3 is ready for the parent's single data-only authentication against the same original artifact. Preserve the genuine v2 result as historical evidence and release only after actual final evidence is durably read back."
+}
