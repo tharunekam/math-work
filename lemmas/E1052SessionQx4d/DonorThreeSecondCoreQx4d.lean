@@ -129,7 +129,6 @@ theorem balance_impossible (k : ℕ) (T : Finset ℕ) (hk : 4 ≤ k)
         16 * (3 : ℚ) ^ k * ∏ p ∈ T, (p : ℚ) := by
     have casted := congrArg (Nat.cast : ℕ → ℚ) balance
     push_cast at casted
-    norm_num at casted
     exact casted
   have scaled_bound :
       (9 : ℚ) * (1 + (3 : ℚ) ^ k) * (∏ p ∈ T, (1 + (p : ℚ))) ≤
