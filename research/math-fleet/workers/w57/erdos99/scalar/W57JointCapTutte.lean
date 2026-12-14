@@ -838,3 +838,64 @@ theorem quadratic_denominator {D q x a : ℝ}
   nlinarith only [h1,h2]
 
 end W57.PairedGapBoundaryArithmetic
+
+
+/-! Local arithmetic interfaces for LOCAL-BOUNDARY-TRIPLE-ARITHMETIC.md.
+The geometric and Holder counting inputs are not formalized here. -/
+namespace W57.LocalBoundaryTripleArithmetic
+
+theorem local_triple_matching {D h bArea bLength good m : ℝ}
+    (hh : D ≤ h) (ha : bArea ≤ D/2) (hl : bLength ≤ D/4)
+    (hg : h ≤ bArea+bLength+good) (hm : good ≤ 5*m) :
+    D/20 ≤ m := by
+  linarith only [hh,ha,hl,hg,hm]
+
+theorem clean_unit_triple_matching {D h bTurn bEdges good m : ℝ}
+    (hh : D ≤ h) (ht : bTurn ≤ D/4) (he : bEdges ≤ D/4)
+    (hg : h ≤ bTurn+2*bEdges+good) (hm : good ≤ 5*m) :
+    D/20 ≤ m := by
+  linarith only [hh,ht,he,hg,hm]
+
+theorem positive_integer_square_lower {s : ℝ} {N : ℤ}
+    (hs : 0 < s) (hN : (N : ℝ) = s^2) : 1 ≤ s := by
+  have hposR : 0 < (N : ℝ) := by
+    rw [hN]
+    positivity
+  have hpos : 0 < N := by exact_mod_cast hposR
+  have hN1 : 1 ≤ N := by omega
+  have hsq : (1 : ℝ) ≤ s^2 := by
+    rw [← hN]
+    exact_mod_cast hN1
+  by_contra! hc
+  have hp : 0 < (1-s)*(1+s) := mul_pos (sub_pos.mpr hc) (by linarith only [hs])
+  nlinarith only [hp,hsq]
+
+/-- The integer Gram determinant gives a linear denominator obstruction. -/
+theorem local_common_denominator {D q T C : ℝ} {N : ℤ}
+    (hD : 0 < D) (hq : 0 < q) (hT : 0 < T)
+    (harea : T*D ≤ C) (hN : (N : ℝ) = (2*q*T)^2) :
+    D ≤ 2*q*C := by
+  have hlower : 1 ≤ 2*q*T :=
+    positive_integer_square_lower (by positivity) hN
+  have h1 := mul_le_mul_of_nonneg_right hlower (le_of_lt hD)
+  have h2 := mul_le_mul_of_nonneg_left harea (show 0 ≤ 2*q by positivity)
+  nlinarith only [h1,h2]
+
+/-- A near-four squared site distance has the quadratic denominator obstruction. -/
+theorem near_four_denominator {D q z a : ℝ} {N : ℤ}
+    (hD : 0 < D) (hq : 0 < q) (hz : z < 4)
+    (hgap : (4-z)*D^2 ≤ a^2)
+    (hN : (N : ℝ) = q*(4-z)) :
+    D^2 ≤ q*a^2 := by
+  have hposR : 0 < (N : ℝ) := by
+    rw [hN]
+    exact mul_pos hq (sub_pos.mpr hz)
+  have hpos : 0 < N := by exact_mod_cast hposR
+  have hN1 : 1 ≤ N := by omega
+  have h1 : (1 : ℝ) ≤ q*(4-z) := by
+    rw [← hN]
+    exact_mod_cast hN1
+  exact W57.PairedGapBoundaryArithmetic.quadratic_denominator
+    hD (le_of_lt hq) hgap h1
+
+end W57.LocalBoundaryTripleArithmetic
