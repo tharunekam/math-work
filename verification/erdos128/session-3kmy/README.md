@@ -55,3 +55,11 @@ Authenticated s04/s05/s07/s11/s12/s14/s15 now cover826 disjoint numerical kernel
 The separate uncompiled source `lemmas/E128Session3kmy/Prototypes/FiniteLinksPrototype3kmy.lean` contains four opaque archive equalities and40 explicit column witnesses for the first four rows/cells436,437,492,493. Its four-row child theorem is a closed candidate. Its186-row assembly still explicitly assumes the other182rows. The original HeavyMesh, assignments, signatures, manifest and full verifier are unchanged. Exact generator,1860data memberships, reviews and limitations are retained in geometry/finite-row-prototype/. A separate strict/compiler-kernel/axiom/resource check will decide whether the method is viable.
 
 A live Brave DOM check of the problem index still lists Erdős128 as open, with$250 prize andFC9097 footer pin; the site reports delayed proof publication. This check changes no ownership and claims no registered completion.
+
+## Eleven workers and first-chunk resource boundary (2026-12-14T10:42:07Z)
+
+Current s06/s08/s09/s10 are now durable, bringing full49256521557 to1298 disjoint numerical kernels and82 fresh strict compile/kernel pairs across11 workers. All22 original receipt/object ZIPs are retained. Final join remains pending.
+
+Four-prefix run49265658044 is authenticated: RouterFinal and the imports/topSpan standalone pairs passed; the7578-byte through-chunk00 source hit9296875520 sampled RSS bytes over budget9294577664 after12.701398s. It exited-15 under clean monitored termination with empty streams. Chunk10 and original HeavyMesh were not attempted. The exact failed declaration inside the first-chunk prefix remains unknown. All new evidence and accepted objects are retained under heavy/receipts/49265658044/.
+
+The separate witness prototype is fixed at ea324cca5cf47c5f0f91df385af17c0f58c2355f, tree74b2100ccd080acb3e2b7cfbafee3b4a7a13acab. Its four-row result still awaits actual compilation. Existing complete source411 and active fulla566 remain distinct and unchanged.
