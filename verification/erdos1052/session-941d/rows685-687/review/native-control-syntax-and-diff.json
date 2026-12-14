@@ -1,0 +1,67 @@
+{
+  "session_id": "sess-20261214-0559-941d",
+  "claim_commit": "750055679c04f202218907f2693c43ee73815c13",
+  "scope": "Native AST parsing and complete exact-diff comparison only; no generated cursor, Lean, kernel or row acceptance.",
+  "exit_code": 0,
+  "source_base": "d7db802ef19c96fd655009afacfd4cbf291b210a",
+  "source_base_prefix": "verification/erdos1052/session-941d/rows670-671/harness/",
+  "results": [
+    {
+      "name": "pipeline.py",
+      "syntax": "passed",
+      "sha256": "7b14b3945fb6ff22170ba63acd33bfff0da56a9e421ad8cc7b9dbc0fbe4f292d",
+      "unchanged": false,
+      "diff": [
+        "--- \n",
+        "+++ \n",
+        "@@ -22,2 +22,2 @@\n",
+        "-BASE = \"verification/erdos1052/session-941d/rows670-671\"",
+        "-CLAIM = \"6e116b03ea19563757c6d2bceb3fbc8731ad5492\"",
+        "+BASE = \"verification/erdos1052/session-941d/rows685-687\"",
+        "+CLAIM = \"750055679c04f202218907f2693c43ee73815c13\"",
+        "@@ -263 +263 @@\n",
+        "-    p.add_argument(\"--row\", type=int, choices=(670, 671), required=True)",
+        "+    p.add_argument(\"--row\", type=int, choices=(685, 686, 687), required=True)"
+      ]
+    },
+    {
+      "name": "publish.py",
+      "syntax": "passed",
+      "sha256": "4f180626b20ea47c92b865d2911ba5b3372f497154e44b87173d71145ce433cd",
+      "unchanged": false,
+      "diff": [
+        "--- \n",
+        "+++ \n",
+        "@@ -2 +2 @@\n",
+        "-\"\"\"Publish exactly bound candidate or evidence bytes for E1052 row 670 or 671.",
+        "+\"\"\"Publish exactly bound candidate or evidence bytes for E1052 rows 685, 686, or 687.",
+        "@@ -9 +9 @@\n",
+        "-  {\"schema_version\": 1, \"session_id\": SESSION, \"row\": 670,",
+        "+  {\"schema_version\": 1, \"session_id\": SESSION, \"row\": 685,",
+        "@@ -114 +114 @@\n",
+        "-    require(type(row) is int and row in (670, 671), \"row must be 670 or 671\")",
+        "+    require(type(row) is int and row in (685, 686, 687), \"row must be 685, 686, or 687\")",
+        "@@ -116 +116 @@\n",
+        "-            \"verification/erdos1052/session-941d/rows670-671/row\" + str(row))",
+        "+            \"verification/erdos1052/session-941d/rows685-687/row\" + str(row))",
+        "@@ -466 +466 @@\n",
+        "-    cli.add_argument(\"--row\", type=int, choices=(670, 671), required=True)",
+        "+    cli.add_argument(\"--row\", type=int, choices=(685, 686, 687), required=True)"
+      ]
+    },
+    {
+      "name": "verify.py",
+      "syntax": "passed",
+      "sha256": "d682b25a76b18663b2508a4cb075140beb35c8e5d0fb87ce702e6252a02ed044",
+      "unchanged": true,
+      "diff": []
+    },
+    {
+      "name": "prepare_runtime.py",
+      "syntax": "passed",
+      "sha256": "b50fcea31e8a716f30dd52a4bee8b3772983f94a0a7eb875962a70b3706c9e51",
+      "unchanged": true,
+      "diff": []
+    }
+  ]
+}
