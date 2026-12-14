@@ -1,7 +1,7 @@
 name: W39 original claim plan
 on:
   push:
-    branches: [research/w39-claim-plan-20261214t0006z]
+    branches: [research/w39-claim-plan-20261214t0106z]
 permissions:
   contents: read
 jobs:
@@ -20,7 +20,7 @@ jobs:
           head=$(git rev-parse refs/remotes/origin/agent-operations)
           legacy=$(git rev-parse refs/remotes/origin/math-fleet-control)
           worker=$(git rev-parse refs/remotes/origin/w39)
-          test "$worker" = 1f01671347452a53ac2b15d95b0919788f0ad8a9
+          test "$worker" = a8e920948a96dac8e04f0c82d881affe26068e7c
           git show "$head:research/agent-operations/CONTROL.json" > state.json
           git show "$legacy:research/math-fleet/CONTROL.json" > legacy.json
           git show b3d1c02df19ff611f09db16196e825ef6adc1072:tools/agent_claims.py > agent_claims.py
@@ -28,7 +28,7 @@ jobs:
           python3 - <<'PY'
           import datetime, json
           from pathlib import Path
-          action = {"op":"claim","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261214t0006z","now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          action = {"op":"claim","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261214t0106z","now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
           Path("action.json").write_text(json.dumps(action)+"\n")
           PY
           python3 agent_claims.py --state state.json --action action.json --head "$head" --blob "$(git hash-object state.json)" --legacy-state legacy.json --legacy-head "$legacy" --legacy-blob "$(git hash-object legacy.json)" > proposal.json
