@@ -1,0 +1,207 @@
+name: Exact E107 original group integration 1754
+
+on:
+  push:
+    branches: ['swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2']
+    paths:
+      - 'verification/e107-reduced-9538/session-1754/root-group-gate/request.json'
+      - '.github/workflows/e107-root-group-integration-1754.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  registered-h2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    concurrency:
+      group: e107-root-original-groups-1754-${{ github.ref }}
+      cancel-in-progress: false
+    env:
+      DRIVER: verification/e107-reduced-9538/session-1754/root-group-gate
+      LEAN_NUM_THREADS: '1'
+      MALLOC_ARENA_MAX: '1'
+    steps:
+      - name: Reserve actual run evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/root-group-bundle/context"
+          python3 - <<'PY' > "$RUNNER_TEMP/root-group-bundle/context/run.json"
+          import json, os
+          keys = ["GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",
+                  "GITHUB_SHA", "GITHUB_WORKFLOW_REF", "GITHUB_WORKFLOW_SHA"]
+          print(json.dumps({k: os.environ.get(k) for k in keys}, indent=2, sort_keys=True))
+          PY
+      - name: Read exact executing controls and original acceptance reports
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: controls
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/e107-reduced-9538/session-1754/root-group-gate/
+            /.github/workflows/e107-root-group-integration-1754.yml
+      - name: Read six unchanged closure sources from their immutable graph checkpoint
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 02debd1b82682de8c110cbc7f93986bebf99f1ac
+          path: sources
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/E107Session8f15/Assemblies/Quadrant1/CloseQuadrant.lean
+            /lemmas/E107Session8f15/Assemblies/Quadrant2/Assembly.lean
+            /lemmas/E107Session5a57/Assemblies/Quadrant3/CloseQuadrant.lean
+            /lemmas/E107Session5a57/Assemblies/Quadrant4/CloseQuadrant.lean
+            /lemmas/E107Session1754/Assemblies/Root/Assembly.lean
+            /lemmas/E107Session1754/Assemblies/Root/Audit.lean
+      - name: Refuse unbound inputs and preserve exact control bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C controls rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C sources rev-parse HEAD)" = 02debd1b82682de8c110cbc7f93986bebf99f1ac
+          printf '%s  %s\n' \
+            1a6e95cb8f0479f7ee8ccf664afb545a230d5e025df6afd10c4c8fa628e355c8 "controls/$DRIVER/root-group-check.py" \
+            79a99a96210a417ca1bc1d29d4265a260be8a82a5c34a02a9f34e777464374c6 "controls/$DRIVER/bootstrap-runtime.py" \
+            | sha256sum -c - > "$RUNNER_TEMP/root-group-bundle/context/control-digests.stdout"
+          cp -a "controls/$DRIVER" "$RUNNER_TEMP/root-group-bundle/reviewed-controls"
+          cp controls/.github/workflows/e107-root-group-integration-1754.yml \
+            "$RUNNER_TEMP/root-group-bundle/context/executed-workflow.yml"
+          cmp "controls/$DRIVER/workflow.yml" \
+            controls/.github/workflows/e107-root-group-integration-1754.yml
+          jq -e '.schema == "e107-root-group-reuse-gate-v1" and .enabled == true
+            and ([.groups[].group] == [0,163,256,366,376,434,512,657,716,768,883])
+            and ([.groups[] | .artifact != null and .acceptance_report != null
+              and .receipt != null and (.exports | length > 0)] | all)
+            and .canonical_cohort.group == 0 and .canonical_cohort.stock_stage == "root"
+            and .runtime_setup.mode == "same_run" and .runtime_setup.report == null' \
+            "controls/$DRIVER/request.json" > "$RUNNER_TEMP/root-group-bundle/context/bound-inputs.json"
+          mkdir -p "$RUNNER_TEMP/root-run-evidence/$DRIVER"
+          cp -a "controls/$DRIVER/." "$RUNNER_TEMP/root-run-evidence/$DRIVER/"
+          cp -a sources/lemmas "$RUNNER_TEMP/root-run-evidence/lemmas"
+          test ! -e "$RUNNER_TEMP/root-run-evidence/_run"
+          python3 -I -m py_compile "controls/$DRIVER/root-group-check.py" \
+            "controls/$DRIVER/bootstrap-runtime.py" "controls/$DRIVER/emit-text-evidence.py" \
+            > "$RUNNER_TEMP/root-group-bundle/context/python-parse.stdout" \
+            2> "$RUNNER_TEMP/root-group-bundle/context/python-parse.stderr"
+      - name: Fetch eleven exact original ZIPs and original attempt metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          original="$RUNNER_TEMP/root-group-bundle/originals"
+          mkdir -p "$original"
+          jq -er '.groups[] | [.group, .artifact.run_id, .artifact.attempt,
+            .artifact.artifact_id, .artifact.sha256, .artifact.bytes] | @tsv' \
+            "controls/$DRIVER/request.json" > "$original/download-list.tsv"
+          while IFS=$'\t' read -r group run_id attempt artifact_id digest bytes; do
+            [[ "$group" =~ ^(0|163|256|366|376|434|512|657|716|768|883)$ ]]
+            [[ "$run_id" =~ ^[1-9][0-9]*$ && "$attempt" =~ ^[1-9][0-9]*$ ]]
+            [[ "$artifact_id" =~ ^[1-9][0-9]*$ && "$bytes" =~ ^[1-9][0-9]*$ ]]
+            [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+            folder="$original/group$group"
+            mkdir -p "$folder"
+            api="repos/tharunekam/math-work/actions"
+            gh api "$api/runs/$run_id/attempts/$attempt" \
+              > "$folder/run.json" 2> "$folder/run-api.stderr"
+            gh api --paginate --slurp "$api/runs/$run_id/attempts/$attempt/jobs?per_page=100" \
+              > "$folder/jobs-pages.json" 2> "$folder/jobs-api.stderr"
+            jq '{jobs: [.[].jobs[]]}' "$folder/jobs-pages.json" > "$folder/jobs.json"
+            gh api "$api/artifacts/$artifact_id" \
+              > "$folder/artifact.json" 2> "$folder/artifact-api.stderr"
+            gh api "$api/artifacts/$artifact_id/zip" \
+              > "$folder/artifact.zip" 2> "$folder/download.stderr"
+            printf '%s  %s\n' "$digest" "$folder/artifact.zip" \
+              | sha256sum -c - > "$folder/digest-check.stdout" 2> "$folder/digest-check.stderr"
+            test "$(stat -c %s "$folder/artifact.zip")" = "$bytes"
+          done < "$original/download-list.tsv"
+      - name: Read the pinned Formal Conjectures runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Execute the pinned official runtime bootstrap
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "controls/$DRIVER/bootstrap-runtime.py" \
+            --request "controls/$DRIVER/request.json" \
+            --evidence "$RUNNER_TEMP/root-run-evidence" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --runtime-home "$RUNNER_TEMP/root-standard-runtime" \
+            > "$RUNNER_TEMP/root-group-bundle/bootstrap.stdout" \
+            2> "$RUNNER_TEMP/root-group-bundle/bootstrap.stderr"
+      - name: Authenticate the original closure then compile and replay all six new modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "controls/$DRIVER/root-group-check.py" \
+            --request "controls/$DRIVER/request.json" \
+            --runtime-setup-report "_run/runtime-setup/receipt.json" \
+            --evidence "$RUNNER_TEMP/root-run-evidence" \
+            --artifacts "$RUNNER_TEMP/root-group-bundle/originals" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --lean-bin "$RUNNER_TEMP/root-standard-runtime/lean-4.33.1-linux/bin" \
+            --output "$RUNNER_TEMP/root-group-bundle/native-result" \
+            > "$RUNNER_TEMP/root-group-bundle/gate.stdout" \
+            2> "$RUNNER_TEMP/root-group-bundle/gate.stderr"
+      - name: Preserve actual setup failures and index retained evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/root-group-bundle"
+          if test -d "$RUNNER_TEMP/root-run-evidence/_run/runtime-setup"; then
+            cp -a "$RUNNER_TEMP/root-run-evidence/_run/runtime-setup" \
+              "$RUNNER_TEMP/root-group-bundle/runtime-setup"
+          fi
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "root-group-bundle"
+          rows = []
+          for path in sorted(root.rglob("*")):
+              if path.is_file() and path.name != "file-index.json":
+                  digest = hashlib.sha256()
+                  with path.open("rb") as stream:
+                      for block in iter(lambda: stream.read(1024 * 1024), b""):
+                          digest.update(block)
+                  rows.append({"path": path.relative_to(root).as_posix(),
+                               "bytes": path.stat().st_size, "sha256": digest.hexdigest()})
+          (root / "file-index.json").write_text(json.dumps(rows, indent=2) + "\n")
+          PY
+      - name: Export the actual textual evidence for independent reading
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test -f "controls/$DRIVER/emit-text-evidence.py"; then
+            python3 -I "controls/$DRIVER/emit-text-evidence.py" \
+              --bundle "$RUNNER_TEMP/root-group-bundle" \
+              --output "$RUNNER_TEMP/root-group-text"
+          fi
+      - name: Retain compact text evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-root-group-text-1754-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/root-group-text/
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Retain complete original artifacts and genuine native outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-root-group-full-1754-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/root-group-bundle/
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: error
