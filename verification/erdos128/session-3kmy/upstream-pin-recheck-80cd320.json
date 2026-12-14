@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0602-3kmy",
+  "status": "READ_ONLY_UPSTREAM_PIN_RECONFIRMED",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_commit": "80cd320cc533ed17e411c2501490e954d5e9e349",
+  "source_method": "Native shallow blob-filtered git fetch and exact Git-object reads. Catalog and all three checked H2/checker blobs remain identical to e9522ea.",
+  "catalog": {
+    "meta": {
+      "upstream": "https://github.com/google-deepmind/formal-conjectures",
+      "upstreamCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "license": "Apache-2.0 (statements from formal-conjectures)",
+      "counts": {
+        "open": 1952,
+        "known": 1805,
+        "warmup": 168
+      },
+      "total": 3925
+    },
+    "erdos128": [
+      {
+        "id": "Erdos128.erdos_128",
+        "decl": "Erdos128.erdos_128",
+        "title": "Erdős Problem 128",
+        "source": "Erdős Problems",
+        "kind": "open",
+        "category": "research open",
+        "fields": [
+          "Combinatorics"
+        ],
+        "tags": [
+          "graph theory"
+        ],
+        "statement": "Let G be a graph with n vertices such that every induced subgraph on ≥ $n/2$\nvertices has more than $n^2/50$ edges. Must G contain a triangle?",
+        "lean": "theorem erdos_128 :\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n      (∀ V' : Set V, 2 * V'.ncard + 1 ≥ Fintype.card V →\n        50 * (G.induce V').edgeSet.ncard > Fintype.card V ^ 2) → ¬ G.CliqueFree 3",
+        "module": "FormalConjectures.ErdosProblems.«128»",
+        "file": "FormalConjectures/ErdosProblems/128.lean",
+        "line": 37,
+        "ref": "https://www.erdosproblems.com/128",
+        "prize": "$250",
+        "erdos": 128,
+        "erdosState": "falsifiable",
+        "forumPosts": 6,
+        "difficulty": 65
+      }
+    ]
+  },
+  "blobs": {
+    "catalog": "10e6e697b302cac7a54d10e514cf5295230a034a",
+    "registered_H2_reduction": "31dd4132eb96201fd2c806d3fb891a0e2784cc86",
+    "check_sh": "864d75360e4a66aa0722620cab84810742953221",
+    "lint_py": "eb668c302dfb3e2f68fd1913f303c6e759f6bbd5"
+  },
+  "pinned_formal_commit_matches_current_harness": true,
+  "registered_H2_definition_unchanged": true,
+  "upstream_checker_requires_exact_registered_type_and_standard_axioms": true,
+  "scope": "The verified Fin10 helper is not the registered H2/root theorem. No registered acceptance or publication is inferred.",
+  "checked_at_utc": "2026-12-14T08:28:43Z"
+}

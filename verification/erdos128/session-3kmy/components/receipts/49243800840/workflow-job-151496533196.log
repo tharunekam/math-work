@@ -1,0 +1,491 @@
+﻿2026-12-14T08:24:25.3175204Z Current runner version: '2.338.2'
+2026-12-14T08:24:25.3200765Z ##[group]Runner Image Provisioner
+2026-12-14T08:24:25.3201683Z Hosted Compute Agent
+2026-12-14T08:24:25.3202758Z Version: 20261111.635
+2026-12-14T08:24:25.3203551Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T08:24:25.3204300Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T08:24:25.3204981Z Worker ID: {15f13759-0546-469d-8de3-2c46ac369140}
+2026-12-14T08:24:25.3205754Z Region: westus2
+2026-12-14T08:24:25.3206345Z Cloud: Azure
+2026-12-14T08:24:25.3206962Z ##[endgroup]
+2026-12-14T08:24:25.3208490Z ##[group]Operating System
+2026-12-14T08:24:25.3209148Z Ubuntu
+2026-12-14T08:24:25.3210319Z 24.04.5
+2026-12-14T08:24:25.3210843Z LTS
+2026-12-14T08:24:25.3211417Z ##[endgroup]
+2026-12-14T08:24:25.3212206Z ##[group]Runner Image
+2026-12-14T08:24:25.3212926Z Image: ubuntu-24.04
+2026-12-14T08:24:25.3213604Z Version: 20261129.29.1
+2026-12-14T08:24:25.3214834Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-14T08:24:25.3216477Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-14T08:24:25.3217439Z ##[endgroup]
+2026-12-14T08:24:25.3218700Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T08:24:25.3220681Z Actions: read
+2026-12-14T08:24:25.3221410Z Contents: read
+2026-12-14T08:24:25.3222154Z Metadata: read
+2026-12-14T08:24:25.3222777Z ##[endgroup]
+2026-12-14T08:24:25.3225363Z Secret source: Actions
+2026-12-14T08:24:25.3226443Z Cache mode: write
+2026-12-14T08:24:25.3227348Z Prepare workflow directory
+2026-12-14T08:24:25.3687077Z Prepare all required actions
+2026-12-14T08:24:25.3758338Z Getting action download info
+2026-12-14T08:24:25.8529998Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-14T08:24:25.9810405Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-14T08:24:26.1947792Z Complete job name: probe
+2026-12-14T08:24:26.2850787Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-14T08:24:26.2852240Z with:
+2026-12-14T08:24:26.2852689Z   path: control
+2026-12-14T08:24:26.2853131Z   fetch-depth: 1
+2026-12-14T08:24:26.2853588Z   persist-credentials: false
+2026-12-14T08:24:26.2854083Z   filter: blob:none
+2026-12-14T08:24:26.2854967Z   sparse-checkout: verification/erdos128/session-3kmy/diagnostics
+verification/erdos128/session-3kmy/harness
+
+2026-12-14T08:24:26.2855947Z   repository: tharunekam/math-work
+2026-12-14T08:24:26.2859951Z   token: ***
+2026-12-14T08:24:26.2860379Z   ssh-strict: true
+2026-12-14T08:24:26.2860820Z   ssh-user: git
+2026-12-14T08:24:26.2861244Z   clean: true
+2026-12-14T08:24:26.2861688Z   sparse-checkout-cone-mode: true
+2026-12-14T08:24:26.2862525Z   fetch-tags: false
+2026-12-14T08:24:26.2862975Z   show-progress: true
+2026-12-14T08:24:26.2863427Z   lfs: false
+2026-12-14T08:24:26.2863843Z   submodules: false
+2026-12-14T08:24:26.2864327Z   set-safe-directory: true
+2026-12-14T08:24:26.2864864Z   allow-unsafe-pr-checkout: false
+2026-12-14T08:24:26.2865699Z env:
+2026-12-14T08:24:26.2866240Z   E128_PROBE_SOURCE: a566d2f8ce0a2c83cfb3bdc16dc7d767861f9971
+2026-12-14T08:24:26.2866887Z ##[endgroup]
+2026-12-14T08:24:26.6154930Z Syncing repository: tharunekam/math-work
+2026-12-14T08:24:26.6157054Z ##[group]Getting Git version info
+2026-12-14T08:24:26.6157860Z Working directory is '/home/runner/work/math-work/math-work/control'
+2026-12-14T08:24:26.6158940Z [command]/usr/bin/git version
+2026-12-14T08:24:26.6274306Z git version 2.56.1
+2026-12-14T08:24:26.6297192Z ##[endgroup]
+2026-12-14T08:24:26.6311260Z Temporarily overriding HOME='/home/runner/work/_temp/09d235e4-4ab7-40d9-a7c1-e834d23fd13d' before making global git config changes
+2026-12-14T08:24:26.6312991Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T08:24:26.6316396Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/control
+2026-12-14T08:24:26.6371569Z ##[group]Initializing the repository
+2026-12-14T08:24:26.6376017Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/control
+2026-12-14T08:24:26.6533004Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T08:24:26.6534588Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T08:24:26.6535649Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T08:24:26.6536709Z hint: call:
+2026-12-14T08:24:26.6537114Z hint:
+2026-12-14T08:24:26.6537642Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T08:24:26.6538266Z hint:
+2026-12-14T08:24:26.6538844Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T08:24:26.6540108Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T08:24:26.6540869Z hint:
+2026-12-14T08:24:26.6541286Z hint: 	git branch -m <name>
+2026-12-14T08:24:26.6541804Z hint:
+2026-12-14T08:24:26.6542679Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T08:24:26.6546185Z Initialized empty Git repository in /home/runner/work/math-work/math-work/control/.git/
+2026-12-14T08:24:26.6559432Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-14T08:24:26.6619420Z ##[endgroup]
+2026-12-14T08:24:26.6620227Z ##[group]Disabling automatic garbage collection
+2026-12-14T08:24:26.6624009Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T08:24:26.6657598Z ##[endgroup]
+2026-12-14T08:24:26.6658348Z ##[group]Setting up auth
+2026-12-14T08:24:26.6664836Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:24:26.6700960Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:24:26.7107339Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:24:26.7143410Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:24:26.7393706Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:24:26.7436603Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:24:26.7697673Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T08:24:26.7745365Z ##[endgroup]
+2026-12-14T08:24:26.7746407Z ##[group]Fetching the repository
+2026-12-14T08:24:26.7760835Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +42199cacd138df3384edbeccf6454308ba119be8:refs/remotes/origin/swarm/problem-Erdos128.erdos_128
+2026-12-14T08:24:27.1005327Z From https://github.com/tharunekam/math-work
+2026-12-14T08:24:27.1007186Z  * [new ref]         42199cacd138df3384edbeccf6454308ba119be8 -> origin/swarm/problem-Erdos128.erdos_128
+2026-12-14T08:24:27.1010957Z ##[endgroup]
+2026-12-14T08:24:27.1012132Z ##[group]Determining the checkout info
+2026-12-14T08:24:27.1015017Z ##[endgroup]
+2026-12-14T08:24:27.1016496Z ##[group]Setting up sparse checkout
+2026-12-14T08:24:27.1022231Z [command]/usr/bin/git sparse-checkout set verification/erdos128/session-3kmy/diagnostics verification/erdos128/session-3kmy/harness
+2026-12-14T08:24:27.1096914Z ##[endgroup]
+2026-12-14T08:24:27.1098391Z ##[group]Checking out the ref
+2026-12-14T08:24:27.1103104Z [command]/usr/bin/git checkout --progress --force -B swarm/problem-Erdos128.erdos_128 refs/remotes/origin/swarm/problem-Erdos128.erdos_128
+2026-12-14T08:24:27.3752907Z Switched to a new branch 'swarm/problem-Erdos128.erdos_128'
+2026-12-14T08:24:27.3758351Z branch 'swarm/problem-Erdos128.erdos_128' set up to track 'origin/swarm/problem-Erdos128.erdos_128'.
+2026-12-14T08:24:27.3768261Z ##[endgroup]
+2026-12-14T08:24:27.3814518Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T08:24:27.3841407Z 42199cacd138df3384edbeccf6454308ba119be8
+2026-12-14T08:24:27.3853679Z ##[group]Removing auth
+2026-12-14T08:24:27.3858808Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:24:27.3892393Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:24:27.4179765Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:24:27.4213143Z http.https://github.com/.extraheader
+2026-12-14T08:24:27.4222441Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T08:24:27.4258653Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:24:27.4520980Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:24:27.4555673Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:24:27.4810478Z ##[endgroup]
+2026-12-14T08:24:27.5046722Z ##[group]Run set -euo pipefail
+2026-12-14T08:24:27.5047251Z [36;1mset -euo pipefail[0m
+2026-12-14T08:24:27.5047775Z [36;1mgit -C control fetch --no-tags --depth=1 origin "$E128_PROBE_SOURCE"[0m
+2026-12-14T08:24:27.5048506Z [36;1mtest "$(git -C control rev-parse "$E128_PROBE_SOURCE^{commit}")" = "$E128_PROBE_SOURCE"[0m
+2026-12-14T08:24:27.5049371Z [36;1mgit -C control diff --exit-code "$E128_PROBE_SOURCE" HEAD -- verification/erdos128/session-3kmy/harness[0m
+2026-12-14T08:24:27.5050356Z [36;1mpython3 -m py_compile control/verification/erdos128/session-3kmy/diagnostics/probe_fin10_components.py[0m
+2026-12-14T08:24:27.5097090Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T08:24:27.5097593Z env:
+2026-12-14T08:24:27.5097964Z   E128_PROBE_SOURCE: a566d2f8ce0a2c83cfb3bdc16dc7d767861f9971
+2026-12-14T08:24:27.5098406Z ##[endgroup]
+2026-12-14T08:24:27.7235527Z From https://github.com/tharunekam/math-work
+2026-12-14T08:24:27.7236525Z  * branch            a566d2f8ce0a2c83cfb3bdc16dc7d767861f9971 -> FETCH_HEAD
+2026-12-14T08:24:27.7713685Z ##[group]Run set -euo pipefail
+2026-12-14T08:24:27.7714042Z [36;1mset -euo pipefail[0m
+2026-12-14T08:24:27.7714451Z [36;1mpython3 -I control/verification/erdos128/session-3kmy/harness/prepare.py \[0m
+2026-12-14T08:24:27.7714896Z [36;1m  --bootstrap \[0m
+2026-12-14T08:24:27.7715269Z [36;1m  --toolchain-dir "$RUNNER_TEMP/e128-3kmy-components-probe/lean" \[0m
+2026-12-14T08:24:27.7715835Z [36;1m  --formal-dir "$RUNNER_TEMP/e128-3kmy-components-probe/formal-conjectures" \[0m
+2026-12-14T08:24:27.7716328Z [36;1m  --output e128-3kmy-components-probe-environment[0m
+2026-12-14T08:24:27.7757912Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T08:24:27.7758280Z env:
+2026-12-14T08:24:27.7758556Z   E128_PROBE_SOURCE: a566d2f8ce0a2c83cfb3bdc16dc7d767861f9971
+2026-12-14T08:24:27.7758895Z ##[endgroup]
+2026-12-14T08:24:29.9973349Z download-lean: exit=0 seconds=2.16936
+2026-12-14T08:24:36.3529504Z extract-lean: exit=0 seconds=5.527286
+2026-12-14T08:24:36.3974550Z formal-init: exit=0 seconds=0.00783
+2026-12-14T08:24:36.4450008Z formal-remote: exit=0 seconds=0.007854
+2026-12-14T08:24:36.9981750Z formal-fetch: exit=0 seconds=0.516571
+2026-12-14T08:24:37.1637454Z formal-checkout: exit=0 seconds=0.164537
+2026-12-14T08:24:37.2488251Z compiler-version: exit=0 seconds=0.064192
+2026-12-14T08:24:37.2536274Z formal-commit: exit=0 seconds=0.003919
+2026-12-14T08:26:01.5214520Z mathlib-cache: exit=0 seconds=84.266561
+2026-12-14T08:26:01.5260929Z package-mathlib: exit=0 seconds=0.003903
+2026-12-14T08:26:01.5305741Z package-plausible: exit=0 seconds=0.003747
+2026-12-14T08:26:01.5349327Z package-LeanSearchClient: exit=0 seconds=0.00366
+2026-12-14T08:26:01.5394674Z package-importGraph: exit=0 seconds=0.003712
+2026-12-14T08:26:01.5439396Z package-proofwidgets: exit=0 seconds=0.003704
+2026-12-14T08:26:01.5487399Z package-aesop: exit=0 seconds=0.003745
+2026-12-14T08:26:01.5534394Z package-Qq: exit=0 seconds=0.003785
+2026-12-14T08:26:01.5580005Z package-batteries: exit=0 seconds=0.00373
+2026-12-14T08:26:01.5625953Z package-Cli: exit=0 seconds=0.003737
+2026-12-14T08:26:02.2792241Z lake-path: exit=0 seconds=0.715427
+2026-12-14T08:26:02.2979463Z ##[group]Run set -euo pipefail
+2026-12-14T08:26:02.2979827Z [36;1mset -euo pipefail[0m
+2026-12-14T08:26:02.2980386Z [36;1mpython3 -I control/verification/erdos128/session-3kmy/diagnostics/probe_fin10_components.py \[0m
+2026-12-14T08:26:02.2980910Z [36;1m  --repository control \[0m
+2026-12-14T08:26:02.2981255Z [36;1m  --source-commit "$E128_PROBE_SOURCE" \[0m
+2026-12-14T08:26:02.2981696Z [36;1m  --runtime e128-3kmy-components-probe-environment/runtime.json \[0m
+2026-12-14T08:26:02.2982394Z [36;1m  --output e128-3kmy-fin10-components-probe[0m
+2026-12-14T08:26:02.3025949Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T08:26:02.3026338Z env:
+2026-12-14T08:26:02.3026622Z   E128_PROBE_SOURCE: a566d2f8ce0a2c83cfb3bdc16dc7d767861f9971
+2026-12-14T08:26:02.3030067Z   GH_TOKEN: ***
+2026-12-14T08:26:02.3030345Z ##[endgroup]
+2026-12-14T08:26:05.8514721Z AUTHENTICATED_GEOMETRY_DIAGNOSTIC
+2026-12-14T08:26:05.8519288Z {"artifact_id": 16725013656, "artifact_sha256": "a5f085af8076b22a92d10f584fe90c826bde050eefca21d311c29f19782b73e5", "command_count": 171, "failed_command_index": 170, "original_error": "RuntimeError: compile-RouterFinal failed; see original byte streams", "original_verdict_status": "failed", "passed_stage_counts": {"fresh_kernel": 46, "fresh_kernel_imported": 8, "strict_compile": 46}, "proof_execution_performed": false, "source_commit": "0c60aed8c2af84d7fc57dd369a97d57c4986980d", "source_event_commit": "96e46b41aeaffc7668214f7e2a1b10ce19bd4ca6", "source_run_id": 49227921378}
+2026-12-14T08:26:05.8524508Z COMMAND_INDEX
+2026-12-14T08:26:05.8525323Z {"exit": 0, "index": 0, "label": "compiler-version", "seconds": 0.032153, "timed_out": false}
+2026-12-14T08:26:05.8526390Z {"exit": 0, "index": 1, "label": "host-commit", "seconds": 0.001421, "timed_out": false}
+2026-12-14T08:26:05.8527371Z {"exit": 0, "index": 2, "label": "source-commit", "seconds": 0.001448, "timed_out": false}
+2026-12-14T08:26:05.8528320Z {"exit": 0, "index": 3, "label": "source-tree", "seconds": 0.001454, "timed_out": false}
+2026-12-14T08:26:05.8529217Z {"exit": 0, "index": 4, "label": "source-000", "seconds": 0.164032, "timed_out": false}
+2026-12-14T08:26:05.8530168Z {"exit": 0, "index": 5, "label": "source-001", "seconds": 0.113966, "timed_out": false}
+2026-12-14T08:26:05.8531080Z {"exit": 0, "index": 6, "label": "source-002", "seconds": 0.113951, "timed_out": false}
+2026-12-14T08:26:05.8532213Z {"exit": 0, "index": 7, "label": "source-003", "seconds": 0.113935, "timed_out": false}
+2026-12-14T08:26:05.8533126Z {"exit": 0, "index": 8, "label": "source-004", "seconds": 0.113975, "timed_out": false}
+2026-12-14T08:26:05.8534087Z {"exit": 0, "index": 9, "label": "source-005", "seconds": 0.164142, "timed_out": false}
+2026-12-14T08:26:05.8535028Z {"exit": 0, "index": 10, "label": "source-006", "seconds": 0.16411, "timed_out": false}
+2026-12-14T08:26:05.8535995Z {"exit": 0, "index": 11, "label": "source-007", "seconds": 0.113968, "timed_out": false}
+2026-12-14T08:26:05.8536931Z {"exit": 0, "index": 12, "label": "source-008", "seconds": 0.113993, "timed_out": false}
+2026-12-14T08:26:05.8537816Z {"exit": 0, "index": 13, "label": "source-009", "seconds": 0.164098, "timed_out": false}
+2026-12-14T08:26:05.8538710Z {"exit": 0, "index": 14, "label": "source-010", "seconds": 0.114048, "timed_out": false}
+2026-12-14T08:26:05.8540091Z {"exit": 0, "index": 15, "label": "source-011", "seconds": 0.164028, "timed_out": false}
+2026-12-14T08:26:05.8540986Z {"exit": 0, "index": 16, "label": "source-012", "seconds": 0.164092, "timed_out": false}
+2026-12-14T08:26:05.8542076Z {"exit": 0, "index": 17, "label": "source-013", "seconds": 0.164233, "timed_out": false}
+2026-12-14T08:26:05.8543056Z {"exit": 0, "index": 18, "label": "source-014", "seconds": 0.114023, "timed_out": false}
+2026-12-14T08:26:05.8543942Z {"exit": 0, "index": 19, "label": "source-015", "seconds": 0.114035, "timed_out": false}
+2026-12-14T08:26:05.8544771Z {"exit": 0, "index": 20, "label": "source-016", "seconds": 0.163989, "timed_out": false}
+2026-12-14T08:26:05.8545543Z {"exit": 0, "index": 21, "label": "source-017", "seconds": 0.114006, "timed_out": false}
+2026-12-14T08:26:05.8546051Z {"exit": 0, "index": 22, "label": "source-018", "seconds": 0.113976, "timed_out": false}
+2026-12-14T08:26:05.8546516Z {"exit": 0, "index": 23, "label": "source-019", "seconds": 0.164107, "timed_out": false}
+2026-12-14T08:26:05.8547003Z {"exit": 0, "index": 24, "label": "source-020", "seconds": 0.114045, "timed_out": false}
+2026-12-14T08:26:05.8547472Z {"exit": 0, "index": 25, "label": "source-021", "seconds": 0.114035, "timed_out": false}
+2026-12-14T08:26:05.8547939Z {"exit": 0, "index": 26, "label": "source-022", "seconds": 0.164126, "timed_out": false}
+2026-12-14T08:26:05.8548408Z {"exit": 0, "index": 27, "label": "source-023", "seconds": 0.114011, "timed_out": false}
+2026-12-14T08:26:05.8548873Z {"exit": 0, "index": 28, "label": "source-024", "seconds": 0.16413, "timed_out": false}
+2026-12-14T08:26:05.8549347Z {"exit": 0, "index": 29, "label": "source-025", "seconds": 0.164192, "timed_out": false}
+2026-12-14T08:26:05.8549812Z {"exit": 0, "index": 30, "label": "source-026", "seconds": 0.113992, "timed_out": false}
+2026-12-14T08:26:05.8550276Z {"exit": 0, "index": 31, "label": "source-027", "seconds": 0.164073, "timed_out": false}
+2026-12-14T08:26:05.8550736Z {"exit": 0, "index": 32, "label": "source-028", "seconds": 0.164351, "timed_out": false}
+2026-12-14T08:26:05.8551203Z {"exit": 0, "index": 33, "label": "source-029", "seconds": 0.113998, "timed_out": false}
+2026-12-14T08:26:05.8551675Z {"exit": 0, "index": 34, "label": "source-030", "seconds": 0.113971, "timed_out": false}
+2026-12-14T08:26:05.8552456Z {"exit": 0, "index": 35, "label": "source-031", "seconds": 0.113973, "timed_out": false}
+2026-12-14T08:26:05.8552925Z {"exit": 0, "index": 36, "label": "source-032", "seconds": 0.164269, "timed_out": false}
+2026-12-14T08:26:05.8553389Z {"exit": 0, "index": 37, "label": "source-033", "seconds": 0.114286, "timed_out": false}
+2026-12-14T08:26:05.8553858Z {"exit": 0, "index": 38, "label": "source-034", "seconds": 0.164024, "timed_out": false}
+2026-12-14T08:26:05.8554321Z {"exit": 0, "index": 39, "label": "source-035", "seconds": 0.164296, "timed_out": false}
+2026-12-14T08:26:05.8554784Z {"exit": 0, "index": 40, "label": "source-036", "seconds": 0.164086, "timed_out": false}
+2026-12-14T08:26:05.8555252Z {"exit": 0, "index": 41, "label": "source-037", "seconds": 0.164049, "timed_out": false}
+2026-12-14T08:26:05.8555723Z {"exit": 0, "index": 42, "label": "source-038", "seconds": 0.164077, "timed_out": false}
+2026-12-14T08:26:05.8556197Z {"exit": 0, "index": 43, "label": "source-039", "seconds": 0.164108, "timed_out": false}
+2026-12-14T08:26:05.8556658Z {"exit": 0, "index": 44, "label": "source-040", "seconds": 0.113969, "timed_out": false}
+2026-12-14T08:26:05.8557122Z {"exit": 0, "index": 45, "label": "source-041", "seconds": 0.164096, "timed_out": false}
+2026-12-14T08:26:05.8557586Z {"exit": 0, "index": 46, "label": "source-042", "seconds": 0.113862, "timed_out": false}
+2026-12-14T08:26:05.8558058Z {"exit": 0, "index": 47, "label": "source-043", "seconds": 0.113907, "timed_out": false}
+2026-12-14T08:26:05.8558523Z {"exit": 0, "index": 48, "label": "source-044", "seconds": 0.113849, "timed_out": false}
+2026-12-14T08:26:05.8558999Z {"exit": 0, "index": 49, "label": "source-045", "seconds": 0.113855, "timed_out": false}
+2026-12-14T08:26:05.8559623Z {"exit": 0, "index": 50, "label": "source-046", "seconds": 0.163948, "timed_out": false}
+2026-12-14T08:26:05.8560092Z {"exit": 0, "index": 51, "label": "source-047", "seconds": 0.164078, "timed_out": false}
+2026-12-14T08:26:05.8560556Z {"exit": 0, "index": 52, "label": "source-048", "seconds": 0.114064, "timed_out": false}
+2026-12-14T08:26:05.8561017Z {"exit": 0, "index": 53, "label": "source-049", "seconds": 0.163953, "timed_out": false}
+2026-12-14T08:26:05.8561478Z {"exit": 0, "index": 54, "label": "source-050", "seconds": 0.113859, "timed_out": false}
+2026-12-14T08:26:05.8562286Z {"exit": 0, "index": 55, "label": "source-051", "seconds": 0.113933, "timed_out": false}
+2026-12-14T08:26:05.8562762Z {"exit": 0, "index": 56, "label": "source-052", "seconds": 0.113854, "timed_out": false}
+2026-12-14T08:26:05.8563227Z {"exit": 0, "index": 57, "label": "source-053", "seconds": 0.113879, "timed_out": false}
+2026-12-14T08:26:05.8563687Z {"exit": 0, "index": 58, "label": "source-054", "seconds": 0.113885, "timed_out": false}
+2026-12-14T08:26:05.8564156Z {"exit": 0, "index": 59, "label": "source-055", "seconds": 0.113948, "timed_out": false}
+2026-12-14T08:26:05.8564617Z {"exit": 0, "index": 60, "label": "source-056", "seconds": 0.164056, "timed_out": false}
+2026-12-14T08:26:05.8565077Z {"exit": 0, "index": 61, "label": "source-057", "seconds": 0.113995, "timed_out": false}
+2026-12-14T08:26:05.8565566Z {"exit": 0, "index": 62, "label": "source-058", "seconds": 0.16405, "timed_out": false}
+2026-12-14T08:26:05.8566092Z {"exit": 0, "index": 63, "label": "source-059", "seconds": 0.164015, "timed_out": false}
+2026-12-14T08:26:05.8566559Z {"exit": 0, "index": 64, "label": "source-060", "seconds": 0.164237, "timed_out": false}
+2026-12-14T08:26:05.8567022Z {"exit": 0, "index": 65, "label": "source-061", "seconds": 0.164071, "timed_out": false}
+2026-12-14T08:26:05.8567482Z {"exit": 0, "index": 66, "label": "source-062", "seconds": 0.113995, "timed_out": false}
+2026-12-14T08:26:05.8567950Z {"exit": 0, "index": 67, "label": "source-063", "seconds": 0.113939, "timed_out": false}
+2026-12-14T08:26:05.8568410Z {"exit": 0, "index": 68, "label": "source-064", "seconds": 0.114013, "timed_out": false}
+2026-12-14T08:26:05.8568905Z {"exit": 0, "index": 69, "label": "contract-source", "seconds": 0.164443, "timed_out": false}
+2026-12-14T08:26:05.8569513Z {"exit": 0, "index": 70, "label": "kernel-imported-Interpolation", "seconds": 3.520701, "timed_out": false}
+2026-12-14T08:26:05.8570148Z {"exit": 0, "index": 71, "label": "kernel-imported-Midpoint", "seconds": 3.421793, "timed_out": false}
+2026-12-14T08:26:05.8570795Z {"exit": 0, "index": 72, "label": "kernel-imported-TenPacket", "seconds": 3.42214, "timed_out": false}
+2026-12-14T08:26:05.8571417Z {"exit": 0, "index": 73, "label": "kernel-imported-TenMeaning", "seconds": 3.4727, "timed_out": false}
+2026-12-14T08:26:05.8572142Z {"exit": 0, "index": 74, "label": "kernel-imported-TenCover", "seconds": 3.422028, "timed_out": false}
+2026-12-14T08:26:05.8572778Z {"exit": 0, "index": 75, "label": "kernel-imported-TenSymmetry", "seconds": 3.421114, "timed_out": false}
+2026-12-14T08:26:05.8573431Z {"exit": 0, "index": 76, "label": "kernel-imported-TenSigned", "seconds": 3.422532, "timed_out": false}
+2026-12-14T08:26:05.8574081Z {"exit": 0, "index": 77, "label": "kernel-imported-TenCones", "seconds": 3.422935, "timed_out": false}
+2026-12-14T08:26:05.8574670Z {"exit": 0, "index": 78, "label": "compile-ClosedMesh", "seconds": 3.222034, "timed_out": false}
+2026-12-14T08:26:05.8575233Z {"exit": 0, "index": 79, "label": "kernel-ClosedMesh", "seconds": 3.47214, "timed_out": false}
+2026-12-14T08:26:05.8575776Z {"exit": 0, "index": 80, "label": "compile-FaceFan", "seconds": 3.071511, "timed_out": false}
+2026-12-14T08:26:05.8576298Z {"exit": 0, "index": 81, "label": "kernel-FaceFan", "seconds": 3.370782, "timed_out": false}
+2026-12-14T08:26:05.8576836Z {"exit": 0, "index": 82, "label": "compile-SpanBasis", "seconds": 3.471754, "timed_out": false}
+2026-12-14T08:26:05.8577515Z {"exit": 0, "index": 83, "label": "kernel-SpanBasis", "seconds": 3.471866, "timed_out": false}
+2026-12-14T08:26:05.8578080Z {"exit": 0, "index": 84, "label": "compile-SpanIntegers", "seconds": 3.271593, "timed_out": false}
+2026-12-14T08:26:05.8578654Z {"exit": 0, "index": 85, "label": "kernel-SpanIntegers", "seconds": 3.422121, "timed_out": false}
+2026-12-14T08:26:05.8579209Z {"exit": 0, "index": 86, "label": "compile-MeshNodes", "seconds": 2.870886, "timed_out": false}
+2026-12-14T08:26:05.8579749Z {"exit": 0, "index": 87, "label": "kernel-MeshNodes", "seconds": 3.32189, "timed_out": false}
+2026-12-14T08:26:05.8580396Z {"exit": 0, "index": 88, "label": "compile-IntegerNode", "seconds": 3.171421, "timed_out": false}
+2026-12-14T08:26:05.8580955Z {"exit": 0, "index": 89, "label": "kernel-IntegerNode", "seconds": 3.321038, "timed_out": false}
+2026-12-14T08:26:05.8581522Z {"exit": 0, "index": 90, "label": "compile-ArchivedMesh", "seconds": 15.848651, "timed_out": false}
+2026-12-14T08:26:05.8582222Z {"exit": 0, "index": 91, "label": "kernel-ArchivedMesh", "seconds": 9.735957, "timed_out": false}
+2026-12-14T08:26:05.8582782Z {"exit": 0, "index": 92, "label": "compile-ConeCovers", "seconds": 3.021402, "timed_out": false}
+2026-12-14T08:26:05.8583323Z {"exit": 0, "index": 93, "label": "kernel-ConeCovers", "seconds": 3.321237, "timed_out": false}
+2026-12-14T08:26:05.8583904Z {"exit": 0, "index": 94, "label": "compile-FaceLayer1Part00", "seconds": 12.796751, "timed_out": false}
+2026-12-14T08:26:05.8584505Z {"exit": 0, "index": 95, "label": "kernel-FaceLayer1Part00", "seconds": 11.13871, "timed_out": false}
+2026-12-14T08:26:05.8585089Z {"exit": 0, "index": 96, "label": "compile-FaceLayer1", "seconds": 2.670709, "timed_out": false}
+2026-12-14T08:26:05.8585628Z {"exit": 0, "index": 97, "label": "kernel-FaceLayer1", "seconds": 3.370275, "timed_out": false}
+2026-12-14T08:26:05.8586199Z {"exit": 0, "index": 98, "label": "compile-FaceLayer2Part00", "seconds": 29.532344, "timed_out": false}
+2026-12-14T08:26:05.8586810Z {"exit": 0, "index": 99, "label": "kernel-FaceLayer2Part00", "seconds": 25.668987, "timed_out": false}
+2026-12-14T08:26:05.8587417Z {"exit": 0, "index": 100, "label": "compile-FaceLayer2Part01", "seconds": 31.584674, "timed_out": false}
+2026-12-14T08:26:05.8588025Z {"exit": 0, "index": 101, "label": "kernel-FaceLayer2Part01", "seconds": 28.174532, "timed_out": false}
+2026-12-14T08:26:05.8588628Z {"exit": 0, "index": 102, "label": "compile-FaceLayer2Part02", "seconds": 33.394953, "timed_out": false}
+2026-12-14T08:26:05.8589233Z {"exit": 0, "index": 103, "label": "kernel-FaceLayer2Part02", "seconds": 30.346982, "timed_out": false}
+2026-12-14T08:26:05.8589838Z {"exit": 0, "index": 104, "label": "compile-FaceLayer2Part03", "seconds": 14.599896, "timed_out": false}
+2026-12-14T08:26:05.8590460Z {"exit": 0, "index": 105, "label": "kernel-FaceLayer2Part03", "seconds": 13.238165, "timed_out": false}
+2026-12-14T08:26:05.8591034Z {"exit": 0, "index": 106, "label": "compile-FaceLayer2", "seconds": 2.518087, "timed_out": false}
+2026-12-14T08:26:05.8591588Z {"exit": 0, "index": 107, "label": "kernel-FaceLayer2", "seconds": 3.220281, "timed_out": false}
+2026-12-14T08:26:05.8592294Z {"exit": 0, "index": 108, "label": "compile-FaceLayer3Part00", "seconds": 30.671593, "timed_out": false}
+2026-12-14T08:26:05.8592912Z {"exit": 0, "index": 109, "label": "kernel-FaceLayer3Part00", "seconds": 27.616185, "timed_out": false}
+2026-12-14T08:26:05.8593524Z {"exit": 0, "index": 110, "label": "compile-FaceLayer3Part01", "seconds": 35.133676, "timed_out": false}
+2026-12-14T08:26:05.8594130Z {"exit": 0, "index": 111, "label": "kernel-FaceLayer3Part01", "seconds": 31.925315, "timed_out": false}
+2026-12-14T08:26:05.8594743Z {"exit": 0, "index": 112, "label": "compile-FaceLayer3Part02", "seconds": 39.496492, "timed_out": false}
+2026-12-14T08:26:05.8595347Z {"exit": 0, "index": 113, "label": "kernel-FaceLayer3Part02", "seconds": 36.339335, "timed_out": false}
+2026-12-14T08:26:05.8595953Z {"exit": 0, "index": 114, "label": "compile-FaceLayer3Part03", "seconds": 38.734663, "timed_out": false}
+2026-12-14T08:26:05.8596688Z {"exit": 0, "index": 115, "label": "kernel-FaceLayer3Part03", "seconds": 34.727865, "timed_out": false}
+2026-12-14T08:26:05.8597288Z {"exit": 0, "index": 116, "label": "compile-FaceLayer3Part04", "seconds": 39.537874, "timed_out": false}
+2026-12-14T08:26:05.8597885Z {"exit": 0, "index": 117, "label": "kernel-FaceLayer3Part04", "seconds": 37.146302, "timed_out": false}
+2026-12-14T08:26:05.8598483Z {"exit": 0, "index": 118, "label": "compile-FaceLayer3Part05", "seconds": 8.33434, "timed_out": false}
+2026-12-14T08:26:05.8599086Z {"exit": 0, "index": 119, "label": "kernel-FaceLayer3Part05", "seconds": 7.929019, "timed_out": false}
+2026-12-14T08:26:05.8599823Z {"exit": 0, "index": 120, "label": "compile-FaceLayer3", "seconds": 2.619714, "timed_out": false}
+2026-12-14T08:26:05.8600414Z {"exit": 0, "index": 121, "label": "kernel-FaceLayer3", "seconds": 3.271365, "timed_out": false}
+2026-12-14T08:26:05.8600998Z {"exit": 0, "index": 122, "label": "compile-FaceLayer4Part00", "seconds": 35.483785, "timed_out": false}
+2026-12-14T08:26:05.8601610Z {"exit": 0, "index": 123, "label": "kernel-FaceLayer4Part00", "seconds": 32.277957, "timed_out": false}
+2026-12-14T08:26:05.8602388Z {"exit": 0, "index": 124, "label": "compile-FaceLayer4Part01", "seconds": 40.889618, "timed_out": false}
+2026-12-14T08:26:05.8602994Z {"exit": 0, "index": 125, "label": "kernel-FaceLayer4Part01", "seconds": 37.232152, "timed_out": false}
+2026-12-14T08:26:05.8603607Z {"exit": 0, "index": 126, "label": "compile-FaceLayer4Part02", "seconds": 45.662925, "timed_out": false}
+2026-12-14T08:26:05.8604214Z {"exit": 0, "index": 127, "label": "kernel-FaceLayer4Part02", "seconds": 40.594953, "timed_out": false}
+2026-12-14T08:26:05.8604814Z {"exit": 0, "index": 128, "label": "compile-FaceLayer4Part03", "seconds": 46.39856, "timed_out": false}
+2026-12-14T08:26:05.8605414Z {"exit": 0, "index": 129, "label": "kernel-FaceLayer4Part03", "seconds": 41.242885, "timed_out": false}
+2026-12-14T08:26:05.8606018Z {"exit": 0, "index": 130, "label": "compile-FaceLayer4Part04", "seconds": 43.051314, "timed_out": false}
+2026-12-14T08:26:05.8606619Z {"exit": 0, "index": 131, "label": "kernel-FaceLayer4Part04", "seconds": 38.939111, "timed_out": false}
+2026-12-14T08:26:05.8607220Z {"exit": 0, "index": 132, "label": "compile-FaceLayer4Part05", "seconds": 32.923642, "timed_out": false}
+2026-12-14T08:26:05.8607825Z {"exit": 0, "index": 133, "label": "kernel-FaceLayer4Part05", "seconds": 29.512702, "timed_out": false}
+2026-12-14T08:26:05.8608400Z {"exit": 0, "index": 134, "label": "compile-FaceLayer4", "seconds": 2.51899, "timed_out": false}
+2026-12-14T08:26:05.8608952Z {"exit": 0, "index": 135, "label": "kernel-FaceLayer4", "seconds": 3.220717, "timed_out": false}
+2026-12-14T08:26:05.8609531Z {"exit": 0, "index": 136, "label": "compile-FaceLayer5Part00", "seconds": 39.893562, "timed_out": false}
+2026-12-14T08:26:05.8610132Z {"exit": 0, "index": 137, "label": "kernel-FaceLayer5Part00", "seconds": 36.03118, "timed_out": false}
+2026-12-14T08:26:05.8610736Z {"exit": 0, "index": 138, "label": "compile-FaceLayer5Part01", "seconds": 48.147042, "timed_out": false}
+2026-12-14T08:26:05.8611330Z {"exit": 0, "index": 139, "label": "kernel-FaceLayer5Part01", "seconds": 45.299421, "timed_out": false}
+2026-12-14T08:26:05.8612082Z {"exit": 0, "index": 140, "label": "compile-FaceLayer5Part02", "seconds": 51.819777, "timed_out": false}
+2026-12-14T08:26:05.8612684Z {"exit": 0, "index": 141, "label": "kernel-FaceLayer5Part02", "seconds": 48.3162, "timed_out": false}
+2026-12-14T08:26:05.8613284Z {"exit": 0, "index": 142, "label": "compile-FaceLayer5Part03", "seconds": 48.310006, "timed_out": false}
+2026-12-14T08:26:05.8613889Z {"exit": 0, "index": 143, "label": "kernel-FaceLayer5Part03", "seconds": 40.754208, "timed_out": false}
+2026-12-14T08:26:05.8614488Z {"exit": 0, "index": 144, "label": "compile-FaceLayer5Part04", "seconds": 12.63975, "timed_out": false}
+2026-12-14T08:26:05.8615086Z {"exit": 0, "index": 145, "label": "kernel-FaceLayer5Part04", "seconds": 12.286073, "timed_out": false}
+2026-12-14T08:26:05.8615802Z {"exit": 0, "index": 146, "label": "compile-FaceLayer5", "seconds": 2.518734, "timed_out": false}
+2026-12-14T08:26:05.8616366Z {"exit": 0, "index": 147, "label": "kernel-FaceLayer5", "seconds": 3.220394, "timed_out": false}
+2026-12-14T08:26:05.8616964Z {"exit": 0, "index": 148, "label": "compile-FaceLayer6Part00", "seconds": 50.659002, "timed_out": false}
+2026-12-14T08:26:05.8617565Z {"exit": 0, "index": 149, "label": "kernel-FaceLayer6Part00", "seconds": 46.347591, "timed_out": false}
+2026-12-14T08:26:05.8618168Z {"exit": 0, "index": 150, "label": "compile-FaceLayer6Part01", "seconds": 51.365433, "timed_out": false}
+2026-12-14T08:26:05.8619005Z {"exit": 0, "index": 151, "label": "kernel-FaceLayer6Part01", "seconds": 46.496856, "timed_out": false}
+2026-12-14T08:26:05.8619617Z {"exit": 0, "index": 152, "label": "compile-FaceLayer6Part02", "seconds": 30.072569, "timed_out": false}
+2026-12-14T08:26:05.8620217Z {"exit": 0, "index": 153, "label": "kernel-FaceLayer6Part02", "seconds": 28.270278, "timed_out": false}
+2026-12-14T08:26:05.8620806Z {"exit": 0, "index": 154, "label": "compile-FaceLayer6", "seconds": 2.519558, "timed_out": false}
+2026-12-14T08:26:05.8621360Z {"exit": 0, "index": 155, "label": "kernel-FaceLayer6", "seconds": 3.31998, "timed_out": false}
+2026-12-14T08:26:05.8622066Z {"exit": 0, "index": 156, "label": "compile-FaceLayer7Part00", "seconds": 54.414938, "timed_out": false}
+2026-12-14T08:26:05.8622675Z {"exit": 0, "index": 157, "label": "kernel-FaceLayer7Part00", "seconds": 55.031537, "timed_out": false}
+2026-12-14T08:26:05.8623292Z {"exit": 0, "index": 158, "label": "compile-FaceLayer7Part01", "seconds": 10.738509, "timed_out": false}
+2026-12-14T08:26:05.8623894Z {"exit": 0, "index": 159, "label": "kernel-FaceLayer7Part01", "seconds": 10.491266, "timed_out": false}
+2026-12-14T08:26:05.8624469Z {"exit": 0, "index": 160, "label": "compile-FaceLayer7", "seconds": 2.720969, "timed_out": false}
+2026-12-14T08:26:05.8625025Z {"exit": 0, "index": 161, "label": "kernel-FaceLayer7", "seconds": 3.423179, "timed_out": false}
+2026-12-14T08:26:05.8625601Z {"exit": 0, "index": 162, "label": "compile-FaceLayer8Part00", "seconds": 25.064311, "timed_out": false}
+2026-12-14T08:26:05.8626201Z {"exit": 0, "index": 163, "label": "kernel-FaceLayer8Part00", "seconds": 23.109832, "timed_out": false}
+2026-12-14T08:26:05.8626778Z {"exit": 0, "index": 164, "label": "compile-FaceLayer8", "seconds": 2.570108, "timed_out": false}
+2026-12-14T08:26:05.8627330Z {"exit": 0, "index": 165, "label": "kernel-FaceLayer8", "seconds": 3.319694, "timed_out": false}
+2026-12-14T08:26:05.8627907Z {"exit": 0, "index": 166, "label": "compile-FaceLayer9Part00", "seconds": 8.130898, "timed_out": false}
+2026-12-14T08:26:05.8628509Z {"exit": 0, "index": 167, "label": "kernel-FaceLayer9Part00", "seconds": 8.131933, "timed_out": false}
+2026-12-14T08:26:05.8629085Z {"exit": 0, "index": 168, "label": "compile-FaceLayer9", "seconds": 2.569664, "timed_out": false}
+2026-12-14T08:26:05.8629636Z {"exit": 0, "index": 169, "label": "kernel-FaceLayer9", "seconds": 3.370649, "timed_out": false}
+2026-12-14T08:26:05.8630184Z {"exit": 1, "index": 170, "label": "compile-RouterFinal", "seconds": 3.02076, "timed_out": false}
+2026-12-14T08:26:05.8636449Z ::stop-commands::***
+2026-12-14T08:26:05.8636768Z FAILED_STDOUT_BEGIN bytes=817
+2026-12-14T08:26:05.8637145Z RouterFinal.lean:69:17: error: Tactic `assumption` failed
+2026-12-14T08:26:05.8637405Z 
+2026-12-14T08:26:05.8637493Z U : Type u_1
+2026-12-14T08:26:05.8637685Z X : Type u_2
+2026-12-14T08:26:05.8637865Z K : Type u_3
+2026-12-14T08:26:05.8638502Z inst✝¹ : DecidableEq U
+2026-12-14T08:26:05.8638778Z inst✝ : Fintype X
+2026-12-14T08:26:05.8639010Z n : ℕ
+2026-12-14T08:26:05.8639224Z vertices : U → X → ℤ
+2026-12-14T08:26:05.8639466Z archived : K → Fin n → U
+2026-12-14T08:26:05.8639754Z mass : ∀ (i : U), ∑ x, vertices i x = 60
+2026-12-14T08:26:05.8640018Z out : List (List U)
+2026-12-14T08:26:05.8640214Z ks : List K
+2026-12-14T08:26:05.8640423Z verified : links archived out ks = true
+2026-12-14T08:26:05.8640977Z w : X → ℝ
+2026-12-14T08:26:05.8641182Z unit : ∑ x, w x = 1
+2026-12-14T08:26:05.8641385Z ids : List U
+2026-12-14T08:26:05.8641600Z hi : ids ∈ out
+2026-12-14T08:26:05.8642145Z cone : Cone X (List.map (fun i => point (vertices i)) ids) w
+2026-12-14T08:26:05.8642479Z k : K
+2026-12-14T08:26:05.8642739Z hk : ∀ u ∈ ids, u ∈ List.ofFn (archived k)
+2026-12-14T08:26:05.8643070Z id : U
+2026-12-14T08:26:05.8643276Z hid : id ∈ ids
+2026-12-14T08:26:05.8643632Z hv : point (vertices id) ∈ List.map (fun i => point (vertices i)) ids
+2026-12-14T08:26:05.8644303Z hy : normalized (point (vertices id)) ∈ List.map normalized (List.map (fun i => point (vertices i)) ids)
+2026-12-14T08:26:05.8644918Z j : Fin n
+2026-12-14T08:26:05.8645115Z hj : archived k j = id
+2026-12-14T08:26:05.8645484Z ⊢ (fun x => ↑(vertices id x) / 60) = normalized (point (vertices id))
+2026-12-14T08:26:05.8645755Z 
+2026-12-14T08:26:05.8645835Z FAILED_STDOUT_END
+2026-12-14T08:26:05.8646058Z FAILED_STDERR_BEGIN bytes=0
+2026-12-14T08:26:05.8646223Z 
+2026-12-14T08:26:05.8646304Z FAILED_STDERR_END
+2026-12-14T08:26:05.8646761Z ::***::
+2026-12-14T08:26:08.4706135Z compiler-version: exit=0 seconds=0.064172
+2026-12-14T08:26:08.4746785Z source-commit: exit=0 seconds=0.003678
+2026-12-14T08:26:08.4787767Z source-tree: exit=0 seconds=0.003578
+2026-12-14T08:26:08.6939634Z source-manifest: exit=0 seconds=0.214283
+2026-12-14T08:26:08.9144700Z source-000: exit=0 seconds=0.214456
+2026-12-14T08:26:09.1316089Z source-001: exit=0 seconds=0.214413
+2026-12-14T08:26:09.3484289Z source-002: exit=0 seconds=0.214472
+2026-12-14T08:26:09.5645512Z source-003: exit=0 seconds=0.214477
+2026-12-14T08:26:09.7834434Z source-004: exit=0 seconds=0.214345
+2026-12-14T08:26:10.0000094Z source-005: exit=0 seconds=0.214441
+2026-12-14T08:26:10.2165339Z source-006: exit=0 seconds=0.214433
+2026-12-14T08:26:10.4332500Z source-007: exit=0 seconds=0.214352
+2026-12-14T08:26:10.6505233Z source-008: exit=0 seconds=0.21437
+2026-12-14T08:26:10.8673591Z source-009: exit=0 seconds=0.214386
+2026-12-14T08:26:11.0844257Z source-010: exit=0 seconds=0.214407
+2026-12-14T08:26:11.3020885Z source-011: exit=0 seconds=0.214451
+2026-12-14T08:26:11.5191192Z source-012: exit=0 seconds=0.214402
+2026-12-14T08:26:11.7357329Z source-013: exit=0 seconds=0.214357
+2026-12-14T08:26:11.9532009Z source-014: exit=0 seconds=0.214394
+2026-12-14T08:26:12.1775016Z source-015: exit=0 seconds=0.214442
+2026-12-14T08:26:12.3943644Z source-016: exit=0 seconds=0.214404
+2026-12-14T08:26:12.6190906Z source-017: exit=0 seconds=0.214376
+2026-12-14T08:26:12.8351125Z source-018: exit=0 seconds=0.21435
+2026-12-14T08:26:13.1112839Z source-019: exit=0 seconds=0.264491
+2026-12-14T08:26:13.3376291Z source-020: exit=0 seconds=0.214385
+2026-12-14T08:26:13.5638102Z source-021: exit=0 seconds=0.214361
+2026-12-14T08:26:13.7844840Z source-022: exit=0 seconds=0.214395
+2026-12-14T08:26:14.0005713Z source-023: exit=0 seconds=0.214397
+2026-12-14T08:26:14.2270480Z source-024: exit=0 seconds=0.214307
+2026-12-14T08:26:14.4536035Z source-025: exit=0 seconds=0.21446
+2026-12-14T08:26:14.6796788Z source-026: exit=0 seconds=0.214297
+2026-12-14T08:26:14.9060873Z source-027: exit=0 seconds=0.214309
+2026-12-14T08:26:15.1325175Z source-028: exit=0 seconds=0.214413
+2026-12-14T08:26:15.3498510Z source-029: exit=0 seconds=0.214267
+2026-12-14T08:26:15.6161416Z source-030: exit=0 seconds=0.264398
+2026-12-14T08:26:15.8926833Z source-031: exit=0 seconds=0.264522
+2026-12-14T08:26:16.2714788Z source-032: exit=0 seconds=0.364865
+2026-12-14T08:26:16.4981762Z source-033: exit=0 seconds=0.214288
+2026-12-14T08:26:16.7246503Z source-034: exit=0 seconds=0.21416
+2026-12-14T08:26:16.9510466Z source-035: exit=0 seconds=0.214326
+2026-12-14T08:26:17.1744127Z source-036: exit=0 seconds=0.214269
+2026-12-14T08:26:17.3905553Z source-037: exit=0 seconds=0.21414
+2026-12-14T08:26:17.6168081Z source-038: exit=0 seconds=0.214354
+2026-12-14T08:26:17.8436406Z source-039: exit=0 seconds=0.214385
+2026-12-14T08:26:18.0705708Z source-040: exit=0 seconds=0.214344
+2026-12-14T08:26:18.2974314Z source-041: exit=0 seconds=0.214544
+2026-12-14T08:26:18.5159450Z source-042: exit=0 seconds=0.214402
+2026-12-14T08:26:18.7322538Z source-043: exit=0 seconds=0.214366
+2026-12-14T08:26:18.9592388Z source-044: exit=0 seconds=0.214382
+2026-12-14T08:26:19.1864167Z source-045: exit=0 seconds=0.214537
+2026-12-14T08:26:19.4085607Z source-046: exit=0 seconds=0.214487
+2026-12-14T08:26:19.6250731Z source-047: exit=0 seconds=0.21444
+2026-12-14T08:26:19.8519956Z source-048: exit=0 seconds=0.214472
+2026-12-14T08:26:20.0700304Z source-049: exit=0 seconds=0.214576
+2026-12-14T08:26:20.2866648Z source-050: exit=0 seconds=0.214389
+2026-12-14T08:26:20.5077095Z source-051: exit=0 seconds=0.214454
+2026-12-14T08:26:20.7245649Z source-052: exit=0 seconds=0.214493
+2026-12-14T08:26:20.9425168Z source-053: exit=0 seconds=0.214507
+2026-12-14T08:26:21.1595339Z source-054: exit=0 seconds=0.214431
+2026-12-14T08:26:21.3768450Z source-055: exit=0 seconds=0.214454
+2026-12-14T08:26:21.5946217Z source-056: exit=0 seconds=0.214386
+2026-12-14T08:26:21.8127838Z source-057: exit=0 seconds=0.214457
+2026-12-14T08:26:22.0312642Z data-000: exit=0 seconds=0.214477
+2026-12-14T08:26:22.2481185Z data-001: exit=0 seconds=0.214392
+2026-12-14T08:26:22.4647280Z data-002: exit=0 seconds=0.214443
+2026-12-14T08:26:22.6815016Z data-003: exit=0 seconds=0.214482
+2026-12-14T08:26:22.8985098Z data-004: exit=0 seconds=0.214468
+2026-12-14T08:26:23.1653273Z data-005: exit=0 seconds=0.264693
+2026-12-14T08:26:23.3817945Z data-006: exit=0 seconds=0.21436
+2026-12-14T08:26:23.5982239Z data-007: exit=0 seconds=0.214423
+2026-12-14T08:26:23.6037457Z control-000: exit=0 seconds=0.003691
+2026-12-14T08:26:23.6092114Z control-001: exit=0 seconds=0.00365
+2026-12-14T08:26:23.6145660Z control-002: exit=0 seconds=0.003581
+2026-12-14T08:26:23.6199261Z control-003: exit=0 seconds=0.003563
+2026-12-14T08:26:23.6253723Z control-004: exit=0 seconds=0.003605
+2026-12-14T08:26:23.6308040Z control-005: exit=0 seconds=0.003588
+2026-12-14T08:26:23.6363619Z control-006: exit=0 seconds=0.003563
+2026-12-14T08:26:23.6418143Z control-007: exit=0 seconds=0.003544
+2026-12-14T08:26:24.9812358Z extra-source-000: exit=0 seconds=0.214521
+2026-12-14T08:26:25.2524993Z extra-source-001: exit=0 seconds=0.264624
+2026-12-14T08:26:25.4700014Z extra-source-002: exit=0 seconds=0.214276
+2026-12-14T08:26:25.6880627Z extra-source-003: exit=0 seconds=0.214232
+2026-12-14T08:26:25.9084204Z extra-source-004: exit=0 seconds=0.21429
+2026-12-14T08:26:26.1264817Z extra-source-005: exit=0 seconds=0.214388
+2026-12-14T08:26:26.3442775Z extra-source-006: exit=0 seconds=0.214305
+2026-12-14T08:26:37.8897224Z compile-MeshFifteen: exit=0 seconds=11.541936
+2026-12-14T08:26:50.3368414Z kernel-MeshFifteen: exit=0 seconds=12.441855
+2026-12-14T08:26:55.1897878Z compile-CoversUnion: exit=0 seconds=4.675457
+2026-12-14T08:27:02.6257283Z kernel-CoversUnion: exit=0 seconds=7.433282
+2026-12-14T08:27:09.4848229Z compile-W160Mask: exit=0 seconds=6.681174
+2026-12-14T08:27:16.9686575Z kernel-W160Mask: exit=0 seconds=7.479986
+2026-12-14T08:27:21.9248091Z compile-SupportLift: exit=0 seconds=4.775423
+2026-12-14T08:27:29.2576232Z kernel-SupportLift: exit=0 seconds=7.329995
+2026-12-14T08:27:34.3097806Z compile-TenSupportHom: exit=0 seconds=4.874446
+2026-12-14T08:27:41.5935846Z kernel-TenSupportHom: exit=0 seconds=7.280945
+2026-12-14T08:27:50.0542431Z compile-TenSupportTable: exit=0 seconds=8.284017
+2026-12-14T08:28:00.9459751Z kernel-TenSupportTable: exit=0 seconds=10.888868
+2026-12-14T08:28:05.9440019Z compile-RouterFinal: exit=0 seconds=4.822971
+2026-12-14T08:28:13.2744755Z kernel-RouterFinal: exit=0 seconds=7.32721
+2026-12-14T08:30:07.0817282Z ##[error]Process completed with exit code 143.
+2026-12-14T08:30:07.0836707Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.
+2026-12-14T08:30:07.2352066Z Cleaning up orphan processes
+2026-12-14T08:30:07.7040887Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
