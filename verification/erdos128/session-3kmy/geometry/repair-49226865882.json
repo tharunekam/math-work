@@ -1,0 +1,64 @@
+{
+  "changes": [
+    {
+      "after": {
+        "bytes": 5122,
+        "git_blob": "9feef5a5211f7ddf6fbac6d2f18fceac0c2fe882",
+        "sha256": "a02bb57d791da9cd808708c384f7d5192bf545276edbe402926fff179151c880"
+      },
+      "before": {
+        "bytes": 5131,
+        "git_blob": "b94edbd3c1a53660f6eb18635acedf577645cf38",
+        "sha256": "d57dda88680b3b04318d990a0ca43ab101640f83898617458b58fe321ba4b23b"
+      },
+      "classification": "OBSERVED_STRICT_UNUSED_SIMP_ARGUMENT",
+      "module": "IntegerNode",
+      "new_line": "    simp [Finset.sum_apply, point, apply_ite]",
+      "old_line": "    simp [Finset.sum_apply, point, apply_ite, mul_ite]",
+      "path": "lemmas/E128Session3kmy/Geometry/IntegerNode.lean",
+      "statement_preservation": "Remove only the unused mul_ite simp argument; no theorem statement, hypothesis, imported module, logical definition or data changes."
+    },
+    {
+      "after": {
+        "bytes": 33549,
+        "git_blob": "2b49638ca971bfa621d2b6ff4637647c10b1c16f",
+        "sha256": "d8610c9e4a169d9439d84bcfa946264217b73ba44ac94e9bfd0c5c35675a140f"
+      },
+      "before": {
+        "bytes": 33535,
+        "git_blob": "7d7c3c29a93480f57f75f6ad212545f30507055d",
+        "sha256": "0d00ed71da4a28654ee1f14af028df30a4c2c8a0e878e5cd0e4ac03e03895bb5"
+      },
+      "classification": "SOURCE_DERIVED_PREEMPTIVE_COMPILATION_REPAIR",
+      "module": "ArchivedMesh",
+      "new_line": "noncomputable def chart (i : U) : X \u2192 \u211d := point (vertices i)",
+      "old_line": "def chart (i : U) : X \u2192 \u211d := point (vertices i)",
+      "path": "lemmas/E128Session3kmy/Geometry/ArchivedMesh.lean",
+      "statement_preservation": "Add exactly the one-word noncomputable annotation because W160SpanIntegers.point is explicitly noncomputable; chart type and body, all generated integer/graph/table data and theorem statements remain unchanged. No ArchivedMesh compiler failure was observed in the initial run."
+    }
+  ],
+  "common_sources_or_objects_changed": false,
+  "generated_provenance": "The immutable emitter and original modules.json remain byte-identical. Forty generated module sources still equal the original manifest; ArchivedMesh has only the recorded one-word noncomputable annotation. Regenerating the original emitter requires applying this documented annotation afterward.",
+  "harness_controls_changed": false,
+  "lean_verdict": null,
+  "next_step": "Root commits these source-only repairs and new manifest bindings, re-freezes the complete commit, and activates a fresh hosted geometry replay.",
+  "observed_failure": {
+    "command_index": 88,
+    "diagnostic": "IntegerNode.lean:36:46: error: This simp argument is unused:\n  mul_ite\n\nHint: Omit it from the simp argument list.\n  [apply] simp [Finset.sum_apply, point, apply_ite]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+    "module": "IntegerNode",
+    "prior_passed_stages": "All eight authenticated common modules passed fresh kernel checks; all five accepted Mesh repair modules passed strict compile and fresh kernel checks. IntegerNode was the first strict compile failure.",
+    "stdout_binding": {
+      "bytes": 248,
+      "git_blob": "f56c603da5cda493130599ff53da44fa7aa200c4",
+      "sha256": "3074dc3a3f3016ba5bb0b01db692eb743db276cd01d5f87c2d983fb89b9acc3f"
+    }
+  },
+  "original_generator_and_manifest_unchanged": true,
+  "original_run_id": 49226865882,
+  "proof_statement_preservation": "Inverse exact-line substitutions reproduce each previous module byte binding. IntegerNode declarations and theorem statements are unchanged. ArchivedMesh.chart keeps the identical type and RHS; all vertices, rows, cellArray, archived indices and proof statements are unchanged.",
+  "registered_stock_verdict": null,
+  "schema_version": 1,
+  "scope": "fin10_geometry_closure_3kmy",
+  "session_id": "sess-20261214-0602-3kmy",
+  "status": "SOURCE_REPAIRS_AWAIT_HOSTED_REPLAY"
+}

@@ -33,7 +33,7 @@ theorem from_all_axes [DecidableEq X] (P : Submodule ℝ (X → ℝ))
     P.sum_mem fun i _ => P.smul_mem (w i) (test i)
   have he : (∑ i, w i • point (fun x => if x=i then (1:ℤ) else 0)) = w := by
     funext x
-    simp [Finset.sum_apply, point, apply_ite, mul_ite]
+    simp [Finset.sum_apply, point, apply_ite]
   exact he ▸ h
 
 theorem internal {n c m : ℕ} (vertex : U → X → ℤ) (rows : H → X → ℤ)

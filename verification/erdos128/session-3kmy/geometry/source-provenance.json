@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "session_id": "sess-20261214-0602-3kmy",
-  "status": "SOURCE_COMPLETE_LEAN_REPLAY_PENDING",
+  "status": "SOURCE_REPAIRED_HOSTED_REPLAY_PENDING",
   "purpose": "Finish the exact original Fin 10 heavy mesh and conditional sparse-half geometry; no registered H2 result is asserted.",
   "counts": {
     "staged_source_modules": 57,
@@ -22,8 +22,14 @@
   "generation": {
     "command": "node verification/erdos128/session-3kmy/geometry/inputs/emit-router.mjs verification/erdos128/session-3kmy/geometry/inputs/polytope.json verification/erdos128/session-3kmy/geometry/inputs/triangulation.json verification/erdos128/session-3kmy/geometry/inputs/certificate.json verification/erdos128/session-3kmy/geometry/inputs/span-data.json lemmas/E128Session3kmy/Geometry",
     "manifest_matches_original_frozen_geometry_manifest": true,
-    "all_41_generated_source_sha256_match": true,
-    "original_generated_bytes": 1051933
+    "original_generated_bytes": 1051933,
+    "all_41_generated_source_sha256_matched_at_initial_generation": true,
+    "current_generated_source_deviation": {
+      "module": "ArchivedMesh",
+      "exact_change": "def chart \u2192 noncomputable def chart",
+      "other_generated_sources_unchanged": 40,
+      "original_emitter_and_modules_manifest_unchanged": true
+    }
   },
   "compile_order": [
     "Interpolation",
@@ -313,5 +319,19 @@
     "8 staged common source identities match authenticated selected source artifact",
     "local import closure topologically sorted"
   ],
-  "lean_status": "No local Lean elaboration or kernel run was performed for this continuation. Hosted immutable-source replay is required."
+  "lean_status": "Initial hosted run49226865882 passed eight unchanged common fresh kernels and five Mesh strict compile/kernel pairs, then failed IntegerNode strict unusedSimpArgs. The two recorded source repairs have not yet been replayed; no full geometry acceptance is claimed.",
+  "source_repairs": [
+    {
+      "review_path": "verification/erdos128/session-3kmy/geometry/repair-49226865882.json",
+      "review_binding": {
+        "bytes": 3947,
+        "sha256": "b6daa2fd93135b60d13f56c0321e0b80c7b4c6221ee8fd7d5857523bbc7244b8",
+        "git_blob": "e81091092310ddbb2c81385b727d58456365f3c0"
+      },
+      "modules": [
+        "IntegerNode",
+        "ArchivedMesh"
+      ]
+    }
+  ]
 }
