@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="ab4b18e658a2f878b07773ed92a4673413cd1a7a"
+BASE="e825eaaae43609bf7a70cee460017d2d4a637d58"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261214-c104-core0-92/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261214-support-screen-93/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261214-support-screen-93"
+RUN="mo316208-cap-auto-20261214-neutral-degree-screen-94"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -86,11 +86,12 @@ def guard(ops,legacy,now,claim):
         if not any(w["id"]==49242699758 and w["head_sha"]=="c99b65635e5afcddaad123a4b6a879347b62bdff" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 90 terminal evidence changed")
         if not any(w["id"]==49252285322 and w["head_sha"]=="4fd1f719e30501e73e2081f39c89e70254f44aca" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 91 terminal evidence changed")
         if not any(w["id"]==49263292249 and w["head_sha"]=="f60c8d83867339aac532cca7a25d0761f34c38e6" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 92 terminal evidence changed")
+        if not any(w["id"]==49274302081 and w["head_sha"]=="25f990eb2680a137c4883e6b10de4bdd9e7d04d0" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 93 terminal evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=92 or record["run_id"]!="mo316208-cap-auto-20261214-c104-core0-92" or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=93 or record["run_id"]!="mo316208-cap-auto-20261214-support-screen-93" or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -626,7 +627,8 @@ with tempfile.TemporaryDirectory() as work:
         assert sha((prior/"guarded-runner.py").read_bytes())==record["source_sha256"]
     assert record["nonempty_rows"]==23863 and record["leaves"]==0
     assert sha((prior/"complete-neutral-rows.json").read_bytes())==record["complete_catalogue_sha256"]
-    fresh_widths={72,108,116}
+    # C108 and C116 were support-screened, but never built or solved. This is a new exact neutral-degree relaxation.
+    fresh_widths={108,116}
     actual_receipts=0
     for rel,hsh in deps.items():
         p=research/rel
@@ -637,7 +639,7 @@ with tempfile.TemporaryDirectory() as work:
             for rec in objects(json.loads(raw)):
                 assert not any(str(rec.get(k)) in {str(C) for C in fresh_widths} for k in ("C","width")), ("historical geometry overlap",rel,rec.get("C"),rec.get("width"))
                 assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-    assert actual_receipts==294, ("Receipt census changed",actual_receipts)
+    assert actual_receipts==296, ("Receipt census changed",actual_receipts)
     # Reproduce the successful read-only census at the identical immutable head.
     import collections
     old_history=git(research,"log","--reverse","--format=%H %s","--name-status","f17518687fe76be12f8fdac5279572f541abf5ce..accf66b5e9dae5e7c320974d7a2a0406d0aef3f1").stdout
@@ -649,7 +651,8 @@ with tempfile.TemporaryDirectory() as work:
     assert git(research,"rev-parse","409e1b81fd11fd80b09f0106edcaa9369521d714^").stdout.strip()=="fea4920353100c7142c2b4cc5c78079bf4abef05"
     assert git(research,"rev-parse","b1176ef8e7acea7fed6ea407247ea660078e06ce^").stdout.strip()=="409e1b81fd11fd80b09f0106edcaa9369521d714"
     assert git(research,"rev-parse","c131aa11820aac3e9c75105a4157ad4a22e2f52c^").stdout.strip()=="b1176ef8e7acea7fed6ea407247ea660078e06ce"
-    assert git(research,"rev-parse",BASE+"^").stdout.strip()=="c131aa11820aac3e9c75105a4157ad4a22e2f52c"
+    assert git(research,"rev-parse","ab4b18e658a2f878b07773ed92a4673413cd1a7a^").stdout.strip()=="c131aa11820aac3e9c75105a4157ad4a22e2f52c"
+    assert git(research,"rev-parse",BASE+"^").stdout.strip()=="ab4b18e658a2f878b07773ed92a4673413cd1a7a"
     latest85=root/"cap-search"/"successor-20261214-c92-85"
     for rel,h in json.loads((latest85/"MANIFEST.json").read_text()).items():
         raw=(research/rel).read_bytes()
@@ -780,6 +783,28 @@ with tempfile.TemporaryDirectory() as work:
     prior={r["path"]:r for r in prior_rows}
     assert len(prior)==292
     assert [dict(r,prior_match=prior91[r["path"]]["prior_match"]) for r in prior_rows if r["path"] in prior91]==prior_rows91
+    latest93=root/"cap-search"/"successor-20261214-support-screen-93"
+    for rel,h in json.loads((latest93/"MANIFEST.json").read_text()).items():
+        raw=(research/rel).read_bytes()
+        assert sha(raw)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
+    for rel,h in json.loads((latest93/"frozen-inputs.json").read_text()).items():
+        assert deps.get(rel)==h, ("Generation 93 frozen input changed",rel)
+    prev93=json.loads((latest93/"unfixed-C72-core0.receipt.json").read_text())
+    assert json.loads((latest93/"results.json").read_text())==[prev93]
+    assert (prev93["C"],prev93["shift"],prev93["sink"],prev93["core_id"],prev93["status"])==(72,4,14,0,"INFEASIBLE")
+    assert not prev93["exact_upper_verified"] and not prev93["cap_full_replay"] and not prev93["formal_exclusion"]
+    assert sha((latest93/"guarded-runner.py").read_bytes())==prev93["source_sha256"]=="9b164efd2ef2082e79f0d32183da2a9afbb91d2afc2bb578218ec4f0c6fb48bb"
+    assert sha((latest93/"unfixed-C72-core0.pb").read_bytes())==prev93["model_sha256"]=="353bc9d7c7783bfac96f57f075d402f21faf23571da1bbf9afd04f4177fc9d41"
+    assert sha((latest93/"unfixed-C72-core0.model.json").read_bytes())==prev93["model_description_sha256"]
+    prior_screen=json.loads((latest93/"geometry-screen.json").read_text())
+    assert sha((latest93/"geometry-screen.json").read_bytes())==prev93["geometry_screen_sha256"]
+    assert prior_screen["chosen"]==[dict(C=72,shift=4,sink=14,core_id=0)]
+    assert [(q["C"],q["core_id"],q["retained_arcs"]) for q in prior_screen["screened"]]==[(72,0,985),(108,3,3367),(116,5,3980)]
+    prior_rows92=prior_rows;prior92=prior
+    prior_rows=json.loads((latest93/"receipt-reconciliation.json").read_text())["rows"]
+    prior={r["path"]:r for r in prior_rows}
+    assert len(prior)==294
+    assert [dict(r,prior_match=prior92[r["path"]]["prior_match"]) for r in prior_rows if r["path"] in prior92]==prior_rows92
     receipt_rows=[]; review=[]; unresolved=[]
     for p in sorted(root.rglob("*")):
         if not p.is_file():continue
@@ -802,7 +827,7 @@ with tempfile.TemporaryDirectory() as work:
         if rel.removeprefix(DIR).startswith(("allowed-upper/","cap-review/","triage-upper/","cap-search/","cap-prefix-review/")) and rel.endswith((".md",".py",".cpp",".lean",".json",".jsonl",".txt")):
             raw=p.read_bytes(); review.append((rel,sha(raw)))
     receipt_rows.sort(key=lambda r:r["path"]);review.sort()
-    assert len(receipt_rows)==294 and sum(r["prior_match"] for r in receipt_rows)==292
+    assert len(receipt_rows)==296 and sum(r["prior_match"] for r in receipt_rows)==294
     old_receipts=[dict(r,prior_match=prior[r["path"]]["prior_match"]) for r in receipt_rows if r["path"] in prior]
     assert old_receipts==prior_rows
     old_receipts90=[dict(r,prior_match=prior90[r["path"]]["prior_match"]) for r in receipt_rows if r["path"] in prior90]
@@ -818,7 +843,9 @@ with tempfile.TemporaryDirectory() as work:
     old_receipts85=[dict(r,prior_match=prior85[r["path"]]["prior_match"]) for r in receipt_rows if r["path"] in prior85]
     assert old_receipts85==prior_rows85
     assert sha(json.dumps(old_receipts85,sort_keys=True).encode())=="a7bf5294c38aea616a9976f572bbf0fe334f1e36db53ebc36228a29bff703b41"
-    review92=[r for r in review if not r[0].startswith(DIR+"cap-search/successor-20261214-c104-core0-92/")]
+    review93=[r for r in review if not r[0].startswith(DIR+"cap-search/successor-20261214-support-screen-93/")]
+    assert len(review93)==3165 and len(review)>len(review93)
+    review92=[r for r in review93 if not r[0].startswith(DIR+"cap-search/successor-20261214-c104-core0-92/")]
     assert len(review92)==3115 and len(review)>len(review92)
     review91=[r for r in review92 if not r[0].startswith(DIR+"cap-search/successor-20261214-c102-core1-91/")]
     assert len(review91)==3065
@@ -835,7 +862,7 @@ with tempfile.TemporaryDirectory() as work:
     old_review=[r for r in review86 if not r[0].startswith(DIR+"cap-search/successor-20261214-c92-85/")]
     assert len(old_review)==2767 and sha(json.dumps(old_review,sort_keys=True).encode())=="5582a3fd617db6524359517862beda764bf6d8e2cb614c0304cec97c9f0e223a"
     assert len(review)>len(old_review)
-    assert {r["path"] for r in receipt_rows if not r["prior_match"]}=={DIR+"cap-search/successor-20261214-c104-core0-92/results.json",DIR+"cap-search/successor-20261214-c104-core0-92/unfixed-C104-core0.receipt.json"}
+    assert {r["path"] for r in receipt_rows if not r["prior_match"]}=={DIR+"cap-search/successor-20261214-support-screen-93/results.json",DIR+"cap-search/successor-20261214-support-screen-93/unfixed-C72-core0.receipt.json"}
     assert len(unresolved)==7
     latest_receipt=json.loads((latest/"unfixed-C96-core5-filtered-rank.receipt.json").read_text())
     latest_result=json.loads((latest/"results.json").read_text())
@@ -849,7 +876,7 @@ with tempfile.TemporaryDirectory() as work:
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261214-support-screen-93"
+        out=root/"cap-search"/"successor-20261214-neutral-degree-screen-94"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -2490,21 +2517,23 @@ with tempfile.TemporaryDirectory() as work:
             return dict(diverse_window_tests=windowtests,diverse_window_feasible_covers=windowcovers,row_matching_tests=newtests,row_matching_negative=newneg,row_matching_positive=newpos,row_matching_dead=newdead,whole_row_tests=rowtests,whole_row_negative=rowneg,whole_row_positive=rowpos,whole_row_dead=rowdead,cases=cases,feasible_covers=covers,negative_cuts=neg,positive_implications=pos,unary=dead_count,closure_negative=clneg,closure_positive=clpos,closure_unary=cldead,implication_fixture_covers=fixture_covers,forward_chain_fixture=True,absent_consequent_fixture=True,forced_cycle_fixture=True,contradictory_slot_fixture=True)
         propagation_controls=conditional_propagation_controls()
         (out/"conditional-propagation-controls.json").write_text(json.dumps(propagation_controls,indent=2)+"\n")
-        # Screen disjoint geometries before spending a single solver budget.
-        # A perfect degree matching is only a necessary relaxation.
-        portfolio=[dict(C=72,shift=4,sink=14,core_id=0),
-                   dict(C=108,shift=14,sink=24,core_id=3),
+        # Stronger necessary relaxation: exact pole neutrality and degree cover,
+        # with reviewed complete-row Hall filtering and no physical circuit.
+        # A degree cover may contain cycles. Only verified covers are hints.
+        # Let d=b-a. LCM scaling is exact: sum(L/d*x)=0 iff sum(x/d)=0.
+        # No catalogue truncation: missing catalogues use direct integer or carry rows.
+        portfolio=[dict(C=108,shift=14,sink=24,core_id=3),
                    dict(C=116,shift=20,sink=30,core_id=5)]
         assert {x["C"] for x in portfolio}==fresh_widths
-        screened=[];screen_by_geom={}
-        baseline=fractions.Fraction(prev92["retained_arcs"],prev92["residual_slots"]//2)
-        assert baseline==fractions.Fraction(3202,85)
+        screened=[];screen_by_geom={};screen_hints={}
+        prior_by_geom={q["C"]:q for q in prior_screen["screened"]}
         for g in portfolio:
             renew_if_due()
             oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
             assert head(BRANCH)==BASE
             w,sh,si,co=(g[k] for k in ("C","shift","sink","core_id"))
-            entry=dict(**g,formal_exclusion=False,exact_upper_verified=False,cap_full_replay=False)
+            entry=dict(**g,solver="Exact neutral degree cover relaxation with Hall-filtered pole channels",formal_exclusion=False,exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,source_sha256=sha(pathlib.Path(__file__).read_bytes()),eligible_neutral_degree_cover=False)
+            screen_dest=out/f"screen-C{w}-core{co}"
             try:
                 comp0,nc0,starts0,ends0,outs0,ins0=native.phys.free_chains(w,sh,si,co)
                 n0=len(outs0);assert n0==len(ins0)==w-19 and nc0==n0+5
@@ -2512,25 +2541,91 @@ with tempfile.TemporaryDirectory() as work:
                 raw0=[(a,b) for a in rt0 for b in rh0 if a!=b and comp0[a]!=comp0[b]]
                 a0,p0=prune(raw0);a0,m0=modular_prune(a0)
                 assert len(a0)==len(set(a0)) and set(a0)<=set(raw0)
-                ti0={a:j for j,a in enumerate(rt0)};hi0={b:j for j,b in enumerate(rh0)}
-                graph0=np.zeros((n0,n0),dtype=bool)
-                for a,b in a0:graph0[ti0[a],hi0[b]]=True
-                match=has_matching(graph0,list(range(n0)),list(range(n0)))
-                ratio=fractions.Fraction(len(a0),n0)
-                trace=out/f"screen-C{w}-core{co}.json"
+                prior0=prior_by_geom[w]
+                trace=screen_dest.with_suffix(".json")
                 trace.write_text(json.dumps(dict(geometry=g,initial_arcs=len(raw0),retained_arcs=a0,eliminations=p0,modular_eliminations=m0),separators=(",",":"))+"\n")
-                entry.update(status="SCREENED",slots=n0,components=nc0,initial_arcs=len(raw0),retained_arcs=len(a0),minimum_shore_degree=int(min(graph0.sum(axis=0).min(),graph0.sum(axis=1).min())),perfect_matching_relaxation=match,arcs_per_slot=str(ratio),strict_support_advantage=bool(match and ratio<baseline),pruning_trace_sha256=sha(trace.read_bytes()),retained_sha256=sha(json.dumps(a0,separators=(",",":")).encode()))
+                ah=sha(json.dumps(a0,separators=(",",":")).encode())
+                assert ah==prior0["retained_sha256"] and sha(trace.read_bytes())==prior0["pruning_trace_sha256"]
+                entry.update(slots=n0,components=nc0,initial_arcs=len(raw0),retained_arcs=len(a0),retained_sha256=ah,pruning_trace_sha256=sha(trace.read_bytes()))
+                poles0=collections.defaultdict(list)
+                for i,(a,b) in enumerate(a0):poles0[a+b].append(i)
+                cats0,rejected0,audit0=hall_catalogues(a0,poles0,rt0,rh0,comp0)
+                hall0=screen_dest.with_suffix(".hall.json")
+                hall0.write_text(json.dumps(dict(audit=audit0,cycle_rejected=rejected0,catalogues=cats0),separators=(",",":"))+"\n")
+                rm=cp.CpModel();rv=[rm.new_bool_var(f"e{i}") for i in range(len(a0))]
+                os0=collections.defaultdict(list);is0=collections.defaultdict(list)
+                for i,(a,b) in enumerate(a0):os0[a].append(rv[i]);is0[b].append(rv[i])
+                for a in rt0:rm.add_exactly_one(os0[a])
+                for b in rh0:rm.add_exactly_one(is0[b])
+                # Reverse physical arcs cannot both occur in a valid cap.
+                lookup0={e:i for i,e in enumerate(a0)}
+                for i,(a,b) in enumerate(a0):
+                    if a<b and (b,a) in lookup0:rm.add(rv[i]+rv[lookup0[b,a]]<=1)
+                channels0=0;fallback0=0
+                for S,ix in sorted(poles0.items()):
+                    L=math.lcm(*(abs(a0[i][1]-a0[i][0]) for i in ix))
+                    weights=[L//(a0[i][1]-a0[i][0]) for i in ix]
+                    rows=cats0[S]
+                    if rows is not None:
+                        weight=dict(zip(ix,weights))
+                        assert all(sum(weight[i] for i in row)==0 for row in rows)
+                        yy=[rm.new_bool_var(f"row{S}_{j}") for j in range(len(rows))]
+                        rm.add_exactly_one(yy)
+                        supports=collections.defaultdict(list)
+                        for row,y in zip(rows,yy):
+                            for i in row:supports[i].append(y)
+                        for i in ix:rm.add(rv[i]==sum(supports[i]))
+                        channels0+=1
+                    else:
+                        fallback0+=1
+                        if sum(map(abs,weights))<=2**50:
+                            rm.add(sum(rv[i]*q for i,q in zip(ix,weights))==0)
+                        else:
+                            k=n_digits(weights);ds=[digits(q,k) for q in weights]
+                            assert all(sum(v*base_digit**j for j,v in enumerate(d))==q for q,d in zip(weights,ds))
+                            carry=[0]+[rm.new_int_var(-n0,n0,f"c{S}_{j}") for j in range(1,k)]+[0]
+                            for j in range(k):rm.add(sum(ds[h][j]*rv[i] for h,i in enumerate(ix))+carry[j]==base_digit*carry[j+1])
+                    renew_if_due()
+                assert not rm.validate(),rm.validate()
+                pb0=screen_dest.with_suffix(".relax.pb")
+                assert rm.export_to_file(str(pb0))
+                entry.update(model_sha256=sha(pb0.read_bytes()),hall_sha256=sha(hall0.read_bytes()),channel_poles=channels0,fallback_poles=fallback0,model_variables=len(rm.proto.variables),model_constraints=len(rm.proto.constraints))
+                assert entry["model_sha256"] not in prior_model_hashes
+                renew_if_due()
+                rs=cp.CpSolver()
+                rs.parameters.max_time_in_seconds=60
+                rs.parameters.num_search_workers=4
+                rs.parameters.random_seed=316208+w*10+co
+                status0=rs.solve(rm)
+                assert status0!=cp.MODEL_INVALID,rs.solution_info()
+                entry.update(status=rs.status_name(status0),solver_seconds=rs.wall_time,branches=rs.num_branches,conflicts=rs.num_conflicts,solver_response=rs.response_stats())
+                if status0 in (cp.OPTIMAL,cp.FEASIBLE):
+                    ids=[i for i,v in enumerate(rv) if rs.value(v)]
+                    edges=[a0[i] for i in ids]
+                    assert collections.Counter(a for a,b in edges)==collections.Counter(rt0)
+                    assert collections.Counter(b for a,b in edges)==collections.Counter(rh0)
+                    charge=collections.defaultdict(fractions.Fraction)
+                    for a,b in edges:charge[a+b]+=fractions.Fraction(1,b-a)
+                    assert all(v==0 for v in charge.values())
+                    isforest=forest_ok([(comp0[a],comp0[b]) for a,b in edges])
+                    cand=screen_dest.with_suffix(".degree-cover.json")
+                    cand.write_text(json.dumps(dict(geometry=g,selected=edges,acyclic=isforest),indent=2)+"\n")
+                    entry.update(eligible_neutral_degree_cover=True,neutral_degree_cover_verified=True,acyclic_relaxed_cover=isforest,degree_cover_sha256=sha(cand.read_bytes()))
+                    screen_hints[(w,sh,si,co)]=set(edges)
             except Exception as exc:
-                entry.update(status="SCREEN_ERROR",error=type(exc).__name__+": "+str(exc),strict_support_advantage=False)
+                entry.update(status="SCREEN_ERROR",error=type(exc).__name__+": "+str(exc),eligible_neutral_degree_cover=False)
+                screen_dest.with_suffix(".exception.txt").write_text(traceback.format_exc())
+            screen_dest.with_suffix(".relax.receipt.json").write_text(json.dumps(entry,indent=2)+"\n")
             screened.append(entry)
             screen_by_geom[(w,sh,si,co)]=entry
-        eligible=[q for q in screened if q["strict_support_advantage"]]
-        eligible.sort(key=lambda q:(fractions.Fraction(q["arcs_per_slot"]),q["retained_arcs"],q["C"]))
+            if entry.get("acyclic_relaxed_cover"):break
+        eligible=[q for q in screened if q["eligible_neutral_degree_cover"]]
+        eligible.sort(key=lambda q:(not q["acyclic_relaxed_cover"],fractions.Fraction(q["retained_arcs"],q["slots"]),q["C"]))
         chosen=[{k:eligible[0][k] for k in ("C","shift","sink","core_id")}] if eligible else []
         screen_file=out/"geometry-screen.json"
-        screen_file.write_text(json.dumps(dict(baseline=dict(C=104,core_id=0,arcs_per_slot=str(baseline)),screened=screened,chosen=chosen,criterion="perfect degree matching after exact support filtering and lower retained arcs per residual slot than C104; choose minimum exact ratio"),indent=2)+"\n")
+        screen_file.write_text(json.dumps(dict(screened=screened,chosen=chosen,criterion="exact rational-neutral degree cover with reviewed Hall row filtering; prefer acyclic covers, otherwise use verified cover as a soft hint in full physical circuit"),indent=2)+"\n")
         print("GEOMETRY_SCREEN="+json.dumps(dict(screened=screened,chosen=chosen)),flush=True)
-        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in last44],chosen=chosen,unfixed=True,geometry_screen_sha256=sha(screen_file.read_bytes()),new_constraints="At most one untested width selected by exact support density and degree matching; no formal exclusion."),indent=2)+"\n")
+        (out/"domains.json").write_text(json.dumps(dict(chosen=chosen,unfixed=True,geometry_screen_sha256=sha(screen_file.read_bytes()),new_constraints="New exact neutral degree screen for previously unsolved geometries; no formal exclusion."),indent=2)+"\n")
         results=[];begin=monotonic()
         for x in chosen:
             renew_if_due()
@@ -2546,7 +2641,7 @@ with tempfile.TemporaryDirectory() as work:
                 comp,nc,starts,ends,outs,ins=native.phys.free_chains(C,s,z,core)
                 n=len(outs);assert len(ins)==n and nc==n+5
                 screened_record=screen_by_geom[(C,s,z,core)]
-                assert screened_record["strict_support_advantage"] and (n,nc)==(screened_record["slots"],screened_record["components"]), "Screened geometry check mismatch"
+                assert screened_record["eligible_neutral_degree_cover"] and (n,nc)==(screened_record["slots"],screened_record["components"]), "Screened geometry check mismatch"
                 fixed=[]
                 flat,contracted,roots=replay(fixed)
                 rt=sorted(outs);rh=sorted(ins)
@@ -2560,8 +2655,32 @@ with tempfile.TemporaryDirectory() as work:
                 pruning=dest.with_suffix(".pruning.json")
                 pruning.write_text(json.dumps(dict(initial_arcs=len(raw_arcs),retained_arcs=len(arcs),eliminations=removed,modular_eliminations=modular_removed),separators=(",",":"))+"\n")
                 info.update(initial_arcs=len(raw_arcs),retained_arcs=len(arcs),eliminated_spans=len(removed),modular_eliminated_arcs=sum(len(r["removed"]) for r in modular_removed),pruning_sha256=sha(pruning.read_bytes()))
+                hint=screen_hints[(C,s,z,core)]
+                assert hint<=set(arcs)
+                if screened_record["acyclic_relaxed_cover"]:
+                    # Acyclic neutral degree cover is a candidate, not yet a checked physical cap.
+                    by=collections.defaultdict(list)
+                    for a,b in sorted(hint):by[a+b].append((a,b))
+                    all_edges,_components,_roots=replay(fixed+sorted(by.items()))
+                    assert len(all_edges)==n
+                    assert collections.Counter(a for a,b in all_edges)==collections.Counter(outs)
+                    assert collections.Counter(b for a,b in all_edges)==collections.Counter(ins)
+                    info["exact_residual_forest_verified"]=True
+                    info["status"]="EXACT_SCREEN_FOREST"
+                    stage="physical_and_48_path_replay"
+                    native.phys.save_incumbent(info,dest,all_edges)
+                    if info["cap_full_replay"]:
+                        q=subprocess.run([sys.executable,str(root/"cap-prefix-review/export_mixed_q.py"),str(dest.with_suffix(".replay.json")),"--out",str(out/"mo-316208.lean")],cwd=root,env=env,capture_output=True,text=True,timeout=50)
+                        (out/"export.stdout").write_text(q.stdout);(out/"export.stderr").write_text(q.stderr)
+                        info["export_exit"]=q.returncode
+                    info["seconds"]=monotonic()-t0
+                    results.append(info)
+                    dest.with_suffix(".receipt.json").write_text(json.dumps(info,indent=2)+"\n")
+                    break
                 model=cp.CpModel()
                 vs=[model.new_bool_var(f"e{i}") for i in range(len(arcs))]
+                for i,e in enumerate(arcs):model.add_hint(vs[i],int(e in hint))
+                info["degree_cover_hint_sha256"]=screened_record["degree_cover_sha256"]
                 outgoing=collections.defaultdict(list);incoming=collections.defaultdict(list);poles=collections.defaultdict(list)
                 for i,(a,b) in enumerate(arcs):
                     outgoing[a].append(vs[i]);incoming[b].append(vs[i]);poles[a+b].append(i)
@@ -2949,13 +3068,14 @@ with tempfile.TemporaryDirectory() as work:
             dest.with_suffix(".receipt.json").write_text(json.dumps(info,indent=2)+"\n")
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
+        if not results:results=list(screened)
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_new_geometry_results"]="cap-search/successor-20261214-support-screen-93/results.json"
-        state["latest_geometry_screen"]="cap-search/successor-20261214-support-screen-93/geometry-screen.json"
+        state["latest_new_geometry_results"]="cap-search/successor-20261214-neutral-degree-screen-94/results.json"
+        state["latest_geometry_screen"]="cap-search/successor-20261214-neutral-degree-screen-94/geometry-screen.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]=("Verify actual exported proof with current unmodified lint and official checker; obtain independent same-bytes review, then hand off to established publisher." if any(r["cap_full_replay"] for r in results) else "An exact upper cap requires actual lower witnesses, all48 complete replays and Q orbit checks." if state["upper_cap_found"] else "Review the exact support screen and any actual candidate receipt. Do not repeat screened or solved domains without a changed method. Diagnostic statuses are not formal exclusions.")
+        state["next"]=("Verify actual exported proof with current unmodified lint and official checker; obtain independent same-bytes review, then hand off to established publisher." if any(r["cap_full_replay"] for r in results) else "An exact upper cap requires actual lower witnesses, all48 complete replays and Q orbit checks." if state["upper_cap_found"] else "Review the exact neutral-degree relaxation receipts and any actual candidate; if neither geometry yields a cover, prefer a different exact catalogue decomposition over repeated density-only screening. Diagnostic statuses are not formal exclusions.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Support-screened exact physical cap geometry portfolio\n\nGeneration 92 C104/core0 returned UNKNOWN after 240.053955276 seconds, 607667 branches, 5594 conflicts, 3202 retained arcs and 161 poles. Both actual receipts agree, workflow 49263292249 succeeded, and operations revision 6915 records its released checkpoint ab4b18e658a2f878b07773ed92a4673413cd1a7a. All 292 earlier reconciled receipt blob hashes match the immutable tree. Preflight re-reads all 294 actual receipts and checks frozen inputs and incomplete geometry provenance before claim. Screen disjoint C72/core0/shift4/sink14, C108/core3/shift14/sink24 and C116/core5/shift20/sink30 with the same reviewed exact p-adic and modular filters. A perfect degree matching is a necessary relaxation, not a cap certificate. Only matching-viable geometries with fewer retained arcs per slot than C104 (3202/85) are eligible. Choose minimum exact ratio and run at most one 240-second complete physical circuit candidate model. Preserve all traces. This ordering heuristic does not prove existence or a new formal exclusion. Positive caps require independent rational replay, all48 full permutations and Q orbit checks, current official Lean verification and independent same-bytes review.\n\n"+json.dumps(dict(screened=screened,chosen=chosen,forest_controls=forest_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Exact neutral-degree screening before physical cap search\n\nGeneration 93 completed C72/core0 with diagnostic INFEASIBLE (0.00868758 solver seconds, 985 retained arcs, 97 poles), without a cap or formal exclusion. Its two candidate receipts agree and released checkpoint is e825eaaae43609bf7a70cee460017d2d4a637d58. All 294 previous receipt hashes matched its immutable tree. Preflight reads all 296 actual receipts, verifies frozen sources, and checks the earlier screened but unsolved C108/core3 and C116/core5. Unlike density-only screening, require an exact neutral degree cover using complete pole row channels or exact direct integer/carry equations and reviewed Hall filtering. A cover is checked independently by Fraction arithmetic and exact degrees, then tested for a physical forest. Acyclic candidates receive the unchanged physical and 48-case replay, and cyclic covers provide only soft hints to at most one complete 240-second circuit search. Each relaxation has a 60-second budget. UNKNOWN and diagnostic INFEASIBLE do not establish exclusions.\n\n"+json.dumps(dict(screened=screened,chosen=chosen,forest_controls=forest_controls,controls=propagation_controls,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -2977,7 +3097,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Screen disjoint geometries by exact support and search one eligible cap")
+        git(research,"commit","-q","-m","Screen unsolved geometries by exact neutral degree covers and replay or search physical cap")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
