@@ -5,7 +5,8 @@ import Mathlib.Tactic.FinCases
 
 /-!
 The exact first literal-core donor interface and its four-element symmetry.
-Session sess-20261214-0603-1a4f. The required original donor definitions are
+Session sess-20261214-0603-1a4f; proof-body repair sess-20261214-0605-46fb.
+The required original donor definitions are
 extracted unchanged from W9061604 source cab699ae1168696a0bef6ff3be234429737df6b2.
 The original D0 partition and orientation are due to W9061605/W9061604.
 Only a concrete integer CheckTree proof remains as a parameter below.
@@ -60,7 +61,7 @@ theorem lin_indicator (a : X → Bool) (w : W) :
   unfold lin indicator selectedMass
   apply Finset.sum_congr rfl
   intro i _
-  cases h : a i <;> simp [h]
+  cases a i <;> simp
 
 theorem lin_basis_sub (i j : X) (w : W) :
     lin (fun k => basis i k - basis j k) w = w i - w j := by
@@ -196,32 +197,32 @@ theorem exists_orientation (w : W) : ∃ k : Fin 4,
   · rcases le_total (w 11) (w 9) with h2 | h2
     · rcases le_total (w 9) (w 12) with h3 | h3
       · refine ⟨3, ?_⟩
-        norm_num [perm]
+        change w 11 ≤ w 12 ∧ w 9 ≤ w 12 ∧ w 8 ≤ w 12
         exact ⟨by linarith, by linarith, by linarith⟩
       · refine ⟨2, ?_⟩
-        norm_num [perm]
+        change w 8 ≤ w 9 ∧ w 12 ≤ w 9 ∧ w 11 ≤ w 9
         exact ⟨by linarith, by linarith, by linarith⟩
     · rcases le_total (w 11) (w 12) with h3 | h3
       · refine ⟨3, ?_⟩
-        norm_num [perm]
+        change w 11 ≤ w 12 ∧ w 9 ≤ w 12 ∧ w 8 ≤ w 12
         exact ⟨by linarith, by linarith, by linarith⟩
       · refine ⟨1, ?_⟩
-        norm_num [perm]
+        change w 12 ≤ w 11 ∧ w 8 ≤ w 11 ∧ w 9 ≤ w 11
         exact ⟨by linarith, by linarith, by linarith⟩
   · rcases le_total (w 8) (w 9) with h2 | h2
     · rcases le_total (w 9) (w 12) with h3 | h3
       · refine ⟨3, ?_⟩
-        norm_num [perm]
+        change w 11 ≤ w 12 ∧ w 9 ≤ w 12 ∧ w 8 ≤ w 12
         exact ⟨by linarith, by linarith, by linarith⟩
       · refine ⟨2, ?_⟩
-        norm_num [perm]
+        change w 8 ≤ w 9 ∧ w 12 ≤ w 9 ∧ w 11 ≤ w 9
         exact ⟨by linarith, by linarith, by linarith⟩
     · rcases le_total (w 8) (w 12) with h3 | h3
       · refine ⟨3, ?_⟩
-        norm_num [perm]
+        change w 11 ≤ w 12 ∧ w 9 ≤ w 12 ∧ w 8 ≤ w 12
         exact ⟨by linarith, by linarith, by linarith⟩
       · refine ⟨0, ?_⟩
-        norm_num [perm]
+        change w 9 ≤ w 8 ∧ w 11 ≤ w 8 ∧ w 12 ≤ w 8
         exact ⟨by linarith, by linarith, by linarith⟩
 
 theorem graph_energy (w : W) :
@@ -239,14 +240,15 @@ theorem sparseOn_of_ordered
     (ordered : ∀ w : W, (∀ i, 0 ≤ w i) → baseSystem.Holds w → Good graph w) :
     W9061604VegaDonors.SparseOn false (W9061604VegaDonors.ImageRegion 0) := by
   intro w hw hm hind hregion
+  have hm_mass : mass w = 1 := hm
   obtain ⟨k, o9, o11, o12⟩ := exists_orientation w
   have hi : ∀ a : X → Bool,
       (∀ i j, a i = true → a j = true → ¬Rel i j) → selectedMass a w ≤ 2/5 := hind
   have hc : 1/2 ≤ selectedMass core w := by
-    have h := hregion.1.le
-    simpa only [W9061604VegaDonors.Heavy, selected_zero, selectedMass] using h
+    have h : (1 : ℝ) / 2 < selectedMass core w := hregion.1
+    exact le_of_lt h
   have hs : baseSystem.Holds (fun i => w (perm k i)) :=
-    base_holds _ (by simpa only [mass_perm] using hm)
+    base_holds _ (by simpa only [mass_perm] using hm_mass)
       (independent_mass_perm k w hi) (by simpa only [core_mass_perm] using hc) o9 o11 o12
   have hg : Good graph w := good_of_perm k w (ordered _ (fun i => hw (perm k i)) hs)
   obtain ⟨t, ht, hmass, henergy⟩ := hg
