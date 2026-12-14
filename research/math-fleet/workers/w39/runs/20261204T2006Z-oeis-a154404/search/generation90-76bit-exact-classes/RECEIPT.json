@@ -1,0 +1,160 @@
+{
+  "generation": 90,
+  "run_id": "w39-recovery-20261214t1106z",
+  "parent": "c7e92b0e380df2771197507994729e5781436084",
+  "claim_commit": "452a52f5193f0761b9d9b1984c15aa128d87cb56",
+  "planner_run": 49272267621,
+  "planner_job": 151593292545,
+  "planner_proposal_sha256": "e7c7e3f98ca0da135a8d9f83bcbcdb4516d3f086fe78e0d2684e66e92d0c0721",
+  "planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+  "statement_blob": "0272067ceb5dbe22f40398c65439db9d639994f3",
+  "scope": "Exact complete selected-class census in a 76-bit constant-inventory interval, not every integer therein. All lifts of 1024 selected CRT classes. No new contiguous coverage.",
+  "interval": [
+    "73114651809365617922937",
+    "80606443358727023948136"
+  ],
+  "modulus": "1922760350154212639070",
+  "center": "75557863725914323419136",
+  "beam_width_per_parity": 512,
+  "selected_classes": 1024,
+  "targets": 3981,
+  "distinct_shifts": 4608,
+  "indexed_pairs": 4617,
+  "edge_shifts": 1,
+  "screening_prime_limit": 1021,
+  "exact_minimum_distinct": 12,
+  "exact_minimum_indexed": 12,
+  "exact_maximum_indexed": 68,
+  "zero": 0,
+  "distinct_occurrences": 144730,
+  "indexed_occurrences": 145298,
+  "minimizers": [
+    "74348496086585435488423",
+    "78943399586405130820693",
+    "80392401852077328847483"
+  ],
+  "maximizers": [
+    "78582911682306252000352",
+    "79479510969190895182192"
+  ],
+  "parity": [
+    {
+      "parity": 0,
+      "targets": 1998,
+      "distinct": 94230,
+      "indexed": 94798,
+      "min": 26,
+      "max": 68
+    },
+    {
+      "parity": 1,
+      "targets": 1983,
+      "distinct": 50500,
+      "indexed": 50500,
+      "min": 12,
+      "max": 45
+    }
+  ],
+  "primary_beam_survivor_range": [
+    [
+      320,
+      335
+    ],
+    [
+      173,
+      182
+    ]
+  ],
+  "independent_tests": 615612,
+  "independent_shards": [
+    {
+      "range": [
+        0,
+        1000
+      ],
+      "targets": 1000,
+      "tests": 154704,
+      "indexed": 36668,
+      "minimum": 12,
+      "bytes": 607224,
+      "sha256": "c7934c2522f57376e0126b84bf1856d862857bc688cf502249b6dee0f5a580b8"
+    },
+    {
+      "range": [
+        1000,
+        2000
+      ],
+      "targets": 1000,
+      "tests": 154967,
+      "indexed": 36537,
+      "minimum": 14,
+      "bytes": 604185,
+      "sha256": "64690d320e8914bc228574040d321a9bf4c2c87b275586c96d5bf5b70217c544"
+    },
+    {
+      "range": [
+        2000,
+        3000
+      ],
+      "targets": 1000,
+      "tests": 154432,
+      "indexed": 36537,
+      "minimum": 14,
+      "bytes": 604422,
+      "sha256": "bfe23e19a260b2e61b20fb054f9f43103ccde8ec9ab0e07bcb012cb768246a1a"
+    },
+    {
+      "range": [
+        3000,
+        4000
+      ],
+      "targets": 981,
+      "tests": 151509,
+      "indexed": 35556,
+      "minimum": 12,
+      "bytes": 588457,
+      "sha256": "b08585bc1739cafb858dd3c65bcc6db4386dc9186bfda4d805f1d67b7062b931"
+    }
+  ],
+  "combined_stream": {
+    "bytes": 2404288,
+    "sha256": "431bb9860ca105583ad890e33aa7119cccbcae96381df3bbfd309c1ffdc761fb",
+    "byte_identical": true,
+    "format": "n tab distinct_count tab indexed_count tab sorted comma-separated prime-producing shifts newline"
+  },
+  "source_blobs": {
+    "primary": "a6a512c516f253c319f51246b60e70635e6d0873",
+    "audit": "14e7e54743b6544c8350358be06fb3b498dd8dec"
+  },
+  "source_sha256": {
+    "primary": "2b581cbd5a848b43c0cd8c9b80d5a06c65cbf56136b28773469eb40f5e09046d",
+    "audit": "9cbd455de790b43a7bf6821f1aa502fb7610bf7f9af9347c16ab6d30d77279b0"
+  },
+  "primality": {
+    "primary_bound": "318665857834031151167461",
+    "independent_bound": "3317044064679887385961981",
+    "reference": "Sorenson–Webster, Strong pseudoprimes to twelve prime bases, Math. Comp. 86 (2017) 985–1003, Theorem 1.1, https://doi.org/10.1090/mcom/3134; https://arxiv.org/abs/1509.00864"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "sympy": "1.14.0"
+  },
+  "recovery": {
+    "initial_complete_lines": 3752,
+    "incomplete_bytes_discarded": 317,
+    "last_complete": "80080298928506580077023",
+    "recovered_row": "80081975267085616007833",
+    "tail_rows": 228,
+    "recovered_rows": 1,
+    "final_unique_rows": 3981
+  },
+  "prior_art": "Extends g71 selected-class constant-inventory search from uint64 to a distinct 76-bit plateau. Small-prime class beam and shift multiplicity inventory preserve earlier W39 authorship; uses independent 13-base bound rather than assuming a uint64 result extends.",
+  "limitations": [
+    "Only the 1024 selected classes, not whole enclosing interval or a universal lower bound.",
+    "Initial primary invocation timed out after 3752 complete lines and a partial line; discarded partial line and completed exactly the missing row and tail. Combined independently verified stream matches byte-for-byte.",
+    "Raw stream not uploaded in this checkpoint, reproducible from the sources and output digest; no Lean verification of this new census.",
+    "Pinned registered index restrictions retained from prior work, no fresh upstream statement check or independent human review."
+  ],
+  "root_proved": false,
+  "lean_checked": false
+}
