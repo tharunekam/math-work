@@ -1023,3 +1023,13 @@ The separate D0 repaired conditional bridge is running at https://github.com/tha
 - Two redundant owned outer ZIP caches removed only after every unique member and all fresh objects were verified in durable b77681c8 evidence; original 54 objects remain in retained geometry carrier. Freed 130885220 bytes; no unique source, receipt or proof object deleted.
 - Native upstream main 1e2cb0bd6376e142a024da361eb4be5e035faca1 retains identical catalog, registered H2, checker and FC9097 toolchain pin. Parallel actual 16-worker full retry is in review; no diagnostic identity adapter implemented.
 - All three parent scopes remain CLAIMED(sess-20261214-0602-3kmy, 2026-12-14T09:35:46Z); exact pending gates and next actions in CURRENT_HANDOFF.json. No registered solution or upstream publication is claimed.
+
+
+### sess-20261214-0602-3kmy — 2026-12-14T09:39:28Z — genuine full repair3 retry activated in parallel
+
+- Installed only the exact reviewed workflow template 2dcd9a7bd29a0e31d4312a008a66227115845dd0: all four literal source pins now a566d2f8ce0a2c83cfb3bdc16dc7d767861f9971; BOTH worker and final freezer commands use the existing Root552 override. No verifier code, theorem source, identity rule or join gate weakened.
+- Frozen request 111770 bytes, SHA256 5b06d30a759ad385e124a3e10d6ab1160bf28b54c779c97b116c8ad9e70c584a. Independent static review 58081e711fd4ec899215fc53475ada0984b7fc2b checked all14 unchanged controls,67 owned sources,17 data files and Root552 override against immutable Git bytes and executed existing validators.
+- Required actual retry:16 workers,1890 disjoint numerical kernels,247 strict deferred compiles/kernels, all32 same-run receipt/object artifacts, then103 final compiles/kernels and24 named standard-axiom targets across2248 unique modules. s14 includes Root262/276/280/patchedRoot552/Root840 plus118 numerical kernels and8 common kernels. **No current retry proof result is yet claimed.**
+- RSS geometry run49255883608/job151537291881 is in progress on the same a566 source; event308b2a3e9a4a15e4f8ff698866af002735252aa9. This diagnostic cannot substitute for the full join. If its actual result requires a later source edit, this attempt remains evidence for a566 only; refreeze/rerun without mixing.
+- Fleet refresh retained29 open upstream fleet PRs and0 fork PRs, with no actionable unowned repair or unpublished complete READY packet. Three raw unknown mergeability values were not treated as conflicts. Native upstream pin receipt is current through1e2cb0bd.
+- Parent scopes remain CLAIMED(sess-20261214-0602-3kmy, 2026-12-14T09:39:28Z); Fin10 donor, selected59-support closure, registeredH2 and root acceptance remain pending. Exact run/source/evidence boundaries are recorded in CURRENT_HANDOFF.json.
