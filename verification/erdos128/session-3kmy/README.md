@@ -92,3 +92,12 @@ Four separate exact prefixes are now checked before the unchanged original proto
 All16 actual workers of49256521557/attempt1/sourcea566 have now been authenticated against the same frozen request, runtime and imported basis. s01 adds35 fresh Proper629/Fine136/159/529/662-family compile/kernel pairs and119 numerical kernels. The exact union covers1,890 numerical modules,247 fresh deferred modules and8 immutable common modules:2,145 unique worker modules and2,265 current kernel calls, including128 common replays. All32 exact original receipt/object artifacts are retained.
 
 The final job151585067212 has passed its own same-run worker authentication and pinned-runtime preparation and is now checking the103-file donor/support assembly and24named axiom audits. No final acceptance is inferred from completed workers. The independent finite-row isolation is run49270353829/job151586728804 on control1f17cb44 and immutable prototypeea324cca.
+
+
+## Four-row prefix kernel success; remaining declarations isolated
+
+Run49270353829 authenticated4 exact prefix strict compilations and4 fresh independent kernels, including child858_linked for the four original rows436/437/492/493. Complete prefix objects, source bytes, raw streams and sampled memory profiles are retained. The closed four-row prefix compiled in4.929617seconds at7,437,328,384bytes sampled peak; RouterFinal baseline was7,379,853,312bytes.
+
+The subsequent original complete prototype reached its9,380,560,896-byte guard after76.59609seconds, peak9,380,802,560, with empty streams and no complete prototype object or named audit. Eight exact nested prefixes now include every predecessor declaration before the final conditional assembly. The unchanged original two-module/eight-name gate remains required; the helper still retains182 rows as hypotheses.
+
+A conditional-assembly-only rewrite/explicit-argument contingency and a reproducible all1006-row candidate generator/data review are retained under geometry/finite-row-contingencies/. Neither is active proof source. An independent root parser reconstructed all885 fan nodes and checked each of the10060 column witnesses against immutable411 data. This arithmetic data check is separate from Lean acceptance.

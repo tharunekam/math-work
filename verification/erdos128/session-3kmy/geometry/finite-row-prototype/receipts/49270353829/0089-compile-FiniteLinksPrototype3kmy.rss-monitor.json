@@ -1,0 +1,82 @@
+{
+  "breach_sample": {
+    "group_rss_bytes": 9380802560,
+    "members": [
+      {
+        "pgrp": 3317,
+        "pid": 3317,
+        "ppid": 2722,
+        "rss_bytes": 9380802560,
+        "session": 3317,
+        "starttime_ticks": 18536,
+        "state": "S"
+      }
+    ]
+  },
+  "budget_bytes": 9380560896,
+  "ended_at_utc": "2026-12-14T11:01:35.688885+00:00",
+  "gate_passed": false,
+  "interpretation": "Sampled sum of process-level RSS. Threads are not counted separately; shared pages may be counted repeatedly. This is not an instantaneous hard memory bound.",
+  "kind": "SAMPLED_PROCESS_GROUP_RSS_MONITOR",
+  "leader": {
+    "pgrp": 3317,
+    "pid": 3317,
+    "ppid": 2722,
+    "rss_bytes": 0,
+    "session": 3317,
+    "starttime_ticks": 18536,
+    "state": "R"
+  },
+  "leader_exit_observation": {
+    "code": 2,
+    "method": "waitid WEXITED|WNOHANG|WNOWAIT; child remains unreaped",
+    "pid": 3317,
+    "status": 15
+  },
+  "leader_pidfd_opened": true,
+  "monitor_failure": null,
+  "observed_identities": [
+    {
+      "pid": 3317,
+      "starttime_ticks": 18536
+    }
+  ],
+  "orphaned_live_members": false,
+  "owned_leader_reaped": true,
+  "peak_sampled_group_rss_bytes": 9380802560,
+  "poll_seconds": 0.05,
+  "positive_live_sample_count": 1409,
+  "remaining_group_members": [
+    {
+      "pgrp": 3317,
+      "pid": 3317,
+      "ppid": 2722,
+      "rss_bytes": 0,
+      "session": 3317,
+      "starttime_ticks": 18536,
+      "state": "Z"
+    }
+  ],
+  "sample_count": 1409,
+  "samples": {
+    "bytes": 270156,
+    "git_blob": "06771aaa7422363588642131385b77cac8826955",
+    "path": "0089-compile-FiniteLinksPrototype3kmy.rss.jsonl",
+    "sha256": "838dcd5c076bfeacd9647c4b48c30a55bd4d23869f91ef8fc6ae76d0aa241785"
+  },
+  "schema_version": 1,
+  "scope": "Only the new compiler/checker process group; the monitor and uploader are outside it.",
+  "termination_signals": [
+    {
+      "already_gone": false,
+      "anchor": "owned unreaped start_new_session child verified with waitid WNOWAIT",
+      "anchor_pid": 3317,
+      "anchor_starttime_ticks": 18536,
+      "at_utc": "2026-12-14T11:01:35.413597+00:00",
+      "group": 3317,
+      "initial_proc_identity_observed": true,
+      "signal": 15
+    }
+  ],
+  "threshold_breached": true
+}

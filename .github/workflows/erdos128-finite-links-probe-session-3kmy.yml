@@ -1,4 +1,4 @@
-name: E128 bounded finite-row prefix isolation (3kmy)
+name: E128 bounded finite-row eight-prefix isolation (3kmy)
 
 on:
   push:
@@ -21,7 +21,7 @@ env:
 jobs:
   probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 300
     steps:
       - name: Checkout reviewed probe controls
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -60,7 +60,7 @@ jobs:
           python3 -I control/verification/erdos128/session-3kmy/diagnostics/probe_finite_links.py \
             --report-resources --resource-report e128-3kmy-finite-links-resource.json
 
-      - name: Isolate finite-row prefixes before the original prototype gate
+      - name: Isolate eight finite-row prefixes before the original prototype gate
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash

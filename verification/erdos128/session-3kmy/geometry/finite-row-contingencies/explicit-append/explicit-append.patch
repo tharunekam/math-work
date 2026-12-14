@@ -1,0 +1,57 @@
+--- sourceea324cca/FiniteLinksPrototype3kmy.lean
++++ inert-explicit-append/FiniteLinksPrototype3kmy.lean
+@@ -209,8 +209,51 @@
+     (h863 : links archived (out863.map (fun vs => (29 : U) :: (0 : U) :: vs)) keys863 = true)
+     (h865 : links archived (out865.map (fun vs => (29 : U) :: (0 : U) :: vs)) keys865 = true) :
+     links archived (out878.map (fun vs => (29 : U) :: vs)) keys878 = true := by
+-  rw [out878_prefixed_children, keys878_children]
+-  exact links_append archived child858_linked
+-    (links_append archived h860 (links_append archived h862 (links_append archived h863 h865)))
++  rewrite [out878_prefixed_children, keys878_children]
++  have tail863 : links archived
++      (out863.map (fun vs => (29 : U) :: (0 : U) :: vs) ++
++        out865.map (fun vs => (29 : U) :: (0 : U) :: vs))
++      (keys863 ++ keys865) = true := by
++    exact links_append
++      (U := U) (K := Fin 1006) (n := 10) (archived := archived)
++      (xs := out863.map (fun vs => (29 : U) :: (0 : U) :: vs))
++      (ys := out865.map (fun vs => (29 : U) :: (0 : U) :: vs))
++      (ks := keys863) (ls := keys865)
++      (hxs := h863) (hys := h865)
++  have tail862 : links archived
++      (out862.map (fun vs => (29 : U) :: (0 : U) :: vs) ++
++        out863.map (fun vs => (29 : U) :: (0 : U) :: vs) ++
++        out865.map (fun vs => (29 : U) :: (0 : U) :: vs))
++      (keys862 ++ keys863 ++ keys865) = true := by
++    exact links_append
++      (U := U) (K := Fin 1006) (n := 10) (archived := archived)
++      (xs := out862.map (fun vs => (29 : U) :: (0 : U) :: vs))
++      (ys := out863.map (fun vs => (29 : U) :: (0 : U) :: vs) ++
++        out865.map (fun vs => (29 : U) :: (0 : U) :: vs))
++      (ks := keys862) (ls := keys863 ++ keys865)
++      (hxs := h862) (hys := tail863)
++  have tail860 : links archived
++      (out860.map (fun vs => (29 : U) :: (0 : U) :: vs) ++
++        out862.map (fun vs => (29 : U) :: (0 : U) :: vs) ++
++        out863.map (fun vs => (29 : U) :: (0 : U) :: vs) ++
++        out865.map (fun vs => (29 : U) :: (0 : U) :: vs))
++      (keys860 ++ keys862 ++ keys863 ++ keys865) = true := by
++    exact links_append
++      (U := U) (K := Fin 1006) (n := 10) (archived := archived)
++      (xs := out860.map (fun vs => (29 : U) :: (0 : U) :: vs))
++      (ys := out862.map (fun vs => (29 : U) :: (0 : U) :: vs) ++
++        out863.map (fun vs => (29 : U) :: (0 : U) :: vs) ++
++        out865.map (fun vs => (29 : U) :: (0 : U) :: vs))
++      (ks := keys860) (ls := keys862 ++ keys863 ++ keys865)
++      (hxs := h860) (hys := tail862)
++  exact links_append
++    (U := U) (K := Fin 1006) (n := 10) (archived := archived)
++    (xs := out858.map (fun vs => (29 : U) :: (0 : U) :: vs))
++    (ys := out860.map (fun vs => (29 : U) :: (0 : U) :: vs) ++
++        out862.map (fun vs => (29 : U) :: (0 : U) :: vs) ++
++        out863.map (fun vs => (29 : U) :: (0 : U) :: vs) ++
++        out865.map (fun vs => (29 : U) :: (0 : U) :: vs))
++    (ks := keys858) (ls := keys860 ++ keys862 ++ keys863 ++ keys865)
++    (hxs := child858_linked) (hys := tail860)
+ 
+ end E128FiniteLinksPrototype3kmy
