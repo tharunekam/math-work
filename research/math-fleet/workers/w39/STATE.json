@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261214t0106z",
+  "run_id": "w39-recovery-20261214t0208z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-14T01:23:30.759Z",
+  "updated_at": "2026-12-14T02:21:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 87,
-  "operations_claim_commit": "afdd659cf4eaecbbcd16d851fa393f1cf8698369",
+  "operations_generation": 88,
+  "operations_claim_commit": "7007525135c56cfb5be617f4cfe1ba5e8da6c0e7",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Full conjecture unresolved. Next untested consecutive integer 50025514999809. G87 adds 150994944 consecutive targets with >=7 distinct represented Catalan indices and >=8 indexed triples; exact minima 7 rows and 8 triples. Continue full proof or counterexample research.",
+  "next_action": "Continue full conjecture work. Generation 88 exact minimum three-coordinate matching six on 50025514999809..50025580011520; next untested consecutive integer 50025580011521.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation87-all-catalan-rows/RECEIPT.json",
+  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation88-disjoint-triples/RECEIPT.json",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -11499,5 +11499,93 @@
     },
     "root_proved": false,
     "lean_checked": false
+  },
+  "generation88_disjoint_triples": {
+    "generation": 88,
+    "run_id": "w39-recovery-20261214t0208z",
+    "claim_commit": "7007525135c56cfb5be617f4cfe1ba5e8da6c0e7",
+    "claim_planner_run": 49196409944,
+    "claim_planner_job": 151343334565,
+    "claim_proposal_sha256": "62755a41aa97621933e6ed13102d73abd08a0e17f7823c541c9f0a0ee4302ceb",
+    "parent": "fe9fcf98282db93772977597eebd8f22f504df76",
+    "statement_blob": "0272067ceb5dbe22f40398c65439db9d639994f3",
+    "lower": 50025514999809,
+    "upper": 50025580011520,
+    "count": 65011712,
+    "cumulative_extension": 25580011520,
+    "next_untested": 50025580011521,
+    "completed_shards": 7,
+    "minimum_three_coordinate_matching": 6,
+    "number_attaining_minimum": 2,
+    "minima": [
+      {
+        "n": 50025534400745,
+        "matching": 6,
+        "representations": 12
+      },
+      {
+        "n": 50025573702595,
+        "matching": 6,
+        "representations": 19
+      }
+    ],
+    "at_least_seven": 65011710,
+    "shard1_at_least_eight": 4194304,
+    "shard3_at_least_nine": 1048571,
+    "shard3_exact_seven": 2,
+    "shard3_exact_eight": 3,
+    "candidates": 286104,
+    "fallback_tests_per_implementation": 189063270,
+    "indexed_witness_occurrences": 9185047,
+    "bytes_per_implementation": 922746880,
+    "independent_audit": {
+      "targets": 7,
+      "indexed_pairs": 12005,
+      "trial_divisions": 70664383,
+      "prime_edges": 116,
+      "subsets": 1912832
+    },
+    "files": {
+      "matching_odd.cpp": {
+        "git_blob": "882bba7e74419aa5f601c9dfdbbae03409807470",
+        "sha256": "d8cd760c4ac52c5693bf19ee59f646a388c3ad39548f2afad8a967bbe3756716"
+      },
+      "matching_byte.cpp": {
+        "git_blob": "caf1c09475bb0c9ea0968415d5524669b27d9a02",
+        "sha256": "2166fb97c994c9ede5fe3d2832c9b8a1b6e63e76f751d73c39d975ab06800e80"
+      },
+      "audit.cpp": {
+        "git_blob": "ca0c7c8c23f83c590cada1f3ffaf36bad447eb75",
+        "sha256": "1c01f00538ccab804c1c72c5d822273e68c12df04736a0cf073da4c1adaaeb8d"
+      },
+      "run_shard.sh": {
+        "git_blob": "b53e3d0a420addf75409304d9732002453c36a0a",
+        "sha256": "350ecc12c21976b0d3dce17ce4f7519d20576359f4cab6a6c57f98878ecd80f7"
+      },
+      "shards.json": {
+        "git_blob": "8e87d9af10349f3c2a79e6e409df3bba06db6621",
+        "sha256": "a98aad712856fe2c45f141ec61ced90cb743192110bab069212e41dc24d36113"
+      },
+      "low-matching.txt": {
+        "git_blob": "42df1211b9ea291dc7c2f43a9dea00da38617ab1",
+        "sha256": "a6c3e754ceae1d26fb7abff58659967c1d60a1e112e78d7d0547f414065bd795"
+      },
+      "audit.txt": {
+        "git_blob": "89670f57f6d0adeed9e69da29e194ca0e6ded506",
+        "sha256": "11f860b0ff4e23d55daf75e5b544d60a565ed70160c45a6e88bd67bb12853268"
+      }
+    },
+    "comparisons": "All completed shards: byte-identical binary and text streams, verified SHA256, both executables exited zero.",
+    "limitations": [
+      "Finite exact result only; neither a universal proof nor a counterexample nor Lean checked.",
+      "Previously pinned exact registered statement; no new canonical statement retrieval in this run.",
+      "Pilot shard 2 K=9 unfinished and not credited; new smaller completed shards cover the interval. Shard 7 computation and comparisons completed; grouped command timed out during hashing; independently recovered hashes and comparison without repeating the search.",
+      "Compiler misleading-indentation warnings; no compile errors; assertions enabled.",
+      "Raw large streams reproducible from the source, shard ranges, and hashes rather than uploaded.",
+      "No fresh independent human review."
+    ],
+    "root_proved": false,
+    "official_checked": false,
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation88-disjoint-triples"
   }
 }
