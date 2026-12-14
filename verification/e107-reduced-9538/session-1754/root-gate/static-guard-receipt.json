@@ -1,14 +1,65 @@
 {
-  "schema": "e107-root-verifier-static-guards-v1",
+  "schema": "e107-root-reuse-static-guard-receipt-v2",
   "session_id": "sess-20261214-0557-1754",
-  "observed_utc": "2026-12-14T06:19:05Z",
-  "status": "STATIC_GUARDS_PASSED_NO_LEAN",
-  "executor_exit_code": 0,
-  "command": "python /workspace/scratch/dd8908015711/session1754/static-guard-check.py",
-  "guard_source": "static-guard-check.py",
-  "stdout": "{\"name\": \"root-reuse-check.py\", \"bytes\": 24728, \"sha256\": \"6320403863b694434673c166493729021cd8605d6c5009515e9a64c0928d8883\", \"git_blob\": \"5b37da323f1a281226739137367a1c9a48ec4fac\"}\n{\"name\": \"request.json\", \"bytes\": 7823, \"sha256\": \"03686f81e7b055353189ace8c00f9931530610ba843d0b3554ec25429f82c219\", \"git_blob\": \"d6d7a362b85cb1cf165afa953caf99d21d65a94e\"}\n{\"name\": \"README.md\", \"bytes\": 6825, \"sha256\": \"f0205bba223bfc5e5e21ced47757d5db33f2e72db01a482ec9e0db6f6fe2a931\", \"git_blob\": \"7aa91632d6940a986c247194d6ba51054d8e6ce5\"}\n{\"name\": \"static-guard-check.py\", \"bytes\": 1634, \"sha256\": \"d4660f77b89113f628b80c5066a0b558f346a020f924f2708b06e8f4a3cfb3d6\", \"git_blob\": \"4020fa936df3f926d842c3b2acb8f14f34d7bf32\"}\nPython syntax, disabled request, wrong schema and unsafe relative-path guards passed; no Lean invocation.\n",
-  "lean_invocations": 0,
-  "artifacts_authenticated": 0,
-  "upstream_acceptance": false,
-  "notes": "A single disposable executor invocation wrote exact draft bytes and ran these syntax/disabled/wrong-schema/path checks. No enabled verifier, Lean compiler, leanchecker, workflow or publication was run."
+  "timestamp_utc": "2026-12-14 06:31:33 UTC",
+  "status": "STATIC_PREPARATION_NOT_LEAN_VERIFIED",
+  "executed": true,
+  "exit_code": 0,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/dd8908015711/session1754/static-guard-check.py"
+  ],
+  "source_checkpoint": "02debd1b82682de8c110cbc7f93986bebf99f1ac",
+  "proof_acceptance": false,
+  "lean_invoked": false,
+  "kernel_replay_invoked": false,
+  "workflow_activated": false,
+  "request_enabled": false,
+  "quadrant_artifacts_authenticated": false,
+  "canonical_cohort_authenticated": false,
+  "runtime_setup_authenticated": false,
+  "static_checks": [
+    "Python syntax",
+    "Exact published six-contract Audit bytes",
+    "Exact request/verifier control capture",
+    "Disabled request exits 2 without proof commands",
+    "Wrong schema exits 1 without proof commands",
+    "Unsafe relative paths refused",
+    "Mismatched canonical object cohort refused"
+  ],
+  "files": [
+    {
+      "name": "root-reuse-check.py",
+      "bytes": 31292,
+      "sha256": "605817a0fe9542246446c68e6e8706a9f62d5492f5ea789011538a611865129a",
+      "git_blob": "9b49465aa5ce5d5cd24cce50eb8034f3c37f56c2"
+    },
+    {
+      "name": "request.json",
+      "bytes": 8496,
+      "sha256": "5eca19e2a1e4a898523774cbb63d19632ddfafb0753ed57b43e39fe58eff69b1",
+      "git_blob": "1820edcb8888b843c289cb5c862a7eb6b1386705"
+    },
+    {
+      "name": "README.md",
+      "bytes": 9750,
+      "sha256": "52b8d90eede31c3479eeb83d6384ca6169dde4f370248e29745a13a170f24d42",
+      "git_blob": "9553f56c7afddb5dd4a3e3024106687765cf5bca"
+    },
+    {
+      "name": "static-guard-check.py",
+      "bytes": 3218,
+      "sha256": "426eb5474134e973d731d8b4f937c0ca7a3f7f6f9834c7bfec4a6f6743068ab6",
+      "git_blob": "c744e95e105762201ac2b0e9089fd4127f5bf090"
+    }
+  ],
+  "stdout": "{\"name\": \"root-reuse-check.py\", \"bytes\": 31292, \"sha256\": \"605817a0fe9542246446c68e6e8706a9f62d5492f5ea789011538a611865129a\", \"git_blob\": \"9b49465aa5ce5d5cd24cce50eb8034f3c37f56c2\"}\n{\"name\": \"request.json\", \"bytes\": 8496, \"sha256\": \"5eca19e2a1e4a898523774cbb63d19632ddfafb0753ed57b43e39fe58eff69b1\", \"git_blob\": \"1820edcb8888b843c289cb5c862a7eb6b1386705\"}\n{\"name\": \"README.md\", \"bytes\": 9750, \"sha256\": \"52b8d90eede31c3479eeb83d6384ca6169dde4f370248e29745a13a170f24d42\", \"git_blob\": \"9553f56c7afddb5dd4a3e3024106687765cf5bca\"}\n{\"name\": \"static-guard-check.py\", \"bytes\": 3218, \"sha256\": \"426eb5474134e973d731d8b4f937c0ca7a3f7f6f9834c7bfec4a6f6743068ab6\", \"git_blob\": \"c744e95e105762201ac2b0e9089fd4127f5bf090\"}\nPython syntax, exact six-contract Audit, control provenance, disabled request, wrong schema, unsafe paths and canonical-family mismatch refusal passed; no Lean invocation.\n",
+  "stderr": "",
+  "limitations": [
+    "Only Python refusal guards and deterministic source contract were executed.",
+    "The complete enabled proof path is unexecuted.",
+    "All four actual quadrant result artifact bindings remain absent.",
+    "Canonical stock-cohort and trusted runtime bootstrap evidence remain absent.",
+    "No final theorem, official upstream checker acceptance or publication is claimed."
+  ]
 }

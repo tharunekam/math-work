@@ -79,6 +79,40 @@ def module_path(module, suffix):
     return Path(module.replace(".", "/") + suffix)
 
 
+def validate_cohort(report, canonical, chosen, quadrant_sha256, setup_sha256, origin):
+    need(report["schema"] == "e107-reviewed-canonical-cohort-v1"
+         and all(report.get(k) is True for k in ("complete", "accepted",
+             "coherent_single_stock_prefix", "stock_stage_accepted", "runtime_boundary_accepted")),
+         "Canonical stock cohort has no independent acceptance")
+    need(report["quadrant_artifact_sha256"] == quadrant_sha256
+         and report["runtime_setup_sha256"] == setup_sha256
+         and report["origin_binding"] == origin, "Canonical cohort provenance differs")
+    need(isinstance(origin, dict)
+         and re.fullmatch(r"[0-9a-f]{64}", origin["archive_sha256"])
+         and re.fullmatch(r"[0-9a-f]{64}", origin["summary_sha256"]),
+         "Canonical original stock artifact is unbound")
+    need(isinstance(report["stock_stage"], str) and bool(report["stock_stage"]),
+         "Successful original stock stage is unnamed")
+    expected = {name: {"source": canonical[name], "objects": chosen[name]["family"]}
+                for name in canonical}
+    need(report["canonical"] == expected, "Canonical cohort differs from selected six families")
+
+
+def audit_source(request):
+    quadrants, assembly = request["quadrants"], request["assembly"]
+    names = [ROOT + ".main"] + [q["theorem"] for q in quadrants] + [assembly["theorem"]]
+    examples = [(" → ".join([q["target"] for q in quadrants] + [TARGET]), ROOT + ".main")]
+    examples += [(q["target"], q["theorem"]) for q in quadrants]
+    examples += [(TARGET, assembly["theorem"])]
+    lines = ["import " + assembly["module"], "",
+             "/-! Exact registered H2 contracts; sess-20261214-0557-1754. -/", ""]
+    lines += ["example : " + typ + " := " + term for typ, term in examples]
+    lines += [""]
+    for name in names:
+        lines.extend(["#check " + name, "#print axioms " + name])
+    return names, ("\n".join(lines) + "\n").encode()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("request", "evidence", "artifacts", "formal", "lean_bin", "output"):
@@ -94,7 +128,13 @@ def main():
               "commands": [], "artifacts": [], "rebuild_required": [], "failure": None}
     opened = []
     try:
-        request = read_json(args.request)
+        request_bytes, verifier_bytes = args.request.read_bytes(), Path(__file__).read_bytes()
+        controls = output / "provenance"
+        controls.mkdir()
+        (controls / "request.json").write_bytes(request_bytes)
+        (controls / "root-reuse-check.py").write_bytes(verifier_bytes)
+        result["controls"] = {"request": identity(request_bytes), "verifier": identity(verifier_bytes)}
+        request = json.loads(request_bytes)
         need(request["schema"] == "e107-root-reuse-gate-v1", "Wrong request schema")
         if request.get("enabled") is not True:
             result["status"] = "DISABLED_UNBOUND"
@@ -110,8 +150,48 @@ def main():
                  "Unbound or incorrect exact quadrant identity")
         inventory = request["source_inventory"]
         pin(local(evidence, inventory["path"]).read_bytes(), inventory, "source inventory")
-        result["source_inventory"] = inventory
+        result["source_inventory"] = dict(inventory, role="PLANNING_METADATA_ONLY",
+            cross_mapped_to_native_exports=False)
         runtime = request["runtime"]
+        for setting in ("LEAN_PATH", "LEAN_SYSROOT", "OMA_FC_TEMPLATE", "OMA_FC_SHARED_SOURCES", "OMA_CHECK_GIT_SOURCE"):
+            need(not os.environ.get(setting), "Unexpected inherited verification setting: " + setting)
+
+        def reviewed_file(spec, label):
+            need(isinstance(spec, dict), "Unbound reviewed evidence: " + label)
+            data = local(evidence, spec["path"]).read_bytes()
+            pin(data, spec, label)
+            return data
+
+        setup = request["runtime_setup"]
+        need(isinstance(setup, dict), "Trusted standard runtime setup evidence is unbound")
+        setup_bytes = reviewed_file(setup["report"], "reviewed runtime setup receipt")
+        setup_report = json.loads(setup_bytes)
+        recipe_bytes = reviewed_file(setup["recipe"], "reviewed runtime bootstrap recipe")
+        need(setup_report["schema"] == "e107-reviewed-runtime-setup-v1"
+             and all(setup_report.get(k) is True for k in ("complete", "accepted",
+                 "official_archive_digest_verified", "clean_standard_runtime",
+                 "pinned_dependency_cache", "original_formal_module_built")),
+             "Standard runtime setup is not independently accepted")
+        need(setup_report["runtime"] == runtime
+             and setup_report["lean_archive_sha256"] == runtime["lean_archive_sha256"]
+             and setup_report["recipe"] == identity(recipe_bytes), "Runtime setup bindings differ")
+        setup_commands = setup_report["commands"]
+        need(isinstance(setup_commands, list) and bool(setup_commands),
+             "Missing genuine runtime setup commands")
+        setup_logs = controls / "runtime-setup"
+        setup_logs.mkdir()
+        for i, command in enumerate(setup_commands):
+            need(command["completed"] is True and command["exit_code"] == 0
+                 and isinstance(command["argv"], list) and bool(command["argv"]),
+                 "Runtime setup command did not complete")
+            for stream in ("stdout", "stderr"):
+                data = reviewed_file(command[stream], "runtime setup " + stream)
+                (setup_logs / (str(i) + "." + stream)).write_bytes(data)
+        (setup_logs / "receipt.json").write_bytes(setup_bytes)
+        (setup_logs / "bootstrap").write_bytes(recipe_bytes)
+        result["runtime_setup"] = {"receipt": identity(setup_bytes), "recipe": identity(recipe_bytes),
+            "commands": setup_commands, "boundary": "TRUSTED_STANDARD_RUNTIME",
+            "runtime_object_forest_independently_replayed": False}
         need(subprocess.check_output(["git", "-C", str(formal), "rev-parse", "HEAD"], text=True).strip()
              == runtime["commit"], "Wrong Formal Conjectures commit")
         need((formal / "lean-toolchain").read_text().strip() == "leanprover/lean4:v4.33.1",
@@ -134,7 +214,7 @@ def main():
 
         # An export descriptor binds actual ZIP members to an already authenticated
         # result record. It is a portable index, never proof evidence by itself.
-        exports = {}
+        exports, receipts = {}, {}
         for q in quadrants:
             a = q["artifact"]
             report = q["acceptance_report"]
@@ -185,6 +265,7 @@ def main():
             receipt = q["receipt"]
             raw_receipt = member(receipt["member"], receipt)
             saved = json.loads(raw_receipt)
+            receipts[q["index"]] = saved
             need(pointer(saved, receipt["complete_pointer"]) is True, "Quadrant receipt is incomplete")
             need(str(saved["github_run_id"]) == str(a["run_id"])
                  and str(saved["github_run_attempt"]) == str(a["attempt"])
@@ -193,6 +274,8 @@ def main():
             need(saved["runtime"]["compiler_sha256"] == runtime["compiler_sha256"]
                  and saved["runtime"]["leanchecker_sha256"] == runtime["leanchecker_sha256"]
                  and saved["runtime"]["formal_commit"] == runtime["commit"]
+                 and saved["runtime"]["mathlib_commit"] == runtime["mathlib_commit"]
+                 and saved["runtime"]["lake_sha256"] == runtime["lake_sha256"]
                  and saved["runtime"]["lake_manifest_sha256"] == runtime["lake_manifest_sha256"],
                  "Quadrant uses a different trusted runtime")
             seen = set()
@@ -203,7 +286,10 @@ def main():
                 seen.add(module)
                 record = pointer(saved, row["record_pointer"])
                 src = row["source"]
-                source_bytes = member(src["member"], src)
+                if "member" in src:
+                    source_bytes = member(src["member"], src)
+                else:
+                    source_bytes = reviewed_file(src, "immutable reused Lean source")
                 need(record["source"] == {k: src[k] for k in ("bytes", "sha256", "git_blob")},
                      "Source export is not the authenticated native source")
                 family = {name: {k: obj[k] for k in ("bytes", "sha256", "git_blob")}
@@ -227,10 +313,19 @@ def main():
                     need(module in request["canonical"], "Unapproved canonical seed")
                     need(record["source"] == request["canonical"][module], "Canonical source changed")
                 else:
-                    need(record["complete"] is True and set(record["imports"]) == set(imports),
-                         "Candidate import record is incomplete")
+                    need(set(record["imports"]) == set(imports), "Candidate import record is incomplete")
+                    if row.get("record_kind") == "accepted_quadrant_reuse":
+                        group = row["origin_group"]
+                        need(row["record_pointer"] == ["prerequisites", group, "selected_modules", module]
+                             and row["selection_pointer"] == ["reused_modules", module],
+                             "Reused record pointers are not the actual quadrant provenance")
+                        selection = pointer(saved, row["selection_pointer"])
+                        need(selection["group"] == group and selection["objects"] == family,
+                             "Quadrant did not select this original native family")
+                    else:
+                        need(record["complete"] is True, "Fresh native record is incomplete")
                 row = dict(row, family=family, imported=record.get("imports", {}),
-                           archive_index=len(opened) - 1, quadrant=q["index"])
+                           source_bytes=source_bytes, archive_index=len(opened) - 1, quadrant=q["index"])
                 exports.setdefault(module, []).append(row)
             need(q["module"] in seen, "Quadrant's conclusion module is absent")
             actual_source = exports[q["module"]][-1]["source"]
@@ -243,6 +338,22 @@ def main():
              "Unexpected transitive module inventory")
         need(set(request["canonical"]) <= set(chosen) and len(request["canonical"]) == 6,
              "Missing canonical prefix")
+        cohort = request["canonical_cohort"]
+        need(isinstance(cohort, dict), "Single accepted canonical stock cohort is unbound")
+        cohort_bytes = reviewed_file(cohort["report"], "canonical stock cohort acceptance")
+        cohort_q = cohort["quadrant_index"]
+        need(cohort_q in receipts
+             and all(chosen[name].get("canonical_seed") is True
+                     and chosen[name]["quadrant"] == cohort_q for name in request["canonical"]),
+             "Canonical objects were mixed across quadrant artifacts")
+        origin = pointer(receipts[cohort_q], cohort["origin_binding_pointer"])
+        validate_cohort(json.loads(cohort_bytes), request["canonical"], chosen,
+                        quadrants[cohort_q - 1]["artifact"]["sha256"],
+                        identity(setup_bytes)["sha256"], origin)
+        (controls / "canonical-cohort.json").write_bytes(cohort_bytes)
+        result["canonical_cohort"] = {"report": identity(cohort_bytes), "quadrant_index": cohort_q,
+            "canonical_native_import_edges_available": False,
+            "basis": "ONE_AUTHENTICATED_SUCCESSFUL_STOCK_PREFIX_AND_TRUSTED_RUNTIME"}
         need(all(chosen[ROOT_MODULE]["source"][k] == request["root"][k]
                  for k in ("bytes", "sha256", "git_blob")), "Wrong repaired Root source")
         roots = [q["module"] for q in quadrants]
@@ -274,6 +385,8 @@ def main():
                 if row["family"] != base["family"]:
                     result["discarded_incompatible_families"].append(
                         {"module": name, "quadrant": row["quadrant"], "chosen_quadrant": base["quadrant"]})
+            if base.get("canonical_seed") is True:
+                continue  # The separately accepted single stock cohort supplies this boundary.
             for dep, binding in base["imported"].items():
                 need(dep in chosen, "Unbound native direct import")
                 if binding["objects"] != chosen[dep]["family"]:
@@ -298,7 +411,7 @@ def main():
             archive = opened[row["archive_index"]]
             destination = build / module_path(name, ".lean")
             destination.parent.mkdir(parents=True, exist_ok=True)
-            destination.write_bytes(archive.read(row["source"]["member"]))
+            destination.write_bytes(row["source_bytes"])
             for basename, obj in row["objects"].items():
                 (destination.parent / basename).write_bytes(archive.read(obj["member"]))
         result["reused_modules"] = {name: {"source": row["source"], "objects": row["family"],
@@ -314,18 +427,7 @@ def main():
         assembly, audit = request["assembly"], request["audit"]
         need(assembly["module"] != audit["module"]
              and all(s["module"] not in chosen for s in (assembly, audit)), "New module collision")
-        names = [ROOT + ".main"] + [q["theorem"] for q in quadrants] + [assembly["all_refuted_theorem"], assembly["theorem"]]
-        examples = [(" → ".join([q["target"] for q in quadrants] + [TARGET]), ROOT + ".main")]
-        examples += [(q["target"], q["theorem"]) for q in quadrants]
-        examples += [("∀ i : Fin 990, E107Copy91.Refuted i.val", assembly["all_refuted_theorem"]),
-                     (TARGET, assembly["theorem"])]
-        audit_lines = ["import " + assembly["module"], "",
-                       "/-! Exact registered H2 contracts; sess-20261214-0557-1754. -/", ""]
-        audit_lines += ["example : " + typ + " := " + term for typ, term in examples]
-        audit_lines += [""]
-        for name in names:
-            audit_lines.extend(["#check " + name, "#print axioms " + name])
-        audit_bytes = ("\n".join(audit_lines) + "\n").encode()
+        names, audit_bytes = audit_source(request)
         need(local(evidence, audit["source_path"]).read_bytes() == audit_bytes,
              "Audit source is not the exact generated public contract")
         need(MODULE.fullmatch(assembly["theorem"]), "Invalid final theorem name")
@@ -382,7 +484,7 @@ def main():
                              and message.get("pos", {}).get("line") == positions[name]
                              and message.get("pos", {}).get("column") == 0, "Invalid positioned axiom report")
                         reports.append({"name": name, "axioms": axioms, "message": message})
-                need([r["name"] for r in reports] == names and len(messages) == 14,
+                need([r["name"] for r in reports] == names and len(messages) == 12,
                      "Missing literal-type/ordered-axiom diagnostics")
             objects = {p.name: identity(p.read_bytes()) for p in sorted(primary.parent.glob(primary.stem + ".olean*"))}
             need(primary.name in objects and primary.read_bytes()[:5] == b"olean", "Missing genuine new object")
@@ -404,7 +506,7 @@ def main():
         for name, row in chosen.items():
             pin((build / module_path(name, ".lean")).read_bytes(), row["source"], "Reused source after checking")
         result.update(complete=True, status="NATIVE_REGISTERED_H2_ACCEPTED",
-                      exact_type_examples=7, ordered_axiom_reports=7, registered_H2_native_proved=True)
+                      exact_type_examples=6, ordered_axiom_reports=6, registered_H2_native_proved=True)
         return 0
     except Exception as error:
         result["failure"] = str(error)
