@@ -1,0 +1,252 @@
+{
+  "borrowed_theorems": [
+    "E128Session1a4f.CompactSelection.exists_le_of_positive_weighted_sum",
+    "E128Session1a4f.Compact.dual_sound",
+    "E128Session1a4f.Compact.takeHalf_capacity",
+    "E128Session1a4f.Compact.leaf_sound",
+    "E128Session1a4f.Compact.tree_sound"
+  ],
+  "compact14_inputs": {
+    "bytes": 3489,
+    "git_blob": "60bce82fafabb82d30d8986b2b6f4db645ec0d07",
+    "sha256": "2750addac7103ad171bfd0e92d3a8071122b17e216fc1be6037cf0ac1cbb4618"
+  },
+  "compile_timeout_seconds": 1200,
+  "contract": {
+    "bytes": 6258,
+    "content": "import E128Session46fb.Compact14Probe14\nimport E128Session46fb.D2Assemble\n\nset_option autoImplicit false\nnamespace E128Expected46fb\nopen scoped BigOperators\nuniverse u\ndef tab {\u03b1 : Type u} (xs : List \u03b1) : Fin xs.length \u2192 \u03b1 := fun i => xs.get i\n\ndef expectedAdj : Fin 14 \u2192 Fin 14 \u2192 \u2124 := tab [tab [0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0], tab [0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0], tab [0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0], tab [1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0], tab [1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0], tab [1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0], tab [0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], tab [0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0], tab [1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1], tab [0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0], tab [0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1], tab [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0], tab [0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1], tab [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0]]\ndef expectedRows : Fin 32 \u2192 Fin 14 \u2192 \u2124 := tab [tab [0, (-1), (-1), (-1), 0, 0, 0, 0, 0, 0, (-1), 0, 0, 0], tab [0, 0, (-1), (-1), (-1), 0, 0, 0, 0, 0, (-1), 0, 0, 0], tab [0, 0, 0, (-1), (-1), (-1), 0, 0, (-1), 0, (-1), 0, 0, 0], tab [0, 0, 0, (-1), (-1), (-1), 0, 0, (-1), 0, 0, (-1), 0, 0], tab [0, 0, 0, 0, (-1), (-1), (-1), 0, (-1), 0, 0, (-1), 0, 0], tab [0, 0, 0, 0, 0, (-1), (-1), (-1), (-1), 0, 0, (-1), 0, 0], tab [0, 0, 0, 0, 0, 0, (-1), (-1), (-1), 0, 0, 0, (-1), 0], tab [(-1), (-1), (-1), 0, 0, 0, 0, 0, 0, (-1), 0, 0, (-1), 0], tab [(-1), (-1), 0, 0, 0, 0, 0, (-1), 0, (-1), 0, 0, (-1), 0], tab [(-1), 0, 0, 0, 0, 0, (-1), (-1), 0, (-1), 0, 0, (-1), 0], tab [(-1), (-1), (-1), 0, 0, 0, 0, 0, 0, 0, (-1), 0, (-1), 0], tab [0, 0, 0, 0, 0, 0, 0, 0, (-1), 0, (-1), 0, (-1), 0], tab [0, (-1), (-1), (-1), 0, 0, 0, 0, 0, 0, 0, 0, 0, (-1)], tab [0, 0, (-1), (-1), (-1), 0, 0, 0, 0, 0, 0, 0, 0, (-1)], tab [(-1), (-1), (-1), 0, 0, 0, 0, 0, 0, (-1), 0, 0, 0, (-1)], tab [(-1), (-1), 0, 0, 0, 0, 0, (-1), 0, (-1), 0, 0, 0, (-1)], tab [(-1), 0, 0, 0, 0, 0, (-1), (-1), 0, (-1), 0, 0, 0, (-1)], tab [0, 0, 0, (-1), (-1), (-1), 0, 0, 0, 0, 0, (-1), 0, (-1)], tab [0, 0, 0, 0, (-1), (-1), (-1), 0, 0, 0, 0, (-1), 0, (-1)], tab [0, 0, 0, 0, 0, (-1), (-1), (-1), 0, 0, 0, (-1), 0, (-1)], tab [0, 0, 0, 0, 0, 0, (-1), (-1), 0, (-1), 0, (-1), 0, (-1)], tab [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], tab [1, 0, 0, 0, 0, (-1), 0, 0, 0, 0, 0, 0, 0, 0], tab [0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1], tab [0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0], tab [0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0], tab [0, 0, 0, 0, (-1), (-1), (-1), (-1), (-1), 0, 0, (-1), 0, (-1)], tab [0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0], tab [0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1], tab [0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0], tab [(-1), 0, 0, 0, 0, (-1), (-1), (-1), (-1), (-1), 0, (-1), 0, (-1)], tab [0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0]]\ndef expectedBeta : Fin 32 \u2192 \u2124 := tab [(-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), (-16), 20, 0, 20, 20, 20, (-20), 20, 20, 20, (-20), 20]\n\n/-- Every closed integer row, including the signed branch path, remains a premise.\nThe conclusion is expanded in ordinary real sums, independently of Good/Holds. -/\ntheorem conditional_leaf_type (w : Fin 14 \u2192 \u211d) (hw : \u2200 i, 0 \u2264 w i)\n    (hs : \u2200 r : Fin 32, 0 \u2264 \u2211 i : Fin 14,\n      (((40 * expectedRows r i - expectedBeta r : \u2124) : \u211d) * w i)) :\n    \u2203 t : Fin 14 \u2192 \u211d, (\u2200 i, 0 \u2264 t i \u2227 t i \u2264 w i) \u2227\n      (\u2211 i, t i) = (\u2211 i, w i) / 2 \u2227\n      (\u2211 i, \u2211 j, (expectedAdj i j : \u211d) * t i * t j) \u2264\n        (\u2211 i, w i)^2 / 25 := by\n  exact E128Session46fb.Compact14Probe14.conditional w hw hs\n\nend E128Expected46fb\n\n\n/-!\nSession sess-20261214-0605-46fb. Independent literal type contracts for\nsemantic branch assembly. The second assertion spells out both signed append\nsystems, all row inequalities, homogeneous half mass and ordered graph energy.\nIt assumes both complete child cores and asserts no concrete D2 core.\n-/\n\nset_option autoImplicit false\n\nnamespace E128Expected46fb\n\nopen scoped BigOperators\n\ntheorem d2_assemble_system_ext_literal {m : \u2115}\n    (row row' : Fin m \u2192 Fin 14 \u2192 \u2124) (beta beta' : Fin m \u2192 \u2124)\n    (hrow : \u2200 i j, row i j = row' i j)\n    (hbeta : \u2200 i, beta i = beta' i) :\n    ({ row := row, beta := beta } : E128Session1a4f.Compact.LinearSystem m) =\n      ({ row := row', beta := beta' } : E128Session1a4f.Compact.LinearSystem m) :=\n  E128Session46fb.D2Assemble.system_ext _ _ hrow hbeta\n\ntheorem d2_assemble_split_literal {m : \u2115}\n    (row : Fin m \u2192 Fin 14 \u2192 \u2124) (beta : Fin m \u2192 \u2124)\n    (a : Fin 14 \u2192 \u2124) (b : \u2124) (g : E128Session1a4f.Compact.Graph)\n    (hge : \u2200 w : Fin 14 \u2192 \u211d,\n      (\u2200 i, 0 \u2264 w i) \u2192\n      (\u2200 k : Fin (m + 1), 0 \u2264 \u2211 i : Fin 14,\n        (((40 * ((if h : k.val < m then row \u27e8k.val, h\u27e9 else a) i) -\n          (if h : k.val < m then beta \u27e8k.val, h\u27e9 else b) : \u2124) : \u211d) * w i)) \u2192\n      \u2203 t : Fin 14 \u2192 \u211d,\n        (\u2200 i, 0 \u2264 t i \u2227 t i \u2264 w i) \u2227\n        (\u2211 i, t i) = (\u2211 i, w i) / 2 \u2227\n        (\u2211 i, \u2211 j, (g.adj i j : \u211d) * t i * t j) \u2264 (\u2211 i, w i)^2 / 25)\n    (hle : \u2200 w : Fin 14 \u2192 \u211d,\n      (\u2200 i, 0 \u2264 w i) \u2192\n      (\u2200 k : Fin (m + 1), 0 \u2264 \u2211 i : Fin 14,\n        (((40 * ((if h : k.val < m then row \u27e8k.val, h\u27e9 else fun j => -a j) i) -\n          (if h : k.val < m then beta \u27e8k.val, h\u27e9 else -b) : \u2124) : \u211d) * w i)) \u2192\n      \u2203 t : Fin 14 \u2192 \u211d,\n        (\u2200 i, 0 \u2264 t i \u2227 t i \u2264 w i) \u2227\n        (\u2211 i, t i) = (\u2211 i, w i) / 2 \u2227\n        (\u2211 i, \u2211 j, (g.adj i j : \u211d) * t i * t j) \u2264 (\u2211 i, w i)^2 / 25) :\n    \u2200 w : Fin 14 \u2192 \u211d,\n      (\u2200 i, 0 \u2264 w i) \u2192\n      (\u2200 k : Fin m, 0 \u2264 \u2211 i : Fin 14,\n        (((40 * row k i - beta k : \u2124) : \u211d) * w i)) \u2192\n      \u2203 t : Fin 14 \u2192 \u211d,\n        (\u2200 i, 0 \u2264 t i \u2227 t i \u2264 w i) \u2227\n        (\u2211 i, t i) = (\u2211 i, w i) / 2 \u2227\n        (\u2211 i, \u2211 j, (g.adj i j : \u211d) * t i * t j) \u2264 (\u2211 i, w i)^2 / 25 :=\n  E128Session46fb.D2Assemble.split_sound\n    ({ row := row, beta := beta } : E128Session1a4f.Compact.LinearSystem m)\n    a b g hge hle\n\nend E128Expected46fb\n",
+    "git_blob": "d50f7fd1748cd1934042c9067ba1d47023bb36ae",
+    "module": "E128Expected46fb",
+    "sha256": "60a78af605092d3ef45556eabc1cb74ba93ea362eec6100a716a49bc622e9fd9",
+    "theorems": [
+      "E128Expected46fb.conditional_leaf_type",
+      "E128Expected46fb.d2_assemble_system_ext_literal",
+      "E128Expected46fb.d2_assemble_split_literal"
+    ]
+  },
+  "data": [
+    {
+      "bytes": 1852,
+      "git_blob": "b3fa3069dd09be9d77644964bb6645a07a00f0d2",
+      "path": "verification/erdos128/session-46fb/harness/specs/leaf14-assembly-01.json",
+      "sha256": "2be796894c293f4dde26ad8561c54263eb299fd5efe95e3b9e65ecc593e693c9"
+    },
+    {
+      "bytes": 2792,
+      "git_blob": "fef33fadd9ad87d8a7f3cbd344eb3150132d2fb8",
+      "path": "verification/erdos128/session-46fb/independent/compact14-emitter/probes/leaf14-local-01/input-record.json",
+      "sha256": "710c728c2e269b1af9bf83f0d4e647ac4f5c718417dd02c41c756eb80ce5e8f5"
+    },
+    {
+      "bytes": 25817,
+      "git_blob": "f883a2a1e06a8ad04486e51c26ac6afdca2a554b",
+      "path": "verification/erdos128/session-46fb/independent/compact14-emitter/probes/leaf14-local-01/integer-data.json",
+      "sha256": "3a705500e8d640332ca7787089b90425133c8a404db671c99853aab77f90e0f8"
+    },
+    {
+      "bytes": 5826,
+      "git_blob": "a03c9ae7c706ad6ec2e2ddb228d718b181b744dd",
+      "path": "verification/erdos128/session-46fb/independent/compact14-emitter/probes/leaf14-local-01/generation-receipt.json",
+      "sha256": "3856755d6c99a8559be59fc59c295274026e9cddb65948687324adb0a2b4553d"
+    },
+    {
+      "bytes": 4751,
+      "git_blob": "af2fb93008de81f57e82f89cc971da05532e50ab",
+      "path": "verification/erdos128/session-46fb/independent/compact14-emitter/probes/leaf14-local-01/local-execution.json",
+      "sha256": "56d23639e78808c3fab46b8f3a8b9e4d0025813b74a98d9249b4b5ce910c37a2"
+    },
+    {
+      "bytes": 21602,
+      "git_blob": "8cb2e7a097693947975230cc1eefe58f19dcb61a",
+      "path": "verification/erdos128/session-46fb/independent/compact14-emitter/emit_leaf.py",
+      "sha256": "1a71f4af557b6d5103e9949d9b34bc4f5233543373aa6b921fb48ea04c2e36d8"
+    },
+    {
+      "bytes": 3489,
+      "git_blob": "60bce82fafabb82d30d8986b2b6f4db645ec0d07",
+      "path": "verification/erdos128/session-46fb/harness/compact14.json",
+      "sha256": "2750addac7103ad171bfd0e92d3a8071122b17e216fc1be6037cf0ac1cbb4618"
+    },
+    {
+      "bytes": 6258,
+      "git_blob": "d50f7fd1748cd1934042c9067ba1d47023bb36ae",
+      "path": "verification/erdos128/session-46fb/harness/contracts/leaf14-assembly-01.lean",
+      "sha256": "60a78af605092d3ef45556eabc1cb74ba93ea362eec6100a716a49bc622e9fd9"
+    }
+  ],
+  "dependency_profile": "compact14_1a4f_054d3f13",
+  "kernel_timeout_seconds": 900,
+  "kind": "E128_D2_46FB",
+  "modules": [
+    {
+      "bytes": 5002,
+      "git_blob": "b3b981a118fb65174c65bd515a10f77531fbcdef",
+      "module": "Interpolation",
+      "original_commit": "cab699ae1168696a0bef6ff3be234429737df6b2",
+      "original_path": "research/math-fleet/workers/w9061604/vega16/f-only-donors/inputs/Interpolation.lean",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/Interpolation.lean",
+      "sha256": "8ae7eb6267b9283f69f35ee7a67e28c09682b2a2d76b816aef8046916fe05992"
+    },
+    {
+      "bytes": 15335,
+      "git_blob": "54174baa96d7350e1211bd735a4ec250c4d03a22",
+      "module": "W160Mask",
+      "original_commit": "cab699ae1168696a0bef6ff3be234429737df6b2",
+      "original_path": "research/math-fleet/workers/w9061604/vega16/f-only-donors/inputs/W160Mask.lean",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/W160Mask.lean",
+      "sha256": "492602662f06ffc522a258291f1d08c9c26321271801fb4239c9ccc7222d0131"
+    },
+    {
+      "bytes": 4359,
+      "git_blob": "ebd5533934c53532973a9373b319ea2e463e313f",
+      "module": "SupportLift",
+      "original_commit": "cab699ae1168696a0bef6ff3be234429737df6b2",
+      "original_path": "research/math-fleet/workers/w9061604/vega16/f-only-donors/inputs/SupportLift.lean",
+      "path": "verification/erdos128/session-82f0/inputs/inputs/SupportLift.lean",
+      "sha256": "5fda7cf5fa8bbaa9d50169a65abb4fbb8d17e4f7c1704c1ebb7a516a0d2ea5fd"
+    },
+    {
+      "bytes": 11603,
+      "git_blob": "09eecfbe966f786dd49c29057168c73f3664c122",
+      "module": "VegaDonors",
+      "original_commit": "cab699ae1168696a0bef6ff3be234429737df6b2",
+      "original_path": "research/math-fleet/workers/w9061604/vega16/f-only-donors/VegaDonors.lean",
+      "path": "verification/erdos128/session-82f0/inputs/VegaDonors.lean",
+      "sha256": "da2f4cd2c0ecb34b5b4b6bc47ebc36cf80caa58c77a4205b798c7edce4f8b563"
+    },
+    {
+      "bytes": 1479,
+      "git_blob": "5e67d496a0857b5f95a88db9bdc736416060077e",
+      "module": "E128Session1a4f.CompactSelection",
+      "original_commit": "054d3f13d80b9859cacafd919109bc2f60791f3b",
+      "original_path": "lemmas/E128Session1a4f/CompactSelection.lean",
+      "path": "verification/erdos128/session-46fb/inputs/compact14/E128Session1a4f/CompactSelection.lean",
+      "sha256": "20b42d2a4120c7ba90e11a7e086b80006cc5d3ce05a6f5243fe6785376dd438e"
+    },
+    {
+      "bytes": 5749,
+      "git_blob": "cca49988eec75fff9cdd98f43f07cba08a1782a8",
+      "module": "E128Session1a4f.Compact.Algebra",
+      "original_commit": "054d3f13d80b9859cacafd919109bc2f60791f3b",
+      "original_path": "lemmas/E128Session1a4f/Compact/Algebra.lean",
+      "path": "verification/erdos128/session-46fb/inputs/compact14/E128Session1a4f/Compact/Algebra.lean",
+      "sha256": "937bcaee09cff50858a96beabe05a1968155a77312392ff2c9dd253bf9288be6"
+    },
+    {
+      "bytes": 4893,
+      "git_blob": "4dcbd70107a3822a117299b41e754834dade4c43",
+      "module": "E128Session1a4f.Compact.Capacity",
+      "original_commit": "054d3f13d80b9859cacafd919109bc2f60791f3b",
+      "original_path": "lemmas/E128Session1a4f/Compact/Capacity.lean",
+      "path": "verification/erdos128/session-46fb/inputs/compact14/E128Session1a4f/Compact/Capacity.lean",
+      "sha256": "75b62c4e545145b8b222181081f42125c58e62b140c2371f1e2e70f596634113"
+    },
+    {
+      "bytes": 7661,
+      "git_blob": "b92dee5eb5252e6e4d0f916a8c72583ec6e0d3d4",
+      "module": "E128Session1a4f.Compact.Half",
+      "original_commit": "054d3f13d80b9859cacafd919109bc2f60791f3b",
+      "original_path": "lemmas/E128Session1a4f/Compact/Half.lean",
+      "path": "verification/erdos128/session-46fb/inputs/compact14/E128Session1a4f/Compact/Half.lean",
+      "sha256": "e5b648f5bca9e22d03a2bdb8cc15e16c6915806d6356e7ef9241daccf537fc17"
+    },
+    {
+      "bytes": 5409,
+      "git_blob": "0bda877bae3e654dcd3928888b726a485ebf05f9",
+      "module": "E128Session1a4f.Compact.Certificate",
+      "original_commit": "054d3f13d80b9859cacafd919109bc2f60791f3b",
+      "original_path": "lemmas/E128Session1a4f/Compact/Certificate.lean",
+      "path": "verification/erdos128/session-46fb/inputs/compact14/E128Session1a4f/Compact/Certificate.lean",
+      "sha256": "c1fb203732d320fde53c6e0ce1d9a51ddda28ddb0cba39c03d346ad5cba469c2"
+    },
+    {
+      "bytes": 4021,
+      "git_blob": "b54f990f40e3e5ee37bc34585ebc24b4dd010067",
+      "module": "E128Session1a4f.Compact.Tree",
+      "original_commit": "054d3f13d80b9859cacafd919109bc2f60791f3b",
+      "original_path": "lemmas/E128Session1a4f/Compact/Tree.lean",
+      "path": "verification/erdos128/session-46fb/inputs/compact14/E128Session1a4f/Compact/Tree.lean",
+      "sha256": "688f64b6c2c5eaea3ddbe897472fa1a708b51ce1cf20015c6ca5623663be9a62"
+    },
+    {
+      "bytes": 6679,
+      "git_blob": "e9b40d9a58a173f9ca93e9fa9e762cd904969848",
+      "module": "E128Session46fb.Compact14Probe14",
+      "path": "lemmas/E128Session46fb/Compact14Probe14.lean",
+      "sha256": "91dc17a308a5ba86cc85023f4d73d2f358008c2ab998a80e902b94dfa8aaf8bc"
+    },
+    {
+      "bytes": 2224,
+      "git_blob": "95032eb812d976f0b53c510834ffa149678a9a2d",
+      "module": "E128Session46fb.D2Assemble",
+      "path": "lemmas/E128Session46fb/D2Assemble.lean",
+      "sha256": "a39754736a99f558a17494bb6cc68f1dfd0dce11037367b80dc1ad9247e026fb"
+    }
+  ],
+  "original_inputs": {
+    "bytes": 1909,
+    "git_blob": "b41ba48bfc59d73a45f401d8bb901f5ffd3c4d57",
+    "sha256": "956e2c7ca7d930bf25f4c55ad26f4d39d2c2b759eefeec49a2f88987e9651e75"
+  },
+  "pins": {
+    "bytes": 1436,
+    "git_blob": "3afd31ad88ed459f25f8f8ed8622927dba7ccb4f",
+    "sha256": "a70d9235cab993c831ba217d4bb70f63cd753d75aededa71a02fc3399034120b"
+  },
+  "registered_stock_verdict": null,
+  "schema_version": 1,
+  "session_id": "sess-20261214-0605-46fb",
+  "source_commit": "2ce27306b9264890946284998f9fe24a7c936c1f",
+  "source_tree": "27c9feca41d658bf7dc02a0214abd446d4c24385",
+  "spec": {
+    "compile_timeout_seconds": 1200,
+    "contract_imports": [
+      "E128Session46fb.Compact14Probe14",
+      "E128Session46fb.D2Assemble"
+    ],
+    "contract_path": "verification/erdos128/session-46fb/harness/contracts/leaf14-assembly-01.lean",
+    "contract_theorems": [
+      "E128Expected46fb.conditional_leaf_type",
+      "E128Expected46fb.d2_assemble_system_ext_literal",
+      "E128Expected46fb.d2_assemble_split_literal"
+    ],
+    "data": [
+      "verification/erdos128/session-46fb/independent/compact14-emitter/probes/leaf14-local-01/input-record.json",
+      "verification/erdos128/session-46fb/independent/compact14-emitter/probes/leaf14-local-01/integer-data.json",
+      "verification/erdos128/session-46fb/independent/compact14-emitter/probes/leaf14-local-01/generation-receipt.json",
+      "verification/erdos128/session-46fb/independent/compact14-emitter/probes/leaf14-local-01/local-execution.json",
+      "verification/erdos128/session-46fb/independent/compact14-emitter/emit_leaf.py",
+      "verification/erdos128/session-46fb/harness/compact14.json"
+    ],
+    "dependency_profile": "compact14_1a4f_054d3f13",
+    "kernel_timeout_seconds": 900,
+    "mode": "support_lemma",
+    "modules": [
+      {
+        "module": "E128Session46fb.Compact14Probe14",
+        "path": "lemmas/E128Session46fb/Compact14Probe14.lean"
+      },
+      {
+        "module": "E128Session46fb.D2Assemble",
+        "path": "lemmas/E128Session46fb/D2Assemble.lean"
+      }
+    ],
+    "schema_version": 1,
+    "scope": "One exact conditional q leaf with all32 signed row hypotheses plus generic semantic split assembly. No unconditional D2 core, donor or registered theorem.",
+    "theorems": [
+      "E128Session46fb.Compact14Probe14.checked",
+      "E128Session46fb.Compact14Probe14.conditional",
+      "E128Session46fb.D2Assemble.system_ext",
+      "E128Session46fb.D2Assemble.split_sound"
+    ],
+    "total_timeout_seconds": 5400
+  },
+  "spec_path": "verification/erdos128/session-46fb/harness/specs/leaf14-assembly-01.json",
+  "theorems": [
+    "E128Session46fb.Compact14Probe14.checked",
+    "E128Session46fb.Compact14Probe14.conditional",
+    "E128Session46fb.D2Assemble.system_ext",
+    "E128Session46fb.D2Assemble.split_sound"
+  ],
+  "total_timeout_seconds": 5400
+}
