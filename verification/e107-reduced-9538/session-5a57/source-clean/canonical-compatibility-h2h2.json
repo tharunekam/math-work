@@ -1,0 +1,166 @@
+{
+  "schema": "e107-canonical-proof-body-compatibility/v1",
+  "session": "sess-20261214-0558-5a57",
+  "status": "DERIVED_SOURCE_ONLY_REQUIRES_SAME_STRICT_COMPLETE_GRAPH_AND_KERNEL_GATE",
+  "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1",
+  "original": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+    "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean",
+    "bytes": 31796,
+    "sha256": "c188fa0d17e7d8bf0a1f8575a7c0a7fbd0e57a5605b08ea06e4bd231308c2ba5",
+    "git_blob": "4aa9ea5ac3a1d47b12cfa777b1766ebb03b7bda7"
+  },
+  "derived": {
+    "repository": "tharunekam/math-work",
+    "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1H2R1.lean",
+    "bytes": 31836,
+    "sha256": "e1cd3d84ff5322d0ec0b6391d536c26f388942e265600eb5448f55191bc9135e",
+    "git_blob": "b3a66c3cf90f67ceefe6f93f1595780ce82c68ba"
+  },
+  "observed_failure": {
+    "activation_commit": "7ab8552340062b221711447ac7407db1af87e358",
+    "source_commit": "36a545961473a2ea6411429deccce58acc5893db",
+    "evidence_index": {
+      "bytes": 8614,
+      "sha256": "4e06cbac896fb4e1571582d63cf3e3e996e7cf3019bb74072318ab962bf9b8d6",
+      "git_blob": "c3428e05fd7df2d44921ac71cee4288087fa666f"
+    },
+    "runs": [
+      {
+        "quadrant": 3,
+        "run_id": 49239500656,
+        "job_id": 151482301854,
+        "artifact_id": 16729735857,
+        "artifact_size_in_bytes": 1006424,
+        "artifact_digest": "sha256:52d1a30105d147e2efa0ddaf7fc13e3b818d35e0d4efff8608633d131e2b8fbf"
+      },
+      {
+        "quadrant": 4,
+        "run_id": 49239500635,
+        "job_id": 151482302180,
+        "artifact_id": 16728283505,
+        "artifact_size_in_bytes": 1005572,
+        "artifact_digest": "sha256:12979a2909d2b9c7eb417ea77cc7a8e61ee17993b2eb2a3953f44aba20fba99f"
+      }
+    ],
+    "stdout": {
+      "bytes": 1642,
+      "sha256": "790e9462bbde9d1cb4a7330bf37ac35e376be40bfa984966fcaec649dc70e3a4",
+      "git_blob": "9609f884024411c3057b203d678de25291ca8460"
+    },
+    "stderr_bytes": 0,
+    "compiler_exit_code": 1,
+    "unchanged_success_reader_rejected_both": true,
+    "diagnostics": [
+      {
+        "kind": "linter.unusedVariables",
+        "line": 50,
+        "column": 57,
+        "name": "h3"
+      },
+      {
+        "kind": "linter.unusedVariables",
+        "line": 60,
+        "column": 19,
+        "name": "h1"
+      },
+      {
+        "kind": "deprecated tactic",
+        "line": 207,
+        "column": 6,
+        "name": "push_neg"
+      }
+    ]
+  },
+  "exact_replacements": [
+    {
+      "original_start_line": 51,
+      "before": "    h a b c = u :=\n  (packet_of_mid_ne hp hab hbc hcd hne h1 h2).1\n",
+      "after": "    h a b c = u := by\n  clear h3\n  exact (packet_of_mid_ne hp hab hbc hcd hne h1 h2).1\n",
+      "reason": "Explicitly discard the redundant h3 assumption while preserving the exact private theorem signature and original projection proof term."
+    },
+    {
+      "original_start_line": 61,
+      "before": "    h b c d = v :=\n  (packet_of_mid_ne hp hab hbc hcd hne h2 h3).2\n",
+      "after": "    h b c d = v := by\n  clear h1\n  exact (packet_of_mid_ne hp hab hbc hcd hne h2 h3).2\n",
+      "reason": "Explicitly discard the redundant h1 assumption while preserving the exact private theorem signature and original projection proof term."
+    },
+    {
+      "original_start_line": 207,
+      "before": "      push_neg at hne\n",
+      "after": "      push Not at hne\n",
+      "reason": "Use the direct supported syntax suggested by the pinned compiler for the same negation push."
+    }
+  ],
+  "mathematical_scope": "The two private theorem statements and all binder names remain byte-identical. Explicit clear tactics discard the corresponding redundant local assumption before the identical existing projection proof. The third edit uses the supported push Not syntax for the same local negation normalization. All imports, definitions, theorem types, hypotheses, credits and options are preserved.",
+  "pinned_Lean_source_support": {
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "files": [
+      {
+        "path": "src/Lean/Elab/Tactic/BuiltinTactic.lean",
+        "git_blob": "9ac72035c41bb6175b7b6f262220e570d44586cd",
+        "lines": [
+          408,
+          416
+        ],
+        "fact": "clear resolves its explicit syntax identifiers with getFVarIds before removing them from the goal context."
+      },
+      {
+        "path": "src/Lean/Elab/Tactic/ElabTerm.lean",
+        "git_blob": "f956c86be3f826312d1289018b6f880ec2195509",
+        "lines": [
+          270,
+          278
+        ],
+        "fact": "getFVarId elaborates each identifier as a term and resolves the matching fvar."
+      },
+      {
+        "path": "src/Lean/Linter/UnusedVariables.lean",
+        "git_blob": "5fffdbe0d2d380a83e0aa43656b54af7c56c7b8c",
+        "lines": [
+          421,
+          447
+        ],
+        "fact": "The unused-variables linter records direct term fvar references as uses."
+      }
+    ],
+    "qualification": "Source-level justification only. Native strict compilation and fresh kernel replay are still required."
+  },
+  "actual_static_execution": {
+    "command_kind": "Native Python source hashing, exact forward/inverse edit checks, complete declaration-prefix comparison, import/option comparison and unified diff",
+    "exit_code": 0,
+    "status": "PASS_STATIC",
+    "original": {
+      "bytes": 31796,
+      "sha256": "c188fa0d17e7d8bf0a1f8575a7c0a7fbd0e57a5605b08ea06e4bd231308c2ba5",
+      "git_blob": "4aa9ea5ac3a1d47b12cfa777b1766ebb03b7bda7"
+    },
+    "derived": {
+      "bytes": 31836,
+      "sha256": "e1cd3d84ff5322d0ec0b6391d536c26f388942e265600eb5448f55191bc9135e",
+      "git_blob": "b3a66c3cf90f67ceefe6f93f1595780ce82c68ba"
+    },
+    "exact_inverse": true,
+    "declaration_prefix_count": 15,
+    "declaration_prefix_sha256": "24182cd2fb083ec230edf3100414293ba4ffbfe0a63c49ecd52efc8b45da98b2",
+    "unchanged_imports": [
+      "import OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1"
+    ],
+    "unchanged_option_lines": [],
+    "unified_diff": "--- original\n+++ owned-compatibility\n@@ -48,8 +48,9 @@\n       (h a b d = h a c d ∧ h a c d = h b c d))\n     {a b c d : Fin 16} (hab : a < b) (hbc : b < c) (hcd : c < d) {u v : Bool}\n     (hne : u ≠ v) (h1 : h a b d = u) (h2 : h a c d = v) (h3 : h b c d = v) :\n-    h a b c = u :=\n-  (packet_of_mid_ne hp hab hbc hcd hne h1 h2).1\n+    h a b c = u := by\n+  clear h3\n+  exact (packet_of_mid_ne hp hab hbc hcd hne h1 h2).1\n \n private theorem packet_of_first_ne {h : Fin 16 → Fin 16 → Fin 16 → Bool}\n     (hp : ∀ a b c d, a < b → b < c → c < d →\n@@ -58,8 +59,9 @@\n       (h a b d = h a c d ∧ h a c d = h b c d))\n     {a b c d : Fin 16} (hab : a < b) (hbc : b < c) (hcd : c < d) {u v : Bool}\n     (hne : u ≠ v) (h1 : h a b c = u) (h2 : h a b d = u) (h3 : h a c d = v) :\n-    h b c d = v :=\n-  (packet_of_mid_ne hp hab hbc hcd hne h2 h3).2\n+    h b c d = v := by\n+  clear h1\n+  exact (packet_of_mid_ne hp hab hbc hcd hne h2 h3).2\n \n private theorem xor4_pair (u v : Bool) : (((u.xor u).xor v).xor v) = false := by\n   cases u <;> cases v <;> rfl\n@@ -204,7 +206,7 @@\n     constructor\n     · rintro ⟨hpU, hpL⟩\n       by_contra hne\n-      push_neg at hne\n+      push Not at hne\n       have hpa : a < p := lt_of_le_of_ne (hbndU p hpU).1 (Ne.symm hne.1)\n       have hpb : p < b := lt_of_le_of_ne (hbndU p hpU).2 hne.2\n       have ht : h a p b = true := hU a haU p hpU b hbU hpa hpb\n",
+    "lean_executed": false
+  },
+  "original_upstream_source_overwritten": false,
+  "peer_source_overwritten": false,
+  "strict_flags_changed": false,
+  "linter_options_changed": false,
+  "hypotheses_changed": false,
+  "theorem_signatures_changed": false,
+  "Lean_executed": false,
+  "accepted_native_quadrant": false,
+  "official_stock_accepted": false,
+  "root_problem_proved": false,
+  "publication_performed": false,
+  "ref_mutation_by_subagent": false
+}

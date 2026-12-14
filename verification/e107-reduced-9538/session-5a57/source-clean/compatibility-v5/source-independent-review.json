@@ -1,0 +1,308 @@
+{
+  "schema": "e107-third-canonical-compatibility-independent-review/v1",
+  "session": "sess-20261214-0558-5a57",
+  "reviewer": "/root/audit_swarm",
+  "conclusion": "PASS_STATIC_MINIMAL_SOURCE_REVIEW",
+  "review_scope": "Exact owned proof-body cleanup and authenticated original v4 failure text. This is permission to stage the reviewed source and construct otherwise unchanged strict controls; it is not native Lean acceptance.",
+  "original": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+    "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean",
+    "bytes": 31796,
+    "sha256": "c188fa0d17e7d8bf0a1f8575a7c0a7fbd0e57a5605b08ea06e4bd231308c2ba5",
+    "git_blob": "4aa9ea5ac3a1d47b12cfa777b1766ebb03b7bda7"
+  },
+  "derived": {
+    "repository": "tharunekam/math-work",
+    "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1H2R1.lean",
+    "bytes": 31836,
+    "sha256": "e1cd3d84ff5322d0ec0b6391d536c26f388942e265600eb5448f55191bc9135e",
+    "git_blob": "b3a66c3cf90f67ceefe6f93f1595780ce82c68ba"
+  },
+  "provenance": {
+    "git_blob": "9f466131d5d17e8b034678c3134b853e3477a65c",
+    "bytes": 8018,
+    "sha256": "93d727bbc7a05f2d72bd3bae41ced4a79a0096065336cfe1742768bb18f225a2"
+  },
+  "independent_source_checks": {
+    "original": {
+      "bytes": 31796,
+      "sha256": "c188fa0d17e7d8bf0a1f8575a7c0a7fbd0e57a5605b08ea06e4bd231308c2ba5"
+    },
+    "derived": {
+      "bytes": 31836,
+      "sha256": "e1cd3d84ff5322d0ec0b6391d536c26f388942e265600eb5448f55191bc9135e"
+    },
+    "original_pin": true,
+    "derived_pin": true,
+    "changes": [
+      {
+        "original_start_line": 51,
+        "before_count": 1,
+        "after_count": 1,
+        "pass": true
+      },
+      {
+        "original_start_line": 61,
+        "before_count": 1,
+        "after_count": 1,
+        "pass": true
+      },
+      {
+        "original_start_line": 207,
+        "before_count": 1,
+        "after_count": 1,
+        "pass": true
+      }
+    ],
+    "forward_identical": true,
+    "inverse_identical": true,
+    "declaration_count": 15,
+    "decl_prefixes_equal": true,
+    "import_options_identical": true,
+    "imports_options": [
+      "import OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1"
+    ],
+    "new_regions_forbidden": false,
+    "whole_source_forbidden": true,
+    "placeholders_present": false,
+    "custom_axiom_declarations_present": false,
+    "unsafe_declarations_present": false,
+    "whole_source_keyword_note": "The sole broad forbidden-word hit is the mathematical word 'axiom' in the unchanged introductory comment, not a Lean declaration."
+  },
+  "exact_replacements": [
+    {
+      "original_start_line": 51,
+      "before": "    h a b c = u :=\n  (packet_of_mid_ne hp hab hbc hcd hne h1 h2).1\n",
+      "after": "    h a b c = u := by\n  clear h3\n  exact (packet_of_mid_ne hp hab hbc hcd hne h1 h2).1\n",
+      "reason": "Explicitly discard the redundant h3 assumption while preserving the exact private theorem signature and original projection proof term."
+    },
+    {
+      "original_start_line": 61,
+      "before": "    h b c d = v :=\n  (packet_of_mid_ne hp hab hbc hcd hne h2 h3).2\n",
+      "after": "    h b c d = v := by\n  clear h1\n  exact (packet_of_mid_ne hp hab hbc hcd hne h2 h3).2\n",
+      "reason": "Explicitly discard the redundant h1 assumption while preserving the exact private theorem signature and original projection proof term."
+    },
+    {
+      "original_start_line": 207,
+      "before": "      push_neg at hne\n",
+      "after": "      push Not at hne\n",
+      "reason": "Use the direct supported syntax suggested by the pinned compiler for the same negation push."
+    }
+  ],
+  "proof_reasoning": [
+    "packet_of_last_ne retains its entire original signature, including h3. Its new proof explicitly clears that redundant local hypothesis and applies exactly the previous first projection from packet_of_mid_ne. h3 occurs in neither the goal nor the retained projection arguments, so removing it from the local proof context does not alter the proposition being proved.",
+    "packet_of_first_ne retains its entire original signature, including h1. Its new proof explicitly clears that redundant local hypothesis and applies exactly the previous second projection from packet_of_mid_ne. h1 occurs in neither the goal nor the retained projection arguments.",
+    "The compiler's exact deprecation diagnostic identifies push Not as the direct replacement for push_neg, including the macro translation that preserves the optional location. The replacement remains at hne in the same union_cup_cap subproof; all following bounds and Boolean contradiction steps are byte-identical.",
+    "All 15 top-level declaration prefixes through the proof delimiter, imports, options, theorem binder names, theorem assumptions, definitions, credits, and every other source byte are preserved by exact inverse comparison. No binder is renamed or removed and no linter option is added.",
+    "The independently read pinned Lean source confirms clear elaborates its explicit variable identifiers through getFVarIds/getFVarId; the unused-variable linter records direct term fvar references. This supports the intended strict-linter behavior, which still requires the actual native run."
+  ],
+  "pinned_Lean_source_support": {
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "files": [
+      {
+        "name": "BuiltinTactic",
+        "git_blob": "9ac72035c41bb6175b7b6f262220e570d44586cd",
+        "source_url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Elab/Tactic/BuiltinTactic.lean",
+        "reviewed_excerpt": "@[builtin_tactic Lean.Parser.Tactic.clear] def evalClear : Tactic := fun stx =>\n  match stx with\n  | `(tactic| clear $hs*) => do\n    let fvarIds ← getFVarIds hs\n    let fvarIds ← withMainContext <| sortFVarIds fvarIds\n    for fvarId in fvarIds.reverse do\n      withMainContext do\n        let mvarId ← (← getMainGoal).clear fvarId\n        replaceMainGoal [mvarId]"
+      },
+      {
+        "name": "ElabTerm",
+        "git_blob": "f956c86be3f826312d1289018b6f880ec2195509",
+        "source_url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Elab/Tactic/ElabTerm.lean",
+        "reviewed_excerpt": "def getFVarId (id : Syntax) : TacticM FVarId := withRef id <| withMainContext do\n  -- use apply-like elaboration to suppress insertion of implicit arguments\n  let e ← withoutRecover <| elabTermForApply id (mayPostpone := false)\n  match e with\n  | Expr.fvar fvarId => return fvarId\n  | _                => throwError \"Unexpected term `{e}`; expected single reference to variable\"\n\ndef getFVarIds (ids : Array Syntax) : TacticM (Array FVarId) := do\n  withMainContext do ids.mapM getFVarId"
+      },
+      {
+        "name": "UnusedVariables",
+        "git_blob": "5fffdbe0d2d380a83e0aa43656b54af7c56c7b8c",
+        "source_url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Linter/UnusedVariables.lean",
+        "reviewed_excerpt": "          | .fvar id .. =>\n            let some range := info.range? | return true\n            let .original .. := info.stx.getHeadInfo | return true -- we are not interested in canonical syntax here\n            if ti.isBinder then\n              -- This is a local variable declaration.\n              if ignored then return true\n              let some ldecl := ti.lctx.find? id | return true\n              -- Skip declarations which are outside the command syntax range, like `variable`s\n              -- (it would be confusing to lint these), or those which are macro-generated\n              if !cmdStxRange.contains range.start || ldecl.userName.hasMacroScopes then return true\n              let opts : LinterOptions := { toOptions := ci.options, linterSets }\n              -- we have to check for the option again here because it can be set locally\n              if !getLinterUnusedVariables opts then return true\n              let stx := skipDeclIdIfPresent info.stx\n              if let .str _ s := stx.getId then\n                -- If the variable name is `_foo` then it is intentionally (possibly) unused, so skip.\n                -- This is the suggested way to silence the warning\n                if s.startsWith \"_\" then return true\n              -- Record this either as a new `fvarDefs`, or an alias of an existing one\n              modify fun s =>\n                if let some ref := s.fvarDefs[range]? then\n                  { s with fvarDefs := s.fvarDefs.insert range { ref with aliases := ref.aliases.push id } }\n                else\n                  { s with fvarDefs := s.fvarDefs.insert range { userName := ldecl.userName, stx, opts := opts.toOptions, aliases := #[id] } }\n            else\n              -- Found a direct use, keep track of it\n              modify fun s => { s with fvarUses := s.fvarUses.insert id }"
+      }
+    ]
+  },
+  "original_v4_failure": {
+    "index_blob": "c3428e05fd7df2d44921ac71cee4288087fa666f",
+    "activation_commit": "7ab8552340062b221711447ac7407db1af87e358",
+    "source_commit": "36a545961473a2ea6411429deccce58acc5893db",
+    "independent_export_text_readbacks": [
+      {
+        "quadrant": 3,
+        "export_bytes": 306473,
+        "export_sha256": "848a423d4abcb4d14651ee3205d1374463cc668f840b46de41bacdba9e627350",
+        "text_files_checked": 45,
+        "text_failures": [],
+        "native_receipt_hash_correct": true,
+        "reader_receipt_hash_correct": true,
+        "reader_exit": 1,
+        "reader_rejection": "Original run did not succeed",
+        "quadrant_acceptance": false,
+        "native_commands": [
+          {
+            "label": "pinned-formal-base",
+            "exit_code": 0
+          },
+          {
+            "label": "native-OMAReductions.R_Erdos107_erdos_107_R1-compiler",
+            "exit_code": 0
+          },
+          {
+            "label": "native-OMAReductions.R_Erdos107_erdos_107_R1-kernel",
+            "exit_code": 0
+          },
+          {
+            "label": "native-OMAReductions.R_Erdos107_erdos_107_R1_H1_R1-compiler",
+            "exit_code": 0
+          },
+          {
+            "label": "native-OMAReductions.R_Erdos107_erdos_107_R1_H1_R1-kernel",
+            "exit_code": 0
+          },
+          {
+            "label": "native-OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1-compiler",
+            "exit_code": 0
+          },
+          {
+            "label": "native-OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1-kernel",
+            "exit_code": 0
+          },
+          {
+            "label": "native-OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1-compiler",
+            "exit_code": 1
+          }
+        ],
+        "failing_stdout": {
+          "bytes": 1642,
+          "sha256": "790e9462bbde9d1cb4a7330bf37ac35e376be40bfa984966fcaec649dc70e3a4",
+          "diagnostics": [
+            {
+              "kind": "linter.unusedVariables",
+              "line": 50,
+              "column": 57,
+              "data": "Variable name `h3` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _h3\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+            },
+            {
+              "kind": "linter.unusedVariables",
+              "line": 60,
+              "column": 19,
+              "data": "Variable name `h1` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _h1\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+            },
+            {
+              "kind": "[anonymous]",
+              "line": 207,
+              "column": 6,
+              "data": "`push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n"
+            }
+          ]
+        },
+        "failing_argv": [
+          "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+          "--root=.",
+          "-j1",
+          "-M24000",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-DautoImplicit=false",
+          "-DrelaxedAutoImplicit=false",
+          "--json",
+          "-o",
+          "OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.olean",
+          "OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean"
+        ],
+        "failing_exit_code": 1
+      },
+      {
+        "quadrant": 4,
+        "export_bytes": 297149,
+        "export_sha256": "cf6b22c3c1ded5ca528b428874dd95ac9920bf60905361a5a436583177952063",
+        "text_files_checked": 45,
+        "text_failures": [],
+        "native_receipt_hash_correct": true,
+        "reader_receipt_hash_correct": true,
+        "reader_exit": 1,
+        "reader_rejection": "Original run did not succeed",
+        "quadrant_acceptance": false,
+        "native_commands": [
+          {
+            "label": "pinned-formal-base",
+            "exit_code": 0
+          },
+          {
+            "label": "native-OMAReductions.R_Erdos107_erdos_107_R1-compiler",
+            "exit_code": 0
+          },
+          {
+            "label": "native-OMAReductions.R_Erdos107_erdos_107_R1-kernel",
+            "exit_code": 0
+          },
+          {
+            "label": "native-OMAReductions.R_Erdos107_erdos_107_R1_H1_R1-compiler",
+            "exit_code": 0
+          },
+          {
+            "label": "native-OMAReductions.R_Erdos107_erdos_107_R1_H1_R1-kernel",
+            "exit_code": 0
+          },
+          {
+            "label": "native-OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1-compiler",
+            "exit_code": 0
+          },
+          {
+            "label": "native-OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1-kernel",
+            "exit_code": 0
+          },
+          {
+            "label": "native-OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1-compiler",
+            "exit_code": 1
+          }
+        ],
+        "failing_stdout": {
+          "bytes": 1642,
+          "sha256": "790e9462bbde9d1cb4a7330bf37ac35e376be40bfa984966fcaec649dc70e3a4",
+          "diagnostics": [
+            {
+              "kind": "linter.unusedVariables",
+              "line": 50,
+              "column": 57,
+              "data": "Variable name `h3` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _h3\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+            },
+            {
+              "kind": "linter.unusedVariables",
+              "line": 60,
+              "column": 19,
+              "data": "Variable name `h1` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _h1\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+            },
+            {
+              "kind": "[anonymous]",
+              "line": 207,
+              "column": 6,
+              "data": "`push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n"
+            }
+          ]
+        },
+        "failing_argv": [
+          "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+          "--root=.",
+          "-j1",
+          "-M24000",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-DautoImplicit=false",
+          "-DrelaxedAutoImplicit=false",
+          "--json",
+          "-o",
+          "OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.olean",
+          "OMAReductions/R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1.lean"
+        ],
+        "failing_exit_code": 1
+      }
+    ],
+    "qualification": "I independently read and rehashed all 90 exported original text members, both native receipts, both rejection reports, and the complete export JSON files. I did not redownload the binary original ZIPs in this review; their API size/digest and archive authentication are preserved by the already reviewed executed exporter and its immutable exports."
+  },
+  "next_gate": "After a fresh immutable source checkpoint and updated source pins, retain the same 27-module Q3 / 20-module Q4 strict source compilation, independent fresh-kernel replay, exact 5/4 literal type-and-axiom reports, runtime isolation, warning-as-error, trust policy, full original artifact authentication, and final stock publication gate. No acceptance setting may be relaxed.",
+  "lean_executed_by_reviewer": false,
+  "accepted_native_quadrant": false,
+  "official_stock_accepted": false,
+  "root_problem_proved": false,
+  "publication_performed": false,
+  "ref_mutation_by_reviewer": false
+}
