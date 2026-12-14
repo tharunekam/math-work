@@ -56,6 +56,24 @@ int main(int argc,char**argv){
             }if(!changed)break;}
             int score=count(cover.begin(),cover.end(),0);auto [it,fresh]=pool.emplace(crt(r,wheel),score);assert(fresh||it->second==score);
         }
+        // Include every one-coordinate neighbor of each distinct optimum.
+        // The fixed set need not contain 256 distinct local optima.
+        vector<U> seeds;for(auto [r,k]:pool)seeds.push_back(r);
+        cout<<"local_optima "<<seeds.size()<<"\n";
+        for(U R:seeds){
+            vector<int> r;for(int p:wheel)r.push_back(R%p);
+            vector<int> cover(sh.size());for(unsigned j=0;j<wheel.size();j++)for(int i:buckets[j][r[j]])cover[i]++;
+            for(unsigned j=1;j<wheel.size();j++){
+                int old=r[j];for(int i:buckets[j][old])cover[i]--;
+                int base=count(cover.begin(),cover.end(),0);
+                for(int a=0;a<wheel[j];a++){
+                    int hits=0;for(int i:buckets[j][a])hits+=cover[i]==0;
+                    r[j]=a;int score=base-hits;
+                    auto [it,fresh]=pool.emplace(crt(r,wheel),score);assert(fresh||it->second==score);
+                }
+                r[j]=old;for(int i:buckets[j][old])cover[i]++;
+            }
+        }
         vector<pair<int,U>> ranked;for(auto [r,k]:pool)ranked.emplace_back(k,r);sort(ranked.begin(),ranked.end());assert(ranked.size()>=256);
         for(unsigned i=0;i<256;i++)selected.emplace(ranked[i].second,ranked[i].first);
         ofstream cls("classes.tsv");for(auto [r,k]:selected)cls<<dec(r)<<'\t'<<k<<'\n';
