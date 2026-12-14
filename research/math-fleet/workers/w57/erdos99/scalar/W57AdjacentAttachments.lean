@@ -26,11 +26,11 @@ theorem strip_exclusion {a b x y u v : ℝ}
     square_bound (by linarith only [hy]) (by linarith only [hy',hb'])
   have hxlo : (99:ℝ)/100 < x := by
     by_contra! hn
-    have hs := square_bound (by linarith only [hx] : -(99:ℝ)/100 ≤ x) hn
+    have hs := square_bound (c := (99:ℝ)/100) (by linarith only [hx]) hn
     nlinarith only [hs,hy2,hs₀]
   have hxhi : (99:ℝ)/100 < a-x := by
     by_contra! hn
-    have hs := square_bound (by linarith only [hxa] : -(99:ℝ)/100 ≤ a-x) hn
+    have hs := square_bound (c := (99:ℝ)/100) (by linarith only [hxa]) hn
     nlinarith only [hs,hyb2,hs₁]
   have halo : (198:ℝ)/100 < a := by linarith only [hxlo,hxhi]
   have ha2 : ((198:ℝ)/100)^2 ≤ a^2 := by
@@ -54,6 +54,9 @@ theorem triple_blocks (v : ℕ) (hv : 3 ≤ v) : v ≤ 5 * (v / 3) := by
 theorem turn_cap {D e f θ : ℝ} (hD : 0 < D)
     (he : e ≤ 8/D) (hf : f ≤ 8/D) (hθ : θ < (3/5)*(e+f)) :
     θ < (48/5)/D := by
-  linarith only [he,hf,hθ]
+  calc
+    θ < (3/5)*(e+f) := hθ
+    _ ≤ (3/5)*(8/D+8/D) := mul_le_mul_of_nonneg_left (add_le_add he hf) (by norm_num)
+    _ = (48/5)/D := by ring
 
 end W57.AdjacentAttachments
