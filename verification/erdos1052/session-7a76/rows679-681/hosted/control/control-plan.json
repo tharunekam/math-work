@@ -1,0 +1,316 @@
+{
+  "actual_hosted_proof_status": "NOT_RUN",
+  "branch": "swarm/problem-Erdos1052.erdos_1052",
+  "claim_commit": "3d0821b74d88388bc774a49d5e9c8327390ce3a3",
+  "control_prefix": "verification/erdos1052/session-7a76/rows679-681/hosted/control",
+  "dynamic_coverage": {
+    "N": "actual positive segment count from the complete verified trace",
+    "canonical_commands": "2N+15",
+    "named_axiom_reports": "N+23",
+    "source_modules": "N+6"
+  },
+  "generator_author": "/root/audit_prs",
+  "limits": {
+    "generation_action_cap": 4096,
+    "memory_mib": 3500,
+    "outer_row_seconds": 7200,
+    "per_command_seconds": 300,
+    "segment_fuel_bound": 16
+  },
+  "native_preflight": {
+    "complete_archive": {
+      "bytes": 189035,
+      "files": 16,
+      "git_blob": "d8c63b86e043dcf80ac8e8be1c97522c885f6e48",
+      "scope": "Three bounded commands: genuine Lean version and strict typechecking of two untrusted generator programs. No generator IO or row proof executed.",
+      "sha256": "577c3cd068c18f2136e2843ed3e70b6c2ad4310d4e2132b80bf9ffe7a264811f"
+    },
+    "python_syntax": "passed for all five Python control files",
+    "recorded_lean_commands": [
+      {
+        "argv": [
+          "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+          "--version"
+        ],
+        "cwd": "/workspace/scratch/0a03c6b9bb35/rows679-681-control-validation",
+        "elapsed_seconds": 0.40335387699997227,
+        "environment": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row607/evidence/run-001/project",
+          "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+          "TMPDIR": "/workspace/scratch/0a03c6b9bb35/rows679-681-control-validation/tmp"
+        },
+        "exit_code": 0,
+        "failure_reason": null,
+        "finished_utc": "2026-12-14T07:46:58.409465+00:00",
+        "index": 0,
+        "label": "compiler-version",
+        "peak_sampled_group_rss_bytes": 76668928,
+        "pid": 6,
+        "resources": {
+          "bytes": 223,
+          "path": "logs/000-compiler-version.resources.jsonl",
+          "sha256": "fb046041fdbac802a55ef6847f4ece6ed010e8e9845d71ed06cd47cac0024e62"
+        },
+        "rss_limit_mib": 3500,
+        "rss_sampling_seconds": 0.2,
+        "shell_display": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean --version",
+        "started_utc": "2026-12-14T07:46:58.005690+00:00",
+        "status": "passed",
+        "stderr": {
+          "bytes": 0,
+          "path": "logs/000-compiler-version.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 106,
+          "path": "logs/000-compiler-version.stdout",
+          "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+        },
+        "timeout_seconds": 300
+      },
+      {
+        "argv": [
+          "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+          "--trust=0",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-M3500",
+          "-o",
+          "GenerateRow679.olean",
+          "GenerateRow679.lean"
+        ],
+        "cwd": "/workspace/scratch/0a03c6b9bb35/rows679-681-control-validation",
+        "elapsed_seconds": 2.6363797109997904,
+        "environment": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row607/evidence/run-001/project",
+          "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+          "TMPDIR": "/workspace/scratch/0a03c6b9bb35/rows679-681-control-validation/tmp"
+        },
+        "exit_code": 0,
+        "failure_reason": null,
+        "finished_utc": "2026-12-14T07:47:01.047274+00:00",
+        "index": 1,
+        "label": "strict-typecheck-GenerateRow679",
+        "peak_sampled_group_rss_bytes": 504963072,
+        "pid": 8,
+        "resources": {
+          "bytes": 1068,
+          "path": "logs/001-strict-typecheck-GenerateRow679.resources.jsonl",
+          "sha256": "ba10f51df1ecb01df09e39c4c75e4985fb56aaeba3d4b5333b3cf42359c1d09c"
+        },
+        "rss_limit_mib": 3500,
+        "rss_sampling_seconds": 0.2,
+        "shell_display": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean --trust=0 -j1 -DElab.async=false -DwarningAsError=true -M3500 -o GenerateRow679.olean GenerateRow679.lean",
+        "started_utc": "2026-12-14T07:46:58.410671+00:00",
+        "status": "passed",
+        "stderr": {
+          "bytes": 0,
+          "path": "logs/001-strict-typecheck-GenerateRow679.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "logs/001-strict-typecheck-GenerateRow679.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timeout_seconds": 300
+      },
+      {
+        "argv": [
+          "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+          "--trust=0",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-M3500",
+          "-o",
+          "GenerateRow681.olean",
+          "GenerateRow681.lean"
+        ],
+        "cwd": "/workspace/scratch/0a03c6b9bb35/rows679-681-control-validation",
+        "elapsed_seconds": 0.6036465870001848,
+        "environment": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row607/evidence/run-001/project",
+          "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+          "TMPDIR": "/workspace/scratch/0a03c6b9bb35/rows679-681-control-validation/tmp"
+        },
+        "exit_code": 0,
+        "failure_reason": null,
+        "finished_utc": "2026-12-14T07:47:01.652210+00:00",
+        "index": 2,
+        "label": "strict-typecheck-GenerateRow681",
+        "peak_sampled_group_rss_bytes": 504832000,
+        "pid": 12,
+        "resources": {
+          "bytes": 300,
+          "path": "logs/002-strict-typecheck-GenerateRow681.resources.jsonl",
+          "sha256": "74a53a24c4791f34de47a9f8ac5fbda7929859d114981bf05a5be2e21c2892eb"
+        },
+        "rss_limit_mib": 3500,
+        "rss_sampling_seconds": 0.2,
+        "shell_display": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean --trust=0 -j1 -DElab.async=false -DwarningAsError=true -M3500 -o GenerateRow681.olean GenerateRow681.lean",
+        "started_utc": "2026-12-14T07:47:01.048191+00:00",
+        "status": "passed",
+        "stderr": {
+          "bytes": 0,
+          "path": "logs/002-strict-typecheck-GenerateRow681.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "logs/002-strict-typecheck-GenerateRow681.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timeout_seconds": 300
+      }
+    ],
+    "result": {
+      "commands_passed": 3,
+      "commands_total": 3,
+      "input_object_sha256": {
+        "/workspace/scratch/0a03c6b9bb35/row607/evidence/run-001/project/PureNumericDefault.olean": "17d6165e17493bfb30a5eff642ed152c886213d6f3b9c8b9f805c6779833f9b9",
+        "/workspace/scratch/0a03c6b9bb35/row607/evidence/run-001/project/lemmas/H3ResidualF2f3/Composition.olean": "04d553a7f732b0d85696d6f7f7082b6d95dba6d1014188b75a96109f12169cce",
+        "/workspace/scratch/0a03c6b9bb35/row607/evidence/run-001/project/lemmas/H3SegmentedF2f3/Adapter.olean": "9613b608d2e169108b78620519821d62c00edee5b2a93bd8481352a5dbc82ad1"
+      },
+      "rows": [
+        679,
+        681
+      ],
+      "scope": "Strict typechecking of untrusted generator programs only; no generator IO execution or row proof compilation",
+      "status": "passed",
+      "template_sha256": "19e90e1820955f2e0b4ad37b855f70ef89f56e568a327ee1ce8df7d4ab7fded2"
+    },
+    "wrapper_pins": "all12 match",
+    "yaml_syntax": "passed"
+  },
+  "proof_checker": "Unchanged canonical verify.py, strict compilation and ordinary per-module leanchecker replay.",
+  "publication": {
+    "all_raw_logs_and_manifests": true,
+    "complete_archive": true,
+    "directly_readable_generated_lean": true,
+    "owned_prefix": "verification/erdos1052/session-7a76/rows679-681/hosted/runs/run-<run_id>-attempt-<attempt>",
+    "push_cadence": "git pull --rebase immediately before each nonforced push; bounded retries and exact owned-tree readback",
+    "swarm_ledger_edits": false
+  },
+  "repository": "tharunekam/math-work",
+  "request_id": "rows679-681-hosted-generation-7a76-v1",
+  "request_path": "verification/erdos1052/session-7a76/rows679-681/hosted/control/request.json",
+  "review_status": "STATIC_AND_INTEGRATION_ACCEPTED",
+  "reviewers": [
+    "/root",
+    "/root/audit_swarm",
+    "/root/lean_setup"
+  ],
+  "rows": [
+    679,
+    681
+  ],
+  "runner_sha256": "d682b25a76b18663b2508a4cb075140beb35c8e5d0fb87ce702e6252a02ed044",
+  "runtime_bootstrap_git_blob": "37c79cd5f97eb1cbe8c78ce2701f7e64eaa4cbbb",
+  "runtime_manifest_sha256": "58c5e235efa0908e5a04b8d14a8cbdfc308ad8fb8f4ef733ac08eee0b91be99a",
+  "schema_version": 1,
+  "scope": "Exact original two row theorem triples only; no whole-H3, stock-checker, upstream-publication or merge verdict.",
+  "session_id": "sess-20261214-0603-7a76",
+  "source_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+  "source_files_excluding_this_plan": [
+    {
+      "bytes": 5422,
+      "git_blob": "f3c4d80334ee5cf89d5fb2129df4d64b3f351705",
+      "path": "GenerateRow.lean.in",
+      "sha256": "19e90e1820955f2e0b4ad37b855f70ef89f56e568a327ee1ce8df7d4ab7fded2"
+    },
+    {
+      "bytes": 7623,
+      "git_blob": "13f08268d803d002218caf22b1e0e7bf5be123a2",
+      "path": "README.md",
+      "sha256": "e0518b29d0747eb468a444ec2268fc8d25b0bbcb36c1e7528d3e61f6a7b89f16"
+    },
+    {
+      "bytes": 1252,
+      "git_blob": "b25d2f0d00dd3eb3c8e42a267a5d8cd5211acf7c",
+      "path": "Row679Contract.lean",
+      "sha256": "3db10ed79fbc2a32d83c861aaa89586ac5694a440d6d115733febfaf32c2ca5d"
+    },
+    {
+      "bytes": 1256,
+      "git_blob": "dcb244d101c1af2aa6a912bd5c9ede1352749d72",
+      "path": "Row681Contract.lean",
+      "sha256": "f85727ff33608ee4a9f569822b999ca1dc0491269f617afd837edd6b610512ba"
+    },
+    {
+      "bytes": 10359,
+      "git_blob": "72ec8824a6a8be5158f3de1799c1d91c0af7e7c2",
+      "path": "generate_modules.py",
+      "sha256": "6699d5acd66e804cda5d916630603c1ff69e98ff1811598e133c6d27e72e5ed4"
+    },
+    {
+      "bytes": 6571,
+      "git_blob": "61f9d59bbb5fcc6fb9e2e3cc757539b830b04360",
+      "path": "metadata679.json",
+      "sha256": "1c0c8437c7ef7df62b628eb9bc41df74bbbbea87c4e07e1028e81ce529a2a2ba"
+    },
+    {
+      "bytes": 6568,
+      "git_blob": "828e60d65ac3a23d3d013405d54bb07c07d05c08",
+      "path": "metadata681.json",
+      "sha256": "b79a3043130263edf4ef7f13a99f1da9b42d14f181676d23ef76f17ab0e0799e"
+    },
+    {
+      "bytes": 7226,
+      "git_blob": "7e98092de9bbc03485c61afc1ce7852056af26a8",
+      "path": "publish.py",
+      "sha256": "182fb84122fc4cf60483c2d0ee117ea7a4d76d9ccc96d1fb857f403f7e712bac"
+    },
+    {
+      "bytes": 21806,
+      "git_blob": "61589d85ef7a6608ab787ae4d7a5c9ad05ac2b56",
+      "path": "reconstruct.py",
+      "sha256": "db3df62b2cb54e92adc3bf7a7ec25b1715536f357dec6f7cf3053250f615edee"
+    },
+    {
+      "bytes": 156,
+      "git_blob": "ee5dfbfd2f8cfac8442f1cea0805e4da904634ac",
+      "path": "request.json",
+      "sha256": "275fd0bd43a9798726149a9285957179f5ff583c0a8b8ad7915de555c0722f26"
+    },
+    {
+      "bytes": 2427,
+      "git_blob": "3ff67fec893c72869f9d0c1162a2c8cf93370bee",
+      "path": "row-specs.json",
+      "sha256": "b835099398e11aea7fbb4c634e8574c2fa2066c7c990d5ef7fe029a206e75233"
+    },
+    {
+      "bytes": 20364,
+      "git_blob": "78ce2887e394281e9521d3200217a507a168ebfa",
+      "path": "run.py",
+      "sha256": "c0edb6dac08238fb30cca10f92e271f6f8476713473a0caf1c834a046870196b"
+    },
+    {
+      "bytes": 20540,
+      "git_blob": "37c79cd5f97eb1cbe8c78ce2701f7e64eaa4cbbb",
+      "path": "runtime_bootstrap.py",
+      "sha256": "fd857fbeaa40e37bc6b0c49f944a0dde7146748cea9bf1dc55aa69c27b883c66"
+    },
+    {
+      "bytes": 4605,
+      "git_blob": "87df975e947f0c613ae5709afeab28ce74347c96",
+      "path": "source-origins.json",
+      "sha256": "43e631041a3ca6813b36ae52b35e6342b3d3f8b0e6226fe755283c0e05d2188a"
+    },
+    {
+      "bytes": 3258,
+      "git_blob": "4bb9d5faddc1ed4b2cc367b1295afec64c98a44b",
+      "path": "workflow.yml",
+      "sha256": "e6fb08702204201b9b8fa86fb0a0d23044bd71c58689bb0700f09bd83c9a8152"
+    }
+  ],
+  "trace_requirement": "Original full initial cursor at depth55; every complete pending state/code retained; continue implicit zero-code actions; actual terminal([],0); measured positive final fuel with one-action terminal probe.",
+  "workflow_path": ".github/workflows/e1052-rows679-681-hosted-7a76.yml"
+}

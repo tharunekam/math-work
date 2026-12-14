@@ -1,0 +1,273 @@
+{
+  "claim_commit": "3d0821b74d88388bc774a49d5e9c8327390ce3a3",
+  "components": [
+    {
+      "bytes": 5422,
+      "file": "GenerateRow.lean.in",
+      "sha256": "19e90e1820955f2e0b4ad37b855f70ef89f56e568a327ee1ce8df7d4ab7fded2"
+    },
+    {
+      "bytes": 10359,
+      "file": "generate_modules.py",
+      "sha256": "6699d5acd66e804cda5d916630603c1ff69e98ff1811598e133c6d27e72e5ed4"
+    },
+    {
+      "bytes": 21806,
+      "file": "reconstruct.py",
+      "sha256": "db3df62b2cb54e92adc3bf7a7ec25b1715536f357dec6f7cf3053250f615edee"
+    },
+    {
+      "bytes": 2427,
+      "file": "row-specs.json",
+      "sha256": "b835099398e11aea7fbb4c634e8574c2fa2066c7c990d5ef7fe029a206e75233"
+    },
+    {
+      "bytes": 4605,
+      "file": "source-origins.json",
+      "sha256": "43e631041a3ca6813b36ae52b35e6342b3d3f8b0e6226fe755283c0e05d2188a"
+    }
+  ],
+  "control_pins": {
+    "count": 4,
+    "method": "literal_eval of CONTROL_PINS compared with exact supporting bytes",
+    "status": "passed"
+  },
+  "python_syntax": {
+    "method": "ast.parse on both concrete Python controls",
+    "status": "passed"
+  },
+  "recorded_utc": "2026-12-14T07:50:09.501785+00:00",
+  "row_proof_acceptance": null,
+  "schema_version": 1,
+  "scope": "Control Python syntax, exact template substitution, control bindings and strict generator typechecking only; no generator IO or new row proof execution",
+  "session_id": "sess-20261214-0603-7a76",
+  "status": "passed",
+  "stock_checker_verdict": null,
+  "strict_generator_typecheck": {
+    "commands": [
+      {
+        "argv": [
+          "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+          "--version"
+        ],
+        "cwd": "/workspace/scratch/0a03c6b9bb35/rows679-681-control-validation",
+        "elapsed_seconds": 0.40335387699997227,
+        "environment": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row607/evidence/run-001/project",
+          "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+          "TMPDIR": "/workspace/scratch/0a03c6b9bb35/rows679-681-control-validation/tmp"
+        },
+        "exit_code": 0,
+        "failure_reason": null,
+        "finished_utc": "2026-12-14T07:46:58.409465+00:00",
+        "index": 0,
+        "label": "compiler-version",
+        "peak_sampled_group_rss_bytes": 76668928,
+        "pid": 6,
+        "resources": {
+          "bytes": 223,
+          "path": "logs/000-compiler-version.resources.jsonl",
+          "sha256": "fb046041fdbac802a55ef6847f4ece6ed010e8e9845d71ed06cd47cac0024e62"
+        },
+        "rss_limit_mib": 3500,
+        "rss_sampling_seconds": 0.2,
+        "shell_display": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean --version",
+        "started_utc": "2026-12-14T07:46:58.005690+00:00",
+        "status": "passed",
+        "stderr": {
+          "bytes": 0,
+          "path": "logs/000-compiler-version.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 106,
+          "path": "logs/000-compiler-version.stdout",
+          "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+        },
+        "timeout_seconds": 300
+      },
+      {
+        "argv": [
+          "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+          "--trust=0",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-M3500",
+          "-o",
+          "GenerateRow679.olean",
+          "GenerateRow679.lean"
+        ],
+        "cwd": "/workspace/scratch/0a03c6b9bb35/rows679-681-control-validation",
+        "elapsed_seconds": 2.6363797109997904,
+        "environment": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row607/evidence/run-001/project",
+          "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+          "TMPDIR": "/workspace/scratch/0a03c6b9bb35/rows679-681-control-validation/tmp"
+        },
+        "exit_code": 0,
+        "failure_reason": null,
+        "finished_utc": "2026-12-14T07:47:01.047274+00:00",
+        "index": 1,
+        "label": "strict-typecheck-GenerateRow679",
+        "peak_sampled_group_rss_bytes": 504963072,
+        "pid": 8,
+        "resources": {
+          "bytes": 1068,
+          "path": "logs/001-strict-typecheck-GenerateRow679.resources.jsonl",
+          "sha256": "ba10f51df1ecb01df09e39c4c75e4985fb56aaeba3d4b5333b3cf42359c1d09c"
+        },
+        "rss_limit_mib": 3500,
+        "rss_sampling_seconds": 0.2,
+        "shell_display": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean --trust=0 -j1 -DElab.async=false -DwarningAsError=true -M3500 -o GenerateRow679.olean GenerateRow679.lean",
+        "started_utc": "2026-12-14T07:46:58.410671+00:00",
+        "status": "passed",
+        "stderr": {
+          "bytes": 0,
+          "path": "logs/001-strict-typecheck-GenerateRow679.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "logs/001-strict-typecheck-GenerateRow679.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timeout_seconds": 300
+      },
+      {
+        "argv": [
+          "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+          "--trust=0",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-M3500",
+          "-o",
+          "GenerateRow681.olean",
+          "GenerateRow681.lean"
+        ],
+        "cwd": "/workspace/scratch/0a03c6b9bb35/rows679-681-control-validation",
+        "elapsed_seconds": 0.6036465870001848,
+        "environment": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row607/evidence/run-001/project",
+          "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+          "TMPDIR": "/workspace/scratch/0a03c6b9bb35/rows679-681-control-validation/tmp"
+        },
+        "exit_code": 0,
+        "failure_reason": null,
+        "finished_utc": "2026-12-14T07:47:01.652210+00:00",
+        "index": 2,
+        "label": "strict-typecheck-GenerateRow681",
+        "peak_sampled_group_rss_bytes": 504832000,
+        "pid": 12,
+        "resources": {
+          "bytes": 300,
+          "path": "logs/002-strict-typecheck-GenerateRow681.resources.jsonl",
+          "sha256": "74a53a24c4791f34de47a9f8ac5fbda7929859d114981bf05a5be2e21c2892eb"
+        },
+        "rss_limit_mib": 3500,
+        "rss_sampling_seconds": 0.2,
+        "shell_display": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean --trust=0 -j1 -DElab.async=false -DwarningAsError=true -M3500 -o GenerateRow681.olean GenerateRow681.lean",
+        "started_utc": "2026-12-14T07:47:01.048191+00:00",
+        "status": "passed",
+        "stderr": {
+          "bytes": 0,
+          "path": "logs/002-strict-typecheck-GenerateRow681.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "logs/002-strict-typecheck-GenerateRow681.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timeout_seconds": 300
+      }
+    ],
+    "raw_logs": {
+      "logs/000-compiler-version.resources.jsonl": {
+        "bytes": 223,
+        "sha256": "fb046041fdbac802a55ef6847f4ece6ed010e8e9845d71ed06cd47cac0024e62",
+        "text": "{\"elapsed_seconds\": 0.0013472809996528667, \"rss_bytes\": 196608, \"pids\": [6]}\n{\"elapsed_seconds\": 0.20193332899998495, \"rss_bytes\": 76668928, \"pids\": [6]}\n{\"elapsed_seconds\": 0.4027466589996038, \"rss_bytes\": 0, \"pids\": [6]}\n"
+      },
+      "logs/000-compiler-version.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "logs/000-compiler-version.stdout": {
+        "bytes": 106,
+        "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+        "text": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+      },
+      "logs/001-strict-typecheck-GenerateRow679.resources.jsonl": {
+        "bytes": 1068,
+        "sha256": "ba10f51df1ecb01df09e39c4c75e4985fb56aaeba3d4b5333b3cf42359c1d09c",
+        "text": "{\"elapsed_seconds\": 0.001033630999700108, \"rss_bytes\": 438272, \"pids\": [8]}\n{\"elapsed_seconds\": 0.2016250629994829, \"rss_bytes\": 102023168, \"pids\": [8]}\n{\"elapsed_seconds\": 0.40423731800001406, \"rss_bytes\": 110129152, \"pids\": [8]}\n{\"elapsed_seconds\": 0.6211689740002839, \"rss_bytes\": 117907456, \"pids\": [8]}\n{\"elapsed_seconds\": 0.8217614369996227, \"rss_bytes\": 127561728, \"pids\": [8]}\n{\"elapsed_seconds\": 1.0228895390000616, \"rss_bytes\": 135823360, \"pids\": [8]}\n{\"elapsed_seconds\": 1.2238024259995655, \"rss_bytes\": 143613952, \"pids\": [8]}\n{\"elapsed_seconds\": 1.4250292420001642, \"rss_bytes\": 152383488, \"pids\": [8]}\n{\"elapsed_seconds\": 1.6257291219999388, \"rss_bytes\": 247373824, \"pids\": [8]}\n{\"elapsed_seconds\": 1.826350958999683, \"rss_bytes\": 382590976, \"pids\": [8]}\n{\"elapsed_seconds\": 2.0281281669995224, \"rss_bytes\": 459948032, \"pids\": [8]}\n{\"elapsed_seconds\": 2.2325784929998918, \"rss_bytes\": 499105792, \"pids\": [8]}\n{\"elapsed_seconds\": 2.434080473999529, \"rss_bytes\": 504963072, \"pids\": [8]}\n{\"elapsed_seconds\": 2.6356787220001934, \"rss_bytes\": 0, \"pids\": [8]}\n"
+      },
+      "logs/001-strict-typecheck-GenerateRow679.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "logs/001-strict-typecheck-GenerateRow679.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "logs/002-strict-typecheck-GenerateRow681.resources.jsonl": {
+        "bytes": 300,
+        "sha256": "74a53a24c4791f34de47a9f8ac5fbda7929859d114981bf05a5be2e21c2892eb",
+        "text": "{\"elapsed_seconds\": 0.000803853999968851, \"rss_bytes\": 81920, \"pids\": [12]}\n{\"elapsed_seconds\": 0.20141767000041, \"rss_bytes\": 461955072, \"pids\": [12]}\n{\"elapsed_seconds\": 0.4023486189998948, \"rss_bytes\": 504832000, \"pids\": [12]}\n{\"elapsed_seconds\": 0.6029386970003543, \"rss_bytes\": 0, \"pids\": [12]}\n"
+      },
+      "logs/002-strict-typecheck-GenerateRow681.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "logs/002-strict-typecheck-GenerateRow681.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    "result": {
+      "commands_passed": 3,
+      "commands_total": 3,
+      "input_object_sha256": {
+        "/workspace/scratch/0a03c6b9bb35/row607/evidence/run-001/project/PureNumericDefault.olean": "17d6165e17493bfb30a5eff642ed152c886213d6f3b9c8b9f805c6779833f9b9",
+        "/workspace/scratch/0a03c6b9bb35/row607/evidence/run-001/project/lemmas/H3ResidualF2f3/Composition.olean": "04d553a7f732b0d85696d6f7f7082b6d95dba6d1014188b75a96109f12169cce",
+        "/workspace/scratch/0a03c6b9bb35/row607/evidence/run-001/project/lemmas/H3SegmentedF2f3/Adapter.olean": "9613b608d2e169108b78620519821d62c00edee5b2a93bd8481352a5dbc82ad1"
+      },
+      "rows": [
+        679,
+        681
+      ],
+      "scope": "Strict typechecking of untrusted generator programs only; no generator IO execution or row proof compilation",
+      "status": "passed",
+      "template_sha256": "19e90e1820955f2e0b4ad37b855f70ef89f56e568a327ee1ce8df7d4ab7fded2"
+    }
+  },
+  "template_substitution": [
+    {
+      "generator_bytes": 5665,
+      "generator_sha256": "9aaa2bf20f8f4d422c13d6076da88957fb9f4cff1258b387ba9afb82a896b7d6",
+      "matches_actual_strict_typecheck_source": true,
+      "row": 679,
+      "selected_immutable_inputs": 7
+    },
+    {
+      "generator_bytes": 5664,
+      "generator_sha256": "e598b7fa23dc2cf26b2ca9567c1286906bbc15036ec45036dac4d2d8c3d89046",
+      "matches_actual_strict_typecheck_source": true,
+      "row": 681,
+      "selected_immutable_inputs": 7
+    }
+  ],
+  "upstream_publication": null
+}
