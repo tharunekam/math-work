@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "G26 same designated run_id, live in agent-operations revision 6812, checkpoint 7a0d51b58dc08d081f3fdd1e55c1ada9355013e3, expiry 2026-12-14T01:27:34.113992Z; worker base c6cc3500907a0598063645c5a267310af3543343. Guarded integration and stock planner renewal required.",
+  "coordination": "G26 same designated run_id, live in agent-operations revision 6815, prior verified checkpoint e3cea0a47d0d8a3cc8c93f2c8155c250d54f0c09, expiry 2026-12-14T02:16:43.973028Z; worker base 953eab58cffa799ad4babaf16053d8539d93aac6. Guarded integration and stock planner renewal.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4540,6 +4540,22 @@
       "scope": "Universal at each fixed offset, regular and irregular: E_1 >=207/1000, E_(143/100)>=1/400; affine interpolation via common polynomial certificates. Nearest-band count r_1/d>=23/250, r_(143/100)/d>=1/900. New one-parameter two-contact quartic majorants and generalized projection coefficient; actual induced graph fourth moment. Previous scalar profile E_1=41/200 excluded. Root open; full asymptotic proof not end-to-end formalized.",
       "audit_source_commit": "2a1085aed4f34008eb95186858564a30aa0cf587",
       "audit_result_commit": "95b6edb8c2b0c3654846c2c189e15bd787e792fb"
+    },
+    "g26_tilted_stability": {
+      "proof": "2d039c7000aa4c15a3bfc473cc78077d8d3d3f5d",
+      "proof_path": "research/math-fleet/workers/w9061569/tilted_stability.md",
+      "lean_source": "063998d4b9ce197dae8fe7e457e7409b16d51e9d",
+      "checker_commit": "5dd5dda3c429ee013d0254dfcb575d365971754b",
+      "checker_run": 49187658270,
+      "checker_job": 151315073136,
+      "source_blob": "8921a0bb5a7491f49103c5ef34660726d41ed190",
+      "source_sha256": "8f333b165ec0e1bb70df0f140960f058d7977e9656b81c42e66aa964dae5ff69",
+      "accepted_declarations": 8,
+      "receipt_commit": "fe2c534dcc01526350d24c482432f264409fb2d5",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g26/tilted-stability-receipt.json",
+      "audit_source_commit": "c1f90d5b98cfaade9175048f9cbb619e620bacec",
+      "audit_result_commit": "2e553a42c9100ab2a2cbe6859b689fbaa70f6a54",
+      "scope": "Universal E_1>=2591/12500. Near-optimal sequences with limiting E_1<=26/125: x in [19/50,421/1000], p-x<=1/625, almost all degrees d+j or d+j+1, high-degree class excess-energy share <=81/64775. Exact nonnegative hinge slacks bound mean squared distance of PUP singular values to {0,2/3,1} by108/21875 and normalized ||T-W||F^2,tr(T-T^2) by27/1250. At most72/625 of all nonprincipal eigenvalues have f_mu in [1/4,3/4]. Graph and matrix transfer mathematical, not end-to-end Lean formalized. Root open."
     }
   },
   "results": [
@@ -5105,7 +5121,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Use mixed projection moments and original-graph leave incidence to constrain remaining scalar profiles, including x=p=2/5 with E_1=21/100. Consider independent exact obstruction for large exceptional sectors. Avoid repeating historical G16 results or previously verified scalar milestones. Seek the full R2 H2 forbidden-order theorem for every fixed offset.",
+  "next_action": "Exploit actual graph incidence in near-optimal two-degree regimes: excess spectral energy is localized on the low-degree class and clipped operator nearly supported on the low eigenbranch of P+UPU. Seek original-graph contradictions or independent stronger estimates away from the near-optimal regime; continue exact R2 H2 unrestricted forbidden-order theorem. Avoid replaying G16 or previous scalar bounds.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5415,18 +5431,17 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Unrestricted minimum-degree witness: improve actual-graph clipped energy and seek further original-incidence constraints, not only algebraic spectral families. Latest new bound 207/1000 at threshold 1 and 1/400 at threshold 143/100. Root open.",
+  "current_scope": "Unrestricted fixed-offset minimum-degree witnesses: E_1>=2591/12500 and stability in the regime E_1<=26/125. E_(143/100)>=1/400. Root open.",
   "most_recent_pinned_check": {
-    "run": 49186699175,
-    "job": 151311948383,
-    "module": "TiltedHinge.lean",
-    "source_sha256": "fa721bf884257691f2c4f9e190b2c8ed02c2a516c0b987eeea6a435c28fbe67d",
-    "source_blob": "d9a8626ca78b90cc818d758983c280a06cb316b1",
+    "run": 49187658270,
+    "job": 151315073136,
+    "module": "TiltedStability.lean",
+    "source_blob": "8921a0bb5a7491f49103c5ef34660726d41ed190",
+    "source_sha256": "8f333b165ec0e1bb70df0f140960f058d7977e9656b81c42e66aa964dae5ff69",
+    "declarations": 8,
     "exit_code": 0,
-    "declarations": 7,
-    "pins": "Lean 4.33.1; formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53; mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
-    "historical": "Revalidated ten public G16 declarations across four modules against actual receipts and immutable/current blobs.",
-    "archive": "research/math-fleet/workers/w9061569/verification/g26/tilted-hinge-and-g16-receipts.json"
+    "pins": "Lean 4.33.1, formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53, mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
+    "archive": "research/math-fleet/workers/w9061569/verification/g26/tilted-stability-receipt.json"
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
@@ -6829,6 +6844,29 @@
       "source_sha256": "8c67187837a67a6ad1dd12d8fb2f4867af45123646b69097b626f0ee116b00ef",
       "result_sha256": "070998506d5e083b0224d864982005cd70bf05ecde85a621bac707cb85b4e429",
       "scope": "Graph atlas genuine C4-free connected graph controls; repeated subsets, exact integer fourth moments; rational spectral projection and scalar controls are not graph realizations. Archive blobs independently match local."
+    },
+    "g26_tilted_stability": {
+      "graphs": 90,
+      "irregular": 85,
+      "degree_ledgers": 270,
+      "row_checks": 573,
+      "contact_checks": 12001,
+      "bad_angle_checks": 2161,
+      "derivative_checks": 501,
+      "quartic_checks": 501,
+      "scalar_profiles": 50601,
+      "near_optimal_profiles": 38,
+      "slack_profiles": 1771,
+      "projection_blocks": 9797,
+      "noncommuting_projection_blocks": 7200,
+      "near_threshold_blocks": 1649,
+      "passed": true,
+      "repeat_byte_identical": true,
+      "source_blob": "172f41f7e3f56c98c4207ce2ce62ec58cc1a2859",
+      "result_blob": "75c38413bc9ea0f1e104199588c8587931ea409b",
+      "source_sha256": "d29a70e9d748d23a4f581f633430590c52dbe7fce3321efb516b45ff31a030ab",
+      "result_sha256": "6b6c4d30b9575e2244342f8a7477969a533751f4b57609b165695ef06d87176b",
+      "scope": "Exact integer graph controls from same atlas sample as previous audit; rational spectral and noncommuting matrix controls not graph realizations. Archive blobs independently match local."
     }
   },
   "computational_audits": {
