@@ -39,11 +39,19 @@ theorem eq_of_exact_trace (hX : SmoothProj n d X)
     W863OrdinaryHodge.exists_smooth_representative hX (j+1) z
   rw [← hclass, ha c hx hs hz, hb c hx hs hz]
   have hneg : ContDiff ℝ 1 ((-1 : ℂ) • other) := by
-    rw [neg_one_smul]
-    exact hother.neg
+    change ContDiff ℝ 1 (fun x => (-1 : ℂ) • other x)
+    exact hother.const_smul (-1 : ℂ)
   have tr : SameTrace (d := d) X (form + (-1 : ℂ) • other)
       (extDeriv primitive) := by
-    simpa only [neg_one_smul, ← sub_eq_add_neg] using trace
+    intro U z hz' p hp v
+    let w := fun i => fderiv ℝ (fun t => projPt (z t)) p (v i)
+    have ht := trace U z hz' p hp v
+    change form (projPt (z p)) w - other (projPt (z p)) w =
+      extDeriv primitive (projPt (z p)) w at ht
+    change form (projPt (z p)) w + (-1 : ℂ) * other (projPt (z p)) w =
+      extDeriv primitive (projPt (z p)) w
+    rw [neg_one_mul, ← sub_eq_add_neg]
+    exact ht
   have hp := W863TangentTracePeriods.period_eq hX tr c hx hs
   rw [period_add _ _ hform hneg c hs, period_smul _ _ c hs,
     exact_period_zero primitive hprimitive c hs hz] at hp

@@ -1,0 +1,9 @@
+# Exact tangent-trace comparison: pointwise scalar repair
+
+Native run [49216329919](https://github.com/tharunekam/math-work/actions/runs/49216329919/job/151407500110) checked worker `0deb31e258327afa7d003bf456bbe97f64c7c945`. It failed on lines 42 and 46: generic neg_one_smul could not match the pointwise complex action on AmbientForm and the trace conversion did not elaborate. All 150 earlier strict passes exactly match the preceding receipt; 370 commands, 369 zero exit; 975 accepted distinct manifest names. No additional accepted theorem.
+
+The repair retains the exact statement, imports, and warning/axiom checks. For smoothness of the pointwise scaled form, expose the function and use ContDiff.const_smul. For trace equality, specialize the given trace to the same lift and tangent tuple, then reduce both expressions to scalar complex evaluations and rewrite (-1)*a = -a. The scalar difference agrees with the given exact trace; existing period_add, period_smul, exact_period_zero and rational-evaluation injectivity provide the rest. Candidate blob `3d22a8fafb1be92aff8f5b06f5cf45466a84a560` still needs complete native verification, and no local Lean executable was present. This proves neither the converse nor de Rham/Hodge comparison. Primitive is global ambient C1.
+
+Artifact 16719497914: downloaded ZIP 41470 bytes, SHA256 sha256:96b8377440ac70579c5aa3cac70e7eb9de35bcee5d333843efc0695fb2ba3463, all CRCs passed, exact failed source and native commands confirmed. This is evidence inspection, not another Lean execution. See `research/lefttosolve/wp-hodge-conjecture/receipts/49216329919/native-receipt.json`.
+
+W390 remains MERGED (signed landing 51395, landing commit eed28a068149dc11b98e6a2eeb587de8f01b4ca1, canonical exact blob f0a656fca1fac385d3a55379097b06f532c0a804). H2 archived stock verdict accepted but canonical path 404. No new filing or cash-prize clearance. Independent five-/six-path baselines not combined.
