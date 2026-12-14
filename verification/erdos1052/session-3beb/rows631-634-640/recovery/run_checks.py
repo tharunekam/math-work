@@ -221,7 +221,8 @@ class Verifier:
         snapshot.parent.mkdir(parents=True, exist_ok=True)
         with snapshot.open('xb') as stream:
             stream.write(path.read_bytes())
-        require(file_binding(snapshot) == file_binding(path), 'Input snapshot changed: ' + str(relative))
+        require(sha256(snapshot) == expected_sha and sha256(path) == expected_sha,
+                'Input snapshot changed: ' + str(relative))
         self.inputs[str(relative)] = dict(
             file_binding(path), git_blob_sha1=blob_sha1(path),
             snapshot_path=str(snapshot.relative_to(self.output)),
