@@ -246,8 +246,9 @@ class Gate:
                         "Driver deadline expired before launch")
                 process = subprocess.Popen(record["argv"], cwd=cwd, env=self.env,
                                            stdout=output, stderr=errors, start_new_session=True)
-                record["pid"] = process.pid
-                self.save()
+                with self.lock:
+                    record["pid"] = process.pid
+                    self.save()
                 while process.poll() is None:
                     now = time.monotonic()
                     rss = process_group_rss_kib(process.pid)
@@ -272,19 +273,20 @@ class Gate:
             if process is not None:
                 terminate_group(process)
                 record["exit_code"] = process.returncode
-            record.update(finished_utc=utc(), wall_seconds=time.monotonic() - start)
-            for name, path in (("stdout", stdout), ("stderr", stderr), ("rss", samples)):
-                if path.exists():
-                    record[name + "_file"] = str(path.relative_to(self.out))
-                    record[name + "_sha256"] = digest(path)
-                    record[name + "_bytes"] = path.stat().st_size
-            if error:
-                record["error"] = error
-            record["status"] = "passed" if (
-                record["exit_code"] == 0 and not error
-                and not record["timed_out"] and not record["memory_limit_hit"]
-                and not record["interrupted"] and not record["cancelled_after_other_failure"]) else "failed"
-            self.save()
+            with self.lock:
+                record.update(finished_utc=utc(), wall_seconds=time.monotonic() - start)
+                for name, path in (("stdout", stdout), ("stderr", stderr), ("rss", samples)):
+                    if path.exists():
+                        record[name + "_file"] = str(path.relative_to(self.out))
+                        record[name + "_sha256"] = digest(path)
+                        record[name + "_bytes"] = path.stat().st_size
+                if error:
+                    record["error"] = error
+                record["status"] = "passed" if (
+                    record["exit_code"] == 0 and not error
+                    and not record["timed_out"] and not record["memory_limit_hit"]
+                    and not record["interrupted"] and not record["cancelled_after_other_failure"]) else "failed"
+                self.save()
             print(json.dumps({key: record[key] for key in
                 ("label", "status", "exit_code", "wall_seconds", "peak_sampled_rss_kib")}), flush=True)
         require(record["status"] == "passed", "Command failed: " + label)
@@ -434,24 +436,29 @@ class Gate:
         require(not errors, "Compile stderr: " + module)
         audit_names = (CONTRACT_NAMES if module == PREFIX + "ExpectedTypes" else
                        SEGMENT_NAMES if module == PREFIX + "SegmentAxioms" else None)
+        reports = None
         if audit_names is None:
             require(not output, "Strict compile output: " + module)
         else:
-            entry["axiom_reports"] = axiom_reports(output, audit_names)
+            reports = axiom_reports(output, audit_names)
         require(obj.is_file(), "Compiler did not produce object: " + module)
         require(digest(source) == entry["sha256"], "Source changed during compile")
-        entry["object_sha256"] = digest(obj)
-        entry["object_bytes"] = obj.stat().st_size
-        entry["compile_passed"] = True
-        self.save()
+        with self.lock:
+            if reports is not None:
+                entry["axiom_reports"] = reports
+            entry["object_sha256"] = digest(obj)
+            entry["object_bytes"] = obj.stat().st_size
+            entry["compile_passed"] = True
+            self.save()
         output, errors = self.run("kernel-" + module,
             [self.bin / "leanchecker", "--verbose", module], self.native, "target-only-kernel-replay")
         require(output == "replaying " + module + "\n" and not errors,
                 "Unexpected target replay output: " + module)
         require(digest(obj) == entry["object_sha256"], "Object changed during replay")
-        entry["target_replay_passed"] = True
-        entry["status"] = "accepted_scoped_module"
-        self.save()
+        with self.lock:
+            entry["target_replay_passed"] = True
+            entry["status"] = "accepted_scoped_module"
+            self.save()
 
     def check_lane(self, modules):
         try:
