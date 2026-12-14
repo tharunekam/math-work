@@ -15146,3 +15146,240 @@ theorem seed_disjoint : Disjoint seedA seedB := by decide
 theorem seed_palette_exact : seedPalette = {217,259,403,589} := by decide
 
 end W32SparseResidue
+
+
+namespace W32StripMasks
+
+theorem strip_zero_same_orientation {F : Type*} [Field F]
+    (S T : Set F) {u v u' v' : F}
+    (ha : (u ∈ S ∧ v ∉ T) ∨ (u ∉ S ∧ v ∈ T))
+    (hb : (u' ∈ S ∧ v' ∉ T) ∨ (u' ∉ S ∧ v' ∈ T))
+    (h : (u-u') * (v-v') = 0) :
+    ((u ∈ S ∧ u' ∈ S) ∨ (u ∉ S ∧ u' ∉ S)) ∧
+      (u = u' ∨ v = v') := by
+  have he : u = u' ∨ v = v' := by
+    rcases mul_eq_zero.mp h with h₁ | h₂
+    · exact Or.inl (sub_eq_zero.mp h₁)
+    · exact Or.inr (sub_eq_zero.mp h₂)
+  refine ⟨?_, he⟩
+  rcases ha with ha | ha <;> rcases hb with hb | hb
+  · exact Or.inl ⟨ha.1, hb.1⟩
+  · rcases he with h₁ | h₂
+    · subst u'
+      exact (hb.1 ha.1).elim
+    · subst v'
+      exact (ha.2 hb.2).elim
+  · rcases he with h₁ | h₂
+    · subst u'
+      exact (ha.1 hb.1).elim
+    · subst v'
+      exact (hb.2 ha.2).elim
+  · exact Or.inr ⟨ha.1, hb.1⟩
+
+theorem nonzero_pin_snd_unique {F : Type*} [Field F]
+    {u v x y₁ y₂ L : F} (hL : L ≠ 0)
+    (h₁ : (u-x)*(v-y₁) = L) (h₂ : (u-x)*(v-y₂) = L) :
+    y₁ = y₂ := by
+  have hne : u-x ≠ 0 := by
+    intro hx
+    apply hL
+    calc
+      L = (u-x)*(v-y₁) := h₁.symm
+      _ = 0 := by rw [hx, zero_mul]
+  have hz : (u-x)*((v-y₁)-(v-y₂)) = 0 := by
+    rw [mul_sub, h₁, h₂, sub_self]
+  rcases mul_eq_zero.mp hz with hz | hz
+  · exact (hne hz).elim
+  · calc
+      y₁ = v-(v-y₁) := by ring
+      _ = v-(v-y₂) := by rw [sub_eq_zero.mp hz]
+      _ = y₂ := by ring
+
+theorem nonzero_pin_fst_injective {F : Type*} [Field F]
+    {u v L : F} (hL : L ≠ 0) :
+    Function.Injective
+      (fun z : {z : F × F // (u-z.1)*(v-z.2) = L} => z.val.1) := by
+  intro a b hab
+  apply Subtype.ext
+  have h₂ : (u-a.val.1)*(v-b.val.2) = L := by
+    simpa only [hab] using b.property
+  exact Prod.ext hab (nonzero_pin_snd_unique hL a.property h₂)
+
+theorem nonzero_pin_snd_injective {F : Type*} [Field F]
+    {u v L : F} (hL : L ≠ 0) :
+    Function.Injective
+      (fun z : {z : F × F // (u-z.1)*(v-z.2) = L} => z.val.2) := by
+  intro a b hab
+  apply Subtype.ext
+  have h₁ : (v-a.val.2)*(u-a.val.1) = L := by
+    rw [mul_comm]
+    exact a.property
+  have h₂ : (v-a.val.2)*(u-b.val.1) = L := by
+    rw [hab, mul_comm]
+    exact b.property
+  exact Prod.ext (nonzero_pin_snd_unique hL h₁ h₂) hab
+
+theorem strip_overlap_algebra (p q a c : ℤ) :
+    a*(p-2*q+c)+c*(p-2*q+a)+2*(q-a)*(q-c) =
+      2*q^2+(p-4*q)*(a+c)+4*a*c := by
+  ring
+
+theorem strip_degree (p q : ℕ) (hq : q ≤ p) :
+    (p-q)+q-1 = p-1 := by
+  omega
+
+theorem strip_row_weight (p q t : ℤ) :
+    (p-1)*t+(2*q*(p-q)-(p-1)) =
+      2*q*(p-q)+(t-1)*(p-1) := by
+  ring
+
+theorem exclusive_probability_lower {a c : ℝ}
+    (ha : a ≤ 1/2) (hc : 0 ≤ c) :
+    a ≤ a*(1-c)+(1-a)*c := by
+  have h : 0 ≤ c*(1-2*a) := mul_nonneg hc (by linarith)
+  nlinarith
+
+end W32StripMasks
+
+
+namespace W32StripBisectors
+
+theorem opposite_corner_left {F : Type*} [Field F]
+    (u₁ v₁ u₂ v₂ : F) :
+    (u₁-u₁)*(v₂-v₁) = (u₁-u₂)*(v₂-v₂) := by
+  simp
+
+theorem opposite_corner_right {F : Type*} [Field F]
+    (u₁ v₁ u₂ v₂ : F) :
+    (u₂-u₁)*(v₁-v₁) = (u₂-u₂)*(v₁-v₂) := by
+  simp
+
+theorem bisector_at_left_coordinate {F : Type*} [Field F]
+    {u₁ v₁ u₂ v₂ y : F} (hu : u₁ ≠ u₂)
+    (h : (u₁-u₁)*(y-v₁) = (u₁-u₂)*(y-v₂)) : y = v₂ := by
+  have hh : (u₁-u₂)*(y-v₂) = 0 := by
+    simpa only [sub_self, zero_mul] using h.symm
+  rcases mul_eq_zero.mp hh with hz | hz
+  · exact (hu (sub_eq_zero.mp hz)).elim
+  · exact sub_eq_zero.mp hz
+
+theorem bisector_at_right_coordinate {F : Type*} [Field F]
+    {u₁ v₁ u₂ v₂ x : F} (hv : v₂ ≠ v₁)
+    (h : (x-u₁)*(v₂-v₁) = (x-u₂)*(v₂-v₂)) : x = u₁ := by
+  have hh : (x-u₁)*(v₂-v₁) = 0 := by
+    simpa only [sub_self, mul_zero] using h
+  rcases mul_eq_zero.mp hh with hz | hz
+  · exact sub_eq_zero.mp hz
+  · exact (hv (sub_eq_zero.mp hz)).elim
+
+theorem singleton_opposite_no_collision {F : Type*} [Field F]
+    {s t bv cu x y : F} (hbv : bv ≠ t) (hcu : cu ≠ s)
+    (ha : (x=s ∧ y≠t) ∨ (x≠s ∧ y=t)) :
+    (x-s)*(y-bv) ≠ (x-cu)*(y-t) := by
+  intro h
+  rcases ha with ⟨rfl, hy⟩ | ⟨hx, rfl⟩
+  · have hz : (s-cu)*(y-t) = 0 := by
+      simpa only [sub_self, zero_mul] using h.symm
+    exact (mul_ne_zero (sub_ne_zero.mpr hcu.symm) (sub_ne_zero.mpr hy)) hz
+  · have hz : (x-s)*(t-bv) = 0 := by
+      simpa only [sub_self, mul_zero] using h
+    exact (mul_ne_zero (sub_ne_zero.mpr hx) (sub_ne_zero.mpr hbv.symm)) hz
+
+theorem singleton_equal_labels_same_orientation {F : Type*} [Field F]
+    {s t x y u₁ v₁ u₂ v₂ : F}
+    (ha : (x=s ∧ y≠t) ∨ (x≠s ∧ y=t))
+    (hb : (u₁=s ∧ v₁≠t) ∨ (u₁≠s ∧ v₁=t))
+    (hc : (u₂=s ∧ v₂≠t) ∨ (u₂≠s ∧ v₂=t))
+    (h : (x-u₁)*(y-v₁) = (x-u₂)*(y-v₂)) :
+    (u₁=s ↔ u₂=s) := by
+  rcases hb with ⟨hb₁,hb₂⟩ | ⟨hb₁,hb₂⟩ <;>
+    rcases hc with ⟨hc₁,hc₂⟩ | ⟨hc₁,hc₂⟩
+  · simp [hb₁,hc₁]
+  · rw [hb₁,hc₂] at h
+    exact (singleton_opposite_no_collision hb₂ hc₁ ha h).elim
+  · rw [hb₂,hc₁] at h
+    exact (singleton_opposite_no_collision hc₂ hb₁ ha h.symm).elim
+  · simp [hb₁,hc₁]
+
+theorem eisenstein_perp_norm (x y : ℤ) :
+    (2*y-x)^2 - (2*y-x)*(-(2*x-y)) + (-(2*x-y))^2 =
+    3*(x^2-x*y+y^2) := by
+  ring
+
+theorem eisenstein_bisector_linearization (x y bx bY cx cy : ℤ) :
+    (x-bx)^2-(x-bx)*(y-bY)+(y-bY)^2 -
+      ((x-cx)^2-(x-cx)*(y-cy)+(y-cy)^2) =
+      (bx^2-bx*bY+bY^2)-(cx^2-cx*cy+cy^2) -
+      ((2*(bx-cx)-(bY-cy))*x+(2*(bY-cy)-(bx-cx))*y) := by
+  ring
+
+def seedA : Finset (ℤ × ℤ) :=
+  {(-14,-9),(-10,-17),(11,5),(-9,-12),(5,15),(-10,-16),(7,5),(-15,0),(-17,4),(16,8),(-16,-6),(-5,-1)}
+
+def seedB : Finset (ℤ × ℤ) :=
+  {(-14,-14),(10,-5),(-2,16),(25,4),(-2,-12),(-23,-13),(23,15),(-1,-21),(-24,-9),(-4,20),(5,-20),(-8,4)}
+
+def seedSquared (a b : ℤ × ℤ) : ℤ :=
+  (a.1-b.1)^2-(a.1-b.1)*(a.2-b.2)+(a.2-b.2)^2
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 4000 in
+theorem seed_certificate :
+    seedA.card = 12 ∧ seedB.card = 12 ∧ Disjoint seedA seedB ∧
+      ((seedA.product seedB).image (fun z => seedSquared z.1 z.2)).card = 85 := by
+  decide
+
+end W32StripBisectors
+
+
+namespace W32WideStrips
+
+theorem transfer_square (a b : ℤ) (h : b + 2 ≤ a) :
+    (a-1)^2+(b+1)^2 < a^2+b^2 := by
+  nlinarith
+
+theorem transfer_choose_twice (a b : ℤ) (h : b + 2 ≤ a) :
+    (a-1)*(a-2)+(b+1)*b < a*(a-1)+b*(b-1) := by
+  nlinarith
+
+theorem transfer_product (a b : ℤ) (h : b + 2 ≤ a) :
+    a*b < (a-1)*(b+1) := by
+  nlinarith
+
+theorem uniform_sieve_cap (k W L q : ℝ)
+    (hk : 0 ≤ k) (hW : 0 < W) (hq : 0 < q)
+    (hm : 4*q*L ≤ W)
+    (hs : k * (W - 2*q*L) ≤ 2*q*W) :
+    k ≤ 4*q := by
+  by_contra! h
+  have h₁ : 0 ≤ k * (W - 4*q*L) :=
+    mul_nonneg hk (sub_nonneg.mpr hm)
+  have h₂ : 0 < (k - 4*q)*W :=
+    mul_pos (sub_pos.mpr h) hW
+  nlinarith
+
+theorem energy_lower (m n q K : ℝ)
+    (hm : 0 < m) (hn : 1 ≤ n) (hq : 0 ≤ q)
+    (hmn : m ≤ n) (hK : 0 ≤ K)
+    (h : m*n ≤ K*(m+4*q*(n-1))) :
+    m ≤ K*(1+4*q) := by
+  have h₁ : m+4*q*(n-1) ≤ n*(1+4*q) := by nlinarith
+  have h₂ := mul_le_mul_of_nonneg_left h₁ hK
+  have hp : 0 < n := by linarith
+  by_contra! hc
+  have h₃ := mul_lt_mul_of_pos_right hc hp
+  nlinarith
+
+def witnessA : Finset (ℤ × ℤ) := {(0,0),(1,0)}
+def witnessB : Finset (ℤ × ℤ) := {(0,1),(-1,-1)}
+def sq (a b : ℤ × ℤ) : ℤ :=
+  (a.1-b.1)^2-(a.1-b.1)*(a.2-b.2)+(a.2-b.2)^2
+
+theorem witness_palette :
+    witnessA.card = 2 ∧ witnessB.card = 2 ∧ Disjoint witnessA witnessB ∧
+    (witnessA.product witnessB).image (fun z => sq z.1 z.2) = {1,3} := by
+  decide
+
+theorem witness_integer_cap : (7*13*19*31*37 : ℕ) > 70*35*35 := by decide
+
+end W32WideStrips
