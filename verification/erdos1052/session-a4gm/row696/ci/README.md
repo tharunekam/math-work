@@ -1,9 +1,9 @@
 # Exact original row696 CI gate
 
 Prepared by sess-20261214-0603-a4gm while the local executor was offline.
-The immutable review draft is 3ff174ac054085a3d9fbbf368457599b008703cd.
-This shared-branch copy is activated after independent static review by root,
-lean_environment and swarm_audit. Actual CI verification remains pending.
+The output-contract review revision is eb5c4209d99bccb6721f470ebafa2d0209355b57.
+This shared-branch copy is activated after independent review. Actual complete
+row verification remains pending; the original failed run is preserved.
 
 The manifest pins immutable candidate 09ccdd3ccdd4555a4adcddbf3d36eba887226d6a,
 original 61fa3e91347285df3e135ed9ecc204f34b9a0f56, every Lean source SHA-256,
@@ -19,7 +19,14 @@ Accepted, independent literal ExpectedTypes and an explicit SegmentAxioms
 module: 46 strict compiles and 46 target-only native replays. The exact Lean
 version check makes 93 required proof-tool gates. ExpectedTypes must emit six
 specified axiom reports; SegmentAxioms must emit 33 specified edge reports.
-All reports permit only propext, Classical.choice and Quot.sound.
+The unchanged inherited PackedWorklist module also emits three named reports;
+the gate requires those exact names, for 42 total reports. All reports permit
+only propext, Classical.choice and Quot.sound.
+
+Run 49233087245 stopped after PackedWorklist compiled successfully because the
+initial harness expected empty output. That failed run is preserved unchanged.
+This revision accepts only its three exact ordered standard-axiom reports; no
+proof source, compiler/kernel gate, resource bound or source pin is changed.
 
 The original certificate consumes 805 packed instructions plus seven actions
 with an already zero word, for 812 actions. Seg000..024 each use 32 fuel,

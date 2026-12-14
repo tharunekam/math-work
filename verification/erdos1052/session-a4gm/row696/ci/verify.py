@@ -4,7 +4,7 @@
 Prepared offline by sess-20261214-0603-a4gm. A prepared control is not evidence
 of a successful proof. Acceptance is written only after all 46 actual module
 compiles, all 46 actual target-only native replays, the exact version check,
-and the 6+33 named standard-axiom reports have succeeded.
+and the 3+6+33 named standard-axiom reports have succeeded.
 """
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -53,6 +53,7 @@ CONTRACT_NAMES = [
     "E1052SessionA4gm.Row696.ExpectedTypes.literal_semantic_closure",
 ]
 SEGMENT_NAMES = ["E1052SessionA4gm.Row696.checked%03d" % i for i in range(33)]
+SCANNER_NAMES = ["E1052H3Ced9.PackedWorklist." + name for name in ("scan_sound", "sound", "single")]
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PINNED_ORIGINAL_HASHES = {
     "PureNumericDefault": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c",
@@ -209,7 +210,7 @@ class Gate:
             "limits": LIMITS, "expected_module_order": INVENTORY,
             "expected_module_count": 46, "expected_segment_count": 33,
             "expected_compile_and_replay_gates": 92,
-            "expected_named_axiom_reports": 39,
+            "expected_named_axiom_reports": 42,
             "workflow": {key: os.environ.get(key) for key in
                 ("GITHUB_REPOSITORY", "GITHUB_SHA", "GITHUB_RUN_ID",
                  "GITHUB_RUN_ATTEMPT", "GITHUB_WORKFLOW_REF", "GITHUB_JOB")},
@@ -434,7 +435,8 @@ class Gate:
             self.bin / "lean", "-j1", "-DElab.async=false", "-DwarningAsError=true",
             "-M1800", "-o", obj, source.relative_to(self.native)], self.native, "compile")
         require(not errors, "Compile stderr: " + module)
-        audit_names = (CONTRACT_NAMES if module == PREFIX + "ExpectedTypes" else
+        audit_names = (SCANNER_NAMES if module == "PackedWorklist" else
+                       CONTRACT_NAMES if module == PREFIX + "ExpectedTypes" else
                        SEGMENT_NAMES if module == PREFIX + "SegmentAxioms" else None)
         reports = None
         if audit_names is None:
@@ -503,13 +505,13 @@ class Gate:
                 "The exact 93 version/compile/replay gates did not all execute")
         require(all(item["status"] == "passed" and item["exit_code"] == 0 for item in proof_commands),
                 "Nonzero or incomplete proof gate")
-        reports = [report for module in FINAL[1:]
+        reports = [report for module in ["PackedWorklist", *FINAL[1:]]
                    for report in self.receipt["modules"][module]["axiom_reports"]]
-        require(len(reports) == 39, "Incomplete named axiom audit")
+        require(len(reports) == 42, "Incomplete named axiom audit")
         self.receipt.update(status="accepted_original_row_kernel_replayed_exact_segments",
                             accepted_original_row=True, actual_segment_count=33,
                             actual_module_count=46, actual_successful_proof_gate_count=93,
-                            actual_named_axiom_reports=39,
+                            actual_named_axiom_reports=42,
                             target_replay_semantics="Each module independently replayed without --fresh; every non-core import was separately rebuilt and replayed in this same run.",
                             exit_code=0)
         self.save()
