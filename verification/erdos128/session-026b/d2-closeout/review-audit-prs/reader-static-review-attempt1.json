@@ -1,0 +1,12 @@
+{
+  "actual_tool_output": "Traceback (most recent call last):\n  File \"/workspace/scratch/448e01ac7b0a/e128-026b/review-audit-prs/review_final_reader.py\", line 249, in <module>\n    main()\n  File \"/workspace/scratch/448e01ac7b0a/e128-026b/review-audit-prs/review_final_reader.py\", line 88, in main\n    need(inverse == previous, \"Only two producer-schema accesses changed after the 34-case tested version\")\n  File \"/workspace/scratch/448e01ac7b0a/e128-026b/review-audit-prs/review_final_reader.py\", line 26, in need\n    raise AssertionError(description)\nAssertionError: Only two producer-schema accesses changed after the 34-case tested version\n",
+  "exit_code": 1,
+  "failed_assertion": "Only two producer-schema accesses changed after the 34-case tested version",
+  "finding": "Review reproducer omitted the reviewed one-line to two-line wrapping change when reversing the two nested count accesses. Actual reader bytes match their final pin; producer schema fix is unchanged. No success report was written.",
+  "kind": "REVIEWER_STATIC_RECONSTRUCTION_PRECONDITION_FAILURE",
+  "native_or_artifact_verification_executed": false,
+  "original_parsers_imported": false,
+  "proof_reader_executed": false,
+  "reviewer_source_sha256": "10913a2a0d2731ace34bca78aace41a1139b7ad37cff1854d994383d5e7572f8",
+  "schema_version": 1
+}

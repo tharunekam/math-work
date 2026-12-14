@@ -1,0 +1,12 @@
+--- frozen-v2/authenticate_final_receipt.py
++++ authenticate_final_receipt.py
+@@ -347,7 +347,8 @@
+                       "Shard original ZIP/current API binding: " + role)
+         audit.require(report["plan"] == PLAN_BINDING and report["bundle"] == file_binding(bundle_path), "Embedded original shard manifest: " + role)
+         audit.require(report["leaf_ids"] == spec["leaf_ids"] and report["leaves"] == 53 and
+-                      report["strict_compile_kernel_pairs"] == 68 and report["named_axiom_targets"] == 404,
++                      report["strict_proof_authentication"]["strict_compile_kernel_pairs"] == 68 and
++                      report["strict_proof_authentication"]["named_axiom_targets"] == 404,
+                       "Exact shard coverage/counts: " + role)
+         audit.require(report["object_body_reauthentication_performed_locally"] is False and
+                       report["object_body_reauthentication_deferred_to_same_run_final_assembly"] is True and

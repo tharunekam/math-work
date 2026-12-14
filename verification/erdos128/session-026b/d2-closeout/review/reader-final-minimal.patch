@@ -1,0 +1,59 @@
+--- frozen-v1/authenticate_final_receipt.py
++++ authenticate_final_receipt.py
+@@ -203,6 +203,29 @@
+     return amap, jmap
+ 
+ 
++def import_tree_scope(adapter, harness, allowed_python_paths, audit):
++    """Reject import shadow code before any original parser is imported."""
++    allowed = {Path(p).absolute() for p in allowed_python_paths}
++    for directory in (Path(adapter).absolute(), Path(harness).absolute()):
++        audit.require({p.absolute() for p in directory.glob("*.py")} ==
++                      {p for p in allowed if p.parent == directory},
++                      "Exact top-level Python inventory before import: " + str(directory))
++        for path in directory.rglob("*"):
++            audit.require(not path.is_symlink(), "No import-root symlink: " + str(path))
++            audit.require(path.name != "__pycache__", "No cached-code directory before import: " + str(path))
++            if path.is_file() and path.suffix.lower() in {".py", ".pyc", ".pyo", ".so", ".pyd", ".dll"}:
++                audit.require(path.absolute() in allowed, "No unpinned importable code: " + str(path))
++
++
++def code_origin_scope(control_root, receipt_root, audit):
++    """Pinned archived code is still evidence, never an executable source."""
++    receipt = Path(receipt_root).resolve()
++    for relative in (CONTROL, PREFIX + "/harness"):
++        actual = (Path(control_root) / relative).resolve()
++        audit.require(not actual.is_relative_to(receipt),
++                      "Git parser code must be outside extracted receipt: " + relative)
++
++
+ def pinned_controls(control_root, plan_path, audit):
+     audit.stage = "reviewed Git parser closure"
+     audit.require(sys.flags.isolated == 1, "Reader invoked with Python isolated mode")
+@@ -221,6 +244,7 @@
+         observed.append({"path": row["path"], **actual})
+     adapter, harness = root / CONTROL, root / PREFIX / "harness"
+     audit.require(file_binding(adapter / "bundles.py") == BUNDLES_BINDING, "Independent original bundles.py pin")
++    import_tree_scope(adapter, harness, [root / r["path"] for r in rows if r["path"].endswith(".py")], audit)
+     for directory in (adapter, harness):
+         audit.require(not (directory / "__pycache__").exists() and not list(directory.glob("*.pyc")) and
+                       not list(directory.glob("*.pyo")), "No cached Python substitutes: " + str(directory))
+@@ -258,7 +282,8 @@
+             kind = stat.S_IFMT(info.external_attr >> 16)
+             audit.require(kind in (0, stat.S_IFREG, stat.S_IFDIR), "No special ZIP member: " + name)
+             if info.is_dir():
+-                audit.require(kind in (0, stat.S_IFDIR) and info.file_size == 0, "Directory ZIP member: " + name)
++                audit.require(kind in (0, stat.S_IFDIR) and info.file_size == 0 and info.CRC == 0,
++                              "Empty directory ZIP member and CRC: " + name)
+                 explicit_dirs.add(name)
+                 continue
+             audit.require(kind in (0, stat.S_IFREG) and 0 <= info.file_size <= MAX_MEMBER_BYTES,
+@@ -464,6 +489,8 @@
+ def authenticate(args, audit):
+     metadata = json_file(args.metadata)
+     amap, jobs = bind_metadata(metadata, audit)
++    audit.stage = "separate Git code and receipt evidence roots"
++    code_origin_scope(args.control_root, args.receipt, audit)
+     b, plan, controls, loaded = pinned_controls(args.control_root, args.plan, audit)
+     zip_files, zip_summary = zip_inventory(args.archive, args.receipt, audit)
+     audit.observed["archive"] = FINAL_ARCHIVE_BINDING

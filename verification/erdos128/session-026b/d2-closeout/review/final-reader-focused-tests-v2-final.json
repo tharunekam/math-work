@@ -1,0 +1,246 @@
+{
+  "cases": [
+    {
+      "expected": "pass",
+      "name": "actual original REST metadata passes identity-only gate",
+      "observed": "pass",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "foreign native head",
+      "observed": "ValueError: Original activation/branch/workflow path",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "wrong native attempt",
+      "observed": "ValueError: Original run/attempt/workflow",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "failed native job",
+      "observed": "ValueError: Successful original job: shards (s05)",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "foreign native job head",
+      "observed": "ValueError: Successful original job: shards (s05)",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "missing original job",
+      "observed": "ValueError: Exactly26 original jobs",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "wrong selected artifact",
+      "observed": "ValueError: Exact selected final receipt artifact",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "expired original artifact",
+      "observed": "ValueError: Actual same-run available artifact: e12846fulld2-final-receipt-49250059132-1",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "foreign artifact head",
+      "observed": "ValueError: Actual same-run available artifact: e12846fulld2-final-receipt-49250059132-1",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "missing original artifact",
+      "observed": "ValueError: Exactly50 original artifacts",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "duplicate original artifact identity",
+      "observed": "ValueError: Unique exact25receipt/25object identities",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "incorrect final digest",
+      "observed": "ValueError: Exact selected final receipt artifact",
+      "passed": true
+    },
+    {
+      "expected": "pass",
+      "name": "exact import tree accepted before any import",
+      "observed": "pass",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "pre-import unpinned standard-library shadow rejected",
+      "observed": "ValueError: Exact top-level Python inventory before import: /workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-b_72zxxr/adapter",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "pre-import unpinned package shadow rejected",
+      "observed": "ValueError: No unpinned importable code: /workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-b_72zxxr/harness/shutil/__init__.py",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "pre-import unpinned native extension rejected",
+      "observed": "ValueError: No unpinned importable code: /workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-b_72zxxr/adapter/shutil.cpython-311-x86_64-linux-gnu.so",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "pre-import bytecode directory rejected",
+      "observed": "ValueError: No cached-code directory before import: /workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-b_72zxxr/harness/__pycache__",
+      "passed": true
+    },
+    {
+      "expected": "pass",
+      "name": "synthetic complete transport-only ZIP",
+      "observed": "pass",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "unindexed extracted file",
+      "observed": "ValueError: Exact ZIP/extracted file inventory",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "unindexed extracted empty directory",
+      "observed": "ValueError: Exact ZIP/extracted directory inventory",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "extracted bytes differ from original ZIP",
+      "observed": "ValueError: Extracted file equals original ZIP bytes: proof/a.txt",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "extracted symlink",
+      "observed": "ValueError: Symlink inside evidence",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "original ZIP CRC corruption",
+      "observed": "BadZipFile: Bad CRC-32 for file 'proof/a.txt'",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "ZIP parent traversal",
+      "observed": "ValueError: Noncanonical relative evidence path",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "ZIP symlink mode",
+      "observed": "ValueError: No special ZIP member: link",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "absolute ZIP member",
+      "observed": "ValueError: Noncanonical relative evidence path",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "nonzero empty-directory ZIP CRC rejected",
+      "observed": "ValueError: Empty directory ZIP member and CRC: empty",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "duplicate JSON keys",
+      "observed": "ValueError: Duplicate JSON key: same",
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "actual reader preserves truthful missing-input refusal with require-pass",
+      "observed_exit": 1,
+      "passed": true
+    },
+    {
+      "expected": "reject",
+      "name": "actual reader refuses existing output without mutation",
+      "observed_exit": 1,
+      "passed": true
+    },
+    {
+      "expected": "pass",
+      "name": "unchanged validator calls and no subprocess/network imports",
+      "observed": "pass",
+      "passed": true
+    }
+  ],
+  "failed": 0,
+  "lean_executed": false,
+  "missing_input_refusal": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-I",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/controls/authenticate_final_receipt.py",
+      "--control-root",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-b_72zxxr/missing-control",
+      "--plan",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-b_72zxxr/missing-plan",
+      "--archive",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-b_72zxxr/missing-archive",
+      "--receipt",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-b_72zxxr/missing-receipt",
+      "--metadata",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-b_72zxxr/missing-metadata",
+      "--shard-reports",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-b_72zxxr/missing-shards",
+      "--output",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-b_72zxxr/real-reader-refusal.json",
+      "--require-pass"
+    ],
+    "exit_code": 1,
+    "report": {
+      "bytes": 3434,
+      "git_blob": "6cac43cb3d0e073e336c0f7f754cff11c1a78e38",
+      "sha256": "a594a8f0abd50b6f37d36577fb135cb1d09074d4984998a2a1322d5af96d9426"
+    },
+    "stderr": {
+      "bytes": 160,
+      "git_blob": "9c17136f0d8b5dc564de68ed8acc7e18313518d0",
+      "sha256": "b39635697836e39533184c21f74d8351e71b7dde4975cf245adce4a6c3c904c0"
+    },
+    "stdout": {
+      "bytes": 267,
+      "git_blob": "e800ce307ad785d803695fee25845ec6b7663191",
+      "sha256": "4bbf447459b1cdd8d920621b8fd3a786084cc12d5e7362fabbf964e39a8637fa"
+    }
+  },
+  "native_proof_authenticated": false,
+  "original_zip_downloaded": false,
+  "passed": 31,
+  "reader": {
+    "bytes": 42576,
+    "git_blob": "29f8fe698006ef9e2150feeaae84092eb4642054",
+    "sha256": "5dee42998bb562c4d33cd70f57c25bc28d0060b06b687ea2ddd76a5b308814e5"
+  },
+  "schema_version": 1,
+  "scope": "Only real metadata identity checks, deliberately synthetic transport fixtures and genuine missing-input reader refusal. No complete-success native receipt fixture or proof acceptance was invented.",
+  "status": "PASS_FOCUSED_OFFLINE_METADATA_TRANSPORT_REFUSAL_TESTS",
+  "test_source": {
+    "bytes": 11382,
+    "git_blob": "8d8aef1b59aa8789687a0d6a6d4687015a183ba0",
+    "sha256": "d98254b47c22df0a866c6f17cea734909f80c1f068c3f5fbbfb2cf556de96889"
+  }
+}

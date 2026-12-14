@@ -1,0 +1,41 @@
+--- frozen-v1/authenticate_final_receipt.py
++++ authenticate_final_receipt.py
+@@ -203,6 +203,20 @@
+     return amap, jmap
+ 
+ 
++def import_tree_scope(adapter, harness, allowed_python_paths, audit):
++    """Reject import shadow code before any original parser is imported."""
++    allowed = {Path(p).absolute() for p in allowed_python_paths}
++    for directory in (Path(adapter).absolute(), Path(harness).absolute()):
++        audit.require({p.absolute() for p in directory.glob("*.py")} ==
++                      {p for p in allowed if p.parent == directory},
++                      "Exact top-level Python inventory before import: " + str(directory))
++        for path in directory.rglob("*"):
++            audit.require(not path.is_symlink(), "No import-root symlink: " + str(path))
++            audit.require(path.name != "__pycache__", "No cached-code directory before import: " + str(path))
++            if path.is_file() and path.suffix.lower() in {".py", ".pyc", ".pyo", ".so", ".pyd", ".dll"}:
++                audit.require(path.absolute() in allowed, "No unpinned importable code: " + str(path))
++
++
+ def pinned_controls(control_root, plan_path, audit):
+     audit.stage = "reviewed Git parser closure"
+     audit.require(sys.flags.isolated == 1, "Reader invoked with Python isolated mode")
+@@ -221,6 +235,7 @@
+         observed.append({"path": row["path"], **actual})
+     adapter, harness = root / CONTROL, root / PREFIX / "harness"
+     audit.require(file_binding(adapter / "bundles.py") == BUNDLES_BINDING, "Independent original bundles.py pin")
++    import_tree_scope(adapter, harness, [root / r["path"] for r in rows if r["path"].endswith(".py")], audit)
+     for directory in (adapter, harness):
+         audit.require(not (directory / "__pycache__").exists() and not list(directory.glob("*.pyc")) and
+                       not list(directory.glob("*.pyo")), "No cached Python substitutes: " + str(directory))
+@@ -258,7 +273,8 @@
+             kind = stat.S_IFMT(info.external_attr >> 16)
+             audit.require(kind in (0, stat.S_IFREG, stat.S_IFDIR), "No special ZIP member: " + name)
+             if info.is_dir():
+-                audit.require(kind in (0, stat.S_IFDIR) and info.file_size == 0, "Directory ZIP member: " + name)
++                audit.require(kind in (0, stat.S_IFDIR) and info.file_size == 0 and info.CRC == 0,
++                              "Empty directory ZIP member and CRC: " + name)
+                 explicit_dirs.add(name)
+                 continue
+             audit.require(kind in (0, stat.S_IFREG) and 0 <= info.file_size <= MAX_MEMBER_BYTES,

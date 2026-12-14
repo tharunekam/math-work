@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/448e01ac7b0a/e128-026b/review/test_host_coordinator.py", line 234, in <module>
+    main()
+  File "/workspace/scratch/448e01ac7b0a/e128-026b/review/test_host_coordinator.py", line 214, in main
+    static_checks(work)
+  File "/workspace/scratch/448e01ac7b0a/e128-026b/review/test_host_coordinator.py", line 204, in static_checks
+    case("coordinator creates no git commits/pushes or native proof commands", lambda: host.need(not re.search(r'\[\s*[\"\'](?:lean|leanchecker|lake)[\"\']', source) and not any(x in source for x in ('"push"', '"commit"', '"update-ref"')), "Unexpected mutation/native command literal"))
+  File "/workspace/scratch/448e01ac7b0a/e128-026b/review/test_host_coordinator.py", line 38, in case
+    raise AssertionError("Unexpected focused result: " + name)
+AssertionError: Unexpected focused result: coordinator creates no git commits/pushes or native proof commands

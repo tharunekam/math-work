@@ -16,7 +16,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT.parent / 'controls/authenticate_final_receipt.py'
 INPUTS = ROOT.parent / 'eligibility'
-RESULT = ROOT / 'final-reader-focused-tests.json'
+RESULT = ROOT / 'final-reader-focused-tests-final.json'
 
 def binding(path):
     raw=path.read_bytes()
@@ -58,6 +58,26 @@ def main():
         case(name,lambda data=data:reader.bind_metadata(data,reader.Audit()),True)
     with tempfile.TemporaryDirectory(prefix='e128-final-reader-fixtures-',dir=ROOT) as td:
         temp=Path(td)
+        case('separate reviewed control and receipt roots accepted',lambda:reader.code_origin_scope(temp/'control',temp/'receipt',reader.Audit()))
+        case('pinned archived control code is refused before import',lambda:reader.code_origin_scope(temp/'receipt/control',temp/'receipt',reader.Audit()),True)
+        case('harness inside receipt rejected despite outside controlroot',lambda:reader.code_origin_scope(temp/'control',temp/'control'/reader.PREFIX/'harness',reader.Audit()),True)
+        adapter,harness=temp/'adapter',temp/'harness'
+        adapter.mkdir();harness.mkdir()
+        allowed=[adapter/'bundles.py',harness/'common.py']
+        for path in allowed:path.write_bytes(b'# inert import-scope fixture; never executed\n')
+        case('exact import tree accepted before any import',lambda:reader.import_tree_scope(adapter,harness,allowed,reader.Audit()))
+        shadow=adapter/'shutil.py';shadow.write_bytes(b'raise RuntimeError("must never execute")\n')
+        case('pre-import unpinned standard-library shadow rejected',lambda:reader.import_tree_scope(adapter,harness,allowed,reader.Audit()),True)
+        shadow.unlink()
+        package=harness/'shutil';package.mkdir();shadow=package/'__init__.py';shadow.write_bytes(b'raise RuntimeError("must never execute")\n')
+        case('pre-import unpinned package shadow rejected',lambda:reader.import_tree_scope(adapter,harness,allowed,reader.Audit()),True)
+        shadow.unlink();package.rmdir()
+        shadow=adapter/'shutil.cpython-311-x86_64-linux-gnu.so';shadow.write_bytes(b'not a native executable')
+        case('pre-import unpinned native extension rejected',lambda:reader.import_tree_scope(adapter,harness,allowed,reader.Audit()),True)
+        shadow.unlink()
+        cache=harness/'__pycache__';cache.mkdir()
+        case('pre-import bytecode directory rejected',lambda:reader.import_tree_scope(adapter,harness,allowed,reader.Audit()),True)
+        cache.rmdir()
         def valid(label='valid'):
             archive=temp/(label+'.zip'); extracted=temp/(label+'-extracted');extracted.mkdir()
             (extracted/'proof').mkdir();(extracted/'proof/a.txt').write_bytes(b'transport fixture only\n')
@@ -93,6 +113,17 @@ def main():
         z,d=valid('absolute')
         with zipfile.ZipFile(z,'a') as archive:archive.writestr('/absolute',b'x')
         case('absolute ZIP member',lambda:inventory(z,d),True)
+        z,d=valid('directory-crc');(d/'empty').mkdir()
+        with zipfile.ZipFile(z,'a') as archive:archive.writestr('empty/',b'')
+        with zipfile.ZipFile(z) as archive:local_offset=archive.getinfo('empty/').header_offset
+        raw=bytearray(z.read_bytes());raw[local_offset+14:local_offset+18]=(1).to_bytes(4,'little')
+        pos=raw.find(b'PK\x01\x02')
+        while pos>=0:
+            n=int.from_bytes(raw[pos+28:pos+30],'little');e=int.from_bytes(raw[pos+30:pos+32],'little');c=int.from_bytes(raw[pos+32:pos+34],'little')
+            if raw[pos+46:pos+46+n]==b'empty/':raw[pos+16:pos+20]=(1).to_bytes(4,'little');break
+            pos=raw.find(b'PK\x01\x02',pos+46+n+e+c)
+        assert pos>=0;z.write_bytes(raw)
+        case('nonzero empty-directory ZIP CRC rejected',lambda:inventory(z,d),True)
         bad=temp/'duplicate.json';bad.write_bytes(b'{"same":1,"same":2}')
         case('duplicate JSON keys',lambda:reader.json_file(bad),True)
         failure=temp/'real-reader-refusal.json'
@@ -103,16 +134,15 @@ def main():
         report=json.loads(failure.read_bytes())
         assert first.returncode==1 and report['complete'] is False and report['exit_code']==1 and report['status']=='REJECTED_ORIGINAL_D2_RECEIPT_AUTHENTICATION'
         assert report['original_d2_donor_receipt_authenticated'] is False and report['new_lean_or_kernel_execution'] is False
-        (ROOT/'focused-missing-input-refusal.json').write_bytes(failure.read_bytes())
-        (ROOT/'focused-missing-input-refusal.stdout').write_bytes(first.stdout)
-        (ROOT/'focused-missing-input-refusal.stderr').write_bytes(first.stderr)
+        for suffix,raw in [('json',failure.read_bytes()),('stdout',first.stdout),('stderr',first.stderr)]:
+            with (ROOT/('focused-missing-input-refusal-final.'+suffix)).open('xb') as out:out.write(raw)
         before=binding(failure)
         again=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=10)
         assert again.returncode!=0 and binding(failure)==before and b'Refusing to overwrite' in again.stderr
         cases.append({'name':'actual reader preserves truthful missing-input refusal with require-pass','passed':True,'expected':'reject','observed_exit':first.returncode})
         cases.append({'name':'actual reader refuses existing output without mutation','passed':True,'expected':'reject','observed_exit':again.returncode})
-        refusal={'argv':argv,'exit_code':first.returncode,'stdout':binding(ROOT/'focused-missing-input-refusal.stdout'),
-                 'stderr':binding(ROOT/'focused-missing-input-refusal.stderr'),'report':binding(ROOT/'focused-missing-input-refusal.json')}
+        refusal={'argv':argv,'exit_code':first.returncode,'stdout':binding(ROOT/'focused-missing-input-refusal-final.stdout'),
+                 'stderr':binding(ROOT/'focused-missing-input-refusal-final.stderr'),'report':binding(ROOT/'focused-missing-input-refusal-final.json')}
     tree=ast.parse(SOURCE.read_bytes())
     calls=[n for n in ast.walk(tree) if isinstance(n,ast.Call)]
     attrs={n.func.attr for n in calls if isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='b'}
