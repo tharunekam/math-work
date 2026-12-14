@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "Registry revision 6923, live G26 original run ID, expiry 2026-12-14T13:19:29.894830Z; base 7964c3fe1051ee238d08e34659215119bd3d6a3b. Legacy control rev 1792 no assignment. Expected-SHA integration, stock planner renewal only after verified state.",
+  "coordination": "Registry revision 6924, live G26 original run ID, expiry 2026-12-14T13:19:29.894830Z; base 29fab1b2f42fbb58b05d95a1109099c24ad6dff5. Legacy control rev 1792 no assignment. Expected-SHA integration, stock planner renewal only after verified state.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -5185,6 +5185,40 @@
         "result_sha256": "5a3d97e2afec30a45dd22b855489b6b02e0d6115b711347f1028c7e5b3c1da8b",
         "scope": "Two byte-identical local runs, overlapping actual graphs with previous audit, exact rational finite discrepancies. Local attachments, previous graph-generator helper required. No remote audit bytes claimed."
       }
+    },
+    "g26_far_slot_pair_transport": {
+      "proof": "657137c798691d384b5c0fbfab62d812a51e5879",
+      "receipt": "a4cb94507e0b57982c2437be601d24fc6489cac5",
+      "source_commit": "b9c419d654a00360539f6e83b079eed980de419a",
+      "module": "regular/FarSlotPairTransport.lean",
+      "run_id": 49281245444,
+      "job_id": 151624347779,
+      "source_blob": "a2b2c0a6a00e93402f43e54f6b2b04b89a66d2ba",
+      "sha256": "938582c587c31ff039103c7d90d28e990fdff4476c62505a0eca5d293b4c2185",
+      "exit_code": 0,
+      "declarations": 7,
+      "scope": "Sharp arbitrary-shift pair debit floor((p_u-p_v+D_uv-D_vu)^2/2) on nonedges, D=BC directed mixed wedges. Exact binary cut transport and fixed-offset limit with cut debit. Actual regular and irregular strict separation from previous independently optimized far-slot caps; no universal forbidden orders or root proof.",
+      "audit": {
+        "source_sha256": "bca2ffb2040d0a6e557247d82484242292c2382ab02523ddac14724527334e98",
+        "result_sha256": "9e1df1d857be81d7e4dc166cf35140a86a4da437c0503cb3c8d6a5bfb501fcc9",
+        "executions": 2,
+        "byte_identical": true,
+        "graphs": 168,
+        "irregular": 114,
+        "arbitrary_shift_ledgers": 840,
+        "unordered_pair_checks": 329645,
+        "binary_partition_ledgers": 3360,
+        "strict_optimal_caps": 38,
+        "strict_regular_caps": 1,
+        "regular_control": {
+          "N": 42,
+          "d": 5,
+          "old_cap": 10976,
+          "new_cap": 10972,
+          "target": 8932
+        },
+        "local_attachments_only": true
+      }
     }
   },
   "results": [
@@ -5857,7 +5891,7 @@
       "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json"
     }
   },
-  "next_action": "Use arbitrary local integer shifts and exact antisymmetric pair residuals to strengthen optimal finite rounded caps, then exploit equality/transport for unrestricted forbidden orders.",
+  "next_action": "Obtain a positive directed mixed-wedge cut lower bound at fixed-offset orders or exploit exact equality/transport to force structural contradictions, including irregular leaves; pursue universal forbidden orders, not replay of prior cases.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -6167,17 +6201,19 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Paired far-slot debit and weighted cross-extreme mixing at fixed offsets, optimized central-incidence caps; unrestricted root open.",
+  "current_scope": "Arbitrary-shift sharp pair debit, directed mixed-wedge transport and regular finite separation; prior cross-extreme mixing and paired slots preserved. Graph and limit deductions mathematical; unrestricted root open.",
   "most_recent_pinned_check": {
     "runs": [
       49278712855,
-      49280397894
+      49280397894,
+      49281245444
     ],
-    "status": "first accepted; second accepted after positive-factor cancellation repair",
-    "declarations": 15,
+    "status": "first and third passed first compilation; second accepted after positive-factor cancellation repair",
+    "declarations": 22,
     "receipts": [
       "2793d7642e2ba9989e1c197b44a516471c9678af",
-      "a85e34432a9cd3a7420e70735d36ebaddddee448"
+      "a85e34432a9cd3a7420e70735d36ebaddddee448",
+      "a4cb94507e0b57982c2437be601d24fc6489cac5"
     ]
   },
   "publication_reconciliation_latest": {
