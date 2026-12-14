@@ -1,0 +1,416 @@
+{
+  "bootstrap_search_handling": {
+    "inherited_setting_guard": [
+      {
+        "line": 62,
+        "text": "    env = dict(os.environ, LEAN_NUM_THREADS=\"1\", MALLOC_ARENA_MAX=\"1\")"
+      },
+      {
+        "line": 63,
+        "text": "    for setting in (\"LEAN_PATH\", \"LEAN_SYSROOT\", \"OMA_FC_TEMPLATE\","
+      },
+      {
+        "line": 64,
+        "text": "                    \"OMA_FC_SHARED_SOURCES\", \"OMA_CHECK_GIT_SOURCE\"):"
+      },
+      {
+        "line": 65,
+        "text": "        require(not env.get(setting), \"Unexpected inherited verification setting: \" + setting)"
+      }
+    ],
+    "is_dir_calls": [],
+    "pinned_package_and_genuine_base_build_checks": [
+      {
+        "line": 104,
+        "text": "        for name, key in ((\"lean\", \"compiler_sha256\"), (\"leanchecker\", \"leanchecker_sha256\"),"
+      },
+      {
+        "line": 105,
+        "text": "                          (\"lake\", \"lake_sha256\")):"
+      },
+      {
+        "line": 106,
+        "text": "            require(hashlib.sha256((lean_bin / name).read_bytes()).hexdigest() == runtime[key],"
+      },
+      {
+        "line": 107,
+        "text": "                    \"Installed runtime executable differs: \" + name)"
+      },
+      {
+        "line": 108,
+        "text": "        run(\"lean-version\", [lean_bin / \"lean\", \"--version\"], formal)"
+      },
+      {
+        "line": 109,
+        "text": "        run(\"pinned-mathlib-cache\", [lean_bin / \"lake\", \"exe\", \"cache\", \"get\"], formal)"
+      },
+      {
+        "line": 110,
+        "text": "        manifest = (formal / \"lake-manifest.json\").read_bytes()"
+      },
+      {
+        "line": 111,
+        "text": "        require(hashlib.sha256(manifest).hexdigest() == runtime[\"lake_manifest_sha256\"],"
+      },
+      {
+        "line": 112,
+        "text": "                \"Dependency manifest changed\")"
+      },
+      {
+        "line": 113,
+        "text": "        for package in json.loads(manifest)[\"packages\"]:"
+      },
+      {
+        "line": 114,
+        "text": "            package_root = formal / \".lake/packages\" / package[\"name\"]"
+      },
+      {
+        "line": 115,
+        "text": "            rev = run(\"package-\" + package[\"name\"] + \"-head\", [\"git\", \"rev-parse\", \"HEAD\"],"
+      },
+      {
+        "line": 116,
+        "text": "                      package_root).decode().strip()"
+      },
+      {
+        "line": 117,
+        "text": "            require(rev == package[\"rev\"], \"Dependency revision differs: \" + package[\"name\"])"
+      },
+      {
+        "line": 118,
+        "text": "            require(run(\"package-\" + package[\"name\"] + \"-clean\","
+      },
+      {
+        "line": 119,
+        "text": "                        [\"git\", \"diff\", \"--name-only\", \"HEAD\", \"--\"], package_root) == b\"\","
+      },
+      {
+        "line": 120,
+        "text": "                    \"Tracked dependency source changed: \" + package[\"name\"])"
+      },
+      {
+        "line": 121,
+        "text": "            if package[\"name\"] == \"mathlib\":"
+      },
+      {
+        "line": 122,
+        "text": "                require(rev == runtime[\"mathlib_commit\"], \"Mathlib revision differs\")"
+      },
+      {
+        "line": 123,
+        "text": "        # Bare .107 parses as a numeric Name component; the actual module uses the escaped string."
+      },
+      {
+        "line": 124,
+        "text": "        # This exact spelling is source-confirmed in Lean 4.33.1, not claimed runtime-tested here."
+      },
+      {
+        "line": 125,
+        "text": "        run(\"formal-erdos107-base\", [lean_bin / \"lake\", \"build\", BASE_TARGET], formal)"
+      },
+      {
+        "line": 126,
+        "text": "        require(run(\"formal-clean\", [\"git\", \"diff\", \"--name-only\", \"HEAD\", \"--\"], formal) == b\"\","
+      },
+      {
+        "line": 127,
+        "text": "                \"Tracked Formal Conjectures source changed\")"
+      },
+      {
+        "line": 128,
+        "text": "        receipt.update(complete=True, lean_bin=str(lean_bin),"
+      },
+      {
+        "line": 129,
+        "text": "                       official_archive_digest_verified=True, original_formal_module_built=True)"
+      }
+    ],
+    "provisions_missing_search_roots": false,
+    "queries_lean_path": false
+  },
+  "claim_commit": "12e5ca0719dfd0591a065514600ff1fb68e837b0",
+  "direct_root_search_handling": {
+    "equivalent_missing_directory_assertion": false,
+    "excerpt": [
+      {
+        "line": 527,
+        "text": "        search = subprocess.check_output([str(lake), \"env\", \"printenv\", \"LEAN_PATH\"],"
+      },
+      {
+        "line": 528,
+        "text": "                                         cwd=formal, text=True).strip()"
+      },
+      {
+        "line": 529,
+        "text": "        roots = [build] + [(formal / p).resolve() for p in search.split(os.pathsep) if p]"
+      },
+      {
+        "line": 530,
+        "text": "        roots.append(lean_bin.parent / \"lib/lean\")"
+      },
+      {
+        "line": 531,
+        "text": "        env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, roots)), LEAN_NUM_THREADS=\"1\","
+      },
+      {
+        "line": 532,
+        "text": "                   MALLOC_ARENA_MAX=\"1\")"
+      },
+      {
+        "line": 533,
+        "text": "        result[\"native_search_roots\"] = [str(p) for p in roots]"
+      },
+      {
+        "line": 534,
+        "text": "        assembly, audit = request[\"assembly\"], request[\"audit\"]"
+      },
+      {
+        "line": 535,
+        "text": "        need(all(spec[\"module\"] not in chosen for spec in new_specs), \"New module collision\")"
+      }
+    ],
+    "is_dir_calls": [
+      341
+    ],
+    "ordered_lake_search_roots_preserved": true,
+    "query_has_explicit_timeout": false,
+    "query_line": 527,
+    "roots_recorded_line": 533,
+    "roots_variable_use_lines": [
+      529,
+      530,
+      531,
+      533
+    ],
+    "zip_member_classification_lines": [
+      341
+    ]
+  },
+  "findings": [
+    "Observed original Q1 failure occurred with zero native commands after all eight shared object families matched.",
+    "The exact missing original path and raw Lake output were not recorded; no package name is established.",
+    "Neither the independently designed direct-root driver nor its bootstrap contains the failing directory-existence assertion.",
+    "Direct-root handling preserves Lake path order and records resolved roots before fresh compilation; actual root existence has not been observed by this static review.",
+    "Missing required module objects still cause the existing compiler/kernel gate to fail; absence of an all-directory assertion is not evidence of module availability.",
+    "The Lake path metadata query has no explicit per-query timeout; the workflow's 300-minute outer deadline still applies. No change is proposed for this preexisting operational limit.",
+    "This review does not authenticate a future hosted result or independently replay the trusted runtime forest or 69 reused modules."
+  ],
+  "observation": {
+    "bytes": 4197,
+    "git_blob": "7df4eb1656f3b4d812c9a0e6e5dd8b222625404b",
+    "sha256": "951a6d4f0b67990eab4a63e0526a4bda49730fc90cc9bd52516a428a57e927aa"
+  },
+  "q1_search_handling": {
+    "excerpt": [
+      {
+        "line": 426,
+        "text": "            need(not git(repo, \"diff\", \"--name-only\", \"HEAD\", \"--\").strip(), \"Modified runtime or trusted checkout\")"
+      },
+      {
+        "line": 427,
+        "text": "        for key in (\"LEAN_PATH\", \"LEAN_SYSROOT\", \"OMA_FC_TEMPLATE\", \"OMA_FC_SHARED_SOURCES\", \"OMA_CHECK_GIT_SOURCE\"):"
+      },
+      {
+        "line": 428,
+        "text": "            need(not os.environ.get(key), \"Unexpected inherited verification setting: \" + key)"
+      },
+      {
+        "line": 429,
+        "text": "        result[\"runtime\"] = runtime"
+      },
+      {
+        "line": 430,
+        "text": "        original_runtime_files = {n: fingerprint(formal / n) for n in (\"lakefile.toml\", \"lake-manifest.json\", \"lean-toolchain\")}"
+      },
+      {
+        "line": 431,
+        "text": "        build = output / \"native/build\""
+      },
+      {
+        "line": 432,
+        "text": "        build.mkdir(parents=True)"
+      },
+      {
+        "line": 433,
+        "text": "        selected = {}"
+      },
+      {
+        "line": 434,
+        "text": "        for row in shared + unique[\"group163\"] + ([] if rebuild else unique[\"group0\"]):"
+      },
+      {
+        "line": 435,
+        "text": "            group = \"group0\" if row[\"groups\"] == [\"group0\"] else \"group163\""
+      },
+      {
+        "line": 436,
+        "text": "            archives[group].stage(row[\"module\"], build)"
+      },
+      {
+        "line": 437,
+        "text": "            selected[row[\"module\"]] = {\"group\": group, \"objects\": archives[group].modules[row[\"module\"]][\"objects\"]}"
+      },
+      {
+        "line": 438,
+        "text": "        search = subprocess.check_output([lake, \"env\", \"printenv\", \"LEAN_PATH\"], cwd=formal, text=True).strip()"
+      },
+      {
+        "line": 439,
+        "text": "        paths = [build] + [(formal / p).resolve() for p in search.split(os.pathsep) if p] + [prefix / \"lib/lean\"]"
+      },
+      {
+        "line": 440,
+        "text": "        need(all(p.is_dir() for p in paths), \"Missing genuine Lean search root\")"
+      },
+      {
+        "line": 441,
+        "text": "        env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, paths)), LEAN_NUM_THREADS=\"1\", MALLOC_ARENA_MAX=\"1\")"
+      },
+      {
+        "line": 442,
+        "text": "        result[\"native_search_roots\"] = list(map(str, paths))"
+      }
+    ],
+    "failure_precedes_path_recording": true,
+    "guard_line": 440,
+    "is_dir_calls": [
+      146,
+      440
+    ],
+    "query_line": 438,
+    "roots_recorded_line": 442
+  },
+  "recommendation": {
+    "consume_direct_gate_only_after": "Actual source-bound strict success, all six fresh compiler/kernel pairs, exact literal/axiom checks, original-artifact coherence and independent result authentication.",
+    "environment_patch_required_for_observed_old_failure": false,
+    "launch_duplicate_q1_or_q2_gate": false,
+    "provision_directories": false,
+    "retain_original_failure_uncertainty": true,
+    "stock_checker_or_upstream_acceptance_asserted": false
+  },
+  "resource_and_source_boundary": {
+    "direct_gate_execution_contract": {
+      "flags_preserved_from_v3": true,
+      "kill_grace_seconds": 30,
+      "literal_examples": 6,
+      "named_axiom_reports": 6,
+      "new_module_order": [
+        "E107Quadrant1Close8f15",
+        "E107Quadrant2Assembly8f15",
+        "E107Quadrant3Close5a57",
+        "E107Quadrant4Close5a57",
+        "E107RegisteredH2Assembly1754",
+        "E107RegisteredH2Audit1754"
+      ],
+      "new_modules": 6,
+      "official_upstream_acceptance": false,
+      "per_command_timeout_seconds": 1800,
+      "reused_imports_freshly_kernel_replayed": false,
+      "reused_modules": 69,
+      "strict_compile_kernel_commands": 12,
+      "strict_compiler_flags": [
+        "--root=.",
+        "-j1",
+        "-M24000",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "--json"
+      ]
+    },
+    "environment_code_modified": false,
+    "identical_strict_compiler_flags": [
+      "--root=.",
+      "-j1",
+      "-M24000",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "--json"
+    ],
+    "kill_grace_seconds": 30,
+    "per_native_command_timeout_seconds": 1800,
+    "proof_bytes_modified": false,
+    "q1_closure_bytes_preserved": true,
+    "reviewed_drivers_or_runtime_executed": false,
+    "root_request_enabled_at_review_commit": false,
+    "runtime_pins_identical": true,
+    "workflow_started": false,
+    "workflow_timeout_minutes": {
+      "q1_workflow": [
+        335
+      ],
+      "root_workflow": [
+        300
+      ]
+    }
+  },
+  "review_program": {
+    "bytes": 11717,
+    "git_blob": "030adc557477d8577f182ccb19d45e16c9aed524",
+    "sha256": "56ef3c5778bc68da2c9fd8ac8510e68755c88faebae2297da1cdfc6c2fc9ec21"
+  },
+  "schema": "e107-q1-root-environment-comparison-v1",
+  "session_id": "sess-20261214-0607-026b",
+  "sources": {
+    "q1_closure": {
+      "bytes": 811,
+      "commit": "401a02b72a3bca705e6ed83b9c1173f990a87fbd",
+      "git_blob": "53014a7947c3da0642981403afdd7ff2a946f236",
+      "path": "lemmas/E107Session8f15/Assemblies/Quadrant1/CloseQuadrant.lean",
+      "sha256": "977dd68420b46911c091e7ca8e81ef7326b924dc442844e2ee52d385e19d712c"
+    },
+    "q1_driver": {
+      "bytes": 31388,
+      "commit": "401a02b72a3bca705e6ed83b9c1173f990a87fbd",
+      "git_blob": "87539ab61a005b6ab78132b161cce976386d2c8a",
+      "path": "verification/e107-reduced-9538/session-8f15/quadrant1/check.py",
+      "sha256": "c834f493cbba841a6c9d2725b768db19e1b194a21ceb89558787361a23e61c29"
+    },
+    "q1_request": {
+      "bytes": 32834,
+      "commit": "401a02b72a3bca705e6ed83b9c1173f990a87fbd",
+      "git_blob": "b17b38cd54980108f1b4aed54881add5e4d4feda",
+      "path": "verification/e107-reduced-9538/session-8f15/quadrant1/request.json",
+      "sha256": "117536218ce16dda167c0661891fac78e57b3f489d61636ffe8ea19e448d3b27"
+    },
+    "q1_workflow": {
+      "bytes": 15741,
+      "commit": "401a02b72a3bca705e6ed83b9c1173f990a87fbd",
+      "git_blob": "15a634e4e0929e91483faa6029172de9125428ee",
+      "path": ".github/workflows/e107-quadrant1-8f15.yml",
+      "sha256": "99c6a3be60c901154c779ff99b6154448b4beb4d2de3614be8a315b59a4b8d82"
+    },
+    "root_bootstrap": {
+      "bytes": 8077,
+      "commit": "01717ce337f7e9ac5db11173fc95dcec533c7d10",
+      "git_blob": "b23ca318f51553fd77c3c32663522a53b21b853c",
+      "path": "verification/e107-reduced-9538/session-1754/root-group-gate/bootstrap-runtime.py",
+      "sha256": "79a99a96210a417ca1bc1d29d4265a260be8a82a5c34a02a9f34e777464374c6"
+    },
+    "root_driver": {
+      "bytes": 38355,
+      "commit": "01717ce337f7e9ac5db11173fc95dcec533c7d10",
+      "git_blob": "5c6e36a8efd0da1c5f8b1364dc161d1fb1bb83ad",
+      "path": "verification/e107-reduced-9538/session-1754/root-group-gate/root-group-check.py",
+      "sha256": "1a6e95cb8f0479f7ee8ccf664afb545a230d5e025df6afd10c4c8fa628e355c8"
+    },
+    "root_request": {
+      "bytes": 240261,
+      "commit": "01717ce337f7e9ac5db11173fc95dcec533c7d10",
+      "git_blob": "7be4e074634e43ccd0fa0238e967ccd773887788",
+      "path": "verification/e107-reduced-9538/session-1754/root-group-gate/request.json",
+      "sha256": "043e701d92ac6a581a490a109c9cd52ee80713ac6fa9e46dbdecf2acf7745b7b"
+    },
+    "root_workflow": {
+      "bytes": 10728,
+      "commit": "01717ce337f7e9ac5db11173fc95dcec533c7d10",
+      "git_blob": "be0c832b5b2bbc4600a9e36513126d3577247d52",
+      "path": "verification/e107-reduced-9538/session-1754/root-group-gate/workflow.yml",
+      "sha256": "39eafae286a6a86f3b1b1a3109d3b7f64d01881b41e2150daa08a7d5b80d3ba3"
+    }
+  },
+  "status": "STATIC_REVIEW_ONLY_NO_NATIVE_EXECUTION"
+}
