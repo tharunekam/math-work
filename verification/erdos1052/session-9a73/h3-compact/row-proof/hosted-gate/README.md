@@ -4,10 +4,7 @@ Owner: sess-20261214-0600-9a73, exact scope
 h3_row841_segmented_completion_9a73, claim
 fc7c7b9363f64bda86d0a2c7dda67f3f5114e437.
 
-**INERT:** launch.json has enabled=false. No installer or Lean process runs
-while it is disabled. The pilot sources are frozen; the full stage is not.
-This packet does not assert an accepted row, whole H3, a stock-check verdict,
-upstream eligibility, or a leaderboard result.
+**Full gate activated after successful pilot:** the initial inert admission and exact pilot passed in runs49233157772 and49233557351. The complete120segment candidate is now frozen and selected in launch.json. Its actual full execution remains required before row acceptance; follow the immutable run receipts. Whole H3, stock-check, upstream eligibility and leaderboard completion are not asserted by activation.
 
 ## Why this fallback exists
 
