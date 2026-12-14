@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0559-941d",
+  "status": "SOURCE_REVIEW_ONLY_EXECUTOR_OFFLINE",
+  "script_path": "verification/erdos1052/session-941d/rows670-671/harness/publish.py",
+  "script_git_blob": "b5c01e42ae3b1e19677af37be378e17f07299dc4",
+  "source_pattern": {
+    "repository": "tharunekam/math-work",
+    "commit": "528eb7fe8b50758b9f3bbb1fdc6ab27895f714fd",
+    "path": "verification/erdos128/session-941d/harness/persist_historical.py",
+    "git_blob": "e6ff10ee4b26944c38e1844175f1b527ab19fe3f"
+  },
+  "execution": {
+    "python_parser_run": false,
+    "unit_tests_run": false,
+    "hosted_preflight_run": false,
+    "remote_publication_by_script_run": false,
+    "reason": "The native executor was offline. No execution or test result is claimed."
+  },
+  "command": "python3 publish.py --row 670 --manifest candidate-manifest.json --root generated --output publisher-report.json [--publish]",
+  "manifest_schema": {
+    "schema_version": 1,
+    "session_id": "sess-20261214-0559-941d",
+    "row": 670,
+    "kind": "candidate",
+    "entries": [
+      {
+        "local_path": "Row670/Core.lean",
+        "repository_path": "lemmas/E1052Session941d/Row670/Core.lean",
+        "bytes": "integer byte length",
+        "sha256": "64 lowercase hex digits"
+      }
+    ]
+  },
+  "manifest_notes": [
+    "The manifest has exactly schema_version, session_id, row, kind, and entries; each entry has exactly local_path, repository_path, bytes, and sha256.",
+    "row is 670 or 671 and must match --row; kind is candidate or evidence.",
+    "Only direct *.lean files under lemmas/E1052Session941d/Row<row>/ and descendants of verification/erdos1052/session-941d/rows670-671/row<row>/ are permitted.",
+    "The static generation packet verification/erdos1052/session-941d/row670/ is outside publication scope.",
+    "Binary evidence archives such as .tar.gz are supported through the base64 Git blob API. No archive or source is executed by this publisher.",
+    "Later evidence uses new destination paths. Existing destinations are reused only after exact byte comparison; conflicting files abort."
+  ],
+  "reviewed_properties": [
+    "Default preflight creates no remote Git objects or ref updates. It validates manifest identities, canonical paths, symlink exclusion, duplicate/ancestor collisions, exact byte lengths and SHA256 bindings, then checks existing public Git state.",
+    "The isolated Git mirror only reads the fixed public repository/branch. GH_TOKEN and GITHUB_TOKEN are removed from subprocess environments; inherited GIT_* settings and credential helpers are disabled. Native Git never receives the API token and never pushes.",
+    "Every possible ref mutation is preceded by native git pull --rebase --no-autostash. Clean-checkout and fixed-remote/branch assertions are repeated.",
+    "Only missing owned paths are placed in a tree based on the freshly observed full repository tree, preserving peer changes.",
+    "GitHub blob creation uses base64, and the returned object ID is verified against the local Git blob hash. Tree/commit creation binds the exact base tree and parent.",
+    "GraphQL updateRefs uses beforeOid plus force:false. A second native pull immediately precedes CAS. Every success or ambiguous CAS error is followed by public Git readback before any retry.",
+    "source_commit is the immutable observed head once all desired bytes are present, including already-identical outcomes. A preflight with missing files reports source_commit:null.",
+    "Optional --output writes the same final JSON report printed to stdout; it refuses to replace manifest/source/publisher inputs.",
+    "Candidate and evidence wording is explicit. The script runs no Lean checker, produces no acceptance conclusion, and records acceptance:not_inferred.",
+    "Authenticated HTTP is restricted to api.github.com, uses API version 2022-11-28, and follows no redirects. Requests, tokens and raw response bodies are not logged."
+  ],
+  "operational_limits": {
+    "maximum_entries": 512,
+    "maximum_file_bytes": 95000000,
+    "maximum_total_bytes": 256000000,
+    "maximum_manifest_bytes": 2000000,
+    "maximum_head_attempts": 12
+  },
+  "hosted_publish_requirements": {
+    "GITHUB_ACTIONS": "true",
+    "GITHUB_REPOSITORY": "tharunekam/math-work",
+    "GITHUB_REF": "refs/heads/swarm/problem-Erdos1052.erdos_1052",
+    "GITHUB_EVENT_NAME": [
+      "push",
+      "workflow_dispatch"
+    ],
+    "GH_TOKEN": "required for --publish"
+  },
+  "acceptance_scope": "Source review only. Hosted preflight/publication and subsequent unchanged Lean verification remain separate gates."
+}
