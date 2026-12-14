@@ -1,0 +1,68 @@
+name: Verify exact E1052 row719 b3e8
+
+on:
+  push:
+    branches:
+      - swarm/problem-Erdos1052.erdos_1052
+    paths:
+      - '.github/workflows/e1052-row719-b3e8.yml'
+      - 'verification/erdos1052/session-b3e8/row719/run.py'
+      - 'verification/erdos1052/session-b3e8/row719/pins.json'
+      - 'verification/erdos1052/session-b3e8/row719/verify.py'
+      - 'verification/erdos1052/session-b3e8/row719/GenerateRow719.lean'
+      - 'verification/erdos1052/session-b3e8/row719/generate_modules.py'
+      - 'verification/erdos1052/session-b3e8/row719/Row719Contract.lean'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e1052-row719-b3e8
+  cancel-in-progress: false
+
+jobs:
+  exact-row719:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Read this immutable owned row719 package
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-b3e8/row719/
+            /.github/workflows/e1052-row719-b3e8.yml
+
+      - name: Read exact inherited source and verified residual interfaces
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d906d24c63d30a207d169c5a2cd55a8c155cb71a
+          path: original
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean
+            /lemmas/E1052H3Ced9/remaining/CellOrdinary7717.lean
+            /lemmas/E1052H3Ced9/remaining/manifest.json
+            /lemmas/H3ResidualF2f3/Composition.lean
+            /lemmas/H3SegmentedF2f3/Adapter.lean
+
+      - name: Generate bounded witnesses and verify every original row719 gate
+        run: |
+          python3 -I -B -u harness/verification/erdos1052/session-b3e8/row719/run.py \
+            --support harness/verification/erdos1052/session-b3e8/row719 \
+            --original original \
+            --output result-row719
+
+      - name: Preserve exact source, raw receipts and native objects
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1052-row719-b3e8-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result-row719/
+          if-no-files-found: error
+          retention-days: 90

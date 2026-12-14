@@ -1,0 +1,586 @@
+--- row706/GenerateRow706.lean
++++ row719/GenerateRow719.lean
+@@ -1,20 +1,20 @@
+ import lemmas.H3SegmentedF2f3.Adapter
+ 
+ /-!
+-Untrusted data generator for original E1052 H3 manifest row 706.
++Untrusted data generator for original E1052 H3 manifest row 719.
+ Its output consists only of literal cursors.  Every transition is checked
+ independently by `decide +kernel` in the generated proof modules.
+ 
+ Session: sess-20261214-0606-b3e8. Adapted from the proved session7a76 full-cursor generator.
+ Frozen original numerical target: 61fa3e91347285df3e135ed9ecc204f34b9a0f56.
+ Later f2f3 dependency bytes are independently pinned by pins.json.
+-Original module: E1052H3Ced9.Remaining.Ordinary15569.
++Original module: E1052H3Ced9.Remaining.Ordinary7717.
+ -/
+ 
+ open WitegForest H3ResidualF2f3 H3SegmentedF2f3
+ 
+-def packed706 : Nat :=
+-  0x1f6fa83ed07ad83d6de8dd076809b0136eeef56f7fefffab68ed77df757f7ff7f7ff7f7ff7ffabfeafffbffefed6d6ddb0741dbbab5fd5d7b6000ebd7bdff7fdff576ebaeed7d5d01f5d6bfffeffffbfffed5d7affabb407dadd0074746e3fd7d5b7bfefbfeafbeac6dec75eed75d76b7abfbfdb7df7aeef06dd7b5d7af5c75ebd6fb7def7dfead137d75fb6fab5b2e
++def packed719 : Nat :=
++  0xf01d777df7d47b7d776bea0ebd1d71d776eff575dbeffba83eed7fdff7fdabfffeffffab6fabb5f576800ed63b5bb0001d01d1d70001c04eeffff8ebfff8efffeffffaffffbfffeffffbfffeffffb5fdfd5f6b00000000000000768ebac0000000740004ed4f5b6ebb740004ed6dbae813ff813f77cffff57fffffffdffffffff7fffffffdab77a8fab7b7bd777bef7d5a37db6b5b35
+ 
+ def natListJson (xs : List Nat) : String :=
+   "[" ++ String.intercalate "," (xs.map toString) ++ "]"
+@@ -33,20 +33,20 @@
+ def main : IO Unit := do
+   let initial : Cursor :=
+     ([(55, some ⟨2048, [31, 223, 607], Fraction.one⟩)],
+-      WitegNumericInstructions.expand (packed706 >>> 7))
+-  let cut := 2 ^ (packed706 % 128)
++      WitegNumericInstructions.expand (packed719 >>> 7))
++  let cut := 2 ^ (packed719 % 128)
+   let mut remainingCode := initial.2
+   let mut actionCount := 0
+   while remainingCode != 0 do
+     actionCount := actionCount + 1
+     remainingCode := remainingCode / 9
+-  if actionCount != 838 then
++  if actionCount != 886 then
+     throw <| IO.userError ("Unexpected action count: " ++ toString actionCount)
+   let mut cursors := [initial]
+   let mut current := initial
+   for chunk in List.range 64 do
+     if !current.1.isEmpty then
+-      match cachedAdvance WitegSingleExceptions.filter 15569 53 .ordinary
++      match cachedAdvance WitegSingleExceptions.filter 7717 53 .ordinary
+           cut 32 current.1 current.2 with
+       | none => throw <| IO.userError ("Segment failed: " ++ toString chunk)
+       | some next =>
+@@ -56,10 +56,10 @@
+           "; pending=" ++ toString next.1.length)
+   unless current.1.isEmpty && current.2 == 0 do
+     throw <| IO.userError "Final cursor is not exactly ([], 0)"
+-  let data := "{\"session_id\":\"sess-20261214-0606-b3e8\",\"row\":706," ++
+-    "\"w\":15569,\"e\":53,\"mode\":\"ordinary\",\"position\":474," ++
+-    "\"packed\":" ++ toString packed706 ++ ",\"cutoff\":" ++ toString cut ++
++  let data := "{\"session_id\":\"sess-20261214-0606-b3e8\",\"row\":719," ++
++    "\"w\":7717,\"e\":53,\"mode\":\"ordinary\",\"position\":171," ++
++    "\"packed\":" ++ toString packed719 ++ ",\"cutoff\":" ++ toString cut ++
+     ",\"actions\":" ++ toString actionCount ++ ",\"chunk_fuel\":32," ++
+     "\"cursors\":[" ++ String.intercalate ",\n" (cursors.map cursorJson) ++ "]}\n"
+-  IO.FS.writeFile "row706-cursors.json" data
+-  IO.println "Wrote row706-cursors.json; all generated values remain untrusted data."
++  IO.FS.writeFile "row719-cursors.json" data
++  IO.println "Wrote row719-cursors.json; all generated values remain untrusted data."
+--- row706/Row706Contract.lean
++++ row719/Row719Contract.lean
+@@ -1,29 +1,29 @@
+-import lemmas.E1052SessionB3e8.Row706.Final
++import lemmas.E1052SessionB3e8.Row719.Final
+ 
+ /-!
+-Independent literal contract for original E1052 H3 packet706.
++Independent literal contract for original E1052 H3 packet719.
+ Session sess-20261214-0606-b3e8.
+-Types are transcribed from original CellOrdinary15569 at61fa3e9.
++Types are transcribed from original CellOrdinary7717 at61fa3e9.
+ The original search/certificate and f2f3/7a76 authorship are preserved.
+ -/
+ 
+ set_option autoImplicit false
+ 
+-namespace E1052SessionB3e8.Row706Review
++namespace E1052SessionB3e8.Row719Review
+ 
+ theorem position_exact :
+-    WitegRejectedCover.ordinaryRows[474]? = some 15569 ∧
+-      WitegNumericInstructions.ordinaryCells[474]? = some
+-        0x1f6fa83ed07ad83d6de8dd076809b0136eeef56f7fefffab68ed77df757f7ff7f7ff7f7ff7ffabfeafffbffefed6d6ddb0741dbbab5fd5d7b6000ebd7bdff7fdff576ebaeed7d5d01f5d6bfffeffffbfffed5d7affabb407dadd0074746e3fd7d5b7bfefbfeafbeac6dec75eed75d76b7abfbfdb7df7aeef06dd7b5d7af5c75ebd6fb7def7dfead137d75fb6fab5b2e :=
+-  E1052SessionB3e8.Row706.position
++    WitegRejectedCover.ordinaryRows[171]? = some 7717 ∧
++      WitegNumericInstructions.ordinaryCells[171]? = some
++        0xf01d777df7d47b7d776bea0ebd1d71d776eff575dbeffba83eed7fdff7fdabfffeffffab6fabb5f576800ed63b5bb0001d01d1d70001c04eeffff8ebfff8efffeffffaffffbfffeffffbfffeffffb5fdfd5f6b00000000000000768ebac0000000740004ed4f5b6ebb740004ed6dbae813ff813f77cffff57fffffffdffffffff7fffffffdab77a8fab7b7bd777bef7d5a37db6b5b35 :=
++  E1052SessionB3e8.Row719.position
+ 
+ theorem accepted_exact :
+-    WitegNumericInstructions.test WitegForest.Mode.ordinary 15569
+-        0x1f6fa83ed07ad83d6de8dd076809b0136eeef56f7fefffab68ed77df757f7ff7f7ff7f7ff7ffabfeafffbffefed6d6ddb0741dbbab5fd5d7b6000ebd7bdff7fdff576ebaeed7d5d01f5d6bfffeffffbfffed5d7affabb407dadd0074746e3fd7d5b7bfefbfeafbeac6dec75eed75d76b7abfbfdb7df7aeef06dd7b5d7af5c75ebd6fb7def7dfead137d75fb6fab5b2e = true :=
+-  E1052SessionB3e8.Row706.accepted
++    WitegNumericInstructions.test WitegForest.Mode.ordinary 7717
++        0xf01d777df7d47b7d776bea0ebd1d71d776eff575dbeffba83eed7fdff7fdabfffeffffab6fabb5f576800ed63b5bb0001d01d1d70001c04eeffff8ebfff8efffeffffaffffbfffeffffbfffeffffb5fdfd5f6b00000000000000768ebac0000000740004ed4f5b6ebb740004ed6dbae813ff813f77cffff57fffffffdffffffff7fffffffdab77a8fab7b7bd777bef7d5a37db6b5b35 = true :=
++  E1052SessionB3e8.Row719.accepted
+ 
+ theorem closed_exact :
+-    (WitegForest.searchMode 15569 53 WitegForest.Mode.ordinary).unresolved = 0 :=
+-  E1052SessionB3e8.Row706.closed
++    (WitegForest.searchMode 7717 53 WitegForest.Mode.ordinary).unresolved = 0 :=
++  E1052SessionB3e8.Row719.closed
+ 
+-end E1052SessionB3e8.Row706Review
++end E1052SessionB3e8.Row719Review
+--- row706/generate_modules.py
++++ row719/generate_modules.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Emit literal, independently kernel-checkable certificates for exact row706.
++"""Emit literal, independently kernel-checkable certificates for exact row719.
+ 
+ The JSON cursor producer is untrusted.  This emitter produces only constants
+ and `decide +kernel` obligations over the complete original cursor, followed
+@@ -11,17 +11,17 @@
+ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parent
+-PACKED = "0x1f6fa83ed07ad83d6de8dd076809b0136eeef56f7fefffab68ed77df757f7ff7f7ff7f7ff7ffabfeafffbffefed6d6ddb0741dbbab5fd5d7b6000ebd7bdff7fdff576ebaeed7d5d01f5d6bfffeffffbfffed5d7affabb407dadd0074746e3fd7d5b7bfefbfeafbeac6dec75eed75d76b7abfbfdb7df7aeef06dd7b5d7af5c75ebd6fb7def7dfead137d75fb6fab5b2e"
+-NAMESPACE = "E1052SessionB3e8.Row706"
+-MODULE = "lemmas.E1052SessionB3e8.Row706"
+-OUT = ROOT / "lemmas" / "E1052SessionB3e8" / "Row706"
++PACKED = "0xf01d777df7d47b7d776bea0ebd1d71d776eff575dbeffba83eed7fdff7fdabfffeffffab6fabb5f576800ed63b5bb0001d01d1d70001c04eeffff8ebfff8efffeffffaffffbfffeffffbfffeffffb5fdfd5f6b00000000000000768ebac0000000740004ed4f5b6ebb740004ed6dbae813ff813f77cffff57fffffffdffffffff7fffffffdab77a8fab7b7bd777bef7d5a37db6b5b35"
++NAMESPACE = "E1052SessionB3e8.Row719"
++MODULE = "lemmas.E1052SessionB3e8.Row719"
++OUT = ROOT / "lemmas" / "E1052SessionB3e8" / "Row719"
+ LIMITS = "set_option maxRecDepth 100000\nset_option maxHeartbeats 30000000\n"
+ CREDIT = """/-!
+-Exact original E1052 H3 manifest row706, ordinary15569, position474.
++Exact original E1052 H3 manifest row719, ordinary7717, position171.
+ Session: sess-20261214-0606-b3e8.
+ The original numerical search/certificate retains the credits in
+ PureNumericDefault.  Residual composition and cached adapter are by f2f3.
+-Original full-cursor generator: session7a76. Row706 adaptation: sessionb3e8.
++Original full-cursor generator: session7a76. Row719 adaptation: sessionb3e8.
+ Generated data is untrusted; each transition is proved by decide +kernel.
+ -/
+ """
+@@ -67,14 +67,14 @@
+ 
+ 
+ def main():
+-    data = json.loads((ROOT / "row706-cursors.json").read_text())
++    data = json.loads((ROOT / "row719-cursors.json").read_text())
+     assert data["session_id"] == "sess-20261214-0606-b3e8"
+-    assert (data["row"], data["w"], data["e"], data["mode"], data["position"]) == (706, 15569, 53, "ordinary", 474)
++    assert (data["row"], data["w"], data["e"], data["mode"], data["position"]) == (719, 7717, 53, "ordinary", 171)
+     assert data["packed"] == int(PACKED, 16)
+     cutoff = 2 ** (int(PACKED, 16) % 128)
+-    assert data["cutoff"] == cutoff == 70368744177664
++    assert data["cutoff"] == cutoff == 9007199254740992
+     code, digits = expand(int(PACKED, 16) >> 7)
+-    assert len(digits) == data["actions"] == 838
++    assert len(digits) == data["actions"] == 886
+     assert data["chunk_fuel"] == 32
+     cursors = data["cursors"]
+     assert 2 <= len(cursors) <= 65
+@@ -82,7 +82,7 @@
+     assert cursors[0] == [[[55, {"lower": 2048, "tags": [31, 223, 607], "ratio": [1, 1]}]], code]
+     assert cursors[-1] == [[], 0]
+     for i, c in enumerate(cursors):
+-        assert c[1] == code // (9 ** min(32 * i, 838))
++        assert c[1] == code // (9 ** min(32 * i, 886))
+         assert i == segments or len(c[0]) > 0
+     OUT.mkdir(parents=True, exist_ok=True)
+     paths = []
+@@ -98,13 +98,13 @@
+         body += f"def cursor{i:02} : Cursor :=\n  {cursor(c)}\n\n"
+     body += f"theorem initial : cursor00 =\n    ([(55, some ⟨2048, [31, 223, 607], Fraction.one⟩)],\n      WitegNumericInstructions.expand ({PACKED} >>> 7)) := by decide +kernel\n\n"
+     body += f"theorem cutoff_exact : 2 ^ ({PACKED} % 128) = {cutoff} := by decide +kernel\n\n"
+-    body += f"def rowResidual (c : Cursor) : Option Nat :=\n  residual WitegSingleExceptions.filter\n    (WitegRawTerminals.valueAt (makeConfig 15569 53 .ordinary).tailCap\n      (WitegDyadicFast.fastTable 15569 53 {cutoff}))\n    (makeConfig 15569 53 .ordinary) c.1 c.2\n\nend {NAMESPACE}\n"
++    body += f"def rowResidual (c : Cursor) : Option Nat :=\n  residual WitegSingleExceptions.filter\n    (WitegRawTerminals.valueAt (makeConfig 7717 53 .ordinary).tailCap\n      (WitegDyadicFast.fastTable 7717 53 {cutoff}))\n    (makeConfig 7717 53 .ordinary) c.1 c.2\n\nend {NAMESPACE}\n"
+     write("Cursors", body)
+ 
+     for i in range(segments):
+         body = f"import {MODULE}.Cursors\n\n" + CREDIT
+         body += f"\nnamespace {NAMESPACE}\n\nopen H3SegmentedF2f3\n\n" + LIMITS + "\n"
+-        body += f"theorem segment{i:02} :\n    checkSegment WitegSingleExceptions.filter 15569 53 .ordinary\n      {cutoff} 32 cursor{i:02} cursor{i+1:02} = true := by decide +kernel\n\n"
++        body += f"theorem segment{i:02} :\n    checkSegment WitegSingleExceptions.filter 7717 53 .ordinary\n      {cutoff} 32 cursor{i:02} cursor{i+1:02} = true := by decide +kernel\n\n"
+         body += f"end {NAMESPACE}\n"
+         write(f"Segment{i:02}", body)
+ 
+@@ -113,19 +113,19 @@
+     body += "theorem residual_closed : rowResidual cursor00 = some 0 := by\n  calc\n"
+     for i in range(segments):
+         left = "rowResidual cursor00" if i == 0 else "_"
+-        body += f"    {left} = rowResidual cursor{i+1:02} :=\n      checkSegment_preserves_residual WitegSingleExceptions.filter 15569 53 .ordinary\n        {cutoff} 32 cursor{i:02} cursor{i+1:02} segment{i:02}\n"
++        body += f"    {left} = rowResidual cursor{i+1:02} :=\n      checkSegment_preserves_residual WitegSingleExceptions.filter 7717 53 .ordinary\n        {cutoff} 32 cursor{i:02} cursor{i+1:02} segment{i:02}\n"
+     body += "    _ = some 0 := rfl\n\n"
+-    body += f"theorem position : ordinaryRows[474]? = some 15569 ∧\n    ordinaryCells[474]? = some {PACKED} := by decide +kernel\n\n"
+-    body += f"theorem accepted : test .ordinary 15569 {PACKED} = true := by\n  apply test_of_residual .ordinary 15569 {PACKED}\n  · decide +kernel\n  · decide +kernel\n  · decide +kernel\n  · decide +kernel\n  · rw [cutoff_exact]\n    have h := residual_closed\n    rw [initial] at h\n    exact h\n\n"
+-    body += "theorem closed : (searchMode 15569 53 .ordinary).unresolved = 0 :=\n  single _ _ _ accepted\n\n"
++    body += f"theorem position : ordinaryRows[171]? = some 7717 ∧\n    ordinaryCells[171]? = some {PACKED} := by decide +kernel\n\n"
++    body += f"theorem accepted : test .ordinary 7717 {PACKED} = true := by\n  apply test_of_residual .ordinary 7717 {PACKED}\n  · decide +kernel\n  · decide +kernel\n  · decide +kernel\n  · decide +kernel\n  · rw [cutoff_exact]\n    have h := residual_closed\n    rw [initial] at h\n    exact h\n\n"
++    body += "theorem closed : (searchMode 7717 53 .ordinary).unresolved = 0 :=\n  single _ _ _ accepted\n\n"
+     body += f"end {NAMESPACE}\n"
+     write("Final", body)
+ 
+     manifest = {
+         "session_id": data["session_id"],
+-        "original_manifest_index": 706,
+-        "original_position": 474,
+-        "original_source_sha256": "476d5a31b4c69afa34df2bf27a8c088edd6413318f2e8b9f1f842fa05ef48682",
++        "original_manifest_index": 719,
++        "original_position": 171,
++        "original_source_sha256": "b073d13316cbb6b9eac233a8e288ed4c706d0f31018cbde81ab7889d1aee9c56",
+         "encoded_actions": len(digits),
+         "action_counts": {str(d): digits.count(d) for d in sorted(set(digits))},
+         "segment_fuel": 32,
+@@ -133,7 +133,7 @@
+         "pending_counts": [len(c[0]) for c in cursors],
+         "files": [{"path": str(p.relative_to(ROOT)), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths],
+     }
+-    (ROOT / "row706-generated-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
++    (ROOT / "row719-generated-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+     print(json.dumps({key: value for key, value in manifest.items() if key != "files"}, indent=2))
+     print(f"Generated {len(paths)} Lean modules in {OUT}")
+ 
+--- row706/run.py
++++ row719/run.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Generate untrusted exact-row706 witnesses, then replay a fresh proof closure.
++"""Generate untrusted exact-row719 witnesses, then replay a fresh proof closure.
+ 
+ Session sess-20261214-0606-b3e8. Original authorship is preserved.
+ No generated value is accepted before the independent literal contract,
+@@ -66,9 +66,9 @@
+     critical = [
+         "pipeline-result.json", "input-binding.json", "source-manifest.json",
+         "verification/result.json", "verification/commands.json",
+-        "bootstrap/row706-generated-manifest.json", "bootstrap-receipts/commands.json",
+-        "verification/project/review/Row706Contract.lean",
+-        "verification/project/lemmas/E1052SessionB3e8/Row706/Final.lean",
++        "bootstrap/row719-generated-manifest.json", "bootstrap-receipts/commands.json",
++        "verification/project/review/Row719Contract.lean",
++        "verification/project/lemmas/E1052SessionB3e8/Row719/Final.lean",
+         "verification/project/VerificationAxiomAudit.lean"]
+     for directory in ["verification", "bootstrap-receipts"]:
+         ledger = output / directory / "commands.json"
+@@ -106,11 +106,11 @@
+             payload["omitted"].append({"path": name, **binding(path), "reason": "bounded transport; full artifact retained"})
+     encoded = json.dumps(payload, ensure_ascii=True, sort_keys=True)
+     need(len(encoded.encode()) <= 1000000, "Text transport exceeds its explicit bound")
+-    print("H3_ROW706_EVIDENCE_JSON=" + encoded, flush=True)
++    print("H3_ROW719_EVIDENCE_JSON=" + encoded, flush=True)
+     source_base = output / "proof-source"
+-    if not (source_base / "lemmas" / "E1052SessionB3e8" / "Row706").exists():
++    if not (source_base / "lemmas" / "E1052SessionB3e8" / "Row719").exists():
+         source_base = output / "bootstrap"
+-    source_roots = [source_base / "lemmas" / "E1052SessionB3e8" / "Row706",
++    source_roots = [source_base / "lemmas" / "E1052SessionB3e8" / "Row719",
+                     source_base / "review"]
+     index = []
+     for root in source_roots:
+@@ -127,7 +127,7 @@
+                          "part_sha256": hashlib.sha256(part).hexdigest()}
+                 line = json.dumps(chunk, sort_keys=True)
+                 need(len(line.encode()) < 50000, "Source transport chunk exceeds bound")
+-                print("H3_ROW706_SOURCE_CHUNK=" + line, flush=True)
++                print("H3_ROW719_SOURCE_CHUNK=" + line, flush=True)
+     write_json(output / "source-transport-index.json", index)
+ 
+ 
+@@ -140,11 +140,11 @@
+     support = args.support.resolve(strict=True)
+     original = args.original.resolve(strict=True)
+     output = args.output.resolve()
+-    need(not output.exists(), "Never overwrite a previous row706 attempt")
++    need(not output.exists(), "Never overwrite a previous row719 attempt")
+     output.mkdir(parents=True)
+     (output / "tmp").mkdir()
+     result = {"schema_version": 1, "session_id": "sess-20261214-0606-b3e8",
+-              "status": "failed", "scope": "Exact original row706 only",
++              "status": "failed", "scope": "Exact original row719 only",
+               "started_utc": datetime.now(timezone.utc).isoformat(),
+               "whole_H3_proved": False, "stock_verdict": None, "upstream_publication": None}
+     try:
+@@ -153,9 +153,9 @@
+         for script in support.glob("*.py"):
+             compile(script.read_bytes(), str(script), "exec")
+         pins = json.loads((support / "pins.json").read_text())
+-        need(pins["claim_commit"] == "d879b5e3fc4b4968a7e7a5468568ad4f408fdcca", "Wrong ownership claim")
+-        need(pins["row"]["packet_index"] == 706 and pins["row"]["mode"] == "ordinary"
+-             and pins["row"]["base"] == 15569 and pins["row"]["original_index"] == 474, "Wrong exact row")
++        need(pins["claim_commit"] == "64d4f91e171d6466d8e327e7edc40467a29857ee", "Wrong ownership claim")
++        need(pins["row"]["packet_index"] == 719 and pins["row"]["mode"] == "ordinary"
++             and pins["row"]["base"] == 7717 and pins["row"]["original_index"] == 171, "Wrong exact row")
+         need(sha(support / "verify.py") == pins["verifier_sha256"], "Changed previously verified worker")
+         control_root = support.parents[3]
+         control_head = subprocess.check_output(["git", "-C", str(control_root), "rev-parse", "HEAD"], text=True).strip()
+@@ -168,7 +168,7 @@
+                        "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT")})
+         control_bindings = []
+         owned_files = [p for p in sorted(support.rglob("*")) if p.is_file() or p.is_symlink()]
+-        owned_files.append(control_root / ".github/workflows/e1052-row706-b3e8.yml")
++        owned_files.append(control_root / ".github/workflows/e1052-row719-b3e8.yml")
+         for path in owned_files:
+             need(path.is_file() and not path.is_symlink(), "Owned source is not an ordinary file")
+             rel = str(path.relative_to(control_root))
+@@ -179,7 +179,7 @@
+             control_bindings.append({"path": rel, **actual})
+         copied_support = output / "support"
+         shutil.copytree(support, copied_support)
+-        copy_file(control_root / ".github/workflows/e1052-row706-b3e8.yml", output / "workflow.yml")
++        copy_file(control_root / ".github/workflows/e1052-row719-b3e8.yml", output / "workflow.yml")
+         support_bindings = [{"path": str(p.relative_to(copied_support)), **binding(p)}
+                             for p in sorted(copied_support.rglob("*")) if p.is_file()]
+         dependencies = [(pin, check_pin(original, pin)) for pin in pins["dependencies"]]
+@@ -187,7 +187,7 @@
+         original_manifest = check_pin(original, pins["original_manifest"])
+         expected_row = dict(pins["row"])
+         del expected_row["packet_index"]
+-        need(json.loads(original_manifest.read_text())["rows"][706] == expected_row, "Original manifest row changed")
++        need(json.loads(original_manifest.read_text())["rows"][719] == expected_row, "Original manifest row changed")
+         write_json(output / "input-binding.json", {
+             "control_commit": control_head, "dependency_checkout_commit": original_head,
+             "claim_commit": pins["claim_commit"], "original_row": pins["row"],
+@@ -195,13 +195,13 @@
+             "support": support_bindings, "event_git_source_bindings": control_bindings,
+             "generation_is_untrusted": True})
+ 
+-        api = runpy.run_path(str(copied_support / "verify.py"), run_name="row706_verifier_api")
++        api = runpy.run_path(str(copied_support / "verify.py"), run_name="row719_verifier_api")
+         bootstrap_receipts = output / "bootstrap-receipts"
+         bootstrap_receipts.mkdir()
+         environment = {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8",
+                        "TMPDIR": str(output / "tmp")}
+         recorder = api["Recorder"](bootstrap_receipts, output, environment, 3500)
+-        runtime_parent = Path(os.environ["RUNNER_TEMP"]) / ("row706-runtime-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"])
++        runtime_parent = Path(os.environ["RUNNER_TEMP"]) / ("row719-runtime-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"])
+         need(not runtime_parent.exists(), "Runtime directory is not fresh")
+         runtime_parent.mkdir()
+         archive = runtime_parent / "lean-4.33.1-linux.tar.zst"
+@@ -229,7 +229,7 @@
+         bootstrap.mkdir()
+         for pin, path in dependencies:
+             copy_file(path, bootstrap / pin["project_path"])
+-        copy_file(copied_support / "GenerateRow706.lean", bootstrap / "GenerateRow706.lean")
++        copy_file(copied_support / "GenerateRow719.lean", bootstrap / "GenerateRow719.lean")
+         copy_file(copied_support / "generate_modules.py", bootstrap / "generate_modules.py")
+         environment = {"PATH": str(runtime / "bin") + ":/usr/bin:/bin", "LEAN_PATH": str(bootstrap),
+                        "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "TMPDIR": str(output / "tmp")}
+@@ -241,11 +241,11 @@
+             obj = str(Path(pin["project_path"]).with_suffix(".olean"))
+             command = recorder.run("bootstrap-" + pin["module"], strict + ["-o", obj, pin["project_path"]], 300)
+             need(not recorder.text(command, "stdout") and not recorder.text(command, "stderr"), "Bootstrap compiler diagnostics")
+-        recorder.run("untrusted-cursor-generation", strict + ["--run", "GenerateRow706.lean"], 300)
++        recorder.run("untrusted-cursor-generation", strict + ["--run", "GenerateRow719.lean"], 300)
+         recorder.run("emit-kernel-obligations", [sys.executable, "-I", "-B", "-u", "generate_modules.py"], 60)
+-        generated = json.loads((bootstrap / "row706-generated-manifest.json").read_text())
+-        need(generated["original_manifest_index"] == 706 and generated["encoded_actions"] == 838
+-             and generated["original_position"] == 474 and generated["segment_fuel"] == 32
++        generated = json.loads((bootstrap / "row719-generated-manifest.json").read_text())
++        need(generated["original_manifest_index"] == 719 and generated["encoded_actions"] == 886
++             and generated["original_position"] == 171 and generated["segment_fuel"] == 32
+              and 1 <= generated["segments"] <= 64, "Generated shape differs from exact request")
+ 
+         proof = output / "proof-source"
+@@ -257,18 +257,18 @@
+             sources.append({"path": pin["project_path"], "module": pin["module"], **binding(target)})
+         for entry in generated["files"]:
+             rel = entry["path"]
+-            need(re.fullmatch(r"lemmas/E1052SessionB3e8/Row706/(Cursors|Segment[0-9]{2}|Final)\.lean", rel) is not None, "Generated path outside owned row")
++            need(re.fullmatch(r"lemmas/E1052SessionB3e8/Row719/(Cursors|Segment[0-9]{2}|Final)\.lean", rel) is not None, "Generated path outside owned row")
+             source = bootstrap / rel
+             need(sha(source) == entry["sha256"], "Generated source hash changed")
+             target = proof / rel
+             copy_file(source, target)
+             sources.append({"path": rel, "module": rel[:-5].replace("/", "."), **binding(target)})
+-        guard_path = "review/Row706Contract.lean"
+-        copy_file(copied_support / "Row706Contract.lean", proof / guard_path)
+-        sources.append({"path": guard_path, "module": "review.Row706Contract", **binding(proof / guard_path)})
+-        original_path = "inputs/OriginalCellOrdinary15569.lean"
++        guard_path = "review/Row719Contract.lean"
++        copy_file(copied_support / "Row719Contract.lean", proof / guard_path)
++        sources.append({"path": guard_path, "module": "review.Row719Contract", **binding(proof / guard_path)})
++        original_path = "inputs/OriginalCellOrdinary7717.lean"
+         copy_file(original_cell, proof / original_path)
+-        target = "E1052SessionB3e8.Row706"
++        target = "E1052SessionB3e8.Row719"
+         axiom_targets = list(pins["helper_theorems"])
+         axiom_targets += [target + "." + name for name in ["initial", "cutoff_exact"]]
+         axiom_targets += [target + ".segment" + f"{n:02d}" for n in range(generated["segments"])]
+@@ -279,7 +279,7 @@
+                     "generation_control_commit": control_head,
+                     "source_provenance": "Candidate sources are generated during this run and bound by exact byte hashes; not asserted present in the control Git commit.",
+                     "sources": sources, "inputs": [{"path": original_path, **binding(proof / original_path)}],
+-                    "contract_module": "review.Row706Contract", "axiom_targets": axiom_targets}
++                    "contract_module": "review.Row719Contract", "axiom_targets": axiom_targets}
+         manifest_path = output / "source-manifest.json"
+         write_json(manifest_path, manifest)
+         api["validate_manifest"](manifest)
+@@ -311,8 +311,8 @@
+             transport_failure = {"type": type(exc).__name__, "message": str(exc),
+                                  "proof_verdict_unchanged": result["status"]}
+             write_json(output / "transport-failure.json", transport_failure)
+-            print("H3_ROW706_TRANSPORT_FAILURE=" + json.dumps(transport_failure), flush=True)
+-        print("H3_ROW706_RESULT=" + json.dumps(result, sort_keys=True), flush=True)
++            print("H3_ROW719_TRANSPORT_FAILURE=" + json.dumps(transport_failure), flush=True)
++        print("H3_ROW719_RESULT=" + json.dumps(result, sort_keys=True), flush=True)
+     return 0 if result["status"] == "passed" else 1
+ 
+ 
+--- row706/workflow.yml
++++ row719/workflow.yml
+@@ -1,32 +1,32 @@
+-name: Verify exact E1052 row706 b3e8
++name: Verify exact E1052 row719 b3e8
+ 
+ on:
+   push:
+     branches:
+       - swarm/problem-Erdos1052.erdos_1052
+     paths:
+-      - '.github/workflows/e1052-row706-b3e8.yml'
+-      - 'verification/erdos1052/session-b3e8/row706/run.py'
+-      - 'verification/erdos1052/session-b3e8/row706/pins.json'
+-      - 'verification/erdos1052/session-b3e8/row706/verify.py'
+-      - 'verification/erdos1052/session-b3e8/row706/GenerateRow706.lean'
+-      - 'verification/erdos1052/session-b3e8/row706/generate_modules.py'
+-      - 'verification/erdos1052/session-b3e8/row706/Row706Contract.lean'
++      - '.github/workflows/e1052-row719-b3e8.yml'
++      - 'verification/erdos1052/session-b3e8/row719/run.py'
++      - 'verification/erdos1052/session-b3e8/row719/pins.json'
++      - 'verification/erdos1052/session-b3e8/row719/verify.py'
++      - 'verification/erdos1052/session-b3e8/row719/GenerateRow719.lean'
++      - 'verification/erdos1052/session-b3e8/row719/generate_modules.py'
++      - 'verification/erdos1052/session-b3e8/row719/Row719Contract.lean'
+ 
+ permissions:
+   contents: read
+ 
+ concurrency:
+-  group: e1052-row706-b3e8
++  group: e1052-row719-b3e8
+   cancel-in-progress: false
+ 
+ jobs:
+-  exact-row706:
++  exact-row719:
+     if: github.repository == 'tharunekam/math-work'
+     runs-on: ubuntu-24.04
+     timeout-minutes: 120
+     steps:
+-      - name: Read this immutable owned row706 package
++      - name: Read this immutable owned row719 package
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+         with:
+           ref: ${{ github.sha }}
+@@ -34,8 +34,8 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /verification/erdos1052/session-b3e8/row706/
+-            /.github/workflows/e1052-row706-b3e8.yml
++            /verification/erdos1052/session-b3e8/row719/
++            /.github/workflows/e1052-row719-b3e8.yml
+ 
+       - name: Read exact inherited source and verified residual interfaces
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+@@ -46,23 +46,23 @@
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+             /lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean
+-            /lemmas/E1052H3Ced9/remaining/CellOrdinary15569.lean
++            /lemmas/E1052H3Ced9/remaining/CellOrdinary7717.lean
+             /lemmas/E1052H3Ced9/remaining/manifest.json
+             /lemmas/H3ResidualF2f3/Composition.lean
+             /lemmas/H3SegmentedF2f3/Adapter.lean
+ 
+-      - name: Generate bounded witnesses and verify every original row706 gate
++      - name: Generate bounded witnesses and verify every original row719 gate
+         run: |
+-          python3 -I -B -u harness/verification/erdos1052/session-b3e8/row706/run.py \
+-            --support harness/verification/erdos1052/session-b3e8/row706 \
++          python3 -I -B -u harness/verification/erdos1052/session-b3e8/row719/run.py \
++            --support harness/verification/erdos1052/session-b3e8/row719 \
+             --original original \
+-            --output result-row706
++            --output result-row719
+ 
+       - name: Preserve exact source, raw receipts and native objects
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: e1052-row706-b3e8-${{ github.run_id }}-${{ github.run_attempt }}
+-          path: result-row706/
++          name: e1052-row719-b3e8-${{ github.run_id }}-${{ github.run_attempt }}
++          path: result-row719/
+           if-no-files-found: error
+           retention-days: 90
+--- row706/pins.json
++++ row719/pins.json
+@@ -1,24 +1,24 @@
+ {
+   "schema_version": 1,
+   "session_id": "sess-20261214-0606-b3e8",
+-  "claim": "h3_row706_segmented_b3e8",
+-  "claim_commit": "d879b5e3fc4b4968a7e7a5468568ad4f408fdcca",
++  "claim": "h3_row719_segmented_b3e8",
++  "claim_commit": "64d4f91e171d6466d8e327e7edc40467a29857ee",
+   "original_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+   "dependency_checkout_commit": "d906d24c63d30a207d169c5a2cd55a8c155cb71a",
+-  "scope": "Exact original E1052 H3 packet706, ordinary index474/base15569/exponent53: unchanged position, acceptance and semantic closure. No whole-H3, stock checker, publication or merge verdict.",
++  "scope": "Exact original E1052 H3 packet719, ordinary index171/base7717/exponent53: unchanged position, acceptance and semantic closure. No whole-H3, stock checker, publication or merge verdict.",
+   "row": {
+-    "packet_index": 706,
++    "packet_index": 719,
+     "mode": "ordinary",
+-    "base": 15569,
+-    "original_index": 474,
+-    "certificate": "0x1f6fa83ed07ad83d6de8dd076809b0136eeef56f7fefffab68ed77df757f7ff7f7ff7f7ff7ffabfeafffbffefed6d6ddb0741dbbab5fd5d7b6000ebd7bdff7fdff576ebaeed7d5d01f5d6bfffeffffbfffed5d7affabb407dadd0074746e3fd7d5b7bfefbfeafbeac6dec75eed75d76b7abfbfdb7df7aeef06dd7b5d7af5c75ebd6fb7def7dfead137d75fb6fab5b2e",
+-    "id": "ordinary-474-15569",
+-    "module": "CellOrdinary15569",
+-    "theorem": "E1052H3Ced9.Remaining.Ordinary15569.accepted",
+-    "semantic_theorem": "E1052H3Ced9.Remaining.Ordinary15569.closed",
+-    "position_theorem": "E1052H3Ced9.Remaining.Ordinary15569.position"
++    "base": 7717,
++    "original_index": 171,
++    "certificate": "0xf01d777df7d47b7d776bea0ebd1d71d776eff575dbeffba83eed7fdff7fdabfffeffffab6fabb5f576800ed63b5bb0001d01d1d70001c04eeffff8ebfff8efffeffffaffffbfffeffffbfffeffffb5fdfd5f6b00000000000000768ebac0000000740004ed4f5b6ebb740004ed6dbae813ff813f77cffff57fffffffdffffffff7fffffffdab77a8fab7b7bd777bef7d5a37db6b5b35",
++    "id": "ordinary-171-7717",
++    "module": "CellOrdinary7717",
++    "theorem": "E1052H3Ced9.Remaining.Ordinary7717.accepted",
++    "semantic_theorem": "E1052H3Ced9.Remaining.Ordinary7717.closed",
++    "position_theorem": "E1052H3Ced9.Remaining.Ordinary7717.position"
+   },
+-  "expected_encoded_actions": 838,
++  "expected_encoded_actions": 886,
+   "chunk_fuel": 32,
+   "max_segments": 64,
+   "dependencies": [
+@@ -48,10 +48,10 @@
+     }
+   ],
+   "original_source": {
+-    "source_path": "lemmas/E1052H3Ced9/remaining/CellOrdinary15569.lean",
+-    "bytes": 1164,
+-    "git_blob": "2940a1f3f47ea19d28e09d0f7667743067c2703c",
+-    "sha256": "476d5a31b4c69afa34df2bf27a8c088edd6413318f2e8b9f1f842fa05ef48682"
++    "source_path": "lemmas/E1052H3Ced9/remaining/CellOrdinary7717.lean",
++    "bytes": 1185,
++    "git_blob": "0603e2574ca9904edb5d67bd767f6daf714f69a9",
++    "sha256": "b073d13316cbb6b9eac233a8e288ed4c706d0f31018cbde81ab7889d1aee9c56"
+   },
+   "original_manifest": {
+     "source_path": "lemmas/E1052H3Ced9/remaining/manifest.json",
+--- row706/README.md
++++ row719/README.md
+@@ -1,18 +1,19 @@
+-# Exact original H3 row706: unexecuted candidate package
++# Exact original H3 row 719: prepared candidate package
+ 
+-Session sess-20261214-0606-b3e8; immutable claim d879b5e3fc4b4968a7e7a5468568ad4f408fdcca.
+-The exact original row is ordinary/base15569/table index474, with search exponent53, cutoff2^46=70368744177664, and the full unchanged original certificate. Original source2940a1f3f47ea19d28e09d0f7667743067c2703c,1164bytes,SHA256476d5a31b4c69afa34df2bf27a8c088edd6413318f2e8b9f1f842fa05ef48682, from61fa3e91347285df3e135ed9ecc204f34b9a0f56.
++Session `sess-20261214-0606-b3e8`; immutable claim `64d4f91e171d6466d8e327e7edc40467a29857ee`.
+ 
+-This package is a parameter-only derivative of the proved row688 controls at f0a84b3d8fea096dee0cf2342764e3ac6d3a69f5 (actual accepted run49238923067), retaining the earlier row680/session7a76 method and original Witeg/d425/324f/ced9/f2f3 mathematical credit. The original whole-cell decision failed with kernel excessive memory after78.028374seconds at-M5000; segmentation is the new method.
++The exact original row is ordinary, base 7717, table index 171, with search exponent 53, cutoff 2^53 = 9007199254740992, and the complete unchanged original certificate. Original source blob `0603e2574ca9904edb5d67bd767f6daf714f69a9` has 1185 bytes and SHA256 `b073d13316cbb6b9eac233a8e288ed4c706d0f31018cbde81ab7889d1aee9c56`, from `61fa3e91347285df3e135ed9ecc204f34b9a0f56`.
++
++This package is a parameter-only derivative of the proved row 706 controls at `77ea723ef5d737cd4e48dcd518d3c2649f85d307` (accepted run 49243525594). It retains the earlier row 688/680/session 7a76 method and original Witeg/d425/324f/ced9/f2f3 mathematical credit. The original whole-cell decision failed with kernel excessive memory after 61.340056 seconds at -M5000; segmentation is the different proof method.
+ 
+ ## Preserved proof gate
+ 
+-The initial cursor is exactly depth55, lower2048, tags[31,223,607], ratio(1,1), and expansion of the original packed certificate. The tags are mathematical data. There are838encoded original opcodes; the nominal number of32-action segments is27. Actual generation must preserve every cursor field and continue through any zero-code tail until exactly([],0), within the unchanged64segment bound. All generated data remains untrusted.
++The initial cursor is exactly depth 55, lower 2048, tags [31,223,607], ratio (1,1), and expansion of the original packed certificate. The tags are mathematical data. There are 886 encoded original opcodes; the nominal number of 32-action segments is 28. Actual generation must preserve every cursor field and continue through any zero-code tail until exactly ([],0), within the unchanged 64-segment bound. All generated data remains untrusted.
+ 
+-The emitter creates Cursors, every SegmentNN and Final. The separate literal contract restates the unchanged original position, Boolean acceptance and semantic closure. The official Lean4.33.1 release and complete runtime are authenticated. Only source bytes are copied into a fresh proof project. verify.py is unchanged Gitblobc9f4217694fffe739d449530ba513a704cc8c6be/SHA256d682b25a76b18663b2508a4cb075140beb35c8e5d0fb87ce702e6252a02ed044. Every module and guard requires synchronous trust0, warning-as-error, single-threaded compilation with-M3500; separate native target kernel replay; all exact named standard-only axiom reports. Each proof command retains300seconds and3500MiB process-group RSS. No --fresh transitive replay is asserted.
++The emitter creates Cursors, every SegmentNN and Final. The separate literal contract restates the unchanged original position, Boolean acceptance and semantic closure. The official Lean 4.33.1 release and complete runtime are authenticated. Only source bytes are copied into a fresh proof project. The verifier is unchanged blob `c9f4217694fffe739d449530ba513a704cc8c6be`, SHA256 `d682b25a76b18663b2508a4cb075140beb35c8e5d0fb87ce702e6252a02ed044`. Every module and guard requires synchronous trust-zero, warning-as-error, single-threaded compilation with -M3500, separate target kernel replay, and all exact named standard-only axiom reports. Each proof command retains 300 seconds and 3500 MiB process-group RSS. No fresh transitive replay is asserted.
+ 
+ ## Evidence and scope
+ 
+-The narrow push-triggered workflow touches only this row's owned controls. The full source/native/receipt artifact is retained on success and failure. H3_ROW706_EVIDENCE_JSON carries exact bounded raw texts; H3_ROW706_SOURCE_CHUNK carries exact generated sources; both preserve the actual proof verdict. The source manifest records honest generated-source provenance rather than pretending candidate sources existed in the launch commit.
++The narrow push-triggered workflow reads only this row's owned controls. The full source/native/receipt artifact is retained on success and failure. `H3_ROW719_EVIDENCE_JSON` carries exact bounded raw texts; `H3_ROW719_SOURCE_CHUNK` carries exact generated sources. Both preserve the actual proof verdict. The source manifest records generated-source provenance accurately.
+ 
+-No witness generation or Lean checking for this new row has occurred during preparation. There is no whole-H3, registered-root, stock-checker, upstream submission, merge or leaderboard claim. Root retains ownership/publication; no peer source or claim is modified.
++No witness generation or Lean checking for this new row occurred during preparation. There is no complete H3, registered-root, stock-checker, upstream-submission, merge, or leaderboard claim. Root retains ownership and publication; peer sources and claims are preserved.

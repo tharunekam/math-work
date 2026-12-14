@@ -1,0 +1,461 @@
+{
+  "source_commit": "77ea723ef5d737cd4e48dcd518d3c2649f85d307",
+  "baseline_bindings": {
+    "GenerateRow706.lean": {
+      "blob": "7a5209633c36c0dfc7ecbf1e88d0a63214d1a4b4",
+      "bytes": 3082,
+      "sha256": "37fe95a616cde9f7545e682c04a2011eb953420485498376b2c7a852eaa15d32"
+    },
+    "Row706Contract.lean": {
+      "blob": "ede71f0c5fe4f07f0bcf5ad26feee90c8ba47136",
+      "bytes": 1444,
+      "sha256": "c587700cb5e9d7bdfb1e314867f1b631a3d758eea627a18c3e1e4a2c7a054e8c"
+    },
+    "generate_modules.py": {
+      "blob": "eef7898864f95ee79ba027d25547a0f524acc45a",
+      "bytes": 6905,
+      "sha256": "494dba19f441c42b8065ede38241b84627e0df21c029aa110e8a3d47e4cf0891"
+    },
+    "run.py": {
+      "blob": "c34666ec69dff7cfb626dbe6a72ae49476e6eeeb",
+      "bytes": 18896,
+      "sha256": "025a193f5dbc91d072d2f4a94144f90f35d20b41e4a026f37b91f09f7acba42c"
+    },
+    "workflow.yml": {
+      "blob": "5877b3883c5cc5fa707312fa5a0a7ff7ea306f14",
+      "bytes": 2553,
+      "sha256": "e7890f74400c6d1876af4c0ad6d09ab3b97ef9be2e48fa032e521a6078f45e59"
+    },
+    "verify.py": {
+      "blob": "c9f4217694fffe739d449530ba513a704cc8c6be",
+      "bytes": 26176,
+      "sha256": "d682b25a76b18663b2508a4cb075140beb35c8e5d0fb87ce702e6252a02ed044"
+    },
+    "pins.json": {
+      "blob": "6ce0b790f82df1bcff6fec10b7a0cbd8ef8d4667",
+      "bytes": 4031,
+      "sha256": "c00ea5470fdb3c151817b2addf3e65819baabb699ec48d7f4f1a3ba481c3d937"
+    },
+    "README.md": {
+      "blob": "f0b80674dfcb21f470b24b27992802ca09032e38",
+      "bytes": 2815,
+      "sha256": "343aaea4e7f4bee57f218db2189c76e626f815a7119efcdb3bd91d2a1911805e"
+    }
+  },
+  "rows": {
+    "719": {
+      "candidate": {
+        "rank": 1,
+        "packet_index": 719,
+        "mode": "ordinary",
+        "base": 7717,
+        "original_table_index": 171,
+        "exponent": 53,
+        "cut_exponent": 53,
+        "cut": "9007199254740992",
+        "certificate": "0xf01d777df7d47b7d776bea0ebd1d71d776eff575dbeffba83eed7fdff7fdabfffeffffab6fabb5f576800ed63b5bb0001d01d1d70001c04eeffff8ebfff8efffeffffaffffbfffeffffbfffeffffb5fdfd5f6b00000000000000768ebac0000000740004ed4f5b6ebb740004ed6dbae813ff813f77cffff57fffffffdffffffff7fffffffdab77a8fab7b7bd777bef7d5a37db6b5b35",
+        "encoded_action_count": 886,
+        "opcode_counts": {
+          "0": 112,
+          "1": 195,
+          "8": 579
+        },
+        "nominal_fuel32_segments": 28,
+        "seed": {
+          "depth": 55,
+          "lower": 2048,
+          "tags": [
+            31,
+            223,
+            607
+          ],
+          "ratio": [
+            1,
+            1
+          ]
+        },
+        "source_path": "lemmas/E1052H3Ced9/remaining/CellOrdinary7717.lean",
+        "source_blob": "0603e2574ca9904edb5d67bd767f6daf714f69a9",
+        "source_bytes": 1185,
+        "source_sha256": "b073d13316cbb6b9eac233a8e288ed4c706d0f31018cbde81ab7889d1aee9c56",
+        "source_text": "import PureNumericDefault\n\nnamespace E1052H3Ced9.Remaining.Ordinary7717\nopen WitegForest WitegNumericInstructions WitegRejectedCover\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 30000000 in\ntheorem position : ordinaryRows[171]? = some 7717 ∧\n    ordinaryCells[171]? = some 0xf01d777df7d47b7d776bea0ebd1d71d776eff575dbeffba83eed7fdff7fdabfffeffffab6fabb5f576800ed63b5bb0001d01d1d70001c04eeffff8ebfff8efffeffffaffffbfffeffffbfffeffffb5fdfd5f6b00000000000000768ebac0000000740004ed4f5b6ebb740004ed6dbae813ff813f77cffff57fffffffdffffffff7fffffffdab77a8fab7b7bd777bef7d5a37db6b5b35 := by decide +kernel\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 30000000 in\ntheorem accepted : test .ordinary 7717 0xf01d777df7d47b7d776bea0ebd1d71d776eff575dbeffba83eed7fdff7fdabfffeffffab6fabb5f576800ed63b5bb0001d01d1d70001c04eeffff8ebfff8efffeffffaffffbfffeffffbfffeffffb5fdfd5f6b00000000000000768ebac0000000740004ed4f5b6ebb740004ed6dbae813ff813f77cffff57fffffffdffffffff7fffffffdab77a8fab7b7bd777bef7d5a37db6b5b35 = true := by decide +kernel\n\ntheorem closed : (searchMode 7717 53 .ordinary).unresolved = 0 :=\n  single _ _ _ accepted\n\nend E1052H3Ced9.Remaining.Ordinary7717\n",
+        "literal_types": {
+          "position": "ordinaryRows[171]? = some 7717 ∧\n    ordinaryCells[171]? = some 0xf01d777df7d47b7d776bea0ebd1d71d776eff575dbeffba83eed7fdff7fdabfffeffffab6fabb5f576800ed63b5bb0001d01d1d70001c04eeffff8ebfff8efffeffffaffffbfffeffffbfffeffffb5fdfd5f6b00000000000000768ebac0000000740004ed4f5b6ebb740004ed6dbae813ff813f77cffff57fffffffdffffffff7fffffffdab77a8fab7b7bd777bef7d5a37db6b5b35",
+          "accepted": "test .ordinary 7717 0xf01d777df7d47b7d776bea0ebd1d71d776eff575dbeffba83eed7fdff7fdabfffeffffab6fabb5f576800ed63b5bb0001d01d1d70001c04eeffff8ebfff8efffeffffaffffbfffeffffbfffeffffb5fdfd5f6b00000000000000768ebac0000000740004ed4f5b6ebb740004ed6dbae813ff813f77cffff57fffffffdffffffff7fffffffdab77a8fab7b7bd777bef7d5a37db6b5b35 = true",
+          "closed": "(searchMode 7717 53 .ordinary).unresolved = 0"
+        },
+        "position_theorem": "E1052H3Ced9.Remaining.Ordinary7717.position",
+        "accepted_theorem": "E1052H3Ced9.Remaining.Ordinary7717.accepted",
+        "closed_theorem": "E1052H3Ced9.Remaining.Ordinary7717.closed",
+        "original_failure": {
+          "run_id": "48910875871",
+          "record_index": 719,
+          "row_id": "ordinary-171-7717",
+          "exit_code": 1,
+          "seconds": 61.340056,
+          "lean_heap_mib": 5000,
+          "peak_sampled_rss_kib": 5122128,
+          "timed_out": false,
+          "memory_limit_hit": false,
+          "stdout": "{\"caption\":\"\",\"data\":\"Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:\\n\\n  (kernel) excessive memory consumption detected\",\"endPos\":{\"column\":369,\"line\":13},\"fileName\":\"CellOrdinary7717.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":355,\"line\":13},\"severity\":\"error\"}\n",
+          "stderr": "",
+          "stdout_sha256": "eb11c76f6c6b28495898646cc9b7a17d611ccf6011297206b34ea8b42585b1d4",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "argv": [
+            "lean",
+            "-j1",
+            "-M5000",
+            "-s65536",
+            "--json",
+            "-DElab.async=false",
+            "-DwarningAsError=true",
+            "-o",
+            "CellOrdinary7717.olean",
+            "CellOrdinary7717.lean"
+          ],
+          "full_record_blob": "0e9d51ed991bc2bfff772d770945fe692dbab18f"
+        },
+        "ownership_at_observation": "OPEN_UNCLAIMED_NO_EXACT_ROW_BASE_MODULE_MENTION"
+      },
+      "claim": {
+        "schema": "e1052-exact-row-claim-v1",
+        "session_id": "sess-20261214-0606-b3e8",
+        "status": "CLAIMED",
+        "claimed_utc": "2026-12-14 08:37:06 UTC",
+        "lemma": "h3_row719_segmented_b3e8",
+        "packet_index": 719,
+        "mode": "ordinary",
+        "base": 7717,
+        "original_index": 171,
+        "search_depth": 53,
+        "cut_exponent": 53,
+        "cut": "9007199254740992",
+        "original_certificate": "0xf01d777df7d47b7d776bea0ebd1d71d776eff575dbeffba83eed7fdff7fdabfffeffffab6fabb5f576800ed63b5bb0001d01d1d70001c04eeffff8ebfff8efffeffffaffffbfffeffffbfffeffffb5fdfd5f6b00000000000000768ebac0000000740004ed4f5b6ebb740004ed6dbae813ff813f77cffff57fffffffdffffffff7fffffffdab77a8fab7b7bd777bef7d5a37db6b5b35",
+        "original_source_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+        "original_source_path": "lemmas/E1052H3Ced9/remaining/CellOrdinary7717.lean",
+        "original_source_git_blob": "0603e2574ca9904edb5d67bd767f6daf714f69a9",
+        "original_source_sha256": "b073d13316cbb6b9eac233a8e288ed4c706d0f31018cbde81ab7889d1aee9c56",
+        "original_source_bytes": 1185,
+        "original_manifest_git_blob": "495b38b277d8e9a0689fa1be8b8db3977455877b",
+        "prior_failure": {
+          "run_id": "48910875871",
+          "record_index": 719,
+          "row_id": "ordinary-171-7717",
+          "exit_code": 1,
+          "seconds": 61.340056,
+          "lean_heap_mib": 5000,
+          "peak_sampled_rss_kib": 5122128,
+          "timed_out": false,
+          "memory_limit_hit": false,
+          "stdout": "{\"caption\":\"\",\"data\":\"Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:\\n\\n  (kernel) excessive memory consumption detected\",\"endPos\":{\"column\":369,\"line\":13},\"fileName\":\"CellOrdinary7717.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":355,\"line\":13},\"severity\":\"error\"}\n",
+          "stderr": "",
+          "stdout_sha256": "eb11c76f6c6b28495898646cc9b7a17d611ccf6011297206b34ea8b42585b1d4",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "argv": [
+            "lean",
+            "-j1",
+            "-M5000",
+            "-s65536",
+            "--json",
+            "-DElab.async=false",
+            "-DwarningAsError=true",
+            "-o",
+            "CellOrdinary7717.olean",
+            "CellOrdinary7717.lean"
+          ],
+          "full_record_blob": "0e9d51ed991bc2bfff772d770945fe692dbab18f"
+        },
+        "ownership_paths": [
+          "lemmas/E1052SessionB3e8/Row719/",
+          "verification/erdos1052/session-b3e8/row719/",
+          ".github/workflows/e1052-row719-b3e8.yml"
+        ],
+        "claim_parent": "3e810941187f2e61871217f7cb11fdbb56223bb8",
+        "new_approach": "Previously verified full-cursor32-action segmentation, exact original mode/certificate/seed/cutoff and full frontier, strict original literal position/test/closure contracts, all compile/kernel/axiom checks with unchanged300second/3500MiB controls.",
+        "native_pull_completed": true,
+        "stock_verdict": null,
+        "whole_H3_proved": false
+      },
+      "mapping": [
+        [
+          "0x1f6fa83ed07ad83d6de8dd076809b0136eeef56f7fefffab68ed77df757f7ff7f7ff7f7ff7ffabfeafffbffefed6d6ddb0741dbbab5fd5d7b6000ebd7bdff7fdff576ebaeed7d5d01f5d6bfffeffffbfffed5d7affabb407dadd0074746e3fd7d5b7bfefbfeafbeac6dec75eed75d76b7abfbfdb7df7aeef06dd7b5d7af5c75ebd6fb7def7dfead137d75fb6fab5b2e",
+          "0xf01d777df7d47b7d776bea0ebd1d71d776eff575dbeffba83eed7fdff7fdabfffeffffab6fabb5f576800ed63b5bb0001d01d1d70001c04eeffff8ebfff8efffeffffaffffbfffeffffbfffeffffb5fdfd5f6b00000000000000768ebac0000000740004ed4f5b6ebb740004ed6dbae813ff813f77cffff57fffffffdffffffff7fffffffdab77a8fab7b7bd777bef7d5a37db6b5b35"
+        ],
+        [
+          "d879b5e3fc4b4968a7e7a5468568ad4f408fdcca",
+          "64d4f91e171d6466d8e327e7edc40467a29857ee"
+        ],
+        [
+          "476d5a31b4c69afa34df2bf27a8c088edd6413318f2e8b9f1f842fa05ef48682",
+          "b073d13316cbb6b9eac233a8e288ed4c706d0f31018cbde81ab7889d1aee9c56"
+        ],
+        [
+          "row706",
+          "row719"
+        ],
+        [
+          "Row706",
+          "Row719"
+        ],
+        [
+          "ROW706",
+          "ROW719"
+        ],
+        [
+          "packed706",
+          "packed719"
+        ],
+        [
+          "packet706",
+          "packet719"
+        ],
+        [
+          "Ordinary15569",
+          "Ordinary7717"
+        ],
+        [
+          "ordinary15569",
+          "ordinary7717"
+        ],
+        [
+          "index474",
+          "index171"
+        ],
+        [
+          "position474",
+          "position171"
+        ]
+      ],
+      "scalar_mapping": [
+        [
+          706,
+          719
+        ],
+        [
+          15569,
+          7717
+        ],
+        [
+          474,
+          171
+        ],
+        [
+          838,
+          886
+        ],
+        [
+          "70368744177664",
+          "9007199254740992"
+        ]
+      ],
+      "claim_blob": "b10ae1413d38d40b3919d164e5e070d6fb51fe62"
+    },
+    "724": {
+      "candidate": {
+        "rank": 3,
+        "packet_index": 724,
+        "mode": "ordinary",
+        "base": 18133,
+        "original_table_index": 570,
+        "exponent": 53,
+        "cut_exponent": 53,
+        "cut": "9007199254740992",
+        "certificate": "0x1fdbbaed1bfb6d0001d637d410eadadd1efdaf6800f5d7ff7ffd5d756fd7fffffdffffff55b6ed7beb475b46fbfd7abbb001b01dae800f7adb5a3dbd1bab5f57dfd5bb75fd6d756f5e3dd7bea3bac07b5bbdf7dfbed7bef7f507b413ad7deb1ddf5d5adef7b5ff58eeebbefbed7dfbfafeb7ffdedf7df5ebdbbc1c7bebabbda3adb5dbbdef777dfd7f6eff5680ed07b6f7d77db6fb6fb7ab5b35",
+        "encoded_action_count": 881,
+        "opcode_counts": {
+          "0": 57,
+          "1": 284,
+          "8": 540
+        },
+        "nominal_fuel32_segments": 28,
+        "seed": {
+          "depth": 55,
+          "lower": 2048,
+          "tags": [
+            31,
+            223,
+            607
+          ],
+          "ratio": [
+            1,
+            1
+          ]
+        },
+        "source_path": "lemmas/E1052H3Ced9/remaining/CellOrdinary18133.lean",
+        "source_blob": "1e62aa14f75892c27284b24230d524396f9cea76",
+        "source_bytes": 1206,
+        "source_sha256": "48444f74e94fc04dcfda6cdfc63ca81ce83259decf1e732b865d29b7131fda27",
+        "source_text": "import PureNumericDefault\n\nnamespace E1052H3Ced9.Remaining.Ordinary18133\nopen WitegForest WitegNumericInstructions WitegRejectedCover\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 30000000 in\ntheorem position : ordinaryRows[570]? = some 18133 ∧\n    ordinaryCells[570]? = some 0x1fdbbaed1bfb6d0001d637d410eadadd1efdaf6800f5d7ff7ffd5d756fd7fffffdffffff55b6ed7beb475b46fbfd7abbb001b01dae800f7adb5a3dbd1bab5f57dfd5bb75fd6d756f5e3dd7bea3bac07b5bbdf7dfbed7bef7f507b413ad7deb1ddf5d5adef7b5ff58eeebbefbed7dfbfafeb7ffdedf7df5ebdbbc1c7bebabbda3adb5dbbdef777dfd7f6eff5680ed07b6f7d77db6fb6fb7ab5b35 := by decide +kernel\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 30000000 in\ntheorem accepted : test .ordinary 18133 0x1fdbbaed1bfb6d0001d637d410eadadd1efdaf6800f5d7ff7ffd5d756fd7fffffdffffff55b6ed7beb475b46fbfd7abbb001b01dae800f7adb5a3dbd1bab5f57dfd5bb75fd6d756f5e3dd7bea3bac07b5bbdf7dfbed7bef7f507b413ad7deb1ddf5d5adef7b5ff58eeebbefbed7dfbfafeb7ffdedf7df5ebdbbc1c7bebabbda3adb5dbbdef777dfd7f6eff5680ed07b6f7d77db6fb6fb7ab5b35 = true := by decide +kernel\n\ntheorem closed : (searchMode 18133 53 .ordinary).unresolved = 0 :=\n  single _ _ _ accepted\n\nend E1052H3Ced9.Remaining.Ordinary18133\n",
+        "literal_types": {
+          "position": "ordinaryRows[570]? = some 18133 ∧\n    ordinaryCells[570]? = some 0x1fdbbaed1bfb6d0001d637d410eadadd1efdaf6800f5d7ff7ffd5d756fd7fffffdffffff55b6ed7beb475b46fbfd7abbb001b01dae800f7adb5a3dbd1bab5f57dfd5bb75fd6d756f5e3dd7bea3bac07b5bbdf7dfbed7bef7f507b413ad7deb1ddf5d5adef7b5ff58eeebbefbed7dfbfafeb7ffdedf7df5ebdbbc1c7bebabbda3adb5dbbdef777dfd7f6eff5680ed07b6f7d77db6fb6fb7ab5b35",
+          "accepted": "test .ordinary 18133 0x1fdbbaed1bfb6d0001d637d410eadadd1efdaf6800f5d7ff7ffd5d756fd7fffffdffffff55b6ed7beb475b46fbfd7abbb001b01dae800f7adb5a3dbd1bab5f57dfd5bb75fd6d756f5e3dd7bea3bac07b5bbdf7dfbed7bef7f507b413ad7deb1ddf5d5adef7b5ff58eeebbefbed7dfbfafeb7ffdedf7df5ebdbbc1c7bebabbda3adb5dbbdef777dfd7f6eff5680ed07b6f7d77db6fb6fb7ab5b35 = true",
+          "closed": "(searchMode 18133 53 .ordinary).unresolved = 0"
+        },
+        "position_theorem": "E1052H3Ced9.Remaining.Ordinary18133.position",
+        "accepted_theorem": "E1052H3Ced9.Remaining.Ordinary18133.accepted",
+        "closed_theorem": "E1052H3Ced9.Remaining.Ordinary18133.closed",
+        "original_failure": {
+          "run_id": "48910875871",
+          "record_index": 724,
+          "row_id": "ordinary-570-18133",
+          "exit_code": 1,
+          "seconds": 60.379574,
+          "lean_heap_mib": 5000,
+          "peak_sampled_rss_kib": 5122104,
+          "timed_out": false,
+          "memory_limit_hit": false,
+          "stdout": "{\"caption\":\"\",\"data\":\"Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:\\n\\n  (kernel) excessive memory consumption detected\",\"endPos\":{\"column\":378,\"line\":13},\"fileName\":\"CellOrdinary18133.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":364,\"line\":13},\"severity\":\"error\"}\n",
+          "stderr": "",
+          "stdout_sha256": "1f26416db07105fee612fa810acfecdfd7fd157c2c0fde6d9c5908b633c43f77",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "argv": [
+            "lean",
+            "-j1",
+            "-M5000",
+            "-s65536",
+            "--json",
+            "-DElab.async=false",
+            "-DwarningAsError=true",
+            "-o",
+            "CellOrdinary18133.olean",
+            "CellOrdinary18133.lean"
+          ],
+          "full_record_blob": "0e9d51ed991bc2bfff772d770945fe692dbab18f"
+        },
+        "ownership_at_observation": "OPEN_UNCLAIMED_NO_EXACT_ROW_BASE_MODULE_MENTION"
+      },
+      "claim": {
+        "schema": "e1052-exact-row-claim-v1",
+        "session_id": "sess-20261214-0606-b3e8",
+        "status": "CLAIMED",
+        "claimed_utc": "2026-12-14 08:38:54 UTC",
+        "lemma": "h3_row724_segmented_b3e8",
+        "packet_index": 724,
+        "mode": "ordinary",
+        "base": 18133,
+        "original_index": 570,
+        "search_depth": 53,
+        "cut_exponent": 53,
+        "cut": "9007199254740992",
+        "original_certificate": "0x1fdbbaed1bfb6d0001d637d410eadadd1efdaf6800f5d7ff7ffd5d756fd7fffffdffffff55b6ed7beb475b46fbfd7abbb001b01dae800f7adb5a3dbd1bab5f57dfd5bb75fd6d756f5e3dd7bea3bac07b5bbdf7dfbed7bef7f507b413ad7deb1ddf5d5adef7b5ff58eeebbefbed7dfbfafeb7ffdedf7df5ebdbbc1c7bebabbda3adb5dbbdef777dfd7f6eff5680ed07b6f7d77db6fb6fb7ab5b35",
+        "original_source_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+        "original_source_path": "lemmas/E1052H3Ced9/remaining/CellOrdinary18133.lean",
+        "original_source_git_blob": "1e62aa14f75892c27284b24230d524396f9cea76",
+        "original_source_sha256": "48444f74e94fc04dcfda6cdfc63ca81ce83259decf1e732b865d29b7131fda27",
+        "original_source_bytes": 1206,
+        "original_manifest_git_blob": "495b38b277d8e9a0689fa1be8b8db3977455877b",
+        "prior_failure": {
+          "run_id": "48910875871",
+          "record_index": 724,
+          "row_id": "ordinary-570-18133",
+          "exit_code": 1,
+          "seconds": 60.379574,
+          "lean_heap_mib": 5000,
+          "peak_sampled_rss_kib": 5122104,
+          "timed_out": false,
+          "memory_limit_hit": false,
+          "stdout": "{\"caption\":\"\",\"data\":\"Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:\\n\\n  (kernel) excessive memory consumption detected\",\"endPos\":{\"column\":378,\"line\":13},\"fileName\":\"CellOrdinary18133.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":364,\"line\":13},\"severity\":\"error\"}\n",
+          "stderr": "",
+          "stdout_sha256": "1f26416db07105fee612fa810acfecdfd7fd157c2c0fde6d9c5908b633c43f77",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "argv": [
+            "lean",
+            "-j1",
+            "-M5000",
+            "-s65536",
+            "--json",
+            "-DElab.async=false",
+            "-DwarningAsError=true",
+            "-o",
+            "CellOrdinary18133.olean",
+            "CellOrdinary18133.lean"
+          ],
+          "full_record_blob": "0e9d51ed991bc2bfff772d770945fe692dbab18f"
+        },
+        "ownership_paths": [
+          "lemmas/E1052SessionB3e8/Row724/",
+          "verification/erdos1052/session-b3e8/row724/",
+          ".github/workflows/e1052-row724-b3e8.yml"
+        ],
+        "claim_parent": "d6043b7ea62931af77f67a8b0b73928be4ca96e3",
+        "new_approach": "Verified full-cursor32-action segmentation, exact original mode/certificate/seed/cutoff/full frontier, original literal position/test/closure guards and unchanged strict300second/3500MiB compile/kernel/axiom gates.",
+        "native_pull_completed": true,
+        "stock_verdict": null,
+        "whole_H3_proved": false
+      },
+      "mapping": [
+        [
+          "0x1f6fa83ed07ad83d6de8dd076809b0136eeef56f7fefffab68ed77df757f7ff7f7ff7f7ff7ffabfeafffbffefed6d6ddb0741dbbab5fd5d7b6000ebd7bdff7fdff576ebaeed7d5d01f5d6bfffeffffbfffed5d7affabb407dadd0074746e3fd7d5b7bfefbfeafbeac6dec75eed75d76b7abfbfdb7df7aeef06dd7b5d7af5c75ebd6fb7def7dfead137d75fb6fab5b2e",
+          "0x1fdbbaed1bfb6d0001d637d410eadadd1efdaf6800f5d7ff7ffd5d756fd7fffffdffffff55b6ed7beb475b46fbfd7abbb001b01dae800f7adb5a3dbd1bab5f57dfd5bb75fd6d756f5e3dd7bea3bac07b5bbdf7dfbed7bef7f507b413ad7deb1ddf5d5adef7b5ff58eeebbefbed7dfbfafeb7ffdedf7df5ebdbbc1c7bebabbda3adb5dbbdef777dfd7f6eff5680ed07b6f7d77db6fb6fb7ab5b35"
+        ],
+        [
+          "d879b5e3fc4b4968a7e7a5468568ad4f408fdcca",
+          "64d4f91e171d6466d8e327e7edc40467a29857ee"
+        ],
+        [
+          "476d5a31b4c69afa34df2bf27a8c088edd6413318f2e8b9f1f842fa05ef48682",
+          "48444f74e94fc04dcfda6cdfc63ca81ce83259decf1e732b865d29b7131fda27"
+        ],
+        [
+          "row706",
+          "row724"
+        ],
+        [
+          "Row706",
+          "Row724"
+        ],
+        [
+          "ROW706",
+          "ROW724"
+        ],
+        [
+          "packed706",
+          "packed724"
+        ],
+        [
+          "packet706",
+          "packet724"
+        ],
+        [
+          "Ordinary15569",
+          "Ordinary18133"
+        ],
+        [
+          "ordinary15569",
+          "ordinary18133"
+        ],
+        [
+          "index474",
+          "index570"
+        ],
+        [
+          "position474",
+          "position570"
+        ]
+      ],
+      "scalar_mapping": [
+        [
+          706,
+          724
+        ],
+        [
+          15569,
+          18133
+        ],
+        [
+          474,
+          570
+        ],
+        [
+          838,
+          881
+        ],
+        [
+          "70368744177664",
+          "9007199254740992"
+        ]
+      ],
+      "claim_blob": "1cf8ac92b6818dbb6a7ac809fa56cc4d795cdd9e"
+    }
+  }
+}
