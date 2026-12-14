@@ -64,11 +64,11 @@ theorem eisenstein_perp_norm (x y : ℤ) :
     3*(x^2-x*y+y^2) := by
   ring
 
-theorem eisenstein_bisector_linearization (x y bx by cx cy : ℤ) :
-    (x-bx)^2-(x-bx)*(y-by)+(y-by)^2 -
+theorem eisenstein_bisector_linearization (x y bx bY cx cy : ℤ) :
+    (x-bx)^2-(x-bx)*(y-bY)+(y-bY)^2 -
       ((x-cx)^2-(x-cx)*(y-cy)+(y-cy)^2) =
-      (bx^2-bx*by+by^2)-(cx^2-cx*cy+cy^2) -
-      ((2*(bx-cx)-(by-cy))*x+(2*(by-cy)-(bx-cx))*y) := by
+      (bx^2-bx*bY+bY^2)-(cx^2-cx*cy+cy^2) -
+      ((2*(bx-cx)-(bY-cy))*x+(2*(bY-cy)-(bx-cx))*y) := by
   ring
 
 def seedA : Finset (ℤ × ℤ) :=
