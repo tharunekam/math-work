@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0559-941d",
+  "scope": "Exact original ZIP archival control source review only",
+  "status": "STATIC_SOURCE_REVIEW_PASSED_PENDING_INDEPENDENT_REVIEW",
+  "writer": {
+    "bytes": 23857,
+    "sha256": "4983439aa58f00673b8c77962c28a3017d19079d0a6139a17166e228819b2444"
+  },
+  "prior_transport_origin": {
+    "git_blob": "496cea19af4bb6560e59b76bf11291521a419d40",
+    "sha256": "9f6f9fb3219aaf88bc0401c4a7af762a3f515d3b468aebf24fc77ed6e61fc411",
+    "accepted_archive_commit": "59647dfdf7e15a559c7c77c2c4d80dab67aa5a0a"
+  },
+  "preserved_transport": "Original HTTPS no-redirect credentials isolation, GitHub Git blob/tree/commit exact identity, GraphQL beforeOid/afterOid force:false, anonymous sparse mirror pull/rebase, byte-identical existing paths only and post-CAS native readback.",
+  "changes": [
+    "Standalone exact Q3/Q4 run/job/artifact pins replace GPath proof validator",
+    "Authenticate both terminal original runs, jobs and all step conclusions before storing ZIP bytes",
+    "New three-path whitelist: two exact original ZIPs and archive/ARCHIVED.json",
+    "Check every ancestor of every allowed destination, including quadrant and archive subdirectories",
+    "No ZIP extraction or member execution; no Lean/kernel/runtime preparation command",
+    "Fixed archival receipt output path and owned workflow repository/ref/trigger checks"
+  ],
+  "artifacts": [
+    {
+      "quadrant": 3,
+      "id": 16738403376,
+      "name": "e107-quadrant3-source-clean-5a57-49249730179-1",
+      "size": 24845669,
+      "sha256": "e1b8b935ae3753322acffe9c75e8ce0c3656f62a2ea28db18c60482e5c42c6e2",
+      "git_blob": "2815af300aade1f4d1ab7eb98e1e442a37da36c0",
+      "run_id": 49249730179,
+      "job_id": 151516470955,
+      "workflow_path": ".github/workflows/e107-quadrant3-5a57.yml",
+      "destination": "verification/e107-reduced-9538/session-941d/q3-q4-closeout/quadrant3/original-artifact.zip"
+    },
+    {
+      "quadrant": 4,
+      "id": 16736304378,
+      "name": "e107-quadrant4-source-clean-5a57-49249730109-1",
+      "size": 17720637,
+      "sha256": "093ef2f3629f5738b8b05d4afd8036b03c389ffd2c625041397a66d26e842503",
+      "git_blob": "5409101bd697ac8b35b0ed7e00da2f8d63529ac8",
+      "run_id": 49249730109,
+      "job_id": 151516469909,
+      "workflow_path": ".github/workflows/e107-quadrant4-5a57.yml",
+      "destination": "verification/e107-reduced-9538/session-941d/q3-q4-closeout/quadrant4/original-artifact.zip"
+    }
+  ],
+  "static_check": {
+    "exit_code": 0,
+    "stdout": "{\"status\": \"STATIC_SOURCE_AND_PURE_METADATA_CHECKS_PASSED\", \"writer_sha256\": \"4983439aa58f00673b8c77962c28a3017d19079d0a6139a17166e228819b2444\", \"artifacts\": 2, \"allowed_paths\": 3, \"network_calls\": 0, \"git_mutations\": 0, \"lean_execution\": false}\r\n"
+  },
+  "initial_fixture_failure": {
+    "exit_code": 1,
+    "stdout": "Traceback (most recent call last):\r\n  File \"<stdin>\", line 11, in <module>\r\nAssertionError\r\n",
+    "note": "Initial pure metadata fixture used a literal backslash-zero instead of the Git header NUL in its independently computed expected SHA1, so the fixture failed after successful parsing/loading. The writer bytes were unchanged; correcting only the fixture to bytes([0]) passed. No network, Git mutation, archive read, Lean or kernel execution occurred."
+  },
+  "activation": "Inactive template; no workflow installed, no remote artifact read or archive write executed.",
+  "proof_verdict": false
+}
