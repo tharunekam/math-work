@@ -20,6 +20,7 @@ theorem continuous_blend (v : I → X → ℝ) : Continuous (blend v) := by
   unfold blend
   fun_prop
 
+omit [DecidableEq I] [Nonempty I] in
 theorem closed_covers (v : I → X → ℝ) : IsClosed {w | Covers v w} := by
   have he : blend v '' stdSimplex ℝ I = {w | Covers v w} := by
     ext w
@@ -31,6 +32,7 @@ theorem closed_covers (v : I → X → ℝ) : IsClosed {w | Covers v w} := by
   rw [← he]
   exact ((isCompact_stdSimplex ℝ I).image (continuous_blend v)).isClosed
 
+omit [DecidableEq I] [Nonempty I] in
 theorem closed_union (donor : D → I → X → ℝ) :
     IsClosed {w | ∃ d, Covers (donor d) w} := by
   have h : {w | ∃ d, Covers (donor d) w} = ⋃ d, {w | Covers (donor d) w} := by
@@ -41,6 +43,7 @@ theorem closed_union (donor : D → I → X → ℝ) :
 
 /-- A continuous map of all positive normalized source coefficients into a
 finite union of donor simplices also maps the entire source into this union. -/
+omit [DecidableEq I] in
 theorem boundary (f : (I → ℝ) → X → ℝ) (hf : Continuous f)
     (donor : D → I → X → ℝ)
     (hpos : ∀ a : I → ℝ, (∀ i, 0 < a i) → (∑ i, a i) = 1 → ∃ d, Covers (donor d) (f a))
