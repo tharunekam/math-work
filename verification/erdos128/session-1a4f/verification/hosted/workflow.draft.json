@@ -1,0 +1,75 @@
+{
+  "name": "E128 D0 exact numerical pilots 031 and 049",
+  "on": {
+    "push": {
+      "branches": [
+        "swarm/problem-Erdos128.erdos_128"
+      ],
+      "paths": [
+        ".github/workflows/erdos128-d0-session-1a4f.yml",
+        "verification/erdos128/session-1a4f/verification/hosted/active.json"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "e128-d0-pilots-1a4f-${{ github.sha }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "pilots": {
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 120,
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos128/session-1a4f/verification/hosted"
+          }
+        },
+        {
+          "name": "Bind frozen source and exact pilot request",
+          "id": "binding",
+          "run": "python3 -I control/verification/erdos128/session-1a4f/verification/hosted/control.py --repository control"
+        },
+        {
+          "name": "Checkout exact immutable proof and checker sources",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "source",
+            "ref": "${{ steps.binding.outputs.source }}",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout": "lemmas/E128Session1a4f\nverification/erdos128/session-1a4f"
+          }
+        },
+        {
+          "name": "Prepare exact Lean and all pinned Mathlib packages",
+          "run": "python3 -I control/verification/erdos128/session-1a4f/verification/hosted/prepare.py --bootstrap --toolchain-dir \"$RUNNER_TEMP/e1281a4f-pilot-toolchain\" --formal-dir \"$RUNNER_TEMP/e1281a4f-pilot-formal\" --output \"$GITHUB_WORKSPACE/pilot-environment\""
+        },
+        {
+          "name": "Sequential strict compilation, fresh kernels, literal types and named axioms",
+          "run": "python3 -I control/verification/erdos128/session-1a4f/verification/hosted/run_pilot.py --repository source --request \"control/${{ steps.binding.outputs.request }}\" --runtime pilot-environment/runtime.json --output \"$GITHUB_WORKSPACE/pilot-proof\""
+        },
+        {
+          "name": "Preserve every successful or failed gate stream",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "e128-d0-pilots-1a4f-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "pilot-environment\npilot-proof\ncontrol/verification/erdos128/session-1a4f/verification/hosted",
+            "if-no-files-found": "error",
+            "retention-days": 90
+          }
+        }
+      ]
+    }
+  }
+}
