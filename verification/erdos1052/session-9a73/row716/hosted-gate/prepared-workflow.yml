@@ -1,0 +1,88 @@
+name: Exact row716 one-stage full gate (9a73)
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/e1052-row716-9a73.yml
+      - verification/erdos1052/session-9a73/row716/hosted-gate/launch.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: e1052-row716-9a73
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Initialize unsuccessful receipt
+        shell: bash
+        run: |
+          mkdir -p result
+          python3 -I - <<'PY'
+          import json, os
+          from pathlib import Path
+          Path("result/receipt.json").write_text(json.dumps({
+              "schema_version": 1, "session_id": "sess-20261214-0600-9a73",
+              "scope": "h3_row716_ordinary20149_compact_9a73",
+              "success": False, "status": "NOT_STARTED",
+              "original_row_716_proved": False, "whole_H3_proved": False,
+              "stock_verdict": None,
+              "workflow": {k: os.environ.get(k) for k in
+                  ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",
+                   "GITHUB_WORKFLOW_REF")}
+          }, indent=2) + "\n")
+          PY
+      - name: Check out exact control and proof sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            lemmas/H3ResidualF2f3
+            lemmas/H3SegmentedF2f3
+            lemmas/E1052Session9a73
+            verification/erdos1052/session-9a73/row716
+            verification/erdos1052/session-9a73/row692/inputs
+      - name: Check disabled launch and frozen source admission
+        id: admission
+        shell: bash
+        run: python3 -I control/verification/erdos1052/session-9a73/row716/hosted-gate/verify.py --control control --out result --configure
+      - name: Run selected bounded source and native gates
+        if: steps.admission.outputs.enabled == 'true'
+        shell: bash
+        run: python3 -I control/verification/erdos1052/session-9a73/row716/hosted-gate/verify.py --control control --out result
+      - name: Export uncompressed critical receipts and raw streams
+        if: always()
+        shell: bash
+        run: |
+          if test -f control/verification/erdos1052/session-9a73/row716/hosted-gate/export.py; then
+            python3 -I control/verification/erdos1052/session-9a73/row716/hosted-gate/export.py --out result
+          else
+            python3 -I - <<'PY'
+          import base64, hashlib, json
+          from pathlib import Path
+          p = Path("result/receipt.json")
+          raw = p.read_bytes()
+          print("ROW7169A73_EXPORT " + json.dumps({
+              "path": "receipt.json", "bytes": len(raw),
+              "sha256": hashlib.sha256(raw).hexdigest(),
+              "part": 1, "parts": 1, "encoding": "base64",
+              "compression": None, "base64": base64.b64encode(raw).decode()
+          }), flush=True)
+          PY
+          fi
+      - name: Preserve complete sources, objects, streams, and resource samples
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: row716-9a73-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 6
