@@ -1,0 +1,5 @@
+{
+  "classification": "Secondary reviewer expectation corrected; no source, gate, primary acceptance or execution input changed.",
+  "finding": "The original stock check.sh configure_library appends the registered OMAReductions library stanza to lakefile.toml. Full before/after equality was an incorrect secondary-review expectation.",
+  "correction": "Require original FC lakefile SHA256 plus exactly the unmodified stock configure_library append; toolchain, manifest and all 109 inputs remain byte-identical. Strict native flags still disable autoImplicit and relaxedAutoImplicit."
+}
