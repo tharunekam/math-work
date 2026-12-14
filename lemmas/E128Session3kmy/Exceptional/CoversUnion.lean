@@ -41,9 +41,9 @@ theorem closed_union (donor : D → I → X → ℝ) :
   rw [h]
   exact isClosed_iUnion_of_finite fun d => closed_covers (donor d)
 
+omit [DecidableEq I] in
 /-- A continuous map of all positive normalized source coefficients into a
 finite union of donor simplices also maps the entire source into this union. -/
-omit [DecidableEq I] in
 theorem boundary (f : (I → ℝ) → X → ℝ) (hf : Continuous f)
     (donor : D → I → X → ℝ)
     (hpos : ∀ a : I → ℝ, (∀ i, 0 < a i) → (∑ i, a i) = 1 → ∃ d, Covers (donor d) (f a))

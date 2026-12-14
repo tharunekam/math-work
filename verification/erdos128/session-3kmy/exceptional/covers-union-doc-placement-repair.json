@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0602-3kmy",
+  "kind": "OBSERVED_PARSER_DIAGNOSTIC_REPAIR",
+  "recorded_at_utc": "2026-12-14T08:18:15Z",
+  "module": "CoversUnion",
+  "path": "lemmas/E128Session3kmy/Exceptional/CoversUnion.lean",
+  "previous_source": {
+    "commit": "48af01b41d61e5e6b964624e83710dfc6cfad9c1",
+    "bytes": 2768,
+    "sha256": "3a19054a3b0fb71a268b42544242fe4633712f36724df4779f113045d45f4949",
+    "git_blob": "d6f7ca8628cafc8b67b4a8560b27b784688d025b"
+  },
+  "repaired_source": {
+    "bytes": 2768,
+    "sha256": "d07687d90e6c9788660c2ca557fb080ccc3937cd186984d659012c12855d3374",
+    "git_blob": "fbfbe21ab21af5904e4de1fb511cd10d3048043e"
+  },
+  "actual_failed_run": {
+    "run_id": 49242072750,
+    "attempt": 1,
+    "event_commit": "f67ed84cf00ae12f3209ea613afd7e6d5642694d",
+    "artifact_id": 16729823805,
+    "artifact_bytes": 65393790,
+    "artifact_sha256": "ec5ff7229d8abc78402133ef5d1bd2b9cb9a8f1c4863c20cf39486dbefea2035",
+    "command": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-o",
+      "CoversUnion.olean",
+      "CoversUnion.lean"
+    ],
+    "exit_code": 1,
+    "stdout": {
+      "bytes": 73,
+      "sha256": "1bea399815e55036498e2a12ee40a06ef0882e3f5e50a329eb6b267d3f811ec5",
+      "git_blob": "1391994f762952bc3d3daf335156ba8234bdc251"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  },
+  "exact_edit": "Move the existing `omit [DecidableEq I] in` line from between boundary's documentation comment and theorem to immediately before that documentation comment.",
+  "reason": "The preceding /-- documentation attaches to a declaration; placing omit after it creates the observed parser error. The documentation remains directly attached to theorem boundary inside the omit command.",
+  "inverse_edit_recovers_previous_source": true,
+  "instance_lists_and_proof_bodies_and_all_mathematical_statements_unchanged": true,
+  "strict_compile_and_independent_kernel_status": "PENDING_REPLAY",
+  "new_lean_executed": false,
+  "full_or_registered_acceptance": false
+}
