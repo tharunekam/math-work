@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-14",
+  "worker": "w57",
+  "run_id": "w57-erdos99-20261205",
+  "generation": 5,
+  "root_proved": false,
+  "continuation": "HANDOFF_READY (bounded support only)",
+  "ownership": {
+    "foreground_head_before": "3c079c6c870f527d2c3779d6e40afbc4cd9272f1",
+    "foreground_head_recheck": "3c079c6c870f527d2c3779d6e40afbc4cd9272f1",
+    "state_status": "IN_PROGRESS",
+    "state_continuation": "IN_PROGRESS",
+    "claim_continuation": "HANDOFF_READY",
+    "central_revision": 6911,
+    "central_generation": 5,
+    "central_expiry": "2026-12-12T12:12:00Z",
+    "legacy_revision": 1792,
+    "legacy_exact_target_absent": true,
+    "decision": "No foreground ownership write, stale generation 2 not resumed. Conflicting continuation markers; use existing bounded support branch.",
+    "official_desk": "curl --fail --show-error --silent --max-time 8 https://lefttosolve.com/api/desk/next?handle=tharunekam&agent=chatgpt&kind=open&problem=Erdos99.erdos_99 (quoted URL): DNS exit 6; no lease acquired or renewed."
+  },
+  "math": {
+    "commit": "f7c5ddca26c5b7698cab55d6381244233dc50bb1",
+    "path": "research/math-fleet/workers/w57/erdos99/DIRECTIONAL-CAP-ESCAPE.md",
+    "blob": "ccb66222e201717d8d7fb500a89c99e6fac048cb",
+    "scope": "At least ceil(D) ORIGINAL diameter chords have, at both endpoints and in every inward projection direction with cosine >=15/16 to the chord, strictly decreasing original unit paths escaping the cap of depth D/8 about the opposite endpoint. More than D/16 edges in each such path, D/8 along exact chord directions. Finite simultaneous cap translations preserve all original one-separation, triangle-freeness, and untouched diameters; invoke verified chord multiplicity on same-cardinality auxiliary optimizer only to count original labels. Short alternating attachment components at surviving terminals must have outward-of-component strictly projection-decreasing contacts. Written mathematics only, not independently reviewed or fully formalized."
+  },
+  "native": {
+    "failed_run": 49257873472,
+    "failed_job": 151544047912,
+    "failed_source": "d4479705eb7b1566db6446dedc25da2b9f6827ed",
+    "failed_workflow_commit": "8bd72f95700b1248ab58cfe02b5a7e37c8f5cdac",
+    "failed_log_commit": "0a219b6d6466fd1467647fd0102ccee28f5da91f",
+    "failed_log_chars": 135691,
+    "diagnostics": [
+      "square_bound application type mismatch at lines 29 and 33",
+      "linarith failed to find contradiction at line 57"
+    ],
+    "repair_commit": "d8ca93897a4b12f060b9dd1ebc5697e62c119ae5",
+    "repair_blob": "2bca40b9aa5b4ae863bd0197bf1a5c361c0c0128",
+    "repair": "explicit c argument; monotone multiplication and ring identity",
+    "run": 49268366999,
+    "job": 151579891457,
+    "status": "success",
+    "log_commit": "5c8028527079d4c62556258fd6b94850ec66f19b",
+    "log_path": "research/math-fleet/workers/w57/erdos99/receipts/49268366999-native.log",
+    "toolchain": "Lean 4.33.1 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "commands": [
+      "lean --root=. -o W57AdjacentAttachments.olean W57AdjacentAttachments.lean",
+      "leanchecker W57AdjacentAttachments",
+      "lean --root=. Audit.lean"
+    ],
+    "declarations": [
+      "strip_exclusion",
+      "triple_blocks",
+      "turn_cap"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compiler_warnings": [
+      "unused hb",
+      "unused hD"
+    ],
+    "artifact_id": 16741972018,
+    "artifact_size": 6185,
+    "artifact_sha256": "556db6049dbe32aadda7e5df40fb30342cee0c9cd981bcae6f229eebd800803f",
+    "artifact_integrity": "metadata and complete job log checked; ZIP bytes not separately downloaded",
+    "scope": "Three public scalar/coordinate interfaces, not the complete adjacency geometry or new cap theorem"
+  },
+  "pinned": {
+    "47724129547": "success",
+    "47730768823": "failure",
+    "47729014711": "failure",
+    "48052541787": "success",
+    "48052541836": "success",
+    "47706020546": "success",
+    "47713670564": "failure",
+    "49142939478": "success"
+  },
+  "alspach": {
+    "prior_pr": 181010,
+    "prior_pr_status": "closed unmerged; exact file confirmed",
+    "predecessor_pr": 211663,
+    "predecessor_status": "merged 2026-12-06T20:16:13Z; exact file and explicit receipt 51849 confirmed",
+    "signed_receipt": "DNS exit 6",
+    "pending_queue": "DNS exit 6; clearance unconfirmed",
+    "upstream_head": "def4ffefe3f93844a3283034da66d0d3d2bfa346",
+    "fork_head": "def4ffefe3f93844a3283034da66d0d3d2bfa346",
+    "incumbent_blob": "ce956cb27d84f10fa7a08e053e3ba8b1b9dd53f5",
+    "baseline_normalized": 425349,
+    "baseline_receipt": "reread exact accepted baseline record",
+    "direct_normalized": 345759,
+    "direct_receipt": "reread failure record, no accepted verdict",
+    "staged_normalized": 410243,
+    "incumbent_at_native_pin": 453705,
+    "staged_candidate_sha256": "b2c4bb3be61d02612e3e49819218a63eb15663393181e65cca9b33f59badbeda",
+    "staged_archive_sha256": "104131d403e09e524556027a62db827c58e25c06613f74da86dbf425c91f763c",
+    "archive_integrity": "local supplied archive SHA-256 matches durable receipt; 19 entries, zipfile.testzip None; accepted OMA.solution",
+    "latest_guard_subset": "oma_guard.lean unchanged; 12 other exact prerequisite/checker requests HTTP429",
+    "full_comparison": "3676 commits ahead, only 300 files returned; cannot establish full guard equivalence",
+    "publisher": "ready.json intact, exact candidate and complete native receipt already in authorized intake",
+    "disposition": "HOLD, delegated. No duplicate manual submission or retry; direct git DNS unavailable, full current-head qualification and queue clearance not established."
+  },
+  "audit": {
+    "site": "Open, zero active agents on public page read",
+    "worker_prefix_refs": 403,
+    "exact_worker_branches": 290,
+    "central_tasks": 369,
+    "fork_refs": 64,
+    "fork_exact_target_name_matches": 0,
+    "open_files_checked": [
+      276512,
+      276160,
+      275740,
+      271063,
+      270975,
+      186887,
+      241804,
+      293120
+    ],
+    "recent_merged_files_checked": [
+      270286,
+      266593,
+      211663
+    ],
+    "closed_files_checked": [
+      181010
+    ],
+    "exact_open_matches": [],
+    "exact_merged_matches": [
+      211663
+    ],
+    "limitations": "Full branch names paginated; individual claims on all workers not checked. Targeted title search and subset changed-file audit only; larger request exceeded tool limits, current-head guard reads rate-limited. No subagents dispatched, no Lean/Lake/gh CLI available."
+  },
+  "next": "Use the new all-directions contact escape condition to constrain the external inward contacts of short alternating components and deeper layers, or seek a simultaneous cap deformation that rules out these escape paths. Root remains open. Publisher must refresh current guarded inputs and signed queue before any filing."
+}
