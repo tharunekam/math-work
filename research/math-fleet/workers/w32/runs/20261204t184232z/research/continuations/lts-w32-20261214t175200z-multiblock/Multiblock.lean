@@ -21,7 +21,7 @@ def bitWeight (p : ℝ) (a b : Bool) : ℝ := if a=b then 1 else p
 theorem bit_weight_triangle (p : ℝ) (hp : 1 ≤ p) (a b c : Bool) :
     bitWeight p a c ≤ bitWeight p a b * bitWeight p b c := by
   have hpp : 1 ≤ p*p := by nlinarith [mul_nonneg (sub_nonneg.mpr hp) (sub_nonneg.mpr hp)]
-  cases a <;> cases b <;> cases c <;> simp [bitWeight, hp, hpp]
+  cases a <;> cases b <;> cases c <;> simp [bitWeight] <;> linarith
 
 theorem bit_weight_flip (p : ℝ) (a b : Bool) :
     bitWeight p a b * bitWeight p a (!b) = p := by
@@ -71,9 +71,12 @@ theorem matching_high_count {α : Type*} [DecidableEq α]
       · rw [h]; exact (hends e he).1
       · rw [h]; exact (hends e he).2
     · by_cases h : high e.1
-      · simpa [pick, h] using h
-      · have h' := (hcover e he).resolve_left h
-        simpa [pick, h] using h'
+      · change high (if high e.1 then e.1 else e.2)
+        rw [if_pos h]
+        exact h
+      · change high (if high e.1 then e.1 else e.2)
+        rw [if_neg h]
+        exact (hcover e he).resolve_left h
   · intro e he e' he' heq
     by_contra hne
     apply hdisj e he e' he' hne (pick e) (hp e)
