@@ -232,7 +232,7 @@ class Transport:
             require(urllib.parse.urlsplit(url).netloc == "api.github.com",
                     "refusing authenticated request outside api.github.com")
             headers["Authorization"] = "Bearer " + token
-            headers["X-GitHub-Api-Version"] = "2026-03-10"
+            headers["X-GitHub-Api-Version"] = "2022-11-28"
         if body is not None:
             headers["Content-Type"] = "application/json"
         req = urllib.request.Request(url, data=body, headers=headers, method=method)

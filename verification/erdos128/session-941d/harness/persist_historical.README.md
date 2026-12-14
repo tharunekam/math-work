@@ -23,7 +23,7 @@ Existing identical paths are reused without an Actions artifact download. A conf
 
 ## Focused validation and limits
 
-The included nineteen offline tests passed against writer SHA256 `affc803f03f3c3ab1b66f3cb3f4edc82562d5fb7f5bac38c83505e059ea385ad`. They cover missing/partial/complete archives, collision refusal, peer advances before and during CAS, ambiguous success, permission denial, exact GraphQL CAS arguments, redirect token stripping, payload bounds and path confinement. HTTP and native Git are mocked. This does not claim a live native clone/pull or hosted writer run.
+The included nineteen offline tests passed against writer SHA256 `cba41587640abf0c8b08b1273673d163345ef9d720a0f4799e6e8752808a3197`. They cover missing/partial/complete archives, collision refusal, peer advances before and during CAS, ambiguous success, permission denial, exact GraphQL CAS arguments, redirect token stripping, payload bounds and path confinement. HTTP and native Git are mocked. This does not claim a live native clone/pull or hosted writer run.
 
 Reproduce the offline tests with:
 
