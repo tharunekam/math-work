@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "actual_accept": true,
+      "all_historical_members_retained": true,
+      "case": "active and historical result context and index anchors",
+      "expected_accept": true,
+      "reason": null
+    },
+    {
+      "actual_accept": false,
+      "all_historical_members_retained": false,
+      "case": "only historical result cannot substitute for active",
+      "expected_accept": false,
+      "reason": "exact active top-level result/index/context anchors missing"
+    },
+    {
+      "actual_accept": false,
+      "all_historical_members_retained": false,
+      "case": "wrapped upload root cannot replace exact top-level",
+      "expected_accept": false,
+      "reason": "exact active top-level result/index/context anchors missing"
+    },
+    {
+      "actual_accept": false,
+      "all_historical_members_retained": false,
+      "case": "duplicate active root rejected",
+      "expected_accept": false,
+      "reason": "duplicate ZIP path"
+    },
+    {
+      "actual_accept": false,
+      "all_historical_members_retained": false,
+      "case": "active result symlink rejected",
+      "expected_accept": false,
+      "reason": "ZIP symlink"
+    },
+    {
+      "actual_accept": false,
+      "all_historical_members_retained": false,
+      "case": "historical symlink rejected rather than ignored",
+      "expected_accept": false,
+      "reason": "ZIP symlink"
+    },
+    {
+      "actual_accept": false,
+      "all_historical_members_retained": false,
+      "case": "missing active context rejected",
+      "expected_accept": false,
+      "reason": "exact active top-level result/index/context anchors missing"
+    },
+    {
+      "actual_accept": false,
+      "all_historical_members_retained": false,
+      "case": "missing active index rejected",
+      "expected_accept": false,
+      "reason": "exact active top-level result/index/context anchors missing"
+    },
+    {
+      "actual_accept": false,
+      "all_historical_members_retained": false,
+      "case": "unsafe historical path rejected",
+      "expected_accept": false,
+      "reason": "unsafe archive member"
+    },
+    {
+      "actual_accept": false,
+      "all_historical_members_retained": false,
+      "case": "extra unindexed historical member rejected",
+      "expected_accept": false,
+      "reason": "full file-index closure differs"
+    },
+    {
+      "actual_accept": false,
+      "all_historical_members_retained": false,
+      "case": "extra unindexed ordinary member rejected",
+      "expected_accept": false,
+      "reason": "full file-index closure differs"
+    },
+    {
+      "actual_accept": false,
+      "all_historical_members_retained": false,
+      "case": "duplicate index entry rejected",
+      "expected_accept": false,
+      "reason": "full file-index closure differs"
+    }
+  ],
+  "historical_index_verification_unchanged": true,
+  "lean_executed": false,
+  "network_used": false,
+  "passed": 12,
+  "reader_sha256": "807d477d2f6554d0bdc3da3a963873e570b26dc29ff64533a9a03f53fd97adfc",
+  "schema": "e107-v2-active-archive-anchor-fixtures-v1",
+  "test_sha256": "34e2a6e724b4e772bd0802cd555c2cac8c039ee4831aa682971a2f0386cf808c"
+}
