@@ -1,13 +1,31 @@
-# Original E1052 packet736 — native gate pending
+# Original E1052 packet 736 — native gate pending
 
 Session `sess-20261214-0607-026b`; atomic claim `e484f74ef691599648283cd64ad4d6520896d086`.
 
-Scope: exact original ordinary table index640, base19853, exponent53 and preserved packed certificate from immutable61fa3e91347285df3e135ed9ecc204f34b9a0f56. Only packet736 is owned here. Original Witeg/d425/324f/ced9/f2f3 and segmentation7a76 credit is retained.
+## Exact scope
 
-The generator produces untrusted literal full cursors for933actions,30fuel32segments and31boundaries ending at([],0). Generated32Leanmodules must prove every full transition, then the original position/test/search closure. Independent review/ExpectedTypes736.lean repeats all3literaltypes andoriginalcertificate withnoaddedpremises.
+This packet owns only the original ordinary cell at table index 640, base 19853, exponent 53: packet 736. Its unchanged certificate and three original theorem statements come from commit `61fa3e91347285df3e135ed9ecc204f34b9a0f56`, file `lemmas/E1052H3Ced9/remaining/CellOrdinary19853.lean`, blob `db1ea806ca9eb0a092a57842a5d474560df53565`.
 
-The canonical verifier is byte-identical to accepted7a76.verify.py. Its fresh gate has36modules,53namedaxiomreports and75commands: strict --trust=0 -j1 -DElab.async=false -DwarningAsError=true -M3500 compilation, empty ordinary diagnostic streams, separate native target replay, and standard-only axioms. It rehashes exact sources/runtime beforeandafter, recordsargv/cwd/UTC/exits andsamples/enforcesRSS3500MiB/300secondspercommand. This is target replay, not --fresh fullimportreplay. No Mathlib is imported.
+The required conclusions are the exact original table position, original packed test equal to true, and `(searchMode 19853 53 .ordinary).unresolved = 0`. The independent `review/ExpectedTypes736.lean` spells out all three literal types, including the entire certificate, with no additional premises. Original Witeg/d425/324f/ced9/f2f3 contributions and 7a76's segmentation method retain their attribution.
 
-LocalexecutorOFFLINE preventedcollecting any proof result. A hosted packet installs exact official4.33.1 Init-onlyruntime2531files632148520bytes; manifest5910e1969f7c8ee8b3755437d6d9f015ed9461c06b76ee95cb8477b6f35f62f0. Fullarchiveandexecutables are authenticatedbeforeuse. Sourcegeneration remainsuntrusted untilthenativegate.
+## Construction and verification
 
-Hostedpublisher firstcommits only exact session-ownedcandidates usingcurrent-claimchecks,pull--rebase,nonforcedpush,andfetch. Source-manifestbuilder comparesall36modules+originaltargetinput withtheactualcandidatecommit. Nativepass/fail archivesandrawreceipts are thenpreservedwithoutchangingownershiporclaimingPROVED. Root independentreview mustclose/release thescope. No wholeH3,registeredroot,stockchecker,upstreamPR,merge,orleaderboardcredit isclaimed.
+The untrusted generator preserves every pending state, depth, rational field and residual instruction code. The fixed certificate has 933 encoded actions; the planned decomposition uses 30 fuel-32 segments and 31 complete boundaries, finishing only at `([], 0)`. The generated Lean files must prove each exact transition before composing the original test and semantic closure.
+
+The canonical verifier is byte-identical to the accepted 7a76 verifier. The complete gate comprises 36 modules, 53 named axiom reports and 75 commands. Source compilation uses `--trust=0 -j1 -DElab.async=false -DwarningAsError=true -M3500`, requires empty ordinary diagnostic streams, and is followed by a separate native target replay. The gate permits only `propext`, `Classical.choice` and `Quot.sound`; it binds the exact source/runtime bytes before and after execution and preserves command arguments, environment, working directory, UTC timestamps, exits, raw streams and sampled resource use. Limits remain 3500 MiB RSS and 300 seconds per command. Target replay is used; this is not a fresh replay of every imported module. No Mathlib module is imported.
+
+## Exact runtime and failed attempt
+
+The Lean 4.33.1 compiler and checker are authenticated against the official release archive. The restored runtime uses the exact accepted row-607 manifest: SHA-256 `58c5e235efa0908e5a04b8d14a8cbdfc308ad8fb8f4ef733ac08eee0b91be99a`, 3811 entries, 654979736 regular-file bytes and nine symlinks.
+
+Run [49232943975](https://github.com/tharunekam/math-work/actions/runs/49232943975) failed during its first dependency compilation because the earlier reduced runtime omitted Init IR signature companions. Its complete archive and actual error streams are preserved. The original Lean inputs, certificate, verifier and resource limits were not changed to conceal that failure. Commit `115c70428c16f34586348a56d528a282508babb5` restores the byte-exact accepted runtime; corrected run [49236366783](https://github.com/tharunekam/math-work/actions/runs/49236366783) is pending at this checkpoint.
+
+## Publication and independent authentication
+
+The hosted publisher first commits only this session's generated candidates, checks the current claim, pulls with rebase before each nonforced push, and fetches immediately afterward. The source manifest binds all 36 modules and the original target input to the resulting immutable candidate commit. The publisher preserves complete passing or failing evidence without marking the scope proved.
+
+The separate `authentication/authenticate.py` is a standard-library archive reader. Its independently reviewed checks cover the exact executed workflow and scripts, source and Git bindings, raw command records, native object headers, literal theorem contracts and named axiom reports. It does not execute archived programs or rerun Lean. Its companion `lean-module.cpp` is the pinned official serializer source used to interpret native object headers. A successful authenticated native run is still required before the scope can be marked proved and released.
+
+Local execution recovered on December 14 after the initial outage. Native Git reads work; its push command has no credential. Coordinator writes therefore use the authorized GitHub connector with a fresh expected-head update and immediate readback, after native pull/rebase. No peer proof or ownership is replaced.
+
+This packet does not assert completion of all 922 cells, the full H3 obligation, the registered problem, a stock-checker verdict, an upstream PR, a merge or leaderboard credit.
