@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0605-46fb",
+  "kind": "FULL_D2_IN_MEMORY_RECEIPT_REVIEW",
+  "status": "REVIEW_AND_HISTORICAL_PARITY_PASSED",
+  "adapter": {
+    "path": "verification/erdos128/session-46fb/independent/compact14-bulk/memory_evidence.py",
+    "bytes": 6546,
+    "git_blob": "d591da4581f19c03f62ca2cab490b64270bafe04",
+    "sha256": "d6e826ab468c26e4405e91ca510aa2a47a126ff62de3870661a726ac88f4db01"
+  },
+  "wrapper": {
+    "path": "verification/erdos128/session-46fb/independent/compact14-bulk/authenticate_shard_receipt.py",
+    "bytes": 8173,
+    "git_blob": "e7a6b14dba6e5c8793c986f867ad8586628122cf",
+    "sha256": "de9a6444278aaff1baeb259918f910b545a36eb2c348df6efd73584567dc5f9f"
+  },
+  "historical_parity": {
+    "path": "verification/erdos128/session-46fb/independent/compact14-bulk/memory-evidence-checks.json",
+    "git_blob": "362d2e8ae316618c080079ce0b94b5888ab05492",
+    "sha256": "87cad2dedd6ece13c881c6abdcf66ea046a6997be50b1c741a6f446da1ddf2b5",
+    "artifact_id": 16732317579,
+    "original_zip_sha256": "2a011e73612dafcea3a9f731b35f3badac33e10eda87814c198710a9d16b667f",
+    "members": 383,
+    "raw_commands": 98,
+    "Lean_source_snapshots": 16,
+    "named_axiom_reports": 47,
+    "official_environment_authenticated": true
+  },
+  "parity_checks": [
+    "changed_binding_rejected",
+    "383_member_coverage",
+    "98_raw_commands",
+    "actual_official_environment_authenticated",
+    "16_Lean_sources_and_source_gates",
+    "47_position_bound_raw_axiom_reports",
+    "ordinary_Path_binding",
+    "real_harness_path_unchanged",
+    "functions_restored_after_success",
+    "traversal_rejected",
+    "duplicate_rejected",
+    "symlink_rejected",
+    "file_parent_rejected",
+    "noncanonical_rejected",
+    "directory_mode_on_file_rejected",
+    "functions_restored_after_exception"
+  ],
+  "final_control_root": "/workspace/scratch/6742f7bf4cd6/runtime-audit-full-run-49250059132/control/verification/erdos128/session-46fb/shards/full-d2",
+  "control_root_fix": {
+    "issue": "Earlier draft control directory did not contain the frozen source/request.json and source/commit-payload.txt.",
+    "resolution": "Use the complete immutable control copy; actual unchanged B.validate_plan execution passed for the exact full plan, 24 shards and source f51b76cd5094565d00a3b5bfe40149cb6cbe7d4c.",
+    "source_request_present": true,
+    "source_commit_payload_present": true,
+    "validated_plan_sha256": "ba1646ba52be9932e228d96f3fbf904af268d1d9c1cb90b33037f8cb4a9d38d4",
+    "bundles_sha256": "b1034ccbf2466137631ea1c4acaed8597551f25dcf1551c033a034966c28270b"
+  },
+  "independent_reviews": [
+    {
+      "reviewer": "/root/runtime_audit",
+      "result": "No blocker in exact adapter semantics; confirmed final wrapper differs from the reviewed version only by the complete control root."
+    },
+    {
+      "reviewer": "/root/audit_swarm",
+      "result": "No blocker in exact adapter/wrapper path, member inventory, scoped reader restoration or unchanged verifier semantics."
+    }
+  ],
+  "scope": {
+    "evidence_extracted_to_disk": false,
+    "production_authentication_functions_changed": false,
+    "production_sources_requests_changed": false,
+    "loaded_review_code_and_configs_pinned": true,
+    "extra_memory_adapter_pinned_before_import": true,
+    "raw_receipts_may_be_preserved_before_job_completion": true,
+    "authentication_requires_observed_job_completed_successfully": true,
+    "object_body_downloaded": false,
+    "object_body_reauthentication_deferred_to_same_run_assembly": true,
+    "new_Lean_execution": false,
+    "full_D2_donor_proved": false,
+    "registered_stock_verdict": null
+  }
+}
