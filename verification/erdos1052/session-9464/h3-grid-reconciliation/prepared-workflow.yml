@@ -1,0 +1,46 @@
+name: Authenticate original H3 partial grid evidence (9464)
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths: ['.github/workflows/e1052-h3-audit-9464.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: e1052-h3-audit-9464
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: control
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/session-9464/h3-grid-reconciliation
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: historical
+          ref: 8bb9f8242ea40b4aad37bc471d86e4b1268202b0
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/session-f2f3/h3-grid/resource-batch
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: inputs
+          ref: 61fa3e91347285df3e135ed9ecc204f34b9a0f56
+          persist-credentials: false
+          sparse-checkout: lemmas/E1052H3Ced9/remaining
+      - name: Authenticate original artifacts with the unchanged collector
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -u control/verification/erdos1052/session-9464/h3-grid-reconciliation/audit.py
+      - name: Preserve original ZIPs, complete receipts and audit outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-grid-audit-9464-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 90
