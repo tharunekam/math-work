@@ -1,6 +1,7 @@
 import Mathlib
 
 open scoped BigOperators
+open Module Cardinal Set Submodule
 
 namespace Erdos552
 
@@ -47,8 +48,7 @@ theorem degree_commutator_impure_row (s l : ℝ) (hs : 2 ≤ s)
     nlinarith [mul_nonneg (sub_nonneg.mpr hl)
       (show 0 ≤ s-l-1 by linarith)]
   have he : l*(1-l/s)=l*(s-l)/s := by
-    field_simp
-    ring
+    field_simp <;> ring
   rw [he, le_div_iff₀ hs0]
   linarith
 
