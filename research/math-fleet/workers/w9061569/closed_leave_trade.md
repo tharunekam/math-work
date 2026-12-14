@@ -38,3 +38,13 @@ If t=|S intersect V*| and m=max_C |S intersect C|, then sum_C c_C^2<=tm, so (t^2
 This is an Nd-scale stable obstruction for partitions mixing a positive fraction of inequivalent typical vertices, including at tau=0. It is NOT a universal Nd-scale error for every low-rank approximation: the near-twin partition itself (exceptions singleton) has I=o(Nd), but may have order N classes. Indeed the earlier G27 partition-residual inequality I/(Nd)>=6 tau^2-o(1) for partitions into o(N) cells implies, if tau>0, the new near-twin partition must have Omega(N) cells (otherwise pass to a subsequence). No new claim on that previous inequality's proof.
 
 Neither a regular-case exclusion nor the root follows. In particular low-incidence witnesses whose low rows have many distinct classes are not ruled out, and the trade proof does not establish any positive universal lower bound on tau. The new result is the robust pairwise rigidity and its conditional leading-order partition impurity cost. No comprehensive external novelty claim.
+
+## Large near-twin class mass (using the earlier G27 projector debit)
+
+Continue at nearest-band saturation. Let m_d be ANY integer threshold tending to infinity. Select only the typical low-degree near-twin classes C with |C|>=m_d; let q_d be their total vertex fraction in the original N vertices. Project orthogonally onto their normalized indicators (and onto nothing else), calling this projection E. Its rank is at most N/m_d=o(N). For each such class,
+  ||L 1_C||^2/|C| = sum_{v in C} ell_v - (1/(2|C|)) sum_{v,w in C} |L(v) symmetric_difference L(w)|
+                   = |C|(d+o(d)).
+The uniform typical row sizes and within-class diameter justify summing these estimates, even for a varying collection of classes. Consequently tr(E L^2)/(Nd)=q_d+o(1).
+By (5),(6) of partition_residual_capture.md, applied to this arbitrary projection (using the global inequality (4) in that note at saturation, not requiring a full partition), every convergent subsequence obeys
+  lim q_d + lim tr((I-E) C_L)/(Nd) + 6 tau^2 <= 1/2.
+The cube term is nonnegative since C_L is positive semidefinite. In particular limsup q_d <= 1/2-6 tau^2 whenever tau converges. At least 6 tau^2 of the total vertex mass must therefore lie in typical low-degree near-twin classes of size <m_d, in the liminf sense. For example tau>=1/5 forces at least 24% of all vertices (48% of the limiting low-degree population) into such small classes. This strengthens the mere count of classes and remains a conditional result; tau=0 does not force positive small-class mass. No new spectral lemma is being asserted beyond the cited earlier G27 theorem.
