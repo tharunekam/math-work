@@ -1,0 +1,5 @@
+import CompactTrace9a73
+
+def main : IO Unit :=
+  E1052Row707CompactTrace9a73.run 0x1eb7bbbebbaebea00ebad1e8fa375f51fd477d68faea306bdbf7bf7bf7bf553bdbfbdeaed7ab7fd56dd07efad075b44dfbfea3febda837efad7b6003407576b7aed1d1d6bed1bb7575dac7ebadfeffaeadd5bfeaed077afab4004efabed46dec01e37d47d7ffabd01bae8ebeaebd75ebd63ed75b5f5d76bbaf5bd5fdfedbbdf7aeef7edf7bdefbfd5a3d1badfb6fab5b39 32 27 0
+    (some []) none
