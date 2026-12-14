@@ -3,7 +3,7 @@
   "enabled": true,
   "mode": "SOURCE_CLEAN",
   "session": "sess-20261214-0558-5a57",
-  "source_commit": "7cae310ff6a6073f93ae9a8d9f078aaa240ee1b7",
+  "source_commit": "36a545961473a2ea6411429deccce58acc5893db",
   "upstream_commit": "c73ac2880df97f53198524ada47b44565d33a98e",
   "runtime": {
     "repository": "google-deepmind/formal-conjectures",
@@ -34,15 +34,15 @@
     ],
     "source_cap_bytes": 524288
   },
-  "method": "All mapped canonical and bespoke sources are rebuilt once in a fresh output root. This SOURCE_CLEAN method supersedes the maps' artifact-reuse execution preconditions for this run only; original subgroup stock checks and artifact-authentication scopes remain separate. No peer native objects or stock-result claims are reused. One explicit owned proof-body-only compatibility copy replaces canonical module OMAReductions.R_Erdos107_erdos_107_R1_H1_R1; its original canonical bytes and exact reversible one-line proof repair are recorded. Compiler flags, source caps, fresh kernel checks, literal target types and axiom policy are unchanged.",
+  "method": "All mapped canonical and bespoke sources are rebuilt once in a fresh output root. This SOURCE_CLEAN method supersedes the maps' artifact-reuse execution preconditions for this run only; original subgroup stock checks and artifact-authentication scopes remain separate. No peer native objects or stock-result claims are reused. One explicit owned proof-body-only compatibility copy replaces canonical module OMAReductions.R_Erdos107_erdos_107_R1_H1_R1; its original canonical bytes and exact reversible one-line proof repair are recorded. Compiler flags, source caps, fresh kernel checks, literal target types and axiom policy are unchanged. A second explicit owned copy replaces canonical module OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1 by removing only the compiler-reported unused Bool.xor_assoc argument; the full strict policy remains unchanged.",
   "quadrant": 4,
   "scope": "e107_fourth_quadrant_integration_5a57",
   "theorem": "E107Quadrant4_5a57.closed",
   "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H4",
   "workflow_path": ".github/workflows/e107-quadrant4-5a57.yml",
   "source_map": {
-    "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v3/quadrant4-source-map.json",
-    "git_blob": "6c0e2c7f027edb4557bcd04b9c3af5731ce74be0",
+    "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v4/quadrant4-source-map.json",
+    "git_blob": "06c64e7ad6fe4653fe80a408a1a2fb452452698c",
     "location": "Integration controls commit; source_checkpoint independently pins every mapped Lean source"
   },
   "modules": [
@@ -107,14 +107,50 @@
     },
     {
       "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1",
-      "repository": "lefttosolve2/open-math-agents",
-      "source_path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean",
-      "bytes": 4329,
-      "sha256": "0f94eeef819abc52c4085866637f0e34c836a8eb46424d6ccb59f0cb30043b97",
-      "git_blob": "16c2bcc3ecd538d426874ee92389e00bd2869336",
+      "repository": "tharunekam/math-work",
+      "source_path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1.lean",
+      "bytes": 4314,
+      "sha256": "f0bdc950c05b3c1c24ea71c6cb017c45b3ff3b29c2a38611b2c63683a3158590",
+      "git_blob": "50181a17ca2b801ffd3bef773c6ce1eafa32bf29",
       "imports": [
         "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1"
-      ]
+      ],
+      "canonical_source_derivation": {
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1",
+        "scope": "owned proof-body-only second canonical compatibility copy",
+        "original": {
+          "repository": "lefttosolve2/open-math-agents",
+          "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+          "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean",
+          "bytes": 4329,
+          "sha256": "0f94eeef819abc52c4085866637f0e34c836a8eb46424d6ccb59f0cb30043b97",
+          "git_blob": "16c2bcc3ecd538d426874ee92389e00bd2869336"
+        },
+        "derived": {
+          "repository": "tharunekam/math-work",
+          "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1.lean",
+          "bytes": 4314,
+          "sha256": "f0bdc950c05b3c1c24ea71c6cb017c45b3ff3b29c2a38611b2c63683a3158590",
+          "git_blob": "50181a17ca2b801ffd3bef773c6ce1eafa32bf29"
+        },
+        "change": {
+          "line": 31,
+          "before": "  simp only [Bool.xor_assoc,Bool.xor_left_comm,Bool.xor_comm]",
+          "after": "  simp only [Bool.xor_left_comm,Bool.xor_comm]",
+          "removed_text": "Bool.xor_assoc,",
+          "changed_lines": [
+            31
+          ],
+          "exact_inverse_restores_original_bytes": true
+        },
+        "metadata": {
+          "repository": "tharunekam/math-work",
+          "path": "verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility-h2.json",
+          "git_blob": "70851a740cf5c39d8095f1a2da875374f48e2079"
+        },
+        "strict_policy_unchanged": true,
+        "source_checkpoint": "36a545961473a2ea6411429deccce58acc5893db"
+      }
     },
     {
       "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1",
@@ -338,41 +374,79 @@
       "E107Quadrant4_5a57.closed"
     ]
   },
-  "canonical_compatibility": {
-    "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1",
-    "scope": "owned proof-body-only compatibility copy for source-clean integration",
-    "original": {
-      "repository": "lefttosolve2/open-math-agents",
-      "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
-      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.lean",
-      "bytes": 31046,
-      "sha256": "e3f0fb62214386ba1339b9d2c7e11250580438383b1db44544fb6856f4bc526b",
-      "git_blob": "b629ceeeb32fd83794cc09c9fc7c662c962f6c58"
+  "canonical_compatibility": [
+    {
+      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1",
+      "scope": "owned proof-body-only compatibility copy for source-clean integration",
+      "original": {
+        "repository": "lefttosolve2/open-math-agents",
+        "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+        "path": "reductions/Erdos107.erdos_107.R1.H1.R1.lean",
+        "bytes": 31046,
+        "sha256": "e3f0fb62214386ba1339b9d2c7e11250580438383b1db44544fb6856f4bc526b",
+        "git_blob": "b629ceeeb32fd83794cc09c9fc7c662c962f6c58"
+      },
+      "derived": {
+        "repository": "tharunekam/math-work",
+        "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1.lean",
+        "bytes": 31042,
+        "sha256": "c266fc71a1fb0ad41df22d3cbbf0d93d0f1a0c11227386678eba784cd15d500e",
+        "git_blob": "a111e207cb9128fe355e83d803b4b190c0b5250e"
+      },
+      "change": {
+        "line": 302,
+        "before": "    simpa only [coe_empty,convexHull_empty,Set.mem_empty_iff_false] using inHull",
+        "after": "    simp only [coe_empty,convexHull_empty,Set.mem_empty_iff_false] at inHull",
+        "changed_lines": [
+          302
+        ],
+        "line_count_before": 682,
+        "line_count_after": 682,
+        "inverse_restores_exact_original_utf8_bytes": true
+      },
+      "metadata": {
+        "repository": "tharunekam/math-work",
+        "path": "verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility.json",
+        "git_blob": "b575464b9bda1c04b4084a6d45ca28133147a937"
+      },
+      "strict_policy_unchanged": true,
+      "source_checkpoint": "7cae310ff6a6073f93ae9a8d9f078aaa240ee1b7"
     },
-    "derived": {
-      "repository": "tharunekam/math-work",
-      "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1.lean",
-      "bytes": 31042,
-      "sha256": "c266fc71a1fb0ad41df22d3cbbf0d93d0f1a0c11227386678eba784cd15d500e",
-      "git_blob": "a111e207cb9128fe355e83d803b4b190c0b5250e"
-    },
-    "change": {
-      "line": 302,
-      "before": "    simpa only [coe_empty,convexHull_empty,Set.mem_empty_iff_false] using inHull",
-      "after": "    simp only [coe_empty,convexHull_empty,Set.mem_empty_iff_false] at inHull",
-      "changed_lines": [
-        302
-      ],
-      "line_count_before": 682,
-      "line_count_after": 682,
-      "inverse_restores_exact_original_utf8_bytes": true
-    },
-    "metadata": {
-      "repository": "tharunekam/math-work",
-      "path": "verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility.json",
-      "git_blob": "b575464b9bda1c04b4084a6d45ca28133147a937"
-    },
-    "strict_policy_unchanged": true,
-    "source_checkpoint": "7cae310ff6a6073f93ae9a8d9f078aaa240ee1b7"
-  }
+    {
+      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1",
+      "scope": "owned proof-body-only second canonical compatibility copy",
+      "original": {
+        "repository": "lefttosolve2/open-math-agents",
+        "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+        "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean",
+        "bytes": 4329,
+        "sha256": "0f94eeef819abc52c4085866637f0e34c836a8eb46424d6ccb59f0cb30043b97",
+        "git_blob": "16c2bcc3ecd538d426874ee92389e00bd2869336"
+      },
+      "derived": {
+        "repository": "tharunekam/math-work",
+        "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1.lean",
+        "bytes": 4314,
+        "sha256": "f0bdc950c05b3c1c24ea71c6cb017c45b3ff3b29c2a38611b2c63683a3158590",
+        "git_blob": "50181a17ca2b801ffd3bef773c6ce1eafa32bf29"
+      },
+      "change": {
+        "line": 31,
+        "before": "  simp only [Bool.xor_assoc,Bool.xor_left_comm,Bool.xor_comm]",
+        "after": "  simp only [Bool.xor_left_comm,Bool.xor_comm]",
+        "removed_text": "Bool.xor_assoc,",
+        "changed_lines": [
+          31
+        ],
+        "exact_inverse_restores_original_bytes": true
+      },
+      "metadata": {
+        "repository": "tharunekam/math-work",
+        "path": "verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility-h2.json",
+        "git_blob": "70851a740cf5c39d8095f1a2da875374f48e2079"
+      },
+      "strict_policy_unchanged": true,
+      "source_checkpoint": "36a545961473a2ea6411429deccce58acc5893db"
+    }
+  ]
 }
