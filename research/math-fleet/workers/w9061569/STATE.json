@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "G26 same designated run_id live at registry revision 6824, checkpoint 61ae290fa2022596fabbb3088e46ae83f949fc53, expiry 2026-12-14T02:28:29.904838Z, worker base 842b830148b858f4ccfefb838b16f56d3a3ba5a4. Guarded integration then stock planner renewal.",
+  "coordination": "G26 designated run_id live at registry revision 6831; checkpoint eff682ca30566a9c1fb3f2b1d2c4a13f8e80077b, expiry 2026-12-14T03:26:23.394142Z. Worker base 1e04bb38c26eba1996c62f2f92a620f617cb0dde. Guarded integration then stock planner renewal.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4605,6 +4605,21 @@
       "audit_source_commit": "78e2eb584c16039317e6d9c659b477e9551c9f94",
       "audit_result_commit": "19ad3e5ec42a6ed2a4f6203a3ac5aaadacda5115",
       "scope": "Wider regime E1<=21/100 forces at least 1/4 nonintegral roots, all integer degree sequences and every fixed offset. Consequently asymptotically integral spectra cannot attain this regime. No unconditional improvement of unsigned universal bound or root proof."
+    },
+    "g26_two_integer_norm": {
+      "proof": "65563976d2fc4615c5ce9364598ba19a698fa69d",
+      "proof_path": "research/math-fleet/workers/w9061569/two_integer_norm.md",
+      "lean_source": "c464c5e81b292b620809b9866814a1719ef5aa6a",
+      "checker_run": 49201156164,
+      "checker_job": 151358802242,
+      "source_blob": "5a5d68211377679c3ba47b6db37a2fa6409282b3",
+      "source_sha256": "696af3db4d78d55f7c86e0ffeafc119de3796cc015963c24111baea5f2fbc9c9",
+      "accepted_declarations": 8,
+      "receipts_commit": "2a4f380bd46adf2411d355d8f21fd7cfaea7edb0",
+      "receipts_path": "research/math-fleet/workers/w9061569/verification/g26/two-integer-norm-and-g16-receipts.json",
+      "audit_source_commit": "c28fb98d900165c2276124211fc0460c9924b7d2",
+      "audit_result_commit": "9fba0b84fec20cee80fc95f296fbf480e4914af0",
+      "scope": "Actual graph fixed-offset spectral conjugacy: for arbitrary irreducible characteristic factor degrees, two-integer norms give exact finite one-sign nonlinear excess budget (3-4c)M+[1-theta+4(1-u)^2]L_theta minus vanishing normalized error, including omitted irrational principal correction. Joint energy charging proves >=1/3 mixed-sign-factor roots (>=8.2% of the whole spectrum on each sign) if E1<=26/125; >=23.3% if E1<=21/100. No root proof. Full analytic graph transfer remains mathematical."
     }
   },
   "results": [
@@ -4658,7 +4673,8 @@
     "G26 covariance visibility: row-bounded nonnegative matrix action on bounded continuous tests forces (I-B)DB=0 and transpose, hence the weak covariance B commutes with D and is an orthogonal projection. Visible ratios obey the quantized covariance cap; invisible negative ratios >=-1. Shift-three equality is a uniform simplex law with exceptional adjacency squares/d in {1/2,3/2}; shift-two residue0 r=4 fully visible. Seven additional kernel-accepted finite auxiliaries; 15 new and 10 historical declarations verified this run.",
     "G26 localized-spectrum and finite quotient: all invisible nonzero exceptional odd moments are nonnegative by nonnegative polylogarithmic compression; a sole invisible mode at shift-three r=R+1 must be positive. Limiting visible lattice support is finite and sqrt(2)-separated, produces a weighted integer/nonnegative square-root quotient with actual leave-neighbor concentration. Equality simplex also forces centered adjacency class counts to o(sqrt(d)) in normalized L2. Abstract next-rank 29-class control at residue0 survives. Eight new kernel-accepted auxiliaries, ten historical revalidated.",
     "Actual induced odd traces constrain signed projection overlap; |z|<=sqrt((8/3)pS)+(S+V)/m. |z|>=1/4 forces E1>=0.21628. Near-optimal E1<=0.208 forces |z|<=0.036, each adjacency sign has >=17.9% high f and >=18.8% low f; >=34.1% nonintegral roots total and >=9.8% of entire spectrum nonintegral of each sign uniformly in integer degrees. Full root open; analytic transfer not end-to-end Lean.",
-    "Wider regime E1<=21/100 forces at least 1/4 nonintegral roots, all integer degree sequences and every fixed offset. Consequently asymptotically integral spectra cannot attain this regime. No unconditional improvement of unsigned universal bound or root proof."
+    "Wider regime E1<=21/100 forces at least 1/4 nonintegral roots, all integer degree sequences and every fixed offset. Consequently asymptotically integral spectra cannot attain this regime. No unconditional improvement of unsigned universal bound or root proof.",
+    "Actual graph fixed-offset spectral conjugacy: for arbitrary irreducible characteristic factor degrees, two-integer norms give exact finite one-sign nonlinear excess budget (3-4c)M+[1-theta+4(1-u)^2]L_theta minus vanishing normalized error, including omitted irrational principal correction. Joint energy charging proves >=1/3 mixed-sign-factor roots (>=8.2% of the whole spectrum on each sign) if E1<=26/125; >=23.3% if E1<=21/100. No root proof. Full analytic graph transfer remains mathematical."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -5170,9 +5186,18 @@
       "source_sha256": "d4b0742052c5d836a233a9fbdcf1cfdd33a2ff75526272b7532b9cba589cba4c",
       "receipt": "verification/g25/signed-fifth-and-original-receipts.json",
       "original_ten_revalidated": true
+    },
+    "g26_two_integer_norm": {
+      "status": "success first attempt",
+      "declarations": 8,
+      "run": 49201156164,
+      "job": 151358802242,
+      "source_blob": "5a5d68211377679c3ba47b6db37a2fa6409282b3",
+      "source_sha256": "696af3db4d78d55f7c86e0ffeafc119de3796cc015963c24111baea5f2fbc9c9",
+      "original_ten_revalidated": true
     }
   },
-  "next_action": "Use signed spectral-band mass and integer-gap obstructions to study irreducible integer characteristic-polynomial factors and further actual induced mixed moments. Seek unrestricted minimum-degree contradiction beyond conditional low-energy and integral-spectrum families; preserve all verified earlier work.",
+  "next_action": "Retain the raw one-sign energy bound and jointly optimize with integer nearest-magnitude mass, clipped trace/defect and the degree-mean square slack. Seek stronger unrestricted graph incidence and the universal forbidden-order theorem; no prize filing for partial results.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5482,21 +5507,18 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Unrestricted fixed-offset graph spectra: prior E1>=2591/12500 retained. New signed clipped-trace and sign-specific spectral-band obstructions; >=34.1% nonintegrality in E1<=26/125 regime and >=25% in E1<=21/100 regime. Root open.",
+  "current_scope": "Actual graph fixed-offset spectral conjugacy: for arbitrary irreducible characteristic factor degrees, two-integer norms give exact finite one-sign nonlinear excess budget (3-4c)M+[1-theta+4(1-u)^2]L_theta minus vanishing normalized error, including omitted irrational principal correction. Joint energy charging proves >=1/3 mixed-sign-factor roots (>=8.2% of the whole spectrum on each sign) if E1<=26/125; >=23.3% if E1<=21/100. No root proof. Full analytic graph transfer remains mathematical.",
   "most_recent_pinned_check": {
-    "run": 49194490667,
-    "job": 151337132364,
-    "module": "SignedIntegerGap.lean",
-    "source_blob": "018fb644c982470234b68c1ccb0711b00392d6a4",
-    "source_sha256": "1754d0098ac662119b72b1ae4ed7dc683f52beea4f95be79fbd3c49029b42ca6",
-    "declarations": 7,
-    "exit_code": 0,
+    "run": 49201156164,
+    "job": 151358802242,
+    "accepted_declarations": 8,
+    "original_ten_revalidated": true,
     "pins": "Lean 4.33.1, formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53, mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
-    "archive": "research/math-fleet/workers/w9061569/verification/g26/signed-integer-gap-receipt.json"
+    "archive": "research/math-fleet/workers/w9061569/verification/g26/two-integer-norm-and-g16-receipts.json"
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
-    "root": "Public page open; canonical proofs/Erdos552.erdos_552.parts.ii.lean returns 404.",
+    "root": "Public page open and canonical proofs/Erdos552.erdos_552.parts.ii.lean returned 404.",
     "w103_pr328": {
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
@@ -5505,7 +5527,7 @@
       "receipt": 36646,
       "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
       "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
-      "credit": "tharunekam",
+      "credit": "tharunekam (existing attribution)",
       "canonical_match": true
     },
     "h3_1052": {
@@ -5513,18 +5535,17 @@
       "replacement_receipt": 50306,
       "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
-      "credit": "Cameron-Lyons",
+      "credit": "Cameron-Lyons (existing replacement attribution)",
       "canonical_match": true
     },
     "descendant_59224": {
       "landing": "9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
       "blob": "756fbf60b77412f8c7f06880bc99f839bb5edef1",
-      "credit": "tharunekam",
-      "canonical_match": "Previously verified; current canonical read HTTP 429; immutable landing metadata reconfirmed",
-      "public_site_credit_confirmed": "Public page explicitly records @tharunekam, 2026-12-09, Lean checked, signed certificate and receipt 59224."
+      "credit": "tharunekam (existing attribution)",
+      "canonical_match": true
     },
-    "w121": "47718911940 compile failure, archive success; 47718378237 compile success. Read-only, no lease claim or patch reintegration.",
-    "limitations": "Signed submission API unavailable; no duplicate submission. Independent parallel helper tools unavailable. No prize filing for partial graph theorems."
+    "w121": "47718911940 compile failure, archive success; 47718378237 compile success. Read-only; no lease or patch reintegration.",
+    "limitations": "Signed submissions and pending API inaccessible; no duplicates. No independent agent helper launcher. Full root still open."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -6032,6 +6053,11 @@
       "accepted": 7,
       "run": 49194490667,
       "receipt": "research/math-fleet/workers/w9061569/verification/g26/signed-integer-gap-receipt.json"
+    },
+    "g26_two_integer_norm": {
+      "accepted": 8,
+      "run": 49201156164,
+      "receipt": "research/math-fleet/workers/w9061569/verification/g26/two-integer-norm-and-g16-receipts.json"
     }
   },
   "lean": {},
@@ -6961,6 +6987,24 @@
       "source_sha256": "8b5fa9342f39cd87e311257d4e85fd9085201c68c15d3678a75709f2815abdf9",
       "result_sha256": "7e014645602be983ab11c79e854116476aa7d819fa03c8de023d834671cae60a",
       "repeat_identical": true
+    },
+    "g26_two_integer_norm": {
+      "graphs": 95,
+      "irregular": 90,
+      "same_sign_graphs": 5,
+      "graph_budget_checks": 26,
+      "graph_low_debit_checks": 5,
+      "synthetic_polynomials": 256,
+      "synthetic_budget_checks": 512,
+      "synthetic_low_debit_checks": 136,
+      "norm_evaluations": 544,
+      "principal_correction_checks": 25,
+      "source_blob": "597930c1c0ea640720169754281afdc9798da1bc",
+      "result_blob": "96329f51327fcb043ac7ac1abc93c73600576593",
+      "source_sha256": "45873a7a9093b24efd4b93e1adbef94bd90e53212b7de1a0760fc8f6b0f8d678",
+      "result_sha256": "ecdef0d0d164f7445b96f3e515a95044e98abfe9a2508b5869e049e153982b07",
+      "repeat_byte_identical": true,
+      "immutable_source_output_match": true
     }
   },
   "computational_audits": {
