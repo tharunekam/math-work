@@ -727,3 +727,38 @@ theorem angular_charge_floor {n k D eta J S C M R a s u gamma : ℝ}
   nlinarith only [hn,hupper,hSC,hCM,hM]
 
 end W57.BoundaryNormalMeasure
+
+
+/-! Scalar interfaces for BOUNDARY-ANGULAR-QUANTIZATION.md.
+The support distribution, Wirtinger and circle integration steps remain
+written mathematical arguments, not consequences of this scalar section. -/
+namespace W57.BoundaryAngularQuantization
+
+/-- Exact cancellation for the mean-zero primitive in the norm estimate.
+All norm symbols here stand for squared L2 norms, and inner is the cross term. -/
+theorem primitive_norm_cancellation {prim centered deriv inner combined : ℝ}
+    (hp : prim ≤ centered) (hc : 0 ≤ centered)
+    (hi : inner = -centered)
+    (hs : combined = prim+deriv+2*inner) :
+    combined ≤ deriv := by
+  linarith
+
+/-- The normalized angular error has cube j^2 / D, not j^2 / D^2. -/
+theorem normalized_angular_cube {u j D : ℝ}
+    (hD : 0 < D) (hu : u^3 = (j*D)^2) :
+    D*(u/D)^3 = j^2 := by
+  field_simp
+  nlinarith only [hu]
+
+/-- Optimize the scalar tent inequality at r=c/(2*j).
+The distance integral and analytic error are e and w. -/
+theorem tent_quantization {c j r e w : ℝ}
+    (hj : 0 < j) (hr : 2*j*r = c)
+    (h : r*c-j*r^2/2 ≤ e+w) :
+    3*c^2 ≤ 8*j*(e+w) := by
+  have h1 := mul_le_mul_of_nonneg_left h (show 0 ≤ 8*j by positivity)
+  have h2 := congrArg (fun x : ℝ => x^2) hr
+  have h3 := congrArg (fun x : ℝ => 4*c*x) hr
+  nlinarith only [h1,h2,h3]
+
+end W57.BoundaryAngularQuantization
