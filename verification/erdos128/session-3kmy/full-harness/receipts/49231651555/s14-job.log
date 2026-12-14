@@ -1,0 +1,406 @@
+﻿2026-12-14T07:00:58.2566079Z Current runner version: '2.338.2'
+2026-12-14T07:00:58.2592707Z ##[group]Runner Image Provisioner
+2026-12-14T07:00:58.2593664Z Hosted Compute Agent
+2026-12-14T07:00:58.2594274Z Version: 20261111.635
+2026-12-14T07:00:58.2595057Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T07:00:58.2595808Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T07:00:58.2596530Z Worker ID: {94ea30f8-245a-4b85-8c0d-53c0a06111b0}
+2026-12-14T07:00:58.2597267Z Region: westus3
+2026-12-14T07:00:58.2597819Z Cloud: Azure
+2026-12-14T07:00:58.2598435Z ##[endgroup]
+2026-12-14T07:00:58.2599947Z ##[group]Operating System
+2026-12-14T07:00:58.2600982Z Ubuntu
+2026-12-14T07:00:58.2601682Z 24.04.5
+2026-12-14T07:00:58.2602211Z LTS
+2026-12-14T07:00:58.2602863Z ##[endgroup]
+2026-12-14T07:00:58.2603422Z ##[group]Runner Image
+2026-12-14T07:00:58.2604235Z Image: ubuntu-24.04
+2026-12-14T07:00:58.2604884Z Version: 20261129.29.1
+2026-12-14T07:00:58.2606131Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-14T07:00:58.2607820Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-14T07:00:58.2608777Z ##[endgroup]
+2026-12-14T07:00:58.2610007Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T07:00:58.2612458Z Actions: read
+2026-12-14T07:00:58.2613253Z Contents: read
+2026-12-14T07:00:58.2613839Z Metadata: read
+2026-12-14T07:00:58.2614432Z ##[endgroup]
+2026-12-14T07:00:58.2616642Z Secret source: Actions
+2026-12-14T07:00:58.2617771Z Cache mode: write
+2026-12-14T07:00:58.2618546Z Prepare workflow directory
+2026-12-14T07:00:58.3082860Z Prepare all required actions
+2026-12-14T07:00:58.3152426Z Getting action download info
+2026-12-14T07:00:58.7283056Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-14T07:00:58.8873120Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-14T07:00:59.1162240Z Complete job name: workers (s14)
+2026-12-14T07:00:59.2127407Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-14T07:00:59.2128596Z with:
+2026-12-14T07:00:59.2129073Z   path: control
+2026-12-14T07:00:59.2129602Z   persist-credentials: false
+2026-12-14T07:00:59.2130150Z   fetch-depth: 1
+2026-12-14T07:00:59.2130791Z   filter: blob:none
+2026-12-14T07:00:59.2131646Z   sparse-checkout: verification/erdos128/session-3kmy/full-harness
+2026-12-14T07:00:59.2132628Z   repository: tharunekam/math-work
+2026-12-14T07:00:59.2136596Z   token: ***
+2026-12-14T07:00:59.2137068Z   ssh-strict: true
+2026-12-14T07:00:59.2137557Z   ssh-user: git
+2026-12-14T07:00:59.2138018Z   clean: true
+2026-12-14T07:00:59.2138511Z   sparse-checkout-cone-mode: true
+2026-12-14T07:00:59.2139065Z   fetch-tags: false
+2026-12-14T07:00:59.2139556Z   show-progress: true
+2026-12-14T07:00:59.2140025Z   lfs: false
+2026-12-14T07:00:59.2140458Z   submodules: false
+2026-12-14T07:00:59.2141134Z   set-safe-directory: true
+2026-12-14T07:00:59.2141746Z   allow-unsafe-pr-checkout: false
+2026-12-14T07:00:59.2142826Z env:
+2026-12-14T07:00:59.2143318Z   LEAN_NUM_THREADS: 1
+2026-12-14T07:00:59.2143826Z ##[endgroup]
+2026-12-14T07:00:59.5320064Z Syncing repository: tharunekam/math-work
+2026-12-14T07:00:59.5322558Z ##[group]Getting Git version info
+2026-12-14T07:00:59.5323419Z Working directory is '/home/runner/work/math-work/math-work/control'
+2026-12-14T07:00:59.5324575Z [command]/usr/bin/git version
+2026-12-14T07:00:59.5433494Z git version 2.56.1
+2026-12-14T07:00:59.5466914Z ##[endgroup]
+2026-12-14T07:00:59.5486785Z Temporarily overriding HOME='/home/runner/work/_temp/b2e99e99-5df2-434e-bd53-08d8d9e5a22b' before making global git config changes
+2026-12-14T07:00:59.5488936Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T07:00:59.5494417Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/control
+2026-12-14T07:00:59.5556835Z ##[group]Initializing the repository
+2026-12-14T07:00:59.5562907Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/control
+2026-12-14T07:00:59.5693863Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T07:00:59.5695290Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T07:00:59.5696698Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T07:00:59.5697592Z hint: call:
+2026-12-14T07:00:59.5698033Z hint:
+2026-12-14T07:00:59.5698619Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T07:00:59.5699492Z hint:
+2026-12-14T07:00:59.5700361Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T07:00:59.5701708Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T07:00:59.5702662Z hint:
+2026-12-14T07:00:59.5703525Z hint: 	git branch -m <name>
+2026-12-14T07:00:59.5704501Z hint:
+2026-12-14T07:00:59.5705729Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T07:00:59.5707406Z Initialized empty Git repository in /home/runner/work/math-work/math-work/control/.git/
+2026-12-14T07:00:59.5716724Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-14T07:00:59.5772510Z ##[endgroup]
+2026-12-14T07:00:59.5777685Z ##[group]Disabling automatic garbage collection
+2026-12-14T07:00:59.5779092Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T07:00:59.5811088Z ##[endgroup]
+2026-12-14T07:00:59.5812797Z ##[group]Setting up auth
+2026-12-14T07:00:59.5818761Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T07:00:59.5855069Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T07:00:59.6262407Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T07:00:59.6297474Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T07:00:59.6535280Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T07:00:59.6574320Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T07:00:59.6810847Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T07:00:59.6851254Z ##[endgroup]
+2026-12-14T07:00:59.6852219Z ##[group]Fetching the repository
+2026-12-14T07:00:59.6865158Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +dbdedb38ca46050c47af0f498299481322cf409d:refs/remotes/origin/swarm/problem-Erdos128.erdos_128
+2026-12-14T07:01:00.2961402Z From https://github.com/tharunekam/math-work
+2026-12-14T07:01:00.2964293Z  * [new ref]         dbdedb38ca46050c47af0f498299481322cf409d -> origin/swarm/problem-Erdos128.erdos_128
+2026-12-14T07:01:00.2968565Z ##[endgroup]
+2026-12-14T07:01:00.2969766Z ##[group]Determining the checkout info
+2026-12-14T07:01:00.2971567Z ##[endgroup]
+2026-12-14T07:01:00.2973160Z ##[group]Setting up sparse checkout
+2026-12-14T07:01:00.2974822Z [command]/usr/bin/git sparse-checkout set verification/erdos128/session-3kmy/full-harness
+2026-12-14T07:01:00.3036969Z ##[endgroup]
+2026-12-14T07:01:00.3039068Z ##[group]Checking out the ref
+2026-12-14T07:01:00.3043127Z [command]/usr/bin/git checkout --progress --force -B swarm/problem-Erdos128.erdos_128 refs/remotes/origin/swarm/problem-Erdos128.erdos_128
+2026-12-14T07:01:00.8355950Z Switched to a new branch 'swarm/problem-Erdos128.erdos_128'
+2026-12-14T07:01:00.8361701Z branch 'swarm/problem-Erdos128.erdos_128' set up to track 'origin/swarm/problem-Erdos128.erdos_128'.
+2026-12-14T07:01:00.8371346Z ##[endgroup]
+2026-12-14T07:01:00.8427156Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T07:01:00.8455348Z dbdedb38ca46050c47af0f498299481322cf409d
+2026-12-14T07:01:00.8465389Z ##[group]Removing auth
+2026-12-14T07:01:00.8470299Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T07:01:00.8503359Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T07:01:00.8768639Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T07:01:00.8801108Z http.https://github.com/.extraheader
+2026-12-14T07:01:00.8811975Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T07:01:00.8846126Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T07:01:00.9103939Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T07:01:00.9138377Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T07:01:00.9389686Z ##[endgroup]
+2026-12-14T07:01:00.9632689Z ##[group]Run git -C control fetch --filter=blob:none --depth=1 --no-tags origin '8cbc80c8f6b7676fbbe01acf25c084308f2f43d1'
+2026-12-14T07:01:00.9633623Z [36;1mgit -C control fetch --filter=blob:none --depth=1 --no-tags origin '8cbc80c8f6b7676fbbe01acf25c084308f2f43d1'[0m
+2026-12-14T07:01:00.9682066Z shell: /usr/bin/bash -e {0}
+2026-12-14T07:01:00.9682384Z env:
+2026-12-14T07:01:00.9682596Z   LEAN_NUM_THREADS: 1
+2026-12-14T07:01:00.9682833Z ##[endgroup]
+2026-12-14T07:01:01.5509373Z From https://github.com/tharunekam/math-work
+2026-12-14T07:01:01.5510299Z  * branch            8cbc80c8f6b7676fbbe01acf25c084308f2f43d1 -> FETCH_HEAD
+2026-12-14T07:01:01.5562103Z ##[group]Run python3 -I control/verification/erdos128/session-3kmy/full-harness/freeze.py --repository control --source-commit 8cbc80c8f6b7676fbbe01acf25c084308f2f43d1 --output control/verification/erdos128/session-3kmy/full-harness/requests/full.json --active-output control/verification/erdos128/session-3kmy/full-harness/active.draft.json
+2026-12-14T07:01:01.5564642Z [36;1mpython3 -I control/verification/erdos128/session-3kmy/full-harness/freeze.py --repository control --source-commit 8cbc80c8f6b7676fbbe01acf25c084308f2f43d1 --output control/verification/erdos128/session-3kmy/full-harness/requests/full.json --active-output control/verification/erdos128/session-3kmy/full-harness/active.draft.json[0m
+2026-12-14T07:01:01.5608909Z shell: /usr/bin/bash -e {0}
+2026-12-14T07:01:01.5609180Z env:
+2026-12-14T07:01:01.5609374Z   LEAN_NUM_THREADS: 1
+2026-12-14T07:01:01.5609609Z ##[endgroup]
+2026-12-14T07:01:38.1925762Z {"fresh_deferred_compiles": 247, "fresh_final_compiles": 103, "named_axiom_targets": 24, "request_sha256": "c8f819a3dab5b647f23297835bd9fa48bc5f58ccd445cb3d5622fe09c2e0a531", "source_commit": "8cbc80c8f6b7676fbbe01acf25c084308f2f43d1", "unique_checked_modules": 2248, "unique_reused_numerical_kernels": 1890, "workers": 16}
+2026-12-14T07:01:38.2058681Z ##[group]Run cp control/verification/erdos128/session-3kmy/full-harness/active.draft.json control/verification/erdos128/session-3kmy/full-harness/active.json
+2026-12-14T07:01:38.2060785Z [36;1mcp control/verification/erdos128/session-3kmy/full-harness/active.draft.json control/verification/erdos128/session-3kmy/full-harness/active.json[0m
+2026-12-14T07:01:38.2101578Z shell: /usr/bin/bash -e {0}
+2026-12-14T07:01:38.2101830Z env:
+2026-12-14T07:01:38.2102022Z   LEAN_NUM_THREADS: 1
+2026-12-14T07:01:38.2102249Z ##[endgroup]
+2026-12-14T07:01:38.2202577Z ##[group]Run python3 -I control/verification/erdos128/session-3kmy/full-harness/bind.py --repository control
+2026-12-14T07:01:38.2203559Z [36;1mpython3 -I control/verification/erdos128/session-3kmy/full-harness/bind.py --repository control[0m
+2026-12-14T07:01:38.2239513Z shell: /usr/bin/bash -e {0}
+2026-12-14T07:01:38.2239784Z env:
+2026-12-14T07:01:38.2239975Z   LEAN_NUM_THREADS: 1
+2026-12-14T07:01:38.2240205Z ##[endgroup]
+2026-12-14T07:01:38.2707763Z {"request": "verification/erdos128/session-3kmy/full-harness/requests/full.json", "request_sha256": "c8f819a3dab5b647f23297835bd9fa48bc5f58ccd445cb3d5622fe09c2e0a531", "source_commit": "8cbc80c8f6b7676fbbe01acf25c084308f2f43d1"}
+2026-12-14T07:01:38.2812362Z ##[group]Run python3 -I control/verification/erdos128/session-3kmy/full-harness/prepare.py --bootstrap --toolchain-dir "$RUNNER_TEMP/e128-full-toolchain" --formal-dir "$RUNNER_TEMP/e128-full-formal" --output "$GITHUB_WORKSPACE/e128-full-environment"
+2026-12-14T07:01:38.2814157Z [36;1mpython3 -I control/verification/erdos128/session-3kmy/full-harness/prepare.py --bootstrap --toolchain-dir "$RUNNER_TEMP/e128-full-toolchain" --formal-dir "$RUNNER_TEMP/e128-full-formal" --output "$GITHUB_WORKSPACE/e128-full-environment"[0m
+2026-12-14T07:01:38.2854587Z shell: /usr/bin/bash -e {0}
+2026-12-14T07:01:38.2854844Z env:
+2026-12-14T07:01:38.2855038Z   LEAN_NUM_THREADS: 1
+2026-12-14T07:01:38.2855261Z ##[endgroup]
+2026-12-14T07:01:39.9964444Z download-lean: exit=0 seconds=1.667778
+2026-12-14T07:01:46.0777872Z extract-lean: exit=0 seconds=5.277488
+2026-12-14T07:01:46.1255225Z formal-init: exit=0 seconds=0.01589
+2026-12-14T07:01:46.1311566Z formal-remote: exit=0 seconds=0.003745
+2026-12-14T07:01:46.9770647Z formal-fetch: exit=0 seconds=0.815437
+2026-12-14T07:01:47.2796164Z formal-checkout: exit=0 seconds=0.264461
+2026-12-14T07:01:47.5301697Z compiler-version: exit=0 seconds=0.064221
+2026-12-14T07:01:47.5746287Z formal-commit: exit=0 seconds=0.003991
+2026-12-14T07:03:22.8588435Z mathlib-cache: exit=0 seconds=95.282735
+2026-12-14T07:03:22.8633956Z package-mathlib: exit=0 seconds=0.003907
+2026-12-14T07:03:22.8677778Z package-plausible: exit=0 seconds=0.003711
+2026-12-14T07:03:22.8721916Z package-LeanSearchClient: exit=0 seconds=0.003678
+2026-12-14T07:03:22.8765452Z package-importGraph: exit=0 seconds=0.003617
+2026-12-14T07:03:22.8808854Z package-proofwidgets: exit=0 seconds=0.003629
+2026-12-14T07:03:22.8853428Z package-aesop: exit=0 seconds=0.003621
+2026-12-14T07:03:22.8896940Z package-Qq: exit=0 seconds=0.003591
+2026-12-14T07:03:22.8940341Z package-batteries: exit=0 seconds=0.003601
+2026-12-14T07:03:22.8984296Z package-Cli: exit=0 seconds=0.00358
+2026-12-14T07:03:23.7650370Z lake-path: exit=0 seconds=0.865526
+2026-12-14T07:03:23.7856196Z ##[group]Run python3 -I control/verification/erdos128/session-3kmy/full-harness/run.py --repository control --request 'control/verification/erdos128/session-3kmy/full-harness/requests/full.json' --runtime e128-full-environment/runtime.json --role 's14' --output e128-full-proof
+2026-12-14T07:03:23.7858233Z [36;1mpython3 -I control/verification/erdos128/session-3kmy/full-harness/run.py --repository control --request 'control/verification/erdos128/session-3kmy/full-harness/requests/full.json' --runtime e128-full-environment/runtime.json --role 's14' --output e128-full-proof[0m
+2026-12-14T07:03:23.7899727Z shell: /usr/bin/bash -e {0}
+2026-12-14T07:03:23.7899989Z env:
+2026-12-14T07:03:23.7900185Z   LEAN_NUM_THREADS: 1
+2026-12-14T07:03:23.7903095Z   GH_TOKEN: ***
+2026-12-14T07:03:23.7903328Z ##[endgroup]
+2026-12-14T07:03:23.9384019Z compiler-version: exit=0 seconds=0.06412
+2026-12-14T07:03:23.9424698Z host-commit: exit=0 seconds=0.003624
+2026-12-14T07:03:23.9465698Z source-commit: exit=0 seconds=0.003566
+2026-12-14T07:03:23.9506392Z source-tree: exit=0 seconds=0.003552
+2026-12-14T07:03:23.9547470Z source-000: exit=0 seconds=0.003539
+2026-12-14T07:03:23.9609313Z source-001: exit=0 seconds=0.003537
+2026-12-14T07:03:23.9659647Z source-002: exit=0 seconds=0.003536
+2026-12-14T07:03:23.9708179Z source-003: exit=0 seconds=0.003517
+2026-12-14T07:03:23.9771625Z source-004: exit=0 seconds=0.003553
+2026-12-14T07:03:23.9822515Z source-005: exit=0 seconds=0.003508
+2026-12-14T07:03:23.9875690Z source-006: exit=0 seconds=0.003507
+2026-12-14T07:03:23.9930019Z source-007: exit=0 seconds=0.003516
+2026-12-14T07:03:23.9991537Z source-008: exit=0 seconds=0.003534
+2026-12-14T07:03:24.0048505Z source-009: exit=0 seconds=0.003506
+2026-12-14T07:03:24.0106944Z source-010: exit=0 seconds=0.003503
+2026-12-14T07:03:24.0167725Z source-011: exit=0 seconds=0.003514
+2026-12-14T07:03:24.0224959Z source-012: exit=0 seconds=0.003505
+2026-12-14T07:03:24.0278882Z source-013: exit=0 seconds=0.00351
+2026-12-14T07:03:24.0339005Z source-014: exit=0 seconds=0.003524
+2026-12-14T07:03:24.0477531Z source-015: exit=0 seconds=0.003564
+2026-12-14T07:03:24.0541872Z source-016: exit=0 seconds=0.003556
+2026-12-14T07:03:24.0687183Z source-017: exit=0 seconds=0.003545
+2026-12-14T07:03:24.0735192Z source-018: exit=0 seconds=0.003559
+2026-12-14T07:03:24.0933413Z source-019: exit=0 seconds=0.003744
+2026-12-14T07:03:24.1213202Z source-020: exit=0 seconds=0.007762
+2026-12-14T07:03:24.1421184Z source-021: exit=0 seconds=0.007807
+2026-12-14T07:03:24.1570075Z source-022: exit=0 seconds=0.003785
+2026-12-14T07:03:24.1647491Z source-023: exit=0 seconds=0.003708
+2026-12-14T07:03:24.1851618Z source-024: exit=0 seconds=0.007665
+2026-12-14T07:03:24.2062448Z source-025: exit=0 seconds=0.00771
+2026-12-14T07:03:24.2264043Z source-026: exit=0 seconds=0.007681
+2026-12-14T07:03:24.2467826Z source-027: exit=0 seconds=0.007695
+2026-12-14T07:03:24.2628763Z source-028: exit=0 seconds=0.003606
+2026-12-14T07:03:24.2694473Z source-029: exit=0 seconds=0.0036
+2026-12-14T07:03:24.2748302Z source-030: exit=0 seconds=0.003581
+2026-12-14T07:03:24.2911655Z source-031: exit=0 seconds=0.003582
+2026-12-14T07:03:24.3114359Z source-032: exit=0 seconds=0.007624
+2026-12-14T07:03:24.3321140Z source-033: exit=0 seconds=0.007796
+2026-12-14T07:03:24.3526897Z source-034: exit=0 seconds=0.007714
+2026-12-14T07:03:24.3687480Z source-035: exit=0 seconds=0.003613
+2026-12-14T07:03:24.3817505Z source-036: exit=0 seconds=0.003604
+2026-12-14T07:03:24.3875317Z source-037: exit=0 seconds=0.003553
+2026-12-14T07:03:24.4192358Z source-038: exit=0 seconds=0.00792
+2026-12-14T07:03:24.4469981Z source-039: exit=0 seconds=0.007748
+2026-12-14T07:03:24.4633073Z source-040: exit=0 seconds=0.003599
+2026-12-14T07:03:24.4795651Z source-041: exit=0 seconds=0.003652
+2026-12-14T07:03:24.4869461Z source-042: exit=0 seconds=0.003601
+2026-12-14T07:03:24.4922349Z source-043: exit=0 seconds=0.003563
+2026-12-14T07:03:24.5086740Z source-044: exit=0 seconds=0.003609
+2026-12-14T07:03:24.5292855Z source-045: exit=0 seconds=0.007634
+2026-12-14T07:03:24.5428488Z source-046: exit=0 seconds=0.00375
+2026-12-14T07:03:24.5491298Z source-047: exit=0 seconds=0.003641
+2026-12-14T07:03:24.5741066Z source-048: exit=0 seconds=0.007719
+2026-12-14T07:03:24.5808365Z source-049: exit=0 seconds=0.003609
+2026-12-14T07:03:24.5862319Z source-050: exit=0 seconds=0.003567
+2026-12-14T07:03:24.5961058Z source-051: exit=0 seconds=0.003604
+2026-12-14T07:03:24.6014292Z source-052: exit=0 seconds=0.003546
+2026-12-14T07:03:24.6079198Z source-053: exit=0 seconds=0.003589
+2026-12-14T07:03:24.6133046Z source-054: exit=0 seconds=0.003542
+2026-12-14T07:03:24.6194865Z source-055: exit=0 seconds=0.003547
+2026-12-14T07:03:24.6262569Z source-056: exit=0 seconds=0.003531
+2026-12-14T07:03:24.6332739Z source-057: exit=0 seconds=0.003604
+2026-12-14T07:03:24.6398638Z source-058: exit=0 seconds=0.003543
+2026-12-14T07:03:24.6475209Z source-059: exit=0 seconds=0.003521
+2026-12-14T07:03:24.6536003Z source-060: exit=0 seconds=0.003488
+2026-12-14T07:03:24.6605706Z source-061: exit=0 seconds=0.003526
+2026-12-14T07:03:24.6701232Z source-062: exit=0 seconds=0.003544
+2026-12-14T07:03:24.6772631Z source-063: exit=0 seconds=0.003542
+2026-12-14T07:03:24.6836692Z source-064: exit=0 seconds=0.003511
+2026-12-14T07:03:24.6898825Z source-065: exit=0 seconds=0.003551
+2026-12-14T07:03:24.6956341Z source-066: exit=0 seconds=0.003487
+2026-12-14T07:03:24.7022456Z source-067: exit=0 seconds=0.003522
+2026-12-14T07:03:24.7080921Z source-068: exit=0 seconds=0.003578
+2026-12-14T07:03:24.7136493Z source-069: exit=0 seconds=0.003521
+2026-12-14T07:03:24.7192066Z source-070: exit=0 seconds=0.003554
+2026-12-14T07:03:24.7256630Z source-071: exit=0 seconds=0.003536
+2026-12-14T07:03:24.7312524Z source-072: exit=0 seconds=0.003561
+2026-12-14T07:03:24.7368046Z source-073: exit=0 seconds=0.003492
+2026-12-14T07:03:24.7470764Z source-074: exit=0 seconds=0.00758
+2026-12-14T07:03:24.7585033Z source-075: exit=0 seconds=0.007628
+2026-12-14T07:03:24.7695353Z source-076: exit=0 seconds=0.007603
+2026-12-14T07:03:24.7772647Z source-077: exit=0 seconds=0.003554
+2026-12-14T07:03:24.7828951Z source-078: exit=0 seconds=0.003506
+2026-12-14T07:03:24.7932879Z source-079: exit=0 seconds=0.007586
+2026-12-14T07:03:24.8008368Z source-080: exit=0 seconds=0.003551
+2026-12-14T07:03:24.8066221Z source-081: exit=0 seconds=0.003535
+2026-12-14T07:03:24.8123986Z source-082: exit=0 seconds=0.003566
+2026-12-14T07:04:30.9769148Z kernel-common-Interpolation: exit=0 seconds=7.632256
+2026-12-14T07:04:38.0115969Z kernel-common-Midpoint: exit=0 seconds=7.030408
+2026-12-14T07:04:45.4974139Z kernel-common-TenPacket: exit=0 seconds=7.48175
+2026-12-14T07:04:52.9818020Z kernel-common-TenMeaning: exit=0 seconds=7.480277
+2026-12-14T07:05:00.0157024Z kernel-common-TenCover: exit=0 seconds=7.028748
+2026-12-14T07:05:07.0513983Z kernel-common-TenSymmetry: exit=0 seconds=7.031276
+2026-12-14T07:05:14.4373825Z kernel-common-TenSigned: exit=0 seconds=7.381582
+2026-12-14T07:05:21.6730365Z kernel-common-TenCones: exit=0 seconds=7.231206
+2026-12-14T07:05:26.7536172Z compile-Root262: exit=0 seconds=5.075511
+2026-12-14T07:05:34.3874628Z kernel-Root262: exit=0 seconds=7.630944
+2026-12-14T07:05:39.1174349Z compile-Root276: exit=0 seconds=4.725273
+2026-12-14T07:05:46.1997987Z kernel-Root276: exit=0 seconds=7.079716
+2026-12-14T07:05:51.0296439Z compile-Root280: exit=0 seconds=4.824795
+2026-12-14T07:05:58.2614725Z kernel-Root280: exit=0 seconds=7.229108
+2026-12-14T07:06:05.4975949Z compile-Root552: exit=1 seconds=7.230978
+2026-12-14T07:06:07.3708914Z RuntimeError: compile-Root552 failed; see original byte streams
+2026-12-14T07:06:07.3888126Z ##[error]Process completed with exit code 1.
+2026-12-14T07:06:07.3940964Z ##[group]Run python3 - <<'PY'
+2026-12-14T07:06:07.3941319Z [36;1mpython3 - <<'PY'[0m
+2026-12-14T07:06:07.3941575Z [36;1mfrom pathlib import Path[0m
+2026-12-14T07:06:07.3941840Z [36;1mimport json[0m
+2026-12-14T07:06:07.3942083Z [36;1mroot = Path('e128-full-proof')[0m
+2026-12-14T07:06:07.3942378Z [36;1mverdict = root / 'verdict.json'[0m
+2026-12-14T07:06:07.3942663Z [36;1mif verdict.is_file():[0m
+2026-12-14T07:06:07.3942953Z [36;1m    data = json.loads(verdict.read_bytes())[0m
+2026-12-14T07:06:07.3943368Z [36;1m    print('Proof verdict:', data.get('status'), data.get('error', ''))[0m
+2026-12-14T07:06:07.3943768Z [36;1mcommands = root / 'commands.json'[0m
+2026-12-14T07:06:07.3944053Z [36;1mif commands.is_file():[0m
+2026-12-14T07:06:07.3944363Z [36;1m    for record in json.loads(commands.read_bytes()):[0m
+2026-12-14T07:06:07.3944740Z [36;1m        label = record.get('label', '')[0m
+2026-12-14T07:06:07.3945470Z [36;1m        if (label.startswith(('compile-', 'kernel-')) or label == 'named-axioms') and (record.get('exit_code') != 0 or record.get('timed_out')):[0m
+2026-12-14T07:06:07.3946211Z [36;1m            print('FAILED LEAN COMMAND:', label, 'exit=', record.get('exit_code'))[0m
+2026-12-14T07:06:07.3946648Z [36;1m            for stream in ('stdout', 'stderr'):[0m
+2026-12-14T07:06:07.3946978Z [36;1m                name = record[stream]['path'][0m
+2026-12-14T07:06:07.3947292Z [36;1m                if Path(name).name != name:[0m
+2026-12-14T07:06:07.3947637Z [36;1m                    raise ValueError('Non-flat diagnostic path')[0m
+2026-12-14T07:06:07.3948000Z [36;1m                raw = (root / name).read_bytes()[0m
+2026-12-14T07:06:07.3948308Z [36;1m                print(stream + ':')[0m
+2026-12-14T07:06:07.3948665Z [36;1m                print(raw.decode('utf-8', errors='replace')[:100000])[0m
+2026-12-14T07:06:07.3949200Z [36;1m                if len(raw) > 100000:[0m
+2026-12-14T07:06:07.3949686Z [36;1m                    print('Diagnostic display truncated; original bytes remain in the receipt artifact.')[0m
+2026-12-14T07:06:07.3950152Z [36;1mPY[0m
+2026-12-14T07:06:07.4068734Z shell: /usr/bin/bash -e {0}
+2026-12-14T07:06:07.4068991Z env:
+2026-12-14T07:06:07.4069186Z   LEAN_NUM_THREADS: 1
+2026-12-14T07:06:07.4069405Z ##[endgroup]
+2026-12-14T07:06:07.4603988Z Proof verdict: failed RuntimeError: compile-Root552 failed; see original byte streams
+2026-12-14T07:06:07.4604686Z FAILED LEAN COMMAND: compile-Root552 exit= 1
+2026-12-14T07:06:07.4605029Z stdout:
+2026-12-14T07:06:07.4605419Z Root552.lean:38:50: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-14T07:06:07.4605804Z 
+2026-12-14T07:06:07.4606077Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-14T07:06:07.4606688Z Root552.lean:62:50: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-14T07:06:07.4607084Z 
+2026-12-14T07:06:07.4607358Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-14T07:06:07.4607960Z Root552.lean:66:50: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-14T07:06:07.4608293Z 
+2026-12-14T07:06:07.4608551Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-14T07:06:07.4609138Z Root552.lean:94:50: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-14T07:06:07.4609475Z 
+2026-12-14T07:06:07.4609725Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-14T07:06:07.4610095Z 
+2026-12-14T07:06:07.4610178Z stderr:
+2026-12-14T07:06:07.4610295Z 
+2026-12-14T07:06:07.4683694Z ##[group]Run python3 -I control/verification/erdos128/session-3kmy/full-harness/bundle.py --evidence e128-full-proof --environment e128-full-environment --role 's14' --output e128-full-bundle
+2026-12-14T07:06:07.4685110Z [36;1mpython3 -I control/verification/erdos128/session-3kmy/full-harness/bundle.py --evidence e128-full-proof --environment e128-full-environment --role 's14' --output e128-full-bundle[0m
+2026-12-14T07:06:07.4725753Z shell: /usr/bin/bash -e {0}
+2026-12-14T07:06:07.4726015Z env:
+2026-12-14T07:06:07.4726204Z   LEAN_NUM_THREADS: 1
+2026-12-14T07:06:07.4726424Z ##[endgroup]
+2026-12-14T07:06:08.2426336Z {"objects_packaged": false, "receipt_archive_bytes": 2080942, "role": "s14", "status": "failed"}
+2026-12-14T07:06:08.2577668Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-14T07:06:08.2578087Z with:
+2026-12-14T07:06:08.2578322Z   name: e1283kmy-full-receipt-s14-49231651555-1
+2026-12-14T07:06:08.2578630Z   path: e128-full-bundle/receipt
+2026-12-14T07:06:08.2578884Z   if-no-files-found: warn
+2026-12-14T07:06:08.2579112Z   retention-days: 90
+2026-12-14T07:06:08.2579329Z   compression-level: 6
+2026-12-14T07:06:08.2579548Z   overwrite: false
+2026-12-14T07:06:08.2579789Z   include-hidden-files: false
+2026-12-14T07:06:08.2580019Z env:
+2026-12-14T07:06:08.2580201Z   LEAN_NUM_THREADS: 1
+2026-12-14T07:06:08.2580406Z ##[endgroup]
+2026-12-14T07:06:08.4521434Z (node:3895) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T07:06:08.4522591Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T07:06:08.4573129Z With the provided path, there will be 2 files uploaded
+2026-12-14T07:06:08.4578464Z Artifact name is valid!
+2026-12-14T07:06:08.4579017Z Root directory input is valid!
+2026-12-14T07:06:08.8118077Z Beginning upload of artifact content to blob storage
+2026-12-14T07:06:08.9116956Z (node:3895) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T07:06:09.4793151Z Uploaded bytes 2076481
+2026-12-14T07:06:09.5378706Z Finished uploading artifact content to blob storage!
+2026-12-14T07:06:09.5380002Z SHA256 digest of uploaded artifact zip is 4773ec0b9be7abfd1b772247baf0a6f72393c51e804a4858e5839a1d71fac182
+2026-12-14T07:06:09.5382816Z Finalizing artifact upload
+2026-12-14T07:06:09.8991176Z Artifact e1283kmy-full-receipt-s14-49231651555-1.zip successfully finalized. Artifact ID 16724723351
+2026-12-14T07:06:09.8993707Z Artifact e1283kmy-full-receipt-s14-49231651555-1 has been successfully uploaded! Final size is 2076481 bytes. Artifact ID is 16724723351
+2026-12-14T07:06:09.8995105Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/49231651555/artifacts/16724723351
+2026-12-14T07:06:09.9169897Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-14T07:06:09.9170330Z with:
+2026-12-14T07:06:09.9170849Z   name: e1283kmy-full-summary-s14-49231651555-1
+2026-12-14T07:06:09.9171177Z   path: e128-full-bundle/summary.json
+2026-12-14T07:06:09.9171452Z   if-no-files-found: warn
+2026-12-14T07:06:09.9171714Z   retention-days: 90
+2026-12-14T07:06:09.9171937Z   compression-level: 6
+2026-12-14T07:06:09.9172158Z   overwrite: false
+2026-12-14T07:06:09.9172380Z   include-hidden-files: false
+2026-12-14T07:06:09.9172624Z env:
+2026-12-14T07:06:09.9172812Z   LEAN_NUM_THREADS: 1
+2026-12-14T07:06:09.9173023Z ##[endgroup]
+2026-12-14T07:06:10.0913505Z (node:3908) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T07:06:10.0914839Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T07:06:10.0968449Z With the provided path, there will be 1 file uploaded
+2026-12-14T07:06:10.0974679Z Artifact name is valid!
+2026-12-14T07:06:10.0975417Z Root directory input is valid!
+2026-12-14T07:06:10.4504838Z Beginning upload of artifact content to blob storage
+2026-12-14T07:06:10.4690744Z (node:3908) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T07:06:10.6686476Z Uploaded bytes 791
+2026-12-14T07:06:10.7273870Z Finished uploading artifact content to blob storage!
+2026-12-14T07:06:10.7274953Z SHA256 digest of uploaded artifact zip is 38cef94fc6014a5162374d5717a0ac47260cc4cf0e2983b1e7f104b20d220615
+2026-12-14T07:06:10.7276102Z Finalizing artifact upload
+2026-12-14T07:06:11.1034359Z Artifact e1283kmy-full-summary-s14-49231651555-1.zip successfully finalized. Artifact ID 16726115136
+2026-12-14T07:06:11.1035732Z Artifact e1283kmy-full-summary-s14-49231651555-1 has been successfully uploaded! Final size is 791 bytes. Artifact ID is 16726115136
+2026-12-14T07:06:11.1042437Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/49231651555/artifacts/16726115136
+2026-12-14T07:06:11.1288235Z Post job cleanup.
+2026-12-14T07:06:11.2156712Z [command]/usr/bin/git version
+2026-12-14T07:06:11.2197612Z git version 2.56.1
+2026-12-14T07:06:11.2237824Z Temporarily overriding HOME='/home/runner/work/_temp/127f6cf9-06a4-4a54-9d72-087c6b516953' before making global git config changes
+2026-12-14T07:06:11.2239306Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T07:06:11.2244177Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/control
+2026-12-14T07:06:11.2284557Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T07:06:11.2320151Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T07:06:11.2644847Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T07:06:11.2678052Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T07:06:11.2927986Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T07:06:11.2960779Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T07:06:11.3395756Z Cleaning up orphan processes
+2026-12-14T07:06:11.3807649Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

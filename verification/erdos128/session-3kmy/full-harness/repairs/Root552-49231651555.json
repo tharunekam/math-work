@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0602-3kmy",
+  "observed_at_utc": "2026-12-14 07:12:23 UTC",
+  "status": "PATCHED_PENDING_STRICT_REPLAY",
+  "source_run": {
+    "run_id": 49231651555,
+    "attempt": 1,
+    "event_commit": "dbdedb38ca46050c47af0f498299481322cf409d",
+    "source_commit": "8cbc80c8f6b7676fbbe01acf25c084308f2f43d1",
+    "job_id": 151456738245,
+    "worker": "s14"
+  },
+  "diagnostic": {
+    "module": "Root552",
+    "command_label": "compile-Root552",
+    "exit_code": 1,
+    "locations": [
+      {
+        "line": 38,
+        "column": 50
+      },
+      {
+        "line": 62,
+        "column": 50
+      },
+      {
+        "line": 66,
+        "column": 50
+      },
+      {
+        "line": 94,
+        "column": 50
+      }
+    ],
+    "reason": "unnecessarySeqFocus: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+  },
+  "original": {
+    "bytes": 7635,
+    "git_blob": "c2fac4f8ed7ae7672ee9f6dc395aea4fdcc3c8f7",
+    "sha256": "47b5025027201a5052be5764cc9608a916ce37bf266c88c78bfa716676139439"
+  },
+  "replacement": {
+    "module": "Root552",
+    "path": "lemmas/E128Session3kmy/Deferred/Root552.lean",
+    "bytes": 7627,
+    "sha256": "4e66f9eee8cea391b052a319ecae7bce686698b7a67e62c6ca20b627e8d2fab9",
+    "git_blob": "157a44660857db9f2b71bed1f2ec5929fc7c5752"
+  },
+  "exact_edit": {
+    "old": "] <;> ring",
+    "new": "]\n  ring",
+    "count": 4,
+    "inverse_reproduces_original": true
+  },
+  "preserved": [
+    "all declarations and theorem signatures",
+    "all certificate integers",
+    "all imports",
+    "both fin_cases i <;> rfl permutation proofs",
+    "all eight common source/object bindings",
+    "all 1,890 numerical source/object bindings",
+    "strict warning-as-error compile and current independent kernel gates"
+  ],
+  "job_log": {
+    "path": "full-harness/receipts/49231651555/s14-job.log",
+    "bytes": 33592,
+    "sha256": "43b20cd6ce6cca064b94cbc72980435fde03601b3955cdaba09122c71a730601",
+    "git_blob": "214aa48901404fd81f8b220eb648f43a3f30811d",
+    "interpretation": "Decoded GitHub job log, not the original per-command stdout/stderr artifact. The original uploaded receipt remains authoritative."
+  },
+  "hash_implementation": "offline/offline-byte-bindings.js; matches known abc vectors, all 57 geometry source bindings and independently recorded harness hashes",
+  "no_proof_acceptance": true
+}
