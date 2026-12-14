@@ -28,8 +28,9 @@ def publish(repo,paths,message):
  raise RuntimeError("Six ordinary pushes failed; no force attempted")
 class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,req,fp,code,msg,headers,newurl):return None
-def download_artifact():
- req=urllib.request.Request("https://api.github.com/repos/"+REPO+"/actions/artifacts/16724866459/zip",
+def download_artifact(artifact_id=16724866459):
+ assert type(artifact_id) is int and artifact_id>0
+ req=urllib.request.Request("https://api.github.com/repos/"+REPO+"/actions/artifacts/"+str(artifact_id)+"/zip",
   headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"})
  try:
   with urllib.request.build_opener(NoRedirect).open(req,timeout=90) as r:return r.read()
