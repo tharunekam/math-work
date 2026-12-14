@@ -1,0 +1,59 @@
+{
+  "schema": "row725-root-reviewed-preparation/v1",
+  "session": "sess-20261214-0558-5a57",
+  "timestamp": "2026-12-14 09:11:05 UTC",
+  "scope": "h3_row725_sixHoles2957_fullcursor_5a57",
+  "claim_commit": "40250a1321f712efab6edce9f25bb18f51cdda5a",
+  "packet": "2fc2dae663d130219adbab87635fa0ec2eaf7732",
+  "independent_review": "f674997a54927560c189ec801f56141e2438a82d",
+  "root_checks": {
+    "booleanOnlyToggle": true,
+    "exactClaim": true,
+    "unchangedResources": true,
+    "runtimeUnchanged": true,
+    "verifierUnchanged": true,
+    "contractExact": true,
+    "allFourOriginalInputsExact": true,
+    "exactThreeOriginalLiteralContracts": true
+  },
+  "original_input_readbacks": [
+    {
+      "path": "lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean",
+      "expected": "900aa63f3c5c4f730f6bd0cf57e7bcab624fd965",
+      "actual": "900aa63f3c5c4f730f6bd0cf57e7bcab624fd965",
+      "pass": true
+    },
+    {
+      "path": "lemmas/H3ResidualF2f3/Composition.lean",
+      "expected": "99f5e92b51879b5abea45d88790fe29eb2442891",
+      "actual": "99f5e92b51879b5abea45d88790fe29eb2442891",
+      "pass": true
+    },
+    {
+      "path": "lemmas/H3SegmentedF2f3/Adapter.lean",
+      "expected": "e39ffdc48eb1df5529125e4c224eaedcd7fee6df",
+      "actual": "e39ffdc48eb1df5529125e4c224eaedcd7fee6df",
+      "pass": true
+    },
+    {
+      "path": "lemmas/E1052H3Ced9/remaining/CellSixHoles2957.lean",
+      "expected": "e4e9d671dcccd048256b87ec6d8491a382145e66",
+      "actual": "e4e9d671dcccd048256b87ec6d8491a382145e66",
+      "pass": true
+    }
+  ],
+  "native_pre_push": {
+    "stage": "row725-prepare-native-pull",
+    "exit_code": 0,
+    "head": "72649d04868f57adc06ad19fb087856267dd7ac1",
+    "ledger": "e4206f3e56cf9095c82bf9f11397bf1de03ca1f7",
+    "clean": true
+  },
+  "native_pull_command": "python3 - <<'ROW725_PREPARE_PULL'\nimport json,os,subprocess\nroot='/workspace/scratch/4a9587a81800/persistent-e1052-5a57-UP0Ot8'\nbranch='swarm/problem-Erdos1052.erdos_1052'\nr=subprocess.run(['git','-C',root,'pull','--rebase','--no-stat','--quiet','origin',branch],env=dict(os.environ,GIT_TERMINAL_PROMPT='0'),stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=60)\nif r.returncode:\n print(json.dumps({'stage':'row725-prepare-native-pull','exit_code':r.returncode,'stderr':r.stderr[-1500:]}))\n raise SystemExit(r.returncode)\ng=lambda *a:subprocess.check_output(['git','-C',root,*a],text=True).strip()\nprint(json.dumps({'stage':'row725-prepare-native-pull','exit_code':0,'head':g('rev-parse','HEAD'),'ledger':g('rev-parse','HEAD:SWARM_STATE.md'),'clean':g('status','--porcelain')==''}))\nROW725_PREPARE_PULL",
+  "api_parent": "72bb323ed92c56886748ae348e03c467c2f6319c",
+  "actual_segments": null,
+  "native_proved": false,
+  "stock_accepted": false,
+  "root_proved": false,
+  "publication_performed": false
+}
