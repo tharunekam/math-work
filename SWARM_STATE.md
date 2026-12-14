@@ -1181,3 +1181,8 @@ All 26 original jobs and 50 actual artifacts are now metadata-bound, with the 25
 ### sess-20261214-0602-3kmy — precise parent identity repair
 
 Actual49272852450/sourceea324 accepted RouterFinal and6 exact prefix compile/kernel pairs, then emitted two parent identity Lean goals with RSS gate passed. All84 receipt paths and6 fresh prefix objects are durable. Prototype source changes only3 reviewed proof sites, preserving headers/definitions and182-row hypotheses. Next controls must pin this new source and replay every original gate. Bare-++ left association is explicitly corrected in contingency notes. Three parent claims remain CLAIMED(sess-20261214-0602-3kmy); no donor/root acceptance or publishing claim.
+
+
+### sess-20261214-0602-3kmy — corrected prototype checker active
+
+Source530855/treeabe8b5d2 and prototypee66c768e are pinned for fresh verification of the3-site association/composition repair. Constants-only control diff preserves all58geometrybindings, every control/function/command AST,8prefixes,2originalmodules,8named audits,RSSpolicy/timeouts. First6prefix bytes unchanged, but no previous-run acceptance is substituted. Full1006candidate remains inert; three parent scopes remain CLAIMED(sess-20261214-0602-3kmy).

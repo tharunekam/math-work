@@ -110,3 +110,10 @@ Run49272852450 authenticated619 artifact members/613 indexed receipts,59 origina
 The prototype now changes only three reviewed proof sites: List.append_assoc in the first parent simplification, Function.comp_def in the second, and rewrite plus symbolic append normalization before the original final nested proof. Every theorem header, definition, import, option and hypothesis is unchanged; the first8,493 bytes through the sixth prefix are exact. The new source must be pinned and actually checked. The182-row premise remains.
 
 Earlier static notes calling bare ++ expressions right-associated were incorrect; ++ is left-associative. Corrected explicit-parenthesis generators are separate and inert. No previous resource cause or full donor acceptance is inferred. The fulla566 final assembly remains separately monitored.
+
+
+## Corrected prototype replay activated
+
+The exact corrected prototype is pinned at530855b421b0661541195e5502c9aa3a6dbae427/treeabe8b5d2c788c4baea69597096a07fd43d00e968, blob e66c768eeac7ee1b20f38cd36caf847456d0516d. The checker changes only source/tree/prototype and the affected last-two prefix bindings. All58 geometry source bindings, all validation/control function bodies, nine command-call ASTs,8named audits, RSS policy and time limits remain unchanged. First6 prefix source bytes remain exact.
+
+This run must accept the corrected complete prototype on its own. Previousea324 successes are not reused as this run's acceptance. The all1006 candidate remains inert pending the actual corrected prototype outcome.
