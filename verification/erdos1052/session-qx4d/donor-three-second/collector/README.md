@@ -40,6 +40,8 @@ The four target modules are checked over genuine imports, with `leanchecker -v M
 
 The collector verifies the 17 original input/control files, exact five staged Lean sources, original and staged lakefiles, every genuine staged canonical source, and before/after repository/package/runtime identities. Every ZIP member is hashed. Every native tar member body is streamed and checked against the full original object inventory; there is no hardcoded canonical object count. Missing, extra, duplicate, unsafe or nonregular members fail authentication.
 
+The actual donor upload omitted the hidden active workflow member `donor-three-second-qx4d/input-sources/evidence/.github/workflows/e1052-donor-three-second-qx4d.yml`. Only that exact omission is permitted: the separately supplied activation workflow must match its pinned bytes and Git blob, the original receipt's file binding, and the byte-identical archived `prepared-workflow.yml`. The report identifies this source as external pinned Git evidence, records the omitted member explicitly, and counts only present input sources as archived. Every other missing member still fails authentication. If the active workflow is present in a future copy of the original layout, its actual ZIP bytes are checked normally.
+
 Runtime executable bodies are not inside the gate artifact and are not independently rehashed by this collector. Their evidence remains the original official release archive pin and the driver's matching before/after executable/shared-library identities; this limitation is explicit in the output.
 
 ## Durable outputs
