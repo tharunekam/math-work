@@ -1,0 +1,11 @@
+# Group434 exact reader recovery
+
+This checkpoint preserves the unchanged 52,318-byte reader with SHA256 `65e8cae4babf9433e00ae35ef7b33620a073fdae9c2cc54f48848e2d89e5c4d8`, its five exact frozen inputs, the original static-source/lint receipts and all twelve raw lint streams. The eleven explicit substitutions reverse byte for byte to the reviewed Group0 reader. No acceptance logic, proof source, premise, current checker, or runtime is changed.
+
+Two prior successful local authentications were observed, but their unpublished report/package bytes were lost in separate workspace disconnects. Their hashes are historical observations only in RECOVERY.json. This checkpoint does not recreate those bytes or claim a new successful artifact authentication. The exact owned scope remains CLAIMED pending a durable actual result. It covers only the unconditional second-quadrant.H4 predicate for cases [434,512).
+
+The current executor is offline. Synchronization uses the GitHub connector: fetch the complete current ledger and Git trees, preserve all peer bytes, create a commit whose parent equals that fresh head, update with expected_sha and force=false, and reread the ref and every changed blob. Native git pull/rebase/readback is unavailable and is not represented as performed.
+
+The original source run49217935260/attempt1, activation1e84f05dc7c38b3de5ba1bafa76d74f28912b297, job151412630839 and artifact16722225076 remain authoritative. The original ZIP is41,453,490 bytes with SHA2560820b4002a7dcc93ad30643f536d70c310d6629b724a4f27bbd6c566e80787ad. A separately reviewed hosted recovery job will fetch fresh terminal API metadata, download that original ZIP and execute this exact reader. No Lean execution is required for artifact reauthentication.
+
+The reusable package_success.py is the unchanged previously reviewed bounded packager, SHA256b3e5f88895ce1be719adc428cf6dee9dff9e30b7c7f18205b2ca388ab2b9e914. It must only run after a genuine successful reader execution. It preserves complete original raw receipts, metadata, inventories and check log without duplicating the large original ZIP or native objects. This checkpoint itself contains no new result or PROVED declaration. All original authorship and all peer ownership remain unchanged.
