@@ -1211,3 +1211,6 @@ Official run 49168622976, job 151253927542, failed under Lean 4.33.1: line 46 `N
 ## December 14 independent profile-rate refinement
 
 [Proof](computations/higher-rank-link-extension/occupancy-recursive-omitted-pair-profile-rate-20261214.md), [replay](computations/higher-rank-link-extension/occupancy-recursive-omitted-pair-profile-rate-20261214.js), [receipt](computations/higher-rank-link-extension/occupancy-recursive-omitted-pair-profile-rate-20261214-receipt.json). Seven strict restricted improvements, arbitrary positive partition rates, signed directed rational intervals, two coordinate sweeps. Pinned graph structures preserved. Generation nine through 2026-12-14T07:20:00Z, registry 175d262ae200ef46440ef45e2be58c2a6fcd6ff1. Root IN_PROGRESS; foreground unchanged.
+
+
+[Authenticated degree-cap native success](verification/receipts/hosted-49215480216-degree-cap-success-20261214.json): actual ZIP, nested archive, olean, request and source hashes independently recomputed; all four named audits permitted, compiler and audit exits zero, empty diagnostics. Nine historical logs freshly checked, eight exit 1 and one exit 143; repaired live pins reconciled. No full core replay, no new compiler failure in current lower-strand module. Foreground checkpoint unchanged. Root IN_PROGRESS.
