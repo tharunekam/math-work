@@ -42,7 +42,8 @@ theorem cycle_parity_global (g R r F f O p D s : ℕ)
   constructor
   · omega
   constructor
-  · omega
+  · rw [Nat.mul_assoc 2 g R]
+    omega
   · omega
 
 /-- The exact fractional cycle allocation is incompatible with the integral slack debit. -/
@@ -59,6 +60,7 @@ theorem cycle_combined_residue_debit (g R X F A : ℕ)
   have h1 : g*(3*F)=3*(g*F) := by ring
   have h2 : g*(2*A)=2*(g*A) := by ring
   rw [h1,h2] at h
+  rw [Nat.mul_assoc 3 g R, Nat.mul_assoc 2 g A]
   omega
 
 end Erdos552
