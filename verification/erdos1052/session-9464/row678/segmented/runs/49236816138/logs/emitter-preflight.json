@@ -1,0 +1,23 @@
+{
+  "LEAN_NUM_THREADS": "1",
+  "argv": [
+    "python3",
+    "-I",
+    "-c",
+    "import ast, importlib.util, json, sys\nfrom pathlib import Path\nsource = Path(\"generate_modules.py\")\nast.parse(source.read_text())\nspec = importlib.util.spec_from_file_location(\"row678_emitter_preflight\", source)\nemitter = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(emitter)\nPath(\"preflight-invalid.json\").write_text(\"{}\\n\")\nsys.argv = [\"generate_modules.py\", \"--input\", \"preflight-invalid.json\",\n            \"--output-root\", \"preflight-output\", \"--manifest\", \"preflight-manifest.json\"]\ntry:\n    emitter.main()\nexcept ValueError as error:\n    if str(error) != \"Unexpected generator schema\":\n        raise\nelse:\n    raise RuntimeError(\"Emitter accepted malformed witness data\")\nif Path(\"preflight-output\").exists() or Path(\"preflight-manifest.json\").exists():\n    raise RuntimeError(\"Malformed input produced outputs\")\nprint(\"ROW678_GENERATOR_PREFLIGHT_OK\")\n"
+  ],
+  "cwd": "/home/runner/work/math-work/math-work/result/native",
+  "exit_code": 0,
+  "lean_heap_mib": null,
+  "memory_limit_hit": false,
+  "peak_sampled_rss_kib": 552,
+  "rss_limit_kib": 3584000,
+  "rss_limit_mib": 3500,
+  "rss_poll_seconds": 0.05,
+  "seconds": 0.051874,
+  "started_utc": "2026-12-14T07:37:55.003957+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e556546e1ba46b9f512924cbe79dc229fe6164e9048213729cb0b0c663bdcbe7",
+  "timed_out": false,
+  "timeout_seconds": 300
+}
