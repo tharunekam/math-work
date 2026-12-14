@@ -48,7 +48,7 @@ All three kinds of geometric/density savings are retained. This is valid for K_r
 
 ## 3. Original optimality consequences
 
-With the same external disk surplus gamma=73/10000 for D>400000, global optimality gives n>=1+kappa D^2+gamma D. In a sequence with eps=o(1), q+m_U=o(D), H L_U=o(D), and two independent period lengths <=H=o(D^(1/4)), choose theta=1/2 so R_theta=o(D). If E/D<=1/16, discard the additional savings in (4) and divide by D:
+With the same external disk surplus gamma=73/10000 for D>400000, global optimality gives n>=1+kappa D^2+gamma D. In a sequence with eps=o(1), q+m_U=o(D), H L_U=o(D), and two independent period lengths <=H=o(D^(1/4)), choose theta=1/2 so R_theta=o(D). On the E/D<=1/16 subsequence the chosen erosion must be nonempty for all sufficiently large D: otherwise n<=b+E/eta<=pi*D+sqrt(2*kappa*D*E)=O(D), with the same direct bound when E=0, contradicting the global quadratic lower bound. Discard the additional savings in (4) and divide by D:
 
     gamma <= sqrt(8*kappa*E/D)+o(1).
 
