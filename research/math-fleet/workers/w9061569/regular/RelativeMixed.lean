@@ -174,30 +174,42 @@ theorem relative_mixed_real_cell_sound (Emax k w r0 r1 lo hi r tau E e n s b : �
   · have hh : b ≤ a := le_of_not_ge h
     rw [max_eq_left hh, max_eq_left (show (b:ℝ) ≤ (a:ℝ) by exact_mod_cast hh)]
 
+private theorem relative_cast_lt (a b : ℚ) (h : a < b) :
+    (a:ℝ) < (b:ℝ) := by exact_mod_cast h
+
+private theorem relative_half_cast (a : ℚ) (h : a ≤ 1/2) :
+    (a:ℝ) ≤ 1/2 := by
+  have hh : (a:ℝ) ≤ ((1/2:ℚ):ℝ) := by exact_mod_cast h
+  push_cast at hh
+  exact hh
+
 theorem relative_mixed_cell_cast (Emax k w r0 r1 lo hi : ℚ)
     (hc : relativeMixedCell Emax k w r0 r1 lo hi = true) :
     relativeMixedCert (Emax:ℝ) (k:ℝ) (w:ℝ) (r0:ℝ) (r1:ℝ) (lo:ℝ) (hi:ℝ) := by
   have hh : relativeMixedCert Emax k w r0 r1 lo hi := by
+    letI : Decidable (relativeMixedCert Emax k w r0 r1 lo hi) := by
+      unfold relativeMixedCert
+      infer_instance
     unfold relativeMixedCell at hc
     exact of_decide_eq_true hc
   dsimp [relativeMixedCert] at hh ⊢
   rcases hh with h | h | ⟨h1,h2⟩ | ⟨h1,h2⟩ | ⟨h1,h2⟩
   · left
-    exact_mod_cast h
+    (have h' := relative_cast_lt _ _ h; push_cast [relative_cast_min, relative_cast_max] at h'; exact h')
   · right; left
-    exact_mod_cast h
+    (have h' := relative_cast_lt _ _ h; push_cast [relative_cast_min, relative_cast_max] at h'; exact h')
   · right; right; left
     constructor
-    · exact_mod_cast h1
-    · exact_mod_cast h2
+    · (have h' := relative_cast_lt _ _ h1; push_cast [relative_cast_min, relative_cast_max] at h'; exact h')
+    · (have h' := relative_cast_lt _ _ h2; push_cast [relative_cast_min, relative_cast_max] at h'; exact h')
   · right; right; right; left
     constructor
-    · exact_mod_cast h1
-    · exact_mod_cast h2
+    · (have h' := relative_cast_lt _ _ h1; push_cast [relative_cast_min, relative_cast_max] at h'; exact h')
+    · (have h' := relative_cast_lt _ _ h2; push_cast [relative_cast_min, relative_cast_max] at h'; exact h')
   · right; right; right; right
     constructor
-    · exact_mod_cast h1
-    · exact_mod_cast h2
+    · (have h' := relative_cast_lt _ _ h1; push_cast [relative_cast_min, relative_cast_max] at h'; exact h')
+    · (have h' := relative_cast_lt _ _ h2; push_cast [relative_cast_min, relative_cast_max] at h'; exact h')
 
 theorem relative_mixed_cover_sound (fuel : ℕ) (Emax k w r0 r1 lo hi : ℚ)
     (r tau E e n s b : ℝ)
@@ -210,14 +222,14 @@ theorem relative_mixed_cover_sound (fuel : ℕ) (Emax k w r0 r1 lo hi : ℚ)
   | zero =>
     by_cases hcell : relativeMixedCell Emax k w r0 r1 lo hi = true
     · exact relative_mixed_real_cell_sound _ _ _ _ _ _ _ _ _ _ _ _ _ _ h
-        (by exact_mod_cast hR0) (by exact_mod_cast hR1) hr0 hr1 ht0 ht1
+        (by exact_mod_cast hR0) (relative_half_cast _ hR1) hr0 hr1 ht0 ht1
         (relative_mixed_cell_cast _ _ _ _ _ _ _ hcell)
     · rw [relativeMixedCover, if_neg hcell] at hc
       contradiction
   | succ f ih =>
     by_cases hcell : relativeMixedCell Emax k w r0 r1 lo hi = true
     · exact relative_mixed_real_cell_sound _ _ _ _ _ _ _ _ _ _ _ _ _ _ h
-        (by exact_mod_cast hR0) (by exact_mod_cast hR1) hr0 hr1 ht0 ht1
+        (by exact_mod_cast hR0) (relative_half_cast _ hR1) hr0 hr1 ht0 ht1
         (relative_mixed_cell_cast _ _ _ _ _ _ _ hcell)
     · let rm := (r0+r1)/2
       let tm := (lo+hi)/2
