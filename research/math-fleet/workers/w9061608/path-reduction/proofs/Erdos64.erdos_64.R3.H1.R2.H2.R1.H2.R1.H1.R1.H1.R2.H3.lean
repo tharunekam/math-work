@@ -2078,7 +2078,7 @@ structure PackedBoard where
   edges : Nat
   marks : Nat
 
-def PackedBoard.diagram (b : PackedBoard) : Diagram :=
+abbrev PackedBoard.diagram (b : PackedBoard) : Diagram :=
   ⟨b.size, fun i j => b.edges.testBit (22*i+j), b.marks.testBit⟩
 
 private theorem bit_coordinate {i j u v : Nat} (hj : j < 22) (hv : v < 22)
@@ -3115,8 +3115,6 @@ end W402.LongestPath.Fixed.LocalCertificate
     A forced degree-two vertex can restrict the admissible degrees of its neighbors. -/
 namespace W402.LongestPath.Fixed.LocalCertificate.Capacity
 open SimpleGraph
-
-attribute [reducible] PackedBoard.diagram
 
 private theorem full_range {V : Type} [Fintype V] {n : Nat}
     (f : Fin n ↪ V) (bound : Fintype.card V ≤ n) :
