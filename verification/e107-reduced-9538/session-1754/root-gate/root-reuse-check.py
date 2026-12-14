@@ -79,13 +79,34 @@ def module_path(module, suffix):
     return Path(module.replace(".", "/") + suffix)
 
 
-def validate_cohort(report, canonical, chosen, quadrant_sha256, setup_sha256, origin):
-    need(report["schema"] == "e107-reviewed-canonical-cohort-v1"
+def loader_parts(module, family):
+    stem = module.rsplit(".", 1)[-1]
+    loaded = {stem + suffix for suffix in (".olean", ".olean.server", ".olean.private")}
+    metadata = {name + ".hash" for name in loaded}
+    need(stem + ".olean" in family and set(family) <= loaded | metadata,
+         "Unknown or missing native object family part: " + module)
+    need(all(name[:-5] in family for name in set(family) & metadata),
+         "Orphan Lake hash-cache entry: " + module)
+    return {name: family[name] for name in sorted(set(family) & loaded)}
+
+
+def derive_request(reviewed, report_path, report_bytes):
+    need(reviewed["runtime_setup"]["mode"] == "same_run"
+         and reviewed["runtime_setup"]["report"] is None,
+         "Reviewed request must leave only its fresh setup receipt unresolved")
+    need(report_path == "_run/runtime-setup/receipt.json", "Unexpected dynamic setup receipt path")
+    derived = json.loads(json.dumps(reviewed))
+    derived["runtime_setup"]["report"] = dict(path=report_path, **identity(report_bytes))
+    return derived
+
+
+def validate_cohort(report, canonical, chosen, quadrant_sha256, runtime, recipe, origin):
+    need(report["schema"] == "e107-reviewed-canonical-cohort-v2"
          and all(report.get(k) is True for k in ("complete", "accepted",
-             "coherent_single_stock_prefix", "stock_stage_accepted", "runtime_boundary_accepted")),
+             "coherent_single_stock_prefix", "stock_stage_accepted", "runtime_spec_compatible")),
          "Canonical stock cohort has no independent acceptance")
     need(report["quadrant_artifact_sha256"] == quadrant_sha256
-         and report["runtime_setup_sha256"] == setup_sha256
+         and report["runtime"] == runtime and report["runtime_recipe"] == recipe
          and report["origin_binding"] == origin, "Canonical cohort provenance differs")
     need(isinstance(origin, dict)
          and re.fullmatch(r"[0-9a-f]{64}", origin["archive_sha256"])
@@ -117,6 +138,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("request", "evidence", "artifacts", "formal", "lean_bin", "output"):
         parser.add_argument("--" + name.replace("_", "-"), type=Path, required=True)
+    parser.add_argument("--runtime-setup-report",
+                        help="Same-run relative receipt path; only this evidence identity is derived")
     args = parser.parse_args()
     evidence, artifacts, formal, lean_bin, output = [
         p.resolve() for p in (args.evidence, args.artifacts, args.formal, args.lean_bin, args.output)]
@@ -132,14 +155,31 @@ def main():
         controls = output / "provenance"
         controls.mkdir()
         (controls / "request.json").write_bytes(request_bytes)
+        (controls / "reviewed-request.json").write_bytes(request_bytes)
         (controls / "root-reuse-check.py").write_bytes(verifier_bytes)
-        result["controls"] = {"request": identity(request_bytes), "verifier": identity(verifier_bytes)}
+        result["controls"] = {"request": identity(request_bytes), "reviewed_request": identity(request_bytes),
+                              "verifier": identity(verifier_bytes)}
         request = json.loads(request_bytes)
         need(request["schema"] == "e107-root-reuse-gate-v1", "Wrong request schema")
         if request.get("enabled") is not True:
             result["status"] = "DISABLED_UNBOUND"
             result["failure"] = "Inert request: missing peer bindings must be independently reviewed before enablement."
             return 2
+        reviewed_request_bytes = request_bytes
+        need(args.runtime_setup_report is not None, "Same-run setup receipt is unbound")
+        setup_raw = local(evidence, args.runtime_setup_report).read_bytes()
+        request = derive_request(request, args.runtime_setup_report, setup_raw)
+        request_bytes = (json.dumps(request, indent=2, sort_keys=True) + "\n").encode()
+        (controls / "request.json").write_bytes(request_bytes)
+        derivation = {"schema": "e107-one-field-runtime-derivation-v1",
+                      "reviewed_request": identity(reviewed_request_bytes),
+                      "derived_request": identity(request_bytes),
+                      "changed_json_paths": [["runtime_setup", "report"]],
+                      "before": None, "after": request["runtime_setup"]["report"],
+                      "proof_source_artifact_and_recipe_fields_unchanged": True}
+        write_json(controls / "derivation.json", derivation)
+        result["controls"]["request"] = identity(request_bytes)
+        result["request_derivation"] = derivation
         need(request["target"] == TARGET and request["root"]["module"] == ROOT_MODULE,
              "Wrong registered H2 target or Root module")
         quadrants = request["quadrants"]
@@ -164,14 +204,20 @@ def main():
 
         setup = request["runtime_setup"]
         need(isinstance(setup, dict), "Trusted standard runtime setup evidence is unbound")
-        setup_bytes = reviewed_file(setup["report"], "reviewed runtime setup receipt")
+        setup_bytes = reviewed_file(setup["report"], "actual same-run runtime setup receipt")
         setup_report = json.loads(setup_bytes)
         recipe_bytes = reviewed_file(setup["recipe"], "reviewed runtime bootstrap recipe")
-        need(setup_report["schema"] == "e107-reviewed-runtime-setup-v1"
-             and all(setup_report.get(k) is True for k in ("complete", "accepted",
-                 "official_archive_digest_verified", "clean_standard_runtime",
-                 "pinned_dependency_cache", "original_formal_module_built")),
-             "Standard runtime setup is not independently accepted")
+        own_run = {k: os.environ.get(k, "") for k in
+                   ("GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA")}
+        need(all(own_run.values()) and own_run["GITHUB_REPOSITORY"] == "tharunekam/math-work",
+             "Missing actual hosted run identity")
+        need(setup_report["schema"] == "e107-runtime-bootstrap-receipt-v1"
+             and all(setup_report.get(k) is True for k in ("complete", "executed",
+                 "official_archive_digest_verified", "original_formal_module_built"))
+             and setup_report["independently_authenticated"] is False
+             and setup_report["github"] == own_run
+             and setup_report["reviewed_request"] == identity(reviewed_request_bytes),
+             "Runtime setup is not the actual successful bootstrap for this request and run")
         need(setup_report["runtime"] == runtime
              and setup_report["lean_archive_sha256"] == runtime["lean_archive_sha256"]
              and setup_report["recipe"] == identity(recipe_bytes), "Runtime setup bindings differ")
@@ -191,7 +237,9 @@ def main():
         (setup_logs / "bootstrap").write_bytes(recipe_bytes)
         result["runtime_setup"] = {"receipt": identity(setup_bytes), "recipe": identity(recipe_bytes),
             "commands": setup_commands, "boundary": "TRUSTED_STANDARD_RUNTIME",
+            "github": own_run, "independently_authenticated": False,
             "runtime_object_forest_independently_replayed": False}
+        result["github"] = own_run
         need(subprocess.check_output(["git", "-C", str(formal), "rev-parse", "HEAD"], text=True).strip()
              == runtime["commit"], "Wrong Formal Conjectures commit")
         need((formal / "lean-toolchain").read_text().strip() == "leanprover/lean4:v4.33.1",
@@ -298,6 +346,10 @@ def main():
                 primary_name = module.rsplit(".", 1)[-1] + ".olean"
                 need(primary_name in family, "Missing primary object")
                 family_dir = str(PurePosixPath(row["objects"][primary_name]["member"]).parent)
+                stem = module.rsplit(".", 1)[-1]
+                forbidden_ir = {str(PurePosixPath(family_dir) / (stem + suffix))
+                                for suffix in (".ir", ".ir.sig", ".ir.hash", ".ir.sig.hash")}
+                need(not set(names) & forbidden_ir, "Unreviewed adjacent native IR objects: " + module)
                 actual_family = {n for n in names if str(PurePosixPath(n).parent) == family_dir
                                  and PurePosixPath(n).name.startswith(primary_name)}
                 need(actual_family == {obj["member"] for obj in row["objects"].values()},
@@ -306,6 +358,7 @@ def main():
                     need(name.startswith(primary_name) and PurePosixPath(obj["member"]).name == name,
                          "Wrong object member name")
                     member(obj["member"], obj)
+                loaded = loader_parts(module, family)
                 imports = re.findall(r"^import ([^\s]+)\s*$", source_bytes.decode("utf-8"), re.M)
                 need(imports == row["imports"], "Actual source imports differ")
                 canonical = row.get("canonical_seed") is True
@@ -324,7 +377,7 @@ def main():
                              "Quadrant did not select this original native family")
                     else:
                         need(record["complete"] is True, "Fresh native record is incomplete")
-                row = dict(row, family=family, imported=record.get("imports", {}),
+                row = dict(row, family=family, loader_parts=loaded, imported=record.get("imports", {}),
                            source_bytes=source_bytes, archive_index=len(opened) - 1, quadrant=q["index"])
                 exports.setdefault(module, []).append(row)
             need(q["module"] in seen, "Quadrant's conclusion module is absent")
@@ -349,7 +402,7 @@ def main():
         origin = pointer(receipts[cohort_q], cohort["origin_binding_pointer"])
         validate_cohort(json.loads(cohort_bytes), request["canonical"], chosen,
                         quadrants[cohort_q - 1]["artifact"]["sha256"],
-                        identity(setup_bytes)["sha256"], origin)
+                        runtime, identity(recipe_bytes), origin)
         (controls / "canonical-cohort.json").write_bytes(cohort_bytes)
         result["canonical_cohort"] = {"report": identity(cohort_bytes), "quadrant_index": cohort_q,
             "canonical_native_import_edges_available": False,
@@ -376,6 +429,7 @@ def main():
 
         rebuild = {}
         result["discarded_incompatible_families"] = []
+        result["metadata_only_family_differences"] = []
         for name, rows in exports.items():
             base = chosen[name]
             for row in rows:
@@ -383,14 +437,24 @@ def main():
                      == {k: base["source"][k] for k in ("bytes", "sha256", "git_blob")}
                      and row["imports"] == base["imports"], "Conflicting immutable source: " + name)
                 if row["family"] != base["family"]:
-                    result["discarded_incompatible_families"].append(
-                        {"module": name, "quadrant": row["quadrant"], "chosen_quadrant": base["quadrant"]})
+                    difference = {"module": name, "quadrant": row["quadrant"],
+                                  "chosen_quadrant": base["quadrant"],
+                                  "original_full_family": row["family"], "chosen_full_family": base["family"]}
+                    if row["loader_parts"] == base["loader_parts"]:
+                        result["metadata_only_family_differences"].append(dict(kind="duplicate_export", **difference))
+                    else:
+                        result["discarded_incompatible_families"].append(difference)
             if base.get("canonical_seed") is True:
                 continue  # The separately accepted single stock cohort supplies this boundary.
             for dep, binding in base["imported"].items():
                 need(dep in chosen, "Unbound native direct import")
-                if binding["objects"] != chosen[dep]["family"]:
+                if loader_parts(dep, binding["objects"]) != chosen[dep]["loader_parts"]:
                     rebuild.setdefault(name, []).append("Direct import binary family differs: " + dep)
+                elif binding["objects"] != chosen[dep]["family"]:
+                    result["metadata_only_family_differences"].append(
+                        {"kind": "direct_import", "module": name, "dependency": dep,
+                         "original_full_family": binding["objects"],
+                         "chosen_full_family": chosen[dep]["family"]})
         changed = True
         while changed:
             changed = False

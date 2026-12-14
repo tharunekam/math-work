@@ -5,9 +5,10 @@ Session: sess-20261214-0557-1754. Scope: e107_registered_h2_integration_1754.
 **Preparation only. No new Lean theorem or upstream acceptance is claimed.**
 The request has `enabled: false`. Four peer source interfaces and the two final
 source files at 02debd1b are pinned. All four accepted quadrant artifacts, one
-coherent canonical stock cohort and trusted runtime setup evidence remain
-unbound. Local checks cover Python syntax and refusal/provenance guards, plus
-exact byte equality of the six-contract Audit. No Lean process ran.
+coherent canonical stock cohort remain unbound. The bootstrap recipe is source-pinned;
+its actual same-run result remains unexecuted and unbound. The current same-run/bootstrap/template and loader-family patches have only static source review.
+The workspace went offline during preparation; revised Python, YAML and shell were not executed
+or syntax-checked. Historical static-guard-receipt.json applies only to8794cced. No Lean process ran.
 
 This gate consumes read-only quadrant results from the separately owned 8f15
 (Q1/Q2) and 5a57 (Q3/Q4) scopes. It launches no subgroup stock check. After all
@@ -92,10 +93,10 @@ byte identity), and origin_binding_pointer into that quadrant's genuine receipt.
 For the observed Q1 schema the original binding is under
 prerequisites/group163/request/acceptance.
 
-The pinned report schema is e107-reviewed-canonical-cohort-v1. It must contain
+The pinned report schema is e107-reviewed-canonical-cohort-v2. It must contain
 complete, accepted, coherent_single_stock_prefix, stock_stage_accepted and
-runtime_boundary_accepted, all true; a nonempty stock_stage; the exact
-quadrant_artifact_sha256 and runtime_setup_sha256; origin_binding copied from
+runtime_spec_compatible, all true; a nonempty stock_stage; the exact
+quadrant_artifact_sha256, stable runtime dictionary and runtime_recipe identity; origin_binding copied from
 the genuine nested receipt; and canonical mapping every one of the six module
 names to {source, objects}. The origin binding includes the actual original
 archive_sha256 and summary_sha256. Those six complete families must equal the
@@ -105,46 +106,35 @@ This is reuse of an already accepted stock prefix and trusted standard runtime.
 It is neither a fabricated native edge inventory nor a fresh closure replay.
 Absent such evidence is a blocker even if all six source hashes agree.
 
-## Trusted standard runtime setup
+## Same-run standard runtime setup
 
-Use a clean official Lean 4.33.1 archive with the recorded SHA-256 and exact
-Formal Conjectures 9097e2f9/Mathlib 0df444a3 dependency lock/cache. The first
-canonical ancestor imports `FormalConjectures.ErdosProblems.«107»`; prepare that
-pinned original module after cache setup. Preserve actual setup commands/logs.
+The immutable bootstrap-runtime.py recipe downloads and checks the official Lean archive,
+checks the pinned Formal Conjectures/Mathlib runtime, preserves actual setup commands/logs
+and builds +FormalConjectures.ErdosProblems.«107» with explicit module-target selection. The direct escaped numeric module argv is
+source-confirmed but not yet runtime-tested by this preparation. It is never replaced by bare .107.
 
-`runtime_setup` remains null. Its future report and recipe entries each carry
-path plus bytes/SHA-256/Git-blob identity. The report schema is
-e107-reviewed-runtime-setup-v1. It must be independently reviewed and contain
-complete, accepted, official_archive_digest_verified, clean_standard_runtime,
-pinned_dependency_cache and original_formal_module_built, all true; runtime
-equal to the request; the actual lean_archive_sha256; recipe equal to the
-bootstrap's byte identity; and nonempty actual commands, each with argv,
-completed=true, exit_code=0 and stdout/stderr paths and identities.
+runtime_setup.mode is same_run. recipe is source-pinned; report is null in the reviewed request.
+The actual successful receipt records this job's real run identity, request identity, commands,
+raw streams, archive digest, recipe and runtime. It claims no independent authentication.
 
-The driver checks those exact evidence bytes, archives the original recipe,
-receipt and streams, checks installed executable hashes and clean pinned
-repository/package revisions, and records TRUSTED_STANDARD_RUNTIME explicitly.
-It does not independently reconstruct every standard Lean/Mathlib object or
-require a full Mathlib object-tree snapshot. The setup report is evidence from
-an actual reviewed clean bootstrap, never an assertion generated to bypass one.
+The verifier's --runtime-setup-report option derives only runtime_setup.report, archives original
+and derived requests plus the one-field derivation, and verifies the observed receipt belongs to
+this run and reviewed request. All proof/source/artifact/cohort/recipe fields remain unchanged.
+Canonical cohort evidence binds the stable runtime and recipe, avoiding a circular dependency on
+a future setup-result hash. Authenticate the final original GitHub result artifact afterward.
 
-No workflow is activated here. Once all real evidence and receipt adapters are
-bound and independently reviewed, the proposed command is:
+workflow-template.yml is outside .github and additionally has a false job condition. It captures
+immutable controls/sources, all four original artifact ZIPs/API metadata, the actual execution
+workflow, bootstrap logs and new result in one dedicated hidden-inclusive upload. It performs no
+automatic activation. See input-contract.md for exact inputs, retention and remaining blockers.
 
-```sh
-python3 -I root-reuse-check.py \
-  --request request.json \
-  --evidence /absolute/evidence-checkout \
-  --artifacts /absolute/original-artifacts \
-  --formal /absolute/formal-conjectures \
-  --lean-bin /absolute/lean-4.33.1-linux/bin \
-  --output /absolute/new-result-directory
-```
+## Exact native loader compatibility
 
-Exit 0 means native registered-H2 assembly acceptance only; 1 rejected or
-incomplete; 2 disabled; 3 coherent rebuilds required. Exact executing request and
-verifier bytes are archived and fingerprinted even in disabled/error receipts.
-No upstream submission or official checker acceptance is performed by this gate.
+Full original families remain authenticated and retained. Compatibility comparisons use exactly
+.olean, optional .olean.server and optional .olean.private. Only their exact corresponding .hash
+cache entries may differ without rebuilding; both full families are logged. Unknown suffixes,
+orphan metadata and adjacent .ir/.ir.sig entries are refused. Actual loader-part differences still
+require coherent rebuilding. This does not assume any unobserved Q3/Q4 object equality.
 
 ## Exact public audit
 

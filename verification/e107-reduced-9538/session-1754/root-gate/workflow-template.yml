@@ -1,0 +1,200 @@
+# INERT REVIEW TEMPLATE. Stored outside .github; the job is additionally disabled.
+# Activation requires a separate reviewed commit with complete immutable inputs.
+name: INERT E107 registered H2 artifact reuse 1754
+on:
+  workflow_dispatch:
+    inputs:
+      controls_commit:
+        description: Exact reviewed math-work commit containing these controls and bound request
+        required: true
+        type: string
+      evidence_commit:
+        description: Exact math-work commit containing pinned original reports and Lean sources
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  registered-h2:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      DRIVER: verification/e107-reduced-9538/session-1754/root-gate
+      CONTROLS_COMMIT: ${{ inputs.controls_commit }}
+      EVIDENCE_COMMIT: ${{ inputs.evidence_commit }}
+      LEAN_NUM_THREADS: '1'
+      MALLOC_ARENA_MAX: '1'
+    steps:
+      - name: Require immutable commits and reserve evidence directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/root-reuse-bundle/context"
+          [[ "$CONTROLS_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$EVIDENCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          python3 - <<'PY' > "$RUNNER_TEMP/root-reuse-bundle/context/run.json"
+          import json, os
+          keys = ["GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",
+                  "GITHUB_SHA", "GITHUB_WORKFLOW_REF", "GITHUB_WORKFLOW_SHA",
+                  "CONTROLS_COMMIT", "EVIDENCE_COMMIT"]
+          print(json.dumps({k: os.environ.get(k) for k in keys}, indent=2, sort_keys=True))
+          PY
+      - name: Read immutable reviewed controls
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: ${{ inputs.controls_commit }}
+          path: controls
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/e107-reduced-9538/session-1754/root-gate/
+      - name: Read immutable original evidence and source files
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: ${{ inputs.evidence_commit }}
+          path: evidence-readonly
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/e107-reduced-9538/
+            /lemmas/
+      - name: Preserve the actual execution workflow
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: execution
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/e107-root-integration-1754.yml
+      - name: Refuse unbound requests before setup or artifact downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C controls rev-parse HEAD)" = "$CONTROLS_COMMIT"
+          test "$(git -C evidence-readonly rev-parse HEAD)" = "$EVIDENCE_COMMIT"
+          mkdir -p "$RUNNER_TEMP/root-reuse-bundle/reviewed-controls"
+          cp "controls/$DRIVER/"{root-reuse-check.py,bootstrap-runtime.py,static-guard-check.py,request.json,workflow-template.yml,input-contract.md,README.md} \
+            "$RUNNER_TEMP/root-reuse-bundle/reviewed-controls/"
+          cp execution/.github/workflows/e107-root-integration-1754.yml \
+            "$RUNNER_TEMP/root-reuse-bundle/context/executed-workflow.yml"
+          jq -e '.enabled == true and (.quadrants | length == 4)
+            and ([.quadrants[] | .artifact != null and .acceptance_report != null
+              and .receipt != null and (.exports | length > 0)] | all)
+            and .canonical_cohort != null and .runtime_setup.mode == "same_run"
+            and .runtime_setup.report == null' \
+            "controls/$DRIVER/request.json" > "$RUNNER_TEMP/root-reuse-bundle/context/bound-inputs.json"
+          mkdir -p "$RUNNER_TEMP/root-run-evidence"
+          cp -a evidence-readonly/lemmas "$RUNNER_TEMP/root-run-evidence/lemmas"
+          cp -a evidence-readonly/verification "$RUNNER_TEMP/root-run-evidence/verification"
+          test ! -e "$RUNNER_TEMP/root-run-evidence/_run"
+      - name: Exercise only the reviewed Python refusal and identity guards
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "controls/$DRIVER/static-guard-check.py" \
+            --evidence "$RUNNER_TEMP/root-run-evidence" \
+            > "$RUNNER_TEMP/root-reuse-bundle/static-guards.stdout" \
+            2> "$RUNNER_TEMP/root-reuse-bundle/static-guards.stderr"
+      - name: Fetch four exact original artifact ZIPs and terminal metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          original="$RUNNER_TEMP/root-reuse-bundle/originals"
+          mkdir -p "$original"
+          jq -er '.quadrants[] | [.index, .artifact.run_id, .artifact.attempt,
+            .artifact.artifact_id, .artifact.sha256, .artifact.bytes] | @tsv' \
+            "controls/$DRIVER/request.json" > "$original/download-list.tsv"
+          while IFS=$'\t' read -r index run_id attempt artifact_id digest bytes; do
+            [[ "$index" =~ ^[1-4]$ ]]
+            [[ "$run_id" =~ ^[1-9][0-9]*$ && "$attempt" =~ ^[1-9][0-9]*$ ]]
+            [[ "$artifact_id" =~ ^[1-9][0-9]*$ && "$bytes" =~ ^[1-9][0-9]*$ ]]
+            [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+            folder="$original/quadrant$index"
+            mkdir -p "$folder"
+            api="repos/tharunekam/math-work/actions"
+            gh api "$api/runs/$run_id/attempts/$attempt" \
+              > "$folder/run.json" 2> "$folder/run-api.stderr"
+            gh api --paginate --slurp "$api/runs/$run_id/attempts/$attempt/jobs?per_page=100" \
+              > "$folder/jobs-pages.json" 2> "$folder/jobs-api.stderr"
+            jq '{jobs: [.[].jobs[]]}' "$folder/jobs-pages.json" > "$folder/jobs.json"
+            gh api "$api/artifacts/$artifact_id" \
+              > "$folder/artifact.json" 2> "$folder/artifact-api.stderr"
+            gh api "$api/artifacts/$artifact_id/zip" \
+              > "$folder/artifact.zip" 2> "$folder/download.stderr"
+            printf '%s  %s\n' "$digest" "$folder/artifact.zip" \
+              | sha256sum -c - > "$folder/digest-check.stdout" 2> "$folder/digest-check.stderr"
+            test "$(stat -c %s "$folder/artifact.zip")" = "$bytes"
+          done < "$original/download-list.tsv"
+      - name: Read the pinned Formal Conjectures runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Execute the immutable official runtime bootstrap recipe
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "controls/$DRIVER/bootstrap-runtime.py" \
+            --request "controls/$DRIVER/request.json" \
+            --evidence "$RUNNER_TEMP/root-run-evidence" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --runtime-home "$RUNNER_TEMP/root-standard-runtime" \
+            > "$RUNNER_TEMP/root-reuse-bundle/bootstrap.stdout" \
+            2> "$RUNNER_TEMP/root-reuse-bundle/bootstrap.stderr"
+      - name: Derive only the fresh setup identity and run the exact reuse gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "controls/$DRIVER/root-reuse-check.py" \
+            --request "controls/$DRIVER/request.json" \
+            --runtime-setup-report "_run/runtime-setup/receipt.json" \
+            --evidence "$RUNNER_TEMP/root-run-evidence" \
+            --artifacts "$RUNNER_TEMP/root-reuse-bundle/originals" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --lean-bin "$RUNNER_TEMP/root-standard-runtime/lean-4.33.1-linux/bin" \
+            --output "$RUNNER_TEMP/root-reuse-bundle/native-result" \
+            > "$RUNNER_TEMP/root-reuse-bundle/gate.stdout" \
+            2> "$RUNNER_TEMP/root-reuse-bundle/gate.stderr"
+      - name: Preserve bootstrap failures and index every retained file
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/root-reuse-bundle"
+          if test -d "$RUNNER_TEMP/root-run-evidence/_run/runtime-setup"; then
+            cp -a "$RUNNER_TEMP/root-run-evidence/_run/runtime-setup" \
+              "$RUNNER_TEMP/root-reuse-bundle/runtime-setup"
+          fi
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "root-reuse-bundle"
+          rows = []
+          for path in sorted(root.rglob("*")):
+              if path.is_file() and path.name != "file-index.json":
+                  digest = hashlib.sha256()
+                  with path.open("rb") as stream:
+                      for block in iter(lambda: stream.read(1024 * 1024), b""):
+                          digest.update(block)
+                  rows.append({"path": path.relative_to(root).as_posix(),
+                               "bytes": path.stat().st_size, "sha256": digest.hexdigest()})
+          (root / "file-index.json").write_text(json.dumps(rows, indent=2) + "\n")
+          PY
+      - name: Retain the exact original artifacts, controls, logs, and result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-root-reuse-1754-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/root-reuse-bundle/
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: error
