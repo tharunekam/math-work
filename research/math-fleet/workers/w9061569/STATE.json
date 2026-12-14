@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "G26 same designated run_id. Previous raw-mixed-budget checkpoint heartbeat run 49203143514 initially rejected by a concurrent registry update; failed job rerun succeeded, registry readback commit 3398819267150ddbfaf0f5dbcf47014b587e9868, revision 6835, expiry 2026-12-14T04:41:26.960371Z, checkpoint ea5f9d78123a0d9bc710201fc2c4d07a49c466c6. Rechecked revision 6837 before new guarded integration. No competing ownership.",
+  "coordination": "G26 same designated run_id. Recovered previous stock planner run 49203143514 after concurrent registry push rejection; success on failed-job rerun. First new milestone checkpoint 18faf1c04337880ee1db435cb65b56af13c7cbf8 then renewed by stock planner run 49204482103; registry revision 6840 readback G26 live, expires 2026-12-14T04:49:19.827909Z. Second milestone verified on isolated branch, guarded integration next. No competing ownership.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4650,6 +4650,24 @@
       "audit_source_commit": "333846ad72895a6e4683a4bbd8b51c600caccc2b",
       "audit_result_commit": "89f01766315c3b47fc0ef3f0416f148bf897ae3e",
       "scope": "Pointwise log(y)<=y-1-(1/2)(1-f)_+ for y=f/4+c,c<=1/4, yields one-sign nonlinear characteristic-factor E_S >= (3-4c)M+3D_S-o(N). For dist(sqrt(d),Z)->0 or ->1/2, mixed-sign factor multiplicity >=38.1% or >=42.7% at E1<=.208, and >=20% or >=28.3% at E1<=.225 respectively, every fixed offset, both regular and irregular. Previous uniform .004 at .225 retained for interior residues. Full graph transfer mathematical; root open."
+    },
+    "g26_relative_mixed": {
+      "proof": "582196d84ee6c387ce05c0cdc9dcc9d79275df3c",
+      "proof_path": "research/math-fleet/workers/w9061569/relative_mixed.md",
+      "lean_source": "579b230e9b467ab1895cacf2e7800fe1fab94ced",
+      "checker_commit": "579b230e9b467ab1895cacf2e7800fe1fab94ced",
+      "checker_run": 49205440079,
+      "checker_job": 151372538911,
+      "failed_run": 49204950096,
+      "repair": "Explicit decidable instance and rational-to-real casts, statements unchanged",
+      "source_blob": "0ce0e3bfcce590202ef37dadee39b380ea4c0822",
+      "source_sha256": "d802091fe7f32e51095b3175fd3edbed3e14e5118a62b5bf636ed80fff8674c8",
+      "accepted_declarations": 9,
+      "receipt_commit": "1067897ea6669221b68d67e8620dcb9d3239a8a8",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g26/relative-mixed-receipt.json",
+      "audit_source_commit": "e0f29ce1ef5546fc4b7c3adde6ab43c039548eba",
+      "audit_result_commit": "8c1545f9dc62a72e3c9c0b6e05ad7af8cb2e8939",
+      "scope": "Uniform at arbitrary square-root residues, fixed offsets, both regular and irregular: if limiting excess E<=.225 then mixed-sign irreducible factor fraction b>=.004+s/2, if E<=.223 then b>=.03+s/2, if E<=.220 then b>=.065+s/2 (retain previous independent .07 absolute bound), with s the one-sign nonlinear factor fraction. Retain raw penalty 4rs and one-sign energy cost. Three complete real-domain exclusions, cell soundness and rational-to-real cover induction are now kernel accepted. Full graph-to-profile transfer remains mathematical; root open."
     }
   },
   "results": [
@@ -4710,7 +4728,7 @@
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "last_observed_utc": "2026-12-11T23:43Z",
+    "last_observed_utc": "2026-12-14T03:29Z",
     "leave_parity": {
       "run": "https://github.com/tharunekam/math-work/actions/runs/47722319188",
       "job": 146312572935,
@@ -5237,9 +5255,24 @@
       "failed_run": 49202554469,
       "repair": "ordinary decide elaborator reduction stuck on closed Rat recursion; same statement proved using decide +kernel",
       "receipt": "research/math-fleet/workers/w9061569/verification/g26/raw-mixed-budget-receipt.json"
-    }
+    },
+    "g26_deficit_debit": {
+      "status": "success",
+      "declarations": 9,
+      "run": 49203970845,
+      "job": 151367784089,
+      "receipt": "research/math-fleet/workers/w9061569/verification/g26/deficit-debit-and-revalidated-receipts.json"
+    },
+    "g26_relative_mixed": {
+      "status": "success after cast and decidability repair",
+      "declarations": 9,
+      "run": 49205440079,
+      "job": 151372538911,
+      "receipt": "research/math-fleet/workers/w9061569/verification/g26/relative-mixed-receipt.json"
+    },
+    "g26_revalidated": "Actual logs and immutable/current source bytes match for original ten G16 and 17 inherited TwoIntegerNorm/RawMixedBudget declarations. Archived exact receipts in verification/g26/deficit-debit-and-revalidated-receipts.json."
   },
-  "next_action": "Use full clipped-deficit debit and signed mixed-factor incidence to narrow intermediate square-root residues and exploit irreducible mixed-factor trace restrictions. Formalize real-domain recursive certificate soundness, and pursue unrestricted forbidden orders. No prize filing for partial results.",
+  "next_action": "Exploit actual mixed-sign factor conjugacy and signed moment restrictions beyond the low-energy conditional regime; seek unconditional forbidden orders rather than repeat local scalar improvements. No prize filing for partial results.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5549,14 +5582,14 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Pointwise log(y)<=y-1-(1/2)(1-f)_+ for y=f/4+c,c<=1/4, yields one-sign nonlinear characteristic-factor E_S >= (3-4c)M+3D_S-o(N). For dist(sqrt(d),Z)->0 or ->1/2, mixed-sign factor multiplicity >=38.1% or >=42.7% at E1<=.208, and >=20% or >=28.3% at E1<=.225 respectively, every fixed offset, both regular and irregular. Previous uniform .004 at .225 retained for interior residues. Full graph transfer mathematical; root open.",
+  "current_scope": "Uniform at arbitrary square-root residues, fixed offsets, both regular and irregular: if limiting excess E<=.225 then mixed-sign irreducible factor fraction b>=.004+s/2, if E<=.223 then b>=.03+s/2, if E<=.220 then b>=.065+s/2 (retain previous independent .07 absolute bound), with s the one-sign nonlinear factor fraction. Retain raw penalty 4rs and one-sign energy cost. Three complete real-domain exclusions, cell soundness and rational-to-real cover induction are now kernel accepted. Full graph-to-profile transfer remains mathematical; root open.",
   "most_recent_pinned_check": {
-    "run": 49203970845,
-    "job": 151367784089,
-    "source": "DeficitDebit.lean",
+    "run": 49205440079,
+    "job": 151372538911,
+    "source": "RelativeMixed.lean",
     "declarations": 9,
     "exit_code": 0,
-    "receipt": "research/math-fleet/workers/w9061569/verification/g26/deficit-debit-and-revalidated-receipts.json"
+    "receipt": "research/math-fleet/workers/w9061569/verification/g26/relative-mixed-receipt.json"
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
@@ -7086,6 +7119,18 @@
       "endpoint_checks": 6,
       "repeat_byte_identical": true,
       "archive_blobs_match_local": true
+    },
+    "g26_relative_mixed": {
+      "source_blob": "a5c03a0b98f93d461eafa92dc0f26253399acf20",
+      "result_blob": "88826bc785cc406200a6b3cedfaf4ed74276de07",
+      "source_sha256": "05931eb61513794ab79b9b90f759cadd228a048951ec842013047ec26c3e95a2",
+      "result_sha256": "5f311bd04037dac728bf4167d1fdb9812b9959844d4f024860fe695555e3d4ee",
+      "covers": 3,
+      "excluded_leaves": 1587,
+      "visited_cells": 2115,
+      "repeat_byte_identical": true,
+      "archive_blobs_match_local": true,
+      "scope": "Exact rational covers, not graph witnesses."
     }
   },
   "computational_audits": {
