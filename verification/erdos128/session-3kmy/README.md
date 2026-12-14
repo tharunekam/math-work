@@ -63,3 +63,9 @@ Current s06/s08/s09/s10 are now durable, bringing full49256521557 to1298 disjoin
 Four-prefix run49265658044 is authenticated: RouterFinal and the imports/topSpan standalone pairs passed; the7578-byte through-chunk00 source hit9296875520 sampled RSS bytes over budget9294577664 after12.701398s. It exited-15 under clean monitored termination with empty streams. Chunk10 and original HeavyMesh were not attempted. The exact failed declaration inside the first-chunk prefix remains unknown. All new evidence and accepted objects are retained under heavy/receipts/49265658044/.
 
 The separate witness prototype is fixed at ea324cca5cf47c5f0f91df385af17c0f58c2355f, tree74b2100ccd080acb3e2b7cfbafee3b4a7a13acab. Its four-row result still awaits actual compilation. Existing complete source411 and active fulla566 remain distinct and unchanged.
+
+## Twelve workers; finite-row diagnostic active (2026-12-14T10:45:01Z)
+
+s03 adds29 strict fresh compile/kernel pairs for the Root729 family plus118 numerical kernels. Current durable12-worker union is1416 numerical checks and111 fresh pairs; all24 original receipt/object ZIPs are preserved. The four remaining workers and final assembly are still required.
+
+The separate finite-row workflow now strictly compiles RouterFinal and the exact ea324cca prototype, independently checks both objects and audits8named theorems. It authenticates59source files and54inherited objects under the unchanged60% RSS monitor. Its result cannot replace HeavyMesh, the186-row certificate, donor or full-run gate. See diagnostics/finite-row-prototype/ for exact reviewed controls. All182remaining rows stay explicit premises of the conditional helper.

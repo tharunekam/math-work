@@ -1,0 +1,273 @@
+--- reviewed-11002372-probe_heavy_mesh.py
++++ probe_finite_links.py
+@@ -2,7 +2,8 @@
+ """Targeted diagnostic continuation, never full Fin10 or registered acceptance.
+ 
+ Import exactly 54 authenticated successful objects from one failed geometry run.
+-Compile and independently kernel-check RouterFinal and HeavyMesh in a bounded child.
++Compile and independently kernel-check RouterFinal and one finite-row prototype.
++The prototype closes four rows; its 186-row assembly still assumes the remaining 182.
+ The production geometry and full donor verifiers are unchanged.
+ """
+ import argparse
+@@ -27,13 +28,40 @@
+ from validate import source_tokens
+ import recover_geometry as prior
+ 
+-SOURCE_COMMIT = "411383407e561f496c539e034d7542f10d30d556"
+-SOURCE_TREE = "a0b90431c2d1374cdb21fc1510a58064c754904c"
++SOURCE_COMMIT = "ea324cca5cf47c5f0f91df385af17c0f58c2355f"
++SOURCE_TREE = "74b2100ccd080acb3e2b7cfbafee3b4a7a13acab"
+ READER_BLOB = "75deb3b5d91380597d2ad9462f584ed6d47f0632"
+ ROOT = "verification/erdos128/session-3kmy/"
+ GEOMETRY_TARGETS = ["RouterFinal", "HeavyMesh", "OriginalSparseMesh", "GeometryContracts3kmy"]
+-COMPILE_TARGETS = ["RouterFinal", "HeavyMesh"]
+-AUDIT_THEOREMS = ["W160RouterFinal.finish", "W160ConcreteFan.heavy_mesh"]
++COMPILE_TARGETS = ["RouterFinal", "FiniteLinksPrototype3kmy"]
++AUDIT_THEOREMS = [
++    "W160RouterFinal.finish",
++    "E128FiniteLinksPrototype3kmy.links_cons_of_members",
++    "E128FiniteLinksPrototype3kmy.links_append",
++    "E128FiniteLinksPrototype3kmy.links_map_cons",
++    "E128FiniteLinksPrototype3kmy.members_of_columns",
++    "E128FiniteLinksPrototype3kmy.child858_linked",
++    "E128FiniteLinksPrototype3kmy.out878_prefixed_children",
++    "E128FiniteLinksPrototype3kmy.branch878_from_remaining_children",
++]
++PROTOTYPE = {
++    "module": "FiniteLinksPrototype3kmy",
++    "path": "lemmas/E128Session3kmy/Prototypes/FiniteLinksPrototype3kmy.lean",
++    "bytes": 10307,
++    "sha256": "5263c03262927134e66600081e9f4bf5b90b8639cc4a2cb1972e6a25ed2cf06d",
++    "git_blob": "6a359fd845f11d4cef4403ff6caccb65f4f2cb68",
++}
++PROTOTYPE_IMPORTS = ["RouterFinal", "FaceLayer8Part00"]
++PROTOTYPE_SCOPE = {
++    "closed_representative_child": 858,
++    "closed_representative_rows": 4,
++    "conditional_branch": 878,
++    "conditional_branch_rows": 186,
++    "remaining_child_hypotheses": [860, 862, 863, 865],
++    "rows_under_remaining_hypotheses": 182,
++    "unconditional_186_row_certificate": False,
++    "original_HeavyMesh_replacement": False,
++}
+ ROUTER = {
+     "bytes": 2885,
+     "sha256": "ce4dca4c53a945a0cfa56618634b54540582885a3e280bae72a592e2035d41d7",
+@@ -615,7 +643,7 @@
+     build.mkdir()
+     result = {
+         "schema_version": 1,
+-        "kind": "RSS_BOUNDED_HEAVY_MESH_DIAGNOSTIC_PROBE",
++        "kind": "RSS_BOUNDED_FINITE_ROW_PROTOTYPE_DIAGNOSTIC",
+         "status": "running", "phase": "resource_environment", "started_at_utc": utc(),
+         "session_id": "sess-20261214-0602-3kmy",
+         "source_commit": args.source_commit,
+@@ -623,9 +651,11 @@
+         "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+         "github_sha": os.environ.get("GITHUB_SHA"),
+         "registered_stock_verdict": None, "full_donor_acceptance": None,
+-        "scope": "54 prior successful objects; two fresh RouterFinal/HeavyMesh modules; two named axiom audits. "
+-                 "Uncompiled OriginalSparseMesh and GeometryContracts3kmy sources are authenticated only. "
+-                 "No full geometry, sparse-half donor or registered acceptance. Full verifier remains required.",
++        "scope": "54 authenticated prior objects; fresh RouterFinal and finite-row prototype compiler/kernel gates; "
++                 "eight exact named axiom audits. The prototype closes four rows and retains 182 rows as four "
++                 "explicit child hypotheses in its conditional 186-row assembly. HeavyMesh, OriginalSparseMesh "
++                 "and GeometryContracts3kmy are not compiled here. No full geometry, donor or registered acceptance.",
++        "prototype_mathematical_scope": PROTOTYPE_SCOPE,
+         "targets": COMPILE_TARGETS, "geometry_source_tail": GEOMETRY_TARGETS, "stages": [], "sources": [], "objects": [],
+         "probe_source": binding(Path(__file__)),
+     }
+@@ -854,6 +884,29 @@
+             for entry in copied:
+                 require_binding(build / entry["path"], entry)
+ 
++        # This separately pinned source is not a geometry replacement or a prefix probe.
++        check(PROTOTYPE["module"] not in names, "Prototype collides with an original geometry module")
++        prototype_raw = committed(PROTOTYPE["path"], "prototype-source")
++        prior.require_binding(prototype_raw, PROTOTYPE, "Changed committed finite-row prototype")
++        prototype_code = source_tokens(prototype_raw.decode(), PROTOTYPE["path"])
++        imports = [item for line in re.findall(r"(?m)^import[ \t]+([^\n]+)$", prototype_code)
++                   for item in line.split()]
++        check(imports == PROTOTYPE_IMPORTS and set(imports) <= set(deps + ["RouterFinal"]),
++              "Changed or unavailable prototype imports")
++        for entry in result["sources"]:
++            original_code = source_tokens((build / (entry["module"] + ".lean")).read_text(), entry["path"])
++            original_imports = [item for line in re.findall(r"(?m)^import[ \t]+([^\n]+)$", original_code)
++                                for item in line.split()]
++            check(PROTOTYPE["module"] not in original_imports, "Original source imports a prototype")
++        check(all(not (build / (PROTOTYPE["module"] + suffix)).exists() for suffix in SUFFIXES),
++              "Unaccepted prototype object already exists")
++        prototype_path = build / (PROTOTYPE["module"] + ".lean")
++        prototype_path.write_bytes(prototype_raw)
++        result["prototype_source"] = {**PROTOTYPE, "imports": imports}
++        result["sources"].append({"module": PROTOTYPE["module"], "path": PROTOTYPE["path"],
++                                  **binding(prototype_path)})
++        check(len(result["sources"]) == 59, "Wrong original-plus-prototype source coverage")
++
+         for module in COMPILE_TARGETS:
+             observed = observe_mathlib_private_object(runtime, rec, "precompile-" + module)
+             check(observed["file"]["binding"] == result["mathlib_private_object"]["file"]["binding"],
+@@ -884,9 +937,9 @@
+         checked_modules = deps + COMPILE_TARGETS
+         check(len(checked_modules) == len(set(checked_modules)) == 56,
+               "Wrong exact audit import coverage")
+-        check(set(GEOMETRY_TARGETS[2:]).isdisjoint(checked_modules),
++        check(set(GEOMETRY_TARGETS[1:]).isdisjoint(checked_modules),
+               "Audit would import an uncompiled continuation")
+-        audit = build / "E128HeavyMeshProbeAxioms3kmy.lean"
++        audit = build / "E128FiniteLinksPrototypeAxioms3kmy.lean"
+         audit.write_text("".join("import " + m + "\n" for m in checked_modules) + "\n"
+                          + "".join("#print axioms " + n + "\n" for n in AUDIT_THEOREMS))
+         _, stdout, stderr = rec.run("named-axioms",
+@@ -916,14 +969,18 @@
+         previous_as = result["resident_memory_budget"]["unchanged_RLIMIT_AS"]
+         check(resource.getrlimit(resource.RLIMIT_AS) == (previous_as["soft"], previous_as["hard"]),
+               "Diagnostic changed inherited address-space limits")
+-        result.update(status="passed_targeted_probe", named_axioms=axioms,
++        check(all(not (build / (module + ".olean")).exists() for module in GEOMETRY_TARGETS[1:]),
++              "An uncompiled original continuation object appeared")
++        result.update(status="passed_finite_row_prototype_diagnostic", named_axioms=axioms,
+                       fresh_compile_count=2, fresh_kernel_count=2, audit_modules=checked_modules,
+-                      interpretation="RouterFinal and HeavyMesh passed strict compilation and independent kernels "
+-                                     "under the sampled process-group RSS monitor. 54 dependency objects retain "
+-                                     "authenticated earlier successes. This diagnostic establishes no complete "
+-                                     "geometry, sparse-half donor or registered acceptance.")
++                      interpretation="RouterFinal and the exact finite-row prototype passed strict compilation, "
++                                     "independent kernels and eight named axiom audits under the unchanged sampled "
++                                     "RSS monitor. Four representative rows are closed; the conditional 186-row "
++                                     "assembly retains its four explicit hypotheses covering 182 other rows. The "
++                                     "54 dependency successes are inherited and authenticated. This diagnostic "
++                                     "does not accept HeavyMesh, a complete donor, or the registered problem.")
+     except Exception as error:
+-        result.update(status="failed_targeted_probe", error=type(error).__name__ + ": " + str(error),
++        result.update(status="failed_finite_row_prototype_diagnostic", error=type(error).__name__ + ": " + str(error),
+                       failure_kind="resource_environment_failure" if result["phase"] == "resource_environment"
+                       else "private_object_environment_failure" if result["phase"] == "private_object_environment"
+                       else "resident_memory_gate_failure" if rec.commands and rec.commands[-1].get("resource_gate_failed")
+@@ -932,10 +989,10 @@
+         result["ended_at_utc"] = utc()
+         write_json(rec.root / "verdict.json", result)
+         rec.index()
+-    if result["status"] != "passed_targeted_probe":
++    if result["status"] != "passed_finite_row_prototype_diagnostic":
+         print(result["error"], file=sys.stderr, flush=True)
+         return 1
+-    print("E128_BOUNDED_HEAVY_MESH_DIAGNOSTIC_PROBE_PASSED", flush=True)
++    print("E128_BOUNDED_FINITE_ROW_PROTOTYPE_DIAGNOSTIC_PASSED", flush=True)
+     return 0
+ 
+ 
+--- prior-workflow
++++ finite-prototype-workflow
+@@ -1,10 +1,10 @@
+-name: E128 bounded HeavyMesh RSS diagnostic (3kmy)
++name: E128 bounded finite-row prototype diagnostic (3kmy)
+ 
+ on:
+   push:
+     branches: [swarm/problem-Erdos128.erdos_128]
+     paths:
+-      - .github/workflows/erdos128-heavy-mesh-probe-session-3kmy.yml
++      - .github/workflows/erdos128-finite-links-probe-session-3kmy.yml
+   workflow_dispatch:
+ 
+ permissions:
+@@ -12,11 +12,11 @@
+   actions: read
+ 
+ concurrency:
+-  group: e128-heavy-mesh-probe-3kmy-${{ github.ref }}
++  group: e128-finite-links-probe-3kmy-${{ github.ref }}
+   cancel-in-progress: false
+ 
+ env:
+-  E128_PROBE_SOURCE: 411383407e561f496c539e034d7542f10d30d556
++  E128_PROBE_SOURCE: ea324cca5cf47c5f0f91df385af17c0f58c2355f
+ 
+ jobs:
+   probe:
+@@ -41,7 +41,7 @@
+           git -C control fetch --no-tags --depth=1 origin "$E128_PROBE_SOURCE"
+           test "$(git -C control rev-parse "$E128_PROBE_SOURCE^{commit}")" = "$E128_PROBE_SOURCE"
+           git -C control diff --exit-code "$E128_PROBE_SOURCE" HEAD -- verification/erdos128/session-3kmy/harness
+-          python3 -m py_compile control/verification/erdos128/session-3kmy/diagnostics/probe_heavy_mesh.py
++          python3 -m py_compile control/verification/erdos128/session-3kmy/diagnostics/probe_finite_links.py
+ 
+       - name: Prepare exact original Lean and Mathlib runtime
+         shell: bash
+@@ -49,29 +49,29 @@
+           set -euo pipefail
+           python3 -I control/verification/erdos128/session-3kmy/harness/prepare.py \
+             --bootstrap \
+-            --toolchain-dir "$RUNNER_TEMP/e128-3kmy-heavy/lean" \
+-            --formal-dir "$RUNNER_TEMP/e128-3kmy-heavy/formal-conjectures" \
+-            --output e128-3kmy-heavy-environment
++            --toolchain-dir "$RUNNER_TEMP/e128-3kmy-finite-links/lean" \
++            --formal-dir "$RUNNER_TEMP/e128-3kmy-finite-links/formal-conjectures" \
++            --output e128-3kmy-finite-links-environment
+ 
+       - name: Report physical and cgroup resident-memory budgets
+         shell: bash
+         run: |
+           set -euo pipefail
+-          python3 -I control/verification/erdos128/session-3kmy/diagnostics/probe_heavy_mesh.py \
+-            --report-resources --resource-report e128-3kmy-heavy-resource.json
++          python3 -I control/verification/erdos128/session-3kmy/diagnostics/probe_finite_links.py \
++            --report-resources --resource-report e128-3kmy-finite-links-resource.json
+ 
+-      - name: Monitor process-group RSS and check RouterFinal and HeavyMesh
++      - name: Monitor RSS and check RouterFinal plus the finite-row prototype
+         env:
+           GH_TOKEN: ${{ github.token }}
+         shell: bash
+         run: |
+           set -euo pipefail
+-          python3 -I control/verification/erdos128/session-3kmy/diagnostics/probe_heavy_mesh.py \
++          python3 -I control/verification/erdos128/session-3kmy/diagnostics/probe_finite_links.py \
+             --repository control \
+             --source-commit "$E128_PROBE_SOURCE" \
+-            --runtime e128-3kmy-heavy-environment/runtime.json \
+-            --resource-report e128-3kmy-heavy-resource.json \
+-            --output e128-3kmy-heavy-probe
++            --runtime e128-3kmy-finite-links-environment/runtime.json \
++            --resource-report e128-3kmy-finite-links-resource.json \
++            --output e128-3kmy-finite-links-probe
+ 
+       - name: Display failed probe diagnostics
+         if: failure()
+@@ -81,13 +81,13 @@
+           import json
+           from pathlib import Path
+           import secrets
+-          root = Path("e128-3kmy-heavy-probe")
++          root = Path("e128-3kmy-finite-links-probe")
+           marker = secrets.token_hex(16)
+           print("::stop-commands::" + marker, flush=True)
+           verdict = root / "verdict.json"
+           if verdict.is_file():
+               result = json.loads(verdict.read_bytes())
+-              print("HEAVY_MESH_DIAGNOSTIC_STATUS", result.get("status"), result.get("error"), flush=True)
++              print("FINITE_ROW_PROTOTYPE_DIAGNOSTIC_STATUS", result.get("status"), result.get("error"), flush=True)
+           path = root / "commands.json"
+           if path.is_file():
+               for row in json.loads(path.read_bytes()):
+@@ -114,12 +114,12 @@
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: e128-heavy-mesh-probe-3kmy-${{ github.run_id }}-${{ github.run_attempt }}
++          name: e128-finite-links-probe-3kmy-${{ github.run_id }}-${{ github.run_attempt }}
+           path: |
+-            e128-3kmy-heavy-environment
+-            e128-3kmy-heavy-resource.json
+-            e128-3kmy-heavy-probe
+-            control/verification/erdos128/session-3kmy/diagnostics/probe_heavy_mesh.py
++            e128-3kmy-finite-links-environment
++            e128-3kmy-finite-links-resource.json
++            e128-3kmy-finite-links-probe
++            control/verification/erdos128/session-3kmy/diagnostics/probe_finite_links.py
+             control/verification/erdos128/session-3kmy/diagnostics/recover_geometry.py
+           retention-days: 30
+           if-no-files-found: warn
