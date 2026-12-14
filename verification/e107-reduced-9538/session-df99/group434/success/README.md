@@ -1,0 +1,17 @@
+# Group434 authenticated exact closure
+
+The unchanged reader SHA25665e8cae4babf9433e00ae35ef7b33620a073fdae9c2cc54f48848e2d89e5c4d8 genuinely authenticated the original Group434 artifact in hosted recovery run49233881056/attempt1, job151463981490, activation51b83dde01efb7c738bc4ac48aa9d302292bf67a. The new complete report is27,735 bytes with SHA25618d98a15f928d4baa57ed9aae8f4511081d75d0890868337846b0067afd9935d:13,413 checks, zero failures, actual exit0 and empty stderr. This is a fresh actual report, distinct from the two earlier observed local reports lost before publication.
+
+The authoritative proof run remains49217935260/attempt1, original activation1e84f05dc7c38b3de5ba1bafa76d74f28912b297, job151412630839, artifact16722225076. Its41,453,490-byte original ZIP matches SHA2560820b4002a7dcc93ad30643f536d70c310d6629b724a4f27bbd6c566e80787ad. No Lean was rerun for recovery. Six actual stock stages,14 strict compiler passes,14 independent kernel replays,16 literal types,28 standard-only named axiom reports,34 original commands,102 raw stdout/stderr/resource streams and109 trusted inputs are authenticated.
+
+The only conclusion is the unconditional `E107Group434Df99.closed : OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H4`, covering cases[434,512). Original source and author credit remain unchanged. There is no claim for the entire quadrant, root/all990, upstream submission, merge or leaderboard points. Only the existing Group434 scope can be released after durable readback.
+
+## Complete evidence
+
+The original compact nine-file package is preserved under package/. Its199,050-byte gzip archive has SHA256bbac14ec1263804799521cd7dfe5ffa9f9210c64b4ce4889e464615654b7b92a and preserves177 exact inner files. Because the connector cannot reread binary Git blobs, that one file is represented losslessly as canonical base64 text. ARCHIVE_REPRESENTATION.json gives both identities and exact restoration instructions. All eight remaining original package files and every original manifest/checksum remain unchanged. The direct actual report and raw reader execution receipt/stdout/stderr are also available under actual/.
+
+Fresh terminal host metadata and the complete918,266-byte job log are retained. All219 actual package frame events reconstruct exactly9 files/654,075 bytes, bound by manifest SHA256b2860a292648c19b0f4590a6ff4cc9078c30434b786a10b640d8a12134c371a7. Frame decoding passed947 checks, bounded original packaging passed2529 checks, and independent inner validation passed909 checks after authenticating all177 archive files and the complete13,413-row original passing check log. The parent independently confirmed the full frame reconstruction and actual original report. Own review schema corrections are documented and changed no reader, artifact, or acceptance rule.
+
+The original stock checker retains at most its last6000 inner-log characters. Complete outer command streams are preserved; this original diagnostic limit is not hidden or broadened by recovery. Fresh hosted job success and a complete validated END-bound frame set were both required; FINAL.complete alone was never used as proof acceptance.
+
+The local executor was offline during this checkpoint. Complete current ref/tree/ledger synchronization, expected-parent nonforced Git-data updates, exact tree checking and direct connector rereads preserve every peer file and claim. Native pull/rebase/readback is not claimed. This checkpoint records successful evidence; the narrow ownership release follows only after exact durable readback.
