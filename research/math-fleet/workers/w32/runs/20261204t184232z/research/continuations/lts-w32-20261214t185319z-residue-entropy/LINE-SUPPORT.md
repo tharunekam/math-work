@@ -1,0 +1,35 @@
+# Non-strict common-line masks and interval-divisor aggregation
+
+Research only. This is not a solution of the balanced root.
+
+## Actual construction and pin decoding
+
+Let E=Z[omega], N(x+y omega)=x^2-xy+y^2. At each of b distinct split primes p_i choose one of the two linear projections l_i:E→F_{p_i} and an arbitrary affine offset c_i. For a point x define its exact support T(x)={i:l_i(x)=c_i}. Write P_T=product of p_i over T, with P_empty=1. The two colors consist of distinct actual lattice points; allow any quotas in any occupied exact support cells. In particular for b=5 and |T(x)|=3, all mixed pairs share at least one prime, although no common prime is forced if all ten cells are occupied in each color. This differs from strict binary orientation masks: a point at an omitted prime is unrestricted except for not lying on that prime's chosen affine line. A norm may be divisible by omitted primes, and the strict XOR gcd decoder is invalid here.
+
+For a mixed pair from T,S, the actual positive label L=N(a-b) is divisible by P_{T∩S}. Fix a pin a in S, and equal-distance targets b,c in T. At p in T, the projection l_i(b-c)=0. If p also lies outside S, then l_i(a-b)=l_i(a-c) is nonzero. Since the norm is the product of the two split projections modulo p, equality of norms cancels this nonzero factor and forces the other projection of b-c to be zero. Thus p divides b-c as an Eisenstein integer, and p^2 divides N(b-c). Combining coprime primes gives the exact necessary divisor
+
+    P_T P_{T\S} | N(b-c).
+
+This statement does not require strict unit multipliers, and applies equally to affine translated lines. For distinct targets the squared chord is at least that divisor. If Delta_T is the squared diameter of the target cell, the pinned fiber capacity is 1 when Delta_T<P_T P_{T\S}; otherwise it is bounded by min(|X_T|,floor(sqrt(16 Delta_T/(P_T P_{T\S})))). The proof is the convex cyclic polygon perimeter bound <=4 sqrt(Delta_T) from the previous packet, or twice the chord for a two-point fiber. In particular, for h-of-b masks with all cells occupied, b=2h-1, choose S containing the complement of T and a smallest-prime index in T. If Delta_T<P_T^2/min_{i∈T}p_i for all cells, each such pin is injective on X_T. Hence K>=max(m,n)/binom(b,h) (for fixed b,h); the constant decays when b grows, so no uniform growing-block obstruction follows.
+
+## Interval-divisor aggregation without exact fingerprints
+
+For each occupied mixed cell pair j let C_j be its actual attained label set and b_j a certified lower bound from both directional pin caps. Let [l_j,u_j] contain C_j, e.g. actual min/max in a finite replay or an independently proved geometric interval. Let d_j=P_{T∩S}; then C_j lies in E_j={positive multiples of d_j in [l_j,u_j]}. For any subset J,
+
+    K >= sum_{j∈J} b_j - sum_{i<j in J} |E_i∩E_j|.
+
+For the intersection, use lcm(d_i,d_j) and the intersected interval. Proof: each attained label of multiplicity r contributes r-choose(r,2)<=1 for r>=1; labels of multiplicity zero contribute zero. This is a lower bound on actual palette cardinality, not a claim that any envelope label is realized.
+
+A stronger exact relaxation: let w(L)=# {j∈J:L∈E_j}, and let h_r count all positive integers in the union of E_j of weight r. For any actual K-label set, sum of its weights is at least sum b_j, because each C_j lies in E_j. On the other hand it is at most the sum of the K largest weights from the full envelope (pad zeros if necessary). Hence K is at least the smallest k for which this top-k weight sum reaches sum b_j. This is computable by descending weights and is never weaker than the pairwise certificate for the same J: for each r>=1, r-1<=choose(r,2), so the sum of the k largest weights is <= k+sum |E_i∩E_j|. A strict abstract arithmetic example uses d=(2,3,5), a common interval [29,35], b=(2,2,2). The only multiple belonging to more than one envelope is 30 (weight 3). Pairwise bound 6-3=3; top three weights total 5, so K>=4. This is an arithmetic relaxation example, not a claimed planar construction.
+
+For five squarefree primes, compute h_r exactly without enumerating all distances or integers: split the interval endpoints into disjoint consecutive segments on which active constraints are constant. For each segment [l,u] and subset M, number of integers divisible by P_M is floor(u/P_M)-floor((l-1)/P_M). Boolean-lattice Möbius inversion produces the exact number of integers with divisibility support precisely M. Their common weight is the number of active constraints whose divisor mask is contained in M. Sum by weight. This counts a necessary integer envelope, even if the norm form imposes further restrictions.
+
+## Executed finite construction and independent arithmetic replay
+
+Three split-prime pools (7,13,19,73,313), (7,19,37,109,1009), (13,19,31,127,1009), sizes 20,40,80,120 per color. For each exact three-support mask T multiply small Eisenstein multipliers by a generator of the ideal of norm P_T; filter for exact support. Both colors initially occupy all ten masks with equal quotas, alternate nearest candidates, and use 5000 proposals at the same initial radius ceiling to improve complete mixed palette with quota transfers but no empty cell. Every final spectrum primitive, every selected prime active, all radii far below full rational CRT period. No mixed pair uncovered. All twelve improve their own radial seeds; best 229→167 at 20+20 (27.07%); compact same-cardinality lattice controls win all cases. The proposal RNG and finite ceilings are worker-selected and no optimality is certified.
+
+Independent BigInt replay uses 4N=(2x-y)^2+3y^2, recomputes exact supports, all 136800 mixed edges in the 24 configurations, all actual pinned fibers in both directions, 13319 same-cell collision secant divisibilities, and 1119 chosen interval overlap checks. All 24 arithmetic aggregation bounds exceed their strongest single geometric cell bound, and five exceed the actual best single pin (example 51 versus 20, actual K=167). The exact top-weight envelope and a local subset search (2424 relaxation evaluations) do not improve the pairwise bound on these 24 configurations. This negative result is recorded, not hidden. It suggests the selected interval constraints already have nearly disjoint envelopes and the remaining obstacle is scalar compression itself.
+
+## Review and limitations
+
+The argument is ordinary mathematics, not a full Lean proof. Same-worker separate implementations; no external reviewer. The exact geometric min/max intervals are extracted from complete mixed edges, not claimed as predictive a priori bounds. Radius ceilings match each optimization seed, not the compact control. Finite pools do not establish divergent weighted mass. The fixed-support corollary is not uniform in b. No official root acceptance or submission. The code uses Number arithmetic only for bounded exact integer quantities in the tested pools, with independent BigInt cap and overlap replay; the envelope inversion is a separate integer count, not an actual palette generator.
