@@ -1,0 +1,50 @@
+{
+  "archive_code_executed": false,
+  "argv": [
+    "/workspace/scratch/448e01ac7b0a/e128-026b/controls/authenticate_final_receipt.py",
+    "--control-root",
+    "/workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-v4hfqi3a/missing-control",
+    "--plan",
+    "/workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-v4hfqi3a/missing-plan",
+    "--archive",
+    "/workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-v4hfqi3a/missing-archive",
+    "--receipt",
+    "/workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-v4hfqi3a/missing-receipt",
+    "--metadata",
+    "/workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-v4hfqi3a/missing-metadata",
+    "--shard-reports",
+    "/workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-v4hfqi3a/missing-shards",
+    "--output",
+    "/workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-v4hfqi3a/real-reader-refusal.json",
+    "--require-pass"
+  ],
+  "checked_count": 0,
+  "checks": [],
+  "complete": false,
+  "ended_at_utc": "2026-12-14T12:27:28.703162+00:00",
+  "error": {
+    "message": "[Errno 2] No such file or directory: '/workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-v4hfqi3a/missing-metadata'",
+    "stage": "initialization",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/448e01ac7b0a/e128-026b/controls/authenticate_final_receipt.py\", line 606, in main\n    report.update(authenticate(args, audit))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/448e01ac7b0a/e128-026b/controls/authenticate_final_receipt.py\", line 465, in authenticate\n    metadata = json_file(args.metadata)\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/448e01ac7b0a/e128-026b/controls/authenticate_final_receipt.py\", line 135, in json_file\n    return json.loads(regular_file(path).read_bytes(), object_pairs_hook=unique)\n                      ^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/448e01ac7b0a/e128-026b/controls/authenticate_final_receipt.py\", line 99, in regular_file\n    if not stat.S_ISREG(path.stat().st_mode):\n                        ^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 840, in stat\n    return os.stat(self, follow_symlinks=follow_symlinks)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/448e01ac7b0a/e128-026b/review/e128-final-reader-fixtures-v4hfqi3a/missing-metadata'\n",
+    "type": "FileNotFoundError"
+  },
+  "exit_code": 1,
+  "failed_checks": [],
+  "full_Erdos128_proved": false,
+  "new_lean_or_kernel_execution": false,
+  "new_object_body_reauthentication": false,
+  "original_d2_donor_receipt_authenticated": false,
+  "original_rows_1_4_receipt_authenticated": false,
+  "partial_observations": {},
+  "reader": {
+    "bytes": 41435,
+    "git_blob": "e06633f6c1da4d9207ea5fb20dc1a657e4f735ad",
+    "sha256": "d88ef224922b3e6eba4ce1adc931265ef6407f3e5530e1b0c6c64493baef09f5"
+  },
+  "registered_stock_verdict": null,
+  "require_pass_requested": true,
+  "schema_version": 1,
+  "session_id": "sess-20261214-0607-026b",
+  "started_at_utc": "2026-12-14T12:27:28.698323+00:00",
+  "status": "REJECTED_ORIGINAL_D2_RECEIPT_AUTHENTICATION"
+}
