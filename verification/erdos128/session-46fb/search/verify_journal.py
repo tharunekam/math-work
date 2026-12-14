@@ -14,13 +14,16 @@ import sys
 cli = argparse.ArgumentParser(description=__doc__)
 cli.add_argument("journal", type=Path)
 cli.add_argument("--report", type=Path, required=True)
+cli.add_argument("--search-source", choices=["d2_search.py", "d2_search_v2.py"],
+                 default="d2_search.py")
 args = cli.parse_args()
 root = Path(__file__).resolve().parents[1]
 records = [json.loads(line) for line in args.journal.read_text().splitlines() if line]
 header = records[0]["header"]
 require = lambda condition, message: None if condition else (_ for _ in ()).throw(ValueError(message))
-require(header["source_sha256"] == sha256((root / "search/d2_search.py").read_bytes()).hexdigest(),
+require(header["source_sha256"] == sha256((root / "search" / args.search_source).read_bytes()).hexdigest(),
         "search source mismatch")
+require(header["orders"] in ([], [[0, 5]]), "unapproved orientation restriction")
 original = root / "inputs/verify_rlt.py"
 input_manifest = json.loads((root / "inputs/manifest.json").read_text())
 original_sha = next(item["sha256"] for item in input_manifest["files"]

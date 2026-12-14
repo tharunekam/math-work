@@ -1,0 +1,44 @@
+E128Session46fb/Reflection.lean:28:55: error: failed to synthesize
+  Decidable (Function.Involutive rho)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+E128Session46fb/Reflection.lean:57:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  rho (rho i) = rho (rho j)
+but is expected to have type
+  i = j
+E128Session46fb/Reflection.lean:103:6: error: Type mismatch: After simplification, term
+  sum_rho fun i => if a (rho i) = true then w i else 0
+ has type
+  @Eq ℝ (∑ i, if a (rho (rho i)) = true then w (rho i) else 0) (∑ i, if a (rho i) = true then w i else 0)
+but is expected to have type
+  @Eq ℝ (∑ i, if a i = true then w (rho i) else 0) (∑ i, if a (rho i) = true then w i else 0)
+E128Session46fb/Reflection.lean:120:10: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (if donorRel true i j then t (rho i) * t (rho j) else 0) = if _a then t (rho i) * t (rho j) else 0
+Error: Application type mismatch: The argument
+  instDecidableRelXDonorRel true (rho i) (rho j)
+has type
+  Decidable (donorRel true (rho i) (rho j))
+but is expected to have type
+  Decidable _a
+in the application
+  @ite ℝ _a (instDecidableRelXDonorRel true (rho i) (rho j))
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+t : X → ℝ
+i : X
+a✝¹ : i ∈ Finset.univ
+j : X
+a✝ : j ∈ Finset.univ
+⊢ (if donorRel true i j then t (rho i) * t (rho j) else 0) =
+    if donorRel true (rho i) (rho j) then t (rho i) * t (rho j) else 0
+E128Session46fb/Reflection.lean:150:6: error: Type mismatch: After simplification, term
+  ht (rho i)
+ has type
+  0 ≤ t (rho i) ∧ t (rho i) ≤ w (rho (rho i))
+but is expected to have type
+  0 ≤ t (rho i) ∧ t (rho i) ≤ w i

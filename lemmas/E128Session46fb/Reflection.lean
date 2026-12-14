@@ -25,7 +25,7 @@ def rho (i : X) : X :=
 
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 2000000 in
-theorem rho_involutive : Function.Involutive rho := by decide +kernel
+theorem rho_involutive : ∀ i : X, rho (rho i) = i := by decide +kernel
 
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 2000000 in
@@ -117,7 +117,7 @@ theorem edge_rho (t : X → ℝ) :
       intro i _
       apply Finset.sum_congr rfl
       intro j _
-      rw [rho_edges i j]
+      simp only [rho_edges i j]
     _ = ∑ i, ∑ j, if donorRel true (rho i) j then t (rho i) * t j else 0 := by
       apply Finset.sum_congr rfl
       intro i _
