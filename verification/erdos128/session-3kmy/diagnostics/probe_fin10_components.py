@@ -23,7 +23,7 @@ from common import Recorder, binding, require_binding, utc, write_json
 from validate import source_tokens
 import recover_geometry as prior
 
-SOURCE_COMMIT = "48af01b41d61e5e6b964624e83710dfc6cfad9c1"
+SOURCE_COMMIT = "a566d2f8ce0a2c83cfb3bdc16dc7d767861f9971"
 READER_BLOB = "75deb3b5d91380597d2ad9462f584ed6d47f0632"
 ROOT = "verification/erdos128/session-3kmy/"
 GEOMETRY_TARGETS = ["RouterFinal", "HeavyMesh", "OriginalSparseMesh", "GeometryContracts3kmy"]
@@ -40,7 +40,7 @@ EXTRA_SOURCES = [
     },
     {
         "bytes": 2768,
-        "git_blob": "d6f7ca8628cafc8b67b4a8560b27b784688d025b",
+        "git_blob": "fbfbe21ab21af5904e4de1fb511cd10d3048043e",
         "imports": [
             "Midpoint",
             "Mathlib.Analysis.Convex.StdSimplex",
@@ -48,7 +48,7 @@ EXTRA_SOURCES = [
         ],
         "module": "CoversUnion",
         "path": "lemmas/E128Session3kmy/Exceptional/CoversUnion.lean",
-        "sha256": "3a19054a3b0fb71a268b42544242fe4633712f36724df4779f113045d45f4949"
+        "sha256": "d07687d90e6c9788660c2ca557fb080ccc3937cd186984d659012c12855d3374"
     },
     {
         "bytes": 5342,
@@ -111,10 +111,10 @@ COMPILE_TARGETS = ["MeshFifteen", "CoversUnion", "W160Mask", "SupportLift",
                    "TenSupportHom", "TenSupportTable"] + GEOMETRY_TARGETS + ["FifteenAssembly"]
 FROZEN_FULL_REQUEST = {
     "bytes": 111770,
-    "sha256": "3b282e3d9ac00d68b5c55eca8c57e3dffe2bb54fd72b12737ad6b16371ff6757",
-    "git_blob": "7e366dc06d78bfa0bf8d734ab6610af8b055d81a"
+    "sha256": "5b06d30a759ad385e124a3e10d6ab1160bf28b54c779c97b116c8ad9e70c584a",
+    "git_blob": "a67529d1141543c9367b8d1d31f5df5af166eafb"
 }
-SOURCE_TREE = "f7aa3a9609e65268934f2da72fb32532d51c0e20"
+SOURCE_TREE = "152d47f6394e2304697e8acb77f9ac50963857bf"
 ROUTER = {
     "bytes": 2885,
     "sha256": "ce4dca4c53a945a0cfa56618634b54540582885a3e280bae72a592e2035d41d7",
