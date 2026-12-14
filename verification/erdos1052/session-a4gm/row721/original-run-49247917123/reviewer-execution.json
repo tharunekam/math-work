@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "review_session": "sess-20261214-0603-a4gm",
+  "command": "python3 authenticate.py",
+  "scope": "Archive authentication only; no Lean or subprocess execution by the reviewer",
+  "attempts": [
+    {
+      "status": "REVIEW_PARSER_REJECTED_ECHOED_SOURCE_LINE",
+      "exit_code": 1,
+      "stdout": "Traceback (most recent call last):\n  File \"/home/agent/.codex/skills/remote-skills/.math-runtime-sess-20261214-0603-a4gm/artifact-row721-original/authenticate.py\", line 149, in <module>\n    value=json.loads(line.split(marker,1)[1])\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py\", line 354, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\njson.decoder.JSONDecodeError: Invalid control character at: line 1 column 17 (char 16)\n",
+      "correction": "Only emitted JSON objects after the original log markers are records; a GitHub runner echo of the Python print source is ignored. Exact expected command/chunk inventory remains mandatory."
+    },
+    {
+      "status": "AUTHENTICATION_PASSED",
+      "exit_code": 0,
+      "stdout": "{\"actual_commands\": 26, \"actual_native_objects_hashed\": 12, \"actual_zip_binding\": {\"bytes\": 3645587, \"git_blob\": \"4736257aa74209c53c5f2073f253448adafdc7c5\", \"sha256\": \"4e470902334d16e0bcf85a91992d6d2e50add6e546970ad33316e536ea973fac\"}, \"artifact_id\": 16732517644, \"checks_passed\": 1291, \"control_commit\": \"404791a3d937467c48a466fce02c4a9af6be309b\", \"control_git_binding_checks\": 6, \"driver_wall_seconds\": 124.015002, \"encoded_actions\": 833, \"evidence_entries\": 195, \"job_id\": 151510417861, \"job_log_binding\": {\"bytes\": 418752, \"git_blob\": \"7d25482d8af5d0e28d74e4e19716dc7dca760617\", \"sha256\": \"8c019b67b1ce248ca3afd683bfab9c0282ac5b37a75d30a81ec225f4bcb9b7d1\"}, \"max_sampled_rss_bytes\": 1174175744, \"official_stock_checked\": false, \"original_actions\": 838, \"original_author_session\": \"sess-20261214-0600-9a73\", \"original_segments\": 27, \"raw_export_chunks\": 90, \"raw_export_files\": 76, \"receipt_binding\": {\"bytes\": 42070, \"git_blob\": \"02f623abd1636a770fbc14b55653d2c0671cbfc0\", \"sha256\": \"6a6a0fc58c3b62ec590a1960d844c708cec283fd839294dc8bcbc0901b9b9507\"}, \"repeated_final_reports\": 14, \"review_session\": \"sess-20261214-0603-a4gm\", \"reviewer_executed_lean\": false, \"reviewer_generated_witness\": false, \"run_id\": 49247917123, \"schema_version\": 1, \"scope\": \"Original unchanged row721 acceptance, authenticated from the original hosted execution and complete artifact bytes; no new Lean run.\", \"source_checkpoint\": \"dcf84a54107b9684fd1c8fbfb4b08d5444c2c04a\", \"source_git_binding_checks\": 82, \"source_modified\": false, \"status\": \"AUTHENTICATED_ORIGINAL_ROW721_ACCEPTANCE\", \"strict_compiles\": 12, \"target_native_replays\": 12, \"total_named_reports\": 82, \"unique_named_axiom_reports\": 68, \"whole_H3_proved\": false, \"zero_word_tail_actions\": 5, \"zip_entries\": 197}\n"
+    }
+  ]
+}

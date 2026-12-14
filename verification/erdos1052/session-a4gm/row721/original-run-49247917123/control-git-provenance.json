@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "control_commit": "404791a3d937467c48a466fce02c4a9af6be309b",
+  "parents": [
+    "919c9841e79e6f8b7029699675bb01d1a8ffab0e"
+  ],
+  "tree": "73d6e3fdfc1fac3d211c0f2e2e9da4a8de0fa4d0",
+  "control_file_bindings": [
+    {
+      "path": "verification/erdos1052/session-9a73/row721/hosted-gate/export.py",
+      "artifact_git_blob": "ec0f46be992cc02975680db4c1f7cabb995e5293",
+      "immutable_git_blob": "ec0f46be992cc02975680db4c1f7cabb995e5293",
+      "match": true,
+      "sha256": "6c35ed47a3f3cdb7030a0ef78f388f23d645dc6feaac5f0439ff5350f2377776",
+      "bytes": 2647
+    },
+    {
+      "path": "verification/erdos1052/session-9a73/row721/hosted-gate/install-lean.sh",
+      "artifact_git_blob": "636cd5f1b690bb05ae3101267c1e0cb1a4545282",
+      "immutable_git_blob": "636cd5f1b690bb05ae3101267c1e0cb1a4545282",
+      "match": true,
+      "sha256": "0242d7bc6b834fedfbe0b177070793f0fb253065e2cecae06e08bfe03ca3b130",
+      "bytes": 1492
+    },
+    {
+      "path": "verification/erdos1052/session-9a73/row721/hosted-gate/launch.json",
+      "artifact_git_blob": "ccd181eaeb7e5bc2c9e2a6e126aa771310095861",
+      "immutable_git_blob": "ccd181eaeb7e5bc2c9e2a6e126aa771310095861",
+      "match": true,
+      "sha256": "4ab37016f3c7b89d3e0c026ab182d0e38cee82dbb155280a7267a5c4080d0dc4",
+      "bytes": 871
+    },
+    {
+      "path": "verification/erdos1052/session-9a73/row721/hosted-gate/manifest.json",
+      "artifact_git_blob": "72d13bb36a8041a6b7507bbeb3a78007dbe675aa",
+      "immutable_git_blob": "72d13bb36a8041a6b7507bbeb3a78007dbe675aa",
+      "match": true,
+      "sha256": "827d7a64df12e0a4926bbe68d1dea5f4c290bac37fe1ee2c42220fc30abd1950",
+      "bytes": 25940
+    },
+    {
+      "path": "verification/erdos1052/session-9a73/row721/hosted-gate/prepared-workflow.yml",
+      "artifact_git_blob": "79735a1833ad0107a78835cb45737e322a055d3b",
+      "immutable_git_blob": "79735a1833ad0107a78835cb45737e322a055d3b",
+      "match": true,
+      "sha256": "ef5790c146e09a729a868924bd66b0995fed1f70f2ef2122a7c9ec3b00f1b8ae",
+      "bytes": 3586
+    },
+    {
+      "path": "verification/erdos1052/session-9a73/row721/hosted-gate/verify.py",
+      "artifact_git_blob": "fbee9aafa73bdd4a23c73f98ea2a4610af87c851",
+      "immutable_git_blob": "fbee9aafa73bdd4a23c73f98ea2a4610af87c851",
+      "match": true,
+      "sha256": "0572bbe6ae2565fecbed1ecbf62a818f3c5cba69ae5385d61654351109513716",
+      "bytes": 34897
+    }
+  ],
+  "installed_workflow": {
+    "sha": "79735a1833ad0107a78835cb45737e322a055d3b",
+    "filename": ".github/workflows/e1052-row721-9a73.yml",
+    "status": "added",
+    "additions": 88,
+    "deletions": 0,
+    "changes": 88,
+    "blob_url": "https://github.com/tharunekam/math-work/blob/404791a3d937467c48a466fce02c4a9af6be309b/.github%2Fworkflows%2Fe1052-row721-9a73.yml",
+    "raw_url": "https://github.com/tharunekam/math-work/raw/404791a3d937467c48a466fce02c4a9af6be309b/.github%2Fworkflows%2Fe1052-row721-9a73.yml",
+    "contents_url": "https://api.github.com/repos/tharunekam/math-work/contents/.github%2Fworkflows%2Fe1052-row721-9a73.yml?ref=404791a3d937467c48a466fce02c4a9af6be309b",
+    "patch": "@@ -0,0 +1,88 @@\n+name: Exact row721 one-stage full gate (9a73)\n+on:\n+  push:\n+    branches: [swarm/problem-Erdos1052.erdos_1052]\n+    paths:\n+      - .github/workflows/e1052-row721-9a73.yml\n+      - verification/erdos1052/session-9a73/row721/hosted-gate/launch.json\n+permissions:\n+  contents: read\n+  actions: read\n+concurrency:\n+  group: e1052-row721-9a73\n+  cancel-in-progress: false\n+jobs:\n+  verify:\n+    if: github.repository == 'tharunekam/math-work'\n+    runs-on: ubuntu-24.04\n+    timeout-minutes: 60\n+    steps:\n+      - name: Initialize unsuccessful receipt\n+        shell: bash\n+        run: |\n+          mkdir -p result\n+          python3 -I - <<'PY'\n+          import json, os\n+          from pathlib import Path\n+          Path(\"result/receipt.json\").write_text(json.dumps({\n+              \"schema_version\": 1, \"session_id\": \"sess-20261214-0600-9a73\",\n+              \"scope\": \"h3_row721_sixHoles16529_compact_9a73\",\n+              \"success\": False, \"status\": \"NOT_STARTED\",\n+              \"original_row_721_proved\": False, \"whole_H3_proved\": False,\n+              \"stock_verdict\": None,\n+              \"workflow\": {k: os.environ.get(k) for k in\n+                  (\"GITHUB_SHA\", \"GITHUB_RUN_ID\", \"GITHUB_RUN_ATTEMPT\",\n+                   \"GITHUB_WORKFLOW_REF\")}\n+          }, indent=2) + \"\\n\")\n+          PY\n+      - name: Check out exact control and proof sources\n+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262\n+        with:\n+          ref: ${{ github.sha }}\n+          path: control\n+          fetch-depth: 1\n+          persist-credentials: false\n+          sparse-checkout: |\n+            .github/workflows\n+            lemmas/H3ResidualF2f3\n+            lemmas/H3SegmentedF2f3\n+            lemmas/E1052Session9a73\n+            verification/erdos1052/session-9a73/row721\n+            verification/erdos1052/session-9a73/row692/inputs\n+      - name: Check disabled launch and frozen source admission\n+        id: admission\n+        shell: bash\n+        run: python3 -I control/verification/erdos1052/session-9a73/row721/hosted-gate/verify.py --control control --out result --configure\n+      - name: Run selected bounded source and native gates\n+        if: steps.admission.outputs.enabled == 'true'\n+        shell: bash\n+        run: python3 -I control/verification/erdos1052/session-9a73/row721/hosted-gate/verify.py --control control --out result\n+      - name: Export uncompressed critical receipts and raw streams\n+        if: always()\n+        shell: bash\n+        run: |\n+          if test -f control/verification/erdos1052/session-9a73/row721/hosted-gate/export.py; then\n+            python3 -I control/verification/erdos1052/session-9a73/row721/hosted-gate/export.py --out result\n+          else\n+            python3 -I - <<'PY'\n+          import base64, hashlib, json\n+          from pathlib import Path\n+          p = Path(\"result/receipt.json\")\n+          raw = p.read_bytes()\n+          print(\"ROW7219A73_EXPORT \" + json.dumps({\n+              \"path\": \"receipt.json\", \"bytes\": len(raw),\n+              \"sha256\": hashlib.sha256(raw).hexdigest(),\n+              \"part\": 1, \"parts\": 1, \"encoding\": \"base64\",\n+              \"compression\": None, \"base64\": base64.b64encode(raw).decode()\n+          }), flush=True)\n+          PY\n+          fi\n+      - name: Preserve complete sources, objects, streams, and resource samples\n+        if: always()\n+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n+        with:\n+          name: row721-9a73-${{ github.run_id }}-${{ github.run_attempt }}\n+          path: result/\n+          if-no-files-found: error\n+          retention-days: 90\n+          compression-level: 6"
+  },
+  "source_checkpoint": "dcf84a54107b9684fd1c8fbfb4b08d5444c2c04a",
+  "original_header": {
+    "commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+    "path": "lemmas/E1052H3Ced9/remaining/CellSixHoles16529.lean",
+    "sha256": "2e59107dcea8e6e2fc0d7f31ae016f09084f4fc39a3a8769f2cabf14b6b17779",
+    "git_blob": "b545551d4f4acb801e0623b75fde6c3e3f53a361",
+    "bytes": 1195
+  }
+}
