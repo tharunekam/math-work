@@ -1,0 +1,37 @@
+name: Erdos 128 GPath semantic replay
+on:
+  push:
+    branches: [swarm/problem-Erdos128.erdos_128]
+    paths:
+      - 'verification/erdos128/session-b74a/gpath/hosted/request.json'
+      - '.github/workflows/erdos128-gpath-session-b74a.yml'
+permissions:
+  contents: read
+concurrency:
+  group: erdos128-gpath-session-b74a
+  cancel-in-progress: false
+jobs:
+  replay:
+    name: Replay the exact GPath helper package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            verification/erdos128/session-b74a/gpath/hosted
+      - name: Check exact sources, literal types, axioms and fresh kernel replay
+        run: |
+          set -euo pipefail
+          python3 -I evidence/verification/erdos128/session-b74a/gpath/hosted/replay.py "$GITHUB_WORKSPACE/results"
+      - name: Archive complete source bindings and actual checker results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos128-gpath-b74a-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 60
