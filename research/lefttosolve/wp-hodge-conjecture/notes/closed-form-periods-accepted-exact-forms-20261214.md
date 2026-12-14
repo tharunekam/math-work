@@ -1,0 +1,9 @@
+# Closed-form period descent accepted; exact-form kernel candidate
+
+Native run [49195054907](https://github.com/tharunekam/math-work/actions/runs/49195054907/job/151338918538) compiled and audited the exact W863ClosedFormPeriods source 0b804e7e90bc7fd50612f9527a3eebb5f24cff4c at worker ef01c95d7260a40186ca793b92342cd7c70711e7. At 2026-12-14 02:29:01 UTC both declarations passed with precisely propext, Classical.choice, Quot.sound. All 148 preceding pass records match; 149 modules and 367 commands passed. The downloaded artifact's SHA256 and ZIP CRCs were independently checked, including worker, source SHA256, module inventory and command totals. See research/lefttosolve/wp-hodge-conjecture/receipts/49195054907/native-receipt.json. Two distinct new theorems only are credited.
+
+Mathematics: tangent-closed C1 ambient forms of any degree descend through smooth supported homology by tangent factorization and Stokes. Every such form determines a unique complex ordinary singular cohomology class whose evaluation on every smooth supported rational cycle equals its actual integral. This is not surjectivity or harmonic comparison.
+
+Next candidate e7e6430cbd72d87d523ebe2f7f05e0a831458955: Stokes gives integral_C dη = integral_{∂C} η = 0 for every positive-degree smooth cycle C. Since every rational homology class has a smooth representative, donor duality forces any ordinary singular class representing those exact periods to be zero. This is a kernel direction, not injectivity of de Rham comparison. Two proposed theorems, no credit until strict native audit.
+
+W390 signed landing and matching canonical blob freshly observed; H2 stock verdict remains accepted, canonical proof lookup 404. No duplicate filing; cash-prize clearance is outstanding. No local Lean executable; candidate needs native verification.
