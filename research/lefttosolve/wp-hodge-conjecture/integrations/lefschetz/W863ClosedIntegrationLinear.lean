@@ -48,18 +48,37 @@ theorem exists_linear_integration (hX : SmoothProj n d X)
     intro z
     obtain ⟨c, hx, hs, hz, hclass⟩ :=
       W863OrdinaryHodge.exists_smooth_representative hX j z
-    rw [← hclass, map_add, LinearMap.add_apply, ha v c hx hs hz,
-      ha w c hx hs hz, ha (v+w) c hx hs hz, F.map_add]
-    exact period_add (F v) (F w) (smooth v) (smooth w) c hs
+    rw [← hclass]
+    let q : Homology ℚ (TopCat.of X) j := supportedClass j X c hx hz
+    let u : Homology ℂ (TopCat.of X) j := qToCHomology (TopCat.of X) j q
+    change cohomologyEquivDualHomology ℂ (TopCat.of X) j (a (v + w)) u =
+      cohomologyEquivDualHomology ℂ (TopCat.of X) j (a v + a w) u
+    rw [map_add, LinearMap.add_apply]
+    calc
+      _ = period (F (v + w)) c := ha (v + w) c hx hs hz
+      _ = period (F v + F w) c :=
+        congrArg (fun f : AmbientForm (HSpace n) j => period f c) (F.map_add v w)
+      _ = period (F v) c + period (F w) c :=
+        period_add (F v) (F w) (smooth v) (smooth w) c hs
+      _ = _ := congrArg₂ (· + ·) (ha v c hx hs hz).symm (ha w c hx hs hz).symm
   · intro t v
     change a (t • v) = t • a v
     apply W863DonorPeriods.eq_of_eval_eq
     intro z
     obtain ⟨c, hx, hs, hz, hclass⟩ :=
       W863OrdinaryHodge.exists_smooth_representative hX j z
-    rw [← hclass, map_smul, LinearMap.smul_apply,
-      ha v c hx hs hz, ha (t • v) c hx hs hz, F.map_smul]
-    exact period_smul t (F v) c hs
+    rw [← hclass]
+    let q : Homology ℚ (TopCat.of X) j := supportedClass j X c hx hz
+    let u : Homology ℂ (TopCat.of X) j := qToCHomology (TopCat.of X) j q
+    change cohomologyEquivDualHomology ℂ (TopCat.of X) j (a (t • v)) u =
+      cohomologyEquivDualHomology ℂ (TopCat.of X) j (t • a v) u
+    rw [map_smul, LinearMap.smul_apply]
+    calc
+      _ = period (F (t • v)) c := ha (t • v) c hx hs hz
+      _ = period (t • F v) c :=
+        congrArg (fun f : AmbientForm (HSpace n) j => period f c) (F.map_smul t v)
+      _ = t • period (F v) c := period_smul t (F v) c hs
+      _ = _ := congrArg (fun x : ℂ => t • x) (ha v c hx hs hz).symm
   · exact ha
 
 end W863ClosedIntegrationLinear
