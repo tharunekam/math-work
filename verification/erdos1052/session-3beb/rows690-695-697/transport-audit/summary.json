@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0600-3beb",
+  "reviewer": "/root/audit_prs",
+  "task": "Narrow audit of possible CR/LF archival transport defects",
+  "status": "NO_CORRECTION_REQUIRED",
+  "rows": [
+    {
+      "row": 690,
+      "commit": "bac2d2d9f1e087ac540c2b896c3de0d84a307674",
+      "subtree": "1a56c375c83459faff9c0087e7d444a8bb48783a",
+      "all_remote_leaves_verified": 306,
+      "raw_zip_backed_files": 294,
+      "zip_members_verified": 330,
+      "archive_modes": [
+        "100644"
+      ],
+      "payload_sha256_bytes_and_git_blobs_match": true,
+      "files_with_CR": [],
+      "zip_sha256": "34f211639387b95a01a21cb57e3cc059b7240c4119954acfce0b6db9d4d6f018",
+      "runtime_log_scope": "Not a standalone remote archive leaf. Raw ZIP runtime.log is832bytes with5CR/8LF and SHA2564dfeac6ab9a3ed79ae42a142023a6d7540cc5b43f2bf8e18a6c073c0d0e594c0; that exact digest is preserved in the archived complete ZIP member inventory."
+    },
+    {
+      "row": 695,
+      "commit": "0b079b15deec78899472c37bf563a673b20aa65b",
+      "subtree": "fc75738ce0d3a52443c6f84da4d2a312c0ab1205",
+      "all_remote_leaves_verified": 273,
+      "archive_manifest_listed_in_scope": 272,
+      "manifest_self_exclusion": true,
+      "raw_zip_backed_files": 264,
+      "raw_blob_metadata_files": 9,
+      "zip_members_verified": 330,
+      "archive_modes": [
+        "100644"
+      ],
+      "payload_sha256_bytes_and_git_blobs_match": true,
+      "zip_sha256": "59b5aa09dc07e8feb57e573363c01bd9901e8e3fcd27ee576cfc368e92b25e38",
+      "runtime_log": {
+        "path": "artifact-text/setup/runtime.log",
+        "bytes": 832,
+        "sha256": "30c551ea983798dc9e214feb41c8d7d74b3e647e25b005c6ac1aad71837d2795",
+        "git_blob": "ccdc3f359ec7843b02d89166b66920162c6d9512",
+        "CR": 5,
+        "LF": 8,
+        "normalized_git_blob_would_be": "16ecc78604c68adfb785599d98af855aa6a685bf",
+        "normalization_detected": false
+      }
+    }
+  ],
+  "actual_mismatches": [],
+  "proof_execution": false,
+  "source_edits": false,
+  "remote_mutations": false,
+  "redownloads": false,
+  "historical_commits_and_receipts_unchanged": true,
+  "method": "Raw-byte ZIP member comparisons plus Git object identities, sizes and regular-file modes; no upload envelope treated as authoritative. Every directory object hash recomputed from the complete remote inventory.",
+  "execution_notes": [
+    "Initial audit directory creation and695 native lazy-tree read encountered ENOSPC. No deletion was performed by this reviewer. After root freed its redundant installer downloads, small local review files were saved.",
+    "Initial local raw-job reader rejected wrapped base64. The corrected read strips only transport whitespace from the encoded envelope, requires strict base64 decoding and a canonical re-encoding match; original decoded job bytes remain unchanged.",
+    "GitHub blob endpoint returns decoded UTF8 for metadata. Re-encoding was accepted only after matching the exact remote Git blob SHA1 and byte size. ZIP payload hashes were computed directly from raw member bytes."
+  ]
+}
+

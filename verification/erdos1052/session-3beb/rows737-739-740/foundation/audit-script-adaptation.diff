@@ -1,0 +1,26 @@
+--- accepted-710-712/audit_construction.py
++++ owned-737-739-740/audit_construction.py
+@@ -12,10 +12,11 @@
+ import re
+ 
+ ROOT = Path(__file__).resolve().parents[5]
+-PREFIX = Path('verification/erdos1052/session-3beb/rows710-712')
++PREFIX = Path('verification/erdos1052/session-3beb/rows737-739-740')
+ PINNED = {
+-    710: (12589, 354, 'f3892a74fc1b9f3132e8af3d75c97e18e9d7d47b', '864c2767e12632baa0f0b8cc892f9e0bb40168cc74eecd80bae332fcaa7a0995'),
+-    712: (4001, 39, 'f3490d2f659284bb2b1d26076350d3360a2c60e5', '53100159e0a26289c2a6bf02ffd0cd7c6be9a986e72f716584d023a4b4203db2'),
++    737: (10597, 274, '117d51960f3032d62fde90884f4efa0715c824fe', 'a7a45f41bf09e4de6bfd69a107f94bfe2fb50a90ce8d48f138f24fc8ce98f84c'),
++    739: (23893, 807, '4996900761081831c64079d87c8583fabe74e5a7', 'e3027c6ca97cf381423dc96efe28c387b6d74f4d3f06926b6f314412faf81f8a'),
++    740: (6637, 130, '76c74862a0e7dcb05c416ff29f678c22f3440406', 'fd5fd13e281034e4a405b2912bb705d094286ca06a904021feb20dc915c56b7b'),
+ }
+ FOUNDATION = {
+     'lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean': 'a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c',
+@@ -179,7 +180,7 @@
+               'reviewed_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+               'status': 'CONSTRUCTION_REVIEW_PASSED; FINAL_LEAN_GATES_PENDING',
+               'historical_selection_commit': selection['source_commit'],
+-              'source_ref_claim_commit': '1494f883c8b863f42452f6ae4520ae830ae8cb77',
++              'source_ref_claim_commit': '324f646d32f5d9dfe3d9f27de49d01371ef1cf60',
+               'row_selection_sha256': sha(selection_path.read_bytes()),
+               'audit_script': binding(Path(__file__).resolve()),
+               'foundation_sources': dependencies, 'rows': rows,
