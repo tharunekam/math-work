@@ -1,6 +1,6 @@
 # Original near matching localized by the short-face Euler charge
 
-2026-12-14; supporting written mathematics, not kernel verified or independently reviewed. Links ALL-NEAR-DIAGONAL-REFILL.md (ba8fefca5af249433fad86e50c22d9c7b44c0a7c) and RHOMBUS-TRACK-INTERSECTION-BOUND.md. The inequalities here are valid for any original one-separated configuration with D>=160 and any connected induced unit-contact skeleton S whose bounded faces are simple convex polygons. The original canonical skeleton is the intended conditional application.
+2026-12-14; supporting written mathematics, not kernel verified or independently reviewed. Links ALL-NEAR-DIAGONAL-REFILL.md (ba8fefca5af249433fad86e50c22d9c7b44c0a7c) and RHOMBUS-TRACK-INTERSECTION-BOUND.md. The inequalities here are valid for any original triangle-free one-separated configuration with D>=160 and any connected induced unit-contact skeleton S whose bounded faces are simple convex polygons. The original canonical skeleton is the intended conditional application.
 
 ## 1. Planarity even among all near edges
 
@@ -27,7 +27,7 @@ For the independently verified original optimizer matching m>n/19, substitute th
 
 Similarly for a family of t disjoint original near triangles, an entire triangle with no mobile vertex lies in a single face (the near-triangle localization proof in RHOMBUS-TRACK-DEFECTS.md). Each such triangle localized to a bounded face uses three distinct boundary vertices. Therefore with t_4 and t_long the counts in rhombi and long bounded unit faces, respectively,
     t_4+t_long >= t-f-floor(b/3)-Q_short.
-The corresponding t>n/14 is the independently verified stronger near-triangle packing, whereas the arithmetic matching statement m>n/19 has its own cutoff and receipt. Do not identify their counts or assert a denominator result for the n/14 family without checking the precise existing interface.
+Under the additional original-optimality and n>=23801 hypotheses, t>n/14 is the independently verified stronger near-triangle packing, whereas the arithmetic matching statement m>n/19 has its own cutoff and receipt. Do not identify their counts or assert a denominator result for the n/14 family without checking the precise existing interface.
 
 ## 4. Scope
 
