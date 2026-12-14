@@ -1,0 +1,389 @@
+﻿2026-12-14T06:33:17.6299500Z Current runner version: '2.338.2'
+2026-12-14T06:33:17.6316274Z ##[group]Runner Image Provisioner
+2026-12-14T06:33:17.6316897Z Hosted Compute Agent
+2026-12-14T06:33:17.6317374Z Version: 20261111.635
+2026-12-14T06:33:17.6317844Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T06:33:17.6318373Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T06:33:17.6318887Z Worker ID: {accaad15-4b37-40dd-a59f-7405cb706830}
+2026-12-14T06:33:17.6319440Z Region: us-east-1
+2026-12-14T06:33:17.6319837Z Cloud: AWS
+2026-12-14T06:33:17.6320211Z ##[endgroup]
+2026-12-14T06:33:17.6321154Z ##[group]Operating System
+2026-12-14T06:33:17.6321618Z Ubuntu
+2026-12-14T06:33:17.6321973Z 24.04.5
+2026-12-14T06:33:17.6322597Z LTS
+2026-12-14T06:33:17.6322951Z ##[endgroup]
+2026-12-14T06:33:17.6323336Z ##[group]Runner Image
+2026-12-14T06:33:17.6323766Z Image: ubuntu-24.04
+2026-12-14T06:33:17.6324155Z Version: 20261129.29.1
+2026-12-14T06:33:17.6325111Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-14T06:33:17.6326394Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-14T06:33:17.6327076Z ##[endgroup]
+2026-12-14T06:33:17.6327918Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T06:33:17.6329652Z Actions: read
+2026-12-14T06:33:17.6330045Z Contents: read
+2026-12-14T06:33:17.6330478Z Metadata: read
+2026-12-14T06:33:17.6330866Z ##[endgroup]
+2026-12-14T06:33:17.6332355Z Secret source: Actions
+2026-12-14T06:33:17.6333009Z Cache mode: write
+2026-12-14T06:33:17.6333612Z Prepare workflow directory
+2026-12-14T06:33:17.6594609Z Prepare all required actions
+2026-12-14T06:33:17.6644994Z Getting action download info
+2026-12-14T06:33:17.9639382Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-14T06:33:19.6260372Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-14T06:33:19.9954948Z Complete job name: geometry
+2026-12-14T06:33:20.0712245Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-14T06:33:20.0713501Z with:
+2026-12-14T06:33:20.0714373Z   path: control
+2026-12-14T06:33:20.0715076Z   persist-credentials: false
+2026-12-14T06:33:20.0716080Z   fetch-depth: 1
+2026-12-14T06:33:20.0716778Z   filter: blob:none
+2026-12-14T06:33:20.0717653Z   sparse-checkout: verification/erdos128/session-3kmy/harness
+2026-12-14T06:33:20.0718706Z   repository: tharunekam/math-work
+2026-12-14T06:33:20.0725115Z   token: ***
+2026-12-14T06:33:20.0726110Z   ssh-strict: true
+2026-12-14T06:33:20.0726804Z   ssh-user: git
+2026-12-14T06:33:20.0727445Z   clean: true
+2026-12-14T06:33:20.0728157Z   sparse-checkout-cone-mode: true
+2026-12-14T06:33:20.0728978Z   fetch-tags: false
+2026-12-14T06:33:20.0729678Z   show-progress: true
+2026-12-14T06:33:20.0730370Z   lfs: false
+2026-12-14T06:33:20.0731004Z   submodules: false
+2026-12-14T06:33:20.0731702Z   set-safe-directory: true
+2026-12-14T06:33:20.0732563Z   allow-unsafe-pr-checkout: false
+2026-12-14T06:33:20.0733602Z env:
+2026-12-14T06:33:20.0734271Z   LEAN_NUM_THREADS: 1
+2026-12-14T06:33:20.0734950Z ##[endgroup]
+2026-12-14T06:33:23.3648296Z Syncing repository: tharunekam/math-work
+2026-12-14T06:33:23.3649726Z ##[group]Getting Git version info
+2026-12-14T06:33:23.3650207Z Working directory is '/home/runner/work/math-work/math-work/control'
+2026-12-14T06:33:23.3650763Z [command]/usr/bin/git version
+2026-12-14T06:33:23.6734609Z git version 2.56.1
+2026-12-14T06:33:23.6748841Z ##[endgroup]
+2026-12-14T06:33:23.6759911Z Temporarily overriding HOME='/home/runner/work/_temp/f0352b32-5f2d-4af1-bea3-bcf313caa16d' before making global git config changes
+2026-12-14T06:33:23.6760540Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T06:33:23.6764160Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/control
+2026-12-14T06:33:23.7177320Z ##[group]Initializing the repository
+2026-12-14T06:33:23.7180960Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/control
+2026-12-14T06:33:23.8277900Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T06:33:23.8278686Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T06:33:23.8279318Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T06:33:23.8279753Z hint: call:
+2026-12-14T06:33:23.8280051Z hint:
+2026-12-14T06:33:23.8280482Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T06:33:23.8283165Z hint:
+2026-12-14T06:33:23.8283744Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T06:33:23.8284511Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T06:33:23.8284979Z hint:
+2026-12-14T06:33:23.8285368Z hint: 	git branch -m <name>
+2026-12-14T06:33:23.8285909Z hint:
+2026-12-14T06:33:23.8286377Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T06:33:23.8287084Z Initialized empty Git repository in /home/runner/work/math-work/math-work/control/.git/
+2026-12-14T06:33:23.8292753Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-14T06:33:23.8332097Z ##[endgroup]
+2026-12-14T06:33:23.8332807Z ##[group]Disabling automatic garbage collection
+2026-12-14T06:33:23.8335976Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T06:33:23.8356044Z ##[endgroup]
+2026-12-14T06:33:23.8356823Z ##[group]Setting up auth
+2026-12-14T06:33:23.8361322Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T06:33:23.8384630Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T06:33:24.2503284Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T06:33:24.2527855Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T06:33:24.2686538Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T06:33:24.2705433Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T06:33:24.2851702Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T06:33:24.2877501Z ##[endgroup]
+2026-12-14T06:33:24.2878144Z ##[group]Fetching the repository
+2026-12-14T06:33:24.2887300Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +96e46b41aeaffc7668214f7e2a1b10ce19bd4ca6:refs/remotes/origin/swarm/problem-Erdos128.erdos_128
+2026-12-14T06:33:24.5874131Z From https://github.com/tharunekam/math-work
+2026-12-14T06:33:24.5875030Z  * [new ref]         96e46b41aeaffc7668214f7e2a1b10ce19bd4ca6 -> origin/swarm/problem-Erdos128.erdos_128
+2026-12-14T06:33:24.5877708Z ##[endgroup]
+2026-12-14T06:33:24.5878310Z ##[group]Determining the checkout info
+2026-12-14T06:33:24.5880199Z ##[endgroup]
+2026-12-14T06:33:24.5881092Z ##[group]Setting up sparse checkout
+2026-12-14T06:33:24.5884905Z [command]/usr/bin/git sparse-checkout set verification/erdos128/session-3kmy/harness
+2026-12-14T06:33:24.5936043Z ##[endgroup]
+2026-12-14T06:33:24.5936600Z ##[group]Checking out the ref
+2026-12-14T06:33:24.5939033Z [command]/usr/bin/git checkout --progress --force -B swarm/problem-Erdos128.erdos_128 refs/remotes/origin/swarm/problem-Erdos128.erdos_128
+2026-12-14T06:33:24.7715747Z Switched to a new branch 'swarm/problem-Erdos128.erdos_128'
+2026-12-14T06:33:24.7721889Z branch 'swarm/problem-Erdos128.erdos_128' set up to track 'origin/swarm/problem-Erdos128.erdos_128'.
+2026-12-14T06:33:24.7726933Z ##[endgroup]
+2026-12-14T06:33:24.7771890Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T06:33:24.7798426Z 96e46b41aeaffc7668214f7e2a1b10ce19bd4ca6
+2026-12-14T06:33:24.7799765Z ##[group]Removing auth
+2026-12-14T06:33:24.7800322Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T06:33:24.7820960Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T06:33:24.7992515Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T06:33:24.8010541Z http.https://github.com/.extraheader
+2026-12-14T06:33:24.8015778Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T06:33:24.8036550Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T06:33:24.8194014Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T06:33:24.8213732Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T06:33:24.8369584Z ##[endgroup]
+2026-12-14T06:33:24.8546398Z ##[group]Run python3 -I control/verification/erdos128/session-3kmy/harness/bind.py --repository control
+2026-12-14T06:33:24.8547017Z [36;1mpython3 -I control/verification/erdos128/session-3kmy/harness/bind.py --repository control[0m
+2026-12-14T06:33:25.5242766Z shell: /usr/bin/bash -e {0}
+2026-12-14T06:33:25.5243134Z env:
+2026-12-14T06:33:25.5243367Z   LEAN_NUM_THREADS: 1
+2026-12-14T06:33:25.5243663Z ##[endgroup]
+2026-12-14T06:33:25.5607298Z {"kind": "E128_FIN10_GEOMETRY", "repair_scope": "fin10_geometry_closure_3kmy", "request": "verification/erdos128/session-3kmy/harness/requests/geometry-retry1.json", "request_sha256": "3e7a8a2f9c71cda4927ddda81c5fc417dd0112df07046167b97963ba9887aeaf", "schema_version": 1, "session_id": "sess-20261214-0602-3kmy", "source_commit": "0c60aed8c2af84d7fc57dd369a97d57c4986980d"}
+2026-12-14T06:33:25.5716614Z ##[group]Run git -C control fetch --filter=blob:none --depth=1 --no-tags origin '0c60aed8c2af84d7fc57dd369a97d57c4986980d'
+2026-12-14T06:33:25.5717226Z [36;1mgit -C control fetch --filter=blob:none --depth=1 --no-tags origin '0c60aed8c2af84d7fc57dd369a97d57c4986980d'[0m
+2026-12-14T06:33:25.5744408Z shell: /usr/bin/bash -e {0}
+2026-12-14T06:33:25.5744699Z env:
+2026-12-14T06:33:25.5744967Z   LEAN_NUM_THREADS: 1
+2026-12-14T06:33:25.5745171Z ##[endgroup]
+2026-12-14T06:33:25.6901001Z From https://github.com/tharunekam/math-work
+2026-12-14T06:33:25.6901609Z  * branch            0c60aed8c2af84d7fc57dd369a97d57c4986980d -> FETCH_HEAD
+2026-12-14T06:33:25.6937093Z ##[group]Run python3 -I control/verification/erdos128/session-3kmy/harness/prepare.py --bootstrap --toolchain-dir "$RUNNER_TEMP/e128-3kmy-toolchain" --formal-dir "$RUNNER_TEMP/e128-3kmy-formal" --output "$GITHUB_WORKSPACE/e128-3kmy-environment"
+2026-12-14T06:33:25.6938275Z [36;1mpython3 -I control/verification/erdos128/session-3kmy/harness/prepare.py --bootstrap --toolchain-dir "$RUNNER_TEMP/e128-3kmy-toolchain" --formal-dir "$RUNNER_TEMP/e128-3kmy-formal" --output "$GITHUB_WORKSPACE/e128-3kmy-environment"[0m
+2026-12-14T06:33:25.6966280Z shell: /usr/bin/bash -e {0}
+2026-12-14T06:33:25.6966542Z env:
+2026-12-14T06:33:25.6966827Z   LEAN_NUM_THREADS: 1
+2026-12-14T06:33:25.6967048Z ##[endgroup]
+2026-12-14T06:33:27.6464954Z download-lean: exit=0 seconds=1.918016
+2026-12-14T06:33:33.5160884Z extract-lean: exit=0 seconds=5.123926
+2026-12-14T06:33:33.5811843Z formal-init: exit=0 seconds=0.063897
+2026-12-14T06:33:33.6985910Z formal-remote: exit=0 seconds=0.114308
+2026-12-14T06:33:34.1211432Z formal-fetch: exit=0 seconds=0.414809
+2026-12-14T06:33:34.2674725Z formal-checkout: exit=0 seconds=0.140404
+2026-12-14T06:33:34.3192343Z compiler-version: exit=0 seconds=0.031863
+2026-12-14T06:33:34.3306481Z formal-commit: exit=0 seconds=0.001715
+2026-12-14T06:34:47.2017844Z mathlib-cache: exit=0 seconds=72.866971
+2026-12-14T06:34:47.2146453Z package-mathlib: exit=0 seconds=0.001637
+2026-12-14T06:34:47.2221864Z package-plausible: exit=0 seconds=0.001558
+2026-12-14T06:34:47.2456233Z package-LeanSearchClient: exit=0 seconds=0.001478
+2026-12-14T06:34:47.2598487Z package-importGraph: exit=0 seconds=0.002098
+2026-12-14T06:34:47.2642455Z package-proofwidgets: exit=0 seconds=0.001451
+2026-12-14T06:34:47.2695333Z package-aesop: exit=0 seconds=0.001428
+2026-12-14T06:34:47.2782700Z package-Qq: exit=0 seconds=0.001465
+2026-12-14T06:34:47.2881537Z package-batteries: exit=0 seconds=0.001409
+2026-12-14T06:34:47.2992694Z package-Cli: exit=0 seconds=0.001499
+2026-12-14T06:34:47.9148624Z lake-path: exit=0 seconds=0.614782
+2026-12-14T06:34:47.9317426Z ##[group]Run python3 -I control/verification/erdos128/session-3kmy/harness/run.py --repository control --request 'control/verification/erdos128/session-3kmy/harness/requests/geometry-retry1.json' --runtime e128-3kmy-environment/runtime.json --output e128-3kmy-verification
+2026-12-14T06:34:47.9318816Z [36;1mpython3 -I control/verification/erdos128/session-3kmy/harness/run.py --repository control --request 'control/verification/erdos128/session-3kmy/harness/requests/geometry-retry1.json' --runtime e128-3kmy-environment/runtime.json --output e128-3kmy-verification[0m
+2026-12-14T06:34:47.9346635Z shell: /usr/bin/bash -e {0}
+2026-12-14T06:34:47.9346915Z env:
+2026-12-14T06:34:47.9347113Z   LEAN_NUM_THREADS: 1
+2026-12-14T06:34:47.9349394Z   GH_TOKEN: ***
+2026-12-14T06:34:47.9349613Z ##[endgroup]
+2026-12-14T06:34:48.0311642Z compiler-version: exit=0 seconds=0.032153
+2026-12-14T06:34:48.0353858Z host-commit: exit=0 seconds=0.001421
+2026-12-14T06:34:48.0427721Z source-commit: exit=0 seconds=0.001448
+2026-12-14T06:34:48.0583508Z source-tree: exit=0 seconds=0.001454
+2026-12-14T06:34:48.2281015Z source-000: exit=0 seconds=0.164032
+2026-12-14T06:34:48.3626794Z source-001: exit=0 seconds=0.113966
+2026-12-14T06:34:48.4810677Z source-002: exit=0 seconds=0.113951
+2026-12-14T06:34:48.5976974Z source-003: exit=0 seconds=0.113935
+2026-12-14T06:34:48.7142841Z source-004: exit=0 seconds=0.113975
+2026-12-14T06:34:48.8794764Z source-005: exit=0 seconds=0.164142
+2026-12-14T06:34:49.0525931Z source-006: exit=0 seconds=0.16411
+2026-12-14T06:34:49.1679317Z source-007: exit=0 seconds=0.113968
+2026-12-14T06:34:49.2932689Z source-008: exit=0 seconds=0.113993
+2026-12-14T06:34:49.4628218Z source-009: exit=0 seconds=0.164098
+2026-12-14T06:34:49.5821678Z source-010: exit=0 seconds=0.114048
+2026-12-14T06:34:49.7497693Z source-011: exit=0 seconds=0.164028
+2026-12-14T06:34:49.9178310Z source-012: exit=0 seconds=0.164092
+2026-12-14T06:34:50.0869319Z source-013: exit=0 seconds=0.164233
+2026-12-14T06:34:50.2059912Z source-014: exit=0 seconds=0.114023
+2026-12-14T06:34:50.3276448Z source-015: exit=0 seconds=0.114035
+2026-12-14T06:34:50.5109493Z source-016: exit=0 seconds=0.163989
+2026-12-14T06:34:50.6541320Z source-017: exit=0 seconds=0.114006
+2026-12-14T06:34:50.7787181Z source-018: exit=0 seconds=0.113976
+2026-12-14T06:34:50.9500898Z source-019: exit=0 seconds=0.164107
+2026-12-14T06:34:51.0758058Z source-020: exit=0 seconds=0.114045
+2026-12-14T06:34:51.2024186Z source-021: exit=0 seconds=0.114035
+2026-12-14T06:34:51.3819373Z source-022: exit=0 seconds=0.164126
+2026-12-14T06:34:51.5007410Z source-023: exit=0 seconds=0.114011
+2026-12-14T06:34:51.6828990Z source-024: exit=0 seconds=0.16413
+2026-12-14T06:34:51.8607587Z source-025: exit=0 seconds=0.164192
+2026-12-14T06:34:51.9831056Z source-026: exit=0 seconds=0.113992
+2026-12-14T06:34:52.1549048Z source-027: exit=0 seconds=0.164073
+2026-12-14T06:34:52.3326713Z source-028: exit=0 seconds=0.164351
+2026-12-14T06:34:52.4628582Z source-029: exit=0 seconds=0.113998
+2026-12-14T06:34:52.5774138Z source-030: exit=0 seconds=0.113971
+2026-12-14T06:34:52.7037319Z source-031: exit=0 seconds=0.113973
+2026-12-14T06:34:52.8937649Z source-032: exit=0 seconds=0.164269
+2026-12-14T06:34:53.0250886Z source-033: exit=0 seconds=0.114286
+2026-12-14T06:34:53.2066120Z source-034: exit=0 seconds=0.164024
+2026-12-14T06:34:53.3800099Z source-035: exit=0 seconds=0.164296
+2026-12-14T06:34:53.5501040Z source-036: exit=0 seconds=0.164086
+2026-12-14T06:34:53.7237346Z source-037: exit=0 seconds=0.164049
+2026-12-14T06:34:53.8957103Z source-038: exit=0 seconds=0.164077
+2026-12-14T06:34:54.0683003Z source-039: exit=0 seconds=0.164108
+2026-12-14T06:34:54.1941326Z source-040: exit=0 seconds=0.113969
+2026-12-14T06:34:54.3699110Z source-041: exit=0 seconds=0.164096
+2026-12-14T06:34:54.4921146Z source-042: exit=0 seconds=0.113862
+2026-12-14T06:34:54.6147051Z source-043: exit=0 seconds=0.113907
+2026-12-14T06:34:54.7359503Z source-044: exit=0 seconds=0.113849
+2026-12-14T06:34:54.8589053Z source-045: exit=0 seconds=0.113855
+2026-12-14T06:34:55.0440936Z source-046: exit=0 seconds=0.163948
+2026-12-14T06:34:55.2167804Z source-047: exit=0 seconds=0.164078
+2026-12-14T06:34:55.3416068Z source-048: exit=0 seconds=0.114064
+2026-12-14T06:34:55.5132040Z source-049: exit=0 seconds=0.163953
+2026-12-14T06:34:55.6286854Z source-050: exit=0 seconds=0.113859
+2026-12-14T06:34:55.7477814Z source-051: exit=0 seconds=0.113933
+2026-12-14T06:34:55.8656536Z source-052: exit=0 seconds=0.113854
+2026-12-14T06:34:55.9820023Z source-053: exit=0 seconds=0.113879
+2026-12-14T06:34:56.1197148Z source-054: exit=0 seconds=0.113885
+2026-12-14T06:34:56.2419990Z source-055: exit=0 seconds=0.113948
+2026-12-14T06:34:56.4177285Z source-056: exit=0 seconds=0.164056
+2026-12-14T06:34:56.5385689Z source-057: exit=0 seconds=0.113995
+2026-12-14T06:34:56.7068231Z source-058: exit=0 seconds=0.16405
+2026-12-14T06:34:56.8771255Z source-059: exit=0 seconds=0.164015
+2026-12-14T06:34:57.0433128Z source-060: exit=0 seconds=0.164237
+2026-12-14T06:34:57.2184840Z source-061: exit=0 seconds=0.164071
+2026-12-14T06:34:57.3403904Z source-062: exit=0 seconds=0.113995
+2026-12-14T06:34:57.4687630Z source-063: exit=0 seconds=0.113939
+2026-12-14T06:34:57.5846744Z source-064: exit=0 seconds=0.114013
+2026-12-14T06:34:57.7559855Z contract-source: exit=0 seconds=0.164443
+2026-12-14T06:35:02.0678129Z kernel-imported-Interpolation: exit=0 seconds=3.520701
+2026-12-14T06:35:05.4914662Z kernel-imported-Midpoint: exit=0 seconds=3.421793
+2026-12-14T06:35:08.9156611Z kernel-imported-TenPacket: exit=0 seconds=3.42214
+2026-12-14T06:35:12.3910275Z kernel-imported-TenMeaning: exit=0 seconds=3.4727
+2026-12-14T06:35:15.8150720Z kernel-imported-TenCover: exit=0 seconds=3.422028
+2026-12-14T06:35:19.2393850Z kernel-imported-TenSymmetry: exit=0 seconds=3.421114
+2026-12-14T06:35:22.6638780Z kernel-imported-TenSigned: exit=0 seconds=3.422532
+2026-12-14T06:35:26.0892937Z kernel-imported-TenCones: exit=0 seconds=3.422935
+2026-12-14T06:35:29.3133870Z compile-ClosedMesh: exit=0 seconds=3.222034
+2026-12-14T06:35:32.7875196Z kernel-ClosedMesh: exit=0 seconds=3.47214
+2026-12-14T06:35:35.8610072Z compile-FaceFan: exit=0 seconds=3.071511
+2026-12-14T06:35:39.2335950Z kernel-FaceFan: exit=0 seconds=3.370782
+2026-12-14T06:35:42.7075129Z compile-SpanBasis: exit=0 seconds=3.471754
+2026-12-14T06:35:46.1813653Z kernel-SpanBasis: exit=0 seconds=3.471866
+2026-12-14T06:35:49.4549996Z compile-SpanIntegers: exit=0 seconds=3.271593
+2026-12-14T06:35:52.8790024Z kernel-SpanIntegers: exit=0 seconds=3.422121
+2026-12-14T06:35:55.7521178Z compile-MeshNodes: exit=0 seconds=2.870886
+2026-12-14T06:35:59.0756297Z kernel-MeshNodes: exit=0 seconds=3.32189
+2026-12-14T06:36:02.2505991Z compile-IntegerNode: exit=0 seconds=3.171421
+2026-12-14T06:36:05.5734568Z kernel-IntegerNode: exit=0 seconds=3.321038
+2026-12-14T06:36:21.4243978Z compile-ArchivedMesh: exit=0 seconds=15.848651
+2026-12-14T06:36:31.1904423Z kernel-ArchivedMesh: exit=0 seconds=9.735957
+2026-12-14T06:36:34.2140516Z compile-ConeCovers: exit=0 seconds=3.021402
+2026-12-14T06:36:37.5369999Z kernel-ConeCovers: exit=0 seconds=3.321237
+2026-12-14T06:36:50.3361788Z compile-FaceLayer1Part00: exit=0 seconds=12.796751
+2026-12-14T06:37:01.4789073Z kernel-FaceLayer1Part00: exit=0 seconds=11.13871
+2026-12-14T06:37:04.1521006Z compile-FaceLayer1: exit=0 seconds=2.670709
+2026-12-14T06:37:07.5239306Z kernel-FaceLayer1: exit=0 seconds=3.370275
+2026-12-14T06:37:37.0587616Z compile-FaceLayer2Part00: exit=0 seconds=29.532344
+2026-12-14T06:38:02.7350706Z kernel-FaceLayer2Part00: exit=0 seconds=25.668987
+2026-12-14T06:38:34.3220832Z compile-FaceLayer2Part01: exit=0 seconds=31.584674
+2026-12-14T06:39:02.5043702Z kernel-FaceLayer2Part01: exit=0 seconds=28.174532
+2026-12-14T06:39:35.9017160Z compile-FaceLayer2Part02: exit=0 seconds=33.394953
+2026-12-14T06:40:06.2552720Z kernel-FaceLayer2Part02: exit=0 seconds=30.346982
+2026-12-14T06:40:20.8575541Z compile-FaceLayer2Part03: exit=0 seconds=14.599896
+2026-12-14T06:40:34.0997594Z kernel-FaceLayer2Part03: exit=0 seconds=13.238165
+2026-12-14T06:40:36.6202733Z compile-FaceLayer2: exit=0 seconds=2.518087
+2026-12-14T06:40:39.8422782Z kernel-FaceLayer2: exit=0 seconds=3.220281
+2026-12-14T06:41:10.5165962Z compile-FaceLayer3Part00: exit=0 seconds=30.671593
+2026-12-14T06:41:38.1412865Z kernel-FaceLayer3Part00: exit=0 seconds=27.616185
+2026-12-14T06:42:13.2773800Z compile-FaceLayer3Part01: exit=0 seconds=35.133676
+2026-12-14T06:42:45.2107476Z kernel-FaceLayer3Part01: exit=0 seconds=31.925315
+2026-12-14T06:43:24.7098450Z compile-FaceLayer3Part02: exit=0 seconds=39.496492
+2026-12-14T06:44:01.0571339Z kernel-FaceLayer3Part02: exit=0 seconds=36.339335
+2026-12-14T06:44:39.7944968Z compile-FaceLayer3Part03: exit=0 seconds=38.734663
+2026-12-14T06:45:14.5306575Z kernel-FaceLayer3Part03: exit=0 seconds=34.727865
+2026-12-14T06:45:54.0714645Z compile-FaceLayer3Part04: exit=0 seconds=39.537874
+2026-12-14T06:46:31.2263001Z kernel-FaceLayer3Part04: exit=0 seconds=37.146302
+2026-12-14T06:46:39.5633538Z compile-FaceLayer3Part05: exit=0 seconds=8.33434
+2026-12-14T06:46:47.4954257Z kernel-FaceLayer3Part05: exit=0 seconds=7.929019
+2026-12-14T06:46:50.1177303Z compile-FaceLayer3: exit=0 seconds=2.619714
+2026-12-14T06:46:53.3909240Z kernel-FaceLayer3: exit=0 seconds=3.271365
+2026-12-14T06:47:28.8775413Z compile-FaceLayer4Part00: exit=0 seconds=35.483785
+2026-12-14T06:48:01.1643732Z kernel-FaceLayer4Part00: exit=0 seconds=32.277957
+2026-12-14T06:48:42.0569465Z compile-FaceLayer4Part01: exit=0 seconds=40.889618
+2026-12-14T06:49:19.2983353Z kernel-FaceLayer4Part01: exit=0 seconds=37.232152
+2026-12-14T06:50:04.9640337Z compile-FaceLayer4Part02: exit=0 seconds=45.662925
+2026-12-14T06:50:45.5682455Z kernel-FaceLayer4Part02: exit=0 seconds=40.594953
+2026-12-14T06:51:31.9693468Z compile-FaceLayer4Part03: exit=0 seconds=46.39856
+2026-12-14T06:52:13.2211360Z kernel-FaceLayer4Part03: exit=0 seconds=41.242885
+2026-12-14T06:52:56.2753893Z compile-FaceLayer4Part04: exit=0 seconds=43.051314
+2026-12-14T06:53:35.2237731Z kernel-FaceLayer4Part04: exit=0 seconds=38.939111
+2026-12-14T06:54:08.1502581Z compile-FaceLayer4Part05: exit=0 seconds=32.923642
+2026-12-14T06:54:37.6706791Z kernel-FaceLayer4Part05: exit=0 seconds=29.512702
+2026-12-14T06:54:40.1925923Z compile-FaceLayer4: exit=0 seconds=2.51899
+2026-12-14T06:54:43.4154840Z kernel-FaceLayer4: exit=0 seconds=3.220717
+2026-12-14T06:55:23.3119030Z compile-FaceLayer5Part00: exit=0 seconds=39.893562
+2026-12-14T06:55:59.3541236Z kernel-FaceLayer5Part00: exit=0 seconds=36.03118
+2026-12-14T06:56:47.5041284Z compile-FaceLayer5Part01: exit=0 seconds=48.147042
+2026-12-14T06:57:32.8147036Z kernel-FaceLayer5Part01: exit=0 seconds=45.299421
+2026-12-14T06:58:24.6374003Z compile-FaceLayer5Part02: exit=0 seconds=51.819777
+2026-12-14T06:59:12.9643432Z kernel-FaceLayer5Part02: exit=0 seconds=48.3162
+2026-12-14T07:00:01.2775313Z compile-FaceLayer5Part03: exit=0 seconds=48.310006
+2026-12-14T07:00:42.0415132Z kernel-FaceLayer5Part03: exit=0 seconds=40.754208
+2026-12-14T07:00:54.6843508Z compile-FaceLayer5Part04: exit=0 seconds=12.63975
+2026-12-14T07:01:06.9754442Z kernel-FaceLayer5Part04: exit=0 seconds=12.286073
+2026-12-14T07:01:09.4971400Z compile-FaceLayer5: exit=0 seconds=2.518734
+2026-12-14T07:01:12.7199602Z kernel-FaceLayer5: exit=0 seconds=3.220394
+2026-12-14T07:02:03.3820256Z compile-FaceLayer6Part00: exit=0 seconds=50.659002
+2026-12-14T07:02:49.7415163Z kernel-FaceLayer6Part00: exit=0 seconds=46.347591
+2026-12-14T07:03:41.1109053Z compile-FaceLayer6Part01: exit=0 seconds=51.365433
+2026-12-14T07:04:27.6205292Z kernel-FaceLayer6Part01: exit=0 seconds=46.496856
+2026-12-14T07:04:57.6963458Z compile-FaceLayer6Part02: exit=0 seconds=30.072569
+2026-12-14T07:05:25.9744841Z kernel-FaceLayer6Part02: exit=0 seconds=28.270278
+2026-12-14T07:05:28.4972699Z compile-FaceLayer6: exit=0 seconds=2.519558
+2026-12-14T07:05:31.8196069Z kernel-FaceLayer6: exit=0 seconds=3.31998
+2026-12-14T07:06:26.2377624Z compile-FaceLayer7Part00: exit=0 seconds=54.414938
+2026-12-14T07:07:21.2822999Z kernel-FaceLayer7Part00: exit=0 seconds=55.031537
+2026-12-14T07:07:32.0243337Z compile-FaceLayer7Part01: exit=0 seconds=10.738509
+2026-12-14T07:07:42.5203777Z kernel-FaceLayer7Part01: exit=0 seconds=10.491266
+2026-12-14T07:07:45.2446595Z compile-FaceLayer7: exit=0 seconds=2.720969
+2026-12-14T07:07:48.6701782Z kernel-FaceLayer7: exit=0 seconds=3.423179
+2026-12-14T07:08:13.7378773Z compile-FaceLayer8Part00: exit=0 seconds=25.064311
+2026-12-14T07:08:36.8562668Z kernel-FaceLayer8Part00: exit=0 seconds=23.109832
+2026-12-14T07:08:39.4299284Z compile-FaceLayer8: exit=0 seconds=2.570108
+2026-12-14T07:08:42.7520752Z kernel-FaceLayer8: exit=0 seconds=3.319694
+2026-12-14T07:08:50.8863208Z compile-FaceLayer9Part00: exit=0 seconds=8.130898
+2026-12-14T07:08:59.0230772Z kernel-FaceLayer9Part00: exit=0 seconds=8.131933
+2026-12-14T07:09:01.5960535Z compile-FaceLayer9: exit=0 seconds=2.569664
+2026-12-14T07:09:04.9693567Z kernel-FaceLayer9: exit=0 seconds=3.370649
+2026-12-14T07:09:07.9935106Z compile-RouterFinal: exit=1 seconds=3.02076
+2026-12-14T07:09:08.1006168Z RuntimeError: compile-RouterFinal failed; see original byte streams
+2026-12-14T07:09:08.1128589Z ##[error]Process completed with exit code 1.
+2026-12-14T07:09:08.1199428Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-14T07:09:08.1199854Z with:
+2026-12-14T07:09:08.1200132Z   name: e128-fin10-geometry-3kmy-49227921378-1
+2026-12-14T07:09:08.1200577Z   path: e128-3kmy-environment
+e128-3kmy-verification
+control/verification/erdos128/session-3kmy/harness/
+2026-12-14T07:09:08.1201002Z   if-no-files-found: warn
+2026-12-14T07:09:08.1201228Z   retention-days: 90
+2026-12-14T07:09:08.1201445Z   compression-level: 6
+2026-12-14T07:09:08.1201690Z   overwrite: false
+2026-12-14T07:09:08.1201909Z   include-hidden-files: false
+2026-12-14T07:09:08.1202148Z env:
+2026-12-14T07:09:08.1202344Z   LEAN_NUM_THREADS: 1
+2026-12-14T07:09:08.1202546Z ##[endgroup]
+2026-12-14T07:09:08.2493677Z (node:4378) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T07:09:08.2494406Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T07:09:08.4119524Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-14T07:09:08.4120995Z The least common ancestor is /home/runner/work/math-work/math-work. This will be the root directory of the artifact
+2026-12-14T07:09:08.4121740Z With the provided path, there will be 537 files uploaded
+2026-12-14T07:09:08.4126422Z Artifact name is valid!
+2026-12-14T07:09:08.4127031Z Root directory input is valid!
+2026-12-14T07:09:08.8669198Z Beginning upload of artifact content to blob storage
+2026-12-14T07:09:09.7544423Z (node:4378) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T07:09:10.0123175Z Uploaded bytes 8388608
+2026-12-14T07:09:10.8004823Z Uploaded bytes 16777216
+2026-12-14T07:09:11.5275304Z Uploaded bytes 25165824
+2026-12-14T07:09:12.2990109Z Uploaded bytes 33153987
+2026-12-14T07:09:12.3212276Z Finished uploading artifact content to blob storage!
+2026-12-14T07:09:12.3215278Z SHA256 digest of uploaded artifact zip is a5f085af8076b22a92d10f584fe90c826bde050eefca21d311c29f19782b73e5
+2026-12-14T07:09:12.3216620Z Finalizing artifact upload
+2026-12-14T07:09:12.6361001Z Artifact e128-fin10-geometry-3kmy-49227921378-1.zip successfully finalized. Artifact ID 16725013656
+2026-12-14T07:09:12.6362011Z Artifact e128-fin10-geometry-3kmy-49227921378-1 has been successfully uploaded! Final size is 33153987 bytes. Artifact ID is 16725013656
+2026-12-14T07:09:12.6367287Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/49227921378/artifacts/16725013656
+2026-12-14T07:09:12.6563987Z Post job cleanup.
+2026-12-14T07:09:12.7192420Z [command]/usr/bin/git version
+2026-12-14T07:09:12.7222349Z git version 2.56.1
+2026-12-14T07:09:12.7246125Z Temporarily overriding HOME='/home/runner/work/_temp/0ec956a1-6c09-4d68-8a23-124e65163d66' before making global git config changes
+2026-12-14T07:09:12.7247378Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T07:09:12.7250254Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/control
+2026-12-14T07:09:12.7277428Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T07:09:12.7300282Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T07:09:12.7487074Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T07:09:12.7509455Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T07:09:12.7669055Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T07:09:12.7690643Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T07:09:12.7942756Z Cleaning up orphan processes
+2026-12-14T07:09:12.8238084Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

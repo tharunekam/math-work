@@ -1,0 +1,57 @@
+{
+  "name": "E128 Fin10: authenticated geometry diagnostics",
+  "on": {
+    "push": {
+      "branches": [
+        "swarm/problem-Erdos128.erdos_128"
+      ],
+      "paths": [
+        ".github/workflows/erdos128-fin10-diagnostics-session-3kmy.yml",
+        "verification/erdos128/session-3kmy/diagnostics/recover_geometry.py"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "concurrency": {
+    "group": "e128-fin10-diagnostics-3kmy-${{ github.sha }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "diagnostics": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 10,
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos128/session-3kmy/diagnostics"
+          }
+        },
+        {
+          "name": "Read only the authenticated failed-run metadata and streams",
+          "run": "python3 -I control/verification/erdos128/session-3kmy/diagnostics/recover_geometry.py --output \"$GITHUB_WORKSPACE/geometry-diagnostic\"",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          }
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "e128-fin10-diagnostic-3kmy-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "geometry-diagnostic\ncontrol/verification/erdos128/session-3kmy/diagnostics/recover_geometry.py",
+            "if-no-files-found": "warn",
+            "retention-days": 90
+          }
+        }
+      ]
+    }
+  }
+}
