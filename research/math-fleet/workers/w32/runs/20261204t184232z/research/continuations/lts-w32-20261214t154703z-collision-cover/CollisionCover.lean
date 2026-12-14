@@ -47,11 +47,11 @@ theorem midpoint_four_norms (x y u v s t : ℤ)
   have hx : (3*(u*t-v*s))*(2*x+u-s)=0 := calc
     _ = (2*t-s)*bilinear u v (2*x+u-s) (2*y+v-t) -
         (2*v-u)*bilinear s t (2*x+u-s) (2*y+v-t) := by unfold bilinear; ring
-    _ = 0 := by rw [hU,hV]; ring
+    _ = 0 := by simp [hU,hV]
   have hy : (3*(u*t-v*s))*(2*y+v-t)=0 := calc
     _ = (2*u-v)*bilinear s t (2*x+u-s) (2*y+v-t) -
         (2*s-t)*bilinear u v (2*x+u-s) (2*y+v-t) := by unfold bilinear; ring
-    _ = 0 := by rw [hU,hV]; ring
+    _ = 0 := by simp [hU,hV]
   exact ⟨(mul_eq_zero.mp hx).resolve_left hD, (mul_eq_zero.mp hy).resolve_left hD⟩
 
 theorem midpoint_residue_eq {F : Type*} [Field F] (x y : F)
