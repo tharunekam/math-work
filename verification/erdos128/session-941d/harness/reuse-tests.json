@@ -1,5 +1,5 @@
 {
-  "helper_sha256": "a607336bc77253be6257f30942e0296b2452f201b0c761619454a7d9d0b23304",
+  "helper_sha256": "2b754e144b31588b1c002d2ebaf87c266f93c02ec4eee73010b7ede397fbddcf",
   "historical_report_artifact": {
     "id": 16295500984,
     "sha256": "dfd6ddc69c6bc826cee29f2af6d53894d26bd4b224301e4c1728cf304c7d2bd7",
@@ -23,8 +23,8 @@
     }
   },
   "status": "PASS",
-  "test_count": 42,
-  "test_script_sha256": "63a5b8594b619f5a5e49f60f9a510de01e7b515b7f53d024a1021c131b07a930",
+  "test_count": 47,
+  "test_script_sha256": "c618e128e89a3e23aec1e437442fd79ce0e8b24bbda28752d4db5affa7cab1f0",
   "tests": [
     {
       "name": "authentic_source_zip_size_and_sha256",
@@ -242,6 +242,28 @@
         ]
       },
       "name": "stage_end_to_end_authentic_source_synthetic_objects",
+      "result": "PASS"
+    },
+    {
+      "name": "default_deletes_source_and_shard_zip_cache",
+      "result": "PASS"
+    },
+    {
+      "name": "all_zip_deletions_follow_complete_receipt_and_exact_manifest_writes",
+      "result": "PASS"
+    },
+    {
+      "name": "explicit_keep_archives_preserves_verified_zips",
+      "result": "PASS"
+    },
+    {
+      "detail": "keep_archives must be a boolean",
+      "name": "reject_non_boolean_retention_option",
+      "result": "PASS"
+    },
+    {
+      "detail": "simulated evidence write failure",
+      "name": "evidence_write_failure_prevents_zip_deletion",
       "result": "PASS"
     }
   ]

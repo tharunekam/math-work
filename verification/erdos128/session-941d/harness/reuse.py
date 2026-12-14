@@ -5,7 +5,7 @@ bindings so a separate pinned Lean/kernel driver can validate the full closure.
 No historical warnings-as-errors or fresh-kernel acceptance is inferred here.
 
 Public API:
-    stage(source_spec, shard_specs, root_dir, evidence_dir)
+    stage(source_spec, shard_specs, root_dir, evidence_dir, *, keep_archives=False)
 Specs contain repository, id, size_in_bytes, sha256; shard specs also contain
 index (0..11). Paths returned in source_dir and object_dir contain only fully
 authenticated members. GH_TOKEN is used only for GitHub's artifact API and is
@@ -429,14 +429,17 @@ def _shard(archive: Path, index: int, plan: dict, destination: Path,
 
 
 def stage(source_spec: dict, shard_specs: list[dict], root_dir,
-          evidence_dir) -> dict[str, Any]:
+          evidence_dir, *, keep_archives: bool = False) -> dict[str, Any]:
     """Authenticate source and requested real-shard objects in a fresh staging area.
 
     Returns {plan, source_dir: Path, object_dir: Path, manifest: dict}.
     The caller must run its own pinned compiler/kernel gates. Sources include
     the complete original finite+real source archive to preserve its plan;
     only requested real objects are copied. No shell command is executed.
+    Verified ZIPs are removed only after their complete member records and exact
+    manifests have been written to evidence. Set keep_archives=True to retain them.
     """
+    require(type(keep_archives) is bool, "keep_archives must be a boolean")
     root = _directory(Path(root_dir))
     evidence = _directory(Path(evidence_dir))
     downloads = _directory(root / "reuse-downloads")
@@ -456,12 +459,31 @@ def stage(source_spec: dict, shard_specs: list[dict], root_dir,
         "status": "AUTHENTICATED_ARTIFACTS_NOT_A_NEW_LEAN_OR_KERNEL_VERDICT",
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "source": None, "shards": [],
+        "keep_archives": keep_archives,
+        "archive_cache_policy": ("retain_authenticated_zips" if keep_archives else
+                                 "delete_after_authenticated_staging_and_evidence_write"),
     }
+
+    def finish_archive(archive: Path, record: dict) -> None:
+        # Persist the full authenticated ZIP/member record before removing bytes.
+        # A cleanup failure therefore cannot destroy the only integrity receipt.
+        record["zip_cache_disposition"] = "verified_pending_cleanup"
+        _write_json(evidence / "reuse-progress.json", result)
+        require(archive.parent == downloads and archive.is_file()
+                and not archive.is_symlink(), "Unexpected ZIP cache target")
+        if keep_archives:
+            record["zip_cache_disposition"] = "retained"
+        else:
+            archive.unlink()
+            record["zip_cache_disposition"] = "deleted_after_evidence_write"
+        _write_json(evidence / "reuse-progress.json", result)
+
     source_zip, source_download = _download(source_pin, downloads)
     with tempfile.TemporaryDirectory(dir=root, prefix=".reuse-source-") as temp:
         plan, source_record = _source(source_zip, source_dir, Path(temp))
     result["source"] = source_download | source_record
     _write_bytes(evidence / "original-plan.json", (source_dir / "plan.json").read_bytes())
+    finish_archive(source_zip, result["source"])
     compiler = None
     base_family = None
     for pin in shard_pins:
@@ -478,7 +500,7 @@ def stage(source_spec: dict, shard_specs: list[dict], root_dir,
                 "Shared base object family differs between shards")
         _write_bytes(evidence / ("original-shard-" + str(pin["index"]) + "-manifest.json"), original_raw)
         result["shards"].append(download | record)
-        _write_json(evidence / "reuse-progress.json", result)
+        finish_archive(archive, result["shards"][-1])
     result["object_members"] = {
         path.name: {"bytes": path.stat().st_size, "sha256": _sha(path)}
         for path in sorted(object_dir.iterdir())
