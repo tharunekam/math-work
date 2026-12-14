@@ -35,7 +35,8 @@ theorem signedCubicSwap (a b c d : ℝ) :
 
 theorem carryTelescopingStep (x y g h w v : ℂ) (hw : w*g = v*h) :
     w * (h*x-g*y) + v*h*y = w*h*x := by
-  rw [mul_sub, ← mul_assoc, ← mul_assoc, hw]
-  ring
+  calc
+    w * (h*x-g*y) + v*h*y = w*h*x - (w*g)*y + (v*h)*y := by ring
+    _ = w*h*x := by rw [hw]; ring
 
 end W32VariableCarry
