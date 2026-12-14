@@ -34,7 +34,7 @@ EXPECTED = json.loads(r'''{
   "repository_commits": {
     "prior": "32355c44716fb294c5bd79569395b2b6380f1fbb",
     "core": "720d41473dfb3e4cb1957a5063a2225afa1d1a35",
-    "application": "af34c647e90ce674b6eb7d4fadba6b76236b32f5",
+    "application": "8a9465d60fe57e9dae1b46da5a00b7e3286a281b",
     "canonical": "c73ac2880df97f53198524ada47b44565d33a98e",
     "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
   },
@@ -138,9 +138,9 @@ EXPECTED = json.loads(r'''{
       "module": "DonorThreeSecondApplicationQx4d",
       "repository": "application",
       "path": "lemmas/E1052SessionQx4d/DonorThreeSecondApplicationQx4d.lean",
-      "bytes": 5835,
-      "sha256": "d20b0c61b5c909c274a8c1703e85fa768250f824d6b2f9b2909a76bd1827e098",
-      "git_blob": "d095f6f064db4cf43ad9f5c226b16f110ee7139d",
+      "bytes": 5829,
+      "sha256": "46ecfa1833085c08763d48ae588550d0c262810c2a8a4db1b1fc141566365847",
+      "git_blob": "255b03130f2dfc68ea667f6850d0fd58802474da",
       "theorems": [
         "DonorThreeSecondApplicationQx4d.three_two_window_forces_four",
         "DonorThreeSecondApplicationQx4d.registered_slice"
