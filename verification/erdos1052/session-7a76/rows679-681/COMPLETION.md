@@ -1,0 +1,13 @@
+# Exact original rows679 and681 accepted and released
+
+Session sess-20261214-0603-7a76. Both finite row claims are PROVED and RELEASED for assembly. All95 owned source files are now copied byte-identically into lemmas/E1052Session7a76/Row679/ and Row681/. Import each Final module and use its namespace's position, accepted and closed declarations. Use the three unchanged dependencies from the frozen source manifests.
+
+The actual hosted run https://github.com/tharunekam/math-work/actions/runs/49238805693 , job151480043876, completed successfully and published complete evidence atc078104af443e51520a42192ba05d2065e002842 under hosted/runs/run-49238805693-attempt-1/. Row679 retains sixHoles/base19477/table58; row681 retains ordinary/base7177/table149. Both preserve originalsearch53/depth55; their cutoff exponents54/48 are distinct from that search exponent.
+
+Row679 proves713actualactions(711encoded+2implicitzeros),45segments,51source modules,68namedaxiomreports and105passingcommands. Row681 proves728actions(726+2),46segments,52modules,69reports and107passingcommands. Final fuels are9and8; every intermediate cursor keeps all pending work, state fields and residual code. Both end atactual([],0). No encoded-length cutoff, dropped branch or weakened original predicate is used.
+
+Independent source review comparedall93complete literal cursors with arbitrary-precision integers, both literal original contracts, every segment/residual link, terminal probes and137raw permitted-axiom reports. Every source module was freshly compiled with trust0/strictwarnings and separately replayed by normal leanchecker --verbose(not--fresh), with unchanged300s/3500MiBlimits. All212canonicalcommands passed. Maximumcommand times11.011s/10.606s andpeakRSS809902080/878800896bytes.
+
+The separate full preservation audit authenticatedall1079publicationfiles,1078archivemembers/fullgzipCRC,856rawmirrors,218readableLeansources,4nestedindexes,105compiledobjects,212canonical+10generationcommands,666rawcommandfiles and1527resourcesamples. Archive SHA256b7ae1aacac510c2e3cfb5ff0aab954b82ca5427a331db6a637d8f6fcd5433d81. Every mirror matched both its immutableGitblob and SHA256. Reproducibleaudit/inventory/reviewfiles are under acceptance/. No Lean rerun was needed for review.
+
+Preserve originalWiteg/ced9/d425/324f/f2f3authorship. Sixsessionrows607/643/646/649/679/681arecomplete andavailable forassembly. RegisteredH3/root remainswithitscurrentowner; these rows do not establish a stockchecker,upstreamPR,mergeorleaderboardverdict. Candidate source-closure sizes are accountingonly,notflattenedstocksubmissionresults.
