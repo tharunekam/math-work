@@ -11,7 +11,7 @@ private theorem triangle_split_ordered (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b
   have hbp : 0 < b := hap.trans_le hab
   have hr0 : 0 ≤ a / b := div_nonneg ha hbp.le
   have hr1 : a / b ≤ 1 := (div_le_iff₀ hbp).2 (by simpa using hab)
-  have hconc := Real.strictConcaveOn_log_Ioi.concaveOn.2
+  have hconc := strictConcaveOn_log_Ioi.concaveOn.2
     (show (1 : ℝ) ∈ Set.Ioi 0 by norm_num)
     (show (2 : ℝ) ∈ Set.Ioi 0 by norm_num)
     (show 0 ≤ 1 - a / b by linarith) hr0
@@ -24,6 +24,7 @@ private theorem triangle_split_ordered (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b
   have hmul := mul_le_mul_of_nonneg_left hconc hbp.le
   have heq : b * (a / b * Real.log 2) = a * Real.log 2 := by
     field_simp [hbp.ne']
+    <;> ring
   rw [heq] at hmul
   have hmon : Real.log (2 * a) ≤ Real.log (a + b) :=
     Real.strictMonoOn_log.monotoneOn (by exact mul_pos (by norm_num) hap)
