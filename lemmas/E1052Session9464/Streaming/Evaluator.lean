@@ -36,6 +36,7 @@ theorem decode_stream_eq (F : Nat → Nat → Bool) (price : Nat → Fraction)
     (c : Config) (depth : Nat) :
     decodeStream F price c depth = WitegPricesRun.decode F price c depth := by
   simp only [decodeStream, WitegPricesRun.decode, action_stream_eq]
+  rfl
 
 /-- The original run setup and guards, using the exactly equal decoder. -/
 def runStream (P : Nat → Nat → Bool) (w e : Nat) (m : Mode)

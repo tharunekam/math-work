@@ -1,0 +1,93 @@
+name: E1052 exact streaming lemma 9464
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/e1052-streaming-9464.yml
+      - verification/erdos1052/session-9464/streaming/launch.json
+permissions:
+  contents: read
+concurrency:
+  group: e1052-streaming-9464
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Initialize failure receipt
+        shell: bash
+        run: |
+          mkdir -p result
+          python3 -I - <<'PY'
+          import json, os
+          from pathlib import Path
+          Path('result/receipt.json').write_text(json.dumps({
+              'schema_version': 1, 'session_id': 'sess-20261214-0558-9464',
+              'scope': 'shortRaw_stream_eq_9464', 'success': False,
+              'error': 'verification has not completed',
+              'workflow': {k: os.environ.get(k) for k in
+                  ('GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_WORKFLOW_REF')}
+          }, indent=2) + '\n')
+          PY
+      - name: Check out exact control head
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            verification/erdos1052/session-9464/streaming
+            lemmas/E1052Session9464/Streaming
+            lemmas/E1052H3Ced9/remaining
+      - name: Check out immutable verification helpers
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8bb9f8242ea40b4aad37bc471d86e4b1268202b0
+          path: historical
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            verification/erdos1052/session-f2f3/h3-grid/resource-batch
+      - name: Compile exact sources and replay all native modules
+        shell: bash
+        run: python3 -I control/verification/erdos1052/session-9464/streaming/verify.py --control control --historical historical --out result
+      - name: Export textual results
+        if: always()
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          import base64, hashlib, json
+          from pathlib import Path
+          out = Path("result")
+          out.mkdir(exist_ok=True)
+          receipt = out / "receipt.json"
+          if not receipt.exists():
+              receipt.write_text(json.dumps({"success": False, "error": "verification did not produce a receipt"}) + "\n")
+          files = [p for p in sorted(out.rglob("*")) if p.is_file()
+                   and p.relative_to(out).parts[0] != "native" and not p.name.endswith(".tmp")
+                   and p.name != "export-manifest.json"]
+          manifest = [{"path": str(p.relative_to(out)), "bytes": p.stat().st_size,
+                       "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in files]
+          index = out / "export-manifest.json"
+          index.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+          for p in [index, *files]:
+              raw = p.read_bytes()
+              chunks = [raw[i:i + 36000] for i in range(0, len(raw), 36000)] or [b""]
+              for i, part in enumerate(chunks):
+                  print("STREAM9464_EXPORT " + json.dumps({
+                      "path": str(p.relative_to(out)), "bytes": len(raw),
+                      "sha256": hashlib.sha256(raw).hexdigest(), "part": i + 1, "parts": len(chunks),
+                      "base64": base64.b64encode(part).decode()}), flush=True)
+          PY
+      - name: Preserve complete sources, streams and native objects
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1052-streaming-9464-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 6
