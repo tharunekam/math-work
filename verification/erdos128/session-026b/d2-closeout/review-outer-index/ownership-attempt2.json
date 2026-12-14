@@ -1,0 +1,156 @@
+{
+  "archive_execution": false,
+  "cases": [
+    {
+      "case": "actual immutable complete ledger and historical TRANSFERRED prose",
+      "error": null,
+      "expected_refusal": false,
+      "passed": true,
+      "refused": false,
+      "suffix": ""
+    },
+    {
+      "case": "later canonical OPEN",
+      "error": {
+        "message": "Exact latest explicit claim ledger line: start",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "passed": true,
+      "refused": true,
+      "suffix": "OPEN: d2_full_receipt_closeout_026b"
+    },
+    {
+      "case": "later canonical foreign claim",
+      "error": {
+        "message": "Exact latest explicit claim ledger line: start",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "passed": true,
+      "refused": true,
+      "suffix": "CLAIMED(sess-20261214-9999-ffff, 2026-12-14T12:32:00Z): d2_full_receipt_closeout_026b"
+    },
+    {
+      "case": "later task-first transfer",
+      "error": {
+        "message": "Exact latest explicit claim ledger line: start",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "passed": true,
+      "refused": true,
+      "suffix": "d2_full_receipt_closeout_026b: TRANSFERRED(sess-20261214-9999-ffff)"
+    },
+    {
+      "case": "later table release",
+      "error": {
+        "message": "Exact latest explicit claim ledger line: start",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "passed": true,
+      "refused": true,
+      "suffix": "| d2_full_receipt_closeout_026b | PROVED_RELEASED(sess-20261214-0607-026b) | retained evidence |"
+    },
+    {
+      "case": "later Markdown bullet OPEN",
+      "error": {
+        "message": "Exact latest explicit claim ledger line: start",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "passed": true,
+      "refused": true,
+      "suffix": "- OPEN: `d2_full_receipt_closeout_026b`"
+    },
+    {
+      "case": "later scope suffix is unrelated",
+      "error": null,
+      "expected_refusal": false,
+      "passed": true,
+      "refused": false,
+      "suffix": "OPEN: d2_full_receipt_closeout_026b_other"
+    },
+    {
+      "case": "incidental prose does not release",
+      "error": null,
+      "expected_refusal": false,
+      "passed": true,
+      "refused": false,
+      "suffix": "Root remains OPEN; d2_full_receipt_closeout_026b receipt work continues."
+    },
+    {
+      "case": "another primary scope mentioning ours is unrelated",
+      "error": null,
+      "expected_refusal": false,
+      "passed": true,
+      "refused": false,
+      "suffix": "OPEN: other_scope; notes refer to d2_full_receipt_closeout_026b"
+    }
+  ],
+  "checks": 9,
+  "complete": true,
+  "git_receipts": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/448e01ac7b0a/e128-coordination-026b",
+        "show",
+        "2de3d8d7b2eaa1249388c9ccea257d42fa765ad0:verification/erdos128/session-026b/d2-closeout/claim.json"
+      ],
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4810,
+        "git_blob": "570cdba045179af342f5b05e4daef6d64c0703a0",
+        "sha256": "b57939b0f1b06020053074f2120ad222b12827779310be4dc206d2c98f7695ee"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/448e01ac7b0a/e128-coordination-026b",
+        "show",
+        "2de3d8d7b2eaa1249388c9ccea257d42fa765ad0:SWARM_STATE.md"
+      ],
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 257313,
+        "git_blob": "2b1bbdf862f2f7163390da3ff03f0cd75b82380d",
+        "sha256": "a268e9dd72374d56c48e00d6c1b114d716888d1d55e9dae874dbef74a908e93d"
+      }
+    }
+  ],
+  "new_lean_or_kernel_execution": false,
+  "original_claim": {
+    "bytes": 4810,
+    "git_blob": "570cdba045179af342f5b05e4daef6d64c0703a0",
+    "sha256": "b57939b0f1b06020053074f2120ad222b12827779310be4dc206d2c98f7695ee"
+  },
+  "original_ledger": {
+    "bytes": 257313,
+    "git_blob": "2b1bbdf862f2f7163390da3ff03f0cd75b82380d",
+    "sha256": "a268e9dd72374d56c48e00d6c1b114d716888d1d55e9dae874dbef74a908e93d"
+  },
+  "passed": 9,
+  "reader": {
+    "bytes": 42595,
+    "git_blob": "d999704ba3cbf73880e7bf2ca2ebd9b786ddbe1a",
+    "sha256": "4730da5a796a3d6f10f189a2402e71fe5ed588674508e54309e0bc4c0934d6da"
+  },
+  "remote_mutation": false,
+  "schema_version": 1,
+  "scope": "source-level ownership parser only; no native or receipt acceptance"
+}

@@ -1,0 +1,70 @@
+{
+  "archive_code_executed": false,
+  "argv": [
+    "/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/outer-frozen-final.py",
+    "--archive",
+    "/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/focused-final-fixtures/absent.zip",
+    "--metadata",
+    "/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/focused-final-fixtures/absent-metadata.json",
+    "--source-manifest",
+    "/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/focused-final-fixtures/absent-manifest.json",
+    "--output",
+    "/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/focused-final-fixtures/actual-missing-input-refusal.json",
+    "--manifest-sha256",
+    "8c5904c831f1ea0a5540a6bbf59047e130cc8cf557d63849c4c2c46e630b4fe9",
+    "--source-commit",
+    "2de3d8d7b2eaa1249388c9ccea257d42fa765ad0",
+    "--activation-commit",
+    "2de3d8d7b2eaa1249388c9ccea257d42fa765ad0",
+    "--workflow-sha256",
+    "b57b6a76f736d29eecb161d6fea8d705fab5d75e09851807c5171e80394260d4",
+    "--require-pass"
+  ],
+  "checked_count": 4,
+  "checks": [
+    {
+      "check": "Exact expected activation syntax",
+      "passed": true
+    },
+    {
+      "check": "Exact expected source commit syntax",
+      "passed": true
+    },
+    {
+      "check": "Exact expected manifest digest syntax",
+      "passed": true
+    },
+    {
+      "check": "Exact expected workflow digest syntax",
+      "passed": true
+    }
+  ],
+  "complete": false,
+  "elapsed_seconds": 0.005760645999544067,
+  "ended_at_utc": "2026-12-14T12:49:35.574061+00:00",
+  "error": {
+    "message": "[Errno 2] No such file or directory: '/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/focused-final-fixtures/absent.zip'",
+    "stage": "whole hosted output ZIP identity and safe complete inventory",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/outer-frozen-final.py\", line 575, in main\n    report.update(authenticate(args, audit))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/outer-frozen-final.py\", line 452, in authenticate\n    files, archive_binding, zip_summary = zip_data(args.archive, audit)\n                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/outer-frozen-final.py\", line 113, in zip_data\n    raw_archive = Path(path).read_bytes()\n                  ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/focused-final-fixtures/absent.zip'\n",
+    "type": "FileNotFoundError"
+  },
+  "exit_code": 1,
+  "failed_checks": [],
+  "full_Erdos128_proved": false,
+  "new_lean_or_kernel_execution": false,
+  "new_object_body_reauthentication": false,
+  "partial_observations": {},
+  "reader": {
+    "bytes": 42624,
+    "git_blob": "33c56d3e7c524ab1e71c7a8a0e774f0cda5ef85c",
+    "sha256": "8c5904c831f1ea0a5540a6bbf59047e130cc8cf557d63849c4c2c46e630b4fe9"
+  },
+  "registered_H2_proved": false,
+  "require_pass_requested": true,
+  "schema_version": 1,
+  "scope": "d2_full_receipt_closeout_026b",
+  "session_id": "sess-20261214-0607-026b",
+  "started_at_utc": "2026-12-14T12:49:35.568175+00:00",
+  "status": "REJECTED_HOSTED_ORIGINAL_D2_RECEIPT_AUDIT",
+  "stock_verdict": null
+}

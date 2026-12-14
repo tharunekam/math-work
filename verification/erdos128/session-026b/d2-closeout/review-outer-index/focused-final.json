@@ -1,0 +1,401 @@
+{
+  "actual_refusal": {
+    "argv": [
+      "python3",
+      "-I",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/outer-frozen-final.py",
+      "--archive",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/focused-final-fixtures/absent.zip",
+      "--metadata",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/focused-final-fixtures/absent-metadata.json",
+      "--source-manifest",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/focused-final-fixtures/absent-manifest.json",
+      "--output",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/focused-final-fixtures/actual-missing-input-refusal.json",
+      "--manifest-sha256",
+      "8c5904c831f1ea0a5540a6bbf59047e130cc8cf557d63849c4c2c46e630b4fe9",
+      "--source-commit",
+      "2de3d8d7b2eaa1249388c9ccea257d42fa765ad0",
+      "--activation-commit",
+      "2de3d8d7b2eaa1249388c9ccea257d42fa765ad0",
+      "--workflow-sha256",
+      "b57b6a76f736d29eecb161d6fea8d705fab5d75e09851807c5171e80394260d4",
+      "--require-pass"
+    ],
+    "exit_code": 1,
+    "report": {
+      "bytes": 3849,
+      "git_blob": "1539ff6ebb61ac23299c3c7500f201d3f6cdb6ba",
+      "sha256": "58d73a9193c568952627f23ba41c15e13fc4bf6cf3549c2ce09d179b96b478f2"
+    },
+    "stderr": {
+      "bytes": 153,
+      "git_blob": "c1bb9036afd1b001c7997ef05c6aa8f16c381089",
+      "sha256": "34ba4044a327d465ca46fc45fa78e96f118f45893bdc4b83abf2b4cb4b525054"
+    },
+    "stdout": {
+      "bytes": 265,
+      "git_blob": "e2da25b9f21f5429e0d8934cf4d322433e907ecf",
+      "sha256": "7b23beb9e7ca8689e89ded4194a896dd60849b57ae76411be2e84390c035426f"
+    }
+  },
+  "checked_count": 42,
+  "checks": [
+    {
+      "check": "frozen final outer exact source",
+      "passed": true
+    },
+    {
+      "check": "reviewed producer exact source",
+      "passed": true
+    },
+    {
+      "check": "reviewed final inner reader hard pin",
+      "passed": true
+    },
+    {
+      "check": "unchanged original shard reader hard pin",
+      "passed": true
+    },
+    {
+      "check": "all four Python sources parse without execution of producer or original parsers",
+      "passed": true
+    },
+    {
+      "check": "producer/outer constant agreement SESSION",
+      "passed": true
+    },
+    {
+      "check": "producer/outer constant agreement SCOPE",
+      "passed": true
+    },
+    {
+      "check": "producer/outer constant agreement REPOSITORY",
+      "passed": true
+    },
+    {
+      "check": "producer/outer constant agreement BRANCH",
+      "passed": true
+    },
+    {
+      "check": "producer/outer constant agreement CLAIM",
+      "passed": true
+    },
+    {
+      "check": "producer/outer constant agreement ORIGINAL_ACTIVATION",
+      "passed": true
+    },
+    {
+      "check": "producer/outer constant agreement ORIGINAL_ARCHIVES",
+      "passed": true
+    },
+    {
+      "check": "producer/outer constant agreement ORIGINAL_SOURCE",
+      "passed": true
+    },
+    {
+      "check": "producer/outer constant agreement ORIGINAL_TREE",
+      "passed": true
+    },
+    {
+      "check": "producer/outer constant agreement PLAN",
+      "passed": true
+    },
+    {
+      "check": "producer/outer constant agreement INDEX",
+      "passed": true
+    },
+    {
+      "check": "producer/outer constant agreement COUNTS",
+      "passed": true
+    },
+    {
+      "check": "producer/outer constant agreement SUMMARY_STATUS",
+      "passed": true
+    },
+    {
+      "check": "producer/outer constant agreement FINAL_STATUS",
+      "passed": true
+    },
+    {
+      "check": "all outer invocation fields are produced",
+      "passed": true
+    },
+    {
+      "check": "all outer ownership fields are produced",
+      "passed": true
+    },
+    {
+      "check": "all outer summary fields are produced",
+      "passed": true
+    },
+    {
+      "check": "all outer transport command fields are produced",
+      "passed": true
+    },
+    {
+      "check": "all directly consumed original shard report fields are original producer fields",
+      "passed": true
+    },
+    {
+      "check": "all directly consumed final report fields are inner producer fields",
+      "passed": true
+    },
+    {
+      "check": "inner report sys.argv is compared with actual isolated invocation",
+      "passed": true
+    },
+    {
+      "check": "ZIP inventory uses exact byte string authenticated by outer digest",
+      "passed": true
+    },
+    {
+      "check": "outer never dynamically executes archive/source code",
+      "passed": true
+    },
+    {
+      "check": "outer has no process/network client import",
+      "passed": true
+    },
+    {
+      "check": "transport-only ZIP reads exact two data files and CRCs without proof acceptance",
+      "passed": true
+    },
+    {
+      "check": "ZIP rejects path traversal",
+      "error": {
+        "message": "Unsafe relative path component",
+        "type": "ValueError"
+      },
+      "passed": true
+    },
+    {
+      "check": "ZIP rejects absolute path",
+      "error": {
+        "message": "Unsafe relative path",
+        "type": "ValueError"
+      },
+      "passed": true
+    },
+    {
+      "check": "ZIP rejects symlink",
+      "error": {
+        "message": "No ZIP link/special entry: linked",
+        "type": "ValueError"
+      },
+      "passed": true
+    },
+    {
+      "check": "ZIP rejects file-directory prefix collision",
+      "error": {
+        "message": "No file/directory prefix collision: a/b",
+        "type": "ValueError"
+      },
+      "passed": true
+    },
+    {
+      "check": "ZIP rejects nonempty directory",
+      "error": {
+        "message": "Empty valid directory member: a",
+        "type": "ValueError"
+      },
+      "passed": true
+    },
+    {
+      "check": "ZIP rejects malformed empty directory CRC",
+      "error": {
+        "message": "Bad CRC-32 for file 'empty/'",
+        "type": "BadZipFile"
+      },
+      "passed": true
+    },
+    {
+      "check": "ZIP rejects missing complete inventory",
+      "error": {
+        "message": "Complete audit manifest and summary exist",
+        "type": "ValueError"
+      },
+      "passed": true
+    },
+    {
+      "check": "duplicate JSON keys refused",
+      "error": {
+        "message": "Duplicate JSON key: same",
+        "type": "ValueError"
+      },
+      "passed": true
+    },
+    {
+      "check": "actual missing input exits nonzero and preserves explicit failure",
+      "passed": true
+    },
+    {
+      "check": "actual refusal retains no proof/body/claim acceptance",
+      "passed": true
+    },
+    {
+      "check": "existing refusal is immutable and overwrite retry fails",
+      "passed": true
+    },
+    {
+      "check": "all reviewed source bytes unchanged after tests",
+      "passed": true
+    }
+  ],
+  "complete": true,
+  "failed_checks": [],
+  "fixtures": [
+    {
+      "bytes": 351,
+      "git_blob": "23646fdacc6243c2c46b8745eb430d0b124ad690",
+      "path": "focused-final-fixtures/absolute-path.zip",
+      "sha256": "f2a66371fc3b0310291b5d48f4220a89b524752c9933ce26bf153fa533168aad"
+    },
+    {
+      "bytes": 3849,
+      "git_blob": "1539ff6ebb61ac23299c3c7500f201d3f6cdb6ba",
+      "path": "focused-final-fixtures/actual-missing-input-refusal.json",
+      "sha256": "58d73a9193c568952627f23ba41c15e13fc4bf6cf3549c2ce09d179b96b478f2"
+    },
+    {
+      "bytes": 153,
+      "git_blob": "c1bb9036afd1b001c7997ef05c6aa8f16c381089",
+      "path": "focused-final-fixtures/actual-missing-input-refusal.stderr",
+      "sha256": "34ba4044a327d465ca46fc45fa78e96f118f45893bdc4b83abf2b4cb4b525054"
+    },
+    {
+      "bytes": 265,
+      "git_blob": "e2da25b9f21f5429e0d8934cf4d322433e907ecf",
+      "path": "focused-final-fixtures/actual-missing-input-refusal.stdout",
+      "sha256": "7b23beb9e7ca8689e89ded4194a896dd60849b57ae76411be2e84390c035426f"
+    },
+    {
+      "bytes": 354,
+      "git_blob": "e3483ac867a185ae2594be3028e0c31f97a268a3",
+      "path": "focused-final-fixtures/bad-empty-directory-crc.zip",
+      "sha256": "f6fdf8af718297f51f4bca3079ea44bfda6a64f8d512dc584b71034995e2cfde"
+    },
+    {
+      "bytes": 434,
+      "git_blob": "ba03bffe928465cebe1dbccefd2a08a04c9406d4",
+      "path": "focused-final-fixtures/file-directory-prefix-collision.zip",
+      "sha256": "b133974900d684901eb13c506fc869f44f80c590d0e5a5a76a16e5a3e37d370d"
+    },
+    {
+      "bytes": 136,
+      "git_blob": "4c0748024dd238e2535f75458cd4db86575a31cc",
+      "path": "focused-final-fixtures/missing-manifest.zip",
+      "sha256": "35cf47658d893e383715d6aaab48624bc6432ab4b22975b95ea0e81ce937b6c2"
+    },
+    {
+      "bytes": 356,
+      "git_blob": "4de77cdcdb79f64366acc69c335a3bc11c50ba5a",
+      "path": "focused-final-fixtures/nonempty-directory.zip",
+      "sha256": "2484c90dd5c6699932a2d4208297dc087d49ad8ac1a407ffd4c93310fbe9b07f"
+    },
+    {
+      "bytes": 355,
+      "git_blob": "d4e07fdb12550ae34304f73e0fd590d38b38604d",
+      "path": "focused-final-fixtures/path-traversal.zip",
+      "sha256": "40dbb0311569bf25df4c08f19ce738ebf3b66f6ea2fcda418424e356765e0b07"
+    },
+    {
+      "bytes": 454,
+      "git_blob": "e960a34cd61e5a874906e5021ebc4769cf2537fb",
+      "path": "focused-final-fixtures/refusal-overwrite-retry.stderr",
+      "sha256": "3c726d6c0a052e5041aabf85b4e3d10452a1f1b1e1db03aed399ca2c52213bb5"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "focused-final-fixtures/refusal-overwrite-retry.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 266,
+      "git_blob": "9e11e7d44c49d73f6b9e83caf82757ebbf37c19b",
+      "path": "focused-final-fixtures/safe-transport-only.zip",
+      "sha256": "f5be50e05c48810b8268828f89fb7efb809c09857e401eda8d4a06d81f99406c"
+    },
+    {
+      "bytes": 360,
+      "git_blob": "29129ab598540410cbe14cf0de2008eb684f1059",
+      "path": "focused-final-fixtures/symlink.zip",
+      "sha256": "1df53d1015d7055fbc33f1107d5a86e2049d4a5f0f7156ee15fab295f3204284"
+    }
+  ],
+  "new_lean_or_kernel_execution": false,
+  "overwrite_refusal": {
+    "argv": [
+      "python3",
+      "-I",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/outer-frozen-final.py",
+      "--archive",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/focused-final-fixtures/absent.zip",
+      "--metadata",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/focused-final-fixtures/absent-metadata.json",
+      "--source-manifest",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/focused-final-fixtures/absent-manifest.json",
+      "--output",
+      "/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/focused-final-fixtures/actual-missing-input-refusal.json",
+      "--manifest-sha256",
+      "8c5904c831f1ea0a5540a6bbf59047e130cc8cf557d63849c4c2c46e630b4fe9",
+      "--source-commit",
+      "2de3d8d7b2eaa1249388c9ccea257d42fa765ad0",
+      "--activation-commit",
+      "2de3d8d7b2eaa1249388c9ccea257d42fa765ad0",
+      "--workflow-sha256",
+      "b57b6a76f736d29eecb161d6fea8d705fab5d75e09851807c5171e80394260d4",
+      "--require-pass"
+    ],
+    "exit_code": 1,
+    "stderr": {
+      "bytes": 454,
+      "git_blob": "e960a34cd61e5a874906e5021ebc4769cf2537fb",
+      "sha256": "3c726d6c0a052e5041aabf85b4e3d10452a1f1b1e1db03aed399ca2c52213bb5"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "producer_or_original_parser_execution": false,
+  "real_artifact_authentication": false,
+  "remote_mutation": false,
+  "schema_version": 1,
+  "scope": "Independent source/producer-schema and transport/refusal review only",
+  "sources": {
+    "driver": {
+      "bytes": 42534,
+      "git_blob": "23d2b20c7a657ab621385278295004fb79f22a87",
+      "path": "/workspace/scratch/448e01ac7b0a/e128-026b/controls/run_receipt_audit.py",
+      "sha256": "3328ac215f97037089958de52c0eb778bdbf78fcd430430b6f1d7d86db8d3a1c"
+    },
+    "inner": {
+      "bytes": 43225,
+      "git_blob": "954a6748339e6ce79ebbfb945feeb0e222db08ff",
+      "path": "/workspace/scratch/448e01ac7b0a/e128-026b/controls/authenticate_final_receipt.py",
+      "sha256": "34f2dcfb87ea464064edc963bc2344fd544d7bade9329352da359dbfb847b30b"
+    },
+    "outer": {
+      "bytes": 42624,
+      "git_blob": "33c56d3e7c524ab1e71c7a8a0e774f0cda5ef85c",
+      "path": "/workspace/scratch/448e01ac7b0a/e128-026b/review-outer-index/outer-frozen-final.py",
+      "sha256": "8c5904c831f1ea0a5540a6bbf59047e130cc8cf557d63849c4c2c46e630b4fe9"
+    },
+    "shard": {
+      "bytes": 9539,
+      "git_blob": "0c0701aee264452fd47730e7698c1b79136daef2",
+      "path": "/workspace/scratch/448e01ac7b0a/e128-026b/eligibility/receipt-only-authenticator.py",
+      "sha256": "fcb55466f692ab453399a4f57ca08eddbd7c86385f9818d12d8d77f6e61bb571"
+    },
+    "workflow": {
+      "bytes": 7692,
+      "git_blob": "46e29af7ea555e3dadb86e4a21c7e1a2a38edb1e",
+      "path": "/workspace/scratch/448e01ac7b0a/e128-026b/controls/prepared-workflow.yml",
+      "sha256": "b57b6a76f736d29eecb161d6fea8d705fab5d75e09851807c5171e80394260d4"
+    }
+  },
+  "synthetic_proof_acceptance": false
+}

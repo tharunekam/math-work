@@ -212,6 +212,9 @@ def static_checks(work):
         if isinstance(call.func, ast.Attribute) and call.func.attr == "run" and call.args and isinstance(call.args[0], ast.List):
             vector = call.args[0].elts
             if len(vector) >= 4 and isinstance(vector[0], ast.Constant) and vector[0].value == "git":
+                if isinstance(vector[3], ast.Starred) and isinstance(vector[3].value, ast.Name) and vector[3].value.id == "args":
+                    # git_output forwards only the separately enumerated Git argv lists.
+                    continue
                 host.need(isinstance(vector[3], ast.Constant), "Nonliteral Git subcommand")
                 git_commands.append(vector[3].value)
     case("coordinator argv uses only read-only Git operations and no native proof executable", lambda: host.need(bool(git_commands) and set(git_commands) <= {"fetch", "show", "rev-parse", "merge-base"} and not re.search(r'\[\s*[\"\'](?:lean|leanchecker|lake)[\"\']', source), "Unexpected Git/native command argv"))

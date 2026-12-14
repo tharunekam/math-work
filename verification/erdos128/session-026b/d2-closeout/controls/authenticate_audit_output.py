@@ -8,6 +8,7 @@ The caller supplies the reviewed source-manifest/workflow digests and activation
 import argparse
 from datetime import datetime, timezone
 import hashlib
+import io
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -112,7 +113,7 @@ def zip_data(path, audit):
     raw_archive = Path(path).read_bytes()
     audit.require(0 < len(raw_archive) <= 256 * 1024 * 1024, "Bounded complete audit output ZIP")
     files, dirs, seen, total = {}, [], set(), 0
-    with zipfile.ZipFile(path) as archive:
+    with zipfile.ZipFile(io.BytesIO(raw_archive)) as archive:
         members = archive.infolist()
         audit.require(0 < len(members) <= 10000, "Audit output ZIP member count bound")
         for info in members:
@@ -287,6 +288,32 @@ def original_metadata_and_archives(files, summary, audit):
     return by_role
 
 
+def latest_scope_event(ledger_lines):
+    """Read primary scope/status records, excluding incidental historical prose."""
+    statuses = r"(?:CLAIMED_RECEIPT_ENGINEERING|CLAIMED|OPEN|PROVED_RELEASED|PROVED|RELEASED|TRANSFERRED(?:_[A-Z_]+)?|DEAD_END|MERGED|SUBMITTED|READY_FOR_PUBLISH|PUBLISHING)"
+    event = r"(?P<status>" + statuses + r")(?P<owner>\([^\n]*?\))?"
+    scope = re.escape(SCOPE) + r"(?![A-Za-z0-9_])"
+    events = []
+    for number, raw in enumerate(ledger_lines, 1):
+        line = raw.strip().removeprefix("- ").replace("**", "").replace("`", "")
+        match = None
+        if line.startswith("|"):
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            if len(cells) >= 2 and cells[0] == SCOPE:
+                match = re.fullmatch(event, cells[1])
+        if match is None:
+            match = re.match(r"^" + event + r"\s*:\s*" + scope, line)
+        if match is None:
+            match = re.match(r"^" + scope + r"\s*(?:\||:|-)?\s*" + event, line)
+        if match is not None:
+            owners = re.findall(r"sess-[A-Za-z0-9-]+", match.group("owner") or "")
+            events.append({"line_number": number, "text": raw, "status": match.group("status"),
+                           "owner": owners[0] if len(owners) == 1 else None})
+    if not events:
+        raise ValueError("No primary scope/status event in complete preserved ledger")
+    return events[-1]
+
+
 def ownership(files, source, args, audit):
     audit.stage = "live start/finish ownership and preserved claim"
     claims = []
@@ -311,13 +338,10 @@ def ownership(files, source, args, audit):
                       "Original active receipt-engineering claim: " + phase)
         latest = record["latest_explicit_scope_record"]
         n = latest["line_number"]
-        exact_scope = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(SCOPE) + r"(?![A-Za-z0-9_])")
-        events = [(i + 1, line) for i, line in enumerate(ledger_lines) if exact_scope.search(line) and
-                  re.match(r"^(?:CLAIMED|OPEN|PROVED|PROVED_RELEASED|RELEASED|TRANSFERRED|SUBMITTED|MERGED|READY_FOR_PUBLISH)(?:\(|:)", line)]
-        active_prefix = "CLAIMED(" + SESSION + ", "
+        actual_latest = latest_scope_event(ledger_lines)
         audit.require(type(n) is int and 1 <= n <= len(ledger_lines) and ledger_lines[n - 1] == latest["text"] and
-                      latest["status"] == "CLAIMED" and latest["owner"] == SESSION and SCOPE in latest["text"] and
-                      latest["text"].startswith(active_prefix) and bool(events) and events[-1] == (n, latest["text"]),
+                      latest["status"] in ("CLAIMED", "CLAIMED_RECEIPT_ENGINEERING") and latest["owner"] == SESSION and
+                      latest == actual_latest,
                       "Exact latest explicit claim ledger line: " + phase)
         claims.append(claim_raw)
         times.append(time_value(record["observed_at_utc"]))
