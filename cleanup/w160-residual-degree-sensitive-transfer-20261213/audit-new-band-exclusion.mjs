@@ -12,7 +12,7 @@ function auditExclusion(pair,sel,origins,graph,baseline){
  function negative(M){
   matrices++;for(let s=1;s<8;s++){const I=[0,1,2].filter(i=>s&(1<<i)),K=I.map(i=>[...I.map(j=>M[i][j]),-1n]);K.push([...I.map(()=>1n),0n]);const z=det(K);faces++;if(!z)continue;const ns=K[0].map((_,j)=>det(K.map((r,i)=>r.map((x,k)=>k===j?(i===I.length?1n:0n):x))));if(ns.slice(0,-1).every(x=>x*z>0n)&&ns.at(-1)*z<0n){neg++;return {support:s,den:String(z),coords:ns.slice(0,-1).map(String),lambda:String(ns.at(-1))}}}throw Error("old matrix copositive");
  }
- const seen=new Set();for(const ids of baseline.undecided){ck(ids[0]===0&&ids[1]>=21&&ids[1]<=22&&ids[2]>ids[1]&&ids[2]<524&&!seen.has(ids.join(",")),"scope");seen.add(ids.join(","));const witnesses=[];
+ const seen=new Set();for(const ids of baseline.undecided){ck(ids[0]===0&&ids[1]>=baseline.lo&&ids[1]<=baseline.hi&&ids[2]>ids[1]&&ids[2]<524&&!seen.has(ids.join(",")),"scope");seen.add(ids.join(","));const witnesses=[];
  for(let a=0;a<3;a++)for(let b=0;b<3;b++)for(let c=0;c<3;c++){const q=[a,b,c];witnesses.push(negative(ids.map((i,x)=>ids.map((j,y)=>slack(H[i][q[x]],H[j][q[y]])))))}
  for(let a=0;a<2;a++)for(let b=0;b<2;b++){const q=[0,a,b];witnesses.push(negative(ids.map((i,x)=>ids.map((j,y)=>slack(H[i][q[x]],H[j][q[y]])+slack(H[i][1-q[x]],H[j][1-q[y]])))))}
  out.push({ids,witnesses})}
