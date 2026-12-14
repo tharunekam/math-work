@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0559-941d",
+  "reviewer": "/root/audit_prs",
+  "generated_at_utc": "2026-12-14 06:34:47 UTC",
+  "status": "HARNESS_SOURCE_REVIEW_PASS_NOT_LEAN_ACCEPTANCE",
+  "reviewed_repository": "tharunekam/math-work",
+  "reviewed_commit": "1536519c5fb370babedc6cc2efac7bc085139819",
+  "frozen_proof_source_commit": "ffb06b9def8dfcff70f44932e993b714bc80d278",
+  "scope": "Read-only independent review of exact driver, request, artifact manifest, workflow template, runtime preparation, and object-reuse interface. This report does not execute Lean or authenticate artifact ZIP bytes.",
+  "reviewed_files": [
+    {
+      "path": "verification/erdos128/session-941d/harness/run.py",
+      "git_blob": "a485cd03f270c6ac6c263e3d7acf48dfa97acc9b"
+    },
+    {
+      "path": "verification/erdos128/session-941d/harness/request.json",
+      "git_blob": "f1e1cddcd34f7f838572bb41e10057e15a9f259a"
+    },
+    {
+      "path": "verification/erdos128/session-941d/harness/artifacts.json",
+      "git_blob": "596c58a03e8566dd1f73920547ce0f5642bbf608"
+    },
+    {
+      "path": "verification/erdos128/session-941d/workflow-template.json",
+      "git_blob": "3fbeff71e6249493faf4e6d113754f193b86fef7"
+    },
+    {
+      "path": "verification/erdos128/session-941d/harness/common.py",
+      "git_blob": "64db92112a918ce8772be3b557944fd5eef1d6f9"
+    },
+    {
+      "path": "verification/erdos128/session-941d/harness/prepare.py",
+      "git_blob": "fa9ca3bce20a977bbea15122e388acc48ae5ef2e"
+    },
+    {
+      "path": "verification/erdos128/session-941d/harness/pins.json",
+      "git_blob": "3afd31ad88ed459f25f8f8ed8622927dba7ccb4f"
+    },
+    {
+      "path": "verification/erdos128/session-941d/harness/reuse.py",
+      "git_blob": "0ad460ef5f8868499b18289b589b17d15798d6f5"
+    }
+  ],
+  "findings": [
+    {
+      "id": "kernel-argv-and-exit",
+      "status": "PASS",
+      "detail": "Every custom module is explicitly invoked as [pinned checker, --verbose, exact module]. Recorder requires exit 0 and no timeout/launch error. The driver additionally requires stdout to be exactly one 'replaying MODULE' line and empty stderr. The marker alone is not a success signal."
+    },
+    {
+      "id": "object-selection-and-identity",
+      "status": "PASS",
+      "detail": "The private authenticated staging directory precedes all ordinary pinned import paths. Each expected primary object must exist; primary, server, private and IR files present are byte-bound before and after replay. An orphan private sidecar is rejected. Historical staging validates immutable ZIP size/digest, run/event/compiler/plan, source hashes, exact object manifest, module partition and byte-equal shared base."
+    },
+    {
+      "id": "runtime-pins",
+      "status": "PASS_FOR_REVIEWED_FRESH_HOSTED_WORKFLOW",
+      "detail": "Fresh hosted bootstrap verifies the Lean release archive SHA256, Lean 4.33.1 compiler commit, exact Formal Conjectures/toolchain and all nine package revisions. Runtime records bind compiler/checker/lake and Mathlib root object; run.py rechecks those bindings and compiler version. This is ordinary pinned Mathlib import trust."
+    },
+    {
+      "id": "source-freeze-and-order",
+      "status": "PASS",
+      "detail": "New sources are read using git show at ffb06b9def8dfcff70f44932e993b714bc80d278 and checked against independent request byte lengths/SHA256. Nine modules are ordered after 89 original postorder joins: GPHeavyPath, Interpolation, W160Mask, SupportLift, GPathSupport.Defs, Maps, Bridge, GPathLiteral, GPathAdapter. Original final-join bytes match the immutable source plan."
+    },
+    {
+      "id": "strict-compilation",
+      "status": "PASS",
+      "detail": "All 89 joins plus nine new-source modules compile from absent object families with --trust=0 -j1 -DElab.async=false -DwarningAsError=true -s 131072. Exit 0, empty stdout/stderr and a nonempty object are required before the same module is replayed."
+    },
+    {
+      "id": "five-axiom-reports",
+      "status": "PASS",
+      "detail": "A fresh-process import checks the five exact requested theorem names. Parser requires exactly their named reports and rejects duplicate names or any axiom outside propext/Classical.choice/Quot.sound. It handles both axiom-list and no-axioms messages; the latter is required for the rfl literal equivalence. #print axioms emits info, not a warning."
+    },
+    {
+      "id": "workflow-dependency",
+      "status": "PASS_AFTER_PLANNED_PLACEHOLDER_REPLACEMENT",
+      "detail": "The 12-index shard matrix has fail-fast false, no continue-on-error, and final depends on the entire shard job. A failed/cancelled/skipped shard prevents ordinary final execution. Ubuntu 26.04, contents/actions read permissions, fixed action SHAs and persist-credentials false are explicit. Evidence upload is always attempted. Both CONTROL_COMMIT_AFTER_REVIEW checkout refs must be replaced by the immutable reviewed harness commit before activation."
+    }
+  ],
+  "coverage": {
+    "original_shard_nodes": 1364,
+    "unique_shared_base": 1,
+    "original_final_joins": 89,
+    "new_source_modules": 9,
+    "unique_custom_modules": 1463,
+    "kernel_processes_including_repeated_shared_base": 1474,
+    "final_strict_source_compilations": 98
+  },
+  "axiom_targets": [
+    "GPathReal.heavy_path_sparse_half",
+    "E128Session941d.GPathLiteral.donor_literal",
+    "E128Session941d.GPathAdapter.literal_iff_adapter",
+    "E128Session941d.GPathAdapter.endpoint",
+    "E128Session941d.GPathAdapter.mask_of_gpath_table"
+  ],
+  "pinned_semantics": [
+    {
+      "repository": "leanprover/lean4",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "path": "src/LeanChecker.lean",
+      "git_blob": "48cb20f85c581365e425e803b2cb9352d07eb29b",
+      "finding": "Normal --verbose marker precedes task-result inspection; exit 0 is essential. Unknown dash flags are ignored. Normal mode imports dependencies and replays selected module constants; flat GPRealRootL names are not hierarchical children of GPRealRoot."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "path": "src/Lean/Elab/Print.lean",
+      "git_blob": "8bdbae57a80b5eb963b38beef630040a3f4c28ff",
+      "finding": "printAxiomsOf emits exactly the named depends-on-axioms or does-not-depend-on-any-axioms phrases handled by run.py."
+    }
+  ],
+  "executed_review_checks": {
+    "python_syntax": {
+      "files": [
+        "run.py",
+        "common.py",
+        "prepare.py",
+        "reuse.py"
+      ],
+      "method": "In-memory ast.parse and compile; no file writes or script main execution",
+      "exit_code": 0
+    },
+    "request_artifact_structural_equality": true,
+    "workflow_static_gate_assertions": true,
+    "axiom_parser": {
+      "method": "Executed the exact extracted parser block on synthetic reports, without invoking Lean",
+      "exit_code": 0,
+      "accepted": [
+        "all five expected names",
+        "empty axiom dependency for literal equivalence",
+        "wrapped axiom lists"
+      ],
+      "rejected": [
+        "missing theorem report",
+        "sorryAx",
+        "custom axiom",
+        "duplicate report",
+        "duplicate name across list/empty forms",
+        "unexpected theorem report"
+      ]
+    }
+  },
+  "required_changes": [
+    "Replace both inactive workflow CONTROL_COMMIT_AFTER_REVIEW refs with the exact immutable reviewed harness commit before activation."
+  ],
+  "blocking_code_defects_found": [],
+  "limits": [
+    "Review is not a Lean, kernel, or source-to-object execution acceptance receipt.",
+    "No artifact ZIP was downloaded by this review; actual staged bytes and each object replay must pass the workflow.",
+    "Historical shard compilation used plain --trust=0, not warnings-as-errors. New strict compilation applies only to the 89 joins and nine request sources.",
+    "Explicit normal per-module kernel replay is not --fresh and does not rebuild/replay all Mathlib.",
+    "A final-mode result alone does not evidence the shard replays; acceptance of the complete custom closure requires all twelve shard jobs plus final to succeed and their receipts to be collected.",
+    "Runtime preparation review is scoped to the fresh hosted workflow directories, not arbitrary prepopulated user-supplied installations.",
+    "Scope is the original Fin11 heavy-path donor and fourteen-container adapter, with the adapter support hypothesis retained; it is not the registered Erdos128 theorem.",
+    "Subsequent ZIP-retention modifications, archival-writer changes, workflow activation substitutions and any other post-1536519 changes are outside this exact source review."
+  ],
+  "persistence": {
+    "authorized_paths": [
+      "verification/erdos128/session-941d/review/harness-review-audit-prs.json"
+    ],
+    "method": "Fresh branch-head parent, one-path tree addition and non-forced expected_sha compare-and-swap; no ledger or workflow edits."
+  }
+}
