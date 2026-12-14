@@ -4,7 +4,9 @@ namespace W32GeometricEisenstein
 
 theorem entropy_gap_certificate : (7 : ℕ)^42 > 2^109 := by norm_num
 
-theorem entropy_tenth_certificate : (7 : ℕ)^420 > 2^1139 := by norm_num
+set_option maxRecDepth 12000 in
+set_option maxHeartbeats 4000000 in
+theorem entropy_tenth_certificate : (7 : ℕ)^420 > 2^1139 := by decide
 
 theorem local_representation_mass : 7 + 6*4 + 6*2 + 6 = (49 : ℕ) := by decide
 

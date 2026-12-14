@@ -23,7 +23,17 @@ theorem norm_conj (a b : ℤ) :
 
 theorem norm_mod_two_zero (a b : ZMod 2) :
     a*a - a*b + b*b = 0 ↔ a = 0 ∧ b = 0 := by
-  fin_cases a <;> fin_cases b <;> decide
+  have cases2 (x : ZMod 2) : x = 0 ∨ x = 1 := by
+    have hx := ZMod.val_lt x
+    have hv : x.val = 0 ∨ x.val = 1 := by omega
+    rcases hv with h0 | h1
+    · left
+      calc x = (x.val : ZMod 2) := (ZMod.natCast_zmod_val x).symm
+           _ = 0 := by simp [h0]
+    · right
+      calc x = (x.val : ZMod 2) := (ZMod.natCast_zmod_val x).symm
+           _ = 1 := by simp [h1]
+  rcases cases2 a with rfl | rfl <;> rcases cases2 b with rfl | rfl <;> simp
 
 theorem inner_seed_norms :
     normForm 10 1 = 91 ∧ normForm 9 (-1) = 91 := by
