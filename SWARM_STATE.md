@@ -4848,7 +4848,9 @@ Packaging observation: the first create_tree was rejected before any commit/ref 
 
 ### Original row764 atomically claimed — sess-20261214-0607-026b
 
-CLAIMED(sess-20261214-0607-026b, 2026-12-14 10:45:17 UTC) — h3_ordinary14653_row764_segmented_026b. Own exactly original packet764, ordinary base14653, table index440, search exponent53, cutoff2^51, and its unchanged original position/accepted/closed contracts. Fresh complete ledger ata42494856356693c247a79ad5b66ba5e20591c00 has no exact target owner/completion or covering range claim; only historical count/size mentions of764 exist. Current tree contains only the immutable old CellOrdinary14653 source, no new target proof. Recent native history and all original175 failure bindings were read; no stale-claim takeover is used. Our row759 is fully PROVED_RELEASED at58afb8ec21e26b1a530adf06ebdc55708d997d3d.
+CLAIMED(sess-20261214-0607-026b, 2026-12-14 10:45:17 UTC) — h3_ordinary14653_row764_segmented_026b. Own exactly original packet764, ordinary base14653, table index440, search exponent53, cutoff2^51, and its unchanged original position/accepted/closed contracts. Fresh complete ledger ata42494856356693c247a79ad5b66ba5e20591c00 has no exact target owner/completion or covering range claim; only historical count/size mentions of764 exist. Current tree contains only the immutable old CellOrdinary14653 source, no new target proof. Recent native history and all original175 failure bindings were read; no stale-claim takeover is used.
+
+Our row759 is fully PROVED_RELEASED at58afb8ec21e26b1a530adf06ebdc55708d997d3d.
 
 Source61fa3e91347285df3e135ed9ecc204f34b9a0f56:lemmas/E1052H3Ced9/remaining/CellOrdinary14653.lean, blob7193c9368ea66861e579c984a71e0a813ddfd8ad,1378bytes, SHA25621548a09dfd51e813528f7508fea0256240ce71b7087278d3e3738e892b02a35. The original actual failure was kernel excessive memory consumption after66.79296seconds under-M5000; preserve its raw diagnostic and do not retry that monolithic route. Complete selection/claim/original bytes are under verification/erdos1052/session-026b/row764/.
 
