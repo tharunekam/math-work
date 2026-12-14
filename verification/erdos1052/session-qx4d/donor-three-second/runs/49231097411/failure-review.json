@@ -1,0 +1,95 @@
+{
+  "schema": "e1052-donor-real-failure-v1",
+  "session": "sess-20261214-0559-qx4d",
+  "run_id": 49231097411,
+  "job_id": 151454990534,
+  "activation": "c9817d0704397c6d7645d83b86949a2f97ca839b",
+  "actual_result": "FAILED",
+  "receipt_binding": {
+    "bytes": 100338,
+    "sha256": "8eb1b54265e91a18a6c4137468d55ef19fd21766c8ae969c001080e6ca769d3d"
+  },
+  "errors": [
+    {
+      "message": "compile-DonorThreeSecondCoreQx4d: nonzero or missing process exit",
+      "type": "ValueError"
+    }
+  ],
+  "core_command": {
+    "LEAN_PATH": "/home/runner/work/math-work/math-work/stage-donor-three-second-qx4d:/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/_temp/lean-4.33.1-linux/lib/lean",
+    "argv": [
+      "/home/runner/work/_temp/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "--json",
+      "-o",
+      "DonorThreeSecondCoreQx4d.olean",
+      "DonorThreeSecondCoreQx4d.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/stage-donor-three-second-qx4d",
+    "elapsed_seconds": 4.574879,
+    "exit_code": 1,
+    "finished_utc": "2026-12-14T06:58:54+00:00",
+    "label": "compile-DonorThreeSecondCoreQx4d",
+    "started_utc": "2026-12-14T06:58:50+00:00",
+    "stderr": "compile-DonorThreeSecondCoreQx4d.stderr",
+    "stderr_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": "compile-DonorThreeSecondCoreQx4d.stdout",
+    "stdout_identity": {
+      "bytes": 370,
+      "sha256": "af8ccb6c88f9470b90bc977126e957e6bdf4abf8c073ebf546f29c4581acc019"
+    },
+    "timed_out": false,
+    "timeout_seconds": 7200
+  },
+  "gate_implementation_executed": true,
+  "before_after_equal": true,
+  "literal_audit_executed": false,
+  "kernel_modules_passed": [],
+  "artifact_api_identity": {
+    "id": 16725296184,
+    "node_id": "MDg6QXJ0aWZhY3QxNjcyNTI5NjE4NA==",
+    "name": "donor-three-second-qx4d-c9817d0704397c6d7645d83b86949a2f97ca839b-1",
+    "size_in_bytes": 882529,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16725296184",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16725296184/zip",
+    "expired": false,
+    "digest": "sha256:91b22e67f7a767ca31e0b7ebdcdf3d7d18690b6423b409345b38609d25a769d2",
+    "created_at": "2026-12-14T06:58:58Z",
+    "updated_at": "2026-12-14T06:58:58Z",
+    "expires_at": "2027-01-13T06:58:57Z",
+    "workflow_run": {
+      "id": 49231097411,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "swarm/problem-Erdos1052.erdos_1052",
+      "head_sha": "c9817d0704397c6d7645d83b86949a2f97ca839b"
+    }
+  },
+  "artifact_zip_authentication": "Not claimed; original raw logs and byte-bound receipt authenticated",
+  "correction": {
+    "schema": "e1052-donor-core-diagnostic-repair-v1",
+    "session": "sess-20261214-0559-qx4d",
+    "failed_run": 49231097411,
+    "failed_job": 151454990534,
+    "reason": "Strict warnings-as-errors rejected unnecessarySeqFocus at original line120, sole observed Lean diagnostic; exit1, no timeout",
+    "before": {
+      "bytes": 6421,
+      "sha256": "2bde638fea485da40e25e1d33f3cc5f3f7cab43015d1d1066a07cb5e5cef0e84",
+      "git_blob": "e74311dc5889499b0f07b31c8883cc5e7e425665"
+    },
+    "after": {
+      "bytes": 6421,
+      "sha256": "e683130af7f6357124f0313a3581d0c492d78951ad62fd84dbeacc0f6ee495f4",
+      "git_blob": "212644473498a62b85233fdf14ca6ab633337835"
+    },
+    "change": "Replace single `field_simp [nonzero] <;> ring` with two consecutive tactics `field_simp [nonzero]` and `ring`; no statement/assumption/definition changes",
+    "inverse_reproduces_previous": true,
+    "compile_acceptance": "PENDING rerun"
+  },
+  "official_stock_verdict": null
+}

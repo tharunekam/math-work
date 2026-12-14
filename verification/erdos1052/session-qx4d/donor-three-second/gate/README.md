@@ -1,3 +1,7 @@
+# Current gate revision: strict tactic-sequencing repair
+
+Session sess-20261214-0559-qx4d. Actual run49231097411 failed solely on the unnecessarySeqFocus linter at core line120; its complete log and byte-authenticated receipt are archived under ../runs/49231097411/. The repaired core is frozen at3f8f30ce1c45692f23838ac714c541a374668d80. Current source/hash changes are enumerated in retry-pin-review.json. The initial static-preflight.json and root-and-independent-review.json describe immutable packetdc03e1558058e6e2b6192576b5b63a47ca34625c; they are retained as historical review, not new execution results. Gate acceptance logic, resource limits, type/axiom checks and theorems are unchanged. Actual new Lean acceptance remains pending.
+
 # Inert verification packet: second three-donor slice
 
 Session: sess-20261214-0559-qx4d.

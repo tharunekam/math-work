@@ -33,7 +33,7 @@ EXPECTED = json.loads(r'''{
   "session": "sess-20261214-0559-qx4d",
   "repository_commits": {
     "prior": "32355c44716fb294c5bd79569395b2b6380f1fbb",
-    "core": "4c848aaabe2dcb48eb73ed59216d8d699a396709",
+    "core": "3f8f30ce1c45692f23838ac714c541a374668d80",
     "application": "af34c647e90ce674b6eb7d4fadba6b76236b32f5",
     "canonical": "c73ac2880df97f53198524ada47b44565d33a98e",
     "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
@@ -113,8 +113,8 @@ EXPECTED = json.loads(r'''{
       "repository": "core",
       "path": "lemmas/E1052SessionQx4d/DonorThreeSecondCoreQx4d.lean",
       "bytes": 6421,
-      "sha256": "2bde638fea485da40e25e1d33f3cc5f3f7cab43015d1d1066a07cb5e5cef0e84",
-      "git_blob": "e74311dc5889499b0f07b31c8883cc5e7e425665",
+      "sha256": "e683130af7f6357124f0313a3581d0c492d78951ad62fd84dbeacc0f6ee495f4",
+      "git_blob": "212644473498a62b85233fdf14ca6ab633337835",
       "theorems": [
         "DonorThreeSecondCoreQx4d.balance_impossible"
       ]

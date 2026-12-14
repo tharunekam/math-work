@@ -117,7 +117,8 @@ theorem balance_impossible (k : ℕ) (T : Finset ℕ) (hk : 4 ≤ k)
     refine Finset.prod_congr rfl fun p hp => ?_
     have nonzero : (p : ℚ) ≠ 0 := by
       exact_mod_cast (hT p hp).1.ne_zero
-    field_simp [nonzero] <;> ring
+    field_simp [nonzero]
+    ring
   have successor_bound :
       (∏ p ∈ T, (1 + (p : ℚ))) ≤
         ((216 : ℚ) / 125) * ∏ p ∈ T, (p : ℚ) := by
