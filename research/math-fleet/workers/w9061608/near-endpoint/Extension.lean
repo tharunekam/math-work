@@ -26,7 +26,8 @@ theorem covered_of_check {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRe
   let last : Fin child.size := ⟨d.size,Nat.lt_succ_self _⟩
   let y := newer.name last
   have lastLabel : child.label newer y d.size = y := by
-    simp only [Diagram.label,dif_pos last.isLt]
+    change (if h : d.size < child.size then newer.name ⟨d.size,h⟩ else y) = y
+    rw [dif_pos last.isLt]
   have path : child.checkPath n (front ++ [d.size]) = true := (Bool.and_eq_true_iff.mp verified).1
   have guards : ((front ++ [d.size]).all fun i =>
       if i = u.val ∨ i = d.size then true
@@ -37,11 +38,14 @@ theorem covered_of_check {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRe
     have edge := (G.mem_neighborFinset _ _).mp mem
     have atLast : G.Adj (child.label newer y d.size) v := by rw [lastLabel]; exact edge
     obtain ⟨i,member,same⟩ := Diagram.no_unnamed_endpoint_neighbor newer y path maximal atLast
+    change child.label newer y i = v at same
     by_cases pivot : i = u.val
     · apply Finset.mem_singleton.mpr
       simpa only [pivot] using same.symm
     · by_cases endIndex : i = d.size
-      · have loop : y = v := by simpa only [endIndex,lastLabel] using same
+      · have loop : y = v := by
+          rw [endIndex,lastLabel] at same
+          exact same
         exact False.elim (edge.ne loop)
       · have blocked := List.all_eq_true.mp guards i member
         rw [if_neg (not_or.mpr ⟨pivot,endIndex⟩)] at blocked
