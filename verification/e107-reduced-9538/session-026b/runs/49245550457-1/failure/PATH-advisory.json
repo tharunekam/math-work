@@ -1,0 +1,63 @@
+{
+  "activation": "4b3756142ba2068423421c503784e05f8b9a4171",
+  "advisory": {
+    "base_driver_git_blob": "5c6e36a8efd0da1c5f8b1364dc161d1fb1bb83ad",
+    "candidate_git_blob": "accf3596e2c7a3e2db7e2bd4add5899d326c9df9",
+    "candidate_python_ast_parse": true,
+    "candidate_sha256": "25893fffc8c9320d8e087dba1a4b4a36195d8db570540137b0c44c1022a14c43",
+    "changed_field": "native invocation environment PATH only",
+    "executed": false,
+    "new_value": "str(lean_bin) + os.pathsep + os.environ.get(\"PATH\", \"\")",
+    "owner": "sess-20261214-0557-1754",
+    "peer_control_modified": false,
+    "requirements": "Owner must update exact driver/workflow pins, rerun the unchanged strict proof/kernel/contract gates and independently authenticate the new actual run. Old failure stays unaccepted.",
+    "unique_forward_and_inverse_comparison": true
+  },
+  "attempt": 1,
+  "compact_archive": {
+    "all_344_text_member_hashes_verified": true,
+    "artifact_id": 16732201659,
+    "bytes": 7601483,
+    "git_blob": "d763c2222076380ab855973c993d391ae6c9c38c",
+    "sha256": "1f26a14e0f644e22f3735af079cf521efca6744ba6ede7622b9dd06d871d5d29"
+  },
+  "diagnosis": "The strict Q1 compiler succeeded using an absolute verified executable. The independent checker could not find its child executable named lean. Its native invocation environment omitted the official bin directory from PATH; bootstrap PATH changes were process-local.",
+  "failed_native_commands": 1,
+  "failure": "Command failed: E107Quadrant1Close8f15-kernel",
+  "full_archive": {
+    "artifact_id": 16730539084,
+    "binary_payloads_independently_rehashed_here": false,
+    "bytes": 552023055,
+    "downloaded_here": false,
+    "sha256": "ace2b01acf797db4d01bf43f02abf8a59909c496d20d277442d40dae1c44e3ab"
+  },
+  "job_id": 151502427323,
+  "job_log_fetch": {
+    "attempts": 2,
+    "available": false,
+    "observed_error": "Transport closed"
+  },
+  "literal_audit_started": false,
+  "native_acceptance": false,
+  "official_lean_source": {
+    "behavior": "LeanChecker calls findSysroot; its default child command is lean --print-prefix.",
+    "checker_blob": "48cb20f85c581365e425e803b2cb9352d07eb29b",
+    "checker_path": "src/LeanChecker.lean",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "path_blob": "09c0253b7066a88d65ab556dcc224463479090ea",
+    "path_path": "src/Lean/Util/Path.lean"
+  },
+  "q1_compiler_exit_code": 0,
+  "q1_compiler_stderr_bytes": 0,
+  "q1_compiler_stdout_bytes": 0,
+  "q1_kernel_exit_code": 1,
+  "q1_kernel_stderr_bytes": 107,
+  "q1_kernel_stderr_sha256": "ff52793c1359da73e2f47adc053207d541537af68801bd372345a867a5c7651a",
+  "q2_started": false,
+  "run_id": 49245550457,
+  "schema": "e107-original-path-discovery-failure-advisory-v1",
+  "session": "sess-20261214-0607-026b",
+  "status": "GENUINE_FAILED_NATIVE_GATE",
+  "successful_native_commands": 1,
+  "workflow_id": 453208432
+}
