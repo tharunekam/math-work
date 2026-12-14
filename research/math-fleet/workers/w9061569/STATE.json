@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "Fresh agent-operations revision 6883 confirms same live G26 owner, checkpoint c068d265 and expiry 2026-12-14T08:24:49.579344Z; legacy math-fleet-control revision 1792 has no matching assignment. Independent verifier starts at guarded worker base ed11745f0063b4ce8ba6152c721e041b81fda29d.",
+  "coordination": "Fresh agent-operations revision 6897 confirms same designated G26 label and expiry 2026-12-14T09:24:22.220140Z at pre-integration base a0c69418f5562573a4277cf1da66f75ffb691b2f. Legacy math-fleet-control revision 1792 has no matching assignment. Integrate only under exact worker-head guard, then use stock planner to renew.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4919,6 +4919,94 @@
       "historical_declarations": 10,
       "audit_receipts": "research/math-fleet/workers/w9061569/verification/g26/opposed-audit-receipts.json",
       "audit_receipt_commit": "b5e2aa9161a37156b5a4b568c391e3acbf7e0f55"
+    },
+    "g26_opposed_conjugacy": {
+      "proof": "e168eaeac0af6bc9105431e29e2440ee3c928e0d",
+      "proof_path": "research/math-fleet/workers/w9061569/opposed_conjugacy.md",
+      "verification_branch": "verification/w9061569-g26-opposed-conjugacy-20261214",
+      "module": {
+        "source": "regular/OpposedConjugacy.lean",
+        "source_commit": "17165743d3d96222437300a7fdf6615cc0e8dc77",
+        "run": 49248459566,
+        "job": 151512222613,
+        "blob": "6e778fbd8d007a0464895af3a7c567fb7bc378c4",
+        "sha256": "bf457e1253bd395d9914086f635a5e7eea68702df2676cd5fc34be3fa49e3909",
+        "declarations": 10,
+        "exit_code": 0,
+        "failed_run": 49247807825,
+        "repair": "Absolute-value multiplication parser spacing only; no theorem signature changed."
+      },
+      "audit": {
+        "source_commit": "a41288f88fd4c578b87b7df2455886b730af5dbf",
+        "result_commit": "6e9981dbd3410f0a85511f0a2eb0440a80c7729f",
+        "source_blob": "83e6d56797b2148fb3e57870ae63e916123ae260",
+        "result_blob": "103c0d70d11c85c4bc4502740f24af0fb3c18e0a",
+        "source_sha256": "80558972d7da126c59fafb6830b89881080c00ad56802ef0280cb5b01508dfb7",
+        "result_sha256": "6053023433aaad06114a89c853d629a3c1633113c63c689bccfd0d5ae7d30a4f",
+        "multisets": 6398,
+        "paths": 30928,
+        "trace_profiles": 15000,
+        "nonzero_trace_gap": 8118,
+        "odd_quarter_gaps": 4109,
+        "algebraic_cubics": 600,
+        "algebraic_mixed": 400,
+        "graph_controls": 122,
+        "irregular": 121,
+        "graph_path_checks": 366,
+        "graph_codegree_pairs": 83331,
+        "nearest_band_controls": 1,
+        "boundary_controls": 32,
+        "repeat_byte_identical": true,
+        "archive_blobs_match": true
+      },
+      "receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-and-integer-support-receipts.json",
+      "receipt_commit": "237cf8268fdeaeefb15e0f51f8b93f0b579e3869",
+      "scope": "Nearest-band actual regular or irregular graph sequence, q opposed unmatched fraction, g=10(q-9/20)-2alpha. k(r)i+lambda_M(r)^2 u_M/M^2<=g where k=4min(r,1/2-r)^2, lambda_M=min_{1<=a<=M}dist(2ar,Z), i integral fraction, u_M bounded-degree nonlinear unbalanced sign factor fraction. At r=1/4, i/4+o_M/(4M²)<=g for bounded odd nonlinear degrees. Uniform energy tail above 4 <=4sqrt(g)+(10/3)g, including discarded raw energy via deficit budget. (8/5-4r(1-r))s<=tail for all same-sign nonlinear factors, arbitrary degrees. At q->9/20 and interior r, mixed-sign nonlinear fraction ->1; irrational r forces each fixed bounded degree class to be sign-balanced, odd bounded factors disappear. Boundary magnitudes offsets mass 7/20 each ±1/2, 1/10 each -1,0,1, signs evenly split. Ten scalar/sum declarations accepted after parser repair. Graph/asymptotic extraction mathematical. Root open."
+    },
+    "g26_opposed_integer_support": {
+      "proof": "eb013ca7594593bafe7dff12c6ec88508c4b4250",
+      "proof_path": "research/math-fleet/workers/w9061569/opposed_integer_support.md",
+      "verification_branch": "verification/w9061569-g26-opposed-conjugacy-20261214",
+      "module": {
+        "source": "regular/OpposedIntegerSupport.lean",
+        "source_commit": "8396da81f4f80b0c9eddbf97546a7284060e5798",
+        "run": 49248749111,
+        "job": 151513190053,
+        "blob": "356474bcf4d8e1f2ce886db5303c7d51a5cf0699",
+        "sha256": "d6eec314b1639ab854e658470d2e3b51cbef61d47de9f35ab49d6496c95fa594",
+        "declarations": 7,
+        "exit_code": 0,
+        "repair": "Generated workflow permission and retention key typos corrected before any checker ran. Lean source passed first actual compilation."
+      },
+      "audit": {
+        "source_commit": "be4a29f17cf38f107a6b1613e6694db270b64c33",
+        "result_commit": "c0da7e79bcc85f9b46b82ca1ddd34be24b970604",
+        "source_blob": "0141248a47f05dfbad2945e3cbcc71aa0703c05e",
+        "result_blob": "cb1400cf91f09a8cf8141c07a9940bfaa7d4d753",
+        "source_sha256": "11ab8e68bca696d60d575ab51e12156a7a6dac4d5c61c29bcba5fd1954f388f7",
+        "result_sha256": "6d26609f5f8137d39586063914a868dc367f851a1fd3c2cc374fd9d6e35d3cd8",
+        "residues": 121,
+        "nearest_integer_checks": 12100,
+        "support_planes": 24200,
+        "general_supports": 145200,
+        "sharp_integral_ledgers": 121,
+        "graph_controls": 100,
+        "actual_integral_support_checks": 1000,
+        "repeat_byte_identical": true,
+        "archive_blobs_match": true
+      },
+      "receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-and-integer-support-receipts.json",
+      "receipt_commit": "237cf8268fdeaeefb15e0f51f8b93f0b579e3869",
+      "scope": "All fixed Ramsey offsets, actual regular and irregular graphs: integral opposed paths have exact minimum C_k=k(k²−1)/3+4k delta_k² (odd delta=r, even delta=1/2−r). Discrete convex supporting planes B_m q>=A_m i−sigma+2alpha for all fixed m. First two (4−8r)q>=4(1−r)^2 i−sigma+2alpha and (4+24r)q>=4(1+r)^2 i−sigma+2alpha. Asymptotically integral nearest bands force q>=(10+sqrt(46))/36, sharp in abstract integer multiset relaxation at r=(sqrt(46)−2)/12. Square endpoint 5/8, half endpoint 15/32, quarter 19/40. Seven finite scalar/sum declarations kernel-accepted. Not universal forbidden orders."
+    },
+    "g26_opposed_conjugacy_receipts": {
+      "receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-and-integer-support-receipts.json",
+      "receipt_commit": "237cf8268fdeaeefb15e0f51f8b93f0b579e3869",
+      "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json",
+      "hash_receipt_commit": "4d262b422169c0ff97f54ab6adbd56e0fd4b3e7f",
+      "new_declarations": 17,
+      "historical_declarations": 10,
+      "scope": "Actual six compiler job logs and all 27 declaration outputs, exact commands/pins/allowed axioms/zero exit; immutable/current source bytes matched and independently SHA-256 hashed. Two exact audits each executed twice with identical output, archive blobs matched. Graph samples may overlap; synthetic controls not graph witnesses."
     }
   },
   "results": [
@@ -4976,7 +5064,9 @@
     "Actual graph fixed-offset spectral conjugacy: for arbitrary irreducible characteristic factor degrees, two-integer norms give exact finite one-sign nonlinear excess budget (3-4c)M+[1-theta+4(1-u)^2]L_theta minus vanishing normalized error, including omitted irrational principal correction. Joint energy charging proves >=1/3 mixed-sign-factor roots (>=8.2% of the whole spectrum on each sign) if E1<=26/125; >=23.3% if E1<=21/100. No root proof. Full analytic graph transfer remains mathematical.",
     "Raw one-sign norm energy + coupled degree-mean/clipped-defect budget yields uniform mixed-sign irreducible characteristic-factor fractions >=7% at E1<=.220, >=3% at .223, >=1.5% at .224, >=.4% at .225. In particular o(N) mixed-sign multiplicity excludes limiting E1<=9/40. Works for arbitrary factor degrees and all fixed j, both regular/irregular. Exact dyadic covers of entire two-variable continuous domain have 172,265,265,583 excluded leaf cells. Five scalar lemmas and four closed rational coverage certificates accepted by pinned Lean kernel. Real-domain cover soundness and graph transfer given mathematically. Root open.",
     "G26 alternating reflection-path energy: unconditional positive-density double-reflection closure obstruction; nearest bands max unmatched >=45/188, 12 finite declarations verified.",
-    "G26 sharp central reflection support: unconditional nearest-band max unmatched >=1/4+alpha/5, sharp even on abstract full mixed-sign conjugate sets; five further kernel-accepted declarations."
+    "G26 sharp central reflection support: unconditional nearest-band max unmatched >=1/4+alpha/5, sharp even on abstract full mixed-sign conjugate sets; five further kernel-accepted declarations.",
+    "G26 opposed-reflection boundary algebraic rigidity: at q→9/20 and interior square-root residue, asymptotically all nonprincipal roots belong to mixed-sign nonlinear irreducible factors; at irrational residue bounded-degree factors have equal positive and negative root counts. New exact energy-tail and half-lattice trace-debit inequalities retain discarded energy and apply to irregular as well as regular graphs.",
+    "G26 sharp integral opposed support: all fixed offsets two residue-sensitive planes and all m supporting planes; nearest asymptotically integral spectra require q≥(10+sqrt(46))/36; 17 total new auxiliary declarations kernel accepted, 10 historical G16 revalidated."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -5560,9 +5650,36 @@
       "declarations": 5,
       "exit_code": 0,
       "receipt": "research/math-fleet/workers/w9061569/verification/g26/reflection-central-receipt.json"
+    },
+    "g26_opposed_conjugacy": {
+      "source": "regular/OpposedConjugacy.lean",
+      "source_commit": "17165743d3d96222437300a7fdf6615cc0e8dc77",
+      "run": 49248459566,
+      "job": 151512222613,
+      "blob": "6e778fbd8d007a0464895af3a7c567fb7bc378c4",
+      "sha256": "bf457e1253bd395d9914086f635a5e7eea68702df2676cd5fc34be3fa49e3909",
+      "declarations": 10,
+      "exit_code": 0,
+      "failed_run": 49247807825,
+      "repair": "Absolute-value multiplication parser spacing only; no theorem signature changed.",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-and-integer-support-receipts.json",
+      "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json"
+    },
+    "g26_opposed_integer_support": {
+      "source": "regular/OpposedIntegerSupport.lean",
+      "source_commit": "8396da81f4f80b0c9eddbf97546a7284060e5798",
+      "run": 49248749111,
+      "job": 151513190053,
+      "blob": "356474bcf4d8e1f2ce886db5303c7d51a5cf0699",
+      "sha256": "d6eec314b1639ab854e658470d2e3b51cbef61d47de9f35ab49d6496c95fa594",
+      "declarations": 7,
+      "exit_code": 0,
+      "repair": "Generated workflow permission and retention key typos corrected before any checker ran. Lean source passed first actual compilation.",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-and-integer-support-receipts.json",
+      "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json"
     }
   },
-  "next_action": "Investigate original graph incidence or algebraic constraints that limit opposed-reflection unmatched fractions or rule out high-triangle saturation. Extend the exact raw support beyond the nearest bands or use mixed odd moments to rule out complete factor families; continue actual graph leave constraints as disjoint direction. No partial prize filing.",
+  "next_action": "Seek graph-incidence constraints outside the reflection-boundary regime (large unmatched fractions evade these bounds); exploit sign-balanced high-degree algebraic factors and near-regular triangle/leave incidence with a genuinely new argument, or complete an authorized exact descendant. No partial prize submission.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5872,24 +5989,25 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Actual minimum-degree C4-free graphs at all fixed offsets, opposed-reflection pair R_+/R_- path energy and signed triangle rigidity; exact finite raw-quartic improvement at nearest bands, including irregular graphs. Fifteen new auxiliary declarations accepted and ten historical receipts revalidated; no unrestricted forbidden orders.",
+  "current_scope": "Actual minimum-degree C4-free graphs: opposed-reflection stability including nonlinear conjugacy and sharp integral residue supporting planes, all fixed offsets where specified. Seventeen new supporting declarations kernel accepted and ten historical receipts revalidated; no unrestricted forbidden-order proof.",
   "most_recent_pinned_check": {
     "runs": [
-      49238517616,
-      49238473168
+      49248459566,
+      49248749111
     ],
     "jobs": [
-      151479117942,
-      151478967347
+      151512222613,
+      151513190053
     ],
-    "accepted": 15,
+    "accepted": 17,
     "historical_revalidated": 10,
-    "receipt": "1e9c1a163b7c55a2aa11d44f32bcbb28d8effda0",
+    "receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-and-integer-support-receipts.json",
+    "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json",
     "exit_code": 0
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
-    "root": "Fresh public exact Lean statement open; canonical main proof path 404; exact-ID open PR search empty.",
+    "root": "Fresh public exact statement open, canonical main proof path 404, exact-ID upstream open PR search empty.",
     "w103_pr328": {
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
@@ -5915,8 +6033,8 @@
       "credit": "tharunekam",
       "canonical_match": true
     },
-    "w121": "47718911940 compile failure, archive success; 47718378237 compile success. Read-only, no intervention.",
-    "limitations": "Signed API submission endpoints inaccessible; no independent parallel helper agent tools available. No duplicate filing. Current canonical H2/H3/descendant bytes matched to immutable landing, metadata attribution rechecked."
+    "w121": "47718911940 compile failure, archive success; 47718378237 compile success. Read-only; no intervention.",
+    "limitations": "Signed API submissions inaccessible. No independent parallel helper agent facility. No duplicate filing. Canonical H2/H3/descendant bytes freshly matched to immutable landing; actual landing metadata attribution preserved."
   },
   "formalization": {
     "g23_binary_rank_profile": {
