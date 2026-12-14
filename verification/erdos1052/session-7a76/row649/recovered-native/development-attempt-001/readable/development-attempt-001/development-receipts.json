@@ -1,0 +1,478 @@
+{
+  "session_id": "sess-20261214-0603-7a76",
+  "claim_commit": "084e604b6df703548e387a6c533425f8db8548c4",
+  "scope": "Exact original row649, Ordinary21997, position734 only",
+  "status": "failed",
+  "independent_native_replay": "pending separate harness",
+  "commands": [
+    {
+      "label": "lean-version",
+      "argv": [
+        "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/0a03c6b9bb35/row649",
+      "environment": {
+        "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+        "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row649",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "started_utc": "2026-12-14T06:43:18.909788+00:00",
+      "stdout": "development-logs/00-lean-version.stdout",
+      "stderr": "development-logs/00-lean-version.stderr",
+      "timeout_seconds": 300,
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.2156779000001734,
+      "finished_utc": "2026-12-14T06:43:19.125900+00:00",
+      "stdout_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "untrusted-cursor-generation",
+      "argv": [
+        "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+        "--trust=0",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-M3500",
+        "--run",
+        "GenerateRow649.lean"
+      ],
+      "cwd": "/workspace/scratch/0a03c6b9bb35/row649",
+      "environment": {
+        "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+        "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row649",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "started_utc": "2026-12-14T06:43:19.175987+00:00",
+      "stdout": "development-logs/01-untrusted-cursor-generation.stdout",
+      "stderr": "development-logs/01-untrusted-cursor-generation.stderr",
+      "timeout_seconds": 300,
+      "status": "passed",
+      "source": "GenerateRow649.lean",
+      "source_sha256": "3ed93deb7f95f54f0e0100d634f0fc4d35c819f79e9a8ae85b1b150cb57aba03",
+      "exit_code": 0,
+      "elapsed_seconds": 33.98123446999989,
+      "finished_utc": "2026-12-14T06:43:53.158543+00:00",
+      "stdout_sha256": "f68b918d4e5d8df1da73e9615ff0ce8413f1646c58bb7d570b588297620d2bc7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "emit-modules",
+      "argv": [
+        "/usr/bin/python3",
+        "generate_modules.py"
+      ],
+      "cwd": "/workspace/scratch/0a03c6b9bb35/row649",
+      "environment": {
+        "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+        "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row649",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "started_utc": "2026-12-14T06:43:53.159397+00:00",
+      "stdout": "development-logs/02-emit-modules.stdout",
+      "stderr": "development-logs/02-emit-modules.stderr",
+      "timeout_seconds": 300,
+      "status": "passed",
+      "source": "generate_modules.py",
+      "source_sha256": "ac7d79f1ed1688529e6cde11e54aef91c3616b7eca0f814c8c4736972623075d",
+      "exit_code": 0,
+      "elapsed_seconds": 0.06816431100014597,
+      "finished_utc": "2026-12-14T06:43:53.228645+00:00",
+      "stdout_sha256": "c75a4193d817197e8a305bea054ad62639727b68663e7c90fafd90459e923555",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "compile-Cursors",
+      "argv": [
+        "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+        "--trust=0",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-M3500",
+        "-o",
+        "lemmas/E1052Session7a76/Row649/Cursors.olean",
+        "lemmas/E1052Session7a76/Row649/Cursors.lean"
+      ],
+      "cwd": "/workspace/scratch/0a03c6b9bb35/row649",
+      "environment": {
+        "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+        "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row649",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "started_utc": "2026-12-14T06:43:53.229289+00:00",
+      "stdout": "development-logs/03-compile-Cursors.stdout",
+      "stderr": "development-logs/03-compile-Cursors.stderr",
+      "timeout_seconds": 300,
+      "status": "passed",
+      "source": "lemmas/E1052Session7a76/Row649/Cursors.lean",
+      "source_sha256": "333bc150221d85536f2cb3100c3f5a9b63529a6f4ab2dca4be810528f5b79367",
+      "exit_code": 0,
+      "elapsed_seconds": 10.335091019999709,
+      "finished_utc": "2026-12-14T06:44:03.564818+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "compile-Segment00",
+      "argv": [
+        "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+        "--trust=0",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-M3500",
+        "-o",
+        "lemmas/E1052Session7a76/Row649/Segment00.olean",
+        "lemmas/E1052Session7a76/Row649/Segment00.lean"
+      ],
+      "cwd": "/workspace/scratch/0a03c6b9bb35/row649",
+      "environment": {
+        "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+        "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row649",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "started_utc": "2026-12-14T06:44:03.566078+00:00",
+      "stdout": "development-logs/04-compile-Segment00.stdout",
+      "stderr": "development-logs/04-compile-Segment00.stderr",
+      "timeout_seconds": 300,
+      "status": "passed",
+      "source": "lemmas/E1052Session7a76/Row649/Segment00.lean",
+      "source_sha256": "01bc08f1d266f2fd5a87573b3fab0df492c18b4f3b630057cbfbcfc7e66d6099",
+      "exit_code": 0,
+      "elapsed_seconds": 14.326709690999905,
+      "finished_utc": "2026-12-14T06:44:17.893430+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "compile-Segment01",
+      "argv": [
+        "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+        "--trust=0",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-M3500",
+        "-o",
+        "lemmas/E1052Session7a76/Row649/Segment01.olean",
+        "lemmas/E1052Session7a76/Row649/Segment01.lean"
+      ],
+      "cwd": "/workspace/scratch/0a03c6b9bb35/row649",
+      "environment": {
+        "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+        "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row649",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "started_utc": "2026-12-14T06:44:17.894619+00:00",
+      "stdout": "development-logs/05-compile-Segment01.stdout",
+      "stderr": "development-logs/05-compile-Segment01.stderr",
+      "timeout_seconds": 300,
+      "status": "passed",
+      "source": "lemmas/E1052Session7a76/Row649/Segment01.lean",
+      "source_sha256": "a529d3d018db94c45c5f742a954fef68468f113a0cdb1a71a8cfd7b5f56f4b60",
+      "exit_code": 0,
+      "elapsed_seconds": 10.774289164000038,
+      "finished_utc": "2026-12-14T06:44:28.670085+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "compile-Segment02",
+      "argv": [
+        "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+        "--trust=0",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-M3500",
+        "-o",
+        "lemmas/E1052Session7a76/Row649/Segment02.olean",
+        "lemmas/E1052Session7a76/Row649/Segment02.lean"
+      ],
+      "cwd": "/workspace/scratch/0a03c6b9bb35/row649",
+      "environment": {
+        "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+        "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row649",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "started_utc": "2026-12-14T06:44:28.670897+00:00",
+      "stdout": "development-logs/06-compile-Segment02.stdout",
+      "stderr": "development-logs/06-compile-Segment02.stderr",
+      "timeout_seconds": 300,
+      "status": "passed",
+      "source": "lemmas/E1052Session7a76/Row649/Segment02.lean",
+      "source_sha256": "a4d6f395c57e0b397cd7c582df0f930e802d155a6d942eab43adcd2e05ecef1f",
+      "exit_code": 0,
+      "elapsed_seconds": 13.898807972000213,
+      "finished_utc": "2026-12-14T06:44:42.570746+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "compile-Segment03",
+      "argv": [
+        "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+        "--trust=0",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-M3500",
+        "-o",
+        "lemmas/E1052Session7a76/Row649/Segment03.olean",
+        "lemmas/E1052Session7a76/Row649/Segment03.lean"
+      ],
+      "cwd": "/workspace/scratch/0a03c6b9bb35/row649",
+      "environment": {
+        "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+        "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row649",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "started_utc": "2026-12-14T06:44:42.571822+00:00",
+      "stdout": "development-logs/07-compile-Segment03.stdout",
+      "stderr": "development-logs/07-compile-Segment03.stderr",
+      "timeout_seconds": 300,
+      "status": "passed",
+      "source": "lemmas/E1052Session7a76/Row649/Segment03.lean",
+      "source_sha256": "8e6b6a45bda9578a5237650e1b6ebba9420849f597d871932314309b33a00567",
+      "exit_code": 0,
+      "elapsed_seconds": 3.8734023990000424,
+      "finished_utc": "2026-12-14T06:44:46.446477+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "compile-Segment04",
+      "argv": [
+        "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+        "--trust=0",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-M3500",
+        "-o",
+        "lemmas/E1052Session7a76/Row649/Segment04.olean",
+        "lemmas/E1052Session7a76/Row649/Segment04.lean"
+      ],
+      "cwd": "/workspace/scratch/0a03c6b9bb35/row649",
+      "environment": {
+        "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+        "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row649",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "started_utc": "2026-12-14T06:44:46.448258+00:00",
+      "stdout": "development-logs/08-compile-Segment04.stdout",
+      "stderr": "development-logs/08-compile-Segment04.stderr",
+      "timeout_seconds": 300,
+      "status": "passed",
+      "source": "lemmas/E1052Session7a76/Row649/Segment04.lean",
+      "source_sha256": "0c67254ee41936fc0e0a53a8bcbf619c8c983702f5fb5ff0c98d7f0068160bff",
+      "exit_code": 0,
+      "elapsed_seconds": 6.32095680600014,
+      "finished_utc": "2026-12-14T06:44:52.774022+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "compile-Segment05",
+      "argv": [
+        "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+        "--trust=0",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-M3500",
+        "-o",
+        "lemmas/E1052Session7a76/Row649/Segment05.olean",
+        "lemmas/E1052Session7a76/Row649/Segment05.lean"
+      ],
+      "cwd": "/workspace/scratch/0a03c6b9bb35/row649",
+      "environment": {
+        "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+        "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row649",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "started_utc": "2026-12-14T06:44:52.774985+00:00",
+      "stdout": "development-logs/09-compile-Segment05.stdout",
+      "stderr": "development-logs/09-compile-Segment05.stderr",
+      "timeout_seconds": 300,
+      "status": "passed",
+      "source": "lemmas/E1052Session7a76/Row649/Segment05.lean",
+      "source_sha256": "a257e01188d0e303319ffaa61ba0eaa9ce30958e3a381e3494d2abf75782f117",
+      "exit_code": 0,
+      "elapsed_seconds": 4.957792261999657,
+      "finished_utc": "2026-12-14T06:44:57.733607+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "compile-Segment06",
+      "argv": [
+        "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+        "--trust=0",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-M3500",
+        "-o",
+        "lemmas/E1052Session7a76/Row649/Segment06.olean",
+        "lemmas/E1052Session7a76/Row649/Segment06.lean"
+      ],
+      "cwd": "/workspace/scratch/0a03c6b9bb35/row649",
+      "environment": {
+        "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+        "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row649",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "started_utc": "2026-12-14T06:44:57.734321+00:00",
+      "stdout": "development-logs/10-compile-Segment06.stdout",
+      "stderr": "development-logs/10-compile-Segment06.stderr",
+      "timeout_seconds": 300,
+      "status": "passed",
+      "source": "lemmas/E1052Session7a76/Row649/Segment06.lean",
+      "source_sha256": "aef59315283abff107aacdea571c6d832e93f4fe724e8c4886230c7dd3b4a6e6",
+      "exit_code": 0,
+      "elapsed_seconds": 3.2007843710002817,
+      "finished_utc": "2026-12-14T06:45:00.935960+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "compile-Segment07",
+      "argv": [
+        "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+        "--trust=0",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-M3500",
+        "-o",
+        "lemmas/E1052Session7a76/Row649/Segment07.olean",
+        "lemmas/E1052Session7a76/Row649/Segment07.lean"
+      ],
+      "cwd": "/workspace/scratch/0a03c6b9bb35/row649",
+      "environment": {
+        "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+        "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row649",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "started_utc": "2026-12-14T06:45:00.937677+00:00",
+      "stdout": "development-logs/11-compile-Segment07.stdout",
+      "stderr": "development-logs/11-compile-Segment07.stderr",
+      "timeout_seconds": 300,
+      "status": "passed",
+      "source": "lemmas/E1052Session7a76/Row649/Segment07.lean",
+      "source_sha256": "ea64cb3da4de3082f240fe4216aee1d959166e2626fc2c504e7d093dd41d72c9",
+      "exit_code": 0,
+      "elapsed_seconds": 4.800266936999833,
+      "finished_utc": "2026-12-14T06:45:05.738812+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "compile-Segment08",
+      "argv": [
+        "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+        "--trust=0",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-M3500",
+        "-o",
+        "lemmas/E1052Session7a76/Row649/Segment08.olean",
+        "lemmas/E1052Session7a76/Row649/Segment08.lean"
+      ],
+      "cwd": "/workspace/scratch/0a03c6b9bb35/row649",
+      "environment": {
+        "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+        "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row649",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "started_utc": "2026-12-14T06:45:05.740882+00:00",
+      "stdout": "development-logs/12-compile-Segment08.stdout",
+      "stderr": "development-logs/12-compile-Segment08.stderr",
+      "timeout_seconds": 300,
+      "status": "passed",
+      "source": "lemmas/E1052Session7a76/Row649/Segment08.lean",
+      "source_sha256": "c683271359f3af34a638916a01560f67d73e188504d087fff9762ec36521454f",
+      "exit_code": 0,
+      "elapsed_seconds": 8.681595848000143,
+      "finished_utc": "2026-12-14T06:45:14.424169+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "compile-Segment09",
+      "argv": [
+        "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin/lean",
+        "--trust=0",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-M3500",
+        "-o",
+        "lemmas/E1052Session7a76/Row649/Segment09.olean",
+        "lemmas/E1052Session7a76/Row649/Segment09.lean"
+      ],
+      "cwd": "/workspace/scratch/0a03c6b9bb35/row649",
+      "environment": {
+        "PATH": "/workspace/scratch/0a03c6b9bb35/lean-minimal/bin:/usr/bin:/bin",
+        "LEAN_PATH": "/workspace/scratch/0a03c6b9bb35/row649",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "started_utc": "2026-12-14T06:45:14.425726+00:00",
+      "stdout": "development-logs/13-compile-Segment09.stdout",
+      "stderr": "development-logs/13-compile-Segment09.stderr",
+      "timeout_seconds": 300,
+      "status": "failed",
+      "source": "lemmas/E1052Session7a76/Row649/Segment09.lean",
+      "source_sha256": "eaed0bc34828392f9f5d25b6e5f6ef3af94c1c6ef81c2e7afc8fa540da5bf1f8",
+      "exit_code": -9,
+      "elapsed_seconds": 21.330593016999956,
+      "finished_utc": "2026-12-14T06:45:35.757391+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "dependency_object_reuse": {
+    "status": "AUTHENTICATED_REUSE_FOR_DEVELOPMENT_ONLY",
+    "canonical_verification": "Must rebuild all inputs from pinned source in a clean snapshot",
+    "receipt_path": "/workspace/scratch/0a03c6b9bb35/row607/evidence/run-001/result.json",
+    "receipt_sha256": "58e1522a5953b948973eb66c1ceb693240fdfcdee87f5c58318ab511d90d963e",
+    "checked_source_bytes_equal": true,
+    "objects": [
+      {
+        "bytes": 9561520,
+        "path": "PureNumericDefault.olean",
+        "sha256": "17d6165e17493bfb30a5eff642ed152c886213d6f3b9c8b9f805c6779833f9b9"
+      },
+      {
+        "bytes": 386048,
+        "path": "lemmas/H3ResidualF2f3/Composition.olean",
+        "sha256": "04d553a7f732b0d85696d6f7f7082b6d95dba6d1014188b75a96109f12169cce"
+      },
+      {
+        "bytes": 131568,
+        "path": "lemmas/H3SegmentedF2f3/Adapter.olean",
+        "sha256": "9613b608d2e169108b78620519821d62c00edee5b2a93bd8481352a5dbc82ad1"
+      }
+    ]
+  }
+}
