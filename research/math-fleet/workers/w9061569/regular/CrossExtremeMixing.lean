@@ -89,15 +89,17 @@ theorem cross_extreme_general_central (k H m M A R V : ℝ)
     nlinarith [mul_le_mul_of_nonneg_left h₁ hm4.le]
   have hq : 4*m*(k-H) ≤ -4*m*m*(1-m)+8*m*(1-m)*A-2*A^2 := by
     nlinarith [mul_le_mul_of_nonneg_left h₂ hm4.le]
-  apply (mul_le_mul_left hm4).mp
-  rcases le_total A R with h | h
-  · have hmono : 8*m*(1-m)*A-2*A^2 ≤ 8*m*(1-m)*R-2*R^2 := by
-      nlinarith [mul_nonneg (sub_nonneg.mpr h) (show 0 ≤ 4*m*(1-m)-A-R by linarith)]
-    nlinarith
-  · have hmono : -4*m*m*A-A^2 ≤ -4*m*m*R-R^2 := by
-      have hnon : 0 ≤ 4*m*m+A+R := by nlinarith
-      nlinarith [mul_nonneg (sub_nonneg.mpr h) hnon]
-    nlinarith
+  have hscaled : 4*m*k ≤ 4*m*(H+m*(1-m)-2*R) := by
+    rcases le_total A R with h | h
+    · have hmono : 8*m*(1-m)*A-2*A^2 ≤ 8*m*(1-m)*R-2*R^2 := by
+        nlinarith [mul_nonneg (sub_nonneg.mpr h) (show 0 ≤ 4*m*(1-m)-A-R by linarith)]
+      nlinarith
+    · have hmono : -4*m*m*A-A^2 ≤ -4*m*m*R-R^2 := by
+        have hnon : 0 ≤ 4*m*m+A+R := by nlinarith
+        nlinarith [mul_nonneg (sub_nonneg.mpr h) hnon]
+      nlinarith
+  by_contra! hbad
+  nlinarith [mul_pos hm4 (sub_pos.mpr hbad)]
 
 end Erdos552
 
