@@ -1,0 +1,74 @@
+name: W39 G95 exact global early wheel
+on:
+  push:
+    branches: [research/math-fleet/w39-g95-global-wheel-20261214t1707z]
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Fetch exact public source commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch -q --no-tags --depth=1 origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Complete global branch-and-bound and disjoint exact lift census
+        shell: bash
+        working-directory: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation95-global-wheel
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 -Wall -Wextra global.cpp -o global
+          g++ -O3 -march=native -std=c++20 -Wall -Wextra global-audit.cpp -o global-audit
+          /usr/bin/time -p ./global > global.log
+          /usr/bin/time -p ./global-audit > global-audit.log
+          grep '^class ' global.log | cut -d' ' -f2- | tr ' ' '\t' > global.tsv
+          grep '^class ' global-audit.log | cut -d' ' -f2- | tr ' ' '\t' > global-audit.tsv
+          cmp global.tsv global-audit.tsv
+          head -n 2 global.log
+          head -n 1 global-audit.log
+          python3 select.py | tee selection.log
+          if test -s new-classes.tsv; then
+            g++ -O3 -std=c++20 -Wall -Wextra rank.cpp -lgmpxx -lgmp -o rank
+            /usr/bin/time -p ./rank search > primary.log
+            cat primary.log
+            /usr/bin/time -p ./rank audit > audit.log
+            cat audit.log
+            cmp primary-scores.tsv audit-scores.tsv
+            cmp primary.tsv audit.tsv
+            echo FULL_GLOBAL_CLASSES_SCORE_AND_WITNESS_STREAMS_IDENTICAL
+            python3 -m venv cert-env
+            cert-env/bin/pip -q install sympy==1.14.0
+            cert-env/bin/python certify.py generate > verify.log
+            python3 -I certify.py verify > verify2.log
+            cmp verify.log verify2.log
+            cat verify.log
+          fi
+          sha256sum *.cpp *.py *.tsv *.log
+          if test -f lucas.json; then sha256sum lucas.json; fi
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          for name in ['global.log','global-audit.log','global.tsv','new-classes.tsv','selection.log','primary.log','audit.log','lucas.json','verify.log']:
+              path=Path(name)
+              if not path.exists(): continue
+              raw=base64.b64encode(path.read_bytes()).decode()
+              for i in range(0,len(raw),2000):
+                  print(f'G95_FILE {name} {i//2000:04d} {raw[i:i+2000]}')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w39-g95-global-wheel
+          path: |
+            research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation95-global-wheel/*.cpp
+            research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation95-global-wheel/*.py
+            research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation95-global-wheel/*.tsv
+            research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation95-global-wheel/*.log
+            research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation95-global-wheel/lucas.json
+          if-no-files-found: error
