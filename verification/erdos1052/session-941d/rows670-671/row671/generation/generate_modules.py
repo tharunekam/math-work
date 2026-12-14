@@ -170,11 +170,12 @@ def main():
         "closed": (
             "(_root_.WitegForest.searchMode 6761 53 .ordinary).unresolved = 0"),
     }
-    for namespace in (NAMESPACE, ORIGINAL_NAMESPACE):
+    body += "namespace E1052Session941d.Row671Contract\n\n"
+    for namespace, prefix in ((NAMESPACE, ""), (ORIGINAL_NAMESPACE, "original_")):
         for name, statement in exact.items():
-            body += f"example : {statement} :=\n  _root_.{namespace}.{name}\n\n"
-            body += f"#check _root_.{namespace}.{name}\n"
-            body += f"#print axioms _root_.{namespace}.{name}\n\n"
+            body += f"theorem {prefix}{name}_exact : {statement} :=\n"
+            body += f"  _root_.{namespace}.{name}\n\n"
+    body += "end E1052Session941d.Row671Contract\n"
     write("Contract", body)
 
     manifest = {

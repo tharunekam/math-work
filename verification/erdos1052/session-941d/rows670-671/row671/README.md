@@ -37,7 +37,7 @@ The output consists of28 candidate Lean modules under `generated/lemmas/E1052Ses
 
 Each segment proves a complete `checkSegment ... cursor_i cursor_(i+1) = true` equality by `decide +kernel`; no truncated pending work is accepted. The unchanged f2f3 residual theorem composes these equalities. Final recovers the original table position, literal Boolean `test .ordinary 6761 ORIGINAL_CERTIFICATE = true`, and semantic `(searchMode 6761 53 .ordinary).unresolved = 0`.
 
-Final exposes the Row671 helper namespace and exact compatibility names `E1052H3Ced9.Remaining.Ordinary6761.position/accepted/closed`. Contract independently states all six literal types with root-qualified original definitions and `autoImplicit false`, and prints their named axioms. No original assumption, cutoff, certificate, depth or conclusion is changed.
+Final exposes the Row671 helper namespace and exact compatibility names `E1052H3Ced9.Remaining.Ordinary6761.position/accepted/closed`. Contract independently states all six literal types as named guard theorems with root-qualified original definitions and `autoImplicit false`. Its ordinary compilation emits no `#check` or `#print` output; the separate axiom audit inspects all targets. No original assumption, cutoff, certificate, depth or conclusion is changed.
 
 ## Current status and next gate
 
