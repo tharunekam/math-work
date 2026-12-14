@@ -1,0 +1,145 @@
+{
+  "name": "E128 GPath 941d complete custom-module replay",
+  "on": {
+    "push": {
+      "branches": [
+        "swarm/problem-Erdos128.erdos_128"
+      ],
+      "paths": [
+        ".github/workflows/erdos128-gpath-session-941d.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "concurrency": {
+    "group": "gpath-941d-custom-replay",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "shard": {
+      "if": "github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos128.erdos_128'",
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 360,
+      "strategy": {
+        "fail-fast": false,
+        "max-parallel": 12,
+        "matrix": {
+          "index": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      },
+      "steps": [
+        {
+          "name": "Check out immutable reviewed harness",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "CONTROL_COMMIT_AFTER_REVIEW",
+            "path": "control",
+            "fetch-depth": 1,
+            "persist-credentials": false,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos128/session-941d/harness\nverification/erdos128/session-941d/review"
+          }
+        },
+        {
+          "name": "Fetch exact proof source checkpoint",
+          "run": "git -C control fetch --depth=1 --no-tags --filter=blob:none origin ffb06b9def8dfcff70f44932e993b714bc80d278"
+        },
+        {
+          "name": "Prepare empty hosted disk space",
+          "run": "df -h \"$RUNNER_TEMP\"\nsudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc\nsudo docker image prune --all --force || true\ndf -h \"$RUNNER_TEMP\""
+        },
+        {
+          "name": "Prepare exact Lean and Mathlib environment",
+          "run": "python3 control/verification/erdos128/session-941d/harness/prepare.py \\\n  --toolchain-dir \"$RUNNER_TEMP/gpath-toolchain\" \\\n  --formal-dir \"$RUNNER_TEMP/gpath-formal\" \\\n  --output \"$RUNNER_TEMP/gpath-environment\" \\\n  --bootstrap"
+        },
+        {
+          "name": "Authenticate and kernel-replay every shard module",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          },
+          "run": "python3 control/verification/erdos128/session-941d/harness/run.py \\\n  --repository control \\\n  --request control/verification/erdos128/session-941d/harness/request.json \\\n  --runtime \"$RUNNER_TEMP/gpath-environment/runtime.json\" \\\n  --mode shard --index ${{ matrix.index }} \\\n  --work \"$RUNNER_TEMP/gpath-work\" \\\n  --output \"$RUNNER_TEMP/gpath-evidence\""
+        },
+        {
+          "name": "Preserve complete raw evidence",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "gpath941d-kernel-${{ matrix.index }}-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "${{ runner.temp }}/gpath-environment\n${{ runner.temp }}/gpath-evidence",
+            "if-no-files-found": "error",
+            "retention-days": 90,
+            "include-hidden-files": true
+          }
+        }
+      ]
+    },
+    "final": {
+      "needs": [
+        "shard"
+      ],
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 360,
+      "steps": [
+        {
+          "name": "Check out immutable reviewed harness",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "CONTROL_COMMIT_AFTER_REVIEW",
+            "path": "control",
+            "fetch-depth": 1,
+            "persist-credentials": false,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos128/session-941d/harness\nverification/erdos128/session-941d/review"
+          }
+        },
+        {
+          "name": "Fetch exact proof source checkpoint",
+          "run": "git -C control fetch --depth=1 --no-tags --filter=blob:none origin ffb06b9def8dfcff70f44932e993b714bc80d278"
+        },
+        {
+          "name": "Prepare empty hosted disk space",
+          "run": "df -h \"$RUNNER_TEMP\"\nsudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc\nsudo docker image prune --all --force || true\ndf -h \"$RUNNER_TEMP\""
+        },
+        {
+          "name": "Prepare exact Lean and Mathlib environment",
+          "run": "python3 control/verification/erdos128/session-941d/harness/prepare.py \\\n  --toolchain-dir \"$RUNNER_TEMP/gpath-toolchain\" \\\n  --formal-dir \"$RUNNER_TEMP/gpath-formal\" \\\n  --output \"$RUNNER_TEMP/gpath-environment\" \\\n  --bootstrap"
+        },
+        {
+          "name": "Strictly compile and replay joins and exact adapter",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          },
+          "run": "python3 control/verification/erdos128/session-941d/harness/run.py \\\n  --repository control \\\n  --request control/verification/erdos128/session-941d/harness/request.json \\\n  --runtime \"$RUNNER_TEMP/gpath-environment/runtime.json\" \\\n  --mode final \\\n  --work \"$RUNNER_TEMP/gpath-work\" \\\n  --output \"$RUNNER_TEMP/gpath-evidence\""
+        },
+        {
+          "name": "Preserve complete raw evidence",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "gpath941d-final-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "${{ runner.temp }}/gpath-environment\n${{ runner.temp }}/gpath-evidence",
+            "if-no-files-found": "error",
+            "retention-days": 90,
+            "include-hidden-files": true
+          }
+        }
+      ]
+    }
+  }
+}
