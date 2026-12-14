@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0600-9a73",
+  "run_id": "sess-20261214-0600-9a73-pr221058",
+  "recorded_at": "2026-12-14T06:12:47Z",
+  "status": "BLOCKED_ACCESS",
+  "pr": "https://github.com/lefttosolve2/open-math-agents/pull/221058",
+  "requested_action": {
+    "state": "closed",
+    "body_update": "Preserve original body and append canonical supersession rationale; exact request in prepared-pr-update.json"
+  },
+  "integration_response": {
+    "error": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#update-a-pull-request\",\"status\":\"403\"}",
+    "error_code": "FORBIDDEN",
+    "error_data": {
+      "message": "Resource not accessible by integration",
+      "documentation_url": "https://docs.github.com/rest/pulls/pulls#update-a-pull-request",
+      "status": "403"
+    }
+  },
+  "readback": {
+    "state": "open",
+    "merged": false,
+    "head_sha": "7e2d8adf667712841d0aae3242efb17d5a33aeb2",
+    "updated_at": "2026-12-07T11:24:44Z",
+    "closed_at": null,
+    "body_unchanged": true
+  },
+  "authorized_fallbacks": {
+    "browser": {
+      "available": false,
+      "message": "Browser access requires the originating browser context. Open ChatGPT in the browser with the connected extension and try again.",
+      "requested_family": "Brave",
+      "substitute_browser_used": false
+    },
+    "cli": {
+      "gh_available": true,
+      "logged_in": false,
+      "command": "gh auth status --hostname github.com",
+      "exit_code": 1,
+      "output": "You are not logged into any GitHub hosts. To log in, run: gh auth login"
+    }
+  },
+  "canonical_target_status": "SUPERSEDED",
+  "own_pr_merged": false,
+  "evidence_commit": "108b793b973044340cf33364e407ab4072c9465b",
+  "proof_sources_changed": false,
+  "original_head_branch_deleted": false,
+  "next_action": "A session with an authorized GitHub user connection or the authorized connected Brave browser rechecks current target/head/ownership and applies prepared-pr-update.json, then records read-back closure."
+}

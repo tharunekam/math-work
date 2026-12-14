@@ -31,4 +31,10 @@ An independent reviewer confirmed the identical target, canonical landing, uncha
 
 ## Files and disposition
 
-`evidence.json` binds the primary observations, `independent-review.json` records the independent review, and `ownership.json` records the exact registry snapshots and claim. Both original source texts and the previous worker state are archived. The existing worker STATE is marked SUPERSEDED, preserving its original run ID and proof/receipt identifiers. `closure-result.json` will record the subsequent PR close and read-back result. The old December 9 fleet audit snapshot remains historical and unchanged.
+`evidence.json` binds the primary observations, `independent-review.json` records the independent review, and `ownership.json` records the exact registry snapshots and claim. Both original source texts and the previous worker state are archived. The existing worker STATE is marked SUPERSEDED, preserving its original run ID and proof/receipt identifiers. `closure-result.json` records the attempted close, actual access failure, and unchanged open PR read-back. The old December 9 fleet audit snapshot remains historical and unchanged.
+
+## Closure outcome and restart condition
+
+The GitHub integration rejected the requested PR update with HTTP 403 (`Resource not accessible by integration`). The authorized local browser is unavailable in this chat's originating context. Local `gh` has no logged-in GitHub hosts. Consequently **PR #221058 remains open and unmerged**; its body and head are unchanged. No closure is claimed.
+
+The exact, reviewable replacement body and `state: closed` request are saved in `prepared-pr-update.json`. A session with the authorized GitHub user connection or connected Brave browser can recheck the current target, PR head and ownership, apply that request, and record the read-back result. This cleanup claim is released as blocked on access. The canonical-target SUPERSEDED status and immutable proof evidence remain valid.
