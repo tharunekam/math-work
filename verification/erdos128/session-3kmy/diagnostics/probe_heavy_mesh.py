@@ -27,8 +27,8 @@ from common import Recorder as BaseRecorder, binding, require_binding, utc, writ
 from validate import source_tokens
 import recover_geometry as prior
 
-SOURCE_COMMIT = "a566d2f8ce0a2c83cfb3bdc16dc7d767861f9971"
-SOURCE_TREE = "152d47f6394e2304697e8acb77f9ac50963857bf"
+SOURCE_COMMIT = "411383407e561f496c539e034d7542f10d30d556"
+SOURCE_TREE = "a0b90431c2d1374cdb21fc1510a58064c754904c"
 READER_BLOB = "75deb3b5d91380597d2ad9462f584ed6d47f0632"
 ROOT = "verification/erdos128/session-3kmy/"
 GEOMETRY_TARGETS = ["RouterFinal", "HeavyMesh", "OriginalSparseMesh", "GeometryContracts3kmy"]
@@ -38,6 +38,11 @@ ROUTER = {
     "bytes": 2885,
     "sha256": "ce4dca4c53a945a0cfa56618634b54540582885a3e280bae72a592e2035d41d7",
     "git_blob": "4ef80b468ff90478d828284a422d3ec8d54c911b",
+}
+HEAVY = {
+    "bytes": 17036,
+    "sha256": "c62856b23a18646f56db2b82ee36e21b28cba7ed7f553965b5f8a82e26c3fd19",
+    "git_blob": "1667d9b2a791d48d875b02793687e200c6d1676b",
 }
 GEOMETRY_THEOREMS = [
     "W160ConcreteFan.heavy_mesh",
@@ -724,7 +729,8 @@ def main():
         for old, new in zip(old_entries, entries):
             check(old["module"] == new["module"] and old["path"] == new["path"],
                   "Changed source module/path correspondence")
-            expected = ROUTER if new["module"] == "RouterFinal" else old
+            expected = (ROUTER if new["module"] == "RouterFinal" else
+                        HEAVY if new["module"] == "HeavyMesh" else old)
             check(all(new[k] == expected[k] for k in ("bytes", "sha256", "git_blob")),
                   "Unreviewed source change: " + new["module"])
         check(manifest["contract"] == old_request["contract"], "Independent literal guard changed")

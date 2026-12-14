@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0602-3kmy",
+  "recorded_at_utc": "2026-12-14T09:53:47.135528+00:00",
+  "status": "UNCHANGED_FREEZER_EXIT_ZERO",
+  "source_commit": "411383407e561f496c539e034d7542f10d30d556",
+  "source_tree": "a0b90431c2d1374cdb21fc1510a58064c754904c",
+  "request": {
+    "bytes": 111771,
+    "sha256": "9d7fa51e7bd6893129ffb7ba7e7b955554efdb0ab313abc724e8e6e66f3ba8e1",
+    "git_blob": "f4ee01992f3dd411f3167cfa6178c605518a6822"
+  },
+  "freezer_blob": "5a7af4d1ce49460b27e47974934b64bb05b63b6d",
+  "summary": "{\"fresh_deferred_compiles\": 247, \"fresh_final_compiles\": 103, \"named_axiom_targets\": 24, \"request_sha256\": \"9d7fa51e7bd6893129ffb7ba7e7b955554efdb0ab313abc724e8e6e66f3ba8e1\", \"source_commit\": \"411383407e561f496c539e034d7542f10d30d556\", \"unique_checked_modules\": 2248, \"unique_reused_numerical_kernels\": 1890, \"workers\": 16}\n",
+  "workers": 16,
+  "numerical": 1890,
+  "deferred": 247,
+  "named_targets": 24,
+  "commands": [
+    {
+      "label": "native-pull",
+      "command": [
+        "git",
+        "pull",
+        "--rebase",
+        "--quiet"
+      ],
+      "cwd": "/workspace/scratch/40f6322d81f9/fin10-coordination",
+      "exit_code": 0,
+      "stdout": {
+        "path": "native-pull.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "native-pull.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "freeze",
+      "command": [
+        "python3",
+        "-I",
+        "/workspace/scratch/40f6322d81f9/math-work/verification/erdos128/session-3kmy/full-harness/freeze.py",
+        "--repository",
+        "/workspace/scratch/40f6322d81f9/fin10-coordination",
+        "--source-commit",
+        "411383407e561f496c539e034d7542f10d30d556",
+        "--output",
+        "/workspace/scratch/40f6322d81f9/fin10-freeze-repair4/full-repair4-local.json",
+        "--active-output",
+        "/workspace/scratch/40f6322d81f9/fin10-freeze-repair4/active.repair4-local.json",
+        "--overrides",
+        "verification/erdos128/session-3kmy/full-harness/overrides.json"
+      ],
+      "cwd": "/workspace/scratch/40f6322d81f9",
+      "exit_code": 1,
+      "stdout": {
+        "path": "freeze.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "freeze.stderr",
+        "bytes": 754,
+        "sha256": "d3d17860fbb5a1ea2b89580e35eb2f1b7c5528a99696d008bfcdd70dea87214a"
+      }
+    },
+    {
+      "label": "attempt2-native-pull",
+      "command": [
+        "git",
+        "pull",
+        "--rebase",
+        "--quiet"
+      ],
+      "cwd": "/workspace/scratch/40f6322d81f9/fin10-coordination",
+      "exit_code": 0,
+      "stdout": {
+        "path": "attempt2-native-pull.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "attempt2-native-pull.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "attempt2-freeze",
+      "command": [
+        "python3",
+        "-I",
+        "/workspace/scratch/40f6322d81f9/math-work/verification/erdos128/session-3kmy/full-harness/freeze.py",
+        "--repository",
+        "/workspace/scratch/40f6322d81f9/fin10-coordination",
+        "--source-commit",
+        "411383407e561f496c539e034d7542f10d30d556",
+        "--output",
+        "/workspace/scratch/40f6322d81f9/fin10-coordination/verification/erdos128/session-3kmy/full-harness/requests/full-repair4-local.json",
+        "--active-output",
+        "/workspace/scratch/40f6322d81f9/fin10-coordination/active.repair4-local.json",
+        "--overrides",
+        "verification/erdos128/session-3kmy/full-harness/overrides.json"
+      ],
+      "cwd": "/workspace/scratch/40f6322d81f9",
+      "exit_code": 0,
+      "stdout": {
+        "path": "attempt2-freeze.stdout",
+        "bytes": 324,
+        "sha256": "d8f7281f0a3096cbdbab3e05a02e1f0c05ce63a84fb9cd39b127f8920d0c35ad"
+      },
+      "stderr": {
+        "path": "attempt2-freeze.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "earlier_invocation_failure": "First invocation used an output outside repository; immutable freezer requires a repository-relative selector path. Corrected CLI output location only; no checker change. Original failed stdout/stderr and exit1 preserved.",
+  "actual_Lean_execution": false
+}
