@@ -1,0 +1,138 @@
+name: Verify conditional E1052 H3 assembly b3e8
+
+on:
+  push:
+    branches:
+      - swarm/problem-Erdos1052.erdos_1052
+    paths:
+      - '.github/workflows/e1052-h3-assembly-b3e8.yml'
+      - 'verification/erdos1052/session-b3e8/hosted-glue/check.py'
+      - 'verification/erdos1052/session-b3e8/hosted-glue/manifest.json'
+      - 'verification/erdos1052/session-b3e8/hosted-glue/DependencyAuditB3e8.lean'
+      - 'verification/erdos1052/session-b3e8/hosted-glue/sources/H3GlueTypeGuardB3e8.lean'
+      - 'verification/erdos1052/session-b3e8/hosted-glue/sources/H3SemanticTailB3e8.lean'
+      - 'verification/erdos1052/session-b3e8/hosted-glue/sources/IndexedRowsB3e8.lean'
+      - 'verification/erdos1052/session-b3e8/hosted-glue/sources/PureNumericDefault.lean'
+      - 'verification/erdos1052/session-b3e8/hosted-glue/sources/SemanticRowsTypeGuardB3e8.lean'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e1052-h3-assembly-b3e8
+  cancel-in-progress: false
+
+jobs:
+  conditional-glue:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Read this event's owned source package
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-b3e8/hosted-glue/
+            /.github/workflows/e1052-h3-assembly-b3e8.yml
+
+      - name: Read the immutable inherited prefix
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9065dd28374e9b0cb7c9455c510a7a0b0852a76c
+          path: original
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/H3Prefix0366.lean
+
+      - name: Read pinned canonical reductions and checker references
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c73ac2880df97f53198524ada47b44565d33a98e
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/check.sh
+            /tools/lint.py
+            /tools/proof_checkout.py
+            /tools/oma_stage.lean
+            /tools/oma_guard.lean
+            /tools/oma_audit.lean
+            /data/catalog.json
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.lean
+
+      - name: Read pinned formal-conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - name: Bind all source bytes and preserve all 922 row obligations
+        run: python3 -I -u harness/verification/erdos1052/session-b3e8/hosted-glue/check.py source
+
+      - name: Install the archive-verified Lean compiler and kernel checker
+        run: python3 -I -u harness/verification/erdos1052/session-b3e8/hosted-glue/check.py install
+
+      - name: Restore pinned Mathlib cache and record dependency revisions
+        run: python3 -I -u harness/verification/erdos1052/session-b3e8/hosted-glue/check.py cache
+
+      - name: Stage the nine unmodified canonical reductions
+        run: python3 -I -u harness/verification/erdos1052/session-b3e8/hosted-glue/check.py prepare
+
+      - name: Retain authenticated inputs before the native build
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-glue-b3e8-input-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Build the exact canonical import closure and verify no-build
+        run: python3 -I -u harness/verification/erdos1052/session-b3e8/hosted-glue/check.py build
+
+      - name: Strictly compile five modules and replay their kernels
+        run: python3 -I -u harness/verification/erdos1052/session-b3e8/hosted-glue/check.py check
+
+      - name: Save full conditional proof receipts and native objects
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-glue-b3e8-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Optionally collect transitive constant dependencies
+        if: success()
+        continue-on-error: true
+        run: python3 -I -u harness/verification/erdos1052/session-b3e8/hosted-glue/check.py dependencies
+
+      - name: Save optional dependency-tooling receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-glue-b3e8-dependencies-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            result/DependencyAuditB3e8.lean
+            result/constant-dependencies.*
+            result/dependency-tooling-receipt.json
+            result/failure-dependencies.json
+            result/commands.json
+          if-no-files-found: warn
+          retention-days: 30
