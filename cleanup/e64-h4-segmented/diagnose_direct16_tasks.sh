@@ -139,7 +139,12 @@ s=raw.decode('utf-8')
 marker='set_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\nprivate theorem local16Chunk0'
 assert s.count(marker)==1
 ns='W402.LongestPath.Fixed.BlockPlanData'
-base=s.split(marker)[0]+'''set_option maxRecDepth 100000 in
+prefix=s.split(marker)[0]
+doc='/- Finite graph certificates for the bounded two-defect dyadic cycle theorem. -/'
+assert prefix.count(doc)==1
+prefix=prefix.replace(doc,'/-! Finite graph certificates for the bounded two-defect dyadic cycle theorem. -/',1)
+base=prefix+'''/-- Check one original order-16 local certificate task, for native profiling only. -/
+set_option maxRecDepth 100000 in
 def diagnosticLocal16 (i : Nat) : Bool :=
   localCheck (programHinted 16 8 hint16 P16.packet.destination (P16.packet.read 16)) (p16.board 16) (p16.task i)
 
@@ -148,11 +153,17 @@ end W402.LongestPath.Fixed.BlockPlanData
 #print axioms W402.LongestPath.Fixed.BlockPlanData.diagnosticLocal16
 '''
 (r/'Order16DiagnosticBase.lean').write_bytes(base.encode())
-ids=list(range(8*group,min(8*group+8,29)))
+# Balanced using independently replayed certificate instruction counts, not Lean timings.
+groups=[[18,6,12,24,7,8,17,28],[19,10,11,13,14,15],[0,20,21,9,5,25,27,16],[1,2,22,3,23,4,26]]
+assert sorted(i for ids in groups for i in ids)==list(range(29))
+ids=groups[group]
 for i in ids:
     name=f'Order16Task{i}'
     src=f'''import Order16DiagnosticBase
 
+/-! Isolated kernel check of order-16 certificate task {i}. -/
+
+/-- The original local certificate check at task {i} succeeds. -/
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem {name} : {ns}.diagnosticLocal16 {i} = true := by
@@ -161,7 +172,7 @@ theorem {name} : {ns}.diagnosticLocal16 {i} = true := by
 #print axioms {name}
 '''
     (r/(name+'.lean')).write_bytes(src.encode())
-(r/'diagnostic-plan.json').write_text(json.dumps({'group':group,'ids':ids,'base_sha256':hashlib.sha256(base.encode()).hexdigest(),'candidate_sha256':hashlib.sha256(raw).hexdigest(),'scope':'isolated native local obligations, not stock acceptance'},indent=2)+'\n')
+(r/'diagnostic-plan.json').write_text(json.dumps({'group':group,'ids':ids,'replayed_nodes':[1285,1286,1286,1296][group],'base_sha256':hashlib.sha256(base.encode()).hexdigest(),'candidate_sha256':hashlib.sha256(raw).hexdigest(),'scope':'isolated native local obligations, not stock acceptance'},indent=2)+'\n')
 PY
 cp "$receipt/Order16DiagnosticBase.lean" "$formal/Order16DiagnosticBase.lean"
 mkdir -p "$formal/.lake/build/lib/lean"
