@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0559-941d",
+  "reviewer": "/root/audit_prs",
+  "review_kind": "Independent source review only",
+  "reviewed_repository": "tharunekam/math-work",
+  "reviewed_branch": "swarm/problem-Erdos1052.erdos_1052",
+  "reviewed_commit": "d7db802ef19c96fd655009afacfd4cbf291b210a",
+  "original_review_commit": "ceaf27f29eb53e6c809278006d81058ccdaec8be",
+  "disposition": "PASS_SOURCE_REVIEW_WITH_ALL_RUNTIME_GATES_PENDING",
+  "review_scope": "Frozen Row670/Row671 producers, runtime preparation, generation/candidate-publication/immutable-source-reload/strict-verification pipeline, publisher ABI, workflow order, and evidence preservation. No full-H3 or upstream acceptance.",
+  "files": [
+    {
+      "path": "verification/erdos1052/session-941d/rows670-671/harness/pipeline.py",
+      "bytes": 14255,
+      "sha256": "8f76b5a814faa1b5a51dbf13613c4a5c9a7fd5517abd766d86c08cb1cc218e10",
+      "git_blob": "54b3a6966f87c7cab64e6be66134a7ff2926f15d"
+    },
+    {
+      "path": "verification/erdos1052/session-941d/rows670-671/harness/prepare_runtime.py",
+      "bytes": 4994,
+      "sha256": "b50fcea31e8a716f30dd52a4bee8b3772983f94a0a7eb875962a70b3706c9e51",
+      "git_blob": "55c2ba8eabbd2e22b4ee02af216f30df0a89b58b"
+    },
+    {
+      "path": "verification/erdos1052/session-941d/rows670-671/harness/rows.json",
+      "bytes": 7456,
+      "sha256": "589f0ef99af2b132d4adbacfd70cc7720b509d0de8b9908bb90df477914eac3e",
+      "git_blob": "c825b14f5b8bf70a8541b25902b8642973901d9b"
+    },
+    {
+      "path": "verification/erdos1052/session-941d/rows670-671/harness/verify.py",
+      "bytes": 26176,
+      "sha256": "d682b25a76b18663b2508a4cb075140beb35c8e5d0fb87ce702e6252a02ed044",
+      "git_blob": "c9f4217694fffe739d449530ba513a704cc8c6be"
+    },
+    {
+      "path": "verification/erdos1052/session-941d/rows670-671/harness/publish.py",
+      "bytes": 22385,
+      "sha256": "43d6e805a2781730b00e2457af08adab0ecc9a156e732c906657a5eea969b101",
+      "git_blob": "b5c01e42ae3b1e19677af37be378e17f07299dc4"
+    },
+    {
+      "path": "verification/erdos1052/session-941d/rows670-671/workflow-template.json",
+      "bytes": 5194,
+      "sha256": "81f41c26333c13bfab38b1d762a5f3ad125430f7bae7a2e52a8914172d7ad25f",
+      "git_blob": "b5670f8dfa103b2ad03527d1de1a4134892f3149"
+    }
+  ],
+  "execution_limits": {
+    "native_execution": "Unavailable: execution environment offline. No Python AST parser, Python emitter, Lean compiler, kernel checker, native Git, or hosted workflow was executed by this reviewer.",
+    "actually_performed": "Read exact GitHub source snapshots; compared source bytes; independently recomputed UTF-8 byte counts, SHA256, and Git blob hashes with JavaScript; inspected control flow and exact ABI/schema compatibility.",
+    "lean_acceptance": false,
+    "python_parse_success_claimed": false,
+    "workflow_success_claimed": false,
+    "proof_or_upstream_submission_claimed": false
+  },
+  "resolved_blockers": [
+    {
+      "found_at": "ceaf27f29eb53e6c809278006d81058ccdaec8be",
+      "description": "pipeline.evidence() supplied seven top-level publisher manifest fields, but unchanged publish.py requires exactly schema_version, session_id, row, kind, entries. Receipt publication would fail even after successful verification.",
+      "fixed_at": "d7db802ef19c96fd655009afacfd4cbf291b210a",
+      "resolution": "Removed only observed_verification_status and source_commit from publish-evidence.json, leaving both in exported result.json. Added explanatory comments. Whole-file comparison confirmed exactly this change; other reviewed controls are byte-identical.",
+      "status": "RESOLVED_BY_SOURCE_INSPECTION"
+    }
+  ],
+  "producers": {
+    "row670": {
+      "immutable_commit": "5732d97fd5463804768652620e7d268d449ce79e",
+      "static_prefix": "verification/erdos1052/session-941d/row670/",
+      "generated_receipt_prefix": "verification/erdos1052/session-941d/rows670-671/row670/",
+      "emitter_option": "--output",
+      "cursor_output": "row670-cursors.json",
+      "literal_module": "lemmas.E1052Session941d.Row670.Literal",
+      "literal_namespace": "E1052Session941d.Row670Literal",
+      "original_tuple": {
+        "row": 670,
+        "mode": "ordinary",
+        "base": 5309,
+        "position": 84,
+        "exponent": 53
+      },
+      "reviewed_binding_status": "Generator, emitter, all dependency/input source bindings, and independent Literal agree with the previously frozen packet.",
+      "termination": "Fuel16 segments continue while complete pending work remains, including after encoded code reaches zero; exact final ([],0) is required. Actual segment count and resource behavior remain unexecuted.",
+      "abi_status": "PASS_SOURCE_REVIEW"
+    },
+    "row671": {
+      "immutable_commit": "390570df07dcfde4540cc35675087351c4bcef8d",
+      "static_prefix": "verification/erdos1052/session-941d/rows670-671/row671/",
+      "emitter_option": "--output-root",
+      "cursor_output": "row671-cursors.json",
+      "literal_module": "lemmas.E1052Session941d.Row671.Contract",
+      "literal_namespace": "E1052Session941d.Row671Contract",
+      "original_tuple": {
+        "row": 671,
+        "mode": "ordinary",
+        "base": 6761,
+        "position": 136,
+        "exponent": 53
+      },
+      "reviewed_binding_status": "Corrected emitter digest and exact original certificate/input bindings match the independent producer review.",
+      "termination": "25 fuel32 segments must retain nonempty earlier pending cursors and end with exact ([],0). The fixed800-action budget fails closed if more actions are needed; code exhaustion alone is insufficient.",
+      "guard_status": "Six named root-qualified literal contracts replace the former anonymous examples/directives. No Contract compile-stream printing remains.",
+      "abi_status": "PASS_SOURCE_REVIEW"
+    },
+    "integer_handling": "Raw cursor JSON remains byte data in pipeline/publication. Emitters parse it in Python using arbitrary-size ints. Generation Recorder supplies an explicit environment without PYTHONOPTIMIZE; no -O option is used."
+  },
+  "pipeline_checks": {
+    "exact_inputs": "git show reads each input/generator/emitter/literal from its configured immutable producer commit and verifies specified byte/hash/blob bindings before staging.",
+    "ordering": "PureNumericDefault, Composition, Adapter; Cursors; numerically ordered contiguous SegmentNN modules; Final; independent Literal or Contract. Original target source is retained as an uncompiled provenance input.",
+    "candidate_gate": "Generated sources are marked unverified, audited for import order/source bindings/disallowed tokens, and emitted in the exact five-field publisher manifest.",
+    "publication": "Reviewed publisher limits writes to the selected row's owned proof/evidence prefixes, refuses different existing bytes, verifies identical bytes, performs isolated public git pull --rebase before CAS, uses beforeOid with force false, and rereads the branch after success/error before retrying.",
+    "immutable_reload": "verify_published reads the returned 40-hex source_commit, fetches it, then rereads every dependency/original/candidate byte using git show at that commit against the generation-record hashes.",
+    "object_separation": "Only source bytes enter frozen-project. Unchanged verify.py creates a second new project and recompiles all custom modules. Generation .olean/.ilean/private/server/IR objects are not copied into the verification project.",
+    "source_freeze": "Source manifest and runtime manifest are SHA256-bound. The verifier checks source bytes and runtime files before/after, verifies its own runner bytes remain unchanged, and retains compiled-object bindings.",
+    "status": "PASS_SOURCE_REVIEW"
+  },
+  "unchanged_verifier": {
+    "git_blob": "c9f4217694fffe739d449530ba513a704cc8c6be",
+    "sha256": "d682b25a76b18663b2508a4cb075140beb35c8e5d0fb87ce702e6252a02ed044",
+    "comparison_ref": "6e116b03ea19563757c6d2bceb3fbc8731ad5492",
+    "comparison_path": "verification/erdos1052/session-7a76/row607/harness/verify.py",
+    "byte_identical": true,
+    "strict_compiler_flags": [
+      "--trust=0",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-M3500"
+    ],
+    "strict_stream_gate": "Each proof compilation must exit0 with no stdout/stderr and produce its object.",
+    "kernel_argv": [
+      "PINNED_RUNTIME/bin/leanchecker",
+      "--verbose",
+      "EXACT_MODULE"
+    ],
+    "kernel_gate": "Each separate custom-module replay must exit0, contain replaying EXACT_MODULE, and emit no stderr. The subsequent axiom-audit module is separately compiled and replayed.",
+    "replay_claim": "Explicit replay of every newly compiled custom module, preserving normal Init imports; not --fresh transitive replay.",
+    "axiom_gate": "Exactly the requested named reports; no omissions/duplicates/extras; both depends-on-axioms and no-axioms messages supported. Allowed set is propext, Classical.choice, Quot.sound; sorryAx is rejected.",
+    "target_coverage": {
+      "row670": "14 residual/adapter lemmas, initial, cutoff_exact, every segment, residual_closed, position, accepted, closed, and three independent literal guards. N segments gives N+23 named reports.",
+      "row671": "14 residual/adapter lemmas, initial, cutoff_exact,25 segments, residual_closed, position, accepted, closed, three original compatibility targets and six independent guards:54 named reports."
+    },
+    "resource_gates": {
+      "lean_threads": 1,
+      "compile_timeout_seconds": 300,
+      "kernel_timeout_seconds": 300,
+      "lean_heap_cap_mib": 3500,
+      "sampled_process_group_rss_limit_mib": 3500,
+      "rss_sampling_seconds": 0.2,
+      "timeout_action": "Terminate process group; a sampled RSS overage, timeout, surviving descendant, nonzero exit, or unexpected diagnostics fails the run.",
+      "measurement_limit": "Sampled RSS is an observed gate, not proof of an instantaneous operating-system hard RSS ceiling.",
+      "generation_is_separate": "Three dependency compilations use300 seconds each; untrusted cursor generation uses600 seconds; emitter uses120 seconds. These do not relax the proof-verification300-second gates."
+    }
+  },
+  "runtime": {
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "preparation": "Download official pinned release, verify archive and compiler/checker binary digests/version, reject escaping symlinks, bind every runtime file/symlink; strict verifier checks the full manifest before and after.",
+    "status": "Pins and checks reviewed; no runtime execution claimed."
+  },
+  "workflow": {
+    "source": "workflow-template.json at reviewed commit",
+    "trigger": "Owned swarm branch and exact activation workflow path only.",
+    "ordering": "Immutable control checkout, fetch exact producer commits, hosted Python parse, pinned runtime preparation, generation, guarded candidate publication, immutable source reload and strict verification, evidence package/publication, unconditional artifact preservation.",
+    "control_commit_placeholder": "CONTROL_COMMIT_AFTER_REVIEW must be replaced by the final immutable reviewed control commit before activation.",
+    "credentials": "Checkout persist-credentials false; GH_TOKEN is set only on publisher steps. Proof subprocesses receive explicit restricted environments.",
+    "failures": "Verification failure is retained as failure. Packaging/publication can run after failed verification if an actual result exists; final artifacts are uploaded with always(). Earlier pipeline failure without a verification result is retained by artifact upload, not converted into a proof receipt.",
+    "status": "PASS_SOURCE_REVIEW; inactive template and hosted behavior remain unexecuted."
+  },
+  "evidence": {
+    "candidate_git_packet": "Exact generated Lean source bytes, full cursor JSON, generated-source-records, frozen generator/emitter source, and preliminary source manifest are persisted before proof verification.",
+    "receipt_git_packet": "Complete verification archive plus raw result, commands and SHA256SUMS; archive includes the source snapshot, compiled objects, all verifier streams/resource samples, manifests, generation evidence and source origins/verification command.",
+    "runner_artifact": "Always preserves runtime preparation logs, row work tree, verification evidence and candidate/evidence publisher reports, including failed attempts.",
+    "limits": "Publisher enforces file/count/total size bounds. Persistence success is only established by actual publisher readback; source review does not guarantee a future network run.",
+    "status": "PASS_SOURCE_REVIEW"
+  },
+  "remaining_gates": [
+    "Activate only after replacing the template control placeholder with an immutable reviewed commit.",
+    "Obtain real hosted Python parse and full cursor generation success.",
+    "Confirm generated complete closures pass the unchanged frozen-source strict compiler, per-module kernel, exact contract and named axiom gates within the existing resource limits.",
+    "Confirm candidate and complete evidence publication succeeds and readback hashes match.",
+    "Do not infer whole-H3, registered stock-checker, upstream PR, merge, or leaderboard acceptance from this finite-row pipeline."
+  ],
+  "repository_changes_authorized_for_reviewer": "Only this review JSON under review/; no ledger, workflow, proof source, producer or harness edits."
+}
