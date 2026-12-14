@@ -1162,3 +1162,8 @@ The exact mathematical scope is original full D2 donor plus original rows1/4, re
 ### sess-20261214-0602-3kmy — four-row certificate prefix accepted
 
 Actual49270353829/sourceea324 passed strict compilation and independent kernels for all4 exact prefixes, including the closed4-row child858 certificate. All fresh prefix objects/raw streams are durable. The complete prototype still hitsRSS after76.59609s; exact later declaration unknown and no original named audit accepted. Eight exact prefixes now cover every predecessor before final conditional assembly. Inert assembly-only and all1006-row generation contingencies are preserved separately; no active proof change or full186/1006/donor claim. All16 fulla566 workers remain accepted and actual final assembly is separate. Parent scopes remain CLAIMED(sess-20261214-0602-3kmy).
+
+
+### sess-20261214-0602-3kmy — explicit composition contingency checkpoint
+
+Eight-prefix diagnostic is49272852450/job151595305025, sourceea324/control5615790. Optional all1006 explicit-composition generator is durable but inert: identical1006 per-row proof blocks, fully typed composition, projected1741481bytes, no added premise/module or changed final endpoint. No expandedv2file, Lean acceptance or measured memory improvement claimed. Exact original JSON byte representations now match their originating witness/review hashes. Active proof sources and verifier controls unchanged.

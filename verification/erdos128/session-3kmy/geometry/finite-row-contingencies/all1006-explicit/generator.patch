@@ -1,0 +1,160 @@
+--- rowwise-v1/build_candidate.py
++++ explicit-composition-v2/build_candidate.py
+@@ -73,6 +73,68 @@
+   rw [linkedCell{key:04d}_eq_3kmy]
+   fin_cases i <;> rfl
+ """
++
++
++def rows_literal(records):
++    return "[" + ", ".join("List.ofFn " + row_name(r["row_index"]) for r in records) + "]"
++
++
++def keys_literal(records):
++    return "[" + ",".join(str(r["assignment"]) for r in records) + "]"
++
++
++def explicit_cons_proof(records, rows_name, keys_name):
++    output = "  rewrite [" + rows_name + ", " + keys_name + "]\n"
++    n = len(records)
++    output += (f"  have tail{n} : W160RouterFinal.links archived "
++               "([] : List (List U)) ([] : List (Fin 1006)) = true := by\n    rfl\n")
++    for j in range(n - 1, -1, -1):
++        row = records[j]
++        rest = records[j + 1:]
++        output += (f"  have tail{j} : W160RouterFinal.links archived\n      " +
++                   rows_literal(records[j:]) + "\n      (" + keys_literal(records[j:]) +
++                   " : List (Fin 1006)) = true := by\n")
++        output += ("    exact linked_cons_of_members_3kmy\n"
++                   "      (U := U) (K := Fin 1006) (n := 10) (archived := archived)\n"
++                   "      (vs := List.ofFn " + row_name(row["row_index"]) + ")\n"
++                   "      (rest := " + rows_literal(rest) + ")\n"
++                   f"      (k := {row['assignment']}) (ks := " + keys_literal(rest) + ")\n"
++                   "      (head := " + member_name(row["row_index"]) + f") (tail := tail{j+1})\n")
++    output += "  exact tail0\n"
++    return output
++
++
++def explicit_append_proof(rows_names, keys_names, proofs):
++    assert len(rows_names) == len(keys_names) == len(proofs) > 0
++    n = len(proofs)
++    output = (f"  have merged{n-1} : W160RouterFinal.links archived " + rows_names[-1] +
++              " " + keys_names[-1] + " = true :=\n    " + proofs[-1] + "\n")
++    for j in range(n - 2, -1, -1):
++        rest_rows = " ++ ".join(rows_names[j + 1:])
++        rest_keys = " ++ ".join(keys_names[j + 1:])
++        output += (f"  have merged{j} : W160RouterFinal.links archived\n      (" +
++                   " ++ ".join(rows_names[j:]) + ")\n      (" +
++                   " ++ ".join(keys_names[j:]) + ") = true := by\n")
++        output += ("    exact W160RouterFinal.links_append\n"
++                   "      (U := U) (K := Fin 1006) (n := 10) (archived := archived)\n"
++                   "      (xs := " + rows_names[j] + ") (ys := " + rest_rows + ")\n"
++                   "      (ks := " + keys_names[j] + ") (ls := " + rest_keys + ")\n"
++                   "      (hxs := " + proofs[j] + f") (hys := merged{j+1})\n")
++    return output + "  exact merged0\n"
++
++
++def replacement_final_linked(original):
++    start = original.index("theorem linked :")
++    stop = original.index("\ntheorem heavy_mesh ", start)
++    old = original[start:stop]
++    header = old[:old.index(":= by") + len(":= by")]
++    new = header + "\n  rewrite [out884_chunks_3kmy, assignments_chunks_3kmy]\n"
++    new += explicit_append_proof(
++        [f"linkedRows{i:02d}_3kmy" for i in range(11)],
++        [f"linkedKeys{i:02d}_3kmy" for i in range(11)],
++        [f"linkedChunk{i:02d}_3kmy" for i in range(11)])
++    assert new[:new.index(":= by")] == old[:old.index(":= by")]
++    return old, new
+ 
+ 
+ def chunk_declarations(chunk, records):
+@@ -90,10 +152,11 @@
+             output += row_declarations(record)
+         output += "\nprivate def " + rows_name + " : List (List U) :=\n  [" + ",\n   ".join(
+             "List.ofFn " + row_name(r["row_index"]) for r in group) + "]\n"
+-        output += "private def " + keys_name + " : List (Fin 1006) :=\n  #[" + ",".join(
+-            str(r["assignment"]) for r in group) + "].toList\n"
++        # These are new local block keys, not the preserved original assignments/chunk keys.
++        output += "private def " + keys_name + " : List (Fin 1006) :=\n  " + keys_literal(group) + "\n"
+         output += ("private theorem " + proof_name + " :\n    W160RouterFinal.links archived " +
+-                   rows_name + " " + keys_name + " = true := by\n  exact " + cons_chain(group) + "\n")
++                   rows_name + " " + keys_name + " = true := by\n" +
++                   explicit_cons_proof(group, rows_name, keys_name))
+         blocks.append({"block": len(blocks), "row_start": group[0]["row_index"],
+             "row_stop": group[-1]["row_index"] + 1, "rows": len(group),
+             "rows_definition": rows_name, "keys_definition": keys_name,
+@@ -107,8 +170,10 @@
+                " := by\n  rfl\n")
+     output += ("\nprivate theorem linkedChunk" + c + "_3kmy :\n"
+                "    W160RouterFinal.links archived linkedRows" + c + "_3kmy linkedKeys" + c +
+-               "_3kmy = true := by\n  rw [linkedRowsToBlocks" + c + "_3kmy, linkedKeysToBlocks" +
+-               c + "_3kmy]\n  exact " + append_chain([b["theorem"] for b in blocks]) + "\n")
++               "_3kmy = true := by\n  rewrite [linkedRowsToBlocks" + c + "_3kmy, linkedKeysToBlocks" +
++               c + "_3kmy]\n" + explicit_append_proof(
++                   [b["rows_definition"] for b in blocks],
++                   [b["keys_definition"] for b in blocks], [b["theorem"] for b in blocks]))
+     return output, blocks
+ 
+ 
+@@ -295,13 +360,20 @@
+             "source_module": origins[node], "blocks": blocks})
+         cursor += count
+     m.require(cursor == 1006, "Incomplete row generation")
++    original_linked, explicit_linked = replacement_final_linked(original)
++    m.require(candidate.count(original_linked) == 1, "Original linked proof changed unexpectedly")
++    candidate = candidate.replace(original_linked, explicit_linked, 1)
+     m.require(candidate[:candidate.index(GENERIC_HELPERS)] == original[:original.index(insertion_marker)],
+               "Pre-proof source changed")
+     tail_marker = "\n#print axioms linkedChunk10_3kmy\n"
+     m.require(original.count(tail_marker) == candidate.count(tail_marker) == 1,
+               "Final chunk marker ambiguous")
+-    m.require(candidate[candidate.index(tail_marker):] == original[original.index(tail_marker):],
+-              "Original post-chunk assembly or endpoint changed")
++    expected_suffix = original[original.index(tail_marker):].replace(original_linked, explicit_linked, 1)
++    m.require(candidate[candidate.index(tail_marker):] == expected_suffix,
++              "Post-chunk source changed outside the explicit linked proof body")
++    endpoint_marker = "\ntheorem heavy_mesh "
++    m.require(candidate[candidate.index(endpoint_marker):] == original[original.index(endpoint_marker):],
++              "Original heavy_mesh endpoint changed")
+     for name in ["topDen", "topNum", "assignments"]:
+         m.require(m.unique_line(candidate, name) == m.unique_line(original, name), "Preserved definition changed")
+     imports = lambda s: re.findall(r"(?m)^import .*$", s)
+@@ -334,7 +406,7 @@
+         "records": records, "chunks": chunks}
+     data_path = outdir / "all1006-witness-data.json"
+     data_path.write_text(json.dumps(data, sort_keys=True, separators=(",", ":")) + "\n")
+-    report = {"schema_version": 1, "kind": "E128_ROW_WISE_HEAVY_MESH_CANDIDATE_SOURCE_REVIEW",
++    report = {"schema_version": 1, "kind": "E128_EXPLICIT_ROW_WISE_HEAVY_MESH_CANDIDATE_SOURCE_REVIEW",
+         "session_id": SESSION, "status": "inert_uncompiled_candidate",
+         "source_commit": SOURCE, "source_tree": TREE,
+         "original_manifest": {"path": MANIFEST, **m.binding(manifest_raw)},
+@@ -349,21 +421,23 @@
+             "row_vector_definitions": 1006, "column_vector_definitions": 1006,
+             "chunks": 11, "blocks": sum(len(c["blocks"]) for c in chunks),
+             "maximum_rows_per_block": BLOCK_SIZE, "original_geometry_sources": 58,
+-            "new_modules": 0, "new_unclosed_premises": 0},
++            "new_modules": 0, "new_unclosed_premises": 0,
++            "explicit_cons_applications": 1006, "explicit_append_applications": 67,
++            "typed_local_tail_certificates": 1153},
+         "chunks": chunks,
+         "exact_preservations": ["Original imports and all set_option commands.",
+             "Entire source prefix before the first original chunk row definition, including links_append, topDen, topNum, topSpan, assignments and structural list helpers.",
+             "All eleven original linkedRows/linkedKeys definitions and chunk theorem types.",
+-            "Entire suffix after the last chunk proof, including assignments_chunks, out884_chunks, unconditional linked statement and proof, and heavy_mesh endpoint.",
++            "Original assignments_chunks/out884_chunks and unconditional linked statement; only linked proof composition is explicit. Entire heavy_mesh declaration/body and following suffix remain byte-identical.",
+             "All other57 geometry source bindings and the existing module order/counts."],
+         "new_proof_strategy": ["One opaque archive-vector equality per original cell.",
+             "Rewrite that equality before ten explicit finite column cases; no archive lookup remains in those case goals.",
+-            "Use members_of_columns and ordinary links-cons composition for blocks of at most16 rows.",
++            "Keep the same row/member proofs; use rewrite without automatic closure, fully explicit cons parameters, and typed tails in blocks of at most16 rows.",
+             "Normalize each original chunk's routing-only list separately into its blocks, and prove unchanged key order by definitional equality.",
+-            "Append block certificates into the eleven original unconditional chunk theorems; retain the original unconditional final assembly verbatim."],
++            "Compose all chunks and final linked with rewrite, fully explicit xs/ys/ks/ls and typed tail certificates. Preserve all unconditional theorem types and the heavy_mesh endpoint."],
+         "Lean_executions": 0, "kernel_executions": 0,
+         "production_source_edits": False, "git_ref_mutations": False,
+-        "pending": ["Actual four-row sample outcome may require a narrowly observed proof elaboration repair.",
++        "pending": ["Exact four-row prefixes passed; the remaining complete-prototype composition still lacks acceptance. Preserve this generator as inert pending that outcome.",
+             "Strict Lean compilation, independent kernel replay, exact endpoint guards and recursive standard-only axiom checks.",
+             "Actual resource/time outcome of1006 small row proofs and routing-only normalization.",
+             "Commit/source freeze and complete full verifier if this inert candidate is selected by the owner."]}

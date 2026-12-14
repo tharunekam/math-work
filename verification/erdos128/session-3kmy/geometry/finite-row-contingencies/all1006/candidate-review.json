@@ -806,17 +806,17 @@
   "kernel_executions": 0,
   "kind": "E128_ROW_WISE_HEAVY_MESH_CANDIDATE_SOURCE_REVIEW",
   "modeled_semantics": {
-    "ArchivedMesh.archived": "def archived (k : Fin 1006) : X → U := cellArray[k.val]!",
+    "ArchivedMesh.archived": "def archived (k : Fin 1006) : X \u2192 U := cellArray[k.val]!",
     "MeshNodes.output": {
       "bytes": 145,
       "git_blob": "bf98868e749234c96f0105b932cf7da620520a23",
-      "normalized_definition": "def output {c : ℕ} (apex : U) (families : Fin c → List (List U)) : List (List U) := (List.ofFn families).flatten.map fun vs => apex :: vs",
+      "normalized_definition": "def output {c : \u2115} (apex : U) (families : Fin c \u2192 List (List U)) : List (List U) := (List.ofFn families).flatten.map fun vs => apex :: vs",
       "sha256": "17302fb733699c3ca43f9db0ca3a62cca6d6411d2fa7ce70b5debe56c0f16c8a"
     },
     "RouterFinal.links": {
       "bytes": 274,
       "git_blob": "d71a997d8f43f64baf38f773b6cd5e9200d70ae4",
-      "normalized_definition": "def links {U K : Type*} [DecidableEq U] {n : ℕ} (archived : K → Fin n → U) : List (List U) → List K → Bool | [], [] => true | vs :: rest, k :: ks => vs.all (fun u => decide (u ∈ List.ofFn (archived k))) && links archived rest ks | _, _ => false",
+      "normalized_definition": "def links {U K : Type*} [DecidableEq U] {n : \u2115} (archived : K \u2192 Fin n \u2192 U) : List (List U) \u2192 List K \u2192 Bool | [], [] => true | vs :: rest, k :: ks => vs.all (fun u => decide (u \u2208 List.ofFn (archived k))) && links archived rest ks | _, _ => false",
       "sha256": "7cc8d59556603fd40d9b64f1ad57547340f00da765527360d320888f7ad073a4"
     }
   },
