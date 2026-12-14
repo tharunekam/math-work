@@ -1,0 +1,87 @@
+{
+  "schema": "e107-session-executor-recovery-v1",
+  "session": "sess-20261214-0409-8f15",
+  "observed_utc": "2026-12-14T06:13:51Z",
+  "workspace_unavailable": true,
+  "persistent_shell_available": true,
+  "earlier_persistent_native_pull_failure": "fatal: sha1 file .../.git/index.lock write error. Out of diskspace",
+  "fresh_single_execution_native_sync": {
+    "head": "68ec8b6a3fe39e205b8d697710657ec5294f7b98",
+    "tree": "ebcb7da5d4a74498d885b2b3c1e96410dd85614d",
+    "commands": [
+      {
+        "argv": [
+          "git",
+          "clone",
+          "--depth=1",
+          "--filter=blob:none",
+          "--no-checkout",
+          "--single-branch",
+          "--branch",
+          "swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2",
+          "https://github.com/tharunekam/math-work.git",
+          "/workspace/scratch/edfa75d6f097/e107-cas-recovery-8f15"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "Cloning into '/workspace/scratch/edfa75d6f097/e107-cas-recovery-8f15'...\n"
+      },
+      {
+        "argv": [
+          "git",
+          "sparse-checkout",
+          "set",
+          "--no-cone",
+          "/SWARM_STATE.md"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "checkout",
+          "swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2"
+        ],
+        "exit": 0,
+        "stdout": "Your branch is up to date with 'origin/swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'.\n",
+        "stderr": "Already on 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\n"
+      },
+      {
+        "argv": [
+          "git",
+          "pull",
+          "--rebase",
+          "origin",
+          "swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2"
+        ],
+        "exit": 0,
+        "stdout": "Already up to date.\n",
+        "stderr": "From https://github.com/tharunekam/math-work\n * branch            swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2 -> FETCH_HEAD\n"
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "exit": 0,
+        "stdout": "68ec8b6a3fe39e205b8d697710657ec5294f7b98\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "HEAD^{tree}"
+        ],
+        "exit": 0,
+        "stdout": "ebcb7da5d4a74498d885b2b3c1e96410dd85614d\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "proof_receipts_not_inferred": true,
+  "notes": "A fresh single execution from workdir / created only the approved task workspace, shallow-cloned the public problem branch, selected only SWARM_STATE.md, and completed git pull --rebase successfully. GitData mutations use this exact parent, force=false, expected_sha, and immediate fetch/API readback. Original hosted artifacts remain unchanged; unfinished receipt packaging is recovered from them."
+}
