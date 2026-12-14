@@ -26,7 +26,7 @@ theorem closed_leave_trade_sum {ι : Type*} [Fintype ι]
       (fun i _ => closed_leave_trade_point (a i) (b i) (c i) k (r i) (s i)
         (ha i) (hb i) (hr i) (hs i) (h1 i) (h2 i))
     _ = (∑ i, a i*b i)+∑ i, r i := Finset.sum_add_distrib
-    _ ≤ _ := add_le_add_right hc _
+    _ ≤ _ := by linarith
 
 theorem closed_leave_trade_cross {ι α β : Type*} [Fintype ι] [Fintype α] [Fintype β]
     (U : ι → α → ℤ) (V : ι → β → ℤ)
