@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0602-3kmy",
+  "status": "PASSED_ROOT_EXACT_THREE_SITE_SOURCE_REVIEW",
+  "base_source_commit": "ea324cca5cf47c5f0f91df385af17c0f58c2355f",
+  "base": {
+    "bytes": 10307,
+    "sha256": "5263c03262927134e66600081e9f4bf5b90b8639cc4a2cb1972e6a25ed2cf06d",
+    "git_blob": "6a359fd845f11d4cef4403ff6caccb65f4f2cb68"
+  },
+  "candidate": {
+    "bytes": 10382,
+    "sha256": "c24180ad1b873ace33a04b9fd34dbe9b59537a906bcd273388e475e191faacdd",
+    "git_blob": "e66c768eeac7ee1b20f38cd36caf847456d0516d"
+  },
+  "exact_replacements": [
+    [
+      "simp only [List.flatten_cons, List.flatten_nil, List.append_nil, List.map_append]",
+      "simp only [List.flatten_cons, List.flatten_nil, List.append_nil, List.map_append, List.append_assoc]"
+    ],
+    [
+      "simp only [List.map_append, List.map_map]\n\nprivate theorem keys878_children",
+      "simp only [List.map_append, List.map_map, Function.comp_def]\n\nprivate theorem keys878_children"
+    ],
+    [
+      "  rw [out878_prefixed_children, keys878_children]\n  exact links_append",
+      "  rewrite [out878_prefixed_children, keys878_children]\n  simp only [List.append_assoc]\n  exact links_append"
+    ]
+  ],
+  "source_change_outside_three_proof_sites": false,
+  "all_theorem_signatures_and_hypotheses_unchanged": true,
+  "closed_rows": 4,
+  "rows_remaining_as_hypotheses": 182,
+  "new_axioms_or_placeholders": false,
+  "trigger_run": 49272852450,
+  "observed_failure_stdout": {
+    "bytes": 1261,
+    "sha256": "90ad0df15cfc1fc1db3ed900e280f5d056f369b5e0c780242bea0300c3e2aa10",
+    "git_blob": "d07cb7f07e8133321a660ba843b541bb7b71252b"
+  },
+  "observed_parent_errors": [
+    "append association",
+    "composition versus lambda"
+  ],
+  "final_branch_association_normalization": "Source-level shape alignment, not an established resource cause",
+  "Lean_or_kernel_executed": false
+}

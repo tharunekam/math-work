@@ -1,0 +1,42 @@
+{
+  "kind": "FINAL_ARTIFACT_READER_BOUNDED_INDEPENDENT_REVIEW",
+  "limits": [
+    "The current production final job is a separate pending acceptance event.",
+    "The pinned transport helper rejects an artifact ZIP larger than50MiB; such a rejection would be a reader size bound, not proof acceptance.",
+    "Older951 compile-log absence remains explicit, while current independent kernel coverage is required by the same-run worker evidence."
+  ],
+  "production_controls_modified": false,
+  "reader": {
+    "bytes": 20105,
+    "git_blob": "2ad4df5ba1e6f951d6952c0af714323de82f02ce",
+    "path": "fin10-receipts/49256521557/authenticate_final.py",
+    "sha256": "b387d610127f03296f970489776eee588853288d346442c7f8dcc4d04107df75"
+  },
+  "reader_modified_by_reviewer": false,
+  "resolved_findings": [
+    {
+      "finding": "Final compiled records were not explicitly required to carry compile_command_index before a conditionally checking validator.",
+      "resolution": "Every final compiled record now requires compile_command_index; all common records are required to be kernel-only. The pinned validate_commands checks invocation, timing/index ordering, success, raw diagnostics and exact observed command coverage."
+    },
+    {
+      "finding": "The per-target axiom loop could ignore unexpected extra named reports.",
+      "resolution": "The complete parsed ordered report-name list must now equal request[theorems] exactly, before per-name duplicate and standard-axiom checks."
+    }
+  ],
+  "review_scope": [
+    "Pinned request and executable harness import chain",
+    "Exact current run/source/request/runtime/basis identity and worker summary binding",
+    "Raw stream, source-read and override binding against immutable request",
+    "103 final compile/kernel records and 111 fresh final kernels",
+    "Exact final object-byte coverage and 247 joined deferred-object manifest union",
+    "All32 same-run worker artifact/manifest/raw-command bindings",
+    "Exact ordered24-name axiom reports with standard-only dependencies",
+    "Failure artifacts remain diagnostic-only and accept zero final objects",
+    "Mathematical boundary retains original support hypothesis and no registered theorem claim"
+  ],
+  "reviewer": "lean_environment",
+  "schema_version": 1,
+  "session_id": "sess-20261214-0602-3kmy",
+  "status": "no_remaining_concrete_static_blocker",
+  "validation": "Read-only source review and Python AST parsing. No final artifact was processed and no Lean or kernel command was run by this review."
+}

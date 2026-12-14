@@ -1,0 +1,74 @@
+{
+  "Lean_executions_for_candidate": 0,
+  "actual_failure_evidence": {
+    "bytes": 1261,
+    "git_blob": "d07cb7f07e8133321a660ba843b541bb7b71252b",
+    "module": "E128FiniteParent878Probe3kmy",
+    "run_id": 49272852450,
+    "scope": "Exact raw artifact stdout authenticated. Prefix strict compilation exited1; its RSS gate passed. Earlier six prefixes passed strict compilation and independent kernels as reported/authenticated by the owned run reader.",
+    "sha256": "90ad0df15cfc1fc1db3ed900e280f5d056f369b5e0c780242bea0300c3e2aa10",
+    "stdout_path": "fin10-runs/49272852450/selected/e128-3kmy-finite-links-probe/0093-compile-diagnostic-E128FiniteParent878Probe3kmy.stdout",
+    "stdout_utf8": "E128FiniteParent878Probe3kmy.lean:194:42: error: unsolved goals\n\u22a2 List.map (fun vs => 0 :: vs) out858 ++\n      (List.map (fun vs => 0 :: vs) out860 ++\n        (List.map (fun vs => 0 :: vs) out862 ++\n          (List.map (fun vs => 0 :: vs) out863 ++ List.map (fun vs => 0 :: vs) out865))) =\n    List.map (List.cons 0) out858 ++ List.map (List.cons 0) out860 ++ List.map (List.cons 0) out862 ++\n        List.map (List.cons 0) out863 ++\n      List.map (List.cons 0) out865\nE128FiniteParent878Probe3kmy.lean:189:58: error: unsolved goals\nhout :\n  out878 =\n    List.map (List.cons 0) out858 ++ List.map (List.cons 0) out860 ++ List.map (List.cons 0) out862 ++\n        List.map (List.cons 0) out863 ++\n      List.map (List.cons 0) out865\n\u22a2 List.map (List.cons 29 \u2218 List.cons 0) out858 ++ List.map (List.cons 29 \u2218 List.cons 0) out860 ++\n          List.map (List.cons 29 \u2218 List.cons 0) out862 ++\n        List.map (List.cons 29 \u2218 List.cons 0) out863 ++\n      List.map (List.cons 29 \u2218 List.cons 0) out865 =\n    List.map (fun vs => 29 :: 0 :: vs) out858 ++ List.map (fun vs => 29 :: 0 :: vs) out860 ++\n          List.map (fun vs => 29 :: 0 :: vs) out862 ++\n        List.map (fun vs => 29 :: 0 :: vs) out863 ++\n      List.map (fun vs => 29 :: 0 :: vs) out865\n"
+  },
+  "additional_grounded_composition_change": {
+    "basis": "The original notation joins five lists left-associatively while the nested links_append proof produces right-associated lists. This symbolic type alignment avoids relying on reduction of concrete186-row inputs.",
+    "changes": [
+      "rw becomes rewrite to omit its automatic closing-reflexivity attempt.",
+      "Normalize row and key append association with simp only[List.append_assoc] before the original nested links_append proof."
+    ],
+    "not_an_observed_resource_cause": true,
+    "site": "branch878_from_remaining_children proof body"
+  },
+  "base_source_commit": "ea324cca5cf47c5f0f91df385af17c0f58c2355f",
+  "base_source_tree": "74b2100ccd080acb3e2b7cfbafee3b4a7a13acab",
+  "candidate": {
+    "bytes": 10382,
+    "git_blob": "e66c768eeac7ee1b20f38cd36caf847456d0516d",
+    "sha256": "c24180ad1b873ace33a04b9fd34dbe9b59537a906bcd273388e475e191faacdd"
+  },
+  "kernel_executions_for_candidate": 0,
+  "kind": "E128_OBSERVED_PARENT_ASSOCIATIVITY_REPAIR_SOURCE_REVIEW",
+  "observed_proof_repairs": [
+    {
+      "addition": "List.append_assoc",
+      "reason": "The actual goal compares a right-nested append from flatten/map to the left-associated five-child written expression.",
+      "site": "out878_prefixed_children.hout final simp"
+    },
+    {
+      "addition": "Function.comp_def",
+      "reason": "The actual goal compares map of function composition against the displayed double-cons lambda.",
+      "site": "out878_prefixed_children final simp"
+    }
+  ],
+  "original_source": {
+    "bytes": 10307,
+    "git_blob": "6a359fd845f11d4cef4403ff6caccb65f4f2cb68",
+    "sha256": "5263c03262927134e66600081e9f4bf5b90b8639cc4a2cb1972e6a25ed2cf06d"
+  },
+  "patch": {
+    "bytes": 1242,
+    "git_blob": "1ef27f959aad3662c839dd6956f9df2739f3a99d",
+    "sha256": "f38876fe97b0ba607b7127c58009d8fdc20704e442dc835da20c0b401ede2acb"
+  },
+  "pending": "Actual strict compilation, independent kernels and exact named-axiom gate on a newly pinned candidate. This source review does not establish resource benefit or complete donor acceptance.",
+  "preservation": {
+    "all_definitions_imports_options_identical": true,
+    "all_four_cell_member_proofs_and_child858_proof_unchanged": true,
+    "all_theorem_headers_byte_identical": true,
+    "conditional_endpoint_rows": 186,
+    "final_hypotheses": [
+      "h860",
+      "h862",
+      "h863",
+      "h865"
+    ],
+    "first8493_source_bytes_through_sixth_prefix_identical": true,
+    "new_axioms_or_assumptions": false,
+    "rows_under_retained_hypotheses": 182
+  },
+  "production_source_edits": false,
+  "ref_mutations": false,
+  "schema_version": 1,
+  "session_id": "sess-20261214-0602-3kmy",
+  "status": "prepared_uncompiled_source_repair"
+}

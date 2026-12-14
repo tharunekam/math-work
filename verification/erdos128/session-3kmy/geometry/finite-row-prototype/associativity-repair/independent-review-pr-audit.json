@@ -1,0 +1,43 @@
+{
+  "candidate": {
+    "bytes": 10382,
+    "git_blob": "e66c768eeac7ee1b20f38cd36caf847456d0516d",
+    "path": "/workspace/scratch/40f6322d81f9/finite-link-associativity-repair-draft/FiniteLinksPrototype3kmy.lean",
+    "sha256": "c24180ad1b873ace33a04b9fd34dbe9b59537a906bcd273388e475e191faacdd"
+  },
+  "findings": [
+    "The actual first unsolved goal compares right-nested flatten/map output against the left-associated textual five-list append. Adding List.append_assoc normalizes both sides in the same direction.",
+    "The actual second unsolved goal compares mapped Function.comp against a double-cons lambda. Function.comp_def reduces that composition before the existing map simplification closes the equality.",
+    "The final theorem retains exactly its four existing child hypotheses and original 186-row endpoint. Explicit rewrite followed by append associativity aligns row and key lists with the nested links_append proof. No additional proof premise or axiom is introduced.",
+    "Correction to earlier static prose: unparenthesized ++ chains here are left-associated. Right-associated tails must be explicitly parenthesized or normalized before use."
+  ],
+  "limits": [
+    "No Lean, kernel, or runtime test was executed by this review.",
+    "The patch addresses the observed elaboration goals; this review does not establish the cause of a prior memory-limit stop or prove a resource improvement.",
+    "The 182 remaining child rows are still conditional hypotheses; no complete branch, HeavyMesh, or donor endpoint is claimed."
+  ],
+  "observed_raw_stdout": {
+    "bytes": 1261,
+    "git_blob": "d07cb7f07e8133321a660ba843b541bb7b71252b",
+    "path": "/workspace/scratch/40f6322d81f9/fin10-runs/49272852450/selected/e128-3kmy-finite-links-probe/0093-compile-diagnostic-E128FiniteParent878Probe3kmy.stdout",
+    "sha256": "90ad0df15cfc1fc1db3ed900e280f5d056f369b5e0c780242bea0300c3e2aa10"
+  },
+  "original": {
+    "bytes": 10307,
+    "git_blob": "6a359fd845f11d4cef4403ff6caccb65f4f2cb68",
+    "path": "/workspace/scratch/40f6322d81f9/finite-link-row-prototype-draft/FiniteLinksPrototype3kmy.lean",
+    "sha256": "5263c03262927134e66600081e9f4bf5b90b8639cc4a2cb1972e6a25ed2cf06d"
+  },
+  "patch": {
+    "bytes": 1242,
+    "git_blob": "1ef27f959aad3662c839dd6956f9df2739f3a99d",
+    "path": "/workspace/scratch/40f6322d81f9/finite-link-associativity-repair-draft/associativity-repair.patch",
+    "sha256": "f38876fe97b0ba607b7127c58009d8fdc20704e442dc835da20c0b401ede2acb"
+  },
+  "ref_mutations": false,
+  "reviewer": "pr_audit",
+  "schema_version": 1,
+  "session_id": "sess-20261214-0602-3kmy",
+  "source_mutations": false,
+  "status": "BOUNDED_STATIC_REVIEW_NO_CONCRETE_BLOCKER"
+}

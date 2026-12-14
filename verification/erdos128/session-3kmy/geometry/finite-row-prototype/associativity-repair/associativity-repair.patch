@@ -1,0 +1,24 @@
+--- sourceea324cca/FiniteLinksPrototype3kmy.lean
++++ observed-parent-association-repair/FiniteLinksPrototype3kmy.lean
+@@ -194,9 +194,9 @@
+         out865.map (List.cons (0 : U)) := by
+     unfold out878 output
+     rw [children878_list]
+-    simp only [List.flatten_cons, List.flatten_nil, List.append_nil, List.map_append]
++    simp only [List.flatten_cons, List.flatten_nil, List.append_nil, List.map_append, List.append_assoc]
+   rw [hout]
+-  simp only [List.map_append, List.map_map]
++  simp only [List.map_append, List.map_map, Function.comp_def]
+ 
+ private theorem keys878_children :
+     keys878 = keys858 ++ keys860 ++ keys862 ++ keys863 ++ keys865 := by
+@@ -209,7 +209,8 @@
+     (h863 : links archived (out863.map (fun vs => (29 : U) :: (0 : U) :: vs)) keys863 = true)
+     (h865 : links archived (out865.map (fun vs => (29 : U) :: (0 : U) :: vs)) keys865 = true) :
+     links archived (out878.map (fun vs => (29 : U) :: vs)) keys878 = true := by
+-  rw [out878_prefixed_children, keys878_children]
++  rewrite [out878_prefixed_children, keys878_children]
++  simp only [List.append_assoc]
+   exact links_append archived child858_linked
+     (links_append archived h860 (links_append archived h862 (links_append archived h863 h865)))
+ 

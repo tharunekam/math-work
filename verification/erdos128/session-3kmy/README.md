@@ -101,3 +101,12 @@ Run49270353829 authenticated4 exact prefix strict compilations and4 fresh indepe
 The subsequent original complete prototype reached its9,380,560,896-byte guard after76.59609seconds, peak9,380,802,560, with empty streams and no complete prototype object or named audit. Eight exact nested prefixes now include every predecessor declaration before the final conditional assembly. The unchanged original two-module/eight-name gate remains required; the helper still retains182 rows as hypotheses.
 
 A conditional-assembly-only rewrite/explicit-argument contingency and a reproducible all1006-row candidate generator/data review are retained under geometry/finite-row-contingencies/. Neither is active proof source. An independent root parser reconstructed all885 fan nodes and checked each of the10060 column witnesses against immutable411 data. This arithmetic data check is separate from Lean acceptance.
+
+
+## Actual parent-identity errors and minimal source correction
+
+Run49272852450 authenticated619 artifact members/613 indexed receipts,59 original sources and8 exact prefixes. RouterFinal and the first6 prefixes through children878_list passed strict compilation and fresh kernels. The parent identity then exited1 with exact append-association and function-composition/lambda goals. Its RSS guard passed at7,430,189,056bytes peak. Keys878, the complete prototype and named audits were not reached.
+
+The prototype now changes only three reviewed proof sites: List.append_assoc in the first parent simplification, Function.comp_def in the second, and rewrite plus symbolic append normalization before the original final nested proof. Every theorem header, definition, import, option and hypothesis is unchanged; the first8,493 bytes through the sixth prefix are exact. The new source must be pinned and actually checked. The182-row premise remains.
+
+Earlier static notes calling bare ++ expressions right-associated were incorrect; ++ is left-associative. Corrected explicit-parenthesis generators are separate and inert. No previous resource cause or full donor acceptance is inferred. The fulla566 final assembly remains separately monitored.
