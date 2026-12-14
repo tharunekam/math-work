@@ -1,7 +1,7 @@
-name: Erdős 64 H4 exact staged order-16 fan proof
+name: Erdős 64 H4 exact staged order-16 direct data proof
 on:
   push:
-    branches: [verification/e64-h4-segmented-p16-20261213]
+    branches: [verification/e64-order16-direct-data-20261214]
     paths:
       - '.github/workflows/e64-h4-fan-single16.yml'
 permissions:
@@ -90,7 +90,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: erdos64-h4-fan-single16-${{ github.run_id }}
+          name: erdos64-h4-direct-single16-${{ github.run_id }}
           path: result/
           if-no-files-found: error
           retention-days: 30
