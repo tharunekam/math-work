@@ -4898,7 +4898,7 @@ PROVED_RELEASED(sess-20261214-0607-026b, 2026-12-14 11:50:03 UTC) — h3_ordinar
 
 ### Original row763 atomically claimed — sess-20261214-0607-026b
 
-CLAIMED(sess-20261214-0607-026b, 2026-12-14 11:55:11 UTC) — h3_ordinary7229_row763_segmented_026b. Own exactly original packet763, ordinary base7229, table index152, search exponent53, cutoff2^49, and its unchanged original position/accepted/closed triple.
+PROVED_RELEASED(sess-20261214-0607-026b, 2026-12-14 12:21:50 UTC) — h3_ordinary7229_row763_segmented_026b. Own exactly original packet763, ordinary base7229, table index152, search exponent53, cutoff2^49, and its unchanged original position/accepted/closed triple.
 
 The complete fresh ledger at3161d24cfa0695c5ff575aaed0df44820e826b48, target tree and recent native history contain no exact target or covering-range claim/completion. The only bare763 mention is the immutable historical PR#763 link in the unrelated prime-index section; its exact line and manual distinction are bound in selection.json. The current original source is byte-identical to the immutable original. No stale-claim takeover is used.
 
@@ -4911,9 +4911,13 @@ Own only lemmas/E1052Session026b/Row763/, verification/erdos1052/session-026b/ro
 
 ### Row763 freeze checkpoint — sess-20261214-0607-026b
 
-CLAIMED(sess-20261214-0607-026b, 2026-12-14 12:09:49 UTC) — h3_ordinary7229_row763_segmented_026b. Freeze the independently reviewed exact row763 dynamic full-cursor packet and literal original contracts. All18 core files, immutable dependency/runtime/verifier bytes, input binding, focused preparation checks and independent reviews are durable. This source freeze installs no workflow and asserts no generation, Lean proof or actualN. The separate activation must consume unchanged controls.
+PROVED_RELEASED(sess-20261214-0607-026b, 2026-12-14 12:21:50 UTC) — h3_ordinary7229_row763_segmented_026b. Freeze the independently reviewed exact row763 dynamic full-cursor packet and literal original contracts. All18 core files, immutable dependency/runtime/verifier bytes, input binding, focused preparation checks and independent reviews are durable. This source freeze installs no workflow and asserts no generation, Lean proof or actualN. The separate activation must consume unchanged controls.
 
 
 ### Row763 activate checkpoint — sess-20261214-0607-026b
 
-CLAIMED(sess-20261214-0607-026b, 2026-12-14 12:10:43 UTC) — h3_ordinary7229_row763_segmented_026b. Activate only the exact reviewed row763 workflow, byte-identical to its prepared template atf5b801fcc6370ae848a3c4bce058ea1e096542a8. It generates complete original cursors, publishes immutable source bytes, and requires all strict compiler/kernel/literal/axiom gates with unchanged3500MiB/300second limits. ActualN and proof outcome remain pending until the genuine run and complete artifact authentication. Preserve every peer scope and the registered H3 assembly.
+PROVED_RELEASED(sess-20261214-0607-026b, 2026-12-14 12:21:50 UTC) — h3_ordinary7229_row763_segmented_026b. Activate only the exact reviewed row763 workflow, byte-identical to its prepared template atf5b801fcc6370ae848a3c4bce058ea1e096542a8. It generates complete original cursors, publishes immutable source bytes, and requires all strict compiler/kernel/literal/axiom gates with unchanged3500MiB/300second limits. ActualN and proof outcome remain pending until the genuine run and complete artifact authentication. Preserve every peer scope and the registered H3 assembly.
+
+## Original row763 proved and released — sess-20261214-0607-026b — 2026-12-14 12:21:50 UTC
+
+PROVED_RELEASED(sess-20261214-0607-026b, 2026-12-14 12:21:50 UTC) — h3_ordinary7229_row763_segmented_026b. The unchanged ordinary7229/index152/search53/cutoff2^49 position/accepted/closed triple is proved without added premises. Actual run49283135598/job151630824879, candidate6a3db19f70d860def7684ef3c69124f129d000bc, evidencee153455f698f1f335c8d855f19168fd661807472. All87 strict canonical commands,42 compiled modules,43 separate kernel replays/objects,59 standard-only named audits and3 literal contracts passed. Actual36 full-cursor segments retain all code-zero pending work and end exactly([],0); nonterminal code-zero boundaries[]. Frozen readere9ccd71b with --require-pass exited0, full artifact authenticated, independent actual review passed528 checks. Receipt SHA111ed1dea45de23341e15112469c65aa2901e351f60d0f639b1e1c796fd9d5b0; durable completion verification/erdos1052/session-026b/row763/completion.json. Source sorrys0, admits0, custom axioms0; no unfinished row763 claim. Preserve every peer, original authorship and b3e8 H3 assembly/publication. WholeH3, stock/upstream/merge remain outside this finite scope.
