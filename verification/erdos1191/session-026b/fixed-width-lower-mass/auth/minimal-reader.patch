@@ -1,0 +1,200 @@
+--- accepted-e1191/authenticate.py
++++ fixed-width/auth/authenticate.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Offline, independent authentication of the 026b native research gate.
++"""Offline, independent authentication of the 026b fixed-width finite research gate.
+ 
+ No archive member is extracted or executed. Git is read only. A failed native
+ gate is preserved as a prefix, never promoted to acceptance. Metadata must be
+@@ -24,11 +24,11 @@
+ from pathlib import Path, PurePosixPath
+ 
+ SESSION = "sess-20261214-0607-026b"
+-REL = "verification/erdos1191/session-026b/late-annular/"
+-WORKFLOW = ".github/workflows/e1191-late-annular-026b.yml"
+-MANIFEST_SHA = "505713819b2475f573a38e0eb87cd2b5e56258a2987c0df4f5e835ae9de505d1"
++REL = "verification/erdos1191/session-026b/fixed-width-lower-mass/"
++WORKFLOW = ".github/workflows/e1191-fixed-width-026b.yml"
++MANIFEST_SHA = "02cee00212fc58ca60b3b6b0c40d2cdf253e37b2ccbf5e8d2a8dbbea0d181e75"
+ BASE = "f1741d46df71efeb21c63c00227de8857a11f7b3"
+-EXTENSION = "8a3f885989e74f8525662f542ab9b3f9f9acdadd"
++CLAIM = "521460f935db30a6334e84364af75f96de42f757"
+ LEAN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+ FC = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+ MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
+@@ -37,23 +37,15 @@
+     "EndpointTriangle", "DyadicMass", "EndpointScale", "lemmas.EndpointGapInvolution3727",
+     "lemmas.AssignedHorizonWeightCCA8", "lemmas.AssignedProxyWeightCCA8",
+     "LowAnnularWeightBridge0366", "W96WeightInput", "CodeEnergy", "UniformCounts",
+-    "AnnularUpperShell0366", "AnnularUpperMass0366", "ExpectedTypes", "LateForwardWindow",
+-    "ForwardExpectedTypes", "lemmas.ProxyShellBudgetC022", "lemmas.WeightedFiberCauchyC022",
+-    "lemmas.WeightedMixedDegreeC022", "lemmas.WeightedSidonBridgeC022",
+-    "lemmas.AssignedHorizonMassCCA8", "lemmas.WeightedSumsetLowerC022",
+-    "lemmas.AssignedHorizonConcentrationCCA8", "lemmas.WeightedSidonCollisionC022",
+-    "lemmas.CloseScaleBudgetC022", "lemmas.ShortGapBudgetC022", "lemmas.SeparatedMixingC022",
+-    "lemmas.SeparatedHorizonCountC022", "lemmas.ProfileHorizonBridgeC022",
+-    "LowAnnulus", "LateAnnularCriterion", "ExpectedTypes026b"]
+-COUNTS = {"expected_dependency_modules": 10, "expected_extension_dependency_modules": 13,
+-          "expected_target_modules": 31, "expected_generated_public_reports": 239,
+-          "expected_original_compile_reports": 66, "expected_setup_and_proof_command_count": 97,
+-          "expected_independent_expanded_contracts": 10, "expected_native_object_and_companion_count": 45}
+-CONTRACTS = {"ExpectedTypes": "da9eece5b13a584417b838b095becb6319f29d1c8b1972ebeb8f61f1e0e51f59",
+-             "ForwardExpectedTypes": "ddcf23a41fde28418e85d23706e3358d9641b5637a8c1f8e574b3b70a67a2ba1",
+-             "ExpectedTypes026b": "42688789f9df48685133e9a220cb5d5bc4db8148ec63858429ef3ed6ffbfb0bf"}
++    "lemmas.E1191Session026b.FixedWidthLowerMass", "ExpectedTypesFixedWidth026b"]
++COUNTS = {"expected_dependency_modules": 10, "expected_target_modules": 12,
++          "expected_generated_public_reports": 104, "expected_original_compile_reports": 18,
++          "expected_setup_and_proof_command_count": 40, "expected_independent_expanded_contracts": 2,
++          "expected_native_object_and_companion_count": 26}
++CONTRACTS = {"ExpectedTypesFixedWidth026b":
++             "ac562a439d3a3f5c49087a9655caab183be2646de0606188870b118b62a0c725"}
+ CONTROLS = ["source-bindings.json", "accepted-source-bindings.json", "dependency-provenance.json",
+-            "extension-dependencies.json", "source_inventory.py", "check.py", "prepared-workflow.yml"]
++            "source_inventory.py", "check.py", "prepared-workflow.yml"]
+ EXECUTABLES = {"lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+                "leanchecker": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0",
+                "lake": "60330ab6f07dce20f3fa9ebb08e8b984ea9549eac172afeb15d9d2227060e2b3"}
+@@ -189,7 +181,7 @@
+ class Audit:
+     def __init__(self, args):
+         self.a = args
+-        self.report = {"schema": "e1191-026b-independent-artifact-authentication-v1", "session_id": SESSION,
++        self.report = {"schema": "e1191-fixed-width-026b-independent-artifact-authentication-v1", "session_id": SESSION,
+                        "reviewed_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+                        "source_commit": args.commit, "status": "IN_PROGRESS", "completed_checks": [],
+                        "registered_H2_proved": False, "root_proved": False, "stock_verdict": None,
+@@ -212,26 +204,25 @@
+         self.controls = {name: self.git(self.a.commit, REL + name) for name in CONTROLS}
+         m = self.manifest = unique_json(self.controls["source-bindings.json"])
+         need(sha(self.controls["source-bindings.json"]) == self.a.manifest_sha256, "reviewed manifest digest")
+-        need([r["module"] for r in m["sources"]] == MODULES, "exact 31-module order")
++        need([r["module"] for r in m["sources"]] == MODULES, "exact 12-module order")
+         need(all(m.get(k) == v for k, v in COUNTS.items()), "gate counts")
+         for key in ["registered_H2_proved", "root_proved"]:
+             need(m[key] is False, "research scope: " + key)
+         need(m["stock_verdict"] is None and m["baseline_commit"] == BASE and
+-             m["extension_snapshot_commit"] == EXTENSION and m["lean_commit"] == LEAN and
++             m["new_claim_commit"] == CLAIM and m["lean_commit"] == LEAN and
+              m["formal_conjectures_commit"] == FC and m["mathlib_commit"] == MATHLIB and
+              m["executable_sha256"] == EXECUTABLES, "fixed source/runtime pins")
+         for name, key in [("check.py", "driver_sha256"), ("source_inventory.py", "source_inventory_sha256"),
+                           ("dependency-provenance.json", "dependency_provenance_sha256"),
+-                          ("extension-dependencies.json", "extension_dependencies_sha256"),
+                           ("prepared-workflow.yml", "workflow_sha256")]:
+             need(sha(self.controls[name]) == m[key], "bound control: " + name)
+         need(self.controls["prepared-workflow.yml"] == self.git(self.a.commit, WORKFLOW), "active workflow bytes")
+         accepted = unique_json(self.controls["accepted-source-bindings.json"])
+         need(sha(self.controls["accepted-source-bindings.json"]) ==
+              "522cf2af4848a40a2eb083050c28c7cf4ce8a3da1e95f200dd758634738506c4", "accepted 15-module manifest")
+-        need(m["sources"][:15] == accepted["sources"] and
+-             {n: m["audit_names"][n] for n in MODULES[:15]} == accepted["audit_names"], "unchanged accepted closure")
+-        need(m["sources"][15:28] == unique_json(self.controls["extension-dependencies.json"])["sources"], "legacy extension rows")
++        need(m["sources"][:10] == accepted["sources"][:10] and
++             {n: m["audit_names"][n] for n in MODULES[:10]} ==
++             {n: accepted["audit_names"][n] for n in MODULES[:10]}, "unchanged first ten accepted dependency rows")
+         self.sources, seen, bindings = {}, set(), []
+         for row in m["sources"]:
+             name = row["module"]
+@@ -254,9 +245,9 @@
+             need(public == m["audit_names"][name], "complete public names: " + name)
+             self.sources[name] = raw; seen.add(name)
+             bindings.append({"module": name, "path": row["candidate_path"], "bytes": len(raw), "sha256": sha(raw), "git_blob": git_blob(raw)})
+-        need(sum(len(v) for v in m["audit_names"].values()) == 239 and
+-             sum(len(r["inventory"]["original_prints"]) for r in m["sources"]) == 66 and
+-             sum(len(m["audit_names"][n]) for n in CONTRACTS) == 10, "report and literal contract totals")
++        need(sum(len(v) for v in m["audit_names"].values()) == 104 and
++             sum(len(r["inventory"]["original_prints"]) for r in m["sources"]) == 18 and
++             sum(len(m["audit_names"][n]) for n in CONTRACTS) == 2, "report and literal contract totals")
+         self.done("committed_source_bindings", bindings)
+         self.done("control_hashes", {name: sha(raw) for name, raw in self.controls.items()})
+ 
+@@ -275,7 +266,7 @@
+         need(artifacts["total_count"] == len(artifacts["artifacts"]) == 1, "one source-bound artifact")
+         a = artifacts["artifacts"][0]
+         need(a["workflow_run"]["id"] == run["id"] and a["workflow_run"]["head_sha"] == self.a.commit and
+-             a["name"] == f"e1191-late-annular-026b-{run['id']}-{self.a.attempt}" and a["expired"] is False,
++             a["name"] == f"e1191-fixed-width-026b-{run['id']}-{self.a.attempt}" and a["expired"] is False,
+              "artifact provenance/name")
+         self.success = run["conclusion"] == job["conclusion"] == "success"
+         if self.success:
+@@ -310,7 +301,7 @@
+         m, auth = self.manifest, self.j("source-authentication.json")
+         self.auth = auth
+         need(auth["harness_commit"] == self.a.commit and auth["baseline_commit"] == BASE and
+-             auth["extension_snapshot_commit"] == EXTENSION and auth["audit_names"] == m["audit_names"] and
++             auth["ownership_claim_commit"] == CLAIM and auth["audit_names"] == m["audit_names"] and
+              auth["accepted_baseline"] == m["accepted_baseline"], "source receipt bindings")
+         for akey, mkey in [("driver_sha256", "driver_sha256"), ("inventory_sha256", "source_inventory_sha256"),
+                            ("workflow_sha256", "workflow_sha256")]:
+@@ -363,10 +354,10 @@
+         cmds = self.cmds = self.j("commands.json")
+         names = ["runtime-download", "runtime-extract", "runtime-version", "mathlib-cache"]
+         names += [m.replace(".", "_") + s for m in MODULES for s in ["-compile", "-axioms", "-kernel"]]
+-        need([c["name"] for c in cmds] == names[:len(cmds)] and len(cmds) <= 97, "actual command prefix/order")
++        need([c["name"] for c in cmds] == names[:len(cmds)] and len(cmds) <= 40, "actual command prefix/order")
+         need(all(c["exit_code"] == 0 for c in cmds[:-1]), "commands after a failed command")
+         root = "/home/runner/work/math-work/math-work"
+-        runtime = "/home/runner/work/_temp/e1191-late-annular-026b-runtime"
++        runtime = "/home/runner/work/_temp/e1191-fixed-width-026b-runtime"
+         archive = runtime + "/lean-4.33.1-linux.tar.zst"
+         setups = [["curl", "--fail", "--location", "--retry", "3", "--output", archive,
+                    "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst"],
+@@ -449,7 +440,7 @@
+         need(j("runtime-executables.json") == pins["executables"] and set(pins["executables"]) == set(EXECUTABLES), "same observed runtime binaries")
+         for name, value in pins["executables"].items():
+             need(value["sha256"] == EXECUTABLES[name] and value["bytes"] > 0 and
+-                 value["path"].endswith("/e1191-late-annular-026b-runtime/lean-4.33.1-linux/bin/" + name), "recorded executable pin")
++                 value["path"].endswith("/e1191-fixed-width-026b-runtime/lean-4.33.1-linux/bin/" + name), "recorded executable pin")
+         need(j("runtime-archive.json") == {"bytes": m["lean_archive_bytes"], "sha256": m["lean_archive_sha256"]}, "runtime release archive record")
+         need(z.read("lean-toolchain").decode().strip() == "leanprover/lean4:v4.33.1" and
+              LEAN in pins["lean_version"] and "4.33.1" in pins["lean_version"] and
+@@ -460,7 +451,7 @@
+     def gates(self, z):
+         results = self.j("module-results.json")
+         rows = results["modules"]
+-        need([r["module"] for r in rows] == MODULES[:len(rows)] and len(rows) <= 31, "completed module prefix")
++        need([r["module"] for r in rows] == MODULES[:len(rows)] and len(rows) <= 12, "completed module prefix")
+         need(results["registered_H2_proved"] is False and results["stock_verdict"] is None, "result scope")
+         reports, accepted_objects, completed = [], set(), []
+         commands = {c["name"]: c for c in self.cmds}
+@@ -506,16 +497,16 @@
+         self.done("actual_native_objects", native_rows)
+         self.done("native_header_reference", HEADER_SOURCE)
+         if self.success:
+-            need(len(rows) == 31 and len(self.cmds) == 97 and all(c["exit_code"] == 0 for c in self.cmds) and
+-                 len(reports) == 305 and len(native_rows) == 45, "complete native dimensions")
++            need(len(rows) == 12 and len(self.cmds) == 40 and all(c["exit_code"] == 0 for c in self.cmds) and
++                 len(reports) == 122 and len(native_rows) == 26, "complete native dimensions")
+             need(results["status"] == "ACCEPTED_RESEARCH" and results["root_proved"] is False and
+                  results["source_authentication_sha256"] == sha(z.read("source-authentication.json")) and
+                  results["runtime_pins_sha256"] == sha(z.read("runtime-pins.json")) and
+-                 results["successful_setup_and_proof_commands"] == 97 and "failure.json" not in self.names, "complete result bindings")
++                 results["successful_setup_and_proof_commands"] == 40 and "failure.json" not in self.names, "complete result bindings")
+             expected = self.expected_base | {"commands.json", "module-results.json", "runtime-archive.json",
+                 "runtime-executables.json", "runtime-pins.json", "lake-manifest.json", "lean-toolchain"} | accepted_objects
+             expected |= {c["name"] + "." + suffix for c in self.cmds for suffix in ["stdout", "stderr", "resources"]}
+-            need(set(self.names) == expected and len(self.names) == 421, "exact complete ZIP inventory")
++            need(set(self.names) == expected and len(self.names) == 192, "exact complete ZIP inventory")
+             self.report["status"] = "AUTHENTICATED_COMPLETE_RESEARCH_GATE"
+         else:
+             need("failure.json" in self.names, "failure receipt must preserve failed gate")
+@@ -547,6 +538,8 @@
+     parser.add_argument("--attempt", type=int, default=1)
+     parser.add_argument("--manifest-sha256", default=MANIFEST_SHA)
+     parser.add_argument("--preflight", action="store_true")
++    parser.add_argument("--require-pass", action="store_true",
++                        help="Return failure unless the complete native gate is authenticated; retain every receipt.")
+     args = parser.parse_args()
+     need(args.preflight or args.packet is not None and args.run_id is not None, "packet/run-id required")
+     need(not args.output.exists(), "refusing to overwrite a prior authentication receipt")
+@@ -561,7 +554,8 @@
+         stream.write("\n")
+     print(json.dumps({"status": audit.report["status"], "output": str(args.output),
+                       "sha256": sha(args.output.read_bytes()), "error": audit.report.get("error")}))
+-    return 1 if audit.report["status"] == "REJECTED_OR_INCOMPLETE_EVIDENCE" else 0
++    return 1 if (audit.report["status"] == "REJECTED_OR_INCOMPLETE_EVIDENCE" or
++                 args.require_pass and audit.report["status"] != "AUTHENTICATED_COMPLETE_RESEARCH_GATE") else 0
+ 
+ 
+ if __name__ == "__main__":

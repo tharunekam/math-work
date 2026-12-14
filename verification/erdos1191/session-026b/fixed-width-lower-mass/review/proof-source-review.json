@@ -1,0 +1,323 @@
+{
+  "schema": "e1191-fixed-width-independent-proof-source-review-v1",
+  "status": "SOURCE_AND_MATHEMATICAL_REVIEW_PASS_NATIVE_GATE_REQUIRED",
+  "utc": "2026-12-14T11:39:29.243215+00:00",
+  "session_id": "sess-20261214-0607-026b",
+  "scope": "fixed_width_low_annular_lower_mass_026b",
+  "claim_commit": "521460f935db30a6334e84364af75f96de42f757",
+  "candidate": {
+    "path": "/workspace/scratch/448e01ac7b0a/e1191-026b/fixed-width/source/FixedWidthLowerMass.lean",
+    "bytes": 11411,
+    "sha256": "6cd37df81488b7af270883e1882bdbbc316ea421c44d7ec0d298b4f8dbd99bd8",
+    "git_blob": "36378eaafb81b55e1b3c510dee2bffcf5827a9bb"
+  },
+  "independent_contract": {
+    "path": "/workspace/scratch/448e01ac7b0a/e1191-026b/fixed-width/review/ExpectedTypesFixedWidth026b.lean",
+    "bytes": 2247,
+    "sha256": "ac562a439d3a3f5c49087a9655caab183be2646de0606188870b118b62a0c725",
+    "git_blob": "93dbcf51a67f7df94dbd83e5bcf85dddec829ed8"
+  },
+  "checks_passed": 40,
+  "checks": [
+    {
+      "label": "frozen candidate bytes/hash/blob",
+      "passed": true
+    },
+    {
+      "label": "previously independent contracts remain unchanged",
+      "passed": true
+    },
+    {
+      "label": "low_annular_proxy_mass_from_upper_mean public declaration exists",
+      "passed": true
+    },
+    {
+      "label": "low_annular_proxy_mass_from_upper_mean all public binders and conclusion byte-match claim",
+      "passed": true
+    },
+    {
+      "label": "low_annular_proxy_mass_from_upper_mean matches independently frozen literal contract",
+      "passed": true
+    },
+    {
+      "label": "low_annular_proxy_mass_fixed_width public declaration exists",
+      "passed": true
+    },
+    {
+      "label": "low_annular_proxy_mass_fixed_width all public binders and conclusion byte-match claim",
+      "passed": true
+    },
+    {
+      "label": "low_annular_proxy_mass_fixed_width matches independently frozen literal contract",
+      "passed": true
+    },
+    {
+      "label": "exact two public theorems",
+      "passed": true
+    },
+    {
+      "label": "exact five private proof helpers",
+      "passed": true
+    },
+    {
+      "label": "exact declared original dependencies",
+      "passed": true
+    },
+    {
+      "label": "only auto-implicit disabling options",
+      "passed": true
+    },
+    {
+      "label": "no unfinished proof or escape declaration/tactic",
+      "passed": true
+    },
+    {
+      "label": "no hidden target definitions/variables/instances",
+      "passed": true
+    },
+    {
+      "label": "exact coefficient arithmetic",
+      "passed": true
+    },
+    {
+      "label": "original dependency bytes/hash/blob lemmas/LowAnnularProxyMass0366.lean",
+      "passed": true
+    },
+    {
+      "label": "original dependency bytes/hash/blob lemmas/LowAnnularWeightBridge0366.lean",
+      "passed": true
+    },
+    {
+      "label": "original dependency bytes/hash/blob verification/erdos1191/numerical-assembly/session-0366/deps/UniformCounts.lean",
+      "passed": true
+    },
+    {
+      "label": "native read-only original tree check exit0",
+      "passed": true
+    },
+    {
+      "label": "exact original commit/path/blob lemmas/LowAnnularProxyMass0366.lean",
+      "passed": true
+    },
+    {
+      "label": "exact original commit/path/blob lemmas/LowAnnularWeightBridge0366.lean",
+      "passed": true
+    },
+    {
+      "label": "exact original commit/path/blob verification/erdos1191/numerical-assembly/session-0366/deps/UniformCounts.lean",
+      "passed": true
+    },
+    {
+      "label": "inherited private declaration/proof byte-identical finite_minimum_square",
+      "passed": true
+    },
+    {
+      "label": "inherited private declaration/proof byte-identical two_pow_square",
+      "passed": true
+    },
+    {
+      "label": "inherited private declaration/proof byte-identical scaled_count_lower",
+      "passed": true
+    },
+    {
+      "label": "original exact excluded-prefix bridge retained",
+      "passed": true
+    },
+    {
+      "label": "original critical upper count coefficient retained",
+      "passed": true
+    },
+    {
+      "label": "candidate invokes exact original upper-mean interface",
+      "passed": true
+    },
+    {
+      "label": "candidate retains exact actual correction rather than coarse bridge",
+      "passed": true
+    },
+    {
+      "label": "original dependency closure in topological order EndpointTriangle",
+      "passed": true
+    },
+    {
+      "label": "original dependency closure in topological order DyadicMass",
+      "passed": true
+    },
+    {
+      "label": "original dependency closure in topological order EndpointScale",
+      "passed": true
+    },
+    {
+      "label": "original dependency closure in topological order lemmas.EndpointGapInvolution3727",
+      "passed": true
+    },
+    {
+      "label": "original dependency closure in topological order lemmas.AssignedHorizonWeightCCA8",
+      "passed": true
+    },
+    {
+      "label": "original dependency closure in topological order lemmas.AssignedProxyWeightCCA8",
+      "passed": true
+    },
+    {
+      "label": "original dependency closure in topological order LowAnnularWeightBridge0366",
+      "passed": true
+    },
+    {
+      "label": "original dependency closure in topological order W96WeightInput",
+      "passed": true
+    },
+    {
+      "label": "original dependency closure in topological order CodeEnergy",
+      "passed": true
+    },
+    {
+      "label": "original dependency closure in topological order UniformCounts",
+      "passed": true
+    },
+    {
+      "label": "full import closure includes all three non-Mathlib dependencies",
+      "passed": true
+    }
+  ],
+  "mathematical_review": [
+    {
+      "topic": "Prefix lower bound",
+      "reason": "Inherited scaled_count_lower gives X<=C*f(t)^2 on every t in Ico i j, with C=4168*m^2*j and X=4^K. Inherited finite_minimum_square and card_Ico yield (j-i)^2*X<=C*S^2. late and i<=t supply t>=J without strengthening the public lower mean."
+    },
+    {
+      "topic": "Exact correction",
+      "reason": "The original annular_prefix_le_proxy gives S<=2*W+E with E=2^(K-i)*count(b,i). No prescribed mass or new count profile is assumed."
+    },
+    {
+      "topic": "Upper scaling",
+      "reason": "critical_upper gives i*count(b,i)^2<=A*4^i. Multiplying by4^(K-i), using i<=j<=K and (2^(K-i))^2=4^(K-i), gives i*E^2<=A*4^K. A is exactly1067008*m^2*M^2+1."
+    },
+    {
+      "topic": "Absorption zero cases",
+      "reason": "n=0 gives zero left-hand side directly. Otherwise n>0 and X>0 force C>0 from the prefix bound. i>0 follows from late. Positive m is not a public or hidden premise."
+    },
+    {
+      "topic": "Absorption contradiction",
+      "reason": "If E>2*W, then (2*W+E)^2<4*E^2. Multiplication by C*i is strict because C,i>0. Conversely upper and4*C*A<=n^2*i imply C*i*(2*E)^2<=n^2*i*X<=C*i*(2*W+E)^2, contradicting that strict inequality. Thus E<=2*W and the prefix bound is at most16*C*W^2."
+    },
+    {
+      "topic": "General constants",
+      "reason": "4*C*A=16672*m^2*A*j and16*C=66688*m^2*j exactly, matching the unmodified claimed width premise and conclusion."
+    },
+    {
+      "topic": "Fixed width",
+      "reason": "For j=i+w and w<=i, j<=2*i. The fixed premise33344*m^2*A<=w^2 therefore implies16672*m^2*A*j<=w^2*i. Natural subtraction i+w-i=w is exact, yielding the second claimed conclusion."
+    },
+    {
+      "topic": "Boundary and scope",
+      "reason": "The proof does not assume positive m or a desired proxy-mass bound; zero-width and degenerate coefficient cases are handled internally. The fixed width is independent of i for fixed m,M. No assertion resolves the separate isolation/close-pair obstruction or proves the registered root."
+    }
+  ],
+  "original_source_bindings": [
+    {
+      "path": "lemmas/LowAnnularProxyMass0366.lean",
+      "source_commit": "3947e3a8482b717a8cba7cd2cfc99e66a7d31364",
+      "local_path": "LowAnnularProxyMass0366.lean",
+      "bytes": 8491,
+      "sha256": "cb8a5617aafce3f8f95593492024173bdc60f7a2c8ca24e51bf879ace8a448df",
+      "git_blob": "d9cf30d9a11a2d69060a88cfb3e4fc58316601f6",
+      "read_method": "Native immutable git show, GIT_NO_LAZY_FETCH=1"
+    },
+    {
+      "path": "lemmas/LowAnnularWeightBridge0366.lean",
+      "source_commit": "3947e3a8482b717a8cba7cd2cfc99e66a7d31364",
+      "local_path": "LowAnnularWeightBridge0366.lean",
+      "bytes": 8076,
+      "sha256": "8a5b7a3cf387c606d8b50714e119f2af43cb16579a79af26448c11d26db71330",
+      "git_blob": "4034047488c4722b1dd079f9d79d083f3c88160f",
+      "read_method": "Native immutable git show, GIT_NO_LAZY_FETCH=1"
+    },
+    {
+      "path": "verification/erdos1191/numerical-assembly/session-0366/deps/UniformCounts.lean",
+      "source_commit": "3947e3a8482b717a8cba7cd2cfc99e66a7d31364",
+      "local_path": "UniformCounts.lean",
+      "bytes": 5499,
+      "sha256": "99a8af160d6274b6e82266ad5e029f02aae97559b178cf5778862e6105a2c38d",
+      "git_blob": "10752232d95eedaa4e63abc858f74d49d60f8822",
+      "read_method": "Native immutable git show, GIT_NO_LAZY_FETCH=1"
+    }
+  ],
+  "inherited_private_blocks": [
+    {
+      "name": "finite_minimum_square",
+      "bytes": 838,
+      "sha256": "4e719f47a812d243c4dd79431477b343126c01d95df6c87ea73171059bf93052",
+      "git_blob": "e8f9b423ed136da415b467d78db5ca267103b53a"
+    },
+    {
+      "name": "two_pow_square",
+      "bytes": 249,
+      "sha256": "ca84a778105afaa6b40045302825e1cb801e5e77064eb3e08b3cccf8cd7050a3",
+      "git_blob": "f1568f261c1f267f222c014fd0a68de46edc31fe"
+    },
+    {
+      "name": "scaled_count_lower",
+      "bytes": 1413,
+      "sha256": "4e8e45787e1a3b85ff2a3a9f2b5f16967d92d48e31b9d5687b03b0bd42ced7c7",
+      "git_blob": "66f4203fcde8738fb77b83714731a8c7b5087036"
+    }
+  ],
+  "required_original_dependency_modules": [
+    "EndpointTriangle",
+    "DyadicMass",
+    "EndpointScale",
+    "lemmas.EndpointGapInvolution3727",
+    "lemmas.AssignedHorizonWeightCCA8",
+    "lemmas.AssignedProxyWeightCCA8",
+    "LowAnnularWeightBridge0366",
+    "W96WeightInput",
+    "CodeEnergy",
+    "UniformCounts"
+  ],
+  "original_tree": {
+    "argv": [
+      "git",
+      "--no-replace-objects",
+      "-C",
+      "/workspace/scratch/448e01ac7b0a/math-work",
+      "ls-tree",
+      "-r",
+      "-z",
+      "3947e3a8482b717a8cba7cd2cfc99e66a7d31364",
+      "--",
+      "lemmas/LowAnnularProxyMass0366.lean",
+      "lemmas/LowAnnularWeightBridge0366.lean",
+      "verification/erdos1191/numerical-assembly/session-0366/deps/UniformCounts.lean"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "bytes": 313,
+      "sha256": "b2052d207507887875caea52d75c327a8ef0fb47a102b90910d6cb3e03943f35",
+      "git_blob": "224514b6d83474ef9dd509b56d9f7fa35abdefda"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  },
+  "review_script": {
+    "bytes": 8783,
+    "sha256": "65294495678ed2c47366acd517b8faf1428f9452ff9c896a39b4e74ae5e6892c",
+    "git_blob": "1b25aea7080807b362a86facfc44e6e2017446a3"
+  },
+  "blocking_findings": [],
+  "lean_executed": false,
+  "proof_accepted": false,
+  "remote_mutations": false,
+  "remaining_required_gates": [
+    "Compile original ten-module dependency closure plus exact candidate and independent expected-types module on pinned Lean/Mathlib.",
+    "Audit named original/candidate/contract declarations for only standard axioms.",
+    "Perform genuine native kernel replay with exact source/object/command binding and preserve any failed prefix."
+  ],
+  "limitations": [
+    "This is independent source and mathematical reasoning review; Lean elaboration and kernel acceptance have not occurred here.",
+    "The exact two finite helper propositions are reviewed. Original root/H2, diagonal/isolation, and close-pair correlation remain outside this scope."
+  ]
+}
