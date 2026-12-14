@@ -1,0 +1,11 @@
+# Hosted exact row643/646 canonical continuation
+
+Session `sess-20261214-0603-7a76`. The local executor went offline after complete strict development compilation. Its partial row643 canonical run has no observed terminal verdict; row646 canonical was never launched locally. This is a new hosted run on the same frozen proof sources.
+
+The reviewed workflow runs row643 then row646, using the unchanged canonical verifier and exact source manifests. It recovers the pinned runtime manifest and verifier from the authenticated row607 archive, checks the complete official Lean4.33.1 release digest, extracts only the3811 pinned runtime entries, and checks every source byte/Git blob. No Mathlib import is required. Both independent literal contracts retain the original statements. The gates contain26/29 modules,43/45 named axiom reports and55/61 total commands.
+
+Proof limits remain `--trust=0 -j1 -DElab.async=false -DwarningAsError=true -M3500`,300seconds per compile/replay,3500MiB sampled process-group RSS. Each module receives a separate native `leanchecker --verbose` replay; this is not a transitive `--fresh` claim. The controller has a7200second outer cap per row and fails on timeout, preserves receipts and cleans up all captured descendant groups. It proceeds to the second row only when no surviving failed child is recorded.
+
+The public Lean release download receives no credential. The token is confined to the receipt-publisher step and is absent from recorded proof environments. Complete source snapshots, generated objects, raw command/stdout/stderr/resource logs, runtime/source manifests and exact verifier are retained in the lossless archive, with raw-readable receipt/log copies. Results are uploaded as a90day Actions artifact and committed only under a unique `hosted/runs/run-ID-attempt-N` path. The publisher verifies its hash index, pulls with rebase immediately before each nonforced push, and reads back the exact published subtree. Receipt pushes do not match the workflow control-path filter.
+
+Review accepted the controller only. A row becomes PROVED only after its actual complete canonical result is independently reconciled. No wholeH3, registered-root, stock-checker, upstream submission, merge or leaderboard claim is inferred.

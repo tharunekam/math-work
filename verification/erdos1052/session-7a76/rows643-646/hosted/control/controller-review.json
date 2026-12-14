@@ -1,0 +1,66 @@
+{
+  "session_id": "sess-20261214-0603-7a76",
+  "reviewed_utc": "2026-12-14 07:12:55 UTC",
+  "status": "HOSTED_CONTROLLER_STATIC_REVIEW_ACCEPTED_PROOF_VERDICTS_PENDING",
+  "author": "/root/lean_setup",
+  "reviewers": [
+    "/root",
+    "/root/audit_swarm"
+  ],
+  "files": {
+    "workflow.yml": {
+      "git_blob": "1056dba2c7273c8a605d190dee0b62ed2ee617bb",
+      "sha256": "99aa6af1b07b85f9fae370ecb5dad16d454d1c5caf2328c2636fb9a0fb5e2096"
+    },
+    "bootstrap.py": {
+      "git_blob": "37c79cd5f97eb1cbe8c78ce2701f7e64eaa4cbbb",
+      "sha256": "fd857fbeaa40e37bc6b0c49f944a0dde7146748cea9bf1dc55aa69c27b883c66"
+    },
+    "publish.py": {
+      "git_blob": "07c610bf789c1d6b4154bf2b9e047f4ee75c9e84",
+      "sha256": "7196246aeccdd8c69e1567d49a4257a837d2bbc1d438148be6f2c8f3e5f82152"
+    },
+    "request.json": {
+      "git_blob": "e86a01c4a9730b2425abd8cd368b65fa0dc29ab8",
+      "sha256": "5fb3a39741eb189d2157ea2376e59900cefb5bbcc57ddc8f19070226c44d9b73"
+    },
+    "row643-source-manifest.json": {
+      "git_blob": "f98b10b0cea6507b0a6eb7e29ee400dd369e7d17",
+      "sha256": "07d9e162536e8b80b835454a292d3a017e73da66c76572f863a512ae490921b9"
+    },
+    "row646-source-manifest.json": {
+      "git_blob": "db830197d4b1432e2a766f1cd1df8c94b9246701",
+      "sha256": "8acc0f38ddb0a742920f2085cc439a9c87c1dc9c2fa534559bc2703c230bd6ad"
+    }
+  },
+  "fixed_review_findings": [
+    "Outer timeout now unconditionally fails.",
+    "All observed descendant process groups, including separately sessioned Lean processes, are terminated and checked before another row can run."
+  ],
+  "manifest_closures": {
+    "row643": {
+      "source_commit": "084e604b6df703548e387a6c533425f8db8548c4",
+      "modules": 26,
+      "axiom_reports": 43,
+      "commands": 55
+    },
+    "row646": {
+      "source_commit": "82f1d13c0e815937f1a7f3d7308b62d40ec010a6",
+      "modules": 29,
+      "axiom_reports": 45,
+      "commands": 61
+    }
+  },
+  "resource_limits": {
+    "per_command_seconds": 300,
+    "memory_mib": 3500,
+    "threads": 1,
+    "outer_row_seconds": 7200
+  },
+  "runtime_manifest_sha256": "58c5e235efa0908e5a04b8d14a8cbdfc308ad8fb8f4ef733ac08eee0b91be99a",
+  "unchanged_verifier_sha256": "d682b25a76b18663b2508a4cb075140beb35c8e5d0fb87ce702e6252a02ed044",
+  "publication_scope": "Unique owned hosted/runs/run-ID-attempt-N only; no SWARM_STATE edits by job; every nonforced push preceded by pull --rebase and followed by tree readback.",
+  "review_correction": "Root initially misread a repository metadata key as absent. Both exact manifests contain it; no such defect existed. The added restricted default is harmless.",
+  "local_verdict": "Executor offline; no local execution of these new controllers or fabricated local terminal result.",
+  "proof_verdict": null
+}
