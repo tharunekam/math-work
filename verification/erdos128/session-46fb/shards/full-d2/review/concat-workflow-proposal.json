@@ -1,0 +1,54 @@
+{
+  "schema": "session46fb-source-concatenation-workflow-proposal-v1",
+  "workflow": ".github/workflows/erdos128-d2-session-46fb.yml",
+  "activation_is_root_owned": true,
+  "route_add_action": "concat_source_archive",
+  "job_name": "concat_source_archive",
+  "job": {
+    "needs": "route",
+    "if": "github.repository == 'tharunekam/math-work' && needs.route.outputs.action == 'concat_source_archive'",
+    "runs-on": "ubuntu-24.04",
+    "timeout-minutes": 20,
+    "permissions": {
+      "contents": "write"
+    },
+    "steps": [
+      {
+        "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "with": {
+          "ref": "${{ github.sha }}",
+          "path": "control",
+          "persist-credentials": true,
+          "fetch-depth": 1,
+          "filter": "blob:none",
+          "sparse-checkout": "verification/erdos128/session-46fb"
+        }
+      },
+      {
+        "name": "Authenticate and publish the exact original source archive",
+        "run": "python3 -I control/verification/erdos128/session-46fb/harness/concat_source_archive.py --repository control"
+      },
+      {
+        "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "if": "always()",
+        "with": {
+          "name": "e128-d2-source-transport-${{ github.run_id }}-${{ github.run_attempt }}",
+          "path": "control/verification/erdos128/session-46fb/shards/full-d2/source/full-d2-source.tar.gz\ncontrol/verification/erdos128/session-46fb/shards/full-d2/source/transport/concatenation-*.json",
+          "if-no-files-found": "warn",
+          "retention-days": 30
+        }
+      }
+    ]
+  },
+  "active_json": {
+    "action": "concat_source_archive",
+    "concat_source_archive": {
+      "source_commit": "2b1fa3ebed12d9c4962a21cf89d2b70be5c9c50b"
+    }
+  },
+  "notes": [
+    "Add only this action to the existing route allowlist and this one job to the existing support workflow; leave all existing jobs byte-identical.",
+    "The actual full-d2 workflow must remain absent until full plan/request review; this is transport only.",
+    "Commit helper and exact proposed active.json atomically with support-workflow routing after review. No archive bytes are regenerated."
+  ]
+}

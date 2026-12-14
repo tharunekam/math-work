@@ -92,7 +92,7 @@
         {
           "id": "route",
           "name": "Read the owned exact action",
-          "run": "python3 -I - <<'PY'\nfrom pathlib import Path\nimport json,os\np=Path('control/verification/erdos128/session-46fb/harness/active.json')\na=json.loads(p.read_text()).get('action','verify')\nassert a in {'verify','archive_search','freeze','inspect'}\nwith open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('action='+a+'\\n')\nprint(a)\nPY"
+          "run": "python3 -I - <<'PY'\nfrom pathlib import Path\nimport json,os\np=Path('control/verification/erdos128/session-46fb/harness/active.json')\na=json.loads(p.read_text()).get('action','verify')\nassert a in {'verify','archive_search','freeze','inspect','concat_source_archive'}\nwith open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('action='+a+'\\n')\nprint(a)\nPY"
         }
       ]
     },
@@ -214,6 +214,42 @@
           "with": {
             "name": "e128-d2-inspect-${{ github.run_id }}",
             "path": "control/verification/erdos128/session-46fb/checks/",
+            "if-no-files-found": "warn",
+            "retention-days": 30
+          }
+        }
+      ]
+    },
+    "concat_source_archive": {
+      "needs": "route",
+      "if": "github.repository == 'tharunekam/math-work' && needs.route.outputs.action == 'concat_source_archive'",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 20,
+      "permissions": {
+        "contents": "write"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "${{ github.sha }}",
+            "path": "control",
+            "persist-credentials": true,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos128/session-46fb"
+          }
+        },
+        {
+          "name": "Authenticate and publish the exact original source archive",
+          "run": "python3 -I control/verification/erdos128/session-46fb/harness/concat_source_archive.py --repository control"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "e128-d2-source-transport-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "control/verification/erdos128/session-46fb/shards/full-d2/source/full-d2-source.tar.gz\ncontrol/verification/erdos128/session-46fb/shards/full-d2/source/transport/concatenation-*.json",
             "if-no-files-found": "warn",
             "retention-days": 30
           }
