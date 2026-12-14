@@ -1,0 +1,8 @@
+# Review (same-worker, not external)
+
+- Checked the two cases exhaust all colorings of the nonzero inner disk for large T. In the monochromatic case the opposite pin necessarily has s>=R, which makes the shell endpoints uniformly positive. The common integer denominator of the finite net is essential: without equal multiplier norms, the counting injection into attained labels would not follow.
+- The displayed triangle-inequality budget is conservative; s+R/4<= (C+r)T and its angular error term is at most rT/16. The target x is strictly within the inner radius and the origin exception costs at most one norm label.
+- The earlier path lemma is used only for split-only L strictly below the indicated cutoff. A zero bypass cannot reach outside the full core at this cutoff. The split-only counting assertion was checked against the earlier decomposition proof; no uniform angular norm count is assumed.
+- Finite outputs were read back and independently replayed; actual palette equality and both residue injections checked for every case. All integer operations here are within exact JS Number range (coordinate sizes at most O(sqrt(1729))). The separate replay uses Eisenstein differences; the original direct replay uses doubled Cartesian coordinates. Same worker and same JS runtime; not independent human/agent review.
+- Earlier 1229-declaration checker compiled with only standard axioms, but the actual logs contain one linter warning. Receipt and actual reports archived; repair required. New Lean scalar interfaces and concrete seed are research-only until checked.
+- Fixed geometry hypothesis and full core coverage are essential; this result does not solve Erdos661. No official root checker or submission.
