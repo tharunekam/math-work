@@ -105,8 +105,8 @@ theorem registered_slice :
           (∏ m ∈ (({3, 7, 31, 127} : Finset ℕ).filter
               (fun m => m ≠ 3 ∧ m ∉ T)),
             ((m : ℚ) + 1) / ((m : ℚ) - 1)) * ((3 : ℚ) / 2) := by
-    convert window using 1 <;>
-      norm_num [DonorThreeFirst7759.three_donor_valuation]
+    convert window using 1
+    norm_num [DonorThreeFirst7759.three_donor_valuation]
   have k₀_eq : k₀ = 4 := three_two_window_forces_four k₀ T small simplified_window
   have k_ge_four : 4 ≤ k := by
     by_contra! hsmall
