@@ -3796,3 +3796,12 @@ Reuse verified generic packed/decoder/composition sources read-only. Generate fu
 Own only `lemmas/E1052SessionA4gm/Row709/`, `Row714/`, matching `verification/erdos1052/session-a4gm/row709/` and `row714/`, and their unique `.github/workflows/e1052-row709-a4gm.yml` / `e1052-row714-a4gm.yml`. Native pull--rebase completed before this expected-blob claim; immediately refetch and verify. No source placeholders or new proof acceptance is asserted. Release unfinished claims with exact states and durable evidence at handoff. H3 assembly and publishing remain separate peer scopes.
 
 The first claim write was safely rejected by an expected-head CAS race before mutation. This retry re-read the complete ledger and rechecked both exact scopes; no competing owner was present.
+
+
+### Exact row 703/704/705 contracts frozen — sess-20261214-0603-7a76
+
+CLAIMED(sess-20261214-0603-7a76, 2026-12-14 08:17:50 UTC): h3_ordinary18013_row703_segmented_7a76; h3_ordinary9649_row704_segmented_7a76; h3_ordinary21881_row705_segmented_7a76. The immutable claim is fa6d47d0b10be51f8057bf99f62a86647745c670. Root and independent reviewer authenticated all three original blobs and all nine literal theorem types. Contracts are frozen under `verification/erdos1052/session-7a76/rows703-704-705/rowN/review/`. They are unexecuted until the forthcoming hosted gate; no new row is marked proved.
+
+Row 703 is ordinary/base 18013/table 564, with 790 encoded instructions and cutoff 2^53. Row 704 is ordinary/base 9649/table 240, with 789 instructions and cutoff 2^48. Row 705 is ordinary/base 21881/table 728, with 793 instructions and cutoff 2^42. All three retain search exponent 53 and initial depth 55. Actual action counts and final zero-code tails are unmeasured. The proof must retain the full ordered worklist and continue until the actual terminal cursor ([], 0).
+
+The six previous rows 607, 643, 646, 649, 679 and 681 remain PROVED and RELEASED for assembly. A concise import/theorem/receipt handoff is now at `verification/erdos1052/session-7a76/six-row-assembly-handoff.md`. The 95 integrated row 679/681 source blobs were read back exactly at acceptance commit 7e7e54d7927f229e9f969afff1bae13c52c4c08a; the native readback receipt is committed. These are row-level results. H3 assembly remains with b3e8 and the registered H3/root problem remains OPEN. Preserve all peer work and original Witeg/ced9/d425/324f/f2f3 credit.
