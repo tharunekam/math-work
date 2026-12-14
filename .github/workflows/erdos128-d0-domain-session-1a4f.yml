@@ -1,0 +1,89 @@
+{
+  "name": "E128 D0 exact conditional domain bridge",
+  "on": {
+    "push": {
+      "branches": [
+        "swarm/problem-Erdos128.erdos_128"
+      ],
+      "paths": [
+        ".github/workflows/erdos128-d0-domain-session-1a4f.yml",
+        "verification/erdos128/session-1a4f/verification/domain-hosted/request.json",
+        "verification/erdos128/session-1a4f/verification/domain-hosted/run_domain.py",
+        "verification/erdos128/session-1a4f/verification/domain-hosted/expected.lean"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "e128-d0-domain-1a4f-${{ github.sha }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "domain": {
+      "if": "${{ true }}",
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 120,
+      "steps": [
+        {
+          "name": "Checkout reviewed inactive control files",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos128/session-1a4f/verification/domain-hosted/\n.github/workflows"
+          }
+        },
+        {
+          "name": "Checkout immutable original-interface and checker closure",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "source",
+            "ref": "b4c6858912d6acb5a76b10eb8bf22b7b0e65aa8c",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout": "lemmas/E128Session1a4f\nverification/erdos128/session-1a4f"
+          }
+        },
+        {
+          "name": "Check Python syntax before environment installation",
+          "run": "python3 -I -m py_compile control/verification/erdos128/session-1a4f/verification/domain-hosted/run_domain.py source/verification/erdos128/session-1a4f/verification/hosted/prepare.py source/verification/erdos128/session-1a4f/verification/hosted/common.py source/verification/erdos128/session-1a4f/verification/generic/check.py source/verification/erdos128/session-1a4f/verification/numeric/run.py source/verification/erdos128/session-1a4f/verification/domain/extract_original.py"
+        },
+        {
+          "name": "Authenticate frozen source bytes and unchanged original declarations",
+          "run": "python3 -I control/verification/erdos128/session-1a4f/verification/domain-hosted/run_domain.py --repository source --request control/verification/erdos128/session-1a4f/verification/domain-hosted/request.json --request-sha256 c102897c1d23344facb643dc46d871129c309eade483f2541660d326ec11d603 --validate-only --output \"$GITHUB_WORKSPACE/domain-preflight\""
+        },
+        {
+          "name": "Prepare exact Lean 4.33.1 and pinned Mathlib packages",
+          "run": "python3 -I source/verification/erdos128/session-1a4f/verification/hosted/prepare.py --bootstrap --toolchain-dir \"$RUNNER_TEMP/e1281a4f-domain-toolchain\" --formal-dir \"$RUNNER_TEMP/e1281a4f-domain-formal\" --output \"$GITHUB_WORKSPACE/domain-environment\""
+        },
+        {
+          "name": "Sequential generic and domain strict compilation, fresh kernels, literal contracts and named checks",
+          "run": "python3 -I control/verification/erdos128/session-1a4f/verification/domain-hosted/run_domain.py --repository source --request control/verification/erdos128/session-1a4f/verification/domain-hosted/request.json --request-sha256 c102897c1d23344facb643dc46d871129c309eade483f2541660d326ec11d603 --runtime domain-environment/runtime.json --output \"$GITHUB_WORKSPACE/domain-proof\""
+        },
+        {
+          "name": "Print compact verdicts and complete failure locations",
+          "if": "${{ always() }}",
+          "run": "python3 -I control/verification/erdos128/session-1a4f/verification/domain-hosted/run_domain.py --report-only \"$GITHUB_WORKSPACE/domain-preflight\" \"$GITHUB_WORKSPACE/domain-environment\" \"$GITHUB_WORKSPACE/domain-proof\""
+        },
+        {
+          "name": "Preserve scoped sources, objects and all successful or failed evidence",
+          "if": "${{ always() }}",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "e128-d0-domain-1a4f-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "domain-preflight\ndomain-environment\ndomain-proof\ncontrol/verification/erdos128/session-1a4f/verification/domain-hosted/\ncontrol/.github/workflows/erdos128-d0-domain-session-1a4f.yml",
+            "if-no-files-found": "error",
+            "include-hidden-files": true,
+            "retention-days": 90
+          }
+        }
+      ]
+    }
+  }
+}
