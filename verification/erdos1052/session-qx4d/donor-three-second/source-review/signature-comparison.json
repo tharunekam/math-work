@@ -1,0 +1,69 @@
+{
+  "schema": "e1052-qx4d-donor-three-second-signature-comparison-v1",
+  "session": "sess-20261214-0559-qx4d",
+  "status": "UNCOMPILED_CANDIDATE",
+  "claim_commit": "8c6d0caa2e69792da8aef4d1683507993f41c838",
+  "owned_scope": "donor_three_second_closed_core_qx4d",
+  "canonical": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+    "path": "reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.lean",
+    "git_blob": "f7e1afa1db209db34aa8dbc480226de513d3d223",
+    "declaration": "OMA.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4.H2"
+  },
+  "reuse": {
+    "repository": "tharunekam/math-work",
+    "commit": "32355c44716fb294c5bd79569395b2b6380f1fbb",
+    "path": "lemmas/DonorThreeFirst7759.lean",
+    "git_blob": "87f9ef0bf61287c0bb95a1118f675448abff68b3",
+    "theorems": [
+      "DonorThreeFirst7759.three_donor_valuation",
+      "DonorThreeFirst7759.three_window_product_lt"
+    ]
+  },
+  "core_dependency": {
+    "path": "lemmas/E1052SessionQx4d/DonorThreeSecondCoreQx4d.lean",
+    "commit": "4c848aaabe2dcb48eb73ed59216d8d699a396709",
+    "git_blob": "e74311dc5889499b0f07b31c8883cc5e7e425665",
+    "sha256": "2bde638fea485da40e25e1d33f3cc5f3f7cab43015d1d1066a07cb5e5cef0e84",
+    "theorem": "DonorThreeSecondCoreQx4d.balance_impossible"
+  },
+  "mechanical_specialization": [
+    "Extract literal text after `def H2 : Prop :=\\n` and before `\\n\\nsection Helpers`.",
+    "Replace `∀ q k k₀ j : ℕ` with `∀ k k₀ : ℕ`.",
+    "Replace token `q.Prime` with its specialized equivalent `Nat.Prime 3`.",
+    "Replace each remaining standalone `q` with `3` and standalone `j` with `2`.",
+    "Compare the entire resulting text byte-for-byte with the registered_slice type and the independently restated #check type."
+  ],
+  "files": [
+    {
+      "path": "lemmas/E1052SessionQx4d/DonorThreeSecondApplicationQx4d.lean",
+      "bytes": 5835,
+      "sha256": "d20b0c61b5c909c274a8c1703e85fa768250f824d6b2f9b2909a76bd1827e098",
+      "git_blob": "d095f6f064db4cf43ad9f5c226b16f110ee7139d"
+    },
+    {
+      "path": "verification/erdos1052/session-qx4d/donor-three-second/source-review/type-audit.lean",
+      "bytes": 2587,
+      "sha256": "3b6f84db061eff2ee8701c1f17e6e6fda7b60896a40ad667fb3417fd3b0e9952",
+      "git_blob": "66a2af36daf9df340e672b44b22baeff46512eda"
+    }
+  ],
+  "canonical_literal": {
+    "bytes": 1996,
+    "sha256": "4713878a52a413a58fe1cfd88d3d8b533f8e3fb639fbb6e9be97d166db95e52c",
+    "git_blob": "6e0b1859a2c9ec7200f7687572bc1776b7cdd321"
+  },
+  "specialized_literal": {
+    "bytes": 1996,
+    "sha256": "1703594c823597bba2b840b6bcad594a37155dfa9a13ae88a8d0dc9402118649",
+    "git_blob": "f6023668658a43aa7a879a5d384b4f7be02d2945"
+  },
+  "literal_comparison_passed": true,
+  "placeholder_axiom_native_token_scan": "clear",
+  "limitations": [
+    "No Lean compiler or kernel was executed for these new files in this source-only step.",
+    "The core dependency is a separate owned source candidate; it must be staged and verified before this application.",
+    "The finite-set result covers only q = 3, j = 2, and is not the full registered H2 or root theorem."
+  ]
+}
