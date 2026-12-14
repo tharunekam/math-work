@@ -1,0 +1,9 @@
+# Pair-normalized shadow chord: stronger Steiner certificate
+
+Lower-construction optimization only, with the notation and hypotheses of the preceding shadow envelope. Put n=t+1. The integrand of g_j is C(x) y(x)^(n-j), with C>=0 and 0<=y<=1. The binomial expansion gives the exact representation g_j=sum_{h=0}^j binom(j,h) a_h where a_h is the integral of C y^(n-h)(1-y)^h and is nonnegative (including the endpoints). In particular a_0=g_0 and a_1=B=g_1-g_0. For h>=2, binom(j,h)/binom(j,2)=binom(j-2,h-2)/binom(h,2) is nondecreasing in j>=2, interpreting out-of-range binomials as zero. Thus
+
+g_j <= g_0+j B+binom(j,2) K_2, where K_2=(g_n-g_0-n B)/binom(n,2)=2 K/(t+1).
+
+This strictly strengthens the previous linear-in-(j-1) chord at interior j whenever its higher binomial terms are positive. Summing, use the already proved identity sum binom(j,2)b_j=sum_F binom(d_F,2)<=uD/2. With unchanged f chord and L, the improved envelope is Delta S<=m L-D P_2, where P_2=u A-R u K_2/2=u A-R u K/(t+1). It is exact on Steiner systems. The same strict inequalities L>0, P_2>0, L-t P_2<0 therefore imply that exactly the Steiner systems maximize among ALL marked t-uniform families. This works at every rank with the stated active-factor hypotheses.
+
+The exact directed replay takes the integral intervals pinned in the preceding receipt at fad877f1fa42283c511cabfd102a18fc603ff228. It checks both interior pair chords for all seven t=3 rows (14 checks); the strengthened strict signs hold at ranks 5 through 10. In particular STS(13) is now proved globally optimal at the pinned rank-ten rates, over all 2^286 marked triple families, in addition to the previous STS(9) rank-six case. Rank 9 has no STS(12); rank 11 remains uncertified by this criterion. The rank-ten density floor is unchanged. No global clock-rate or unrestricted density optimum is claimed; no new kernel credit.
