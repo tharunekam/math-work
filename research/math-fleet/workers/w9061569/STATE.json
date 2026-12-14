@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "Original run ID and live G26 confirmed at agent-operations revision 6932; expiry 2026-12-14T13:57:35.513119Z; prior checkpoint 1c865d072b5433dbb403ed270046845e8f2eed1d; worker base 6ee6728754a97e9ff86138d71352cc178fb1154d; use expected-SHA fast-forward and existing stock planner.",
+  "coordination": "Original run ID and G26 confirmed at agent-operations revision 6940, expiry 2026-12-14T14:19:16.126108Z; prior successful stock-planner renewal run 49289934072; prior registered checkpoint dbcd1288251bcace51492a72e441bca67ee6b927; worker base 78a58ceaee55567acdbd2b84201961541ceee3e4. Expected-SHA fast-forward and stock heartbeat only. Legacy math-fleet-control revision 1792 contains no matching competing assignment.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -5306,6 +5306,40 @@
         "byte_identical": true,
         "scope": "Local attachments only; exact integer/rational tests after fixing zero coercion; prior graph generator helper required."
       }
+    },
+    "g26_triangle_moment_transport": {
+      "proof": "e5f09044c318b08df000b589546dd71d18b37a6c",
+      "proof_path": "research/math-fleet/workers/w9061569/regular/triangle-moment-transport.md",
+      "verification_branch": "verification/w9061569-g26-triangle-moment-transport-20261214",
+      "scope": "For all actual regular/irregular C4-free graphs and arbitrary fractional q, edge-disjoint triangle incidence gives q^T Cq >= max(0,M-Tc/3,2M-Tc) plus Jensen bound, M=c^T q, Tc=sum c. h=B(1-q)+Cq now has weighted moment E(qh)>=R. Two-center interval dual z+gamma*q with gamma>=0; exact optimum for binary q by group clamping, contains earlier interval bound gamma=0. All fixed offsets. Three-atom same-label scalar cap 763/768 vs 1783/1792, not graph or universal optimized cap. Strict actual atlas 130 near-band irregular N=6,d=2 old/plain 137/4 new 34 target 16. No strict regular mixed example in sample; no universal forbidden orders.",
+      "module": {
+        "source": "regular/TriangleMomentTransport.lean",
+        "source_commit": "a316c4b9aba210f65fb75fa34cb8eefbc8fb1f57",
+        "run": 49300360635,
+        "job": 151690749385,
+        "blob": "c04ecab74293b5bedc0ff0024a5124c742db1774",
+        "sha256": "706452a93045424981c90fc7a9573a9920f05c82a6c49094065db9eacc687ec6",
+        "declarations": 6,
+        "exit_code": 0
+      },
+      "receipt_commit": "e57effeccb01c612fb71e6836b848b9eecc09c87",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g26/triangle-moment-transport-receipts.json",
+      "historical_declarations": 10,
+      "audit": {
+        "source_sha256": "b1ce0e05a8ff6b75e69d9871b679e368fdfe80e5eedf9d84f47a9ca6874304ce",
+        "result_sha256": "fa0785608ba0e2bc21651d37be16ea086de38a5c4d08c086a64dca181277bf82",
+        "graphs": 166,
+        "irregular": 114,
+        "binary_ledgers": 12056,
+        "fractional_triangle_ledgers": 1826,
+        "cap_checks": 36168,
+        "strict_triangle_vs_plain": 50,
+        "strict_triangle_caps": 150,
+        "scalar_triangle_checks": 2197,
+        "executions": 2,
+        "byte_identical": true,
+        "scope": "Local audit attachments only, require previous graph-generator helper. Exact integer/rational. Overlapping graph controls; not large realizations."
+      }
     }
   },
   "results": [
@@ -5978,7 +6012,7 @@
       "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json"
     }
   },
-  "next_action": "Use the capacity-constrained interval optimum and equality characterization to seek a lower bound on leave clustering or additional graph-level constraints (e.g. triangle partner incidence or compatible row capacities across labels). Do not merely replay older caps, or infer universal forbidden orders from scalar profiles.",
+  "next_action": "Investigate simultaneous triangle-moment constraints across partitions and fractional labels, especially complementary lower bounds on leave clustering and restrictions away from central incidence. Do not claim universal forbidden orders from same-label scalar separations. Inspect live registry first; existing historical publication records preserved.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -6288,19 +6322,20 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Exact interval-constrained variance transport with optimal rational clamp center; actual graph incidence at all fixed offsets. Five finite scalar/sum declarations kernel-accepted. Graph extraction, optimal projection and limit arguments mathematical. Root open.",
+  "current_scope": "Triangle-incidence lower moment and two-center interval transport; six auxiliary declarations kernel-accepted first attempt, ten historical G16 declarations independently revalidated from actual compiler logs. Graph extraction, Jensen, binary optimality and limits mathematical. Root remains open.",
   "most_recent_pinned_check": {
-    "runs": [
-      49288976102
-    ],
-    "declarations": 5,
-    "historical_revalidated": 10,
-    "status": "first attempt successful; source bytes match immutable and current verifier branch",
-    "receipt": "005618436f452fcac5e84c61f85b30ed695e6f41"
+    "run": 49300360635,
+    "job": 151690749385,
+    "source_commit": "a316c4b9aba210f65fb75fa34cb8eefbc8fb1f57",
+    "module": "TriangleMomentTransport",
+    "declarations": 6,
+    "exit_code": 0,
+    "sha256": "706452a93045424981c90fc7a9573a9920f05c82a6c49094065db9eacc687ec6",
+    "receipt": "e57effeccb01c612fb71e6836b848b9eecc09c87"
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
-    "root": "Fresh public exact statement open; no canonical submission attempted.",
+    "root": "Fresh public exact Lean statement open; signed API endpoints inaccessible; no new submission.",
     "h2_1052": {
       "receipt": 36646,
       "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
@@ -6314,20 +6349,20 @@
       "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "credit": "Cameron-Lyons",
-      "canonical_read": "fresh immutable/current blob match; replacement receipt and attribution reconfirmed"
+      "canonical_read": "immutable landing metadata reconfirmed, fresh content read rate-limited; earlier attribution preserved"
     },
     "descendant_59224": {
       "landing": "9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
       "blob": "756fbf60b77412f8c7f06880bc99f839bb5edef1",
       "credit": "tharunekam",
-      "canonical_read": "immutable landing receipt reconfirmed; fresh canonical read not completed this turn (rate/call limit); prior byte match preserved"
+      "canonical_read": "immutable landing metadata reconfirmed; current content read rate-limited"
     },
     "w103_pr328": {
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
     },
     "w121": "47718911940 compile failure, archive success; 47718378237 compile success; read-only.",
-    "limitations": "Signed receipt endpoints inaccessible. No duplicate filing. Independent helper agents unavailable."
+    "limitations": "No duplicate filing. Signed endpoints inaccessible and H3/descendant canonical content rate-limited. Independent helper agents unavailable."
   },
   "formalization": {
     "g23_binary_rank_profile": {
