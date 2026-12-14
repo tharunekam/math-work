@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 26,
   "previous_checkpoint": "37ff3d1c9322bf83366d19937085fb2f3565f3b9",
-  "coordination": "G27 live same designated label, stock planner run 49402796635 succeeded; registry revision 7023 expiry 2026-12-14T23:26:45.343828Z, checkpoint 9172090652295de7eeae48f0b5223fc024bcadf2. Final weighted-codegree repair and byte-matched computational archive integrated; final heartbeat checkpoint requested.",
+  "coordination": "G27 same designated live label, agent-operations revision 7032 confirmed expiry 2026-12-14T23:30:45.110251Z; prior renewal run 49403552214 succeeded. Verification branch checked exact sources; guarded fast-forward and stock-planner checkpoint renewal to follow.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -5871,6 +5871,48 @@
         }
       ],
       "scope": "Additive low-rank and signed cubic capture with common cutoff, global/local residual energy at every fixed offset. Nearest saturation Xi+6tau²<=1/2, partitions of o(N) cells must retain impurity >=6tau² Nd plus uncaptured cube energy. Centered degree commutator gives uniform liminf rank(L-gamma D-lambda I)/N >= V²/(mu4+2V²) for gamma!=1 and V>0, two-degree q/(1-q), p=1/2 => 1/3. Even tau=0 forces at least (1/3-o(1))N mixed rows in every o(N)-cell partition; I>=N/6 asymptotically, not Nd/6. No regular-case exclusion or universal forbidden orders; full graph transfer mathematical. Stable arbitrary real rank-o(N) leave approximation error at saturation >=N/20, not Nd/20. Weighted unique-codegree square/fourth moment finite sums now kernel accepted."
+    },
+    "g27_closed_leave_trade": {
+      "proof_commit": "3868b3de9c965f264f5f08e498cdec923498db7b",
+      "proof_path": "closed_leave_trade.md",
+      "source_commit": "861409d31efbf9e5739604afa150f8286a8e58d9",
+      "source": "regular/ClosedLeaveTrade.lean",
+      "blob": "6c8b8e904be681c18916c2d552951228aab7cbf3",
+      "sha256": "223c988f7a7bb3f3a950767543fbd55a48f6bb44abd38869c0f517a3ee1d0d8e",
+      "run": 49413744370,
+      "job": 152095697836,
+      "failed_run": 49413303742,
+      "repair": "add_le_add_right orientation repaired by linarith; no signatures changed",
+      "declarations": 6,
+      "exit_code": 0,
+      "receipt_commit": "17af9a566be34428894971a85d7c94a06db6cb9b",
+      "receipt_path": "verification/g27/closed-leave-trade-receipts.json",
+      "historical_declarations_revalidated": 10,
+      "pins": {
+        "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+      },
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        "ClosedLeaveTrade.olean",
+        "ClosedLeaveTrade.lean"
+      ],
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_source_commit": "4e5a4ba4141dd2ce501b7cdd83aafeda86b5da73",
+      "audit_result_commit": "fe464177293218fc8c5df86af9641f2a99368c78",
+      "audit_source_blob": "ec6209f846a557ff3000e3cc4a7dda4a550c9be8",
+      "audit_result_blob": "14c1e360055ab01f878d32a7822d3d5e97c78ea2",
+      "audit_source_sha256": "46c6bd62bfb48a580443d5d861d177c849c2a847ac9c91441140c82b23759b19",
+      "audit_result_sha256": "ddf51cc01b435d78744d50b564d28c44f51fe4b77faefe67b4f5974d8612ba4a",
+      "scope": "New robust closed-leave trade separation for two equal low-degree vertices relative to any higher-degree class H. Exact m<=ab+E_v, n<=ab+E_w, m-n=E_v-E_w, bad-column corrected dichotomy. At fixed offsets with positive high-class density z and sum_H ell=o(Nd), typical rows partition by o(d) Hamming diameter and cross-class distance >=(min(1,2z)-o(1))d. Nearest-band p->1/2: arbitrary partition impurity (1/2-o(1))M-o(1)<=I/(Nd)<=(2+o(1))M+o(1) with M fraction outside largest canonical class intersections. Conditional Nd-scale, not universal low-rank debit. For any diverging size threshold m_d, mass of typical low rows in near-twin classes >=m_d is <=1/2-6tau² via existing G27 projector result. Full graph extraction and asymptotics mathematical, six arithmetic/finite-sum lemmas kernel accepted. No root or regular-case exclusion."
     }
   },
   "results": [
@@ -6545,7 +6587,7 @@
       "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json"
     }
   },
-  "next_action": "Strengthen the N-scale stable rank/heterogeneity debit to an Nd-scale bound for low triangle-free incidence, and seek a distinct regular-leave structural obstruction. Preserve W103 dependencies and original attribution, no duplicate publication. Root remains open.",
+  "next_action": "Seek constraints on near-twin class sizes and interclass leave blocks that exclude low-incidence witnesses even at tau=0. Extend structural method away from high-class saturation and separately pursue regular graphs; no universal forbidden-order theorem yet. Preserve prior W103 dependencies and ownership.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -6855,93 +6897,59 @@
   },
   "successor": "G27 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 27,
-  "current_scope": "Additive low-rank and signed cubic capture with common cutoff, global/local residual energy at every fixed offset. Nearest saturation Xi+6tau²<=1/2, partitions of o(N) cells must retain impurity >=6tau² Nd plus uncaptured cube energy. Centered degree commutator gives uniform liminf rank(L-gamma D-lambda I)/N >= V²/(mu4+2V²) for gamma!=1 and V>0, two-degree q/(1-q), p=1/2 => 1/3. Even tau=0 forces at least (1/3-o(1))N mixed rows in every o(N)-cell partition; I>=N/6 asymptotically, not Nd/6. No regular-case exclusion or universal forbidden orders; full graph transfer mathematical. Stable arbitrary real rank-o(N) leave approximation error at saturation >=N/20, not Nd/20. Weighted unique-codegree square/fourth moment finite sums now kernel accepted.",
+  "current_scope": "New robust closed-leave trade separation for two equal low-degree vertices relative to any higher-degree class H. Exact m<=ab+E_v, n<=ab+E_w, m-n=E_v-E_w, bad-column corrected dichotomy. At fixed offsets with positive high-class density z and sum_H ell=o(Nd), typical rows partition by o(d) Hamming diameter and cross-class distance >=(min(1,2z)-o(1))d. Nearest-band p->1/2: arbitrary partition impurity (1/2-o(1))M-o(1)<=I/(Nd)<=(2+o(1))M+o(1) with M fraction outside largest canonical class intersections. Conditional Nd-scale, not universal low-rank debit. For any diverging size threshold m_d, mass of typical low rows in near-twin classes >=m_d is <=1/2-6tau² via existing G27 projector result. Full graph extraction and asymptotics mathematical, six arithmetic/finite-sum lemmas kernel accepted. No root or regular-case exclusion.",
   "most_recent_pinned_check": {
-    "modules": [
-      {
-        "source": "regular/PartitionResidualCapture.lean",
-        "source_commit": "9dfc0d63aa59768ddf4ad75880b2b1fd89245249",
-        "run": 49400316865,
-        "job": 152048041731,
-        "blob": "0d1711b227ce15f2862c6f15b89c7ab93dc174fb",
-        "sha256": "5392f75c705bc1d60a05b803996150b3af46ca472be6115b20ca2c39970319ea",
-        "declarations": 5,
-        "exit_code": 0,
-        "receipt_commit": "a303ce7a5e063a3b733c428e1bd083c282bcba37",
-        "receipt_path": "verification/g27/partition-residual-rank-receipts.json"
-      },
-      {
-        "source": "regular/DegreeCommutatorRank.lean",
-        "source_commit": "c61edf30b5fa76b550de7a146784ed001a7cd53a",
-        "run": 49401654069,
-        "job": 152052814363,
-        "blob": "477788656b2ed9b3d0089540c7ec98d57fa26259",
-        "sha256": "ffcd506ce3a5eca5d798358cdecbea0d7b62979ab1925f59513931b49e12f522",
-        "declarations": 5,
-        "exit_code": 0,
-        "receipt_commit": "a303ce7a5e063a3b733c428e1bd083c282bcba37",
-        "receipt_path": "verification/g27/partition-residual-rank-receipts.json"
-      },
-      {
-        "source": "regular/WeightedCodegreeFourth.lean",
-        "source_commit": "5e5149e7963ca6416ad04822fd431b8dad4ddf9c",
-        "run": 49402847611,
-        "job": 152057065786,
-        "blob": "3525b7c4ba105d60ddad695d894bae32bb674629",
-        "sha256": "3d1e9340432296131a818894b6e2c82e3f029ae1e8b3641c60e84209c2ad5618",
-        "declarations": 2,
-        "exit_code": 0,
-        "receipt_commit": "9d3b37c6f69edff55021324d97db0a0f6866aebe",
-        "receipt_path": "verification/g27/weighted-codegree-receipt.json"
-      }
-    ],
-    "new_declarations": 12,
-    "historical_declarations": 10,
-    "all_exit_zero": true,
+    "proof_commit": "3868b3de9c965f264f5f08e498cdec923498db7b",
+    "proof_path": "closed_leave_trade.md",
+    "source_commit": "861409d31efbf9e5739604afa150f8286a8e58d9",
+    "source": "regular/ClosedLeaveTrade.lean",
+    "blob": "6c8b8e904be681c18916c2d552951228aab7cbf3",
+    "sha256": "223c988f7a7bb3f3a950767543fbd55a48f6bb44abd38869c0f517a3ee1d0d8e",
+    "run": 49413744370,
+    "job": 152095697836,
+    "failed_run": 49413303742,
+    "repair": "add_le_add_right orientation repaired by linarith; no signatures changed",
+    "declarations": 6,
+    "exit_code": 0,
+    "receipt_commit": "17af9a566be34428894971a85d7c94a06db6cb9b",
+    "receipt_path": "verification/g27/closed-leave-trade-receipts.json",
+    "historical_declarations_revalidated": 10,
     "pins": {
       "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
       "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
       "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
     },
-    "commands": [
-      [
-        "lake",
-        "env",
-        "lean",
-        "-o",
-        "PartitionResidualCapture.olean",
-        "PartitionResidualCapture.lean"
-      ],
-      [
-        "lake",
-        "env",
-        "lean",
-        "-o",
-        "DegreeCommutatorRank.olean",
-        "DegreeCommutatorRank.lean"
-      ],
-      [
-        "lake",
-        "env",
-        "lean",
-        "-o",
-        "WeightedCodegreeFourth.olean",
-        "WeightedCodegreeFourth.lean"
-      ]
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-o",
+      "ClosedLeaveTrade.olean",
+      "ClosedLeaveTrade.lean"
     ],
     "allowed_axioms": [
       "Classical.choice",
       "Quot.sound",
       "propext"
-    ]
+    ],
+    "audit_source_commit": "4e5a4ba4141dd2ce501b7cdd83aafeda86b5da73",
+    "audit_result_commit": "fe464177293218fc8c5df86af9641f2a99368c78",
+    "audit_source_blob": "ec6209f846a557ff3000e3cc4a7dda4a550c9be8",
+    "audit_result_blob": "14c1e360055ab01f878d32a7822d3d5e97c78ea2",
+    "audit_source_sha256": "46c6bd62bfb48a580443d5d861d177c849c2a847ac9c91441140c82b23759b19",
+    "audit_result_sha256": "ddf51cc01b435d78744d50b564d28c44f51fe4b77faefe67b4f5974d8612ba4a",
+    "scope": "New robust closed-leave trade separation for two equal low-degree vertices relative to any higher-degree class H. Exact m<=ab+E_v, n<=ab+E_w, m-n=E_v-E_w, bad-column corrected dichotomy. At fixed offsets with positive high-class density z and sum_H ell=o(Nd), typical rows partition by o(d) Hamming diameter and cross-class distance >=(min(1,2z)-o(1))d. Nearest-band p->1/2: arbitrary partition impurity (1/2-o(1))M-o(1)<=I/(Nd)<=(2+o(1))M+o(1) with M fraction outside largest canonical class intersections. Conditional Nd-scale, not universal low-rank debit. For any diverging size threshold m_d, mass of typical low rows in near-twin classes >=m_d is <=1/2-6tau² via existing G27 projector result. Full graph extraction and asymptotics mathematical, six arithmetic/finite-sum lemmas kernel accepted. No root or regular-case exclusion.",
+    "new_declarations": 6,
+    "historical_declarations": 10,
+    "all_exit_zero": true
   },
   "publication_reconciliation_latest": {
     "date": "2026-12-14",
-    "H2": "canonical main and immutable landing 1d177c38be4fa5b9260a2c0238a9cff87f56b130 blob a9b833d2dde820346c5342fe3ddcbb6f699deafc byte matched, existing receipt 36646 attribution retained",
-    "H3": "canonical main and replacement landing 5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2 blob 3aca2c41407c418682101be0be1ff638353659c2 byte matched, replacement receipt 50306 Cameron-Lyons retained",
-    "W103": "PR328 merged; descendant receipt 59224 canonical proof blob 756fbf60b77412f8c7f06880bc99f839bb5edef1 matches immutable landing 9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
-    "W121": "read only old workflow 47718911940 compilation failure, archive success; 47718378237 compilation success. No lease acquisition or reintegration.",
-    "root": "public root open, exact ID upstream open PR search empty; canonical read 429, signed API unavailable. No duplicate filing."
+    "H2": "Immutable landing metadata confirmed at 1d177c38; current/immutable file recheck 429. Retain previous byte-verified receipt 36646 and tharunekam credit, no disposition change asserted.",
+    "H3": "Immutable replacement landing metadata confirmed at 5a671ca3; file recheck 429. Retain previous byte-verified replacement receipt 50306 and Cameron-Lyons credit, no disposition change asserted.",
+    "W103": "PR328 previously verified merged; descendant receipt 59224 current and immutable bytes freshly match 756fbf60b77412f8c7f06880bc99f839bb5edef1 at 9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e.",
+    "W121": "47718911940 compile failure/archive success; 47718378237 independent compile success; read-only, no reintegration.",
+    "root": "Public exact target open, canonical root path 404, signed receipt URLs inaccessible; no duplicate submission."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -7454,6 +7462,17 @@
       "accepted": 8,
       "run": 49201156164,
       "receipt": "research/math-fleet/workers/w9061569/verification/g26/two-integer-norm-and-g16-receipts.json"
+    },
+    "g27_closed_leave_trade": {
+      "run": 49413744370,
+      "job": 152095697836,
+      "status": "success after one additive inequality orientation repair",
+      "declarations": 6,
+      "receipt": "verification/g27/closed-leave-trade-receipts.json",
+      "receipt_commit": "17af9a566be34428894971a85d7c94a06db6cb9b",
+      "source_blob": "6c8b8e904be681c18916c2d552951228aab7cbf3",
+      "source_sha256": "223c988f7a7bb3f3a950767543fbd55a48f6bb44abd38869c0f517a3ee1d0d8e",
+      "original_ten_revalidated": true
     }
   },
   "lean": {},
@@ -8761,6 +8780,27 @@
         "two_side_rational": 5125
       },
       "replays": "Each twice byte-identical; local attachments only, no claim source or result bytes pushed."
+    },
+    "g27_closed_leave_trade": {
+      "graphs": 198,
+      "irregular": 184,
+      "degree_class_pairs": 370,
+      "vertex_pairs": 1453,
+      "gap_above_one": 603,
+      "exact_trade_pairs": 864,
+      "nontrivial_exact": 688,
+      "sharp_exact": 46,
+      "nontrivial_robust": 323,
+      "sharp_robust": 1,
+      "coordinate_checks": 5531,
+      "actual_threshold_checks": 2035,
+      "partition_variance_checks": 968,
+      "scalar_threshold_checks": 8995,
+      "class_mixing_checks": 16806,
+      "passed": true,
+      "replayed_twice_byte_identical": true,
+      "source_blob": "ec6209f846a557ff3000e3cc4a7dda4a550c9be8",
+      "result_blob": "14c1e360055ab01f878d32a7822d3d5e97c78ea2"
     }
   }
 }
